@@ -184,6 +184,8 @@ npm run new -- "Yosemite National Park" --at "Yosemite Village"
 npm run new -- "Kyoto, Japan" --reach 3000
 ```
 
+`npm run new` checks the neighbors automatically. After measuring or changing roads, run `npm run neighbors -- us/portland` with your place's ID. Follow “What the build shares across a border” in `BUILDING.md`. Check the reported crossings in both directions, resolve or explain each warning and include the results in the PR. A geographic fallback needs a separate check on the street.
+
 - **What qualifies:** towns of 5,000 people or more, college towns, and national or major protected parks, in any country. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
@@ -199,7 +201,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - Set the opening view so people see the best-known landmark first: `"view": { "at": [lat, lon], "facing": 90, "distance": 1500, "rise": 0.3 }`. `facing` is a compass direction in degrees, and `rise` is how far the camera looks down, from 0.07 to 1.45.
 - People start walking in the middle of that view. To choose a better spot, add `"walk": { "at": [lat, lon], "facing": 25 }`, with `"rise": -0.2` to look up at something tall, at a well-known spot in the open where people see the skyline or a landmark right away, never beside a wall or in deep shade.
 - With the site running, `node site/scripts/pictures.mjs us/portland` makes the place's card and share pictures. Run it again after changing the view.
-- **Next to a place we already have?** `npm run new` checks the neighbors automatically. After measuring or changing roads, run `npm run neighbors -- us/portland` with your place's ID. Follow “What the build shares across a border” in `BUILDING.md`. Check the reported crossings in both directions, resolve or explain each warning and include the results in the PR. A geographic fallback needs a separate check on the street.
+- **Next to a place we already have?** The two maps join by themselves. Follow "When people can't get from one city to the next" in `BUILDING.md` to check it.
 - **Every place must be ready to join one shared map,** as planned in [docs/shared-map.md](docs/shared-map.md). `npm run new` does all of it, and `npm run check` says if something is missing. See "Keep every place ready for the shared map" in `BUILDING.md`.
 - Improve two or three landmarks before opening the pull request.
 - **Every new place must stay within the speed limits** in "Speed" in `BUILDING.md`. With the site running, `npm run speed -- us/portland` measures it. Put the table it prints in the pull request.
