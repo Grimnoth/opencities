@@ -11,9 +11,10 @@
   },
   "shapeSources": [
     "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
-    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf"
+    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf",
+    "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40"
   ],
-  "notes": "Walls and the steep roof follow the state's 3D model. The small ridge turret isn't in it, so it is left out. Colors are estimated.",
+  "notes": "Walls and the steep roof follow the state's 3D model. The small ridge turret isn't in it, so it is left out. The roof's color is read from the aerial photo, and the wall's is estimated.",
   "sections": [
     {
       "outline": [
@@ -38,7 +39,7 @@
       "roof": "gable",
       "roofHeight": 8.6,
       "wall": "#ead9b0",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a87e66",
       "windows": "separate"
     }
   ]

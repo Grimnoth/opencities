@@ -11,9 +11,10 @@
   },
   "shapeSources": [
     "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
-    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf"
+    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf",
+    "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40"
   ],
-  "notes": "Nave, round tower and annex follow the state's 3D model. Colors are estimated.",
+  "notes": "Nave, round tower and annex follow the state's 3D model. The roofs' color is read from the aerial photo, and the walls' is estimated.",
   "sections": [
     {
       "outline": [
@@ -38,7 +39,7 @@
       "roof": "gable",
       "roofHeight": 3.5,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#90603c",
       "windows": "none"
     },
     {
@@ -112,7 +113,7 @@
       "roof": "pointed",
       "roofHeight": 3.5,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#90603c",
       "windows": "none"
     },
     {
@@ -139,7 +140,7 @@
       "ridge": "short",
       "roofHeight": 0.8,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#90603c",
       "windows": "none"
     }
   ]

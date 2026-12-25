@@ -1,6 +1,6 @@
 // Building heights and trees that cities publish themselves. Heights are used only for buildings whose height the map doesn't have.
 import { AUSTRALIA, australiaGround } from "./australia.mjs";
-import { addRoofs, bavariaHouses } from "./bavaria.mjs";
+import { addRoofs, BAVARIA, bavariaGround, bavariaHouses, bavariaTrees, LDBV } from "./bavaria.mjs";
 import { addFrance } from "./france.mjs";
 import { boxOf, inside, METERS, middle } from "./geo.mjs";
 import { GEDTM, townGround } from "./gedtm.mjs";
@@ -103,10 +103,12 @@ export const CITIES = [
     box: [52.09, 20.85, 52.37, 21.28], bare: 40, outlines: (box, say) => polandBlocks(["1465"], box, say), doubt: doubtful, middle: true,
     source: { name: "Główny Urząd Geodezji i Kartografii (GUGiK), 3D building models LoD1 2024, edited by OpenCities", license: "Free for any use, with the source named", url: "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/", used: "Heights of buildings that the map has no height for, from a 2023 laser scan" },
   },
-  // Geisenfeld. Bavaria's survey office measured nearly every house in the state, so a wider box is all another Bavarian town needs.
+  // Geisenfeld. Bavaria's survey office measured the whole state, so a wider box here is nearly all another Bavarian town needs. The photo in `ground.mjs` uses the same box.
   {
-    box: [48.62, 11.5, 48.75, 11.73], outlines: bavariaHouses, sections: addRoofs,
-    source: { name: "Bayerische Vermessungsverwaltung, www.geodaten.bayern.de, 3D building models LoD2, edited by OpenCities", license: "CC BY 4.0", url: "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=lod2", used: "Heights of buildings that the map has no height for, and the shapes of roofs, with typical colors" },
+    box: BAVARIA, outlines: bavariaHouses, sections: addRoofs, ground: bavariaGround, whole: true,
+    source: { ...LDBV, name: `${LDBV.name}, 3D building models LoD2, edited by OpenCities`, url: `${LDBV.url}lod2`, used: "Heights of buildings that the map has no height for, and the shapes of roofs, with their colors from the aerial photo" },
+    groundSource: { ...LDBV, name: `${LDBV.name}, terrain model DGM1, edited by OpenCities`, url: `${LDBV.url}dgm1`, used: "Ground heights" },
+    trees: { whole: true, read: bavariaTrees, source: { ...LDBV, name: `${LDBV.name}, surface model DOM20, edited by OpenCities`, url: `${LDBV.url}dom20`, used: "Positions and heights of trees" } },
   },
   // Prague. Every roof's gutter, ridge and color are measured, so roofs are drawn as they stand.
   {
@@ -130,10 +132,10 @@ export const CITIES = [
 ];
 const cityAt = ([lat, lon]) => CITIES.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
 
-/** The city's own list of trees inside a box, or null if it doesn't publish one we know of. */
+/** The city's own list of trees inside a box, or null if it doesn't publish one we know of. One that is `whole` has every tree, so none are added in woods and parks. */
 export async function cityTrees(center, box) {
   const trees = cityAt(center)?.trees;
-  return trees ? { list: await trees.read(box), source: trees.source } : null;
+  return trees ? { list: await trees.read(box), source: trees.source, whole: Boolean(trees.whole) } : null;
 }
 
 /** Whether mountains stand inside this city, so it needs finer ground and the country around it. */

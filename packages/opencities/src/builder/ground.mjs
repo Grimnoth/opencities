@@ -2,6 +2,7 @@
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { bareGround, levelWater } from "./bare.mjs";
+import { BAVARIA_PHOTO } from "./bavaria.mjs";
 import { CANYON, CANYON_CURVE, CANYON_DAY, CANYON_PHOTO, canyonPhoto } from "./canyon.mjs";
 import { METERS } from "./geo.mjs";
 import { FUJI, FUJI_PHOTO, fujiPhoto } from "./japan.mjs";
@@ -163,6 +164,8 @@ export const PHOTOS = {
   nz: { box: MILFORD, leaves: true, read: milfordPhoto, source: PHOTO },
   // Only Turku's own.
   fi: TURKU_PHOTO,
+  // Only around Geisenfeld so far. Bavaria shares its photos for the whole state.
+  de: BAVARIA_PHOTO,
   // Only Prague's own.
   cz: PRAGUE_PHOTO,
   // Only around Everest. A pixel is 10 m, which is enough for mountains and far too coarse for a city. March 18, 2022 had no clouds, short shadows and little fresh snow.

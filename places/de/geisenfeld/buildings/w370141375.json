@@ -11,19 +11,20 @@
   },
   "shapeSources": [
     "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
-    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf"
+    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf",
+    "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40"
   ],
-  "notes": "The wings and the former prison tower follow the state's 3D model. Hipped ends are drawn as gables. Colors are estimated.",
+  "notes": "The wings and the former prison tower follow the state's 3D model. The southeast corner and the ends that meet the church are drawn as gables. Roof colors are read from the aerial photo, and the walls' are estimated.",
   "sections": [
     {
       "outline": [
         [
-          48.6829478,
-          11.6133306
+          48.683003,
+          11.6133338
         ],
         [
-          48.6829397,
-          11.6134939
+          48.6829952,
+          11.6135005
         ],
         [
           48.6831813,
@@ -38,7 +39,76 @@
       "roof": "gable",
       "roofHeight": 8.5,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.6829478,
+          11.6133306
+        ],
+        [
+          48.6829397,
+          11.6134939
+        ],
+        [
+          48.6829991,
+          11.6134171
+        ]
+      ],
+      "top": 21.3,
+      "roof": "slope",
+      "slopeToward": 184,
+      "roofHeight": 8.5,
+      "wall": "#efe9da",
+      "roofColor": "#a4745c",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.6829478,
+          11.6133306
+        ],
+        [
+          48.6829991,
+          11.6134171
+        ],
+        [
+          48.683003,
+          11.6133338
+        ]
+      ],
+      "top": 21.3,
+      "roof": "slope",
+      "slopeToward": 272,
+      "roofHeight": 8.5,
+      "wall": "#efe9da",
+      "roofColor": "#a4745c",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.6829397,
+          11.6134939
+        ],
+        [
+          48.6829952,
+          11.6135005
+        ],
+        [
+          48.6829991,
+          11.6134171
+        ]
+      ],
+      "top": 21.3,
+      "roof": "slope",
+      "slopeToward": 94,
+      "roofHeight": 8.5,
+      "wall": "#efe9da",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -64,7 +134,7 @@
       "roof": "gable",
       "roofHeight": 8.6,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -90,7 +160,7 @@
       "roof": "gable",
       "roofHeight": 8.6,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -116,7 +186,7 @@
       "roof": "gable",
       "roofHeight": 1.2,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -142,7 +212,7 @@
       "roof": "pointed",
       "roofHeight": 2.9,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "none"
     }
   ]
