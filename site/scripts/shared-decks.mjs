@@ -1,6 +1,6 @@
 // A deck is a width in meters, then east, north and height in half meters.
 // Match a straight stretch by position and height, never by a generated road number.
-function matches(deck, a, b) {
+export function matches(deck, a, b) {
   if (deck[0] < 2) return []; // cable
   const [dx, dy, dh] = b.map((v, i) => v - a[i]), length = Math.hypot(dx, dy);
   const points = [];
@@ -24,14 +24,14 @@ function matches(deck, a, b) {
       while (k < line.length && line[k].t <= 1 && line[k].t > line[k - 1].t && near(line[k])) k++;
       if (k === line.length || line[k].t <= 1 || !at(line[k - 1], line[k], 1)) continue;
       const last = line[k], forward = first.i < last.i;
-      found.push(() => {
-        // A short join to the old road can turn a small correction into a step.
-        const steep = ([x, y, h], [u, v, z]) => Math.abs(z - h) > 0.1 * Math.hypot(u - x, v - y);
-        if (steep(deck.slice(first.i, first.i + 3), a) || steep(a, b) || steep(b, deck.slice(last.i, last.i + 3))) {
-          throw new Error(`Shared deck or approach too steep (over 10%) near ${a}`);
-        }
+      // A short join to the old road can turn a small correction into a step.
+      const steep = ([x, y, h], [u, v, z]) => Math.abs(z - h) > 0.1 * Math.hypot(u - x, v - y);
+      const safe = !(steep(deck.slice(first.i, first.i + 3), a) || steep(a, b) || steep(b, deck.slice(last.i, last.i + 3)));
+      const apply = () => {
+        if (!safe) throw new Error(`Shared deck or approach too steep (over 10%) near ${a}`);
         deck.splice(Math.min(first.i, last.i) + 3, Math.abs(first.i - last.i) - 3, ...(forward ? a : b), ...(forward ? b : a));
-      });
+      };
+      found.push({ apply, safe });
     }
   }
   return found;
@@ -48,7 +48,7 @@ export function shareDecks(id, scene, flat, spans) {
     const a = project(from), b = project(to);
     const roads = (scene.decks ?? []).flatMap((deck) => matches(deck, a, b));
     if (roads.length !== 1) throw new Error(`${id}: expected one deck from ${from} to ${to}, found ${roads.length}`);
-    roads[0]();
+    roads[0].apply();
     changed = true;
   }
   return changed;

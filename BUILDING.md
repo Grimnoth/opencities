@@ -214,11 +214,25 @@ In December 2026, nobody could drag the map from Philadelphia to Camden, though 
 5. When someone says it doesn't work, first do exactly what they did, in their browser if you can. Ask whether they were on the ordinary map or roaming.
 6. Never let browsers keep a file for long if it lists other files or places. Only files named after their content, such as those in `squares/`, can be kept for good.
 
+### What the build shares across a border
+
+Run `npm run neighbors -- us/camden` with your place's ID. The first line for each pair compares the original surveys. The next line counts the changes the site makes and prints two handoff locations and the height difference there. A small median for a whole map can hide a bad step on one street.
+
+- The site works from the original maps on every build. It applies the same corrections before writing the whole map and the smaller squares. The viewer still opens each city independently.
+- Ground roads keep their intersections. Raised roads with a unique match share a profile in meters above sea level, even when the two maps use different ground zeros or trace the road in opposite directions. The ends join the existing roads. At a joining area's preferred boundary the build can match a shorter straight section. Surveyed rows in `examples/shared-decks.json` take priority.
+- Ground heights close enough to compare blend toward the survey farther from its edge. The build protects raised roads, tunnels and peaks. It moves matching shoreline corners by at most two meters and shares tree heights only for isolated matches within the survey grid. It leaves conflicting surveys and three-way overlaps for inspection.
+- A building contribution follows the same map ID onto a neighbor. The viewer uses the border to choose which scenery to draw, softens the influence of different photos near the cut and keeps a common water color there. Check the view in both directions. Different seasons, missing trees and conflicting outlines can still show.
+- The check finds a sample crossing on a raised road or street and runs the viewer's map selector both ways. It also simulates a failed download, a retry, turning back and a late response. A geographic fallback proves only that the maps can switch. It says nothing about whether a road is passable.
+
+**Follow the warnings.** Start at the printed coordinates. Check the source coverage, ground zero, road width and level. Rebuild stale roads with `npm run roads -- places/us/camden` using your folder. Correct bad borders or missing coverage before adding an override. Recheck after a new survey. Never edit a generated scene or raise a limit to hide a mismatch.
+
+Before sending the PR, follow the trips above in the viewer too. Walk, drive and fly both ways. Try a slow download and look back at the trees, water, buildings and traffic. Include the report, any exceptions and the routes you tried. A passing sample cannot certify every route.
+
 ### One bridge on two maps
 
 On the Bay Bridge, the car dropped about a meter and a half when the map changed. The route and the deck number were right. The two maps had estimated different heights for the same road. Moving the border helped at one spot but left different slopes on either side.
 
-For a straight stretch that crosses a map edge, add a row to `examples/shared-decks.json`. Give `places` the two map IDs (two cities, or a city and a joining road). Give `from` and `to` as [latitude, longitude, meters above sea level]. Use the existing surveys to choose a common grade. Put both ends inside one continuous road on each map, with room for the car to cross at speed in either direction. Give stacked decks and separate carriageways their own rows. Leave the generated scenes alone.
+If automatic alignment misses a straight stretch that crosses a map edge, add a row to `examples/shared-decks.json`. Give `places` the two map IDs (two cities, or a city and a joining road). Give `from` and `to` as [latitude, longitude, meters above sea level]. Use the existing surveys to choose a common grade. Put both ends inside one continuous road on each map, with room for the car to cross at speed in either direction. Give stacked decks and separate carriageways their own rows. Leave the generated scenes alone.
 
 The build looks for a single road within 2 m sideways and 4 m vertically on each map. It refuses bends outside that range, ambiguous matches and grades over 10% on the new stretch or either join. Check the road again if either survey changes. The same points go into the map squares and the whole map, so the drawn surface and the wheels agree.
 
@@ -226,7 +240,7 @@ Add a route in `site/scripts/check-travel.mjs` and drive both ways. Check the he
 
 Watch the drive from behind the car as well. The scenery can change hands before the player does. Clipping the car along with the road once hid it for three seconds on the way into Philadelphia. The viewer now keeps the player in view, lines up the scenery by latitude and longitude, and draws the next frame before showing it at full opacity. Try looking back and turning around. Check that traffic on the same road keeps moving.
 
-**Still open:** the water changes shade a little at a border, because the cities use different aerial photos. Each view can keep the other side of the crossing in memory for a return trip. This hasn't been tried on a real phone.
+**Still open:** check the reflections and aerial photos on either side of a border. Each view can keep the other side of the crossing in memory for a return trip. This hasn't been tried on a real phone.
 
 #### What loads
 

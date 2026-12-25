@@ -72,13 +72,29 @@ export function maskGrid([lat, lon]: [number, number], boxes: { x: number; z: nu
   }
   throw new Error("Invalid neighbor bounds");
 }
+/** The unused alpha channel marks both banks of a seam, including one between two neighbors. */
+export function markEdges(pixels: Uint8Array, cols: number) {
+  const edge = (i: number, j: number) => {
+    if (pixels[i] !== pixels[j] || pixels[i + 1] !== pixels[j + 1] || pixels[i + 2] !== pixels[j + 2])
+      pixels[i + 3] = pixels[j + 3] = 255;
+  };
+  for (let i = 0; i < pixels.length; i += 4) {
+    if (i % (cols * 4)) edge(i, i - 4);
+    if (i >= cols * 4) edge(i, i - cols * 4);
+  }
+}
+
 const UNCUT = /* glsl */ `
   uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform mat4 uCutView; uniform vec3 uCutEye; uniform vec2 uCutSize; uniform float uCutOn;
+  #define CITY_EDGE
+  float cityEdge = 0.0;
   void cutOut() {
     if (uCutOn < 0.5) return;
     vec4 far = uCutView * vec4(gl_FragCoord.xy / uCutSize * 2.0 - 1.0, gl_FragCoord.z * 2.0 - 1.0, 1.0);
     vec2 at = (uCutEye.xz + far.xz / far.w - uCutBox.xy) / uCutBox.zw;
-    vec3 who = at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 ? vec3(0.0) : texture2D(uCutMap, at).rgb;
+    vec4 mask = at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 ? vec4(0.0) : texture2D(uCutMap, at);
+    cityEdge = mask.a;
+    vec3 who = mask.rgb;
     // Keep the 0.35-cell overlap that covers cracks. While roaming, give
     // half to each map so the same roads and towers survive a handoff.
     float overlap = uCutOn > 1.5 ? 0.175 : 0.0;
@@ -285,6 +301,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     const d = t.image.data as Uint8Array;
     d.fill(0);
     whose.forEach((who, i) => { const o = who ? open[who - 1] : null; if (o) d[i * 4 + o.slot] = 255; });
+    markEdges(d, cols);
     t.needsUpdate = true;
   }
 }

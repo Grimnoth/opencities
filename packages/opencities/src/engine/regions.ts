@@ -1,3 +1,4 @@
+import { touch } from "./overlap.mjs";
 import type { PaintName, Way } from "./explore/kit.ts";
 import { createAreaWindow, type Area } from "./area-window.ts";
 import { type CityView, mountCity, type Options } from "./view.ts";
@@ -175,10 +176,6 @@ function within({ center: [lat, lon], reach }: Region, [a, b]: [number, number])
 }
 
 const reaches = ({ center: [lat, lon], reach }: Region, [a, b]: [number, number]) => Math.max(Math.abs(a - lat), Math.abs(b - lon) * Math.cos((lat * Math.PI) / 180)) * 111320 < reach;
-const touch = (a: Region, b: Region) => {
-  const wide = 111320 * Math.cos((a.center[0] * Math.PI) / 180), both = a.reach + b.reach;
-  return Math.abs(a.center[0] - b.center[0]) * 111320 < both && Math.abs(a.center[1] - b.center[1]) * wide < both;
-};
 /** The places someone can roam to from here, right next to it or across an area that joins them. */
 export function neighborsOf(areas: Region[], id: string) {
   const here = areas.find((a) => a.id === id);

@@ -109,3 +109,20 @@ test("very large overlaps stay within the texture budget, and invalid bounds can
   assert.ok(grid.x0 <= -90000 && grid.x0 + grid.cols * grid.dx >= 90000);
   assert.throws(() => maskGrid([0, 0], [{ x: 0, z: 0, reach: -1 }]), /bounds/);
 });
+
+test("the same spots meet even at the corners of high-latitude maps", async () => {
+  const { touch } = await import("../src/engine/overlap.mjs");
+  const north = { center: [70.1, 0], reach: 12000 }, south = { center: [70, 0.631], reach: 12000 };
+  assert.equal(touch(north, south), true);
+  assert.equal(touch(south, north), true);
+  assert.equal(touch(south, { ...north, center: [70.1, -0.1] }), false);
+});
+
+test("only the meeting edges of loaded neighbors soften the aerial photo", async () => {
+  const { markEdges } = await import("../src/engine/beside.ts");
+  const pixels = new Uint8Array(6 * 2 * 4);
+  for (let i = 0; i < 12; i++) if (i % 6 >= 2) pixels[4 * i + (i % 6 < 4 ? 0 : 1)] = 255;
+  markEdges(pixels, 6);
+  const alpha = Array.from(pixels.filter((_, i) => i % 4 === 3));
+  assert.deepEqual(alpha, [0, 255, 255, 255, 255, 0, 0, 255, 255, 255, 255, 0]);
+});

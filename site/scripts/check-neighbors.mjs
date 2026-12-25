@@ -5,6 +5,10 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { touch } from "../../packages/opencities/src/engine/overlap.mjs";
+import { prepareNeighbors } from "./continuity.mjs";
+import { checkTrips } from "./neighbor-trips.mjs";
+
 const METERS = 111320, SPOTS = 40, CLEAR = 3;
 /** How far apart two maps may be, in meters, and how much of the wide roads must be on both. */
 export const LIMITS = { ground: 3, bridges: 2, roads: 0.8 };
@@ -85,27 +89,28 @@ export function crowd({ center: [lat, lon], reach }, others) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = join(dirname(fileURLToPath(import.meta.url)), "../.."), only = process.argv[2]?.replace(/^places\/|\/$/g, ""), json = (f) => JSON.parse(readFileSync(f, "utf8"));
   const dirs = (p) => readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-  const maps = [...dirs(join(root, "places")).flatMap((c) => dirs(join(root, "places", c)).map((n) => [`${c}/${n}`, join(root, "places", c, n)])), ...Object.entries(json(join(root, "examples/links.json"))).map(([id, f]) => [id, join(root, f)])]
-    .filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => ({ id, folder, place: json(join(folder, "place.json")) }));
-  const touch = ({ place: a }, { place: b }) => { const both = a.reach + b.reach; return Math.abs(a.center[0] - b.center[0]) * METERS < both && Math.abs(a.center[1] - b.center[1]) * wide(a.center[0]) < both; };
-  const read = (m) => (m.survey ??= surveyOf(m.place, json(join(m.folder, "scene.json"))));
-  let pairs = 0;
-  maps.sort((a, b) => a.id.localeCompare(b.id));
-  for (const [i, a] of maps.entries()) for (const b of maps.slice(i + 1)) {
-    if (!touch(a, b) || (only && a.id !== only && b.id !== only)) continue;
-    pairs++;
+  const links = json(join(root, "examples/links.json"));
+  const maps = [...dirs(join(root, "places")).flatMap((c) => dirs(join(root, "places", c)).map((n) => [`${c}/${n}`, join(root, "places", c, n)])), ...Object.entries(links).map(([id, f]) => [id, join(root, f)])]
+    .filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => ({ ...json(join(folder, "place.json")), id, folder, link: id in links }));
+  if (only && !maps.some((m) => m.id === only)) throw new Error(`Unknown place: ${only}`);
+  const { reports } = prepareNeighbors(maps, json(join(root, "examples/shared-decks.json")), only);
+  const read = (m) => (m.survey ??= surveyOf(m, json(join(m.folder, "scene.json"))));
+  for (const { a, b, terrain, water, roads: streets, decks, trees, warnings } of reports) {
     const { ground, bridges, roads } = compare(read(a), read(b)), name = `${a.id} + ${b.id}`, bad = [];
     if (ground > LIMITS.ground) bad.push("the ground is at different heights");
     if (bridges > LIMITS.bridges) bad.push("bridges are at different heights");
     if (roads !== null && roads < LIMITS.roads) bad.push("wide roads don't line up");
     const known = bad.length === 1 && bridges > LIMITS.bridges && bridges <= KNOWN[name]?.bridges ? KNOWN[name].why : null;
     console.log(`${bad.length ? (known ? "!" : "✗") : "✓"} ${name}: ground ${ground?.toFixed(1) ?? "-"} m apart, bridges ${bridges?.toFixed(1) ?? "none shared"}${bridges === null ? "" : " m apart"}, wide roads ${roads === null ? "none shared" : `${Math.round(roads * 100)}% on both`}${bad.length ? `. ${known ? `Known: ${known}` : bad.join(", ")}` : ""}`);
-    if (bad.length && !known) process.exitCode = 1;
+    const trip = await checkTrips(a, b);
+    console.log(`  Shared: ${streets} roads, ${decks} decks, ${terrain} ground samples, ${water} shoreline outlines, ${trees} trees. ${trip.trips} trips. ${trip.route ?? ""}`);
+    for (const warning of [...warnings, ...trip.warnings]) console.log(`  ! ${warning}`);
+    if ((bad.length && !known) || trip.trips !== 2) process.exitCode = 1;
   }
   for (const m of maps) {
     if (only && m.id !== only) continue;
-    const { near, at } = crowd(m.place, maps.filter((o) => o !== m && touch(m, o)).map((o) => ({ id: o.id, center: o.place.center, reach: o.place.reach })));
+    const { near, at } = crowd(m, maps.filter((o) => o !== m && touch(m, o)));
     if (near.length > DRAWN) console.log(`! ${m.id}: ${near.length} neighbors are close to ${at.map((n) => n.toFixed(4)).join(", ")}, and the map draws ${DRAWN} at once. ${near.slice(DRAWN).join(" and ")} may be left out there until someone comes closer.`);
   }
-  console.log(pairs ? `${pairs} pairs of neighbors.` : "No neighbors overlap here.");
+  console.log(reports.length ? `${reports.length} pairs of neighbors.` : "No neighbors overlap here.");
 }

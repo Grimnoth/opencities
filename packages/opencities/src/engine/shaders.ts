@@ -300,6 +300,9 @@ export const flatFragment = /* glsl */ `
       // Fine grain up close, where the photo runs out of detail.
       float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
       real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
+      #ifdef CITY_EDGE
+      seen *= 1.0 - 0.25 * cityEdge;
+      #endif
       c = mix(c, real, seen * (uColor.g > uColor.r * 1.05 ? 1.0 : uTown));
     }
     #endif
@@ -415,6 +418,10 @@ export const terrainFragment = /* glsl */ `
     dry = max(dry, wall);
     #endif
     c = mix(c, mix(mix(real, uWaterColor, 0.6), real, dry), uPhoto * mix(uTown, 0.4 + 0.6 * uTown, max(1.0 - dry, smoothstep(1.02, 1.12, plain.g / max(plain.r, 0.001)))));
+    #ifdef CITY_EDGE
+    // Leave detail on land, but let the shared water color replace unrelated photographs.
+    c = mix(c, mix(uWaterColor, plain.rgb, dry), cityEdge * (1.0 - 0.75 * dry));
+    #endif
     // Snow settles on land.
     c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.8 * dry);
     // Slopes that face the sun are brighter, which is what makes a hill look like one.

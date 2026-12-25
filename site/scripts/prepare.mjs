@@ -9,7 +9,8 @@ import { area, project } from "../../packages/opencities/src/builder/geo.mjs";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
 import { STREAMED } from "../../packages/opencities/src/streamed.mjs";
 import { PHOTO_BANDS } from "../../packages/opencities/src/engine/scenery-format.mjs";
-import { shareDecks } from "./shared-decks.mjs";
+import { buildingsOf, prepareNeighbors } from "./continuity.mjs";
+import { touch } from "../../packages/opencities/src/engine/overlap.mjs";
 import { prepareScenery } from "./scenery.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), ".."), root = join(site, ".."), from = join(root, "places");
@@ -51,22 +52,22 @@ if (preview) for (const file of [join(example, "index.html"), join(example, "tri
 rmSync(preview ? output : to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
 // The viewer's own code divides a map into squares, so the site and the viewer always agree.
-const { outputFiles: [engine] } = await build({ stdin: { contents: 'export { cut } from "./squares.ts"; export { applyEdits, howKnown, flatten } from "./data.ts"; export { STYLES } from "./styles.ts";', resolveDir: join(site, "../packages/opencities/src/engine"), loader: "ts" }, bundle: true, format: "esm", platform: "node", write: false });
-const { cut, applyEdits, howKnown, flatten, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(engine.contents).toString("base64")}`);
+const { outputFiles: [engine] } = await build({ stdin: { contents: 'export { cut } from "./squares.ts"; export { applyEdits, howKnown } from "./data.ts"; export { STYLES } from "./styles.ts";', resolveDir: join(site, "../packages/opencities/src/engine"), loader: "ts" }, bundle: true, format: "esm", platform: "node", write: false });
+const { cut, applyEdits, howKnown, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(engine.contents).toString("base64")}`);
 const integrity = (data) => `sha256-${createHash("sha256").update(data).digest("base64")}`;
 const list = [], credits = {}, works = {};
 // GitHub usernames ignore capitals, so the same person always lands on one line.
 const credit = (user, place, kind) => { const u = (credits[user.toLowerCase()] ??= { user, places: {} }), p = (u.places[place] ??= {}); p[kind] = (p[kind] ?? 0) + 1; return p; };
 /** Every contributed building and where its map is. A building on two maps, such as a bridge tower, looks the same on both. */
 const shaped = source.filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => {
-  const { center, reach } = json(join(folder, "place.json")), dir = join(folder, "buildings");
-  return { id, center, reach, buildings: existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => json(join(dir, f))) : [] };
+  const { center, reach, tunnels, photos, preferred } = json(join(folder, "place.json"));
+  return { id, folder, center, reach, tunnels, photos, preferred, link: isLink(id), buildings: buildingsOf(folder) };
 });
 const spans = json(join(root, "examples/shared-decks.json"));
 for (const { places } of spans) {
   if (!Array.isArray(places) || places.length !== 2 || places[0] === places[1] || (!preview && places.some((id) => !shaped.some((s) => s.id === id)))) throw new Error(`Invalid shared deck pair: ${places}`);
 }
-const touch = (a, b) => { const both = (a.reach + b.reach) / 111320; return Math.abs(a.center[0] - b.center[0]) < both && Math.abs(a.center[1] - b.center[1]) * Math.cos(a.center[0] * Math.PI / 180) < both; };
+const { layers } = prepareNeighbors(shaped, spans);
 for (const [id, folder] of source) {
   // A place that is still being built has no place.json yet.
   if (!existsSync(join(folder, "place.json"))) continue;
@@ -80,7 +81,10 @@ for (const [id, folder] of source) {
   const edits = { buildings: Object.fromEntries(read("buildings").map((b) => [b.id, b])), businesses: read("businesses") };
   const own = Object.keys(edits.buildings).length, raw = readFileSync(join(folder, "scene.json")), data = JSON.parse(raw.toString("utf8"));
   // Draw and drive on the same road in both the squares and the whole-map fallback.
-  const scene = shareDecks(id, data, flatten(place.center), spans) ? JSON.stringify(data) : raw;
+  const shared = layers.get(id);
+  layers.delete(id);
+  const scene = shared ? JSON.stringify(Object.assign(data, shared.scene)) : raw;
+  if (shared?.trees) writeFileSync(join(target, "trees.bin"), shared.trees);
   if (scene !== raw) writeFileSync(join(target, "scene.json"), scene);
   const near = shaped.filter((s) => s.id !== id && s.buildings.length && touch(s, place)).flatMap((s) => s.buildings);
   if (near.length) {
@@ -113,7 +117,7 @@ for (const [id, folder] of source) {
   // The map needs only the names and heights of a park's sights.
   if (existsSync(join(folder, "sights.json"))) writeFileSync(join(target, "sights.json"), JSON.stringify({ sights: Object.fromEntries(Object.entries(json(join(folder, "sights.json")).sights).map(([k, { kind, name, at, height, elevation, names }]) => [k, { kind, name, at, height, elevation, names }])) }));
   // On the site, trees and photos still load whole. By tiles, Philadelphia lost its distant woods and sharp ground.
-  const scenery = preview ? await prepareScenery(target, existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : null,
+  const scenery = preview ? await prepareScenery(target, existsSync(join(target, "trees.bin")) ? readFileSync(join(target, "trees.bin")) : null,
     place.photos ? PHOTO_BANDS.map((n) => join(folder, `${n}.webp`)) : null) : undefined;
   const squares = { made, spots, ...(stream && { stream, baseIntegrity: integrity(baseText), sceneIntegrity: integrity(scene), scenery }) };
   writeFileSync(join(target, "place.json"), JSON.stringify({ ...place, squares }));
