@@ -1,3 +1,4 @@
+import { heightsOf } from "../../packages/opencities/src/builder/refresh.mjs";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFileSync } from "node:fs";
@@ -72,4 +73,18 @@ test("a flat map cannot prove a crossing 20 meters above the same local road", a
   const a = { ...map("a", 0, 1200, scene), elevation: 181 };
   const b = { ...map("b", 1400, 1200, scene), elevation: 201 };
   assert.equal((await checkTrips(a, b)).kind, "geographic");
+});
+
+test("moving the Bay approach moves its supports and leaves other posts in place", () => {
+  const link = readMap("connector/bay-bridge"), oakland = readMap("us/oakland");
+  const source = read(links[link.id] + "/scene.json");
+  const { layers } = prepareNeighbors([link, oakland], read("examples/shared-decks.json"));
+  const scene = layers.get(link.id).scene, posts = scene.posts ?? source.posts;
+  const before = heightsOf(source.decks), after = heightsOf(scene.decks);
+  for (const [i, [x, y, height]] of source.posts.entries()) {
+    const old = before(x / 2, y / 2, height / 2), top = after(x / 2, y / 2, height / 2);
+    if (old === top) assert.deepEqual(posts[i], source.posts[i]);
+    else if (old !== null && top !== null && Math.abs(old - height / 2) < 0.1)
+      assert.ok(Math.abs(posts[i][2] / 2 - top) <= 0.025, `support at ${posts[i][2] / 2}, deck at ${top}`);
+  }
 });

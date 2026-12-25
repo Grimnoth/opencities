@@ -1,3 +1,4 @@
+import { heightsOf } from "../../packages/opencities/src/builder/refresh.mjs";
 import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -65,17 +66,29 @@ export function joinTrees(a, b) {
   return trees;
 }
 
+// A support stores its own copy of the deck height. Use the same nearest
+// level and rounding as the road survey, keeping unrelated posts untouched.
+function supportHeights({ decks, posts }) {
+  if (!posts?.length || !decks?.length) return [];
+  const up = heightsOf(decks);
+  return posts.map(([x, y, z]) => {
+    const height = up(x / 2, y / 2, z / 2);
+    return height === null ? null : Math.round(height * 20) / 10;
+  });
+}
+
 /** Read only neighboring surveys. Keep the shared layers until each map is cut,
  * leaving source files, measured overrides and isolated cities alone. */
 export function prepareNeighbors(maps, spans, only) {
   const layers = new Map(), reports = [];
   const read = (m) => {
     if (!layers.has(m.id)) {
-      const { roads, decks, hills, peaks, water, land, islands, inland } = json(join(m.folder, "scene.json"));
+      const { roads, decks, posts, hills, peaks, water, land, islands, inland } = json(join(m.folder, "scene.json"));
       const file = join(m.folder, "trees.bin"), border = join(m.folder, "border.json");
       const trees = existsSync(file) ? readFileSync(file) : null;
       if (trees && trees.length % 6) throw new Error(`${m.id}: incomplete tree row`);
-      layers.set(m.id, { ...m, buildings: m.buildings ?? buildingsOf(m.folder), scene: { roads, decks, hills, peaks, water, land, islands, inland }, trees,
+      layers.set(m.id, { ...m, buildings: m.buildings ?? buildingsOf(m.folder), scene: { roads, decks, posts, hills, peaks, water, land, islands, inland }, trees,
+        supports: supportHeights({ decks, posts }),
         border: !m.link && existsSync(border) ? json(border).rings : undefined });
     }
     return layers.get(m.id);
@@ -92,6 +105,11 @@ export function prepareNeighbors(maps, spans, only) {
     if (!!a.photos !== !!b.photos) warnings.push("Only one map has aerial photos. Check the change at the edge.");
     reports.push({ a, b, ...land, ...roads, trees, warnings });
   }
-  for (const m of layers.values()) shareDecks(m.id, m.scene, flatten(m.center), spans, zeroOf(m.scene.hills, m));
+  for (const m of layers.values()) {
+    shareDecks(m.id, m.scene, flatten(m.center), spans, zeroOf(m.scene.hills, m));
+    supportHeights(m.scene).forEach((height, i) => {
+      if (height !== null && m.supports[i] !== null && m.supports[i] !== height) m.scene.posts[i][2] = height;
+    });
+  }
   return { layers, reports };
 }
