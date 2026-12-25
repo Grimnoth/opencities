@@ -125,3 +125,12 @@ test("summing a reversed road in the opposite order cannot lose its endpoint", (
   assert.deepEqual(b.scene.roads[0].slice(0, 3), [8, 200, 1]);
   assert.deepEqual(b.scene.roads[0].slice(-2), [-169, 0]);
 });
+
+test("a flat map's elevation counts when matching a bridge with a hilly neighbor", () => {
+  const a = map("a", 181), b = map("b", 161);
+  line(a, 9, [[-150, 0, 191], [150, 0, 191]]);
+  line(b, 9, [[-150, 0.5, 192], [150, 0.5, 192]]);
+  a.elevation = 181;
+  delete a.scene.hills;
+  assert.equal(joinRoads(a, b).decks, 1);
+});

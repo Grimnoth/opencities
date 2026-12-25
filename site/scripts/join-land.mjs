@@ -1,4 +1,5 @@
 // Build-time reconciliation in meters east and north of each map's center.
+import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { insideOf, METERS } from "../../packages/opencities/src/builder/geo.mjs";
 
 const MAX_HEIGHT = 8, SHORE = 2, BIN = 64;
@@ -41,8 +42,8 @@ function clearance(p, a, b) {
   return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
 }
 
-function gridOf(hills) {
-  const { half, across, low = 0, steps } = hills, cell = 2 * half / (across - 1);
+function gridOf(hills, low) {
+  const { half, across, steps } = hills, cell = 2 * half / (across - 1);
   let height = 0;
   const heights = Float64Array.from(steps, (step) => (height += step));
   const point = (col, row) => [col * cell - half, half - row * cell];
@@ -91,11 +92,11 @@ function joinTerrain(a, b, thirdDepth, warnings) {
     if (a.scene.hills || b.scene.hills) warnings.push(`${a.scene.hills ? b.id : a.id} has no surveyed height grid. Check height sources before matching terrain.`);
     return 0;
   }
-  const grids = [gridOf(a.scene.hills), gridOf(b.scene.hills)];
+  const grids = [a, b].map((m) => gridOf(m.scene.hills, zeroOf(m.scene.hills, m)));
   let total = 0, large = 0, highest = 0, worst;
   for (const [map, other, own, peer] of [[a, b, ...grids], [b, a, ...grids.toReversed()]]) {
     const { heights, point, across, cell, half } = own;
-    const low = map.scene.hills.low ?? 0, otherLow = other.scene.hills.low ?? 0;
+    const low = zeroOf(map.scene.hills, map), otherLow = zeroOf(other.scene.hills, other);
     const [left, bottom, right, top] = bounds(map, other, half, peer.half);
     const [cols, rows] = [[left + half, right + half], [half - top, half - bottom]].map(([lo, hi]) => [Math.ceil(lo / cell), Math.floor(hi / cell)]);
     const weights = guarded(map, own), next = heights.slice();

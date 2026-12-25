@@ -1,3 +1,4 @@
+import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { METERS, middle, project } from "../../packages/opencities/src/builder/geo.mjs";
 import { createAreaWindow, inside, within } from "../../packages/opencities/src/engine/area-window.ts";
 import { worldOf } from "../../packages/opencities/src/engine/explore/collide.ts";
@@ -33,7 +34,7 @@ function surfaces(map, kind) {
     .map(([width, ...line]) => [width, ...line.filter((_, i) => i % stride < 2)]);
   const index = roadsOf(roads), ground = groundOf(map.scene.hills);
   const world = deck && worldOf([], ground, segment ?? []);
-  const low = map.scene.hills?.low ?? 0;
+  const low = zeroOf(map.scene.hills, map);
   return {
     lines: roads.map(([width, ...line]) => {
       const points = Array.from({ length: line.length / 2 }, (_, i) => {

@@ -7,6 +7,7 @@ import { build } from "esbuild";
 import sharp from "sharp";
 import { area, project } from "../../packages/opencities/src/builder/geo.mjs";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
+import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { STREAMED } from "../../packages/opencities/src/streamed.mjs";
 import { PHOTO_BANDS } from "../../packages/opencities/src/engine/scenery-format.mjs";
 import { buildingsOf, prepareNeighbors } from "./continuity.mjs";
@@ -60,8 +61,8 @@ const list = [], credits = {}, works = {};
 const credit = (user, place, kind) => { const u = (credits[user.toLowerCase()] ??= { user, places: {} }), p = (u.places[place] ??= {}); p[kind] = (p[kind] ?? 0) + 1; return p; };
 /** Every contributed building and where its map is. A building on two maps, such as a bridge tower, looks the same on both. */
 const shaped = source.filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => {
-  const { center, reach, tunnels, photos, preferred } = json(join(folder, "place.json"));
-  return { id, folder, center, reach, tunnels, photos, preferred, link: isLink(id), buildings: buildingsOf(folder) };
+  const { center, reach, elevation, tunnels, photos, preferred } = json(join(folder, "place.json"));
+  return { id, folder, center, reach, elevation, tunnels, photos, preferred, link: isLink(id), buildings: buildingsOf(folder) };
 });
 const spans = json(join(root, "examples/shared-decks.json"));
 for (const { places } of spans) {
@@ -94,13 +95,13 @@ for (const [id, folder] of source) {
   writeFileSync(join(target, "edits.json"), JSON.stringify(edits));
   // A road through a hill: latitude, longitude and meters above the sea at each end.
   if (place.tunnels && !preview) {
-    const [lat, lon] = place.center, low = data.hills.low ?? 0, spot = ([a, b, up]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - a) * 111320, up - low];
+    const [lat, lon] = place.center, low = zeroOf(data.hills, place), spot = ([a, b, up]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - a) * 111320, up - low];
     data.hills.tunnels = place.tunnels.map(({ from, to, ...rest }) => ({ from: spot(from), to: spot(to), ...rest }));
   }
   // The map in squares, so the first view opens before the rest arrives.
   const facts = existsSync(join(folder, "facts.json")) ? json(join(folder, "facts.json")) : {};
   const stream = preview || STREAMED.has(place.id);
-  const { base, spots, rows } = cut(applyEdits(data, edits, place.center), STYLES[place.style]?.tiles, (id) => howKnown(id, facts, edits), stream);
+  const { base, spots, rows } = cut(applyEdits(data, edits, place.center), place.center, STYLES[place.style]?.tiles, (id) => howKnown(id, facts, edits), stream);
   const baseText = JSON.stringify(base), hash = createHash("sha256");
   const files = [["base", baseText], ...spots.map((spot) => {
     const text = JSON.stringify(rows.get(spot.key));

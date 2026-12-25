@@ -66,3 +66,10 @@ test("the Bay and Delaware crossings agree without any hand-entered elevations",
     assert.ok(trip.gap < 0.0001, trip.route);
   }
 });
+
+test("a flat map cannot prove a crossing 20 meters above the same local road", async () => {
+  const scene = { roads: [[14, -2400, 0, 2400, 0]] };
+  const a = { ...map("a", 0, 1200, scene), elevation: 181 };
+  const b = { ...map("b", 1400, 1200, scene), elevation: 201 };
+  assert.equal((await checkTrips(a, b)).kind, "geographic");
+});

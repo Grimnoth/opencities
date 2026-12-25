@@ -117,3 +117,13 @@ test("does not change maps without a shared area", () => {
   assert.deepEqual(joinLand(a, b), { terrain: 0, water: 0, warnings: [] });
   assert.deepEqual([a, b], before);
 });
+
+test("a legacy height grid uses the place elevation when it has no low", () => {
+  const a = map("a", 0, { hills: hills(181, 191) });
+  const b = map("b", 100, { hills: hills(189, 193) });
+  a.elevation = 181;
+  delete a.scene.hills.low;
+  assert.ok(joinLand(a, b).terrain > 0);
+  assert.equal(height(a, 15) + a.elevation, 192);
+  assert.equal(height(b, 5), 192);
+});

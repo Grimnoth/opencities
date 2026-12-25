@@ -1,4 +1,5 @@
 // Match the open map's centerlines because generated scene rows don't carry way IDs.
+import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { METERS, simplify } from "../../packages/opencities/src/builder/geo.mjs";
 import { matches } from "./shared-decks.mjs";
 
@@ -82,7 +83,7 @@ function commonFrame(a) {
   return {
     world,
     forMap(map) {
-      const [x, y] = world(map.center), k = w / wide(map.center[0]), low = map.scene?.hills?.low ?? 0, r = map.reach;
+      const [x, y] = world(map.center), k = w / wide(map.center[0]), low = zeroOf(map.scene?.hills, map), r = map.reach;
       return {
         box: [x - r * k, y - r, x + r * k, y + r],
         read: ([e, n, h = 0]) => [x + e * k / 2, y + n / 2, low + h / 2],

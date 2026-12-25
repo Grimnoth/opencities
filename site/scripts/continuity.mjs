@@ -1,3 +1,4 @@
+import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import { join } from "node:path";
@@ -91,6 +92,6 @@ export function prepareNeighbors(maps, spans, only) {
     if (!!a.photos !== !!b.photos) warnings.push("Only one map has aerial photos. Check the change at the edge.");
     reports.push({ a, b, ...land, ...roads, trees, warnings });
   }
-  for (const m of layers.values()) shareDecks(m.id, m.scene, flatten(m.center), spans);
+  for (const m of layers.values()) shareDecks(m.id, m.scene, flatten(m.center), spans, zeroOf(m.scene.hills, m));
   return { layers, reports };
 }
