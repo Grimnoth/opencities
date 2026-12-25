@@ -312,9 +312,10 @@ export function joinRoads(a, b, spans = []) {
   const others = [...(a.others ?? []), ...(b.others ?? [])].map((map) => frame.forMap(map).box);
   for (const kind of ["roads", "decks"]) {
     const one = linesOf(a, frameA, kind, box, spans, frame.world), two = linesOf(b, frameB, kind, box, spans, frame.world), near = index(two, box);
-    if (kind === "decks") {
+    if (kind === "decks" && ((a.link && a.preferred) || (b.link && b.preferred))) {
       if (a.link && a.preferred) result.decks += linkJoins(a, one, near, frame, frameA, frameB, others);
-      else if (b.link && b.preferred) result.decks += linkJoins(b, two, index(one, box), frame, frameB, frameA, others);
+      else result.decks += linkJoins(b, two, index(one, box), frame, frameB, frameA, others);
+      continue;
     }
     const matches = new Map(), counts = new Map();
     for (const line of one) for (const other of near(line)) {

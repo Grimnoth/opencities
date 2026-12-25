@@ -104,3 +104,14 @@ test("a third map's coverage is left untouched", () => {
   assert.equal(heightAt(a, 0, 0), 20);
   assert.equal(heightAt(b, 0, 0), 22);
 });
+
+test("a joining road keeps its own grade away from the handoff, even where both surveys overlap", () => {
+  const a = map("a"), b = map("b");
+  a.link = true;
+  a.preferred = [geo(-200, -30), geo(-200, 30), geo(200, 30), geo(200, -30)];
+  line(a, 9, [[-120, 0, 20], [120, 0, 20]]);
+  line(b, 9, [[-120, 0, 22], [120, 0, 22]]);
+  const before = structuredClone([a.scene.decks, b.scene.decks]);
+  joinRoads(a, b);
+  assert.deepEqual([a.scene.decks, b.scene.decks], before);
+});
