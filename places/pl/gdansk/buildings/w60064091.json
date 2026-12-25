@@ -1,0 +1,30 @@
+{
+  "id": "w60064091",
+  "name": "Green Gate",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 27.7,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/60064091",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map said 0.1 m. The ridge is at 24 m, and the gables on the walls reach 27.7 m. Their width and colors are drawn by eye.",
+  "sections": [
+    {"outline":[[54.3479096,18.6553865],[54.3478557,18.655348],[54.3478108,18.6555484],[54.3478018,18.6555716],[54.3477749,18.6557103],[54.3477973,18.6557257],[54.3478243,18.6557489],[54.3478647,18.655587]],"top":24,"roof":"gable","roofHeight":6,"windows":"auto","wall":"#e1c5b7","roofColor":"#cf9d88"},
+    {"outline":[[54.3480084,18.6558722],[54.3480623,18.6559108],[54.3480758,18.6558568],[54.3480983,18.6557643],[54.3481028,18.6557489],[54.3480444,18.6557103]],"top":24,"roof":"gable","roofHeight":6,"windows":"auto","wall":"#e1c5b7","roofColor":"#cf9d88"},
+    {"outline":[[54.3478243,18.6557489],[54.3478512,18.6557643],[54.3480084,18.6558722],[54.3480444,18.6557103],[54.3478647,18.655587]],"base":6,"top":24,"roof":"gable","roofHeight":9,"windows":"auto","wall":"#e1c5b7","roofColor":"#cf9d88"},
+    {"outline":[[54.3478647,18.655587],[54.3478108,18.6555484],[54.3478018,18.6555716],[54.3477749,18.6557103],[54.3477973,18.6557257],[54.3478243,18.6557489]],"top":24,"roof":"gable","roofHeight":9,"ridge":"short","windows":"auto","wall":"#e1c5b7","roofColor":"#cf9d88"},
+    {"outline":[[54.3480084,18.6558722],[54.3480623,18.6559108],[54.3480758,18.6558568],[54.3480983,18.6557643],[54.3481028,18.6557489],[54.3480444,18.6557103]],"top":24,"roof":"gable","roofHeight":9,"ridge":"short","windows":"auto","wall":"#e1c5b7","roofColor":"#cf9d88"},
+    {"outline":[[54.3479096,18.6556178],[54.3478692,18.6557797],[54.3479635,18.6558414],[54.3479995,18.6556795]],"base":6,"top":24,"roof":"gable","roofHeight":6,"windows":"auto","wall":"#e1c5b7","roofColor":"#cf9d88"},
+    {"outline":[[54.3479545,18.6556487],[54.3479141,18.6558028],[54.3479186,18.6558105]],"top":6,"windows":"none","wall":"#ffffff","roofColor":"#b4573a"},
+    {"outline":[[54.3479995,18.6556795],[54.347959,18.6558414],[54.3479635,18.6558414]],"top":6,"windows":"none","wall":"#ffffff","roofColor":"#b4573a"},
+    {"outline":[[54.3479239,18.6556245],[54.3479212,18.6556359],[54.3479895,18.6556834],[54.3479922,18.655672]],"base":17,"top":27.6,"roof":"gable","roofHeight":9.6,"ridge":"short","windows":"none","wall":"#b98d72","roofColor":"#b4573a"},
+    {"outline":[[54.3478884,18.6557742],[54.3478856,18.6557856],[54.3479539,18.6558331],[54.3479566,18.6558217]],"base":17,"top":27.6,"roof":"gable","roofHeight":9.6,"ridge":"short","windows":"none","wall":"#b98d72","roofColor":"#b4573a"},
+    {"outline":[[54.3480902,18.6557618],[54.3480604,18.6558873],[54.3480671,18.6558919],[54.3480969,18.6557665]],"base":17,"top":27.6,"roof":"gable","roofHeight":9.6,"ridge":"short","windows":"none","wall":"#b98d72","roofColor":"#b4573a"}
+  ]
+}

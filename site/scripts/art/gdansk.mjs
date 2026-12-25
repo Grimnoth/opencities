@@ -1,6 +1,6 @@
 // Landmarks of Gdańsk, drawn in code: the tower of the Museum of the Second World War, the medieval Crane (Żuraw), the Westerplatte Monument and the European Solidarity Centre as 3D models, and the Main Town Hall and St. Mary's Church as sections.
 // Shapes and heights are measured from GUGiK's open surface model (NMPT, 0.5 m, read December 25, 2026). Plans follow OpenStreetMap. What a scan can't see, such as openings and undersides, is drawn by eye from openly licensed photos.
-// Run with: node site/scripts/art/gdansk.mjs, after every `npm run new` for Gdańsk. To draw only some: node site/scripts/art/gdansk.mjs museum crane westerplatte solidarity hall mary heights
+// Run with: node site/scripts/art/gdansk.mjs, after every `npm run new` for Gdańsk. To draw only some: node site/scripts/art/gdansk.mjs museum crane westerplatte solidarity hall mary heights measured
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,7 +9,7 @@ import { ShapeUtils, Vector2 } from "three";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
-const { cos, sin, PI, max, min } = Math, PLACE = "places/pl/gdansk", BY = "pablo-mano", DAY = "2026-12-25";
+const { cos, sin, PI, max, min } = Math, PLACE = "places/pl/gdansk", BY = "pablo-mano", DAY = "2026-12-25", DAY2 = "2026-12-26";
 const LASER = "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/", COMMONS = "https://commons.wikimedia.org/wiki/Category:", WIKI = "https://pl.wikipedia.org/wiki/", AERIAL = "https://commons.wikimedia.org/wiki/File:Bazylika_Mariacka,_widok_z_drona.jpg", TILES = "#b4573a";
 /** A spot on Poland's grid, in meters east and north, as "lat, lon". */
 const spot = (east, north) => fromGrid(east, north).reverse().map((v) => v.toFixed(6)).join(", ");
@@ -215,6 +215,50 @@ function mary() {
   save({ id, name: "St. Mary's Church", by: BY, shapeSources: ["https://www.openstreetmap.org/way/46426385", LASER, AERIAL], notes: "The walls, roofs and tower are OpenStreetMap's own sections, with their colors changed to brick and tile. The six slim spires stand where GUGiK's open surface model has them, with its heights. Their widths, and where the brick ends and the green metal begins, are drawn by eye. No height is given, because sources disagree on what they measure.", sections });
 }
 
+/** Buildings whose height or shape on the map disagreed with the scan. Each was checked by itself in GUGiK's 0.5 m surface model, flown between May and October 2024, against the ground around it. */
+function measured() {
+  const from = "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it.", way = (id) => `https://www.openstreetmap.org/way/${id.slice(1)}`;
+  const fix = (id, name, height, notes, sections, source = LASER, more = []) => save({ id, name, by: BY, ...(height && { facts: { height: { value: height, source, checked: DAY2 } } }), shapeSources: [way(id), LASER, ...more], notes, sections });
+  /** Turns meters along and across a building into a spot. `east` and `north` are its middle on Poland's grid, and `turn` is how far its long side is turned from east toward north. */
+  const frame = (east, north, turn) => { const a = (turn * PI) / 180; return (ring) => ring.map(([u, v]) => fromGrid(east + u * cos(a) - v * sin(a), north + u * sin(a) + v * cos(a)).reverse()); };
+  const rect = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], ring = (r, u = 0, v = 0, n = 8) => Array.from({ length: n }, (_, i) => [u + r * cos(((i + 0.5) * 2 * PI) / n), v + r * sin(((i + 0.5) * 2 * PI) / n)]);
+
+  // The map's own sections, 3 m higher, with the three tall gables that stand on the walls.
+  let at = frame(477623.7, 720483.1, -22.4); const gate = fromMap("w60064091"), gable = (r) => ({ outline: at(r), base: 17, top: 27.6, roof: "gable", roofHeight: 9.6, ridge: "short", windows: "none", wall: "#b98d72", roofColor: TILES });
+  fix("w60064091", "Green Gate", 27.7, `${from} The map said 0.1 m. The ridge is at 24 m, and the gables on the walls reach 27.7 m. Their width and colors are drawn by eye.`, [...gate.parts.map((p) => ({ ...gate.section(p), ...(p.top === 21 && { top: 24 }), ...(!p.wall && { wall: "#b98d72" }), ...(!p.roofColor && { roofColor: TILES }) })), gable(rect(-0.7, 0.1, -3.4, 4.8)), gable(rect(9.8, 10.6, -3.4, 4.8)), gable(rect(0.6, 9.4, 17.1, 17.9))]);
+
+  // A steep hipped roof: a gable between two pyramids whose slopes match it.
+  at = frame(477081.8, 720553.6, 36.66); const old = { windows: "none", wall: "#8d5140", roofColor: TILES };
+  fix("w372264341", "Baszta Narożna", 24.4, `${from} The map said 1 m, which is only the low remains beside the tower. The eaves are at 17 m. Colors are typical for the city's brick towers.`, [{ outline: at([[5.2, 5], [-3, 3.1], [-3.9, 1.9], [-3.3, 0.2], [-6.4, -0.6], [-7.4, -3.6], [-6.4, -5.6], [-4.5, -6.4], [-1.8, -5.3], [5.2, -2.5]]), top: 1.2, ...old, roofColor: "#9a8f84" }, { outline: at(rect(5.2, 12.4, -1.8, 11.2)), top: 17, ...old }, { outline: at(rect(5.2, 12.4, 1.8, 7.6)), base: 17, top: 24.4, roof: "gable", roofHeight: 7.3, ridge: "short", ...old }, ...[[-1.8, 5.4], [4, 11.2]].map(([a, b]) => ({ outline: at(rect(5.2, 12.4, a, b)), base: 17, top: 24.4, roof: "pointed", roofHeight: 7.3, ...old }))]);
+
+  const small = JSON.parse(readFileSync(`${PLACE}/scene.json`, "utf8")).buildings.find((b) => b[0] === "w611781301").slice(2), { center: [LAT, LON] } = JSON.parse(readFileSync(`${PLACE}/place.json`, "utf8")), KX = 111320 * cos((LAT * PI) / 180);
+  fix("w611781301", "T-1866", 4, `${from} The map gives it four floors, which belong to the taller building beside it.`, [{ outline: Array.from({ length: small.length / 2 }, (_, i) => [LAT + small[i * 2 + 1] / 2 / 111320, LON + small[i * 2] / 2 / KX].map((v) => Math.round(v * 1e7) / 1e7)), top: 4, windows: "none" }]);
+
+  at = frame(476266.3, 723168, 33.94);
+  fix("w151584184", "Former Northern Shipyard offices", 31.6, `${from} The map drew one block of seven floors. It is a long bent tower on a wide low base. The tower's edge is at 28.6 m, and frames on its roof reach 31.6 m, which are left out.`, [{ outline: at(rect(-27.9, 27.9, -48.8, 49)), top: 9.6, windows: "bands" }, { outline: at(rect(-22, -2, 21, 48.5)), base: 9.6, top: 12.9, windows: "none" }, { outline: at([[-19.3, -54.6], [-4.4, -54.6], [-4.4, -12], [6, -12], [6, -6.5], [18.9, -6.5], [18.9, 54.4], [4.5, 54.4], [4.5, 7], [-19.3, 7]]), top: 28.6, windows: "bands" }]);
+
+  at = frame(476479.6, 724787.7, 35.41);
+  fix("w95389246", "Izba Administracji Skarbowej", 15.4, `${from} The map drew all of it four floors high, but only the western wing is. Its roof is at 13.5 m, and small vents reach 15.4 m, which are left out.`, [{ outline: at(rect(-29.3, 2, -10.4, 2)), top: 13.5, windows: "separate" }, { outline: at([[2, -5.8], [6.4, -5.9], [6.3, -0.4], [31, -0.8], [31.1, 10.7], [0.8, 11], [0.8, 2], [2, 2]]), top: 4.5, windows: "separate" }, { outline: at(rect(-29.2, -10.6, 2, 3.5)), top: 4, windows: "none" }]);
+
+  at = frame(471683.8, 728203.9, -14.76);
+  fix("w142169291", "Hala Widowiskowo-Sportowa AWFiS", 15.9, `${from} The map gives it one floor of 4 m. The hall's roof slopes from 8 m at the walls to 15.5 m, with low wings around it.`, [{ outline: at(rect(-25, 24.6, -42, 12)), top: 15.5, roof: "gable", roofHeight: 7.5, windows: "none" }, { outline: at(rect(-31.8, -25, -44, 12)), top: 4.3, windows: "bands" }, { outline: at([[-29.2, 12], [25.3, 12], [25.3, 17.8], [21.6, 17.8], [21.6, 23.4], [23, 23.4], [23, 30], [22, 33], [16.4, 33], [11.6, 30], [11.6, 28.6], [4.9, 28.6], [4.9, 25.5], [-9.4, 25.5], [-13.2, 24.4], [-13.2, 22.3], [-29.2, 22.3]]), top: 4.8, windows: "bands" }]);
+
+  at = frame(480293.4, 726238.3, 22.2); const WHITE = "#e4e5e2", NAVY = "#5b7bb0", BLACK = "#2d3032", oct = (r, base, top, wall, more = {}) => ({ outline: at(ring(r, -1.8, 0)), base, top, windows: "none", wall, roofColor: BLACK, ...more });
+  fix("w262213450", "Kapitanat Portu Północnego", 61, "The map drew only its two-floor offices. The tower stands in the notch of their outline, and GUGiK's 2024 surface model shows it there, about as tall as published, but too blurred to measure its parts. The control room's width follows that model. An article puts it 50 to 56 m up: https://www.trojmiasto.pl/wiadomosci/Kapitanat-Portu-Gdansk-Port-Polnocny-n161565.html. The rest of its shape and its colors are drawn by eye from the photo.", [{ outline: at([[8.2, -12.4], [8.2, 12.5], [-4.8, 12.5], [-5, 2.9], [1.5, 2.9], [1.5, -2.9], [-4.6, -2.9], [-4.8, -12.4]]), top: 7.5, windows: "separate", wall: WHITE }, { outline: at(rect(-4.7, 1.2, -2.8, 2.8)), top: 47, windows: "none", wall: NAVY, roofColor: NAVY }, oct(6.6, 45.5, 48, WHITE), oct(7.3, 48, 50.5, WHITE, { windows: "bands" }), oct(7.8, 50.5, 55.2, WHITE, { windows: "bands" }), oct(8.4, 55.2, 56, BLACK), oct(2.4, 56, 58, BLACK), oct(0.25, 58, 61, "#c9ccca")], "https://en.wikipedia.org/wiki/Gda%C5%84sk_Port_P%C3%B3%C5%82nocny_Lighthouse", ["https://commons.wikimedia.org/wiki/File:Gda%C5%84sk,_Kapitanat_Portu_-_Port_P%C3%B3%C5%82nocny_-_fotopolska.eu_(304857).jpg"]);
+
+  at = frame(472390.3, 725967.1, 29.96);
+  fix("w88488458", "Biblioteka Główna UG", 25.8, `${from} The map said 14 m. The roof is flat at 22.6 m, with three raised skylights. Its plan is a little wider at the south end than the map's, and vents up to 25.8 m are left out.`, [{ outline: at([[-25, -30], [25.4, -30], [22, 55.2], [-20.4, 55.2]]), top: 22.6, windows: "bands" }, ...[[29, 37], [13, 21], [-2.5, 5.8]].map(([a, b]) => ({ outline: at(rect(-7.8, 9, a, b)), base: 22.6, top: 24.6, windows: "none" }))]);
+
+  at = frame(476389.4, 723917.1, 42.56);
+  fix("w92119906", "Dwór Młyniska", 14.6, `${from} The map gives it one floor of 4 m. The eaves are at 9.2 m and the ridge at 13 m, with two chimneys. Two attic bays are drawn from the scan.`, [{ outline: at(rect(-6.1, 6.1, -9.4, 9.3)), top: 13, roof: "gable", roofHeight: 3.8, windows: "separate", roofColor: TILES }, { outline: at(rect(-6.1, -2.2, -2, 1.6)), top: 11.6, windows: "separate", roofColor: TILES }, ...[-2.6, 2].map((v) => ({ outline: at(rect(-0.6, 0.6, v - 0.6, v + 0.6)), base: 12, top: 14.6, windows: "none", wall: "#8d5140" }))]);
+
+  at = frame(474371.4, 723738, -35.15);
+  fix("w168136128", "Apartment tower", 0, `${from} OpenStreetMap's 55 m is right for the tower, but the map drew its low wings just as tall. They are 8.2 m.`, [{ outline: at(rect(-4.4, 13.7, 4.4, 37.2)), top: 55, windows: "separate" }, { outline: at([[-21.3, 11], [-4.4, 11], [-4.4, 24.4], [-21.3, 23.7]]), top: 8.2, windows: "bands" }, { outline: at([[-3.6, 4.4], [-3.2, -15.8], [6.7, -15.8], [6.8, -20.5], [8.3, -20.5], [8.3, -42.6], [7.1, -42.6], [7.2, -54.2], [16.6, -54], [16.5, -42.4], [14.7, -42.4], [14.7, -20.5], [15.8, -20.4], [15.7, -8.8], [14, -8.6], [14, 4.4]]), top: 8.2, windows: "bands" }]);
+
+  at = frame(473013.6, 727109.8, 0); const plain = { windows: "none", wall: "#c9c4ba", roofColor: "#8e9290" };
+  fix("w435610195", "Church bell tower", 0, `${from} OpenStreetMap's 83 m is right for the tip, but the map drew a column that tall. The shaft ends at 57.4 m, and a slim spire with a cross stands on it. Colors are typical.`, [{ outline: at(ring(3.4)), top: 57.4, ...plain }, { outline: at(ring(2.3, 0, 0.2)), base: 57.4, top: 78, roof: "pointed", roofHeight: 20.6, ...plain }, { outline: at(rect(-0.25, 0.25, -0.05, 0.45)), base: 70, top: 83, ...plain }, { outline: at(rect(-0.25, 0.25, -1.9, 2.3)), base: 80.6, top: 81.2, ...plain }]);
+}
+
 /** Published heights for the two landmarks that are 3D models. */
 function heights() {
   save({ id: "r6808053", name: "Museum of the Second World War", by: BY, facts: { height: { value: 40.51, source: `${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku`, checked: DAY } } });
@@ -229,4 +273,4 @@ for (const [k, make] of Object.entries(MODELS)) {
   console.log(`${k}: ${Math.round([...s.sets.values()].reduce((n, l) => n + l.length / 9, 0))} triangles at ${at}`);
   console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes], { encoding: "utf8" }).trim());
 }
-for (const [k, make] of Object.entries({ hall, mary, heights })) if (!asked.length || asked.includes(k)) make();
+for (const [k, make] of Object.entries({ hall, mary, heights, measured })) if (!asked.length || asked.includes(k)) make();

@@ -1,0 +1,28 @@
+{
+  "id": "w262213450",
+  "name": "Kapitanat Portu Północnego",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 61,
+      "source": "https://en.wikipedia.org/wiki/Gda%C5%84sk_Port_P%C3%B3%C5%82nocny_Lighthouse",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/262213450",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+    "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk,_Kapitanat_Portu_-_Port_P%C3%B3%C5%82nocny_-_fotopolska.eu_(304857).jpg"
+  ],
+  "notes": "The map drew only its two-floor offices. The tower stands in the notch of their outline, and GUGiK's 2024 surface model shows it there, about as tall as published, but too blurred to measure its parts. The control room's width follows that model. An article puts it 50 to 56 m up: https://www.trojmiasto.pl/wiadomosci/Kapitanat-Portu-Gdansk-Port-Polnocny-n161565.html. The rest of its shape and its colors are drawn by eye from the photo.",
+  "sections": [
+    {"outline":[[54.399724,18.6965454],[54.3999309,18.6963989],[54.3998863,18.6962138],[54.3998058,18.6962674],[54.3998281,18.69636],[54.3997799,18.6963941],[54.399759,18.6963072],[54.3996794,18.6963603]],"top":7.5,"windows":"separate","wall":"#e4e5e2"},
+    {"outline":[[54.3997595,18.6963052],[54.3997797,18.6963892],[54.3998263,18.6963563],[54.399806,18.6962723]],"top":47,"windows":"none","wall":"#5b7bb0","roofColor":"#5b7bb0"},
+    {"outline":[[54.3998346,18.696402],[54.399852,18.6963301],[54.3998347,18.6962582],[54.3997928,18.6962283],[54.3997508,18.696258],[54.3997334,18.6963299],[54.3997507,18.6964019],[54.3997927,18.6964317]],"base":45.5,"top":48,"windows":"none","wall":"#e4e5e2","roofColor":"#2d3032"},
+    {"outline":[[54.3998391,18.6964096],[54.3998583,18.6963301],[54.3998392,18.6962506],[54.3997928,18.6962175],[54.3997464,18.6962504],[54.3997271,18.6963299],[54.3997463,18.6964095],[54.3997927,18.6964425]],"base":48,"top":50.5,"windows":"bands","wall":"#e4e5e2","roofColor":"#2d3032"},
+    {"outline":[[54.3998423,18.6964151],[54.3998628,18.6963301],[54.3998423,18.6962451],[54.3997928,18.6962098],[54.3997432,18.696245],[54.3997226,18.6963299],[54.3997431,18.6964149],[54.3997926,18.6964502]],"base":50.5,"top":55.2,"windows":"bands","wall":"#e4e5e2","roofColor":"#2d3032"},
+    {"outline":[[54.3998461,18.6964216],[54.3998682,18.6963301],[54.3998462,18.6962386],[54.3997928,18.6962006],[54.3997394,18.6962384],[54.3997172,18.6963299],[54.3997393,18.6964215],[54.3997926,18.6964595]],"base":55.2,"top":56,"windows":"none","wall":"#2d3032","roofColor":"#2d3032"},
+    {"outline":[[54.399808,18.6963562],[54.3998143,18.6963301],[54.399808,18.6963039],[54.3997927,18.696293],[54.3997775,18.6963038],[54.3997711,18.69633],[54.3997774,18.6963561],[54.3997927,18.696367]],"base":56,"top":58,"windows":"none","wall":"#2d3032","roofColor":"#2d3032"},
+    {"outline":[[54.3997943,18.6963327],[54.399795,18.69633],[54.3997943,18.6963273],[54.3997927,18.6963262],[54.3997911,18.6963273],[54.3997905,18.69633],[54.3997911,18.6963327],[54.3997927,18.6963339]],"base":58,"top":61,"windows":"none","wall":"#c9ccca","roofColor":"#2d3032"}
+  ]
+}
