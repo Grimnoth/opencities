@@ -833,7 +833,7 @@
 "w179019194":{"name":"Bosmanat","height":3.9,"use":"office"},
 "w179351348":{"name":"Wydział Filologiczny UG - Neofilologia","height":16,"use":"university"},
 "w179749641":{"name":"Zielone Jabłuszko","use":"retail"},
-"w179780270":{"name":"Solidarity Museum (European Solidarity Centre)","height":20.8,"use":"commercial","website":"https://www.ecs.gda.pl/","wikidata":"Q534403"},
+"w179780270":{"name":"European Solidarity Centre","use":"commercial","website":"https://www.ecs.gda.pl/","wikidata":"Q534403"},
 "w179804128":{"name":"Pizzeria u Skrzypka","height":6.3,"use":"retail"},
 "w179834780":{"name":"150A","height":9.6,"use":"retail"},
 "w179834784":{"name":"86B","use":"garages"},
