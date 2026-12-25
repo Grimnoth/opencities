@@ -209,6 +209,19 @@ What we learned:
 
 #### When people can't get from one city to the next
 
+**Adding a neighboring place or changing a crossing?**
+
+1. Let the two maps overlap by at least a kilometer around the border. If the maps cannot reach each other, add a joining area to `examples/links.json` to cover the gap.
+2. `npm run new` checks the neighbors automatically. After measuring heights or changing roads, run `npm run neighbors -- us/camden` with your place's ID. Run `npm run neighbors` to check every pair before the PR.
+3. Read [what the build shares across a border](#what-the-build-shares-across-a-border). Inspect the reported crossings and follow up on each warning. If the check found only a geographic crossing, find and test a real street before claiming that people can walk or drive across.
+4. Add a drag test for the pair in `site/scripts/check-regions.mjs`. Use the same starting point, clicks and drags as a visitor. With the site running, run `node site/scripts/check-regions.mjs`.
+5. Try both directions yourself. Drag the ordinary map across, then walk, drive and fly across. Try a slow download and look back at the trees, water, buildings and traffic. Check the live site in a browser that visited before the change too.
+6. Include the neighbor report, routes and results in the PR. Fix warnings or explain each remaining one. A passing sample cannot certify every route.
+
+A place can have any number of neighbors. The check warns when more than three are close to one spot. Only the three closest in view are drawn, so the farthest may be missing until someone moves closer.
+
+**Troubleshooting a crossing**
+
 In December 2026, nobody could drag the map from Philadelphia to Camden, though every automatic test passed. This is what went wrong, so it doesn't happen again.
 
 | What people saw | Root cause | What we changed |
@@ -221,18 +234,12 @@ In December 2026, nobody could drag the map from Philadelphia to Camden, though 
 
 **Why the tests missed it:** they started on the bridge, with someone already roaming, in an empty browser. Real visitors start on the ordinary map, and some have been here before.
 
-**When you add a neighbor, or change how maps join:**
-
-1. Let the two maps overlap by at least a kilometer around the border, and run `npm run neighbors`. It also says when a place has more than three neighbors close to one spot. A place can have any number, and the three closest in view are drawn, so the farthest may be missing there until someone comes closer.
-2. With the site running, run `node site/scripts/check-regions.mjs`. Add a "drag the map" line for the new pair. Each trip must start where a visitor does and use real clicks and drags.
-3. Try it by hand both ways: drag the ordinary map across, then roam across.
-4. Try the live site in a browser that visited before the change, not only in a new one.
-5. When someone says it doesn't work, first do exactly what they did, in their browser if you can. Ask whether they were on the ordinary map or roaming.
-6. Never let browsers keep a file for long if it lists other files or places. Only files named after their content, such as those in `squares/`, can be kept for good.
+- When someone says it doesn't work, first do exactly what they did, in their browser if you can. Ask whether they were on the ordinary map or roaming.
+- Never let browsers keep a file for long if it lists other files or places. Only files named after their content, such as those in `squares/`, can be kept for good.
 
 ### What the build shares across a border
 
-Run `npm run neighbors -- us/camden` with your place's ID. The first line for each pair compares the original surveys. The next line counts the changes the site makes and prints two handoff locations and the height difference there. A small median for a whole map can hide a bad step on one street.
+The first line for each pair in the neighbor report compares the original surveys. The next line counts the changes the site makes and prints two handoff locations and the height difference there. A small median for a whole map can hide a bad step on one street.
 
 - The site works from the original maps on every build. It applies the same corrections before writing the whole map and the smaller squares. The viewer still opens each city independently.
 - All height comparisons use the same `zeroOf` as the viewer, including a flat map’s `elevation`. Ground roads keep their intersections. Raised roads with a unique match share a profile in meters above sea level, even when the two maps use different ground zeros or trace the road in opposite directions. The ends join the existing roads. At a joining area's preferred boundary the build can match a shorter straight section. Surveyed rows in `examples/shared-decks.json` take priority.
@@ -242,7 +249,7 @@ Run `npm run neighbors -- us/camden` with your place's ID. The first line for ea
 
 **Follow the warnings.** Start at the printed coordinates. Check the source coverage, ground zero, road width and level. Rebuild stale roads with `npm run roads -- places/us/camden` using your folder. Correct bad borders or missing coverage before adding an override. Recheck after a new survey. Never edit a generated scene or raise a limit to hide a mismatch.
 
-Before sending the PR, follow the trips above in the viewer too. Walk, drive and fly both ways. Try a slow download and look back at the trees, water, buildings and traffic. Include the report, any exceptions and the routes you tried. A passing sample cannot certify every route.
+Use the [crossing checklist](#when-people-cant-get-from-one-city-to-the-next) to verify the result in the viewer and report it in the PR.
 
 ### One bridge on two maps
 

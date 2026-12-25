@@ -17,7 +17,7 @@ Accuracy comes first: **if you can't find a source for a fact, leave it out.**
 | --- | --- |
 | `npm install` | Set up. Needs Node 22 or later |
 | `npm run dev` | Open the site at http://localhost:3517. Run it again after changing files in `places/` |
-| `npm run new -- "Portland, Maine"` | Build a place from open map data |
+| `npm run new -- "Portland, Maine"` | Build a place from open map data and check its neighbors. Follow the [crossing checklist](BUILDING.md#when-people-cant-get-from-one-city-to-the-next) before opening a PR |
 | `npm run measure -- places/us/boston` | Replace estimated heights with a public laser scan. US only, and right after `npm run new` |
 | `npm run roads -- places/us/boston` | Read a place's roads again, with overpasses and interchanges at the right heights. `npm run new` already does this |
 | `npm run landmark -- places/us/boston model.glb` | Put your own 3D model on the map, with full detail up close. See "Add a 3D model of a landmark" |
@@ -183,8 +183,6 @@ npm run new -- "Portland, Maine"
 npm run new -- "Yosemite National Park" --at "Yosemite Village"
 npm run new -- "Kyoto, Japan" --reach 3000
 ```
-
-`npm run new` checks the neighbors automatically. After measuring or changing roads, run `npm run neighbors -- us/portland` with your place's ID. Follow “What the build shares across a border” in `BUILDING.md`. Check the reported crossings in both directions, resolve or explain each warning and include the results in the PR. A geographic fallback needs a separate check on the street.
 
 - **What qualifies:** towns of 5,000 people or more, college towns, and national or major protected parks, in any country. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
