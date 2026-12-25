@@ -115,3 +115,13 @@ test("a joining road keeps its own grade away from the handoff, even where both 
   joinRoads(a, b);
   assert.deepEqual([a.scene.decks, b.scene.decks], before);
 });
+
+test("summing a reversed road in the opposite order cannot lose its endpoint", () => {
+  const a = map("a"), b = map("b");
+  a.center = b.center = [0, 0];
+  a.scene.roads = [[8, -400, 0, 400, 0]];
+  b.scene.roads = [[8, 200, 1, 1, 2, -65, 2, -169, 0]];
+  assert.equal(joinRoads(a, b).roads, 1);
+  assert.deepEqual(b.scene.roads[0].slice(0, 3), [8, 200, 1]);
+  assert.deepEqual(b.scene.roads[0].slice(-2), [-169, 0]);
+});

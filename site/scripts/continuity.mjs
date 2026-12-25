@@ -40,8 +40,10 @@ export function joinTrees(a, b) {
   for (let i = 0; i < b.trees.length; i += 6) {
     const point = [b.center[0] + b.trees.readInt16LE(i + 2) / 222640, b.center[1] + b.trees.readInt16LE(i) / (2 * wide)];
     const [x, y] = flat(point);
+    if (Math.max(Math.abs(x), Math.abs(y)) > 2 * a.reach + 1.01) continue;
     const near = [];
     for (let u = Math.ceil(x - 1.01); u <= x + 1.01; u++) for (let v = Math.ceil(y - 1.01); v <= y + 1.01; v++) {
+      if (u < -32768 || u > 32767 || v < -32768 || v > 32767) continue;
       const j = index.get(key(u, v));
       if (j === undefined) continue;
       near.push(j);

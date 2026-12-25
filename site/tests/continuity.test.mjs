@@ -42,3 +42,11 @@ test("two conflicting landmarks cannot silently switch halfway through a buildin
   const b = { buildings: [{ id: "w1", sections: [{ top: 47 }] }] };
   assert.match(checkBuildings(a, b).join(" "), /w1/);
 });
+
+test("a tree projected outside the other grid cannot alias one 32,768 meters away", () => {
+  const a = map("a", 0, 0, 12000), b = map("b", 0, 17000, 12000);
+  a.trees = Buffer.from(new Int16Array([1, -20000, 90]).buffer);
+  b.trees = Buffer.from(new Int16Array([0, 11536, 98]).buffer);
+  assert.equal(joinTrees(a, b), 0);
+  assert.equal(a.trees.readInt16LE(4), 90);
+});

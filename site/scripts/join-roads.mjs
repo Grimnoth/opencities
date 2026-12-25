@@ -219,7 +219,11 @@ function patch(match, a, b, frameA, frameB, raised) {
       edited.push({ at, point: line.points[i], raw: (reverse ? b.raw[b.raw.length - 1 - i] : line.raw[i]) });
     }
     edited.sort((p, q) => p.at - q.at || Number(!p.raw) - Number(!q.raw));
-    const kept = edited.filter((p, i) => !i || p.at - edited[i - 1].at > EPS);
+    const kept = [];
+    for (const point of edited) {
+      if (!kept.length || point.at - kept.at(-1).at > EPS) kept.push(point);
+      else if (point.raw) kept[kept.length - 1] = point;
+    }
     if (raised && kept.some(({ at, point }, i) => {
       if (!i || at < from || kept[i - 1].at > to) return false;
       const previous = kept[i - 1], old = position(line, at), oldPrevious = position(line, previous.at);
@@ -242,7 +246,7 @@ function patch(match, a, b, frameA, frameB, raised) {
     } else {
       compact = [kept[0]];
       let start = 0;
-      for (let i = 1; i < kept.length; i++) if (kept[i].raw) {
+      for (let i = 1; i < kept.length; i++) if (kept[i].raw || i === kept.length - 1) {
         const run = kept.slice(start, i + 1), selected = new Set(simplify(run.map(({ point }) => point), 0.05));
         compact.push(...run.slice(1).filter(({ point }) => selected.has(point)));
         start = i;
