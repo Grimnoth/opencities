@@ -1,0 +1,233 @@
+{
+  "id": "pl/gdansk",
+  "name": "Gdańsk",
+  "region": "Pomeranian Voivodeship",
+  "country": "Poland",
+  "names": {
+    "zh": {
+      "name": "格但斯克",
+      "region": "波美拉尼亚省"
+    },
+    "es": {
+      "name": "Gdansk",
+      "region": "Voivodato de Pomerania"
+    },
+    "fr": {
+      "name": "Dantzig",
+      "region": "Voïvodie de Poméranie"
+    },
+    "ja": {
+      "name": "グダニスク",
+      "region": "ポモージェ県"
+    },
+    "de": {
+      "name": "Danzig",
+      "region": "Woiwodschaft Pommern"
+    },
+    "pt": {
+      "name": "Danzigue",
+      "region": "Voivodia da Pomerânia"
+    },
+    "it": {
+      "name": "Danzica",
+      "region": "voivodato della Pomerania"
+    },
+    "ko": {
+      "name": "그단스크",
+      "region": "포모제주"
+    },
+    "hi": {
+      "name": "डांस्क",
+      "region": "पोमरेनियन वोइवोडीशिप"
+    },
+    "pl": {
+      "name": "Gdańsk",
+      "region": "województwo pomorskie"
+    },
+    "ru": {
+      "name": "Гданьск",
+      "region": "Поморское воеводство"
+    },
+    "he": {
+      "name": "גדנסק",
+      "region": "פומורסקיה"
+    },
+    "fi": {
+      "name": "Gdańsk",
+      "region": "Pommerin voivodikunta"
+    },
+    "ar": {
+      "name": "غدانسك",
+      "region": "محافظة بوميرانيا"
+    },
+    "id": {
+      "name": "Gdańsk",
+      "region": "Voivodat Pomorskie"
+    },
+    "tr": {
+      "name": "Gdańsk",
+      "region": "Pomeranya Voyvodalığı"
+    },
+    "vi": {
+      "name": "Gdańsk",
+      "region": "województwo pomorskie"
+    },
+    "ne": {
+      "name": "Gdańsk",
+      "region": "województwo pomorskie"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.365,
+    18.63
+  ],
+  "reach": 7200,
+  "population": 461531,
+  "populationSource": "https://www.openstreetmap.org/relation/1553098",
+  "qualifies": "Gdańsk has about 461,531 people.",
+  "osm": "relation/1553098",
+  "wikidata": "Q1792",
+  "style": "gdansk",
+  "maintainers": [
+    "pablo-mano"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 53063,
+    "drawn": 37440,
+    "recorded": 31179,
+    "floors": 2130,
+    "guessed": 4131,
+    "sections": 2232,
+    "bridges": 523,
+    "trees": 60542,
+    "mappedTrees": 8979
+  },
+  "relief": 147,
+  "built": "2026-12-25",
+  "added": "2026-12-25",
+  "view": {
+    "at": [
+      54.3503,
+      18.6543
+    ],
+    "facing": 35,
+    "distance": 470,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      54.3483,
+      18.65415
+    ],
+    "facing": 290
+  },
+  "landmarks": [
+    {
+      "id": "w46426385",
+      "name": "St. Mary's Church",
+      "names": {
+        "zh": "圣玛利亚教堂",
+        "es": "Basílica de Santa María",
+        "fr": "Église Sainte-Marie de Gdańsk",
+        "ja": "聖マリア教会",
+        "de": "Marienkirche zu Danzig",
+        "it": "Basilica di Santa Maria",
+        "ko": "성모 승천 대성당",
+        "pl": "Bazylika konkatedralna Wniebowzięcia Najświętszej Maryi Panny w Gdańsku",
+        "ru": "Церковь Девы Марии",
+        "he": "בזיליקת מריה הקדושה",
+        "fi": "Mariankirkko",
+        "ar": "كنيسة القديسة مريم",
+        "id": "Gereja Santa Maria, Gdańsk"
+      }
+    },
+    {
+      "id": "w96702317",
+      "name": "The Crane (Żuraw)",
+      "names": {
+        "zh": "格但斯克起重机",
+        "es": "Grúa medieval de Gdansk",
+        "fr": "Grue médiévale de Gdańsk",
+        "de": "Krantor",
+        "ko": "브라마 주라프",
+        "pl": "Brama Żuraw w Gdańsku",
+        "ru": "Ворота-кран",
+        "fi": "Stary Żuraw"
+      }
+    },
+    {
+      "id": "w179780270",
+      "name": "European Solidarity Centre",
+      "names": {
+        "zh": "欧洲团结工会中心",
+        "es": "Centro Europeo de Solidarność",
+        "fr": "Centre de la solidarité européenne",
+        "de": "Europäisches Zentrum der Solidarność",
+        "it": "Centro Europeo Solidarność",
+        "ko": "유럽 연대 센터",
+        "pl": "Europejskie Centrum Solidarności",
+        "ru": "Европейский центр Солидарности",
+        "he": "מרכז הסולידריות האירופי",
+        "vi": "Trung tâm Đoàn kết Châu Âu"
+      }
+    },
+    {
+      "id": "r6808053",
+      "name": "Museum of the Second World War",
+      "names": {
+        "zh": "第二次世界大战博物馆",
+        "fr": "Musée de la Seconde Guerre mondiale de Gdańsk",
+        "ja": "第二次世界大戦博物館",
+        "de": "Museum des Zweiten Weltkriegs in Danzig",
+        "it": "Museo della Seconda Guerra Mondiale di Danzica",
+        "ko": "제2차 세계 대전 박물관",
+        "pl": "Muzeum II Wojny Światowej w Gdańsku",
+        "ru": "Музей Второй мировой войны в Гданьске",
+        "ar": "متحف الحرب العالمية الثانية في غدانسك",
+        "vi": "Bảo tàng về Thế chiến II"
+      }
+    },
+    {
+      "id": "n463564935",
+      "name": "Westerplatte Monument",
+      "wikidata": "Q825098",
+      "names": {
+        "zh": "西盘半岛纪念碑",
+        "ja": "ヴェステルプラッテ記念碑",
+        "de": "Westerplatte-Denkmal",
+        "ko": "해안수비대 기념비",
+        "pl": "Pomnik Obrońców Wybrzeża",
+        "ru": "Памятник защитникам побережья",
+        "vi": "Đài tưởng niệm Những người lính bảo vệ bờ biển ở Westerplatte"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Główny Urząd Geodezji i Kartografii (GUGiK), 3D building models LoD1 2024, edited by OpenCities",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/",
+      "used": "Heights of buildings that the map has no height for, from a 2024 laser scan"
+    },
+    {
+      "name": "Główny Urząd Geodezji i Kartografii (GUGiK), surface model (NMPT), edited by OpenCities",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "used": "Shapes and heights of the Museum of the Second World War, the Crane, the Westerplatte Monument and the Main Town Hall's spire"
+    }
+  ]
+}

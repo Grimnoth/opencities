@@ -10,6 +10,12 @@ import { plateau, plateauGround } from "./plateau.mjs";
 import { doubtful, polandBlocks } from "./poland.mjs";
 import { rioGround, rioPieces, setbacks, unmapped } from "./rio.mjs";
 
+/** A Polish city, by its county number and the year of the survey's laser scan. */
+const surveyedFromTheAir = (county, flown) => ({
+  bare: 40, outlines: (box, say) => polandBlocks([county], box, say), doubt: (tags, m) => doubtful(tags, m, flown), middle: true,
+  source: { name: "Główny Urząd Geodezji i Kartografii (GUGiK), 3D building models LoD1 2024, edited by OpenCities", license: "Free for any use, with the source named", url: "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/", used: `Heights of buildings that the map has no height for, from a ${flown} laser scan` },
+});
+
 /** Each entry covers a box of [south, west, north, east], and gives heights in meters by the city's own building number, which the map records in `tag`. */
 export const CITIES = [
   {
@@ -94,10 +100,10 @@ export const CITIES = [
   { box: [1.15, 103.59, 1.48, 104.1], bare: true },
   // Warsaw. The world's heights put a false hill of 13 m under the Palace of Culture. The Old Town stands on the edge of a real 25 m slope, so only towers are taken out, not its four-story houses.
   // The laser heights are the middle of each roof, so `middle` keeps them out of the panel of a church or a pitched roof, whose top is higher.
-  {
-    box: [52.09, 20.85, 52.37, 21.28], bare: 40, outlines: (box, say) => polandBlocks(["1465"], box, say), doubt: doubtful, middle: true,
-    source: { name: "Główny Urząd Geodezji i Kartografii (GUGiK), 3D building models LoD1 2024, edited by OpenCities", license: "Free for any use, with the source named", url: "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/", used: "Heights of buildings that the map has no height for, from a 2023 laser scan" },
-  },
+  { box: [52.09, 20.85, 52.37, 21.28], ...surveyedFromTheAir("1465", 2023) },
+  // Gdańsk, up to its borders on land and out into the bay. The county number and the box are from the survey office's own service (https://uldk.gugik.gov.pl, read December 25, 2026).
+  // Only towers are taken out of the ground here too, because the city climbs from the sea to a real edge of hills.
+  { box: [54.27, 18.42, 54.59, 19.08], ...surveyedFromTheAir("2261", 2024) },
   // Tel Aviv, Kfar Saba and the cities between them. The world's heights put a false hill of 112 m under the Azrieli Center, on a coast that is nearly flat.
   { box: [31.98, 34.7, 32.26, 35.0], bare: 40 },
   // Honolulu climbs from the beach into the Koʻolau Range, which goes on past the map's edge. The map lacks most houses in neighborhoods such as Kaimukī.
