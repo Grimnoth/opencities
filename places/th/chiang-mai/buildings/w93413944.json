@@ -1,0 +1,92 @@
+{
+ "id": "w93413944",
+ "name": "Viharn Luang of Wat Chedi Luang",
+ "by": "MrBigleg",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/93413944",
+  "https://commons.wikimedia.org/wiki/File:Temple_du_grand_stupa_royal_Wat_Chedi_Luang_1.jpg"
+ ],
+ "notes": "The outline is the map's, made straight, without the narrow east porch. The highest point is the map's 17.6 m. The split of the roof into a middle and two sides, the lower ends and the colors are estimated from the photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     18.786878,
+     98.9870326
+    ],
+    [
+     18.7868915,
+     98.9876447
+    ],
+    [
+     18.7870927,
+     98.9876398
+    ],
+    [
+     18.7870792,
+     98.9870277
+    ]
+   ],
+   "top": 11,
+   "roofHeight": 5,
+   "roof": "gable",
+   "wall": "#e4dfd2",
+   "roofColor": "#7a3b2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.786923,
+     98.9870362
+    ],
+    [
+     18.7869363,
+     98.9876389
+    ],
+    [
+     18.7870477,
+     98.9876361
+    ],
+    [
+     18.7870344,
+     98.9870335
+    ]
+   ],
+   "base": 7,
+   "top": 15.6,
+   "roofHeight": 6.6,
+   "roof": "gable",
+   "wall": "#c9a24c",
+   "roofColor": "#7a3b2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.7869248,
+     98.9871169
+    ],
+    [
+     18.7869345,
+     98.9875582
+    ],
+    [
+     18.7870459,
+     98.9875555
+    ],
+    [
+     18.7870361,
+     98.9871141
+    ]
+   ],
+   "base": 7,
+   "top": 17.6,
+   "roofHeight": 6.6,
+   "roof": "gable",
+   "wall": "#c9a24c",
+   "roofColor": "#7a3b2c",
+   "windows": "none"
+  }
+ ]
+}

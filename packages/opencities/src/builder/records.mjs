@@ -88,16 +88,36 @@ export const CITIES = [
   },
   // Milford Sound, in New Zealand's Fiordland. The laser scan covers the village and the valleys to the east.
   { box: MILFORD, ground: milfordGround, groundSource: COUNTRY, whole: true, roofs: milfordRoofs, source: SCAN },
+  // Pattaya. Khao Phra Tamnak, the hill between its two beaches, is real, so only towers are taken out of the world's heights. More than half of the map is sea, which would otherwise make the hill count as flat.
+  // The map lacks many houses inland, so Overture's outlines fill them in. They have no heights, so each gets the usual one for its size.
+  {
+    box: [12.8, 100.75, 13.02, 101.0], bare: 40, hilly: true, outlines: overturePieces, houses: unmapped,
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
   // Bariloche stands on a lake in the Andes, with Cerro Otto inside its map. The world's heights are fine there, because it has few tall buildings.
   // The map lacks most houses uphill, so Overture's outlines fill them in. They have no heights, so each gets the usual one for its size.
   {
     box: [-41.35, -71.85, -40.95, -71.1], outlines: overturePieces, houses: unmapped, mountains: true,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
+  // Hua Hin, a long beach town below a few steep hills. The map lacks about half of its houses.
+  {
+    box: [12.4, 99.8, 12.7, 100.1], outlines: overturePieces, houses: unmapped, hilly: true,
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
   // Singapore shares no bare ground heights or building heights that fit this project's license, so tall buildings are taken out of the world's.
   { box: [1.15, 103.59, 1.48, 104.1], bare: true },
+  // Chiang Mai stands on a plain 310 m above the sea, and its map climbs Doi Suthep, which goes on past the edge. Only towers are taken out of the world's heights, so the mountain's temples keep their ground.
+  { box: [18.7, 98.85, 18.88, 99.08], bare: 40, mountains: true },
   // Bangkok stands on a river plain 1 to 2 m above the sea. The world's heights hold the tops of its towers, which look like hills.
   { box: [13.48, 100.32, 13.98, 100.95], bare: true, flat: true },
+  // Nan, in a valley among forested hills. The map lacks most of its houses.
+  {
+    box: [18.7, 100.7, 18.85, 100.84], outlines: overturePieces, hilly: true,
+    // Inside the temples that are drawn by hand, the outlines that computers found are the same halls and chedis again.
+    houses: (pieces, taken) => unmapped(pieces.filter(({ ring: [[x, y]] }) => ![[18.7743, 100.7713, 18.7749, 100.772], [18.7578, 100.7914, 18.7586, 100.7921], [18.7759, 100.7718, 18.7766, 100.7725], [18.7692, 100.7502, 18.7701, 100.7512], [18.7747, 100.7688, 18.7751, 100.7694]].some(([s, w, n, e]) => y > s && y < n && x > w && x < e)), taken),
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
   // Dubai's urban coast is nearly flat; inland sand dunes and sea depth otherwise trip terrain mode and blur wide-map streets.
   { box: [24.95, 55.05, 25.4, 55.55], bare: true, flat: true },
   // Warsaw. The world's heights put a false hill of 13 m under the Palace of Culture. The Old Town stands on the edge of a real 25 m slope, so only towers are taken out, not its four-story houses.
@@ -147,6 +167,11 @@ export const CITIES = [
         return Math.hypot((y - lat) * ky, (x - lon) * kx) > 18;
       });
     },
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
+  // Ayutthaya, an island between three rivers on a plain 2 to 5 m above the sea. The world's heights hold treetops and towers, which look like hills. The map lacks many of its houses.
+  {
+    box: [14.27, 100.48, 14.45, 100.66], bare: true, flat: true, outlines: overturePieces, houses: unmapped,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
 ];
