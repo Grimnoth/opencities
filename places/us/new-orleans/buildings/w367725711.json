@@ -1,0 +1,148 @@
+{
+ "id": "w367725711",
+ "name": "New Orleans Marriott",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 137,
+   "source": "https://www.skyscrapercenter.com/city/new-orleans",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/367725711",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. The main roof is at about 130 m in the scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9523026,
+     -90.0673825
+    ],
+    [
+     29.9523205,
+     -90.067367
+    ],
+    [
+     29.9523115,
+     -90.0673514
+    ],
+    [
+     29.9527607,
+     -90.0669419
+    ],
+    [
+     29.9527607,
+     -90.066916
+    ],
+    [
+     29.9529943,
+     -90.0667034
+    ],
+    [
+     29.9531829,
+     -90.0669782
+    ],
+    [
+     29.9530392,
+     -90.067113
+    ],
+    [
+     29.9530616,
+     -90.0671544
+    ],
+    [
+     29.9532098,
+     -90.0670197
+    ],
+    [
+     29.9534389,
+     -90.0673514
+    ],
+    [
+     29.9527292,
+     -90.0679942
+    ],
+    [
+     29.9526888,
+     -90.0679268
+    ],
+    [
+     29.9526754,
+     -90.0679372
+    ],
+    [
+     29.9524957,
+     -90.067678
+    ],
+    [
+     29.9524777,
+     -90.0676987
+    ],
+    [
+     29.9523969,
+     -90.0675795
+    ],
+    [
+     29.9524238,
+     -90.0675536
+    ]
+   ],
+   "top": 23.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9528909,
+     -90.0671078
+    ],
+    [
+     29.9524238,
+     -90.0675329
+    ],
+    [
+     29.952316,
+     -90.067367
+    ],
+    [
+     29.9527787,
+     -90.0669471
+    ]
+   ],
+   "top": 130.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9527467,
+     -90.0671732
+    ],
+    [
+     29.9525131,
+     -90.0673858
+    ],
+    [
+     29.9524592,
+     -90.0673028
+    ],
+    [
+     29.9526905,
+     -90.0670929
+    ]
+   ],
+   "base": 129.5,
+   "top": 137,
+   "wall": "#cfcfca",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "w88488458",
+  "name": "Biblioteka Główna UG",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 25.8,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/88488458",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map said 14 m. The roof is flat at 22.6 m, with three raised skylights. Its plan is a little wider at the south end than the map's, and vents up to 25.8 m are left out.",
+  "sections": [
+    {"outline":[[54.3966471,18.5745118],[54.3968757,18.5751822],[54.3975216,18.5744745],[54.3973292,18.5739106]],"top":22.6,"windows":"bands"},
+    {"outline":[[54.397183,18.5742819],[54.3972592,18.5745053],[54.3973213,18.5744431],[54.3972451,18.5742197]],"base":22.6,"top":24.6,"windows":"none"},
+    {"outline":[[54.3970588,18.5744063],[54.3971351,18.5746297],[54.3971971,18.5745675],[54.3971209,18.5743441]],"base":22.6,"top":24.6,"windows":"none"},
+    {"outline":[[54.3969385,18.5745268],[54.3970148,18.5747502],[54.3970792,18.5746857],[54.397003,18.5744622]],"base":22.6,"top":24.6,"windows":"none"}
+  ]
+}

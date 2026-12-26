@@ -1,13 +1,14 @@
 // Everything after the decision to merge: merges a reviewed pull request, pushes, waits for the deploy, checks the live pages and cleans up.
 //   npm run finish -- 67
-//   npm run finish -- 67 --thanks thanks.md       also posts this comment, once the live pages work
+//   npm run finish -- 67 --thanks thanks.md       posts this comment instead of the usual thank-you, once the live pages work
 //   npm run finish -- 67 --trailer "Key: value"   a line for the end of the merge's message, as often as needed
-// Only the owner can push to main. Run it again if it stops halfway: it goes on from where it was.
+// Only the people in "Who can merge" in docs/reviewing.md can push to main. Run it again if it stops halfway: it goes on from where it was.
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { changesOf } from "./findings.mjs";
 import { checks, mergeOf, must, REPO, run } from "./pull-request.mjs";
+import { thank } from "./thank.mjs";
 
 const SITE = "https://opencities.dev", HOUR = 3600_000, stop = (m) => { console.error(m); process.exit(1); }, wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
 const { values, positionals: [number, ...more] } = parseArgs({ allowPositionals: true, options: { thanks: { type: "string" }, trailer: { type: "string", multiple: true } } });
@@ -74,12 +75,7 @@ for (const path of live) { const ok = await until(2, async () => { const r = awa
 console.log((await get("contributors")).text.includes(`${user}/${number}`) ? "✓ on the contributors page" : "! Not on the contributors page yet. It updates itself, usually within an hour.");
 if (!good) stop("A live page doesn't work, so nothing was posted or cleaned up. Look at it, then run this again.");
 
-if (thanks) {
-  const me = await must("gh", ["api", "user", "--jq", ".login"], top);
-  // The same words are never posted twice.
-  if ((await read()).comments.some((c) => c.author.login === me && c.body.trim() === thanks)) console.log("✓ already thanked");
-  else console.log(`✓ thanked: ${await must("gh", ["pr", "comment", number, "-R", REPO, "--body", thanks], top)}`);
-}
+console.log(await thank({ number, user, commit, cwd: root, own: thanks }));
 
 const main = await repeated, red = main?.filter((l) => !/ (success|skipped|neutral)$/.test(l));
 if (!main || red.length) stop(main ? `✗ A check on main failed: ${red.join(", ")}. Nothing was cleaned up.` : "The checks on main haven't finished. Run this again later to clean up.");
