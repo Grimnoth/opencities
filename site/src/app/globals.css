@@ -35,6 +35,8 @@ html[data-wait] body { visibility: hidden; }
 :root:lang(he) { --cjk: "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", "Arial"; --cjk-serif: "Noto Serif Hebrew", "New Peninim MT", "Frank Ruehl CLM", "David", "Times New Roman"; }
 :root:lang(ar) { --cjk: "Geeza Pro", "Segoe UI", "Noto Sans Arabic", "Arial"; --cjk-serif: "Noto Naskh Arabic", "Al Nile", "Geeza Pro", "Traditional Arabic", "Times New Roman"; }
 :is(:root:lang(zh), :root:lang(ja), :root:lang(ko), :root:lang(hi), :root:lang(ne), :root:lang(th), :root:lang(ru), :root:lang(he), :root:lang(ar)) { & body { font-family: var(--font-geist-sans), var(--cjk), sans-serif; } & :is(h1, h2, .serif) { font-family: var(--font-geist-serif-regular), var(--cjk-serif), serif; letter-spacing: 0; word-break: auto-phrase; } & .label { font-family: var(--font-geist-mono), var(--cjk), monospace; } }
+/* Thai stacks marks above its letters, which would touch the line before. */
+:root:lang(th) :is(h1, h2, .serif) { line-height: 1.3; }
 /* The monospaced face falls back to thin, widely spaced Hebrew, Arabic and Thai letters, so small labels use the ordinary one. */
 :root:is(:lang(he), :lang(ar), :lang(th)) :is(.label, kbd) { font-family: var(--font-geist-sans), var(--cjk), sans-serif; }
 button, summary, select { cursor: pointer; }
