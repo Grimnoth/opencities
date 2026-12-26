@@ -359,11 +359,11 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
                 </div>
                 <div className="grid content-start gap-2 pt-1 max-sm:gap-2.5 max-sm:pt-0 lg:gap-3 lg:pt-0">
                   <div ref={roam} className="grid"><WalkButton id={place.id} place={place.name} onClick={() => { if (walk) swap(); else setWalk("pick"); }} /></div>
+                  <Action icon="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19ZM2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5s1.4-6.9 4.2-9.5Z" color="bg-[#f3c56b] text-black" onClick={() => show("explore")}>{t("explore")}</Action>
                   <div className="grid grid-cols-2 gap-2 max-sm:gap-2.5 lg:gap-3">
                     <Half icon="M4 20V9l6-3.5V20M10 20v-9h6v9M2.5 20h15M19 3v6M16 6h6" color="bg-[#0b5cad] text-white" onClick={() => add("")}>{t("home.contribute")}</Half>
                     <Half icon="M8 6.5 2.5 12 8 17.5M16 6.5l5.5 5.5-5.5 5.5M13.5 4.5l-3 15" color="bg-[#1d6b4c] text-white" onClick={() => show("use")}>{t("home.use")}</Half>
                   </div>
-                  <Action icon="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19ZM2.5 12h19M12 2.5c2.8 2.6 4.2 5.8 4.2 9.5s-1.4 6.9-4.2 9.5c-2.8-2.6-4.2-5.8-4.2-9.5s1.4-6.9 4.2-9.5Z" color="bg-[#f3c56b] text-black" onClick={() => show("explore")}>{t("explore")}</Action>
                   <Explorers />
                   <Contributors />
                 </div>

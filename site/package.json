@@ -19,6 +19,7 @@
     "@expo-google-fonts/noto-serif-jp": "^0.4.4",
     "@expo-google-fonts/noto-serif-kr": "^0.4.4",
     "@expo-google-fonts/noto-serif-sc": "^0.4.4",
+    "@expo-google-fonts/noto-serif-thai": "^0.4.2",
     "@vercel/functions": "^4.0.8",
     "geist": "^1.10.0",
     "next": "16.4.6",

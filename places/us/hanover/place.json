@@ -21,7 +21,8 @@
     "id": {"name": "Hanover", "region": "New Hampshire"},
     "tr": {"name": "Hanover", "region": "New Hampshire"},
     "vi": {"name": "Hanover", "region": "New Hampshire"},
-    "ne": {"name": "Hanover", "region": "New Hampshire"}
+    "ne": {"name": "Hanover", "region": "New Hampshire"},
+    "th": {"name": "แฮโนเวอร์", "region": "รัฐนิวแฮมป์เชียร์"}
   },
   "kind": "city",
   "center": [
