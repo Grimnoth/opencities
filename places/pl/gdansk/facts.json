@@ -993,7 +993,7 @@
 "w256475904":{"name":"Makieta budynku administracji Zoo"},
 "w256475923":{"name":"Stara kuchnia","height":4},
 "w256490543":{"name":"Gdańsk Port Północny GPP"},
-"w256592643":{"name":"Wieża Więzienna","height":25,"use":"attraction","wikidata":"Q2350832"},
+"w256592643":{"name":"Prison Tower","use":"attraction","wikidata":"Q2350832"},
 "w256594232":{"name":"Ksero Kolor Laser","height":9},
 "w256603314":{"name":"B1","height":13.4,"use":"warehouse"},
 "w256603318":{"name":"Pre - Gate","height":7.1},
@@ -1183,7 +1183,7 @@
 "w372625416":{"height":13.2,"wikidata":"Q16605424"},
 "w373530779":{"name":"Granary Olivean","wikidata":"Q30610365"},
 "w373530780":{"name":"Granary Maiden","wikidata":"Q30610249"},
-"w374156466":{"name":"Katownia","height":10.8,"use":"attraction","wikidata":"Q2067591"},
+"w374156466":{"name":"Torture House","use":"attraction","wikidata":"Q2067591"},
 "w375212389":{"name":"Gdańsk Wrzeszcz Wr-SKM"},
 "w375215108":{"name":"Gdańsk Oliwa GOl-SKM"},
 "w381206484":{"name":"Stajnie sportowe","height":4,"use":"stable"},
@@ -1802,5 +1802,6 @@
 "r19455901":{"name":"Twierdza Wisłoujście","height":7.2,"use":"castle","wikidata":"Q1409002"},
 "r20398473":{"name":"PSG","height":15.8},
 "r21019046":{"name":"Dom działkowca","height":5.4,"use":"office"},
-"n463564935":{"name":"Westerplatte Monument"}
+"n463564935":{"name":"Westerplatte Monument"},
+"w374156470":{"name":"Prison courtyard"}
 }

@@ -14,6 +14,7 @@ import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { monument } from "./gdansk-westerplatte.mjs";
+import { prisonNeck, prisonTower, tortureHouse } from "./gdansk-prison.mjs";
 import { upland } from "./gdansk-upland.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
@@ -61,6 +62,13 @@ const beside = (u, v, a = (-22.6 * PI) / 180) => spot(477128.63 + u * cos(a) - v
 async function mansion() {
   return { s: await george(), at: beside(-5.4, 14.3), building: "w60064083", name: "St. George's mansion", notes: `Drawn by site/scripts/art/gdansk-george.mjs. The plan follows OpenStreetMap, and the parapet at 13.9 m, the turrets, the roof and the lantern follow GUGiK's open surface model. Its highest point is 30.8 m, but a scan often misses thin figures, so St. George ends at 31.8 m by the photos. Panels, windows, brickwork and colors are drawn by eye from ${COMMONS}Mansion_of_the_Society_of_Saint_George_in_Gdańsk. The ivy is left out, and the low wing to the north is the map's.` };
 }
+
+/** The Prison Tower, the Torture House and the walls between them. */
+const PRISON = "Drawn by site/scripts/art/gdansk-prison.mjs. The plan follows OpenStreetMap, and the roofs, ridges and eaves follow GUGiK's open surface model.";
+const behind = (u, v) => { const a = (-18.2 * Math.PI) / 180; return spot(477090.6 + u * Math.cos(a) - v * Math.sin(a), 720692.4 + u * Math.sin(a) + v * Math.cos(a)); };
+async function tower() { return { s: prisonTower(), at: behind(-0.6, -0.4), building: "w256592643", name: "Prison Tower", notes: `${PRISON} The weathervane at the very top is estimated from photos. Arcades, plaster, windows and the lantern are drawn by eye from ${COMMONS}Gaol_Tower_in_Gdańsk. The carved plaster is a simpler pattern, and the row of arches on the west side is only partly visible in photos.` }; }
+async function torture() { return { s: await tortureHouse(), at: behind(-28.4, -1.4), building: "w374156466", name: "Torture House", notes: `${PRISON} Gables, windows, the gate and the figures are drawn by eye from ${COMMONS}House_of_tortures_in_Gdańsk. All four gables share one drawing, though the real ones differ in their carvings.` }; }
+async function neck() { return { s: prisonNeck(), at: behind(-14.7, -5.5), building: "w374156470", name: "Prison courtyard", notes: `${PRISON} Walls, arches and the wooden gallery are drawn by eye from ${COMMONS}House_of_tortures_in_Gdańsk. How many arches and windows there are is estimated.` }; }
 
 /** The Upland Gate. */
 async function uplandGate() {
@@ -155,7 +163,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
