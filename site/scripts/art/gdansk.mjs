@@ -11,6 +11,7 @@ import { crane } from "./gdansk-crane.mjs";
 import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
+import { monument } from "./gdansk-westerplatte.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
 const { cos, sin, PI, max, min } = Math, PLACE = "places/pl/gdansk", BY = "pablo-mano", DAY = "2026-12-25", DAY2 = "2026-12-26";
@@ -35,22 +36,9 @@ function zuraw() {
   return { s: crane(), at: spot(477745.674, 720772.258), building: "w96702317", name: "The Crane (Żuraw)", notes: `Drawn by site/scripts/art/gdansk-crane.mjs. The plan follows OpenStreetMap, and the ridges, eaves and outline of the roofs follow GUGiK's open surface model: 30.3 m from the street to the main ridge. The weathervanes are left out, because no source gives their height. The stages of the timber front, its boards and openings, the windows, niches and bands, and the colors after the renovation are drawn by eye from ${COMMONS}Żuraw_in_Gdańsk.` };
 }
 
-/** The Westerplatte Monument: a granite shaft with two heavy arms, on a stepped base. p is meters toward the east-southeast, q toward the north-northeast, and y above the top of its mound. */
-function westerplatte() {
-  const s = shape(), TURN = (14 * PI) / 180, STONE = "ashlar #8b8c88", EDGE = "stone #7d7f7b", CARVED = "stone #92938e";
-  const at = (p, q, y) => [p * cos(TURN) + q * sin(TURN), y, p * sin(TURN) - q * cos(TURN)];
-  const block = (m, p0, p1, q0, q1, y0, y1, k = 0) => s.skin(m, [[y0, 0], [y1, k]].map(([y, i]) => [at(p0 + i, q0 + i, y), at(p1 - i, q0 + i, y), at(p1 - i, q1 - i, y), at(p0 + i, q1 - i, y)]), { base: true });
-  // The base, with steps on its south and east sides.
-  for (let i = 0; i < 6; i++) block(EDGE, -4.6, 8.4 - i * 0.5, -5.2 + i * 0.45, 4.5, i ? i * 0.5 : -3, (i + 1) * 0.5);
-  // The body, and the shaft that narrows above it.
-  block(STONE, -2.2, 3, -2.1, 2.2, 3, 9.3, 0.05); block(STONE, -2.1, 2.1, -2.1, 2.1, 9.3, 23.6, 0.2); block(STONE, -1.9, 1.3, -1.9, 1.7, 23.6, 24.9, 0.15);
-  /** An arm, drawn from its side: points of [how far out, height], from one edge to the other. */
-  const arm = (ring, a, b, on) => { const r = area(ring) > 0 ? ring : [...ring].reverse(), one = on(1, 0, 0), two = on(0, 1, 0), z = on(0, 0, 1), o = on(0, 0, 0), d = [one, two, z].map((v) => v.map((x, i) => x - o[i])), right = d[0][0] * (d[1][1] * d[2][2] - d[1][2] * d[2][1]) - d[0][1] * (d[1][0] * d[2][2] - d[1][2] * d[2][0]) + d[0][2] * (d[1][0] * d[2][1] - d[1][1] * d[2][0]) > 0; const [from, to] = right ? [a, b] : [b, a]; fill(s, STONE, r, ([u, y]) => on(u, y, to), !right); fill(s, STONE, r, ([u, y]) => on(u, y, from), right); r.forEach((c, i) => { const e = r[(i + 1) % r.length], k = [on(...c, to), on(...c, from), on(...e, from), on(...e, to)]; right ? s.quad(STONE, ...k) : s.quad(STONE, ...[...k].reverse()); }); };
-  arm([[1.9, 4.4], [4, 4.6], [5.9, 6.9], [5.3, 8.3], [4.2, 9.1], [1.9, 9.3]], -2, 2.4, (u, y, v) => at(-u, v, y));
-  arm([[1.9, 9.6], [4.9, 10.3], [5.3, 12.4], [1.9, 13.2]], -2.4, 1.2, (u, y, v) => at(v, u, y));
-  // Carved figures, only as rough lumps: the soldier and sailor below, and the heads near the top.
-  for (const [p0, p1, q0, q1, y0, y1] of [[2.8, 3.7, -1.9, -0.2, 4.4, 8.6], [2.8, 3.9, -0.1, 1.5, 5, 9], [2.8, 3.5, -1.2, 1, 4.1, 5.2], [1.7, 2.5, -1.2, 0.2, 18.4, 21.4], [1.7, 2.4, 0.3, 1.4, 19, 21], [1.8, 2.4, -1.5, 1.4, 17.2, 18.2]]) block(CARVED, p0, p1, q0, q1, y0, y1, 0.2);
-  return { s, at: spot(478320 + 68.1, 727085 - 70.25), building: "n463564935", name: "Westerplatte Monument", notes: `Drawn by site/scripts/art/gdansk.mjs. The widths, the arms and the heights follow GUGiK's open surface model, which has the top 24.9 m above its mound. ${WIKI}Pomnik_Obrońców_Wybrzeża gives 25 m. The undersides of the arms are drawn by eye from ${COMMONS}Westerplatte_Monument. The carved figures and letters are only hinted at. Design: Adam Haupt, Franciszek Duszeńko and Henryk Kitowski.` };
+/** The Westerplatte Monument. */
+async function westerplatte() {
+  return { s: await monument(), at: spot(478320 + 68.1, 727085 - 70.25), building: "n463564935", name: "Westerplatte Monument", notes: `Drawn by site/scripts/art/gdansk-westerplatte.mjs. The base, the arms and the heights follow GUGiK's open surface model, which has the top 24.9 m above its mound. ${WIKI}Pomnik_Obrońców_Wybrzeża gives 25 m. The undersides of the arms, slabs, figures, letters and colors are drawn by eye from ${COMMONS}Westerplatte_Monument. The figures are simplified, and the carvings on three sides are only a pattern. Design: Adam Haupt, Franciszek Duszeńko and Henryk Kitowski.` };
 }
 
 /** The European Solidarity Centre. */
@@ -149,7 +137,7 @@ function heights() {
 const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
-  const { s, at, building, name, notes } = make(), file = join(dir, `${k}.glb`);
+  const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
   writeFileSync(file, glb(s));
   console.log(`${k}: ${Math.round([...s.sets.values()].reduce((n, l) => n + l.length / 9, 0))} triangles at ${at}`);
   console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes], { encoding: "utf8" }).trim());
