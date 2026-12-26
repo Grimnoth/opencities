@@ -11,7 +11,8 @@
   },
   "shapeSources": [
     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
-    "https://www.openstreetmap.org/way/23719401"
+    "https://www.openstreetmap.org/way/23719401",
+    "https://commons.wikimedia.org/wiki/File:Oracle_Headquarters_Redwood_Shores.jpg"
   ],
   "notes": "The round tower and the long wing beside it were measured from the 2023 USGS laser scan, on a 1 m grid. The scan's highest point is about 68 m, on equipment above the round roof. Colors follow photos on Wikimedia Commons.",
   "sections": [
