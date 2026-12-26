@@ -75,6 +75,10 @@
     "ne": {
       "name": "Lake District National Park",
       "region": "England"
+    },
+    "th": {
+      "name": "Lake District National Park",
+      "region": "England"
     }
   },
   "kind": "park",
