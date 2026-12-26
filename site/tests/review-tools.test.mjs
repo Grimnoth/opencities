@@ -9,7 +9,7 @@ import { nameOf, withTune } from "../scripts/tune-list.mjs";
 
 test("only what other cities can feel is shared", () => {
   const c = (file, status = "M", removed = 1) => ({ file, status, added: 5, removed });
-  const own = [c("places/it/rome/scene.json"), c("site/scripts/art/rome.mjs", "A", 0), c("packages/opencities/src/builder/lazio.mjs", "A", 0), c("packages/opencities/src/engine/styles.ts", "M", 0), c("DATA-LICENSE.md", "M", 0)];
+  const own = [c("places/it/rome/scene.json"), c("site/scripts/art/rome.mjs", "A", 0), c("packages/opencities/src/builder/cities/it-rome.mjs"), c("packages/opencities/src/builder/lazio.mjs", "A", 0), c("packages/opencities/src/engine/styles.ts", "M", 0), c("DATA-LICENSE.md", "M", 0)];
   const shared = [c("packages/opencities/src/builder/records.mjs", "M", 0), c("packages/opencities/src/builder/sections.mjs"), c("packages/opencities/src/engine/styles.ts"), c("AGENTS.md", "M", 0), c("package.json"), c("site/src/app/new.tsx", "A", 0), c("site/scripts/art/tools.mjs")];
   assert.deepEqual(sharedOf([...own, ...shared]), shared);
 });
