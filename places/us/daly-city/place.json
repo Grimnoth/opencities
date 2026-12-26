@@ -104,44 +104,16 @@
     "floors": 319,
     "guessed": 25498,
     "sections": 2149,
-    "bridges": 1126,
+    "bridges": 1101,
     "trees": 66106,
     "mappedTrees": 6106,
-    "canopy": 169141,
+    "canopy": 168972,
     "measured": 39893,
     "notMeasured": 732
   },
   "relief": 235,
   "built": "2026-12-26",
   "added": "2026-12-26",
-  "sources": [
-    {
-      "name": "OpenStreetMap contributors",
-      "license": "ODbL-1.0",
-      "url": "https://www.openstreetmap.org/copyright",
-      "used": "Buildings, streets, water, parks"
-    },
-    {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
-    },
-    {
-      "name": "USDA NAIP through USGS",
-      "license": "Public domain",
-      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
-      "used": "Aerial photos, and where trees stand in parks"
-    },
-    {
-      "name": "US Geological Survey 3DEP",
-      "license": "Public domain",
-      "url": "https://www.usgs.gov/3d-elevation-program",
-      "used": "Building heights and ground heights from the 2023 and 2017 laser scans"
-    }
-  ],
-  "measured": "2026-12-26",
-  "heights": "Measured by the 2023 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated",
   "view": {
     "at": [
       37.7068,
@@ -180,5 +152,33 @@
       "id": "w886832530",
       "name": "Daly City History Museum"
     }
-  ]
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2023 and 2017 laser scans"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2023 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated"
 }
