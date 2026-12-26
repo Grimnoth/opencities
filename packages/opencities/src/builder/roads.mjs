@@ -29,7 +29,15 @@ const STEP = 12, CELL = 24;
 const yes = (v) => Boolean(v) && v !== "no";
 /** A raised road is as wide as its recorded lanes, or typical for its kind. */
 export const widthOf = (t) => { if (t.across) return t.across; const n = Number.parseInt(t.lanes ?? "", 10), k = t.highway; return n > 0 && n < 13 ? Math.max(5, n * 3.5 + (/^(motorway|trunk)/.test(k) ? 1.5 : 0.5)) : /^(motorway|trunk)$/.test(k) ? 12 : Math.min(ROADS[k], 11); };
-const slopeOf = (k) => (/^(motorway|trunk)$/.test(k) ? FAST : SLOW);
+/** Raised railways, for places that ask for them. A single track is under 4 m wide, so nobody who drives or walks nearby is put up there. */
+export const RAILS = 'way["railway"="rail"]["bridge"]';
+export const railsIn = (ways) => {
+  const rails = ways.filter((w) => w.tags?.railway === "rail" && yes(w.tags.bridge));
+  // Tracks side by side are often on different layers in the map, though they share one viaduct.
+  const layer = `${Math.max(1, ...rails.map((w) => Number.parseInt(w.tags.layer ?? "", 10) || 0))}`;
+  return rails.map((w) => ({ ...w, tags: { bridge: w.tags.bridge, layer, highway: "rail", across: 3.5 } }));
+};
+const slopeOf = (k) => (/^(motorway|trunk|rail)$/.test(k) ? FAST : SLOW);
 const push = (map, k, v) => { const l = map.get(k); if (l) l.push(v); else map.set(k, [v]); };
 
 /** Meters by road from one point to everything closer than `most`. */
@@ -287,7 +295,8 @@ function floors(V, here, { wet, known }) {
 /** Turns heights into the scene's data, in half meters: roads on the ground, raised roads, which of those are earth ramps, and the posts that hold up the rest. */
 export function layOut({ V, h, lines, flat, here }, { wet, h: edge, clip, simplify, held = () => false }) {
   const lift = (v) => h[v] - V[v].g, n1 = (v) => Math.round(v * 10) / 10, half = (v) => [Math.round(V[v].x * 2), Math.round(V[v].y * 2)], roads = [], decks = [], banks = [], posts = [];
-  const lay = (width, path) => { if (path.length > 1) for (const c of clip(path.map(half), edge)) roads.push([width, ...simplify(c, 1.2).flat()]); };
+  // Tracks on the ground aren't roads, so only their raised part is drawn.
+  const lay = (width, path) => { if (width && path.length > 1) for (const c of clip(path.map(half), edge)) roads.push([width, ...simplify(c, 1.2).flat()]); };
   for (const l of flat) lay(ROADS[l.kind], l.points);
   const isIn = (v) => Math.abs(V[v].x * 2) <= edge && Math.abs(V[v].y * 2) <= edge;
   for (const l of lines) {

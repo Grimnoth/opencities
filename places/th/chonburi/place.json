@@ -1,0 +1,124 @@
+{
+  "id": "th/chonburi",
+  "name": "Chonburi",
+  "region": "Chon Buri Province",
+  "names": {
+    "zh": {
+      "name": "春武里",
+      "region": "春武里府"
+    },
+    "fr": {
+      "name": "Chonburi",
+      "region": "Chonburi"
+    },
+    "ja": {
+      "name": "チョンブリー",
+      "region": "チョンブリー県"
+    },
+    "ru": {
+      "name": "Чонбури",
+      "region": "Чонбури"
+    }
+  },
+  "country": "Thailand",
+  "kind": "city",
+  "center": [
+    13.331,
+    100.955
+  ],
+  "reach": 6000,
+  "population": 70364,
+  "populationSource": "https://www.openstreetmap.org/node/366477502",
+  "qualifies": "Chonburi has about 70,364 people.",
+  "osm": "node/366477502",
+  "wikidata": null,
+  "style": "bangkok",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 10045,
+    "drawn": 10045,
+    "recorded": 0,
+    "floors": 512,
+    "guessed": 9533,
+    "sections": 49,
+    "bridges": 143,
+    "trees": 47425,
+    "mappedTrees": 8,
+    "joined": 84954,
+    "blocks": 45154
+  },
+  "relief": 86,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      13.32885,
+      100.9226
+    ],
+    "facing": 104,
+    "distance": 150,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      13.32885,
+      100.92266
+    ],
+    "facing": 100,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w771229593","name":"Na Ja Sa Tai Chue Shrine"},
+    {"id":"w1278476046","name":"Golden Buddha of Wat Thammanimit"},
+    {"id":"n12547622305","name":"Khao Sam Muk Viewpoint","shape":[{"ends":[[13.31245,100.90385],[13.31275,100.90395]],"width":30,"low":30,"high":48}]},
+    {"id":"r17719282","name":"Wat Saen Suk","wikidata":"Q17015584","names":{"fr":"Wang Saen Suk","ja":"ワット・セーンスック","de":"Wang Saen Suk","it":"Tempio dell'inferno"}},
+    {"id":"n12136124470","name":"Bangsaen Aquarium","wikidata":"Q13021919","shape":[{"ends":[[13.28482,100.92434],[13.28496,100.92516]],"width":20,"low":8,"high":24}],"names":{"fr":"Aquarium de Bangsaen"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/771229593",
+      "used": "Shape of Na Ja Sa Tai Chue Shrine"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1278476046",
+      "used": "Shape of Golden Buddha of Wat Thammanimit"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/17719282",
+      "used": "Shape of Wat Saen Suk Hell Garden"
+    }
+  ]
+}
