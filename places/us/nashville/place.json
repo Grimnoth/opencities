@@ -75,6 +75,10 @@
     "ne": {
       "name": "Nashville",
       "region": "Tennessee"
+    },
+    "th": {
+      "name": "แนชวิลล์",
+      "region": "รัฐเทนเนสซี"
     }
   },
   "kind": "city",

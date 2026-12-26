@@ -1,0 +1,112 @@
+{
+ "id": "w134807224",
+ "name": "San Jacinto Center",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 94.5,
+   "source": "https://www.skyscrapercenter.com/building/x/10783",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/134807224",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the main roof, at about 84 m, is from the 2017 laser scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2627743,
+     -97.7429257
+    ],
+    [
+     30.2622443,
+     -97.7431026
+    ],
+    [
+     30.2621994,
+     -97.7431234
+    ],
+    [
+     30.2621949,
+     -97.7431078
+    ],
+    [
+     30.2620826,
+     -97.7431442
+    ],
+    [
+     30.2620602,
+     -97.7430609
+    ],
+    [
+     30.262168,
+     -97.7430193
+    ],
+    [
+     30.2621231,
+     -97.7428425
+    ],
+    [
+     30.2626935,
+     -97.7426345
+    ]
+   ],
+   "top": 4.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2621365,
+     -97.7428477
+    ],
+    [
+     30.262689,
+     -97.7426449
+    ],
+    [
+     30.2627564,
+     -97.7429049
+    ],
+    [
+     30.2622084,
+     -97.7431078
+    ]
+   ],
+   "top": 84.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2622921,
+     -97.742862
+    ],
+    [
+     30.2625683,
+     -97.7427606
+    ],
+    [
+     30.262602,
+     -97.7428906
+    ],
+    [
+     30.262328,
+     -97.742992
+    ]
+   ],
+   "base": 83.5,
+   "top": 94.5,
+   "wall": "#b9bcbc",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

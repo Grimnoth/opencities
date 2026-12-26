@@ -1,0 +1,15 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/London","raised":{},"buried":[],"shops":[
+{"id":"n11816381072","name":"Fellbites Cafe","kind":"cafe","at":[54.39541,-3.27481]},
+{"id":"n13993591356","name":"Park Coppice","kind":"cafe","at":[54.35307,-3.08343]},
+{"id":"n1687585846","name":"The Ship Inn","kind":"pub","at":[54.36251,-3.07877]},
+{"id":"n2897079913","name":"Walker's Bar","kind":"pub","at":[54.44894,-3.08865]},
+{"id":"n4652731041","name":"Sun Hotel Pub","kind":"pub","at":[54.36923,-3.07846]},
+{"id":"n4652772863","name":"Crake Valley Motors","kind":"car_repair","at":[54.36855,-3.07914],"address":"Old Furness Road"},
+{"id":"w1187928683","name":"Old Dungeon Ghyll Climbers Bar","kind":"pub","at":[54.44548,-3.10258],"website":"https://www.odg.co.uk/the-climbers-bar"},
+{"id":"w150517938","name":"Boot Inn","kind":"pub","at":[54.39833,-3.27022]},
+{"id":"w161717694","name":"Sticklebarn","kind":"pub","at":[54.44864,-3.08942],"website":"https://lantyslee.com/langdale/"},
+{"id":"w163631793","name":"Brook House Inn","kind":"pub","at":[54.39633,-3.2713],"website":"https://www.brookhouseinn.co.uk/"},
+{"id":"w163631794","name":"Woolpack Inn","kind":"pub","at":[54.398,-3.24848],"website":"https://woolpack.co.uk/"},
+{"id":"w231764096","name":"Newfield Inn","kind":"pub","at":[54.35365,-3.18983],"website":"https://www.newfieldinn.co.uk/","hours":"Mo-Su 11:00-23:00"},
+{"id":"w998587693","name":"Crosby Snack Shed and Cake Cupboard","kind":"fast_food","at":[54.34469,-3.24841],"cuisine":"sandwich;cake;coffee_shop"}
+]}
