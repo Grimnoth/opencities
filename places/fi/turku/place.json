@@ -74,6 +74,10 @@
     },
     "ne": {
       "name": "Turku"
+    },
+    "th": {
+      "name": "ตุรกุ",
+      "region": "Varsinais-Suomi"
     }
   },
   "kind": "city",
