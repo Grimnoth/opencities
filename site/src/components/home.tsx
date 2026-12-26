@@ -21,6 +21,7 @@ import { Walk, WalkButton, VR } from "./walk";
 import { ClickHint, FreeHint, JumpHint, Spot, useGuide } from "./guide";
 import { type Sky, TimeOfDay, Weather } from "./weather";
 import { useHeadset } from "@/lib/headset";
+import { type Invited, invitedTo, joinRoom } from "@/lib/live";
 
 const Explore = dynamic(() => import("./explore").then((m) => m.Explore), { ssr: false });
 const World = dynamic(() => import("./world").then((m) => m.World), { ssr: false });
@@ -67,7 +68,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   const tucked = walk === "walk" && !wide && !full, sided = !full && (!tucked || chosen);
   const place = places.find((p) => p.id === id)!;
   said.current = t("map.label", { place: place.name });
-  const stroll = (to: "walk" | null) => { if (!to) { setStop(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
+  const stroll = (to: "walk" | null) => { if (!to) { setAgain(false); setStop(null); setArrive(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
     setWalk(to);
   };
   // The first hints: the roam button, then jumping, then a building, then the city is theirs.
@@ -87,9 +88,40 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   // The address follows a moment after someone roams into the next city, whose map is already here.
   const state = load.id === id || load.id === area?.id ? load.state : "loading", tileError = state === "ready" && load.tileError;
   const [roamed, setRoamed] = useState(0);
-  useEffect(() => { if (passed.current === null) { setRoamed((n) => n + 1); strollNow.current(null); } }, [id]);
-  // Choosing a building closes Contribute or Use, which is no reason to stop walking.
-  useEffect(() => { if (page) strollNow.current(null); }, [page]);
+  /** Whoever roams keeps roaming in the next city they choose, as the same person. `kept` is where they were when the list of cities opened, and `mingles` whether they were in Public. */
+  const [again, setAgain] = useState(false), kept = useRef<{ spot: Invited | null } | null>(null), mingles = useRef<boolean | null>(null), last = useRef(id), roams = useRef(false);
+  roams.current = walk === "walk" || (walk === "pick" && again);
+  useEffect(() => {
+    const moved = last.current !== id, on = roams.current;
+    last.current = id;
+    // They walked, drove or flew across, and the next map is already here.
+    if (moved && passed.current !== null) return;
+    if (moved) setRoamed((n) => n + 1);
+    if (page) {
+      // The list of cities hides the city, so roaming goes on after it. Contribute and Use end it.
+      if (page !== "explore") kept.current = null;
+      else if (on) { const p = walk === "walk" && !areaNow.current?.link ? city.current?.pass() : null; kept.current = { spot: p ? { at: p.at, y: p.y, facing: p.yaw } : null }; }
+      return strollNow.current(null);
+    }
+    const back = kept.current;
+    kept.current = null;
+    // Choosing a building closes Contribute or Use, which is no reason to stop walking.
+    if (!moved && !back) return;
+    strollNow.current(null);
+    if (!on && !back) return;
+    if (!moved && back?.spot) setArrive(back.spot);
+    setAgain(true); setWalk("pick");
+  }, [id, page]);
+  // An invitation from someone who roams here: its ending leaves the address, and the visitor starts right where it leads.
+  const [arrive, setArrive] = useState<Invited | null>(null), sent = useRef<Invited | null>(null);
+  useEffect(() => {
+    // Kept, because React runs this twice while developing, and the address holds it only the first time.
+    const to = (sent.current ??= invitedTo(location.search));
+    if (!to) return;
+    history.replaceState(history.state, "", location.pathname);
+    if (to.room && to.pass) joinRoom(to.room, to.pass);
+    setArrive(to); setWalk("pick");
+  }, []);
 
   // The map fills the page, and the whole screen where the browser allows it. iPhones only allow the first.
   const fill = (on: boolean) => {
@@ -104,6 +136,8 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     addEventListener("keydown", key);
     return () => { document.removeEventListener("fullscreenchange", left); removeEventListener("keydown", key); };
   }, [full, walk]);
+  // A city that can't open has nowhere to roam.
+  useEffect(() => { if (again && walk === "pick" && (state === "failed" || state === "no3d")) strollNow.current(null); }, [again, walk, state]);
   changed.current = onGo;
   const reveal = useCallback((same = false) => { if (!same) side.current?.scrollTo(0, 0); setHeight((h) => (h === "closed" ? "open" : h)); setOpen(true); }, []);
   useEffect(() => { if (page === "contribute" || page === "use") reveal(); }, [page, reveal]);
@@ -348,7 +382,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           {/* Hidden while a globe shows, so only one 3D view runs at a time. */}
           <div ref={box} onPointerDown={(e) => { if (e.pointerType === "touch") setHint(!e.isPrimary ? "done" : hint === "new" ? "shown" : hint); }} className={away ? "hidden" : "absolute inset-0 isolate"} />
           {arrived && <p role="status" className="pointer-events-none absolute inset-x-3 top-[22%] z-20 mx-auto w-fit glass rounded-lg px-6 py-3 text-center text-3xl font-semibold tracking-tight max-lg:top-[30%] max-lg:px-4 max-lg:py-2 max-lg:text-lg">{arrived}</p>}
-          {walk && <Walk key={roamed} places={places} area={area?.id ?? id} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} onSwap={swap} headset={headset} vrSlot={vrSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (!to && walk === "walk") settled.current = true; stroll(to); }} />}
+          {walk && <Walk key={roamed} places={places} area={area?.id ?? id} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} arrive={arrive} again={again} mingles={mingles} onSwap={swap} headset={headset} vrSlot={vrSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (!to && walk === "walk") settled.current = true; stroll(to); }} />}
           {note && !walk && <p role="status" className="pointer-events-none absolute inset-x-3 bottom-10 z-10 mx-auto w-fit glass rounded-lg px-3.5 py-2 text-center text-[15px] leading-snug">{note.place ? t("near.found", { place: note.place }) : t("near.failed")}</p>}
           {hint === "shown" && !note && !cheer && !tileError && <p role="note" className="pointer-events-none absolute inset-x-3 bottom-10 mx-auto w-fit glass rounded-lg px-3.5 py-2 text-center text-[15px] leading-snug">{t("map.tilt2")}<br />{t("map.twist")}</p>}
           {state !== "ready" && <div className="pointer-events-none absolute inset-x-6 top-1/2 grid justify-items-center gap-2 text-center text-white">

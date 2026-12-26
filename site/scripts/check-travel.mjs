@@ -53,7 +53,7 @@ async function cross({ name, areas: expected, path, span, mode, border, upper })
       view.take({ ...start, deck: { level: 1, of: 2 } });
     }
     if (mode === "fly") {
-      await walker.use("jetpack", "blue", "");
+      await walker.use("walk", "blue", "");
       walker.hover();
       for (let i = 0; i < 6; i++) walker.jump();
     }
@@ -69,7 +69,7 @@ async function cross({ name, areas: expected, path, span, mode, border, upper })
           || (now.node.isConnected && getComputedStyle(now.node).opacity !== "0");
         trip.shift = Math.max(trip.shift, Math.abs(after.y - before.y));
         trip.transfers.push({ at: trip.progress, deck: before.deck, next: after.deck, speed: before.ahead, change: after.ahead - before.ahead });
-        trip.keptMode &&= mode === "fly" ? after.way === "jetpack" && after.pack : after.way === (mode === "drive" ? "coupe" : "walk");
+        trip.keptMode &&= mode === "fly" ? after.way === "walk" && after.pack : after.way === (mode === "drive" ? "coupe" : "walk");
         now = shown;
         trip.crossed.push(r.id);
         trip.where = after.at;

@@ -1,0 +1,159 @@
+{
+  "id": "th/hua-hin",
+  "name": "Hua Hin",
+  "region": "Prachuap Khiri Khan Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "华欣",
+      "region": "巴蜀府"
+    },
+    "de": {
+      "name": "Hua Hin",
+      "region": "Prachuap Khiri Khan (Provinz)"
+    },
+    "ru": {
+      "name": "Хуахин",
+      "region": "Прачуапкхирикхан"
+    }
+  },
+  "kind": "city",
+  "center": [
+    12.537,
+    99.962
+  ],
+  "reach": 5000,
+  "population": 61487,
+  "populationSource": "https://www.openstreetmap.org/relation/20008042",
+  "qualifies": "Hua Hin has about 61,487 people.",
+  "osm": "relation/20008042",
+  "wikidata": "Q667576",
+  "style": "singapore",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 12508,
+    "drawn": 12508,
+    "recorded": 0,
+    "floors": 24,
+    "guessed": 12484,
+    "sections": 16,
+    "bridges": 12,
+    "trees": 52390,
+    "mappedTrees": 102,
+    "joined": 18492,
+    "blocks": 11328
+  },
+  "relief": 169,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ],
+  "view": {
+    "at": [
+      12.5704,
+      99.9608
+    ],
+    "facing": 200,
+    "distance": 820,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {
+      "id": "w539369197",
+      "name": "Hua Hin Railway Station",
+      "also": [
+        "w405404432"
+      ],
+      "wikidata": "Q6633431",
+      "names": {
+        "zh": "华欣火车站",
+        "fr": "Hua Hin",
+        "ja": "フワヒン駅",
+        "hi": "हुआ हिन रेलवे स्टेशन"
+      }
+    },
+    {
+      "id": "w398541585",
+      "name": "Rajabhakti Park",
+      "wikidata": "Q23759382",
+      "names": {
+        "hi": "राजभक्ति पार्क"
+      }
+    },
+    {
+      "id": "n4026422554",
+      "name": "Khao Takiab",
+      "wikidata": "Q13024485",
+      "shape": [
+        {
+          "ends": [
+            [
+              12.515,
+              99.9821
+            ],
+            [
+              12.515,
+              99.9828
+            ]
+          ],
+          "width": 80,
+          "low": 50,
+          "high": 100
+        }
+      ],
+      "names": {}
+    },
+    {
+      "id": "w539435651",
+      "name": "Railway Hotel (Centara Grand)",
+      "also": [
+        "w539435649",
+        "w541643014"
+      ]
+    },
+    {
+      "id": "n4024978211",
+      "name": "Khao Hin Lek Fai Viewpoint",
+      "wikidata": "Q31354031",
+      "shape": [
+        {
+          "ends": [
+            [
+              12.5654,
+              99.9434
+            ],
+            [
+              12.5654,
+              99.944
+            ]
+          ],
+          "width": 60,
+          "low": 110,
+          "high": 165
+        }
+      ],
+      "names": {}
+    }
+  ]
+}
