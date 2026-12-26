@@ -55,6 +55,8 @@ export function footing(ground: Ground, ring: THREE.Vector2[]) {
 
 /** Flat layers in the order they are painted. One that is `over` keeps to the land. */
 export type Paint = { geometry: THREE.BufferGeometry; color: string; over?: boolean }[];
+/** Whether any of it is a beach. Only such a map asks the ground to look for sand, so every other one is drawn as before. */
+export const hasSand = (paint: Paint) => paint.some((p) => p.color === LIGHT.sand);
 /** Paints flat layers into one picture of a box: west, north, east and south in the scene. Where nothing is painted, it stays clear. */
 export function paintFlat(renderer: THREE.WebGLRenderer, paint: Paint, [west, north, east, south]: [number, number, number, number], size: number) {
   const only = new THREE.Scene(), x = (west + east) / 2, z = (north + south) / 2;
@@ -64,9 +66,11 @@ export function paintFlat(renderer: THREE.WebGLRenderer, paint: Paint, [west, no
   eye.position.set(x, 50, z);
   eye.up.set(0, 0, -1);
   eye.lookAt(x, 0, z);
+  // With a beach, a layer that is `over` leaves no color past the shore, so the ground can take the empty sea back out of a mixed pixel.
+  const sandy = hasSand(paint);
   const used = paint.map(({ geometry, color, over }, i) => {
     // Streets and parks keep to the land, so one that crosses water doesn't paint a causeway.
-    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), side: THREE.DoubleSide, depthTest: false, depthWrite: false, ...(over && { transparent: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }) });
+    const m = new THREE.MeshBasicMaterial({ color: new THREE.Color(color), side: THREE.DoubleSide, depthTest: false, depthWrite: false, ...(over && { transparent: true, blending: THREE.CustomBlending, blendSrc: sandy ? THREE.DstAlphaFactor : THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor }) });
     const o = new THREE.Mesh(geometry, m);
     o.renderOrder = i;
     // Three draws see-through things last, so everything counts as see-through to keep the order.
@@ -91,7 +95,7 @@ export function paintFlat(renderer: THREE.WebGLRenderer, paint: Paint, [west, no
 export function buildHills(hills: Hills, paint: Paint, uniforms: Record<string, THREE.IUniform>, cliffs = false, country = false, stream = false, rock?: string) {
   const { half, across } = hills, grid = terrainGrid(hills, heightsOf(hills));
   const map = { value: null as THREE.Texture | null };
-  const material = new THREE.ShaderMaterial({ defines: { PHOTO: 1, HILLS: 1, ...(uniforms.uPhotoAtlas && { STREAMED_SCENERY: 1 }), ...(cliffs && { CLIFFS: 1 }), ...(country && { COUNTRY: 1 }), ...(rock && { ROCK: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...uniforms, uPaint: map, uWaterColor: { value: new THREE.Color(LIGHT.water) }, uHalf: { value: half }, ...(rock && { uRock: { value: new THREE.Color(rock) } }) }, side: THREE.DoubleSide });
+  const material = new THREE.ShaderMaterial({ defines: { PHOTO: 1, HILLS: 1, ...(uniforms.uPhotoAtlas && { STREAMED_SCENERY: 1 }), ...(cliffs && { CLIFFS: 1 }), ...(country && { COUNTRY: 1 }), ...(rock && { ROCK: 1 }), ...(hasSand(paint) && { SAND: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...uniforms, uPaint: map, uWaterColor: { value: new THREE.Color(LIGHT.water) }, uSandColor: { value: new THREE.Color(LIGHT.sand) }, uHalf: { value: half }, ...(rock && { uRock: { value: new THREE.Color(rock) } }) }, side: THREE.DoubleSide });
   if (hills.tunnels) portals(material, hills.tunnels);
   const below = hills.pits?.length ? pitsOf(hills, hills.pits, material) : null;
   const patches = stream && across > PATCH_CELLS + 1 ? terrainPatches(hills, grid, groundOf(hills), material) : null;
@@ -105,6 +109,8 @@ export function buildHills(hills: Hills, paint: Paint, uniforms: Record<string, 
   let closed = false;
   return {
     mesh,
+    /** What the flat land under the shore needs to know where the beaches are, if there are any. */
+    beaches: hasSand(paint) ? { uPaint: map, uHalf: material.uniforms.uHalf, uSandColor: material.uniforms.uSandColor } : null,
     follow: patches?.follow,
     status: () => patches?.status() ?? null,
     /** Paints the land, parks and streets into one picture, once. Where nothing is painted, the sea shows. */
