@@ -148,7 +148,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
     return () => clearInterval(look);
   }, [step]);
   /** The link that brings a friend right here. It is copied right away, or shown where the browser doesn't allow that. */
-  const [shared, setShared] = useState<{ link: string; copied: boolean; brief: boolean } | null>(null);
+  const [shared, setShared] = useState<{ link: string; copied: boolean; brief: boolean; at: number } | null>(null);
   useEffect(() => { if (!shared?.copied) return; const away = setTimeout(() => setShared(null), 9000); return () => clearTimeout(away); }, [shared]);
   const invite = async () => {
     const p = city.current?.pass();
@@ -159,7 +159,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
     const link = inviteLink(`${location.origin}${location.pathname}`, { at: p.at, y: p.y, facing: p.yaw }, room ?? null);
     let copied = true;
     try { await navigator.clipboard.writeText(link); } catch { copied = false; }
-    setShared({ link, copied, brief: !social });
+    setShared({ link, copied, brief: !social, at: performance.now() });
     area.current?.focus({ preventScroll: true });
   };
   const say = (n: number) => { live.current?.say(n); setEmoji(false); area.current?.focus({ preventScroll: true }); };
@@ -419,12 +419,15 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         </button>}
       </div>
       {dressing && chooser}
-      {shared && <div role="status" className="absolute top-17 left-3 z-40 w-[min(22rem,calc(100%-1.5rem))] rounded-xl bg-white p-4 pe-13 text-start text-black shadow-2xl">
-        <p className="text-lg leading-tight font-semibold">{t(shared.copied ? "invite.copied" : "invite.blocked")}</p>
-        {!shared.copied && <input readOnly value={shared.link} dir="ltr" aria-label={t("invite.blocked")} onFocus={(e) => e.currentTarget.select()} className="ph-no-capture mt-2 min-h-11 w-full rounded-lg border border-black/25 px-3 text-base" />}
-        <p className="mt-1 text-[15px] leading-snug">{t("invite.share")}</p>
-        {shared.brief && <p className="mt-1 text-[15px] leading-snug">{t("invite.brief")}</p>}
-        <button onClick={() => { setShared(null); area.current?.focus({ preventScroll: true }); }} aria-label={t("walk.close")} className="absolute top-1 right-1 grid size-11 place-items-center rounded-lg hover:bg-black/6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+      {/* The key starts the animation again on every press. */}
+      {shared && <div key={shared.at} role="status" className="shared absolute top-16 left-3 z-40 flex w-[min(17rem,calc(100%-1.5rem))] items-start gap-2.5 rounded-xl bg-white py-2.5 px-3 text-start text-black shadow-2xl">
+        {shared.copied && <svg width="30" height="30" viewBox="0 0 30 30" fill="none" className="shrink-0" aria-hidden><circle className="shared-ring" cx="15" cy="15" r="13" fill="#1d8a4e" /><path className="shared-tick" d="m9 15.500 4.200 4.200L21.500 11" pathLength="1" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>}
+        <div className="min-w-0 flex-1">
+          <p className={`pe-7 text-[17px] leading-tight font-bold ${shared.copied ? "text-[#14693a]" : ""}`}>{t(shared.copied ? "invite.copied" : "invite.blocked")}</p>
+          {!shared.copied && <input readOnly value={shared.link} dir="ltr" aria-label={t("invite.blocked")} onFocus={(e) => e.currentTarget.select()} className="ph-no-capture my-1.5 min-h-11 w-full rounded-lg border border-black/25 px-2.5 text-base" />}
+          <p className="mt-0.5 text-[13px] leading-snug">{t("invite.share")}{shared.brief && ` ${t("invite.brief")}`}</p>
+        </div>
+        <button onClick={() => { setShared(null); area.current?.focus({ preventScroll: true }); }} aria-label={t("walk.close")} className="absolute top-0 right-0 grid size-9 place-items-center rounded-lg hover:bg-black/6 pointer-coarse:size-11"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       </div>}
       {card && !big && <div role="group" aria-label={t("ride")} className="absolute inset-x-3 top-17 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 glass rounded-lg px-3 py-2 text-[15px] max-lg:top-44 landscape:max-lg:top-3 landscape:max-lg:left-76">
         {card.text && <p role="status" className="px-1 font-medium">{card.text}</p>}
@@ -443,12 +446,12 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
       <SmallMap key={`${areaId} ${areas.length}`} next={neighborsOf(areas, areaId).map((a) => ({ id: a.id, name: places.find((p) => p.id === a.id)?.name ?? a.name, center: a.center }))} onLeave={leave} city={city} big={big} onBig={(to) => { setBig(to); if (!to) area.current?.focus({ preventScroll: true }); }} />
       {shop && !big && <Shop key={shop.id} shop={shop} onClose={() => { setShop(null); area.current?.focus({ preventScroll: true }); }} />}
       {!big && <Stick onMove={(x, y) => me.current?.push(x, y)} />}
-      {!big && <div role="group" aria-label={t("walk.moves")} className="absolute right-3 bottom-12 z-30 flex gap-2 pointer-coarse:right-4 pointer-coarse:bottom-14 pointer-coarse:grid pointer-coarse:grid-cols-2">
-        {/* First, so the other buttons stay where they are when it comes and goes. */}
-        {high && <Move name={t("walk.down")} hint={t("walk.shift")} wide on={diving} onPress={() => me.current?.dive(true)} onRelease={() => me.current?.dive(false)} icon="M12 5v14M5.500 12.500 12 19l6.500-6.500" />}
-        {here !== null && <Move name={t("live.emoji")} hint="E" wide on={emoji} onPress={() => { setTray(false); setEmoji(!emoji); }} icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.500 14.500c.800 1.300 2 2 3.500 2s2.700-.700 3.500-2M9 9.500h.01M15 9.500h.01" />}
-        {!ride.aboard && <Move name={t("walk.hover")} hint="H" on={hovering} onPress={() => me.current?.hover()} icon={isGear(way) ? DRAWN[way] : HOVER} />}
-        {!ride.aboard && <Move name={t("walk.jump")} hint={t("walk.space")} onPress={jump} icon="M12 19V5M5.500 11.500 12 5l6.500 6.500" />}
+      {!big && <div role="group" aria-label={t("walk.moves")} className="absolute right-3 bottom-12 z-30 flex gap-2 pointer-coarse:right-4 pointer-coarse:bottom-14 pointer-coarse:grid pointer-coarse:auto-rows-fr pointer-coarse:grid-cols-2">
+        {/* All the same size. On a phone, Down and Emoji are above Hover and Jump. */}
+        {high && <Move name={t("walk.down")} hint={t("walk.shift")} side={1} on={diving} onPress={() => me.current?.dive(true)} onRelease={() => me.current?.dive(false)} icon="M12 5v14M5.500 12.500 12 19l6.500-6.500" />}
+        {here !== null && <Move name={t("live.emoji")} hint="E" side={2} on={emoji} onPress={() => { setTray(false); setEmoji(!emoji); }} icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.500 14.500c.800 1.300 2 2 3.500 2s2.700-.700 3.500-2M9 9.500h.01M15 9.500h.01" />}
+        {!ride.aboard && <Move name={t("walk.hover")} hint="H" side={1} on={hovering} onPress={() => me.current?.hover()} icon={isGear(way) ? DRAWN[way] : HOVER} />}
+        {!ride.aboard && <Move name={t("walk.jump")} hint={t("walk.space")} side={2} onPress={jump} icon="M12 19V5M5.500 11.500 12 5l6.500 6.500" />}
       </div>}
       {!big && !ride.aboard && <button onClick={() => { setEmoji(false); setTray(!tray); }} onMouseDown={(e) => e.preventDefault()} aria-expanded={tray} className={`absolute top-29 left-34 flex min-h-11 max-w-[calc(100%-9.25rem)] touch-manipulation items-center gap-2 rounded-lg px-3 text-start text-black shadow-lg select-none landscape:max-lg:top-17 lg:top-auto lg:right-3 lg:bottom-28 lg:left-auto lg:min-h-18 lg:w-72 lg:max-w-none lg:gap-3 lg:rounded-xl lg:px-4 ${tray ? "bg-[#f3c56b]" : "bg-white hover:bg-[#fff3d9]"}`}>
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 max-lg:size-6 ${car === "loading" ? "animate-pulse" : ""}`} aria-hidden><path d={DRAWN[way]} /></svg>
@@ -492,10 +495,10 @@ const Tile = ({ name, drawn, on, onPick }: { name: string; drawn: string; on: bo
 );
 
 /** One way to move. It acts as soon as it is pressed, or for as long as it is held if it has `onRelease`, and keeps the keyboard with the city, so Space still jumps after a click. */
-function Move({ name, hint, icon, on, wide, busy, onPress, onRelease }: { name: string; hint: string; icon: string; on?: boolean; wide?: boolean; busy?: boolean; onPress: () => void; onRelease?: () => void }) {
+function Move({ name, hint, icon, on, side, busy, onPress, onRelease }: { name: string; hint: string; icon: string; on?: boolean; /** Its column on a phone, so no button moves when another comes or goes. */ side?: 1 | 2; busy?: boolean; onPress: () => void; onRelease?: () => void }) {
   return (
     <button aria-pressed={on} disabled={busy} onMouseDown={(e) => e.preventDefault()} onPointerDown={(e) => { if (e.button !== 0) return; if (onRelease) e.currentTarget.setPointerCapture(e.pointerId); onPress(); }} onPointerUp={onRelease} onPointerCancel={onRelease} onKeyUp={onRelease} onBlur={onRelease} onKeyDown={(e) => { if (!e.repeat && (e.code === "Enter" || e.code === "Space")) { e.preventDefault(); onPress(); } }} onContextMenu={(e) => e.preventDefault()}
-      className={`flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-medium select-none disabled:opacity-60 pointer-coarse:min-h-15 pointer-coarse:min-w-19 pointer-coarse:flex-col pointer-coarse:gap-0.5 pointer-coarse:px-2 pointer-coarse:text-[13px] ${wide ? "pointer-coarse:col-span-2 pointer-coarse:min-h-17" : ""} ${on ? "bg-[#f3c56b] text-black" : "glass"}`}>
+      className={`flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-medium select-none disabled:opacity-60 pointer-coarse:min-h-15 pointer-coarse:min-w-19 pointer-coarse:flex-col pointer-coarse:gap-0.5 pointer-coarse:px-2 pointer-coarse:text-[13px] ${side === 1 ? "pointer-coarse:col-start-1" : side === 2 ? "pointer-coarse:col-start-2" : ""} ${on ? "bg-[#f3c56b] text-black" : "glass"}`}>
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={busy ? "animate-pulse" : ""} aria-hidden><path d={icon} /></svg>
       {name}
       <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-white/40"}`} aria-hidden>{hint}</kbd>
