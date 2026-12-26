@@ -286,6 +286,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
   - Its own heights, ground or trees go in `packages/opencities/src/builder/cities/<country>-<place>.mjs`. Copy one that is close to what you need. It is found by itself, and its `box` must hold your place and touch no other city's box.
   - Credits that need more than `sources` in `place.json` go in `SOURCES.md` in the place's folder.
   - Lessons go in `LESSONS.md` there.
+  - If your place needs a new option in the builder, set it in its file in `builder/cities/`, and look it up on a line of its own where it is used, as `arcadesIn` in `builder/scene.mjs` does. Don't add it to the long lines that start `readMap` and `buildScene`, or to the long import in `bin/opencities.mjs`, because most pull requests edit those.
 - Set the opening view so people see the best-known landmark first: `"view": { "at": [lat, lon], "facing": 90, "distance": 1500, "rise": 0.3 }`. `facing` is a compass direction in degrees, and `rise` is how far the camera looks down, from 0.07 to 1.45.
 - People start walking in the middle of that view. To choose a better spot, add `"walk": { "at": [lat, lon], "facing": 25 }`, with `"rise": -0.2` to look up at something tall, at a well-known spot in the open where people see the skyline or a landmark right away, never beside a wall or in deep shade.
 - With the site running, `node site/scripts/pictures.mjs us/portland` makes the place's card and share pictures. Run it again after changing the view.
