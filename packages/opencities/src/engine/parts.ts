@@ -71,15 +71,7 @@ export function partGeometry(parts: Part[], known: (id: string | 0) => number, g
     const about = [(group * 7.31) % 97, kind, facade, single ? top + (top > 5.8 ? 1.2 : 0.3) : top];
     const rgb = (c: string) => (c ? new THREE.Color(c).toArray() : [-1, -1, -1]);
     const wallPaint = rgb(wallColor), roofPaint = roofColor ? rgb(roofColor) : roof ? wallPaint : [-1, -1, -1];
-    const put = ([x, y, up]: Spot, n: number[], u: number, v: number, color: number[], back?: number) => {
-      all.start();
-      all.add(x, up + foot, -y);
-      all.add(n[0], n[1], n[2]);
-      all.add(u, v);
-      all.add(about[0], about[1], about[2], about[3]);
-      all.add(color[0], color[1], color[2]);
-      all.end(back);
-    };
+    const put = ([x, y, up]: Spot, n: number[], u: number, v: number, color: number[], back?: number) => all.put(x, up + foot, -y, n[0], n[1], n[2], u, v, about, color, back);
     const c = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length);
 
     /** A sloping face. A steep one on a tall building is really a wall, so it has windows. */
@@ -148,7 +140,7 @@ export function partGeometry(parts: Part[], known: (id: string | 0) => number, g
     } else {
       // A flat roof sits a little below the top of a wide wall.
       const deck = top - base > 6 && longest > 9 && facade !== FACADE.plain ? top - 1 : top;
-      for (const t of THREE.ShapeUtils.triangulateShape(ring, [])) for (const i of t) put([ring[i].x, ring[i].y, deck], [0, 1, 0], 0, -1, roofPaint, ring.length);
+      all.cover(THREE.ShapeUtils.triangulateShape(ring, []), (i) => all.put(ring[i].x, deck + foot, -ring[i].y, 0, 1, 0, 0, -1, about, roofPaint, ring.length));
     }
 
     // People walk under the floors of an arcade, so these have a ceiling.
@@ -158,10 +150,15 @@ export function partGeometry(parts: Part[], known: (id: string | 0) => number, g
     outline.forEach((a, i) => {
       const b = outline[(i + 1) % outline.length], len = a.distanceTo(b);
       if (len < 0.01) return;
-      const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len], whole = len > BAY[facade] * 1.5, from = whole ? Math.ceil(bays) : bays;
+      const nx = (b.y - a.y) / len, nz = (b.x - a.x) / len, whole = len > BAY[facade] * 1.5, from = whole ? Math.ceil(bays) : bays;
       const to = from + (whole ? Math.round(len / BAY[facade]) : len / BAY[facade]);
-      const [ha, hb] = [upTo(a), upTo(b)];
-      for (const [p, up, u] of [[a, base, from], [b, base, to], [b, hb, to], [a, base, from], [b, hb, to], [a, ha, from]] as const) put([p.x, p.y, up], n, u, up, wallPaint);
+      const ha = upTo(a), hb = upTo(b), low = base + foot;
+      const first = all.put(a.x, low, -a.y, nx, 0, nz, from, base, about, wallPaint);
+      all.put(b.x, low, -b.y, nx, 0, nz, to, base, about, wallPaint);
+      const over = all.put(b.x, hb + foot, -b.y, nx, 0, nz, to, hb, about, wallPaint);
+      all.again(first);
+      all.again(over);
+      all.put(a.x, ha + foot, -a.y, nx, 0, nz, from, ha, about, wallPaint);
       bays = to;
     });
   }
