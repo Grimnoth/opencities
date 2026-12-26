@@ -11,7 +11,8 @@
   },
   "shapeSources": [
     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
-    "https://www.openstreetmap.org/relation/14273628"
+    "https://www.openstreetmap.org/relation/14273628",
+    "https://commons.wikimedia.org/wiki/File:SFO_IT_(35656942334).jpg"
   ],
   "notes": "The hall's long roof, which rises and falls in three waves, was measured from the 2023 USGS laser scan, on a 1 m grid, and is drawn as flat strips 6 m deep. The lower floors follow the map's outline at the height the scan shows most. The trusses under the roof are not drawn. Colors are estimated, with one photo on Wikimedia Commons as a guide.",
   "sections": [
