@@ -297,9 +297,17 @@ export const flatFragment = /* glsl */ `
   ${photo}
   uniform vec3 uColor; uniform float uWater; uniform float uLamp; uniform float uTime;
   varying vec3 vPos; varying float vDist;
+  #ifdef SHORE
+  uniform sampler2D uPaint; uniform float uHalf; uniform vec3 uSandColor;
+  #endif
   ${sand}
   void main() {
     vec3 c = uColor;
+    #ifdef SHORE
+    // Where the picture on the hills has a beach. Its edge fades into the empty sea, which is taken out.
+    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
+    float beach = plain.a < 0.1 ? 0.0 : 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    #endif
     if (uWater > 0.5) {
       float w = sin(vPos.x * 0.055 + uTime * 0.5) * sin(vPos.z * 0.11 - uTime * 0.7) + 0.6 * sin(vPos.x * 0.021 - vPos.z * 0.05 + uTime * 0.35);
       float fade = 1.0 - smoothstep(300.0, 1400.0, vDist);
@@ -316,7 +324,13 @@ export const flatFragment = /* glsl */ `
       #ifdef SAND
       real = sandy(uColor, real);
       #endif
-      c = mix(c, real, seen * (uColor.g > uColor.r * 1.05 ? 1.0 : uTown));
+      float worn = uColor.g > uColor.r * 1.05 ? 1.0 : uTown;
+      #ifdef SHORE
+      c = mix(c, uSandColor, beach);
+      real = mix(real, sandy(uSandColor, real), beach);
+      worn = mix(worn, 1.0, beach);
+      #endif
+      c = mix(c, real, seen * worn);
     }
     #endif
     if (uWater < 0.5) {

@@ -109,6 +109,8 @@ export function buildHills(hills: Hills, paint: Paint, uniforms: Record<string, 
   let closed = false;
   return {
     mesh,
+    /** What the flat land under the shore needs to know where the beaches are, if there are any. */
+    beaches: hasSand(paint) ? { uPaint: map, uHalf: material.uniforms.uHalf, uSandColor: material.uniforms.uSandColor } : null,
     follow: patches?.follow,
     status: () => patches?.status() ?? null,
     /** Paints the land, parks and streets into one picture, once. Where nothing is painted, the sea shows. */
