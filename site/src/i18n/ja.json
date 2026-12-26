@@ -336,7 +336,7 @@
   "about.review": "誰が確認するか",
   "about.review.text": "すべての変更は、形式、位置、サイズ、出典の自動チェックを受けます。その後、人がGitHubで確認します。",
   "about.feedback": "ご意見",
-  "about.feedback.text": "アイデアや気になる点があれば、LinkedInで<a>{a}</a>、<b>{b}</b>、または<c>{c}</c>にお知らせください。",
+  "about.feedback.text": "アイデアや気になる点があれば、LinkedInで<a>{a}</a>、<b>{b}</b>、<c>{c}</c>、または<d>{d}</d>にお知らせください。",
   "about.licenses": "ライセンス",
   "about.licenses.text": "コードはMITライセンスです。OpenStreetMapから作った街のデータはODbLです。ほかのオープンライセンスのデータを含む場所もあり、すべて<a>データライセンスのページ</a>に載せています。地球儀にはNASAのBlue Marbleの画像を使っています。パブリックドメインです。",
   "privacy.none": "オープンシティーズには、アカウントもCookieも広告もありません。",

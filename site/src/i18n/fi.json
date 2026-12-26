@@ -336,7 +336,7 @@
   "about.review": "Kuka tarkistaa työn",
   "about.review.text": "Jokainen muutos käy läpi automaattiset tarkistukset: muoto, sijainti, koko ja lähteet. Sen jälkeen ihminen arvioi sen GitHubissa.",
   "about.feedback": "Palaute",
-  "about.feedback.text": "Onko sinulla idea, tai etkö pidä jostakin? Kerro siitä LinkedInissä: <a>{a}</a>, <b>{b}</b> tai <c>{c}</c>.",
+  "about.feedback.text": "Onko sinulla idea, tai etkö pidä jostakin? Kerro siitä LinkedInissä: <a>{a}</a>, <b>{b}</b>, <c>{c}</c> tai <d>{d}</d>.",
   "about.licenses": "Lisenssit",
   "about.licenses.text": "Koodi on MIT-lisensoitu. OpenStreetMapiin perustuva kaupunkidata on ODbL-lisensoitu. Joissakin paikoissa on dataa muilla avoimilla lisensseillä, ja ne kaikki luetellaan <a>datalisenssien sivulla</a>. Maapallossa käytetään NASAn Blue Marble -kuvia, jotka ovat vapaasti käytettävissä.",
   "privacy.none": "Avoimissa kaupungeissa ei ole käyttäjätilejä, evästeitä eikä mainoksia.",

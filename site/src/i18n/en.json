@@ -336,7 +336,7 @@
   "about.review": "Who checks the work",
   "about.review.text": "Every contribution passes automatic checks for its format, position, size and sources. Then a person reviews it on GitHub.",
   "about.feedback": "Feedback",
-  "about.feedback.text": "Have an idea, or something you don't like? Share it on LinkedIn with <a>{a}</a>, <b>{b}</b>, or <c>{c}</c>.",
+  "about.feedback.text": "Have an idea, or something you don't like? Share it on LinkedIn with <a>{a}</a>, <b>{b}</b>, <c>{c}</c>, or <d>{d}</d>.",
   "about.licenses": "Licenses",
   "about.licenses.text": "The code is MIT. City data built from OpenStreetMap is ODbL. Some places include data under other open licenses, and <a>the data license page</a> lists all of them. The globe uses NASA's Blue Marble pictures, which are public domain.",
   "privacy.none": "OpenCities has no accounts, no cookies and no ads.",
