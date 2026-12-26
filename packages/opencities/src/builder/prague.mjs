@@ -1,7 +1,7 @@
 // Prague's own height models and photos, which the city's planning institute (IPR Praha) shares under CC BY 4.0: how far each roof stands above the ground, the bare ground, trees, and what color the roofs are.
 import * as Lerc from "lerc";
 import sharp from "sharp";
-import { CONIFER, ROUND } from "../engine/tree-kinds.mjs";
+import { CONE, ROUND } from "../engine/tree-shapes.mjs";
 import { area, inside, METERS, project, tidy } from "./geo.mjs";
 import { cells, towersOf } from "./measure.mjs";
 import { getBytes, getJson } from "./net.mjs";
@@ -186,7 +186,7 @@ export async function pragueTrees([s, w, n, e]) {
     const { features, error, exceededTransferLimit } = await getJson(`${TREES}/query?${new URLSearchParams({ where: "kod_vp=71", geometry: [w, s, e, n].join(","), geometryType: "esriGeometryEnvelope", inSR: "4326", outSR: "4326", outFields: "objectid,kod_drevin", orderByFields: "objectid", resultOffset: from, resultRecordCount: PAGE, f: "json" })}`, { timeout: 60_000 });
     if (!features) throw new Error(error?.message ?? "no trees came back");
     // Each tree comes as a list of one spot.
-    for (const { attributes: a, geometry: g } of features) for (const [lon, lat] of g?.points ?? []) out.push({ lon: lon - east, lat: lat - north, tall: 7 + ((a.objectid * 7919) % 100) / 14, kind: a.kod_drevin === 1 ? CONIFER : ROUND });
+    for (const { attributes: a, geometry: g } of features) for (const [lon, lat] of g?.points ?? []) out.push({ lon: lon - east, lat: lat - north, tall: 7 + ((a.objectid * 7919) % 100) / 14, shape: a.kod_drevin === 1 ? CONE : ROUND });
     if (!exceededTransferLimit && features.length < PAGE) return out;
   }
 }

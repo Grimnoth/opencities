@@ -8,7 +8,7 @@ import { arcadesIn, raisesRails } from "./records.mjs";
 import { RAILS, railsIn } from "./roads.mjs";
 import { fallsFrom } from "./falls.mjs";
 import { sinkSea } from "./ground.mjs";
-import { kindFrom, withKind } from "../engine/tree-kinds.mjs";
+import { shapeFrom, withShape } from "../engine/tree-shapes.mjs";
 import { overpass } from "./net.mjs";
 import { arcadeRows, arcadesOf } from "./arcades.mjs";
 import { isUndrawn } from "./undrawn.mjs";
@@ -349,7 +349,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     if (e.type === "node") {
       const at = p.to(e);
       if (Math.max(...at.map(Math.abs)) > h) continue;
-      if (t.natural === "tree") mappedTrees.push([...at, Math.min(30, Math.max(3, number(t.height) ?? 6 + 5 * roll(e.id, 2))), kindFrom(t)]);
+      if (t.natural === "tree") mappedTrees.push([...at, Math.min(30, Math.max(3, number(t.height) ?? 6 + 5 * roll(e.id, 2))), shapeFrom(t)]);
       else if (t.natural === "peak" && t.name) peaks.push([t["name:en"] ?? t.name, ...at, Math.round(number(t.ele) ?? 0), fame[t.wikidata] ?? 0]);
     } else if (t.natural === "coastline") continue;
     else if (t.natural === "water") { if (t.intermittent !== "yes") { put(water, e, 60); for (const r of holes(e)) { const c = clip(tidy(r) ?? [], h); if (c && area(c) > 300) islands.push(c); } } }
@@ -411,7 +411,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   for (const [w, ...l] of rivers) for (let i = 0; i + 3 < l.length; i += 2) { const d = Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]); for (let s = 0; s <= d; s += 10) mark(l[i] + ((l[i + 2] - l[i]) * s) / (d || 1), l[i + 1] + ((l[i + 3] - l[i + 1]) * s) / (d || 1), w + 2); }
   // Real trees near the center first, and never more than a phone can draw.
   const fromMap = mappedTrees.length;
-  for (const t of planted) { const at = p.to(t); if (Math.max(...at.map(Math.abs)) <= h) mappedTrees.push([...at, t.tall, t.kind]); }
+  for (const t of planted) { const at = p.to(t); if (Math.max(...at.map(Math.abs)) <= h) mappedTrees.push([...at, t.tall, t.shape]); }
   // The city's list and the map often hold the same tree.
   if (planted.length) { const seen = new Set(); for (let i = mappedTrees.length - 1; i >= 0; i--) { const k = spot(mappedTrees[i][0], mappedTrees[i][1]); if (i < fromMap && seen.has(k)) mappedTrees.splice(i, 1); else seen.add(k); } }
   if (planted.length) mappedTrees.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]));
@@ -473,7 +473,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     if (kind !== "park") spread(green, 22, 9, 9000);
   }
   const list = new Int16Array(trees.length * 3);
-  trees.forEach(([x, y, t, kind], i) => list.set([x, y, withKind(Math.round(t * 10), kind)], i * 3));
+  trees.forEach(([x, y, t, shape], i) => list.set([x, y, withShape(Math.round(t * 10), shape)], i * 3));
 
   const flat = (rings) => rings.map((r) => r.flat());
   return {

@@ -1,4 +1,4 @@
-import { kindOf } from "../../engine/tree-kinds.mjs";
+import { shapeOf } from "../../engine/tree-shapes.mjs";
 import { getJson } from "../net.mjs";
 
 export default {
@@ -8,7 +8,7 @@ export default {
     async read([s, w, n, e]) {
       const rows = await getJson(`https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/les-arbres/exports/json?${new URLSearchParams({ select: "geo_point_2d,hauteurenm,genre,espece,varieteoucultivar", where: `in_bbox(geo_point_2d,${s},${w},${n},${e})` })}`);
       // A few heights are typing mistakes, and new trees often have none.
-      return rows.filter((r) => r.geo_point_2d).map((r) => ({ lon: r.geo_point_2d.lon, lat: r.geo_point_2d.lat, tall: r.hauteurenm > 1 && r.hauteurenm <= 35 ? Math.max(3, r.hauteurenm) : 6, kind: kindOf([r.genre, r.espece, r.varieteoucultivar].filter(Boolean).join(" ")) }));
+      return rows.filter((r) => r.geo_point_2d).map((r) => ({ lon: r.geo_point_2d.lon, lat: r.geo_point_2d.lat, tall: r.hauteurenm > 1 && r.hauteurenm <= 35 ? Math.max(3, r.hauteurenm) : 6, shape: shapeOf([r.genre, r.espece, r.varieteoucultivar].filter(Boolean).join(" ")) }));
     },
   },
 };

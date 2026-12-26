@@ -1,4 +1,4 @@
-import { kindOf } from "../../engine/tree-kinds.mjs";
+import { shapeOf } from "../../engine/tree-shapes.mjs";
 import { boxOf } from "../geo.mjs";
 import { getJson } from "../net.mjs";
 
@@ -23,7 +23,7 @@ export default {
     async read([s, w, n, e]) {
       const rows = await getJson(`https://data.cityofnewyork.us/resource/hn5i-inap.json?${new URLSearchParams({ $select: "dbh,genusspecies,location", $limit: "400000", $where: `tpstructure='Full' and within_box(location,${n},${w},${s},${e})` })}`);
       // Trunk width in inches. City trees grow quickly at first, then mostly wider.
-      return rows.filter((r) => r.location).map((r) => ({ lon: r.location.coordinates[0], lat: r.location.coordinates[1], tall: Math.min(24, 3 + 3.4 * Math.sqrt(Math.max(0, Number(r.dbh) || 4)) * 0.95), kind: kindOf(r.genusspecies) }));
+      return rows.filter((r) => r.location).map((r) => ({ lon: r.location.coordinates[0], lat: r.location.coordinates[1], tall: Math.min(24, 3 + 3.4 * Math.sqrt(Math.max(0, Number(r.dbh) || 4)) * 0.95), shape: shapeOf(r.genusspecies) }));
     },
   },
 };

@@ -3,7 +3,7 @@ import { aside } from "./aside.ts";
 import type { Ground } from "./hills.ts";
 import { sceneryStream, type Scenery } from "./scenery.ts";
 import { treeVariation } from "./scenery-format.mjs";
-import { BIRCH, COLUMN, CONIFER, PALM, PLANE, ROUND, USUAL, WILLOW } from "./tree-kinds.mjs";
+import { LAYERED, SLENDER, COLUMN, CONE, OPEN, OVAL, PALM, SPREADING, RED, ROUND, USUAL } from "./tree-shapes.mjs";
 import { treeFragment, treeShadowVertex, treeVertex } from "./shaders.ts";
 export type { Scenery } from "./scenery.ts";
 
@@ -30,11 +30,13 @@ function lump(detail: number, seed: number) {
 }
 
 /** A tree one meter tall. `aLeaf` is 1 on leaves and 0 on the trunk. Normals point out of the whole crown, which lights it softly. A simple tree ends with a plain trunk, which only a headset draws, because there it stands close by. */
-export function treeGeometry(fine: boolean, kind: number = ROUND) {
+export function treeGeometry(fine: boolean, shape: number = ROUND) {
   const position: number[] = [], normal: number[] = [], leaf: number[] = [], n = new THREE.Vector3();
   /** The middle of the crown, and how much its light changes from top to bottom. A narrow crown is lit from the side. */
-  const [mid, tall] = kind === COLUMN ? [0.5, 0.2] : kind === PALM ? [0.7, 1.1] : [0.55, 1.1];
+  const [mid, tall] = shape === COLUMN ? [0.5, 0.2] : shape === PALM ? [0.7, 1.1] : [0.55, 1.1];
   const trunk = (foot: number, top: number, high: number) => add(new THREE.CylinderGeometry(top, foot, high, 5, 1, true).translate(0, high / 2, 0), 0);
+  /** Branches that leave the trunk at `from`, each with the way it goes and how far it leans. */
+  const branches = (from: number, long: number, ways: number[][]) => { for (const [turn, lean] of ways) add(new THREE.CylinderGeometry(0.006, 0.013, long, 4, 1, true).translate(0, long / 2, 0).rotateZ(-lean).rotateY(turn).translate(0, from, 0), 0); };
   const crown = (lumps: number[][]) => { for (const [x, y, z, wide, high, seed, detail = 1] of lumps) add(lump(detail, seed).scale(wide, high, wide).translate(x, y, z), 1); };
   const add = (g: THREE.BufferGeometry, isLeaf: number) => {
     const flat = g.index ? g.toNonIndexed() : g, p = flat.attributes.position, own = flat.attributes.normal;
@@ -43,12 +45,12 @@ export function treeGeometry(fine: boolean, kind: number = ROUND) {
       n.set(p.getX(i), (p.getY(i) - mid) * tall, p.getZ(i)).normalize();
       if (isLeaf) n.multiplyScalar(0.65).add(new THREE.Vector3(own.getX(i), own.getY(i), own.getZ(i)).multiplyScalar(0.35)).normalize();
       // Pale trunks would turn black if their light came from below, as it does for the usual ones.
-      else if (kind > CONIFER) n.set(own.getX(i), own.getY(i), own.getZ(i));
+      else if (shape > CONE) n.set(own.getX(i), own.getY(i), own.getZ(i));
       normal.push(n.x, n.y, n.z);
       leaf.push(isLeaf);
     }
   };
-  if (kind === CONIFER) {
+  if (shape === CONE) {
     // Tiers of branches that narrow to a point, each a little out of round.
     if (fine) add(new THREE.CylinderGeometry(0.008, 0.02, 0.4, 5, 1, true).translate(0, 0.2, 0), 0);
     const tiers = fine ? 6 : 2;
@@ -57,7 +59,7 @@ export function treeGeometry(fine: boolean, kind: number = ROUND) {
       if (fine) for (let k = 0; k < p.count; k++) if (p.getY(k) < low + 0.01) { const w = 0.82 + 0.3 * Math.abs(Math.sin(Math.atan2(p.getZ(k), p.getX(k)) * 2.5 + i)); p.setXYZ(k, p.getX(k) * w, low - 0.03 * w, p.getZ(k) * w); }
       add(g, 1);
     }
-  } else if (fine && kind === PALM) {
+  } else if (fine && shape === PALM) {
     trunk(0.019, 0.012, 0.87);
     // Each leaf arches out and hangs, folded along its middle. It is seen from both sides.
     const LEAVES = 18, OUT = [0, 0.1, 0.2, 0.27], WIDE = [0.014, 0.048, 0.042, 0.004];
@@ -73,19 +75,30 @@ export function treeGeometry(fine: boolean, kind: number = ROUND) {
       g.computeVertexNormals();
       add(g, 1);
     }
-  } else if (fine && kind === COLUMN) {
+  } else if (fine && shape === COLUMN) {
     trunk(0.016, 0.014, 0.14);
     crown([[0, 0.3, 0, 0.088, 0.23, 1], [0.012, 0.52, -0.01, 0.094, 0.26, 2], [-0.008, 0.76, 0.008, 0.066, 0.24, 3]]);
-  } else if (fine && kind === BIRCH) {
+  } else if (fine && shape === SLENDER) {
     trunk(0.015, 0.006, 0.8);
     crown([[0, 0.83, 0, 0.11, 0.17, 1], [0.06, 0.68, 0.05, 0.14, 0.17, 2], [-0.08, 0.63, 0.04, 0.14, 0.17, 3], [0.01, 0.6, -0.09, 0.14, 0.17, 4], [0.09, 0.47, -0.02, 0.13, 0.14, 5], [-0.05, 0.45, 0.07, 0.14, 0.14, 6]]);
-  } else if (fine && kind === WILLOW) {
-    trunk(0.034, 0.024, 0.5);
-    crown([[0, 0.78, 0, 0.26, 0.21, 1], [0.14, 0.7, 0.08, 0.2, 0.18, 2], [-0.14, 0.7, -0.06, 0.2, 0.18, 3], ...Array.from({ length: 11 }, (_, i) => { const a = i * 0.571 + 0.2 * Math.sin(i * 5), out = 0.27 + 0.05 * Math.sin(i * 3); return [out * Math.cos(a), 0.45 + 0.05 * Math.sin(i * 4), out * Math.sin(a), 0.085, 0.31, i, 0]; })]);
-  } else if (fine && kind === PLANE) {
+  } else if (fine && shape === SPREADING) {
     trunk(0.03, 0.02, 0.56);
-    for (const [turn, lean] of [[0.4, 0.55], [2.5, 0.6], [4.5, 0.5]]) add(new THREE.CylinderGeometry(0.007, 0.014, 0.34, 4, 1, true).translate(0, 0.17, 0).rotateZ(-lean).rotateY(turn).translate(0, 0.36, 0), 0);
+    branches(0.36, 0.34, [[0.4, 0.55], [2.5, 0.6], [4.5, 0.5]]);
     crown([[0, 0.8, 0, 0.25, 0.2, 1], [0.21, 0.66, 0.06, 0.19, 0.17, 2], [-0.17, 0.69, 0.14, 0.2, 0.17, 3], [0.03, 0.64, -0.22, 0.2, 0.17, 4], [-0.17, 0.57, -0.08, 0.17, 0.14, 5], [0.09, 0.56, 0.2, 0.17, 0.14, 6, 0]]);
+  } else if (fine && shape === OVAL) {
+    trunk(0.026, 0.02, 0.3);
+    crown([[0, 0.75, 0, 0.19, 0.25, 1], [0.04, 0.6, 0.05, 0.22, 0.27, 2], [-0.05, 0.54, -0.03, 0.23, 0.26, 3], [0.03, 0.38, -0.06, 0.22, 0.18, 4], [-0.02, 0.35, 0.07, 0.21, 0.17, 5]]);
+  } else if (fine && shape === LAYERED) {
+    trunk(0.024, 0.008, 0.86);
+    branches(0.34, 0.48, [[-0.15, 0.57], [-2.75, 0.52], [1.43, 0.64], [-1.72, 0.69]]);
+    crown([[0.02, 0.9, 0, 0.24, 0.09, 1], [0.25, 0.77, 0.04, 0.23, 0.085, 2], [-0.23, 0.79, 0.09, 0.24, 0.085, 3], [0.04, 0.73, -0.26, 0.23, 0.08, 4], [-0.04, 0.67, 0.24, 0.22, 0.08, 5]]);
+  } else if (fine && shape === OPEN) {
+    trunk(0.024, 0.01, 0.84);
+    branches(0.4, 0.4, [[0.26, 0.5], [2.21, 0.5], [-2.1, 0.55], [-0.96, 0.71]]);
+    crown([[0.01, 0.91, 0, 0.13, 0.09, 1], [0.19, 0.76, -0.05, 0.14, 0.09, 2], [-0.12, 0.77, -0.16, 0.13, 0.08, 3], [-0.1, 0.72, 0.17, 0.14, 0.09, 4], [0.13, 0.64, 0.18, 0.11, 0.07, 5]]);
+  } else if (fine && shape === RED) {
+    trunk(0.026, 0.018, 0.34);
+    crown([[0, 0.75, 0, 0.23, 0.24, 1], [0.16, 0.58, 0.07, 0.2, 0.2, 2], [-0.15, 0.6, 0.1, 0.21, 0.2, 3], [0.01, 0.56, -0.17, 0.21, 0.2, 4], [0, 0.42, 0.04, 0.21, 0.17, 5]]);
   } else if (fine) {
     add(new THREE.CylinderGeometry(0.014, 0.028, 0.45, 5, 1, true).translate(0, 0.22, 0), 0);
     for (const [x, y, z, r, k] of [[0, 0.74, 0, 0.25, 1], [0.17, 0.58, 0.06, 0.21, 2], [-0.15, 0.6, 0.11, 0.21, 3], [0.02, 0.56, -0.18, 0.2, 4], [-0.08, 0.46, -0.04, 0.2, 5], [0.08, 0.47, 0.17, 0.17, 6]]) add(lump(1, k).scale(r, r * 0.92, r).translate(x, y, z), 1);
@@ -103,33 +116,33 @@ export const leavesOf = (g: THREE.BufferGeometry) => (g.attributes.aLeaf.array a
 
 /** The shapes trees are drawn with, each made when a tree first needs it. */
 export function treeShapes(conifers = false) {
-  const made = new Map<string, THREE.BufferGeometry>(), usual = conifers ? CONIFER : ROUND;
-  const shape = (fine: boolean, kind: number) => {
-    const key = `${fine},${kind}`, known = made.get(key);
+  const made = new Map<string, THREE.BufferGeometry>(), usual = conifers ? CONE : ROUND;
+  const model = (fine: boolean, shape: number) => {
+    const key = `${fine},${shape}`, known = made.get(key);
     if (known) return known;
-    const g = treeGeometry(fine, kind);
+    const g = treeGeometry(fine, shape);
     g.userData.leaves = leavesOf(g);
     made.set(key, g);
     return g;
   };
   return {
-    /** Sorts trees by the shape they need. `spots` holds four numbers for each tree and `feet` three, as the shader reads them. From far away one shape does for nearly all, because the shader pulls it into the outline of each kind. */
+    /** Sorts trees by the shape they need. `spots` holds four numbers for each tree and `feet` three, as the shader reads them. From far away one shape does for nearly all, because the shader pulls it into the outline of each shape. */
     sort(spots: Float32Array, feet: Float32Array) {
       const near = new Map<THREE.BufferGeometry, number[]>(), far = new Map<THREE.BufferGeometry, number[]>();
       const put = (into: typeof near, g: THREE.BufferGeometry, i: number) => { const l = into.get(g); if (l) l.push(i); else into.set(g, [i]); };
       for (let i = 0; i < spots.length / 4; i++) {
-        let kind = Math.floor(spots[i * 4 + 2] / 100);
-        // A tree of the place's usual kind looks the same whether or not the file names it.
-        if (kind === usual) { kind = USUAL; spots[i * 4 + 2] -= 100 * usual; }
-        put(near, shape(true, kind || usual), i);
-        put(far, shape(false, kind ? ROUND : usual), i);
+        let shape = Math.floor(spots[i * 4 + 2] / 100);
+        // A tree of the place's usual shape looks the same whether or not the file names it.
+        if (shape === usual) { shape = USUAL; spots[i * 4 + 2] -= 100 * usual; }
+        put(near, model(true, shape || usual), i);
+        put(far, model(false, shape ? ROUND : usual), i);
       }
       const all = spots.length / 4, whole = [new THREE.InstancedBufferAttribute(spots, 4), new THREE.InstancedBufferAttribute(feet, 3)];
-      return [near, far].map((groups) => Array.from(groups, ([shape, list]) => {
-        if (list.length === all) return { shape, count: all, spots: whole[0], feet: whole[1] };
+      return [near, far].map((groups) => Array.from(groups, ([model, list]) => {
+        if (list.length === all) return { model, count: all, spots: whole[0], feet: whole[1] };
         const own = [new Float32Array(list.length * 4), new Float32Array(list.length * 3)];
         list.forEach((i, k) => { own[0].set(spots.subarray(i * 4, i * 4 + 4), k * 4); own[1].set(feet.subarray(i * 3, i * 3 + 3), k * 3); });
-        return { shape, count: list.length, spots: new THREE.InstancedBufferAttribute(own[0], 4), feet: new THREE.InstancedBufferAttribute(own[1], 3) };
+        return { model, count: list.length, spots: new THREE.InstancedBufferAttribute(own[0], 4), feet: new THREE.InstancedBufferAttribute(own[1], 3) };
       }));
     },
     dispose() { for (const g of made.values()) g.dispose(); },
@@ -230,16 +243,16 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, f
         const [x, z] = [numbers[i * 4], numbers[i * 4 + 1]];
         if (hilly) under.set([ground(x, z), (ground(x + 8, z) - ground(x - 8, z)) / 16, (ground(x, z + 8) - ground(x, z - 8)) / 16], i * 3);
       }
-      const [near, far] = shapes.sort(spots, under).map((groups, simple) => groups.map(({ shape, count, spots, feet }) => {
+      const [near, far] = shapes.sort(spots, under).map((groups, simple) => groups.map(({ model, count, spots, feet }) => {
         const g = new THREE.InstancedBufferGeometry();
-        for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, scenery ? shape.attributes[name].clone() : shape.attributes[name]);
+        for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, scenery ? model.attributes[name].clone() : model.attributes[name]);
         g.setAttribute("aTree", spots);
         g.setAttribute("aGround", feet);
         g.instanceCount = count;
         g.boundingSphere = new THREE.Sphere(new THREE.Vector3(cx, middle + 10, cz), CELL * (hilly ? 0.85 : 0.75));
         const m = new THREE.Mesh(g, materials[simple]);
         m.renderOrder = 11;
-        m.userData.crown = shape.userData.leaves;
+        m.userData.crown = model.userData.leaves;
         scene.add(m);
         return m;
       }));

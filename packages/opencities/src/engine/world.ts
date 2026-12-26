@@ -172,9 +172,9 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
           feet.set([ground(x, z), (ground(x + 8, z) - ground(x - 8, z)) / 16, (ground(x, z + 8) - ground(x, z - 8)) / 16], i * 3);
         }
         const middle = new THREE.Vector3(x0 + wide / 2, ground(x0 + wide / 2, z0 + deep / 2) + 10, z0 + deep / 2);
-        const shadow = new THREE.Group(), [near, far] = crowns.sort(spots, feet).map((groups, simple) => new THREE.Group().add(...groups.map(({ shape, count, spots, feet }) => {
+        const shadow = new THREE.Group(), [near, far] = crowns.sort(spots, feet).map((groups, simple) => new THREE.Group().add(...groups.map(({ model, count, spots, feet }) => {
           const g = new THREE.InstancedBufferGeometry();
-          for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, shape.attributes[name].clone());
+          for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, model.attributes[name].clone());
           g.setAttribute("aTree", spots); g.setAttribute("aGround", feet);
           g.instanceCount = count;
           g.boundingSphere = new THREE.Sphere(middle, Math.hypot(wide, deep) / 2 + 40);
