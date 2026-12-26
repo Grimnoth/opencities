@@ -23,6 +23,8 @@ export const STYLES: Record<string, Look> = {
   portugal: { walls: ["#efece4", "#e8e2d5", "#f0eeea", "#e3d6bd", "#dcd4c4", "#e6d3c3"], roofs: ["#b9aa9a", "#a39a8f", "#c9c0b3"], ground: "#aea594", road: "#66666a", green: "#66784a", tiles: ["#b0694c", "#a65f45", "#b97656", "#9a5a44"], wild: "#737a55", glass: 0.25, rock: "#a08f76" },
   // Pale painted concrete, white and pastel plaster and blue-gray glass, with clay tiles on shophouses and deep green trees.
   singapore: { walls: ["#e4dfd3", "#cfd3d2", "#d9c9ae", "#ece8de", "#c4b5a3", "#a9b6bb"], roofs: ["#b3b0a8", "#94979a", "#cbc7bd"], ground: "#a6a297", road: "#606266", green: "#4f7a3f", tiles: ["#a5634a", "#b0705a", "#8f5a47", "#96705c"], glass: 0.5 },
+  // White and cream shophouses stained by the rains and brown timber houses, under rust, orange, gray and blue metal and tile roofs, around ruins of red brick, on a green river plain.
+  ayutthaya: { walls: ["#e4ddcf", "#d6c9b2", "#e9e5da", "#c9b79c", "#b89a7c", "#cbc8bf"], roofs: ["#b0aca3", "#97938c", "#c4beb2"], ground: "#aba189", road: "#646567", green: "#5a8044", tiles: ["#a85c40", "#8f5644", "#b8754f", "#7d7e7f", "#6f8291"], wild: "#5f7a44", glass: 0.25 },
   // White, cream and gray painted concrete stained by the rains, and blue-gray glass towers, over shophouses with rust, gray and orange roofs, under evergreen trees.
   bangkok: { walls: ["#ded8cb", "#cfc8ba", "#d9c8ae", "#e8e4da", "#bdb9b0", "#a8b4b9", "#d2bba2"], roofs: ["#aaa69d", "#8f8d88", "#c3bdb1"], ground: "#a5a095", road: "#626365", green: "#4f7a40", tiles: ["#a75f43", "#8b5344", "#77787a", "#b3714f", "#96705c"], glass: 0.4 },
   // White, cream and sand painted concrete towers with some blue-green glass, over low houses with gray, green and brown roofs, under evergreen ridges.
