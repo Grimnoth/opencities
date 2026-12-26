@@ -1,0 +1,123 @@
+{
+  "id": "us/daly-city",
+  "name": "Daly City",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "戴利城",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Daly City",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Daly City",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "Daly City",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Daly City",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Daly City",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Daly City",
+      "region": "California"
+    },
+    "ko": {
+      "name": "Daly City",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Daly City",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Daly City",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Daly City",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Daly City",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Daly City",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "Daly City",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Daly City",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Daly City",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Thành phố Daly",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Daly City",
+      "region": "क्यालिफोर्निया"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.69,
+    -122.445
+  ],
+  "reach": 7500,
+  "population": 101005,
+  "populationSource": "https://www.openstreetmap.org/relation/112271",
+  "qualifies": "Daly City has about 101,005 people.",
+  "osm": "relation/112271",
+  "wikidata": "Q370925",
+  "style": "city",
+  "maintainers": [],
+  "photos": null,
+  "counts": {
+    "mapped": 159179,
+    "drawn": 40625,
+    "recorded": 14808,
+    "floors": 319,
+    "guessed": 25498,
+    "sections": 284,
+    "bridges": 1126,
+    "trees": 66106,
+    "mappedTrees": 6106,
+    "canopy": 169141
+  },
+  "relief": 235,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}
