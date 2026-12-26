@@ -3,11 +3,16 @@
 import { box, egg, join, lighten, mesh, noise, rod } from "./sculpt.mjs";
 
 const { PI, abs, atan2, cos, hypot, max, min, round, sin } = Math;
-const FONT = Object.fromEntries("A01110 11011 11111 11011 11011|B11110 11011 11110 11011 11110|C11111 11000 11000 11000 11111|D11110 11011 11011 11011 11110|E11111 11000 11110 11000 11111|F11111 11000 11110 11000 11000|G11111 11000 11011 11001 11111|H11011 11011 11111 11011 11011|I01100 01100 01100 01100 01100|K11011 11010 11100 11010 11011|L11000 11000 11000 11000 11111|M10001 11011 11111 10101 10101|N11001 11101 11111 10111 10011|O11111 11011 11011 11011 11111|P11111 11011 11111 11000 11000|R11111 11011 11110 11011 11011|S11111 11000 11111 00011 11111|T11111 01110 01110 01110 01110|U11011 11011 11011 11011 11111|V11011 11011 11011 01110 00100|W10101 10101 11111 11111 01010|X11011 01110 00100 01110 11011|Y11011 11011 01110 01110 01110|Z11111 00110 01100 11000 11111|011111 11011 11011 11011 11111|101100 11100 01100 01100 11110|211111 00011 11111 11000 11111".split("|").map((l) => [l[0], l.slice(1).split(" ")]));
+const FONT = Object.fromEntries("A01110 11011 11111 11011 11011|B11110 11011 11110 11011 11110|C11111 11000 11000 11000 11111|D11110 11011 11011 11011 11110|E11111 11000 11110 11000 11111|F11111 11000 11110 11000 11000|G11111 11000 11011 11001 11111|H11011 11011 11111 11011 11011|I01100 01100 01100 01100 01100|K11011 11010 11100 11010 11011|L11000 11000 11000 11000 11111|M10001 11011 11111 10101 10101|N11001 11101 11111 10111 10011|O11111 11011 11011 11011 11111|P11111 11011 11111 11000 11000|R11111 11011 11110 11011 11011|S11111 11000 11111 00011 11111|T11111 01110 01110 01110 01110|U11011 11011 11011 11011 11111|V11011 11011 11011 01110 00100|W10101 10101 11111 11111 01010|X11011 01110 00100 01110 11011|Y11011 11011 01110 01110 01110|Z11111 00110 01100 11000 11111|011111 11011 11011 11011 11111|101100 11100 01100 01100 11110|211111 00011 11111 11000 11111|411011 11011 11111 00011 00011|511111 11000 11111 00011 11111|811111 11011 01110 11011 11111".split("|").map((l) => [l[0], l.slice(1).split(" ")]));
 
 export function parts(k, w) {
-  const { s } = k, { block, flat, reveal } = w;
+  const { s } = k, { block, flat } = w;
+  // Bars from tools.mjs face inward, which makes them dark, so they are turned here.
+  const { bar, tri } = s; s.bar = (...q) => { s.tri = (m, a, b, c) => tri(m, a, c, b); bar(...q); s.tri = tri; };
+  /** The sides of an opening, from depth d inward to e, seen from within it. */
+  const reveal = (m, f, ring, d, e) => w.reveal(m, f, ring, e, d);
   const p = {
+    reveal,
     /** A closed ledge made of slabs: [bottom, top, meters out], from `back` to that far out. It goes around the ends of whatever stands `from` meters out. */
     slabs(m, f, x0, x1, list, back = 0, from = 0) { for (const [y0, y1, d] of list) block(m, f, x0 - max(0, d - from), x1 + max(0, d - from), y0, y1, back, d); },
     ring: (x, w, y0, y1) => [[x - w / 2, y0], [x + w / 2, y0], [x + w / 2, y1], [x - w / 2, y1]],
@@ -74,6 +79,21 @@ export function parts(k, w) {
       for (const [c, d, t = 0.035] of held) s.bar(gold, put(...c), put(...d), t * g);
       for (let i = 0; i < rays; i++) { const q = ((i / (rays - 1)) * 1.3 - 0.65) * PI; s.bar(gold, put(e + sin(q) * 0.1, 1.76 + cos(q) * 0.1, -0.02), put(e + sin(q) * 0.27, 1.76 + cos(q) * 0.27, -0.02), 0.022 * g); }
     },
+    /** Rough stone blocks in rows on a wall, between x0 and x1, around `gaps(y)` that list [from, to] left free. */
+    rough(m, f, x0, x1, y0, y1, d, { high = 0.39, long = 0.82, out = 0.07, gaps = () => [] } = {}) {
+      const rows = max(1, round((y1 - y0) / high)), h = (y1 - y0) / rows, e = 0.035;
+      for (let i = 0; i < rows; i++) {
+        const a = y0 + i * h, b = a + h, free = [...gaps(a), ...gaps(b)].sort((p, q) => p[0] - q[0]), runs = []; let x = x0;
+        for (const [g, j] of free) { if (g > x) runs.push([x, min(g, x1)]); x = max(x, j); } if (x < x1) runs.push([x, x1]);
+        for (const [u, v] of runs) {
+          if (v - u < 0.12) continue;
+          const n = max(1, round((v - u) / long + (i % 2 ? 0.5 : 0) * ((v - u) / long > 1.6 ? 1 : 0))), w0 = (v - u) / n;
+          for (let j = 0; j < n; j++) { const [p0, p1] = [u + j * w0 + 0.012, u + (j + 1) * w0 - 0.012], l = [[p0, a + 0.012], [p1, a + 0.012], [p1, b - 0.012], [p0, b - 0.012]], t = [[p0 + e, a + e], [p1 - e, a + e], [p1 - e, b - e], [p0 + e, b - e]].map((q) => f.at(...q, d + out)), o = l.map((q) => f.at(...q, d)); s.quad(m, ...t); for (let q = 0; q < 4; q++) s.quad(m, o[q], o[(q + 1) % 4], t[(q + 1) % 4], t[q]); }
+        }
+      }
+    },
+    /** Wedge stones around a round-headed opening, from its springing up. */
+    wedges(m, f, x, r, spring, wide, n, d, out = 0.1) { for (let i = 0; i < n; i++) { const a = ((i + 0.04) / n) * PI, b = ((i + 0.96) / n) * PI, w1 = i === (n - 1) / 2 ? wide * 1.25 : wide * (i % 2 ? 0.85 : 1), l = [[r, a], [r + w1, a], [r + w1, b], [r, b]].map(([q, t]) => [x + q * cos(t), spring + q * sin(t)]), c = [0, 1].map((j) => l.reduce((v, q) => v + q[j] / 4, 0)), t = l.map((q) => f.at(q[0] + (c[0] - q[0]) * 0.1, q[1] + (c[1] - q[1]) * 0.1, d + out)), o = l.map((q) => f.at(...q, d)); s.quad(m, ...t); for (let q = 0; q < 4; q++) s.quad(m, o[q], o[(q + 1) % 4], t[(q + 1) % 4], t[q]); } },
     lump: (c, half, r = 0.03) => (x, y, z) => box(x - c[0], y - c[1], z - c[2], ...half, r), blob: (c, half) => (x, y, z) => egg(x - c[0], y - c[1], z - c[2], ...half), limb: (a, b, r1, r2 = r1) => (x, y, z) => rod(x, y, z, a, b, r1, r2),
   };
   return p;

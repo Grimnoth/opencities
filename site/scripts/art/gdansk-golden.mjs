@@ -10,7 +10,7 @@ const WALL = "stone #c4bba6", CREAM = "stone #d9d1bd", PALE = "stone #dedad0", G
 const HALF = 7.04, DEEP = 4.05, COLUMNS = [-6.42, -2.9, 2.9, 6.42], AXIS = 4.68, LEDGE = 13.95;
 
 export async function golden() {
-  const k = masonry(), { s } = k, w = walls(k), { wall, flat, block, reveal } = w, p = parts(k, w);
+  const k = masonry(), { s } = k, w = walls(k), { wall, flat, block } = w, p = parts(k, w), { reveal } = p;
   // The two fronts, seen from outside. Both are the same but for their words and figures.
   const fronts = [
     { f: wall([DEEP, -HALF], [DEEP, HALF]), turn: 90, words: "CONCORDIA RESPVBLICAE PARVAE CRESCVNT DISCORDIA MAGNAE CONCIDVNT" },

@@ -10,7 +10,7 @@ const BRICK = "brick #935945", DEEP = "brick #754537", LIGHT = "brick #a06852", 
 const W = -7, E = 6.9, S = -6.7, N = 6.6, WALK = 12.7;
 
 export async function george() {
-  const k = masonry(), { s } = k, w = walls(k), { wall, flat, block, reveal } = w, p = parts(k, w);
+  const k = masonry(), { s } = k, w = walls(k), { wall, flat, block } = w, p = parts(k, w), { reveal } = p;
   /** Two round arches side by side: the head of each tall panel. */
   const twin = (x, w0, y0, y1, n = 8) => { const r = w0 / 4, c = y1 - r, arc = (m) => Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * PI; return [m + r * cos(a), c + r * sin(a)]; }); return [[x - w0 / 2, y0], [x + w0 / 2, y0], ...arc(x + r), ...arc(x - r).slice(1)]; };
   /** A side: tall panels with a window each, and pairs of small windows or doors below. */

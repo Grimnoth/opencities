@@ -14,6 +14,7 @@ import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { monument } from "./gdansk-westerplatte.mjs";
+import { upland } from "./gdansk-upland.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
 const { cos, sin, PI, max, min } = Math, PLACE = "places/pl/gdansk", BY = "pablo-mano", DAY = "2026-12-25", DAY2 = "2026-12-26";
@@ -59,6 +60,11 @@ const beside = (u, v, a = (-22.6 * PI) / 180) => spot(477128.63 + u * cos(a) - v
 /** The mansion of the Brotherhood of St. George. */
 async function mansion() {
   return { s: await george(), at: beside(-5.4, 14.3), building: "w60064083", name: "St. George's mansion", notes: `Drawn by site/scripts/art/gdansk-george.mjs. The plan follows OpenStreetMap, and the parapet at 13.9 m, the turrets, the roof and the lantern follow GUGiK's open surface model. Its highest point is 30.8 m, but a scan often misses thin figures, so St. George ends at 31.8 m by the photos. Panels, windows, brickwork and colors are drawn by eye from ${COMMONS}Mansion_of_the_Society_of_Saint_George_in_Gdańsk. The ivy is left out, and the low wing to the north is the map's.` };
+}
+
+/** The Upland Gate. */
+async function uplandGate() {
+  return { s: await upland(), at: spot(477031.55 - 0.06, 720706.55 - 0.35), building: "w39518679", name: "Upland Gate", notes: `Drawn by site/scripts/art/gdansk-upland.mjs. The plan follows OpenStreetMap, and the ledges at 8.5 and 12.3 m, the roof and the feet of the lions follow GUGiK's open surface model. Its two highest points are thin weathervanes, whose height is estimated. Stones, arms, figures, words and gilding are drawn by eye from ${COMMONS}High_Gate_in_Gdańsk. The figures and the leaf pattern of the stones are simplified, and the end walls are plain.` };
 }
 
 /** The map's own sections of a building, ready to be changed and saved again. */
@@ -149,7 +155,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
