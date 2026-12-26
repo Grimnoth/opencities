@@ -6,11 +6,11 @@ Cara termudah adalah membiarkan AI-mu menangani persiapannya. Salin prompt dari 
 
 ## Lima prinsip kami
 
-1. **Kecepatan.** Peta terbuka cepat dan bergerak mulus, juga di ponsel. Detail baru sebaiknya tidak banyak memperlambatnya, dan tidak boleh memperlambat kota lain.
-2. **Keterbukaan.** Tambahkan hanya yang boleh dipakai semua orang: karyamu sendiri, atau sumber berlisensi terbuka dengan kreditnya. Jangan pernah menyalin dari Google, Apple, atau peta tertutup lainnya. Kalau kamu ragu soal haknya, jangan dimasukkan.
-3. **Kegembiraan.** Tambahkan detail kalau itu menarik dan membuat kota lebih baik bagi pengunjungnya.
+1. **Keterbukaan.** Tambahkan hanya yang boleh dipakai semua orang: karyamu sendiri, atau sumber berlisensi terbuka dengan kreditnya. Jangan pernah menyalin dari Google, Apple, atau peta tertutup lainnya. Kalau kamu ragu soal haknya, jangan dimasukkan.
+2. **Kecepatan.** Peta terbuka cepat dan bergerak mulus, juga di ponsel. Detail baru sebaiknya tidak banyak memperlambatnya, dan tidak boleh memperlambat kota lain.
+3. **Setia pada tempat aslinya.** Ukur kalau bisa, dan tandai mana yang perkiraan.
 4. **Kesederhanaan.** Jaga agar mudah dipakai dan mudah dipahami. Yang terpenting, jangan penuhi layar dengan tombol, label, atau panel tambahan.
-5. **Setia pada tempat aslinya.** Ukur kalau bisa, dan tandai mana yang perkiraan.
+5. **Kegembiraan.** Tambahkan detail kalau itu menarik dan membuat kota lebih baik bagi pengunjungnya.
 
 ## Apa yang terjadi pada pull request-mu
 

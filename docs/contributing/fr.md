@@ -6,11 +6,11 @@ Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [ope
 
 ## Nos cinq principes
 
-1. **Rapidité.** La carte s'ouvre vite et reste fluide, y compris sur un téléphone. Un nouveau détail ne doit pas beaucoup la ralentir, et ne doit jamais ralentir les autres villes.
-2. **Ouverture.** N'ajoutez que ce que tout le monde peut utiliser : votre propre travail, ou des sources sous licence ouverte, en les citant. Ne copiez jamais Google, Apple ou d'autres cartes fermées. En cas de doute sur les droits, laissez-le de côté.
-3. **Plaisir.** Ajoutez un détail lorsqu'il est intéressant et rend la ville plus belle pour ceux qui la visitent.
+1. **Ouverture.** N'ajoutez que ce que tout le monde peut utiliser : votre propre travail, ou des sources sous licence ouverte, en les citant. Ne copiez jamais Google, Apple ou d'autres cartes fermées. En cas de doute sur les droits, laissez-le de côté.
+2. **Rapidité.** La carte s'ouvre vite et reste fluide, y compris sur un téléphone. Un nouveau détail ne doit pas beaucoup la ralentir, et ne doit jamais ralentir les autres villes.
+3. **Fidélité au lieu réel.** Mesurez quand vous le pouvez, et signalez ce qui est estimé.
 4. **Simplicité.** La carte doit rester facile à utiliser et à comprendre. Surtout, n'encombrez pas l'écran de boutons, d'étiquettes ou de panneaux supplémentaires.
-5. **Fidélité au lieu réel.** Mesurez quand vous le pouvez, et signalez ce qui est estimé.
+5. **Plaisir.** Ajoutez un détail lorsqu'il est intéressant et rend la ville plus belle pour ceux qui la visitent.
 
 ## Ce que devient votre pull request
 

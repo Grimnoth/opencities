@@ -6,11 +6,11 @@ Lo más fácil es dejar que tu IA lo prepare todo. Copia un prompt de [opencitie
 
 ## Nuestros cinco principios
 
-1. **Velocidad.** El mapa se abre rápido y se mueve con fluidez, también en el móvil. Un detalle nuevo no debería ralentizarlo mucho, y nunca debe ralentizar otras ciudades.
-2. **Apertura.** Añade solo lo que todo el mundo puede usar: tu propio trabajo o fuentes con licencia abierta, citándolas. Nunca copies de Google, Apple u otros mapas cerrados. Si tienes dudas sobre los derechos, no lo incluyas.
-3. **Encanto.** Añade un detalle cuando sea interesante y mejore la ciudad para quienes la visitan.
+1. **Apertura.** Añade solo lo que todo el mundo puede usar: tu propio trabajo o fuentes con licencia abierta, citándolas. Nunca copies de Google, Apple u otros mapas cerrados. Si tienes dudas sobre los derechos, no lo incluyas.
+2. **Velocidad.** El mapa se abre rápido y se mueve con fluidez, también en el móvil. Un detalle nuevo no debería ralentizarlo mucho, y nunca debe ralentizar otras ciudades.
+3. **Fiel al lugar real.** Mide siempre que puedas e indica qué es una estimación.
 4. **Sencillez.** Que sea fácil de usar y de entender. Sobre todo, no llenes la pantalla de más botones, etiquetas o paneles.
-5. **Fiel al lugar real.** Mide siempre que puedas e indica qué es una estimación.
+5. **Encanto.** Añade un detalle cuando sea interesante y mejore la ciudad para quienes la visitan.
 
 ## Qué pasa con tu pull request
 

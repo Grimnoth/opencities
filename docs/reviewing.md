@@ -22,13 +22,13 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 | Principle | Ask yourself | If not |
 | --- | --- | --- |
-| **1. Speed** | Does it stay within every limit, and do the other cities open as fast as before? | Make it lighter first |
-| **2. Openness** | May everyone use it, with the right credit? | Leave it out, or use a simple shape |
-| **3. Delight** | Is it interesting, and does it make the city better for a visitor? | Leave it for later |
+| **1. Openness** | May everyone use it, with the right credit? | Leave it out, or use a simple shape |
+| **2. Speed** | Does it stay within every limit, and do the other cities open as fast as before? | Make it lighter first |
+| **3. True to the real place** | Does it look like the real one, and does it say what is estimated? | Mark the estimate. Fix only what is plainly wrong |
 | **4. Simplicity** | Is the screen as calm as before, and is it still easy to use? | Find a simpler way, or leave it out |
-| **5. True to the real place** | Does it look like the real one, and does it say what is estimated? | Mark the estimate. Fix only what is plainly wrong |
+| **5. Delight** | Is it interesting, and does it make the city better for a visitor? | Leave it for later |
 
-Speed and openness are limits, so delight never outweighs them. Within those limits, say yes to a detail that delights people.
+The order matters: when two of them pull against each other, the higher one wins. When none stands in the way, say yes to a detail that delights people.
 
 ## Who can merge
 
@@ -58,7 +58,7 @@ GitHub can't tell these kinds of change apart, so it lets all four push to `main
 
 - **Merge it with the city** when all three are true: every live city stays the same until it is built again, you read every changed line, and a test covers it. A style or an option that only the new city uses needs no test. Name the shared change in the thank-you. Examples: trees that stay off sports pitches (#134), and where trees stand on wide town maps (#160).
 - **A small change that live cities feel now** is yours to merge too, when the full review passes, you compared at least one other live city before and after, nothing there looks or works worse, and it opens as fast as before. Say in the thank-you what changed for every city. Examples: how people walk inside a courtyard (#129), and faster floors in sunken squares (#174).
-- **Speed matters most.** A place that gets much more detail may open a little later, within every limit. A shared change may not make the other cities slower. If one speed run fails, follow "Do each thing once" before you decide.
+- **Protect the speed.** A place that gets much more detail may open a little later, within every limit. A shared change may not make the other cities slower. If one speed run fails, follow "Do each thing once" before you decide.
 - **When two pull requests do the same thing,** compare them, keep the one that is faster and works for more cities, and tell both contributors why.
 - **It is very clear** when the full review passes, it opens as fast as before in other cities, nothing on the live site gets worse, and it can be undone by reverting one merge. If one of these is missing, or two reviewers disagree, it is a close call.
 - **Always ask William** about a new dependency, a cost or a large download, a license, privacy, secrets, and taking away something people use. Example: a new package for reading scans (#131).

@@ -6,11 +6,11 @@ Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câ
 
 ## Năm nguyên tắc của chúng tôi
 
-1. **Tốc độ.** Bản đồ mở nhanh và chuyển động mượt mà, cả trên điện thoại. Một chi tiết mới không nên làm bản đồ chậm đi nhiều, và không bao giờ được làm chậm các thành phố khác.
-2. **Tính mở.** Chỉ thêm những gì mọi người đều được dùng: sản phẩm của chính bạn, hoặc nguồn có giấy phép mở kèm ghi công. Không bao giờ sao chép từ Google, Apple hay các bản đồ đóng khác. Nếu không chắc về quyền sử dụng, hãy bỏ qua.
-3. **Niềm vui.** Thêm một chi tiết khi nó thú vị và làm thành phố tốt hơn cho người ghé thăm.
+1. **Tính mở.** Chỉ thêm những gì mọi người đều được dùng: sản phẩm của chính bạn, hoặc nguồn có giấy phép mở kèm ghi công. Không bao giờ sao chép từ Google, Apple hay các bản đồ đóng khác. Nếu không chắc về quyền sử dụng, hãy bỏ qua.
+2. **Tốc độ.** Bản đồ mở nhanh và chuyển động mượt mà, cả trên điện thoại. Một chi tiết mới không nên làm bản đồ chậm đi nhiều, và không bao giờ được làm chậm các thành phố khác.
+3. **Trung thực với địa điểm thật.** Đo đạc khi có thể, và ghi rõ những gì là ước tính.
 4. **Sự đơn giản.** Giữ cho bản đồ dễ dùng và dễ hiểu. Quan trọng nhất, đừng làm chật màn hình bằng nhiều nút, nhãn hay bảng hơn.
-5. **Trung thực với địa điểm thật.** Đo đạc khi có thể, và ghi rõ những gì là ước tính.
+5. **Niềm vui.** Thêm một chi tiết khi nó thú vị và làm thành phố tốt hơn cho người ghé thăm.
 
 ## Điều gì xảy ra với pull request của bạn
 

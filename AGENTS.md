@@ -9,7 +9,7 @@ OpenCities is an open-source 3D map of real cities and national parks. People ca
 
 Before you add a place, or change how places are made, read [BUILDING.md](BUILDING.md). It has the lessons so far, the current limits and ideas to try. Read `LESSONS.md` in the folders of similar places too, where there is one. Put what you learn about one place in its own `LESSONS.md`, and only what helps every place in `BUILDING.md`.
 
-Every change follows [five principles](CONTRIBUTING.md#our-five-principles): speed, openness, delight, simplicity, and staying true to the real place. When you have a question that no rule here answers, try them first. Ask the person you are helping, or the maintainers, only if it is still unclear.
+Every change follows [five principles](CONTRIBUTING.md#our-five-principles): openness, speed, staying true to the real place, simplicity and delight, in that order. When you have a question that no rule here answers, try them first. Ask the person you are helping, or the maintainers, only if it is still unclear.
 
 Three rules come first:
 
