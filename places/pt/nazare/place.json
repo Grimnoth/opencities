@@ -75,6 +75,10 @@
     "ne": {
       "name": "Nazaré",
       "region": null
+    },
+    "th": {
+      "name": "Nazaré",
+      "region": null
     }
   },
   "kind": "city",
