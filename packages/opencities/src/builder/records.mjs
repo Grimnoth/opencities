@@ -45,6 +45,8 @@ export async function cityGround(center, box, say, ways) { return (await cityAt(
 export const groundCredit = (center) => cityAt(center)?.groundSource ?? null;
 /** Whether that ground covers the whole map, so the world's heights are used only beyond it. */
 export const wholeGround = (center) => Boolean(cityAt(center)?.whole);
+/** Whether wide rivers and lakes must be leveled although the bare ground is known, because its survey took ships for land. */
+export const needsCalm = (center) => Boolean(cityAt(center)?.calm);
 /** Whether a coastal plain should stay flat so streets stay sharp instead of blurring across a wide terrain grid. */
 export const isFlat = (center) => Boolean(cityAt(center)?.flat);
 /** Whether tall buildings must be taken out of the world's ground heights here. A number is how tall they must be, in meters, for a city with ordinary houses on a real slope. */

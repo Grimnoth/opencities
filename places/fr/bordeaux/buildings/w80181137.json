@@ -1,0 +1,13 @@
+{
+  "id": "w80181137",
+  "name": "Bordeaux Cathedral",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 81,
+      "source": "https://www.pss-archi.eu/immeubles/FR-33063-788.html",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "This is the height of the two spires on the north side. IGN's laser scan of September 2023 measures 80.5 m."
+}

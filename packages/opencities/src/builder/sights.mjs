@@ -14,7 +14,7 @@ export const labelled = ({ peaks = [], falls = [] }) => [
   ...falls.filter(([, , fame]) => fame > 1).map(([name, tall, , x, y]) => ({ kind: "fall", name, height: tall, x: x / 2, y: y / 2 })),
   ...peaks.filter(([, , , , fame]) => fame).map(([name, x, y, up]) => ({ kind: "peak", name, elevation: up || undefined, x: x / 2, y: y / 2 })),
 ];
-const web = (v) => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) && !CLOSED.test(u.hostname) ? u.href : undefined; } catch { return undefined; } };
+const web = (v) => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) && !u.username && !CLOSED.test(u.hostname) ? u.href : undefined; } catch { return undefined; } };
 const claim = (e, p) => { const all = (e?.claims?.[p] ?? []).filter((c) => c.rank !== "deprecated" && c.mainsnak.datavalue), c = all.find((x) => x.rank === "preferred") ?? all[0]; return c?.mainsnak.datavalue.value; };
 
 /** Finds the map's own mark for each label. */
