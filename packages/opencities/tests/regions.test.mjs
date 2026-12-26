@@ -18,3 +18,17 @@ test("roaming starts from the map that is already open, and never loads it again
   assert.equal(window.current().id, "b");
   assert.deepEqual(released, []);
 });
+
+test("a city that failed once is loaded again when someone chooses it again", async () => {
+  let down = true;
+  const loads = [], window = createAreaWindow({ areas: [map("a", 0), map("far", 90000)], first: { id: "a", value: "a" }, load: async (id) => { loads.push(id); if (down) throw new Error("offline"); return id; }, release() {}, change() {} });
+  const go = async () => { window.retry(); window.update(at(90000)); await new Promise(setImmediate); };
+  await go();
+  assert.equal(window.status().failed, "far");
+  // They stay where they are, and the connection comes back.
+  window.update(at(0));
+  down = false;
+  await go();
+  assert.equal(window.current().id, "far");
+  assert.deepEqual(loads, ["far", "far"]);
+});
