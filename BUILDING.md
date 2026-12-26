@@ -8,7 +8,7 @@ What we have learned so far about building cities, towns and national parks, and
 
 1. **Build the base** with `npm run new`. It brings outlines, streets, water, parks, trees, ground heights and, in most of the US, aerial photos.
 2. **Read the summary it prints.** It says how many heights were recorded, worked out from floors, or estimated. In Hanover, 1,402 of 1,437 were estimated, so a skyline can look believable and still be wrong.
-3. **Measure it.** In the US and Turku, `npm run measure -- places/us/<place>` reads a public laser scan and corrects building heights, the ground, trees and raised roads. Boston's scan took about two and a half minutes to read the first time, and is kept for later runs.
+3. **Measure it.** In the US, Turku and central Dublin, `npm run measure -- places/us/<place>` reads a public laser scan and corrects building heights, the ground, trees and raised roads. Boston's scan took about two and a half minutes to read the first time, and is kept for later runs.
 4. **Pick a style** that matches the local materials. Color does more than detail to make a place feel like itself.
 5. **Set the opening view** on the landmark people know best.
 6. **Fix the skyline first.** The tallest and best-known buildings matter more than a hundred ordinary ones.
@@ -470,10 +470,10 @@ Watch the drive from behind the car as well. The scenery can change hands before
 
 | Limit | Ideas |
 | --- | --- |
-| `npm run measure` reads only US scans and Turku's | Add other public scans to `OWN` in `builder/scan.mjs`, as `builder/turku.mjs` does, or their official heights to `builder/records.mjs` |
+| `npm run measure` reads only US scans, Turku's and Dublin's | Add other public scans to `OWN` in `builder/scan.mjs`, as `builder/turku.mjs` does, or their official heights to `builder/records.mjs` |
 | Buildings newer than the scan keep their map height, which can be wrong | Official records, or a newer scan |
 | Window patterns, and most wall colors, are typical and not real | Read them from openly licensed photos, and record which ones are real |
-| Aerial photos cover only the lower 48 US states, Oʻahu, France, mainland Portugal, Rio de Janeiro, Turku, Milford Sound and Mount Fuji, with satellite photos around Everest | Add a country to `PHOTOS` in `builder/ground.mjs` |
+| Aerial photos cover only the lower 48 US states, Oʻahu, France, mainland Portugal, Rio de Janeiro, Turku, central Dublin, Milford Sound and Mount Fuji, with satellite photos around Everest | Add a country to `PHOTOS` in `builder/ground.mjs` |
 | Ground heights are 20 to 32 m apart, and outside US parks, Milford Sound and Nazaré cliffs look soft. Arches, caves and overhangs can't be drawn | Finer ground near famous spots, separate models for them, and other countries' elevation surveys |
 | Outside the US, bridge road heights are estimated from the water they cross and a typical slope | Read them from other countries' scans |
 | Elevated walkways aren't raised, and railway bridges only where a city asks for them | Set `rails: true` for the city in `builder/records.mjs`, look at the result, and extend `builder/roads.mjs` to paths |
