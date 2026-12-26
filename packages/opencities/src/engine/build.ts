@@ -279,8 +279,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   await rest();
   let hills: ReturnType<typeof buildHills> | null = null;
   if (data.hills) {
-    const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map(pairs)), color });
-    hills = buildHills(data.hills, [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, { ...layer(data.sand ?? [], LIGHT.sand), over: true }, layer(data.water, LIGHT.water), layer(data.islands, look.green), { ...layer(sandOnIslands(data.sand, data.islands), LIGHT.sand), over: true }, layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }], { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
+    const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map(pairs)), color }), shores = (rings: number[][] = []) => (rings.length ? [{ ...layer(rings, LIGHT.sand), over: true }] : []);
+    hills = buildHills(data.hills, [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, ...shores(data.sand), layer(data.water, LIGHT.water), layer(data.islands, look.green), ...shores(sandOnIslands(data.sand, data.islands)), layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }], { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
     scene.add(hills.mesh);
     if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels));
   } else {
