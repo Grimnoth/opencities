@@ -75,6 +75,10 @@
     "ne": {
       "name": "Brookline",
       "region": "Massachusetts"
+    },
+    "th": {
+      "name": "บรุกไลน์",
+      "region": "รัฐแมสซาชูเซตส์"
     }
   },
   "kind": "city",

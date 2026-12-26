@@ -1,0 +1,50 @@
+{
+ "id": "w1341073412",
+ "name": "Villas on 24th",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 95.1,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Austin",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1341073412"
+ ],
+ "notes": "The tower is newer than the 2017 laser scan. It is drawn straight up on the outline from OpenStreetMap, at the published height, so any setbacks are missing. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2878417,
+     -97.74459
+    ],
+    [
+     30.2875183,
+     -97.7446264
+    ],
+    [
+     30.2874914,
+     -97.7442727
+    ],
+    [
+     30.2875318,
+     -97.7442727
+    ],
+    [
+     30.2875318,
+     -97.7442311
+    ],
+    [
+     30.2878103,
+     -97.7441999
+    ]
+   ],
+   "top": 95.1,
+   "wall": "#a9b0b3",
+   "roofColor": "#b9b5ab",
+   "windows": "separate"
+  }
+ ]
+}

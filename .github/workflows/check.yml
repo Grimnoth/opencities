@@ -5,10 +5,11 @@ on:
     branches: [main]
 permissions:
   contents: read
+# Three jobs side by side, so adding places never makes one of them wait for the others.
 jobs:
-  check:
+  places:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20 # Main checks every place, about a second each
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,11 +19,32 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm test
       - run: npm run check
         env:
           BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+          ONLY: ${{ github.event_name == 'pull_request' && 'changed' || '' }} # The rest passed when it reached main
           AUTHOR: ${{ github.event.pull_request.user.login }}
       - run: npm run neighbors
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
       - run: npm run build
       - run: npm run typecheck -w site

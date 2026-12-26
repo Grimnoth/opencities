@@ -1,0 +1,136 @@
+{
+ "id": "w134807222",
+ "name": "Four Seasons Residences",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 122.3,
+   "source": "https://www.skyscrapercenter.com/building/x/10365",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/134807222",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the main roof, at about 116.5 m, is from the 2017 laser scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2625049,
+     -97.7418284
+    ],
+    [
+     30.2618491,
+     -97.7420676
+    ],
+    [
+     30.2618221,
+     -97.741974
+    ],
+    [
+     30.2617727,
+     -97.7419948
+    ],
+    [
+     30.2617593,
+     -97.7419532
+    ],
+    [
+     30.2618132,
+     -97.7419324
+    ],
+    [
+     30.2616919,
+     -97.7415007
+    ],
+    [
+     30.2623566,
+     -97.7412719
+    ]
+   ],
+   "top": 14.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2621231,
+     -97.7413551
+    ],
+    [
+     30.2621815,
+     -97.7413343
+    ],
+    [
+     30.2623566,
+     -97.7412719
+    ],
+    [
+     30.2625049,
+     -97.7418284
+    ],
+    [
+     30.2622713,
+     -97.7419116
+    ]
+   ],
+   "top": 108.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2623476,
+     -97.7412875
+    ],
+    [
+     30.2624734,
+     -97.74174
+    ],
+    [
+     30.2622668,
+     -97.741818
+    ],
+    [
+     30.2621455,
+     -97.7413603
+    ]
+   ],
+   "top": 116.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.262328,
+     -97.7414195
+    ],
+    [
+     30.2623909,
+     -97.7416457
+    ],
+    [
+     30.2622876,
+     -97.7416847
+    ],
+    [
+     30.2622269,
+     -97.7414559
+    ]
+   ],
+   "base": 116.0,
+   "top": 122.3,
+   "wall": "#b9bcbc",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

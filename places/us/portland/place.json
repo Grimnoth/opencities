@@ -75,6 +75,10 @@
     "ne": {
       "name": "Portland",
       "region": "Oregon"
+    },
+    "th": {
+      "name": "พอร์ตแลนด์",
+      "region": "รัฐออริกอน"
     }
   },
   "kind": "city",
