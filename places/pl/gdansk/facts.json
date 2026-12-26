@@ -12,7 +12,7 @@
 "w60064063":{"name":"National Museum in Gdańsk","height":18.5,"use":"museum","website":"https://www.mng.gda.pl/","wikidata":"Q1968661"},
 "w60064065":{"name":"Museum of Gdansk","height":72,"use":"museum","wikidata":"Q2135657"},
 "w60064067":{"height":12.5,"year":"1961-11-27","architect":"Lech Kadłubowski","use":"retail"},
-"w60064071":{"name":"Artus Court","height":22.2,"use":"museum","wikidata":"Q715753"},
+"w60064071":{"name":"Artus Court","use":"museum","wikidata":"Q715753"},
 "w60064079":{"name":"Lwi Zamek","height":22.8,"wikidata":"Q941895"},
 "w60064083":{"name":"St. George's mansion","use":"attraction","wikidata":"Q1622912"},
 "w60064084":{"name":"Kaplica cmentarna","use":"chapel","height":4},
@@ -1803,5 +1803,6 @@
 "r20398473":{"name":"PSG","height":15.8},
 "r21019046":{"name":"Dom działkowca","height":5.4,"use":"office"},
 "n463564935":{"name":"Westerplatte Monument"},
-"w374156470":{"name":"Prison courtyard"}
+"w374156470":{"name":"Prison courtyard"},
+"w240120228":{"name":"Neptune's Fountain"}
 }

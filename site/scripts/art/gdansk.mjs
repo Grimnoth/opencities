@@ -14,6 +14,7 @@ import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { monument } from "./gdansk-westerplatte.mjs";
+import { artusCourt, neptune } from "./gdansk-artus.mjs";
 import { prisonNeck, prisonTower, tortureHouse } from "./gdansk-prison.mjs";
 import { upland } from "./gdansk-upland.mjs";
 import { glb, mix, shape } from "./tools.mjs";
@@ -62,6 +63,14 @@ const beside = (u, v, a = (-22.6 * PI) / 180) => spot(477128.63 + u * cos(a) - v
 async function mansion() {
   return { s: await george(), at: beside(-5.4, 14.3), building: "w60064083", name: "St. George's mansion", notes: `Drawn by site/scripts/art/gdansk-george.mjs. The plan follows OpenStreetMap, and the parapet at 13.9 m, the turrets, the roof and the lantern follow GUGiK's open surface model. Its highest point is 30.8 m, but a scan often misses thin figures, so St. George ends at 31.8 m by the photos. Panels, windows, brickwork and colors are drawn by eye from ${COMMONS}Mansion_of_the_Society_of_Saint_George_in_Gdańsk. The ivy is left out, and the low wing to the north is the map's.` };
 }
+
+/** Artus Court. */
+async function artus() {
+  const a = (-20.98 * Math.PI) / 180, [u, v] = [-1.25, -7.5]; return { s: await artusCourt(), at: spot(477481 + u * Math.cos(a) - v * Math.sin(a), 720585 + u * Math.sin(a) + v * Math.cos(a)), building: "w60064071", name: "Artus Court", notes: `Drawn by site/scripts/art/gdansk-artus.mjs. The plan follows OpenStreetMap. The roof, the railing at 21.2 m, the terrace and its steps follow GUGiK's open surface model. The front, its figures, the portal and the back gable are drawn by eye from ${COMMONS}Artus_Court_in_Gdańsk. The figures and the openwork band are simplified, and the side walls are plain.` };
+}
+/** Neptune's Fountain. The map has the outline of its basin, as [east, north] from its middle. */
+const BASIN = [[1.85, 1.93], [1.88, 2.29], [1.78, 2.61], [1.54, 2.88], [1.23, 3.02], [0.88, 3.03], [0.55, 2.88], [0.31, 2.62], [-1.26, 3.24], [-1.93, 1.55], [-2.14, 1.64], [-2.39, 1.68], [-2.67, 1.62], [-2.86, 1.41], [-2.95, 1.12], [-2.92, 0.83], [-2.78, 0.57], [-2.57, 0.41], [-3.21, -1.07], [-1.71, -1.71], [-1.86, -2.04], [-1.82, -2.40], [-1.64, -2.71], [-1.38, -2.91], [-1.00, -3.01], [-0.65, -2.93], [-0.35, -2.72], [-0.20, -2.38], [1.25, -3.02], [1.89, -1.55], [2.19, -1.69], [2.48, -1.62], [2.73, -1.44], [2.89, -1.16], [2.92, -0.88], [2.83, -0.59], [2.56, -0.32], [3.28, 1.29]];
+async function fountain() { return { s: await neptune(BASIN), at: spot(477466.37, 720550.18), building: "w240120228", name: "Neptune's Fountain", notes: `Drawn by site/scripts/art/gdansk-artus.mjs. The basin's plan follows OpenStreetMap. The open surface model was flown while the fountain was away for repair, so all heights are estimated from photos: 4.5 m to the rim of the bowl and about 7.6 m to the top of the trident. Drawn by eye from ${COMMONS}Neptune_Monument_in_Gdańsk. The sea creatures and the ironwork are simplified.` }; }
 
 /** The Prison Tower, the Torture House and the walls between them. */
 const PRISON = "Drawn by site/scripts/art/gdansk-prison.mjs. The plan follows OpenStreetMap, and the roofs, ridges and eaves follow GUGiK's open surface model.";
@@ -157,13 +166,27 @@ function measured() {
   fix("w435610195", "Church bell tower", 0, `${from} OpenStreetMap's 83 m is right for the tip, but the map drew a column that tall. The shaft ends at 57.4 m, and a slim spire with a cross stands on it. Colors are typical.`, [{ outline: at(ring(3.4)), top: 57.4, ...plain }, { outline: at(ring(2.3, 0, 0.2)), base: 57.4, top: 78, roof: "pointed", roofHeight: 20.6, ...plain }, { outline: at(rect(-0.25, 0.25, -0.05, 0.45)), base: 70, top: 83, ...plain }, { outline: at(rect(-0.25, 0.25, -1.9, 2.3)), base: 80.6, top: 81.2, ...plain }]);
 }
 
+/** The stone terraces before the houses on Długi Targ. The map drew them as buildings three floors high. */
+function terraces() {
+  const way = (id) => `https://www.openstreetmap.org/way/${id.slice(1)}`, STONE = "#b9b1a1", cut = (r) => r.map(([e, n]) => fromGrid(477000 + e, 720000 + n).reverse());
+  const lay = (id, name, top, rings, walls, more = "") => save({ id, name, by: BY, facts: { height: { value: top, source: LASER, checked: DAY2 } }, shapeSources: [way(id), LASER], notes: `The map drew this terrace about 8 m tall. GUGiK's open surface model (0.5 m, flown in 2024) shows its floor ${top} m above the square.${more} The low stone wall along its edge is drawn by eye from photos on Wikimedia Commons.`,
+    sections: [...rings.map((r) => ({ outline: cut(r), top, windows: "none", wall: STONE, roofColor: "#a59f93" })), ...walls.map(([[a, b], [c, d], gap = 0.16]) => { const l = Math.hypot(c - a, d - b), x = (-(d - b) / l) * gap, y = ((c - a) / l) * gap; return { outline: cut([[a, b], [c, d], [c + x, d + y], [a + x, b + y]]), base: top - 0.05, top: top + 0.85, windows: "none", wall: "#c4bcab", roofColor: "#cdc5b5" }; })] });
+  // Artus Court's model has its own terrace and steps, so only the two ends beside it are drawn here.
+  lay("w713925939", "Terrace beside Artus Court", 1, [[[460, 571.5], [457.9, 566.4], [462.6, 564.4], [464.7, 569.3], [462.7, 570.2]], [[487.7, 560.2], [485.6, 555.9], [489.4, 554.5], [491.3, 558.6]]], [[[457.9, 566.4], [462.6, 564.4]], [[485.6, 555.9], [489.4, 554.5]]], " Its middle part belongs to the model of Artus Court.");
+  lay("w713949445", "Terrace on Dlugi Targ, north side", 0.7, [[[491.3, 558.6], [489.4, 554.5], [501, 549.6], [502.6, 548.9], [504.4, 548.3], [520.9, 541.3], [522.6, 545.3], [515.8, 548.3], [508.9, 551.4], [504.2, 553.3], [496.8, 556.3]]], [[[489.4, 554.5], [496, 551.7]], [[498.4, 550.7], [510, 545.9]], [[512.6, 544.8], [520.9, 541.3]]]);
+  lay("w713949444", "Terrace on Dlugi Targ, by numbers 14 to 16", 0.8, [[[514.7, 502.6], [515.5, 505.3], [535.2, 499.1], [537.2, 499.1], [535.9, 495.6]]], [[[523.5, 502.8], [515.5, 505.3]], [[534.8, 499.2], [526, 502]]]);
+  lay("w713949443", "Terrace on Dlugi Targ, by numbers 17 and 18", 0.7, [[[537.2, 499.1], [535.9, 495.6], [552.2, 490], [553.5, 493.5]]], [[[544, 496.7], [537.2, 499.1]], [[553.5, 493.5], [546.5, 495.9]]]);
+  lay("w713949441", "Terrace on Dlugi Targ, by number 19", 0.7, [[[552.2, 490], [553.5, 493.5], [569.6, 488], [568, 484.6]]], [[[560, 491.3], [553.5, 493.5]], [[569.6, 488], [562.8, 490.3]]]);
+  lay("w713949440", "Terrace on Dlugi Targ, by numbers 20 to 23", 0.7, [[[569.6, 488], [568, 484.6], [582.7, 479.3], [583, 479.8], [580.8, 480.5], [581.1, 481.2], [578.8, 482], [579.8, 484.3], [576.3, 485.6], [576.7, 486.9], [573.8, 488], [573.8, 486.5]]], []);
+}
+
 /** Published heights for the two landmarks that are 3D models. */
 function heights() {
   save({ id: "r6808053", name: "Museum of the Second World War", by: BY, facts: { height: { value: 40.51, source: `${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku`, checked: DAY } } });
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck, artus, fountain }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
@@ -171,4 +194,4 @@ for (const [k, make] of Object.entries(MODELS)) {
   console.log(`${k}: ${Math.round([...s.sets.values()].reduce((n, l) => n + l.length / 9, 0))} triangles at ${at}`);
   console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes], { encoding: "utf8" }).trim());
 }
-for (const [k, make] of Object.entries({ hall, heights, measured })) if (!asked.length || asked.includes(k)) make();
+for (const [k, make] of Object.entries({ hall, heights, measured, terraces })) if (!asked.length || asked.includes(k)) make();
