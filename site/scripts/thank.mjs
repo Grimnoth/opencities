@@ -1,0 +1,90 @@
+// Thanks people for merged pull requests, with a link to their work and to their certificate. `npm run finish` does this by itself.
+//   npm run thank -- 56 59 63          for pull requests that were merged by hand
+//   npm run thank -- 56 --show         only prints the words
+import { dirname } from "node:path";
+import { pathToFileURL } from "node:url";
+import { parseArgs } from "node:util";
+import { mergeOf, must, REPO, run } from "./pull-request.mjs";
+
+const SITE = "https://opencities.dev";
+export const certificateOf = (user, number) => `contributors/${user}/${number}`;
+/** Names come from contributors, so they can't mention anyone or make a link. */
+const plain = (s) => String(s).replace(/[@<>[\]`*\\]/g, "").replace(/\s+/g, " ").trim();
+const list = (names) => new Intl.ListFormat("en", { type: "conjunction" }).format(names);
+
+/** The words, from what the pull request changed: `places` with their name, address, whether they are new, their landmarks, and what was added or improved in them. */
+export function thanksOf({ user, number, places }) {
+  const fresh = places.filter((p) => p.added), works = places.flatMap((p) => p.works.map((w) => ({ ...w, place: p }))), link = (p) => `${SITE}/${p.slug}`, end = [`Would you like to add more? Start here: ${SITE}/contribute`], certificate = `${SITE}/${certificateOf(user, number)}`;
+  const hello = `Thank you, @${user}!`;
+  if (fresh.length) {
+    const names = list(fresh.map((p) => plain(p.name))), sights = fresh.length === 1 ? fresh[0].landmarks.slice(0, 3).map(plain) : [];
+    return [`${hello} ${list(fresh.map((p) => plain(p.full)))} ${fresh.length > 1 ? "are" : "is"} live now: ${fresh.map(link).join(" ")}`, ...(sights.length ? [`Anyone can now explore it in 3D, and tour landmarks such as ${list(sights)}.`] : []), `You now have a certificate for putting ${names} on the map in 3D. Feel free to share it: ${certificate}`, ...end].join("\n\n");
+  }
+  const share = `You now have a certificate for this work. Feel free to share it: ${certificate}`;
+  if (works.length) {
+    const lines = works.slice(0, 10).map((w) => `- ${plain(w.name)}, ${plain(w.place.name)}: ${link(w.place)}${w.building ? `?building=${w.building}` : ""}`), more = works.length - lines.length;
+    return [`${hello} Your work is live on the map now:`, [...lines, ...(more ? [`- and ${more} more`] : [])].join("\n"), share, ...end].join("\n\n");
+  }
+  if (places.length) return [`${hello} Your improvements to ${list(places.map((p) => plain(p.name)))} are live now: ${places.map(link).join(" ")}`, share, ...end].join("\n\n");
+  return [`${hello} Your work is part of OpenCities now: ${SITE}`, share, ...end].join("\n\n");
+}
+
+/** What a merge brought to each place. */
+async function placesOf(commit, cwd) {
+  const { fullName } = await import("../src/lib/brand.ts"), out = new Map();
+  const read = async (f) => { const r = await run("git", ["show", `${commit}:${f}`], { cwd }); try { return r.ok ? JSON.parse(r.said) : null; } catch { return null; } };
+  const parts = (await must("git", ["diff", "--no-renames", "--name-status", "-z", `${commit}^1`, commit], { cwd })).split("\0");
+  for (let i = 0; i + 1 < parts.length; i += 2) {
+    const [, id, rest] = /^places\/([^/]+\/[^/]+)\/(.+)$/.exec(parts[i + 1]) ?? [];
+    if (!id || parts[i] === "D") continue;
+    if (!out.has(id)) { const p = await read(`places/${id}/place.json`); out.set(id, p && { slug: id.split("/")[1], name: p.name, full: fullName({ ...p, id }), added: false, landmarks: (p.landmarks ?? []).map((l) => l.name), works: [] }); }
+    const place = out.get(id);
+    if (!place) continue;
+    if (rest === "place.json" && parts[i] === "A") place.added = true;
+    if (/^(buildings|models|bridges|businesses)\/[^/]+\.json$/.test(rest)) {
+      const w = await read(parts[i + 1]), building = rest.startsWith("buildings/") ? w?.id : rest.startsWith("models/") ? w?.building : null;
+      if (w?.name && !place.works.some((o) => o.name === w.name)) place.works.push({ name: w.name, building: /^[wrn]\d+$/.test(building ?? "") ? building : null });
+    }
+  }
+  return [...out.values()].filter(Boolean);
+}
+export const wordsFor = async (user, number, commit, cwd) => thanksOf({ user, number, places: await placesOf(commit, cwd) });
+
+/** Whether somebody already sent this person their certificate, or these same words. */
+export const thanked = (comments, user, number, words) => comments.some((c) => c.body.trim() === words || (c.author?.login !== user && new RegExp(`${certificateOf(user, number)}(?!\\d)`, "i").test(c.body)));
+
+/** Posts a comment, unless it is there already. `own` is a text that somebody wrote for this pull request, instead of the usual words. */
+export async function thank({ number, user, commit, cwd, own }) {
+  const me = await must("gh", ["api", "user", "--jq", ".login"], { cwd });
+  if (me === user && !own) return "✓ your own pull request, so nobody to thank";
+  const words = own ?? (await wordsFor(user, number, commit, cwd)), { comments } = JSON.parse(await must("gh", ["pr", "view", number, "-R", REPO, "--json", "comments"], { cwd }));
+  if (own ? comments.some((c) => c.author?.login === me && c.body.trim() === own) : thanked(comments, user, number, words)) return "✓ already thanked";
+  return `✓ thanked: ${await must("gh", ["pr", "comment", number, "-R", REPO, "--body", words], { cwd })}`;
+}
+
+/** Waits for the certificate, which works once the site knows about the merge. */
+async function certified(user, number) {
+  for (const end = Date.now() + 8 * 60_000; ;) {
+    const ok = await fetch(`${SITE}/${certificateOf(user, number)}`, { signal: AbortSignal.timeout(20_000), headers: { "cache-control": "no-cache" } }).then(async (r) => r.ok && (await r.text()).includes(user), () => false);
+    if (ok || Date.now() > end) return ok;
+    await new Promise((r) => setTimeout(r, 6000));
+  }
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  const { values, positionals } = parseArgs({ allowPositionals: true, options: { show: { type: "boolean" } } });
+  if (!positionals.length || positionals.some((n) => !/^\d+$/.test(n))) { console.error("Name the merged pull requests, such as: npm run thank -- 56 59"); process.exit(1); }
+  const cwd = dirname(await must("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { cwd: import.meta.dirname }));
+  let failed = false;
+  for (const number of new Set(positionals)) try {
+    const pr = JSON.parse(await must("gh", ["pr", "view", number, "-R", REPO, "--json", "author,state,headRefOid,mergeCommit"], { cwd })), user = pr.author.login;
+    if (pr.state !== "MERGED") throw new Error("it isn't merged");
+    await must("git", ["fetch", "-q", "origin", "main", `pull/${number}/head`], { cwd });
+    const commit = (await mergeOf(pr.headRefOid, "origin/main", cwd)) ?? pr.mergeCommit?.oid;
+    if (!commit) throw new Error("GitHub doesn't name the merge yet");
+    if (values.show) { console.log(`#${number}\n${await wordsFor(user, number, commit, cwd)}\n`); continue; }
+    if (!(await certified(user, number))) throw new Error(`the certificate doesn't work yet: ${SITE}/${certificateOf(user, number)}`);
+    console.log(`#${number} ${await thank({ number, user, commit, cwd })}`);
+  } catch (e) { failed = true; console.error(`#${number} not thanked: ${e.message}`); }
+  if (failed) process.exit(1);
+}

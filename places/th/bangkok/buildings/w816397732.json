@@ -1,0 +1,21 @@
+{
+  "id": "w816397732",
+  "name": "Q Asoke",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 168,
+      "source": "https://www.skyscrapercenter.com/building/q-asoke/32602",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/816397732",
+    "https://www.skyscrapercenter.com/building/q-asoke/32602"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7486091, 100.5626825], [13.7480587, 100.5625707], [13.7480057, 100.5628218], [13.7485501, 100.5629443]], "top": 163, "windows": "separate", "wall": "#cbc7bf", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7485248, 100.5627028], [13.7481285, 100.5626223], [13.7480903, 100.5628031], [13.7484823, 100.5628913]], "base": 163, "top": 168, "windows": "none", "wall": "#cbc7bf", "roofColor": "#9b9d9b"}
+  ]
+}

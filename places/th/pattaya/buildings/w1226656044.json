@@ -1,0 +1,162 @@
+{
+  "id": "w1226656044",
+  "name": "Hilton Pattaya",
+  "by": "MrBigleg",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1226656044",
+    "https://www.hilton.com/en/hotels/bkkhphi-hilton-pattaya/",
+    "https://commons.wikimedia.org/wiki/File:Hilton_Pattaya_Hotel.jpg"
+  ],
+  "notes": "The outline is the map's. No published height was found, so its 34 floors are drawn about 126 m tall. The heights of the base, the open floor and the frame on top, the windows and the colors are estimated from the photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9351143,
+          100.8826632
+        ],
+        [
+          12.9352432,
+          100.8827545
+        ],
+        [
+          12.9348847,
+          100.8832875
+        ],
+        [
+          12.9347557,
+          100.8831961
+        ]
+      ],
+      "top": 44,
+      "windows": "bands",
+      "wall": "#4f443d",
+      "roofColor": "#8d8a84"
+    },
+    {
+      "outline": [
+        [
+          12.9350982,
+          100.8827069
+        ],
+        [
+          12.9352091,
+          100.8827854
+        ],
+        [
+          12.9349008,
+          100.8832438
+        ],
+        [
+          12.9347898,
+          100.8831652
+        ]
+      ],
+      "base": 44,
+      "top": 50,
+      "windows": "glass",
+      "wall": "#3d4246",
+      "roofColor": "#8d8a84"
+    },
+    {
+      "outline": [
+        [
+          12.9351143,
+          100.8826632
+        ],
+        [
+          12.9352432,
+          100.8827545
+        ],
+        [
+          12.9348847,
+          100.8832875
+        ],
+        [
+          12.9347557,
+          100.8831961
+        ]
+      ],
+      "base": 50,
+      "top": 53,
+      "windows": "none",
+      "wall": "#d9d6cf",
+      "roofColor": "#d9d6cf"
+    },
+    {
+      "outline": [
+        [
+          12.9351109,
+          100.8826726
+        ],
+        [
+          12.9352359,
+          100.8827611
+        ],
+        [
+          12.9348881,
+          100.8832781
+        ],
+        [
+          12.934763,
+          100.8831895
+        ]
+      ],
+      "base": 53,
+      "top": 119,
+      "windows": "separate",
+      "wall": "#75685c",
+      "roofColor": "#8d8a84"
+    },
+    {
+      "outline": [
+        [
+          12.9350684,
+          100.8827881
+        ],
+        [
+          12.9351457,
+          100.8828428
+        ],
+        [
+          12.9349306,
+          100.8831626
+        ],
+        [
+          12.9348532,
+          100.8831078
+        ]
+      ],
+      "base": 119,
+      "top": 123.5,
+      "windows": "glass",
+      "wall": "#4a4f52",
+      "roofColor": "#55504b"
+    },
+    {
+      "outline": [
+        [
+          12.9351051,
+          100.8826882
+        ],
+        [
+          12.9352237,
+          100.8827722
+        ],
+        [
+          12.9348939,
+          100.8832625
+        ],
+        [
+          12.9347752,
+          100.8831784
+        ]
+      ],
+      "base": 123.5,
+      "top": 126,
+      "windows": "none",
+      "wall": "#3f3a36",
+      "roofColor": "#55504b"
+    }
+  ]
+}

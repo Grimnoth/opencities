@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { nameInFacts } from "../src/builder/tour.mjs";
-import { adviseOn, checkContribution, citesWiki, swellAt } from "../src/changed.mjs";
+import { adviseOn, checkContribution, citesWiki, placesTouched, swellAt } from "../src/changed.mjs";
 
 const height = { value: 20, source: "https://example.org/a", checked: "2026-12-25" }, year = { ...height, value: 1931 };
 const b = { id: "w1", name: "Hall", by: "someone", facts: { height }, shapeSources: ["https://commons.wikimedia.org/wiki/File:Hall.jpg"] };
@@ -64,4 +64,10 @@ test("a landmark without its own shape is only an idea", () => {
   assert.deepEqual(ideas, ["w2", "w3"]);
   assert.equal(look.length, 1);
   assert.match(look[0], /w1 and w2 are 50 m apart/);
+});
+
+test("a pull request checks its own places, and every place once shared code changes", () => {
+  assert.deepEqual(placesTouched(["places/th/nan/scene.json", "places/th/nan/models/w1.json", "places/it/rome/place.json", "packages/opencities/src/builder/cities/th-nan.mjs", "BUILDING.md", "site/src/app/page.tsx"]), ["places/it/rome", "places/th/nan"]);
+  assert.deepEqual(placesTouched(["AGENTS.md"]), []);
+  for (const shared of ["packages/opencities/src/check.mjs", "packages/opencities/src/engine/styles.ts", "examples/links.json", "package-lock.json", ".github/workflows/check.yml"]) assert.equal(placesTouched(["places/th/nan/scene.json", shared]), null, shared);
 });

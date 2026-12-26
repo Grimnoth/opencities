@@ -24011,7 +24011,7 @@
 "r1375116":{"name":"IQ Bloomsbury (Bentley House)","height":27,"use":"dormitory"},
 "r1398197":{"height":14.2,"use":"retail","wikidata":"Q26319049"},
 "r1398413":{"wikidata":"Q26318123"},
-"r1403938":{"name":"Lambeth Palace","height":14.2,"website":"https://www.archbishopofcanterbury.org/about-lambeth-palace","wikidata":"Q1130266"},
+"r1403938":{"name":"Lambeth Palace","website":"https://www.archbishopofcanterbury.org/about-lambeth-palace","wikidata":"Q1130266"},
 "r1415289":{"name":"Chesil Court","height":27.8,"use":"apartments"},
 "r1415299":{"name":"Swan Court","height":27.8,"use":"apartments"},
 "r1429797":{"name":"Strand Palace Hotel","use":"hotel","wikidata":"Q7621234"},
@@ -24569,5 +24569,7 @@
 "r22233965":{"name":"St John's Therapy Centre"},
 "r23056936":{"name":"Node Limehouse","height":21,"use":"residential"},
 "r23096607":{"name":"Somerset House","height":17.6,"architect":"William Chambers","use":"arts_centre","website":"https://www.somersethouse.org.uk","wikidata":"Q1344889"},
-"w1387097848":{"name":"The National Gallery"}
+"w1387097848":{"name":"The National Gallery"},
+"w23940674":{"name":"The Oval"},
+"w1472868039":{"name":"Lambeth Palace garden wall"}
 }

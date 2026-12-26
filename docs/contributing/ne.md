@@ -1,6 +1,6 @@
 # योगदान कसरी दिने
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | नेपाली
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | नेपाली | [ไทย](th.md)
 
 सबैभन्दा सजिलो तरिका भनेको सबै तयारी आफ्नो AI लाई गर्न दिनु हो। [opencities.dev](https://opencities.dev) बाट प्रम्प्ट कपी गर्नुहोस्, वा आफ्नो कोडिङ एजेन्टलाई [AGENTS.md](../../AGENTS.md) पढ्न भन्नुहोस्। त्यो फाइल अङ्ग्रेजीमा छ, तर तपाईंको एजेन्टले तपाईंसँग नेपालीमा कुरा गर्न सक्छ।
 

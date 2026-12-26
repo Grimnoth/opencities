@@ -1,0 +1,21 @@
+{
+  "id": "w331967742",
+  "name": "Krungsri Ploenchit Tower",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 192,
+      "source": "https://www.skyscrapercenter.com/building/krungsri-ploenchit-tower/31401",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/331967742",
+    "https://www.skyscrapercenter.com/building/krungsri-ploenchit-tower/31401"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7430787, 100.546787], [13.742999, 100.5472783], [13.7426136, 100.5472121], [13.7426933, 100.5467207]], "top": 187, "windows": "glass", "wall": "#93a5ad", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7430136, 100.5468465], [13.7429562, 100.5472002], [13.7426787, 100.5471526], [13.7427361, 100.5467988]], "base": 187, "top": 192, "windows": "none", "wall": "#93a5ad", "roofColor": "#9b9d9b"}
+  ]
+}
