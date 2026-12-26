@@ -1,0 +1,167 @@
+{
+  "id": "gb/lake-district-national-park",
+  "name": "Lake District National Park",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Lake District National Park",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Parque Nacional del Distrito de los Lagos",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Parc national du Lake District",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Lake District National Park",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Lake District National Park",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Lake District National Park",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Parco nazionale di Lake District",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Lake District National Park",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Lake District National Park",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Park Narodowy Lake District",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Лейк-Дистрикт",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Lake District National Park",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Lake District National Park",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "Lake District National Park",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Lake District National Park",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Lake District National Park",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Lake District National Park",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Lake District National Park",
+      "region": "England"
+    },
+    "th": {
+      "name": "Lake District National Park",
+      "region": "England"
+    }
+  },
+  "kind": "park",
+  "center": [
+    54.403,
+    -3.185
+  ],
+  "reach": 7000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Lake District National Park is a protected national or major park.",
+  "osm": "relation/287917",
+  "wikidata": "Q11811449",
+  "style": "lakeland",
+  "maintainers": [
+    "dirk1978"
+  ],
+  "photos": [
+    1400,
+    3220,
+    7350
+  ],
+  "counts": {
+    "mapped": 854,
+    "drawn": 854,
+    "recorded": 1,
+    "floors": 38,
+    "guessed": 815,
+    "sections": 100,
+    "bridges": 0,
+    "trees": 46185,
+    "mappedTrees": 1722
+  },
+  "relief": 719,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "dirk1978",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/hardknott.mjs",
+      "used": "Shape of Hardknott Roman Fort and its bath house, made from OpenStreetMap"
+    }
+  ],
+  "landmarks": [
+    {"id":"n29877965","name":"Scafell Pike","names":{"zh":"斯科费尔峰","es":"Scafell Pike","fr":"Scafell Pike","ja":"スカーフェル・パイク","de":"Scafell Pike","pt":"Scafell Pike","it":"Scafell Pike","pl":"Scafell Pike","ru":"Скофел-Пайк","he":"סקייפל פייק","fi":"Scafell Pike","ar":"جبل سكافل بيك","tr":"Scafell Pike"}},
+    {"id":"w43060434","name":"Hardknott Roman Fort","wikidata":"Q1584994","names":{"zh":"夏諾羅馬軍營","es":"Castrum de Hardknott","fr":"Mediobogdum","de":"Hardknott Roman Fort","pt":"Forte Romano de Hardknott","it":"Mediobogdum","pl":"Mediobogdum","ru":"Медиобогдум"}},
+    {"id":"n5378256988","name":"Old Man of Coniston","names":{"fr":"Old Man of Coniston","ja":"オールドマン・オブ・コニストン","it":"Old Man of Coniston"}},
+    {"id":"n29766675","name":"Pike of Stickle","names":{}},
+    {"id":"n29877478","name":"Harter Fell","names":{"de":"Harter Fell"}}
+  ],
+  "view": {
+    "at": [
+      54.433,
+      -3.202
+    ],
+    "facing": 345,
+    "distance": 3400,
+    "rise": 0.13
+  },
+  "walk": {
+    "at": [
+      54.40235,
+      -3.2049
+    ],
+    "facing": 250
+  }
+}
