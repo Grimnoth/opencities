@@ -1,0 +1,135 @@
+{
+ "id": "w911615186",
+ "name": "126 Chiappini Street",
+ "by": "armandParser",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:120-130_Chiappini_Street,_Bo-Kaap_(04).jpg",
+  "https://commons.wikimedia.org/wiki/File:120-130_Chiappini_Street,_Bo-Kaap_with_Mosque_Shafee_(01).jpg",
+  "https://www.openstreetmap.org/way/911615186"
+ ],
+ "notes": "One of six painted houses in a row in Bo-Kaap. The outline is from OpenStreetMap, and the color is from photos of 2007 on Wikimedia Commons, so it may have been painted again since. The map has no number for this house, so it was matched by counting along the row from number 128. The height of about 5.8 m and the white cornice are estimated from the same photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -33.920611,
+     18.414565
+    ],
+    [
+     -33.920658,
+     18.414513
+    ],
+    [
+     -33.920591,
+     18.414427
+    ],
+    [
+     -33.920586,
+     18.414433
+    ],
+    [
+     -33.920574,
+     18.414417
+    ],
+    [
+     -33.920554,
+     18.414439
+    ],
+    [
+     -33.920566,
+     18.414454
+    ],
+    [
+     -33.920545,
+     18.414478
+    ]
+   ],
+   "top": 5.05,
+   "wall": "#98241f",
+   "windows": "separate",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     -33.920611,
+     18.414565
+    ],
+    [
+     -33.920658,
+     18.414513
+    ],
+    [
+     -33.920591,
+     18.414427
+    ],
+    [
+     -33.920586,
+     18.414433
+    ],
+    [
+     -33.920574,
+     18.414417
+    ],
+    [
+     -33.920554,
+     18.414439
+    ],
+    [
+     -33.920566,
+     18.414454
+    ],
+    [
+     -33.920545,
+     18.414478
+    ]
+   ],
+   "base": 5.05,
+   "top": 5.55,
+   "wall": "#f0ede4",
+   "windows": "none",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     -33.920611,
+     18.414565
+    ],
+    [
+     -33.920658,
+     18.414513
+    ],
+    [
+     -33.920591,
+     18.414427
+    ],
+    [
+     -33.920586,
+     18.414433
+    ],
+    [
+     -33.920574,
+     18.414417
+    ],
+    [
+     -33.920554,
+     18.414439
+    ],
+    [
+     -33.920566,
+     18.414454
+    ],
+    [
+     -33.920545,
+     18.414478
+    ]
+   ],
+   "base": 5.55,
+   "top": 5.8,
+   "wall": "#98241f",
+   "windows": "none",
+   "roofColor": "#a9a59c"
+  }
+ ]
+}
