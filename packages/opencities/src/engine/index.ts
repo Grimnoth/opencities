@@ -1,3 +1,5 @@
+// OpenCities, https://opencities.dev. MIT License, copyright (c) 2026 William Zhu and OpenCities contributors.
+// Keep this notice in copies. City data is under the ODbL and needs a visible credit. See ATTRIBUTION.md.
 /** Whether this browser can show the city in a headset right now. */
 export const headsetReady = async () => { try { return Boolean(await navigator.xr?.isSessionSupported("immersive-vr")); } catch { return false; } };
 export { mountCity, type CityView, type Options, type Picked, type Presence } from "./view.ts";

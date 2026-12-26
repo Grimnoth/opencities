@@ -15,7 +15,7 @@ import { matchColors, photosOf, picture, sizeFor } from "./tile-photos.mjs";
 const TOP = SIMPLE.at(-1), M = 111320;
 /** A place's ground, photos and streets go this much further than its `reach`. */
 const EDGE = 1.05;
-const FLAT = ["land", "green", "water", "islands", "piers"];
+const FLAT = ["land", "green", "water", "islands", "piers", "sand"];
 /** What the simple tiles still show: buildings this tall or this wide, in meters, and roads this wide. */
 const KEEP = { 13: { tall: 14, wide: 1500, road: 9, green: 3000 }, 11: { tall: 60, wide: 1e9, road: 1e9, green: 60_000 } };
 /** These belong to a place and can't be cut yet, so a place with one is refused instead of losing it quietly. */
@@ -76,7 +76,7 @@ async function open(head, folder, place) {
     }
   }
   for (const s of base.stadiums) add("s", 0, [s], two(s.slice(1)), s[0]);
-  const flat = Object.fromEntries(FLAT.map((k) => [k, base[k].map((r) => two(r)).map((ring) => ({ ring, box: spanOf(ring), size: areaOf(ring) / 4 }))]));
+  const flat = Object.fromEntries(FLAT.map((k) => [k, (base[k] ?? []).map((r) => two(r)).map((ring) => ({ ring, box: spanOf(ring), size: areaOf(ring) / 4 }))]));
   const trees = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : Buffer.alloc(0);
   return {
     ...head, zero, things, known, flat, trees: new Int16Array(trees.buffer.slice(trees.byteOffset, trees.byteOffset + trees.length)),
@@ -128,6 +128,8 @@ function painted(box, places, keep) {
     for (const r of place.roads) if (cross([r.box[0] - 1, r.box[1] - 1, r.box[2] + 1, r.box[3] + 1], near) && !(keep && r.wide < keep.road)) for (const c of clipPath(r.line, near)) out.roads.push([r.wide, ...c.flatMap(to)]);
     if (!keep) for (const t of place.things) if (t.kind === "s") { const r = ring(t.ring); if (r) out.stadiums.push(r); }
   }
+  // A tile without a beach stays exactly as it was.
+  if (!out.sand.length) delete out.sand;
   return out;
 }
 /** Turns a place's half meters into steps across a tile. A third number, a height, stays as it is. */
