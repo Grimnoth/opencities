@@ -1932,7 +1932,7 @@
 "w443486177":{"name":"Zen World Tower","height":64,"use":"commercial"},
 "w443492545":{"name":"Chamchuri 10 Building","use":"university","wikidata":"Q137773176"},
 "w443758148":{"use":"apartments","wikidata":"Q1426419","height":230.5},
-"w444651219":{"name":"King Power MahaNakhon","year":"2016","wikidata":"Q1640197","height":314.2},
+"w444651219":{"year":"2016","wikidata":"Q1640197","height":314.2,"name":"King Power MahaNakhon"},
 "w444803815":{"name":"อาคารนิเทศศาสตร์ 2","height":21,"use":"university"},
 "w444803816":{"name":"อาคารจอดรถ 3","use":"parking"},
 "w444803817":{"name":"Kasem Uthayanin Building","height":44.8,"use":"university"},
