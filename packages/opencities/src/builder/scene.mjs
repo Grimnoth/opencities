@@ -3,12 +3,16 @@ import { mergeHouses } from "./blocks.mjs";
 import { area, boxOf, inside, insideOf, middle, project, simplify, tidy } from "./geo.mjs";
 import { groundFrom, knownBridges, shapeBridge } from "./bridges.mjs";
 import { readExtract } from "./extract.mjs";
+// What only some cities ask for is looked up here, so a new option never touches the long lines below.
+import { arcadesIn, raisesRails } from "./records.mjs";
+import { RAILS, railsIn } from "./roads.mjs";
 import { fallsFrom } from "./falls.mjs";
 import { sinkSea } from "./ground.mjs";
+import { shapeFrom, withShape } from "../engine/tree-shapes.mjs";
 import { overpass } from "./net.mjs";
 import { arcadeRows, arcadesOf } from "./arcades.mjs";
 import { isUndrawn } from "./undrawn.mjs";
-import { layOut, levels, RAILS, railsIn, ROADS } from "./roads.mjs";
+import { layOut, levels, ROADS } from "./roads.mjs";
 import { heightOf, isRuin, number, ROOFS, rowOf, solemn, STONE, underside } from "./sections.mjs";
 import { cut, slits, piecesOf, roofRow, sharedWalls } from "./mansard.mjs";
 import { cornersOf, coverOf, heightsAlong, heldBy, isOpen, placeModel, replacedBy, roadsOver } from "./models.mjs";
@@ -27,8 +31,6 @@ export const MOST = 26000;
 const CANOPY = 60000;
 /** Past this many times more buildings than can be drawn, leaving some out would empty whole districts, so small houses are joined into blocks instead. */
 const DENSE = 10;
-/** The share of that number kept for single houses around the center, where a city's survey has them all. */
-const OWN = 0.4;
 /** A mountain park has far more, on slopes that would look bare without them. */
 const FOREST = 90000;
 /** Maps that reach further than most may draw more, because they were asked for on purpose. */
@@ -41,18 +43,19 @@ export const halfOf = (reach) => Math.round(reach * 1.05);
 const BEYOND = 2;
 
 /** Everything a place is made from, asked of the free service, or read from a downloaded `extract` when there is one. */
-export async function readMap(center, reach, kind, { trees = true, extract, lush = false, leafy = false, rails = false } = {}) {
+export async function readMap(center, reach, kind, { trees = true, extract, lush = false, leafy = false } = {}) {
   const p = project(center), k = reach * 2.2, a = p.from([-k, -k]), b = p.from([k, k]), box = [a.lat, a.lon, b.lat, b.lon].map((n) => Number(n.toFixed(5)));
   const roads = Object.keys(ROADS).concat(kind === "park" ? Object.keys(PATHS) : []).join("|");
   // The ground is asked for in three parts, because a big city is too much for one.
   const questions = [
     ['way["building"]', 'relation["building"]'],
     ['way["building:part"]', 'relation["building:part"]'],
-    [`way["highway"~"^(${roads})$"]`, 'way["highway"~"^(service|footway|cycleway)$"]["bridge"]["name"]', 'way["man_made"="bridge"]["name"]', ...(rails ? [RAILS] : [])],
+    [`way["highway"~"^(${roads})$"]`, 'way["highway"~"^(service|footway|cycleway)$"]["bridge"]["name"]', 'way["man_made"="bridge"]["name"]'],
     ['way["natural"~"^(water|wood|coastline)$"]', 'relation["natural"~"^(water|wood)$"]', 'way["landuse"~"^(forest|grass|recreation_ground|cemetery|meadow)$"]', 'relation["landuse"~"^(forest|cemetery)$"]', 'way["leisure"~"^(park|golf_course|garden|pitch|stadium|swimming_pool)$"]', 'relation["leisure"~"^(park|golf_course|garden|stadium)$"]', 'way["man_made"="pier"]', 'way["waterway"~"^(river|stream)$"]', ...(kind === "park" ? ['node["waterway"="waterfall"]'] : []), ...(lush ? ['way["natural"~"^(scrub|heath|grassland|shrubbery)$"]', 'relation["natural"~"^(scrub|heath|grassland)$"]'] : []), ...(leafy ? ['way["natural"="scrub"]', 'relation["natural"="scrub"]', 'way["landuse"~"^(allotments|village_green)$"]', 'relation["landuse"~"^(allotments|village_green)$"]'] : [])],
     // Skipped where the city's own list of trees is used.
     ...(trees ? [['node["natural"~"^(tree|peak)$"]', 'way["amenity"~"^(university|college)$"]', 'relation["amenity"~"^(university|college)$"]', 'node["amenity"~"^(university|college)$"]']] : []),
   ];
+  if (raisesRails(center)) questions[2].push(RAILS);
   // A downloaded map also shows the coast beyond the edge, so the city doesn't end in open sea.
   const c = p.from([-k * BEYOND, -k * BEYOND]), d = p.from([k * BEYOND, k * BEYOND]), answers = extract ? readExtract(extract, questions, box, [c.lat, c.lon, d.lat, d.lon]) : [];
   // One question at a time, as the free service asks.
@@ -110,10 +113,13 @@ export function parksIn(map, center) {
   const { to } = project(center);
   return map.ground.filter((e) => e.type !== "node" && isGreen(e.tags ?? {})).map((e) => boxOf((e.geometry ?? e.members.flatMap((m) => m.geometry ?? [])).filter(Boolean).map(to))).filter((b) => Number.isFinite(b[0]));
 }
-/** An indoor arena is often mapped as a stadium. Nobody plays these under the open sky in a large one. */
-export const hasRoof = (t) => (/basketball|hockey|volleyball|handball/.test(t.sport ?? "") || (!t.sport && /\barena\b/i.test(t["name:en"] ?? t.name ?? ""))) && !/field_hockey|soccer|football|baseball|softball|athletics|rugby|cricket|tennis/.test(t.sport);
+/** An indoor arena is often mapped as a stadium. Nobody plays these under the open sky in a large one. A stadium whose map entry gives a roof that only a covered one has, such as U.S. Bank Stadium's gable, is covered too, whatever the sport. */
+export const hasRoof = (t) => /^(dome|gabled|hipped|round)$/.test(t["roof:shape"] ?? "") || (/basketball|hockey|volleyball|handball/.test(t.sport ?? "") || (!t.sport && /\barena\b/i.test(t["name:en"] ?? t.name ?? ""))) && !/field_hockey|soccer|football|baseball|softball|athletics|rugby|cricket|tennis/.test(t.sport);
 const HILLSIDE = /^(scrub|heath|grassland|shrubbery)$/;
 const isGreen = (t) => t.natural === "wood" || t.natural === "scrub" || (t.leisure !== "stadium" && t.leisure !== "swimming_pool" && Boolean(t.leisure || t.landuse));
+
+/** A stadium named after its dome, such as the Superdome, has a roof, whatever is played in it. */
+export const isDome = (t) => /dome\b/i.test(t["name:en"] ?? t.name ?? "");
 
 /** Whether the ground at a spot is a rock wall, steeper than about 48 degrees, where no tree stands. `up` takes half meters and gives meters. */
 export const tooSteep = ([x, y], up) => Math.hypot(up([x + 20, y]) - up([x - 20, y]), up([x, y + 20]) - up([x, y - 20])) > 22;
@@ -157,7 +163,7 @@ export function includeCompleted(map, ids) {
 }
 
 /** `canopy` says whether a spot is under a treetop in the aerial photo. Without one, trees fill the mapped woods evenly. */
-export function buildScene({ center, reach, kind, map, hills = null, bridges = [], models = [], planted = [], canopy = null, leafy = false, most = mostFor(reach), beyond = null, fame = {}, home, towers = false, more = [], looked = [], treeline = Infinity, arcades = [] }) {
+export function buildScene({ center, reach, kind, map, hills = null, bridges = [], models = [], planted = [], canopy = null, leafy = false, most = mostFor(reach), beyond = null, fame = {}, home, towers = false, more = [], looked = [], treeline = Infinity }) {
   const p = project(center), half = halfOf(reach), h = half * 2, far = reach * 2, known = knownBridges([...bridges, ...roadsOver(models)], p);
   const line = (g) => (g ?? []).filter(Boolean).map(p.to);
   // On a wide map people look from a few spots, given as [lat, lon], and not from the middle.
@@ -214,7 +220,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     // Houses from the city's own file that the map doesn't have. They have no map id, so they are always joined.
     for (const [i, q] of more.entries()) {
       const ring = tidy(simplify(q.ring.map(([lon, lat]) => p.to({ lat, lon })), 0.7));
-      if (ring && area(ring) >= 12 && Math.max(...middle(ring).map(Math.abs)) <= h * 0.985) houses.push({ id: 0, n: i, t: q.floors ? { "building:levels": String(q.floors), building: "house" } : q.m ? { height: String(q.m) } : {}, ring, size: area(ring), box: boxOf(ring), own: q.own });
+      if (ring && area(ring) >= 12 && Math.max(...middle(ring).map(Math.abs)) <= h * 0.985) houses.push({ id: 0, n: i, t: q.m ? { height: String(q.m) } : {}, ring, size: area(ring), box: boxOf(ring) });
     }
   } else if (found.length > most) {
     // In a city split by water, the shore the map is centered on stays fullest. Elsewhere, small and far goes first.
@@ -231,6 +237,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     found = found.filter((b) => !drop.has(b));
   }
   // Buildings with no recorded height get the usual one for their size here, never a made-up exact number.
+  // A survey can count floors instead of measuring, and draw a house's true walls.
+  for (const b of houses) if (!b.id) { const { floors, own } = more[b.n]; b.own = own; if (floors) b.t = { "building:levels": String(floors), building: "house" }; }
   // In a park, mappers count the floors of hotels first, so a few known heights say little about the rest.
   const bands = [[0, 250, 6.5], [250, 900, 9], [900, Infinity, 12]].map(([lo, hi, usual]) => {
     const these = [...found, ...houses].filter((b) => b.size >= lo && b.size < hi), known = these.map((b) => heightOf(b.t, 0, home)).filter(([, how]) => how).map(([v]) => v);
@@ -259,6 +267,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
 
   // Where there is room for every house, each keeps its own outline.
   const single = houses.length > 0 && found.length + houses.length <= most;
+  // The share of the most buildings kept for single houses around the center, where a city's survey has them all.
+  const OWN = 0.4;
   // Where a survey gives each house its true walls, the ones nearest the center keep them too, and only those further out are joined.
   const near = single ? [] : houses.filter((b) => b.own).map((b) => [Math.hypot(...middle(b.ring)), b]).sort((a, b) => a[0] - b[0]).slice(0, Math.round(most * OWN)).map(([, b]) => b), kept = new Set(near), rest = near.length ? houses.filter((b) => !kept.has(b)) : houses;
   const alone = (b) => ({ ring: b.ring, height: b.height, houses: 1, from: b });
@@ -280,6 +290,9 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
 
   const replaced = replacedBy(models), wings = new Map(models.filter((m) => m.partly).map((m) => [m.building, coverOf(m, center)]));
   const buildings = [], parts = [], facts = {}, stadiums = [];
+  // What only some cities have: streets with covered walkways, and a satellite's view of the green where no aerial photo shows trees.
+  const arcades = arcadesIn(center);
+  canopy ??= map.greenery;
   const covered = arcades.length ? arcadesOf([...found.filter((b) => !replaced.has(b.id) && !b.pieces.length && b.ring === b.outer), ...near], map.ground.filter((e) => arcades.includes(e.tags?.name) && ROADS[e.tags.highway]).map((e) => line(e.geometry))) : new Map();
   let group = 0;
   let recorded = 0, floors = 0;
@@ -290,7 +303,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     if (about.name || about.year || about.wikidata) facts[id] = Object.fromEntries(Object.entries(about).filter(([, v]) => v !== undefined));
     // A contributed model stands here instead.
     if (replaced.has(id)) continue;
-    if ((t.building === "stadium" || t.leisure === "stadium") && !hasRoof(t) && b.size > 8000) { /* The viewer cuts the field out itself, so a stadium mapped as a ring needs only its outside. */ stadiums.push([Math.round(b.how && b.height >= 16 ? b.height : 26), ...b.outer.flat()]); continue; }
+    if ((t.building === "stadium" || t.leisure === "stadium") && !hasRoof(t) && !isDome(t) && b.size > 8000) { /* The viewer cuts the field out itself, so a stadium mapped as a ring needs only its outside. */ stadiums.push([Math.round(b.how && b.height >= 16 ? b.height : 26), ...b.outer.flat()]); continue; }
     let mine = pieces.length ? nearby(box).filter((q) => {
       if (q.used || q.box[0] > box[2] || q.box[2] < box[0] || q.box[1] > box[3] || q.box[3] < box[1]) return false;
       const c = middle(q.ring), pts = q.ring.map(([x, y]) => [x + (c[0] - x) * 0.06, y + (c[1] - y) * 0.06]);
@@ -339,7 +352,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     if (e.type === "node") {
       const at = p.to(e);
       if (Math.max(...at.map(Math.abs)) > h) continue;
-      if (t.natural === "tree") mappedTrees.push([...at, Math.min(30, Math.max(3, number(t.height) ?? 6 + 5 * roll(e.id, 2)))]);
+      if (t.natural === "tree") mappedTrees.push([...at, Math.min(30, Math.max(3, number(t.height) ?? 6 + 5 * roll(e.id, 2))), shapeFrom(t)]);
       else if (t.natural === "peak" && t.name) peaks.push([t["name:en"] ?? t.name, ...at, Math.round(number(t.ele) ?? 0), fame[t.wikidata] ?? 0]);
     } else if (t.natural === "coastline") continue;
     else if (t.natural === "water") { if (t.intermittent !== "yes") { put(water, e, 60); for (const r of holes(e)) { const c = clip(tidy(r) ?? [], h); if (c && area(c) > 300) islands.push(c); } } }
@@ -401,7 +414,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   for (const [w, ...l] of rivers) for (let i = 0; i + 3 < l.length; i += 2) { const d = Math.hypot(l[i + 2] - l[i], l[i + 3] - l[i + 1]); for (let s = 0; s <= d; s += 10) mark(l[i] + ((l[i + 2] - l[i]) * s) / (d || 1), l[i + 1] + ((l[i + 3] - l[i + 1]) * s) / (d || 1), w + 2); }
   // Real trees near the center first, and never more than a phone can draw.
   const fromMap = mappedTrees.length;
-  for (const t of planted) { const at = p.to(t); if (Math.max(...at.map(Math.abs)) <= h) mappedTrees.push([...at, t.tall]); }
+  for (const t of planted) { const at = p.to(t); if (Math.max(...at.map(Math.abs)) <= h) mappedTrees.push([...at, t.tall, t.shape]); }
   // The city's list and the map often hold the same tree.
   if (planted.length) { const seen = new Set(); for (let i = mappedTrees.length - 1; i >= 0; i--) { const k = spot(mappedTrees[i][0], mappedTrees[i][1]); if (i < fromMap && seen.has(k)) mappedTrees.splice(i, 1); else seen.add(k); } }
   if (planted.length) mappedTrees.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]));
@@ -463,7 +476,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     if (kind !== "park") spread(green, 22, 9, 9000);
   }
   const list = new Int16Array(trees.length * 3);
-  trees.forEach(([x, y, t], i) => list.set([x, y, Math.round(t * 10)], i * 3));
+  trees.forEach(([x, y, t, shape], i) => list.set([x, y, withShape(Math.round(t * 10), shape)], i * 3));
 
   const flat = (rings) => rings.map((r) => r.flat());
   return {

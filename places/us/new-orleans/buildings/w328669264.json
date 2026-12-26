@@ -1,0 +1,88 @@
+{
+ "id": "w328669264",
+ "name": "Harrah's Hotel",
+ "by": "zhou-boxuan",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328669264",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. OpenStreetMap gives 101.5 m, but the scan shows no roof that high over most of this outline. The outline was on the map before the scan was made.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.947829,
+     -90.0654541
+    ],
+    [
+     29.9482332,
+     -90.0654593
+    ],
+    [
+     29.9482646,
+     -90.0655941
+    ],
+    [
+     29.9482691,
+     -90.0655941
+    ],
+    [
+     29.9482781,
+     -90.0656148
+    ],
+    [
+     29.9482871,
+     -90.0656615
+    ],
+    [
+     29.9482736,
+     -90.0656615
+    ],
+    [
+     29.9483096,
+     -90.0658222
+    ],
+    [
+     29.9480625,
+     -90.065817
+    ],
+    [
+     29.9480625,
+     -90.0658326
+    ],
+    [
+     29.94782,
+     -90.0658274
+    ],
+    [
+     29.94782,
+     -90.065817
+    ],
+    [
+     29.9473079,
+     -90.0658066
+    ],
+    [
+     29.947281,
+     -90.0656874
+    ],
+    [
+     29.947254,
+     -90.0656926
+    ],
+    [
+     29.9471957,
+     -90.0654386
+    ],
+    [
+     29.9472001,
+     -90.0654282
+    ]
+   ],
+   "top": 11.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  }
+ ]
+}

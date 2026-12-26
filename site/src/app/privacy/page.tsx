@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Footer, Header } from "@/components/header";
 import { Part, Point } from "@/components/part";
 import { T } from "@/components/text";
-import { REPO } from "@/lib/brand";
+import { PEOPLE, REPO } from "@/lib/brand";
 import { LIVE } from "@/lib/live";
 
 export const metadata: Metadata = { title: "Privacy" };
@@ -76,6 +76,7 @@ export default function Privacy() {
           </Part>
           <Part wide icon="fix" tone="green" title="privacy.fix">
             <p><T k="privacy.fix.text" links={{ a: `${REPO}/issues` }} /></p>
+            <p><T k="privacy.fix.people" {...PEOPLE} /></p>
           </Part>
         </div>
         <Footer />
