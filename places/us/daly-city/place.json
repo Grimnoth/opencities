@@ -88,7 +88,7 @@
   "qualifies": "Daly City has about 101,005 people.",
   "osm": "relation/112271",
   "wikidata": "Q370925",
-  "style": "city",
+  "style": "san-francisco",
   "maintainers": [
     "Grimnoth"
   ],
@@ -141,5 +141,44 @@
     }
   ],
   "measured": "2026-12-26",
-  "heights": "Measured by the 2023 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated"
+  "heights": "Measured by the 2023 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      37.7068,
+      -122.4189
+    ],
+    "facing": 200,
+    "distance": 620,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      37.7078,
+      -122.4181
+    ],
+    "facing": 210
+  },
+  "landmarks": [
+    {
+      "id": "w29397734",
+      "name": "Cow Palace",
+      "wikidata": "Q604015"
+    },
+    {
+      "id": "w56149873",
+      "name": "Serramonte Center"
+    },
+    {
+      "id": "w389543170",
+      "name": "Old Colma Depot"
+    },
+    {
+      "id": "w339097820",
+      "name": "Pacifica Coastside Museum"
+    },
+    {
+      "id": "w886832530",
+      "name": "Daly City History Museum"
+    }
+  ]
 }
