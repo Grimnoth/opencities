@@ -111,7 +111,8 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
   const [areas, setAreas] = useState<Region[]>([]);
   const me = useRef<Walker | null>(null), area = useRef<HTMLDivElement>(null), first = useRef<HTMLButtonElement>(null), done = useRef(onStep), readingNow = useRef(reading), closing = useRef(onClose), air = useRef(onAir), jumped = useRef(onJump);
   done.current = onStep; readingNow.current = reading; closing.current = onClose; air.current = onAir; jumped.current = onJump;
-  const jump = () => { me.current?.jump(); jumped.current?.(); };
+  /** Jumps, and says so only if it worked: nobody can while the map flies them somewhere. */
+  const jump = () => { if (me.current?.jump()) jumped.current?.(); };
   useEffect(() => {
     try { const [p, o] = (localStorage.getItem(KEY) ?? "").split("+"); if (PEOPLE.includes(p)) setPerson(p); setOutfit(OUTFITS.find((x) => x === o) ?? "hoodie"); } catch { /* storage is blocked */ }
     try { const n = localStorage.getItem(NAME); if (n !== null && names[Number(n)]) setTitle(Number(n)); /* Names were typed at first. */ localStorage.removeItem("opencities-name"); } catch { /* storage is blocked */ }

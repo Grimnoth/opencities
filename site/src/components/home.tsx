@@ -59,12 +59,15 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   // Full screen stays full: a chosen building's page waits in the panel until someone leaves full screen themselves.
   const chosen = walk === "walk" && panel === "picked", reading = chosen && !full;
   // A flight to a landmark holds the panel still until the landmark's page is there.
-  const [boarding, setBoarding] = useState(false), sided = !full;
+  const [boarding, setBoarding] = useState(false);
+  /** Whether the panel is beside the map, as on a computer. Until this runs, the classes below decide by the width. */
+  const [wide, setWide] = useState(true);
+  useEffect(() => { const m = matchMedia("(min-width: 64rem)"), set = () => setWide(m.matches); set(); m.addEventListener("change", set); return () => m.removeEventListener("change", set); }, []);
+  // On a phone the header and the panel would take the room that the stick and the buttons need, most of all with the phone on its side. So they wait out of sight while someone roams, and the panel comes over the city when a building is chosen.
+  const tucked = walk === "walk" && !wide && !full, sided = !full && (!tucked || chosen);
   const place = places.find((p) => p.id === id)!;
   said.current = t("map.label", { place: place.name });
   const stroll = (to: "walk" | null) => { if (!to) { setStop(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
-    // A phone's panel folds down to its bar, so the city has the room. It comes back when the walk ends.
-    if (to) settle("closed"); else if (walk === "walk") setHeight((was) => { if (was !== "closed") return was; setRising(true); return "open"; });
     setWalk(to);
   };
   // The first hints: the roam button, then jumping, then a building.
@@ -301,14 +304,14 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
 
   return (
     <div className="flex h-dvh flex-col">
-      {!full && (
+      {!full && !tucked && (
         <Header middle={<>
           <div className="mx-auto hidden w-full max-w-2xl gap-2.5 md:flex">{find("min-w-0 flex-1")}<NearButton short places={places} onFound={(p, spot) => { near(p, spot); if (p) go(p); }} /></div>
           <button onClick={() => show("explore")} aria-label={t("search")} className="-me-2 ms-auto grid size-11 shrink-0 place-items-center md:hidden"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg></button>
           <NearButton short places={places} onFound={(p, spot) => { near(p, spot); if (p) go(p); }} className="-me-2 border-transparent max-[379px]:hidden md:hidden" />
         </>} />
       )}
-      <div className="relative flex min-h-0 flex-1 flex-row rtl:flex-row-reverse" style={{ "--side": `${width}px`, "--panel": HEIGHTS[height], "--map": full ? "0px" : HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties}>
+      <div className="relative flex min-h-0 flex-1 flex-row rtl:flex-row-reverse" style={{ "--side": `${width}px`, "--panel": HEIGHTS[height], "--map": full || tucked ? "0px" : HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties}>
         <div hidden={!sided} inert={boarding && walk === "walk" && !reading} className={`z-10 flex-col bg-page max-lg:absolute max-lg:z-35 max-lg:overflow-hidden max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-(--panel) max-lg:border-t max-lg:border-line max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:w-(--side) lg:flex-none lg:border-r lg:border-line ${!sided ? "" : open || reading ? "flex" : "flex lg:hidden"}`}>
         <Handle title={panel === "home" ? t("tagline") : panel === "picked" ? (picked?.type === "business" ? picked.business.name : picked?.type === "sight" ? picked.sight.name : picked?.edit?.name ?? picked?.facts.name ?? t("unnamed")) : panel === "add" ? t("contribute") : t("use")} height={height} onHeight={settle} />
         <main ref={side} className={`min-h-0 flex-1 overflow-y-auto ${height === "closed" ? "max-lg:invisible" : ""} px-4 pt-1 pb-4 [scrollbar-width:thin] sm:px-5 sm:pb-5 lg:pt-5`}>
