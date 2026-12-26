@@ -353,6 +353,13 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   /** The named sight under a tap or the mouse, with some room around it for fingers. */
   const nameUnder = (e: { clientX: number; clientY: number }, room: number) => tags.find((t) => { if (!(t.sight ?? t.pin) || t.node.style.visibility === "hidden") return false; const r = t.node.getBoundingClientRect(); return e.clientX > r.left - room && e.clientX < r.right + room && e.clientY > r.top - room && e.clientY < r.bottom + room; });
   const idUnder = (e: { clientX: number; clientY: number }, room: number) => { const t = nameUnder(e, room); return t?.sight ?? t?.pin; };
+  /** The map id of the building at a spot on the screen, from -1 to 1 each way. */
+  const under = (x: number, y: number) => {
+    const caster = new THREE.Raycaster();
+    caster.setFromCamera(new THREE.Vector2(x, y), camera);
+    // Buildings without a map id have nothing to tell, but they still stand in front of others.
+    return pick(caster.ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground)?.id || null;
+  };
   /** The side to look from: open country far below, and not much of a turn. A cliff shows its face there, and a fall its whole drop. */
   const facing = (x: number, z: number, distance: number) => {
     const at = new THREE.Vector3(x, city.ground(x, z) + 12, z), eye = new THREE.Vector3();
@@ -1177,12 +1184,10 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       const px = ((x + 1) / 2) * width, py = ((1 - y) / 2) * height, r = box.getBoundingClientRect();
       const name = idUnder({ clientX: r.left + px, clientY: r.top + py }, 6);
       if (name) return choose(name);
-      const caster = new THREE.Raycaster();
-      caster.setFromCamera(new THREE.Vector2(x, y), camera);
-      // Buildings without a map id have nothing to tell, but they still stand in front of others.
-      const hit = pick(caster.ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground);
-      choose(hit?.id || null);
+      choose(under(x, y));
     },
+    /** Whether a building with a page is at a spot on the screen, from -1 to 1 each way. It chooses nothing. */
+    has: (x: number, y: number) => under(x, y) !== null,
     /** Shows the stops of a tour as numbered pins. `seen` holds the ids already visited, and `aim` the one someone is on the way to, which shows its name. */
     tour(stops: Landmark[], seen: string[] = [], aim: string | null = null) {
       if (gone()) return;

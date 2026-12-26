@@ -1,0 +1,7 @@
+{"source":"OpenStreetMap contributors and Wikidata","license":"ODbL","read":"2026-12-26",
+"sights":{
+"n2262154851":{"kind":"fall","name":"Mae Ya Waterfall","at":[18.440581,98.5924629],"height":250,"website":"https://www.world-of-waterfalls.com/asia-mae-ya-waterfall.html"},
+"n259288817":{"kind":"peak","name":"Doi Inthanon","at":[18.5884834,98.4874637],"elevation":2565,"wikidata":"Q1140075","names":{"zh":"因他暖山","ja":"ドイ・インタノン山","ko":"도이인타논산","ru":"Дойинтанон","he":"דוי אינתנון","ar":"جبل دوى إن تانون"}},
+"n6217983541":{"kind":"peak","name":"Doi Hua Suea","at":[18.4990354,98.5557662],"elevation":1855,"wikidata":"Q31656486"},
+"n3997876065":{"kind":"peak","name":"Doi Pha Lai","at":[18.5993004,98.6224061],"wikidata":"Q31655359"}
+}}

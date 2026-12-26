@@ -1,0 +1,22 @@
+{
+  "id": "w1220217095",
+  "name": "Supalai Icon Sathorn",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 213.9,
+      "source": "https://www.skyscrapercenter.com/building/supalai-icon/44582",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1220217095",
+    "https://www.skyscrapercenter.com/building/supalai-icon/44582"
+  ],
+  "notes": "The outline is the map's and seems to show the podium, so the tower on it is drawn smaller. Its size and place, the top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7232746, 100.5376253], [13.7225523, 100.5378894], [13.7227223, 100.5383643], [13.7237603, 100.5379595], [13.7236476, 100.5375255]], "top": 24, "windows": "glass", "wall": "#cfccc4", "roofColor": "#a7a59e"},
+    {"outline": [[13.7232285, 100.5377476], [13.7227951, 100.537906], [13.7228971, 100.538191], [13.7235199, 100.5379481], [13.7234523, 100.5376877]], "base": 24, "top": 207.9, "windows": "glass", "wall": "#b5bcbd", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7232077, 100.5378026], [13.7229044, 100.5379135], [13.7229758, 100.538113], [13.7234117, 100.537943], [13.7233644, 100.5377607]], "base": 207.9, "top": 213.9, "windows": "none", "wall": "#b5bcbd", "roofColor": "#9b9d9b"}
+  ]
+}
