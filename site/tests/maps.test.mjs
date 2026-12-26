@@ -20,7 +20,7 @@ async function around(work, hooks = {}) {
 }
 
 test("only the files that the site's own pages don't read are moved", () => {
-  for (const f of ["scene.json", "street.json", "trees.bin", "far.webp", "mid-first.webp", "beyond-small.webp", "squares/ab/base.json", "near/w1-small.bin"]) assert.ok(isLarge(f), f);
+  for (const f of ["scene.json", "street.json", "trees.bin", "christmas.json", "far.webp", "mid-first.webp", "beyond-small.webp", "squares/ab/base.json", "near/w1-small.bin"]) assert.ok(isLarge(f), f);
   for (const f of ["place.json", "facts.json", "edits.json", "edits-light.json", "sights.json", "about/0.json", "preview.jpg", "preview-small.webp"]) assert.ok(!isLarge(f), f);
 });
 
