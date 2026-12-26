@@ -5,7 +5,6 @@ import { GEAR, isGear, isRide, RIDES, WAYS } from "../src/engine/explore/kit.ts"
 import { gearOf } from "../src/engine/explore/gear/index.ts";
 import { poseOf } from "../src/engine/explore/gear/pose.ts";
 import { duck } from "../src/engine/explore/rides/duck.ts";
-import { saucer } from "../src/engine/explore/rides/saucer.ts";
 import { tub } from "../src/engine/explore/rides/tub.ts";
 
 /** A stick figure with the bones the avatars have, facing +z, with its left on +x. */
@@ -30,7 +29,7 @@ test("every way to get around is on foot, a ride or flying gear, and only one of
 });
 
 test("every flying gear can be worn, shown, hidden and thrown away", () => {
-  for (const name of GEAR) {
+  for (const name of ["jetpack", ...GEAR]) {
     const body = figure(), bones = [], count = () => { let n = 0; body.traverse(() => n++); return n; }, bare = count();
     body.traverse((o) => { if (o.isBone) bones.push(o); });
     const rest = bones.map((b) => b.quaternion.clone()), gear = gearOf(name, body);
@@ -49,7 +48,7 @@ test("every flying gear can be worn, shown, hidden and thrown away", () => {
     bones.forEach((b, i) => assert.ok(b.quaternion.angleTo(rest[i]) < 1e-6, `${name} left ${b.name} bent`));
     let puffs = 0;
     gear.nozzles((at, way) => { puffs++; assert.ok([at.x, at.y, at.z, way.x, way.y, way.z].every(Number.isFinite), `${name} has a trail from nowhere`); });
-    assert.ok(name === "balloons" || puffs > 0, `${name} leaves nothing behind`);
+    assert.ok(puffs > 0, `${name} leaves nothing behind`);
     // Light enough that nobody notices it being made.
     assert.ok(triangles(body) < 12000, `${name} has ${triangles(body)} triangles`);
     gear.dispose();
@@ -70,7 +69,7 @@ test("a pose points the bones where it says, and lets go again", () => {
 });
 
 test("every ride made of shapes has a seat, a shadow and a light body", () => {
-  for (const [name, make] of [["duck", duck], ["tub", tub], ["saucer", saucer]]) {
+  for (const [name, make] of [["duck", duck], ["tub", tub]]) {
     const d = make();
     assert.ok(["cross", "astride", "bench"].includes(d.sit), name);
     assert.ok(d.seat.every(Number.isFinite) && d.shadow.every((v) => v > 1 && v < 5), name);
@@ -82,6 +81,6 @@ test("every ride made of shapes has a seat, a shadow and a light body", () => {
     let blown = 0;
     for (let i = 0; i < 30; i++) d.move?.(0.016, i * 0.016, { x: 0, y: 0, z: 0, heading: 0, speed: 20, wheel: 0, slope: 0, high: 3, air: true, hovering: true, boost: false, rising: 0 }, () => blown++, false);
     assert.ok(Number.isFinite(d.sway?.(1, { speed: 20, air: false, hovering: false }) ?? 0), name);
-    assert.ok(name === "saucer" || blown > 0, `${name} leaves nothing behind`);
+    assert.ok(blown > 0, `${name} leaves nothing behind`);
   }
 });

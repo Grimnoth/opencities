@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { buildLight } from "../light.ts";
 import { gearOf } from "./gear/index.ts";
-import type { GearName } from "./kit.ts";
+import type { Worn } from "./kit.ts";
 import { poseOf } from "./gear/pose.ts";
 import { jetsOf } from "./jets.ts";
 
@@ -52,7 +52,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
   body.traverse((o) => { if (o instanceof THREE.Bone) bones.push(o); });
   const hold = () => bones.map((b) => [b.position.clone(), b.quaternion.clone(), b.scale.clone()] as const), put = (h: ReturnType<typeof hold>) => { bones.forEach((b, i) => { b.position.copy(h[i][0]); b.quaternion.copy(h[i][1]); b.scale.copy(h[i][2]); }); body.updateMatrixWorld(true); }, rest = hold();
   const seats = seatsOf(body);
-  let gear: GearName = "jetpack", jetpack = gearOf(gear, body), jets = jetsOf(renderer, lights, jetpack.trail?.color);
+  let gear: Worn = "jetpack", jetpack = gearOf(gear, body), jets = jetsOf(renderer, lights, jetpack.trail?.color);
   body.position.y -= 0.9;
   middle.add(body);
   // Leaning into a turn comes after leaning forward.
@@ -73,7 +73,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
     /** Its trail, which stays behind in the city. */
     get jets() { return jets.points; },
     /** Changes what holds them up, at any moment. The new one grows in as if just put on. */
-    wear(name: GearName) {
+    wear(name: Worn) {
       if (name === gear) return;
       gear = name;
       const scene = jets.points.parent;
@@ -162,7 +162,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
 }
 
 /** The ways to sit on something. */
-export type Seat = "cross" | "astride" | "bench";
+export type Seat = "cross" | "astride" | "bench" | "chair";
 function seatsOf(body: THREE.Object3D) {
   return {
     // Legs folded, hands on the knees.
@@ -185,6 +185,13 @@ function seatsOf(body: THREE.Object3D) {
       aim(`${name}Leg`, `${name}Foot`, s * 0.04, -0.22, 1);
       aim(`${name}Arm`, `${name}ForeArm`, s * 0.55, -0.75, 0.3);
       aim(`${name}ForeArm`, `${name}Hand`, s * 0.25, -0.35, 0.85);
+    })),
+    // As in a car: low, with the feet out in front on the floor, and the hands on the lap.
+    chair: poseOf(body, (aim, side) => side((name, s) => {
+      aim(`${name}UpLeg`, `${name}Leg`, s * 0.1, -0.12, 1);
+      aim(`${name}Leg`, `${name}Foot`, s * 0.02, -0.45, 1);
+      aim(`${name}Arm`, `${name}ForeArm`, s * 0.3, -0.85, 0.35);
+      aim(`${name}ForeArm`, `${name}Hand`, -s * 0.15, -0.4, 0.9);
     })),
   };
 }

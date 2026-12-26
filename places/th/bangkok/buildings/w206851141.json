@@ -1,0 +1,21 @@
+{
+  "id": "w206851141",
+  "name": "Somkid Tower",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 167,
+      "source": "https://www.skyscrapercenter.com/building/somkid-tower/9332",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/206851141",
+    "https://www.skyscrapercenter.com/building/somkid-tower/9332"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7474715, 100.5453977], [13.7477456, 100.5454406], [13.7476819, 100.5458716], [13.7474078, 100.5458287]], "top": 162, "windows": "separate", "wall": "#dcd3c2", "roofColor": "#a9aaa6"},
+    {"outline": [[13.747501, 100.545464], [13.7476983, 100.5454949], [13.7476524, 100.5458053], [13.7474551, 100.5457744]], "base": 162, "top": 167, "windows": "none", "wall": "#dcd3c2", "roofColor": "#9b9d9b"}
+  ]
+}

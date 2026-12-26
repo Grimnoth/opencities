@@ -1,0 +1,68 @@
+{
+  "id": "w200196824",
+  "name": "North Point Tower 2",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 177,
+      "source": "https://www.skyscrapercenter.com/building/north-point-tower-2/5275",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/200196824",
+    "https://www.skyscrapercenter.com/building/north-point-tower-2/5275"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The set-back top 7 m for machine rooms, the windows and the colors are estimated. The map has no name for it. It is matched by its place, its number of floors and the year it was finished.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9621107,
+          100.8862865
+        ],
+        [
+          12.9620258,
+          100.886412
+        ],
+        [
+          12.9616861,
+          100.8861701
+        ],
+        [
+          12.961771,
+          100.8860446
+        ]
+      ],
+      "top": 170,
+      "windows": "bands",
+      "wall": "#e6e3dc",
+      "roofColor": "#b4b2ac"
+    },
+    {
+      "outline": [
+        [
+          12.9620258,
+          100.8862632
+        ],
+        [
+          12.9619748,
+          100.8863385
+        ],
+        [
+          12.961771,
+          100.8861934
+        ],
+        [
+          12.961822,
+          100.8861181
+        ]
+      ],
+      "base": 170,
+      "top": 177,
+      "windows": "none",
+      "wall": "#e6e3dc",
+      "roofColor": "#a3a29d"
+    }
+  ]
+}

@@ -21,10 +21,8 @@
     "id": {"name": "Boston", "region": "Massachusetts"},
     "tr": {"name": "Boston", "region": "Massachusetts"},
     "vi": {"name": "Boston", "region": "Massachusetts"},
-    "ne": {
-      "name": "बोस्टन",
-      "region": "Massachusetts"
-    }
+    "ne": {"name": "बोस्टन", "region": "Massachusetts"},
+    "th": {"name": "บอสตัน", "region": "รัฐแมสซาชูเซตส์"}
   },
   "kind": "city",
   "center": [
