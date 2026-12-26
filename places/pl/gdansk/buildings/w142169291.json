@@ -1,0 +1,22 @@
+{
+  "id": "w142169291",
+  "name": "Hala Widowiskowo-Sportowa AWFiS",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 15.9,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/142169291",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map gives it one floor of 4 m. The hall's roof slopes from 8 m at the walls to 15.5 m, with low wings around it.",
+  "sections": [
+    {"outline":[[54.416753,18.5629784],[54.416642,18.5637189],[54.4171122,18.563926],[54.4172232,18.5631855]],"top":15.5,"roof":"gable","roofHeight":7.5,"windows":"none"},
+    {"outline":[[54.4167508,18.5628692],[54.4167355,18.5629708],[54.4172232,18.5631855],[54.4172384,18.563084]],"top":4.3,"windows":"bands"},
+    {"outline":[[54.4172325,18.5631228],[54.4171107,18.5639365],[54.4171612,18.5639587],[54.4171694,18.5639035],[54.4172182,18.5639249],[54.4172151,18.5639458],[54.4172725,18.5639712],[54.4173009,18.5639677],[54.4173134,18.5638841],[54.417298,18.563801],[54.4172858,18.5637956],[54.4173008,18.5636956],[54.4172738,18.5636837],[54.4173058,18.5634702],[54.4173047,18.5634092],[54.4172864,18.5634012],[54.4173222,18.5631623]],"top":4.8,"windows":"bands"}
+  ]
+}

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { type Car, clearAhead, copyTraffic, joined, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
 import { buildLight, type Time } from "./light.ts";
 import { BAY, facadeOf, pairs, rollOf } from "./facades.ts";
-import { compact, cornersOf, letGo } from "./corners.ts";
+import { bounds, compact, cornersOf, letGo } from "./corners.ts";
 import { CONTRIBUTED } from "./data.ts";
 import { type Part, partGeometry } from "./parts.ts";
 import { buildDetail, type Extras } from "./detail.ts";
@@ -64,6 +64,7 @@ export type SceneData = {
   inland?: boolean;
 };
 
+const UP = [0, 1, 0];
 const isBowl = ([height]: number[]) => height > 15;
 const fieldOf = (ring: THREE.Vector2[]) => {
   const middle = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length);
@@ -84,21 +85,25 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
   let foot = 0;
   const all = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4 });
   type About = readonly [seed: number, kind: number, facade: number, height: number];
-  const put = (x: number, y: number, z: number, n: readonly number[], u: number, v: number, about: About, back?: number) => {
-    all.start();
-    all.add(x, y + foot, z);
-    all.add(n[0], n[1], n[2]);
-    all.add(u, v);
-    all.add(about[0], about[1], about[2], about[3]);
-    all.end(back);
+  const put = (x: number, y: number, z: number, n: readonly number[], u: number, v: number, about: About, back?: number) => all.put(x, y + foot, z, n[0], n[1], n[2], u, v, about, undefined, back);
+  /** An upright wall between two corners, as two triangles. */
+  const wall = (ax: number, az: number, bx: number, bz: number, low: number, high: number, nx: number, nz: number, from: number, to: number, down: number, up: number, about: About) => {
+    low += foot;
+    high += foot;
+    const first = all.put(ax, low, az, nx, 0, nz, from, down, about);
+    all.put(bx, low, bz, nx, 0, nz, to, down, about);
+    const across = all.put(bx, high, bz, nx, 0, nz, to, up, about);
+    all.again(first);
+    all.again(across);
+    all.put(ax, high, az, nx, 0, nz, from, up, about);
   };
   /** A box on a roof, turned to line up with the building. */
   const box = (cx: number, cy: number, along: THREE.Vector2, long: number, deep: number, from: number, high: number, about: About) => {
     const corner = (i: number, j: number) => [cx + (along.x * i * long - along.y * j * deep) / 2, cy + (along.y * i * long + along.x * j * deep) / 2];
     const c = [corner(-1, -1), corner(1, -1), corner(1, 1), corner(-1, 1)];
     c.forEach((a, i) => {
-      const b = c[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len];
-      for (const [p, up, u] of [[a, 0, 0], [b, 0, len], [b, high, len], [a, 0, 0], [b, high, len], [a, high, 0]] as const) put(p[0], from + up, -p[1], n, u, up, about);
+      const b = c[(i + 1) % 4], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      wall(a[0], -a[1], b[0], -b[1], from, from + high, (b[1] - a[1]) / len, (b[0] - a[0]) / len, 0, len, 0, high, about);
     });
     for (const i of [0, 1, 2, 0, 2, 3]) put(c[i][0], from + high, -c[i][1], [0, 1, 0], 0, -1, about);
   };
@@ -115,15 +120,14 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length];
       const len = a.distanceTo(b);
-      const n = [(b.y - a.y) / len, 0, (b.x - a.x) / len];
       const whole = len > BAY[facade] * 1.5, from = whole ? Math.ceil(bays) : bays;
       const to = from + (whole ? Math.round(len / BAY[facade]) : len / BAY[facade]);
-      for (const [p, y, u] of [[a, 0, from], [b, 0, to], [b, h, to], [a, 0, from], [b, h, to], [a, h, from]] as const) put(p.x, y, -p.y, n, u, y, about);
+      wall(a.x, -a.y, b.x, -b.y, 0, h, (b.y - a.y) / len, (b.x - a.x) / len, from, to, 0, h, about);
       bays = to;
     });
     // Most flat roofs sit a little below the top of the wall.
     const deck = h > 7 ? h - 1 : h;
-    for (const tri of THREE.ShapeUtils.triangulateShape(ring, [])) for (const i of tri) put(ring[i].x, deck, -ring[i].y, [0, 1, 0], 0, -1, about, ring.length);
+    all.cover(THREE.ShapeUtils.triangulateShape(ring, []), (i) => put(ring[i].x, deck, -ring[i].y, UP, 0, -1, about, ring.length));
 
     // Lift housings and air handlers, sized to the roof and kept inside its edge.
     const area = Math.abs(THREE.ShapeUtils.area(ring));
@@ -308,7 +312,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const skins = new Map<string, THREE.ShaderMaterial>(), paintFor = (defines: Defines) => { const key = Object.keys(defines).join(), p = skins.get(key) ?? paintOf(defines); skins.set(key, p); return p; };
   /** Squares that just arrived, on their way to fully visible. */
   const arriving = new Set<Standing>();
-  const compactOf = (g: THREE.BufferGeometry) => { g.computeBoundingBox(); return compact(g); };
+  const compactOf = (g: THREE.BufferGeometry) => compact(bounds(g));
   const makeStanding = (make: Standing["make"], defines: Defines, fresh: boolean, measure: boolean, model?: number): Standing => {
     const geometry = make();
     let fade: THREE.ShaderMaterial | undefined;

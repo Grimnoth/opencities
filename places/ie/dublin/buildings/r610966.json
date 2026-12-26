@@ -1,0 +1,13 @@
+{
+  "id": "r610966",
+  "name": "Custom House",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 39.4,
+      "source": "https://doi.org/10.17609/N8MQ0N",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "Measured in the 2015 laser scan: the top of the statue on the dome over the street. The copper dome itself ends at 33 m and the front's parapet at 13.9 m."
+}
