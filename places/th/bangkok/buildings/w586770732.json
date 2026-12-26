@@ -1,0 +1,21 @@
+{
+  "id": "w586770732",
+  "name": "Ashton Asoke",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 193,
+      "source": "https://www.skyscrapercenter.com/building/ashton-asoke/28589",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/586770732",
+    "https://www.skyscrapercenter.com/building/ashton-asoke/28589"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7394294, 100.5607921], [13.7394189, 100.5609841], [13.738704, 100.5609427], [13.7387145, 100.5607507]], "top": 188, "windows": "glass", "wall": "#a9a8a3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7393278, 100.5608132], [13.7393203, 100.5609514], [13.7388056, 100.5609216], [13.7388131, 100.5607834]], "base": 188, "top": 193, "windows": "none", "wall": "#a9a8a3", "roofColor": "#9b9d9b"}
+  ]
+}

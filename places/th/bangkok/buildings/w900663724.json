@@ -1,0 +1,21 @@
+{
+  "id": "w900663724",
+  "name": "28 Chidlom",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 189,
+      "source": "https://www.skyscrapercenter.com/building/28-chidlom/31840",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/900663724",
+    "https://www.skyscrapercenter.com/building/28-chidlom/31840"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7469855, 100.5434297], [13.7466816, 100.5433749], [13.7466355, 100.5436456], [13.7467419, 100.5436648], [13.7468118, 100.5436774], [13.7469394, 100.5437004]], "top": 184, "windows": "separate", "wall": "#b8a890", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7469365, 100.5434599], [13.7467177, 100.5434205], [13.7466845, 100.5436154], [13.7467611, 100.5436292], [13.7468114, 100.5436383], [13.7469033, 100.5436548]], "base": 184, "top": 189, "windows": "none", "wall": "#b8a890", "roofColor": "#9b9d9b"}
+  ]
+}
