@@ -1,0 +1,12 @@
+{
+  "id": "w60064065",
+  "name": "Main Town Hall",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 83.45,
+      "source": "https://pl.wikipedia.org/wiki/Ratusz_Głównego_Miasta_w_Gdańsku",
+      "checked": "2026-12-25"
+    }
+  }
+}

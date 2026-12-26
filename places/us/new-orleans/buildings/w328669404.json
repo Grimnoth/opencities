@@ -1,0 +1,69 @@
+{
+ "id": "w328669404",
+ "name": "Hancock Whitney Center",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 212.5,
+   "source": "https://www.skyscrapercenter.com/city/new-orleans",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328669404",
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://commons.wikimedia.org/wiki/File:Hancock_Whitney_Center_-_former_One_Shell_Square_-_New_Orleans_February_2026.jpg"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. The main roof is at about 206.5 m in the scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9501556,
+     -90.0711512
+    ],
+    [
+     29.9500253,
+     -90.0705499
+    ],
+    [
+     29.9503981,
+     -90.0704462
+    ],
+    [
+     29.9505284,
+     -90.0710423
+    ]
+   ],
+   "top": 206.5,
+   "wall": "#e4e2dc",
+   "roofColor": "#c9c6be",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9502162,
+     -90.0709743
+    ],
+    [
+     29.9501511,
+     -90.0706736
+    ],
+    [
+     29.9503375,
+     -90.0706218
+    ],
+    [
+     29.9504026,
+     -90.0709198
+    ]
+   ],
+   "base": 206.0,
+   "top": 212.5,
+   "wall": "#e4e2dc",
+   "roofColor": "#c9c6be",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+  "id": "us/new-orleans",
+  "name": "New Orleans",
+  "region": "Louisiana",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "新奥尔良",
+      "region": "路易斯安那州"
+    },
+    "es": {
+      "name": "Nueva Orleans",
+      "region": "Luisiana"
+    },
+    "fr": {
+      "name": "La Nouvelle-Orléans",
+      "region": "Louisiane"
+    },
+    "ja": {
+      "name": "ニューオーリンズ",
+      "region": "ルイジアナ州"
+    },
+    "de": {
+      "name": "New Orleans",
+      "region": "Louisiana"
+    },
+    "pt": {
+      "name": "Nova Orleães",
+      "region": "Luisiana"
+    },
+    "it": {
+      "name": "New Orleans",
+      "region": "Louisiana"
+    },
+    "ko": {
+      "name": "뉴올리언스",
+      "region": "루이지애나"
+    },
+    "hi": {
+      "name": "न्यू ओर्लियंस",
+      "region": "लुईज़ियाना"
+    },
+    "pl": {
+      "name": "Nowy Orlean",
+      "region": "Luizjana"
+    },
+    "ru": {
+      "name": "Новый Орлеан",
+      "region": "Луизиана"
+    },
+    "he": {
+      "name": "ניו אורלינס",
+      "region": "לואיזיאנה"
+    },
+    "fi": {
+      "name": "New Orleans",
+      "region": "Louisiana"
+    },
+    "ar": {
+      "name": "نيو أورليانز",
+      "region": "لويزيانا"
+    },
+    "id": {
+      "name": "New Orleans",
+      "region": "Louisiana"
+    },
+    "tr": {
+      "name": "New Orleans",
+      "region": "Louisiana"
+    },
+    "vi": {
+      "name": "Ngọc Lân",
+      "region": "Louisiana"
+    },
+    "ne": {
+      "name": "New Orleans",
+      "region": "Louisiana"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.951,
+    -90.08
+  ],
+  "reach": 6000,
+  "population": 391006,
+  "populationSource": "https://www.openstreetmap.org/relation/131885",
+  "qualifies": "New Orleans has about 391,006 people.",
+  "osm": "relation/131885",
+  "wikidata": "Q34404",
+  "style": "city",
+  "maintainers": [
+    "zhou-boxuan"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 125470,
+    "drawn": 26000,
+    "recorded": 11702,
+    "floors": 331,
+    "guessed": 13967,
+    "sections": 3962,
+    "bridges": 704,
+    "trees": 32669,
+    "mappedTrees": 788,
+    "canopy": 31881,
+    "measured": 24609,
+    "notMeasured": 1341
+  },
+  "relief": 5,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2022 laser scan"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2022 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      29.951,
+      -90.0795853
+    ],
+    "facing": 72,
+    "distance": 1300,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      29.9574229,
+      -90.0628933
+    ],
+    "facing": 308,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {"id":"w329364492","name":"St. Louis Cathedral","wikidata":"Q167538","names":{"zh":"圣路易主教座堂","es":"Catedral de San Luis de Nueva Orleans","fr":"Cathédrale Saint-Louis de La Nouvelle-Orléans","ja":"セント・ルイス大聖堂","de":"St. Louis Cathedral","pt":"Catedral de Nova Orleães","it":"Cattedrale di San Luigi","pl":"Bazylika katedralna św. Ludwika w Nowym Orleanie","ru":"Собор Святого Людовика","id":"Katedral New Orleans"}},
+    {"id":"w25890330","name":"Caesars Superdome","also":["r4598860"],"wikidata":"Q756452","names":{"zh":"凯撒超级圆顶体育场","es":"Louisiana Superdome","fr":"Caesars Superdome","ja":"シーザーズ・スーパードーム","de":"Caesars Superdome","pt":"Caesars Superdome","it":"Caesars Superdome","ko":"시저스 슈퍼돔","hi":"लुईज़ियाना सुपरडोम","ru":"Цезарь Супердоум","he":"מרצדס-בנץ סופרדום","fi":"Caesars Superdome","ar":"ملعب مرسيدس بنز سوبردوم","id":"Caesars Superdome","tr":"Caesars Superdome","vi":"Caesars Superdome"}},
+    {"id":"w328026344","name":"National WWII Museum","also":["w328026280"],"wikidata":"Q1477833","names":{"zh":"国家二战博物馆","es":"Museo Nacional de la Segunda Guerra Mundial","fr":"National WWII Museum","ja":"国立第二次世界大戦博物館","de":"National World War II Museum","he":"המוזיאון הלאומי למלחמת העולם השנייה","ar":"المتحف القومي للحرب العالمية الثانية","id":"The National WWII Museum"}},
+    {"id":"w325825515","name":"New Orleans Museum of Art","wikidata":"Q2063082","names":{"fr":"Musée d'Art de La Nouvelle-Orléans","ja":"ニューオリンズ美術館","de":"New Orleans Museum of Art","pt":"New Orleans Museum of Art","it":"New Orleans Museum of Art","ko":"뉴올리언스 미술관","ru":"Художественный музей Нового Орлеана","id":"Museum Seni New Orleans"}},
+    {"id":"w328669404","name":"Hancock Whitney Center","wikidata":"Q28868","names":{"es":"Hancock Whitney Center","fr":"One Shell Square","de":"One Shell Square","pt":"One Shell Square","it":"One Shell Square","pl":"One Shell Square"}}
+  ]
+}

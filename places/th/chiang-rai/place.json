@@ -1,0 +1,112 @@
+{
+  "id": "th/chiang-rai",
+  "name": "Chiang Rai",
+  "region": "Chiang Rai Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "清莱市内区",
+      "region": "清莱府"
+    },
+    "es": {
+      "name": "Chiang Rai",
+      "region": "Provincia de Chiang Rai"
+    },
+    "fr": {
+      "name": "Chiang Rai",
+      "region": "Chiang Rai"
+    },
+    "ja": {
+      "name": "チエンラーイ",
+      "region": "チエンラーイ県"
+    },
+    "de": {
+      "name": "Chiang Rai",
+      "region": "Chiang Rai"
+    },
+    "it": {
+      "name": "Chiang Rai",
+      "region": "Provincia di Chiang Rai"
+    },
+    "hi": {
+      "name": "चिआंग राय",
+      "region": "चिअंग राई प्रान्त"
+    },
+    "ru": {
+      "name": "Чианграй",
+      "region": "Чианграй"
+    },
+    "vi": {
+      "name": "Chiêng Hai",
+      "region": "Chiang Rai"
+    }
+  },
+  "kind": "city",
+  "center": [
+    19.887,
+    99.802
+  ],
+  "reach": 7600,
+  "population": 77672,
+  "populationSource": "https://www.openstreetmap.org/relation/18158228",
+  "qualifies": "Chiang Rai has about 77,672 people.",
+  "osm": "relation/18158228",
+  "wikidata": "Q856772",
+  "style": "singapore",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7867,
+    "drawn": 7867,
+    "recorded": 3,
+    "floors": 108,
+    "guessed": 7756,
+    "sections": 71,
+    "bridges": 74,
+    "trees": 51188,
+    "mappedTrees": 765,
+    "joined": 96037,
+    "blocks": 56621
+  },
+  "relief": 203,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ],
+  "view": {
+    "at": [
+      19.9488,
+      99.806
+    ],
+    "facing": 300,
+    "distance": 420,
+    "rise": 0.28
+  },
+  "landmarks": [
+    {"id":"w204897474","name":"White Temple (Wat Rong Khun)","also":["w204897472"],"wikidata":"Q496543","names":{"zh":"白龙寺","es":"Wat Rong Khun","fr":"Wat Rong Khun","ja":"ワット・ロンクン","de":"Wat Rong Khun","pt":"Wat Rong Khun","it":"Wat Rong Khun","pl":"Wat Rong Khun","ru":"Ват Ронг Кхун","he":"המקדש הלבן","ar":"وات رونغ خون","id":"Wat Rong Khun","vi":"Wat Rong Khun"}},
+    {"id":"w458258686","name":"Blue Temple (Wat Rong Suea Ten)","wikidata":"Q81648240","names":{"zh":"龙苏町寺","fr":"Wat Rong Suea Ten","de":"Wat Rong Suea Ten"}},
+    {"id":"w374914592","name":"Guanyin of Wat Huay Pla Kang","also":["w231530868","w1246119250"],"wikidata":"Q108207981","names":{"hi":"ग्रेट गुआन यिन प्रतिमा, वाट हुआई प्ला कांग"}},
+    {"id":"w487637817","name":"Chiang Rai Clock Tower","wikidata":"Q20822072","names":{"de":"Uhrenturm in Chiang Rai"}},
+    {"id":"w545814302","name":"Wat Phra Kaew","wikidata":"Q842276","names":{"zh":"玉佛寺","fr":"Wat Phra Kaeo","ja":"ワット・プラケーオ","de":"Wat Phra Kaeo","pl":"Wat Phra Kaew w Chiang Rai","vi":"Wat Phra Kaew"}}
+  ]
+}

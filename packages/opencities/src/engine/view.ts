@@ -7,7 +7,7 @@ import { sceneryPlan } from "./scenery-plan.ts";
 import { demandFor, prepareDemand } from "./demand.ts";
 import { stream, type Mounted } from "./tiles.ts";
 import { zeroOf } from "./sea.mjs";
-import { unpack } from "./pack.ts";
+import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, cut, listed, turnOf, type Rows, type Spot, type Squares } from "./squares.ts";
 import type { Part } from "./parts.ts";
 import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight } from "./data.ts";
@@ -181,8 +181,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   /** What the map says about each building. Nothing on the screen needs it, so it comes after the first view. */
   const factsLoaded = () => (factsAsked ??= get<Record<string, Facts>>("facts.json", {}).then((f) => { Object.assign(facts, f); }, () => {}).then(() => { factsHere = true; }));
   // The files of the first view are asked for along with the streets and the ground, not after them.
-  const early = new Map<string, Promise<Rows>>();
-  if (plan && !plan.stream) for (const { key } of plan.spots.filter((s) => turnOf(s, eyeOf(initialPose ? viewOf(place, initialPose) : homeOf(place), Math.max(1, el.clientWidth), Math.max(1, el.clientHeight))) < 0)) { const file = large<Rows>(`${within}/${key}.json`); file.catch(() => {}); early.set(key, file); }
+  const early = new Map<string, Promise<Rows>>(), square = squaresFrom(plan?.spots ?? [], (name) => large<Rows>(`${within}/${name}.json`));
+  if (plan && !plan.stream) for (const { key } of plan.spots.filter((s) => turnOf(s, eyeOf(initialPose ? viewOf(place, initialPose) : homeOf(place), Math.max(1, el.clientWidth), Math.max(1, el.clientHeight))) < 0)) { const file = square(key); file.catch(() => {}); early.set(key, file); }
   let local: Promise<ReturnType<typeof cut>> | null = null;
   /** The whole map in one file, cut here when squares are unavailable. */
   const fromWhole = async (streaming = false) => {
@@ -1088,7 +1088,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
         early.delete(key);
         if (!local) for (const wait of [0, 1000, 3000]) {
           await pause(wait);
-          try { return await (wait || !first ? large<Rows>(`${within}/${key}.json`) : first); } catch { life.signal.throwIfAborted(); }
+          try { return await (wait || !first ? square(key) : first); } catch { life.signal.throwIfAborted(); }
         }
         const rows = (await localSquares()).rows.get(key);
         if (!rows) throw new Error(`${key} is missing.`);

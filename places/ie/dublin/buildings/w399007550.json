@@ -1,0 +1,13 @@
+{
+  "id": "w399007550",
+  "name": "Ha'penny Bridge",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 9.6,
+      "source": "https://doi.org/10.17609/N8MQ0N",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "Measured in the 2015 laser scan: the top of the middle lamp over the river that day. The path is 6 m over the water at its highest."
+}

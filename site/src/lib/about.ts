@@ -12,6 +12,12 @@ export type About = {
 /** The piece a building is in, as `piecesOf` in the builder cuts them. */
 export const pieceOf = (id: string) => Number(id.slice(-6).replace(/\D/g, "")) % 64;
 
+/** A website as a full link. Mappers often leave out the http://, or list two, of which this is the first. It gets http:// rather than https://, because more of these older sites answer to it, and most send people on to the secure page. Anything that isn't a web address gives nothing. */
+export const web = (site?: string) => {
+  const first = site?.split(/;\s*(?=http|www\.)/i)[0].trim(), link = first && !/^https?:/i.test(first) ? `http://${first}` : first;
+  return link && /^https?:\/\/([\p{L}\p{N}-]+\.)+\p{L}[\p{L}\p{N}-]+\.?(:\d+)?([/?#]\S*)?$/iu.test(link) ? link : undefined;
+};
+
 const pieces = new Map<string, Promise<Record<string, About>>>();
 export function aboutBuilding(place: Place["id"], id: string): Promise<About> {
   const url = `/places/${place}/about/${pieceOf(id)}.json`;
