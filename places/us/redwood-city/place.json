@@ -1,0 +1,135 @@
+{
+  "id": "us/redwood-city",
+  "name": "Redwood City",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "红木城",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Redwood City",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Redwood City",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "Redwood City",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Redwood City",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Redwood City",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Redwood City",
+      "region": "California"
+    },
+    "ko": {
+      "name": "Redwood City",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Redwood City",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Redwood City",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Редвуд-Сити",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Redwood City",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Redwood City",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "Redwood City",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Redwood City",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Redwood City",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Redwood City",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Redwood City",
+      "region": "क्यालिफोर्निया"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.48632,
+    -122.23252
+  ],
+  "reach": 6000,
+  "population": 88314,
+  "populationSource": "https://www.openstreetmap.org/relation/112309",
+  "qualifies": "Redwood City has about 88,314 people.",
+  "osm": "relation/112309",
+  "wikidata": "Q505549",
+  "style": "city",
+  "maintainers": [
+    "Grimnoth"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 70679,
+    "drawn": 26000,
+    "recorded": 236,
+    "floors": 446,
+    "guessed": 25318,
+    "sections": 79,
+    "bridges": 246,
+    "trees": 88249,
+    "mappedTrees": 28249,
+    "canopy": 195312
+  },
+  "relief": 249,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}
