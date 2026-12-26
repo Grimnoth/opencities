@@ -2,7 +2,7 @@ import { countryNames } from "./countries.ts";
 
 export const NAME = "OpenCities";
 /** The people who built it, named equally in the Feedback section of the About page. */
-export const BUILDERS = [{ name: "William Zhu", linkedin: "https://www.linkedin.com/in/william-wei-zhu/" }, { name: "Boxuan Zhou", linkedin: "https://www.linkedin.com/in/boxuan-zhou" }];
+export const BUILDERS = [{ name: "William Zhu", linkedin: "https://www.linkedin.com/in/william-wei-zhu/" }, { name: "Boxuan Zhou", linkedin: "https://www.linkedin.com/in/boxuan-zhou" }, { name: "Ben Young", linkedin: "https://www.linkedin.com/in/obenyoung/" }];
 export const TAGLINE = "Build our cities in 3D, together.";
 export const SITE = "https://opencities.dev";
 export const REPO = "https://github.com/william-wei-zhu/opencities";

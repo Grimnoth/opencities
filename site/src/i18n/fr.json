@@ -335,7 +335,7 @@
   "about.review": "Qui vérifie le travail",
   "about.review.text": "Chaque contribution passe des contrôles automatiques de format, de position, de taille et de sources. Puis une personne la relit sur GitHub.",
   "about.feedback": "Vos retours",
-  "about.feedback.text": "Une idée, ou quelque chose qui ne vous plaît pas ? Parlez-en sur LinkedIn à <a>{a}</a> ou à <b>{b}</b>.",
+  "about.feedback.text": "Une idée, ou quelque chose qui ne vous plaît pas ? Parlez-en sur LinkedIn à <a>{a}</a>, à <b>{b}</b> ou à <c>{c}</c>.",
   "about.licenses": "Licences",
   "about.licenses.text": "Le code est sous licence MIT. Les données des villes issues d'OpenStreetMap sont sous ODbL. Certains lieux contiennent des données sous d'autres licences ouvertes, toutes listées sur <a>la page des licences de données</a>. Le globe utilise les images Blue Marble de la NASA, dans le domaine public.",
   "privacy.none": "Villes Ouvertes n'a ni comptes, ni cookies, ni publicité.",
