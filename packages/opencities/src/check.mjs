@@ -14,8 +14,6 @@ import { adviseOn, baseOf, before, changedSince, checkContribution, citesWiki, O
 const MB = 1024 * 1024, HEX = /^#[0-9a-f]{6}$/i, DAY = /^\d{4}-\d{2}-\d{2}$/, ID = /^[nwr]\d+$/, NAME = /^[a-z0-9-]+$/;
 const FACTS = ["height", "floors", "year", "architect", "style", "use", "address", "material", "renovated"];
 const BUSINESS = ["id", "name", "category", "at", "building", "address", "website", "hours", "source", "checked", "by"];
-/** Credits under other terms, and what was learned while building the place. */
-const NOTES = /^(SOURCES|LESSONS)\.md$/;
 const FILES = /^(place\.json|scene\.json|facts\.json|street\.json|about\.json|border\.json|sights\.json|trees\.bin|(near|mid|far|beyond)(-small)?\.webp|preview\.jpg|preview-small\.webp)$/;
 
 // A place's page is the last part of its id, so /boston for us/boston. These belong to the site's own pages. `site/src/lib/language.ts` has the same names, and the tests compare them.
@@ -337,6 +335,8 @@ export function checkPits(pits, { center, reach }) {
   return bad;
 }
 
+/** Credits under other terms, and what was learned while building the place. */
+const NOTES = /^(SOURCES|LESSONS)\.md$/;
 export function checkPlace(folder) {
   const bad = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;

@@ -2,11 +2,11 @@
 
 const ADDS_ONLY = /^(packages\/opencities\/src\/engine\/styles\.ts|DATA-LICENSE\.md|BUILDING\.md)$/;
 const NEW_FILE = /^(site\/scripts\/art|packages\/opencities\/src\/builder|packages\/opencities\/tests|site\/tests)\//;
-/** A city's own heights, ground and trees, which reach only the box in the file. A test keeps each box around its own place and off the others. */
+/** A city's own heights, ground and trees. They are code that `npm run new` uses at once, so the owner sees them, new ones too, as when they were lines in `records.mjs`. */
 const CITY = /^packages\/opencities\/src\/builder\/cities\/[a-z]{2}-[a-z0-9-]+\.mjs$/;
 /** The files in `git diff --numstat` and `--name-status` that can change other cities, or the rules for everyone. `changes` are { file, status, added, removed }.
  * A new script, reader or test belongs to its own place, and so do new lines in a list of styles, licenses or lessons. */
-export const sharedOf = (changes) => changes.filter(({ file, status, removed }) => !/^places\//.test(file) && !CITY.test(file) && !(ADDS_ONLY.test(file) && removed === 0) && !(NEW_FILE.test(file) && status === "A"));
+export const sharedOf = (changes) => changes.filter(({ file, status, removed }) => !/^places\//.test(file) && !(ADDS_ONLY.test(file) && removed === 0) && !(NEW_FILE.test(file) && status === "A" && !CITY.test(file)));
 /** Reads `git diff --no-renames --name-status -z` and `git diff --no-renames --numstat -z`. */
 export function changesOf(names, counts) {
   const n = names.split("\0").filter(Boolean), sizes = new Map(counts.split("\0").filter(Boolean).map((l) => { const [added, removed, file] = l.split("\t"); return [file, { added: Number(added) || 0, removed: Number(removed) || 0 }]; }));

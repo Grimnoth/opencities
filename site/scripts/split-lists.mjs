@@ -47,9 +47,9 @@ export function blocksOf(lines) {
   for (const l of lines) if (/^\s+\S/.test(l) && out.at(-1)?.startsWith("- ")) out[out.length - 1] += `\n${l}`; else out.push(l);
   return out;
 }
-const plain = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/, [a-z]{2}$/, "").trim();
+const plain = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/:$/, "").replace(/, [a-z]{2}$/, "").replace(/ national park$/, "").trim();
 /** The place whose name a credit starts with. */
-export const creditedIn = (block, places) => { const name = /^- \*\*([^*]+?):?\*\*/.exec(block)?.[1]; return (name && places.find((p) => plain(p.name) === plain(name.replace(/:$/, "")).replace(/ national park$/, "") || plain(p.name) === plain(name.replace(/:$/, "")))) || null; };
+export function creditedIn(block, places) { const said = /^- \*\*([^*]+)\*\*/.exec(block)?.[1]; return (said && places.find((p) => plain(p.name) === plain(said))) || null; }
 
 /** What a list gained: blocks that weren't there, and which old block each one replaces, if it starts with the same words. */
 export function gained(before, after) {

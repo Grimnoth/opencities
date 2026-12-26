@@ -43,6 +43,7 @@ test("entries and credits find their place", () => {
   assert.equal(placeOf("  { box: [50, 1, 51, 2] },", PLACES), null);
   assert.equal(creditedIn("- **Nazare:** photos", PLACES)?.id, "pt/nazare");
   assert.equal(creditedIn("- **France:** heights", PLACES), null);
+  assert.equal(creditedIn("- **Lake District:** photos", [{ id: "gb/lake-district", name: "Lake District National Park" }])?.id, "gb/lake-district");
 });
 test("a changed credit is told from a new one", () => {
   const before = blocksOf(["- **Nan:** old", "  more", "- **France:** same"]), after = blocksOf(["- **Nan:** new", "- **France:** same", "- **Singapore:** first"]);
