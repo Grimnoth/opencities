@@ -7,7 +7,7 @@ import { groundFrom } from "./bridges.mjs";
 import { area, boxOf, project, simplify, tidy } from "./geo.mjs";
 import { placeModel } from "./models.mjs";
 import { cityRoofs } from "./roofs.mjs";
-import { EMPTY, newestScan, readScan } from "./scan.mjs";
+import { EMPTY, fillScan, readScan, scansFor } from "./scan.mjs";
 
 const pairs = (f) => { const r = []; for (let i = 0; i < f.length; i += 2) r.push([f[i], f[i + 1]]); return r; };
 const ranked = (list, q) => list[Math.min(list.length - 1, Math.floor(list.length * q))];
@@ -124,13 +124,24 @@ export async function measure(folder, say = console.log) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
   if (place.measured) throw new Error(`${place.name} is already measured. To measure it again, build it again with "npm run new" first.`);
-  const half = Math.round(place.reach * 1.05), found = await newestScan(center);
+  const half = Math.round(place.reach * 1.05), scans = await scansFor(center, half), found = scans[0];
   if (!found) throw new Error(`No public laser scan covers ${place.name} yet.`);
-  const scan = await readScan(found.name, center, half, { say }), { n } = scan;
   // Some scans tell the ground from everything else and nothing more, as King County's 2021 one does.
   // The highest point inside a building's outline is then taken for its roof, and the trees the map came with stay.
-  const sorted = sortedOut(scan);
-  if (!sorted) { scan.roof = scan.other; say("This scan doesn't mark roofs or plants, so roofs are the highest points inside each outline, and the trees stay as they were."); }
+  const read = async ({ name }) => { const s = await readScan(name, center, half, { say }), sorted = sortedOut(s); if (!sorted) s.roof = s.other; return { s, sorted }; };
+  let { s: scan, sorted } = await read(found);
+  const { n } = scan, used = [found];
+  for (const more of scans.slice(1)) {
+    const next = await read(more);
+    // Without this, `roof` and `other` are one grid, and it would look filled the second time.
+    if (scan.roof === scan.other) scan.other = new Int16Array(n * n).fill(EMPTY);
+    if (next.s.roof === next.s.other) next.s.other = new Int16Array(n * n).fill(EMPTY);
+    if (!fillScan(scan, next.s)) continue;
+    used.push(more);
+    sorted &&= next.sorted;
+  }
+  const years = [...new Set(used.map((s) => s.year))].sort((a, b) => b - a).join(" and "), laser = used.length > 1 ? `${years} laser scans` : `${years} laser scan`;
+  if (!sorted) say("This scan doesn't mark roofs or plants, so roofs are the highest points inside each outline, and the trees stay as they were.");
   if (!scene.hills) throw new Error(`${place.name} is flat, and measuring flat places isn't ready yet.`);
   const low = countFromSea(scene), { hills, at, under } = groundOf(scan, scene.hills);
   scene.hills = hills;
@@ -256,9 +267,9 @@ export async function measure(folder, say = console.log) {
   const trees = sorted ? treesOf(scan, label, drawn, at, scene, spans) : readFileSync(join(folder, "trees.bin"));
   return { place, scene, trees, counts, newer, scanned: found, city, homes, pairsSeen, save: () => {
     place.measured = new Date().toISOString().slice(0, 10);
-    place.heights = `Measured by the ${found.year} laser scan${city ? " and the city's own roof records" : ""} where possible, otherwise from OpenStreetMap or estimated`;
+    place.heights = `Measured by the ${laser}${city ? " and the city's own roof records" : ""} where possible, otherwise from OpenStreetMap or estimated`;
     Object.assign(place.counts, { measured: counts.city + counts.scan + counts.sections, sections: scene.parts.length, trees: trees.length / 6, notMeasured: counts.kept });
-    place.sources = [...place.sources, { ...found.source, used: `${sorted ? "Building heights, ground heights and trees" : "Building heights and ground heights"} from the ${found.year} laser scan` }, ...(city ? [city.source] : [])];
+    place.sources = [...place.sources, { ...found.source, used: `${sorted ? "Building heights, ground heights and trees" : "Building heights and ground heights"} from the ${laser}` }, ...(city ? [city.source] : [])];
     writeFileSync(join(folder, "place.json"), JSON.stringify(place, null, 2) + "\n");
     writeFileSync(join(folder, "scene.json"), JSON.stringify(scene));
     writeFileSync(join(folder, "trees.bin"), trees);
