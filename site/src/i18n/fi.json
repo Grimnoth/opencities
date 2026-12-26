@@ -103,6 +103,8 @@
   "walk.keys.drive": "W ajaa, S jarruttaa, A ja D ohjaavat, Shift kiihdyttää. Auto osaa myös hypätä ja leijua",
   "walk.touch": "Nouse korkeammalle napauttamalla Hyppää toistuvasti. Napauta rakennusta tai kaupan kylttiä, niin näet tiedot",
   "walk.touch.drive": "Aja työntämällä ohjainta ylös, jarruta vetämällä alas. Auto osaa myös hypätä ja leijua",
+  "walk.way.bike": "Pyörä",
+  "walk.way.cargo": "Tavarapyörä",
   "walk.way.coupe": "Auto",
   "walk.way.carpet": "Matto",
   "walk.way.duck": "Ankka",

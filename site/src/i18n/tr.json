@@ -103,6 +103,8 @@
   "walk.keys.drive": "Gitmek için W, fren için S, dönmek için A ve D, hızlanmak için Shift. Araba zıplayabilir ve havada süzülebilir",
   "walk.touch": "Daha yükseğe çıkmak için Zıpla düğmesine art arda dokun. Ayrıntılar için bir binaya veya dükkân tabelasına dokun",
   "walk.touch.drive": "Gitmek için kolu yukarı, fren için aşağı it. Araba zıplayabilir ve havada süzülebilir",
+  "walk.way.bike": "Bisiklet",
+  "walk.way.cargo": "Yük bisikleti",
   "walk.way.coupe": "Araba",
   "walk.way.carpet": "Halı",
   "walk.way.duck": "Ördek",

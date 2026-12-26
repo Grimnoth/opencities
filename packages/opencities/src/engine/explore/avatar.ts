@@ -151,6 +151,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
       jetpack.after(seat ? 0 : glide === undefined ? open : Math.max(open, worn), seat ? 0 : worn, burn, dt, { up, pace });
       // Only the way someone sits now is laid over, so the others let the movement through.
       for (const [how, s] of Object.entries(seats).reverse()) s.after(how === seat ? 1 : 0);
+      if (typeof seat === "function") seat(body, group);
       jets.follow(group.position, dt);
       // Slow trails, such as wisps and feathers, come less than once a step.
       owed = burn > 0.15 && worn > 0.5 && !seat ? owed + trail.many * (burn > 0.8 ? 2 : 1) : 0;
@@ -162,7 +163,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
 }
 
 /** The ways to sit on something. */
-export type Seat = "cross" | "astride" | "bench";
+export type Seat = "cross" | "astride" | "bench" | ((body: THREE.Object3D, group: THREE.Object3D) => void);
 function seatsOf(body: THREE.Object3D) {
   return {
     // Legs folded, hands on the knees.

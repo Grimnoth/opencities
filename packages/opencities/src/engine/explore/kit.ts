@@ -1,5 +1,5 @@
 /** What there is to ride. The coupe is the car, and comes in each of the paints. */
-export const RIDES = ["coupe", "carpet", "duck", "tub", "saucer"] as const;
+export const RIDES = ["coupe", "bike", "cargo", "carpet", "duck", "tub", "saucer"] as const;
 export type RideName = (typeof RIDES)[number];
 export const PAINTS = { red: "#a5160f", blue: "#12408f", yellow: "#d8a50d", green: "#1d6b3a", white: "#e6e6e3", black: "#16171a" } as const;
 export type PaintName = keyof typeof PAINTS;

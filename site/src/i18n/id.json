@@ -103,6 +103,8 @@
   "walk.keys.drive": "W untuk melaju, S untuk mengerem, A dan D untuk berbelok, Shift untuk ngebut. Mobil ini juga bisa melompat dan melayang",
   "walk.touch": "Ketuk Lompat berulang kali untuk naik lebih tinggi. Ketuk bangunan atau papan nama toko untuk detailnya",
   "walk.touch.drive": "Dorong tuas ke atas untuk melaju, ke bawah untuk mengerem. Mobil ini juga bisa melompat dan melayang",
+  "walk.way.bike": "Sepeda",
+  "walk.way.cargo": "Sepeda kargo",
   "walk.way.coupe": "Mobil",
   "walk.way.carpet": "Karpet",
   "walk.way.duck": "Bebek",

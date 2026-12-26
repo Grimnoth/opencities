@@ -4,6 +4,8 @@ import * as THREE from "three";
 import { GEAR, isGear, isRide, RIDES, WAYS } from "../src/engine/explore/kit.ts";
 import { gearOf } from "../src/engine/explore/gear/index.ts";
 import { poseOf } from "../src/engine/explore/gear/pose.ts";
+import { bike } from "../src/engine/explore/rides/bike.ts";
+import { driveOf } from "../src/engine/explore/drive.ts";
 import { duck } from "../src/engine/explore/rides/duck.ts";
 import { saucer } from "../src/engine/explore/rides/saucer.ts";
 import { tub } from "../src/engine/explore/rides/tub.ts";
@@ -84,4 +86,54 @@ test("every ride made of shapes has a seat, a shadow and a light body", () => {
     assert.ok(Number.isFinite(d.sway?.(1, { speed: 20, air: false, hovering: false }) ?? 0), name);
     assert.ok(name === "saucer" || blown > 0, `${name} leaves nothing behind`);
   }
+});
+
+test("bikes roll on both wheels, pedal under power and coast with level pedals", () => {
+  for (const cargo of [false, true]) {
+    const d = bike(cargo), rear = d.body.getObjectByName("rear-wheel"), front = d.body.getObjectByName("front-wheel"), crank = d.body.getObjectByName("crank");
+    assert.ok(triangles(d.body) < 16000);
+    d.body.updateMatrixWorld(true);
+    for (const rim of [rear, front]) assert.ok(Math.abs(new THREE.Box3().setFromObject(rim).min.y) < 0.001);
+    const group = new THREE.Group(), rider = figure();
+    group.position.set(...d.seat);
+    group.add(rider);
+    const contact = (name) => rider.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+    d.sit(rider, group);
+    const foot = contact("LeftFoot"), hand = contact("RightHand");
+    d.move(0.25, 0, { speed: 6, wheel: 0.3, pedaling: true });
+    d.sit(rider, group);
+    assert.ok(foot.distanceTo(contact("LeftFoot")) > 0.08 && hand.distanceTo(contact("RightHand")) > 0.01);
+    assert.equal(front.parent.rotation.y, 0.3);
+    assert.equal(front.rotation.x > rear.rotation.x, cargo);
+    const angle = crank.rotation.x, rolled = rear.rotation.x;
+    assert.ok(angle > 0);
+    d.move(0.25, 0.25, { speed: 5, wheel: 0, pedaling: false });
+    assert.ok(rear.rotation.x > rolled);
+    assert.equal(crank.rotation.x, angle);
+    assert.equal(crank.children[0].rotation.x, -angle);
+  }
+});
+
+test("bike limits, braking and wheelbase apply even after a long boost", () => {
+  const world = { push: () => false, floor: () => 0, ground: () => 0 };
+  const corners = ["bike", "cargo"].map((kind) => {
+    const drive = driveOf(world, kind), at = { x: 0, y: 0, z: 0 };
+    assert.ok(drive.radius < driveOf(world).radius);
+    const go = (gas, boost = false, steer = 0) => drive.step(at, 0, 0.05, { gas, boost, steer, air: false, rush: 1, gear: 3 });
+    for (let i = 0; i < 50; i++) go(1);
+    assert.equal(drive.along(0), 25 / 3.6);
+    for (let i = 0; i < 50; i++) go(1, true);
+    assert.equal(drive.along(0), 30 / 3.6);
+    go(0);
+    const coast = drive.along(0);
+    assert.ok(coast > 25 / 3.6 && coast < 30 / 3.6);
+    go(-1);
+    assert.ok(coast - drive.along(0) > 30 / 3.6 - coast);
+    for (let i = 0; i < 80; i++) go(-1);
+    assert.equal(drive.along(0), -4.5);
+    drive.set(50, 0);
+    assert.equal(drive.along(0), 30 / 3.6);
+    return Math.abs(go(0, false, 1));
+  });
+  assert.ok(corners[0] > corners[1] && corners[1] > 0);
 });

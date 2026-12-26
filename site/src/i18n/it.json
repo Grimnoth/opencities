@@ -103,6 +103,8 @@
   "walk.keys.drive": "W per andare, S per frenare, A e D per sterzare, Maiusc per il turbo. L'auto può anche saltare e fluttuare",
   "walk.touch": "Tocca più volte Salta per salire più in alto. Tocca un edificio o l'insegna di un negozio per i dettagli",
   "walk.touch.drive": "Levetta in su per andare, in giù per frenare. L'auto può anche saltare e fluttuare",
+  "walk.way.bike": "Bici",
+  "walk.way.cargo": "Bici cargo",
   "walk.way.coupe": "Auto",
   "walk.way.carpet": "Tappeto",
   "walk.way.duck": "Papera",

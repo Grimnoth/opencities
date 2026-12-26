@@ -103,6 +103,8 @@
   "walk.keys.drive": "W 前进，S 刹车，A 和 D 转向，Shift 加速。汽车也能跳跃和悬停",
   "walk.touch": "连点“跳跃”跳得更高。点按建筑或店铺招牌查看详情",
   "walk.touch.drive": "摇杆向上前进，向下刹车。汽车也能跳跃和悬停",
+  "walk.way.bike": "自行车",
+  "walk.way.cargo": "货运自行车",
   "walk.way.coupe": "汽车",
   "walk.way.carpet": "魔毯",
   "walk.way.duck": "橡皮鸭",

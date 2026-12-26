@@ -103,6 +103,8 @@
   "walk.keys.drive": "W로 출발, S로 브레이크, A와 D로 방향 전환, Shift로 가속. 자동차도 점프하고 떠다닐 수 있습니다",
   "walk.touch": "점프를 여러 번 탭하면 더 높이 올라갑니다. 건물이나 가게 간판을 탭하면 자세한 정보가 나옵니다",
   "walk.touch.drive": "스틱을 위로 밀면 출발, 아래로 당기면 브레이크. 자동차도 점프하고 떠다닐 수 있습니다",
+  "walk.way.bike": "자전거",
+  "walk.way.cargo": "화물 자전거",
   "walk.way.coupe": "자동차",
   "walk.way.carpet": "양탄자",
   "walk.way.duck": "오리",

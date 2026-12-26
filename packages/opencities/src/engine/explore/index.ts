@@ -70,7 +70,8 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
   /** The light on everybody, what this person says, and the other people here, once there are any. */
   const lamp = lampOf(city.light), bubble = bubbleOf(), label = labelOf(), head = new THREE.Vector3();
   let others: ReturnType<typeof othersOf> | null = null;
-  const drive = driveOf(world), say = () => tell({ driving, hovering: pack, high, diving });
+  let drive = driveOf(world);
+  const say = () => tell({ driving, hovering: pack, high, diving });
   const closed = () => gone || cancelled();
   const ready = () => !closed() && (!street || street.ready(at.x, at.z));
   let planted: Int16Array | null = null, contact = solids, moving = 0;
@@ -186,7 +187,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
     const safe = ready();
     if (safe) refresh(at.x, at.z);
     if (on) {
-      const side = air || !safe ? null : streetNear(roads, decks, at.x, at.z, { left, facing: turn - Math.PI });
+      const side = drive.cycling || air || !safe ? null : streetNear(roads, decks, at.x, at.z, { left, facing: turn - Math.PI });
       // From the sidewalk, it starts on the road beside it.
       const lane = side && side.far < 14 && Math.abs((side.y ?? world.ground(side.x, side.z)) - at.y) < 3
         ? streetNear(roads, decks, at.x, at.z, { left, facing: yaw }) : null;
@@ -210,9 +211,9 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
   // Signs go up when the list arrives. Without it, the streets work as before.
   void file.then((f) => { if (f && !closed()) shops = shopsOf(city.scene, walls, net, f, spot, surface, city.closeUp.small); });
   const caster = new THREE.Raycaster();
-  const poseCar = (dt: number, floor: number, hovering: boolean, boost: boolean, wheel: number) => {
-    const ground = (o: number) => world.floor(at.x + Math.sin(turn) * o, at.y, at.z + Math.cos(turn) * o), rise = ground(1.4) - ground(-1.4);
-    car!.pose(dt, { x: at.x, y: at.y, z: at.z, heading: turn, speed: drive.along(turn), wheel: wheel, slope: Math.abs(rise) > 1.6 ? 0 : Math.atan(rise / 2.8), high: at.y - floor, air, hovering, boost, rising });
+  const poseCar = (dt: number, floor: number, hovering: boolean, boost: boolean, wheel: number, pedaling = false) => {
+    const ground = (o: number) => world.floor(at.x + Math.sin(turn) * o, at.y, at.z + Math.cos(turn) * o), rise = ground(drive.half) - ground(-drive.half);
+    car!.pose(dt, { x: at.x, y: at.y, z: at.z, heading: turn, speed: drive.along(turn), wheel, pedaling, slope: Math.abs(rise) > 1.6 ? 0 : Math.atan(rise / (2 * drive.half)), high: at.y - floor, air, hovering, boost, rising });
   };
   /** One step with a headset: a calm pace, straight where they look, and up or down only when they ask. */
   const tread = (dt: number, asks: Roam) => {
@@ -277,14 +278,20 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
     async use(way: Way, paint: PaintName, url: string) {
       if (closed() || roam) return;
       finish(false);
-      const turn = ++asked;
+      const request = ++asked;
       if (isRide(way)) {
         if (way !== ride || paint !== coat) {
-          const made = await loadRide(way, paint, url, renderer, city.light).catch((e) => { if (turn === asked && !closed()) throw e; });
+          const made = await loadRide(way, paint, url, renderer, city.light).catch((e) => { if (request === asked && !closed()) throw e; });
           // Something else was chosen while it loaded, or the city was left.
           if (!made) return;
-          if (turn !== asked || closed()) return made.dispose();
+          if (request !== asked || closed()) return made.dispose();
           car?.dispose();
+          if (drive.cycling || way === "bike" || way === "cargo") {
+            const speed = drive.along(turn);
+            drive = driveOf(world, way);
+            drive.set(speed, turn);
+            if (driving && ready()) drive.settle(at, turn);
+          }
           car = made; ride = way; coat = paint;
           addTraveler(city.scene, car.group, car.jets);
         }
@@ -437,7 +444,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
         const up = air && (high || at.y - floor > 8);
         if (up !== high || (diving && !air)) { high = up; diving &&= air; say(); }
         if (driving) {
-          poseCar(dt, floor, hovering, boost, hovering ? -side * 0.4 : drive.wheel);
+          poseCar(dt, floor, hovering, boost, hovering ? -side * 0.4 : drive.wheel, ahead > 0);
           // The view swings behind the car, unless someone has just looked around.
           alone = Math.max(0, alone - dt);
           if (!hovering && !alone && drive.along(turn) > 3) { const off = turn - Math.PI - yaw; yaw += Math.atan2(Math.sin(off), Math.cos(off)) * Math.min(1, dt * 3.5); }
@@ -447,7 +454,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
         poseAvatar(dt);
         // Cars see the person, or the whole length of the car.
         who.length = 0;
-        for (const o of driving ? [-1.45, 0, 1.45] : [0]) who.push({ x: at.x + Math.sin(turn) * o, y: at.y, z: at.z + Math.cos(turn) * o, r: driving ? 0.95 : RADIUS });
+        for (const o of driving ? drive.ends : [0]) who.push({ x: at.x + Math.sin(turn) * o, y: at.y, z: at.z + Math.cos(turn) * o, r: driving ? drive.radius : RADIUS });
         // A car that comes too close pushes, and nobody stands inside one.
         if (!going && !driving) world.push(at, RADIUS, TALL);
         else if (driving && Math.abs(drive.along(turn)) < 0.5) drive.settle(at, turn);
@@ -471,11 +478,11 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
         return aim.set(at.x, at.y + 1.5, at.z);
       }
 
-      aim.set(at.x, at.y + (driving ? 1.3 : 1.5), at.z);
+      aim.set(at.x, at.y + (driving ? drive.cycling ? 1.02 : 1.3 : 1.5), at.z);
       // High up, the camera moves back and looks down a little, to show the city.
       above += (Math.min(3, Math.max(0, at.y - floor) / 25) - above) * Math.min(1, dt * 5);
       close += (Number(hovering) - close) * Math.min(1, dt * 2);
-      const far = ((driving ? 7.4 + Math.max(0, drive.along(turn)) * 0.022 : 4.6) + 5 * Math.sqrt(above)) * (1 - 0.4 * close), down = Math.min(1.2, pitch + above * 0.12);
+      const far = ((driving ? drive.cycling ? drive.chase : 7.4 + Math.max(0, drive.along(turn)) * 0.022 : 4.6) + 5 * Math.sqrt(above)) * (1 - 0.4 * close), down = Math.min(1.2, pitch + above * 0.12);
       const back = new THREE.Vector3(Math.sin(yaw) * Math.cos(down), Math.sin(down), Math.cos(yaw) * Math.cos(down));
       ray.set(aim, back);
       const wall = pick(ray, world.between(at.x, at.z, at.x + back.x * (far + 0.5), at.z + back.z * (far + 0.5))), hit = new THREE.Vector3();
@@ -499,7 +506,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
       away += (room - away) * Math.min(1, dt * (room < away ? 30 : 3));
       // With no room behind, the person would fill the view.
       avatar.group.visible = (!driving || Boolean(car?.seat)) && away > 1.5;
-      if (car) car.group.visible = driving && away > 3;
+      if (car) car.group.visible = driving && away > (drive.cycling ? 1.5 : 3);
       eye.copy(aim).addScaledVector(back, away);
       const level = tunnels.length ? tunnelLevel(tunnels, eye.x, at.y, eye.z) : null;
       eye.y = level === null ? Math.max(eye.y, city.ground(eye.x, eye.z) + 0.3) : Math.max(level + 0.3, Math.min(eye.y, level + CLEARANCE - 0.3));

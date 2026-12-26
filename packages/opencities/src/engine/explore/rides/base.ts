@@ -6,7 +6,7 @@ import { free } from "../shapes.ts";
 
 type Light = ReturnType<typeof buildLight>["uniforms"];
 /** What the one who drives tells a ride each step. It is what the car is told. */
-export type Going = { x: number; y: number; z: number; heading: number; speed: number; wheel: number; slope: number; high: number; air: boolean; hovering: boolean; boost: boolean; rising: number };
+export type Going = { x: number; y: number; z: number; heading: number; speed: number; wheel: number; slope: number; high: number; air: boolean; hovering: boolean; boost: boolean; pedaling?: boolean; rising: number };
 /** Lets something out of a spot on the ride, in meters from its middle on the road, toward a direction. */
 export type Blow = (x: number, y: number, z: number, dx: number, dy: number, dz: number, big: number, speed: number) => void;
 export type Design = {
