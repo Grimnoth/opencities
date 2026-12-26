@@ -24,8 +24,9 @@ const isTown = (r) => (TOWNS.has(r.addresstype) || /^(city|town)$/.test(r.extrat
 const people = (r) => parseInt((r.extratags?.population ?? "").replace(/[ ,.]/g, ""), 10) || null;
 const search = (q) => getJson(`https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: "jsonv2", limit: "8", extratags: "1", addressdetails: "1", "accept-language": "en" })}`);
 
-/** Hong Kong has a country code of its own, which the map leaves out. The code decides the folder, the side of the road and the name in each language. */
-export const countryOf = (a) => (a["ISO3166-2-lvl3"] === "CN-HK" ? { code: "hk", country: "Hong Kong SAR, China", region: null } : { code: a.country_code ?? "xx", country: a.country ?? null, region: a.state ?? a.province ?? a.region ?? null });
+/** Hong Kong, Macau and the U.S. Virgin Islands have country codes of their own, which the map leaves out. The code decides the folder, the side of the road and the name in each language. */
+const OWN = { "CN-HK": { code: "hk", country: "Hong Kong SAR, China", region: null }, "CN-MO": { code: "mo", country: "Macau SAR, China", region: null }, "US-VI": { code: "vi", country: "U.S. Virgin Islands", region: null } };
+export const countryOf = (a) => (OWN[a["ISO3166-2-lvl3"]] ?? OWN[a["ISO3166-2-lvl4"]] ?? { code: a.country_code ?? "xx", country: a.country ?? null, region: a.state ?? a.province ?? a.region ?? null });
 
 /** Finds a place by name in OpenStreetMap, with its people count from OpenStreetMap or Wikidata. */
 export async function lookUp(query) {
