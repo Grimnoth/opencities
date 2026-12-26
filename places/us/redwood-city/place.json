@@ -157,10 +157,11 @@
   },
   "walk": {
     "at": [
-      37.4866,
-      -122.2292
+      37.486572,
+      -122.229604
     ],
-    "facing": 300
+    "facing": 0,
+    "rise": -0.25
   },
   "landmarks": [
     {"id":"w240212008","name":"San Mateo County History Museum","names":{}},
