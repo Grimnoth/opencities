@@ -10,6 +10,8 @@ Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câ
 2. **Một người** xem kết quả bằng 3D.
 3. Sau khi được gộp, thay đổi sẽ xuất hiện trên opencities.dev, và tên người dùng GitHub của bạn được thêm vào trang người đóng góp.
 
+**Chúng tôi xem xét tối đa 5 pull request mỗi người mỗi ngày,** để ai cũng đến lượt. Bạn có thể mở nhiều hơn, và phần còn lại chờ đến ngày hôm sau.
+
 ## Những đóng góp đầu tiên phù hợp
 
 - Trên trang web, nhấp vào một tòa nhà bạn biết, rồi nhấp “Cải thiện tòa nhà này”.

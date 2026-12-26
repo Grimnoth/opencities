@@ -12,6 +12,7 @@ import { buildingFragment, buildingVertex, flatFragment, flatVertex, LIGHT, type
 import { STYLES } from "./styles.ts";
 import { stream } from "./tiles.ts";
 import type { CameraPose } from "./view.ts";
+import { sandOnIslands } from "./islets.ts";
 import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "./world-format.mjs";
 
 // The shared map: every city in one scene, made of tiles that belong to a spot on Earth.
@@ -19,7 +20,7 @@ import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "./world-f
 
 /** The name of a tile's file, the name of its photo, and about how much memory it takes. */
 type Entry = [name: string, photo: string, bytes: number];
-type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; roads: number[][]; stadiums: number[][] };
+type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][] };
 type Town = { style: string; b: [number, string | 0, number, ...number[]][]; p: Part[]; t: Part[]; s: number[][]; k: Record<string, number> };
 type Tile = Flat & { h: number[]; look: string; towns?: Town[]; decks?: [number, string, number, ...number[]][]; around?: [number, string, number, ...number[]][]; posts?: number[][]; trees?: string; blocks?: Record<string, Record<string, Town["b"]>>; kids?: Record<string, Entry> };
 export type Node = { key: string; zoom: number; x: number; y: number; entry: Entry; /** In the scene's meters. */ box: THREE.Box3 };
@@ -98,7 +99,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
   const uFar = { value: 6000 }, grown = { value: 1 }, still = { value: 0 }, shaded = { value: 0 }, time = { value: 0 };
   const shared: Record<string, THREE.IUniform> = {
     ...light.uniforms, uFar, uSnow: still, uStorm: still, uHelp: still, uTime: time, uShaded: shaded,
-    uTone: { value: Array.from({ length: 4 }, () => new THREE.Color()) }, uWaterColor: { value: new THREE.Color(LIGHT.water) },
+    uTone: { value: Array.from({ length: 4 }, () => new THREE.Color()) }, uWaterColor: { value: new THREE.Color(LIGHT.water) }, uSandColor: { value: new THREE.Color(LIGHT.sand) },
     uSunMap: { value: blank }, uWideMap: { value: blank }, uSunView: { value: new THREE.Matrix4() }, uWideView: { value: new THREE.Matrix4() },
   };
   const defines = { PHOTO: 1, HILLS: 1, TILED: 1 }, colors = (list: string[]) => ({ value: list.map((c) => new THREE.Color(c)) }), lookOf = (style: string): Look => STYLES[style] ?? STYLES.city;
@@ -129,12 +130,12 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     const row = <T extends unknown[]>(r: T, from: number, step = 2): T => r.map((v, i) => (i < from || (i - from) % step > 1 ? v : (i - from) % step ? north(v as number) : east(v as number))) as T;
     for (const [cell, entry] of Object.entries(tile.kids ?? {})) learn([FULL, ...SIMPLE][SIMPLE.indexOf(node.zoom)], node.x * ACROSS + (Number(cell) % ACROSS), node.y * ACROSS + Math.floor(Number(cell) / ACROSS), entry);
 
-    const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map((r) => pairs(row(r, 0)))), color });
+    const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map((r) => pairs(row(r, 0)))), color }), shores = (rings: number[][] = []) => (rings.length ? [{ ...layer(rings, LIGHT.sand), over: true }] : []);
     const edge = [x0 - wide * PAD, z0 - deep * PAD, x0 + wide * (1 + PAD), z0 + deep * (1 + PAD)] as [number, number, number, number];
-    const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, layer(tile.water, LIGHT.water), layer(tile.islands, look.green), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
+    const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, ...shores(tile.sand), layer(tile.water, LIGHT.water), layer(tile.islands, look.green), ...shores(sandOnIslands(tile.sand, tile.islands)), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
     photo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 }, uOpen: { value: look.open ?? 1e5 } };
-    const land = new THREE.ShaderMaterial({ defines, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
+    const land = new THREE.ShaderMaterial({ defines: { ...defines, ...(tile.sand?.length && { SAND: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
     const group = new THREE.Group(), materials: THREE.Material[] = [land], tile3: Here = { node, group, ground, shown: { value: 1 }, whole: false, cells: new Map(), solid: [], trees: null, dispose() {} };
     const floor = (cells: number[], into: THREE.Object3D) => { const m = new THREE.Mesh(groundGeometry(up, span, cells, full ? 6 : 25), land); m.renderOrder = 5; into.add(m); };
     const skins = new Map<string, THREE.ShaderMaterial>();
