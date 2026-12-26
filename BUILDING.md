@@ -8,7 +8,7 @@ What we have learned so far about building cities, towns and national parks, and
 
 1. **Build the base** with `npm run new`. It brings outlines, streets, water, parks, trees, ground heights and, in most of the US, aerial photos.
 2. **Read the summary it prints.** It says how many heights were recorded, worked out from floors, or estimated. In Hanover, 1,402 of 1,437 were estimated, so a skyline can look believable and still be wrong.
-3. **Measure it.** In the US and Turku, `npm run measure -- places/us/<place>` reads a public laser scan and corrects building heights, the ground, trees and raised roads. Boston's scan took about two and a half minutes to read the first time, and is kept for later runs.
+3. **Measure it.** In the US, Turku and central Dublin, `npm run measure -- places/us/<place>` reads a public laser scan and corrects building heights, the ground, trees and raised roads. Boston's scan took about two and a half minutes to read the first time, and is kept for later runs.
 4. **Pick a style** that matches the local materials. Color does more than detail to make a place feel like itself.
 5. **Set the opening view** on the landmark people know best.
 6. **Fix the skyline first.** The tallest and best-known buildings matter more than a hundred ordinary ones.
@@ -278,6 +278,9 @@ How Paris got there, and what to keep doing:
 - **Unpack photos in the background,** and show a tiny one first. `picture` in `engine/detail.ts` does the first, and `prepare.mjs` makes the tiny ones.
 - **Write corners as steps from the one before.** Lawns, water and roads were most of what Warsaw downloads before it opens. `pack` in `engine/pack.ts` writes each corner as the change from the last one, and `unpack` gives back exactly the same numbers. It saves 0.1 to 0.5 MB in the places we measured.
 - **Let the smallest pieces of detailed houses wait.** Two rebuilt streets put hundreds of windows and chimneys in Warsaw's opening view. `smallOnes` in `engine/heavy.ts` puts them in `<square>-small.json`, which loads right after the first view. A place with few such houses isn't changed.
+- **Make a corner once, and say where it is.** Two thirds of Warsaw's opening time went into building shapes, much of it in copying corners through short lists and searching for repeated ones. `put` in `engine/corners.ts` writes a whole corner at once, `again` reuses one without a search, and `cover` does that for a flat roof. `modelGeometry` works with plain numbers instead of vectors. Every drawn triangle stayed the same, and both Warsaw and Paris open about a fifth faster. Use these for new geometry too.
+- **Squares are written as changes too.** `packRows` does for plain buildings and landmarks what `pack` does for streets. A square has a `<square>-packed.json` where that saves something, and it took 0.4 MB off Warsaw's 2.4 MB with all of its newest areas. Detailed houses stay as they are, because their windows repeat and already compress well.
+- **Measure on a quiet computer.** `npm run prepare-data` writes about 1 GB, and macOS then reads it all for its search, which slowed the next runs by more than a tenth. Wait until the computer is idle, take turns between the two versions, and compare the middle of five runs.
 - **Prove that it looks the same.** Compare pictures of the opening view, from above, at street level, at sunset and at night. Across the 13 places we had then, at most 0.05% of the pixels changed.
 
 Older lessons that still hold:
@@ -471,10 +474,10 @@ Watch the drive from behind the car as well. The scenery can change hands before
 
 | Limit | Ideas |
 | --- | --- |
-| `npm run measure` reads only US scans and Turku's | Add other public scans to `OWN` in `builder/scan.mjs`, as `builder/turku.mjs` does, or their official heights to `builder/records.mjs` |
+| `npm run measure` reads only US scans, Turku's and Dublin's | Add other public scans to `OWN` in `builder/scan.mjs`, as `builder/turku.mjs` does, or their official heights to `builder/records.mjs` |
 | Buildings newer than the scan keep their map height, which can be wrong | Official records, or a newer scan |
 | Window patterns, and most wall colors, are typical and not real | Read them from openly licensed photos, and record which ones are real |
-| Aerial photos cover only the lower 48 US states, Oʻahu, France, mainland Portugal, Rio de Janeiro, Turku, Milford Sound and Mount Fuji, with satellite photos around Everest | Add a country to `PHOTOS` in `builder/ground.mjs` |
+| Aerial photos cover only the lower 48 US states, Oʻahu, France, mainland Portugal, Rio de Janeiro, Turku, central Dublin, Milford Sound and Mount Fuji, with satellite photos around Everest | Add a country to `PHOTOS` in `builder/ground.mjs` |
 | Ground heights are 20 to 32 m apart, and outside US parks, Milford Sound and Nazaré cliffs look soft. Arches, caves and overhangs can't be drawn | Finer ground near famous spots, separate models for them, and other countries' elevation surveys |
 | Outside the US, bridge road heights are estimated from the water they cross and a typical slope | Read them from other countries' scans |
 | Elevated walkways aren't raised, and railway bridges only where a city asks for them | Set `rails: true` for the city in `builder/records.mjs`, look at the result, and extend `builder/roads.mjs` to paths |

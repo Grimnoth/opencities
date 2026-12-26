@@ -225,7 +225,10 @@ export async function measure(folder, say = console.log) {
     }
     const s = fromScan(b.ring, b.got, b.cells);
     // Guesses are rarely this tall, so a recorded height far above the scan means it was built since, unless the map says it is older.
-    if (!s || (b.was > 28 && s.peak - b.ground < b.was * 0.6 && !stoodBefore(known[b.id], ...used.map((s) => s.year)))) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
+    const since = s && b.was > 28 && s.peak - b.ground < b.was * 0.6 && !stoodBefore(known[b.id], ...used.map((s) => s.year));
+    // Dublin's old scan also found building sites, with little more than a fence.
+    const up = s ? s.main - b.ground : 0, tall = known[b.id]?.height ?? 0, site = s && found.unsorted && ((b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (tall > 12 && up < tall * 0.5));
+    if (!s || since || site) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
     counts.scan++;
     const towers = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? towersOf(b.ring, b.got.filter((p) => p[2] >= s.line)) : [];
     const share = towers.reduce((t, r) => t + Math.abs(area(r)), 0) / b.size;

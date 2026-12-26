@@ -5,6 +5,7 @@ import { availableParallelism } from "node:os";
 import { join } from "node:path";
 import { Worker } from "node:worker_threads";
 import { EARTH, inside } from "./geo.mjs";
+import { DUBLIN_SCAN } from "./dublin.mjs";
 import { cacheDir, getJson } from "./net.mjs";
 import { TURKU_SCAN } from "./turku.mjs";
 
@@ -12,8 +13,8 @@ export const EMPTY = -32768;
 const KINDS = ["ground", "roof", "plant", "bridge", "other"], STORE = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/";
 const yearOf = (name) => Math.max(0, ...(name.match(/(?:19|20)\d\d/g) ?? []).map(Number), ...(name.match(/_[A-Z]?(\d\d)$/) ? [2000 + Number(name.slice(-2))] : []));
 
-/** Scans that a city shares as plain files. Each has a `box` of [south, west, north, east], lists the names of its files around a spot in `tiles`, and says in `placer` where a file's own coordinates are. To add one, its points must be sorted into ground, roofs and plants with the usual numbers. */
-const OWN = [TURKU_SCAN];
+/** Scans that a city shares as plain files. Each has a `box` of [south, west, north, east], lists the names of its files around a spot in `tiles`, and says in `placer` where a file's own coordinates are. To add one, its points must be sorted into ground, roofs and plants with the usual numbers. One that isn't has `unsorted`, and a `sort` that finds the ground. */
+const OWN = [TURKU_SCAN, DUBLIN_SCAN];
 const US = { name: "US Geological Survey 3DEP", license: "Public domain", url: "https://www.usgs.gov/3d-elevation-program" };
 
 /** Scans that mark everything high above the street as noise (18), tall towers included. Dallas's stops at about 45 m and Minneapolis's at about 77 m, so their skylines are only in those points. */
@@ -37,7 +38,7 @@ const RECENT = 10;
 /** The public scans that a square map needs, the newest first. Another one is added only where the newer ones stop inside the map, as at a county line. */
 export async function scansFor([lat, lon], half) {
   const own = OWN.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
-  if (own) return [{ name: own.name, year: own.year, source: own.source }];
+  if (own) return [{ name: own.name, year: own.year, source: own.source, unsorted: own.unsorted }];
   const all = await getJson("https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson");
   return pickScans(all.features, [lat, lon], half).map((s) => ({ ...s, source: US }));
 }
@@ -119,6 +120,7 @@ export async function readScan(name, center, half, { depth, fills = false, say =
     for (let i = 0; i < (own ? 2 : 6); i++) next();
   })));
   if (grids.high) withHigh(grids.other, grids.high, n);
+  own?.sort?.(grids, n);
   mkdirSync(cacheDir, { recursive: true });
   for (const k of KINDS) writeFileSync(file(k), Buffer.from(grids[k].buffer));
   return { n, half, ...Object.fromEntries(KINDS.map((k) => [k, grids[k]])) };
