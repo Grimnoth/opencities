@@ -97,19 +97,25 @@
     3450,
     7875
   ],
+  "photoSpots": {
+    "near": [
+      37.7064,
+      -122.4215
+    ]
+  },
   "counts": {
     "mapped": 159179,
     "drawn": 40625,
-    "recorded": 14808,
-    "floors": 319,
-    "guessed": 25498,
-    "sections": 2149,
+    "recorded": 26864,
+    "floors": 305,
+    "guessed": 13456,
+    "sections": 1906,
     "bridges": 1101,
     "trees": 66106,
     "mappedTrees": 6106,
-    "canopy": 168972,
-    "measured": 39893,
-    "notMeasured": 732
+    "canopy": 169093,
+    "measured": 40351,
+    "notMeasured": 278
   },
   "relief": 235,
   "built": "2026-12-26",
