@@ -107,6 +107,8 @@ export const CITIES = [
   },
   // Singapore shares no bare ground heights or building heights that fit this project's license, so tall buildings are taken out of the world's.
   { box: [1.15, 103.59, 1.48, 104.1], bare: true },
+  // Chiang Mai stands on a plain 310 m above the sea, and its map climbs Doi Suthep, which goes on past the edge. Only towers are taken out of the world's heights, so the mountain's temples keep their ground.
+  { box: [18.7, 98.85, 18.88, 99.08], bare: 40, mountains: true },
   // Bangkok stands on a river plain 1 to 2 m above the sea. The world's heights hold the tops of its towers, which look like hills.
   { box: [13.48, 100.32, 13.98, 100.95], bare: true, flat: true },
   // Dubai's urban coast is nearly flat; inland sand dunes and sea depth otherwise trip terrain mode and blur wide-map streets.
