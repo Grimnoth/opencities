@@ -1,0 +1,270 @@
+{
+  "id": "w273343181",
+  "name": "San Mateo Public Library",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 19.3,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/273343181",
+    "https://commons.wikimedia.org/wiki/File:San_Mateo_library,_3rd_Avenue_(50230072128).jpg",
+    "https://commons.wikimedia.org/wiki/File:San_Mateo_Public_Library,_San_Mateo,_California,_US.jpg"
+  ],
+  "notes": "The roof levels were measured from the 2023 USGS laser scan. The raised parts are drawn as glass, which is estimated. The stone color follows photos on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5615684,
+          -122.3271652
+        ],
+        [
+          37.5620288,
+          -122.32649
+        ],
+        [
+          37.5622829,
+          -122.3267656
+        ],
+        [
+          37.5621862,
+          -122.3269073
+        ],
+        [
+          37.5622073,
+          -122.3269303
+        ],
+        [
+          37.5619853,
+          -122.3272559
+        ],
+        [
+          37.5619472,
+          -122.3272145
+        ],
+        [
+          37.5618002,
+          -122.3274301
+        ]
+      ],
+      "top": 15.2,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5619186,
+          -122.3271835
+        ],
+        [
+          37.5621406,
+          -122.3268578
+        ],
+        [
+          37.5622073,
+          -122.3269303
+        ],
+        [
+          37.5619853,
+          -122.3272559
+        ]
+      ],
+      "base": 15.2,
+      "top": 17.2,
+      "roof": "flat",
+      "windows": "glass",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5618443,
+          -122.3271029
+        ],
+        [
+          37.5618912,
+          -122.3270342
+        ],
+        [
+          37.5619654,
+          -122.3271147
+        ],
+        [
+          37.5619186,
+          -122.3271835
+        ]
+      ],
+      "base": 15.2,
+      "top": 16.4,
+      "roof": "flat",
+      "windows": "glass",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5618864,
+          -122.327029
+        ],
+        [
+          37.5620669,
+          -122.3267644
+        ],
+        [
+          37.5621459,
+          -122.3268501
+        ],
+        [
+          37.5619654,
+          -122.3271147
+        ]
+      ],
+      "base": 15.2,
+      "top": 19.3,
+      "roof": "flat",
+      "windows": "glass",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5616443,
+          -122.3271235
+        ],
+        [
+          37.5620081,
+          -122.32659
+        ],
+        [
+          37.5620884,
+          -122.3266772
+        ],
+        [
+          37.5617246,
+          -122.3272107
+        ]
+      ],
+      "base": 15.2,
+      "top": 18.9,
+      "roof": "flat",
+      "windows": "glass",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5620101,
+          -122.3265922
+        ],
+        [
+          37.5620687,
+          -122.3265063
+        ],
+        [
+          37.562132,
+          -122.326575
+        ],
+        [
+          37.5620734,
+          -122.3266609
+        ]
+      ],
+      "base": 15.2,
+      "top": 19.2,
+      "roof": "flat",
+      "windows": "glass",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5618514,
+          -122.3267728
+        ],
+        [
+          37.5619282,
+          -122.3266602
+        ],
+        [
+          37.5619465,
+          -122.3266802
+        ],
+        [
+          37.5618698,
+          -122.3267927
+        ]
+      ],
+      "base": 15.2,
+      "top": 19.2,
+      "roof": "flat",
+      "windows": "glass",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5616089,
+          -122.3271927
+        ],
+        [
+          37.5616511,
+          -122.3271309
+        ],
+        [
+          37.5617056,
+          -122.32719
+        ],
+        [
+          37.5616634,
+          -122.3272519
+        ]
+      ],
+      "base": 15.2,
+      "top": 18.3,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    },
+    {
+      "outline": [
+        [
+          37.5618515,
+          -122.3271794
+        ],
+        [
+          37.5618784,
+          -122.3271399
+        ],
+        [
+          37.5619308,
+          -122.3271968
+        ],
+        [
+          37.5619039,
+          -122.3272363
+        ]
+      ],
+      "base": 15.2,
+      "top": 17.6,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#c9b593",
+      "roofColor": "#b8b2a6"
+    }
+  ]
+}
