@@ -27,7 +27,7 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 - **Never merge your own.** Ask one of the others.
 - **A small shared change that comes with a city,** such as its own style or a new option that only it uses, can go in with it when no live city changes. If a live city could change, or you aren't sure, ask William before you merge.
 - **Read every line of code before you run or merge it.** Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
-- **Everything on `main` goes live by itself.** You don't need an account on Vercel or Cloudflare. If a merge breaks something, revert it on `main`, and the site goes back.
+- **Everything on `main` goes live by itself.** You don't need an account or a key for Vercel or Cloudflare: the build sends the map files to Cloudflare by itself. If a merge breaks something, revert it on `main`, and the site goes back.
 
 GitHub can't tell these kinds of change apart, so it lets all three push to `main`. Keeping to this is up to us.
 
