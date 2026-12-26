@@ -1,0 +1,21 @@
+{
+  "id": "w1220077569",
+  "name": "Nimit Langsuan",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 210.4,
+      "source": "https://www.skyscrapercenter.com/building/nimit-langsuan/21027",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1220077569",
+    "https://www.skyscrapercenter.com/building/nimit-langsuan/21027"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.735442, 100.5412176], [13.735115, 100.5411761], [13.7350745, 100.541514], [13.7354015, 100.5415555]], "top": 205.4, "windows": "separate", "wall": "#cdbfa8", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7353905, 100.5412591], [13.7351551, 100.5412292], [13.735126, 100.5414725], [13.7353614, 100.5415024]], "base": 205.4, "top": 210.4, "windows": "none", "wall": "#cdbfa8", "roofColor": "#9b9d9b"}
+  ]
+}
