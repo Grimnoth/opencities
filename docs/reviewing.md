@@ -16,6 +16,21 @@ If you happen to notice something from the right side, mention it in the thank-y
 
 Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed. Don't send it back for something you can fix in a few minutes.
 
+## Who can merge
+
+| Who | What they merge |
+| --- | --- |
+| **Ben** (`Grimnoth`) and **Boxuan** (`zhou-boxuan`) | Buildings and cities |
+| **William** (`william-wei-zhu`) | Everything, and he alone decides about the whole site, licenses, privacy, secrets and costs |
+
+- **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
+- **Never merge your own.** Ask one of the others.
+- **A small shared change that comes with a city,** such as its own style or a new option that only it uses, can go in with it when no live city changes. If a live city could change, or you aren't sure, ask William before you merge.
+- **Read every line of code before you run or merge it.** Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
+- **Everything on `main` goes live by itself.** You don't need an account on Vercel or Cloudflare. If a merge breaks something, revert it on `main`, and the site goes back.
+
+GitHub can't tell these kinds of change apart, so it lets all three push to `main`. Keeping to this is up to us.
+
 ## Three kinds of pull request
 
 Decide which kind it is before you start, because each has its own review.
@@ -145,7 +160,7 @@ A few minutes at most. The report lists them all.
 **6. Merge and finish**
 
 - [ ] Push the fixes to the contributor's branch, so the pull request stays theirs
-- [ ] Merge once the checks on GitHub pass. For someone's first pull request they wait for an approval, so the same checks passing in your worktree are enough, and `main` runs them again. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code. Only the owner may update `main`, so `gh pr merge` is refused: merge locally with `--no-ff` and push from the owner's account
+- [ ] Merge once the checks on GitHub pass. For someone's first pull request they wait for an approval, so the same checks passing in your worktree are enough, and `main` runs them again. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code. Only the three people in "Who can merge" can update `main`. Use `npm run finish`, or merge locally with `--no-ff` and push from your own account
 - [ ] Follow "After a merge" in [AGENTS.md](../AGENTS.md): check the live site, thank the contributor and clean up. Thank them as soon as the live page and their certificate work. The check on `main` takes about 3 minutes and repeats what already passed, so look at it last, before you clean up
 
 **7. Give it a tune**
