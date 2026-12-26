@@ -45,15 +45,16 @@ export function nowIn(zone: string, date = new Date()): [day: number, minute: nu
   return [DAYS.findIndex((d) => p.weekday.startsWith(d)), Number(p.hour) * 60 + Number(p.minute)];
 }
 export function openNow(week: Week, [day, minute]: [number, number]): State {
-  if (week.every((d) => d.some(([a, b]) => a === 0 && b >= DAY))) return { open: true };
-  // Late hours belong to the day before.
-  for (const back of [0, 1]) for (const [a, b] of week[(day - back + 7) % 7]) {
-    const t = minute + back * DAY;
-    if (t < a || t >= b) continue;
-    // Hours that run straight into the next day's.
-    const next = b === DAY ? week[(day - back + 8) % 7].find(([x]) => x === 0) : undefined;
-    return { open: true, at: (next ? next[1] : b) % DAY };
+  // Count from today's midnight, including yesterday's late hours and the next full week.
+  const spans: Span[] = [];
+  for (let days = -1; days <= 7; days++) for (const [a, b] of week[(day + days + 7) % 7]) {
+    if (b + days * DAY > minute) spans.push([a + days * DAY, b + days * DAY]);
   }
-  for (let days = 0; days <= 7; days++) for (const [a] of [...week[(day + days) % 7]].sort((x, y) => x[0] - y[0])) if (days || a > minute) return { open: false, at: a % DAY, days };
-  return { open: false };
+  // Touching or overlapping spans keep the shop open until the first gap.
+  let until = minute;
+  for (const [a, b] of spans.sort((x, y) => x[0] - y[0])) {
+    if (a > until) return until === minute ? { open: false, at: a % DAY, days: Math.floor(a / DAY) } : { open: true, at: until % DAY };
+    until = Math.max(until, b);
+  }
+  return { open: until > minute };
 }

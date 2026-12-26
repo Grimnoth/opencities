@@ -1,0 +1,84 @@
+{
+ "id": "w328022398",
+ "name": "Market Street Power Plant",
+ "by": "zhou-boxuan",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328022398",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. OpenStreetMap gives 97 m, but the scan shows no roof that high over most of this outline. The outline was on the map before the scan was made. The tall chimneys are left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.930541,
+     -90.0647077
+    ],
+    [
+     29.9302939,
+     -90.064775
+    ],
+    [
+     29.930276,
+     -90.0647439
+    ],
+    [
+     29.9302221,
+     -90.0645003
+    ],
+    [
+     29.9301906,
+     -90.064521
+    ],
+    [
+     29.9302535,
+     -90.0647854
+    ],
+    [
+     29.9299571,
+     -90.0648735
+    ],
+    [
+     29.9299211,
+     -90.0648269
+    ],
+    [
+     29.9296876,
+     -90.0648995
+    ],
+    [
+     29.9296606,
+     -90.0648684
+    ],
+    [
+     29.9296561,
+     -90.0648424
+    ],
+    [
+     29.9296741,
+     -90.0648321
+    ],
+    [
+     29.9295304,
+     -90.0641737
+    ],
+    [
+     29.929719,
+     -90.0641323
+    ],
+    [
+     29.929701,
+     -90.06407
+    ],
+    [
+     29.9303568,
+     -90.0638834
+    ]
+   ],
+   "top": 24.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  }
+ ]
+}
