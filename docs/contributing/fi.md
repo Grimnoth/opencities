@@ -7,7 +7,7 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 ## Viisi periaatettamme
 
 1. **Avoimuus.** Lisää vain sellaista, mitä kaikki saavat käyttää: omaa työtäsi tai avoimesti lisensoituja lähteitä, jotka mainitset. Älä koskaan kopioi Googlen, Applen tai muiden suljettuja karttoja. Jos et ole varma oikeuksista, jätä se pois.
-2. **Nopeus.** Kartta avautuu nopeasti ja liikkuu sujuvasti, myös puhelimella. Uusi yksityiskohta ei saisi hidastaa sitä paljon eikä koskaan muita kaupunkeja.
+2. **Nopeus.** Jokainen paikka pysyy [nopeusrajoissamme](../../README.md#keep-every-place-fast), myös puhelimella. Sen ei tarvitse olla mahdollisimman nopea.
 3. **Uskollisuus oikealle paikalle.** Mittaa, kun voit, ja merkitse, mikä on arvioitu.
 4. **Yksinkertaisuus.** Pidä kartta helppokäyttöisenä ja helposti ymmärrettävänä. Ennen kaikkea älä täytä näyttöä uusilla painikkeilla, teksteillä tai paneeleilla.
 5. **Ilo.** Lisää yksityiskohta, kun se on kiinnostava ja tekee kaupungista paremman siellä vieraileville.

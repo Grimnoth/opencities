@@ -7,7 +7,7 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 ## Unsere fünf Grundsätze
 
 1. **Offenheit.** Füge nur hinzu, was alle nutzen dürfen: deine eigene Arbeit oder offen lizenzierte Quellen mit Nennung. Kopiere nie von Google, Apple oder anderen geschlossenen Karten. Wenn du bei den Rechten unsicher bist, lass es weg.
-2. **Geschwindigkeit.** Die Karte öffnet schnell und läuft flüssig, auch auf dem Handy. Ein neues Detail sollte sie kaum bremsen und andere Städte niemals.
+2. **Geschwindigkeit.** Jeder Ort bleibt innerhalb unserer [Grenzwerte für die Geschwindigkeit](../../README.md#keep-every-place-fast), auch auf dem Handy. Er muss nicht so schnell wie möglich sein.
 3. **Dem echten Ort treu.** Miss, wo du kannst, und kennzeichne, was geschätzt ist.
 4. **Einfachheit.** Alles bleibt leicht zu bedienen und leicht zu verstehen. Vor allem soll der Bildschirm nicht mit weiteren Knöpfen, Beschriftungen oder Fenstern überladen werden.
 5. **Freude.** Füge ein Detail hinzu, wenn es interessant ist und die Stadt für ihre Besucher schöner macht.
