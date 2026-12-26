@@ -1,0 +1,31 @@
+# Puts the live server on Cloudflare when it changes on main. Pull requests never run this, so they never reach the token.
+name: Deploy live server
+on:
+  push:
+    branches: [main]
+    paths:
+      - live/**
+      - packages/opencities/src/engine/explore/kit.ts # The only file outside live/ that goes into the server
+      - .github/workflows/deploy-live.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: deploy-live # One at a time, and the newest goes last
+jobs:
+  deploy:
+    # Forks have no server of ours to deploy to.
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -w opencities-live
+      - run: npm run typecheck -w opencities-live
+      - run: npm run deploy -w opencities-live
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
