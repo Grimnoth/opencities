@@ -16,6 +16,8 @@ export type Design = {
   float: number; bob: number; lean: number;
   /** How the person sits, and where their feet would be if they stood up from there. */
   sit: Seat; seat: [x: number, y: number, z: number];
+  /** Where the people who come along sit. */
+  more?: [x: number, y: number, z: number][];
   /** The size of the shadow on the road. */
   shadow: [wide: number, long: number];
   trail?: [number, number, number];
@@ -27,11 +29,10 @@ export type Design = {
 
 /** Something to ride that is made of simple shapes. The avatar's light falls on it, because the person sits on it in the open. */
 export function rideOf(renderer: THREE.WebGLRenderer, light: Light, d: Design) {
-  const group = new THREE.Group(), pivot = new THREE.Group(), root = new THREE.Group(), seat = new THREE.Group(), jets = jetsOf(renderer, light, d.trail), MID = 0.6;
+  const group = new THREE.Group(), pivot = new THREE.Group(), root = new THREE.Group(), seats = [d.seat, ...(d.more ?? [])].map((at) => { const s = new THREE.Group(); s.position.set(...at); return s; }), seat = seats[0], jets = jetsOf(renderer, light, d.trail), MID = 0.6;
   // It rolls around its middle, not the road.
   root.position.y = -MID; pivot.rotation.order = "YXZ";
-  seat.position.set(...d.seat);
-  root.add(d.body, seat); pivot.add(root);
+  root.add(d.body, ...seats); pivot.add(root);
   const patch = new THREE.Mesh(new THREE.PlaneGeometry(d.shadow[0], d.shadow[1]).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying vec2 v; void main() { v = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying vec2 v; void main() { gl_FragColor = vec4(0.03, 0.04, 0.06, 0.5 * (1.0 - smoothstep(0.3, 1.0, length(v)))); }" }));
   patch.renderOrder = 11;
   group.add(pivot, patch);
@@ -42,6 +43,8 @@ export function rideOf(renderer: THREE.WebGLRenderer, light: Light, d: Design) {
     group, jets: jets.points, sit: d.sit,
     /** Where the person is, for whoever places them. */
     seat,
+    /** Everybody's seat, with the driver's first. */
+    seats,
     /** Every jump after the first rolls it all the way over. */
     jump(roll: number) { burst = 0.4; if (roll) left += Math.PI * 2 * roll; },
     land(speed: number) { dip = Math.min(0.2, speed * 0.005); },

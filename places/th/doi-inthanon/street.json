@@ -1,0 +1,16 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n10281519290","name":"Aiyana Café","kind":"cafe","at":[18.54026,98.54328],"address":"GGRV+38, Ban Luang Chom Thong District","website":"https://www.facebook.com/aiyanacafedoiinthanon","hours":"Mo-Su 09:00-17:30"},
+{"id":"n11729468222","name":"Wachirathan Coffee","kind":"cafe","at":[18.54165,98.59925],"checked":"2024-03-14"},
+{"id":"n12588929259","name":"Tickets to Pagoda","kind":"ticket","at":[18.55451,98.48233],"level":"0","checked":"2025-02-15"},
+{"id":"n13401663575","name":"MK 31","kind":"cafe","at":[18.52957,98.52297]},
+{"id":"n259743993","name":"Food & Drinks","kind":"restaurant","at":[18.54103,98.59962]},
+{"id":"n3081257253","name":"Summit Cafe","kind":"cafe","at":[18.58796,98.48631],"checked":"2024-12-02"},
+{"id":"n4346652234","name":"Mae Klang Luang coffee bar","kind":"cafe","at":[18.53857,98.54639],"cuisine":"coffee_shop"},
+{"id":"n6615843787","name":"Tobibe Coffee By Somask","kind":"cafe","at":[18.53872,98.54754]},
+{"id":"n6796226397","name":"Pati non coffe plantation","kind":"cafe","at":[18.53819,98.54695]},
+{"id":"n6806813385","name":"Hmong local market","kind":"supermarket","at":[18.51212,98.51311]},
+{"id":"n7287833785","name":"Royal Project Inthanon","kind":"restaurant","at":[18.54399,98.51773],"cuisine":"local"},
+{"id":"n8169236778","name":"Coffee Wabi Sabi","kind":"cafe","at":[18.542,98.52314]},
+{"id":"w407974593","name":"Inthanon Coffee","kind":"cafe","at":[18.54281,98.59164]},
+{"id":"w766322066","name":"Mae Klang Luang Coffee","kind":"cafe","at":[18.53964,98.54748]}
+]}

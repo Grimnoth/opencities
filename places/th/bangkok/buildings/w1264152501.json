@@ -1,0 +1,21 @@
+{
+  "id": "w1264152501",
+  "name": "One Bangkok Tower 3",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 243,
+      "source": "https://www.skyscrapercenter.com/building/one-bangkok-tower-3/32984",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1264152501",
+    "https://www.skyscrapercenter.com/building/one-bangkok-tower-3/32984"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7261119, 100.5465813], [13.7260013, 100.5472744], [13.7262712, 100.54732], [13.7262551, 100.5474209], [13.7264254, 100.5474497], [13.7265001, 100.5469822], [13.7265364, 100.5467548], [13.7262446, 100.5467054], [13.7262604, 100.5466064]], "top": 238, "windows": "glass", "wall": "#8fa3ad", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7261559, 100.5467035], [13.7260762, 100.5472025], [13.7262706, 100.5472353], [13.726259, 100.547308], [13.7263816, 100.5473287], [13.7264354, 100.5469921], [13.7264615, 100.5468284], [13.7262514, 100.5467928], [13.7262628, 100.5467215]], "base": 238, "top": 243, "windows": "none", "wall": "#8fa3ad", "roofColor": "#9b9d9b"}
+  ]
+}
