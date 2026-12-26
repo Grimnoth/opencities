@@ -1,0 +1,21 @@
+{
+  "id": "w1199961644",
+  "name": "Noble BE19",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 190,
+      "source": "https://www.skyscrapercenter.com/building/noble-be19/31841",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1199961644",
+    "https://www.skyscrapercenter.com/building/noble-be19/31841"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7422482, 100.5594717], [13.7422597, 100.5593572], [13.7423968, 100.5593718], [13.7423705, 100.5596339], [13.7421024, 100.5596053], [13.7421172, 100.5594578]], "top": 185, "windows": "separate", "wall": "#c9c5bb", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7422532, 100.5594826], [13.7422615, 100.5594001], [13.7423602, 100.5594107], [13.7423413, 100.5595994], [13.7421483, 100.5595788], [13.7421589, 100.5594726]], "base": 185, "top": 190, "windows": "none", "wall": "#c9c5bb", "roofColor": "#9b9d9b"}
+  ]
+}

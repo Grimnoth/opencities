@@ -39,11 +39,11 @@ The background music on opencities.dev is not in this repository and is not cove
 - **Paris:** trees from the [City of Paris](https://opendata.paris.fr/explore/dataset/les-arbres/), under the ODbL.
 - **Turku:** ground, tree, bridge and building heights from the [laser scan of April 18, 2021](https://avoindata.suomi.fi/data/en_GB/dataset/turun-kaupungin-kaupunkitietomalli), and aerial photos of [June 26, 2022](https://avoindata.suomi.fi/data/en_GB/dataset/turun-ilmakuva-2022) and August 7, 2023, by the City of Turku, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped, recolored and simplified.
 - **Rome:** ground heights, building heights, the volumes of churches and the positions of trees from the [Database Geotopografico 1:5.000 (2014)](https://dati.lazio.it/en/dataset/2014-carta-tecnica-regionale-numerica-scala-1-5-000-provincia-di-roma) by Regione Lazio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenCities matched them to the map's buildings, and added typical roofs above the recorded gutters. The landmarks are drawn from OpenStreetMap, under the ODbL, and openly licensed photos, with the measurements named in each building's file. Separately from copyright, Italy's [cultural heritage code](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42) (articles 107 and 108) can require permission and a fee for commercial use of images of its state monuments, such as the Colosseum. If you use them commercially, check whether that applies to you.
-- **Warsaw:** building heights from the [3D building models](https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/) (LoD1, 2024), and the shapes of nine landmarks, a sunken square and ten bridges measured from the [surface model (NMPT)](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/), both by Główny Urząd Geodezji i Kartografii (GUGiK), whose pages say they are free for any use, with the source named. OpenCities matched them to the map's buildings, and drew the shapes from them, OpenStreetMap and openly licensed photos. The Tomb of the Unknown Soldier, Piłsudski Square and the Saxon Garden are drawn from OpenStreetMap, under the ODbL, with heights from the same surface model. The Old Town and Krakowskie Przedmieście are drawn from OpenStreetMap, under the ODbL, with roofs and heights from the same surface model and, on Krakowskie Przedmieście, from GUGiK's [LoD2 building models](https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/), with the same free use. The two digs on the square are GUGiK's [aerial photo](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) of April 27, 2025, cropped and recolored, also free for any use with the source named.
+- **Warsaw:** building heights from the [3D building models](https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/) (LoD1, 2024), and the shapes of nine landmarks, a sunken square and ten bridges measured from the [surface model (NMPT)](https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/), both by Główny Urząd Geodezji i Kartografii (GUGiK), whose pages say they are free for any use, with the source named. OpenCities matched them to the map's buildings, and drew the shapes from them, OpenStreetMap and openly licensed photos. The Tomb of the Unknown Soldier, Piłsudski Square and the Saxon Garden are drawn from OpenStreetMap, under the ODbL, with heights from the same surface model. The Old Town and Krakowskie Przedmieście are drawn from OpenStreetMap, under the ODbL, with roofs and heights from the same surface model and, on Krakowskie Przedmieście, from GUGiK's [LoD2 building models](https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/), with the same free use. The two digs on the square are GUGiK's [aerial photo](https://www.geoportal.gov.pl/pl/dane/ortofotomapa-orto/) of April 27, 2025, cropped and recolored, also free for any use with the source named. The Warszawa neon sign is drawn by eye from photos, with its size from the city road authority.
 - **Prague:** roof heights, bare ground, trees, the orthophoto of June 8, 2024, and the shapes of 14 landmarks from the 3D models of buildings and bridges, from the [open data](https://geoportalpraha.cz/en/data-and-services/open-data) of IPR Praha, the city's Institute of Planning and Development, under CC BY 4.0. Data base © IPR Praha. OpenCities edited them: heights were moved to fit the map, and windows, wall colors, clock dials, spire tips and the figures on Charles Bridge were added.
 - **Laser scans and US ground heights:** US Geological Survey, public domain.
 - **Ground heights in places made with `npm run new`:** [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), which combines several open sources.
-- **Landmark shapes** in San Francisco, Chicago, London and Itahari come from the four MIT projects below, changed to fit this map.
+- **Landmark shapes** in San Francisco, Chicago, London, Itahari and Singapore come from the five MIT projects below, changed to fit this map.
 
 ## Slop San Francisco (github.com/unable12/slop-sanfrancisco)
 
@@ -142,6 +142,30 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## Singaride (github.com/rajivjc/singaride)
+
+MIT License
+
+Copyright (c) 2026 Rajiv Cheriyan
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
 ## The globe
 
-The globe on the site uses NASA's Blue Marble picture and Natural Earth's country borders. Both are public domain.
+The globe on the site uses NASA's Blue Marble picture, which is public domain.

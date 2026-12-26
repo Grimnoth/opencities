@@ -1,0 +1,23 @@
+{
+  "id": "w1238501167",
+  "name": "StarView",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 204,
+      "source": "https://www.skyscrapercenter.com/building/starview-condo-tower-b/31583",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1238501167",
+    "https://www.skyscrapercenter.com/building/starview-condo-tower-b/31583",
+    "https://www.skyscrapercenter.com/building/starview-condo-tower-a/31584"
+  ],
+  "notes": "The map draws one outline around the podium and both towers. Their heights, 204 m and 166 m, are from the Skyscraper Center. Which tower stands where, their outlines, the podium, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.6880523, 100.5177605], [13.6877135, 100.5175547], [13.6875531, 100.5178739], [13.6879996, 100.518124], [13.6879391, 100.5182671], [13.6882209, 100.5184253], [13.6882869, 100.5183001], [13.6884689, 100.5183999], [13.688634, 100.5180771]], "top": 24, "windows": "separate", "wall": "#cfccc4"},
+    {"outline": [[13.6882402, 100.5180373], [13.6883751, 100.5182986], [13.6885496, 100.5182031], [13.6884147, 100.5179418]], "base": 24, "top": 204, "windows": "separate", "wall": "#d9d6cf"},
+    {"outline": [[13.6877643, 100.5176736], [13.6876293, 100.5179349], [13.6878038, 100.5180304], [13.6879388, 100.5177691]], "base": 24, "top": 166, "windows": "separate", "wall": "#d9d6cf"}
+  ]
+}
