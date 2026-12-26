@@ -150,8 +150,9 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
     at.x = Math.max(-reach, Math.min(reach, at.x + (dx / d) * go)); at.z = Math.max(-reach, Math.min(reach, at.z + (dz / d) * go));
     if (driving) drive.set(pace, turn);
   };
+  /** It says whether they left the ground or went higher, which they can't while the map moves them. */
   const jump = () => {
-    if (roam || !ready()) return;
+    if (roam || !ready()) return false;
     finish(false);
     if (!air) { from = at.y; jumps = 0; }
     jumps++;
@@ -162,6 +163,7 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
     air = true;
     if (driving) car!.jump(jumps > 1 ? 1 : 0);
     else if (jumps > 1) avatar.flip();
+    return true;
   };
   const hover = (on: boolean) => {
     if (roam) return;

@@ -42,6 +42,8 @@ input, select { font: inherit; }
 /* The flaps of the board that counts explorers. */
 .flap-top { transform-origin: bottom; backface-visibility: hidden; animation: flap-top 70ms ease-in both; }
 .flap-bottom { transform-origin: top; backface-visibility: hidden; animation: flap-bottom 70ms 70ms ease-out both; }
+/* A hint for first-time visitors moves a little, so it is noticed. */
+@keyframes nudge { 50% { translate: 0 -5px; } }
 @keyframes flap-top { to { transform: rotateX(-90deg); } }
 @keyframes flap-bottom { from { transform: rotateX(90deg); } }
 @media (prefers-reduced-motion: reduce) { .flap-top { display: none; } .flap-bottom { animation: none; } }
