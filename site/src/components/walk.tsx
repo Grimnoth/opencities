@@ -386,8 +386,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         </div>
         <p className="mt-1 text-[13px]">{t(social ? "live.public.note" : "live.private.note")}</p>
       </div>}
-      {headset.ready && !dressing && <button disabled={!ready || state === "loading"} onClick={() => void start(true)} className={`${LIVE ? "mt-3 " : ""}mb-2 min-h-12 w-full rounded-lg bg-white text-lg font-semibold text-black hover:bg-white/90 disabled:opacity-60`}>{t("walk.vr")}</button>}
-      <button disabled={!dressing && (!ready || state === "loading")} onClick={() => { if (!dressing) void start(); else if (same) setDressing(null); else { keepAvatar(); onSwap(); } }} className={`${LIVE && !dressing && !headset.ready ? "mt-3 " : ""}min-h-12 w-full rounded-lg bg-[#f3c56b] text-lg font-semibold text-black hover:brightness-105 disabled:opacity-60`}>{t("walk.start")}</button>
+      <button disabled={!dressing && (!ready || state === "loading")} onClick={() => { if (!dressing) void start(); else if (same) setDressing(null); else { keepAvatar(); onSwap(); } }} className={`${LIVE && !dressing ? "mt-3 " : ""}min-h-12 w-full rounded-lg bg-[#f3c56b] text-lg font-semibold text-black hover:brightness-105 disabled:opacity-60`}>{t("walk.start")}</button>
       {!dressing && (state !== "idle" || !ready) && <p role="status" className="mt-3 text-[15px]">{t(state === "failed" ? "walk.failed" : "walk.loading")}</p>}
       </div>
     </div>
