@@ -16,6 +16,19 @@ If you happen to notice something from the right side, mention it in the thank-y
 
 Every pull request is merged under the newest rules. Main moves quickly, so if the work is good, bring it up to date yourself and tell the contributor what you changed. Don't send it back for something you can fix in a few minutes.
 
+## Our four principles
+
+When no rule on this page answers a question, decide with these. [CONTRIBUTING.md](../CONTRIBUTING.md#our-four-principles) has them for contributors.
+
+| Principle | Ask yourself | If not |
+| --- | --- | --- |
+| **1. Speed** | Does it stay within every limit, and do the other cities open as fast as before? | Make it lighter first |
+| **2. Openness** | May everyone use it, with the right credit? | Leave it out, or use a simple shape |
+| **3. Delight** | Is it interesting, and does it make the city better for a visitor? | Leave it for later |
+| **4. Simplicity** | Is the screen as calm as before, and is it still easy to use? | Find a simpler way, or leave it out |
+
+Speed and openness are limits, so delight never outweighs them. Within those limits, say yes to a detail that delights people.
+
 ## Who can merge
 
 | Who | What they merge |

@@ -28,6 +28,8 @@ Show me the result before you open a pull request.
 
 Every new place follows [the same rules](AGENTS.md#the-rules-for-every-new-place): it has a real position on Earth, stays light and fast, lines up with its neighbors, and lists its five best-known landmarks, which become a tour on the site. That is how all the cities can one day join into [one map of the Earth](docs/shared-map.md).
 
+Four principles guide what goes in: [speed, openness, delight and simplicity](CONTRIBUTING.md#our-four-principles).
+
 Or click any building on [opencities.dev](https://opencities.dev) to get a prompt for that building.
 
 You can add:
