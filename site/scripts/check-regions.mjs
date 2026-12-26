@@ -147,6 +147,12 @@ const BRIDGE = /Bay Bridge/, trips = {
   "drag the map from San Francisco to Oakland": slide("us/san-francisco", "us/oakland", 82, 30),
   "drag the map from Brookline to Boston": slide("us/brookline", "us/boston", 65, 30),
   "drag the map from Boston to Brookline": slide("us/boston", "us/brookline", 255, 30),
+  "drag the map from San Francisco to Daly City": slide("us/san-francisco", "us/daly-city", 185, 30),
+  "drag the map from Daly City to San Francisco": slide("us/daly-city", "us/san-francisco", 0, 30),
+  "drag the map from Daly City to San Mateo": slide("us/daly-city", "us/san-mateo", 152, 30),
+  "drag the map from San Mateo to Daly City": slide("us/san-mateo", "us/daly-city", 332, 30),
+  "drag the map from San Mateo to Redwood City": slide("us/san-mateo", "us/redwood-city", 136, 30),
+  "drag the map from Redwood City to San Mateo": slide("us/redwood-city", "us/san-mateo", 316, 30),
   "pick Camden on Philadelphia's map, and come back": pick("us/philadelphia", "us/camden"),
   "pick Oakland on San Francisco's map on a phone, and come back": pick("us/san-francisco", "us/oakland", true),
   async "pick a spot past the edge of Philadelphia's map"() {
