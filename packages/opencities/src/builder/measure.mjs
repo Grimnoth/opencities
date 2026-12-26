@@ -124,6 +124,7 @@ export async function measure(folder, say = console.log) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
   if (place.measured) throw new Error(`${place.name} is already measured. To measure it again, build it again with "npm run new" first.`);
+  const recorded = existsSync(join(folder, "facts.json")) ? open("facts.json") : {};
   const half = Math.round(place.reach * 1.05), found = await newestScan(center);
   if (!found) throw new Error(`No public laser scan covers ${place.name} yet.`);
   const scan = await readScan(found.name, center, half, { say }), { n } = scan;
@@ -196,8 +197,9 @@ export async function measure(folder, say = console.log) {
       continue;
     }
     const s = fromScan(b.ring, b.got, b.cells);
-    // Guesses are rarely this tall, so a recorded height far above the scan means it was built since.
-    if (!s || (b.was > 28 && s.peak - b.ground < b.was * 0.6)) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
+    // Guesses are rarely this tall, so a recorded height far above the scan means it was built since. So does a scan that found a building site, with little more than a fence.
+    const up = s ? s.main - b.ground : 0, known = recorded[b.id]?.height ?? 0;
+    if (!s || (b.was > 28 && s.peak - b.ground < b.was * 0.6) || (b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (known > 12 && up < known * 0.5)) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
     counts.scan++;
     const towers = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? towersOf(b.ring, b.got.filter((p) => p[2] >= s.line)) : [];
     const share = towers.reduce((t, r) => t + Math.abs(area(r)), 0) / b.size;
