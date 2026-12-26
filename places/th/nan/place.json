@@ -1,0 +1,102 @@
+{
+  "id": "th/nan",
+  "name": "Nan",
+  "region": "Nan Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Nan",
+      "region": "Nan"
+    },
+    "ja": {
+      "name": "ナーン",
+      "region": "ナーン県"
+    }
+  },
+  "kind": "city",
+  "center": [
+    18.7735,
+    100.7725
+  ],
+  "reach": 4500,
+  "population": 25000,
+  "populationSource": "https://www.openstreetmap.org/node/924671402",
+  "qualifies": "Nan has about 25,000 people.",
+  "osm": "node/924671402",
+  "wikidata": "Q1014345",
+  "style": "singapore",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 431,
+    "drawn": 431,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 431,
+    "sections": 22,
+    "bridges": 21,
+    "trees": 45768,
+    "mappedTrees": 24
+  },
+  "relief": 74,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      18.77462,
+      100.77163
+    ],
+    "facing": 215,
+    "distance": 170,
+    "rise": 0.3,
+    "lookUp": 4
+  },
+  "walk": {
+    "at": [
+      18.77503,
+      100.77163
+    ],
+    "facing": 185
+  },
+  "landmarks": [
+    {"id":"w246657153","name":"Wat Phumin","wikidata":"Q588172","names":{"zh":"普敏寺","fr":"Wat Phumin","ja":"ワット・プーミン","de":"Wat Phumin"}},
+    {"id":"w652907726","name":"Wat Phra That Chae Haeng","wikidata":"Q6630393","names":{"ja":"ワット・プラタートチェーヘーン","de":"Wat Phra That Chae Haeng"}},
+    {"id":"w1489166430","name":"Wat Phra That Chang Kham","wikidata":"Q16004222","names":{"de":"Wat Phra That Chang Kham Worawihan"}},
+    {"id":"n9976714290","name":"Wat Phra That Khao Noi","wikidata":"Q13017426","names":{"de":"Wat Phra That Khao Noi"}},
+    {"id":"w246657160","name":"Wat Ming Muang","wikidata":"Q99641655","names":{"de":"Wat Ming Mueang"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    }
+  ]
+}
