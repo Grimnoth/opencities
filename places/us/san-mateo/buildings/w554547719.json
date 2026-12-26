@@ -1,0 +1,50 @@
+{
+  "id": "w554547719",
+  "name": "Hotel in Burlingame",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 30,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 55 m"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/554547719",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json"
+  ],
+  "notes": "The map records 55 m. The highest point the 2023 USGS laser scan saw here is about 30 m above the ground, rounded. The outline is the map's, drawn as one flat block, with courtyards left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5905531,
+          -122.3514828
+        ],
+        [
+          37.5902877,
+          -122.3514999
+        ],
+        [
+          37.5900737,
+          -122.3512976
+        ],
+        [
+          37.5901821,
+          -122.3511177
+        ],
+        [
+          37.5903,
+          -122.3512348
+        ],
+        [
+          37.5904142,
+          -122.351347
+        ]
+      ],
+      "top": 30,
+      "windows": "auto"
+    }
+  ]
+}

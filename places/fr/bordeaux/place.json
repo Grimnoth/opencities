@@ -1,0 +1,201 @@
+{
+  "id": "fr/bordeaux",
+  "name": "Bordeaux",
+  "region": "Nouvelle-Aquitaine",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "波尔多",
+      "region": "新阿基坦大区"
+    },
+    "es": {
+      "name": "Burdeos",
+      "region": "Nueva Aquitania"
+    },
+    "fr": {
+      "name": "Bordeaux",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "ja": {
+      "name": "ボルドー",
+      "region": "ヌーヴェル＝アキテーヌ地域圏"
+    },
+    "de": {
+      "name": "Bordeaux",
+      "region": "Neu-Aquitanien"
+    },
+    "pt": {
+      "name": "Bordéus",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "it": {
+      "name": "Bordeaux",
+      "region": "Nuova Aquitania"
+    },
+    "ko": {
+      "name": "보르도",
+      "region": "누벨아키텐"
+    },
+    "hi": {
+      "name": "बोर्दो",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "pl": {
+      "name": "Bordeaux",
+      "region": "Nowa Akwitania"
+    },
+    "ru": {
+      "name": "Бордо",
+      "region": "Новая Аквитания"
+    },
+    "he": {
+      "name": "בורדו",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "fi": {
+      "name": "Bordeaux",
+      "region": "Uusi-Akvitania"
+    },
+    "ar": {
+      "name": "بوردو",
+      "region": "آكيتين الجديدة"
+    },
+    "id": {
+      "name": "Bordeaux",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "tr": {
+      "name": "Bordo",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "vi": {
+      "name": "Bordeaux",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "ne": {
+      "name": "Bordeaux",
+      "region": "Nouvelle-Aquitaine"
+    }
+  },
+  "kind": "city",
+  "center": [
+    44.8465,
+    -0.565
+  ],
+  "reach": 3000,
+  "population": 261804,
+  "populationSource": "https://www.openstreetmap.org/relation/105270",
+  "qualifies": "Bordeaux has about 261,804 people.",
+  "osm": "relation/105270",
+  "wikidata": "Q1479",
+  "style": "bordeaux",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "photoSpots": {
+    "near": [
+      44.8412,
+      -0.5702
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 69878,
+    "drawn": 44200,
+    "recorded": 43909,
+    "floors": 14,
+    "guessed": 277,
+    "sections": 28638,
+    "bridges": 126,
+    "trees": 55858,
+    "mappedTrees": 39621,
+    "canopy": 16237
+  },
+  "relief": 57,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      44.84125,
+      -0.5703
+    ],
+    "facing": 253,
+    "distance": 520,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      44.84175,
+      -0.56885
+    ],
+    "facing": 248
+  },
+  "landmarks": [
+    {"id":"w79758303","name":"Place de la Bourse","also":["r1201118"],"names":{"es":"Palais de la Bourse","fr":"Palais de la Bourse","de":"Palais de la Bourse"}},
+    {"id":"w80181137","name":"Bordeaux Cathedral","also":["w79978925"],"names":{"zh":"波尔多主教座堂","es":"Catedral de Burdeos","fr":"Cathédrale Saint-André de Bordeaux","ja":"サン＝タンドレ大聖堂","de":"Kathedrale von Bordeaux","it":"Cattedrale di Bordeaux","ko":"성 안드레 성당","pl":"Katedra w Bordeaux","ru":"Собор святого Андрея","he":"קתדרלת בורדו","id":"Katedral Bordeaux","tr":"Bordeaux Katedrali","vi":"Nhà thờ chính tòa Bordeaux"}},
+    {"id":"w79734107","name":"Grand Théâtre","names":{"zh":"波尔多大剧院","es":"Gran Teatro de Burdeos","fr":"Grand-Théâtre de Bordeaux","ja":"大劇場","de":"Grand Théâtre de Bordeaux","pt":"Grand Théâtre de Bordeaux","it":"Grand Théâtre de Bordeaux","ru":"Большой театр","tr":"Bordeaux Büyük Tiyatrosu"}},
+    {"id":"w116379269","name":"Basilica of St. Michael","also":["w116379139"],"names":{"zh":"圣弥额尔圣殿","es":"Basílica de San Miguel","fr":"Basilique Saint-Michel de Bordeaux","de":"Basilika Saint-Michel","it":"Basilica di San Michele","hi":"सेंट माइकल बासिलिका, बोर्दो","pl":"Kościół św. Michała w Bordeaux","ru":"Базилика Святого Михаила","id":"Basilika Santo Mikael, Bordeaux","tr":"St. Michael Bazilikası, Bordeaux"}},
+    {"id":"w119097731","name":"Pont de Pierre","wikidata":"Q1773424","names":{"zh":"皮埃尔桥","es":"Puente de piedra","fr":"Pont de pierre","ja":"ピエール橋","de":"Pont de pierre","it":"Ponte di Pietra","he":"פונט דה פייר"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "Bordeaux Métropole, Patrimoine arboré",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://opendata.bordeaux-metropole.fr/explore/dataset/ec_arbre_p/",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "IGN, LiDAR HD surface model",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Shapes and heights of landmarks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/568436009",
+      "used": "Shape of Monument aux Girondins"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1093782523",
+      "used": "Shape of Porte Cailhau"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

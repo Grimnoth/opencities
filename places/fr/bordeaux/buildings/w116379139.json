@@ -1,0 +1,13 @@
+{
+  "id": "w116379139",
+  "name": "Spire of St. Michael",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 114,
+      "source": "https://www.bordeaux.fr/la-fleche-saint-michel",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "The city gives 114 m to the top. IGN's laser scan of September 2023 measures 111.8 m, because it misses the thin cross."
+}
