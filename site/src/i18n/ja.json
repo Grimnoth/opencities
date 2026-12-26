@@ -136,6 +136,7 @@
   "guide.touch": "スティックを倒して移動し、「{jump}」をタップ",
   "guide.click": "建物をクリックして、その物語を見てみよう",
   "guide.tap": "建物をタップして、その物語を見てみよう",
+  "guide.free": "あとは自由に街を探検してみよう",
   "guide.skip": "スキップ",
   "shop.open": "営業中、{time}まで",
   "shop.closed": "営業時間外、{time}に開店",

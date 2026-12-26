@@ -136,6 +136,7 @@
   "guide.touch": "스틱을 밀어 움직인 다음 {jump} 버튼을 누르세요",
   "guide.click": "이제 건물을 클릭해 이야기를 살펴보세요",
   "guide.tap": "이제 건물을 눌러 이야기를 살펴보세요",
+  "guide.free": "이제 도시를 자유롭게 둘러보세요",
   "guide.skip": "건너뛰기",
   "shop.open": "영업 중, {time}까지",
   "shop.closed": "영업 종료, {time}에 영업 시작",
