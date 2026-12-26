@@ -334,7 +334,7 @@
 {"id":"n13048744764","name":"E+Rose Wellness Company","kind":"cafe","at":[36.15421,-86.78623],"cuisine":"coffee_shop;juice;smoothie;açaí","address":"1201 Demonbreun Street","website":"https://eandrose.com/","hours":"Mo-Sa 07:00-17:00; Su 08:00-17:00"},
 {"id":"n13048744765","name":"Luogo","kind":"restaurant","at":[36.15377,-86.78587],"address":"211 12th Avenue South","website":"https://www.luogorestaurant.com/","hours":"Mo-Th 17:00-21:00; Fr-Sa 17:00-22:00; Su 17:00-20:30"},
 {"id":"n13048811458","name":"12th & Pine Liquor Store","kind":"alcohol","at":[36.1529,-86.7853],"address":"315 12th Avenue South"},
-{"id":"n13048811459","name":"Hops & Crafts","kind":"bar","at":[36.15285,-86.78526],"address":"319 12th Avenue South","website":"https://Gulch@hopscrafts.com/","hours":"Mo-Th 11:00-24:00; Fr-Su 11:00-02:00"},
+{"id":"n13048811459","name":"Hops & Crafts","kind":"bar","at":[36.15285,-86.78526],"address":"319 12th Avenue South","hours":"Mo-Th 11:00-24:00; Fr-Su 11:00-02:00"},
 {"id":"n13048812115","name":"PROOF Rooftop Bar","kind":"bar","at":[36.15322,-86.78509],"address":"300 12th Avenue South","website":"https://www.proofnashville.com/","hours":"Mo-Th 16:00-24:00; Fr-Sa 14:00-02:00; Su 14:00-24:00"},
 {"id":"n13048812116","name":"Barista Parlor at W Hotel","kind":"cafe","at":[36.15338,-86.78523],"cuisine":"coffee_shop","address":"300 12th Avenue South","website":"https://baristaparlor.com/"},
 {"id":"n1305796241","name":"Dose East","kind":"cafe","at":[36.20474,-86.72411],"cuisine":"coffee_shop;american;breakfast;tea","address":"1400 McGavock Pike","website":"https://www.dosenashville.com/","hours":"Mo-Su 07:00-17:00"},
