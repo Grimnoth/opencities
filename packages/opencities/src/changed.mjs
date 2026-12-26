@@ -16,6 +16,13 @@ export function baseOf() {
 }
 /** Every file that differs from a commit, saved in git or not. Deleted files are left out. */
 export const changedSince = (base) => [...new Set([...git("diff", "--name-only", "--diff-filter=d", "-z", base).split("\0"), ...git("ls-files", "--others", "--exclude-standard", "-z").split("\0")])].filter(Boolean);
+/** The places whose checks a change can alter, or null when it can alter every place's: anything but places, words, the site and a city's own file may be part of the checks. Deleted files count too. */
+export function placesTouched(files) {
+  if (files.some((f) => !/^(places|site|live|docs)\/|^packages\/opencities\/(tests|src\/builder\/cities)\/|\.md$/.test(f))) return null;
+  return [...new Set(files.flatMap((f) => /^places\/[^/]+\/[^/]+(?=\/)/.exec(f) ?? []))].sort();
+}
+/** Every file that a commit's branch changed, deleted ones included. */
+export const allChangedSince = (base) => git("diff", "--name-only", "--no-renames", "-z", base).split("\0").filter(Boolean);
 /** A JSON file as it was at a commit, or null if it is new. */
 export const before = (base, path) => quiet(() => JSON.parse(git("show", `${base}:${path}`)));
 

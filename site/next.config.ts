@@ -7,6 +7,8 @@ const dev = process.env.NODE_ENV === "development";
 const counts = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && process.env.NEXT_PUBLIC_POSTHOG_HOST ? ` ${process.env.NEXT_PUBLIC_POSTHOG_HOST}` : "";
 /** Where people who roam meet each other, from live/. Not set in forks and local copies, which connect to nothing. */
 const live = process.env.NEXT_PUBLIC_LIVE_URL ? ` ${new URL(process.env.NEXT_PUBLIC_LIVE_URL).origin}` : "";
+/** Where the large map files are, when they aren't on the site itself. See site/scripts/maps.mjs. */
+const maps = process.env.MAPS_URL ? ` ${new URL(process.env.MAPS_URL).origin}` : "";
 const open = [{ key: "Access-Control-Allow-Origin", value: "*" }];
 
 /** What a tour badge is drawn from. */
@@ -23,13 +25,13 @@ const config: NextConfig = {
   transpilePackages: ["opencities", "opencities-live"],
   outputFileTracingRoot: join(import.meta.dirname, ".."),
   // The contributor pages, the certificates and the MCP server read these files when they answer.
-  outputFileTracingIncludes: { "/api/contributors": CREDITS, "/contributors": CREDITS, "/contributors/**": CREDITS, "/certificates/**": [...CREDITS, "./assets/*.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf", "./public/brand/logo-large.webp", "./public/places/**/preview.jpg"], "/tours/**": ["./public/places/index.json", "./public/places/*/*/place.json"], "/passport": ["./public/places/index.json"], "/badges/**": BADGES, "/api/here": ["./public/places/index.json"], "/api/more": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/sights.json", "./public/places/**/about/*.json"], "/api/mcp": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/edits.json"] },
+  outputFileTracingIncludes: { "/places/**": ["./public/places/*/*/place.json"], "/api/contributors": CREDITS, "/contributors": CREDITS, "/contributors/**": CREDITS, "/certificates/**": [...CREDITS, "./assets/*.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf", "./public/brand/logo-large.webp", "./public/places/**/preview.jpg"], "/tours/**": ["./public/places/index.json", "./public/places/*/*/place.json"], "/passport": ["./public/places/index.json"], "/badges/**": BADGES, "/api/here": ["./public/places/index.json"], "/api/more": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/sights.json", "./public/places/**/about/*.json"], "/api/mcp": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/edits.json"] },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: [
-          { key: "Content-Security-Policy", value: ["default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "font-src 'self'", `connect-src 'self' blob:${counts}${live}`, "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join("; ") },
+          { key: "Content-Security-Policy", value: ["default-src 'self'", `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`, "style-src 'self' 'unsafe-inline'", `img-src 'self' data: blob:${maps}`, "font-src 'self'", `connect-src 'self' blob:${counts}${live}${maps}`, "frame-ancestors 'none'", "base-uri 'self'", "form-action 'self'", "object-src 'none'"].join("; ") },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "Permissions-Policy", value: "microphone=(), camera=(), geolocation=(self)" },
