@@ -1,0 +1,182 @@
+{
+  "id": "us/brookline",
+  "name": "Brookline",
+  "region": "Massachusetts",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Brookline",
+      "region": "马萨诸塞州"
+    },
+    "es": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "fr": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "ja": {
+      "name": "Brookline",
+      "region": "マサチューセッツ州"
+    },
+    "de": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "pt": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "it": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "ko": {
+      "name": "Brookline",
+      "region": "매사추세츠"
+    },
+    "hi": {
+      "name": "Brookline",
+      "region": "मसाचुएट्स"
+    },
+    "pl": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "ru": {
+      "name": "Brookline",
+      "region": "Массачусетс"
+    },
+    "he": {
+      "name": "Brookline",
+      "region": "מסצ'וסטס"
+    },
+    "fi": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "ar": {
+      "name": "Brookline",
+      "region": "ماساتشوستس"
+    },
+    "id": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "tr": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "vi": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "ne": {
+      "name": "Brookline",
+      "region": "Massachusetts"
+    },
+    "th": {
+      "name": "บรุกไลน์",
+      "region": "รัฐแมสซาชูเซตส์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.3235,
+    -71.1415
+  ],
+  "reach": 3500,
+  "population": 63191,
+  "populationSource": "https://www.openstreetmap.org/relation/2306361",
+  "qualifies": "Brookline has about 63,191 people.",
+  "osm": "relation/2306361",
+  "wikidata": "Q49142",
+  "style": "newengland",
+  "maintainers": [
+    "davemitchell"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "photoSpots": {
+    "near": [
+      42.3422,
+      -71.1219
+    ],
+    "mid": [
+      42.338,
+      -71.126
+    ]
+  },
+  "counts": {
+    "mapped": 33365,
+    "drawn": 26000,
+    "recorded": 36,
+    "floors": 2244,
+    "guessed": 23720,
+    "sections": 1700,
+    "bridges": 166,
+    "trees": 44956,
+    "mappedTrees": 2624,
+    "canopy": 99487,
+    "measured": 24933,
+    "notMeasured": 1080
+  },
+  "relief": 74,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      42.3423,
+      -71.1218
+    ],
+    "facing": 318,
+    "distance": 230,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      42.34183,
+      -71.12155
+    ],
+    "facing": 345
+  },
+  "landmarks": [
+    {"id":"w29823727","name":"S. S. Pierce Building"},
+    {"id":"w29681045","name":"Coolidge Corner Theatre","wikidata":"Q5167460","names":{"zh":"柯立芝角戲院","es":"Coolidge Corner Theatre","fr":"Coolidge Corner Theatre","de":"Coolidge Corner Theatre"}},
+    {"id":"w29513106","name":"John F. Kennedy Birthplace","wikidata":"Q3181502","names":{"zh":"比尔街83号","fr":"John Fitzgerald Kennedy National Historic Site","ja":"ジョン・フィッツジェラルド・ケネディ国立史跡","de":"John Fitzgerald Kennedy National Historic Site","pt":"Sítio Histórico Nacional John Fitzgerald Kennedy","pl":"John Fitzgerald Kennedy National Historic Site","vi":"Địa danh Lịch sử Quốc gia John Fitzgerald Kennedy"}},
+    {"id":"w307368176","name":"Olmsted National Historic Site","wikidata":"Q5498250","names":{"zh":"弗雷德里克·奥尔姆斯特德国家历史遗址","fr":"Frederick Law Olmsted National Historic Site","de":"Frederick Law Olmsted National Historic Site","pt":"Frederick Law Olmsted National Historic Site","it":"Frederick Law Olmsted National Historic Site","hi":"फ़्रेडरिक लॉ ओल्मस्टेड राष्ट्रीय ऐतिहासिक स्थल","pl":"Frederick Law Olmsted National Historic Site","fi":"Frederick Law Olmsted National Historic Site","id":"Frederick Law Olmsted National Historic Site","vi":"Địa danh Lịch sử Quốc gia Frederick Law Olmsted"}},
+    {"id":"w29887963","name":"Larz Anderson Auto Museum","wikidata":"Q6492002","names":{"fr":"Musée des transports"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2021 laser scan"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2021 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

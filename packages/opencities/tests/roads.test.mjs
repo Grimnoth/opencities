@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { refreshRoads } from "../src/builder/refresh.mjs";
 import { simplify } from "../src/builder/geo.mjs";
-import { layOut, levels, settle } from "../src/builder/roads.mjs";
+import { layOut, levels, railsIn, settle } from "../src/builder/roads.mjs";
 import { clipLine } from "../src/builder/shapes.mjs";
 
 // Points are written in meters, and two roads join where they share one.
@@ -101,4 +101,15 @@ test("reading roads again keeps the cables of a bridge, and their color", async 
     assert.equal(now.deckColors?.at(-1), colors?.[1]);
     if (colors) assert.equal(now.deckColors.length, now.decks.length);
   }
+});
+
+test("two tracks on one viaduct stay level, clear the street beneath, and are too narrow to drive on", () => {
+  const track = (y, layer, bridge = "viaduct") => ({ ...way(undefined, [[-400, y], [400, y]]), tags: { railway: "rail", bridge, layer } });
+  const rails = railsIn([track(0, "1"), track(4.3, "2"), track(50, "0", "no"), way("primary", [[0, -900], [0, 900]])]);
+  assert.equal(rails.length, 2, "only raised tracks");
+  const r = solve([way("primary", [[0, -900], [0, 900]]), ...rails]), { decks, roads } = layOut(r, { wet: () => false, h: 4200, clip: clipLine, simplify });
+  assert.ok(heightNear(r, 0, 0) >= 6.5);
+  for (const x of [-200, 0, 200]) { const [a, b] = [0, 4.3].map((y) => Math.max(...r.V.map((v, i) => (Math.hypot(v.x - x, v.y - y) < 2 ? r.h[i] : 0)))); assert.ok(Math.abs(a - b) < 0.5, `${a} and ${b}`); }
+  assert.ok(decks.length === 2 && decks.every(([w]) => w < 4));
+  assert.ok(roads.every(([w]) => w > 0), "tracks on the ground aren't drawn as streets");
 });
