@@ -65,7 +65,8 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run tiles -- us/philadelphia us/camden` | Cut places into the tiles of the shared map, for the test page at `/shared-map`. Only needed when you work on the shared map |
 | `npm run ready -- us/portland` | Do everything a new or changed place needs before its pull request, and write the description. The site may be running already, or it starts it |
 | `npm run review -- 31` | For maintainers: prepare the review of a pull request, or of every one that only changes buildings with `npm run review -- buildings`. See [docs/reviewing.md](docs/reviewing.md) |
-| `npm run finish -- 31` | For the owner: merge a reviewed pull request, push, check the live pages and clean up |
+| `npm run finish -- 31` | For whoever may merge it: merge a reviewed pull request, push, check the live pages and clean up. See "Who can merge" in [docs/reviewing.md](docs/reviewing.md) |
+| `npm run thank -- 31 32` | For whoever merged by hand: thank the contributors, with links to their work and their certificates. `npm run finish` does it by itself. `--show` only prints the words |
 | `npm run tune -- it/rome tune.mp3` | For the owner: check a place's tune, put it in the music store and add it to the list |
 | `npm run check` | Check every place. Add `-- places/us/chicago` for one |
 | `npm test` | Run the tests |
@@ -90,6 +91,8 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `packages/opencities/src/builder` | Turns open map data into a place |
 | `packages/opencities/src/check.mjs` | The checks |
 | `site/` | opencities.dev (Next.js) |
+| `site/scripts/maps.mjs` | Sends each place's large files to file storage when opencities.dev is built, and only those that changed. It does nothing unless `MAPS_URL` is set, so forks, local copies and pull requests need no keys. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
+| `site/src/lib/github.ts` | Asks GitHub about claims and merged pull requests, for the site. It works without a token. opencities.dev sets `GITHUB_TOKEN`, which only reads public repositories, because GitHub answers few requests without one |
 | `site/src/lib/claims.ts` | Reads which places people are building now from the open issues and pull requests, for the search and the list of places |
 | `site/src/i18n/` | Every word on the site, one file per language |
 | `live/` | The small Cloudflare server that lets people who roam the same map see each other. `live/src/rules.ts` holds the message format, the limits and the list of emoji. See [live/README.md](live/README.md) |
@@ -412,6 +415,6 @@ Clean up as soon as your work is in `main` and its check on GitHub has passed. D
 
 1. **Check that it is closed.** GitHub closes it when it merges.
 2. **Check the live site.** The change should be there, and https://opencities.dev/contributors should list the pull request. That page updates itself, usually within an hour. For a single building or landmark model that affects nothing else, skip the look at the live page, but still check the contributors page.
-3. **Thank the contributor** in a comment on the pull request. Say what got better, with a link to see it live. List anything you changed while merging, and why. Link their certificate, at `/contributors/USERNAME/NUMBER`, and suggest one thing they could do next. Pull requests #17 and #18 are good examples.
+3. **Thank the contributor** in a comment on the pull request. `npm run finish` posts a short one by itself, and `npm run thank -- 31` does it after a merge by hand. To write your own, say what got better, with a link to see it live. List anything you changed while merging, and why. Link their certificate, at `/contributors/USERNAME/NUMBER`, and suggest one thing they could do next. Pull requests #17 and #18 are good examples.
 
 **Leave everything else alone.** Several people and agents may be working at once. Never remove a branch or worktree that has changes not in `main`, that a program is still using, or that someone else made. Tell the person you are helping about it instead. Never delete `main`, `.env.local` or another contributor's fork.
