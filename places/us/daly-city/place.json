@@ -89,8 +89,14 @@
   "osm": "relation/112271",
   "wikidata": "Q370925",
   "style": "city",
-  "maintainers": [],
-  "photos": null,
+  "maintainers": [
+    "Grimnoth"
+  ],
+  "photos": [
+    1500,
+    3450,
+    7875
+  ],
   "counts": {
     "mapped": 159179,
     "drawn": 40625,
@@ -118,6 +124,12 @@
       "license": "Various open licenses",
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
     }
   ]
 }
