@@ -387,7 +387,7 @@
   "privacy.github.shown": "Nazwa użytkownika i zdjęcie z GitHuba pojawiają się też na stronie współtwórców i na Twoim certyfikacie.",
   "privacy.fix": "Poprawianie i usuwanie",
   "privacy.fix.text": "Aby coś poprawić lub usunąć, <a>zgłoś to na GitHubie</a>.",
-  "privacy.fix.people": "Masz pytania o prywatność? Napisz na LinkedIn: <a>{a}</a>, <b>{b}</b> lub <c>{c}</c>.",
+  "privacy.fix.people": "Masz pytania o prywatność? Napisz na LinkedIn: <a>{a}</a>, <b>{b}</b>, <c>{c}</c> lub <d>{d}</d>.",
   "people.thanks": "Dziękujemy wszystkim, którzy pomagają budować Otwarte Miasta. <a>Dołącz do nich</a>.",
   "people.recent": "Najnowsze",
   "leaders": "Ranking",

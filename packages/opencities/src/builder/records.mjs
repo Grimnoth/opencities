@@ -17,6 +17,9 @@ export async function cityTrees(center, box) {
 /** Whether mountains stand inside this city, so it needs finer ground and the country around it. */
 export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 
+/** Whether this city's summits are raised to the heights on the map, as a park's are. */
+export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks);
+
 /** How far apart this city's ground heights are, in meters, where a cliff needs them closer than usual. */
 export const groundStep = (center) => cityAt(center)?.step ?? null;
 

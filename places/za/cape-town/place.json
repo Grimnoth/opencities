@@ -1,0 +1,205 @@
+{
+  "id": "za/cape-town",
+  "name": "Cape Town",
+  "region": "Western Cape",
+  "country": "South Africa",
+  "names": {
+    "zh": {
+      "name": "开普敦",
+      "region": "西開普省"
+    },
+    "es": {
+      "name": "Ciudad del Cabo",
+      "region": "El Cabo Occidental"
+    },
+    "fr": {
+      "name": "Le Cap",
+      "region": "Cap occidental"
+    },
+    "ja": {
+      "name": "ケープ タウン",
+      "region": "西ケープ州"
+    },
+    "de": {
+      "name": "Kapstadt",
+      "region": "Westkap"
+    },
+    "pt": {
+      "name": "Cidade do Cabo",
+      "region": "Cabo Ocidental"
+    },
+    "it": {
+      "name": "Città del Capo",
+      "region": "Provincia del Capo Occidentale"
+    },
+    "ko": {
+      "name": "케이프타운",
+      "region": "웨스턴케이프주"
+    },
+    "hi": {
+      "name": "केपटाउन",
+      "region": "पश्चिमी केप प्रान्त"
+    },
+    "pl": {
+      "name": "Kapsztad",
+      "region": "Prowincja Przylądkowa Zachodnia"
+    },
+    "ru": {
+      "name": "Кейптаун",
+      "region": "Западно-Капская провинция"
+    },
+    "he": {
+      "name": "קייפטאון",
+      "region": "הכף המערבי"
+    },
+    "fi": {
+      "name": "Kapkaupunki",
+      "region": "Länsi-Kap"
+    },
+    "ar": {
+      "name": "كيب تون",
+      "region": "كيب الغربية"
+    },
+    "id": {
+      "name": "Cape Town",
+      "region": "Western Cape"
+    },
+    "tr": {
+      "name": "Cape Town",
+      "region": "Batı Kap"
+    },
+    "vi": {
+      "name": "Cape Town",
+      "region": "Tây Cape"
+    },
+    "ne": {
+      "name": "केप टाउन",
+      "region": "Western Cape"
+    },
+    "th": {
+      "name": "เคปทาวน์",
+      "region": "จังหวัดเวสเทิร์นเคป"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -33.928,
+    18.42
+  ],
+  "reach": 5500,
+  "population": 3740026,
+  "populationSource": "https://www.openstreetmap.org/node/32675806",
+  "qualifies": "Cape Town has about 3,740,026 people.",
+  "osm": "relation/79604",
+  "wikidata": "Q5465",
+  "style": "cape-town",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 25789,
+    "drawn": 28234,
+    "recorded": 146,
+    "floors": 8958,
+    "guessed": 19130,
+    "sections": 956,
+    "bridges": 484,
+    "trees": 54420,
+    "mappedTrees": 2956
+  },
+  "relief": 926,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      -33.9405,
+      18.411
+    ],
+    "facing": 200,
+    "distance": 4200,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      -33.92443,
+      18.42485
+    ],
+    "facing": 222,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {"id":"w112264998","name":"Table Mountain","wikidata":"Q213360","shape":[{"ends":[[-33.9578,18.4142],[-33.9578,18.4166]],"width":100,"low":400,"high":740},{"ends":[[-33.9612,18.414],[-33.9614,18.4202]],"width":140,"low":550,"high":900},{"ends":[[-33.957,18.406],[-33.9592,18.4103]],"width":140,"low":550,"high":900},{"ends":[[-33.9592,18.4103],[-33.9612,18.414]],"width":140,"low":550,"high":900},{"ends":[[-33.9614,18.4202],[-33.96,18.4225]],"width":140,"low":550,"high":900},{"ends":[[-33.96,18.4225],[-33.9597,18.4262]],"width":140,"low":550,"high":900},{"ends":[[-33.9597,18.4262],[-33.9606,18.43]],"width":140,"low":550,"high":900},{"ends":[[-33.955,18.4062],[-33.9573,18.413]],"width":200,"low":300,"high":690},{"ends":[[-33.9573,18.413],[-33.9594,18.416]],"width":200,"low":300,"high":690},{"ends":[[-33.9594,18.416],[-33.9594,18.4205]],"width":200,"low":300,"high":690},{"ends":[[-33.9594,18.4205],[-33.9582,18.4255]],"width":200,"low":300,"high":690},{"ends":[[-33.9565,18.4032],[-33.9585,18.401]],"width":140,"low":550,"high":900},{"ends":[[-33.9585,18.401],[-33.962,18.4036]],"width":140,"low":550,"high":900}],"names":{"zh":"桌山","es":"Montaña de la Mesa","fr":"Montagne de la Table","ja":"テーブル・マウンテン","de":"Tafelberg","pt":"Tábua do Cabo","it":"Montagna della Tavola","ko":"테이블산","hi":"टेबल माउंटन","pl":"Góra Stołowa","ru":"Столовая гора","he":"הר השולחן","fi":"Pöytävuori","ar":"جبل تيبل","id":"Gunung Meja","tr":"Tafelberg","vi":"Núi Bàn","ne":"टेबल हिमाल","th":"ภูเขาโต๊ะ"}},
+    {"id":"r57263","name":"Castle of Good Hope","wikidata":"Q1049562","names":{"zh":"好望堡","es":"Castillo de Buena Esperanza","fr":"Fort de Bonne-Espérance","ja":"キャッスル・オブ・グッドホープ","de":"Castle of Good Hope","pt":"Castelo da Boa Esperança","it":"Castello di Buona Speranza","pl":"Zamek Dobrej Nadziei","ru":"Крепость Доброй Надежды","fi":"Hyväntoivon linna","ar":"قلعة الرجاء الصالح"}},
+    {"id":"w158441581","name":"V&A Waterfront Clock Tower","wikidata":"Q55634395","names":{}},
+    {"id":"w885400249","name":"Auwal Mosque","wikidata":"Q4026797","names":{"fr":"Auwal Mosque","de":"Auwal-Moschee","ru":"Авваль","ar":"المسجد الأول","id":"Masjid Auwal"}},
+    {"id":"w1524822758","name":"Cape Town City Hall","wikidata":"Q4817466","names":{"zh":"开普敦市政厅","es":"Palacio consistorial de Ciudad del Cabo","de":"Cape Town City Hall","it":"Municipio di Città del Capo","pl":"Ratusz w Kapsztadzie","ru":"Кейптаунская ратуша","fi":"Kapkaupungin kaupungintalo","id":"Balai Kota Cape Town"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights on the mountain, along the water and beyond the map"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights in the city, below about 100 m"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/57263",
+      "used": "Shape of Castle of Good Hope"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1524822758",
+      "used": "Shape of Cape Town City Hall"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/158441581",
+      "used": "Shape of V&A Waterfront Clock Tower"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/885400249",
+      "used": "Shape of Auwal Mosque"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/626140250",
+      "used": "Shape of DHL Stadium"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}
