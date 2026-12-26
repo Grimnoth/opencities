@@ -20,8 +20,8 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 | Who | What they merge |
 | --- | --- |
-| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`) and **Rafael** (`kovashikawa`) | Buildings and cities |
-| **William** (`william-wei-zhu`) | Everything, and he alone decides about the whole site, licenses, privacy, secrets and costs |
+| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`) and **Rafael** (`kovashikawa`) | Buildings and cities, and shared changes when the recommendation is very clear |
+| **William** (`william-wei-zhu`) | Everything. Close calls about the whole site go to him, and he alone decides about licenses, privacy, secrets, costs and who may merge |
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others.
@@ -38,16 +38,17 @@ GitHub can't tell these kinds of change apart, so it lets all four push to `main
 
 ## What you can decide yourself
 
-**Decide as much as you can, and go with your own recommendation.** Contributors shouldn't wait for an answer that you can give. These rules come from questions that reviewers asked William, so the same ones don't have to wait again.
+**Decide as much as you can, and go with your own recommendation.** When it is very clear, act on it without waiting for William, also for a change to the whole site. When it is a close call, bring it to him with what you suggest. Contributors shouldn't wait for an answer that you can give. These rules come from questions that reviewers asked William, so the same ones don't have to wait again.
 
 **Shared code**
 
-- **Merge it with the city** when all three are true: every live city stays the same until it is built again, you read every changed line, and a test covers it. A style or an option that only the new city uses needs no test. Name the shared change in the thank-you. Examples: cars that follow one-way streets (#134), and where trees stand on wide town maps (#160).
+- **Merge it with the city** when all three are true: every live city stays the same until it is built again, you read every changed line, and a test covers it. A style or an option that only the new city uses needs no test. Name the shared change in the thank-you. Examples: trees that stay off sports pitches (#134), and where trees stand on wide town maps (#160).
 - **A small change that live cities feel now** is yours to merge too, when the full review passes, you compared at least one other live city before and after, nothing there looks or works worse, and it opens as fast as before. Say in the thank-you what changed for every city. Examples: how people walk inside a courtyard (#129), and faster floors in sunken squares (#174).
 - **Speed matters most.** A place that gets much more detail may open a little later, within every limit. A shared change may not make the other cities slower. If one speed run fails, follow "Do each thing once" before you decide.
 - **When two pull requests do the same thing,** compare them, keep the one that is faster and works for more cities, and tell both contributors why.
-- **Ask William** about a new feature or a new look for every city, a new dependency, a cost or a large download, a shared change that makes other cities slower, and anything that you can't decide. Example: a new package for reading scans (#131).
-- **Split large engine work without asking.** When a city brings more than about 200 new lines in `packages/opencities/src/engine/`, ask the contributor to open a pull request for the city first, and one for the engine part, which William decides. Examples: Las Vegas (#97) and Copenhagen (#149).
+- **It is very clear** when the full review passes, it opens as fast as before in other cities, nothing on the live site gets worse, and it can be undone by reverting one merge. If one of these is missing, or two reviewers disagree, it is a close call.
+- **Always ask William** about a new dependency, a cost or a large download, a license, privacy, secrets, and taking away something people use. Example: a new package for reading scans (#131).
+- **Split large engine work without asking.** When a city brings more than about 200 new lines in `packages/opencities/src/engine/`, ask the contributor to open a pull request for the city first, and one for the engine part, which gets its own review as a change to the whole site. Examples: Las Vegas (#97) and Copenhagen (#149).
 
 **Copyright and names**
 
@@ -65,7 +66,7 @@ Decide which kind it is before you start, because each has its own review.
 | --- | --- | --- |
 | **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | The fast lane below. No speed test, no live check and two pictures. Several are reviewed and merged together. A cloud session can do it |
 | **A city** | A new place, or a large change to one | The full checklist. One pull request in one session at a time. A cloud session can do it |
-| **The whole site** | Code, or anything else that other places can feel | William approves each one, except the small changes in "What you can decide yourself". Never review or merge it in a cloud session |
+| **The whole site** | Code, or anything else that other places can feel | The full checklist, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says, and bring William the close calls. Never review or merge it in a cloud session |
 
 When in doubt, take the slower kind.
 
@@ -77,7 +78,7 @@ When in doubt, take the slower kind.
 
 The report starts with what needs a person:
 
-- **Shared by every city:** changes that other places can feel. "What you can decide yourself" says which ones you may merge. For the others, give a recommendation and ask William first. Follow every function that a changed call reaches, because no check builds the other cities again
+- **Shared by every city:** changes that other places can feel. "What you can decide yourself" says which ones you may merge. For a close call, give a recommendation and ask William first. Follow every function that a changed call reaches, because no check builds the other cities again
 - **Phone numbers and email addresses** that mappers typed into a name, an address or a website
 - **One sheet** with all the pictures, `sheet.jpg`
 
