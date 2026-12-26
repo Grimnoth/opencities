@@ -14,7 +14,7 @@ export const GREEN = 11, YELLOW = 14, ROUND = 28;
 export const lightAt = (round: number, first: boolean) => { const t = (round + (first ? 0 : ROUND / 2)) % ROUND; return t < GREEN ? "green" : t < YELLOW ? "yellow" : "red"; };
 
 /** The countries that drive on the left, by the code a place's id starts with. */
-const LEFT = new Set("ag au bb bd bm bn bs bt bw cy dm fj gb gd gg gy hk ie im in jm je jp ke ki kn ky lc lk ls mo mt mu mv mw my mz na np nz pg pk sb sc sg sr sz tc th tl to tt tv tz ug vc vg vi ws za zm zw".split(" "));
+const LEFT = new Set("ag ai au bb bd bm bn bs bt bw cc ck cx cy dm fj fk gb gd gg gy hk id ie im in jm je jp ke ki kn ky lc lk ls mo ms mt mu mv mw my mz na nf np nr nu nz pg pk pn sb sc sg sh sr sz tc th tk tl to tt tv tz ug vc vg vi ws za zm zw".split(" "));
 export const drivesLeft = (id: string) => LEFT.has(id.split("/")[0]);
 
 /** Joins pieces of the same street end to end, so cars can follow it. The map often splits a street at every crossing. */

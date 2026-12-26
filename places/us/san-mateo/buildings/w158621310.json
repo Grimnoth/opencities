@@ -1,0 +1,334 @@
+{
+  "id": "w158621310",
+  "name": "Hillsdale Shopping Center",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 14.6,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/158621310",
+    "https://commons.wikimedia.org/wiki/File:Hillsdale_Shopping_Center_-_exterior_1_2022-12-04.jpeg"
+  ],
+  "notes": "The main roof, the low part in the north and the raised roofs over the walkways were measured from the 2023 USGS laser scan. This is the middle of the mall. The big stores around it are buildings of their own on the map. Roof equipment is left out. Colors follow a photo on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5361402,
+          -122.2998321
+        ],
+        [
+          37.5366569,
+          -122.2991185
+        ],
+        [
+          37.5371239,
+          -122.2996563
+        ],
+        [
+          37.5370167,
+          -122.2998044
+        ],
+        [
+          37.5375865,
+          -122.3004605
+        ],
+        [
+          37.537807,
+          -122.300156
+        ],
+        [
+          37.5378654,
+          -122.3002232
+        ],
+        [
+          37.5378957,
+          -122.3001814
+        ],
+        [
+          37.5381365,
+          -122.3004587
+        ],
+        [
+          37.5380765,
+          -122.3005415
+        ],
+        [
+          37.5380208,
+          -122.3004774
+        ],
+        [
+          37.537936,
+          -122.3005945
+        ],
+        [
+          37.5382949,
+          -122.3010077
+        ],
+        [
+          37.5379193,
+          -122.3015264
+        ],
+        [
+          37.5373223,
+          -122.3008389
+        ],
+        [
+          37.537183,
+          -122.3010313
+        ]
+      ],
+      "top": 11.6,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5382949,
+          -122.3010077
+        ],
+        [
+          37.537936,
+          -122.3005945
+        ],
+        [
+          37.5380208,
+          -122.3004774
+        ],
+        [
+          37.5380765,
+          -122.3005415
+        ],
+        [
+          37.5381365,
+          -122.3004587
+        ],
+        [
+          37.5384397,
+          -122.3008078
+        ]
+      ],
+      "top": 5.9,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5380936,
+          -122.3012622
+        ],
+        [
+          37.5379231,
+          -122.3010659
+        ],
+        [
+          37.5380243,
+          -122.3009262
+        ],
+        [
+          37.5381947,
+          -122.3011225
+        ]
+      ],
+      "base": 11.6,
+      "top": 14,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5377148,
+          -122.3012863
+        ],
+        [
+          37.5376047,
+          -122.3011595
+        ],
+        [
+          37.5378876,
+          -122.3007689
+        ],
+        [
+          37.5379977,
+          -122.3008957
+        ]
+      ],
+      "base": 11.6,
+      "top": 14.4,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5377466,
+          -122.3008627
+        ],
+        [
+          37.5375317,
+          -122.3006152
+        ],
+        [
+          37.5376329,
+          -122.3004755
+        ],
+        [
+          37.5378478,
+          -122.300723
+        ]
+      ],
+      "base": 11.6,
+      "top": 14,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5374899,
+          -122.3005671
+        ],
+        [
+          37.5373327,
+          -122.3003861
+        ],
+        [
+          37.537389,
+          -122.3003083
+        ],
+        [
+          37.5375463,
+          -122.3004893
+        ]
+      ],
+      "base": 11.6,
+      "top": 13.8,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5372467,
+          -122.300399
+        ],
+        [
+          37.5370828,
+          -122.3002103
+        ],
+        [
+          37.5372119,
+          -122.3000321
+        ],
+        [
+          37.5373757,
+          -122.3002208
+        ]
+      ],
+      "base": 11.6,
+      "top": 13.9,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5369946,
+          -122.3002314
+        ],
+        [
+          37.5367319,
+          -122.2999289
+        ],
+        [
+          37.5368324,
+          -122.29979
+        ],
+        [
+          37.5370951,
+          -122.3000925
+        ]
+      ],
+      "base": 11.6,
+      "top": 14.1,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5366454,
+          -122.2999475
+        ],
+        [
+          37.5363801,
+          -122.2996419
+        ],
+        [
+          37.5364813,
+          -122.2995022
+        ],
+        [
+          37.5367466,
+          -122.2998078
+        ]
+      ],
+      "base": 11.6,
+      "top": 14.1,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    },
+    {
+      "outline": [
+        [
+          37.5373082,
+          -122.3008181
+        ],
+        [
+          37.5372439,
+          -122.300744
+        ],
+        [
+          37.5372941,
+          -122.3006745
+        ],
+        [
+          37.5373585,
+          -122.3007486
+        ]
+      ],
+      "base": 11.6,
+      "top": 14.6,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d3d2cd",
+      "roofColor": "#bdbbb4"
+    }
+  ]
+}

@@ -10,7 +10,7 @@ import { extname, join } from "node:path";
 import { AwsClient } from "aws4fetch";
 
 /** The site's own pages read the other files, so those stay. */
-const LARGE = /^(squares\/.+|near\/.+|scene\.json|street\.json|trees\.bin|(near|mid|far|beyond)(-small|-first)?\.webp)$/;
+const LARGE = /^(squares\/.+|near\/.+|scene\.json|street\.json|trees\.bin|christmas\.json|(near|mid|far|beyond)(-small|-first)?\.webp)$/;
 export const isLarge = (name) => LARGE.test(name);
 const TYPES = { ".json": "application/json", ".webp": "image/webp", ".bin": "application/octet-stream" };
 const AT_ONCE = 32, TRIES = 4;
