@@ -89,6 +89,12 @@
       "license": "MIT",
       "url": "https://github.com/terminum-labs/boris-bikes",
       "used": "Shapes of 30 landmarks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "Open Government Licence v3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "used": "Shape of The Oval"
     }
   ],
   "walk": {
