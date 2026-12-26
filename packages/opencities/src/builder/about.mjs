@@ -12,7 +12,7 @@ import { namesOf as namesIn } from "./places.mjs";
 export const PIECES = 64;
 export const pieceOf = (id) => Number(id.slice(-6).replace(/\D/g, "")) % PIECES;
 
-const web = (v) => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) && !CLOSED.test(u.hostname) ? u.href : undefined; } catch { return undefined; } };
+const web = (v) => { try { const u = new URL(v); return /^https?:$/.test(u.protocol) && !u.username && !CLOSED.test(u.hostname) ? u.href : undefined; } catch { return undefined; } };
 const tidy = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined && !(Array.isArray(v) && !v.length)));
 
 /** Someone's house. Its address isn't shown. */

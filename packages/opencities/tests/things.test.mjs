@@ -16,6 +16,14 @@ test("a trunk stops someone, who can walk around it, and jump over it", () => {
   assert.ok(at.z > 2, `${at.z}`);
   assert.equal(things.push({ x: 0, y: 6, z: 0 }, 0.35, 1.8), false);
 });
+test("a palm's trunk is thin and reaches its leaves", () => {
+  const things = thingsOf(flat, none);
+  // A palm 10 meters tall, which trees.bin keeps as 3100.
+  things.plant(new Int16Array([0, 0, 3100]));
+  assert.equal(things.push({ x: 0.55, y: 0, z: 0 }, 0.35, 1.8), false);
+  assert.equal(things.push({ x: 0.1, y: 7, z: 0 }, 0.35, 1.8), true);
+  assert.equal(things.push({ x: 0.1, y: 9, z: 0 }, 0.35, 1.8), false);
+});
 test("a tree recorded in the middle of a road isn't in the way", () => {
   const things = thingsOf(flat, roadsOf([[12, -200, 0, 200, 0]]));
   things.plant(new Int16Array([0, 0, 100, 0, 30, 100]));
