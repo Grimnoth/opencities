@@ -1,0 +1,64 @@
+{
+  "id": "w271114478",
+  "name": "Monteagle Medical Office Building",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 34,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 65 m"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+    "https://www.openstreetmap.org/way/271114478"
+  ],
+  "notes": "The map records 65 m. The highest point the 2023 USGS laser scan saw here is about 34 m above the ground, rounded. The outline is the map's, drawn as one flat block. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.746625,
+          -122.4208034
+        ],
+        [
+          37.7465846,
+          -122.4208034
+        ],
+        [
+          37.7465981,
+          -122.4204345
+        ],
+        [
+          37.7468182,
+          -122.4204515
+        ],
+        [
+          37.7468272,
+          -122.4203266
+        ],
+        [
+          37.7469215,
+          -122.4203323
+        ],
+        [
+          37.7469125,
+          -122.420565
+        ],
+        [
+          37.7468586,
+          -122.4205593
+        ],
+        [
+          37.7468451,
+          -122.4208261
+        ]
+      ],
+      "top": 34,
+      "roof": "flat",
+      "wall": "#cdc6b8",
+      "windows": "separate"
+    }
+  ]
+}

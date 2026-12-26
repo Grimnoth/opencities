@@ -1,0 +1,98 @@
+{
+  "id": "w389543170",
+  "name": "Old Colma Depot",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 5,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/389543170",
+    "https://commons.wikimedia.org/wiki/File:SP_Colma_station,_March_2018.JPG",
+    "https://commons.wikimedia.org/wiki/File:Colma_depot_building.jpg"
+  ],
+  "notes": "The pitched roof and its wide eaves were measured from the 2023 USGS laser scan. The scan shows the roof about 2 m farther north-east than the map's outline, and it is followed. The walls stand 0.9 m inside the eaves, and the stove pipe's thickness is estimated. Colors follow photos on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.682241,
+          -122.4562655
+        ],
+        [
+          37.68217,
+          -122.4561329
+        ],
+        [
+          37.6822213,
+          -122.456089
+        ],
+        [
+          37.6822923,
+          -122.4562215
+        ]
+      ],
+      "top": 3,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#d8b45a",
+      "roofColor": "#66716a"
+    },
+    {
+      "outline": [
+        [
+          37.6822388,
+          -122.4562796
+        ],
+        [
+          37.6821588,
+          -122.4561302
+        ],
+        [
+          37.6822235,
+          -122.4560748
+        ],
+        [
+          37.6823036,
+          -122.4562243
+        ]
+      ],
+      "base": 2.9,
+      "top": 4.9,
+      "roof": "gable",
+      "roofHeight": 1.9,
+      "windows": "none",
+      "wall": "#d8b45a",
+      "roofColor": "#66716a"
+    },
+    {
+      "outline": [
+        [
+          37.6822047,
+          -122.4561855
+        ],
+        [
+          37.6822017,
+          -122.4561799
+        ],
+        [
+          37.6822061,
+          -122.456176
+        ],
+        [
+          37.6822091,
+          -122.4561817
+        ]
+      ],
+      "base": 3.3,
+      "top": 5,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#8b8d8c"
+    }
+  ]
+}

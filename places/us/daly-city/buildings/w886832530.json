@@ -1,0 +1,165 @@
+{
+  "id": "w886832530",
+  "name": "Daly City History Museum",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 5.9,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/886832530",
+    "https://dalycityhistorymuseum.org/pages/about.html"
+  ],
+  "notes": "The height was measured from the 2023 USGS laser scan, and the outline is the map's. The four pilasters and the door follow the photo on the museum's own site, and their sizes are estimated. The sign is not drawn.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.7051697,
+          -122.461731
+        ],
+        [
+          37.7052828,
+          -122.4616283
+        ],
+        [
+          37.7053321,
+          -122.4617149
+        ],
+        [
+          37.705219,
+          -122.4618176
+        ]
+      ],
+      "top": 5.9,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#d8cabf",
+      "roofColor": "#b5afa6"
+    },
+    {
+      "outline": [
+        [
+          37.7052229,
+          -122.4618127
+        ],
+        [
+          37.705228,
+          -122.4618081
+        ],
+        [
+          37.7052298,
+          -122.4618113
+        ],
+        [
+          37.7052247,
+          -122.461816
+        ]
+      ],
+      "top": 4.7,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#a9bbb9"
+    },
+    {
+      "outline": [
+        [
+          37.7052572,
+          -122.4617816
+        ],
+        [
+          37.7052623,
+          -122.461777
+        ],
+        [
+          37.7052641,
+          -122.4617802
+        ],
+        [
+          37.705259,
+          -122.4617848
+        ]
+      ],
+      "top": 4.7,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#a9bbb9"
+    },
+    {
+      "outline": [
+        [
+          37.7052878,
+          -122.4617538
+        ],
+        [
+          37.7052929,
+          -122.4617491
+        ],
+        [
+          37.7052947,
+          -122.4617524
+        ],
+        [
+          37.7052896,
+          -122.461757
+        ]
+      ],
+      "top": 4.7,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#a9bbb9"
+    },
+    {
+      "outline": [
+        [
+          37.7053221,
+          -122.4617226
+        ],
+        [
+          37.7053272,
+          -122.461718
+        ],
+        [
+          37.705329,
+          -122.4617212
+        ],
+        [
+          37.7053239,
+          -122.4617259
+        ]
+      ],
+      "top": 4.7,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#a9bbb9"
+    },
+    {
+      "outline": [
+        [
+          37.7052692,
+          -122.4617707
+        ],
+        [
+          37.7052809,
+          -122.4617601
+        ],
+        [
+          37.7052822,
+          -122.4617624
+        ],
+        [
+          37.7052705,
+          -122.461773
+        ]
+      ],
+      "top": 2.3,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#6e3a38"
+    }
+  ]
+}
