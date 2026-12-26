@@ -24,4 +24,6 @@ It is off until you set it up, so forks connect to nothing.
 2. Run `npx wrangler login`, then `npm run deploy -w opencities-live`.
 3. Set `NEXT_PUBLIC_LIVE_URL` to the address it prints, starting with `wss://`, and build the site again.
 
+On opencities.dev, `.github/workflows/deploy-live.yml` tests and deploys it whenever it changes on `main`.
+
 To turn it off, remove that variable and build again.

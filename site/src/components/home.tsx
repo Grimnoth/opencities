@@ -18,7 +18,7 @@ import { badgeOf, landmarkIn, nextOf, seenOf } from "@/lib/tour";
 import { type Burst, Confetti } from "./confetti";
 import { Cheer, progress, TourButton, TourNext, useProgress } from "./tour";
 import { Walk, WalkButton, VR } from "./walk";
-import { ClickHint, JumpHint, Spot, useGuide } from "./guide";
+import { ClickHint, FreeHint, JumpHint, Spot, useGuide } from "./guide";
 import { type Sky, TimeOfDay, Weather } from "./weather";
 import { useHeadset } from "@/lib/headset";
 import { type Invited, invitedTo, joinRoom } from "@/lib/live";
@@ -71,7 +71,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   const stroll = (to: "walk" | null) => { if (!to) { setStop(null); setArrive(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
     setWalk(to);
   };
-  // The first hints: the roam button, then jumping, then a building.
+  // The first hints: the roam button, then jumping, then a building, then the city is theirs.
   const [guide, setGuide] = useGuide(), guideNow = useRef(guide), roam = useRef<HTMLDivElement>(null);
   guideNow.current = guide;
   useEffect(() => { if (walk === "walk" && (guide === "roam" || guide === "wait")) setGuide("jump"); }, [walk, guide, setGuide]);
@@ -227,7 +227,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
       const same = Boolean(p) && p!.type !== "business" && p!.id === had.current;
       setPicked(p);
       if (p) setBoarding(false);
-      if (p && guideNow.current === "click") setGuide(null);
+      if (p && guideNow.current === "click") setGuide("free");
       // Clicking empty ground changes the page only if it closes a building.
       if (p || had.current !== null) changed.current(idNow.current, { building: p && p.type !== "business" ? p.id : undefined });
       had.current = p ? (p.type === "business" ? "" : p.id) : null;
@@ -358,7 +358,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           {/* Hidden while a globe shows, so only one 3D view runs at a time. */}
           <div ref={box} onPointerDown={(e) => { if (e.pointerType === "touch") setHint(!e.isPrimary ? "done" : hint === "new" ? "shown" : hint); }} className={away ? "hidden" : "absolute inset-0 isolate"} />
           {arrived && <p role="status" className="pointer-events-none absolute inset-x-3 top-[22%] z-20 mx-auto w-fit glass rounded-lg px-6 py-3 text-center text-3xl font-semibold tracking-tight max-lg:top-[30%] max-lg:px-4 max-lg:py-2 max-lg:text-lg">{arrived}</p>}
-          {walk && <Walk key={roamed} places={places} area={area?.id ?? id} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide === "jump" || guide === "click"} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} arrive={arrive} onSwap={swap} headset={headset} vrSlot={vrSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (!to && walk === "walk") settled.current = true; stroll(to); }} />}
+          {walk && <Walk key={roamed} places={places} area={area?.id ?? id} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} arrive={arrive} onSwap={swap} headset={headset} vrSlot={vrSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (!to && walk === "walk") settled.current = true; stroll(to); }} />}
           {note && !walk && <p role="status" className="pointer-events-none absolute inset-x-3 bottom-10 z-10 mx-auto w-fit glass rounded-lg px-3.5 py-2 text-center text-[15px] leading-snug">{note.place ? t("near.found", { place: note.place }) : t("near.failed")}</p>}
           {hint === "shown" && !note && !cheer && !tileError && <p role="note" className="pointer-events-none absolute inset-x-3 bottom-10 mx-auto w-fit glass rounded-lg px-3.5 py-2 text-center text-[15px] leading-snug">{t("map.tilt2")}<br />{t("map.twist")}</p>}
           {state !== "ready" && <div className="pointer-events-none absolute inset-x-6 top-1/2 grid justify-items-center gap-2 text-center text-white">
@@ -377,6 +377,8 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           {state === "ready" && !world && !worn && <TourButton key={tour.id} city={city} roaming={walk === "walk"} place={tour.id} stops={tour.stops} aim={aim} onAim={lead} onAgain={() => { progress.again(tour.id, tour.stops ?? []); city.current?.restart(); settled.current = false; setAim(null); setCheer(null); }} onBadge={() => setParty({ id: tour.id, fresh: false })} />}
           <JumpHint show={guide === "jump" && walk === "walk" && !worn} onSkip={() => setGuide(null)} />
           <ClickHint show={guide === "click" && walk === "walk" && !worn && !reading} city={city} onSkip={() => setGuide(null)} />
+          {/* On a phone the building's page covers the city, so it waits until that is closed. */}
+          <FreeHint show={guide === "free" && walk === "walk" && !worn && (wide || !reading)} onDone={() => setGuide(null)} />
           {cheer && walk === "walk" && <Cheer {...cheer} next={reading ? undefined : cheer.next} onNext={lead} />}
           <div className={`absolute top-3 right-3 glass grid rounded-lg ${walk === "walk" ? "z-30 max-lg:flex max-lg:max-w-[calc(100%-5rem)] max-lg:flex-wrap" : `z-30 ${folded === false ? "short:grid-cols-2" : ""}`}`}>
             {/* It stays in the corner, so folding and opening happen in the same spot. */}

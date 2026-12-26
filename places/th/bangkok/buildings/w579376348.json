@@ -1,0 +1,21 @@
+{
+  "id": "w579376348",
+  "name": "Rosewood Bangkok",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 154.4,
+      "source": "https://www.skyscrapercenter.com/building/rosewood-bangkok-hotel/24066",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/579376348",
+    "https://www.skyscrapercenter.com/building/rosewood-bangkok-hotel/24066"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7433412, 100.5488262], [13.7437747, 100.5489095], [13.743729, 100.5491618], [13.7432955, 100.5490786]], "top": 149.4, "windows": "glass", "wall": "#b3b4b0", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7433955, 100.5488732], [13.7437076, 100.5489332], [13.7436747, 100.5491148], [13.7433626, 100.5490549]], "base": 149.4, "top": 154.4, "windows": "none", "wall": "#b3b4b0", "roofColor": "#9b9d9b"}
+  ]
+}

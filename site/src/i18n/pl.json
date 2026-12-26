@@ -135,6 +135,7 @@
   "guide.touch": "Przesuń drążek, aby się poruszać, a potem dotknij {jump}",
   "guide.click": "Teraz kliknij budynek, aby poznać jego historię",
   "guide.tap": "Teraz dotknij budynku, aby poznać jego historię",
+  "guide.free": "Teraz zwiedzaj miasto po swojemu",
   "guide.skip": "Pomiń",
   "shop.open": "Otwarte do {time}",
   "shop.closed": "Zamknięte, otwarcie o {time}",

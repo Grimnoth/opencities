@@ -131,6 +131,7 @@
   "guide.touch": "Schieb den Stick, um dich zu bewegen, und tippe dann auf {jump}",
   "guide.click": "Klick jetzt auf ein Gebäude, um seine Geschichte zu sehen",
   "guide.tap": "Tippe jetzt auf ein Gebäude, um seine Geschichte zu sehen",
+  "guide.free": "Jetzt kannst du die Stadt auf eigene Faust erkunden",
   "guide.skip": "Überspringen",
   "shop.open": "Geöffnet bis {time}",
   "shop.closed": "Geschlossen, öffnet um {time}",

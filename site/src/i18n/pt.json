@@ -131,6 +131,7 @@
   "guide.touch": "Empurre o direcional para se mover e depois toque em {jump}",
   "guide.click": "Agora clique em um prédio para ver sua história",
   "guide.tap": "Agora toque em um prédio para ver sua história",
+  "guide.free": "Agora explore a cidade como quiser",
   "guide.skip": "Pular",
   "shop.open": "Aberto até {time}",
   "shop.closed": "Fechado, abre às {time}",

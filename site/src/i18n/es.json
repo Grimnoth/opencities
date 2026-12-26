@@ -131,6 +131,7 @@
   "guide.touch": "Empuja la palanca para moverte y luego toca {jump}",
   "guide.click": "Ahora haz clic en un edificio para ver su historia",
   "guide.tap": "Ahora toca un edificio para ver su historia",
+  "guide.free": "Ahora explora la ciudad a tu aire",
   "guide.skip": "Omitir",
   "shop.open": "Abierto hasta: {time}",
   "shop.closed": "Cerrado, abre: {time}",

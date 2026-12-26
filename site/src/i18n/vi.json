@@ -131,6 +131,7 @@
   "guide.touch": "Đẩy cần để di chuyển, rồi chạm {jump}",
   "guide.click": "Giờ hãy nhấp vào một tòa nhà để xem câu chuyện của nó",
   "guide.tap": "Giờ hãy chạm vào một tòa nhà để xem câu chuyện của nó",
+  "guide.free": "Giờ hãy tự do khám phá thành phố",
   "guide.skip": "Bỏ qua",
   "shop.open": "Mở cửa đến {time}",
   "shop.closed": "Đã đóng cửa, mở lúc {time}",

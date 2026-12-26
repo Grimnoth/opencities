@@ -131,6 +131,7 @@
   "guide.touch": "Liiku työntämällä sauvaa ja napauta sitten {jump}",
   "guide.click": "Napsauta nyt rakennusta, niin näet sen tarinan",
   "guide.tap": "Napauta nyt rakennusta, niin näet sen tarinan",
+  "guide.free": "Nyt voit tutkia kaupunkia omaan tahtiisi",
   "guide.skip": "Ohita",
   "shop.open": "Avoinna klo {time} asti",
   "shop.closed": "Suljettu, avataan klo {time}",

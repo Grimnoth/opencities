@@ -3,8 +3,8 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 import type { CityView } from "opencities/engine";
 import { useText } from "./text";
 
-/** The first hints: the roam button, then jumping, then a building. `wait` is between the first and the second, with nothing to show. */
-export type Step = "roam" | "wait" | "jump" | "click";
+/** The first hints: the roam button, then jumping, then a building, then a word that the rest is up to them. `wait` is between the first and the second, with nothing to show. */
+export type Step = "roam" | "wait" | "jump" | "click" | "free";
 const KEY = "opencities-guide", AVATAR = "opencities-avatar";
 
 /** Which hint a first-time visitor is at. Shown once on each device, and never to someone who has roamed before. */
@@ -92,6 +92,19 @@ export function JumpHint({ show, onSkip }: { show: boolean; onSkip: () => void }
         </div>
         <Skip onSkip={onSkip} />
       </div>
+    </div>
+  );
+}
+
+/** Says that the hints are over. It goes away by itself. */
+export function FreeHint({ show, onDone }: { show: boolean; onDone: () => void }) {
+  const { t } = useText(), [here, clear] = useFade(show), done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => { if (!show) return; const t = setTimeout(() => done.current(), 5000); return () => clearTimeout(t); }, [show]);
+  if (!here) return null;
+  return (
+    <div className={`pointer-events-none absolute inset-x-3 bottom-32 z-40 flex justify-center transition-opacity duration-300 motion-reduce:transition-none pointer-coarse:bottom-50 landscape:pointer-coarse:bottom-36 ${clear ? "opacity-100" : "opacity-0"}`}>
+      <p role="status" className="max-w-md rounded-xl bg-white px-4 py-3 text-center text-[16px] leading-snug font-semibold text-black shadow-2xl">{t("guide.free")}</p>
     </div>
   );
 }

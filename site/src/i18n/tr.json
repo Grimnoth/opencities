@@ -131,6 +131,7 @@
   "guide.touch": "Hareket etmek için çubuğu it, sonra {jump} düğmesine dokun",
   "guide.click": "Şimdi hikâyesini görmek için bir binaya tıkla",
   "guide.tap": "Şimdi hikâyesini görmek için bir binaya dokun",
+  "guide.free": "Şimdi şehri dilediğince keşfet",
   "guide.skip": "Atla",
   "shop.open": "Kapanış: {time}",
   "shop.closed": "Kapalı, açılış: {time}",
