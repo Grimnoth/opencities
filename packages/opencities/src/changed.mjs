@@ -68,7 +68,7 @@ export function adviseOn(place, scene, { facts = {}, sights = {}, outlines, shap
   if (scene.hills && place.kind === "city") {
     const tall = (scene.buildings ?? []).filter((b) => b[1] > 0).toSorted((a, b) => b[1] - a[1]).slice(0, 30).map(([id, , ...f]) => [facts[id]?.name ?? id, [f[0], f[1]]]);
     const swells = [...landmarks.map((l, i) => [l.name, spots[i]]), ...tall].filter(([, at]) => at).map(([name, at]) => [name, swellAt(scene.hills, at)]).filter(([, m]) => m > 8).toSorted((a, b) => b[1] - a[1]);
-    if (swells.length) look.push(`the ground rises ${Math.round(swells[0][1])} m under ${swells[0][0]}${swells.length > 1 ? ` and ${swells.length - 1} other tall building${swells.length > 2 ? "s" : ""}` : ""}. If there is no hill in real life, set "bare" in builder/records.mjs`);
+    if (swells.length) look.push(`the ground rises ${Math.round(swells[0][1])} m under ${swells[0][0]}${swells.length > 1 ? ` and ${swells.length - 1} other tall building${swells.length > 2 ? "s" : ""}` : ""}. If there is no hill in real life, set "bare" in its file in builder/cities/`);
   }
   return { look, ideas };
 }

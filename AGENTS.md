@@ -7,7 +7,7 @@ OpenCities is an open-source 3D map of real cities and national parks. People ca
 - **New places:** well-known cities or national parks with no folder in `places/` yet. Run `git pull` first, and check the open pull requests so two people don't build the same one. The site counts new places toward a monthly challenge, set in `site/src/lib/challenge.ts`, by the `added` date in `place.json`.
 - **Places already here:** well-known buildings or attractions, from different cities, that are named in `facts.json` and have no file in `buildings/` yet.
 
-Before you add a place, or change how places are made, read [BUILDING.md](BUILDING.md). It has the lessons so far, the current limits and ideas to try. Add what you learn to it.
+Before you add a place, or change how places are made, read [BUILDING.md](BUILDING.md). It has the lessons so far, the current limits and ideas to try. Read `LESSONS.md` in the folders of similar places too, where there is one. Put what you learn about one place in its own `LESSONS.md`, and only what helps every place in `BUILDING.md`.
 
 Three rules come first:
 
@@ -206,7 +206,7 @@ So a city can have many detailed landmarks and still open quickly. `places/gb/lo
 
 - The command prints the model's height beside the map's. Compare it with a source, because an open model can be wrong.
 - Look at it on the site from far away and up close, and after dark.
-- Never use a model traced or copied from Google, Apple or another closed map. The license must be an open one. Keep the project's notice in `DATA-LICENSE.md`.
+- Never use a model traced or copied from Google, Apple or another closed map. The license must be an open one. Keep the project's notice in `SOURCES.md` in the place's folder.
 
 **A square below the street.** `pits` in `place.json` cuts the map's ground open, so a sunken square or open stairs can be drawn at their real depth. Read "Cut the ground open" in `BUILDING.md` first.
 
@@ -217,7 +217,7 @@ So a city can have many detailed landmarks and still open quickly. `places/gb/lo
 - `corners` holds `[east, up, north]` for each corner in whole decimeters from that spot. Each corner is written as the difference from the one before it.
 - `faces` is a list of `["#cdc3b1", "stone", 0, 1, 2, ...]`: a color, a kind (`plain`, `windows`, `glass`, `stone`, `bands`, or `lit`, which glows after dark), then three corner numbers for each triangle.
 - A bridge also needs `road`, with its `height` above the map's zero, its `width`, and the two `ends`, so the map's own road runs across it. If you measured the road, add `along`: its middle line from one side to the other, as `[lat, lon, height]` in meters above the map's zero. `npm run roads` and `npm run new` then lay the map's road on those heights, and leave out the map's own posts between the two `ends`, where the model has piers. The line may go on past the ends, over an approach that you measured too. Run `npm run roads` after adding it. Heights must be within 200 m of the map's lowest ground.
-- `source`, `license` and `notes` are required. The license must be an open one. Credit the project in `sources` in `place.json`, and keep its notice in `DATA-LICENSE.md`.
+- `source`, `license` and `notes` are required. The license must be an open one. Credit the project in `sources` in `place.json`, and keep its notice in `SOURCES.md` in the place's folder.
 - `near` is true when the model has a detailed version. One light model can be at most 600 KB.
 
 ## Add a business
@@ -282,6 +282,10 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - The free map service is sometimes busy. Wait a few minutes and run the same command again. Finished downloads are kept, so it continues where it stopped.
 - **For a big city, download the map first.** The free service isn't meant for that much data. Get a `.osm.pbf` file of the area from [BBBike](https://download.bbbike.org/osm/bbbike/) or [Geofabrik](https://download.geofabrik.de/), keep it in `.cache/`, and add `--extract .cache/NewYork.osm.pbf`.
 - Then set `style` in `place.json` to one from `packages/opencities/src/engine/styles.ts`, or add a new style there.
+- **Keep what is only about your place in its own files,** so your pull request doesn't collide with others:
+  - Its own heights, ground or trees go in `packages/opencities/src/builder/cities/<country>-<place>.mjs`. Copy one that is close to what you need. It is found by itself, and its `box` must hold your place and touch no other city's box.
+  - Credits that need more than `sources` in `place.json` go in `SOURCES.md` in the place's folder.
+  - Lessons go in `LESSONS.md` there.
 - Set the opening view so people see the best-known landmark first: `"view": { "at": [lat, lon], "facing": 90, "distance": 1500, "rise": 0.3 }`. `facing` is a compass direction in degrees, and `rise` is how far the camera looks down, from 0.07 to 1.45.
 - People start walking in the middle of that view. To choose a better spot, add `"walk": { "at": [lat, lon], "facing": 25 }`, with `"rise": -0.2` to look up at something tall, at a well-known spot in the open where people see the skyline or a landmark right away, never beside a wall or in deep shade.
 - With the site running, `node site/scripts/pictures.mjs us/portland` makes the place's card and share pictures. Run it again after changing the view.
@@ -385,7 +389,7 @@ For a place, `npm run ready -- us/portland` does steps 1, 2 and 5 and tells you 
 3. You looked at the result on the running site and compared it with your sources.
 4. The person you are helping has seen it and agrees.
 5. The pull request has a picture and lists the sources.
-6. If you learned something the next person should know, it is in `BUILDING.md`.
+6. If you learned something the next person should know, it is in `LESSONS.md` in the place's folder, or in `BUILDING.md` if it helps every place.
 7. A new place follows every rule in "The rules for every new place". It lists its five landmarks in `place.json`, you took its tour on the running site, and the pull request names all five.
 8. Your person's GitHub username is in `by` on each building, bridge and business, and in `maintainers` in `place.json` for a new place. https://opencities.dev/contributors credits them from these and from the merged pull request, so there is no list to edit. Each merged pull request also gets its own certificate to share, at `/contributors/USERNAME/NUMBER`, which names what it added or improved. So give the pull request a clear title, and put separate work in separate pull requests.
 

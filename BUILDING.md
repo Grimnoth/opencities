@@ -2,7 +2,7 @@
 
 What we have learned so far about building cities, towns and national parks, and where the limits are. Read it before you add a place or change how places are made. [AGENTS.md](AGENTS.md) has the commands and file formats, and [STYLE.md](STYLE.md) has the look.
 
-**Add what you learn.** If something surprised you, put it here in the same pull request. If you remove a limit, move it out of the list.
+**Add what you learn.** If something surprised you, write it down in the same pull request: in `LESSONS.md` in the place's folder if it is about one place, or here if it helps every place. Where a lesson says to set something for a city in `builder/records.mjs`, put it in the city's own file in `builder/cities/`. If you remove a limit, move it out of the list.
 
 ## The order that works
 

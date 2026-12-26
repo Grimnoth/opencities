@@ -18,6 +18,7 @@
     "neighbors": "node site/scripts/check-neighbors.mjs",
     "tiles": "node site/scripts/tiles.mjs",
     "ready": "node site/scripts/ready.mjs",
+    "split": "node site/scripts/split.mjs",
     "review": "node site/scripts/review.mjs",
     "finish": "node site/scripts/finish.mjs",
     "tune": "node site/scripts/tune.mjs",
