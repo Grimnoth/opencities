@@ -338,7 +338,7 @@
   "about.review": "Çalışmaları kim kontrol ediyor",
   "about.review.text": "Her katkı biçim, konum, boyut ve kaynak için otomatik kontrollerden geçer. Ardından bir kişi onu GitHub'da inceler.",
   "about.feedback": "Geri bildirim",
-  "about.feedback.text": "Bir fikrin mi var ya da beğenmediğin bir şey mi? LinkedIn'de <a>{a}</a>, <b>{b}</b> veya <c>{c}</c> ile paylaş.",
+  "about.feedback.text": "Bir fikrin mi var ya da beğenmediğin bir şey mi? LinkedIn'de <a>{a}</a>, <b>{b}</b>, <c>{c}</c> veya <d>{d}</d> ile paylaş.",
   "about.licenses": "Lisanslar",
   "about.licenses.text": "Kod MIT lisanslıdır. OpenStreetMap'ten oluşturulan şehir verileri ODbL lisanslıdır. Bazı yerler başka açık lisanslı veriler içerir ve hepsi <a>veri lisansları sayfasında</a> listelenir. Küre, NASA'nın Blue Marble görüntülerini kullanır; bu görüntüler kamu malıdır.",
   "privacy.none": "Açık Şehirler'de hesap, çerez veya reklam yok.",

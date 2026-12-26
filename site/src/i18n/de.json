@@ -338,7 +338,7 @@
   "about.review": "Wer die Arbeit prüft",
   "about.review.text": "Jeder Beitrag durchläuft automatische Prüfungen von Format, Position, Größe und Quellen. Danach sieht ihn sich ein Mensch auf GitHub an.",
   "about.feedback": "Feedback",
-  "about.feedback.text": "Hast du eine Idee, oder gefällt dir etwas nicht? Schreib auf LinkedIn an <a>{a}</a>, <b>{b}</b> oder <c>{c}</c>.",
+  "about.feedback.text": "Hast du eine Idee, oder gefällt dir etwas nicht? Schreib auf LinkedIn an <a>{a}</a>, <b>{b}</b>, <c>{c}</c> oder <d>{d}</d>.",
   "about.licenses": "Lizenzen",
   "about.licenses.text": "Der Code steht unter der MIT-Lizenz. Stadtdaten auf Basis von OpenStreetMap stehen unter der ODbL. Einige Orte enthalten Daten unter anderen offenen Lizenzen, die alle auf <a>der Seite zu den Datenlizenzen</a> stehen. Der Globus verwendet die gemeinfreien Blue-Marble-Bilder der NASA.",
   "privacy.none": "„Offene Städte“ hat keine Konten, keine Cookies und keine Werbung.",

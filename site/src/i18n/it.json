@@ -338,7 +338,7 @@
   "about.review": "Chi controlla il lavoro",
   "about.review.text": "Ogni contributo passa controlli automatici su formato, posizione, dimensioni e fonti. Poi una persona lo esamina su GitHub.",
   "about.feedback": "Feedback",
-  "about.feedback.text": "Hai un'idea, o qualcosa non ti piace? Scrivi su LinkedIn a <a>{a}</a>, a <b>{b}</b> o a <c>{c}</c>.",
+  "about.feedback.text": "Hai un'idea, o qualcosa non ti piace? Scrivi su LinkedIn a <a>{a}</a>, a <b>{b}</b>, a <c>{c}</c> o a <d>{d}</d>.",
   "about.licenses": "Licenze",
   "about.licenses.text": "Il codice è MIT. I dati delle città ricavati da OpenStreetMap sono ODbL. Alcuni luoghi includono dati con altre licenze aperte, tutte elencate nella <a>pagina delle licenze dei dati</a>. Il globo usa le immagini Blue Marble della NASA, di pubblico dominio.",
   "privacy.none": "Città Aperte non ha account, cookie né pubblicità.",

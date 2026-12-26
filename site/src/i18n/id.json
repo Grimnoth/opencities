@@ -338,7 +338,7 @@
   "about.review": "Siapa yang memeriksa",
   "about.review.text": "Setiap kontribusi melewati pemeriksaan otomatis untuk format, posisi, ukuran, dan sumber. Lalu seseorang meninjaunya di GitHub.",
   "about.feedback": "Masukan",
-  "about.feedback.text": "Punya ide, atau ada yang tidak kamu sukai? Sampaikan di LinkedIn kepada <a>{a}</a>, <b>{b}</b>, atau <c>{c}</c>.",
+  "about.feedback.text": "Punya ide, atau ada yang tidak kamu sukai? Sampaikan di LinkedIn kepada <a>{a}</a>, <b>{b}</b>, <c>{c}</c>, atau <d>{d}</d>.",
   "about.licenses": "Lisensi",
   "about.licenses.text": "Kode berlisensi MIT. Data kota yang dibuat dari OpenStreetMap berlisensi ODbL. Beberapa tempat memuat data dengan lisensi terbuka lain, dan semuanya tercantum <a>di halaman lisensi data</a>. Bola dunia memakai citra Blue Marble dari NASA, yang merupakan domain publik.",
   "privacy.none": "Kota Terbuka tidak punya akun, cookie, atau iklan.",
