@@ -1,10 +1,11 @@
 // Reads laser scan tiles and keeps, for every square meter, the highest or lowest point of each kind.
 import { parentPort, workerData } from "node:worker_threads";
 import { createLazPerf } from "laz-perf";
+import { DUBLIN_SCAN } from "./dublin.mjs";
 import { EARTH, METERS } from "./geo.mjs";
 import { TURKU_SCAN } from "./turku.mjs";
 
-const { root, center: [lat0, lon0], half, n, grids, wasm, own: ownName } = workerData, own = [TURKU_SCAN].find((o) => o.name === ownName);
+const { root, center: [lat0, lon0], half, n, grids, wasm, own: ownName } = workerData, own = [TURKU_SCAN, DUBLIN_SCAN].find((o) => o.name === ownName);
 const kx = METERS * Math.cos((lat0 * Math.PI) / 180), L = await createLazPerf(wasm ? { wasmBinary: wasm } : {});
 // Several workers write to the same grid, so each change is made in one step.
 const keep = (grid, i, v, better) => { for (let was = Atomics.load(grid, i); better(v, was); ) { const now = Atomics.compareExchange(grid, i, was, v); if (now === was) return; was = now; } };
@@ -13,6 +14,7 @@ const EMPTY = -32768;
 const KIND = { 1: "other", 2: "ground", 3: "plant", 4: "plant", 5: "plant", 6: "roof", 17: "bridge", ...(grids.high && { 18: "high" }), ...own?.kinds };
 
 async function bytesOf(key) {
+  if (own?.bytes) return own.bytes(key);
   for (let tries = 0; ; tries++) {
     try {
       const r = await fetch(own ? own.url(key) : `${root}ept-data/${key}.laz`, { signal: AbortSignal.timeout(own ? 300_000 : 60_000) });
@@ -39,11 +41,12 @@ function read(file, placed) {
     // Older files mark noise and withheld points with the top bits. Minneapolis's marks its towers that way too, so a scan in LOFTY keeps those.
     if (!newer && flags & 128 && !(grids.high && (flags & 31) === 18)) continue;
     const kind = KIND[newer ? flags : flags & 31];
-    if (!kind) continue;
+    if (!kind && !own?.unsorted) continue;
     const x = v[0] * scale[0] + offset[0], y = v[1] * scale[1] + offset[1], z = v[2] * scale[2] + offset[2];
     const [e, u] = placed(x, y);
     const c = Math.floor(e + half), r = Math.floor(half - u);
     if (c < 0 || r < 0 || c >= n || r >= n || z < -400 || z > 3000) continue;
+    if (own?.unsorted) { keep(grids.ground, r * n + c, Math.round(z * 10), lower); keep(grids.other, r * n + c, Math.round(z * 10), higher); continue; }
     keep(grids[kind], r * n + c, Math.round(z * 10), kind === "ground" ? lower : higher);
   }
   zip.delete(); L._free(point); L._free(at);
