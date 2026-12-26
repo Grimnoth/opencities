@@ -335,7 +335,7 @@
   "about.review": "谁来审核",
   "about.review.text": "每份贡献都要通过格式、位置、大小和来源的自动检查，然后由真人在 GitHub 上审核。",
   "about.feedback": "反馈",
-  "about.feedback.text": "有想法，或者有不喜欢的地方？欢迎在 LinkedIn 上告诉 <a>{a}</a>、<b>{b}</b> 或 <c>{c}</c>。",
+  "about.feedback.text": "有想法，或者有不喜欢的地方？欢迎在 LinkedIn 上告诉 <a>{a}</a>、<b>{b}</b>、<c>{c}</c> 或 <d>{d}</d>。",
   "about.licenses": "许可证",
   "about.licenses.text": "代码采用 MIT 许可证。基于 OpenStreetMap 的城市数据采用 ODbL。部分地点包含其他开放许可证的数据，全部列在<a>数据许可证页面</a>。地球使用 NASA 的 Blue Marble 图像，属于公有领域。",
   "privacy.none": "开放城市没有账号、没有 Cookie，也没有广告。",
