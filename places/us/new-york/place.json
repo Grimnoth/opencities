@@ -106,7 +106,7 @@
       "name": "NYC Parks, Forestry Tree Points",
       "license": "No restrictions (NYC Administrative Code 23-502)",
       "url": "https://data.cityofnewyork.us/d/hn5i-inap",
-      "used": "Positions and species of trees. Their heights are estimated from the trunk size"
+      "used": "Positions of trees. Their heights are estimated from the trunk size"
     },
     {
       "name": "USDA NAIP through USGS",

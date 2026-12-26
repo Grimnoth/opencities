@@ -158,7 +158,7 @@
       "name": "City of Sydney, Trees",
       "license": "CC BY 4.0",
       "url": "https://services1.arcgis.com/cNVyNtjGVZybOQWZ/arcgis/rest/services/Trees/FeatureServer",
-      "used": "Positions, heights and species of trees in the City of Sydney council area"
+      "used": "Positions and heights of trees in the City of Sydney council area"
     }
   ]
 }
