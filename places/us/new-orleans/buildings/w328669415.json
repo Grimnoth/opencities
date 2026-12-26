@@ -1,0 +1,92 @@
+{
+ "id": "w328669415",
+ "name": "1010 Common",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 133.5,
+   "source": "https://www.skyscrapercenter.com/city/new-orleans",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328669415",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. The main roof is at about 125 m in the scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9538791,
+     -90.0738727
+    ],
+    [
+     29.9535737,
+     -90.073966
+    ],
+    [
+     29.9534704,
+     -90.0735254
+    ],
+    [
+     29.9537758,
+     -90.0734321
+    ]
+   ],
+   "top": 125.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9536141,
+     -90.0739453
+    ],
+    [
+     29.9535153,
+     -90.0735254
+    ],
+    [
+     29.9537578,
+     -90.0734476
+    ],
+    [
+     29.9538566,
+     -90.0738675
+    ]
+   ],
+   "top": 125.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9537769,
+     -90.0737859
+    ],
+    [
+     29.9536242,
+     -90.0738325
+    ],
+    [
+     29.9535725,
+     -90.0736122
+    ],
+    [
+     29.9537253,
+     -90.0735656
+    ]
+   ],
+   "base": 124.5,
+   "top": 133.5,
+   "wall": "#cfcfca",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

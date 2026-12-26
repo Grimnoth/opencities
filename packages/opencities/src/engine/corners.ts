@@ -10,12 +10,47 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
   let list = new Float32Array(wide * 4096), order = new Uint32Array(8192), corners = 0, used = 0;
   /** Where the next corner's numbers go. */
   let to = 0, k = 0;
+  const room = () => {
+    if ((corners + 1) * wide > list.length) { const more = new Float32Array(list.length * 2); more.set(list); list = more; }
+    if (used === order.length) { const more = new Uint32Array(order.length * 2); more.set(order); order = more; }
+  };
+  /** Keeps the corner just written, or points at the same one among the last `far`. */
+  const keep = (far: number) => {
+    const own = list, at = corners * wide, x = own[at], y = own[at + 1], z = own[at + 2], last = Math.max(0, corners - far) * wide;
+    for (let from = at - wide; from >= last; from -= wide) {
+      if (own[from] !== x || own[from + 2] !== z || own[from + 1] !== y) continue;
+      let j = 3;
+      while (j < wide && own[from + j] === own[at + j]) j++;
+      if (j === wide) return (order[used++] = from / wide);
+    }
+    return (order[used++] = corners++);
+  };
   return {
     start() {
-      if ((corners + 1) * wide > list.length) { const more = new Float32Array(list.length * 2); more.set(list); list = more; }
-      if (used === order.length) { const more = new Uint32Array(order.length * 2); more.set(order); order = more; }
+      room();
       to = corners * wide;
       k = to;
+    },
+    /** A whole corner of a building at once: position, normal, wall, what it is about and its paint. Gives the corner's number. The same as `start`, `add` and `end`, and much faster. */
+    put(x: number, y: number, z: number, nx: number, ny: number, nz: number, u: number, v: number, about: readonly number[], paint?: readonly number[], far = back) {
+      if ((corners + 1) * wide > list.length || used === order.length) room();
+      const own = list, at = corners * wide;
+      own[at] = x; own[at + 1] = y; own[at + 2] = z;
+      own[at + 3] = nx; own[at + 4] = ny; own[at + 5] = nz;
+      own[at + 6] = u; own[at + 7] = v;
+      own[at + 8] = about[0]; own[at + 9] = about[1]; own[at + 10] = about[2]; own[at + 11] = about[3];
+      if (paint) { own[at + 12] = paint[0]; own[at + 13] = paint[1]; own[at + 14] = paint[2]; }
+      return keep(far);
+    },
+    /** A flat roof. `corner` puts one corner of its outline, and each is put only once. */
+    cover(triangles: number[][], corner: (i: number) => number) {
+      const seen: number[] = [];
+      for (const triangle of triangles) for (const i of triangle) { if (seen[i] === undefined) seen[i] = corner(i); else this.again(seen[i]); }
+    },
+    /** Points at a corner that `put` gave, without looking for it. */
+    again(corner: number) {
+      if (used === order.length) room();
+      order[used++] = corner;
     },
     add(a: number, b: number, c?: number, d?: number) {
       list[k++] = a;
@@ -24,21 +59,13 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
       if (d !== undefined) list[k++] = d;
     },
     /** Keeps the corner, or points at the same one if it was among the last few. A flat roof has as many corners as its outline, so it needs a longer look back. */
-    end(far = back) {
-      for (let i = corners - 1; i >= 0 && i >= corners - far; i--) {
-        const from = i * wide;
-        let j = 0;
-        while (j < wide && list[from + j] === list[to + j]) j++;
-        if (j === wide) { order[used++] = i; return; }
-      }
-      order[used++] = corners++;
-    },
+    end(far = back) { keep(far); },
     done() {
       const g = new THREE.BufferGeometry();
       let at = 0;
       for (const [name, size] of parts) {
         const own = new Float32Array(corners * size);
-        for (let i = 0; i < corners; i++) for (let j = 0; j < size; j++) own[i * size + j] = list[i * wide + at + j];
+        for (let j = 0; j < size; j++) for (let i = j, from = at + j; i < own.length; i += size, from += wide) own[i] = list[from];
         g.setAttribute(name, new THREE.BufferAttribute(own, size));
         at += size;
       }
@@ -71,9 +98,27 @@ export function compact(g: THREE.BufferGeometry) {
   return g;
 }
 
+/** The box and the ball around a shape, as three.js works them out, but straight from the numbers. */
+export function bounds(g: THREE.BufferGeometry) {
+  const p = g.attributes.position.array, box = (g.boundingBox ??= new THREE.Box3()), ball = (g.boundingSphere ??= new THREE.Sphere());
+  let [ax, ay, az, bx, by, bz] = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity], far = 0;
+  for (let i = 0; i < p.length; i += 3) {
+    const x = p[i], y = p[i + 1], z = p[i + 2];
+    if (x < ax) ax = x; if (x > bx) bx = x;
+    if (y < ay) ay = y; if (y > by) by = y;
+    if (z < az) az = z; if (z > bz) bz = z;
+  }
+  box.min.set(ax, ay, az);
+  box.max.set(bx, by, bz);
+  const { x: cx, y: cy, z: cz } = box.getCenter(ball.center);
+  for (let i = 0; i < p.length; i += 3) { const dx = cx - p[i], dy = cy - p[i + 1], dz = cz - p[i + 2], d = dx * dx + dy * dy + dz * dz; if (d > far) far = d; }
+  ball.radius = Math.sqrt(far);
+  return g;
+}
+
 /** Lets go of the page's copy of a shape once the graphics chip has its own. Whoever needs the corners later makes the shape again. */
 export function letGo(g: THREE.BufferGeometry) {
-  g.computeBoundingSphere();
+  if (!g.boundingSphere) bounds(g);
   for (const a of [...Object.values(g.attributes), g.index!] as THREE.BufferAttribute[]) a.onUpload(function (this: THREE.BufferAttribute) { (this as { array: unknown }).array = null; });
   return g;
 }
