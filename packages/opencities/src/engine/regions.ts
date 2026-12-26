@@ -154,8 +154,12 @@ export function regions({ areas, first, holder, base, folder, avatar, car, optio
       const to = (city && byId.get(city)?.start) || at;
       if (over || !areas.some((a) => reaches(a, to))) return Promise.resolve(false);
       arrive(false);
+      // A map that failed before may open now.
+      window.retry();
       return new Promise<boolean>((done) => { bound = { at: to, done }; });
     },
+    /** Forgets where someone was going, so they stay here. */
+    stay() { arrive(false); },
     /** Stops looking for new maps. The one on the screen stays. */
     dispose() {
       if (over) return;
