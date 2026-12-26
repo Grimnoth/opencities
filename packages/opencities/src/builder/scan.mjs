@@ -32,19 +32,58 @@ export function withHigh(other, high, n) {
   return other;
 }
 
-/** The newest public scan that covers a spot, or null. */
-export async function newestScan([lat, lon]) {
+/** How much older than the newest scan another may be and still fill its gaps, in years. */
+const RECENT = 10;
+
+/** The public scans that a square map needs, the newest first. Another one is added only where the newer ones stop inside the map, as at a county line. */
+export async function scansFor([lat, lon], half) {
   const own = OWN.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
-  if (own) return { name: own.name, year: own.year, source: own.source, unsorted: own.unsorted };
+  if (own) return [{ name: own.name, year: own.year, source: own.source, unsorted: own.unsorted }];
   const all = await getJson("https://raw.githubusercontent.com/hobuinc/usgs-lidar/master/boundaries/resources.geojson");
-  const holds = (g) => (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]).some(([outer]) => inside([lon, lat], outer));
-  const found = all.features.filter((f) => holds(f.geometry)).map((f) => ({ name: f.properties.name, year: yearOf(f.properties.name), source: US }));
-  return found.sort((a, b) => b.year - a.year)[0] ?? null;
+  return pickScans(all.features, [lat, lon], half).map((s) => ({ ...s, source: US }));
 }
+
+/** Goes through the scans from new to old, and keeps each one that covers some spot no newer one does. Exported for its test. */
+export function pickScans(features, [lat, lon], half) {
+  const dy = half / 111320, dx = dy / Math.cos((lat * Math.PI) / 180), steps = [-0.95, -0.7, -0.45, -0.2, 0, 0.2, 0.45, 0.7, 0.95];
+  const spots = steps.flatMap((y) => steps.map((x) => [lon + x * dx, lat + y * dy])), covered = new Set(), out = [];
+  const known = features.map((f) => ({ name: f.properties.name, year: yearOf(f.properties.name), shape: f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates] }));
+  const holds = (shape, spot) => shape.some(([outer, ...holes]) => inside(spot, outer) && !holes.some((h) => inside(spot, h))), middle = known.filter((s) => holds(s.shape, [lon, lat])).sort((a, b) => b.year - a.year)[0];
+  if (!middle) return [];
+  // The scan under the middle of the map comes first, so a map that one scan covers reads what it always did.
+  for (const s of [middle, ...known.filter((s) => s !== middle).sort((a, b) => b.year - a.year)]) {
+    if (s !== middle && s.year < middle.year - RECENT) continue;
+    const fresh = spots.flatMap((p, i) => (!covered.has(i) && holds(s.shape, p) ? [i] : []));
+    if (s !== middle && !fresh.length) continue;
+    fresh.forEach((i) => covered.add(i));
+    out.push({ name: s.name, year: s.year });
+  }
+  return out;
+}
+
+/** Fills the parts of a scan where it saw nothing at all, in squares of 32 m, from the next one. Returns how many it filled. */
+export function fillScan(scan, next, SIZE = 32) {
+  const { n } = scan, kinds = KINDS.filter((k) => scan[k] && next[k]);
+  let filled = 0;
+  for (let r0 = 0; r0 < n; r0 += SIZE) for (let c0 = 0; c0 < n; c0 += SIZE) {
+    const r1 = Math.min(n, r0 + SIZE), c1 = Math.min(n, c0 + SIZE);
+    let seen = false;
+    for (let r = r0; r < r1 && !seen; r++) for (let k = r * n + c0; k < r * n + c1; k++) if (kinds.some((kind) => scan[kind][k] !== EMPTY)) { seen = true; break; }
+    if (seen) continue;
+    let some = false;
+    for (const kind of kinds) for (let r = r0; r < r1; r++) { const row = next[kind].subarray(r * n + c0, r * n + c1); some ||= row.some((v) => v !== EMPTY); scan[kind].set(row, r * n + c0); }
+    if (some) filled++;
+  }
+  return filled;
+}
+
+/** How deep to read a US scan. Its points are at most a meter apart at that depth. A scan of half a state needs more steps than one of a city.
+ * One that only fills gaps starts from less, because a small, dense scan has many times more points at depth 10 than a map can show. */
+export const depthOf = ({ bounds, span }, fills = false) => { let d = fills ? 7 : 10; while (d < 14 && (bounds[3] - bounds[0]) / 2 ** d / span > 1) d++; return d; };
 
 /** The pieces of a US scan that touch a square map. */
 async function piecesOf(root, center, half, depth) {
-  const { bounds: box } = await getJson(`${root}ept.json`), size = box[3] - box[0];
+  const box = (await getJson(`${root}ept.json`)).bounds, size = box[3] - box[0];
   const stretch = 1 / Math.cos((center[0] * Math.PI) / 180), mx = ((center[1] * Math.PI) / 180) * EARTH, my = Math.asinh(Math.tan((center[0] * Math.PI) / 180)) * EARTH, k = half * stretch;
   const near = (key) => { const [d, x, y] = key.split("-").map(Number), w = size / 2 ** d, e = box[0] + x * w, u = box[1] + y * w; return d <= depth && e < mx + k && e + w > mx - k && u < my + k && u + w > my - k; };
   const tiles = new Set();
@@ -56,8 +95,9 @@ async function piecesOf(root, center, half, depth) {
   return tiles;
 }
 
-/** Heights in decimeters above the sea for every square meter, row by row from the northwest. `depth` 10 is a few points per square meter. */
-export async function readScan(name, center, half, { depth = 10, say = () => {} } = {}) {
+/** Heights in decimeters above the sea for every square meter, row by row from the northwest. `depth` is worked out from the scan unless it is given. */
+export async function readScan(name, center, half, { depth, fills = false, say = () => {} } = {}) {
+  depth ??= OWN.some((o) => o.name === name) ? 10 : depthOf(await getJson(`${STORE}${name}/ept.json`), fills);
   const n = half * 2, key = createHash("sha256").update(JSON.stringify([name, center, half, depth, LOFTY.has(name) ? "high" : 1])).digest("hex").slice(0, 20), file = (k) => join(cacheDir, `scan-${key}-${k}.bin`);
   if (KINDS.every((k) => existsSync(file(k)))) return { n, half, ...Object.fromEntries(KINDS.map((k) => { const b = readFileSync(file(k)); return [k, new Int16Array(b.buffer, b.byteOffset, n * n)]; })) };
   const own = OWN.find((o) => o.name === name), root = `${STORE}${name}/`, tiles = own ? new Set(own.tiles(center, half)) : await piecesOf(root, center, half, depth);
