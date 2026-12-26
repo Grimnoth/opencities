@@ -1,4 +1,5 @@
 // Building heights and trees that cities publish themselves. Heights are used only for buildings whose height the map doesn't have.
+import { isUndrawn } from "./undrawn.mjs";
 import { AUSTRALIA, australiaGround } from "./australia.mjs";
 import { addRoofs, bavariaHouses } from "./bavaria.mjs";
 import { addFrance } from "./france.mjs";
@@ -13,6 +14,7 @@ import { doubtful, polandBlocks } from "./poland.mjs";
 import { PORTUGAL, portugalGround } from "./portugal.mjs";
 import { IPR, PRAGUE, pragueGround, pragueRoofs, pragueTrees } from "./prague.mjs";
 import { rioGround, rioPieces, setbacks, unmapped } from "./rio.mjs";
+import { FLOOR, taichungPieces } from "./taichung.mjs";
 
 /** Each entry covers a box of [south, west, north, east], and gives heights in meters by the city's own building number, which the map records in `tag`. */
 export const CITIES = [
@@ -105,6 +107,11 @@ export const CITIES = [
     box: [12.4, 99.8, 12.7, 100.1], outlines: overturePieces, houses: unmapped, hilly: true,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
+  // Chonburi lies along a shallow bay, with Khao Sam Muk and other small hills beside flat streets. So much of the map is sea that they would count as flat. The map lacks most houses.
+  {
+    box: [13.26, 100.88, 13.4, 101.03], ground: townGround, groundSource: GEDTM, hilly: true, outlines: overturePieces, houses: unmapped,
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
   // Singapore shares no bare ground heights or building heights that fit this project's license, so tall buildings are taken out of the world's.
   { box: [1.15, 103.59, 1.48, 104.1], bare: true },
   // Chiang Mai stands on a plain 310 m above the sea, and its map climbs Doi Suthep, which goes on past the edge. Only towers are taken out of the world's heights, so the mountain's temples keep their ground.
@@ -156,6 +163,15 @@ export const CITIES = [
     box: [21.22, -157.97, 21.42, -157.7], outlines: overturePieces, houses: unmapped, mountains: true,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints", license: "ODbL-1.0", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
+  // Taichung, with Fengyuan in its north, where `arcades` names the streets whose covered walkways show in photos on Mapillary. The map has about one building in ten there, and the city's survey has them all, with their floors. The foothills start at Fengyuan's eastern edge. `rails` raises the railway, which runs on a viaduct through the middle of town.
+  {
+    box: [24.05, 120.5, 24.4, 120.95], outlines: taichungPieces, houses: unmapped, floors: FLOOR, mountains: true, rails: true, arcades: ["中正路", "復興路", "信義街"],
+    // January 14, 2026, had almost no clouds.
+    greenery: { day: "S2B_MSIL2A_20260114T022949_R046_T51QTG_20260114T040805", cover: "ESA_WorldCover_10m_2021_v200_N24E120", source: { name: "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium", license: "CC BY 4.0", url: "https://esa-worldcover.org/en/data-access", used: "Where there is farmland, and where wild trees stand" } },
+    // Ruanpizaixi runs through Huludun Park. The map has only its pond, so the rest follows the dark line of water in a satellite's infrared picture, through the bridges that the map does have. Remove it once OpenStreetMap has the river.
+    rivers: { lines: [{ name: "軟埤仔溪", width: 12, line: [[24.25582, 120.70962], [24.25581, 120.70979], [24.25588, 120.71013], [24.25589, 120.71041], [24.25577, 120.71104], [24.25577, 120.71128], [24.25596, 120.71195], [24.25616, 120.71293], [24.25649, 120.71372], [24.25690, 120.71443], [24.25698, 120.71467], [24.25690, 120.71636], [24.25698, 120.71675], [24.25732, 120.71754], [24.25757, 120.71793], [24.25774, 120.71809], [24.25824, 120.71839], [24.25950, 120.71950], [24.25986, 120.71990], [24.26011, 120.72011], [24.26028, 120.72034], [24.26098, 120.72160]] }], source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice", used: "The course of the river Ruanpizaixi, traced by OpenCities, green ground the map lacks, and how close trees stand, from Sentinel-2, January 14, 2026" } },
+    source: { name: "臺中市政府 (Taichung City Government), 臺中市建物GIS圖資 2025, edited by OpenCities", license: "Open Government Data License, version 1.0 (Taiwan)", url: "https://data.gov.tw/dataset/158889", used: "Buildings that OpenStreetMap doesn't have, and numbers of floors" },
+  },
   // Quy Nhon, on the coast of Gia Lai. OpenStreetMap has only a few hundred buildings here, so Overture's outlines fill in the houses.
   // Tháp Đôi's two towers are drawn as a 3D model, so Overture's footprints of them are left out.
   {
@@ -188,6 +204,21 @@ export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 
 /** How far apart this city's ground heights are, in meters, where a cliff needs them closer than usual. */
 export const groundStep = (center) => cityAt(center)?.step ?? null;
+
+/** Whether raised railways are drawn as well as raised roads. */
+export const raisesRails = (center) => Boolean(cityAt(center)?.rails);
+
+/** The streets whose shops stand back under the floors above them. */
+export const arcadesIn = (center) => cityAt(center)?.arcades ?? [];
+
+/** The satellite picture that shows how green a city without open aerial photos is, or undefined. */
+export const greeneryIn = (center) => cityAt(center)?.greenery;
+
+/** Rivers the map lacks, shaped like the map's own, and where they come from. */
+export function riversIn(center) {
+  const own = cityAt(center)?.rivers;
+  return own ? { ways: own.lines.map(({ name, width, line }, i) => ({ type: "way", id: -1 - i, tags: { waterway: "river", name, width: String(width) }, geometry: line.map(([lat, lon]) => ({ lat, lon })) })), source: own.source } : null;
+}
 
 /** Whether this city's hills are kept although they cover little of its map. */
 export const keepsHills = (center) => Boolean(cityAt(center)?.hilly);
@@ -248,11 +279,13 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
     for (const b of buildings) {
       const line = lineOf(b), m = line.length > 3 ? heightAt(line) : null; let said = parseFloat(b.tags?.height);
       if (!m || towers(b.tags, line, m)) continue;
+      // Where a city counts floors and measures no heights, its count fills in for the map's.
+      if (city.floors) { if (!(said > 0) && !(parseFloat(b.tags?.["building:levels"]) > 0)) { b.tags["building:levels"] = String(Math.round(m / city.floors)); added++; } continue; }
       // A height that can't be right makes way for the city's, or for the floors where those are the better guide.
       if (said > 0 && city.wrong?.(b.tags, said, m)) { delete b.tags.height; said = NaN; }
       if (!(said > 0)) { if (city.doubt?.(b.tags, m)) continue; if (city.roof) { b.official = city.roof(b.tags, line, m); added++; continue; } b.tags.height = m.toFixed(1); if (city.middle) b.middle = true; added++; } else if (Math.abs(said - m) > Math.max(15, m * 0.3)) differ.push([Math.abs(said - m), `${b.type[0]}${b.id} ${b.tags["name:en"] ?? b.tags.name ?? ""} (map ${said} m, city ${m} m)`]);
     }
-    const extra = { sections: city.sections?.(pieces, buildings, drawn) ?? [], houses: city.houses?.(pieces, buildings.map(lineOf).filter((l) => l.length > 3)) ?? [] };
+    const extra = { sections: city.sections?.(pieces, buildings, drawn) ?? [], houses: city.houses?.(pieces, buildings.filter((b) => !isUndrawn(b.tags)).map(lineOf).filter((l) => l.length > 3)) ?? [] };
     return added || extra.houses.length ? { added, source: city.source, ...extra, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) } : null;
   }
   if (!city.read) return null;
