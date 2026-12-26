@@ -57,10 +57,6 @@ export const CITIES = [
     box: [18.88, 72.76, 19.32, 73.0], ground: townGround, groundSource: GEDTM, hilly: true,
   },
   {
-    // New Orleans. Its few meters of relief would count as flat, and `npm run measure` needs ground heights to use the laser scan.
-    box: [29.86, -90.2, 30.06, -89.94], hilly: true,
-  },
-  {
     box: [48.81, 2.22, 48.91, 2.47],
     trees: {
       source: { name: "Ville de Paris, Les arbres", license: "ODbL-1.0", url: "https://opendata.paris.fr/explore/dataset/les-arbres/", used: "Positions and heights of trees" },
