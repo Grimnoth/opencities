@@ -9,7 +9,7 @@ import { LANGUAGES } from "./builder/languages.mjs";
 import { NORTHMOST } from "./engine/grid.ts";
 import { EDGES } from "./engine/pit.ts";
 import { CLOSED } from "./sources.mjs";
-import { adviseOn, baseOf, before, changedSince, checkContribution, citesWiki, OWNERS } from "./changed.mjs";
+import { adviseOn, allChangedSince, baseOf, before, changedSince, checkContribution, citesWiki, OWNERS, placesTouched } from "./changed.mjs";
 
 const MB = 1024 * 1024, HEX = /^#[0-9a-f]{6}$/i, DAY = /^\d{4}-\d{2}-\d{2}$/, ID = /^[nwr]\d+$/, NAME = /^[a-z0-9-]+$/;
 const FACTS = ["height", "floors", "year", "architect", "style", "use", "address", "material", "renovated"];
@@ -335,11 +335,15 @@ export function checkPits(pits, { center, reach }) {
   return bad;
 }
 
+/** Credits under other terms, and what was learned while building the place. */
+const NOTES = /^(SOURCES|LESSONS)\.md$/;
 export function checkPlace(folder) {
   const bad = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
   for (const f of readdirSync(folder)) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === ".DS_Store") continue;
+    // Written for people, and never downloaded by the site.
+    if (NOTES.test(f)) { if (statSync(join(folder, f)).size > 40_000) say(f, "is over 40 KB. Keep only what the next person needs"); continue; }
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
     // These load later: the shops when someone walks the streets, and the rest in small pieces, one building at a time.
     else if (f === "street.json" || f === "about.json" || f === "sights.json" || f === "border.json") { const { size: big } = statSync(join(folder, f)); if (big > 6 * MB) say("size", `${f} is ${(big / MB).toFixed(1)} MB, over its 6 MB limit`); }
@@ -417,7 +421,10 @@ export async function check(target) {
   const { MOST, weightOfPlace } = await import("./weight.mjs");
   let ok = true, base = null, files = [];
   try { base = baseOf(); if (base) files = changedSince(base); } catch (e) { if (process.env.BASE) throw e; }
-  for (const folder of target ? [target.replace(/\/$/, "")] : placeFolders()) {
+  // On a pull request, places it can't have changed were checked when they reached main.
+  const touched = !target && base && process.env.ONLY === "changed" ? placesTouched(allChangedSince(base)) : null, folders = target ? [target.replace(/\/$/, "")] : touched ? touched.filter((f) => existsSync(f)) : placeFolders();
+  if (touched) console.log(`This change can only alter ${folders.length} of ${placeFolders().length} places, so only those are checked.`);
+  for (const folder of folders) {
     const { bad, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };
     if (!bad.length) { const size = weightOfPlace(folder); if (size > MOST) bad.push(`size: its shapes take ${Math.round(size / 1e6)} MB of graphics memory, over the ${MOST / 1e6} MB limit. Draw fewer buildings, or simplify the heaviest. See "Speed" in BUILDING.md`); }
     bad.push(...newer);
