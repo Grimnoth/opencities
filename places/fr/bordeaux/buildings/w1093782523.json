@@ -1,0 +1,13 @@
+{
+  "id": "w1093782523",
+  "name": "Porte Cailhau",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 35,
+      "source": "https://fr.wikipedia.org/wiki/Porte_Cailhau",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "This is the height with its roofs. IGN's laser scan leaves the gate out, so it couldn't be compared."
+}

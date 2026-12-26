@@ -1,0 +1,122 @@
+{
+  "id": "w554547720",
+  "name": "Hotel in Burlingame",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 30,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 55 m"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/554547720",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json"
+  ],
+  "notes": "The map records 55 m. The highest point the 2023 USGS laser scan saw here is about 30 m above the ground, rounded. The outline is the map's, drawn as one flat block, with courtyards left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5909791,
+          -122.3514326
+        ],
+        [
+          37.5909045,
+          -122.3513589
+        ],
+        [
+          37.5908945,
+          -122.351375
+        ],
+        [
+          37.5908123,
+          -122.3512937
+        ],
+        [
+          37.5907236,
+          -122.3512062
+        ],
+        [
+          37.59065,
+          -122.3511337
+        ],
+        [
+          37.5906233,
+          -122.3511769
+        ],
+        [
+          37.5905582,
+          -122.3511128
+        ],
+        [
+          37.5903855,
+          -122.350939
+        ],
+        [
+          37.5903903,
+          -122.3509311
+        ],
+        [
+          37.5903222,
+          -122.3508642
+        ],
+        [
+          37.5904191,
+          -122.350707
+        ],
+        [
+          37.590447,
+          -122.3507343
+        ],
+        [
+          37.5904659,
+          -122.3507035
+        ],
+        [
+          37.5905181,
+          -122.3507546
+        ],
+        [
+          37.5904986,
+          -122.3507863
+        ],
+        [
+          37.5906543,
+          -122.3509387
+        ],
+        [
+          37.5907407,
+          -122.3510238
+        ],
+        [
+          37.590774,
+          -122.35097
+        ],
+        [
+          37.5909976,
+          -122.3511904
+        ],
+        [
+          37.5910098,
+          -122.3511705
+        ],
+        [
+          37.5910605,
+          -122.3512205
+        ],
+        [
+          37.5910495,
+          -122.3512384
+        ],
+        [
+          37.5910805,
+          -122.351269
+        ]
+      ],
+      "top": 30,
+      "windows": "auto"
+    }
+  ]
+}
