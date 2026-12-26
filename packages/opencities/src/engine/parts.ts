@@ -7,7 +7,7 @@ import { FACADE } from "./shaders.ts";
 
 /** One real section of a building, as OpenStreetMap or a contributor describes it. Heights are half meters. */
 export type Part = [top: number, base: number, roof: number, rise: number, turn: number, look: number, wall: string, roofColor: string, group: number, id: string | 0, ...ring: number[]];
-const ROOF = { point: 1, dome: 2, gable: 3, slope: 4, mansard: 5 };
+const ROOF = { point: 1, dome: 2, gable: 3, slope: 4, mansard: 5, arcade: 6 };
 /** Moves the chosen sides of an outline inward. Null when it is too narrow for that. */
 export function setBack(ring: THREE.Vector2[], free: boolean[], by: number) {
   const n = ring.length, sides = ring.map((a, i) => { const d = ring[(i + 1) % n].clone().sub(a).normalize(), k = free[i] ? by : 0; return { d, p: new THREE.Vector2(a.x - d.y * k, a.y + d.x * k) }; });
@@ -150,6 +150,9 @@ export function partGeometry(parts: Part[], known: (id: string | 0) => number, g
       const deck = top - base > 6 && longest > 9 && facade !== FACADE.plain ? top - 1 : top;
       for (const t of THREE.ShapeUtils.triangulateShape(ring, [])) for (const i of t) put([ring[i].x, ring[i].y, deck], [0, 1, 0], 0, -1, roofPaint, ring.length);
     }
+
+    // People walk under the floors of an arcade, so these have a ceiling.
+    if (roof === ROOF.arcade) for (const t of THREE.ShapeUtils.triangulateShape(ring, [])) for (const i of [t[0], t[2], t[1]]) put([ring[i].x, ring[i].y, base], [0, -1, 0], 0, -1, [0.62, 0.6, 0.56]);
 
     let bays = single ? Math.floor(Math.abs(x0 * 31 + y0 * 17)) % 97 : 0;
     outline.forEach((a, i) => {

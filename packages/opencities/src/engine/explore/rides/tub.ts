@@ -20,7 +20,7 @@ export function tub(): Design {
   for (let i = 0; i < 26; i++) { const a = i * 2.4, r = 0.12 + 0.52 * ((i * 0.618) % 1), big = 0.16 + 0.12 * ((i * 0.37) % 1); shapes.add(ball(big, big * 0.8, big, Math.cos(a) * r, 0.9 + ((i * 0.29) % 1) * 0.07, Math.sin(a) * r * 1.65 - 0.1, 8), FOAM); }
   body.add(shapes.mesh(10, { side: THREE.DoubleSide }));
   return {
-    body, float: 0.3, bob: 0.05, lean: 1.2, sit: "bench", seat: [0, -0.08, -0.55], shadow: [2.2, 3.4], trail: [0.86, 0.95, 1],
+    body, float: 0.3, bob: 0.05, lean: 1.2, sit: "bench", seat: [0, -0.08, -0.55], more: [[0, -0.08, 0.42]], shadow: [2.2, 3.4], trail: [0.86, 0.95, 1],
     sway: (time, { air }) => (air ? 0.03 * Math.sin(time * 1.9) : 0.015 * Math.sin(time * 1.9)),
     move(_dt, _time, { speed, hovering, boost }, blow, burst) {
       // Bubbles spill over the back, and more of them the faster it goes.

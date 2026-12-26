@@ -1,0 +1,21 @@
+{
+  "id": "w139541682",
+  "name": "Hyde Sukhumvit 13",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 167.5,
+      "source": "https://www.skyscrapercenter.com/building/hyde-sukhumvit-13/14531",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/139541682",
+    "https://www.skyscrapercenter.com/building/hyde-sukhumvit-13/14531"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7406047, 100.5572814], [13.7406182, 100.5571242], [13.7410629, 100.5571704], [13.7410853, 100.5569022], [13.7404161, 100.5568375], [13.7403802, 100.5572629]], "top": 162.5, "windows": "separate", "wall": "#c6c4be", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7406314, 100.5572123], [13.7406411, 100.5570991], [13.7409613, 100.5571324], [13.7409774, 100.5569393], [13.7404956, 100.5568927], [13.7404697, 100.557199]], "base": 162.5, "top": 167.5, "windows": "none", "wall": "#c6c4be", "roofColor": "#9b9d9b"}
+  ]
+}
