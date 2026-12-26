@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Footer, Header } from "@/components/header";
 import { Part, Point } from "@/components/part";
 import { T } from "@/components/text";
-import { REPO } from "@/lib/brand";
+import { PEOPLE, REPO } from "@/lib/brand";
 import { LIVE } from "@/lib/live";
 
 export const metadata: Metadata = { title: "Privacy" };
@@ -41,6 +41,7 @@ export default function Privacy() {
               <Point icon="chart"><T k="privacy.count.posthog" links={{ a: "https://posthog.com/privacy" }} /></Point>
               <Point icon="press"><T k="privacy.count.receives" /></Point>
               <Point icon="flag"><T k="privacy.count.tours" /></Point>
+              <Point icon="flag"><T k="privacy.count.ways" /></Point>
               <Point icon="music"><T k="privacy.count.music" /></Point>
               <Point icon="day"><T k="privacy.count.ip" /></Point>
               <Point icon="never"><T k="privacy.count.never" /></Point>
@@ -52,9 +53,12 @@ export default function Privacy() {
               <Point icon="people"><T k="privacy.live.see" /></Point>
               <Point icon="never"><T k="privacy.live.never" /></Point>
               <Point icon="flag"><T k="privacy.live.far" /></Point>
+              <Point icon="people"><T k="privacy.live.rooms" /></Point>
+              <Point icon="flag"><T k="privacy.live.rides" /></Point>
               <Point icon="chart"><T k="privacy.live.count" /></Point>
               <Point icon="forget"><T k="privacy.live.keep" /></Point>
               <Point icon="server"><T k="privacy.live.host" /></Point>
+              <Point icon="forget"><T k="privacy.live.device" /></Point>
               <Point icon="press"><T k="privacy.live.off" /></Point>
             </ul>
           </Part>}
@@ -72,6 +76,7 @@ export default function Privacy() {
           </Part>
           <Part wide icon="fix" tone="green" title="privacy.fix">
             <p><T k="privacy.fix.text" links={{ a: `${REPO}/issues` }} /></p>
+            <p><T k="privacy.fix.people" {...PEOPLE} /></p>
           </Part>
         </div>
         <Footer />

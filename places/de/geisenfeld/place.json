@@ -75,6 +75,10 @@
     "ne": {
       "name": "Geisenfeld",
       "region": "Bayern"
+    },
+    "th": {
+      "name": "Geisenfeld",
+      "region": "รัฐไบเอิร์น"
     }
   },
   "kind": "city",

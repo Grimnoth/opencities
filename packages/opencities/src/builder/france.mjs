@@ -1,9 +1,36 @@
 // France's national map, BD TOPO, by the mapping agency IGN: how high each building's gutter is, and what its roof and walls are made of.
 import { boxOf, inside, METERS } from "./geo.mjs";
-import { getJson } from "./net.mjs";
+import { getBytes, getJson } from "./net.mjs";
 
 const SERVICE = "https://data.geopf.fr/wfs/ows", PAGE = 5000, CELL = 60;
 export const TOPO = { name: "IGN, BD TOPO", license: "Licence Ouverte 2.0", url: "https://geoservices.ign.fr/bdtopo", used: "Heights of buildings up to the gutter, and what their roofs and walls are made of" };
+
+/** Bare ground from the national laser scan, LiDAR HD, on a grid of 50 cm. It needs no account. */
+export const LIDAR = { name: "IGN, LiDAR HD", license: "Licence Ouverte 2.0", url: "https://www.data.gouv.fr/datasets/mnt-lidar-hd", used: "Ground heights" };
+const E = 0.0818191910428158, RAD = Math.PI / 180, iso = (lat) => Math.log(Math.tan(Math.PI / 4 + lat / 2) * ((1 - E * Math.sin(lat)) / (1 + E * Math.sin(lat))) ** (E / 2)), wide = (lat) => Math.cos(lat) / Math.sqrt(1 - (E * Math.sin(lat)) ** 2);
+const N = Math.log(wide(44 * RAD) / wide(49 * RAD)) / (iso(49 * RAD) - iso(44 * RAD)), C = ((6378137 * wide(44 * RAD)) / N) * Math.exp(N * iso(44 * RAD)), TOP = C * Math.exp(-N * iso(46.5 * RAD));
+/** France's own grid, Lambert 93, as [east, north] in meters. Its north is 2.6° away from true north in Bordeaux, so the scan is read on this grid and never asked for in another one. */
+export const lambert93 = (lat, lon) => { const r = C * Math.exp(-N * iso(lat * RAD)), turn = N * (lon - 3) * RAD; return [700000 + r * Math.sin(turn), 6600000 + TOP - r * Math.cos(turn)]; };
+
+/** The bare ground inside a box of [south, west, north, east], as a function of latitude and longitude. The middle of nine spots 4 m apart, and undefined where the scan has nothing. */
+export async function franceGround([s, w, n, e], say = () => {}) {
+  const CELL = 4, SIZE = 1000, WIDE = CELL * SIZE, corners = [[s, w], [s, e], [n, w], [n, e], [(s + n) / 2, w], [(s + n) / 2, e], [s, (w + e) / 2], [n, (w + e) / 2]].map((q) => lambert93(...q)), [x0, y0, x1, y1] = boxOf(corners), tiles = new Map(), wanted = [];
+  for (let i = Math.floor((x0 - 40) / WIDE); i <= Math.floor((x1 + 40) / WIDE); i++) for (let j = Math.floor((y0 - 40) / WIDE); j <= Math.floor((y1 + 40) / WIDE); j++) wanted.push([i, j]);
+  say(`Reading ${wanted.length} squares of bare ground from France's laser scan...`);
+  await Promise.all([0, 1, 2].map(async () => {
+    for (let t; (t = wanted.pop()); ) {
+      const [i, j] = t, b = await getBytes(`https://data.geopf.fr/wms-r?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93", STYLES: "", CRS: "EPSG:2154", BBOX: [i * WIDE, j * WIDE, (i + 1) * WIDE, (j + 1) * WIDE].join(","), WIDTH: SIZE, HEIGHT: SIZE, FORMAT: "image/x-bil;bits=32" })}`, { timeout: 90_000 });
+      if (b.length !== SIZE * SIZE * 4) throw new Error("France's ground heights came back in another form.");
+      tiles.set(t.join(), new DataView(b.buffer, b.byteOffset, b.length));
+    }
+  }));
+  const at = (c, r) => { const i = Math.floor(c / SIZE), j = Math.floor(r / SIZE), v = tiles.get(`${i},${j}`)?.getFloat32(((SIZE - 1 - (r - j * SIZE)) * SIZE + c - i * SIZE) * 4, true); return v > -50 && v < 5000 ? v : null; };
+  return (lat, lon) => {
+    const [x, y] = lambert93(lat, lon), c = Math.floor(x / CELL), r = Math.floor(y / CELL), seen = [];
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const v = at(c + i, r + j); if (v !== null) seen.push(v); }
+    return seen.length ? seen.sort((a, b) => a - b)[seen.length >> 1] : undefined;
+  };
+}
 
 /** The tax office's codes, up to two for each building. */
 const ROOFS = { 1: "tile", 2: "slate", 3: "zinc", 4: "flat" }, WALLS = { 1: "stone", 2: "millstone", 3: "concrete", 4: "brick", 5: "plaster", 6: "wood" };
@@ -80,6 +107,8 @@ export async function addFrance(buildings, [lat0, lon0], [s, w, n, e]) {
       if (page.features.length < PAGE) break;
     }
   }));
+  // The south has pale, half-round canal tiles instead of the north's dark flat ones. Their colors were measured in Bordeaux, in the photo of BD ORTHO.
+  if (lat0 < 46.3) for (const r of records.values()) if (r.roof === "tile") r.roof = "canal";
   const added = match(buildings, [...records.values()], to);
   return added ? { added, source: TOPO } : null;
 }

@@ -1,0 +1,23 @@
+{
+  "id": "w713925939",
+  "name": "Terrace beside Artus Court",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 1,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/713925939",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "The map drew this terrace about 8 m tall. GUGiK's open surface model (0.5 m, flown in 2024) shows its floor 1 m above the square. Its middle part belongs to the model of Artus Court. The low stone wall along its edge is drawn by eye from photos on Wikimedia Commons.",
+  "sections": [
+    {"outline":[[54.3487373,18.6531284],[54.3486914,18.6530965],[54.3486736,18.653169],[54.3487178,18.6532009],[54.3487258,18.6531701]],"top":1,"windows":"none","wall":"#b9b1a1","roofColor":"#a59f93"},
+    {"outline":[[54.348637,18.6535555],[54.3485982,18.6535235],[54.3485858,18.6535821],[54.3486228,18.6536111]],"top":1,"windows":"none","wall":"#b9b1a1","roofColor":"#a59f93"},
+    {"outline":[[54.3486914,18.6530965],[54.3486736,18.653169],[54.348675,18.6531699],[54.3486927,18.6530974]],"base":0.95,"top":1.85,"windows":"none","wall":"#c4bcab","roofColor":"#cdc5b5"},
+    {"outline":[[54.3485982,18.6535235],[54.3485858,18.6535821],[54.3485872,18.653583],[54.3485996,18.6535244]],"base":0.95,"top":1.85,"windows":"none","wall":"#c4bcab","roofColor":"#cdc5b5"}
+  ]
+}

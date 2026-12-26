@@ -75,6 +75,10 @@
     "ne": {
       "name": "Grand Canyon",
       "region": "Arizona"
+    },
+    "th": {
+      "name": "อุทยานแห่งชาติแกรนด์แคนยอน",
+      "region": "รัฐแอริโซนา"
     }
   },
   "kind": "park",

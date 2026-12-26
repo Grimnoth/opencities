@@ -1,0 +1,13 @@
+{
+  "id": "w568436009",
+  "name": "Monument aux Girondins",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 54,
+      "source": "https://www.pss-archi.eu/immeubles/FR-33063-4924.html",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "This is the height to the top of the winged figure. IGN's laser scan leaves the column out, so it couldn't be compared."
+}

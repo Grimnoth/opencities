@@ -1,0 +1,5 @@
+# Sources for Dublin
+
+These parts of the map are under other terms than the rest of the city data. See [DATA-LICENSE.md](../../../DATA-LICENSE.md).
+
+- **Dublin:** building heights, ground heights, aerial photos and the shapes of six landmarks from the [2015 Aerial Laser and Photogrammetry Survey of Dublin City](https://doi.org/10.17609/N8MQ0N) by Debra F. Laefer, Saleh Abuwarda, Anh-Vu Vo, Linh Truong-Hong and Hamid Gharibi, New York University, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped, recolored and simplified. Outside the scan, ground heights are from GEDTM30, as in Hong Kong. The photo around the center contains modified Copernicus Sentinel data 2023 (Sentinel-2, June 4, 2023), under the [Copernicus Sentinel data terms](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice), read through Microsoft's Planetary Computer. The landmarks' outlines and the Guinness Storehouse are drawn from OpenStreetMap, under the ODbL, and their windows and colors are estimated from openly licensed photos.

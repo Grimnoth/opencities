@@ -75,6 +75,10 @@
     "ne": {
       "name": "Pittsburgh",
       "region": "Pennsylvania"
+    },
+    "th": {
+      "name": "พิตต์สเบิร์ก",
+      "region": "รัฐเพนซิลเวเนีย"
     }
   },
   "kind": "city",
