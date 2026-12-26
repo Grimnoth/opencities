@@ -1,4 +1,4 @@
-// The car: an original two-door coupe, 4.7 m long, facing +z. It isn't any real make. Run with: node site/scripts/art/car.mjs
+// The car: an original convertible with four seats and no roof, 4.7 m long, facing +z. It isn't any real make. Run with: node site/scripts/art/car.mjs
 import { abs, blend, both, box, clamp, curve, cut, egg, exp, hypot, join, lighten, max, mesh, min, mix, noise, openness, outline, rgb, rod, save, step } from "./sculpt.mjs";
 
 export const WHEELS = { front: 1.4, back: -1.36, up: 0.345 };
@@ -26,18 +26,31 @@ const roof = curve([[-2.0, 0.75], [-1.85, 0.93], [-1.5, 1.045], [-1.05, 1.195], 
 const cabinHalf = (y, z) => 0.795 - 0.44 * max(0, y - 0.93) - 0.09 * step(-0.7, -1.7, z);
 const cabin = (x, y, z) => { const a = abs(x), slope = 0.82; return max(both((a - cabinHalf(y, z)) * 0.92, (y - roof(z) + 0.05 * (a / 0.65) ** 2.5) * slope, 0.06), 0.86 - y); };
 const mirror = (x, y, z) => { const a = abs(x); return join(box(a - 0.945, y - 1.005, z - 0.5 + (a - 0.945) * 0.35, 0.1, 0.058, 0.055, 0.045), rod(a, y, z, [0.77, 0.945, 0.52], [0.88, 0.985, 0.5], 0.022), 0.03); };
-const shell = (x, y, z) => { const d = join(lower(x, y, z), cabin(x, y, z), 0.028); return cut(d, scoop(x, y, z), 0.01); };
+/** The room for four people: open at the top, with a well for the feet under the dashboard. It narrows between the back wheels. */
+const room = (x, y, z) => min(box(x, y - 0.9, z + 0.18, 0.66, 0.6, 0.73, 0.08), box(x, y - 0.9, z + 1.12, 0.53, 0.6, 0.3, 0.08), box(x, y - 0.54, z - 0.66, 0.6, 0.24, 0.2, 0.06));
+/** What is left of the cabin: the frame around the windscreen. */
+const frame = (x, y, z) => {
+  const a = abs(x), rim = cabinHalf(y, z) - a;
+  let d = max(skinOf(cabin(x, y, z), 0, 0.032), 0.17 - z);
+  d = cut(d, max(0.052 - rim, 0.948 - y, y - 1.272), 0.006);
+  return cut(d, max(doorGlass(z, y) + 0.012, 0.5 - a), 0.006);
+};
+const shell = (x, y, z) => { const d = join(cut(lower(x, y, z), room(x, y, z), 0.03), frame(x, y, z), 0.02); return cut(d, scoop(x, y, z), 0.01); };
 /** A vent behind the door. */
 const scoopLine = outline([[-0.78, 0.6], [-0.98, 0.69], [-0.99, 0.55], [-0.82, 0.5]]), scoop = (x, y, z) => max(scoopLine(z, y), 0.845 - abs(x));
 
 // Windows are cut from the cabin's own surface, so they follow its curve exactly.
-const doorGlass = outline([[0.52, 0.975], [0.1, 1.232], [-0.12, 1.252], [-0.52, 1.236], [-0.6, 0.985]]), backGlass = outline([[-0.68, 0.988], [-0.6, 1.222], [-0.78, 1.18], [-1.16, 1.035], [-1.2, 0.998]]);
-const windows = (x, y, z, grow) => {
-  const a = abs(x), side = max(min(doorGlass(z, y), backGlass(z, y)) - grow, 0.5 - a), rim = cabinHalf(y, z) - a;
-  const front = max(0.052 - rim, 0.948 - y, y - 1.272, 0.12 - z) - grow, rear = max(0.085 - rim, 1.03 - y, y - 1.268, z + 0.42) - grow;
-  return min(side, max(front, 0.0 - z), max(rear, z));
+const doorGlass = outline([[0.52, 0.975], [0.1, 1.232], [-0.12, 1.252], [-0.52, 1.236], [-0.6, 0.985]]);
+/** The windscreen is the only glass. */
+const windows = (x, y, z, grow) => max(0.052 - (cabinHalf(y, z) - abs(x)), 0.948 - y, y - 1.272, 0.2 - z) - grow;
+function skinOf(f, out, deep) { const d = f - out; return max(d, -d - deep); }
+/** Two seats in front, a bench behind, and a wheel to steer with. */
+const seats = (x, y, z) => {
+  const a = abs(x);
+  let d = min(box(a - 0.36, y - 0.37, z + 0.12, 0.25, 0.07, 0.28, 0.05), box(a - 0.36, y - 0.72 + (z + 0.47) * 0.5, z + 0.47, 0.24, 0.36, 0.055, 0.05));
+  d = min(d, box(x, y - 0.37, z + 1.0, 0.5, 0.07, 0.25, 0.05), box(x, y - 0.68, z + 1.34, 0.5, 0.3, 0.06, 0.05));
+  return min(d, hypot(hypot(x - 0.36, y - 0.9) - 0.15, z - 0.42) - 0.018, rod(x, y, z, [0.36, 0.9, 0.42], [0.36, 0.82, 0.62], 0.02), box(x, y - 0.82, z - 0.66, 0.62, 0.1, 0.12, 0.05));
 };
-const skinOf = (f, out, deep) => { const d = f - out; return max(d, -d - deep); };
 const glass = (x, y, z) => max(skinOf(cabin(x, y, z), 0.0045, 0.02), windows(x, y, z, 0));
 const seal = (x, y, z) => max(skinOf(cabin(x, y, z), 0.0025, 0.02), windows(x, y, z, 0.015));
 const on = (x, y, z, out) => skinOf(lower(x, y, z), out, 0.05);
@@ -90,6 +103,7 @@ function seams() {
   return out;
 }
 
+export { seats, shell };
 const all = (x, y, z) => min(shell(x, y, z), mirror(x, y, z), y), open = openness(all, 0.3), flat = (hex) => () => rgb(hex);
 const body = [-1.0, 0.14, -2.45, 1.0, 1.36, 2.45], parts = new Map();
 const add = (name, m, color, shade = 1) => {
@@ -99,10 +113,11 @@ const add = (name, m, color, shade = 1) => {
   parts.set(name, into);
 };
 // The wheel wells are bare black, not painted.
-add("paint", mesh(shell, body, 0.015, 0.005), ([x, y, z]) => (wheelAt(y, z) < 0.409 && abs(x) < 0.93 ? [0.03, 0.03, 0.03] : [1, 1, 1]));
+add("paint", mesh(shell, body, 0.015, 0.005), ([x, y, z]) => ((wheelAt(y, z) < 0.409 && abs(x) < 0.93) || (room(x, y, z) < 0.012 && y < top(z) - 0.06) ? [0.03, 0.03, 0.03] : [1, 1, 1]));
 add("paint", mesh(mirror, [-1.1, 0.9, 0.38, 1.1, 1.1, 0.64], 0.01, 0.004), flat("#ffffff"));
-add("glass", mesh(glass, [-0.9, 0.9, -1.8, 0.9, 1.36, 0.95], 0.011, 0.003), flat("#ffffff"), 0.3);
-add("dark", mesh(seal, [-0.9, 0.9, -1.8, 0.9, 1.36, 0.95], 0.011, 0.003), flat("#ffffff"), 0.3);
+add("glass", mesh(glass, [-0.9, 0.9, 0.1, 0.9, 1.36, 0.95], 0.011, 0.003), flat("#ffffff"), 0.3);
+add("dark", mesh(seal, [-0.9, 0.9, 0.1, 0.9, 1.36, 0.95], 0.011, 0.003), flat("#ffffff"), 0.3);
+add("dark", mesh(seats, [-0.7, 0.26, -1.45, 0.7, 1.12, 0.82], 0.012, 0.004), flat("#3a2a20"), 0.5);
 add("dark", mesh(dark, [-1.0, 0.14, -2.45, 1.0, 1.0, 2.46], 0.012, 0.004), flat("#ffffff"), 0.6);
 add("seams", seams(), flat("#8a8a8a"), 0);
 add("lamps", mesh(lamps, [-0.8, 0.5, 1.9, 0.8, 0.7, 2.4], 0.0045, 0.002), flat("#ffffff"), 0);
