@@ -1,0 +1,116 @@
+{
+ "id": "w198245856",
+ "name": "Spring",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 132.3,
+   "source": "https://www.skyscrapercenter.com/building/x/10361",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/198245856",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the main roof, at about 124.5 m, is from the 2017 laser scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.26882,
+     -97.7542581
+    ],
+    [
+     30.2686852,
+     -97.753894
+    ],
+    [
+     30.2687257,
+     -97.7538732
+    ],
+    [
+     30.2687122,
+     -97.7538472
+    ],
+    [
+     30.269085,
+     -97.75366
+    ],
+    [
+     30.2692332,
+     -97.7540553
+    ],
+    [
+     30.269341,
+     -97.753998
+    ],
+    [
+     30.2694488,
+     -97.7542737
+    ],
+    [
+     30.2694757,
+     -97.7543569
+    ],
+    [
+     30.2689592,
+     -97.7546169
+    ]
+   ],
+   "top": 14.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2690266,
+     -97.7540449
+    ],
+    [
+     30.268811,
+     -97.7541489
+    ],
+    [
+     30.2687122,
+     -97.7538836
+    ],
+    [
+     30.2689278,
+     -97.7537744
+    ]
+   ],
+   "top": 124.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.268948,
+     -97.7540039
+    ],
+    [
+     30.2688402,
+     -97.7540559
+    ],
+    [
+     30.2687908,
+     -97.7539233
+    ],
+    [
+     30.2688986,
+     -97.7538687
+    ]
+   ],
+   "base": 124.0,
+   "top": 132.3,
+   "wall": "#b9bcbc",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

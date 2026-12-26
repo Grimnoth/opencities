@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { buildingGeometry, flatGeometry, roadGeometry, type SceneData } from "./build.ts";
 import { compact, letGo } from "./corners.ts";
-import { picture, treeGeometry } from "./detail.ts";
+import { picture, treeShapes } from "./detail.ts";
 import { pairs } from "./facades.ts";
 import { tileOf } from "./grid.ts";
 import { type Deck, decksOf, type Ground, paintFlat } from "./hills.ts";
@@ -111,13 +111,13 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
   plain.frustumCulled = false;
   scene.add(sky, plain);
 
-  type Here = { node: Node; group: THREE.Group; ground: Ground; shown: { value: number }; whole: boolean; cells: Map<number, THREE.Object3D>; solid: THREE.BufferGeometry[]; trees: { near: THREE.Mesh; far: THREE.Mesh; shadow: THREE.Mesh; middle: THREE.Vector3 } | null; dispose: () => void };
+  type Here = { node: Node; group: THREE.Group; ground: Ground; shown: { value: number }; whole: boolean; cells: Map<number, THREE.Object3D>; solid: THREE.BufferGeometry[]; trees: { near: THREE.Group; far: THREE.Group; shadow: THREE.Group; middle: THREE.Vector3 } | null; dispose: () => void };
   const nodes = new Map<string, Node>(), here = new Map<string, Here>(), jobs: { owner: Here; run: () => void }[] = [];
   const learn = (zoom: number, x: number, y: number, entry: Entry) => {
     const [x0, z0, wide, deep] = spanOf(zoom, x, y);
     nodes.set(keyOf(zoom, x, y), { key: keyOf(zoom, x, y), zoom, x, y, entry, box: new THREE.Box3(new THREE.Vector3(x0, -20, z0), new THREE.Vector3(x0 + wide, 320, z0 + deep)) });
   };
-  const crowns = [treeGeometry(true), treeGeometry(false)], leaves = new THREE.ShaderMaterial({ defines: { PHOTO: 1, HILLS: 1 }, vertexShader: treeVertex, fragmentShader: treeFragment, uniforms: { ...shared, uGrown: grown } });
+  const crowns = treeShapes(), leaves = [0, 1].map((simple) => new THREE.ShaderMaterial({ defines: { PHOTO: 1, HILLS: 1 }, vertexShader: treeVertex, fragmentShader: treeFragment, uniforms: { ...shared, uGrown: grown, uSimple: { value: simple } } }));
   const under = new THREE.ShaderMaterial({ vertexShader: treeShadowVertex, fragmentShader: shadowFragment, uniforms: { ...shared, uGrown: grown }, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp });
 
   const mount = (key: string, { tile, photo }: { tile: Tile; photo: THREE.Texture }) => {
@@ -133,7 +133,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     const edge = [x0 - wide * PAD, z0 - deep * PAD, x0 + wide * (1 + PAD), z0 + deep * (1 + PAD)] as [number, number, number, number];
     const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, layer(tile.water, LIGHT.water), layer(tile.islands, look.green), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
     photo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 } };
+    const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 }, uOpen: { value: look.open ?? 1e5 } };
     const land = new THREE.ShaderMaterial({ defines, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
     const group = new THREE.Group(), materials: THREE.Material[] = [land], tile3: Here = { node, group, ground, shown: { value: 1 }, whole: false, cells: new Map(), solid: [], trees: null, dispose() {} };
     const floor = (cells: number[], into: THREE.Object3D) => { const m = new THREE.Mesh(groundGeometry(up, span, cells, full ? 6 : 25), land); m.renderOrder = 5; into.add(m); };
@@ -171,18 +171,18 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
           spots.set([x, z, list[i * 3 + 2] / 10, treeVariation(list[i * 3], list[i * 3 + 1])], i * 4);
           feet.set([ground(x, z), (ground(x + 8, z) - ground(x - 8, z)) / 16, (ground(x, z + 8) - ground(x, z - 8)) / 16], i * 3);
         }
-        const tree = new THREE.InstancedBufferAttribute(spots, 4), foot = new THREE.InstancedBufferAttribute(feet, 3), middle = new THREE.Vector3(x0 + wide / 2, ground(x0 + wide / 2, z0 + deep / 2) + 10, z0 + deep / 2);
-        const [near, far] = crowns.map((shape) => {
+        const middle = new THREE.Vector3(x0 + wide / 2, ground(x0 + wide / 2, z0 + deep / 2) + 10, z0 + deep / 2);
+        const shadow = new THREE.Group(), [near, far] = crowns.sort(spots, feet).map((groups, simple) => new THREE.Group().add(...groups.map(({ model, count, spots, feet }) => {
           const g = new THREE.InstancedBufferGeometry();
-          for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, shape.attributes[name].clone());
-          g.setAttribute("aTree", tree); g.setAttribute("aGround", foot);
+          for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, model.attributes[name].clone());
+          g.setAttribute("aTree", spots); g.setAttribute("aGround", feet);
           g.instanceCount = count;
           g.boundingSphere = new THREE.Sphere(middle, Math.hypot(wide, deep) / 2 + 40);
-          const m = new THREE.Mesh(g, leaves);
+          const m = new THREE.Mesh(g, leaves[simple]);
           m.renderOrder = 11;
           return m;
-        }), shadow = new THREE.Mesh(far.geometry, under);
-        shadow.renderOrder = 6;
+        })));
+        for (const m of far.children) { const dark = new THREE.Mesh((m as THREE.Mesh).geometry, under); dark.renderOrder = 6; shadow.add(dark); }
         group.add(near, far, shadow);
         tile3.trees = { near, far, shadow, middle };
       });
@@ -374,8 +374,8 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
       for (const [who, name, run] of on) who.removeEventListener(name, run as EventListener);
       tiles.dispose();
       for (const m of maps) { m.target.depthTexture?.dispose(); m.target.dispose(); }
-      for (const g of [...crowns, sky.geometry, plain.geometry]) g.dispose();
-      for (const m of [leaves, under, dark, sky.material, plain.material]) m.dispose();
+      for (const g of [crowns, sky.geometry, plain.geometry]) g.dispose();
+      for (const m of [...leaves, under, dark, sky.material, plain.material]) m.dispose();
       blank.dispose();
       renderer.dispose();
       renderer.forceContextLoss();

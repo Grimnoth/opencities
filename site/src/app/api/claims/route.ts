@@ -1,14 +1,9 @@
-import { REPO } from "@/lib/brand";
 import { claimsFrom, type Open } from "@/lib/claims";
+import { github } from "@/lib/github";
 
 // The places people are building now, so two people don't build the same one. GitHub is the only list, and nothing is kept here.
 export const dynamic = "force-static", revalidate = 900;
-const API = `https://api.github.com/repos/${REPO.split("/").slice(3).join("/")}`;
-const ask = async <T,>(path: string): Promise<T> => {
-  const r = await fetch(`${API}/${path}`, { headers: { Accept: "application/vnd.github+json" }, next: { revalidate }, signal: AbortSignal.timeout(10_000) });
-  if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
-  return r.json();
-};
+const ask = <T,>(path: string) => github<T>(path, { next: { revalidate } });
 
 export async function GET() {
   try {

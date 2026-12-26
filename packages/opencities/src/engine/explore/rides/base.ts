@@ -6,7 +6,7 @@ import { free } from "../shapes.ts";
 
 type Light = ReturnType<typeof buildLight>["uniforms"];
 /** What the one who drives tells a ride each step. It is what the car is told. */
-export type Going = { x: number; y: number; z: number; heading: number; speed: number; wheel: number; slope: number; high: number; air: boolean; hovering: boolean; boost: boolean; rising: number };
+export type Going = { x: number; y: number; z: number; heading: number; speed: number; wheel: number; slope: number; high: number; air: boolean; hovering: boolean; boost: boolean; pedaling?: boolean; rising: number };
 /** Lets something out of a spot on the ride, in meters from its middle on the road, toward a direction. */
 export type Blow = (x: number, y: number, z: number, dx: number, dy: number, dz: number, big: number, speed: number) => void;
 export type Design = {
@@ -18,6 +18,8 @@ export type Design = {
   sit: Seat; seat: [x: number, y: number, z: number];
   /** Where the people who come along sit. */
   more?: [x: number, y: number, z: number][];
+  /** How they sit, where that isn't how the driver does. */
+  along?: Seat;
   /** The size of the shadow on the road. */
   shadow: [wide: number, long: number];
   trail?: [number, number, number];
@@ -40,7 +42,7 @@ export function rideOf(renderer: THREE.WebGLRenderer, light: Light, d: Design) {
   const blow: Blow = (x, y, z, dx, dy, dz, big, speed) => { root.getWorldQuaternion(turned); jets.puff(root.localToWorld(from.set(x, y, z)), way.set(dx, dy, dz).applyQuaternion(turned), big, speed); };
   let time = 0, left = 0, lean = 0, nose = 0, dip = 0, burst = 0;
   return {
-    group, jets: jets.points, sit: d.sit,
+    group, jets: jets.points, sit: d.sit, along: d.along ?? d.sit,
     /** Where the person is, for whoever places them. */
     seat,
     /** Everybody's seat, with the driver's first. */

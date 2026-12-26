@@ -1,0 +1,24 @@
+{
+  "id": "w372264341",
+  "name": "Baszta Narożna",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 24.4,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/372264341",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map said 1 m, which is only the low remains beside the tower. The eaves are at 17 m. Colors are typical for the city's brick towers.",
+  "sections": [
+    {"outline":[[54.3486236,18.6473274],[54.3485656,18.6472442],[54.3485521,18.6472442],[54.3485432,18.6472673],[54.3485207,18.6472366],[54.3484937,18.647252],[54.3484847,18.6472828],[54.3484893,18.6473136],[54.3485117,18.6473366],[54.3485697,18.6473968]],"top":1.2,"windows":"none","wall":"#8d5140","roofColor":"#9a8f84"},
+    {"outline":[[54.3485747,18.6473903],[54.3486136,18.6474789],[54.348707,18.6473586],[54.3486681,18.6472701]],"top":17,"windows":"none","wall":"#8d5140","roofColor":"#b4573a"},
+    {"outline":[[54.3486006,18.647357],[54.3486395,18.6474456],[54.3486812,18.6473919],[54.3486423,18.6473034]],"base":17,"top":24.4,"roof":"gable","roofHeight":7.3,"ridge":"short","windows":"none","wall":"#8d5140","roofColor":"#b4573a"},
+    {"outline":[[54.3485747,18.6473903],[54.3486136,18.6474789],[54.3486654,18.6474123],[54.3486265,18.6473237]],"base":17,"top":24.4,"roof":"pointed","roofHeight":7.3,"windows":"none","wall":"#8d5140","roofColor":"#b4573a"},
+    {"outline":[[54.3486164,18.6473367],[54.3486553,18.6474252],[54.348707,18.6473586],[54.3486681,18.6472701]],"base":17,"top":24.4,"roof":"pointed","roofHeight":7.3,"windows":"none","wall":"#8d5140","roofColor":"#b4573a"}
+  ]
+}
