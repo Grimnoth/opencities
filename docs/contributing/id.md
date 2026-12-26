@@ -10,6 +10,8 @@ Cara termudah adalah membiarkan AI-mu menangani persiapannya. Salin prompt dari 
 2. **Seseorang** melihat hasilnya dalam 3D.
 3. Setelah digabungkan, perubahanmu tayang di opencities.dev, dan nama pengguna GitHub-mu ditambahkan ke halaman kontributor.
 
+**Kami meninjau paling banyak 5 pull request per orang per hari,** supaya semua mendapat giliran. Kamu boleh membuka lebih banyak, dan sisanya menunggu hari berikutnya.
+
 ## Kontribusi pertama yang bagus
 
 - Klik bangunan yang kamu kenal di situs, lalu "Sempurnakan bangunan ini".

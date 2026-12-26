@@ -90,15 +90,15 @@ export function TourButton({ city, roaming, onAgain, ...props }: Shared & { city
   const says = seen ? t("tour.short", { seen, all: stops.length }) : t("tour.see.long");
   const said = goal && !all[place]?.seen[goal.id] ? landmarkIn(goal, language) : null;
   // On the map itself the button is the way in, until there is nothing left to visit.
-  const next = nextOf(all, place, stops), press = () => { if (!roaming && next) { setOpen(false); props.onAim(next); } else setOpen(!open); };
+  const done = seen === stops.length, next = nextOf(all, place, stops), press = () => { if (!roaming && next) { setOpen(false); props.onAim(next); } else setOpen(!open); };
   return (
-    <div ref={box} className={`absolute z-20 ${roaming ? "top-17 left-34 landscape:max-lg:top-34 lg:left-3" : "top-14 left-3 lg:top-22"} ${open ? "z-40" : ""}`}>
+    <div ref={box} className={`absolute z-20 ${roaming ? `top-17 left-34 ${done ? "" : "landscape:max-lg:top-34"} lg:left-3` : "top-14 left-3 lg:top-22"} ${open ? "z-40" : ""}`}>
       <div className={`flex w-fit glass rounded-lg lg:max-w-96 ${roaming ? "max-w-[calc(100vw-12rem)]" : "max-w-[calc(100vw-5.5rem)] short:max-w-[calc(100vw-8.5rem)]"}`}>
       <button onClick={press} onMouseDown={(e) => e.preventDefault()} aria-expanded={roaming || !next ? open : undefined} aria-label={`${says}. ${t("tour.open", { seen, all: stops.length })}`} title={t("tour")} className="flex min-h-11 min-w-0 items-center gap-2 px-3 text-start text-[15px] font-semibold">
         {far && said
           ? <svg ref={arrow} className="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="#f3c56b" aria-hidden><path d="M12 2 20 21 12 16.500 4 21Z" /></svg>
           : <svg className="shrink-0" width="20" height="20" viewBox="0 0 24 24" fill="#f3c56b" aria-hidden><path d="M12 2.200 15 8.700 22 9.500 16.800 14.300 18.200 21.300 12 17.800 5.800 21.300 7.200 14.300 2 9.500 9 8.700Z" /></svg>}
-        {far && said ? <span className="shrink-0 max-lg:hidden">{seen}/{stops.length}</span> : <span className="min-w-0 leading-tight">{seen ? says : <><span className="lg:hidden">{t("tour.see")}</span><span className="max-lg:hidden">{says}</span></>}</span>}
+        {far && said ? <span className="shrink-0 max-lg:hidden">{seen}/{stops.length}</span> : /* On a phone, a finished tour is only its star, and the ways to get around move up beside it. */ <span className={`min-w-0 leading-tight ${done ? "max-lg:hidden" : ""}`}>{seen ? says : <><span className="lg:hidden">{t("tour.see")}</span><span className="max-lg:hidden">{says}</span></>}</span>}
         {far && said && <><span className="min-w-0 truncate font-medium max-lg:hidden">{said}</span><span className="font-medium opacity-85 max-lg:truncate lg:shrink-0">{t("tour.away", { distance: far })}</span></>}
       </button>
         {/* The button flies on to the next stop, so the list has its own. */}

@@ -6,7 +6,7 @@
 {"id":"n10067999408","name":"Terracotta Coffee","kind":"cafe","at":[13.73665,100.53033],"cuisine":"coffee_shop","address":"254 ถนนพญาไท","hours":"Mo-Fr 07:00-17:00; Sa 09:00-16:00","checked":"2026-09-23"},
 {"id":"n10067999409","name":"โกบ๊อ To Go","kind":"restaurant","at":[13.73668,100.53044],"cuisine":"chinese"},
 {"id":"n10074295417","name":"Thai Legal Consulting","kind":"cafe","at":[13.72732,100.52792],"cuisine":"chinese;teahouse;chinese_tea","address":"33 ห้อง 160/06 ชั้น G ถนนนราธิวาสราชนครินทร์","hours":"Monday - Saturday 8:30-18:30"},
-{"id":"n10078070692","name":"Sak-D","kind":"laundry","at":[13.73322,100.52661],"website":"https://www.facebook.com/SAKD0845558299/"},
+{"id":"n10078070692","name":"Sak-D","kind":"laundry","at":[13.73322,100.52661]},
 {"id":"n10080517094","name":"Starbucks","kind":"cafe","at":[13.74445,100.5308],"cuisine":"coffee_shop"},
 {"id":"n10080517096","name":"Café Amazon","kind":"cafe","at":[13.74458,100.53151],"cuisine":"coffee_shop"},
 {"id":"n10080517098","name":"7-Eleven","kind":"convenience","at":[13.74443,100.53099]},
