@@ -1,0 +1,13 @@
+{
+  "id": "w44075406",
+  "name": "Old Library",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 23.8,
+      "source": "https://doi.org/10.17609/N8MQ0N",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "Measured in the 2015 laser scan: the top of the chimneys over the ground beside the building. The roof's ridge is at 22.7 m and the parapet at 18.9 m."
+}

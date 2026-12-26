@@ -1,0 +1,76 @@
+{
+ "id": "w767964260",
+ "name": "Unnamed building",
+ "by": "zhou-boxuan",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/767964260",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. OpenStreetMap gives 40 m, but the scan shows no roof that high over most of this outline. The outline was on the map before the scan was made.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9479323,
+     -90.0723072
+    ],
+    [
+     29.9479098,
+     -90.0721931
+    ],
+    [
+     29.9479682,
+     -90.0721724
+    ],
+    [
+     29.9478918,
+     -90.0718199
+    ],
+    [
+     29.9480535,
+     -90.0717836
+    ],
+    [
+     29.9481344,
+     -90.0721257
+    ],
+    [
+     29.9481703,
+     -90.0721154
+    ],
+    [
+     29.9481973,
+     -90.0722294
+    ]
+   ],
+   "top": 17.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9480086,
+     -90.0722709
+    ],
+    [
+     29.9479143,
+     -90.0718303
+    ],
+    [
+     29.9480356,
+     -90.071794
+    ],
+    [
+     29.9481299,
+     -90.0722346
+    ]
+   ],
+   "top": 17.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  }
+ ]
+}
