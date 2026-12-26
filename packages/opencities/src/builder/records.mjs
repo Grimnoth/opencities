@@ -2,7 +2,6 @@
 import { isUndrawn } from "./undrawn.mjs";
 import { AUSTRALIA, australiaGround } from "./australia.mjs";
 import { addRoofs, bavariaHouses } from "./bavaria.mjs";
-import { capeGround, TOWN } from "./capetown.mjs";
 import { addFrance } from "./france.mjs";
 import { boxOf, inside, METERS, middle } from "./geo.mjs";
 import { GEDTM, townGround } from "./gedtm.mjs";
@@ -163,11 +162,6 @@ export const CITIES = [
   {
     box: [21.22, -157.97, 21.42, -157.7], outlines: overturePieces, houses: unmapped, mountains: true,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints", license: "ODbL-1.0", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
-  },
-  // Cape Town, between the harbor and Table Mountain. `peaks` lifts summits such as Lion's Head to the height the map gives.
-  {
-    box: [-34.02, 18.33, -33.85, 18.52], ground: capeGround, groundSource: TOWN, outlines: overturePieces, houses: unmapped, mountains: true, peaks: true,
-    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
   // Taichung, with Fengyuan in its north, where `arcades` names the streets whose covered walkways show in photos on Mapillary. The map has about one building in ten there, and the city's survey has them all, with their floors. The foothills start at Fengyuan's eastern edge. `rails` raises the railway, which runs on a viaduct through the middle of town.
   {
