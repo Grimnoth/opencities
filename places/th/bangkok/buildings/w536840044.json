@@ -1,0 +1,21 @@
+{
+  "id": "w536840044",
+  "name": "Q Chidlom",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 162,
+      "source": "https://www.skyscrapercenter.com/building/q-chidlom/31451",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/536840044",
+    "https://www.skyscrapercenter.com/building/q-chidlom/31451"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7489569, 100.543615], [13.7492534, 100.543678], [13.7492023, 100.5439329], [13.7489058, 100.5438699]], "top": 157, "windows": "separate", "wall": "#c5beb2", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7489913, 100.5436595], [13.7492047, 100.5437049], [13.7491679, 100.5438884], [13.7489545, 100.543843]], "base": 157, "top": 162, "windows": "none", "wall": "#c5beb2", "roofColor": "#9b9d9b"}
+  ]
+}

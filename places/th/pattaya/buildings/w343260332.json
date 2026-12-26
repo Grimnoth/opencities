@@ -1,0 +1,68 @@
+{
+  "id": "w343260332",
+  "name": "North Point Tower 1",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 226,
+      "source": "https://www.skyscrapercenter.com/building/north-point-tower-1/5247",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/343260332",
+    "https://www.skyscrapercenter.com/building/north-point-tower-1/5247"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The set-back top 10 m for machine rooms, the windows and the colors are estimated. The map has no name for it. It is matched by its place, its number of floors and the year it was finished. Its thin golden mast is left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9618322,
+          100.8855041
+        ],
+        [
+          12.9618844,
+          100.8856227
+        ],
+        [
+          12.961531,
+          100.8857865
+        ],
+        [
+          12.9614788,
+          100.8856679
+        ]
+      ],
+      "top": 216,
+      "windows": "bands",
+      "wall": "#e6e3dc",
+      "roofColor": "#b4b2ac"
+    },
+    {
+      "outline": [
+        [
+          12.961772,
+          100.8855606
+        ],
+        [
+          12.9618033,
+          100.8856317
+        ],
+        [
+          12.9615912,
+          100.88573
+        ],
+        [
+          12.9615599,
+          100.8856589
+        ]
+      ],
+      "base": 216,
+      "top": 226,
+      "windows": "none",
+      "wall": "#e6e3dc",
+      "roofColor": "#a3a29d"
+    }
+  ]
+}
