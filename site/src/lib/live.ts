@@ -1,6 +1,6 @@
 import { type CityView, ME, SEATS, shared, type Way } from "opencities/engine";
 export { type Invited, inviteLink, invitedTo } from "./invite";
-import { EMOJI, FLOOD, type Heard, isRoomCode, NEAR, pack, PATIENCE, roomCode, type Said, unpack } from "opencities-live/rules";
+import { EMOJI, FLOOD, type Heard, isPass, isRoomCode, NEAR, pack, PATIENCE, roomCode, roomFor, type Said, ticket as digits, unpack } from "opencities-live/rules";
 
 /** The small server in `live/`. Without it, as in every fork and local copy, nobody else is seen and nothing is sent. */
 const SERVER = process.env.NEXT_PUBLIC_LIVE_URL?.replace(/\/$/, "");
@@ -26,26 +26,28 @@ function deviceId() {
   return device;
 }
 
+/** How someone gets into a private room: its name, and the owner's own code or the invitation they came with. */
+export type Room = { id: string; k?: string; p?: string };
 /**
- * The code of the private room someone is in. Their own is made the first time and kept on the device, so the same link keeps working for their friends.
- * A room they were invited to lasts as long as the page. It is no name: only people who were given the link know it.
+ * The private room someone is in. Their own belongs to a secret code that is made the first time and kept on the device, and only the room's name goes into a link.
+ * A room they were invited to lasts as long as the page, and so does what the server gave them to come back with.
  */
-let invited: string | null = null;
-export function roomNow() {
+let invited: Room | null = null;
+const stays = new Map<string, string>();
+export async function roomNow(): Promise<Room> {
   if (invited) return invited;
   let own = "";
   try { own = localStorage.getItem(ROOM) ?? ""; } catch { /* storage is blocked */ }
-  return isRoomCode(own) ? own : newRoom();
-}
-/** A new room of their own, which nobody has the link to yet. */
-export function newRoom() {
-  invited = null;
-  const code = roomCode();
-  try { localStorage.setItem(ROOM, code); } catch { invited = code; /* storage is blocked, so it lasts as long as the page */ }
-  return code;
+  if (!isRoomCode(own)) { own = roomCode(); try { localStorage.setItem(ROOM, own); } catch { /* storage is blocked, so it lasts as long as the page */ } }
+  const room = { id: await roomFor(own), k: own };
+  // Without storage, the same room serves until the page closes.
+  try { if (localStorage.getItem(ROOM) !== own) invited = room; } catch { invited = room; }
+  return room;
 }
 /** Someone opened a link to a private room. */
-export const joinRoom = (code: string) => { if (isRoomCode(code)) invited = code; };
+export const joinRoom = (id: string, pass: string) => { if (isRoomCode(id) && isPass(pass)) invited = { id, p: pass }; };
+/** The invitation ended, so the next private room is their own. */
+export const leaveRoom = () => { invited = null; };
 
 /** What the buttons about rides need: whose ride this person is on, who rides with them, who asked or offered and is waiting for an answer, and whom they asked themselves. Names are in the language of this page. */
 export type Rides = { aboard: { id: string; name: string } | null; riders: number; asked: { id: string; name: string; does: "ask" | "offer" } | null; waiting: { id: string; name: string } | null };
@@ -55,7 +57,7 @@ const NOBODY: Rides = { aboard: null, riders: 0, asked: null, waiting: null };
 
 export type Live = ReturnType<typeof goLive>;
 /** Shows other people who roam the same map, and shows them this person's avatar. Only where someone stands in the 3D city is sent, and never anything typed. `count` hears how many people are here, null while not connected, or "full" when there is no free place. Then it asks again after 4 seconds, and once a minute. */
-export function goLive({ view, place, room, avatar, name, names, car, count, rides, follow }: { view: CityView; place: string; /** The code of a private room, or null for the room that everybody shares. */ room: string | null; avatar: string; /** The number of their name, and all names in the language of this page. */ name: number | null; names: string[]; car: string; count: (people: number | null | "full") => void; /** Hears each change about rides. */ rides: (now: Rides) => void; /** Whoever drives went on to this map, and takes this person along. */ follow: (map: string) => void }) {
+export function goLive({ view, place, room, avatar, name, names, car, count, rides, follow, ended }: { view: CityView; place: string; /** A private room, or null for the room that everybody shares. */ room: Room | null; /** The invitation to the private room has ended. */ ended: () => void; avatar: string; /** The number of their name, and all names in the language of this page. */ name: number | null; names: string[]; car: string; count: (people: number | null | "full") => void; /** Hears each change about rides. */ rides: (now: Rides) => void; /** Whoever drives went on to this map, and takes this person along. */ follow: (map: string) => void }) {
   type Socket = InstanceType<typeof import("partysocket/ws").default>;
   let now = { view, place }, socket: Socket | null = null, turn = 0, last = "", said = 0, over = false, worn = false, tries = 0, hide: ReturnType<typeof setTimeout> | undefined, again: ReturnType<typeof setTimeout> | undefined;
   /** Everybody here, with their avatar. */
@@ -91,16 +93,17 @@ export function goLive({ view, place, room, avatar, name, names, car, count, rid
     const { default: Socket } = await import("partysocket/ws");
     if (mine !== turn) return;
     // After a few tries it stays quiet until the next map, so a server that is down costs nothing.
-    const s = socket = new Socket(() => `${SERVER}/${now.place}${room ? `~${room}` : ""}?d=${deviceId()}`, [], { maxRetries: 4, minReconnectionDelay: 1000, maxReconnectionDelay: 15_000, maxEnqueuedMessages: 0 });
+    const s = socket = new Socket(() => `${SERVER}/${now.place}${room ? `~${room.id}` : ""}?d=${deviceId()}${room?.k ? `&k=${room.k}` : room && stays.has(room.id) ? `&s=${stays.get(room.id)}` : room?.p ? `&p=${room.p}` : ""}`, [], { maxRetries: 4, minReconnectionDelay: 1000, maxReconnectionDelay: 15_000, maxEnqueuedMessages: 0 });
     s.addEventListener("open", () => { if (mine !== turn) return; last = ""; send({ t: "join", avatar, ...(name !== null && { name }), ...(ticket && { ride: ticket }) }); coming = false; s.send("ping"); });
     s.addEventListener("close", (e) => { if (mine !== turn) return; empty(); tell(); if (e.code === FLOOD) close(); });
     s.addEventListener("message", (e) => {
       if (mine !== turn || e.data === "pong") return;
       let m: Heard;
       try { m = JSON.parse(e.data); } catch { return; }
+      if (m.t === "ended") { over = true; close(); ended(); return; }
       if (m.t === "full") { close(); count("full"); again = setTimeout(open, tries++ ? 60_000 : 4000); return; }
       const meet = (id: string, a: string, at: Parameters<typeof unpack>[0], n?: number) => { const spot = unpack(at); if (!people.has(id)) called.set(id, named(n)); people.set(id, a); ways.set(id, spot.way); now.view.meet(id, a, spot, car, called.get(id)); };
-      if (m.t === "hello") { tries = 0; empty(); self = m.me; for (const p of m.people) { meet(p.id, p.avatar, p.at, p.name); if (p.on) sit(p.id, p.on, p.seat); } tell(); }
+      if (m.t === "hello") { tries = 0; empty(); self = m.me; if (m.stay && room) stays.set(room.id, m.stay); for (const p of m.people) { meet(p.id, p.avatar, p.at, p.name); if (p.on) sit(p.id, p.on, p.seat); } tell(); }
       else if (m.t === "at") { const a = m.avatar ?? people.get(m.id); if (!a) return; const fresh = !people.has(m.id); meet(m.id, a, m.at, m.name); if (fresh) tell(); }
       else if (m.t === "gone") { if (people.delete(m.id)) { called.delete(m.id); ways.delete(m.id); sits.delete(m.id); if (asked?.id === m.id) asked = null; if (waiting === m.id) waiting = null; now.view.walker()?.part(m.id); tell(); report(); } }
       else if (m.t === "on") sit(m.id, m.on, m.seat);
@@ -143,6 +146,8 @@ export function goLive({ view, place, room, avatar, name, names, car, count, rid
       if (!keep) ticket = null;
       void open();
     },
+    /** A new invitation to this private room, good for 10 minutes: what the link needs, or null in the room that everybody shares, or while not connected. */
+    invite() { if (!room || socket?.readyState !== 1) return null; const pass = digits(); send({ t: "pass", pass }); return { id: room.id, pass }; },
     /** Everybody close enough to share a ride with, nearest first, and whether there is a free seat either way. */
     close(): Close[] {
       const walker = now.view.walker(), way = now.view.presence()?.way;

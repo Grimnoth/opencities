@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { type Connection, type ConnectionContext, getServerByName, Server } from "partyserver";
-import { apart, CROWD, deviceIn, EACH, FLOOD, FULL, type Heard, hidden, homeOf, limits, NEAR, PATIENCE, read, roomIn, roomOn, type Said, ticket } from "./rules.ts";
+import { apart, CROWD, deviceIn, EACH, FLOOD, FULL, type Heard, fresh, hidden, homeOf, keysIn, LASTS, limits, NEAR, PATIENCE, read, roomFor, roomIn, roomOn, type Said, STAYS, ticket } from "./rules.ts";
 
 type Env = { Room: DurableObjectNamespace<Room>; Door: DurableObjectNamespace<Door>; Board: DurableObjectNamespace<Board>; ORIGINS: string; JOINS: RateLimit };
 /** All that is known about someone. It is kept with their connection, and is gone when they leave. */
@@ -10,7 +10,7 @@ type Who = { /** Came when there was no free place, and is about to be closed. *
   /** What the people on one ride share, and whether this is the one who drives. It is random, and gone when they leave. */ key?: string; drives?: boolean };
 
 /** Browsers say this now and then. Cloudflare answers by itself, without waking the room. */
-const PING = "ping", PONG = "pong", QUIET = 100_000, HOME = "x-home", REFUSED = "x-refused", HOUR = 3_600_000, AGAIN = 300_000;
+const PING = "ping", PONG = "pong", QUIET = 100_000, HOME = "x-home", REFUSED = "x-refused", ENDED = "x-ended", STAY = "x-stay", HOUR = 3_600_000, AGAIN = 300_000;
 
 /** Who came in through one door: the map of each id, and when. */
 type Inside = Record<string, { room: string; since: number }>;
@@ -48,6 +48,22 @@ export class Door extends DurableObject<Env> {
     for (const id of gone) await this.leave(id);
   }
 
+  /**
+   * A private room has a door of its own, which keeps its invitations: random digits and when they were made, and nothing about anyone.
+   * An invitation lets new people in for 10 minutes. Whoever came in gets other random digits to come back with, on the next map too.
+   */
+  invite(pass: string) { const all = fresh(this.ctx.storage.kv.get<Record<string, number>>("passes") ?? {}, LASTS, 50, Date.now()); all[pass] = Date.now(); this.ctx.storage.kv.put("passes", all); }
+  /** Lets someone in who shows an invitation that is still good, and gives them what to come back with. */
+  admit(pass: string) {
+    const now = Date.now(), made = (this.ctx.storage.kv.get<Record<string, number>>("passes") ?? {})[pass];
+    if (made === undefined || now - made >= LASTS) return null;
+    const stays = fresh(this.ctx.storage.kv.get<Record<string, number>>("stays") ?? {}, STAYS, 200, now), stay = ticket();
+    stays[stay] = now;
+    this.ctx.storage.kv.put("stays", stays);
+    return stay;
+  }
+  back(stay: string) { const since = (this.ctx.storage.kv.get<Record<string, number>>("stays") ?? {})[stay]; return since !== undefined && Date.now() - since < STAYS; }
+
   async alarm() {
     await this.#sweep();
     if (Object.keys(this.#in()).length) await this.ctx.storage.setAlarm(Date.now() + HOUR);
@@ -80,7 +96,8 @@ export class Room extends Server<Env> {
   onStart() { this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair(PING, PONG)); }
 
   onConnect(me: Connection<Who>, { request }: ConnectionContext) {
-    const home = request.headers.get(HOME) ?? "", refused = request.headers.has(REFUSED);
+    const home = request.headers.get(HOME) ?? "", refused = request.headers.has(REFUSED), stay = request.headers.get(STAY);
+    if (request.headers.has(ENDED)) { me.setState({ full: true }); me.send(JSON.stringify({ t: "ended" } satisfies Heard)); return me.close(1000, "ended"); }
     let count = 0;
     for (const c of this.getConnections<Who>()) {
       if (c.id === me.id || c.state?.full) continue;
@@ -94,7 +111,7 @@ export class Room extends Server<Env> {
     }
     me.setState({ home });
     const people = [...this.getConnections<Who>()].flatMap((c) => (c.id !== me.id && c.state?.avatar && c.state.at ? [{ id: c.id, avatar: c.state.avatar, name: c.state.name, at: c.state.at, ...(c.state.on && { on: c.state.on, seat: c.state.seat }) }] : []));
-    me.send(JSON.stringify({ t: "hello", me: me.id, people } satisfies Heard));
+    me.send(JSON.stringify({ t: "hello", me: me.id, ...(stay && { stay }), people } satisfies Heard));
   }
 
   onMessage(me: Connection<Who>, text: unknown) {
@@ -107,6 +124,8 @@ export class Room extends Server<Env> {
     if (who.full) return;
     if (said.t === "join") { if (!who.avatar) me.setState({ ...who, avatar: said.avatar, name: said.name, ...(said.ride && { key: said.ride.key, drives: said.ride.drives }) }); return; }
     if (!who.avatar) return;
+    // Anybody in a private room can invite someone, as with a link to a call.
+    if (said.t === "pass") { if (hidden(this.name)) this.ctx.waitUntil(this.env.Door.get(this.env.Door.idFromName(`r:${this.name.split("~")[1]}`)).invite(said.pass)); return; }
     if (said.t === "at") {
       me.setState({ ...who, at: said.at });
       this.#tell({ t: "at", id: me.id, at: said.at, ...(!who.at && { avatar: who.avatar, name: who.name }) }, me);
@@ -209,6 +228,13 @@ export default {
     // Only what is needed to connect goes on to the room: no address, no id that a browser chose.
     const headers = new Headers();
     for (const [k, v] of request.headers) if (k === "upgrade" || k === "connection" || k.startsWith("sec-websocket-")) headers.set(k, v);
+    // A private room opens for its owner, for an invitation that is still good, and for whoever came in with one before.
+    if (hidden(room)) {
+      const name = room.split("~")[1], { k, p, s } = keysIn(search), keeper = env.Door.get(env.Door.idFromName(`r:${name}`));
+      const stay = k && (await roomFor(k)) === name ? "" : s && (await keeper.back(s)) ? "" : p ? await keeper.admit(p) : null;
+      if (stay === null) { headers.set(ENDED, "1"); return (await getServerByName(env.Room, room)).fetch(new Request(`https://room/?_pk=${crypto.randomUUID()}`, { headers })); }
+      if (stay) headers.set(STAY, stay);
+    }
     const device = deviceIn(search), id = crypto.randomUUID();
     // A browser's door comes first, so that one browser with many windows doesn't use up the places of its address. A browser that sent no id of its own is counted with its address only.
     const doors: [name: string, most: number][] = [...(device ? [[`d:${await codeOf(device, 8)}`, EACH] as [string, number]] : []), [await codeOf(home, 3), CROWD]];

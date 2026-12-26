@@ -44,11 +44,14 @@ export type Packed = readonly [lat: number, lon: number, y: number, turn: number
 export type Ticket = { key: string; /** Whether this is the one who drives. */ drives: boolean };
 /** Asking someone for a ride, offering one, the answer, getting off or dropping someone off, and telling riders which map comes next. */
 export type Ride = { t: "ride"; do: "ask" | "offer" | "yes" | "no"; to: string } | { t: "ride"; do: "off"; to?: string } | { t: "ride"; do: "go"; map: string };
-export type Said = { t: "join"; avatar: string; /** The number of a name, if they chose one. */ name?: number; ride?: Ticket } | { t: "at"; at: Packed } | { t: "emoji"; n: number } | Ride;
+/** How long an invitation to a private room lets new people in, and how long someone who came in can come back, as after a lost connection or on the next map. In milliseconds. */
+export const LASTS = 600_000, STAYS = 12 * 3_600_000;
+export type Said = { /** A new invitation to this private room: 16 random hex digits that the link carries. */ t: "pass"; pass: string } | { t: "join"; avatar: string; /** The number of a name, if they chose one. */ name?: number; ride?: Ticket } | { t: "at"; at: Packed } | { t: "emoji"; n: number } | Ride;
 /** Whose ride someone is on, and in which seat. The one who drives has seat 0. */
 export type Riding = { on?: string; seat?: number };
 export type Heard =
-  | { t: "hello"; /** The id that others know this person by, until they leave. */ me: string; people: ({ id: string; avatar: string; name?: number; at: Packed } & Riding)[] }
+  | { /** The invitation to this private room has ended, or there was none. */ t: "ended" }
+  | { t: "hello"; /** The id that others know this person by, until they leave. */ me: string; /** Lets whoever came with an invitation come back to this private room later. */ stay?: string; people: ({ id: string; avatar: string; name?: number; at: Packed } & Riding)[] }
   | { /** Someone asks for a ride, offers one, or says no. */ t: "ride"; do: "ask" | "offer" | "no"; id: string }
   | { /** The one who drives goes on to this map. */ t: "ride"; do: "go"; id: string; map: string }
   | ({ /** Someone got on a ride, or off it when `on` is missing. */ t: "on"; id: string } & Riding)
@@ -94,6 +97,7 @@ export function read(text: unknown): Said | null {
   try { m = JSON.parse(text); } catch { return null; }
   if (!m || typeof m !== "object") return null;
   if (m.t === "join" && isAvatar(m.avatar)) return { t: "join", avatar: m.avatar, ...(isName(m.name) && { name: m.name }), ...(isTicket(m.ride) && { ride: { key: m.ride.key, drives: m.ride.drives } }) };
+  if (m.t === "pass" && isPass(m.pass)) return { t: "pass", pass: m.pass };
   if (m.t === "ride") {
     if ((m.do === "ask" || m.do === "offer" || m.do === "yes" || m.do === "no") && isId(m.to)) return { t: "ride", do: m.do, to: m.to };
     if (m.do === "off") return { t: "ride", do: "off", ...(isId(m.to) && { to: m.to }) };
@@ -115,8 +119,18 @@ export const hidden = (room: string) => room.includes("~");
 /** A new code for a private room: 16 letters and digits, which nobody can guess. */
 export const roomCode = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => "abcdefghijklmnopqrstuvwxyz0123456789"[b % 36]).join("");
 export const isRoomCode = (v: unknown): v is string => typeof v === "string" && /^[a-z0-9]{16}$/.test(v);
+export const isPass = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f]{16}$/.test(v);
+/**
+ * The room that belongs to a secret code. Its owner keeps the code and shows it to come in, and everybody else sees only the room, which leads back to no code.
+ * So nobody gets into a private room with its name alone: they need an invitation that is still good.
+ */
+export const roomFor = async (code: string) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`room ${code}`)))].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+/** What someone shows to get into a private room: the owner's code `k`, an invitation `p`, or what they got when they came in before, `s`. */
+export const keysIn = (search: string) => { const q = new URLSearchParams(search), k = q.get("k"), p = q.get("p"), s = q.get("s"); return { ...(isRoomCode(k) && { k }), ...(isPass(p) && { p }), ...(isPass(s) && { s }) }; };
+/** The invitations or returns that are still good, with room for one more: the oldest go first. */
+export const fresh = (all: Record<string, number>, lasts: number, most: number, now: number) => Object.fromEntries(Object.entries(all).filter(([, at]) => now - at < lasts).sort((a, b) => b[1] - a[1]).slice(0, most - 1));
 
-/** What one person may send: 8 steps, 1 emoji and 2 words about a ride a second. The rest is left out, and someone who keeps going is a flood. */
+/** What one person may send: 8 steps, 1 emoji and 2 words about a ride or an invitation a second. The rest is left out, and someone who keeps going is a flood. */
 export function limits() {
   let since = 0, steps = 0, rides = 0, all = 0, said = -Infinity, bad = 0;
   return (kind: Said["t"] | null, now: number): "ok" | "skip" | "flood" => {
@@ -125,7 +139,7 @@ export function limits() {
     if (all > 100 || (all > 20 && bad >= 3)) return "flood";
     if (kind === null) return "skip";
     if (kind === "at") return ++steps > 8 ? "skip" : "ok";
-    if (kind === "ride") return ++rides > 2 ? "skip" : "ok";
+    if (kind === "ride" || kind === "pass") return ++rides > 2 ? "skip" : "ok";
     if (kind === "emoji") { if (now - said < 1000) return "skip"; said = now; }
     return "ok";
   };

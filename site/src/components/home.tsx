@@ -97,7 +97,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     const to = invitedTo(location.search);
     if (!to) return;
     history.replaceState(history.state, "", location.pathname);
-    if (to.room) joinRoom(to.room);
+    if (to.room && to.pass) joinRoom(to.room, to.pass);
     setArrive(to); setWalk("pick");
   }, []);
 

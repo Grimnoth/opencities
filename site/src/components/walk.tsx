@@ -7,7 +7,7 @@ import { type CityView, type Options, neighborsOf, type Region, regions, type Sh
 import type { Listed } from "@/lib/brand";
 import type { Key } from "@/lib/language";
 import { track } from "@/lib/analytics";
-import { type Close, goLive, type Invited, inviteLink, LIVE, type Live, newRoom, rememberLive, type Rides, roomNow, wantsLive } from "@/lib/live";
+import { type Close, goLive, type Invited, inviteLink, leaveRoom, LIVE, type Live, rememberLive, type Rides, roomNow, wantsLive } from "@/lib/live";
 import { EMOJI, OUTFITS, PEOPLE } from "opencities-live/rules";
 import { Hours, useOpen } from "./hours";
 import { Back, useText } from "./text";
@@ -100,19 +100,30 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
   /** Rides with other people: what is going on, and who is close enough to ask. */
   const [ride, setRide] = useState<Rides>({ aboard: null, riders: 0, asked: null, waiting: null }), [close, setClose] = useState<Close | null>(null), follow = useRef<(map: string) => void>(() => {});
   /** Public is the room that everybody shares. Private is a room of one's own, for whoever has its link. */
-  const meet = (open = social) => { const view = city.current; if (LIVE && view && me.current) { live.current?.stop(); setRide({ aboard: null, riders: 0, asked: null, waiting: null }); setClose(null); live.current = goLive({ view, place: standing.current, room: open ? null : roomNow(), avatar: nameOf(person, outfit), name: title, names, car: CAR, count: (n) => { setFull(n === "full"); setHere(n === "full" ? null : n); }, rides: setRide, follow: (map) => follow.current(map) }); } };
-  const mingle = () => { const on = !social; setSocial(on); rememberLive(on); setFull(false); setEmoji(false); meet(on); area.current?.focus({ preventScroll: true }); };
+  const meeting = useRef(0), [lapsed, setLapsed] = useState(false);
+  const meet = async (open = social) => {
+    const turn = ++meeting.current, room = open ? null : await roomNow().catch(() => null), view = city.current;
+    if (turn !== meeting.current || !LIVE || !view || !me.current || (!open && !room)) return;
+    live.current?.stop(); setRide({ aboard: null, riders: 0, asked: null, waiting: null }); setClose(null);
+    live.current = goLive({ view, place: standing.current, room, avatar: nameOf(person, outfit), name: title, names, car: CAR, count: (n) => { setFull(n === "full"); setHere(n === "full" ? null : n); }, rides: setRide, follow: (map) => follow.current(map),
+      // The invitation was older than 10 minutes, so they roam with everybody instead.
+      ended: () => { leaveRoom(); setLapsed(true); setTimeout(() => setLapsed(false), 6000); setSocial(true); void meet(true); } });
+  };
+  const mingle = () => { const on = !social; setSocial(on); rememberLive(on); setFull(false); setEmoji(false); void meet(on); area.current?.focus({ preventScroll: true }); };
   useEffect(() => {
     if (step !== "walk") return;
     const look = setInterval(() => { const next = live.current?.close()[0] ?? null; setClose((had) => (had?.id === next?.id && had?.ask === next?.ask && had?.offer === next?.offer ? had : next)); }, 700);
     return () => clearInterval(look);
   }, [step]);
   /** The link that brings a friend right here: copied, or handed to the phone's own way to share. */
-  const [copied, setCopied] = useState(false), [fresh, setFresh] = useState(false);
+  const [copied, setCopied] = useState(false);
   const invite = async () => {
     const p = city.current?.pass();
     if (!p) return;
-    const link = inviteLink(`${location.origin}${location.pathname}`, { at: p.at, y: p.y, facing: p.yaw }, social ? null : roomNow());
+    const room = social ? null : live.current?.invite();
+    // Not connected to the private room right now, so there is nothing to invite anyone to.
+    if (!social && !room) return;
+    const link = inviteLink(`${location.origin}${location.pathname}`, { at: p.at, y: p.y, facing: p.yaw }, room ?? null);
     try { await navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 2500); }
     catch { try { await navigator.share?.({ url: link }); } catch { /* they closed it */ } }
     area.current?.focus({ preventScroll: true });
@@ -156,7 +167,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
       watch(walker);
       walker.name(called.current);
       standing.current = areaId;
-      meet();
+      void meet();
       findRegions(request.signal, (areas) => {
         const view = city.current, here = layer.current;
         if (me.current !== walker) return;
@@ -299,7 +310,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         <div role="group" aria-label={t("privacy.live")} className="grid grid-cols-2 gap-2">
           {[true, false].map((on) => <button key={String(on)} onClick={() => { setSocial(on); rememberLive(on); }} aria-pressed={social === on} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg border-2 bg-white/10 px-2 text-[15px] font-medium hover:border-white ${social === on ? "border-[#f3c56b]" : "border-transparent"}`}><Seen on={on} />{t(on ? "live.public" : "live.private")}</button>)}
         </div>
-        <p className="mt-1 text-[13px]">{t(social ? "live.public.note" : "live.private.note")}{!social && <> <button onClick={() => { newRoom(); setFresh(true); }} disabled={fresh} className="font-semibold underline disabled:no-underline">{t(fresh ? "live.room.made" : "live.room.new")}</button></>}</p>
+        <p className="mt-1 text-[13px]">{t(social ? "live.public.note" : "live.private.note")}</p>
       </div>}
       <button disabled={!ready || state === "loading"} onClick={start} className={`${LIVE ? "mt-3 " : ""}min-h-12 w-full rounded-lg bg-[#f3c56b] text-lg font-semibold text-black hover:brightness-105 disabled:opacity-60`}>{t("walk.start")}</button>
       {(state !== "idle" || !ready) && <p role="status" className="mt-3 text-[15px]">{t(state === "failed" ? "walk.failed" : "walk.loading")}</p>}
@@ -374,6 +385,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         </div>}
         <button onClick={onSwap} className="mt-3 min-h-11 w-full rounded-lg bg-black/6 font-semibold hover:bg-black/12">{t("walk.pick")}</button>
       </section>}
+      {lapsed && <p role="status" className="pointer-events-none absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-center text-[15px]">{t("invite.ended")}</p>}
       {going && <p role="status" className="pointer-events-none absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.loading")}</p>}
       {car === "failed" && <p role="alert" className="absolute inset-x-6 top-1/3 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.failed")}</p>}
     </>

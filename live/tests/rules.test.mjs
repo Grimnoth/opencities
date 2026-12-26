@@ -108,3 +108,20 @@ test("a few words about a ride each second, and no more", () => {
   assert.deepEqual([0, 1, 2, 3].map((i) => allow("ride", 5000 + i)), ["ok", "ok", "skip", "skip"]);
   assert.equal(allow("ride", 6100), "ok");
 });
+
+test("an invitation to a private room lasts 10 minutes", async () => {
+  const { fresh, isPass, keysIn, LASTS, roomFor } = await import("../src/rules.ts");
+  assert.equal(LASTS, 600_000);
+  assert.deepEqual(say({ t: "pass", pass: "0123456789abcdef" }), { t: "pass", pass: "0123456789abcdef" });
+  assert.equal(say({ t: "pass", pass: "hello there, friend" }), null);
+  assert.ok(isPass("0123456789abcdef") && !isPass("0123456789ABCDEF"));
+  // Old ones go, and so do the oldest when there are too many.
+  assert.deepEqual(fresh({ a: 0, b: 500_000, c: 590_000 }, LASTS, 3, 700_000), { c: 590_000, b: 500_000 });
+  assert.deepEqual(fresh({ a: 0 }, LASTS, 50, LASTS), {});
+  // The room's name comes from its owner's code, and never shows the code.
+  const room = await roomFor("0k3n8s2d9f4g7h1j");
+  assert.match(room, /^[0-9a-f]{16}$/);
+  assert.equal(room, await roomFor("0k3n8s2d9f4g7h1j"));
+  assert.notEqual(room, await roomFor("0k3n8s2d9f4g7h1k"));
+  assert.deepEqual(keysIn("?d=x&k=0k3n8s2d9f4g7h1j&p=0123456789abcdef&s=nope"), { k: "0k3n8s2d9f4g7h1j", p: "0123456789abcdef" });
+});
