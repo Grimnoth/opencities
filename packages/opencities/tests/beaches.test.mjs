@@ -7,6 +7,7 @@ import { project } from "../src/builder/geo.mjs";
 import { refreshBeaches } from "../src/builder/refresh.mjs";
 import { isSand, sandIn } from "../src/builder/sand.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
+import { sandOnIslands } from "../src/engine/islets.ts";
 
 const center = [21.27, -157.82], p = project(center);
 const ring = (...corners) => [...corners, corners[0]].map((q) => p.from(q));
@@ -49,4 +50,11 @@ test("reading beaches again changes nothing else", async () => {
     await refreshBeaches(folder, () => {}, async () => []);
     assert.deepEqual(now(), before);
   } finally { rmSync(folder, { recursive: true }); }
+});
+
+test("only beaches on an island are painted again above the water", () => {
+  const island = box(0, 0).flat(), sandbar = box(0, 0).flat(), partly = box(80, 80).flat(), shore = box(500, 0).flat(), beside = box(100, 0).flat();
+  assert.deepEqual(sandOnIslands([sandbar, partly, shore, beside], [island]), [sandbar, partly]);
+  assert.deepEqual(sandOnIslands(undefined, [island]), []);
+  assert.deepEqual(sandOnIslands([shore], undefined), []);
 });

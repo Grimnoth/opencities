@@ -12,6 +12,7 @@ import { type Model, modelGeometry } from "./models.ts";
 import { type Beam3, landmarkGeometry, type Taper } from "./landmarks.ts";
 import { buildFalls, type Fall } from "./falls.ts";
 import { type Beyond, buildBeyond, buildHills, type Deck, decksOf, footing, type Ground, groundOf, type Hills, liningOf } from "./hills.ts";
+import { sandOnIslands } from "./islets.ts";
 import { buildingFragment, buildingVertex, carFragment, carVertex, FACADE, fallFragment, fallVertex, flatFragment, flatVertex, LIGHT, lightFragment, lightVertex, type Look, shadowFragment, shadowVertex, skyFragment, skyVertex } from "./shaders.ts";
 
 /** Coordinates are half meters: east, then north, from the place's center. */
@@ -279,7 +280,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   let hills: ReturnType<typeof buildHills> | null = null;
   if (data.hills) {
     const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map(pairs)), color });
-    hills = buildHills(data.hills, [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, { ...layer(data.sand ?? [], LIGHT.sand), over: true }, layer(data.water, LIGHT.water), layer(data.islands, look.green), layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }], { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
+    hills = buildHills(data.hills, [layer(data.land, look.ground), { ...layer(data.green, look.green), over: true }, { ...layer(data.sand ?? [], LIGHT.sand), over: true }, layer(data.water, LIGHT.water), layer(data.islands, look.green), { ...layer(sandOnIslands(data.sand, data.islands), LIGHT.sand), over: true }, layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, { ...layer(data.stadiums.map(([, ...r]) => r), "#5f8746"), over: true }], { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
     scene.add(hills.mesh);
     if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels));
   } else {
@@ -288,6 +289,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     await rest();
     if (data.water.length) flat(flatGeometry(data.water.map(pairs)), LIGHT.water, 3, 1);
     if (data.islands.length) flat(flatGeometry(data.islands.map(pairs)), look.green, 3.2);
+    const islets = sandOnIslands(data.sand, data.islands);
+    if (islets.length) flat(flatGeometry(islets.map(pairs)), LIGHT.sand, 3.3);
     if (data.piers.length) flat(flatGeometry(data.piers.map(pairs)), look.ground, 3.5);
     flat(roadGeometry(data.roads), look.road, 4, 0, 1);
   }

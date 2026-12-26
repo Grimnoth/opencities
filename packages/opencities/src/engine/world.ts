@@ -12,6 +12,7 @@ import { buildingFragment, buildingVertex, flatFragment, flatVertex, LIGHT, type
 import { STYLES } from "./styles.ts";
 import { stream } from "./tiles.ts";
 import type { CameraPose } from "./view.ts";
+import { sandOnIslands } from "./islets.ts";
 import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "./world-format.mjs";
 
 // The shared map: every city in one scene, made of tiles that belong to a spot on Earth.
@@ -131,7 +132,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
 
     const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map((r) => pairs(row(r, 0)))), color });
     const edge = [x0 - wide * PAD, z0 - deep * PAD, x0 + wide * (1 + PAD), z0 + deep * (1 + PAD)] as [number, number, number, number];
-    const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, { ...layer(tile.sand ?? [], LIGHT.sand), over: true }, layer(tile.water, LIGHT.water), layer(tile.islands, look.green), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
+    const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, { ...layer(tile.sand ?? [], LIGHT.sand), over: true }, layer(tile.water, LIGHT.water), layer(tile.islands, look.green), { ...layer(sandOnIslands(tile.sand, tile.islands), LIGHT.sand), over: true }, layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
     photo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 } };
     const land = new THREE.ShaderMaterial({ defines, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });

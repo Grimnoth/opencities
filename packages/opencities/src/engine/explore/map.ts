@@ -1,4 +1,5 @@
 import type { SceneData } from "../build.ts";
+import { sandOnIslands } from "../islets.ts";
 import type { Solid } from "../pick.ts";
 
 type Person = { at: { x: number; z: number }; facing: () => number; go: (x: number, z: number) => void; /** Goes to a spot on another map. */ leave?: (x: number, z: number, city?: string) => void };
@@ -20,7 +21,7 @@ const shape = (flat: number[], width = 0, step = 2): Shape => {
 /** A flat map of the same city that follows someone around. A click on it takes them there. */
 export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Solid[] | (() => Solid[]), nameOf: (id: string) => { name?: string; known: boolean }, reach: number, person: Person, /** Cities someone can go on to. */ next: Next[] = []) {
   const all = (list?: number[][]) => (list ?? []).map((l) => shape(l));
-  const land = data.land.length && !data.inland ? all(data.land) : null, areas: [Shape[], string][] = [[all(data.green), INK.green], [all(data.sand), INK.sand], [all(data.water), INK.sea], [all(data.islands), INK.green], [all(data.piers), INK.land]];
+  const land = data.land.length && !data.inland ? all(data.land) : null, areas: [Shape[], string][] = [[all(data.green), INK.green], [all(data.sand), INK.sand], [all(data.water), INK.sea], [all(data.islands), INK.green], [all(sandOnIslands(data.sand, data.islands)), INK.sand], [all(data.piers), INK.land]];
   const roads = [...data.roads.map(([w, ...l]) => shape(l, w)), ...(data.decks ?? []).filter(([w]) => w >= 4).map(([w, ...l]) => shape(l, w, 3))].sort((a, b) => a.width - b.width);
   let current: Solid[] | null = null, walls: Shape[] = [];
   let names: { name: string; x: number; y: number; rank: number }[] = [];

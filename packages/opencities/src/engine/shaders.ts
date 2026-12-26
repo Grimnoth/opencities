@@ -405,7 +405,10 @@ export const terrainFragment = /* glsl */ `
     vec3 real = fromAbove(vPos.xz);
     float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
     // Beaches are painted in one color too. Wet sand in a photo can look as green as a lawn, so it keeps only the light and dark.
-    float beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb, uSandColor));
+    // Along the shore the picture fades into the empty sea, which darkens it, so that part is taken out first.
+    vec3 whole = plain.rgb / plain.a;
+    float beach = 1.0 - smoothstep(0.05, 0.15, distance(whole, uSandColor));
+    c = mix(c, whole, beach);
     real = mix(real, sandy(uSandColor, real), beach);
     #ifndef CLIFFS
     real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
