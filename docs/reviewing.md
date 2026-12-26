@@ -25,9 +25,14 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others.
+- **Merge at most 5 a day from one contributor,** counting what all of us merged, so everyone gets a turn. The rest wait for the next day, and that says nothing about their quality. This lists what somebody had merged today:
+
+  ```sh
+  gh pr list -R william-wei-zhu/opencities --state merged --author USERNAME --search "merged:>=$(date +%Y-%m-%dT00:00:00%z)"
+  ```
 - **A small shared change that comes with a city,** such as its own style or a new option that only it uses, can go in with it when no live city changes. If a live city could change, or you aren't sure, ask William before you merge.
 - **Read every line of code before you run or merge it.** Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
-- **Everything on `main` goes live by itself.** You don't need an account on Vercel or Cloudflare. If a merge breaks something, revert it on `main`, and the site goes back.
+- **Everything on `main` goes live by itself.** You don't need an account or a key for Vercel or Cloudflare: the build sends the map files to Cloudflare by itself. If a merge breaks something, revert it on `main`, and the site goes back.
 
 GitHub can't tell these kinds of change apart, so it lets all three push to `main`. Keeping to this is up to us.
 
@@ -43,7 +48,7 @@ Decide which kind it is before you start, because each has its own review.
 
 When in doubt, take the slower kind.
 
-**After every merge, of any kind:** check that the contributor is on https://opencities.dev/contributors, and post the thank-you comment on the pull request. Neither is ever skipped. The page updates itself, usually within an hour.
+**After every merge, of any kind:** check that the contributor is on https://opencities.dev/contributors, and that the thank-you comment is on the pull request. `npm run finish` posts it. Neither is ever skipped. The page updates itself, usually within an hour.
 
 ## Start with one command
 
@@ -67,7 +72,7 @@ The report starts with what needs a person:
 When it is good, `npm run finish -- 31` does the rest of step 6. It merges the newest `main` in, checks again if anything changed since the review, merges with `--no-ff` and pushes. Then it waits for the deploy, checks the live page and the certificate, waits for the checks on `main`, and removes the worktree, the branch and the report.
 
 - Put your fixes in commits in the worktree first. They go in with the merge
-- `--thanks FILE` posts the comment in that file, once the live pages work
+- It thanks the contributor by itself once the live pages work, with links to their work and their certificate. `--thanks FILE` posts your own words instead, which is nicer when you changed something or have an idea for what they could do next
 - `--trailer "Key: value"` adds a line to the end of the merge's message
 - If it stops halfway, solve what it says and run it again. It goes on from where it was
 
@@ -89,7 +94,7 @@ It puts them on top of the newest main in one folder that is kept, `../opencitie
 | Speed test | `npm run check` already limits a building's triangles and the place's download and graphics memory |
 | Tests, typecheck and neighbors | No code, ground, road or bridge changes. The check on `main` runs them after the merge |
 | The tour, and opening the site in Chrome | The report has pictures of what changed. Open the site only when they leave a doubt |
-| The live check after the merge | A building can't break the page. Thank the contributor right after the merge, with the link to the building and to their certificate |
+| The live check after the merge | A building can't break the page. `npm run thank` sends the contributor the link to the building and to their certificate |
 
 What is left for you:
 
@@ -103,7 +108,7 @@ git merge --no-ff COMMIT -m "Merge pull request #56 from USERNAME/BRANCH" -m "TI
 git push origin HEAD:main
 ```
 
-Use the commit that the report names, and run the review again if the pull request has a newer one. If `main` moved, check again only when the command that the review printed lists a file. Then thank everyone at once, without waiting for the deploy. Keep the folder for next time.
+Use the commit that the report names, and run the review again if the pull request has a newer one. If `main` moved, check again only when the command that the review printed lists a file. Then thank everyone at once with `npm run thank -- 56 59 63`. It waits until each certificate works, and never thanks anyone twice. Keep the folder for next time.
 
 **One landmark's 3D model counts as a building** when the pull request changes only that landmark: its files in `models/` and `near/`, its own lines in `scene.json`, `facts.json` and `place.json`, and its license notice in `SOURCES.md`. `npm run review -- buildings` doesn't take these yet, so do the same by hand: merge the newest `main` in a worktree, run `npm run check -- places/sg/singapore` and `npm test`, compare `scene.json` with `main` to see that only that landmark's blocks left, and take the two pictures. Lau Pa Sat (#86) was the first.
 

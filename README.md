@@ -48,11 +48,11 @@ You can add:
 </script>
 ```
 
-There is no key and no sign-up.
+There is no key and no sign-up. If your site limits what it may load with a Content Security Policy, allow both `https://opencities.dev` and `https://maps.opencities.dev`, where the large map files are.
 
 - **Every place and its id:** `https://opencities.dev/places/index.json`
 - **Controls:** pass `onReady: (city) => {}` to get `zoom`, `turn`, `tilt`, `reset`, `goTo([lat, lon])`, `select(buildingId)`, `weather("snow")` and `time("night")`. Pass `onPick: (picked) => {}` to know what someone clicked. `mountCity` returns a function that removes the city.
-- **Plain data:** `place.json`, `scene.json`, `facts.json` and `edits.json` in `https://opencities.dev/places/us/chicago/`. [AGENTS.md](AGENTS.md) explains the formats. Large files may answer with a redirect, so let your code follow it.
+- **Plain data:** `place.json`, `scene.json`, `facts.json` and `edits.json` in `https://opencities.dev/places/us/chicago/`. [AGENTS.md](AGENTS.md) explains the formats. Large files may answer with a redirect to `maps.opencities.dev`, so let your code follow it (`curl -L`). Keep starting from these addresses, because the folders on `maps.opencities.dev` get a new name whenever a place changes. `files` in a place's `place.json` always has the current one.
 - **Credit:** keep the credit line in the corner of the map, and share improvements to the city data under the same license.
 
 To let your agent search the map, paste this:
@@ -77,7 +77,7 @@ npm test
 npm run speed -- us/hanover               # print how fast a place loads, with the site running
 ```
 
-Your copy works without other people in it. To let visitors see each other, run the small open-source server in [live/](live/README.md), which fits Cloudflare's free plan. Visitors can choose to stay private, and nobody can type a message.
+Your copy keeps every map file itself, and needs no storage or keys. It works without other people in it. To let visitors see each other, run the small open-source server in [live/](live/README.md), which fits Cloudflare's free plan. Visitors can choose to stay private, and nobody can type a message.
 
 ## What is accurate, and what isn't yet
 
