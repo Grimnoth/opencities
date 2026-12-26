@@ -1,6 +1,6 @@
 // The Cotton Bowl in Dallas as it has looked since its west side was rebuilt in 2025, with the field painted for the Texas and Oklahoma game of October 2026.
 // The bowl, press box, lights and scoreboard are measured from the 2018 USGS laser scan (3D Elevation Program). The new west front is measured from the builder's photo of the
-// finished stadium, whose camera was found from corners that the scan knows, to within about half a meter. Colors come from photos taken since September 2025.
+// finished stadium, whose camera was found from corners that the scan knows, to within about a meter. Colors come from photos taken since September 2025.
 // The east side's outside, the insides and small parts are estimated. Ads, sponsors' boards and the conference's logo are left out.
 // Run with: node site/scripts/art/cotton-bowl.mjs places/us/dallas
 // Or save it as a file: node site/scripts/art/cotton-bowl.mjs --save out.glb
