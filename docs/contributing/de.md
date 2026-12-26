@@ -4,6 +4,14 @@
 
 Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt von [opencities.dev](https://opencities.dev), oder sag deinem Coding-Agenten, er soll [AGENTS.md](../../AGENTS.md) lesen. Die Datei ist auf Englisch, aber dein Agent kann mit dir Deutsch sprechen.
 
+## Unsere fünf Grundsätze
+
+1. **Geschwindigkeit.** Die Karte öffnet schnell und läuft flüssig, auch auf dem Handy. Ein neues Detail sollte sie kaum bremsen und andere Städte niemals.
+2. **Offenheit.** Füge nur hinzu, was alle nutzen dürfen: deine eigene Arbeit oder offen lizenzierte Quellen mit Nennung. Kopiere nie von Google, Apple oder anderen geschlossenen Karten. Wenn du bei den Rechten unsicher bist, lass es weg.
+3. **Freude.** Füge ein Detail hinzu, wenn es interessant ist und die Stadt für ihre Besucher schöner macht.
+4. **Einfachheit.** Alles bleibt leicht zu bedienen und leicht zu verstehen. Vor allem soll der Bildschirm nicht mit weiteren Knöpfen, Beschriftungen oder Fenstern überladen werden.
+5. **Dem echten Ort treu.** Miss, wo du kannst, und kennzeichne, was geschätzt ist.
+
 ## Was mit deinem Pull Request passiert
 
 1. **Automatische Prüfungen** kontrollieren Format, Position, Größe und Quellen.

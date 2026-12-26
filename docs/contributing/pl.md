@@ -4,6 +4,14 @@
 
 Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polecenie z [opencities.dev](https://opencities.dev/pl) albo powiedz swojemu agentowi, aby przeczytał [AGENTS.md](../../AGENTS.md).
 
+## Nasze pięć zasad
+
+1. **Szybkość.** Mapa otwiera się szybko i działa płynnie, także na telefonie. Nowy szczegół nie powinien jej mocno spowalniać, a innych miast nie może spowalniać nigdy.
+2. **Otwartość.** Dodawaj tylko to, z czego każdy może korzystać: własną pracę albo źródła na otwartej licencji, z ich podaniem. Nigdy nie kopiuj z map Google, Apple ani innych zamkniętych map. Jeśli nie masz pewności co do praw, pomiń to.
+3. **Radość.** Dodaj szczegół, gdy jest ciekawy i sprawia, że miasto staje się lepsze dla odwiedzających.
+4. **Prostota.** Mapa ma być łatwa w użyciu i zrozumiała. Przede wszystkim nie zapełniaj ekranu kolejnymi przyciskami, etykietami ani panelami.
+5. **Wierność prawdziwemu miejscu.** Mierz, gdzie możesz, i zaznaczaj, co jest szacunkowe.
+
 ## Co dzieje się z pull requestem
 
 1. **Automatyczna kontrola** sprawdza format, położenie, rozmiar i źródła.

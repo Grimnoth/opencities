@@ -4,6 +4,14 @@
 
 Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [opencities.dev](https://opencities.dev/fi) tai pyydä koodausagenttiasi lukemaan [AGENTS.md](../../AGENTS.md).
 
+## Viisi periaatettamme
+
+1. **Nopeus.** Kartta avautuu nopeasti ja liikkuu sujuvasti, myös puhelimella. Uusi yksityiskohta ei saisi hidastaa sitä paljon eikä koskaan muita kaupunkeja.
+2. **Avoimuus.** Lisää vain sellaista, mitä kaikki saavat käyttää: omaa työtäsi tai avoimesti lisensoituja lähteitä, jotka mainitset. Älä koskaan kopioi Googlen, Applen tai muiden suljettuja karttoja. Jos et ole varma oikeuksista, jätä se pois.
+3. **Ilo.** Lisää yksityiskohta, kun se on kiinnostava ja tekee kaupungista paremman siellä vieraileville.
+4. **Yksinkertaisuus.** Pidä kartta helppokäyttöisenä ja helposti ymmärrettävänä. Ennen kaikkea älä täytä näyttöä uusilla painikkeilla, teksteillä tai paneeleilla.
+5. **Uskollisuus oikealle paikalle.** Mittaa, kun voit, ja merkitse, mikä on arvioitu.
+
 ## Mitä pull requestillesi tapahtuu
 
 1. **Automaattiset tarkistukset** käyvät läpi muodon, sijainnin, koon ja lähteet.

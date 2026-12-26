@@ -4,6 +4,14 @@
 
 Il modo più semplice è lasciare che la tua IA prepari tutto. Copia un prompt da [opencities.dev](https://opencities.dev), oppure chiedi al tuo agente di programmazione di leggere [AGENTS.md](../../AGENTS.md). Il file è in inglese, ma il tuo agente può parlare con te in italiano.
 
+## I nostri cinque principi
+
+1. **Velocità.** La mappa si apre in fretta e si muove in modo fluido, anche sul telefono. Un nuovo dettaglio non dovrebbe rallentarla molto, e non deve mai rallentare le altre città.
+2. **Apertura.** Aggiungi solo ciò che tutti possono usare: il tuo lavoro, oppure fonti con licenza aperta, citandole. Non copiare mai da Google, Apple o altre mappe chiuse. Se hai dubbi sui diritti, lascialo fuori.
+3. **Meraviglia.** Aggiungi un dettaglio quando è interessante e rende la città più bella per chi la visita.
+4. **Semplicità.** Deve restare facile da usare e da capire. Soprattutto, non riempire lo schermo di altri pulsanti, etichette o pannelli.
+5. **Fedeltà al luogo reale.** Misura dove puoi e segnala ciò che è stimato.
+
 ## Cosa succede alla tua pull request
 
 1. **I controlli automatici** verificano formato, posizione, dimensioni e fonti.
