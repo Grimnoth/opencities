@@ -4,6 +4,7 @@ import sharp from "sharp";
 import { bareGround, levelWater } from "./bare.mjs";
 import { DALLAS, DALLAS_DAY, DALLAS_PHOTO, dallasPhoto } from "./dallas.mjs";
 import { CANYON, CANYON_CURVE, CANYON_DAY, CANYON_PHOTO, canyonPhoto } from "./canyon.mjs";
+import { capePhoto } from "./capetown.mjs";
 import { METERS } from "./geo.mjs";
 import { FUJI, FUJI_PHOTO, fujiPhoto } from "./japan.mjs";
 import { getBytes } from "./net.mjs";
@@ -81,15 +82,15 @@ export function raisePeaks(up, across, half, [lat0, lon0], peaks) {
   return Array.from(up, (v, k) => v + rise[k]);
 }
 
-/** Real ground heights on a square grid. `known` gives the bare ground where a city publishes it: null over water, and undefined where the world's heights should stay. Flat places return null, which draws sharper streets, with the heights in `flat`, so the map can still say how high it is. `keep` keeps low hills, such as Mumbai's island; `forceFlat` levels a wide coastal plain whose coarse heights would blur the streets. With `survey`, the US survey is asked first. `peaks` are summits with a recorded height, for the world's heights only. */
-export async function hillsFor(center, half, step = 32, { survey = false, keep = false, forceFlat = false, known = null, tall = null, lakes = [], peaks = [], say = () => {} } = {}) {
+/** Real ground heights on a square grid. `known` gives the bare ground where a city publishes it: null over water, and undefined where the world's heights should stay. It is also told the world's height, to blend the two. Flat places return null, which draws sharper streets, with the heights in `flat`, so the map can still say how high it is. `keep` keeps low hills, such as Mumbai's island; `forceFlat` levels a wide coastal plain whose coarse heights would blur the streets. With `survey`, the US survey is asked first. `peaks` are summits with a recorded height, for the world's heights only, unless `raise` is on. */
+export async function hillsFor(center, half, step = 32, { survey = false, keep = false, forceFlat = false, known = null, tall = null, lakes = [], peaks = [], raise = false, say = () => {} } = {}) {
   const across = Math.round((2 * half) / step) + 1;
   let up = survey ? await surveyed(center, half, across).catch((e) => (say(`The US survey's ground heights couldn't be read, so coarser ones are used: ${e.message}`), null)) : null;
   const sharpest = Boolean(up);
   up = up ?? (await tiled(center, half, across));
-  if (known) { const cell = (2 * half) / (across - 1), kx = METERS * Math.cos((center[0] * Math.PI) / 180); up = Array.from(up, (v, k) => { const z = known(center[0] - (Math.floor(k / across) * cell - half) / METERS, center[1] + ((k % across) * cell - half) / kx); return z === undefined ? v : z ?? Math.min(v, 2); }); }
+  if (known) { const cell = (2 * half) / (across - 1), kx = METERS * Math.cos((center[0] * Math.PI) / 180); up = Array.from(up, (v, k) => { const z = known(center[0] - (Math.floor(k / across) * cell - half) / METERS, center[1] + ((k % across) * cell - half) / kx, v); return z === undefined ? v : z ?? Math.min(v, 2); }); }
   if (tall && !known) up = levelWater(bareGround(up, across, half, center, tall), across, half, center, lakes);
-  if (peaks.length && !sharpest && !known) up = raisePeaks(up, across, half, center, peaks);
+  if (peaks.length && !sharpest && (!known || raise)) up = raisePeaks(up, across, half, center, peaks);
   up = Array.from(up, (v) => Math.max(v, -5));
   const sorted = [...up].sort((a, b) => a - b), low = sorted[0], relief = sorted[Math.floor(up.length * 0.98)] - sorted[Math.floor(up.length * 0.02)];
   if (forceFlat || (relief < 25 && !keep)) return { hills: null, relief, flat: { up, half, across } };
@@ -173,6 +174,12 @@ export const PHOTOS = {
     area: [27.75, 86.6, 28.25, 87.15], snowy: true,
     at: satellite(["S2B_MSIL2A_20220318T044659_R076_T45RVL_20240525T223128", "S2B_MSIL2A_20220318T044659_R076_T45RVM_20240525T223128"]),
     source: { name: "Contains modified Copernicus Sentinel data 2022", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Cape Town, for the mountain and the coast. January 14, 2026 had no clouds, and little of the cliffs was in the shade.
+  za: {
+    area: [-34.02, 18.33, -33.85, 18.52],
+    read: (box, size) => capePhoto(box, size, satellite(["S2C_MSIL2A_20260114T082311_R121_T34HBH_20260114T115510"], { range: "1000,5000", gamma: 1.6 })),
+    source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Bariloche, for the forests and mountains. January 9, 2026 had no clouds, and little snow was left. The curve is brighter than Everest's, because little here is white.
   ar: {
