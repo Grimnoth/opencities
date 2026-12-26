@@ -11,9 +11,10 @@
   },
   "shapeSources": [
     "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
-    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf"
+    "https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_186122.pdf",
+    "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40"
   ],
-  "notes": "Walls, roofs and both towers follow the state's 3D model, whose roof ends at 51.9 m. The published 54 m is taken to include the cross. Where the south tower turns from square to octagon, the split of its cap into dome and lantern, and all colors are estimated.",
+  "notes": "Walls, roofs and both towers follow the state's 3D model, whose roof ends at 51.9 m. The published 54 m is taken to include the cross. Where the south tower turns from square to octagon, the split of its cap into dome and lantern, and the colors of the walls are estimated. Roof colors are read from the aerial photo, which shows both towers in scaffolding.",
   "sections": [
     {
       "outline": [
@@ -38,7 +39,7 @@
       "roof": "gable",
       "roofHeight": 7.3,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -68,7 +69,7 @@
       "roof": "pointed",
       "roofHeight": 7.6,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -95,7 +96,7 @@
       "slopeToward": 4,
       "roofHeight": 3.8,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -122,7 +123,7 @@
       "slopeToward": 184,
       "roofHeight": 3.8,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -149,7 +150,7 @@
       "ridge": "short",
       "roofHeight": 6.5,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -175,7 +176,7 @@
       "roof": "gable",
       "roofHeight": 2.8,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "separate"
     },
     {
@@ -249,7 +250,7 @@
       "roof": "pointed",
       "roofHeight": 3.8,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#7e9084",
       "windows": "none"
     },
     {
@@ -275,7 +276,7 @@
       "roof": "pointed",
       "roofHeight": 4.6,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "none"
     },
     {
@@ -299,7 +300,7 @@
       ],
       "top": 31,
       "wall": "#efe9da",
-      "roofColor": "#9c4f38",
+      "roofColor": "#a4745c",
       "windows": "none"
     },
     {

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { addRoofs, filesFor, readHouses, roofOf } from "../src/builder/bavaria.mjs";
+import { addRoofs, colorOf, filesFor, readHouses, roofOf, toGrid, topsOf } from "../src/builder/bavaria.mjs";
 
 const house = (m) => `<bldg:Building gml:id="a"><bldg:measuredHeight uom="urn:adv:uom:m">${m}</bldg:measuredHeight><bldg:boundedBy><bldg:WallSurface gml:id="w"><gml:exterior><gml:LinearRing><gml:posList>1 1 1 2 2 2 3 3 3 1 1 1</gml:posList></gml:LinearRing></gml:exterior></bldg:WallSurface></bldg:boundedBy><bldg:boundedBy><bldg:GroundSurface gml:id="g"><gml:exterior>\n<gml:LinearRing><gml:posList>692000 5394000 386 692010 5394000 386 692010 5394010 386 692000 5394000 386</gml:posList></gml:LinearRing></gml:exterior></bldg:GroundSurface></bldg:boundedBy></bldg:Building>`;
 
@@ -40,4 +40,23 @@ test("a single house gives the building its roof, and a row becomes sections", (
   // The second house sticks out of the map's outline, so its corners move onto it.
   assert.ok(sections[1].geometry.every((q) => q.lon <= 11.6 + 120 * M));
   assert.deepEqual(alone.tags, { building: "yes" });
+});
+
+test("a spot goes to the survey's grid and back", () => {
+  const [e, n] = toGrid(48.66950916, 11.60791593);
+  assert.ok(Math.hypot(e - 692000, n - 5394000) < 0.02, `${e} ${n}`);
+});
+
+test("a roof takes its color from the sunny half of the photo, not from a tree above it", () => {
+  const ring = [[0, 0], [12, 0], [12, 12], [0, 12]], at = (x, y) => (y > 9 ? [60, 110, 50] : x < 6 ? [190, 135, 115] : [70, 55, 50]);
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(colorOf(ring, at).slice(i, i + 2), 16));
+  assert.ok(r > g + 40 && g > b, `${r} ${g} ${b}`);
+  assert.equal(colorOf(ring, () => null), undefined);
+});
+
+test("a treetop is the highest spot of a crown, and a crane or a lamp has none", () => {
+  const wide = 60, up = new Float32Array(wide * wide), put = (x, y, m, r) => { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r) up[(y + j) * wide + x + i] = m - Math.hypot(i, j) * 0.5; };
+  put(12, 12, 14, 4); put(40, 40, 35, 1); put(12, 45, 2, 2);
+  assert.deepEqual(topsOf(up, wide, wide), [[12, 12, 14]]);
+  assert.deepEqual(topsOf(up, wide, wide, () => false), []);
 });
