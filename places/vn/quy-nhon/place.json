@@ -1,0 +1,225 @@
+{
+  "id": "vn/quy-nhon",
+  "name": "Quy Nhon",
+  "region": "Gia Lai Province",
+  "country": "Vietnam",
+  "names": {
+    "zh": {
+      "name": "歸仁市",
+      "region": "嘉莱省"
+    },
+    "es": {
+      "name": "Quy Nhơn",
+      "region": "Gia Lai"
+    },
+    "fr": {
+      "name": "Quy Nhơn",
+      "region": "Province de Gia Lai"
+    },
+    "ja": {
+      "name": "クイニョン",
+      "region": "ザライ"
+    },
+    "de": {
+      "name": "Quy Nhơn",
+      "region": "Gia Lai"
+    },
+    "pt": {
+      "name": "Qui Nhơn",
+      "region": "Gia Lai"
+    },
+    "it": {
+      "name": "Qui Nhon",
+      "region": "Provincia di Gia Lai"
+    },
+    "ko": {
+      "name": "꾸이년",
+      "region": "잘라이성"
+    },
+    "hi": {
+      "name": "की नॉन",
+      "region": "Tỉnh Gia Lai"
+    },
+    "pl": {
+      "name": "Quy Nhơn",
+      "region": "Prowincja Gia Lai"
+    },
+    "ru": {
+      "name": "Куинён",
+      "region": "Зялай"
+    },
+    "he": {
+      "name": "Quy Nhon",
+      "region": "Tỉnh Gia Lai"
+    },
+    "fi": {
+      "name": "Qui Nhon",
+      "region": "Gia Lai"
+    },
+    "ar": {
+      "name": "كوي نهون",
+      "region": "محافظة زا لاي"
+    },
+    "id": {
+      "name": "Qui Nhơn",
+      "region": "Provinsi Gia Lai"
+    },
+    "tr": {
+      "name": "Qui Nhon",
+      "region": "Tỉnh Gia Lai"
+    },
+    "vi": {
+      "name": "Quy Nhơn",
+      "region": "Tỉnh Gia Lai"
+    },
+    "ne": {
+      "name": "Quy Nhon",
+      "region": "Tỉnh Gia Lai"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.77006,
+    109.23178
+  ],
+  "reach": 6000,
+  "population": 129326,
+  "populationSource": "https://www.openstreetmap.org/relation/19372380",
+  "qualifies": "Quy Nhon has about 129,326 people.",
+  "osm": "relation/19372380",
+  "wikidata": "Q136374920",
+  "style": "city",
+  "maintainers": [
+    "huy-qn"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 566,
+    "drawn": 566,
+    "recorded": 1,
+    "floors": 18,
+    "guessed": 547,
+    "sections": 7,
+    "bridges": 73,
+    "trees": 46002,
+    "mappedTrees": 0,
+    "joined": 42920,
+    "blocks": 20291
+  },
+  "relief": 449,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenCities, original shapes",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/quy-nhon.mjs",
+      "used": "Shapes of Tháp Đôi, Nhà thờ Nhọn and Chùa Long Khánh"
+    }
+  ],
+  "view": {
+    "at": [
+      13.7862408,
+      109.211039
+    ],
+    "facing": 320,
+    "distance": 185,
+    "rise": 0.12
+  },
+  "walk": {
+    "at": [
+      13.786093,
+      109.211256
+    ],
+    "facing": 320,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {
+      "id": "n1534828632",
+      "name": "Tháp Đôi",
+      "wikidata": "Q10825860",
+      "names": {
+        "vi": "Tháp Đôi"
+      }
+    },
+    {
+      "id": "n1527934275",
+      "name": "Nhà thờ Nhọn",
+      "wikidata": "Q16480544",
+      "names": {
+        "zh": "圣母升天主教座堂",
+        "id": "Katedral Quy Nhơn",
+        "vi": "Nhà thờ chính tòa Qui Nhơn"
+      }
+    },
+    {
+      "id": "n1636134720",
+      "name": "Bãi tắm Hoàng Hậu",
+      "wikidata": "Q109429761",
+      "shape": [
+        {
+          "ends": [
+            [
+              13.7424542,
+              109.2154789
+            ],
+            [
+              13.7426158,
+              109.2152791
+            ]
+          ],
+          "width": 12,
+          "low": -2,
+          "high": 8
+        }
+      ],
+      "names": {
+        "vi": "Bãi tắm Hoàng Hậu"
+      }
+    },
+    {
+      "id": "w300672242",
+      "name": "Chùa Long Khánh"
+    },
+    {
+      "id": "n1532359114",
+      "name": "Tượng đài Quang Trung",
+      "shape": [
+        {
+          "ends": [
+            [
+              13.7772024,
+              109.2262401
+            ],
+            [
+              13.7771304,
+              109.2262401
+            ]
+          ],
+          "width": 8,
+          "low": 0,
+          "high": 16
+        }
+      ]
+    }
+  ]
+}
