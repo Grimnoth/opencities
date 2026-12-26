@@ -88,7 +88,7 @@
   "qualifies": "Redwood City has about 88,314 people.",
   "osm": "relation/112309",
   "wikidata": "Q505549",
-  "style": "city",
+  "style": "san-francisco",
   "maintainers": [
     "Grimnoth"
   ],
@@ -141,5 +141,43 @@
     }
   ],
   "measured": "2026-12-26",
-  "heights": "Measured by the 2023 and 2020 laser scans where possible, otherwise from OpenStreetMap or estimated"
+  "heights": "Measured by the 2023 and 2020 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      37.4869,
+      -122.2297
+    ],
+    "facing": 225,
+    "distance": 420,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      37.4866,
+      -122.2292
+    ],
+    "facing": 300
+  },
+  "landmarks": [
+    {
+      "id": "w240212008",
+      "name": "San Mateo County History Museum"
+    },
+    {
+      "id": "w23719401",
+      "name": "Oracle Towers"
+    },
+    {
+      "id": "w131057214",
+      "name": "Hiller Aviation Museum"
+    },
+    {
+      "id": "w111830328",
+      "name": "Menlo Park Train Station"
+    },
+    {
+      "id": "r12236339",
+      "name": "Cantor Arts Center"
+    }
+  ]
 }

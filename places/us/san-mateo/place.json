@@ -88,7 +88,7 @@
   "qualifies": "San Mateo has about 103,536 people.",
   "osm": "relation/2835017",
   "wikidata": "Q169943",
-  "style": "city",
+  "style": "san-francisco",
   "maintainers": [
     "Grimnoth"
   ],
@@ -141,5 +141,43 @@
     }
   ],
   "measured": "2026-12-26",
-  "heights": "Measured by the 2023 laser scan where possible, otherwise from OpenStreetMap or estimated"
+  "heights": "Measured by the 2023 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      37.564,
+      -122.3245
+    ],
+    "facing": 215,
+    "distance": 800,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      37.5635,
+      -122.324
+    ],
+    "facing": 230
+  },
+  "landmarks": [
+    {
+      "id": "r14273628",
+      "name": "San Francisco International Airport"
+    },
+    {
+      "id": "w47517398",
+      "name": "Burlingame Station"
+    },
+    {
+      "id": "w273343181",
+      "name": "San Mateo Public Library"
+    },
+    {
+      "id": "w134234514",
+      "name": "Metro Tower"
+    },
+    {
+      "id": "w158621310",
+      "name": "Hillsdale Shopping Center"
+    }
+  ]
 }
