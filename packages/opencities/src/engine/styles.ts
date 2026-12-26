@@ -41,6 +41,8 @@ export const STYLES: Record<string, Look> = {
   astana: { walls: ["#ddd3bf", "#cdbfa6", "#e6e0d3", "#c2a98c", "#b7bbb8", "#a98873", "#8fa6ac"], roofs: ["#a3a19c", "#87898a", "#c3c0b8"], ground: "#aca48f", road: "#646669", green: "#6c7f4c", tiles: ["#8a4f42", "#5f6f7a", "#6d7470", "#9a6550"], glass: 0.5 },
   // Pale and ocher plaster, light gray panel concrete and blue-gray glass, with gray roof decks, and clay tiles in the Old Town.
   warsaw: { walls: ["#d8cfbd", "#c9c5bc", "#dcc9a4", "#b9b8b3", "#cdb596", "#e2ddd1"], roofs: ["#9d9c98", "#86878a", "#b8b6b0"], ground: "#9d9b90", road: "#626468", green: "#5f7b45", tiles: ["#9a5a45", "#a9684e", "#84503f", "#77706b"], glass: 0.45 },
+  // Red brick, plaster in cream, ocher, pink and gray-green, and gray panel concrete, under steep orange-red clay tiles, with some blue-gray glass.
+  gdansk: { walls: ["#b0705a", "#d9ceb8", "#cfae7c", "#c9c5bc", "#c99a86", "#b4bda9", "#e2dccf"], roofs: ["#9d9c98", "#86878a", "#b8b6b0"], ground: "#9d9a8f", road: "#626468", green: "#5c7b46", tiles: ["#b5583b", "#a94d33", "#bf6542", "#9c4a34", "#84695e"], glass: 0.4 },
   // Ocher, apricot and faded red plaster with pale travertine, under clay tiles and light roof terraces.
   rome: { walls: ["#d9b383", "#cf9f72", "#e0c9a0", "#c58d6b", "#e3d6bd", "#d4bd97"], roofs: ["#b9a893", "#a99a87", "#c6b8a4"], ground: "#ada390", road: "#646260", green: "#5f763f", tiles: ["#b0704f", "#a5654a", "#b97d5c", "#98614a"], glass: 0.12 },
   // Dark red and buff brick, limestone and gray steel, with gray and brown shingle roofs on the hillsides and deep green slopes between them.

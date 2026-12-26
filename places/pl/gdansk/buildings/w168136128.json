@@ -1,0 +1,15 @@
+{
+  "id": "w168136128",
+  "name": "Apartment tower",
+  "by": "pablo-mano",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/168136128",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. OpenStreetMap's 55 m is right for the tower, but the map drew its low wings just as tall. They are 8.2 m.",
+  "sections": [
+    {"outline":[[54.3771128,18.6053089],[54.3770199,18.6055377],[54.3772619,18.6058262],[54.3773549,18.6055974]],"top":55,"windows":"separate"},
+    {"outline":[[54.3772483,18.6051533],[54.3771615,18.605367],[54.3772604,18.6054848],[54.377342,18.605265]],"top":8.2,"windows":"bands"},
+    {"outline":[[54.3771087,18.605319],[54.3769576,18.6051464],[54.3769068,18.6052716],[54.3768716,18.6052315],[54.3768639,18.6052504],[54.3767008,18.6050561],[54.3767069,18.6050409],[54.3766208,18.6049401],[54.376574,18.6050607],[54.3766602,18.6051615],[54.3766694,18.6051387],[54.376831,18.6053313],[54.3768261,18.6053461],[54.3769122,18.6054469],[54.3769224,18.6054272],[54.3770184,18.6055415]],"top":8.2,"windows":"bands"}
+  ]
+}
