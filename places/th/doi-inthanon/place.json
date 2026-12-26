@@ -1,0 +1,110 @@
+{
+  "id": "th/doi-inthanon",
+  "name": "Doi Inthanon",
+  "region": "Chiang Mai Province",
+  "country": "Thailand",
+  "names": {
+    "th": {
+      "name": "อุทยานแห่งชาติดอยอินทนนท์",
+      "region": "จังหวัดเชียงใหม่"
+    }
+  },
+  "kind": "park",
+  "center": [
+    18.517,
+    98.535
+  ],
+  "reach": 10500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Doi Inthanon is a protected national or major park.",
+  "osm": "relation/5625486",
+  "wikidata": "Q656576",
+  "style": "fiordland",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 306,
+    "drawn": 306,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 306,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44320,
+    "mappedTrees": 1
+  },
+  "relief": 1825,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      18.55265,
+      98.47965
+    ],
+    "facing": 278,
+    "distance": 400,
+    "rise": 0.25,
+    "lookUp": 8
+  },
+  "walk": {
+    "at": [
+      18.55278,
+      98.4801
+    ],
+    "facing": 278
+  },
+  "landmarks": [
+    {"id":"w192575495","name":"King's Pagoda"},
+    {"id":"w24253060","name":"Queen's Pagoda"},
+    {"id":"n1268227488","name":"Wachirathan Waterfall","wikidata":"Q16902804","names":{"th":"น้ำตกวชิรธาร"}},
+    {"id":"n2262154851","name":"Mae Ya Waterfall"},
+    {"id":"n2685095263","name":"Doi Inthanon Summit Shrine"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    }
+  ]
+}
