@@ -1,0 +1,21 @@
+{
+  "id": "r2939825",
+  "name": "Pyne by Sansiri",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 160.9,
+      "source": "https://www.skyscrapercenter.com/building/pyne-by-sansiri/13798",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/2939825",
+    "https://www.skyscrapercenter.com/building/pyne-by-sansiri/13798"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7523463, 100.5312665], [13.7523224, 100.5314668], [13.7521377, 100.5314435], [13.7521802, 100.5310974], [13.7522013, 100.5309202], [13.7522306, 100.5306645], [13.7525911, 100.5307101]], "top": 155.9, "windows": "separate", "wall": "#c9c6c0", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7523396, 100.5311973], [13.7523224, 100.5313415], [13.7521894, 100.5313247], [13.75222, 100.5310755], [13.7522352, 100.5309479], [13.7522563, 100.5307638], [13.7525159, 100.5307967]], "base": 155.9, "top": 160.9, "windows": "none", "wall": "#c9c6c0", "roofColor": "#9b9d9b"}
+  ]
+}

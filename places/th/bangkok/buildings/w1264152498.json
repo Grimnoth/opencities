@@ -1,0 +1,21 @@
+{
+  "id": "w1264152498",
+  "name": "One Bangkok Tower 4",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 241,
+      "source": "https://www.skyscrapercenter.com/building/one-bangkok-tower-4/32981",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1264152498",
+    "https://www.skyscrapercenter.com/building/one-bangkok-tower-4/32981"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7272402, 100.5459446], [13.7271408, 100.546599], [13.7266461, 100.5465195], [13.7267454, 100.545865]], "top": 236, "windows": "glass", "wall": "#97aab2", "roofColor": "#a9aaa6"},
+    {"outline": [[13.727157, 100.5460251], [13.7270855, 100.5464962], [13.7267293, 100.546439], [13.7268008, 100.5459678]], "base": 236, "top": 241, "windows": "none", "wall": "#97aab2", "roofColor": "#9b9d9b"}
+  ]
+}
