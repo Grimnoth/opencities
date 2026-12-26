@@ -26,7 +26,7 @@ async function namesFor(id: string | undefined, country: string, had?: string) {
 }
 const said = (f: Found) => Boolean(f.about || f.surprise || f.story), keep = (f: Found) => (said(f) || f.inside.length ? 365 : 30) * DAY;
 type Known = { name?: string; kind?: Wild; wikidata?: string; website?: string };
-const read = async <T>(path: string) => JSON.parse(await readFile(join(process.cwd(), "public/places", path), "utf8")) as T;
+const read = async <T>(path: string) => JSON.parse(await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "public/places", path), "utf8")) as T;
 const no = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function GET(request: Request) {
