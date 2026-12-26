@@ -18,7 +18,7 @@ export function duck(): Design {
   for (const s of [-1, 1]) { shapes.add(ball(0.09, 0.1, 0.07, s * 0.3, 1.92, 1.42, 10), 0x16181b); shapes.add(ball(0.03, 0.03, 0.03, s * 0.31, 1.96, 1.48, 6), 0xffffff); }
   body.add(shapes.mesh(10));
   return {
-    body, float: 0, bob: 0, lean: 1.2, sit: "astride", seat: [0, 0.7, -0.3], shadow: [2.3, 3.6],
+    body, float: 0, bob: 0, lean: 1.2, sit: "astride", seat: [0, 0.7, -0.3], more: [[0, 0.66, -0.9]], shadow: [2.3, 3.6],
     sway: (time, { speed, air, hovering }) => (air ? (hovering ? 0.05 * Math.sin(time * 2.4) : 0) : Math.min(1, Math.abs(speed) / 12) * 0.075 * Math.sin(time * (6 + Math.min(8, Math.abs(speed) * 0.2)))),
     move(_dt, _time, { hovering, boost }, blow, burst) {
       if (hovering || burst) for (const x of [-0.5, 0.5]) for (const z of [0.6, -0.9]) blow(x, 0.15, z, x * 0.2, -1, 0, burst ? 1.1 : 0.7, 13);
