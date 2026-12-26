@@ -1,12 +1,13 @@
-// Landmarks of Gdańsk, drawn in code: the tower of the Museum of the Second World War, the medieval Crane (Żuraw), the Westerplatte Monument and the European Solidarity Centre as 3D models, and the Main Town Hall and St. Mary's Church as sections.
+// Landmarks of Gdańsk, drawn in code: the tower of the Museum of the Second World War, the medieval Crane (Żuraw), the Westerplatte Monument, the European Solidarity Centre and St. Mary's Church as 3D models, and the Main Town Hall as sections.
 // Shapes and heights are measured from GUGiK's open surface model (NMPT, 0.5 m, read December 25, 2026). Plans follow OpenStreetMap. What a scan can't see, such as openings and undersides, is drawn by eye from openly licensed photos.
-// Run with: node site/scripts/art/gdansk.mjs, after every `npm run new` for Gdańsk. To draw only some: node site/scripts/art/gdansk.mjs museum crane westerplatte solidarity hall mary heights measured
+// Run with: node site/scripts/art/gdansk.mjs, after every `npm run new` for Gdańsk. To draw only some: node site/scripts/art/gdansk.mjs museum crane westerplatte solidarity mary hall heights measured
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ShapeUtils, Vector2 } from "three";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
+import { church } from "./gdansk-mary.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
 const { cos, sin, PI, max, min } = Math, PLACE = "places/pl/gdansk", BY = "pablo-mano", DAY = "2026-12-25", DAY2 = "2026-12-26";
@@ -202,17 +203,10 @@ function hall() {
   save({ id, name: "Main Town Hall", by: BY, facts: { height: { value: 83.45, source: `${WIKI}Ratusz_Głównego_Miasta_w_Gdańsku`, checked: DAY } }, shapeSources: ["https://www.openstreetmap.org/way/60064065", LASER, AERIAL], notes: "The wings and the plan of the tower are from OpenStreetMap. The stages of the spire are read from GUGiK's open surface model, whose highest point is 81.6 m above the street. A scan often misses the last meters of a thin tip, so the top follows the published height. The gilded king on the tip is only a small gold piece, and the four small corner turrets are drawn by eye.", sections });
 }
 
-/** St. Mary's Church. The map's sections are good, but have gray walls and a purple roof, and lack the slim spires at the corners. */
+/** St. Mary's Church. */
 function mary() {
-  const id = "w46426385", { parts, section, round, local } = fromMap(id), BRICK = "#8d5140", GREEN = "#7fa394", GROUND = 6;
-  if (parts.length !== 44) throw new Error("St. Mary's Church has changed on the map. Look at it again.");
-  const sections = parts.map((p) => section({ ...p, wall: p.wall === "#cfc3ac" ? BRICK : p.wall, roofColor: ["#442c3d", "#9c4a3c"].includes(p.roofColor) ? TILES : p.roofColor }));
-  // Each spire's middle on Poland's grid, and its tip above the sea, from the scan.
-  for (const [east, north, tip] of [[477504.8, 720699.2, 67.6], [477451.2, 720694.2, 65], [477412.2, 720682.2, 65.5], [477499.2, 720668.8, 68.9], [477449.8, 720663.2, 73], [477479.8, 720656.2, 72.8]]) {
-    const at = local(east, north), top = Math.round((tip - GROUND) * 10) / 10;
-    sections.push({ outline: round(2, at), top: 44, windows: "none", wall: BRICK, roofColor: BRICK }, { outline: round(1.8, at), base: 44, top, roof: "pointed", roofHeight: Math.floor((top - 44) * 10) / 10, windows: "none", wall: GREEN, roofColor: GREEN });
-  }
-  save({ id, name: "St. Mary's Church", by: BY, shapeSources: ["https://www.openstreetmap.org/way/46426385", LASER, AERIAL], notes: "The walls, roofs and tower are OpenStreetMap's own sections, with their colors changed to brick and tile. The six slim spires stand where GUGiK's open surface model has them, with its heights. Their widths, and where the brick ends and the green metal begins, are drawn by eye. No height is given, because sources disagree on what they measure.", sections });
+  const { s, east, north } = church();
+  return { s, at: spot(east, north), building: "w46426385", name: "St. Mary's Church", notes: `Drawn by site/scripts/art/gdansk-mary.mjs. The plan, the crossing roofs, the tower's steps and the spires are measured from GUGiK's open surface model, with the square at 6 m above the sea. Windows, tracery, gables, niches, the clock, the turrets' details and the colors are drawn by eye from ${COMMONS}Church_of_St._Mary_in_Gdańsk. The south side of the nave is drawn like the north side, because no open photo shows it.` };
 }
 
 /** Buildings whose height or shape on the map disagreed with the scan. Each was checked by itself in GUGiK's 0.5 m surface model, flown between May and October 2024, against the ground around it. */
@@ -265,7 +259,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { museum, crane, westerplatte, solidarity }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum, crane, westerplatte, solidarity }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = make(), file = join(dir, `${k}.glb`);
@@ -273,4 +267,4 @@ for (const [k, make] of Object.entries(MODELS)) {
   console.log(`${k}: ${Math.round([...s.sets.values()].reduce((n, l) => n + l.length / 9, 0))} triangles at ${at}`);
   console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes], { encoding: "utf8" }).trim());
 }
-for (const [k, make] of Object.entries({ hall, mary, heights, measured })) if (!asked.length || asked.includes(k)) make();
+for (const [k, make] of Object.entries({ hall, heights, measured })) if (!asked.length || asked.includes(k)) make();
