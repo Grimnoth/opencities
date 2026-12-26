@@ -1,0 +1,21 @@
+{
+  "id": "w319082629",
+  "name": "The Sukhothai Residences",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 165.1,
+      "source": "https://www.skyscrapercenter.com/building/sukhothai-residences/32588",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/319082629",
+    "https://www.skyscrapercenter.com/building/sukhothai-residences/32588"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7214538, 100.5414572], [13.7214191, 100.541366], [13.7213855, 100.5413795], [13.721325, 100.5414039], [13.7212479, 100.5412031], [13.7218245, 100.5409667], [13.721865, 100.5410835], [13.7219598, 100.5410454], [13.7220284, 100.5412258]], "top": 160.1, "windows": "separate", "wall": "#cfc6b6", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7215047, 100.5413894], [13.7214797, 100.5413237], [13.7214555, 100.5413334], [13.7214119, 100.541351], [13.7213564, 100.5412064], [13.7217716, 100.5410362], [13.7218007, 100.5411203], [13.721869, 100.5410929], [13.7219184, 100.5412228]], "base": 160.1, "top": 165.1, "windows": "none", "wall": "#cfc6b6", "roofColor": "#9b9d9b"}
+  ]
+}

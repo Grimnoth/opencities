@@ -1,0 +1,21 @@
+{
+  "id": "w538789275",
+  "name": "Q Sukhumvit",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 174,
+      "source": "https://www.skyscrapercenter.com/building/q-sukhumvit/31413",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/538789275",
+    "https://www.skyscrapercenter.com/building/q-sukhumvit/31413"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7395309, 100.5551177], [13.739644, 100.5551451], [13.7396525, 100.555108], [13.7401258, 100.5552229], [13.7400262, 100.5556575], [13.7397325, 100.5555861], [13.7397885, 100.5553418], [13.7394959, 100.5552707]], "top": 169, "windows": "separate", "wall": "#bdb3a2", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7396216, 100.5551831], [13.739703, 100.5552028], [13.7397091, 100.5551761], [13.7400499, 100.5552588], [13.7399782, 100.5555718], [13.7397667, 100.5555203], [13.739807, 100.5553445], [13.7395964, 100.5552933]], "base": 169, "top": 174, "windows": "none", "wall": "#bdb3a2", "roofColor": "#9b9d9b"}
+  ]
+}

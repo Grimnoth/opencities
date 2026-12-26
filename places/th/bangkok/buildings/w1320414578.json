@@ -1,0 +1,22 @@
+{
+  "id": "w1320414578",
+  "name": "Four Seasons Private Residences",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 299.5,
+      "source": "https://www.skyscrapercenter.com/building/four-seasons-private-residences/17893",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1320414578",
+    "https://www.skyscrapercenter.com/building/four-seasons-private-residences/17893"
+  ],
+  "notes": "The sections are the map's, with everything above 30 m stretched so that the tallest one has the height in the source. The heights of the lower ones, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7124247, 100.5101437], [13.7120744, 100.5108743], [13.7123933, 100.5110362], [13.7127436, 100.5103056]], "top": 39.5, "windows": "glass", "wall": "#cfccc4", "roofColor": "#a7a59e"},
+    {"outline": [[13.7125415, 100.5102778], [13.7123169, 100.5103564], [13.7123618, 100.5104813], [13.7122585, 100.5105183], [13.7122945, 100.5106339], [13.7121867, 100.5106755], [13.7122585, 100.5108928], [13.7124786, 100.5108142], [13.7124382, 100.5107032], [13.7125505, 100.5106616], [13.7125146, 100.510546], [13.7126179, 100.510509]], "top": 294.5, "windows": "glass", "wall": "#b9c4c8", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7125027, 100.5103637], [13.7123411, 100.5104203], [13.7123734, 100.5105102], [13.712299, 100.5105369], [13.7123249, 100.5106201], [13.7122473, 100.51065], [13.712299, 100.5108065], [13.7124575, 100.5107499], [13.7124284, 100.51067], [13.7125092, 100.5106401], [13.7124833, 100.5105568], [13.7125577, 100.5105302]], "base": 294.5, "top": 299.5, "windows": "none", "wall": "#b9c4c8", "roofColor": "#9b9d9b"}
+  ]
+}

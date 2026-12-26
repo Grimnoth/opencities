@@ -1,0 +1,21 @@
+{
+  "id": "w816403656",
+  "name": "The Esse at Singha Complex",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 180,
+      "source": "https://www.skyscrapercenter.com/building/the-esse-at-singha-complex/34998",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/816403656",
+    "https://www.skyscrapercenter.com/building/the-esse-at-singha-complex/34998"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7482638, 100.5636318], [13.7481894, 100.5641039], [13.7479131, 100.5640577], [13.7479876, 100.5635856]], "top": 175, "windows": "glass", "wall": "#a9b1b1", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7482147, 100.5636914], [13.7481611, 100.5640313], [13.7479622, 100.5639981], [13.7480158, 100.5636582]], "base": 175, "top": 180, "windows": "none", "wall": "#a9b1b1", "roofColor": "#9b9d9b"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "w1266545784",
+  "name": "Dusit Residences",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 299.1,
+      "source": "https://www.skyscrapercenter.com/building/dusit-residences/35260",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1266545784",
+    "https://www.skyscrapercenter.com/building/dusit-residences/35260"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7282397, 100.5370322], [13.7278631, 100.537882], [13.7275729, 100.5377457], [13.7279497, 100.536896]], "top": 294.1, "windows": "glass", "wall": "#c2b49a", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7281464, 100.5371321], [13.7278752, 100.537744], [13.7276663, 100.5376458], [13.7279376, 100.537034]], "base": 294.1, "top": 299.1, "windows": "none", "wall": "#c2b49a", "roofColor": "#9b9d9b"}
+  ]
+}
