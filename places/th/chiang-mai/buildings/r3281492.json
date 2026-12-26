@@ -1,0 +1,220 @@
+{
+ "id": "r3281492",
+ "name": "Cloister of Wat Phra That Doi Suthep",
+ "by": "MrBigleg",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/3281492",
+  "https://commons.wikimedia.org/wiki/Category:Wat_Phra_That_Doi_Suthep"
+ ],
+ "notes": "The outline and the four halls that reach into the court are the map's. The heights, roofs and colors are estimated, because no published ones were found.",
+ "sections": [
+  {
+   "outline": [
+    [
+     18.8046827,
+     98.9214813
+    ],
+    [
+     18.8048907,
+     98.9218254
+    ],
+    [
+     18.80493,
+     98.9217989
+    ],
+    [
+     18.8047221,
+     98.9214547
+    ]
+   ],
+   "top": 5.4,
+   "roof": "gable",
+   "roofHeight": 2,
+   "wall": "#d9c39a",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.8049158,
+     98.921867
+    ],
+    [
+     18.8051852,
+     98.9216853
+    ],
+    [
+     18.8051601,
+     98.9216438
+    ],
+    [
+     18.8048907,
+     98.9218254
+    ]
+   ],
+   "top": 5.4,
+   "roof": "gable",
+   "roofHeight": 2,
+   "wall": "#d9c39a",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.8052246,
+     98.9216588
+    ],
+    [
+     18.8050166,
+     98.9213147
+    ],
+    [
+     18.8049773,
+     98.9213412
+    ],
+    [
+     18.8051852,
+     98.9216854
+    ]
+   ],
+   "top": 5.4,
+   "roof": "gable",
+   "roofHeight": 2,
+   "wall": "#d9c39a",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.8049915,
+     98.9212731
+    ],
+    [
+     18.8047221,
+     98.9214548
+    ],
+    [
+     18.8047472,
+     98.9214963
+    ],
+    [
+     18.8050166,
+     98.9213147
+    ]
+   ],
+   "top": 5.4,
+   "roof": "gable",
+   "roofHeight": 2,
+   "wall": "#d9c39a",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.804872,
+     98.9216211
+    ],
+    [
+     18.8048962,
+     98.9216657
+    ],
+    [
+     18.8048282,
+     98.9217169
+    ],
+    [
+     18.8047987,
+     98.9216681
+    ]
+   ],
+   "top": 10.5,
+   "roof": "gable",
+   "roofHeight": 5,
+   "wall": "#b98a3c",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.8049544,
+     98.9217098
+    ],
+    [
+     18.8050167,
+     98.9216674
+    ],
+    [
+     18.8050744,
+     98.9217561
+    ],
+    [
+     18.8050114,
+     98.9217986
+    ]
+   ],
+   "top": 10.5,
+   "roof": "gable",
+   "roofHeight": 5,
+   "wall": "#b98a3c",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.8050493,
+     98.9215592
+    ],
+    [
+     18.8050279,
+     98.9215182
+    ],
+    [
+     18.8051054,
+     98.9214671
+    ],
+    [
+     18.8051307,
+     98.9215091
+    ]
+   ],
+   "top": 10.5,
+   "roof": "gable",
+   "roofHeight": 5,
+   "wall": "#b98a3c",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.8049116,
+     98.921461
+    ],
+    [
+     18.8048275,
+     98.9215161
+    ],
+    [
+     18.8047775,
+     98.9214214
+    ],
+    [
+     18.8048619,
+     98.9213645
+    ]
+   ],
+   "top": 10.5,
+   "roof": "gable",
+   "roofHeight": 5,
+   "wall": "#b98a3c",
+   "roofColor": "#a4553a",
+   "windows": "none"
+  }
+ ]
+}

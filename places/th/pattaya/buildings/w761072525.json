@@ -1,0 +1,132 @@
+{
+  "id": "w761072525",
+  "name": "The Riviera Wongamat North Tower",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 139.8,
+      "source": "https://www.skyscrapercenter.com/building/the-riviera-north-tower/24781",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/761072525",
+    "https://www.skyscrapercenter.com/building/the-riviera-north-tower/24781"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The set-back top 5 m for machine rooms, the windows and the colors are estimated. The map has no name for it. It is matched by its place, its number of floors and the year it was finished.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9669509,
+          100.8865383
+        ],
+        [
+          12.9668289,
+          100.8865957
+        ],
+        [
+          12.9668232,
+          100.8865771
+        ],
+        [
+          12.9665555,
+          100.8866585
+        ],
+        [
+          12.9665851,
+          100.8867574
+        ],
+        [
+          12.9666457,
+          100.8867384
+        ],
+        [
+          12.966663,
+          100.8867948
+        ],
+        [
+          12.9668749,
+          100.8867261
+        ],
+        [
+          12.9669238,
+          100.8868547
+        ],
+        [
+          12.9669606,
+          100.8868372
+        ],
+        [
+          12.967,
+          100.8869716
+        ],
+        [
+          12.9671085,
+          100.8869341
+        ]
+      ],
+      "top": 134.8,
+      "windows": "bands",
+      "wall": "#e9e7e1",
+      "roofColor": "#b4b2ac"
+    },
+    {
+      "outline": [
+        [
+          12.9669012,
+          100.8866224
+        ],
+        [
+          12.966828,
+          100.8866569
+        ],
+        [
+          12.9668246,
+          100.8866457
+        ],
+        [
+          12.966664,
+          100.8866946
+        ],
+        [
+          12.9666817,
+          100.8867539
+        ],
+        [
+          12.9667181,
+          100.8867425
+        ],
+        [
+          12.9667285,
+          100.8867763
+        ],
+        [
+          12.9668556,
+          100.8867351
+        ],
+        [
+          12.966885,
+          100.8868123
+        ],
+        [
+          12.966907,
+          100.8868018
+        ],
+        [
+          12.9669307,
+          100.8868824
+        ],
+        [
+          12.9669958,
+          100.8868599
+        ]
+      ],
+      "base": 134.8,
+      "top": 139.8,
+      "windows": "none",
+      "wall": "#e9e7e1",
+      "roofColor": "#a3a29d"
+    }
+  ]
+}
