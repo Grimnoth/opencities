@@ -129,8 +129,6 @@ export const CITIES = [
     box: [39.55, -9.12, 39.66, -9.0], ground: portugalGround, groundSource: PORTUGAL, outlines: overturePieces, houses: unmapped, mountains: true, step: 10,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints", license: "ODbL-1.0", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
-  // Dublin. Its hills are low, but the old town stands on a real ridge above the Liffey, so `hilly` keeps them.
-  { box: [53.27, -6.4, 53.42, -6.1], ground: townGround, groundSource: GEDTM, hilly: true },
   // Honolulu climbs from the beach into the Koʻolau Range, which goes on past the map's edge. The map lacks most houses in neighborhoods such as Kaimukī.
   {
     box: [21.22, -157.97, 21.42, -157.7], outlines: overturePieces, houses: unmapped, mountains: true,
