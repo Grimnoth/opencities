@@ -3,11 +3,11 @@
 // Run with: node site/scripts/art/sis-building.mjs
 import { writeFileSync } from "node:fs";
 
-// The scan shows the building 3% shorter along the river than the map's outline.
+// The scan shows the building 3% shorter along the river than the map's outline, and about 2 m farther west.
 const LONG = 0.972;
 // The building is symmetric, so it is described along its river front (s, south is positive) and toward the river (r), in meters.
 const LAT = 51.487264309615384, LON = -0.12439269038461538, KY = 111195, KX = 111320 * Math.cos((LAT * Math.PI) / 180);
-const TURN = Math.atan2(18, 10), S = [-Math.cos(TURN), -Math.sin(TURN)], R = [-Math.sin(TURN), Math.cos(TURN)], FROM = [13.55, -5.95];
+const TURN = Math.atan2(18, 10), S = [-Math.cos(TURN), -Math.sin(TURN)], R = [-Math.sin(TURN), Math.cos(TURN)], FROM = [11.4, -5.95];
 const spot = ([s, r]) => { const x = FROM[0] + s * LONG * S[0] + r * R[0], y = FROM[1] + s * LONG * S[1] + r * R[1]; return [+(LAT + y / KY).toFixed(7), +(LON + x / KX).toFixed(7)]; };
 const heading = ([x, y]) => Math.round((Math.atan2(x, y) * 180) / Math.PI + 360) % 360, SOUTH = heading(S), NORTH = (SOUTH + 180) % 360;
 
@@ -143,7 +143,7 @@ const building = {
     "https://www.geograph.org.uk/photo/1011946",
     "https://environment.data.gov.uk/survey",
   ],
-  notes: "Roof heights come from the Environment Agency's laser scan of 12 December 2020 (1 m, Open Government Licence), measured from the riverside ground. It shows the building about 3% shorter along the river than the map's outline, and the shape follows the scan. Walls, windows and colors are estimated from photos, and the street side is less exact. Thin masts and roof equipment are left out. It is kept simple on purpose.",
+  notes: "Roof heights come from the Environment Agency's laser scan of 12 December 2020 (1 m, Open Government Licence), measured from the riverside ground. It shows the building about 3% shorter along the river than the map's outline and 2 m farther west, and the model follows the scan. Walls, windows and colors are estimated from photos, and the street side is less exact. Thin masts and roof equipment are left out. It is kept simple on purpose.",
   sections,
 };
 // OpenStreetMap also has the whole outline as a second building, a relation, which would stand in front of the lower floors as a plain block. A small block inside the towers takes its place.
