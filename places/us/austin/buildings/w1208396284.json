@@ -1,0 +1,42 @@
+{
+ "id": "w1208396284",
+ "name": "Yugo Austin Waterloo",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 97.5,
+   "source": "https://www.skyscrapercenter.com/building/x/44948",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1208396284"
+ ],
+ "notes": "The tower is newer than the 2017 laser scan. It is drawn straight up on the outline from OpenStreetMap, at the published height, so any setbacks are missing. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.288511,
+     -97.7442363
+    ],
+    [
+     30.2879989,
+     -97.7442883
+    ],
+    [
+     30.2879765,
+     -97.7440023
+    ],
+    [
+     30.288493,
+     -97.7439503
+    ]
+   ],
+   "top": 97.5,
+   "wall": "#a9b0b3",
+   "roofColor": "#b9b5ab",
+   "windows": "separate"
+  }
+ ]
+}
