@@ -90,6 +90,7 @@ What we have learned so far about building cities, towns and national parks, and
 - **Sections need members of type `way`.** `buildScene` reads only those, so sections from a city's own data vanish without an error when the type is missing. Test them through `buildScene`, not only by themselves.
 - **Give a sectioned landmark real materials.** Sections have only colors. `site/scripts/art/rome.mjs` turns the same sections into a `.glb`, names the surface of each color, and `npm run landmark` then draws stone joints, brick, lead and weathering. Round arches and panels, which sections can't make, are added as loose pieces. Look for a photo of the back too: the museum behind Rome's Altare della Patria is brown brick, not white marble.
 - **Ruins aren't houses.** Remains without a recorded height were as tall as the houses around them, with apartment windows. `isRuin` keeps them low and bare.
+- **Read a scan's name against its footprint.** Oklahoma City's 2018 scan is called `OK_Panhandle_B1B_2018`, yet its footprint covers Oklahoma County and the city, not the Panhandle. Like King County's, it marks no roofs or plants, so `npm run measure` reads the highest points inside outlines and keeps the trees `npm run new` planted. Its median height for flat-roofed sections clipped Devon Tower to 246 m (published 257.2 m) and the Capitol dome to 68 m (77.7 m); contributed `buildings/` sections restore the published crowns.
 
 ## Shapes
 
