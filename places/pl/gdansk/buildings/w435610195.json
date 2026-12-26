@@ -1,0 +1,16 @@
+{
+  "id": "w435610195",
+  "name": "Church bell tower",
+  "by": "pablo-mano",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/435610195",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. OpenStreetMap's 83 m is right for the tip, but the map drew a column that tall. The shaft ends at 57.4 m, and a slim spire with a cross stands on it. Colors are typical.",
+  "sections": [
+    {"outline":[[54.4073112,18.5841585],[54.4073277,18.58413],[54.4073276,18.5840899],[54.4073109,18.5840617],[54.4072875,18.5840619],[54.4072711,18.5840904],[54.4072712,18.5841305],[54.4072879,18.5841587]],"top":57.4,"windows":"none","wall":"#c9c4ba","roofColor":"#8e9290"},
+    {"outline":[[54.4073092,18.5841429],[54.4073203,18.5841236],[54.4073202,18.5840964],[54.407309,18.5840774],[54.4072932,18.5840775],[54.407282,18.5840968],[54.4072821,18.5841239],[54.4072934,18.584143]],"base":57.4,"top":78,"roof":"pointed","roofHeight":20.6,"windows":"none","wall":"#c9c4ba","roofColor":"#8e9290"},
+    {"outline":[[54.4072989,18.5841064],[54.4072989,18.5841141],[54.4073034,18.584114],[54.4073034,18.5841063]],"base":70,"top":83,"windows":"none","wall":"#c9c4ba","roofColor":"#8e9290"},
+    {"outline":[[54.4072823,18.5841065],[54.4072823,18.5841142],[54.4073201,18.5841139],[54.40732,18.5841061]],"base":80.6,"top":81.2,"windows":"none","wall":"#c9c4ba","roofColor":"#8e9290"}
+  ]
+}
