@@ -20,7 +20,7 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 | Who | What they merge |
 | --- | --- |
-| **Ben** (`Grimnoth`) and **Boxuan** (`zhou-boxuan`) | Buildings and cities |
+| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`) and **Rafael** (`kovashikawa`) | Buildings and cities |
 | **William** (`william-wei-zhu`) | Everything, and he alone decides about the whole site, licenses, privacy, secrets and costs |
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
@@ -34,7 +34,7 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 - **Read every line of code before you run or merge it.** Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
 - **Everything on `main` goes live by itself.** You don't need an account or a key for Vercel or Cloudflare: the build sends the map files to Cloudflare by itself. If a merge breaks something, revert it on `main`, and the site goes back.
 
-GitHub can't tell these kinds of change apart, so it lets all three push to `main`. Keeping to this is up to us.
+GitHub can't tell these kinds of change apart, so it lets all four push to `main`. Keeping to this is up to us.
 
 ## Three kinds of pull request
 
@@ -165,7 +165,7 @@ A few minutes at most. The report lists them all.
 **6. Merge and finish**
 
 - [ ] Push the fixes to the contributor's branch, so the pull request stays theirs
-- [ ] Merge once the checks on GitHub pass. For someone's first pull request they wait for an approval, so the same checks passing in your worktree are enough, and `main` runs them again. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code. Only the three people in "Who can merge" can update `main`. Use `npm run finish`, or merge locally with `--no-ff` and push from your own account
+- [ ] Merge once the checks on GitHub pass. For someone's first pull request they wait for an approval, so the same checks passing in your worktree are enough, and `main` runs them again. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code. Only the four people in "Who can merge" can update `main`. Use `npm run finish`, or merge locally with `--no-ff` and push from your own account
 - [ ] Follow "After a merge" in [AGENTS.md](../AGENTS.md): check the live site, thank the contributor and clean up. Thank them as soon as the live page and their certificate work. The check on `main` takes about 3 minutes and repeats what already passed, so look at it last, before you clean up
 
 **7. Give it a tune**
