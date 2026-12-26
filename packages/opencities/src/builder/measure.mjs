@@ -126,6 +126,13 @@ export function sortedOut({ roof, ground }) {
   return roofs > floor / 500;
 }
 
+/** Whether a scan that fills gaps can be trusted about trees. One that only reaches an empty corner has no roofs there, so its plants are counted instead. */
+export function marksTrees({ plant, ground }) {
+  let plants = 0, floor = 0;
+  for (let k = 0; k < plant.length; k += 7) { if (plant[k] !== EMPTY) plants++; if (ground[k] !== EMPTY) floor++; }
+  return plants >= floor / 500;
+}
+
 export async function measure(folder, say = console.log) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
@@ -144,7 +151,7 @@ export async function measure(folder, say = console.log) {
     if (next.s.roof === next.s.other) next.s.other = new Int16Array(n * n).fill(EMPTY);
     if (!fillScan(scan, next.s)) continue;
     used.push(more);
-    sorted &&= next.sorted;
+    sorted &&= next.sorted || marksTrees(next.s);
   }
   const years = [...new Set(used.map((s) => s.year))].sort((a, b) => b - a).join(" and "), laser = used.length > 1 ? `${years} laser scans` : `${years} laser scan`;
   if (!sorted) say("This scan doesn't mark roofs or plants, so roofs are the highest points inside each outline, and the trees stay as they were.");

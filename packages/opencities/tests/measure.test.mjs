@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { area } from "../src/builder/geo.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
-import { cells, fromScan, liftDecks, stoodBefore, towersOf } from "../src/builder/measure.mjs";
+import { cells, fromScan, liftDecks, marksTrees, stoodBefore, towersOf } from "../src/builder/measure.mjs";
 import { depthOf, EMPTY, fillScan, pickScans, withHigh } from "../src/builder/scan.mjs";
 import { color } from "../src/builder/sections.mjs";
 
@@ -163,4 +163,14 @@ test("a building is only as sure to have stood as the oldest scan a map was read
   assert.equal(stoodBefore({ year: "2019" }, 2023, 2017), false);
   assert.equal(stoodBefore({ year: "2010" }, 2023, 2017), true);
   assert.equal(stoodBefore({ use: "house" }, 2023, 2017), true);
+});
+
+test("a scan that fills an empty corner doesn't cost the whole map its measured trees", () => {
+  const grid = (every) => Int16Array.from({ length: 7000 }, (_, k) => (every && k % every === 0 ? 50 : EMPTY)), none = grid(0), all = grid(1);
+  // Hills without a single house, in a scan that marks plants.
+  assert.equal(marksTrees({ ground: all, roof: none, plant: grid(7) }), true);
+  // Open water, where a scan sees neither ground nor plants.
+  assert.equal(marksTrees({ ground: none, roof: none, plant: none }), true);
+  // A scan that marks only the ground.
+  assert.equal(marksTrees({ ground: all, roof: none, plant: none }), false);
 });
