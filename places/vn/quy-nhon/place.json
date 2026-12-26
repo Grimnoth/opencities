@@ -75,6 +75,10 @@
     "ne": {
       "name": "Quy Nhon",
       "region": "Tỉnh Gia Lai"
+    },
+    "th": {
+      "name": "กวีเญิน",
+      "region": "Tỉnh Gia Lai"
     }
   },
   "kind": "city",

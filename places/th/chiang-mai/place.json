@@ -39,6 +39,10 @@
     "vi": {
       "name": "Chiêng Mài",
       "region": "Chiang Mai"
+    },
+    "th": {
+      "name": "เชียงใหม่",
+      "region": "จังหวัดเชียงใหม่"
     }
   },
   "kind": "city",
@@ -126,11 +130,11 @@
     "rise": 0.2
   },
   "landmarks": [
-    {"id":"w323784892","name":"Wat Phra That Doi Suthep","wikidata":"Q1517698","names":{"zh":"双龙寺","fr":"Wat Phrathat Doi Suthep","ja":"ワット・プラタートドーイステープ","de":"Wat Phra That Doi Suthep","pt":"Wat Phra That Doi Suthep","it":"Wat Phrathat Doi Suthep","ru":"Ват Пратхат-Дой-Сутхеп","he":"ואט פרה טאט דוי סוטפ","fi":"Wat Phrathat Doi Suthep","id":"Wat Phra That Doi Suthep","vi":"Wat Phrathat Doi Suthep"}},
-    {"id":"w93413945","name":"Wat Chedi Luang","wikidata":"Q1454288","names":{"zh":"契迪龙寺","fr":"Wat Chedi Luang","ja":"ワット・チェーディールワン","de":"Wat Chedi Luang","pt":"Wat Chedi Luang","it":"Wat Chedi Luang","ru":"Ват Чеди Луанг","he":"ואט צ'די לואנג","id":"Wat Chedi Luang","vi":"Wat Chedi Luang"}},
-    {"id":"w26766049","name":"Tha Phae Gate","wikidata":"Q13016585","names":{"zh":"塔佩门","ru":"Тапхае","id":"Gerbang Tha Phae"}},
-    {"id":"w378271855","name":"Wat Phra Singh","wikidata":"Q1657130","names":{"zh":"帕邢寺","fr":"Wat Phra Sing","ja":"ワット・プラシン","de":"Wat Phra Sing","it":"Wat Phra Singh","fi":"Wat Phra Singh","vi":"Wat Phra Singh"}},
-    {"id":"w692140725","name":"Wat Suan Dok","wikidata":"Q2552404","names":{"zh":"松德寺","fr":"Wat Suan Dok","ja":"ワット・スワンドーク","de":"Wat Suan Dok","id":"Wat Suan Dok"}}
+    {"id":"w323784892","name":"Wat Phra That Doi Suthep","wikidata":"Q1517698","names":{"zh":"双龙寺","fr":"Wat Phrathat Doi Suthep","ja":"ワット・プラタートドーイステープ","de":"Wat Phra That Doi Suthep","pt":"Wat Phra That Doi Suthep","it":"Wat Phrathat Doi Suthep","ru":"Ват Пратхат-Дой-Сутхеп","he":"ואט פרה טאט דוי סוטפ","fi":"Wat Phrathat Doi Suthep","id":"Wat Phra That Doi Suthep","vi":"Wat Phrathat Doi Suthep","th":"วัดพระธาตุดอยสุเทพราชวรวิหาร"}},
+    {"id":"w93413945","name":"Wat Chedi Luang","wikidata":"Q1454288","names":{"zh":"契迪龙寺","fr":"Wat Chedi Luang","ja":"ワット・チェーディールワン","de":"Wat Chedi Luang","pt":"Wat Chedi Luang","it":"Wat Chedi Luang","ru":"Ват Чеди Луанг","he":"ואט צ'די לואנג","id":"Wat Chedi Luang","vi":"Wat Chedi Luang","th":"วัดเจดีย์หลวงวรวิหาร"}},
+    {"id":"w26766049","name":"Tha Phae Gate","wikidata":"Q13016585","names":{"zh":"塔佩门","ru":"Тапхае","id":"Gerbang Tha Phae","th":"ประตูท่าแพ"}},
+    {"id":"w378271855","name":"Wat Phra Singh","wikidata":"Q1657130","names":{"zh":"帕邢寺","fr":"Wat Phra Sing","ja":"ワット・プラシン","de":"Wat Phra Sing","it":"Wat Phra Singh","fi":"Wat Phra Singh","vi":"Wat Phra Singh","th":"วัดพระสิงห์วรมหาวิหาร"}},
+    {"id":"w692140725","name":"Wat Suan Dok","wikidata":"Q2552404","names":{"zh":"松德寺","fr":"Wat Suan Dok","ja":"ワット・スワンドーク","de":"Wat Suan Dok","id":"Wat Suan Dok","th":"วัดสวนดอก"}}
   ],
   "walk": {
     "at": [

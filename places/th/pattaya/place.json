@@ -30,6 +30,10 @@
     },
     "ne": {
       "name": "पटाया"
+    },
+    "th": {
+      "name": "พัทยา",
+      "region": "จังหวัดชลบุรี"
     }
   },
   "kind": "city",
@@ -65,10 +69,10 @@
   "built": "2026-12-26",
   "added": "2026-12-26",
   "landmarks": [
-    {"id":"w223698118","name":"Sanctuary of Truth","names":{"zh":"真理寺","es":"Santuario de la Verdad","fr":"Sanctuaire de la Vérité","ja":"サンクチュアリー・オブ・トゥルース","de":"Heiligtum der Wahrheit","hi":"सैंक्चुअरी ऑफ़ ट्रुथ","ru":"Храм Истины","tr":"Hakikat Tapınağı"}},
+    {"id":"w223698118","name":"Sanctuary of Truth","names":{"zh":"真理寺","es":"Santuario de la Verdad","fr":"Sanctuaire de la Vérité","ja":"サンクチュアリー・オブ・トゥルース","de":"Heiligtum der Wahrheit","hi":"सैंक्चुअरी ऑफ़ ट्रुथ","ru":"Храм Истины","tr":"Hakikat Tapınağı","th":"ปราสาทสัจธรรม"}},
     {"id":"w322626265","name":"Big Buddha"},
     {"id":"w445129636","name":"Pattaya Park Tower"},
-    {"id":"w151000011","name":"Central Pattaya","also":["w1226656044"],"names":{"zh":"尚泰芭提雅购物中心"}},
+    {"id":"w151000011","name":"Central Pattaya","also":["w1226656044"],"names":{"zh":"尚泰芭提雅购物中心","th":"เซ็นทรัล พัทยา"}},
     {"id":"w651015521","name":"Terminal 21 Pattaya","also":["w838813335"]}
   ],
   "unfinished": [

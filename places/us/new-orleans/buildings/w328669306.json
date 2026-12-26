@@ -1,0 +1,92 @@
+{
+ "id": "w328669306",
+ "name": "The Barnett",
+ "by": "zhou-boxuan",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328669306",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. OpenStreetMap gives 140 m, but the scan shows no roof that high over most of this outline. The outline was on the map before the scan was made.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9485386,
+     -90.0721361
+    ],
+    [
+     29.9482018,
+     -90.0722294
+    ],
+    [
+     29.9481029,
+     -90.0717836
+    ],
+    [
+     29.9481568,
+     -90.0717681
+    ],
+    [
+     29.9481524,
+     -90.0717473
+    ],
+    [
+     29.9484353,
+     -90.0716644
+    ]
+   ],
+   "top": 6.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9484488,
+     -90.0718665
+    ],
+    [
+     29.9485072,
+     -90.0721257
+    ],
+    [
+     29.9482467,
+     -90.0722035
+    ],
+    [
+     29.9481883,
+     -90.0719391
+    ]
+   ],
+   "top": 38.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9484263,
+     -90.0716799
+    ],
+    [
+     29.9484578,
+     -90.0718199
+    ],
+    [
+     29.9481793,
+     -90.0719028
+    ],
+    [
+     29.9481479,
+     -90.0717577
+    ]
+   ],
+   "top": 35.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  }
+ ]
+}

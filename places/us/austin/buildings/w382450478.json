@@ -1,0 +1,56 @@
+{
+ "id": "w382450478",
+ "name": "Proud Mary",
+ "by": "zhou-boxuan",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/382450478",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2017 laser scan. OpenStreetMap gives 29.5 m, but the scan shows no roof that high over most of this outline.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2484508,
+     -97.7693662
+    ],
+    [
+     30.2484148,
+     -97.7694858
+    ],
+    [
+     30.2481543,
+     -97.769387
+    ],
+    [
+     30.2481678,
+     -97.7693454
+    ],
+    [
+     30.2481049,
+     -97.7693194
+    ],
+    [
+     30.2481229,
+     -97.7692621
+    ],
+    [
+     30.2481858,
+     -97.7692882
+    ],
+    [
+     30.2481948,
+     -97.7692673
+    ],
+    [
+     30.2481992,
+     -97.7692673
+    ]
+   ],
+   "top": 5.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  }
+ ]
+}
