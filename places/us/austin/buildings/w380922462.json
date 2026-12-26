@@ -1,0 +1,42 @@
+{
+ "id": "w380922462",
+ "name": "Union on San Antonio",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 101.2,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Austin",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/380922462"
+ ],
+ "notes": "The tower is newer than the 2017 laser scan. It is drawn straight up on the outline from OpenStreetMap, at the published height, so any setbacks are missing. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2837589,
+     -97.7425773
+    ],
+    [
+     30.2837858,
+     -97.7429465
+    ],
+    [
+     30.2828516,
+     -97.7430453
+    ],
+    [
+     30.2828202,
+     -97.7426761
+    ]
+   ],
+   "top": 101.2,
+   "wall": "#a9b0b3",
+   "roofColor": "#b9b5ab",
+   "windows": "separate"
+  }
+ ]
+}

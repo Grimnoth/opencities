@@ -1,0 +1,214 @@
+{
+ "id": "w1195809570",
+ "name": "Waterline",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 310.4,
+   "source": "https://www.skyscrapercenter.com/building/waterline/39898",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1195809570",
+  "https://commons.wikimedia.org/wiki/File:Waterline_(Austin).jpg"
+ ],
+ "notes": "The outline from OpenStreetMap is the wide base. The tower on it was built after the laser scan. The height of the base, and the place, size and steps of the two stacked parts of the tower, are estimated from a photo. The top uses the published height.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2617143,
+     -97.7393424
+    ],
+    [
+     30.2615167,
+     -97.7395817
+    ],
+    [
+     30.2615122,
+     -97.7396545
+    ],
+    [
+     30.2614763,
+     -97.7399509
+    ],
+    [
+     30.2614628,
+     -97.7400289
+    ],
+    [
+     30.2613954,
+     -97.7399821
+    ],
+    [
+     30.2611484,
+     -97.7398417
+    ],
+    [
+     30.261117,
+     -97.7398313
+    ],
+    [
+     30.2610002,
+     -97.7398157
+    ],
+    [
+     30.2606004,
+     -97.7399509
+    ],
+    [
+     30.260542,
+     -97.7397273
+    ],
+    [
+     30.2604522,
+     -97.7394256
+    ],
+    [
+     30.2613236,
+     -97.7390928
+    ],
+    [
+     30.2613865,
+     -97.7391396
+    ],
+    [
+     30.2614538,
+     -97.7390564
+    ],
+    [
+     30.2615886,
+     -97.7392072
+    ]
+   ],
+   "top": 42,
+   "wall": "#7d8a90",
+   "roofColor": "#a5aaa6",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     30.2611647,
+     -97.7398438
+    ],
+    [
+     30.2610072,
+     -97.739247
+    ],
+    [
+     30.2614195,
+     -97.7391011
+    ],
+    [
+     30.2615771,
+     -97.7396979
+    ]
+   ],
+   "top": 105,
+   "wall": "#8fa3ad",
+   "roofColor": "#b5b9ba",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     30.2611767,
+     -97.7398179
+    ],
+    [
+     30.2610296,
+     -97.7392608
+    ],
+    [
+     30.2614076,
+     -97.739127
+    ],
+    [
+     30.2615547,
+     -97.7396841
+    ]
+   ],
+   "top": 168,
+   "wall": "#8fa3ad",
+   "roofColor": "#b5b9ba",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     30.2612012,
+     -97.739733
+    ],
+    [
+     30.2610909,
+     -97.7393153
+    ],
+    [
+     30.261383,
+     -97.7392119
+    ],
+    [
+     30.2614933,
+     -97.7396296
+    ]
+   ],
+   "base": 167.8,
+   "top": 173,
+   "wall": "#e4e4df",
+   "roofColor": "#c9ccca",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     30.2611893,
+     -97.739759
+    ],
+    [
+     30.2610685,
+     -97.7393015
+    ],
+    [
+     30.2613949,
+     -97.7391859
+    ],
+    [
+     30.2615158,
+     -97.7396435
+    ]
+   ],
+   "base": 172.8,
+   "top": 302,
+   "wall": "#7793a6",
+   "roofColor": "#c9ccca",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     30.2611863,
+     -97.7397655
+    ],
+    [
+     30.2610629,
+     -97.739298
+    ],
+    [
+     30.2613979,
+     -97.7391794
+    ],
+    [
+     30.2615214,
+     -97.7396469
+    ]
+   ],
+   "base": 301.8,
+   "top": 310.4,
+   "wall": "#e4e4df",
+   "roofColor": "#c9ccca",
+   "windows": "glass"
+  }
+ ]
+}
