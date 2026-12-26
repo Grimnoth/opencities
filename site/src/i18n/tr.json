@@ -377,7 +377,7 @@
   "privacy.github.shown": "Kullanıcı adın ve GitHub fotoğrafın katkıda bulunanlar sayfasında ve senin için hazırlanan sertifikada da görünür.",
   "privacy.fix": "Bir şeyi düzeltmek veya kaldırmak",
   "privacy.fix.text": "Bir şeyi düzeltmek veya kaldırmak için <a>GitHub'da issue aç</a>.",
-  "privacy.fix.people": "Gizlilikle ilgili soruların mı var? LinkedIn'de <a>{a}</a>, <b>{b}</b> veya <c>{c}</c> ile iletişime geç.",
+  "privacy.fix.people": "Gizlilikle ilgili soruların mı var? LinkedIn'de <a>{a}</a>, <b>{b}</b>, <c>{c}</c> veya <d>{d}</d> ile iletişime geç.",
   "people.thanks": "Açık Şehirler'i inşa etmeye yardım eden herkese teşekkürler. <a>Adını ekle</a>.",
   "people.recent": "En yeniler",
   "leaders": "Liderlik tablosu",
