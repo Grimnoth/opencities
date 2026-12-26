@@ -135,10 +135,10 @@
   },
   "walk": {
     "at": [
-      37.7078,
-      -122.4181
+      37.708007,
+      -122.420326
     ],
-    "facing": 210
+    "facing": 135
   },
   "landmarks": [
     {"id":"w29397734","name":"Cow Palace","wikidata":"Q604015","names":{"zh":"牛宫","es":"Cow Palace","fr":"Cow Palace","ja":"カウパレス","de":"Cow Palace","pt":"Cow Palace","it":"Cow Palace","ko":"카우 팰리스","pl":"Cow Palace","fi":"Cow Palace"}},
