@@ -1,0 +1,13 @@
+{
+  "id": "n1534828632",
+  "name": "Tháp Đôi",
+  "by": "huy-qn",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://vietnamtourism.vn/index.php/tourism/items/2063",
+      "checked": "2026-12-25"
+    }
+  },
+  "notes": "The official Vietnamtourism page gives the north tower as 20 m and the south tower as 18 m; the height fact is the taller tower. The 3D model draws both."
+}

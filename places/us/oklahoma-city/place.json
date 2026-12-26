@@ -1,0 +1,163 @@
+{
+  "id": "us/oklahoma-city",
+  "name": "Oklahoma City",
+  "region": "Oklahoma",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "俄克拉何马城",
+      "region": "俄克拉何马州"
+    },
+    "es": {
+      "name": "Ciudad de Oklahoma",
+      "region": "Oklahoma"
+    },
+    "fr": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "ja": {
+      "name": "オクラホマシティー",
+      "region": "オクラホマ州"
+    },
+    "de": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "pt": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "it": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "ko": {
+      "name": "Oklahoma City",
+      "region": "오클라호마"
+    },
+    "hi": {
+      "name": "Oklahoma City",
+      "region": "ओक्लाहोमा"
+    },
+    "pl": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "ru": {
+      "name": "Оклахома-Сити",
+      "region": "Оклахома"
+    },
+    "he": {
+      "name": "אוקלהומה סיטי",
+      "region": "אוקלהומה"
+    },
+    "fi": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "ar": {
+      "name": "أوكلاهوما سيتي",
+      "region": "أوكلاهوما"
+    },
+    "id": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "tr": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    },
+    "vi": {
+      "name": "Thành phố Oklahoma",
+      "region": "Oklahoma"
+    },
+    "ne": {
+      "name": "Oklahoma City",
+      "region": "Oklahoma"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.47299,
+    -97.51705
+  ],
+  "reach": 6000,
+  "population": 579999,
+  "populationSource": "https://www.openstreetmap.org/relation/185048",
+  "qualifies": "Oklahoma City has about 579,999 people.",
+  "osm": "relation/185048",
+  "wikidata": "Q34863",
+  "style": "city",
+  "maintainers": [
+    "rickmanelius"
+  ],
+  "view": {
+    "at": [35.46701, -97.51829],
+    "facing": 0,
+    "distance": 1350,
+    "rise": 0.17
+  },
+  "walk": {
+    "at": [35.4585, -97.5179],
+    "facing": 0,
+    "rise": -0.05
+  },
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 20062,
+    "drawn": 20062,
+    "recorded": 38,
+    "floors": 694,
+    "guessed": 19330,
+    "sections": 1046,
+    "bridges": 1178,
+    "trees": 64600,
+    "mappedTrees": 4600,
+    "canopy": 105180,
+    "measured": 19648,
+    "notMeasured": 379
+  },
+  "relief": 47,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "landmarks": [
+    {"id":"w95165406","name":"Oklahoma City National Memorial Museum","wikidata":"Q638272","names":{"zh":"俄克拉荷马城国家纪念公园","es":"Monumento Conmemorativo Nacional de Oklahoma City","fr":"Mémorial national d'Oklahoma City","ja":"オクラホマシティ国立史跡","de":"Oklahoma City National Memorial","pt":"Memorial Nacional de Oklahoma City","ar":"نصب تذكاري ومتحف أوكلاهوما الوطني","vi":"Đài tưởng niệm Quốc gia Thành phố Oklahoma"}},
+    {"id":"w537832857","name":"Devon Energy Center","wikidata":"Q429371","names":{"zh":"德文能源中心","es":"Devon Tower","fr":"Tour Devon Energy","ja":"デヴォン・タワー","de":"Devon Energy Tower","pt":"Devon Energy Center","it":"Devon Energy Center","ko":"디본 에너지 센터","pl":"Devon Energy Center","ru":"Devon Energy Center"}},
+    {"id":"w74042499","name":"Oklahoma State Capitol","wikidata":"Q2937492","names":{"zh":"俄克拉何馬州議會大廈","es":"Capitolio del Estado de Oklahoma","fr":"Capitole de l'État d'Oklahoma","ja":"オクラホマ州会議事堂","pt":"Capitólio Estadual de Oklahoma","it":"Campidoglio","ko":"오클라호마 주도","ru":"Капитолий штата Оклахома"}},
+    {"id":"w25313306","name":"Paycom Center","wikidata":"Q665434","names":{"zh":"Paycom中心","es":"Paycom Center","fr":"Paycom Center","ja":"ペイコム・センター","de":"Paycom Center","pt":"Paycom Center","it":"Paycom Center","ko":"페이콤 센터","pl":"Paycom Center","ru":"Пэйком-центр","he":"פייקום סנטר","ar":"باي كوم سنتر","id":"Paycom Center","tr":"Paycom Center"}},
+    {"id":"w1310714625","name":"First National Center","wikidata":"Q5453420","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2018 laser scan"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}
