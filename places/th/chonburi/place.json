@@ -2,6 +2,24 @@
   "id": "th/chonburi",
   "name": "Chonburi",
   "region": "Chon Buri Province",
+  "names": {
+    "zh": {
+      "name": "春武里",
+      "region": "春武里府"
+    },
+    "fr": {
+      "name": "Chonburi",
+      "region": "Chonburi"
+    },
+    "ja": {
+      "name": "チョンブリー",
+      "region": "チョンブリー県"
+    },
+    "ru": {
+      "name": "Чонбури",
+      "region": "Чонбури"
+    }
+  },
   "country": "Thailand",
   "kind": "city",
   "center": [
@@ -53,67 +71,11 @@
     "rise": -0.05
   },
   "landmarks": [
-    {
-      "id": "w771229593",
-      "name": "Na Ja Sa Tai Chue Shrine"
-    },
-    {
-      "id": "w1278476046",
-      "name": "Golden Buddha of Wat Thammanimit"
-    },
-    {
-      "id": "n12547622305",
-      "name": "Khao Sam Muk Viewpoint",
-      "shape": [
-        {
-          "ends": [
-            [
-              13.31245,
-              100.90385
-            ],
-            [
-              13.31275,
-              100.90395
-            ]
-          ],
-          "width": 30,
-          "low": 30,
-          "high": 48
-        }
-      ]
-    },
-    {
-      "id": "r17719282",
-      "name": "Wat Saen Suk",
-      "wikidata": "Q17015584",
-      "names": {
-        "fr": "Wang Saen Suk",
-        "ja": "ワット・セーンスック",
-        "de": "Wang Saen Suk",
-        "it": "Tempio dell'inferno"
-      }
-    },
-    {
-      "id": "n12136124470",
-      "name": "Bangsaen Aquarium",
-      "shape": [
-        {
-          "ends": [
-            [
-              13.28482,
-              100.92434
-            ],
-            [
-              13.28496,
-              100.92516
-            ]
-          ],
-          "width": 20,
-          "low": 8,
-          "high": 24
-        }
-      ]
-    }
+    {"id":"w771229593","name":"Na Ja Sa Tai Chue Shrine"},
+    {"id":"w1278476046","name":"Golden Buddha of Wat Thammanimit"},
+    {"id":"n12547622305","name":"Khao Sam Muk Viewpoint","shape":[{"ends":[[13.31245,100.90385],[13.31275,100.90395]],"width":30,"low":30,"high":48}]},
+    {"id":"r17719282","name":"Wat Saen Suk","wikidata":"Q17015584","names":{"fr":"Wang Saen Suk","ja":"ワット・セーンスック","de":"Wang Saen Suk","it":"Tempio dell'inferno"}},
+    {"id":"n12136124470","name":"Bangsaen Aquarium","shape":[{"ends":[[13.28482,100.92434],[13.28496,100.92516]],"width":20,"low":8,"high":24}]}
   ],
   "sources": [
     {
