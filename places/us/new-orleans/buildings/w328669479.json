@@ -1,0 +1,148 @@
+{
+ "id": "w328669479",
+ "name": "400 Poydras Tower",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 134.7,
+   "source": "https://www.skyscrapercenter.com/city/new-orleans",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328669479",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. The main roof is at about 127.5 m in the scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9487542,
+     -90.0680668
+    ],
+    [
+     29.9478829,
+     -90.0683312
+    ],
+    [
+     29.9477885,
+     -90.0679113
+    ],
+    [
+     29.9480895,
+     -90.0678231
+    ],
+    [
+     29.9481074,
+     -90.0678698
+    ],
+    [
+     29.9486644,
+     -90.0676987
+    ]
+   ],
+   "top": 18.0,
+   "wall": "#3a3b3c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.948597,
+     -90.0679942
+    ],
+    [
+     29.9482467,
+     -90.0681031
+    ],
+    [
+     29.9482018,
+     -90.0679009
+    ],
+    [
+     29.9485521,
+     -90.0677972
+    ]
+   ],
+   "top": 123.0,
+   "wall": "#3a3b3c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9485252,
+     -90.0681031
+    ],
+    [
+     29.9483185,
+     -90.0681653
+    ],
+    [
+     29.9483006,
+     -90.0680875
+    ],
+    [
+     29.9485072,
+     -90.0680253
+    ]
+   ],
+   "top": 127.5,
+   "wall": "#3a3b3c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9486734,
+     -90.067932
+    ],
+    [
+     29.948588,
+     -90.0679579
+    ],
+    [
+     29.9485521,
+     -90.0677972
+    ],
+    [
+     29.9486374,
+     -90.0677713
+    ]
+   ],
+   "top": 119.5,
+   "wall": "#3a3b3c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.948469,
+     -90.0680992
+    ],
+    [
+     29.9483657,
+     -90.0681303
+    ],
+    [
+     29.9483567,
+     -90.0680914
+    ],
+    [
+     29.94846,
+     -90.0680603
+    ]
+   ],
+   "base": 127.0,
+   "top": 134.7,
+   "wall": "#cfcfca",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}
