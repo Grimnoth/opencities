@@ -1,0 +1,21 @@
+{
+  "id": "w331281080",
+  "name": "RS Tower",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 164.9,
+      "source": "https://www.skyscrapercenter.com/building/rs-tower/3056",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/331281080",
+    "https://www.skyscrapercenter.com/building/rs-tower/3056"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7678654, 100.570611], [13.7676426, 100.570939], [13.767435, 100.5707576], [13.7675979, 100.5704184]], "top": 159.9, "windows": "glass", "wall": "#92a6b0", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7678022, 100.5706296], [13.7676418, 100.5708657], [13.7674923, 100.5707351], [13.7676096, 100.5704909]], "base": 159.9, "top": 164.9, "windows": "none", "wall": "#92a6b0", "roofColor": "#9b9d9b"}
+  ]
+}

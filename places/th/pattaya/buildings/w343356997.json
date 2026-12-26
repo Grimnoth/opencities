@@ -1,0 +1,68 @@
+{
+  "id": "w343356997",
+  "name": "The Palm Wongamat Beach Tower A",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 160,
+      "source": "https://www.skyscrapercenter.com/building/the-palm-wongamat-beach-tower-a/18006",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/343356997",
+    "https://www.skyscrapercenter.com/building/the-palm-wongamat-beach-tower-a/18006"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The set-back top 5 m for machine rooms, the windows and the colors are estimated. The map has no name for it. It is matched by its place, its number of floors and the year it was finished.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9696874,
+          100.8838313
+        ],
+        [
+          12.969657,
+          100.8840349
+        ],
+        [
+          12.9693742,
+          100.8841694
+        ],
+        [
+          12.969307,
+          100.8840151
+        ]
+      ],
+      "top": 155,
+      "windows": "bands",
+      "wall": "#8f8a85",
+      "roofColor": "#b4b2ac"
+    },
+    {
+      "outline": [
+        [
+          12.969615,
+          100.8839038
+        ],
+        [
+          12.9695968,
+          100.884026
+        ],
+        [
+          12.9694271,
+          100.8841067
+        ],
+        [
+          12.9693868,
+          100.8840141
+        ]
+      ],
+      "base": 155,
+      "top": 160,
+      "windows": "none",
+      "wall": "#8f8a85",
+      "roofColor": "#a3a29d"
+    }
+  ]
+}

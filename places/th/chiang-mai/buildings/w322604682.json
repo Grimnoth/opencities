@@ -1,0 +1,92 @@
+{
+ "id": "w322604682",
+ "name": "Main hall of Wat Suan Dok",
+ "by": "MrBigleg",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/322604682",
+  "https://commons.wikimedia.org/wiki/File:Wat_Suan_Dok_1.jpg"
+ ],
+ "notes": "The outline is the map's, made straight. The heights, the three layers of roof and the colors are estimated from the photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     18.7879897,
+     98.9681058
+    ],
+    [
+     18.7882407,
+     98.9681394
+    ],
+    [
+     18.7883221,
+     98.9674603
+    ],
+    [
+     18.788071,
+     98.9674267
+    ]
+   ],
+   "top": 10,
+   "roofHeight": 5.5,
+   "roof": "gable",
+   "wall": "#c9a24c",
+   "roofColor": "#8a7663",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.7880356,
+     98.9680843
+    ],
+    [
+     18.7882013,
+     98.9681065
+    ],
+    [
+     18.7882762,
+     98.9674818
+    ],
+    [
+     18.7881104,
+     98.9674596
+    ]
+   ],
+   "base": 6,
+   "top": 14,
+   "roofHeight": 5.5,
+   "roof": "gable",
+   "wall": "#c9a24c",
+   "roofColor": "#8a7663",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     18.7880715,
+     98.9680616
+    ],
+    [
+     18.7881719,
+     98.968075
+    ],
+    [
+     18.7882403,
+     98.9675045
+    ],
+    [
+     18.7881398,
+     98.9674911
+    ]
+   ],
+   "base": 10,
+   "top": 18,
+   "roofHeight": 5.5,
+   "roof": "gable",
+   "wall": "#c9a24c",
+   "roofColor": "#8a7663",
+   "windows": "none"
+  }
+ ]
+}
