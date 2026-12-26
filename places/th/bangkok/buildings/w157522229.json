@@ -1,0 +1,26 @@
+{
+  "id": "w157522229",
+  "name": "The St. Regis Bangkok",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 187,
+      "source": "https://www.skyscrapercenter.com/building/st-regis-hotel-residences-bangkok/11140",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/157522229",
+    "https://www.skyscrapercenter.com/building/st-regis-hotel-residences-bangkok/11140"
+  ],
+  "notes": "The sections are the map's, with everything above 30 m stretched so that the tallest one has the height in the source. The heights of the lower ones, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7398502, 100.5398579], [13.7399175, 100.5398718], [13.739931, 100.5397978], [13.7398591, 100.5397886]], "top": 40.68, "windows": "glass", "wall": "#a8b2b3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7400882, 100.5403065], [13.7401107, 100.5401724], [13.7396211, 100.5400938], [13.7395986, 100.5402279]], "top": 182.0, "windows": "glass", "wall": "#a8b2b3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7400228, 100.5402767], [13.740039, 100.5401802], [13.7396865, 100.5401236], [13.7396703, 100.5402201]], "base": 182.0, "top": 187.0, "windows": "none", "wall": "#a8b2b3", "roofColor": "#9b9d9b"},
+    {"outline": [[13.7401152, 100.5401446], [13.7396256, 100.540066], [13.7396211, 100.5400938], [13.7401107, 100.5401724]], "top": 178.46, "windows": "glass", "wall": "#a8b2b3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7396256, 100.540066], [13.7401152, 100.5401446], [13.7401286, 100.5400568], [13.7398951, 100.5400198], [13.7396391, 100.5399782]], "top": 169.91, "windows": "glass", "wall": "#a8b2b3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7399175, 100.5398718], [13.7398502, 100.5398579], [13.7397918, 100.5398487], [13.7396615, 100.5398302], [13.7396391, 100.5399782], [13.7398951, 100.5400198]], "top": 51.36, "windows": "glass", "wall": "#a8b2b3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7401601, 100.539821], [13.739931, 100.539784], [13.739931, 100.5397978], [13.7399175, 100.5398718], [13.7398951, 100.5400198], [13.7401286, 100.5400568]], "top": 94.08, "windows": "glass", "wall": "#a8b2b3", "roofColor": "#a9aaa6"}
+  ]
+}
