@@ -9,6 +9,7 @@ import { ShapeUtils, Vector2 } from "three";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
 import { crane } from "./gdansk-crane.mjs";
 import { church } from "./gdansk-mary.mjs";
+import { solidarity } from "./gdansk-solidarity.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
 const { cos, sin, PI, max, min } = Math, PLACE = "places/pl/gdansk", BY = "pablo-mano", DAY = "2026-12-25", DAY2 = "2026-12-26";
@@ -72,70 +73,9 @@ function westerplatte() {
   return { s, at: spot(478320 + 68.1, 727085 - 70.25), building: "n463564935", name: "Westerplatte Monument", notes: `Drawn by site/scripts/art/gdansk.mjs. The widths, the arms and the heights follow GUGiK's open surface model, which has the top 24.9 m above its mound. ${WIKI}Pomnik_Obrońców_Wybrzeża gives 25 m. The undersides of the arms are drawn by eye from ${COMMONS}Westerplatte_Monument. The carved figures and letters are only hinted at. Design: Adam Haupt, Franciszek Duszeńko and Henryk Kitowski.` };
 }
 
-/** The European Solidarity Centre: four long volumes side by side, whose thin steel walls stick out past their glass ends. u is meters along the building toward the east-southeast, v across it toward the shipyard, and y above the square. */
-function solidarity() {
-  const s = shape(), BEAR = (117.23 * PI) / 180, RUST = "concrete #86452b", DULL = "concrete #723a27", PALE = "concrete #955033", DARK = "metal #2c2d30", GLASS = "glass #7d9196", BLUE = "glass #4d6b85", STEEL = "metal #8f9492", SOLAR = "metal #2b3340", ROOF = "stone #8a877f", GREEN = "paint #6f7f49", FOOT = -1;
-  const at = (u, v, y) => [u * sin(BEAR) - v * cos(BEAR), y, -u * cos(BEAR) - v * sin(BEAR)], line = ([v0, u0], [v1, u1]) => (v) => mix(u0, u1, (v - v0) / (v1 - v0)), right = line([-34, 44], [11, 53.8]);
-  const block = (m, ring, y0, y1) => s.skin(m, [y0, y1].map((y) => ring.map(([u, v]) => at(u, v, y))), { base: true }), rect = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
-  /** A strip of the plan from one end of the building to the other, cut short by `k` meters at both ends. */
-  const strip = (left, v0, v1, k = 0) => [[left(v0) + k, v0], [right(v0) - k, v0], [right(v1) - k, v1], [left(v1) + k, v1]];
-  /** One volume: its body with glass ends, and a steel wall along each side that is higher and longer. */
-  const volume = (left, v0, v1, roof, wall, sides = [v0, v1 - 0.6]) => {
-    const [a, b, c, d] = strip(left, v0 + 0.1, v1 - 0.1, 1), p = ([u, v], y) => at(u, v, y);
-    s.quad(ROOF, p(a, roof), p(b, roof), p(c, roof), p(d, roof));
-    for (const [q, r] of [[b, c], [d, a]]) {
-      s.quad(GLASS, p(q, FOOT), p(r, FOOT), p(r, roof), p(q, roof));
-      const out = q === b ? 0.12 : -0.12, on = (t, y) => at(mix(q[0], r[0], t) + out, mix(q[1], r[1], t), y), n = Math.round(Math.abs(r[1] - q[1]) / 1.3);
-      for (let i = 0; i <= n; i++) s.bar(STEEL, on(i / n, 0.2), on(i / n, roof), 0.14);
-      for (let y = 1.5; y < roof; y += 1.5) s.bar(STEEL, on(0, y), on(1, y), 0.1);
-      s.bar(DARK, on(0, roof - 0.2), on(1, roof - 0.2), 0.5);
-    }
-    for (const v of sides) block(RUST, strip(left, v, v + 0.6), FOOT, wall);
-  };
-  const rear = line([28, -48.3], [11.8, -58.3]), second = line([10.3, -59.2], [-3, -66.9]), third = line([-4.6, -64], [-19, -51.6]), front = line([-20.4, -50.9], [-35, -39]);
-  volume(rear, 13.8, 28, 28, 30.1); volume(second, -3, 11.2, 18.9, 19.8, [-3]); block(RUST, strip(second, 10.6, 11.2), FOOT, 30.1);
-  volume(third, -18.2, -4.6, 18.9, 19.8); volume(front, -34.2, -20.2, 18.9, 19.8);
-  // The dark joints between the volumes, set back from their ends.
-  for (const [left, v0, v1, y] of [[rear, 11.1, 13.9, 28], [third, -4.7, -2.9, 18.8], [front, -20.3, -18.1, 18.8]]) block(DARK, strip(left, v0, v1, 5), FOOT, y);
-  /** Darker and paler panels, and narrow windows, on a wall. `on` turns meters along the wall, height and distance in front of it into a spot. */
-  const panels = (on, u0, u1, y0, y1, slits) => {
-    let n = 7; const next = () => (n = (n * 16807) % 2147483647) / 2147483647, put = (m, a, b, c, d, out) => s.quad(m, on(a, c, out), on(b, c, out), on(b, d, out), on(a, d, out));
-    for (let y = y0; y < y1 - 1; y += 1.9) for (let u = u0, w; u < u1 - 1; u += w) { w = min(3 + next() * 4, u1 - u); const k = next(); if (k < 0.4) put(k < 0.24 ? DULL : PALE, u, u + w, y, min(y + 1.9, y1), 0.04); }
-    for (const [u, y, w, h = 0.55] of slits) put(DARK, u, u + w, y, y + h, 0.08);
-  };
-  // The front, in two parts. The western one stands upright, and the eastern one leans back and hangs over the water, with a lower step beside the joint.
-  block(RUST, rect(-34.6, -4, -39.4, -34.1), 2.6, 19.8); block(DARK, rect(-34, -4.6, -38.9, -34.1), FOOT, 2.6);
-  panels((u, y, o) => at(u, -39.4 - o, y), -34.6, -4, 2.6, 19.8, [[-32, 15.6, 3], [-20, 13.6, 7], [-31, 8, 5], [-20, 7.4, 5.5], [-14, 16.8, 4], [-9, 10.6, 3.4]]);
-  const lean = (y) => -39.1 + ((y - 1.6) * 2.2) / 18.2, slab = (u0, u1, top) => s.skin(RUST, [1.6, top].map((y) => [[u0, lean(y)], [u1, lean(y)], [u1, -34.1], [u0, -34.1]].map(([u, v]) => at(u, v, y))), { base: true });
-  slab(8.3, 43.6, 19.8); slab(-0.3, 8.3, 11.1); block(DARK, rect(0.5, 42.5, -37.4, -34.1), FOOT, 1.6); block(BLUE, rect(-4, 8.3, -35.8, -34.1), FOOT, 14); block(RUST, rect(-4, 8.3, -35, -34.1), 14, 19.8);
-  const tilted = (u, y, o) => at(u, lean(y) - o, y);
-  panels(tilted, 8.3, 43.6, 1.6, 19.8, [[12, 15.4, 5.5], [15, 17.6, 3.6], [28, 17.3, 6], [34.5, 17.2, 4.6], [21, 16.2, 3], [24, 8.6, 5.6], [32.5, 8.7, 5], [33, 5, 3], [21, 2, 3, 2.6], [36, 2, 3, 2.6]]); panels(tilted, -0.3, 8.3, 1.6, 11.1, [[0.8, 7.6, 3], [4.8, 7.4, 3]]);
-  // The stairs down to the two doors.
-  for (const u of [22.5, 37.5]) for (let i = 0; i < 5; i++) block(STEEL, rect(u - 1.5, u + 1.5, -40 - i * 0.8, -39.1 - i * 0.8), FOOT, 1.7 - i * 0.4);
-  // The high wall that looks over the front roofs, with its band of windows.
-  const back = (u, y, o) => at(u, 10.6 - o, y);
-  panels(back, -58, 53, 23, 30, [[-30, 27.2, 6], [20, 27.2, 5], [32, 27.4, 6], [10, 25, 4]]);
-  for (const [u0, u1, y0, y1] of [[-34, -26, 19.4, 22], [-24, -15, 19.4, 22], [-6, 2, 19.4, 26], [37, 46, 19.4, 22]]) s.quad(BLUE, back(u0, y0, 0.06), back(u1, y0, 0.06), back(u1, y1, 0.06), back(u0, y1, 0.06));
-  // The back: three towers, and two low terraces with grass between them.
-  for (const [u0, u1, top] of [[-46, -34.6, 30.4], [-5.5, 6.4, 29.2], [35, 47, 30.4]]) { block(RUST, rect(u0, u1, 27.9, 31.9), FOOT, top); panels((u, y, o) => at(u1 + u0 - u, 31.9 + o, y), u0, u1, 0, top - 1, []); }
-  for (const [u0, u1] of [[-34.6, -5.5], [6.4, 35]]) {
-    block(RUST, rect(u0, u1, 27.9, 31.9), FOOT, 6.6); block(GREEN, rect(u0 + 0.8, u1 - 0.8, 28.5, 31.2), 6.5, 6.9);
-    const wall = (u, y, o) => at(u, 28 + o, y), pane = (m, a, b, c, d, o) => s.quad(m, wall(b, c, o), wall(a, c, o), wall(a, d, o), wall(b, d, o));
-    pane(DARK, u0 + 1, u1 - 1, 22.6, 24.2, 0.06); pane(DARK, u0 + 2, u1 - 3, 9.6, 11, 0.06);
-    for (const k of [0.14, 0.42, 0.72]) { const a = mix(u0, u1, k), b = a + 5; block(RUST, rect(a, b, 27.9, 29.4), 14.6, 19.2); s.quad(BLUE, at(b - 0.5, 29.45, 15.1), at(a + 0.5, 29.45, 15.1), at(a + 0.5, 29.45, 18.7), at(b - 0.5, 29.45, 18.7)); }
-  }
-  for (const u of [-39.5, 38.5]) for (const k of [0, 2.2]) block(DARK, rect(u + k, u + k + 1.6, 29, 30.8), 30.4, 32.2);
-  // On the roofs: the plant room, the wall between the two terraces, steel frames over the machines, a duct, solar panels and grass.
-  block(DARK, rect(-3.2, 4, 11.4, 26), 28, 31.2); block(DARK, rect(-3.2, 4, 11.4, 18.4), 31.2, 33.1); block(RUST, rect(-21, 53.5, 15.4, 16), 28, 30.1); block(RUST, rect(-21.4, -20.8, 11.2, 27.4), 28, 30.1);
-  for (const [u0, u1, v0, v1] of [[-52, -37, -0.8, 9.6], [-51, -37, -16.6, -5.6], [16.4, 34.6, -0.8, 9.6], [16.4, 34.6, -16.6, -5.2], [16.4, 34.8, -32.2, -21.4]]) {
-    for (let u = u0; u <= u1 + 0.1; u += (u1 - u0) / 6) { s.bar(STEEL, at(u, v0, 23.3), at(u, v1, 23.3), 0.2); for (const v of [v0, v1]) s.bar(STEEL, at(u, v, 18.9), at(u, v, 23.3), 0.18); }
-    for (let v = v0; v <= v1 + 0.1; v += (v1 - v0) / 8) s.bar(STEEL, at(u0, v, 23.4), at(u1, v, 23.4), 0.14);
-    block(STEEL, rect(u0 + 2, u1 - 2, v0 + 2, v1 - 2), 18.9, 21.6);
-  }
-  block(STEEL, rect(11.6, 15.2, -27, 9), 19.9, 22.3);
-  for (const [u0, u1, v0, v1] of [[-46, 9, -1, 0.6], [-34, 9, -17.4, -15.4], [18, 42, -19.9, -18.4], [-32, 8, -33.4, -31.6], [-33, -5, -38.6, -35], [10, 42, -36, -34.6], [-14, -5, -31, -22], [-10, 0, -15, -6]]) block(SOLAR, rect(u0, u1, v0, v1), 18.7, 20.1);
-  for (const [u0, u1, v0, v1, y] of [[-36, -16, -30, -22, 18.9], [-4, 8, -30, -22, 18.9], [-34, -13, -14, -6, 18.9], [-34, -6, 2, 9, 18.9], [36.5, 43, -14, -6, 18.9], [36.5, 46, 2, 9, 18.9], [7, 20, 17.5, 25.5, 28], [22, 34, 17.5, 25.5, 28], [36, 49, 17.5, 25.5, 28], [-19, -5, 17.5, 25.5, 28]]) block(GREEN, rect(u0, u1, v0, v1), y - 0.1, y + 0.25);
-  return { s, at: spot(477223, 721976), building: "w179780270", name: "European Solidarity Centre", notes: `Drawn by site/scripts/art/gdansk.mjs. The plan, walls, roofs, leaning front, rear towers and terraces are measured from GUGiK's open surface model, whose walls end 19.8 m and 30.1 m above the square, and the roof plant room at 33.1 m. The windows, panels, stairs, glass bars, roof machines, solar panels, grass and colors are drawn by eye from ${COMMONS}European_Solidarity_Centre. Small sunken parts of the rear roof are left out. Design: FORT.` };
+/** The European Solidarity Centre. */
+function centre() {
+  return { s: solidarity(), at: spot(477223, 721976), building: "w179780270", name: "European Solidarity Centre", notes: `Drawn by site/scripts/art/gdansk-solidarity.mjs. The plan, roofs, leaning front, rear towers and terraces are measured from GUGiK's open surface model, whose walls end 19.8 m and 30.1 m above the square, and the roof plant room at 33.1 m. How far the west ends lean and their undersides, which a scan can't see, are estimated. They, the plates, slits, louvers, windows, roof machines and colors are drawn by eye from ${COMMONS}European_Solidarity_Centre. Design: FORT.` };
 }
 
 /** The map's own sections of a building, ready to be changed and saved again. */
@@ -226,7 +166,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum, crane: zuraw, westerplatte, solidarity }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum, crane: zuraw, westerplatte, solidarity: centre }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = make(), file = join(dir, `${k}.glb`);
