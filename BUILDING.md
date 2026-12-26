@@ -144,6 +144,7 @@ What we have learned so far about building cities, towns and national parks, and
 - **A `shape` can't be used high above the sea yet.** Its heights count from the map's zero, which is the sea in Denver, and `npm run check` allows at most 900 m. Denver's streets are about 1,600 m up, so Coors Field, an open stadium with no building to click, couldn't be on its tour.
 - **A landmark someone is sent to must be in view.** Cities with tall skylines look well above the ground, so the Statue of Liberty and the Copacabana Palace ended up below the screen. `show` in `engine/view.ts` now looks at the landmark itself, and turns to the nearest side where the buildings around it leave it in view.
 - **A button that appears under a finger gets that finger's tap.** On a phone held sideways, one tap visited a landmark and also pressed "Next". That button now waits 0.4 seconds before it listens.
+- **A front that is newer than the laser scan can be measured from one good photo.** Find the photo's camera from corners that the scan does have, such as light masts and the rim, then measure the new walls with it. In Dallas the two halves of a symmetrical front agreed to about 1 m, which is a good test. Check the date of the photo first: a stadium that was just rebuilt has far more old photos than new ones.
 
 ## Ground, photos and trees
 
@@ -182,6 +183,7 @@ What we have learned so far about building cities, towns and national parks, and
   - **Count the depth from the drawn ground,** not from the sea. Heights 32 m apart were up to 4 m too low there, which would have left the square at street level.
   - **Split a slope into triangles** when the ground at its top isn't level, because every piece must be flat.
   - It needs a map with hills, holds 96 corners in all, and draws no roof, so a passage under a street still ends at a wall. `npm run tiles` refuses such a place for now.
+- **A stadium's field is often below the street,** and the map's coarse ground then pokes up through the seats. Cut it open with `pits` too, along a line hidden under the seats. `site/scripts/art/cotton-bowl.mjs` does it for the Cotton Bowl in Dallas.
 - **Paving must follow the drawn ground exactly.** The ground is two flat triangles in each square of its grid, so cut every shape along them. Keep the layers 1 to 8 cm above the ground: at 10 cm, people sink in to their ankles.
 - **Cut a repeating picture at the edge of each copy,** and leave a gap of under a tenth of a percent. Otherwise the simplifier joins the copies and the slabs smear into stripes.
 - **A small landmark can do without a close-up version.** Each one takes 5 MB of a phone's 45 MB for its shadow alone. Eight around one square pushed each other out, and the park's paths vanished. Leave `near` out for simple shapes, such as a cross or a tent.
