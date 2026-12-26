@@ -1,7 +1,7 @@
 // Building heights and trees that cities publish themselves. Heights are used only for buildings whose height the map doesn't have.
 import { AUSTRALIA, australiaGround } from "./australia.mjs";
 import { addRoofs, bavariaHouses } from "./bavaria.mjs";
-import { addFrance, franceGround, LIDAR } from "./france.mjs";
+import { addFrance } from "./france.mjs";
 import { boxOf, inside, METERS, middle } from "./geo.mjs";
 import { GEDTM, townGround } from "./gedtm.mjs";
 import { COUNTRY, MILFORD, milfordGround, milfordRoofs, SCAN } from "./newzealand.mjs";
@@ -62,18 +62,6 @@ export const CITIES = [
         const rows = await getJson(`https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/les-arbres/exports/json?${new URLSearchParams({ select: "geo_point_2d,hauteurenm", where: `in_bbox(geo_point_2d,${s},${w},${n},${e})` })}`);
         // A few heights are typing mistakes, and new trees often have none.
         return rows.filter((r) => r.geo_point_2d).map((r) => ({ lon: r.geo_point_2d.lon, lat: r.geo_point_2d.lat, tall: r.hauteurenm > 1 && r.hauteurenm <= 35 ? Math.max(3, r.hauteurenm) : 6 }));
-      },
-    },
-  },
-  {
-    // Bordeaux. The Garonne's right bank climbs 60 m, and the laser scan has its bare ground. A height every 16 m keeps its quays, which stand 7 m over the river, as high as the ends of its bridges. Another French city can use the same ground with a box of its own.
-    box: [44.77, -0.68, 44.92, -0.48], ground: franceGround, groundSource: LIDAR, whole: true, calm: true, step: 16,
-    trees: {
-      source: { name: "Bordeaux Métropole, Patrimoine arboré", license: "Licence Ouverte 2.0", url: "https://opendata.bordeaux-metropole.fr/explore/dataset/ec_arbre_p/", used: "Positions and heights of trees" },
-      async read([s, w, n, e]) {
-        // The list also holds stumps, dead trees and planned ones.
-        const rows = await getJson(`https://opendata.bordeaux-metropole.fr/api/explore/v2.1/catalog/datasets/ec_arbre_p/exports/json?${new URLSearchParams({ select: "geo_point_2d,hauteur", where: `statut="VIVANT" and in_bbox(geo_point_2d,${s},${w},${n},${e})` })}`);
-        return rows.filter((r) => r.geo_point_2d).map((r) => ({ lon: r.geo_point_2d.lon, lat: r.geo_point_2d.lat, tall: r.hauteur > 1 && r.hauteur <= 40 ? Math.max(3, r.hauteur) : 6 }));
       },
     },
   },
