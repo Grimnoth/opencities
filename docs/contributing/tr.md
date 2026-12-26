@@ -4,6 +4,14 @@
 
 En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https://opencities.dev/tr) adresinden bir istem kopyala veya kodlama aracından [AGENTS.md](../../AGENTS.md) dosyasını okumasını iste.
 
+## Beş ilkemiz
+
+1. **Açıklık.** Yalnızca herkesin kullanabileceği şeyleri ekle: kendi çalışmanı ya da kaynağını belirterek açık lisanslı kaynakları. Google, Apple veya diğer kapalı haritalardan asla kopyalama. Haklardan emin değilsen ekleme.
+2. **Hız.** Her yer, telefonda da [hız sınırlarımızın](../../README.md#keep-every-place-fast) içinde kalır. Mümkün olan en hızlı olması gerekmez.
+3. **Gerçek yere sadakat.** Ölçebildiğini ölç, tahmini olanı belirt.
+4. **Sadelik.** Kullanımı ve anlaşılması kolay kalsın. Her şeyden önce, ekranı yeni düğmeler, etiketler veya panellerle doldurma.
+5. **Keyif.** Bir ayrıntıyı, ilginçse ve şehri ziyaret edenler için daha güzel kılıyorsa ekle.
+
 ## Pull request'ine ne olur
 
 1. **Otomatik kontroller** biçimi, konumu, boyutu ve kaynakları inceler.

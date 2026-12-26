@@ -1,0 +1,100 @@
+{
+  "id": "w271114475",
+  "name": "1912 Building",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 15,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 30 m"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+    "https://www.openstreetmap.org/way/271114475"
+  ],
+  "notes": "The map records 30 m. The highest point the 2023 USGS laser scan saw here is about 15 m above the ground, rounded. The outline is the map's, drawn as one flat block. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.746908,
+          -122.4206218
+        ],
+        [
+          37.7469215,
+          -122.4206274
+        ],
+        [
+          37.7469215,
+          -122.4206104
+        ],
+        [
+          37.7469305,
+          -122.4206104
+        ],
+        [
+          37.7469395,
+          -122.4204742
+        ],
+        [
+          37.7470068,
+          -122.4204799
+        ],
+        [
+          37.7469978,
+          -122.4206274
+        ],
+        [
+          37.747182,
+          -122.4206445
+        ],
+        [
+          37.7471955,
+          -122.4204969
+        ],
+        [
+          37.7472628,
+          -122.4205026
+        ],
+        [
+          37.7472494,
+          -122.4206445
+        ],
+        [
+          37.7472628,
+          -122.4206445
+        ],
+        [
+          37.7472539,
+          -122.4208091
+        ],
+        [
+          37.7471685,
+          -122.4208034
+        ],
+        [
+          37.7471685,
+          -122.4207807
+        ],
+        [
+          37.7470023,
+          -122.4207637
+        ],
+        [
+          37.7470023,
+          -122.420775
+        ],
+        [
+          37.746899,
+          -122.4207637
+        ]
+      ],
+      "top": 15,
+      "roof": "flat",
+      "wall": "#cdc6b8",
+      "windows": "separate"
+    }
+  ]
+}

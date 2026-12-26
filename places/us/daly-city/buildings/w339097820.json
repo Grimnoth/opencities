@@ -1,0 +1,123 @@
+{
+  "id": "w339097820",
+  "name": "Pacifica Coastside Museum",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 9.9,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/339097820",
+    "https://pacificahistory.org/"
+  ],
+  "notes": "The hall with its pitched roof, the square corner tower and the porch were measured from the 2023 USGS laser scan, on a 1 m grid. The map's outline sits about 1 m west of what the scan shows, so the scan is followed. Colors follow the photo on the museum's own site. The three small gables on the south side are not drawn.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.6347359,
+          -122.4905659
+        ],
+        [
+          37.6347359,
+          -122.4902778
+        ],
+        [
+          37.6348455,
+          -122.4902778
+        ],
+        [
+          37.6348455,
+          -122.4905659
+        ]
+      ],
+      "top": 8.1,
+      "roof": "gable",
+      "roofHeight": 3.1,
+      "windows": "separate",
+      "wall": "#70493f",
+      "roofColor": "#81766a"
+    },
+    {
+      "outline": [
+        [
+          37.6347296,
+          -122.4903311
+        ],
+        [
+          37.6347296,
+          -122.4902664
+        ],
+        [
+          37.6347826,
+          -122.4902664
+        ],
+        [
+          37.6347826,
+          -122.4903311
+        ]
+      ],
+      "top": 6.8,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#70493f",
+      "roofColor": "#81766a"
+    },
+    {
+      "outline": [
+        [
+          37.6347296,
+          -122.4903311
+        ],
+        [
+          37.6347296,
+          -122.4902664
+        ],
+        [
+          37.6347826,
+          -122.4902664
+        ],
+        [
+          37.6347826,
+          -122.4903311
+        ]
+      ],
+      "base": 6.8,
+      "top": 9.9,
+      "roof": "pointed",
+      "roofHeight": 1.1,
+      "windows": "separate",
+      "wall": "#e4e2da",
+      "roofColor": "#81766a"
+    },
+    {
+      "outline": [
+        [
+          37.6347826,
+          -122.4902778
+        ],
+        [
+          37.6347826,
+          -122.4902551
+        ],
+        [
+          37.6348176,
+          -122.4902551
+        ],
+        [
+          37.6348176,
+          -122.4902778
+        ]
+      ],
+      "top": 5.5,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#70493f",
+      "roofColor": "#81766a"
+    }
+  ]
+}

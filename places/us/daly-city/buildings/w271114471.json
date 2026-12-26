@@ -1,0 +1,92 @@
+{
+  "id": "w271114471",
+  "name": "Hartzell Building",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 13,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 39 m"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanFrancisco_1_B23/ept.json",
+    "https://www.openstreetmap.org/way/271114471"
+  ],
+  "notes": "The map records 39 m. The highest point the 2023 USGS laser scan saw here is about 13 m above the ground, rounded. The outline is the map's, drawn as one flat block. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.7469754,
+          -122.4210077
+        ],
+        [
+          37.7470293,
+          -122.4210134
+        ],
+        [
+          37.7470338,
+          -122.4209907
+        ],
+        [
+          37.747182,
+          -122.4210021
+        ],
+        [
+          37.7471775,
+          -122.4210248
+        ],
+        [
+          37.7471865,
+          -122.4210304
+        ],
+        [
+          37.7471865,
+          -122.4210361
+        ],
+        [
+          37.7472,
+          -122.4210361
+        ],
+        [
+          37.7471955,
+          -122.4211042
+        ],
+        [
+          37.747182,
+          -122.4211042
+        ],
+        [
+          37.747173,
+          -122.4213029
+        ],
+        [
+          37.7471101,
+          -122.4212972
+        ],
+        [
+          37.7471101,
+          -122.4213483
+        ],
+        [
+          37.7470068,
+          -122.4213426
+        ],
+        [
+          37.7470068,
+          -122.4213256
+        ],
+        [
+          37.7469574,
+          -122.4213199
+        ]
+      ],
+      "top": 13,
+      "roof": "flat",
+      "wall": "#cdc6b8",
+      "windows": "separate"
+    }
+  ]
+}

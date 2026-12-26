@@ -4,6 +4,14 @@
 
 Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câu lệnh từ [opencities.dev](https://opencities.dev/vi), hoặc bảo trợ lý lập trình của bạn đọc [AGENTS.md](../../AGENTS.md).
 
+## Năm nguyên tắc của chúng tôi
+
+1. **Tính mở.** Chỉ thêm những gì mọi người đều được dùng: sản phẩm của chính bạn, hoặc nguồn có giấy phép mở kèm ghi công. Không bao giờ sao chép từ Google, Apple hay các bản đồ đóng khác. Nếu không chắc về quyền sử dụng, hãy bỏ qua.
+2. **Tốc độ.** Mọi địa điểm đều nằm trong [giới hạn tốc độ](../../README.md#keep-every-place-fast) của chúng tôi, cả trên điện thoại. Không cần phải nhanh nhất có thể.
+3. **Trung thực với địa điểm thật.** Đo đạc khi có thể, và ghi rõ những gì là ước tính.
+4. **Sự đơn giản.** Giữ cho bản đồ dễ dùng và dễ hiểu. Quan trọng nhất, đừng làm chật màn hình bằng nhiều nút, nhãn hay bảng hơn.
+5. **Niềm vui.** Thêm một chi tiết khi nó thú vị và làm thành phố tốt hơn cho người ghé thăm.
+
 ## Điều gì xảy ra với pull request của bạn
 
 1. **Kiểm tra tự động** xem xét định dạng, vị trí, kích thước và nguồn.

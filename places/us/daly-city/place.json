@@ -1,0 +1,178 @@
+{
+  "id": "us/daly-city",
+  "name": "Daly City",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "戴利城",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Daly City",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Daly City",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "Daly City",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Daly City",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Daly City",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Daly City",
+      "region": "California"
+    },
+    "ko": {
+      "name": "Daly City",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Daly City",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Daly City",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Daly City",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Daly City",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Daly City",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "Daly City",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Daly City",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Daly City",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Thành phố Daly",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Daly City",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "Daly City",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.69,
+    -122.445
+  ],
+  "reach": 7500,
+  "population": 101005,
+  "populationSource": "https://www.openstreetmap.org/relation/112271",
+  "qualifies": "Daly City has about 101,005 people.",
+  "osm": "relation/112271",
+  "wikidata": "Q370925",
+  "style": "san-francisco",
+  "maintainers": [
+    "Grimnoth"
+  ],
+  "photos": [
+    1500,
+    3450,
+    7875
+  ],
+  "photoSpots": {
+    "near": [
+      37.7064,
+      -122.4215
+    ]
+  },
+  "counts": {
+    "mapped": 159179,
+    "drawn": 40625,
+    "recorded": 26864,
+    "floors": 305,
+    "guessed": 13456,
+    "sections": 1906,
+    "bridges": 1101,
+    "trees": 66106,
+    "mappedTrees": 6106,
+    "canopy": 169093,
+    "measured": 40351,
+    "notMeasured": 278
+  },
+  "relief": 235,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      37.7064,
+      -122.4195
+    ],
+    "facing": 262,
+    "distance": 560,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      37.708007,
+      -122.420326
+    ],
+    "facing": 135
+  },
+  "landmarks": [
+    {"id":"w29397734","name":"Cow Palace","wikidata":"Q604015","names":{"zh":"牛宫","es":"Cow Palace","fr":"Cow Palace","ja":"カウパレス","de":"Cow Palace","pt":"Cow Palace","it":"Cow Palace","ko":"카우 팰리스","pl":"Cow Palace","fi":"Cow Palace"}},
+    {"id":"w56149873","name":"Serramonte Center","names":{}},
+    {"id":"w389543170","name":"Old Colma Depot","names":{"fr":"Old Colma Depot"}},
+    {"id":"w339097820","name":"Pacifica Coastside Museum","names":{}},
+    {"id":"w886832530","name":"Daly City History Museum"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2023 and 2017 laser scans"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2023 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

@@ -4,6 +4,14 @@
 
 Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [opencities.dev](https://opencities.dev), ou demandez à votre agent de code de lire [AGENTS.md](../../AGENTS.md). Ce fichier est en anglais, mais votre agent peut vous parler en français.
 
+## Nos cinq principes
+
+1. **Ouverture.** N'ajoutez que ce que tout le monde peut utiliser : votre propre travail, ou des sources sous licence ouverte, en les citant. Ne copiez jamais Google, Apple ou d'autres cartes fermées. En cas de doute sur les droits, laissez-le de côté.
+2. **Rapidité.** Chaque lieu respecte nos [limites de vitesse](../../README.md#keep-every-place-fast), y compris sur un téléphone. Il n'a pas besoin d'être le plus rapide possible.
+3. **Fidélité au lieu réel.** Mesurez quand vous le pouvez, et signalez ce qui est estimé.
+4. **Simplicité.** La carte doit rester facile à utiliser et à comprendre. Surtout, n'encombrez pas l'écran de boutons, d'étiquettes ou de panneaux supplémentaires.
+5. **Plaisir.** Ajoutez un détail lorsqu'il est intéressant et rend la ville plus belle pour ceux qui la visitent.
+
 ## Ce que devient votre pull request
 
 1. **Des contrôles automatiques** vérifient le format, la position, la taille et les sources.

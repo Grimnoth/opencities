@@ -4,6 +4,14 @@
 
 Cara termudah adalah membiarkan AI-mu menangani persiapannya. Salin prompt dari [opencities.dev](https://opencities.dev/id), atau minta agen coding-mu membaca [AGENTS.md](../../AGENTS.md).
 
+## Lima prinsip kami
+
+1. **Keterbukaan.** Tambahkan hanya yang boleh dipakai semua orang: karyamu sendiri, atau sumber berlisensi terbuka dengan kreditnya. Jangan pernah menyalin dari Google, Apple, atau peta tertutup lainnya. Kalau kamu ragu soal haknya, jangan dimasukkan.
+2. **Kecepatan.** Setiap tempat tetap dalam [batas kecepatan](../../README.md#keep-every-place-fast) kami, juga di ponsel. Tidak harus secepat mungkin.
+3. **Setia pada tempat aslinya.** Ukur kalau bisa, dan tandai mana yang perkiraan.
+4. **Kesederhanaan.** Jaga agar mudah dipakai dan mudah dipahami. Yang terpenting, jangan penuhi layar dengan tombol, label, atau panel tambahan.
+5. **Kegembiraan.** Tambahkan detail kalau itu menarik dan membuat kota lebih baik bagi pengunjungnya.
+
 ## Apa yang terjadi pada pull request-mu
 
 1. **Pemeriksaan otomatis** meninjau format, posisi, ukuran, dan sumber.
