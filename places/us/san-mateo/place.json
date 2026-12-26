@@ -163,7 +163,7 @@
     "facing": 230
   },
   "landmarks": [
-    {"id":"r14273628","name":"San Francisco International Airport","names":{"es":"Terminal Internacional","ja":"国際線ターミナル","ko":"국제 터미널","hi":"अंतर्राष्ट्रीय टर्मिनल","vi":"Nhà ga đi Quốc tế"}},
+    {"id":"r14273628","name":"San Francisco International Airport","wikidata":"Q8688","names":{"zh":"舊金山國際機場","es":"Aeropuerto Internacional de San Francisco","fr":"Aéroport international de San Francisco","ja":"サンフランシスコ国際空港","de":"San Francisco International Airport","pt":"Aeroporto Internacional de São Francisco","it":"Aeroporto Internazionale di San Francisco","ko":"샌프란시스코 국제공항","hi":"सैन फ़्रांसिस्को अंतर्राष्ट्रीय हवाई अड्डा","pl":"Port lotniczy San Francisco","ru":"Международный аэропорт Сан-Франциско","he":"נמל התעופה הבין-לאומי של סן פרנסיסקו","fi":"San Franciscon kansainvälinen lentoasema","ar":"مطار سان فرانسيسكو الدولي","id":"Bandar Udara Internasional San Francisco","tr":"San Francisco Uluslararası Havalimanı","vi":"Phi trường Quốc tế San Francisco","th":"ท่าอากาศยานนานาชาติซานฟรานซิสโก"}},
     {"id":"w47517398","name":"Burlingame Station","wikidata":"Q4999169","names":{"zh":"伯灵格姆站","fr":"Burlingame"}},
     {"id":"w273343181","name":"San Mateo Public Library","wikidata":"Q66375488","names":{}},
     {"id":"w134234514","name":"Metro Tower"},
