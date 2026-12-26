@@ -10,6 +10,8 @@ export type Ride = {
   jump(roll: number): void; land(speed: number): void; pose(dt: number, going: Going): void; dispose(): void;
   /** Every ride is open, and shows the people sitting on it: how they sit, and where. */
   sit?: Seat; seat?: THREE.Object3D;
+  /** How the people who come along sit, where that isn't how the driver does. */
+  along?: Seat;
   /** A seat for everybody who fits, with the driver's first. */
   seats?: THREE.Object3D[];
 };
@@ -18,6 +20,6 @@ export type Ride = {
 export async function loadRide(name: RideName, paint: PaintName, url: string, renderer: THREE.WebGLRenderer, light: ReturnType<typeof buildLight>["uniforms"], lit = false): Promise<Ride> {
   if (name === "coupe") return (await import("../car.ts")).loadCar(url, renderer, light, PAINTS[paint], lit);
   const { rideOf } = await import("./base.ts");
-  const design = name === "carpet" ? (await import("./carpet.ts")).carpet() : name === "duck" ? (await import("./duck.ts")).duck() : (await import("./tub.ts")).tub();
+  const design = name === "bike" ? (await import("./bike.ts")).bike() : name === "carpet" ? (await import("./carpet.ts")).carpet() : name === "duck" ? (await import("./duck.ts")).duck() : (await import("./tub.ts")).tub();
   return rideOf(renderer, light, design);
 }

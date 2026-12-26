@@ -1,0 +1,13 @@
+{
+  "id": "w79978925",
+  "name": "Pey-Berland Tower",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 66,
+      "source": "https://www.culture.gouv.fr/en/rechercher-une-publication-du-ministere-de-la-culture/repertoire-des-informations-publiques/Monuments-nationaux/tour-pey-berland-a-bordeaux",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "This is the height to the top of the gilded statue. IGN's laser scan of September 2023 measures the same."
+}
