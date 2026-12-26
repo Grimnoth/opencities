@@ -1,0 +1,42 @@
+{
+  "id": "r3245873",
+  "name": "Building on Union Avenue",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 6,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 47 m"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/3245873",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json"
+  ],
+  "notes": "The map records 47 m. The highest point the 2023 USGS laser scan saw here is about 6 m above the ground, rounded. The outline is the map's, drawn as one flat block, with courtyards left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.4650869,
+          -122.2254397
+        ],
+        [
+          37.4647343,
+          -122.2255223
+        ],
+        [
+          37.464756,
+          -122.2256694
+        ],
+        [
+          37.4651086,
+          -122.2255867
+        ]
+      ],
+      "top": 6,
+      "windows": "auto"
+    }
+  ]
+}

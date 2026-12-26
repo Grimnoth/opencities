@@ -1,0 +1,66 @@
+{
+  "id": "r3245967",
+  "name": "Building on Renato Court",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 7,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 41 m"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/3245967",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json"
+  ],
+  "notes": "The map records 41 m. The highest point the 2023 USGS laser scan saw here is about 7 m above the ground, rounded. The outline is the map's, drawn as one flat block, with courtyards left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.4685433,
+          -122.2134437
+        ],
+        [
+          37.4684803,
+          -122.2134963
+        ],
+        [
+          37.4684506,
+          -122.2134867
+        ],
+        [
+          37.4682729,
+          -122.2136387
+        ],
+        [
+          37.4682791,
+          -122.2136407
+        ],
+        [
+          37.4682471,
+          -122.2137615
+        ],
+        [
+          37.4685001,
+          -122.2138616
+        ],
+        [
+          37.4685204,
+          -122.2137839
+        ],
+        [
+          37.4685487,
+          -122.2137357
+        ],
+        [
+          37.4686503,
+          -122.213654
+        ]
+      ],
+      "top": 7,
+      "windows": "auto"
+    }
+  ]
+}
