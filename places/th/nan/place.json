@@ -11,6 +11,10 @@
     "ja": {
       "name": "ナーン",
       "region": "ナーン県"
+    },
+    "th": {
+      "name": "น่าน",
+      "region": "จังหวัดน่าน"
     }
   },
   "kind": "city",
@@ -63,11 +67,11 @@
     "facing": 185
   },
   "landmarks": [
-    {"id":"w246657153","name":"Wat Phumin","wikidata":"Q588172","names":{"zh":"普敏寺","fr":"Wat Phumin","ja":"ワット・プーミン","de":"Wat Phumin"}},
-    {"id":"w652907726","name":"Wat Phra That Chae Haeng","wikidata":"Q6630393","names":{"ja":"ワット・プラタートチェーヘーン","de":"Wat Phra That Chae Haeng"}},
-    {"id":"w1489166430","name":"Wat Phra That Chang Kham","wikidata":"Q16004222","names":{"de":"Wat Phra That Chang Kham Worawihan"}},
-    {"id":"n9976714290","name":"Wat Phra That Khao Noi","wikidata":"Q13017426","names":{"de":"Wat Phra That Khao Noi"}},
-    {"id":"w246657160","name":"Wat Ming Muang","wikidata":"Q99641655","names":{"de":"Wat Ming Mueang"}}
+    {"id":"w246657153","name":"Wat Phumin","wikidata":"Q588172","names":{"zh":"普敏寺","fr":"Wat Phumin","ja":"ワット・プーミン","de":"Wat Phumin","th":"วัดภูมินทร์"}},
+    {"id":"w652907726","name":"Wat Phra That Chae Haeng","wikidata":"Q6630393","names":{"ja":"ワット・プラタートチェーヘーン","de":"Wat Phra That Chae Haeng","th":"วัดพระธาตุแช่แห้ง"}},
+    {"id":"w1489166430","name":"Wat Phra That Chang Kham","wikidata":"Q16004222","names":{"de":"Wat Phra That Chang Kham Worawihan","th":"วัดพระธาตุช้างค้ำวรวิหาร"}},
+    {"id":"n9976714290","name":"Wat Phra That Khao Noi","wikidata":"Q13017426","names":{"de":"Wat Phra That Khao Noi","th":"วัดพระธาตุเขาน้อย"}},
+    {"id":"w246657160","name":"Wat Ming Muang","wikidata":"Q99641655","names":{"de":"Wat Ming Mueang","th":"วัดมิ่งเมือง"}}
   ],
   "sources": [
     {

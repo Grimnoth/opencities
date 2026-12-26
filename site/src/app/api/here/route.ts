@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   if (!SERVER) return no(503);
   const places: Record<string, number> = {};
   try {
-    const listed = JSON.parse(await readFile(join(process.cwd(), "public/places/index.json"), "utf8")) as Listed[], r = await fetch(`${SERVER}/`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    const listed = JSON.parse(await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "public/places/index.json"), "utf8")) as Listed[], r = await fetch(`${SERVER}/`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
     const { people } = r.ok ? ((await r.json()) as { people: Record<string, unknown> }) : { people: {} };
     for (const { id } of listed) { const n = Number(people[id]); if (Number.isInteger(n) && n > 0) places[id] = n; }
   } catch { /* The server is down, and the page says nothing about people. */ }

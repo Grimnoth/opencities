@@ -75,6 +75,10 @@
     "ne": {
       "name": "रियो दी जेनेरियो",
       "region": "Rio de Janeiro"
+    },
+    "th": {
+      "name": "รีโอเดจาเนโร",
+      "region": "รีโอเดจาเนโร"
     }
   },
   "kind": "city",
