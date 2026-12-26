@@ -1,0 +1,58 @@
+{
+  "id": "r3245969",
+  "name": "Building on Woodside Road",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 7,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "OpenStreetMap said 54 m"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/3245969",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json"
+  ],
+  "notes": "The map records 54 m. The highest point the 2023 USGS laser scan saw here is about 7 m above the ground, rounded. The outline is the map's, drawn as one flat block, with courtyards left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.4607169,
+          -122.22515
+        ],
+        [
+          37.4606362,
+          -122.2251934
+        ],
+        [
+          37.4606209,
+          -122.2251483
+        ],
+        [
+          37.4607005,
+          -122.2251055
+        ],
+        [
+          37.4606375,
+          -122.2249197
+        ],
+        [
+          37.460496,
+          -122.2249958
+        ],
+        [
+          37.4606394,
+          -122.2254188
+        ],
+        [
+          37.460782,
+          -122.2253421
+        ]
+      ],
+      "top": 7,
+      "windows": "auto"
+    }
+  ]
+}

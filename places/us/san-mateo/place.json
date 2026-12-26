@@ -1,0 +1,172 @@
+{
+  "id": "us/san-mateo",
+  "name": "San Mateo",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "圣马特奥",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "San Mateo",
+      "region": "California"
+    },
+    "fr": {
+      "name": "San Mateo",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "San Mateo",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "San Mateo",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "San Mateo",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "San Mateo",
+      "region": "California"
+    },
+    "ko": {
+      "name": "San Mateo",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "San Mateo",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "San Mateo",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Сан-Матео",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "San Mateo",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "San Mateo",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "San Mateo",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "San Mateo",
+      "region": "California"
+    },
+    "tr": {
+      "name": "San Mateo",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "San Mateo",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "San Mateo",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "San Mateo",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.563,
+    -122.32533
+  ],
+  "reach": 8000,
+  "population": 103536,
+  "populationSource": "https://www.openstreetmap.org/relation/2835017",
+  "qualifies": "San Mateo has about 103,536 people.",
+  "osm": "relation/2835017",
+  "wikidata": "Q169943",
+  "style": "san-francisco",
+  "maintainers": [
+    "Grimnoth"
+  ],
+  "photos": [
+    1600,
+    3680,
+    8400
+  ],
+  "counts": {
+    "mapped": 83474,
+    "drawn": 44200,
+    "recorded": 619,
+    "floors": 998,
+    "guessed": 42583,
+    "sections": 1458,
+    "bridges": 673,
+    "trees": 65534,
+    "mappedTrees": 5534,
+    "canopy": 438254,
+    "measured": 43813,
+    "notMeasured": 387
+  },
+  "relief": 329,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2023 laser scan"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2023 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      37.564,
+      -122.3245
+    ],
+    "facing": 215,
+    "distance": 800,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      37.5635,
+      -122.324
+    ],
+    "facing": 230
+  },
+  "landmarks": [
+    {"id":"r14273628","name":"San Francisco International Airport","names":{"es":"Terminal Internacional","ja":"国際線ターミナル","ko":"국제 터미널","hi":"अंतर्राष्ट्रीय टर्मिनल","vi":"Nhà ga đi Quốc tế"}},
+    {"id":"w47517398","name":"Burlingame Station","wikidata":"Q4999169","names":{"zh":"伯灵格姆站","fr":"Burlingame"}},
+    {"id":"w273343181","name":"San Mateo Public Library","wikidata":"Q66375488","names":{}},
+    {"id":"w134234514","name":"Metro Tower"},
+    {"id":"w158621310","name":"Hillsdale Shopping Center","names":{"zh":"希爾斯戴爾購物中心"}}
+  ]
+}
