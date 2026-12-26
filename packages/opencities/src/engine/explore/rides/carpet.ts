@@ -41,7 +41,7 @@ export function carpet(): Design {
   let phase = 0;
   const wave = (x: number, z: number) => { const edge = 0.35 + 0.65 * Math.min(1, Math.hypot(x / 0.5, z / 0.75) * 0.6); return edge * (0.045 * Math.sin(z * 3.4 - phase) + 0.03 * Math.sin(x * 4 + z * 1.6 - phase * 0.7)); };
   return {
-    body, float: 0.55, bob: 0.06, lean: 1.5, sit: "cross", seat: [0, -0.6, -0.1], shadow: [2.3, 3.4], trail: [1, 0.86, 0.45],
+    body, float: 0.55, bob: 0.06, lean: 1.5, sit: "cross", seat: [0, -0.6, -0.1], more: [[0, -0.6, -0.95]], shadow: [2.3, 3.4], trail: [1, 0.86, 0.45],
     move(dt, _time, { speed, air, hovering, boost }, blow, burst) {
       phase += dt * (3.5 + Math.min(6, Math.abs(speed) * 0.09));
       for (let i = 0; i < at.count; i++) at.setY(i, wave(flat[i * 3], flat[i * 3 + 2]));
