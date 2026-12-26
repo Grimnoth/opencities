@@ -200,10 +200,12 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
     if (on) car!.group.position.copy(at);
     say();
   };
-  if (!await go(start.x, start.z, start.exact)) { avatar.dispose(); return null; }
+  // Whoever comes to someone else arrives a step to their right, so they see each other.
+  const step = start.hold ? 1.6 : 0;
+  if (!await go(start.x + Math.cos(start.facing) * step, start.z - Math.sin(start.facing) * step, start.exact)) { avatar.dispose(); return null; }
   pitch = start.rise ?? pitch;
   if (start.hold) {
-    // On the ground they stand where the other person stood, and look the same way.
+    // On the ground they stand where the other person walked, and look the same way.
     if (start.high !== undefined && start.high - at.y > 2) aloft(start.high, start.facing, true);
     else { yaw = start.facing; turn = yaw + Math.PI; drive.set(0, turn); }
   } else if (start.high !== undefined) aloft(start.high, start.facing);
@@ -352,6 +354,9 @@ export async function explorer({ tunnels = [], pits, city, renderer, solids, dec
       finish(false);
       held.clear(); sideways = forward = pace = onward = rising = 0; diving = false;
       if (on) { asked++; mount(false); aboard = on; pack = air = soaring = high = false; say(); return; }
+      // Off to the side, each from their own seat, so nobody ends up standing inside the ride.
+      const out = [2.4, -2.4, 3.6][(aboard!.seat - 1) % 3] ?? 2.4;
+      at.x += Math.cos(turn) * out; at.z -= Math.sin(turn) * out;
       aboard = null;
       avatar.sit(null);
       avatar.wear(isGear(now) ? now : "jetpack");

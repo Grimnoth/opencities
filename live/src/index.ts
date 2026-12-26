@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import { type Connection, type ConnectionContext, getServerByName, Server } from "partyserver";
-import { apart, CROWD, deviceIn, EACH, FLOOD, FULL, type Heard, fresh, hidden, homeOf, keysIn, LASTS, limits, NEAR, PATIENCE, read, roomFor, roomIn, roomOn, type Said, STAYS, ticket } from "./rules.ts";
+import { apart, CROWD, deviceIn, EACH, FLOOD, FULL, type Heard, fresh, hidden, homeOf, keysIn, LASTS, limits, NEAR, PATIENCE, read, roomFor, roomIn, reseat, roomOn, type Said, STAYS, ticket } from "./rules.ts";
 
 type Env = { Room: DurableObjectNamespace<Room>; Door: DurableObjectNamespace<Door>; Board: DurableObjectNamespace<Board>; ORIGINS: string; JOINS: RateLimit };
 /** All that is known about someone. It is kept with their connection, and is gone when they leave. */
@@ -130,8 +130,8 @@ export class Room extends Server<Env> {
       me.setState({ ...who, at: said.at });
       this.#tell({ t: "at", id: me.id, at: said.at, ...(!who.at && { avatar: who.avatar, name: who.name }) }, me);
       if (!who.at) this.#count();
-      // Whoever changes what they ride lets everybody off first.
-      if (who.at && who.at[5] !== said.at[5]) for (const c of this.#riders(me.id)) this.#off(c);
+      // Whoever changes what they ride keeps everybody who still has a seat. On foot, nobody has.
+      if (who.at && who.at[5] !== said.at[5]) this.#shift(me.id, roomOn(said.at));
       // People who came from the last map on one ride sit together again.
       if (!who.at && who.key) this.#together(who.key);
     }
@@ -142,6 +142,17 @@ export class Room extends Server<Env> {
   /** Everybody on someone's ride. */
   #riders(driver: string) { return [...this.getConnections<Who>()].filter((c) => c.state?.on === driver); }
   #off(c: Connection<Who>) { const { on: _, seat: __, key: ___, drives: ____, ...rest } = c.state ?? {}; c.setState(rest); this.broadcast(JSON.stringify({ t: "on", id: c.id } satisfies Heard)); }
+  /** Finds everybody on a ride their seat on the next one, and lets off whoever no longer fits. */
+  #shift(driver: string, room: number) {
+    const riders = this.#riders(driver), seats = reseat(riders.map((c) => c.state?.seat ?? 1), room);
+    riders.forEach((c, i) => {
+      const seat = seats[i];
+      if (seat === null) return this.#off(c);
+      if (seat === c.state?.seat) return;
+      c.setState({ ...c.state, seat });
+      this.broadcast(JSON.stringify({ t: "on", id: c.id, on: driver, seat } satisfies Heard));
+    });
+  }
   /** Puts someone on a ride, if there is a free seat and both are free to. */
   #on(rider: Connection<Who>, driver: Connection<Who>) {
     const r = rider.state ?? {}, d = driver.state ?? {};

@@ -105,6 +105,8 @@ export function othersOf({ scene, light, renderer, ground, folder, car }: { scen
       const p = o.track.at(now);
       head.set(p.x, p.y + aboveHead(o.now.way), p.z);
       o.arrow.sprite.visible = false;
+      // Whoever sits right beside this person needs no arrow, and their own word on where they are comes late.
+      if (o.on === ME) { o.label.sprite.visible = false; if (o.body) head.copy(o.body.group.position).y += aboveHead("walk"); o.bubble.step(dt, head, eye); continue; }
       const far = eye.distanceTo(head), edge = edgeOf(...local.copy(head).applyMatrix4(camera.matrixWorldInverse).toArray(), across, up);
       if (edge) { o.label.sprite.visible = false; o.bubble.step(dt, head, eye); o.bubble.sprite.visible = false; hidden.push({ o, far, edge }); continue; }
       if (far > PULL) head.sub(eye).multiplyScalar(PULL / far).add(eye);

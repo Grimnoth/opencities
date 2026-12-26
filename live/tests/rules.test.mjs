@@ -96,6 +96,14 @@ test("only what was chosen takes people along, and a seat is kept for the one wh
   assert.ok(apart(at, at) === 0 && apart(at, pack({ ...here, lat: here.lat + 0.001 })) > NEAR && apart(at, pack({ ...here, y: here.y + 30 })) < NEAR);
   assert.match(ticket(), /^[0-9a-f]{16}$/);
 });
+test("whoever drives can change rides, and people keep a seat while there is one", async () => {
+  const { reseat } = await import("../src/rules.ts");
+  assert.deepEqual(reseat([1], 1), [1]);
+  assert.deepEqual(reseat([3], 1), [1]);
+  assert.deepEqual(reseat([3, 1, 2], 1), [null, 1, null]);
+  assert.deepEqual(reseat([3, 2], 1), [null, 1]);
+  assert.deepEqual(reseat([1, 2], 0), [null, null]);
+});
 test("a way from another version is on foot here", () => {
   assert.equal(unpack([1, 2, 3, 0, 0, "broom", "red"]).way, "walk");
   assert.equal(unpack([1, 2, 3, 0, 0, "coupe", "pink"]).coat, "red");

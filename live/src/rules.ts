@@ -72,6 +72,8 @@ export const NEAR = 80;
 export const PATIENCE = 30_000;
 /** How many can come along on what someone rides: none on foot. */
 export const roomOn = (at: Packed) => (shared(at[5]) ? SEATS[at[5]] - 1 : 0);
+/** Where everybody sits after the driver changes rides, from the seats they had: the first ones stay, and null is for whoever no longer fits. */
+export const reseat = (seats: number[], room: number) => { const order = [...seats].sort((a, b) => a - b); return seats.map((s) => { if (s <= room) return s; const free = Array.from({ length: room }, (_, i) => i + 1).filter((n) => !seats.includes(n)); return free[order.filter((o) => o > room).indexOf(s)] ?? null; }); };
 /** A new ticket for the people on one ride. */
 export const ticket = () => [...crypto.getRandomValues(new Uint8Array(8))].map((b) => b.toString(16).padStart(2, "0")).join("");
 const isId = (v: unknown): v is string => typeof v === "string" && /^[0-9a-f-]{36}$/.test(v);

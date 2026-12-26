@@ -92,9 +92,10 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   // Choosing a building closes Contribute or Use, which is no reason to stop walking.
   useEffect(() => { if (page) strollNow.current(null); }, [page]);
   // An invitation from someone who roams here: its ending leaves the address, and the visitor starts right where it leads.
-  const [arrive, setArrive] = useState<Invited | null>(null);
+  const [arrive, setArrive] = useState<Invited | null>(null), sent = useRef<Invited | null>(null);
   useEffect(() => {
-    const to = invitedTo(location.search);
+    // Kept, because React runs this twice while developing, and the address holds it only the first time.
+    const to = (sent.current ??= invitedTo(location.search));
     if (!to) return;
     history.replaceState(history.state, "", location.pathname);
     if (to.room && to.pass) joinRoom(to.room, to.pass);

@@ -56,7 +56,7 @@ function surroundings(renderer: THREE.WebGLRenderer, light: Light) {
 
 type Parts = Map<string, THREE.BufferGeometry>;
 /** Where the four people sit, in meters from the middle of the car on the road: the one who drives, the one beside them, and two behind. */
-const SEATS: [number, number, number][] = [[0.36, -0.5, -0.14], [-0.36, -0.5, -0.14], [0.27, -0.5, -1.02], [-0.27, -0.5, -1.02]];
+const SEATS: [number, number, number][] = [[0.36, -0.24, -0.14], [-0.36, -0.24, -0.14], [0.27, -0.2, -1.02], [-0.27, -0.2, -1.02]];
 
 /** The sculpted body from scripts/art/car.mjs, with wheels that turn. */
 function coupe(parts: Parts, env: THREE.Texture, color: string) {
