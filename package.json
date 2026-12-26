@@ -21,6 +21,7 @@
     "split": "node site/scripts/split.mjs",
     "review": "node site/scripts/review.mjs",
     "finish": "node site/scripts/finish.mjs",
+    "maps": "node site/scripts/clean-maps.mjs",
     "tune": "node site/scripts/tune.mjs",
     "check": "node packages/opencities/bin/opencities.mjs check",
     "speed": "node site/scripts/speed.mjs",
