@@ -13,6 +13,7 @@ import type { Part } from "./parts.ts";
 import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight } from "./data.ts";
 import type { Time } from "./light.ts";
 import { apart, blocksOf, holds, pick, seenOf, shell, type Solid, solidsOf } from "./pick.ts";
+import { namesNear, namesOn, READABLE, type Spot as NameSpot } from "./street-names.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
 import { STYLES } from "./styles.ts";
 import { streetDemand, streetKeys, streetReady, STREET_MARGIN } from "./explore/street-stream.ts";
@@ -183,6 +184,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   let streetsAsked: Promise<ReturnType<typeof import("./road-facts.ts").roadFactsOf>> | null = null;
   // Only a missing file means that there is nothing to know. Anything else may work next time.
   const readStreets = async () => { const [{ roadFactsOf }, r] = await Promise.all([import("./road-facts.ts"), fetch(`${files}/road-facts.json`, { signal: life.signal })]); if (!r.ok && r.status !== 404) throw new Error(`road-facts.json could not be loaded (${r.status}).`); return roadFactsOf(r.ok ? await r.json() : null, data); };
+  const roadFacts = () => (streetsAsked ??= readStreets().catch((error) => { streetsAsked = null; throw error; }));
   // The files of the first view are asked for along with the streets and the ground, not after them.
   const early = new Map<string, Promise<Rows>>(), square = squaresFrom(plan?.spots ?? [], (name) => large<Rows>(`${within}/${name}.json`));
   if (plan && !plan.stream) for (const { key } of plan.spots.filter((s) => turnOf(s, eyeOf(initialPose ? viewOf(place, initialPose) : homeOf(place), Math.max(1, el.clientWidth), Math.max(1, el.clientHeight))) < 0)) { const file = square(key); file.catch(() => {}); early.set(key, file); }
@@ -321,7 +323,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   glow.renderOrder = 22;
   glow.visible = false;
   city.scene.add(glow);
-  type Tag = { node: HTMLElement; at: THREE.Vector3; /** A stop on the tour, by its number. */ pin?: string; /** The moving ring around the stop someone is on the way to. */ ring?: Animation; /** A peak or a waterfall, named from this many meters away unless a hill is in front. */ from?: number; fame?: number; /** The page behind it. */ sight?: string; /** Down in a valley or on a slope, not up on a summit. */ low?: boolean };
+  type Tag = { node: HTMLElement; at: THREE.Vector3; /** A stop on the tour, by its number. */ pin?: string; /** The moving ring around the stop someone is on the way to. */ ring?: Animation; /** A peak or a waterfall, named from this many meters away unless a hill is in front. */ from?: number; fame?: number; /** The page behind it. */ sight?: string; /** Down in a valley or on a slope, not up on a summit. */ low?: boolean; /** The name of a street. The same few tags move along with the view. */ street?: boolean };
   const tags: Tag[] = [], tagAt = (text: string, at: THREE.Vector3, color: string, tap?: () => void) => {
     const node = document.createElement(tap ? "button" : "span");
     node.textContent = text;
@@ -636,8 +638,31 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     }
     if (changed) traffic.instanceMatrix.needsUpdate = true;
   };
+  // Names of the streets around the middle of the view. Their file is downloaded once a place is open and someone is close enough to read them.
+  let nameSpots: NameSpot[] | null = null, nameNext = 0, nameLater: ReturnType<typeof setTimeout> | null = null;
+  const nameStreets = () => {
+    const now = performance.now();
+    if (!opened || person || cam.distance > READABLE) return;
+    // The view may stop in the meantime, so one more frame comes after the wait.
+    if (now < nameNext) { nameLater ??= setTimeout(() => { nameLater = null; wake(); }, nameNext - now + 1); return; }
+    // Often enough to keep up with a turning view. After a failed download it waits longer, and then the next move tries again.
+    nameNext = now + 250;
+    if (!nameSpots) { nameSpots = []; roadFacts().then((facts) => { if (!facts || gone()) return; nameSpots = namesOn(facts); nameNext = 0; wake(); }).catch(() => { nameSpots = null; nameNext = performance.now() + 5000; }); }
+    if (!nameSpots.length) return;
+    const v = new THREE.Vector3(), seen = (s: NameSpot) => { v.set(s.x, city.ground(s.x, s.z) + 4, s.z).project(camera); return v.z < 1 && Math.abs(v.x) < 1 && v.y > -1 && v.y < 1 - 60 / height; };
+    const picked = namesNear(nameSpots, cam.x, cam.z, cam.distance, 48, seen), used = tags.filter((t) => t.street);
+    for (let i = used.length; i < picked.length; i++) {
+      const tag: Tag = tagAt("", new THREE.Vector3(), "rgba(11,77,54,.88)");
+      Object.assign(tag.node.style, { color: "#fff", fontSize: "12px", padding: "2px 8px", borderRadius: "4px" });
+      Object.assign(tag.node, { dir: "auto" });
+      tag.street = true;
+      used.push(tag);
+    }
+    used.forEach((tag, i) => { const spot = picked[i]; tag.fame = spot ? spot.weight - 100 : -Infinity; const name = spot?.name ?? ""; if (tag.node.textContent !== name) tag.node.textContent = name; if (spot) tag.at.set(spot.x, city.ground(spot.x, spot.z) + 4, spot.z); });
+  };
   const placeTags = () => {
-    let named = 0;
+    nameStreets();
+    let named = 0, streets = 0;
     // A chosen building shows its name where its pin was.
     const hidden = chosen || lit ? wanted : null;
     const v = new THREE.Vector3(), used: [number, number, number][] = [];
@@ -646,10 +671,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       const across = (v.x * 0.5 + 0.5) * width, above = (-v.y * 0.5 + 0.5) * height, w = t.node.offsetWidth;
       // From the street, or beside a tower, the top is out of view, so a pin waits at the edge, below the buttons and the small map.
       const x = t.pin && across > 0 && across < width ? Math.min(width - w / 2 - 8, Math.max(w / 2 + 8, across)) : across, y = t.pin ? Math.max(above, !person ? 80 : width < 1024 ? 240 : 150) : above;
-      const show = !(t.pin && t.pin === hidden) && !(t.sight && pins.has(t.sight) && t !== lit) && v.z < 1 && x > 0 && x < width && y > 30 && y < height && (t === chosen || t === lit || t.pin !== undefined || (t.from ? camera.position.distanceTo(t.at) < t.from : cam.distance < 1400)) && !used.some(([a, b, c]) => Math.abs(a - x) < (c + w) / 2 + 6 && Math.abs(b - y) < 34) && (!t.from || t === lit || (named < (width < 640 ? 4 : 8) && inView(t.at, t.low)));
+      const show = !(t.pin && t.pin === hidden) && !(t.sight && pins.has(t.sight) && t !== lit) && v.z < 1 && x > 0 && x < width && y > 30 && y < height && (t === chosen || t === lit || t.pin !== undefined || (t.street ? !person && cam.distance < READABLE && t.fame! > -Infinity && streets < (Math.min(width, height) < 640 ? 6 : 12) : t.from ? camera.position.distanceTo(t.at) < t.from : cam.distance < 1400)) && !used.some(([a, b, c]) => Math.abs(a - x) < (c + w) / 2 + 6 && Math.abs(b - y) < 34) && (!t.from || t === lit || (named < (width < 640 ? 4 : 8) && inView(t.at, t.low)));
       t.node.style.visibility = show ? "visible" : "hidden";
       if (!show) continue;
       if (t.from) named++;
+      if (t.street) streets++;
       used.push([x, y, w]);
       t.node.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     }
@@ -1149,7 +1175,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
      * What the map says about each street: its name, direction, lanes, speed limit, sidewalks and bike lanes. Null when this place doesn't have it.
      * The file is downloaded the first time someone asks, never while the place opens. A failed download can be tried again.
      */
-    roadFacts: () => (streetsAsked ??= readStreets().catch((error) => { streetsAsked = null; throw error; })),
+    roadFacts,
     /** Which streamed squares are mounted, waiting, or need a retry. */
     tileStatus: () => buildingStream?.status() ?? null,
     /** Trees and aerial tiles currently held by the camera. */
