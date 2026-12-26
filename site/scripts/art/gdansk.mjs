@@ -7,6 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ShapeUtils, Vector2 } from "three";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
+import { crane } from "./gdansk-crane.mjs";
 import { church } from "./gdansk-mary.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
@@ -48,43 +49,9 @@ function museum() {
   return { s, at: spot(477839 + O[0], 721507 + O[1]), building: "r6808053", name: "Museum of the Second World War", notes: `Drawn by site/scripts/art/gdansk.mjs. The tower's faces and the wing's roof are planes fitted to GUGiK's open surface model, which puts the tip 40.3 m above the square. ${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku gives 40.51 m. The foot follows OpenStreetMap. Windows, panels, bars and colors are drawn by eye from ${COMMONS}Museum_of_Second_World_War_in_Gdańsk. The trench around the tower is left out. Design: Studio Architektoniczne Kwadrat.` };
 }
 
-/** The Crane: a hoist house over the gate, between two round brick towers. s is meters along the house toward the river, w across it to the south, and y above the street. */
-function crane() {
-  const m = shape(), TURN = (18.97 * PI) / 180, BRICK = "brick #9c5b45", WOOD = "paint #55331f", BOARD = "paint #45281a", TILE = "concrete #b45a3c", DARK = "paint #211a17", STREET = 3, FOOT = -2.5;
-  const p = (s, w, y) => [s * cos(TURN) - w * sin(TURN), y, s * sin(TURN) + w * cos(TURN)], h = (sea) => sea - STREET, EAVE = h(28), RIDGE = h(33.3), W = 3.75, BACK = -9.8;
-  const block = (mat, s0, s1, w0, w1, y0, y1) => m.skin(mat, [y0, y1].map((y) => [p(s0, w1, y), p(s1, w1, y), p(s1, w0, y), p(s0, w0, y)]), { base: true });
-  // The brick part of the house, open below where the gate leads through to the quay.
-  block(BRICK, BACK, 0.5, -W, W, 5.2, EAVE); block(BRICK, BACK, 0.5, -W, -2.1, FOOT, 5.2); block(BRICK, BACK, 0.5, 2.1, W, FOOT, 5.2);
-  // The timber front hangs out farther toward the river at each stage. The heights of the stages are read from a photo.
-  block(WOOD, 0.5, 4.2, -2.9, 2.9, 5.6, 10); block(WOOD, 0.5, 5.5, -3.1, 3.1, 10, 20);
-  const side = [[0.5, 20], [5.7, 20], [8.7, 22.8], [8.7, EAVE], [0.5, EAVE]];
-  for (const w of [-3.45, 3.45]) fill(m, WOOD, side, ([a, y]) => p(a, w, y), w < 0);
-  side.forEach((a, i) => { const b = side[(i + 1) % side.length]; m.quad(i === 1 ? BOARD : WOOD, p(a[0], 3.45, a[1]), p(b[0], 3.45, b[1]), p(b[0], -3.45, b[1]), p(a[0], -3.45, a[1])); });
-  for (const [s1, w1, y0, y1] of [[4.2, 2.9, 5.6, 10], [5.5, 3.1, 10, 20], [5.7, 3.45, 20.1, EAVE]]) for (const g of [-1, 1]) for (let a = 1; a < s1; a += 0.6) m.bar(BOARD, p(a, g * w1, y0), p(a, g * w1, y1), 0.07);
-  for (const [s1, w1, y0, y1] of [[4.2, 2.9, 5.6, 10], [5.5, 3.1, 10, 20], [8.7, 3.4, 22.8, EAVE]]) for (let w = -w1 + 0.4; w < w1; w += 0.6) if (Math.abs(w) > 0.9) m.bar(BOARD, p(s1, w, y0), p(s1, w, y1), 0.07);
-  // The tall opening for the rope, with a beam at the foot of each stage.
-  for (const [a, y0, y1] of [[4.25, 6.2, 9.6], [5.55, 10.8, 14], [5.55, 15, 19.4], [8.75, 23.3, 26.6]]) m.quad(DARK, p(a, 0.75, y0), p(a, -0.75, y0), p(a, -0.75, y1), p(a, 0.75, y1));
-  for (const [a, w, y] of [[4.3, 3.05, 5.7], [5.6, 3.25, 10.1], [5.8, 3.55, 20.1]]) { m.bar(BOARD, p(a, -w, y), p(a, w, y), 0.35); for (const g of [-1, 1]) m.bar(BOARD, p(0.5, g * w, y), p(a, g * w, y), 0.3); }
-  for (const w of [-2.6, 2.6]) for (const a of [1.2, 3.9]) { m.bar(WOOD, p(a, w, FOOT), p(a, w, 5.7), 0.42); m.bar(WOOD, p(a, w, 4.2), p(a - 1.2, w, 5.7), 0.25); }
-  // The roof: a steep ridge, a full slope at the back and a short one over the river.
-  const e = W + 0.35, b = BACK - 0.2, f = 9.1, low = EAVE - 0.3, r0 = p(-6, 0, RIDGE), r1 = p(6.9, 0, RIDGE), cut = 0.55, k0 = p(f, -e * cut, mix(RIDGE, low, cut)), k1 = p(f, e * cut, mix(RIDGE, low, cut));
-  for (const g of [-1, 1]) { const c = [p(b, g * e, low), p(f, g * e, low), g < 0 ? k0 : k1, r1, r0], l = g > 0 ? c : [...c].reverse(); for (let i = 1; i < 4; i++) m.tri(TILE, l[0], l[i], l[i + 1]); }
-  m.tri(TILE, p(b, -e, low), p(b, e, low), r0); m.tri(TILE, k1, k0, r1);
-  m.quad(WOOD, p(f - 0.35, W, low), p(f - 0.35, -W, low), p(f - 0.35, -e * cut, mix(RIDGE, low, cut)), p(f - 0.35, e * cut, mix(RIDGE, low, cut)));
-  m.quad(BOARD, p(b, -e, low), p(f, -e, low), p(f, e, low), p(b, e, low));
-  // The two towers, on their plans from the map. Each roof has a short ridge that starts at the house.
-  const TOWER = [[[-9.6, 3.7], [-9.6, 13.4], [-7, 13.4], [-5.1, 13.9], [-3.9, 14], [-2.4, 14.1], [-1.2, 14], [-0.3, 13.6], [0.6, 12.9], [1.3, 12], [1.7, 11.1], [1.9, 10.2], [1.8, 8.9], [1.3, 8], [0.7, 7.2], [0.6, 3.7]], [[-9.2, -3.7], [-9, -11.8], [-8.3, -13.6], [-6, -13.8], [-4.8, -14.6], [-3.6, -15], [-2.3, -15], [-1.1, -14.8], [0.1, -14.2], [0.8, -13.6], [1.2, -12.9], [1.7, -11.9], [1.9, -10.9], [1.4, -8.7], [0.6, -7.8], [0.3, -3.7]]];
-  for (const [i, ring] of TOWER.entries()) {
-    const g = i ? -1 : 1, top = h(18.2), peak = h(26.9), far = g * 9.4, quad = (mat, a, b, c, d) => (g > 0 ? m.quad(mat, d, c, b, a) : m.quad(mat, a, b, c, d));
-    const wide = ring.map(([s, w]) => [-3.8 + (s + 3.8) * 1.09, w * (Math.abs(w) > 4 ? 1.035 : 1)]), ridge = ([, w]) => p(-3.9, g > 0 ? min(max(w, 3.7), far) : max(min(w, -3.7), far), peak);
-    for (let k = 0; k + 1 < ring.length; k++) {
-      const [a, b] = [ring[k], ring[k + 1]], [c, d] = [wide[k], wide[k + 1]];
-      quad(BRICK, p(...a, top), p(...b, top), p(...b, FOOT), p(...a, FOOT)); quad(TILE, ridge(c), ridge(d), p(...d, top - 0.25), p(...c, top - 0.25)); quad(BOARD, p(...c, top - 0.25), p(...d, top - 0.25), p(...b, top - 0.25), p(...a, top - 0.25));
-    }
-    // Small deep windows, on the round side only.
-    for (const [k, y] of [[8, 5], [10, 9.5], [5, 9.5], [12, 5], [9, 12.6], [6, 12.6]]) { const [a, b] = [ring[k], ring[k + 1]], w = (t, v) => { const s = mix(a[0], b[0], t), u = mix(a[1], b[1], t); return p(-3.8 + (s + 3.8) * 1.012, u * 1.006, v); }; quad(DARK, w(0.2, y + 1.1), w(0.8, y + 1.1), w(0.8, y), w(0.2, y)); }
-  }
-  return { s: m, at: spot(477745.674, 720772.258), building: "w96702317", name: "The Crane (Żuraw)", notes: `Drawn by site/scripts/art/gdansk.mjs. The plan follows OpenStreetMap, and the ridges, eaves and outline of the roofs follow GUGiK's open surface model: 30.3 m from the street to the main ridge. The weathervanes are left out, because no source gives their height. The stages of the timber front, its boards and openings, the windows and the colors are drawn by eye from ${COMMONS}Żuraw_in_Gdańsk.` };
+/** The Crane. */
+function zuraw() {
+  return { s: crane(), at: spot(477745.674, 720772.258), building: "w96702317", name: "The Crane (Żuraw)", notes: `Drawn by site/scripts/art/gdansk-crane.mjs. The plan follows OpenStreetMap, and the ridges, eaves and outline of the roofs follow GUGiK's open surface model: 30.3 m from the street to the main ridge. The weathervanes are left out, because no source gives their height. The stages of the timber front, its boards and openings, the windows, niches and bands, and the colors after the renovation are drawn by eye from ${COMMONS}Żuraw_in_Gdańsk.` };
 }
 
 /** The Westerplatte Monument: a granite shaft with two heavy arms, on a stepped base. p is meters toward the east-southeast, q toward the north-northeast, and y above the top of its mound. */
@@ -259,7 +226,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum, crane, westerplatte, solidarity }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum, crane: zuraw, westerplatte, solidarity }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = make(), file = join(dir, `${k}.glb`);
