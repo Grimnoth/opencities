@@ -1,0 +1,151 @@
+{
+  "id": "w111830328",
+  "name": "Menlo Park Train Station",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 6.7,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SantaClaraCounty_2020/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SantaClaraCounty_2020/ept.json",
+    "https://www.openstreetmap.org/way/111830328",
+    "https://commons.wikimedia.org/wiki/File:Menlo_Park_Railroad_Station,_1100_Merrill_St.,_Menlo_Park,_CA_9-18-2011_2-07-28_PM.JPG",
+    "https://commons.wikimedia.org/wiki/File:Menlo_Park_Railroad_Station,_1100_Merrill_St.,_Menlo_Park,_CA_9-18-2011_2-08-07_PM.JPG"
+  ],
+  "notes": "The two pitched roofs and the small gable toward the tracks were measured from the 2020 USGS laser scan. The part on the street side stands under trees, where the scan saw no roof, so it is not drawn. The walls stand 0.8 m inside the eaves. Colors follow photos on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.454791,
+          -122.1826332
+        ],
+        [
+          37.4546844,
+          -122.1824667
+        ],
+        [
+          37.454741,
+          -122.1824092
+        ],
+        [
+          37.4548476,
+          -122.1825756
+        ]
+      ],
+      "top": 4.2,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#c4a48f",
+      "roofColor": "#7d7468"
+    },
+    {
+      "outline": [
+        [
+          37.4547893,
+          -122.182645
+        ],
+        [
+          37.4546742,
+          -122.1824654
+        ],
+        [
+          37.4547428,
+          -122.1823957
+        ],
+        [
+          37.4548578,
+          -122.1825754
+        ]
+      ],
+      "base": 4.1,
+      "top": 6.7,
+      "roof": "gable",
+      "roofHeight": 2.5,
+      "windows": "none",
+      "wall": "#c4a48f",
+      "roofColor": "#7d7468"
+    },
+    {
+      "outline": [
+        [
+          37.4548606,
+          -122.1827383
+        ],
+        [
+          37.4547924,
+          -122.1826318
+        ],
+        [
+          37.4548427,
+          -122.1825806
+        ],
+        [
+          37.454911,
+          -122.1826872
+        ]
+      ],
+      "top": 3.3,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#c4a48f",
+      "roofColor": "#7d7468"
+    },
+    {
+      "outline": [
+        [
+          37.454859,
+          -122.1827502
+        ],
+        [
+          37.4547907,
+          -122.1826436
+        ],
+        [
+          37.4548522,
+          -122.1825811
+        ],
+        [
+          37.4549205,
+          -122.1826877
+        ]
+      ],
+      "base": 3.2,
+      "top": 5.5,
+      "roof": "gable",
+      "roofHeight": 2.2,
+      "windows": "none",
+      "wall": "#c4a48f",
+      "roofColor": "#7d7468"
+    },
+    {
+      "outline": [
+        [
+          37.4547693,
+          -122.1825345
+        ],
+        [
+          37.4547383,
+          -122.1824861
+        ],
+        [
+          37.454783,
+          -122.1824406
+        ],
+        [
+          37.4548141,
+          -122.182489
+        ]
+      ],
+      "top": 6.5,
+      "roof": "gable",
+      "roofHeight": 2.6,
+      "windows": "separate",
+      "wall": "#c4a48f",
+      "roofColor": "#7d7468"
+    }
+  ]
+}

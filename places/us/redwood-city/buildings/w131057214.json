@@ -1,0 +1,180 @@
+{
+  "id": "w131057214",
+  "name": "Hiller Aviation Museum",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 10.2,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/131057214"
+  ],
+  "notes": "The long hall with its low pitched roof, the three lower parts and two large units on the roof were measured from the 2023 USGS laser scan. Colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5122699,
+          -122.2528434
+        ],
+        [
+          37.51279,
+          -122.2522912
+        ],
+        [
+          37.5129787,
+          -122.2525736
+        ],
+        [
+          37.5124585,
+          -122.2531258
+        ]
+      ],
+      "top": 10.2,
+      "roof": "gable",
+      "roofHeight": 0.6,
+      "windows": "none",
+      "wall": "#c9cbc9",
+      "roofColor": "#c4c6c4"
+    },
+    {
+      "outline": [
+        [
+          37.5125435,
+          -122.2532636
+        ],
+        [
+          37.5129695,
+          -122.2528113
+        ],
+        [
+          37.513113,
+          -122.2530261
+        ],
+        [
+          37.5127482,
+          -122.2534135
+        ],
+        [
+          37.5127198,
+          -122.253371
+        ],
+        [
+          37.5126586,
+          -122.2534359
+        ]
+      ],
+      "top": 6.7,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#c9cbc9",
+      "roofColor": "#c4c6c4"
+    },
+    {
+      "outline": [
+        [
+          37.5124716,
+          -122.2531119
+        ],
+        [
+          37.5127794,
+          -122.2527851
+        ],
+        [
+          37.5128685,
+          -122.2529185
+        ],
+        [
+          37.5125607,
+          -122.2532453
+        ]
+      ],
+      "top": 7.8,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#c9cbc9",
+      "roofColor": "#c4c6c4"
+    },
+    {
+      "outline": [
+        [
+          37.5123229,
+          -122.2532357
+        ],
+        [
+          37.5124583,
+          -122.253092
+        ],
+        [
+          37.5125618,
+          -122.2532471
+        ],
+        [
+          37.5124265,
+          -122.2533908
+        ]
+      ],
+      "top": 5.6,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#c9cbc9",
+      "roofColor": "#c4c6c4"
+    },
+    {
+      "outline": [
+        [
+          37.5126468,
+          -122.2529629
+        ],
+        [
+          37.5126777,
+          -122.2529301
+        ],
+        [
+          37.5127246,
+          -122.2530002
+        ],
+        [
+          37.5126937,
+          -122.253033
+        ]
+      ],
+      "base": 7.8,
+      "top": 9.3,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#c9cbc9",
+      "roofColor": "#c4c6c4"
+    },
+    {
+      "outline": [
+        [
+          37.5127073,
+          -122.2528987
+        ],
+        [
+          37.5127375,
+          -122.2528666
+        ],
+        [
+          37.5127844,
+          -122.2529368
+        ],
+        [
+          37.5127542,
+          -122.2529689
+        ]
+      ],
+      "base": 7.8,
+      "top": 9.3,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#c9cbc9",
+      "roofColor": "#c4c6c4"
+    }
+  ]
+}
