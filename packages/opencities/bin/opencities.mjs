@@ -57,7 +57,8 @@ async function create(query) {
   const { insideOf } = await import("../src/builder/geo.mjs");
   const { canopyFor } = await import("../src/builder/canopy.mjs");
   const { LOCAL, TREELINE } = await import("../src/builder/sections.mjs");
-  const { addRecords, cityGround, cityTrees, groundCredit, groundStep, hasMountains, isFlat, keepsHills, needsBare, wholeGround } = await import("../src/builder/records.mjs");
+  const { greeneryFor } = await import("../src/builder/greenery.mjs");
+  const { addRecords, arcadesIn, cityGround, cityTrees, greeneryIn, groundCredit, groundStep, hasMountains, isFlat, keepsHills, needsBare, raisesRails, riversIn, wholeGround } = await import("../src/builder/records.mjs");
   const place = await lookUp(query);
   if (!place) throw new Error(`Nothing called "${query}" was found. Try adding the state or country.`);
   if (values.name) place.name = values.name;
@@ -79,7 +80,7 @@ async function create(query) {
   say(`${place.name}, ${place.country}. Reading the map, which can take a few minutes for a big city...`);
   const near = halfOf(reach), dLat = near / 111320, dLon = dLat / Math.cos((center[0] * Math.PI) / 180);
   const box = [center[0] - dLat, center[1] - dLon, center[0] + dLat, center[1] + dLon], own = await cityTrees(center, box).catch((e) => (say(`The city's list of trees couldn't be read: ${e.message}`), null));
-  const map = await readMap(center, reach, place.kind, { trees: !own || Boolean(values.extract), extract: values.extract, lush: LOCAL[place.code]?.lush, leafy: LOCAL[place.code]?.leafy });
+  const map = await readMap(center, reach, place.kind, { trees: !own || Boolean(values.extract), extract: values.extract, lush: LOCAL[place.code]?.lush, leafy: LOCAL[place.code]?.leafy, rails: raisesRails(center) });
   // Buildings checked again after the map's construction tags were last updated.
   if (old?.completed?.length) includeCompleted(map, old.completed.map((c) => c.id));
   // Towers the map draws before they are finished, listed by hand in place.json.
@@ -91,6 +92,8 @@ async function create(query) {
   mkdirSync(folder, { recursive: true });
   const records = await addRecords(map.buildings, center, box, place.code, say, map.parts);
   map.parts.push(...(records?.sections ?? []));
+  const rivers = riversIn(center);
+  map.ground.push(...(rivers?.ways ?? []));
   if (records?.added) say(`Added ${records.added} heights from official records.`);
   if (records?.differ?.length) say(`${records.differ.length} heights on the map are far from the official ones, so check these by hand: ${records.differ.slice(0, 25).join(", ")}`);
   const contributed = (kind) => { const from = join(folder, kind); return existsSync(from) ? readdirSync(from).filter((f) => f.endsWith(".json")).sort().map((f) => JSON.parse(readFileSync(join(from, f), "utf8"))) : []; };
@@ -106,11 +109,12 @@ async function create(query) {
   // No photo reaches past the city that took it.
   if (beyond && endsAtBorder(aerial)) beyond.bare = true;
   const photo = { country: place.code, year: values["photo-year"] ?? old?.photoYear, at: spots };
-  const canopy = aerial?.leaves ? await canopyFor(center, halfOf(reach), parksIn(map, center), photo).catch((e) => (say(`Treetops couldn't be read from the aerial photo: ${e.message}`), null)) : null;
+  const canopy = aerial?.leaves ? await canopyFor(center, halfOf(reach), parksIn(map, center), photo).catch((e) => (say(`Treetops couldn't be read from the aerial photo: ${e.message}`), null))
+    : greeneryIn(center) ? await greeneryFor(center, halfOf(reach), greeneryIn(center)).catch((e) => (say(`Greenery couldn't be read from the satellite: ${e.message}`), null)) : null;
   // Without the counts, every peak and fall that Wikidata has is taken as equally known.
   const sights = park ? map.ground.filter((e) => e.type === "node" && (e.tags?.natural === "peak" || e.tags?.waterway === "waterfall") && e.tags.wikidata).map((e) => e.tags.wikidata) : [];
   const fame = await fameOf(sights).catch((e) => (say(`How well known each peak is couldn't be read, so they all count the same: ${e.message}`), Object.fromEntries(sights.map((q) => [q, 2]))));
-  const { scene, half, facts, trees, counts } = buildScene({ center, reach, kind: place.kind, map, hills, bridges, models, planted: own?.list, canopy, beyond, fame, most, looked, treeline: TREELINE[id], leafy: LOCAL[place.code]?.leafy, home: LOCAL[place.code]?.home, towers: LOCAL[place.code]?.towers, more: records?.houses });
+  const { scene, half, facts, trees, counts } = buildScene({ center, reach, kind: place.kind, map, hills, bridges, models, planted: own?.list, canopy, beyond, fame, most, looked, treeline: TREELINE[id], leafy: LOCAL[place.code]?.leafy, home: LOCAL[place.code]?.home, towers: LOCAL[place.code]?.towers, more: records?.houses, arcades: arcadesIn(center) });
   if (hills) {
     // Hills are drawn only where there is land.
     if (!scene.land.length) { const h = half * 2; scene.inland = true; scene.land = [[-h, -h, h, -h, h, h, -h, h]]; }
@@ -133,6 +137,8 @@ async function create(query) {
       ...(surveyor ? [surveyor] : []),
       ...(records ? [records.source] : []),
       ...(own ? [own.source] : []),
+      ...(rivers ? [rivers.source] : []),
+      ...(canopy?.plots ? [greeneryIn(center).source] : []),
       // Projects that contributed models came from stay credited.
       ...(old?.sources ?? []).filter((s) => s.url !== records?.source.url && models.some((m) => m.source.startsWith(s.url))),
       ...(photos ? [{ ...aerial.source, used: canopy ? "Aerial photos, and where trees stand in parks" : "Aerial photos" }] : []),

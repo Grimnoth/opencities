@@ -1,0 +1,21 @@
+{
+  "id": "w536840061",
+  "name": "Noble Ploenchit Tower B",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 185,
+      "source": "https://www.skyscrapercenter.com/building/noble-ploenchit-tower-b/14454",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/536840061",
+    "https://www.skyscrapercenter.com/building/noble-ploenchit-tower-b/14454"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7437218, 100.5483864], [13.743676, 100.5486552], [13.7441739, 100.5487451], [13.7442197, 100.5484763]], "top": 180, "windows": "separate", "wall": "#c4c4c1", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7437851, 100.5484366], [13.7437521, 100.5486302], [13.7441106, 100.5486949], [13.7441436, 100.5485013]], "base": 180, "top": 185, "windows": "none", "wall": "#c4c4c1", "roofColor": "#9b9d9b"}
+  ]
+}

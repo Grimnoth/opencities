@@ -1,0 +1,21 @@
+{
+  "id": "w816403658",
+  "name": "Singha Complex",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 201.3,
+      "source": "https://www.skyscrapercenter.com/building/singha-complex-tower-1/28591",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/816403658",
+    "https://www.skyscrapercenter.com/building/singha-complex-tower-1/28591"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7483388, 100.5644081], [13.747907, 100.5643389], [13.747837, 100.5648018], [13.7481385, 100.5648501], [13.7482688, 100.564871], [13.7483035, 100.5646417], [13.7483293, 100.5644711]], "top": 196.3, "windows": "glass", "wall": "#9fb0b5", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7482686, 100.5644632], [13.7479577, 100.5644134], [13.7479073, 100.5647467], [13.7481243, 100.5647815], [13.7482182, 100.5647965], [13.7482431, 100.5646314], [13.7482617, 100.5645086]], "base": 196.3, "top": 201.3, "windows": "none", "wall": "#9fb0b5", "roofColor": "#9b9d9b"}
+  ]
+}

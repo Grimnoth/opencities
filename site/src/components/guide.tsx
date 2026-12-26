@@ -3,8 +3,8 @@ import { type RefObject, useEffect, useRef, useState } from "react";
 import type { CityView } from "opencities/engine";
 import { useText } from "./text";
 
-/** The first hints: the roam button, then jumping, then a building. `wait` is between the first and the second, with nothing to show. */
-export type Step = "roam" | "wait" | "jump" | "click";
+/** The first hints: the roam button, then jumping, then a building, then a word that the rest is up to them. `wait` is between the first and the second, with nothing to show. */
+export type Step = "roam" | "wait" | "jump" | "click" | "free";
 const KEY = "opencities-guide", AVATAR = "opencities-avatar";
 
 /** Which hint a first-time visitor is at. Shown once on each device, and never to someone who has roamed before. */
@@ -91,6 +91,22 @@ export function JumpHint({ show, onSkip }: { show: boolean; onSkip: () => void }
           <div dir="ltr" aria-hidden className="mt-2 flex items-center gap-1.5 pointer-coarse:hidden"><Cap>W</Cap><Cap>A</Cap><Cap>S</Cap><Cap>D</Cap><span className="w-2" /><Cap wide>{t("walk.space")}</Cap></div>
         </div>
         <Skip onSkip={onSkip} />
+      </div>
+    </div>
+  );
+}
+
+/** Says that the hints are over. It goes away by itself after 20 seconds, or when someone closes it. */
+export function FreeHint({ show, onDone }: { show: boolean; onDone: () => void }) {
+  const { t } = useText(), [here, clear] = useFade(show), done = useRef(onDone);
+  done.current = onDone;
+  useEffect(() => { if (!show) return; const t = setTimeout(() => done.current(), 20_000); return () => clearTimeout(t); }, [show]);
+  if (!here) return null;
+  return (
+    <div className={`pointer-events-none absolute inset-x-3 bottom-32 z-40 flex justify-center transition-opacity duration-300 motion-reduce:transition-none pointer-coarse:bottom-50 landscape:pointer-coarse:bottom-36 ${clear ? "opacity-100" : "opacity-0"}`}>
+      <div className="flex max-w-md items-center gap-2 rounded-xl bg-white py-1.5 ps-4 pe-1.5 text-[16px] leading-snug font-semibold text-black shadow-2xl">
+        <p role="status">{t("guide.free")}</p>
+        <button onClick={onDone} onMouseDown={(e) => e.preventDefault()} className="pointer-events-auto min-h-11 shrink-0 rounded-lg px-3 text-[15px] font-medium text-black/70 underline underline-offset-2 hover:text-black">{t("walk.close")}</button>
       </div>
     </div>
   );
