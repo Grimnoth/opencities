@@ -148,6 +148,7 @@ What we have learned so far about building cities, towns and national parks, and
 - **A `shape` can't be used high above the sea yet.** Its heights count from the map's zero, which is the sea in Denver, and `npm run check` allows at most 900 m. Denver's streets are about 1,600 m up, so Coors Field, an open stadium with no building to click, couldn't be on its tour.
 - **A landmark someone is sent to must be in view.** Cities with tall skylines look well above the ground, so the Statue of Liberty and the Copacabana Palace ended up below the screen. `show` in `engine/view.ts` now looks at the landmark itself, and turns to the nearest side where the buildings around it leave it in view.
 - **A button that appears under a finger gets that finger's tap.** On a phone held sideways, one tap visited a landmark and also pressed "Next". That button now waits 0.4 seconds before it listens.
+- **A front that is newer than the laser scan can be measured from one good photo.** Find the photo's camera from corners that the scan does have, such as light masts and the rim, then measure the new walls with it. In Dallas the two halves of a symmetrical front agreed to about 1 m, which is a good test. Check the date of the photo first: a stadium that was just rebuilt has far more old photos than new ones.
 
 ## Ground, photos and trees
 
@@ -186,6 +187,7 @@ What we have learned so far about building cities, towns and national parks, and
   - **Count the depth from the drawn ground,** not from the sea. Heights 32 m apart were up to 4 m too low there, which would have left the square at street level.
   - **Split a slope into triangles** when the ground at its top isn't level, because every piece must be flat.
   - It needs a map with hills, holds 96 corners in all, and draws no roof, so a passage under a street still ends at a wall. `npm run tiles` refuses such a place for now.
+- **A stadium's field is often below the street,** and the map's coarse ground then pokes up through the seats. Cut it open with `pits` too, along a line hidden under the seats. `site/scripts/art/cotton-bowl.mjs` does it for the Cotton Bowl in Dallas.
 - **Paving must follow the drawn ground exactly.** The ground is two flat triangles in each square of its grid, so cut every shape along them. Keep the layers 1 to 8 cm above the ground: at 10 cm, people sink in to their ankles.
 - **Cut a repeating picture at the edge of each copy,** and leave a gap of under a tenth of a percent. Otherwise the simplifier joins the copies and the slabs smear into stripes.
 - **A small landmark can do without a close-up version.** Each one takes 5 MB of a phone's 45 MB for its shadow alone. Eight around one square pushed each other out, and the park's paths vanished. Leave `near` out for simple shapes, such as a cross or a tent.
@@ -402,6 +404,7 @@ Watch the drive from behind the car as well. The scenery can change hands before
   - **Some summits are still too low.** Lhotse Shar is about 190 m under its real height, and Lhotse Middle about 380 m, because the difference is over the limit for blur. A better open survey would fix them.
   - **Name the famous spots, not only the summits.** People look for Everest Base Camp first. List such spots in `named` in `place.json`. A camp sits low, so its name is hidden by any ground in front of it, checked every few meters near the eye. A page view of 3,200 m suits a 10 m photo; closer looks blurry.
   - **Rock and air belong to the style.** `rock` sets the color of cliffs and keeps the photo's snow on them. `clear` sets how far people see, because Everest is almost 10 km from its best viewpoint.
+- **A country never shows on the site, but the code still needs it.** The country's code decides the folder, the side of the road and which open data to read, and search finds a place by it. "Name places without a country" in `AGENTS.md` has the rule. Languages and countries share codes such as `fr`, so a place's address has its language last: `/paris/fr`.
 - **Hong Kong has its own country code,** `hk`, but the map files it under China. `countryOf` in `builder/places.mjs` sets it, because the code decides the folder, the side of the road people drive on and the name in each language. Macau would need the same.
 - **Places outside the US:** the builder uses the style's ground colors where it has no aerial photos. In Vancouver, we subtracted [LidarBC](https://lidar.gov.bc.ca/) ground heights from surface heights inside each footprint to estimate roofs. The City's [2009 survey](https://opendata.vancouver.ca/explore/dataset/building-footprints-2009/) separates wings of older landmarks. Check newer construction against the scan.
 - **Germany:** Düsseldorf was the first. What it taught us:
