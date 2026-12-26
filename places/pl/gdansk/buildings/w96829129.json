@@ -9,8 +9,8 @@
   ],
   "notes": "Drawn by site/scripts/art/gdansk-houses.mjs. The plan is OpenStreetMap's. Roofs, gutters and the height and width of the gables are measured in GUGiK's open surface model (0.5 m, flown in 2024). Colors, windows, doors and the kind of gable are drawn by eye from open photos on Wikimedia Commons, with ornament simplified. The back is plain and typical.",
   "sections": [
-    {"outline":[[54.3486533,18.6524167],[54.3486087,18.6523783],[54.3485779,18.6524763],[54.3486219,18.6525167]],"top":17.7,"windows":"none","wall":"#4a332e","roofColor":"#a9503a","roof":"slope","roofHeight":1.72,"slopeToward":29},
-    {"outline":[[54.3486087,18.6523783],[54.3485924,18.6523644],[54.3485619,18.6524616],[54.3485779,18.6524763]],"top":17.7,"windows":"none","wall":"#4a332e","roofColor":"#a9503a","roof":"slope","roofHeight":0.23,"slopeToward":209},
+    {"outline":[[54.3486533,18.6524167],[54.3486087,18.6523783],[54.3485779,18.6524763],[54.3486219,18.6525167]],"top":17.7,"windows":"separate","wall":"#4a332e","roofColor":"#a9503a","roof":"slope","roofHeight":1.72,"slopeToward":29},
+    {"outline":[[54.3486087,18.6523783],[54.3485924,18.6523644],[54.3485619,18.6524616],[54.3485779,18.6524763]],"top":17.7,"windows":"separate","wall":"#4a332e","roofColor":"#a9503a","roof":"slope","roofHeight":0.23,"slopeToward":209},
     {"outline":[[54.3485924,18.6523644],[54.3485296,18.6523104],[54.3485044,18.6524087],[54.3485619,18.6524616]],"top":17.47,"windows":"separate","wall":"#4a332e","roofColor":"#a9503a","roof":"slope","roofHeight":0.87,"slopeToward":209},
     {"outline":[[54.3485506,18.652404],[54.3485574,18.6523823],[54.3485447,18.6523707],[54.3485379,18.6523923]],"base":14.9,"top":18.3,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},
     {"outline":[[54.3485942,18.6523952],[54.3486006,18.6523749],[54.3485879,18.6523632],[54.3485815,18.6523835]],"base":14.9,"top":19,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},

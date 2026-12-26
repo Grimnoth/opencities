@@ -14,6 +14,7 @@ import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { monument } from "./gdansk-westerplatte.mjs";
+import { goldenHouse } from "./gdansk-golden-house.mjs";
 import { artusCourt, neptune } from "./gdansk-artus.mjs";
 import { prisonNeck, prisonTower, tortureHouse } from "./gdansk-prison.mjs";
 import { upland } from "./gdansk-upland.mjs";
@@ -71,6 +72,12 @@ async function artus() {
 /** Neptune's Fountain. The map has the outline of its basin, as [east, north] from its middle. */
 const BASIN = [[1.85, 1.93], [1.88, 2.29], [1.78, 2.61], [1.54, 2.88], [1.23, 3.02], [0.88, 3.03], [0.55, 2.88], [0.31, 2.62], [-1.26, 3.24], [-1.93, 1.55], [-2.14, 1.64], [-2.39, 1.68], [-2.67, 1.62], [-2.86, 1.41], [-2.95, 1.12], [-2.92, 0.83], [-2.78, 0.57], [-2.57, 0.41], [-3.21, -1.07], [-1.71, -1.71], [-1.86, -2.04], [-1.82, -2.40], [-1.64, -2.71], [-1.38, -2.91], [-1.00, -3.01], [-0.65, -2.93], [-0.35, -2.72], [-0.20, -2.38], [1.25, -3.02], [1.89, -1.55], [2.19, -1.69], [2.48, -1.62], [2.73, -1.44], [2.89, -1.16], [2.92, -0.88], [2.83, -0.59], [2.56, -0.32], [3.28, 1.29]];
 async function fountain() { return { s: await neptune(BASIN), at: spot(477466.37, 720550.18), building: "w240120228", name: "Neptune's Fountain", notes: `Drawn by site/scripts/art/gdansk-artus.mjs. The basin's plan follows OpenStreetMap. The open surface model was flown while the fountain was away for repair, so all heights are estimated from photos: 4.5 m to the rim of the bowl and about 7.6 m to the top of the trident. Drawn by eye from ${COMMONS}Neptune_Monument_in_Gdańsk. The sea creatures and the ironwork are simplified.` }; }
+
+/** The Golden House, from the two ends of its front on Poland's grid. */
+async function goldenhouse() {
+  const [a, b] = [[477496.94, 720556.19], [477504.44, 720553.15]], h = [(b[0] - a[0]) / 2, (b[1] - a[1]) / 2], l = Math.hypot(...h);
+  return { s: await goldenHouse(h, 18.7), at: spot((a[0] + b[0]) / 2 - (h[1] / l) * 9, (a[1] + b[1]) / 2 + (h[0] / l) * 9), building: "w96744314", name: "Golden House", notes: `Drawn by site/scripts/art/gdansk-golden-house.mjs. The plan follows OpenStreetMap. The railing at 23.2 m, the ridge at 26 m, the chimney and the figure on the roof follow GUGiK's open surface model. Floors, pilasters, windows, busts, scenes, words and statues are drawn by eye from ${COMMONS}Golden_House_in_Gdańsk. The carved scenes are crowds of simple figures rather than the real stories, and the back is typical.` };
+}
 
 /** The Prison Tower, the Torture House and the walls between them. */
 const PRISON = "Drawn by site/scripts/art/gdansk-prison.mjs. The plan follows OpenStreetMap, and the roofs, ridges and eaves follow GUGiK's open surface model.";
@@ -186,7 +193,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck, artus, fountain }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck, artus, fountain, goldenhouse }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);

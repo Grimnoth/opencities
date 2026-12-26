@@ -9,10 +9,11 @@
   ],
   "notes": "Drawn by site/scripts/art/gdansk-houses.mjs. The plan is OpenStreetMap's. Roofs, gutters and the height and width of the gables are measured in GUGiK's open surface model (0.5 m, flown in 2024). Colors, windows, doors and the kind of gable are drawn by eye from open photos on Wikimedia Commons, with ornament simplified. The back is plain and typical.",
   "sections": [
-    {"outline":[[54.3496925,18.6494827],[54.3494929,18.6493516],[54.3494826,18.6493976],[54.3496822,18.6495287]],"top":22.3,"windows":"none","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.7,"slopeToward":291},
+    {"outline":[[54.3496925,18.6494827],[54.3494929,18.6493516],[54.3495119,18.6494169],[54.3496822,18.6495287]],"top":22.3,"windows":"separate","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.7,"slopeToward":291},
     {"outline":[[54.3496925,18.6494827],[54.3496822,18.6495287],[54.3498825,18.6496602],[54.3498943,18.6496152]],"top":22.3,"windows":"separate","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.7,"slopeToward":291},
-    {"outline":[[54.3496822,18.6495287],[54.3494826,18.6493976],[54.3494704,18.6494518],[54.3496701,18.6495829]],"top":22.3,"windows":"none","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.9,"slopeToward":111},
+    {"outline":[[54.3496822,18.6495287],[54.3495119,18.6494169],[54.3494704,18.6494518],[54.3496701,18.6495829]],"top":22.3,"windows":"separate","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.9,"slopeToward":111},
     {"outline":[[54.3496822,18.6495287],[54.3496701,18.6495829],[54.3498687,18.6497133],[54.3498825,18.6496602]],"top":22.3,"windows":"separate","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.9,"slopeToward":111},
+    {"outline":[[54.3494928,18.6493519],[54.3494705,18.6494515],[54.3495119,18.6494169]],"top":22.3,"windows":"none","wall":"#7a9384","roofColor":"#a9503a","roof":"slope","roofHeight":1.9,"slopeToward":201},
     {"outline":[[54.3497928,18.6496137],[54.3497909,18.6496223],[54.3497993,18.6496278],[54.3498012,18.6496192]],"base":19.4,"top":22.8,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},
     {"outline":[[54.3497992,18.6495725],[54.349794,18.6495955],[54.3498074,18.6496043],[54.3498126,18.6495813]],"base":19.4,"top":22.9,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},
     {"outline":[[54.349838,18.6496676],[54.3498332,18.6496891],[54.3498466,18.6496979],[54.3498515,18.6496764]],"base":19.4,"top":22.6,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},

@@ -92,12 +92,15 @@ function body(m, colors) {
   if (h0 > top - 0.3) h0 = top - 0.3; if (h1 > top - 0.3) h1 = top - 0.3;
   h0 = min(max(h0, top - 6), top - 0.3); h1 = min(max(h1, top - 6), top - 0.3);
   const j = axis === "u" ? 0 : 1, start = clip(poly, (q) => q[1] - 0.25), half = deep / 2;
+  // Behind a front lower than the ridge, the roof is cut back toward the street, as the flat fronts have it.
+  const hip = axis === "u" && top > m.top + 0.4 ? min(3.5, deep / 4) : 0, edge = (q) => (q[1] - 0.25) / hip - min(q[0] / mid, (wide - q[0]) / (wide - mid));
   for (const [k, piece, low] of [[-1, clip(start, (q) => mid - q[j]), h0], [1, clip(start, (q) => q[j] - mid), h1]]) for (const rear of [false, true]) {
-    const r = clip(piece, (q) => (rear ? q[1] - half : half - q[1])).filter((q, i, a) => hypot(q[0] - a.at(i - 1)[0], q[1] - a.at(i - 1)[1]) > 0.05); if (r.length < 3 || area(r) < 0.6) continue;
+    const r = clip(hip ? clip(piece, edge) : piece, (q) => (rear ? q[1] - half : half - q[1])).filter((q, i, a) => hypot(q[0] - a.at(i - 1)[0], q[1] - a.at(i - 1)[1]) > 0.05); if (r.length < 3 || area(r) < 0.6) continue;
     // Each piece keeps the slope of the whole side, so its own low edge is worked out again.
-    const reach = k < 0 ? mid : wide - mid, far = max(...r.map((q) => (k < 0 ? mid - q[j] : q[j] - mid))), near = min(...r.map((q) => (k < 0 ? mid - q[j] : q[j] - mid))), y = (v) => top - ((top - low) * v) / reach, dir = axis === "u" ? [f.t[0] * k, f.t[1] * k] : [-f.n[0] * k, -f.n[1] * k];
-    f.push(r.map(([u, d]) => [u, -d]), 0, y(near), colors.back, { roof: "slope", roofHeight: cm(min(y(near) - 0.1, y(near) - y(far))), slopeToward: f.compass(dir), roofColor: colors.roof, windows: rear ? "separate" : "none" });
+    const reach = k < 0 ? mid : wide - mid, side = (q) => (k < 0 ? mid - q[j] : q[j] - mid), y = (v) => top - ((top - low) * v) / reach, dir = axis === "u" ? [f.t[0] * k, f.t[1] * k] : [-f.n[0] * k, -f.n[1] * k], near = y(min(...r.map(side)));
+    f.push(r.map(([u, d]) => [u, -d]), 0, near, colors.back, { roof: "slope", roofHeight: cm(min(near - 0.1, near - y(max(...r.map(side))))), slopeToward: f.compass(dir), roofColor: colors.roof, windows: "separate" });
   }
+  if (hip) { const low = min(h0, h1), r = [[0.02, -0.25], [wide - 0.02, -0.25], [mid, -0.25 - hip]]; f.push(r, 0, top, colors.back, { roof: "slope", roofHeight: cm(top - low), slopeToward: f.compass(f.n), roofColor: colors.roof }); }
   for (const [u0, u1, d0, d1, y] of ch.slice(0, 5)) { const w = min(max(u1 - u0, 0.6), 1.6), e = min(max(d1 - d0, 0.6), 1.6), u = min(max((u0 + u1) / 2, w / 2 + 0.05), m.w - w / 2 - 0.05), d = (d0 + d1) / 2; if (d + e / 2 > deep - 0.1 || y > top + 3) continue; f.push([[u - w / 2, -d + e / 2], [u + w / 2, -d + e / 2], [u + w / 2, -d - e / 2], [u - w / 2, -d - e / 2]], max(1, min(h0, h1) - 1), y, "#97594a", { roofColor: "#8d8880" }); }
   return f.out;
 }

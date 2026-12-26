@@ -9,9 +9,9 @@
   ],
   "notes": "Drawn by site/scripts/art/gdansk-houses.mjs. The plan is OpenStreetMap's. Roofs, gutters and the height and width of the gables are measured in GUGiK's open surface model (0.5 m, flown in 2024). Colors, windows, doors and the kind of gable are drawn by eye from open photos on Wikimedia Commons, with ornament simplified. The back is plain and typical.",
   "sections": [
-    {"outline":[[54.3489271,18.6512915],[54.3488633,18.6512449],[54.3488499,18.6512986],[54.3489137,18.6513453]],"top":24.1,"windows":"none","wall":"#5b473c","roofColor":"#a9503a","roof":"slope","roofHeight":2.5,"slopeToward":113},
+    {"outline":[[54.3489271,18.6512915],[54.3488633,18.6512449],[54.3488499,18.6512986],[54.3489137,18.6513453]],"top":24.1,"windows":"separate","wall":"#5b473c","roofColor":"#a9503a","roof":"slope","roofHeight":2.5,"slopeToward":113},
     {"outline":[[54.3488633,18.6512449],[54.3487973,18.6511967],[54.3487839,18.6512504],[54.3488499,18.6512986]],"top":24.1,"windows":"separate","wall":"#5b473c","roofColor":"#a9503a","roof":"slope","roofHeight":2.5,"slopeToward":113},
-    {"outline":[[54.3488633,18.6512449],[54.3489271,18.6512915],[54.3489406,18.6512376],[54.3488748,18.6511987]],"top":24.1,"windows":"none","wall":"#5b473c","roofColor":"#a9503a","roof":"slope","roofHeight":3.78,"slopeToward":293},
+    {"outline":[[54.3488633,18.6512449],[54.3489271,18.6512915],[54.3489406,18.6512376],[54.3488748,18.6511987]],"top":24.1,"windows":"separate","wall":"#5b473c","roofColor":"#a9503a","roof":"slope","roofHeight":3.78,"slopeToward":293},
     {"outline":[[54.3488633,18.6512449],[54.3488748,18.6511987],[54.3488125,18.6511619],[54.3488079,18.6511542],[54.3487973,18.6511967]],"top":24.1,"windows":"separate","wall":"#5b473c","roofColor":"#a9503a","roof":"slope","roofHeight":3.24,"slopeToward":293},
     {"outline":[[54.3488792,18.6512113],[54.3488827,18.6511972],[54.3488695,18.6511875],[54.348866,18.6512017]],"base":19.3,"top":22.5,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},
     {"outline":[[54.348887,18.6513174],[54.3488923,18.6512962],[54.348879,18.6512865],[54.3488737,18.6513077]],"base":19.3,"top":24.3,"windows":"none","wall":"#97594a","roofColor":"#8d8880"},
