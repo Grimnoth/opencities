@@ -1,0 +1,287 @@
+{
+  "id": "w134234514",
+  "name": "Metro Tower",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 86.2,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/134234514",
+    "https://commons.wikimedia.org/wiki/File:Metro_Tower,_Foster_City_1_2022-03-25.jpeg"
+  ],
+  "notes": "The steps on both sides of the tower were measured from the 2023 USGS laser scan. The main roof is at 82 m, and the highest point is a small structure on it. The map records 80 m. The color follows a photo on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5579255,
+          -122.2765011
+        ],
+        [
+          37.5579575,
+          -122.2764507
+        ],
+        [
+          37.5581949,
+          -122.2766914
+        ],
+        [
+          37.5581628,
+          -122.2767418
+        ]
+      ],
+      "top": 67.2,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5582165,
+          -122.2760445
+        ],
+        [
+          37.5582469,
+          -122.2759968
+        ],
+        [
+          37.5584842,
+          -122.2762375
+        ],
+        [
+          37.5584538,
+          -122.2762852
+        ]
+      ],
+      "top": 67,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5579428,
+          -122.2764358
+        ],
+        [
+          37.5579783,
+          -122.2763802
+        ],
+        [
+          37.5582471,
+          -122.2766528
+        ],
+        [
+          37.5582117,
+          -122.2767085
+        ]
+      ],
+      "top": 70.9,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5581697,
+          -122.2760799
+        ],
+        [
+          37.5582018,
+          -122.2760296
+        ],
+        [
+          37.5584706,
+          -122.2763022
+        ],
+        [
+          37.5584385,
+          -122.2763526
+        ]
+      ],
+      "top": 70.8,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5579783,
+          -122.2763802
+        ],
+        [
+          37.5580093,
+          -122.2763316
+        ],
+        [
+          37.5582781,
+          -122.2766043
+        ],
+        [
+          37.5582471,
+          -122.2766528
+        ]
+      ],
+      "top": 74.4,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5581382,
+          -122.2761294
+        ],
+        [
+          37.5581697,
+          -122.2760799
+        ],
+        [
+          37.5584385,
+          -122.2763526
+        ],
+        [
+          37.558407,
+          -122.276402
+        ]
+      ],
+      "top": 74.4,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5580093,
+          -122.2763316
+        ],
+        [
+          37.5580385,
+          -122.2762857
+        ],
+        [
+          37.5583074,
+          -122.2765583
+        ],
+        [
+          37.5582781,
+          -122.2766043
+        ]
+      ],
+      "top": 78.1,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5581061,
+          -122.2761797
+        ],
+        [
+          37.5581382,
+          -122.2761294
+        ],
+        [
+          37.558407,
+          -122.276402
+        ],
+        [
+          37.5583749,
+          -122.2764524
+        ]
+      ],
+      "top": 78.1,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5580254,
+          -122.276252
+        ],
+        [
+          37.5580744,
+          -122.2761752
+        ],
+        [
+          37.5581026,
+          -122.2761762
+        ],
+        [
+          37.5583791,
+          -122.2764566
+        ],
+        [
+          37.5583897,
+          -122.2764834
+        ],
+        [
+          37.5583391,
+          -122.2765629
+        ],
+        [
+          37.558313,
+          -122.276564
+        ],
+        [
+          37.558035,
+          -122.2762821
+        ]
+      ],
+      "top": 82.4,
+      "roof": "flat",
+      "windows": "bands",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    },
+    {
+      "outline": [
+        [
+          37.5582605,
+          -122.276489
+        ],
+        [
+          37.5582706,
+          -122.2764731
+        ],
+        [
+          37.5582951,
+          -122.276498
+        ],
+        [
+          37.558285,
+          -122.2765139
+        ]
+      ],
+      "base": 82.4,
+      "top": 86.2,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#8d9aa6",
+      "roofColor": "#a9adae"
+    }
+  ]
+}
