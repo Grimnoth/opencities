@@ -18,7 +18,7 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 ## Our five principles
 
-When no rule on this page answers a question, decide with these. [CONTRIBUTING.md](../CONTRIBUTING.md#our-five-principles) has them for contributors.
+**Have a question? Try these first,** whether you are a person or an AI agent. If a rule on this page or one of these principles answers it, go ahead without asking. Ask William only when it is still unclear, and say which principles you tried and what you suggest. What "Always ask William" lists below still goes to him. [CONTRIBUTING.md](../CONTRIBUTING.md#our-five-principles) has them for contributors.
 
 | Principle | Ask yourself | If not |
 | --- | --- | --- |
