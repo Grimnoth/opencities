@@ -131,6 +131,19 @@ Where a city exists, it replaces the light map inside its real border.
 
 William sets up the storage himself. Until then, generated files stay with the site, as they do today.
 
+**How it works:** when `MAPS_URL` is set, `site/scripts/maps.mjs` sends each place's large files (squares, photos, trees, `street.json` and `scene.json`) to R2 as the site is built. They go in a folder named after what is in them, so only places that changed are sent. The place's `place.json` then says where they are, in `files`. The small files that the site's own pages read stay on the site. Forks and local copies need none of this.
+
+**To set it up:**
+
+1. Make a bucket, and give it a custom domain such as `maps.opencities.dev`.
+2. Let any site read it. Add a response header rule that sets `Access-Control-Allow-Origin: *` for that domain, so cached copies have it too.
+3. Add a cache rule that makes everything on that domain eligible for caching, and follows the files' own cache times.
+4. Make an R2 key that can read and write that bucket only.
+5. In Vercel, add `MAPS_URL` for production and previews. Add `R2_ENDPOINT`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` for production only.
+6. Once it has worked for a while, add `MAPS_ONLY=1` for production and previews. The site then stops keeping its own copy, and old addresses lead to R2.
+
+To go back, remove `MAPS_ONLY` and `MAPS_URL` and build the site again. `npm run maps` lists folders that no version has used for 30 days, and `npm run maps -- --delete` deletes them.
+
 **Why R2:** downloads are free there, and they are what grows with visitors.
 
 | What, read on December 25, 2026 | Figure |
