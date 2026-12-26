@@ -25,6 +25,11 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others.
+- **Merge at most 5 a day from one contributor,** counting what all of us merged, so everyone gets a turn. The rest wait for the next day, and that says nothing about their quality. This lists what somebody had merged today:
+
+  ```sh
+  gh pr list -R william-wei-zhu/opencities --state merged --author USERNAME --search "merged:>=$(date +%Y-%m-%dT00:00:00%z)"
+  ```
 - **A small shared change that comes with a city,** such as its own style or a new option that only it uses, can go in with it when no live city changes. If a live city could change, or you aren't sure, ask William before you merge.
 - **Read every line of code before you run or merge it.** Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
 - **Everything on `main` goes live by itself.** You don't need an account or a key for Vercel or Cloudflare: the build sends the map files to Cloudflare by itself. If a merge breaks something, revert it on `main`, and the site goes back.

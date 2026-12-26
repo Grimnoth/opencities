@@ -20,6 +20,10 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 
 You don't have to write facts or history. [Exa finds them live](AGENTS.md#what-a-buildings-page-says) when someone opens a building, in their language.
 
+## When we merge
+
+We merge at most 5 pull requests a day from one contributor, so everyone gets a turn. You can open more, and the rest wait for the next day.
+
 ## Maintaining a city
 
 If you know a city well, you can become its maintainer and review changes to it. Open an issue to ask.
