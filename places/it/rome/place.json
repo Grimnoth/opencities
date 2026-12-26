@@ -75,6 +75,10 @@
     "ne": {
       "name": "रोम",
       "region": "Lazio"
+    },
+    "th": {
+      "name": "โรม",
+      "region": "แคว้นลัตซีโย"
     }
   },
   "kind": "city",
@@ -125,11 +129,11 @@
     "facing": 123
   },
   "landmarks": [
-    {"id":"r1834818","name":"Colosseum","names":{"zh":"罗马斗兽场","es":"Coliseo","fr":"Colisée","ja":"コロッセオ","de":"Kolosseum","pt":"Coliseu de Roma","it":"Colosseo","ko":"콜로세움","hi":"कोलोसियम","pl":"Koloseum","ru":"Колизей","he":"קולוסיאום","fi":"Colosseum","ar":"كولوسيوم","id":"Koloseum","tr":"Kolezyum","vi":"Đấu trường La Mã","ne":"कोलोसियम"}},
-    {"id":"w244159210","name":"St. Peter's Basilica","names":{"zh":"圣彼得大教堂","es":"Basílica de San Pedro","fr":"Basilique Saint-Pierre","ja":"サン・ピエトロ大聖堂","de":"Petersdom","pt":"Basílica de São Pedro","it":"Basilica di San Pietro","ko":"성 베드로 대성전","pl":"Bazylika św. Piotra","ru":"Собор Святого Петра","he":"בזיליקת פטרוס הקדוש","fi":"Pietarinkirkko","ar":"كاتدرائية القديس بطرس","id":"Basilika Santo Petrus","tr":"San Pietro Bazilikası","vi":"Vương cung thánh đường Thánh Phêrô"}},
-    {"id":"r3374342","name":"Pantheon","names":{"zh":"万神庙","es":"Panteón de Agripa","fr":"Panthéon","ja":"パンテオン","de":"Pantheon","pt":"Panteão","it":"Pantheon","ko":"판테온","hi":"विश्व देवालय , रोम","pl":"Panteon w Rzymie","ru":"Пантеон","he":"הפנתאון ברומא","fi":"Pantheon","ar":"بانثيون","id":"Pantheon, Roma","tr":"Panteon","vi":"Đền Pantheon"}},
-    {"id":"w8035487","name":"Castel Sant'Angelo","names":{"zh":"圣天使城堡","es":"Castillo Sant'Angelo","fr":"Château Saint-Ange","ja":"サンタンジェロ城","de":"Engelsburg","pt":"Castelo do Santo Anjo","it":"Castel Sant'Angelo","ko":"산탄젤로성","pl":"Zamek Świętego Anioła","ru":"Замок Святого Ангела","he":"טירת סנטאנג'לו","fi":"Castel Sant’Angelo","ar":"قلعة سانت أنجلو","id":"Kastil Malaikat Kudus","tr":"Sant'Angelo Kalesi","vi":"Lâu đài Thiên Thần"}},
-    {"id":"r1849830","name":"Altare della Patria","also":["r1849831"],"names":{"zh":"维托里亚诺","es":"Monumento a Víctor Manuel II","fr":"Monument à Victor-Emmanuel II","ja":"ヴィットーリオ・エマヌエーレ2世記念堂","de":"Monumento a Vittorio Emanuele II","pt":"Monumento a Vítor Emanuel II da Itália","it":"Vittoriano","pl":"Ołtarz Ojczyzny w Rzymie","ru":"Витториано","he":"אנדרטת ויטוריו אמנואלה השני","fi":"Viktor Emanuel II:n monumentti","ar":"النصب التذكاري لفيتوريو إمانويلي الثاني","id":"Monumen Vittorio Emanuele II","tr":"Vittorio Emanuele II Abidesi"}}
+    {"id":"r1834818","name":"Colosseum","names":{"zh":"罗马斗兽场","es":"Coliseo","fr":"Colisée","ja":"コロッセオ","de":"Kolosseum","pt":"Coliseu de Roma","it":"Colosseo","ko":"콜로세움","hi":"कोलोसियम","pl":"Koloseum","ru":"Колизей","he":"קולוסיאום","fi":"Colosseum","ar":"كولوسيوم","id":"Koloseum","tr":"Kolezyum","vi":"Đấu trường La Mã","ne":"कोलोसियम","th":"โคลอสเซียม"}},
+    {"id":"w244159210","name":"St. Peter's Basilica","names":{"zh":"圣彼得大教堂","es":"Basílica de San Pedro","fr":"Basilique Saint-Pierre","ja":"サン・ピエトロ大聖堂","de":"Petersdom","pt":"Basílica de São Pedro","it":"Basilica di San Pietro","ko":"성 베드로 대성전","pl":"Bazylika św. Piotra","ru":"Собор Святого Петра","he":"בזיליקת פטרוס הקדוש","fi":"Pietarinkirkko","ar":"كاتدرائية القديس بطرس","id":"Basilika Santo Petrus","tr":"San Pietro Bazilikası","vi":"Vương cung thánh đường Thánh Phêrô","th":"มหาวิหารนักบุญเปโตร"}},
+    {"id":"r3374342","name":"Pantheon","names":{"zh":"万神庙","es":"Panteón de Agripa","fr":"Panthéon","ja":"パンテオン","de":"Pantheon","pt":"Panteão","it":"Pantheon","ko":"판테온","hi":"विश्व देवालय , रोम","pl":"Panteon w Rzymie","ru":"Пантеон","he":"הפנתאון ברומא","fi":"Pantheon","ar":"بانثيون","id":"Pantheon, Roma","tr":"Panteon","vi":"Đền Pantheon","th":"วิหารแพนธีอัน"}},
+    {"id":"w8035487","name":"Castel Sant'Angelo","names":{"zh":"圣天使城堡","es":"Castillo Sant'Angelo","fr":"Château Saint-Ange","ja":"サンタンジェロ城","de":"Engelsburg","pt":"Castelo do Santo Anjo","it":"Castel Sant'Angelo","ko":"산탄젤로성","pl":"Zamek Świętego Anioła","ru":"Замок Святого Ангела","he":"טירת סנטאנג'לו","fi":"Castel Sant’Angelo","ar":"قلعة سانت أنجلو","id":"Kastil Malaikat Kudus","tr":"Sant'Angelo Kalesi","vi":"Lâu đài Thiên Thần","th":"ปราสาทซันตันเจโล"}},
+    {"id":"r1849830","name":"Altare della Patria","also":["r1849831"],"names":{"zh":"维托里亚诺","es":"Monumento a Víctor Manuel II","fr":"Monument à Victor-Emmanuel II","ja":"ヴィットーリオ・エマヌエーレ2世記念堂","de":"Monumento a Vittorio Emanuele II","pt":"Monumento a Vítor Emanuel II da Itália","it":"Vittoriano","pl":"Ołtarz Ojczyzny w Rzymie","ru":"Витториано","he":"אנדרטת ויטוריו אמנואלה השני","fi":"Viktor Emanuel II:n monumentti","ar":"النصب التذكاري لفيتوريو إمانويلي الثاني","id":"Monumen Vittorio Emanuele II","tr":"Vittorio Emanuele II Abidesi","th":"อนุสาวรีย์วิตโตรีโอ เอมานูเอเลที่ 2"}}
   ],
   "sources": [
     {

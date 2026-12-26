@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
-import { GEAR, isGear, isRide, RIDES, WAYS } from "../src/engine/explore/kit.ts";
+import { GEAR, isGear, isRide, RIDES, SEATS, WAYS } from "../src/engine/explore/kit.ts";
 import { gearOf } from "../src/engine/explore/gear/index.ts";
 import { poseOf } from "../src/engine/explore/gear/pose.ts";
 import { bike } from "../src/engine/explore/rides/bike.ts";
 import { driveOf } from "../src/engine/explore/drive.ts";
 import { duck } from "../src/engine/explore/rides/duck.ts";
-import { saucer } from "../src/engine/explore/rides/saucer.ts";
 import { tub } from "../src/engine/explore/rides/tub.ts";
 
 /** A stick figure with the bones the avatars have, facing +z, with its left on +x. */
@@ -32,7 +31,7 @@ test("every way to get around is on foot, a ride or flying gear, and only one of
 });
 
 test("every flying gear can be worn, shown, hidden and thrown away", () => {
-  for (const name of GEAR) {
+  for (const name of ["jetpack", ...GEAR]) {
     const body = figure(), bones = [], count = () => { let n = 0; body.traverse(() => n++); return n; }, bare = count();
     body.traverse((o) => { if (o.isBone) bones.push(o); });
     const rest = bones.map((b) => b.quaternion.clone()), gear = gearOf(name, body);
@@ -51,7 +50,7 @@ test("every flying gear can be worn, shown, hidden and thrown away", () => {
     bones.forEach((b, i) => assert.ok(b.quaternion.angleTo(rest[i]) < 1e-6, `${name} left ${b.name} bent`));
     let puffs = 0;
     gear.nozzles((at, way) => { puffs++; assert.ok([at.x, at.y, at.z, way.x, way.y, way.z].every(Number.isFinite), `${name} has a trail from nowhere`); });
-    assert.ok(name === "balloons" || puffs > 0, `${name} leaves nothing behind`);
+    assert.ok(puffs > 0, `${name} leaves nothing behind`);
     // Light enough that nobody notices it being made.
     assert.ok(triangles(body) < 12000, `${name} has ${triangles(body)} triangles`);
     gear.dispose();
@@ -72,7 +71,7 @@ test("a pose points the bones where it says, and lets go again", () => {
 });
 
 test("every ride made of shapes has a seat, a shadow and a light body", () => {
-  for (const [name, make] of [["duck", duck], ["tub", tub], ["saucer", saucer]]) {
+  for (const [name, make] of [["duck", duck], ["tub", tub]]) {
     const d = make();
     assert.ok(["cross", "astride", "bench"].includes(d.sit), name);
     assert.ok(d.seat.every(Number.isFinite) && d.shadow.every((v) => v > 1 && v < 5), name);
@@ -84,56 +83,62 @@ test("every ride made of shapes has a seat, a shadow and a light body", () => {
     let blown = 0;
     for (let i = 0; i < 30; i++) d.move?.(0.016, i * 0.016, { x: 0, y: 0, z: 0, heading: 0, speed: 20, wheel: 0, slope: 0, high: 3, air: true, hovering: true, boost: false, rising: 0 }, () => blown++, false);
     assert.ok(Number.isFinite(d.sway?.(1, { speed: 20, air: false, hovering: false }) ?? 0), name);
-    assert.ok(name === "saucer" || blown > 0, `${name} leaves nothing behind`);
+    assert.ok(blown > 0, `${name} leaves nothing behind`);
   }
 });
 
-test("bikes roll on both wheels, pedal under power and coast with level pedals", () => {
-  for (const cargo of [false, true]) {
-    const d = bike(cargo), rear = d.body.getObjectByName("rear-wheel"), front = d.body.getObjectByName("front-wheel"), crank = d.body.getObjectByName("crank");
-    assert.ok(triangles(d.body) < 16000);
-    d.body.updateMatrixWorld(true);
-    for (const rim of [rear, front]) assert.ok(Math.abs(new THREE.Box3().setFromObject(rim).min.y) < 0.001);
-    const group = new THREE.Group(), rider = figure();
-    group.position.set(...d.seat);
-    group.add(rider);
-    const contact = (name) => rider.getObjectByName(name).getWorldPosition(new THREE.Vector3());
-    d.sit(rider, group);
-    const foot = contact("LeftFoot"), hand = contact("RightHand");
-    d.move(0.25, 0, { speed: 6, wheel: 0.3, pedaling: true });
-    d.sit(rider, group);
-    assert.ok(foot.distanceTo(contact("LeftFoot")) > 0.08 && hand.distanceTo(contact("RightHand")) > 0.01);
-    assert.equal(front.parent.rotation.y, 0.3);
-    assert.equal(front.rotation.x > rear.rotation.x, cargo);
-    const angle = crank.rotation.x, rolled = rear.rotation.x;
-    assert.ok(angle > 0);
-    d.move(0.25, 0.25, { speed: 5, wheel: 0, pedaling: false });
-    assert.ok(rear.rotation.x > rolled);
-    assert.equal(crank.rotation.x, angle);
-    assert.equal(crank.children[0].rotation.x, -angle);
-  }
+test("the bike rolls on both wheels, pedals under power and coasts with level pedals", () => {
+  const d = bike(), rear = d.body.getObjectByName("rear-wheel"), front = d.body.getObjectByName("front-wheel"), crank = d.body.getObjectByName("crank");
+  assert.ok(triangles(d.body) < 16000);
+  d.body.updateMatrixWorld(true);
+  for (const rim of [rear, front]) assert.ok(Math.abs(new THREE.Box3().setFromObject(rim).min.y) < 0.001);
+  const group = new THREE.Group(), rider = figure();
+  group.position.set(...d.seat);
+  group.add(rider);
+  const contact = (name) => rider.getObjectByName(name).getWorldPosition(new THREE.Vector3());
+  d.sit(rider, group);
+  const foot = contact("LeftFoot"), hand = contact("RightHand");
+  d.move(0.25, 0, { speed: 6, wheel: 0.3, pedaling: true });
+  d.sit(rider, group);
+  assert.ok(foot.distanceTo(contact("LeftFoot")) > 0.08 && hand.distanceTo(contact("RightHand")) > 0.01);
+  assert.equal(front.parent.rotation.y, 0.3);
+  assert.ok(front.rotation.x > rear.rotation.x, "the small wheel turns faster");
+  const angle = crank.rotation.x, rolled = rear.rotation.x;
+  assert.ok(angle > 0);
+  d.move(0.25, 0.25, { speed: 5, wheel: 0, pedaling: false });
+  assert.ok(rear.rotation.x > rolled);
+  assert.equal(crank.rotation.x, angle);
+  assert.equal(crank.children[0].rotation.x, -angle);
 });
 
 test("bike limits, braking and wheelbase apply even after a long boost", () => {
   const world = { push: () => false, floor: () => 0, ground: () => 0 };
-  const corners = ["bike", "cargo"].map((kind) => {
-    const drive = driveOf(world, kind), at = { x: 0, y: 0, z: 0 };
-    assert.ok(drive.radius < driveOf(world).radius);
-    const go = (gas, boost = false, steer = 0) => drive.step(at, 0, 0.05, { gas, boost, steer, air: false, rush: 1, gear: 3 });
-    for (let i = 0; i < 50; i++) go(1);
-    assert.equal(drive.along(0), 25 / 3.6);
-    for (let i = 0; i < 50; i++) go(1, true);
-    assert.equal(drive.along(0), 30 / 3.6);
-    go(0);
-    const coast = drive.along(0);
-    assert.ok(coast > 25 / 3.6 && coast < 30 / 3.6);
-    go(-1);
-    assert.ok(coast - drive.along(0) > 30 / 3.6 - coast);
-    for (let i = 0; i < 80; i++) go(-1);
-    assert.equal(drive.along(0), -4.5);
-    drive.set(50, 0);
-    assert.equal(drive.along(0), 30 / 3.6);
-    return Math.abs(go(0, false, 1));
-  });
-  assert.ok(corners[0] > corners[1] && corners[1] > 0);
+  const drive = driveOf(world, "bike"), at = { x: 0, y: 0, z: 0 };
+  assert.ok(drive.radius < driveOf(world).radius);
+  const go = (gas, boost = false, steer = 0) => drive.step(at, 0, 0.05, { gas, boost, steer, air: false, rush: 1, gear: 3 });
+  for (let i = 0; i < 50; i++) go(1);
+  assert.equal(drive.along(0), 25 / 3.6);
+  for (let i = 0; i < 50; i++) go(1, true);
+  assert.equal(drive.along(0), 30 / 3.6);
+  go(0);
+  const coast = drive.along(0);
+  assert.ok(coast > 25 / 3.6 && coast < 30 / 3.6);
+  go(-1);
+  assert.ok(coast - drive.along(0) > 30 / 3.6 - coast);
+  for (let i = 0; i < 80; i++) go(-1);
+  assert.equal(drive.along(0), -4.5);
+  drive.set(50, 0);
+  assert.equal(drive.along(0), 30 / 3.6);
+  assert.ok(Math.abs(go(0, false, 1)) > 0);
+});
+
+test("two people fit on the bike, and only the driver pedals", () => {
+  const d = bike(), person = figure(), group = new THREE.Group();
+  assert.equal(SEATS.bike, 1 + d.more.length);
+  assert.notEqual(d.along, d.sit);
+  // The second one sits on the deck, between the bars and the front wheel.
+  const [x, , z] = d.more[0];
+  assert.ok(x === 0 && z > d.seat[2] + 0.7 && z < 0.63);
+  group.position.set(...d.more[0]); group.add(person); group.updateMatrixWorld(true);
+  assert.ok(person.getObjectByName("Hips").getWorldPosition(new THREE.Vector3()).y > 0.3, "above the deck");
 });

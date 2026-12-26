@@ -1,0 +1,84 @@
+{
+  "id": "w1164635108",
+  "name": "Centric Sea Tower A",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 153,
+      "source": "https://www.skyscrapercenter.com/building/centric-sea-pattaya/18008",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1164635108",
+    "https://www.skyscrapercenter.com/building/centric-sea-pattaya/18008"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The set-back top 6 m for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9396249,
+          100.8882172
+        ],
+        [
+          12.9395878,
+          100.8883911
+        ],
+        [
+          12.9395267,
+          100.8883803
+        ],
+        [
+          12.9394885,
+          100.8885283
+        ],
+        [
+          12.939349,
+          100.8885006
+        ],
+        [
+          12.9394218,
+          100.8881717
+        ]
+      ],
+      "top": 147,
+      "windows": "separate",
+      "wall": "#6e7378",
+      "roofColor": "#b4b2ac"
+    },
+    {
+      "outline": [
+        [
+          12.9395749,
+          100.8882763
+        ],
+        [
+          12.9395526,
+          100.8883806
+        ],
+        [
+          12.9395159,
+          100.8883741
+        ],
+        [
+          12.939493,
+          100.8884629
+        ],
+        [
+          12.9394093,
+          100.8884463
+        ],
+        [
+          12.939453,
+          100.888249
+        ]
+      ],
+      "base": 147,
+      "top": 153,
+      "windows": "none",
+      "wall": "#6e7378",
+      "roofColor": "#a3a29d"
+    }
+  ]
+}

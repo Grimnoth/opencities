@@ -31,7 +31,7 @@ function picture(emoji: string) {
 }
 
 /** How high over someone's feet there is room for a bubble, in meters. */
-export const aboveHead = (way: Way) => ({ coupe: 1.7, bike: 2, cargo: 2, balloons: 4, bird: 3.2, cloud: 2.4, carpet: 2.2, duck: 2.5, tub: 2.3, saucer: 2.5 } as Partial<Record<Way, number>>)[way] ?? 1.8;
+export const aboveHead = (way: Way) => ({ coupe: 1.9, bike: 2, cloud: 2.4, carpet: 2.2, duck: 2.5, tub: 2.3 } as Partial<Record<Way, number>>)[way] ?? 1.8;
 
 /** Names and emoji are never hidden behind a building. */
 const over = () => new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: false });

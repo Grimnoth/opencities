@@ -1,0 +1,113 @@
+{
+  "id": "th/ayutthaya",
+  "name": "Ayutthaya",
+  "region": "Phra Nakhon Si Ayutthaya Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "大城市",
+      "region": "大城府"
+    },
+    "es": {
+      "name": "Phra Nakhon Si Ayutthaya",
+      "region": "Provincia de Phra Nakhon Si Ayutthaya"
+    },
+    "fr": {
+      "name": "Phra Nakhon Si Ayutthaya",
+      "region": "Phra Nakhon Si Ayutthaya"
+    },
+    "ja": {
+      "name": "アユタヤ自治体",
+      "region": "プラナコーンシーアユッタヤー県"
+    },
+    "de": {
+      "name": "Phra Nakhon Si Ayutthaya",
+      "region": "Ayutthaya"
+    },
+    "ru": {
+      "name": "Аюттхая",
+      "region": "Аюттхая"
+    },
+    "th": {
+      "name": "พระนครศรีอยุธยา",
+      "region": "จังหวัดพระนครศรีอยุธยา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.356,
+    100.567
+  ],
+  "reach": 5000,
+  "elevation": 5.9,
+  "population": 50830,
+  "populationSource": "https://www.openstreetmap.org/relation/10839539",
+  "qualifies": "Ayutthaya has about 50,830 people.",
+  "osm": "relation/10839539",
+  "wikidata": "Q203370",
+  "style": "ayutthaya",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "most": 30000,
+  "counts": {
+    "mapped": 53760,
+    "drawn": 30000,
+    "recorded": 1,
+    "floors": 31,
+    "guessed": 29968,
+    "sections": 673,
+    "bridges": 154,
+    "trees": 47884,
+    "mappedTrees": 2379,
+    "joined": 47393,
+    "blocks": 28112
+  },
+  "relief": 10,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      14.343,
+      100.5422
+    ],
+    "facing": 290,
+    "distance": 420,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      14.3438,
+      100.5436
+    ],
+    "facing": 245
+  },
+  "landmarks": [
+    {"id":"w803322818","name":"Wat Chai Watthanaram","wikidata":"Q2063779","names":{"zh":"柴瓦塔那兰寺","es":"Wat Chaiwatthanaram","fr":"Wat Chai Watthanaram","ja":"ワット・チャイワッタナーラーム","de":"Wat Chai Watthanaram","pt":"Wat Chaiwatthanaram","it":"Wat Chaiwatthanaram","ko":"왓 차이왓타나람","pl":"Wat Chai Watthanaram","ru":"Ват Чайваттханарам","vi":"Wat Chaiwatthanaram","th":"วัดไชยวัฒนาราม"}},
+    {"id":"w799767017","name":"Wat Phra Si Sanphet","wikidata":"Q781931","also":["w799767016","w799767018"],"names":{"zh":"帕西讪佩寺","es":"Wat Phra Sri Sanphet","fr":"Wat Phra Si Sanphet","ja":"ワット・プラシーサンペット","de":"Wat Phra Si Sanphet","pt":"Wat Phra Si Sanphet","it":"Wat Phra Si Sanphet","ko":"왓 프라씨싼펫","pl":"Wat Phra Si Sanphet","ru":"Пхра-Сисанпхет","id":"Wat Phra Si Sanphet","vi":"Wat Pra Sri Sanphet","th":"วัดพระศรีสรรเพชญ์"}},
+    {"id":"w800426776","name":"Wat Mahathat","wikidata":"Q660585","names":{"zh":"玛哈他寺","es":"Wat Mahathat","fr":"Wat Mahathat","ja":"ワット・マハータート","de":"Wat Mahathat","it":"Wat Mahathat","ko":"왓 마하탓","pl":"Wat Mahathat","ru":"Ват Махатхат","vi":"Wat Mahathat","th":"วัดมหาธาตุ"}},
+    {"id":"w737820393","name":"Wat Yai Chai Mongkhon","wikidata":"Q2552414","names":{"zh":"雅查蒙空寺","fr":"Wat Yai Chai Mongkon","ja":"ワット・ヤイチャイモンコン","de":"Wat Yai Chai Mongkon","ko":"왓 야이차이몽콘","vi":"Wat Yai Chaimongkhon","th":"วัดใหญ่ชัยมงคล"}},
+    {"id":"w755390948","name":"Wat Phra Ram","wikidata":"Q2552349","names":{"zh":"帕兰寺","ja":"ワット・プララーム","de":"Wat Phra Ram","ru":"Пхра-Рам","th":"วัดพระราม"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ]
+}

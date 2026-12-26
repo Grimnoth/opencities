@@ -20,10 +20,10 @@ export type Drive = ReturnType<typeof driveOf>;
 
 /** How a ride moves: it grips the road, slides along walls, and keeps its speed through a jump. */
 export function driveOf(world: World, ride?: RideName) {
-  const cargo = ride === "cargo", cycling = ride === "bike" || cargo;
-  const ENDS = cargo ? [0.92, 0.46, 0, -0.46, -0.92] : cycling ? [0.58, 0, -0.58] : [1.45, 0, -1.45];
+  const cycling = ride === "bike";
+  const ENDS = cycling ? [0.92, 0.46, 0, -0.46, -0.92] : [1.45, 0, -1.45];
   const WIDE = cycling ? 0.36 : 0.95, TALL = cycling ? 1.9 : 1.4;
-  const base = cargo ? 1.845 : cycling ? 1.16 : 2.76, reach = cycling ? ENDS[0] : 2;
+  const base = cycling ? 1.845 : 2.76, reach = cycling ? ENDS[0] : 2;
   let vx = 0, vz = 0, wheel = 0;
   const spot = { x: 0, y: 0, z: 0 };
   /** Moves the whole length of the car out of any wall. Returns false when there is no room. */
@@ -55,7 +55,7 @@ export function driveOf(world: World, ride?: RideName) {
     return null;
   };
   return {
-    settle, cycling, ends: ENDS, radius: WIDE, half: cycling ? ENDS[0] : 1.4, chase: cargo ? 6.2 : 4.8,
+    settle, cycling, ends: ENDS, radius: WIDE, half: cycling ? ENDS[0] : 1.4,
     /** Speed along a heading, in meters per second. */
     along: (heading: number) => vx * Math.sin(heading) + vz * Math.cos(heading),
     set(speed: number, heading: number) { if (cycling) speed = Math.max(-4.5, Math.min(30 / 3.6, speed)); vx = Math.sin(heading) * speed; vz = Math.cos(heading) * speed; },

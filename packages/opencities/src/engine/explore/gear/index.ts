@@ -1,9 +1,6 @@
 import type * as THREE from "three";
-import type { GearName } from "../kit.ts";
+import type { Worn } from "../kit.ts";
 import { jetpackOf } from "../jetpack.ts";
-import { balloonsOf } from "./balloons.ts";
-import { birdOf } from "./bird.ts";
-import { broomOf } from "./broom.ts";
 import { cloudOf } from "./cloud.ts";
 
 /** `up` goes from 0 on the ground to 1 in the air, and `pace` from 0 standing to 1 running. */
@@ -24,6 +21,6 @@ export type Gear = {
   trail?: { color: [number, number, number]; big: number; fast: number; many: number };
 };
 
-const MAKERS: Record<GearName, (body: THREE.Object3D) => Gear> = { jetpack: jetpackOf, balloons: balloonsOf, bird: birdOf, broom: broomOf, cloud: cloudOf };
+const MAKERS: Record<Worn, (body: THREE.Object3D) => Gear> = { jetpack: jetpackOf, cloud: cloudOf };
 /** Call it while the body still rests as it was loaded. */
-export const gearOf = (name: GearName, body: THREE.Object3D): Gear => MAKERS[name](body);
+export const gearOf = (name: Worn, body: THREE.Object3D): Gear => MAKERS[name](body);

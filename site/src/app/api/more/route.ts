@@ -14,7 +14,7 @@ const DAILY = Number(process.env.EXA_DAILY ?? 2000), DAY = 86400;
 /** Raise it when the question or the checks change, so old answers aren't used. */
 const VERSION = 7;
 /** The language of a country, for what its people call a city. */
-const SPOKEN: Record<string, string> = { fr: "fr", jp: "ja", de: "de", it: "it", es: "es", mx: "es", ar: "es", br: "pt", kr: "ko", cn: "zh", np: "ne" };
+const SPOKEN: Record<string, string> = { fr: "fr", jp: "ja", de: "de", it: "it", es: "es", mx: "es", ar: "es", br: "pt", kr: "ko", cn: "zh", np: "ne", th: "th" };
 /** What Wikidata calls a building today, in English and in the language of its country. */
 async function namesFor(id: string | undefined, country: string, had?: string) {
   if (!/^Q\d+$/.test(id ?? "")) return [];
@@ -26,7 +26,7 @@ async function namesFor(id: string | undefined, country: string, had?: string) {
 }
 const said = (f: Found) => Boolean(f.about || f.surprise || f.story), keep = (f: Found) => (said(f) || f.inside.length ? 365 : 30) * DAY;
 type Known = { name?: string; kind?: Wild; wikidata?: string; website?: string };
-const read = async <T>(path: string) => JSON.parse(await readFile(join(process.cwd(), "public/places", path), "utf8")) as T;
+const read = async <T>(path: string) => JSON.parse(await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "public/places", path), "utf8")) as T;
 const no = (status: number) => new Response(null, { status, headers: { "Cache-Control": "no-store" } });
 
 export async function GET(request: Request) {

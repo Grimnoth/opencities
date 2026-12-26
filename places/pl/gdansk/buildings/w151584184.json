@@ -1,0 +1,22 @@
+{
+  "id": "w151584184",
+  "name": "Former Northern Shipyard offices",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 31.6,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/151584184",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map drew one block of seven floors. It is a long bent tower on a wide low base. The tower's edge is at 28.6 m, and frames on its roof reach 31.6 m, which are left out.",
+  "sections": [
+    {"outline":[[54.3715216,18.6346193],[54.3718038,18.6353296],[54.3725307,18.6344823],[54.3722485,18.633772]],"top":9.6,"windows":"bands"},
+    {"outline":[[54.3720702,18.6340897],[54.3721714,18.6343443],[54.3723757,18.634106],[54.3722746,18.6338514]],"base":9.6,"top":12.9,"windows":"none"},
+    {"outline":[[54.371522,18.634779],[54.3715974,18.6349686],[54.371914,18.6345996],[54.3719666,18.634732],[54.3720074,18.6346843],[54.3720727,18.6348485],[54.3725253,18.634321],[54.3724525,18.6341377],[54.3721002,18.6345483],[54.3719798,18.6342453]],"top":28.6,"windows":"bands"}
+  ]
+}

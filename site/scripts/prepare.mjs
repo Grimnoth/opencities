@@ -13,6 +13,7 @@ import { STREAMED } from "../../packages/opencities/src/streamed.mjs";
 import { PHOTO_BANDS } from "../../packages/opencities/src/engine/scenery-format.mjs";
 import { shareDecks } from "./shared-decks.mjs";
 import { prepareScenery } from "./scenery.mjs";
+import { sendMaps } from "./maps.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), ".."), root = join(site, ".."), from = join(root, "places");
 const preview = process.argv.includes("--bay"), example = join(root, "examples/bay");
@@ -53,8 +54,8 @@ if (preview) for (const file of [join(example, "index.html"), join(example, "tri
 rmSync(preview ? output : to, { recursive: true, force: true });
 mkdirSync(to, { recursive: true });
 // The viewer's own code divides a map into squares, so the site and the viewer always agree.
-const { outputFiles: [engine] } = await build({ stdin: { contents: 'export { cut } from "./squares.ts"; export { smallOnes } from "./heavy.ts"; export { pack } from "./pack.ts"; export { applyEdits, howKnown, flatten } from "./data.ts"; export { STYLES } from "./styles.ts";', resolveDir: join(site, "../packages/opencities/src/engine"), loader: "ts" }, bundle: true, format: "esm", platform: "node", write: false });
-const { cut, smallOnes, pack, applyEdits, howKnown, flatten, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(engine.contents).toString("base64")}`);
+const { outputFiles: [engine] } = await build({ stdin: { contents: 'export { cut } from "./squares.ts"; export { smallOnes } from "./heavy.ts"; export { pack, packRows } from "./pack.ts"; export { applyEdits, howKnown, flatten } from "./data.ts"; export { STYLES } from "./styles.ts";', resolveDir: join(site, "../packages/opencities/src/engine"), loader: "ts" }, bundle: true, format: "esm", platform: "node", write: false });
+const { cut, smallOnes, pack, packRows, applyEdits, howKnown, flatten, STYLES } = await import(`data:text/javascript;base64,${Buffer.from(engine.contents).toString("base64")}`);
 const integrity = (data) => `sha256-${createHash("sha256").update(data).digest("base64")}`;
 const list = [], credits = {}, works = {};
 // GitHub usernames ignore capitals, so the same person always lands on one line.
@@ -75,7 +76,7 @@ for (const [id, folder] of source) {
   const place = json(join(folder, "place.json")), target = join(to, id);
   if (place.preferred !== undefined && (!isLink(id) || !validOutline(place.preferred, place.center))) throw new Error(`${id} can only use preferred on a link with a simple outline of [latitude, longitude] points`);
   if (preview && place.id !== id) throw new Error(`Expected Bay preview place ${id}, found ${place.id}`);
-  cpSync(folder, target, { recursive: true, filter: (f) => !/\/(buildings|businesses|bridges|models|about\.json|border\.json)$/.test(f) });
+  cpSync(folder, target, { recursive: true, filter: (f) => !/\/(buildings|businesses|bridges|models|about\.json|border\.json|SOURCES\.md|LESSONS\.md)$/.test(f) });
   const read = (kind) => (existsSync(join(folder, kind)) ? readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json")).map((f) => json(join(folder, kind, f))) : []);
   // What each contributed file is called, so a pull request's certificate can name what it changed.
   for (const kind of ["buildings", "bridges", "businesses", "models"]) if (existsSync(join(folder, kind))) for (const f of readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json"))) { const x = json(join(folder, kind, f)); works[`${place.id}/${kind}/${f.slice(0, -5)}`] = { name: x.name, id: kind === "models" ? x.building : x.id ?? f, size: x.faces?.reduce((n, q) => n + q.length, 0) ?? x.sections?.length ?? 0 }; }
@@ -94,8 +95,10 @@ for (const [id, folder] of source) {
   writeFileSync(join(target, "edits-light.json"), JSON.stringify({ ...edits, buildings: Object.fromEntries(Object.entries(edits.buildings).map(([k, { sections, ...b }]) => [k, b])) }));
   // A road through a hill, or a square below the street: latitude, longitude and meters above the sea at each corner.
   if ((place.tunnels || place.pits) && !preview) {
-    const [lat, lon] = place.center, low = zeroOf(data.hills, place), spot = ([a, b, up]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - a) * 111320, ...(up === undefined ? [] : [up - low])];
+    const [lat, lon] = place.center, low = zeroOf(data.hills, place), spot = ([a, b, up]) => [(b - lon) * 111320 * Math.cos(lat * Math.PI / 180), (lat - a) * 111320, ...(up === undefined ? [] : [up - low])].map((v) => Math.round(v * 1000) / 1000);
     if (place.pits) data.hills.pits = place.pits.map(({ edge, floor }) => ({ edge: edge.map(spot), floor: floor.map((f) => f.map(spot)) }));
+    // The map's own file has them now, so the first file stays small.
+    delete place.pits;
     if (place.tunnels) data.hills.tunnels = place.tunnels.map(({ from, to, ...rest }) => ({ from: spot(from), to: spot(to), ...rest }));
   }
   // The map in squares, so the first view opens before the rest arrives.
@@ -111,10 +114,14 @@ for (const [id, folder] of source) {
   }
   const baseText = JSON.stringify(base), hash = createHash("sha256");
   // Pages still open from before a new version read `base`. Everyone else reads the smaller copy.
-  const files = [["base", baseText], ...(stream ? [] : [["base-packed", JSON.stringify(pack(base))]]), ...spots.map((spot) => {
+  const files = [["base", baseText], ...(stream ? [] : [["base-packed", JSON.stringify(pack(base))]]), ...spots.flatMap((spot) => {
     const text = JSON.stringify(rows.get(spot.key));
-    if (stream) spot.integrity = integrity(text);
-    return [spot.key, text];
+    if (stream) { spot.integrity = integrity(text); return [[spot.key, text]]; }
+    // Pages still open from before a new version read the first file. The second is kept only where it is clearly smaller.
+    const less = JSON.stringify(packRows(rows.get(spot.key)));
+    if (less.length > text.length - 4000) return [[spot.key, text]];
+    spot.packed = true;
+    return [[spot.key, text], [`${spot.key}-packed`, less]];
   // Every section of a very detailed building, for people who come close.
   }), ...[...details].map(([id, parts]) => [id, JSON.stringify(parts)]), ...later];
   for (const [name, text] of files) hash.update(name).update(text);
@@ -165,6 +172,7 @@ if (!preview) {
   }
   writeFileSync(join(to, "credits.json"), JSON.stringify(Object.values(credits)));
   writeFileSync(join(to, "works.json"), JSON.stringify(works));
+  await sendMaps(to, source.map(([id]) => id).filter((id) => existsSync(join(to, id, "place.json"))));
 }
 // Walking is in files of its own, so a site that only shows a map never downloads it.
 if (!preview) rmSync(join(output, "viewer"), { recursive: true, force: true });

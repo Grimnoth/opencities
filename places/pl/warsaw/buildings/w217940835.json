@@ -1,0 +1,39 @@
+{
+  "id": "w217940835",
+  "name": "Waterworks and Sewerage Museum",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 17,
+      "source": "https://api.openstreetmap.org/api/0.6/way/217940835/full.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/217940835",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1465_gml.zip",
+    "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/",
+    "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMPT/GRID1/WCS/DigitalSurfaceModel?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DSM_PL-EVRF2007-NH&CRS=EPSG%3A2180&BBOX=636135,485924,636241,486016&WIDTH=212&HEIGHT=184&FORMAT=image%2Fx-aaigrid",
+    "https://mapy.geoportal.gov.pl/wss/service/PZGIK/NMT/GRID1/WCS/DigitalTerrainModel?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=DTM_PL-EVRF2007-NH&CRS=EPSG%3A2180&BBOX=636135,485924,636241,486016&WIDTH=106&HEIGHT=92&FORMAT=image%2Fx-aaigrid",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD1/2024/14/1465.zip",
+    "https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&FORMAT=image%2Fjpeg&WIDTH=1060&HEIGHT=920&BBOX=636135%2C485924%2C636241%2C486016&SRS=EPSG%3A2180",
+    "https://commons.wikimedia.org/wiki/File:Budynek_techniczny_nr_2_Muzeum_Wodoci%C4%85g%C3%B3w_i_Kanalizacji_w_Warszawie.jpg",
+    "https://commons.wikimedia.org/wiki/File:Warsaw_Lindley_Filters_2016_P02_technical_building_No_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Warsaw_Lindley_Filters_2016_P03_technical_building_No_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Warsaw_Lindley_Filters_2016_P04_technical_building_No_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Warsaw_Lindley_Filters_2016_P05_technical_building_No_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lindley_Filters_Warsaw_waterworks_aerial_Toni_Klemm_2025_2500px.jpg"
+  ],
+  "notes": "LoD2 roof planes (2012 source; dataset state 2017) are aligned to NMPT/NMT grids with a 0.43 m horizontal registration term. Connected groups use median vertical offsets (+0.36 m naves, +0.28 m rear hall, +0.17 m south wing), preserving shared edges; tops use the engine's mean ground at section corners. OSM's rounded 17 m is retained and the separate water tower excluded. Colors follow Commons photos; arches, stone base, finials and exact window spacing are not separately modeled.",
+  "sections": [
+    {"outline":[[52.2230046,20.9946486],[52.2230531,20.9947439],[52.2230616,20.9945763]],"top":16.42,"roof":"slope","roofHeight":3.2,"slopeToward":8,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2227856,20.9944126],[52.2230014,20.9944419],[52.2230073,20.9943231],[52.2227912,20.9942938]],"top":11.38,"roof":"slope","roofHeight":4.8,"slopeToward":273,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2227968,20.9941747],[52.2230131,20.9942043],[52.2230188,20.9940861],[52.2228023,20.9940578]],"top":11.39,"roof":"slope","roofHeight":4.77,"slopeToward":273,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2227912,20.9942938],[52.2230073,20.9943231],[52.2230131,20.9942043],[52.2227968,20.9941747]],"top":11.39,"roof":"slope","roofHeight":4.81,"slopeToward":93,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2229038,20.9946347],[52.2228575,20.9945362],[52.2228519,20.994718]],"top":16.5,"roof":"slope","roofHeight":3.17,"slopeToward":182,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2227929,20.9945313],[52.2227844,20.9947094],[52.2228519,20.994718],[52.2228575,20.9945362]],"top":7.95,"roof":"slope","roofHeight":0.5,"slopeToward":166,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2229963,20.9945467],[52.2230014,20.9944419],[52.2227856,20.9944126],[52.22278,20.9945303],[52.2227929,20.9945313],[52.2228575,20.9945362]],"top":11.38,"roof":"slope","roofHeight":4.67,"slopeToward":93,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2229963,20.9945467],[52.2228575,20.9945362],[52.2229038,20.9946347],[52.2230046,20.9946486],[52.2230616,20.9945763],[52.2230625,20.9945564]],"top":16.5,"roof":"slope","roofHeight":3.55,"slopeToward":274,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"},
+    {"outline":[[52.2230531,20.9947439],[52.2230046,20.9946486],[52.2229038,20.9946347],[52.2228519,20.994718]],"top":16.5,"roof":"slope","roofHeight":3.28,"slopeToward":92,"windows":"separate","wall":"#a66450","roofColor":"#464b4f"}
+  ]
+}

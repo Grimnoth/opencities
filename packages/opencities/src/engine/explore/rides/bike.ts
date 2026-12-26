@@ -24,16 +24,16 @@ function reach(a: THREE.Object3D, b: THREE.Object3D, c: THREE.Object3D, target: 
   turn(b, c.getWorldPosition(end).sub(elbow), target.sub(elbow));
 }
 
-/** The Copenhagen Twin city bike and low-deck, front-loading cargo bike.
- * Measurements in metres, with the smaller cargo wheel out in front. */
-export function bike(cargo: boolean): Design {
-  const body = new THREE.Group(), paint = cargo ? 0xffd000 : 0x0078e8;
-  const rear = cargo ? -0.92 : -0.58, front = cargo ? 0.925 : 0.58;
-  const backRadius = cargo ? 0.332 : 0.38, frontRadius = cargo ? 0.248 : 0.38;
-  const saddle = vec(0, cargo ? 0.818 : 0.855, cargo ? -0.712 : -0.28);
-  const hub = cargo ? vec(0, 0.279, -0.542) : vec(0, 0.34, -0.145);
-  const arm = cargo ? 0.146 : 0.16;
-  const stem = cargo ? -0.115 : 0.34, grip = cargo ? 0.28 : 0.23;
+/** The Copenhagen Twin front-loading cargo bike. Someone who comes along sits on its low deck.
+ * Measurements in metres, with the smaller wheel out in front. */
+export function bike(): Design {
+  const body = new THREE.Group(), paint = 0xffd000;
+  const rear = -0.92, front = 0.925;
+  const backRadius = 0.332, frontRadius = 0.248;
+  const saddle = vec(0, 0.818, -0.712);
+  const hub = vec(0, 0.279, -0.542);
+  const arm = 0.146;
+  const stem = -0.115, grip = 0.28;
   const frame = shapesOf(), fork = new THREE.Group(), bars = new THREE.Group(), crank = new THREE.Group();
   fork.position.set(0, frontRadius, front);
   bars.position.set(0, 1.02, stem);
@@ -63,33 +63,25 @@ export function bike(cargo: boolean): Design {
   frame.add(ball(0.102, 0.042, 0.147, 0, saddle.y, saddle.z, 12), rubber);
   frame.add(ball(0.044, 0.03, 0.032, 0, saddle.y - 0.075, saddle.z - 0.07, 8), 0xf13921);
   tube(crown, bars.position, 0.021, alloy);
-  if (cargo) {
-    frame.add(new THREE.BoxGeometry(0.4, 0.046, 0.67).translate(0, 0.25, 0.295), dark);
-    for (let i = 0; i < 9; i++) frame.add(new THREE.BoxGeometry(0.35, 0.006, 0.012).translate(0, 0.275, i * 0.074), 0x50545c);
-    tube(hub, vec(0, 0.22, stem), 0.042);
-    tube(vec(0, 0.22, stem), crown, 0.048);
-    tube(post, vec(0, 0.34, stem), 0.035);
-    tube(vec(0, 0.22, stem), vec(0, 0.22, 0.63), 0.045);
-    tube(vec(0, 0.22, 0.63), vec(0, 0.59, 0.81), 0.039);
-    tube(vec(0.215, 0.2, stem), vec(0.16, 0.25, 0.88), 0.012, rubber);
-  } else {
-    tube(post, crown);
-    tube(hub, vec(0, 0.65, stem + 0.05), 0.03);
-    tube(crown, vec(0, 0.65, stem + 0.05), 0.032);
-  }
+  frame.add(new THREE.BoxGeometry(0.4, 0.046, 0.67).translate(0, 0.25, 0.295), dark);
+  for (let i = 0; i < 9; i++) frame.add(new THREE.BoxGeometry(0.35, 0.006, 0.012).translate(0, 0.275, i * 0.074), 0x50545c);
+  tube(hub, vec(0, 0.22, stem), 0.042);
+  tube(vec(0, 0.22, stem), crown, 0.048);
+  tube(post, vec(0, 0.34, stem), 0.035);
+  tube(vec(0, 0.22, stem), vec(0, 0.22, 0.63), 0.045);
+  tube(vec(0, 0.22, 0.63), vec(0, 0.59, 0.81), 0.039);
+  tube(vec(0.215, 0.2, stem), vec(0.16, 0.25, 0.88), 0.012, rubber);
   const arms = shapesOf(), handle = shapesOf(), steering = shapesOf();
   const pedals: THREE.Mesh[] = [], hands: THREE.Vector3[] = [];
   for (const sign of [1, -1]) {
     const tail = vec(sign * 0.068, backRadius, rear);
     tube(tail, post, 0.014);
     tube(tail, hub, 0.016);
-    if (cargo) {
-      tube(vec(0, 0.54, stem), vec(sign * 0.21, 0.24, -0.04), 0.026);
-      tube(vec(sign * 0.21, 0.24, -0.04), vec(sign * 0.21, 0.24, 0.63), 0.029);
-      tube(vec(sign * 0.21, 0.24, 0.63), vec(0, 0.59, 0.81), 0.026);
-    }
-    const top = cargo ? vec(0, 0.342, -0.115) : vec(0, 0.27, -0.19);
-    steering.add(rod(vec(sign * 0.064, 0, 0), top, 0.019, 8), cargo ? paint : alloy);
+    tube(vec(0, 0.54, stem), vec(sign * 0.21, 0.24, -0.04), 0.026);
+    tube(vec(sign * 0.21, 0.24, -0.04), vec(sign * 0.21, 0.24, 0.63), 0.029);
+    tube(vec(sign * 0.21, 0.24, 0.63), vec(0, 0.59, 0.81), 0.026);
+    const top = vec(0, 0.342, -0.115);
+    steering.add(rod(vec(sign * 0.064, 0, 0), top, 0.019, 8), paint);
     const hand = vec(sign * grip, 0.033, -0.035);
     hands.push(hand);
     handle.add(rod(vec(0, 0, 0), vec(sign * grip, 0.033, 0.075), 0.016), alloy);
@@ -102,7 +94,7 @@ export function bike(cargo: boolean): Design {
     crank.add(pedal);
     pedals.push(pedal);
   }
-  steering.add(ball(0.045, 0.045, 0.055, 0, cargo ? 0.31 : 0.33, -0.06, 8), 0xfff3c1);
+  steering.add(ball(0.045, 0.045, 0.055, 0, 0.31, -0.06, 8), 0xfff3c1);
   frame.add(new THREE.CylinderGeometry(0.094, 0.094, 0.024, 20).rotateZ(Math.PI / 2).translate(-0.078, hub.y, hub.z), dark);
   for (const d of [-1, 1]) tube(vec(-0.078, backRadius + d * 0.04, rear), vec(-0.078, hub.y + d * 0.09, hub.z), 0.008, dark);
   crank.add(arms.mesh(10));
@@ -113,8 +105,9 @@ export function bike(cargo: boolean): Design {
   // Contact targets live on the moving bars and pedals. The avatar restores
   // its animation pose before every step, including the first one on foot.
   return {
-    body, float: 0, bob: 0, lean: 0, shadow: [0.85, cargo ? 2.55 : 2.18],
+    body, float: 0, bob: 0, lean: 0, shadow: [0.85, 2.55],
     seat: [0, saddle.y - 0.64, saddle.z],
+    more: [[0, -0.27, 0.2]], along: "cross",
     sit(person, group) {
       const rotation = group.getWorldQuaternion(new THREE.Quaternion());
       // Bend from the waist while keeping the eyes on the road.
