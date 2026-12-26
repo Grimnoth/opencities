@@ -3,7 +3,12 @@
   "name": "Doi Inthanon",
   "region": "Chiang Mai Province",
   "country": "Thailand",
-  "names": {},
+  "names": {
+    "th": {
+      "name": "อุทยานแห่งชาติดอยอินทนนท์",
+      "region": "จังหวัดเชียงใหม่"
+    }
+  },
   "kind": "park",
   "center": [
     18.517,
@@ -54,7 +59,7 @@
   "landmarks": [
     {"id":"w192575495","name":"King's Pagoda"},
     {"id":"w24253060","name":"Queen's Pagoda"},
-    {"id":"n1268227488","name":"Wachirathan Waterfall","wikidata":"Q16902804","names":{}},
+    {"id":"n1268227488","name":"Wachirathan Waterfall","wikidata":"Q16902804","names":{"th":"น้ำตกวชิรธาร"}},
     {"id":"n2262154851","name":"Mae Ya Waterfall"},
     {"id":"n2685095263","name":"Doi Inthanon Summit Shrine"}
   ],
