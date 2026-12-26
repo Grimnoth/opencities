@@ -1,0 +1,22 @@
+{
+  "id": "w76510934",
+  "name": "UOB Plaza Bangkok",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 169.7,
+      "source": "https://www.skyscrapercenter.com/building/united-overseas-bank-head-office/40889",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/76510934",
+    "https://www.skyscrapercenter.com/building/united-overseas-bank-head-office/40889"
+  ],
+  "notes": "The sections are the map's, with everything above 30 m stretched so that the tallest one has the height in the source. The heights of the lower ones, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7295286, 100.5698681], [13.729286, 100.5697386], [13.729012, 100.5702843], [13.7292995, 100.5704045], [13.729313, 100.5703675], [13.7294477, 100.5700577]], "top": 164.7, "windows": "glass", "wall": "#9aabb3", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7294583, 100.5699271], [13.7292837, 100.5698338], [13.7290864, 100.5702267], [13.7292934, 100.5703133], [13.7293031, 100.5702866], [13.7294001, 100.5700636]], "base": 164.7, "top": 169.7, "windows": "none", "wall": "#9aabb3", "roofColor": "#9b9d9b"},
+    {"outline": [[13.729313, 100.5703675], [13.7295196, 100.5705016], [13.7297037, 100.5702057], [13.7294477, 100.5700577]], "top": 17.5, "windows": "glass", "wall": "#9aabb3", "roofColor": "#a9aaa6"}
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "w534769012",
+  "name": "Magnolias Ratchadamri Boulevard and Waldorf Astoria Bangkok",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 242,
+      "source": "https://www.skyscrapercenter.com/building/waldorf-astoria-magnolias-ratchaprasong/13169",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/534769012",
+    "https://www.skyscrapercenter.com/building/waldorf-astoria-magnolias-ratchaprasong/13169"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7425809, 100.5402663], [13.7425338, 100.5405249], [13.7425426, 100.5407555], [13.7425142, 100.5409567], [13.7424852, 100.5410092], [13.7424093, 100.5410449], [13.7423359, 100.5410369], [13.7422732, 100.5409849], [13.7422573, 100.5408743], [13.7423006, 100.5406764], [13.7423431, 100.5406055], [13.7424166, 100.5402534], [13.7424269, 100.5402379], [13.7424413, 100.5402313], [13.7425589, 100.5402328], [13.7425757, 100.5402421]], "top": 237, "windows": "bands", "wall": "#e6e3dc", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7425383, 100.5403785], [13.7425044, 100.5405647], [13.7425107, 100.5407307], [13.7424903, 100.5408756], [13.7424694, 100.5409134], [13.7424148, 100.5409391], [13.7423619, 100.5409333], [13.7423168, 100.5408959], [13.7423053, 100.5408162], [13.7423365, 100.5406738], [13.7423671, 100.5406227], [13.74242, 100.5403692], [13.7424274, 100.540358], [13.7424378, 100.5403533], [13.7425225, 100.5403544], [13.7425346, 100.5403611]], "base": 237, "top": 242, "windows": "none", "wall": "#e6e3dc", "roofColor": "#9b9d9b"}
+  ]
+}

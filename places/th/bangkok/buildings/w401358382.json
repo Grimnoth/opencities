@@ -1,0 +1,21 @@
+{
+  "id": "w401358382",
+  "name": "The Esse Asoke",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 236.8,
+      "source": "https://www.skyscrapercenter.com/building/the-esse-asoke/28590",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/401358382",
+    "https://www.skyscrapercenter.com/building/the-esse-asoke/28590"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7433832, 100.5610746], [13.7432788, 100.5616848], [13.7430266, 100.5616391], [13.743131, 100.5610289]], "top": 231.8, "windows": "glass", "wall": "#a7a196", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7433333, 100.5611536], [13.7432581, 100.561593], [13.7430765, 100.5615601], [13.7431517, 100.5611207]], "base": 231.8, "top": 236.8, "windows": "none", "wall": "#a7a196", "roofColor": "#9b9d9b"}
+  ]
+}

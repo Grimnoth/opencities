@@ -1,0 +1,22 @@
+{
+  "id": "w406451998",
+  "name": "Baiyoke Tower I",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 151,
+      "source": "https://www.skyscrapercenter.com/building/baiyoke-tower-i/3924",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/406451998",
+    "https://www.skyscrapercenter.com/building/baiyoke-tower-i/3924"
+  ],
+  "notes": "The sections are the map's, with everything above 30 m stretched so that the tallest one has the height in the source. The heights of the lower ones, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7529026, 100.5396961], [13.7528757, 100.5397747], [13.7529925, 100.5398163], [13.7530194, 100.5397377], [13.7530958, 100.5397655], [13.7531362, 100.5396591], [13.7530553, 100.5396314], [13.7530823, 100.5395528], [13.75297, 100.5395111], [13.752943, 100.5395898], [13.7528667, 100.539562], [13.7528308, 100.5396684]], "base": 30.73, "top": 146.0, "windows": "separate", "wall": "#d9c2a4", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7529246, 100.5396873], [13.7529052, 100.5397439], [13.7529893, 100.5397738], [13.7530087, 100.5397172], [13.7530637, 100.5397372], [13.7530928, 100.5396606], [13.7530346, 100.5396407], [13.753054, 100.5395841], [13.7529731, 100.5395541], [13.7529537, 100.5396107], [13.7528987, 100.5395907], [13.7528729, 100.5396673]], "base": 146.0, "top": 151.0, "windows": "none", "wall": "#d9c2a4", "roofColor": "#9b9d9b"},
+    {"outline": [[13.7530823, 100.5398487], [13.7533158, 100.5391551], [13.7530329, 100.5390487], [13.7527993, 100.539747]], "top": 31.46, "windows": "separate", "wall": "#d9c2a4", "roofColor": "#a9aaa6"}
+  ]
+}
