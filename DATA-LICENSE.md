@@ -6,7 +6,7 @@ City data is made available under the [Open Database License 1.0 (ODbL)](https:/
 
 In short, you can use it for anything, including commercial work, if you:
 
-- **Credit it.** Show "© OpenStreetMap contributors" linked to openstreetmap.org/copyright, "OpenCities", and the other sources listed in that place's `place.json`. The viewer does this for you.
+- **Credit it.** Show "© OpenStreetMap contributors" linked to openstreetmap.org/copyright, "OpenCities", and the other sources listed in that place's `place.json`. The viewer does this for you. [ATTRIBUTION.md](ATTRIBUTION.md) has a credit to copy.
 - **Share improvements.** If you publish an improved version of the data, share it under the ODbL too. Your own app and images made from the map stay yours.
 
 This summary is not the license. Please read the full text.
