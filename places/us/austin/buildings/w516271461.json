@@ -1,0 +1,143 @@
+{
+ "id": "w516271461",
+ "name": "The Independent",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 211.4,
+   "source": "https://www.skyscrapercenter.com/building/x/19364",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/516271461",
+  "https://commons.wikimedia.org/wiki/File:The_Independent_Austin_Texas_NE_Corner_2020.jpg"
+ ],
+ "notes": "The tower was built after most of the laser scan was made. The outline is from OpenStreetMap and the top uses the published height. The heights where its four stacked parts shift, and how far they shift, are estimated from a photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2676656,
+     -97.7514289
+    ],
+    [
+     30.2675579,
+     -97.751044
+    ],
+    [
+     30.2679396,
+     -97.7509036
+    ],
+    [
+     30.2680474,
+     -97.7512937
+    ]
+   ],
+   "top": 52,
+   "wall": "#8fb0c6",
+   "roofColor": "#d9d6cc",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.2676696,
+     -97.7514191
+    ],
+    [
+     30.267574,
+     -97.7510723
+    ],
+    [
+     30.2679549,
+     -97.7509316
+    ],
+    [
+     30.2680504,
+     -97.7512784
+    ]
+   ],
+   "base": 51.5,
+   "top": 96,
+   "wall": "#8fb0c6",
+   "roofColor": "#d9d6cc",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.267657,
+     -97.7514074
+    ],
+    [
+     30.2675505,
+     -97.751021
+    ],
+    [
+     30.2679184,
+     -97.750885
+    ],
+    [
+     30.268025,
+     -97.7512714
+    ]
+   ],
+   "base": 95.5,
+   "top": 166,
+   "wall": "#8fb0c6",
+   "roofColor": "#d9d6cc",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.2676924,
+     -97.7514162
+    ],
+    [
+     30.2675954,
+     -97.7510644
+    ],
+    [
+     30.2679463,
+     -97.7509347
+    ],
+    [
+     30.2680433,
+     -97.7512865
+    ]
+   ],
+   "base": 165.5,
+   "top": 200,
+   "wall": "#8fb0c6",
+   "roofColor": "#d9d6cc",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.2677171,
+     -97.7513688
+    ],
+    [
+     30.2676392,
+     -97.7510864
+    ],
+    [
+     30.2679216,
+     -97.7509821
+    ],
+    [
+     30.2679995,
+     -97.7512645
+    ]
+   ],
+   "base": 199.5,
+   "top": 211.4,
+   "wall": "#d9d2c4",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

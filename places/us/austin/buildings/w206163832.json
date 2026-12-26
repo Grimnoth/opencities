@@ -1,0 +1,100 @@
+{
+ "id": "w206163832",
+ "name": "One American Center",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 122.2,
+   "source": "https://www.skyscrapercenter.com/building/x/10364",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/206163832",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the main roof, at about 101.5 m, is from the 2017 laser scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2684112,
+     -97.7436798
+    ],
+    [
+     30.2682181,
+     -97.7429725
+    ],
+    [
+     30.2682451,
+     -97.7429361
+    ],
+    [
+     30.268802,
+     -97.7427385
+    ],
+    [
+     30.2689817,
+     -97.7434406
+    ],
+    [
+     30.2689592,
+     -97.743477
+    ]
+   ],
+   "top": 24.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2684247,
+     -97.7434926
+    ],
+    [
+     30.2683304,
+     -97.7431338
+    ],
+    [
+     30.2688424,
+     -97.7429465
+    ],
+    [
+     30.2689413,
+     -97.7433054
+    ]
+   ],
+   "top": 101.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2685297,
+     -97.7433561
+    ],
+    [
+     30.2684826,
+     -97.7431767
+    ],
+    [
+     30.2687386,
+     -97.743083
+    ],
+    [
+     30.268788,
+     -97.7432625
+    ]
+   ],
+   "base": 101.0,
+   "top": 122.2,
+   "wall": "#b9bcbc",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}
