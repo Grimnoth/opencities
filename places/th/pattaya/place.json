@@ -1,0 +1,170 @@
+{
+  "id": "th/pattaya",
+  "name": "Pattaya",
+  "region": "Chon Buri Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "芭提雅",
+      "region": "春武里府"
+    },
+    "fr": {
+      "name": "Pattaya",
+      "region": "Chonburi"
+    },
+    "ja": {
+      "name": "パッタヤー",
+      "region": "チョンブリー県"
+    },
+    "de": {
+      "name": "Pattaya",
+      "region": "Chon Buri"
+    },
+    "hi": {
+      "name": "पटाया",
+      "region": "चोनबुरी प्रान्त"
+    },
+    "ru": {
+      "name": "Паттайя",
+      "region": "Чонбури"
+    },
+    "ne": {
+      "name": "पटाया"
+    }
+  },
+  "kind": "city",
+  "center": [
+    12.93,
+    100.885
+  ],
+  "reach": 6000,
+  "population": 119532,
+  "populationSource": "https://www.openstreetmap.org/relation/12645794",
+  "qualifies": "Pattaya has about 119,532 people.",
+  "osm": "relation/12645794",
+  "wikidata": "Q170919",
+  "style": "pattaya",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14313,
+    "drawn": 14313,
+    "recorded": 16,
+    "floors": 1003,
+    "guessed": 13294,
+    "sections": 155,
+    "bridges": 54,
+    "trees": 35129,
+    "mappedTrees": 63,
+    "joined": 74389,
+    "blocks": 40425
+  },
+  "relief": 61,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "landmarks": [
+    {
+      "id": "w223698118",
+      "name": "Sanctuary of Truth",
+      "names": {
+        "zh": "真理寺",
+        "es": "Santuario de la Verdad",
+        "fr": "Sanctuaire de la Vérité",
+        "ja": "サンクチュアリー・オブ・トゥルース",
+        "de": "Heiligtum der Wahrheit",
+        "hi": "सैंक्चुअरी ऑफ़ ट्रुथ",
+        "ru": "Храм Истины",
+        "tr": "Hakikat Tapınağı"
+      }
+    },
+    {
+      "id": "w322626265",
+      "name": "Big Buddha"
+    },
+    {
+      "id": "w445129636",
+      "name": "Pattaya Park Tower"
+    },
+    {
+      "id": "w151000011",
+      "name": "Central Pattaya",
+      "also": [
+        "w1226656044"
+      ],
+      "names": {
+        "zh": "尚泰芭提雅购物中心"
+      }
+    },
+    {
+      "id": "w651015521",
+      "name": "Terminal 21 Pattaya",
+      "also": [
+        "w838813335"
+      ]
+    }
+  ],
+  "unfinished": [
+    {
+      "id": "w1210489252",
+      "why": "Grand Solaire Pattaya, a 67-floor tower that is still being built. The map draws it as a finished one, inside an area that it marks as a construction site. The page lists it as under construction, and expected at the end of 2026.",
+      "source": "https://grand-solairepattaya.com/overview",
+      "checked": "2026-12-26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/223698118",
+      "used": "Shape of Sanctuary of Truth"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/322626265",
+      "used": "Shape of Big Buddha"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/445129636",
+      "used": "Shape of Pattaya Park Tower"
+    }
+  ],
+  "view": {
+    "at": [
+      12.9731,
+      100.8891
+    ],
+    "facing": 192,
+    "distance": 520,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      12.97254,
+      100.8905
+    ],
+    "facing": 280
+  }
+}
