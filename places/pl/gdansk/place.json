@@ -109,10 +109,10 @@
   "added": "2026-12-25",
   "view": {
     "at": [
-      54.3503,
-      18.6543
+      54.3501,
+      18.6556
     ],
-    "facing": 35,
+    "facing": 318,
     "distance": 470,
     "rise": 0.32
   },
@@ -153,7 +153,7 @@
       "name": "Główny Urząd Geodezji i Kartografii (GUGiK), surface model (NMPT), edited by OpenCities",
       "license": "Free for any use, with the source named",
       "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
-      "used": "Shapes and heights of the Museum of the Second World War, the Crane, the Westerplatte Monument, the European Solidarity Centre and the Main Town Hall's spire, and corrected heights and wings of 11 other buildings"
+      "used": "Shapes and heights of St. Mary's Church, the Museum of the Second World War, the Crane, the Westerplatte Monument, the European Solidarity Centre and the Main Town Hall's spire, and corrected heights and wings of 11 other buildings"
     }
   ]
 }
