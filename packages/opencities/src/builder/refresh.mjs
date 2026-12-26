@@ -6,13 +6,28 @@ import { readExtract } from "./extract.mjs";
 import { boxOf, inside, project, simplify } from "./geo.mjs";
 import { heightsAlong, heldBy, isOpen, roadsOver } from "./models.mjs";
 import { overpass, RECENT } from "./net.mjs";
-import { layOut, levels, ROADS } from "./roads.mjs";
+import { layOut, levels, RAILS, railsIn, ROADS } from "./roads.mjs";
+import { BEACHES, sandIn } from "./sand.mjs";
 import { clipLine } from "./shapes.mjs";
 
 const pairs = (f) => Array.from({ length: f.length / 2 }, (_, i) => [f[i * 2], f[i * 2 + 1]]);
 
 /** Reads roads from a downloaded map file instead of asking the free service. */
 export const roadsIn = (file) => async (query, filter, box) => readExtract(file, [[filter]], box)[0];
+
+/** Reads beaches from a downloaded map file instead of asking the free service. */
+export const beachesIn = (file) => async (query, filters, box) => readExtract(file, [filters], box)[0];
+
+/** Reads a place's sandy beaches again. Everything else on its map stays as it is. */
+export async function refreshBeaches(folder, say = () => {}, read = (q) => overpass(q, { maxAge: RECENT })) {
+  const place = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), scene = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
+  const p = project(place.center), k = place.reach * 1.1, a = p.from([-k * 2, -k * 2]), b = p.from([k * 2, k * 2]), box = [a.lat, a.lon, b.lat, b.lon];
+  const found = await read(`[out:json][timeout:180];(${BEACHES.map((q) => `${q}(${box.map((n) => n.toFixed(5)).join(",")});`).join("")});out body geom;`, BEACHES, box);
+  const sand = sandIn(found, p, Math.round(scene.reach * 1.05) * 2).map((r) => r.flat());
+  if (sand.length) scene.sand = sand; else delete scene.sand;
+  writeFileSync(join(folder, "scene.json"), JSON.stringify(scene));
+  say(`Beaches of ${folder}: ${sand.length} of sand.`);
+}
 
 export async function refreshRoads(folder, say = () => {}, read = (q) => overpass(q, { maxAge: RECENT })) {
   const place = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), scene = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
@@ -21,8 +36,12 @@ export async function refreshRoads(folder, say = () => {}, read = (q) => overpas
   const kept = (kind) => { const from = join(folder, kind); return existsSync(from) ? readdirSync(from).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(from, f), "utf8"))) : []; };
   const written = [...kept("bridges"), ...roadsOver(kept("models"))];
   const known = knownBridges(written, p);
+  const ask = (filter) => read(`[out:json][timeout:180][maxsize:1000000000];${filter}(${box.map((n) => n.toFixed(5)).join(",")});out body geom;`, filter, box);
   const filter = `way["highway"~"^(${Object.keys(ROADS).join("|")})$"]`, box = [a.lat, a.lon, b.lat, b.lon];
-  const ways = (await read(`[out:json][timeout:180][maxsize:1000000000];${filter}(${box.map((n) => n.toFixed(5)).join(",")});out body geom;`, filter, box)).filter((w) => isOpen(w, known, p) && w.tags.area !== "yes");
+  const ways = (await ask(filter)).filter((w) => isOpen(w, known, p) && w.tags.area !== "yes");
+  // Read here, because the list of cities itself needs this file.
+  const { raisesRails } = await import("./records.mjs");
+  if (raisesRails(place.center)) ways.push(...railsIn(await ask(RAILS)));
   // Heights from a scan are better than worked out ones.
   const old = scene.decks ?? [], seen = /scan|lidar/i.test(place.heights ?? "") && old.length ? heightsOf(old) : undefined;
   const { roads, decks, banks, posts, counts } = roadsOf(ways, scene, p, { known, seen, along: heightsAlong(kept("models"), p), held: heldBy(kept("models"), p) }), thin = old.map((d, i) => [d, scene.deckColors?.[i] ?? ""]).filter(([d]) => d[0] < 2);

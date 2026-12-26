@@ -1,4 +1,5 @@
-<!-- A new place? Run `npm run ready -- us/portland` and paste the description it writes over all of this. -->
+<!-- A new place? Run `npm run ready -- us/portland` and paste the description it writes over all of this. In the title, name the city and its state or province, without the country, as in "Add Portland, Maine". -->
+<!-- We review at most 5 pull requests per person per day, so everyone gets a turn. You can open more, and the rest wait for the next day. -->
 
 ## What this adds
 

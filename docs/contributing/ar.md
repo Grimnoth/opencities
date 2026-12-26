@@ -2,7 +2,7 @@
 
 # كيف تساهم
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | العربية | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | العربية | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md) | [ไทย](th.md)
 
 أسهل طريقة هي أن تدع الذكاء الاصطناعي يتولى الإعداد. انسخ أمرًا من [opencities.dev](https://opencities.dev/ar)، أو اطلب من وكيل البرمجة لديك قراءة [AGENTS.md](../../AGENTS.md).
 
@@ -11,6 +11,8 @@
 1. **فحوص تلقائية** تراجع التنسيق والموقع والحجم والمصادر.
 2. **شخص** ينظر إلى النتيجة ثلاثية الأبعاد.
 3. بعد الدمج، يُنشر التغيير على opencities.dev، ويُضاف اسمك على GitHub إلى صفحة المساهمين.
+
+**نراجع 5 طلبات pull request كحد أقصى يوميًا لكل مساهم،** حتى يأخذ الجميع دورهم. يمكنك فتح المزيد، والباقي ينتظر إلى اليوم التالي.
 
 ## مساهمات أولى جيدة
 

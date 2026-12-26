@@ -1,0 +1,46 @@
+{
+ "id": "w381834145",
+ "name": "The Linden",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 101.5,
+   "source": "https://www.skyscrapercenter.com/building/x/41782",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/381834145"
+ ],
+ "notes": "The tower is newer than the 2017 laser scan. It is drawn straight up on the outline from OpenStreetMap, at the published height, so any setbacks are missing. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2795323,
+     -97.741974
+    ],
+    [
+     30.2796042,
+     -97.7422288
+    ],
+    [
+     30.2793706,
+     -97.7423172
+    ],
+    [
+     30.2792673,
+     -97.7419428
+    ],
+    [
+     30.2795009,
+     -97.7418544
+    ]
+   ],
+   "top": 101.5,
+   "wall": "#a9b0b3",
+   "roofColor": "#b9b5ab",
+   "windows": "separate"
+  }
+ ]
+}

@@ -9,10 +9,10 @@ export type Reply = { results?: { url: string; text?: string }[]; output?: { con
 /** Homes for sale, reviews and people's profiles have no place here. */
 export const SKIPPED = ["rightmove.co.uk", "zoopla.co.uk", "onthemarket.com", "lovetorent.co.uk", "zillow.com", "realtor.com", "redfin.com", "trulia.com", "apartments.com", "streeteasy.com", "yelp.com", "tripadvisor.com", "tripadvisor.co.uk", "linkedin.com", "facebook.com", "instagram.com", "bytenants.com", "ukpostcodechecker.com", "streetcheck.co.uk", "geoview.info", "cartogiraffe.com", "suumo.jp", "homes.co.jp", "athome.co.jp", "livable.co.jp", "mansion-review.jp", "e-mansion.co.jp", "mansion-note.homes.co.jp", "cowcamo.jp", "sohonavi.jp", "haruta-home.co.jp", "integrity-inc.co.jp", "creavision.co.jp", "housingjapan.com", "exa.ai"];
 /** How people search for a building's past in the language of its country. */
-const PAST: Record<string, string> = { fr: "histoire du bâtiment architecture", jp: "建物 歴史 概要", de: "Gebäude Geschichte Architektur", it: "edificio storia architettura", es: "edificio historia arquitectura", mx: "edificio historia arquitectura", ar: "edificio historia arquitectura", br: "edifício história arquitetura", kr: "건물 역사", cn: "建筑 历史", pl: "budynek historia architektura", kz: "здание история архитектура", il: "בניין היסטוריה אדריכלות", fi: "rakennus historia arkkitehtuuri", id: "bangunan sejarah arsitektur", tr: "bina tarihi mimari", vn: "tòa nhà lịch sử kiến trúc", np: "भवन इतिहास वास्तुकला", ae: "مبنى تاريخ عمارة", eg: "مبنى تاريخ عمارة", sa: "مبنى تاريخ عمارة", ma: "مبنى تاريخ عمارة", qa: "مبنى تاريخ عمارة" };
+const PAST: Record<string, string> = { fr: "histoire du bâtiment architecture", jp: "建物 歴史 概要", de: "Gebäude Geschichte Architektur", it: "edificio storia architettura", es: "edificio historia arquitectura", mx: "edificio historia arquitectura", ar: "edificio historia arquitectura", br: "edifício história arquitetura", kr: "건물 역사", cn: "建筑 历史", pl: "budynek historia architektura", kz: "здание история архитектура", il: "בניין היסטוריה אדריכלות", fi: "rakennus historia arkkitehtuuri", id: "bangunan sejarah arsitektur", tr: "bina tarihi mimari", vn: "tòa nhà lịch sử kiến trúc", np: "भवन इतिहास वास्तुकला", th: "อาคาร ประวัติ สถาปัตยกรรม", ae: "مبنى تاريخ عمارة", eg: "مبنى تاريخ عمارة", sa: "مبنى تاريخ عمارة", ma: "مبنى تاريخ عمارة", qa: "مبنى تاريخ عمارة" };
 /** The newest page wins, because shops and exhibitions come and go. */
 const fresh = () => `Today is ${new Date().toISOString().slice(0, 10)}. When pages disagree, believe the newest, and never describe something as there now if a page says it closed or if only old pages mention it.`;
-const LANGUAGE: Record<string, string> = { en: "English", zh: "Simplified Chinese", es: "Spanish", fr: "French", ja: "Japanese", de: "German", pt: "Brazilian Portuguese", it: "Italian", ko: "Korean", hi: "Hindi", pl: "Polish", ru: "Russian", he: "Hebrew", fi: "Finnish", ar: "Arabic", id: "Indonesian", tr: "Turkish", vi: "Vietnamese", ne: "Nepali" };
+const LANGUAGE: Record<string, string> = { en: "English", zh: "Simplified Chinese", es: "Spanish", fr: "French", ja: "Japanese", de: "German", pt: "Brazilian Portuguese", it: "Italian", ko: "Korean", hi: "Hindi", pl: "Polish", ru: "Russian", he: "Hebrew", fi: "Finnish", ar: "Arabic", id: "Indonesian", tr: "Turkish", vi: "Vietnamese", ne: "Nepali", th: "Thai, with years in the Common Era (ค.ศ.)" };
 
 /** What each kind of spot in a park is called in a question. */
 const WILD = { peak: "mountain or rock", fall: "waterfall", camp: "mountaineering camp", icefall: "icefall on a glacier" };
@@ -76,11 +76,11 @@ const LISTING = /\/(propert(y|ies)|(office-|apartments?-|space-)?(for|to)-(sale|
 const ADVERT = /\b(guide price|price on application|(book|arrange|request) a viewing|(hpd|dob|housing|building code) violations?)\b|物件概要|物件情報|仲介手数料|空室|専有面積/i;
 const allowed = (url: string) => { try { const { protocol, hostname: h, pathname } = new URL(url); return /^https?:$/.test(protocol) && !LISTING.test(pathname) && !SKIPPED.some((d) => h === d || h.endsWith(`.${d}`)); } catch { return false; } };
 
-/** "4,000", "4.000" and "4 000" are one number, and so is "४,०००" in Hindi and Nepali or "٤٬٠٠٠" in Arabic. */
-const numbers = (s: string) => s.replace(/[०-९٠-٩]/g, (d) => String((d.charCodeAt(0) - (d < "०" ? 0x660 : 0x966)))).replace(/(?<=\d)٬(?=\d)/g, ",").replace(/(?<=\d)[,.\u00a0\u202f ](?=\d{3}(?!\d))/g, "");
+/** "4,000", "4.000" and "4 000" are one number, and so is "४,०००" in Hindi and Nepali, "๔,๐๐๐" in Thai or "٤٬٠٠٠" in Arabic. */
+const numbers = (s: string) => s.replace(/[०-९٠-٩๐-๙]/g, (d) => String((d.charCodeAt(0) - (d < "०" ? 0x660 : d < "๐" ? 0x966 : 0xe50)))).replace(/(?<=\d)٬(?=\d)/g, ",").replace(/(?<=\d)[,.\u00a0\u202f ](?=\d{3}(?!\d))/g, "");
 
-/** Chinese, Japanese and Korean, where a name often has no space around it. */
-const JOINED = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+/** Chinese, Japanese, Korean and Thai, where a name often has no space around it. */
+const JOINED = /[\u0e00-\u0e7f\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
 /** Whether anything but its name tells a building from others. A city can have many small blocks called the same, so those without it are never asked about. */
 export const canTell = ({ address, near, area, known, sight }: Asked) => Boolean(address || near?.length || area?.length || known || sight);
 /** Whether a page is about this building: it gives the address, or a name with a street or city that fits. */
@@ -94,15 +94,17 @@ function isAbout(asked: Asked) {
   };
 }
 /** The letters of a language, to notice an answer in another one. */
-const LETTERS: Record<string, RegExp> = { zh: /[\u4e00-\u9fff]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/, ko: /[\uac00-\ud7af]/, hi: /[\u0900-\u097f]/, ne: /[\u0900-\u097f]/, ru: /[\u0400-\u04ff]/, he: /[\u0590-\u05ff]/, ar: /[\u0600-\u06ff]/ };
+const LETTERS: Record<string, RegExp> = { zh: /[\u4e00-\u9fff]/, ja: /[\u3040-\u30ff\u4e00-\u9fff]/, ko: /[\uac00-\ud7af]/, hi: /[\u0900-\u097f]/, ne: /[\u0900-\u097f]/, th: /[\u0e00-\u0e7f]/, ru: /[\u0400-\u04ff]/, he: /[\u0590-\u05ff]/, ar: /[\u0600-\u06ff]/ };
 const isIn = (language: string, text: string) => language === "en" || (LETTERS[language] ? LETTERS[language].test(text) : (text.match(/\b(the|and|of|was|with|is|its)\b/gi) ?? []).length < 3);
+/** Whether a Thai page has a year in the Buddhist Era, which is 543 ahead: พ.ศ. 2475 is 1932. */
+const inThaiYears = (page: string, n: string) => LETTERS.th.test(page) && /^1[5-9]\d\d$|^20\d\d$/.test(n) && page.includes(String(Number(n) + 543));
 /** Keeps something only if a page it came from is about this building, and has every number it mentions. */
 export function checked({ results, output }: Reply, asked: Asked): Found {
   const pages = new Map((results ?? []).map((r) => [r.url, r.text ?? ""])), fits = isAbout(asked), { about, surprise, story, inside } = output?.content ?? {};
   const from = (field: string, ...said: (string | undefined)[]) => {
     if (!said.every((s) => typeof s === "string" && s.trim() && s.length <= 500) || !isIn(asked.language, said.at(-1)!)) return undefined;
     const figures = numbers(said.join(" ")).match(/\d{2,}/g) ?? [];
-    return (output?.grounding ?? []).filter((g) => g.field === field).flatMap((g) => g.citations ?? []).find(({ url }) => { const page = pages.get(url); return page && allowed(url) && !ADVERT.test(page) && fits(page) && figures.every((n) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(numbers(page))); })?.url;
+    return (output?.grounding ?? []).filter((g) => g.field === field).flatMap((g) => g.citations ?? []).find(({ url }) => { const page = pages.get(url); return page && allowed(url) && !ADVERT.test(page) && fits(page) && figures.every((n) => new RegExp(`(?<!\\d)${n}(?!\\d)`).test(numbers(page)) || inThaiYears(numbers(page), n)); })?.url;
   };
   const what = from("about", about), one = from("surprise", surprise), two = from("story.text", story?.title, story?.text);
   return {

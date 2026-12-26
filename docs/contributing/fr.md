@@ -1,6 +1,6 @@
 # Contribuer
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | Français | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | Français | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md) | [ไทย](th.md)
 
 Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [opencities.dev](https://opencities.dev), ou demandez à votre agent de code de lire [AGENTS.md](../../AGENTS.md). Ce fichier est en anglais, mais votre agent peut vous parler en français.
 
@@ -9,6 +9,8 @@ Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [ope
 1. **Des contrôles automatiques** vérifient le format, la position, la taille et les sources.
 2. **Une personne** regarde le résultat en 3D.
 3. Une fois acceptée, elle est en ligne sur opencities.dev, avec votre nom d'utilisateur GitHub à côté.
+
+**Nous examinons au plus 5 pull requests par personne et par jour,** pour que chacun ait son tour. Vous pouvez en ouvrir davantage, et les autres attendent le lendemain.
 
 ## Pour une première contribution
 

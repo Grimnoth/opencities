@@ -1,11 +1,11 @@
 import { PHOTO_ATLAS_GRID, PHOTO_PAD, PHOTO_SIZE } from "./scenery-format.mjs";
 
 /** Late afternoon light, shared by every city. */
-export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm: "#a3abb4", water: "#3d6278" };
+export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm: "#a3abb4", water: "#3d6278", sand: "#e0d3b5" };
 /** Where the sun is: east, up, south. Shadows on the ground use the same direction. */
 export const SUN = [-0.62, 0.6, 0.5] as const;
 
-export type Look = { walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
+export type Look = { walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
 
 /** The time of day. See light.ts. */
 const day = /* glsl */ `
@@ -23,7 +23,7 @@ export const fog = /* glsl */ `
 /** The real ground from above, sharpest near the center, or wherever the sharper photos were taken. Used only where a city has photos. */
 const photo = /* glsl */ `
   #ifdef PHOTO
-  uniform sampler2D uPhotoNear; uniform sampler2D uPhotoMid; uniform sampler2D uPhotoFar; uniform float uPhoto; uniform float uTown; uniform vec3 uWidth; uniform vec2 uNearAt; uniform vec2 uMidAt;
+  uniform sampler2D uPhotoNear; uniform sampler2D uPhotoMid; uniform sampler2D uPhotoFar; uniform float uPhoto; uniform float uTown; uniform float uOpen; uniform vec3 uWidth; uniform vec2 uNearAt; uniform vec2 uMidAt;
   #ifdef STREAMED_SCENERY
     uniform sampler2D uPhotoAtlas; uniform sampler2D uPhotoLookup; uniform vec3 uPhotoGrid; uniform float uPhotoLookupSize;
     vec3 photoAt(sampler2D base, vec2 uv, float grid, float band) {
@@ -286,14 +286,28 @@ const water = /* glsl */ `
   }
 `;
 
+/** Sand in its own color, with the light and dark of the photo: footpaths, shade and the wet edge. */
+const sand = /* glsl */ `
+  vec3 sandy(vec3 color, vec3 real) { return color * clamp(0.62 + 0.6 * dot(real, vec3(0.3, 0.5, 0.2)), 0.7, 1.04); }
+`;
+
 export const flatFragment = /* glsl */ `
   ${fog}
   ${water}
   ${photo}
   uniform vec3 uColor; uniform float uWater; uniform float uLamp; uniform float uTime;
   varying vec3 vPos; varying float vDist;
+  #ifdef SHORE
+  uniform sampler2D uPaint; uniform float uHalf; uniform vec3 uSandColor;
+  #endif
+  ${sand}
   void main() {
     vec3 c = uColor;
+    #ifdef SHORE
+    // Where the picture on the hills has a beach. Its edge fades into the empty sea, which is taken out.
+    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
+    float beach = plain.a < 0.1 ? 0.0 : 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb / plain.a, uSandColor));
+    #endif
     if (uWater > 0.5) {
       float w = sin(vPos.x * 0.055 + uTime * 0.5) * sin(vPos.z * 0.11 - uTime * 0.7) + 0.6 * sin(vPos.x * 0.021 - vPos.z * 0.05 + uTime * 0.35);
       float fade = 1.0 - smoothstep(300.0, 1400.0, vDist);
@@ -307,7 +321,16 @@ export const flatFragment = /* glsl */ `
       // Fine grain up close, where the photo runs out of detail.
       float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
       real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
-      c = mix(c, real, seen * (uColor.g > uColor.r * 1.05 ? 1.0 : uTown));
+      #ifdef SAND
+      real = sandy(uColor, real);
+      #endif
+      float worn = uColor.g > uColor.r * 1.05 ? 1.0 : uTown;
+      #ifdef SHORE
+      c = mix(c, uSandColor, beach);
+      real = mix(real, sandy(uSandColor, real), beach);
+      worn = mix(worn, 1.0, beach);
+      #endif
+      c = mix(c, real, seen * worn);
     }
     #endif
     if (uWater < 0.5) {
@@ -351,6 +374,10 @@ export const terrainFragment = /* glsl */ `
   #ifdef ROCK
   uniform vec3 uRock;
   #endif
+  #ifdef SAND
+  uniform vec3 uSandColor;
+  ${sand}
+  #endif
   #ifdef CLIFFS
   float dots(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dots(i), dots(i + vec2(1.0, 0.0)), f.x), mix(dots(i + vec2(0.0, 1.0)), dots(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -391,9 +418,18 @@ export const terrainFragment = /* glsl */ `
     vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5);
     #endif
     if (plain.a < 0.5) discard;
+    #ifdef SAND
+    // Along the shore the picture fades into the empty sea, which darkens it, so that part is taken out first. See paintFlat.
+    plain.rgb /= plain.a;
+    #endif
     vec3 n = normalize(vNormal2), c = plain.rgb;
     vec3 real = fromAbove(vPos.xz);
     float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+    #ifdef SAND
+    // Beaches are painted in one color too. Wet sand in a photo can look as green as a lawn, so it keeps only the light and dark.
+    float beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb, uSandColor));
+    real = mix(real, sandy(uSandColor, real), beach);
+    #endif
     #ifndef CLIFFS
     real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
     #else
@@ -410,6 +446,10 @@ export const terrainFragment = /* glsl */ `
     vec3 snowy = real;
     wild = 1.0 - 0.85 * white;
     #endif
+    #ifdef SAND
+    // No grass grows on a beach.
+    wild *= 1.0 - beach;
+    #endif
     // Blades and clumps of grass, close up.
     real *= 1.0 + wild * (0.55 * (rough(vPos.xz * 3.0) - 0.5) + 0.3 * (rough(vPos.xz * 0.7) - 0.5)) * (1.0 - smoothstep(20.0, 160.0, vDist));
     // A photo from above is only a smear on a wall, so steep rock is drawn, in the color the photo has around it.
@@ -419,6 +459,10 @@ export const terrainFragment = /* glsl */ `
     steep += 0.34 * (rough(vPos.xz / 14.0) - 0.5);
     #endif
     float wall = 1.0 - smoothstep(0.42, 0.66, steep);
+    #ifdef SAND
+    // The ground drops steeply into the sea, and that edge of a beach is sand, not rock.
+    wall *= 1.0 - beach;
+    #endif
     // Brush, stones and grass, where the photo runs out of detail.
     real *= 1.0 + wild * (0.42 * (rough(vPos.xz / 3.5) - 0.5) + 0.34 * (rough(vPos.xz / 16.0 + 9.0) - 0.5)) * (1.0 - smoothstep(700.0, 3200.0, vDist));
     if (wall > 0.0) {
@@ -438,9 +482,18 @@ export const terrainFragment = /* glsl */ `
     // Water on a wall is a waterfall, which is drawn on its own.
     dry = max(dry, wall);
     #endif
-    c = mix(c, mix(mix(real, uWaterColor, 0.6), real, dry), uPhoto * mix(uTown, 0.4 + 0.6 * uTown, max(1.0 - dry, smoothstep(1.02, 1.12, plain.g / max(plain.r, 0.001)))));
+    float town = mix(uTown, 1.0, dry * smoothstep(uOpen, uOpen + 60.0, vPos.y));
+    c = mix(c, mix(mix(real, uWaterColor, 0.6), real, dry), uPhoto * mix(town, 0.4 + 0.6 * town, max(1.0 - dry, smoothstep(1.02, 1.12, plain.g / max(plain.r, 0.001)))));
     // Snow settles on land.
+    #ifdef FESTIVE
+    // Plowed streets show through, yards and lawns keep a trace of what lies under the snow, and drifts give it some shape.
+    float plowed = 1.0 - smoothstep(0.015, 0.06, distance(plain.rgb, uRoadColor)), under = dot(c, vec3(0.3, 0.59, 0.11));
+    float drift = sin(vPos.x * 0.083 + 2.0 * sin(vPos.z * 0.041)) * sin(vPos.z * 0.071 + sin(vPos.x * 0.053)) * 0.5 + 0.5;
+    vec3 white2 = vec3(0.90, 0.925, 0.965) * (0.93 + 0.07 * drift) * mix(0.86, 1.02, smoothstep(0.12, 0.6, under));
+    c = mix(c, mix(white2, vec3(0.36, 0.37, 0.40), plowed * 0.72), uSnow * 0.93 * dry);
+    #else
     c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.8 * dry);
+    #endif
     // Slopes that face the sun are brighter, which is what makes a hill look like one.
     float facing = dot(n, uSun) / uSun.y;
     c *= mix(1.0, clamp(facing, 0.45, 1.4), 0.55 * (1.0 - uStorm * 0.6));
@@ -562,28 +615,47 @@ export const shadowVertex = /* glsl */ `
   }
 `;
 
-/** A tree: where it stands, how tall it is, and a number that varies its shape and color. */
+/**
+ * A tree: where it stands, how tall it is with 100 added for each step down the list in tree-shapes.mjs, and a number that varies its shape and color.
+ * From far away every tree shares one simple crown, which shaped pulls into its outline, so a street of mixed trees is still drawn in one go.
+ */
 const tree = /* glsl */ `
   attribute vec4 aTree;
   attribute vec3 aGround; // the ground's height there, and its slope east and south
   uniform float uGrown;
+  float shapeOf() { return floor(aTree.z / 100.0); }
+  vec3 shaped(vec3 p) {
+    float shape = shapeOf(), up = clamp((p.y - 0.25) / 0.74, 0.02, 1.0);
+    if (shape < 1.5 || p.y < 0.24) return p;
+    if (shape < 2.5) return vec3(p.x, 0.1 + 0.9 * up, p.z) * vec2(min(0.95, 0.27 * sqrt((1.0 - min(up, 0.98)) / up)), 1.0).xyx;
+    if (shape < 3.5) return vec3(p.x * 0.72, 0.86 + (p.y - 0.62) * 0.3, p.z * 0.72);
+    if (shape < 4.5) return vec3(p.x * 0.3, 0.06 + 0.94 * up, p.z * 0.3);
+    if (shape < 5.5) return vec3(p.x * 0.64, 0.26 + 0.74 * up, p.z * 0.64);
+    if (shape < 6.5) return vec3(p.x * 1.12, 0.38 + 0.62 * up, p.z * 1.12);
+    if (shape < 7.5) return vec3(p.x * 0.78, 0.17 + 0.83 * up, p.z * 0.78);
+    if (shape < 8.5) return vec3(p.x * 1.3, 0.6 + 0.4 * up, p.z * 1.3);
+    if (shape < 9.5) return vec3(p.x * 0.85, 0.54 + 0.46 * up, p.z * 0.85);
+    return vec3(p.x, 0.26 + 0.73 * up, p.z);
+  }
   vec3 stand(vec3 p, out mat2 turn) {
     float a = aTree.w * 43.0, wide = 0.85 + 0.4 * fract(aTree.w * 17.3);
     turn = mat2(cos(a), sin(a), -sin(a), cos(a));
     p.xz = turn * p.xz * wide;
-    return p * aTree.z * uGrown + vec3(aTree.x, aGround.x, aTree.y);
+    return p * (aTree.z - 100.0 * shapeOf()) * uGrown + vec3(aTree.x, aGround.x, aTree.y);
   }
 `;
 
 export const treeVertex = /* glsl */ `
   ${tree}
   attribute float aLeaf;
-  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf; varying float vUp; varying float vSeed;
+  uniform float uSimple;
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf; varying float vUp; varying float vSeed; varying float vShape;
   void main() {
     mat2 turn;
-    vPos = stand(position, turn);
+    vec3 p = uSimple > 0.5 ? shaped(position) : position;
+    vPos = stand(p, turn);
     vNormal2 = normal; vNormal2.xz = turn * normal.xz;
-    vLeaf = aLeaf; vUp = position.y; vSeed = fract(aTree.w * 91.7);
+    vLeaf = aLeaf; vUp = p.y; vShape = shapeOf(); vSeed = fract(aTree.w * 91.7);
     vec4 mv = modelViewMatrix * vec4(vPos, 1.0);
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -594,7 +666,11 @@ export const treeFragment = /* glsl */ `
   ${fog}
   ${sunlight}
   uniform float uStorm;
-  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf; varying float vUp; varying float vSeed;
+  #ifdef FESTIVE
+  uniform float uFestive; uniform float uTime; uniform vec3 uMiddle;
+  #endif
+  varying vec3 vPos; varying vec3 vNormal2; varying float vDist; varying float vLeaf; varying float vUp; varying float vSeed; varying float vShape;
+  bool is(float shape) { return abs(vShape - shape) < 0.5; }
   float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
   float noise(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -604,13 +680,42 @@ export const treeFragment = /* glsl */ `
     vec3 n = normalize(vNormal2), eye = normalize(cameraPosition - vPos);
     float close = 1.0 - smoothstep(350.0, 1100.0, vDist), clump = noise(vPos * 1.5);
     // Leaves end raggedly, so the outline never looks like a ball.
-    if (vLeaf > 0.5 && close > 0.0 && noise(vPos * 2.6 + 7.0) > 0.42 + 1.5 * abs(dot(n, eye)) + (1.0 - close)) discard;
+    if (vLeaf > 0.5 && !is(3.0) && close > 0.0 && noise(vPos * 2.6 + 7.0) > 0.42 + 1.5 * abs(dot(n, eye)) + (1.0 - close)) discard;
     vec3 green = mix(vec3(0.22, 0.28, 0.15), vec3(0.34, 0.37, 0.21), vSeed);
-    vec3 c = vLeaf > 0.5 ? green * (1.0 + close * (clump - 0.5) * 0.75) : vec3(0.34, 0.29, 0.24);
+    vec3 bark = vec3(0.34, 0.29, 0.24);
+    if (is(2.0)) green *= vec3(0.72, 0.84, 0.92);
+    else if (is(3.0)) { green *= vec3(1.02, 1.08, 0.88); bark = vec3(0.45, 0.40, 0.33); }
+    else if (is(4.0)) green *= vec3(0.70, 0.82, 0.80);
+    else if (is(5.0)) { green *= vec3(1.22, 1.20, 1.02); bark = mix(vec3(0.80, 0.79, 0.75), vec3(0.20, 0.19, 0.18), close * step(0.70, noise(vPos * vec3(2.0, 9.0, 2.0)))); }
+    else if (is(6.0)) { green *= vec3(1.20, 1.16, 0.96); bark = mix(vec3(0.66, 0.64, 0.52), vec3(0.42, 0.40, 0.31), close * smoothstep(0.45, 0.6, noise(vPos * vec3(5.0, 3.0, 5.0)))); }
+    else if (is(7.0)) green *= vec3(0.74, 0.92, 0.72);
+    else if (is(8.0)) green *= vec3(1.20, 1.28, 0.88);
+    else if (is(9.0)) { green = mix(green, vec3(0.37, 0.42, 0.34), 0.75); bark = vec3(0.70, 0.64, 0.56); }
+    else if (is(10.0)) green = mix(vec3(0.27, 0.12, 0.14), vec3(0.36, 0.16, 0.18), vSeed);
+    vec3 c = vLeaf > 0.5 ? green * (1.0 + close * (clump - 0.5) * 0.75) : bark;
     c = mix(c, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(-0.1, 0.6, n.y + (clump - 0.5) * 0.6) * 0.85);
     float sun = max(dot(n, uSun) * 0.75 + 0.25, 0.0) * (1.0 - uStorm * 0.75) * reached(vPos, n);
     c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72;
     c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
+    #ifdef FESTIVE
+    // Christmas lights: every tree around the middle of town is wrapped, and most others. A tree has one color, and some have all of them.
+    if (uFestive > 0.01 && vLeaf > 0.5) {
+      float pick = fract(vSeed * 13.7), hue = fract(vSeed * 47.3); bool town = distance(vPos.xz, uMiddle.xy) < uMiddle.z;
+      if (pick < (town ? 0.97 : 0.66)) {
+        vec3 q = vPos * 2.3, cell = floor(q), off = (fract(q) - 0.5 - 0.5 * (vec3(hash(cell), hash(cell + 7.0), hash(cell + 13.0)) - 0.5)) / 2.3;
+        off -= n * dot(off, n);
+        float px = max(length(dFdx(vPos)), length(dFdy(vPos))), near = 1.0 - smoothstep(0.10, 0.42, px), d = length(off), one = hash(cell + 3.0);
+        float which = hue < 0.10 ? floor(one * 6.0) : hue < 0.36 ? 0.0 : hue < 0.62 ? 1.0 : hue < 0.76 ? 2.0 : hue < 0.86 ? 3.0 : hue < 0.95 ? 4.0 : 5.0;
+        vec3 light = which < 0.5 ? vec3(1.0, 0.13, 0.10) : which < 1.5 ? vec3(1.0, 0.66, 0.26) : which < 2.5 ? vec3(0.88, 0.93, 1.0) : which < 3.5 ? vec3(0.16, 0.38, 1.0) : which < 4.5 ? vec3(0.10, 0.86, 0.34) : vec3(0.72, 0.26, 1.0);
+        // Real bulbs beside someone, and larger ones from the air, where they would be too small to see.
+        float tight = mix(2600.0, 260.0, smoothstep(4.0, 95.0, vDist)), bulb = exp(-d * d * tight) * 2.4 + exp(-d * d * tight * 0.17) * 0.8, blink = 0.82 + 0.18 * sin(uTime * (1.0 + 2.0 * one) + one * 40.0);
+        // From afar the bulbs melt into a glow that is brightest where the crown faces the eye and thin at its edge.
+        float body = 0.46 + 0.42 * clump, dim = mix(0.62, 1.0, exp(-vDist / 1500.0));
+        c = mix(c, c * 0.45 + light * 0.09, uFestive) + light * uFestive * mix(body * dim, bulb * blink, near);
+        c += vec3(0.8) * uFestive * near * exp(-d * d * tight * 5.0);
+      }
+    }
+    #endif
     gl_FragColor = vec4(haze(c, vDist), 1.0);
   }
 `;
@@ -621,7 +726,7 @@ export const treeShadowVertex = /* glsl */ `
   varying float vDist;
   void main() {
     mat2 turn;
-    vec3 p = stand(position, turn);
+    vec3 p = stand(shaped(position), turn);
     // Slide along the sunlight until it meets the slope.
     vec2 ray = uSun.xz / uSun.y, off = p.xz - aTree.xy;
     p.xz -= ray * (p.y - aGround.x - dot(aGround.yz, off)) / max(0.3, 1.0 - dot(aGround.yz, ray));

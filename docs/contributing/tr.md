@@ -1,6 +1,6 @@
 # Nasıl katkıda bulunulur
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | Türkçe | [Tiếng Việt](vi.md) | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | Türkçe | [Tiếng Việt](vi.md) | [नेपाली](ne.md) | [ไทย](th.md)
 
 En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https://opencities.dev/tr) adresinden bir istem kopyala veya kodlama aracından [AGENTS.md](../../AGENTS.md) dosyasını okumasını iste.
 
@@ -9,6 +9,8 @@ En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https:
 1. **Otomatik kontroller** biçimi, konumu, boyutu ve kaynakları inceler.
 2. **Bir kişi** sonuca 3D olarak bakar.
 3. Birleştirildikten sonra değişikliğin opencities.dev'de yayımlanır ve GitHub kullanıcı adın katkıda bulunanlar sayfasına eklenir.
+
+**Kişi başına günde en fazla 5 pull request inceliyoruz,** böylece herkese sıra geliyor. Daha fazlasını açabilirsin, kalanlar ertesi günü bekler.
 
 ## İyi ilk katkılar
 

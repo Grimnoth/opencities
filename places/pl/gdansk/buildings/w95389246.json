@@ -1,0 +1,22 @@
+{
+  "id": "w95389246",
+  "name": "Izba Administracji Skarbowej",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 15.4,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/95389246",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map drew all of it four floors high, but only the western wing is. Its roof is at 13.5 m, and small vents reach 15.4 m, which are left out.",
+  "sections": [
+    {"outline":[[54.3863665,18.6374348],[54.3865308,18.6378263],[54.3866213,18.6377148],[54.3864571,18.6373233]],"top":13.5,"windows":"separate"},
+    {"outline":[[54.3865643,18.6377849],[54.3865867,18.6378408],[54.3866263,18.6377901],[54.386753,18.6381027],[54.3868375,18.6380006],[54.3866807,18.6376189],[54.386615,18.6376998],[54.3866213,18.6377148]],"top":4.5,"windows":"separate"},
+    {"outline":[[54.3864576,18.6373245],[54.3865552,18.6375572],[54.3865661,18.6375437],[54.3864685,18.6373111]],"top":4,"windows":"none"}
+  ]
+}

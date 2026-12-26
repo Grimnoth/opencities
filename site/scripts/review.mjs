@@ -9,6 +9,7 @@ import { dirname, join, resolve } from "node:path";
 import { readPull, reviewBuildings } from "./buildings-lane.mjs";
 import { changesOf, privateIn, sharedOf } from "./findings.mjs";
 import { cell, checks, contributed, must, pictures, placeAt, REPO, run, sheet, tour, withSite } from "./pull-request.mjs";
+import { split } from "./split.mjs";
 
 const asked = process.argv.slice(2), flag = asked.indexOf("--read"), read = flag < 0 ? null : asked[flag + 1], numbers = [...new Set(flag < 0 ? asked : asked.slice(0, flag))], number = numbers[0], all = asked.join() === "buildings", stop = (m) => { console.error(m); process.exit(1); };
 if (!all && (!numbers.length || !numbers.every((n) => /^\d+$/.test(n)) || (read && numbers.length > 1))) stop("Name a pull request, such as: npm run review -- 31");
@@ -36,6 +37,10 @@ await must("git", ["fetch", "-q", "origin", "main", `pull/${number}/head`], { cw
 if (!existsSync(tree)) await must("git", ["worktree", "add", "-q", "-b", `review-${number}`, tree, sha], { cwd: root });
 else if (!(await run("git", ["merge-base", "--is-ancestor", sha, "HEAD"], at)).ok) stop(`The pull request has newer commits than ${tree}. Merge ${sha.slice(0, 8)} there, or remove that worktree, then run this again.`);
 if (await must("git", ["status", "--porcelain"], at)) stop(`${tree} has changes that aren't in a commit, or a merge to finish. Commit them, then run this again.`);
+// Older pull requests add their city to lists that are now one file for each city.
+const sorted = await split(tree);
+if (sorted?.moved.length) console.log(`Moved its lines into ${sorted.moved.join(", ")}`);
+for (const l of sorted?.look ?? []) console.log(`Look at ${l}`);
 const merged = await run("git", ["merge", "--no-edit", "origin/main"], at);
 if (!merged.ok) stop(`Main doesn't merge cleanly. Fix these in ${tree}, keep both sides' intent, commit, and run this again:\n${(await run("git", ["diff", "--name-only", "--diff-filter=U"], at)).out || merged.out}`);
 

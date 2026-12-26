@@ -1,6 +1,6 @@
 # Cách đóng góp
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | Tiếng Việt | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | Tiếng Việt | [नेपाली](ne.md) | [ไทย](th.md)
 
 Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câu lệnh từ [opencities.dev](https://opencities.dev/vi), hoặc bảo trợ lý lập trình của bạn đọc [AGENTS.md](../../AGENTS.md).
 
@@ -9,6 +9,8 @@ Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câ
 1. **Kiểm tra tự động** xem xét định dạng, vị trí, kích thước và nguồn.
 2. **Một người** xem kết quả bằng 3D.
 3. Sau khi được gộp, thay đổi sẽ xuất hiện trên opencities.dev, và tên người dùng GitHub của bạn được thêm vào trang người đóng góp.
+
+**Chúng tôi xem xét tối đa 5 pull request mỗi người mỗi ngày,** để ai cũng đến lượt. Bạn có thể mở nhiều hơn, và phần còn lại chờ đến ngày hôm sau.
 
 ## Những đóng góp đầu tiên phù hợp
 

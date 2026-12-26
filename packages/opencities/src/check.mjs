@@ -9,12 +9,25 @@ import { LANGUAGES } from "./builder/languages.mjs";
 import { NORTHMOST } from "./engine/grid.ts";
 import { EDGES } from "./engine/pit.ts";
 import { CLOSED } from "./sources.mjs";
-import { adviseOn, baseOf, before, changedSince, checkContribution, citesWiki, OWNERS } from "./changed.mjs";
+import { adviseOn, allChangedSince, baseOf, before, changedSince, checkContribution, citesWiki, OWNERS, placesTouched } from "./changed.mjs";
 
 const MB = 1024 * 1024, HEX = /^#[0-9a-f]{6}$/i, DAY = /^\d{4}-\d{2}-\d{2}$/, ID = /^[nwr]\d+$/, NAME = /^[a-z0-9-]+$/;
 const FACTS = ["height", "floors", "year", "architect", "style", "use", "address", "material", "renovated"];
 const BUSINESS = ["id", "name", "category", "at", "building", "address", "website", "hours", "source", "checked", "by"];
-const FILES = /^(place\.json|scene\.json|facts\.json|street\.json|about\.json|border\.json|sights\.json|trees\.bin|(near|mid|far|beyond)(-small)?\.webp|preview\.jpg|preview-small\.webp)$/;
+const FILES = /^(place\.json|scene\.json|facts\.json|street\.json|about\.json|border\.json|sights\.json|christmas\.json|trees\.bin|(near|mid|far|beyond)(-small)?\.webp|preview\.jpg|preview-small\.webp)$/;
+
+// A place's page is the last part of its id, so /boston for us/boston. These belong to the site's own pages. `site/src/lib/language.ts` has the same names, and the tests compare them.
+export const TAKEN = ["about", "api", "avatars", "badges", "brand", "certificates", "contribute", "contributors", "drive", "explore", "music", "passport", "places", "privacy", "share", "shared-map", "tours", "use", "viewer"];
+/** Whether a place's address is its own, and it names no country as its region. */
+export function checkAddress(place, others) {
+  const said = [], slug = `${place.id}`.split("/").at(-1), twin = others.find((o) => o !== place.id && o.split("/").at(-1) === slug);
+  // Two letters would look like a language, such as /fr.
+  if (!/^[a-z][a-z0-9-]{2,}$/.test(slug)) said.push(`its address /${slug} needs at least three characters, starting with a letter. Use a longer name with "--name"`);
+  if (TAKEN.includes(slug)) said.push(`its address /${slug} is a page of the site. Add the state or province to its folder's name`);
+  if (twin) said.push(`its address /${slug} belongs to ${twin}. Add the state or province to this folder's name, such as portland-maine`);
+  if (place.region && place.region === place.country) said.push("\"region\" must be a state or province, or null. The site never shows a country");
+  return said;
+}
 
 const link = (v, what) => {
   let u;
@@ -322,14 +335,33 @@ export function checkPits(pits, { center, reach }) {
   return bad;
 }
 
+const STRINGS = ["warm", "gold", "white", "blue", "red", "green", "purple", "ice", "candy", "holly", "multi"];
+/** `christmas.json` holds the lights that someone hung by hand for snowy nights. The rest of the city is lit without it knowing which home has which. */
+export function checkChristmas(plan, { center, reach }) {
+  const bad = [], { to } = project(center), here = (p) => spot(p?.slice(0, 2)) && to({ lat: p[0], lon: p[1] }).every((v) => Math.abs(v) / 2 < reach * 1.05);
+  if (!text(plan.by, 40)) bad.push("needs \"by\", the GitHub username of whoever made it");
+  if (!plan.sources?.length || !plan.sources.every((s) => /^https:\/\//.test(s))) bad.push("needs \"sources\", the pages its lights came from");
+  if (!text(plan.notes, 2000)) bad.push("needs \"notes\" that say what is made up");
+  if (plan.center && !(here(plan.center.at) && plan.center.within > 0 && plan.center.within <= 2000)) bad.push("center needs a spot on this map, and \"within\" up to 2,000 meters");
+  (plan.trees ?? []).forEach((t, i) => { if (!(here(t.at) && t.high >= 2 && t.high <= 60 && STRINGS.includes(t.kind))) bad.push(`tree ${i + 1} needs its spot, a height from 2 to 60 meters and a kind of light`); });
+  (plan.strings ?? []).forEach((s, i) => { if (!(s.line?.length > 1 && s.line.every((p) => here(p) && Number.isFinite(p[2]) && p[2] >= 0 && p[2] < 150) && STRINGS.includes(s.kind) && (s.every === undefined || (s.every >= 0.1 && s.every <= 5)))) bad.push(`string ${i + 1} is missing something, or isn't on this map`); });
+  const points = (plan.strings ?? []).reduce((n, s) => n + (s.line?.length ?? 0), 0);
+  if (points > 40_000) bad.push(`has ${points} points, over the limit of 40,000`);
+  return bad;
+}
+
+/** Credits under other terms, and what was learned while building the place. */
+const NOTES = /^(SOURCES|LESSONS)\.md$/;
 export function checkPlace(folder) {
   const bad = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
   for (const f of readdirSync(folder)) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === ".DS_Store") continue;
+    // Written for people, and never downloaded by the site.
+    if (NOTES.test(f)) { if (statSync(join(folder, f)).size > 40_000) say(f, "is over 40 KB. Keep only what the next person needs"); continue; }
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
     // These load later: the shops when someone walks the streets, and the rest in small pieces, one building at a time.
-    else if (f === "street.json" || f === "about.json" || f === "sights.json" || f === "border.json") { const { size: big } = statSync(join(folder, f)); if (big > 6 * MB) say("size", `${f} is ${(big / MB).toFixed(1)} MB, over its 6 MB limit`); }
+    else if (f === "street.json" || f === "about.json" || f === "sights.json" || f === "border.json" || f === "christmas.json") { const { size: big } = statSync(join(folder, f)); if (big > 6 * MB) say("size", `${f} is ${(big / MB).toFixed(1)} MB, over its 6 MB limit`); }
     else size += downloadOf(f, readFileSync(join(folder, f)));
   }
   try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], edits: 0 }; }
@@ -337,6 +369,7 @@ export function checkPlace(folder) {
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);
   if (place.id !== relative("places", folder).replaceAll("\\", "/") && !folder.endsWith(place.id)) say("place.json", "\"id\" must match its folder");
+  for (const m of checkAddress(place, placeFolders().map((f) => relative("places", f).replaceAll("\\", "/")))) say("place.json", m);
   if (!place.maintainers?.length || !place.maintainers.every((m) => /^[a-z\d](?:[a-z\d-]{0,38})$/i.test(m))) say("place.json", "\"maintainers\" must list the GitHub username of whoever added the place, for the contributors page");
   for (const k of ["name", "country", "style"]) if (!text(place[k], 100)) say("place.json", `needs "${k}"`);
   if (!["city", "park"].includes(place.kind)) say("place.json", "\"kind\" must be city or park");
@@ -354,7 +387,7 @@ export function checkPlace(folder) {
   const about = { center: place.center, reach: scene.reach, outlines: outlinesOf(scene), low: lowestOf(scene.hills) }, drawn = new Set(about.outlines.keys()), shapes = (Array.isArray(place.landmarks) ? place.landmarks : []).filter((l) => l?.shape && !checkBlocks(l.shape));
   // A bridge isn't a building, but its facts are kept like one's.
   for (const l of shapes) { if (drawn.has(l.id)) say("place.json", `landmark ${l.name} is already a building on this map, so it needs no "shape"`); else about.outlines.set(l.id, []); if (!read("facts.json")[l.id]?.name) say("facts.json", `needs an entry with the "name" of ${l.name}, ${l.id}, because it has a "shape"`); }
-  for (const [f, test] of [["street.json", checkStreet], ["about.json", checkAbout], ["sights.json", checkSights], ["border.json", checkBorder]]) if (existsSync(join(folder, f))) try { for (const m of test(read(f), about).slice(0, 20)) say(f, m); } catch (e) { say(f, `can't be read: ${e.message}`); }
+  for (const [f, test] of [["street.json", checkStreet], ["about.json", checkAbout], ["sights.json", checkSights], ["border.json", checkBorder], ["christmas.json", checkChristmas]]) if (existsSync(join(folder, f))) try { for (const m of test(read(f), about).slice(0, 20)) say(f, m); } catch (e) { say(f, `can't be read: ${e.message}`); }
   const shaped = existsSync(join(folder, "buildings")) ? readdirSync(join(folder, "buildings")).filter((f) => f.endsWith(".json")).flatMap((f) => { try { const b = read(`buildings/${f}`); return b.sections?.length ? [b.id] : []; } catch { return []; } }) : [];
   let sights = [];
   try { sights = Object.keys(read("sights.json").sights); } catch { /* a city has none */ }
@@ -403,7 +436,10 @@ export async function check(target) {
   const { MOST, weightOfPlace } = await import("./weight.mjs");
   let ok = true, base = null, files = [];
   try { base = baseOf(); if (base) files = changedSince(base); } catch (e) { if (process.env.BASE) throw e; }
-  for (const folder of target ? [target.replace(/\/$/, "")] : placeFolders()) {
+  // On a pull request, places it can't have changed were checked when they reached main.
+  const touched = !target && base && process.env.ONLY === "changed" ? placesTouched(allChangedSince(base)) : null, folders = target ? [target.replace(/\/$/, "")] : touched ? touched.filter((f) => existsSync(f)) : placeFolders();
+  if (touched) console.log(`This change can only alter ${folders.length} of ${placeFolders().length} places, so only those are checked.`);
+  for (const folder of folders) {
     const { bad, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };
     if (!bad.length) { const size = weightOfPlace(folder); if (size > MOST) bad.push(`size: its shapes take ${Math.round(size / 1e6)} MB of graphics memory, over the ${MOST / 1e6} MB limit. Draw fewer buildings, or simplify the heaviest. See "Speed" in BUILDING.md`); }
     bad.push(...newer);

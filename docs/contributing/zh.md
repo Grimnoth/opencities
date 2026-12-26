@@ -1,6 +1,6 @@
 # 参与贡献
 
-[English](../../CONTRIBUTING.md) | 简体中文 | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | 简体中文 | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md) | [ไทย](th.md)
 
 最简单的方法是让你的 AI 完成设置。从 [opencities.dev](https://opencities.dev) 复制一段提示词，或者让你的编程智能体阅读 [AGENTS.md](../../AGENTS.md)。AGENTS.md 是英文的，但你的智能体可以用中文和你交流。
 
@@ -9,6 +9,8 @@
 1. **自动检查**会查看格式、位置、大小和来源。
 2. **真人审核**会查看 3D 效果。
 3. 合并之后，它会在 opencities.dev 上线，旁边显示你的 GitHub 用户名。
+
+**每人每天最多审核 5 个 pull request，** 这样每个人都能轮到。你可以提交更多，其余的会等到第二天。
 
 ## 适合第一次的贡献
 

@@ -1,0 +1,250 @@
+{
+  "id": "ie/dublin",
+  "name": "Dublin",
+  "region": "Leinster",
+  "country": "Ireland",
+  "names": {
+    "zh": {
+      "name": "都柏林",
+      "region": "Leinster"
+    },
+    "es": {
+      "name": "Dublín",
+      "region": "Leinster"
+    },
+    "fr": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "ja": {
+      "name": "ダブリン",
+      "region": "Leinster"
+    },
+    "de": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "pt": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "it": {
+      "name": "Dublino",
+      "region": "Leinster"
+    },
+    "ko": {
+      "name": "더블린",
+      "region": "Leinster"
+    },
+    "hi": {
+      "name": "डबलिन",
+      "region": "Leinster"
+    },
+    "pl": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "ru": {
+      "name": "Дублин",
+      "region": "Leinster"
+    },
+    "he": {
+      "name": "דבלין",
+      "region": "Leinster"
+    },
+    "fi": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "ar": {
+      "name": "دبلن",
+      "region": "Leinster"
+    },
+    "id": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "tr": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "vi": {
+      "name": "Dublin",
+      "region": "Leinster"
+    },
+    "ne": {
+      "name": "Dublin",
+      "region": "Leinster"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.345,
+    -6.268
+  ],
+  "reach": 3200,
+  "population": 588233,
+  "populationSource": "https://www.openstreetmap.org/relation/1109531",
+  "qualifies": "Dublin has about 588,233 people.",
+  "osm": "relation/1109531",
+  "wikidata": "Q1761",
+  "style": "dublin",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    640,
+    1472,
+    3360
+  ],
+  "photoSpots": {
+    "near": [
+      53.346,
+      -6.2612
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 84993,
+    "drawn": 44200,
+    "recorded": 118,
+    "floors": 13401,
+    "guessed": 30681,
+    "sections": 4437,
+    "bridges": 122,
+    "trees": 27578,
+    "mappedTrees": 23861,
+    "measured": 8231,
+    "notMeasured": 34523
+  },
+  "relief": 43,
+  "built": "2026-12-26",
+  "added": "2026-12-25",
+  "view": {
+    "at": [
+      53.3442,
+      -6.2569
+    ],
+    "facing": 78,
+    "distance": 330,
+    "rise": 0.27
+  },
+  "landmarks": [
+    {
+      "id": "w44075406",
+      "name": "Old Library",
+      "names": {}
+    },
+    {
+      "id": "r610966",
+      "name": "Custom House",
+      "names": {
+        "zh": "海关大楼",
+        "es": "The Custom House",
+        "ja": "カスタム・ハウス",
+        "de": "The Custom House",
+        "pt": "The Custom House",
+        "it": "Dogana di Dublino",
+        "ko": "더 커스텀 하우스",
+        "pl": "The Custom House",
+        "ru": "Здание ирландской таможни"
+      }
+    },
+    {
+      "id": "w43981182",
+      "name": "St Patrick's Cathedral",
+      "names": {
+        "zh": "圣派屈克大教堂",
+        "es": "Catedral de San Patricio de Dublín",
+        "fr": "Cathédrale Saint-Patrick de Dublin",
+        "ja": "聖パトリック大聖堂",
+        "de": "St. Patrick’s Cathedral",
+        "it": "Cattedrale di San Patrizio",
+        "ko": "세인트 패트릭 대성당",
+        "pl": "Katedra św. Patryka w Dublinie",
+        "ru": "Собор Святого Патрика",
+        "he": "קתדרלת פטריק הקדוש",
+        "fi": "Pyhän Patrickin katedraali",
+        "ar": "كاتدرائية القديس باتريك، دبلن",
+        "id": "Katedral Santo Patrick, Dublin"
+      }
+    },
+    {
+      "id": "w399007550",
+      "name": "Ha'penny Bridge",
+      "wikidata": "Q1034624",
+      "names": {
+        "zh": "半分橋",
+        "es": "Ha'penny Bridge",
+        "fr": "Ha'penny Bridge",
+        "ja": "ハーフペニー橋",
+        "de": "Ha’penny Bridge",
+        "it": "Ha'penny Bridge",
+        "pl": "Most Ha'penny",
+        "ru": "Мост Полпенни"
+      }
+    },
+    {
+      "id": "w44597908",
+      "name": "Guinness Storehouse",
+      "names": {
+        "zh": "吉尼斯啤酒厂博物馆",
+        "es": "Guinness Storehouse",
+        "fr": "Guinness Storehouse",
+        "de": "Guinness Storehouse",
+        "pt": "Guinness Storehouse",
+        "it": "Guinness Storehouse",
+        "ru": "Музей пива Гиннесс",
+        "fi": "Guinness Storehouse"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Laefer et al., 2015 Aerial Laser and Photogrammetry Survey of Dublin City, New York University. Around the center, contains modified Copernicus Sentinel data 2023",
+      "license": "CC BY 4.0; Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://doi.org/10.17609/N8MQ0N",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Laefer et al., 2015 Aerial Laser and Photogrammetry Survey of Dublin City, New York University",
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.17609/N8MQ0N",
+      "used": "Building heights and ground heights from the 2015 laser scan"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/44597908",
+      "used": "Shape of Guinness Storehouse"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2015 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "walk": {
+    "at": [
+      53.34439,
+      -6.25799
+    ],
+    "facing": 88,
+    "rise": -0.12
+  }
+}

@@ -1,0 +1,5 @@
+# Sources for Rome
+
+These parts of the map are under other terms than the rest of the city data. See [DATA-LICENSE.md](../../../DATA-LICENSE.md).
+
+- **Rome:** ground heights, building heights, the volumes of churches and the positions of trees from the [Database Geotopografico 1:5.000 (2014)](https://dati.lazio.it/en/dataset/2014-carta-tecnica-regionale-numerica-scala-1-5-000-provincia-di-roma) by Regione Lazio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenCities matched them to the map's buildings, and added typical roofs above the recorded gutters. The landmarks are drawn from OpenStreetMap, under the ODbL, and openly licensed photos, with the measurements named in each building's file. Separately from copyright, Italy's [cultural heritage code](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42) (articles 107 and 108) can require permission and a fee for commercial use of images of its state monuments, such as the Colosseum. If you use them commercially, check whether that applies to you.

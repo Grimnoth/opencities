@@ -2,7 +2,7 @@
 
 # איך תורמים
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | עברית | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | [Deutsch](de.md) | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | עברית | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md) | [ไทย](th.md)
 
 הדרך הקלה ביותר היא לתת ל־AI שלכם לעשות את ההכנות. העתיקו הנחיה מ־[opencities.dev](https://opencities.dev/he), או בקשו מסוכן התכנות שלכם לקרוא את [AGENTS.md](../../AGENTS.md).
 
@@ -11,6 +11,8 @@
 1. **בדיקות אוטומטיות** בוחנות את המבנה, המיקום, הגודל והמקורות.
 2. **אדם** מסתכל על התוצאה בתלת־ממד.
 3. אחרי המיזוג, השינוי עולה ל־opencities.dev, ושם המשתמש שלכם ב־GitHub מופיע בדף התורמים.
+
+**אנחנו בודקים לכל היותר 5 pull requests ביום לכל אדם,** כדי שכולם יקבלו תור. אפשר לפתוח יותר, והשאר מחכים ליום הבא.
 
 ## תרומות טובות להתחלה
 

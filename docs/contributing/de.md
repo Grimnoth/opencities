@@ -1,6 +1,6 @@
 # Mitmachen
 
-[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | Deutsch | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md)
+[English](../../CONTRIBUTING.md) | [简体中文](zh.md) | [Español](es.md) | [Français](fr.md) | [日本語](ja.md) | Deutsch | [Português (Brasil)](pt.md) | [Italiano](it.md) | [한국어](ko.md) | [हिन्दी](hi.md) | [Polski](pl.md) | [Русский](ru.md) | [עברית](he.md) | [Suomi](fi.md) | [العربية](ar.md) | [Bahasa Indonesia](id.md) | [Türkçe](tr.md) | [Tiếng Việt](vi.md) | [नेपाली](ne.md) | [ไทย](th.md)
 
 Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt von [opencities.dev](https://opencities.dev), oder sag deinem Coding-Agenten, er soll [AGENTS.md](../../AGENTS.md) lesen. Die Datei ist auf Englisch, aber dein Agent kann mit dir Deutsch sprechen.
 
@@ -9,6 +9,8 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 1. **Automatische Prüfungen** kontrollieren Format, Position, Größe und Quellen.
 2. **Ein Mensch** sieht sich das Ergebnis in 3D an.
 3. Sobald der Pull Request angenommen ist, erscheint dein Beitrag auf opencities.dev, und dein GitHub-Benutzername kommt auf die Seite der Mitwirkenden.
+
+**Wir prüfen höchstens 5 Pull Requests pro Person und Tag,** damit alle an die Reihe kommen. Du kannst mehr öffnen, der Rest wartet bis zum nächsten Tag.
 
 ## Gute erste Beiträge
 
