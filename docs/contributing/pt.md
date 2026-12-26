@@ -10,6 +10,8 @@ O jeito mais fácil é deixar sua IA preparar tudo. Copie um prompt de [openciti
 2. **Uma pessoa** olha o resultado em 3D.
 3. Depois de aceito, ele aparece no opencities.dev, e seu nome de usuário do GitHub entra na página de colaboradores.
 
+**Revisamos no máximo 5 pull requests por pessoa por dia,** para que todos tenham a sua vez. Você pode abrir mais, e o restante espera até o dia seguinte.
+
 ## Boas primeiras contribuições
 
 - Clique em um edifício que você conhece no site e escolha “Melhorar este edifício”.
