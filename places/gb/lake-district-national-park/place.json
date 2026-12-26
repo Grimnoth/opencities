@@ -138,61 +138,11 @@
     }
   ],
   "landmarks": [
-    {
-      "id": "n29877965",
-      "name": "Scafell Pike",
-      "names": {
-        "zh": "斯科费尔峰",
-        "es": "Scafell Pike",
-        "fr": "Scafell Pike",
-        "ja": "スカーフェル・パイク",
-        "de": "Scafell Pike",
-        "pt": "Scafell Pike",
-        "it": "Scafell Pike",
-        "pl": "Scafell Pike",
-        "ru": "Скофел-Пайк",
-        "he": "סקייפל פייק",
-        "fi": "Scafell Pike",
-        "ar": "جبل سكافل بيك",
-        "tr": "Scafell Pike"
-      }
-    },
-    {
-      "id": "w43060434",
-      "name": "Hardknott Roman Fort",
-      "wikidata": "Q1584994",
-      "names": {
-        "zh": "夏諾羅馬軍營",
-        "es": "Castrum de Hardknott",
-        "fr": "Mediobogdum",
-        "de": "Hardknott Roman Fort",
-        "pt": "Forte Romano de Hardknott",
-        "it": "Mediobogdum",
-        "pl": "Mediobogdum",
-        "ru": "Медиобогдум"
-      }
-    },
-    {
-      "id": "n5378256988",
-      "name": "Old Man of Coniston",
-      "names": {
-        "fr": "Old Man of Coniston",
-        "ja": "オールドマン・オブ・コニストン",
-        "it": "Old Man of Coniston"
-      }
-    },
-    {
-      "id": "n29766675",
-      "name": "Pike of Stickle",
-      "names": {}
-    },
-    {
-      "id": "n29877478",
-      "name": "Harter Fell",
-      "names": {
-        "de": "Harter Fell"
-      }
-    }
+    {"id":"n29877965","name":"Scafell Pike","names":{"zh":"斯科费尔峰","es":"Scafell Pike","fr":"Scafell Pike","ja":"スカーフェル・パイク","de":"Scafell Pike","pt":"Scafell Pike","it":"Scafell Pike","pl":"Scafell Pike","ru":"Скофел-Пайк","he":"סקייפל פייק","fi":"Scafell Pike","ar":"جبل سكافل بيك","tr":"Scafell Pike"}},
+    {"id":"w43060434","name":"Hardknott Roman Fort","wikidata":"Q1584994","names":{"zh":"夏諾羅馬軍營","es":"Castrum de Hardknott","fr":"Mediobogdum","de":"Hardknott Roman Fort","pt":"Forte Romano de Hardknott","it":"Mediobogdum","pl":"Mediobogdum","ru":"Медиобогдум"}},
+    {"id":"n5378256988","name":"Old Man of Coniston","names":{"fr":"Old Man of Coniston","ja":"オールドマン・オブ・コニストン","it":"Old Man of Coniston"}},
+    {"id":"n29766675","name":"Pike of Stickle","names":{}},
+    {"id":"n29877478","name":"Harter Fell","names":{"de":"Harter Fell"}}
   ],
   "view": {
     "at": [
