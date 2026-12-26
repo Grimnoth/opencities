@@ -523,7 +523,6 @@
           -122.473067
         ]
       ],
-      "base": 5.6,
       "top": 12.6,
       "roof": "flat",
       "windows": "none",
@@ -549,7 +548,7 @@
           -122.4726111
         ]
       ],
-      "base": 13.6,
+      "base": 12.6,
       "top": 15.2,
       "roof": "flat",
       "windows": "none",
@@ -591,7 +590,6 @@
           -122.4717842
         ]
       ],
-      "base": 5.6,
       "top": 12.2,
       "roof": "flat",
       "windows": "none",
