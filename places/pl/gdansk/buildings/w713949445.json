@@ -1,0 +1,23 @@
+{
+  "id": "w713949445",
+  "name": "Terrace on Dlugi Targ, north side",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 0.7,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/713949445",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "The map drew this terrace about 8 m tall. GUGiK's open surface model (0.5 m, flown in 2024) shows its floor 0.7 m above the square. The low stone wall along its edge is drawn by eye from photos on Wikimedia Commons.",
+  "sections": [
+    {"outline":[[54.3486228,18.6536111],[54.3485858,18.6535821],[54.3485423,18.653761],[54.3485361,18.6537857],[54.3485307,18.6538134],[54.3484685,18.6540679],[54.3485046,18.6540937],[54.3485312,18.6539889],[54.3485588,18.6538824],[54.3485757,18.65381],[54.3486023,18.6536959]],"top":0.7,"windows":"none","wall":"#b9b1a1","roofColor":"#a59f93"},
+    {"outline":[[54.3485858,18.6535821],[54.3485609,18.6536839],[54.3485623,18.6536849],[54.3485871,18.6535831]],"base":0.6499999999999999,"top":1.5499999999999998,"windows":"none","wall":"#c4bcab","roofColor":"#cdc5b5"},
+    {"outline":[[54.348552,18.6537209],[54.3485094,18.6538998],[54.3485107,18.6539007],[54.3485534,18.6537218]],"base":0.6499999999999999,"top":1.5499999999999998,"windows":"none","wall":"#c4bcab","roofColor":"#cdc5b5"},
+    {"outline":[[54.3484996,18.6539399],[54.3484685,18.6540679],[54.3484699,18.6540688],[54.348501,18.6539408]],"base":0.6499999999999999,"top":1.5499999999999998,"windows":"none","wall":"#c4bcab","roofColor":"#cdc5b5"}
+  ]
+}
