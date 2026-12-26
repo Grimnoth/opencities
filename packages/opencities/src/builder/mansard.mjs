@@ -38,7 +38,7 @@ export function sharedWalls(found) {
   };
 }
 
-const ROOF = { zinc: ["#8b949b", "#959da2", "#7f8990", "#9aa0a3"], slate: ["#59616a", "#646b73"], tile: ["#96614a", "#8a5f4c"] }, WALL = { brick: "#a2684f", millstone: "#b59a72", concrete: "#c6c0b4" };
+const ROOF = { zinc: ["#8b949b", "#959da2", "#7f8990", "#9aa0a3"], slate: ["#59616a", "#646b73"], tile: ["#96614a", "#8a5f4c"], canal: ["#b39377", "#a7896e", "#bc9d82", "#a9836a"] }, WALL = { brick: "#a2684f", millstone: "#b59a72", concrete: "#c6c0b4" };
 
 /** The pieces of a palace, as buildings of their own. */
 export const piecesOf = (b) => (b.official?.pieces ?? []).flatMap((o) => {
@@ -60,7 +60,7 @@ export function roofRow(b, joined, roll) {
   if (b.official.rise) return measuredRow(b, joined);
   const { eaves, roof, likely, wall } = b.official, kind = roof ?? likely, wide = Math.min(b.box[2] - b.box[0], b.box[3] - b.box[1]) / 2;
   if (!ROOF[kind] || eaves < 6 || eaves > 45 || b.size < 45 || wide < 6 || (!roof && b.size > 1500)) return b.size > 400 && eaves > 6 && wall !== "concrete" && !(b.official.year >= 1940) ? plainRow(b, wall) : null;
-  const rise = kind === "tile" ? 2.5 : eaves < 11 ? 2.5 : 3.2 + roll * 1.4, low = b.how === 2 && !b.typical ? b.height - rise : eaves;
+  const rise = kind === "tile" || kind === "canal" ? 2.5 : eaves < 11 ? 2.5 : 3.2 + roll * 1.4, low = b.how === 2 && !b.typical ? b.height - rise : eaves;
   if (low < 4) return null;
   return [Math.round((low + rise) * 2), 0, 5, Math.round(rise * 2), joined(b), 4, WALL[wall] ?? "", ROOF[kind][Math.floor(roll * 97) % ROOF[kind].length]];
 }
