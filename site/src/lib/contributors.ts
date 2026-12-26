@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { type Listed, REPO } from "./brand";
 import { withoutCountry } from "./countries.ts";
+import { github } from "./github.ts";
 import { pathOf } from "./language.ts";
 import { allPlaces } from "./places";
 import { type Changed, plain, tell, type Works } from "./pull";
@@ -22,9 +23,7 @@ async function merged(): Promise<Pull[]> {
   const all: Pull[] = [];
   try {
     for (let page = 1; page <= 20; page++) {
-      const r = await fetch(`https://api.github.com/repos/${REPO.split("/").slice(3).join("/")}/pulls?state=closed&per_page=100&page=${page}&v=${process.env.VERCEL_GIT_COMMIT_SHA ?? "local"}`, { headers: { Accept: "application/vnd.github+json" }, next: { revalidate: 3600 }, signal: AbortSignal.timeout(10_000) });
-      if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
-      const some: Pull[] = await r.json();
+      const some = await github<Pull[]>(`pulls?state=closed&per_page=100&page=${page}&v=${process.env.VERCEL_GIT_COMMIT_SHA ?? "local"}`, { next: { revalidate: 3600 } });
       all.push(...some);
       if (some.length < 100) break;
     }
@@ -41,9 +40,7 @@ async function merged(): Promise<Pull[]> {
 async function changed(number: number): Promise<Changed[]> {
   const all: Changed[] = [];
   for (let page = 1; page <= 30; page++) {
-    const r = await fetch(`https://api.github.com/repos/${REPO.split("/").slice(3).join("/")}/pulls/${number}/files?per_page=100&page=${page}`, { headers: { Accept: "application/vnd.github+json" }, cache: "force-cache", signal: AbortSignal.timeout(10_000) });
-    if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
-    const some: Changed[] = await r.json();
+    const some = await github<Changed[]>(`pulls/${number}/files?per_page=100&page=${page}`, { cache: "force-cache" });
     all.push(...some.map(({ filename, status }) => ({ filename, status })));
     if (some.length < 100) break;
   }
