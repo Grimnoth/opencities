@@ -1,8 +1,11 @@
 import { countryNames } from "./countries.ts";
 
 export const NAME = "OpenCities";
-/** The people who built it, named equally in the Feedback section of the About page. */
-export const BUILDERS = [{ name: "William Zhu", linkedin: "https://www.linkedin.com/in/william-wei-zhu/" }, { name: "Boxuan Zhou", linkedin: "https://www.linkedin.com/in/boxuan-zhou" }];
+/** The people who run it, named equally on the About and Privacy pages. */
+const BUILDERS = [{ name: "William Zhu", linkedin: "https://www.linkedin.com/in/william-wei-zhu/" }, { name: "Boxuan Zhou", linkedin: "https://www.linkedin.com/in/boxuan-zhou" }, { name: "Ben Young", linkedin: "https://www.linkedin.com/in/obenyoung/" }, { name: "Rafael Kovashikawa", linkedin: "https://www.linkedin.com/in/rkovashikawa/" }];
+const [a, b, c, d] = BUILDERS;
+/** Their names and links, for a sentence with `<a>{a}</a>`, `<b>{b}</b>`, `<c>{c}</c>` and `<d>{d}</d>`. */
+export const PEOPLE = { values: { a: a.name, b: b.name, c: c.name, d: d.name }, links: { a: a.linkedin, b: b.linkedin, c: c.linkedin, d: d.linkedin } };
 export const TAGLINE = "Build our cities in 3D, together.";
 export const SITE = "https://opencities.dev";
 export const REPO = "https://github.com/william-wei-zhu/opencities";

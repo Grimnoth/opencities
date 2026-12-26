@@ -75,6 +75,10 @@
     "ne": {
       "name": "Dallas",
       "region": "Texas"
+    },
+    "th": {
+      "name": "แดลลัส",
+      "region": "รัฐเทกซัส"
     }
   },
   "kind": "city",

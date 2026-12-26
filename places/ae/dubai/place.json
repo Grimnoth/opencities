@@ -73,6 +73,10 @@
     },
     "ne": {
       "name": "दुबई"
+    },
+    "th": {
+      "name": "ดูไบ",
+      "region": "รัฐดูไบ"
     }
   },
   "kind": "city",
@@ -239,109 +243,11 @@
     "rise": -0.25
   },
   "landmarks": [
-    {
-      "id": "w446646206",
-      "name": "Burj Khalifa",
-      "names": {
-        "zh": "哈利法塔",
-        "es": "Burj Khalifa",
-        "fr": "Burj Khalifa",
-        "ja": "ブルジュ・ハリーファ",
-        "de": "Burj Khalifa",
-        "pt": "Burj Khalifa",
-        "it": "Burj Khalifa",
-        "ko": "부르즈 할리파",
-        "hi": "बुर्ज ख़लीफ़ा",
-        "pl": "Burdż Chalifa",
-        "ru": "Бурдж-Халифа",
-        "he": "בורג' ח'ליפה",
-        "fi": "Burj Khalifa",
-        "ar": "برج خليفة",
-        "id": "Menara Khalifa",
-        "tr": "Burç Halife",
-        "vi": "Burj Khalifa",
-        "ne": "बुर्ज खलिफा"
-      }
-    },
-    {
-      "id": "w12700546",
-      "name": "Burj Al Arab",
-      "names": {
-        "zh": "阿拉伯塔",
-        "es": "Burj Al Arab",
-        "fr": "Burj-Al-Arab",
-        "ja": "ブルジュ・アル・アラブ",
-        "de": "Burj al Arab",
-        "pt": "Burj Al Arab",
-        "it": "Burj al-Arab",
-        "ko": "부르즈 알 아랍",
-        "hi": "बुर्ज अल अरब",
-        "pl": "Burdż al-Arab",
-        "ru": "Бурдж аль-Араб",
-        "he": "בורג' אל-ערב",
-        "fi": "Burj al-arab",
-        "ar": "برج العرب",
-        "id": "Burj al-Arab",
-        "tr": "Burç El Arap",
-        "vi": "Burj al-Arab"
-      }
-    },
-    {
-      "id": "r23154417",
-      "name": "Museum of the Future",
-      "names": {
-        "zh": "迪拜未来博物馆",
-        "es": "Museo del futuro",
-        "fr": "Musée du futur",
-        "de": "Museum der Zukunft",
-        "pt": "Museu do Futuro",
-        "it": "Museo del futuro",
-        "hi": "भविष्य का संग्रहालय",
-        "he": "מוזיאון העתיד",
-        "fi": "Tulevaisuuden museo",
-        "ar": "متحف المستقبل",
-        "id": "Museum of the Future"
-      }
-    },
-    {
-      "id": "w89790675",
-      "name": "Atlantis, The Palm",
-      "names": {
-        "zh": "亞特蘭提斯酒店",
-        "es": "Hotel Atlantis",
-        "fr": "Hôtel Atlantis",
-        "ja": "アトランティス・ザ・パーム",
-        "de": "Atlantis The Palm, Dubai",
-        "pt": "Atlantis Hotel",
-        "it": "Atlantis",
-        "ko": "아틀란티스 더 팜",
-        "pl": "Atlantis The Palm",
-        "ru": "Atlantis The Palm",
-        "fi": "Atlantis-hotelli",
-        "ar": "أتلانتس دبي",
-        "id": "Atlantis, The Palm",
-        "tr": "Atlantis Otel",
-        "vi": "Atlantis The Palm, Dubai"
-      }
-    },
-    {
-      "id": "w386649647",
-      "name": "Dubai Frame",
-      "names": {
-        "es": "Dubai Frame",
-        "fr": "Dubai Frame",
-        "ja": "ドバイフレーム",
-        "de": "Dubai Frame",
-        "it": "Dubai Frame",
-        "ko": "두바이 프레임",
-        "hi": "दुबई फ्रेम",
-        "ru": "Дубайская рамка",
-        "he": "מסגרת דובאי",
-        "fi": "Dubai Frame",
-        "ar": "برواز دبي",
-        "id": "Dubai Frame"
-      }
-    }
+    {"id":"w446646206","name":"Burj Khalifa","names":{"zh":"哈利法塔","es":"Burj Khalifa","fr":"Burj Khalifa","ja":"ブルジュ・ハリーファ","de":"Burj Khalifa","pt":"Burj Khalifa","it":"Burj Khalifa","ko":"부르즈 할리파","hi":"बुर्ज ख़लीफ़ा","pl":"Burdż Chalifa","ru":"Бурдж-Халифа","he":"בורג' ח'ליפה","fi":"Burj Khalifa","ar":"برج خليفة","id":"Menara Khalifa","tr":"Burç Halife","vi":"Burj Khalifa","ne":"बुर्ज खलिफा","th":"บุรจญ์เคาะลีฟะฮ์"}},
+    {"id":"w12700546","name":"Burj Al Arab","names":{"zh":"阿拉伯塔","es":"Burj Al Arab","fr":"Burj-Al-Arab","ja":"ブルジュ・アル・アラブ","de":"Burj al Arab","pt":"Burj Al Arab","it":"Burj al-Arab","ko":"부르즈 알 아랍","hi":"बुर्ज अल अरब","pl":"Burdż al-Arab","ru":"Бурдж аль-Араб","he":"בורג' אל-ערב","fi":"Burj al-arab","ar":"برج العرب","id":"Burj al-Arab","tr":"Burç El Arap","vi":"Burj al-Arab","th":"บุรญุลอะร็อบ"}},
+    {"id":"r23154417","name":"Museum of the Future","names":{"zh":"迪拜未来博物馆","es":"Museo del futuro","fr":"Musée du futur","de":"Museum der Zukunft","pt":"Museu do Futuro","it":"Museo del futuro","hi":"भविष्य का संग्रहालय","he":"מוזיאון העתיד","fi":"Tulevaisuuden museo","ar":"متحف المستقبل","id":"Museum of the Future"}},
+    {"id":"w89790675","name":"Atlantis, The Palm","names":{"zh":"亞特蘭提斯酒店","es":"Hotel Atlantis","fr":"Hôtel Atlantis","ja":"アトランティス・ザ・パーム","de":"Atlantis The Palm, Dubai","pt":"Atlantis Hotel","it":"Atlantis","ko":"아틀란티스 더 팜","pl":"Atlantis The Palm","ru":"Atlantis The Palm","fi":"Atlantis-hotelli","ar":"أتلانتس دبي","id":"Atlantis, The Palm","tr":"Atlantis Otel","vi":"Atlantis The Palm, Dubai"}},
+    {"id":"w386649647","name":"Dubai Frame","names":{"es":"Dubai Frame","fr":"Dubai Frame","ja":"ドバイフレーム","de":"Dubai Frame","it":"Dubai Frame","ko":"두바이 프레임","hi":"दुबई फ्रेम","ru":"Дубайская рамка","he":"מסגרת דובאי","fi":"Dubai Frame","ar":"برواز دبي","id":"Dubai Frame"}}
   ],
   "unfinished": [
     {
