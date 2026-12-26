@@ -149,13 +149,6 @@ export function cottonBowl(zero) {
   // The neon name: green tubes around pale letters.
   const sign = (m, pen, o) => write(m, "COTTON BOWL", 3, pen, (x, y) => [0.2 + x, FACE - o, 172.1 + y], [0, -1, 0], { gap: 0.33, wide: 0.98 });
   sign(GREEN, 0.62, 0.16); sign("lamp #dcffd9", 0.24, 0.26);
-  // The two cotton bolls.
-  for (const u of [-14.9, 15.1]) {
-    const oval = (m, a, b, o, x = 0, y = 0, n = 32) => face(m, Array.from({ length: n }, (_, i) => [u + x + a * cos((i / n) * 2 * PI), FACE - o, 158.6 + y + b * sin((i / n) * 2 * PI)]), [0, -1, 0]);
-    oval("lamp #f3f5f2", 2.75, 3.95, 0.12); oval("paint #252c30", 2.5, 3.7, 0.18); oval("lamp #f3f5f2", 0.95, 2, 0.24, -0.72, 0.65); oval("lamp #f3f5f2", 0.95, 2, 0.24, 0.72, 0.65); oval("lamp #ffffff", 0.85, 2.15, 0.28, 0, 0.7);
-    for (const k of [-1, 1]) face(GREEN, [[u, FACE - 0.34, 156.5], [u + k * 1.75, FACE - 0.34, 157.7], [u + k * 1.5, FACE - 0.34, 159.2], [u + k * 0.75, FACE - 0.34, 157.6]], [0, -1, 0]);
-    face(GREEN, [[u - 0.14, FACE - 0.36, 156.8], [u + 0.14, FACE - 0.36, 156.8], [u + 0.35, FACE - 0.36, 155.4], [u + 0.05, FACE - 0.36, 155.4]], [0, -1, 0]);
-  }
   // The main gate: a porch at the top of broad steps.
   { const HALL = 142.8, m = 0.6; box(CREAM, -11.6, 13, -106.8, F0, 137, HALL, PLAIN); box(CREAM, -11.6, 13, -101.6, F0, 145.4, 146.5, DECK); pane(GLOW, -9, 10.4, HALL, 145.3, 0.05); for (const u of [-11.3, -6.2, -1.5, 2.9, 7.6, 12.7]) box(CREAM, u - 0.45, u + 0.45, -101.5, -100.6, HALL, 145.4);
     for (const [a, b] of [[-11.6, -8.2], [9.6, 13]]) box(CREAM, a, b, -106.8, -106.3, HALL, 143.9); for (const a of [-11.6, 12.6]) box(CREAM, a, a + 0.4, -106.8, -101.6, HALL, 143.9);
