@@ -134,6 +134,11 @@ export const CITIES = [
     box: [21.22, -157.97, 21.42, -157.7], outlines: overturePieces, houses: unmapped, mountains: true,
     source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints", license: "ODbL-1.0", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
   },
+  // Ayutthaya, an island between three rivers on a plain 2 to 5 m above the sea. The world's heights hold treetops and towers, which look like hills. The map lacks many of its houses.
+  {
+    box: [14.27, 100.48, 14.45, 100.66], bare: true, flat: true, outlines: overturePieces, houses: unmapped,
+    source: { name: "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings", license: "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)", url: "https://docs.overturemaps.org/attribution/", used: "Houses that OpenStreetMap doesn't have" },
+  },
 ];
 const cityAt = ([lat, lon]) => CITIES.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
 
