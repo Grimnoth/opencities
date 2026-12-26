@@ -4,7 +4,7 @@ English | [简体中文](docs/contributing/zh.md) | [Español](docs/contributing
 
 The easiest way is to let your AI do the setup. Copy a prompt from [opencities.dev](https://opencities.dev), or tell your coding agent to read [AGENTS.md](AGENTS.md). For a new city, it starts with [seven steps](AGENTS.md#add-a-city-in-seven-steps), and `npm run ready` checks the result before you send it.
 
-## Our four principles
+## Our five principles
 
 They help you decide what to add, and help us decide what to merge.
 
@@ -12,6 +12,7 @@ They help you decide what to add, and help us decide what to merge.
 2. **Openness.** Add only what everyone may use: your own work, or openly licensed sources with their credit. Never copy from Google, Apple or other closed maps. If you aren't sure about the rights, leave it out.
 3. **Delight.** Add a detail when it is interesting, and makes the city better for the people who visit it.
 4. **Simplicity.** Keep it easy to use and easy to understand. Above all, don't crowd the screen with more buttons, labels or panels.
+5. **True to the real place.** Measure where you can, and mark what is estimated.
 
 ## What happens to your pull request
 
