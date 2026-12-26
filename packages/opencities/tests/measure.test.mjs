@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { area } from "../src/builder/geo.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
 import { cells, fromScan, liftDecks, stoodBefore, towersOf } from "../src/builder/measure.mjs";
-import { EMPTY, withHigh } from "../src/builder/scan.mjs";
+import { depthOf, EMPTY, fillScan, pickScans, withHigh } from "../src/builder/scan.mjs";
 import { color } from "../src/builder/sections.mjs";
 
 // A 40 by 40 meter block, in half meters, with a 20 by 20 meter tower in one corner.
@@ -128,4 +128,39 @@ test("a scan that calls towers noise gives their roofs back, without its birds",
   assert.equal(other[7 * n + 7], 4107);
   assert.equal(other[15 * n + 15], EMPTY);
   assert.equal(other[3], 1300);
+});
+
+const scanned = (name, west, east) => ({ properties: { name }, geometry: { type: "Polygon", coordinates: [[[west, 36], [east, 36], [east, 39], [west, 39]]] } });
+
+test("a second scan is read only where the newest stops inside the map", () => {
+  const north = scanned("CA_North_2023", -123, -122), south = scanned("CA_South_2021", -122.1, -121), old = scanned("CA_Old_2010", -124, -120), all = [old, south, north];
+  assert.deepEqual(pickScans(all, [37.5, -122.5], 5000).map((s) => s.name), ["CA_North_2023"]);
+  assert.deepEqual(pickScans(all, [37.5, -122.02], 5000).map((s) => s.name), ["CA_North_2023", "CA_South_2021"]);
+  assert.deepEqual(pickScans([old], [37.5, -122.5], 5000).map((s) => s.name), ["CA_Old_2010"]);
+  assert.deepEqual(pickScans([], [37.5, -122.5], 5000), []);
+});
+
+test("one scan fills only the squares another never saw", () => {
+  const n = 64, blank = () => new Int16Array(n * n).fill(EMPTY), a = { n, ground: blank(), roof: blank() }, b = { n, ground: blank().fill(50), roof: blank().fill(90) };
+  a.ground[0] = 10;
+  assert.equal(fillScan(a, b), 3);
+  assert.equal(a.ground[0], 10);
+  assert.equal(a.ground[1], EMPTY);
+  assert.equal(a.roof[40], 90);
+  assert.equal(fillScan({ n, ground: blank(), roof: blank() }, { n, ground: blank(), roof: blank() }), 0);
+});
+
+test("a scan of half a state is read deeper than one of a city", () => {
+  assert.equal(depthOf({ bounds: [0, 0, 0, 21110], span: 128 }), 10);
+  assert.equal(depthOf({ bounds: [0, 0, 0, 416484], span: 128 }), 12);
+  // One that only fills gaps is read just finely enough.
+  assert.equal(depthOf({ bounds: [0, 0, 0, 21110], span: 128 }, true), 8);
+  assert.equal(depthOf({ bounds: [0, 0, 0, 416484], span: 128 }, true), 12);
+});
+
+test("a building is only as sure to have stood as the oldest scan a map was read from", () => {
+  assert.equal(stoodBefore({ year: "2019" }, 2023), true);
+  assert.equal(stoodBefore({ year: "2019" }, 2023, 2017), false);
+  assert.equal(stoodBefore({ year: "2010" }, 2023, 2017), true);
+  assert.equal(stoodBefore({ use: "house" }, 2023, 2017), true);
 });
