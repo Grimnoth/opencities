@@ -10,6 +10,7 @@
     "about": "node packages/opencities/bin/opencities.mjs about",
     "areas": "node packages/opencities/bin/opencities.mjs areas",
     "sights": "node packages/opencities/bin/opencities.mjs sights",
+    "tree-shapes": "node packages/opencities/bin/opencities.mjs tree-shapes",
     "languages": "node packages/opencities/bin/opencities.mjs languages",
     "street": "node packages/opencities/bin/opencities.mjs street",
     "landmark": "node packages/opencities/bin/opencities.mjs landmark",
