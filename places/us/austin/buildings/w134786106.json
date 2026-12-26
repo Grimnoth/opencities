@@ -1,0 +1,215 @@
+{
+ "id": "w134786106",
+ "name": "Fairmont Austin",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 180.0,
+   "source": "https://www.skyscrapercenter.com/building/x/13966",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/134786106",
+  "https://commons.wikimedia.org/wiki/File:Fairmont_Austin_2021-08-10.jpg"
+ ],
+ "notes": "The roofs follow the 2017 laser scan, made while the building was being finished. The mast was added later. It ends at the published height, and its place, between the two parts of the building, is estimated from a photo. The slanted roof edges are left out, and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2625408,
+     -97.7383283
+    ],
+    [
+     30.2624554,
+     -97.7383595
+    ],
+    [
+     30.2625049,
+     -97.7385311
+    ],
+    [
+     30.2623027,
+     -97.7386143
+    ],
+    [
+     30.2619793,
+     -97.7387288
+    ],
+    [
+     30.2619659,
+     -97.7386871
+    ],
+    [
+     30.261885,
+     -97.7387131
+    ],
+    [
+     30.2616739,
+     -97.7379486
+    ],
+    [
+     30.2618536,
+     -97.7378706
+    ],
+    [
+     30.2623656,
+     -97.7376834
+    ],
+    [
+     30.2623926,
+     -97.7377666
+    ],
+    [
+     30.2625228,
+     -97.7382451
+    ]
+   ],
+   "top": 37.0,
+   "wall": "#5e8fc0",
+   "roofColor": "#a9adb0",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.2622803,
+     -97.7384115
+    ],
+    [
+     30.2621141,
+     -97.7378186
+    ],
+    [
+     30.2623701,
+     -97.737725
+    ],
+    [
+     30.2625363,
+     -97.7383179
+    ]
+   ],
+   "top": 130.5,
+   "wall": "#5e8fc0",
+   "roofColor": "#a9adb0",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.2623252,
+     -97.7385883
+    ],
+    [
+     30.2622803,
+     -97.7384115
+    ],
+    [
+     30.262451,
+     -97.7383491
+    ],
+    [
+     30.2625004,
+     -97.7385259
+    ]
+   ],
+   "top": 130.0,
+   "wall": "#5e8fc0",
+   "roofColor": "#a9adb0",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     30.2623422,
+     -97.7383778
+    ],
+    [
+     30.2622477,
+     -97.7380197
+    ],
+    [
+     30.2623336,
+     -97.7379893
+    ],
+    [
+     30.2624281,
+     -97.7383474
+    ]
+   ],
+   "base": 130,
+   "top": 137.6,
+   "wall": "#8a9299",
+   "roofColor": "#a9adb0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     30.262406,
+     -97.7383605
+    ],
+    [
+     30.262413,
+     -97.7383652
+    ],
+    [
+     30.262413,
+     -97.7383746
+    ],
+    [
+     30.262406,
+     -97.7383793
+    ],
+    [
+     30.262399,
+     -97.7383746
+    ],
+    [
+     30.262399,
+     -97.7383652
+    ]
+   ],
+   "base": 130,
+   "top": 155,
+   "wall": "#c9cdd0",
+   "roofColor": "#c9cdd0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     30.262406,
+     -97.7383663
+    ],
+    [
+     30.2624088,
+     -97.7383681
+    ],
+    [
+     30.2624088,
+     -97.7383717
+    ],
+    [
+     30.262406,
+     -97.7383735
+    ],
+    [
+     30.2624033,
+     -97.7383717
+    ],
+    [
+     30.2624033,
+     -97.7383681
+    ]
+   ],
+   "base": 154.8,
+   "top": 180,
+   "wall": "#c9cdd0",
+   "roofColor": "#c9cdd0",
+   "windows": "none"
+  }
+ ]
+}

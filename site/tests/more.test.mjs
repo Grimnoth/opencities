@@ -22,7 +22,16 @@ test("numbers in Nepali, Hindi and Arabic digits are checked too", () => {
   assert.equal(says("यो १९२४ मा बन्यो।", "ne"), undefined);
   assert.ok(says("اكتمل عام ١٨٥٩ ووزنه ١٣٬٧٠٠ كغ.", "ar"));
   assert.equal(says("اكتمل عام ١٩٢٤.", "ar"), undefined);
+  assert.ok(says("สร้างเสร็จในปี ๑๘๕๙", "th"));
+  assert.equal(says("สร้างเสร็จในปี 1924", "th"), undefined);
   assert.ok(says("It was finished in 1859.", "en", "लन्डन, London: Big Ben १८५९ मा बन्यो।"));
+});
+test("a year on a Thai page can be in the Buddhist Era", () => {
+  const says = (surprise, page) => checked(reply({ surprise }, page), asked).surprise;
+  assert.ok(says("It was finished in 1859.", "Big Ben, London สร้างเสร็จ พ.ศ. 2402"));
+  assert.ok(says("It was finished in 1859.", "Big Ben, London สร้างเสร็จ พ.ศ. ๒๔๐๒"));
+  assert.equal(says("It was finished in 1860.", "Big Ben, London สร้างเสร็จ พ.ศ. 2402"), undefined);
+  assert.equal(says("It was finished in 1859.", "Big Ben, London, has 2402 parts."), undefined);
 });
 test("without an address, the source has to name a street nearby", () => {
   const diamond = { name: "Irene Diamond Building", near: ["West 65th Street", "Broadway"], city: "New York, NY", language: "en" }, says = (page) => checked(reply({ surprise: "It has a glass studio." }, page), diamond).surprise;
@@ -82,7 +91,7 @@ test("a name alone doesn't tell one small block from another", () => {
 });
 test("an answer in the wrong language is dropped", () => {
   const says = (about, language) => checked(reply({ about }, "London: Big Ben."), { ...asked, language }).about;
-  for (const language of ["ja", "ko", "hi", "zh", "de", "pl", "ru", "he", "fi", "ar", "id", "tr", "vi", "ne"]) assert.equal(says("This is the clock tower of the palace and its bell.", language), undefined);
+  for (const language of ["ja", "ko", "hi", "zh", "de", "pl", "ru", "he", "fi", "ar", "id", "tr", "vi", "ne", "th"]) assert.equal(says("This is the clock tower of the palace and its bell.", language), undefined);
   assert.ok(says("Das ist der Uhrturm des Palastes.", "de"));
 });
 
