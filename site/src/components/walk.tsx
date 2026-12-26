@@ -13,7 +13,7 @@ import type { Step } from "./guide";
 import { Hours, useOpen } from "./hours";
 import { Back, useText } from "./text";
 
-const KEY = "opencities-avatar", NAME = "opencities-name-number", FOLDER = "/avatars", CAR = "/drive/car.bin";
+const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", FOLDER = "/avatars", CAR = "/drive/car.bin";
 type Outfit = (typeof OUTFITS)[number];
 /** People come in the hoodie, so only the other outfits are named. */
 const nameOf = (person: string, outfit: Outfit) => (outfit === "hoodie" ? person : `${person}+${outfit}`);
@@ -70,13 +70,13 @@ export const WalkButton = ({ id, place, onClick }: { id: string; place: string; 
   return (
     <button onClick={onClick} className="group relative flex h-30 lg:h-[clamp(7.5rem,min(28cqi,18dvh),9rem)] items-center overflow-hidden rounded-lg bg-linear-to-b from-[#7fb2dc] to-[#f6dcc0] ps-5 text-start text-black hover:brightness-105 max-sm:h-27 max-sm:ps-4">
       <span className="relative z-10 min-w-0 flex-1 text-[clamp(1.25rem,6.6cqi,1.7rem)] leading-[1.12] font-bold tracking-tight text-balance">{t("walk.in", { place })}{people > 0 && <span className="mt-1 block text-[0.72em] leading-tight font-semibold tracking-normal">{count("walk.with", people)}</span>}</span>
-      <img src={`${FOLDER}/looks/crew-trio.webp`} alt="" className="h-full max-[22.5rem]:h-[78%] w-auto shrink-0 self-end transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none origin-bottom" />
+      <img src={`${FOLDER}/looks/crew-carpet-duck.webp`} alt="" className="h-full max-[22.5rem]:h-[78%] w-auto shrink-0 self-end transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none origin-bottom" />
     </button>
   );
 };
 
 /** Choosing a person and an outfit, then walking around the city as them. */
-export function Walk({ places, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive }: { /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the VR button goes among the small buttons. */ vrSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
+export function Walk({ places, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, mingles }: { /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the VR button goes among the small buttons. */ vrSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
   const { t, count } = useText(), [person, setPerson] = useState("a"), [outfit, setOutfit] = useState<Outfit>("hoodie"), [state, setState] = useState<"idle" | "loading" | "failed">("idle"), [help, setHelp] = useState(true), [known, setKnown] = useState(false);
   const [way, setWay] = useState<Way>("walk"), [coat, setCoat] = useState<PaintName>("red"), latest = useRef(0), wish = useRef({ way, coat });
   wish.current = { way, coat };
@@ -98,6 +98,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
   /** Other people here: the connection, whether someone wants it, how many are here, and the list of emoji. */
   const live = useRef<Live | null>(null), [social, setSocial] = useState(true), [here, setHere] = useState<number | null>(null), [full, setFull] = useState(false), [emoji, setEmoji] = useState(false), emojiNow = useRef(emoji), standing = useRef(areaId);
   emojiNow.current = emoji;
+  if (step === "walk") mingles.current = social;
   /** Rides with other people: what is going on, and who is close enough to ask. */
   const [ride, setRide] = useState<Rides>({ aboard: null, riders: 0, asked: null, waiting: null }), [close, setClose] = useState<Close | null>(null), follow = useRef<(map: string) => void>(() => {});
   /** Public is the room that everybody shares. Private is a room of one's own, for whoever has its link. */
@@ -141,9 +142,12 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
   const jump = () => { if (me.current?.jump()) jumped.current?.(); };
   useEffect(() => {
     try { const [p, o] = (localStorage.getItem(KEY) ?? "").split("+"); if (PEOPLE.includes(p)) setPerson(p); setOutfit(OUTFITS.find((x) => x === o) ?? "hoodie"); } catch { /* storage is blocked */ }
-    try { const n = localStorage.getItem(NAME); if (n !== null && names[Number(n)]) setTitle(Number(n)); /* Names were typed at first. */ localStorage.removeItem("opencities-name"); } catch { /* storage is blocked */ }
+    // A name from the list to begin with, unless they chose one, or chose none.
+    let given: number | null = Math.floor(Math.random() * names.length);
+    try { const n = localStorage.getItem(NAME); if (n === NAMELESS) given = null; else if (n !== null && names[Number(n)]) given = Number(n); /* Names were typed at first. */ localStorage.removeItem("opencities-name"); } catch { /* storage is blocked */ }
+    setTitle(given);
     // An invitation says which room, for this visit only.
-    setSocial(arrive ? !arrive.room : wantsLive());
+    setSocial(again && mingles.current !== null ? mingles.current : arrive ? !arrive.room : wantsLive());
     setKnown(true);
     let held = city.current;
     left.current = (view) => { held = view; };
@@ -157,12 +161,14 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
     listing.current?.abort();
     listing.current = request;
     setState("loading");
-    try { localStorage.setItem(KEY, a); if (title !== null) localStorage.setItem(NAME, String(title)); else localStorage.removeItem(NAME); } catch { /* storage is blocked */ }
+    try { localStorage.setItem(KEY, a); localStorage.setItem(NAME, title === null ? NAMELESS : String(title)); } catch { /* storage is blocked */ }
     try {
       const walker = await city.current?.explore(FOLDER, a, arrive?.at, 0, arrive ? undefined : stop ?? undefined, arrive ? { y: arrive.y, facing: arrive.facing } : undefined);
       if (request.signal.aborted) return;
       if (!walker) return setState("failed");
       me.current = walker;
+      // The city may have opened after this did, as with an invitation or another city, and it must be the one to leave.
+      if (city.current) left.current(city.current);
       setWay("walk"); setTray(false); setCar("idle");
       const watch = (w: NonNullable<Walker>) => w.watch((now) => { setDriving(now.driving); setHovering(now.hovering); setHigh(now.high); setDiving(now.diving); air.current(now.hovering || now.high); });
       watch(walker);
@@ -191,7 +197,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
     } catch { if (!request.signal.aborted) setState("failed"); }
   };
 
-  const quick = Boolean(stop || arrive) && state !== "failed", startNow = useRef(start);
+  const quick = Boolean(stop || arrive || again) && state !== "failed", startNow = useRef(start);
   startNow.current = start;
   useEffect(() => { if (quick && ready && known && step === "pick" && state === "idle") void startNow.current(); }, [quick, ready, known, step, state]);
 
@@ -296,8 +302,8 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
       <div role="group" aria-label={t("walk.outfit")} className="mt-3 grid grid-cols-4 gap-2">
         {OUTFITS.map((o) => (
           <button key={o} onClick={() => setOutfit(o)} aria-pressed={o === outfit} className={`overflow-hidden rounded-md border-2 bg-white/10 text-[13px] hover:border-white ${o === outfit ? "border-[#f3c56b]" : "border-transparent"}`}>
-            <img src={look(person, o)} alt="" width={360} height={600} className="aspect-square w-full object-cover object-[50%_18%]" />
-            <span className="block truncate px-1 py-1.5">{t(`walk.outfit.${o}`)}</span>
+            <img src={look(person, o)} alt="" width={360} height={600} className="h-14 w-full object-cover object-[50%_14%]" />
+            <span className="block truncate px-1 py-1">{t(`walk.outfit.${o}`)}</span>
           </button>
         ))}
       </div>
