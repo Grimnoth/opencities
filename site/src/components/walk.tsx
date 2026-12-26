@@ -76,12 +76,12 @@ export const WalkButton = ({ id, place, onClick }: { id: string; place: string; 
 };
 
 /** Choosing a person and an outfit, then walking around the city as them. */
-export function Walk({ places, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, mingles }: { /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the VR button goes among the small buttons. */ vrSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
+export function Walk({ places, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, intoVr, mingles }: { /** They pressed the headset button on the map: no avatar to choose, and VR as soon as the city is ready. */ intoVr: boolean; /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the VR button goes among the small buttons. */ vrSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
   const { t, count } = useText(), [person, setPerson] = useState("a"), [outfit, setOutfit] = useState<Outfit>("hoodie"), [state, setState] = useState<"idle" | "loading" | "failed">("idle"), [help, setHelp] = useState(true), [known, setKnown] = useState(false);
   const [way, setWay] = useState<Way>("walk"), [coat, setCoat] = useState<PaintName>("red"), latest = useRef(0), wish = useRef({ way, coat });
   wish.current = { way, coat };
   const [driving, setDriving] = useState(false), [hovering, setHovering] = useState(false), [high, setHigh] = useState(false), [diving, setDiving] = useState(false), [car, setCar] = useState<"idle" | "loading" | "failed">("idle");
-  const [vr, setVr] = useState<"none" | "ready" | "loading" | "on" | "failed">("none"), vrNow = useRef(vr);
+  const [vr, setVr] = useState<"none" | "ready" | "loading" | "on" | "failed" | "ask">("none"), vrNow = useRef(vr);
   vrNow.current = vr;
   /** The pretend headset has keys instead of controllers, so it brings its own list. */
   const vrHelp = headset.keys ?? t("walk.vr.help");
@@ -156,7 +156,8 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
 
   useEffect(() => { if (ready && step === "pick") first.current?.focus({ preventScroll: true }); }, [ready, step]);
 
-  const start = async () => {
+  /** `wearing` goes on into VR. */
+  const start = async (wearing = false) => {
     const a = nameOf(person, outfit), request = new AbortController();
     listing.current?.abort();
     listing.current = request;
@@ -194,12 +195,13 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         });
       });
       done.current("walk");
+      if (wearing) void wear(true);
     } catch { if (!request.signal.aborted) setState("failed"); }
   };
 
-  const quick = Boolean(stop || arrive || again) && state !== "failed", startNow = useRef(start);
+  const quick = Boolean(stop || arrive || again || intoVr) && state !== "failed", startNow = useRef(start);
   startNow.current = start;
-  useEffect(() => { if (quick && ready && known && step === "pick" && state === "idle") void startNow.current(); }, [quick, ready, known, step, state]);
+  useEffect(() => { if (quick && ready && known && step === "pick" && state === "idle") void startNow.current(intoVr); }, [quick, ready, known, step, state]);
 
   /** Someone picked another city on the map, or a spot past the edge of this one. */
   const [going, setGoing] = useState(false), trip = useRef(0);
@@ -217,15 +219,16 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
 
   /** The headset button shows only where one is connected, or where the browser runs in one. */
   useEffect(() => { setVr((now) => (now === "loading" || now === "on" ? now : headset.ready ? "ready" : "none")); }, [headset.ready]);
-  const wear = async () => {
+  /** Browsers only allow VR shortly after a press. `late` says the city was loading since then, so a refusal shows a large button instead of an error. */
+  const wear = async (late = false) => {
     if (vr === "on") return city.current?.unwear();
     setVr("loading");
     try {
       const on = await city.current?.wear(vrHelp, () => setVr((now) => (now === "on" ? "ready" : now)));
-      setVr(on ? "on" : "failed");
+      setVr(on ? "on" : late ? "ask" : "failed");
       // People wear a headset on foot.
       if (on) { latest.current++; setWay("walk"); setCar("idle"); setTray(false); setBig(false); setShop(null); }
-    } catch (error) { console.error(error); setVr("failed"); }
+    } catch (error) { if (!late) console.error(error); setVr(late ? "ask" : "failed"); }
   };
 
   /** Whatever someone picks, they are on it or flying with it right away. */
@@ -321,7 +324,8 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         </div>
         <p className="mt-1 text-[13px]">{t(social ? "live.public.note" : "live.private.note")}</p>
       </div>}
-      <button disabled={!ready || state === "loading"} onClick={start} className={`${LIVE ? "mt-3 " : ""}min-h-12 w-full rounded-lg bg-[#f3c56b] text-lg font-semibold text-black hover:brightness-105 disabled:opacity-60`}>{t("walk.start")}</button>
+      {headset.ready && <button disabled={!ready || state === "loading"} onClick={() => void start(true)} className={`${LIVE ? "mt-3 " : ""}mb-2 min-h-12 w-full rounded-lg bg-white text-lg font-semibold text-black hover:bg-white/90 disabled:opacity-60`}>{t("walk.vr")}</button>}
+      <button disabled={!ready || state === "loading"} onClick={() => void start()} className={`${LIVE && !headset.ready ? "mt-3 " : ""}min-h-12 w-full rounded-lg bg-[#f3c56b] text-lg font-semibold text-black hover:brightness-105 disabled:opacity-60`}>{t("walk.start")}</button>
       {(state !== "idle" || !ready) && <p role="status" className="mt-3 text-[15px]">{t(state === "failed" ? "walk.failed" : "walk.loading")}</p>}
       </div>
     </div>
@@ -330,7 +334,7 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
   // The page waits. Whoever stands beside the person can still take them out.
   if (vr === "on") return (
     <>
-      <button onClick={wear} className="absolute top-3 left-3 z-10 min-h-11 rounded-lg bg-[#f3c56b] px-4 text-lg font-semibold text-black hover:brightness-105">{t("walk.vr.leave")}</button>
+      <button onClick={() => void wear()} className="absolute top-3 left-3 z-10 min-h-11 rounded-lg bg-[#f3c56b] px-4 text-lg font-semibold text-black hover:brightness-105">{t("walk.vr.leave")}</button>
       <p role="status" className="pointer-events-none absolute bottom-12 left-3 glass rounded-lg px-4 py-3 text-[15px] whitespace-pre-line">{vrHelp}</p>
     </>
   );
@@ -357,9 +361,13 @@ export function Walk({ places, area: areaId, box, layer, listen, dress, onCross,
         {card.text && <p role="status" className="px-1 font-medium">{card.text}</p>}
         {card.buttons.map(([label, press, main]) => <button key={label} onClick={() => { press(); area.current?.focus({ preventScroll: true }); }} onMouseDown={(e) => e.preventDefault()} className={`min-h-11 rounded-lg px-3 font-semibold ${main ? "bg-[#f3c56b] text-black hover:brightness-105" : "bg-white/20 hover:bg-white/30"}`}>{label}</button>)}
       </div>}
-      {vr !== "none" && vrSlot && createPortal(<button onClick={wear} disabled={vr === "loading"} aria-label={t(vr === "loading" ? "walk.vr.loading" : "walk.vr")} title={t("walk.vr")} className="grid size-11 place-items-center">
+      {vr !== "none" && vrSlot && createPortal(<button onClick={() => void wear()} disabled={vr === "loading"} aria-label={t(vr === "loading" ? "walk.vr.loading" : "walk.vr")} title={t("walk.vr")} className="grid size-11 place-items-center">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={vr === "loading" ? "animate-pulse" : ""} aria-hidden><path d={VR} /></svg>
       </button>, vrSlot)}
+      {vr === "ask" && <div className="absolute inset-x-4 top-1/4 z-40 mx-auto grid w-fit justify-items-center gap-2 rounded-xl bg-[#0a0a0a]/90 p-4 text-white shadow-2xl">
+        <button onClick={() => void wear()} className="min-h-18 rounded-xl bg-[#f3c56b] px-10 text-2xl font-semibold text-black hover:brightness-105">{t("walk.vr")}</button>
+        <button onClick={() => setVr("ready")} className="min-h-11 px-4 text-[15px] underline underline-offset-2">{t("walk.close")}</button>
+      </div>}
       {vr === "failed" && <p role="alert" className="absolute inset-x-6 top-1/3 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.failed")}</p>}
       {help && !guided && !shop && !card && <p role="note" className={`pointer-events-none absolute inset-x-3 mx-auto w-fit ${LIVE ? "top-32 max-w-[max(17rem,calc(100%-24rem))] max-lg:top-48 max-lg:max-w-full" : "top-3 max-w-[calc(100%-30rem)]"} glass rounded-lg px-4 py-2 text-center text-[15px] pointer-coarse:hidden`}>{t(driving ? (way === "coupe" ? "walk.keys.drive" : "walk.keys.ride") : "walk.keys")}</p>}
       {help && !guided && !big && !shop && !card && <p role="note" className="pointer-events-none absolute inset-x-6 top-48 mx-auto hidden w-fit landscape:max-lg:top-17 landscape:max-lg:right-3 landscape:max-lg:left-76 lg:landscape:top-32 lg:landscape:max-w-[calc(100%-25rem)] glass rounded-lg px-4 py-2 text-center text-[15px] pointer-coarse:block">{t(driving ? (way === "coupe" ? "walk.touch.drive" : "walk.touch.ride") : "walk.touch")}</p>}
