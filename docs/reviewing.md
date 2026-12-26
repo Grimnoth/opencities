@@ -150,7 +150,9 @@ A few minutes at most. The report lists them all.
 
 **7. Give it a tune**
 
-**No new music before January 17, 2027.** The Higgsfield credits ran out on December 25, 2026, and should renew around that day. Skip this step until then. A place without one plays the shared tracks. Only a tune that a contributor made can still go in. From January 17, check that the credits are back, then remove this note and make tunes for the places that `THEMES` in `site/src/lib/music.ts` doesn't list.
+**No new music before January 17, 2027.** The Higgsfield credits ran out on December 25, 2026, and should renew around that day. Skip this step until then. A place without one plays the shared tracks. Only a tune that a contributor made can still go in. From January 17, check that the credits are back, then remove this note.
+
+**Only for places the whole world knows,** such as Rome or the Grand Canyon. `THEMES` in `site/src/lib/music.ts` lists them. Every other place plays the shared tracks. On December 26, 2026, William took out the tunes of 13 smaller places, so don't make those again.
 
 Do this after the merge, for several places at once if more are waiting.
 
