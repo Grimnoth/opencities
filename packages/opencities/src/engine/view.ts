@@ -226,7 +226,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   view.setAttribute("aria-label", label ?? `3D map of ${place.name}. Arrow keys move, Shift with arrows turns and tilts, plus and minus zoom.`);
   view.style.cssText = "display:block;width:100%;height:100%;cursor:grab;touch-action:none;opacity:0;transition:opacity .7s;outline-offset:-3px";
   const credit = document.createElement("div");
-  // The map licenses require this credit wherever the city is shown.
+  // The map licenses require this credit wherever the city is shown. Keep it readable. See ATTRIBUTION.md.
   credit.style.cssText = "position:absolute;right:0;bottom:0;padding:3px 8px;background:rgba(10,10,10,.6);color:#fff;font:500 11px/1.5 system-ui,sans-serif;border-top-left-radius:6px";
   if (requireSquares) credit.style.pointerEvents = "auto";
   const cited = new Set<string>();

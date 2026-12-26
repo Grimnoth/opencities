@@ -53,7 +53,6 @@ There is no key and no sign-up. If your site limits what it may load with a Cont
 - **Every place and its id:** `https://opencities.dev/places/index.json`
 - **Controls:** pass `onReady: (city) => {}` to get `zoom`, `turn`, `tilt`, `reset`, `goTo([lat, lon])`, `select(buildingId)`, `weather("snow")` and `time("night")`. Pass `onPick: (picked) => {}` to know what someone clicked. `mountCity` returns a function that removes the city.
 - **Plain data:** `place.json`, `scene.json`, `facts.json` and `edits.json` in `https://opencities.dev/places/us/chicago/`. [AGENTS.md](AGENTS.md) explains the formats. Large files may answer with a redirect to `maps.opencities.dev`, so let your code follow it (`curl -L`). Keep starting from these addresses, because the folders on `maps.opencities.dev` get a new name whenever a place changes. `files` in a place's `place.json` always has the current one.
-- **Credit:** keep the credit line in the corner of the map, and share improvements to the city data under the same license.
 
 To let your agent search the map, paste this:
 
@@ -61,6 +60,16 @@ To let your agent search the map, paste this:
 Add the OpenCities MCP server to your own settings: https://opencities.dev/api/mcp
 It is remote, streamable HTTP, needs no key and is read-only. Then call list_places.
 ```
+
+## Credit OpenCities
+
+**If you show our city data to other people, you must credit OpenCities where they can see it.** The map from `opencities.js` already does this in its corner, so keep that credit readable. Anywhere else, such as your own app, a video or a picture, add this:
+
+```md
+Map: [OpenCities](https://opencities.dev), © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), data under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/)
+```
+
+Add the other sources in the place's `place.json` too. If you publish improved city data, share it under the same license. If you use only our code, keep its license text, and please say "Built with OpenCities". [ATTRIBUTION.md](ATTRIBUTION.md) covers each case.
 
 ## Run it yourself
 
@@ -110,4 +119,4 @@ Every city and park uses the same viewer, so these rules apply to all of them:
 
 ## Licenses
 
-The code is [MIT](LICENSE). The city data is mostly [ODbL](DATA-LICENSE.md): credit OpenStreetMap and OpenCities, and share improvements to the data under the same license. Keep the credit line that the viewer shows.
+The code is [MIT](LICENSE). The city data is mostly [ODbL](DATA-LICENSE.md): credit OpenStreetMap and OpenCities, and share improvements to the data under the same license. Keep the credit line that the viewer shows. [ATTRIBUTION.md](ATTRIBUTION.md) explains how to credit OpenCities.
