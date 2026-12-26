@@ -75,6 +75,10 @@
     "ne": {
       "name": "केप टाउन",
       "region": "Western Cape"
+    },
+    "th": {
+      "name": "เคปทาวน์",
+      "region": "จังหวัดเวสเทิร์นเคป"
     }
   },
   "kind": "city",
@@ -130,7 +134,7 @@
     "rise": -0.18
   },
   "landmarks": [
-    {"id":"w112264998","name":"Table Mountain","wikidata":"Q213360","shape":[{"ends":[[-33.9578,18.4142],[-33.9578,18.4166]],"width":100,"low":400,"high":740},{"ends":[[-33.9612,18.414],[-33.9614,18.4202]],"width":140,"low":550,"high":900},{"ends":[[-33.957,18.406],[-33.9592,18.4103]],"width":140,"low":550,"high":900},{"ends":[[-33.9592,18.4103],[-33.9612,18.414]],"width":140,"low":550,"high":900},{"ends":[[-33.9614,18.4202],[-33.96,18.4225]],"width":140,"low":550,"high":900},{"ends":[[-33.96,18.4225],[-33.9597,18.4262]],"width":140,"low":550,"high":900},{"ends":[[-33.9597,18.4262],[-33.9606,18.43]],"width":140,"low":550,"high":900},{"ends":[[-33.955,18.4062],[-33.9573,18.413]],"width":200,"low":300,"high":690},{"ends":[[-33.9573,18.413],[-33.9594,18.416]],"width":200,"low":300,"high":690},{"ends":[[-33.9594,18.416],[-33.9594,18.4205]],"width":200,"low":300,"high":690},{"ends":[[-33.9594,18.4205],[-33.9582,18.4255]],"width":200,"low":300,"high":690},{"ends":[[-33.9565,18.4032],[-33.9585,18.401]],"width":140,"low":550,"high":900},{"ends":[[-33.9585,18.401],[-33.962,18.4036]],"width":140,"low":550,"high":900}],"names":{"zh":"桌山","es":"Montaña de la Mesa","fr":"Montagne de la Table","ja":"テーブル・マウンテン","de":"Tafelberg","pt":"Tábua do Cabo","it":"Montagna della Tavola","ko":"테이블산","hi":"टेबल माउंटन","pl":"Góra Stołowa","ru":"Столовая гора","he":"הר השולחן","fi":"Pöytävuori","ar":"جبل تيبل","id":"Gunung Meja","tr":"Tafelberg","vi":"Núi Bàn","ne":"टेबल हिमाल"}},
+    {"id":"w112264998","name":"Table Mountain","wikidata":"Q213360","shape":[{"ends":[[-33.9578,18.4142],[-33.9578,18.4166]],"width":100,"low":400,"high":740},{"ends":[[-33.9612,18.414],[-33.9614,18.4202]],"width":140,"low":550,"high":900},{"ends":[[-33.957,18.406],[-33.9592,18.4103]],"width":140,"low":550,"high":900},{"ends":[[-33.9592,18.4103],[-33.9612,18.414]],"width":140,"low":550,"high":900},{"ends":[[-33.9614,18.4202],[-33.96,18.4225]],"width":140,"low":550,"high":900},{"ends":[[-33.96,18.4225],[-33.9597,18.4262]],"width":140,"low":550,"high":900},{"ends":[[-33.9597,18.4262],[-33.9606,18.43]],"width":140,"low":550,"high":900},{"ends":[[-33.955,18.4062],[-33.9573,18.413]],"width":200,"low":300,"high":690},{"ends":[[-33.9573,18.413],[-33.9594,18.416]],"width":200,"low":300,"high":690},{"ends":[[-33.9594,18.416],[-33.9594,18.4205]],"width":200,"low":300,"high":690},{"ends":[[-33.9594,18.4205],[-33.9582,18.4255]],"width":200,"low":300,"high":690},{"ends":[[-33.9565,18.4032],[-33.9585,18.401]],"width":140,"low":550,"high":900},{"ends":[[-33.9585,18.401],[-33.962,18.4036]],"width":140,"low":550,"high":900}],"names":{"zh":"桌山","es":"Montaña de la Mesa","fr":"Montagne de la Table","ja":"テーブル・マウンテン","de":"Tafelberg","pt":"Tábua do Cabo","it":"Montagna della Tavola","ko":"테이블산","hi":"टेबल माउंटन","pl":"Góra Stołowa","ru":"Столовая гора","he":"הר השולחן","fi":"Pöytävuori","ar":"جبل تيبل","id":"Gunung Meja","tr":"Tafelberg","vi":"Núi Bàn","ne":"टेबल हिमाल","th":"ภูเขาโต๊ะ"}},
     {"id":"r57263","name":"Castle of Good Hope","wikidata":"Q1049562","names":{"zh":"好望堡","es":"Castillo de Buena Esperanza","fr":"Fort de Bonne-Espérance","ja":"キャッスル・オブ・グッドホープ","de":"Castle of Good Hope","pt":"Castelo da Boa Esperança","it":"Castello di Buona Speranza","pl":"Zamek Dobrej Nadziei","ru":"Крепость Доброй Надежды","fi":"Hyväntoivon linna","ar":"قلعة الرجاء الصالح"}},
     {"id":"w158441581","name":"V&A Waterfront Clock Tower","wikidata":"Q55634395","names":{}},
     {"id":"w885400249","name":"Auwal Mosque","wikidata":"Q4026797","names":{"fr":"Auwal Mosque","de":"Auwal-Moschee","ru":"Авваль","ar":"المسجد الأول","id":"Masjid Auwal"}},
