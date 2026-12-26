@@ -9,6 +9,8 @@ import { heightOf, LOCAL } from "../src/builder/sections.mjs";
 test("Hong Kong gets its own country code, and other places keep theirs", () => {
   assert.deepEqual(countryOf({ region: "Hong Kong", "ISO3166-2-lvl3": "CN-HK", country: "China", country_code: "cn" }), { code: "hk", country: "Hong Kong SAR, China", region: null });
   assert.deepEqual(countryOf({ state: "Shanghai", "ISO3166-2-lvl4": "CN-SH", country: "China", country_code: "cn" }), { code: "cn", country: "China", region: "Shanghai" });
+  assert.equal(countryOf({ state: "Macau", "ISO3166-2-lvl3": "CN-MO", country: "China", country_code: "cn" }).code, "mo");
+  assert.equal(countryOf({ town: "Christiansted", state: "United States Virgin Islands", "ISO3166-2-lvl4": "US-VI", country: "United States", country_code: "us" }).code, "vi");
 });
 
 test("homes in Hong Kong have lower floors, and nothing else changes", () => {

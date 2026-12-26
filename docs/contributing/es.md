@@ -10,6 +10,8 @@ Lo más fácil es dejar que tu IA lo prepare todo. Copia un prompt de [opencitie
 2. **Una persona** mira el resultado en 3D.
 3. Cuando se acepta, aparece en opencities.dev con tu nombre de usuario de GitHub al lado.
 
+**Revisamos como máximo 5 pull requests por persona al día,** para que a todos les llegue el turno. Puedes abrir más, y el resto espera al día siguiente.
+
 ## Buenas primeras contribuciones
 
 - Haz clic en un edificio que conozcas en el sitio y elige «Mejorar este edificio».

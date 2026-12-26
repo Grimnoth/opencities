@@ -25,7 +25,7 @@ Every pull request is merged under the newest rules. Main moves quickly, so if t
 
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others.
-- **Merge at most 5 a day from one contributor,** counting what all of us merged, so everyone gets a turn. The rest wait for the next day, and that says nothing about their quality. This lists what somebody had merged today:
+- **Review at most 5 a day from one contributor,** counting what all of us reviewed, merged or not, so everyone gets a turn. The rest wait for the next day, and that says nothing about their quality. This lists what somebody had merged today. Add the ones that we sent back with questions:
 
   ```sh
   gh pr list -R william-wei-zhu/opencities --state merged --author USERNAME --search "merged:>=$(date +%Y-%m-%dT00:00:00%z)"

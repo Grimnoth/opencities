@@ -34,6 +34,7 @@ test("the other way stops on the other side, also when the computer is slow", ()
 test("crossings close together are one", () => assert.equal(stopsOf([{ at: 100, half: 5, first: true }, { at: 116, half: 5, first: true }], 400).length, 2));
 test("London drives on the left, with its lights there too", () => {
   assert.ok(drivesLeft("gb/london") && !drivesLeft("us/boston") && !drivesLeft("ca/vancouver"));
+  for (const id of ["id/jakarta", "fk/stanley", "mo/macau", "vi/charlotte-amalie"]) assert.ok(drivesLeft(id), id);
   for (const s of signalsNear(roadsOf([[12, -400, 0, 400, 0], [12, 0, -400, 0, 400]]), 0, 0, 100, true)) assert.ok(s.x * Math.cos(s.turn) - s.z * Math.sin(s.turn) < 0);
 });
 
