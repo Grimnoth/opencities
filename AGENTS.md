@@ -41,6 +41,7 @@ Two rules come first:
 | `npm run new -- "Portland, Maine"` | Build a place from open map data |
 | `npm run measure -- places/us/boston` | Replace estimated heights with a public laser scan. In the US and Turku, and right after `npm run new` |
 | `npm run roads -- places/us/boston` | Read a place's roads again, with overpasses and interchanges at the right heights. `npm run new` already does this |
+| `npm run beaches -- places/us/honolulu` | Read a place's sandy beaches again. `npm run new` already does this |
 | `npm run landmark -- places/us/boston model.glb` | Put your own 3D model on the map, with full detail up close. See "Add a 3D model of a landmark" |
 | `npm run street -- places/us/boston` | Read a place's shops and introductions again. `npm run new` already does this |
 | `npm run about -- places/us/boston` | Read what the building panel says again: addresses, opening hours, websites and official records. `npm run new` already does this |

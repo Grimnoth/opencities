@@ -1,7 +1,7 @@
 import { PHOTO_ATLAS_GRID, PHOTO_PAD, PHOTO_SIZE } from "./scenery-format.mjs";
 
 /** Late afternoon light, shared by every city. */
-export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm: "#a3abb4", water: "#3d6278" };
+export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm: "#a3abb4", water: "#3d6278", sand: "#e0d3b5" };
 /** Where the sun is: east, up, south. Shadows on the ground use the same direction. */
 export const SUN = [-0.62, 0.6, 0.5] as const;
 
@@ -286,12 +286,18 @@ const water = /* glsl */ `
   }
 `;
 
+/** Sand in its own color, with the light and dark of the photo: footpaths, shade and the wet edge. */
+const sand = /* glsl */ `
+  vec3 sandy(vec3 color, vec3 real) { return color * clamp(0.62 + 0.6 * dot(real, vec3(0.3, 0.5, 0.2)), 0.7, 1.04); }
+`;
+
 export const flatFragment = /* glsl */ `
   ${fog}
   ${water}
   ${photo}
   uniform vec3 uColor; uniform float uWater; uniform float uLamp; uniform float uTime;
   varying vec3 vPos; varying float vDist;
+  ${sand}
   void main() {
     vec3 c = uColor;
     if (uWater > 0.5) {
@@ -307,6 +313,9 @@ export const flatFragment = /* glsl */ `
       // Fine grain up close, where the photo runs out of detail.
       float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
       real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
+      #ifdef SAND
+      real = sandy(uColor, real);
+      #endif
       c = mix(c, real, seen * (uColor.g > uColor.r * 1.05 ? 1.0 : uTown));
     }
     #endif
@@ -346,11 +355,12 @@ export const terrainFragment = /* glsl */ `
   #ifdef PITS
   uniform vec4 uPit[PITS], uPitBox;
   #endif
-  uniform sampler2D uPaint; uniform vec3 uWaterColor; uniform vec3 uRoadColor; uniform float uHalf; uniform float uStorm;
+  uniform sampler2D uPaint; uniform vec3 uWaterColor; uniform vec3 uSandColor; uniform vec3 uRoadColor; uniform float uHalf; uniform float uStorm;
   varying vec3 vPos; varying vec3 vNormal2; varying float vDist;
   #ifdef ROCK
   uniform vec3 uRock;
   #endif
+  ${sand}
   #ifdef CLIFFS
   float dots(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dots(i), dots(i + vec2(1.0, 0.0)), f.x), mix(dots(i + vec2(0.0, 1.0)), dots(i + vec2(1.0, 1.0)), f.x), f.y); }
@@ -394,6 +404,9 @@ export const terrainFragment = /* glsl */ `
     vec3 n = normalize(vNormal2), c = plain.rgb;
     vec3 real = fromAbove(vPos.xz);
     float grain = fract(sin(dot(floor(vPos.xz * 2.5), vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+    // Beaches are painted in one color too. Wet sand in a photo can look as green as a lawn, so it keeps only the light and dark.
+    float beach = 1.0 - smoothstep(0.05, 0.15, distance(plain.rgb, uSandColor));
+    real = mix(real, sandy(uSandColor, real), beach);
     #ifndef CLIFFS
     real *= 1.0 + 0.07 * grain * (1.0 - smoothstep(150.0, 420.0, vDist));
     #else
@@ -410,6 +423,8 @@ export const terrainFragment = /* glsl */ `
     vec3 snowy = real;
     wild = 1.0 - 0.85 * white;
     #endif
+    // No grass grows on a beach.
+    wild *= 1.0 - beach;
     // Blades and clumps of grass, close up.
     real *= 1.0 + wild * (0.55 * (rough(vPos.xz * 3.0) - 0.5) + 0.3 * (rough(vPos.xz * 0.7) - 0.5)) * (1.0 - smoothstep(20.0, 160.0, vDist));
     // A photo from above is only a smear on a wall, so steep rock is drawn, in the color the photo has around it.

@@ -6,7 +6,7 @@ type Person = { at: { x: number; z: number }; facing: () => number; go: (x: numb
 type Next = { id: string; name: string; x: number; y: number };
 type Shape = { path: number[]; width: number; x0: number; y0: number; x1: number; y1: number };
 export type SmallMap = ReturnType<typeof smallMap>;
-const INK = { sea: "#a9cde4", land: "#efece5", green: "#c9e0b8", road: "#ffffff", edge: "#d3cec3", wall: "#d9d3c8", you: "#0b5cad", text: "#1d2a35" };
+const INK = { sea: "#a9cde4", land: "#efece5", green: "#c9e0b8", sand: "#f3e4b8", road: "#ffffff", edge: "#d3cec3", wall: "#d9d3c8", you: "#0b5cad", text: "#1d2a35" };
 /** How many meters one point covers at most and at least, and how far past the edge the picture reaches. */
 const FAR = 40, NEAR = 0.35, MARGIN = 0.3;
 
@@ -20,7 +20,7 @@ const shape = (flat: number[], width = 0, step = 2): Shape => {
 /** A flat map of the same city that follows someone around. A click on it takes them there. */
 export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Solid[] | (() => Solid[]), nameOf: (id: string) => { name?: string; known: boolean }, reach: number, person: Person, /** Cities someone can go on to. */ next: Next[] = []) {
   const all = (list?: number[][]) => (list ?? []).map((l) => shape(l));
-  const land = data.land.length && !data.inland ? all(data.land) : null, areas: [Shape[], string][] = [[all(data.green), INK.green], [all(data.water), INK.sea], [all(data.islands), INK.green], [all(data.piers), INK.land]];
+  const land = data.land.length && !data.inland ? all(data.land) : null, areas: [Shape[], string][] = [[all(data.green), INK.green], [all(data.sand), INK.sand], [all(data.water), INK.sea], [all(data.islands), INK.green], [all(data.piers), INK.land]];
   const roads = [...data.roads.map(([w, ...l]) => shape(l, w)), ...(data.decks ?? []).filter(([w]) => w >= 4).map(([w, ...l]) => shape(l, w, 3))].sort((a, b) => a.width - b.width);
   let current: Solid[] | null = null, walls: Shape[] = [];
   let names: { name: string; x: number; y: number; rank: number }[] = [];
