@@ -13,7 +13,7 @@ import { apart, edgeOf, nearestOf, type Step, trackOf } from "./track.ts";
 export type Other = Step & { way: Way; coat: PaintName };
 type Avatar = Awaited<ReturnType<typeof loadAvatar>>;
 /** Whoever takes people along: where they are, and the seats of what they ride. Without seats, as with flying gear, people fly beside them. */
-export type Host = { x: number; y: number; z: number; turn: number; air: boolean; speed: number; seats?: THREE.Object3D[]; sit?: Seat };
+export type Host = { x: number; y: number; z: number; turn: number; air: boolean; speed: number; seats?: THREE.Object3D[]; /** How the people they take along sit. */ sit?: Seat };
 /** The person at this screen, as the one who takes others along. */
 export const ME = "me";
 /** `body` is what is seen of them, once it has loaded. */
@@ -77,7 +77,7 @@ export function othersOf({ scene, light, renderer, ground, folder, car }: { scen
       addTraveler(scene, made.group, made.jets);
     }, () => {});
   };
-  const hostOf = (o: One, now: number): Host => { const p = o.track.at(now); return { x: p.x, y: p.y, z: p.z, turn: p.turn, air: p.air, speed: p.speed, seats: o.ride?.seats, sit: o.ride?.sit }; };
+  const hostOf = (o: One, now: number): Host => { const p = o.track.at(now); return { x: p.x, y: p.y, z: p.z, turn: p.turn, air: p.air, speed: p.speed, seats: o.ride?.seats, sit: o.ride?.along ?? o.ride?.sit }; };
   /** Puts someone on a seat of the ride that takes them along, or beside whoever flies without one. */
   const seated = (body: Avatar, h: Host, n: number, dt: number, high: number) => {
     const seat = h.seats?.[n];

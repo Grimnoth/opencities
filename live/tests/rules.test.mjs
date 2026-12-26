@@ -92,7 +92,7 @@ test("words about a ride carry an id or a map, and nothing else", async () => {
 test("only what was chosen takes people along, and a seat is kept for the one who drives", async () => {
   const { roomOn, apart, NEAR, ticket } = await import("../src/rules.ts");
   const on = (way) => roomOn(pack({ ...here, way }));
-  assert.deepEqual(["walk", "coupe", "carpet", "duck", "tub", "cloud"].map(on), [0, 3, 1, 1, 1, 1]);
+  assert.deepEqual(["walk", "coupe", "bike", "carpet", "duck", "tub", "cloud"].map(on), [0, 3, 1, 1, 1, 1, 1]);
   assert.ok(apart(at, at) === 0 && apart(at, pack({ ...here, lat: here.lat + 0.001 })) > NEAR && apart(at, pack({ ...here, y: here.y + 30 })) < NEAR);
   assert.match(ticket(), /^[0-9a-f]{16}$/);
 });
