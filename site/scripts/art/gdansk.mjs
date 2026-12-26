@@ -8,6 +8,8 @@ import { join } from "node:path";
 import { ShapeUtils, Vector2 } from "three";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
 import { crane } from "./gdansk-crane.mjs";
+import { george } from "./gdansk-george.mjs";
+import { golden } from "./gdansk-golden.mjs";
 import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
@@ -44,6 +46,19 @@ async function westerplatte() {
 /** The European Solidarity Centre. */
 function centre() {
   return { s: solidarity(), at: spot(477223, 721976), building: "w179780270", name: "European Solidarity Centre", notes: `Drawn by site/scripts/art/gdansk-solidarity.mjs. The plan, roofs, leaning front, rear towers and terraces are measured from GUGiK's open surface model, whose walls end 19.8 m and 30.1 m above the square, and the roof plant room at 33.1 m. How far the west ends lean and their undersides, which a scan can't see, are estimated. They, the plates, slits, louvers, windows, roof machines and colors are drawn by eye from ${COMMONS}European_Solidarity_Centre. Design: FORT.` };
+}
+
+/** The Golden Gate. */
+async function goldenGate() {
+  return { s: await golden(), at: spot(477128.63 + 0.14, 720676.92 + 0.34), building: "w144731963", name: "Golden Gate", notes: `Drawn by site/scripts/art/gdansk-golden.mjs. The plan follows OpenStreetMap, and the ledges, the railing at 15.3 m and the feet of the statues follow GUGiK's open surface model. Columns, windows, gilding, words and figures are drawn by eye from ${COMMONS}Golden_Gate_in_Gdańsk. The eight statues are simplified, about 2.1 m tall by the photos, and the leaves are only a pattern. The end walls and the inside of the passages are plain.` };
+}
+
+/** A spot measured along the street and across it from the Golden Gate's middle, as "lat, lon". */
+const beside = (u, v, a = (-22.6 * PI) / 180) => spot(477128.63 + u * cos(a) - v * sin(a), 720676.92 + u * sin(a) + v * cos(a));
+
+/** The mansion of the Brotherhood of St. George. */
+async function mansion() {
+  return { s: await george(), at: beside(-5.4, 14.3), building: "w60064083", name: "St. George's mansion", notes: `Drawn by site/scripts/art/gdansk-george.mjs. The plan follows OpenStreetMap, and the parapet at 13.9 m, the turrets, the roof and the lantern follow GUGiK's open surface model. Its highest point is 30.8 m, but a scan often misses thin figures, so St. George ends at 31.8 m by the photos. Panels, windows, brickwork and colors are drawn by eye from ${COMMONS}Mansion_of_the_Society_of_Saint_George_in_Gdańsk. The ivy is left out, and the low wing to the north is the map's.` };
 }
 
 /** The map's own sections of a building, ready to be changed and saved again. */
@@ -134,7 +149,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
