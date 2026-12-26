@@ -1,7 +1,7 @@
 import type { SceneData } from "./build.ts";
 
 /** Lists of outlines and lines, and how many numbers each row has before its first corner. */
-const LISTS = { green: 0, water: 0, roads: 1 } as const;
+const LISTS = { green: 0, fields: 1, water: 0, roads: 1 } as const;
 type Name = keyof typeof LISTS;
 /** A map whose corners in these lists are written as changes from the one before. */
 export type Packed<T> = T & { packed?: Name[] };
