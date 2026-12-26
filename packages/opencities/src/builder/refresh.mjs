@@ -6,7 +6,7 @@ import { readExtract } from "./extract.mjs";
 import { boxOf, inside, project, simplify } from "./geo.mjs";
 import { heightsAlong, heldBy, isOpen, roadsOver } from "./models.mjs";
 import { overpass, RECENT } from "./net.mjs";
-import { layOut, levels, ROADS } from "./roads.mjs";
+import { layOut, levels, RAILS, railsIn, ROADS } from "./roads.mjs";
 import { BEACHES, sandIn } from "./sand.mjs";
 import { clipLine } from "./shapes.mjs";
 
@@ -36,8 +36,12 @@ export async function refreshRoads(folder, say = () => {}, read = (q) => overpas
   const kept = (kind) => { const from = join(folder, kind); return existsSync(from) ? readdirSync(from).filter((f) => f.endsWith(".json")).map((f) => JSON.parse(readFileSync(join(from, f), "utf8"))) : []; };
   const written = [...kept("bridges"), ...roadsOver(kept("models"))];
   const known = knownBridges(written, p);
+  const ask = (filter) => read(`[out:json][timeout:180][maxsize:1000000000];${filter}(${box.map((n) => n.toFixed(5)).join(",")});out body geom;`, filter, box);
   const filter = `way["highway"~"^(${Object.keys(ROADS).join("|")})$"]`, box = [a.lat, a.lon, b.lat, b.lon];
-  const ways = (await read(`[out:json][timeout:180][maxsize:1000000000];${filter}(${box.map((n) => n.toFixed(5)).join(",")});out body geom;`, filter, box)).filter((w) => isOpen(w, known, p) && w.tags.area !== "yes");
+  const ways = (await ask(filter)).filter((w) => isOpen(w, known, p) && w.tags.area !== "yes");
+  // Read here, because the list of cities itself needs this file.
+  const { raisesRails } = await import("./records.mjs");
+  if (raisesRails(place.center)) ways.push(...railsIn(await ask(RAILS)));
   // Heights from a scan are better than worked out ones.
   const old = scene.decks ?? [], seen = /scan|lidar/i.test(place.heights ?? "") && old.length ? heightsOf(old) : undefined;
   const { roads, decks, banks, posts, counts } = roadsOf(ways, scene, p, { known, seen, along: heightsAlong(kept("models"), p), held: heldBy(kept("models"), p) }), thin = old.map((d, i) => [d, scene.deckColors?.[i] ?? ""]).filter(([d]) => d[0] < 2);

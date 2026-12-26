@@ -75,6 +75,10 @@
     "ne": {
       "name": "Lisboa",
       "region": null
+    },
+    "th": {
+      "name": "ลิสบอน",
+      "region": null
     }
   },
   "kind": "city",
@@ -129,7 +133,7 @@
     "facing": 0
   },
   "landmarks": [
-    {"id":"w24341353","name":"Torre de Belém","names":{"zh":"贝伦塔","es":"Torre de Belém","fr":"Tour de Belém","ja":"ベレンの塔","de":"Torre de Belém","pt":"Torre de Belém","it":"Torre di Belém","ko":"벨렝탑","hi":"बेलेम मीनार","pl":"Torre de Belém","ru":"Торри-ди-Белен","he":"מגדל בלן","fi":"Belémin torni","ar":"برج بيليم","id":"Menara Belém","tr":"Belém Kulesi","vi":"Tháp Belém"}},
+    {"id":"w24341353","name":"Torre de Belém","names":{"zh":"贝伦塔","es":"Torre de Belém","fr":"Tour de Belém","ja":"ベレンの塔","de":"Torre de Belém","pt":"Torre de Belém","it":"Torre di Belém","ko":"벨렝탑","hi":"बेलेम मीनार","pl":"Torre de Belém","ru":"Торри-ди-Белен","he":"מגדל בלן","fi":"Belémin torni","ar":"برج بيليم","id":"Menara Belém","tr":"Belém Kulesi","vi":"Tháp Belém","th":"หอคอยบือไล"}},
     {"id":"r3258300","name":"Mosteiro dos Jerónimos","also":["r11318514"],"wikidata":"Q272781","names":{"zh":"热罗尼莫斯修道院","es":"Monasterio de los Jerónimos de Belém","fr":"Monastère des Hiéronymites","ja":"ジェロニモス修道院","de":"Mosteiro dos Jerónimos","pt":"Mosteiro dos Jerónimos","it":"Monastero dos Jerónimos","ko":"제로니무스 수도원","hi":"जेरोनीमोस मठ","pl":"Klasztor Hieronimitów","ru":"Жеронимуш","he":"מנזר ז'רונימוש","fi":"Hieronymuksen luostari","ar":"دير جيرونيموس","id":"Biara Jerónimos","tr":"Jerónimos Manastırı","vi":"Tu viện Jerónimos"}},
     {"id":"w87891338","name":"Cristo Rei","names":{"zh":"里斯本大耶穌像","es":"Santuario de Cristo Rey","fr":"Sanctuaire du Christ-Roi","ja":"クリスト＝レイ像","de":"Cristo-Rei","pt":"Santuário Nacional de Cristo Rei","it":"Cristo-Rei","pl":"Sanktuarium Chrystusa Króla","ru":"Кришту Рей"}},
     {"id":"w41683195","name":"Arco da Rua Augusta","names":{"zh":"奥古斯塔街","es":"Arco de la Rua Augusta","fr":"Arc de triomphe de la rue Augusta","ja":"アウグスタ通り","de":"Arco da Rua Augusta","pt":"Arco da Rua Augusta","it":"Arco da Rua Augusta","pl":"Arco da Rua Augusta","ru":"Триумфальная арка на руа Аугушта","tr":"Rua Augusta Takı"}},

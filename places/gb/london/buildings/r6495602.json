@@ -1,0 +1,33 @@
+{
+ "id": "r6495602",
+ "name": "SIS Building",
+ "by": "jasoncartwright",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/6495602"
+ ],
+ "notes": "OpenStreetMap has this building twice, with the same outline. Its shape is in w32998733, and this small hidden block only takes away the second copy.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.4871628,
+     -0.124205
+    ],
+    [
+     51.4871322,
+     -0.1242323
+    ],
+    [
+     51.4871497,
+     -0.1242827
+    ],
+    [
+     51.4871802,
+     -0.1242555
+    ]
+   ],
+   "top": 5,
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "w516273083",
+ "name": "Northshore",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 129.3,
+   "source": "https://www.skyscrapercenter.com/building/x/17961",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/516273083",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the main roof, at about 123 m, is from the 2017 laser scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2654693,
+     -97.7498687
+    ],
+    [
+     30.2650785,
+     -97.7500195
+    ],
+    [
+     30.2650066,
+     -97.7497699
+    ],
+    [
+     30.265092,
+     -97.7497387
+    ],
+    [
+     30.2650066,
+     -97.749437
+    ],
+    [
+     30.2649438,
+     -97.749463
+    ],
+    [
+     30.2648854,
+     -97.749255
+    ],
+    [
+     30.2655367,
+     -97.7490002
+    ],
+    [
+     30.2657522,
+     -97.7497595
+    ]
+   ],
+   "top": 26.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2655322,
+     -97.7490158
+    ],
+    [
+     30.265595,
+     -97.7492342
+    ],
+    [
+     30.2651324,
+     -97.7494058
+    ],
+    [
+     30.2650695,
+     -97.7491874
+    ]
+   ],
+   "top": 123.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2654322,
+     -97.7491133
+    ],
+    [
+     30.2654637,
+     -97.7492225
+    ],
+    [
+     30.2652323,
+     -97.7493083
+    ],
+    [
+     30.2652009,
+     -97.7491991
+    ]
+   ],
+   "base": 122.5,
+   "top": 129.3,
+   "wall": "#b9bcbc",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

@@ -10,42 +10,61 @@ const KINDS = { plain: FACADE.plain, windows: FACADE.punched, glass: FACADE.glas
 /** Faces that meet more gently than this share their light, so domes look round. */
 const GENTLE = Math.cos((38 * Math.PI) / 180);
 
+const BARE = [-1, -1, -1];
+
 export function modelGeometry(models: Model[], known: (id: string | 0) => number, numbers = models.map((_, i) => i)) {
   const all = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4, aPaint: 3 }, 24);
   models.forEach(({ id, foot, corners, faces }, index) => {
-    const at: THREE.Vector3[] = [], sum = [0, 0, 0];
+    // Plain numbers instead of vectors, because a detailed landmark has thousands of corners and the opening view waits for them.
+    const at = new Float64Array(corners.length), sum = [0, 0, 0];
+    let high = 0, count = 0;
     for (let i = 0; i < corners.length; i += 3) {
-      for (const j of [0, 1, 2]) sum[j] += corners[i + j];
-      at.push(new THREE.Vector3(sum[0] / 10, sum[1] / 10, -sum[2] / 10));
+      for (let j = 0; j < 3; j++) sum[j] += corners[i + j];
+      at[i] = sum[0] / 10;
+      at[i + 1] = sum[1] / 10;
+      at[i + 2] = -sum[2] / 10;
+      high = Math.max(high, at[i + 1]);
     }
-    const street = foot / 10, tall = at.reduce((h, p) => Math.max(h, p.y), 0) - street, around: THREE.Vector3[][] = at.map(() => []);
-    const flat = faces.map(([, , ...c]) => {
-      const out: THREE.Vector3[] = [];
-      for (let i = 0; i < c.length; i += 3) {
-        const n = at[c[i + 1]].clone().sub(at[c[i]]).cross(at[c[i + 2]].clone().sub(at[c[i]]));
-        for (const j of [0, 1, 2]) around[c[i + j]].push(n);
-        out.push(n);
-      }
-      return out;
-    });
-    faces.forEach(([color, kind, ...c], g) => {
-      const tint = color ? new THREE.Color(color).toArray() : [-1, -1, -1], facade = KINDS[kind];
-      c.forEach((v, i) => {
-        const own = flat[g][Math.floor(i / 3)], n = own.clone().normalize(), p = at[v], up = n.y;
-        const soft = around[v].reduce((s, o) => (o.dot(n) > GENTLE * o.length() ? s.add(o) : s), new THREE.Vector3()).normalize();
-        all.start();
-        all.add(p.x, p.y, p.z);
-        all.add(soft.x, soft.y, soft.z);
-        // Windows are counted along the wall. Anything that faces the sky is a roof.
-        if (up > 0.25) all.add(0, -1);
-        else all.add((p.x * n.z - p.z * n.x) / Math.max(0.2, Math.hypot(n.x, n.z)) / (BAY[facade] ?? 3), Math.max(0, p.y - street));
-        all.add(11 + (numbers[index] % 89), known(id ?? 0), facade, tall);
+    for (const face of faces) count += (face.length - 2) / 3;
+    const street = foot / 10, tall = high - street;
+    /** Which way each triangle faces, as long as twice its area, and how long that is. */
+    const out = new Float64Array(count * 3), long = new Float64Array(count);
+    /** The triangles around each corner: those of corner `v` are in `around` from `first[v]` to `first[v + 1]`. */
+    const first = new Uint32Array(corners.length / 3 + 1), around = new Uint32Array(count * 3);
+    let t = 0;
+    for (const face of faces) for (let i = 2; i < face.length; i += 3, t++) {
+      const a = (face[i] as number) * 3, b = (face[i + 1] as number) * 3, c = (face[i + 2] as number) * 3;
+      const ux = at[b] - at[a], uy = at[b + 1] - at[a + 1], uz = at[b + 2] - at[a + 2], vx = at[c] - at[a], vy = at[c + 1] - at[a + 1], vz = at[c + 2] - at[a + 2];
+      const x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx;
+      out[t * 3] = x; out[t * 3 + 1] = y; out[t * 3 + 2] = z;
+      long[t] = Math.sqrt(x * x + y * y + z * z);
+      first[a / 3 + 1]++; first[b / 3 + 1]++; first[c / 3 + 1]++;
+    }
+    for (let v = 1; v < first.length; v++) first[v] += first[v - 1];
+    const next = first.slice();
+    t = 0;
+    for (const face of faces) for (let i = 2; i < face.length; i++) around[next[face[i] as number]++] = Math.floor((t++) / 3);
+    t = 0;
+    for (const face of faces) {
+      const [color, kind] = face, tint = color ? new THREE.Color(color).toArray() : BARE, facade = KINDS[kind], about = [11 + (numbers[index] % 89), known(id ?? 0), facade, tall];
+      for (let i = 2; i < face.length; i += 3, t++) {
+        const one = 1 / (long[t] || 1), nx = out[t * 3] * one, ny = out[t * 3 + 1] * one, nz = out[t * 3 + 2] * one;
         // A flat roof over windows shows the aerial photo.
-        const color = up > 0.95 && facade < FACADE.plain ? [-1, -1, -1] : tint;
-        all.add(color[0], color[1], color[2]);
-        all.end();
-      });
-    });
+        const paint = ny > 0.95 && facade < FACADE.plain ? BARE : tint, side = Math.max(0.2, Math.hypot(nx, nz));
+        for (let j = 0; j < 3; j++) {
+          const v = face[i + j] as number, x = at[v * 3], y = at[v * 3 + 1], z = at[v * 3 + 2];
+          let sx = 0, sy = 0, sz = 0;
+          for (let k = first[v]; k < first[v + 1]; k++) {
+            const o = around[k], ox = out[o * 3], oy = out[o * 3 + 1], oz = out[o * 3 + 2];
+            if (ox * nx + oy * ny + oz * nz > GENTLE * long[o]) { sx += ox; sy += oy; sz += oz; }
+          }
+          const soft = 1 / (Math.sqrt(sx * sx + sy * sy + sz * sz) || 1);
+          // Windows are counted along the wall. Anything that faces the sky is a roof.
+          if (ny > 0.25) all.put(x, y, z, sx * soft, sy * soft, sz * soft, 0, -1, about, paint);
+          else all.put(x, y, z, sx * soft, sy * soft, sz * soft, (x * nz - z * nx) / side / (BAY[facade] ?? 3), Math.max(0, y - street), about, paint);
+        }
+      }
+    }
   });
   return all.done();
 }

@@ -1,0 +1,42 @@
+{
+ "id": "w971496026",
+ "name": "Vesper ATX",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 138.7,
+   "source": "https://www.skyscrapercenter.com/building/x/41310",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/971496026"
+ ],
+ "notes": "The tower is newer than the 2017 laser scan. It is drawn straight up on the outline from OpenStreetMap, at the published height, so any setbacks are missing. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2598683,
+     -97.737777
+    ],
+    [
+     30.2595359,
+     -97.737907
+    ],
+    [
+     30.2594326,
+     -97.7375326
+    ],
+    [
+     30.2597695,
+     -97.7374182
+    ]
+   ],
+   "top": 138.7,
+   "wall": "#a9b0b3",
+   "roofColor": "#b9b5ab",
+   "windows": "separate"
+  }
+ ]
+}

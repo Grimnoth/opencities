@@ -1,0 +1,13 @@
+{
+  "id": "w119097731",
+  "name": "Pont de Pierre",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 9.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "This is the height of the road above the river, measured in the middle of the bridge in IGN's laser scan of September 2023: 12.9 m above the sea, with the water at 3.2 m. The river has tides, so it changes during the day. The lamps stand higher."
+}

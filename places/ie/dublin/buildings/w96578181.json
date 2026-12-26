@@ -1,0 +1,13 @@
+{
+  "id": "w96578181",
+  "name": "The Spire",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 120,
+      "source": "https://www.ritchie.studio/projects/dublin/",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "The architects give 120 m, and the 2015 laser scan has 119.9 m from the street to the tip."
+}
