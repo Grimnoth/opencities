@@ -1,6 +1,6 @@
-// Landmarks of Gdańsk, drawn in code: the tower of the Museum of the Second World War, the medieval Crane (Żuraw), the Westerplatte Monument, the European Solidarity Centre and St. Mary's Church as 3D models, and the Main Town Hall as sections.
+// Landmarks of Gdańsk, drawn in code: the tower of the Museum of the Second World War, the medieval Crane (Żuraw), the Westerplatte Monument, the European Solidarity Centre St. Mary's Church, and the gates, halls and fountain along the Royal Route, all as 3D models. The houses between them are in gdansk-houses.mjs.
 // Shapes and heights are measured from GUGiK's open surface model (NMPT, 0.5 m, read December 25, 2026). Plans follow OpenStreetMap. What a scan can't see, such as openings and undersides, is drawn by eye from openly licensed photos.
-// Run with: node site/scripts/art/gdansk.mjs, after every `npm run new` for Gdańsk. To draw only some: node site/scripts/art/gdansk.mjs museum crane westerplatte solidarity mary hall heights measured
+// Run with: node site/scripts/art/gdansk.mjs, after every `npm run new` for Gdańsk. To draw only some: node site/scripts/art/gdansk.mjs museum hall green heights measured terraces
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -15,6 +15,8 @@ import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { monument } from "./gdansk-westerplatte.mjs";
 import { goldenHouse } from "./gdansk-golden-house.mjs";
+import { GATE, greenGate } from "./gdansk-green-gate.mjs";
+import { HALL, townHall } from "./gdansk-town-hall.mjs";
 import { artusCourt, neptune } from "./gdansk-artus.mjs";
 import { prisonNeck, prisonTower, tortureHouse } from "./gdansk-prison.mjs";
 import { upland } from "./gdansk-upland.mjs";
@@ -108,19 +110,17 @@ function save(out) {
   console.log(`${out.name}: ${sections?.length ?? 0} sections`);
 }
 
-/** The Main Town Hall. The map's sections stop at 72 m, with a short cone for its tall spire. */
-function hall() {
-  const id = "w60064065", { parts, section, round } = fromMap(id), GREEN = "#6f8f80", GOLD = "#c9a24a", BRICK = "#97604e";
-  const shaft = parts.find((p) => p.base === 0 && p.top === 46), rest = parts.filter((p) => p !== shaft && p.base === 0);
-  if (!shaft) throw new Error("The Town Hall's tower has changed on the map. Look at it again.");
-  const mid = [0, 1].map((i) => shaft.ring.reduce((n, q) => n + q[i], 0) / shaft.ring.length);
-  const sections = rest.map((p) => section({ ...p, wall: p.wall || BRICK, roofColor: TILES }));
-  sections.push({ ...section(shaft), top: 49, windows: "none", wall: BRICK, roofColor: GREEN });
-  // [foot, top, half its width], read from rings around the middle of the spire in the scan.
-  for (const [base, top, r] of [[49, 53.3, 3.8], [53.3, 58.8, 3.2], [58.8, 64.4, 2.6], [64.4, 67, 2.1], [67, 70.4, 1.7], [70.4, 73.8, 1.15], [73.8, 80, 0.7]]) sections.push({ outline: round(r, mid), base, top, windows: "none", wall: GREEN, roofColor: GREEN });
-  sections.push({ outline: round(0.45, mid), base: 80, top: 83.45, roof: "pointed", roofHeight: 1.5, windows: "none", wall: GOLD, roofColor: GOLD });
-  for (const k of [0, 1, 2, 3]) { const a = (k * PI) / 2 + (28 * PI) / 180 + PI / 4; sections.push({ outline: round(0.9, [mid[0] + 5 * cos(a), mid[1] + 5 * sin(a)]), base: 47, top: 56.7, roof: "pointed", roofHeight: 4.5, windows: "none", wall: GREEN, roofColor: GREEN }); }
-  save({ id, name: "Main Town Hall", by: BY, facts: { height: { value: 83.45, source: `${WIKI}Ratusz_Głównego_Miasta_w_Gdańsku`, checked: DAY } }, shapeSources: ["https://www.openstreetmap.org/way/60064065", LASER, AERIAL], notes: "The wings and the plan of the tower are from OpenStreetMap. The stages of the spire are read from GUGiK's open surface model, whose highest point is 81.6 m above the street. A scan often misses the last meters of a thin tip, so the top follows the published height. The gilded king on the tip is only a small gold piece, and the four small corner turrets are drawn by eye.", sections });
+/** A spot in a building's own frame: `u` along it and `v` to its left, in meters from its corner on Poland's grid. */
+const inside = (east, north, { u, v, turn }) => { const a = (turn * PI) / 180; return spot(east + u * cos(a) - v * sin(a), north + u * sin(a) + v * cos(a)); };
+
+/** The Main Town Hall, with its tower and the stairs to its portal. */
+async function hall() {
+  return { s: await townHall(), at: inside(477412.41, 720584.32, HALL), building: "w60064065", name: "Main Town Hall", notes: `Drawn by site/scripts/art/gdansk-town-hall.mjs. The plan follows OpenStreetMap. Roofs, the parapet at 26 m, the tower's railing and the stages of the spire follow GUGiK's open surface model. ${WIKI}Ratusz_Głównego_Miasta_w_Gdańsku gives 83.45 m to the top. Windows, arches, clocks, the portal and its figures are drawn by eye from ${COMMONS}Gdańsk_Main_Town_Hall. The figures are simplified, and the wings around the courtyard are plain.` };
+}
+
+/** The Green Gate, at the river end of the market. */
+async function green() {
+  return { s: await greenGate(), at: inside(477624.7, 720470, GATE), building: "w60064091", name: "Green Gate", notes: `Drawn by site/scripts/art/gdansk-green-gate.mjs. The plan follows OpenStreetMap. The eaves at 13.7 m, the ledges above, the ridge at 23.7 m and the tops of the gables follow GUGiK's open surface model. Arches, windows, pilasters, arms, masks and statues are drawn by eye from ${COMMONS}Green_Gate_in_Gdańsk. The figures are simplified, and the back of the south wing is typical.` };
 }
 
 /** St. Mary's Church. */
@@ -137,12 +137,8 @@ function measured() {
   const frame = (east, north, turn) => { const a = (turn * PI) / 180; return (ring) => ring.map(([u, v]) => fromGrid(east + u * cos(a) - v * sin(a), north + u * sin(a) + v * cos(a)).reverse()); };
   const rect = (u0, u1, v0, v1) => [[u0, v0], [u1, v0], [u1, v1], [u0, v1]], ring = (r, u = 0, v = 0, n = 8) => Array.from({ length: n }, (_, i) => [u + r * cos(((i + 0.5) * 2 * PI) / n), v + r * sin(((i + 0.5) * 2 * PI) / n)]);
 
-  // The map's own sections, 3 m higher, with the three tall gables that stand on the walls.
-  let at = frame(477623.7, 720483.1, -22.4); const gate = fromMap("w60064091"), gable = (r) => ({ outline: at(r), base: 17, top: 27.6, roof: "gable", roofHeight: 9.6, ridge: "short", windows: "none", wall: "#b98d72", roofColor: TILES });
-  fix("w60064091", "Green Gate", 27.7, `${from} The map said 0.1 m. The ridge is at 24 m, and the gables on the walls reach 27.7 m. Their width and colors are drawn by eye.`, [...gate.parts.map((p) => ({ ...gate.section(p), ...(p.top === 21 && { top: 24 }), ...(!p.wall && { wall: "#b98d72" }), ...(!p.roofColor && { roofColor: TILES }) })), gable(rect(-0.7, 0.1, -3.4, 4.8)), gable(rect(9.8, 10.6, -3.4, 4.8)), gable(rect(0.6, 9.4, 17.1, 17.9))]);
-
   // A steep hipped roof: a gable between two pyramids whose slopes match it.
-  at = frame(477081.8, 720553.6, 36.66); const old = { windows: "none", wall: "#8d5140", roofColor: TILES };
+  let at = frame(477081.8, 720553.6, 36.66); const old = { windows: "none", wall: "#8d5140", roofColor: TILES };
   fix("w372264341", "Baszta Narożna", 24.4, `${from} The map said 1 m, which is only the low remains beside the tower. The eaves are at 17 m. Colors are typical for the city's brick towers.`, [{ outline: at([[5.2, 5], [-3, 3.1], [-3.9, 1.9], [-3.3, 0.2], [-6.4, -0.6], [-7.4, -3.6], [-6.4, -5.6], [-4.5, -6.4], [-1.8, -5.3], [5.2, -2.5]]), top: 1.2, ...old, roofColor: "#9a8f84" }, { outline: at(rect(5.2, 12.4, -1.8, 11.2)), top: 17, ...old }, { outline: at(rect(5.2, 12.4, 1.8, 7.6)), base: 17, top: 24.4, roof: "gable", roofHeight: 7.3, ridge: "short", ...old }, ...[[-1.8, 5.4], [4, 11.2]].map(([a, b]) => ({ outline: at(rect(5.2, 12.4, a, b)), base: 17, top: 24.4, roof: "pointed", roofHeight: 7.3, ...old }))]);
 
   const small = JSON.parse(readFileSync(`${PLACE}/scene.json`, "utf8")).buildings.find((b) => b[0] === "w611781301").slice(2), { center: [LAT, LON] } = JSON.parse(readFileSync(`${PLACE}/place.json`, "utf8")), KX = 111320 * cos((LAT * PI) / 180);
@@ -187,13 +183,15 @@ function terraces() {
   lay("w713949440", "Terrace on Dlugi Targ, by numbers 20 to 23", 0.7, [[[569.6, 488], [568, 484.6], [582.7, 479.3], [583, 479.8], [580.8, 480.5], [581.1, 481.2], [578.8, 482], [579.8, 484.3], [576.3, 485.6], [576.7, 486.9], [573.8, 488], [573.8, 486.5]]], []);
 }
 
-/** Published heights for the two landmarks that are 3D models. */
+/** Published heights for landmarks that are 3D models. */
 function heights() {
   save({ id: "r6808053", name: "Museum of the Second World War", by: BY, facts: { height: { value: 40.51, source: `${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku`, checked: DAY } } });
+  save({ id: "w60064065", name: "Main Town Hall", by: BY, facts: { height: { value: 83.45, source: `${WIKI}Ratusz_Głównego_Miasta_w_Gdańsku`, checked: DAY } } });
+  save({ id: "w60064091", name: "Green Gate", by: BY, facts: { height: { value: 27.5, source: LASER, checked: DAY2 } } });
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck, artus, fountain, goldenhouse }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck, artus, fountain, goldenhouse, hall, green }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
@@ -201,4 +199,4 @@ for (const [k, make] of Object.entries(MODELS)) {
   console.log(`${k}: ${Math.round([...s.sets.values()].reduce((n, l) => n + l.length / 9, 0))} triangles at ${at}`);
   console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes], { encoding: "utf8" }).trim());
 }
-for (const [k, make] of Object.entries({ hall, heights, measured, terraces })) if (!asked.length || asked.includes(k)) make();
+for (const [k, make] of Object.entries({ heights, measured, terraces })) if (!asked.length || asked.includes(k)) make();
