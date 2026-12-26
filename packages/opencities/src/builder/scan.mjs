@@ -47,7 +47,7 @@ export function pickScans(features, [lat, lon], half) {
   const dy = half / 111320, dx = dy / Math.cos((lat * Math.PI) / 180), steps = [-0.95, -0.7, -0.45, -0.2, 0, 0.2, 0.45, 0.7, 0.95];
   const spots = steps.flatMap((y) => steps.map((x) => [lon + x * dx, lat + y * dy])), covered = new Set(), out = [];
   const known = features.map((f) => ({ name: f.properties.name, year: yearOf(f.properties.name), shape: f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates] }));
-  const holds = (shape, spot) => shape.some(([outer]) => inside(spot, outer)), middle = known.filter((s) => holds(s.shape, [lon, lat])).sort((a, b) => b.year - a.year)[0];
+  const holds = (shape, spot) => shape.some(([outer, ...holes]) => inside(spot, outer) && !holes.some((h) => inside(spot, h))), middle = known.filter((s) => holds(s.shape, [lon, lat])).sort((a, b) => b.year - a.year)[0];
   if (!middle) return [];
   // The scan under the middle of the map comes first, so a map that one scan covers reads what it always did.
   for (const s of [middle, ...known.filter((s) => s !== middle).sort((a, b) => b.year - a.year)]) {

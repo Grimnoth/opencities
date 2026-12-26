@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { area } from "../src/builder/geo.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
-import { cells, fromScan, liftDecks, marksTrees, stoodBefore, towersOf } from "../src/builder/measure.mjs";
+import { cells, fromScan, liftDecks, marksTrees, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
 import { depthOf, EMPTY, fillScan, pickScans, withHigh } from "../src/builder/scan.mjs";
 import { color } from "../src/builder/sections.mjs";
 
@@ -140,6 +140,10 @@ test("a second scan is read only where the newest stops inside the map", () => {
   assert.deepEqual(pickScans(all, [37.5, -122.02], 5000).map((s) => s.name), ["CA_North_2023", "CA_South_2021"]);
   assert.deepEqual(pickScans([old], [37.5, -122.5], 5000).map((s) => s.name), ["CA_Old_2010"]);
   assert.deepEqual(pickScans([], [37.5, -122.5], 5000), []);
+  // A hole in the newest scan is filled by another one.
+  const square = (x, y, k) => [[x - k, y - k], [x + k, y - k], [x + k, y + k], [x - k, y + k], [x - k, y - k]], scan = (name, ...rings) => ({ properties: { name }, geometry: { type: "Polygon", coordinates: rings } });
+  const holed = scan("CA_Holed_2023", square(-122.5, 37.5, 0.5), square(-122.47, 37.52, 0.015)), whole = scan("CA_Whole_2020", square(-122.5, 37.5, 0.5));
+  assert.deepEqual(pickScans([holed, whole], [37.5, -122.5], 5000).map((s) => s.name), ["CA_Holed_2023", "CA_Whole_2020"]);
 });
 
 test("one scan fills only the squares another never saw", () => {
@@ -175,4 +179,11 @@ test("a scan that fills an empty corner doesn't cost the whole map its measured 
   assert.equal(marksTrees({ ground: none, roof: none, plant: none }), true);
   // A scan that marks only the ground.
   assert.equal(marksTrees({ ground: all, roof: none, plant: none }), false);
+});
+
+test("a scan that fills gaps keeps the few roofs it marks", () => {
+  const roof = Int16Array.from([EMPTY, 80, EMPTY, EMPTY]), other = Int16Array.from([60, 95, EMPTY, 40]);
+  assert.deepEqual([...roofsOf({ roof, other })], [60, 80, EMPTY, 40]);
+  // A scan that marks none gives its highest points, as before.
+  assert.deepEqual([...roofsOf({ roof: new Int16Array(4).fill(EMPTY), other })], [...other]);
 });
