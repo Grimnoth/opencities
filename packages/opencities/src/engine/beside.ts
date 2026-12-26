@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
-import { type Area, inside, within } from "./area-window.ts";
+import { type Area, inside, mapFor, within } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
 import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows } from "./squares.ts";
@@ -211,6 +211,8 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     },
     /** The neighbor a spot belongs to, or null where it is this city's own. */
     owner(x: number, z: number) { const who = ownerOf(areas, latLon(x, z)); return who ? near[who - 1] : null; },
+    /** Whether someone who roams to a spot is still on this map there. */
+    keeps: (x: number, z: number) => mapFor(areas, areas[0], latLon(x, z)) === place.id,
     /** How far a spot is inside what the neighbors cover, or null where this map ends. */
     covers: (x: number, z: number) => boxes.some((b) => Math.max(Math.abs(x - b.x), Math.abs(z - b.z)) <= b.reach),
     /** The nearest spot on a neighbor's map. */

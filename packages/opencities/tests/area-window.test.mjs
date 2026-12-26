@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createAreaWindow } from "../src/engine/area-window.ts";
+import { createAreaWindow, mapFor } from "../src/engine/area-window.ts";
 
 const at = (x, y = 0) => [y / 111320, x / 111320];
 const map = (id, x, reach = 1200) => ({ id, center: at(x), reach });
@@ -233,4 +233,19 @@ test("a preferred outline never extends the map's coverage", async () => {
   await flush();
   assert.equal(window.current().id, "city");
   assert.deepEqual(loads.map(({ id }) => id), ["city"]);
+});
+
+test("a spot can be asked about before anyone goes there, and gets the same answer as whoever does", async () => {
+  // Like Oracle's towers: just inside the small map's border, near its end, with a strip beyond it that belongs to neither city.
+  const box = (from, to) => [[at(from, -9000), at(to, -9000), at(to, 9000), at(from, 9000)]];
+  const areas = [{ ...map("small", 0, 3000), border: box(-3000, 2000) }, { ...map("large", 5000, 5000), border: box(3500, 10000) }], [small] = areas;
+  assert.equal(mapFor(areas, small, at(1900)), "small", "inside its border");
+  assert.equal(mapFor(areas, small, at(2100)), "large", "past the border, where the other map reaches further");
+  assert.equal(mapFor(areas, small, at(-3100)), null, "where no map is");
+  const { window, finish } = fixture(areas);
+  window.update(at(1900));
+  await finish("small");
+  window.update(at(2100));
+  await finish("large");
+  assert.equal(window.current().id, "large");
 });

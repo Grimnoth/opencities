@@ -84,3 +84,6 @@ export function shell(solids: Solid[]) {
   }
   return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
 }
+
+/** How much of a landmark shows from a spot, from 0 to 1: the share of `spots` on it that nothing else hides. `ids` are all of its buildings, so one in front of another hides nothing. */
+export const seenOf = (eye: THREE.Vector3, spots: THREE.Vector3[], solids: Solid[], ids: Set<string>, ground?: Ground) => spots.filter((to) => ids.has(pick(new THREE.Ray(eye, to.clone().sub(eye).normalize()), solids, ground)?.id ?? "")).length / spots.length;

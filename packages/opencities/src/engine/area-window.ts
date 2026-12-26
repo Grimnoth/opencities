@@ -29,6 +29,31 @@ export function within(border: Position[][], [lat, lon]: Position) {
   return is ? near : -near;
 }
 
+/** The map that someone at a spot is on, or null where there is none. `now` is the one they come from, and they keep it a little past its border. */
+export function mapFor(areas: Area[], now: Area | null | undefined, point: Position) {
+  // Between cities, the real border decides. Without one, or near the end of a map, it is the map someone is deepest in.
+  let home: Area | null = null, deep = -Infinity;
+  for (const area of areas) {
+    if (area.link || !area.border || inside(area, point) < END) continue;
+    const far = within(area.border, point);
+    if (far >= 0 && far > deep) { home = area; deep = far; }
+  }
+  if (home && now && home !== now && !now.link && deep < PAST && inside(now, point) >= END) home = now;
+  let best: Area | null = null, margin = -Infinity;
+  for (const area of areas) {
+    if (home && area !== home && !area.link) continue;
+    const here = inside(area, point);
+    // Prefer the joining road up to its surveyed approaches. A meter of leeway avoids switching twice.
+    if (area.link && area.preferred && here >= 0 && within([area.preferred], point) >= (now === area ? -1 : 0)) return area.id;
+    if (here >= 0 && here > margin) { best = area; margin = here; }
+  }
+  if (!best) return null;
+  if (!now || best === now) return best.id;
+  if (best === home && !now.link) return best.id;
+  const incumbent = inside(now, point);
+  return incumbent >= 0 && margin - incumbent <= HYSTERESIS ? now.id : best.id;
+}
+
 /** Retain the last usable area and one warm or loading neighbor. */
 export function createAreaWindow<T>({ areas, first = null, load, release, change }: {
   areas: Area[];
@@ -53,31 +78,7 @@ export function createAreaWindow<T>({ areas, first = null, load, release, change
   });
   let last = JSON.stringify(status());
 
-  function prefer(point?: Position) {
-    if (!point) return null;
-    // Between cities, the real border decides. Without one, or near the end of a map, it is the map someone is deepest in.
-    let home: Area | null = null, deep = -Infinity;
-    for (const area of byId.values()) {
-      if (area.link || !area.border || inside(area, point) < END) continue;
-      const far = within(area.border, point);
-      if (far >= 0 && far > deep) { home = area; deep = far; }
-    }
-    const now = active && byId.get(active.id);
-    if (home && now && home !== now && !now.link && deep < PAST && inside(now, point) >= END) home = now;
-    let best: Area | null = null, margin = -Infinity;
-    for (const area of byId.values()) {
-      if (home && area !== home && !area.link) continue;
-      const here = inside(area, point);
-      // Prefer the joining road up to its surveyed approaches. A meter of leeway avoids switching twice.
-      if (area.link && area.preferred && here >= 0 && within([area.preferred], point) >= (now === area ? -1 : 0)) return area.id;
-      if (here >= 0 && here > margin) { best = area; margin = here; }
-    }
-    if (!best) return null;
-    if (!active || best.id === active.id) return best.id;
-    if (best === home && !now?.link) return best.id;
-    const incumbent = inside(byId.get(active.id)!, point);
-    return incumbent >= 0 && margin - incumbent <= HYSTERESIS ? active.id : best.id;
-  }
+  const prefer = (point?: Position) => (point ? mapFor(areas, active ? byId.get(active.id) : null, point) : null);
 
   function stop() {
     const request = pending;

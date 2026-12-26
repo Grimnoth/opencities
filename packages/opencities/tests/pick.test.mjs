@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
-import { apart, blocksOf, pick } from "../src/engine/pick.ts";
+import { apart, blocksOf, pick, seenOf } from "../src/engine/pick.ts";
 
 const tower = (id, x, z, high) => ({ id, low: 0, high, ring: [[-5, -5], [5, -5], [5, 5], [-5, 5]].map(([a, b]) => new THREE.Vector2(x + a, -z + b)), box: new THREE.Box3(new THREE.Vector3(x - 5, 0, z - 5), new THREE.Vector3(x + 5, high, z + 5)) });
 const north = (up = 0) => new THREE.Ray(new THREE.Vector3(0, 2, 0), new THREE.Vector3(0, up, -1).normalize());
@@ -36,4 +36,10 @@ test("how far a spot is from a building counts from its walls", () => {
   assert.equal(apart(ring, 0, 0), 0);
   assert.equal(apart(ring, 25, 0), 20);
   assert.equal(apart(ring, 8, 9), 5);
+});
+test("every building of a landmark counts as seen, and only others hide it", () => {
+  const eye = new THREE.Vector3(0, 40, 0), spots = [-60, 0, 60].map((x) => new THREE.Vector3(x, 30, -100)), three = [tower("main", -60, -100, 60), tower("second", 0, -100, 60), tower("third", 60, -100, 60)];
+  assert.equal(seenOf(eye, spots, three, new Set(["main", "second", "third"])), 1);
+  assert.equal(seenOf(eye, spots, three, new Set(["main"])), 1 / 3);
+  assert.equal(seenOf(eye, spots, [...three, tower("other", 0, -40, 60)], new Set(["main", "second", "third"])), 2 / 3);
 });
