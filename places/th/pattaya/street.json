@@ -938,7 +938,7 @@
 {"id":"n11393443756","name":"Coffee Dee Cup","kind":"cafe","at":[12.93774,100.88374]},
 {"id":"n11393443757","name":"Sak Tattoo","kind":"tattoo","at":[12.93773,100.88378]},
 {"id":"n11406815766","name":"ฮอนด้าปิยะสาขาเขาตาโล","kind":"motorcycle","at":[12.90843,100.90357]},
-{"id":"n11407189271","name":"Vision travel","kind":"travel_agency","at":[12.89243,100.87292],"website":"https://wa.me/66648032731"},
+{"id":"n11407189271","name":"Vision travel","kind":"travel_agency","at":[12.89243,100.87292]},
 {"id":"n11409498443","name":"7-Eleven","kind":"convenience","at":[12.90911,100.88883]},
 {"id":"n11409498450","name":"delicafe","kind":"cafe","at":[12.9091,100.88961],"cuisine":"coffee_shop"},
 {"id":"n11414048809","name":"Fahsi Drilled Pork","kind":"restaurant","at":[12.92287,100.88807]},
