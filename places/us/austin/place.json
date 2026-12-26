@@ -1,0 +1,177 @@
+{
+  "id": "us/austin",
+  "name": "Austin",
+  "region": "Texas",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "奥斯汀",
+      "region": "得克萨斯州"
+    },
+    "es": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "fr": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "ja": {
+      "name": "オースティン",
+      "region": "テキサス州"
+    },
+    "de": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "pt": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "it": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "ko": {
+      "name": "오스틴",
+      "region": "텍사스"
+    },
+    "hi": {
+      "name": "ऑस्टिन",
+      "region": "टेक्सास"
+    },
+    "pl": {
+      "name": "Austin",
+      "region": "Teksas"
+    },
+    "ru": {
+      "name": "Остин",
+      "region": "Техас"
+    },
+    "he": {
+      "name": "אוסטין",
+      "region": "טקסס"
+    },
+    "fi": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "ar": {
+      "name": "أوستن",
+      "region": "تكساس"
+    },
+    "id": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "tr": {
+      "name": "Austin",
+      "region": "Teksas"
+    },
+    "vi": {
+      "name": "Austin",
+      "region": "Texas"
+    },
+    "ne": {
+      "name": "Austin",
+      "region": "Texas"
+    }
+  },
+  "kind": "city",
+  "center": [
+    30.272,
+    -97.742
+  ],
+  "reach": 6000,
+  "completed": [
+    {
+      "id": "w381834145",
+      "why": "The Skyscraper Center lists The Linden as completed in 2023, with 28 floors and 101.5 m. OpenStreetMap still tags it as a building site.",
+      "source": "https://www.skyscrapercenter.com/building/x/41782",
+      "checked": "2026-12-26"
+    }
+  ],
+  "population": 974447,
+  "populationSource": "https://www.openstreetmap.org/relation/113314",
+  "qualifies": "Austin has about 974,447 people.",
+  "osm": "relation/113314",
+  "wikidata": "Q16559",
+  "style": "city",
+  "maintainers": [
+    "zhou-boxuan"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 84840,
+    "drawn": 26000,
+    "recorded": 22092,
+    "floors": 511,
+    "guessed": 3397,
+    "sections": 2332,
+    "bridges": 1194,
+    "trees": 85590,
+    "mappedTrees": 7431,
+    "canopy": 289284,
+    "measured": 21740,
+    "notMeasured": 4271
+  },
+  "relief": 101,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      30.2697542,
+      -97.742208
+    ],
+    "facing": 10,
+    "distance": 1500,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      30.273599,
+      -97.740731
+    ],
+    "facing": 17,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"w25758443","name":"Texas State Capitol","wikidata":"Q2078042","names":{"zh":"德克萨斯州议会大厦","es":"Capitolio de Texas","fr":"Capitole de l'État du Texas","ja":"テキサス州会議事堂","de":"Texas State Capitol","pt":"Capitólio do Estado do Texas","it":"Campidoglio del Texas","ru":"Капитолий штата Техас","he":"קפיטול מדינת טקסס","fi":"Texas State Capitol"}},
+    {"id":"w516187631","name":"UT Tower","also":["w27397894"],"wikidata":"Q6735947","names":{"zh":"主楼"}},
+    {"id":"w172662523","name":"LBJ Presidential Library","wikidata":"Q1853779","names":{"zh":"林登·詹森總統圖書館暨博物館","es":"Biblioteca y Museo Presidencial de Lyndon B. Johnson","fr":"Lyndon Baines Johnson Library and Museum","ja":"リンドン・B・ジョンソン大統領図書館","de":"Lyndon Baines Johnson Library & Museum","it":"Lyndon Baines Johnson Library and Museum","ru":"Библиотека и музей Линдона Бэйнса Джонсона","he":"הספרייה והמוזיאון הנשיאותיים על שם לינדון ג'ונסון"}},
+    {"id":"w37546502","name":"Frost Bank Tower","wikidata":"Q3089263","names":{"es":"Frost Bank Tower","fr":"Frost Bank Tower","it":"Frost Bank Tower","pl":"Frost Bank Tower"}},
+    {"id":"w187668220","name":"Long Center","wikidata":"Q6672445","names":{}}
+  ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "w894064635",
+ "name": "Austin Marriott Downtown",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 117.7,
+   "source": "https://www.skyscrapercenter.com/building/x/30698",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/894064635",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the main roof, at about 102.5 m, is from the 2017 laser scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     30.2631337,
+     -97.74187
+    ],
+    [
+     30.2628013,
+     -97.7419896
+    ],
+    [
+     30.2625677,
+     -97.7411575
+    ],
+    [
+     30.2629046,
+     -97.7410379
+    ],
+    [
+     30.2629899,
+     -97.7413499
+    ]
+   ],
+   "top": 21.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2626576,
+     -97.7414799
+    ],
+    [
+     30.2625677,
+     -97.7411575
+    ],
+    [
+     30.2629046,
+     -97.7410379
+    ],
+    [
+     30.2629899,
+     -97.7413499
+    ]
+   ],
+   "top": 102.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     30.2627188,
+     -97.7413681
+    ],
+    [
+     30.2626738,
+     -97.7412069
+    ],
+    [
+     30.2628423,
+     -97.7411471
+    ],
+    [
+     30.2628849,
+     -97.7413031
+    ]
+   ],
+   "base": 102.0,
+   "top": 117.7,
+   "wall": "#b9bcbc",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}
