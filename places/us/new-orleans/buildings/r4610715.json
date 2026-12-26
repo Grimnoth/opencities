@@ -1,0 +1,76 @@
+{
+ "id": "r4610715",
+ "name": "Historic New Orleans Collection",
+ "by": "zhou-boxuan",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/4610715",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. OpenStreetMap gives 29.5 m, but the scan shows no roof that high over most of this outline. The outline was on the map before the scan was made.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9568794,
+     -90.0657237
+    ],
+    [
+     29.9567806,
+     -90.0658118
+    ],
+    [
+     29.9567761,
+     -90.0658015
+    ],
+    [
+     29.9567267,
+     -90.0658481
+    ],
+    [
+     29.9565066,
+     -90.0655267
+    ],
+    [
+     29.956592,
+     -90.065563
+    ],
+    [
+     29.9566459,
+     -90.0656459
+    ],
+    [
+     29.9566639,
+     -90.0656511
+    ],
+    [
+     29.9567088,
+     -90.0656045
+    ],
+    [
+     29.9567088,
+     -90.0655837
+    ],
+    [
+     29.9566549,
+     -90.065506
+    ],
+    [
+     29.956592,
+     -90.065563
+    ],
+    [
+     29.9565066,
+     -90.0655267
+    ],
+    [
+     29.9566504,
+     -90.0653971
+    ]
+   ],
+   "top": 12.5,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  }
+ ]
+}
