@@ -1,0 +1,13 @@
+{
+ "id": "w112264998",
+ "name": "Table Mountain",
+ "by": "armandParser",
+ "facts": {
+  "height": {
+   "value": 1086,
+   "source": "https://www.capetown.gov.za/Explore%20and%20enjoy/Nature-and-outdoors/Mountains-and-hiking/Cape-Towns-mountains",
+   "checked": "2026-12-26"
+  }
+ },
+ "notes": "A mountain, not a building. The height is its highest point, Maclear's Beacon, above the sea. The map id is the line of cliffs above the city. The ground here comes from world elevation data, which is about 10 m too low at the beacon."
+}
