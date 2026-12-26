@@ -1,0 +1,89 @@
+{
+ "id": "w272643352",
+ "name": "Row beside St. Emmeram",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dom20",
+  "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40",
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml"
+ ],
+ "notes": "The map had this row as a flat block. Ridges, eaves and the taller southern part come from the state's surface model, and the roof colors from its aerial photo. Walls and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6840491,
+     11.6138684
+    ],
+    [
+     48.6838689,
+     11.6140693
+    ],
+    [
+     48.6838231,
+     11.6139751
+    ],
+    [
+     48.6840033,
+     11.6137742
+    ]
+   ],
+   "top": 10.6,
+   "roof": "gable",
+   "roofHeight": 5.2,
+   "roofColor": "#a07a68",
+   "wall": "#e9e4d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6838689,
+     11.6140693
+    ],
+    [
+     48.6837264,
+     11.6142282
+    ],
+    [
+     48.6836795,
+     11.6141318
+    ],
+    [
+     48.6838221,
+     11.6139729
+    ]
+   ],
+   "top": 13.3,
+   "roof": "gable",
+   "roofHeight": 4.4,
+   "roofColor": "#b07b63",
+   "wall": "#e9e4d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6838884,
+     11.6141117
+    ],
+    [
+     48.6837908,
+     11.6142206
+    ],
+    [
+     48.6837689,
+     11.6141757
+    ],
+    [
+     48.6838666,
+     11.6140668
+    ]
+   ],
+   "top": 9.1,
+   "roofColor": "#7c7670",
+   "wall": "#e9e4d8",
+   "windows": "separate"
+  }
+ ]
+}
