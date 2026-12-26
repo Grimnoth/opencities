@@ -2,7 +2,7 @@
 //   npm run finish -- 67
 //   npm run finish -- 67 --thanks thanks.md       also posts this comment, once the live pages work
 //   npm run finish -- 67 --trailer "Key: value"   a line for the end of the merge's message, as often as needed
-// Only the owner can push to main. Run it again if it stops halfway: it goes on from where it was.
+// Only the people in "Who can merge" in docs/reviewing.md can push to main. Run it again if it stops halfway: it goes on from where it was.
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
