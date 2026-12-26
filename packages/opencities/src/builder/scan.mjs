@@ -76,8 +76,9 @@ export function fillScan(scan, next, SIZE = 32) {
   return filled;
 }
 
-/** How deep to read a US scan. Its points are at most a meter apart at that depth. A scan of half a state needs more steps than one of a city. */
-export const depthOf = ({ bounds, span }) => { let d = 10; while (d < 14 && (bounds[3] - bounds[0]) / 2 ** d / span > 1) d++; return d; };
+/** How deep to read a US scan. Its points are at most a meter apart at that depth. A scan of half a state needs more steps than one of a city.
+ * One that only fills gaps starts from less, because a small, dense scan has many times more points at depth 10 than a map can show. */
+export const depthOf = ({ bounds, span }, fills = false) => { let d = fills ? 7 : 10; while (d < 14 && (bounds[3] - bounds[0]) / 2 ** d / span > 1) d++; return d; };
 
 /** The pieces of a US scan that touch a square map. */
 async function piecesOf(root, center, half, depth) {
@@ -94,8 +95,8 @@ async function piecesOf(root, center, half, depth) {
 }
 
 /** Heights in decimeters above the sea for every square meter, row by row from the northwest. `depth` is worked out from the scan unless it is given. */
-export async function readScan(name, center, half, { depth, say = () => {} } = {}) {
-  depth ??= OWN.some((o) => o.name === name) ? 10 : depthOf(await getJson(`${STORE}${name}/ept.json`));
+export async function readScan(name, center, half, { depth, fills = false, say = () => {} } = {}) {
+  depth ??= OWN.some((o) => o.name === name) ? 10 : depthOf(await getJson(`${STORE}${name}/ept.json`), fills);
   const n = half * 2, key = createHash("sha256").update(JSON.stringify([name, center, half, depth, LOFTY.has(name) ? "high" : 1])).digest("hex").slice(0, 20), file = (k) => join(cacheDir, `scan-${key}-${k}.bin`);
   if (KINDS.every((k) => existsSync(file(k)))) return { n, half, ...Object.fromEntries(KINDS.map((k) => { const b = readFileSync(file(k)); return [k, new Int16Array(b.buffer, b.byteOffset, n * n)]; })) };
   const own = OWN.find((o) => o.name === name), root = `${STORE}${name}/`, tiles = own ? new Set(own.tiles(center, half)) : await piecesOf(root, center, half, depth);

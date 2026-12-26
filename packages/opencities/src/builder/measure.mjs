@@ -128,11 +128,11 @@ export async function measure(folder, say = console.log) {
   if (!found) throw new Error(`No public laser scan covers ${place.name} yet.`);
   // Some scans tell the ground from everything else and nothing more, as King County's 2021 one does.
   // The highest point inside a building's outline is then taken for its roof, and the trees the map came with stay.
-  const read = async ({ name }) => { const s = await readScan(name, center, half, { say }), sorted = sortedOut(s); if (!sorted) s.roof = s.other; return { s, sorted }; };
+  const read = async ({ name }, fills = false) => { const s = await readScan(name, center, half, { say, fills }), sorted = sortedOut(s); if (!sorted) s.roof = s.other; return { s, sorted }; };
   let { s: scan, sorted } = await read(found);
   const { n } = scan, used = [found];
   for (const more of scans.slice(1)) {
-    const next = await read(more);
+    const next = await read(more, true);
     // Without this, `roof` and `other` are one grid, and it would look filled the second time.
     if (scan.roof === scan.other) scan.other = new Int16Array(n * n).fill(EMPTY);
     if (next.s.roof === next.s.other) next.s.other = new Int16Array(n * n).fill(EMPTY);

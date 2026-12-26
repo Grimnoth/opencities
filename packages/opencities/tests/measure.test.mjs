@@ -143,4 +143,7 @@ test("one scan fills only the squares another never saw", () => {
 test("a scan of half a state is read deeper than one of a city", () => {
   assert.equal(depthOf({ bounds: [0, 0, 0, 21110], span: 128 }), 10);
   assert.equal(depthOf({ bounds: [0, 0, 0, 416484], span: 128 }), 12);
+  // One that only fills gaps is read just finely enough.
+  assert.equal(depthOf({ bounds: [0, 0, 0, 21110], span: 128 }, true), 8);
+  assert.equal(depthOf({ bounds: [0, 0, 0, 416484], span: 128 }, true), 12);
 });
