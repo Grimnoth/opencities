@@ -9,6 +9,7 @@ import { ShapeUtils, Vector2 } from "three";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
 import { crane } from "./gdansk-crane.mjs";
 import { church } from "./gdansk-mary.mjs";
+import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { glb, mix, shape } from "./tools.mjs";
 
@@ -23,31 +24,10 @@ function fill(s, m, ring, on, flip = false, holes = []) {
   for (const t of ShapeUtils.triangulateShape(all[0], all.slice(1))) { const [a, b, c] = t.map((k) => pts[k]), left = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) > 0; s.tri(m, ...(left !== flip ? [a, b, c] : [a, c, b]).map(on)); }
 }
 
-/** The leaning tower: a closed shape with eight corners, where the planes fitted to the scan meet. Beside it, the long low wing with its sloping roof. */
-function museum() {
-  const s = shape(), RED = "concrete #a9452f", DARK = "metal #3d3a3a", GLASS = "glass #6f8791", STEEL = "metal #a7b0b3", O = [96, -106], GROUND = 3.15;
-  // Meters east and north of the corner of the scan, and above the sea.
-  const q = ([e, n, h]) => [e - O[0], h - GROUND, -(n - O[1])], foot = -1.2 + GROUND;
-  const T = [101.5, -72, foot], W0 = [82.5, -102.4, foot], S0 = [89.5, -126.7, foot], E0 = [114.8, -120.1, foot], A = [92.67, -110.1, 43.45], W1 = [80.2, -122.7, 32.2], S1 = [87.2, -142, 24], E1 = [109.45, -135.85, 24];
-  const face = (m, ...r) => { for (let i = 1; i + 1 < r.length; i++) s.tri(m, q(r[0]), q(r[i]), q(r[i + 1])); };
-  face(RED, T, W0, W1, A); face(RED, T, A, E1, E0); face(RED, W0, S0, S1, W1); face(RED, S0, E0, E1, S1); face(GLASS, A, W1, E1); face(GLASS, W1, S1, E1);
-  // Steel bars over the glass, in two directions, and a rim along its edges.
-  const at = (a, b, t) => a.map((v, i) => mix(v, b[i], t)), up = (p) => { const c = q(p); c[1] += 0.06; return c; };
-  for (const [a, b, c] of [[A, W1, E1], [S1, W1, E1]]) {
-    for (let i = 1; i < 12; i++) s.bar(STEEL, up(at(a, b, i / 12)), up(at(a, c, i / 12)), 0.1);
-    for (let i = 1; i < 14; i++) s.bar(STEEL, up(a), up(at(b, c, i / 14)), 0.08);
-  }
-  for (const [a, b] of [[A, W1], [A, E1], [W1, E1], [W1, S1], [S1, E1]]) s.bar(STEEL, up(a), up(b), 0.35);
-  // Joints between the rows of panels, narrow windows and the door on the south front, a little in front of the wall.
-  const front = (t, k, out) => { const p = q(at(at(S0, E0, t), at(S1, E1, t), k)); return [p[0] - out * 0.25, p[1], p[2] + out]; };
-  for (let k = 1; k < 12; k++) s.quad("concrete #8e3a28", front(0.002, k / 12 - 0.003, 0.04), front(0.998, k / 12 - 0.003, 0.04), front(0.998, k / 12 + 0.003, 0.04), front(0.002, k / 12 + 0.003, 0.04));
-  for (const [t, k, w] of [[0.5, 0.65, 0.09], [0.63, 0.63, 0.1], [0.83, 0.66, 0.09], [0.4, 0.45, 0.07], [0.6, 0.45, 0.11], [0.52, 0.25, 0.12], [0.86, 0.27, 0.11]]) s.quad(DARK, front(t, k, 0.08), front(t + w, k, 0.08), front(t + w, k + 0.028, 0.08), front(t, k + 0.028, 0.08));
-  s.quad(DARK, front(0.55, 0.05, 0.08), front(0.69, 0.05, 0.08), front(0.67, 0.16, 0.08), front(0.57, 0.16, 0.08));
-  // The wing: its plan from the map, and its roof as one plane fitted to the scan.
-  const { wing, yard, roof } = JSON.parse(readFileSync(new URL("gdansk.json", import.meta.url), "utf8")), high = ([e, n]) => roof[0] * e + roof[1] * n + roof[2], ring = area(wing) > 0 ? wing : [...wing].reverse(), hole = area(yard) > 0 ? [...yard].reverse() : yard;
-  fill(s, RED, ring, (p) => q([...p, high(p)]), false, [hole]);
-  for (const r of [ring, hole]) r.forEach((a, i) => { const b = r[(i + 1) % r.length]; s.quad(RED, q([...a, foot]), q([...b, foot]), q([...b, high(b)]), q([...a, high(a)])); });
-  return { s, at: spot(477839 + O[0], 721507 + O[1]), building: "r6808053", name: "Museum of the Second World War", notes: `Drawn by site/scripts/art/gdansk.mjs. The tower's faces and the wing's roof are planes fitted to GUGiK's open surface model, which puts the tip 40.3 m above the square. ${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku gives 40.51 m. The foot follows OpenStreetMap. Windows, panels, bars and colors are drawn by eye from ${COMMONS}Museum_of_Second_World_War_in_Gdańsk. The trench around the tower is left out. Design: Studio Architektoniczne Kwadrat.` };
+/** The Museum of the Second World War. */
+function war() {
+  const { wing, yard, roof } = JSON.parse(readFileSync(new URL("gdansk.json", import.meta.url), "utf8"));
+  return { s: museum({ wing, yard, roof }), at: spot(477839 + MIDDLE[0], 721507 + MIDDLE[1]), building: "r6808053", name: "Museum of the Second World War", notes: `Drawn by site/scripts/art/gdansk-museum.mjs. The tower's faces and the wing's roof are planes fitted to GUGiK's open surface model, which puts the tip 40.3 m above the square. ${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku gives 40.51 m. The foot and the wing follow OpenStreetMap. Panels, windows, glass bars, porch and colors are drawn by eye from ${COMMONS}Museum_of_Second_World_War_in_Gdańsk. The open trench is only a dark strip. Design: Studio Architektoniczne Kwadrat.` };
 }
 
 /** The Crane. */
@@ -166,7 +146,7 @@ function heights() {
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
-const MODELS = { mary, museum, crane: zuraw, westerplatte, solidarity: centre }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
+const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
   const { s, at, building, name, notes } = make(), file = join(dir, `${k}.glb`);
