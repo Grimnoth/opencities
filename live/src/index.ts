@@ -1,10 +1,13 @@
 import { DurableObject } from "cloudflare:workers";
 import { type Connection, type ConnectionContext, getServerByName, Server } from "partyserver";
-import { CROWD, deviceIn, EACH, FLOOD, FULL, type Heard, homeOf, limits, read, roomIn, type Said } from "./rules.ts";
+import { apart, CROWD, deviceIn, EACH, FLOOD, FULL, type Heard, hidden, homeOf, limits, NEAR, PATIENCE, read, roomIn, roomOn, type Said, ticket } from "./rules.ts";
 
 type Env = { Room: DurableObjectNamespace<Room>; Door: DurableObjectNamespace<Door>; Board: DurableObjectNamespace<Board>; ORIGINS: string; JOINS: RateLimit };
 /** All that is known about someone. It is kept with their connection, and is gone when they leave. */
-type Who = { /** Came when there was no free place, and is about to be closed. */ full?: true; /** The doors they came through, of their browser and of their address, with a comma between, to tell them when they leave. */ home?: string; avatar?: string; name?: number; at?: Extract<Said, { t: "at" }>["at"] };
+type Who = { /** Came when there was no free place, and is about to be closed. */ full?: true; /** The doors they came through, of their browser and of their address, with a comma between, to tell them when they leave. */ home?: string; avatar?: string; name?: number; at?: Extract<Said, { t: "at" }>["at"];
+  /** The question they asked someone, and when: for a ride, or whether that person wants one. */ ask?: { to: string; do: "ask" | "offer"; since: number };
+  /** Whose ride they are on, and in which seat. */ on?: string; seat?: number;
+  /** What the people on one ride share, and whether this is the one who drives. It is random, and gone when they leave. */ key?: string; drives?: boolean };
 
 /** Browsers say this now and then. Cloudflare answers by itself, without waking the room. */
 const PING = "ping", PONG = "pong", QUIET = 100_000, HOME = "x-home", REFUSED = "x-refused", HOUR = 3_600_000, AGAIN = 300_000;
@@ -90,8 +93,8 @@ export class Room extends Server<Env> {
       return me.close(1000, "full");
     }
     me.setState({ home });
-    const people = [...this.getConnections<Who>()].flatMap((c) => (c.id !== me.id && c.state?.avatar && c.state.at ? [{ id: c.id, avatar: c.state.avatar, name: c.state.name, at: c.state.at }] : []));
-    me.send(JSON.stringify({ t: "hello", people } satisfies Heard));
+    const people = [...this.getConnections<Who>()].flatMap((c) => (c.id !== me.id && c.state?.avatar && c.state.at ? [{ id: c.id, avatar: c.state.avatar, name: c.state.name, at: c.state.at, ...(c.state.on && { on: c.state.on, seat: c.state.seat }) }] : []));
+    me.send(JSON.stringify({ t: "hello", me: me.id, people } satisfies Heard));
   }
 
   onMessage(me: Connection<Who>, text: unknown) {
@@ -102,10 +105,71 @@ export class Room extends Server<Env> {
     if (may === "skip" || !said) return;
     const who = me.state ?? {};
     if (who.full) return;
-    if (said.t === "join") { if (!who.avatar) me.setState({ ...who, avatar: said.avatar, name: said.name }); return; }
+    if (said.t === "join") { if (!who.avatar) me.setState({ ...who, avatar: said.avatar, name: said.name, ...(said.ride && { key: said.ride.key, drives: said.ride.drives }) }); return; }
     if (!who.avatar) return;
-    if (said.t === "at") { me.setState({ ...who, at: said.at }); this.#tell({ t: "at", id: me.id, at: said.at, ...(!who.at && { avatar: who.avatar, name: who.name }) }, me); if (!who.at) this.#count(); }
-    else if (who.at) this.#tell({ t: "emoji", id: me.id, n: said.n }, me);
+    if (said.t === "at") {
+      me.setState({ ...who, at: said.at });
+      this.#tell({ t: "at", id: me.id, at: said.at, ...(!who.at && { avatar: who.avatar, name: who.name }) }, me);
+      if (!who.at) this.#count();
+      // Whoever changes what they ride lets everybody off first.
+      if (who.at && who.at[5] !== said.at[5]) for (const c of this.#riders(me.id)) this.#off(c);
+      // People who came from the last map on one ride sit together again.
+      if (!who.at && who.key) this.#together(who.key);
+    }
+    else if (said.t === "emoji") { if (who.at) this.#tell({ t: "emoji", id: me.id, n: said.n }, me); }
+    else if (who.at) this.#ride(me, said);
+  }
+
+  /** Everybody on someone's ride. */
+  #riders(driver: string) { return [...this.getConnections<Who>()].filter((c) => c.state?.on === driver); }
+  #off(c: Connection<Who>) { const { on: _, seat: __, key: ___, drives: ____, ...rest } = c.state ?? {}; c.setState(rest); this.broadcast(JSON.stringify({ t: "on", id: c.id } satisfies Heard)); }
+  /** Puts someone on a ride, if there is a free seat and both are free to. */
+  #on(rider: Connection<Who>, driver: Connection<Who>) {
+    const r = rider.state ?? {}, d = driver.state ?? {};
+    if (!r.at || !d.at || r.on || d.on || rider.id === driver.id || this.#riders(rider.id).length) return false;
+    const taken = new Set(this.#riders(driver.id).map((c) => c.state?.seat)), seats = roomOn(d.at);
+    let seat = 1;
+    while (taken.has(seat)) seat++;
+    if (seat > seats) return false;
+    const key = d.key ?? ticket();
+    driver.setState({ ...d, key, drives: true });
+    rider.setState({ ...r, on: driver.id, seat, key, drives: false, ask: undefined });
+    for (const c of [driver, rider]) c.send(JSON.stringify({ t: "key", key } satisfies Heard));
+    this.broadcast(JSON.stringify({ t: "on", id: rider.id, on: driver.id, seat } satisfies Heard));
+    return true;
+  }
+  #together(key: string) {
+    const all = [...this.getConnections<Who>()].filter((c) => c.state?.key === key && c.state.at), driver = all.find((c) => c.state?.drives);
+    if (driver) for (const c of all) if (!c.state?.drives && !c.state?.on) this.#on(c, driver);
+  }
+  /** Asking, offering, answering and getting off. Both must want it, and either can end it. */
+  #ride(me: Connection<Who>, said: Extract<Said, { t: "ride" }>) {
+    const who = me.state ?? {};
+    if (said.do === "off") {
+      if (who.on) return this.#off(me);
+      for (const c of this.#riders(me.id)) if (!said.to || said.to === c.id) this.#off(c);
+      return;
+    }
+    if (said.do === "go") { for (const c of this.#riders(me.id)) c.send(JSON.stringify({ t: "ride", do: "go", id: me.id, map: said.map } satisfies Heard)); return; }
+    const other = said.to === me.id ? undefined : this.getConnection<Who>(said.to), them = other?.state;
+    if (!other || !them?.at || them.full || !who.at) return;
+    if (said.do === "ask" || said.do === "offer") {
+      const driver = said.do === "ask" ? them : who, rider = said.do === "ask" ? who : them, driverId = said.do === "ask" ? other.id : me.id;
+      if (driver.on || rider.on || apart(who.at, them.at) > NEAR || this.#riders(driverId).length >= roomOn(driver.at!) || this.#riders(said.do === "ask" ? me.id : other.id).length) return;
+      me.setState({ ...who, ask: { to: other.id, do: said.do, since: Date.now() } });
+      other.send(JSON.stringify({ t: "ride", do: said.do, id: me.id } satisfies Heard));
+    } else if (said.do === "yes") {
+      const asked = them.ask;
+      if (!asked || asked.to !== me.id || Date.now() - asked.since > PATIENCE || apart(who.at, them.at) > NEAR) return;
+      other.setState({ ...them, ask: undefined });
+      if (asked.do === "ask") this.#on(other, me); else this.#on(me, other);
+    } else {
+      // Saying no, or taking a question back.
+      if (them.ask?.to === me.id) other.setState({ ...them, ask: undefined });
+      else if (who.ask?.to === other.id) me.setState({ ...who, ask: undefined });
+      else return;
+      other.send(JSON.stringify({ t: "ride", do: "no", id: me.id } satisfies Heard));
+    }
   }
 
   onClose(me: Connection<Who>) { this.#gone(me); }
@@ -113,7 +177,7 @@ export class Room extends Server<Env> {
 
   /** How many people others can see here now. */
   here(except?: string) { return [...this.getConnections<Who>()].filter((c) => c.id !== except && c.state?.at && !this.#asleep(c)).length; }
-  #count(except?: string) { this.ctx.waitUntil(this.env.Board.get(this.env.Board.idFromName("all")).set(this.name, this.here(except))); }
+  #count(except?: string) { if (hidden(this.name)) return; this.ctx.waitUntil(this.env.Board.get(this.env.Board.idFromName("all")).set(this.name, this.here(except))); }
   /** Whether someone is still here. Their door asks. */
   holds(id: string) { const c = this.getConnection<Who>(id); return Boolean(c && !c.state?.full && !this.#asleep(c)); }
   /** Someone whose computer went to sleep never said goodbye. */
@@ -122,6 +186,8 @@ export class Room extends Server<Env> {
   #gone(who: Connection<Who>) {
     this.#limits.delete(who.id);
     if (who.state?.home) this.#leave(who.id, who.state.home);
+    // Whoever was on their ride stands where they were.
+    for (const c of this.#riders(who.id)) if (c.id !== who.id) this.#off(c);
     if (who.state?.at) { this.#tell({ t: "gone", id: who.id }, who); this.#count(who.id); }
   }
   #tell(what: Heard, except: Connection) { this.broadcast(JSON.stringify(what), [except.id]); }

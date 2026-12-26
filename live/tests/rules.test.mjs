@@ -70,3 +70,41 @@ test("a browser's id is 32 hex digits, or nothing", () => {
   for (const search of ["", "?d=", `?d=${id}0`, `?d=${id.slice(1)}`, `?d=${id.toUpperCase()}`, "?d=<script>", `?e=${id}`, `?d=${id.slice(0, 31)}%0a`]) assert.equal(deviceIn(search), null, search);
 });
 test("a classroom fits behind one address, and a browser gets two avatars", () => { assert.equal(EACH, 2); assert.equal(CROWD, 100); });
+
+test("a private room has a code that nobody can guess", async () => {
+  const { roomCode, isRoomCode, hidden } = await import("../src/rules.ts");
+  const code = roomCode();
+  assert.ok(isRoomCode(code) && roomCode() !== code);
+  assert.equal(roomIn(`/us/new-york~${code}`), `us/new-york~${code}`);
+  assert.ok(hidden(`us/new-york~${code}`) && !hidden("us/new-york"));
+  for (const bad of ["/us/new-york~", "/us/new-york~short", `/us/new-york~${code}x`, `/us/new-york~${code.toUpperCase()}A`, `/us/new-york~${code}~${code}`, "/us/new-york~../../etc/passwd0"]) assert.equal(roomIn(bad), null, bad);
+});
+test("words about a ride carry an id or a map, and nothing else", async () => {
+  const to = "0f8fad5b-d9cb-469f-a165-70867728950e";
+  for (const d of ["ask", "offer", "yes", "no"]) assert.deepEqual(say({ t: "ride", do: d, to, note: "hi" }), { t: "ride", do: d, to });
+  assert.deepEqual(say({ t: "ride", do: "off" }), { t: "ride", do: "off" });
+  assert.deepEqual(say({ t: "ride", do: "off", to }), { t: "ride", do: "off", to });
+  assert.deepEqual(say({ t: "ride", do: "go", map: "us/camden" }), { t: "ride", do: "go", map: "us/camden" });
+  for (const m of [{ t: "ride", do: "ask" }, { t: "ride", do: "ask", to: "everyone" }, { t: "ride", do: "steal", to }, { t: "ride", do: "go", map: "hello there" }, { t: "ride", do: "go", map: "us/camden~abcdefghijklmnop" }, { t: "ride", do: "go" }]) assert.equal(say(m), null, JSON.stringify(m));
+  assert.deepEqual(say({ t: "join", avatar: "a", ride: { key: "0123456789abcdef", drives: false, more: 1 } }), { t: "join", avatar: "a", ride: { key: "0123456789abcdef", drives: false } });
+  for (const ride of [{ key: "short", drives: true }, { key: "0123456789abcdef" }, "0123456789abcdef", null]) assert.deepEqual(say({ t: "join", avatar: "a", ride }), { t: "join", avatar: "a" });
+});
+test("only what was chosen takes people along, and a seat is kept for the one who drives", async () => {
+  const { roomOn, apart, NEAR, ticket } = await import("../src/rules.ts");
+  const on = (way) => roomOn(pack({ ...here, way }));
+  assert.deepEqual(["walk", "coupe", "carpet", "duck", "tub", "cloud"].map(on), [0, 3, 1, 1, 1, 1]);
+  assert.ok(apart(at, at) === 0 && apart(at, pack({ ...here, lat: here.lat + 0.001 })) > NEAR && apart(at, pack({ ...here, y: here.y + 30 })) < NEAR);
+  assert.match(ticket(), /^[0-9a-f]{16}$/);
+});
+test("a way from another version is on foot here", () => {
+  assert.equal(unpack([1, 2, 3, 0, 0, "broom", "red"]).way, "walk");
+  assert.equal(unpack([1, 2, 3, 0, 0, "coupe", "pink"]).coat, "red");
+  // A page from before the saucer went is still let in, on foot.
+  assert.equal(say({ t: "at", at: at.map((x, k) => (k === 5 ? "saucer" : x)) }).at[5], "walk");
+  assert.equal(say({ t: "at", at: at.map((x, k) => (k === 5 ? "rocket" : x)) }), null);
+});
+test("a few words about a ride each second, and no more", () => {
+  const allow = limits();
+  assert.deepEqual([0, 1, 2, 3].map((i) => allow("ride", 5000 + i)), ["ok", "ok", "skip", "skip"]);
+  assert.equal(allow("ride", 6100), "ok");
+});
