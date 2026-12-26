@@ -1,0 +1,251 @@
+{
+  "id": "th/bangkok",
+  "name": "Bangkok",
+  "region": null,
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "曼谷",
+      "region": null
+    },
+    "es": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "fr": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "ja": {
+      "name": "バンコク",
+      "region": null
+    },
+    "de": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "pt": {
+      "name": "Banguecoque",
+      "region": null
+    },
+    "it": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "ko": {
+      "name": "방콕",
+      "region": null
+    },
+    "hi": {
+      "name": "बैंकॉक",
+      "region": null
+    },
+    "pl": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "ru": {
+      "name": "Бангкок",
+      "region": null
+    },
+    "he": {
+      "name": "בנגקוק",
+      "region": null
+    },
+    "fi": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "ar": {
+      "name": "بانكوك",
+      "region": null
+    },
+    "id": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "tr": {
+      "name": "Bangkok",
+      "region": null
+    },
+    "vi": {
+      "name": "Băng Cốc",
+      "region": null
+    },
+    "ne": {
+      "name": "बैङ्कक",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.741,
+    100.518
+  ],
+  "reach": 6000,
+  "elevation": 7.4,
+  "completed": [
+    {
+      "id": "w1220077569",
+      "why": "The Skyscraper Center lists Nimit Langsuan as completed.",
+      "source": "https://www.skyscrapercenter.com/building/nimit-langsuan/21027",
+      "checked": "2026-12-26"
+    }
+  ],
+  "population": 5527948,
+  "populationSource": "https://www.openstreetmap.org/relation/92277",
+  "qualifies": "Bangkok has about 5,527,948 people.",
+  "osm": "relation/92277",
+  "wikidata": "Q1861",
+  "style": "bangkok",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 136588,
+    "drawn": 44200,
+    "recorded": 316,
+    "floors": 9501,
+    "guessed": 34383,
+    "sections": 1895,
+    "bridges": 1654,
+    "trees": 59630,
+    "mappedTrees": 14441
+  },
+  "relief": 13,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      13.7437,
+      100.48889
+    ],
+    "facing": 105,
+    "distance": 600,
+    "rise": 0.18
+  },
+  "landmarks": [
+    {
+      "id": "r18593471",
+      "name": "Grand Palace",
+      "also": [
+        "w23482988",
+        "w23482989",
+        "w23482990",
+        "w23482983",
+        "w82541999"
+      ],
+      "wikidata": "Q873769",
+      "names": {
+        "zh": "曼谷大皇宫",
+        "es": "Gran Palacio de Bangkok",
+        "fr": "Palais royal",
+        "ja": "王宮",
+        "de": "Großer Palast",
+        "pt": "Grande Palácio de Bangkok",
+        "it": "Grande palazzo reale",
+        "ko": "방콕 왕궁",
+        "pl": "Wielki Pałac Królewski",
+        "ru": "Большой дворец",
+        "he": "ארמון מלך תאילנד",
+        "fi": "Suuri palatsi",
+        "ar": "القصر الكبير",
+        "id": "Istana Raja",
+        "tr": "Grand Palace",
+        "vi": "Cung điện Hoàng gia Thái Lan",
+        "ne": "ग्रान्ड प्यालेस"
+      }
+    },
+    {
+      "id": "w23482275",
+      "name": "Wat Arun",
+      "wikidata": "Q724970",
+      "names": {
+        "zh": "黎明寺",
+        "es": "Wat Arun",
+        "fr": "Wat Arun",
+        "ja": "ワット・アルンラーチャワラーラーム",
+        "de": "Wat Arun",
+        "pt": "Wat Arun",
+        "it": "Wat Arun",
+        "ko": "왓 아룬",
+        "hi": "वाट अरुण",
+        "pl": "Wat Arun",
+        "ru": "Ват Арун",
+        "he": "ואט ארון",
+        "fi": "Wat Arun",
+        "id": "Wat Arun",
+        "tr": "Wat Arun",
+        "vi": "Wat Arun"
+      }
+    },
+    {
+      "id": "w243936903",
+      "name": "Golden Mount",
+      "also": [
+        "w88359228"
+      ],
+      "wikidata": "Q13017449",
+      "names": {}
+    },
+    {
+      "id": "w444651219",
+      "name": "King Power MahaNakhon",
+      "names": {
+        "zh": "大京都大厦",
+        "es": "MakaNakhon",
+        "fr": "MahaNakhon",
+        "ja": "マハナコン",
+        "de": "Maha Nakhon",
+        "pt": "MahaNakhon",
+        "it": "MahaNakhon",
+        "ko": "마하나콘",
+        "pl": "King Power Mahanakhon",
+        "ru": "MahaNakhon",
+        "he": "קינג פאוור מהאנהון",
+        "ar": "كينج باور ماهناخون",
+        "id": "MahaNakhon",
+        "vi": "MahaNakhon"
+      }
+    },
+    {
+      "id": "r18728184",
+      "name": "Baiyoke Tower II",
+      "names": {
+        "fr": "Baiyoke Sky Hotel",
+        "ja": "バイヨーク・スカイ・ホテル",
+        "de": "Baiyoke Sky Hotel"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/965040447",
+      "used": "Line of the Rama VIII Bridge"
+    }
+  ],
+  "walk": {
+    "at": [
+      13.744548,
+      100.488961
+    ],
+    "facing": 184,
+    "rise": 0.3
+  }
+}

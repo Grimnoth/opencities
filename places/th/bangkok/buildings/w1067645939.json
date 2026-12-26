@@ -1,0 +1,21 @@
+{
+  "id": "w1067645939",
+  "name": "O-NES Tower",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 161,
+      "source": "https://www.skyscrapercenter.com/building/o-nes-tower/35084",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1067645939",
+    "https://www.skyscrapercenter.com/building/o-nes-tower/35084"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7403433, 100.554558], [13.7398897, 100.5544383], [13.7397646, 100.554941], [13.7401159, 100.5550336], [13.7402602, 100.5550717], [13.7403727, 100.5546193], [13.7403308, 100.5546083], [13.7403377, 100.5545807], [13.7403411, 100.5545669]], "top": 156, "windows": "glass", "wall": "#9db0b8", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7402675, 100.5546136], [13.7399409, 100.5545274], [13.7398508, 100.5548893], [13.7401037, 100.554956], [13.7402076, 100.5549834], [13.7402886, 100.5546577], [13.7402585, 100.5546498], [13.7402634, 100.5546299], [13.7402659, 100.55462]], "base": 156, "top": 161, "windows": "none", "wall": "#9db0b8", "roofColor": "#9b9d9b"}
+  ]
+}
