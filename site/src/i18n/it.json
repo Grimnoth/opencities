@@ -136,6 +136,7 @@
   "guide.touch": "Spingi la levetta per muoverti, poi tocca {jump}",
   "guide.click": "Ora fai clic su un edificio per vedere la sua storia",
   "guide.tap": "Ora tocca un edificio per vedere la sua storia",
+  "guide.free": "Ora esplora la città come preferisci",
   "guide.skip": "Salta",
   "shop.open": "Aperto fino alle {time}",
   "shop.closed": "Chiuso, apre alle {time}",

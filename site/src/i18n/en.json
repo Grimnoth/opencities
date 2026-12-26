@@ -136,6 +136,7 @@
   "guide.touch": "Push the stick to move, then tap {jump}",
   "guide.click": "Now click a building to see its story",
   "guide.tap": "Now tap a building to see its story",
+  "guide.free": "Feel free to explore on your own",
   "guide.skip": "Skip",
   "shop.open": "Open until {time}",
   "shop.closed": "Closed, opens at {time}",
