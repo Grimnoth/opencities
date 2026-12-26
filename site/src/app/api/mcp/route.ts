@@ -6,7 +6,7 @@ import { contributePrompt } from "@/lib/prompts";
 
 // A read-only MCP server. It answers from the files in this repo, so it needs no keys and stores nothing.
 type Facts = Record<string, { name?: string; year?: string; architect?: string; wikidata?: string; height?: number }>;
-const read = async <T>(path: string) => JSON.parse(await readFile(join(process.cwd(), "public/places", path), "utf8")) as T;
+const read = async <T>(path: string) => JSON.parse(await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "public/places", path), "utf8")) as T;
 const places = () => read<Listed[]>("index.json");
 const find = async (id: unknown) => { const p = (await places()).find((q) => q.id === id || pathOf(q.id) === `/${id}`); if (!p) throw new Error(`No place "${String(id).slice(0, 60)}". Call list_places for the ids.`); return p; };
 const place = { type: "string", description: "Place id, such as us/chicago" };

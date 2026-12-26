@@ -75,6 +75,10 @@
     "ne": {
       "name": "Denver",
       "region": "Colorado"
+    },
+    "th": {
+      "name": "เดนเวอร์",
+      "region": "รัฐโคโลราโด"
     }
   },
   "kind": "city",

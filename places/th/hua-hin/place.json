@@ -15,6 +15,10 @@
     "ru": {
       "name": "Хуахин",
       "region": "Прачуапкхирикхан"
+    },
+    "th": {
+      "name": "หัวหิน",
+      "region": "จังหวัดประจวบคีรีขันธ์"
     }
   },
   "kind": "city",
@@ -79,81 +83,10 @@
     "rise": 0.3
   },
   "landmarks": [
-    {
-      "id": "w539369197",
-      "name": "Hua Hin Railway Station",
-      "also": [
-        "w405404432"
-      ],
-      "wikidata": "Q6633431",
-      "names": {
-        "zh": "华欣火车站",
-        "fr": "Hua Hin",
-        "ja": "フワヒン駅",
-        "hi": "हुआ हिन रेलवे स्टेशन"
-      }
-    },
-    {
-      "id": "w398541585",
-      "name": "Rajabhakti Park",
-      "wikidata": "Q23759382",
-      "names": {
-        "hi": "राजभक्ति पार्क"
-      }
-    },
-    {
-      "id": "n4026422554",
-      "name": "Khao Takiab",
-      "wikidata": "Q13024485",
-      "shape": [
-        {
-          "ends": [
-            [
-              12.515,
-              99.9821
-            ],
-            [
-              12.515,
-              99.9828
-            ]
-          ],
-          "width": 80,
-          "low": 50,
-          "high": 100
-        }
-      ],
-      "names": {}
-    },
-    {
-      "id": "w539435651",
-      "name": "Railway Hotel (Centara Grand)",
-      "also": [
-        "w539435649",
-        "w541643014"
-      ]
-    },
-    {
-      "id": "n4024978211",
-      "name": "Khao Hin Lek Fai Viewpoint",
-      "wikidata": "Q31354031",
-      "shape": [
-        {
-          "ends": [
-            [
-              12.5654,
-              99.9434
-            ],
-            [
-              12.5654,
-              99.944
-            ]
-          ],
-          "width": 60,
-          "low": 110,
-          "high": 165
-        }
-      ],
-      "names": {}
-    }
+    {"id":"w539369197","name":"Hua Hin Railway Station","also":["w405404432"],"wikidata":"Q6633431","names":{"zh":"华欣火车站","fr":"Hua Hin","ja":"フワヒン駅","hi":"हुआ हिन रेलवे स्टेशन","th":"สถานีรถไฟหัวหิน"}},
+    {"id":"w398541585","name":"Rajabhakti Park","wikidata":"Q23759382","names":{"hi":"राजभक्ति पार्क","th":"อุทยานราชภักดิ์"}},
+    {"id":"n4026422554","name":"Khao Takiab","wikidata":"Q13024485","shape":[{"ends":[[12.515,99.9821],[12.515,99.9828]],"width":80,"low":50,"high":100}],"names":{"th":"เขาตะเกียบ"}},
+    {"id":"w539435651","name":"Railway Hotel (Centara Grand)","also":["w539435649","w541643014"]},
+    {"id":"n4024978211","name":"Khao Hin Lek Fai Viewpoint","wikidata":"Q31354031","shape":[{"ends":[[12.5654,99.9434],[12.5654,99.944]],"width":60,"low":110,"high":165}],"names":{"th":"เขาหินเหล็กไฟ"}}
   ]
 }

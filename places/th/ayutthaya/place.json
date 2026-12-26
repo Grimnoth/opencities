@@ -27,6 +27,10 @@
     "ru": {
       "name": "Аюттхая",
       "region": "Аюттхая"
+    },
+    "th": {
+      "name": "พระนครศรีอยุธยา",
+      "region": "จังหวัดพระนครศรีอยุธยา"
     }
   },
   "kind": "city",
@@ -80,11 +84,11 @@
     "facing": 245
   },
   "landmarks": [
-    {"id":"w803322818","name":"Wat Chai Watthanaram","wikidata":"Q2063779","names":{"zh":"柴瓦塔那兰寺","es":"Wat Chaiwatthanaram","fr":"Wat Chai Watthanaram","ja":"ワット・チャイワッタナーラーム","de":"Wat Chai Watthanaram","pt":"Wat Chaiwatthanaram","it":"Wat Chaiwatthanaram","ko":"왓 차이왓타나람","pl":"Wat Chai Watthanaram","ru":"Ват Чайваттханарам","vi":"Wat Chaiwatthanaram"}},
-    {"id":"w799767017","name":"Wat Phra Si Sanphet","wikidata":"Q781931","also":["w799767016","w799767018"],"names":{"zh":"帕西讪佩寺","es":"Wat Phra Sri Sanphet","fr":"Wat Phra Si Sanphet","ja":"ワット・プラシーサンペット","de":"Wat Phra Si Sanphet","pt":"Wat Phra Si Sanphet","it":"Wat Phra Si Sanphet","ko":"왓 프라씨싼펫","pl":"Wat Phra Si Sanphet","ru":"Пхра-Сисанпхет","id":"Wat Phra Si Sanphet","vi":"Wat Pra Sri Sanphet"}},
-    {"id":"w800426776","name":"Wat Mahathat","wikidata":"Q660585","names":{"zh":"玛哈他寺","es":"Wat Mahathat","fr":"Wat Mahathat","ja":"ワット・マハータート","de":"Wat Mahathat","it":"Wat Mahathat","ko":"왓 마하탓","pl":"Wat Mahathat","ru":"Ват Махатхат","vi":"Wat Mahathat"}},
-    {"id":"w737820393","name":"Wat Yai Chai Mongkhon","wikidata":"Q2552414","names":{"zh":"雅查蒙空寺","fr":"Wat Yai Chai Mongkon","ja":"ワット・ヤイチャイモンコン","de":"Wat Yai Chai Mongkon","ko":"왓 야이차이몽콘","vi":"Wat Yai Chaimongkhon"}},
-    {"id":"w755390948","name":"Wat Phra Ram","wikidata":"Q2552349","names":{"zh":"帕兰寺","ja":"ワット・プララーム","de":"Wat Phra Ram","ru":"Пхра-Рам"}}
+    {"id":"w803322818","name":"Wat Chai Watthanaram","wikidata":"Q2063779","names":{"zh":"柴瓦塔那兰寺","es":"Wat Chaiwatthanaram","fr":"Wat Chai Watthanaram","ja":"ワット・チャイワッタナーラーム","de":"Wat Chai Watthanaram","pt":"Wat Chaiwatthanaram","it":"Wat Chaiwatthanaram","ko":"왓 차이왓타나람","pl":"Wat Chai Watthanaram","ru":"Ват Чайваттханарам","vi":"Wat Chaiwatthanaram","th":"วัดไชยวัฒนาราม"}},
+    {"id":"w799767017","name":"Wat Phra Si Sanphet","wikidata":"Q781931","also":["w799767016","w799767018"],"names":{"zh":"帕西讪佩寺","es":"Wat Phra Sri Sanphet","fr":"Wat Phra Si Sanphet","ja":"ワット・プラシーサンペット","de":"Wat Phra Si Sanphet","pt":"Wat Phra Si Sanphet","it":"Wat Phra Si Sanphet","ko":"왓 프라씨싼펫","pl":"Wat Phra Si Sanphet","ru":"Пхра-Сисанпхет","id":"Wat Phra Si Sanphet","vi":"Wat Pra Sri Sanphet","th":"วัดพระศรีสรรเพชญ์"}},
+    {"id":"w800426776","name":"Wat Mahathat","wikidata":"Q660585","names":{"zh":"玛哈他寺","es":"Wat Mahathat","fr":"Wat Mahathat","ja":"ワット・マハータート","de":"Wat Mahathat","it":"Wat Mahathat","ko":"왓 마하탓","pl":"Wat Mahathat","ru":"Ват Махатхат","vi":"Wat Mahathat","th":"วัดมหาธาตุ"}},
+    {"id":"w737820393","name":"Wat Yai Chai Mongkhon","wikidata":"Q2552414","names":{"zh":"雅查蒙空寺","fr":"Wat Yai Chai Mongkon","ja":"ワット・ヤイチャイモンコン","de":"Wat Yai Chai Mongkon","ko":"왓 야이차이몽콘","vi":"Wat Yai Chaimongkhon","th":"วัดใหญ่ชัยมงคล"}},
+    {"id":"w755390948","name":"Wat Phra Ram","wikidata":"Q2552349","names":{"zh":"帕兰寺","ja":"ワット・プララーム","de":"Wat Phra Ram","ru":"Пхра-Рам","th":"วัดพระราม"}}
   ],
   "sources": [
     {
