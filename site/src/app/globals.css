@@ -49,4 +49,12 @@ input, select { font: inherit; }
 @keyframes nudge { 50% { translate: 0 -5px; } }
 @keyframes flap-top { to { transform: rotateX(-90deg); } }
 @keyframes flap-bottom { from { transform: rotateX(90deg); } }
+/* "Link copied" pops out from under its button, then the check mark draws itself. */
+@keyframes shared { from { opacity: 0; transform: translateY(-10px) scale(.85); } }
+@keyframes shared-ring { from { transform: scale(0); } 60% { transform: scale(1.18); } }
+@keyframes shared-tick { from { stroke-dashoffset: 1; } }
+.shared { transform-origin: 30% 0; animation: shared .32s cubic-bezier(.2, 1.5, .4, 1) backwards; }
+.shared-ring { transform-origin: center; animation: shared-ring .42s .12s ease-out backwards; }
+.shared-tick { stroke-dasharray: 1; animation: shared-tick .3s .42s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) { .shared, .shared-ring, .shared-tick { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .flap-top { display: none; } .flap-bottom { animation: none; } }
