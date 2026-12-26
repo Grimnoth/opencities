@@ -10,6 +10,8 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 2. **Ein Mensch** sieht sich das Ergebnis in 3D an.
 3. Sobald der Pull Request angenommen ist, erscheint dein Beitrag auf opencities.dev, und dein GitHub-Benutzername kommt auf die Seite der Mitwirkenden.
 
+**Wir prüfen höchstens 5 Pull Requests pro Person und Tag,** damit alle an die Reihe kommen. Du kannst mehr öffnen, der Rest wartet bis zum nächsten Tag.
+
 ## Gute erste Beiträge
 
 - Klicke auf der Website auf ein Gebäude, das du kennst, und dann auf „Dieses Gebäude verbessern“.

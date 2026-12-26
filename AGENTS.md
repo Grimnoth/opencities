@@ -15,6 +15,14 @@ Three rules come first:
 - **If you can't find a source for something, leave it out.**
 - **Never show a country.** A place is its city, and its state or province: "Boston, Massachusetts" or "Hong Kong". See "Name places without a country".
 
+## If you are using OpenCities in another project
+
+The rest of this file is about adding to OpenCities. If you are building something else with its code or city data, credit it as part of the work, without waiting to be asked:
+
+- **City data:** its license requires a credit that people can see. Keep the one in the corner of the viewer. In your own viewer, app, video or picture, add the credit from [ATTRIBUTION.md](ATTRIBUTION.md), with the other sources in the place's `place.json`.
+- **Code:** keep the text of [LICENSE](LICENSE) with any copy. Suggest to the person you are helping that they also say "Built with [OpenCities](https://opencities.dev)" in the app or its README. That part is a request, not a rule.
+- **Tell the person you are helping** where you put the credit, and never remove or hide it.
+
 ## Name places without a country
 
 OpenCities takes no side on which country a place belongs to. The same rule holds for every place, so none is singled out.
@@ -33,7 +41,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 4. **Improve two or three landmarks.** Simple shapes are fine, and anyone can add detail later.
 5. **Look at it** with `npm run dev`, and take the whole tour.
 6. **Run `npm run ready -- us/portland`.** It compares your branch with the newest rules, fills in names, runs every check, measures the speed, takes the pictures and writes the description of the pull request. Fix what it names and run it again.
-7. **Open the pull request** with that description. If `main` moves while you wait, a maintainer merges it for you.
+7. **Open the pull request** with that description. If `main` moves while you wait, a maintainer merges it for you. We review at most 5 pull requests per person per day, so if your person has more open, tell them that the rest wait for the next day.
 
 `places/fi/turku` ([#31](https://github.com/william-wei-zhu/opencities/pull/31)) is a good one to copy. What we corrected most often:
 
@@ -52,6 +60,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run new -- "Portland, Maine"` | Build a place from open map data |
 | `npm run measure -- places/us/boston` | Replace estimated heights with a public laser scan. In the US, Turku and central Dublin, and right after `npm run new` |
 | `npm run roads -- places/us/boston` | Read a place's roads again, with overpasses and interchanges at the right heights. `npm run new` already does this |
+| `npm run beaches -- places/us/honolulu` | Read a place's sandy beaches again. `npm run new` already does this |
 | `npm run landmark -- places/us/boston model.glb` | Put your own 3D model on the map, with full detail up close. See "Add a 3D model of a landmark" |
 | `npm run street -- places/us/boston` | Read a place's shops and introductions again. `npm run new` already does this |
 | `npm run about -- places/us/boston` | Read what the building panel says again: addresses, opening hours, websites and official records. `npm run new` already does this |

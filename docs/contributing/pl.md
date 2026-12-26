@@ -10,6 +10,8 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 2. **Człowiek** ogląda wynik w 3D.
 3. Po scaleniu zmiana trafia na opencities.dev, a Twoja nazwa użytkownika z GitHuba na stronę współtwórców.
 
+**Sprawdzamy najwyżej 5 pull requestów dziennie od jednej osoby,** żeby każdy doczekał się swojej kolejki. Możesz otworzyć więcej, a reszta poczeka do następnego dnia.
+
 ## Dobre pomysły na początek
 
 - Kliknij na stronie budynek, który znasz, a potem „Ulepsz ten budynek”.

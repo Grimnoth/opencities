@@ -10,6 +10,8 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
 
+**We review at most 5 pull requests per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day.
+
 ## Good first contributions
 
 - Click a building you know on the site, then "Refine this building".
@@ -19,10 +21,6 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 - Fix a translation, or add a language, in [`site/src/i18n`](site/src/i18n).
 
 You don't have to write facts or history. [Exa finds them live](AGENTS.md#what-a-buildings-page-says) when someone opens a building, in their language.
-
-## When we merge
-
-We merge at most 5 pull requests a day from one contributor, so everyone gets a turn. You can open more, and the rest wait for the next day.
 
 ## Maintaining a city
 
