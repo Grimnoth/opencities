@@ -2,7 +2,7 @@
 
 What we have learned so far about building cities, towns and national parks, and where the limits are. Read it before you add a place or change how places are made. [AGENTS.md](AGENTS.md) has the commands and file formats, and [STYLE.md](STYLE.md) has the look.
 
-**Add what you learn.** If something surprised you, put it here in the same pull request. If you remove a limit, move it out of the list.
+**Add what you learn.** If something surprised you, write it down in the same pull request: in `LESSONS.md` in the place's folder if it is about one place, or here if it helps every place. Where a lesson says to set something for a city in `builder/records.mjs`, put it in the city's own file in `builder/cities/`. If you remove a limit, move it out of the list.
 
 ## The order that works
 
@@ -166,7 +166,6 @@ What we have learned so far about building cities, towns and national parks, and
 - **A button that appears under a finger gets that finger's tap.** On a phone held sideways, one tap visited a landmark and also pressed "Next". That button now waits 0.4 seconds before it listens.
 - **Check that a stadium's plain bowl is gone.** The map draws an open stadium without a map id, and `npm run landmark` removes the one that the model's `at` stands in. When OpenStreetMap maps the stands as a C, the middle of the pitch is outside it, and the bowl stays over the model. At The Oval the model hangs on a spot in a stand instead.
 - **A front that is newer than the laser scan can be measured from one good photo.** Find the photo's camera from corners that the scan does have, such as light masts and the rim, then measure the new walls with it. In Dallas the two halves of a symmetrical front agreed to about 1 m, which is a good test. Check the date of the photo first: a stadium that was just rebuilt has far more old photos than new ones.
-- **An older, finer scan can draw the edges, and a newer one what changed.** England's 2012 scan is twice as sharp as the one of 2020. At the National Theatre in London their roof levels agree within about 0.1 m, so the terraces come from 2012, and the new wing at the back and the roof pavilion from 2020. A scan looks straight down, so it shows where a terrace ends but not how deep its edge is or how far the wall behind it is set back. Those came from photos. `site/scripts/art/national-theatre.mjs` has a small helper, `edge`, that draws such a terrace as a floor and a deep rim, so its underside stays open.
 
 ## Ground, photos and trees
 
