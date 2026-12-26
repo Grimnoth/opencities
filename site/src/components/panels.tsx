@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useState } from "react";
 import type { Picked } from "opencities/engine";
 import { nowIn, openNow, readHours } from "opencities/hours";
-import { type About, aboutBuilding } from "@/lib/about";
+import { type About, aboutBuilding, web } from "@/lib/about";
 import { type Listed, SITE } from "@/lib/brand";
 import { T, useText } from "./text";
 import { type Key, localeOf, pathOf, unitsOf } from "@/lib/language";
@@ -33,7 +33,6 @@ export const UsePanel = ({ place }: { place: Listed }) => { const text = useText
 
 const ORDER = ["year", "height", "floors", "renovated", "material"], HIDDEN = ["architect", "style"], FACTS = new Set([...ORDER, "use", "address", "elevation"]), SOME = 5;
 const words = (s: string) => s.replaceAll("_", " ");
-const web = (u?: string) => (u && /^https?:\/\//.test(u) ? u : undefined);
 
 export function PickedPanel({ picked, place, children }: { picked: Picked; place: Listed; /** How the tour is going, on the page of a landmark. */ children?: React.ReactNode }) {
   const text = useText(), { t } = text;
@@ -108,7 +107,7 @@ function Building({ picked: { facts: f, edit, id, at }, place }: { picked: Extra
     <ul className="grid gap-1">
       {shops.map((s, i) => (
         <li key={i} className="flex items-baseline justify-between gap-3">
-          <span className="min-w-0 wrap-anywhere">{web(s.website) ? <Out href={s.website!}>{s.name}</Out> : <span className="font-medium">{s.name}</span>}</span>
+          <span className="min-w-0 wrap-anywhere">{web(s.website) ? <Out href={web(s.website)!}>{s.name}</Out> : <span className="font-medium">{s.name}</span>}</span>
           <span className="shrink-0 text-end text-[15px] text-muted">{t(KINDS.includes(s.kind) ? (`shop.kind.${s.kind}` as Key) : "shop.kind.other")}</span>
         </li>
       ))}

@@ -3,7 +3,7 @@ import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
 import { type Area, inside, within } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
-import { unpack } from "./pack.ts";
+import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows } from "./squares.ts";
 import { STYLES } from "./styles.ts";
 import { drivesLeft } from "./traffic.ts";
@@ -159,6 +159,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     const theirPlace = await get<Place>(`${folder}/place.json`), plan = theirPlace.squares;
     if (!plan) throw new Error(`${area.id} has no squares.`);
     const large = theirPlace.files ?? folder, files = `${large}/squares/${plan.made}`, data = unpack(await get<SceneData>(`${files}/${plan.packed ? "base-packed" : "base"}.json`));
+    const square = squaresFrom(plan.spots, (name) => get<Rows>(`${files}/${name}.json`));
     await rest();
     if (quit()) return;
     const from = (a: [number, number]): [number, number] => { const [e, n] = flatten(theirPlace.center)(a); return [e / 2, n / 2]; }, { near: close, mid } = theirPlace.photoSpots ?? {};
@@ -168,7 +169,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     let shown = false;
     const coming = bringIn({
       spots: plan.spots, first: city.first(), gone: over,
-      load: async (key) => { for (let n = 0; ; n++) try { return await get<Rows>(`${files}/${key}.json`); } catch (e) { if (n > 1 || over()) throw e; await new Promise((r) => setTimeout(r, 1500)); } },
+      load: async (key) => { for (let n = 0; ; n++) try { return await square(key); } catch (e) { if (n > 1 || over()) throw e; await new Promise((r) => setTimeout(r, 1500)); } },
       steps: (spot, rows) => plan.stream ? [() => { city.mountSquare(spot, rows, shown); if (shown) wake(); }] : [...city.square(spot, rows, shown), () => { if (shown) wake(); }],
       small: (rows, small) => [...city.small(rows, small, shown), () => { if (shown) wake(); }],
       eye: () => { const e = eye(); return { ...e, x: e.x - x, z: e.z - z }; },

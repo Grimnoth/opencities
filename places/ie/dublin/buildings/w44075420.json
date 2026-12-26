@@ -1,0 +1,13 @@
+{
+  "id": "w44075420",
+  "name": "Campanile",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 29.1,
+      "source": "https://doi.org/10.17609/N8MQ0N",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "Measured in the 2015 laser scan: the top of the cross over the square."
+}

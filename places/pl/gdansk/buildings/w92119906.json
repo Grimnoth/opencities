@@ -1,0 +1,23 @@
+{
+  "id": "w92119906",
+  "name": "Dwór Młyniska",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 14.6,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/92119906",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map gives it one floor of 4 m. The eaves are at 9.2 m and the ridge at 13 m, with two chimneys. Two attic bays are drawn from the scan.",
+  "sections": [
+    {"outline":[[54.3786662,18.6364172],[54.3787408,18.6365549],[54.378864,18.636359],[54.3787894,18.6362213]],"top":13,"roof":"gable","roofHeight":3.8,"windows":"separate","roofColor":"#b4573a"},
+    {"outline":[[54.378715,18.6363397],[54.3787388,18.6363837],[54.3787625,18.636346],[54.3787387,18.636302]],"top":11.6,"windows":"separate","roofColor":"#b4573a"},
+    {"outline":[[54.3787407,18.6364143],[54.378748,18.6364279],[54.3787559,18.6364153],[54.3787486,18.6364018]],"base":12,"top":14.6,"windows":"none","wall":"#8d5140"},
+    {"outline":[[54.378771,18.6363661],[54.3787783,18.6363797],[54.3787862,18.6363671],[54.3787789,18.6363536]],"base":12,"top":14.6,"windows":"none","wall":"#8d5140"}
+  ]
+}

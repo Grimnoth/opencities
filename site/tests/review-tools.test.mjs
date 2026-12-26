@@ -5,6 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { changesOf, privateIn, sharedOf } from "../scripts/findings.mjs";
 import { mergeOf, must } from "../scripts/pull-request.mjs";
+import { thanked, thanksOf } from "../scripts/thank.mjs";
 import { nameOf, withTune } from "../scripts/tune-list.mjs";
 
 test("only what other cities can feel is shared", () => {
@@ -49,4 +50,18 @@ test("the merge on main is found, also when main moved after the review", async 
     await save("later");
     assert.equal(await mergeOf(head, "main", cwd), merge);
   } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("a thank-you links the work and the certificate, once", () => {
+  const place = { slug: "austin", name: "Austin", full: "Austin, Texas", added: true, landmarks: ["Texas State Capitol", "Congress Avenue Bridge", "UT Tower", "Zilker"], works: [] }, of = (places) => thanksOf({ user: "ann", number: "7", places });
+  const city = of([place]);
+  assert.match(city, /^Thank you, @ann! Austin, Texas is live now: https:\/\/opencities\.dev\/austin\n/);
+  assert.match(city, /Texas State Capitol, Congress Avenue Bridge, and UT Tower\./);
+  const building = of([{ ...place, added: false, works: [{ name: "Frost @bob [Tower](x)", building: "w12" }] }]);
+  assert.match(building, /- Frost bob Tower\(x\), Austin: https:\/\/opencities\.dev\/austin\?building=w12\n/);
+  assert.match(of([{ ...place, added: false }]), /improvements to Austin are live/);
+  for (const words of [city, building, of([])]) assert.match(words, /https:\/\/opencities\.dev\/contributors\/ann\/7\n/);
+  const by = (login, body) => [{ author: { login }, body }];
+  assert.equal(thanked(by("will", "Yours: https://opencities.dev/contributors/ann/7"), "ann", "7", city), true);
+  assert.equal(thanked(by("will", "Yours: https://opencities.dev/contributors/ann/71"), "ann", "7", city), false);
+  assert.equal(thanked(by("ann", "Is it contributors/ann/7?"), "ann", "7", city), false);
 });
