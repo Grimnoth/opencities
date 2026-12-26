@@ -1,0 +1,127 @@
+{
+  "id": "tw/fengyuan",
+  "name": "Fengyuan",
+  "region": "Taichung",
+  "country": "Taiwan",
+  "names": {
+    "zh": {
+      "name": "豐原區",
+      "region": null
+    },
+    "ja": {
+      "name": "豊原区",
+      "region": null
+    },
+    "de": {
+      "name": "Fengyuan",
+      "region": null
+    },
+    "it": {
+      "name": "Distretto di Fengyuan",
+      "region": null
+    },
+    "ko": {
+      "name": "펑위안구",
+      "region": null
+    },
+    "vi": {
+      "name": "Phong Nguyên",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    24.2525,
+    120.7232
+  ],
+  "reach": 3500,
+  "population": 166778,
+  "populationSource": "https://www.openstreetmap.org/relation/2960240",
+  "qualifies": "Fengyuan has about 166,778 people.",
+  "osm": "relation/2960240",
+  "wikidata": "Q569604",
+  "style": "taiwan",
+  "maintainers": [
+    "3-mmc"
+  ],
+  "most": 40000,
+  "photos": null,
+  "counts": {
+    "mapped": 1699,
+    "drawn": 1699,
+    "recorded": 1,
+    "floors": 1628,
+    "guessed": 70,
+    "sections": 1857,
+    "bridges": 172,
+    "trees": 60024,
+    "mappedTrees": 24,
+    "joined": 95049,
+    "blocks": 47422,
+    "canopy": 231277
+  },
+  "relief": 253,
+  "built": "2026-12-26",
+  "added": "2026-12-25",
+  "view": {
+    "at": [
+      24.25135,
+      120.7191
+    ],
+    "facing": 165,
+    "distance": 210,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      24.251735,
+      120.719
+    ],
+    "facing": 176
+  },
+  "landmarks": [
+    {"id":"w295378377","name":"Ciji Temple","names":{"zh":"豐原慈濟宮","ja":"豊原慈済宮"}},
+    {"id":"w389508315","name":"Miaodong Night Market","wikidata":"Q10287888","names":{"zh":"廟東夜市"}},
+    {"id":"w1415728239","name":"Fengyuan Station","wikidata":"Q5443454","names":{"zh":"丰原车站","fr":"Fengyuan","ja":"豊原駅","ko":"펑위엔 역","hi":"फ़ेंगयुआन रेलवे स्टेशन"}},
+    {"id":"w287023797","name":"Huludun Cultural Center","names":{"zh":"台中市立葫芦墩文化中心"}},
+    {"id":"w605399027","name":"Fengyuan Lacquer Art Museum","names":{"zh":"豐原漆藝館"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "臺中市政府 (Taichung City Government), 臺中市建物GIS圖資 2025, edited by OpenCities",
+      "license": "Open Government Data License, version 1.0 (Taiwan)",
+      "url": "https://data.gov.tw/dataset/158889",
+      "used": "Buildings that OpenStreetMap doesn't have, and numbers of floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "The course of the river Ruanpizaixi, traced by OpenCities, green ground the map lacks, and how close trees stand, from Sentinel-2, January 14, 2026"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "3-mmc",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/fengyuan.mjs",
+      "used": "Shape of Ciji Temple"
+    }
+  ]
+}

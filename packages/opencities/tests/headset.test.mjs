@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { aside } from "../src/engine/aside.ts";
 import { leavesOf, treeGeometry } from "../src/engine/detail.ts";
+import { CONE, ROUND } from "../src/engine/tree-shapes.mjs";
 import { PACE, pacer, raiseFor, snap, stick, strideOf, turned } from "../src/engine/explore/headset.ts";
 
 const roam = (more) => ({ facing: 0, ahead: 0, side: 0, fast: false, lift: 0, step: [0, 0], ...more });
@@ -57,8 +58,8 @@ test("shadow maps are never drawn from the eyes of someone with a headset", () =
 });
 
 test("a simple tree ends with a trunk, so a headset can add it and a screen leaves it out", () => {
-  for (const conifer of [false, true]) {
-    const g = treeGeometry(false, conifer), leaf = [...g.attributes.aLeaf.array], crown = leavesOf(g);
+  for (const shape of [ROUND, CONE]) {
+    const g = treeGeometry(false, shape), leaf = [...g.attributes.aLeaf.array], crown = leavesOf(g);
     assert.ok(crown > 0 && crown < leaf.length);
     assert.ok(leaf.slice(0, crown).every((v) => v === 1) && leaf.slice(crown).every((v) => v === 0));
   }

@@ -75,6 +75,10 @@
     "ne": {
       "name": "Recife",
       "region": "Pernambuco"
+    },
+    "th": {
+      "name": "เรซีฟี",
+      "region": "เปร์นัมบูกู"
     }
   },
   "kind": "city",

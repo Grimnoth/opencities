@@ -11,6 +11,10 @@
     "de": {
       "name": "Nationalpark Mu Ko Chang",
       "region": "Trat"
+    },
+    "th": {
+      "name": "อุทยานแห่งชาติหมู่เกาะช้าง",
+      "region": "จังหวัดตราด"
     }
   },
   "kind": "park",
@@ -61,9 +65,9 @@
     "facing": 315
   },
   "landmarks": [
-    {"id":"r5661081","name":"White Sand Beach","wikidata":"Q49321045","names":{}},
+    {"id":"r5661081","name":"White Sand Beach","wikidata":"Q49321045","names":{"th":"หาดทรายขาว"}},
     {"id":"w793416777","name":"Bang Bao Pier"},
-    {"id":"n7121055787","name":"Khlong Phlu Waterfall","wikidata":"Q34846668","names":{}},
+    {"id":"n7121055787","name":"Khlong Phlu Waterfall","wikidata":"Q34846668","names":{"th":"น้ำตกคลองพลู"}},
     {"id":"w400345952","name":"Salak Phet Mangrove Trail"},
     {"id":"w1128091355","name":"Laem Ngop Lighthouse"}
   ],

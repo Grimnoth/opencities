@@ -3,9 +3,11 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useCallback, useEffect } from "react";
 import type { Listed } from "@/lib/brand";
 import { track } from "@/lib/analytics";
+import { titleOf } from "@/lib/title";
 import { addressIn, MAPS, pathOf, readAddress } from "@/lib/language";
 import { Home, type To } from "./home";
 import { useNear } from "./near";
+import { useText } from "./text";
 
 /** Reads the address: a place and building such as /chicago?building=w123, or a page such as /use?place=washington. A language comes before a page and after a place, as in /zh/use and /chicago/zh. */
 export function Start({ places }: { places: Listed[] }) {
@@ -23,6 +25,14 @@ export function Start({ places }: { places: Listed[] }) {
   }, [places, id, page, language, plain]);
   // "/" is a different city for others, so the address says which one this is and can be shared.
   useEffect(() => { if (path === "" && !plain) history.replaceState(null, "", addressIn(language, pathOf(first))); }, [path, plain, first, language]);
+  // The server names the tab when a page opens. After that only the address changes, so the name follows it here.
+  const { t, language: spoken } = useText();
+  useEffect(() => {
+    // Words in another language can still be on their way.
+    if (path === undefined || (language !== "en" && language !== spoken)) return;
+    const page = MAPS.find((p) => p === path), place = page ? undefined : places.find((p) => pathOf(p.id) === `/${path}`), title = titleOf(language, { page, place }, { name: t("name"), tagline: t("tagline"), page: page && t(page) });
+    if (document.title !== title) document.title = title;
+  }, [path, language, spoken, places, t]);
   const opened = building && /^[nwr]\d+$/.test(building) ? building : undefined;
   useEffect(() => { if (opened) track("building opened", { place: id, building: opened }); }, [id, opened]);
   return <Home places={places} id={id} page={page} building={opened} touring={q.get("tour") === "1"} onGo={go} />;

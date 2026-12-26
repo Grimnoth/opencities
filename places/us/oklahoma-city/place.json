@@ -75,6 +75,10 @@
     "ne": {
       "name": "Oklahoma City",
       "region": "Oklahoma"
+    },
+    "th": {
+      "name": "โอคลาโฮมาซิตี",
+      "region": "รัฐโอคลาโฮมา"
     }
   },
   "kind": "city",

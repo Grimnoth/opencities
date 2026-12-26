@@ -1,0 +1,210 @@
+{
+  "id": "w47517398",
+  "name": "Burlingame Railroad Station",
+  "by": "Grimnoth",
+  "facts": {
+    "height": {
+      "value": 9.8,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_CaliforniaGaps_3_B23/ept.json",
+    "https://www.openstreetmap.org/way/47517398",
+    "https://commons.wikimedia.org/wiki/Category:Burlingame_station"
+  ],
+  "notes": "The square tower, the two wings with pitched roofs, the flat-roofed middle, the platform roof and two small raised parts were measured from the 2023 USGS laser scan, on a 1 m grid. The arches are not drawn. Colors follow photos on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.5801443,
+          -122.3453036
+        ],
+        [
+          37.5801173,
+          -122.3453263
+        ],
+        [
+          37.5800616,
+          -122.345196
+        ],
+        [
+          37.5800904,
+          -122.3451733
+        ]
+      ],
+      "top": 3.3,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d9a548",
+      "roofColor": "#8f5540"
+    },
+    {
+      "outline": [
+        [
+          37.5800634,
+          -122.345196
+        ],
+        [
+          37.5800347,
+          -122.34523
+        ],
+        [
+          37.5799718,
+          -122.345162
+        ],
+        [
+          37.5799107,
+          -122.3451166
+        ],
+        [
+          37.5799107,
+          -122.3450713
+        ],
+        [
+          37.5800275,
+          -122.3450146
+        ],
+        [
+          37.5800904,
+          -122.3451733
+        ]
+      ],
+      "top": 4.4,
+      "roof": "flat",
+      "windows": "separate",
+      "wall": "#d9a548",
+      "roofColor": "#b8b0a3"
+    },
+    {
+      "outline": [
+        [
+          37.5799898,
+          -122.3449012
+        ],
+        [
+          37.579864,
+          -122.3449749
+        ],
+        [
+          37.5799035,
+          -122.3450883
+        ],
+        [
+          37.5800293,
+          -122.3450146
+        ]
+      ],
+      "top": 6.4,
+      "roof": "gable",
+      "roofHeight": 2.3,
+      "windows": "separate",
+      "wall": "#d9a548",
+      "roofColor": "#8f5540"
+    },
+    {
+      "outline": [
+        [
+          37.5799098,
+          -122.3449806
+        ],
+        [
+          37.5797751,
+          -122.3448389
+        ],
+        [
+          37.579723,
+          -122.3449182
+        ],
+        [
+          37.5798577,
+          -122.3450599
+        ]
+      ],
+      "top": 4.95,
+      "roof": "gable",
+      "roofHeight": 1.8,
+      "windows": "separate",
+      "wall": "#d9a548",
+      "roofColor": "#8f5540"
+    },
+    {
+      "outline": [
+        [
+          37.5800005,
+          -122.3450996
+        ],
+        [
+          37.5799466,
+          -122.3451733
+        ],
+        [
+          37.5798909,
+          -122.3450996
+        ],
+        [
+          37.5799466,
+          -122.3450259
+        ]
+      ],
+      "top": 9.8,
+      "roof": "pointed",
+      "roofHeight": 1.5,
+      "windows": "separate",
+      "wall": "#d9a548",
+      "roofColor": "#8f5540"
+    },
+    {
+      "outline": [
+        [
+          37.579776,
+          -122.3450033
+        ],
+        [
+          37.579776,
+          -122.3449693
+        ],
+        [
+          37.5798029,
+          -122.3449693
+        ],
+        [
+          37.5798029,
+          -122.3450033
+        ]
+      ],
+      "top": 6.7,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d9a548",
+      "roofColor": "#8f5540"
+    },
+    {
+      "outline": [
+        [
+          37.5799107,
+          -122.3449466
+        ],
+        [
+          37.5799107,
+          -122.3449239
+        ],
+        [
+          37.5799377,
+          -122.3449239
+        ],
+        [
+          37.5799377,
+          -122.3449466
+        ]
+      ],
+      "top": 7.1,
+      "roof": "flat",
+      "windows": "none",
+      "wall": "#d9a548",
+      "roofColor": "#8f5540"
+    }
+  ]
+}

@@ -96,15 +96,18 @@ export function JumpHint({ show, onSkip }: { show: boolean; onSkip: () => void }
   );
 }
 
-/** Says that the hints are over. It goes away by itself. */
+/** Says that the hints are over. It goes away by itself after 20 seconds, or when someone closes it. */
 export function FreeHint({ show, onDone }: { show: boolean; onDone: () => void }) {
   const { t } = useText(), [here, clear] = useFade(show), done = useRef(onDone);
   done.current = onDone;
-  useEffect(() => { if (!show) return; const t = setTimeout(() => done.current(), 5000); return () => clearTimeout(t); }, [show]);
+  useEffect(() => { if (!show) return; const t = setTimeout(() => done.current(), 20_000); return () => clearTimeout(t); }, [show]);
   if (!here) return null;
   return (
     <div className={`pointer-events-none absolute inset-x-3 bottom-32 z-40 flex justify-center transition-opacity duration-300 motion-reduce:transition-none pointer-coarse:bottom-50 landscape:pointer-coarse:bottom-36 ${clear ? "opacity-100" : "opacity-0"}`}>
-      <p role="status" className="max-w-md rounded-xl bg-white px-4 py-3 text-center text-[16px] leading-snug font-semibold text-black shadow-2xl">{t("guide.free")}</p>
+      <div className="flex max-w-md items-center gap-2 rounded-xl bg-white py-1.5 ps-4 pe-1.5 text-[16px] leading-snug font-semibold text-black shadow-2xl">
+        <p role="status">{t("guide.free")}</p>
+        <button onClick={onDone} onMouseDown={(e) => e.preventDefault()} className="pointer-events-auto min-h-11 shrink-0 rounded-lg px-3 text-[15px] font-medium text-black/70 underline underline-offset-2 hover:text-black">{t("walk.close")}</button>
+      </div>
     </div>
   );
 }

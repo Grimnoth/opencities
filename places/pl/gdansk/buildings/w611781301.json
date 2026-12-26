@@ -1,0 +1,20 @@
+{
+  "id": "w611781301",
+  "name": "T-1866",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 4,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/611781301",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "Measured from GUGiK's open surface model (0.5 m, flown in 2024), above the ground around it. The map gives it four floors, which belong to the taller building beside it.",
+  "sections": [
+    {"outline":[[54.3437549,18.6491806],[54.34371,18.6491421],[54.3436831,18.6492269],[54.343728,18.6492654]],"top":4,"windows":"none"}
+  ]
+}
