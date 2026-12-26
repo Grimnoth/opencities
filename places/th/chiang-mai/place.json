@@ -1,0 +1,142 @@
+{
+  "id": "th/chiang-mai",
+  "name": "Chiang Mai",
+  "region": "Chiang Mai Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "清迈",
+      "region": "清迈府"
+    },
+    "fr": {
+      "name": "Chiang Mai",
+      "region": "Chiang Mai"
+    },
+    "ja": {
+      "name": "チェンマイ",
+      "region": "チエンマイ県"
+    },
+    "de": {
+      "name": "Chiang Mai",
+      "region": "Provinz Chiang Mai"
+    },
+    "ko": {
+      "name": "치앙마이",
+      "region": "치앙마이주"
+    },
+    "hi": {
+      "name": "चिआंग माई",
+      "region": "चिअंग मई प्रान्त"
+    },
+    "ru": {
+      "name": "Чиангмай",
+      "region": "Чиангмай"
+    },
+    "fi": {
+      "name": "Chiang Mai",
+      "region": "Chiang Mai"
+    },
+    "vi": {
+      "name": "Chiêng Mài",
+      "region": "Chiang Mai"
+    }
+  },
+  "kind": "city",
+  "center": [
+    18.793,
+    98.957
+  ],
+  "reach": 6000,
+  "population": 127240,
+  "populationSource": "https://www.openstreetmap.org/relation/18271830",
+  "qualifies": "Chiang Mai has about 127,240 people.",
+  "osm": "relation/18271830",
+  "wikidata": "Q52028",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "most": 32000,
+  "counts": {
+    "mapped": 31480,
+    "drawn": 31480,
+    "recorded": 55,
+    "floors": 1022,
+    "guessed": 30403,
+    "sections": 137,
+    "bridges": 105,
+    "trees": 53673,
+    "mappedTrees": 1623
+  },
+  "relief": 1010,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/323784892",
+      "used": "Shape of Wat Phra That Doi Suthep"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/93413945",
+      "used": "Shape of Wat Chedi Luang"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/692140725",
+      "used": "Shape of Wat Suan Dok"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/378271855",
+      "used": "Shape of Wat Phra Singh"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/26766049",
+      "used": "Shape of Tha Phae Gate"
+    }
+  ],
+  "view": {
+    "at": [
+      18.78697,
+      98.98645
+    ],
+    "facing": 283,
+    "distance": 330,
+    "rise": 0.2
+  },
+  "landmarks": [
+    {"id":"w323784892","name":"Wat Phra That Doi Suthep","wikidata":"Q1517698","names":{"zh":"双龙寺","fr":"Wat Phrathat Doi Suthep","ja":"ワット・プラタートドーイステープ","de":"Wat Phra That Doi Suthep","pt":"Wat Phra That Doi Suthep","it":"Wat Phrathat Doi Suthep","ru":"Ват Пратхат-Дой-Сутхеп","he":"ואט פרה טאט דוי סוטפ","fi":"Wat Phrathat Doi Suthep","id":"Wat Phra That Doi Suthep","vi":"Wat Phrathat Doi Suthep"}},
+    {"id":"w93413945","name":"Wat Chedi Luang","wikidata":"Q1454288","names":{"zh":"契迪龙寺","fr":"Wat Chedi Luang","ja":"ワット・チェーディールワン","de":"Wat Chedi Luang","pt":"Wat Chedi Luang","it":"Wat Chedi Luang","ru":"Ват Чеди Луанг","he":"ואט צ'די לואנג","id":"Wat Chedi Luang","vi":"Wat Chedi Luang"}},
+    {"id":"w26766049","name":"Tha Phae Gate","wikidata":"Q13016585","names":{"zh":"塔佩门","ru":"Тапхае","id":"Gerbang Tha Phae"}},
+    {"id":"w378271855","name":"Wat Phra Singh","wikidata":"Q1657130","names":{"zh":"帕邢寺","fr":"Wat Phra Sing","ja":"ワット・プラシン","de":"Wat Phra Sing","it":"Wat Phra Singh","fi":"Wat Phra Singh","vi":"Wat Phra Singh"}},
+    {"id":"w692140725","name":"Wat Suan Dok","wikidata":"Q2552404","names":{"zh":"松德寺","fr":"Wat Suan Dok","ja":"ワット・スワンドーク","de":"Wat Suan Dok","id":"Wat Suan Dok"}}
+  ],
+  "walk": {
+    "at": [
+      18.78772,
+      98.99375
+    ],
+    "facing": 270
+  }
+}
