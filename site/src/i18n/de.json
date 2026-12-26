@@ -376,6 +376,7 @@
   "privacy.github.shown": "Dein Benutzername und dein GitHub-Bild erscheinen auch auf der Seite der Mitwirkenden und auf deiner Urkunde.",
   "privacy.fix": "Etwas berichtigen oder entfernen",
   "privacy.fix.text": "Um etwas zu korrigieren oder zu entfernen, <a>eröffne ein Issue auf GitHub</a>.",
+  "privacy.fix.people": "Fragen zum Datenschutz? Schreib auf LinkedIn an <a>{a}</a>, <b>{b}</b> oder <c>{c}</c>.",
   "people.thanks": "Danke an alle, die „Offene Städte“ mitgebaut haben. <a>Füge deinen Namen hinzu</a>.",
   "people.recent": "Neueste",
   "leaders": "Rangliste",

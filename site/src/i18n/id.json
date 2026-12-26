@@ -376,6 +376,7 @@
   "privacy.github.shown": "Nama pengguna dan foto GitHub-mu juga muncul di halaman kontributor dan di sertifikat yang dibuat untukmu.",
   "privacy.fix": "Memperbaiki atau menghapus sesuatu",
   "privacy.fix.text": "Untuk memperbaiki atau menghapus sesuatu, <a>buka issue di GitHub</a>.",
+  "privacy.fix.people": "Ada pertanyaan tentang privasi? Tulis kepada <a>{a}</a>, <b>{b}</b>, atau <c>{c}</c> di LinkedIn.",
   "people.thanks": "Terima kasih kepada semua yang telah membantu membangun Kota Terbuka. <a>Tambahkan namamu</a>.",
   "people.recent": "Terbaru",
   "leaders": "Papan peringkat",

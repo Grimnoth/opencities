@@ -376,6 +376,7 @@
   "privacy.github.shown": "Seu nome de usuário e sua foto do GitHub também aparecem na página de colaboradores e no seu certificado.",
   "privacy.fix": "Corrigir ou remover algo",
   "privacy.fix.text": "Para corrigir ou remover algo, <a>abra uma issue no GitHub</a>.",
+  "privacy.fix.people": "Dúvidas sobre privacidade? Escreva no LinkedIn para <a>{a}</a>, <b>{b}</b> ou <c>{c}</c>.",
   "people.thanks": "Obrigado a todas as pessoas que ajudaram a construir o Cidades Abertas. <a>Adicione seu nome</a>.",
   "people.recent": "Mais recentes",
   "leaders": "Classificação",

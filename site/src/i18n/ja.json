@@ -376,6 +376,7 @@
   "privacy.github.shown": "ユーザー名とGitHubの画像は、参加者のページとあなたの証明書にも表示されます。",
   "privacy.fix": "修正や削除",
   "privacy.fix.text": "修正や削除を希望する場合は、<a>GitHubでissueを作成してください</a>。",
+  "privacy.fix.people": "プライバシーについてのご質問は、LinkedInで<a>{a}</a>、<b>{b}</b>、または<c>{c}</c>にお送りください。",
   "people.thanks": "オープンシティーズづくりに参加してくださった皆さん、ありがとうございます。<a>あなたも参加しませんか</a>。",
   "people.recent": "新着順",
   "leaders": "ランキング",

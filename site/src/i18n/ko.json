@@ -376,6 +376,7 @@
   "privacy.github.shown": "사용자 이름과 GitHub 사진은 기여자 페이지와 인증서에도 표시됩니다.",
   "privacy.fix": "수정 또는 삭제 요청",
   "privacy.fix.text": "고치거나 지우고 싶은 내용이 있으면 <a>GitHub에 이슈를 남겨 주세요</a>.",
+  "privacy.fix.people": "개인정보에 대해 궁금한 점이 있나요? LinkedIn에서 <a>{a}</a>, <b>{b}</b> 또는 <c>{c}</c>에게 문의해 주세요.",
   "people.thanks": "오픈시티즈를 함께 만들어 주신 모든 분께 감사드립니다. <a>이름을 올려 보세요</a>.",
   "people.recent": "최신순",
   "leaders": "순위표",
