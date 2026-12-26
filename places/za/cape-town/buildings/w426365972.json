@@ -1,0 +1,68 @@
+{
+ "id": "w426365972",
+ "name": "1 Thibault Square",
+ "by": "armandParser",
+ "facts": {
+  "height": {
+   "value": 129,
+   "source": "https://www.skyscrapercenter.com/building/one-thibault/4644",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/426365972",
+  "https://www.skyscrapercenter.com/building/one-thibault/4644"
+ ],
+ "notes": "A plain shape. The outline is from OpenStreetMap, without the small notches in its walls. OpenStreetMap says 138 m, and the Skyscraper Center 129 m, which is used here. The colors and window bands are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -33.9191,
+     18.4233
+    ],
+    [
+     -33.91908,
+     18.42365
+    ],
+    [
+     -33.91878,
+     18.42362
+    ],
+    [
+     -33.9188,
+     18.42327
+    ]
+   ],
+   "top": 124,
+   "wall": "#c9c5bb",
+   "windows": "bands",
+   "roofColor": "#8f8c85"
+  },
+  {
+   "outline": [
+    [
+     -33.91903,
+     18.42336
+    ],
+    [
+     -33.91902,
+     18.42359
+    ],
+    [
+     -33.91885,
+     18.42357
+    ],
+    [
+     -33.91886,
+     18.42334
+    ]
+   ],
+   "base": 124,
+   "top": 129,
+   "wall": "#b7b3a9",
+   "windows": "none",
+   "roofColor": "#8f8c85"
+  }
+ ]
+}

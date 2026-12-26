@@ -1,0 +1,118 @@
+{
+ "id": "w36852808",
+ "name": "Zeitz MOCAA",
+ "by": "armandParser",
+ "facts": {
+  "height": {
+   "value": 58,
+   "source": "https://www.theb1m.com/video/breaking-down-silos-building-the-museum-of-contemporary-art-africa",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/36852808",
+  "https://commons.wikimedia.org/wiki/File:Zeitz_Museum_of_Contemporary_Art_Africa.jpg",
+  "https://www.theb1m.com/video/breaking-down-silos-building-the-museum-of-contemporary-art-africa"
+ ],
+ "notes": "A simple shape: the tall elevator tower on the west side and the lower block of 42 grain tubes beside it. The source gives 58 m for the tower and 33 m for the tubes. Where the glass begins, at 33 m on the tower and 28 m on the tubes, and the colors are estimated from a photo on Wikimedia Commons. The bulging windows are drawn flat.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -33.908279,
+     18.422653
+    ],
+    [
+     -33.908609,
+     18.422693
+    ],
+    [
+     -33.908593,
+     18.422881
+    ],
+    [
+     -33.908263,
+     18.422841
+    ]
+   ],
+   "top": 33,
+   "wall": "#a19c92",
+   "windows": "none",
+   "roofColor": "#8f8c85"
+  },
+  {
+   "outline": [
+    [
+     -33.908279,
+     18.422653
+    ],
+    [
+     -33.908609,
+     18.422693
+    ],
+    [
+     -33.908593,
+     18.422881
+    ],
+    [
+     -33.908263,
+     18.422841
+    ]
+   ],
+   "base": 33,
+   "top": 58,
+   "wall": "#8996a0",
+   "windows": "glass",
+   "roofColor": "#8f8c85"
+  },
+  {
+   "outline": [
+    [
+     -33.908558,
+     18.422876
+    ],
+    [
+     -33.908518,
+     18.423349
+    ],
+    [
+     -33.908223,
+     18.423313
+    ],
+    [
+     -33.908263,
+     18.422841
+    ]
+   ],
+   "top": 28,
+   "wall": "#aaa498",
+   "windows": "none",
+   "roofColor": "#8f8c85"
+  },
+  {
+   "outline": [
+    [
+     -33.908558,
+     18.422876
+    ],
+    [
+     -33.908518,
+     18.423349
+    ],
+    [
+     -33.908223,
+     18.423313
+    ],
+    [
+     -33.908263,
+     18.422841
+    ]
+   ],
+   "base": 28,
+   "top": 33,
+   "wall": "#8996a0",
+   "windows": "glass",
+   "roofColor": "#8f8c85"
+  }
+ ]
+}
