@@ -1,0 +1,13 @@
+{
+  "id": "w43981182",
+  "name": "St Patrick's Cathedral",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 70.4,
+      "source": "https://doi.org/10.17609/N8MQ0N",
+      "checked": "2026-12-26"
+    }
+  },
+  "notes": "Measured in the 2015 laser scan: the tip of the spire over the ground beside the tower. The scan can miss the last bit of a thin tip. The tower's battlements are at about 40 m."
+}
