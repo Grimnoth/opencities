@@ -38,12 +38,15 @@ GitHub can't tell these kinds of change apart, so it lets all four push to `main
 
 ## What you can decide yourself
 
-These come from questions that reviewers asked William, so the same ones don't have to wait again.
+**Decide as much as you can, and go with your own recommendation.** Contributors shouldn't wait for an answer that you can give. These rules come from questions that reviewers asked William, so the same ones don't have to wait again.
 
 **Shared code**
 
 - **Merge it with the city** when all three are true: every live city stays the same until it is built again, you read every changed line, and a test covers it. A style or an option that only the new city uses needs no test. Name the shared change in the thank-you. Examples: cars that follow one-way streets (#134), and where trees stand on wide town maps (#160).
-- **Ask William** when it changes how a live city looks or works now, or adds a dependency, a cost or a large download. Examples: how people walk inside a courtyard (#129), and a new package for reading scans (#131).
+- **A small change that live cities feel now** is yours to merge too, when the full review passes, you compared at least one other live city before and after, nothing there looks or works worse, and it opens as fast as before. Say in the thank-you what changed for every city. Examples: how people walk inside a courtyard (#129), and faster floors in sunken squares (#174).
+- **Speed matters most.** A place that gets much more detail may open a little later, within every limit. A shared change may not make the other cities slower. If one speed run fails, follow "Do each thing once" before you decide.
+- **When two pull requests do the same thing,** compare them, keep the one that is faster and works for more cities, and tell both contributors why.
+- **Ask William** about a new feature or a new look for every city, a new dependency, a cost or a large download, a shared change that makes other cities slower, and anything that you can't decide. Example: a new package for reading scans (#131).
 - **Split large engine work without asking.** When a city brings more than about 200 new lines in `packages/opencities/src/engine/`, ask the contributor to open a pull request for the city first, and one for the engine part, which William decides. Examples: Las Vegas (#97) and Copenhagen (#149).
 
 **Copyright and names**
@@ -62,7 +65,7 @@ Decide which kind it is before you start, because each has its own review.
 | --- | --- | --- |
 | **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | The fast lane below. No speed test, no live check and two pictures. Several are reviewed and merged together. A cloud session can do it |
 | **A city** | A new place, or a large change to one | The full checklist. One pull request in one session at a time. A cloud session can do it |
-| **The whole site** | Code, or anything else that other places can feel | William approves each one, except the small shared changes in "What you can decide yourself". Never review or merge it in a cloud session |
+| **The whole site** | Code, or anything else that other places can feel | William approves each one, except the small changes in "What you can decide yourself". Never review or merge it in a cloud session |
 
 When in doubt, take the slower kind.
 
