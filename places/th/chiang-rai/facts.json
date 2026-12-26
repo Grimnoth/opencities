@@ -1,0 +1,3834 @@
+{
+  "w87918800": {
+    "name": "The Riverie by Katathani",
+    "use": "hotel",
+    "website": "https://www.theriverie.com/"
+  },
+  "w104968668": {
+    "name": "Makro"
+  },
+  "w105137199": {
+    "name": "Chiang Rai Bus Terminal 1",
+    "use": "bus_station"
+  },
+  "w168740849": {
+    "name": "Municipal Fresh Market 2",
+    "use": "marketplace"
+  },
+  "w168837654": {
+    "name": "Sport Inn Hotel",
+    "use": "hotel"
+  },
+  "w168838007": {
+    "name": "Sabai Inn",
+    "use": "hotel"
+  },
+  "w168840620": {
+    "name": "Edison Department Store",
+    "use": "retail"
+  },
+  "w224695879": {
+    "name": "SCG Home Solution"
+  },
+  "w224695880": {
+    "name": "Sinthanee Complex"
+  },
+  "w231530868": {
+    "name": "Phop Chok Dhamma Chedi",
+    "height": 49,
+    "use": "temple"
+  },
+  "w231636608": {
+    "name": "Imperial River House Resort",
+    "use": "hotel"
+  },
+  "w232090038": {
+    "name": "Big C"
+  },
+  "w256549538": {
+    "name": "B2 Night Bazaar Chiang Rai",
+    "height": 17.6,
+    "use": "hotel"
+  },
+  "w256549539": {
+    "name": "Monk's resting place No.3"
+  },
+  "w256549540": {
+    "name": "Monk's resting place No.2"
+  },
+  "w256549541": {
+    "name": "monk's resting place No.1"
+  },
+  "w256549543": {
+    "name": "A well No.1"
+  },
+  "w256549544": {
+    "name": "Pagoda/Chedi Changkham"
+  },
+  "w256549546": {
+    "name": "Vihara hall"
+  },
+  "w256549548": {
+    "name": "A sermons temple hall"
+  },
+  "w256549549": {
+    "name": "A royal chariot hall"
+  },
+  "w256549550": {
+    "name": "ศาลาลอย"
+  },
+  "w256549551": {
+    "name": "a craft hall"
+  },
+  "w256549552": {
+    "name": "Chiang Rai Bus Terminal 2 (Green Bus Stop)",
+    "use": "bus_station"
+  },
+  "w256549553": {
+    "name": "A buddist scriptures hall"
+  },
+  "w256549554": {
+    "name": "UPOSATA HALL"
+  },
+  "w256549557": {
+    "name": "Wat Si Koet",
+    "use": "place_of_worship",
+    "wikidata": "Q21156251"
+  },
+  "w256853080": {
+    "name": "The Legend Chiang Rai Boutique River Resort & Spa",
+    "use": "hotel",
+    "website": "https://www.thelegend-chiangrai.com"
+  },
+  "w276673612": {
+    "name": "Baanpinkaew rental room chaingrai",
+    "use": "apartments",
+    "website": "www.baanpinkaew.com"
+  },
+  "w278765332": {
+    "name": "Monkaew Mansion",
+    "use": "apartment"
+  },
+  "w281165408": {
+    "name": "Nissan"
+  },
+  "w281167249": {
+    "name": "Siam Nano"
+  },
+  "w281185095": {
+    "name": "Chiang Rai Bowl"
+  },
+  "w298357691": {
+    "name": "Wine Casa",
+    "use": "restaurant"
+  },
+  "w298357693": {
+    "name": "Sala Rimnam",
+    "use": "restaurant"
+  },
+  "w315582466": {
+    "name": "Akha Outreach Foundation",
+    "use": "public_building"
+  },
+  "w315582468": {
+    "name": "50th Anniversary Building",
+    "use": "hospital"
+  },
+  "w325822937": {
+    "name": "Building 7"
+  },
+  "w330739408": {
+    "name": "Boon Bun Dan",
+    "use": "guest_house"
+  },
+  "w330739409": {
+    "name": "Wat Chet Yot",
+    "use": "place_of_worship",
+    "wikidata": "Q21486222"
+  },
+  "w330740050": {
+    "name": "Chiang Rai Hotel",
+    "use": "hotel"
+  },
+  "w330740051": {
+    "name": "Chiang Rai City Court",
+    "use": "courthouse"
+  },
+  "w330740484": {
+    "name": "Baanmalai Guest House",
+    "use": "guest_house",
+    "website": "http://www.baanmalai.com"
+  },
+  "w330740632": {
+    "name": "Sugar de Chiang Rai",
+    "use": "nightclub"
+  },
+  "w330740633": {
+    "name": "7-Eleven"
+  },
+  "w332407834": {
+    "name": "Chiang Rai Provincial Land Transport Office",
+    "use": "government"
+  },
+  "w335512691": {
+    "name": "Baannukanong 4",
+    "height": 7.4
+  },
+  "w335513430": {
+    "name": "Baannukanong 3",
+    "height": 7.4
+  },
+  "w335513558": {
+    "name": "Baannukanong 1 + Lobby",
+    "height": 7.4
+  },
+  "w335513559": {
+    "name": "Baannukanong 2",
+    "height": 7.4
+  },
+  "w354681036": {
+    "name": "Ministry of Labor Government Center Chiang Rai",
+    "use": "government"
+  },
+  "w374911690": {
+    "name": "Home Pro",
+    "use": "retail"
+  },
+  "w374912094": {
+    "name": "Chiang Rai Condotel",
+    "use": "apartment"
+  },
+  "w374914592": {
+    "name": "Guanyin Statue of Wat Huai Pla Kang",
+    "height": 90,
+    "use": "temple",
+    "wikidata": "Q108207981"
+  },
+  "w376649472": {
+    "name": "Wat Si Sai Mun",
+    "height": 4,
+    "use": "temple",
+    "wikidata": "Q21185853"
+  },
+  "w384256648": {
+    "name": "Administration Building",
+    "use": "hospital"
+  },
+  "w384256713": {
+    "name": "Dr. Briggs Building",
+    "use": "hospital"
+  },
+  "w384256986": {
+    "name": "Pharmaceutical and parcel building",
+    "use": "hospital"
+  },
+  "w384257865": {
+    "name": "Dr. Kampon Building",
+    "use": "hospital"
+  },
+  "w384257881": {
+    "name": "Ton Kaew Building",
+    "use": "hospital"
+  },
+  "w384258656": {
+    "name": "nutrition building",
+    "use": "hospital"
+  },
+  "w384835359": {
+    "name": "Police Box",
+    "use": "police"
+  },
+  "w384837789": {
+    "name": "Ubosot",
+    "use": "temple"
+  },
+  "w384839057": {
+    "name": "Chedi Chiangrai Boutique Hotel",
+    "use": "hotel"
+  },
+  "w384839061": {
+    "name": "B2 Chinga Rai Hotel",
+    "use": "hotel"
+  },
+  "w387048477": {
+    "name": "Smile Bar",
+    "use": "bar"
+  },
+  "w387048479": {
+    "name": "Nice Kitchen",
+    "use": "cafe"
+  },
+  "w387048480": {
+    "name": "Shawaddy Bar & Restaurant",
+    "use": "bar"
+  },
+  "w387048481": {
+    "name": "Anusorn Jed Jod",
+    "use": "restaurant"
+  },
+  "w387048483": {
+    "name": "69 Bar",
+    "use": "bar"
+  },
+  "w387048484": {
+    "name": "Easy Bar",
+    "use": "restaurant"
+  },
+  "w387048485": {
+    "name": "Internet Games",
+    "use": "internet_cafe"
+  },
+  "w387048487": {
+    "name": "Lady"
+  },
+  "w387048489": {
+    "name": "Taruvran"
+  },
+  "w387048493": {
+    "name": "The Saloon",
+    "use": "restaurant"
+  },
+  "w387049080": {
+    "name": "Siam Corner Restaurant",
+    "use": "restaurant"
+  },
+  "w387049081": {
+    "name": "Paradise Bar",
+    "use": "bar"
+  },
+  "w387049083": {
+    "name": "Dear Friend",
+    "use": "restaurant"
+  },
+  "w387049084": {
+    "name": "Mercy Hostel",
+    "use": "hostel"
+  },
+  "w387049085": {
+    "name": "Peace House Bar",
+    "use": "bar"
+  },
+  "w387049086": {
+    "name": "Mala Bar",
+    "use": "bar"
+  },
+  "w387049087": {
+    "name": "2gether Bar",
+    "use": "bar"
+  },
+  "w387049088": {
+    "name": "R & B Bar",
+    "use": "bar"
+  },
+  "w387049089": {
+    "name": "Minimart"
+  },
+  "w387049090": {
+    "name": "Dragons Breath W",
+    "use": "bar"
+  },
+  "w387049248": {
+    "name": "B-Rider Bike rental"
+  },
+  "w387049249": {
+    "name": "Chiang Rai e-ticket Co."
+  },
+  "w387050245": {
+    "name": "Orchids Guesthouse",
+    "use": "guest_house"
+  },
+  "w387050247": {
+    "name": "Buan Bua Guesthouse",
+    "use": "guest_house"
+  },
+  "w387050250": {
+    "name": "Namtao Tattoo"
+  },
+  "w387050904": {
+    "name": "Wat Ming Mueang",
+    "use": "temple"
+  },
+  "w387051578": {
+    "name": "Golden Sun Cycle"
+  },
+  "w387051580": {
+    "name": "Baan Bua Resort",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w387051581": {
+    "name": "Ariya Inn",
+    "use": "hotel"
+  },
+  "w391457076": {
+    "name": "7-Eleven"
+  },
+  "w401955473": {
+    "name": "Chiang Rai Passport Office\n(Immigration)",
+    "use": "office"
+  },
+  "w403659933": {
+    "name": "nutrition building"
+  },
+  "w407414599": {
+    "name": "P. Panich Electric Square"
+  },
+  "w421073097": {
+    "name": "Mr. Steak",
+    "use": "restaurant"
+  },
+  "w421079078": {
+    "name": "Stupa",
+    "use": "temple"
+  },
+  "w436490687": {
+    "name": "Loft Loft coffee & car wash",
+    "use": "cafe"
+  },
+  "w440958818": {
+    "name": "Huen Chan Thip",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w449300567": {
+    "name": "B.K. Metal Roof"
+  },
+  "w456858792": {
+    "name": "Krungthai Bank",
+    "use": "bank"
+  },
+  "w458258686": {
+    "name": "Wat Rong Suea Ten",
+    "use": "place_of_worship",
+    "wikidata": "Q81648240"
+  },
+  "w458258691": {
+    "name": "Chiangrai Grace Church",
+    "height": 14.2,
+    "use": "church"
+  },
+  "w459093664": {
+    "name": "Wat Chet Wan",
+    "use": "temple"
+  },
+  "w460263829": {
+    "name": "Mazda"
+  },
+  "w460263831": {
+    "name": "ฝ่ายป้องกันและบรรเทาสาธารณภัย",
+    "use": "fire_station"
+  },
+  "w460263832": {
+    "name": "Toyota"
+  },
+  "w462018626": {
+    "name": "Tawen Dang",
+    "use": "nightclub"
+  },
+  "w462018633": {
+    "name": "Siam Commercial Bank",
+    "use": "bank"
+  },
+  "w483841192": {
+    "name": "obstetrics and gynecology ward",
+    "use": "hospital"
+  },
+  "w483841194": {
+    "name": "Chaloem Phrakiat Building",
+    "use": "hospital"
+  },
+  "w483841197": {
+    "name": "68th Anniversary Building (Children's Ward)",
+    "use": "hospital"
+  },
+  "w483841198": {
+    "name": "maternity ward",
+    "use": "hospital"
+  },
+  "w483841199": {
+    "name": "Chiang Rai Community Health Center Prachanukroh Hospital"
+  },
+  "w483841200": {
+    "name": "pharmaceutical building",
+    "use": "hospital"
+  },
+  "w483841204": {
+    "name": "pathology building",
+    "use": "hospital"
+  },
+  "w483841205": {
+    "name": "Administration Building",
+    "use": "hospital"
+  },
+  "w483841206": {
+    "name": "neurosurgery ward and urinary tract surgery",
+    "use": "hospital"
+  },
+  "w483841208": {
+    "name": "Baan Plubthong Hotel",
+    "use": "hotel"
+  },
+  "w483841209": {
+    "name": "parcel building",
+    "use": "hospital"
+  },
+  "w483841212": {
+    "name": "X-ray department",
+    "use": "hospital"
+  },
+  "w483841213": {
+    "name": "Somdet Ya Building",
+    "use": "hospital"
+  },
+  "w483842030": {
+    "name": "kindergarten building",
+    "use": "school"
+  },
+  "w483842035": {
+    "name": "canteen"
+  },
+  "w483842036": {
+    "name": "Building 8",
+    "use": "school"
+  },
+  "w483842037": {
+    "name": "Building 4"
+  },
+  "w483842039": {
+    "name": "multipurpose building"
+  },
+  "w483842041": {
+    "name": "Somyot Building"
+  },
+  "w483842044": {
+    "name": "Building 6"
+  },
+  "w483842045": {
+    "name": "Building 5"
+  },
+  "w483842047": {
+    "name": "Building 3",
+    "use": "college"
+  },
+  "w483842048": {
+    "name": "CR Provincial Education Office",
+    "use": "government"
+  },
+  "w483844901": {
+    "name": "Darunaman Mosque",
+    "use": "mosque",
+    "wikidata": "Q5225804"
+  },
+  "w483844904": {
+    "name": "San Pa Daeng 2 Auditorium",
+    "height": 4,
+    "use": "school"
+  },
+  "w483844913": {
+    "name": "Electrical Engineering Study Building",
+    "use": "college"
+  },
+  "w483844930": {
+    "name": "Saan Hotel"
+  },
+  "w483844936": {
+    "name": "Fascino",
+    "use": "pharmacy"
+  },
+  "w483844944": {
+    "name": "Building 9",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w483844951": {
+    "name": "San Pa Daeng 1 Auditorium",
+    "use": "school"
+  },
+  "w484138808": {
+    "name": "Bata"
+  },
+  "w484139931": {
+    "name": "Blue Lagoon",
+    "use": "hotel"
+  },
+  "w484139933": {
+    "name": "Jansom House",
+    "use": "guest_house"
+  },
+  "w484139940": {
+    "name": "Chiang Rai Provincial Cooperative Office",
+    "use": "government",
+    "website": "https://web.cpd.go.th/chiangrai/"
+  },
+  "w484139941": {
+    "name": "TMB",
+    "use": "bank"
+  },
+  "w484139943": {
+    "name": "Muang Thong",
+    "use": "restaurant"
+  },
+  "w484142603": {
+    "name": "City Home Guesthouse",
+    "use": "guest_house"
+  },
+  "w487636023": {
+    "name": "Yong Heng Chaing Rai"
+  },
+  "w487636026": {
+    "name": "Thailand Tour Hotel",
+    "use": "guest_house"
+  },
+  "w487637525": {
+    "name": "Bangkok Bank",
+    "use": "bank"
+  },
+  "w487637526": {
+    "name": "Chiang Rai Kwaeng Court",
+    "use": "courthouse"
+  },
+  "w487637530": {
+    "name": "Kasikornbank",
+    "use": "bank"
+  },
+  "w487637533": {
+    "name": "Oasis Hut",
+    "use": "church"
+  },
+  "w487637817": {
+    "name": "Clock Tower",
+    "use": "attraction",
+    "wikidata": "Q20822072"
+  },
+  "w487641648": {
+    "name": "พื้นที่ส่วนบุคคล รพ.โอเวอร์บรุ๊ค"
+  },
+  "w487642343": {
+    "name": "Wat Ngam Muang",
+    "use": "place_of_worship",
+    "wikidata": "Q23039023"
+  },
+  "w488638453": {
+    "name": "Bangkok Bank",
+    "use": "bank"
+  },
+  "w533666247": {
+    "name": "Chiang Rai Lortakul"
+  },
+  "w539335298": {
+    "name": "District Health Center",
+    "use": "hospital"
+  },
+  "w545814302": {
+    "name": "Wat Phra Kaeo"
+  },
+  "w545814336": {
+    "name": "71 Minimart"
+  },
+  "w547713585": {
+    "name": "Hilltribe Museum",
+    "use": "museum",
+    "website": "https://www.pdacr.org/"
+  },
+  "w549440967": {
+    "name": "White temple Art Gallery",
+    "use": "museum"
+  },
+  "w550986949": {
+    "name": "Baramee Guesthouse",
+    "use": "guest_house"
+  },
+  "w551185211": {
+    "name": "The Hungry Wolf",
+    "use": "restaurant",
+    "website": "https://www.facebook.com/hungrywolfs"
+  },
+  "w551459687": {
+    "name": "Maryo Hotel",
+    "use": "hotel"
+  },
+  "w552937869": {
+    "name": "Chiang Rai Agricultural Research Center",
+    "use": "office"
+  },
+  "w553068808": {
+    "name": "Saleema Muslim Food",
+    "use": "restaurant"
+  },
+  "w558429805": {
+    "name": "PTT",
+    "use": "fuel"
+  },
+  "w558429807": {
+    "name": "Zan Pla Nade Hotel",
+    "use": "hotel"
+  },
+  "w558429808": {
+    "name": "Triumph Motorcycles Chiang Rai",
+    "height": 7.4
+  },
+  "w558429809": {
+    "name": "Chiang Rai Helmet"
+  },
+  "w558431983": {
+    "name": "Wat Pong Sali",
+    "use": "place_of_worship",
+    "wikidata": "Q21281830"
+  },
+  "w558431984": {
+    "name": "Toyota"
+  },
+  "w558431985": {
+    "name": "7-Eleven"
+  },
+  "w558685259": {
+    "name": "Kohloi Hotel",
+    "use": "hotel"
+  },
+  "w558685261": {
+    "name": "Wijitra Khaosoi",
+    "use": "restaurant"
+  },
+  "w583670715": {
+    "name": "LPG Station",
+    "use": "fuel"
+  },
+  "w584176181": {
+    "name": "Wat Khua Khrae",
+    "use": "place_of_worship"
+  },
+  "w584176186": {
+    "name": "PTT",
+    "use": "fuel"
+  },
+  "w623832954": {
+    "name": "San Pa Daeng Gymnasium",
+    "height": 4,
+    "use": "school"
+  },
+  "w623832955": {
+    "name": "San Pa Daeng Auditorium",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w623832956": {
+    "name": "Building 6",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w623833760": {
+    "name": "Building 4",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w623833761": {
+    "name": "Building 3",
+    "use": "school"
+  },
+  "w623833762": {
+    "name": "Building 2",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w623833763": {
+    "name": "Building 11",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w623835073": {
+    "name": "Chiangrai Provincial Livestock Office",
+    "use": "government"
+  },
+  "w623835953": {
+    "name": "Wiang Inn Hotel",
+    "use": "hotel",
+    "website": "http://www.wianginn.com/"
+  },
+  "w623837094": {
+    "name": "Samakkhi Band Room",
+    "height": 4,
+    "use": "school"
+  },
+  "w623837362": {
+    "name": "Building 1",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w623837738": {
+    "name": "Building 8",
+    "height": 4,
+    "use": "school"
+  },
+  "w623838345": {
+    "name": "Thammasathan",
+    "height": 4,
+    "use": "school"
+  },
+  "w623838346": {
+    "name": "Building 5",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w624234319": {
+    "name": "Suwirun Tea Shop & TeaFe'"
+  },
+  "w624234323": {
+    "name": "OnDemand",
+    "use": "prep_school"
+  },
+  "w624673876": {
+    "name": "Fort Mengraimaharaj Hospital",
+    "use": "hospital"
+  },
+  "w625109724": {
+    "name": "TMBThanachart Bank",
+    "use": "bank"
+  },
+  "w638741507": {
+    "name": "Khamthana Hotel",
+    "use": "hotel",
+    "website": "www.khamthanahotel.com/"
+  },
+  "w641594379": {
+    "name": "Cafe Amazon",
+    "use": "cafe"
+  },
+  "w641594383": {
+    "name": "7-Eleven"
+  },
+  "w641783503": {
+    "name": "Honda Big Wing"
+  },
+  "w641783506": {
+    "name": "The Space Hotel",
+    "use": "hotel"
+  },
+  "w641784765": {
+    "name": "Hop Inn",
+    "use": "hotel"
+  },
+  "w643008543": {
+    "name": "Agricultural Development Center",
+    "use": "public_building"
+  },
+  "w643008545": {
+    "name": "7-Eleven"
+  },
+  "w643044519": {
+    "name": "Chiang Rai Vocational Education Office",
+    "use": "college"
+  },
+  "w643044520": {
+    "name": "Chaloem Phrakiat Building",
+    "use": "college"
+  },
+  "w643217606": {
+    "name": "Hardcore Coffee",
+    "use": "cafe"
+  },
+  "w653531276": {
+    "name": "Thai Food Easy Style",
+    "use": "restaurant"
+  },
+  "w653531278": {
+    "name": "The King's Sixth Cycle Birthday Chaloem Phrakiat Building",
+    "use": "school"
+  },
+  "w653531280": {
+    "name": "Bank Of Agriculture and Agricultural Cooperatives",
+    "use": "bank"
+  },
+  "w653531282": {
+    "name": "Ban Khun Yom",
+    "use": "hotel"
+  },
+  "w653531283": {
+    "name": "Exclusive Medical Clinic & Spa",
+    "use": "clinic"
+  },
+  "w653531284": {
+    "name": "Nai Noom",
+    "use": "restaurant"
+  },
+  "w664556195": {
+    "name": "Nice Inn Town Hotel",
+    "use": "guest_house"
+  },
+  "w666388688": {
+    "name": "Kane Car Care & Cafe",
+    "use": "cafe"
+  },
+  "w684839166": {
+    "name": "PT",
+    "use": "fuel"
+  },
+  "w684852276": {
+    "name": "Caltex",
+    "use": "fuel",
+    "website": "https://www.caltex.com/"
+  },
+  "w684872824": {
+    "name": "7-Eleven"
+  },
+  "w711051061": {
+    "name": "Awe's Cafe",
+    "use": "cafe"
+  },
+  "w711051062": {
+    "name": "Chai Machete Tours"
+  },
+  "w711051064": {
+    "name": "Simplify Coffee & Bakery",
+    "use": "cafe"
+  },
+  "w711051077": {
+    "name": "Accha",
+    "use": "restaurant"
+  },
+  "w711051788": {
+    "name": "Orn's Book Shop"
+  },
+  "w711057885": {
+    "name": "Moon and Sun Hotel",
+    "use": "hotel"
+  },
+  "w711057892": {
+    "name": "Your Home",
+    "use": "guest_house"
+  },
+  "w736401944": {
+    "name": "EarnHouuse",
+    "use": "house"
+  },
+  "w751053182": {
+    "name": "Café Amazon",
+    "use": "cafe"
+  },
+  "w751053187": {
+    "name": "Honda"
+  },
+  "w751053191": {
+    "name": "Viriyah Insurance",
+    "use": "insurance"
+  },
+  "w751053200": {
+    "name": "Kawasaki"
+  },
+  "w751053204": {
+    "name": "Allianz Ayudhya",
+    "use": "insurance"
+  },
+  "w751054195": {
+    "name": "7-Eleven"
+  },
+  "w751059205": {
+    "name": "Sabai Hotel",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w751059215": {
+    "name": "The Roastery by Roj",
+    "use": "cafe",
+    "website": "https://www.theroasterybyroj.com"
+  },
+  "w751059223": {
+    "name": "Sook Jai Guesthouse",
+    "use": "guest_house"
+  },
+  "w764357968": {
+    "name": "หมวดการทางเชียงรายที่1",
+    "use": "public_building"
+  },
+  "w764360658": {
+    "name": "Nativity of our Lady Church",
+    "use": "place_of_worship",
+    "wikidata": "Q52161550"
+  },
+  "w764360671": {
+    "name": "7-Eleven"
+  },
+  "w764360675": {
+    "name": "Greenwing"
+  },
+  "w764360690": {
+    "name": "Sahamitr Animal Hospital",
+    "use": "veterinary"
+  },
+  "w764493657": {
+    "name": "Building 2",
+    "use": "events_venue"
+  },
+  "w764493664": {
+    "name": "Buddha Hall",
+    "use": "artwork"
+  },
+  "w764493693": {
+    "name": "Building 5",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w764493719": {
+    "name": "Convention Center"
+  },
+  "w764493720": {
+    "name": "Chamchuri House",
+    "use": "residential"
+  },
+  "w764493721": {
+    "name": "Building 5",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w764493732": {
+    "name": "Building 2",
+    "use": "school"
+  },
+  "w764493733": {
+    "name": "Building 1",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w764493736": {
+    "name": "Chinese learning Centers",
+    "use": "events_venue"
+  },
+  "w764493737": {
+    "name": "Building 3",
+    "use": "school"
+  },
+  "w764493738": {
+    "name": "Building 4",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w764493739": {
+    "name": "Food Court",
+    "use": "fast_food"
+  },
+  "w772907451": {
+    "name": "special patient building",
+    "use": "hospital"
+  },
+  "w772907453": {
+    "name": "Unique Resident",
+    "use": "hotel"
+  },
+  "w772907454": {
+    "name": "The Roast",
+    "use": "cafe"
+  },
+  "w772907458": {
+    "name": "KVC Computer"
+  },
+  "w773029526": {
+    "name": "DB Building",
+    "height": 5
+  },
+  "w828469660": {
+    "name": "Mitsubishi",
+    "use": "commercial"
+  },
+  "w828469670": {
+    "name": "Ford"
+  },
+  "w837528527": {
+    "name": "7-Eleven"
+  },
+  "w959647271": {
+    "name": "Building 12",
+    "height": 21,
+    "use": "school"
+  },
+  "w959647273": {
+    "name": "Huen Ngam Petch (School nursing room)",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w959647288": {
+    "name": "Rooms behind Building 2",
+    "height": 4,
+    "use": "school"
+  },
+  "w959647290": {
+    "name": "Botanical Study Room",
+    "height": 4,
+    "use": "school"
+  },
+  "w959647292": {
+    "name": "Fabrication Laboratory",
+    "height": 4,
+    "use": "school"
+  },
+  "w959647294": {
+    "name": "Sinthani Canteen",
+    "height": 4,
+    "use": "school"
+  },
+  "w959647295": {
+    "name": "D4D Auditorium",
+    "height": 4,
+    "use": "school"
+  },
+  "w959647296": {
+    "name": "San Pa Daeng Drinking Water Facility",
+    "use": "school"
+  },
+  "w959647297": {
+    "name": "School Director House",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w959647312": {
+    "name": "Old Student Council Room",
+    "use": "school"
+  },
+  "w959652659": {
+    "name": "Himki"
+  },
+  "w959652660": {
+    "name": "Thaicharoen Clock"
+  },
+  "w959652662": {
+    "name": "ห้างทองเยาวราช"
+  },
+  "w959652663": {
+    "name": "Suk Som Boon"
+  },
+  "w959652664": {
+    "name": "Tongsiam",
+    "use": "hostel"
+  },
+  "w959652665": {
+    "name": "Panya",
+    "use": "pharmacy"
+  },
+  "w959660476": {
+    "name": "Kindergarten building",
+    "use": "school"
+  },
+  "w959660477": {
+    "name": "Administration Building",
+    "use": "school"
+  },
+  "w959660508": {
+    "name": "Tong Pa Nich"
+  },
+  "w959660509": {
+    "name": "BAM."
+  },
+  "w959660513": {
+    "name": "Si Leng"
+  },
+  "w959660524": {
+    "name": "Krungsri Bank",
+    "use": "bank"
+  },
+  "w959660532": {
+    "name": "Yaowalat Gold"
+  },
+  "w959660546": {
+    "name": "Tanalai Mueang Dek"
+  },
+  "w959660557": {
+    "name": "Dr. Nopphon Clinic",
+    "use": "clinic"
+  },
+  "w959660559": {
+    "name": "Pha-ar-thid Kankha"
+  },
+  "w959660572": {
+    "name": "LOVEiS Wedding Plans",
+    "use": "events_venue"
+  },
+  "w959733027": {
+    "name": "parcel building",
+    "use": "college"
+  },
+  "w959733035": {
+    "name": "1:2 Coffee - Farmland",
+    "use": "cafe"
+  },
+  "w959733040": {
+    "name": "Gu Roti",
+    "use": "cafe"
+  },
+  "w959733041": {
+    "name": "Siamese Spa"
+  },
+  "w959733080": {
+    "name": "computer lab",
+    "use": "college"
+  },
+  "w959733082": {
+    "name": "canteen",
+    "use": "college"
+  },
+  "w959733083": {
+    "name": "electric study building",
+    "use": "college"
+  },
+  "w959733155": {
+    "name": "Vimonsiri Women Apartment",
+    "use": "apartment"
+  },
+  "w959733157": {
+    "name": "Agape Coffee",
+    "use": "cafe"
+  },
+  "w959733163": {
+    "name": "Dr. Vich Skin Clinic",
+    "use": "clinic"
+  },
+  "w959733164": {
+    "name": "Golf Mobile Oxigen"
+  },
+  "w959733166": {
+    "name": "Rom Sai Snooker"
+  },
+  "w959733182": {
+    "name": "Hop Inn Clock Tower",
+    "height": 14.2,
+    "use": "hotel",
+    "website": "https://www.hopinnhotel.com/th/our-hotels/hop-inn-chiang-rai-clock-tower"
+  },
+  "w959733189": {
+    "name": "Knifeshift",
+    "use": "cafe"
+  },
+  "w959733192": {
+    "name": "Thaicharoen Optician"
+  },
+  "w959733193": {
+    "name": "Bai Yok Gold"
+  },
+  "w959733194": {
+    "name": "Sirithai Gold"
+  },
+  "w959789593": {
+    "name": "Nakaraj Princess Chiang Rai",
+    "height": 10.8,
+    "architect": "royal",
+    "use": "hotel",
+    "website": "https://www.facebook.com/nakarajprincesscr/"
+  },
+  "w959789615": {
+    "name": "ส. ชัยยนต์"
+  },
+  "w959789762": {
+    "name": "Governor's Residence"
+  },
+  "w959789766": {
+    "name": "Red Cross Chapters Office"
+  },
+  "w959789780": {
+    "name": "Chiang Rai Culture Exhibition Center",
+    "use": "museum"
+  },
+  "w959789787": {
+    "name": "Chalermprakiat Karnchanapisek Cultural Hall",
+    "use": "museum"
+  },
+  "w959984408": {
+    "name": "Woody sexy Gym"
+  },
+  "w959984424": {
+    "name": "Chiang Rai Public Library",
+    "use": "library"
+  },
+  "w959984427": {
+    "name": "Chiang Rai Provincial Office of the Non-Formal and Informal Education (NFE.)",
+    "use": "government"
+  },
+  "w959984436": {
+    "name": "Bussok Royal Chariot Garage",
+    "use": "museum"
+  },
+  "w959984498": {
+    "name": "Ruenrudee House"
+  },
+  "w960019769": {
+    "name": "Bonjour Cafe",
+    "use": "cafe"
+  },
+  "w960019792": {
+    "name": "7-Eleven"
+  },
+  "w960019823": {
+    "name": "Mora Boutique Hotel",
+    "use": "hotel",
+    "website": "https://moraboutiquehotel.com/"
+  },
+  "w960070510": {
+    "name": "Bann Chang"
+  },
+  "w960070518": {
+    "name": "วัวล้วนๆ ไม่มีความผสม",
+    "use": "cafe"
+  },
+  "w960070519": {
+    "name": "Doi Chang Cafe Suan Tung",
+    "use": "cafe"
+  },
+  "w960101583": {
+    "name": "Sri Wittaya Building",
+    "use": "school"
+  },
+  "w960101586": {
+    "name": "Rama 9 Kanchanaphisek Building",
+    "use": "school"
+  },
+  "w960101589": {
+    "name": "Chaloem Phrakiat Building"
+  },
+  "w960101638": {
+    "name": "7-Eleven"
+  },
+  "w960101654": {
+    "name": "Saha Thawikit Supermarket"
+  },
+  "w960101661": {
+    "name": "ไปรษณีย์เชียงราย",
+    "use": "post_office"
+  },
+  "w960101666": {
+    "name": "พิสิษฐ์กลการ"
+  },
+  "w960625746": {
+    "name": "Saha Farm Chiang Rai"
+  },
+  "w960625748": {
+    "name": "DAISY",
+    "use": "cafe"
+  },
+  "w960625750": {
+    "name": "Dr. Chai Dan Clinic",
+    "use": "clinic"
+  },
+  "w960625751": {
+    "name": "Siri Pharmacy"
+  },
+  "w960625752": {
+    "name": "Shada Salon"
+  },
+  "w960625753": {
+    "name": "Seang Chan Nursery",
+    "use": "childcare"
+  },
+  "w960625758": {
+    "name": "Bank Suit"
+  },
+  "w960625759": {
+    "name": "เพื่อลูก"
+  },
+  "w960625760": {
+    "name": "Nam Salon"
+  },
+  "w960625762": {
+    "name": "Udom Sin"
+  },
+  "w960625763": {
+    "name": "Somtam Kai Yang",
+    "use": "restaurant"
+  },
+  "w960625765": {
+    "name": "Madang",
+    "use": "restaurant"
+  },
+  "w960625767": {
+    "name": "Deux Bear Cafe'",
+    "use": "cafe"
+  },
+  "w960625768": {
+    "name": "Little Home",
+    "use": "cafe"
+  },
+  "w960684997": {
+    "name": "ก๋วยเตี๋ยวไก่ตุ๋น ชามยักษ์",
+    "use": "restaurant"
+  },
+  "w960685063": {
+    "name": "Kasalong Salon"
+  },
+  "w960685070": {
+    "name": "Lung Chean Chicken Rice",
+    "use": "restaurant"
+  },
+  "w960685078": {
+    "name": "Haie pleased Salon"
+  },
+  "w960685080": {
+    "name": "Vegetarian Food",
+    "use": "restaurant"
+  },
+  "w960685081": {
+    "name": "Lux Royal (Thailand) Co. Ltd. Office",
+    "use": "yes"
+  },
+  "w960685083": {
+    "name": "The Kid"
+  },
+  "w960685084": {
+    "name": "Dr. Noi Veterinary",
+    "use": "veterinary"
+  },
+  "w960685087": {
+    "name": "ศูนย์การได้ยิน และเครื่องช่วยฟัง เชียงราย",
+    "use": "clinic"
+  },
+  "w960685088": {
+    "name": "The Precious Resistance",
+    "use": "residential"
+  },
+  "w960685090": {
+    "name": "Lek Tattoo Parlor and Spa"
+  },
+  "w960685091": {
+    "name": "Massage Shop"
+  },
+  "w960685093": {
+    "name": "Fresh Coffee"
+  },
+  "w960685100": {
+    "name": "Pratu Chiang Mai Design"
+  },
+  "w960685102": {
+    "name": "The Underdog Muay Thai Gym"
+  },
+  "w960685111": {
+    "name": "P. Car"
+  },
+  "w960685113": {
+    "name": "Sunanata Benjarong Plates"
+  },
+  "w960685114": {
+    "name": "Panthai Coffee",
+    "use": "cafe"
+  },
+  "w960685116": {
+    "name": "ล้าง อัด ฉีด",
+    "use": "car_wash"
+  },
+  "w960685128": {
+    "name": "Baralee loft",
+    "use": "cafe"
+  },
+  "w960685131": {
+    "name": "Thai House",
+    "use": "house"
+  },
+  "w960685134": {
+    "name": "บ้าน จุตรทัศนัย",
+    "use": "house"
+  },
+  "w960685140": {
+    "name": "The Nail Box"
+  },
+  "w960685141": {
+    "name": "Meang",
+    "use": "restaurant"
+  },
+  "w960685142": {
+    "name": "Xin chào Phở Hot Pot",
+    "use": "restaurant"
+  },
+  "w960685143": {
+    "name": "Boncon"
+  },
+  "w960685161": {
+    "name": "Sann Sook Hotel",
+    "use": "hotel"
+  },
+  "w960685166": {
+    "name": "8@9 Barber"
+  },
+  "w960685169": {
+    "name": "Meang Singha Kitchen",
+    "use": "restaurant"
+  },
+  "w960685170": {
+    "name": "Bann Suk Jai"
+  },
+  "w960685171": {
+    "name": "Pha Beauty"
+  },
+  "w960685172": {
+    "name": "Krug Kerun Bakery"
+  },
+  "w960685184": {
+    "name": "G-ZA Hair Design"
+  },
+  "w960685194": {
+    "name": "BB Cafe",
+    "use": "cafe"
+  },
+  "w960685198": {
+    "name": "All kind Framing Shop"
+  },
+  "w960685201": {
+    "name": "Denha Fahsai",
+    "use": "restaurant"
+  },
+  "w960685204": {
+    "name": "Muslim Food",
+    "use": "restaurant"
+  },
+  "w960685205": {
+    "name": "Sung Automotive"
+  },
+  "w960771416": {
+    "name": "Top Charoen  Optical"
+  },
+  "w960771417": {
+    "name": "คลินิก ฟ.ฟัน",
+    "use": "dentist"
+  },
+  "w960771418": {
+    "name": "Tanalai Pharmacy"
+  },
+  "w960771419": {
+    "name": "Jirapan"
+  },
+  "w960771421": {
+    "name": "Tanasrap"
+  },
+  "w960771424": {
+    "name": "Sheriff"
+  },
+  "w960771425": {
+    "name": "Tum Fann Dr.Sompong Dr.Somphorn",
+    "use": "dentist"
+  },
+  "w960771427": {
+    "name": "Children Clinic",
+    "use": "clinic"
+  },
+  "w960771428": {
+    "name": "Dr.Tong Eyes Clinic",
+    "use": "clinic"
+  },
+  "w960771431": {
+    "name": "Chiang Rai Soccer"
+  },
+  "w960771432": {
+    "name": "English For Kids",
+    "use": "language_school"
+  },
+  "w960771433": {
+    "name": "Pink Salon"
+  },
+  "w960771435": {
+    "name": "Tud Phom Chai"
+  },
+  "w960771444": {
+    "name": "A Daily",
+    "use": "cafe"
+  },
+  "w960771445": {
+    "name": "Thaiplus Holiday",
+    "use": "yes"
+  },
+  "w960771447": {
+    "name": "Add Bike Shop"
+  },
+  "w960771448": {
+    "name": "Phom Tong"
+  },
+  "w960771454": {
+    "name": "Mae Pin Khao Soi",
+    "use": "restaurant"
+  },
+  "w960771456": {
+    "name": "Vetcha Banti Clinic",
+    "use": "clinic"
+  },
+  "w960771457": {
+    "name": "Kumon",
+    "use": "prep_school"
+  },
+  "w960771459": {
+    "name": "Train Station Lady Gym"
+  },
+  "w960771462": {
+    "name": "A2 Media",
+    "use": "advertising_agency"
+  },
+  "w960771464": {
+    "name": "Southeast Insurance Office",
+    "use": "insurance"
+  },
+  "w960771465": {
+    "name": "Orrachan Thai Massage"
+  },
+  "w960771466": {
+    "name": "Drinks Chan Thip",
+    "use": "cafe"
+  },
+  "w960771467": {
+    "name": "Ratchawong",
+    "use": "restaurant"
+  },
+  "w960771468": {
+    "name": "Lerd Lak",
+    "use": "restaurant"
+  },
+  "w960771469": {
+    "name": "Teph Nimit Chiang Rai",
+    "use": "yes"
+  },
+  "w960771470": {
+    "name": "Niti Drumma Thurakit Lawyer Office",
+    "use": "lawyer"
+  },
+  "w960771471": {
+    "name": "Mai Bakery Supplies"
+  },
+  "w960771472": {
+    "name": "Lao Shi Bew Chinese School",
+    "use": "language_school"
+  },
+  "w960771473": {
+    "name": "Pink Hair Cut 1"
+  },
+  "w960771475": {
+    "name": "Pattanakit Jaksuwan Lawyer Office",
+    "use": "lawyer"
+  },
+  "w960771478": {
+    "name": "Tanalai Mirror"
+  },
+  "w960771479": {
+    "name": "Che Copy Store"
+  },
+  "w960771480": {
+    "name": "EnConcept",
+    "use": "language_school"
+  },
+  "w960771482": {
+    "name": "Rad Nah Thanalai",
+    "use": "restaurant"
+  },
+  "w960771483": {
+    "name": "Dr. Chak Kri Clinic",
+    "use": "clinic"
+  },
+  "w960771484": {
+    "name": "Dr. Vetin Dr. Salanya Children Clinic",
+    "use": "clinic"
+  },
+  "w960771486": {
+    "name": "Good Food for Good Life"
+  },
+  "w960771487": {
+    "name": "Nakhon Pathom 2",
+    "use": "restaurant"
+  },
+  "w960771488": {
+    "name": "บ้านแม่คำแล"
+  },
+  "w960771489": {
+    "name": "Sukhothai",
+    "use": "restaurant"
+  },
+  "w960771490": {
+    "name": "Phartom vegetarian vegan restaurant",
+    "use": "restaurant"
+  },
+  "w960771491": {
+    "name": "Abonzo Coffee",
+    "use": "cafe"
+  },
+  "w960771495": {
+    "name": "Hair For You"
+  },
+  "w960771496": {
+    "name": "Sanehchai Beauty"
+  },
+  "w960771497": {
+    "name": "New Haircut"
+  },
+  "w960771498": {
+    "name": "Ning Pad Thai",
+    "use": "restaurant"
+  },
+  "w960771499": {
+    "name": "Xibiao's"
+  },
+  "w960771500": {
+    "name": "Kum Dara"
+  },
+  "w960771501": {
+    "name": "Acasia Service Center",
+    "use": "service"
+  },
+  "w960771508": {
+    "name": "Coffe Princess",
+    "use": "cafe"
+  },
+  "w960771509": {
+    "name": "One2One Math Tutoring",
+    "use": "prep_school"
+  },
+  "w960771510": {
+    "name": "PhuPha Thanalai"
+  },
+  "w960771511": {
+    "name": "Obstetrical Clinic",
+    "use": "clinic"
+  },
+  "w960771512": {
+    "name": "Umay+",
+    "use": "financial"
+  },
+  "w960771514": {
+    "name": "Muang Thai Capital Co. Ltd.",
+    "use": "financial"
+  },
+  "w960771515": {
+    "name": "Mintra Thai Clothing"
+  },
+  "w960771516": {
+    "name": "Lim Seng Heng"
+  },
+  "w960771517": {
+    "name": "Lim Seng Heng 2"
+  },
+  "w960771519": {
+    "name": "City Optical"
+  },
+  "w960771520": {
+    "name": "Pra Jak Dentist",
+    "use": "dentist"
+  },
+  "w960771521": {
+    "name": "Charoen Nakorn Optical"
+  },
+  "w960771522": {
+    "name": "Swiss Chiang Rai Gold"
+  },
+  "w960771524": {
+    "name": "Je Nee"
+  },
+  "w960771526": {
+    "name": "Baan Lert Rot",
+    "use": "restaurant"
+  },
+  "w960771527": {
+    "name": "Thai Nakorn",
+    "use": "terrace"
+  },
+  "w960771528": {
+    "name": "Hua Lak"
+  },
+  "w960771529": {
+    "name": "Baan Pha Nan",
+    "use": "apartment"
+  },
+  "w960771531": {
+    "name": "Phi Bun Phan"
+  },
+  "w960771536": {
+    "name": "Dr.Yaowalak Children Clinic",
+    "use": "clinic"
+  },
+  "w960771537": {
+    "name": "HAWA"
+  },
+  "w960771538": {
+    "name": "Ngern Tid Lor",
+    "use": "financial_advisor"
+  },
+  "w960771539": {
+    "name": "Sai Uthai"
+  },
+  "w960771540": {
+    "name": "Valentine House"
+  },
+  "w960771541": {
+    "name": "Sai Uthai 2"
+  },
+  "w960771542": {
+    "name": "Top Charoen"
+  },
+  "w960771543": {
+    "name": "Chiangmai Kanwean"
+  },
+  "w960771544": {
+    "name": "Malee"
+  },
+  "w960934923": {
+    "name": "Rebel House Barber Shop"
+  },
+  "w960934924": {
+    "name": "Cut & Dew"
+  },
+  "w960934927": {
+    "name": "Khao Tom Riian Bath",
+    "use": "restaurant"
+  },
+  "w960934931": {
+    "name": "PAH",
+    "use": "hotel"
+  },
+  "w960934932": {
+    "name": "Concept Yard",
+    "use": "hostel"
+  },
+  "w960934935": {
+    "name": "To Rung"
+  },
+  "w960934939": {
+    "name": "Sethini Massage"
+  },
+  "w960934940": {
+    "name": "Meow Salon"
+  },
+  "w960934941": {
+    "name": "รับทำกรอบพระ"
+  },
+  "w960934942": {
+    "name": "Farida",
+    "use": "restaurant"
+  },
+  "w960934945": {
+    "name": "Makan",
+    "use": "restaurant"
+  },
+  "w960934946": {
+    "name": "Khao Man Kai Kai Ton",
+    "use": "restaurant"
+  },
+  "w960934947": {
+    "name": "Jeni",
+    "use": "restaurant"
+  },
+  "w960934949": {
+    "name": "Nan Chai"
+  },
+  "w960934954": {
+    "name": "Pa Da Halal Food",
+    "use": "restaurant"
+  },
+  "w960934959": {
+    "name": "Pa Pai",
+    "use": "restaurant"
+  },
+  "w960934965": {
+    "name": "Relax Massage & Spa"
+  },
+  "w960934966": {
+    "name": "Paparda"
+  },
+  "w960934968": {
+    "name": "Tanyalak"
+  },
+  "w960934970": {
+    "name": "Kunda Vegan",
+    "use": "restaurant"
+  },
+  "w960934972": {
+    "name": "Nanta Porridge",
+    "use": "restaurant"
+  },
+  "w960934973": {
+    "name": "Milk Land",
+    "use": "cafe"
+  },
+  "w960934974": {
+    "name": "Monsieur Breakfast",
+    "use": "restaurant"
+  },
+  "w960934975": {
+    "name": "A Rich Shop"
+  },
+  "w960934976": {
+    "name": "Pan Pao"
+  },
+  "w960934977": {
+    "name": "7-Eleven"
+  },
+  "w960934981": {
+    "name": "Taweeporn Clinic",
+    "use": "dentist"
+  },
+  "w960934982": {
+    "name": "Por Look Chin Pa",
+    "use": "restaurant"
+  },
+  "w960934983": {
+    "name": "Arun Sport"
+  },
+  "w960934984": {
+    "name": "Dr.Nubdow Clinic",
+    "use": "clinic"
+  },
+  "w960934987": {
+    "name": "Sri Tang",
+    "use": "restaurant"
+  },
+  "w960934988": {
+    "name": "Apiwat Network"
+  },
+  "w960934989": {
+    "name": "Rote Yiam Beef",
+    "use": "restaurant"
+  },
+  "w960934990": {
+    "name": "Petchaburi",
+    "use": "restaurant"
+  },
+  "w960934991": {
+    "name": "Laoma Express",
+    "use": "restaurant"
+  },
+  "w960934992": {
+    "name": "Annie Salapao",
+    "use": "restaurant"
+  },
+  "w960934993": {
+    "name": "Ratchaburi",
+    "use": "restaurant"
+  },
+  "w960934994": {
+    "name": "Sud Thai I.T."
+  },
+  "w960934996": {
+    "name": "Four Stars",
+    "use": "restaurant"
+  },
+  "w960934997": {
+    "name": "ซาลาเปา ไออุ่น",
+    "use": "restaurant"
+  },
+  "w960934999": {
+    "name": "Marwell"
+  },
+  "w960935000": {
+    "name": "Wannapa",
+    "use": "restaurant"
+  },
+  "w960935001": {
+    "name": "Krua Baan Chan",
+    "use": "restaurant"
+  },
+  "w960935002": {
+    "name": "สุจินต์ หมูยอ"
+  },
+  "w960935003": {
+    "name": "Seang Dramma"
+  },
+  "w960935004": {
+    "name": "Pizza Hut",
+    "use": "restaurant"
+  },
+  "w960935005": {
+    "name": "Chakrapad Chicken Rice",
+    "use": "restaurant"
+  },
+  "w961314547": {
+    "name": "7-Eleven"
+  },
+  "w961314551": {
+    "name": "Cafe Amazon",
+    "use": "cafe"
+  },
+  "w961573577": {
+    "name": "Police Flat",
+    "height": 14.2
+  },
+  "w961802239": {
+    "name": "Narai  Color"
+  },
+  "w961802240": {
+    "name": "S.Wichian Jewelry"
+  },
+  "w961802241": {
+    "name": "Sintawe Gold"
+  },
+  "w961802242": {
+    "name": "Oriental Princess Shop"
+  },
+  "w961802246": {
+    "name": "Ruang Chai O-sot"
+  },
+  "w961802247": {
+    "name": "What Cat Cafe",
+    "use": "cafe"
+  },
+  "w961802249": {
+    "name": "Kwang Howa Jan"
+  },
+  "w961802250": {
+    "name": "Jong Pai San"
+  },
+  "w961802259": {
+    "name": "Kitti Engineering"
+  },
+  "w961802260": {
+    "name": "Suntornpanich"
+  },
+  "w961802261": {
+    "name": "Shewarat Witthaya"
+  },
+  "w961802262": {
+    "name": "Wang Dek"
+  },
+  "w961802264": {
+    "name": "Pong Sin Optician"
+  },
+  "w961802265": {
+    "name": "ฟ้าไทย"
+  },
+  "w961802266": {
+    "name": "Polapan"
+  },
+  "w961802267": {
+    "name": "Nari Cafe",
+    "use": "cafe"
+  },
+  "w961802268": {
+    "name": "Fix Ka Phone"
+  },
+  "w961802270": {
+    "name": "Chiang Rai Gila"
+  },
+  "w961802271": {
+    "name": "Attapol Stationery"
+  },
+  "w961802273": {
+    "name": "Debavalya"
+  },
+  "w961802274": {
+    "name": "Sakolnakorn"
+  },
+  "w963169259": {
+    "name": "Mattanaporn"
+  },
+  "w963169260": {
+    "name": "Dr.Lawee Clinic",
+    "use": "clinic"
+  },
+  "w963169261": {
+    "name": "Sakulchai Gold"
+  },
+  "w963169264": {
+    "name": "Earthquake"
+  },
+  "w963169266": {
+    "name": "Sritong"
+  },
+  "w963169268": {
+    "name": "Kriang Thai"
+  },
+  "w963169269": {
+    "name": "Hiu Meng",
+    "use": "restaurant"
+  },
+  "w963169270": {
+    "name": "Silver Plus"
+  },
+  "w963169273": {
+    "name": "Honda"
+  },
+  "w963169277": {
+    "name": "Vela Chiang Rai"
+  },
+  "w963169279": {
+    "name": "Bite Club",
+    "use": "restaurant"
+  },
+  "w963169282": {
+    "name": "Enroute Coffee",
+    "use": "cafe"
+  },
+  "w963169284": {
+    "name": "7-Eleven"
+  },
+  "w963169287": {
+    "name": "Seang Thai"
+  },
+  "w963169288": {
+    "name": "Sinthani"
+  },
+  "w963169289": {
+    "name": "Nat Dentist Clinic",
+    "use": "dentist"
+  },
+  "w963169292": {
+    "name": "เชียงรายรำลึก",
+    "use": "restaurant"
+  },
+  "w963169294": {
+    "name": "Fika",
+    "use": "cafe"
+  },
+  "w963169295": {
+    "name": "Mong Chaing Rai"
+  },
+  "w963169297": {
+    "name": "Yoddoi Coffee & Tea",
+    "use": "cafe",
+    "website": "http://www.yoddoikafedoichaang.com"
+  },
+  "w963169298": {
+    "name": "Charoen Isan Sausage",
+    "use": "restaurant"
+  },
+  "w963169299": {
+    "name": "Nai Hang Noodle",
+    "use": "restaurant"
+  },
+  "w963169300": {
+    "name": "Chiang Rai Agency Center"
+  },
+  "w963169302": {
+    "name": "Café Amazon",
+    "use": "cafe"
+  },
+  "w963169305": {
+    "name": "Top Charoen Optical"
+  },
+  "w963169306": {
+    "name": "Saharos",
+    "use": "restaurant"
+  },
+  "w963169307": {
+    "name": "Thanapiriya"
+  },
+  "w963169308": {
+    "name": "Dr.Kultalee Clinic",
+    "use": "clinic"
+  },
+  "w963169310": {
+    "name": "Kikkuya",
+    "use": "pharmacy"
+  },
+  "w963422530": {
+    "name": "Chairat Furniture"
+  },
+  "w963424386": {
+    "name": "Notice Board"
+  },
+  "w963829086": {
+    "name": "Mod Khaotom Pui 2",
+    "use": "restaurant"
+  },
+  "w963829089": {
+    "name": "Wine Cellar"
+  },
+  "w963829091": {
+    "name": "บดินทร์การพิมพ์"
+  },
+  "w963829092": {
+    "name": "Yong Lee Seng SCG"
+  },
+  "w963829094": {
+    "name": "ทวีกิจ"
+  },
+  "w963829095": {
+    "name": "Narada"
+  },
+  "w963829102": {
+    "name": "Khao Tom Kan Wiang",
+    "use": "restaurant"
+  },
+  "w963829104": {
+    "name": "Aor Beauty"
+  },
+  "w963829106": {
+    "name": "Sunthorn Charoensuawn Lawyer Office",
+    "use": "lawyer"
+  },
+  "w963893765": {
+    "name": "Chiang Rai Disaster Prevention and Mitigation Center Area 15 (DPMCR15)",
+    "use": "government",
+    "website": "https://dpmrc15.disaster.go.th/in.DPMRC15-4.19/"
+  },
+  "w963893766": {
+    "name": "Local Environment Volunteer Network Center Area 15",
+    "use": "government"
+  },
+  "w963893781": {
+    "name": "Chiang Rai 2 Provincial Electricity Substation",
+    "use": "industrial"
+  },
+  "w963893823": {
+    "name": "Territorial Defense Department broadcasting radio station",
+    "use": "studio"
+  },
+  "w963893827": {
+    "name": "Phra That Don Chom Thong"
+  },
+  "w964468589": {
+    "name": "Chai Mueng House",
+    "use": "house"
+  },
+  "w964468591": {
+    "name": "Orn Salon"
+  },
+  "w964471955": {
+    "name": "Jakawal Panitch"
+  },
+  "w964471973": {
+    "name": "Ribs & Co.",
+    "use": "restaurant"
+  },
+  "w964471978": {
+    "name": "Center Bike"
+  },
+  "w964471981": {
+    "name": "Gorilla Gym"
+  },
+  "w964471982": {
+    "name": "Chuaicharoen"
+  },
+  "w964471983": {
+    "name": "Tongtawishap"
+  },
+  "w964917564": {
+    "name": "Stupa",
+    "use": "place_of_worship"
+  },
+  "w964921426": {
+    "name": "Office of the Provincial Election Commission of Chiangrai",
+    "use": "government",
+    "website": "https://www.ect.go.th/chiangrai/main.php?filename=index"
+  },
+  "w965297395": {
+    "name": "9 DEC",
+    "use": "cafe"
+  },
+  "w965305262": {
+    "name": "KGI Securities (Thailand) Public Company Limited",
+    "use": "yes"
+  },
+  "w965305263": {
+    "name": "Government Savings Bank",
+    "use": "bank"
+  },
+  "w965305287": {
+    "name": "หอพักหญิง สุนันทา",
+    "use": "guest_house"
+  },
+  "w965305303": {
+    "name": "Woman Culture Association"
+  },
+  "w965313905": {
+    "name": "Art Bridge",
+    "height": 10.8,
+    "use": "gallery",
+    "website": "https://artbridgechiangrai.org/"
+  },
+  "w965388049": {
+    "name": "guardhouse",
+    "use": "college"
+  },
+  "w965582204": {
+    "name": "Dr.Ukrit Clinic",
+    "use": "clinic"
+  },
+  "w965582205": {
+    "name": "Hern Oui Sann Kham",
+    "use": "restaurant"
+  },
+  "w965582258": {
+    "name": "Thaicharoen Kanyang"
+  },
+  "w965783836": {
+    "name": "Mae Oi Store"
+  },
+  "w965783880": {
+    "name": "Mhom Salon"
+  },
+  "w965783881": {
+    "name": "Pa Daeng",
+    "use": "restaurant"
+  },
+  "w965783892": {
+    "name": "Pornpininavarakit House",
+    "use": "house"
+  },
+  "w965783893": {
+    "name": "Kunla Laundry"
+  },
+  "w967016696": {
+    "name": "Stupa"
+  },
+  "w967062118": {
+    "name": "อาคารจอดรถ",
+    "use": "parking"
+  },
+  "w967065402": {
+    "name": "Grand Vista Hotel",
+    "use": "hotel"
+  },
+  "w967065404": {
+    "name": "Thai Inter-design"
+  },
+  "w967065405": {
+    "name": "Sahasrap"
+  },
+  "w967065406": {
+    "name": "Philips Insurance",
+    "use": "insurance"
+  },
+  "w967065407": {
+    "name": "Chiangrai Golf Service"
+  },
+  "w967065418": {
+    "name": "Jongchai Lightings"
+  },
+  "w967070160": {
+    "name": "Sahapol Glasses"
+  },
+  "w967070674": {
+    "name": "Jansupar Court",
+    "use": "hotel"
+  },
+  "w967419243": {
+    "name": "Oshine Chignarai",
+    "use": "restaurant",
+    "website": "https://www.facebook.com/oshineichiangrai/"
+  },
+  "w967419247": {
+    "name": "Cafe number Ei8ht",
+    "use": "cafe",
+    "website": "https://facebook.com/cafenumberei8ht/"
+  },
+  "w967420279": {
+    "name": "ท่าน้ำ ภูแล",
+    "use": "restaurant"
+  },
+  "w967447564": {
+    "name": "Building 1",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w967447565": {
+    "name": "Building 2",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w967447567": {
+    "name": "Building 3",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w967447568": {
+    "name": "School Nurse Room",
+    "use": "school"
+  },
+  "w967447569": {
+    "name": "School Hall",
+    "use": "school"
+  },
+  "w967447570": {
+    "name": "Administration Building",
+    "use": "school"
+  },
+  "w967447580": {
+    "name": "Kindergarden Building",
+    "use": "school"
+  },
+  "w967447589": {
+    "name": "Wat Fangmin",
+    "use": "place_of_worship"
+  },
+  "w967447590": {
+    "name": "Stupa",
+    "use": "place_of_worship"
+  },
+  "w967461423": {
+    "name": "Chainarai Riverside Recreation Centre",
+    "use": "hotel"
+  },
+  "w967461600": {
+    "name": "Pimann Place",
+    "use": "hotel"
+  },
+  "w967562286": {
+    "name": "Kahavadi Chiang Rai, Curio Collection by Hilton",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/ceiqqqq-kahavadi-chiang-rai/"
+  },
+  "w967565986": {
+    "name": "Tanachai Sansombat Law Office",
+    "use": "yes"
+  },
+  "w967565989": {
+    "name": "Prayfa Mookata",
+    "use": "restaurant"
+  },
+  "w967565992": {
+    "name": "Supanee Nursery",
+    "use": "childcare"
+  },
+  "w968199860": {
+    "name": "Duangduen Women Apartment",
+    "use": "house"
+  },
+  "w968199879": {
+    "name": "Sudaporn House",
+    "use": "house"
+  },
+  "w968331332": {
+    "name": "So Tea - tea and bubble tea",
+    "use": "cafe"
+  },
+  "w968331333": {
+    "name": "Suwirun Tea Shop"
+  },
+  "w968331334": {
+    "name": "TESCO Lotus Express"
+  },
+  "w968331335": {
+    "name": "Yong Heng Car Parts"
+  },
+  "w968331336": {
+    "name": "S.Shoti Car Parts (1992)"
+  },
+  "w968331337": {
+    "name": "สุจินต์หมูยอ"
+  },
+  "w968332797": {
+    "name": "Mangwan"
+  },
+  "w968332798": {
+    "name": "Miss Secrets"
+  },
+  "w968332799": {
+    "name": "A. Laongnuanpanitch"
+  },
+  "w968332800": {
+    "name": "Dr. Atchara Clinic",
+    "use": "clinic"
+  },
+  "w968332801": {
+    "name": "Baan Chivit Mai Bakery"
+  },
+  "w968332802": {
+    "name": "Chinagrai Herbal"
+  },
+  "w968332803": {
+    "name": "Connect Cafe",
+    "use": "cafe"
+  },
+  "w968332804": {
+    "name": "Prasopsuk Herbal"
+  },
+  "w968332805": {
+    "name": "Tong-Oua-O-sot"
+  },
+  "w968332806": {
+    "name": "Oh-O"
+  },
+  "w968332807": {
+    "name": "Paipaa",
+    "use": "restaurant"
+  },
+  "w968332808": {
+    "name": "7-Eleven"
+  },
+  "w968332810": {
+    "name": "Not Only"
+  },
+  "w968343200": {
+    "name": "Cakekai Thailand"
+  },
+  "w968343201": {
+    "name": "The Transport Co. Ltd."
+  },
+  "w968343202": {
+    "name": "Me Mango",
+    "use": "cafe"
+  },
+  "w968343203": {
+    "name": "Puttaraksa"
+  },
+  "w968343204": {
+    "name": "Sintavi Gold"
+  },
+  "w968343205": {
+    "name": "Jay Hieng",
+    "use": "restaurant"
+  },
+  "w968343206": {
+    "name": "Kingkan Ginggarn",
+    "use": "restaurant"
+  },
+  "w968343207": {
+    "name": "Heng Heng Mobile"
+  },
+  "w968343208": {
+    "name": "S. Sukkaphab"
+  },
+  "w968343209": {
+    "name": "Mama Perfume"
+  },
+  "w968343211": {
+    "name": "Valentine House"
+  },
+  "w968343212": {
+    "name": "Fareeda Shop"
+  },
+  "w968343213": {
+    "name": "Sareeneen Food and Sweet Halal",
+    "use": "restaurant"
+  },
+  "w968343215": {
+    "name": "Dr. Ekachai Clinic",
+    "use": "clinic"
+  },
+  "w968343216": {
+    "name": "Jongwattana"
+  },
+  "w968343217": {
+    "name": "Srikiatchai"
+  },
+  "w968343218": {
+    "name": "Fareeda Shop"
+  },
+  "w968343219": {
+    "name": "Apple Shoes"
+  },
+  "w968844523": {
+    "name": "Ill Monk Building",
+    "use": "hospital"
+  },
+  "w968844524": {
+    "name": "Emergency building",
+    "height": 48.2,
+    "use": "hospital"
+  },
+  "w968844525": {
+    "name": "Abhaibhubejhr Welfare Shop"
+  },
+  "w968844526": {
+    "name": "surgical building",
+    "use": "hospital"
+  },
+  "w968844527": {
+    "name": "chemotherapy department",
+    "use": "hospital"
+  },
+  "w968844528": {
+    "name": "internal medicine wards",
+    "use": "hospital"
+  },
+  "w968844531": {
+    "name": "supplies building",
+    "use": "hospital"
+  },
+  "w968950247": {
+    "name": "Elderly Health Promotion and Rehabilitation Center"
+  },
+  "w969559271": {
+    "name": "Ruen Thiraenthiradet 2",
+    "height": 4,
+    "use": "house"
+  },
+  "w969559273": {
+    "name": "Pimchoke House",
+    "use": "house"
+  },
+  "w969559281": {
+    "name": "บ้านผุลติพันธ์ุ",
+    "height": 7.4,
+    "use": "house"
+  },
+  "w969559283": {
+    "name": "บ้านผ่องพรรณ",
+    "use": "house"
+  },
+  "w970000836": {
+    "name": "Suebjit House",
+    "use": "house"
+  },
+  "w970000837": {
+    "name": "Wongchai House",
+    "use": "house"
+  },
+  "w970594734": {
+    "name": "หมู่บ้านริมธาร",
+    "use": "house"
+  },
+  "w971101241": {
+    "name": "Community Visitor Center"
+  },
+  "w971101242": {
+    "name": "Plaek Phibunsongkhram House"
+  },
+  "w971101255": {
+    "name": "Provincial Waterworks Authority",
+    "use": "government"
+  },
+  "w971101280": {
+    "name": "Chaingtai Porvincal General Education Teacher's Saving & Credit Cooperative Ltd.",
+    "use": "yes"
+  },
+  "w971101283": {
+    "name": "The secondary Educational Service Area Office 36"
+  },
+  "w971313080": {
+    "name": "Bann Rum Thai"
+  },
+  "w971901772": {
+    "name": "บ้านพักวิทยาลัยอาชีวศึกษา",
+    "use": "apartments"
+  },
+  "w973413230": {
+    "name": "Gift Nursery",
+    "use": "childcare"
+  },
+  "w973413235": {
+    "name": "Teacher Kannikar's house",
+    "use": "prep_school"
+  },
+  "w973413237": {
+    "name": "Bua Loi Pa La"
+  },
+  "w973413239": {
+    "name": "The Classic",
+    "use": "music_school"
+  },
+  "w973413247": {
+    "name": "Putahraksa House",
+    "use": "house"
+  },
+  "w973547920": {
+    "name": "Thapawong Co. Ltd.",
+    "use": "yes"
+  },
+  "w973547960": {
+    "name": "บ้านร่วมใจ",
+    "use": "apartments"
+  },
+  "w974308927": {
+    "name": "56 อินทะชัย",
+    "use": "house"
+  },
+  "w986851392": {
+    "name": "Insawan House",
+    "use": "house"
+  },
+  "w986855267": {
+    "name": "after-sales service center (Denha Motor Group HQ)"
+  },
+  "w986855268": {
+    "name": "Tai Yuan Art Gallery",
+    "use": "gallery",
+    "website": "https://www.museumthailand.com/th/museum/Tai-Yuan-Art-Gallery"
+  },
+  "w986855274": {
+    "name": "Thanasap",
+    "use": "yes"
+  },
+  "w989767043": {
+    "name": "Lakshmi House",
+    "height": 7.4,
+    "use": "house"
+  },
+  "w989767045": {
+    "name": "Gobgip House",
+    "use": "house"
+  },
+  "w990468218": {
+    "name": "Smile Hub Tour",
+    "use": "guide"
+  },
+  "w990468261": {
+    "name": "Rangsikul House",
+    "use": "house"
+  },
+  "w990683006": {
+    "name": "Patcha",
+    "use": "apartment",
+    "website": "https://phatchaa.weebly.com"
+  },
+  "w990683012": {
+    "name": "Sriwanyot House",
+    "use": "house"
+  },
+  "w990683015": {
+    "name": "Huan Amphan",
+    "use": "apartment",
+    "website": "https://www.facebook.com/HuanAmphan/"
+  },
+  "w990683019": {
+    "name": "Bann Gita",
+    "use": "apartment",
+    "website": "https://www.baangita.com"
+  },
+  "w990683033": {
+    "name": "Chanchai Apartment",
+    "use": "apartments"
+  },
+  "w990683037": {
+    "name": "Bann Anchalee",
+    "use": "apartment"
+  },
+  "w991678362": {
+    "name": "Forward Studio",
+    "use": "studio"
+  },
+  "w997332316": {
+    "name": "SC Apertment",
+    "use": "apartment"
+  },
+  "w997332340": {
+    "name": "Ploy Phisa",
+    "use": "dormitory"
+  },
+  "w997332344": {
+    "name": "Jaidee female dormitory",
+    "use": "dormitory"
+  },
+  "w997332346": {
+    "name": "Dear Chef House",
+    "use": "house"
+  },
+  "w997332348": {
+    "name": "Ruen Rome Dormitory",
+    "use": "dormitory"
+  },
+  "w997332350": {
+    "name": "Pikul House",
+    "use": "house"
+  },
+  "w997641682": {
+    "name": "Rerm Arun",
+    "use": "dormitory"
+  },
+  "w997641687": {
+    "name": "Lap Pla Doi Tong",
+    "use": "restaurant",
+    "website": "https://food.grab.com/th/th/restaurant/lap-pla-doi-tong-ลาบปลาดอยตอง-ซอยราชโยธา-3-delivery/3-CY23AFVJBFLYDE"
+  },
+  "w997641719": {
+    "name": "Thep Pranee House",
+    "use": "house"
+  },
+  "w997641725": {
+    "name": "Sunshine Mart"
+  },
+  "w997955902": {
+    "name": "Sawat Aree House",
+    "use": "house"
+  },
+  "w997955905": {
+    "name": "Nong Som House",
+    "use": "house"
+  },
+  "w997955917": {
+    "name": "(A)Risa Roti Saimai"
+  },
+  "w997955927": {
+    "name": "Maneerat",
+    "use": "dormitory"
+  },
+  "w997955933": {
+    "name": "Gotcha",
+    "use": "cafe"
+  },
+  "w998068499": {
+    "name": "แม่แก้วภา",
+    "use": "restaurant"
+  },
+  "w998068518": {
+    "name": "Phuttha Kaew",
+    "use": "dormitory"
+  },
+  "w998068519": {
+    "name": "Phuttha Kaew",
+    "use": "dormitory"
+  },
+  "w998645137": {
+    "name": "Building 9",
+    "use": "school"
+  },
+  "w998645138": {
+    "name": "Building 4",
+    "use": "school"
+  },
+  "w998645145": {
+    "name": "Prasarnjai Building",
+    "use": "school"
+  },
+  "w998645150": {
+    "name": "home economics buildings",
+    "use": "school"
+  },
+  "w998645152": {
+    "name": "teacher's houses",
+    "use": "school"
+  },
+  "w998645154": {
+    "name": "Health and Physical Education Building",
+    "use": "school"
+  },
+  "w998645155": {
+    "name": "science and math building",
+    "use": "school"
+  },
+  "w998645156": {
+    "name": "children with special needs building",
+    "use": "school"
+  },
+  "w998645157": {
+    "name": "nursing building",
+    "use": "school"
+  },
+  "w998645159": {
+    "name": "school cooperative",
+    "use": "school"
+  },
+  "w998645164": {
+    "name": "ศาลาเรือนหลวง",
+    "use": "school"
+  },
+  "w999526861": {
+    "name": "Teacher's parking lot",
+    "use": "garages"
+  },
+  "w999526865": {
+    "name": "janitor's house",
+    "use": "school"
+  },
+  "w999526866": {
+    "name": "Factory mechanic apprenticeship",
+    "use": "college"
+  },
+  "w999526868": {
+    "name": "operational building",
+    "use": "college"
+  },
+  "w999526869": {
+    "name": "construction worker school building",
+    "use": "college"
+  },
+  "w999526871": {
+    "name": "metal technique",
+    "use": "college"
+  },
+  "w999526873": {
+    "name": "Mechanic Laboratory Building",
+    "use": "college"
+  },
+  "w999526879": {
+    "name": "teacher's houses",
+    "use": "college"
+  },
+  "w999526880": {
+    "name": "teacher's houses",
+    "use": "college"
+  },
+  "w999526881": {
+    "name": "teacher's houses",
+    "use": "college"
+  },
+  "w999526882": {
+    "name": "teacher's houses",
+    "use": "college"
+  },
+  "w999526883": {
+    "name": "teacher's houses",
+    "use": "college"
+  },
+  "w1000188143": {
+    "name": "Building 1 Phatthanakankan",
+    "use": "school"
+  },
+  "w1000188144": {
+    "name": "Building 2",
+    "use": "school"
+  },
+  "w1000188146": {
+    "name": "canteen",
+    "use": "school"
+  },
+  "w1000188148": {
+    "name": "Building 3",
+    "use": "school"
+  },
+  "w1000188149": {
+    "name": "Building 4",
+    "use": "school"
+  },
+  "w1000188150": {
+    "name": "Building 5",
+    "use": "school"
+  },
+  "w1000188151": {
+    "name": "Building 6",
+    "use": "school"
+  },
+  "w1000190727": {
+    "name": "Broadcasting Room",
+    "use": "school"
+  },
+  "w1000190728": {
+    "name": "multipurpose building",
+    "use": "school"
+  },
+  "w1000190733": {
+    "name": "Administration Building",
+    "use": "school"
+  },
+  "w1000190734": {
+    "name": "canteen",
+    "use": "school"
+  },
+  "w1000190735": {
+    "name": "vocational education building",
+    "use": "school"
+  },
+  "w1013480689": {
+    "name": "Isuzu"
+  },
+  "w1013480690": {
+    "name": "Wat Si Chom Rim Lao",
+    "use": "place_of_worship"
+  },
+  "w1013482858": {
+    "name": "Government Savings Bank",
+    "use": "bank"
+  },
+  "w1013489615": {
+    "name": "Doowall Hotel & Gallery",
+    "use": "hotel"
+  },
+  "w1013812355": {
+    "name": "Building 1",
+    "height": 17.6,
+    "use": "school"
+  },
+  "w1013953439": {
+    "name": "Swimming  Pool"
+  },
+  "w1013953441": {
+    "name": "Building 6",
+    "use": "school"
+  },
+  "w1013953454": {
+    "name": "Buddha Lantham statue",
+    "use": "artwork"
+  },
+  "w1014057642": {
+    "name": "Building 3",
+    "use": "payment_centre"
+  },
+  "w1014606582": {
+    "name": "7-Eleven",
+    "use": "retail"
+  },
+  "w1014606593": {
+    "name": "Honda"
+  },
+  "w1014611408": {
+    "name": "Royal Enfield",
+    "height": 7.4
+  },
+  "w1014990980": {
+    "name": "7-Eleven"
+  },
+  "w1014990984": {
+    "name": "Cafe Amazon",
+    "use": "cafe"
+  },
+  "w1016201910": {
+    "name": "Guardroom",
+    "use": "security"
+  },
+  "w1016201911": {
+    "name": "Guardroom",
+    "use": "security"
+  },
+  "w1016563755": {
+    "name": "Guardroom",
+    "use": "security"
+  },
+  "w1016563757": {
+    "name": "Guardroom",
+    "use": "security"
+  },
+  "w1017567255": {
+    "name": "BYD Hornbill Chiang Rai"
+  },
+  "w1017567256": {
+    "name": "CarCon"
+  },
+  "w1017568895": {
+    "name": "BYR"
+  },
+  "w1019881349": {
+    "name": "Denha AC Service"
+  },
+  "w1019881350": {
+    "name": "Southern Curry Rice",
+    "use": "restaurant"
+  },
+  "w1019881352": {
+    "name": "Amen House",
+    "use": "guest_house"
+  },
+  "w1023629167": {
+    "name": "Mueang Chiang Rai District Office"
+  },
+  "w1023629170": {
+    "name": "ChiangRai District Office Hall",
+    "height": 4
+  },
+  "w1023905242": {
+    "name": "ChiangRai Forensic Center"
+  },
+  "w1023906208": {
+    "name": "ChiangRai Office of Public Works and Town & Country Planning",
+    "use": "government"
+  },
+  "w1023906209": {
+    "name": "Bureau of Rural Roads 17 Office (ChiangRai)",
+    "use": "government",
+    "website": "https://drr17.drr.go.th/"
+  },
+  "w1023906210": {
+    "name": "Chiang Rai Provincial Energy Office",
+    "use": "government",
+    "website": "https://m.facebook.com/pages/category/Government-Organization/%E0%B8%AA%E0%B8%B3%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9E%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%"
+  },
+  "w1025284566": {
+    "name": "Nam-Oy Food & Drink Court",
+    "use": "food_court"
+  },
+  "w1027574457": {
+    "name": "Thai Watsadu"
+  },
+  "w1029210846": {
+    "name": "ChiangRai Greater Mekong Subregion Products Convention Center",
+    "use": "conference_centre"
+  },
+  "w1034518219": {
+    "name": "Ban Noi",
+    "use": "restaurant"
+  },
+  "w1036773863": {
+    "name": "บ้านอินวงศ์",
+    "use": "house"
+  },
+  "w1036773887": {
+    "name": "Senior Citizens Council of Thailand Branch"
+  },
+  "w1036773900": {
+    "name": "Therdprakiat Community Center",
+    "use": "community_centre"
+  },
+  "w1037270065": {
+    "name": "Sunday Dormitory",
+    "use": "dormitory"
+  },
+  "w1037270073": {
+    "name": "Pa Daeng"
+  },
+  "w1051430343": {
+    "name": "Building 4",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w1051430344": {
+    "name": "Building 7",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w1051430345": {
+    "name": "Building 6",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w1058734757": {
+    "name": "Provincial Office of Natural Resource and Environment Chiang Rai",
+    "use": "government",
+    "website": "https://chiangrai.mnre.go.th/th/index"
+  },
+  "w1061692919": {
+    "name": "Vayupak Operation Center",
+    "use": "police",
+    "website": "https://www.facebook.com/SunyXinthriCheiyngray"
+  },
+  "w1061692929": {
+    "name": "COMBO 4 Fitness",
+    "website": "https://www.facebook.com/COMBO4FITNESS"
+  },
+  "w1061692950": {
+    "name": "Ann Bakery House"
+  },
+  "w1061692961": {
+    "name": "ANID Group"
+  },
+  "w1066147882": {
+    "name": "Acut Above"
+  },
+  "w1066716198": {
+    "name": "โรงเรียนศรีปริยัติวิทยากร",
+    "use": "temple"
+  },
+  "w1066716199": {
+    "name": "พระวิหารแก้ว"
+  },
+  "w1066716200": {
+    "name": "อุโบสถ"
+  },
+  "w1066716203": {
+    "name": "กุฏิสิงหราช",
+    "use": "temple"
+  },
+  "w1066716204": {
+    "name": "หออัฐิบูรพาจารย์",
+    "use": "temple"
+  },
+  "w1066716205": {
+    "name": "กุฏิสงฆ์การบินไทย",
+    "use": "temple"
+  },
+  "w1066716210": {
+    "name": "พิพิธภัณฑ์หอบูรพาจารย์ 80 ปี",
+    "use": "museum"
+  },
+  "w1067053313": {
+    "name": "บ้านแห่งความทรงจำโอเวอร์บรุ๊ค",
+    "use": "cafe",
+    "website": "https://www.overbrook-hospital.com/"
+  },
+  "w1067793073": {
+    "name": "ซ่อมรถยนต์ทุกชนิด"
+  },
+  "w1073509621": {
+    "name": "The Brain Chiang Rai",
+    "use": "prep_school",
+    "website": "https://www.webythebrain.com"
+  },
+  "w1073509626": {
+    "name": "Royal Alloy Chaing Rai"
+  },
+  "w1073509635": {
+    "name": "Advice"
+  },
+  "w1073509645": {
+    "name": "Watchara Medical",
+    "use": "clinic"
+  },
+  "w1073509646": {
+    "name": "Watchara Medicine"
+  },
+  "w1073509647": {
+    "name": "K. Panich"
+  },
+  "w1073572413": {
+    "name": "Cafeteria 1",
+    "use": "school"
+  },
+  "w1073572422": {
+    "name": "100th Anniversary Memorial Auditorium",
+    "use": "school"
+  },
+  "w1073572437": {
+    "name": "Cafeteria 2",
+    "use": "school"
+  },
+  "w1074237699": {
+    "name": "Na Nai Ya",
+    "use": "cafe"
+  },
+  "w1074237705": {
+    "name": "Nai Ya",
+    "use": "hotel",
+    "website": "https://www.naiyahotel.com"
+  },
+  "w1074237711": {
+    "name": "Lanna Post Office",
+    "use": "post_office",
+    "website": "https://www.thailandpost.co.th/"
+  },
+  "w1074237712": {
+    "name": "Happy Family Clinic",
+    "use": "dentist"
+  },
+  "w1074237714": {
+    "name": "Ruamkaset Part., Ltd."
+  },
+  "w1074237725": {
+    "name": "Attitude Clinic",
+    "year": "2018-11-28",
+    "use": "clinic",
+    "website": "https://www.attitudeclinic.com/สาขา/แอททิจูดคลินิก-สาขาเชีย/"
+  },
+  "w1074237727": {
+    "name": "Green Laundry"
+  },
+  "w1074237729": {
+    "name": "Bow"
+  },
+  "w1074237730": {
+    "name": "Tok's"
+  },
+  "w1074237738": {
+    "name": "Helmet Store"
+  },
+  "w1075269230": {
+    "name": "Panhug House",
+    "use": "house"
+  },
+  "w1075277129": {
+    "name": "Somboon House",
+    "use": "house"
+  },
+  "w1075277141": {
+    "name": "Baan Srisawat 99",
+    "use": "house"
+  },
+  "w1075277153": {
+    "name": "Grandma Pin's Northern Thai Food",
+    "use": "restaurant"
+  },
+  "w1075277176": {
+    "name": "Mannchon Cafe",
+    "use": "cafe"
+  },
+  "w1075277177": {
+    "name": "Café Amazon",
+    "use": "cafe"
+  },
+  "w1075277188": {
+    "name": "Banraksin",
+    "use": "prep_school",
+    "website": "https://www.facebook.com/banraksin/"
+  },
+  "w1075277192": {
+    "name": "Chaingrai Kitwara"
+  },
+  "w1075278725": {
+    "name": "Padungsak and Friends Accounting",
+    "use": "accountant"
+  },
+  "w1075480831": {
+    "name": "Baan Silp Hotel",
+    "use": "hotel",
+    "website": "https://baansilphotel.top/"
+  },
+  "w1075480851": {
+    "name": "Ratchain House",
+    "use": "house"
+  },
+  "w1075480882": {
+    "name": "Chucharoen House",
+    "use": "house"
+  },
+  "w1075480901": {
+    "name": "Kunyai's",
+    "use": "restaurant"
+  },
+  "w1075480911": {
+    "name": "Le Petit",
+    "use": "bar"
+  },
+  "w1083152651": {
+    "name": "TDC",
+    "use": "arts_centre"
+  },
+  "w1083152658": {
+    "name": "Dab Duang House",
+    "use": "house"
+  },
+  "w1083152662": {
+    "name": "Multipurpose Building, Den Ha Community",
+    "use": "community_centre"
+  },
+  "w1083152687": {
+    "name": "Bann Dontree School",
+    "use": "music_school"
+  },
+  "w1085370835": {
+    "name": "CL Apartment",
+    "use": "apartments"
+  },
+  "w1085370836": {
+    "name": "Chiang Rai Youth Orchestra",
+    "use": "music_school"
+  },
+  "w1085370837": {
+    "name": "อู่โชค ออโตเซอร์วิส"
+  },
+  "w1085370845": {
+    "name": "Suwannadee Apartment",
+    "use": "apartments"
+  },
+  "w1085370856": {
+    "name": "French Alliance"
+  },
+  "w1085370857": {
+    "name": "Yang Noei by Chin",
+    "use": "restaurant"
+  },
+  "w1085370859": {
+    "name": "Grade A Dormitory",
+    "use": "dormitory"
+  },
+  "w1085370871": {
+    "name": "Chiang Rai Small Car Association"
+  },
+  "w1085548279": {
+    "name": "Baan Tawan",
+    "use": "house"
+  },
+  "w1085548288": {
+    "name": "freistaal bayern",
+    "use": "house"
+  },
+  "w1085548310": {
+    "name": "Sleep Mode",
+    "use": "apartments"
+  },
+  "w1085548338": {
+    "name": "Kulaya House",
+    "use": "house"
+  },
+  "w1085548349": {
+    "name": "Duangkaew House",
+    "use": "house"
+  },
+  "w1085548352": {
+    "name": "Dara House",
+    "use": "house"
+  },
+  "w1085548369": {
+    "name": "Kaew's Place Apartment",
+    "use": "apartments"
+  },
+  "w1085854776": {
+    "name": "Kamol Moo Deng",
+    "use": "restaurant"
+  },
+  "w1085854815": {
+    "name": "Chirada House",
+    "use": "house"
+  },
+  "w1085854839": {
+    "name": "To's Bakery"
+  },
+  "w1085854880": {
+    "name": "Melt In Your Mouth",
+    "use": "restaurant"
+  },
+  "w1086651688": {
+    "name": "Chok Dee Apartment",
+    "use": "apartments"
+  },
+  "w1086651716": {
+    "name": "Boon Siri House",
+    "use": "dormitory"
+  },
+  "w1091021038": {
+    "name": "Infirmary",
+    "height": 4,
+    "use": "hospital"
+  },
+  "w1093119675": {
+    "name": "S.P.M.",
+    "use": "yes"
+  },
+  "w1093123241": {
+    "name": "Saha Diesel"
+  },
+  "w1102521894": {
+    "name": "Kanchanaphisek Building",
+    "use": "temple"
+  },
+  "w1102521896": {
+    "name": "Abbot Residence",
+    "use": "temple"
+  },
+  "w1102521897": {
+    "name": "Sub-districtual Abbot Office",
+    "use": "temple"
+  },
+  "w1102521905": {
+    "name": "กุฏิทรงไทย"
+  },
+  "w1102521920": {
+    "name": "Sala Batr"
+  },
+  "w1102521924": {
+    "name": "Ceremonial Functioning Building"
+  },
+  "w1103082269": {
+    "name": "Fruit Sector",
+    "use": "marketplace"
+  },
+  "w1103082272": {
+    "name": "Food Court",
+    "use": "food_court"
+  },
+  "w1103082275": {
+    "name": "Vegetable Sector",
+    "use": "marketplace"
+  },
+  "w1103082276": {
+    "name": "fresh-food Sector",
+    "use": "marketplace"
+  },
+  "w1103996780": {
+    "name": "Bldg. 1",
+    "use": "school"
+  },
+  "w1103996781": {
+    "name": "Bldg. 2",
+    "use": "school"
+  },
+  "w1103996782": {
+    "name": "Bldg. 3",
+    "use": "school"
+  },
+  "w1103996784": {
+    "name": "Bldg. 4",
+    "use": "school"
+  },
+  "w1103996804": {
+    "name": "auditorium",
+    "use": "school"
+  },
+  "w1103996805": {
+    "name": "Ratchaphruek Bldg.",
+    "use": "school"
+  },
+  "w1103996807": {
+    "name": "Si Saen Tor",
+    "use": "school"
+  },
+  "w1103996808": {
+    "name": "Kahakram Bldg.",
+    "use": "school"
+  },
+  "w1103996812": {
+    "name": "canteen",
+    "use": "school"
+  },
+  "w1105521778": {
+    "name": "ตลาดอาหารปลอดภัยพอเพียงฯ"
+  },
+  "w1105521795": {
+    "name": "Le Patta",
+    "use": "hotel"
+  },
+  "w1105523154": {
+    "name": "Bandstand"
+  },
+  "w1105799301": {
+    "name": "Supanat's Auto Services"
+  },
+  "w1105799302": {
+    "name": "Lek's"
+  },
+  "w1105799305": {
+    "name": "Karina House",
+    "use": "house"
+  },
+  "w1107921051": {
+    "name": "Chezmoi Handcraft & Homestay",
+    "use": "hotel"
+  },
+  "w1107921056": {
+    "name": "Chiang Rai Lab"
+  },
+  "w1107921060": {
+    "name": "Regina Place",
+    "use": "apartments"
+  },
+  "w1108105253": {
+    "name": "Rattharat Samakki Bldg.",
+    "use": "school"
+  },
+  "w1108105255": {
+    "name": "Taviratchanusorn Bldg.",
+    "use": "school"
+  },
+  "w1108105257": {
+    "name": "child care center",
+    "use": "school"
+  },
+  "w1108105258": {
+    "name": "Cafeteria",
+    "use": "school"
+  },
+  "w1108105259": {
+    "name": "Nock-down Bldg.",
+    "use": "school"
+  },
+  "w1108105262": {
+    "name": "Kanchanaphisek Bldg.",
+    "use": "school"
+  },
+  "w1108105263": {
+    "name": "earthquake resistant Bldg.",
+    "use": "school"
+  },
+  "w1108105266": {
+    "name": "Dharma Sala",
+    "use": "school"
+  },
+  "w1108105267": {
+    "name": "Pracharat Sahasan Bldg.",
+    "use": "school"
+  },
+  "w1108105268": {
+    "name": "sss center",
+    "use": "school"
+  },
+  "w1108105269": {
+    "name": "AMCR Book & Café",
+    "use": "cafe"
+  },
+  "w1108105271": {
+    "name": "Rainbow-Colour Buil",
+    "use": "school"
+  },
+  "w1109542693": {
+    "name": "Palajuum",
+    "use": "house"
+  },
+  "w1109542703": {
+    "name": "B.G.N. Group Ltd.",
+    "use": "yes"
+  },
+  "w1109542728": {
+    "name": "OYO Baan Sawasdee",
+    "use": "guest_house"
+  },
+  "w1109542746": {
+    "name": "TMBThanachart Bank",
+    "use": "bank"
+  },
+  "w1109579388": {
+    "name": "YMCA",
+    "use": "kindergarten"
+  },
+  "w1110659337": {
+    "name": "B-Quik"
+  },
+  "w1110796002": {
+    "name": "Bann Nidi",
+    "height": 7.4,
+    "use": "house"
+  },
+  "w1110796005": {
+    "name": "CK. House",
+    "use": "house"
+  },
+  "w1110796035": {
+    "name": "Baan Shetawan",
+    "use": "house"
+  },
+  "w1110932838": {
+    "name": "Lukshinpla Nanakhanomchin",
+    "use": "house"
+  },
+  "w1110932840": {
+    "name": "Baan Pordeedin",
+    "use": "guest_house",
+    "website": "https://www.baanpordeedin.com"
+  },
+  "w1110932842": {
+    "name": "Sarin Place",
+    "use": "apartments"
+  },
+  "w1110932849": {
+    "name": "Baan Dara",
+    "use": "terrace"
+  },
+  "w1111529204": {
+    "name": "Max Leader"
+  },
+  "w1111529215": {
+    "name": "Municipal Slaughterhouse"
+  },
+  "w1111529224": {
+    "name": "Sakolnakorn Terrace",
+    "use": "terrace"
+  },
+  "w1112289187": {
+    "name": "Red Barn",
+    "use": "cafe"
+  },
+  "w1113583686": {
+    "name": "Nanaba",
+    "use": "cafe"
+  },
+  "w1113583689": {
+    "name": "Suvit Auto-Check"
+  },
+  "w1115225391": {
+    "name": "Aounjai Mansion",
+    "use": "residential"
+  },
+  "w1115225397": {
+    "name": "Kenta House",
+    "use": "residential"
+  },
+  "w1115225411": {
+    "name": "Church of Unity",
+    "use": "place_of_worship",
+    "website": "https://www.facebook.com/churchofunity/"
+  },
+  "w1115225422": {
+    "name": "Baan Kanjana",
+    "use": "apartments"
+  },
+  "w1115228432": {
+    "name": "Tongkorn House",
+    "use": "house"
+  },
+  "w1115228444": {
+    "name": "Baan Namo",
+    "use": "guest_house"
+  },
+  "w1115470938": {
+    "name": "A.NA cuisine & coffee",
+    "use": "cafe",
+    "website": "https://www.facebook.com/a.na.cuisineandcoffee"
+  },
+  "w1117776698": {
+    "name": "Poonsawas",
+    "use": "house"
+  },
+  "w1117776720": {
+    "name": "Panna",
+    "use": "restaurant"
+  },
+  "w1117776765": {
+    "name": "Baan Kong",
+    "use": "house"
+  },
+  "w1123043337": {
+    "name": "Siriganya House",
+    "use": "house"
+  },
+  "w1123043343": {
+    "name": "Kiang Kham House",
+    "use": "house"
+  },
+  "w1123234637": {
+    "name": "ครัวมหาชัย",
+    "use": "restaurant"
+  },
+  "w1123332444": {
+    "name": "7-Eleven",
+    "use": "retail"
+  },
+  "w1123348593": {
+    "name": "7-Eleven",
+    "use": "retail"
+  },
+  "w1125407054": {
+    "name": "KFC",
+    "use": "fast_food"
+  },
+  "w1125805625": {
+    "name": "Browney Pet World (Pa Kor branch)"
+  },
+  "w1125805638": {
+    "name": "The Barrel"
+  },
+  "w1125805639": {
+    "name": "7-Eleven"
+  },
+  "w1126851234": {
+    "name": "Kong Wearhouse",
+    "use": "warehouse"
+  },
+  "w1126851236": {
+    "name": "Caltex",
+    "use": "fuel"
+  },
+  "w1126860987": {
+    "name": "Burmuda Coffee",
+    "use": "cafe"
+  },
+  "w1127653579": {
+    "name": "Masjid Nurul Islam Pakistan",
+    "use": "place_of_worship"
+  },
+  "w1127661760": {
+    "name": "Ruan Nalin",
+    "use": "restaurant"
+  },
+  "w1127661763": {
+    "name": "Eat Sleep Cafe and Bed",
+    "use": "hostel"
+  },
+  "w1127661764": {
+    "name": "Leelavadee",
+    "height": 4,
+    "use": "restaurant",
+    "website": "https://leelawadeechiangrai.com/"
+  },
+  "w1127661766": {
+    "name": "Rim Nam Kok Community Market",
+    "use": "marketplace"
+  },
+  "w1127661771": {
+    "name": "Yunnan Restaurant",
+    "use": "restaurant"
+  },
+  "w1127661772": {
+    "name": "De Lanna",
+    "use": "restaurant"
+  },
+  "w1127661775": {
+    "name": "The Grandiose Hotel Chiang Rai",
+    "use": "hotel",
+    "website": "https://www.thegrandiosehotel.com/"
+  },
+  "w1127708668": {
+    "name": "The Revenue Dept. (Mueang Chaingrai Bureau)",
+    "use": "government"
+  },
+  "w1127708678": {
+    "name": "Chiang Rai NT Service Center 2",
+    "use": "yes"
+  },
+  "w1127724218": {
+    "name": "Train Carriage Library",
+    "use": "library"
+  },
+  "w1157127036": {
+    "name": "Café Amazon",
+    "use": "cafe"
+  },
+  "w1157130130": {
+    "name": "7-Eleven",
+    "use": "retail"
+  },
+  "w1157130131": {
+    "name": "Food Court",
+    "use": "fast_food"
+  },
+  "w1167476721": {
+    "name": "Giffarine Chiang Rai"
+  },
+  "w1230814626": {
+    "name": "7-Eleven"
+  },
+  "w1231045489": {
+    "name": "7-Eleven"
+  },
+  "w1232063569": {
+    "name": "ตรอ.อภิสิทธิ์ ออโต้เช็ค"
+  },
+  "w1245225381": {
+    "name": "Semsikkhalai Library",
+    "use": "library"
+  },
+  "w1262529631": {
+    "name": "Punthai Coffee",
+    "use": "cafe"
+  },
+  "w1289305458": {
+    "name": "P'CAT HOUSE",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w1291733042": {
+    "name": "Buan Bua Guesthouse",
+    "use": "guest_house"
+  },
+  "w1315717120": {
+    "name": "The Chiangrai Second Church District Mission Centre",
+    "use": "community_centre"
+  },
+  "w1315717121": {
+    "name": "Phonmongkonchai Household Goods"
+  },
+  "w1330359921": {
+    "name": "Wat Huay Pla Kang Hospital",
+    "use": "hospital",
+    "website": "https://www.facebook.com/hpkhospital"
+  },
+  "w1345039209": {
+    "name": "municipal market",
+    "use": "marketplace"
+  },
+  "w1349701378": {
+    "name": "Wat Sansai Luang temple",
+    "use": "place_of_worship"
+  },
+  "w1356116149": {
+    "name": "P Mart"
+  },
+  "w1356116150": {
+    "name": "Home Sukkapan"
+  },
+  "w1357220353": {
+    "name": "Wat Huay Sai Khao",
+    "use": "place_of_worship"
+  },
+  "w1361051488": {
+    "name": "7-Eleven"
+  },
+  "w1365893960": {
+    "name": "Mini Big C"
+  },
+  "w1376968719": {
+    "name": "Kong Garden View Resort Chiang Rai",
+    "height": 7.4,
+    "use": "hotel",
+    "website": "https://kong-garden-view-resort.chiangraihotelspage.com/en/"
+  },
+  "w1425201739": {
+    "name": "Student dormitory"
+  },
+  "w1425201740": {
+    "name": "Student dormitory"
+  },
+  "w1444067063": {
+    "name": "Pirelli Big Bike Tyres"
+  },
+  "w1459701951": {
+    "name": "Lotus's go fresh"
+  },
+  "w1534910832": {
+    "name": "Crypto Cobra Sports Bar",
+    "use": "retail"
+  },
+  "w1572108585": {
+    "name": "Phra That Chom Chaeng",
+    "use": "stupa"
+  },
+  "w1586250418": {
+    "name": "Lotus Chiang Rai"
+  },
+  "r5760848": {
+    "name": "Wangcome",
+    "use": "hotel"
+  },
+  "r6824438": {
+    "name": "Inn Come Hotel"
+  },
+  "r7165837": {
+    "name": "monk college",
+    "use": "university"
+  },
+  "r11330999": {
+    "name": "Heritage Hotel",
+    "use": "apartments"
+  },
+  "r14447679": {
+    "name": "Chiang Rai City Hall",
+    "use": "townhall",
+    "website": "http://123.242.164.131/cpwp/#"
+  },
+  "r21802605": {
+    "name": "Lu Lum",
+    "use": "restaurant",
+    "website": "https://th-th.facebook.com/RanXaharHluLaCheiyngray/",
+    "wikidata": "Q141885241"
+  },
+  "w204897474": {
+    "name": "White Temple (Wat Rong Khun)"
+  }
+}

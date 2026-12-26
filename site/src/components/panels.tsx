@@ -2,10 +2,10 @@
 import { Fragment, useEffect, useState } from "react";
 import type { Picked } from "opencities/engine";
 import { nowIn, openNow, readHours } from "opencities/hours";
-import { type About, aboutBuilding } from "@/lib/about";
+import { type About, aboutBuilding, web } from "@/lib/about";
 import { type Listed, SITE } from "@/lib/brand";
 import { T, useText } from "./text";
-import { type Key, localeOf, unitsOf } from "@/lib/language";
+import { type Key, localeOf, pathOf, unitsOf } from "@/lib/language";
 import { contributePrompt, usePrompt } from "@/lib/prompts";
 import WORDS from "@/i18n/en.json";
 import { Copy, Share } from "./copy";
@@ -33,7 +33,6 @@ export const UsePanel = ({ place }: { place: Listed }) => { const text = useText
 
 const ORDER = ["year", "height", "floors", "renovated", "material"], HIDDEN = ["architect", "style"], FACTS = new Set([...ORDER, "use", "address", "elevation"]), SOME = 5;
 const words = (s: string) => s.replaceAll("_", " ");
-const web = (u?: string) => (u && /^https?:\/\//.test(u) ? u : undefined);
 
 export function PickedPanel({ picked, place, children }: { picked: Picked; place: Listed; /** How the tour is going, on the page of a landmark. */ children?: React.ReactNode }) {
   const text = useText(), { t } = text;
@@ -78,7 +77,7 @@ function Wild({ picked: { id, sight: s }, place }: { picked: Extract<Picked, { t
       <div className="grid gap-1">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0"><H>{s.name}</H></div>
-          <Share url={`${SITE}/${place.id}?building=${id}`} title={`${s.name}, ${place.name}`} />
+          <Share url={`${SITE}${pathOf(place.id)}?building=${id}`} title={`${s.name}, ${place.name}`} />
         </div>
         <p className="text-muted">{[s.names?.[language], t(`sight.${s.kind}`)].filter(Boolean).join(" · ")}</p>
       </div>
@@ -108,7 +107,7 @@ function Building({ picked: { facts: f, edit, id, at }, place }: { picked: Extra
     <ul className="grid gap-1">
       {shops.map((s, i) => (
         <li key={i} className="flex items-baseline justify-between gap-3">
-          <span className="min-w-0 wrap-anywhere">{web(s.website) ? <Out href={s.website!}>{s.name}</Out> : <span className="font-medium">{s.name}</span>}</span>
+          <span className="min-w-0 wrap-anywhere">{web(s.website) ? <Out href={web(s.website)!}>{s.name}</Out> : <span className="font-medium">{s.name}</span>}</span>
           <span className="shrink-0 text-end text-[15px] text-muted">{t(KINDS.includes(s.kind) ? (`shop.kind.${s.kind}` as Key) : "shop.kind.other")}</span>
         </li>
       ))}
@@ -120,7 +119,7 @@ function Building({ picked: { facts: f, edit, id, at }, place }: { picked: Extra
       <div className="grid gap-1">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0"><H>{name}</H></div>
-          <Share url={`${SITE}/${place.id}?building=${id}`} title={`${name}, ${place.name}`} />
+          <Share url={`${SITE}${pathOf(place.id)}?building=${id}`} title={`${name}, ${place.name}`} />
         </div>
         {under && <p className="text-muted first-letter:uppercase">{under}</p>}
         {about && !under && !edit && found !== "busy" && !said && !rows.length && <p className="text-muted">{t("known.0")}</p>}

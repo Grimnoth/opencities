@@ -1,0 +1,12 @@
+import { unmapped } from "../rio.mjs";
+import { FLOOR, taichungPieces } from "../taichung.mjs";
+
+// Taichung, with Fengyuan in its north, where `arcades` names the streets whose covered walkways show in photos on Mapillary. The map has about one building in ten there, and the city's survey has them all, with their floors. The foothills start at Fengyuan's eastern edge. `rails` raises the railway, which runs on a viaduct through the middle of town.
+export default {
+  box: [24.05, 120.5, 24.4, 120.95], outlines: taichungPieces, houses: unmapped, floors: FLOOR, mountains: true, rails: true, arcades: ["中正路", "復興路", "信義街"],
+  // January 14, 2026, had almost no clouds.
+  greenery: { day: "S2B_MSIL2A_20260114T022949_R046_T51QTG_20260114T040805", cover: "ESA_WorldCover_10m_2021_v200_N24E120", source: { name: "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium", license: "CC BY 4.0", url: "https://esa-worldcover.org/en/data-access", used: "Where there is farmland, and where wild trees stand" } },
+  // Ruanpizaixi runs through Huludun Park. The map has only its pond, so the rest follows the dark line of water in a satellite's infrared picture, through the bridges that the map does have. Remove it once OpenStreetMap has the river.
+  rivers: { lines: [{ name: "軟埤仔溪", width: 12, line: [[24.25582, 120.70962], [24.25581, 120.70979], [24.25588, 120.71013], [24.25589, 120.71041], [24.25577, 120.71104], [24.25577, 120.71128], [24.25596, 120.71195], [24.25616, 120.71293], [24.25649, 120.71372], [24.25690, 120.71443], [24.25698, 120.71467], [24.25690, 120.71636], [24.25698, 120.71675], [24.25732, 120.71754], [24.25757, 120.71793], [24.25774, 120.71809], [24.25824, 120.71839], [24.25950, 120.71950], [24.25986, 120.71990], [24.26011, 120.72011], [24.26028, 120.72034], [24.26098, 120.72160]] }], source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice", used: "The course of the river Ruanpizaixi, traced by OpenCities, green ground the map lacks, and how close trees stand, from Sentinel-2, January 14, 2026" } },
+  source: { name: "臺中市政府 (Taichung City Government), 臺中市建物GIS圖資 2025, edited by OpenCities", license: "Open Government Data License, version 1.0 (Taiwan)", url: "https://data.gov.tw/dataset/158889", used: "Buildings that OpenStreetMap doesn't have, and numbers of floors" },
+};

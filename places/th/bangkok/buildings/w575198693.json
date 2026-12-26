@@ -1,0 +1,21 @@
+{
+  "id": "w575198693",
+  "name": "Banyan Tree Residences Riverside Bangkok",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 177,
+      "source": "https://www.skyscrapercenter.com/building/banyan-tree-residences-riverside/32589",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/575198693",
+    "https://www.skyscrapercenter.com/building/banyan-tree-residences-riverside/32589"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The top five or six meters set back for machine rooms, the windows and the colors are estimated.",
+  "sections": [
+    {"outline": [[13.7327029, 100.5100359], [13.732372, 100.5102103], [13.7323459, 100.5101459], [13.7323407, 100.5100681], [13.7323694, 100.5099823], [13.7324423, 100.5099126], [13.7324945, 100.5098911], [13.7323694, 100.5096229], [13.7324814, 100.5095666]], "top": 172, "windows": "separate", "wall": "#d5cdbe", "roofColor": "#a9aaa6"},
+    {"outline": [[13.7326462, 100.5100047], [13.732408, 100.5101302], [13.7323892, 100.5100839], [13.7323854, 100.5100279], [13.7324061, 100.5099661], [13.7324586, 100.5099159], [13.7324962, 100.5099004], [13.7324061, 100.5097073], [13.7324867, 100.5096668]], "base": 172, "top": 177, "windows": "none", "wall": "#d5cdbe", "roofColor": "#9b9d9b"}
+  ]
+}

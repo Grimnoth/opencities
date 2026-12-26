@@ -24,6 +24,13 @@ test("opening hours", () => {
   assert.deepEqual(at("Mo-Fr 08:00-17:00, Sa 09:00-12:00", 5, 10), { open: true, at: 720 });
   assert.deepEqual(at("24/7", 3, 3), { open: true });
 });
+test("a shop stays open until the first gap between its hours", () => {
+  const saturday = "Sa 10:30-15:00, 15:00-16:00, 16:00-23:00";
+  assert.deepEqual(at(saturday, 5, 12), { open: true, at: 23 * 60 });
+  assert.deepEqual(at("09:00-12:00,11:00-14:00,15:00-19:00", 0, 10), { open: true, at: 14 * 60 });
+  assert.deepEqual(at("Su 20:00-02:00; Mo 02:00-04:00", 6, 22), { open: true, at: 4 * 60 });
+  assert.deepEqual(at("00:00-12:00,12:00-24:00", 0, 10), { open: true });
+});
 test("hours that aren't fully understood claim nothing", () => { for (const h of ["by appointment", "Mo-Fr 11:30+", "Mar-Oct Mo-Su 12:00-22:00", "", "off"]) assert.equal(readHours(h), null, h); });
 test("the time is the place's own", () => assert.deepEqual(nowIn("America/Chicago", new Date("2026-12-24T03:30:00Z")), [2, 21 * 60 + 30]));
 

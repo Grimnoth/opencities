@@ -1,0 +1,172 @@
+{
+ "id": "w328669358",
+ "name": "BankPlus Tower",
+ "by": "zhou-boxuan",
+ "facts": {
+  "height": {
+   "value": 146.6,
+   "source": "https://www.skyscrapercenter.com/city/new-orleans",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/328669358",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outlines are from OpenStreetMap and the heights from the 2022 laser scan. The main roof is at about 143 m in the scan. The part above it uses the published height, and its size is approximate. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     29.9504835,
+     -90.0734735
+    ],
+    [
+     29.9504969,
+     -90.0734528
+    ],
+    [
+     29.9507844,
+     -90.0733699
+    ],
+    [
+     29.9507979,
+     -90.0733802
+    ],
+    [
+     29.9508024,
+     -90.073401
+    ],
+    [
+     29.9508338,
+     -90.0733906
+    ],
+    [
+     29.9508922,
+     -90.0735565
+    ],
+    [
+     29.9510494,
+     -90.0739556
+    ],
+    [
+     29.9509416,
+     -90.0739867
+    ],
+    [
+     29.9509371,
+     -90.0739816
+    ],
+    [
+     29.9506227,
+     -90.0740697
+    ],
+    [
+     29.9506047,
+     -90.0740541
+    ]
+   ],
+   "top": 11.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9506317,
+     -90.0740541
+    ],
+    [
+     29.9505688,
+     -90.0737483
+    ],
+    [
+     29.9508293,
+     -90.0736757
+    ],
+    [
+     29.9508922,
+     -90.0739816
+    ]
+   ],
+   "top": 142.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9505464,
+     -90.0736498
+    ],
+    [
+     29.9505104,
+     -90.0734684
+    ],
+    [
+     29.9507709,
+     -90.0733958
+    ],
+    [
+     29.9508114,
+     -90.0735772
+    ]
+   ],
+   "top": 141.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.950708,
+     -90.073712
+    ],
+    [
+     29.9506856,
+     -90.0736083
+    ],
+    [
+     29.9508114,
+     -90.0735772
+    ],
+    [
+     29.9508293,
+     -90.0736757
+    ]
+   ],
+   "top": 143.0,
+   "wall": "#a9a59c",
+   "roofColor": "#b9b5ab",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     29.9507333,
+     -90.0736777
+    ],
+    [
+     29.9507221,
+     -90.0736258
+    ],
+    [
+     29.950785,
+     -90.0736103
+    ],
+    [
+     29.9507939,
+     -90.0736595
+    ]
+   ],
+   "base": 142.5,
+   "top": 146.6,
+   "wall": "#cfcfca",
+   "roofColor": "#b9b5ab",
+   "windows": "none"
+  }
+ ]
+}

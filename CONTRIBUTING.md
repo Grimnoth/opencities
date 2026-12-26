@@ -1,6 +1,6 @@
 # Contributing
 
-English | [简体中文](docs/contributing/zh.md) | [Español](docs/contributing/es.md) | [Français](docs/contributing/fr.md) | [日本語](docs/contributing/ja.md) | [Deutsch](docs/contributing/de.md) | [Português (Brasil)](docs/contributing/pt.md) | [Italiano](docs/contributing/it.md) | [한국어](docs/contributing/ko.md) | [हिन्दी](docs/contributing/hi.md) | [Polski](docs/contributing/pl.md) | [Русский](docs/contributing/ru.md) | [עברית](docs/contributing/he.md) | [Suomi](docs/contributing/fi.md) | [العربية](docs/contributing/ar.md) | [Bahasa Indonesia](docs/contributing/id.md) | [Türkçe](docs/contributing/tr.md) | [Tiếng Việt](docs/contributing/vi.md) | [नेपाली](docs/contributing/ne.md)
+English | [简体中文](docs/contributing/zh.md) | [Español](docs/contributing/es.md) | [Français](docs/contributing/fr.md) | [日本語](docs/contributing/ja.md) | [Deutsch](docs/contributing/de.md) | [Português (Brasil)](docs/contributing/pt.md) | [Italiano](docs/contributing/it.md) | [한국어](docs/contributing/ko.md) | [हिन्दी](docs/contributing/hi.md) | [Polski](docs/contributing/pl.md) | [Русский](docs/contributing/ru.md) | [עברית](docs/contributing/he.md) | [Suomi](docs/contributing/fi.md) | [العربية](docs/contributing/ar.md) | [Bahasa Indonesia](docs/contributing/id.md) | [Türkçe](docs/contributing/tr.md) | [Tiếng Việt](docs/contributing/vi.md) | [नेपाली](docs/contributing/ne.md) | [ไทย](docs/contributing/th.md)
 
 The easiest way is to let your AI do the setup. Copy a prompt from [opencities.dev](https://opencities.dev), or tell your coding agent to read [AGENTS.md](AGENTS.md). For a new city, it starts with [seven steps](AGENTS.md#add-a-city-in-seven-steps), and `npm run ready` checks the result before you send it.
 
@@ -19,6 +19,10 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 - Fix a translation, or add a language, in [`site/src/i18n`](site/src/i18n).
 
 You don't have to write facts or history. [Exa finds them live](AGENTS.md#what-a-buildings-page-says) when someone opens a building, in their language.
+
+## When we merge
+
+We merge at most 5 pull requests a day from one contributor, so everyone gets a turn. You can open more, and the rest wait for the next day.
 
 ## Maintaining a city
 

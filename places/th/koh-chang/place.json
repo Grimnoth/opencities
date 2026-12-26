@@ -1,0 +1,112 @@
+{
+  "id": "th/koh-chang",
+  "name": "Koh Chang",
+  "region": "Trat Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Parc national de Mu Ko Chang",
+      "region": "Trat"
+    },
+    "de": {
+      "name": "Nationalpark Mu Ko Chang",
+      "region": "Trat"
+    },
+    "th": {
+      "name": "อุทยานแห่งชาติหมู่เกาะช้าง",
+      "region": "จังหวัดตราด"
+    }
+  },
+  "kind": "park",
+  "center": [
+    12.07,
+    102.33
+  ],
+  "reach": 13000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Koh Chang is a protected national or major park.",
+  "osm": "relation/5625609",
+  "wikidata": "Q238906",
+  "style": "singapore",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7089,
+    "drawn": 7089,
+    "recorded": 49,
+    "floors": 134,
+    "guessed": 6906,
+    "sections": 25,
+    "bridges": 2,
+    "trees": 44731,
+    "mappedTrees": 26
+  },
+  "relief": 442,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      11.967444,
+      102.316778
+    ],
+    "facing": 20,
+    "distance": 260,
+    "rise": 0.26,
+    "lookUp": 10
+  },
+  "walk": {
+    "at": [
+      11.9679,
+      102.31622
+    ],
+    "facing": 315
+  },
+  "landmarks": [
+    {"id":"r5661081","name":"White Sand Beach","wikidata":"Q49321045","names":{"th":"หาดทรายขาว"}},
+    {"id":"w793416777","name":"Bang Bao Pier"},
+    {"id":"n7121055787","name":"Khlong Phlu Waterfall","wikidata":"Q34846668","names":{"th":"น้ำตกคลองพลู"}},
+    {"id":"w400345952","name":"Salak Phet Mangrove Trail"},
+    {"id":"w1128091355","name":"Laem Ngop Lighthouse"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    }
+  ]
+}
