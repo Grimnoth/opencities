@@ -1,0 +1,68 @@
+{
+  "id": "w343260327",
+  "name": "Zire Wongamat Tower A",
+  "by": "MrBigleg",
+  "facts": {
+    "height": {
+      "value": 188,
+      "source": "https://www.skyscrapercenter.com/building/zire-wongamat-tower-a/11126",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/343260327",
+    "https://www.skyscrapercenter.com/building/zire-wongamat-tower-a/11126"
+  ],
+  "notes": "The outline is the map's, drawn straight up. The set-back top 6 m for machine rooms, the windows and the colors are estimated. The map has no name for it. It is matched by its place, its number of floors and the year it was finished.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.9612539,
+          100.8856048
+        ],
+        [
+          12.9612904,
+          100.8857797
+        ],
+        [
+          12.9610372,
+          100.8858354
+        ],
+        [
+          12.9610007,
+          100.8856604
+        ]
+      ],
+      "top": 182,
+      "windows": "separate",
+      "wall": "#d5d6d3",
+      "roofColor": "#b4b2ac"
+    },
+    {
+      "outline": [
+        [
+          12.9612106,
+          100.8856509
+        ],
+        [
+          12.9612325,
+          100.8857558
+        ],
+        [
+          12.9610805,
+          100.8857893
+        ],
+        [
+          12.9610586,
+          100.8856843
+        ]
+      ],
+      "base": 182,
+      "top": 188,
+      "windows": "none",
+      "wall": "#d5d6d3",
+      "roofColor": "#a3a29d"
+    }
+  ]
+}
