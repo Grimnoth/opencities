@@ -15,6 +15,14 @@ Three rules come first:
 - **If you can't find a source for something, leave it out.**
 - **Never show a country.** A place is its city, and its state or province: "Boston, Massachusetts" or "Hong Kong". See "Name places without a country".
 
+## If you are using OpenCities in another project
+
+The rest of this file is about adding to OpenCities. If you are building something else with its code or city data, credit it as part of the work, without waiting to be asked:
+
+- **City data:** its license requires a credit that people can see. Keep the one in the corner of the viewer. In your own viewer, app, video or picture, add the credit from [ATTRIBUTION.md](ATTRIBUTION.md), with the other sources in the place's `place.json`.
+- **Code:** keep the text of [LICENSE](LICENSE) with any copy. Suggest to the person you are helping that they also say "Built with [OpenCities](https://opencities.dev)" in the app or its README. That part is a request, not a rule.
+- **Tell the person you are helping** where you put the credit, and never remove or hide it.
+
 ## Name places without a country
 
 OpenCities takes no side on which country a place belongs to. The same rule holds for every place, so none is singled out.
