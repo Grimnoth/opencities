@@ -22,6 +22,7 @@ import { heightOf, isRuin, number, ROOFS, rowOf, solemn, STONE, underside } from
 import { cut, slits, piecesOf, roofRow, sharedWalls } from "./mansard.mjs";
 import { cornersOf, coverOf, heightsAlong, heldBy, isOpen, placeModel, replacedBy, roadsOver } from "./models.mjs";
 import { clip, clipLine, join, landFrom } from "./shapes.mjs";
+import { distantCoast } from "./shapes.mjs";
 import { asAccess } from "./ways.mjs";
 
 /** Most green areas a map can hold before it opens too slowly. London has 9,800, and Warsaw's mappers drew every lawn, 32,000 in all. */
@@ -51,6 +52,8 @@ export const halfOf = (reach) => Math.round(reach * 1.05);
 
 /** How much further than the map the coastline is drawn. */
 const BEYOND = 2;
+/** Half meters that the coastline beyond the edge may be off by. */
+const ROUGH = 12;
 
 /** Everything a place is made from, asked of the free service, or read from a downloaded `extract` when there is one. */
 export async function readMap(center, reach, kind, { trees = true, extract, lush = false, leafy = false, access = false } = {}) {
@@ -227,7 +230,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   const holes = (e) => (e.type === "way" ? [] : join(e.members.filter((m) => m.type === "way" && m.role === "inner").map((m) => line(m.geometry)))).filter((c) => c.length > 3).map((c) => c.slice(0, -1));
   const idOf = (e) => e.type[0] + e.id;
 
-  const coasts = map.ground.filter((e) => e.tags?.natural === "coastline").map((e) => line(e.geometry)), land = landFrom(coasts, map.beyond ? h * BEYOND : h);
+  const coasts = map.ground.filter((e) => e.tags?.natural === "coastline").map((e) => line(e.geometry)), shore = landFrom(coasts, map.beyond ? h * BEYOND : h);
+  const land = shore && map.beyond ? distantCoast(shore, h, ROUGH) : shore;
   // A mountain city by the sea. Past what the download holds of the coast, the heights alone say where the sea is.
   const craggy = Boolean(beyond), shores = beyond && map.beyond && land?.map((r) => [boxOf(r), insideOf(r)]);
   if (shores?.length) beyond = sinkSea(beyond, hills.low, (q) => (Math.max(...q.map(Math.abs)) > h * BEYOND ? null : shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q))));
