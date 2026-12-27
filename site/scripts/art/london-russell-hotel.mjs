@@ -75,7 +75,7 @@ await landmark((d) => {
 
   // ---------- The two side fronts ----------
   const run = (f, from, to, parts) => { const total = parts.reduce((s, p) => s + p[1], 0), z = (to - from) / total; let u = from; for (const [kind, w] of parts) { const a = u, b = (u += w * z), c = (a + b) / 2; if (kind === "bay") part(f, a, b, { at: [a + 1.1, b - 1.1], bay: c, peak: [c, (b - a) / 2 - 0.2] }); else { const n = kind === "wide" ? 3 : 2; part(f, a, b, { at: bays(a + 0.3, b - 0.3, n), peak: [c, (b - a) / 2 - 0.7] }); } } };
-  const S = side(SW, SE), N1 = side(NN, NW), N2 = side(NE, NN); run(S, 1.4, S.long - 2.4, [["wide", 8.6], ["bay", 9.2], ["wide", 8.4], ["bay", 9.2], ["two", 6]]); run(N1, 0, N1.long - 1.4, [["wide", 9]]); run(N2, 1, N2.long, [["two", 6], ["bay", 9.2], ["wide", 8.6], ["bay", 9.2]]);
+  const S = side(SW, SE), N1 = side(NN, NW), N2 = side(NE, NN); run(S, 1.4, S.long - 2.4, [["wide", 8.6], ["bay", 9.2], ["wide", 8.4], ["bay", 9.2], ["two", 6]]); run(N1, 0, N1.long - 1.4, [["wide", 9]]); run(N2, 0, N2.long, [["two", 6], ["bay", 9.2], ["wide", 8.6], ["bay", 9.2]]);
   for (const [f, us] of [[S, [10, 18.6, 27.5]], [N2, [8, 17, 26]]]) for (const u of us) stack(...f.plan(u, -1.8), 1.3, 1.9, 61);
   // Corner towers.
   for (const [u, v] of [NW, SW]) { const c = [u + 1, v - Math.sign(v) * 1], p = arc(c, 2.35, 22.5, 337.5, 7); turret(p, [0, 1, 2, 3, 4, 5, 6, 7], 55.8, 2.3, 2.2, { centre: c }); }
