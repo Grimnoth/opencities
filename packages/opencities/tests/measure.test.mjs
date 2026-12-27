@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { area } from "../src/builder/geo.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
 import { cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
+import { unscanned } from "../src/builder/measure.mjs";
 import { depthOf, EMPTY, fillScan, LOFTY, pickScans, withHigh } from "../src/builder/scan.mjs";
 import { color } from "../src/builder/sections.mjs";
 
@@ -208,4 +209,12 @@ test("a scan that fills gaps keeps the few roofs it marks", () => {
   assert.deepEqual([...roofsOf({ roof, other })], [60, 80, EMPTY, 40]);
   // A scan that marks none gives its highest points, as before.
   assert.deepEqual([...roofsOf({ roof: new Int16Array(4).fill(EMPTY), other })], [...other]);
+});
+
+test("trees stay where the scan holds nothing, such as past the city's border", () => {
+  const n = 128, half = 64, empty = () => new Int16Array(n * n).fill(-32768), scan = { n, half, ground: empty(), plant: empty(), roof: empty() };
+  // The scan covers the west only.
+  for (let r = 0; r < n; r++) for (let c = 0; c < half; c++) scan.ground[r * n + c] = 50;
+  const old = Buffer.from(new Int16Array([-60, 10, 80, 60, 10, 90, 100, -100, 70]).buffer);
+  assert.deepEqual(unscanned(scan, old), [60, 10, 90, 100, -100, 70]);
 });
