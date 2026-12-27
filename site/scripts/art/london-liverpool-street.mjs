@@ -2,9 +2,11 @@
 //   node site/scripts/art/london-liverpool-street.mjs places/gb/london
 // Plan and heights: the Environment Agency's laser scan. The ironwork is estimated. See SOURCES.md in the place's folder.
 import { M, bays, box, landmark, mix, side } from "./london-kit.mjs";
+import { pave } from "./london-floors.mjs";
 
 // The real platforms lie about 3 meters below the street, but the map's ground can't dip that much, so the floor is a little higher here.
 const ZERO = 10.84, LOW = 9.5, TRACK = 12.7, DECK = 13.6;
+const PLACE = { at: [51.518614, -0.081496], turn: 71, zero: ZERO }, PLATFORMS = [[43.2, 50], [27, 33], [12, 20], [-4.8, 3.6], [-24, -14], [-37, -33], [-43, -40]]; // The platforms, from one side to the other.
 const B = { ...M, iron: "metal #d9d4c4", dark: "metal #4a5660", roof: "metal #7d868a", glass: "glass #414c54", sky: "metal #b3b1a8", floor: "lamp #cfc6b3", bed: "stone #6e6a64", brick: "brick #b39a6c", red: "brick #9c5a45", trim: "stone #d6cbb0", rail: "metal #55504b", plain: "brick #b5a27c" };
 const { sqrt, max, min, abs, cos, sin, PI } = Math;
 const WEST = 50.2, EAST = -46, NORTH = 113.6, OLD = -14.9, SOUTH = -106.5, BAY = (NORTH - OLD) / 14; // The old shed runs from OLD to NORTH.
@@ -63,16 +65,25 @@ await landmark((d) => {
 
   // ---------- Tracks and platforms ----------
   k.lid(B.bed, box(-76, NORTH, EAST, WEST), TRACK); { const f = side([NORTH, EAST], [NORTH, WEST]); k.pane(B.bed, f, 0, f.long, LOW, TRACK, 0); }
-  for (const [a, b] of [[43.2, 50], [27, 33], [12, 20], [-4.8, 3.6], [-24, -14], [-37, -33], [-43, -40]]) { d.box(B.floor, -76.5, 107, a, b, TRACK - 1, DECK); for (const v of [a + 0.35, b - 0.35]) d.box(B.white, -76, 107, v - 0.06, v + 0.06, DECK, DECK + 0.02); for (let u = -68; u < 106; u += 18) light(u - 2.4, u + 2.4, (a + b) / 2 - 0.2, (a + b) / 2 + 0.2, 18.4); }
+  for (const [a, b] of PLATFORMS) { d.box(B.floor, -76.5, 107, a, b, TRACK - 1, DECK); for (const v of [a + 0.35, b - 0.35]) d.box(B.white, -76, 107, v - 0.06, v + 0.06, DECK, DECK + 0.02); for (let u = -68; u < 106; u += 18) light(u - 2.4, u + 2.4, (a + b) / 2 - 0.2, (a + b) / 2 + 0.2, 18.4); }
   for (const c of [40.8, 35.4, 25, 21.9, 10, 5.6, -7, -11.7, -26.3, -30.8, -38.5, -44.6]) for (const g of [-0.72, 0.72]) d.box(B.rail, -74, NORTH, c + g - 0.05, c + g + 0.05, TRACK, TRACK + 0.16);
 
   // ---------- 1985 to 1992: the hall in front of the platforms and the ends toward the streets, all plain ----------
-  { const hall = [[SOUTH, -66], [-76, -66], [-76, WEST], [SOUTH, WEST]]; k.lid(B.floor, hall, DECK); for (let u = -100; u < -78; u += 9) for (let v = -40; v < 48; v += 12) light(u - 1.2, u + 1.2, v - 0.25, v + 0.25, 24);
+  { const hall = [[SOUTH, -66], [-76, -66], [-76, WEST], [SOUTH, WEST]]; k.lid(B.floor, hall, DECK); k.lid(B.floor, box(-119, SOUTH, 36.4, 44.4), DECK); for (let u = -100; u < -78; u += 9) for (let v = -40; v < 48; v += 12) light(u - 1.2, u + 1.2, v - 0.25, v + 0.25, 24);
     for (let j = 1; j <= 7; j++) for (const v of COLUMNS) d.box(B.iron, OLD - j * BAY - 0.25, OLD - j * BAY + 0.25, v - 0.25, v + 0.25, TRACK, 26.6); for (const v of COLUMNS) d.box(B.iron, SOUTH + 6, OLD, v - 0.2, v + 0.2, 24.6, 25.3);
     const both = (a, b, y0, y1, m = B.plain) => { for (const f of [side(a, b), side(b, a)]) k.pane(m, f, 0, f.long, y0, y1, 0.2); cap(a, b, 0.2, y1); }; both([OLD, WEST - 0.2], [SOUTH, WEST - 0.2], LOW, 27.6); both([-75, -66], [-75, EAST], LOW, 27.8); both([SOUTH, -66], [-75, -66], 20, 28); both([-75, EAST], [OLD, EAST], LOW, 27.6); both([SOUTH, WEST], [SOUTH, 45], LOW, 27.4); both([SOUTH, 36], [SOUTH, 21], LOW, 27.4); both([SOUTH, 45], [SOUTH, 36], 20, 27.4, B.glass); both([SOUTH, 21], [SOUTH, -66], LOW, 27.4);
     for (const v of [WEST + 0.05, -66]) for (const f of [side([CROSS[1] + ARM, v], [CROSS[1] - ARM, v]), side([CROSS[1] - ARM, v], [CROSS[1] + ARM, v])]) k.slab(B.glass, f, [[0, 26.5], [2 * ARM, 26.5], [2 * ARM, 29.3], [ARM, 33.2], [0, 29.3]], 0, 0.06);
     for (const c of NAVES) for (const f of [side([SOUTH + 6, c + HALF], [SOUTH + 6, c - HALF]), side([SOUTH + 6, c - HALF], [SOUTH + 6, c + HALF])]) k.slab(B.glass, f, [[0, 25.2], [2 * HALF, 25.2], [2 * HALF, 28.3], [HALF, 33.2], [0, 28.3]], 0, 0.06); for (const c of NAVES) skin(B.roof, [SOUTH, c - HALF, 27.4], [SOUTH + 6, c - HALF, 27.4], [SOUTH + 6, c + HALF, 27.4], [SOUTH, c + HALF, 27.4]);
     for (const [a, b] of [[31.2, 36.4], [44.4, 49.4]]) { d.prism(B.plain, B.lead, box(-120, -114.6, a, b), LOW, 23.4); d.box(B.trim, -120.2, -114.4, a - 0.2, b + 0.2, 23.4, 23.9); } d.box(B.sky, -124, SOUTH, 36.4, 44.4, 19.4, 19.8); d.prism(B.plain, B.lead, [[-114.6, 21], [SOUTH, 21], [SOUTH, 36.4], [-114.6, 36.4]], LOW, 24.4); }
 }, {
-  zero: ZERO, turn: 71, building: "w4959629", id: "liverpool-street-station", name: "London Liverpool Street", at: [51.518614, -0.081496], ways: [[6.5, 5, [-128, 40.4], [-100, 40.4]]], notes: "Plan and heights are from the Environment Agency's laser scan. The ironwork, the brick bays and their colors are estimated, with fewer bars than the real roof. The hall in front of the platforms and the entrances from 1985 to 1992 are plain on purpose. The platforms are about 2.5 meters higher than the real ones, because the map's ground can't dip that far. Trains, signs, shops and the balcony are left out.",
+  ...PLACE, building: "w4959629", id: "liverpool-street-station", name: "London Liverpool Street",
+  // The first gate that holds someone decides, and it stops them at its sides. So each one begins where the next one in the list stops people: the way in from the south, the platforms off the hall, the hall to its open east end, and last the part of the hall and the platforms by the west wall.
+  ways: [[6.5, 6, [-128, 40.4], [-105.65, 40.4]], ...[[23.4, 7.8], [7.8, -9.4], [-9.4, -28.5], [-28.5, -45.3]].map(([a, b]) => [a - b, 8, [-78.35, (a + b) / 2], [NORTH + 1, (a + b) / 2]]), [28, 8, [-92, 23.75], [-92, -68]], [26.1, 8, [-105.65, 36.45], [NORTH + 1, 36.45]]],
+  notes: "Plan and heights are from the Environment Agency's laser scan. The ironwork, the brick bays and their colors are estimated, with fewer bars than the real roof. The hall in front of the platforms and the entrances from 1985 to 1992 are plain on purpose. The platforms are about 2.5 meters higher than the real ones, because the map's ground can't dip that far. Trains, signs, shops and the balcony are left out.",
 });
+
+// Where people walk: the way in, the hall, the platforms, and the tracks between them.
+if (process.argv[2] && process.argv[2] !== "--save") {
+  const flat = (a, b, v, w, h) => [w, [a, v, h], [b, v, h]], rows = (n, w) => Array.from({ length: n }, (_, i) => WEST - w * (i + 0.5));
+  pave(process.argv[2], PLACE, [flat(-117, -104, 40.4, 8, DECK), ...rows(14, 8).map((v) => flat(SOUTH + 4, -79, v, 9, DECK)), ...PLATFORMS.map(([a, b]) => flat(-79, 105, (a + b) / 2, b - a, DECK)), ...rows(12, 8).map((v) => flat(-72, NORTH - 4, v, 9, TRACK))]);
+}

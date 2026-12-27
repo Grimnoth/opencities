@@ -2,11 +2,13 @@
 //   node site/scripts/art/london-leadenhall-market.mjs places/gb/london
 // Plan and heights: the Environment Agency's laser scan. Fronts and insides: photos on Wikimedia Commons, named in SOURCES.md in the place's folder.
 import { M, around, bays, box, grow, landmark, mix, moved, side } from "./london-kit.mjs";
+import { groundUnder, pave } from "./london-floors.mjs";
 
-const ZERO = 16.88, LOW = 15.5, STREET = 17.62, HEAD = 23.2, BEAM = 24.8; // The map's ground, the foot of the walls, the paving, the columns' tops, and the ledge the roofs rise from.
+const ZERO = 16.88, LOW = 15.5, STREET = 17.3, HEAD = 23.2, BEAM = 24.8; // The map's ground, the foot of the walls, the paving, the columns' tops, and the ledge the roofs rise from.
 const B = { ...M, stone: "stone #cdbf9f", trim: "stone #d9cdb1", brick: "brick #a34f3a", slate: "slate #666b70", red: "paint #7a2328", cream: "paint #eadfba", gold: "gold #c9a04a", blue: "paint #27345c", green: "metal #3c7f78", sky: "metal #a3b3b4", silver: "metal #b9bdbd", floor: "lamp #a39a8c", glow: "lamp #f3cf8c" };
 const { cos, sin, PI, hypot, max, min, round } = Math;
 const C = [9.1, -3.1], HALF = 4.1; // The middle of the crossing, and half the width of a covered street.
+const PLACE = { at: [51.512729, -0.083569], turn: 75.32, zero: ZERO }, ground = groundUnder(PLACE), EDGE = 0.06; // The paving is level inside, and slopes down to the map's ground at each way in.
 
 await landmark((d) => {
   const { k } = d;
@@ -16,8 +18,8 @@ await landmark((d) => {
   const post = (f, u, e = 0.12, beast = true) => { const [x, y] = f.plan(u, e); k.block(B.stone, f, u - 0.36, u + 0.36, LOW, 18.3, e - 0.36, e + 0.36); k.turned(B.cream, x, y, [[0.33, 18.3], [0.28, 18.45], [0.27, 20], [0.31, 20.1]], 12); k.turned(B.red, x, y, [[0.27, 20.1], [0.24, 22.5]], 12); for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * PI; d.bar(i % 2 ? B.gold : B.red, [x + 0.27 * cos(a), y + 0.27 * sin(a), 20.15], [x + 0.245 * cos(a), y + 0.245 * sin(a), 22.45], 0.025, 0.03); } k.turned(B.gold, x, y, [[0.25, 22.45], [0.3, 22.6], [0.26, 22.75], [0.44, 23.1]], 10); k.block(B.red, f, u - 0.45, u + 0.45, 23.1, HEAD + 0.05, e - 0.45, e + 0.45); if (beast) dragon(f, u, e + 0.05, HEAD + 0.05); };
   /** A row of shops: glass and dark red wood below, a gilded sign, small sash windows above, and a ledge under the roof. */
   const shops = (f, { top = 28.4, n = max(1, round(f.long / 4.1)), posts = true, ends = [true, true] } = {}) => {
-    const w = f.long / n, holes = []; for (let i = 0; i < n; i++) { const c = (i + 0.5) * w; holes.push(d.hole(f, c, w - 1, 18.15, 20.85, { cols: max(2, round(w * 0.8)), rows: 2, deep: 0.15, fill: (g) => d.sash(g, max(2, round(w * 0.8)), 2, { m: B.red, bar: 0.08, edge: 0.12, glass: i % 3 ? B.glass : B.glow }) })); const m = max(1, round((w - 0.8) / 1.15)); for (const u of bays(c - w / 2 + 0.45, c + w / 2 - 0.45, m)) holes.push(d.hole(f, u, 0.85, 22.05, 23.75, { cols: 2, rows: 3, deep: 0.12 })); }
-    k.wall(B.red, f, 0, f.long, LOW, BEAM, 0, holes); k.wall(B.cream, f, 0, f.long, BEAM, top, -0.05, []); d.band(f, 0, f.long, 20.95, 21.65, 0.16, B.red); for (let i = 0; i < n; i++) { const c = (i + 0.5) * w; k.block(B.gold, f, c - w * 0.3, c + w * 0.3, 21.16, 21.42, 0.16, 0.19); } d.band(f, 0, f.long, 21.65, 21.8, 0.26, B.gold); d.band(f, 0, f.long, 21.8, 21.95, 0.2, B.cream); d.band(f, 0, f.long, 23.95, 24.1, 0.1, B.gold); d.cornice(f, 0, f.long, BEAM + 0.05, { out: 0.45, h: 0.6, teeth: 0.36, m: B.cream }); d.band(f, 0, f.long, BEAM + 0.05, BEAM + 0.2, 0.5, B.red); k.block(B.stone, f, 0, f.long, LOW, 18, 0, 0.1);
+    const w = f.long / n, holes = []; for (let i = 0; i < n; i++) { const c = (i + 0.5) * w; holes.push(d.hole(f, c, w - 1, 17.8, 20.85, { cols: max(2, round(w * 0.8)), rows: 2, deep: 0.15, fill: (g) => d.sash(g, max(2, round(w * 0.8)), 2, { m: B.red, bar: 0.08, edge: 0.12, glass: i % 3 ? B.glass : B.glow }) })); const m = max(1, round((w - 0.8) / 1.15)); for (const u of bays(c - w / 2 + 0.45, c + w / 2 - 0.45, m)) holes.push(d.hole(f, u, 0.85, 22.05, 23.75, { cols: 2, rows: 3, deep: 0.12 })); }
+    k.wall(B.red, f, 0, f.long, LOW, BEAM, 0, holes); k.wall(B.cream, f, 0, f.long, BEAM, top, -0.05, []); d.band(f, 0, f.long, 20.95, 21.65, 0.16, B.red); for (let i = 0; i < n; i++) { const c = (i + 0.5) * w; k.block(B.gold, f, c - w * 0.3, c + w * 0.3, 21.16, 21.42, 0.16, 0.19); } d.band(f, 0, f.long, 21.65, 21.8, 0.26, B.gold); d.band(f, 0, f.long, 21.8, 21.95, 0.2, B.cream); d.band(f, 0, f.long, 23.95, 24.1, 0.1, B.gold); d.cornice(f, 0, f.long, BEAM + 0.05, { out: 0.45, h: 0.6, teeth: 0.36, m: B.cream }); d.band(f, 0, f.long, BEAM + 0.05, BEAM + 0.2, 0.5, B.red); k.block(B.stone, f, 0, f.long, LOW, 17.65, 0, 0.1);
     if (posts) for (let i = 0; i <= n; i++) { if ((i === 0 && !ends[0]) || (i === n && !ends[1])) continue; post(f, min(f.long - 0.4, max(0.4, i * w))); }
   };
   /** A curved roof over a street, from one spot to another: glass outside, cream ribs and boards inside. */
@@ -54,7 +56,9 @@ await landmark((d) => {
   const [cu, cv] = C, U0 = cu - HALF, U1 = cu + HALF, V0 = cv - HALF, V1 = cv + HALF, K = 2.7; // K is how far the corners are cut.
   const cnr = { sw: [[U0 - K, V1], [U0, V1 + K]], nw: [[U1, V1 + K], [U1 + K, V1]], ne: [[U1 + K, V0], [U1, V0 - K]], se: [[U0, V0 - K], [U0 - K, V0]] };
   const E0 = [-1.7, -32.6], E1 = [6.7, -32.6], top = 28.6;
-  const paving = [[-18.6, V0], cnr.se[1], cnr.se[0], E0, E1, cnr.ne[1], cnr.ne[0], [18.5, V0], [18.5, V1], cnr.nw[1], cnr.nw[0], [U1, 53], [U0, 53], cnr.sw[1], cnr.sw[0], [-18.6, V1]]; k.lid(B.floor, paving, STREET + 0.05);
+  const inner = [[-10, V0], cnr.se[1], cnr.se[0], [mix(cnr.se[0][0], E0[0], 0.65), mix(cnr.se[0][1], E0[1], 0.65)], [mix(cnr.ne[1][0], E1[0], 0.65), mix(cnr.ne[1][1], E1[1], 0.65)], cnr.ne[1], cnr.ne[0], cnr.nw[1], cnr.nw[0], [U1, 45], [U0, 45], cnr.sw[1], cnr.sw[0], [-10, V1]]; k.lid(B.floor, inner, STREET);
+  // The slopes: two corners inside, then the two at the way in, all counterclockwise.
+  for (const [a, b, c, e] of [[[U1, 45], [U1, 53.4], [U0, 53.4], [U0, 45]], [cnr.ne[0], [19.4, V0], [19.4, V1], cnr.nw[1]], [[-10, V1], [-19.4, V1], [-19.4, V0], [-10, V0]], [inner[3], [E0[0] - 0.2, -33.8], [E1[0] + 0.2, -33.8], inner[4]]]) { const p = ([u, v], z) => [u, z, -v], low = (q) => p(q, ground(...q) + EDGE); k.s.quad(B.floor, p(a, STREET), low(b), low(c), p(e, STREET)); }
   // Shop fronts. 
   shop([U0, 52.6], cnr.sw[1], { top, ends: [true, false] }); shop(cnr.nw[0], [U1, 52.6], { top, ends: [false, true] }); shop(cnr.sw[0], [-18.4, V1], { top, ends: [false, true] }); shop([-18.4, V0], cnr.se[1], { top, ends: [true, false] }); shop(cnr.se[0], E0, { top, ends: [false, true] }); shop(E1, cnr.ne[1], { top, ends: [true, false] }); shop(cnr.ne[0], [18.3, V0], { top, n: 1, posts: false }); shop([18.3, V1], cnr.nw[1], { top, n: 1, posts: false });
   for (const [a, b] of [[cnr.sw[1], cnr.sw[0]], [cnr.se[1], cnr.se[0]], [cnr.ne[1], cnr.ne[0]], [cnr.nw[1], cnr.nw[0]]]) { const f = side(b, a); shops(f, { top: 27, n: 1 }); k.hoop(B.red, f, [f.long / 2, 25.75], [[0.72, 0], [0.72, 0.16], [0.52, 0.16], [0.52, 0.05]], 18); k.hoop(B.glass, f, [f.long / 2, 25.75], [[0.53, 0.06], [0.01, 0.06]], 18); }
@@ -90,8 +94,11 @@ await landmark((d) => {
   block([[-18.7, V0], [-18.7, -33.4], [-2.2, -33.4], E0, cnr.se[0], cnr.se[1]], [3, 4, 5], top, { ridge: 0.1, inset: 0.3 }); for (const [u0, u1, v0, v1] of [[-18.3, -8.8, -21.3, -7.5], [-6.3, 2.2, -21.3, -8.6], [-18.3, -8.8, -33, -23.9], [-8, -1.6, -33, -23.9]]) d.ridged(B.slate, u0, u1, v0, v1, 28.7, 32.2, { along: "v", hip: 2.4, cap: B.lead });
   block([[-22.9, -37.6], [-18.7, -37.6], [-18.7, -7.6], [-22.9, -7.6]], [1], 28, { ridge: 1.1, inset: 1.4 }); block([[-18.7, -38], [-3, -38], [-3, -33.4], [-18.7, -33.4]], [0, 2, 3], 27.2, { ridge: 0.7, inset: 1.2 }); block([[-15.2, -46.5], [-6.8, -54], [-2.4, -55.6], [-1.1, -51.6], [-1, -38], [-19, -38.2], [-20.6, -40.7]], [], 27.2, { ridge: 2.6, inset: 3 });
 }, {
-  zero: ZERO, turn: 75.32, building: "w143113935", id: "leadenhall-market", name: "Leadenhall Market", at: [51.512729, -0.083569], 
+  ...PLACE, building: "w143113935", id: "leadenhall-market", name: "Leadenhall Market",
   // The arms come before the crossing, and the side arms end where a walker in the crossing is stopped, so people can turn there.
   ways: [[7, 6.5, [9.1, 56], [9.1, 0.4]], [7, 6.5, [9.1, -6.6], [9.1, -9]], [6.6, 6.5, [9.1, -9], [2.4, -36.5]], [7, 6.5, [-21, -3.1], [5.95, -3.1]], [7, 6.5, [21.5, -3.1], [12.25, -3.1]], [7, 6.5, [9.1, 0.4], [9.1, -6.6]]],
   notes: "Plan and heights are from the Environment Agency's laser scan. The north front, the crossing and the shops are estimated from photos. The other fronts repeat the north one, the shop fronts are alike along every street, and the dragons are simple shapes. The small side passages are closed.",
 });
+
+// Where people walk: from Gracechurch Street to Lime Street, and the two side arms.
+if (process.argv[2] && process.argv[2] !== "--save") { const low = (u, v) => [u, v, ground(u, v) + EDGE], [cu, cv] = C; pave(process.argv[2], PLACE, [[2 * HALF, low(cu, 53.4), [cu, 45, STREET], [cu, -9.9, STREET], [4.5, -24.7, STREET], low(2.5, -33.8)], [2 * HALF, low(-19.4, cv), [-10, cv, STREET], [15.9, cv, STREET], low(19.4, cv)]]); }
