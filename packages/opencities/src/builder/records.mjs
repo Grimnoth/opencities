@@ -24,6 +24,9 @@ export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 /** Whether this city's summits are raised to the heights on the map, as a park's are. */
 export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks);
 
+/** Whether only the buildings inside this city's border are drawn, for a wide map whose neighboring towns would take their places. The ground goes on past the border, where the photo is blurred. */
+export const onlyOwn = (center) => Boolean(cityAt(center)?.own);
+
 /** How far apart this city's ground heights are, in meters, where a cliff needs them closer than usual. */
 export const groundStep = (center) => cityAt(center)?.step ?? null;
 

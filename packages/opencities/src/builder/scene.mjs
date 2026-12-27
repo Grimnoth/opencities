@@ -217,6 +217,17 @@ export function includeCompleted(map, ids) {
   }
 }
 
+/** Keeps only the buildings and sections whose middle is inside a city's border, whose `rings` are lists of [lat, lon]. A second ring inside the first is a hole. */
+export function keepInside(map, rings) {
+  const lines = rings.map((r) => insideOf(r.map(([lat, lon]) => [lon, lat]), 0.002));
+  const here = (b) => {
+    const line = (b.geometry ?? b.members?.find((m) => m.role === "outer")?.geometry ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
+    return line.length > 0 && lines.filter((on) => on(middle(line))).length % 2 === 1;
+  };
+  map.buildings = map.buildings.filter(here);
+  map.parts = map.parts.filter(here);
+}
+
 /** Whether a building's sections leave out its tall part, as where only the low wings of a hospital tower are drawn. The map then records it far taller than any section, and some of its ground has none. */
 export const unfinished = (b, sections, share) => Boolean(b.how) && share < 0.9 && b.height > 15 && b.height > Math.max(...sections.map((m) => m.top)) * 1.6;
 

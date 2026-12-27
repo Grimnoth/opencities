@@ -103,6 +103,11 @@ async function create(query) {
   if (old?.completed?.length) includeCompleted(map, old.completed.map((c) => c.id));
   // Towers the map draws before they are finished, listed by hand in place.json.
   if (old?.unfinished) leaveOut(map, old.unfinished.map((u) => u.id));
+  // Only the city's own buildings, on a wide map whose neighbors would take their places.
+  const { onlyOwn } = await import("../src/builder/records.mjs"), { borderOf } = await import("../src/builder/places.mjs"), { keepInside } = await import("../src/builder/scene.mjs");
+  const border = onlyOwn(center) ? (await borderOf(place.osm, { center, reach }))?.rings : null;
+  if (onlyOwn(center) && !border) throw new Error(`OpenStreetMap has no border for ${place.name}, which its buildings are chosen by.`);
+  if (border) { const all = map.buildings.length; keepInside(map, border); say(`Left out ${all - map.buildings.length} buildings outside ${place.name}.`); }
   if (maybe) rule = qualifies({ ...place, colleges: collegesIn(map.ground) });
   if (!rule.ok && !values.approved) throw new Error(rule.why);
   say(rule.ok ? rule.why : `Approved in ${values.approved}.`);
@@ -150,7 +155,7 @@ async function create(query) {
   const within = (rings) => { const all = (rings ?? []).map((r) => { const ring = Array.from({ length: r.length / 2 }, (_, i) => [r[i * 2], r[i * 2 + 1]]), xs = ring.map((q) => q[0]), ys = ring.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), insideOf(ring)]; }); return (q) => all.some(([a, b, c, d, on]) => q[0] >= a && q[1] >= b && q[0] <= c && q[1] <= d && on(q)); }, onLand = within(scene.land), wooded = within(scene.green);
   let photos = same ? old.photos : null;
   const paths = same || !aerial?.paths ? [] : await aerial.paths(center, reach * 1.05).catch((e) => (say(`Paths couldn't be read, so the photos show them as they are: ${e.message}`), []));
-  if (!same && aerial) photos = await photosFor(center, reach, folder, { ...photo, country: photoKey(place.code, center), beyond, onLand, wooded, roads: scene.roads, paths }).catch((e) => (say(`No aerial photo: ${e.message}`), null));
+  if (!same && aerial) photos = await photosFor(center, reach, folder, { ...photo, country: photoKey(place.code, center), beyond, onLand, wooded, roads: scene.roads, paths, border }).catch((e) => (say(`No aerial photo: ${e.message}`), null));
   const names = old?.names ?? (await namesOf(place.osm).catch(() => null));
   const today = new Date().toISOString().slice(0, 10);
   const about = {

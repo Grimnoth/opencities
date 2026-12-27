@@ -94,5 +94,7 @@ async function turkuPhoto(box, size) {
 
 export const TURKU_PHOTO = {
   box: TURKU, read: turkuPhoto,
+  // By reach alone, the photos of so wide a map are too coarse for its streets, and its middle one is hardly sharper than its widest. So the sharpest shows less, the first two get more pixels, and all three are packed tighter.
+  plan: (reach) => ({ widths: [1200, Math.min(5000, reach * 0.52), reach * 1.05].map(Math.round), sizes: [3072, 4096, 3584], small: [1024, 2048, 2048], quality: [45, 45, 38] }),
   source: { name: "City of Turku, true orthophoto 2022 (Turun ilmakuva 2022), with the regional orthophotos 2023 and 2018 (Turun seudun ilmakuva) at the edges", license: "CC BY 4.0", url: "https://avoindata.suomi.fi/data/en_GB/dataset/turun-ilmakuva-2022" },
 };

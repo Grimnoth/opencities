@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { METERS } from "../src/builder/geo.mjs";
-import { fromGk23, gk23, layered, missing, placer, tilesAround, TURKU_SCAN } from "../src/builder/turku.mjs";
+import { fromGk23, gk23, layered, missing, placer, tilesAround, TURKU_PHOTO, TURKU_SCAN } from "../src/builder/turku.mjs";
 
 test("Finland's grid agrees with PROJ, there and back", () => {
   // EPSG:4258 to EPSG:3877, worked out with pyproj.
@@ -42,4 +42,9 @@ test("a photo is laid over the next one only where it has gaps, and nothing is f
   const out = await layered(["half", "below", "last"], read, size), at = (x, y) => out[(y * size + x) * 3];
   assert.ok([0, 5, 15].every((x) => at(x, 20) === 160) && at(20, 20) === 90);
   assert.deepEqual(asked, ["half", "below"]);
+});
+
+test("the wide map keeps sharp streets downtown and in the suburbs", () => {
+  const { widths, sizes } = TURKU_PHOTO.plan(9700), [near, mid, far] = widths.map((w, k) => (2 * w) / sizes[k]);
+  assert.ok(near < 0.8 && mid < 2.5 && far < 6, [near, mid, far].join());
 });
