@@ -5,7 +5,7 @@ import { M, bays, box, landmark, mix, side } from "./london-kit.mjs";
 
 // The real platforms lie about 3 meters below the street, but the map's ground can't dip that much, so the floor is a little higher here.
 const ZERO = 10.84, LOW = 9.5, TRACK = 12.7, DECK = 13.6;
-const B = { ...M, iron: "metal #d9d4c4", dark: "metal #4a5660", roof: "metal #7d868a", glass: "glass #414c54", sky: "metal #a9b8bf", floor: "lamp #cfc6b3", bed: "stone #6e6a64", brick: "brick #b39a6c", red: "brick #9c5a45", trim: "stone #d6cbb0", rail: "metal #55504b", plain: "brick #b5a27c" };
+const B = { ...M, iron: "metal #d9d4c4", dark: "metal #4a5660", roof: "metal #7d868a", glass: "glass #414c54", sky: "metal #b3b1a8", floor: "lamp #cfc6b3", bed: "stone #6e6a64", brick: "brick #b39a6c", red: "brick #9c5a45", trim: "stone #d6cbb0", rail: "metal #55504b", plain: "brick #b5a27c" };
 const { sqrt, max, min, abs, cos, sin, PI } = Math;
 const WEST = 50.2, EAST = -46, NORTH = 113.6, OLD = -14.9, SOUTH = -106.5, BAY = (NORTH - OLD) / 14; // The old shed runs from OLD to NORTH.
 const NAVES = [19.6, -15.4], HALF = 11.2, CROSS = [-5.6, -87.2], ARM = 9.3, COLUMNS = [36.6, 2.1, -32.2]; // Ridges of the two halls and of the two roofs across them.
@@ -29,9 +29,10 @@ await landmark((d) => {
   for (const c of CROSS) for (const g of [-1, 1]) for (let i = 0; i < 3; i++) { const [[s, y], [t, z]] = [LINE[i], LINE[i + 1]], m = i < 2 ? B.sky : B.roof; const ends = [[NAVES[0], WEST, 1, 0], [NAVES[1], NAVES[0], 1, -1], [c === CROSS[1] ? -66 : EAST, NAVES[1], 0, -1]]; for (const [v0, v1, w0, w1] of ends) skin(m, [c + g * s, v0 + w0 * s, y], [c + g * s, v1 + w1 * s, y], [c + g * t, v1 + w1 * t, z], [c + g * t, v0 + w0 * t, z]); }
   const ridges = (u0, u1, v0, v1, n) => { const w = (u1 - u0) / n; for (let i = 0; i < n; i++) { const a = u0 + i * w, m = a + w / 2, b = a + w; skin(B.sky, [a, v0, 27.4], [m, v0, 25.4], [m, v1, 25.4], [a, v1, 27.4]); skin(B.sky, [m, v0, 25.4], [b, v0, 27.4], [b, v1, 27.4], [m, v1, 25.4]); d.bar(B.roof, [m, v0, 25.45], [m, v1, 25.45], 0.3, 0.15); d.bar(B.iron, [a, v0, 27.45], [a, v1, 27.45], 0.12); if (u0 > OLD) for (let v = v0 + 1.5; v < v1; v += 3) { d.bar(B.iron, [a, v, 27.44], [m, v, 25.44], 0.05); d.bar(B.iron, [m, v, 25.44], [b, v, 27.44], 0.05); } } };
   for (const [a, b] of LOWS) { ridges(CROSS[0] + ARM, NORTH, a, b, 12); ridges(CROSS[1] + ARM, CROSS[0] - ARM, a, b, 7); ridges(SOUTH, CROSS[1] - ARM, a, b, 1); }
+  for (const [a, b] of [[SOUTH, CROSS[1] - ARM], [CROSS[1] + ARM, -75]]) skin(B.roof, [a, -66, 26.6], [b, -66, 26.6], [b, EAST, 26.6], [a, EAST, 26.6]);
   // Upright strips between the high and the low roofs.
   const strip = (a, b, y) => { for (const f of [side(a, b), side(b, a)]) { k.pane(B.glass, f, 0, f.long, 25.3, y, 0.05); k.block(B.iron, f, 0, f.long, 25, 25.4, 0, 0.12); } };
-  for (const c of NAVES) for (const g of [-1, 1]) for (const [a, b] of [[CROSS[0] + ARM, NORTH], [CROSS[1] + ARM, CROSS[0] - ARM], [SOUTH + 6, CROSS[1] - ARM]]) strip([a, c + g * HALF], [b, c + g * HALF], 28.3); for (const c of CROSS) for (const g of [-1, 1]) for (const [a, b] of LOWS) strip([c + g * ARM, a], [c + g * ARM, b], 29.3);
+  for (const c of NAVES) for (const g of [-1, 1]) for (const [a, b] of [[CROSS[0] + ARM, NORTH], [CROSS[1] + ARM, CROSS[0] - ARM], [SOUTH + 6, CROSS[1] - ARM]]) strip([a, c + g * HALF], [b, c + g * HALF], 28.3); for (const c of CROSS) for (const g of [-1, 1]) for (const [a, b] of c === CROSS[1] ? [...LOWS, [-66, EAST]] : LOWS) strip([c + g * ARM, a], [c + g * ARM, b], 29.3);
   // Bars over the glass, ridges and gutters.
   for (const c of NAVES) { for (let j = 0; j < 14 * 3; j++) { const u = OLD + ((j + 0.5) / 3) * BAY; if (abs(u - CROSS[0]) < ARM + 0.5) continue; for (const g of [-1, 1]) d.bar(B.iron, [u, c, 33.24], [u, c + g * 6, 30.64], 0.06); } d.bar(B.roof, [SOUTH + 6, c, 33.3], [NORTH, c, 33.3], 0.35, 0.25); for (const g of [-1, 1]) d.bar(B.roof, [CROSS[0] + ARM, c + g * 6, 30.66], [NORTH, c + g * 6, 30.66], 0.12); } for (const c of CROSS) d.bar(B.roof, [c, c === CROSS[1] ? -66 : EAST, 33.3], [c, WEST, 33.3], 0.35, 0.25);
 
