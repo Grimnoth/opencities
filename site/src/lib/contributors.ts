@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { type Listed, REPO } from "./brand";
 import { withoutCountry } from "./countries.ts";
 import { github } from "./github.ts";
+import { modelsOf } from "./helpers.ts";
 import { filesOf, isGood, keep, listToSave, type Pull, SAVED } from "./merged.ts";
 import { pathOf } from "./language.ts";
 import { type Makers, makersOf } from "./makers.ts";
@@ -95,6 +96,9 @@ export async function news(most: number): Promise<News[]> {
     return place && does ? [{ number: p.number, user: p.user.login, when: p.merged_at, place, did: does }] : [];
   }).slice(0, most);
 }
+
+/** The AI models that signed merged work. */
+export const models = async () => modelsOf(await merged());
 
 /** Who built one place, or null when there is no such place. */
 export async function makers(id: string): Promise<Makers | null> {

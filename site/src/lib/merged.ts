@@ -1,9 +1,10 @@
 import { REPO, SITE } from "./brand.ts";
 import { graph } from "./github.ts";
+import { helpersIn } from "./helpers.ts";
 import type { Changed } from "./pull.ts";
 
 /** A merged pull request, with what the site shows of it. `files` are the ones its certificate needs, with a + before each new one. */
-export type Pull = { number: number; title: string; merged_at: string; user: { login: string; type: string }; files: string[] };
+export type Pull = { number: number; title: string; merged_at: string; user: { login: string; type: string }; files: string[]; /** The AI models that signed its commits. Missing until GitHub has said. */ ai?: string[] };
 /** The list as it was when the site was built, beside the maps. `scripts/merged.mjs` writes it. */
 export const SAVED = "merged.json";
 /** Asks GitHub a question in GraphQL, which answers for many pull requests at once. */
@@ -25,6 +26,7 @@ export function keep(files: Changed[]): string[] {
 }
 export const filesOf = (kept: string[]): Changed[] => kept.map((f) => (f[0] === "+" ? { filename: f.slice(1), status: "added" } : { filename: f, status: "modified" }));
 
+type Commit = { message: string; parents: { totalCount: number }; author: { user: { login: string } | null } | null };
 type Files = { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: { path: string; changeType: string }[] };
 type Node = { number: number; title: string; mergedAt: string; author: { __typename: string; login: string } | null };
 const [owner, name] = REPO.split("/").slice(3), FILES = "{pageInfo{hasNextPage endCursor} nodes{path changeType}}", after = (cursor?: string) => (cursor ? `,after:"${cursor}"` : "");
@@ -54,10 +56,22 @@ export async function readMerged(ask: Ask, known: Pull[] = []): Promise<Pull[]> 
   return found.map((n) => ({ number: n.number, title: n.title, merged_at: n.mergedAt, user: { login: n.author.login, type: "User" }, files: kept.get(n.number)! })).sort((a, b) => b.merged_at.localeCompare(a.merged_at));
 }
 
+/** Adds the AI models that signed each pull request, asking only about new ones. Only what the contributor made counts: a merge, or a commit that a reviewer added, says nothing about who built it. They are an extra: if GitHub refuses, the list stays as it is, and the next version of the site asks again. */
+export async function readHelpers(ask: Ask, pulls: Pull[]): Promise<Pull[]> {
+  const found = new Map<number, string[]>(), by = new Map(pulls.map((p) => [p.number, p.user.login.toLowerCase()])), missing = pulls.filter((p) => !p.ai).map((p) => p.number);
+  try {
+    for (let at = 0; at < missing.length; at += 25) {
+      const some = missing.slice(at, at + 25), { repository } = await ask(`{repository(owner:"${owner}",name:"${name}"){${some.map((n) => `p${n}:pullRequest(number:${n}){headRefName body commits(first:50){nodes{commit{message parents{totalCount} author{user{login}}}}}}`).join(" ")}}}`) as { repository: Record<string, { headRefName?: string; body?: string; commits: { nodes: { commit: Commit }[] } }> };
+      for (const n of some) { const p = repository[`p${n}`]; const own = p.commits.nodes.map((c) => c.commit).filter((c) => { const who = c.author?.user?.login.toLowerCase(); return c.parents.totalCount < 2 && (!who || who === by.get(n) || /^(copilot|devin|claude|codex)/.test(who)); }); found.set(n, helpersIn(own.map((c) => c.message), p.headRefName, p.body)); }
+    }
+  } catch { /* What was found so far still counts. */ }
+  return pulls.map((p) => (found.has(p.number) ? { ...p, ai: found.get(p.number) } : p));
+}
+
 /** The list to save with a new version of the site. opencities.dev asks GitHub, and takes the list of the version that is live when GitHub refuses. Tests, previews and forks take that one first, so they ask GitHub for nothing. Null when neither has a good one. */
 export async function listToSave({ own, ask = graph, get = fetch, wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)), say = console.log }: { own: boolean; ask?: Ask; get?: typeof fetch; wait?: (ms: number) => Promise<void>; say?: (words: string) => void }): Promise<Pull[] | null> {
   const fromSite = async () => { const r = await get(`${SITE}/places/${SAVED}`, { cache: "no-store", signal: AbortSignal.timeout(15_000) }), list: unknown = r.ok ? await r.json() : null; if (!isGood(list)) throw new Error(`the live site has no good list (${r.status})`); return list; };
-  const fromGitHub = async () => { const list = await readMerged(ask, await fromSite().catch(() => [])); if (!isGood(list)) throw new Error("GitHub sent an empty list"); return list; };
+  const fromGitHub = async () => { const known = await fromSite().catch((): Pull[] => []), list = await readMerged(ask, known); if (!isGood(list)) throw new Error("GitHub sent an empty list"); const ai = new Map(known.map((p) => [p.number, p.ai])); return readHelpers(ask, list.map((p) => (ai.get(p.number) ? { ...p, ai: ai.get(p.number) } : p))); };
   const ways = own ? [fromGitHub, fromSite, fromGitHub] : [fromSite, fromGitHub];
   for (const [i, way] of ways.entries()) {
     // Asking GitHub again at once only makes a refusal last longer.

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { type Listed, NAME } from "@/lib/brand";
 import type { OpenCity, Part } from "@/lib/cities";
 import type { Columns } from "@/lib/columns";
+import type { Models as Helpers } from "@/lib/helpers";
 import { localeOf, pathOf } from "@/lib/language";
 import { type Leader, type Ranking, RANKINGS, ranked } from "@/lib/leaders";
 import type { Makers } from "@/lib/makers";
@@ -13,6 +14,7 @@ import type { News } from "@/lib/contributors";
 import { BuildWith, IDEAS, StillOpen } from "./board-tabs";
 import { Landed } from "./landed";
 import { Pages } from "./pages";
+import { Models } from "./models";
 import { People, type Tab, TABS } from "./people";
 import { usePlaces, useText } from "./text";
 
@@ -24,10 +26,10 @@ const EASE = "cubic-bezier(.16,1,.3,1)", GLASS = "rounded-lg border border-white
 const isStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const faceOf = (user: string, size: number) => getImageProps({ src: `https://github.com/${user}.png`, alt: "", width: size, height: size }).props.src;
 
-type Props = { /** The tab that the address asks for. */ tab: Tab; open: OpenCity[]; parts: Part[]; news: News[]; leaders: Leader[]; places: Listed[]; /** What each place counts for in every ranking. */ heights: Record<string, Record<Ranking, number>> };
+type Props = { /** The tab that the address asks for. */ tab: Tab; open: OpenCity[]; parts: Part[]; news: News[]; /** The AI models that signed merged work. */ models: Helpers; leaders: Leader[]; places: Listed[]; /** What each place counts for in every ranking. */ heights: Record<string, Record<Ranking, number>> };
 
 /** Everyone who built the map, ranked in several ways, beside a globe where their places stand as columns of light. */
-export function Leaderboard({ tab: asked, open: free, parts, news, leaders, places: listed, heights }: Props) {
+export function Leaderboard({ tab: asked, open: free, parts, news, models, leaders, places: listed, heights }: Props) {
   const { t, count, language } = useText(), places = usePlaces(listed), box = useRef<HTMLDivElement>(null), globe = useRef<Columns | null>(null), top = useRef<HTMLDivElement>(null), rows = useRef<HTMLOListElement>(null);
   const [by, setBy] = useState<Ranking>("land"), [page, setPage] = useState(0), [open, setOpen] = useState<string | null>(null), [inside, setInside] = useState<Listed | null>(null), [touring, setTouring] = useState(false), [ready, setReady] = useState(false), [day, setDay] = useState<number | null>(null), [growing, setGrowing] = useState(false);
   const [tab, setTab] = useState<Tab>(asked), [part, setPart] = useState<number | null>(null), [dream, setDream] = useState<number | null>(null), board = tab === TABS[0][1], choosing = tab === TABS[1][1];
@@ -36,19 +38,21 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
   const adder = useMemo(() => new Map(leaders.flatMap((l) => l.places.places.map((id) => [id, l.user] as const))), [leaders]);
   // The days on which places were added, for the slider that shows the map grow.
   const span = useMemo(() => { const all = places.flatMap((p) => (p.added ? [Date.parse(p.added) / 864e5] : [])); return { from: Math.min(...all), to: Math.max(...all) }; }, [places]);
-  const chosen = list.find((l) => l.user === open);
+  // The AI models are one more ranking, of helpers instead of people.
+  const [ai, setAi] = useState(false), [company, setCompany] = useState<string | null>(null), [model, setModel] = useState<string | null>(null), helped = useMemo(() => new Set(models.list.filter((m) => (model ? m.name === model : !company || m.company === company)).flatMap((m) => m.places)), [models, model, company]);
+  const chosen = ai ? undefined : list.find((l) => l.user === open);
 
-  useEffect(() => { const r = new URLSearchParams(location.search).get("by"); if (RANKINGS.includes(r as Ranking)) setBy(r as Ranking); }, []);
+  useEffect(() => { const r = new URLSearchParams(location.search).get("by"); if (RANKINGS.includes(r as Ranking)) setBy(r as Ranking); else if (r === "models" && models.list.length) setAi(true); }, []);
   useEffect(() => { document.title = `${t(TABS.find(([, href]) => href === tab)![0])} | ${NAME}`; }, [tab, t]);
   // The tabs change in the page, so the globe stays, and the back button works.
   useEffect(() => { const back = () => { const at = TABS.find(([, href]) => location.pathname.endsWith(href))?.[1]; if (at) { setTab(at); setInside(null); } }; addEventListener("popstate", back); return () => removeEventListener("popstate", back); }, []);
-  const turn = (to: Tab) => { if (to === tab) return; setTouring(false); setGrowing(false); setDay(null); setInside(null); setOpen(null); setDream(null); setPart(null); setBy(RANKINGS[0]); setPage(0); setTab(to); history.pushState(null, "", to); };
+  const turn = (to: Tab) => { if (to === tab) return; setTouring(false); setGrowing(false); setDay(null); setInside(null); setOpen(null); setDream(null); setPart(null); setBy(RANKINGS[0]); setAi(false); setPage(0); setTab(to); history.pushState(null, "", to); };
   const [sought, setSought] = useState<string | null>(null);
   /** Shows somebody in the ranking, or among all contributors when they aren't in it. */
   const visit = (user: string) => {
     const at = ranked(leaders, board ? by : RANKINGS[0]).findIndex((l) => l.user === user);
     if (at < 0) { location.href = `/contributors#${user}`; return; }
-    turn(TABS[0][1]); setInside(null); setPage(Math.floor(at / EACH)); setOpen(user); setSought(user);
+    turn(TABS[0][1]); setInside(null); setAi(false); setPage(Math.floor(at / EACH)); setOpen(user); setSought(user);
   };
   // Their row can be far below on a phone.
   useEffect(() => { if (!sought || tab !== TABS[0][1]) return; rows.current?.querySelector(`[data-user="${CSS.escape(sought)}"]`)?.scrollIntoView(); setSought(null); }, [sought, tab]);
@@ -69,17 +73,18 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
     if (choosing) { globe.current?.show(new Map()); return globe.current?.ground(free.flatMap((c, i) => (part === null || c.part === part ? [i] : [])).slice(0, 24)); }
     if (!board) return globe.current?.show(new Map(IDEAS.map(([, id]) => [id, 1])));
     const there = (id: string) => { const added = byId.get(id)?.added; return day === null || (added != null && Date.parse(added) / 864e5 <= day); };
+    if (ai) return globe.current?.show(new Map([...helped].filter(there).map((id) => [id, 1])), undefined, null, there);
     const ids = (chosen ? chosen.places[by] : Object.keys(heights)).filter(there), ends = by === "reach" && day === null ? (chosen ?? list[0])?.places.reach : null;
     const values = new Map(ids.flatMap((id) => { const x = chosen && by === "custom" ? chosen.made[id] : heights[id]?.[by]; return x ? [[id, x] as const] : []; }));
     // For these two, one place alone has no number to tell.
     globe.current?.show(values, by === "places" || by === "reach" ? undefined : (id) => says(values.get(id)!), ends && ends.length > 1 ? [ends[0], ends[1]] : null, there);
-  }, [by, chosen, heights, list, ready, day, byId, board, choosing, free, part, says]);
+  }, [by, chosen, heights, list, ready, day, byId, board, choosing, free, part, says, ai, helped]);
   useEffect(() => {
     if (!growing) return;
     const step = setInterval(() => setDay((d) => { const next = (d ?? span.from - 1) + 0.25; if (next < span.to) return next; setGrowing(false); return null; }), Math.max(40, 12_000 / ((span.to - span.from + 1) * 4)));
     return () => clearInterval(step);
   }, [growing, span]);
-  useEffect(() => { if (choosing && !inside) { if (dream !== null) globe.current?.dream(dream); else if (part !== null) { globe.current?.dream(null); globe.current?.face(...parts[part].at, parts[part].far); } else { globe.current?.dream(null); globe.current?.rest(); } return; } if (inside) globe.current?.fall(inside.id); else if (chosen) globe.current?.look(by === "reach" ? chosen.places.reach.slice(0, 2) : chosen.places[by]); else globe.current?.rest(); }, [inside, chosen, by, ready, choosing, dream, part, parts]);
+  useEffect(() => { if (choosing && !inside) { if (dream !== null) globe.current?.dream(dream); else if (part !== null) { globe.current?.dream(null); globe.current?.face(...parts[part].at, parts[part].far); } else { globe.current?.dream(null); globe.current?.rest(); } return; } if (inside) globe.current?.fall(inside.id); else if (chosen) globe.current?.look(by === "reach" ? chosen.places.reach.slice(0, 2) : chosen.places[by]); else if (ai && model && helped.size) globe.current?.look([...helped]); else globe.current?.rest(); }, [inside, chosen, by, ready, choosing, dream, part, parts, ai, model, helped]);
   // The tour goes from one ranking to the next, and shows who leads each.
   useEffect(() => {
     if (!touring) return;
@@ -98,16 +103,17 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
     tops.current = now;
   }, [by, page]);
 
-  const choose = (r: Ranking) => { setTouring(false); setInside(null); setBy(r); setPage(0); setOpen(null); history.replaceState(null, "", r === RANKINGS[0] ? location.pathname : `${location.pathname}?by=${r}`); };
-  const tour = () => { if (touring) return setTouring(false); setInside(null); setBy(RANKINGS[0]); setPage(0); setOpen(first[RANKINGS[0]]?.user ?? null); setTouring(true); };
+  const choose = (r: Ranking) => { setTouring(false); setInside(null); setAi(false); setBy(r); setPage(0); setOpen(null); history.replaceState(null, "", r === RANKINGS[0] ? location.pathname : `${location.pathname}?by=${r}`); };
+  const chooseAi = () => { setTouring(false); setInside(null); setOpen(null); setModel(null); setCompany(null); setAi(true); history.replaceState(null, "", `${location.pathname}?by=models`); };
+  const tour = () => { if (touring) return setTouring(false); setInside(null); setAi(false); setBy(RANKINGS[0]); setPage(0); setOpen(first[RANKINGS[0]]?.user ?? null); setTouring(true); };
 
   const stage = (
     <>
       <div ref={box} className="absolute inset-0 isolate overflow-hidden bg-[#03070c] select-none" dir="ltr" />
       <div className="pointer-events-none absolute inset-x-0 top-0 bg-gradient-to-b from-[#03070c]/85 to-transparent px-4 pt-3.5 pb-14 min-[900px]:px-7 min-[900px]:pt-7">
-        <h2 key={`${tab} ${by}`} className="font-serif text-[clamp(1.6rem,3.3vw,2.9rem)] leading-[1.06] text-balance motion-safe:animate-[rise_.6s_cubic-bezier(.16,1,.3,1)]">{board ? t(`leaders.ask.${by}`) : choosing ? t("open.title") : t("with.title")}</h2>
-        <p className="mt-1.5 max-w-[56ch] text-[15px] text-[#d3dbe2]">{board ? t(`leaders.about.${by}`) : choosing ? t("open.about", { count: number.format(free.length) }) : t("with.about")}</p>
-        {board && <p className="mt-1.5 flex max-w-[52ch] items-center gap-2 text-[13px] text-[#d3dbe2] max-sm:hidden"><span aria-hidden className="flex h-4 shrink-0 items-end gap-[3px]"><i className="h-1 w-1 rounded-full bg-[#ffd68c]" /><i className="h-2 w-[3px] bg-[#ffd68c]" /><i className="h-4 w-[3px] bg-[#ffd68c]" /></span>{t("leaders.pins")}</p>}
+        <h2 key={`${tab} ${ai || by}`} className="font-serif text-[clamp(1.6rem,3.3vw,2.9rem)] leading-[1.06] text-balance motion-safe:animate-[rise_.6s_cubic-bezier(.16,1,.3,1)]">{board ? t(ai ? "models.ask" : `leaders.ask.${by}`) : choosing ? t("open.title") : t("with.title")}</h2>
+        <p className="mt-1.5 max-w-[56ch] text-[15px] text-[#d3dbe2]">{board ? t(ai ? "models.about" : `leaders.about.${by}`) : choosing ? t("open.about", { count: number.format(free.length) }) : t("with.about")}</p>
+        {board && !ai && <p className="mt-1.5 flex max-w-[52ch] items-center gap-2 text-[13px] text-[#d3dbe2] max-sm:hidden"><span aria-hidden className="flex h-4 shrink-0 items-end gap-[3px]"><i className="h-1 w-1 rounded-full bg-[#ffd68c]" /><i className="h-2 w-[3px] bg-[#ffd68c]" /><i className="h-4 w-[3px] bg-[#ffd68c]" /></span>{t("leaders.pins")}</p>}
       </div>
       {!inside && ready && board && <div className="absolute inset-x-3 bottom-3 flex items-center gap-2.5 min-[900px]:inset-x-5 min-[900px]:bottom-5">
         <button aria-pressed={growing} onClick={() => { setTouring(false); setOpen(null); if (!growing && day === null) setDay(span.from); setGrowing(!growing); }} className={`${GLASS} flex min-h-11 shrink-0 items-center gap-2 px-3.5 text-[15px]`}><svg viewBox="0 0 14 14" className="size-3.5" fill="currentColor" aria-hidden><path d={growing ? "M2 1h3.5v12H2zM8.5 1H12v12H8.5z" : "M2 1l11 6-11 6z"} /></svg><span className="max-sm:sr-only">{t("leaders.grow")}</span></button>
@@ -133,7 +139,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
           {RANKINGS.map((r, i) => {
             const leader = first[r], seen = leader ? of(leader.places[r]).filter((p) => p.picture).slice(0, r === "density" || r === "population" ? 1 : 8) : [], best = seen[i % seen.length];
             return (
-              <button key={r} aria-pressed={r === by} onClick={() => choose(r)} className={`group relative isolate flex min-h-21 flex-col justify-between gap-2 overflow-hidden rounded-lg bg-[#15202b] p-2.5 text-start text-white ${i ? "" : "col-span-2"} ${r === by ? "outline-3 outline-offset-2 outline-[#f3c56b]" : ""}`}>
+              <button key={r} aria-pressed={!ai && r === by} onClick={() => choose(r)} className={`group relative isolate flex min-h-21 flex-col justify-between gap-2 overflow-hidden rounded-lg bg-[#15202b] p-2.5 text-start text-white ${i ? "" : "col-span-2"} ${!ai && r === by ? "outline-3 outline-offset-2 outline-[#f3c56b]" : ""}`}>
                 {best && <img src={`/places/${best.id}/preview-small.webp`} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />}
                 <span className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 to-black/45" />
                 <span className="text-base leading-tight font-semibold">{t(`leaders.by.${r}`)}</span>
@@ -141,8 +147,10 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
               </button>
             );
           })}
+          {models.list.length > 0 && <button aria-pressed={ai} onClick={chooseAi} className={`col-span-2 flex min-h-14 flex-wrap items-center justify-between gap-x-3 rounded-lg bg-[#15202b] px-3 py-2 text-start text-white hover:bg-[#1d2c3a] sm:max-[899px]:col-span-4 xl:col-span-4 ${ai ? "outline-3 outline-offset-2 outline-[#f3c56b]" : ""}`}><span className="text-base font-semibold">{t("models.by")}</span><span className="text-sm">{models.list[0].name}</span></button>}
         </div>
-        <ol ref={rows} className="grid gap-1">
+        {ai && <Models data={models} of={of} company={company} onCompany={(c) => { setCompany(c); setModel(null); setInside(null); }} chosen={model} onChoose={(m) => { setModel(m); setInside(null); }} onPlace={setInside} onHint={(id) => globe.current?.hint(id)} />}
+        <ol ref={rows} hidden={ai} className="grid gap-1">
           {list.slice(page * EACH, (page + 1) * EACH).map((l) => {
             const on = l.user === open;
             return (
@@ -165,7 +173,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
             );
           })}
         </ol>
-        <Pages page={page} count={pagesIn(list.length)} onPage={(to) => { setTouring(false); setPage(to); setOpen(null); top.current?.scrollIntoView(); }} />
+        {!ai && <Pages page={page} count={pagesIn(list.length)} onPage={(to) => { setTouring(false); setPage(to); setOpen(null); top.current?.scrollIntoView(); }} />}
       </div>}
     </People>
   );
