@@ -1,0 +1,163 @@
+{
+  "id": "ca/banff",
+  "name": "Banff",
+  "region": "Alberta",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Banff National Park",
+      "region": "艾伯塔省"
+    },
+    "es": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "fr": {
+      "name": "Parc national de Banff",
+      "region": "Alberta"
+    },
+    "ja": {
+      "name": "Banff National Park",
+      "region": "アルバータ州"
+    },
+    "de": {
+      "name": "Banff-Nationalpark",
+      "region": "Alberta"
+    },
+    "pt": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "it": {
+      "name": "Parco nazionale Banff",
+      "region": "Alberta"
+    },
+    "ko": {
+      "name": "Banff National Park",
+      "region": "앨버타주"
+    },
+    "hi": {
+      "name": "Banff National Park",
+      "region": "अल्बर्टा"
+    },
+    "pl": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "ru": {
+      "name": "Banff National Park",
+      "region": "Альберта"
+    },
+    "he": {
+      "name": "Banff National Park",
+      "region": "אלברטה"
+    },
+    "fi": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "ar": {
+      "name": "Banff National Park",
+      "region": "ألبرتا"
+    },
+    "id": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "tr": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "vi": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "ne": {
+      "name": "Banff National Park",
+      "region": "Alberta"
+    },
+    "th": {
+      "name": "Banff National Park",
+      "region": "รัฐแอลเบอร์ตา"
+    }
+  },
+  "kind": "park",
+  "center": [
+    51.185,
+    -115.545
+  ],
+  "reach": 7500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Banff is a protected national or major park.",
+  "osm": "relation/6365995",
+  "wikidata": "Q41858",
+  "style": "banff",
+  "maintainers": [
+    "yonas-g"
+  ],
+  "photos": [
+    1500,
+    3450,
+    7875
+  ],
+  "counts": {
+    "mapped": 2155,
+    "drawn": 2155,
+    "recorded": 1,
+    "floors": 118,
+    "guessed": 2036,
+    "sections": 17,
+    "bridges": 34,
+    "trees": 45447,
+    "mappedTrees": 1301
+  },
+  "relief": 1284,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ],
+  "view": {
+    "at": [
+      51.1652,
+      -115.5617
+    ],
+    "facing": 356,
+    "distance": 1150,
+    "rise": 0.2,
+    "lookUp": 170
+  },
+  "walk": {
+    "at": [
+      51.1756,
+      -115.57085
+    ],
+    "facing": 8,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"w24823886","name":"Fairmont Banff Springs","wikidata":"Q806429","names":{"zh":"班夫温泉酒店","es":"Banff Springs Hotel","fr":"Fairmont Banff Springs","ja":"バンフ・スプリングス・ホテル","de":"Banff Springs Hotel","pt":"Hotel Banff Springs","it":"Banff Springs Hotel","ko":"밴프 스프링스 호텔"}},
+    {"id":"n2681581164","name":"Cascade Mountain","wikidata":"Q2940838","names":{"fr":"Cascade Mountain","ja":"カスケード山","he":"הר קסקייד"}},
+    {"id":"n2684623547","name":"Mount Rundle","wikidata":"Q3322071","names":{"es":"Monte Rundle","fr":"Mont Rundle","ja":"ランドル山","de":"Mount Rundle"}},
+    {"id":"w24823892","name":"Banff Gondola"},
+    {"id":"w226594257","name":"Banff Park Museum"}
+  ]
+}

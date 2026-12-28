@@ -1,0 +1,80 @@
+{
+  "id": "th/khao-sok",
+  "name": "Khao Sok",
+  "region": "Surat Thani Province",
+  "country": "Thailand",
+  "names": {
+    "it": {
+      "name": "Parco nazionale di Khao Sok",
+      "region": "Provincia di Surat Thani"
+    }
+  },
+  "kind": "park",
+  "center": [
+    9.02,
+    98.7255
+  ],
+  "reach": 11000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Khao Sok is a protected national or major park.",
+  "osm": "relation/12095603",
+  "wikidata": "Q1760520",
+  "style": "fiordland",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 63,
+    "drawn": 63,
+    "recorded": 0,
+    "floors": 5,
+    "guessed": 58,
+    "sections": 4,
+    "bridges": 1,
+    "trees": 40683,
+    "mappedTrees": 2
+  },
+  "relief": 710,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      8.99708,
+      98.70899
+    ],
+    "facing": 336,
+    "distance": 170,
+    "rise": 0.3,
+    "lookUp": 2
+  },
+  "walk": {
+    "at": [
+      8.99615,
+      98.7094
+    ],
+    "facing": 336
+  },
+  "landmarks": [
+    {"id":"n6157946746","name":"Three Rocks"},
+    {"id":"w239587239","name":"Rajjaprabha Dam","wikidata":"Q1071624","names":{"es":"Ratchaprapha dam","fr":"Barrage Rajjaprabha","de":"Talsperre Rajjaprabha","it":"Diga di Ratchaprapha","pl":"Tama Ratchaprapha","id":"Bendungan Rajjaprabha"}},
+    {"id":"w764014563","name":"Nang Prai Raft House"},
+    {"id":"w47808182","name":"Ratchaprapha Pier"},
+    {"id":"n6351567030","name":"Pra Kay Petch Cave"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

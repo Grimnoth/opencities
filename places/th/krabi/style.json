@@ -1,0 +1,11 @@
+{
+  "about": "White, cream and sand plaster stained by the rains, under rust, brown, gray and blue metal and tile roofs, between evergreen plantations and gray and buff limestone cliffs.",
+  "walls": ["#e6e0d3", "#d8ccb6", "#ece8de", "#cfc6b6", "#dcc7a8", "#c9c8c0"],
+  "roofs": ["#b0aca3", "#96938d", "#c6c1b6"],
+  "ground": "#aaa18b",
+  "road": "#636466",
+  "green": "#4d773c",
+  "tiles": ["#a35d43", "#8a5545", "#7c7d7e", "#6b7f91", "#96705c"],
+  "wild": "#4a6d3b",
+  "glass": 0.3
+}

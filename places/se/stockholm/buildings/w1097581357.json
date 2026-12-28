@@ -1,0 +1,262 @@
+{
+ "id": "w1097581357",
+ "name": "Prästgatan 72",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097581357",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3233434,
+     18.0718729
+    ],
+    [
+     59.3232535,
+     18.0719874
+    ],
+    [
+     59.3233119,
+     18.0721371
+    ],
+    [
+     59.3233928,
+     18.0720138
+    ]
+   ],
+   "top": 24.6,
+   "roof": "gable",
+   "roofHeight": 3.6,
+   "wall": "#e8d982",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3233435,
+     18.0718739
+    ],
+    [
+     59.3233416,
+     18.0718681
+    ],
+    [
+     59.323252,
+     18.0719822
+    ],
+    [
+     59.3232539,
+     18.0719879
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#e6dbae",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233373,
+     18.0719462
+    ],
+    [
+     59.3233264,
+     18.0719134
+    ],
+    [
+     59.3233167,
+     18.0719259
+    ],
+    [
+     59.3233275,
+     18.0719587
+    ]
+   ],
+   "base": 21.31,
+   "top": 23.11,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3232999,
+     18.0719938
+    ],
+    [
+     59.3232891,
+     18.071961
+    ],
+    [
+     59.3232793,
+     18.0719735
+    ],
+    [
+     59.3232902,
+     18.0720063
+    ]
+   ],
+   "base": 21.31,
+   "top": 23.11,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233118,
+     18.0721362
+    ],
+    [
+     59.3233139,
+     18.0721416
+    ],
+    [
+     59.3233945,
+     18.0720187
+    ],
+    [
+     59.3233924,
+     18.0720133
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#e6dbae",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233138,
+     18.0720644
+    ],
+    [
+     59.3233261,
+     18.0720954
+    ],
+    [
+     59.3233353,
+     18.0720813
+    ],
+    [
+     59.323323,
+     18.0720503
+    ]
+   ],
+   "base": 21.31,
+   "top": 23.11,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233472,
+     18.0720136
+    ],
+    [
+     59.3233594,
+     18.0720445
+    ],
+    [
+     59.3233687,
+     18.0720305
+    ],
+    [
+     59.3233564,
+     18.0719995
+    ]
+   ],
+   "base": 21.31,
+   "top": 23.11,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233555,
+     18.0719922
+    ],
+    [
+     59.3233514,
+     18.0719798
+    ],
+    [
+     59.3233401,
+     18.0719942
+    ],
+    [
+     59.3233442,
+     18.0720066
+    ]
+   ],
+   "base": 22.44,
+   "top": 25.7,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233195,
+     18.072038
+    ],
+    [
+     59.3233154,
+     18.0720256
+    ],
+    [
+     59.3233041,
+     18.07204
+    ],
+    [
+     59.3233083,
+     18.0720524
+    ]
+   ],
+   "base": 22.44,
+   "top": 25.7,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3233205,
+     18.0719031
+    ],
+    [
+     59.3233193,
+     18.0718994
+    ],
+    [
+     59.323308,
+     18.0719138
+    ],
+    [
+     59.3233092,
+     18.0719175
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#4b3526",
+   "roofColor": "#4b3526",
+   "windows": "none"
+  }
+ ]
+}

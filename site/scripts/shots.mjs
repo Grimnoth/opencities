@@ -18,7 +18,8 @@ const open = async (size, path, extra = {}) => {
   await page.goto(site + path);
   return page;
 };
-const loaded = async (page) => { await page.getByRole("status").waitFor({ state: "detached", timeout: 40_000 }); await page.waitForTimeout(4500); };
+/** The search box always holds an empty status line for screen readers, so only one with words counts. */
+const loaded = async (page) => { await page.getByRole("status").filter({ hasText: /\S/ }).first().waitFor({ state: "detached", timeout: 40_000 }); await page.waitForTimeout(4500); };
 const big = { width: 1440, height: 900 }, phone = { width: 390, height: 844 };
 if (process.argv[3] === "home") {
   const page = await open(big, "/", { deviceScaleFactor: 2 });

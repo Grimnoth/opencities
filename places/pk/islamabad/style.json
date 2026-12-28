@@ -1,0 +1,12 @@
+{
+  "walls": ["#e4ded2", "#d8cebc", "#ece7dc", "#c9c2b5", "#bfa892", "#9fb0ba", "#d5cbb9"],
+  "roofs": ["#b5b0a5", "#96928b", "#cbc6bc"],
+  "ground": "#a39f94",
+  "road": "#606165",
+  "green": "#4f743e",
+  "tiles": ["#6f655c", "#5e6265", "#8a604b", "#77726a"],
+  "wild": "#4d6d3c",
+  "rock": "#8f8a7d",
+  "glass": 0.4,
+  "clear": 30000
+}

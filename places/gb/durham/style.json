@@ -1,0 +1,13 @@
+{
+  "about": "Red and brown brick terraces from the days of the coalfield, buff Coal Measures sandstone, a little pale render, and newer houses in brown brick, under slate and brown concrete tiles.",
+  "walls": ["#8c6a5a", "#9b7a68", "#7d5e50", "#ab9678", "#a18a6e", "#bfae8c", "#876b5d", "#d6cfc0", "#947564"],
+  "roofs": ["#8a8a88", "#9b9992", "#6f7071"],
+  "ground": "#a5a196",
+  "road": "#626365",
+  "green": "#5f8143",
+  "tiles": ["#5e6368", "#6a6d70", "#54585d", "#7c6256", "#6f5b51", "#8a5f4c"],
+  "wild": "#6f7d48",
+  "glass": 0.35,
+  "photo": 0.4,
+  "clear": 24000
+}

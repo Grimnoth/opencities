@@ -1,0 +1,391 @@
+{
+ "id": "w5987419",
+ "name": "Royal Festival Hall",
+ "by": "jasoncartwright",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/5987419",
+  "https://environment.data.gov.uk/survey",
+  "https://commons.wikimedia.org/wiki/File:Royal_Festival_Hall_%281951%29,_London_-_geograph.org.uk_-_1752283.jpg"
+ ],
+ "notes": "A plain shape on purpose, because its architects died less than 70 years ago and the design may still be protected. Outline and roof heights are from the Environment Agency's laser scan of December 12, 2020. The curved roof is six flat strips, and its lower end toward the stage is left out. Colors are estimated from a photo. The windows are the site's own.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.5062851,
+     -0.1169281
+    ],
+    [
+     51.5061469,
+     -0.117097
+    ],
+    [
+     51.5060069,
+     -0.1172539
+    ],
+    [
+     51.5058639,
+     -0.1174036
+    ],
+    [
+     51.5057278,
+     -0.1175389
+    ],
+    [
+     51.5053614,
+     -0.1165398
+    ],
+    [
+     51.5058323,
+     -0.1160277
+    ]
+   ],
+   "top": 18.5,
+   "windows": "bands",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.5057998,
+     -0.1172381
+    ],
+    [
+     51.5055079,
+     -0.1165429
+    ],
+    [
+     51.5055564,
+     -0.1164905
+    ],
+    [
+     51.5058482,
+     -0.1171856
+    ]
+   ],
+   "base": 18.5,
+   "top": 26.6,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#8fbf9d",
+   "roofHeight": 2.7,
+   "roof": "slope",
+   "slopeToward": 214
+  },
+  {
+   "outline": [
+    [
+     51.5058482,
+     -0.1171856
+    ],
+    [
+     51.5055564,
+     -0.1164905
+    ],
+    [
+     51.505604,
+     -0.1164388
+    ],
+    [
+     51.5058959,
+     -0.117134
+    ]
+   ],
+   "base": 18.5,
+   "top": 28.2,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#8fbf9d",
+   "roofHeight": 1.6,
+   "roof": "slope",
+   "slopeToward": 214
+  },
+  {
+   "outline": [
+    [
+     51.5058959,
+     -0.117134
+    ],
+    [
+     51.505604,
+     -0.1164388
+    ],
+    [
+     51.5056502,
+     -0.1163888
+    ],
+    [
+     51.505942,
+     -0.1170839
+    ]
+   ],
+   "base": 18.5,
+   "top": 28.7,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#8fbf9d",
+   "roofHeight": 0.5,
+   "roof": "slope",
+   "slopeToward": 214
+  },
+  {
+   "outline": [
+    [
+     51.505942,
+     -0.1170839
+    ],
+    [
+     51.5056502,
+     -0.1163888
+    ],
+    [
+     51.5056971,
+     -0.1163379
+    ],
+    [
+     51.505989,
+     -0.1170331
+    ]
+   ],
+   "base": 18.5,
+   "top": 28.7,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#8fbf9d",
+   "roofHeight": 0.5,
+   "roof": "slope",
+   "slopeToward": 34
+  },
+  {
+   "outline": [
+    [
+     51.505989,
+     -0.1170331
+    ],
+    [
+     51.5056971,
+     -0.1163379
+    ],
+    [
+     51.505744,
+     -0.1162871
+    ],
+    [
+     51.5060359,
+     -0.1169823
+    ]
+   ],
+   "base": 18.5,
+   "top": 28.2,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#8fbf9d",
+   "roofHeight": 1.6,
+   "roof": "slope",
+   "slopeToward": 34
+  },
+  {
+   "outline": [
+    [
+     51.5060359,
+     -0.1169823
+    ],
+    [
+     51.505744,
+     -0.1162871
+    ],
+    [
+     51.5057917,
+     -0.1162354
+    ],
+    [
+     51.5060835,
+     -0.1169306
+    ]
+   ],
+   "base": 18.5,
+   "top": 26.6,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#8fbf9d",
+   "roofHeight": 2.7,
+   "roof": "slope",
+   "slopeToward": 34
+  },
+  {
+   "outline": [
+    [
+     51.5060589,
+     -0.116872
+    ],
+    [
+     51.5059886,
+     -0.1167045
+    ],
+    [
+     51.5060809,
+     -0.1166044
+    ],
+    [
+     51.5061513,
+     -0.1167719
+    ]
+   ],
+   "base": 18.5,
+   "top": 22.9,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.5056806,
+     -0.117282
+    ],
+    [
+     51.5056103,
+     -0.1171144
+    ],
+    [
+     51.5057041,
+     -0.1170128
+    ],
+    [
+     51.5057744,
+     -0.1171803
+    ]
+   ],
+   "base": 18.5,
+   "top": 22.4,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.5062019,
+     -0.117006
+    ],
+    [
+     51.5061617,
+     -0.1169103
+    ],
+    [
+     51.5062094,
+     -0.1168587
+    ],
+    [
+     51.5062496,
+     -0.1169544
+    ]
+   ],
+   "base": 18.5,
+   "top": 20.1,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.505761,
+     -0.1174838
+    ],
+    [
+     51.5057228,
+     -0.1173929
+    ],
+    [
+     51.5057601,
+     -0.1173525
+    ],
+    [
+     51.5057982,
+     -0.1174434
+    ]
+   ],
+   "base": 18.5,
+   "top": 19.8,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.5054875,
+     -0.1167497
+    ],
+    [
+     51.5054402,
+     -0.1166372
+    ],
+    [
+     51.5055132,
+     -0.1165581
+    ],
+    [
+     51.5055604,
+     -0.1166706
+    ]
+   ],
+   "base": 18.5,
+   "top": 20,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.5058329,
+     -0.1163336
+    ],
+    [
+     51.5058078,
+     -0.1162737
+    ],
+    [
+     51.5058659,
+     -0.1162108
+    ],
+    [
+     51.505891,
+     -0.1162706
+    ]
+   ],
+   "base": 18.5,
+   "top": 19.6,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  },
+  {
+   "outline": [
+    [
+     51.5056533,
+     -0.1174543
+    ],
+    [
+     51.5055459,
+     -0.117165
+    ],
+    [
+     51.5055759,
+     -0.1171256
+    ],
+    [
+     51.5056816,
+     -0.1174236
+    ]
+   ],
+   "top": 3.5,
+   "windows": "none",
+   "wall": "#cfcabd",
+   "roofColor": "#9a9c98"
+  }
+ ]
+}

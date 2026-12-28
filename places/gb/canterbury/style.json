@@ -1,0 +1,10 @@
+{
+  "about": "Red brick and tiles that look like it, cream and white plaster over timber frames, yellow brick and flint, under Kent's orange and brown clay tiles with some Welsh slate.",
+  "walls": ["#955f4a", "#e6dfce", "#8a5745", "#d8c9a6", "#a66d54", "#b39a70", "#ece8de", "#a39a88"],
+  "roofs": ["#8c8984", "#9c9790", "#6f7274"],
+  "ground": "#a09b90",
+  "road": "#606165",
+  "green": "#5f8046",
+  "tiles": ["#95583f", "#85523f", "#5d6368", "#9f644b", "#76564a", "#666a6d"],
+  "glass": 0.35
+}

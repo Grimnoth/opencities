@@ -1,0 +1,437 @@
+{
+  "id": "us/st-petersburg",
+  "name": "St. Petersburg",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Saint Petersburg",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Saint Petersburg",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Saint Petersburg",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Saint Petersburg",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Saint Petersburg",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Saint Petersburg",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Saint Petersburg",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Сент-Питерсберг",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Saint Petersburg",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Saint Petersburg",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Saint Petersburg",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Saint Petersburg",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Saint Petersburg",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.772,
+    -82.641
+  ],
+  "reach": 3500,
+  "population": 244324,
+  "populationSource": "https://www.openstreetmap.org/relation/118894",
+  "qualifies": "St. Petersburg has about 244,324 people.",
+  "osm": "relation/118894",
+  "wikidata": "Q49236",
+  "style": "city",
+  "maintainers": [
+    "unbowedgod"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "most": 30000,
+  "counts": {
+    "mapped": 26839,
+    "drawn": 26839,
+    "recorded": 25455,
+    "floors": 138,
+    "guessed": 1246,
+    "sections": 542,
+    "bridges": 151,
+    "trees": 82551,
+    "mappedTrees": 842,
+    "canopy": 10815,
+    "measured": 25641,
+    "notMeasured": 1191
+  },
+  "relief": 17,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "landmarks": [
+    {
+      "id": "w712902358",
+      "name": "Vinoy Park Hotel",
+      "wikidata": "Q7932781",
+      "names": {
+        "es": "Hotel Vinoy Park",
+        "fr": "The Vinoy Renaissance St. Petersburg Resort & Golf Club"
+      }
+    },
+    {
+      "id": "w161004275",
+      "name": "The Palladium Theater",
+      "wikidata": "Q5452713",
+      "names": {
+        "hi": "क्राइस्ट, साइंटिस्ट का प्रथम गिरजाघर"
+      }
+    },
+    {
+      "id": "w39652802",
+      "name": "Mirror Lake Community Library",
+      "wikidata": "Q12061875",
+      "names": {}
+    },
+    {
+      "id": "w332237800",
+      "name": "Open Air Post Office",
+      "wikidata": "Q7891052",
+      "names": {
+        "fr": "Bureau de poste de St. Petersburg"
+      }
+    },
+    {
+      "id": "w563870513",
+      "name": "Museum of Fine Arts, St. Petersburg",
+      "wikidata": "Q1954748",
+      "names": {
+        "fr": "Museum of Fine Arts",
+        "de": "Museum of Fine Arts",
+        "pt": "Museum of Fine Arts"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      27.7736798,
+      -82.6335378
+    ],
+    "facing": 289,
+    "distance": 1560,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      27.7742458,
+      -82.6325581
+    ],
+    "facing": 18,
+    "rise": -0.08
+  },
+  "photoSpots": {
+    "near": [
+      27.77326,
+      -82.63368
+    ]
+  },
+  "private": [
+    "r11207285",
+    "r19406815",
+    "w1418536694",
+    "w164205280",
+    "w164207574",
+    "w164207577",
+    "w180075573",
+    "w189263395",
+    "w189263403",
+    "w189263411",
+    "w189263414",
+    "w189263417",
+    "w189263424",
+    "w189263432",
+    "w189309909",
+    "w198366638",
+    "w308390154",
+    "w308409671",
+    "w308409703",
+    "w308409710",
+    "w308409715",
+    "w366304177",
+    "w366304179",
+    "w366304181",
+    "w366304187",
+    "w366304191",
+    "w366304194",
+    "w366304479",
+    "w366304480",
+    "w366304481",
+    "w366304488",
+    "w366333217",
+    "w366333218",
+    "w366333235",
+    "w366333236",
+    "w515859869",
+    "w524148864",
+    "w524148902",
+    "w524149762",
+    "w524149839",
+    "w525638590",
+    "w525639319",
+    "w525641732",
+    "w525642067",
+    "w525642493",
+    "w525642539",
+    "w525642644",
+    "w525642679",
+    "w525651739",
+    "w525652541",
+    "w525660950",
+    "w525776662",
+    "w525776663",
+    "w525776665",
+    "w525776667",
+    "w525776668",
+    "w525776669",
+    "w525776670",
+    "w525776671",
+    "w525776672",
+    "w525776673",
+    "w525776674",
+    "w525776675",
+    "w525776762",
+    "w525776766",
+    "w525776769",
+    "w525776799",
+    "w525776971",
+    "w525776972",
+    "w525776976",
+    "w525776978",
+    "w525776986",
+    "w525776990",
+    "w525776999",
+    "w525777001",
+    "w525777002",
+    "w525777004",
+    "w525777005",
+    "w525777008",
+    "w525777009",
+    "w525777029",
+    "w525777030",
+    "w525777031",
+    "w525777040",
+    "w529750286",
+    "w533245596",
+    "w533245612",
+    "w533245623",
+    "w533245693",
+    "w533247100",
+    "w533247229",
+    "w533247245",
+    "w533247263",
+    "w533247299",
+    "w535316608",
+    "w535316627",
+    "w535316628",
+    "w535316649",
+    "w535316650",
+    "w535317154",
+    "w535317183",
+    "w535317188",
+    "w535317252",
+    "w535317344",
+    "w535317349",
+    "w535317350",
+    "w535317354",
+    "w535317358",
+    "w535317359",
+    "w535317360",
+    "w535317364",
+    "w535317365",
+    "w535317366",
+    "w535317383",
+    "w535317400",
+    "w535317408",
+    "w535317409",
+    "w535317410",
+    "w535317411",
+    "w535317428",
+    "w560482777",
+    "w563870374",
+    "w563870379",
+    "w563870398",
+    "w563870403",
+    "w563870404",
+    "w563870405",
+    "w563870407",
+    "w563870408",
+    "w563870409",
+    "w563870447",
+    "w563870492",
+    "w563870681",
+    "w563870682",
+    "w563870683",
+    "w563870684",
+    "w563870685",
+    "w563870686",
+    "w563870688",
+    "w563870689",
+    "w563870693",
+    "w563870695",
+    "w563870697",
+    "w563870698",
+    "w563870701",
+    "w563870705",
+    "w563870707",
+    "w563870712",
+    "w563870716",
+    "w563870717",
+    "w563870720",
+    "w563870873",
+    "w563870874",
+    "w563870875",
+    "w563870876",
+    "w563870877",
+    "w563870878",
+    "w563870884",
+    "w563870885",
+    "w563870889",
+    "w563870890",
+    "w563870894",
+    "w563870895",
+    "w563870896",
+    "w563870902",
+    "w563870906",
+    "w563870993",
+    "w563870995",
+    "w563870996",
+    "w563870997",
+    "w563870999",
+    "w563871002",
+    "w563871003",
+    "w563871004",
+    "w563871005",
+    "w563871007",
+    "w563871008",
+    "w563871009",
+    "w563871010",
+    "w563871011",
+    "w563871012",
+    "w563871015",
+    "w563871016",
+    "w563871018",
+    "w563871027",
+    "w563871028",
+    "w563871029",
+    "w563871030",
+    "w563871032",
+    "w563871035",
+    "w563871036",
+    "w563871042",
+    "w563871046",
+    "w563871052",
+    "w563871056",
+    "w563871064",
+    "w563871068",
+    "w563871069",
+    "w563871071",
+    "w563871072",
+    "w563871077",
+    "w563871083",
+    "w563871084",
+    "w563871085",
+    "w563871086",
+    "w563871089",
+    "w563871091",
+    "w563871096",
+    "w563871099",
+    "w563871101",
+    "w563871106",
+    "w632428313",
+    "w712720718",
+    "w712720719",
+    "w712720720",
+    "w724752834",
+    "w724752835",
+    "w724752836",
+    "w987621970"
+  ]
+}

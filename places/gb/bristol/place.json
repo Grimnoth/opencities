@@ -1,0 +1,247 @@
+{
+  "id": "gb/bristol",
+  "name": "Bristol",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "布里斯托",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bristol",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bristol",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ブリストル",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bristol",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bristol",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bristol",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "브리스틀",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "ब्रिस्टल",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bristol",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Бристоль",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "בריסטול",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bristol",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "برستل",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bristol",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bristol",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bristol",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bristol",
+      "region": "England"
+    },
+    "th": {
+      "name": "บริสตอล",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.4527,
+    -2.6005
+  ],
+  "reach": 5000,
+  "population": 463400,
+  "populationSource": "https://www.openstreetmap.org/relation/5746665",
+  "qualifies": "Bristol has about 463,400 people.",
+  "osm": "relation/5746665",
+  "wikidata": "Q23154",
+  "style": "bristol",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 150017,
+    "drawn": 44200,
+    "recorded": 43569,
+    "floors": 199,
+    "guessed": 432,
+    "sections": 22110,
+    "bridges": 239,
+    "trees": 89620,
+    "mappedTrees": 40927,
+    "joined": 105817,
+    "blocks": 48901
+  },
+  "relief": 117,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      51.4549,
+      -2.6279
+    ],
+    "facing": 150,
+    "distance": 440,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      51.456586,
+      -2.626822
+    ],
+    "facing": 196,
+    "rise": 0.12
+  },
+  "landmarks": [
+    {
+      "id": "w511802239",
+      "name": "Clifton Suspension Bridge",
+      "wikidata": "Q162170",
+      "names": {
+        "zh": "克利夫頓吊橋",
+        "es": "Puente colgante de Clifton",
+        "fr": "Pont suspendu de Clifton",
+        "ja": "クリフトン吊橋",
+        "de": "Clifton Suspension Bridge",
+        "pt": "Ponte Pênsil de Clifton",
+        "it": "Ponte sospeso di Clifton",
+        "ko": "클리프턴 현수교",
+        "pl": "Clifton Suspension Bridge",
+        "ru": "Клифтонский мост",
+        "he": "הגשר התלוי של קליפטון",
+        "fi": "Cliftonin riippusilta",
+        "ar": "جسر كليفتون المعلق",
+        "tr": "Clifton Asma Köprüsü",
+        "vi": "Cầu dây võng Clifton"
+      }
+    },
+    {
+      "id": "w48859354",
+      "name": "SS Great Britain",
+      "names": {
+        "zh": "SS大不列顛",
+        "es": "SS Great Britain",
+        "fr": "Great Britain",
+        "ja": "グレートブリテン",
+        "de": "Great Britain",
+        "pt": "SS Great Britain",
+        "it": "Great Britain",
+        "pl": "SS Great Britain",
+        "ru": "Грейт Бритн",
+        "he": "גרייט בריטיין",
+        "fi": "SS Great Britain",
+        "ar": "إس إس جريت برتن",
+        "tr": "SS Great Britain",
+        "th": "เอสเอส เกรตบริเตน"
+      }
+    },
+    {
+      "id": "w22751075",
+      "name": "Cabot Tower",
+      "names": {
+        "zh": "卡博特塔",
+        "fr": "Tour Cabot",
+        "pl": "Wieża Cabot"
+      }
+    },
+    {
+      "id": "w15718953",
+      "name": "St Mary Redcliffe",
+      "names": {
+        "zh": "圣玛丽红崖教堂",
+        "ja": "聖メアリー ・レッドクリフ教会",
+        "de": "St Mary Redcliffe",
+        "it": "St. Mary Redcliffe",
+        "hi": "सेंट मेरी रेडक्लिफ",
+        "he": "כנסיית סנט מרי רדקליף"
+      }
+    },
+    {
+      "id": "w48937931",
+      "name": "Bristol Cathedral",
+      "names": {
+        "zh": "布里斯托尔座堂",
+        "es": "Catedral de Brístol",
+        "fr": "Cathédrale de la Sainte-et-Indivisible-Trinité de Bristol",
+        "ja": "ブリストル大聖堂",
+        "de": "Bristol Cathedral",
+        "pt": "Catedral de Bristol",
+        "it": "Cattedrale di Bristol",
+        "pl": "Katedra w Bristolu",
+        "ru": "Бристольский собор",
+        "he": "קתדרלת בריסטול",
+        "fi": "Bristolin tuomiokirkko",
+        "ar": "كاتدرائية برستل",
+        "id": "Katedral Bristol",
+        "tr": "Bristol Katedrali"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, heights and shapes of roofs, and towers that the map has no sections for"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

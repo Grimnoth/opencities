@@ -29,9 +29,10 @@ export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Sol
   let current: Solid[] | null = null, walls: Shape[] = [];
   let names: { name: string; x: number; y: number; rank: number }[] = [];
   const changed = () => {
-    const source = typeof solids === "function" ? solids() : solids;
-    if (source === current) return false;
-    current = source;
+    const list = typeof solids === "function" ? solids() : solids;
+    if (list === current) return false;
+    current = list;
+    const source = list.filter((s) => !s.site);
     walls = source.map((s) => shape(s.ring.flatMap((p) => [p.x * 2, p.y * 2])));
     // The best-known and tallest buildings get their names first.
     const tops = new Map<string, Solid>(), feet = new Map<string, number>();

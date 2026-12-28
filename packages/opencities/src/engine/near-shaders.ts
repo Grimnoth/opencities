@@ -1,4 +1,5 @@
-import { fog, sunlight } from "./shaders.ts";
+import { mirror } from "./mirror.ts";
+import { fog, skylight, sunlight } from "./shaders.ts";
 
 export const nearVertex = /* glsl */ `
   attribute vec4 aColor; attribute vec2 aPicture; attribute float aKind;
@@ -18,7 +19,9 @@ export const nearVertex = /* glsl */ `
 export const nearFragment = /* glsl */ `
   ${fog}
   ${sunlight}
-  uniform vec3 uTone[4]; uniform float uHelp; uniform float uStorm; uniform vec3 uSky; uniform vec3 uMid;
+  ${skylight}
+  uniform vec3 uTone[4]; uniform float uHelp; uniform float uStorm; uniform vec3 uSky;
+  ${mirror}
   uniform sampler2D uSheet; uniform sampler2D uOwnMap; uniform mat4 uOwnView; uniform float uOwnCell; uniform float uFoot;
   varying vec3 vPos; varying vec3 vNear; varying vec3 vNormal2; varying vec4 vColor2; varying vec2 vPicture; varying float vDist; flat varying int vKind; flat varying int vSpot;
   uniform vec4 uSpots[16];
@@ -105,14 +108,18 @@ export const nearFragment = /* glsl */ `
       #endif
     }
     float sky = mix(0.5, 1.24, sqrt(open));
-    vec3 ambient = uShade * mix(vec3(0.50, 0.52, 0.57), vec3(0.62, 0.67, 0.76), 0.5 + 0.5 * n.y) * sky;
+    vec3 ambient = uShade * skylight(n) * sky;
     // Light the ground sends back up warms the underside of ledges.
     ambient += uBeam * vec3(0.10, 0.085, 0.06) * (0.5 - 0.5 * n.y) * open;
-    vec3 lit = paint * (ambient + uBeam * sun * 0.68);
+    vec3 lit = paint * (ambient + uBeam * sun * 0.74);
     // Pale stone in full sun keeps its joints and carving instead of turning white.
     lit = mix(lit, 0.72 + 0.3 * (1.0 - exp(-(lit - 0.72) / 0.3)), step(0.72, lit));
     if (shine > 0.0) {
-      vec3 r = reflect(-eye, n), seen = r.y > 0.0 ? mix(mix(uHorizon, uMid, smoothstep(0.0, 0.3, r.y)), uSky, smoothstep(0.25, 0.8, r.y) * (1.0 - uStorm)) : mix(uHorizon, uGround * 0.35, smoothstep(0.0, 0.25, -r.y));
+      vec3 r = reflect(-eye, n), seen = r.y > 0.0 ? skyIn(r) : streetIn(r);
+      #ifdef MIRROR
+      // A little way out, past the plain shape that the picture of the roofs holds.
+      if (vKind == 8 && vDist < 1500.0) seen = mirrored(vPos + n * 4.0, r, uFoot, 1.0 - smoothstep(180.0, 450.0, vDist));
+      #endif
       float graze = pow(1.0 - max(dot(n, eye), 0.0), 4.0), much = clamp(shine + (1.0 - shine) * graze * (1.0 - rough), 0.0, 1.0) * mix(0.4, 1.0, open);
       bool metal = vKind == 5 || vKind == 6;
       lit = mix(lit, seen * (metal ? paint * 1.35 : vec3(0.85)), much * (metal ? 0.8 : 0.7));
@@ -129,6 +136,6 @@ export const nearFragment = /* glsl */ `
       else if (vKind == 8) lit += warm * lamp * uNight * 0.7;
       else lit += paint * vec3(1.0, 0.72, 0.42) * uNight * (0.22 + 0.5 * exp(-max(over, 0.0) / 22.0)) * mix(0.35, 1.0, open) * (0.65 - 0.35 * n.y);
     }
-    gl_FragColor = vec4(haze(lit, vDist), cover);
+    gl_FragColor = vec4(haze(lit, vDist, vPos), cover);
   }
 `;

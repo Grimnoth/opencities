@@ -1,0 +1,89 @@
+{
+ "id": "w75222691",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 19.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6044082, 3.8960874],
+    [43.6046777, 3.8962177],
+    [43.6047316, 3.8960005],
+    [43.6044396, 3.8959571]
+   ],
+   "top": 17.9,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6045929, 3.8960506],
+    [43.6046658, 3.896066],
+    [43.6047306, 3.8960097],
+    [43.604438, 3.8959661],
+    [43.6044688, 3.8960366],
+    [43.6045921, 3.896055]
+   ],
+   "top": 19.8,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6046475, 3.8961384],
+    [43.6044651, 3.8960515],
+    [43.6044063, 3.896092],
+    [43.6046773, 3.8962211]
+   ],
+   "top": 19.4,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6046111, 3.8960578],
+    [43.6045929, 3.8960506],
+    [43.6045921, 3.896055],
+    [43.6044688, 3.8960366],
+    [43.6044651, 3.8960515],
+    [43.6046475, 3.8961384],
+    [43.6046658, 3.896066]
+   ],
+   "top": 18.3,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6046773, 3.8962211],
+    [43.6047306, 3.8960097],
+    [43.6046658, 3.896066],
+    [43.6046475, 3.8961384]
+   ],
+   "top": 19.4,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6044651, 3.8960515],
+    [43.6044688, 3.8960366],
+    [43.604438, 3.8959661],
+    [43.6044063, 3.896092]
+   ],
+   "top": 19.4,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  }
+ ]
+}

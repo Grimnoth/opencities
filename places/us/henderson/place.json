@@ -1,0 +1,246 @@
+{
+  "id": "us/henderson",
+  "name": "Henderson",
+  "region": "Nevada",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "亨德森",
+      "region": "内华达州"
+    },
+    "es": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "fr": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "ja": {
+      "name": "Henderson",
+      "region": "ネバダ州"
+    },
+    "de": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "pt": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "it": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "ko": {
+      "name": "Henderson",
+      "region": "네바다"
+    },
+    "hi": {
+      "name": "Henderson",
+      "region": "नेवाडा"
+    },
+    "pl": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "ru": {
+      "name": "Хендерсон",
+      "region": "Невада"
+    },
+    "he": {
+      "name": "Henderson",
+      "region": "נבדה"
+    },
+    "fi": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "ar": {
+      "name": "Henderson",
+      "region": "نيفادا"
+    },
+    "id": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "tr": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "vi": {
+      "name": "Henderson",
+      "region": "Nevada"
+    },
+    "ne": {
+      "name": "Henderson",
+      "region": "Nevada"
+    }
+  },
+  "kind": "city",
+  "center": [
+    36.045,
+    -115.047
+  ],
+  "reach": 5900,
+  "population": 310390,
+  "populationSource": "https://www.openstreetmap.org/relation/170116",
+  "qualifies": "Henderson has about 310,390 people.",
+  "osm": "relation/170116",
+  "wikidata": "Q49267",
+  "style": "henderson",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1180,
+    2714,
+    6195
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 28338,
+    "drawn": 28338,
+    "recorded": 6,
+    "floors": 97,
+    "guessed": 28235,
+    "sections": 587,
+    "bridges": 380,
+    "trees": 89729,
+    "mappedTrees": 2845,
+    "joined": 46869,
+    "blocks": 30733,
+    "canopy": 30837,
+    "measured": 58088,
+    "notMeasured": 980
+  },
+  "relief": 436,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      36.0214,
+      -115.0897
+    ],
+    "facing": 140,
+    "distance": 480,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      36.02253,
+      -115.09188
+    ],
+    "facing": 154,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {
+      "id": "r23150239",
+      "name": "Green Valley Ranch",
+      "wikidata": "Q5603390",
+      "also": [
+        "w341326765",
+        "w341326766",
+        "w341326770"
+      ],
+      "names": {
+        "fr": "Green Valley Ranch",
+        "pl": "Green Valley Ranch Resort, Spa & Casino",
+        "vi": "Green Valley Ranch"
+      }
+    },
+    {
+      "id": "w100499178",
+      "name": "Ethel M Chocolate Factory",
+      "wikidata": "Q2964298",
+      "names": {
+        "zh": "埃塞爾M巧克力工廠",
+        "es": "Ethel M Chocolate Factory",
+        "fr": "Chocolaterie Ethel M",
+        "tr": "Ethel M"
+      }
+    },
+    {
+      "id": "w27738460",
+      "name": "Sunset Station",
+      "wikidata": "Q7641354",
+      "names": {
+        "pl": "Sunset Station"
+      }
+    },
+    {
+      "id": "w1068868023",
+      "name": "Lee's Family Forum",
+      "wikidata": "Q96380515",
+      "names": {
+        "zh": "Dollar貸款中心",
+        "de": "Dollar Loan Center",
+        "ko": "달러 로운 센터",
+        "fi": "Lee's Family Forum"
+      }
+    },
+    {
+      "id": "w1171476221",
+      "name": "America First Center"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/henderson-trumpet.mjs",
+      "used": "Shape of Trumpet on the field"
+    },
+    {
+      "name": "Brian Brake, on Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Green_Valley_Ranch_hotel_and_pool_(2005).jpg",
+      "used": "Looked at for the colors of Green Valley Ranch"
+    },
+    {
+      "name": "John Phelan, on Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Sunset_Station,_Henderson_NV.jpg",
+      "used": "Looked at for the colors of Sunset Station"
+    },
+    {
+      "name": "Ron Mader, on Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:DLC_Arena_01.2022.png",
+      "used": "Looked at for the colors of Lee's Family Forum"
+    }
+  ],
+  "measured": "2026-12-26",
+  "heights": "Measured by the 2022 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

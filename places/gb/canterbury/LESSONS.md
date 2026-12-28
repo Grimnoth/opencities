@@ -1,0 +1,14 @@
+# Lessons from Canterbury
+
+- **How to build it again.** `npm run new -- "Canterbury, England" --at "51.2798,1.0828" --reach 4500 --most 26000 --extract .cache/Canterbury.osm.pbf` takes about three minutes. The extract is the box [51.20, 0.96, 51.36, 1.21] from [Slice OSM](https://slice.openstreetmap.us). The models stay. To change one, edit its script in `site/scripts/art/` and run it with `places/gb/canterbury`: `canterbury-cathedral.mjs`, `canterbury-landmarks.mjs`, `canterbury-walls.mjs`, `canterbury-mound.mjs`, `canterbury-churches.mjs` and `canterbury-buildings.mjs`. Most take one name, such as `westgate`. They share `canterbury-kit.mjs`, which builds on `york-kit.mjs` from York.
+- **The low town is one even level.** The old town and the meadows of the Stour lie 5 to 16 m above the sea. Drawn as one level at 11 m, its lanes and lawns are as sharp as on a flat map. St Martin's Hill, St Dunstan's and the university's hills rise from it.
+- **Banks and mounds are too steep for the map's ground.** Its squares are about 30 m wide, and the Dane John lost half its height in them. So the ground inside the walls is even, and the mound and the bank behind the wall are models read from the laser scan.
+- **Heights are above the street outside.** The wall is measured from the ditch side, where people see it whole.
+- **OpenStreetMap's outlines lie 2 to 4 m west of the laser scan here.** The models follow the scan.
+- **The best scan is from December 2019, at 1 m.** One of 0.5 m from 2017 covers the city itself, and the models are measured on that one.
+- **The cathedral is 72 m tall.** Kent's heritage record says 235 feet, and the scan agrees. The map said 69 m.
+- **A picture book out of copyright helps.** Hartley Withers' [The Cathedral Church of Canterbury](https://www.gutenberg.org/ebooks/22832) has photos from about 1900 of the cathedral, the Westgate and Christ Church Gate. Their windows, arches and carving follow it.
+- **Check a Wikidata number before you use it.** `npm run languages` takes any number and fetches the names of whatever it belongs to. OpenStreetMap often has the right one in the building's tags.
+- **Walk through a gate with its neighbors in place.** The map draws the hotel beside Christ Church Gate about 4 m too far west, over half of the archway, so people got stuck. `buildings/w222945053.json` starts the house where the laser scan shows it.
+- **What is guessed:** which old house has plaster, brick or stone, most roof colors, the windows and doors of the churches, the timber of the Weavers' House, the front of the Beaney, and the colors of the shields on Christ Church Gate.
+- **Still plain:** the abbey's crypt and Cemetery Gate, the crooked house in Palace Street, the Norman staircase and Green Court of the King's School, the Roman Museum, the windmill, the university, and St Nicholas in Sturry.

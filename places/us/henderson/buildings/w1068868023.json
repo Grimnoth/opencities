@@ -1,0 +1,127 @@
+{
+  "id": "w1068868023",
+  "name": "Lee's Family Forum",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 15.2,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-25"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1068868023",
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://commons.wikimedia.org/wiki/File:DLC_Arena_01.2022.png"
+  ],
+  "notes": "Outline from the map, and heights from the scan. The arched roof is simplified. Colors are from a photo taken shortly before it opened, when it was called the Dollar Loan Center.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.0188681,
+          -115.0812246
+        ],
+        [
+          36.0193263,
+          -115.0807858
+        ],
+        [
+          36.0196092,
+          -115.0808469
+        ],
+        [
+          36.0198114,
+          -115.0812024
+        ],
+        [
+          36.0199057,
+          -115.0812246
+        ],
+        [
+          36.0198563,
+          -115.0815857
+        ],
+        [
+          36.0193352,
+          -115.0820579
+        ],
+        [
+          36.0192769,
+          -115.0819523
+        ],
+        [
+          36.0190343,
+          -115.0819023
+        ],
+        [
+          36.0188322,
+          -115.0815468
+        ],
+        [
+          36.0187603,
+          -115.0815301
+        ],
+        [
+          36.0187783,
+          -115.0812079
+        ]
+      ],
+      "top": 10.6,
+      "wall": "#a4a8ab",
+      "roofColor": "#d9dbda",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          36.0189389,
+          -115.0814509
+        ],
+        [
+          36.0193771,
+          -115.0808191
+        ],
+        [
+          36.019736,
+          -115.0812212
+        ],
+        [
+          36.0191533,
+          -115.0817903
+        ]
+      ],
+      "base": 10.6,
+      "top": 14.2,
+      "roof": "gable",
+      "roofHeight": 1.8,
+      "wall": "#e3e5e5",
+      "roofColor": "#e6e7e5",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          36.0196335,
+          -115.081439
+        ],
+        [
+          36.0196542,
+          -115.0812957
+        ],
+        [
+          36.019753,
+          -115.0813179
+        ],
+        [
+          36.0197332,
+          -115.0814601
+        ]
+      ],
+      "top": 15.2,
+      "wall": "#2d2f32",
+      "roofColor": "#55585b",
+      "windows": "none"
+    }
+  ]
+}

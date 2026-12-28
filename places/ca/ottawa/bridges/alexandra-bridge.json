@@ -1,0 +1,50 @@
+{
+  "id": "alexandra-bridge",
+  "name": "Alexandra Bridge",
+  "by": "gdilla",
+  "type": "truss",
+  "deck": 17,
+  "width": 10,
+  "lowest": 11,
+  "color": "#6d7170",
+  "towerColor": "#5f6362",
+  "legs": 2,
+  "legThickness": 0.8,
+  "crossbars": [
+    33,
+    26
+  ],
+  "braced": true,
+  "towers": [
+    {
+      "at": [
+        45.42966,
+        -75.70302
+      ],
+      "top": 35
+    },
+    {
+      "at": [
+        45.430358,
+        -75.704912
+      ],
+      "top": 35
+    }
+  ],
+  "ends": [
+    [
+      45.42935,
+      -75.702182
+    ],
+    [
+      45.430655,
+      -75.705716
+    ]
+  ],
+  "shapeSources": [
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/way/396280049",
+    "https://commons.wikimedia.org/wiki/File:Alexandra_Bridge,_Ottawa-Gatineau,_South_view_20170422_1.jpg"
+  ],
+  "notes": "The road's height, the two peaks and the lowest point of the trusses between them are read from the 2020 laser scan in Canada's national height mosaic at 1 m. The truss pattern and color are estimated from the photo. The two smaller trusses toward Gatineau are left out."
+}

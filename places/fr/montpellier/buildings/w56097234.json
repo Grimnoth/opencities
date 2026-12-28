@@ -1,0 +1,81 @@
+{
+ "id": "w56097234",
+ "name": "Laboratoire de Parasitologie",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6296373, 3.8543584],
+    [43.6295474, 3.8544452],
+    [43.6295789, 3.8545011],
+    [43.6295384, 3.8545383],
+    [43.6295205, 3.8545073],
+    [43.6294262, 3.8545817],
+    [43.6296283, 3.8549539],
+    [43.629754, 3.8548174],
+    [43.6298034, 3.8549105],
+    [43.6299157, 3.8547926],
+    [43.6298484, 3.8546623],
+    [43.6298214, 3.8546872]
+   ],
+   "top": 2.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6297163, 3.8548639],
+    [43.6297527, 3.8548211],
+    [43.6298028, 3.854913],
+    [43.6298922, 3.8548209],
+    [43.6296377, 3.8543549],
+    [43.6295486, 3.8544448],
+    [43.6295764, 3.854497],
+    [43.6295378, 3.8545359],
+    [43.6295218, 3.8545057],
+    [43.6294243, 3.854582],
+    [43.6296278, 3.8549554]
+   ],
+   "top": 7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6299176, 3.8547936],
+    [43.6298459, 3.8546623],
+    [43.6298201, 3.8546889],
+    [43.6298918, 3.8548202]
+   ],
+   "top": 3.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6295795, 3.8546138],
+    [43.6295744, 3.8546046],
+    [43.6295848, 3.8545939],
+    [43.6295774, 3.8545804],
+    [43.6295671, 3.8545911],
+    [43.6295615, 3.8545809],
+    [43.6295415, 3.8546016],
+    [43.6295595, 3.8546345]
+   ],
+   "top": 7.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

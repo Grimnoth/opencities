@@ -1,0 +1,39 @@
+name: Release
+# Moves the branch "release" to the newest version of main whose checks passed. The rules are in docs/reviewing.md, "The release branch".
+# It runs only the code on main. The repository variable RELEASE turns it on: with "on" it moves the branch, and with anything else it only says what it would do.
+on:
+  workflow_run:
+    workflows: [Check]
+    types: [completed]
+    branches: [main]
+  schedule: # When GitHub loses one of those, and to notice when nothing moves
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read # The checks of main
+  statuses: read # The timing
+  issues: write # The one that says it is stuck
+concurrency: release
+jobs:
+  release:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push')
+    # The same key as "Merge small changes", because GitHub doesn't let a job's own token push versions that change a workflow.
+    # A run that only says what it would do gets no key.
+    environment: ${{ vars.RELEASE == 'on' && 'merge' || '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          ssh-key: ${{ secrets.MERGE_KEY }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: site/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/scripts/release.mjs ${{ vars.RELEASE == 'on' && '--go' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}

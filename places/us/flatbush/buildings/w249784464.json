@@ -1,0 +1,18 @@
+{
+  "id": "w249784464",
+  "name": "Young Israel Talmud Torah of Flatbush",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 18.4,
+      "source": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Talmud_Torah_of_Flatbush_1305_Coney_Is_Av_cloudy_jeh.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talmud_Torah_of_Flatbush_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Talmud_Torah_of_Flatbush_-_06.jpg"
+  ],
+  "notes": "Photos by Jim.henderson, Oleg Yunakov, on Wikimedia Commons (CC BY-SA 3.0, CC BY-SA 4.0). The height is the city’s record. The public laser scan gives 18.9 m."
+}

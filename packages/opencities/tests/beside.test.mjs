@@ -96,10 +96,10 @@ test("two neighbors that don't fit together never take turns at the border", () 
 });
 
 test("the size of a map counts its ground too, and uses the limit every place has", async () => {
-  const { MOST: LIMIT, sizeOf, weightOf } = await import("../src/weight.mjs"), { ROOM } = await import("../src/engine/beside.ts"), { STYLES } = await import("../src/engine/styles.ts");
+  const { MOST: LIMIT, sizeOf, weightOf } = await import("../src/weight.mjs"), { ROOM } = await import("../src/engine/beside.ts"), { lookOf } = await import("../src/engine/styles.ts"), { withLook } = await import("../src/look.mjs");
   assert.equal(ROOM * 1e6, LIMIT);
   const folder = new URL("../../../places/us/camden/", import.meta.url), read = async (f) => JSON.parse(await (await import("node:fs/promises")).readFile(new URL(f, folder), "utf8"));
-  const { center, style } = await read("place.json"), scene = await read("scene.json"), look = STYLES[style] ?? STYLES.city;
+  const place = withLook((await import("node:url")).fileURLToPath(folder), await read("place.json")), { center } = place, scene = await read("scene.json"), look = lookOf(place);
   const all = await sizeOf(scene, center, look), standing = weightOf(scene, center, look) / 1e6;
   assert.ok(all > standing && all < standing + 30, `${all} MB with the ground, ${standing} without`);
   assert.equal("innerWidth" in globalThis, false, "leaves nothing behind");

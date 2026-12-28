@@ -1,0 +1,38 @@
+{
+ "id": "w16095505",
+ "name": "House by Skeppsbron",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/16095505",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3251804,
+     18.0758701
+    ],
+    [
+     59.3251894,
+     18.076055
+    ],
+    [
+     59.3253556,
+     18.0760198
+    ],
+    [
+     59.3253421,
+     18.0758349
+    ]
+   ],
+   "top": 4.5,
+   "roof": "pointed",
+   "roofHeight": 0.5,
+   "wall": "#e8e8e8",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  }
+ ]
+}

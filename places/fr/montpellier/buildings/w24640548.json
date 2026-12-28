@@ -1,0 +1,64 @@
+{
+ "id": "w24640548",
+ "name": "Le Thèbes",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 15.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6094342, 3.8937736],
+    [43.6094567, 3.893724],
+    [43.6094657, 3.8936061],
+    [43.6088818, 3.8935317],
+    [43.6088728, 3.8936929]
+   ],
+   "top": 12.6,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6094285, 3.8937677],
+    [43.6094494, 3.8937255],
+    [43.6094579, 3.8936025],
+    [43.6088801, 3.8935269],
+    [43.6088685, 3.8936944]
+   ],
+   "top": 13,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6093686, 3.8936956],
+    [43.6093728, 3.893635],
+    [43.609286, 3.8936237],
+    [43.6092818, 3.8936842]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6090088, 3.8936466],
+    [43.6090129, 3.8935867],
+    [43.6089598, 3.8935798],
+    [43.6089556, 3.8936396]
+   ],
+   "top": 15.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

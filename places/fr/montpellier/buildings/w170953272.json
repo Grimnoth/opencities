@@ -1,0 +1,98 @@
+{
+ "id": "w170953272",
+ "name": "CHU de Montpellier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6311554, 3.8506116],
+    [43.6312228, 3.8506116],
+    [43.6312228, 3.8505682],
+    [43.6311464, 3.8505682],
+    [43.6306299, 3.8510769],
+    [43.6306568, 3.8511079],
+    [43.630841, 3.850928]
+   ],
+   "top": 6.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6306432, 3.8511236],
+    [43.6311558, 3.8506169],
+    [43.6311535, 3.8506082],
+    [43.6306381, 3.8511177]
+   ],
+   "top": 9.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6306381, 3.8511177],
+    [43.6311535, 3.8506082],
+    [43.6311514, 3.8505999],
+    [43.6306332, 3.8511121]
+   ],
+   "top": 9.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6306332, 3.8511121],
+    [43.6311514, 3.8505999],
+    [43.6311494, 3.8505923],
+    [43.6306287, 3.8511069]
+   ],
+   "top": 9.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6306287, 3.8511069],
+    [43.6311494, 3.8505923],
+    [43.6311476, 3.8505854],
+    [43.6306247, 3.8511023]
+   ],
+   "top": 8.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6306247, 3.8511023],
+    [43.6311476, 3.8505854],
+    [43.631146, 3.8505796],
+    [43.6306212, 3.8510984]
+   ],
+   "top": 8.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6306212, 3.8510984],
+    [43.631146, 3.8505796],
+    [43.6311448, 3.8505749],
+    [43.6306185, 3.8510952]
+   ],
+   "top": 7.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

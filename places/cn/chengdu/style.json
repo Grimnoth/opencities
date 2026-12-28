@@ -1,0 +1,10 @@
+{
+  "about": "Beige and pale tile, gray render and some brown-red brick and blue-gray glass, with dark gray clay tiles on old houses, under evergreen trees.",
+  "walls": ["#d8cfbf", "#c8bba6", "#bdbab2", "#e0dacd", "#b3937c", "#cbb79d", "#a9b1b4"],
+  "roofs": ["#a4a19a", "#8a8985", "#bab6ad"],
+  "ground": "#a09c91",
+  "road": "#5f6165",
+  "green": "#547842",
+  "tiles": ["#55585a", "#626463", "#4b4e50", "#6f6a64"],
+  "glass": 0.35
+}

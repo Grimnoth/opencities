@@ -1,0 +1,46 @@
+{
+ "id": "r1320747",
+ "name": "Parliament House",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 25,
+   "source": "https://fi.wikipedia.org/wiki/Eduskuntatalo",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/89533459",
+  "https://commons.wikimedia.org/wiki/File:Eduskuntatalo_20211025.jpg",
+  "https://commons.wikimedia.org/wiki/File:Eduskuntatalo_2_2020-03-23.jpg",
+  "https://www.openstreetmap.org/relation/1320747"
+ ],
+ "notes": "The map draws the Parliament House twice: as w89533459 and as this ring around its courtyard. The whole shape is in w89533459. This file holds only the wall above the fourteen columns, so that the ring's plain block does not stand inside the shape. Its 17 m foot is estimated from the photos on Wikimedia Commons, and the 25 m is from Finnish Wikipedia.",
+ "sections": [
+  {
+   "outline": [
+    [
+     60.172405,
+     24.933541
+    ],
+    [
+     60.17277,
+     24.933314
+    ],
+    [
+     60.172779,
+     24.933369
+    ],
+    [
+     60.172413,
+     24.933596
+    ]
+   ],
+   "base": 17,
+   "top": 25,
+   "wall": "#b3a297",
+   "roofColor": "#8f8880",
+   "windows": "none"
+  }
+ ]
+}

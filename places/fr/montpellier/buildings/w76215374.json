@@ -1,0 +1,53 @@
+{
+ "id": "w76215374",
+ "name": "Bâtiment L Amphi 3 & 4",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 5.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.635638, 3.8526401],
+    [43.6357503, 3.8525408],
+    [43.6356425, 3.8523175],
+    [43.6355751, 3.8521625],
+    [43.6354628, 3.8522617],
+    [43.6355616, 3.8524726]
+   ],
+   "top": 4.7,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6357476, 3.8525441],
+    [43.6355734, 3.8521642],
+    [43.6354887, 3.8522379],
+    [43.6356629, 3.8526178]
+   ],
+   "top": 5.8,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6356629, 3.8526178],
+    [43.6354887, 3.8522379],
+    [43.6354605, 3.8522623],
+    [43.6356348, 3.8526422]
+   ],
+   "top": 5.1,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

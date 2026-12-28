@@ -1,0 +1,193 @@
+{
+  "id": "gb/belfast",
+  "name": "Belfast",
+  "region": "Northern Ireland",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "贝尔法斯特",
+      "region": "北爱尔兰"
+    },
+    "es": {
+      "name": "Belfast",
+      "region": "Irlanda del Norte"
+    },
+    "fr": {
+      "name": "Belfast",
+      "region": "Irlande du Nord"
+    },
+    "ja": {
+      "name": "ベルファスト",
+      "region": "北アイルランド"
+    },
+    "de": {
+      "name": "Belfast",
+      "region": "Nordirland"
+    },
+    "pt": {
+      "name": "Belfast",
+      "region": "Irlanda do Norte"
+    },
+    "it": {
+      "name": "Belfast",
+      "region": "Irlanda del Nord"
+    },
+    "ko": {
+      "name": "벨파스트",
+      "region": "북아일랜드"
+    },
+    "hi": {
+      "name": "बेलफ़ास्ट",
+      "region": "उत्तरी आयरलैंड"
+    },
+    "pl": {
+      "name": "Belfast",
+      "region": "Irlandia Północna"
+    },
+    "ru": {
+      "name": "Белфаст",
+      "region": "Северная Ирландия"
+    },
+    "he": {
+      "name": "בלפסט",
+      "region": "צפון אירלנד"
+    },
+    "fi": {
+      "name": "Belfast",
+      "region": "Pohjois-Irlanti"
+    },
+    "ar": {
+      "name": "بلفاست",
+      "region": "أيرلندا الشمالية"
+    },
+    "id": {
+      "name": "Belfast",
+      "region": "Irlandia Utara"
+    },
+    "tr": {
+      "name": "Belfast",
+      "region": "Kuzey İrlanda"
+    },
+    "vi": {
+      "name": "Belfast",
+      "region": "Bắc Ireland"
+    },
+    "ne": {
+      "name": "Belfast City District",
+      "region": "उत्तर आयरल्यान्ड"
+    },
+    "th": {
+      "name": "เบลฟาสต์",
+      "region": "ไอร์แลนด์เหนือ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.6035,
+    -5.9095
+  ],
+  "reach": 5500,
+  "population": 333000,
+  "populationSource": "https://www.openstreetmap.org/relation/19414244",
+  "qualifies": "Belfast has about 333,000 people.",
+  "osm": "relation/19414244",
+  "wikidata": "Q10686",
+  "style": "belfast",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "photoSpots": {
+    "near": [
+      54.6075,
+      -5.9075
+    ],
+    "mid": [
+      54.5985,
+      -5.925
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 147768,
+    "drawn": 44200,
+    "recorded": 40334,
+    "floors": 218,
+    "guessed": 3648,
+    "sections": 20415,
+    "bridges": 257,
+    "trees": 114032,
+    "mappedTrees": 70312,
+    "joined": 103568,
+    "blocks": 47304
+  },
+  "relief": 303,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      54.6092,
+      -5.899
+    ],
+    "facing": 240,
+    "distance": 620,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      54.608683,
+      -5.900829
+    ],
+    "facing": 61,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"w399604756","name":"Titanic Belfast","wikidata":"Q924254","names":{"zh":"泰坦尼克号纪念博物馆","es":"Titanic Belfast","fr":"Titanic Belfast","ja":"タイタニック・ベルファスト","de":"Titanic Belfast Museum","it":"Titanic Belfast","ru":"Титаник Белфаст","fi":"Titanic Belfast"}},
+    {"id":"r13361844","name":"Samson and Goliath","wikidata":"Q7410411","names":{"zh":"参孙与歌利亚","fi":"Samson ja Goliath"}},
+    {"id":"w539787113","name":"Belfast City Hall","wikidata":"Q3351920","names":{"zh":"贝尔法斯特市政厅","es":"Ayuntamiento de Belfast","fr":"Hôtel de ville de Belfast","ja":"ベルファスト・シティホール","de":"Belfast City Hall","it":"Municipio di Belfast","pl":"Ratusz w Belfaście","ru":"Белфастская ратуша","fi":"Belfastin kaupungintalo","id":"Balai Kota Belfast","tr":"Belfast belediye binası"}},
+    {"id":"r6010674","name":"Parliament Buildings","wikidata":"Q3175922","names":{"zh":"议会大厦","es":"Palacio de Stormont","fr":"Palais de Stormont","ja":"政府庁舎","it":"Palazzo del Parlamento"}},
+    {"id":"w14926876","name":"Belfast Castle","wikidata":"Q2716995","names":{"zh":"贝尔法斯特城堡","es":"Castillo de Belfast","ja":"ベルファスト城","de":"Belfast Castle","it":"Castello di Belfast","pl":"Zamek w Belfaście","ru":"Замок Белфаст","tr":"Belfast Kalesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Department of Agriculture, Environment and Rural Affairs (DAERA) and Bluesky, 2021 NI 3D Coastal Survey, edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.arcgis.com/home/item.html?id=a8cc7cc1603443139e41b9c6ef5b67f1",
+      "used": "Bare ground, roofs and trees beside the river and the docks"
+    },
+    {
+      "name": "Belfast City LIDAR (2006) and River Basin LIDAR (2013), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/1af1f042-2934-4912-8548-9186303ddb5f/lidar-belfast-city-2006",
+      "notice": "Belfast City LIDAR is provided by the Department for Infrastructure (Rivers) with the permission of the copyright owner, Cyient Europe Limited, and licensed under the Open Government Licence v3.0",
+      "used": "Bare ground, roofs and trees in the rest of the city"
+    },
+    {
+      "name": "Department of Agriculture, Environment and Rural Affairs (DAERA) and Bluesky, 2021 NI 3D Coastal Survey. Away from the river and the docks, contains modified Copernicus Sentinel data 2019",
+      "license": "OGL-UK-3.0; Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://www.arcgis.com/home/item.html?id=9c0fd3d15cfd446a9678cd6ea4d54dc7",
+      "used": "Aerial photos"
+    }
+  ],
+  "pits": [
+    {"name":"Building Dock","edge":[[54.610214,-5.898382],[54.609681,-5.897257],[54.605805,-5.902924],[54.60635,-5.904044]],"floor":[[[54.610214,-5.898382,-8.7],[54.609681,-5.897257,-8.7],[54.605805,-5.902924,-8.7],[54.60635,-5.904044,-8.7]]]},
+    {"name":"Thompson Dock","edge":[[54.614,-5.90087],[54.61638,-5.8999],[54.6164,-5.9006],[54.6141,-5.90153],[54.614,-5.9014]],"floor":[[[54.614,-5.90087,-10.2],[54.61638,-5.8999,-10.2],[54.6164,-5.9006,-10.2],[54.6141,-5.90153,-10.2],[54.614,-5.9014,-10.2]]]},
+    {"name":"Hamilton Dock","edge":[[54.60584,-5.91163],[54.60684,-5.91021],[54.60698,-5.9103],[54.60697,-5.91055],[54.606,-5.9119]],"floor":[[[54.60584,-5.91163,-4.2],[54.60684,-5.91021,-4.2],[54.60698,-5.9103,-4.2],[54.60697,-5.91055,-4.2],[54.606,-5.9119,-4.2]]]}
+  ]
+}

@@ -19,10 +19,10 @@ Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câ
 ## Điều gì xảy ra với pull request của bạn
 
 1. **Kiểm tra tự động** xem xét định dạng, vị trí, kích thước và nguồn.
-2. **Một người** xem kết quả bằng 3D.
+2. **Một người** xem kết quả bằng 3D. Những thay đổi nhỏ ở một địa điểm, như một tòa nhà, được gộp tự động sau khi vượt qua kiểm tra.
 3. Sau khi được gộp, thay đổi sẽ xuất hiện trên opencities.dev, và tên người dùng GitHub của bạn được thêm vào trang người đóng góp.
 
-**Mỗi người mỗi ngày, chúng tôi xem xét tối đa 5 pull request về thành phố, 5 về tòa nhà và 2 về toàn bộ ứng dụng,** để ai cũng đến lượt. Bạn có thể mở nhiều hơn, và phần còn lại chờ đến ngày hôm sau. Về toàn bộ ứng dụng nghĩa là thay đổi trình xem, trang web hoặc mã khác mà mọi thành phố đều dùng, kể cả khi đi kèm một thành phố.
+**Bạn có thể mở bao nhiêu pull request về thành phố và tòa nhà tùy thích.** Về toàn bộ ứng dụng, chúng tôi xem xét tối đa 2 pull request mỗi người mỗi ngày, và phần còn lại chờ đến ngày hôm sau. Về toàn bộ ứng dụng nghĩa là thay đổi trình xem, trang web hoặc mã khác mà mọi thành phố đều dùng, kể cả khi đi kèm một thành phố.
 
 ## Những đóng góp đầu tiên phù hợp
 

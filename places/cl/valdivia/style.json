@@ -1,0 +1,12 @@
+{
+  "about": "Wood siding and render in cream, yellow and gray-green, the timber houses of the German settlers, and concrete rebuilt after the earthquake of 1960, under painted metal roofs in red, green and gray, in a wet, green river country.",
+  "walls": ["#e3d9bd", "#d8c58f", "#c9c5b6", "#a9b0a0", "#b98a68", "#ece7da", "#9fa9ad", "#a56a54"],
+  "roofs": ["#9a9c9a", "#83888a", "#b0aea6"],
+  "ground": "#93987f",
+  "road": "#66686a",
+  "green": "#56793f",
+  "tiles": ["#8e4a3c", "#6f7578", "#54685a", "#9a5a45", "#5c6367", "#7f7b74"],
+  "wild": "#4f6b3f",
+  "clear": 20000,
+  "glass": 0.35
+}

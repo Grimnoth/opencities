@@ -1,0 +1,41 @@
+{
+ "id": "w1569468067",
+ "name": "Vista River Gardens",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 169.1,
+   "source": "https://www.skyscrapercenter.com/building/vista-river-gardens/42778",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1569468067"
+ ],
+ "notes": "Finished after the laser scan of early 2020, which shows its building site. The outline is the map's own, and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4757812,
+     -2.2619698
+    ],
+    [
+     53.4759429,
+     -2.2616981
+    ],
+    [
+     53.4761225,
+     -2.262
+    ],
+    [
+     53.4759653,
+     -2.2622717
+    ]
+   ],
+   "top": 169.1,
+   "wall": "#8c857d",
+   "windows": "separate"
+  }
+ ]
+}

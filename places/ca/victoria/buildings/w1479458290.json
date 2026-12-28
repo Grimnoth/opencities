@@ -1,0 +1,16 @@
+{
+  "id": "w1479458290",
+  "name": "Hudson House",
+  "by": "gdilla",
+  "facts": {"height":{"value":76.7,"source":"https://www.skyscrapercenter.com/building/hudson-house/48271","checked":"2026-12-27"}},
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/way/1479458290"],
+  "notes": "Plain shapes on purpose. Steps in the roof are read from LidarBC's survey of 2023 at 1 m. Windows and colors are guesses. The survey sees its highest spot at 78.8 m, 2 m above the published height.",
+  "sections": [
+    {"outline":[[48.4295305,-123.3625094],[48.4295416,-123.3621104],[48.4301268,-123.3620796],[48.4301876,-123.3623205],[48.4301857,-123.3625508]],"top":8,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4295405,-123.3624084],[48.4295489,-123.362104],[48.4296405,-123.3621098],[48.429632,-123.3624142]],"top":22.5,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4296363,-123.3622586],[48.4296409,-123.3620963],[48.4297934,-123.3621059],[48.4297889,-123.3622683]],"top":22.5,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4297883,-123.3624512],[48.429792,-123.3623199],[48.4300747,-123.3623378],[48.430071,-123.362469]],"top":70,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.429792,-123.3623199],[48.4297982,-123.3620954],[48.4300854,-123.3621135],[48.4300792,-123.3623381]],"top":73.3,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4298911,-123.3623113],[48.4298951,-123.3621666],[48.4299939,-123.3621728],[48.4299898,-123.3623175]],"base":73.3,"top":76.7,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"none"}
+  ]
+}

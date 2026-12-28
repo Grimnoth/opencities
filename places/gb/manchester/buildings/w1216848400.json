@@ -1,0 +1,182 @@
+{
+ "id": "w1216848400",
+ "name": "Co-op Live",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:City_of_Manchester_Stadium_2023_cropped.jpg",
+  "https://www.newsteelconstruction.com/wp/award-co-op-live-arena-manchester/"
+ ],
+ "notes": "A black box in three layers. The height is measured in an open aerial photo of July 2023, taken while it was being built, so it is right to about 2 m. The laser scan is older than the arena, and the outline is the map's own, which it calls approximate.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4868287,
+     -2.2012129
+    ],
+    [
+     53.4869753,
+     -2.1992275
+    ],
+    [
+     53.4860008,
+     -2.1989231
+    ],
+    [
+     53.4858542,
+     -2.2009231
+    ]
+   ],
+   "top": 4.5,
+   "wall": "#4a5158",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.4868368,
+     -2.2012351
+    ],
+    [
+     53.4869862,
+     -2.1992111
+    ],
+    [
+     53.4859928,
+     -2.1989008
+    ],
+    [
+     53.4858433,
+     -2.2009396
+    ]
+   ],
+   "base": 4.5,
+   "top": 13.4,
+   "wall": "#17191c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.486831,
+     -2.2012193
+    ],
+    [
+     53.4869784,
+     -2.1992228
+    ],
+    [
+     53.4859985,
+     -2.1989168
+    ],
+    [
+     53.4858511,
+     -2.2009278
+    ]
+   ],
+   "base": 13.4,
+   "top": 14.2,
+   "wall": "#54595e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.4868414,
+     -2.2012478
+    ],
+    [
+     53.4869924,
+     -2.1992017
+    ],
+    [
+     53.4859882,
+     -2.1988881
+    ],
+    [
+     53.4858371,
+     -2.2009491
+    ]
+   ],
+   "base": 14.2,
+   "top": 23.4,
+   "wall": "#17191c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.4868356,
+     -2.2012319
+    ],
+    [
+     53.4869847,
+     -2.1992134
+    ],
+    [
+     53.4859939,
+     -2.198904
+    ],
+    [
+     53.4858449,
+     -2.2009373
+    ]
+   ],
+   "base": 23.4,
+   "top": 24.2,
+   "wall": "#54595e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.486846,
+     -2.2012605
+    ],
+    [
+     53.4869987,
+     -2.1991923
+    ],
+    [
+     53.4859836,
+     -2.1988753
+    ],
+    [
+     53.4858309,
+     -2.2009586
+    ]
+   ],
+   "base": 24.2,
+   "top": 32.6,
+   "wall": "#17191c",
+   "windows": "none",
+   "roofColor": "#3a3e42"
+  },
+  {
+   "outline": [
+    [
+     53.4867942,
+     -2.2011178
+    ],
+    [
+     53.4869286,
+     -2.1992978
+    ],
+    [
+     53.4860353,
+     -2.1990189
+    ],
+    [
+     53.4859009,
+     -2.2008521
+    ]
+   ],
+   "base": 32.6,
+   "top": 34.6,
+   "wall": "#8f9498",
+   "windows": "none",
+   "roofColor": "#a7abad"
+  }
+ ]
+}

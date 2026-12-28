@@ -1,0 +1,258 @@
+{
+  "id": "ng/lagos",
+  "name": "Lagos",
+  "region": "Lagos State",
+  "country": "Nigeria",
+  "names": {
+    "zh": {
+      "name": "拉哥斯",
+      "region": "拉哥斯"
+    },
+    "es": {
+      "name": "Lagos",
+      "region": "Estado de Lagos"
+    },
+    "fr": {
+      "name": "Lagos",
+      "region": "État de Lagos"
+    },
+    "ja": {
+      "name": "ラゴス",
+      "region": "ラゴス州"
+    },
+    "de": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "pt": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "it": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "ko": {
+      "name": "라고스",
+      "region": "라고스주"
+    },
+    "hi": {
+      "name": "लागोस्",
+      "region": "लेगोस राज्य"
+    },
+    "pl": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "ru": {
+      "name": "Лагос",
+      "region": "Лагос"
+    },
+    "he": {
+      "name": "לאגוס",
+      "region": "לאגוס"
+    },
+    "fi": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "ar": {
+      "name": "لاغوس",
+      "region": "لاغوس"
+    },
+    "id": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "tr": {
+      "name": "Lagos",
+      "region": "Lagos Eyaleti"
+    },
+    "vi": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "ne": {
+      "name": "Lagos",
+      "region": "Lagos"
+    },
+    "th": {
+      "name": "เลกอส",
+      "region": "รัฐเลกอส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    6.452,
+    3.412
+  ],
+  "reach": 5500,
+  "elevation": 5.3,
+  "population": 10404112,
+  "populationSource": "https://www.openstreetmap.org/node/27565124",
+  "qualifies": "Lagos has about 10,404,112 people.",
+  "osm": "node/27565124",
+  "wikidata": "Q8673",
+  "style": "lagos",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    1100,
+    2530,
+    5775
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 57646,
+    "drawn": 44200,
+    "recorded": 1299,
+    "floors": 1760,
+    "guessed": 41141,
+    "sections": 174,
+    "bridges": 475,
+    "trees": 60022,
+    "mappedTrees": 22,
+    "joined": 47406,
+    "blocks": 22688,
+    "canopy": 67430
+  },
+  "relief": 12,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      6.4757,
+      3.3703
+    ],
+    "facing": 135,
+    "distance": 950,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      6.47516,
+      3.36903
+    ],
+    "facing": 20
+  },
+  "landmarks": [
+    {"names":{"zh":"國家藝術劇院","es":"Teatro nacional de Nigeria","fr":"National Arts Theatre","tr":"Ulusal Sanatlar Tiyatrosu"},"id":"w217574079","name":"National Arts Theatre","wikidata":"Q6970499"},
+    {"names":{"zh":"萊基-伊科伊鏈橋","fr":"Pont de liaison Lekki-Ikoyi"},"id":"w499678924","name":"Lekki-Ikoyi Link Bridge","wikidata":"Q17109144"},
+    {"names":{"es":"Iglesia Catedral de Cristo de Lagos","fr":"Cathédrale du Christ de Lagos","ru":"Соборная церковь Христа"},"id":"w669975482","name":"Cathedral Church of Christ","wikidata":"Q17003559"},
+    {"names":{"zh":"NECOM公寓大樓","es":"NECOM House","fr":"NECOM House","th":"ตึกไนเทล"},"id":"w482032592","name":"NECOM House","also":["w10561268"],"wikidata":"Q16733944"},
+    {"names":{"fr":"Tafawa Balewa Square","hi":"तफ़ावा बलेवा चौक"},"id":"w671991288","name":"Tafawa Balewa Square","also":["w104844649","w407949770","w671991271","w671991281"],"wikidata":"Q25042466","shape":[{"ends":[[6.447226,3.401302],[6.446054,3.402479]],"width":170,"low":0,"high":3}]}
+  ],
+  "unfinished": [
+    {
+      "id": "w1471125457",
+      "why": "First Bank's new headquarters in Eko Atlantic is under construction, planned for 2029.",
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Nigeria",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w626681512",
+      "why": "TM High Gardens is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/626681512",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1466331522",
+      "why": "Phoenix Tower is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1466331522",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1468952704",
+      "why": "Le Reve is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1468952704",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1469166596",
+      "why": "Landwey Tower is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1469166596",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1469166597",
+      "why": "The base of Landwey Tower is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1469166597",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1518807814",
+      "why": "Phoenix Rising is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1518807814",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1518807816",
+      "why": "Chess Tower is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1518807816",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1518807820",
+      "why": "Champions Signature Tower is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1518807820",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1518807821",
+      "why": "The One is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1518807821",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1519566679",
+      "why": "51 Bourdillon is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1519566679",
+      "checked": "2026-12-26"
+    },
+    {
+      "id": "w1520075289",
+      "why": "Caspian Heights is marked as under construction on OpenStreetMap.",
+      "source": "https://www.openstreetmap.org/way/1520075289",
+      "checked": "2026-12-26"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/499678924",
+      "used": "Shape of Lekki-Ikoyi Link Bridge"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2023",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

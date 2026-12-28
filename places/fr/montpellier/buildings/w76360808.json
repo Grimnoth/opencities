@@ -1,0 +1,91 @@
+{
+ "id": "w76360808",
+ "name": "Bâtiment F - Ernest Ferroul",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6340794, 3.8712125],
+    [43.6340884, 3.8712311],
+    [43.6340749, 3.8712497],
+    [43.6340435, 3.8712001],
+    [43.634039, 3.8712001],
+    [43.6339536, 3.8712994],
+    [43.6340659, 3.8714855],
+    [43.6341558, 3.8713862],
+    [43.6341198, 3.8713304],
+    [43.6341603, 3.8712869],
+    [43.6341603, 3.8712994],
+    [43.6343579, 3.871076],
+    [43.634286, 3.870952],
+    [43.6340974, 3.8711629],
+    [43.6341153, 3.8712001],
+    [43.6341019, 3.8712187],
+    [43.6340929, 3.8712001]
+   ],
+   "top": 6.4,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6340635, 3.8714864],
+    [43.6341516, 3.8713875],
+    [43.6340404, 3.8711998],
+    [43.6339523, 3.8712987]
+   ],
+   "top": 6.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6341559, 3.8712889],
+    [43.6341597, 3.8712968],
+    [43.6342718, 3.871172],
+    [43.6341979, 3.8710505],
+    [43.6340967, 3.8711672]
+   ],
+   "top": 6.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6342718, 3.871172],
+    [43.6343563, 3.8710745],
+    [43.6342828, 3.8709537],
+    [43.6341979, 3.8710505]
+   ],
+   "top": 7,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6340692, 3.8712483],
+    [43.6341183, 3.8713312],
+    [43.6341559, 3.8712889],
+    [43.6341125, 3.8711997],
+    [43.634097, 3.8712172],
+    [43.6340883, 3.8712025],
+    [43.6340759, 3.8712164],
+    [43.6340846, 3.871231]
+   ],
+   "top": 6.9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

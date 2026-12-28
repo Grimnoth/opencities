@@ -1,0 +1,42 @@
+{
+  "id": "w1363142738",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1363142738/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. A broad canopy covers the site. The small floor area relative to the mapped footprint is consistent with one story. Sparse low returns and nearby roofs inform this estimate.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.0839774,
+          -80.161181
+        ],
+        [
+          26.0839791,
+          -80.1610898
+        ],
+        [
+          26.0841091,
+          -80.1610928
+        ],
+        [
+          26.0841069,
+          -80.1612134
+        ],
+        [
+          26.0840371,
+          -80.1612118
+        ],
+        [
+          26.0840376,
+          -80.1611824
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

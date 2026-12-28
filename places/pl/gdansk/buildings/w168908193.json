@@ -1,0 +1,13 @@
+{
+  "id": "w168908193",
+  "name": "Oliwa Cathedral",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 40.3,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "Up to the golden balls on the west towers, the highest points in the open surface model. The flags and crosses above them are not counted."
+}

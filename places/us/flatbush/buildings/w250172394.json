@@ -1,0 +1,20 @@
+{
+  "id": "w250172394",
+  "name": "Flatbush Dutch Reformed Church",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 40.3,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:05_04_2022_Reformed_Church_Flatbush_Ave_Brooklyn_NY.jpg",
+    "https://commons.wikimedia.org/wiki/File:RPDC_Flatbush_jeh.JPG",
+    "https://commons.wikimedia.org/wiki/File:11_28_2021_Flatbush_Reformed_graveyard_and_building.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flatbush_Avenue_and_Flatbush_Dutch_Reformed_Church_in_the_Snow_Jan_2026_Brooklyn.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flatbush_Reformed_Church_in_the_Snow_Jan_2026_Brooklyn.jpg"
+  ],
+  "notes": "Photos by Wil540 art, Jim.henderson, on Wikimedia Commons (CC BY-SA 4.0, Public domain, CC BY 4.0). The height is the top of the spire in the public laser scan. The map’s 20.3 m and the city’s record of 36.8 m leave out some or all of it."
+}

@@ -1,0 +1,52 @@
+{
+ "id": "w1168465212",
+ "name": "Pavillon 22 EFS",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 2.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6265471, 3.858986],
+    [43.626565, 3.8589612],
+    [43.6264707, 3.8587875],
+    [43.6264258, 3.8588371],
+    [43.6263944, 3.8587813],
+    [43.6262147, 3.8589674],
+    [43.6263315, 3.8591659],
+    [43.6263764, 3.8591225],
+    [43.6264213, 3.8592093],
+    [43.6265785, 3.859048]
+   ],
+   "top": 2.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.626574, 3.8590538],
+    [43.6265411, 3.8589943],
+    [43.6265631, 3.8589713],
+    [43.6264649, 3.8587937],
+    [43.6264198, 3.858841],
+    [43.6263864, 3.8587807],
+    [43.6262091, 3.8589666],
+    [43.6263241, 3.8591745],
+    [43.6263685, 3.859128],
+    [43.6264179, 3.8592173]
+   ],
+   "top": 2.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

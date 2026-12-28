@@ -1,0 +1,198 @@
+{
+  "id": "in/trivandrum",
+  "name": "Trivandrum",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "特里凡得琅",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Thiruvananthapuram",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "ティルヴァナンタプラム",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Tiruvanantapura",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "티루바난타푸람",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "तिरुवनन्तपुरम",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Тируванантапурам",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "טריוונדרום",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "ثيروفانانثابورام",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "तिरुवनन्तपुरम",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Thiruvananthapuram",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    8.4965,
+    76.945
+  ],
+  "reach": 6000,
+  "population": 744983,
+  "populationSource": "https://www.openstreetmap.org/node/245581432",
+  "qualifies": "Trivandrum has about 744,983 people.",
+  "osm": "node/245581432",
+  "wikidata": "Q167715",
+  "style": "trivandrum",
+  "maintainers": [
+    "eskrishnaram-ai"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 145061,
+    "drawn": 44200,
+    "recorded": 270,
+    "floors": 430,
+    "guessed": 43500,
+    "sections": 407,
+    "bridges": 250,
+    "trees": 60246,
+    "mappedTrees": 246,
+    "joined": 100861,
+    "blocks": 74727,
+    "canopy": 509919
+  },
+  "relief": 54,
+  "built": "2026-12-27",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      8.4828,
+      76.9441
+    ],
+    "facing": 292,
+    "distance": 270,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      8.48283,
+      76.9456
+    ],
+    "facing": 270
+  },
+  "landmarks": [
+    {"id":"w1196114010","name":"Padmanabhaswamy Temple","wikidata":"Q1473969","names":{"es":"Templo Padmanabhaswamy","fr":"Sri Padmanabhaswamy","ja":"パドマナーバ・スワーミー寺院","de":"Padmanabhaswamy-Tempel","it":"Tempio di Padmanabhaswamy","hi":"पद्मनाभस्वामी मंदिर","ru":"Храм Падманабхасвами","fi":"Padmanabhaswamyn temppeli","th":"ปัทมานภสวามีมนเทียร"}},
+    {"id":"w28188229","name":"Napier Museum","wikidata":"Q3530048","names":{"es":"Museo Napier","fr":"Musée Napier","ja":"ネイピア美術館","th":"พิพิธภัณฑ์เนเพียร์"}},
+    {"id":"w120291651","name":"Kerala Secretariat","wikidata":"Q6393347","names":{}},
+    {"id":"w136626524","name":"Kanakakkunnu Palace","wikidata":"Q2812739","names":{}},
+    {"id":"w906642944","name":"Beemapally Dargah"}
+  ],
+  "private": [
+    "w679009407",
+    "w800264441",
+    "w906133941",
+    "w1203981213",
+    "w1576252638"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted at OpenStreetMap water edges and along the airport runway using Airports Authority of India survey elevations"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "eskrishnaram-ai",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/trivandrum-napier-museum.mjs",
+      "used": "Shape of Napier Museum"
+    },
+    {
+      "name": "eskrishnaram-ai",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/trivandrum-secretariat.mjs",
+      "used": "Shape of Kerala Secretariat"
+    },
+    {
+      "name": "eskrishnaram-ai",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/trivandrum-kanakakkunnu-palace.mjs",
+      "used": "Shape of Kanakakkunnu Palace"
+    },
+    {
+      "name": "eskrishnaram-ai",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/trivandrum-padmanabhaswamy-temple.mjs",
+      "used": "Shape of Padmanabhaswamy Temple"
+    }
+  ]
+}

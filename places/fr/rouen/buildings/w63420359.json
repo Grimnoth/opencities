@@ -1,0 +1,25 @@
+{
+  "id": "w63420359",
+  "name": "Cathédrale Notre-Dame de Rouen",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 151,
+      "source": "https://cathedrale-rouen.net/patrimoine/visites/plaquette/visitepage3.php",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/63420359",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.cathedrale-rouen.net/patrimoine/visites/plaquette/visitepage19.php",
+    "https://commons.wikimedia.org/wiki/File:Rouen_Cath%C3%A9drale_Notre-dame_vue_du_clocher_de_l'%C3%A9glise_Saint_Maclou.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-05-30_Sankt_Romanus_Turm_1150724.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025-05-29_Westfassade_Kathedrale_Rouen_1160354.jpg",
+    "https://commons.wikimedia.org/wiki/File:Portail_de_la_Calende_cath%C3%A9drale_de_Rouen.JPG",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_Place_de_la_Cath%C3%A9drale_-_View_SE_on_the_Front_of_la_Cath%C3%A9drale_Notre-Dame_de_Rouen_-_Left-_Tour_Saint-Romain%2C_Right-_Tour_de_Beurre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_cath%C3%A9drale_Notre-Dame%2C_fa%C3%A7ade_19.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_cath%C3%A9drale_Notre-Dame%2C_fa%C3%A7ade_21.jpg"
+  ],
+  "notes": "The model rouen-cathedral follows the OpenStreetMap plan and IGN laser profiles. The cathedral's own dimensions give 82 m for Saint-Romain, 75 m for the Butter Tower and 151 m for the spire. The scaffold is omitted. Roof pitches, colours, tracery, figures and ironwork are approximations. See SOURCES.md."
+}

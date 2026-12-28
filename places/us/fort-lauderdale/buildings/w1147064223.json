@@ -1,0 +1,34 @@
+{
+  "id": "w1147064223",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1147064223/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. The scan predates the building year in the parcel record. High returns continue across the surrounding trees. The footprint, floor area and nearby roofs suggest two levels.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1226846,
+          -80.1181894
+        ],
+        [
+          26.1226851,
+          -80.1183423
+        ],
+        [
+          26.1224732,
+          -80.1183431
+        ],
+        [
+          26.1224727,
+          -80.1181902
+        ]
+      ],
+      "top": 8.5
+    }
+  ]
+}

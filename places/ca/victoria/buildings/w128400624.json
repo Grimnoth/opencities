@@ -1,0 +1,13 @@
+{
+  "id": "w128400624",
+  "name": "Victoria Marriott Inner Harbour",
+  "by": "gdilla",
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/way/128400624"],
+  "notes": "Plain shapes on purpose. Steps in the roof are read from LidarBC's survey of 2023 at 1 m. Windows and colors are guesses. The map gives 55 m, but the survey sees nothing above 48 m.",
+  "sections": [
+    {"outline":[[48.4216664,-123.3645943],[48.4214789,-123.3643806],[48.4213504,-123.3646598],[48.4215468,-123.3648714]],"top":39.6,"wall":"#d3c8b4","roofColor":"#8f8b83","windows":"separate"},
+    {"outline":[[48.4214641,-123.3647411],[48.4214471,-123.3645875],[48.4215534,-123.3645609],[48.4215704,-123.3647144]],"base":39.6,"top":47,"wall":"#d3c8b4","roofColor":"#8f8b83","windows":"none"},
+    {"outline":[[48.4216672,-123.364601],[48.4217765,-123.3643951],[48.4217174,-123.3642727],[48.4215771,-123.3644863]],"top":8.5,"wall":"#d3c8b4","roofColor":"#8f8b83","windows":"separate"},
+    {"outline":[[48.4217292,-123.3642972],[48.4217174,-123.3641903],[48.4215808,-123.3640256],[48.4215336,-123.3641335],[48.4216642,-123.364286]],"top":5.5,"wall":"#d3c8b4","roofColor":"#8f8b83","windows":"separate"}
+  ]
+}

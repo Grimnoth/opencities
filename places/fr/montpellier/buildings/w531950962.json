@@ -1,0 +1,106 @@
+{
+ "id": "w531950962",
+ "name": "Campus Arnaud de Villeneuve",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 21.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6339267, 3.8481552],
+    [43.6339986, 3.848211],
+    [43.6340884, 3.8479877],
+    [43.6340839, 3.8476589],
+    [43.6342142, 3.8476527],
+    [43.6342142, 3.8475721],
+    [43.6340075, 3.8475783],
+    [43.6340165, 3.8479257],
+    [43.6339581, 3.8480683]
+   ],
+   "top": 12.8,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6341226, 3.8478909],
+    [43.6341178, 3.8476644],
+    [43.6340143, 3.8476685],
+    [43.634019, 3.847895]
+   ],
+   "top": 21.3,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6341418, 3.84766],
+    [43.6342531, 3.8476548],
+    [43.6342517, 3.847598],
+    [43.6341151, 3.8476045],
+    [43.6341156, 3.8476263],
+    [43.6341411, 3.8476251]
+   ],
+   "top": 13.4,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6342188, 3.8475996],
+    [43.634218, 3.847567],
+    [43.6341143, 3.8475719],
+    [43.6341151, 3.8476045]
+   ],
+   "top": 13.2,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6340948, 3.8476018],
+    [43.6340954, 3.8476272],
+    [43.6341156, 3.8476263],
+    [43.6341143, 3.8475719],
+    [43.6340172, 3.8475765],
+    [43.6340179, 3.8476055]
+   ],
+   "top": 13.9,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6340954, 3.8476272],
+    [43.6340948, 3.8476018],
+    [43.634033, 3.8476048],
+    [43.6340336, 3.8476302]
+   ],
+   "top": 15.6,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6340336, 3.8476302],
+    [43.634033, 3.8476048],
+    [43.6340179, 3.8476055],
+    [43.6340172, 3.8475765],
+    [43.6340022, 3.8475773],
+    [43.6340035, 3.8476316]
+   ],
+   "top": 17.4,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  }
+ ]
+}

@@ -19,10 +19,10 @@ Il modo più semplice è lasciare che la tua IA prepari tutto. Copia un prompt d
 ## Cosa succede alla tua pull request
 
 1. **I controlli automatici** verificano formato, posizione, dimensioni e fonti.
-2. **Una persona** guarda il risultato in 3D.
+2. **Una persona** guarda il risultato in 3D. Le piccole modifiche a un solo luogo, come un edificio, vengono accettate automaticamente dopo i controlli.
 3. Una volta accettata, appare su opencities.dev e il tuo nome utente GitHub compare nella pagina dei collaboratori.
 
-**Al giorno esaminiamo per persona al massimo 5 pull request di città, 5 di edifici e 2 per tutta l'app,** così arriva il turno di tutti. Puoi aprirne di più, e le altre aspettano il giorno dopo. Riguarda tutta l'app ciò che cambia il visualizzatore, il sito o altro codice usato da tutte le città, anche se arriva insieme a una città.
+**Puoi aprire tutte le pull request di città e di edifici che vuoi.** Di quelle per tutta l'app ne esaminiamo al massimo 2 al giorno per persona, e le altre aspettano il giorno dopo. Riguarda tutta l'app ciò che cambia il visualizzatore, il sito o altro codice usato da tutte le città, anche se arriva insieme a una città.
 
 ## Buoni primi contributi
 

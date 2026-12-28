@@ -1,0 +1,68 @@
+{
+ "id": "w16165929",
+ "name": "Arts Tower",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 80,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/16165929"
+ ],
+ "notes": "The tower, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3826061,
+     -1.4874915
+    ],
+    [
+     53.3827111,
+     -1.4869738
+    ],
+    [
+     53.3828863,
+     -1.4870737
+    ],
+    [
+     53.3827814,
+     -1.4875913
+    ]
+   ],
+   "top": 79.5,
+   "windows": "glass",
+   "wall": "#8a9a9f",
+   "roofColor": "#7f8386"
+  },
+  {
+   "outline": [
+    [
+     53.3826537,
+     -1.487369
+    ],
+    [
+     53.3827029,
+     -1.4871266
+    ],
+    [
+     53.3827879,
+     -1.4871751
+    ],
+    [
+     53.3827388,
+     -1.4874175
+    ]
+   ],
+   "base": 79.5,
+   "top": 81.5,
+   "windows": "none",
+   "wall": "#8a9a9f",
+   "roofColor": "#7f8386"
+  }
+ ]
+}

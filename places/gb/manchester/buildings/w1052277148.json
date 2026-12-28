@@ -1,0 +1,57 @@
+{
+ "id": "w1052277148",
+ "name": "Eden",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 61.4,
+   "source": "https://www.skyscrapercenter.com/building/eden/40356",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1052277148"
+ ],
+ "notes": "Finished after the laser scan of early 2020, which shows its building site. The outline is the map's own, and colors are estimated. Its walls are covered in plants, drawn as a green wall.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4809015,
+     -2.2568226
+    ],
+    [
+     53.4810453,
+     -2.2564981
+    ],
+    [
+     53.4812968,
+     -2.2567547
+    ],
+    [
+     53.4813327,
+     -2.2568226
+    ],
+    [
+     53.4813417,
+     -2.2568679
+    ],
+    [
+     53.4813417,
+     -2.2569358
+    ],
+    [
+     53.4813013,
+     -2.2570943
+    ],
+    [
+     53.4812294,
+     -2.2572679
+    ]
+   ],
+   "top": 61.4,
+   "wall": "#66804f",
+   "windows": "separate"
+  }
+ ]
+}

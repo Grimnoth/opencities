@@ -11,10 +11,10 @@ import { squaresIn } from "./schleswigholstein.mjs";
 
 /** Whom to credit. The license asks for nothing, but people should know where it comes from. */
 export const HVBG = { name: "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG)", license: "Datenlizenz Deutschland Zero 2.0", url: "https://hvbg.hessen.de/geoinformation/open-data" };
-/** Where it is used, as [south, west, north, east]: Herborn. */
-export const HERBORN = [50.62, 8.2, 50.75, 8.4];
-/** The county, and its municipalities that a map of Herborn touches. */
-const COUNTY = "Lahn-Dill-Kreis", TOWNS = ["Herborn", "Sinn", "Dillenburg", "Mittenaar", "Siegbach", "Breitscheid", "Driedorf", "Greifenstein"];
+/** Where each town's own entry in `cities/` is used, as [south, west, north, east]. They meet halfway between the two maps and don't overlap. */
+export const HERBORN = [50.62, 8.2, 50.715, 8.4], DILLENBURG = [50.715, 8.2, 50.8, 8.4];
+/** The county, and its municipalities that the maps of Herborn and Dillenburg touch. */
+const COUNTY = "Lahn-Dill-Kreis", TOWNS = ["Herborn", "Sinn", "Dillenburg", "Mittenaar", "Siegbach", "Breitscheid", "Driedorf", "Greifenstein", "Haiger"];
 
 const SITE = "https://gds.hessen.de", LIST = `${SITE}/INTERSHOP/rest/WFS/HLBG-Geodaten-Site/-/downloadcenter`;
 /** The folder of each product in the download center, and how its files end. */
@@ -196,4 +196,4 @@ export const middleOf = (at) => (lat, lon) => {
 /** Every tree of a box that the survey's surface model shows above the ground, with its real height. */
 export const hessenTrees = (box) => bavariaTrees(box, LAYERS, hessenHouses);
 
-export const HESSEN_PHOTO = { country: "de", area: HERBORN, fine: true, roads: { color: "#54565a", strength: 0.88 }, read: (box, size) => bavariaPhoto(box, size, LAYERS), source: { ...HVBG, name: `${HVBG.name}, aerial photo DOP20, edited by OpenCities` } };
+export const HESSEN_PHOTO = { country: "de", area: [HERBORN[0], HERBORN[1], DILLENBURG[2], DILLENBURG[3]], fine: true, roads: { color: "#54565a", strength: 0.88 }, read: (box, size) => bavariaPhoto(box, size, LAYERS), source: { ...HVBG, name: `${HVBG.name}, aerial photo DOP20, edited by OpenCities` } };

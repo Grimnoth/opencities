@@ -13,3 +13,17 @@ export async function github<T>(path: string, init: RequestInit): Promise<T> {
   if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
   return r.json() as Promise<T>;
 }
+
+/** Asks GitHub in GraphQL, where one question covers what would take dozens of the others. It needs GITHUB_TOKEN. */
+export async function graph(query: string): Promise<unknown> {
+  const token = process.env.GITHUB_TOKEN;
+  if (!token) throw new Error("GitHub needs GITHUB_TOKEN for this");
+  const ask = () => fetch("https://api.github.com/graphql", { method: "POST", cache: "no-store", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ query }), signal: AbortSignal.timeout(20_000) });
+  let r = await ask();
+  // A large question sometimes takes GitHub too long, and works the second time.
+  if (r.status >= 500) r = await ask();
+  if (!r.ok) throw new Error(`GitHub answered ${r.status}`);
+  const { data, errors } = await r.json() as { data?: unknown; errors?: { message: string }[] };
+  if (errors?.length || !data) throw new Error(`GitHub answered: ${errors?.[0]?.message ?? "nothing"}`);
+  return data;
+}

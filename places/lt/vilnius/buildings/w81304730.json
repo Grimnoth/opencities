@@ -1,0 +1,299 @@
+{
+  "id": "w81304730",
+  "name": "Vilnius Cathedral Bell Tower",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 57,
+      "source": "https://www.bpmuziejus.lt/uploads/BPM%20failai/Informacija%20apie%20Vilniaus%20katedros%20varpine.pdf",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/81304730",
+    "https://www.openstreetmap.org/way/531191722",
+    "https://www.openstreetmap.org/way/531151336",
+    "https://www.openstreetmap.org/way/531151337",
+    "https://commons.wikimedia.org/wiki/File:Vilnius_Belfry.jpg"
+  ],
+  "notes": "The map's summary gave the tower 50 m. The Church Heritage Museum, which runs the tower, gives 52 m, and 57 m with the cross, so the spire ends at 52 m and a thin block stands for the cross up to 57 m. The round lower part up to 15 m and the steps at 24 m and 36 m are the map's own building parts; the round part is redrawn with 20 corners around the map's center, and the eight-sided tiers above are drawn as regular octagons. How much each tier narrows, the dome from 44 m to 48 m, the spire above it and the colors are estimated from a photo on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          54.6857633,
+          25.2866975
+        ],
+        [
+          54.6857602,
+          25.2867316
+        ],
+        [
+          54.6857511,
+          25.2867624
+        ],
+        [
+          54.685737,
+          25.2867868
+        ],
+        [
+          54.6857192,
+          25.2868024
+        ],
+        [
+          54.6856995,
+          25.2868078
+        ],
+        [
+          54.6856798,
+          25.2868024
+        ],
+        [
+          54.685662,
+          25.2867868
+        ],
+        [
+          54.6856479,
+          25.2867624
+        ],
+        [
+          54.6856388,
+          25.2867316
+        ],
+        [
+          54.6856357,
+          25.2866975
+        ],
+        [
+          54.6856388,
+          25.2866634
+        ],
+        [
+          54.6856479,
+          25.2866326
+        ],
+        [
+          54.685662,
+          25.2866082
+        ],
+        [
+          54.6856798,
+          25.2865926
+        ],
+        [
+          54.6856995,
+          25.2865872
+        ],
+        [
+          54.6857192,
+          25.2865926
+        ],
+        [
+          54.685737,
+          25.2866082
+        ],
+        [
+          54.6857511,
+          25.2866326
+        ],
+        [
+          54.6857602,
+          25.2866634
+        ]
+      ],
+      "top": 15,
+      "wall": "#e5e3dd",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          54.6857551,
+          25.2867373
+        ],
+        [
+          54.6857225,
+          25.2867937
+        ],
+        [
+          54.6856765,
+          25.2867937
+        ],
+        [
+          54.6856439,
+          25.2867373
+        ],
+        [
+          54.6856439,
+          25.2866577
+        ],
+        [
+          54.6856765,
+          25.2866013
+        ],
+        [
+          54.6857225,
+          25.2866013
+        ],
+        [
+          54.6857551,
+          25.2866577
+        ]
+      ],
+      "base": 15,
+      "top": 24,
+      "wall": "#e5e3dd",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.685751,
+          25.2867344
+        ],
+        [
+          54.6857208,
+          25.2867865
+        ],
+        [
+          54.6856782,
+          25.2867865
+        ],
+        [
+          54.685648,
+          25.2867344
+        ],
+        [
+          54.685648,
+          25.2866606
+        ],
+        [
+          54.6856782,
+          25.2866085
+        ],
+        [
+          54.6857208,
+          25.2866085
+        ],
+        [
+          54.685751,
+          25.2866606
+        ]
+      ],
+      "base": 24,
+      "top": 36,
+      "wall": "#e5e3dd",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.685746,
+          25.2867308
+        ],
+        [
+          54.6857188,
+          25.2867779
+        ],
+        [
+          54.6856802,
+          25.2867779
+        ],
+        [
+          54.685653,
+          25.2867308
+        ],
+        [
+          54.685653,
+          25.2866642
+        ],
+        [
+          54.6856802,
+          25.2866171
+        ],
+        [
+          54.6857188,
+          25.2866171
+        ],
+        [
+          54.685746,
+          25.2866642
+        ]
+      ],
+      "base": 36,
+      "top": 48,
+      "roof": "dome",
+      "roofHeight": 4,
+      "wall": "#e5e3dd",
+      "roofColor": "#8a5a44",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.6857076,
+          25.2866975
+        ],
+        [
+          54.6857052,
+          25.2867074
+        ],
+        [
+          54.6856995,
+          25.2867115
+        ],
+        [
+          54.6856938,
+          25.2867074
+        ],
+        [
+          54.6856914,
+          25.2866975
+        ],
+        [
+          54.6856938,
+          25.2866876
+        ],
+        [
+          54.6856995,
+          25.2866835
+        ],
+        [
+          54.6857052,
+          25.2866876
+        ]
+      ],
+      "base": 47,
+      "top": 52,
+      "roof": "pointed",
+      "roofHeight": 5,
+      "wall": "#8a5a44",
+      "roofColor": "#8a5a44",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          54.6857013,
+          25.2866975
+        ],
+        [
+          54.6856995,
+          25.2867006
+        ],
+        [
+          54.6856977,
+          25.2866975
+        ],
+        [
+          54.6856995,
+          25.2866944
+        ]
+      ],
+      "base": 52,
+      "top": 57,
+      "wall": "#c9a94f",
+      "windows": "none"
+    }
+  ]
+}

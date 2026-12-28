@@ -11,6 +11,12 @@ In short, you can use it for anything, including commercial work, if you:
 
 This summary is not the license. Please read the full text.
 
+## Street name signs
+
+The names, crossings and station entrances in `signs.json` come from OpenStreetMap under the ODbL. The viewer draws them with [sheetmetalsigns](packages/opencities/src/engine/explore/signs/LICENSE) (MIT, © 2026 andyszy). Its fonts are Barlow, Barlow Condensed, Daikonic Transit Sans, DINish, Gothic A1, Libre Baskerville, MetroSong TC, Overpass and Tinos, all under the SIL Open Font License 1.1. The [font list](packages/opencities/src/engine/explore/signs/FONTS.md) links to their sources and license texts and describes the subsets.
+
+The plain sign, the low signs on two legs and the 110 m viewing distance are adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city) (MIT, © 2026 dannomayernotabot). See [JETPACK-CITY-LICENSE](packages/opencities/src/engine/explore/signs/JETPACK-CITY-LICENSE). No colors were taken from its table by country, which gives no sources.
+
 ## Not included: the music
 
 The background music on opencities.dev is not in this repository and is not covered by the MIT License or the ODbL. It was made with ElevenLabs Music through Higgsfield for the site only. Please don't copy or reuse it.
@@ -28,6 +34,10 @@ A place with sources of its own lists them in `SOURCES.md` in its folder, such a
 - **Ground heights in places made with `npm run new`:** [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), which combines several open sources.
 - **Landmark shapes** in San Francisco, Chicago, London, Itahari and Singapore come from the five MIT projects below, changed to fit this map.
 
+## Street furniture
+
+The spots in `furniture.json` come from OpenStreetMap under the ODbL. The viewer estimates extra spots near crossings. The shapes, colors and spacing are adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/tree/6c0b6cc), revision `6c0b6cc`, Copyright (c) 2026 dannomayernotabot, under the MIT license below.
+
 ## Jetpack City (github.com/dannomayernotabot/jetpack-city)
 
 The trees seen while roaming adapt Jetpack City's `src/scene/flora` geometry, growth, light and wind, including the lighter trees in `grow.ts` and the changes between levels in `index.ts`. The pictures in `site/public/drive` are repacked from its flora cards and bark, including the tropical additions in the `claude/project-thread-koliwq` branch of [andyszy/jetpack-city](https://github.com/andyszy/jetpack-city/tree/claude/project-thread-koliwq).
@@ -35,6 +45,8 @@ The trees seen while roaming adapt Jetpack City's `src/scene/flora` geometry, gr
 - [Poly Haven](https://polyhaven.com/) (CC0): `fir_tree_01` twigs for the fir and hemlock boughs; `bark_brown_02`, `japanese_cedar_bark`, `bark_platanus` and `sakura_bark` for the four barks, including slopes and heights.
 - [ambientCG](https://ambientcg.com/) (CC0): `LeafSet010` for both sizes of lobed leaf, `LeafSet024` for the oval leaves and `LeafSet022` for the glossy leaves.
 - The cedar spray in `tools/plants/cards.mjs` and the feather palm, monkeypod and ficus in `tools/plants/palms.mjs` are drawn, not scans. The palm is not a scanned fern.
+
+The rooms seen through shop windows, how we choose them by trade and the awnings above them are adapted from Jetpack City.
 
 MIT License
 
@@ -179,9 +191,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## Rain on the streets
+## Jetpack City (github.com/dannomayernotabot/jetpack-city)
 
-The way to tell ground that holds water from ground that sheds it, and the rings of the drops, are adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city), `src/scene/ground.ts`.
+**Mix of vehicles:** how often each kind drives in a country follows its table. The vehicles themselves are OpenCities' own.
+
+**Rain on the streets:** the way to tell ground that holds water from ground that sheds it, and the rings of the drops, are adapted from its `src/scene/ground.ts`.
 
 MIT License
 
@@ -213,7 +227,7 @@ The globe on the site uses NASA's Blue Marble picture, which is public domain.
 
 The following adaptations are under the MIT License:
 
-- [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/tree/b0eb1f9/src/scene): air, clouds, dome, light settings and drawing across frames. Copyright (c) 2026 dannomayernotabot
+- [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/tree/b0eb1f9/src/scene): air, clouds, dome, haze, reflections in glass, light settings and drawing across frames. Copyright (c) 2026 dannomayernotabot
 - [Cloud Lab](https://github.com/lovisdotio/cloud-lab/blob/ca81df1/engine/library.mjs): lighting values from alpine, dawn, gold, ember and moon. Copyright (c) 2026 Lovis Odin
 - [Holo](https://github.com/andyszy/holo/tree/e1632d7/src/world): only the sky-light blend, sky rotation and Milky Way code, released under MIT for this contribution. Copyright (c) 2026 andyszy
 - [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/blob/a9c50f4/src/scene/film/lens.ts): the sun's flare in the lens. Copyright (c) 2026 dannomayernotabot

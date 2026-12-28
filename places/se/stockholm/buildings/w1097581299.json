@@ -1,0 +1,262 @@
+{
+ "id": "w1097581299",
+ "name": "Stora Nygatan 7",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097581299",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3251894,
+     18.0680254
+    ],
+    [
+     59.3251265,
+     18.0678669
+    ],
+    [
+     59.3250367,
+     18.0680078
+    ],
+    [
+     59.3250996,
+     18.0681663
+    ]
+   ],
+   "top": 15.6,
+   "roof": "gable",
+   "roofHeight": 4.1,
+   "wall": "#aa887e",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3251889,
+     18.0680257
+    ],
+    [
+     59.3251917,
+     18.0680215
+    ],
+    [
+     59.3251271,
+     18.0678585
+    ],
+    [
+     59.3251243,
+     18.0678628
+    ]
+   ],
+   "base": 10.95,
+   "top": 11.48,
+   "wall": "#cdbaac",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251292,
+     18.0678639
+    ],
+    [
+     59.325127,
+     18.0678585
+    ],
+    [
+     59.3250324,
+     18.0680069
+    ],
+    [
+     59.3250346,
+     18.0680122
+    ]
+   ],
+   "base": 10.95,
+   "top": 11.48,
+   "wall": "#cdbaac",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251282,
+     18.0679317
+    ],
+    [
+     59.3251165,
+     18.067903
+    ],
+    [
+     59.3251074,
+     18.0679173
+    ],
+    [
+     59.3251191,
+     18.067946
+    ]
+   ],
+   "base": 11.85,
+   "top": 13.65,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251029,
+     18.0679713
+    ],
+    [
+     59.3250912,
+     18.0679426
+    ],
+    [
+     59.3250821,
+     18.0679569
+    ],
+    [
+     59.3250938,
+     18.0679856
+    ]
+   ],
+   "base": 11.85,
+   "top": 13.65,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3250776,
+     18.0680109
+    ],
+    [
+     59.3250659,
+     18.0679822
+    ],
+    [
+     59.3250568,
+     18.0679965
+    ],
+    [
+     59.3250685,
+     18.0680252
+    ]
+   ],
+   "base": 11.85,
+   "top": 13.65,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3250352,
+     18.0680025
+    ],
+    [
+     59.3250324,
+     18.0680068
+    ],
+    [
+     59.325097,
+     18.0681697
+    ],
+    [
+     59.3250998,
+     18.0681655
+    ]
+   ],
+   "base": 10.95,
+   "top": 11.48,
+   "wall": "#cdbaac",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251336,
+     18.0679736
+    ],
+    [
+     59.3251289,
+     18.067962
+    ],
+    [
+     59.3251183,
+     18.0679785
+    ],
+    [
+     59.3251231,
+     18.0679901
+    ]
+   ],
+   "base": 13.14,
+   "top": 16.7,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251077,
+     18.0680547
+    ],
+    [
+     59.325103,
+     18.0680431
+    ],
+    [
+     59.3250925,
+     18.0680596
+    ],
+    [
+     59.3250972,
+     18.0680712
+    ]
+   ],
+   "base": 13.14,
+   "top": 16.7,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3250871,
+     18.0679298
+    ],
+    [
+     59.3250857,
+     18.0679264
+    ],
+    [
+     59.3250752,
+     18.0679429
+    ],
+    [
+     59.3250766,
+     18.0679463
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

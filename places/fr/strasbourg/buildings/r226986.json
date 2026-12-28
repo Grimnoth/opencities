@@ -1,0 +1,24 @@
+{
+  "id": "r226986",
+  "name": "Palais du Rhin",
+  "by": "ThomasBuu",
+  "shapeSources": ["https://www.openstreetmap.org/relation/226986", "https://www.data.gouv.fr/datasets/mns-lidar-hd", "https://commons.wikimedia.org/wiki/File:20180915_Palais_du_Rhin_01.jpg", "https://commons.wikimedia.org/wiki/File:2024-08_Palais_du_Rhin.jpg"],
+  "notes": "The wings, the two courts, the dome and the portico are straight blocks laid along OpenStreetMap's outline. Their heights were read in IGN's laser scan, LiDAR HD: 21 m for the roofs and 34 m for the dome, without the flagpole. The colors come from the photos. The columns, the statues and the round back of the bay aren't drawn.",
+  "sections": [
+    {"outline":[[48.5873404,7.7524495],[48.5872784,7.7526608],[48.5878333,7.7530328],[48.5878953,7.7528216]],"top":21,"roof":"gable","roofHeight":3.5,"wall":"#c4b18c","windows":"separate","roofColor":"#8f4f3f"},
+    {"outline":[[48.5874406,7.7521077],[48.5873768,7.7523252],[48.5879317,7.7526973],[48.5879956,7.7524798]],"top":21,"roof":"gable","roofHeight":3.5,"wall":"#c4b18c","windows":"separate","roofColor":"#8f4f3f"},
+    {"outline":[[48.5878372,7.7526339],[48.5878007,7.7527582],[48.5878953,7.7528216],[48.5879317,7.7526973]],"top":21,"roof":"gable","roofHeight":3.5,"wall":"#c4b18c","windows":"separate","roofColor":"#8f4f3f"},
+    {"outline":[[48.5873768,7.7523252],[48.5873404,7.7524495],[48.5874226,7.7525046],[48.587459,7.7523803]],"top":21,"roof":"gable","roofHeight":3.5,"wall":"#c4b18c","windows":"separate","roofColor":"#8f4f3f"},
+    {"outline":[[48.5875659,7.752452],[48.5875185,7.7526135],[48.5876912,7.7527293],[48.5877386,7.7525677]],"top":21.5,"roof":"gable","roofHeight":4.5,"wall":"#c4b18c","windows":"separate","roofColor":"#8f4f3f"},
+    {"outline":[[48.5878657,7.7529058],[48.5878328,7.7530177],[48.5878616,7.7530369],[48.5878944,7.7529251]],"top":16.5,"wall":"#c4b18c","windows":"separate","roofColor":"#b3a27f"},
+    {"outline":[[48.587986,7.7524957],[48.587955,7.7526013],[48.5879838,7.7526206],[48.5880147,7.752515]],"top":16.5,"wall":"#c4b18c","windows":"separate","roofColor":"#b3a27f"},
+    {"outline":[[48.5872861,7.7525172],[48.5872533,7.752629],[48.587282,7.7526483],[48.5873148,7.7525365]],"top":16.5,"wall":"#c4b18c","windows":"separate","roofColor":"#b3a27f"},
+    {"outline":[[48.5874064,7.7521071],[48.5873754,7.7522127],[48.5874042,7.752232],[48.5874352,7.7521263]],"top":16.5,"wall":"#c4b18c","windows":"separate","roofColor":"#b3a27f"},
+    {"outline":[[48.5876521,7.7522421],[48.5875974,7.7524285],[48.5877207,7.7525112],[48.5877754,7.7523247]],"top":25,"roof":"gable","ridge":"short","roofHeight":4,"wall":"#c4b18c","windows":"separate","roofColor":"#8f4f3f"},
+    {"outline":[[48.5876977,7.7521536],[48.5876667,7.7522593],[48.5877654,7.7523254],[48.5877964,7.7522198]],"top":19,"wall":"#c4b18c","windows":"separate","roofColor":"#b3a27f"},
+    {"outline":[[48.5875395,7.7526425],[48.5874867,7.7528227],[48.58761,7.7529054],[48.5876628,7.7527252]],"top":26.5,"wall":"#c4b18c","windows":"none","roofColor":"#b3a27f"},
+    {"outline":[[48.5875432,7.7526569],[48.5874962,7.7528172],[48.5876063,7.7528911],[48.5876533,7.7527307]],"base":26.5,"top":33.4,"roof":"dome","roofHeight":6.8,"wall":"#c4b18c","windows":"none","roofColor":"#8f4f3f"},
+    {"outline":[[48.5875677,7.7527477],[48.5875571,7.7527837],[48.5875818,7.7528002],[48.5875924,7.7527642]],"base":32.5,"top":34.4,"wall":"#c4b18c","windows":"none","roofColor":"#b3a27f"},
+    {"outline":[[48.5874921,7.7528041],[48.5874684,7.7528849],[48.5875917,7.7529675],[48.5876154,7.7528868]],"top":21.5,"roof":"gable","ridge":"short","roofHeight":3.5,"wall":"#c4b18c","windows":"separate","roofColor":"#b3a27f"}
+  ]
+}

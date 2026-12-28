@@ -1,0 +1,41 @@
+{
+ "id": "w76357892",
+ "name": "Amphi 2 Max Rouquette et Amphi 3 François Rabelais",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6314968, 3.8708713],
+    [43.6316135, 3.8712063],
+    [43.6318606, 3.8710512],
+    [43.6317438, 3.8707038],
+    [43.6315237, 3.8708527]
+   ],
+   "top": 8.9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6315059, 3.8708875],
+    [43.6317441, 3.8707286],
+    [43.6317381, 3.8707115],
+    [43.6314999, 3.8708704]
+   ],
+   "top": 9.3,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

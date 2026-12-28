@@ -1,0 +1,98 @@
+{
+ "id": "w217859581",
+ "name": "West Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 21.2,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/217859581"
+ ],
+ "notes": "One part of Hillsborough Stadium, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4112271,
+     -1.5016896
+    ],
+    [
+     53.4118698,
+     -1.5014053
+    ],
+    [
+     53.4119399,
+     -1.5018512
+    ],
+    [
+     53.4112971,
+     -1.5021356
+    ]
+   ],
+   "top": 14,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 14,
+   "slopeToward": 105
+  },
+  {
+   "outline": [
+    [
+     53.4112971,
+     -1.5021356
+    ],
+    [
+     53.4119399,
+     -1.5018512
+    ],
+    [
+     53.4119491,
+     -1.5019095
+    ],
+    [
+     53.4113063,
+     -1.5021938
+    ]
+   ],
+   "top": 15,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4112321,
+     -1.5017217
+    ],
+    [
+     53.4118749,
+     -1.5014374
+    ],
+    [
+     53.4119491,
+     -1.5019095
+    ],
+    [
+     53.4113063,
+     -1.5021938
+    ]
+   ],
+   "base": 15,
+   "top": 21.2,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 5.2,
+   "slopeToward": 285
+  }
+ ]
+}

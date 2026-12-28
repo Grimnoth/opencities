@@ -1,0 +1,68 @@
+{
+ "id": "w107291235",
+ "name": "Charles Street",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 44,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/107291235"
+ ],
+ "notes": "The car park, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3784152,
+     -1.4689608
+    ],
+    [
+     53.3787077,
+     -1.4683816
+    ],
+    [
+     53.3789422,
+     -1.4687143
+    ],
+    [
+     53.3786497,
+     -1.4692936
+    ]
+   ],
+   "top": 41.3,
+   "windows": "none",
+   "wall": "#a3a29b",
+   "roofColor": "#83868a"
+  },
+  {
+   "outline": [
+    [
+     53.3786041,
+     -1.4686311
+    ],
+    [
+     53.3787115,
+     -1.4684184
+    ],
+    [
+     53.3788589,
+     -1.4686276
+    ],
+    [
+     53.3787515,
+     -1.4688403
+    ]
+   ],
+   "base": 41.3,
+   "top": 43.7,
+   "windows": "none",
+   "wall": "#a3a29b",
+   "roofColor": "#83868a"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { aside } from "./aside.ts";
+import { prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
 
@@ -80,7 +81,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
     return Boolean(out);
   };
 
-  const load = async (spot: Spot) => {
+  const load = async (spot: Spot, renderer: THREE.WebGLRenderer, camera: THREE.Camera) => {
     const stop = new AbortController();
     loading = { spot, stop };
     try {
@@ -119,8 +120,17 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       mesh.scale.setScalar(head.step);
       mesh.renderOrder = 10;
       mesh.updateMatrixWorld();
-      host.scene.add(mesh);
-      shown.set(spot.index, { spot, cost: costOf(spot), own: { mesh, shadow, sun: new THREE.Vector3() }, away() { host.swap(spot.index, false); host.scene.remove(mesh); for (const o of [g, material, sheet, blank, shadow]) o.dispose(); } });
+      // Keep the plain shape visible while the detailed shader compiles.
+      const cancelled = () => gone || stop.signal.aborted;
+      const release = () => { for (const o of new Set([g, material, sheet, blank, shadow])) o.dispose(); };
+      try {
+        await prepare(renderer, mesh, camera, host.scene, cancelled);
+        if (cancelled() || !fits(spot)) return;
+        host.scene.add(mesh);
+        shown.set(spot.index, { spot, cost: costOf(spot), own: { mesh, shadow, sun: new THREE.Vector3() }, away() { host.swap(spot.index, false); host.scene.remove(mesh); release(); } });
+      } finally {
+        if (!mesh.parent) release();
+      }
       host.swap(spot.index, true);
       wake();
     } catch {
@@ -159,7 +169,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       if (loading && away(loading.spot) > GONE) { loading.stop.abort(); loading = null; }
       if (!loading) {
         // The first one that fits. A light one may fit where a heavy one has to wait.
-        for (const next of spots.filter((s) => !shown.has(s.index) && !failed.has(s.index) && away(s) < reach(s)).sort((a, b) => order(a) - order(b))) if (fits(next)) { void load(next); break; }
+        for (const next of spots.filter((s) => !shown.has(s.index) && !failed.has(s.index) && away(s) < reach(s)).sort((a, b) => order(a) - order(b))) if (fits(next)) { void load(next, renderer, camera); break; }
       }
       const sun = host.skin.uniforms.uSun.value as THREE.Vector3;
       for (const { spot, own } of shown.values()) if (own && !own.sun.equals(sun)) cast(renderer, spot, own, sun);

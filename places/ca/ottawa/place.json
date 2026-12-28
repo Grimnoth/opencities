@@ -1,0 +1,169 @@
+{
+  "id": "ca/ottawa",
+  "name": "Ottawa",
+  "region": "Ontario",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "渥太华",
+      "region": "安大略"
+    },
+    "es": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "fr": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "ja": {
+      "name": "オタワ",
+      "region": "オンタリオ州"
+    },
+    "de": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "pt": {
+      "name": "Ottawa",
+      "region": "Ontário"
+    },
+    "it": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "ko": {
+      "name": "오타와",
+      "region": "온타리오주"
+    },
+    "hi": {
+      "name": "ओटावा",
+      "region": "ओन्टारियो"
+    },
+    "pl": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "ru": {
+      "name": "Оттава",
+      "region": "Онтарио"
+    },
+    "he": {
+      "name": "אוטווה",
+      "region": "אונטריו"
+    },
+    "fi": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "ar": {
+      "name": "أوتاوا",
+      "region": "أونتاريو"
+    },
+    "id": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "tr": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "vi": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "ne": {
+      "name": "Ottawa",
+      "region": "Ontario"
+    },
+    "th": {
+      "name": "ออตตาวา",
+      "region": "รัฐออนแทรีโอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.422,
+    -75.698
+  ],
+  "reach": 4000,
+  "population": 1000000,
+  "populationSource": "https://www.openstreetmap.org/relation/4136816",
+  "qualifies": "Ottawa has about 1,000,000 people.",
+  "osm": "relation/4136816",
+  "wikidata": "Q1930",
+  "style": "city",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 50510,
+    "drawn": 44200,
+    "recorded": 44019,
+    "floors": 55,
+    "guessed": 126,
+    "sections": 12428,
+    "bridges": 480,
+    "trees": 50036,
+    "mappedTrees": 50036,
+    "joined": 6310,
+    "blocks": 3723
+  },
+  "relief": 50,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      45.4249,
+      -75.6998
+    ],
+    "facing": 330,
+    "distance": 420,
+    "rise": 0.32
+  },
+  "private": ["w474425061", "w481439822", "w474425366", "w68586279", "w117890075", "w474425132", "w353283940", "w428089564", "w478830580"],
+  "landmarks": [
+    {"id":"w128127767","name":"Parliament Hill","also":["w68588665","w128127770","w68588556","r2187815"],"wikidata":"Q1589289","names":{"zh":"国会山","es":"Parliament Hill","fr":"Colline du Parlement","ja":"パーラメント・ヒル","de":"Parliament Hill","pt":"Parliament Hill","it":"Collina del Parlamento","ko":"팔러먼트 힐","ru":"Парламентский холм","he":"גבעת הפרלמנט","tr":"Parliament Hill"}},
+    {"id":"w68588409","name":"Château Laurier","names":{"zh":"劳里埃城堡费尔蒙酒店","es":"Château Laurier","fr":"Château Laurier","ja":"シャトー・ローリエ","de":"Château Laurier","pt":"Château Laurier","it":"Château Laurier","hi":"शातो लोरिये","ru":"Шато-Лорье"}},
+    {"id":"w39036376","name":"National Gallery of Canada","names":{"zh":"加拿大國立美術館","es":"Galería Nacional de Canadá","fr":"Musée des beaux-arts du Canada","ja":"カナダ国立美術館","de":"National Gallery of Canada","pt":"Galeria Nacional do Canadá","it":"National Gallery of Canada","ko":"캐나다 국립미술관","pl":"National Gallery of Canada","ru":"Национальная галерея Канады","he":"הגלריה הלאומית של קנדה","fi":"National Gallery of Canada","ar":"معرض كندا الوطني","id":"Galeri Nasional Kanada","th":"หอศิลป์แห่งชาติแคนาดา"}},
+    {"id":"w68588595","name":"Canadian Museum of History","names":{"zh":"文明博物馆","es":"Canadian Museum of History","fr":"Musée canadien de l’histoire","ja":"カナダ文明博物館","de":"Kanadas Nationalmuseum für Geschichte und Gesellschaft","pt":"Museu Canadiano de História","it":"Canadian Museum of History","ru":"Канадский музей истории","he":"מוזיאון ההיסטוריה בקנדה","ar":"المتحف الكندي للحضارة"}},
+    {"id":"w68588635","name":"Notre-Dame Cathedral Basilica","names":{"zh":"圣母院圣殿主教座堂","es":"Basílica catedral de Nuestra Señora","fr":"Basilique-cathédrale Notre-Dame d'Ottawa","ja":"ノートルダム大聖堂","de":"Cathédrale Notre-Dame d’Ottawa","it":"Cattedrale di Nostra Signora","ko":"노트르담 대성당","pl":"Bazylika katedralna Notre-Dame w Ottawie","ru":"Нотр-Дам","id":"Katedral Ottawa"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs, from the surveys of 2020"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "City of Ottawa, Tree Inventory",
+      "license": "Open Government Licence – City of Ottawa",
+      "url": "https://open.ottawa.ca/datasets/13092822f69143b695bdb916357d421b",
+      "notice": "Contains information licensed under the Open Government Licence – City of Ottawa.",
+      "used": "Kinds of the trees that the City looks after, matched to treetops"
+    }
+  ]
+}

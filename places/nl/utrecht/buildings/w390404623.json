@@ -1,0 +1,73 @@
+{
+ "id": "w390404623",
+ "name": "Buurtstalling",
+ "by": "trxphxle",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/390404623",
+  "https://www.ahn.nl/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.0786,
+     5.123319
+    ],
+    [
+     52.078645,
+     5.123202
+    ],
+    [
+     52.078636,
+     5.123202
+    ],
+    [
+     52.078586,
+     5.123165
+    ],
+    [
+     52.078546,
+     5.123282
+    ],
+    [
+     52.078541,
+     5.123282
+    ],
+    [
+     52.078541,
+     5.123297
+    ],
+    [
+     52.078559,
+     5.123304
+    ],
+    [
+     52.078573,
+     5.123319
+    ],
+    [
+     52.078573,
+     5.123326
+    ],
+    [
+     52.078586,
+     5.123334
+    ],
+    [
+     52.078595,
+     5.123326
+    ],
+    [
+     52.078595,
+     5.123319
+    ]
+   ],
+   "top": 3.7,
+   "wall": "#9a938a",
+   "roofColor": "#8a8c8d",
+   "windows": "glass"
+  }
+ ],
+ "notes": "This stands under the railway. The track above it is 5.1 m over the streets in the laser scan AHN4, so the building must end below that. Its own height isn't known, and its color and windows are a guess. Made by site/scripts/art/utrecht-rails.mjs."
+}

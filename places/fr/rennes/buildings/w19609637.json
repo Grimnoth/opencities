@@ -1,0 +1,144 @@
+{
+  "id": "w19609637",
+  "name": "Opéra de Rennes",
+  "by": "GuillaumeASSIER",
+  "facts": {},
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/19609637/full.json",
+    "https://fr.wikipedia.org/wiki/Op%C3%A9ra_de_Rennes"
+  ],
+  "notes": "The auditorium and its semicircular facade stand 20.1 m and the stage block behind 25 m up to their ledges, measured in IGN BD TOPO, the French national map. The pediment above the eight columns, at 23.5 m, and all colors are estimated from photos on Wikimedia Commons. The ten muses on the parapet are not drawn.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.1116993,
+          -1.6783181
+        ],
+        [
+          48.1117083,
+          -1.6787015
+        ],
+        [
+          48.1115062,
+          -1.6787015
+        ],
+        [
+          48.1115062,
+          -1.678762
+        ],
+        [
+          48.1114882,
+          -1.6788159
+        ],
+        [
+          48.1114613,
+          -1.6788629
+        ],
+        [
+          48.1114253,
+          -1.6788966
+        ],
+        [
+          48.1113849,
+          -1.6789168
+        ],
+        [
+          48.1113445,
+          -1.6789168
+        ],
+        [
+          48.1112951,
+          -1.6788966
+        ],
+        [
+          48.1112681,
+          -1.6788764
+        ],
+        [
+          48.1112232,
+          -1.6787822
+        ],
+        [
+          48.1112187,
+          -1.6787082
+        ],
+        [
+          48.1110166,
+          -1.6787082
+        ],
+        [
+          48.1110211,
+          -1.6782777
+        ],
+        [
+          48.1115017,
+          -1.6782777
+        ],
+        [
+          48.1115466,
+          -1.678271
+        ],
+        [
+          48.1116993,
+          -1.678271
+        ]
+      ],
+      "top": 20.1,
+      "roof": "flat",
+      "wall": "#cdc5b6",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          48.11102,
+          -1.67855
+        ],
+        [
+          48.11102,
+          -1.67828
+        ],
+        [
+          48.11125,
+          -1.67828
+        ],
+        [
+          48.11125,
+          -1.67855
+        ]
+      ],
+      "top": 25,
+      "roof": "flat",
+      "wall": "#c5bdb0",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          48.11131,
+          -1.67892
+        ],
+        [
+          48.11131,
+          -1.67878
+        ],
+        [
+          48.11142,
+          -1.67878
+        ],
+        [
+          48.11142,
+          -1.67892
+        ]
+      ],
+      "base": 20.1,
+      "top": 23.5,
+      "roof": "pointed",
+      "roofHeight": 3.3,
+      "wall": "#cdc5b6",
+      "roofColor": "#cdc5b6",
+      "windows": "none"
+    }
+  ]
+}

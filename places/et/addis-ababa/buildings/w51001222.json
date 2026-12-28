@@ -1,0 +1,93 @@
+{
+ "id": "w51001222",
+ "name": "Nani Tower",
+ "by": "yonas-g",
+ "facts": {
+  "height": {
+   "value": 103,
+   "source": "https://www.skyscrapercenter.com/building/nani-tower/9645",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/51001222",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "OpenStreetMap gives 82 m. The tower's place on its lot and the height of its lower part are from satellite heights, and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     9.0132489,
+     38.7582762
+    ],
+    [
+     9.0135012,
+     38.7585826
+    ],
+    [
+     9.0131034,
+     38.7589182
+    ],
+    [
+     9.0128512,
+     38.7586118
+    ]
+   ],
+   "top": 28,
+   "windows": "bands",
+   "wall": "#c5bfb2",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     9.0132261,
+     38.7583239
+    ],
+    [
+     9.0130294,
+     38.7584898
+    ],
+    [
+     9.0132594,
+     38.7587694
+    ],
+    [
+     9.0134561,
+     38.7586034
+    ]
+   ],
+   "base": 28,
+   "top": 98,
+   "windows": "bands",
+   "wall": "#c9c3b6",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     9.0132226,
+     38.7583623
+    ],
+    [
+     9.0130673,
+     38.7584933
+    ],
+    [
+     9.0132628,
+     38.7587309
+    ],
+    [
+     9.0134181,
+     38.7585999
+    ]
+   ],
+   "base": 98,
+   "top": 103,
+   "windows": "none",
+   "wall": "#8d9499",
+   "roofColor": "#8d9499"
+  }
+ ]
+}

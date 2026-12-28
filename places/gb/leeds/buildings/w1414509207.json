@@ -1,0 +1,104 @@
+{
+ "id": "w1414509207",
+ "name": "Tribeka",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 58,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Leeds",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Leeds",
+  "https://www.openstreetmap.org/way/1414509207",
+  "https://dla-architecture.co.uk/project/tribeka/"
+ ],
+ "notes": "Built after the laser scan. The architect says it has 20 storeys and steps down to 6 to 8 at its edges. Where it steps, and its colors, are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.8020499,
+     -1.5466988
+    ],
+    [
+     53.8021309,
+     -1.5467463
+    ],
+    [
+     53.8022382,
+     -1.5466359
+    ],
+    [
+     53.8022846,
+     -1.546446
+    ],
+    [
+     53.8023574,
+     -1.5464969
+    ],
+    [
+     53.8024521,
+     -1.5464029
+    ],
+    [
+     53.8024662,
+     -1.5463778
+    ],
+    [
+     53.8024603,
+     -1.5463565
+    ],
+    [
+     53.8024062,
+     -1.5463246
+    ],
+    [
+     53.802426,
+     -1.5462281
+    ],
+    [
+     53.8025631,
+     -1.5463088
+    ],
+    [
+     53.8025934,
+     -1.5461619
+    ],
+    [
+     53.8022067,
+     -1.5459344
+    ]
+   ],
+   "top": 22,
+   "wall": "#b9a48c",
+   "roofColor": "#85888b",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.8021513,
+     -1.5462446
+    ],
+    [
+     53.8022142,
+     -1.5459354
+    ],
+    [
+     53.8025285,
+     -1.5461186
+    ],
+    [
+     53.8024656,
+     -1.5464278
+    ]
+   ],
+   "top": 58,
+   "wall": "#c4b49c",
+   "roofColor": "#85888b",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "w75130515",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 17.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6054188, 3.8931719],
+    [43.6055311, 3.893116],
+    [43.6054368, 3.8927252],
+    [43.6053245, 3.8927749],
+    [43.6053424, 3.8928493],
+    [43.60532, 3.8928617],
+    [43.6053379, 3.8929362],
+    [43.6053604, 3.89293],
+    [43.6053694, 3.8929734],
+    [43.6053829, 3.8929672],
+    [43.6053963, 3.8930168],
+    [43.6053604, 3.8930292],
+    [43.6053784, 3.8931098],
+    [43.6054008, 3.8930974]
+   ],
+   "top": 16.7,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6053601, 3.8930316],
+    [43.6053784, 3.893107],
+    [43.605399, 3.8930975],
+    [43.6054152, 3.8931639],
+    [43.6053945, 3.8931734],
+    [43.6053968, 3.8931828],
+    [43.6055297, 3.8931217],
+    [43.6054324, 3.8927208],
+    [43.6052995, 3.8927819],
+    [43.6053028, 3.8927958],
+    [43.6053235, 3.8927863],
+    [43.605339, 3.8928502],
+    [43.6053183, 3.8928597],
+    [43.6053367, 3.8929352],
+    [43.6053573, 3.8929257],
+    [43.6053807, 3.8930221]
+   ],
+   "top": 17.1,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6054568, 3.8929755],
+    [43.6054512, 3.8929525],
+    [43.6054329, 3.8929609],
+    [43.6054385, 3.8929839]
+   ],
+   "top": 17.8,
+   "wall": "#dccbab",
+   "windows": "separate"
+  }
+ ]
+}

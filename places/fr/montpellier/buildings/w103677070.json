@@ -1,0 +1,108 @@
+{
+ "id": "w103677070",
+ "name": "Clinique du Parc",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 24.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6352292, 3.8912861],
+    [43.6349732, 3.8916583],
+    [43.6351754, 3.891925],
+    [43.6354269, 3.8915528],
+    [43.6354044, 3.8915156],
+    [43.6352831, 3.8913605]
+   ],
+   "top": 21.6,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6354349, 3.8915533],
+    [43.6352314, 3.891283],
+    [43.6349707, 3.8916554],
+    [43.6351742, 3.8919255]
+   ],
+   "top": 22,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.635236, 3.8916145],
+    [43.6352116, 3.8916496],
+    [43.6352533, 3.8917046],
+    [43.6352777, 3.8916695]
+   ],
+   "top": 24.9,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6351708, 3.8915934],
+    [43.6351948, 3.8915592],
+    [43.635153, 3.8915037],
+    [43.635129, 3.8915379]
+   ],
+   "top": 24.8,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6351943, 3.89156],
+    [43.6351708, 3.8915934],
+    [43.6352123, 3.8916485],
+    [43.6352357, 3.891615]
+   ],
+   "top": 22.7,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6351852, 3.8916069],
+    [43.6352126, 3.8916436],
+    [43.6352313, 3.8916171],
+    [43.635204, 3.8915805]
+   ],
+   "top": 22.8,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6353255, 3.8915427],
+    [43.6353008, 3.8915777],
+    [43.6353216, 3.8916054],
+    [43.6353462, 3.8915704]
+   ],
+   "top": 22.2,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6352086, 3.8917074],
+    [43.6352293, 3.8917361],
+    [43.6352492, 3.8917089],
+    [43.6352285, 3.8916802]
+   ],
+   "top": 22.2,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  }
+ ]
+}

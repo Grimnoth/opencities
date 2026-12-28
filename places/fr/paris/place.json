@@ -110,12 +110,12 @@
     "floors": 326,
     "guessed": 472,
     "sections": 39058,
-    "bridges": 197,
+    "bridges": 335,
     "trees": 59262,
     "mappedTrees": 90198,
     "canopy": 19262
   },
-  "relief": 50,
+  "relief": 42,
   "built": "2026-12-24",
   "added": "2026-12-24",
   "landmarks": [
@@ -131,12 +131,6 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/copyright",
       "used": "Buildings, streets, water, parks"
-    },
-    {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
     },
     {
       "name": "IGN, BD TOPO",
@@ -160,7 +154,7 @@
       "name": "IGN, LiDAR HD",
       "license": "Licence Ouverte 2.0",
       "url": "https://geoservices.ign.fr/lidarhd",
-      "used": "Height and roofs of the Musée d'Orsay"
+      "used": "Ground and bridge heights, and the height and roofs of the Musée d'Orsay"
     },
     {
       "name": "william-wei-zhu",

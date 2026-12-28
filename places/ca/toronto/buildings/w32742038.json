@@ -1,0 +1,19 @@
+{
+  "id": "w32742038",
+  "name": "CN Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 553.33,
+      "source": "https://www.cntower.ca/plan-your-visit/at-the-tower/common-questions",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.cntower.ca/history",
+    "https://www.cntower.ca/media/2216/download?inline=",
+    "https://www.mint.ca/en/discover/canadian-commemorative-circulation-program/2026/cn-tower",
+    "https://www.openstreetmap.org/relation/14629176"
+  ],
+  "notes": "Simple faceted masses. The plan position, arm bearings and pod spans follow OpenStreetMap. The tower operator and Royal Canadian Mint supply the shaft, observation and antenna heights. The shaft taper and pod profiles are approximate."
+}

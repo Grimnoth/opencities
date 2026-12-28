@@ -1,0 +1,59 @@
+{
+ "id": "w75130615",
+ "name": "Local piscine",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6066585, 3.8881163],
+    [43.606654, 3.8880728],
+    [43.6066674, 3.8880542],
+    [43.6066585, 3.8879984],
+    [43.6066091, 3.8879798],
+    [43.6066091, 3.8880108],
+    [43.6065866, 3.8880418],
+    [43.6066001, 3.8880976]
+   ],
+   "top": 2.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6066509, 3.8881175],
+    [43.6066274, 3.8880145],
+    [43.6066401, 3.8879997],
+    [43.6066004, 3.8879846],
+    [43.6066064, 3.8880107],
+    [43.6065817, 3.8880439],
+    [43.606592, 3.8880922]
+   ],
+   "top": 2.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6066401, 3.8880753],
+    [43.6066611, 3.8880557],
+    [43.6066516, 3.8880041],
+    [43.6066401, 3.8879997],
+    [43.6066274, 3.8880145]
+   ],
+   "top": 3.3,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

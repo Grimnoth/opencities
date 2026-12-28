@@ -1,0 +1,244 @@
+{
+ "id": "w362826547",
+ "name": "Utrecht Centraal",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 62,
+   "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(136067,136091)&subset=y(455713,455737)",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/362826547",
+  "https://www.ahn.nl/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.089586,
+     5.111242
+    ],
+    [
+     52.089447,
+     5.110833
+    ],
+    [
+     52.08933,
+     5.110811
+    ],
+    [
+     52.089263,
+     5.11087
+    ],
+    [
+     52.089299,
+     5.110965
+    ],
+    [
+     52.089362,
+     5.111023
+    ],
+    [
+     52.089353,
+     5.111213
+    ],
+    [
+     52.089469,
+     5.111345
+    ]
+   ],
+   "base": 8,
+   "top": 62,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     52.089586,
+     5.111242
+    ],
+    [
+     52.089494,
+     5.110971
+    ],
+    [
+     52.089358,
+     5.111099
+    ],
+    [
+     52.089353,
+     5.111213
+    ],
+    [
+     52.089469,
+     5.111345
+    ]
+   ],
+   "top": 8,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     52.089468,
+     5.110894
+    ],
+    [
+     52.089447,
+     5.110833
+    ],
+    [
+     52.08933,
+     5.110811
+    ],
+    [
+     52.089263,
+     5.11087
+    ],
+    [
+     52.089299,
+     5.110965
+    ],
+    [
+     52.089346,
+     5.111009
+    ]
+   ],
+   "top": 8,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     52.089299,
+     5.110965
+    ],
+    [
+     52.089362,
+     5.111023
+    ],
+    [
+     52.089353,
+     5.111213
+    ],
+    [
+     52.089281,
+     5.111125
+    ]
+   ],
+   "base": 8,
+   "top": 36,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     52.089263,
+     5.11087
+    ],
+    [
+     52.089299,
+     5.110965
+    ],
+    [
+     52.089281,
+     5.111125
+    ],
+    [
+     52.089308,
+     5.111213
+    ],
+    [
+     52.089132,
+     5.111389
+    ],
+    [
+     52.089016,
+     5.111447
+    ],
+    [
+     52.088966,
+     5.11114
+    ],
+    [
+     52.088957,
+     5.111111
+    ],
+    [
+     52.089191,
+     5.110899
+    ]
+   ],
+   "base": 8,
+   "top": 16.2,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     52.088966,
+     5.11114
+    ],
+    [
+     52.089016,
+     5.111447
+    ],
+    [
+     52.089029,
+     5.111491
+    ],
+    [
+     52.08862,
+     5.111871
+    ],
+    [
+     52.088513,
+     5.111564
+    ]
+   ],
+   "base": 8,
+   "top": 23,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     52.08893,
+     5.111242
+    ],
+    [
+     52.088984,
+     5.111403
+    ],
+    [
+     52.088602,
+     5.111769
+    ],
+    [
+     52.088558,
+     5.111637
+    ]
+   ],
+   "base": 23,
+   "top": 27.5,
+   "wall": "#a9adb0",
+   "roofColor": "#8b8f92",
+   "windows": "none"
+  }
+ ],
+ "notes": "The office tower and the older part of the station hall. The heights are from the laser scan AHN4: the tower is 62 m, and the hall 16 to 28 m. The link gives a square of the scan on the tower as a picture of heights above sea level. The ground here is 2.7 m. The hall stands 8 m over the tracks, as the map says for the newer hall beside it. Where the walls stand between the tracks, and the colors and windows, are estimates."
+}

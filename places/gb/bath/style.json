@@ -1,0 +1,13 @@
+{
+  "about": "Honey-colored Bath stone, golden where it was cleaned and gray-brown where it wasn't, under Welsh slate and some clay tiles, between green hills.",
+  "walls": ["#d8b982", "#cdad77", "#ddc594", "#c3a26e", "#b89868", "#d9bf8a", "#ccb182", "#aa8f64"],
+  "roofs": ["#8d8a83", "#9c978c", "#74736f"],
+  "ground": "#a39b86",
+  "road": "#626366",
+  "green": "#5d7f42",
+  "tiles": ["#5b6066", "#9a6248", "#666a6e", "#7d5f4e", "#51565c", "#8a5b46"],
+  "wild": "#5f7a45",
+  "glass": 0.2,
+  "photo": 0.3,
+  "clear": 30000
+}

@@ -1,0 +1,51 @@
+{
+ "id": "w76213477",
+ "name": "Bâtiment H Chimie TP",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 12.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6365049, 3.850041],
+    [43.636415, 3.8498487],
+    [43.636141, 3.8500906],
+    [43.6362264, 3.8502829]
+   ],
+   "top": 9.9,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6362268, 3.8502776],
+    [43.6365022, 3.8500367],
+    [43.6364165, 3.849851],
+    [43.6361411, 3.8500919]
+   ],
+   "top": 10.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6364417, 3.8499862],
+    [43.636415, 3.8499283],
+    [43.6363985, 3.8499428],
+    [43.6364252, 3.8500007]
+   ],
+   "top": 12.2,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

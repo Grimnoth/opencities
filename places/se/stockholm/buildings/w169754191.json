@@ -1,0 +1,184 @@
+{
+ "id": "w169754191",
+ "name": "Nordström & Thulins hus",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/169754191",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The color of the walls is from OpenStreetMap. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3236713,
+     18.0745054
+    ],
+    [
+     59.323532,
+     18.0744966
+    ],
+    [
+     59.323532,
+     18.0745671
+    ],
+    [
+     59.3235679,
+     18.0745671
+    ],
+    [
+     59.3235814,
+     18.0746023
+    ],
+    [
+     59.3235814,
+     18.0746551
+    ],
+    [
+     59.323532,
+     18.0746375
+    ],
+    [
+     59.3235185,
+     18.0749985
+    ],
+    [
+     59.3236533,
+     18.0750425
+    ],
+    [
+     59.3236713,
+     18.0747256
+    ]
+   ],
+   "top": 14,
+   "wall": "#e9e4db",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3235843,
+     18.0746571
+    ],
+    [
+     59.323585,
+     18.0746503
+    ],
+    [
+     59.3235327,
+     18.0746317
+    ],
+    [
+     59.3235321,
+     18.0746384
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6dfd1",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235188,
+     18.0749977
+    ],
+    [
+     59.3235182,
+     18.0750045
+    ],
+    [
+     59.3236558,
+     18.0750494
+    ],
+    [
+     59.3236564,
+     18.0750426
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6dfd1",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3236525,
+     18.0750484
+    ],
+    [
+     59.323656,
+     18.0750491
+    ],
+    [
+     59.3236746,
+     18.0747203
+    ],
+    [
+     59.3236711,
+     18.0747195
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6dfd1",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3236708,
+     18.0747315
+    ],
+    [
+     59.3236743,
+     18.0747315
+    ],
+    [
+     59.3236743,
+     18.0745058
+    ],
+    [
+     59.3236708,
+     18.0745058
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6dfd1",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3236611,
+     18.0748971
+    ],
+    [
+     59.3236633,
+     18.0748976
+    ],
+    [
+     59.3236648,
+     18.0748713
+    ],
+    [
+     59.3236626,
+     18.0748708
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

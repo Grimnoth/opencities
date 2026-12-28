@@ -1,0 +1,45 @@
+name: Claude review
+# Every ten minutes and whenever main changes, Claude reads the new versions of pull requests by the rules in .github/claude-review.md.
+# It looks for them itself, because GitHub blocks jobs with secrets that a pull request starts (pull_request_target). Keep it that way.
+# This job can use a secret, so it must NEVER check out or run anything from a pull request. It runs only the code on main, and reads the change as text.
+on:
+  schedule:
+    - cron: "3,13,23,33,43,53 * * * *"
+  push: # GitHub often starts a schedule late or not at all, and main changes many times an hour
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number, or nothing for all new versions
+permissions:
+  contents: read
+  checks: read # When a version was pushed
+  pull-requests: write # One comment
+  issues: write
+  statuses: write # The check named "claude-review"
+concurrency:
+  group: claude-review-${{ inputs.number || 'new' }}
+jobs:
+  review:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            site/scripts
+            .github
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix "$RUNNER_TEMP/claude" --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.25.0
+      - run: node site/scripts/claude-review.mjs "${NUMBER:---new}"
+        env:
+          NUMBER: ${{ inputs.number }}
+          GH_TOKEN: ${{ github.token }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_SDK: ${{ runner.temp }}/claude/node_modules/@anthropic-ai/sdk/index.mjs

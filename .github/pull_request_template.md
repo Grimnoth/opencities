@@ -1,5 +1,5 @@
 <!-- A new place? Run `npm run ready -- us/portland` and paste the description it writes over all of this. In the title, name the city and its state or province, without the country, as in "Add Portland, Maine". -->
-<!-- We review at most 5 city, 5 building and 2 app-level pull requests per person per day, so everyone gets a turn. You can open more, and the rest wait for the next day. -->
+<!-- Open as many city and building pull requests as you like. Of app-level ones we review at most 2 per person per day, and the rest wait for the next day. -->
 
 ## What this adds
 
@@ -16,6 +16,7 @@
 ## Checks
 
 - [ ] My branch has the newest `main`, and `npm run check`, `npm run neighbors` and `npm test` pass. I changed no limit or check to get there
-- [ ] I looked at it on the running site, from far away and up close
+- [ ] I looked at it on the running site, from far away and up close, or it changes nothing that anyone can see there
 - [ ] Nothing was copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
-- [ ] For a change to the engine or the builder: pictures of three cities before and after, and `npm run speed`
+
+A change to the engine or the builder also needs pictures of three cities before and after, and `npm run speed`.

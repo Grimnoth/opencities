@@ -1,0 +1,147 @@
+{
+ "id": "w1097511226",
+ "name": "Ferkens Gränd 4",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511226",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3244438,
+     18.0742853
+    ],
+    [
+     59.3244393,
+     18.074347
+    ],
+    [
+     59.3243001,
+     18.0742941
+    ],
+    [
+     59.3242372,
+     18.0748576
+    ],
+    [
+     59.3243944,
+     18.0749193
+    ],
+    [
+     59.3244528,
+     18.0745054
+    ],
+    [
+     59.3244752,
+     18.0742941
+    ]
+   ],
+   "top": 20,
+   "wall": "#ad998c",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3243005,
+     18.0742947
+    ],
+    [
+     59.324297,
+     18.0742932
+    ],
+    [
+     59.3242342,
+     18.074856
+    ],
+    [
+     59.3242377,
+     18.0748575
+    ]
+   ],
+   "base": 19.45,
+   "top": 19.98,
+   "wall": "#cec1b2",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.324394,
+     18.0749187
+    ],
+    [
+     59.3243974,
+     18.0749205
+    ],
+    [
+     59.3244565,
+     18.0745013
+    ],
+    [
+     59.3244532,
+     18.0744994
+    ]
+   ],
+   "base": 19.45,
+   "top": 19.98,
+   "wall": "#cec1b2",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244517,
+     18.0745111
+    ],
+    [
+     59.3244552,
+     18.0745125
+    ],
+    [
+     59.3244782,
+     18.0742957
+    ],
+    [
+     59.3244748,
+     18.0742943
+    ]
+   ],
+   "base": 19.45,
+   "top": 19.98,
+   "wall": "#cec1b2",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242818,
+     18.0744617
+    ],
+    [
+     59.3242796,
+     18.0744608
+    ],
+    [
+     59.3242768,
+     18.0744866
+    ],
+    [
+     59.3242789,
+     18.0744875
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

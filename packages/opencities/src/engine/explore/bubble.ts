@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { Way } from "./kit.ts";
+import type { Seen } from "./kit.ts";
 
 /** The size a bubble is planned in, how much sharper it is drawn, and how many seconds it stays unless another emoji takes its place. */
 const SIZE = 192, SHARP = 2.5, LONG = 10;
@@ -31,7 +31,7 @@ function picture(emoji: string) {
 }
 
 /** How high over someone's feet there is room for a bubble, in meters. */
-export const aboveHead = (way: Way) => ({ coupe: 1.9, bike: 2, cloud: 2.4, carpet: 2.2, duck: 2.5, tub: 2.3 } as Partial<Record<Way, number>>)[way] ?? 1.8;
+export const aboveHead = (way: Seen) => ({ coupe: 1.9, bike: 2, cloud: 2.4, carpet: 2.2, duck: 2.5, tub: 2.3 } as Partial<Record<Seen, number>>)[way] ?? 1.8;
 
 /** Names and emoji are never hidden behind a building. */
 const over = () => new THREE.SpriteMaterial({ transparent: true, depthWrite: false, depthTest: false, fog: false });

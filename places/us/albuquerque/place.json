@@ -1,0 +1,183 @@
+{
+  "id": "us/albuquerque",
+  "name": "Albuquerque",
+  "region": "New Mexico",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "阿尔伯克基",
+      "region": "新墨西哥州"
+    },
+    "es": {
+      "name": "Albuquerque",
+      "region": "Nuevo México"
+    },
+    "fr": {
+      "name": "Albuquerque",
+      "region": "Nouveau-Mexique"
+    },
+    "ja": {
+      "name": "アルバカーキ",
+      "region": "ニューメキシコ州"
+    },
+    "de": {
+      "name": "Albuquerque",
+      "region": "Neumexiko"
+    },
+    "pt": {
+      "name": "Albuquerque",
+      "region": "Novo México"
+    },
+    "it": {
+      "name": "Albuquerque",
+      "region": "Nuovo Messico"
+    },
+    "ko": {
+      "name": "앨버커키",
+      "region": "뉴멕시코"
+    },
+    "hi": {
+      "name": "Albuquerque",
+      "region": "नया मेक्सिको"
+    },
+    "pl": {
+      "name": "Albuquerque",
+      "region": "Nowy Meksyk"
+    },
+    "ru": {
+      "name": "Альбукерке",
+      "region": "Нью-Мексико"
+    },
+    "he": {
+      "name": "אלבקרקי",
+      "region": "ניו מקסיקו"
+    },
+    "fi": {
+      "name": "Albuquerque",
+      "region": "New Mexico"
+    },
+    "ar": {
+      "name": "ألباكركي",
+      "region": "نيومكسيكو"
+    },
+    "id": {
+      "name": "Albuquerque",
+      "region": "New Mexico"
+    },
+    "tr": {
+      "name": "Albuquerque",
+      "region": "Yeni Meksika"
+    },
+    "vi": {
+      "name": "Albuquerque",
+      "region": "New Mexico"
+    },
+    "ne": {
+      "name": "Albuquerque",
+      "region": "New Mexico"
+    },
+    "th": {
+      "name": "แอลบูเคอร์คี",
+      "region": "รัฐนิวเม็กซิโก"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.127,
+    -106.59
+  ],
+  "reach": 9000,
+  "population": 560326,
+  "populationSource": "https://www.openstreetmap.org/relation/171262",
+  "qualifies": "Albuquerque has about 560,326 people.",
+  "osm": "relation/171262",
+  "wikidata": "Q34804",
+  "style": "albuquerque",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1200,
+    2760,
+    9450
+  ],
+  "photoSpots": {
+    "near": [
+      35.16766,
+      -106.52536
+    ],
+    "mid": [
+      35.09,
+      -106.65
+    ]
+  },
+  "counts": {
+    "mapped": 154761,
+    "drawn": 44200,
+    "recorded": 126,
+    "floors": 896,
+    "guessed": 43178,
+    "sections": 612,
+    "bridges": 667,
+    "trees": 76659,
+    "mappedTrees": 3763,
+    "joined": 110561,
+    "blocks": 76000,
+    "canopy": 135989,
+    "measured": 115138,
+    "notMeasured": 5067
+  },
+  "relief": 356,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 and 2010 laser scans"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/albuquerque-temple.mjs",
+      "used": "Shape of Albuquerque New Mexico Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/albuquerque-temple-grounds.mjs",
+      "used": "Shape of Albuquerque New Mexico Temple grounds"
+    }
+  ],
+  "view": { "at": [35.0848, -106.6527], "facing": 60, "distance": 450, "rise": 0.25 },
+  "walk": { "at": [35.0846, -106.6522], "facing": 330, "rise": 0 },
+  "private": ["w829459921", "w960879432"],
+  "landmarks": [
+    {"id":"w474070590","name":"KiMo Theatre","names":{"zh":"KiMo 劇院","es":"KiMo Theater","fr":"KiMo Theater","de":"KiMo Theater"}},
+    {"id":"w738395012","name":"Albuquerque New Mexico Temple","names":{"zh":"新墨西哥阿布奎基聖殿","es":"Templo de Albuquerque","fr":"Temple mormon d'Albuquerque","pt":"Templo de Albuquerque"}},
+    {"id":"r20827165","name":"Museum of Natural History and Science","names":{"zh":"新墨西哥自然歷史與科學博物館","fr":"Musée d'histoire naturelle et des sciences du Nouveau-Mexique","ja":"ニューメキシコ自然史・科学博物館","de":"New Mexico Museum of Natural History and Science","pt":"Museu de História Natural e Ciência do Novo México"}},
+    {"id":"w164025785","name":"Zimmerman Library"},
+    {"id":"r7091339","name":"Indian Pueblo Cultural Center","names":{"ja":"プエブロインディアン文化センター"}}
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 and 2010 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

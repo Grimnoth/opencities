@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { area } from "../src/builder/geo.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
-import { cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, measure, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
+import { belowTrees, cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, measure, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
 import { depthOf, EMPTY, fillScan, LOFTY, pickScans, readScan, withHigh } from "../src/builder/scan.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
 import { color } from "../src/builder/sections.mjs";
@@ -213,6 +213,16 @@ test("a scan that fills gaps keeps the few roofs it marks", () => {
   assert.deepEqual([...roofsOf({ roof, other })], [60, 80, EMPTY, 40]);
   // A scan that marks none gives its highest points, as before.
   assert.deepEqual([...roofsOf({ roof: new Int16Array(4).fill(EMPTY), other })], [...other]);
+});
+
+test("a home under redwoods is as tall as its roof, not as its trees", () => {
+  const point = (z, even) => [0, 0, z, false, even], many = (n, z, even) => Array.from({ length: n }, (_, i) => point(z + (even ? 0 : (i % 7) * 1.3), even));
+  // The roof is 4 m above the ground at 20 m, and branches cover most of it.
+  assert.equal(belowTrees([...many(14, 24, true), ...many(26, 50, false)], 90, 20, 55), 24);
+  assert.equal(belowTrees([...many(12, 24, false), ...many(26, 50, false)], 90, 20, 55) < 30, true);
+  assert.equal(belowTrees(many(40, 50, false), 90, 20, 54), null, "only trees");
+  assert.equal(belowTrees(many(40, 38, true), 90, 20, 38), 38, "an even roof that is tall");
+  assert.equal(belowTrees(many(40, 26, false), 90, 20, 28), 28, "a usual height stays");
 });
 
 function block(t, flat = false) {

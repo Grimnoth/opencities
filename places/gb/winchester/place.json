@@ -1,0 +1,184 @@
+{
+  "id": "gb/winchester",
+  "name": "Winchester",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Winchester",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Winchester",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Winchester",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Winchester",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Winchester",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Winchester",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Winchester",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "Winchester",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Winchester",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Winchester",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Винчестер",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Winchester",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Winchester",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ونشستر",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Winchester",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Winchester",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Winchester",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Winchester",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.06128,
+    -1.31317
+  ],
+  "reach": 3500,
+  "population": 37501,
+  "populationSource": "https://www.openstreetmap.org/node/1610961669",
+  "qualifies": "Winchester has about 37,501 people.",
+  "osm": "node/1610961669",
+  "wikidata": "Q172157",
+  "style": "london",
+  "maintainers": [
+    "maldoteth"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "counts": {
+    "mapped": 9106,
+    "drawn": 12676,
+    "sections": 43962,
+    "bridges": 62,
+    "trees": 90000,
+    "mappedTrees": 529,
+    "measured": 12546,
+    "notMeasured": 187,
+    "scanned": 3573,
+    "chimneys": 19967,
+    "guessed": 187
+  },
+  "relief": 110,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.data.gov.uk/dataset/f0db0249-f17b-4036-9e65-309148c97ce4/national-lidar-programme",
+      "used": "Heights of the ground, roofs, chimneys and trees. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "used": "The same heights where the National LIDAR Programme has a hole. Contains public sector information licensed under the Open Government Licence v3.0"
+    },
+    {
+      "name": "Hampshire County Council, aerial photography 2013",
+      "license": "OGL-UK-3.0",
+      "url": "http://web.archive.org/web/20260720221834/http://hampshire.geodata.soton.ac.uk/",
+      "used": "Photos of the ground and roof colors"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/winchester_cathedral.py",
+      "used": "Shape of Winchester Cathedral"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/winchester_great_hall.py",
+      "used": "Shape of The Great Hall"
+    },
+    {
+      "name": "maldoteth",
+      "license": "MIT",
+      "url": "https://github.com/maldoteth/world-walk/blob/main/tools/england/winchester_college_chapel.py",
+      "used": "Shape of Winchester College Chapel"
+    }
+  ],
+  "landmarks": [
+    {"id":"w41766672","name":"Winchester Cathedral","names":{"zh":"温彻斯特座堂","es":"Catedral de Winchester","fr":"Cathédrale de Winchester","ja":"ウィンチェスター大聖堂","de":"Kathedrale von Winchester","pt":"Catedral de Winchester","it":"Cattedrale di Winchester","ko":"윈체스터 대성당","hi":"विंचेस्टर कैथेड्रल","pl":"Katedra w Winchester","ru":"Уинчестерский собор","he":"קתדרלת וינצ'סטר","fi":"Winchesterin tuomiokirkko","tr":"Winchester Katedrali","th":"อาสนวิหารวินเชสเตอร์"}},
+    {"id":"w101101053","name":"The Great Hall","names":{"tr":"Winchester Kalesi"}},
+    {"id":"w1282015509","name":"Winchester College Chapel","names":{}},
+    {"id":"w100098771","name":"Hospital of St Cross","names":{}},
+    {"id":"w374179295","name":"City Mill","names":{}}
+  ],
+  "view": {
+    "at": [
+      51.06074,
+      -1.31327
+    ],
+    "facing": 62,
+    "distance": 330,
+    "rise": 0.38
+  },
+  "walk": {
+    "at": [
+      51.06103,
+      -1.31489
+    ],
+    "facing": 107,
+    "rise": -0.05
+  }
+}

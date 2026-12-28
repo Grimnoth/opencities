@@ -1,6 +1,8 @@
 import * as THREE from "three";
+import { fromTheSky } from "./mirror.ts";
 import { aside } from "./aside.ts";
 import type { Blossoms } from "./data.ts";
+import { caughtUp } from "./prepare.ts";
 import { sender } from "./send.ts";
 import type { Ground } from "./hills.ts";
 import { sceneryStream, type Scenery } from "./scenery.ts";
@@ -13,6 +15,8 @@ export type { Scenery } from "./scenery.ts";
 export type Extras = { /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** The place's center, when it has a `christmas.json`. */ christmas?: [lat: number, lon: number]; /** The days its trees flower, from place.json. */ blossoms?: Blossoms; /** The address of `hours.json`, where the opening hours of enough shops are known to light the streets with. */ hours?: string; /** Traffic drives on the left. */ left?: boolean; /** Tiny photos to show first, which opencities.dev makes for each place. */ first?: boolean; base: string; photos: [near: number, mid: number, far: number] | null; /** The middle of the near and the mid photo, in meters east and north of the center. */ spots?: { near?: [east: number, north: number]; mid?: [east: number, north: number] }; /** Where people look from on a map too wide for a phone to plant all of, as east and south. Without any, that is the center. */ focus?: [east: number, south: number][]; scenery?: Scenery };
 /** How far around the center shadows also fall on other buildings, in meters. */
 const SHADED = 1750;
+/** How far from the middle windows mirror the buildings across the street. */
+const MIRRORED = 2600;
 /** The same for the wider map that hilly cities use. */
 const WIDE = 6300;
 export const CELL = 800;
@@ -303,8 +307,8 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, c
   blank.needsUpdate = true;
   const small = matchMedia("(pointer: coarse)").matches || innerWidth < 700;
   const ready = { value: 0 }, shaded = { value: 0 }, trees = { value: 0 };
-  const uniforms: Uniforms = { uPhotoNear: { value: blank }, uPhotoMid: { value: blank }, uPhotoFar: { value: blank }, uPhoto: ready, uTown: { value: town }, uOpen: { value: open }, uWidth: { value: new THREE.Vector3(...(photos ?? [1, 2, 3])) }, uNearAt: { value: new THREE.Vector2(...(spots?.near ?? [0, 0])) }, uMidAt: { value: new THREE.Vector2(...(spots?.mid ?? [0, 0])) }, uSunMap: { value: blank }, uSunView: { value: new THREE.Matrix4() }, uShaded: shaded, ...(hilly && { uWideMap: { value: blank }, uWideView: { value: new THREE.Matrix4() } }) };
-  const defines: Record<string, number> = { PHOTO: 1, ...(hilly && { HILLS: 1 }), ...(christmas && { FESTIVE: 1 }) };
+  const uniforms: Uniforms = { uPhotoNear: { value: blank }, uPhotoMid: { value: blank }, uPhotoFar: { value: blank }, uPhoto: ready, uTown: { value: town }, uOpen: { value: open }, uWidth: { value: new THREE.Vector3(...(photos ?? [1, 2, 3])) }, uNearAt: { value: new THREE.Vector2(...(spots?.near ?? [0, 0])) }, uMidAt: { value: new THREE.Vector2(...(spots?.mid ?? [0, 0])) }, uSunMap: { value: blank }, uSunView: { value: new THREE.Matrix4() }, uShaded: shaded, ...(!small && { uTops: { value: blank }, uTopsAt: { value: new THREE.Vector4(0, 0, 1, 0) } }), ...(hilly && { uWideMap: { value: blank }, uWideView: { value: new THREE.Matrix4() } }) };
+  const defines: Record<string, number> = { PHOTO: 1, ...(!small && { MIRROR: 1 }), ...(hilly && { HILLS: 1 }), ...(christmas && { FESTIVE: 1 }) };
   const cells = new Set<Cell>();
   /** What the shadows are drawn with. It is kept, because making it again waits for everything the graphics chip still has to do. */
   const plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), sending = sender(plain), owned: { dispose: () => void }[] = [blank, plain, sending];
@@ -333,25 +337,48 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, c
     if (!maps.has(mapName)) { maps.set(mapName, target); owned.push(target); }
   };
 
+  let over: THREE.WebGLRenderTarget | undefined, drawn: THREE.BufferGeometry[] = [];
+  /** Draws the roofs for the windows to mirror. The sun doesn't matter here, so this runs again only when a building changed. */
+  const drawTops = (renderer: THREE.WebGLRenderer) => {
+    const now = blocks();
+    if (small || (now.length === drawn.length && now.every((g, i) => g === drawn[i]))) return;
+    drawn = now;
+    if (!over) { over = new THREE.WebGLRenderTarget(2048, 2048, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(2048, 2048, THREE.UnsignedShortType) }); owned.push(over); }
+    const { camera, only, square } = fromTheSky(now, MIRRORED, plain), before = renderer.getRenderTarget();
+    renderer.setRenderTarget(over);
+    renderer.clear();
+    aside(renderer, () => renderer.render(only, camera));
+    renderer.setRenderTarget(before);
+    uniforms.uTops.value = over.depthTexture;
+    uniforms.uTopsAt.value.copy(square);
+  };
+
   /** Which photos are the sharp ones by now, so a small one that comes late never takes their place. */
   const sharp = new Set<string>();
+  /** Photos go to the graphics chip one at a time, and each waits until it is free. */
+  let turn = Promise.resolve();
   const photosFrom = (renderer: THREE.WebGLRenderer, tiny = false) => (photos ? (["far", "mid", "near"] as const) : []).map(async (name) => {
-    const t = await picture(`${base}/${name}${tiny ? "-first" : small ? "-small" : ""}.webp`), own = `uPhoto${name[0].toUpperCase()}${name.slice(1)}`, before = uniforms[own].value;
+    const t = await picture(`${base}/${name}${tiny ? "-first" : small ? "-small" : ""}.webp`), own = `uPhoto${name[0].toUpperCase()}${name.slice(1)}`;
     t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    if (gone || (tiny && sharp.has(name))) return t.dispose();
-    if (!tiny) sharp.add(name);
-    renderer.initTexture(t);
-    // The graphics chip has it now, and the unpacked picture is large.
-    if (typeof ImageBitmap === "function" && t.image instanceof ImageBitmap) t.image.close();
-    if (before !== blank) before.dispose();
-    owned.push(t);
-    uniforms[own].value = t;
+    await (turn = turn.then(async () => {
+      if (!gone) await caughtUp(renderer.getContext() as WebGL2RenderingContext);
+      if (gone || (tiny && sharp.has(name))) return t.dispose();
+      if (!tiny) sharp.add(name);
+      const before = uniforms[own].value;
+      renderer.initTexture(t);
+      // The graphics chip has it now, and the unpacked picture is large.
+      if (typeof ImageBitmap === "function" && t.image instanceof ImageBitmap) t.image.close();
+      if (before !== blank) before.dispose();
+      owned.push(t);
+      uniforms[own].value = t;
+    }));
   });
 
   const shade = () => {
     if (!drawer || gone) return;
     castShadows(drawer, hilly ? 1100 : SHADED, "uSunMap", "uSunView");
     if (hilly) castShadows(drawer, WIDE, "uWideMap", "uWideView");
+    drawTops(drawer);
   };
 
   const treeStyle = conifers ? "#define CONIFERS\n" : "";

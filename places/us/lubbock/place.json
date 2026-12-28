@@ -1,0 +1,196 @@
+{
+  "id": "us/lubbock",
+  "name": "Lubbock",
+  "region": "Texas",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Lubbock",
+      "region": "得克萨斯州"
+    },
+    "es": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "fr": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "ja": {
+      "name": "Lubbock",
+      "region": "テキサス州"
+    },
+    "de": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "pt": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "it": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "ko": {
+      "name": "러벅",
+      "region": "텍사스"
+    },
+    "hi": {
+      "name": "Lubbock",
+      "region": "टेक्सास"
+    },
+    "pl": {
+      "name": "Lubbock",
+      "region": "Teksas"
+    },
+    "ru": {
+      "name": "Лаббок",
+      "region": "Техас"
+    },
+    "he": {
+      "name": "Lubbock",
+      "region": "טקסס"
+    },
+    "fi": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "ar": {
+      "name": "Lubbock",
+      "region": "تكساس"
+    },
+    "id": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "tr": {
+      "name": "Lubbock",
+      "region": "Teksas"
+    },
+    "vi": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "ne": {
+      "name": "Lubbock",
+      "region": "Texas"
+    },
+    "th": {
+      "name": "Lubbock",
+      "region": "รัฐเทกซัส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.557,
+    -101.895
+  ],
+  "reach": 6000,
+  "population": 257141,
+  "populationSource": "https://www.openstreetmap.org/relation/115401",
+  "qualifies": "Lubbock has about 257,141 people.",
+  "osm": "relation/115401",
+  "wikidata": "Q49273",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "photoSpots": {
+    "near": [
+      33.52909,
+      -101.94135
+    ],
+    "mid": [
+      33.557,
+      -101.895
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 49731,
+    "drawn": 44200,
+    "recorded": 13,
+    "floors": 158,
+    "guessed": 44029,
+    "sections": 768,
+    "bridges": 520,
+    "trees": 87148,
+    "mappedTrees": 2856,
+    "canopy": 30529,
+    "measured": 44119,
+    "notMeasured": 82
+  },
+  "relief": 32,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/lubbock-temple.mjs",
+      "used": "Shape of Lubbock Texas Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/lubbock-temple-grounds.mjs",
+      "used": "Shape of Lubbock Texas Temple grounds"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      33.529279,
+      -101.940941
+    ],
+    "facing": 237,
+    "distance": 230,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      33.529629,
+      -101.940984
+    ],
+    "facing": 207,
+    "rise": -0.14
+  },
+  "landmarks": [
+    {"id":"w443531845","name":"Lubbock Texas Temple","names":{"zh":"德克薩斯拉巴克聖殿","es":"Templo de Lubbock","fr":"Temple mormon de Lubbock","pt":"Templo de Lubbock"}},
+    {"id":"w75509107","name":"Texas Tech Administration Building","names":{}},
+    {"id":"w178131430","name":"Lubbock County Courthouse","names":{}},
+    {"id":"w78068009","name":"National Ranching Heritage Center","names":{}},
+    {"id":"w1067756660","name":"Buddy Holly Hall"}
+  ]
+}

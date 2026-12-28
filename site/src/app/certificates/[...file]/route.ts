@@ -8,6 +8,8 @@ export const generateStaticParams = () => [];
 
 export async function GET(_: Request, { params }: { params: Promise<{ file: string[] }> }) {
   const file = (await params).file.join("/"), work = file.endsWith(".jpg") ? await findCertificate(file.slice(0, -4)) : undefined;
+  // Failing isn't kept, so the picture is there as soon as the certificate is.
+  if (work === "soon") throw new Error(`${file} has to wait until GitHub answers`);
   if (!work) return new Response("There is no certificate here.", { status: 404 });
   return new Response(new Uint8Array(await certificate(work)), { headers: { "Content-Type": "image/jpeg" } });
 }

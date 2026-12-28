@@ -1,0 +1,28 @@
+{
+  "id": "w238291404",
+  "name": "Intraco",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 138,
+      "source": "https://www.skyscrapercenter.com/building/intraco/49505",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/3211736",
+    "https://www.openstreetmap.org/way/238291407",
+    "https://www.openstreetmap.org/way/238560043",
+    "https://commons.wikimedia.org/wiki/File:2024_Warszawa_Intraco_Prime_i_Intraco,_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:2022_Warszawa_Intraco,_napis_i_iglica,_1.jpg"
+  ],
+  "notes": "The outlines of the two-storey base and of the tower are OpenStreetMap building parts. The Skyscraper Center gives 111.9 m to the architectural top and 138 m to the tip of the mast; OpenStreetMap and Wikipedia give 107 m to the roof. The height of the base (8 m), the plant storey set back on the roof, the place and thickness of the mast and all colors are estimated from the photos. The name on the roof is left out.",
+  "sections": [
+    {"outline":[[52.2542335,20.9963084],[52.2542607,20.9966344],[52.2543434,20.9966161],[52.2543522,20.9967212],[52.2543604,20.99682],[52.2542799,20.9968378],[52.2543064,20.9971511],[52.2547867,20.9970445],[52.2547163,20.9962029]],"top":8,"wall":"#014c4b","windows":"glass","roofColor":"#5b5b56"},
+    {"outline":[[52.2546705,20.9963262],[52.2546142,20.9963378],[52.2546161,20.9963626],[52.2545615,20.9963739],[52.2545596,20.9963492],[52.2545056,20.9963604],[52.2545577,20.9970325],[52.2546199,20.9970196],[52.2546178,20.9969936],[52.2546633,20.9969842],[52.2546652,20.997009],[52.2547226,20.9969971]],"base":8,"top":108.4,"wall":"#3d8a86","windows":"glass","roofColor":"#4c5a5a"},
+    {"outline":[[52.2546534,20.9963623],[52.2546363,20.9963658],[52.2546382,20.9963906],[52.2545444,20.99641],[52.2545425,20.9963853],[52.2545277,20.9963884],[52.2545748,20.9969964],[52.2545977,20.9969917],[52.2545956,20.9969656],[52.2546805,20.9969481],[52.2546824,20.9969729],[52.2547005,20.9969691]],"base":108.4,"top":111.9,"wall":"#3d8a86","windows":"glass","roofColor":"#4c5a5a"},
+    {"outline":[[52.2545866,20.9964807],[52.2545866,20.9965276],[52.2546154,20.9965276],[52.2546154,20.9964807]],"base":111.9,"top":116,"wall":"#b9b4ad","windows":"none"},
+    {"outline":[[52.2545929,20.9964909],[52.2545929,20.9965173],[52.2546091,20.9965173],[52.2546091,20.9964909]],"base":116,"top":130,"wall":"#b5564c","windows":"none"},
+    {"outline":[[52.2545979,20.996499],[52.2545979,20.9965093],[52.2546042,20.9965093],[52.2546042,20.996499]],"base":130,"top":138,"wall":"#d9d5cf","windows":"none"}
+  ]
+}

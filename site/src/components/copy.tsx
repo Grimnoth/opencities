@@ -31,6 +31,25 @@ export function Copy({ text, label, fold, color = "bg-ink text-page hover:opacit
   );
 }
 
+/** One line of code or an address with a small button that copies it. `name` says what it is for. */
+export function CopyLine({ name, text, children }: { name: string; text: string; children?: React.ReactNode }) {
+  const { t } = useText(), [done, setDone] = useState(false);
+  const copy = async () => { try { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 2500); } catch { /* The line can be selected by hand. */ } };
+  return (
+    <div className="grid gap-1.5">
+      <h3 className="font-semibold">{name}</h3>
+      {children && <p>{children}</p>}
+      <div className="flex items-center overflow-hidden rounded-lg border border-[#333] bg-[#0f1113] text-[#ededed]" dir="ltr">
+        <code tabIndex={0} className="min-w-0 flex-1 px-4 py-2.5 font-mono text-[15px] leading-[1.5] wrap-anywhere select-all">{text}</code>
+        <button onClick={copy} aria-label={t("connect.copy", { name })} title={t("connect.copy", { name })} className="grid min-h-12 w-12 shrink-0 place-items-center self-stretch border-s border-[#333] hover:bg-[#26292d]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={done ? "M5 12.5l4.5 4.5L19 7.5" : "M9 9h11v11H9zM5 15H4V4h11v1"} /></svg>
+        </button>
+      </div>
+      <span role="status" className="sr-only">{done ? t("copy.done") : ""}</span>
+    </div>
+  );
+}
+
 /** Opens the phone's share menu, or copies the link on a computer. */
 export function Share({ url, title }: { url: string; title: string }) {
   const { t } = useText(), [said, setSaid] = useState("");

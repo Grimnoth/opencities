@@ -15,8 +15,14 @@ export const shared = (way: unknown): way is keyof typeof SEATS => typeof way ==
 /** Every way to get around, in one list. */
 export const WAYS = ["walk", ...RIDES, ...GEAR] as const;
 export type Way = (typeof WAYS)[number];
+/** What others can also see them do, in a park under snow: ski, or roll along in a snowball after a fall. */
+export const SNOW = ["ski", "snowball"] as const;
+/** Every way someone can be seen to get around. */
+export const SEEN = [...WAYS, ...SNOW] as const;
+export type Seen = (typeof SEEN)[number];
 
-export const isRide = (way: Way): way is RideName => (RIDES as readonly string[]).includes(way);
+export const isRide = (way: Seen): way is RideName => (RIDES as readonly string[]).includes(way);
 /** A way that this version knows, or on foot for one from an older or newer version. */
 export const wayOf = (way: unknown): Way => ((WAYS as readonly unknown[]).includes(way) ? (way as Way) : "walk");
-export const isGear = (way: Way): way is GearName => (GEAR as readonly string[]).includes(way);
+export const seenOf = (way: unknown): Seen => ((SEEN as readonly unknown[]).includes(way) ? (way as Seen) : "walk");
+export const isGear = (way: Seen): way is GearName => (GEAR as readonly string[]).includes(way);

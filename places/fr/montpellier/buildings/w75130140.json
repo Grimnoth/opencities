@@ -1,0 +1,93 @@
+{
+ "id": "w75130140",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 22.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6044037, 3.8923841],
+    [43.6043947, 3.892229],
+    [43.6040668, 3.8922662],
+    [43.6040758, 3.8924151]
+   ],
+   "top": 2.8,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041131, 3.892403],
+    [43.6043999, 3.8923666],
+    [43.6043906, 3.8922285],
+    [43.6041038, 3.892265]
+   ],
+   "top": 19.7,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041131, 3.892403],
+    [43.6041112, 3.8923752],
+    [43.6041034, 3.8923762],
+    [43.6041015, 3.8923485],
+    [43.6041094, 3.8923475],
+    [43.6041038, 3.892265],
+    [43.6040601, 3.8922705],
+    [43.6040663, 3.8923625],
+    [43.6040474, 3.8923648],
+    [43.6040509, 3.8924165],
+    [43.6041135, 3.8924086]
+   ],
+   "top": 3.2,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041141, 3.892418],
+    [43.6044009, 3.8923815],
+    [43.6043999, 3.8923666],
+    [43.6041131, 3.892403]
+   ],
+   "top": 19.2,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.604199, 3.8923588],
+    [43.6041888, 3.8922726],
+    [43.6041788, 3.8922739],
+    [43.6041808, 3.8923031],
+    [43.6041758, 3.8923037],
+    [43.6041797, 3.8923613]
+   ],
+   "top": 19.8,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041968, 3.8923464],
+    [43.6041939, 3.8923031],
+    [43.6041769, 3.8923052],
+    [43.6041798, 3.8923486]
+   ],
+   "top": 22.2,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  }
+ ]
+}

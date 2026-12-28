@@ -1,0 +1,164 @@
+{
+  "id": "th/nonthaburi",
+  "name": "Nonthaburi",
+  "region": "Nonthaburi Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "暖武里",
+      "region": "暖武里府"
+    },
+    "es": {
+      "name": "Nonthaburi",
+      "region": "Provincia de Nonthaburi"
+    },
+    "fr": {
+      "name": "Nonthaburi",
+      "region": "Nonthaburi"
+    },
+    "de": {
+      "name": "Nonthaburi",
+      "region": "Provinz Nonthaburi"
+    },
+    "pt": {
+      "name": "Nonthaburi",
+      "region": "Nonthaburi"
+    },
+    "it": {
+      "name": "Nonthaburi",
+      "region": "Provincia di Nonthaburi"
+    },
+    "ko": {
+      "name": "논타부리",
+      "region": "논타부리주"
+    },
+    "hi": {
+      "name": "नॉनथाबुरी",
+      "region": "नोन्थाबुरी प्रान्त"
+    },
+    "pl": {
+      "name": "Nonthaburi",
+      "region": "Nonthaburi"
+    },
+    "ru": {
+      "name": "Нонтхабури",
+      "region": "Нонтхабури"
+    },
+    "he": {
+      "name": "נונתאבורי"
+    },
+    "fi": {
+      "name": "Nonthaburi"
+    },
+    "ar": {
+      "name": "نونثابوري",
+      "region": "محافظة نونثابوري"
+    },
+    "id": {
+      "name": "Nonthaburi",
+      "region": "Provinsi Nonthaburi"
+    },
+    "tr": {
+      "name": "Nonthaburi",
+      "region": "Nonthaburi"
+    },
+    "vi": {
+      "name": "Nonthaburi",
+      "region": "Nonthaburi"
+    },
+    "th": {
+      "name": "นนทบุรี",
+      "region": "จังหวัดนนทบุรี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.841,
+    100.4965
+  ],
+  "reach": 2450,
+  "elevation": 0,
+  "population": 251026,
+  "populationSource": "https://www.openstreetmap.org/relation/11968757",
+  "qualifies": "Nonthaburi has about 251,026 people.",
+  "osm": "relation/11968757",
+  "wikidata": "Q768864",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2990,
+    "drawn": 2990,
+    "recorded": 9,
+    "floors": 130,
+    "guessed": 2851,
+    "sections": 44,
+    "bridges": 168,
+    "trees": 60002,
+    "mappedTrees": 2,
+    "joined": 40445,
+    "blocks": 21656,
+    "canopy": 62782
+  },
+  "relief": 5,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      13.8482,
+      100.4844
+    ],
+    "facing": 322,
+    "distance": 230,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      13.848042,
+      100.484062
+    ],
+    "facing": 78,
+    "rise": 0.12
+  },
+  "landmarks": [
+    {"id":"w658053753","name":"Wat Chaloem Phra Kiat","wikidata":"Q2552251","also":["w682056153","w681113464","w681113465"],"names":{"zh":"查能拍吉寺","es":"Wat Chaloem Phra Kiat Worawihan","de":"Wat Chaloem Phra Kiat","th":"วัดเฉลิมพระเกียรติวรวิหาร"}},
+    {"id":"w377171256","name":"Old Nonthaburi Provincial Hall","names":{"th":"ศาลากลางจังหวัดนนทบุรี (หลังเก่า)"}},
+    {"id":"w965044300","name":"Maha Chesadabodindranusorn Bridge","wikidata":"Q5072743","names":{"vi":"Cầu Maha Chesadabodindranusorn","th":"สะพานมหาเจษฎาบดินทรานุสรณ์"}},
+    {"id":"w1551912029","name":"Wat Khema Phirataram","wikidata":"Q1675709","also":["w158313850"],"names":{"de":"Wat Khema Phirataram","th":"วัดเขมาภิรตารามราชวรวิหาร"}},
+    {"id":"n1517831428","name":"Nonthaburi City Pillar Shrine","names":{"th":"ศาลหลักเมืองนนทบุรี"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

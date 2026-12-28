@@ -1,0 +1,9 @@
+{
+  "about": "Sand, tan and cream stucco with white and pale flat roofs, and clay and tan tiles on the houses, on dry desert ground.",
+  "walls": ["#cdb496", "#b99a7b", "#dccbb3", "#a98a70", "#c4ab8e", "#e3d8c7"],
+  "roofs": ["#d9d4ca", "#c0b7a9", "#a97c5c"],
+  "ground": "#b3a288",
+  "road": "#6d6a68",
+  "green": "#73824f",
+  "tiles": ["#a8674a", "#b4785a", "#94614c", "#b08a6c", "#bfa184"]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "w1097711824",
+ "name": "House by Didrik Ficks Gränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711824",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3248301,
+     18.0690643
+    ],
+    [
+     59.3247807,
+     18.0689323
+    ],
+    [
+     59.3247492,
+     18.0689763
+    ],
+    [
+     59.3247582,
+     18.0690203
+    ],
+    [
+     59.3247941,
+     18.0691084
+    ]
+   ],
+   "top": 14.8,
+   "roof": "gable",
+   "roofHeight": 1.8,
+   "wall": "#e8dba0",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3248296,
+     18.0690646
+    ],
+    [
+     59.3248324,
+     18.0690605
+    ],
+    [
+     59.3247832,
+     18.068929
+    ],
+    [
+     59.3247804,
+     18.0689331
+    ]
+   ],
+   "base": 12.45,
+   "top": 12.98,
+   "wall": "#e6dcba",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248179,
+     18.0690332
+    ],
+    [
+     59.3248197,
+     18.0690306
+    ],
+    [
+     59.3248117,
+     18.0690093
+    ],
+    [
+     59.3248099,
+     18.0690119
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#4b3526",
+   "roofColor": "#4b3526",
+   "windows": "none"
+  }
+ ]
+}

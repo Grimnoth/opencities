@@ -5,21 +5,35 @@ import { Footer, Header } from "@/components/header";
 import { SeePlace } from "@/components/did";
 import { ShareCertificate } from "@/components/share";
 import { Back, T } from "@/components/text";
-import { NAME, SITE } from "@/lib/brand";
+import { NAME, ON_X, SITE } from "@/lib/brand";
 import { findCertificate } from "@/lib/contributors";
 
 type Props = { params: Promise<{ path: string[] }> };
-export const revalidate = 3600;
+// Only a pull request newer than this version of the site asks GitHub, so "soon" and "not found" don't stay for long.
+export const revalidate = 300;
 export const generateStaticParams = () => [];
 const find = async ({ params }: Props) => { return (await findCertificate((await params).path.join("/"))) ?? notFound(); };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const w = await find(props), title = w.title, images = [{ url: `/certificates/${w.path}.jpg`, width: 2400, height: 1260, alt: `${w.title}. ${w.made}.` }];
-  return { title, description: w.told, alternates: { canonical: `/contributors/${w.path}` }, openGraph: { title, description: w.told, url: `/contributors/${w.path}`, siteName: NAME, type: "website", images }, twitter: { card: "summary_large_image", title, description: w.told, images } };
+  const w = await find(props);
+  if (w === "soon") return { title: "Certificate", robots: { index: false } };
+  const title = w.title, images = [{ url: `/certificates/${w.path}.jpg`, width: 2400, height: 1260, alt: `${w.title}. ${w.made}.` }];
+  return { title, description: w.told, alternates: { canonical: `/contributors/${w.path}` }, openGraph: { title, description: w.told, url: `/contributors/${w.path}`, siteName: NAME, type: "website", images }, twitter: { ...ON_X, title, description: w.told, images } };
 }
 
 export default async function Certificate(props: Props) {
-  const w = await find(props), out = w.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  const w = await find(props);
+  if (w === "soon") return (
+    <>
+      <Header />
+      <main className="mx-auto grid max-w-5xl gap-6 px-5 py-6 text-lg sm:py-10">
+        <Link href="/contributors" className="-my-1 -ms-2 flex min-h-11 items-center justify-self-start rounded-lg px-2 font-medium text-link"><Back /> <T k="people.all" /></Link>
+        <h1 className="serif text-4xl leading-tight"><T k="people.soon" /></h1>
+        <Footer />
+      </main>
+    </>
+  );
+  const out = w.link.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <>
       <Header />

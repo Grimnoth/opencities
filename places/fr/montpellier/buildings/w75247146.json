@@ -1,0 +1,71 @@
+{
+ "id": "w75247146",
+ "name": "Atalante",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 15.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6097127, 3.892992],
+    [43.6097576, 3.8928307],
+    [43.6095196, 3.8927935],
+    [43.6095106, 3.8929548],
+    [43.6095196, 3.892961],
+    [43.6095106, 3.893085],
+    [43.6095286, 3.893085],
+    [43.6095241, 3.8931409],
+    [43.6095061, 3.8931409],
+    [43.6094971, 3.8932587],
+    [43.6094881, 3.8932525],
+    [43.6094792, 3.89342],
+    [43.6095959, 3.8934386],
+    [43.6096364, 3.8932835],
+    [43.6096274, 3.8932835],
+    [43.6097037, 3.8929858]
+   ],
+   "top": 12.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6095962, 3.8934511],
+    [43.6096435, 3.8932765],
+    [43.6096341, 3.8932753],
+    [43.6097084, 3.8930008],
+    [43.6097179, 3.8930017],
+    [43.6097664, 3.8928227],
+    [43.6095092, 3.8927887],
+    [43.6094966, 3.8929691],
+    [43.6095052, 3.8929703],
+    [43.6094854, 3.8932539],
+    [43.6094769, 3.8932527],
+    [43.6094642, 3.8934337]
+   ],
+   "top": 12.9,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6095781, 3.8932131],
+    [43.6096132, 3.8930837],
+    [43.6095665, 3.8930775],
+    [43.6095572, 3.8932103]
+   ],
+   "top": 15.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

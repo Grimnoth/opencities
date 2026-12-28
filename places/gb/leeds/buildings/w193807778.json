@@ -1,0 +1,307 @@
+{
+ "id": "w193807778",
+ "name": "South East Corner",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 14,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/193807778"
+ ],
+ "notes": "One part of Elland Road. Kept to plain sections because its design may still be protected. Footprint from OpenStreetMap, heights and roof lines measured from the laser scan of December 2019. Colors are estimated. Made by site/scripts/art/leeds-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7775123,
+     -1.571232
+    ],
+    [
+     53.7773665,
+     -1.5708766
+    ],
+    [
+     53.7772831,
+     -1.5710494
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 320
+  },
+  {
+   "outline": [
+    [
+     53.7772831,
+     -1.5710494
+    ],
+    [
+     53.7773665,
+     -1.5708766
+    ],
+    [
+     53.7773559,
+     -1.5708506
+    ],
+    [
+     53.7772664,
+     -1.5710361
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775,
+     -1.5712222
+    ],
+    [
+     53.7775045,
+     -1.571213
+    ],
+    [
+     53.7773559,
+     -1.5708506
+    ],
+    [
+     53.7772664,
+     -1.5710361
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775123,
+     -1.571232
+    ],
+    [
+     53.7774633,
+     -1.5708082
+    ],
+    [
+     53.7773663,
+     -1.5708762
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 293
+  },
+  {
+   "outline": [
+    [
+     53.7773663,
+     -1.5708762
+    ],
+    [
+     53.7774633,
+     -1.5708082
+    ],
+    [
+     53.7774598,
+     -1.5707778
+    ],
+    [
+     53.7773559,
+     -1.5708506
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775045,
+     -1.571213
+    ],
+    [
+     53.7775097,
+     -1.5712093
+    ],
+    [
+     53.7774598,
+     -1.5707778
+    ],
+    [
+     53.7773559,
+     -1.5708506
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775123,
+     -1.571232
+    ],
+    [
+     53.7775705,
+     -1.5707997
+    ],
+    [
+     53.7774633,
+     -1.5708079
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 269
+  },
+  {
+   "outline": [
+    [
+     53.7774633,
+     -1.5708079
+    ],
+    [
+     53.7775705,
+     -1.5707997
+    ],
+    [
+     53.7775746,
+     -1.570769
+    ],
+    [
+     53.7774598,
+     -1.5707778
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775097,
+     -1.5712093
+    ],
+    [
+     53.7775155,
+     -1.5712089
+    ],
+    [
+     53.7775746,
+     -1.570769
+    ],
+    [
+     53.7774598,
+     -1.5707778
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775123,
+     -1.571232
+    ],
+    [
+     53.7776533,
+     -1.5708487
+    ],
+    [
+     53.7775706,
+     -1.5707989
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 248
+  },
+  {
+   "outline": [
+    [
+     53.7775706,
+     -1.5707989
+    ],
+    [
+     53.7776533,
+     -1.5708487
+    ],
+    [
+     53.777663,
+     -1.5708224
+    ],
+    [
+     53.7775746,
+     -1.570769
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7775155,
+     -1.5712089
+    ],
+    [
+     53.7775199,
+     -1.5712116
+    ],
+    [
+     53.777663,
+     -1.5708224
+    ],
+    [
+     53.7775746,
+     -1.570769
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  }
+ ]
+}

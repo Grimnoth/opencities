@@ -1,0 +1,13 @@
+{
+  "id": "w96209716",
+  "name": "St. Catherine's Church",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 74.7,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "Up to the ball on the tower, the highest point in the open surface model. The cross above it is not counted."
+}

@@ -26,6 +26,9 @@ const vertex = /* glsl */ `
   varying vec3 vColor; varying vec3 vOut; varying float vLens; varying float vFirst; varying float vDist;
   void main() {
     vColor = aColor; vLens = aLens; vFirst = aFirst; vOut = mat3(instanceMatrix) * normal;
+    #ifdef USE_INSTANCING_COLOR
+      if (aColor.r > 0.99) vColor = instanceColor;
+    #endif
     vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
     vDist = -mv.z; gl_Position = projectionMatrix * mv;
   }`;

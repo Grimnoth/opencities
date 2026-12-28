@@ -1,0 +1,177 @@
+{
+  "id": "nl/delft",
+  "name": "Delft",
+  "region": "South Holland",
+  "country": "Netherlands",
+  "names": {
+    "zh": {
+      "name": "代尔夫特",
+      "region": "南荷兰"
+    },
+    "es": {
+      "name": "Delft",
+      "region": "Holanda Meridional"
+    },
+    "fr": {
+      "name": "Delft",
+      "region": "Hollande-Méridionale"
+    },
+    "ja": {
+      "name": "デルフト",
+      "region": "南ホラント州"
+    },
+    "de": {
+      "name": "Delft",
+      "region": "Südholland"
+    },
+    "pt": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    },
+    "it": {
+      "name": "Delft",
+      "region": "Olanda Meridionale"
+    },
+    "ko": {
+      "name": "델프트",
+      "region": "자위트홀란트"
+    },
+    "hi": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    },
+    "pl": {
+      "name": "Delft",
+      "region": "Holandia Południowa"
+    },
+    "ru": {
+      "name": "Делфт",
+      "region": "Южная Голландия"
+    },
+    "he": {
+      "name": "דלפט",
+      "region": "Zuid-Holland"
+    },
+    "fi": {
+      "name": "Delft",
+      "region": "Etelä-Holland"
+    },
+    "ar": {
+      "name": "دلفت",
+      "region": "جنوب هولندا"
+    },
+    "id": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    },
+    "tr": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    },
+    "vi": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    },
+    "ne": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    },
+    "th": {
+      "name": "Delft",
+      "region": "Zuid-Holland"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.006,
+    4.364
+  ],
+  "reach": 2500,
+  "elevation": 0,
+  "population": 100894,
+  "populationSource": "https://www.openstreetmap.org/relation/271202",
+  "qualifies": "Delft has about 100,894 people.",
+  "osm": "relation/271202",
+  "wikidata": "Q690",
+  "style": "delft",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 31523,
+    "drawn": 31523,
+    "recorded": 30519,
+    "floors": 114,
+    "guessed": 890,
+    "sections": 25096,
+    "bridges": 266,
+    "trees": 79629,
+    "mappedTrees": 34481,
+    "canopy": 45148
+  },
+  "relief": 9,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      52.0117,
+      4.3591
+    ],
+    "facing": 57,
+    "distance": 360,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      52.01163,
+      4.35893
+    ],
+    "facing": 58,
+    "rise": -0.22
+  },
+  "landmarks": [
+    {"id":"w227924236","name":"Nieuwe Kerk","names":{"zh":"新教堂","es":"Nieuwe Kerk","fr":"Nieuwe Kerk","ja":"新教会","de":"Nieuwe Kerk","pt":"Nieuwe Kerk","it":"Nieuwe Kerk","hi":"नियूवे केर्क डेल्फ़्ट","pl":"Nieuwe Kerk","ru":"Ньивекерк в Делфте","he":"הכנסייה החדשה","fi":"Nieuwe Kerk"}},
+    {"id":"w239895200","name":"Oude Kerk","names":{"zh":"老教堂","fr":"Oude Kerk","ja":"旧教会","de":"Oude Kerk","pt":"Oude Kerk","it":"Chiesa Vecchia","hi":"औडे केर्क","pl":"Oude Kerk","ru":"Аудекерк","he":"אודה קרק","vi":"Oude Kerk"}},
+    {"id":"w209351406","name":"City Hall","names":{"zh":"台夫特市政廳","fr":"Hôtel de ville de Delft","de":"Rathaus von Delft","it":"Municipio di Delft","ru":"Делфтская ратуша","he":"בניין העירייה של דלפט"}},
+    {"id":"w130410494","name":"Oostpoort","names":{"fr":"Oostpoort","de":"Oostpoort","it":"Porta orientale","ru":"Восточные ворота"}},
+    {"id":"w60302729","name":"TU Delft Library","wikidata":"Q2541583","names":{"zh":"代尔夫特理工大学图书馆","es":"Biblioteca de la Universidad Técnica de Delft"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "3DBAG by tudelft3d and 3DGI, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://docs.3dbag.nl/en/copyright/",
+      "used": "Heights, levels and shapes of roofs"
+    },
+    {
+      "name": "Actueel Hoogtebestand Nederland (AHN4), Rijkswaterstaat, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://www.ahn.nl/",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Beeldmateriaal Nederland, Luchtfoto 2025, 25 cm, through PDOK",
+      "license": "CC BY 4.0",
+      "url": "https://data.overheid.nl/dataset/80585-luchtfoto-beeldmateriaal-2025-25cm-rgb-open-data",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

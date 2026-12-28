@@ -1,0 +1,12 @@
+{
+  "about": "Painted wood and pale stucco in white, cream, sage, sea blue and butter yellow, under gray and brown shingles with some clay tiles, on golden coastal ground below hills of redwood and oak.",
+  "walls": ["#ece6d9", "#d9ccb2", "#b9c3b4", "#a9bcc4", "#e3d3a8", "#c9b096", "#d8d6cf", "#b89c86"],
+  "roofs": ["#a8a49c", "#8b8883", "#c6c1b7"],
+  "ground": "#aaa28a",
+  "road": "#66676a",
+  "green": "#687c48",
+  "tiles": ["#77736d", "#86796a", "#6a6865", "#93806c", "#a8674e"],
+  "wild": "#5f6d45",
+  "glass": 0.25,
+  "rock": "#a58f6b"
+}

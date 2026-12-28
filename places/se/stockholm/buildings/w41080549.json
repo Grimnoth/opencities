@@ -1,0 +1,132 @@
+{
+ "id": "w41080549",
+ "name": "Telegrafgränd 1B",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/41080549",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3258272,
+     18.0744262
+    ],
+    [
+     59.3258811,
+     18.0743734
+    ],
+    [
+     59.3259215,
+     18.074347
+    ],
+    [
+     59.3259395,
+     18.0744086
+    ],
+    [
+     59.3259844,
+     18.0743646
+    ],
+    [
+     59.325926,
+     18.0741357
+    ],
+    [
+     59.3258676,
+     18.0741973
+    ],
+    [
+     59.3258631,
+     18.0742677
+    ],
+    [
+     59.3258003,
+     18.0743294
+    ]
+   ],
+   "top": 23.6,
+   "roof": "gable",
+   "roofHeight": 4.1,
+   "wall": "#b1aa87",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3259839,
+     18.0743647
+    ],
+    [
+     59.3259871,
+     18.0743616
+    ],
+    [
+     59.3259288,
+     18.0741333
+    ],
+    [
+     59.3259257,
+     18.0741364
+    ]
+   ],
+   "base": 18.95,
+   "top": 19.48,
+   "wall": "#d0c8b0",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3258853,
+     18.0742789
+    ],
+    [
+     59.325892,
+     18.0742723
+    ],
+    [
+     59.325886,
+     18.0742487
+    ],
+    [
+     59.3258792,
+     18.0742553
+    ]
+   ],
+   "base": 21.14,
+   "top": 24.7,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3259578,
+     18.0742623
+    ],
+    [
+     59.3259598,
+     18.0742604
+    ],
+    [
+     59.3259538,
+     18.0742367
+    ],
+    [
+     59.3259518,
+     18.0742387
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

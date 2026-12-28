@@ -1,0 +1,112 @@
+{
+ "id": "w1097711769",
+ "name": "Skomakargatan 5",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711769",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3245606,
+     18.0707548
+    ],
+    [
+     59.3244932,
+     18.0708164
+    ],
+    [
+     59.3245291,
+     18.0709573
+    ],
+    [
+     59.324592,
+     18.0708868
+    ]
+   ],
+   "top": 16.8,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#deccb9",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3245606,
+     18.0707557
+    ],
+    [
+     59.3245591,
+     18.0707495
+    ],
+    [
+     59.3244921,
+     18.0708108
+    ],
+    [
+     59.3244936,
+     18.0708171
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e2d6c4",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245578,
+     18.070857
+    ],
+    [
+     59.3245511,
+     18.0708636
+    ],
+    [
+     59.3245571,
+     18.0708872
+    ],
+    [
+     59.3245638,
+     18.0708806
+    ]
+   ],
+   "base": 15.12,
+   "top": 17.9,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245453,
+     18.0707697
+    ],
+    [
+     59.3245444,
+     18.0707657
+    ],
+    [
+     59.3245322,
+     18.0707769
+    ],
+    [
+     59.3245331,
+     18.0707809
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#4b3526",
+   "roofColor": "#4b3526",
+   "windows": "none"
+  }
+ ]
+}

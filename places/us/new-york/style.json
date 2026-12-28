@@ -1,0 +1,8 @@
+{
+  "walls": ["#9a5f4a", "#c9bda6", "#8a6552", "#b7a88f", "#7d8a93", "#d3c8b4"],
+  "roofs": ["#9c9a96", "#827f7c", "#bdbab4"],
+  "ground": "#9e9b95",
+  "road": "#5f5f63",
+  "green": "#61774a",
+  "glass": 0.3
+}

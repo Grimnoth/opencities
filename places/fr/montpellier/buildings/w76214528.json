@@ -1,0 +1,88 @@
+{
+ "id": "w76214528",
+ "name": "Bâtiment G Hall de chimie",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 10.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6367654, 3.8501898],
+    [43.6367204, 3.8500968],
+    [43.636689, 3.8501278],
+    [43.6366306, 3.8500037],
+    [43.6365004, 3.8501154],
+    [43.6365812, 3.8502829],
+    [43.6365992, 3.8503325],
+    [43.6367294, 3.8502208]
+   ],
+   "top": 2.5,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6366648, 3.850272],
+    [43.6365666, 3.8500593],
+    [43.6365311, 3.8500903],
+    [43.6366293, 3.850303]
+   ],
+   "top": 10.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6366957, 3.8502449],
+    [43.6365975, 3.8500322],
+    [43.6365666, 3.8500593],
+    [43.6366648, 3.850272]
+   ],
+   "top": 10.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6367263, 3.8502182],
+    [43.6366281, 3.8500055],
+    [43.6365975, 3.8500322],
+    [43.6366957, 3.8502449]
+   ],
+   "top": 10.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6366293, 3.850303],
+    [43.6365311, 3.8500903],
+    [43.6365016, 3.8501162],
+    [43.6365997, 3.8503289]
+   ],
+   "top": 10.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6367603, 3.8501884],
+    [43.6367198, 3.8501007],
+    [43.6366858, 3.8501305],
+    [43.6367263, 3.8502182]
+   ],
+   "top": 2.8,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

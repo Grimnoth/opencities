@@ -1,0 +1,89 @@
+{
+ "id": "w155621409",
+ "name": "Arundel Gate",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 26,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/155621409",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence), which shows this car park about 10 m lower than the map. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3815707,
+     -1.4658413
+    ],
+    [
+     53.3812041,
+     -1.4657822
+    ],
+    [
+     53.3812434,
+     -1.4650956
+    ],
+    [
+     53.3816101,
+     -1.4651547
+    ]
+   ],
+   "top": 23,
+   "wall": "#8c8a86",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     53.381234,
+     -1.4652605
+    ],
+    [
+     53.3809863,
+     -1.4652206
+    ],
+    [
+     53.3809958,
+     -1.4650557
+    ],
+    [
+     53.3812434,
+     -1.4650956
+    ]
+   ],
+   "top": 9.5,
+   "wall": "#8c8a86",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     53.3813483,
+     -1.4652971
+    ],
+    [
+     53.3812857,
+     -1.465287
+    ],
+    [
+     53.3812943,
+     -1.4651371
+    ],
+    [
+     53.3813569,
+     -1.4651472
+    ]
+   ],
+   "base": 23,
+   "top": 26,
+   "wall": "#77736f",
+   "windows": "none"
+  }
+ ]
+}

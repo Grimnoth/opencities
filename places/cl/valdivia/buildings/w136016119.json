@@ -1,0 +1,39 @@
+{
+ "id": "w136016119",
+ "name": "Casa Luis Oyarzún",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/136016119",
+  "https://commons.wikimedia.org/wiki/File:Casa_luis_oyarzun.jpg"
+ ],
+ "notes": "The outline, the two floors and the red gable roof are OpenStreetMap's. The heights and the color of the walls are estimated from the photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8174007,
+     -73.2483992
+    ],
+    [
+     -39.817371,
+     -73.2485606
+    ],
+    [
+     -39.8175444,
+     -73.2486155
+    ],
+    [
+     -39.8175741,
+     -73.248453
+    ]
+   ],
+   "top": 9.4,
+   "roof": "gable",
+   "roofHeight": 2.2,
+   "wall": "#c3b6a2",
+   "roofColor": "#a2483a",
+   "windows": "separate"
+  }
+ ]
+}

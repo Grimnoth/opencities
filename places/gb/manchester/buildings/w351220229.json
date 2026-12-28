@@ -1,0 +1,125 @@
+{
+ "id": "w351220229",
+ "name": "West Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 34,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/351220229"
+ ],
+ "notes": "One stand of Old Trafford, kept to plain sections because its design may be protected. Footprint from OpenStreetMap, heights and roof lines measured from the Environment Agency's 1 m laser scan. Seats and colors are estimated. Made by site/scripts/art/manchester-stadiums.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4625527,
+     -2.2919551
+    ],
+    [
+     53.4632475,
+     -2.2923656
+    ],
+    [
+     53.4630933,
+     -2.2932342
+    ],
+    [
+     53.4623615,
+     -2.2928018
+    ]
+   ],
+   "top": 18.8,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#a5544f",
+   "roof": "slope",
+   "roofHeight": 17.8,
+   "slopeToward": 71
+  },
+  {
+   "outline": [
+    [
+     53.4623615,
+     -2.2928018
+    ],
+    [
+     53.4630933,
+     -2.2932342
+    ],
+    [
+     53.4630881,
+     -2.2932632
+    ],
+    [
+     53.4623551,
+     -2.2928301
+    ]
+   ],
+   "top": 22.8,
+   "windows": "none",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.4625399,
+     -2.2919475
+    ],
+    [
+     53.463273,
+     -2.2923807
+    ],
+    [
+     53.4630881,
+     -2.2932632
+    ],
+    [
+     53.4623551,
+     -2.2928301
+    ]
+   ],
+   "base": 22.8,
+   "top": 34,
+   "windows": "none",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 10.2,
+   "slopeToward": 71
+  },
+  {
+   "outline": [
+    [
+     53.4625332,
+     -2.2919435
+    ],
+    [
+     53.4623483,
+     -2.292826
+    ],
+    [
+     53.4623551,
+     -2.2928301
+    ],
+    [
+     53.4625399,
+     -2.2919475
+    ]
+   ],
+   "top": 33,
+   "windows": "none",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 10.2,
+   "slopeToward": 71
+  }
+ ]
+}

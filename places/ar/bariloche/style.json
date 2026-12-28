@@ -1,0 +1,15 @@
+{
+  "about": "Bariloche, whose photo is from a satellite, so little of it shows in town: green-gray volcanic stone, dark cypress wood and cream plaster, under slate and painted metal roofs, among cypress and pine at the edge of the dry steppe.",
+  "walls": ["#a9a28d", "#8a6b50", "#ddd3bf", "#c4b8a2", "#e6dfd0", "#93917f"],
+  "roofs": ["#8d8f8c", "#6f7476", "#a8a59c"],
+  "ground": "#96947e",
+  "road": "#67676a",
+  "green": "#5a7046",
+  "tiles": ["#4f565c", "#5b6a5c", "#7a4a3e", "#6a6c6d", "#5a4a42"],
+  "wild": "#66704f",
+  "conifers": true,
+  "rock": "#8a8378",
+  "clear": 30000,
+  "glass": 0.4,
+  "photo": 0.35
+}

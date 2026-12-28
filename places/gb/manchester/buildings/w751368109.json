@@ -1,0 +1,49 @@
+{
+ "id": "w751368109",
+ "name": "Elizabeth Tower",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 152.6,
+   "source": "https://www.skyscrapercenter.com/building/elizabeth-tower/34219",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/751368109"
+ ],
+ "notes": "Finished after the laser scan of early 2020, which shows its building site. The outline is the map's own, and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4722688,
+     -2.2561057
+    ],
+    [
+     53.4722014,
+     -2.2563547
+    ],
+    [
+     53.4719499,
+     -2.256166
+    ],
+    [
+     53.4719633,
+     -2.2560981
+    ],
+    [
+     53.4720801,
+     -2.2556755
+    ],
+    [
+     53.4723317,
+     -2.2558717
+    ]
+   ],
+   "top": 152.6,
+   "wall": "#6f7479",
+   "windows": "separate"
+  }
+ ]
+}

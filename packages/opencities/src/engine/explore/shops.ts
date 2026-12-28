@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Solid } from "../pick.ts";
 import type { World } from "./collide.ts";
+import { frontsOf, inside, reach, SEEN, TALL } from "./fronts.ts";
 import { cardOf, nowIn, openNow, readHours, type State, type Week } from "./hours.ts";
 import type { Plate } from "./plates.ts";
 import type { Paths } from "./streets.ts";
@@ -12,9 +13,9 @@ export type Shop = { id: string; name: string; kind: string; at: [lat: number, l
 export type ShopFile = { paths?: Paths; timeZone: string; shops: Shop[] };
 /** What someone reads after choosing a sign. */
 export type ShopCard = Shop & { week: Week | null; now: State | null; /** The day there now, Monday first. */ day: number };
-type Sign = { shop: Shop; wall: Solid; x: number; y: number; z: number; /** Points away from the wall. */ nx: number; nz: number; wide: number };
+export type Sign = { shop: Shop; wall: Solid; x: number; y: number; z: number; /** Points away from the wall. */ nx: number; nz: number; wide: number };
 
-const TALL = 0.75, SEEN = 95, MARGIN = 0.35, COLS = 4, W = 768, H = 96, CELL = 48;
+const MARGIN = 0.35, COLS = 4, W = 768, H = 96, CELL = 48;
 const GROUPS: [RegExp, string][] = [
   [/^(cafe|coffee|tea|bakery|pastry|ice_cream|confectionery|chocolate)$/, "#6b4128"], [/^(bar|pub|nightclub|alcohol|wine|cinema|theatre|music)$/, "#4a3570"],
   [/^(restaurant|fast_food|food_court|deli|butcher|seafood)$/, "#a8382a"], [/^(supermarket|convenience|greengrocer|pharmacy|chemist|variety_store|department_store|cannabis)$/, "#2c6a4a"],
@@ -25,23 +26,10 @@ const colorOf = (kind: string) => GROUPS.find(([r]) => r.test(kind))?.[1] ?? "#1
 const onStreet = (s: Shop) => !s.level || s.level.split(";").some((v) => v.trim() === "0");
 const wallCell = (x: number, z: number) => `${Math.floor(x / 12)},${Math.floor(z / 12)}`;
 
-const inside = (ring: THREE.Vector2[], x: number, z: number) => { let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > -z !== b.y > -z && x < ((b.x - a.x) * (-z - a.y)) / (b.y - a.y) + a.x) is = !is; } return is; };
-/** How far a level ray goes before it meets a wall. */
-export const reach = (solids: Solid[], x: number, y: number, z: number, dx: number, dz: number) => {
-  let near = Infinity;
-  for (const s of solids) if (s.low <= y && s.high >= y) s.ring.forEach((a, i) => {
-    const b = s.ring[(i + 1) % s.ring.length], ex = b.x - a.x, ez = a.y - b.y, det = dx * ez - dz * ex;
-    if (Math.abs(det) < 1e-9) return;
-    const wx = a.x - x, wz = -a.y - z, k = (wx * ez - wz * ex) / det, along = (wx * dz - wz * dx) / det;
-    if (k > 0 && along >= 0 && along <= 1) near = Math.min(near, k);
-  });
-  return near;
-};
-
 /** Finds a shop's building, and a free stretch of its wall that faces the street. Signs already up are in `taken`, and `plates` gives the street names nearby. The way it chooses is by zhou-boxuan. */
 export function hang(world: World, roads: Roads, shop: Shop, [px, pz]: readonly [x: number, z: number], taken: Map<string, Sign[]>, plates?: (x: number, z: number) => Plate[]): Sign | null {
   if (!onStreet(shop)) return null;
-  const cell = (v: number) => Math.floor(v / 12), around = world.near(px, pz, 22), base = world.ground(px, pz), names = plates?.(px, pz) ?? [];
+  const cell = (v: number) => Math.floor(v / 12), around = world.near(px, pz, 22).filter((s) => !s.site), base = world.ground(px, pz), names = plates?.(px, pz) ?? [];
   const free = (s: Sign) => {
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const o of taken.get(`${cell(s.x) + i},${cell(s.z) + j}`) ?? []) {
       const dx = o.x - s.x, dz = o.z - s.z, along = Math.abs(dx * s.nz - dz * s.nx), off = Math.abs(dx * s.nx + dz * s.nz);
@@ -78,7 +66,7 @@ export function hang(world: World, roads: Roads, shop: Shop, [px, pz]: readonly 
   options.sort((a, b) => a.score - b.score);
   for (const { s } of options.slice(0, 5)) {
     // Seen from the street, the wall must really be there across the whole sign, with open air in front.
-    const walls = world.near(s.x, s.z, 10), low = walls.filter((w) => w.low <= s.y && w.high >= s.y), far = [0, -wide / 2, wide / 2].map((o) => {
+    const walls = world.near(s.x, s.z, 10).filter((w) => !w.site), low = walls.filter((w) => w.low <= s.y && w.high >= s.y), far = [0, -wide / 2, wide / 2].map((o) => {
       const x = s.x - s.nz * o, z = s.z + s.nx * o;
       return low.some((w) => inside(w.ring, x + s.nx * 3, z + s.nz * 3) || inside(w.ring, x + s.nx * 1.5, z + s.nz * 1.5)) ? 0 : reach(walls, x + s.nx * 3, s.y, z + s.nz * 3, -s.nx, -s.nz);
     });
@@ -90,6 +78,9 @@ export function hang(world: World, roads: Roads, shop: Shop, [px, pz]: readonly 
   }
   return null;
 }
+
+/** Two triangles, as sideways and up. */
+const CORNERS = [[-1, 0], [1, 0], [1, 1], [-1, 0], [1, 1], [-1, 1]];
 
 export const signVertex = /* glsl */ `
   attribute vec2 aAt; attribute vec3 aOut; varying vec2 vAt; varying vec3 vOut; varying float vOpen; varying float vAway; varying float vDist;
@@ -105,10 +96,16 @@ export const signFragment = (seen: number, glow: number) => /* glsl */ `
   void main() {
     // Far signs thin out dot by dot, so the skyline stays clean.
     if (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) < smoothstep(${(seen * 0.72).toFixed(1)}, ${(seen - 3).toFixed(1)}, vAway)) discard;
-    vec3 c = texture2D(uSheet, vAt).rgb;
+    vec4 ink = texture2D(uSheet, vAt);
+    vec3 c = ink.rgb;
+    float glow = ${glow.toFixed(2)};
+    #ifdef STREET_NAMES
+      if (vAt.x < 0.0) { c = vec3(0.58, 0.61, 0.62); glow = 0.0; }
+      else if (ink.a < 0.45) discard;
+    #endif
     vec3 lit = c * (uShade * 0.74 + uBeam * 0.36 * max(dot(vOut, uSun), 0.0) * (1.0 - uStorm * 0.75));
     // After dark a sign is bright while its shop is open, dark while it is closed, and in between when nobody knows.
-    lit = mix(lit, c * mix(0.2, 1.12, vOpen) + 0.03 * vOpen, uNight * ${glow.toFixed(2)});
+    lit = mix(lit, c * mix(0.2, 1.12, vOpen) + 0.03 * vOpen, uNight * glow);
     gl_FragColor = vec4(mix(lit, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, vDist)), 1.0);
   }`;
 
@@ -144,7 +141,8 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
   const sheet = new THREE.DataTexture(new Uint8Array(COLS * W * rows * H * 4), COLS * W, rows * H), strip = Object.assign(document.createElement("canvas"), { width: W, height: H }), pen = strip.getContext("2d")!, page = new THREE.CanvasTexture(strip);
   Object.assign(sheet, { minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, anisotropy: 8, needsUpdate: true });
   page.flipY = false;
-  const at = new Float32Array(slots * 90), uv = new Float32Array(slots * 60), out = new Float32Array(slots * 90), open = new Float32Array(slots * 30), g = new THREE.BufferGeometry();
+  const stride = 30;
+  const at = new Float32Array(slots * stride * 3), uv = new Float32Array(slots * stride * 2), out = new Float32Array(slots * stride * 3), open = new Float32Array(slots * stride), g = new THREE.BufferGeometry();
   for (const [name, a, n] of [["position", at, 3], ["aAt", uv, 2], ["aOut", out, 3], ["aOpen", open, 1]] as const) g.setAttribute(name, new THREE.BufferAttribute(a, n).setUsage(THREE.DynamicDrawUsage));
   const mesh = new THREE.Mesh(g, new THREE.ShaderMaterial({ defines: { SHOP: 1 }, vertexShader: signVertex, fragmentShader: signFragment(SEEN, 0.85), uniforms: { ...uniforms, uSheet: { value: sheet } }, side: THREE.DoubleSide }));
   mesh.frustumCulled = false; mesh.renderOrder = 12;
@@ -158,7 +156,18 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
   /** The time there, asked again every few seconds. */
   let clock = nowIn(file.timeZone), asked = performance.now();
   /** 1 while it is open, 0 while it is closed, and a half when its hours aren't known. */
-  const tell = (k: number) => { const week = shown[k] && weekOf(shown[k].shop), on = week ? Number(openNow(week, clock).open) : 0.5; if (open[k * 30] === on && paneOpen[k * 12] === on) return false; open.fill(on, k * 30, (k + 1) * 30); paneOpen.fill(on, k * 12, (k + 1) * 12); return true; };
+  const tell = (k: number) => { const week = shown[k] && weekOf(shown[k].shop), on = week ? Number(openNow(week, clock).open) : 0.5; if (open[k * stride] === on && paneOpen[k * 12] === on) return false; open.fill(on, k * stride, (k + 1) * stride); paneOpen.fill(on, k * 12, (k + 1) * 12); fronts.light(k); return true; };
+  /** The plain lit window, only for a shop whose wall has no room for one with a room behind it. */
+  const plain = (k: number, wanted: boolean) => {
+    const s = shown[k];
+    paneAt.fill(0, k * 36, k * 36 + 18);
+    if (wanted && s) {
+      const { x, y, z, nx, nz, wide } = s, foot = world.ground(x + nx, z + nz) + 0.35, head = Math.max(foot + 0.5, y - TALL / 2 - 0.12), half = wide / 2 - 0.1;
+      CORNERS.forEach(([a, b], i) => { paneAt.set([x + nz * a * half + nx * 0.05, b ? head : foot, z - nx * a * half + nz * 0.05], (k * 12 + i) * 3); paneUv.set([(a + 1) * half, b], (k * 12 + i) * 2); });
+    }
+    glass.attributes.position.needsUpdate = true; glass.attributes.aAt.needsUpdate = true;
+  };
+  const fronts = frontsOf(scene, world, roads, uniforms, small, shown, taken, colorOf, plates, (k) => open[k * stride], (k, fits) => plain(k, !fits));
   let lastX = Infinity, lastZ = 0, wanted: Sign[] = [], todo: Shop[] = [], fresh = false;
   let lastWalls: Solid[] | undefined, mounted = new Set<Solid>();
 
@@ -170,6 +179,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
         waitForWall(s.shop);
         const place = wallCell(s.x, s.z), others = taken.get(place)!.filter((o) => o !== s);
         if (others.length) taken.set(place, others); else taken.delete(place);
+        fronts.changed(s);
         return false;
       });
       if (live.length) up.set(k, live); else up.delete(k);
@@ -177,14 +187,16 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
     let removed = false;
     for (const [i, s] of shown.entries()) if (s && !wall.has(s.wall)) {
       shown[i] = null;
-      at.fill(0, i * 90, (i + 1) * 90); paneAt.fill(0, i * 36, (i + 1) * 36);
+      fronts.clear(i);
+      at.fill(0, i * stride * 3, (i + 1) * stride * 3); paneAt.fill(0, i * 36, (i + 1) * 36);
       removed = true;
     }
     return removed;
   };
 
-  const paint = (renderer: THREE.WebGLRenderer, { shop, wide }: Sign, k: number) => {
-    const w = (wide / TALL) * H, room = w - 40, font = (n: number) => (pen.font = `600 ${n}px "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif`), long = (t: string) => pen.measureText(t).width;
+  const width = (s: Sign) => (s.wide / TALL) * H;
+  const paint = (renderer: THREE.WebGLRenderer, s: Sign, k: number) => {
+    const { shop } = s, w = width(s), room = w - 40, font = (n: number) => (pen.font = `600 ${n}px "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif`), long = (t: string) => pen.measureText(t).width;
     pen.fillStyle = colorOf(shop.kind); pen.fillRect(0, 0, W, H);
     pen.strokeStyle = "rgba(255,255,255,.3)"; pen.lineWidth = 3; pen.strokeRect(6, 6, w - 12, H - 12);
     let size = 52, text = shop.name;
@@ -196,19 +208,19 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
     renderer.initTexture(sheet);
     renderer.copyTextureToTexture(page, sheet, null, new THREE.Vector2((k % COLS) * W, Math.floor(k / COLS) * H));
   };
-  const build = ({ shop, x, y, z, nx, nz, wide }: Sign, k: number) => {
-    const u0 = (k % COLS) / COLS, v0 = Math.floor(k / COLS) / rows, u1 = u0 + ((wide / TALL) * H) / (COLS * W), v1 = v0 + 1 / rows, rx = nz, rz = -nx, h = TALL / 2, edge = [u0 + 2 / (COLS * W), v0 + 2 / (rows * H)];
+  const build = (s: Sign, k: number) => {
+    const { shop, x, y, z, nx, nz, wide } = s;
+    const u0 = (k % COLS) / COLS, v0 = Math.floor(k / COLS) / rows, u1 = u0 + width(s) / (COLS * W), v1 = v0 + 1 / rows, rx = nz, rz = -nx, h = TALL / 2, edge = [u0 + 2 / (COLS * W), v0 + 2 / (rows * H)];
     // From the street, the left end is where the text starts.
     const p = (along: number, high: number, off: number) => [x + rx * along * (wide / 2) + nx * off, y + high * h, z + rz * along * (wide / 2) + nz * off];
     const sides: [number[], number[], number[]][] = [[[-1, -1], [1, -1], [0, -1, 0]], [[-1, 1], [1, 1], [0, 1, 0]], [[-1, -1], [-1, 1], [-rx, 0, -rz]], [[1, -1], [1, 1], [rx, 0, rz]]];
     const faces: [number[][], number[][], number[]][] = [[[p(-1, -1, 0.14), p(1, -1, 0.14), p(1, 1, 0.14), p(-1, 1, 0.14)], [[u0, v1], [u1, v1], [u1, v0], [u0, v0]], [nx, 0, nz]], ...sides.map(([a, b, n]): [number[][], number[][], number[]] => [[p(a[0], a[1], 0), p(b[0], b[1], 0), p(b[0], b[1], 0.14), p(a[0], a[1], 0.14)], [edge, edge, edge, edge], n])];
-    faces.forEach(([c, t, n], f) => [0, 1, 2, 0, 2, 3].forEach((q, i) => { const o = k * 30 + f * 6 + i; at.set(c[q], o * 3); uv.set(t[q], o * 2); out.set(n, o * 3); }));
-    // The window reaches from just above the pavement to just under the sign.
-    const foot = world.ground(x + nx, z + nz) + 0.35, head = Math.max(foot + 0.5, y - h - 0.12), half = wide / 2 - 0.1;
-    [[-1, 0], [1, 0], [1, 1], [-1, 0], [1, 1], [-1, 1]].forEach(([a, b], i) => {
-      const at = k * 12 + i, px = x + rx * a * LONG + nx * b * OUT, pz = z + rz * a * LONG + nz * b * OUT;
-      paneAt.set([x + rx * a * half + nx * 0.05, b ? head : foot, z + rz * a * half + nz * 0.05], at * 3); paneUv.set([(a + 1) * half, b], at * 2);
-      paneAt.set([px, world.ground(px + nx * 0.3, pz + nz * 0.3) + 0.1, pz], (at + 6) * 3); paneUv.set([a, 2 + b], (at + 6) * 2); paneGlow.set(COLORS[sortOf(shop.kind)], (at + 6) * 3);
+    faces.forEach(([c, t, n], f) => [0, 1, 2, 0, 2, 3].forEach((q, i) => { const o = k * stride + f * 6 + i; at.set(c[q], o * 3); uv.set(t[q], o * 2); out.set(n, o * 3); }));
+    // Its light on the pavement. The window itself comes once it is known what fits on the wall.
+    plain(k, false);
+    CORNERS.forEach(([a, b], i) => {
+      const at = k * 12 + 6 + i, px = x + rx * a * LONG + nx * b * OUT, pz = z + rz * a * LONG + nz * b * OUT;
+      paneAt.set([px, world.ground(px + nx * 0.3, pz + nz * 0.3) + 0.1, pz], at * 3); paneUv.set([a, 2 + b], at * 2); paneGlow.set(COLORS[sortOf(shop.kind)], at * 3);
     });
   };
 
@@ -232,7 +244,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
       const until = performance.now() + 2.5;
       while (todo.length && performance.now() < until) {
         const shop = todo.shift()!, s = hang(world, roads, shop, spot(shop.at), taken, plates);
-        if (s) { put(up, key(s.x, s.z), s); fresh = true; }
+        if (s) { put(up, key(s.x, s.z), s); fronts.changed(s); fresh = true; }
         else if (solids) waitForWall(shop);
       }
       if (moved || wallsChanged || (fresh && !todo.length) || (fresh && !wanted.length)) {
@@ -248,6 +260,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
         const k = shown.findIndex((o) => !o || !keep.has(o));
         if (k < 0 || changed >= 3) break;
         shown[k] = s; changed++;
+        fronts.replace(k);
         paint(renderer, s, k); build(s, k); tell(k);
       }
       if (performance.now() - asked > 5000) {
@@ -256,6 +269,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
         if (now[1] !== clock[1] || now[0] !== clock[0]) { clock = now; shown.forEach((_, k) => { if (tell(k)) changed++; }); }
       }
       if (changed || removed) for (const a of [...Object.values(g.attributes), ...Object.values(glass.attributes)]) (a as THREE.BufferAttribute).needsUpdate = true;
+      fronts.follow(renderer, !todo.length);
     },
     /** The shop whose sign a ray meets first, unless a wall is in front of it. */
     under({ origin: o, direction: d }: THREE.Ray, blocked: (far: number) => boolean): ShopCard | null {
@@ -273,6 +287,6 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
     },
     /** How many signs are up, for tests. */
     count: () => shown.filter(Boolean).length,
-    dispose() { mesh.removeFromParent(); panes.removeFromParent(); g.dispose(); glass.dispose(); panes.material.dispose(); mesh.material.dispose(); sheet.dispose(); page.dispose(); },
+    dispose() { fronts.dispose(); mesh.removeFromParent(); panes.removeFromParent(); g.dispose(); glass.dispose(); panes.material.dispose(); mesh.material.dispose(); sheet.dispose(); page.dispose(); },
   };
 }

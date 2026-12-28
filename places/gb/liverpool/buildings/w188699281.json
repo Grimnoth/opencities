@@ -1,0 +1,280 @@
+{
+ "id": "w188699281",
+ "name": "Anfield Road Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 39,
+   "source": "https://www.liverpoolfc.com/news/anfield-road-expansion-update-300-tonne-roof-truss-be-installed",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/188699281",
+  "https://www.liverpoolfc.com/news/anfield-road-expansion-update-300-tonne-roof-truss-be-installed"
+ ],
+ "notes": "Rebuilt after the laser scan. The club said its roof would be 39 m high, and its depth is the outline on OpenStreetMap. The slope of its roof, the seats and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.430934,
+     -2.9596776
+    ],
+    [
+     53.4310998,
+     -2.9594462
+    ],
+    [
+     53.4316167,
+     -2.9604898
+    ],
+    [
+     53.4314509,
+     -2.9607211
+    ]
+   ],
+   "top": 12,
+   "wall": "#4b4e52",
+   "roofColor": "#a3343a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 11,
+   "slopeToward": 220
+  },
+  {
+   "outline": [
+    [
+     53.431063,
+     -2.9594191
+    ],
+    [
+     53.4310837,
+     -2.9593902
+    ],
+    [
+     53.4316925,
+     -2.9606193
+    ],
+    [
+     53.4316718,
+     -2.9606482
+    ]
+   ],
+   "base": 12,
+   "top": 16,
+   "wall": "#5d6b74",
+   "roofColor": "#b9b5ac",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.4310768,
+     -2.9593999
+    ],
+    [
+     53.4312841,
+     -2.9591107
+    ],
+    [
+     53.4319273,
+     -2.9604093
+    ],
+    [
+     53.43172,
+     -2.9606985
+    ]
+   ],
+   "top": 33,
+   "wall": "#4b4e52",
+   "roofColor": "#a3343a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 17,
+   "slopeToward": 220
+  },
+  {
+   "outline": [
+    [
+     53.4309329,
+     -2.9595811
+    ],
+    [
+     53.4310849,
+     -2.959369
+    ],
+    [
+     53.4317396,
+     -2.9606908
+    ],
+    [
+     53.4315876,
+     -2.9609028
+    ]
+   ],
+   "base": 31.9,
+   "top": 34.5,
+   "wall": "#8b9094",
+   "roofColor": "#c3c6c8",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 1.5,
+   "slopeToward": 220
+  },
+  {
+   "outline": [
+    [
+     53.4310849,
+     -2.959369
+    ],
+    [
+     53.4311989,
+     -2.95921
+    ],
+    [
+     53.4318536,
+     -2.9605317
+    ],
+    [
+     53.4317396,
+     -2.9606908
+    ]
+   ],
+   "base": 33.4,
+   "top": 35.75,
+   "wall": "#8b9094",
+   "roofColor": "#c3c6c8",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 1.25,
+   "slopeToward": 220
+  },
+  {
+   "outline": [
+    [
+     53.4311989,
+     -2.95921
+    ],
+    [
+     53.4313129,
+     -2.9590509
+    ],
+    [
+     53.4319676,
+     -2.9603727
+    ],
+    [
+     53.4318536,
+     -2.9605317
+    ]
+   ],
+   "base": 34.65,
+   "top": 37,
+   "wall": "#8b9094",
+   "roofColor": "#c3c6c8",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 1.25,
+   "slopeToward": 220
+  },
+  {
+   "outline": [
+    [
+     53.431078,
+     -2.9593786
+    ],
+    [
+     53.4310953,
+     -2.9593545
+    ],
+    [
+     53.43175,
+     -2.9606763
+    ],
+    [
+     53.4317327,
+     -2.9607004
+    ]
+   ],
+   "base": 34,
+   "top": 39,
+   "wall": "#d5d7d7",
+   "roofColor": "#d5d7d7",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.4313071,
+     -2.9591571
+    ],
+    [
+     53.4313416,
+     -2.9591089
+    ],
+    [
+     53.4319618,
+     -2.9603611
+    ],
+    [
+     53.4319273,
+     -2.9604093
+    ]
+   ],
+   "top": 35.5,
+   "wall": "#8a4f41",
+   "roofColor": "#c3c6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.431078,
+     -2.9593786
+    ],
+    [
+     53.4312922,
+     -2.9590798
+    ],
+    [
+     53.4313036,
+     -2.959103
+    ],
+    [
+     53.4310895,
+     -2.9594018
+    ]
+   ],
+   "top": 33,
+   "wall": "#8a4f41",
+   "roofColor": "#c3c6c8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.4317212,
+     -2.9606772
+    ],
+    [
+     53.4319354,
+     -2.9603784
+    ],
+    [
+     53.4319468,
+     -2.9604016
+    ],
+    [
+     53.4317327,
+     -2.9607004
+    ]
+   ],
+   "top": 33,
+   "wall": "#8a4f41",
+   "roofColor": "#c3c6c8",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "r3343522",
+  "name": "Erasmus Hall High School",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 32,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Erasmus_Hall_HS_jeh.JPG",
+    "https://commons.wikimedia.org/wiki/File:Erasmus_Hall_HS_long_jeh.JPG",
+    "https://commons.wikimedia.org/wiki/File:Erasmus_Hall_High_School_central_tower_from_front.jpg",
+    "https://commons.wikimedia.org/wiki/File:Erasmus_Hall_High_School_from_south.jpg"
+  ],
+  "notes": "Photos by Jim.henderson, Beyond My Ken, on Wikimedia Commons (Public domain, CC BY-SA 4.0). The height is the top of the towers on Flatbush Avenue in the public laser scan."
+}

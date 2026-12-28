@@ -1,0 +1,150 @@
+{
+ "id": "w193807773",
+ "name": "Jack Charlton Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 35.3,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/193807773"
+ ],
+ "notes": "One part of Elland Road. Kept to plain sections because its design may still be protected. Footprint from OpenStreetMap, heights and roof lines measured from the laser scan of December 2019. Colors are estimated. Made by site/scripts/art/leeds-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.77754,
+     -1.5712041
+    ],
+    [
+     53.7784199,
+     -1.5720295
+    ],
+    [
+     53.7786368,
+     -1.5713674
+    ],
+    [
+     53.7777569,
+     -1.570542
+    ]
+   ],
+   "top": 21.6,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 20.6,
+   "slopeToward": 241
+  },
+  {
+   "outline": [
+    [
+     53.7777569,
+     -1.570542
+    ],
+    [
+     53.7786368,
+     -1.5713674
+    ],
+    [
+     53.7786455,
+     -1.5713408
+    ],
+    [
+     53.7777656,
+     -1.5705154
+    ]
+   ],
+   "top": 25.6,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.77754,
+     -1.5712041
+    ],
+    [
+     53.7784199,
+     -1.5720295
+    ],
+    [
+     53.7785688,
+     -1.571575
+    ],
+    [
+     53.7776889,
+     -1.5707495
+    ]
+   ],
+   "base": 25.6,
+   "top": 35.3,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 8.7,
+   "slopeToward": 241
+  },
+  {
+   "outline": [
+    [
+     53.7776889,
+     -1.5707495
+    ],
+    [
+     53.7785688,
+     -1.571575
+    ],
+    [
+     53.7786455,
+     -1.5713408
+    ],
+    [
+     53.7777656,
+     -1.5705154
+    ]
+   ],
+   "base": 25.6,
+   "top": 35.3,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 3.3,
+   "slopeToward": 61
+  },
+  {
+   "outline": [
+    [
+     53.7781183,
+     -1.5708463
+    ],
+    [
+     53.7781619,
+     -1.5707133
+    ],
+    [
+     53.778374,
+     -1.5709123
+    ],
+    [
+     53.7783305,
+     -1.5710453
+    ]
+   ],
+   "top": 17,
+   "windows": "glass",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "id": "w191005050",
+ "name": "Rietveld Schröder House",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 8.8,
+   "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(138566,138586)&subset=y(455246,455266)",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/191005050",
+  "https://docs.3dbag.nl/en/copyright/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.0853113,
+     5.1474961
+    ],
+    [
+     52.0852813,
+     5.147586
+    ],
+    [
+     52.085354,
+     5.1476502
+    ],
+    [
+     52.085384,
+     5.1475603
+    ]
+   ],
+   "top": 6.4,
+   "wall": "#e8e9e8",
+   "roofColor": "#b9bcbd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.0852934,
+     5.1475343
+    ],
+    [
+     52.0852773,
+     5.1475825
+    ],
+    [
+     52.0852821,
+     5.1475867
+    ],
+    [
+     52.0852982,
+     5.1475385
+    ]
+   ],
+   "top": 6.8,
+   "wall": "#e8e9e8",
+   "roofColor": "#e8e9e8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.0853093,
+     5.1476108
+    ],
+    [
+     52.0853068,
+     5.1476185
+    ],
+    [
+     52.0853238,
+     5.1476335
+    ],
+    [
+     52.0853263,
+     5.1476258
+    ]
+   ],
+   "top": 6.8,
+   "wall": "#e8e9e8",
+   "roofColor": "#e8e9e8",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.0853422,
+     5.1475599
+    ],
+    [
+     52.0853327,
+     5.1475882
+    ],
+    [
+     52.0853485,
+     5.1476021
+    ],
+    [
+     52.085358,
+     5.1475739
+    ]
+   ],
+   "base": 6.4,
+   "top": 7.5,
+   "wall": "#c9d0d3",
+   "roofColor": "#c9d0d3",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     52.0853467,
+     5.1475739
+    ],
+    [
+     52.0853424,
+     5.1475868
+    ],
+    [
+     52.085348,
+     5.1475916
+    ],
+    [
+     52.0853522,
+     5.1475788
+    ]
+   ],
+   "base": 7.5,
+   "top": 8.8,
+   "wall": "#4b535e",
+   "roofColor": "#4b535e",
+   "windows": "none"
+  }
+ ],
+ "notes": "Only five plain blocks, because its architect's rights still run. Its balconies, posts and colors are left out on purpose. The outline is the map's, and the heights are from the laser scan AHN4: the roof is at 6.4 m, its edges reach about 6.8 m, and the highest point is a chimney on the roof light at 8.8 m. The link gives that square of the scan as a picture of heights above sea level. The ground here is 2.0 m. The windows are the usual ones, not its own."
+}

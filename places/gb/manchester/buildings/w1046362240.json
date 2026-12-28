@@ -1,0 +1,65 @@
+{
+ "id": "w1046362240",
+ "name": "Cortland at Colliers Yard",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 153,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Greater_Manchester",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1046362240"
+ ],
+ "notes": "Finished after the laser scan of early 2020, which shows its building site. The outline is the map's own, and colors are estimated. The outline is wider than a tower of 50 floors, so it is drawn as a base with a slimmer tower. The size and place of the tower on it are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4866418,
+     -2.2492679
+    ],
+    [
+     53.4870864,
+     -2.2491019
+    ],
+    [
+     53.4871987,
+     -2.2499396
+    ],
+    [
+     53.4867451,
+     -2.2501057
+    ]
+   ],
+   "top": 14,
+   "wall": "#8d6c5c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.4867154,
+     -2.2494859
+    ],
+    [
+     53.4870731,
+     -2.2493531
+    ],
+    [
+     53.4871222,
+     -2.2497217
+    ],
+    [
+     53.4867612,
+     -2.2498545
+    ]
+   ],
+   "base": 14,
+   "top": 153,
+   "wall": "#77736f",
+   "windows": "separate"
+  }
+ ]
+}

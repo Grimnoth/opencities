@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromGrid } from "../../../packages/opencities/src/builder/poland.mjs";
 import { ground, LASER } from "./gdansk-mariacka.mjs";
+import { lighten } from "./gdansk-light.mjs";
 import { parts } from "./gdansk-parts.mjs";
 import { walls } from "./gdansk-walls.mjs";
 import { masonry } from "./masonry.mjs";
@@ -180,6 +181,7 @@ export async function draw(landmarks) {
     if (asked.length && !asked.includes(id)) continue;
     const m = place(id, await make()), file = join(dir, `${id}.glb`); writeFileSync(file, glb(m.s));
     console.log(execFileSync("npm", ["run", "-s", "landmark", "--", "places/pl/gdansk", file, "--building", m.building, "--name", m.name, "--by", "pablo-mano", "--at", m.at, "--license", "ODbL-1.0", "--source", LASER, "--notes", m.notes, ...m.extra], { encoding: "utf8", cwd: new URL("../../..", import.meta.url).pathname }).trim());
+    await lighten([m.building]);
   }
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) await draw({ gate, society });

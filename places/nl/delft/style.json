@@ -1,0 +1,11 @@
+{
+  "about": "Brown and red brick with white trim, a few plastered fronts, under gray slate and red clay tiles, the same colors as Amsterdam.",
+  "walls": ["#6e4a3e", "#8a5442", "#5b4038", "#9c6750", "#7a5748", "#cfc5b0", "#a5866a", "#8b7f74"],
+  "roofs": ["#8d8b87", "#77787a", "#a9a7a1"],
+  "ground": "#9b968c",
+  "road": "#6b625c",
+  "green": "#5a7843",
+  "tiles": ["#a3583f", "#8f4d3a", "#55565a", "#66625f", "#b0674a"],
+  "glass": 0.4,
+  "photo": 0.35
+}

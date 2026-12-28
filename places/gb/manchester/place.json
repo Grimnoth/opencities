@@ -1,0 +1,309 @@
+{
+  "id": "gb/manchester",
+  "name": "Manchester",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "曼彻斯特",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Mánchester",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Manchester",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "マンチェスター",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Manchester",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Manchester",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Manchester",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "맨체스터",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "मांचॆस्टर",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Manchester",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Манчестер",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "מנצ'סטר",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Manchester",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "مانشستر",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Manchester",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Manchester",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Manchester",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "म्यानचेस्टर",
+      "region": "England"
+    },
+    "th": {
+      "name": "แมนเชสเตอร์",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.478,
+    -2.248
+  ],
+  "reach": 5000,
+  "population": 503100,
+  "populationSource": "https://www.openstreetmap.org/node/294001443",
+  "qualifies": "Manchester has about 503,100 people.",
+  "osm": "relation/146656",
+  "wikidata": "Q18125",
+  "style": "northern",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 76815,
+    "drawn": 26000,
+    "recorded": 25251,
+    "floors": 237,
+    "guessed": 512,
+    "sections": 14763,
+    "bridges": 728,
+    "trees": 87224,
+    "mappedTrees": 41356,
+    "joined": 50815,
+    "blocks": 24777
+  },
+  "relief": 74,
+  "built": "2026-12-27",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      53.4785,
+      -2.2462
+    ],
+    "facing": 228,
+    "distance": 900,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      53.47944,
+      -2.24576
+    ],
+    "facing": 98,
+    "rise": -0.3
+  },
+  "landmarks": [
+    {
+      "id": "w99403577",
+      "name": "Old Trafford",
+      "wikidata": "Q83457",
+      "names": {
+        "zh": "老特拉福德球场",
+        "es": "Old Trafford",
+        "fr": "Old Trafford",
+        "ja": "オールド・トラッフォード",
+        "de": "Old Trafford",
+        "pt": "Estádio Old Trafford",
+        "it": "Old Trafford",
+        "ko": "올드 트래퍼드",
+        "hi": "ओल्ड ट्रैफर्ड, मैनचेस्टर",
+        "pl": "Old Trafford",
+        "ru": "Олд Траффорд",
+        "he": "אולד טראפורד",
+        "fi": "Old Trafford",
+        "ar": "ملعب أولد ترافورد",
+        "id": "Old Trafford",
+        "tr": "Old Trafford",
+        "vi": "Sân vận động Old Trafford",
+        "ne": "ओल्ड ट्राफोर्ड",
+        "th": "โอลด์แทรฟฟอร์ด"
+      },
+      "shape": [
+        {
+          "ends": [
+            [
+              53.462743,
+              -2.293091
+            ],
+            [
+              53.463485,
+              -2.289547
+            ]
+          ],
+          "width": 205,
+          "low": 9,
+          "high": 59
+        }
+      ]
+    },
+    {
+      "id": "r5409378",
+      "name": "Manchester Town Hall",
+      "names": {
+        "zh": "曼彻斯特市政厅",
+        "es": "Ayuntamiento de Mánchester",
+        "fr": "Hôtel de ville de Manchester",
+        "ja": "マンチェスター市役所",
+        "it": "Municipio di Manchester",
+        "ru": "Манчестерская ратуша",
+        "fi": "Manchesterin kaupungintalo",
+        "ar": "قاعة مدينة مانشستر",
+        "id": "Balai Kota Manchester",
+        "tr": "Manchester Town Hall"
+      }
+    },
+    {
+      "id": "w29460499",
+      "name": "John Rylands Library",
+      "names": {
+        "zh": "約翰·萊蘭茲圖書館",
+        "es": "Biblioteca John Rylands",
+        "fr": "John Rylands Library",
+        "ja": "ジョン・ライランズ図書館",
+        "de": "John Rylands Library",
+        "it": "John Rylands Library",
+        "ko": "존 라이랜즈 도서관",
+        "ru": "Библиотека Джона Райландса",
+        "he": "ספריית ג'ון ריילנדס",
+        "ar": "مكتبة جون رايلندز",
+        "id": "John Rylands Library",
+        "tr": "John Rylands Araştırma Enstitüsü ve Kütüphanesi"
+      }
+    },
+    {
+      "id": "w26329734",
+      "name": "Etihad Stadium",
+      "wikidata": "Q48159",
+      "names": {
+        "zh": "曼徹斯特市球場",
+        "es": "Estadio Ciudad de Mánchester",
+        "fr": "City of Manchester Stadium",
+        "ja": "シティ・オブ・マンチェスター・スタジアム",
+        "de": "City of Manchester Stadium",
+        "pt": "City of Manchester Stadium",
+        "it": "City of Manchester Stadium",
+        "ko": "시티 오브 맨체스터 스타디움",
+        "pl": "City of Manchester Stadium",
+        "ru": "Этихад",
+        "he": "אצטדיון איתיחאד",
+        "fi": "City of Manchester Stadium",
+        "ar": "ملعب مدينة مانشستر",
+        "id": "Stadion City of Manchester",
+        "tr": "Manchester Şehir Stadyumu",
+        "vi": "Sân vận động Thành phố Manchester",
+        "th": "สนามกีฬาซิตีออฟแมนเชสเตอร์"
+      },
+      "shape": [
+        {
+          "ends": [
+            [
+              53.48204,
+              -2.2004
+            ],
+            [
+              53.48425,
+              -2.2004
+            ]
+          ],
+          "width": 170,
+          "low": 42,
+          "high": 82
+        },
+        {
+          "ends": [
+            [
+              53.483046,
+              -2.202212
+            ],
+            [
+              53.483046,
+              -2.198588
+            ]
+          ],
+          "width": 130,
+          "low": 42,
+          "high": 76
+        }
+      ]
+    },
+    {
+      "id": "w29461262",
+      "name": "Beetham Tower",
+      "names": {
+        "zh": "比瑟姆塔",
+        "es": "Torre Beetham",
+        "fr": "Beetham Tower",
+        "de": "Beetham Tower",
+        "it": "Beetham Tower",
+        "pl": "Beetham Tower",
+        "tr": "Beetham Tower, Manchester"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

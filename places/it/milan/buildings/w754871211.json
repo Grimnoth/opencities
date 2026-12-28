@@ -1,0 +1,113 @@
+{
+  "id": "w754871211",
+  "name": "Torre Unipol",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 125.6,
+      "source": "https://www.skyscrapercenter.com/building/unipolsai-tower/26526",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/754871211"
+  ],
+  "notes": "The region's survey caught the tower while it was being built, so its height is taken from the Skyscraper Center. The shape is only the map's outline, simple on purpose, because the tower is recent.",
+  "sections": [
+    {
+      "outline": [
+        [
+          45.4829364,
+          9.191553
+        ],
+        [
+          45.4828988,
+          9.1915149
+        ],
+        [
+          45.4828517,
+          9.1915103
+        ],
+        [
+          45.4827765,
+          9.1915318
+        ],
+        [
+          45.4827371,
+          9.1915485
+        ],
+        [
+          45.4826808,
+          9.1915896
+        ],
+        [
+          45.4826081,
+          9.1916589
+        ],
+        [
+          45.4825564,
+          9.1917265
+        ],
+        [
+          45.4825151,
+          9.1917972
+        ],
+        [
+          45.4824945,
+          9.1918747
+        ],
+        [
+          45.482497,
+          9.1919114
+        ],
+        [
+          45.4825076,
+          9.1919569
+        ],
+        [
+          45.4825316,
+          9.1919926
+        ],
+        [
+          45.4825545,
+          9.1920065
+        ],
+        [
+          45.4825978,
+          9.1920092
+        ],
+        [
+          45.4826659,
+          9.1919891
+        ],
+        [
+          45.4827467,
+          9.1919306
+        ],
+        [
+          45.4828178,
+          9.1918696
+        ],
+        [
+          45.4828575,
+          9.191818
+        ],
+        [
+          45.4829141,
+          9.1917324
+        ],
+        [
+          45.4829403,
+          9.1916546
+        ],
+        [
+          45.4829496,
+          9.1916037
+        ]
+      ],
+      "base": 0,
+      "top": 125.6,
+      "windows": "glass"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w130410494",
+  "name": "Oostpoort",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 24.8,
+      "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(85038,85088)&subset=y(447409,447459)",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the vane on its northern tower in the laser scan AHN4. The link gives that square of the scan as a picture of heights above sea level. The highest is 25.3 m, and the ground here is 0.55 m."
+}

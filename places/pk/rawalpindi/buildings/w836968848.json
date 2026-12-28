@@ -1,0 +1,114 @@
+{
+  "id": "w836968848",
+  "name": "Lal Haveli",
+  "by": "MoNav26",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/836968848/full.json",
+    "https://en.wikipedia.org/wiki/Lal_Haveli"
+  ],
+  "notes": "Height is estimated for the ground-plus-two-storey (3-floor) masonry haveli described on Wikipedia (no published measured height found). Shows the signature red facade, cream cornice trim, and stepped rooftop parapet.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.6156717,
+          73.0580277
+        ],
+        [
+          33.6155165,
+          73.0580139
+        ],
+        [
+          33.6154972,
+          73.0582866
+        ],
+        [
+          33.6156435,
+          73.0583004
+        ],
+        [
+          33.6156486,
+          73.0581741
+        ],
+        [
+          33.6156653,
+          73.0581741
+        ]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "roof": "flat",
+      "wall": "#a84438",
+      "roofColor": "#8c3d34",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.6156717,
+          73.0580277
+        ],
+        [
+          33.6155165,
+          73.0580139
+        ],
+        [
+          33.6154972,
+          73.0582866
+        ],
+        [
+          33.6156435,
+          73.0583004
+        ],
+        [
+          33.6156486,
+          73.0581741
+        ],
+        [
+          33.6156653,
+          73.0581741
+        ]
+      ],
+      "base": 10.5,
+      "top": 11.4,
+      "roof": "flat",
+      "wall": "#e2d6c3",
+      "roofColor": "#b5a692",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.6156556,
+          73.0580615
+        ],
+        [
+          33.6155392,
+          73.0580511
+        ],
+        [
+          33.6155247,
+          73.0582557
+        ],
+        [
+          33.6156344,
+          73.058266
+        ],
+        [
+          33.6156382,
+          73.0581713
+        ],
+        [
+          33.6156508,
+          73.0581713
+        ]
+      ],
+      "base": 11.4,
+      "top": 13.5,
+      "roof": "flat",
+      "wall": "#9c3e33",
+      "roofColor": "#7e372f",
+      "windows": "none"
+    }
+  ]
+}

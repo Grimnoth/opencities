@@ -1,0 +1,12 @@
+{
+ "id": "r13361890",
+ "name": "Goliath",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 96,
+   "source": "http://www.theyard.info/cranes/specification.asp",
+   "checked": "2026-12-27"
+  }
+ }
+}

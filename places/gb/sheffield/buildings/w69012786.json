@@ -1,0 +1,151 @@
+{
+ "id": "w69012786",
+ "name": "Highfield Trinity Church",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 26,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/69012786",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence). Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3663772,
+     -1.4743405
+    ],
+    [
+     53.3661424,
+     -1.4739856
+    ],
+    [
+     53.366202,
+     -1.4738749
+    ],
+    [
+     53.3664368,
+     -1.4742298
+    ]
+   ],
+   "top": 20,
+   "roof": "gable",
+   "roofHeight": 6.5,
+   "wall": "#8f8268",
+   "roofColor": "#575a5e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3663139,
+     -1.4743502
+    ],
+    [
+     53.3661945,
+     -1.4741697
+    ],
+    [
+     53.3662258,
+     -1.4741116
+    ],
+    [
+     53.3663452,
+     -1.4742921
+    ]
+   ],
+   "top": 9.3,
+   "roof": "slope",
+   "roofHeight": 2.5,
+   "slopeToward": 222,
+   "wall": "#8f8268",
+   "roofColor": "#575a5e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3664048,
+     -1.4741814
+    ],
+    [
+     53.3662853,
+     -1.4740009
+    ],
+    [
+     53.3663178,
+     -1.4739406
+    ],
+    [
+     53.3664372,
+     -1.4741211
+    ]
+   ],
+   "top": 10,
+   "roof": "slope",
+   "roofHeight": 2.5,
+   "slopeToward": 42,
+   "wall": "#8f8268",
+   "roofColor": "#575a5e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3661915,
+     -1.4741753
+    ],
+    [
+     53.3661415,
+     -1.4740997
+    ],
+    [
+     53.3662678,
+     -1.473865
+    ],
+    [
+     53.3663178,
+     -1.4739406
+    ]
+   ],
+   "top": 18.5,
+   "roof": "gable",
+   "roofHeight": 6,
+   "wall": "#8f8268",
+   "roofColor": "#575a5e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3663446,
+     -1.4743966
+    ],
+    [
+     53.3663139,
+     -1.4743502
+    ],
+    [
+     53.3663416,
+     -1.4742988
+    ],
+    [
+     53.3663723,
+     -1.4743452
+    ]
+   ],
+   "top": 26,
+   "roof": "pointed",
+   "roofHeight": 3,
+   "wall": "#857963",
+   "roofColor": "#575a5e",
+   "windows": "none"
+  }
+ ]
+}

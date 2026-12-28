@@ -1,0 +1,47 @@
+{
+  "id": "jacques-cartier-bridge-seaway",
+  "name": "Pont Jacques-Cartier",
+  "by": "gdilla",
+  "type": "truss",
+  "deck": 45,
+  "width": 20,
+  "lowest": 8,
+  "color": "#76908a",
+  "towerColor": "#6b857f",
+  "legs": 2,
+  "legThickness": 0.6,
+  "crossbars": [
+    54
+  ],
+  "towers": [
+    {
+      "at": [
+        45.52139,
+        -73.5263
+      ],
+      "top": 54
+    },
+    {
+      "at": [
+        45.52148,
+        -73.52532
+      ],
+      "top": 54
+    }
+  ],
+  "ends": [
+    [
+      45.52138,
+      -73.52647
+    ],
+    [
+      45.5215,
+      -73.52515
+    ]
+  ],
+  "shapeSources": [
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/way/1208000504"
+  ],
+  "notes": "The one truss over the road east of the island, across the Seaway. Its place, its height and the road's height are read from the 2023 laser scan in Canada's national height mosaic at 1 m. The pattern of its bars and its color are estimated. On the rest of the eastern part, the road runs on top of the bridge."
+}

@@ -1,0 +1,38 @@
+{
+ "id": "w16095562",
+ "name": "Tullhus 3",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/16095562",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.322746,
+     18.0750865
+    ],
+    [
+     59.3227056,
+     18.0753155
+    ],
+    [
+     59.3229885,
+     18.0755003
+    ],
+    [
+     59.3230245,
+     18.0752714
+    ]
+   ],
+   "top": 4.5,
+   "roof": "gable",
+   "roofHeight": 1,
+   "wall": "#b68e7f",
+   "roofColor": "#8c8f92",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+# Sources for Stoke-on-Trent
+
+- **Bottle kilns:** the rim, the iron bands and the colors of all 45 are estimated from two photos of the kiln at Middleport Pottery: [Bottle kiln at Middleport Pottery, Stoke-on-Trent](https://commons.wikimedia.org/wiki/File:Bottle_kiln_at_Middleport_Pottery,_Stoke-on-Trent_-_geograph.org.uk_-_6930647.jpg) by Roger D Kidd, 2014-09-09, CC BY-SA 2.0; [Bottle Kiln at Middleport Pottery](https://commons.wikimedia.org/wiki/File:Bottle_Kiln_at_Middleport_Pottery_-_geograph.org.uk_-_5469772.jpg) by Brian Deegan, 2017-07-20, CC BY-SA 2.0. The photos were only looked at, and no part of them is in the map. Heights and curves come from the Environment Agency's laser scan, credited in `place.json`.

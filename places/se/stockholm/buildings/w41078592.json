@@ -1,0 +1,133 @@
+{
+ "id": "w41078592",
+ "name": "House by Trångsund",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/41078592",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3256116,
+     18.0697335
+    ],
+    [
+     59.3255847,
+     18.0694693
+    ],
+    [
+     59.3255308,
+     18.0694869
+    ],
+    [
+     59.3255173,
+     18.0694077
+    ],
+    [
+     59.3254724,
+     18.0694429
+    ],
+    [
+     59.3254858,
+     18.0695134
+    ],
+    [
+     59.3255128,
+     18.0695838
+    ],
+    [
+     59.3255622,
+     18.0697599
+    ],
+    [
+     59.3255891,
+     18.0697511
+    ]
+   ],
+   "top": 19.6,
+   "roof": "gable",
+   "roofHeight": 3.6,
+   "wall": "#cd8c78",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3254729,
+     18.0694429
+    ],
+    [
+     59.3254696,
+     18.0694454
+    ],
+    [
+     59.3254841,
+     18.0695211
+    ],
+    [
+     59.3254873,
+     18.0695187
+    ]
+   ],
+   "base": 15.45,
+   "top": 15.98,
+   "wall": "#dbbcaa",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3255358,
+     18.0696424
+    ],
+    [
+     59.3255432,
+     18.0696395
+    ],
+    [
+     59.3255406,
+     18.0696136
+    ],
+    [
+     59.3255332,
+     18.0696165
+    ]
+   ],
+   "base": 17.44,
+   "top": 20.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3255409,
+     18.0695305
+    ],
+    [
+     59.3255483,
+     18.0695276
+    ],
+    [
+     59.3255457,
+     18.0695017
+    ],
+    [
+     59.3255383,
+     18.0695046
+    ]
+   ],
+   "base": 17.44,
+   "top": 20.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

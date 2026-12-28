@@ -1,0 +1,67 @@
+{
+  "id": "w164205269",
+  "name": "Viridian",
+  "by": "unbowedgod",
+  "notes": "The Viridian roof plane is at 31 m with a headhouse near 36 m. Estimate from Pinellas 3DEP roof returns and the matching NAIP outline. The mapped 60 m top is unsupported.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/164205269",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7683366,
+          -82.6407629
+        ],
+        [
+          27.7682539,
+          -82.6407632
+        ],
+        [
+          27.7682538,
+          -82.6407047
+        ],
+        [
+          27.7679884,
+          -82.6407054
+        ],
+        [
+          27.7679885,
+          -82.6407375
+        ],
+        [
+          27.7679365,
+          -82.6407377
+        ],
+        [
+          27.7679368,
+          -82.6408499
+        ],
+        [
+          27.7681971,
+          -82.6408491
+        ],
+        [
+          27.768198,
+          -82.6412309
+        ],
+        [
+          27.7682584,
+          -82.6412307
+        ],
+        [
+          27.7682582,
+          -82.6411395
+        ],
+        [
+          27.7683375,
+          -82.6411392
+        ]
+      ],
+      "top": 36,
+      "windows": "auto"
+    }
+  ]
+}

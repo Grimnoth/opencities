@@ -1,0 +1,124 @@
+{
+  "id": "w861198536",
+  "name": "The Copper Works, 5 Capital Quarter",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 76.8,
+      "source": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+    "https://www.openstreetmap.org/way/861198536"
+  ],
+  "notes": "The levels and their heights are measured from the laser scan of November 2020. The height is that of the highest large roof, without lifts, plant or masts on it. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.476461,
+          -3.171132
+        ],
+        [
+          51.476582,
+          -3.171216
+        ],
+        [
+          51.476589,
+          -3.171197
+        ],
+        [
+          51.476689,
+          -3.171269
+        ],
+        [
+          51.476682,
+          -3.171297
+        ],
+        [
+          51.476781,
+          -3.171362
+        ],
+        [
+          51.476879,
+          -3.170972
+        ],
+        [
+          51.476782,
+          -3.170904
+        ],
+        [
+          51.476763,
+          -3.17097
+        ],
+        [
+          51.476669,
+          -3.170905
+        ],
+        [
+          51.476688,
+          -3.170837
+        ],
+        [
+          51.476565,
+          -3.170749
+        ]
+      ],
+      "top": 67.3,
+      "windows": "separate",
+      "wall": "#8f9499",
+      "roofColor": "#8d8f90"
+    },
+    {
+      "outline": [
+        [
+          51.476464,
+          -3.171141
+        ],
+        [
+          51.476566,
+          -3.170757
+        ],
+        [
+          51.47669,
+          -3.170841
+        ],
+        [
+          51.476672,
+          -3.170908
+        ],
+        [
+          51.476763,
+          -3.17097
+        ],
+        [
+          51.476756,
+          -3.170996
+        ],
+        [
+          51.476778,
+          -3.171059
+        ],
+        [
+          51.476771,
+          -3.171085
+        ],
+        [
+          51.476731,
+          -3.171089
+        ],
+        [
+          51.476685,
+          -3.171262
+        ]
+      ],
+      "base": 67.3,
+      "top": 76.8,
+      "windows": "separate",
+      "wall": "#9a6a4c",
+      "roofColor": "#8d8f90"
+    }
+  ]
+}

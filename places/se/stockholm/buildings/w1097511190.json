@@ -1,0 +1,117 @@
+{
+ "id": "w1097511190",
+ "name": "House by Österlånggatan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511190",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3242282,
+     18.0735546
+    ],
+    [
+     59.3242013,
+     18.0737835
+    ],
+    [
+     59.3242372,
+     18.0738099
+    ],
+    [
+     59.3242641,
+     18.0738187
+    ],
+    [
+     59.3242911,
+     18.0735898
+    ]
+   ],
+   "top": 19.2,
+   "roof": "gable",
+   "roofHeight": 2.7,
+   "wall": "#b27e74",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3242016,
+     18.0737828
+    ],
+    [
+     59.3242004,
+     18.0737892
+    ],
+    [
+     59.324239,
+     18.0738176
+    ],
+    [
+     59.3242402,
+     18.0738112
+    ]
+   ],
+   "base": 15.95,
+   "top": 16.48,
+   "wall": "#d0b6a8",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242628,
+     18.0736579
+    ],
+    [
+     59.3242555,
+     18.0736545
+    ],
+    [
+     59.3242525,
+     18.0736803
+    ],
+    [
+     59.3242598,
+     18.0736836
+    ]
+   ],
+   "base": 17.58,
+   "top": 20.3,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242521,
+     18.0737494
+    ],
+    [
+     59.3242447,
+     18.0737461
+    ],
+    [
+     59.3242417,
+     18.0737718
+    ],
+    [
+     59.324249,
+     18.0737752
+    ]
+   ],
+   "base": 17.58,
+   "top": 20.3,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

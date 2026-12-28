@@ -5,7 +5,7 @@ import { type Area, inside, mapFor, within } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
 import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows } from "./squares.ts";
-import { STYLES } from "./styles.ts";
+import { lookOf } from "./styles.ts";
 import { drivesLeft } from "./traffic.ts";
 import { prepare } from "./prepare.ts";
 
@@ -189,7 +189,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     if (quit()) return;
     const from = (a: [number, number]): [number, number] => { const [e, n] = flatten(theirPlace.center)(a); return [e / 2, n / 2]; }, { near: close, mid } = theirPlace.photoSpots ?? {};
     const looked = [close, mid, theirPlace.view?.at, theirPlace.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([e, n]): [number, number] => [e, -n]);
-    const city = await buildCity(data, STYLES[theirPlace.style] ?? STYLES.city, { base: large, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), left: drivesLeft(theirPlace.id), ...(theirPlace.merry && { christmas: theirPlace.center }), ...(theirPlace.clock && { hours: `${folder}/hours.json` }), blossoms: theirPlace.blossoms, first: true, stream: plan.stream === true }, rest);
+    const city = await buildCity(data, lookOf(theirPlace), { base: large, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), country: theirPlace.id.split("/")[0], left: drivesLeft(theirPlace.id), ...(theirPlace.merry && { christmas: theirPlace.center }), ...(theirPlace.clock && { hours: `${folder}/hours.json` }), blossoms: theirPlace.blossoms, first: true, stream: plan.stream === true }, rest);
     if (quit()) return city.dispose();
     let shown = false;
     const coming = bringIn({
@@ -269,7 +269,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       each(({ city }) => { city.close(street); city.settle(settle); city.update(dt); });
     },
     /** Draws this city and the ones next to it. */
-    render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, look: THREE.Vector3, distance: number, far: number, scale: number) {
+    render(scene: THREE.Scene, camera: THREE.PerspectiveCamera, look: THREE.Vector3, distance: number, far: number, scale: number, trafficUrl?: string) {
       teach(scene, mine);
       if (!ready || !open.some(Boolean)) return renderer.render(scene, camera);
       turned.extractRotation(camera.matrixWorld);
@@ -291,7 +291,9 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
         shifted.position.set(camera.position.x - look.x + x, camera.position.y - o.y, camera.position.z - o.z);
         shifted.updateMatrixWorld();
         o.city.follow(shifted.position, new THREE.Vector3(x, look.y - o.y, look.z - o.z), distance);
+        o.city.showTraffic(shifted, trafficUrl);
         renderer.clearStencil();
+        o.city.breathe(sky);
         o.city.before(renderer);
         renderer.render(o.city.scene, shifted);
       });

@@ -1,0 +1,208 @@
+{
+ "id": "w173586108",
+ "name": "Sheffield Energy Recovery Facility",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 50,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/173586108",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence). The chimney beside it is a building of its own. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3863291,
+     -1.450255
+    ],
+    [
+     53.3863421,
+     -1.4495911
+    ],
+    [
+     53.3865557,
+     -1.4496029
+    ],
+    [
+     53.3865427,
+     -1.4502667
+    ]
+   ],
+   "top": 26.5,
+   "roof": "slope",
+   "roofHeight": 4.5,
+   "slopeToward": 180,
+   "wall": "#c9ced0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3865427,
+     -1.4502667
+    ],
+    [
+     53.3865557,
+     -1.4496029
+    ],
+    [
+     53.3867802,
+     -1.4496152
+    ],
+    [
+     53.3867672,
+     -1.4502791
+    ]
+   ],
+   "top": 40.5,
+   "wall": "#b4bcc0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3867681,
+     -1.4502354
+    ],
+    [
+     53.3867754,
+     -1.4498591
+    ],
+    [
+     53.3871597,
+     -1.4498802
+    ],
+    [
+     53.3871523,
+     -1.4502566
+    ]
+   ],
+   "top": 45.3,
+   "wall": "#c9ced0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3868938,
+     -1.4502424
+    ],
+    [
+     53.3868961,
+     -1.4501219
+    ],
+    [
+     53.3870128,
+     -1.4501283
+    ],
+    [
+     53.3870105,
+     -1.4502488
+    ]
+   ],
+   "base": 45.3,
+   "top": 48.5,
+   "wall": "#8e979b",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3868255,
+     -1.4500578
+    ],
+    [
+     53.3868278,
+     -1.4499373
+    ],
+    [
+     53.3869715,
+     -1.4499452
+    ],
+    [
+     53.3869691,
+     -1.4500657
+    ]
+   ],
+   "base": 45.3,
+   "top": 50,
+   "wall": "#8e979b",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3869011,
+     -1.449866
+    ],
+    [
+     53.3869073,
+     -1.4495484
+    ],
+    [
+     53.3871551,
+     -1.449562
+    ],
+    [
+     53.3871489,
+     -1.4498796
+    ]
+   ],
+   "top": 14,
+   "wall": "#aab2b5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3864247,
+     -1.4495956
+    ],
+    [
+     53.386429,
+     -1.4493713
+    ],
+    [
+     53.3868016,
+     -1.4493919
+    ],
+    [
+     53.3867973,
+     -1.4496162
+    ]
+   ],
+   "top": 16,
+   "wall": "#aab2b5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3865375,
+     -1.4503976
+    ],
+    [
+     53.3865401,
+     -1.4502666
+    ],
+    [
+     53.3867941,
+     -1.4502806
+    ],
+    [
+     53.3867916,
+     -1.4504115
+    ]
+   ],
+   "top": 9,
+   "wall": "#aab2b5",
+   "windows": "none"
+  }
+ ]
+}

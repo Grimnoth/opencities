@@ -1,0 +1,53 @@
+{
+ "id": "w1168571435",
+ "name": "Yukimi",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 17.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6059218, 3.8944808],
+    [43.6057961, 3.8945366],
+    [43.6058814, 3.894884],
+    [43.6060162, 3.8948219]
+   ],
+   "top": 16.3,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6059651, 3.8948063],
+    [43.6059817, 3.8947983],
+    [43.6059175, 3.8945456],
+    [43.6059098, 3.8945494],
+    [43.6059721, 3.8947932],
+    [43.6059628, 3.8947978]
+   ],
+   "top": 16.7,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6059074, 3.894742],
+    [43.6059013, 3.8947192],
+    [43.6058837, 3.894728],
+    [43.6058897, 3.8947508]
+   ],
+   "top": 17.6,
+   "wall": "#dccbab",
+   "windows": "separate"
+  }
+ ]
+}

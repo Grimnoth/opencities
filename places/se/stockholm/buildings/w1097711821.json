@@ -1,0 +1,116 @@
+{
+ "id": "w1097711821",
+ "name": "Yxsmedsgränd 4",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711821",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3247088,
+     18.0688794
+    ],
+    [
+     59.3246684,
+     18.0689323
+    ],
+    [
+     59.3247178,
+     18.0690731
+    ],
+    [
+     59.3247582,
+     18.0690203
+    ],
+    [
+     59.3247492,
+     18.0689763
+    ]
+   ],
+   "top": 16.1,
+   "roof": "gable",
+   "roofHeight": 2.1,
+   "wall": "#aa887e",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3246689,
+     18.0689321
+    ],
+    [
+     59.324666,
+     18.068936
+    ],
+    [
+     59.3247152,
+     18.0690762
+    ],
+    [
+     59.3247181,
+     18.0690724
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#cdbaac",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.324722,
+     18.0689956
+    ],
+    [
+     59.3247158,
+     18.0690039
+    ],
+    [
+     59.3247234,
+     18.0690257
+    ],
+    [
+     59.3247296,
+     18.0690173
+    ]
+   ],
+   "base": 14.84,
+   "top": 17.2,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3246896,
+     18.0689913
+    ],
+    [
+     59.3246878,
+     18.0689938
+    ],
+    [
+     59.3246954,
+     18.0690156
+    ],
+    [
+     59.3246973,
+     18.0690131
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

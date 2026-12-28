@@ -183,7 +183,11 @@ export function fitRoofs(buildings, { up, n, half, center, drawn = [], say = () 
     const core = [...mine].filter(([k]) => mine.has(k - 1) && mine.has(k + 1) && mine.has(k - n) && mine.has(k + n)), read = (list) => list.filter(([k]) => up[k] >= 20).map(([k, [c, r]]) => [c, r, up[k]]);
     const use = core.length >= 12 ? core : [...mine], seen = read(use);
     if (seen.length < 4 || seen.length < use.length * 0.35) continue;
-    const church = solemn(t), at = seen.map(([c, r, m]) => [(c + 0.5 - half) * 2, (half - r - 0.5) * 2, m]), level = stepped && !church && levelsOf(use, up, n, at), roof = level || shapeOf(ring, at, { church, yards: yards.length > 0 }), top = roof.eaves + roof.rise;
+    const [x0, y0, x1, y1] = ring.reduce(([a, c, d, e], [x, y]) => [Math.min(a, x), Math.min(c, y), Math.max(d, x), Math.max(e, y)], [Infinity, Infinity, -Infinity, -Infinity]);
+    // Beside a tower in sections there is often another one without any, so a modern city looks inside each outline.
+    // Its levels aren't drawn then, so it gets one height and not that of its lowest level.
+    let own = stepped && spotsOf.some((q) => q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1 && inside(q, ring));
+    const church = solemn(t), at = seen.map(([c, r, m]) => [(c + 0.5 - half) * 2, (half - r - 0.5) * 2, m]), level = stepped && !church && !own && levelsOf(use, up, n, at), roof = level || shapeOf(ring, at, { church, yards: yards.length > 0 }), top = roof.eaves + roof.rise;
     let said = parseFloat(t.height);
     if (said > 0 && Math.abs(said - top) > Math.max(8, top * 0.3)) differ.push([Math.abs(said - top), `${b.type[0]}${b.id} ${t["name:en"] ?? t.name ?? ""} (map ${said} m, ${whose} ${top.toFixed(1)} m)`]);
     // The map often knows a new building's floors and not its height.
@@ -195,9 +199,6 @@ export function fitRoofs(buildings, { up, n, half, center, drawn = [], say = () 
     if (/^(hipped|gabled|half-hipped|side_hipped|pyramidal|mansard|gambrel)$/.test(t["roof:shape"] ?? "") && (yards.length || ring.length > 10)) { delete t["roof:shape"]; delete t["roof:height"]; }
     if (roof.rise && area(ring) >= 40) b.official = { eaves: roof.eaves, rise: roof.rise, shape: roof.kind, across: roof.across, color: paint(seen), church };
     else if (!(said > 0)) t.height = top.toFixed(1);
-    const [x0, y0, x1, y1] = ring.reduce(([a, c, d, e], [x, y]) => [Math.min(a, x), Math.min(c, y), Math.max(d, x), Math.max(e, y)], [Infinity, Infinity, -Infinity, -Infinity]);
-    // Beside a tower in sections there is often another one without any, so a modern city looks inside each outline.
-    let own = stepped && spotsOf.some((q) => q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1 && inside(q, ring));
     if (!stepped) for (let i = Math.floor(x0 / 40); i <= Math.floor(x1 / 40) && !own; i++) for (let j = Math.floor(y0 / 40); j <= Math.floor(y1 / 40); j++) if (known.has(`${i},${j}`)) { own = true; break; }
     if (own) continue;
     let k = 0;

@@ -1,0 +1,144 @@
+{
+  "id": "fi/helsinki",
+  "name": "Helsinki",
+  "region": "Uusimaa",
+  "country": "Finland",
+  "names": {
+    "zh": {
+      "name": "赫尔辛基",
+      "region": "Uusimaa"
+    },
+    "es": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "fr": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "ja": {
+      "name": "ヘルシンキ",
+      "region": "Uusimaa"
+    },
+    "de": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "pt": {
+      "name": "Helsínquia",
+      "region": "Uusimaa"
+    },
+    "it": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "ko": {
+      "name": "헬싱키",
+      "region": "Uusimaa"
+    },
+    "hi": {
+      "name": "हेलसिंकी",
+      "region": "Uusimaa"
+    },
+    "pl": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "ru": {
+      "name": "Хельсинки",
+      "region": "Уусимаа"
+    },
+    "he": {
+      "name": "הלסינקי",
+      "region": "Uusimaa"
+    },
+    "fi": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "ar": {
+      "name": "هلسنكي",
+      "region": "Uusimaa"
+    },
+    "id": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "tr": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "vi": {
+      "name": "Helsinki",
+      "region": "Uusimaa"
+    },
+    "ne": {
+      "name": "हेल्सिन्कि",
+      "region": "Uusimaa"
+    },
+    "th": {
+      "name": "เฮลซิงกิ",
+      "region": "Uusimaa"
+    }
+  },
+  "kind": "city",
+  "center": [
+    60.1695,
+    24.945
+  ],
+  "reach": 6000,
+  "population": 695526,
+  "populationSource": "https://www.openstreetmap.org/relation/34914",
+  "qualifies": "Helsinki has about 695,526 people.",
+  "osm": "relation/34914",
+  "wikidata": "Q1757",
+  "style": "turku",
+  "maintainers": [
+    "dzienisz"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 20446,
+    "drawn": 20446,
+    "recorded": 207,
+    "floors": 9358,
+    "guessed": 10881,
+    "sections": 5937,
+    "bridges": 734,
+    "trees": 78310,
+    "mappedTrees": 28919
+  },
+  "relief": 37,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      60.1704,
+      24.9522
+    ],
+    "facing": 350,
+    "distance": 400,
+    "rise": 0.24
+  },
+  "landmarks": [
+    {"id":"w1542850662","name":"Helsinki Cathedral","wikidata":"Q738015","names":{"zh":"赫尔辛基主教座堂","es":"Catedral de Helsinki","fr":"Cathédrale luthérienne d'Helsinki","ja":"ヘルシンキ大聖堂","de":"Dom von Helsinki","pt":"Catedral de Helsínquia","it":"Cattedrale di Helsinki","ko":"헬싱키 대성당","hi":"हेलसिंकी कैथेड्रल","pl":"Katedra w Helsinkach","ru":"Собор Святого Николая","he":"קתדרלת הלסינקי","fi":"Helsingin tuomiokirkko","ar":"كاتدرائية هلسنكي","id":"Katedral Helsinki","tr":"Helsinki Katedrali","vi":"Nhà thờ chính tòa Helsinki","th":"อาสนวิหารเฮลซิงกิ"}},
+    {"id":"w15242921","name":"Uspenski Cathedral","wikidata":"Q1355001","names":{"zh":"乌斯彭斯基主教座堂","es":"Catedral Ortodoxa Uspenski","fr":"Cathédrale Ouspenski","ja":"生神女就寝大聖堂","de":"Uspenski-Kathedrale","it":"Cattedrale Uspenski","ko":"우스펜스키 대성당","pl":"Sobór Zaśnięcia Matki Bożej w Helsinkach","ru":"Успенский собор","fi":"Uspenskin katedraali","ar":"كاتدرائية أوسبينسكي","id":"Katedral Uspenski","tr":"Uspenski Katedrali"}},
+    {"id":"w124143121","name":"Temppeliaukio Church","wikidata":"Q1132809","names":{"zh":"圣殿广场教堂","es":"Iglesia de Temppeliaukio","fr":"Église Temppeliaukio d'Helsinki","ja":"テンペリアウキオ教会","de":"Temppeliaukio-Kirche","pt":"Temppeliaukio kirkko","it":"Temppeliaukion kirkko","ko":"템펠리아우키오 교회","hi":"टेम्पेलियाउकियो चर्च","pl":"Kościół Temppeliaukio","ru":"Темппелиаукио","he":"כנסיית טמפליאוקיו","fi":"Temppeliaukion kirkko","ar":"كنيسة تمبلياوكيو","id":"Gereja Temppeliaukio","tr":"Temppeliaukio Kilisesi"}},
+    {"id":"w122595198","name":"Helsinki Central Station","wikidata":"Q1044613","names":{"zh":"赫尔辛基中央车站","es":"Estación Central de Helsinki","fr":"Helsinki-centrale","ja":"ヘルシンキ中央駅","de":"Helsinki Hauptbahnhof","pt":"Estação central de Helsínquia","it":"Stazione centrale di Helsinki","ko":"헬싱키 센트럴 철도역","hi":"हेलसिंकी सेंट्रल रेलवे स्टेशन","pl":"Helsingin päärautatieasema","ru":"Центральный вокзал Хельсинки","he":"תחנת הרכבת של הלסינקי","fi":"Helsingin päärautatieasema","ar":"محطة قطارات هلسنكي المركزية","id":"Stasiun kereta Sentral Helsinki","tr":"Helsinki Garı","th":"สถานีกลางเฮลซิงกิ"}},
+    {"id":"w89533459","name":"Parliament House","wikidata":"Q2744984","names":{"zh":"芬兰议会大厦","es":"Eduskuntatalo","fr":"Palais du Parlement de Finlande","ja":"国会議事堂","de":"Eduskuntatalo","pt":"Eduskuntatalo","it":"Eduskuntatalo","pl":"Eduskuntatalo","ru":"Здание парламента","he":"בניין הפרלמנט","fi":"Eduskuntatalo","ar":"إدوسكونتاتالو","tr":"Eduskuntatalo","th":"เอดุสกุนตาตาโล"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

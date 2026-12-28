@@ -158,6 +158,12 @@
       "license": "Free for any use, with the source named",
       "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
       "used": "Shapes and heights of St. Mary's Church, the Museum of the Second World War, the Crane, the Westerplatte Monument, the European Solidarity Centre, the Main Town Hall, Artus Court, the Golden House, St. George's mansion and the Upland, Golden and Green Gates, the Prison Tower and Torture House, the roofs and gables of 84 buildings on Długa and Długi Targ, and corrected heights and wings of other buildings"
+    },
+    {
+      "name": "Główny Urząd Geodezji i Kartografii (GUGiK), ground heights (NMT), edited by OpenCities",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/",
+      "used": "Ground outside the Main Town wherever the world's heights were 2 m or more off: the wooded hills and valleys in the west, the woods on the dunes, the mound of the Westerplatte Monument, Góra Gradowa, Biskupia Górka and Pachołek"
     }
   ]
 }

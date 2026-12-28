@@ -1,0 +1,38 @@
+{
+ "id": "w170363248",
+ "name": "House by Trädgårdsgatan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/170363248",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3254275,
+     18.0723308
+    ],
+    [
+     59.3254814,
+     18.0723396
+    ],
+    [
+     59.3254814,
+     18.0722251
+    ],
+    [
+     59.3254275,
+     18.0722251
+    ]
+   ],
+   "top": 4,
+   "roof": "gable",
+   "roofHeight": 0.5,
+   "wall": "#d8c8a4",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "gb/bath",
+  "name": "Bath",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "巴斯",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bath",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bath",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "バース",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bath",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bath",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bath",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "바스",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bath",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bath",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Бат",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "באת'",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bath",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "باث",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bath",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bath",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bath",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bath",
+      "region": "England"
+    },
+    "th": {
+      "name": "บาธ",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.3825,
+    -2.361
+  ],
+  "reach": 4500,
+  "population": 88859,
+  "populationSource": "https://www.openstreetmap.org/relation/5342409",
+  "qualifies": "Bath has about 88,859 people.",
+  "osm": "relation/5342409",
+  "wikidata": "Q22889",
+  "style": "bath",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 36862,
+    "drawn": 36862,
+    "recorded": 34684,
+    "floors": 149,
+    "guessed": 2029,
+    "sections": 14551,
+    "bridges": 101,
+    "trees": 59617,
+    "mappedTrees": 59618,
+    "canopy": 0
+  },
+  "relief": 209,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      51.3868,
+      -2.3672
+    ],
+    "facing": 335,
+    "distance": 470,
+    "rise": 0.4
+  },
+  "walk": {
+    "at": [
+      51.38697,
+      -2.36815
+    ],
+    "facing": 345,
+    "rise": 0.02
+  },
+  "landmarks": [
+    {
+      "id": "r2617911",
+      "name": "Roman Baths",
+      "also": [
+        "w500279536"
+      ],
+      "names": {
+        "zh": "罗马浴场",
+        "es": "Termas romanas de Bath",
+        "fr": "Thermes de Bath",
+        "ja": "ローマン・バス",
+        "de": "Roman bath",
+        "pt": "Termas romanas de Bath",
+        "it": "Terme romane di Bath",
+        "ko": "로만 바스",
+        "ru": "Римские термы в Бате",
+        "he": "המרחצאות הרומיים של באת'",
+        "ar": "الحمامات الرومانية",
+        "tr": "Roma Hamamları"
+      }
+    },
+    {
+      "id": "w121115400",
+      "name": "Royal Crescent",
+      "names": {
+        "zh": "皇家新月",
+        "es": "Royal Crescent",
+        "fr": "Royal Crescent",
+        "ja": "ロイヤル・クレセント",
+        "de": "Royal Crescent",
+        "it": "Royal Crescent",
+        "ko": "로열 크레센트",
+        "pl": "Royal Crescent",
+        "ru": "Королевский полумесяц",
+        "he": "הסהר המלכותי",
+        "id": "Royal Crescent, Bath",
+        "tr": "Royal Crescent",
+        "vi": "Royal Crescent"
+      }
+    },
+    {
+      "id": "w39333604",
+      "name": "Bath Abbey",
+      "names": {
+        "zh": "巴斯修道院教堂",
+        "es": "Abadía de Bath",
+        "fr": "Abbaye de Bath",
+        "ja": "バース大聖堂",
+        "de": "Abteikirche Bath",
+        "pt": "Abadia de Bath",
+        "it": "Abbazia di Bath",
+        "ko": "바스 수도원",
+        "ru": "Батское аббатство",
+        "he": "מנזר באת'",
+        "ar": "دير باث",
+        "id": "Biara Bath",
+        "tr": "Bath Abbey"
+      }
+    },
+    {
+      "id": "w369771678",
+      "name": "Pulteney Bridge",
+      "also": [
+        "w48174917"
+      ],
+      "wikidata": "Q2450190",
+      "names": {
+        "zh": "普尔特尼桥",
+        "es": "Puente Pulteney",
+        "fr": "Pont Pulteney",
+        "ja": "パルトニー橋",
+        "de": "Pulteney Bridge",
+        "pt": "Ponte Pulteney",
+        "it": "Ponte Pulteney",
+        "ko": "풀트니교",
+        "pl": "Most Pulteney",
+        "ru": "Мост Палтни",
+        "he": "גשר פולטני",
+        "fi": "Pulteneyn silta",
+        "ar": "جسر بولتيني",
+        "tr": "Pulteney Köprüsü"
+      }
+    },
+    {
+      "id": "w676607666",
+      "name": "The Circus",
+      "names": {
+        "zh": "圆形广场",
+        "es": "Circus de Bath",
+        "fr": "The Circus",
+        "ja": "ザ・サーカス",
+        "de": "The Circus",
+        "it": "Circus di Bath",
+        "ko": "서커스",
+        "ru": "Серкус",
+        "he": "הסירקס",
+        "ar": "السيرك",
+        "tr": "The Circus"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, heights and shapes of roofs, and towers that the map has no sections for"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Which ground is grass and farmland"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

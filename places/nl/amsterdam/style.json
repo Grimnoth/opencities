@@ -1,0 +1,12 @@
+{
+  "about": "Dark brown and red brick with some cream and gray plaster and yellow brick, under orange-red and dark gray clay tiles, along canals lined with elms. The roof colors were measured in the open photo of the whole country.",
+  "front": { "bay": 2.8, "inset": 0.29, "sill": 0.23, "frame": 0.32, "brick": 1.35 },
+  "walls": ["#6e4a3e", "#8a5442", "#5b4038", "#9c6750", "#7a5748", "#cfc5b0", "#a5866a", "#8b7f74"],
+  "roofs": ["#8d8b87", "#77787a", "#a9a7a1"],
+  "ground": "#9b968c",
+  "road": "#6b625c",
+  "green": "#5a7843",
+  "tiles": ["#a3583f", "#8f4d3a", "#55565a", "#66625f", "#b0674a"],
+  "glass": 0.4,
+  "photo": 0.35
+}

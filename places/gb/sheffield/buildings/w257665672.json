@@ -1,0 +1,143 @@
+{
+ "id": "w257665672",
+ "name": "The Well",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 26.5,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/257665672",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence). Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3684517,
+     -1.4989824
+    ],
+    [
+     53.3681825,
+     -1.4988222
+    ],
+    [
+     53.3682231,
+     -1.4986307
+    ],
+    [
+     53.3684923,
+     -1.4987909
+    ]
+   ],
+   "top": 18.3,
+   "roof": "gable",
+   "roofHeight": 6.5,
+   "wall": "#a39070",
+   "roofColor": "#606366",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3682988,
+     -1.4989888
+    ],
+    [
+     53.3682429,
+     -1.4989556
+    ],
+    [
+     53.3683241,
+     -1.4985725
+    ],
+    [
+     53.3683799,
+     -1.4986058
+    ]
+   ],
+   "top": 13.5,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#a39070",
+   "roofColor": "#606366",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3683241,
+     -1.4985725
+    ],
+    [
+     53.3682293,
+     -1.4985161
+    ],
+    [
+     53.3682783,
+     -1.4982848
+    ],
+    [
+     53.3683731,
+     -1.4983413
+    ]
+   ],
+   "top": 7.2,
+   "wall": "#b7ab98",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.3683018,
+     -1.4986775
+    ],
+    [
+     53.368207,
+     -1.4986211
+    ],
+    [
+     53.3682293,
+     -1.4985161
+    ],
+    [
+     53.3683241,
+     -1.4985725
+    ]
+   ],
+   "top": 8.5,
+   "wall": "#a39070",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3684299,
+     -1.4990541
+    ],
+    [
+     53.3683757,
+     -1.4990218
+    ],
+    [
+     53.3683916,
+     -1.4989466
+    ],
+    [
+     53.3684458,
+     -1.4989789
+    ]
+   ],
+   "top": 26.5,
+   "roof": "pointed",
+   "roofHeight": 5,
+   "wall": "#96856a",
+   "roofColor": "#606366",
+   "windows": "separate"
+  }
+ ]
+}

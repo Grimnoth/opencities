@@ -1,0 +1,14 @@
+{
+  "id": "w338424455",
+  "name": "Sussex Place",
+  "by": "gdilla",
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/way/338424455"],
+  "notes": "Plain shapes on purpose. Steps in the roof are read from LidarBC's survey of 2023 at 1 m. Windows and colors are guesses. The map gives 63 m, but the survey sees nothing above 57.4 m.",
+  "sections": [
+    {"outline":[[48.4238189,-123.3648689],[48.4237632,-123.3643641],[48.4240955,-123.3642807],[48.4241177,-123.3644824],[48.4240779,-123.3644924],[48.4241113,-123.3647956]],"top":11.4,"wall":"#c8b594","roofColor":"#8e8675","windows":"separate"},
+    {"outline":[[48.423834,-123.3648404],[48.4237881,-123.3644251],[48.4240593,-123.3643571],[48.4241051,-123.3647724]],"base":11.4,"top":37.5,"wall":"#c8b594","roofColor":"#8e8675","windows":"separate"},
+    {"outline":[[48.4238818,-123.3648284],[48.423836,-123.3644131],[48.4240096,-123.3643695],[48.4240555,-123.3647849]],"base":37.5,"top":44.5,"wall":"#c8b594","roofColor":"#8e8675","windows":"separate"},
+    {"outline":[[48.4238265,-123.3647723],[48.4237958,-123.3644945],[48.4240669,-123.3644265],[48.4240976,-123.3647043]],"base":37.5,"top":44.5,"wall":"#c8b594","roofColor":"#8e8675","windows":"separate"},
+    {"outline":[[48.4238847,-123.364722],[48.4238603,-123.3645017],[48.424011,-123.3644639],[48.4240353,-123.3646842]],"base":44.5,"top":57.4,"roof":"pointed","roofHeight":7.5,"wall":"#c8b594","roofColor":"#8e8675","windows":"separate"}
+  ]
+}

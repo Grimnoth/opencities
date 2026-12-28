@@ -1,0 +1,126 @@
+{
+ "id": "w75223128",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 21.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6016639, 3.8943629],
+    [43.6017222, 3.8943009],
+    [43.6016459, 3.8941644],
+    [43.6016144, 3.8942016],
+    [43.6015291, 3.8942698],
+    [43.6015561, 3.8944994],
+    [43.6016773, 3.8944683]
+   ],
+   "top": 14.3,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6016058, 3.894483],
+    [43.6016599, 3.8944704],
+    [43.6016464, 3.8943605],
+    [43.6015854, 3.8943164]
+   ],
+   "top": 19.7,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6016464, 3.8943605],
+    [43.6017088, 3.8942978],
+    [43.6016733, 3.8942328],
+    [43.6015854, 3.8943164]
+   ],
+   "top": 19.4,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015498, 3.894496],
+    [43.6016058, 3.894483],
+    [43.6015959, 3.894402],
+    [43.6015398, 3.8944145]
+   ],
+   "top": 19.2,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015854, 3.8943164],
+    [43.6016733, 3.8942328],
+    [43.6016534, 3.8941962],
+    [43.6015719, 3.894276]
+   ],
+   "top": 19.5,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015128, 3.8942995],
+    [43.601554, 3.8942785],
+    [43.6015564, 3.8942857],
+    [43.6015719, 3.894276],
+    [43.6016534, 3.8941962],
+    [43.6016438, 3.8941786],
+    [43.6015684, 3.8942539],
+    [43.6015094, 3.8942847]
+   ],
+   "top": 14.7,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015627, 3.8944094],
+    [43.6015559, 3.8943516],
+    [43.6015598, 3.8943507],
+    [43.6015548, 3.8943356],
+    [43.6015243, 3.894349],
+    [43.6015395, 3.8944146]
+   ],
+   "top": 19.2,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015548, 3.8943356],
+    [43.6015854, 3.8943164],
+    [43.6015719, 3.894276],
+    [43.6015389, 3.894288]
+   ],
+   "top": 19.2,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015981, 3.8944016],
+    [43.6015913, 3.8943437],
+    [43.6015763, 3.894371],
+    [43.6015776, 3.8943821]
+   ],
+   "top": 21.5,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  }
+ ]
+}

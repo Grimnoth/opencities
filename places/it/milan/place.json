@@ -1,0 +1,178 @@
+{
+  "id": "it/milan",
+  "name": "Milan",
+  "region": "Lombardy",
+  "country": "Italy",
+  "names": {
+    "zh": {
+      "name": "米兰",
+      "region": "伦巴第"
+    },
+    "es": {
+      "name": "Milán",
+      "region": "Lombardía"
+    },
+    "fr": {
+      "name": "Milan",
+      "region": "Lombardie"
+    },
+    "ja": {
+      "name": "ミラノ",
+      "region": "ロンバルディア州"
+    },
+    "de": {
+      "name": "Mailand",
+      "region": "Lombardei"
+    },
+    "pt": {
+      "name": "Milão",
+      "region": "Lombardia"
+    },
+    "it": {
+      "name": "Milano",
+      "region": "Lombardia"
+    },
+    "ko": {
+      "name": "밀라노",
+      "region": "롬바르디아"
+    },
+    "hi": {
+      "name": "मिलान",
+      "region": "लोम्बार्दी"
+    },
+    "pl": {
+      "name": "Mediolan",
+      "region": "Lombardia"
+    },
+    "ru": {
+      "name": "Милан",
+      "region": "Ломбардия"
+    },
+    "he": {
+      "name": "מילנו",
+      "region": "לומברדיה"
+    },
+    "fi": {
+      "name": "Milano",
+      "region": "Lombardia"
+    },
+    "ar": {
+      "name": "ميلان",
+      "region": "لمبرديا"
+    },
+    "id": {
+      "name": "Milan",
+      "region": "Lombardia"
+    },
+    "tr": {
+      "name": "Milano",
+      "region": "Lombardia"
+    },
+    "vi": {
+      "name": "Milano",
+      "region": "Lombardia"
+    },
+    "ne": {
+      "name": "मिलान",
+      "region": "लोम्बार्डी"
+    },
+    "th": {
+      "name": "มิลาน",
+      "region": "ลอมบาร์เดีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.4642,
+    9.19
+  ],
+  "reach": 6000,
+  "population": 1396827,
+  "populationSource": "https://www.openstreetmap.org/relation/44915",
+  "qualifies": "Milan has about 1,396,827 people.",
+  "osm": "relation/44915",
+  "wikidata": "Q490",
+  "style": "milan",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 60082,
+    "drawn": 44200,
+    "recorded": 42618,
+    "floors": 688,
+    "guessed": 894,
+    "sections": 29310,
+    "bridges": 825,
+    "trees": 137516,
+    "mappedTrees": 227845
+  },
+  "relief": 36,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      45.4643,
+      9.1912
+    ],
+    "facing": 62,
+    "distance": 620,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      45.46405,
+      9.1896
+    ],
+    "facing": 82,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"r18017026","name":"Milan Cathedral","wikidata":"Q18068","names":{"zh":"米兰大教堂","es":"Catedral de Milán","fr":"Dôme de Milan","ja":"ミラノのドゥオーモ","de":"Mailänder Dom","pt":"Catedral de Milão","it":"Duomo di Milano","ko":"밀라노 대성당","hi":"मिलान कैथेड्रल","pl":"Katedra w Mediolanie","ru":"Миланский собор","he":"קתדרלת מילאנו","fi":"Duomo di Milano","ar":"كاتدرائية ميلانو","id":"Katedral Milano","tr":"Duomo di Milano","vi":"Nhà thờ chính tòa Milano","th":"อาสนวิหารมิลาน"}},
+    {"id":"w166623705","name":"Galleria Vittorio Emanuele II","wikidata":"Q51112","names":{"zh":"埃马努埃莱二世拱廊","es":"Galería Víctor Manuel II","fr":"Galeries Victor-Emmanuel II","ja":"ヴィットーリオ・エマヌエーレ2世のガッレリア","de":"Galleria Vittorio Emanuele II","pt":"Galleria Vittorio Emanuele II","it":"Galleria Vittorio Emanuele II","ko":"비토리오 에마누엘레 2세 갤러리아","pl":"Galleria Vittorio Emanuele II","ru":"Галерея Виктора Эммануила II","he":"גלריה ויטוריו אמנואלה השני","fi":"Galleria Vittorio Emanuele II","ar":"غاليريا فيتوريو إيمانويل الثاني","id":"Galleria Vittorio Emanuele II","tr":"II. Vittorio Emanuele Galerisi","th":"กัลเลรีอาวิตโตรีโยเอมานูเอเลเซคอนโด"}},
+    {"id":"r1918","name":"Castello Sforzesco","wikidata":"Q23354","names":{"zh":"斯福尔扎古堡","es":"Castillo Sforzesco","fr":"Château des Sforza","ja":"スフォルツェスコ城","de":"Castello Sforzesco","pt":"Castello Sforzesco","it":"Castello Sforzesco","ko":"스포르체스코성","hi":"स्फ़ोर्त्सा क़िला","pl":"Castello Sforzesco","ru":"Замок Сфорца","he":"בית ספורצה","fi":"Castello Sforzesco","ar":"قلعة سفورزيسكو","id":"Kastel Sforzesco","tr":"Sforzesco Şatosu"}},
+    {"id":"w218520505","name":"San Siro Stadium","wikidata":"Q133566","names":{"zh":"圣西罗球场","es":"Estadio Giuseppe Meazza","fr":"Stade Giuseppe-Meazza","ja":"スタディオ・ジュゼッペ・メアッツァ","de":"Stadio Giuseppe Meazza","pt":"Estádio Giuseppe Meazza","it":"Stadio Giuseppe Meazza","ko":"스타디오 주세페 메아차","hi":"सान सीरो","pl":"Stadion Giuseppego Meazzy","ru":"Джузеппе Меацца","he":"סן סירו","fi":"Stadio Giuseppe Meazza","ar":"ملعب جوزيبي مياتزا","id":"Stadion San Siro","tr":"San Siro","vi":"Sân vận động Giuseppe Meazza","th":"ซานซีโร"}},
+    {"id":"w89444196","name":"Pirelli Tower","wikidata":"Q920809","names":{"zh":"倍耐力大楼","es":"Torre Pirelli","fr":"Tour Pirelli","ja":"ピレリ・ビル","de":"Pirelli-Hochhaus","pt":"Torre Pirelli","it":"Grattacielo Pirelli","ko":"피렐리 타워","pl":"Pirelli Tower","ru":"Башня Пирелли","he":"מגדל פירלי","fi":"Pirelli Tower","ar":"برج بيريللي","id":"Menara Pirelli","tr":"Pirelli Kulesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Regione Lombardia, Database Geo-Topografico (DBGT 2.0), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://geodati.gov.it/resource/id/r_lombar:0092b7ba-c697-433b-b5f2-9f9d9b8694e3",
+      "used": "Ground heights, heights of buildings that the map has no height for, up to the gutter, which roofs slope, and the tiers of tall buildings"
+    },
+    {
+      "name": "Comune di Milano, Territorio: localizzazione degli alberi (March 31, 2026), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://dati.comune.milano.it/dataset/ds2484_infogeo_alberi_localizzazione",
+      "used": "Positions, heights and species of trees"
+    },
+    {
+      "name": "armandParser",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/milan.mjs",
+      "used": "Shape of Milan Cathedral"
+    }
+  ],
+  "private": [
+    "w39459975",
+    "w44729595",
+    "w109297325",
+    "w1124109471",
+    "w953410495"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "w26576362",
+ "name": "Kiosque Bosc",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6106065, 3.8814416],
+    [43.6105886, 3.8816153],
+    [43.6107143, 3.8816401],
+    [43.6107323, 3.8814726]
+   ],
+   "top": 9.3,
+   "wall": "#ddd8cb",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.6106826, 3.8815167],
+    [43.6107281, 3.8814694],
+    [43.6106045, 3.8814419],
+    [43.6106369, 3.8815065]
+   ],
+   "top": 9.7,
+   "wall": "#ddd8cb",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.6107079, 3.8816412],
+    [43.6106756, 3.8815766],
+    [43.6106299, 3.8815664],
+    [43.6105843, 3.8816137]
+   ],
+   "top": 9.7,
+   "wall": "#ddd8cb",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.6107079, 3.8816412],
+    [43.6107281, 3.8814694],
+    [43.6106826, 3.8815167],
+    [43.6106756, 3.8815766]
+   ],
+   "top": 9.7,
+   "wall": "#ddd8cb",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.6106299, 3.8815664],
+    [43.6106369, 3.8815065],
+    [43.6106045, 3.8814419],
+    [43.6105843, 3.8816137]
+   ],
+   "top": 9.7,
+   "wall": "#ddd8cb",
+   "windows": "none"
+  }
+ ]
+}

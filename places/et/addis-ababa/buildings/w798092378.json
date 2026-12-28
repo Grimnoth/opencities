@@ -1,0 +1,87 @@
+{
+ "id": "w798092378",
+ "name": "Zemen Bank Headquarters",
+ "by": "yonas-g",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/798092378",
+  "https://sites.research.google/gr/open-buildings/temporal/",
+  "https://capitalethiopia.com/2023/06/02/zemen-banks-hq-inaugurated/"
+ ],
+ "notes": "Drawn 112 m tall, which is estimated from its 36 floors, so no height is given. The tower's place on its lot is from satellite heights.",
+ "sections": [
+  {
+   "outline": [
+    [
+     9.0143819,
+     38.7501214
+    ],
+    [
+     9.0141205,
+     38.7497651
+    ],
+    [
+     9.0144951,
+     38.7494622
+    ],
+    [
+     9.0147615,
+     38.7498287
+    ]
+   ],
+   "top": 18,
+   "windows": "bands",
+   "wall": "#c5bfb2",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     9.0142121,
+     38.7497274
+    ],
+    [
+     9.0144157,
+     38.7500049
+    ],
+    [
+     9.0146464,
+     38.7498314
+    ],
+    [
+     9.0144429,
+     38.7495539
+    ]
+   ],
+   "base": 18,
+   "top": 107,
+   "windows": "glass",
+   "wall": "#6f8796",
+   "roofColor": "#8a9094"
+  },
+  {
+   "outline": [
+    [
+     9.0142498,
+     38.7497331
+    ],
+    [
+     9.0144212,
+     38.7499667
+    ],
+    [
+     9.0146087,
+     38.7498257
+    ],
+    [
+     9.0144373,
+     38.7495921
+    ]
+   ],
+   "base": 107,
+   "top": 112,
+   "windows": "none",
+   "wall": "#8d9499",
+   "roofColor": "#8d9499"
+  }
+ ]
+}

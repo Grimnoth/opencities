@@ -1,0 +1,11 @@
+{
+  "about": "Red-brown and orange brick, cream and white render over old timber frames, buff brick and pale magnesian limestone, under clay pantiles and Welsh slate.",
+  "walls": ["#93624f", "#855646", "#a0715b", "#996853", "#e0d8c6", "#b3946f", "#7b5446", "#cfc4a9"],
+  "roofs": ["#8a8a89", "#9d9a93", "#6f7376"],
+  "ground": "#a19d91",
+  "road": "#606165",
+  "green": "#5e8046",
+  "tiles": ["#9c6248", "#5b6066", "#8f5b46", "#64686c", "#7b5546", "#53595f"],
+  "wild": "#6d7d50",
+  "glass": 0.35
+}

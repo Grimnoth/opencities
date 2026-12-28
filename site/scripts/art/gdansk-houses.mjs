@@ -24,6 +24,10 @@ const GABLES = {
   pediment: [[1, 0], [1, 0.08], [0.02, 1]],
   round: [[0.93, 0], [0.93, 0.35], [0.84, 0.62], [0.66, 0.83], [0.4, 0.96], [0.1, 1]],
   attic: [[0.88, 0], [0.86, 0.6], [0.95, 0.61], [0.95, 0.68], [0.03, 1]],
+  // A tall block over the middle, under a low pediment
+  block: [[1, 0], [0.7, 0.005], [0.7, 0.7], [0.78, 0.72], [0.78, 0.76], [0.03, 1]],
+  broad: [[1, 0], [1, 0.26], [0.84, 0.265], [0.84, 0.62], [0.92, 0.64], [0.92, 0.7], [0.03, 1]],
+  flat: [[1, 0], [0.86, 0.01], [0.86, 0.8], [0.93, 0.84], [0.97, 0.92], [0.97, 1]],
   straight: [[1, 0], [0.24, 0.72], [0.2, 0.82], [0.28, 0.83], [0.28, 0.9], [0.03, 1]],
 };
 
@@ -125,7 +129,9 @@ function face(m, h) {
   // Sgraffito: a pattern of light or dark frames between the windows
   if (h.sgraf) for (const [, , a, b] of rows) { const gaps = [0.05, ...us.flatMap((u) => [u - ww / 2 - 0.2, u + ww / 2 + 0.2]), W - 0.05]; for (let i = 0; i < gaps.length; i += 2) { const p = gaps[i], q = gaps[i + 1]; if (q - p < 0.22) continue; const k = max(2, round((b - a) / 0.62)); for (let j = 0; j < k; j++) { const lo = a + ((b - a) * j) / k + 0.06, hi = a + ((b - a) * (j + 1)) / k - 0.06; f.box(p + 0.05, q - 0.05, lo, hi, 0.02, h.sgraf); f.box(p + 0.11, q - 0.11, lo + 0.07, hi - 0.07, 0.03, j % 2 ? c : shade(c, 0.85)); } } }
   if (h.pil) { const ps = [0.2, ...(h.pils ?? us.slice(1).map((u, i) => (u + us[i]) / 2)), W - 0.2], from = h.from ?? g, p = h.pw ?? 0.34; for (const u of ps) { const x0 = max(0.02, u - p / 2), x1 = min(W - 0.02, u + p / 2); f.box(x0, x1, from, E - 0.34, 0.11, h.pil); f.box(max(0, x0 - 0.07), min(W, x1 + 0.07), E - 0.72, E - 0.34, 0.17, shade(h.pil, 1.06)); f.box(max(0, x0 - 0.06), min(W, x1 + 0.06), from, from + 0.3, 0.16, shade(h.pil, 0.94)); for (const i of h.lines ?? []) if (rows[i] && rows[i][2] > from + 1) f.box(max(0, x0 - 0.05), min(W, x1 + 0.05), rows[i][2] - 0.4, rows[i][2] - 0.12, 0.17, shade(h.pil, 1.06)); } }
-  for (const [y0, y1] of rows) for (const u of us) f.window(u, ww, y0, y1, opt);
+  for (const [i, [y0, y1]] of rows.entries()) for (const u of us) f.window(u, ww, y0, y1, h.hoods && !h.hoods.includes(i) ? { ...opt, hood: undefined } : opt);
+  if (h.iron) for (const i of h.irons ?? rows.keys()) for (const u of us) { const [y0] = rows[i]; f.box(u - ww / 2, u + ww / 2, y0 + 0.36, y0 + 0.41, 0.16, h.iron); for (let q = 0; q <= 6; q++) f.box(u - ww / 2 + (ww * q) / 6 - 0.026, u - ww / 2 + (ww * q) / 6 + 0.026, y0 + 0.02, y0 + 0.36, 0.15, h.iron, 0.09); }
+  if (h.quoin) for (let k = 0, y = h.qb ?? 0.6; y < E - 0.5; k++, y += 0.62) for (const s of [0, 1]) { const q = k % 2 ? 0.34 : 0.48; f.box(s ? W - q : 0, s ? W : q, y, min(E - 0.36, y + 0.58), 0.06, h.quoin); }
   if (h.med) for (const [i, u] of us.entries()) for (const [r, [y0, , a]] of rows.entries()) if (!h.meds || h.meds.includes(r)) f.disc(u + (h.between && i + 1 < n ? step / 2 : 0), (a + y0) / 2 - 0.1, 0.27, 0.09, h.med);
   // The ground floor: a door and windows, or arches
   const at = h.door ?? 1, k = h.k ?? n, sp = (W - 0.4) / k;
@@ -145,6 +151,8 @@ function face(m, h) {
       const y0 = E + p * H, u = mid + (i - (count - 1) / 2) * (h.gstep ?? w * 1.75);
       if (kind === "oval") { f.disc(u, y0 + tall / 2, w / 2 + 0.12, 0.05, coping, -0.3, tall / w); f.disc(u, y0 + tall / 2, w / 2, 0.08, PANE, -0.3, tall / w); }
       else if (kind === "lunette") { const r = w / 2; for (const [q, d, m2] of [[r + 0.14, 0.05, coping], [r, 0.08, sash], [r - 0.09, 0.1, PANE]]) f.shape(u, [[q, y0], [q * 0.92, y0 + q * 0.4], [q * 0.7, y0 + q * 0.72], [q * 0.35, y0 + q * 0.95], [0.03, y0 + q]], d, -0.3, m2); f.box(u - 0.03, u + 0.03, y0, y0 + r, 0.12, sash); }
+      else if (kind === "hood") f.window(u, w, y0, y0 + tall, { ...opt, hood: "curve" });
+      else if (kind === "arcade") { const r = w / 2; f.shape(u, [[r + 0.1, y0], [r + 0.1, y0 + tall - r], [r * 0.8, y0 + tall - r * 0.3], [0.05, y0 + tall + 0.1]], 0.05, -0.3, coping); f.shape(u, [[r, y0 + 0.05], [r, y0 + tall - r], [r * 0.75, y0 + tall - r * 0.35], [0.05, y0 + tall]], 0.075, -0.3, shade(coping, 0.72)); }
       else if (kind === "blind") f.disc(u, y0 + tall / 2, w / 2, 0.07, coping, -0.3, tall / w);
       else f.window(u, w, y0, y0 + tall, { ...opt, hood: undefined });
     }
@@ -163,14 +171,16 @@ function face(m, h) {
 }
 
 // c: wall. t: window frames, ledges and gable edge (null: no frames). s: window wood. n: windows across. f: floors above the ground floor. hs: how tall those floors are to each other. g: gable. gwin: its windows. on, sh: what stands on its tip and shoulders.
+// quoin: stones at the edges. iron: rails at the windows. roof, back: colors of the roof and of what stands behind.
 // b: ground floor's color. door: which bay holds the door, from the left. k: bays on the ground floor. pil: pilasters. panel, frieze, sgraf, med: painted or carved ornament. w: widths where one roof holds several fronts. x: typical rather than read from a photo.
 const lunette = (w = 1.5, p = 0.18) => [[p, 1, w, w / 2, "lunette"]], one = (p = 0.12, w = 0.95, h = 1.3) => [[p, 1, w, h]];
 const HOUSES = {
   // Długa, north side, from the Golden Gate
-  w435278953: [{ c: "#8fb4c4", t: "#e8e6df", n: 2, f: 4, g: "bell", gwin: one(), x: 1 }],
-  w240096511: [{ c: "#d9bd55", t: "#efe6c8", n: 2, f: 4, g: "bell", gwin: one(), x: 1 }],
-  w240096510: [{ c: "#b8362f", t: "#e3d3bd", n: 3, f: 4, g: "bell", gwin: [[0.5, 1, 0.6, 0.6, "oval"]], x: 1 }],
-  w96633121: [{ c: "#8f9f94", t: "#cfd2c6", n: 3, f: 4, g: "neck", gwin: one(0.1), curl: 1, ww: 1.2 }],
+  w435278968: [{ c: "#6d92c2", t: "#dfe2e0", n: 2, f: 3, base: 4, E: 14.2, g: "pediment", ww: 1, tall: 0.76, m: 0.25, iron: "#33383a", da: false, back: "#c4b59f", b: "#6487b5" }],
+  w435278953: [{ c: "#74a287", t: "#ddd5bb", s: "#5d6660", n: 2, f: 4, g: "scroll", co: "#dccfae", gwin: [[0.06, 1, 0.8, 1.2, "arcade"], [0.45, 1, 0.5, 0.75, "oval"]], med: "#8d5c44", meds: [1, 2], iron: "#33383a", ww: 1.15, E: 17.4, da: false, on: "ball", onc: "#dccfae", sh: "urn" }],
+  w240096511: [{ c: "#cf9f31", t: "#efe8d2", n: 2, f: 3, base: 4.4, E: 16, g: "neck", gc: "#cf9f31", co: "#dfd6bd", gwin: [[0.1, 1, 0.95, 1.1], [0.52, 1, 0.42, 0.7, "blind"]], panel: "#4f8c78", sgraf: "#4f8c78", ww: 1.25, tall: 0.78, on: "urn", sh: "urn", onc: "#dfd6bd" }],
+  w240096510: [{ c: "#a02f2e", t: "#d9cba6", n: 2, f: 3, base: 4.3, E: 14.9, g: "bell", co: "#d9cba6", gwin: [[0.32, 1, 0.75, 1.15, "oval"]], iron: "#33383a", ww: 1.2, tall: 0.76, b: "#982c2b", ds: "#c9b98f", crown: "line", da: false }],
+  w96633121: [{ c: "#74866f", t: "#d3c5a0", n: 3, f: 3, base: 4.3, E: 14.6, g: "broad", co: "#ddd3b8", gwin: lunette(1.7, 0.12), iron: "#33383a", ww: 1.25, tall: 0.76, ds: "#cdbf9c", crown: "line", da: false, dc: "#5e2a22", b: "#6b7d68" }],
   w96827359: [{ c: "#8a5a57", t: "#cbb9a5", n: 4, f: 4, g: "bell", gwin: [[0.1, 2, 0.9, 1.2]], b: "#7a4543" }, { c: "#6b3a33", t: "#bfa78f", n: 2, f: 4, g: "bell", gwin: one(), b: "#5f332d" }],
   w96827369: [{ c: "#b4b1a7", t: "#d9d5c8", n: 4, f: 4, g: "neck", gwin: [[0.08, 2, 1, 1.35], [0.52, 1, 1.5, 0.75, "lunette"]], ww: 1.45, b: "#c6bda8", door: 2 }, { c: "#d9b596", t: "#e9dcc4", n: 3, f: 4, g: "scroll", gwin: one(0.08), panel: "#c79a78", on: "statue", sh: "urn" }],
   w96827368: [{ c: "#b4524a", t: "#dcc9ae", n: 2, f: 4, g: "scroll", gwin: [[0.08, 2, 0.8, 1.2], [0.42, 1, 0.8, 1]], on: "urn", sh: "spike", ww: 1.6 }],
@@ -185,9 +195,9 @@ const HOUSES = {
   w96827356: [{ c: "#8b6a5c", t: "#d3c6b3", n: 3, f: 3, g: "bell", gwin: [[0.08, 1, 0.95, 1.3], [0.62, 1, 0.65, 0.65, "oval"]], ww: 1.45, onc: "#c9bda2" }, { c: "#b0b3a9", t: "#d8d5c6", n: 3, f: 3, panel: "#9c8f79", g: "bell", gwin: one(0.1), curl: 1 }],
   w96827355: [{ c: "#c27a76", t: "#e2cdbf", n: 3, f: 3, pil: "#d9b9ab", lines: [1, 2], frieze: "#cfa79a", friezes: [1], ww: 1.35, rail: 1, b: "#b56f6a" }, { c: "#c27a76", t: "#e2cdbf", n: 4, f: 3, pil: "#d9b9ab", lines: [1, 2], frieze: "#cfa79a", friezes: [1], g: "pediment", ww: 1.35, b: "#b56f6a", door: 2, gwin: [[0.2, 1, 0.8, 0.8, "blind"]] }],
   w96827354: [{ c: "#b9b0a4", t: "#d8cfc0", n: 2, f: 4, g: "bell", gwin: one(0.1, 0.8, 1.1), sgraf: "#aca294", ww: 1.15 }, { c: "#d3ab94", t: "#e6d4c0", n: 3, f: 4, g: "scroll", gwin: [[0.06, 2, 0.8, 1.2], [0.44, 1, 0.7, 0.9]], sh: "urn", onc: "#6d655c" }, { c: "#c5bfb4", t: "#dcd6ca", n: 3, f: 4, g: "bell", gwin: [[0.06, 2, 0.8, 1.2], [0.6, 1, 0.55, 0.55, "oval"]] }],
-  w96827353: [{ c: "#c4b8a2", t: "#d9cfba", n: 4, f: 3, pil: "#d2c7b1", ww: 1.05, base: 5, gr: "arch", b: "#b8ad98", k: 3, tall: 0.84 }, { c: "#c4b8a2", t: "#d9cfba", n: 5, f: 3, pil: "#d2c7b1", ww: 1.05, base: 5, gr: "arch", b: "#b8ad98", k: 4, tall: 0.84, pipe: false }],
-  w96827352: [{ c: "#c4c0b4", t: "#dedacd", n: 3, f: 4, g: "round", gwhole: 1, gwin: lunette(1.4, 0.15), ww: 1.3 }],
-  w96827351: [{ c: "#564c43", t: "#d5cfc0", n: 3, f: 4, g: "scroll", gc: "#6b5f54", gwin: [[0.08, 2, 0.6, 0.6, "oval"], [0.45, 1, 0.6, 0.6, "oval"]], co: "#ddd6c6", hs: [0.75, 1.1, 1, 0.9], crown: "line", ds: "#d3c8b0" }, { c: "#cfc4a9", t: "#e0d8c3", n: 2, f: 4, sgraf: "#b9a77e", g: "bell", gwin: one(0.12), curl: 1, on: "ball", ww: 1.25, da: false }],
+  w96827353: [{ c: "#dccdb2", t: "#cfbd9b", n: 3, f: 3, pil: "#b98a6c", pw: 0.2, pils: [], panel: "#c9b594", quoin: "#d8c8aa", qb: 5.2, frieze: "#c6b08d", friezes: [2], ww: 1.35, base: 5, gr: "arch", b: "#cdbd9f", k: 3, tall: 0.78, hs: [0.95, 1, 1] }, { c: "#d5c3a2", t: "#b26a4d", n: 3, f: 3, pil: "#b26a4d", pw: 0.2, panel: "#8f756b", quoin: "#a9614a", qb: 5.2, frieze: "#8f756b", friezes: [2], ww: 1.35, base: 5, gr: "arch", b: "#8d6358", k: 3, tall: 0.78, pipe: true, hs: [0.95, 1, 1] }],
+  w96827352: [{ c: "#b0a48c", t: "#e9e7df", n: 3, f: 3, base: 4.5, E: 16.2, g: "block", gc: "#bbb09a", co: "#d5cfbf", gwin: [[0.07, 1, 1.25, 1.75, "hood"]], ww: 1.5, tall: 0.8, roof: "#6e5d4c", da: false, ds: "#a3957b", b: "#a99c83" }],
+  w96827351: [{ c: "#94805a", t: "#ddd6c3", n: 3, f: 3, base: 4.2, hs: [0.62, 1.1, 1.05], g: "scroll", gc: "#a08758", co: "#cfc8b6", gwin: [[0.05, 1, 0.7, 1.05], [0.3, 2, 0.5, 0.7, "blind"], [0.68, 1, 0.45, 0.65, "blind"]], crown: "line", ds: "#d3c8b0" }, { c: "#d8d5c8", t: "#ebe8de", n: 2, f: 4, sgraf: "#b9b79f", panel: "#a9b3a0", g: "bell", gwin: [[0.08, 1, 0.8, 1.1], [0.55, 1, 0.45, 0.65, "blind"]], curl: 1, on: "ball", ww: 1.2, da: false }],
   w96827347: [{ c: "#c25a35", t: "#d9b48c", n: 3, f: 3, g: "scroll", gwin: [[0.06, 1, 0.8, 1.1], [0.42, 1, 0.5, 0.5, "blind"]], med: "#d9b48c", meds: [1, 2], on: "statue", sh: "spike" }, { c: "#dfdcc3", t: "#eceada", n: 2, f: 4, g: "pediment", ww: 1.2, frieze: "#d2cda9", friezes: [3], b: "#d8d08f" }],
   w96827346: [{ c: "#c98263", t: "#dcc3a4", n: 2, f: 4, arch: "#a8553f", g: "steps", gc: "#d9cbb0", gwin: [[0.3, 1, 0.55, 0.55, "oval"]], frieze: "#c26f52", friezes: [0], b: "#d3a08c", on: "statue", onk: 0.8, sh: "ball" }, { c: "#aaa9a3", t: "#cfcdc4", n: 2, f: 3, pil: "#c3c1b8", pw: 0.42, lines: [0, 1], g: "pediment", panel: "#959189", panels: [2], on: "urn", b: "#c9c7bf", ww: 1.35, hood: "line" }],
   w96827345: [{ c: "#7c2f30", t: "#cdbb9e", n: 2, f: 4, g: "bell", gwin: [[0.06, 2, 0.7, 1.1]], gc: "#8d7f74", on: "statue", onk: 0.8, sh: "ball", b: "#8a5a58", da: false }, { c: "#b8733f", t: "#d9c3a0", n: 2, f: 4, sgraf: "#6e3122", frieze: "#b06a38", friezes: [1, 2, 3], dark: 1, b: "#a3695a", hs: [1.2, 1.15, 0.95, 0.6], ww: 1.4, crown: "line" }, { gothic: 1, c: "#a5533e" }],
@@ -207,9 +217,9 @@ const HOUSES = {
   w96744287: [{ c: "#bdb09a", t: "#d3c8b2", n: 3, f: 4, g: "bell", gwin: [[0.05, 1, 1, 1.35], [0.38, 1, 0.8, 1.1]], hood: "curve", on: "statue", onc: "#3f3a34", ww: 1.25, crown: "curve", E: 18.4 }, { c: "#a9684a", t: "#c9b193", n: 2, f: 4, arch: "#8a4a35", g: "scroll", gwin: [[0.05, 2, 0.8, 1.1]], on: "urn", onc: "#5d5247", b: "#a5604a", ww: 1.1 }],
   w96744286: [{ w: 4.7, c: "#d3b75a", t: "#e6d9a8", n: 2, f: 5, g: "attic", gwin: one(0.05, 0.9, 1.1), ww: 1.1, b: "#ddd3b0", door: 1 }, { w: 5.1, c: "#6f3730", t: "#d6c6a3", n: 2, f: 4, sgraf: "#cdb98f", g: "scroll", gwin: [[0.05, 1, 0.85, 1.15], [0.46, 1, 0.6, 0.6, "oval"]], on: "statue", sh: "spike", onc: "#cfc4ae", ww: 1.15, da: false }, { w: 5.89, c: "#a3b5a2", t: "#d9dccd", n: 2, f: 5, g: "scroll", gwin: one(0.06, 1, 1.3), sh: "spike", onc: "#cfc4ae", ww: 1.4, gr: "arch", k: 2, door: 9, ds: "#bcb7a6", b: "#b3ae9c", side: 4 }],
   // Długa, south side, from the Golden Gate
-  w96619085: [{ c: "#d9b24a", t: "#ead79c", n: 3, f: 3, g: "bell", gwin: one(0.1), x: 1 }, { c: "#c9a097", t: "#e2cfc4", n: 2, f: 3, g: "bell", gwin: one(0.1), x: 1 }],
-  w96619090: [{ c: "#c98a45", t: "#dfc18d", n: 4, f: 4, g: "scroll", gwin: [[0.06, 2, 0.9, 1.2], [0.42, 1, 0.8, 1]], panel: "#b8763a", ww: 1.2, sh: "urn" }],
-  w96619094: [{ c: "#9d5f43", t: "#d6c3a4", n: 3, f: 2, E: 11.7, base: 4.2, hs: [1.1, 0.8], pil: "#7c3f30", pw: 0.24, panel: "#7c4a38", g: "bell", gwin: [[0.1, 1, 1, 1.35], [0.6, 1, 0.55, 0.55, "oval"]], ww: 1.35, b: "#8b5540" }],
+  w96619085: [{ c: "#96393a", t: "#dccfad", n: 3, f: 2, base: 4.4, E: 12, hs: [1, 0.95], g: "scroll", co: "#d8c9a8", gwin: [[0.05, 1, 0.8, 1.35], [0.47, 1, 0.45, 0.65, "blind"]], iron: "#33383a", irons: [1], ww: 1.1, tall: 0.76, on: "urn", onc: "#cfc2a4", dc: "#4a2f26", gw: 0.5 }, { c: "#4d8364", t: "#ddd8c0", n: 2, f: 3, base: 3, E: 11.8, hs: [0.95, 1, 1], g: "bell", co: "#ddd6be", gwin: [[0.12, 1, 0.75, 1.1]], panel: "#8f8362", quoin: "#ddd2b2", ww: 1.15, tall: 0.74, door: 9, k: 2 }],
+  w96619090: [{ c: "#cb872c", t: "#e2d6bb", n: 3, f: 3, base: 4.6, E: 15.4, hs: [1.2, 0.95, 0.75], g: "attic", co: "#e4dcc6", gwin: [[0.02, 1, 1.7, 0.85, "lunette"], [0.62, 3, 0.5, 0.5, "blind"]], gstep: 1.1, hood: "curve", hoods: [0], quoin: "#e3dcc9", ww: 1.2, tall: 0.78, crown: "curve", ds: "#d8caa9", dc: "#4a3a2e", on: "statue", onk: 0.8, onc: "#b8b0a0", curl: 1 }],
+  w96619094: [{ c: "#b07a48", t: "#e9e6dc", n: 3, f: 2, E: 11.7, base: 4.2, hs: [1.1, 0.8], pil: "#7a5534", pw: 0.34, panel: "#8a6a3c", med: "#c09a55", meds: [1], g: "round", co: "#ddd8cb", gwin: [[0.1, 1, 1.3, 1.6], [0.66, 1, 0.6, 0.8, "oval"]], ww: 1.45, tall: 0.8, b: "#93655a" }],
   w96611021: [{ c: "#8fbda4", t: "#e3e6d8", n: 4, f: 4, g: "straight", gc: "#b9c7b8", gwin: [[0.05, 1, 1.4, 1.5], [0.42, 1, 0.4, 0.8]], med: "#e6e2cf", meds: [3], ww: 1.25, on: "spike", side: 3 }],
   w96755210: [{ c: "#dcd3b4", t: "#ebe5cf", n: 2, f: 4, g: "steps", gwin: one(0.2, 0.7, 0.9), med: "#8d8570", between: 1, meds: [1, 2, 3], ww: 1.05 }, { c: "#a26a42", t: "#cfb48c", n: 3, f: 3, sgraf: "#8d5735", ww: 1, frieze: "#9b6239", friezes: [1, 2], dark: 1, b: "#9a5c3c" }, { c: "#a9573b", t: "#cdb092", n: 3, f: 3, g: "attic", gwin: [[0.08, 2, 0.65, 0.6]], panel: "#4a403a", ww: 1.05, b: "#8a4f49", on: "urn", crown: "curve" }],
   w96755209: [{ c: "#3f5a40", t: "#c9c3a4", n: 3, f: 4, g: "pediment", pil: "#4c6a4a", ww: 1.15, hs: [0.95, 1.2, 1, 0.75], b: "#365040" }, { c: "#94352b", t: "#d3bfa2", n: 2, f: 4, g: "bell", gwin: one(0.1, 0.8, 1.1), curl: 1, ww: 1.2, on: "ball" }],
@@ -219,8 +229,9 @@ const HOUSES = {
   w96755205: [{ c: "#c9862f", t: "#e2c98e", n: 3, f: 4, g: "scroll", gwin: [[0.06, 1, 0.7, 1.1]], gc: "#d09a4c", co: "#c5bda5", ww: 1.05, on: "ball" }, { c: "#8d6338", t: "#dccba4", n: 2, f: 4, sgraf: "#6f4a29", g: "neck", gwin: [[0.45, 1, 1.1, 0.55, "lunette"]], ww: 1.1, hs: [0.85, 1.15, 1.05, 0.95] }],
   w96755204: [{ c: "#b3a287", t: "#d3c8ae", n: 2, f: 4, g: "attic", gwin: [[0.08, 1, 1, 1.3]], ww: 1.25, da: false }, { c: "#7c2933", t: "#cdb690", n: 2, f: 4, g: "bell", gwin: [], on: "statue", onk: 0.7, onc: "#8d8471", ww: 1.15, hs: [0.85, 1.2, 1.05, 0.8], hood: undefined, da: false, lines: [3], frieze: "#b59a72", friezes: [2] }],
   w96755203: [{ c: "#c0693a", t: "#dcbf92", n: 2, f: 4, g: "scroll", gwin: [[0.06, 2, 0.9, 1.2], [0.42, 1, 0.8, 0.9]], ww: 1.55, on: "urn", sh: "spike", onc: "#6d655c", da: false, side: 3 }, { c: "#5d7a37", t: "#d3b567", n: 3, f: 4, pil: "#d0ac52", pw: 0.42, from: 12, lines: [2], sh: "urn", onc: "#7a776c", ww: 1.3, b: "#a8743f", hs: [1, 1.15, 1, 0.85], gr: "arch" }],
-  w96829150: [{ c: "#a85a4f", t: "#cfc0a6", n: 9, f: 2, base: 5.4, hs: [1.1, 0.95], pil: "#b56a5d", pw: 0.5, lines: [0, 1], b: "#a99f90", rail: 1, ww: 1.05, tall: 0.88, k: 9, gy: 1.4, door: 0, gs: "#d8d4c8" }, { c: "#a85a4f", t: "#cfc0a6", n: 4, f: 2, base: 5.4, hs: [1.1, 0.95], pil: "#b56a5d", pw: 0.5, lines: [0, 1], b: "#a99f90", g: "attic", gwin: [[0.12, 2, 0.9, 1.2]], ww: 1.05, tall: 0.88, gy: 1.4, crown: "point", on: "ball" }],
-  w96610990: [{ c: "#dedbd2", t: "#ebe9e2", n: 3, f: 4, ww: 1.05, x: 1 }, { c: "#c4a196", t: "#dccabd", n: 2, f: 4, ww: 1.05, x: 1, da: false }],
+  w96829150: [{ c: "#a85a4f", t: "#cfc0a6", n: 4, f: 2, base: 5.4, hs: [1.1, 0.95], pil: "#c4b394", pw: 0.3, lines: [0, 1], b: "#b3a990", rail: 1, sh: "ball", shs: [2.0, 5.7, 9.3, 13], onc: "#6f6759", ww: 1.6, tall: 0.88, k: 4, gw: 0.42, gy: 1.4, door: 1, st: 2, dc: "#6d3a30", gs: "#d8d4c8" }, { c: "#a85a4f", t: "#cfc0a6", n: 3, f: 2, base: 5.4, hs: [1.1, 0.95], pil: "#c4b394", pw: 0.2, pils: [], lines: [0, 1], b: "#b3a990", g: "attic", gwin: [[0.12, 2, 0.9, 1.2]], ww: 1.6, tall: 0.88, gy: 1.4, k: 3, door: 9, on: "ball" }],
+  w96829153: [{ brick: 1, back: "#b98a7a" }, { c: "#a85a4f", t: "#cfc0a6", n: 3, f: 2, base: 5.4, hs: [1.1, 0.95], pil: "#c4b394", pw: 0.2, pils: [], lines: [0, 1], b: "#b3a990", g: "attic", gwin: [[0.12, 2, 0.9, 1.2]], ww: 1.6, tall: 0.88, gy: 1.4, k: 3, door: 9, on: "ball" }, { c: "#a85a4f", t: "#cfc0a6", n: 1, f: 2, base: 5.4, hs: [1.1, 0.95], pil: "#c4b394", pw: 0.3, lines: [0, 1], b: "#b3a990", rail: 1, sh: "ball", shs: [0.5, 4], onc: "#6f6759", ww: 1.6, tall: 0.88, k: 1, gw: 0.4, gy: 1.4, door: 9 }],
+  w96610990: [{ c: "#cfd0c7", t: "#dad5c6", n: 2, f: 3, base: 4.5, E: 16, g: "bell", gwin: [[0.08, 1, 0.85, 1.3]], sgraf: "#c3bd9f", panel: "#c6c09f", ww: 1.25, tall: 0.78, co: "#dcd8cb", b: "#8b949b" }, { c: "#b5a1a9", t: "#d3cbbb", n: 2, f: 3, base: 4.5, E: 15.7, g: "flat", co: "#d2c9ba", gc: "#b5a1a9", gwin: [[0.12, 3, 0.62, 1.45, "arcade"]], gstep: 0.82, ww: 1.15, tall: 0.78, m: 0.25, b: "#7f8892", da: false }],
   w96829121: [{ c: "#b3a27c", t: "#d9ceb0", n: 4, f: 4, base: 5.6, gy: 1, gw: 0.55, lines: [0, 1, 2, 3], frieze: "#c2b38f", friezes: [1, 2, 3], ww: 1.2, rail: 1, sh: "statue", shk: 0.7, crown: "line", k: 5, door: 2, onc: "#a89a7c" }],
   w96829119: [{ c: "#a7a294", t: "#cdc7b6", n: 4, f: 3, base: 6.2, gy: 1, gw: 0.5, lines: [0, 1, 2], frieze: "#b6b0a0", friezes: [1, 2], med: "#c4beae", meds: [1], ww: 1.25, rail: 1, crown: "curve", k: 5, door: 2, sh: "ball" }],
   w96829118: [{ c: "#5f4a3f", t: "#b3a489", n: 3, f: 4, lines: [1, 2, 3], pil: "#75604f", g: "scroll", gwin: [[0.05, 2, 1, 1.4], [0.4, 1, 0.9, 1.1]], on: "statue", sh: "spike", onc: "#4e463d", ww: 1.5, k: 3, crown: "line", hs: [1.2, 1.1, 0.95, 0.8] }],
@@ -268,8 +279,29 @@ function gothic(m) {
   return f.out;
 }
 
+/** The brick front between the post office's gabled wing and the next house: one tall group of windows, a carved panel and an oval window. */
+function brick(m) {
+  const f = front(m), W = f.w, mid = W / 2, B = "#a9553d", S = "#c2b493", P = "#8d8061", E = m.top;
+  f.box(0, W, 0, E, 0, B, -0.36); f.box(0, W, 0, 0.7, 0.08, S);
+  for (const y of [4.9, 7.5, 9.7, 12.7]) f.box(0, W, y, y + 0.22, 0.04, S);
+  f.box(0, W, E - 0.35, E, 0.45, S); f.box(0, W, E - 0.55, E - 0.35, 0.25, shade(S, 0.9));
+  // The ground-floor window with its stone bars, and a door beside it
+  f.box(mid - 1.35, mid + 1.35, 0.7, 4.7, 0.1, S); for (const k of [-1, 0, 1]) for (const [p, q] of [[0.95, 3.1], [3.3, 4.5]]) f.box(mid + k * 0.84 - 0.34, mid + k * 0.84 + 0.34, p, q, 0.13, PANE, -0.3, { windows: "glass" });
+  // The carved panel
+  f.box(mid - 1.25, mid + 1.25, 5.3, 7.4, 0.12, S); f.box(mid - 1.4, mid + 1.4, 5.15, 5.3, 0.24, S); f.box(mid - 1.4, mid + 1.4, 7.4, 7.56, 0.24, S);
+  for (const k of [-1, 0, 1]) { f.box(mid + k * 0.8 - 0.32, mid + k * 0.8 + 0.32, 5.45, 7.25, 0.15, P); for (const [y, r] of [[5.8, 0.2], [6.35, 0.26], [6.95, 0.18]]) f.disc(mid + k * 0.8, y, r, 0.2, shade(S, 0.95), 0); }
+  // A pair of tall arched windows under one arch with gilded leaves
+  f.shape(mid, [[1.25, 7.56], [1.25, 10.8], [1.1, 11.5], [0.75, 12.05], [0.1, 12.3]], 0.1, -0.3, S); f.shape(mid, [[1.0, 10.9], [0.88, 11.4], [0.55, 11.85], [0.1, 12]], 0.13, -0.3, "#6f5a36");
+  for (const k of [-1, 1]) f.shape(mid + k * 0.5, [[0.38, 7.75], [0.38, 10.6], [0.27, 10.86], [0.05, 10.98]], 0.15, -0.3, PANE);
+  for (const [u, y] of [[-0.62, 11.2], [-0.3, 11.6], [0, 11.35], [0.3, 11.6], [0.62, 11.2]]) f.disc(mid + u, y, 0.15, 0.2, GOLD, 0);
+  const oval = (rx, ry, d, wall) => { for (let i = 0; i < 12; i++) { const y = -ry + (ry * (i + 0.5)) / 6, x = rx * sqrt(1 - (y / ry) ** 2); f.box(mid - x, mid + x, 14.2 + y - ry / 12, 14.2 + y + ry / 12, d, wall); } }; oval(0.82, 1.12, 0.1, S); oval(0.58, 0.84, 0.13, PANE); for (const [u, y] of [[0, 15.42], [0, 12.98], [0.9, 14.2], [-0.9, 14.2]]) f.disc(mid + u, y, 0.1, 0.24, GOLD, 0);
+  return f.out;
+}
+/** What stands behind the front and its body, as plain pieces measured in the scan. */
+const behind = (m, wall, tile) => (m.rear ?? []).map((q) => ({ outline: q.ring.map(geo), top: q.top, windows: "separate", wall, roofColor: tile, ...(q.rise && { roof: "slope", roofHeight: q.rise, slopeToward: q.to }) }));
+
 const DATA = JSON.parse(readFileSync(new URL("gdansk-houses.json", import.meta.url), "utf8")), units = Map.groupBy(DATA, (u) => u.id), asked = process.argv.slice(2);
-const NAMES = { w96755207: "Uphagen's House", w60064079: "Lion's Castle", w96829125: "Schumann's House", w96829121: "Ferber's House", w96829119: "Czirenberg's House", w304916679: "Van Kempen's House", w96744305: "Sień Gdańska", w96829150: "Main Post Office" };
+const NAMES = { w96755207: "Uphagen's House", w60064079: "Lion's Castle", w96829125: "Schumann's House", w96829121: "Ferber's House", w96829119: "Czirenberg's House", w304916679: "Van Kempen's House", w96744305: "Sień Gdańska", w96829150: "Main Post Office", w96829153: "Main Post Office, east wing" };
 /** Fronts of an outline from left to right, each with its own piece of the measured top. */
 function fronts(list, specs) {
   const [first, last] = [list[0], list.at(-1)], total = hypot(last.b[0] - first.a[0], last.b[1] - first.a[1]), top = list.flatMap((m) => m.front.map((y, i) => [hypot(m.a[0] - first.a[0], m.a[1] - first.a[1]) + 0.25 + i * 0.5, y]));
@@ -285,8 +317,8 @@ for (const [id, list] of units) {
   const run = [0, 1].map((i) => list[0].b[i] - list[0].a[i]); list.sort((p, q) => (p.a[0] - q.a[0]) * run[0] + (p.a[1] - q.a[1]) * run[1]);
   const specs = HOUSES[id]; if (!specs || (asked.length && !asked.includes(id))) continue;
   const pairs = fronts(list, specs), sections = [];
-  for (const [i, m] of list.entries()) { const s = specs.some((q) => q.w) ? pairs.find(([p]) => p.top && p.id === m.id)[1] : specs[i]; sections.push(...body(m, { back: s.gothic ? "#a5533e" : shade(s.c, 0.96), roof: s.roof ?? TILE })); }
-  for (const [m, s] of pairs) sections.push(...(s.gothic ? gothic(m) : face({ ...m, top: s.top ?? m.top }, s)));
+  for (const [i, m] of list.entries()) { const s = specs.some((q) => q.w) ? pairs.find(([p]) => p.top && p.id === m.id)[1] : specs[i]; sections.push(...body(m, { back: s.gothic || s.brick ? "#a5533e" : shade(s.c, 0.96), roof: s.roof ?? TILE }), ...behind(m, s.back ?? "#c0a58f", TILE)); }
+  for (const [m, s] of pairs) sections.push(...(s.gothic ? gothic(m) : s.brick ? brick(m) : face({ ...m, top: s.top ?? m.top }, s)));
   const no = list[0].no, tallest = max(...sections.map((q) => q.top)), typical = specs.some((s) => s.x), name = NAMES[id] ?? `${list[0].at > 335 ? "Długi Targ" : "Długa"} ${no || "house"}`, out = { id, name, by: BY, shapeSources: [`https://www.openstreetmap.org/way/${id.slice(1)}`, LASER, `${COMMONS}${list[0].at > 335 ? "Długi_Targ_Square_in_Gdańsk" : "Długa_Street_in_Gdańsk"}`], notes: `Drawn by site/scripts/art/gdansk-houses.mjs. The plan is OpenStreetMap's. Roofs, gutters and the height and width of the gables are measured in GUGiK's open surface model (0.5 m, flown in 2024). Colors, windows, doors and the kind of gable are drawn by eye from open photos on Wikimedia Commons, with ornament simplified. ${typical ? "Some fronts here were too small in the photos, so their windows and gables are typical for the street. " : ""}The back is plain and typical.` };
   const head = JSON.stringify(out, null, 2);
   writeFileSync(`${PLACE}/buildings/${id}.json`, `${head.slice(0, -2)},\n  "sections": [\n${sections.map((q) => `    ${JSON.stringify(q)}`).join(",\n")}\n  ]\n}\n`);

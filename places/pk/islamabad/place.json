@@ -1,0 +1,218 @@
+{
+  "id": "pk/islamabad",
+  "name": "Islamabad",
+  "region": "Islamabad Capital Territory",
+  "country": "Pakistan",
+  "names": {
+    "zh": {
+      "name": "伊斯兰堡",
+      "region": "伊斯兰堡联邦首都区"
+    },
+    "es": {
+      "name": "Islamabad"
+    },
+    "fr": {
+      "name": "Islamabad",
+      "region": "Territoire fédéral d'Islamabad"
+    },
+    "ja": {
+      "name": "イスラマバード",
+      "region": "イスラーマーバード首都圏"
+    },
+    "de": {
+      "name": "Islamabad",
+      "region": "Hauptstadtterritorium Islamabad"
+    },
+    "pt": {
+      "name": "Islamabad"
+    },
+    "it": {
+      "name": "Islamabad",
+      "region": "Territorio della capitale Islamabad"
+    },
+    "ko": {
+      "name": "이슬라마바드",
+      "region": "이슬라마바드 수도권"
+    },
+    "hi": {
+      "name": "इस्लामाबाद"
+    },
+    "pl": {
+      "name": "Islamabad",
+      "region": "Terytorium Stołeczne Islamabadu"
+    },
+    "ru": {
+      "name": "Исламабад",
+      "region": "Федеральная столичная территория"
+    },
+    "he": {
+      "name": "איסלמבד"
+    },
+    "fi": {
+      "name": "Islamabad"
+    },
+    "ar": {
+      "name": "إسلام آباد",
+      "region": "ناحية بايتختي إسلام آباد"
+    },
+    "id": {
+      "name": "Islamabad"
+    },
+    "tr": {
+      "name": "İslamabad"
+    },
+    "vi": {
+      "name": "Islamabad"
+    },
+    "ne": {
+      "name": "इस्लामाबाद"
+    },
+    "th": {
+      "name": "อิสลามาบัด"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.715,
+    73.065
+  ],
+  "reach": 4000,
+  "population": 1009832,
+  "populationSource": "https://www.openstreetmap.org/node/316440978",
+  "qualifies": "Islamabad has about 1,009,832 people.",
+  "osm": "node/316440978",
+  "wikidata": "Q1362",
+  "style": "islamabad",
+  "maintainers": [
+    "MoNav26"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9779,
+    "drawn": 9779,
+    "recorded": 10,
+    "floors": 66,
+    "guessed": 9703,
+    "sections": 66,
+    "bridges": 323,
+    "trees": 60011,
+    "mappedTrees": 11,
+    "canopy": 573003
+  },
+  "relief": 400,
+  "built": "2026-12-28",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      33.7297,
+      73.0372
+    ],
+    "facing": 345,
+    "distance": 520,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      33.7279,
+      73.0383
+    ],
+    "facing": 332,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {
+      "id": "r12715128",
+      "name": "Faisal Mosque",
+      "wikidata": "Q500983",
+      "names": {
+        "zh": "费萨尔清真寺",
+        "es": "Mezquita Faisal",
+        "fr": "Mosquée Faisal",
+        "ja": "ファイサル・モスク",
+        "de": "Faisal-Moschee",
+        "pt": "Mesquita Faisal",
+        "it": "Moschea Faysal",
+        "ko": "파이잘 모스크",
+        "hi": "फ़ैसल मस्जिद",
+        "pl": "Meczet Króla Fajsala",
+        "ru": "Мечеть Фейсал",
+        "he": "מסגד המלך פייסל",
+        "ar": "مسجد الملك فيصل",
+        "id": "Masjid Faisal Islamabad",
+        "tr": "Faysal Camii",
+        "vi": "Nhà thờ Hồi giáo Shah Faisal",
+        "ne": "फैसल मस्जिद",
+        "th": "มัสยิดฟัยศ็อล"
+      }
+    },
+    {
+      "id": "w472380420",
+      "name": "The Centaurus",
+      "also": [
+        "w472383522",
+        "w472383521",
+        "w472380415"
+      ],
+      "wikidata": "Q1768749",
+      "names": {
+        "zh": "半人馬座酒店",
+        "fr": "The Centaurus",
+        "de": "The Centaurus",
+        "ko": "센타우루스 이슬라마바드",
+        "ru": "The Centaurus"
+      }
+    },
+    {
+      "id": "w23520214",
+      "name": "Saudi Pak Tower",
+      "wikidata": "Q7427078",
+      "names": {
+        "ru": "Saudi-Pak Tower"
+      }
+    },
+    {
+      "id": "w23511096",
+      "name": "Parliament House",
+      "wikidata": "Q124465787",
+      "names": {
+        "fr": "Bâtiment du Parlement du Pakistan"
+      }
+    },
+    {
+      "id": "w472047473",
+      "name": "Pakistan Monument Museum",
+      "wikidata": "Q86452047",
+      "names": {}
+    }
+  ],
+  "private": [
+    "w1273603293",
+    "w210059240"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "MoNav26",
+      "license": "MIT",
+      "url": "https://en.wikipedia.org/wiki/Pakistan_Monument",
+      "used": "Shape of Pakistan Monument Museum"
+    }
+  ]
+}

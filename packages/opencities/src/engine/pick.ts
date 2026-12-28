@@ -1,11 +1,15 @@
 import * as THREE from "three";
 import type { SceneData } from "./build.ts";
 import { pairs } from "./facades.ts";
-import type { Landmark } from "./data.ts";
+import { fenceOf, FENCE_HEIGHT } from "./fence.mjs";
+import { CONTRIBUTED, type Landmark } from "./data.ts";
+import { ROOF, type Part } from "./parts.ts";
+import type { Rows } from "./squares.ts";
 import { footing, type Ground } from "./hills.ts";
 
 /** An upright solid standing in for a building, for finding what someone tapped. */
-export type Solid = { id: string; ring: THREE.Vector2[]; low: number; high: number; box: THREE.Box3; /** The outline is only roughly right, so there may be gaps inside it. */ rough?: boolean; /** People can be inside it, such as on a bridge's road, and look out. */ open?: boolean; /** Ways through it at street level. */ gates?: Gate[]; /** It only dresses the buildings right behind it, such as a row of drawn fronts, so those get the tap. */ front?: boolean; /** The corners of its triangles, when only the shape itself can be tapped. */ shape?: Float32Array };
+export type Solid = { id: string; ring: THREE.Vector2[]; low: number; high: number; box: THREE.Box3; /** Original rows for street trim on ordinary buildings only. */ flat?: Rows["b"][number]; mansard?: { part: Part; group: RoofGroup }; /** A construction site, or its fence at street level. */ site?: boolean; /** The outline is only roughly right, so there may be gaps inside it. */ rough?: boolean; /** People can be inside it, such as on a bridge's road, and look out. */ open?: boolean; /** Ways through it at street level. */ gates?: Gate[]; /** It only dresses the buildings right behind it, such as a row of drawn fronts, so those get the tap. */ front?: boolean; /** The corners of its triangles, when only the shape itself can be tapped. */ shape?: Float32Array };
+type RoofGroup = { foot: number; sum: number; count: number; height: number };
 /** A straight way through a building, in meters: from a to b, half its width, and the height of its ceiling. */
 export type Gate = { ax: number; az: number; bx: number; bz: number; half: number; top: number };
 
@@ -30,18 +34,52 @@ const hull = (points: THREE.Vector2[]) => {
 };
 
 /** Only buildings with a map id can be tapped. `all` adds the others, which still stop people who walk. */
-export function solidsOf(data: SceneData, ground: Ground, all = false): Solid[] {
+export function solidsOf(data: SceneData, ground: Ground, all = false, street?: { flat: Rows["b"]; ordinary: (id: string | 0) => boolean }): Solid[] {
   const out: Solid[] = [];
-  const add = (id: string | 0, ring: THREE.Vector2[], low: number, high: number, rough?: boolean, gates?: Gate[], shape?: Float32Array, front?: boolean) => {
+  const add = (id: string | 0, ring: THREE.Vector2[], low: number, high: number, rough?: boolean, gates?: Gate[], shape?: Float32Array, front?: boolean, site?: boolean) => {
     if ((!id && !all) || ring.length < 3) return;
     const box = new THREE.Box3();
     for (const p of ring) box.expandByPoint(new THREE.Vector3(p.x, low, -p.y));
     box.max.y = high;
-    out.push({ id: id || "", ring, low, high, box, rough, ...(gates && { gates }), ...(shape && { shape }), ...(front && { front }) });
+    const solid: Solid = { id: id || "", ring, low, high, box, rough, ...(site && { site }), ...(gates && { gates }), ...(shape && { shape }), ...(front && { front }) };
+    out.push(solid);
+    return solid;
   };
-  for (const [id, height, ...flat] of data.buildings) { const ring = pairs(flat), { foot, rise } = footing(ground, ring); add(id, ring, foot, foot + rise + height / 2); }
-  for (const p of data.parts ?? []) { const ring = pairs(p.slice(10) as number[]), { foot, rise } = footing(ground, ring); add(p[9], ring, foot + (p[1] ? p[1] / 2 + rise : 0), foot + rise + p[0] / 2); }
+  for (const [i, [id, height, ...flat]] of data.buildings.entries()) {
+    const ring = pairs(flat), { foot, rise } = footing(ground, ring);
+    const solid = add(id, ring, foot, foot + rise + height / 2);
+    // listed() puts the original flat roofs first, before the ones given a pitched roof.
+    const row = street?.flat[i];
+    if (solid && row && row[0] < (data.joinedFrom ?? Infinity) && street.ordinary(id)) solid.flat = row;
+  }
+  // partGeometry uses the lowest corner and the mean across the whole group, not each collision solid.
+  const groups = new Map<number, RoofGroup>();
+  if (street) for (const p of data.parts ?? []) {
+    if (p[2] === ROOF.mansard && p[8] < CONTRIBUTED && street.ordinary(p[9])) groups.set(p[8], { foot: Infinity, sum: 0, count: 0, height: 0 });
+  }
+  for (const p of data.parts ?? []) {
+    const ring = pairs(p.slice(10) as number[]), { foot, rise } = footing(ground, ring);
+    const solid = add(p[9], ring, foot + (p[1] ? p[1] / 2 + rise : 0), foot + rise + p[0] / 2);
+    const group = groups.get(p[8]);
+    if (!group) continue;
+    group.foot = Math.min(group.foot, foot);
+    group.sum += (foot + rise) * ring.length;
+    group.count += ring.length;
+    group.height = Math.max(group.height, p[0] / 2);
+    if (solid && p[2] === ROOF.mansard && street?.ordinary(p[9])) solid.mansard = { part: p, group };
+  }
   for (const m of data.models ?? []) {
+    if (all && m.site) {
+      for (const { count, at, gate } of fenceOf(m.site.map(([x, y]) => [x / 2, y / 2]))) {
+        for (const [from, to] of gate < 0 ? [[0, count]] : [[0, gate], [gate + 1, count]]) {
+          const a = new THREE.Vector2(...at(from)), b = new THREE.Vector2(...at(to)), side = new THREE.Vector2(a.y - b.y, b.x - a.x).setLength(0.25);
+          const levels: number[] = [];
+          for (let j = from * 10; j <= to * 10; j++) { const [x, y] = at(j / 10); levels.push(ground(x, -y)); }
+          add(m.id ?? 0, [a.clone().sub(side), b.clone().sub(side), b.add(side), a.add(side)], Math.min(...levels), Math.max(...levels) + FENCE_HEIGHT, undefined, undefined, undefined, undefined, true);
+        }
+      }
+      continue;
+    }
     // People walk along the road of a bridge, through its towers.
     if (all ? m.open : !m.id) continue;
     if (m.houses) {
@@ -51,7 +89,7 @@ export function solidsOf(data: SceneData, ground: Ground, all = false): Solid[] 
     const sum = [0, 0, 0], points: THREE.Vector2[] = [], ups: number[] = [];
     let high = 0, low = m.foot / 10;
     for (let i = 0; i < m.corners.length; i += 3) { for (const j of [0, 1, 2]) sum[j] += m.corners[i + j]; points.push(new THREE.Vector2(sum[0] / 10, sum[2] / 10)); ups.push(sum[1] / 10); high = Math.max(high, sum[1] / 10); low = Math.min(low, sum[1] / 10); }
-    add(m.id ?? 0, hull(points), low, high, true, m.gates?.map(([w, h, ax, ay, bx, by]) => ({ ax: ax / 10, az: -ay / 10, bx: bx / 10, bz: -by / 10, half: w / 20, top: (m.foot + h) / 10 })), m.hollow && !all ? new Float32Array(m.faces.flatMap(([, , ...c]) => c.flatMap((v) => [points[v].x, ups[v], -points[v].y]))) : undefined, Boolean(m.hollow && m.open) && !all);
+    add(m.id ?? 0, hull(points), low, high, true, m.gates?.map(([w, h, ax, ay, bx, by]) => ({ ax: ax / 10, az: -ay / 10, bx: bx / 10, bz: -by / 10, half: w / 20, top: (m.foot + h) / 10 })), m.hollow && !all ? new Float32Array(m.faces.flatMap(([, , ...c]) => c.flatMap((v) => [points[v].x, ups[v], -points[v].y]))) : undefined, Boolean(m.hollow && m.open) && !all, Boolean(m.site));
   }
   return out;
 }
@@ -87,6 +125,7 @@ export function pick(ray: THREE.Ray, solids: Solid[], ground?: Ground): Solid | 
       const k = (s.high - o.y) / d.y, x = o.x + d.x * k, y = -(o.z + d.z * k);
       if (k > 0 && holds(s.ring, x, y)) t = Math.min(t, k);
     }
+    if (t < near && s.site && !s.shape && ground && o.y + d.y * t > ground(o.x + d.x * t, o.z + d.z * t) + FENCE_HEIGHT) continue;
     if (t < near && s.shape) t = reach(ray, s.shape);
     // A front stands up to 3 m before the building it dresses, and that building has the page people want.
     if (s.front) t += 3;

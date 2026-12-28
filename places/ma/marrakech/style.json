@@ -1,0 +1,10 @@
+{
+  "about": "Red-ocher and pink earth plaster everywhere, as the city asks for, under flat roof terraces of the same earth.",
+  "walls": ["#cd8f70", "#c68466", "#d69f80", "#bf7d62", "#dcab8d", "#cf9778"],
+  "roofs": ["#cba78d", "#bd9880", "#d6b9a1"],
+  "ground": "#b59a80",
+  "road": "#6d6966",
+  "green": "#66793f",
+  "glass": 0.12,
+  "photo": 0.5
+}

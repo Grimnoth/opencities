@@ -73,7 +73,9 @@ export async function addStreet(folder, say, { extract } = {}) {
       const ways = extract ? readExtract(extract, [filters], edges.map(Number))[0] : await overpass(`[out:json][timeout:180];(${filters.map((f) => f + box + ";").join("")});out body geom;`, { maxAge: RECENT });
       paths = streetPaths(ways, project(place.center), scene.reach * 2);
     }
-    const about = { paths, source: "OpenStreetMap contributors", license: "ODbL", read: today, timeZone: timeZoneAt(lat, lon), raised: Object.fromEntries(Object.entries(raised).filter(([id]) => drawn.has(id))), buried: buried.filter((id) => drawn.has(id)) };
+    // The coarse zone lookup puts Petra across the border in winter.
+    const timeZone = place.id?.startsWith("jo/") ? "Asia/Amman" : timeZoneAt(lat, lon);
+    const about = { paths, source: "OpenStreetMap contributors", license: "ODbL", read: today, timeZone, raised: Object.fromEntries(Object.entries(raised).filter(([id]) => drawn.has(id))), buried: buried.filter((id) => drawn.has(id)) };
     writeFileSync(join(folder, "street.json"), `${JSON.stringify(about).slice(0, -1)},"shops":[\n${shops.map((s) => JSON.stringify(s)).join(",\n")}\n]}\n`);
     const up = Object.keys(about.raised).length;
     say(`Street level: ${shops.length} shops and restaurants, ${shops.filter((s) => s.hours).length} with opening hours, and ${up === 1 ? "1 building that stands" : `${up} buildings that stand`} above the street.`);

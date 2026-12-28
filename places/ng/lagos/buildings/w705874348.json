@@ -1,0 +1,12 @@
+{
+ "id": "w705874348",
+ "name": "Independence House",
+ "by": "armandParser",
+ "facts": {
+  "height": {
+   "value": 103,
+   "source": "https://en.wikipedia.org/wiki/Independence_House",
+   "checked": "2026-12-26"
+  }
+ }
+}

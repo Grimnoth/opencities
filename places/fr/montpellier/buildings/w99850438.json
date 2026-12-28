@@ -1,0 +1,40 @@
+{
+ "id": "w99850438",
+ "name": "Bâtiment 6 (salle 15 et salle 40)",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.650231, 3.8701207],
+    [43.6501277, 3.8701952],
+    [43.6502221, 3.8704619],
+    [43.6503299, 3.8703937]
+   ],
+   "top": 2.9,
+   "wall": "#ddd5c4",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6502176, 3.8704654],
+    [43.6503228, 3.8703951],
+    [43.6502274, 3.8701245],
+    [43.6501222, 3.8701949]
+   ],
+   "top": 3.3,
+   "wall": "#ddd5c4",
+   "windows": "separate"
+  }
+ ]
+}

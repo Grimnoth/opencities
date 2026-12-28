@@ -19,10 +19,10 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 ## Was mit deinem Pull Request passiert
 
 1. **Automatische Prüfungen** kontrollieren Format, Position, Größe und Quellen.
-2. **Ein Mensch** sieht sich das Ergebnis in 3D an.
+2. **Ein Mensch** sieht sich das Ergebnis in 3D an. Kleine Änderungen an einem Ort, etwa ein Gebäude, werden nach bestandener Prüfung automatisch übernommen.
 3. Sobald der Pull Request angenommen ist, erscheint dein Beitrag auf opencities.dev, und dein GitHub-Benutzername kommt auf die Seite der Mitwirkenden.
 
-**Pro Person und Tag prüfen wir höchstens 5 Pull Requests für Städte, 5 für Gebäude und 2 für die ganze App,** damit alle an die Reihe kommen. Du kannst mehr öffnen, der Rest wartet bis zum nächsten Tag. Zur ganzen App zählt, was den Viewer, die Website oder anderen Code ändert, den alle Städte nutzen, auch wenn es mit einer Stadt kommt.
+**Für Städte und Gebäude kannst du so viele Pull Requests öffnen, wie du möchtest.** Für die ganze App prüfen wir höchstens 2 pro Person und Tag, der Rest wartet bis zum nächsten Tag. Zur ganzen App zählt, was den Viewer, die Website oder anderen Code ändert, den alle Städte nutzen, auch wenn es mit einer Stadt kommt.
 
 ## Gute erste Beiträge
 

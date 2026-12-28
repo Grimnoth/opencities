@@ -1,0 +1,129 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-28",
+  "buildings": {
+    "r13328265": {
+      "address": "24B Street 6",
+      "hours": "Mo-Fr 08:00-20:00"
+    },
+    "w1015004520": {
+      "address": "Bhatti Rajput Plaza Ghori Town Main Road, Service road, Gangal East"
+    },
+    "w1015011026": {
+      "address": "Office A-333 2nd Floor, Bhatti Rajput Plaza, Ghori Town main service road, Gangal East"
+    },
+    "w1159278147": {
+      "address": "27-28 Mauve Area, G-9/1"
+    },
+    "w118677867": {
+      "address": "2800 Mandir Street"
+    },
+    "w1257959439": {
+      "address": "12 2A"
+    },
+    "w1262816628": {
+      "address": "22 اسٹریٹ 1"
+    },
+    "w1264751279": {
+      "hours": "Mo-Su 08:00-23:30"
+    },
+    "w1268467411": {
+      "address": "151 اسٹریٹ 4"
+    },
+    "w1282126290": {
+      "address": "Plot 8 Faqir Aipee Road, Sentry market, i-11/3",
+      "hours": "Mo-Fr 09:00-18:00"
+    },
+    "w1436902756": {
+      "address": "21 Street 16"
+    },
+    "w1472620142": {
+      "address": "Plot # 96 Street 4, H-8/1 H 8/1 H-8, Islamabad, Pakistan"
+    },
+    "w1596515627": {
+      "address": "639 Street 70"
+    },
+    "w229954866": {
+      "address": "House # DK-267 Street # 13, Dhoke Kashmirian"
+    },
+    "w23013910": {
+      "address": "Chandni Chowk Main Murree Road"
+    },
+    "w233819057": {
+      "address": "68 Tipu Road"
+    },
+    "w23615388": {
+      "hours": "24/7"
+    },
+    "w260144189": {
+      "address": "I-10/1 Street 16"
+    },
+    "w263744258": {
+      "address": "Chandni Chowk Main Murree Road"
+    },
+    "w264774734": {
+      "hours": "24/7"
+    },
+    "w336786201": {
+      "address": "Plot 16 Street 6"
+    },
+    "w364735078": {
+      "address": "Plot#57 H-11/4"
+    },
+    "w439835000": {
+      "address": "I-10/1 Street 16"
+    },
+    "w455310160": {
+      "hours": "07:00-22:00"
+    },
+    "w486382009": {
+      "hours": "Mo-Fr 08:30-16:30"
+    },
+    "w546514908": {
+      "address": "42 اسٹریٹ 2"
+    },
+    "w546514909": {
+      "address": "43 اسٹریٹ 2"
+    },
+    "w546514910": {
+      "address": "41 اسٹریٹ 2"
+    },
+    "w546514911": {
+      "address": "44 اسٹریٹ 2"
+    },
+    "w546514912": {
+      "address": "45 اسٹریٹ 2"
+    },
+    "w546514913": {
+      "address": "46 اسٹریٹ 2"
+    },
+    "w546514914": {
+      "address": "26 Main Street Jan Colony"
+    },
+    "w546514916": {
+      "address": "27 اسٹریٹ 2"
+    },
+    "w546514917": {
+      "address": "28 اسٹریٹ 2"
+    },
+    "w627584819": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w685384295": {
+      "address": "60-D, Street 7"
+    },
+    "w735200240": {
+      "address": "455C New Ahra road"
+    },
+    "w735233075": {
+      "address": "Old Presidency Mall Road"
+    },
+    "w780155229": {
+      "address": "2 کناٹ روڈ"
+    },
+    "w830247232": {
+      "address": "1 Qubba Masjid Street"
+    }
+  }
+}

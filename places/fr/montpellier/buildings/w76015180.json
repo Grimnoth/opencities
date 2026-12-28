@@ -1,0 +1,92 @@
+{
+ "id": "w76015180",
+ "name": "Bâtiment 31 - UMR Iate",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 8.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6194953, 3.8536078],
+    [43.6194863, 3.8535892],
+    [43.6194908, 3.853583],
+    [43.6194953, 3.8535892],
+    [43.6195268, 3.8535396],
+    [43.61941, 3.8533907],
+    [43.6193067, 3.853552],
+    [43.6192932, 3.8535334],
+    [43.6192573, 3.8535892],
+    [43.6192887, 3.8536264],
+    [43.6193246, 3.8535768],
+    [43.6193606, 3.8536202],
+    [43.6193381, 3.8536574],
+    [43.619392, 3.8537257],
+    [43.6194145, 3.8536822],
+    [43.6194324, 3.8537071]
+   ],
+   "top": 7.2,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6194901, 3.8536031],
+    [43.6194942, 3.8535966],
+    [43.6194373, 3.8535254],
+    [43.6194331, 3.8535316],
+    [43.6193746, 3.8534564],
+    [43.6193064, 3.8535595],
+    [43.6194343, 3.8537197],
+    [43.619502, 3.8536173]
+   ],
+   "top": 8,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6195292, 3.8535515],
+    [43.6194625, 3.8534658],
+    [43.6194291, 3.853515],
+    [43.6194942, 3.8535966],
+    [43.6194924, 3.8536058]
+   ],
+   "top": 7.6,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6194331, 3.8535316],
+    [43.6194373, 3.8535254],
+    [43.6194291, 3.853515],
+    [43.6194625, 3.8534658],
+    [43.6194121, 3.8534011],
+    [43.6193746, 3.8534564]
+   ],
+   "top": 7.8,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6193261, 3.8535842],
+    [43.6192948, 3.853545],
+    [43.6192546, 3.8536059],
+    [43.6192858, 3.853645]
+   ],
+   "top": 8.9,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

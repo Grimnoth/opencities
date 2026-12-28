@@ -1,0 +1,132 @@
+{
+  "id": "w44398188",
+  "name": "Cardiff University - McKenzie House",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 42.2,
+      "source": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+    "https://www.openstreetmap.org/way/44398188"
+  ],
+  "notes": "The levels and their heights are measured from the laser scan of November 2020. The height is that of the highest large roof, without lifts, plant or masts on it. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.484145,
+          -3.166402
+        ],
+        [
+          51.483927,
+          -3.16621
+        ],
+        [
+          51.483733,
+          -3.166039
+        ],
+        [
+          51.483852,
+          -3.165695
+        ],
+        [
+          51.484046,
+          -3.165865
+        ],
+        [
+          51.484039,
+          -3.165886
+        ],
+        [
+          51.484158,
+          -3.165988
+        ],
+        [
+          51.484207,
+          -3.165844
+        ],
+        [
+          51.484212,
+          -3.165848
+        ],
+        [
+          51.484304,
+          -3.16593
+        ],
+        [
+          51.484267,
+          -3.166036
+        ],
+        [
+          51.484223,
+          -3.166168
+        ],
+        [
+          51.484255,
+          -3.166197
+        ],
+        [
+          51.484214,
+          -3.166321
+        ],
+        [
+          51.484181,
+          -3.166292
+        ],
+        [
+          51.484149,
+          -3.166389
+        ]
+      ],
+      "top": 14,
+      "windows": "bands",
+      "wall": "#8f9499",
+      "roofColor": "#8d8f90"
+    },
+    {
+      "outline": [
+        [
+          51.483861,
+          -3.166064
+        ],
+        [
+          51.48393,
+          -3.165861
+        ],
+        [
+          51.483959,
+          -3.165837
+        ],
+        [
+          51.48414,
+          -3.165996
+        ],
+        [
+          51.484166,
+          -3.166069
+        ],
+        [
+          51.484131,
+          -3.166202
+        ],
+        [
+          51.484068,
+          -3.166328
+        ],
+        [
+          51.483895,
+          -3.166175
+        ]
+      ],
+      "base": 14,
+      "top": 42.2,
+      "windows": "bands",
+      "wall": "#bfbab0",
+      "roofColor": "#8d8f90"
+    }
+  ]
+}

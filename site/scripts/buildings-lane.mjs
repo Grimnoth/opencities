@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { cell, must, pictures, REPO, run, withSite } from "./pull-request.mjs";
+import { cell, must, pictures, pool, REPO, run, withSite } from "./pull-request.mjs";
 
 const BUILDING = /^places\/([a-z]{2}\/[a-z0-9-]+)\/buildings\/[a-z]\d+\.json$/;
 /** The buildings in the output of `git diff --raw -z`, or null if anything else changes: another file, a deleted one, a link or a program. */
@@ -57,7 +57,7 @@ export async function reviewBuildings(root, pulls) {
       if (pr.state !== "OPEN") { fail(`It is ${pr.state.toLowerCase()}.`); continue; }
       const merged = await run("git", ["merge", "-q", "--no-ff", "-m", `Test #${pr.number}`, pr.headRefOid], at);
       if (!merged.ok) { await run("git", ["merge", "--abort"], at); fail(`It doesn't merge cleanly:\n${merged.out}`); continue; }
-      const results = await Promise.all([...new Set(pr.files.map((f) => f.place))].map((p) => run("npm", ["run", "-s", "check", "--", `places/${p}`], { cwd: tree, env: { BASE: before, AUTHOR: pr.author.login } })));
+      const results = await pool([...new Set(pr.files.map((f) => f.place))], (p) => run("npm", ["run", "-s", "check", "--", `places/${p}`], { cwd: tree, env: { BASE: before, AUTHOR: pr.author.login } }));
       if (results.some((r) => !r.ok)) { await must("git", ["reset", "-q", "--hard", before], at); fail(results.filter((r) => !r.ok).map((r) => r.out).join("\n")); continue; }
       good.push({ ...pr, look: results.flatMap((r) => r.out.split("\n").filter((l) => /^ {4}!/.test(l)).map((l) => l.trim().slice(2))), works: pr.files.map((f) => { const text = readFileSync(join(tree, f.file), "utf8"); return { ...f, ...JSON.parse(text), closed: closed(text) }; }) });
       console.log(`✓ #${pr.number} ${pr.title}`);

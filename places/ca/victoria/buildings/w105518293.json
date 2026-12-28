@@ -1,0 +1,20 @@
+{
+  "id": "w105518293",
+  "name": "Royal BC Museum",
+  "by": "gdilla",
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/way/105518293","https://commons.wikimedia.org/wiki/File:Royal_British_Columbia_Museum,_Victoria,_British_Columbia_04.jpg","https://commons.wikimedia.org/wiki/File:Main_entrance_to_Royal_British_Columbia_Museum,_Victoria,_British_Columbia_02.jpg"],
+  "notes": "Plain blocks on purpose, because its designers may still be protected by copyright. Heights are read from LidarBC's survey of 2023 at 1 m. Windows and colors are estimated from photos.",
+  "sections": [
+    {"outline":[[48.419273,-123.3676982],[48.4193055,-123.3672187],[48.4201697,-123.3673517],[48.4201372,-123.3678311]],"top":20.2,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"none"},
+    {"outline":[[48.4193188,-123.3676753],[48.4193471,-123.3672577],[48.420138,-123.3673794],[48.4201097,-123.367797]],"base":20.2,"top":23.2,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"none"},
+    {"outline":[[48.4193007,-123.3677432],[48.4193034,-123.3677028],[48.4196922,-123.3677627],[48.4196894,-123.3678031]],"top":19,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"},
+    {"outline":[[48.4196874,-123.3678327],[48.4196922,-123.3677627],[48.4200184,-123.3678129],[48.4200136,-123.3678829]],"top":19,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"},
+    {"outline":[[48.41937,-123.3681731],[48.4193944,-123.3678121],[48.4196411,-123.3678501],[48.4196166,-123.368211]],"top":18.8,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"none"},
+    {"outline":[[48.4196166,-123.368211],[48.4196411,-123.3678501],[48.4196858,-123.3678569],[48.4196613,-123.3682179]],"top":12.5,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"},
+    {"outline":[[48.4196613,-123.3682179],[48.4196874,-123.3678327],[48.4198027,-123.3678504],[48.4197766,-123.3682356]],"top":18.6,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"},
+    {"outline":[[48.4197897,-123.368043],[48.4198008,-123.3678787],[48.419917,-123.3678966],[48.4199058,-123.3680609]],"top":15,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"},
+    {"outline":[[48.4194906,-123.3685659],[48.4195101,-123.3682777],[48.4196808,-123.3683039],[48.4196613,-123.3685921]],"top":37.6,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"},
+    {"outline":[[48.4195709,-123.3682993],[48.4195773,-123.368205],[48.4196971,-123.3682234],[48.4196907,-123.3683177]],"top":42.4,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"none"},
+    {"outline":[[48.4196589,-123.3686272],[48.4196863,-123.3682218],[48.4197382,-123.3682297],[48.4197107,-123.3686351]],"top":7.8,"wall":"#c4bba9","roofColor":"#a9a59b","windows":"bands"}
+  ]
+}

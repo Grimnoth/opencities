@@ -1,0 +1,11 @@
+{
+  "about": "Whitewash and pale plaster under orange clay tiles, with golden limestone cliffs and dusty green pines. Cream, ocher and pale pink stucco and sandstone, some brown brick on newer homes, under flat terraces of red-brown tile.",
+  "walls": ["#dccbaa", "#d3b88c", "#e2d6bf", "#cfae8c", "#d8c3a8", "#c9a28a", "#b58a6a", "#d5cfc2"],
+  "roofs": ["#b08a74", "#a67f6a", "#b9a592", "#a9a59c"],
+  "ground": "#a9a194",
+  "road": "#646468",
+  "green": "#64794a",
+  "tiles": ["#b0694c", "#a5654c", "#b97a5a", "#96604a"],
+  "wild": "#6b7750",
+  "glass": 0.25
+}

@@ -1,0 +1,184 @@
+{
+  "id": "pl/lodz",
+  "name": "Łódź",
+  "region": "Łódź Voivodeship",
+  "country": "Poland",
+  "names": {
+    "zh": {
+      "name": "罗兹",
+      "region": "罗兹省"
+    },
+    "es": {
+      "name": "Lodz",
+      "region": "Voivodato de Łódź"
+    },
+    "fr": {
+      "name": "Łódź",
+      "region": "Voïvodie de Łódź"
+    },
+    "ja": {
+      "name": "ウッチ",
+      "region": "ウッチ県"
+    },
+    "de": {
+      "name": "Lodz",
+      "region": "Woiwodschaft Lodz"
+    },
+    "pt": {
+      "name": "Lódz",
+      "region": "Voivodia de Łódź"
+    },
+    "it": {
+      "name": "Łódź",
+      "region": "voivodato di Łódź"
+    },
+    "ko": {
+      "name": "우치",
+      "region": "우치주"
+    },
+    "hi": {
+      "name": "Łódź",
+      "region": "लौड्ज़ वोईवोडीशिप"
+    },
+    "pl": {
+      "name": "Łódź",
+      "region": "województwo łódzkie"
+    },
+    "ru": {
+      "name": "Лодзь",
+      "region": "Лодзинское воеводство"
+    },
+    "he": {
+      "name": "לודז",
+      "region": "לודז'"
+    },
+    "fi": {
+      "name": "Łódź",
+      "region": "Łódźin voivodikunta"
+    },
+    "ar": {
+      "name": "وودج",
+      "region": "محافظة وودج"
+    },
+    "id": {
+      "name": "Łódź",
+      "region": "Provinsi Łódź"
+    },
+    "tr": {
+      "name": "Łódź",
+      "region": "Łódź Voyvodalığı"
+    },
+    "vi": {
+      "name": "Łódź",
+      "region": "województwo łódzkie"
+    },
+    "ne": {
+      "name": "Łódź",
+      "region": "województwo łódzkie"
+    },
+    "th": {
+      "name": "วุช",
+      "region": "จังหวัดวุช"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.7639,
+    19.4606
+  ],
+  "reach": 3800,
+  "population": 636753,
+  "populationSource": "https://lodz.stat.gov.pl/dane-o-wojewodztwie-lodzkim/",
+  "qualifies": "Łódź had 636,753 residents on 30 June 2026.",
+  "osm": "relation/2413295",
+  "wikidata": "Q580",
+  "style": "city",
+  "maintainers": [
+    "Rabusek"
+  ],
+  "photos": null,
+  "most": 39000,
+  "counts": {
+    "mapped": 35237,
+    "drawn": 35237,
+    "recorded": 26542,
+    "floors": 1610,
+    "guessed": 7085,
+    "sections": 1760,
+    "bridges": 223,
+    "trees": 67997,
+    "mappedTrees": 18056
+  },
+  "relief": 62,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      51.77885,
+      19.45134
+    ],
+    "facing": 325,
+    "distance": 242,
+    "rise": 0.48,
+    "lookUp": 1
+  },
+  "walk": {
+    "at": [
+      51.77874,
+      19.45149
+    ],
+    "facing": 323,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w37550695","name":"Izrael Poznański Palace","wikidata":"Q4578195","names":{"zh":"以色列波茲南斯基宮","es":"Palacio Izrael Poznański","fr":"Palais Izrael Poznański","de":"Izrael-Poznański-Palais","pl":"Pałac Izraela Poznańskiego","vi":"Cung điện Izrael Poznański"}},
+    {"id":"r6791118","name":"Łódź Fabryczna railway station","wikidata":"Q801687","names":{"zh":"羅茲法布利茲納車站","fr":"Łódź Fabryczna","de":"Bahnhof Łódź Fabryczna","pl":"Dworzec Łódź Fabryczna","ru":"Лодзь Фабрична","fi":"Łódź Fabryczna"}},
+    {"id":"w138948038","name":"Herbst Palace","wikidata":"Q4993998","names":{"pl":"Pałac Herbsta","ru":"Вилла Эдварда Хербста"}},
+    {"id":"w175904763","name":"White Factory","wikidata":"Q4574844","names":{"zh":"白工廠","pl":"Biała Fabryka","ru":"Белая фабрика","vi":"Nhà máy White"}},
+    {"id":"w283202330","name":"Łódź Cathedral","wikidata":"Q1140861","names":{"zh":"圣达尼老圣殿总主教座堂","es":"Catedral Basílica de San Estanislao Kostka","fr":"Cathédrale Saint-Stanislas-Kostka","de":"Stanislaus-Kostka-Kathedrale","it":"Cattedrale di Łódź","pl":"Archikatedra św. Stanisława Kostki","ru":"Архикафедральная базилика Станислава Костки","id":"Katedral Łódź"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks and the outlines of the eight landmark models. Individual ways and relations are listed in SOURCES.md."
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Główny Urząd Geodezji i Kartografii (GUGiK), 3D building models LoD1 2024, edited by OpenCities",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/",
+      "used": "Building heights in Łódź where OpenStreetMap lacks a measured height"
+    },
+    {
+      "name": "CityTilt (Mapojazd)",
+      "license": "CC-BY-4.0",
+      "url": "https://citytilt.com/",
+      "used": "Original geometry of eight procedural landmark models, adapted by Rabusek for OpenCities. © 2026 CityTilt (Mapojazd). https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "name": "GUGiK NMPT and NMT",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "used": "Roof profiles and approximate heights relative to local ground for eight landmark models"
+    },
+    {
+      "name": "Łódź Voivodeship",
+      "license": "Factual measurement",
+      "url": "https://www.lodzkie.pl/strona-glowna/aktualnosci/lodzkie-zachwyca-gotycka-perla-lodzi",
+      "used": "Height of the cathedral spire"
+    },
+    {
+      "name": "Wikidata contributors",
+      "license": "CC0-1.0",
+      "url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+      "used": "Names and identifiers of the tour landmarks"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+ "id": "w1097511233",
+ "name": "Skottgränd 5",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511233",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3247088,
+     18.0744262
+    ],
+    [
+     59.3247088,
+     18.0745319
+    ],
+    [
+     59.3247043,
+     18.0745583
+    ],
+    [
+     59.3247762,
+     18.0745759
+    ],
+    [
+     59.3247807,
+     18.074435
+    ]
+   ],
+   "top": 9.2,
+   "roof": "gable",
+   "roofHeight": 2.7,
+   "wall": "#bc8e81",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3247757,
+     18.0745755
+    ],
+    [
+     59.3247792,
+     18.0745759
+    ],
+    [
+     59.3247837,
+     18.0744357
+    ],
+    [
+     59.3247802,
+     18.0744353
+    ]
+   ],
+   "base": 5.95,
+   "top": 6.48,
+   "wall": "#d4bdad",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247499,
+     18.0745134
+    ],
+    [
+     59.32477,
+     18.0745159
+    ],
+    [
+     59.3247707,
+     18.074493
+    ],
+    [
+     59.3247507,
+     18.0744906
+    ]
+   ],
+   "base": 6.8,
+   "top": 8.6,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247435,
+     18.0744839
+    ],
+    [
+     59.3247425,
+     18.0744986
+    ],
+    [
+     59.3247559,
+     18.0745019
+    ],
+    [
+     59.3247568,
+     18.0744872
+    ]
+   ],
+   "base": 7.58,
+   "top": 10.3,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

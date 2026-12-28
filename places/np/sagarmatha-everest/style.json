@@ -1,0 +1,14 @@
+{
+  "about": "Gray stone lodges with blue, green and rust metal roofs, on brown and gray moraine under dark rock and snow.",
+  "walls": ["#8f897f", "#a39c90", "#7d776e", "#b5aea1", "#94836f", "#c4beb2"],
+  "roofs": ["#5f7f96", "#6c8a76", "#8d8f90"],
+  "ground": "#8d8479",
+  "road": "#a59a8a",
+  "green": "#7c7a58",
+  "tiles": ["#4f7391", "#5d8570", "#8c5a48", "#7f8487"],
+  "wild": "#a9a7a4",
+  "conifers": true,
+  "country": true,
+  "rock": "#6f675d",
+  "clear": 30000
+}

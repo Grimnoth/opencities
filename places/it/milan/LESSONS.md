@@ -1,0 +1,9 @@
+# Lessons from Milan
+
+- **Where the heights come from.** The city offers its own topographic database (2012 and 2020, CC BY), but its server refused our downloads with an error 403. The region's database holds the same survey, and its map server answers any box. A volume's height ends at the gutter, and a volume over a passage gives only its own height, so `volumesOf` in `builder/lombardy.mjs` counts it from the ground under its neighbors.
+- **The survey is from 2020, and the edges are older.** The towns around the city were surveyed between 2007 and 2021. A tower that was being built then is far too low: Torre Unipol had 67 m instead of 125.6 m, so `buildings/w754871211.json` draws it. Gioia 22 still stops at 110 m of its 121.4 m. Compare every tower finished after 2019 with a published height.
+- **The region's other data has other terms.** Some of it is for non-commercial use only, and we found no open license for its aerial photos and its 5 m ground model. So the ground has no photo, and its colors are the map's. Read the license of each dataset, not of the portal.
+- **Roofs.** The survey says which parts of a roof slope, not what covers them. Buildings with mostly sloping roofs get clay tiles, and wide halls stay flat, because their slopes are mostly metal or cement.
+- **Two landmarks aren't buildings on the map.** The Galleria is tagged as a roof, and San Siro as a stadium without a building, so the builder draws neither and a tap finds nothing. Both are models with `--at`, and get their names in `facts.json` that way. San Siro's stands, towers and beams are 33 separate pieces on the map, all listed in `replaces`.
+- **The one hill is real.** The ground falls gently from north to south. Monte Stella, in the northwest, stands about 40 m above it.
+- **The map was read from OpenStreetMap France's extract of Lombardy,** because Geofabrik refused the connection. It is the same map data. Use `--extract` with either.

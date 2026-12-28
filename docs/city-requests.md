@@ -4,7 +4,7 @@ Someone who searches for a city that isn't on the map can ask for one email on t
 
 ## What happens
 
-1. The search doesn't find a city, but the list of the world's cities knows it. One line offers an email
+1. The search doesn't find a city, but the list of the world's cities knows it. Beside "Build it", the button "Add to Wish List" opens the email field, which offers an email
 2. The first email asks to confirm. Until then nothing else is sent
 3. The site looks for cities that went live, at most once an hour, when someone opens the search or the Contribute page. A daily job does the same, so old addresses are deleted even when nobody visits. It opens the city's page and its map first, and writes only when both answer
 4. After that email the address is deleted from our list. Unconfirmed addresses are deleted after 7 days
@@ -22,7 +22,7 @@ Once a day, by New York time, the first round also sends PostHog one event, `ema
 | The words and look of the emails | `site/src/lib/mail.ts`, and `mail.` in `site/src/i18n` |
 | The form and the most wanted cities | `site/src/components/wish.tsx` |
 | The page that the emails lead to | `site/src/app/wish` |
-| The world's cities, from Natural Earth (public domain) | `site/assets/cities`, made by `site/scripts/world-cities.mjs` |
+| The world's cities, from Natural Earth (public domain), with the large ones and well-known towns it lacks, and other names, from Wikidata (CC0) | `site/assets/cities`, made by `site/scripts/world-cities.mjs` |
 
 ## What to keep
 

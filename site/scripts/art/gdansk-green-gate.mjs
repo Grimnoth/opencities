@@ -8,6 +8,8 @@ import { masonry } from "./masonry.mjs";
 const { PI, cos, max, min, sin } = Math;
 const BRICK = "brick #a5614b", DEEP = "brick #8a4c3b", STONE = "stone #a99e89", LIGHT = "stone #bdb29d", DARK = "stone #7c7566", FRAME = "paint #8f9b8d", GLASS = "glass #5b7687", TILE = "slate #a8462f", INSIDE = "paint #8f8d88", STATUE = "stone #7b7467", IRON = "metal #2b2a2a";
 export const GATE = { u: 12.5, v: 4, turn: 67.8 };
+/** The two ends of the way through each of the four arches, 1 m outside the walls, as [along, across]. */
+export const WAYS = [4.8, 10.35, 15.85, 21.5].map((u) => [[u, -5.9], [u, 7.5]]);
 
 export async function greenGate() {
   const k = masonry(), { s } = k, w = walls(k), { wall, flat, block } = w, p = parts(k, w);
@@ -62,6 +64,9 @@ export async function greenGate() {
   };
   const xr = (u) => u - U0, xs = (u) => U1 - u; await front(river, xr, U0, U1); await front(square, xs, W1, U1);
   const SIDE = [3.25, 1.65], CENTRE = [6, 3.05, 1.65], TS = [EAVE, HIGH, 21.05], TC = [EAVE, HIGH, 21.1, 23.5]; await gable(river, xr(-1.6), SIDE, TS, 0); await gable(river, xr(13.1), CENTRE, TC, 0, { shoulders: true }); await gable(river, xr(26.7), SIDE, TS, 0); await gable(square, xs(13.1), CENTRE, TC, 180, { shoulders: true }); await gable(square, xs(26.7), SIDE, TS, 180);
+
+  // The map's ground falls 3 m from the square to the river here, much more than the real one, so the piers go on down below the street.
+  { const cut = [U0, ...arches.flatMap((u) => [u - 1.775, u + 1.775]), U1], low = (a, b, c, d) => s.skin(STONE, [-3.4, 0.14].map((y) => [P(a, y, c), P(b, y, c), P(b, y, d), P(a, y, d)])); for (let i = 0; i < cut.length; i += 2) low(cut[i], cut[i + 1], V0 - 0.16, V1 + 0.16); low(W0 - 0.12, W1 + 0.12, V1, WV + 0.12); }
 
   // The passages, open from side to side
   for (const u of arches) { const ring = p.arch(xr(u), 3.55, 0, 4.75, 0.82, 16), deep = V1 - V0; ring.forEach((a, i) => { if (!i) return; const b = ring[(i + 1) % ring.length]; s.quad(INSIDE, river.at(...a, 0), river.at(...a, -deep), river.at(...b, -deep), river.at(...b, 0)); }); }

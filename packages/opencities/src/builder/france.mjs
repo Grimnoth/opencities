@@ -15,13 +15,19 @@ const N = Math.log(wide(44 * RAD) / wide(49 * RAD)) / (iso(49 * RAD) - iso(44 * 
 export const lambert93 = (lat, lon) => { const r = C * Math.exp(-N * iso(lat * RAD)), turn = N * (lon - 3) * RAD; return [700000 + r * Math.sin(turn), 6600000 + TOP - r * Math.cos(turn)]; };
 
 /** The bare ground inside a box of [south, west, north, east], as a function of latitude and longitude. The middle of nine spots 4 m apart, and undefined where the scan has nothing. */
-export async function franceGround([s, w, n, e], say = () => {}) {
-  const CELL = 4, SIZE = 1000, WIDE = CELL * SIZE, corners = [[s, w], [s, e], [n, w], [n, e], [(s + n) / 2, w], [(s + n) / 2, e], [s, (w + e) / 2], [n, (w + e) / 2]].map((q) => lambert93(...q)), [x0, y0, x1, y1] = boxOf(corners), tiles = new Map(), wanted = [];
+export const franceGround = (box, say) => laser(box, "MNT", 4, say);
+/** The same for what the scan saw from above, such as the road of a bridge: the middle of nine spots 2 m apart. */
+export const franceSurface = (box, say) => laser(box, "MNS", 2, say);
+/** How high the roads on bridges are, from the same scan, or null where it saw nothing. */
+export const franceBridges = async (box, say) => { const at = await franceSurface(box, say); return (lat, lon) => at(lat, lon) ?? null; };
+
+async function laser([s, w, n, e], model, CELL, say = () => {}) {
+  const SIZE = 1000, WIDE = CELL * SIZE, corners = [[s, w], [s, e], [n, w], [n, e], [(s + n) / 2, w], [(s + n) / 2, e], [s, (w + e) / 2], [n, (w + e) / 2]].map((q) => lambert93(...q)), [x0, y0, x1, y1] = boxOf(corners), tiles = new Map(), wanted = [];
   for (let i = Math.floor((x0 - 40) / WIDE); i <= Math.floor((x1 + 40) / WIDE); i++) for (let j = Math.floor((y0 - 40) / WIDE); j <= Math.floor((y1 + 40) / WIDE); j++) wanted.push([i, j]);
-  say(`Reading ${wanted.length} squares of bare ground from France's laser scan...`);
+  say(`Reading ${wanted.length} squares of ${model === "MNT" ? "bare ground" : "rooftops and bridges"} from France's laser scan...`);
   await Promise.all([0, 1, 2].map(async () => {
     for (let t; (t = wanted.pop()); ) {
-      const [i, j] = t, b = await getBytes(`https://data.geopf.fr/wms-r?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93", STYLES: "", CRS: "EPSG:2154", BBOX: [i * WIDE, j * WIDE, (i + 1) * WIDE, (j + 1) * WIDE].join(","), WIDTH: SIZE, HEIGHT: SIZE, FORMAT: "image/x-bil;bits=32" })}`, { timeout: 90_000 });
+      const [i, j] = t, b = await getBytes(`https://data.geopf.fr/wms-r?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `IGNF_LIDAR-HD_${model}_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93`, STYLES: "", CRS: "EPSG:2154", BBOX: [i * WIDE, j * WIDE, (i + 1) * WIDE, (j + 1) * WIDE].join(","), WIDTH: SIZE, HEIGHT: SIZE, FORMAT: "image/x-bil;bits=32" })}`, { timeout: 90_000 });
       if (b.length !== SIZE * SIZE * 4) throw new Error("France's ground heights came back in another form.");
       tiles.set(t.join(), new DataView(b.buffer, b.byteOffset, b.length));
     }

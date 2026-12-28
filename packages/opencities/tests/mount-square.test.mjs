@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
+import { WebGLPrograms } from "three/src/renderers/webgl/WebGLPrograms.js";
 import { buildCity } from "../src/engine/build.ts";
 import { STYLES } from "../src/engine/styles.ts";
 
@@ -65,6 +66,34 @@ test("mounts the same flat pieces as the square steps and counts compact geometr
   city.settle(10);
   assert.deepEqual(geometries.map(count => count()), [1, 1, 1]);
   assert.ok(materials.every(count => count() === 1));
+});
+
+test("plain blocks, painted parts and decks share one warmed program through the fade without padding blocks", async t => {
+  const city = await cityOf(t), before = [...city.scene.children];
+  const square = city.mountSquare(spot, rows, true);
+  const solids = tileMeshes(city, before).filter(mesh => mesh.renderOrder === 10);
+  const programs = WebGLPrograms({
+    ...renderer, shadowMap: { enabled: false }, state: { buffers: { depth: { getReversed: () => false } } },
+  }, { get: () => null }, new Set(), { precision: "highp" }, {}, { numPlanes: 0, numIntersection: 0 });
+  const lights = Object.fromEntries("sun directional point spot spotLightMap rectArea hemi sunShadowMap directionalShadowMap pointShadowMap spotShadowMap".split(" ").map(name => [name, []]));
+  const key = mesh => programs.getProgramCacheKey(programs.getParameters(mesh.material, lights, [], city.scene, mesh, []));
+  const early = city.early.children.filter(mesh => mesh.material.vertexShader === solids[0].material.vertexShader);
+  assert.equal(early.length, 2);
+  const ordinary = key(early.find(mesh => !mesh.material.defines.MODEL));
+  assert.notEqual(key(early.find(mesh => mesh.material.defines.MODEL)), ordinary);
+  const check = () => {
+    for (const mesh of solids) assert.equal(key(mesh), ordinary);
+    assert.deepEqual(solids.map(mesh => mesh.material.uniforms.uPainted.value), [false, true, true]);
+    assert.deepEqual(solids[0].material.defaultAttributeValues.aPaint, [0, 0, 0, 0]);
+    assert.equal(solids[0].geometry.attributes.aPaint, undefined);
+    assert.ok(solids[1].geometry.attributes.aPaint.array.some((v, i) => i % 4 === 3 && v === 255));
+    assert.equal(solids[0].material.uniforms.uSurfacesReady, city.surfaces.uniforms.uSurfacesReady);
+    assert.notEqual(solids[2].material.uniforms.uSurfacesReady, city.surfaces.uniforms.uSurfacesReady);
+  };
+  check();
+  city.settle(10);
+  check();
+  square.dispose();
 });
 
 test("unloads settled geometry without disposing paint used by another square", async t => {

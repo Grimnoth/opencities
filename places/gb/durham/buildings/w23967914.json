@@ -1,0 +1,13 @@
+{
+  "id": "w23967914",
+  "name": "Durham Viaduct",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 30.5,
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1322851",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The source says 100 ft. The shape is in models/durham-viaduct.json."
+}

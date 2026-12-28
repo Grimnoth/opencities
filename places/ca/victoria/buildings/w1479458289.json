@@ -1,0 +1,15 @@
+{
+  "id": "w1479458289",
+  "name": "Hudson Place One",
+  "by": "gdilla",
+  "facts": {"height":{"value":85,"source":"https://www.skyscrapercenter.com/building/hudson-place-one/48270","checked":"2026-12-27"}},
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/way/1479458289"],
+  "notes": "Plain shapes on purpose. Steps in the roof are read from LidarBC's survey of 2023 at 1 m. Windows and colors are guesses.",
+  "sections": [
+    {"outline":[[48.4299113,-123.3631606],[48.4299182,-123.362863],[48.4298733,-123.3628606],[48.4298808,-123.3625359],[48.4301861,-123.3625519],[48.4301716,-123.3631743]],"top":7,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4299252,-123.363141],[48.4299347,-123.3627338],[48.4301573,-123.3627455],[48.4301479,-123.3631528]],"top":73.3,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.429989,-123.3631038],[48.4299975,-123.3627371],[48.4301097,-123.362743],[48.4301012,-123.3631097]],"base":73.3,"top":77.5,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4299988,-123.3630704],[48.4300036,-123.3628607],[48.4300844,-123.3628649],[48.4300796,-123.3630747]],"base":77.5,"top":82,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"none"},
+    {"outline":[[48.4300485,-123.3630595],[48.4300529,-123.36287],[48.4300798,-123.3628715],[48.4300754,-123.3630609]],"base":82,"top":85,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"none"}
+  ]
+}

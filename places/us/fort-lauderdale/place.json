@@ -1,0 +1,434 @@
+{
+  "id": "us/fort-lauderdale",
+  "name": "Fort Lauderdale",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Fort Lauderdale",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Fort Lauderdale",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Fort Lauderdale",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Fort Lauderdale",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Fort Lauderdale",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Fort Lauderdale",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Fort Lauderdale",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Форт-Лодердейл",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Fort Lauderdale",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Fort Lauderdale",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Fort Lauderdale",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Fort Lauderdale",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Fort Lauderdale",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.121,
+    -80.139
+  ],
+  "reach": 4000,
+  "population": 165521,
+  "populationSource": "https://www.openstreetmap.org/relation/117955",
+  "qualifies": "Fort Lauderdale has about 165,521 people.",
+  "osm": "relation/117955",
+  "wikidata": "Q165972",
+  "style": "city",
+  "maintainers": [
+    "unbowedgod"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 30000,
+  "counts": {
+    "mapped": 29576,
+    "drawn": 29576,
+    "recorded": 107,
+    "floors": 220,
+    "guessed": 29249,
+    "sections": 794,
+    "bridges": 239,
+    "trees": 86451,
+    "mappedTrees": 82,
+    "canopy": 27292,
+    "measured": 29446,
+    "notMeasured": 129
+  },
+  "relief": 9,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "landmarks": [
+    {
+      "id": "w276050099",
+      "name": "Bonnet House",
+      "wikidata": "Q4942208",
+      "names": {
+        "es": "Casa Bonnet",
+        "fr": "Bonnet House"
+      }
+    },
+    {
+      "id": "w532105760",
+      "name": "NSU Art Museum Fort Lauderdale",
+      "wikidata": "Q1685139",
+      "names": {
+        "es": "Museo de Arte de Fort Lauderdale",
+        "fr": "Musée d'art de Fort Lauderdale",
+        "ja": "フォートローダーデール美術館",
+        "de": "Museum of Art Fort Lauderdale"
+      }
+    },
+    {
+      "id": "w273267634",
+      "name": "110 Tower",
+      "wikidata": "Q4547263",
+      "names": {}
+    },
+    {
+      "id": "w481296401",
+      "name": "Parker Playhouse",
+      "wikidata": "Q7138360",
+      "names": {}
+    },
+    {
+      "id": "w738981473",
+      "name": "The Classic Gateway Theater",
+      "wikidata": "Q42420860",
+      "names": {
+        "es": "Gateway Theatre",
+        "fr": "Gateway Theatre",
+        "de": "Gateway Theatre"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      26.11785,
+      -80.14165
+    ],
+    "facing": 344,
+    "distance": 1240,
+    "rise": 0.37
+  },
+  "walk": {
+    "at": [
+      26.11951779,
+      -80.14298197
+    ],
+    "facing": 119,
+    "rise": -0.14
+  },
+  "private": [
+    "n13408724671",
+    "w1020306654",
+    "w1022598105",
+    "w1038888901",
+    "w1038888902",
+    "w1038888903",
+    "w1038888905",
+    "w1058089333",
+    "w1065503604",
+    "w1065503944",
+    "w1065503945",
+    "w1065503946",
+    "w1065503947",
+    "w1065503948",
+    "w1065503949",
+    "w1065507195",
+    "w1065507196",
+    "w1065507197",
+    "w1065507198",
+    "w1065507203",
+    "w1065507204",
+    "w1065507205",
+    "w1065507206",
+    "w1065507207",
+    "w1065507211",
+    "w1065507212",
+    "w1065507213",
+    "w1065507692",
+    "w1065926173",
+    "w1066257579",
+    "w1066257584",
+    "w1066257585",
+    "w1066257586",
+    "w1066257587",
+    "w1066257588",
+    "w1085166947",
+    "w1085166949",
+    "w1085168175",
+    "w1085168176",
+    "w1085168177",
+    "w1085169023",
+    "w1085662919",
+    "w1085662920",
+    "w1085662921",
+    "w1085662922",
+    "w1085662923",
+    "w1085662924",
+    "w1085662925",
+    "w1085662927",
+    "w1085668125",
+    "w1085668126",
+    "w1087939604",
+    "w1087939605",
+    "w1087939938",
+    "w1087939939",
+    "w1089581424",
+    "w1101574341",
+    "w1101580712",
+    "w1101580713",
+    "w1101580714",
+    "w1101580715",
+    "w1101581831",
+    "w1101583194",
+    "w1115861773",
+    "w1116135010",
+    "w1147026447",
+    "w1147026449",
+    "w1147033407",
+    "w1147033417",
+    "w1147033420",
+    "w1147033422",
+    "w1188558361",
+    "w1219553274",
+    "w1219553275",
+    "w1252597111",
+    "w1252597112",
+    "w1252597113",
+    "w1252600768",
+    "w1252600769",
+    "w1252600770",
+    "w1252600771",
+    "w1327059245",
+    "w1327059246",
+    "w1327059249",
+    "w1327059255",
+    "w1327059256",
+    "w1327059261",
+    "w1514067013",
+    "w1518716617",
+    "w1518870894",
+    "w1518870896",
+    "w1522616370",
+    "w1544692501",
+    "w1558314036",
+    "w222923519",
+    "w255247231",
+    "w255247259",
+    "w255378857",
+    "w278917946",
+    "w283853675",
+    "w294897883",
+    "w317485655",
+    "w317485657",
+    "w317485658",
+    "w317485665",
+    "w317485669",
+    "w317485670",
+    "w317485671",
+    "w317485672",
+    "w317485673",
+    "w317485679",
+    "w317485681",
+    "w317485685",
+    "w317485690",
+    "w382162108",
+    "w391130352",
+    "w459183096",
+    "w507132771",
+    "w532105735",
+    "w572660712",
+    "w610899945",
+    "w610902881",
+    "w611287277",
+    "w611287279",
+    "w611287281",
+    "w611287284",
+    "w611287286",
+    "w611287302",
+    "w611287339",
+    "w611287340",
+    "w611287341",
+    "w611595692",
+    "w611595702",
+    "w611595704",
+    "w611595705",
+    "w611595707",
+    "w611595711",
+    "w611595713",
+    "w611595718",
+    "w611595722",
+    "w611595725",
+    "w611595726",
+    "w611610859",
+    "w611610861",
+    "w611610862",
+    "w611610869",
+    "w611610886",
+    "w611610888",
+    "w612726321",
+    "w612726354",
+    "w612726355",
+    "w612726356",
+    "w613503810",
+    "w613503811",
+    "w613503816",
+    "w614532696",
+    "w614532733",
+    "w720474182",
+    "w720474184",
+    "w737440119",
+    "w737440125",
+    "w738981463",
+    "w738981464",
+    "w738981467",
+    "w738984366",
+    "w738984367",
+    "w738984372",
+    "w738984373",
+    "w758315409",
+    "w775586002",
+    "w775593670",
+    "w775602575",
+    "w821994532",
+    "w822198796",
+    "w822198804",
+    "w822198805",
+    "w822198808",
+    "w822198809",
+    "w822198810",
+    "w825163561",
+    "w825163563",
+    "w825163564",
+    "w825163565",
+    "w825271279",
+    "w825271280",
+    "w825271281",
+    "w825271282",
+    "w825271283",
+    "w825275852",
+    "w825288005",
+    "w827973273",
+    "w829868928",
+    "w833692347",
+    "w833692362",
+    "w833916697",
+    "w970989033",
+    "w970989165",
+    "w970989166",
+    "w970989305",
+    "w972030249",
+    "w972030281",
+    "w973118759",
+    "w973118773",
+    "w973118782",
+    "w973118949",
+    "w973118955",
+    "w973118963",
+    "w973118973",
+    "w973118984",
+    "w973119849",
+    "w973119850",
+    "w973119851",
+    "w973119853",
+    "w973119855",
+    "w973119860",
+    "w973119862",
+    "w973125106",
+    "w973125115",
+    "w973125126",
+    "w996511289",
+    "w996511602"
+  ]
+}

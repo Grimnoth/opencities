@@ -1,0 +1,45 @@
+{
+ "id": "w76058231",
+ "name": "Institut de recherche pour le développement",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6446436, 3.8649163],
+    [43.6447064, 3.8652264],
+    [43.6447738, 3.8652016],
+    [43.6447783, 3.8652078],
+    [43.6448322, 3.8651892],
+    [43.6448052, 3.8650527],
+    [43.6447154, 3.8648852]
+   ],
+   "top": 3.1,
+   "wall": "#e0d8c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6446855, 3.8651481],
+    [43.6447012, 3.8652267],
+    [43.6448313, 3.8651774],
+    [43.6448063, 3.8650524],
+    [43.6447138, 3.8648866],
+    [43.6446389, 3.864915]
+   ],
+   "top": 3.5,
+   "wall": "#e0d8c8",
+   "windows": "separate"
+  }
+ ]
+}

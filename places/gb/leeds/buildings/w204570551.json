@@ -1,0 +1,135 @@
+{
+ "id": "w204570551",
+ "name": "West Riding House",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 67.1,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/204570551"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated. Lists say 80 m, but the laser found the roof 67 m above the street.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7981115,
+     -1.5463165
+    ],
+    [
+     53.7980984,
+     -1.5458993
+    ],
+    [
+     53.7980962,
+     -1.5458136
+    ],
+    [
+     53.798092,
+     -1.5456709
+    ],
+    [
+     53.7982554,
+     -1.5456235
+    ],
+    [
+     53.7982405,
+     -1.545213
+    ],
+    [
+     53.7981705,
+     -1.5452205
+    ],
+    [
+     53.7979725,
+     -1.5452339
+    ],
+    [
+     53.797433,
+     -1.5452778
+    ],
+    [
+     53.7974338,
+     -1.5454812
+    ],
+    [
+     53.7975335,
+     -1.5459891
+    ],
+    [
+     53.7976564,
+     -1.5462495
+    ],
+    [
+     53.7976948,
+     -1.5463311
+    ],
+    [
+     53.7977914,
+     -1.546331
+    ],
+    [
+     53.798074,
+     -1.5463181
+    ]
+   ],
+   "top": 12.2,
+   "wall": "#b9b4aa",
+   "roofColor": "#8d8b86",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     53.7978253,
+     -1.5455798
+    ],
+    [
+     53.7978192,
+     -1.5453823
+    ],
+    [
+     53.7980255,
+     -1.545364
+    ],
+    [
+     53.7980316,
+     -1.5455614
+    ]
+   ],
+   "top": 67.1,
+   "wall": "#c9ccce",
+   "roofColor": "#85888b",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     53.7975696,
+     -1.5456024
+    ],
+    [
+     53.7975635,
+     -1.545405
+    ],
+    [
+     53.7978192,
+     -1.5453823
+    ],
+    [
+     53.7978253,
+     -1.5455798
+    ]
+   ],
+   "top": 62.8,
+   "wall": "#c9ccce",
+   "roofColor": "#85888b",
+   "windows": "bands"
+  }
+ ]
+}

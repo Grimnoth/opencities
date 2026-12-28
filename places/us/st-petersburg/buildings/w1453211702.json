@@ -1,0 +1,62 @@
+{
+  "id": "w1453211702",
+  "name": "The Nolen",
+  "by": "unbowedgod",
+  "notes": "The 2018 scan predates this tower. Published height of 287 feet rounded to the nearest half meter. Podium follows the live way. Tower setback, podium level and glass color are estimates.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1453211702",
+    "https://stpeterising.squarespace.com/home/inside-the-nolen-a-23-story-luxury-condo-tower-as-it-nears-completion-in-downtown-st-pete",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7762347,
+          -82.6335466
+        ],
+        [
+          27.7762371,
+          -82.6332424
+        ],
+        [
+          27.7757243,
+          -82.6332372
+        ],
+        [
+          27.7757219,
+          -82.6335415
+        ]
+      ],
+      "top": 19,
+      "wall": "#d7d2c8",
+      "windows": "bands",
+      "roofColor": "#afbab5"
+    },
+    {
+      "outline": [
+        [
+          27.7759166,
+          -82.6335277
+        ],
+        [
+          27.7759166,
+          -82.6332536
+        ],
+        [
+          27.7762131,
+          -82.6332536
+        ],
+        [
+          27.7762131,
+          -82.6335277
+        ]
+      ],
+      "top": 87.5,
+      "wall": "#a4bcc8",
+      "windows": "glass",
+      "base": 19,
+      "roofColor": "#d4d6d3"
+    }
+  ]
+}

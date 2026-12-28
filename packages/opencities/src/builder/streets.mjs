@@ -25,9 +25,10 @@ export async function readStreets(folder, { center, reach, access }, read = (q) 
   const ask = (filter) => read(`[out:json][timeout:180][maxsize:1000000000];(${[filter].flat().map((f) => `${f}(${box.map((n) => n.toFixed(5)).join(",")});`).join("")});out body geom;`, filter, box);
   if (!found) {
     // Read here, because the list of cities itself needs this file.
-    const { drawsPaths, surfacePassages } = await import("./records.mjs"), paths = drawsPaths(center), filter = `way["highway"~"^(${Object.keys(ROADS).filter((k) => k !== "access").join("|")})$"]`;
+    const { drawsPaths, measuredPaths, surfacePassages } = await import("./records.mjs"), paths = drawsPaths(center), filter = `way["highway"~"^(${Object.keys(ROADS).filter((k) => k !== "access").join("|")})$"]`;
     const { bridgesIn, CLOSED } = await import("./scene.mjs"), answer = await ask([filter, ...(paths ? crossings : CLOSED)]), streets = paths ? copenhagenWays(answer) : bridgesIn(answer, "city", p);
     surfacePassages(center, streets);
+    measuredPaths(center, streets);
     // The longer private roads of a place that asks for them, such as those of a port or a hospital.
     found = access ? [...streets, ...asAccess(await ask('way["highway"="service"][!"service"][!"tunnel"]'), streets)] : streets;
   }

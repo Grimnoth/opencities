@@ -140,6 +140,16 @@ export function marksTrees({ plant, ground }) {
 /** The roofs of a scan that fills gaps and marks few or none: a marked roof where there is one, otherwise the highest point. */
 export const roofsOf = ({ roof, other }) => roof.map((v, k) => (v === EMPTY ? other[k] : v));
 
+/**
+ * The height of a roof under trees. Leaves are rough, and a roof is even whether it is flat or slopes, so its even points tell its height, and otherwise its lowest ones.
+ * A home is hardly ever taller than it is wide, so whatever is still taller isn't a roof, and gives null. Each point says in its fifth number whether those around it lie in line with it.
+ */
+export function belowTrees(points, size, ground, top) {
+  const most = Math.max(5, Math.sqrt(size) * 0.9), even = points.filter((p) => p[4]), up = (list, q) => ranked(list.map((p) => p[2]).sort((a, b) => a - b), q);
+  if (top - ground <= most || (even.length >= points.length * 0.3 && Math.abs(up(even, 0.55) - top) < CLOSE)) return top;
+  return [...(even.length >= 8 ? [up(even, 0.55)] : []), up(points, 0.2)].find((v) => v - ground >= 2 && v - ground <= most) ?? null;
+}
+
 export async function measure(folder, say = console.log, { scansFor = survey.scansFor, readScan = survey.readScan, canopyFor: photo } = {}) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
@@ -166,6 +176,9 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     hasTrees &&= plants;
     sorted &&= next.sorted || plants;
   }
+  // Loaded here, because the list of cities itself needs this file.
+  const { isWooded } = await import("./records.mjs"), wooded = !sorted && isWooded(center);
+  const evenAt = (k) => [1, n].every((d) => scan.roof[k - d] !== EMPTY && scan.roof[k + d] !== EMPTY && Math.abs(scan.roof[k - d] + scan.roof[k + d] - 2 * scan.roof[k]) <= 3);
   const years = [...new Set(used.map((s) => s.year))].sort((a, b) => b - a).join(" and "), laser = used.length > 1 ? `${years} laser scans` : `${years} laser scan`;
   if (!sorted) say("Where roofs are unmarked, the highest points inside each outline are used.");
   if (!hasTrees) say("Some areas lack tree labels. An infrared photo can help identify trees there.");
@@ -196,7 +209,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     const k = r * n + c, b = homes[label[k] - 1];
     if (!b) continue;
     b.cells++;
-    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3]);
+    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3, wooded && evenAt(k)]);
   }
 
   // The city's own roofs, each given to the building it mostly sits on.
@@ -242,6 +255,10 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     // Dublin's old scan also found building sites, with little more than a fence.
     const up = s ? s.main - b.ground : 0, site = s && found.unsorted && ((b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (tall > 12 && up < tall * 0.5));
     if (!s || since || site) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
+    if (wooded && b.size < 800) {
+      const up = belowTrees(b.got, b.size, b.ground, s.main);
+      if (up !== s.main) { if (up === null) { counts.kept++; set(b.was); } else { counts.scan++; set(up - b.ground); } continue; }
+    }
     counts.scan++;
     const high = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? b.got.filter((p) => p[2] >= s.line) : [];
     // A tree over a low roof isn't a tower. Higher than trees grow, rough points are real, such as a dome of open steel.

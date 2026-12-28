@@ -1,0 +1,106 @@
+{
+ "id": "w178158050",
+ "name": "Velocity Tower",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 67,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/178158050",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence). A published list gives 66 m. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3738118,
+     -1.4780139
+    ],
+    [
+     53.3738484,
+     -1.478138
+    ],
+    [
+     53.3738716,
+     -1.4781759
+    ],
+    [
+     53.3739129,
+     -1.4782038
+    ],
+    [
+     53.3739475,
+     -1.4782121
+    ],
+    [
+     53.3739789,
+     -1.4781794
+    ],
+    [
+     53.3740203,
+     -1.4781568
+    ],
+    [
+     53.3740646,
+     -1.4781369
+    ],
+    [
+     53.3740807,
+     -1.4780865
+    ],
+    [
+     53.3740234,
+     -1.4778854
+    ],
+    [
+     53.3740018,
+     -1.4778563
+    ],
+    [
+     53.3739567,
+     -1.4778971
+    ],
+    [
+     53.373914,
+     -1.4777796
+    ],
+    [
+     53.3737852,
+     -1.4778864
+    ]
+   ],
+   "top": 64.5,
+   "wall": "#b9c0c2",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     53.373891,
+     -1.4779599
+    ],
+    [
+     53.3739555,
+     -1.4779065
+    ],
+    [
+     53.3739833,
+     -1.4780009
+    ],
+    [
+     53.3739189,
+     -1.4780544
+    ]
+   ],
+   "base": 64.5,
+   "top": 67,
+   "wall": "#8f9598",
+   "windows": "none"
+  }
+ ]
+}

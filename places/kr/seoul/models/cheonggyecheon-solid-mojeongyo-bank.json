@@ -1,0 +1,17 @@
+{
+  "id": "cheonggyecheon-solid-mojeongyo-bank",
+  "name": "Cheonggyecheon, Cheonggye Plaza",
+  "building": "r10718843",
+  "by": "andyszy",
+  "at": [
+    37.56915146,
+    126.97887445
+  ],
+  "source": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "partly": true,
+  "replaces": [],
+  "notes": "Walls, water, paths, stairs, fountain and crossings from OpenStreetMap. Heights estimated from the old ground with water 5 m below the street. The cascade, wall split, shore curves, steps, planting, street trees, lane positions beside the stream, colors, bridge piers, widths and thicknesses are estimates. The east cut ends beneath Samilgyo. Drawing: https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/cheonggyecheon.mjs",
+  "corners": [-231,61,-136,0,-1,0,1,0,0,4,1,299,0,-1,0,1,0,0,29,1,-300,0,-1,0,1,0,0,3,1,299,0,-1,0,1,0,0,16,1,-301,0,-1,0,1,0,0,5,1,300,0,-1,0,1,0,0,28,1,-302,0,-1,0,1,0,0,6,1,299,0,-1,0,1,0,0,25,1,-301,0,-1,0,1,0,0,10,1,299,0,-1,0,1,0,0,22,1,-301,0,-1,0,1,0,0,13,1,299,0,-1,0,1,0,0,22,1,-301,0,-1,0,1,0,0,15,1,298,0,-1,0,1,0,0,20,1,-300,0,-1,0,1,0,0,16,1,298,0,-1,0,1,0,0,20,1,-301,0,-1,0,1,0,0,16,1,299,0,-1,0,1,0,0,20,1,-301,0,-1,0,1,0,0,16,1,298,0,-1,0,1,0,0,20,1,-300,0,-1,0,1,0,0,15,1,298,0,-1,0,1,0,0,21,1,-300,0,-1,0,1,0,0,15,1,297,0,-1,0,1,0,0,21,1,-298,0,-1,0,1,0,0,14,1,296,0,-1,0,1,0,0],
+  "faces": [["#aaa9a3","plain",0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77]]
+}

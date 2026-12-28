@@ -1,0 +1,13 @@
+{
+  "id": "w893173136",
+  "name": "West Way Square",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The map says 42 m. The Environment Agency's laser scan of 2022 finds roofs at 20 m."
+}

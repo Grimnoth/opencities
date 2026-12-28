@@ -1,0 +1,18 @@
+{
+  "id": "w115512688",
+  "name": "Qasr al-Bint",
+  "by": "balwahidi",
+  "facts": {
+    "height": {
+      "value": 23,
+      "source": "https://visitpetra.jo/en/Location/84",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/115512688",
+    "https://visitpetra.jo/en/Location/84",
+    "https://commons.wikimedia.org/wiki/File:Qasr_al-Bint_03.jpg"
+  ],
+  "notes": "The official dimensions are 27.90 m by 27.62 m and 23 m high on a 3 m podium. The model raises the podium to 5 m to clear the slope and starts the walls there. The broken wall profile is estimated."
+}

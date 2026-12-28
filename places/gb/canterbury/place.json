@@ -1,0 +1,251 @@
+{
+  "id": "gb/canterbury",
+  "name": "Canterbury",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "Canterbury",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Canterbury",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Cantorbéry",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "Canterbury",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Canterbury",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Canterbury",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Canterbury",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "캔터베리",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Canterbury",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Canterbury",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Кентербери",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Canterbury",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Canterbury",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "كانتربيري",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Canterbury",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Canterbury",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Canterbury",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Canterbury",
+      "region": "England"
+    },
+    "th": {
+      "name": "Canterbury",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.2798,
+    1.0828
+  ],
+  "reach": 4500,
+  "population": 43400,
+  "populationSource": "https://www.openstreetmap.org/node/17916174",
+  "qualifies": "Canterbury has about 43,400 people.",
+  "osm": "node/17916174",
+  "wikidata": "Q29303",
+  "style": "canterbury",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 21971,
+    "drawn": 21971,
+    "recorded": 20464,
+    "floors": 69,
+    "guessed": 1438,
+    "sections": 7443,
+    "bridges": 104,
+    "trees": 67805,
+    "mappedTrees": 67805
+  },
+  "relief": 86,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      51.2798,
+      1.0826
+    ],
+    "facing": 40,
+    "distance": 420,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      51.27919,
+      1.08251
+    ],
+    "facing": 17,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {
+      "id": "w28021345",
+      "name": "Canterbury Cathedral",
+      "names": {
+        "zh": "坎特伯雷座堂",
+        "es": "Catedral de Canterbury",
+        "fr": "Cathédrale de Canterbury",
+        "ja": "カンタベリー大聖堂",
+        "de": "Kathedrale von Canterbury",
+        "pt": "Catedral de Cantuária",
+        "it": "Cattedrale di Canterbury",
+        "ko": "캔터베리 대성당",
+        "hi": "कैंटरबरी कैथेड्रल",
+        "pl": "Katedra w Canterbury",
+        "ru": "Кентерберийский собор",
+        "he": "קתדרלת קנטרברי",
+        "fi": "Canterburyn tuomiokirkko",
+        "ar": "كاتدرائية كانتربري",
+        "id": "Katedral Canterbury",
+        "tr": "Canterbury Katedrali",
+        "vi": "Nhà thờ chính tòa Canterbury",
+        "th": "อาสนวิหารแคนเทอร์เบอรี"
+      }
+    },
+    {
+      "id": "w151490626",
+      "name": "Westgate",
+      "names": {
+        "ru": "Уэстгейт, Кентербери"
+      }
+    },
+    {
+      "id": "w146809186",
+      "name": "St Augustine's Abbey",
+      "wikidata": "Q334303",
+      "names": {
+        "zh": "圣奥古斯丁修道院",
+        "es": "Abadía de San Agustín",
+        "fr": "Abbaye Saint-Augustin de Cantorbéry",
+        "ja": "聖オーガスティン修道院",
+        "de": "Abtei St. Augustinus",
+        "pt": "Abadia de Santo Agostinho",
+        "it": "Abbazia di Sant'Agostino",
+        "hi": "सेंट ऑगस्टीन एबी",
+        "pl": "Opactwo św. Augustyna w Canterbury",
+        "ru": "Аббатство Святого Августина",
+        "he": "מנזר סנט אוגוסטין",
+        "fi": "Pyhän Augustinuksen luostari",
+        "id": "Biara Santo Agustinus",
+        "tr": "St. Augustine Manastırı",
+        "vi": "Tu viện Thánh Augustine",
+        "th": "เซนต์ออกัสตินส์แอบบีย์"
+      }
+    },
+    {
+      "id": "w759626451",
+      "name": "Old Weavers' House"
+    },
+    {
+      "id": "w191475362",
+      "name": "St Martin's Church",
+      "names": {
+        "zh": "圣马丁教堂（坎特伯雷）",
+        "es": "Iglesia de San Martín",
+        "fr": "Église Saint-Martin de Cantorbéry",
+        "ja": "聖マーティン教会",
+        "de": "St Martin’s Church",
+        "pt": "Igreja de São Martinho",
+        "it": "Chiesa di San Martino",
+        "hi": "सेंट मार्टिन चर्च",
+        "ru": "Церковь Святого Мартина",
+        "he": "כנסיית סנט מרטין",
+        "fi": "Pyhän Martinin kirkko",
+        "tr": "St. Martin Kilisesi",
+        "vi": "Nhà thờ thánh Martin"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme 1 m (2019), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2019. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Historic England, National Heritage List for England, edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://historicengland.org.uk/listing/the-list/data-downloads/",
+      "notice": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026",
+      "used": "Where old buildings stand, to paint them as stone, brick or plaster"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme 1 m (2019), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2019. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021 and 2026) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Gardens and farmland that the map doesn't have"
+    }
+  ]
+}

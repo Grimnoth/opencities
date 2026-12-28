@@ -1,0 +1,13 @@
+{
+  "id": "w198471666",
+  "name": "Casa Loma",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 40,
+      "source": "https://ws.geoservices.lrc.gov.on.ca/arcgis5/rest/services/Elevation/Ontario_DSM_LidarDerived/ImageServer/identify?geometry=%7B%22x%22%3A-79.4091028%2C%22y%22%3A43.67804%2C%22spatialReference%22%3A%7B%22wkid%22%3A4326%7D%7D&geometryType=esriGeometryPoint&returnCatalogItems=true&f=pjson",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "Scottish Tower peak at 189.84 m CGVD2013 minus bare-earth elevation 149.94 m at the same point in Ontario GTA 2023 LiDAR. Its 39.90 m height rounds to 40 m."
+}

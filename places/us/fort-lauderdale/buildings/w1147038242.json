@@ -1,0 +1,34 @@
+{
+  "id": "w1147038242",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1147038242/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. Uneven high returns continue into surrounding trees. The estimate follows the few returns near 4 m and the neighboring low buildings.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1161875,
+          -80.1325655
+        ],
+        [
+          26.116291,
+          -80.1325625
+        ],
+        [
+          26.1162927,
+          -80.1326349
+        ],
+        [
+          26.1161892,
+          -80.1326378
+        ]
+      ],
+      "top": 5
+    }
+  ]
+}

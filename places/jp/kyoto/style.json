@@ -1,0 +1,13 @@
+{
+  "about": "Low wooden houses in brown and gray, pale plaster and newer beige tile, under dark gray roof tiles, between green hills.",
+  "walls": ["#d5c9b4", "#9c8268", "#b9ae9d", "#e0d9ca", "#7f6652", "#c4b094", "#aaa399"],
+  "roofs": ["#a3a29d", "#85888a", "#bab7ae"],
+  "ground": "#a29e93",
+  "road": "#606266",
+  "green": "#57743f",
+  "tiles": ["#54595e", "#62676b", "#4a4f55", "#6b6a68"],
+  "wild": "#4f6a3b",
+  "glass": 0.35,
+  "photo": 0.35,
+  "clear": 30000
+}

@@ -1,0 +1,18 @@
+{
+  "id": "w249773065",
+  "name": "East Midwood Jewish Center",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 24.6,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:East_Midwood_Jewish_Center_building_1.JPG",
+    "https://commons.wikimedia.org/wiki/File:East_Midwood_Jewish_Center_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:East_Midwood_Jewish_Center_-_05.jpg"
+  ],
+  "notes": "Photos by David Shankbone, Oleg Yunakov, on Wikimedia Commons (CC BY-SA 3.0, CC BY-SA 4.0). The height is the top of the front in the public laser scan."
+}

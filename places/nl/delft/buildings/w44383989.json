@@ -1,0 +1,106 @@
+{
+  "id": "w44383989",
+  "name": "Aula TU Delft",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 20.9,
+      "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(85311,85471)&subset=y(446388,446548)",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/44383989",
+    "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(85311,85471)&subset=y(446388,446548)",
+    "https://commons.wikimedia.org/wiki/File:Aula_TU_Delft_2018.jpg"
+  ],
+  "sections": [
+    {
+      "outline": [[52.002573, 4.374003], [52.002339, 4.373121], [52.002299, 4.372975], [52.002285, 4.372924], [52.002263, 4.37288], [52.002133, 4.372624], [52.001827, 4.372836], [52.001854, 4.373237], [52.001908, 4.373427], [52.002142, 4.374303], [52.002155, 4.374361], [52.002586, 4.374062]],
+      "base": 6.5,
+      "top": 10,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002348, 4.373274], [52.002268, 4.372953], [52.002124, 4.372676], [52.001859, 4.372865], [52.001886, 4.37323], [52.001971, 4.373544]],
+      "base": 8,
+      "top": 16,
+      "wall": "#8c5f48",
+      "roofColor": "#9aa09f",
+      "windows": "bands"
+    },
+    {
+      "outline": [[52.001886, 4.37323], [52.002155, 4.374244], [52.002537, 4.373982], [52.002268, 4.372953]],
+      "top": 8,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002061, 4.373996], [52.002146, 4.37431], [52.002187, 4.374339], [52.002357, 4.374215], [52.002362, 4.374157], [52.002393, 4.374193], [52.002555, 4.374076], [52.002573, 4.374018], [52.002488, 4.37369]],
+      "base": 8,
+      "top": 18.4,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002524, 4.373661], [52.002411, 4.37323], [52.001908, 4.373588], [52.002025, 4.374018]],
+      "base": 4,
+      "top": 13,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002411, 4.37323], [52.002375, 4.373099], [52.002339, 4.373121], [52.001908, 4.373427], [52.001872, 4.373449], [52.001908, 4.373588]],
+      "top": 7,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002025, 4.374018], [52.002106, 4.374332], [52.002128, 4.374317], [52.002142, 4.374303], [52.002573, 4.374003], [52.002609, 4.373974], [52.002524, 4.373661]],
+      "base": 9,
+      "top": 13,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002236, 4.372975], [52.002137, 4.37277], [52.00189, 4.372945], [52.001913, 4.373208]],
+      "base": 4,
+      "top": 8,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.001971, 4.373544], [52.002029, 4.373777], [52.002016, 4.373828], [52.002061, 4.373996], [52.002488, 4.37369], [52.002443, 4.373522], [52.002411, 4.373515], [52.002348, 4.373274]],
+      "base": 8,
+      "top": 16,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002261, 4.372981], [52.002164, 4.372778], [52.00188, 4.372949], [52.001891, 4.37323]],
+      "base": 4.6,
+      "top": 6.5,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    },
+    {
+      "outline": [[52.002254, 4.373012], [52.002197, 4.372888], [52.001903, 4.373054], [52.001897, 4.37323]],
+      "base": 2.6,
+      "top": 4.6,
+      "wall": "#8a857a",
+      "roofColor": "#9aa09f",
+      "windows": "none"
+    }
+  ],
+  "notes": "The map's own levels in the color of concrete, because its architects have rights to the design. The front hangs over the lawn in two plain steps, where the real one slopes. The highest spot in this square of the laser scan AHN4 is 20.0 m above the sea, with the ground at -0.84 m. Colors are estimated from photos."
+}

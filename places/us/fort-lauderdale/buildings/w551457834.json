@@ -1,0 +1,43 @@
+{
+  "id": "w551457834",
+  "name": "Storage building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/551457834/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json",
+    "https://www.morningstarstorage.com/locations/florida/392/fort-lauderdale-fl-421-nw-1st-ave"
+  ],
+  "notes": "Estimated height. The adjoining northern block has a broad roof around 21.9 m and a raised strip around 24.8 m. The aerial retains that outline. The 43 m tag exceeds even the roof equipment.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1263514,
+          -80.1453992
+        ],
+        [
+          26.1268396,
+          -80.1454144
+        ],
+        [
+          26.1268391,
+          -80.1454331
+        ],
+        [
+          26.1268958,
+          -80.1454349
+        ],
+        [
+          26.1269021,
+          -80.1451846
+        ],
+        [
+          26.1263573,
+          -80.1451676
+        ]
+      ],
+      "top": 24.8
+    }
+  ]
+}

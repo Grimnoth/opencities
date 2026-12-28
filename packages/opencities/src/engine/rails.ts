@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import type { Ground } from "./hills.ts";
 import { railFragment, railVertex, trainFragment, trainVertex, wireFragment, wireVertex } from "./rail-shaders.ts";
+import { footingOf, platformOf } from "./footing.ts";
 import { type Crossing, gatesOf } from "./gates.ts";
 import { timeline, type Way } from "./timetable.ts";
 
@@ -8,6 +9,8 @@ import { timeline, type Way } from "./timetable.ts";
 export type Coach = { long: number; paint: [string, string, string, string]; low?: string; doors?: string; front?: string; nose?: number; look?: "loco" | "wagon" };
 /** The railways of a place, in `rails.json`. Lines are [east, north, up] for each point, in decimeters from the place's center and its zero height, each written as the change from the point before. */
 export type Rails = {
+  /** OpenStreetMap way and [east, north, station flag] in meters. */
+  gondolas?: { id: number; points: [number, number, 0 | 1][] }[];
   /** The command that made the file, which may write it again. One that a script of its own made has none. */
   made?: string;
   /** Seconds after which the timetable repeats. */
@@ -28,9 +31,11 @@ export type Rails = {
   trips: [route: number, train: string, start: number][];
 };
 type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> };
-type Point = { x: number; y: number; z: number };
+export type Point = { x: number; y: number; z: number };
 
-const GAP = 0.6, HALF = 1.9, SQUARE = 2400;
+const GAP = 0.6, SQUARE = 2400;
+/** Half the width of the bed under a track, in meters. */
+export const HALF = 1.9;
 /** The points of a packed line, as [x, up, z] in the scene. */
 export function lineOf(line: number[], from = 0): Point[] {
   const out: Point[] = [];
@@ -39,6 +44,8 @@ export function lineOf(line: number[], from = 0): Point[] {
   return out;
 }
 
+/** How thick a platform is where nothing is under it. */
+const THICK = 1.4;
 /** Triangles collected for one square of the map. */
 class Corners {
   position: number[] = []; normal: number[] = []; about: number[] = []; index: number[] = [];
@@ -142,10 +149,28 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     }
   }
   await rest();
+  const footing = footingOf(data);
   for (const flat of data.platforms) {
-    const ring = lineOf(flat), { bed } = squareAt(ring[0]), shape = ring.map((p) => new THREE.Vector2(p.x, p.z)), turned = THREE.ShapeUtils.area(shape) < 0;
-    for (const t of THREE.ShapeUtils.triangulateShape(shape, [])) for (const i of t) bed.add(ring[i], [0, 1, 0], 0, 0, EDGE);
-    ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length], l = Math.hypot(b.x - a.x, b.z - a.z) || 1, k = turned ? -1 : 1; bed.quad(a, b, { ...b, y: b.y - 1.4 }, { ...a, y: a.y - 1.4 }, [((b.z - a.z) / l) * k, 0, (-(b.x - a.x) / l) * k], [0, 0, 1, 1], [0, 0, 0, 0], STONE); });
+    if (++count % 60 === 0) await rest();
+    const { ring, faces } = platformOf(flat), { bed } = squareAt(ring[0]), k = THREE.ShapeUtils.area(ring.map((p) => new THREE.Vector2(p.x, p.z))) < 0 ? -1 : 1, down = (p: Point, by: number): Point => ({ ...p, y: p.y - by });
+    for (const t of faces) for (const i of t) bed.add(ring[i], [0, 1, 0], 0, 0, EDGE);
+    let hollow = false;
+    ring.forEach((a, i) => {
+      const b = ring[(i + 1) % ring.length], long = Math.hypot(b.x - a.x, b.z - a.z) || 1, out: [number, number, number] = [((b.z - a.z) / long) * k, 0, (-(b.x - a.x) / long) * k], n = Math.ceil(long / 8);
+      // The sides go down to the ground or the bank. Beside a bridge they are as thick as the bridge, and stand on posts of their own.
+      const at = Array.from({ length: n + 1 }, (_, j): Point => ({ x: a.x + ((b.x - a.x) * j) / n, y: a.y + ((b.y - a.y) * j) / n, z: a.z + ((b.z - a.z) * j) / n })), deep = at.map((p) => Math.max(THICK, p.y - Math.max(ground(p.x, p.z), footing.bank(p.x, p.z)) + 0.3));
+      const sides = at.slice(1).map((q, j) => { const p = at[j]; return footing.beside((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2) ?? 0; });
+      if (deep.every((d) => d === THICK)) bed.quad(a, b, down(b, THICK), down(a, THICK), out, [0, 0, 1, 1], [0, 0, 0, 0], STONE);
+      else sides.forEach((kind, j) => {
+        const [p, q] = [at[j], at[j + 1]], held = kind > 1;
+        bed.quad(p, q, down(q, held ? THICK : deep[j + 1]), down(p, held ? THICK : deep[j]), out, [0, 0, 1, 1], [0, 0, 0, 0], STONE);
+        if (!held) return;
+        hollow = true;
+        const low = ground(p.x, p.z);
+        if (kind < 4 && j % 2 && p.y - low > 3) box(bed, { x: p.x - out[0] * 0.7, y: 0, z: p.z - out[2] * 0.7 }, out[2], -out[0], 0.35, 0.35, low - 1, p.y - THICK, STONE);
+      });
+    });
+    if (hollow) for (const t of faces) for (const i of t) bed.add(down(ring[i], THICK), [0, -1, 0], 0, 0, STONE);
   }
   // A yellow line a step from every long edge keeps people away from the trains.
   for (const flat of data.platforms) {
@@ -224,12 +249,15 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     return out.set(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
   };
   const fore = new THREE.Vector3(), aft = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), matrix = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
+  const lifts = data.gondolas?.length ? (await import("./gondolas.ts")).gondolas(data.gondolas, ground, skin.uniforms.uNight) : null;
+  if (lifts) { group.add(lifts.group); disposable.push(lifts); }
   let clock = 0, crossings: Crossing[] = [];
   /** The stretch of each way that trains take up now, with the 90 m in front of them, in meters along its line. */
   const busy: [from: number, to: number][][] = ways.map(() => []);
   /** Where the trains are, by their names, with their middle cars' spots. */
   const seen: { name: string; x: number; y: number; z: number; heading: number }[] = [];
   const place = () => {
+    lifts?.move(clock);
     const next: Record<string, number> = {};
     seen.length = 0;
     for (const b of busy) b.length = 0;
@@ -256,6 +284,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   return {
     group,
     trains: seen,
+    /** What people can stand on. */
+    footing,
     /** Finds where streets cross the tracks. The answer says for each street where its cars wait, and changes as trains pass. Null when none does. */
     cross(streets: { points: THREE.Vector2[]; heights?: number[] }[]) { const found = gatesOf(streets, ways, ground); crossings = found.crossings; place(); return crossings.length ? found.gates : null; },
     /** Moves every train on. */
@@ -263,7 +293,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     /** Seconds since the timetable began. Films set it, so each take shows the same trains. */
     clock: (to?: number) => { if (to !== undefined) { clock = to; place(); } return clock; },
     /** Leaves out what is too small to see from far away. */
-    follow(distance: number) { posts.visible = wire.visible = distance < 1600; },
+    follow(distance: number) {
+      posts.visible = wire.visible = distance < 1600;
+      if (lifts) lifts.group.visible = distance < 2600;
+    },
     dispose() { group.removeFromParent(); for (const d of disposable) d.dispose(); },
   };
 }

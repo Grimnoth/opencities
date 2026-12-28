@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { github } from "../src/lib/github.ts";
+import { github, graph } from "../src/lib/github.ts";
 
 async function asked(token, answer) {
   const real = globalThis.fetch, before = process.env.GITHUB_TOKEN, warn = console.warn, sent = [];
@@ -23,4 +23,21 @@ test("an expired token is left out, and other errors are passed on", async () =>
   assert.deepEqual([old.got, old.sent.length], [[3], 2]);
   const full = await asked("abc", () => new Response(null, { status: 403 }));
   assert.deepEqual([full.got, full.sent.length], ["GitHub answered 403", 1]);
+});
+
+test("a large question gets a second try, but a refusal doesn't", async () => {
+  const real = globalThis.fetch, before = process.env.GITHUB_TOKEN;
+  try {
+    process.env.GITHUB_TOKEN = "abc";
+    for (const [answers, expected] of [[[502, 200], "yes"], [[502, 502], "GitHub answered 502"], [[403], "GitHub answered 403"]]) {
+      const left = [...answers];
+      globalThis.fetch = async () => { const status = left.shift(); return status === 200 ? Response.json({ data: "yes" }) : new Response(null, { status }); };
+      assert.equal(await graph("{}").catch((e) => e.message), expected);
+      assert.equal(left.length, 0);
+    }
+    globalThis.fetch = async () => Response.json({ errors: [{ message: "too much" }] });
+    await assert.rejects(graph("{}"), /too much/);
+    delete process.env.GITHUB_TOKEN;
+    await assert.rejects(graph("{}"), /GITHUB_TOKEN/);
+  } finally { globalThis.fetch = real; if (before === undefined) delete process.env.GITHUB_TOKEN; else process.env.GITHUB_TOKEN = before; }
 });

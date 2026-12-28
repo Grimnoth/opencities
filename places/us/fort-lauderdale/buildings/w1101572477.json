@@ -1,0 +1,34 @@
+{
+  "id": "w1101572477",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1101572477/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. The high returns extend beyond the narrow outline into surrounding canopy. Parcel floor area is close to the footprint, consistent with a single low story and neighboring roofs.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1107251,
+          -80.1603958
+        ],
+        [
+          26.110648,
+          -80.1603943
+        ],
+        [
+          26.1106525,
+          -80.1601033
+        ],
+        [
+          26.1107296,
+          -80.1601048
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

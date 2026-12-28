@@ -219,9 +219,9 @@ export function london() {
 /** Saves a drawing, or puts it on the map: node script.mjs --save out.glb, or node script.mjs places/gb/london. `parts` lists more models on the same plan, each with its own `draw`. `ways` lists the arches people can walk through: [width, height, one end, the other end], on the plan. `zero` is how high the map's ground is above the sea at `at`. */
 export async function landmark(draw, { zero, turn, parts = [], ways, ...rest }) {
   const spot = ([u, v]) => { const a = (turn * PI) / 180, [lat, lon] = rest.at; return [lat + (u * sin(a) + v * cos(a)) / 111320, lon + (u * cos(a) - v * sin(a)) / (111320 * cos((lat * PI) / 180))].map((n) => Math.round(n * 1e6) / 1e6); };
-  if (ways) rest.gates = ways.map(([width, height, a, b]) => ({ width, height, ends: [spot(a), spot(b)] }));
+  const gates = (list) => list && { gates: list.map(([width, height, a, b]) => ({ width, height, ends: [spot(a), spot(b)] })) };
   const file = (...draws) => { const d = london(); for (const f of draws) f(d); d.lower(zero); d.turn(turn); return d.save(); };
-  const all = [{ draw, ...rest }, ...parts.map((p) => ({ at: rest.at, building: rest.building, notes: rest.notes, ...p }))];
+  const all = [{ draw, ...rest, ...gates(ways) }, ...parts.map(({ ways: own, ...p }) => ({ at: rest.at, building: rest.building, notes: rest.notes, ...p, ...gates(own) }))];
   if (process.argv[2] === "--save") return writeFileSync(process.argv[3], file(...all.map((p) => p.draw)));
   if (!process.argv[2]) return;
   const dir = mkdtempSync(join(tmpdir(), "landmark-")), path = join(dir, "landmark.glb");

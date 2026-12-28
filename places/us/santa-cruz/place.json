@@ -1,0 +1,241 @@
+{
+  "id": "us/santa-cruz",
+  "name": "Santa Cruz",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "圣塔克鲁兹",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Santa Cruz",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Santa Cruz",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "Santa Cruz",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Santa Cruz",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Santa Cruz",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Santa Cruz",
+      "region": "California"
+    },
+    "ko": {
+      "name": "Santa Cruz",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Santa Cruz",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Santa Cruz",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Санта-Крус",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Santa Cruz",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Santa Cruz",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "سانتا كروز",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Santa Cruz",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Santa Cruz",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Santa Cruz",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Santa Cruz",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "Santa Cruz",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37,
+    -122.015
+  ],
+  "reach": 6000,
+  "population": 64220,
+  "populationSource": "https://www.openstreetmap.org/relation/111737",
+  "qualifies": "Santa Cruz has about 64,220 people.",
+  "osm": "relation/111737",
+  "wikidata": "Q159232",
+  "style": "santa-cruz",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "photoSpots": {
+    "near": [
+      36.9625,
+      -122.0185
+    ],
+    "mid": [
+      36.972,
+      -122.028
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 28111,
+    "drawn": 28111,
+    "recorded": 94,
+    "floors": 833,
+    "guessed": 27184,
+    "sections": 1011,
+    "bridges": 164,
+    "trees": 85308,
+    "mappedTrees": 1866,
+    "canopy": 725773,
+    "measured": 27036,
+    "notMeasured": 1046
+  },
+  "relief": 303,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 and 2018 and 2017 laser scans"
+    },
+    {
+      "name": "Wikimedia Commons photographers",
+      "license": "Various open licenses",
+      "url": "https://commons.wikimedia.org/wiki/Category:Santa_Cruz_Beach_Boardwalk",
+      "used": "Colors and small parts of the Boardwalk, the wharf and the lighthouse, by eye"
+    },
+    {
+      "name": "OpenCities contributors",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities",
+      "used": "The 3D models of the Boardwalk, the wharf, Natural Bridges, the lighthouse, the mission and Holy Cross Church"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2020 and 2018 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      36.96304,
+      -122.01738
+    ],
+    "facing": 20,
+    "distance": 1100,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      36.96385,
+      -122.01743
+    ],
+    "facing": 60,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {
+      "id": "w34300977",
+      "name": "Giant Dipper",
+      "wikidata": "Q1522718",
+      "names": {
+        "zh": "大北斗星过山车",
+        "es": "Giant Dipper",
+        "fr": "Giant Dipper",
+        "de": "Giant Dipper"
+      }
+    },
+    {
+      "id": "r7063040",
+      "name": "Santa Cruz Wharf",
+      "wikidata": "Q7419440",
+      "names": {}
+    },
+    {
+      "id": "n13192086696",
+      "name": "Natural Bridges",
+      "wikidata": "Q6980458",
+      "names": {
+        "zh": "自然桥州立海滩",
+        "fr": "Plage d'État de Natural Bridges",
+        "pt": "Natural Bridges State Beach",
+        "it": "Natural Bridges State Beach",
+        "vi": "Bãi biển Tiểu bang Vòm đá"
+      }
+    },
+    {
+      "id": "r7802037",
+      "name": "Mission Santa Cruz",
+      "wikidata": "Q12061892",
+      "names": {
+        "zh": "圣塔克鲁兹教会",
+        "es": "Misión de Santa Cruz",
+        "fr": "Mission Santa Cruz",
+        "hi": "मिशन सांता क्रूज़",
+        "vi": "Khu truyền giáo Suy Tôn Thánh Giá"
+      }
+    },
+    {
+      "id": "w34302688",
+      "name": "Santa Cruz Surfing Museum",
+      "wikidata": "Q7419431",
+      "names": {
+        "fr": "Santa Cruz Surfing Museum",
+        "ja": "サンタクルーズ・サーフィン博物館"
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+ "id": "w76361558",
+ "name": "Unité Thérapie cellulaire",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6288782, 3.8664236],
+    [43.6291342, 3.8660763],
+    [43.6290174, 3.865915],
+    [43.6287614, 3.8662623]
+   ],
+   "top": 6.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6289865, 3.866281],
+    [43.6289788, 3.8662703],
+    [43.6289928, 3.8662512],
+    [43.6288749, 3.8660854],
+    [43.6288326, 3.8661434],
+    [43.6288445, 3.8661599],
+    [43.6287549, 3.8662826],
+    [43.6288694, 3.8664412]
+   ],
+   "top": 6.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6289428, 3.866182],
+    [43.6290655, 3.866014],
+    [43.6290166, 3.8659464],
+    [43.628894, 3.8661144]
+   ],
+   "top": 9.4,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6290954, 3.8661106],
+    [43.6290478, 3.8660447],
+    [43.6290678, 3.8660173],
+    [43.6290655, 3.866014],
+    [43.6289428, 3.866182],
+    [43.6289928, 3.8662512]
+   ],
+   "top": 9.4,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6288612, 3.8664023],
+    [43.6289119, 3.8663328],
+    [43.6288686, 3.8662727],
+    [43.6288178, 3.8663422]
+   ],
+   "top": 9.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6288178, 3.8663422],
+    [43.6288686, 3.8662727],
+    [43.6288274, 3.8662158],
+    [43.6287767, 3.8662853]
+   ],
+   "top": 9.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.629105, 3.8660687],
+    [43.6290678, 3.8660173],
+    [43.6290478, 3.8660447],
+    [43.6290849, 3.8660961]
+   ],
+   "top": 9.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6288862, 3.8662972],
+    [43.628905, 3.8662715],
+    [43.6288808, 3.8662381],
+    [43.6288621, 3.8662637]
+   ],
+   "top": 9.4,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

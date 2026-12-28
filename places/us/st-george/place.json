@@ -1,0 +1,220 @@
+{
+  "id": "us/st-george",
+  "name": "St. George",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "St. George",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "セントジョージ",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "St. George",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "St. George",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Сент-Джордж",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "St. George",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "St. George",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "St. George",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "St. George",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.094,
+    -113.5495
+  ],
+  "reach": 5000,
+  "population": 95342,
+  "populationSource": "https://www.openstreetmap.org/relation/198918",
+  "qualifies": "St. George has about 95,342 people.",
+  "osm": "relation/198918",
+  "wikidata": "Q52472",
+  "style": "st-george",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      37.10053,
+      -113.5781
+    ],
+    "mid": [
+      37.08233,
+      -113.51956
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 27335,
+    "drawn": 27335,
+    "recorded": 24,
+    "floors": 521,
+    "guessed": 26790,
+    "sections": 221,
+    "bridges": 150,
+    "trees": 16830,
+    "mappedTrees": 1135,
+    "canopy": 15695,
+    "measured": 23679,
+    "notMeasured": 3638
+  },
+  "relief": 217,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, where trees stand in parks, and the plans of the temple gardens, the newer wings and the Red Cliffs Utah Temple"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2017 laser scan"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons: Altus Photo Design, David Jay Fullmer, Itsetsyoufree32, P. Kent Fairbanks, Robert Boyd, Schwerdf",
+      "license": "CC BY 2.0, CC BY 4.0, CC BY-SA 4.0 and public domain",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/st-george/SOURCES.md",
+      "used": "Photos that the shapes of the landmarks follow. None of them is on the map"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/st-george-temple.mjs",
+      "used": "Shape of St. George Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/st-george-tabernacle.mjs",
+      "used": "Shape of St. George Tabernacle"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/st-george-temple-grounds.mjs",
+      "used": "Shape of St. George Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/red-cliffs-temple.mjs",
+      "used": "Shape of Red Cliffs Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/red-cliffs-temple-grounds.mjs",
+      "used": "Shape of Red Cliffs Utah Temple grounds"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2017 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      37.10056,
+      -113.57793
+    ],
+    "facing": 248,
+    "distance": 270,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      37.10053,
+      -113.57732
+    ],
+    "facing": 270,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"w281758805","name":"St. George Utah Temple","names":{"zh":"猶他聖喬治聖殿","es":"Templo de St. George","fr":"Temple mormon de Saint George","de":"St.-George-Utah-Tempel","pt":"Templo de St. George","ru":"Храм Сент-Джордж"}},
+    {"id":"w1037391424","name":"Red Cliffs Utah Temple","names":{"es":"Templo de Red Cliffs"}},
+    {"id":"w181196607","name":"St. George Tabernacle","names":{}},
+    {"id":"w27146498","name":"Burns Arena","names":{}},
+    {"id":"w90231775","name":"Dixie Center","names":{}}
+  ]
+}

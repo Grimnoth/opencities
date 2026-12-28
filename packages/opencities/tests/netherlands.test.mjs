@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { above, boatOf, colorOf, forgetYear, grayOf, fromGrid, partOf, readTile, roofOf, toGrid } from "../src/builder/netherlands.mjs";
+import { above, boatOf, colorOf, forgetYear, grayOf, fromGrid, partOf, readTile, roofColor, roofOf, toGrid } from "../src/builder/netherlands.mjs";
 
 test("the national grid is where the survey says it is", () => {
   // The Westertoren is a point of the national network: 120700.723 east, 487525.501 north.
@@ -96,4 +96,13 @@ test("slate that the map calls tiles is gray, and real tiles stay red", () => {
 test("the register's year for an unknown one is not a fact", () => {
   assert.deepEqual(forgetYear({ building: "yes", start_date: "1005" }), { building: "yes" });
   assert.deepEqual(forgetYear({ start_date: "1671" }), { start_date: "1671" });
+});
+
+test("a greenish photo is evened out before clay and slate are told apart", () => {
+  // Means of roofs in Delft in the photo of 2025.
+  const CAST = [1, 0.92, 0.93], roof = (q) => Array.from({ length: 9 }, () => q), clay = roof([136, 125, 109]), slate = roof([124, 127, 118]);
+  assert.equal(roofColor(clay), "#6e7174");
+  assert.equal(roofColor(clay, CAST), "#a65f45");
+  assert.equal(roofColor(slate, CAST), "#6e7174");
+  assert.equal(roofColor([]), "");
 });

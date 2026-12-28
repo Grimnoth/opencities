@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { FURTHEST, qualifies, reachOf, slug } from "../src/builder/places.mjs";
+import { FURTHEST, kindOf, qualifies, reachOf, slug } from "../src/builder/places.mjs";
 import { clearHaze, stepFor } from "../src/builder/ground.mjs";
 import { buildScene, halfOf, includeCompleted } from "../src/builder/scene.mjs";
 import { clip, join, landFrom } from "../src/builder/shapes.mjs";
@@ -11,6 +11,14 @@ import { matcher } from "../src/builder/extract.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
 import { meaning } from "../src/engine/gesture.ts";
 import { checkBridge, checkBuilding, checkBusiness, downloadOf } from "../src/check.mjs";
+
+test("a protected area that isn't a national park becomes a park only when a maintainer approves it", () => {
+  const petra = { type: "archaeological_site", extratags: { boundary: "protected_area", protect_class: "22" } };
+  assert.equal(kindOf(petra, false, false), "other");
+  assert.equal(kindOf(petra, false, true), "park");
+  assert.equal(kindOf({ extratags: { historic: "ruins" } }, false, true), "other");
+  assert.equal(kindOf({ extratags: { boundary: "national_park" } }, false, false), "park");
+});
 
 test("the size rule", () => {
   assert.ok(qualifies({ name: "A", kind: "city", population: 5000 }).ok);

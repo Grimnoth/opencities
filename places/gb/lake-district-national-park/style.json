@@ -1,0 +1,14 @@
+{
+  "about": "The Lake District's central fells, whose photo is from a satellite, so little of it shows by the roads: gray-green slate and whitewashed render under slate roofs, dark volcanic crags, and grass and bracken in summer.",
+  "walls": ["#8b8d88", "#e4e1d8", "#7c7f7b", "#9c9a90", "#d8d4c8", "#6f736f"],
+  "roofs": ["#5d6468", "#6d7375", "#50575b"],
+  "ground": "#8a8e72",
+  "road": "#5e5f61",
+  "green": "#5b7a3f",
+  "tiles": ["#565f63", "#626b6c", "#4c5458"],
+  "wild": "#667347",
+  "country": true,
+  "rock": "#77756d",
+  "clear": 30000,
+  "photo": 0.45
+}

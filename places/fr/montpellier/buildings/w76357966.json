@@ -1,0 +1,80 @@
+{
+ "id": "w76357966",
+ "name": "Bâtiment 7",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6304233, 3.866343],
+    [43.6304008, 3.8663182],
+    [43.6305401, 3.8661259],
+    [43.6304772, 3.8660452],
+    [43.6303379, 3.8662313],
+    [43.6302122, 3.8660763],
+    [43.6301807, 3.8661259],
+    [43.6301897, 3.8662003],
+    [43.6302571, 3.8662934],
+    [43.6302167, 3.866343],
+    [43.6302526, 3.8663926],
+    [43.6302885, 3.8663368],
+    [43.6303604, 3.866436]
+   ],
+   "top": 3.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.630363, 3.8664174],
+    [43.6303685, 3.866425],
+    [43.6304244, 3.8663482],
+    [43.630403, 3.8663188],
+    [43.6305415, 3.8661285],
+    [43.6304743, 3.8660359],
+    [43.6303346, 3.8662279],
+    [43.6303628, 3.8662669],
+    [43.6303083, 3.8663419]
+   ],
+   "top": 3.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.630288, 3.8663189],
+    [43.6303083, 3.8663419],
+    [43.6303628, 3.8662669],
+    [43.6302502, 3.8661115],
+    [43.6302012, 3.8661788],
+    [43.6302008, 3.866207],
+    [43.6302791, 3.866315],
+    [43.6302822, 3.8663108]
+   ],
+   "top": 5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.63029, 3.8663215],
+    [43.6302651, 3.8662957],
+    [43.630231, 3.8663426],
+    [43.6302527, 3.8663726]
+   ],
+   "top": 4.9,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

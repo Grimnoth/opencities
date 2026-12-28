@@ -1,0 +1,13 @@
+{
+  "id": "w262779230",
+  "name": "Dom Tower",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 112.32,
+      "source": "https://www.domtoren.nl/het-verhaal/",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The height is the one on the tower's own website. The laser scan AHN4 can't confirm it, because the tower stood in scaffolding when it was flown, and the scan ends at 107.8 m."
+}

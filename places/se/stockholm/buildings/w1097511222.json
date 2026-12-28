@@ -1,0 +1,112 @@
+{
+ "id": "w1097511222",
+ "name": "House by Lilla Hoparegränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511222",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3241653,
+     18.0740916
+    ],
+    [
+     59.3241519,
+     18.0742149
+    ],
+    [
+     59.3242057,
+     18.0742413
+    ],
+    [
+     59.3242237,
+     18.0741181
+    ]
+   ],
+   "top": 9.8,
+   "roof": "gable",
+   "roofHeight": 2.3,
+   "wall": "#e8dec7",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3241657,
+     18.0740922
+    ],
+    [
+     59.3241623,
+     18.0740907
+    ],
+    [
+     59.3241489,
+     18.0742133
+    ],
+    [
+     59.3241523,
+     18.0742147
+    ]
+   ],
+   "base": 6.95,
+   "top": 7.48,
+   "wall": "#e6ddc9",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241766,
+     18.0741506
+    ],
+    [
+     59.3241839,
+     18.0741547
+    ],
+    [
+     59.3241876,
+     18.0741293
+    ],
+    [
+     59.3241803,
+     18.0741252
+    ]
+   ],
+   "base": 8.42,
+   "top": 10.9,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241629,
+     18.0741184
+    ],
+    [
+     59.3241607,
+     18.0741174
+    ],
+    [
+     59.3241578,
+     18.0741433
+    ],
+    [
+     59.32416,
+     18.0741442
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "id": "w343058287",
+ "name": "Biprostal",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 55,
+   "source": "https://pl.wikipedia.org/wiki/Biprostal",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/343058287",
+  "https://www.openstreetmap.org/way/343058281",
+  "https://www.openstreetmap.org/way/233354990",
+  "https://www.openstreetmap.org/way/298686405",
+  "https://www.openstreetmap.org/way/344870961",
+  "https://commons.wikimedia.org/wiki/File:Biprostal-UlicaKr%C3%B3lewska57-NowaWie%C5%9B-POL%2C_Krak%C3%B3w.jpg",
+  "https://commons.wikimedia.org/wiki/File:Biprostal_Building%2C_mosaic%2C_1964_design._Celina_Styrylska-Taranczewska%2C_57_Kr%C3%B3lewska_Street%2C_Krak%C3%B3w%2C_Poland.jpg"
+ ],
+ "notes": "The parts and their heights are the building parts mapped on OpenStreetMap, read on 2026-12-27: the ground floor is set back under the slab, which starts 4.5 m up and reaches 55 m, the link to the lower office block is 16.5 m high and the stair link on the north side 24.7 m. The slab above the ground floor is drawn as one rectangle through the corners of those parts. The windowless south wall with the mosaic is drawn as a plain pale wall, without its pattern. Colors and windows are estimated from the photos. The 55 m is the only height the page gives, and the antennas on the roof are left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.073536,
+     19.9154784
+    ],
+    [
+     50.0735303,
+     19.9154749
+    ],
+    [
+     50.0735335,
+     19.9154622
+    ],
+    [
+     50.0735211,
+     19.9154543
+    ],
+    [
+     50.0734347,
+     19.9154
+    ],
+    [
+     50.0734181,
+     19.9153895
+    ],
+    [
+     50.0733596,
+     19.9153569
+    ],
+    [
+     50.0733133,
+     19.9153249
+    ],
+    [
+     50.0733127,
+     19.9153275
+    ],
+    [
+     50.0733096,
+     19.9153256
+    ],
+    [
+     50.0733054,
+     19.9153418
+    ],
+    [
+     50.0733071,
+     19.9153429
+    ],
+    [
+     50.0732922,
+     19.9153999
+    ],
+    [
+     50.0732905,
+     19.9153989
+    ],
+    [
+     50.0732863,
+     19.9154146
+    ],
+    [
+     50.0732881,
+     19.9154158
+    ],
+    [
+     50.0732731,
+     19.915473
+    ],
+    [
+     50.0732713,
+     19.9154719
+    ],
+    [
+     50.0732675,
+     19.9154867
+    ],
+    [
+     50.0732748,
+     19.9154914
+    ],
+    [
+     50.0732758,
+     19.9154877
+    ],
+    [
+     50.0733187,
+     19.9155149
+    ],
+    [
+     50.0733177,
+     19.9155185
+    ],
+    [
+     50.0733246,
+     19.9155228
+    ],
+    [
+     50.0733255,
+     19.9155192
+    ],
+    [
+     50.0733688,
+     19.9155466
+    ],
+    [
+     50.0733679,
+     19.9155503
+    ],
+    [
+     50.0733748,
+     19.9155547
+    ],
+    [
+     50.0733757,
+     19.9155511
+    ],
+    [
+     50.0733962,
+     19.9155641
+    ],
+    [
+     50.0734188,
+     19.9155783
+    ],
+    [
+     50.0734178,
+     19.915582
+    ],
+    [
+     50.0734247,
+     19.9155863
+    ],
+    [
+     50.0734256,
+     19.9155827
+    ],
+    [
+     50.0734688,
+     19.9156101
+    ],
+    [
+     50.0734678,
+     19.9156138
+    ],
+    [
+     50.0734745,
+     19.915618
+    ],
+    [
+     50.0734753,
+     19.9156143
+    ],
+    [
+     50.0734917,
+     19.9156248
+    ],
+    [
+     50.0735101,
+     19.9155541
+    ],
+    [
+     50.0735151,
+     19.9155573
+    ]
+   ],
+   "top": 4.5,
+   "roof": "flat",
+   "wall": "#8b8f8e",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     50.0732948,
+     19.9153129
+    ],
+    [
+     50.0732498,
+     19.9154836
+    ],
+    [
+     50.0734926,
+     19.9156361
+    ],
+    [
+     50.0735376,
+     19.9154654
+    ]
+   ],
+   "base": 4.5,
+   "top": 55,
+   "roof": "flat",
+   "wall": "#5c8d80",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     50.0732921,
+     19.9153115
+    ],
+    [
+     50.0732471,
+     19.9154822
+    ],
+    [
+     50.0732498,
+     19.9154836
+    ],
+    [
+     50.0732948,
+     19.9153129
+    ]
+   ],
+   "base": 4.5,
+   "top": 55,
+   "roof": "flat",
+   "wall": "#cdbfb1",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     50.0734346,
+     19.9153298
+    ],
+    [
+     50.0733759,
+     19.9152923
+    ],
+    [
+     50.0733596,
+     19.9153569
+    ],
+    [
+     50.0734181,
+     19.9153895
+    ]
+   ],
+   "top": 16.5,
+   "roof": "flat",
+   "wall": "#5c8d80",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     50.0734346,
+     19.9153298
+    ],
+    [
+     50.0733759,
+     19.9152923
+    ],
+    [
+     50.0733788,
+     19.9152806
+    ],
+    [
+     50.0733817,
+     19.9152701
+    ],
+    [
+     50.0734403,
+     19.9153078
+    ],
+    [
+     50.0734373,
+     19.9153196
+    ]
+   ],
+   "base": 5.2,
+   "top": 16.5,
+   "roof": "flat",
+   "wall": "#5c8d80",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     50.073536,
+     19.9154784
+    ],
+    [
+     50.073551,
+     19.9154883
+    ],
+    [
+     50.0735687,
+     19.9155005
+    ],
+    [
+     50.0735531,
+     19.9155794
+    ],
+    [
+     50.073532,
+     19.9155675
+    ],
+    [
+     50.0735151,
+     19.9155573
+    ]
+   ],
+   "base": 4.5,
+   "top": 24.7,
+   "roof": "flat",
+   "wall": "#b9bdbb",
+   "windows": "separate"
+  }
+ ]
+}

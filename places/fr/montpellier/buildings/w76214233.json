@@ -1,0 +1,40 @@
+{
+ "id": "w76214233",
+ "name": "IUT de Montpellier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6349777, 3.8500782],
+    [43.6349014, 3.8499107],
+    [43.6347666, 3.8500285],
+    [43.634843, 3.850196]
+   ],
+   "top": 6.7,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6349781, 3.8500789],
+    [43.6349015, 3.8499113],
+    [43.6347631, 3.8500312],
+    [43.6348397, 3.8501988]
+   ],
+   "top": 7.1,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

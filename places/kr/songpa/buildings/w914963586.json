@@ -1,0 +1,17 @@
+{
+  "id": "w914963586",
+  "name": "Lotte World Tower",
+  "by": "andyszy",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/relation/8824257.json",
+    "https://api.openstreetmap.org/api/0.6/way/914963586/full.json",
+    "https://www.kpf.com/project/lotte-world-tower"
+  ],
+  "notes": "The map draws this outline as a second tower over r8824257. Keep the full footprint here as the low entrance block only. Its 21 m height and color are estimates; the tower above it is r8824257.",
+  "sections": [
+    {
+      "outline": [[37.5126928,127.1021646], [37.5124951,127.1022438], [37.5123424,127.1023231], [37.5122436,127.1023911], [37.5121942,127.102476], [37.5121807,127.102544], [37.5121897,127.1026176], [37.5122661,127.1028781], [37.5123739,127.1031216], [37.5123918,127.1031499], [37.5126389,127.1030479], [37.5127422,127.1029913], [37.5128365,127.1029234], [37.5128679,127.1028837], [37.5128994,127.1027705], [37.5128949,127.1027025], [37.512841,127.1024987], [37.5128051,127.1024024]],
+      "top": 21, "wall": "#adc4d1", "roofColor": "#b8cbd3", "windows": "glass"
+    }
+  ]
+}

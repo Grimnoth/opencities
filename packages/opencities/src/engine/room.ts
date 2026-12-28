@@ -1,4 +1,5 @@
 /** The sums behind walking inside a building, apart from three.js so they can be tested. Spots are meters east and south of the middle of the room, as in the viewer: x and z. */
+import { PITCH, tilted, type View } from "./explore/views.ts";
 
 /** A spot in a room with its height: meters east, north and up. */
 type High = [east: number, north: number, up: number];
@@ -71,15 +72,33 @@ export function ceilingAt({ ceiling: { wall, dome, niche } }: Pick<RoomFile, "ce
   return r < dome ? wall + Math.sqrt(dome * dome - r * r) : niche ?? wall;
 }
 
-/** Where the camera goes to look at a spot from so far back, along a way one meter long. It slides along walls instead of closing in, and rises when there is no room behind. `slid` says a wall moved it. */
-export function cameraAt(room: Pick<RoomFile, "outline" | "columns" | "ceiling">, from: { x: number; y: number; z: number }, way: [number, number, number], far: number) {
-  const eye = { x: from.x + way[0] * far, y: from.y + way[1] * far, z: from.z + way[2] * far }, { x, z } = eye;
+/** Keeps someone high up from being pulled down at once. They slide along the wall above a niche instead of under its low ceiling, and along the steep edge of a dome. Its flatter middle still brings them down gently. `head` is how high their head is. */
+export function keepOver({ ceiling: { wall, dome, niche } }: Pick<RoomFile, "ceiling">, p: { x: number; z: number }, head: number, radius: number) {
+  if (!dome || head <= (niche ?? wall) + 0.01) return p;
+  const r = Math.hypot(p.x, p.z), over = Math.max(0, head - 0.01 - wall), most = Math.min(dome - radius, Math.max(dome * Math.SQRT1_2, Math.sqrt(Math.max(0, dome * dome - over * over))));
+  if (r > most) { p.x *= most / r; p.z *= most / r; }
+  return p;
+}
+
+/** How far up people can look inside with the person in view, in radians: nearly straight up, to see the top of a dome. */
+const TOP = 1.45;
+export const tiltedIn = (v: View, pitch: number) => (v === "behind" ? Math.max(-TOP, Math.min(PITCH.behind[1], pitch)) : tilted(v, pitch));
+/** How much someone looks up at the ceiling rather than at the room, from 0 to 1. At 0 the camera is as it is outside. */
+export const upward = (pitch: number) => { const k = Math.max(0, Math.min(1, (-pitch + PITCH.behind[0]) / 0.4)); return k * k * (3 - 2 * k); };
+/** Looking up, the camera stays this far behind the person and this far under what it looks at, so they are below the picture and not in front of the ceiling. */
+const BEHIND = 1.7, UNDER = 1.2;
+
+/** Where the camera goes to look at a spot from so far back, along a way one meter long. It slides along walls instead of closing in, and rises when there is no room behind. `slid` says a wall moved it. `up` is how much they look up at the ceiling. */
+export function cameraAt(room: Pick<RoomFile, "outline" | "columns" | "ceiling">, from: { x: number; y: number; z: number }, way: [number, number, number], far: number, up = 0) {
+  const long = Math.hypot(way[0], way[2]) * far, back = far * (1 + (Math.max(1, BEHIND / (long || 1)) - 1) * up), low = way[1] * far;
+  const eye = { x: from.x + way[0] * back, y: from.y + low + (Math.max(low, -UNDER) - low) * up, z: from.z + way[2] * back }, { x, z } = eye;
   keepIn(room, eye, 0.3);
+  keepOver(room, eye, Math.min(from.y, room.ceiling.wall), 0.3);
   // Never around the edge of a niche, where the wall would hide the person.
   const n = Math.ceil(Math.hypot(eye.x - from.x, eye.z - from.z) / 0.1);
   for (let i = 1; i <= n; i++) if (!onFloor(room, from.x + ((eye.x - from.x) * i) / n, from.z + ((eye.z - from.z) * i) / n)) { const k = Math.max(0, i - 3) / n; eye.x = from.x + (eye.x - from.x) * k; eye.z = from.z + (eye.z - from.z) * k; break; }
   const slid = Math.hypot(eye.x - x, eye.z - z) > 0.01, flat = Math.hypot(eye.x - from.x, eye.z - from.z);
-  if (slid && flat < 2.5) eye.y = Math.max(eye.y, from.y + (2.5 - flat));
+  if (slid && flat < 2.5) eye.y += Math.max(0, from.y + (2.5 - flat) - eye.y) * (1 - up);
   eye.y = Math.max(0.3, Math.min(eye.y, ceilingAt(room, eye.x, eye.z) - 0.5));
   return { ...eye, slid };
 }

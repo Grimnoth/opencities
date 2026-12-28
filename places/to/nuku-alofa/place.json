@@ -1,0 +1,165 @@
+{
+  "id": "to/nuku-alofa",
+  "name": "Nuku'alofa",
+  "region": "Tongatapu",
+  "country": "Tonga",
+  "names": {
+    "zh": {
+      "name": "努库阿洛法",
+      "region": "Tongatapu"
+    },
+    "es": {
+      "name": "Nukualofa",
+      "region": "Tongatapu"
+    },
+    "fr": {
+      "name": "Nukuʻalofa",
+      "region": "Tongatapu"
+    },
+    "ja": {
+      "name": "ヌクアロファ",
+      "region": "Tongatapu"
+    },
+    "de": {
+      "name": "Nukuʻalofa",
+      "region": "Tongatapu"
+    },
+    "pt": {
+      "name": "Nucualofa",
+      "region": "Tongatapu"
+    },
+    "it": {
+      "name": "Nuku'alofa",
+      "region": "Tongatapu"
+    },
+    "ko": {
+      "name": "누쿠알로파",
+      "region": "Tongatapu"
+    },
+    "hi": {
+      "name": "नुकुअलोफ़ा",
+      "region": "Tongatapu"
+    },
+    "pl": {
+      "name": "Nuku'alofa",
+      "region": "Tongatapu"
+    },
+    "ru": {
+      "name": "Нукуалофа",
+      "region": "Tongatapu"
+    },
+    "he": {
+      "name": "נוקואלופה",
+      "region": "Tongatapu"
+    },
+    "fi": {
+      "name": "Nukuʻalofa",
+      "region": "Tongatapu"
+    },
+    "ar": {
+      "name": "نوكو ألوفا",
+      "region": "Tongatapu"
+    },
+    "id": {
+      "name": "Nukuʻalofa",
+      "region": "Tongatapu"
+    },
+    "tr": {
+      "name": "Nuku'alofa",
+      "region": "Tongatapu"
+    },
+    "vi": {
+      "name": "Nukuʻalofa",
+      "region": "Tongatapu"
+    },
+    "ne": {
+      "name": "Nukuʻalofa",
+      "region": "Tongatapu"
+    },
+    "th": {
+      "name": "นูกูอะโลฟา",
+      "region": "Tongatapu"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -21.148,
+    -175.235
+  ],
+  "reach": 6000,
+  "population": 24500,
+  "populationSource": "https://www.openstreetmap.org/node/1082208696",
+  "qualifies": "Nuku'alofa has about 24,500 people.",
+  "osm": "node/1082208696",
+  "wikidata": "Q38834",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19074,
+    "drawn": 19074,
+    "recorded": 1,
+    "floors": 312,
+    "guessed": 18761,
+    "sections": 311,
+    "bridges": 0,
+    "trees": 44787,
+    "mappedTrees": 475
+  },
+  "relief": 35,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/nukualofa-temple.mjs",
+      "used": "Shape of Nuku'alofa Tonga Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/nukualofa-temple-grounds.mjs",
+      "used": "Shape of Nuku'alofa Tonga Temple grounds"
+    }
+  ],
+  "style": "nuku-alofa",
+  "view": {
+    "at": [
+      -21.163049,
+      -175.272564
+    ],
+    "facing": 25,
+    "distance": 200,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      -21.162955,
+      -175.272507
+    ],
+    "facing": 25,
+    "rise": -0.1
+  },
+  "private": ["w307408378", "w307408379", "w307408380", "w307993088", "w307998025", "w339103912", "w339108606", "w339108617", "w339114652"],
+  "landmarks": [
+    {"id":"w313663820","name":"Nuku'alofa Tonga Temple","names":{"es":"Templo de Nukualofa","de":"Nukuʻalofa Tonga Temple","pt":"Templo de Nuku'alofa","ru":"Храм в Нукуалофе"}},
+    {"id":"w307399349","name":"Royal Palace","names":{"zh":"皇宫","es":"Palacio real de Tonga","fr":"Palais royal des Tonga","ja":"トンガ王宮","de":"Königlicher Palast","pt":"Palácio Real de Tonga","it":"Palazzo reale di Tonga","ko":"통가 왕궁","pl":"Pałac królewski w Nuku'alofie","ru":"Королевский дворец","he":"הארמון המלכותי","fi":"Tongan kuninkaallinen palatsi","id":"Istana Kerajaan, Tonga","vi":"Cung điện Nukuʻalofa","th":"พระราชวังตองงา"}},
+    {"id":"w320590185","name":"Cathedral of the Immaculate Conception","names":{"es":"Catedral de Santa María","fr":"Cathédrale Sainte-Marie de Nuku'alofa","de":"Kathedrale zur Unbefleckten Empfängnis Marias","it":"Cattedrale di Maria Immacolata","ru":"Собор Нукуалофа","id":"Katedral Tonga"}},
+    {"id":"w339123017","name":"Basilica of St. Anthony of Padua","names":{"es":"Basílica de San Antonio de Padua","de":"Basilica of St. Anthony","ru":"Базилика Святого Антония Падуанского","id":"Basilika Santo Antonius dari Padua, Tonga"}},
+    {"id":"w225888433","name":"'Atele Indoor Sports Stadium"}
+  ]
+}

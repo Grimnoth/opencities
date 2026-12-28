@@ -1,0 +1,11 @@
+{
+  "about": "Jerusalem stone, a pale limestone from cream to honey that the city requires on its walls, under flat pale roofs, with clay tiles on some houses, among pines and olives on dry hills.",
+  "walls": ["#ddceb0", "#d3c19f", "#e4d8bf", "#cbb692", "#d9c9a9", "#e0d2b6"],
+  "roofs": ["#cbc4b5", "#b8b0a1", "#d8d2c5"],
+  "ground": "#b7a98c",
+  "road": "#66635f",
+  "green": "#687a4a",
+  "tiles": ["#a8674a", "#b0755a", "#98604a", "#b58a6c"],
+  "wild": "#8f8a62",
+  "glass": 0.15
+}

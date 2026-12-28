@@ -1,0 +1,113 @@
+{
+ "id": "w41080552",
+ "name": "House by Bredgränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/41080552",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The color of the walls is from OpenStreetMap. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3255128,
+     18.0742589
+    ],
+    [
+     59.3255173,
+     18.073986
+    ],
+    [
+     59.3254769,
+     18.0739772
+    ],
+    [
+     59.3254544,
+     18.0742413
+    ]
+   ],
+   "top": 23,
+   "roof": "gable",
+   "roofHeight": 2,
+   "wall": "#cbb880",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3255171,
+     18.0739868
+    ],
+    [
+     59.3255174,
+     18.07398
+    ],
+    [
+     59.3254774,
+     18.0739713
+    ],
+    [
+     59.325477,
+     18.0739781
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#dacead",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3254935,
+     18.0741839
+    ],
+    [
+     59.3255011,
+     18.0741844
+    ],
+    [
+     59.3255015,
+     18.074158
+    ],
+    [
+     59.325494,
+     18.0741575
+    ]
+   ],
+   "base": 21.8,
+   "top": 24.1,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3254953,
+     18.0740747
+    ],
+    [
+     59.3255029,
+     18.0740752
+    ],
+    [
+     59.3255033,
+     18.0740488
+    ],
+    [
+     59.3254958,
+     18.0740483
+    ]
+   ],
+   "base": 21.8,
+   "top": 24.1,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "w32233485",
+ "name": "Bâtiment 4",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6343444, 3.860605],
+    [43.6342905, 3.8604313],
+    [43.6334865, 3.8608718],
+    [43.6331137, 3.8610827],
+    [43.6331676, 3.8612564],
+    [43.6337201, 3.8609524]
+   ],
+   "top": 5.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6332387, 3.8611177],
+    [43.6335555, 3.8609418],
+    [43.6335485, 3.8609178],
+    [43.6336731, 3.8608486],
+    [43.6336801, 3.8608726],
+    [43.6343263, 3.8605136],
+    [43.6343045, 3.8604395],
+    [43.6331246, 3.8610949],
+    [43.6331464, 3.861169],
+    [43.6331737, 3.8611538],
+    [43.6331666, 3.8611296],
+    [43.6332316, 3.8610935]
+   ],
+   "top": 6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6335555, 3.8609418],
+    [43.6332387, 3.8611177],
+    [43.6332461, 3.8611427],
+    [43.6331811, 3.8611788],
+    [43.6331737, 3.8611538],
+    [43.6331464, 3.861169],
+    [43.6331681, 3.8612432],
+    [43.634348, 3.8605878],
+    [43.6343263, 3.8605136],
+    [43.6336801, 3.8608726],
+    [43.6336877, 3.8608984],
+    [43.6335631, 3.8609676]
+   ],
+   "top": 6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6335631, 3.8609676],
+    [43.6336877, 3.8608984],
+    [43.6336859, 3.8608923],
+    [43.6335613, 3.8609615]
+   ],
+   "top": 7.8,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

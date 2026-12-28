@@ -1,0 +1,11 @@
+{
+  "about": "Red and brown Georgian brick, yellow brick, gray granite and limestone, painted render and some blue-gray glass, with slate roofs.",
+  "front": { "bay": 2.8, "inset": 0.29, "sill": 0.23, "frame": 0.32, "brick": 1.35 },
+  "walls": ["#8f5745", "#a06a52", "#b39b78", "#a9a69d", "#cfc8b8", "#7e5648", "#c4b69c"],
+  "roofs": ["#83868a", "#979692", "#6a6f75"],
+  "ground": "#9e9b93",
+  "road": "#606165",
+  "green": "#5b7d45",
+  "tiles": ["#575c63", "#646a70", "#4d535a", "#73675f"],
+  "glass": 0.45
+}

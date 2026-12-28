@@ -1,0 +1,260 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { measure, styleFor } from "../engine/explore/signs/index.js";
+import { METERS } from "./geo.mjs";
+import { overpass, RECENT } from "./net.mjs";
+import { ROADS } from "./roads.mjs";
+import { stationQuery, stationsFrom, systemsIn } from "./stations.mjs";
+
+const streets = [...Object.keys(ROADS).filter((k) => !k.startsWith("motorway") && k !== "access"), "service", "road"];
+const raised = (v) => v && v !== "no";
+const districts = { "us/honolulu": "Waikiki", "us/new-orleans": "French Quarter" };
+// The standalone builder runs without TypeScript. The tests compare this with PLATED.
+export const plated = new Set(["fr/paris", "gb/london", "nl/amsterdam", "us/new-york"]);
+export const twoLines = (style) => ["generic", "new-orleans", "hong-kong", "korea", "tokyo"].includes(style);
+
+// A district with its own signs need not contain the center of the map.
+export function signStyle({ center, id, name, kind }, at) {
+  if (kind === "park" || plated.has(id)) return;
+  const country = id?.split("/")[0];
+  const own = districts[id] ? styleFor({ city: districts[id], country }) : styleFor({ lat: center[0], lon: center[1], city: name, country });
+  if (!own || (at && styleFor({ lat: at[0], lon: at[1], country }) !== own)) return "generic";
+  return own;
+}
+
+export const latin = (s) => /\p{Script=Latin}/u.test(s) && /^[\p{Script=Latin}\p{M}\p{N}\p{P}\p{Zs}]+$/u.test(s);
+const han = /\p{Script=Han}/u, hangul = /\p{Script=Hangul}/u;
+
+function plainNames(t, name, country) {
+  const clean = (s) => s?.trim().replace(/\s+/g, " ");
+  const roman = (s) => s && latin(s) && streetName(s, "generic", country);
+  // The first line is the name the map gives, in every country. Mumbai's map adds the street's other name in brackets.
+  let local = country === "in" ? name.replace(/\s*\([^()]*\)$/, "") : name, english;
+  if (latin(local)) return [local];
+  // Split only at a change of alphabet, not at a number or within a word.
+  if (/\p{Script=Latin}/u.test(local)) {
+    for (const gap of local.matchAll(/\s*[-–—/|(（]\s*|\s+/gu)) {
+      const a = local.slice(0, gap.index).trim(), b = local.slice(gap.index + gap[0].length).replace(/[)）]$/, "").trim();
+      const [native, other] = latin(a) ? [b, a] : [a, b];
+      if (/\p{L}/u.test(native) && !/\p{Script=Latin}/u.test(native) && roman(other) && /\p{Script=Latin}.*\p{Script=Latin}/u.test(other)) {
+        local = native; english = other;
+        break;
+      }
+    }
+  }
+  const keys = Object.keys(t).filter((k) => /^name:[a-z]{2,3}(?:-Latn|_rm)$/i.test(k)).sort();
+  for (const [rank, s] of [t["name:en"], t.int_name, english, ...keys.map((k) => t[k])].map(clean).entries()) {
+    if (s !== local && roman(s)) return [local, s, rank];
+  }
+  return [local];
+}
+
+/** The map sometimes puts both lines in `name`, with either one first. */
+function lettering(style, t, country) {
+  const name = t.name.trim().replace(/\s+/g, " "), tag = (k) => t[`name:${k}`]?.trim();
+  if (style === "generic") return plainNames(t, name, country);
+  if (!twoLines(style)) return [name];
+  const roman = (...keys) => keys.map(tag).find((s) => s !== name && streetName(s, style, country) && latin(s));
+  if (style === "new-orleans") return [name, roman("fr")];
+  if (style === "tokyo") {
+    if (!latin(name)) for (const [rank, key] of ["en", "ja_rm", "ja-Latn"].entries()) {
+      const other = roman(key);
+      if (other) return [name, other, rank];
+    }
+    return [name];
+  }
+  const hk = style === "hong-kong", local = hk ? han : hangul;
+  const native = (s) => s && local.test(s) && !/\p{Script=Latin}/u.test(s);
+  if (hk) {
+    const pair = name.match(/^([\p{Script=Han}·]+)[\s/(-]*(\p{Script=Latin}.*?)[)]?$/u)
+      ?? name.match(/^(\p{Script=Latin}.*?)[\s/(-]*([\p{Script=Han}·]+)[)]?$/u);
+    if (pair && latin(pair[2])) return [pair[1], pair[2]];
+    if (pair && latin(pair[1])) return [pair[2], pair[1]];
+  }
+  const own = native(name) ? name : (hk ? ["zh", "zh-Hant", "yue"] : ["ko"]).map(tag).find(native);
+  const english = latin(name) ? name : hk ? roman("en") : roman("en", "ko-Latn", "ko_rm");
+  return own ? [own, english] : [english];
+}
+
+// A bridge or tunnel approach sometimes has the same name without the map tag.
+const approaches = {
+  fr: /^(?:Pont|Petit-Pont|Entrée|Sortie|Souterrain|Résidence|Rampe|Tunnel) /i,
+  pl: /^(?:most|tunel|wiadukt|estakada|łącznica) /iu,
+  cz: /^(?:most|tunel|nájezd|sjezd) | (?:most|tunel)$/iu,
+  it: /^(?:ponte|viadotto|galleria|rampa|sottopasso|svincolo) /i,
+  pt: /^(?:ponte|viaduto|túnel|acesso) /iu,
+  th: /^(?:สะพาน|อุโมงค์|ทางขึ้น|ทางลง|ทางลาด)/u,
+  in: / (?:flyover|overbridge|underpass|पुल|उड्डाणपूल|भुयारी मार्ग)$/iu,
+  iq: /^(?:جسر|نفق|مجسر|مخرج|مدخل) /u,
+  il: /^(?:גשר|מנהרת|מחלף|جسر|نفق) /u,
+  hk: /(?:橋|隧道|交匯處|迴旋處|地下行車道|通道|繞道)$/u,
+  // Tokyo also names planning routes, turn lanes and junctions.
+  jp: /(?:橋|隧道|線(?:支線\d+)?|[0-9]号|[0-9]番|交差点|レーン|降車場|地下道|散歩道|遊歩道路?|商栄会)$/u,
+};
+export const english = new Set(["us", "gb", "ca", "au", "nz", "ie", "in", "sg", "hk", "za"]);
+function streetName(s, style, country) {
+  if (!s || s.length > 60 || !/\p{L}/u.test(s) || /[()[\]{}（）【】;<>!！\p{C}]/u.test(s.replace(/[\u200c\u200d]/g, ""))) return false;
+  if (/(?<!\p{N})\/|\/(?!\p{N})/u.test(s)) return false;
+  // Keep 42nd Street, Avenue 26 and dates, but not a route reference.
+  if (/^(?:[A-Za-z]{1,2}|[A-Z]{2}[- ]?[A-Z]|Route|Highway|US Route|Interstate)[- .]*\p{N}+\p{L}?$/u.test(s)) return false;
+  if (approaches[country]?.test(s)) return false;
+  if (!english.has(country)) return true;
+  if (/^(?:pier|fort|building|lot|gate|alley)\b.*\d+\s*[a-z]?$/i.test(s)) return false;
+  if (/^(?:unnamed road|private (?:road|drive)|parking lot)$|\b(?:private|driveway|parking garage|access road|service road|turnaround|entrance|exit|ramp)$/i.test(s)) return false;
+  if (/\b(?:station arcade|roundabout|tunnel|bridge(?: approach)?)$|\b(?:expressway|freeway)(?: (?:north|south|east|west))?$/i.test(s)) return false;
+  return style === "generic" || !/\b(?:trail|footpath|building|house|estate)$/i.test(s);
+}
+
+function publicStreet(t, country) {
+  if (!t.name || !streets.includes(t.highway) || raised(t.bridge) || raised(t.tunnel) || t.area === "yes" || t.indoor === "yes" || t.building) return false;
+  if (t.highway.endsWith("_link") || raised(t.ramp)) return false;
+  if (t["name:signed"] === "no" || t.noname === "yes" || ((t.highway === "service" || t.service) && t.service !== "alley")) return false;
+  if (t.service === "alley" && /^(?:\p{L}+\s*[-#]?\s*)?\p{N}+\p{L}?$/u.test(t.name.trim())) return false;
+  if (["private", "customers", "no"].includes(t.access) && !["yes", "designated", "permissive"].includes(t.foot)) return false;
+  // Only residents drive in many old towns, such as Lisbon's Alfama, but their streets have signs.
+  if (english.has(country) && [t.motor_vehicle, t.vehicle].includes("private")) return false;
+  if (t.ref && t.ref === t.name && /\p{N}/u.test(t.name)) return false;
+  return t.highway !== "pedestrian" || !english.has(country) || !/\b(?:path|park walk|garden walk|walkway|stairs|park loop|trail|footpath)$/i.test(t.name);
+}
+
+// A street runs both ways. Double the angle before averaging, so opposite arms agree.
+function bearing(arms) {
+  let east = 0, north = 0;
+  for (const a of arms) { east += Math.sin(2 * a); north += Math.cos(2 * a); }
+  return (Math.round(Math.atan2(east, north) * 900 / Math.PI) + 1800) % 1800 / 10;
+}
+
+/** Only a shared node counts. Lines that cross on the map can be on different levels. */
+export function cornersFrom(ways, place) {
+  const { center: [lat, lon], reach } = place, style = signStyle(place);
+  if (!style) return { names: [], nodes: [], corners: [] };
+  const wide = METERS * Math.cos(lat * Math.PI / 180), here = (a, b) => Math.abs(a - lat) * METERS <= reach && Math.abs(b - lon) * wide <= reach;
+  const at = new Map(), country = place.id?.split("/")[0];
+  const second = new Map([[style, new Map()], ["generic", new Map()]]);
+  function label(t, look) {
+    const [full, other, rank = 0] = lettering(look, t, country);
+    if (!streetName(full, look, country)) return;
+    // A whole dedication can take four meters. Use a mapped short name or leave it out.
+    if (look !== "generic" && measure(look, { name: full, name2: other }).width > 2.5) {
+      const short = t.short_name?.trim();
+      if (!twoLines(look) && streetName(short, look, country) && measure(look, { name: short }).width <= 2.5) return short;
+      return;
+    }
+    const translations = second.get(look);
+    if (streetName(other, look, country) && rank < (translations.get(full)?.rank ?? Infinity)) translations.set(full, { name: other, rank });
+    return full;
+  }
+  for (const { nodes, geometry, tags: t = {} } of ways.slice().sort((a, b) => a.id - b.id)) {
+    if (!publicStreet(t, country)) continue;
+    const labels = new Map();
+    nodes.forEach((id, i) => {
+      const p = geometry[i];
+      if (!p || !here(p.lat, p.lon)) return;
+      if (!at.has(id)) {
+        const look = style === "generic" ? style : signStyle(place, [Number(p.lat.toFixed(6)), Number(p.lon.toFixed(6))]);
+        at.set(id, { ...p, look, roads: new Map() });
+      }
+      const { look, roads } = at.get(id);
+      if (!labels.has(look)) labels.set(look, label(t, look));
+      const name = labels.get(look);
+      if (!name) return;
+      for (const q of [geometry[i - 1], geometry[i + 1]]) {
+        if (!q || (q.lat === p.lat && q.lon === p.lon)) continue;
+        if (!roads.has(name)) roads.set(name, []);
+        roads.get(name).push(Math.atan2((q.lon - p.lon) * wide, (q.lat - p.lat) * METERS));
+      }
+    });
+  }
+
+  const pairs = new Map();
+  for (const [id, p] of at) {
+    if (p.roads.size < 2) continue;
+    // One piece may have both names and the next just the English one.
+    for (const [name, arms] of p.roads) {
+      const alias = second.get(p.look).get(name)?.name;
+      if (p.roads.has(alias)) { arms.push(...p.roads.get(alias)); p.roads.delete(alias); }
+    }
+    if (p.roads.size < 2) continue;
+    // At a fork prefer the two streets that most nearly cross at right angles.
+    const list = [...p.roads.keys()].sort();
+    let best = -1, pair;
+    for (const [i, a] of list.entries()) for (const b of list.slice(i + 1)) {
+      const angle = Math.abs(Math.sin((bearing(p.roads.get(a)) - bearing(p.roads.get(b))) * Math.PI / 180));
+      if (angle > best) { best = angle; pair = [a, b]; }
+    }
+    const key = JSON.stringify(pair), groups = pairs.get(key) ?? [], point = { ...p, id, pair };
+    // A divided crossing can have four nodes. Join through any of them, not just the first.
+    const group = [point];
+    for (let i = groups.length - 1; i >= 0; i--) if (groups[i].some((q) => Math.hypot((q.lat - p.lat) * METERS, (q.lon - p.lon) * wide) <= 25)) group.push(...groups.splice(i, 1)[0]);
+    groups.push(group);
+    pairs.set(key, groups);
+  }
+
+  const names = [], indexes = new Map(), corners = [], nodes = [];
+  const index = (name, look) => {
+    const other = second.get(look).get(name)?.name, lines = other ? [name, other] : [name], key = JSON.stringify(lines);
+    if (!indexes.has(key)) { indexes.set(key, names.length); names.push(lines); }
+    return indexes.get(key);
+  };
+  const groups = [...pairs.values()].flat().map((g) => g.sort((a, b) => a.id - b.id));
+  for (const g of groups.sort((a, b) => a[0].id - b[0].id)) {
+    const middle = (key) => Number((g.reduce((sum, p) => sum + p[key], 0) / g.length).toFixed(6)), a = middle("lat"), b = middle("lon");
+    if (!here(a, b)) continue;
+    const look = signStyle(place, [a, b]);
+    // The lowest node id identifies a crossing even where two maps overlap.
+    nodes.push(g[0].id);
+    const corner = [a, b, ...g[0].pair.flatMap((name) => [index(name, look), bearing(g.flatMap((p) => p.roads.get(name)))])];
+    if (look !== style) corner.push(1);
+    corners.push(corner);
+  }
+  const green = country === "us" && corners.some((c) => style === "generic" || c[6] === 1);
+  return { names, nodes, corners, ...(green && { green }) };
+}
+
+function save(folder, { names, nodes, corners, stations, ...header }) {
+  const rows = corners.map(([a, b, ...rest]) => `[${a.toFixed(6)},${b.toFixed(6)},${rest.join(",")}]`);
+  const stops = stations ? `,\n"stations":[\n${stations.map((s) => JSON.stringify(s)).join(",\n")}\n]` : "";
+  const data = `${JSON.stringify(header).slice(0, -1)},\n"names":[\n${names.map((n) => JSON.stringify(n)).join(",\n")}\n],\n"nodes":[\n${nodes.join(",\n")}\n],\n"corners":[\n${rows.join(",\n")}\n]${stops}}\n`;
+  writeFileSync(join(folder, "signs.json"), data);
+  return Buffer.byteLength(data);
+}
+
+export function restyle({ green, ...file }, place) {
+  const corners = file.corners.map((c) => signStyle(place, c) === file.style ? c.slice(0, 6) : [...c.slice(0, 6), 1]);
+  const plain = place.id.startsWith("us/") && corners.some((c) => file.style === "generic" || c[6] === 1);
+  return { ...file, corners, ...(plain && { green: true }) };
+}
+
+export function restyleSigns(folder, say) {
+  const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = read("place.json"), file = restyle(read("signs.json"), place);
+  save(folder, file);
+  say(`${place.name}: restyled ${file.corners.length} corners.`);
+}
+
+export async function addSigns(folder, say, building = false, stationsOnly = false) {
+  const place = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), style = signStyle(place);
+  if (!style && !systemsIn(place.id).length) return say(plated.has(place.id) ? `${place.name} uses street plates from road-facts.json.` : `No street signs for parks: ${place.name}.`);
+  const [lat, lon] = place.center, up = place.reach / METERS, side = up / Math.cos(lat * Math.PI / 180);
+  const box = [lat - up, lon - side, lat + up, lon + side].map((n) => n.toFixed(7)).join(",");
+  const query = `[out:json][timeout:180];way["name"]["highway"~"^(${streets.join("|")})$"](${box});out body geom;`;
+  const previous = stationsOnly && JSON.parse(readFileSync(join(folder, "signs.json"), "utf8"));
+  if (stationsOnly && !systemsIn(place.id).length) throw new Error(`No station systems configured for ${place.name}.`);
+  let ways, stations;
+  try {
+    const options = { maxAge: RECENT, rounds: building ? 1 : 3 };
+    if (!stationsOnly) ways = style ? await overpass(query, options) : [];
+    if (systemsIn(place.id).length) stations = stationsFrom(await overpass(stationQuery(box), options), place);
+  } catch (e) {
+    if (!building) throw e;
+    return say(`Signs couldn't be read (${e.message}). To try again: npm run signs -- ${folder}`);
+  }
+  if (stationsOnly) {
+    save(folder, { ...previous, stations, stationsRead: new Date().toISOString().slice(0, 10) });
+    return say(`${place.name}: ${stations.length} station signs, ${stations.filter((s) => s[5]).length} stairs.`);
+  }
+  const { names, nodes, corners, green } = cornersFrom(ways, place);
+  const header = { source: "OpenStreetMap contributors", license: "ODbL", read: new Date().toISOString().slice(0, 10), style: style ?? "generic", green };
+  const size = save(folder, { ...header, names, nodes, corners, ...(stations?.length && { stations }) });
+  if (stations) say(`${stations.length} station signs, ${stations.filter((s) => s[5]).length} stairs.`);
+  say(`${place.name}: ${names.length} street names at ${corners.length} corners (${size} bytes).`);
+}

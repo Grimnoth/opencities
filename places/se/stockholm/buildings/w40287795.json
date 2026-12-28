@@ -1,0 +1,112 @@
+{
+ "id": "w40287795",
+ "name": "House by Göran Hälsinges Gränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/40287795",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3252433,
+     18.0683512
+    ],
+    [
+     59.3251984,
+     18.0682367
+    ],
+    [
+     59.3251535,
+     18.0682984
+    ],
+    [
+     59.3251939,
+     18.0684128
+    ]
+   ],
+   "top": 13.7,
+   "roof": "gable",
+   "roofHeight": 2.2,
+   "wall": "#aa887e",
+   "roofColor": "#7fa08c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3251539,
+     18.0682981
+    ],
+    [
+     59.3251511,
+     18.0683021
+    ],
+    [
+     59.3251913,
+     18.0684159
+    ],
+    [
+     59.3251942,
+     18.068412
+    ]
+   ],
+   "base": 10.95,
+   "top": 11.48,
+   "wall": "#cdbaac",
+   "roofColor": "#7fa08c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251839,
+     18.0683288
+    ],
+    [
+     59.3251899,
+     18.0683198
+    ],
+    [
+     59.3251816,
+     18.0682989
+    ],
+    [
+     59.3251757,
+     18.0683079
+    ]
+   ],
+   "base": 12.38,
+   "top": 14.8,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3251629,
+     18.0683236
+    ],
+    [
+     59.3251611,
+     18.0683261
+    ],
+    [
+     59.3251688,
+     18.0683478
+    ],
+    [
+     59.3251706,
+     18.0683453
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

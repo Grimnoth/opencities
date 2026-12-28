@@ -1,0 +1,18 @@
+{
+  "id": "w162042839",
+  "name": "Espace Riopelle – Michael Audain Pavilion",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.donneesquebec.ca/recherche/dataset/donnees-lidar-du-quebec",
+    "https://www.openstreetmap.org/way/162042839",
+    "https://www.mnbaq.org/en/espace-riopelle",
+    "https://commons.wikimedia.org/wiki/File:General_James_Wolfe_Monument_in_2026.jpg"
+  ],
+  "notes": "Plain shapes on purpose, because its architects are living. It opened in October 2026, after the laser scan, which shows the finished back part at 19 to 20 m and the hall still under cranes. The museum gives 17 m ceilings and a zinc roof. The folded roof over the hall is simplified, and its slope and the colors are estimated from a photo of 2026.",
+  "sections": [
+    {"outline": [[46.7992994, -71.2237143], [46.7993147, -71.2236868], [46.7995877, -71.2240359], [46.7994234, -71.2243208], [46.7992985, -71.2245347], [46.7993093, -71.2245833], [46.7992105, -71.2245754], [46.7991718, -71.2245032], [46.7991817, -71.2243326], [46.799073, -71.2241672], [46.7992203, -71.2238062]], "top": 5.22, "wall": "#d3d4d1", "roofColor": "#7f9468", "windows": "glass"},
+    {"outline": [[46.799073, -71.2241554], [46.798852, -71.2241344], [46.7988664, -71.2236631], [46.7992203, -71.223713], [46.7992203, -71.2241606]], "top": 12.22, "wall": "#d3d4d1", "roofColor": "#dfe1e0", "windows": "none"},
+    {"outline": [[46.7989059, -71.224158], [46.7989059, -71.2238325], [46.7992203, -71.2238456], [46.7992203, -71.2241803]], "base": 12.22, "top": 19.22, "wall": "#dfe1e0", "roofColor": "#dfe1e0", "windows": "none"},
+    {"outline": [[46.7992203, -71.2241803], [46.7992203, -71.2238456], [46.7994539, -71.2240425], [46.799382, -71.2242919]], "base": 5.22, "top": 19.22, "roof": "slope", "roofHeight": 8.99, "slopeToward": 325, "wall": "#9fb1b8", "roofColor": "#dfe1e0", "windows": "glass"}
+  ]
+}

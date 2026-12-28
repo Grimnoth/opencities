@@ -1,0 +1,112 @@
+{
+ "id": "w1097711818",
+ "name": "Didrik Ficks Gränd 1",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711818",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3247941,
+     18.0691084
+    ],
+    [
+     59.3248346,
+     18.0692228
+    ],
+    [
+     59.324866,
+     18.0691788
+    ],
+    [
+     59.3248301,
+     18.0690643
+    ]
+   ],
+   "top": 15.8,
+   "roof": "gable",
+   "roofHeight": 1.8,
+   "wall": "#e8d982",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3248655,
+     18.069179
+    ],
+    [
+     59.3248685,
+     18.0691754
+    ],
+    [
+     59.3248328,
+     18.0690615
+    ],
+    [
+     59.3248298,
+     18.0690651
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6dbae",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248311,
+     18.0691581
+    ],
+    [
+     59.3248249,
+     18.0691666
+    ],
+    [
+     59.3248326,
+     18.0691883
+    ],
+    [
+     59.3248388,
+     18.0691798
+    ]
+   ],
+   "base": 14.72,
+   "top": 16.9,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248512,
+     18.0691333
+    ],
+    [
+     59.3248531,
+     18.069131
+    ],
+    [
+     59.324846,
+     18.0691085
+    ],
+    [
+     59.3248441,
+     18.0691108
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

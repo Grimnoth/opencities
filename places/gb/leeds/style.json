@@ -1,0 +1,11 @@
+{
+  "about": "Red and orange pressed brick, buff sandstone, millstone grit still dark with soot, and cream Burmantofts terracotta, with some gray-blue glass, under Welsh slate and stone flags.",
+  "walls": ["#96533f", "#a8644b", "#84493a", "#b3754f", "#b5a07c", "#8a7c68", "#cbbfa8"],
+  "roofs": ["#83858a", "#95938e", "#6a6e73"],
+  "ground": "#9c998e",
+  "road": "#5f6064",
+  "green": "#5a7c44",
+  "tiles": ["#52585f", "#5f646a", "#494f56", "#6e5348"],
+  "wild": "#667a4e",
+  "glass": 0.6
+}

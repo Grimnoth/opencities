@@ -1,0 +1,13 @@
+{
+  "id": "w217539955",
+  "name": "St John the Evangelist",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 61.6,
+      "source": "https://www.nationalchurchestrust.org/church/st-john-evangelist-bath",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The National Churches Trust gives 202 feet for the tower and spire. Wikipedia says 222 feet, but the Environment Agency's laser scan agrees with 202."
+}

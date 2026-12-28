@@ -1,0 +1,163 @@
+{
+  "id": "ca/quebec-city",
+  "name": "Quebec City",
+  "region": "Quebec",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "魁北克市",
+      "region": "魁北克省"
+    },
+    "es": {
+      "name": "Quebec",
+      "region": "Quebec"
+    },
+    "fr": {
+      "name": "Québec",
+      "region": "Québec"
+    },
+    "ja": {
+      "name": "ケベック・シティー",
+      "region": "ケベック州"
+    },
+    "de": {
+      "name": "Quebec",
+      "region": "Quebec"
+    },
+    "pt": {
+      "name": "Quebec",
+      "region": "Quebec"
+    },
+    "it": {
+      "name": "Québec",
+      "region": "Québec"
+    },
+    "ko": {
+      "name": "퀘벡",
+      "region": "퀘벡주"
+    },
+    "hi": {
+      "name": "क्यूबेक नगर",
+      "region": "क्यूबेक"
+    },
+    "pl": {
+      "name": "Quebec",
+      "region": "Quebec"
+    },
+    "ru": {
+      "name": "Квебек",
+      "region": "Квебек"
+    },
+    "he": {
+      "name": "קוויבק סיטי",
+      "region": "קוויבק"
+    },
+    "fi": {
+      "name": "Quebec",
+      "region": "Quebec"
+    },
+    "ar": {
+      "name": "كيبك",
+      "region": "كيبك"
+    },
+    "id": {
+      "name": "Quebec",
+      "region": "Quebec"
+    },
+    "tr": {
+      "name": "Québec",
+      "region": "Québec"
+    },
+    "vi": {
+      "name": "Québec",
+      "region": "Québec"
+    },
+    "ne": {
+      "name": "Québec",
+      "region": "Québec"
+    },
+    "th": {
+      "name": "นครเกแบ็ก",
+      "region": "รัฐควิเบก"
+    }
+  },
+  "kind": "city",
+  "center": [
+    46.8135,
+    -71.2165
+  ],
+  "reach": 4000,
+  "population": 530168,
+  "populationSource": "https://www.openstreetmap.org/relation/2319206",
+  "qualifies": "Quebec City has about 530,168 people.",
+  "osm": "relation/2319206",
+  "wikidata": "Q2145",
+  "style": "city",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 24782,
+    "drawn": 33756,
+    "recorded": 33661,
+    "floors": 6,
+    "guessed": 89,
+    "sections": 6628,
+    "bridges": 257,
+    "trees": 47155,
+    "mappedTrees": 47155
+  },
+  "relief": 97,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      46.8119,
+      -71.2046
+    ],
+    "facing": 300,
+    "distance": 480,
+    "rise": 0.32
+  },
+  "landmarks": [
+    {"id":"r32580","name":"Château Frontenac","names":{"zh":"芳堤娜城堡","es":"Château Frontenac","fr":"Château Frontenac","ja":"シャトー・フロンテナック","de":"Château Frontenac","pt":"Château Frontenac","it":"Chateau Frontenac","ko":"샤토 프롱트낙","pl":"Château Frontenac","ru":"Шато-Фронтенак","he":"טירת פרונטנאק","fi":"Château Frontenac","ar":"قصر فرونتناك","tr":"Château Frontenac"}},
+    {"id":"r196002","name":"Parliament Building","names":{"zh":"魁北克省议会大厦","es":"Edificio del parlamento de Quebec","fr":"Hôtel du Parlement du Québec","ja":"ケベック州議会議事堂","de":"Hôtel du Parlement du Québec","it":"Palazzo del Parlamento del Québec","ru":"Здание парламента","he":"בניין הפרלמנט"}},
+    {"id":"w1553473338","name":"Citadelle of Quebec","also":["w38947710","w38947711","w38947712","w38947717","w38947718","w38947721","w38947724"],"wikidata":"Q1093313","names":{"zh":"魁北克城堡","es":"Ciudadela de Quebec","fr":"Citadelle de Québec","ja":"シタデル","de":"Zitadelle von Québec","pt":"Citadelle de Quebec","ru":"Квебекская крепость","he":"מצודת קוויבק","ar":"قلعة كيبك"}},
+    {"id":"w162042838","name":"Musée national des beaux-arts","also":["w162042839","w103860528"],"names":{"fr":"Pavillon Gérard-Morisset"}},
+    {"id":"w103862161","name":"Notre-Dame de Québec","names":{"zh":"魁北克圣母圣殿主教座堂","es":"Catedral Basílica de Notre-Dame de Québec","fr":"Basilique-cathédrale Notre-Dame de Québec","de":"Notre-Dame de Québec","pt":"Basílica-Catedral de Notre-Dame","it":"Basilica-cattedrale di Notre-Dame de Québec","hi":"नोत्र-दाम बैसिलिका-कैथेड्रल","ru":"Собор Нотр-Дам-де-Квебек","id":"Katedral Québec","vi":"Nhà thờ chính tòa Đức Bà Québec"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Gouvernement du Québec, Données lidar du Québec, edited by OpenCities",
+      "license": "CC-BY-4.0",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/donnees-lidar-du-quebec",
+      "used": "Bare ground, and heights and shapes of roofs, from the survey of June 2025"
+    },
+    {
+      "name": "Ville de Québec, Empreintes des bâtiments, and in Lévis Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "CC-BY-4.0 (Ville de Québec); ODbL-1.0 (Microsoft)",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/empreintes-des-batiments",
+      "used": "Outlines of buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Gouvernement du Québec, Données lidar du Québec, edited by OpenCities",
+      "license": "CC-BY-4.0",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/donnees-lidar-du-quebec",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Ville de Québec, Arbres répertoriés",
+      "license": "CC-BY-4.0",
+      "url": "https://www.donneesquebec.ca/recherche/dataset/vque_26",
+      "used": "Species of the trees that the City looks after, matched to treetops"
+    }
+  ]
+}

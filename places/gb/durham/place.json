@@ -1,0 +1,176 @@
+{
+  "id": "gb/durham",
+  "name": "Durham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "达勒姆",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Durham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Durham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ダラム",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Durham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Durham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Durham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "더럼",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "डरहम",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Durham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Дарем",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "דרהאם",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Durham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "درم",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Durham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Durham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Durham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Durham",
+      "region": "England"
+    },
+    "th": {
+      "name": "เดอรัม",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.7768,
+    -1.5745
+  ],
+  "reach": 4000,
+  "population": 42100,
+  "populationSource": "https://www.openstreetmap.org/node/21181736",
+  "qualifies": "Durham has about 42,100 people.",
+  "osm": "relation/8332101",
+  "wikidata": "Q179815",
+  "style": "durham",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 19172,
+    "drawn": 19172,
+    "recorded": 18842,
+    "floors": 16,
+    "guessed": 314,
+    "sections": 4890,
+    "bridges": 62,
+    "trees": 86869,
+    "mappedTrees": 57451
+  },
+  "relief": 111,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      54.7739,
+      -1.5764
+    ],
+    "facing": 112,
+    "distance": 480,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      54.77435,
+      -1.57575
+    ],
+    "facing": 200,
+    "rise": 0.12
+  },
+  "landmarks": [
+    {"id":"r3584722","name":"Durham Cathedral","wikidata":"Q746207","names":{"zh":"达勒姆座堂","es":"Catedral de Durham","fr":"Cathédrale de Durham","ja":"ダラム大聖堂","de":"Durham Cathedral","pt":"Catedral de Durham","it":"Cattedrale di Durham","ko":"더럼 대성당","hi":"डरहम कैथेड्रल","pl":"Katedra w Durham","ru":"Даремский собор","he":"קתדרלת דרהאם","fi":"Durhamin katedraali","ar":"كاتدرائية دورهام","id":"Katedral Durham","tr":"Durham Katedrali","vi":"Nhà thờ chính tòa Durham","th":"มหาวิหารเดอรัม"}},
+    {"id":"w81522967","name":"Durham Castle","wikidata":"Q752266","names":{"zh":"达勒姆城堡","es":"Castillo de Durham","fr":"Château de Durham","ja":"ダラム城","de":"Durham Castle","pt":"Durham Castle","it":"Castello di Durham","ko":"더럼성","pl":"Zamek w Durham","ru":"Даремский замок","he":"טירת דרהאם","fi":"Durhamin linna","ar":"قلعة دورهام","id":"Kastil Durham","tr":"Durham Kalesi","vi":"Lâu đài Durham","th":"ปราสาทเดอรัม"}},
+    {"id":"w543404121","name":"Elvet Bridge","wikidata":"Q5368037","names":{"zh":"阿爾維特橋","ru":"Мост Элвет","tr":"Elvet Köprüsü"}},
+    {"id":"w23967914","name":"Durham Viaduct","wikidata":"Q17536853","names":{}},
+    {"id":"w658207931","name":"Crook Hall Gardens","wikidata":"Q17529795","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

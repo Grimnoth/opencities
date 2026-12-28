@@ -1,0 +1,14 @@
+{
+  "about": "Gray and cream plaster, timber and metal siding, dark and blue tile roofs, and deep green forest on black and rust-colored cinders.",
+  "walls": ["#d5cdbf", "#b9b1a3", "#c8b194", "#e2dcd0", "#8f7a66", "#a9a59b"],
+  "roofs": ["#7c8084", "#9a9a95", "#5f666d"],
+  "ground": "#8b8878",
+  "road": "#6a6b6c",
+  "green": "#51683f",
+  "tiles": ["#4d535a", "#5a6673", "#6e6a66", "#7b5548", "#4a5c70"],
+  "wild": "#50633f",
+  "conifers": true,
+  "country": true,
+  "clear": 30000,
+  "fades": true
+}

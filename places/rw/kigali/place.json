@@ -1,0 +1,249 @@
+{
+  "id": "rw/kigali",
+  "name": "Kigali",
+  "region": null,
+  "country": "Rwanda",
+  "names": {
+    "zh": {
+      "name": "基加利",
+      "region": null
+    },
+    "es": {
+      "name": "Kigali",
+      "region": null
+    },
+    "fr": {
+      "name": "Ville de Kigali",
+      "region": null
+    },
+    "ja": {
+      "name": "キガリ州",
+      "region": null
+    },
+    "de": {
+      "name": "Kigali",
+      "region": null
+    },
+    "pt": {
+      "name": "Quigali",
+      "region": null
+    },
+    "it": {
+      "name": "Kigali",
+      "region": null
+    },
+    "ko": {
+      "name": "키갈리",
+      "region": null
+    },
+    "hi": {
+      "name": "किगाली",
+      "region": null
+    },
+    "pl": {
+      "name": "Kigali",
+      "region": null
+    },
+    "ru": {
+      "name": "Кигали",
+      "region": null
+    },
+    "he": {
+      "name": "קיגאלי",
+      "region": null
+    },
+    "fi": {
+      "name": "Kigali",
+      "region": null
+    },
+    "ar": {
+      "name": "كيغالي",
+      "region": null
+    },
+    "id": {
+      "name": "Kigali",
+      "region": null
+    },
+    "tr": {
+      "name": "Kigali",
+      "region": null
+    },
+    "vi": {
+      "name": "Kigali",
+      "region": null
+    },
+    "ne": {
+      "name": "City of Kigali",
+      "region": null
+    },
+    "th": {
+      "name": "คิกาลี",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    -1.9525,
+    30.09
+  ],
+  "reach": 6000,
+  "population": 1745555,
+  "populationSource": "https://www.openstreetmap.org/relation/1708283",
+  "qualifies": "Kigali has about 1,745,555 people.",
+  "osm": "relation/1708283",
+  "wikidata": "Q3859",
+  "style": "kigali",
+  "maintainers": [
+    "yonas-g"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 135519,
+    "drawn": 44200,
+    "recorded": 37558,
+    "floors": 5722,
+    "guessed": 920,
+    "sections": 5664,
+    "bridges": 38,
+    "trees": 66222,
+    "mappedTrees": 6222,
+    "joined": 225318,
+    "blocks": 95989,
+    "canopy": 138357
+  },
+  "relief": 365,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -1.9545,
+      30.0934
+    ],
+    "facing": 288,
+    "distance": 720,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      -1.95655,
+      30.095
+    ],
+    "facing": 325
+  },
+  "landmarks": [
+    {
+      "id": "r13200013",
+      "name": "Kigali Convention Centre",
+      "wikidata": "Q25043410",
+      "also": [
+        "w454634582",
+        "w1242167474"
+      ],
+      "names": {
+        "zh": "基加利會議展覽中心",
+        "es": "Kigali Convention Centre",
+        "fr": "Kigali Convention Centre",
+        "de": "Kigali Convention Centre",
+        "ru": "Конференц-центр Кигали",
+        "ar": "مركز مؤتمرات كيغالي"
+      }
+    },
+    {
+      "id": "w25796157",
+      "name": "Kigali Genocide Memorial",
+      "wikidata": "Q6405906",
+      "names": {
+        "zh": "基加利种族灭绝纪念馆",
+        "es": "Centro Conmemorativo del Genocidio de Kigali",
+        "fr": "Mémorial du Génocide de Kigali – Gisozi",
+        "ja": "キガリ虐殺記念センター",
+        "de": "Kigali Genocide Memorial",
+        "it": "Memoriale del genocidio di Kigali",
+        "he": "אתר ההנצחה לרצח העם קיגאלי",
+        "id": "Museum Peringatan Genosida Kigali",
+        "tr": "Kigali Soykırım Anı Merkezi"
+      }
+    },
+    {
+      "id": "w1495040280",
+      "name": "Kigali City Tower",
+      "wikidata": "Q15238423",
+      "also": [
+        "w157598393"
+      ],
+      "names": {
+        "zh": "基加利城市塔",
+        "fr": "Kigali City Tower",
+        "ja": "キガリ・シティ・タワー",
+        "ru": "Kigali City Tower"
+      }
+    },
+    {
+      "id": "w715821982",
+      "name": "BK Arena",
+      "wikidata": "Q65050783",
+      "names": {
+        "zh": "基加利競技場",
+        "fr": "Kigali Arena",
+        "ja": "キガリ・アリーナ",
+        "de": "BK Arena",
+        "it": "Kigali Arena",
+        "pl": "Kigali Arena",
+        "ru": "BK Arena",
+        "ar": "كيغالي أرينا"
+      }
+    },
+    {
+      "id": "w173293813",
+      "name": "Kandt House Museum",
+      "wikidata": "Q11295489",
+      "names": {
+        "es": "Casa Museo de Historia Natural Kandt",
+        "fr": "Musée de la Maison Kandt",
+        "ja": "カント・ハウス自然史博物館",
+        "de": "Kandt-Haus-Museum",
+        "ru": "Музей естественной истории в Кигали",
+        "id": "Museum Sejarah Alam Rumah Kandt"
+      }
+    }
+  ],
+  "private": [
+    "w1084234788",
+    "w1138404158",
+    "w214225187",
+    "w376282733",
+    "w842977123",
+    "w129210928",
+    "w173306742",
+    "w472384472",
+    "w472384473",
+    "w587160645"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

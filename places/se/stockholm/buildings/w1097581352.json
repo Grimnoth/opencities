@@ -1,0 +1,137 @@
+{
+ "id": "w1097581352",
+ "name": "Prästgatan 62",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097581352",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3238015,
+     18.0711862
+    ],
+    [
+     59.3237476,
+     18.0712654
+    ],
+    [
+     59.3237925,
+     18.0713887
+    ],
+    [
+     59.3238464,
+     18.0713007
+    ]
+   ],
+   "top": 20.7,
+   "roof": "gable",
+   "roofHeight": 2.7,
+   "wall": "#e8e7a6",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3238016,
+     18.0711871
+    ],
+    [
+     59.3237995,
+     18.0711816
+    ],
+    [
+     59.3237459,
+     18.0712604
+    ],
+    [
+     59.323748,
+     18.0712659
+    ]
+   ],
+   "base": 17.45,
+   "top": 17.98,
+   "wall": "#e6e0bc",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3237924,
+     18.0713878
+    ],
+    [
+     59.3237946,
+     18.0713931
+    ],
+    [
+     59.3238482,
+     18.0713055
+    ],
+    [
+     59.323846,
+     18.0713002
+    ]
+   ],
+   "base": 17.45,
+   "top": 17.98,
+   "wall": "#e6e0bc",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3237977,
+     18.0713016
+    ],
+    [
+     59.3237915,
+     18.0713102
+    ],
+    [
+     59.3237994,
+     18.0713317
+    ],
+    [
+     59.3238055,
+     18.0713231
+    ]
+   ],
+   "base": 19.08,
+   "top": 21.8,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.323814,
+     18.0713525
+    ],
+    [
+     59.3238154,
+     18.0713558
+    ],
+    [
+     59.3238258,
+     18.0713389
+    ],
+    [
+     59.3238244,
+     18.0713355
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

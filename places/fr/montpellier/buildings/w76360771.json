@@ -1,0 +1,114 @@
+{
+ "id": "w76360771",
+ "name": "Hématologie et Oncologie Médicale",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6287839, 3.8671618],
+    [43.6289276, 3.8669757],
+    [43.6285862, 3.8665043],
+    [43.6282449, 3.8669695],
+    [43.628429, 3.86723],
+    [43.6286177, 3.8669757],
+    [43.6285773, 3.8669199],
+    [43.6285907, 3.8668951]
+   ],
+   "top": 6.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6285638, 3.8669345],
+    [43.6285799, 3.8669126],
+    [43.6287736, 3.8671825],
+    [43.6289136, 3.8669921],
+    [43.6285775, 3.8665238],
+    [43.6282347, 3.86699],
+    [43.6284196, 3.8672476],
+    [43.6286063, 3.8669937]
+   ],
+   "top": 7.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6287216, 3.8668331],
+    [43.6286459, 3.8667275],
+    [43.6285851, 3.8668102],
+    [43.6286608, 3.8669158]
+   ],
+   "top": 9.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6284224, 3.867113],
+    [43.6283019, 3.866945],
+    [43.6282686, 3.8669902],
+    [43.6284187, 3.8671994]
+   ],
+   "top": 9.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6284187, 3.8671994],
+    [43.6285561, 3.8670125],
+    [43.6285266, 3.8669714],
+    [43.6284224, 3.867113]
+   ],
+   "top": 9.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6284206, 3.8670337],
+    [43.6283297, 3.8669071],
+    [43.6283019, 3.866945],
+    [43.6284224, 3.867113]
+   ],
+   "top": 9.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6284224, 3.867113],
+    [43.6285266, 3.8669714],
+    [43.6284969, 3.86693],
+    [43.6284206, 3.8670337]
+   ],
+   "top": 9.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6285584, 3.8667862],
+    [43.6285249, 3.8667395],
+    [43.6285038, 3.8667681],
+    [43.6285374, 3.8668148]
+   ],
+   "top": 8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

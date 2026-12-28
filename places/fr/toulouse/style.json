@@ -1,0 +1,11 @@
+{
+  "about": "Rose and orange brick, bare or under pale render, with some white stone, under low roofs of canal tile.",
+  "walls": ["#c08468", "#b57a60", "#cd9a7c", "#d9bfa2", "#c79072", "#e0cfb8", "#b98a70"],
+  "roofs": ["#b06f51", "#a2634a", "#bb8163", "#a87a62"],
+  "ground": "#ab9f8d",
+  "road": "#676768",
+  "green": "#607b46",
+  "tiles": ["#b87a5a", "#aa6a4d", "#c18a69", "#9c634a"],
+  "glass": 0.2,
+  "photo": 0.4
+}

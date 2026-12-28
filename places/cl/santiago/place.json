@@ -1,0 +1,144 @@
+{
+  "id": "cl/santiago",
+  "name": "Santiago",
+  "region": "Santiago Metropolitan Region",
+  "country": "Chile",
+  "names": {
+    "zh": {
+      "name": "圣地亚哥",
+      "region": "圣地亚哥首都大区"
+    },
+    "es": {
+      "name": "Santiago",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "fr": {
+      "name": "Santiago",
+      "region": "Métropolitaine de Santiago"
+    },
+    "ja": {
+      "name": "サンティアゴ",
+      "region": "首都州"
+    },
+    "de": {
+      "name": "Santiago",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "pt": {
+      "name": "Santiago",
+      "region": "Região Metropolitana de Santiago"
+    },
+    "it": {
+      "name": "Santiago del Cile",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "ko": {
+      "name": "산티아고",
+      "region": "산티아고 수도주"
+    },
+    "hi": {
+      "name": "सेण्टियागो",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "pl": {
+      "name": "Santiago",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "ru": {
+      "name": "Сантьяго",
+      "region": "Столичная область"
+    },
+    "he": {
+      "name": "סנטיאגו דה צ'ילה",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "fi": {
+      "name": "Santiago de Chile",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "ar": {
+      "name": "سانتياغو",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "id": {
+      "name": "Santiago de Chile",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "tr": {
+      "name": "Santiago",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "vi": {
+      "name": "Santiago de Chile",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "ne": {
+      "name": "सान्तियागो",
+      "region": "Región Metropolitana de Santiago"
+    },
+    "th": {
+      "name": "ซานเตียโก",
+      "region": "Región Metropolitana de Santiago"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -33.4285,
+    -70.629
+  ],
+  "reach": 3400,
+  "population": 6139087,
+  "populationSource": "https://www.openstreetmap.org/node/50016356",
+  "qualifies": "Santiago has about 6,139,087 people.",
+  "osm": "node/50016356",
+  "wikidata": "Q2887",
+  "style": "santiago",
+  "maintainers": [
+    "FabsHazard"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 26218,
+    "drawn": 26000,
+    "recorded": 216,
+    "floors": 6077,
+    "guessed": 19707,
+    "sections": 810,
+    "bridges": 436,
+    "trees": 61221,
+    "mappedTrees": 11636
+  },
+  "relief": 226,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      -33.41693,
+      -70.60679
+    ],
+    "facing": 77,
+    "distance": 1150,
+    "rise": 0.31
+  },
+  "landmarks": [
+    {"id":"w1179710949","name":"Gran Torre Costanera","names":{"zh":"科斯塔內拉塔","es":"Gran Torre Costanera","fr":"Gran Torre Santiago","ja":"グラントーレ・サンティアゴ","de":"Gran Torre Santiago","pt":"Gran Torre Costanera","it":"Gran Torre Costanera","ko":"그란 토레 산티아고","hi":"ग्रान तोरे कोस्तानेरा","pl":"Gran Torre Santiago","ru":"Гран Торре Сантьяго","he":"גראן טורה סנטיאגו","fi":"Gran Torre Santiago","ar":"برج سانتياغو الكبير","id":"Gran Torre Santiago","tr":"Gran Torre Santiago","th":"กรันตอร์เรซานเตียโก"}},
+    {"id":"r394238","name":"Palacio de La Moneda","names":{"zh":"拉莫内达宫","es":"Palacio de La Moneda","fr":"La Moneda","ja":"モネダ宮殿","de":"Palast La Moneda","pt":"Palácio de La Moneda","it":"Palacio de La Moneda","ko":"모네다 궁전","hi":"ला मोनेदा महल","pl":"Palacio de La Moneda","ru":"Ла-Монеда","he":"ארמון לה מונדה","ar":"قصر لامونيدا","id":"Palacio de La Moneda","tr":"Palacio de La Moneda","th":"วังลาโมเนดา"}},
+    {"id":"r17172819","name":"Catedral Metropolitana de Santiago","wikidata":"Q15042373","names":{"zh":"圣地亚哥主教座堂","es":"Catedral Metropolitana de Santiago","fr":"Cathédrale métropolitaine de Santiago du Chili","de":"Catedral metropolitana de Santiago","pt":"Catedral Metropolitana de Santiago","it":"Cattedrale di San Giacomo","ru":"Кафедральный собор Сантьяго-де-Чили","id":"Katedral Santiago","tr":"Santiago Metropoliten Katedrali"}},
+    {"id":"w1330806606","name":"Virgen del Cerro San Cristóbal","names":{"zh":"圣克里斯托瓦尔山圣母无玷始胎朝圣地","es":"Santuario del Cerro San Cristóbal","it":"Santuario della Collina San Cristoforo"}},
+    {"id":"w579064353","name":"Castillo Hidalgo","names":{"es":"Castillo Hidalgo","de":"Castillo Hidalgo"}}
+  ]
+}

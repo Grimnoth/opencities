@@ -1,0 +1,35 @@
+{
+  "id": "w525658975",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "Estimate from two mapped levels and a 7.5 m surface median. No classified roof supports the taller imported height.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/525658975",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7592987,
+          -82.6362838
+        ],
+        [
+          27.7592817,
+          -82.6361866
+        ],
+        [
+          27.7590986,
+          -82.6362274
+        ],
+        [
+          27.7591156,
+          -82.6363246
+        ]
+      ],
+      "top": 7.5,
+      "windows": "auto"
+    }
+  ]
+}

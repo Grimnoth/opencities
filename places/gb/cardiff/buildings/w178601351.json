@@ -1,0 +1,92 @@
+{
+  "id": "w178601351",
+  "name": "Lady Isle House",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 37.1,
+      "source": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+    "https://www.openstreetmap.org/way/178601351"
+  ],
+  "notes": "The levels and their heights are measured from the laser scan of November 2020. The height is that of the highest large roof, without lifts, plant or masts on it. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.455086,
+          -3.177928
+        ],
+        [
+          51.455196,
+          -3.178075
+        ],
+        [
+          51.455211,
+          -3.178096
+        ],
+        [
+          51.455094,
+          -3.178322
+        ],
+        [
+          51.455313,
+          -3.178622
+        ],
+        [
+          51.455259,
+          -3.178722
+        ],
+        [
+          51.455277,
+          -3.178746
+        ],
+        [
+          51.455238,
+          -3.178819
+        ],
+        [
+          51.454879,
+          -3.178327
+        ]
+      ],
+      "top": 18.9,
+      "windows": "separate",
+      "wall": "#b99f7a",
+      "roofColor": "#8d8f90"
+    },
+    {
+      "outline": [
+        [
+          51.454953,
+          -3.178174
+        ],
+        [
+          51.455069,
+          -3.177953
+        ],
+        [
+          51.455204,
+          -3.178099
+        ],
+        [
+          51.454995,
+          -3.178495
+        ],
+        [
+          51.454884,
+          -3.178326
+        ]
+      ],
+      "base": 18.9,
+      "top": 37.1,
+      "windows": "separate",
+      "wall": "#b99f7a",
+      "roofColor": "#8d8f90"
+    }
+  ]
+}

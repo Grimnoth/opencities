@@ -1,0 +1,203 @@
+{
+  "id": "us/logan",
+  "name": "Logan",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Logan",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Logan",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "로건",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Logan",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Logan",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Logan",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Logan",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Logan",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Logan",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.73131,
+    -111.83491
+  ],
+  "reach": 5000,
+  "population": 54680,
+  "populationSource": "https://www.openstreetmap.org/relation/198839",
+  "qualifies": "Logan has about 54,680 people.",
+  "osm": "relation/198839",
+  "wikidata": "Q482657",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      41.73413,
+      -111.82796
+    ],
+    "mid": [
+      41.73413,
+      -111.82796
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 20319,
+    "drawn": 20319,
+    "recorded": 4,
+    "floors": 121,
+    "guessed": 20194,
+    "sections": 529,
+    "bridges": 4,
+    "trees": 87303,
+    "mappedTrees": 1651,
+    "canopy": 104825,
+    "measured": 18797,
+    "notMeasured": 1522
+  },
+  "relief": 656,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/logan-temple.mjs",
+      "used": "Shape of Logan Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/logan-temple-grounds.mjs",
+      "used": "Shape of Logan Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/logan-temple-bench.mjs",
+      "used": "Shape of Logan Utah Temple bench with trumpet and camera"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      41.73413,
+      -111.82785
+    ],
+    "facing": 285,
+    "distance": 250,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      41.734099,
+      -111.827394
+    ],
+    "facing": 270,
+    "rise": -0.15
+  },
+  "private": ["w1041168831"],
+  "landmarks": [
+    {"id":"r20738167","name":"Logan Utah Temple","names":{"zh":"猶他洛根聖殿","es":"Templo de Logan","fr":"Temple de Logan","ja":"ローガン神殿","de":"Logan-Utah-Tempel","pt":"Templo de Logan"}},
+    {"id":"w36946958","name":"Logan Tabernacle"},
+    {"id":"w36942981","name":"Cache County Courthouse"},
+    {"id":"r17802178","name":"Old Main","names":{}},
+    {"id":"w29267128","name":"Dee Glen Smith Spectrum","names":{}}
+  ]
+}

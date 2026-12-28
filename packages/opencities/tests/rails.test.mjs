@@ -14,6 +14,81 @@ const small = () => ({
 });
 const build = (data) => buildRails(data, () => 0, { defines: {}, uniforms: {} }, async () => {});
 
+test("aerial lifts use mapped supports and move upright cabins in opposite directions", async () => {
+  const data = small();
+  data.gondolas = [{ id: 1, points: [[0, 0, 1], [100, 0, 0], [200, 0, 1]] }];
+  assert.deepEqual(checkRails(data), []);
+  const rails = await build(data);
+  const [towers, cables, cabins] = rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
+  assert.equal(towers.count, 6);
+  assert.ok(cables.geometry.attributes.position.count > 8);
+  const position = (i) => cabins.instanceMatrix.array.slice(i * 16 + 12, i * 16 + 15);
+  rails.clock(1);
+  const left = position(0), right = position(cabins.count / 2);
+  rails.clock(2);
+  const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+  assert.ok(position(0)[0] < left[0] && position(cabins.count / 2)[0] > right[0]);
+  near(distance(right, position(cabins.count / 2)), 5);
+  assert.ok(cabins.instanceMatrix.array.every(Number.isFinite));
+  const version = cabins.instanceMatrix.version;
+  rails.follow(3000);
+  rails.clock(3);
+  assert.equal(cabins.instanceMatrix.version, version);
+  rails.follow(500);
+  rails.clock(4);
+  assert.ok(cabins.instanceMatrix.version > version);
+  let disposed = 0;
+  for (const resource of [cabins, towers, cables.geometry, cabins.geometry, cabins.material, cables.material]) {
+    resource.addEventListener("dispose", () => disposed++);
+  }
+  rails.dispose();
+  assert.equal(disposed, 6);
+});
+
+test("aerial lifts get dark at night", async () => {
+  const data = small(), uNight = { value: 0 };
+  data.gondolas = [{ id: 1, points: [[0, 0, 1], [100, 0, 1]] }];
+  const rails = await buildRails(data, () => 0, { defines: {}, uniforms: { uNight } }, async () => {});
+  const [towers, cables, cabins] = rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
+  const bright = () => [towers, cables, cabins].map((m) => m.material.color.g);
+  rails.clock(1);
+  const day = bright();
+  near(day[0], 1);
+  uNight.value = 1;
+  rails.clock(2);
+  bright().forEach((v, i) => assert.ok(v < day[i] * 0.3));
+});
+
+test("aerial lifts reject empty spans and invalid station flags", () => {
+  for (const points of [[], [[0, 0, 1], [0, 0, 0]], [[0, 0, 1], [10, 0, 2]]]) {
+    assert.ok(checkRails({ ...small(), gondolas: [{ id: 1, points }] }).some((m) => m.includes("gondolas")));
+  }
+});
+
+test("close approach pylons keep the cable and cabin level through a station", async () => {
+  const data = small();
+  data.gondolas = [{ id: 1, points: [[-95, 0, 1], [-17, 0, 0], [-12, 0, 0], [0, 0, 1], [12, 0, 0], [95, 0, 1]] }];
+  const rails = await build(data);
+  const [, cables, cabins] = rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
+  const vertices = cables.geometry.attributes.position.array, original = vertices.slice();
+  let passes = 0;
+  for (let i = 0; i < vertices.length; i += 3) {
+    if (Math.abs(vertices[i]) <= 12) near(vertices[i + 1], 11);
+  }
+  for (let frame = 0; frame < 400; frame++) {
+    rails.clock(frame / 20);
+    const m = cabins.instanceMatrix.array;
+    for (let i = 0; i < cabins.count; i += 4) {
+      if (Math.abs(m[16 * i + 12]) > 8) continue;
+      passes++;
+      near(m[16 * i + 13], 11 - 0.75);
+    }
+  }
+  assert.ok(passes > 20);
+  assert.deepEqual(vertices, original);
+  rails.dispose();
+});
+
 test("a train slows down for its stop, waits there with its middle at the platform's, and leaves the map", () => {
   const { total, at } = timeline({ long: 1000, stops: [[300, 30]] }, 40, 20);
   near(at(0), 0); near(at(total), 1040);

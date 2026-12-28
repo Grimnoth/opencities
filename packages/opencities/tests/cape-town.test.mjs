@@ -2,7 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { evenCliffs, falseLight, upslope } from "../src/builder/capetown.mjs";
 import { raisesPeaks } from "../src/builder/records.mjs";
-import { STYLES } from "../src/engine/styles.ts";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { withLook } from "../src/look.mjs";
+import { lookOf } from "../src/engine/styles.ts";
 
 test("the city stands on bare ground, and the mountain keeps the world's heights", () => {
   assert.equal(upslope(10), 0);
@@ -16,7 +20,9 @@ test("only Cape Town raises its summits in a city, and shows the whole photo abo
   assert.ok(raisesPeaks([-33.928, 18.42]));
   assert.ok(!raisesPeaks([48.8566, 2.3522]));
   assert.ok(!raisesPeaks([-22.95, -43.2]));
-  assert.deepEqual(Object.keys(STYLES).filter((k) => STYLES[k].open !== undefined), ["cape-town"]);
+  const root = new URL("../../../places/", import.meta.url), folders = readdirSync(root, { withFileTypes: true }).filter((c) => c.isDirectory()).flatMap((c) => readdirSync(new URL(`${c.name}/`, root), { withFileTypes: true }).filter((p) => p.isDirectory()).map((p) => `${c.name}/${p.name}`));
+  const raised = folders.filter((f) => { const folder = fileURLToPath(new URL(`${f}/`, root)); return existsSync(join(folder, "place.json")) && lookOf(withLook(folder, JSON.parse(readFileSync(join(folder, "place.json"), "utf8")))).open !== undefined; });
+  assert.deepEqual(raised, ["za/cape-town"]);
 });
 
 test("false black and white on the cliffs take the color around them, and nothing else changes", async () => {

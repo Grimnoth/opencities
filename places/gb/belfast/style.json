@@ -1,0 +1,14 @@
+{
+  "about": "Dark red brick in long terraces, with cream render, sandstone and Portland stone in the center, under slate.",
+  "walls": ["#8a4a3a", "#9c5743", "#a66a54", "#d9d1c3", "#7f4a3d", "#b8a68b", "#c6bfb0", "#94523f"],
+  "roofs": ["#7c7e81", "#94938f", "#63676c"],
+  "ground": "#9b988f",
+  "road": "#5f6063",
+  "green": "#5a7f42",
+  "tiles": ["#53585f", "#5f646a", "#494e54", "#6b6562"],
+  "wild": "#6d7448",
+  "rock": "#77736c",
+  "glass": 0.45,
+  "photo": 0.4,
+  "clear": 30000
+}

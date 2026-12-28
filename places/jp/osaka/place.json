@@ -1,0 +1,175 @@
+{
+  "id": "jp/osaka",
+  "name": "Osaka",
+  "region": "Osaka Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "大阪市",
+      "region": "大阪府"
+    },
+    "es": {
+      "name": "Osaka",
+      "region": "Prefectura de Osaka"
+    },
+    "fr": {
+      "name": "Osaka",
+      "region": "Préfecture d'Osaka"
+    },
+    "ja": {
+      "name": "大阪市",
+      "region": "大阪府"
+    },
+    "de": {
+      "name": "Osaka",
+      "region": "Präfektur Osaka"
+    },
+    "pt": {
+      "name": "Osaka",
+      "region": "Prefeitura de Osaka"
+    },
+    "it": {
+      "name": "Osaka",
+      "region": "Prefettura di Osaka"
+    },
+    "ko": {
+      "name": "오사카시",
+      "region": "오사카부"
+    },
+    "hi": {
+      "name": "ओसक"
+    },
+    "pl": {
+      "name": "Osaka",
+      "region": "Prefektura Osaka"
+    },
+    "ru": {
+      "name": "Осака",
+      "region": "Префектура Осака"
+    },
+    "he": {
+      "name": "אוסקה",
+      "region": "אוסקה"
+    },
+    "fi": {
+      "name": "Osaka",
+      "region": "Osakan prefektuuri"
+    },
+    "ar": {
+      "name": "أوساكا",
+      "region": "محافظة أوساكا"
+    },
+    "id": {
+      "name": "Osaka",
+      "region": "Prefektur Osaka"
+    },
+    "tr": {
+      "name": "Osaka"
+    },
+    "vi": {
+      "name": "Ōsaka"
+    },
+    "ne": {
+      "name": "ओसाका"
+    },
+    "th": {
+      "name": "โอซากะ",
+      "region": "จังหวัดโอซากะ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.681,
+    135.5005
+  ],
+  "reach": 5000,
+  "population": 2691185,
+  "populationSource": "https://www.openstreetmap.org/relation/358674",
+  "qualifies": "Osaka has about 2,691,185 people.",
+  "osm": "relation/358674",
+  "wikidata": "Q35765",
+  "style": "osaka",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 281673,
+    "drawn": 44200,
+    "recorded": 43048,
+    "floors": 189,
+    "guessed": 963,
+    "sections": 6296,
+    "bridges": 1650,
+    "trees": 44531,
+    "mappedTrees": 6535,
+    "joined": 237473,
+    "blocks": 60659,
+    "canopy": 37996
+  },
+  "relief": 19,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "private": ["w245405690", "w268225936", "w428237808"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism (Japan), edited by OpenCities",
+      "license": "CC BY 4.0, also usable under the ODbL",
+      "url": "https://www.mlit.go.jp/plateau/",
+      "used": "Ground heights, shapes of some landmarks, and heights of buildings that the map has no height for"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    }
+  ],
+  "view": {
+    "at": [
+      34.6872,
+      135.5261
+    ],
+    "facing": 62,
+    "distance": 330,
+    "rise": 0.24,
+    "lookUp": 8
+  },
+  "walk": {
+    "at": [
+      34.68585,
+      135.52572
+    ],
+    "facing": 3
+  },
+  "landmarks": [
+    {"id":"w34619038","name":"Osaka Castle","names":{"zh":"大阪城","es":"Castillo Osaka","fr":"Château d'Osaka","ja":"大阪城","de":"Burg Ōsaka","pt":"Castelo de Osaka","it":"Castello di Osaka","ko":"오사카성","pl":"Zamek Ōsaka","ru":"Замок в Осаке","he":"טירת אוסקה","fi":"Osakan linna","ar":"قلعة أوساكا","id":"Istana Osaka","tr":"Osaka Kalesi","vi":"Thành Osaka","th":"ปราสาทโอซากะ"}},
+    {"id":"w162382613","name":"Central Public Hall","names":{"zh":"大阪市中央公会堂","ja":"大阪市中央公会堂","ko":"오사카시 중앙공회당"}},
+    {"id":"r3389505","name":"Umeda Sky Building","names":{"zh":"梅田蓝天大厦","es":"Umeda Sky Building","fr":"Umeda Sky Building","ja":"梅田スカイビル","it":"Umeda Sky Building","ko":"우메다 스카이 빌딩","pl":"Umeda Sky Building","ru":"Umeda Sky Building","he":"בניין אומדה סקיי","fi":"Umeda Sky Building","ar":"مبنى أوميدا سكاي","id":"Umeda Sky Building","tr":"Umeda Sky Building","th":"อุเมะดะสกาย"}},
+    {"id":"w254319878","name":"Tsutenkaku","names":{"zh":"通天阁","es":"Tsūtenkaku","fr":"Tsūtenkaku","ja":"通天閣","de":"Tsūtenkaku","it":"Tsūtenkaku","ko":"통천각","ru":"Цутэнкаку","fi":"Tsūtenkaku","ar":"تسوتنكاكو","id":"Tsūtenkaku","tr":"Tsūtenkaku","vi":"Tsūtenkaku"}},
+    {"id":"w258846917","name":"Shitenno-ji","wikidata":"Q339859","names":{"zh":"四天王寺","es":"Shitennō-ji","fr":"Temple Shitennō","ja":"四天王寺","de":"Shitennō-ji","pt":"Shitennō-ji","it":"Shitennō-ji","ko":"시텐노지","pl":"Shitennō-ji","ru":"Ситэнно-дзи","he":"שיטנו-ג'י","fi":"Shitennō-ji","id":"Shitennō-ji","tr":"Shitennō-ji","vi":"Shitennō-ji"}}
+  ]
+}

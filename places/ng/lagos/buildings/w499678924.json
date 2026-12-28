@@ -1,0 +1,13 @@
+{
+ "id": "w499678924",
+ "name": "Lekki-Ikoyi Link Bridge",
+ "by": "armandParser",
+ "facts": {
+  "height": {
+   "value": 90,
+   "source": "https://www.as-p.com/projects/lekki-ikoyi-link-bridge-291",
+   "checked": "2026-12-26"
+  }
+ },
+ "notes": "The height of the tower, which the source calls a 90 meter high pylon."
+}

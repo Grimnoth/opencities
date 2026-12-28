@@ -1,0 +1,8 @@
+# Lessons from Trivandrum
+
+- **Most heights are guesses.** The map has 145,000 buildings in this square, most of them outlines that Microsoft found from the air, and only about 700 of those drawn have a height or floors. The small ones are joined into blocks, because leaving them out emptied the fishing villages on the coast.
+- **Look for heights that don't fit the floors.** Around the engineering college, mappers gave 50 m to houses of two floors, and one hostel of four floors was 100 m. `trueFloors` in `builder/cities/in-trivandrum.mjs` sets such buildings to their floors. The same list holds towers whose builder publishes more floors than the map.
+- **The map's highest roof was a mistake.** The low roofs around Padmanabhaswamy Temple were tagged 60 m, so they stood twice as tall as its gopuram and hid it. Look at the best-known landmark first.
+- **The gopuram's height differs by source.** The temple says about 35 m and the city's master plan 100 feet. A photo measured against the mapped width gives about 31 m above the landing and 33 m above the street.
+- **Palms make the city.** The map has only 21 of its palms, so `palms` turns part of the typical trees into palms. The share is a guess.
+- **Copyright.** Section 52(1)(s) of the [Copyright Act of 1957](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/India#Freedom_of_panorama) lets people paint, draw, engrave and photograph buildings, and doesn't mention 3D models. The designer of Beemapally Dargah died in 2026, so the mosque is made of simple sections. The other four landmarks are from the 19th century or earlier. This is our careful reading, not legal advice.

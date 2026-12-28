@@ -1,0 +1,89 @@
+{
+ "id": "w75130384",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 18.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6041836, 3.893389],
+    [43.6040983, 3.893327],
+    [43.6040354, 3.8933332],
+    [43.6040623, 3.893724],
+    [43.6042106, 3.8937054]
+   ],
+   "top": 2.5,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041146, 3.8935741],
+    [43.6041059, 3.893445],
+    [43.6040228, 3.8932764],
+    [43.6040501, 3.8936801]
+   ],
+   "top": 18.3,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041909, 3.8936623],
+    [43.6041719, 3.8933817],
+    [43.6041059, 3.893445],
+    [43.6041146, 3.8935741]
+   ],
+   "top": 18.1,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6042017, 3.8935449],
+    [43.6042006, 3.8935068],
+    [43.6041881, 3.8934705],
+    [43.6041827, 3.8933901],
+    [43.6041719, 3.8933817],
+    [43.6041909, 3.8936623],
+    [43.6040501, 3.8936801],
+    [43.6040534, 3.8937289],
+    [43.604204, 3.89371],
+    [43.6041949, 3.8935736]
+   ],
+   "top": 2.8,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6041059, 3.893445],
+    [43.6041719, 3.8933817],
+    [43.6040228, 3.8932764]
+   ],
+   "top": 17.7,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6040501, 3.8936801],
+    [43.6041909, 3.8936623],
+    [43.6041146, 3.8935741]
+   ],
+   "top": 17.7,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  }
+ ]
+}

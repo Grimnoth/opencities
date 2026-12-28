@@ -1,0 +1,17 @@
+{
+  "id": "cheonggyecheon-solid-jangtonggyo-deck",
+  "name": "Cheonggyecheon, Samilgyo",
+  "building": "r10718843",
+  "by": "andyszy",
+  "at": [
+    37.5683834,
+    126.98568182
+  ],
+  "source": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "partly": true,
+  "replaces": [],
+  "notes": "Walls, water, paths, stairs, fountain and crossings from OpenStreetMap. Heights estimated from the old ground with water 5 m below the street. The cascade, wall split, shore curves, steps, planting, street trees, lane positions beside the stream, colors, bridge piers, widths and thicknesses are estimates. The east cut ends beneath Samilgyo. Drawing: https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/cheonggyecheon.mjs",
+  "corners": [-70,57,-109,0,-1,0,1,0,0,57,1,238,0,-1,0,1,0,0,23,0,-258,0,-1,0,1,0,0,56,1,240,0,-1,0,1,0,0],
+  "faces": [["#aaa9a3","plain",0,1,2,3,4,5,6,7,8,9,10,11]]
+}

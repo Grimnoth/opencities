@@ -178,6 +178,12 @@ export function above(top, ground, n, CELL = 32) {
 /** A roof's color from its mean in the photo. The photo is a little green in the shade and moss grows on flat roofs, so only a clear blue-green is copper. */
 export function colorOf([r, g, b]) { const copper = g > r * 1.18 && b > r * 1.08, m = (r + g + b) / 3; return paintOf(!copper && g > r * 1.06 ? [m, m, m] : [r, g, b]); }
 
+/** The color of a roof from its spots in the photo: its sunny clay where there is enough of it, or else its sunny half. `cast` evens out a photo that is too green or blue. */
+export function roofColor(spots, cast = [1, 1, 1]) {
+  const seen = spots.map((q) => q.map((v, i) => v * cast[i])).sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]), clay = seen.filter(([r, g, b]) => r > g * 1.12 && r > b * 1.18), sunny = clay.length > seen.length * 0.35 ? clay.slice(clay.length >> 1) : seen.slice(seen.length >> 1);
+  return sunny.length ? colorOf([0, 1, 2].map((k) => sunny.reduce((s, q) => s + q[k], 0) / sunny.length)) : "";
+}
+
 /** The gray of a roof that the map calls tiled or copper, from its color in the photo, or null when that is clay after all. `sure` says someone looked and saw no clay or copper there. */
 export function grayOf(seen, sure = false) { const other = /^#(7d4a3a|94553f|a65f45|b56b4e|6f9484|86aa98)$/.test(seen); return !seen || (other && !sure) ? null : other ? "#565a5e" : seen; }
 
@@ -219,16 +225,16 @@ const same = (t) => /3dbag|ahn/i.test(`${t["source:height"] ?? ""} ${t["height:s
 
 /**
  * Gives every building its measured roof, for `roofs` in a city's file: by its number in the register, or else by where it stands. A building that steps by 3 m or more is drawn in its levels, each with a roof of its own: within `near` meters of a spot in `focus`, or when it is large.
- * `gray` lists buildings whose copper on the map is gray in the photo. `water` is how high the canals stand above the sea, to measure the boats in them. Churches also get the towers and spires that the scan saw.
+ * `gray` lists buildings whose copper on the map is gray in the photo. `cast` is what to multiply the photo's red, green and blue by, where clay roofs come out gray. `water` is how high the canals stand above the sea, to measure the boats in them. Churches also get the towers and spires that the scan saw.
  */
-export async function dutchRoofs(buildings, box, { center, drawn = [], say = () => {}, focus = [], near = 0, large = 500, wall, water = 0, gray = [] } = {}) {
+export async function dutchRoofs(buildings, box, { center, drawn = [], say = () => {}, focus = [], near = 0, large = 500, wall, water = 0, gray = [], cast } = {}) {
   const known = await dutchBuildings(box, say), byNumber = new Map(known.map((q) => [q.id, q])), { to, from } = project(center), half = halfOfBox(box), n = half * 2;
   const photo = await photoGrid(center, half, false), up = await standing(centerOf(box), half), bare = await heights("dsm", centerOf(box), half);
   // Roof planes by where they stand, for buildings without a number.
   const CELL = 40, grid = new Map(), local = (q) => { const [lon, lat] = fromGrid(q); return to({ lat, lon }); };
   for (const b of known) for (const p of b.levels) { const c = middle(p.ring), k = `${Math.floor(c[0] / CELL)},${Math.floor(c[1] / CELL)}`; (grid.get(k) ?? grid.set(k, []).get(k)).push([b, p]); }
   const under = ([e, f]) => { const x = Math.floor(e / CELL), y = Math.floor(f / CELL); for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const [b, p] of grid.get(`${x + i},${y + j}`) ?? []) if (inside([e, f], p.ring)) return b; return null; };
-  const paint = (spots) => { const seen = spots.map(([c, r]) => { const k = (r * n + c) * 3; return [photo[k], photo[k + 1], photo[k + 2]]; }).sort((a, b) => a[0] + a[1] + a[2] - b[0] - b[1] - b[2]), clay = seen.filter(([r, g, b]) => r > g * 1.12 && r > b * 1.18), sunny = clay.length > seen.length * 0.35 ? clay.slice(clay.length >> 1) : seen.slice(seen.length >> 1); return sunny.length ? colorOf([0, 1, 2].map((k) => sunny.reduce((s, q) => s + q[k], 0) / sunny.length)) : ""; };
+  const paint = (spots) => roofColor(spots.map(([c, r]) => { const k = (r * n + c) * 3; return [photo[k], photo[k + 1], photo[k + 2]]; }), cast);
   const spotsIn = (ring) => { const out = []; cells(ring, half, n, (k, c, r) => out.push([c, r, up[k]])); return out; };
   // Buildings that the map already draws in sections keep those.
   const parts = new Map();

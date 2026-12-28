@@ -7,9 +7,9 @@ export type Fall = [name: string, tall: number, fame: number, ...path: number[]]
 
 const vertex = /* glsl */ `
   attribute vec3 aFall; // across from -1 to 1, meters down, how tall
-  varying vec3 vFall; varying float vDist;
+  varying vec3 vFall; varying float vDist; varying vec3 vPos;
   void main() {
-    vFall = aFall;
+    vFall = aFall; vPos = position;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -18,7 +18,7 @@ const vertex = /* glsl */ `
 const fragment = /* glsl */ `
   ${fog}
   uniform float uTime; uniform float uStorm;
-  varying vec3 vFall; varying float vDist;
+  varying vec3 vFall; varying float vDist; varying vec3 vPos;
   float dot2(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
   float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dot2(i), dot2(i + vec2(1.0, 0.0)), f.x), mix(dot2(i + vec2(0.0, 1.0)), dot2(i + vec2(1.0, 1.0)), f.x), f.y); }
   void main() {
@@ -29,17 +29,18 @@ const fragment = /* glsl */ `
     float body = 1.0 - smoothstep(0.35, 1.0, abs(across) + (strands - 0.5) * 0.7);
     float a = body * (0.8 + 0.2 * strands) * smoothstep(0.0, 0.02, down) * (1.0 - 0.45 * smoothstep(0.7, 1.0, down));
     vec3 c = mix(vec3(0.88, 0.92, 0.94), vec3(1.0), strands) * mix(uGround, vec3(1.0), 0.15) * (1.0 - 0.12 * uStorm);
-    gl_FragColor = vec4(haze(c, vDist), a);
+    gl_FragColor = vec4(haze(c, vDist, vPos), a);
   }
 `;
 const mistVertex = /* glsl */ `
   attribute vec2 aMist; // size in meters, and a number of its own from 0 to 1
   uniform float uTime; uniform float uScale;
-  varying float vLife; varying float vDist;
+  varying float vLife; varying float vDist; varying vec3 vPos;
   void main() {
     float t = fract(uTime * 0.07 + aMist.y);
     vLife = sin(t * 3.1416);
     vec3 p = position + vec3(sin(aMist.y * 40.0) * 0.8, 0.9, cos(aMist.y * 40.0) * 0.8) * t * aMist.x * 0.7;
+    vPos = p;
     vec4 mv = modelViewMatrix * vec4(p, 1.0);
     vDist = -mv.z;
     gl_PointSize = clamp(aMist.x * uScale / -mv.z, 1.0, 400.0);
@@ -48,11 +49,11 @@ const mistVertex = /* glsl */ `
 `;
 const mistFragment = /* glsl */ `
   ${fog}
-  varying float vLife; varying float vDist;
+  varying float vLife; varying float vDist; varying vec3 vPos;
   void main() {
     float d = length(gl_PointCoord - 0.5) * 2.0;
     // Up close a puff would cover the whole screen.
-    gl_FragColor = vec4(haze(vec3(0.93, 0.95, 0.96) * uGround, vDist), pow(max(0.0, 1.0 - d), 1.6) * vLife * 0.22 * smoothstep(15.0, 80.0, vDist));
+    gl_FragColor = vec4(haze(vec3(0.93, 0.95, 0.96) * uGround, vDist, vPos), pow(max(0.0, 1.0 - d), 1.6) * vLife * 0.22 * smoothstep(15.0, 80.0, vDist));
   }
 `;
 

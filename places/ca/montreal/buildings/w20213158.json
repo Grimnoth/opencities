@@ -1,0 +1,12 @@
+{
+  "id": "w20213158",
+  "name": "Montreal Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 165,
+      "source": "https://parcolympique.qc.ca/en/our-facilities/olympic-park-tower/",
+      "checked": "2026-12-28"
+    }
+  }
+}

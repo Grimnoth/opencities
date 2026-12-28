@@ -1,0 +1,301 @@
+{
+ "id": "w87182656",
+ "name": "Freedom Monument",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 42.7,
+   "source": "https://www.latvia.travel/en/sight/freedom-monument",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/87182656",
+  "https://en.wikipedia.org/wiki/Freedom_Monument",
+  "https://commons.wikimedia.org/wiki/File:Freedom_monument_Latvia_plan.png",
+  "https://commons.wikimedia.org/wiki/File:0873_LVA_Riga_freedom_monument_SE.jpg"
+ ],
+ "notes": "The map draws the round terrace. The 42.7 m is from Latvia's official travel site. English Wikipedia gives 1.8 m of steps, two 3.5 m base blocks, a 6 m block, a 19 m column and a 9 m figure, 42.8 m in all, so the figure is drawn 0.1 m shorter. Where the monument stands on the terrace and which way it faces are estimated from the plan on Wikimedia Commons. The figure and its stars are plain blocks, the sculptures are left out, and the colors are estimated from a photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     56.951544,
+     24.113616
+    ],
+    [
+     56.951522,
+     24.113616
+    ],
+    [
+     56.951498,
+     24.113607
+    ],
+    [
+     56.951473,
+     24.113588
+    ],
+    [
+     56.95145,
+     24.113561
+    ],
+    [
+     56.951429,
+     24.113527
+    ],
+    [
+     56.951411,
+     24.113473
+    ],
+    [
+     56.951402,
+     24.113432
+    ],
+    [
+     56.951397,
+     24.11339
+    ],
+    [
+     56.951396,
+     24.113339
+    ],
+    [
+     56.951347,
+     24.113261
+    ],
+    [
+     56.951435,
+     24.113073
+    ],
+    [
+     56.95149,
+     24.113146
+    ],
+    [
+     56.95152,
+     24.113144
+    ],
+    [
+     56.951536,
+     24.113143
+    ],
+    [
+     56.951552,
+     24.113147
+    ],
+    [
+     56.951568,
+     24.113157
+    ],
+    [
+     56.951584,
+     24.11317
+    ],
+    [
+     56.951598,
+     24.113185
+    ],
+    [
+     56.951612,
+     24.113202
+    ],
+    [
+     56.951626,
+     24.11323
+    ],
+    [
+     56.951639,
+     24.113264
+    ],
+    [
+     56.951647,
+     24.113294
+    ],
+    [
+     56.951655,
+     24.113331
+    ],
+    [
+     56.951659,
+     24.113397
+    ],
+    [
+     56.951658,
+     24.113434
+    ],
+    [
+     56.95165,
+     24.113477
+    ],
+    [
+     56.951631,
+     24.113533
+    ],
+    [
+     56.951606,
+     24.113578
+    ],
+    [
+     56.95158,
+     24.113602
+    ]
+   ],
+   "top": 0.5,
+   "wall": "#96685f",
+   "roofColor": "#96685f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     56.951518,
+     24.113264
+    ],
+    [
+     56.951443,
+     24.113147
+    ],
+    [
+     56.951389,
+     24.113262
+    ],
+    [
+     56.951464,
+     24.11338
+    ]
+   ],
+   "base": 0.5,
+   "top": 5.8,
+   "wall": "#96685f",
+   "roofColor": "#96685f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     56.951512,
+     24.113263
+    ],
+    [
+     56.951444,
+     24.113157
+    ],
+    [
+     56.951395,
+     24.113263
+    ],
+    [
+     56.951463,
+     24.11337
+    ]
+   ],
+   "base": 5.8,
+   "top": 9.3,
+   "wall": "#d6cfbf",
+   "roofColor": "#d6cfbf",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     56.951497,
+     24.113266
+    ],
+    [
+     56.951445,
+     24.113186
+    ],
+    [
+     56.95141,
+     24.113261
+    ],
+    [
+     56.951462,
+     24.113341
+    ]
+   ],
+   "base": 9.3,
+   "top": 15.3,
+   "wall": "#a9a6a0",
+   "roofColor": "#a9a6a0",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     56.951471,
+     24.113264
+    ],
+    [
+     56.95145,
+     24.113232
+    ],
+    [
+     56.951436,
+     24.113263
+    ],
+    [
+     56.951456,
+     24.113295
+    ]
+   ],
+   "base": 15.3,
+   "top": 34.3,
+   "wall": "#d6cfbf",
+   "roofColor": "#5f9a84",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     56.951462,
+     24.113262
+    ],
+    [
+     56.951453,
+     24.113248
+    ],
+    [
+     56.951445,
+     24.113265
+    ],
+    [
+     56.951454,
+     24.113278
+    ]
+   ],
+   "base": 34.3,
+   "top": 41.2,
+   "wall": "#5f9a84",
+   "roofColor": "#5f9a84",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     56.95146,
+     24.113268
+    ],
+    [
+     56.95145,
+     24.113252
+    ],
+    [
+     56.951447,
+     24.113258
+    ],
+    [
+     56.951457,
+     24.113274
+    ]
+   ],
+   "base": 41.2,
+   "top": 42.7,
+   "roof": "pointed",
+   "roofHeight": 1.5,
+   "wall": "#c9a13b",
+   "roofColor": "#c9a13b",
+   "windows": "none"
+  }
+ ]
+}

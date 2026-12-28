@@ -1,14 +1,30 @@
 import * as THREE from "three";
 import type { Time } from "./light.ts";
 
-export const dome = /* glsl */ `
-  uniform sampler2D uDome, uNextDome;
-  uniform float uBlend, uDrawn;
-  uniform mat3 uEquator;
+/** The color of the air in each direction, for the haze and for the sky where they meet. Needs uHorizon, uGlare and uDisc. */
+export const horizon = /* glsl */ `
+  uniform sampler2D uDome;
+  /** How far the drawn sky shows: 0 before it has loaded, and in a storm. */
+  uniform float uAir;
   vec3 film(vec3 x) {
     vec3 c = clamp(x * (2.51 * x + .03) / (x * (2.43 * x + .59) + .14), 0., 1.);
     return mix(12.92 * c, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c));
   }
+  vec3 airAt(vec3 d) {
+    // The lowest row of the drawn sky is the horizon all around, without clouds. By night and with a low sun, the city's own color leads.
+    vec3 c = uHorizon;
+    float high = smoothstep(.08, .35, uDisc.y);
+    if (uAir > 0.) c = mix(c, film(textureLod(uDome, vec2(atan(d.z, d.x) * .15915494 + .5, 0.), 0.).rgb * .74), mix(.25, .6, high * (1. - min(uNight * 4., 1.))) * uAir);
+    // Air glows most where someone looks toward the sun, and a low sun leaves it orange.
+    return c + (1. - min(c, 1.)) * uGlare * mix(uHorizon, vec3(1.), high) * pow(max(dot(d, uDisc), 0.), 6.) * mix(.25, .45, high) * uAir;
+  }
+`;
+
+/** Comes after `horizon`. */
+export const dome = /* glsl */ `
+  uniform sampler2D uNextDome;
+  uniform float uBlend;
+  uniform mat3 uEquator;
   float grain(vec2 p) {
     vec3 q = fract(p.xyx * .1031);
     q += dot(q, q.yzx + 33.33);

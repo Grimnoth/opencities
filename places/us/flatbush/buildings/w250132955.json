@@ -1,0 +1,20 @@
+{
+  "id": "w250132955",
+  "name": "Kings Theatre",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 25.2,
+      "source": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Lowes_Kings_Flatbush_front_jeh.JPG",
+    "https://commons.wikimedia.org/wiki/File:Kings_Theatre_(53978802394).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kings_theatre.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kings_Theatre_entry_hall.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kings_Theatre_Ceiling.jpg"
+  ],
+  "notes": "Photos by Jim.henderson, Eden, Janine and Jim from New York City, Moucheraud, Spaghettifier, Alexandra Silversmith, on Wikimedia Commons (Public domain, CC BY 2.0, CC BY-SA 4.0). The height is the city’s record of the main roof. A few points on it reach 26 m in the public laser scan."
+}

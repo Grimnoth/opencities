@@ -1,0 +1,12 @@
+{
+  "about": "Pale and beige tile, gray concrete and some brown brick tile, under gray decks, with the green, blue and rust sheet-metal roofs added on top of most houses.",
+  "front": { "bay": 3.7, "inset": 0.2, "sill": 0.33, "frame": -0.24, "brick": 1.95 },
+  "walls": ["#d9d3c6", "#c6bcab", "#b9b7b1", "#e3ded3", "#b0917c", "#cbbfae"],
+  "roofs": ["#a5a39d", "#8b8b88", "#bcb8af"],
+  "ground": "#a19d93",
+  "road": "#5f6165",
+  "green": "#557a40",
+  "tiles": ["#5f7f6c", "#5f7a90", "#8f5a49", "#8d9190"],
+  "wild": "#4d6b3d",
+  "glass": 0.25
+}

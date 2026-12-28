@@ -1,0 +1,11 @@
+{
+  "about": "Red and yellow brick, painted plaster in ochre and white, and roofs of clay tiles, slate and tar.",
+  "front": { "bay": 2.8, "inset": 0.29, "sill": 0.23, "frame": 0.32, "brick": 1.35 },
+  "walls": ["#a4604a", "#c9a877", "#d9cdb6", "#8f5646", "#d3b98c", "#b9b2a6", "#e2dccf"],
+  "roofs": ["#8b8a87", "#9f9d98", "#74767a"],
+  "ground": "#a09c93",
+  "road": "#636569",
+  "green": "#5f7c46",
+  "tiles": ["#a65f45", "#94553f", "#5f6468", "#b56b4e"],
+  "glass": 0.4
+}

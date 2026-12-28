@@ -26,6 +26,8 @@ const OVER = 6, UNDER = 5.6, VIADUCT = 7;
 const CLIMB = 0.03;
 /** Where the map's ground is steeper than any railway, a bank up to this high evens it out. */
 const STEEPEST = 0.045, BANK = 12;
+/** From the middle of a track to the edge of a platform, so a train has room on a bend too. */
+const ROOM = 1.7;
 /** Light rail climbs like a tram. */
 const TRAM = 0.09;
 /** How a track is drawn, as in `engine/rails.ts`: with wires or without, on a bridge, and on a bridge that needs no posts of its own. */
@@ -86,7 +88,7 @@ export function netOf(ways, flat, reach) {
   for (const w of ways) {
     const t = w.tags, layer = Number.parseInt(t.layer ?? "", 10) || 0, line = (w.geometry ?? []).map((p) => p && flat(p));
     const tunnel = (yes(t.tunnel) && t.tunnel !== "building_passage") || t.location === "underground" || (layer < 0 && yes(t.covered)), bridge = !tunnel && yes(t.bridge);
-    const about = { way: w.id, kind: t.railway, tunnel, bridge, layer: bridge ? max(1, layer) : layer, big: !t.service, wired: /contact_line|^yes$/.test(t.electrified ?? ""), known: Boolean(t.electrified), dir: t["railway:preferred_direction"], speed: speedOf(t.maxspeed), usage: t.usage };
+    const about = { way: w.id, kind: t.railway, tunnel, bridge, layer: bridge ? max(1, layer) : layer, big: !t.service, wired: /contact_line|^yes$/.test(t.electrified ?? ""), known: Boolean(t.electrified), dir: t["railway:preferred_direction"], speed: speedOf(t.maxspeed) ?? (t.usage === "tourism" ? 9 : null), usage: t.usage };
     let part = null;
     for (let i = 0; i + 1 < line.length; i++) {
       const a = line[i], b = line[i + 1];
@@ -290,9 +292,18 @@ export function layRails(elements, { center, reach }, scene, say = () => {}) {
     const t = e.tags ?? {}; if (Number(t.layer) < 0 || Number(t.level) < 0 || t.location === "underground" || yes(t.tunnel) || (t.bus === "yes" || t.tram === "yes") && t.train !== "yes") continue;
     for (const ring of outlines(e, flat)) {
       if (ring.some(([x, y]) => max(abs(x), abs(y)) > half)) continue;
-      const by = ring.map(([x, y]) => nearest(x, y)), close = by.filter(([d]) => d < 5); if (close.length < 2 || close.length < ring.length * 0.25 || by.some(([d]) => d < 0.9)) continue;
-      const ups = ring.map(([x, y], i) => (by[i][0] < 7 ? by[i][1] : ring.map(([a, b], j) => [by[j][0] < 7 ? hypot(a - x, b - y) : Infinity, by[j][1]]).sort((q, r) => q[0] - r[0])[0][1]));
-      platforms.push(packed(ring.map(([x, y], i) => ({ x, y, up: ups[i] + 0.76 })))); shapes.push(ring);
+      const close = ring.map(([x, y]) => nearest(x, y)).filter(([d]) => d < 5); if (close.length < 2 || close.length < ring.length * 0.25) continue;
+      // Outlines on the map often reach over the tracks. The trains get their room back, all along every side.
+      const ups = close.map(([, up]) => up), low = ups.reduce((a, b) => min(a, b)) - 3, high = ups.reduce((a, b) => max(a, b)) + 3, xs = ring.map(([x]) => x), ys = ring.map(([, y]) => y), ways = [];
+      for (const i of tracksNear.near(xs.reduce((a, b) => min(a, b)), ys.reduce((a, b) => min(a, b)), xs.reduce((a, b) => max(a, b)), ys.reduce((a, b) => max(a, b)), ROOM)) { const A = nodes[links[i].a], B = nodes[links[i].b]; if (max(A.up, B.up) > low && min(A.up, B.up) < high) ways.push([A.x, A.y, B.x, B.y]); }
+      for (const piece of cutFree(ring, ways, ROOM)) {
+        // The top follows the tracks beside it, also between two corners that are far apart.
+        const line = piece.flatMap(([x, y], i) => { const [u, v] = piece[(i + 1) % piece.length], n = max(1, ceil(hypot(u - x, v - y) / STEP)); return Array.from({ length: n }, (_, k) => [x + ((u - x) * k) / n, y + ((v - y) * k) / n]); }), by = line.map(([x, y]) => nearest(x, y));
+        if (!by.some(([d]) => d < 7)) continue;
+        const top = line.map(([x, y], i) => ({ x, y, up: 0.76 + (by[i][0] < 7 ? by[i][1] : line.map(([a, b], j) => [by[j][0] < 7 ? hypot(a - x, b - y) : Infinity, by[j][1]]).reduce((q, r) => (r[0] < q[0] ? r : q))[1]) }));
+        const kept = thin([...top, top[0]], 0.08).slice(0, -1); if (kept.length < 3) continue;
+        platforms.push(packed(kept)); shapes.push(kept.map(({ x, y }) => [x, y]));
+      }
     }
   }
   // 4. Posts for the wires.
@@ -321,6 +332,34 @@ function outlines(e, flat) {
     }
   }
   return done;
+}
+
+/** What is left of an outline once every line in `ways`, given as [x, y, x, y], has `room` meters free on both sides. It can fall into pieces, and those too narrow to stand on are left out. */
+export function cutFree(ring, ways, room) {
+  // A box around each line. No two are quite as wide, so their sides never lie on top of each other where one line continues another.
+  const boxes = ways.map(([a, b, c, d], i) => { const l = hypot(c - a, d - b) || 1, u = (c - a) / l, v = (d - b) / l, [p, q, e] = [0.618034, 0.754878, 0.569840].map((k, j) => (j < 2 ? room : 0.2) + ((i * k) % 1) * 0.03); return [[a - u * e - v * p, b - v * e + u * p], [a - u * e + v * p, b - v * e - u * p], [c + u * e + v * q, d + v * e - u * q], [c + u * e - v * q, d + v * e + u * q]]; });
+  const size = (r) => r.reduce((s, [x, y], i) => { const [u, v] = r[(i + 1) % r.length]; return s + (x * v - u * y) / 2; }, 0), whole = size(ring) < 0 ? [...ring].reverse() : ring, shapes = [whole, ...boxes.map((b) => (size(b) < 0 ? b.reverse() : b))];
+  const points = shapes.flat(), sides = []; let n = 0;
+  shapes.forEach((r, s) => { r.forEach((_, i) => sides.push({ s, a: n + i, b: n + ((i + 1) % r.length), cuts: [] })); n += r.length; });
+  sides.forEach((p, i) => { for (const q of sides.slice(i + 1)) { if (p.s === q.s) continue; const c = cross(...points[p.a], ...points[p.b], ...points[q.a], ...points[q.b]); if (!c) continue; const [x, y] = points[p.a], [u, v] = points[p.b], k = points.push([x + (u - x) * c[0], y + (v - y) * c[0]]) - 1; p.cuts.push([c[0], k]); q.cuts.push([c[1], k]); } });
+  // The new outline runs along the old one outside the boxes, and backward along the boxes inside the old one.
+  const next = new Map();
+  for (const { s, a, b, cuts } of sides) {
+    const stops = [a, ...cuts.sort((p, q) => p[0] - q[0]).map(([, k]) => k), b];
+    for (let i = 0; i + 1 < stops.length; i++) {
+      const [p, q] = [points[stops[i]], points[stops[i + 1]]], at = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+      if (shapes.some((r, k) => k && k !== s && inside(at, r)) || (s && !inside(at, whole))) continue;
+      if (s) next.set(stops[i + 1], stops[i]); else next.set(stops[i], stops[i + 1]);
+    }
+  }
+  const pieces = [];
+  for (const first of [...next.keys()]) {
+    const piece = []; let k = first;
+    while (next.has(k)) { piece.push(points[k]); const to = next.get(k); next.delete(k); k = to; }
+    const round = piece.reduce((s, [x, y], i) => { const [u, v] = piece[(i + 1) % piece.length]; return s + hypot(u - x, v - y); }, 0), area = size(piece);
+    if (k === first && area > 4 && (area * 2) / round > 0.7) pieces.push(piece);
+  }
+  return pieces;
 }
 
 /** Posts for the wires, 60 m apart, on a side where no other track, platform or street is close. */

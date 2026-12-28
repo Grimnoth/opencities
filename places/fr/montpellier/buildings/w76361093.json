@@ -1,0 +1,42 @@
+{
+ "id": "w76361093",
+ "name": "Amphis 5 6 7",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 10.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6338234, 3.8689483],
+    [43.6338279, 3.8689732],
+    [43.6339671, 3.8693702],
+    [43.6341243, 3.8692647],
+    [43.6339761, 3.8688305],
+    [43.6338144, 3.8689297]
+   ],
+   "top": 10.5,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6341179, 3.8692593],
+    [43.6339656, 3.8688207],
+    [43.6338195, 3.8689169],
+    [43.6339718, 3.8693555]
+   ],
+   "top": 10.9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

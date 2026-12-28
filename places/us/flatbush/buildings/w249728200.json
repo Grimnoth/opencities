@@ -1,0 +1,18 @@
+{
+  "id": "w249728200",
+  "name": "Former Kings Highway Savings Bank",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 15.7,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Kings_Hwy_E_16th_St_td_(2026-02-08)_03_-_Kings_Highway_Savings_Bank.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kings_Hwy_E_16th_St_td_(2019-03-30)_03_-_Kings_Highway_Savings_Bank.jpg",
+    "https://commons.wikimedia.org/wiki/File:MTA_Kings_Hwy_BMT_Brighton_14_-_Kings_Highway_Savings_Bank.jpg"
+  ],
+  "notes": "Photos by Tdorante10, on Wikimedia Commons (CC BY-SA 4.0). The height is the top of the front in the public laser scan. The city’s record of 11.2 m is the lower roof behind it."
+}

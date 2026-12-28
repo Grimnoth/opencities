@@ -1,0 +1,92 @@
+{
+ "id": "r1166264",
+ "name": "Bâtiment 7 - Administration",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6318651, 3.8631049],
+    [43.6316764, 3.8632042],
+    [43.631663, 3.863353],
+    [43.6317797, 3.863291],
+    [43.6318291, 3.8634523],
+    [43.6317124, 3.8635143],
+    [43.631663, 3.863353],
+    [43.6316764, 3.8632042],
+    [43.6313036, 3.8634151],
+    [43.6314474, 3.8638989],
+    [43.6320043, 3.8635888],
+    [43.6319414, 3.8633717]
+   ],
+   "top": 6.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6317923, 3.863711],
+    [43.6317917, 3.8637046],
+    [43.6320181, 3.8635801],
+    [43.6318771, 3.863095],
+    [43.631319, 3.8634024],
+    [43.6314596, 3.8638862],
+    [43.6317523, 3.8637253],
+    [43.6317557, 3.8637307]
+   ],
+   "top": 7,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6316818, 3.8635983],
+    [43.6316722, 3.8635272],
+    [43.6316543, 3.8634584],
+    [43.6316284, 3.8633921],
+    [43.6315782, 3.8633079],
+    [43.631405, 3.8635035],
+    [43.6314328, 3.8635781],
+    [43.63146, 3.8636928],
+    [43.6316834, 3.8636734]
+   ],
+   "top": 9.8,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6319748, 3.86358],
+    [43.6319397, 3.863459],
+    [43.6318838, 3.8634898],
+    [43.631919, 3.8636108]
+   ],
+   "top": 7.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6316722, 3.8635272],
+    [43.6316792, 3.8635743],
+    [43.6317116, 3.8635661],
+    [43.6316503, 3.8633553],
+    [43.6316236, 3.8633828],
+    [43.6316543, 3.8634584]
+   ],
+   "top": 7.4,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

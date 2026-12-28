@@ -1,0 +1,20 @@
+{
+  "id": "r3541088",
+  "name": "Cathédrale Notre-Dame",
+  "by": "ThomasBuu",
+  "facts": {
+    "height": {
+      "value": 142,
+      "source": "https://www.strasbourg.eu/-/commemoration-800ans-cathedrale-strasbourg",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/3541088",
+    "https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_de_Strasbourg_%C3%A9l%C3%A9vation_du_massif_occidental.jpg",
+    "https://commons.wikimedia.org/wiki/File:11-2024_Cath%C3%A9drale_de_Strasbourg.jpg",
+    "https://commons.wikimedia.org/wiki/File:Cathedral_Spire.jpg",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd"
+  ],
+  "notes": "The shape is the 3D model in models/cathedrale-notre-dame.json."
+}

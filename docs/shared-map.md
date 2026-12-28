@@ -69,6 +69,10 @@ Every stage follows these, starting with the first two cities.
 
 **Facts about streets** (`road-facts.json`) aren't in the tiles yet either. They list a place's streets in the same order as its map, and `site/scripts/tiles.mjs` goes through that same list before it cuts a street at a tile's edge. So it can look each one up there, and write what it finds beside the piece.
 
+**Street furniture** (`furniture.json`) isn't in the tiles yet either. The file keeps the OpenStreetMap id of each piece, so two overlapping places can later agree on which pieces are the same.
+
+**Street signs** (`signs.json`) aren't in the tiles yet either. The file keeps the OpenStreetMap node of each corner, so two overlapping places can later agree on which corners are the same.
+
 ## Will it hold 500 cities?
 
 The tiles will. What has to change on the way is where files are kept, and the generated ones have moved already.
@@ -133,7 +137,7 @@ Where a city exists, it replaces the light map inside its real border.
 
 For now, the site also keeps its own copy of every map file, in case something goes wrong. Step 6 below ends that.
 
-**How it works:** when `MAPS_URL` is set, `site/scripts/maps.mjs` sends each place's large files (squares, photos, trees, `street.json`, `road-facts.json` and `scene.json`) to R2 as the site is built. They go in a folder named after what is in them, so only places that changed are sent. The place's `place.json` then says where they are, in `files`. The small files that the site's own pages read stay on the site. Forks and local copies need none of this.
+**How it works:** when `MAPS_URL` is set, `site/scripts/maps.mjs` sends each place's large files (squares, photos, trees, `street.json`, `furniture.json`, `signs.json`, `road-facts.json` and `scene.json`) to R2 as the site is built. They go in a folder named after what is in them, so only places that changed are sent. The place's `place.json` then says where they are, in `files`. The small files that the site's own pages read stay on the site. Forks and local copies need none of this.
 
 **How it was set up,** and how to do the same for a copy of your own:
 

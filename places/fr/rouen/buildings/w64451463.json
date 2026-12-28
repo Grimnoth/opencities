@@ -1,0 +1,20 @@
+{
+  "id": "w64451463",
+  "name": "Abbatiale Saint-Ouen",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 80,
+      "source": "https://rouen.fr/Restaurons-SaintOuen",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The city gives 80 m for the crowned tower. IGN LiDAR HD reaches 78.6 m there and about 75 m at the west spires. The model saint-ouen uses the mapped plan and laser roof profiles, with the ornamentation and fenestration estimated from photographs.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/64451463",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Abbatiale_Saint-Ouen_vue_depuis_la_cath%C3%A9drale_Notre-Dame_de_Rouen.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abbaye_Saint-Ouen_de_Rouen%2C_West_View_140215_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_Abbatiale_Saint-Ouen_S%C3%BCdseite_1.jpg"
+  ]
+}

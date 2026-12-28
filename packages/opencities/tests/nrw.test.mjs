@@ -7,7 +7,7 @@ import { readPaths, roofColor, tilesFor, toGrid } from "../src/builder/nrw.mjs";
 test("Oelde has the state's aerial photo, and a town in Bavaria has none", () => {
   assert.equal(photoKey("de", [51.8256, 8.1443]), "nrw");
   assert.equal(photosAt("de", [51.8256, 8.1443]), PHOTOS.nrw);
-  assert.equal(photosAt("de", [48.14, 11.58]), null);
+  assert.equal(photosAt("de", [50.2, 10.08]), null);
   // The newest version of the service wants the latitude first.
   assert.match(decodeURIComponent(PHOTOS.nrw.at([8.1, 51.8, 8.2, 51.9], 512)), /BBOX=51\.8,8\.1,51\.9,8\.2&WIDTH=512/);
 });

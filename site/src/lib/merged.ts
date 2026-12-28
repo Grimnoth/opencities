@@ -1,0 +1,68 @@
+import { REPO, SITE } from "./brand.ts";
+import { graph } from "./github.ts";
+import type { Changed } from "./pull.ts";
+
+/** A merged pull request, with what the site shows of it. `files` are the ones its certificate needs, with a + before each new one. */
+export type Pull = { number: number; title: string; merged_at: string; user: { login: string; type: string }; files: string[] };
+/** The list as it was when the site was built, beside the maps. `scripts/merged.mjs` writes it. */
+export const SAVED = "merged.json";
+/** Asks GitHub a question in GraphQL, which answers for 25 pull requests at once. */
+type Ask = (query: string) => Promise<unknown>;
+
+const isPull = (p: Partial<Pull> | null): p is Pull => Number.isInteger(p?.number) && typeof p?.title === "string" && typeof p.merged_at === "string" && p.user?.type === "User" && typeof p.user.login === "string" && Array.isArray(p.files) && p.files.every((f) => typeof f === "string");
+/** Only a list with something in it, where every line can be read, is good enough to keep. */
+export const isGood = (list: unknown): list is Pull[] => Array.isArray(list) && list.length > 0 && list.every(isPull);
+
+/** Only the files that a certificate is made from: new places and contributed work, and one more for each place and for the rest of the project. */
+export function keep(files: Changed[]): string[] {
+  const seen = new Set<string>();
+  return files.filter((f) => {
+    if (f.status === "removed") return false;
+    const folder = f.filename.match(/^places\/[^/]+\/[^/]+\//)?.[0] ?? (f.filename.startsWith("places/") ? "places/" : ""), first = !seen.has(folder);
+    seen.add(folder);
+    return first || /^places\/[^/]+\/[^/]+\/(place|(buildings|models|bridges|businesses)\/[^/]+)\.json$/.test(f.filename);
+  }).map((f) => (f.status === "added" ? "+" : "") + f.filename);
+}
+export const filesOf = (kept: string[]): Changed[] => kept.map((f) => (f[0] === "+" ? { filename: f.slice(1), status: "added" } : { filename: f, status: "modified" }));
+
+type Files = { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: { path: string; changeType: string }[] };
+type Node = { number: number; title: string; mergedAt: string; author: { __typename: string; login: string } | null; files: Files | null };
+const [owner, name] = REPO.split("/").slice(3), FILES = "{pageInfo{hasNextPage endCursor} nodes{path changeType}}", after = (cursor?: string) => (cursor ? `,after:"${cursor}"` : "");
+const STATUS: Record<string, string> = { ADDED: "added", DELETED: "removed" }, changed = (f: Files | null): Changed[] => (f?.nodes ?? []).map((n) => ({ filename: n.path, status: STATUS[n.changeType] ?? "modified" }));
+
+/** Every merged pull request, newest first. It fails when GitHub refuses any page, so nobody takes half a list for the whole one. Files that `known` already has aren't read again, because a merged pull request never changes. */
+export async function readMerged(ask: Ask, known: Pull[] = []): Promise<Pull[]> {
+  const had = new Map(known.map((p) => [p.number, p.files])), all: Pull[] = [];
+  for (let page = 0, cursor: string | undefined; page < 200; page++) {
+    const { repository: { pullRequests: list } } = await ask(`{repository(owner:"${owner}",name:"${name}"){pullRequests(states:MERGED,first:25,orderBy:{field:CREATED_AT,direction:DESC}${after(cursor)}){pageInfo{hasNextPage endCursor} nodes{number title mergedAt author{__typename login} files(first:100)${FILES}}}}}`) as { repository: { pullRequests: { pageInfo: Files["pageInfo"]; nodes: Node[] } } };
+    for (const n of list.nodes) {
+      if (n.author?.__typename !== "User") continue;
+      let kept = had.get(n.number);
+      if (!kept) {
+        const files = changed(n.files);
+        for (let more = n.files, i = 0; more?.pageInfo.hasNextPage && i < 30; i++) {
+          more = (await ask(`{repository(owner:"${owner}",name:"${name}"){pullRequest(number:${n.number}){files(first:100${after(more.pageInfo.endCursor)})${FILES}}}}`) as { repository: { pullRequest: { files: Files } } }).repository.pullRequest.files;
+          files.push(...changed(more));
+        }
+        kept = keep(files);
+      }
+      all.push({ number: n.number, title: n.title, merged_at: n.mergedAt, user: { login: n.author.login, type: "User" }, files: kept });
+    }
+    if (!list.pageInfo.hasNextPage) break;
+    cursor = list.pageInfo.endCursor;
+  }
+  return all.sort((a, b) => b.merged_at.localeCompare(a.merged_at));
+}
+
+/** The list to save with a new version of the site. opencities.dev asks GitHub, and takes the list of the version that is live when GitHub refuses. Tests, previews and forks take that one first, so they ask GitHub for nothing. Null when neither has a good one. */
+export async function listToSave({ own, ask = graph, get = fetch, wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)), say = console.log }: { own: boolean; ask?: Ask; get?: typeof fetch; wait?: (ms: number) => Promise<void>; say?: (words: string) => void }): Promise<Pull[] | null> {
+  const fromSite = async () => { const r = await get(`${SITE}/places/${SAVED}`, { cache: "no-store", signal: AbortSignal.timeout(15_000) }), list: unknown = r.ok ? await r.json() : null; if (!isGood(list)) throw new Error(`the live site has no good list (${r.status})`); return list; };
+  const fromGitHub = async () => { const list = await readMerged(ask, await fromSite().catch(() => [])); if (!isGood(list)) throw new Error("GitHub sent an empty list"); return list; };
+  const ways = own ? [fromGitHub, fromSite, fromGitHub] : [fromSite, fromGitHub];
+  for (const [i, way] of ways.entries()) {
+    // Asking GitHub again at once only makes a refusal last longer.
+    if (i && way === fromGitHub && own) await wait(60_000);
+    try { return await way(); } catch (e) { say(`No list of merged pull requests this way: ${(e as Error).message}`); }
+  }
+  return null;
+}

@@ -1,0 +1,16 @@
+{
+  "id": "w249997501",
+  "name": "Roosevelt Hall, Brooklyn College",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 35.7,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Roosevelt_Hall,_Brooklyn_College_(2013).jpg"
+  ],
+  "notes": "Photos by Ɱ, on Wikimedia Commons (CC BY-SA 3.0). The height is the top of the roof lantern in the public laser scan, from the lower side of the sloping ground. From the higher side it is 32 m."
+}

@@ -1,0 +1,71 @@
+{
+  "id": "w888507995",
+  "name": "Couvent des Jacobins",
+  "by": "GuillaumeASSIER",
+  "facts": {},
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/888507995/full.json",
+    "https://fr.wikipedia.org/wiki/Couvent_des_Jacobins_(Rennes)"
+  ],
+  "notes": "The wings of the convent stand 10.4 m up to the gutter, from the 10.2 and 10.6 m that IGN BD TOPO, the French national map, measures on them. The great gothic roof over the refectory, drawn at 17.5 m, is estimated from photos on Wikimedia Commons: the map's own outline is a rough rectangle, so the roof is drawn over the whole courtyard block.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.1154453,
+          -1.6816749
+        ],
+        [
+          48.1154498,
+          -1.6820112
+        ],
+        [
+          48.1149737,
+          -1.6821457
+        ],
+        [
+          48.1148973,
+          -1.6816816
+        ],
+        [
+          48.1149782,
+          -1.6816816
+        ]
+      ],
+      "top": 10.4,
+      "roof": "flat",
+      "wall": "#b5ae9f",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          48.1154453,
+          -1.6816749
+        ],
+        [
+          48.1154498,
+          -1.6820112
+        ],
+        [
+          48.1149737,
+          -1.6821457
+        ],
+        [
+          48.1148973,
+          -1.6816816
+        ],
+        [
+          48.1149782,
+          -1.6816816
+        ]
+      ],
+      "base": 10.4,
+      "top": 17.5,
+      "roof": "gable",
+      "roofHeight": 7.1,
+      "wall": "#4d5560",
+      "roofColor": "#4d5560"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+ "id": "w120560086",
+ "name": "Park Plaza Hotel",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 64.8,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/120560086"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated. Lists say 77 m, but the laser found the roof 65 m above the street.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7963933,
+     -1.5468903
+    ],
+    [
+     53.7963791,
+     -1.5463628
+    ],
+    [
+     53.7963035,
+     -1.5463632
+    ],
+    [
+     53.7961834,
+     -1.5463638
+    ],
+    [
+     53.7960793,
+     -1.5463643
+    ],
+    [
+     53.7960703,
+     -1.5464139
+    ],
+    [
+     53.79619,
+     -1.5468753
+    ],
+    [
+     53.7961995,
+     -1.546912
+    ],
+    [
+     53.796219,
+     -1.5469362
+    ],
+    [
+     53.7962487,
+     -1.5469344
+    ],
+    [
+     53.7963654,
+     -1.5469268
+    ]
+   ],
+   "top": 14.6,
+   "wall": "#c9c5bb",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.796372,
+     -1.5467121
+    ],
+    [
+     53.7963736,
+     -1.5463446
+    ],
+    [
+     53.7962044,
+     -1.5463556
+    ],
+    [
+     53.796197,
+     -1.5467274
+    ]
+   ],
+   "top": 64.8,
+   "wall": "#d5d6d4",
+   "roofColor": "#8a8d8f",
+   "windows": "bands"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "w622294963",
+ "name": "New Era Square",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 66.5,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/622294963",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence). A published list gives 66 m. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3725746,
+     -1.4738805
+    ],
+    [
+     53.3725627,
+     -1.473497
+    ],
+    [
+     53.3723385,
+     -1.4735166
+    ],
+    [
+     53.3723504,
+     -1.4739015
+    ]
+   ],
+   "top": 63.5,
+   "wall": "#5a5552",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3724652,
+     -1.47389
+    ],
+    [
+     53.3724625,
+     -1.4738043
+    ],
+    [
+     53.372572,
+     -1.4737948
+    ],
+    [
+     53.3725746,
+     -1.4738805
+    ]
+   ],
+   "base": 63.5,
+   "top": 66.5,
+   "wall": "#5a5552",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3724217,
+     -1.4737928
+    ],
+    [
+     53.3724147,
+     -1.4735672
+    ],
+    [
+     53.3724954,
+     -1.4735602
+    ],
+    [
+     53.3725024,
+     -1.4737857
+    ]
+   ],
+   "base": 63.5,
+   "top": 66.3,
+   "wall": "#7b7672",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.3725385,
+     -1.4734991
+    ],
+    [
+     53.3725323,
+     -1.4732419
+    ],
+    [
+     53.3724019,
+     -1.4730406
+    ],
+    [
+     53.3723362,
+     -1.4732424
+    ],
+    [
+     53.3724081,
+     -1.4733567
+    ],
+    [
+     53.3724129,
+     -1.4735101
+    ]
+   ],
+   "top": 30.5,
+   "wall": "#8d5f4a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3724129,
+     -1.4735101
+    ],
+    [
+     53.3724081,
+     -1.4733567
+    ],
+    [
+     53.3723362,
+     -1.4732424
+    ],
+    [
+     53.372329,
+     -1.4732702
+    ],
+    [
+     53.3723032,
+     -1.473482
+    ],
+    [
+     53.3723385,
+     -1.4735166
+    ]
+   ],
+   "top": 11,
+   "wall": "#77736f",
+   "windows": "glass"
+  }
+ ]
+}

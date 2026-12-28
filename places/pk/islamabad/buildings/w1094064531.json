@@ -1,0 +1,220 @@
+{
+  "id": "w1094064531",
+  "name": "State Life Tower",
+  "by": "MoNav26",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1094064531/full.json",
+    "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Islamabad"
+  ],
+  "notes": "Height kept at 61.8 m from OpenStreetMap (18 floors). Warm stone podium, horizontal glazing bands, and stepped rooftop mechanical crown estimated from openly licensed photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.7156923,
+          73.0637201
+        ],
+        [
+          33.7147725,
+          73.0644132
+        ],
+        [
+          33.7150235,
+          73.064945
+        ],
+        [
+          33.7159612,
+          73.0642384
+        ]
+      ],
+      "base": 0,
+      "top": 8,
+      "roof": "flat",
+      "wall": "#d3c6b2",
+      "roofColor": "#b5a996",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.7156791,
+          73.0637445
+        ],
+        [
+          33.7147961,
+          73.0644098
+        ],
+        [
+          33.7150371,
+          73.0649204
+        ],
+        [
+          33.7159372,
+          73.064242
+        ]
+      ],
+      "base": 8,
+      "top": 24,
+      "roof": "flat",
+      "wall": "#6c8494",
+      "roofColor": "#9eb0bc",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          33.7156923,
+          73.0637201
+        ],
+        [
+          33.7147725,
+          73.0644132
+        ],
+        [
+          33.7150235,
+          73.064945
+        ],
+        [
+          33.7159612,
+          73.0642384
+        ]
+      ],
+      "base": 24,
+      "top": 25.5,
+      "roof": "flat",
+      "wall": "#dfd4c3",
+      "roofColor": "#beb4a4",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7156791,
+          73.0637445
+        ],
+        [
+          33.7147961,
+          73.0644098
+        ],
+        [
+          33.7150371,
+          73.0649204
+        ],
+        [
+          33.7159372,
+          73.064242
+        ]
+      ],
+      "base": 25.5,
+      "top": 44,
+      "roof": "flat",
+      "wall": "#6c8494",
+      "roofColor": "#9eb0bc",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          33.7156923,
+          73.0637201
+        ],
+        [
+          33.7147725,
+          73.0644132
+        ],
+        [
+          33.7150235,
+          73.064945
+        ],
+        [
+          33.7159612,
+          73.0642384
+        ]
+      ],
+      "base": 44,
+      "top": 45.5,
+      "roof": "flat",
+      "wall": "#dfd4c3",
+      "roofColor": "#beb4a4",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7156791,
+          73.0637445
+        ],
+        [
+          33.7147961,
+          73.0644098
+        ],
+        [
+          33.7150371,
+          73.0649204
+        ],
+        [
+          33.7159372,
+          73.064242
+        ]
+      ],
+      "base": 45.5,
+      "top": 56.5,
+      "roof": "flat",
+      "wall": "#6c8494",
+      "roofColor": "#9eb0bc",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          33.7156857,
+          73.0637323
+        ],
+        [
+          33.7147843,
+          73.0644115
+        ],
+        [
+          33.7150303,
+          73.0649327
+        ],
+        [
+          33.7159492,
+          73.0642402
+        ]
+      ],
+      "base": 56.5,
+      "top": 58.5,
+      "roof": "flat",
+      "wall": "#d8ccb9",
+      "roofColor": "#b7ab99",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7155999,
+          73.0638906
+        ],
+        [
+          33.7149377,
+          73.0643897
+        ],
+        [
+          33.7151184,
+          73.0647726
+        ],
+        [
+          33.7157935,
+          73.0642638
+        ]
+      ],
+      "base": 58.5,
+      "top": 61.8,
+      "roof": "flat",
+      "wall": "#c7bba8",
+      "roofColor": "#a69b8a",
+      "windows": "none"
+    }
+  ]
+}

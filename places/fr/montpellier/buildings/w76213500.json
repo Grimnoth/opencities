@@ -1,0 +1,45 @@
+{
+ "id": "w76213500",
+ "name": "Bâtiment B Mesures Physiques",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.635903, 3.8514057],
+    [43.6359075, 3.8514057],
+    [43.6359075, 3.8513995],
+    [43.635903, 3.8513995],
+    [43.6358221, 3.8512134],
+    [43.6356739, 3.8513374],
+    [43.6354359, 3.8515483],
+    [43.6355257, 3.8517406],
+    [43.6357682, 3.8515235]
+   ],
+   "top": 3.9,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6355242, 3.8517353],
+    [43.6359093, 3.8514005],
+    [43.6358242, 3.8512149],
+    [43.6354391, 3.8515497]
+   ],
+   "top": 4.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

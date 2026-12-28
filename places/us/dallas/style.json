@@ -1,0 +1,10 @@
+{
+  "about": "Tan brick, pale concrete and pink-brown granite with blue and gray glass, under light gray roofs.",
+  "walls": ["#bfa888", "#cfc7b8", "#a87a5e", "#b8aea0", "#d9d1c2", "#8f6a55"],
+  "roofs": ["#bdbab3", "#a3a19c", "#cfccc4"],
+  "ground": "#9f9f93",
+  "road": "#6a6a6b",
+  "green": "#66794a",
+  "tiles": ["#7d726a", "#8a7a6c", "#6d6762", "#957f6e"],
+  "photo": 0.92
+}

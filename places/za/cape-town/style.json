@@ -1,0 +1,15 @@
+{
+  "about": "White and cream plaster, face brick and concrete, with gray iron and clay tile roofs, on dry summer ground under gray sandstone.",
+  "walls": ["#ece7dc", "#ddd3c1", "#e4dfd6", "#c9bda9", "#b0836a", "#bfc0bc"],
+  "roofs": ["#a7a6a1", "#8b8d8d", "#c6c2b9"],
+  "ground": "#a09b8f",
+  "road": "#646568",
+  "green": "#647a45",
+  "tiles": ["#84888a", "#9a5f48", "#6c7274", "#a87058", "#b4b2ab"],
+  "wild": "#6b6d4c",
+  "rock": "#8c867b",
+  "clear": 30000,
+  "glass": 0.4,
+  "photo": 0.35,
+  "open": 70
+}

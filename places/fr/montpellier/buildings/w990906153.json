@@ -1,0 +1,88 @@
+{
+ "id": "w990906153",
+ "name": "Bâtiment 35 - Village des Sciences (pôle D)",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 12,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6322379, 3.8608159],
+    [43.6323052, 3.8610392],
+    [43.6329565, 3.8606608],
+    [43.6328891, 3.8604375]
+   ],
+   "top": 7.7,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6323095, 3.8610535],
+    [43.6328411, 3.860757],
+    [43.6327595, 3.8604796],
+    [43.6322278, 3.8607762]
+   ],
+   "top": 12,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6330012, 3.8606728],
+    [43.6329864, 3.8606227],
+    [43.6329746, 3.8606293],
+    [43.6329065, 3.8603976],
+    [43.6327595, 3.8604796],
+    [43.6328411, 3.860757],
+    [43.632529, 3.8609311],
+    [43.6325338, 3.8609474]
+   ],
+   "top": 8.1,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6324952, 3.860769],
+    [43.6324673, 3.8606743],
+    [43.6323855, 3.86072],
+    [43.6324134, 3.8608147]
+   ],
+   "top": 8.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6325428, 3.8606753],
+    [43.6326838, 3.8605966],
+    [43.6326726, 3.8605587],
+    [43.6325316, 3.8606374]
+   ],
+   "top": 8.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6327855, 3.8606075],
+    [43.6327573, 3.8605118],
+    [43.6327365, 3.8605234],
+    [43.6327647, 3.8606191]
+   ],
+   "top": 8.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

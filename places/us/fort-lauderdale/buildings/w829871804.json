@@ -1,0 +1,42 @@
+{
+  "id": "w829871804",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/829871804/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. An irregular crown extends east across the building. The lower roof patch clusters tightly around 8 m. The floor area is compatible with two levels.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1214501,
+          -80.1267937
+        ],
+        [
+          26.1214511,
+          -80.1267318
+        ],
+        [
+          26.1216137,
+          -80.1267354
+        ],
+        [
+          26.1216117,
+          -80.1268468
+        ],
+        [
+          26.1214716,
+          -80.1268437
+        ],
+        [
+          26.1214725,
+          -80.1267942
+        ]
+      ],
+      "top": 8
+    }
+  ]
+}

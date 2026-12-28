@@ -1,0 +1,9 @@
+{
+  "about": "Red brick, brownstone and granite, with dark slate and tar roofs.",
+  "front": { "bay": 2.8, "inset": 0.29, "sill": 0.23, "frame": 0.32, "brick": 1.35 },
+  "walls": ["#94523f", "#a5634d", "#7d4a3c", "#b9ada0", "#8f6a58", "#a9a7a3"],
+  "roofs": ["#6f6e6d", "#87857f", "#5b5d60"],
+  "ground": "#9c988c",
+  "road": "#646468",
+  "green": "#64794a"
+}

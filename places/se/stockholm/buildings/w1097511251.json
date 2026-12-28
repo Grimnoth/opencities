@@ -1,0 +1,112 @@
+{
+ "id": "w1097511251",
+ "name": "House by Skeppar Karls Gränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511251",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3256655,
+     18.0741621
+    ],
+    [
+     59.325688,
+     18.0742765
+    ],
+    [
+     59.3257643,
+     18.0741973
+    ],
+    [
+     59.3257374,
+     18.0740916
+    ]
+   ],
+   "top": 23.4,
+   "roof": "gable",
+   "roofHeight": 2.4,
+   "wall": "#deb786",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.325666,
+     18.0741621
+    ],
+    [
+     59.3256627,
+     18.0741646
+    ],
+    [
+     59.325685,
+     18.0742784
+    ],
+    [
+     59.3256883,
+     18.0742759
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#e2cdaf",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.325716,
+     18.0741533
+    ],
+    [
+     59.3257196,
+     18.0741663
+    ],
+    [
+     59.3257315,
+     18.074154
+    ],
+    [
+     59.3257279,
+     18.0741409
+    ]
+   ],
+   "base": 21.96,
+   "top": 24.5,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3256707,
+     18.0741861
+    ],
+    [
+     59.3256686,
+     18.0741876
+    ],
+    [
+     59.3256734,
+     18.0742123
+    ],
+    [
+     59.3256755,
+     18.0742107
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

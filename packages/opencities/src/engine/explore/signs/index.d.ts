@@ -1,0 +1,11 @@
+import { type Context, type Size } from './drawing.js';
+import { type FontOptions } from './fonts.js';
+import type { Sign, StyleId } from './names.js';
+export { abbreviate, styleFor, type Location, type Sign, type StyleId } from './names.js';
+export type { Box, Context, Measurement, Point, Size } from './drawing.js';
+export type { Font, FontOptions } from './fonts.js';
+export declare function measure(style: StyleId, sign: Sign): import("./drawing.js").Measurement;
+export declare function fontsFor(style: StyleId, sign: Sign): import("./fonts.js").Font[];
+export declare function loadFonts(style: StyleId, sign: Sign, options: FontOptions): Promise<void>;
+export declare function draw(ctx: Context, style: StyleId, sign: Sign, size: Size): void;
+export declare function toSVG(style: StyleId, sign: Sign): string;

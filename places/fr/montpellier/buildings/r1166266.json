@@ -1,0 +1,81 @@
+{
+ "id": "r1166266",
+ "name": "Bâtiment S - Bibliothèque Raimon Llull",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 13.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6333877, 3.8695563],
+    [43.6329925, 3.8698354],
+    [43.6331766, 3.8703627],
+    [43.633226, 3.8704929],
+    [43.6333024, 3.8704433],
+    [43.6333428, 3.8705426],
+    [43.6332619, 3.8705984],
+    [43.633244, 3.870555],
+    [43.633226, 3.8704929],
+    [43.6331766, 3.8703627],
+    [43.6331003, 3.8704185],
+    [43.6332036, 3.8707225],
+    [43.6337605, 3.8703565],
+    [43.6336572, 3.8703441],
+    [43.6335808, 3.8703937],
+    [43.6335449, 3.870282],
+    [43.6336213, 3.8702324],
+    [43.6336572, 3.8703441],
+    [43.6337605, 3.8703565],
+    [43.6336617, 3.8700587],
+    [43.6336527, 3.8700463],
+    [43.6335764, 3.8700959],
+    [43.6333922, 3.8695749]
+   ],
+   "top": 10.7,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6335773, 3.8701029],
+    [43.6333894, 3.8695618],
+    [43.6329866, 3.869827],
+    [43.6331745, 3.8703681]
+   ],
+   "top": 11.6,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6330973, 3.8704189],
+    [43.6332008, 3.870717],
+    [43.6337578, 3.8703503],
+    [43.6336544, 3.8700527]
+   ],
+   "top": 11.1,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6334285, 3.8703456],
+    [43.6334196, 3.8703198],
+    [43.6333857, 3.8703421],
+    [43.6333947, 3.8703679]
+   ],
+   "top": 13.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "id": "w766761471",
+ "name": "House by Räntmästartrappan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/766761471",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3228583,
+     18.0758173
+    ],
+    [
+     59.3228762,
+     18.075694
+    ],
+    [
+     59.3228268,
+     18.0756588
+    ],
+    [
+     59.3228223,
+     18.0756588
+    ],
+    [
+     59.3228134,
+     18.0756852
+    ],
+    [
+     59.322737,
+     18.0756324
+    ],
+    [
+     59.322719,
+     18.0757381
+    ],
+    [
+     59.3227415,
+     18.0757469
+    ]
+   ],
+   "top": 4,
+   "roof": "gable",
+   "roofHeight": 0.5,
+   "wall": "#e8d7b3",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3228268,
+     18.0756588
+    ],
+    [
+     59.3228448,
+     18.0755796
+    ],
+    [
+     59.3228313,
+     18.0755708
+    ],
+    [
+     59.3228403,
+     18.0755356
+    ],
+    [
+     59.3227909,
+     18.0755003
+    ],
+    [
+     59.3227864,
+     18.075518
+    ],
+    [
+     59.3227595,
+     18.0755003
+    ],
+    [
+     59.322737,
+     18.0756324
+    ],
+    [
+     59.3228134,
+     18.0756852
+    ],
+    [
+     59.3228223,
+     18.0756588
+    ]
+   ],
+   "top": 3.5,
+   "wall": "#e8d7b3",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  }
+ ]
+}

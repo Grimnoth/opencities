@@ -1,0 +1,9 @@
+{
+  "about": "Warm Karbala buff brick, sandstone and cream plaster with flat desert roofs and date-palm oasis greens.",
+  "walls": ["#d7c4a3", "#c7af88", "#e2d6c1", "#bca07c", "#ceb997", "#e8e0d2"],
+  "roofs": ["#cbc2b1", "#b7ae9e", "#d8d1c4"],
+  "ground": "#b8a98e",
+  "road": "#6c6966",
+  "green": "#597542",
+  "glass": 0.15
+}

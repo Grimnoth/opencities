@@ -1,0 +1,55 @@
+{
+ "id": "w76360918",
+ "name": "Bâtiment I Eugène Ionesco - Direction des Relations Internationales et de la Francophonie",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 12.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6330643, 3.8713924],
+    [43.6330014, 3.8712063],
+    [43.6330194, 3.8711939],
+    [43.6330014, 3.8711505],
+    [43.6329835, 3.8711567],
+    [43.632961, 3.8710946],
+    [43.6327993, 3.8712001],
+    [43.6328981, 3.8714979]
+   ],
+   "top": 11.2,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6329026, 3.8714915],
+    [43.6330618, 3.8713882],
+    [43.6329608, 3.8710932],
+    [43.632797, 3.8711995]
+   ],
+   "top": 11.6,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6329269, 3.8712546],
+    [43.6329194, 3.8712325],
+    [43.6329028, 3.8712433],
+    [43.6329103, 3.8712653]
+   ],
+   "top": 12.3,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

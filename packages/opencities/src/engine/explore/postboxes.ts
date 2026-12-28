@@ -89,7 +89,7 @@ const lookOf = (country: string, kind: Kind = "usual") => LOOKS[country][kind] ?
 
 /** The nearest wall that faces the open air: its foot, which way it faces, and how far off it is. Below zero, the spot is inside the building. */
 export function wallBy(world: World, x: number, z: number, far: number, room = 0.3) {
-  const y = world.ground(x, z), solids = world.near(x, z, far).filter((s) => !s.rough && !s.open && s.low <= y + 0.6 && s.high >= y + 2);
+  const y = world.ground(x, z), solids = world.near(x, z, far).filter((s) => !s.rough && !s.open && !s.site && s.low <= y + 0.6 && s.high >= y + 2);
   const inside = (px: number, pz: number) => solids.some(({ ring: r, box: b }) => { if (px < b.min.x || px > b.max.x || pz < b.min.z || pz > b.max.z) return false; let is = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const p = r[i], q = r[j]; if (p.y > -pz !== q.y > -pz && px < ((q.x - p.x) * (-pz - p.y)) / (q.y - p.y) + p.x) is = !is; } return is; });
   const within = inside(x, z), sides: { x: number; z: number; nx: number; nz: number; away: number }[] = [];
   for (const { ring } of solids) {

@@ -1,0 +1,54 @@
+{
+ "id": "w217574216",
+ "name": "Faculté des sciences",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6336886, 3.8641284],
+    [43.6336392, 3.8641533],
+    [43.6340435, 3.8655366],
+    [43.6340929, 3.8655118],
+    [43.6339042, 3.8648728]
+   ],
+   "top": 3.2,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6337514, 3.8643258],
+    [43.6337396, 3.8642855],
+    [43.6337355, 3.8642878],
+    [43.6337236, 3.8642472],
+    [43.6337278, 3.8642449],
+    [43.6337161, 3.8642047],
+    [43.6337123, 3.8642069],
+    [43.633692, 3.864122],
+    [43.6336419, 3.8641496],
+    [43.6340443, 3.8655325],
+    [43.6340944, 3.8655048],
+    [43.6340894, 3.8655046],
+    [43.633912, 3.8648949],
+    [43.6339163, 3.8648925],
+    [43.6339046, 3.8648525],
+    [43.6339006, 3.8648547],
+    [43.6337474, 3.864328]
+   ],
+   "top": 3.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

@@ -19,10 +19,10 @@ En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https:
 ## Pull request'ine ne olur
 
 1. **Otomatik kontroller** biçimi, konumu, boyutu ve kaynakları inceler.
-2. **Bir kişi** sonuca 3D olarak bakar.
+2. **Bir kişi** sonuca 3D olarak bakar. Tek bir yerdeki küçük değişiklikler, örneğin bir bina, kontrollerden geçince otomatik olarak birleştirilir.
 3. Birleştirildikten sonra değişikliğin opencities.dev'de yayımlanır ve GitHub kullanıcı adın katkıda bulunanlar sayfasına eklenir.
 
-**Kişi başına günde en fazla 5 şehir, 5 bina ve 2 tüm uygulama pull requesti inceliyoruz,** böylece herkese sıra geliyor. Daha fazlasını açabilirsin, kalanlar ertesi günü bekler. Görüntüleyiciyi, siteyi veya bütün şehirlerin kullandığı başka bir kodu değiştiren her şey, bir şehirle birlikte gelse bile tüm uygulama sayılır.
+**İstediğin kadar şehir ve bina pull requesti açabilirsin.** Tüm uygulamayla ilgili olanlardan kişi başına günde en fazla 2 tanesini inceliyoruz, kalanlar ertesi günü bekler. Görüntüleyiciyi, siteyi veya bütün şehirlerin kullandığı başka bir kodu değiştiren her şey, bir şehirle birlikte gelse bile tüm uygulama sayılır.
 
 ## İyi ilk katkılar
 

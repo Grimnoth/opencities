@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { squareOf, toGrid } from "../src/builder/england.mjs";
+import { decksIn, flight, squareOf, toGrid } from "../src/builder/england.mjs";
 import { fitRoofs, levelsOf } from "../src/builder/prague.mjs";
 import { buildScene, withinAny } from "../src/builder/scene.mjs";
 
@@ -19,6 +19,14 @@ test("each 5 km square has its own name", () => {
   assert.equal(squareOf(356400, 173100), "ST5570");
   assert.equal(squareOf(384000, 400500), "SD8000");
   assert.equal(squareOf(425000, 564000), "NZ2560");
+});
+
+test("a newer flight has a year and layers of its own, and is credited with that year", () => {
+  const { year, layers, source } = flight(2023);
+  assert.equal(year, 2023);
+  assert.deepEqual(Object.keys(layers), ["ground", "last", "first"]);
+  assert.match(source.name, /2023/);
+  assert.match(source.notice, /2023/);
 });
 
 const flat = (up) => { const n = 60, grid = new Int16Array(n * n), spots = [], at = []; for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) grid[r * n + c] = up(c, r); for (let r = 10; r < 40; r++) for (let c = 10; c < 50; c++) { spots.push([r * n + c, [c, r]]); at.push([c * 2, -r * 2, grid[r * n + c]]); } return levelsOf(spots, grid, n, at); };
@@ -52,6 +60,12 @@ test("a tower finished after the scan keeps the floors that the map gives it", (
   assert.equal(fitted({ "building:levels": "2" }), 6);
 });
 
+test("an arena with a roof is a building, though the map calls it a stadium", () => {
+  const made = (center) => buildScene({ center, reach: 1000, kind: "city", map: { buildings: [square({ building: "stadium", leisure: "stadium", height: "30" }, center, 120)], parts: [], ground: [] } }).scene.stadiums.length;
+  assert.equal(made([53.478, -2.248]), 0);
+  assert.equal(made([0, 0]), 1);
+});
+
 test("no tree grows on a football pitch, and some grow in the park around it", () => {
   const field = (leisure, side, id) => ({ ...square({}, [0, 0], side), id, tags: { leisure } });
   const { trees } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground: [field("park", 600, 1), field("pitch", 200, 2)] } });
@@ -63,4 +77,27 @@ test("the masts over a raised railway are not trees, though a tree beside it is"
   const line = [-0.004, 0, 0.004].map((lon) => ({ lat: 0, lon })), rail = { type: "way", id: 3, nodes: [1, 2, 3], tags: { bridge: "viaduct", layer: "1", highway: "rail", across: 3.5 }, geometry: line };
   const { counts } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground: [rail] }, planted: [0, 0.00002, 0.0003].map((lat) => ({ lat, lon: 0.001, tall: 9, scanned: true })) });
   assert.equal(counts.mappedTrees, 1);
+});
+
+test("a raised road is as high as the scan shows, and a tall building or empty ground beside its line is not the road", () => {
+  const n = 200, half = n / 2, ground = { n, up: new Int16Array(n * n).fill(900) }, last = { n, up: new Int16Array(n * n).fill(900) };
+  // A road 9 m wide and 15 m up runs from west to east, past a tower of 80 m.
+  for (let r = 96; r < 105; r++) for (let c = 0; c < n; c++) last.up[r * n + c] = 1050;
+  for (let r = 40; r < 60; r++) for (let c = 40; c < 60; c++) last.up[r * n + c] = 1700;
+  const at = decksIn(ground, last, { half, low: 80 });
+  assert.equal(at(0, 0, 17), 25);
+  // The map's line is a little beside the bridge.
+  assert.equal(at(0, 3, 17), 25);
+  assert.equal(at(-50, 50, 17), null);
+  assert.equal(at(50, -50, 17), null);
+  assert.equal(at(500, 0, 17), null);
+});
+
+test("a scanned height of an overpass goes before the usual one", () => {
+  const way = (id, nodes, tags, geometry) => ({ type: "way", id, nodes, tags: { highway: "motorway", across: 12, ...tags }, geometry: geometry.map(([lat, lon]) => ({ lat, lon })) });
+  const ground = [way(1, [1, 2], {}, [[-0.004, 0], [-0.001, 0]]), way(2, [2, 3], { bridge: "yes", layer: "1" }, [[-0.001, 0], [0.001, 0]]), way(3, [3, 4], {}, [[0.001, 0], [0.004, 0]]), way(4, [5, 6], {}, [[0, -0.004], [0, 0.004]])];
+  const top = (raised) => { const { scene } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground }, raised }); return Math.max(...scene.decks.flatMap((d) => d.filter((_, i) => i && i % 3 === 0))) / 2; };
+  const usual = top(), scanned = top((x, y) => (Math.abs(y) < 90 ? 14 : null));
+  assert.ok(usual < 10, `${usual}`);
+  assert.ok(Math.abs(scanned - 14) < 1.5, `${scanned}`);
 });

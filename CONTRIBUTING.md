@@ -22,9 +22,11 @@ They help you decide what to add, and help us decide what to merge. The most imp
 
 1. **Automatic checks** look at the format, position, size and sources.
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
+   - **Small changes to one place merge by themselves,** such as a building, a bridge or a shop, once the checks and Claude's review pass. They go in together, about once an hour. That goes for your first contribution too. [The exact rules](docs/reviewing.md#small-changes-merge-by-themselves)
+   - **Claude, an AI, reads every new version** and leaves one comment with what it found, also when everything is fine. If something has to change, fix it, and it reads the new version by itself. If it is wrong, say so in a comment, and a person decides
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
 
-**We review at most 5 city, 5 building and 2 app-level pull requests per person per day,** so everyone gets a turn. You can open more, and the rest wait for the next day. App-level means that it changes the viewer, the site or other code that every city uses, also when it comes with a city.
+**Open as many city and building pull requests as you like.** Of app-level ones we review at most 2 per person per day, so everyone gets a turn, and the rest wait for the next day. App-level means that it changes the viewer, the site or other code that every city uses, also when it comes with a city.
 
 ## Good first contributions
 

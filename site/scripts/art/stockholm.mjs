@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { saveFar } from "./stockholm-kit.mjs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { project } from "../../../packages/opencities/src/builder/geo.mjs";
 import { plan } from "./plan.mjs";
@@ -120,6 +121,6 @@ const MODELS = {
 for (const [key, [draw, about]] of Object.entries(MODELS)) {
   if (wanted && wanted !== key) continue;
   const { b, o } = draw(), out = mkdtempSync(join(tmpdir(), "stockholm-")), file = join(out, "model.glb");
-  try { writeFileSync(file, glb(b.s)); await addLandmark(folder, file, { ...about, at: latLon(o), by: "jgerell", source: SELF, license: "ODbL-1.0", credit: "OpenCities, landmarks of Stockholm drawn in code" }, console.log); } finally { rmSync(out, { recursive: true }); }
+  try { writeFileSync(file, glb(b.s)); if (!process.env.FAR) await addLandmark(folder, file, { ...about, at: latLon(o), by: "jgerell", source: SELF, license: "ODbL-1.0", credit: "OpenCities, landmarks of Stockholm drawn in code" }, console.log); await saveFar(about.id, readFileSync(file), 1100); } finally { rmSync(out, { recursive: true }); }
 }
 if (!wanted || wanted === "vasa") vasa();

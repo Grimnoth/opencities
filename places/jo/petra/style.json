@@ -1,0 +1,12 @@
+{
+  "about": "Dusty rose, ochre and buff sandstone, with sparse dry shrubs in the archaeological valley.",
+  "walls": ["#c58f77", "#b77962", "#d2a68a", "#b38a70", "#d9bea0", "#c9b49c"],
+  "roofs": ["#cbb9a3", "#b6a18d", "#d8c8b4"],
+  "ground": "#c1a186",
+  "road": "#83766b",
+  "green": "#77794e",
+  "wild": "#ad8e73",
+  "glass": 0,
+  "country": true,
+  "rock": "#b97560"
+}

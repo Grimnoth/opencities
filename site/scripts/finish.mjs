@@ -7,7 +7,7 @@ import { existsSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { changesOf } from "./findings.mjs";
-import { checks, mergeOf, must, REPO, run } from "./pull-request.mjs";
+import { askGitHub, checks, mergeOf, must, REPO, run, watch } from "./pull-request.mjs";
 import { thank } from "./thank.mjs";
 
 const SITE = "https://opencities.dev", HOUR = 3600_000, stop = (m) => { console.error(m); process.exit(1); }, wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
@@ -51,7 +51,8 @@ if (pr.state === "OPEN") {
   await must("git", ["checkout", "-q", branch], at);
   if (!pushed.ok) stop(`Nothing was pushed. If someone else pushed first, run this again.\n${pushed.out}`);
   console.log("✓ merged and pushed");
-  for (let i = 0; i < 12 && pr.state !== "MERGED"; i++) { await wait(3); pr = await read(); }
+  // GitHub closes it within seconds. All sessions share its limits, so look only twice.
+  for (const s of [6, 30]) if (pr.state !== "MERGED") { await wait(s); pr = await read(); }
   if (pr.state !== "MERGED") stop("It is on main, but GitHub hasn't closed the pull request yet. Run this again in a minute.");
 }
 
@@ -60,25 +61,23 @@ await must("git", ["fetch", "-q", "origin", "main", `pull/${number}/head`], top)
 const commit = (await mergeOf(pr.headRefOid, "origin/main", root)) ?? pr.mergeCommit?.oid;
 if (!commit) stop("GitHub doesn't name the merge yet. Run this again in a minute.");
 const files = (await must("git", ["diff", "--name-only", "-z", `${commit}^1`, commit], top)).split("\0"), places = [...new Set(files.map((f) => /^places\/([^/]+\/[^/]+)\//.exec(f)?.[1]).filter(Boolean))];
-const api = async (path, pick) => (await run("gh", ["api", `repos/${REPO}/commits/${commit}/${path}`, "--jq", pick], top)).said;
-/** Asks again until there is an answer, or the time is up. */
+/** Asks our own site again until there is an answer, or the time is up. Never use it for GitHub: `watch` asks that far less often. */
 const until = async (minutes, ask) => { for (const end = Date.now() + minutes * 60_000; ;) { const a = await ask(); if (a || Date.now() > end) return a; await wait(6); } };
 // GitHub repeats the checks on main while the site deploys.
-const repeated = until(8, async () => { const all = (await api("check-runs", '.check_runs[]|.status+" "+(.conclusion//"")')).split("\n").filter(Boolean); return all.length && all.every((l) => l.startsWith("completed")) ? all : null; });
-const deploy = await until(8, async () => { const s = await api("status", ".state"); return /^(success|failure|error)$/.test(s) ? s : null; });
+const github = watch(() => askGitHub(commit, root)), deploy = await github.deploy;
 console.log(deploy === "success" ? "✓ deployed" : `! The deploy says "${deploy ?? "nothing yet"}". A newer push can replace it, so the live pages decide.`);
 
 const get = async (path) => { try { const r = await fetch(`${SITE}/${path}`, { signal: AbortSignal.timeout(20_000), headers: { "cache-control": "no-cache" } }); return { ok: r.ok, text: path.startsWith("music/") ? (await r.body?.cancel(), "") : await r.text() }; } catch { return { ok: false, text: "" }; } };
 const { THEMES, roundOf } = await import("../src/lib/music.ts"), certificate = `contributors/${user}/${number}`, live = [...places.map((p) => p.split("/").at(-1)), certificate, ...places.filter((p) => THEMES.includes(p)).map((p) => `music/${roundOf(p)[0]}.m4a`)];
 let good = true;
-for (const path of live) { const ok = await until(2, async () => { const r = await get(path); return r.ok && (path !== certificate || r.text.includes(user)); }); good &&= Boolean(ok); console.log(`${ok ? "✓" : "✗"} ${SITE}/${path}`); }
+for (const path of live) { const ok = await until(2, async () => { const r = await get(path); return r.ok && (path !== certificate || r.text.includes(`/certificates/${user}/${number}.jpg`)); }); good &&= Boolean(ok); console.log(`${ok ? "✓" : "✗"} ${SITE}/${path}`); }
 console.log((await get("contributors")).text.includes(`${user}/${number}`) ? "✓ on the contributors page" : "! Not on the contributors page yet. It updates itself, usually within an hour.");
 if (!good) stop("A live page doesn't work, so nothing was posted or cleaned up. Look at it, then run this again.");
 
-console.log(await thank({ number, user, commit, cwd: root, own: thanks }));
+console.log(await thank({ number, user, commit, head: pr.headRefOid, cwd: root, own: thanks }));
 
-const main = await repeated, red = main?.filter((l) => !/ (success|skipped|neutral)$/.test(l));
-if (!main || red.length) stop(main ? `✗ A check on main failed: ${red.join(", ")}. Nothing was cleaned up.` : "The checks on main haven't finished. Run this again later to clean up.");
+const main = await github.checks, red = main?.filter((c) => !/^(success|skipped|neutral)$/.test(c.result));
+if (!main || red.length) stop(main ? `✗ A check on main failed: ${red.map((c) => `${c.name} (${c.result || "no result"})`).join(", ")}. Nothing was cleaned up.` : "The checks on main haven't finished. Run this again later to clean up.");
 console.log("✓ checks on main");
 if (existsSync(tree)) {
   // Only what is safely on main goes away. Git refuses to remove a folder with other changes.

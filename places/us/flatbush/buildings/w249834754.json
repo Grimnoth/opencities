@@ -1,0 +1,17 @@
+{
+  "id": "w249834754",
+  "name": "Midwood High School",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 47.2,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Midwood_HS_td_(2019-03-30)_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:MIDWOODHS2011.jpg"
+  ],
+  "notes": "Photos by Tdorante10, Alex Chung, on Wikimedia Commons (CC BY-SA 4.0, CC BY-SA 3.0). The height is the top of the belfry in the public laser scan."
+}

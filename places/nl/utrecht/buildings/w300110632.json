@@ -1,0 +1,163 @@
+{
+ "id": "w300110632",
+ "name": "Sjoerd Groenmangebouw",
+ "by": "trxphxle",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/300110632",
+  "https://www.ahn.nl/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.085562,
+     5.170222
+    ],
+    [
+     52.08513,
+     5.170222
+    ],
+    [
+     52.08513,
+     5.16982
+    ],
+    [
+     52.085009,
+     5.16982
+    ],
+    [
+     52.085014,
+     5.170419
+    ],
+    [
+     52.08513,
+     5.170419
+    ],
+    [
+     52.085562,
+     5.170412
+    ]
+   ],
+   "top": 12,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     52.084892,
+     5.170419
+    ],
+    [
+     52.084892,
+     5.170624
+    ],
+    [
+     52.08513,
+     5.170624
+    ],
+    [
+     52.08513,
+     5.170419
+    ]
+   ],
+   "top": 16,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     52.084767,
+     5.170419
+    ],
+    [
+     52.084767,
+     5.170624
+    ],
+    [
+     52.084699,
+     5.170624
+    ],
+    [
+     52.084699,
+     5.170595
+    ],
+    [
+     52.084654,
+     5.170595
+    ],
+    [
+     52.084654,
+     5.170471
+    ],
+    [
+     52.084699,
+     5.170471
+    ],
+    [
+     52.084699,
+     5.170419
+    ]
+   ],
+   "top": 16,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     52.084767,
+     5.170419
+    ],
+    [
+     52.084767,
+     5.170624
+    ],
+    [
+     52.084892,
+     5.170624
+    ],
+    [
+     52.084892,
+     5.170419
+    ]
+   ],
+   "base": 5.5,
+   "top": 16,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     52.084969,
+     5.170485
+    ],
+    [
+     52.084969,
+     5.170588
+    ],
+    [
+     52.085077,
+     5.170588
+    ],
+    [
+     52.085077,
+     5.170485
+    ]
+   ],
+   "base": 16,
+   "top": 19.5,
+   "wall": "#b9b3a8",
+   "roofColor": "#8b8f92",
+   "windows": "bands"
+  }
+ ],
+ "notes": "The tram runs through this building at the ground, as the map says. The heights of its roofs are from the laser scan AHN4: 12, 16 and 19.5 m. The height of the passage, 5.5 m, and the colors and windows are estimates."
+}

@@ -1,0 +1,144 @@
+{
+  "id": "lt/vilnius",
+  "name": "Vilnius",
+  "region": "Vilnius County",
+  "country": "Lithuania",
+  "names": {
+    "zh": {
+      "name": "维尔纽斯",
+      "region": "维尔纽斯县"
+    },
+    "es": {
+      "name": "Vilna",
+      "region": "Provincia de Vilna"
+    },
+    "fr": {
+      "name": "Vilnius",
+      "region": "Apskritis de Vilnius"
+    },
+    "ja": {
+      "name": "ヴィリニュス",
+      "region": "ヴィリニュス県"
+    },
+    "de": {
+      "name": "Vilnius",
+      "region": "Bezirk Vilnius"
+    },
+    "pt": {
+      "name": "Vilnius",
+      "region": "Vilniaus apskritis"
+    },
+    "it": {
+      "name": "Vilnius",
+      "region": "Contea di Vilnius"
+    },
+    "ko": {
+      "name": "빌뉴스",
+      "region": "빌뉴스 주"
+    },
+    "hi": {
+      "name": "विल्नुस",
+      "region": "Vilniaus apskritis"
+    },
+    "pl": {
+      "name": "Wilno",
+      "region": "Okręg wileński"
+    },
+    "ru": {
+      "name": "Вильнюс",
+      "region": "Вильнюсский уезд"
+    },
+    "he": {
+      "name": "וילנה",
+      "region": "Vilniaus apskritis"
+    },
+    "fi": {
+      "name": "Vilna",
+      "region": "Vilnan lääni"
+    },
+    "ar": {
+      "name": "فيلنيوس",
+      "region": "مقاطعة فيلنيوس"
+    },
+    "id": {
+      "name": "Vilnius",
+      "region": "County Vilnius"
+    },
+    "tr": {
+      "name": "Vilnius",
+      "region": "Vilniaus apskritis"
+    },
+    "vi": {
+      "name": "Vilnius",
+      "region": "Vilniaus apskritis"
+    },
+    "ne": {
+      "name": "Vilnius",
+      "region": "Vilniaus apskritis"
+    },
+    "th": {
+      "name": "วิลนีอัส",
+      "region": "Vilniaus apskritis"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.68705,
+    25.28291
+  ],
+  "reach": 6000,
+  "population": 581475,
+  "populationSource": "https://www.openstreetmap.org/relation/1529146",
+  "qualifies": "Vilnius has about 581,475 people.",
+  "osm": "relation/1529146",
+  "wikidata": "Q216",
+  "style": "prague",
+  "maintainers": [
+    "dzienisz"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 45818,
+    "drawn": 26000,
+    "recorded": 232,
+    "floors": 6049,
+    "guessed": 19719,
+    "sections": 2282,
+    "bridges": 588,
+    "trees": 90203,
+    "mappedTrees": 65449
+  },
+  "relief": 119,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      54.6861,
+      25.2886
+    ],
+    "facing": 70,
+    "distance": 650,
+    "rise": 0.25
+  },
+  "landmarks": [
+    {"id":"w24569542","name":"Gediminas Tower","wikidata":"Q1497616","names":{"zh":"格迪米納斯塔","es":"Torre de Gediminas","fr":"Tour de Gediminas","ja":"ゲディミナス城","de":"Gediminas-Turm","it":"Torre di Gediminas","ko":"게디미나스탑","pl":"Baszta Giedymina","ru":"Башня Гедимина","he":"מגדל גדימינאס","fi":"Gediminasin torni","id":"Menara Gediminas'"}},
+    {"id":"w4870323","name":"Vilnius Cathedral","wikidata":"Q1281237","also":["w81304730"],"names":{"zh":"維爾紐斯主教座堂","es":"Catedral de Vilna","fr":"Cathédrale Saint-Stanislas de Vilnius","ja":"ヴィリニュス大聖堂","de":"Kathedrale St. Stanislaus","pt":"Catedral de Vilnius","it":"Cattedrale di Vilnius","ko":"빌뉴스 대성당","pl":"Bazylika Archikatedralna św. Stanisława i św. Władysława w Wilnie","ru":"Кафедральный собор Святого Станислава","he":"קתדרלת וילנה","fi":"Vilnan tuomiokirkko","ar":"كاتدرائية فيلنيوس","id":"Katedral Vilnius","th":"มหาวิหารวิลนิอุส"}},
+    {"id":"w387669997","name":"St. Anne's Church","wikidata":"Q937290","names":{"zh":"聖安妮教堂","es":"Iglesia de Santa Ana","fr":"Église Sainte-Anne de Vilnius","ja":"聖アンナ教会","de":"St. Anna","it":"Chiesa di Sant'Anna","hi":"सेंट ऐनी चर्च, विल्नियस","pl":"Kościół św. Anny w Wilnie","ru":"Костёл Святой Анны","he":"כנסיית אנה הקדושה","ar":"كنيسة القديسة حنة","id":"Gereja Santa Anna, Vilnius"}},
+    {"id":"w112746030","name":"Gate of Dawn","wikidata":"Q937212","names":{"zh":"黎明門","es":"Puerta del Alba","fr":"Porte de l'Aurore","ja":"夜明けの門","de":"Tor der Morgenröte","it":"Porta dell'Aurora","ko":"새벽의 문","pl":"Ostra Brama w Wilnie","ru":"Острая брама","he":"אוסטרה ברמה","id":"Gerbang Fajar"}},
+    {"id":"w25097768","name":"Vilnius TV Tower","wikidata":"Q1407353","names":{"zh":"維爾紐斯電視塔","es":"Torre de TV de Vilna","fr":"Tour de Vilnius","ja":"ヴィリニュステレビ塔","de":"Fernsehturm Vilnius","pt":"Torre de rádio e televisão de Vilnius","pl":"Wileńska wieża telewizyjna","ru":"Вильнюсская телебашня","he":"מגדל הטלוויזיה בווילנה","fi":"Vilnan televisiotorni","tr":"Vilnius TV Kulesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

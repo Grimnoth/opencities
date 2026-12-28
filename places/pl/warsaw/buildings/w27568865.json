@@ -1,0 +1,24 @@
+{
+  "id": "w27568865",
+  "name": "PAST-a",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 51.5,
+      "source": "https://pl.wikipedia.org/wiki/PASTA",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/27568865",
+    "https://commons.wikimedia.org/wiki/File:Zielna_Street_buildings_Warsaw_2024_aerial_(cropped).jpg",
+    "https://commons.wikimedia.org/wiki/File:Warszawa_-_PAST_-_22.09.2026_15-43-27.jpg"
+  ],
+  "notes": "The outline is from OpenStreetMap. The height is the 51.5 m that Wikipedia gives, measured from the foot of the foundations to the top; OpenStreetMap says 54 m. The levels of the arcaded top storey (41.5 to 48.5 m), its small overhang, the glass storey set back on the roof and all colors are estimated from the two photos. The anchor sign of Fighting Poland on the roof is left out.",
+  "sections": [
+    {"outline":[[52.236342,21.0060242],[52.2362831,21.0060606],[52.2363085,21.0061712],[52.2361906,21.0062425],[52.2362441,21.0064866],[52.2362595,21.0064771],[52.2362985,21.0064532],[52.2363089,21.0064468],[52.2364033,21.0063888],[52.2364232,21.0063766]],"top":41.5,"wall":"#8b8478","windows":"separate"},
+    {"outline":[[52.2363444,21.0060157],[52.2362779,21.0060568],[52.2363033,21.0061673],[52.2361854,21.0062386],[52.2362417,21.0064951],[52.2362609,21.0064833],[52.2362999,21.0064594],[52.2363103,21.006453],[52.2364047,21.006395],[52.2364284,21.0063805]],"base":41.5,"top":47.3,"wall":"#cfc8b9","windows":"separate"},
+    {"outline":[[52.2363457,21.006011],[52.236275,21.0060546],[52.2363004,21.0061652],[52.2361826,21.0062364],[52.2362403,21.0064999],[52.2362617,21.0064867],[52.2363007,21.0064628],[52.2363111,21.0064564],[52.2364055,21.0063984],[52.2364313,21.0063826]],"base":47.3,"top":48.5,"wall":"#cfc8b9","windows":"none","roofColor":"#8d8a84"},
+    {"outline":[[52.2363284,21.0060734],[52.2363131,21.0060828],[52.2363386,21.0061937],[52.2362204,21.0062652],[52.2362581,21.0064372],[52.2362513,21.0064414],[52.2362903,21.0064175],[52.2363007,21.0064111],[52.2363951,21.0063531],[52.2363931,21.0063543]],"base":48.5,"top":51.5,"wall":"#7f9aa0","windows":"glass","roofColor":"#8d8a84"}
+  ]
+}

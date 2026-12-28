@@ -1,0 +1,13 @@
+{
+  "about": "White and cream villas and low hotels, under terracotta, brown and gray tiles and pale metal roofs, between coconut palms, evergreen hills and gray granite.",
+  "walls": ["#ece7dc", "#ded3bf", "#f0ede6", "#d3cabb", "#e2cfb2", "#c8c6be"],
+  "roofs": ["#b6b1a6", "#9a9790", "#cbc6ba"],
+  "ground": "#a19c7e",
+  "road": "#66676a",
+  "green": "#50793d",
+  "tiles": ["#a8603f", "#925743", "#7d6a5c", "#7b7d7e", "#9c6f54"],
+  "wild": "#4b6e3a",
+  "glass": 0.25,
+  "rock": "#97918a",
+  "clear": 30000
+}

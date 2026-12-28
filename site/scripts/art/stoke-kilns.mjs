@@ -91,7 +91,7 @@ for (const yard of yards) {
     // Workshops stand between the kilns of one yard, and each keeps its own page.
     hollow: yard.filter((k) => !k.same).length > 1,
     source: "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stoke-kilns.mjs", credit: "MrBigleg",
-    notes: "Where each kiln stands is from OpenStreetMap, and its height and curve are from the Environment Agency's laser scan, with a point every meter. The rim, the iron bands and the colors are typical ones, by eye from openly licensed photos.",
+    notes: "Where each kiln stands is from OpenStreetMap, moved to the middle of its neck in the Environment Agency's laser scan. The scan has a point every meter and also gives the kiln's height and curve. The rim, the iron bands and the colors are estimated for every kiln from two photos of the one at Middleport Pottery: https://commons.wikimedia.org/wiki/File:Bottle_kiln_at_Middleport_Pottery,_Stoke-on-Trent_-_geograph.org.uk_-_6930647.jpg and https://commons.wikimedia.org/wiki/File:Bottle_Kiln_at_Middleport_Pottery_-_geograph.org.uk_-_5469772.jpg (both CC BY-SA 2.0)",
   }, console.log);
 }
 rmSync(scratch, { recursive: true });

@@ -33,11 +33,22 @@ export const groundStep = (center) => cityAt(center)?.step ?? null;
 /** Whether raised railways are drawn as well as raised roads. */
 export const raisesRails = (center) => Boolean(cityAt(center)?.rails);
 
+/** Where this city's ground is drawn finer, such as between quay walls, and what reads it. */
+export const finerIn = (center) => cityAt(center)?.finer ?? null;
+
+/** Whether tall trees lean over this city's homes, and its scan doesn't tell them from roofs. */
+export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
+
 /** How many of the trees at a spot are palms, from 0 to 1, for trees whose species nobody recorded. */
 export const palmsIn = (center) => cityAt(center)?.palms ?? null;
 
 /** The streets whose shops stand back under the floors above them. */
 export const arcadesIn = (center) => cityAt(center)?.arcades ?? [];
+/** Whether lawns that the map draws as a relation, with gaps for roads and buildings, are read too. */
+export const lawnsIn = (center) => Boolean(cityAt(center)?.lawns);
+
+/** Dry docks that stay full of water, such as one with a museum ship in it, by map id. */
+export const floodedIn = (center) => cityAt(center)?.flooded ?? [];
 
 /** Local roof estimates for buildings without detailed sections. */
 export const typicalRoofIn = (center) => cityAt(center)?.typicalRoof;
@@ -50,6 +61,22 @@ export function surfacePassages(center, ways) {
     delete way.tags.layer;
   }
 }
+
+/** The sizes of a sharper photo of the middle of this city, for computers and phones, in pixels. */
+export const closerPhotoIn = (center) => cityAt(center)?.closerPhoto ?? null;
+
+/** Footbridges whose line somebody measured, as [lat, lon, height], in place of the map's. They are 3 m wide. */
+export function measuredPaths(center, ways) {
+  const lines = cityAt(center)?.footbridges;
+  if (lines) for (const way of ways) if (lines[way.id] && way.type === "way") {
+    way.geometry = lines[way.id].map(([lat, lon]) => ({ lat, lon }));
+    way.tags = { ...way.tags, across: 3 };
+    delete way.nodes;
+  }
+}
+
+/** The same footbridges for `heightsAlong`, as if each were a model with a measured road. `low` is the map's zero above the sea. */
+export const pathsAlong = (center, low = 0) => Object.values(cityAt(center)?.footbridges ?? {}).map((l) => ({ road: { width: 4, ends: [l[0], l.at(-1)], along: l.map(([lat, lon, up]) => [lat, lon, up - low]) } }));
 
 /** Stadiums with a roof that the map doesn't mention, by map id. */
 export const roofedIn = (center) => cityAt(center)?.roofed ?? [];
@@ -70,6 +97,13 @@ export const stonesIn = (center) => cityAt(center)?.stones ?? null;
 
 /** A canopy survey estimates crowns rather than locating individual trunks. */
 export const treePlacementIn = (center) => cityAt(center)?.trees?.place;
+
+
+/** How many floors a building has, by map id, where the map's own height is plainly a mistake. Null means that nobody knows, so it gets the usual height for its size. */
+export const trueFloorsIn = (center) => cityAt(center)?.trueFloors ?? {};
+
+/** Whether a building without a height is compared only with its own kind, as `towers` in `LOCAL` does for a whole country. */
+export const comparesKinds = (center) => Boolean(cityAt(center)?.towers);
 
 /** The satellite picture that shows how green a city without open aerial photos is, or undefined. */
 export const greeneryIn = (center) => cityAt(center)?.greenery;
@@ -100,12 +134,18 @@ export const keepsHills = (center) => Boolean(cityAt(center)?.hilly);
 /** Whether nothing here lies below the sea, so the ground comes down to the water along the coast. */
 export const countsFromSea = (center) => Boolean(cityAt(center)?.fromSea);
 
+/** A lake whose identified shore continues beyond the city's map. */
+export const lakeShoreIn = (center) => cityAt(center)?.lakeShore;
+
+/** Heights of surveyed sections of elevated roads, by OpenStreetMap way. */
+export const roadSurveyIn = (center, projection, low) => cityAt(center)?.roadSurvey?.(projection, low);
+
 /** The bare ground's height, where a city publishes it. Satellite heights include the tops of tall buildings, which look like hills. */
 export async function cityGround(center, box, say, ways) { return (await cityAt(center)?.ground?.(box, say, ways)) ?? null; }
-/** Measured heights of the roads on a city's bridges, as an answer for a point in meters east and north, in meters above the map's zero. Undefined where nobody measured them. `low` is how high that zero is above the sea. */
+/** Measured heights of the roads on a city's bridges, as an answer for a point in meters east and north, in meters above the map's zero. Undefined where nobody measured them. `low` is how high that zero is above the sea. The answer is told what height was expected there, which helps where a scan also shows roofs. */
 export async function cityBridges(center, box, p, low, say) {
   const at = await cityAt(center)?.bridges?.(box, say);
-  return at && Object.assign((x, y) => { const { lat, lon } = p.from([x * 2, y * 2]), up = at(lat, lon); return up === null ? null : up - low; }, { sure: true });
+  return at && Object.assign((x, y, expected) => { const { lat, lon } = p.from([x * 2, y * 2]), up = at(lat, lon, expected + low); return up === null ? null : up - low; }, { sure: true });
 }
 
 /** Whom to credit for the bare ground, where that isn't already the source of the building heights. */
@@ -122,6 +162,8 @@ export const drawsPaths = (center) => Boolean(cityAt(center)?.paths);
 export const isFlat = (center) => Boolean(cityAt(center)?.flat);
 /** Whether tall buildings must be taken out of the world's ground heights here. A number is how tall they must be, in meters, for a city with ordinary houses on a real slope. */
 export const needsBare = (center) => cityAt(center)?.bare ?? false;
+/** Whether lakes must be levelled here, all but their islands, because steep shores in the world's ground heights reach into the water. */
+export const levelsLakes = (center) => Boolean(cityAt(center)?.levelLakes);
 
 const lineOf = (b) => (b.geometry ?? b.members?.filter((m) => m.role === "outer").flatMap((m) => m.geometry ?? []) ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
 

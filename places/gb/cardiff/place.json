@@ -1,0 +1,260 @@
+{
+  "id": "gb/cardiff",
+  "name": "Cardiff",
+  "region": "Wales",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "卡迪夫",
+      "region": "威尔士"
+    },
+    "es": {
+      "name": "Cardiff",
+      "region": "Gales"
+    },
+    "fr": {
+      "name": "Cardiff",
+      "region": "Pays de Galles"
+    },
+    "ja": {
+      "name": "カーディフ",
+      "region": "ウェールズ"
+    },
+    "de": {
+      "name": "Cardiff",
+      "region": "Wales"
+    },
+    "pt": {
+      "name": "Cardiff",
+      "region": "País de Gales"
+    },
+    "it": {
+      "name": "Cardiff",
+      "region": "Galles"
+    },
+    "ko": {
+      "name": "카디프",
+      "region": "웨일스"
+    },
+    "hi": {
+      "name": "कार्डिफ़",
+      "region": "वेल्स"
+    },
+    "pl": {
+      "name": "Cardiff",
+      "region": "Walia"
+    },
+    "ru": {
+      "name": "Кардифф",
+      "region": "Уэльс"
+    },
+    "he": {
+      "name": "קרדיף",
+      "region": "וויילס"
+    },
+    "fi": {
+      "name": "Cardiff",
+      "region": "Wales"
+    },
+    "ar": {
+      "name": "كارديف",
+      "region": "ويلز"
+    },
+    "id": {
+      "name": "Cardiff",
+      "region": "Wales"
+    },
+    "tr": {
+      "name": "Cardiff",
+      "region": "Galler"
+    },
+    "vi": {
+      "name": "Cardiff",
+      "region": "Wales"
+    },
+    "ne": {
+      "name": "Cardiff",
+      "region": "वेल्स"
+    },
+    "th": {
+      "name": "คาร์ดิฟฟ์",
+      "region": "ประเทศเวลส์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.474,
+    -3.183
+  ],
+  "reach": 5000,
+  "population": 346100,
+  "populationSource": "https://www.openstreetmap.org/node/738885245",
+  "qualifies": "Cardiff has about 346,100 people.",
+  "osm": "relation/1625787",
+  "wikidata": "Q10690",
+  "style": "cardiff",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 89169,
+    "drawn": 44200,
+    "recorded": 44004,
+    "floors": 48,
+    "guessed": 148,
+    "sections": 25377,
+    "bridges": 331,
+    "trees": 87658,
+    "mappedTrees": 41798,
+    "joined": 44968,
+    "blocks": 21500
+  },
+  "relief": 70,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      51.4808,
+      -3.1822
+    ],
+    "facing": 190,
+    "distance": 900,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      51.48175,
+      -3.1814
+    ],
+    "facing": 345,
+    "rise": 0.08
+  },
+  "landmarks": [
+    {
+      "id": "w1093259587",
+      "name": "Cardiff Castle",
+      "wikidata": "Q1035742",
+      "names": {
+        "zh": "加迪夫城",
+        "es": "Castillo de Cardiff",
+        "fr": "Château de Cardiff",
+        "ja": "カーディフ城",
+        "de": "Cardiff Castle",
+        "pt": "Castelo de Cardiff",
+        "it": "Castello di Cardiff",
+        "ko": "카디프성",
+        "pl": "Zamek w Cardiff",
+        "ru": "Замок Кардифф",
+        "he": "טירת קרדיף",
+        "fi": "Cardiffin linna",
+        "ar": "قلعة كارديف",
+        "tr": "Cardiff Kalesi",
+        "vi": "Cardiff Castle",
+        "th": "ปราสาทคาร์ดิฟฟ์"
+      }
+    },
+    {
+      "id": "w1287329038",
+      "name": "Principality Stadium",
+      "wikidata": "Q204496",
+      "names": {
+        "zh": "千年球场",
+        "es": "Millennium Stadium",
+        "fr": "Millennium Stadium",
+        "ja": "ミレニアム・スタジアム",
+        "de": "Millennium Stadium",
+        "pt": "Millennium Stadium",
+        "it": "Millennium Stadium",
+        "ko": "밀레니엄 스타디움",
+        "hi": "मिलेनियम स्टेडियम",
+        "pl": "Millennium Stadium",
+        "ru": "Миллениум",
+        "he": "אצטדיון המילניום",
+        "fi": "Millennium Stadium",
+        "ar": "ملعب الألفية",
+        "id": "Stadion Millennium",
+        "tr": "Millennium Stadyumu",
+        "vi": "Sân vận động Thiên niên kỷ",
+        "th": "มิลเลนเนียมสเตเดียม"
+      }
+    },
+    {
+      "id": "w987017194",
+      "name": "Wales Millennium Centre",
+      "names": {
+        "zh": "威尔士千年中心",
+        "es": "Centro del Milenio de Gales",
+        "ja": "ウェールズ・ミレニアム・センター",
+        "it": "Wales Millennium Centre",
+        "ko": "웨일스 밀레니엄 센터",
+        "ru": "Уэльский Миллениум-центр",
+        "he": "מרכז המילניום של ויילס"
+      }
+    },
+    {
+      "id": "r11230494",
+      "name": "National Museum Cardiff",
+      "names": {
+        "zh": "加迪夫國立博物館",
+        "es": "Museo y Galería Nacional de Cardiff",
+        "fr": "Musée national de Cardiff",
+        "ja": "ウェールズ国立博物館",
+        "de": "National Museum Cardiff",
+        "pt": "Museu Nacional de Cardiff",
+        "it": "National Museum of Wales",
+        "ko": "카디프 국립박물관",
+        "pl": "National Museum Cardiff",
+        "ru": "Национальный музей Кардиффа",
+        "ar": "متحف كارديف الوطني",
+        "tr": "Cardiff Ulusal Müzesi"
+      }
+    },
+    {
+      "id": "w38694157",
+      "name": "Llandaff Cathedral",
+      "names": {
+        "zh": "蘭達夫座堂",
+        "es": "Catedral de Llandaff",
+        "fr": "Cathédrale de Llandaff",
+        "ja": "ランダフ大聖堂",
+        "de": "Kathedrale von Llandaff",
+        "it": "Cattedrale di Llandaff",
+        "pl": "Katedra Llandaff",
+        "ru": "Лландаффский собор",
+        "fi": "Llandaffin tuomiokirkko",
+        "id": "Katedral Llandaff",
+        "tr": "Llandaff Katedrali"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Welsh Government, LiDAR 1 m (2020 to 2023), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "notice": "Contains public sector information licensed under the Open Government Licence v3.0. © Crown copyright, Welsh Government",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Welsh Government, LiDAR 1 m (2020 to 2023), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "notice": "Contains public sector information licensed under the Open Government Licence v3.0. © Crown copyright, Welsh Government",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

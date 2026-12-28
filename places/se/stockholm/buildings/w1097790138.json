@@ -1,0 +1,116 @@
+{
+ "id": "w1097790138",
+ "name": "Själagårdsgatan 5",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097790138",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3248076,
+     18.07322
+    ],
+    [
+     59.3248346,
+     18.0732112
+    ],
+    [
+     59.324866,
+     18.07322
+    ],
+    [
+     59.3248705,
+     18.0730615
+    ],
+    [
+     59.3248076,
+     18.0730527
+    ]
+   ],
+   "top": 19.8,
+   "roof": "gable",
+   "roofHeight": 2.3,
+   "wall": "#cd8c78",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3248703,
+     18.0730624
+    ],
+    [
+     59.3248705,
+     18.0730555
+    ],
+    [
+     59.324808,
+     18.0730468
+    ],
+    [
+     59.3248078,
+     18.0730536
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#dbbcaa",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.324833,
+     18.07317
+    ],
+    [
+     59.3248254,
+     18.07317
+    ],
+    [
+     59.3248254,
+     18.0731964
+    ],
+    [
+     59.324833,
+     18.0731964
+    ]
+   ],
+   "base": 18.42,
+   "top": 20.9,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248457,
+     18.0730589
+    ],
+    [
+     59.3248459,
+     18.0730546
+    ],
+    [
+     59.3248325,
+     18.0730527
+    ],
+    [
+     59.3248323,
+     18.0730571
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

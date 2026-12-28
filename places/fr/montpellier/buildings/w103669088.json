@@ -1,0 +1,74 @@
+{
+ "id": "w103669088",
+ "name": "Clinique du Parc",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 11.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6351888, 3.8912551],
+    [43.6351215, 3.8912985],
+    [43.6350945, 3.8912613],
+    [43.6350451, 3.8911124],
+    [43.6349508, 3.8911682],
+    [43.6350181, 3.8913667],
+    [43.6350137, 3.8913791],
+    [43.63509, 3.8914846],
+    [43.6352248, 3.8912985]
+   ],
+   "top": 8,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6350219, 3.8913624],
+    [43.6350673, 3.891421],
+    [43.6350567, 3.8914353],
+    [43.6350919, 3.8914821],
+    [43.6352256, 3.8912913],
+    [43.6351674, 3.8912141],
+    [43.635115, 3.8912899],
+    [43.6350941, 3.8912626],
+    [43.6350784, 3.8912153],
+    [43.6350006, 3.8912652],
+    [43.6350304, 3.8913507]
+   ],
+   "top": 8.4,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6350006, 3.8912652],
+    [43.6350784, 3.8912153],
+    [43.6350591, 3.8911585],
+    [43.6349814, 3.8912084]
+   ],
+   "top": 11.2,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6350591, 3.8911585],
+    [43.6350427, 3.89111],
+    [43.634965, 3.8911599],
+    [43.6349814, 3.8912084]
+   ],
+   "top": 8.4,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  }
+ ]
+}

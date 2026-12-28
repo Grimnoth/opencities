@@ -14,7 +14,7 @@ export async function GET(request: Request) {
   after(async () => { try { if (await firstThisHour(d)) await round(d); } catch (e) { console.error("The hourly round:", e instanceof Error ? e.message : ""); } });
   try {
     const known = await cities();
-    return Response.json({ wanted: (await wanted(d, 20)).flatMap(({ city, people }) => { const c = known.get(city); return c ? [{ city, people, name: c.name, country: c.country }] : []; }).slice(0, 10) }, { headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } });
+    return Response.json({ wanted: (await wanted(d, 20)).flatMap(({ city, people }) => { const c = known.get(city); return c ? [{ city, people, name: c.name }] : []; }).slice(0, 10) }, { headers: { "Cache-Control": "public, max-age=60, s-maxage=300, stale-while-revalidate=3600" } });
   } catch (e) { console.error("The most wanted cities:", e instanceof Error ? e.message : ""); return no(503); }
 }
 

@@ -1,0 +1,73 @@
+{
+ "id": "w76018629",
+ "name": "Pavillon 49A",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6261294, 3.857857],
+    [43.6260216, 3.8576585],
+    [43.6258329, 3.857857],
+    [43.6259407, 3.8580555]
+   ],
+   "top": 3.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6259497, 3.8580354],
+    [43.6261408, 3.8578382],
+    [43.6261111, 3.8577837],
+    [43.62592, 3.8579809]
+   ],
+   "top": 4.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6258674, 3.8578842],
+    [43.6260585, 3.8576871],
+    [43.6260307, 3.8576359],
+    [43.6258395, 3.8578331]
+   ],
+   "top": 4.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.62592, 3.8579809],
+    [43.6261111, 3.8577837],
+    [43.6260848, 3.8577354],
+    [43.6258937, 3.8579326]
+   ],
+   "top": 4.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6258937, 3.8579326],
+    [43.6260848, 3.8577354],
+    [43.6260585, 3.8576871],
+    [43.6258674, 3.8578842]
+   ],
+   "top": 4.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

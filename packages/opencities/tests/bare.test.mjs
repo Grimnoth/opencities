@@ -85,6 +85,14 @@ test("a river and the bay it runs into share one level", () => {
   assert.equal(flat[at(300, 0)], 1);
 });
 
+test("an island keeps its height when its lake is levelled", () => {
+  const box = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]].map(([x, y]) => [center[1] + x / kx, center[0] + y / 111320]);
+  const ground = grid((x, y) => (Math.hypot(x, y) < 100 ? 60 : x > 400 ? 80 : 5)), flat = levelWater(ground, across, half, center, [box(-600, 600, -600, 600)], [box(-200, 200, -200, 200)]);
+  assert.equal(flat[at(0, 0)], 60);
+  assert.equal(flat[at(500, 0)], 5);
+  assert.equal(flat[at(800, 0)], 80);
+});
+
 test("small lawns far from the center go only when a city has too many", () => {
   // Corners are in half meters, so this is a square lawn of `side` meters, `far` meters east of the center.
   const lawn = (far, side) => [[0, 0], [2, 0], [2, 2], [0, 2]].map(([x, y]) => [far * 2 + x * side, y * side]);

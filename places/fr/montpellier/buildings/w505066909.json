@@ -1,0 +1,55 @@
+{
+ "id": "w505066909",
+ "name": "CHU de Montpellier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6298708, 3.8501402],
+    [43.6297226, 3.8503883],
+    [43.629772, 3.8504504],
+    [43.629754, 3.8504752],
+    [43.629772, 3.8505434],
+    [43.6298573, 3.8505062],
+    [43.6298349, 3.8504193],
+    [43.6299112, 3.8504256],
+    [43.6299068, 3.8504069],
+    [43.6298349, 3.8503945],
+    [43.6298618, 3.8503511],
+    [43.6298394, 3.8503201],
+    [43.6299157, 3.8501898]
+   ],
+   "top": 7.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6298595, 3.8504988],
+    [43.6298285, 3.8503909],
+    [43.6298563, 3.8503453],
+    [43.629831, 3.8503162],
+    [43.6299074, 3.8501907],
+    [43.6298672, 3.8501444],
+    [43.6297202, 3.8503858],
+    [43.6297721, 3.8504429],
+    [43.6297558, 3.8504698],
+    [43.6297753, 3.8505426]
+   ],
+   "top": 7.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

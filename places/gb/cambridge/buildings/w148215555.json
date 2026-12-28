@@ -1,0 +1,13 @@
+{
+ "id": "w148215555",
+ "name": "Mathematical Bridge",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 4,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "notes": "The height is from the river to the top of the railing, in the Environment Agency's laser scan of 2023."
+}

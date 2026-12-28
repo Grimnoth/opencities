@@ -1,0 +1,17 @@
+{
+  "id": "tour-des-pins",
+  "name": "Tour des Pins",
+  "building": "w75320679",
+  "by": "valentinplanes",
+  "at": [
+    43.614,
+    3.87357
+  ],
+  "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+  "license": "ODbL-1.0",
+  "near": true,
+  "replaces": [],
+  "notes": "Shape from the city's official 3D model of 2020, measured in aerial photos to about 30 cm. Colors are estimated from photos.",
+  "corners": [25,200,9,6,0,12,0,4,0,-6,0,-12,-31,-4,13,0,17,0,5,0,13,0,-17,0,-16,-203,-133,57,0,135,0,203,0,-57,0,-135,-71,-203,35,0,203,0,61,0,130,0,-203,0],
+  "faces": [["#c0b08c","plain",0,1,2,2,3,0,4,0,3,3,5,4,5,6,7,7,4,5,6,2,1,1,7,6,8,9,10,10,11,8,12,8,11,11,13,12,13,14,15,15,12,13,14,10,9,9,15,14],["#a89d86","plain",5,3,2,2,6,5,13,11,10,10,14,13]]
+}

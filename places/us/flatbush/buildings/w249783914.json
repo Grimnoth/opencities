@@ -1,0 +1,19 @@
+{
+  "id": "w249783914",
+  "name": "Young Israel of Flatbush",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 24.2,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Young_Israel_of_Flatbush_-_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_Israel_of_Flatbush_-_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_Israel_of_Flatbush_-_03.jpg",
+    "https://commons.wikimedia.org/wiki/File:Young_Israel_of_Flatbush_1012_Av_I_jeh.JPG"
+  ],
+  "notes": "Photos by Oleg Yunakov, Jim.henderson, on Wikimedia Commons (CC BY-SA 4.0, CC BY-SA 3.0). The height is the top of the corner tower in the public laser scan. The city’s record of 17 m is the main roof."
+}

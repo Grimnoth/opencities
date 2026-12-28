@@ -1,0 +1,38 @@
+{
+  "id": "w887065376",
+  "name": "Doc Ford's Rum Bar & Grille",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/887065376/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Estimated one-story waterfront restaurant pavilion height on the St. Pete Pier, replacing a 15.0 m unmeasured fallback on a post-2018 structure.",
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7730026,
+          -82.6263687
+        ],
+        [
+          27.7729984,
+          -82.6260879
+        ],
+        [
+          27.7727208,
+          -82.6260455
+        ],
+        [
+          27.7727229,
+          -82.6263899
+        ],
+        [
+          27.7729814,
+          -82.6263703
+        ]
+      ],
+      "top": 5.5
+    }
+  ]
+}

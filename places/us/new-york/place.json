@@ -119,6 +119,12 @@
       "license": "Public domain",
       "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
       "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "sqcgl",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/sqcgl",
+      "used": "Original Empire State Building geometry and materials"
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { type CityView, ME, SEATS, shared, type Way } from "opencities/engine";
+import { type CityView, ME, SEATS, shared, type Seen } from "opencities/engine";
 export { type Invited, inviteLink, invitedTo } from "./invite";
 import { EMOJI, FLOOD, type Heard, isPass, isRoomCode, NEAR, pack, PATIENCE, roomCode, roomFor, type Said, ticket as digits, unpack } from "opencities-live/rules";
 
@@ -65,7 +65,7 @@ export function goLive({ view, place, room, avatar, name, names, car, count, rid
   /** Everybody here, with their avatar. */
   const people = new Map<string, string>(), named = (n?: number) => (n === undefined ? "" : names[n] ?? "");
   /** What everybody is called, what they ride, and whose ride they are on. `self` is this person's id here, and `ticket` what the people on one ride share, so they find each other on the next map. */
-  const called = new Map<string, string>(), ways = new Map<string, Way>(), sits = new Map<string, string>();
+  const called = new Map<string, string>(), ways = new Map<string, Seen>(), sits = new Map<string, string>();
   let self = "", aboard: string | null = null, ticket: { key: string; drives: boolean } | null = null, asked: Rides["asked"] = null, waiting: string | null = null, coming = false, quiet: ReturnType<typeof setTimeout> | undefined, patience: ReturnType<typeof setTimeout> | undefined;
   /** When this person last went to someone. In Public that rests for a minute, so nobody is followed around with a click. */
   const went = new Map<string, number>(), restOf = (id: string) => (room ? 0 : Math.max(0, Math.ceil(((went.get(id) ?? -Infinity) + REST - performance.now()) / 1000)));
@@ -156,7 +156,7 @@ export function goLive({ view, place, room, avatar, name, names, car, count, rid
     close(): Close[] {
       const walker = now.view.walker(), way = now.view.presence()?.way;
       if (!walker || !way || socket?.readyState !== 1 || aboard || asked || waiting) return [];
-      const free = (w: Way | undefined, id: string) => Boolean(w) && shared(w) && ridersOf(id) < SEATS[w] - 1;
+      const free = (w: Seen | undefined, id: string) => Boolean(w) && shared(w) && ridersOf(id) < SEATS[w] - 1;
       return walker.nearby(NEAR * 0.75).flatMap((o) => {
         if (!people.has(o.id) || sits.has(o.id)) return [];
         const ask = !ridersOf(self) && free(ways.get(o.id), o.id), offer = !ridersOf(o.id) && free(way, self);

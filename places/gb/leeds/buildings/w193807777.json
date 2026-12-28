@@ -1,0 +1,98 @@
+{
+ "id": "w193807777",
+ "name": "Don Revie Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 14.4,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/193807777"
+ ],
+ "notes": "One part of Elland Road. Kept to plain sections because its design may still be protected. Footprint from OpenStreetMap, heights and roof lines measured from the laser scan of December 2019. Colors are estimated. Made by site/scripts/art/leeds-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7780939,
+     -1.5731159
+    ],
+    [
+     53.7784341,
+     -1.5721054
+    ],
+    [
+     53.7786828,
+     -1.5721866
+    ],
+    [
+     53.7782659,
+     -1.573431
+    ]
+   ],
+   "top": 8,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 7,
+   "slopeToward": 151
+  },
+  {
+   "outline": [
+    [
+     53.7782659,
+     -1.573431
+    ],
+    [
+     53.7786828,
+     -1.5721866
+    ],
+    [
+     53.7787013,
+     -1.5721927
+    ],
+    [
+     53.7782788,
+     -1.5734545
+    ]
+   ],
+   "top": 12,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7781031,
+     -1.5731328
+    ],
+    [
+     53.7784475,
+     -1.5721098
+    ],
+    [
+     53.7787013,
+     -1.5721927
+    ],
+    [
+     53.7782788,
+     -1.5734545
+    ]
+   ],
+   "base": 12,
+   "top": 14.4,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 1.4,
+   "slopeToward": 331
+  }
+ ]
+}

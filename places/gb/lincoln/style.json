@@ -1,0 +1,12 @@
+{
+  "about": "Red and brown brick terraces, some buff brick and cream render, and the warm limestone of the ridge, under orange pantiles, slate and brown tiles.",
+  "walls": ["#93604c", "#a06a53", "#86574a", "#ab7a60", "#7f5346", "#b39a72", "#dccfb5", "#9a6650"],
+  "roofs": ["#8a8a88", "#9b9992", "#6f7276"],
+  "ground": "#a39e91",
+  "road": "#606265",
+  "green": "#5f8045",
+  "tiles": ["#5c6167", "#8d5a45", "#676b6f", "#7f5647", "#9c5f45", "#6f5d53"],
+  "wild": "#71804b",
+  "glass": 0.35,
+  "clear": 26000
+}

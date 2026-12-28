@@ -1,0 +1,67 @@
+{
+ "id": "w170953154",
+ "name": "Centre Administratif André Bénech",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 13.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6302796, 3.8539676],
+    [43.6298394, 3.8536698],
+    [43.6297855, 3.8538311],
+    [43.6302212, 3.8541289],
+    [43.6302526, 3.8541041],
+    [43.630293, 3.8541847],
+    [43.6302436, 3.8542281],
+    [43.6302661, 3.854712],
+    [43.6304323, 3.8546996],
+    [43.6304053, 3.8542095],
+    [43.6303604, 3.8541785],
+    [43.6303918, 3.8540854],
+    [43.6304233, 3.8541041],
+    [43.6308275, 3.8537257],
+    [43.6307557, 3.853583],
+    [43.6303469, 3.8539614],
+    [43.6303514, 3.854011],
+    [43.6302885, 3.8540234]
+   ],
+   "top": 7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6302774, 3.8547421],
+    [43.6304489, 3.8547284],
+    [43.6304272, 3.8542346],
+    [43.630377, 3.8542001],
+    [43.6303014, 3.8542075],
+    [43.6302549, 3.8542504]
+   ],
+   "top": 7.4,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6303308, 3.8542054],
+    [43.6302748, 3.8540854],
+    [43.6302617, 3.8541215],
+    [43.6303014, 3.8542075]
+   ],
+   "top": 13.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

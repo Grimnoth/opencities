@@ -1,0 +1,41 @@
+{
+ "id": "w76214400",
+ "name": "Bâtiment F Chimie",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.636451, 3.8505248],
+    [43.6363611, 3.8503325],
+    [43.6359793, 3.8506613],
+    [43.6360647, 3.8508536],
+    [43.6362937, 3.8506551]
+   ],
+   "top": 3.6,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360653, 3.8508537],
+    [43.6364499, 3.8505172],
+    [43.6363645, 3.8503323],
+    [43.6359799, 3.8506688]
+   ],
+   "top": 4,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

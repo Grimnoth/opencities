@@ -1,0 +1,15 @@
+{
+  "about": "Log and stained timber, cream plaster and the brown stone of Mount Rundle, under dark shingle and green metal roofs, among spruce and pine below pale gray limestone.",
+  "walls": ["#8f7157", "#a58a6c", "#cfc3ac", "#7f6d60", "#b9a78c", "#6f5a48", "#9b9488"],
+  "roofs": ["#6b6d70", "#59625c", "#7a6f66"],
+  "ground": "#9d9a8c",
+  "road": "#6c6b68",
+  "green": "#5f7748",
+  "tiles": ["#53605a", "#5d5650", "#4f5456", "#6b5648"],
+  "wild": "#5c6e4c",
+  "rock": "#a29c93",
+  "glass": 0.15,
+  "clear": 40000,
+  "conifers": true,
+  "country": true
+}

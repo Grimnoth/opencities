@@ -1,0 +1,157 @@
+{
+  "id": "pl/wroclaw",
+  "name": "Wrocław",
+  "region": "Lower Silesian Voivodeship",
+  "country": "Poland",
+  "names": {
+    "zh": {
+      "name": "弗罗茨瓦夫",
+      "region": "下西里西亚省"
+    },
+    "es": {
+      "name": "Breslavia",
+      "region": "Voivodato de Baja Silesia"
+    },
+    "fr": {
+      "name": "Vratislavie",
+      "region": "Voïvodie de Basse-Silésie"
+    },
+    "ja": {
+      "name": "ヴロツワフ",
+      "region": "ドルヌィ・シロンスク県"
+    },
+    "de": {
+      "name": "Breslau",
+      "region": "Woiwodschaft Niederschlesien"
+    },
+    "pt": {
+      "name": "Breslávia",
+      "region": "Voivodia da Baixa Silésia"
+    },
+    "it": {
+      "name": "Breslavia",
+      "region": "voivodato della Bassa Slesia"
+    },
+    "ko": {
+      "name": "브로츠와프",
+      "region": "돌니실롱스크주"
+    },
+    "hi": {
+      "name": "Wrocław",
+      "region": "निचला सिलेसियन वोइवोडीशिप"
+    },
+    "pl": {
+      "name": "Wrocław",
+      "region": "województwo dolnośląskie"
+    },
+    "ru": {
+      "name": "Вроцлав",
+      "region": "Нижнесилезское воеводство"
+    },
+    "he": {
+      "name": "ורוצלב",
+      "region": "שלזיה תחתית"
+    },
+    "fi": {
+      "name": "Wrocław",
+      "region": "Ala-Sleesian voivodikunta"
+    },
+    "ar": {
+      "name": "فروتزواف",
+      "region": "محافظة سيلزيا السفلى"
+    },
+    "id": {
+      "name": "Wrocław",
+      "region": "Provinsi Dolnośląskie"
+    },
+    "tr": {
+      "name": "Wrocław",
+      "region": "Aşağı Silezya Voyvodalığı"
+    },
+    "vi": {
+      "name": "Wrocław",
+      "region": "województwo dolnośląskie"
+    },
+    "ne": {
+      "name": "Wrocław",
+      "region": "województwo dolnośląskie"
+    },
+    "th": {
+      "name": "Wrocław",
+      "region": "จังหวัดดอลนือชล็อนสก์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.11,
+    17.032
+  ],
+  "reach": 6000,
+  "elevation": 118.4,
+  "population": 893506,
+  "populationSource": "https://www.openstreetmap.org/relation/451516",
+  "qualifies": "Wrocław has about 893,506 people.",
+  "osm": "relation/451516",
+  "wikidata": "Q1799",
+  "style": "gdansk",
+  "maintainers": [
+    "dzienisz"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 85400,
+    "drawn": 26000,
+    "recorded": 22531,
+    "floors": 1563,
+    "guessed": 1906,
+    "sections": 10123,
+    "bridges": 255,
+    "trees": 77822,
+    "mappedTrees": 27406
+  },
+  "relief": 17,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      51.1097,
+      17.0318
+    ],
+    "facing": 20,
+    "distance": 650,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w859819576","name":"Wrocław Town Hall","names":{"zh":"弗罗茨瓦夫市政厅","es":"Ayuntamiento de Breslavia","fr":"Hôtel de ville de Wrocław","de":"Rathaus","it":"Municipio di Breslavia","ko":"브로츠와프 시청사","pl":"Ratusz we Wrocławiu","ru":"Старая ратуша","vi":"Tòa thị chính Wrocław"}},
+    {"id":"w476702262","name":"Centennial Hall","names":{"zh":"百年厅","es":"Centro del Centenario de Wrocław","fr":"Halle du Centenaire de Wrocław","ja":"百周年記念ホール","de":"Jahrhunderthalle","pt":"Salão do Centenário em Wrocław","it":"Sala del Centenario","ko":"백주년관","hi":"शताब्दी महाकक्ष","pl":"Hala Stulecia","ru":"Зал Столетия","he":"אולם המאה בוורוצלב","fi":"Hala Ludowa","tr":"Centennial Hall","vi":"Cung Thế kỷ","th":"เซนเทนเนียลฮอลล์"}},
+    {"id":"w483710219","name":"Wrocław Cathedral","names":{"zh":"弗罗茨瓦夫主教座堂","es":"Catedral de Breslavia","fr":"Cathédrale Saint-Jean-Baptiste de Wrocław","de":"Breslauer Dom","pt":"Catedral de Breslávia","it":"Cattedrale di Breslavia","ko":"브로츠와프 대성당","hi":"व्रोत्स्वाव कैथेड्रल","pl":"Archikatedra św. Jana Chrzciciela we Wrocławiu","ru":"Собор Иоанна Крестителя во Вроцлаве","id":"Katedral Wrocław"}},
+    {"id":"w165880544","name":"Sky Tower","also":["r2236522"],"wikidata":"Q2740354","names":{"zh":"天空之塔","es":"Sky Tower","fr":"Sky Tower","ja":"スカイ・タワー","de":"Sky Tower","it":"Sky Tower","ko":"스카이 타워","pl":"Sky Tower","ru":"Небесная башня","vi":"Sky Tower"}},
+    {"id":"w619189200","name":"Wrocław Główny Station","names":{"zh":"弗罗茨瓦夫火车总站","es":"Estación Central de Breslavia","fr":"Gare centrale de Wrocław","ja":"ヴロツワフ中央駅","de":"Bahnhof Wrocław Główny","it":"Stazione di Breslavia Centrale","ko":"브로츠와프 중앙역","hi":"व्रोत्स्वाव ग्वुवनी रेलवे स्टेशन","pl":"Wrocław Główny","ru":"Вроцлав-Главный","fi":"Wrocławin päärautatieasema","vi":"Ga đường sắt Wrocław Główny"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Główny Urząd Geodezji i Kartografii (GUGiK), Numeryczny Model Terenu (1 m)",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Główny Urząd Geodezji i Kartografii (GUGiK), 3D building models LoD1 2024, edited by OpenCities",
+      "license": "Free for any use, with the source named",
+      "url": "https://www.geoportal.gov.pl/pl/dane/inne-dane/modele-3d-budynkow/",
+      "used": "Heights of buildings that the map has no height for, from a laser scan"
+    }
+  ]
+}

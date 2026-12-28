@@ -1,0 +1,65 @@
+{
+ "id": "r5360",
+ "name": "DREAL LR - Direction Régionale de l'Environnement, de l'Aménagement et du Logement",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 19.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6096723, 3.889115],
+    [43.6096723, 3.8890778],
+    [43.609551, 3.8890778],
+    [43.609551, 3.8891274],
+    [43.6094881, 3.8891274],
+    [43.6094837, 3.8897477],
+    [43.6096004, 3.8897539],
+    [43.6096094, 3.8896174],
+    [43.6096139, 3.8892825],
+    [43.6098654, 3.8892887],
+    [43.6098609, 3.8896236],
+    [43.6096094, 3.8896174],
+    [43.6096004, 3.8897539],
+    [43.6095959, 3.8897725],
+    [43.6099598, 3.8897725],
+    [43.6099642, 3.889115]
+   ],
+   "top": 16.3,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6096701, 3.8891294],
+    [43.6096708, 3.8890778],
+    [43.6095563, 3.8890836],
+    [43.6095502, 3.889075],
+    [43.6095524, 3.8891566],
+    [43.6096698, 3.889156]
+   ],
+   "top": 19.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6098242, 3.8891311],
+    [43.6098243, 3.8891235],
+    [43.6096702, 3.8891219],
+    [43.6096701, 3.8891294]
+   ],
+   "top": 16.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

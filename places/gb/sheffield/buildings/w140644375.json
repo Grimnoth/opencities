@@ -1,0 +1,202 @@
+{
+ "id": "w140644375",
+ "name": "Bramall Lane Corner",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 20.9,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/140644375"
+ ],
+ "notes": "One part of Bramall Lane, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3697757,
+     -1.4715313
+    ],
+    [
+     53.3700133,
+     -1.4716129
+    ],
+    [
+     53.3699754,
+     -1.4719227
+    ],
+    [
+     53.3697378,
+     -1.471841
+    ]
+   ],
+   "top": 14.7,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#a8494a",
+   "roof": "slope",
+   "roofHeight": 14.7,
+   "slopeToward": 78
+  },
+  {
+   "outline": [
+    [
+     53.3697378,
+     -1.471841
+    ],
+    [
+     53.3699754,
+     -1.4719227
+    ],
+    [
+     53.3699718,
+     -1.4719522
+    ],
+    [
+     53.3697342,
+     -1.4718705
+    ]
+   ],
+   "top": 17.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.3697746,
+     -1.4715401
+    ],
+    [
+     53.3700122,
+     -1.4716218
+    ],
+    [
+     53.3699953,
+     -1.4717604
+    ],
+    [
+     53.3697577,
+     -1.4716788
+    ]
+   ],
+   "base": 18.1,
+   "top": 19.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 0.5,
+   "slopeToward": 258
+  },
+  {
+   "outline": [
+    [
+     53.3697577,
+     -1.4716788
+    ],
+    [
+     53.3699953,
+     -1.4717604
+    ],
+    [
+     53.3699718,
+     -1.4719522
+    ],
+    [
+     53.3697342,
+     -1.4718705
+    ]
+   ],
+   "base": 17.1,
+   "top": 19.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 1,
+   "slopeToward": 258
+  },
+  {
+   "outline": [
+    [
+     53.3699781,
+     -1.4716008
+    ],
+    [
+     53.3699393,
+     -1.4714983
+    ],
+    [
+     53.3697862,
+     -1.4714457
+    ],
+    [
+     53.3697757,
+     -1.4715313
+    ]
+   ],
+   "top": 6.7,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#a8494a",
+   "roof": "slope",
+   "roofHeight": 6.7,
+   "slopeToward": 33
+  },
+  {
+   "outline": [
+    [
+     53.3699753,
+     -1.4716091
+    ],
+    [
+     53.3699358,
+     -1.4714971
+    ],
+    [
+     53.3697862,
+     -1.4714457
+    ],
+    [
+     53.3697746,
+     -1.4715401
+    ]
+   ],
+   "base": 18.4,
+   "top": 19.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.3697492,
+     -1.4717481
+    ],
+    [
+     53.3697862,
+     -1.4714457
+    ],
+    [
+     53.369656,
+     -1.4714009
+    ],
+    [
+     53.3696422,
+     -1.4715207
+    ]
+   ],
+   "top": 19.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  }
+ ]
+}

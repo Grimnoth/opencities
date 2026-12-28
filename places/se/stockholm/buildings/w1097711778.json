@@ -1,0 +1,163 @@
+{
+ "id": "w1097711778",
+ "name": "Tyska Brinken 20",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711778",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.324336,
+     18.0714503
+    ],
+    [
+     59.3243091,
+     18.0713887
+    ],
+    [
+     59.3242686,
+     18.0714503
+    ],
+    [
+     59.3241833,
+     18.0712302
+    ],
+    [
+     59.3241563,
+     18.0712742
+    ],
+    [
+     59.3241563,
+     18.0713095
+    ],
+    [
+     59.3241608,
+     18.0713095
+    ],
+    [
+     59.3243315,
+     18.071688
+    ],
+    [
+     59.324345,
+     18.0716968
+    ],
+    [
+     59.324354,
+     18.071688
+    ],
+    [
+     59.3244034,
+     18.0716176
+    ]
+   ],
+   "top": 17.5,
+   "wall": "#e8e8ac",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3243355,
+     18.0714506
+    ],
+    [
+     59.3243382,
+     18.0714462
+    ],
+    [
+     59.3243094,
+     18.0713803
+    ],
+    [
+     59.3243067,
+     18.0713847
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#e6e1bf",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241591,
+     18.0713044
+    ],
+    [
+     59.3241565,
+     18.0713089
+    ],
+    [
+     59.3243312,
+     18.0716965
+    ],
+    [
+     59.3243339,
+     18.0716919
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#e6e1bf",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3243512,
+     18.0716909
+    ],
+    [
+     59.3243533,
+     18.0716964
+    ],
+    [
+     59.324405,
+     18.0716227
+    ],
+    [
+     59.324403,
+     18.0716171
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#e6e1bf",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242113,
+     18.0714201
+    ],
+    [
+     59.3242096,
+     18.071423
+    ],
+    [
+     59.3242186,
+     18.0714428
+    ],
+    [
+     59.3242202,
+     18.0714399
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

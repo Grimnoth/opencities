@@ -1,0 +1,34 @@
+{
+  "id": "w1363142747",
+  "name": "Outbuilding",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1363142747/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. All high returns are part of a broad crown crossing this very small footprint. The estimate uses adjacent 3.5 m roofs.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.0841427,
+          -80.1614587
+        ],
+        [
+          26.0841439,
+          -80.1615042
+        ],
+        [
+          26.0840862,
+          -80.1615061
+        ],
+        [
+          26.084085,
+          -80.1614605
+        ]
+      ],
+      "top": 3.5
+    }
+  ]
+}

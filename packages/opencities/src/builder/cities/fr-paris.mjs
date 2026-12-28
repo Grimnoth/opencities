@@ -1,8 +1,10 @@
+import { franceBridges, franceGround, LIDAR } from "../france.mjs";
 import { shapeOf } from "../plants.mjs";
 import { getJson } from "../net.mjs";
 
 export default {
-  box: [48.81, 2.22, 48.91, 2.47],
+  // The world's heights count roofs as ground, which put Paris 8 m too high on average. After a rebuild, run site/scripts/art/seine-ground.mjs for the finer ground along the quays.
+  box: [48.81, 2.22, 48.91, 2.47], ground: franceGround, groundSource: LIDAR, whole: true, bridges: franceBridges,
   trees: {
     source: { name: "Ville de Paris, Les arbres", license: "ODbL-1.0", url: "https://opendata.paris.fr/explore/dataset/les-arbres/", used: "Positions, heights and species of trees" },
     async read([s, w, n, e]) {

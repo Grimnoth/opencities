@@ -1,0 +1,113 @@
+{
+  "id": "th/suphan-buri",
+  "name": "Suphan Buri",
+  "region": "Suphan Buri Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "素攀",
+      "region": "素攀府"
+    },
+    "fr": {
+      "name": "Suphanburi",
+      "region": "Suphanburi"
+    },
+    "ja": {
+      "name": "スパンブリー",
+      "region": "スパンブリー県"
+    },
+    "th": {
+      "name": "สุพรรณบุรี",
+      "region": "จังหวัดสุพรรณบุรี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.4745,
+    100.1085
+  ],
+  "reach": 3800,
+  "elevation": 5.8,
+  "population": 26656,
+  "populationSource": "https://www.openstreetmap.org/node/457321994",
+  "qualifies": "Suphan Buri has about 26,656 people.",
+  "osm": "node/457321994",
+  "wikidata": "Q978805",
+  "style": "bangkok",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "most": 32000,
+  "counts": {
+    "mapped": 284,
+    "drawn": 30635,
+    "recorded": 1,
+    "floors": 10,
+    "guessed": 30624,
+    "sections": 78,
+    "bridges": 71,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 172787
+  },
+  "relief": 5,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      14.48048,
+      100.11345
+    ],
+    "facing": 218,
+    "distance": 140,
+    "rise": 0.36,
+    "lookUp": 3
+  },
+  "walk": {
+    "at": [
+      14.48048,
+      100.11366
+    ],
+    "facing": 266
+  },
+  "landmarks": [
+    {"id":"w905357564","name":"Wat Phra Si Rattana Mahathat","wikidata":"Q106990189","names":{"zh":"瑪哈泰寺","de":"Wat Phra Si Rattana Mahathat","th":"วัดพระศรีรัตนมหาธาตุ"}},
+    {"id":"w201375114","name":"Wat Pa Lelai","wikidata":"Q2552305","names":{"de":"Wat Pa Lelai","th":"วัดป่าเลไลยก์วรวิหาร"}},
+    {"id":"w1328382472","name":"Wat Phra Rup","wikidata":"Q106990035","names":{"de":"Wat Phra Rub","th":"วัดพระรูป"}},
+    {"id":"w905335902","name":"Banharn-Jamsai Tower","wikidata":"Q13023408","names":{"es":"Torre Banharn Jamsai","th":"หอคอยบรรหาร-แจ่มใส"}},
+    {"id":"w905382665","name":"Dragon Descendants Museum"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

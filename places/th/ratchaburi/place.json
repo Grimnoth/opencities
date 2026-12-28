@@ -1,0 +1,117 @@
+{
+  "id": "th/ratchaburi",
+  "name": "Ratchaburi",
+  "region": "Ratchaburi Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "叻丕",
+      "region": "叻丕府"
+    },
+    "fr": {
+      "name": "Ratchaburi",
+      "region": "Ratchaburi"
+    },
+    "ja": {
+      "name": "ラーチャブリー",
+      "region": "ラーチャブリー県"
+    },
+    "ru": {
+      "name": "Ратбури",
+      "region": "Ратчабури"
+    },
+    "th": {
+      "name": "ราชบุรี",
+      "region": "จังหวัดราชบุรี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.546,
+    99.813
+  ],
+  "reach": 3800,
+  "population": 38208,
+  "populationSource": "https://www.openstreetmap.org/node/971260269",
+  "qualifies": "Ratchaburi has about 38,208 people.",
+  "osm": "node/971260269",
+  "wikidata": "Q1207138",
+  "style": "bangkok",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1863,
+    "drawn": 1863,
+    "recorded": 0,
+    "floors": 4,
+    "guessed": 1859,
+    "sections": 40,
+    "bridges": 88,
+    "trees": 60158,
+    "mappedTrees": 158,
+    "joined": 40024,
+    "blocks": 23142,
+    "canopy": 108229
+  },
+  "relief": 11,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      13.54652,
+      99.81396
+    ],
+    "facing": 300,
+    "distance": 170,
+    "rise": 0.32,
+    "lookUp": 10
+  },
+  "walk": {
+    "at": [
+      13.54708,
+      99.81403
+    ],
+    "facing": 188
+  },
+  "landmarks": [
+    {"id":"n2578808283","name":"Wat Mahathat Worawihan","wikidata":"Q13020799","names":{"zh":"瑪哈泰寺","de":"Wat Maha That Wora Wihan","th":"วัดมหาธาตุวรวิหาร"}},
+    {"id":"w973495580","name":"Chulalongkorn Bridge","wikidata":"Q16258271","names":{"vi":"Cầu Chulalongkorn","th":"สะพานจุฬาลงกรณ์"}},
+    {"id":"r12906115","name":"Ratchaburi National Museum","wikidata":"Q1424264","names":{"de":"Nationalmuseum Ratchaburi","th":"พิพิธภัณฑสถานแห่งชาติ ราชบุรี"}},
+    {"id":"w934122642","name":"Wat Si Suriyawong","wikidata":"Q13020842","names":{"de":"Wat Si Suriyawong","th":"วัดศรีสุริยวงศาราม"}},
+    {"id":"n6222296485","name":"Wat Aranyikawat","wikidata":"Q101529289","names":{"de":"Wat Aranyikawat","th":"วัดอรัญญิกาวาส"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "w522871935",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The 23 m map height is inconsistent with the low-rise footprint in NAIP and Pinellas 3DEP. 62 classified roof cells have a 4.0 m median. Estimated top uses the upper roof band, rounded to half a meter. This is a shape estimate only.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/522871935",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7576802,
+          -82.6520075
+        ],
+        [
+          27.7576771,
+          -82.6521054
+        ],
+        [
+          27.7578262,
+          -82.6521113
+        ],
+        [
+          27.7578293,
+          -82.6520135
+        ]
+      ],
+      "top": 4.5,
+      "windows": "auto"
+    }
+  ]
+}

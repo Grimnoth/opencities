@@ -1,0 +1,44 @@
+{
+ "id": "w1533322352",
+ "name": "Station hall over the tracks",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 18,
+   "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(136017,136029)&subset=y(455829,455841)",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1533322352",
+  "https://www.ahn.nl/"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.090094,
+     5.11038
+    ],
+    [
+     52.090255,
+     5.110621
+    ],
+    [
+     52.090776,
+     5.110307
+    ],
+    [
+     52.090628,
+     5.109883
+    ]
+   ],
+   "base": 8,
+   "top": 18,
+   "wall": "#aeb4b8",
+   "roofColor": "#8b8f92",
+   "windows": "glass"
+  }
+ ],
+ "notes": "The map puts this one level above the ground, and trains run under it. Its top is from the laser scan AHN4. The link gives a square of the scan as a picture of heights above sea level. The ground here is 2.7 m. That it starts 8 m up is an estimate from the hall beside it, and so are its color and windows."
+}

@@ -1,0 +1,15 @@
+{
+  "about": "Gray and buff Craigleith sandstone, much of it darkened by two centuries of coal smoke, a little red sandstone and pale harled render, under Scots and Welsh slate, below dark volcanic crags.",
+  "front": { "bay": 3.2, "inset": 0.26, "sill": 0.18, "frame": 0.16, "brick": 1.9 },
+  "walls": ["#a8977a", "#8d7f68", "#b8a481", "#756a59", "#b09b78", "#cbbd9c", "#9a8b6d", "#a17c5f", "#d2c7b0"],
+  "roofs": ["#8b8983", "#9b978d", "#706f6c"],
+  "ground": "#a09c91",
+  "road": "#5f6063",
+  "green": "#5f7f45",
+  "tiles": ["#565b61", "#62666a", "#4c5157", "#6a6662", "#86604f"],
+  "wild": "#75794a",
+  "rock": "#7f766b",
+  "glass": 0.35,
+  "photo": 0.3,
+  "clear": 30000
+}

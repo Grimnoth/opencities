@@ -1,0 +1,214 @@
+{
+  "id": "us/laie",
+  "name": "Laie",
+  "region": "Hawaii",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Laie",
+      "region": "夏威夷州"
+    },
+    "es": {
+      "name": "Laie",
+      "region": "Hawái"
+    },
+    "fr": {
+      "name": "Laie",
+      "region": "Hawaï"
+    },
+    "ja": {
+      "name": "Laie",
+      "region": "ハワイ"
+    },
+    "de": {
+      "name": "Laie",
+      "region": "Hawaii"
+    },
+    "pt": {
+      "name": "Laie",
+      "region": "Havaí"
+    },
+    "it": {
+      "name": "Laie",
+      "region": "Hawaii"
+    },
+    "ko": {
+      "name": "Laie",
+      "region": "하와이"
+    },
+    "hi": {
+      "name": "Laie",
+      "region": "हवाई"
+    },
+    "pl": {
+      "name": "Laie",
+      "region": "Hawaje"
+    },
+    "ru": {
+      "name": "Laie",
+      "region": "Гавайи"
+    },
+    "he": {
+      "name": "Laie",
+      "region": "הוואי"
+    },
+    "fi": {
+      "name": "Laie",
+      "region": "Havaiji"
+    },
+    "ar": {
+      "name": "Laie",
+      "region": "هاواي"
+    },
+    "id": {
+      "name": "Laie",
+      "region": "Hawaii"
+    },
+    "tr": {
+      "name": "Laie",
+      "region": "Hawaii"
+    },
+    "vi": {
+      "name": "Laie",
+      "region": "Hạ Uy Di"
+    },
+    "ne": {
+      "name": "Laie",
+      "region": "Hawaii"
+    },
+    "th": {
+      "name": "Laie",
+      "region": "รัฐฮาวาย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    21.64722,
+    -157.93073
+  ],
+  "reach": 5000,
+  "population": 5963,
+  "populationSource": "https://www.wikidata.org/wiki/Q3308783",
+  "qualifies": "Laie has about 5,963 people.",
+  "osm": "relation/12288570",
+  "wikidata": "Q3308783",
+  "style": "laie",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "counts": {
+    "mapped": 951,
+    "drawn": 1913,
+    "recorded": 562,
+    "floors": 12,
+    "guessed": 1339,
+    "sections": 64,
+    "bridges": 0,
+    "trees": 46695,
+    "mappedTrees": 7,
+    "measured": 1874,
+    "notMeasured": 35
+  },
+  "relief": 536,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2020 and 2015 laser scans"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-temple.mjs",
+      "used": "Shape of Laie Hawaii Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-temple-grounds.mjs",
+      "used": "Shape of Laie Hawaii Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-campus.mjs",
+      "used": "Shape of Brigham Young University–Hawaii"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-villages.mjs",
+      "used": "Shape of Polynesian Cultural Center"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-halls.mjs",
+      "used": "Shape of Polynesian Cultural Center halls"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-trumpet-camera.mjs",
+      "used": "Shape of Trumpet and camera"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2020 and 2015 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      21.647444,
+      -157.929756
+    ],
+    "facing": 254,
+    "distance": 140,
+    "rise": 0.15
+  },
+  "walk": {
+    "at": [
+      21.647513,
+      -157.929774
+    ],
+    "facing": 250,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {"id":"w419247286","name":"Laie Hawaii Temple","names":{"zh":"夏威夷萊以耶聖殿","es":"Templo de Laie","fr":"Temple mormon de Laie","de":"Laie-Hawaii-Tempel","pt":"Templo de Laie","fi":"Laien temppeli"}},
+    {"id":"w209497642","name":"Polynesian Cultural Center","wikidata":"Q7226616","names":{"zh":"玻里尼西亞文化中心","ja":"ポリネシア・カルチャー・センター","de":"Polynesian Cultural Center","fi":"Polynesian kulttuurikeskus"}},
+    {"id":"w209305447","name":"Brigham Young University–Hawaii","wikidata":"Q3243730","names":{"zh":"杨百翰大学夏威夷分校","ja":"ブリガム・ヤング大学ハワイ校","de":"BYU–Hawaii","hi":"ब्रिघम यंग विश्वविद्यालय-हवाई","ru":"Гавайский университет имени Бригама Янга","fi":"Havaijin Brigham Youngin yliopisto","ar":"جامعة بريغهام يونغ هاواي"}},
+    {"id":"w198248322","name":"Laie Point","wikidata":"Q49520376","shape":[{"ends":[[21.6483,-157.9139],[21.6483,-157.9129]],"width":60,"low":0,"high":14},{"ends":[[21.6499,-157.9137],[21.6502,-157.9131]],"width":45,"low":0,"high":12}],"names":{}},
+    {"id":"w544085476","name":"Kahuku Sugar Mill"}
+  ]
+}

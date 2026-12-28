@@ -1,0 +1,178 @@
+{
+ "id": "w41079306",
+ "name": "Tyska Skolgränd 3-5",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/41079306",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3240665,
+     18.0727094
+    ],
+    [
+     59.3240575,
+     18.0725861
+    ],
+    [
+     59.3240396,
+     18.0724452
+    ],
+    [
+     59.3240261,
+     18.0723924
+    ],
+    [
+     59.3239767,
+     18.0724628
+    ],
+    [
+     59.3240126,
+     18.0726125
+    ],
+    [
+     59.3239812,
+     18.0726389
+    ],
+    [
+     59.3240036,
+     18.072727
+    ]
+   ],
+   "top": 14,
+   "roof": "pointed",
+   "roofHeight": 3,
+   "wall": "#cfbeb0",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.324066,
+     18.0727091
+    ],
+    [
+     59.3240695,
+     18.0727082
+    ],
+    [
+     59.3240601,
+     18.0725793
+    ],
+    [
+     59.3240567,
+     18.0725803
+    ]
+   ],
+   "base": 10.45,
+   "top": 10.98,
+   "wall": "#dcd0c0",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3240578,
+     18.0725921
+    ],
+    [
+     59.3240612,
+     18.0725904
+    ],
+    [
+     59.3240418,
+     18.072438
+    ],
+    [
+     59.3240384,
+     18.0724396
+    ]
+   ],
+   "base": 10.45,
+   "top": 10.98,
+   "wall": "#dcd0c0",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3240288,
+     18.0723896
+    ],
+    [
+     59.3240268,
+     18.072384
+    ],
+    [
+     59.323975,
+     18.0724578
+    ],
+    [
+     59.3239771,
+     18.0724633
+    ]
+   ],
+   "base": 10.45,
+   "top": 10.98,
+   "wall": "#dcd0c0",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3240348,
+     18.0725769
+    ],
+    [
+     59.324028,
+     18.0725832
+    ],
+    [
+     59.3240337,
+     18.0726071
+    ],
+    [
+     59.3240405,
+     18.0726008
+    ]
+   ],
+   "base": 12.2,
+   "top": 15.1,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.324053,
+     18.072554
+    ],
+    [
+     59.3240552,
+     18.072553
+    ],
+    [
+     59.3240519,
+     18.0725273
+    ],
+    [
+     59.3240497,
+     18.0725284
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#4b3526",
+   "roofColor": "#4b3526",
+   "windows": "none"
+  }
+ ]
+}

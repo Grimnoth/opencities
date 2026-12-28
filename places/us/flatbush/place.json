@@ -1,0 +1,198 @@
+{
+  "id": "us/flatbush",
+  "name": "Flatbush",
+  "region": "New York",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Flatbush",
+      "region": "纽约州"
+    },
+    "es": {
+      "name": "Flatbush",
+      "region": "Nueva York"
+    },
+    "fr": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "ja": {
+      "name": "Flatbush",
+      "region": "ニューヨーク"
+    },
+    "de": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "pt": {
+      "name": "Flatbush",
+      "region": "Nova Iorque"
+    },
+    "it": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "ko": {
+      "name": "Flatbush",
+      "region": "뉴욕"
+    },
+    "hi": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "pl": {
+      "name": "Flatbush",
+      "region": "Nowy Jork"
+    },
+    "ru": {
+      "name": "Flatbush",
+      "region": "Нью-Йорк"
+    },
+    "he": {
+      "name": "Flatbush",
+      "region": "ניו יורק"
+    },
+    "fi": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "ar": {
+      "name": "Flatbush",
+      "region": "نيو يورك"
+    },
+    "id": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "tr": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "vi": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "ne": {
+      "name": "Flatbush",
+      "region": "New York"
+    },
+    "th": {
+      "name": "Flatbush",
+      "region": "New York"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.6245,
+    -73.9575
+  ],
+  "reach": 3200,
+  "population": 105804,
+  "populationSource": "https://www.wikidata.org/wiki/Q840381",
+  "qualifies": "Flatbush has about 105,804 people.",
+  "osm": "node/158875397",
+  "wikidata": "Q840381",
+  "style": "flatbush",
+  "maintainers": [
+    "hehbveh"
+  ],
+  "photos": [
+    640,
+    1472,
+    3360
+  ],
+  "photoSpots": {
+    "near": [
+      40.6475,
+      -73.958
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 115868,
+    "drawn": 52203,
+    "recorded": 52076,
+    "floors": 36,
+    "guessed": 91,
+    "sections": 493,
+    "bridges": 62,
+    "trees": 50294,
+    "mappedTrees": 62517,
+    "canopy": 10294
+  },
+  "relief": 28,
+  "built": "2026-12-28",
+  "added": "2026-12-25",
+  "view": {
+    "at": [
+      40.64596,
+      -73.95795
+    ],
+    "facing": 108,
+    "distance": 250,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      40.6461,
+      -73.95815
+    ],
+    "facing": 110,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {"id":"w250132955","name":"Kings Theatre","names":{"es":"Teatro Kings","fr":"Kings Theatre","ja":"キングス・シアター","pt":"Kings Theatre","ar":"مسرح كينغز"}},
+    {"id":"w249997410","name":"Brooklyn College","also":["w249997409","w249997498"],"names":{"zh":"布鲁克林学院","es":"College de Brooklyn de la Universidad de la Ciudad de Nueva York","fr":"Brooklyn College","ja":"ニューヨーク市立大学ブルックリン校","de":"Brooklyn College","pt":"Brooklyn College","it":"Brooklyn College","ko":"브루클린 대학교","ru":"Бруклинский колледж","he":"ברוקלין קולג'","ar":"كلية بروكلين"},"wikidata":"Q371625"},
+    {"id":"r3343522","name":"Erasmus Hall High School","wikidata":"Q5384959","names":{"es":"Erasmus Hall High School","fr":"Erasmus Hall High School","ja":"エラスムス・ホール高校","pt":"Erasmus Hall High School","ru":"Школа Эразма","he":"תיכון ארסמוס הול","fi":"Erasmus Hall High School","ar":"ثانوية صالة إيراسموس"}},
+    {"id":"w249773065","name":"East Midwood Jewish Center","names":{"zh":"東米德伍德猶太人中心","fr":"Synagogue d'East Midwood"}},
+    {"id":"w247926085","name":"Jewish Center of Kings Highway","wikidata":"Q6189746","names":{}}
+  ],
+  "private": [
+    "w241811912",
+    "w249742821"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "NYC Office of Technology and Innovation, Building Footprints",
+      "license": "No restrictions (NYC Administrative Code 23-502)",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "used": "Heights of buildings that the map has no height for"
+    },
+    {
+      "name": "NYC Parks, Forestry Tree Points",
+      "license": "No restrictions (NYC Administrative Code 23-502)",
+      "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+      "used": "Positions and species of trees. Their heights are estimated from the trunk size"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "used": "Heights of towers, spires and fronts of landmarks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Wikimedia Commons photographers",
+      "license": "CC BY-SA 4.0, CC BY-SA 3.0, CC BY 4.0 and CC BY 2.0. Some photos are free of copyright",
+      "url": "https://commons.wikimedia.org/",
+      "used": "Patterns for the shapes of twelve landmarks. SOURCES.md names every photo, its photographer and its license"
+    }
+  ]
+}

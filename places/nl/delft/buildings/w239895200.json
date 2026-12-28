@@ -1,0 +1,13 @@
+{
+  "id": "w239895200",
+  "name": "Oude Kerk",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 75,
+      "source": "https://oudeennieuwekerkdelft.nl/en/old-church/tower/history",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the top of its leaning tower, as the church gives it. The laser scan AHN4 reads 76.1 m at the weathercock. The ridge of the nave is at 31.8 m."
+}

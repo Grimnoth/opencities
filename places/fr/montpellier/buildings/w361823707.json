@@ -1,0 +1,40 @@
+{
+ "id": "w361823707",
+ "name": "Pavillon D1",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6262416, 3.8585704],
+    [43.6263225, 3.8584835],
+    [43.6261428, 3.8581548],
+    [43.6260575, 3.8582354]
+   ],
+   "top": 3.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6263244, 3.858486],
+    [43.6261421, 3.8581512],
+    [43.6260586, 3.8582373],
+    [43.6262409, 3.8585721]
+   ],
+   "top": 4.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "w1527655234",
+  "name": "Art House St. Petersburg",
+  "by": "unbowedgod",
+  "notes": "The 2018 scan predates this tower. Published height of 450 feet rounded to the nearest half meter. Podium follows the live way. Tower setback, podium level and glass color are estimates.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1527655234",
+    "https://floridayimby.com/2026/04/yimby-scopes-views-of-art-house-at-275-1st-avenue-south-in-downtown-st-petersburg.html",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7704818,
+          -82.6369502
+        ],
+        [
+          27.7710585,
+          -82.6369468
+        ],
+        [
+          27.7710595,
+          -82.6366028
+        ],
+        [
+          27.7707692,
+          -82.6366031
+        ],
+        [
+          27.7707687,
+          -82.6363713
+        ],
+        [
+          27.7704812,
+          -82.6363709
+        ]
+      ],
+      "top": 28,
+      "wall": "#d7d2c8",
+      "windows": "bands",
+      "roofColor": "#afbab5"
+    },
+    {
+      "outline": [
+        [
+          27.7704998,
+          -82.636939
+        ],
+        [
+          27.7704998,
+          -82.6363907
+        ],
+        [
+          27.7707424,
+          -82.6363907
+        ],
+        [
+          27.7707424,
+          -82.6366141
+        ],
+        [
+          27.7708502,
+          -82.6366141
+        ],
+        [
+          27.7708502,
+          -82.636939
+        ]
+      ],
+      "top": 137,
+      "wall": "#a4bcc8",
+      "windows": "glass",
+      "base": 28,
+      "roofColor": "#d4d6d3"
+    }
+  ]
+}

@@ -10,6 +10,11 @@ test("A place lists exactly five landmarks", () => {
   assert.deepEqual(check(five), []);
   for (const bad of [undefined, [], five.slice(1), [...five, { id: "w6", name: "Six" }]]) assert.match(check(bad)[0], /List its five landmarks/);
 });
+test("A one-sided landmark can face the camera toward its facade", () => {
+  const stops = (facing) => five.with(0, { ...five[0], facing });
+  assert.deepEqual(check(stops(0)), []);
+  for (const invalid of [-1, 360, "90", null]) assert.match(check(stops(invalid))[0], /facing/);
+});
 test("Each landmark is on the map, named, and listed once", () => {
   assert.match(check(five.with(0, { id: "w9", name: "Gone" }))[0], /can't be clicked/);
   assert.match(check(five.with(0, { id: "w2", name: "Twice" }))[0], /repeats w2/);

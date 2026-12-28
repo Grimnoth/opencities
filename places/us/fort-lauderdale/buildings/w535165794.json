@@ -1,0 +1,43 @@
+{
+  "id": "w535165794",
+  "name": "Flagler Storage",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/535165794/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json",
+    "https://www.flaglervillagegroup.com/wp-content/uploads/2017/09/DowntownDevelopmentMapfore.pdf"
+  ],
+  "notes": "Estimated height. The southern storage roof is mostly 18.4 m. A small upper volume reaches 23.3 m. The footprint and aerial agree with a finished low storage block, far below the 43 m tag.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1263514,
+          -80.1453992
+        ],
+        [
+          26.1263573,
+          -80.1451676
+        ],
+        [
+          26.1263555,
+          -80.1451104
+        ],
+        [
+          26.1261204,
+          -80.1451047
+        ],
+        [
+          26.126114,
+          -80.1454313
+        ],
+        [
+          26.1263492,
+          -80.145437
+        ]
+      ],
+      "top": 23.3
+    }
+  ]
+}

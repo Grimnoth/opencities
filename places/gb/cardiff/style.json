@@ -1,0 +1,11 @@
+{
+  "about": "Gray-brown Pennant sandstone with pale Bath stone around the windows, red and buff brick, cream and white render, and Portland stone, under Welsh slate and brown tiles.",
+  "walls": ["#968b7c", "#a3644f", "#cfc5b1", "#857b6e", "#bb9a74", "#dcd6c9", "#b0705a", "#a69b8a"],
+  "roofs": ["#86888b", "#999791", "#6c7176"],
+  "ground": "#9d9a90",
+  "road": "#5f6164",
+  "green": "#5a7d43",
+  "tiles": ["#575d64", "#636970", "#4d535a", "#775648"],
+  "wild": "#64794a",
+  "glass": 0.5
+}

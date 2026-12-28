@@ -18,3 +18,16 @@ export async function prepare(renderer: THREE.WebGLRenderer, what: THREE.Object3
     if (performance.now() - since > 4) await new Promise((r) => setTimeout(r, 0));
   }
 }
+
+/**
+ * Waits until the graphics chip has finished everything it was asked for so far, while the page keeps answering.
+ * A picture sent while it still draws the first view would freeze the page until that is done, up to 0.2 s on a phone. After `most` milliseconds it goes on anyway.
+ */
+export async function caughtUp(gl: WebGL2RenderingContext, most = 1500) {
+  const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), since = performance.now();
+  if (!fence) return;
+  gl.flush();
+  do await new Promise((r) => setTimeout(r, 8));
+  while (!gl.isContextLost() && gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - since < most);
+  gl.deleteSync(fence);
+}

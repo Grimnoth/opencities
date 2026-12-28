@@ -1,0 +1,13 @@
+{
+  "id": "w77881357",
+  "name": "Magdalen Tower",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 44,
+      "source": "https://en.wikipedia.org/wiki/Magdalen_Tower",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The laser scan of 2023 agrees within half a meter."
+}

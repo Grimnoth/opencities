@@ -1,0 +1,34 @@
+{
+  "id": "w616644505",
+  "name": "Estate outbuilding",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/616644505/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. The high surface spills across the west edge, with a much lower 3.5 to 4 m patch on the other side. The aerial shows trees around this small outbuilding.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1354333,
+          -80.1051325
+        ],
+        [
+          26.1354251,
+          -80.1050769
+        ],
+        [
+          26.1353561,
+          -80.1050895
+        ],
+        [
+          26.1353643,
+          -80.1051451
+        ]
+      ],
+      "top": 3.8
+    }
+  ]
+}

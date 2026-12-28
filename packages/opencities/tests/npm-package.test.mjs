@@ -51,6 +51,18 @@ test("a tower that narrows smoothly is listed too", async (t) => {
   assert.deepEqual([tower.id, tower.height], [null, 300]);
 });
 
+test("a contributed building keeps its own windows in every style, and an ordinary one follows its city", async (t) => {
+  const row = [24, 0, 0, 0, 0, 4, "", "", 9, "w4", 0, 0, 120, 0, 120, 20, 0, 20];
+  const windows = async (style, buildings) => {
+    t.mock.restoreAll();
+    serve(t, { "place.json": { ...place, style }, "scene.json": { ...scene, buildings: [], parts: [row] }, "edits.json": { buildings, businesses: [] } });
+    return Array.from((await loadCity("us/test", { radius: 200 })).layers.buildings.geometry.attributes.uv.array);
+  };
+  const w4 = { id: "w4", name: "Old Market", by: "someone" };
+  assert.notDeepEqual(await windows("london", {}), await windows("tokyo", {}));
+  assert.deepEqual(await windows("london", { w4 }), await windows("tokyo", { w4 }));
+});
+
 test("the zero point moves to `at`", async (t) => {
   serve(t);
   const city = await loadCityData("us/test", { at: [40.0002, -75], radius: 100 }), whole = await loadCityData("us/test");
