@@ -1,0 +1,92 @@
+{
+ "id": "w1097511229",
+ "name": "The draymen's house",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511229",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3246998,
+     18.0746639
+    ],
+    [
+     59.3247088,
+     18.0745319
+    ],
+    [
+     59.3246549,
+     18.0745319
+    ],
+    [
+     59.3246504,
+     18.0745583
+    ],
+    [
+     59.3246504,
+     18.0746551
+    ]
+   ],
+   "top": 8.6,
+   "roof": "gable",
+   "roofHeight": 2.1,
+   "wall": "#e6e6e2",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3246509,
+     18.0745523
+    ],
+    [
+     59.3246474,
+     18.0745523
+    ],
+    [
+     59.3246474,
+     18.0746548
+    ],
+    [
+     59.3246509,
+     18.0746548
+    ]
+   ],
+   "base": 5.95,
+   "top": 6.48,
+   "wall": "#e5e0d4",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3246779,
+     18.0745786
+    ],
+    [
+     59.3246854,
+     18.0745806
+    ],
+    [
+     59.3246871,
+     18.0745544
+    ],
+    [
+     59.3246797,
+     18.0745525
+    ]
+   ],
+   "base": 7.34,
+   "top": 9.7,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

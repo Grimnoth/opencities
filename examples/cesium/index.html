@@ -1,0 +1,45 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Chicago in CesiumJS</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+<style>html, body, #globe { margin: 0; height: 100%; }</style>
+<div id="globe"></div>
+<script>window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+  "opencities/three": "https://cdn.jsdelivr.net/npm/opencities@0.2/three.js"
+} }
+</script>
+<script type="module">
+  import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
+  import { loadCity } from "opencities/three";
+
+  const viewer = new Cesium.Viewer("globe", {
+    baseLayer: false, baseLayerPicker: false, geocoder: false, navigationHelpButton: false, timeline: false, animation: false,
+  });
+  viewer.scene.globe.baseColor = Cesium.Color.fromCssColorString("#8d9a86");
+  // The time of day sets the light: a summer afternoon in Chicago.
+  viewer.clock.currentTime = Cesium.JulianDate.fromIso8601("2026-06-21T20:00:00Z");
+
+  // The city becomes a glTF model, which Cesium and most other 3D tools can read.
+  const [lat, lon] = [41.8789, -87.6359];
+  const city = await loadCity("us/chicago", { at: [lat, lon], radius: 1500 });
+  const glb = await new GLTFExporter().parseAsync(city.group, { binary: true });
+
+  // Cesium's globe is smooth without a terrain service, so the city stands right on it, 1 m up.
+  const spot = Cesium.Cartesian3.fromDegrees(lon, lat, 1);
+  viewer.scene.primitives.add(await Cesium.Model.fromGltfAsync({
+    url: URL.createObjectURL(new Blob([glb])),
+    modelMatrix: Cesium.Transforms.eastNorthUpToFixedFrame(spot),
+    // The city's x is east. Without this line Cesium turns it by 90 degrees.
+    forwardAxis: Cesium.Axis.X,
+  }));
+  // The data's license requires this credit.
+  viewer.creditDisplay.addStaticCredit(new Cesium.Credit(city.credit.html, true));
+  viewer.camera.lookAt(spot, new Cesium.HeadingPitchRange(Cesium.Math.toRadians(20), Cesium.Math.toRadians(-22), 2600));
+  viewer.camera.lookAtTransform(Cesium.Matrix4.IDENTITY);
+</script>

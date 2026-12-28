@@ -1,0 +1,41 @@
+{
+  "id": "w327467869",
+  "name": "VERTIKUM",
+  "by": "kinski69",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/327467869",
+    "https://www.studiocaspar.com/projekt/vertikum-duesseldorf/"
+  ],
+  "notes": "Simple shape: outline from OpenStreetMap, height 33.5 m estimated from the nine storeys published on the architect's site. No photos were used for the shape; windows, roof terrace, planting and lettering are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.2236191,
+          6.7822481
+        ],
+        [
+          51.2235777,
+          6.7823162
+        ],
+        [
+          51.2235756,
+          6.7823346
+        ],
+        [
+          51.2235612,
+          6.782477
+        ],
+        [
+          51.2238117,
+          6.7825381
+        ]
+      ],
+      "top": 33.5,
+      "wall": "#c9c2b1",
+      "roof": "flat",
+      "roofColor": "#989a95",
+      "windows": "none"
+    }
+  ]
+}

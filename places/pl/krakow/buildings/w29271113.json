@@ -1,0 +1,22 @@
+{
+  "id": "w29271113",
+  "name": "St. Adalbert's Church",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 18.4,
+      "source": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1261_gml.zip",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/29271113",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1261_gml.zip",
+    "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wojciecha_(widok_z_wie%C5%BCy_ko%C5%9Bcio%C5%82a_Mariackiego)%3B_A-79,_A-208-M%3B_PL-MA,_Krak%C3%B3w,_ul._Rynek_G%C5%82%C3%B3wny_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025,_Krak%C3%B3w,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wojciecha,_Rynek_G%C5%82%C3%B3wny_(1).jpg",
+    "https://commons.wikimedia.org/wiki/File:2025,_Krak%C3%B3w,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Wojciecha,_Rynek_G%C5%82%C3%B3wny_(2).jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_St._Adalbert_(view_from_S),_2_Main_Market_square,_Old_Town,_Krakow,_Poland.jpg",
+    "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Adalbert_in_Krak%C3%B3w,_2023,_02.jpg"
+  ],
+  "notes": "The shape is the 3D model in models/st-adalbert-s-church.json, drawn by site/scripts/art/st-adalbert.mjs. The plan, eaves, ridges and dome follow the survey office's LoD2 model, and the height is to the top of the lantern in it, above the ground around the church and without the cross. Windows, the portal and the stones were measured in photos. Statues and colors are drawn by eye."
+}

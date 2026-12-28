@@ -1,0 +1,206 @@
+{
+  "id": "w95569655",
+  "name": "Latarnia Morska Gdańsk Nowy Port",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 31.3,
+      "source": "https://pl.wikipedia.org/wiki/Latarnia_Morska_Gda%C5%84sk_Nowy_Port",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/95569655",
+    "https://commons.wikimedia.org/wiki/File:Latarnia_morska_Gda%C5%84sk_Nowy_Port.jpg",
+    "https://commons.wikimedia.org/wiki/File:Latarnia_morska_Gda%C5%84sk_Nowy_Port_widziana_od_strony_Westerplatte.jpg"
+  ],
+  "notes": "The tower's height of 31.3 m is from Wikipedia; the lighthouse's own site could not be opened. The eight-sided outline is from OpenStreetMap, taken as the stone base. How high the base, the shaft, the gallery and the lantern each reach, how much narrower the shaft is, and the colors are estimated from the photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          54.40631,
+          18.6612019
+        ],
+        [
+          54.4063025,
+          18.6611657
+        ],
+        [
+          54.406281,
+          18.6611461
+        ],
+        [
+          54.4062589,
+          18.661158
+        ],
+        [
+          54.4062459,
+          18.6611981
+        ],
+        [
+          54.4062549,
+          18.6612376
+        ],
+        [
+          54.4062752,
+          18.6612531
+        ],
+        [
+          54.4062986,
+          18.6612396
+        ]
+      ],
+      "top": 5,
+      "wall": "#8d877d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          54.4063037,
+          18.6612015
+        ],
+        [
+          54.4062977,
+          18.6611726
+        ],
+        [
+          54.4062805,
+          18.6611569
+        ],
+        [
+          54.4062628,
+          18.6611664
+        ],
+        [
+          54.4062524,
+          18.6611985
+        ],
+        [
+          54.4062596,
+          18.6612301
+        ],
+        [
+          54.4062758,
+          18.6612425
+        ],
+        [
+          54.4062946,
+          18.6612317
+        ]
+      ],
+      "base": 5,
+      "top": 21.5,
+      "wall": "#7b4a3d",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.4063084,
+          18.6612018
+        ],
+        [
+          54.4063013,
+          18.6611674
+        ],
+        [
+          54.4062809,
+          18.6611488
+        ],
+        [
+          54.4062599,
+          18.6611601
+        ],
+        [
+          54.4062475,
+          18.6611982
+        ],
+        [
+          54.4062561,
+          18.6612357
+        ],
+        [
+          54.4062754,
+          18.6612504
+        ],
+        [
+          54.4062976,
+          18.6612376
+        ]
+      ],
+      "base": 21.5,
+      "top": 24.5,
+      "wall": "#7b4a3d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          54.4062942,
+          18.661201
+        ],
+        [
+          54.4062904,
+          18.6611829
+        ],
+        [
+          54.4062797,
+          18.6611731
+        ],
+        [
+          54.4062686,
+          18.661179
+        ],
+        [
+          54.4062621,
+          18.6611991
+        ],
+        [
+          54.4062666,
+          18.6612188
+        ],
+        [
+          54.4062768,
+          18.6612266
+        ],
+        [
+          54.4062885,
+          18.6612198
+        ]
+      ],
+      "base": 24.5,
+      "top": 29.3,
+      "roof": "dome",
+      "roofHeight": 1.8,
+      "wall": "#dfe3e4",
+      "roofColor": "#4f5a58",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          54.406277,
+          18.6611977
+        ],
+        [
+          54.406277,
+          18.6612023
+        ],
+        [
+          54.4062797,
+          18.6612023
+        ],
+        [
+          54.4062797,
+          18.6611977
+        ]
+      ],
+      "base": 29.3,
+      "top": 31.3,
+      "wall": "#3c3f41",
+      "windows": "none"
+    }
+  ]
+}

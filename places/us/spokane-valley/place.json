@@ -1,0 +1,195 @@
+{
+  "id": "us/spokane-valley",
+  "name": "Spokane Valley",
+  "region": "Washington",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "斯波坎谷",
+      "region": "华盛顿州"
+    },
+    "es": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "fr": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "ja": {
+      "name": "Spokane Valley",
+      "region": "ワシントン州"
+    },
+    "de": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "pt": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "it": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "ko": {
+      "name": "스포캔밸리",
+      "region": "워싱턴주"
+    },
+    "hi": {
+      "name": "Spokane Valley",
+      "region": "वाशिंगटन"
+    },
+    "pl": {
+      "name": "Spokane Valley",
+      "region": "Waszyngton"
+    },
+    "ru": {
+      "name": "Spokane Valley",
+      "region": "Вашингтон"
+    },
+    "he": {
+      "name": "Spokane Valley",
+      "region": "וושינגטון"
+    },
+    "fi": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "ar": {
+      "name": "سبوكان فالي",
+      "region": "واشنطن"
+    },
+    "id": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "tr": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "vi": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "ne": {
+      "name": "Spokane Valley",
+      "region": "Washington"
+    },
+    "th": {
+      "name": "Spokane Valley",
+      "region": "รัฐวอชิงตัน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.645,
+    -117.228
+  ],
+  "reach": 5000,
+  "population": 102976,
+  "populationSource": "https://www.openstreetmap.org/relation/237598",
+  "qualifies": "Spokane Valley has about 102,976 people.",
+  "osm": "relation/237598",
+  "wikidata": "Q988065",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      47.62031,
+      -117.22072
+    ],
+    "mid": [
+      47.645,
+      -117.228
+    ]
+  },
+  "counts": {
+    "mapped": 12823,
+    "drawn": 12823,
+    "recorded": 0,
+    "floors": 410,
+    "guessed": 12413,
+    "sections": 190,
+    "bridges": 73,
+    "trees": 43874,
+    "mappedTrees": 278,
+    "canopy": 235339,
+    "measured": 12494,
+    "notMeasured": 329
+  },
+  "relief": 215,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/spokane-temple.mjs",
+      "used": "Shape of Spokane Washington Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/spokane-temple-grounds.mjs",
+      "used": "Shape of Spokane Washington Temple grounds"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2022 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      47.6207,
+      -117.2209
+    ],
+    "facing": 165,
+    "distance": 165,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      47.62097,
+      -117.22078
+    ],
+    "facing": 178,
+    "rise": -0.06
+  },
+  "landmarks": [
+    {"id":"r17723191","name":"Spokane Washington Temple","names":{"zh":"華盛頓斯波坎聖殿","es":"Templo de Spokane","fr":"Temple mormon de Spokane","ja":"スポケーン・ワシントン寺院","pt":"Templo de Spokane"}},
+    {"id":"w75037162","name":"Spokane Valley Mall","names":{}},
+    {"id":"w449481109","name":"CenterPlace Regional Event Center"},
+    {"id":"w354214015","name":"Spokane Valley Heritage Museum","names":{}},
+    {"id":"w1133153564","name":"Spokane Valley Library"}
+  ]
+}

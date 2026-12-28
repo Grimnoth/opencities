@@ -112,7 +112,7 @@ try {
     const file = join(dir, `${patch.id}.glb`), drawn = draw(patch, land);
     writeFileSync(file, glb(drawn));
     const model = await addLandmark(folder, file, {
-      id: patch.id, name: NAME, building: patch.building, at: map.spot(patch.at), by: "jasoncartwright", source: "https://environment.data.gov.uk/survey", license: "ODbL-1.0", credit: "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      id: patch.id, name: NAME, building: patch.building, at: map.spot(patch.at), by: "jasoncartwright", source: "https://environment.data.gov.uk/survey", license: "ODbL-1.0", credit: "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities", land: true,
       notes: "Drawn in code by site/scripts/art/valley-of-rocks.mjs, from the Environment Agency's laser scan of the ground, so crags and gullies are where they really are. The beds in the rock, where the heather and bracken grow, and all colors are estimated.",
     }, console.log);
     Object.assign(model, await whole(join(dir, `${patch.id}-light.glb`), drawn, patch.at));

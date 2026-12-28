@@ -1,0 +1,67 @@
+{
+  "id": "w1072472938",
+  "name": "Cancer Center",
+  "by": "unbowedgod",
+  "notes": "The hospital annex has a continuous 4.7 m roof and equipment near 6 m. Estimate from Pinellas 3DEP roof returns and the matching NAIP outline. The mapped 33.5 m top is unsupported.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1072472938",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7780089,
+          -82.65192
+        ],
+        [
+          27.7780093,
+          -82.6514541
+        ],
+        [
+          27.7779296,
+          -82.6514541
+        ],
+        [
+          27.7778927,
+          -82.651454
+        ],
+        [
+          27.7777601,
+          -82.6514539
+        ],
+        [
+          27.77776,
+          -82.6516378
+        ],
+        [
+          27.7777599,
+          -82.6517374
+        ],
+        [
+          27.7777597,
+          -82.6519181
+        ],
+        [
+          27.7778368,
+          -82.6519182
+        ],
+        [
+          27.7778368,
+          -82.6519378
+        ],
+        [
+          27.7779269,
+          -82.6519378
+        ],
+        [
+          27.7779269,
+          -82.6519199
+        ]
+      ],
+      "top": 6,
+      "windows": "auto"
+    }
+  ]
+}

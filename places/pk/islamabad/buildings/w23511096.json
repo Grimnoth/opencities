@@ -1,0 +1,222 @@
+{
+  "id": "w23511096",
+  "name": "National Assembly of Pakistan",
+  "by": "MoNav26",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/23511096/full.json",
+    "https://senate.gov.pk/en/parliament.php"
+  ],
+  "notes": "White modernist pavilion with broad overhanging roof slab and recessed colonnaded body estimated from photos. No source we found gives its height, so 22.9 m is an estimate from the five floors that the Senate names.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.730307,
+          73.0961546
+        ],
+        [
+          33.7294718,
+          73.096764
+        ],
+        [
+          33.7299929,
+          73.0977939
+        ],
+        [
+          33.7308281,
+          73.0971845
+        ],
+        [
+          33.7305641,
+          73.0966627
+        ]
+      ],
+      "base": 0,
+      "top": 2.2,
+      "roof": "flat",
+      "wall": "#ddd8ce",
+      "roofColor": "#cbc5ba",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7303055,
+          73.0961697
+        ],
+        [
+          33.729487,
+          73.096767
+        ],
+        [
+          33.7299977,
+          73.0977763
+        ],
+        [
+          33.7308162,
+          73.097179
+        ],
+        [
+          33.7305575,
+          73.0966677
+        ]
+      ],
+      "base": 2.2,
+      "top": 3.4,
+      "roof": "flat",
+      "wall": "#e8e4da",
+      "roofColor": "#d6d1c6",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7303003,
+          73.0962228
+        ],
+        [
+          33.7295403,
+          73.0967773
+        ],
+        [
+          33.7300145,
+          73.0977145
+        ],
+        [
+          33.7307745,
+          73.09716
+        ],
+        [
+          33.7305343,
+          73.0966851
+        ]
+      ],
+      "base": 3.4,
+      "top": 10.5,
+      "roof": "flat",
+      "wall": "#ece8df",
+      "roofColor": "#dad5ca",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.7303022,
+          73.0962038
+        ],
+        [
+          33.7295213,
+          73.0967736
+        ],
+        [
+          33.7300085,
+          73.0977366
+        ],
+        [
+          33.7307894,
+          73.0971668
+        ],
+        [
+          33.7305426,
+          73.0966789
+        ]
+      ],
+      "base": 10.5,
+      "top": 11.4,
+      "roof": "flat",
+      "wall": "#f2efe8",
+      "roofColor": "#dedad0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7303003,
+          73.0962228
+        ],
+        [
+          33.7295403,
+          73.0967773
+        ],
+        [
+          33.7300145,
+          73.0977145
+        ],
+        [
+          33.7307745,
+          73.09716
+        ],
+        [
+          33.7305343,
+          73.0966851
+        ]
+      ],
+      "base": 11.4,
+      "top": 19.2,
+      "roof": "flat",
+      "wall": "#ece8df",
+      "roofColor": "#dad5ca",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.730307,
+          73.0961546
+        ],
+        [
+          33.7294718,
+          73.096764
+        ],
+        [
+          33.7299929,
+          73.0977939
+        ],
+        [
+          33.7308281,
+          73.0971845
+        ],
+        [
+          33.7305641,
+          73.0966627
+        ]
+      ],
+      "base": 19.2,
+      "top": 21.6,
+      "roof": "flat",
+      "wall": "#f3f0e9",
+      "roofColor": "#dad5cb",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7302862,
+          73.0963667
+        ],
+        [
+          33.7296849,
+          73.0968054
+        ],
+        [
+          33.7300601,
+          73.097547
+        ],
+        [
+          33.7306614,
+          73.0971082
+        ],
+        [
+          33.7304713,
+          73.0967325
+        ]
+      ],
+      "base": 21.6,
+      "top": 22.9,
+      "roof": "flat",
+      "wall": "#e0dcd2",
+      "roofColor": "#c9c4b8",
+      "windows": "none"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "w371931249",
+ "name": "Bâtiment 38 - (S)PACE",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6328038, 3.8633406],
+    [43.6328397, 3.8634833],
+    [43.6328891, 3.8636446],
+    [43.6331272, 3.8635143],
+    [43.6330913, 3.8633654],
+    [43.6330733, 3.8633779],
+    [43.6330643, 3.863353],
+    [43.6330598, 3.8633282],
+    [43.6330778, 3.8633158],
+    [43.6330464, 3.8632104]
+   ],
+   "top": 3.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6328531, 3.863494],
+    [43.6328371, 3.8635028],
+    [43.6328794, 3.8636487],
+    [43.6331297, 3.8635112],
+    [43.6330867, 3.8633631]
+   ],
+   "top": 7.1,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6330801, 3.8633135],
+    [43.6330474, 3.8632006],
+    [43.63292, 3.8632721],
+    [43.6329524, 3.8633837]
+   ],
+   "top": 6.9,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6329524, 3.8633837],
+    [43.63292, 3.8632721],
+    [43.632799, 3.86334],
+    [43.632831, 3.8634504]
+   ],
+   "top": 7.8,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6328572, 3.8634953],
+    [43.6329567, 3.8634406],
+    [43.6329449, 3.8633878],
+    [43.6328391, 3.8634459],
+    [43.6328531, 3.863494]
+   ],
+   "top": 6.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6329449, 3.8633878],
+    [43.6329582, 3.8634337],
+    [43.6330691, 3.8633727],
+    [43.6330558, 3.8633268]
+   ],
+   "top": 4,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

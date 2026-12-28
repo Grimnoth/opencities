@@ -1,0 +1,8 @@
+# Sources for Milan
+
+These parts of the map are under other terms than the rest of the city data. See [DATA-LICENSE.md](../../../DATA-LICENSE.md).
+
+- **Heights, roofs and ground:** ground heights, building heights, the volumes of tall buildings and which roofs slope are from the [Database Geo-Topografico (DBGT 2.0)](https://geodati.gov.it/resource/id/r_lombar:0092b7ba-c697-433b-b5f2-9f9d9b8694e3) by Regione Lombardia, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenCities matched them to the map's buildings, and added typical roofs above the recorded gutters. The volumes in `site/scripts/art/milan.json`, from which the Duomo and the Castello Sforzesco are drawn, are from it too.
+- **Trees:** positions, heights and species are from [Territorio: localizzazione degli alberi](https://dati.comune.milano.it/dataset/ds2484_infogeo_alberi_localizzazione) by Comune di Milano, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), in the edition of March 31, 2026. OpenCities chose which ones to draw and gave them the shape of their species.
+- **Landmarks:** the four models are drawn by `site/scripts/art/milan.mjs`, from the survey above, OpenStreetMap under the ODbL, and openly licensed photos that were looked at and not traced. Measurements are named in each building's file.
+- **Monuments:** separately from copyright, Italy's [cultural heritage code](https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2004-01-22;42) (articles 107 and 108) can require permission and a fee for commercial use of images of its state monuments, and other owners, such as the cathedral's, may have rules of their own. If you use them commercially, check whether that applies to you.

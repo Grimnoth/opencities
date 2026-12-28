@@ -1,0 +1,43 @@
+{
+  "id": "w1129435154",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1129435154/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Irregular high returns extend beyond the roof in the 2018 scan. 34 lower roof cells have a median of 6.8 m. Replaced 15.5 m with an estimated 7 m. The parcel lists 2 stories, which may describe the main structure only. The outline follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5244906,
+          -81.3707992
+        ],
+        [
+          28.5244906,
+          -81.3707938
+        ],
+        [
+          28.5244388,
+          -81.3707933
+        ],
+        [
+          28.5244393,
+          -81.3707275
+        ],
+        [
+          28.5245547,
+          -81.3707286
+        ],
+        [
+          28.5245541,
+          -81.3707998
+        ]
+      ],
+      "top": 7
+    }
+  ]
+}

@@ -69,7 +69,7 @@ export function pickScans(features, [lat, lon], half) {
 }
 
 /** Fills the parts of a scan where it saw nothing at all, in squares of 32 m, from the next one. Returns how many it filled. */
-export function fillScan(scan, next, SIZE = 32) {
+export function fillScan(scan, next, SIZE = 32, blocks = null) {
   const { n } = scan, kinds = KINDS.filter((k) => scan[k] && next[k]);
   let filled = 0;
   for (let r0 = 0; r0 < n; r0 += SIZE) for (let c0 = 0; c0 < n; c0 += SIZE) {
@@ -79,7 +79,7 @@ export function fillScan(scan, next, SIZE = 32) {
     if (seen) continue;
     let some = false;
     for (const kind of kinds) for (let r = r0; r < r1; r++) { const row = next[kind].subarray(r * n + c0, r * n + c1); some ||= row.some((v) => v !== EMPTY); scan[kind].set(row, r * n + c0); }
-    if (some) filled++;
+    if (some) { filled++; blocks?.push([r0, r1, c0, c1]); }
   }
   return filled;
 }
@@ -109,23 +109,31 @@ export async function readScan({ name, files }, center, half, { depth, fills = f
   if (KINDS.every((k) => existsSync(file(k)))) return { n, half, ...Object.fromEntries(KINDS.map((k) => { const b = readFileSync(file(k)); return [k, new Int16Array(b.buffer, b.byteOffset, n * n)]; })) };
   const own = OWN.find((o) => o.name === name), root = `${STORE}${name}/`, tiles = files ?? (own ? new Set(own.tiles(center, half)) : await piecesOf(root, center, half, depth)), whole = Boolean(own || files);
   const grids = Object.fromEntries([...KINDS, ...(LOFTY.has(name) ? ["high"] : [])].map((k) => [k, new Int16Array(new SharedArrayBuffer(n * n * 2)).fill(EMPTY)]));
-  const queue = [...tiles], total = queue.length, crew = Math.max(2, Math.min(8, availableParallelism() - (whole ? 1 : 3)));
+  const queue = [...tiles], total = queue.length, crew = Math.min(total, files ? 4 : Math.max(2, Math.min(8, availableParallelism() - (whole ? 1 : 3))));
   say(`Reading ${total} ${files ? `files (${(files.reduce((t, f) => t + f.size, 0) / 1e9).toFixed(1)} GB)` : "tiles"} of the laser scan ${name}...`);
   let done = 0, told = 0;
-  await Promise.all(Array.from({ length: crew }, () => new Promise((finish, fail) => {
-    const worker = new Worker(new URL("./scan-worker.mjs", import.meta.url), { workerData: { root, center, half, n, grids, own: own?.name } });
-    let out = 0;
-    const next = () => { const key = queue.pop(); if (key) { out++; worker.postMessage(key); } else if (!out) worker.terminate().then(() => finish()); };
-    worker.on("error", fail);
-    worker.on("message", (m) => {
-      if (m.failed) { queue.length = 0; worker.terminate(); return fail(new Error(m.failed)); }
-      out--; done++;
-      if (done / total >= told + 0.2) { told = Math.floor((done / total) * 5) / 5; say(`  ${Math.round(told * 100)}%`); }
-      next();
-    });
-    // Several downloads wait at once while one tile is being read. Whole files are a hundred times larger.
-    for (let i = 0; i < (whole ? 2 : 6); i++) next();
-  })));
+  const workers = [];
+  try {
+    await Promise.all(Array.from({ length: crew }, () => new Promise((finish, fail) => {
+      const worker = new Worker(new URL("./scan-worker.mjs", import.meta.url), { workerData: { root, center, half, n, grids, own: own?.name } });
+      workers.push(worker);
+      let out = 0;
+      const next = () => { const key = queue.pop(); if (key) { out++; worker.postMessage(key); } else if (!out) worker.terminate().then(() => finish()); };
+      worker.on("error", fail);
+      worker.on("message", (m) => {
+        if (m.failed) return fail(new Error(m.failed));
+        out--; done++;
+        if (done / total >= told + 0.2) { told = Math.floor((done / total) * 5) / 5; say(`  ${Math.round(told * 100)}%`); }
+        next();
+      });
+      // Several downloads wait at once while one tile is being read. Whole files are a hundred times larger.
+      for (let i = 0; i < (files ? 1 : whole ? 2 : 6); i++) next();
+    })));
+  } catch (error) {
+    queue.length = 0;
+    await Promise.allSettled(workers.map((w) => w.terminate()));
+    throw error;
+  }
   if (grids.high) withHigh(grids.other, grids.high, n);
   own?.sort?.(grids, n);
   mkdirSync(cacheDir, { recursive: true });

@@ -8,10 +8,10 @@ export type LampSpot = readonly [x: number, y: number, z: number, wide: number];
 const REACH = 280, AGAIN = 70, MOST = 700, NAMED = 140;
 
 /** Joins colored pieces into one shape, so all posts of a kind are drawn at once. */
-function join(list: [g: THREE.BufferGeometry, color: string, lens?: number][]) {
+export function join(list: [g: THREE.BufferGeometry, color: string, lens?: number][]) {
   const position: number[] = [], normal: number[] = [], color: number[] = [], lens: number[] = [];
   for (const [g, c, l = -1] of list) {
-    const f = g.toNonIndexed(), rgb = new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace).toArray();
+    const f = g.index ? g.toNonIndexed() : g, rgb = new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace).toArray();
     position.push(...f.attributes.position.array); normal.push(...f.attributes.normal.array);
     for (let i = 0; i < f.attributes.position.count; i++) { color.push(...rgb); lens.push(l); }
     g.dispose(); f.dispose();
@@ -26,6 +26,9 @@ const vertex = /* glsl */ `
   varying vec3 vColor; varying vec3 vOut; varying float vLens; varying float vFirst; varying float vDist;
   void main() {
     vColor = aColor; vLens = aLens; vFirst = aFirst; vOut = mat3(instanceMatrix) * normal;
+    #ifdef USE_INSTANCING_COLOR
+      if (aColor.r > 0.99) vColor = instanceColor;
+    #endif
     vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
     vDist = -mv.z; gl_Position = projectionMatrix * mv;
   }`;
@@ -42,6 +45,9 @@ const fragment = /* glsl */ `
     }
     gl_FragColor = vec4(mix(c, uHorizon, smoothstep(uFar * 0.32, uFar * 1.25, vDist)), 1.0);
   }`;
+
+/** How posts and postboxes are lit. `uRound` is the time that traffic lights follow. */
+export const paintOf = (uniforms: Record<string, THREE.IUniform>, round: THREE.IUniform<number> = { value: 0 }) => new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms: { ...uniforms, uRound: round } });
 
 /** Where traffic lights stand: before each crossing of two main streets, on the side people drive on. `turn` faces the drivers. */
 export function signalsNear(roads: Roads, x: number, z: number, far: number, left = false) {
@@ -70,7 +76,7 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
   const lamp = join([[pole(8.1, 0.09), "#3d4346"], [new THREE.CylinderGeometry(0.17, 0.2, 1.2, 8).translate(0, 0.1, 0), "#33383b"], [box(0.08, 0.08, 1.5, 0, 8.08, 0.7), "#3d4346"], [box(0.28, 0.12, 0.7, 0, 8.06, 1.5), "#4b5256"], [box(0.2, 0.03, 0.55, 0, 7.98, 1.5), "#d9d4c4", 3]]);
   const signal = join([[pole(4.4, 0.08), "#3a3f42"], [box(0.36, 1.08, 0.28, 0, 3.8, 0.02), "#24282a"], lens(4.14, "#8a2d26", 0), lens(3.8, "#8a6c24", 1), lens(3.46, "#1f7a4c", 2)]);
   const name = join([[pole(3.2, 0.045), "#7d8486"]]);
-  const round = { value: 0 }, material = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms: { ...uniforms, uRound: round } });
+  const round = { value: 0 }, material = paintOf(uniforms, round);
   const kinds = [lamp, signal, name].map((g) => {
     const first = new THREE.InstancedBufferAttribute(new Float32Array(MOST), 1), m = new THREE.InstancedMesh(g.setAttribute("aFirst", first), material, MOST);
     m.frustumCulled = false; m.renderOrder = 10; m.count = 0;

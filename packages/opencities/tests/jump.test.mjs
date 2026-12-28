@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { CEILING, ceilingOf, DIVE, diveOf, FALL, hoverOf, HIGH, JUMPS, launch, reachOf } from "../src/engine/explore/jump.ts";
+import { ASIDE, CEILING, ceilingOf, CITY, DIVE, diveOf, FALL, hoverOf, HIGH, JUMPS, launch, reachOf, steerOf } from "../src/engine/explore/jump.ts";
 
 test("every jump reaches its full height, whenever it is pressed", () => {
   for (const wait of [0.2, 1, 1.9, 3]) {
@@ -14,7 +14,7 @@ test("every jump reaches its full height, whenever it is pressed", () => {
   }
 });
 test("two and three jumps go two and three times as high, and later ones add more and more", () => {
-  assert.deepEqual([1, 2, 3].map(reachOf), [HIGH, 2 * HIGH, 3 * HIGH]);
+  assert.deepEqual([1, 2, 3].map((n) => reachOf(n)), [HIGH, 2 * HIGH, 3 * HIGH]);
   for (let n = 4; n <= JUMPS; n++) assert.ok(reachOf(n) - reachOf(n - 1) > reachOf(n - 1) - reachOf(n - 2));
   assert.ok(reachOf(JUMPS) > 500);
 });
@@ -66,4 +66,49 @@ test("from the foot of a mountain, ten jumps get about halfway, more clear the t
     for (let up = ceiling; up > 0; time += 1 / 60) { rising = diveOf(rising, 1 / 60, ceiling); up += rising / 60; }
     assert.ok(time > 8 && time < 13, `${time}`);
   }
+});
+
+test("one jump in a city is lower and shorter than in nature, and ten still get just as high", () => {
+  const top = (up, n, high) => up + launch(up, n, CEILING, high) ** 2 / (2 * FALL);
+  assert.ok(CITY < HIGH && CITY >= 12);
+  assert.ok(Math.abs(top(0, 1, CITY) - CITY) < 1e-9);
+  assert.ok(Math.abs(top(0, 1) - HIGH) < 1e-9);
+  assert.ok(launch(0, 1, CEILING, CITY) / FALL < 1.5, "seconds to the top");
+  assert.equal(reachOf(JUMPS, CEILING, CITY), reachOf(JUMPS));
+  let y = 0;
+  for (let n = 1; n < 300; n++) y = top(y, n, CITY);
+  assert.ok(y > CEILING - 1 && y < CEILING + 40, `reached ${y}`);
+});
+
+/** Flies for a while. Looking along `yaw` 0, ahead is toward -z and right toward +x. */
+const flight = (from, press, seconds, more = {}) => {
+  let now = from, x = 0, z = 0;
+  for (let t = 0; t < seconds - 1e-9; t += 1 / 60) { now = steerOf(now, { yaw: 0, ahead: 0, side: 0, run: 16, top: 85, rising: false, ride: false, ...more, ...press }, 1 / 60); x += Math.sin(now.turn) * now.pace / 60; z += Math.cos(now.turn) * now.pace / 60; }
+  return { ...now, x, z, vx: Math.sin(now.turn) * now.pace, vz: Math.cos(now.turn) * now.pace };
+};
+test("a direction pressed in the air counts within 0.2 seconds, on the way up too", () => {
+  for (const rising of [true, false]) for (const [press, axis, sign] of [[{ side: -1 }, "vx", -1], [{ side: 1 }, "vx", 1], [{ ahead: 1 }, "vz", -1], [{ ahead: -1 }, "vz", 1]]) {
+    const still = flight({ turn: Math.PI, pace: 0 }, press, 0.2, { rising });
+    assert.ok(still[axis] * sign > 12, `${JSON.stringify(press)} from a standstill: ${still[axis]}`);
+    // Also for someone who was going the other way.
+    const back = Object.fromEntries(Object.entries(press).map(([k, v]) => [k, -v])), going = flight({ turn: Math.PI, pace: 0 }, back, 1, { rising }), turned = flight(going, press, 0.2, { rising });
+    assert.ok(turned[axis] * sign > 10, `${JSON.stringify(press)} from the other way: ${turned[axis]}`);
+  }
+});
+test("a jump keeps the speed of a flight, and on the first way up nobody goes faster than they run", () => {
+  assert.ok(flight({ turn: Math.PI, pace: 85 }, { ahead: 1 }, 1, { rising: true }).pace > 84);
+  assert.ok(flight({ turn: Math.PI, pace: 0 }, { ahead: 1 }, 1, { rising: true }).pace <= 16);
+  assert.ok(flight({ turn: Math.PI, pace: 16 }, { ahead: 1 }, 2).pace > 80);
+  assert.ok(flight({ turn: Math.PI, pace: 85 }, { side: 1 }, 0.6).pace < ASIDE + 5);
+});
+test("with nothing pressed someone glides to a stop, and a ride backs up without turning around", () => {
+  const left = flight({ turn: 1, pace: 85 }, {}, 3);
+  assert.ok(left.pace < 1 && left.turn === 1);
+  const ride = flight({ turn: Math.PI, pace: 20 }, { ahead: -1 }, 1, { ride: true });
+  assert.ok(ride.pace < -14 && Math.abs(Math.cos(ride.turn) + 1) < 1e-9, `${ride.pace}`);
+});
+test("flying speeds up past a run that is still getting faster", () => {
+  let now = { turn: Math.PI, pace: 16 };
+  for (let t = 0; t < 1.6; t += 1 / 60) now = steerOf(now, { yaw: 0, ahead: 1, side: 0, run: 16 + 6 * t, top: 85, rising: false, ride: false }, 1 / 60);
+  assert.ok(now.pace > 75, `${now.pace}`);
 });

@@ -1,0 +1,59 @@
+{
+  "id": "w992126977",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/992126977/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Estimated low auxiliary height replacing 18.0 m tree canopy returns over a small footprint on a vacant institutional parcel (OCPA parcel code 7000).",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.551521,
+          -81.3844277
+        ],
+        [
+          28.5514102,
+          -81.3844247
+        ],
+        [
+          28.5514128,
+          -81.3843018
+        ],
+        [
+          28.5515546,
+          -81.3843056
+        ],
+        [
+          28.5515533,
+          -81.3843707
+        ],
+        [
+          28.5515197,
+          -81.3843698
+        ],
+        [
+          28.5515191,
+          -81.3843974
+        ],
+        [
+          28.5515295,
+          -81.3843977
+        ],
+        [
+          28.5515293,
+          -81.3844102
+        ],
+        [
+          28.5515213,
+          -81.38441
+        ]
+      ],
+      "top": 4
+    }
+  ]
+}

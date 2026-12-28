@@ -1,0 +1,85 @@
+{
+ "id": "w75222935",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 19,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6016773, 3.8944683],
+    [43.6015561, 3.8944994],
+    [43.6015875, 3.8947351],
+    [43.6017043, 3.8947041],
+    [43.6016998, 3.8946855],
+    [43.6016908, 3.8946917],
+    [43.6016863, 3.8946668],
+    [43.6016953, 3.8946606],
+    [43.6016863, 3.8945614],
+    [43.6016773, 3.8945614],
+    [43.6016683, 3.8945056],
+    [43.6016818, 3.8945056]
+   ],
+   "top": 14.4,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6016895, 3.8947108],
+    [43.6016599, 3.8944704],
+    [43.6016058, 3.894483],
+    [43.6016354, 3.8947234]
+   ],
+   "top": 19,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015916, 3.89465],
+    [43.6016016, 3.8947312],
+    [43.6016354, 3.8947234],
+    [43.6016058, 3.894483],
+    [43.601572, 3.8944908],
+    [43.6015824, 3.8945757],
+    [43.6015612, 3.8945807],
+    [43.6015703, 3.8946549]
+   ],
+   "top": 18.8,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015795, 3.8945707],
+    [43.6015701, 3.8944913],
+    [43.6015498, 3.894496],
+    [43.6015595, 3.8945752]
+   ],
+   "top": 14.8,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6015984, 3.894732],
+    [43.601589, 3.8946553],
+    [43.6015699, 3.8946597],
+    [43.6015793, 3.8947364]
+   ],
+   "top": 14.8,
+   "wall": "#e8e4da",
+   "windows": "separate"
+  }
+ ]
+}

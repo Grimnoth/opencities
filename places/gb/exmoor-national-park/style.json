@@ -1,0 +1,14 @@
+{
+  "about": "Exmoor, whose photo is from a satellite, so little of it shows by the roads: cream, white and ochre limewash, brown and pink sandstone rubble, under slate, clay tiles and thatch, below grass and heather moor and dark gray-brown sandstone cliffs.",
+  "walls": ["#e8e2d2", "#a08c7a", "#e6d6ac", "#8f7a6b", "#dcd3c2", "#9c8f83"],
+  "roofs": ["#666a6c", "#7a736b", "#565b5e"],
+  "ground": "#8b8c6b",
+  "road": "#605f60",
+  "green": "#5a7a3c",
+  "tiles": ["#5b6064", "#6b6a67", "#8d5f4a", "#8a7859", "#50565a"],
+  "wild": "#6e7048",
+  "country": true,
+  "rock": "#7d7167",
+  "clear": 34000,
+  "photo": 0.45
+}

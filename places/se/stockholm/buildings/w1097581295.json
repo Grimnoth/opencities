@@ -1,0 +1,112 @@
+{
+ "id": "w1097581295",
+ "name": "Göran Hälsinges Gränd 4",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097581295",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3251939,
+     18.0684128
+    ],
+    [
+     59.3252433,
+     18.0685449
+    ],
+    [
+     59.3252882,
+     18.0684921
+    ],
+    [
+     59.3252433,
+     18.0683512
+    ]
+   ],
+   "top": 18.7,
+   "roof": "gable",
+   "roofHeight": 2.2,
+   "wall": "#e8dba0",
+   "roofColor": "#7fa08c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3251944,
+     18.0684126
+    ],
+    [
+     59.3251915,
+     18.0684166
+    ],
+    [
+     59.3252407,
+     18.0685481
+    ],
+    [
+     59.3252436,
+     18.0685441
+    ]
+   ],
+   "base": 15.95,
+   "top": 16.48,
+   "wall": "#e6dcba",
+   "roofColor": "#7fa08c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252413,
+     18.0684316
+    ],
+    [
+     59.3252477,
+     18.0684238
+    ],
+    [
+     59.3252406,
+     18.0684014
+    ],
+    [
+     59.3252342,
+     18.0684092
+    ]
+   ],
+   "base": 17.38,
+   "top": 19.8,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.325215,
+     18.0684677
+    ],
+    [
+     59.3252132,
+     18.0684703
+    ],
+    [
+     59.3252211,
+     18.0684916
+    ],
+    [
+     59.3252229,
+     18.068489
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

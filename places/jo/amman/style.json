@@ -1,0 +1,10 @@
+{
+  "about": "White and cream limestone with pale flat concrete roofs on dry hills, and blue-gray glass in the newest towers.",
+  "walls": ["#e3d8c3", "#d8c9ab", "#ece4d3", "#cbb894", "#dfd2b8", "#d3c4a9"],
+  "roofs": ["#d2cdbc", "#bdb6a8", "#e0dbcf"],
+  "ground": "#b8aa8d",
+  "road": "#67645f",
+  "green": "#687a49",
+  "wild": "#918b64",
+  "glass": 0.2
+}

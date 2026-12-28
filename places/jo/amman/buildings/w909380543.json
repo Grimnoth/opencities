@@ -1,0 +1,119 @@
+{
+  "id": "w909380543",
+  "name": "W Amman",
+  "by": "balwahidi",
+  "facts": {
+    "height": {
+      "value": 154,
+      "source": "https://www.skyscrapercentre.com/building/w-amman/41251",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/909380543",
+    "http://www.anthonyfieldman.com/architecture/w-amman-dzspp",
+    "https://www.silverfoxstudios.design/w-hotel-amman-jordan",
+    "https://commons.wikimedia.org/wiki/File:Jordan_2021_P030_Amman_high-rises.jpg"
+  ],
+  "notes": "The Petra-inspired faceted base and hotel slab are simplified into a podium, shaft and shallow crown. The height is the published 154 m, which its source says is estimated from the 40 floors; the exact facets, fins and crown angles are estimated from open photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          31.9638005,
+          35.903103
+        ],
+        [
+          31.9639811,
+          35.902594
+        ],
+        [
+          31.9640418,
+          35.9025502
+        ],
+        [
+          31.9642959,
+          35.9025798
+        ],
+        [
+          31.9642983,
+          35.9026059
+        ],
+        [
+          31.9642371,
+          35.90317
+        ]
+      ],
+      "top": 28,
+      "wall": "#c8b79d",
+      "roofColor": "#b8ad99",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          31.9638429,
+          35.9030569
+        ],
+        [
+          31.9639987,
+          35.9026178
+        ],
+        [
+          31.964051,
+          35.90258
+        ],
+        [
+          31.9642702,
+          35.9026055
+        ],
+        [
+          31.9642723,
+          35.9026281
+        ],
+        [
+          31.9642195,
+          35.9031147
+        ]
+      ],
+      "base": 28,
+      "top": 148,
+      "wall": "#8ca3ae",
+      "roofColor": "#9aa6aa",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          31.9638792,
+          35.9030174
+        ],
+        [
+          31.9640137,
+          35.9026381
+        ],
+        [
+          31.9640589,
+          35.9026055
+        ],
+        [
+          31.9642483,
+          35.9026276
+        ],
+        [
+          31.9642501,
+          35.902647
+        ],
+        [
+          31.9642045,
+          35.9030673
+        ]
+      ],
+      "base": 148,
+      "top": 154,
+      "wall": "#a6b1b4",
+      "roofColor": "#adb5b6",
+      "windows": "glass"
+    }
+  ]
+}

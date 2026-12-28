@@ -1,0 +1,110 @@
+{
+  "id": "jo/petra",
+  "name": "Petra",
+  "region": "Ma'an Governorate",
+  "country": "Jordan",
+  "names": {
+    "zh": {
+      "name": "佩特拉"
+    },
+    "es": {
+      "name": "Petra"
+    },
+    "fr": {
+      "name": "Pétra"
+    },
+    "de": {
+      "name": "Petra"
+    },
+    "it": {
+      "name": "Petra"
+    },
+    "hi": {
+      "name": "पेट्रा"
+    },
+    "ru": {
+      "name": "Петра"
+    },
+    "he": {
+      "name": "פטרה"
+    },
+    "ar": {
+      "name": "البتراء"
+    }
+  },
+  "kind": "park",
+  "center": [
+    30.3299,
+    35.4413
+  ],
+  "reach": 3000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Approved in https://github.com/william-wei-zhu/opencities/issues/611#issuecomment-8134368651",
+  "osm": "way/424506592",
+  "wikidata": "Q5788",
+  "style": "petra",
+  "maintainers": [
+    "balwahidi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 245,
+    "drawn": 245,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 242,
+    "sections": 4,
+    "bridges": 0,
+    "trees": 17,
+    "mappedTrees": 17
+  },
+  "relief": 650,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      30.32208,
+      35.45154
+    ],
+    "facing": 247,
+    "distance": 88,
+    "rise": 0.32,
+    "lookUp": 19
+  },
+  "walk": {
+    "at": [
+      30.32219,
+      35.45186
+    ],
+    "facing": 249,
+    "rise": -0.65
+  },
+  "landmarks": [
+    {"id":"w488848937","facing":249,"name":"The Treasury (Al-Khazneh)","wikidata":"Q1259626","names":{"zh":"卡兹尼神殿","es":"Tesoro de Petra","fr":"Khazneh","ja":"エル・カズネ","pt":"Al Khazneh","it":"El Khasneh al Faroun","ko":"알 카즈네","pl":"Skarbiec Faraona","ru":"Эль-Хазне","he":"אלחזנה","fi":"Al Khazneh","ar":"الخزنة","id":"Al-Khazneh","tr":"Hazine, Petra"}},
+    {"id":"w41032088","facing":58,"name":"The Monastery (Ad-Deir)","wikidata":"Q345467","names":{"zh":"代尔修道院","es":"Deir","fr":"Deir","ja":"エド・ディル","de":"Ad Deir","it":"Al Deir","hi":"अद देइर","pl":"Ad-Dajr","ru":"Ад-Дэйр","ar":"الدير"}},
+    {"id":"w115515462","facing":110,"name":"Royal Tombs"},
+    {"id":"w41022807","facing":236,"name":"The Theater","wikidata":"Q55629697","names":{"fr":"Théâtre","hi":"पेट्रा थिएटर","ar":"مدرج البتراء","tr":"Petra Tiyatrosu"}},
+    {"id":"w115512688","facing":197,"name":"Qasr al-Bint","wikidata":"Q3412437","names":{"fr":"Qasr al-Bint","de":"Qasr Bint Firaun","pt":"Qasr al-Bint","it":"Qasr al-Bint","pl":"Kasr Bint Firaun","ru":"Каср аль-Бинт","ar":"قصر البنت","tr":"Bint Sarayı"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenCities, Petra landmarks drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/petra.mjs",
+      "used": "Shapes of the five tour landmarks, Siq, Outer Siq, Street of Facades, Great Temple, Colonnaded Street and Temenos Gate"
+    }
+  ]
+}

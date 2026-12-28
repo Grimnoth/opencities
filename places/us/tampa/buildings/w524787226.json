@@ -1,0 +1,121 @@
+{
+  "id": "w524787226",
+  "name": "Madison Heights",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 2.5 m here. The mapped height better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524787226/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9550954,
+          -82.4589179
+        ],
+        [
+          27.9550624,
+          -82.4589182
+        ],
+        [
+          27.9550097,
+          -82.4589187
+        ],
+        [
+          27.9549609,
+          -82.4589192
+        ],
+        [
+          27.9546277,
+          -82.4589223
+        ],
+        [
+          27.9546276,
+          -82.4589077
+        ],
+        [
+          27.9546209,
+          -82.4589078
+        ],
+        [
+          27.9545722,
+          -82.4589083
+        ],
+        [
+          27.9545603,
+          -82.4589084
+        ],
+        [
+          27.9545605,
+          -82.4589389
+        ],
+        [
+          27.9545202,
+          -82.4589393
+        ],
+        [
+          27.9545164,
+          -82.4589448
+        ],
+        [
+          27.954505,
+          -82.4589617
+        ],
+        [
+          27.9545059,
+          -82.4590953
+        ],
+        [
+          27.954508,
+          -82.4593798
+        ],
+        [
+          27.9545236,
+          -82.4593796
+        ],
+        [
+          27.9545238,
+          -82.4594098
+        ],
+        [
+          27.9545534,
+          -82.4594095
+        ],
+        [
+          27.9545535,
+          -82.4594281
+        ],
+        [
+          27.9550419,
+          -82.4594237
+        ],
+        [
+          27.9550415,
+          -82.4593903
+        ],
+        [
+          27.9550905,
+          -82.4593895
+        ],
+        [
+          27.9550974,
+          -82.4593891
+        ],
+        [
+          27.9550962,
+          -82.4591366
+        ],
+        [
+          27.955096,
+          -82.4590912
+        ]
+      ],
+      "top": 25.75,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

@@ -6,9 +6,10 @@
   "https://www.potts.de/brauerei-erleben/glaeserne-erlebnisbrauerei/",
   "https://www.about-drinks.com/potts-brauerei-spatenstich-zum-neubau/",
   "https://www.about-drinks.com/potts-brauerei-jetzt-komplett-am-neuen-standort/",
-  "https://www.openstreetmap.org/way/1039998762"
+  "https://www.openstreetmap.org/way/1039998762",
+  "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/"
  ],
- "notes": "No published height was found, so none is given as a fact. 9.6 m is estimated from the doors in the brewery's own video. The front window is drawn 12.6 by 4.2 m, after the published 12 by 4 m. The kettles behind it are only suggested, and the lettering only suggests the logo. Sides that no photo shows follow the front.",
+ "notes": "No published height was found, so none is given as a fact. 9.6 m is estimated from the doors in the brewery's own video. The front window is drawn 12.6 by 4.2 m, after the published 12 by 4 m. The kettles behind it are only suggested, and the lettering only suggests the logo. The block on the roof is outlined after the state's aerial photo, and its top (16.4 m) is the highest point in the state's 3D model (LoD2). Sides that no photo shows follow the front.",
  "sections": [
   {
    "outline": [
@@ -4160,6 +4161,31 @@
    "top": 7.8,
    "wall": "#8f4638",
    "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.8108385,
+     8.1326171
+    ],
+    [
+     51.8107888,
+     8.1327386
+    ],
+    [
+     51.8109516,
+     8.1329068
+    ],
+    [
+     51.8110025,
+     8.132789
+    ]
+   ],
+   "base": 9.6,
+   "top": 16.4,
+   "wall": "#d9dad7",
+   "windows": "none",
+   "roofColor": "#85888a"
   }
  ]
 }

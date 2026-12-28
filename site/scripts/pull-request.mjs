@@ -2,6 +2,7 @@
 import { spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:net";
+import { totalmem } from "node:os";
 import { join } from "node:path";
 
 export const REPO = "william-wei-zhu/opencities";
@@ -14,7 +15,7 @@ export const run = (command, args, { cwd, env } = {}) => new Promise((done) => {
   p.stdout.on("data", (d) => { said += d; });
   for (const s of [p.stdout, p.stderr]) s.on("data", (d) => { out += d; });
   p.on("error", (e) => done({ ok: false, out: e.message, said: "" }));
-  p.on("close", (code) => done({ ok: code === 0, out: out.trim(), said: said.trim() }));
+  p.on("close", (code) => done({ ok: code === 0, code, out: out.trim(), said: said.trim() }));
 });
 /** The same, for a command that has to work. */
 export async function must(...a) { const r = await run(...a); if (!r.ok) throw new Error(`${a[0]} ${a[1].join(" ")}\n${r.out}`); return r.said; }
@@ -25,10 +26,53 @@ export async function mergeOf(head, main, cwd) {
   return (await list("--first-parent")).findLast((c) => after.has(c)) ?? null;
 }
 
-/** Checks don't depend on each other, so they run at the same time. */
+// Checks and the deploy in one question. GitHub counts these apart from `gh api repos/...`, whose limit all sessions share.
+const QUESTION = `query($owner: String!, $name: String!, $sha: GitObjectID!) { repository(owner: $owner, name: $name) { object(oid: $sha) { ... on Commit { statusCheckRollup { contexts(first: 100) { nodes {
+  __typename ... on CheckRun { name status conclusion } ... on StatusContext { context state } } } } } } } }`;
+/** What GitHub says about a commit: `checks` once all have finished, each with its name and result, and `deploy` once it is over. Until then they are null. */
+export function stateOf(answer) {
+  const all = answer?.data?.repository?.object?.statusCheckRollup?.contexts?.nodes ?? [], runs = all.filter((n) => n.__typename === "CheckRun"), said = all.filter((n) => n.__typename === "StatusContext").map((n) => n.state.toLowerCase());
+  return {
+    checks: runs.length && runs.every((r) => r.status === "COMPLETED") ? runs.map((r) => ({ name: r.name, result: (r.conclusion ?? "").toLowerCase() })) : null,
+    deploy: said.find((s) => s === "failure" || s === "error") ?? (said.length && said.every((s) => s === "success") ? "success" : null),
+  };
+}
+/** Asks GitHub once. Null means that it refused, or couldn't be reached. */
+export async function askGitHub(commit, cwd) {
+  const [owner, name] = REPO.split("/"), r = await run("gh", ["api", "graphql", "-f", `query=${QUESTION}`, "-f", `owner=${owner}`, "-f", `name=${name}`, "-f", `sha=${commit}`], { cwd });
+  try { return r.ok ? stateOf(JSON.parse(r.said)) : null; } catch { return null; }
+}
+/** Looks every 30 seconds until the checks and the deploy are over, or the time is up. After a refusal it waits a minute, because asking again at once only makes it worse. */
+export function watch(ask, { minutes = 8, sleep = wait, now = Date.now, say = console.log } = {}) {
+  let tellDeploy, told = false;
+  const found = { checks: null, deploy: null }, deploy = new Promise((r) => { tellDeploy = r; });
+  const checks = (async () => {
+    for (const end = now() + minutes * 60_000; ;) {
+      const a = await ask();
+      if (a) { found.checks ??= a.checks; found.deploy ??= a.deploy; } else if (!told) { told = true; say("GitHub refused or did not answer, so this waits a minute before it asks again."); }
+      if (found.deploy) tellDeploy(found.deploy);
+      if ((found.checks && found.deploy) || now() > end) { tellDeploy(found.deploy); return found.checks; }
+      await sleep(a ? 30_000 : 60_000);
+    }
+  })();
+  return { deploy, checks };
+}
+
+/** How many checks a computer has room for: one for every 4 GB of memory, and never more than four. */
+export const roomFor = (memory) => Math.max(1, Math.min(4, Math.round(memory / 2 ** 30 / 4)));
+/** The memory this program may use. In a container that can be less than the computer has, and 0 or nothing means that there is no limit. */
+export const memoryFor = (total, limit) => (limit > 0 ? Math.min(total, limit) : total);
+/** Does `job` for everything in `list`, a few at a time. The answers keep the order of the list. */
+export async function pool(list, job, most = roomFor(memoryFor(totalmem(), process.constrainedMemory?.()))) {
+  const answers = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: Math.min(most, list.length) }, async () => { while (next < list.length) { const i = next++; answers[i] = await job(list[i]); } }));
+  return answers;
+}
+/** Checks don't depend on each other, so several run at the same time. Not all of them, because a review of 26 places once started 54 and filled the memory. */
 export async function checks(cwd, places, env) {
   const list = [...places.map((p) => [`check ${p}`, ["run", "-s", "check", "--", `places/${p}`]]), ...places.map((p) => [`neighbors ${p}`, ["run", "-s", "neighbors", "--", p]]), ["tests", ["test"]], ["typecheck", ["run", "-s", "typecheck", "-w", "site"]]];
-  return Promise.all(list.map(async ([name, args]) => { const r = await run("npm", args, { cwd, env }); console.log(`${r.ok ? "✓" : "✗"} ${name}`); return { name, ...r }; }));
+  return pool(list, async ([name, args]) => { const r = await run("npm", args, { cwd, env }); console.log(`${r.ok ? "✓" : "✗"} ${name}`); return { name, ...r }; });
 }
 
 const free = () => new Promise((done, fail) => { const s = createServer().on("error", fail).listen(0, "127.0.0.1", () => { const { port } = s.address(); s.close(() => done(port)); }); });
@@ -60,7 +104,7 @@ export async function pictures(site, place, landmarks, out, { opening = true, ar
       const file = `${i}.jpg`;
       try {
         await page.goto(`${site}/${place.split("/").at(-1)}${l.id ? `?building=${encodeURIComponent(l.id)}` : ""}`);
-        await page.getByRole("status").first().waitFor({ state: "detached", timeout: 40_000 });
+        await page.getByRole("status").filter({ hasText: /\S/ }).first().waitFor({ state: "detached", timeout: 40_000 });
         await wait(4500);
         await page.screenshot({ path: join(out, file), type: "jpeg", quality: 80 });
         const more = [], press = async (key, times) => { for (let k = 0; k < times; k++) await page.getByLabel(/^3D map of/).press(`Shift+${key}`); };

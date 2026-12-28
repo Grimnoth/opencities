@@ -1,0 +1,52 @@
+{
+  "id": "w643477910",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/643477910/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&geometry=-80.194%2C25.77&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=workunit%2Cproject%2Ccollect_end%2Cql%2Clpc_link&returnGeometry=false",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "The irregular high returns cross the outline into adjacent tree cover. The roof below is obscured, so its height is estimated using the mapped height and nearby low roofs.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7396057,
+          -80.2256583
+        ],
+        [
+          25.7395799,
+          -80.2256428
+        ],
+        [
+          25.7395637,
+          -80.2256759
+        ],
+        [
+          25.7395878,
+          -80.2256903
+        ],
+        [
+          25.7395766,
+          -80.225713
+        ],
+        [
+          25.7396279,
+          -80.2257437
+        ],
+        [
+          25.7396593,
+          -80.2256797
+        ],
+        [
+          25.7396098,
+          -80.22565
+        ]
+      ],
+      "top": 4.5,
+      "wall": "#d8cdbc",
+      "windows": "separate"
+    }
+  ]
+}

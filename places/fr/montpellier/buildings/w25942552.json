@@ -1,0 +1,90 @@
+{
+ "id": "w25942552",
+ "name": "Antigone",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6072603, 3.8962487],
+    [43.6072469, 3.8964348],
+    [43.6073771, 3.8964534],
+    [43.6073906, 3.8962425],
+    [43.6075029, 3.8962549],
+    [43.6075119, 3.8961556],
+    [43.607157, 3.896106],
+    [43.607148, 3.8962114],
+    [43.6072603, 3.8962239]
+   ],
+   "top": 4.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6072673, 3.8961953],
+    [43.6072493, 3.8964451],
+    [43.607312, 3.8964536],
+    [43.6073358, 3.8961248],
+    [43.6072731, 3.8961162]
+   ],
+   "top": 6.2,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6073747, 3.8964622],
+    [43.6073984, 3.8961333],
+    [43.6073358, 3.8961248],
+    [43.607312, 3.8964536]
+   ],
+   "top": 6.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6072654, 3.8962219],
+    [43.6072694, 3.8961674],
+    [43.6071582, 3.8961532],
+    [43.6071546, 3.8962078]
+   ],
+   "top": 5.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6072694, 3.8961674],
+    [43.6072728, 3.8961192],
+    [43.6071615, 3.896105],
+    [43.6071582, 3.8961532]
+   ],
+   "top": 5.6,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6074467, 3.8962423],
+    [43.6074493, 3.896204],
+    [43.6073937, 3.8961989],
+    [43.6073909, 3.8962372]
+   ],
+   "top": 5.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

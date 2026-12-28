@@ -1,0 +1,218 @@
+{
+  "id": "in/kochi",
+  "name": "Kochi",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "科钦",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Cochín",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Kochi",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "コーチ",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Kochi",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "코치",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "कोच्चि",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Коччи",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "קוצ'י",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "كوتشي",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Kochi",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "कोची",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Kochi",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.972,
+    76.268
+  ],
+  "reach": 6000,
+  "elevation": 0,
+  "population": 677381,
+  "populationSource": "https://www.openstreetmap.org/node/3862624198",
+  "qualifies": "Kochi has about 677,381 people.",
+  "osm": "node/3862624198",
+  "wikidata": "Q1800",
+  "style": "kochi",
+  "maintainers": [
+    "eskrishnaram-ai"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 50327,
+    "drawn": 44200,
+    "recorded": 133,
+    "floors": 1072,
+    "guessed": 42995,
+    "sections": 777,
+    "bridges": 311,
+    "trees": 60139,
+    "mappedTrees": 139,
+    "joined": 6127,
+    "blocks": 4858,
+    "canopy": 109641
+  },
+  "relief": 8,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      9.9653,
+      76.24325
+    ],
+    "facing": 212,
+    "distance": 265,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      9.96528,
+      76.24322
+    ],
+    "facing": 222
+  },
+  "landmarks": [
+    {"id":"w52981122","name":"Santa Cruz Cathedral Basilica","wikidata":"Q2942478","names":{"zh":"圣十字圣殿主教座堂","es":"Catedral de Santa Cruz de Cochín","fr":"Cathédrale Sainte-Croix de Cochin","de":"Katedralbasilika Santa Cruz","pt":"Igreja de Santa Cruz","ru":"Базилика Санта Круз","id":"Katedral Cochin"}},
+    {"id":"w53018554","name":"Mattancherry Palace","wikidata":"Q1267941","names":{"zh":"麻坦切里宫","de":"Dutch Palace","th":"วังมัฏฏาญเจริ"}},
+    {"id":"w411229869","name":"St. Francis Church","wikidata":"Q3595372","names":{"zh":"圣方济堂","fr":"St. Francis Church","de":"Franziskanerkirche","pt":"Igreja de São Francisco","hi":"सेंट फ्रांसिस चर्च ,कोचीन","id":"Gereja Santo Fransiskus, Kochi"}},
+    {"id":"r2254959","name":"Bolgatty Palace","wikidata":"Q12053248","names":{"fr":"Bolgatty Palace"}},
+    {"id":"w380252301","name":"Ernakulam Shiva Temple","wikidata":"Q5392594","names":{}}
+  ],
+  "private": [
+    "w408587089",
+    "w408611372",
+    "w548862577",
+    "w548862701",
+    "w622650607",
+    "w625974223",
+    "w632651779",
+    "w774620758",
+    "w779011007",
+    "w784728214",
+    "w796252718",
+    "w797564937",
+    "w798333420",
+    "w798340013",
+    "w798341138",
+    "w798864803",
+    "w799035277",
+    "w799062076",
+    "w799064092",
+    "w799122270",
+    "w799123640",
+    "w799123641",
+    "w799124256",
+    "w799281356",
+    "w799281357",
+    "w799363486",
+    "w802119107",
+    "w802858265",
+    "w820804473",
+    "w897631890",
+    "w900307934",
+    "w995116031",
+    "w1148157892",
+    "w1158096313",
+    "w1158096314",
+    "w1212980619",
+    "w1212981914",
+    "w1255167709",
+    "w1464498628",
+    "w1468494780",
+    "w1537656297",
+    "w1551412664"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "eskrishnaram-ai",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kochi.mjs",
+      "used": "Shape of Santa Cruz Cathedral Basilica"
+    }
+  ]
+}

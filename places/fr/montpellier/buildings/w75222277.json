@@ -1,0 +1,93 @@
+{
+ "id": "w75222277",
+ "name": "Résidence Le Consul",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 21.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6037884, 3.8937116],
+    [43.6037659, 3.8933332],
+    [43.6035503, 3.8935627],
+    [43.6036446, 3.893724]
+   ],
+   "top": 2.8,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6037891, 3.8937093],
+    [43.6037629, 3.8933203],
+    [43.6035408, 3.8935626],
+    [43.6036353, 3.8937289]
+   ],
+   "top": 17.6,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6037891, 3.8937093],
+    [43.6036353, 3.8937289],
+    [43.6035408, 3.8935626],
+    [43.6035131, 3.8935927],
+    [43.6036205, 3.8937808],
+    [43.6037925, 3.8937588]
+   ],
+   "top": 3.2,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6036814, 3.8935851],
+    [43.6037533, 3.8933516],
+    [43.6035557, 3.8935659]
+   ],
+   "top": 21.3,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6037766, 3.893695],
+    [43.6037533, 3.8933516],
+    [43.6036814, 3.8935851]
+   ],
+   "top": 21.3,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6036403, 3.8937129],
+    [43.6036814, 3.8935851],
+    [43.6035557, 3.8935659]
+   ],
+   "top": 21.3,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6036403, 3.8937129],
+    [43.6037766, 3.893695],
+    [43.6036814, 3.8935851]
+   ],
+   "top": 21.3,
+   "wall": "#e4dccb",
+   "windows": "separate"
+  }
+ ]
+}

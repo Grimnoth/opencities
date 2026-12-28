@@ -1,0 +1,35 @@
+{
+  "id": "w586655975",
+  "name": "Park restrooms",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/586655975/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Irregular high returns extend beyond the roof in the 2018 scan. 44 lower roof cells have a median of 3.8 m. Replaced 18.5 m with an estimated 4 m. The parcel lists 1 story, which may describe the main structure only. The outline follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5419651,
+          -81.3582973
+        ],
+        [
+          28.5419004,
+          -81.3582259
+        ],
+        [
+          28.541837,
+          -81.3583004
+        ],
+        [
+          28.5419017,
+          -81.3583718
+        ]
+      ],
+      "top": 4
+    }
+  ]
+}

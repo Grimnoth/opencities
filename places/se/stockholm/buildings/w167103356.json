@@ -1,0 +1,138 @@
+{
+ "id": "w167103356",
+ "name": "House by Slottsbacken",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/167103356",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3255218,
+     18.0709045
+    ],
+    [
+     59.3255442,
+     18.0710541
+    ],
+    [
+     59.3256116,
+     18.0710189
+    ],
+    [
+     59.3255891,
+     18.0708692
+    ]
+   ],
+   "top": 6,
+   "roof": "pointed",
+   "roofHeight": 1,
+   "wall": "#deccb9",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3255213,
+     18.0708985
+    ],
+    [
+     59.325518,
+     18.0709004
+    ],
+    [
+     59.3255422,
+     18.0710616
+    ],
+    [
+     59.3255455,
+     18.0710596
+    ]
+   ],
+   "base": 4.45,
+   "top": 4.98,
+   "wall": "#e2d6c4",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3255412,
+     18.0710548
+    ],
+    [
+     59.3255421,
+     18.0710615
+    ],
+    [
+     59.3256153,
+     18.0710232
+    ],
+    [
+     59.3256144,
+     18.0710165
+    ]
+   ],
+   "base": 4.45,
+   "top": 4.98,
+   "wall": "#e2d6c4",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.325612,
+     18.0710249
+    ],
+    [
+     59.3256154,
+     18.071023
+    ],
+    [
+     59.3255912,
+     18.0708618
+    ],
+    [
+     59.3255879,
+     18.0708637
+    ]
+   ],
+   "base": 4.45,
+   "top": 4.98,
+   "wall": "#e2d6c4",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3255922,
+     18.0708685
+    ],
+    [
+     59.3255913,
+     18.0708619
+    ],
+    [
+     59.325518,
+     18.0709002
+    ],
+    [
+     59.3255189,
+     18.0709068
+    ]
+   ],
+   "base": 4.45,
+   "top": 4.98,
+   "wall": "#e2d6c4",
+   "roofColor": "#35373a",
+   "windows": "none"
+  }
+ ]
+}

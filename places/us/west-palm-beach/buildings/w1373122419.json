@@ -1,0 +1,87 @@
+{
+  "id": "w1373122419",
+  "name": "La Clara",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1373122419/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://www.skyscrapercenter.com/building/id/44522",
+    "https://www.greatgulf.com/completed/communities",
+    "https://www.palmbeachluxury.com/condos/la-clara/"
+  ],
+  "notes": "The 2019 scan saw ground. The completed tower occupies the matching 83-home parcel. The Skyscraper Center explicitly labels 82 m an estimate. The full mapped envelope is simplified.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.6997625,
+          -80.0514501
+        ],
+        [
+          26.6995218,
+          -80.0514542
+        ],
+        [
+          26.69952,
+          -80.0513223
+        ],
+        [
+          26.6996021,
+          -80.0513209
+        ],
+        [
+          26.6996003,
+          -80.0511941
+        ],
+        [
+          26.6996714,
+          -80.0511929
+        ],
+        [
+          26.6996708,
+          -80.051149
+        ],
+        [
+          26.6996523,
+          -80.0511493
+        ],
+        [
+          26.6996504,
+          -80.051009
+        ],
+        [
+          26.6997694,
+          -80.0510069
+        ],
+        [
+          26.6997673,
+          -80.0508556
+        ],
+        [
+          26.6998804,
+          -80.0508536
+        ],
+        [
+          26.6998855,
+          -80.0512146
+        ],
+        [
+          26.699835,
+          -80.0512155
+        ],
+        [
+          26.6998374,
+          -80.051387
+        ],
+        [
+          26.6997617,
+          -80.0513883
+        ]
+      ],
+      "top": 82,
+      "wall": "#ece7dd",
+      "windows": "bands"
+    }
+  ]
+}

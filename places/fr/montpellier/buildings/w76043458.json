@@ -1,0 +1,40 @@
+{
+ "id": "w76043458",
+ "name": "Imagerie Médicale",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6447154, 3.8364559],
+    [43.6447379, 3.8359845],
+    [43.6446256, 3.8359783],
+    [43.6446031, 3.8364435]
+   ],
+   "top": 3.5,
+   "wall": "#e2e0da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6447149, 3.8364595],
+    [43.6447403, 3.8359911],
+    [43.6446296, 3.8359797],
+    [43.6446041, 3.8364481]
+   ],
+   "top": 3.9,
+   "wall": "#e2e0da",
+   "windows": "separate"
+  }
+ ]
+}

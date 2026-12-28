@@ -1,0 +1,296 @@
+{
+  "id": "w421614232",
+  "name": "St. Peter's Cathedral",
+  "by": "anugrahandi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/421614232",
+    "https://commons.wikimedia.org/wiki/File:Bandung_Cathedral_Indonesia.jpg",
+    "https://commons.wikimedia.org/wiki/File:Bandung_Cathedral_03.jpg"
+  ],
+  "notes": "Built on the OpenStreetMap footprint aligned with its WNW-ESE nave axis. No official metric spire height was found on opened sources, so heights (about 15.5 m nave walls, 21.5 m nave ridge, 36.5 m west spire tip) and colors are estimated from Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          -6.914915,
+          107.6104915
+        ],
+        [
+          -6.914942,
+          107.6108716
+        ],
+        [
+          -6.9148836,
+          107.6108761
+        ],
+        [
+          -6.9148611,
+          107.6109213
+        ],
+        [
+          -6.9148162,
+          107.6109259
+        ],
+        [
+          -6.9147848,
+          107.6109032
+        ],
+        [
+          -6.9147758,
+          107.6107856
+        ],
+        [
+          -6.9147309,
+          107.6107856
+        ],
+        [
+          -6.9147039,
+          107.6104463
+        ],
+        [
+          -6.9148611,
+          107.6104327
+        ],
+        [
+          -6.9148656,
+          107.610496
+        ]
+      ],
+      "top": 9.5,
+      "wall": "#ece8df",
+      "roofColor": "#5b5f64",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9148616,
+          107.6105052
+        ],
+        [
+          -6.9148834,
+          107.6108122
+        ],
+        [
+          -6.9147848,
+          107.6108193
+        ],
+        [
+          -6.914763,
+          107.6105123
+        ]
+      ],
+      "top": 15.5,
+      "wall": "#ece8df",
+      "roofColor": "#5b5f64",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9148641,
+          107.6105023
+        ],
+        [
+          -6.9148862,
+          107.6108147
+        ],
+        [
+          -6.9147823,
+          107.6108222
+        ],
+        [
+          -6.9147601,
+          107.6105098
+        ]
+      ],
+      "base": 15.5,
+      "top": 21.5,
+      "roof": "gable",
+      "roofHeight": 6,
+      "ridge": "long",
+      "wall": "#ece8df",
+      "roofColor": "#5b5f64",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.9149151,
+          107.6106828
+        ],
+        [
+          -6.9149209,
+          107.6107641
+        ],
+        [
+          -6.9147409,
+          107.610777
+        ],
+        [
+          -6.9147351,
+          107.6106958
+        ]
+      ],
+      "top": 14.5,
+      "wall": "#ece8df",
+      "roofColor": "#5b5f64",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9149176,
+          107.6106799
+        ],
+        [
+          -6.9149237,
+          107.6107666
+        ],
+        [
+          -6.9147384,
+          107.6107799
+        ],
+        [
+          -6.9147323,
+          107.6106933
+        ]
+      ],
+      "base": 14.5,
+      "top": 19.5,
+      "roof": "gable",
+      "roofHeight": 5,
+      "ridge": "short",
+      "wall": "#ece8df",
+      "roofColor": "#5b5f64",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.9148771,
+          107.6108126
+        ],
+        [
+          -6.9148841,
+          107.6109119
+        ],
+        [
+          -6.9147981,
+          107.6109181
+        ],
+        [
+          -6.9147911,
+          107.6108188
+        ]
+      ],
+      "top": 13.5,
+      "wall": "#ece8df",
+      "roofColor": "#5b5f64",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9148798,
+          107.6108125
+        ],
+        [
+          -6.914887,
+          107.6109135
+        ],
+        [
+          -6.9147956,
+          107.6109201
+        ],
+        [
+          -6.9147884,
+          107.610819
+        ]
+      ],
+      "base": 13.5,
+      "top": 17.8,
+      "roof": "pointed",
+      "roofHeight": 4.3,
+      "wall": "#5b5f64",
+      "roofColor": "#5b5f64",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.9148433,
+          107.6104385
+        ],
+        [
+          -6.9148484,
+          107.6105107
+        ],
+        [
+          -6.9147768,
+          107.6105159
+        ],
+        [
+          -6.9147716,
+          107.6104437
+        ]
+      ],
+      "top": 23.5,
+      "wall": "#ece8df",
+      "roofColor": "#e2ddd2",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9148367,
+          107.6104463
+        ],
+        [
+          -6.9148408,
+          107.610504
+        ],
+        [
+          -6.9147834,
+          107.6105082
+        ],
+        [
+          -6.9147793,
+          107.6104504
+        ]
+      ],
+      "base": 23.5,
+      "top": 27.5,
+      "wall": "#e2ddd2",
+      "roofColor": "#5b5f64",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.914835,
+          107.6104482
+        ],
+        [
+          -6.9148388,
+          107.6105023
+        ],
+        [
+          -6.9147851,
+          107.6105062
+        ],
+        [
+          -6.9147812,
+          107.6104521
+        ]
+      ],
+      "base": 27.5,
+      "top": 36.5,
+      "roof": "pointed",
+      "roofHeight": 9,
+      "wall": "#5b5f64",
+      "roofColor": "#5b5f64",
+      "windows": "none"
+    }
+  ]
+}

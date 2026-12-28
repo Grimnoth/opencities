@@ -1,0 +1,137 @@
+{
+ "id": "w1097790143",
+ "name": "House by Brända Tomten",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097790143",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3249469,
+     18.0732904
+    ],
+    [
+     59.3249379,
+     18.0730791
+    ],
+    [
+     59.3248705,
+     18.0730615
+    ],
+    [
+     59.3248615,
+     18.0732992
+    ]
+   ],
+   "top": 20.4,
+   "roof": "gable",
+   "roofHeight": 2.9,
+   "wall": "#c9b9a4",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3249376,
+     18.07308
+    ],
+    [
+     59.3249381,
+     18.0730732
+    ],
+    [
+     59.3248711,
+     18.0730556
+    ],
+    [
+     59.3248706,
+     18.0730624
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#d9cebb",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3249022,
+     18.0731213
+    ],
+    [
+     59.3248947,
+     18.0731202
+    ],
+    [
+     59.3248937,
+     18.0731465
+    ],
+    [
+     59.3249012,
+     18.0731476
+    ]
+   ],
+   "base": 18.66,
+   "top": 21.5,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248986,
+     18.0732163
+    ],
+    [
+     59.3248911,
+     18.0732152
+    ],
+    [
+     59.3248901,
+     18.0732416
+    ],
+    [
+     59.3248976,
+     18.0732427
+    ]
+   ],
+   "base": 18.66,
+   "top": 21.5,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3249108,
+     18.073073
+    ],
+    [
+     59.3249111,
+     18.0730686
+    ],
+    [
+     59.3248977,
+     18.0730651
+    ],
+    [
+     59.3248974,
+     18.0730695
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

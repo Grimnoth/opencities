@@ -1,0 +1,93 @@
+{
+ "id": "w712667226",
+ "name": "Wegagen Bank Headquarters",
+ "by": "yonas-g",
+ "facts": {
+  "height": {
+   "value": 107,
+   "source": "https://en.wikipedia.org/wiki/Wegagen_Bank_Headquarters",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/712667226",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "The tower's place on its lot is from satellite heights. The podium's height and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     9.0118161,
+     38.7559381
+    ],
+    [
+     9.0118029,
+     38.7562278
+    ],
+    [
+     9.0112498,
+     38.7562019
+    ],
+    [
+     9.011263,
+     38.7559122
+    ]
+   ],
+   "top": 20,
+   "windows": "bands",
+   "wall": "#c5bfb2",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     9.0113598,
+     38.7559209
+    ],
+    [
+     9.0113478,
+     38.756189
+    ],
+    [
+     9.0117965,
+     38.7562096
+    ],
+    [
+     9.0118085,
+     38.7559415
+    ]
+   ],
+   "base": 20,
+   "top": 101,
+   "windows": "glass",
+   "wall": "#6f8796",
+   "roofColor": "#8a9094"
+  },
+  {
+   "outline": [
+    [
+     9.0113855,
+     38.7559494
+    ],
+    [
+     9.011376,
+     38.7561629
+    ],
+    [
+     9.0117708,
+     38.7561811
+    ],
+    [
+     9.0117804,
+     38.7559676
+    ]
+   ],
+   "base": 101,
+   "top": 107,
+   "windows": "none",
+   "wall": "#8d9499",
+   "roofColor": "#8d9499"
+  }
+ ]
+}

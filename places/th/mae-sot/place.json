@@ -1,0 +1,136 @@
+{
+  "id": "th/mae-sot",
+  "name": "Mae Sot",
+  "region": "Tak Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "湄索",
+      "region": "達府"
+    },
+    "es": {
+      "name": "Mae Sot",
+      "region": "Provincia de Tak"
+    },
+    "fr": {
+      "name": "Mae Sot",
+      "region": "Tak"
+    },
+    "ja": {
+      "name": "メーソート",
+      "region": "ターク県"
+    },
+    "de": {
+      "name": "Mae Sot",
+      "region": "Tak (Provinz)"
+    },
+    "ko": {
+      "name": "매솟",
+      "region": "딱주"
+    },
+    "ru": {
+      "name": "Мае Сот",
+      "region": "Так"
+    },
+    "th": {
+      "name": "เทศบาลนครแม่สอด",
+      "region": "จังหวัดตาก"
+    }
+  },
+  "kind": "city",
+  "center": [
+    16.704,
+    98.545
+  ],
+  "reach": 5000,
+  "population": 41424,
+  "populationSource": "https://www.openstreetmap.org/relation/20032243",
+  "qualifies": "Mae Sot has about 41,424 people.",
+  "osm": "relation/20032243",
+  "wikidata": "Q1015445",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1206,
+    "drawn": 1206,
+    "recorded": 0,
+    "floors": 2,
+    "guessed": 1204,
+    "sections": 6,
+    "bridges": 11,
+    "trees": 45305,
+    "mappedTrees": 15,
+    "joined": 52354,
+    "blocks": 30265
+  },
+  "relief": 46,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      16.7165,
+      98.5662
+    ],
+    "facing": 330,
+    "distance": 150,
+    "rise": 0.27,
+    "lookUp": 8
+  },
+  "walk": {
+    "at": [
+      16.71612,
+      98.56635
+    ],
+    "facing": 330,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w301651245","name":"Wat Chumphon Khiri","wikidata":"Q1713333","names":{"de":"Wat Chumphon Khiri","th":"วัดชุมพลคีรี"}},
+    {"id":"w548042728","name":"Wat Mani Phraison","wikidata":"Q66619449","names":{"de":"Wat Mani Phraison","th":"วัดมณีไพรสณฑ์"}},
+    {"id":"w1475018093","name":"Wat Thai Watthanaram","wikidata":"Q1493423","also":["w1475018094","w1475018095"],"names":{"de":"Wat Thai Watthanaram","th":"วัดไทยวัฒนาราม"}},
+    {"id":"w376356988","name":"Rim Moei Market"},
+    {"id":"w1560879036","name":"Friendship Bridge","wikidata":"Q60658309","names":{"zh":"泰緬友誼大橋","th":"สะพานมิตรภาพ"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    }
+  ],
+  "private": ["w733165545"]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "r1918",
+  "name": "Castello Sforzesco",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 70,
+      "source": "https://www.lombardiabeniculturali.it/architetture/schede/LMD80-00374/",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "To the top of the Filarete Tower over the gate. The shape is a model."
+}

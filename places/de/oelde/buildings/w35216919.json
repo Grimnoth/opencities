@@ -4,9 +4,10 @@
  "by": "LordV1st",
  "shapeSources": [
   "https://www.vier-jahreszeiten-park.de/de/kindermuseum-klipp-klapp/",
-  "https://www.openstreetmap.org/way/35216919"
+  "https://www.openstreetmap.org/way/35216919",
+  "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/"
  ],
- "notes": "No published height was found, so none is given as a fact. The glass house is measured in the photo on the park's site, about 2.8 m to the eaves and 5.6 m to the ridge. The state survey's 4 m lies between the two.",
+ "notes": "No published height was found, so none is given as a fact. The ridge (8 m) and the eaves (3.9 m) follow the state's 3D model (LoD2), counted from the average ground. The frames are drawn after the photo on the park's site.",
  "sections": [
   {
    "outline": [
@@ -27,7 +28,7 @@
      8.1433947
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#7f979f",
    "windows": "glass"
   },
@@ -50,7 +51,7 @@
      8.1433936
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -73,7 +74,7 @@
      8.1433989
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -96,7 +97,7 @@
      8.1434037
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -119,7 +120,7 @@
      8.1434089
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -142,7 +143,7 @@
      8.1434142
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -165,7 +166,7 @@
      8.1434194
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -188,7 +189,7 @@
      8.1434251
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -211,7 +212,7 @@
      8.1434299
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -234,7 +235,7 @@
      8.1434351
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -257,7 +258,7 @@
      8.1434404
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -280,7 +281,7 @@
      8.1434456
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -303,7 +304,7 @@
      8.1434513
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -326,7 +327,7 @@
      8.1434561
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -349,7 +350,7 @@
      8.1434613
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -372,7 +373,7 @@
      8.1434666
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -395,7 +396,7 @@
      8.1434722
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -418,7 +419,7 @@
      8.1434775
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -441,7 +442,7 @@
      8.1434824
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -464,7 +465,7 @@
      8.1434879
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -487,7 +488,7 @@
      8.1434929
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -510,7 +511,7 @@
      8.1434981
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -533,7 +534,7 @@
      8.1435037
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -556,7 +557,7 @@
      8.1435086
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -579,7 +580,7 @@
      8.1435138
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -602,7 +603,7 @@
      8.1435191
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -625,7 +626,7 @@
      8.1435246
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -648,7 +649,7 @@
      8.1435299
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -671,7 +672,7 @@
      8.1435348
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -694,7 +695,7 @@
      8.14354
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -717,8 +718,8 @@
      8.1433936
     ]
    ],
-   "base": 1.75,
-   "top": 1.85,
+   "base": 2.48,
+   "top": 2.63,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -741,8 +742,8 @@
      8.1433931
     ]
    ],
-   "base": 2.6,
-   "top": 2.75,
+   "base": 3.69,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -765,7 +766,7 @@
      8.1434887
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -788,7 +789,7 @@
      8.143494
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -811,7 +812,7 @@
      8.1434989
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -834,7 +835,7 @@
      8.1435044
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -857,7 +858,7 @@
      8.1435094
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -880,7 +881,7 @@
      8.1435146
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -903,7 +904,7 @@
      8.1435202
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -926,7 +927,7 @@
      8.1435254
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -949,7 +950,7 @@
      8.1435306
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -972,7 +973,7 @@
      8.1435356
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -995,7 +996,7 @@
      8.1435411
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1018,7 +1019,7 @@
      8.1435464
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1041,7 +1042,7 @@
      8.1435516
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1064,7 +1065,7 @@
      8.1435568
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1087,7 +1088,7 @@
      8.1435618
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1110,7 +1111,7 @@
      8.1435673
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1133,7 +1134,7 @@
      8.1435726
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1156,7 +1157,7 @@
      8.1435778
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1179,7 +1180,7 @@
      8.143583
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1202,7 +1203,7 @@
      8.143588
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1225,7 +1226,7 @@
      8.1435935
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1248,7 +1249,7 @@
      8.1435988
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1271,7 +1272,7 @@
      8.143604
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1294,7 +1295,7 @@
      8.1436092
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1317,7 +1318,7 @@
      8.1436142
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1340,7 +1341,7 @@
      8.1436197
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1363,7 +1364,7 @@
      8.143625
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1386,7 +1387,7 @@
      8.1436302
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1409,7 +1410,7 @@
      8.1436351
     ]
    ],
-   "top": 2.75,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1432,8 +1433,8 @@
      8.1434887
     ]
    ],
-   "base": 1.75,
-   "top": 1.85,
+   "base": 2.48,
+   "top": 2.63,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1456,8 +1457,8 @@
      8.1434887
     ]
    ],
-   "base": 2.6,
-   "top": 2.75,
+   "base": 3.69,
+   "top": 3.9,
    "wall": "#dfe4e5",
    "windows": "none"
   },
@@ -1480,13 +1481,13 @@
      8.1433899
     ]
    ],
-   "base": 2.75,
-   "top": 5.6,
+   "base": 3.9,
+   "top": 7.95,
    "wall": "#a9c0c9",
    "windows": "none",
    "roof": "gable",
    "ridge": "long",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#a9c0c9"
   },
   {
@@ -1508,13 +1509,13 @@
      8.1433892
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1536,13 +1537,13 @@
      8.1433962
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1564,13 +1565,13 @@
      8.1434032
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1592,13 +1593,13 @@
      8.1434102
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1620,13 +1621,13 @@
      8.1434172
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1648,13 +1649,13 @@
      8.1434242
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1676,13 +1677,13 @@
      8.1434311
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1704,13 +1705,13 @@
      8.1434381
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1732,13 +1733,13 @@
      8.1434451
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1760,13 +1761,13 @@
      8.1434521
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1788,13 +1789,13 @@
      8.1434591
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1816,13 +1817,13 @@
      8.1434661
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1844,13 +1845,13 @@
      8.1434731
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1872,13 +1873,13 @@
      8.1434801
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1900,13 +1901,13 @@
      8.143487
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1928,13 +1929,13 @@
      8.143494
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1956,13 +1957,13 @@
      8.143501
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -1984,13 +1985,13 @@
      8.143508
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -2012,13 +2013,13 @@
      8.143515
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -2040,13 +2041,13 @@
      8.143522
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -2068,13 +2069,13 @@
      8.143529
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   },
   {
@@ -2096,13 +2097,13 @@
      8.1435359
     ]
    ],
-   "base": 2.75,
-   "top": 5.67,
+   "base": 3.9,
+   "top": 8.05,
    "wall": "#dfe4e5",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 2.8499999999999996,
+   "roofHeight": 4.05,
    "roofColor": "#dfe4e5"
   }
  ]

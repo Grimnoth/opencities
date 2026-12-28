@@ -1,0 +1,240 @@
+{
+  "id": "gb/bournemouth-and-poole",
+  "name": "Bournemouth and Poole",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "伯恩茅斯和普尔",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Bournemouth y Poole",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Bournemouth et Poole",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ボーンマスとプール",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Bournemouth und Poole",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Bournemouth e Poole",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Bournemouth e Poole",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "본머스와 풀",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "Bournemouth and Poole",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Bournemouth i Poole",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Борнмут и Пул",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "בורנמות' ופול",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Bournemouth ja Poole",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "بورنموث وبول",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Bournemouth dan Poole",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Bournemouth ve Poole",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Bournemouth và Poole",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Bournemouth and Poole",
+      "region": "England"
+    },
+    "th": {
+      "name": "Bournemouth and Poole",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.712,
+    -1.92
+  ],
+  "reach": 6000,
+  "population": 337000,
+  "populationSource": "https://www.citypopulation.de/en/uk/southwestengland/",
+  "qualifies": "Bournemouth and Poole had about 337,000 people together at the 2021 census.",
+  "osm": "relation/130884",
+  "wikidata": "Q170478",
+  "style": "london",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "photoSpots": {
+    "near": [
+      50.7185,
+      -1.8775
+    ],
+    "mid": [
+      50.714,
+      -1.987
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 62755,
+    "drawn": 44200,
+    "recorded": 43662,
+    "floors": 159,
+    "guessed": 379,
+    "sections": 18754,
+    "bridges": 139,
+    "trees": 107326,
+    "mappedTrees": 78311,
+    "joined": 18555,
+    "blocks": 10907
+  },
+  "relief": 68,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w74859161",
+      "name": "Bournemouth Pier",
+      "names": {}
+    },
+    {
+      "id": "w119347194",
+      "name": "Russell-Cotes Art Gallery & Museum",
+      "names": {
+        "es": "Museo y Galería de Arte Russell-Cotes",
+        "fr": "Russell-Cotes Art Gallery & Museum",
+        "ja": "ラッセルコーツ美術館＆博物館",
+        "pt": "Russell-Cotes Art Gallery & Museum",
+        "it": "Museo Russell-Cotes",
+        "ko": "러셀 코츠 미술관",
+        "ru": "Художественная галерея и музей Рассел-Котс"
+      }
+    },
+    {
+      "id": "w25555497",
+      "name": "Boscombe Pier"
+    },
+    {
+      "id": "w354954267",
+      "name": "Custom House",
+      "names": {}
+    },
+    {
+      "id": "w122219687",
+      "name": "Brownsea Castle",
+      "names": {
+        "fr": "Château de Brownsea",
+        "de": "Brownsea Castle",
+        "pt": "Castelo de Brownsea",
+        "ru": "Замок Браунси",
+        "tr": "Brownsea Kalesi"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      50.715,
+      -1.8751
+    ],
+    "facing": 330,
+    "distance": 520,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      50.7164,
+      -1.8758
+    ],
+    "facing": 164
+  },
+  "private": [
+    "w244745278",
+    "w244754002",
+    "w280800218",
+    "w284435600",
+    "w819178409",
+    "w1064863795",
+    "w1082542665",
+    "w1115988265",
+    "w1490535708",
+    "w1490535709",
+    "w1219290208",
+    "w1457463285",
+    "w245222562",
+    "w122272786",
+    "w309404434",
+    "w243026075",
+    "w225349264",
+    "w245282336",
+    "w245283593",
+    "w1299018337",
+    "w354964716",
+    "w1354423947",
+    "w437425870",
+    "w1380033921",
+    "w761753180",
+    "w409443289",
+    "w122219682"
+  ]
+}

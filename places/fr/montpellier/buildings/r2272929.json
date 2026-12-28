@@ -1,0 +1,100 @@
+{
+ "id": "r2272929",
+ "name": "Institut des Formations et des Écoles",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 8.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6233581, 3.8574538],
+    [43.6231065, 3.8577019],
+    [43.6234389, 3.8583222],
+    [43.6234524, 3.8583098],
+    [43.6234748, 3.8583595],
+    [43.6234659, 3.8583719],
+    [43.6235243, 3.8584835],
+    [43.6237354, 3.8582664],
+    [43.6237668, 3.8583222],
+    [43.6239195, 3.858161],
+    [43.6238926, 3.8581051],
+    [43.6240228, 3.8579749],
+    [43.6236051, 3.8571995],
+    [43.6234704, 3.8573359],
+    [43.6234838, 3.8573607],
+    [43.6235737, 3.8575158],
+    [43.6238027, 3.8579438],
+    [43.6235692, 3.8581796],
+    [43.6233401, 3.8577515],
+    [43.6235737, 3.8575158],
+    [43.6234838, 3.8573607],
+    [43.6233715, 3.8574786]
+   ],
+   "top": 6.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6238128, 3.8581845],
+    [43.623792, 3.8580405],
+    [43.6236768, 3.8581579],
+    [43.6237722, 3.8582259]
+   ],
+   "top": 8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6237669, 3.8583193],
+    [43.6238785, 3.8582037],
+    [43.6238128, 3.8581845],
+    [43.6237722, 3.8582259]
+   ],
+   "top": 7.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6237669, 3.8583193],
+    [43.6237722, 3.8582259],
+    [43.6236768, 3.8581579]
+   ],
+   "top": 7.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6238804, 3.8582018],
+    [43.623792, 3.8580405],
+    [43.6238128, 3.8581845]
+   ],
+   "top": 7.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6233157, 3.8577812],
+    [43.6232862, 3.8577271],
+    [43.6232545, 3.8577599],
+    [43.623284, 3.857814]
+   ],
+   "top": 8.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

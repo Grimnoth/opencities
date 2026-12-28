@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-26","timeZone":"Europe/Berlin","raised":{},"buried":[],"shops":[
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-27","timeZone":"Europe/Berlin","raised":{},"buried":[],"shops":[
 {"id":"n11003226564","name":"SØR","kind":"clothes","at":[51.82531,8.14358],"address":"2 Lange Straße"},
 {"id":"n11003226571","name":"Westfalen Tankstelle Frank Lemke","kind":"convenience","at":[51.81169,8.13361],"address":"110 In der Geist","hours":"24/7"},
 {"id":"n11250595355","name":"Kochwerkstatt","kind":"restaurant","at":[51.83636,8.14554],"cuisine":"burger;regional","checked":"2026-09-28"},

@@ -1,0 +1,74 @@
+{
+ "id": "w173586104",
+ "name": "Energy Recovery Facility chimney",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 75,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Sheffield",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/173586104",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The chimney of the energy recovery facility. The laser scan of March 2021 shows its top 76 m above the ground, and a published list gives 75 m. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3871007,
+     -1.4508294
+    ],
+    [
+     53.387114,
+     -1.4508362
+    ],
+    [
+     53.3871235,
+     -1.4508533
+    ],
+    [
+     53.3871267,
+     -1.4508761
+    ],
+    [
+     53.3871227,
+     -1.4508984
+    ],
+    [
+     53.3871125,
+     -1.4509144
+    ],
+    [
+     53.3870989,
+     -1.4509197
+    ],
+    [
+     53.3870855,
+     -1.4509129
+    ],
+    [
+     53.387076,
+     -1.4508959
+    ],
+    [
+     53.3870728,
+     -1.4508731
+    ],
+    [
+     53.3870769,
+     -1.4508507
+    ],
+    [
+     53.3870871,
+     -1.4508347
+    ]
+   ],
+   "top": 75,
+   "wall": "#c4cacc",
+   "windows": "none"
+  }
+ ]
+}

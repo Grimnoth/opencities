@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { Vector2 } from "three";
-import { chainsOf, colorOf, intervalOf, layRails, netOf } from "../src/builder/trains.mjs";
+import { chainsOf, colorOf, cutFree, intervalOf, layRails, netOf } from "../src/builder/trains.mjs";
 import { checkRails } from "../src/check.mjs";
 import { gatesOf } from "../src/engine/gates.ts";
 import { buildRails, lineOf } from "../src/engine/rails.ts";
@@ -26,6 +26,10 @@ test("tracks lie on the ground, and a place without any above it has no file", (
   assert.ok(highest(lay([way(1, rail, [[-900, 0], [900, 0]])])) < 0.5);
   assert.equal(lay([way(1, { ...rail, tunnel: "yes" }, [[-900, 0], [900, 0]])]), null);
   assert.equal(lay([]), null);
+});
+test("a train on a railway for tourists is slow, unless the map says how fast it goes", () => {
+  const tour = { railway: "rail", usage: "tourism" }, speed = (tags) => lay([way(1, tags, [[-900, 0, 1], [900, 0, 2]])], [line({ name: "Beach Train" }, [1], [])]).routes[0].speed;
+  assert.deepEqual([{ railway: "rail" }, tour, { ...tour, maxspeed: "50" }].map(speed), [24, 9, 13.9]);
 });
 test("a bridge clears the road it crosses, and the tracks climb to it no faster than a train can", () => {
   const net = netOf([way(1, rail, [[-900, 0, 1], [-20, 0, 2]]), way(2, { ...rail, bridge: "yes", layer: "1" }, [[-20, 0, 2], [20, 0, 3]]), way(3, rail, [[20, 0, 3], [900, 0, 4]])], ({ lat, lon }) => [lon * M, lat * M], reach);
@@ -60,6 +64,18 @@ test("a railway without a line on the map gets a train each way, for passengers 
   assert.ok(looks(lay(track)).includes("wagon"));
   assert.ok(!looks(lay(track, [], [{ ...stop(5, 0), tags: { railway: "station" } }])).includes("wagon"));
   assert.equal(lay([way(1, { railway: "rail", service: "yard" }, [[-1700, 0], [1700, 0]])]).trips.length, 0);
+});
+test("a platform is cut back from the tracks along its whole side, and falls in two around one", () => {
+  const ring = [[0, 0], [100, 0], [100, 10], [0, 10]], sizes = (ways) => cutFree(ring, ways, 1.7).map((r) => [0, 1].map((k) => [Math.min(...r.map((p) => p[k])), Math.max(...r.map((p) => p[k]))].map(Math.round)));
+  assert.deepEqual(sizes([]), [[[0, 100], [0, 10]]]);
+  assert.deepEqual(sizes([[-20, 0, 50, 0], [50, 0, 120, 0]]), [[[0, 100], [2, 10]]]);
+  assert.deepEqual(sizes([[-20, 5, 50, 5], [50, 5, 120, 5]]).sort((a, b) => a[1][0] - b[1][0]), [[[0, 100], [0, 3]], [[0, 100], [7, 10]]]);
+  assert.deepEqual(sizes([[-20, 1.8, 120, 1.8], [-20, 5.5, 120, 5.5], [-20, 9, 120, 9]]), [], "nothing is left that is too narrow to stand on");
+});
+test("a platform that the map draws over a track is kept, with room for the trains", () => {
+  const stand = way(7, { railway: "platform" }, [[-60, 0.5], [60, 0.5], [60, 8], [-60, 8], [-60, 0.5]]), rails = layRails([[way(1, rail, [[-900, 0], [900, 0]])], [], [], [stand], []], { center, reach }, scene());
+  assert.equal(rails.platforms.length, 1);
+  assert.ok(lineOf(rails.platforms[0]).every((p) => -p.z > 1.6 && Math.abs(p.y - 1.1) < 0.11), `${JSON.stringify(lineOf(rails.platforms[0]))}`);
 });
 test("light rail in a street is left out, because cars drive there", () => {
   const tram = { ...rail, railway: "light_rail" };

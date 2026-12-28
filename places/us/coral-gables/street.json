@@ -1,0 +1,4709 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-27",
+  "timeZone": "America/New_York",
+  "raised": {},
+  "buried": [
+    "w1561093511"
+  ],
+  "shops": [
+    {
+      "id": "n10138470850",
+      "name": "GROU Coffee + Cowork",
+      "kind": "cafe",
+      "at": [
+        25.7334,
+        -80.26042
+      ],
+      "cuisine": "coffee_shop",
+      "address": "4100 Salzedo Street",
+      "website": "https://groucommunity.com/"
+    },
+    {
+      "id": "n10138489986",
+      "name": "Sushi Garage Cocowalk",
+      "kind": "restaurant",
+      "at": [
+        25.72851,
+        -80.24187
+      ],
+      "cuisine": "sushi",
+      "address": "3015 Grand Avenue",
+      "website": "https://www.sushigarage.com/"
+    },
+    {
+      "id": "n10140097876",
+      "name": "Shadow Wagyu",
+      "kind": "restaurant",
+      "at": [
+        25.72863,
+        -80.26204
+      ],
+      "address": "4702 Southwest 42nd Avenue",
+      "website": "https://shadowwagyu.com/"
+    },
+    {
+      "id": "n10216469147",
+      "name": "P.Pole Pizza",
+      "kind": "restaurant",
+      "at": [
+        25.74972,
+        -80.2643
+      ],
+      "cuisine": "pizza",
+      "address": "279 Miracle Mile",
+      "website": "https://ppolepizza.com/",
+      "hours": "Su-Mo 11:00-22:00; We-Sa 10:00-23:00"
+    },
+    {
+      "id": "n10847051464",
+      "name": "Orno Miami",
+      "kind": "restaurant",
+      "at": [
+        25.71267,
+        -80.27871
+      ],
+      "address": "1350 South Dixie Highway",
+      "website": "https://ornomiami.com/"
+    },
+    {
+      "id": "n10883200279",
+      "name": "World of Smoke & Vape",
+      "kind": "e-cigarette",
+      "at": [
+        25.73349,
+        -80.28675
+      ],
+      "address": "4024 Southwest 57th Avenue",
+      "website": "https://www.worldofsmokenvape.com/locations/south-miami/",
+      "hours": "Mo-Fr 08:00-22:00; Sa 09:00-22:00; Su 09:00-20:00"
+    },
+    {
+      "id": "n11163206122",
+      "name": "Cricket Wireless",
+      "kind": "mobile_phone",
+      "at": [
+        25.76359,
+        -80.2956
+      ]
+    },
+    {
+      "id": "n11163206124",
+      "name": "Siboney",
+      "kind": "nightclub",
+      "at": [
+        25.76356,
+        -80.294
+      ],
+      "address": "6051 Southwest 8th Street",
+      "level": "0",
+      "checked": "2025-08-06"
+    },
+    {
+      "id": "n11163206128",
+      "name": "Westar Mart",
+      "kind": "convenience",
+      "at": [
+        25.76349,
+        -80.30021
+      ]
+    },
+    {
+      "id": "n11303556261",
+      "name": "Tesla Coral Gables",
+      "kind": "car",
+      "at": [
+        25.73525,
+        -80.25686
+      ],
+      "hours": "Mo-Fr 10:00-20:00; Sa 09:00-19:00; Su 12:00-18:00"
+    },
+    {
+      "id": "n11307728783",
+      "name": "Sushi by Scratch Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.72502,
+        -80.24527
+      ],
+      "cuisine": "sushi",
+      "address": "3540 Main Highway",
+      "website": "https://www.exploretock.com/sushi-by-scratch-restaurants-miami/",
+      "hours": "Mo-Su 17:00-23:00"
+    },
+    {
+      "id": "n11600360544",
+      "name": "Trader Joe's",
+      "kind": "supermarket",
+      "at": [
+        25.72937,
+        -80.25825
+      ],
+      "address": "211 South Dixie Highway",
+      "website": "https://locations.traderjoes.com/fl/coral-gables/781/",
+      "hours": "Mo-Su 08:00-21:00"
+    },
+    {
+      "id": "n11600360545",
+      "name": "Aldi",
+      "kind": "supermarket",
+      "at": [
+        25.73176,
+        -80.25409
+      ],
+      "address": "3750 South Dixie Highway",
+      "website": "https://stores.aldi.us/fl/miami/3750-s-dixie-hwy",
+      "hours": "Mo-Su 08:30-20:30"
+    },
+    {
+      "id": "n11600360546",
+      "name": "Sprouts Farmers Market",
+      "kind": "supermarket",
+      "at": [
+        25.74004,
+        -80.23999
+      ],
+      "address": "2750 Southwest 27th Terrace",
+      "website": "https://www.sprouts.com/store/fl/coconut-grove/miami-27th-ave/",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n11762117767",
+      "name": "Watches World LLC",
+      "kind": "jewelry",
+      "at": [
+        25.73692,
+        -80.23708
+      ],
+      "address": "2937 Southwest 27th Avenue",
+      "website": "https://www.watchesworld.com/",
+      "hours": "Mo-Su 10:00-20:00"
+    },
+    {
+      "id": "n11782881537",
+      "name": "Belleza Femenina",
+      "kind": "clothes",
+      "at": [
+        25.76303,
+        -80.29664
+      ],
+      "address": "6224 Southwest 8th Street",
+      "website": "https://bfshapewear.com/",
+      "hours": "Mo-Fr 09:00-19:00, Sa 09:00-18:00"
+    },
+    {
+      "id": "n11922704532",
+      "name": "Tap 42 Craft Kitchen & Bar - Coral Gables",
+      "kind": "bar",
+      "at": [
+        25.7512,
+        -80.261
+      ],
+      "address": "301 Giralda Avenue",
+      "website": "https://tap42.com/locations/coral-gables/",
+      "level": "0"
+    },
+    {
+      "id": "n12035679430",
+      "name": "Target",
+      "kind": "department_store",
+      "at": [
+        25.74043,
+        -80.2383
+      ],
+      "address": "2750 Southwest 27th Terrace",
+      "website": "https://www.target.com/sl/miami-grove-central/3322",
+      "hours": "08:00-22:00"
+    },
+    {
+      "id": "n12058198663",
+      "name": "Mattress Firm",
+      "kind": "bed",
+      "at": [
+        25.71432,
+        -80.27594
+      ],
+      "address": "1204 South Dixie Highway",
+      "website": "https://www.mattressfirm.com/en-us/stores/fl/coral-gables/052100/"
+    },
+    {
+      "id": "n12058198666",
+      "name": "PetSmart",
+      "kind": "pet",
+      "at": [
+        25.75041,
+        -80.25001
+      ],
+      "address": "3301 Southwest 22nd Street",
+      "website": "https://www.petsmart.com/stores/us/fl/coral-gables-store1411.html",
+      "hours": "Mo-Sa 09:00-21:00; Su 10:00-19:00"
+    },
+    {
+      "id": "n12058198667",
+      "name": "Mattress Firm",
+      "kind": "bed",
+      "at": [
+        25.75042,
+        -80.24969
+      ],
+      "address": "3301 SouthWest 22nd Street",
+      "website": "https://www.mattressfirm.com/en-us/stores/fl/miami/052109/"
+    },
+    {
+      "id": "n12058235569",
+      "name": "Chipotle",
+      "kind": "fast_food",
+      "at": [
+        25.77272,
+        -80.26397
+      ],
+      "cuisine": "mexican",
+      "address": "110 Northwest 42nd Avenue",
+      "website": "https://locations.chipotle.com/fl/miami/110-nw-42nd-ave"
+    },
+    {
+      "id": "n12075008819",
+      "name": "University of Miami Campus Store",
+      "kind": "books",
+      "at": [
+        25.71999,
+        -80.27778
+      ],
+      "address": "1306 Stanford Drive"
+    },
+    {
+      "id": "n12081878452",
+      "name": "The UPS Store",
+      "kind": "copyshop",
+      "at": [
+        25.71755,
+        -80.27719
+      ],
+      "address": "1211 Walsh Avenue",
+      "hours": "Mo-Fr 09:00-16:00; Sa-Su 10:00-15:00"
+    },
+    {
+      "id": "n12081906772",
+      "name": "Smoothie King",
+      "kind": "fast_food",
+      "at": [
+        25.71843,
+        -80.27766
+      ],
+      "cuisine": "juice",
+      "address": "1280 Stanford Drive",
+      "website": "https://smoothieking.com/",
+      "hours": "Mo-Fr 09:00-19:00; Sa 10:00-24:00; Su 00:00-06:00, 10:00-18:00"
+    },
+    {
+      "id": "n12081906811",
+      "name": "Golden Touch Barbershop & Salon",
+      "kind": "hairdresser",
+      "at": [
+        25.71806,
+        -80.27725
+      ],
+      "address": "1211 Walsh Avenue",
+      "hours": "Mo-Fr 11:00-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12081906813",
+      "name": "Fuku",
+      "kind": "restaurant",
+      "at": [
+        25.71795,
+        -80.2773
+      ],
+      "cuisine": "chicken"
+    },
+    {
+      "id": "n12134185043",
+      "name": "Archivist Cafe",
+      "kind": "cafe",
+      "at": [
+        25.72088,
+        -80.27875
+      ],
+      "website": "https://dineoncampus.com/miami",
+      "hours": "Mo-Th 07:00-19:00; Fr 07:00-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134185044",
+      "name": "Peet's Coffee",
+      "kind": "cafe",
+      "at": [
+        25.72089,
+        -80.27876
+      ],
+      "cuisine": "coffee_shop"
+    },
+    {
+      "id": "n12134973671",
+      "name": "Socal Cantina",
+      "kind": "restaurant",
+      "at": [
+        25.71949,
+        -80.27768
+      ],
+      "cuisine": "tex-mex",
+      "address": "1306 Stanford Drive",
+      "website": "https://dineoncampus.com/miami/",
+      "hours": "Mo-Fr 11:00-22:00; Sa-Su 16:00-22:00"
+    },
+    {
+      "id": "n12134973672",
+      "name": "Market NXT",
+      "kind": "convenience",
+      "at": [
+        25.71973,
+        -80.2776
+      ],
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Sa 08:00-24:00, Su 08:00-20:00"
+    },
+    {
+      "id": "n12134973673",
+      "name": "Sushi Maki",
+      "kind": "restaurant",
+      "at": [
+        25.71992,
+        -80.27853
+      ],
+      "cuisine": "sushi",
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Th 10:00-19:00; Fr 10:00-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973674",
+      "name": "Hurricane Food Court",
+      "kind": "food_court",
+      "at": [
+        25.71948,
+        -80.27859
+      ],
+      "address": "1306 Stanford Drive"
+    },
+    {
+      "id": "n12134973675",
+      "name": "Subway",
+      "kind": "fast_food",
+      "at": [
+        25.71971,
+        -80.2784
+      ],
+      "cuisine": "sandwich",
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Fr 10:00-22:00; Sa 11:00-22:00; Su off"
+    },
+    {
+      "id": "n12134973676",
+      "name": "The Halal Shack",
+      "kind": "restaurant",
+      "at": [
+        25.71984,
+        -80.27823
+      ],
+      "cuisine": "middle_eastern",
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Th 10:30-20:00; Fr 10:30-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973677",
+      "name": "Cucina Fresca",
+      "kind": "restaurant",
+      "at": [
+        25.71975,
+        -80.27823
+      ],
+      "cuisine": "italian",
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Th 11:00-18:00; Fr 11:00-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973678",
+      "name": "Pollo Tropical",
+      "kind": "fast_food",
+      "at": [
+        25.71986,
+        -80.27847
+      ],
+      "cuisine": "chicken",
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Th 11:00-18:00; Fr 11:00-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973679",
+      "name": "Panda Express",
+      "kind": "fast_food",
+      "at": [
+        25.71981,
+        -80.27834
+      ],
+      "cuisine": "chinese",
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Th 10:30-19:00; Fr 10:30-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973680",
+      "name": "Vicky Cafe",
+      "kind": "bakery",
+      "at": [
+        25.71989,
+        -80.27873
+      ],
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Fr 07:30-17:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973681",
+      "name": "The Corner Deli",
+      "kind": "fast_food",
+      "at": [
+        25.71922,
+        -80.27945
+      ],
+      "cuisine": "sandwich",
+      "address": "1330 Miller Road",
+      "hours": "Mo-Th 11:00-19:00; Fr 11:00-14:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973682",
+      "name": "Instamarket",
+      "kind": "convenience",
+      "at": [
+        25.71922,
+        -80.27931
+      ],
+      "address": "1330 Miller Road",
+      "hours": "24/7"
+    },
+    {
+      "id": "n12134973683",
+      "name": "Rathskeller",
+      "kind": "pub",
+      "at": [
+        25.71922,
+        -80.27961
+      ],
+      "address": "1330 Miller Road",
+      "hours": "Mo-Fr 11:00-20:00; Sa-Su off"
+    },
+    {
+      "id": "n12134973684",
+      "name": "The Market",
+      "kind": "convenience",
+      "at": [
+        25.71971,
+        -80.2781
+      ],
+      "address": "1306 Stanford Drive",
+      "hours": "Mo-Sa 00:00-24:00; Su 09:00-17:00"
+    },
+    {
+      "id": "n12156035531",
+      "name": "Einstein Bros. Bagels",
+      "kind": "fast_food",
+      "at": [
+        25.72034,
+        -80.27971
+      ],
+      "cuisine": "bagel",
+      "address": "1350 Miller Road",
+      "website": "https://einsteinbros.com/"
+    },
+    {
+      "id": "n12158613704",
+      "name": "Half Moon Empanadas",
+      "kind": "restaurant",
+      "at": [
+        25.72015,
+        -80.27641
+      ],
+      "cuisine": "crepe",
+      "address": "5250 University Drive"
+    },
+    {
+      "id": "n12165849880",
+      "name": "Faculty Club",
+      "kind": "fast_food",
+      "at": [
+        25.71957,
+        -80.27864
+      ],
+      "website": "https://dineoncampus.com/miami/faculty-club"
+    },
+    {
+      "id": "n12173260653",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        25.71553,
+        -80.27527
+      ],
+      "address": "1160 South Dixie Highway",
+      "website": "https://www.cvs.com/store-locator/coral-gables-fl-pharmacies/1160-s-dixie-hwy-coral-gables-fl-33146/storeid=4059"
+    },
+    {
+      "id": "n12173836133",
+      "name": "Total Wine",
+      "kind": "alcohol",
+      "at": [
+        25.7404,
+        -80.23883
+      ],
+      "address": "2750 Southwest 27th Terrace",
+      "website": "https://www.totalwine.com/store-info/936",
+      "hours": "Mo-Th 09:00-22:00; Fr-Sa 09:00-23:00; Su 10:00-21:00"
+    },
+    {
+      "id": "n12179541636",
+      "name": "Cosford Cinema",
+      "kind": "theatre",
+      "at": [
+        25.72262,
+        -80.27724
+      ],
+      "website": "https://cosfordcinema.com/"
+    },
+    {
+      "id": "n12285471788",
+      "name": "Bob's Watches",
+      "kind": "watches",
+      "at": [
+        25.7274,
+        -80.24216
+      ],
+      "address": "2980 McFarlane Road",
+      "website": "https://www.bobswatches.com/rolex/miami",
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    {
+      "id": "n12324370062",
+      "name": "The Market at Village",
+      "kind": "convenience",
+      "at": [
+        25.7141,
+        -80.2843
+      ],
+      "address": "1531 Albenga Avenue",
+      "hours": "Mo-Su 11:00-01:00"
+    },
+    {
+      "id": "n1247956549",
+      "name": "Sushi Sake",
+      "kind": "fast_food",
+      "at": [
+        25.74923,
+        -80.25885
+      ],
+      "cuisine": "sushi",
+      "address": "202 Miracle Mile",
+      "website": "https://www.sushisakemiami.com/",
+      "hours": "Mo-Su 11:00-23:00"
+    },
+    {
+      "id": "n12615913146",
+      "name": "L'Artisane",
+      "kind": "bakery",
+      "at": [
+        25.74813,
+        -80.25884
+      ],
+      "address": "2526 Ponce de Leon Boulevard",
+      "website": "https://www.lartisanebakery.com/",
+      "hours": "Mo-Th 07:30-18:00; Fr-Su 07:30-20:00"
+    },
+    {
+      "id": "n12972848902",
+      "name": "DUNDUN’s - Barbershop Coral Gables",
+      "kind": "hairdresser",
+      "at": [
+        25.74853,
+        -80.25428
+      ],
+      "address": "2263 Southwest 37th Avenue",
+      "hours": "Mo-Sa 09:00-18:00"
+    },
+    {
+      "id": "n13148371487",
+      "name": "Freddo",
+      "kind": "ice_cream",
+      "at": [
+        25.75119,
+        -80.25829
+      ],
+      "address": "176 Giralda Avenue"
+    },
+    {
+      "id": "n13148371488",
+      "name": "Calista - Greek Seafood Taverna",
+      "kind": "restaurant",
+      "at": [
+        25.75123,
+        -80.25779
+      ],
+      "cuisine": "greek",
+      "address": "150 Giralda Avenue",
+      "website": "https://www.calistataverna.com/",
+      "hours": "Su-Th 11:45-22:00; Fr,Sa 11:45-22:45"
+    },
+    {
+      "id": "n13228803916",
+      "name": "Baires Grill - Coral Gables",
+      "kind": "restaurant",
+      "at": [
+        25.7502,
+        -80.25846
+      ],
+      "cuisine": "argentinian;steak_house;barbecue",
+      "address": "180 Aragon Avenue",
+      "website": "https://www.bairesgrill.com/",
+      "hours": "Mo-Th 11:30-22:00; Fr 11:30-23:30; Sa 12:00-23:30; Su 12:00-22:00"
+    },
+    {
+      "id": "n13249122869",
+      "name": "Subway",
+      "kind": "fast_food",
+      "at": [
+        25.72596,
+        -80.26282
+      ],
+      "cuisine": "sandwich"
+    },
+    {
+      "id": "n13249122873",
+      "name": "Ferrari",
+      "kind": "car",
+      "at": [
+        25.73469,
+        -80.25884
+      ]
+    },
+    {
+      "id": "n13249122875",
+      "name": "The Check Cashing Store",
+      "kind": "money_lender",
+      "at": [
+        25.72601,
+        -80.26276
+      ]
+    },
+    {
+      "id": "n13249122876",
+      "name": "Porsche",
+      "kind": "car",
+      "at": [
+        25.73467,
+        -80.2591
+      ]
+    },
+    {
+      "id": "n13249122880",
+      "name": "Audi",
+      "kind": "car",
+      "at": [
+        25.73467,
+        -80.25926
+      ]
+    },
+    {
+      "id": "n13249122881",
+      "name": "Circle K",
+      "kind": "convenience",
+      "at": [
+        25.76429,
+        -80.27644
+      ]
+    },
+    {
+      "id": "n13319044935",
+      "name": "Sushi KONG",
+      "kind": "restaurant",
+      "at": [
+        25.74959,
+        -80.24194
+      ],
+      "cuisine": "sushi;asian_fusion;latin_fusion",
+      "address": "3000 Coral Way",
+      "website": "https://www.sushikong.com/",
+      "hours": "Su-Th 12:30-22:00, Fr-Sa 12:30-23:00"
+    },
+    {
+      "id": "n13351871602",
+      "name": "Bayshore Club Bar & Grill",
+      "kind": "restaurant",
+      "at": [
+        25.72869,
+        -80.23419
+      ],
+      "cuisine": "grill",
+      "website": "https://bayshoreclubmiami.com/"
+    },
+    {
+      "id": "n13461561603",
+      "name": "Malakor Thai Isaan",
+      "kind": "restaurant",
+      "at": [
+        25.7495,
+        -80.25641
+      ],
+      "cuisine": "thai",
+      "address": "90 Miracle Mile",
+      "website": "https://malakorthaiisaan.com/",
+      "hours": "Mo-Su 11:30-22:00"
+    },
+    {
+      "id": "n13461561701",
+      "name": "Morton's The Steakhouse",
+      "kind": "restaurant",
+      "at": [
+        25.74987,
+        -80.25844
+      ],
+      "cuisine": "steak_house",
+      "address": "2333 Ponce de Leon Boulevard",
+      "website": "https://mortons.com/",
+      "hours": "Mo-Su 14:00-22:00"
+    },
+    {
+      "id": "n13461562101",
+      "name": "Talavera Cocina Mexicana",
+      "kind": "restaurant",
+      "at": [
+        25.75141,
+        -80.2585
+      ],
+      "cuisine": "mexican",
+      "address": "2299 Ponce de Leon Boulevard",
+      "website": "https://talaveracocinamexicana.com/",
+      "hours": "Mo-Su 12:00-22:00"
+    },
+    {
+      "id": "n13543534535",
+      "name": "Barbershop God is Love",
+      "kind": "hairdresser",
+      "at": [
+        25.74855,
+        -80.25419
+      ],
+      "address": "2263 Southwest 37th Avenue",
+      "website": "https://god-is-love-1995.square.site/",
+      "hours": "Mo,Th,Fr 10:30-20:00; Tu 10:30-17:00; Sa 11:00-19:00",
+      "checked": "2026-02-11"
+    },
+    {
+      "id": "n13574849009",
+      "name": "Navi Coffee & Flowers",
+      "kind": "cafe",
+      "at": [
+        25.72808,
+        -80.2461
+      ],
+      "address": "3213 Grand Avenue",
+      "website": "https://www.navimiami.com/",
+      "hours": "Mo-Su 07:30-16:30",
+      "checked": "2026-02-18"
+    },
+    {
+      "id": "n13577974501",
+      "name": "Tin Tin",
+      "kind": "restaurant",
+      "at": [
+        25.7654,
+        -80.23756
+      ],
+      "cuisine": "local",
+      "address": "2555 Southwest 8th Street",
+      "website": "https://www.tintinmiami.co/",
+      "hours": "Tu-Sa 16:00-22:00",
+      "checked": "2026-02-18"
+    },
+    {
+      "id": "n13619107801",
+      "name": "Presidente Supermarket",
+      "kind": "supermarket",
+      "at": [
+        25.77226,
+        -80.2327
+      ],
+      "address": "2294 West Flagler Street",
+      "website": "https://presidentesupermarkets.com/supermarket-10/",
+      "hours": "Mo-Sa 07:00-21:45; Su 07:00-20:45"
+    },
+    {
+      "id": "n13624203201",
+      "name": "Rivareno Gelato",
+      "kind": "ice_cream",
+      "at": [
+        25.75128,
+        -80.25696
+      ],
+      "hours": "Mo-Th 12:00-22:30, Fr,Sa 12:00-24:00, Su 12:00-22:00"
+    },
+    {
+      "id": "n13638460781",
+      "name": "Portobello Ristorante",
+      "kind": "restaurant",
+      "at": [
+        25.75045,
+        -80.24023
+      ],
+      "cuisine": "italian",
+      "address": "2841 Southwest 22nd Street",
+      "hours": "Mo 12:00-18:00; Tu-We 12:00-20:00; Th-Fr 12:00-22:00; Sa 18:00-22:00",
+      "checked": "2026-03-11"
+    },
+    {
+      "id": "n13647256619",
+      "name": "Iwaki Barber",
+      "kind": "hairdresser",
+      "at": [
+        25.74859,
+        -80.2542
+      ],
+      "address": "2263 Southwest 37th Avenue",
+      "website": "https://iwaki-barber.square.site/",
+      "hours": "Mo,Th,Fr 11:00-20:00; Tu 11:00-17:00; Sa 11:00-18:00",
+      "checked": "2026-03-14"
+    },
+    {
+      "id": "n13690071791",
+      "name": "Cesar Barbershop",
+      "kind": "hairdresser",
+      "at": [
+        25.77166,
+        -80.25658
+      ],
+      "address": "3760 West Flagler Street",
+      "hours": "Mo-Su 09:00-20:00",
+      "checked": "2026-03-30"
+    },
+    {
+      "id": "n13737266042",
+      "name": "MaRe Head Spa System",
+      "kind": "massage",
+      "at": [
+        25.7505,
+        -80.2558
+      ],
+      "address": "2 Aragon Avenue",
+      "website": "https://www.mareheadspa.com/",
+      "hours": "Mo-Sa 09:00-18:00"
+    },
+    {
+      "id": "n13894104617",
+      "name": "Milam's Market - Coral Gables (East)",
+      "kind": "supermarket",
+      "at": [
+        25.73391,
+        -80.25443
+      ],
+      "address": "3050 Southwest 37th Avenue",
+      "website": "https://www.milamsmarkets.com/",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    {
+      "id": "n13894240465",
+      "name": "La Cabrera - Coconut Grove",
+      "kind": "restaurant",
+      "at": [
+        25.72749,
+        -80.24114
+      ],
+      "cuisine": "argentinian;steak_house",
+      "address": "2895 McFarlane Road",
+      "website": "https://lacabreramiami.com/",
+      "hours": "Mo-We 17:00-22:00; Th 11:30-22:00; Fr-Sa 11:30-23:30; Su 11:30-10:30"
+    },
+    {
+      "id": "n13902160615",
+      "name": "Inkpacto",
+      "kind": "tattoo",
+      "at": [
+        25.7639,
+        -80.28515
+      ],
+      "address": "5545 Southwest 8th Street",
+      "website": "https://inkpacto-tatto-studio.square.site/",
+      "hours": "Mo-Sa 10:00-20:00",
+      "checked": "2026-06-01"
+    },
+    {
+      "id": "n13915752857",
+      "name": "Conde Hair Salon",
+      "kind": "hairdresser",
+      "at": [
+        25.74773,
+        -80.25474
+      ],
+      "address": "2600 Douglas Road",
+      "website": "https://www.condehairsalon.com/",
+      "hours": "Mo-Sa 09:00-21:00",
+      "checked": "2026-06-07"
+    },
+    {
+      "id": "n13953576122",
+      "name": "Locksmith Near Me Florida",
+      "kind": "locksmith",
+      "at": [
+        25.77058,
+        -80.2884
+      ],
+      "address": "5700 West Flagler Street",
+      "website": "https://yourlocksmithnearme.com/",
+      "hours": "Mo-Sa 09:30-18:30; Su 10:00-16:00",
+      "checked": "2026-06-20"
+    },
+    {
+      "id": "n14041447902",
+      "name": "Crema Downtown",
+      "kind": "restaurant",
+      "at": [
+        25.74994,
+        -80.25843
+      ]
+    },
+    {
+      "id": "n14055084501",
+      "name": "Mister 01",
+      "kind": "restaurant",
+      "at": [
+        25.75339,
+        -80.25641
+      ],
+      "cuisine": "pizza",
+      "address": "110 Alhambra Circle",
+      "website": "http://mister01.com/",
+      "hours": "Mo-Th 11:30-22:00; Fr-Sa 11:30-23:00; Su 11:30-22:00"
+    },
+    {
+      "id": "n14068490445",
+      "name": "My Cousin Nick",
+      "kind": "restaurant",
+      "at": [
+        25.75179,
+        -80.25852
+      ],
+      "hours": "Mo-Su 11:00-23:00+"
+    },
+    {
+      "id": "n14068514333",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        25.75508,
+        -80.25906
+      ],
+      "cuisine": "coffee_shop"
+    },
+    {
+      "id": "n14104470129",
+      "name": "Valley Bank",
+      "kind": "bank",
+      "at": [
+        25.75319,
+        -80.25855
+      ],
+      "address": "2121 Ponce de Leon Boulevard",
+      "website": "https://locations.valley.com/fl/coralgables/valley-bank-265.html",
+      "hours": "Mo-Fr 09:00-17:00; Sa, Su off"
+    },
+    {
+      "id": "n14108279364",
+      "name": "Shell",
+      "kind": "convenience",
+      "at": [
+        25.76438,
+        -80.25487
+      ],
+      "address": "3698 Southwest 8th Street",
+      "hours": "24/7"
+    },
+    {
+      "id": "n14113946892",
+      "name": "Amaury Jewelry",
+      "kind": "jewelry",
+      "at": [
+        25.76389,
+        -80.27436
+      ],
+      "address": "4850 Southwest 8th Street",
+      "website": "https://amauryjewelry.com/",
+      "hours": "Mo-Sa 10:30-18:30; Su 10:30-16:00",
+      "checked": "2026-08-23"
+    },
+    {
+      "id": "n14155578527",
+      "name": "Studio Chroma",
+      "kind": "hairdresser",
+      "at": [
+        25.75068,
+        -80.25761
+      ],
+      "hours": "Tu-Fr 10:00-20:00; Sa 10:00-18:00"
+    },
+    {
+      "id": "n14191772987",
+      "name": "Fogo de Chão",
+      "kind": "restaurant",
+      "at": [
+        25.74618,
+        -80.258
+      ],
+      "cuisine": "brazilian;steak_house",
+      "address": "2801 Ponce de Leon Boulevard",
+      "website": "https://fogodechao.com/location/coral-gables/",
+      "hours": "Mo-Th 11:30-22:00; Fr-Sa 11:30-22:30; Su 11:30-21:00"
+    },
+    {
+      "id": "n14231772355",
+      "name": "Sakura Gables - Japanese Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.72527,
+        -80.26287
+      ],
+      "cuisine": "japanese",
+      "address": "440 South Dixie Highway",
+      "website": "https://www.sakuracoralgable.com/",
+      "hours": "Mo-Fr 11:30-15:00,16:30-22:00; Sa-Su 11:30-21:00"
+    },
+    {
+      "id": "n14240999996",
+      "name": "Mercedes-Benz of Coral Gables",
+      "kind": "car",
+      "at": [
+        25.74597,
+        -80.26034
+      ],
+      "address": "2801 Salzedo Street",
+      "website": "https://www.mbcoralgables.com/",
+      "hours": "Mo-Fr 09:00-19:00; Sa 09:00-17:00"
+    },
+    {
+      "id": "n14334766705",
+      "name": "Iwaki Barber at Sola Salons",
+      "kind": "hairdresser",
+      "at": [
+        25.73149,
+        -80.25944
+      ],
+      "address": "358 San Lorenzo Avenue",
+      "website": "https://iwakibarber56.booksy.com/",
+      "hours": "Mo,Th,Fr 11:00-18:00; Tu,Sa 11:00-17:00",
+      "checked": "2026-10-30"
+    },
+    {
+      "id": "n14361221652",
+      "name": "Chug's Diner",
+      "kind": "restaurant",
+      "at": [
+        25.72745,
+        -80.2432
+      ],
+      "cuisine": "diner;cuban",
+      "address": "3444 Main Highway",
+      "website": "https://chugsdiner.com/",
+      "hours": "Mo-Tu 07:30-15:00; We-Sa 07:30-22:00; Su 07:30-19:00"
+    },
+    {
+      "id": "n14426310336",
+      "name": "Los Félix",
+      "kind": "restaurant",
+      "at": [
+        25.72773,
+        -80.24244
+      ],
+      "address": "3413 Main Highway",
+      "website": "https://www.losfelixmiami.com/",
+      "hours": "Tu-Th 17:30-22:00; Fr 17:30-23:00; Sa 11:00-15:00,17:30-23:00; Su 11:00-15:00,17:30-22:00; Mo off"
+    },
+    {
+      "id": "n14426310339",
+      "name": "Bachour",
+      "kind": "cafe",
+      "at": [
+        25.75385,
+        -80.26103
+      ],
+      "address": "2020 Salzedo Street",
+      "website": "https://antoniobachour.com/",
+      "hours": "Mo-Sa 07:00-19:00; Su 07:00-17:00"
+    },
+    {
+      "id": "n14426310340",
+      "name": "Zitz Sum",
+      "kind": "restaurant",
+      "at": [
+        25.75149,
+        -80.26223
+      ],
+      "address": "396 Alhambra Circle",
+      "website": "https://www.zitzsum.com/",
+      "hours": "Tu-Th 18:00-21:30; Fr,Sa 18:00-22:00; Su,Mo off"
+    },
+    {
+      "id": "n1576341770",
+      "name": "Versailles Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.76499,
+        -80.25277
+      ],
+      "cuisine": "cuban;latin_american;sandwich",
+      "address": "3555 Southwest 8th Street",
+      "website": "https://www.versaillesrestaurant.com/location",
+      "hours": "Mo-Th 08:00-24:00; Su 09:00-24:00; Fr-Sa 08:00-01:00",
+      "checked": "2026-06-27"
+    },
+    {
+      "id": "n1577582105",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        25.76398,
+        -80.2639
+      ]
+    },
+    {
+      "id": "n2001812846",
+      "name": "Monty's Raw Bar",
+      "kind": "restaurant",
+      "at": [
+        25.73212,
+        -80.23244
+      ],
+      "address": "2550 South Bayshore Drive",
+      "website": "https://www.montysrawbar.com/"
+    },
+    {
+      "id": "n2464923603",
+      "name": "Grove Bay Grill",
+      "kind": "bar",
+      "at": [
+        25.72874,
+        -80.23339
+      ],
+      "address": "3381 Pan American Drive"
+    },
+    {
+      "id": "n2475821298",
+      "name": "Ludo's",
+      "kind": "restaurant",
+      "at": [
+        25.7273,
+        -80.24288
+      ],
+      "cuisine": "italian",
+      "address": "3435 Main Highway",
+      "website": "http://www.ludosristorante.com/"
+    },
+    {
+      "id": "n2475853949",
+      "name": "Lokal Burgers and Beer",
+      "kind": "restaurant",
+      "at": [
+        25.72776,
+        -80.24506
+      ],
+      "cuisine": "burger",
+      "address": "3190 Commodore Plaza",
+      "website": "https://www.lokalmiami.com/"
+    },
+    {
+      "id": "n2475858794",
+      "name": "Focaccia Bistro",
+      "kind": "restaurant",
+      "at": [
+        25.72823,
+        -80.24376
+      ],
+      "address": "3111 Grand Avenue",
+      "website": "http://www.focacciabistro.com/",
+      "hours": "Mo-Sa 08:30-22:00"
+    },
+    {
+      "id": "n2475873703",
+      "name": "El Shaddai Skincare Day Spa",
+      "kind": "beauty",
+      "at": [
+        25.76392,
+        -80.28548
+      ],
+      "address": "5545 Southwest 8th Street",
+      "website": "http://www.elshaddaiskincaredayspa.com/"
+    },
+    {
+      "id": "n2498528497",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        25.71546,
+        -80.27518
+      ],
+      "address": "1160 South Dixie Highway",
+      "website": "https://www.cvs.com/store-locator/coral-gables-fl-pharmacies/1160-s-dixie-hwy-coral-gables-fl-33146/storeid=4059"
+    },
+    {
+      "id": "n2498529075",
+      "name": "Bank of America",
+      "kind": "bank",
+      "at": [
+        25.72819,
+        -80.24576
+      ],
+      "website": "https://locators.bankofamerica.com/fl/coconutgrove/financial-centers-coconut-grove-13027.html"
+    },
+    {
+      "id": "n2498529919",
+      "name": "CocoWalk",
+      "kind": "mall",
+      "at": [
+        25.72864,
+        -80.24204
+      ],
+      "address": "3015 Grand Avenue",
+      "website": "https://www.cocowalk.net/"
+    },
+    {
+      "id": "n2514944685",
+      "name": "Panorama Restaurant & Sky Lounge",
+      "kind": "restaurant",
+      "at": [
+        25.72765,
+        -80.2413
+      ],
+      "website": "https://www.sonesta.com/CoconutGrove/index.cfm?fa=restaurant1.home"
+    },
+    {
+      "id": "n2621482474",
+      "name": "The Closet Boutique",
+      "kind": "clothes",
+      "at": [
+        25.73342,
+        -80.29813
+      ],
+      "address": "6354 SW 40 Street",
+      "website": "https://theclosetboutique.co/"
+    },
+    {
+      "id": "n2623048423",
+      "name": "Mary's Cafeteria",
+      "kind": "cafe",
+      "at": [
+        25.74441,
+        -80.23821
+      ],
+      "cuisine": "sandwich",
+      "address": "2542 Southwest 27th Avenue"
+    },
+    {
+      "id": "n2682816687",
+      "name": "Vapor Addicts",
+      "kind": "e-cigarette",
+      "at": [
+        25.77108,
+        -80.27331
+      ],
+      "address": "4746 West Flagler Street",
+      "website": "http://www.vaporaddicts.com/"
+    },
+    {
+      "id": "n2697912480",
+      "name": "Akashi Japanese Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.72749,
+        -80.2434
+      ],
+      "cuisine": "japanese",
+      "address": "3444 Main Hwy"
+    },
+    {
+      "id": "n2865750103",
+      "name": "Chase",
+      "kind": "bank",
+      "at": [
+        25.77161,
+        -80.25586
+      ],
+      "address": "3700 West Flagler Street",
+      "website": "https://locator.chase.com/fl/miami/3700-w-flagler-st",
+      "hours": "Mo-Fr 09:00-17:00; Sa 09:00-14:00; Su closed",
+      "checked": "2024-09-17"
+    },
+    {
+      "id": "n2967490498",
+      "name": "T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        25.75176,
+        -80.26047
+      ]
+    },
+    {
+      "id": "n3156225270",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        25.74927,
+        -80.26057
+      ],
+      "cuisine": "coffee_shop",
+      "address": "292 Miracle Mile",
+      "website": "https://www.starbucks.com/store-locator/store/1018110/292-miracle-mile-292-miracle-mile-coral-gables-fl-331345908-us",
+      "hours": "Mo-Su 05:00-21:00"
+    },
+    {
+      "id": "n3156408683",
+      "name": "Fritz & Franz Bierhaus",
+      "kind": "restaurant",
+      "at": [
+        25.75085,
+        -80.2562
+      ],
+      "cuisine": "german;austrian",
+      "address": "60 Merrick Way",
+      "website": "https://www.bierhaus.cc/",
+      "hours": "Tu-Su 11:00-23:00"
+    },
+    {
+      "id": "n3163731737",
+      "name": "La Provence",
+      "kind": "bakery",
+      "at": [
+        25.75112,
+        -80.25896
+      ],
+      "hours": "Mo-Su 08:00-16:00"
+    },
+    {
+      "id": "n3163731738",
+      "name": "Bank of America",
+      "kind": "bank",
+      "at": [
+        25.75103,
+        -80.25895
+      ],
+      "website": "https://locators.bankofamerica.com/fl/coralgables/financial-centers-coral-gables-9739.html",
+      "hours": "Mo-Fr 09:00-17:00; Sa 09:00-14:00"
+    },
+    {
+      "id": "n3164289654",
+      "name": "Publix",
+      "kind": "supermarket",
+      "at": [
+        25.75768,
+        -80.25556
+      ],
+      "address": "1500 South Douglas Road",
+      "website": "https://www.publix.com/locations/51",
+      "hours": "Mo-Su 07:00-22:00",
+      "checked": "2026-07-04"
+    },
+    {
+      "id": "n3203993858",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        25.71647,
+        -80.2741
+      ],
+      "cuisine": "coffee_shop",
+      "address": "1122 South Dixie Highway",
+      "website": "https://www.starbucks.com/store-locator/store/15343/1122-s-dixie-hwy-1122-s-dixie-hwy-coral-gables-fl-331462901-us"
+    },
+    {
+      "id": "n3261312005",
+      "name": "Jacalito Taqueria",
+      "kind": "fast_food",
+      "at": [
+        25.77173,
+        -80.25399
+      ],
+      "cuisine": "mexican",
+      "address": "3622 West Flagler Street"
+    },
+    {
+      "id": "n3261312006",
+      "name": "Sedano's Supermarket",
+      "kind": "supermarket",
+      "at": [
+        25.77225,
+        -80.25772
+      ],
+      "address": "3801 West Flagler Street"
+    },
+    {
+      "id": "n3407748391",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        25.7349,
+        -80.28705
+      ],
+      "address": "5731 Southwest 40th Street"
+    },
+    {
+      "id": "n3407754365",
+      "name": "Milam's Market",
+      "kind": "supermarket",
+      "at": [
+        25.73483,
+        -80.28842
+      ],
+      "address": "5767 Bird Road",
+      "hours": "Mo-Su 07:00-22:30"
+    },
+    {
+      "id": "n3604617724",
+      "name": "La Rosa Bakery",
+      "kind": "bakery",
+      "at": [
+        25.77177,
+        -80.26493
+      ],
+      "cuisine": "cuban",
+      "address": "4259 West Flagler Street",
+      "website": "http://www.larosabakery.com/"
+    },
+    {
+      "id": "n367825966",
+      "name": "Coconut Grove Playhouse",
+      "kind": "theatre",
+      "at": [
+        25.72602,
+        -80.24497
+      ]
+    },
+    {
+      "id": "n367825986",
+      "name": "Ring Theater",
+      "kind": "theatre",
+      "at": [
+        25.71963,
+        -80.28004
+      ]
+    },
+    {
+      "id": "n3683239634",
+      "name": "Victor E. Clarke Recital Hall",
+      "kind": "theatre",
+      "at": [
+        25.71859,
+        -80.28022
+      ]
+    },
+    {
+      "id": "n3843167590",
+      "name": "Graziano's Market - Coral Gables",
+      "kind": "cafe",
+      "at": [
+        25.75118,
+        -80.25666
+      ],
+      "cuisine": "argentinian",
+      "address": "2301 Galiano Street",
+      "website": "https://www.grazianosgroup.com/",
+      "hours": "Su-Th 07:00-22:00; Fr-Sa 07:00-23:00"
+    },
+    {
+      "id": "n3843167591",
+      "name": "Chase",
+      "kind": "bank",
+      "at": [
+        25.74959,
+        -80.2544
+      ],
+      "address": "2209 Southwest 37th Avenue",
+      "website": "https://locator.chase.com/fl/miami/2209-sw-37th-ave",
+      "hours": "Mo-Fr 09:00-17:00; Sa,Su off"
+    },
+    {
+      "id": "n3843167592",
+      "name": "Frenchies Dinner",
+      "kind": "restaurant",
+      "at": [
+        25.74751,
+        -80.25672
+      ],
+      "cuisine": "french",
+      "address": "2618 Galiano Street",
+      "website": "http://www.frenchiesdiner.com/",
+      "hours": "11:00-15:00,18:00-22:00"
+    },
+    {
+      "id": "n4073989757",
+      "name": "EverBank",
+      "kind": "bank",
+      "at": [
+        25.75135,
+        -80.25523
+      ],
+      "address": "20 Giralda Avenue"
+    },
+    {
+      "id": "n4076637729",
+      "name": "Gables Nails",
+      "kind": "beauty",
+      "at": [
+        25.75459,
+        -80.259
+      ],
+      "address": "1940 Ponce de Leon Boulevard",
+      "website": "https://gablesnailsonponce.com/",
+      "hours": "Tu-Sa 09:30-20:00; Su 11:00-17:00",
+      "checked": "2026-07-19"
+    },
+    {
+      "id": "n4142826589",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        25.76544,
+        -80.23926
+      ],
+      "website": "https://www.cvs.com/store-locator/miami-fl-pharmacies/2713-sw-8th-st-miami-fl-33135/storeid=1126"
+    },
+    {
+      "id": "n4146960714",
+      "name": "Bardo's Caffe",
+      "kind": "cafe",
+      "at": [
+        25.75584,
+        -80.25906
+      ],
+      "cuisine": "sandwich"
+    },
+    {
+      "id": "n4289732924",
+      "name": "El Taquitos",
+      "kind": "restaurant",
+      "at": [
+        25.72774,
+        -80.24279
+      ],
+      "cuisine": "mexican"
+    },
+    {
+      "id": "n4289733001",
+      "name": "Lulu",
+      "kind": "restaurant",
+      "at": [
+        25.72694,
+        -80.24378
+      ],
+      "cuisine": "american"
+    },
+    {
+      "id": "n4326414090",
+      "name": "Le petit café",
+      "kind": "restaurant",
+      "at": [
+        25.74949,
+        -80.25645
+      ],
+      "cuisine": "french",
+      "address": "92 Miracle Mile",
+      "hours": "We-Mo 08:00-17:00"
+    },
+    {
+      "id": "n4340609410",
+      "name": "Librería San Pablo",
+      "kind": "books",
+      "at": [
+        25.76329,
+        -80.29044
+      ],
+      "address": "5800 Southwest 8th Street",
+      "hours": "Mo-Fr 09:00-17:00; Sa 09:00-15:00"
+    },
+    {
+      "id": "n4374603591",
+      "name": "Azucar Nightclub",
+      "kind": "nightclub",
+      "at": [
+        25.7481,
+        -80.24595
+      ]
+    },
+    {
+      "id": "n4384958744",
+      "name": "Pharma Plus Drug Store",
+      "kind": "pharmacy",
+      "at": [
+        25.7646,
+        -80.28764
+      ],
+      "address": "619 Southwest 57th Avenue"
+    },
+    {
+      "id": "n4384958745",
+      "name": "JC Nails",
+      "kind": "beauty",
+      "at": [
+        25.76449,
+        -80.28764
+      ]
+    },
+    {
+      "id": "n4384958746",
+      "name": "Orlando Optical",
+      "kind": "optician",
+      "at": [
+        25.76483,
+        -80.28775
+      ]
+    },
+    {
+      "id": "n4384958756",
+      "name": "Wells Fargo",
+      "kind": "bank",
+      "at": [
+        25.76243,
+        -80.2883
+      ],
+      "address": "900 Southwest 57th Avenue",
+      "website": "https://www.wellsfargo.com/locator/bank/900__SW__57TH__AVE_MIAMI_FL_33144/",
+      "hours": "Mo-Fr 09:30-16:00; Sa 09:00-12:00"
+    },
+    {
+      "id": "n4498982289",
+      "name": "Calle Ocho",
+      "kind": "convenience",
+      "at": [
+        25.76539,
+        -80.23583
+      ]
+    },
+    {
+      "id": "n4569149689",
+      "name": "Triple Triumph Miami",
+      "kind": "car",
+      "at": [
+        25.77167,
+        -80.27308
+      ],
+      "address": "4751 West Flagler Street",
+      "hours": "Tu-Th 10:00-19:00; Fr 09:00-19:00; Sa 09:00-17:00"
+    },
+    {
+      "id": "n4600361590",
+      "name": "Pizza Hut",
+      "kind": "restaurant",
+      "at": [
+        25.7736,
+        -80.264
+      ],
+      "cuisine": "pizza",
+      "address": "120 Northwest 42nd Avenue",
+      "website": "https://locations.pizzahut.com/fl/miami/120-nw-42nd-ave"
+    },
+    {
+      "id": "n4664200299",
+      "name": "Market",
+      "kind": "fast_food",
+      "at": [
+        25.72807,
+        -80.24694
+      ],
+      "address": "Coconut Grove",
+      "hours": "10:00-19:00"
+    },
+    {
+      "id": "n4664713789",
+      "name": "Sweet Dogs",
+      "kind": "fast_food",
+      "at": [
+        25.76436,
+        -80.27263
+      ],
+      "cuisine": "hot_dog;american",
+      "address": "4749 Southwest 8th Street",
+      "website": "https://www.sweetdogs.net/",
+      "hours": "Mo-Th 11:00-22:00; Fr 11:00-00:00; Sa 00:00-03:00, 11:00-00:00; Su 00:00-03:00, 12:00-22:00"
+    },
+    {
+      "id": "n4809918522",
+      "name": "Denny's",
+      "kind": "restaurant",
+      "at": [
+        25.7157,
+        -80.27506
+      ],
+      "cuisine": "american",
+      "address": "1150 South Dixie Highway",
+      "website": "https://locations.dennys.com/FL/CORAL-GABLES/248698",
+      "hours": "24/7",
+      "checked": "2024-08-19"
+    },
+    {
+      "id": "n4893958422",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        25.72561,
+        -80.26312
+      ],
+      "cuisine": "coffee_shop",
+      "address": "475 South Dixie Highway",
+      "website": "https://www.starbucks.com/store-locator/store/6947/475-s-dixie-hwy-475-south-dixie-hwy-coral-gables-fl-331462202-us"
+    },
+    {
+      "id": "n4953853228",
+      "name": "Roma Bakery",
+      "kind": "bakery",
+      "at": [
+        25.76456,
+        -80.27538
+      ],
+      "address": "4897 Southwest 8th Street"
+    },
+    {
+      "id": "n4953853230",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        25.76428,
+        -80.274
+      ],
+      "address": "4801 Southwest 8th Street",
+      "website": "https://www.cvs.com/store-locator/cvs-pharmacy-address/4801+Southwest+8th+Street-Miami-FL-33134/storeid=588",
+      "hours": "Mo-Fr 08:00-20:00; Sa 09:00-18:00; Su 10:00-18:00"
+    },
+    {
+      "id": "n4953853231",
+      "name": "Subway",
+      "kind": "fast_food",
+      "at": [
+        25.7646,
+        -80.27493
+      ],
+      "cuisine": "sandwich",
+      "address": "4819 Southwest 8th Street",
+      "website": "https://restaurants.subway.com/united-states/fl/miami/4819-sw-8th-street",
+      "hours": "Mo-Th 09:00-22:00; Fr-Sa 09:00-23:00; Su 09:00-22:00"
+    },
+    {
+      "id": "n4953857721",
+      "name": "Versailles Bakery",
+      "kind": "bakery",
+      "at": [
+        25.76491,
+        -80.25241
+      ],
+      "address": "3501 Southwest 8th Street",
+      "hours": "Mo-Th 08:00-22:00; Fr-Sa 08:00-01:00; Su 08:00-23:00",
+      "checked": "2026-06-27"
+    },
+    {
+      "id": "n5025200754",
+      "name": "Teatro Trail",
+      "kind": "theatre",
+      "at": [
+        25.76481,
+        -80.25556
+      ]
+    },
+    {
+      "id": "n5102158421",
+      "name": "Rivieralive",
+      "kind": "nightclub",
+      "at": [
+        25.74996,
+        -80.24416
+      ]
+    },
+    {
+      "id": "n5182011195",
+      "name": "Mint Leaf Indian Brasserie",
+      "kind": "restaurant",
+      "at": [
+        25.7518,
+        -80.2603
+      ],
+      "cuisine": "indian"
+    },
+    {
+      "id": "n5289046671",
+      "name": "Matsuri",
+      "kind": "restaurant",
+      "at": [
+        25.73481,
+        -80.28812
+      ],
+      "cuisine": "regional;japanese;sushi"
+    },
+    {
+      "id": "n5305103044",
+      "name": "MaidelinGC",
+      "kind": "hairdresser",
+      "at": [
+        25.76491,
+        -80.25797
+      ],
+      "address": "3825 Southwest 8th Street",
+      "website": "https://maidelingc.com/",
+      "hours": "Tu-Sa 09:00-20:00"
+    },
+    {
+      "id": "n5305236897",
+      "name": "Wyllys Professional Travel",
+      "kind": "travel_agency",
+      "at": [
+        25.75047,
+        -80.25767
+      ],
+      "address": "132 Aragon Avenue"
+    },
+    {
+      "id": "n5322787821",
+      "name": "Pummarola Coral Gable",
+      "kind": "restaurant",
+      "at": [
+        25.75069,
+        -80.25755
+      ],
+      "cuisine": "pizza",
+      "address": "141 Aragon Avenue",
+      "website": "https://www.pummarola.us/",
+      "hours": "Su-Th 11:00-23:00; Fr,Sa 11:00-24:00"
+    },
+    {
+      "id": "n5352806021",
+      "name": "sushi Maki",
+      "kind": "restaurant",
+      "at": [
+        25.75034,
+        -80.25887
+      ],
+      "cuisine": "sushi",
+      "address": "2334 Ponce de Leon Boulevard"
+    },
+    {
+      "id": "n5356498124",
+      "name": "Genuine Pizza",
+      "kind": "restaurant",
+      "at": [
+        25.72779,
+        -80.24225
+      ],
+      "address": "2996 McFarlane Road"
+    },
+    {
+      "id": "n5486787425",
+      "name": "Soles Inc",
+      "kind": "clothes",
+      "at": [
+        25.72802,
+        -80.24157
+      ],
+      "address": "3030 Grand Avenue"
+    },
+    {
+      "id": "n5553211922",
+      "name": "Coconut Grove Farmers Market",
+      "kind": "farm",
+      "at": [
+        25.72773,
+        -80.24697
+      ]
+    },
+    {
+      "id": "n5584571924",
+      "name": "T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        25.77223,
+        -80.25566
+      ],
+      "address": "3701 West Flagler Street"
+    },
+    {
+      "id": "n5794987413",
+      "name": "Ella Paradis",
+      "kind": "erotic",
+      "at": [
+        25.75239,
+        -80.25992
+      ],
+      "address": "255 Alhambra Circle",
+      "website": "https://www.ellaparadis.com/miami",
+      "hours": "Mo-Su 12:00-24:00"
+    },
+    {
+      "id": "n5869694234",
+      "name": "Gables Cigars",
+      "kind": "tobacco",
+      "at": [
+        25.7501,
+        -80.26091
+      ],
+      "address": "2324 Salzedo Street",
+      "website": "https://www.gablescigars.com/"
+    },
+    {
+      "id": "n5878595986",
+      "name": "Poke 305 Grove",
+      "kind": "restaurant",
+      "at": [
+        25.72758,
+        -80.24265
+      ],
+      "cuisine": "thai",
+      "address": "3415 Main Highway",
+      "website": "https://www.clover.com/",
+      "hours": "Mo-Su 09:00-18:00"
+    },
+    {
+      "id": "n5882286038",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        25.71922,
+        -80.27916
+      ],
+      "cuisine": "coffee_shop",
+      "website": "https://www.starbucks.com/store-locator/store/1005569/university-of-miami-student-un-1330-miller-drive-coral-gables-fl-33124-us"
+    },
+    {
+      "id": "n5901201236",
+      "name": "O'sole Boutique",
+      "kind": "clothes",
+      "at": [
+        25.72729,
+        -80.24357
+      ],
+      "address": "3444 Main Highway",
+      "website": "https://osoleboutique.com/",
+      "hours": "Mo-Fr 11:00-19:00; Sa 11:00-20:00; Su 11:00-19:00"
+    },
+    {
+      "id": "n5902548468",
+      "name": "Birdie's Bistro",
+      "kind": "restaurant",
+      "at": [
+        25.75249,
+        -80.27475
+      ],
+      "address": "2001 Granada Boulevard",
+      "website": "https://birdiebistro.co/",
+      "hours": "Mo-Th 07:00-19:00; Fr 07:00-20:00; Sa-Su 07:00-19:00"
+    },
+    {
+      "id": "n5905304698",
+      "name": "Taco Rico Tex Mex Cafe",
+      "kind": "restaurant",
+      "at": [
+        25.72575,
+        -80.26303
+      ],
+      "address": "473 South Dixie Highway"
+    },
+    {
+      "id": "n5906417801",
+      "name": "Le Parc Café",
+      "kind": "cafe",
+      "at": [
+        25.75311,
+        -80.2748
+      ],
+      "cuisine": "french",
+      "address": "997 North Greenway Drive",
+      "website": "https://www.coralgablescountryclub.com/leparc-caf%C3%A9",
+      "hours": "Mo-Sa 07:00-08:00; Su 08:00-06:00"
+    },
+    {
+      "id": "n5912968820",
+      "name": "El Gladiolo Florist",
+      "kind": "florist",
+      "at": [
+        25.77404,
+        -80.26399
+      ],
+      "address": "246 Northwest 42nd Avenue"
+    },
+    {
+      "id": "n6014132279",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        25.76378,
+        -80.28758
+      ],
+      "address": "5695 Southwest 8th Street",
+      "website": "https://www.cvs.com/store-locator/cvs-pharmacy-address/5695+Southwest+8th+Street-Miami-FL-33134/storeid=3443",
+      "hours": "Mo-Su 07:00-23:59"
+    },
+    {
+      "id": "n6014138093",
+      "name": "Sedano's",
+      "kind": "supermarket",
+      "at": [
+        25.76453,
+        -80.27417
+      ],
+      "address": "4803 Southwest 8th Street",
+      "website": "https://sedanos.com/stores/",
+      "hours": "Mo-Sa 07:00-22:00; Su 08:00-22:00"
+    },
+    {
+      "id": "n6014145599",
+      "name": "Dollar General",
+      "kind": "variety_store",
+      "at": [
+        25.76403,
+        -80.27919
+      ],
+      "address": "5175 Southwest 8th Street",
+      "website": "https://www.dollargeneral.com/store-directory/fl/miami/12984",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    {
+      "id": "n6018222244",
+      "name": "Cortadito Coffee House Coral Gables",
+      "kind": "cafe",
+      "at": [
+        25.74935,
+        -80.25884
+      ],
+      "cuisine": "coffee_shop",
+      "address": "200 Miracle Mile",
+      "website": "https://cortaditocoffeehouse.com/"
+    },
+    {
+      "id": "n6018223618",
+      "name": "Barnes & Noble",
+      "kind": "books",
+      "at": [
+        25.7494,
+        -80.25803
+      ],
+      "address": "152 Miracle Mile",
+      "website": "https://stores.barnesandnoble.com/store/2739",
+      "hours": "Mo-Sa 10:00-21:00; Su 11:00-20:00"
+    },
+    {
+      "id": "n6018224354",
+      "name": "The Cheesecake Factory",
+      "kind": "restaurant",
+      "at": [
+        25.74898,
+        -80.2589
+      ],
+      "cuisine": "american",
+      "address": "2418 Ponce de Leon Boulevard",
+      "website": "https://locations.thecheesecakefactory.com/",
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    {
+      "id": "n6019697637",
+      "name": "Sipsip Rum Bar",
+      "kind": "restaurant",
+      "at": [
+        25.72868,
+        -80.24101
+      ],
+      "cuisine": "american",
+      "address": "3000 Florida Avenue",
+      "website": "https://www.mayfairhousemiami.com/dining/sipsip/",
+      "hours": "Su-Th 11:00-22:00, Fr-Sa 11:00-00:00"
+    },
+    {
+      "id": "n6020962673",
+      "name": "The Asian Kitchen",
+      "kind": "restaurant",
+      "at": [
+        25.73375,
+        -80.28844
+      ],
+      "cuisine": "chinese",
+      "address": "5796 Bird Road"
+    },
+    {
+      "id": "n6023379409",
+      "name": "I Shine 365",
+      "kind": "clothes",
+      "at": [
+        25.7332,
+        -80.30181
+      ],
+      "address": "6560 Southwest 40th Street"
+    },
+    {
+      "id": "n6023379413",
+      "name": "Metro by T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        25.7332,
+        -80.30173
+      ],
+      "address": "6556 Southwest 40th Street",
+      "website": "https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-miami-fl-10202905/"
+    },
+    {
+      "id": "n6023379415",
+      "name": "V & V Jewelry",
+      "kind": "jewelry",
+      "at": [
+        25.7332,
+        -80.30169
+      ],
+      "address": "6554 Southwest 40th Street"
+    },
+    {
+      "id": "n6028333314",
+      "name": "Los Gallegos",
+      "kind": "restaurant",
+      "at": [
+        25.73369,
+        -80.30189
+      ],
+      "cuisine": "spanish",
+      "address": "6549 Bird Road"
+    },
+    {
+      "id": "n6046793767",
+      "name": "Mayfair Grill",
+      "kind": "restaurant",
+      "at": [
+        25.72876,
+        -80.24102
+      ],
+      "cuisine": "american;grill;open-fire;new_american",
+      "address": "3000 Florida Avenue",
+      "website": "https://www.mayfair-grill.com/",
+      "hours": "Mo-Th 17:00-22:00; Fr 17:00-23:00; Sa 11:00-15:00, 17:00-23:00; Su 11:00-15:00, 17:00-22:00"
+    },
+    {
+      "id": "n6058560431",
+      "name": "Aromas del Peru",
+      "kind": "restaurant",
+      "at": [
+        25.76372,
+        -80.28912
+      ],
+      "cuisine": "peruvian;latin_american",
+      "address": "5757 Southwest 8th Street",
+      "website": "https://aromasperu.com/locations/west-miami/",
+      "hours": "Mo-Su 11:30-21:30"
+    },
+    {
+      "id": "n6059013271",
+      "name": "El Palacio de los Jugos",
+      "kind": "restaurant",
+      "at": [
+        25.77093,
+        -80.28855
+      ],
+      "cuisine": "cuban;latin_american",
+      "address": "5721 West Flagler Street",
+      "website": "https://www.palaciodelosjugos.com/locations",
+      "hours": "Mo-Su 06:00-21:00",
+      "checked": "2025-08-05"
+    },
+    {
+      "id": "n6060697695",
+      "name": "Koky beauty supply 2",
+      "kind": "cosmetics",
+      "at": [
+        25.76308,
+        -80.29681
+      ],
+      "address": "6230 Southwest 8th Street",
+      "website": "https://kokybeautysupply.com/",
+      "hours": "Mo-Sa 09:00-18:00"
+    },
+    {
+      "id": "n6060697697",
+      "name": "Le Paris Cake Design Bakery",
+      "kind": "bakery",
+      "at": [
+        25.76299,
+        -80.29527
+      ],
+      "address": "6180 Southwest 8th Street",
+      "website": "http://www.lepariscakedesign.com/home.html",
+      "hours": "Mo-Sa 05:00-20:00; Su 05:30-16:30"
+    },
+    {
+      "id": "n6060697736",
+      "name": "West Miami Paint and Body Shop",
+      "kind": "car_repair",
+      "at": [
+        25.76298,
+        -80.30136
+      ],
+      "address": "6468 Southwest 8th Street",
+      "hours": "Mo-Fr 07:30-17:00"
+    },
+    {
+      "id": "n6060697767",
+      "name": "Metro by T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        25.76308,
+        -80.29603
+      ],
+      "address": "6200 Southwest 8th Street",
+      "hours": "Mo-Sa 09:00-19:00; Su 10:00-14:00"
+    },
+    {
+      "id": "n6060697768",
+      "name": "Sabor Tropical Supermarket",
+      "kind": "supermarket",
+      "at": [
+        25.76298,
+        -80.29552
+      ],
+      "address": "6190 Southwest 8th Street",
+      "website": "https://sabortropical.net/",
+      "hours": "Mo-Sa 07:00-22:00; Su 07:00-21:00"
+    },
+    {
+      "id": "n6068648576",
+      "name": "La Casita Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.76476,
+        -80.25745
+      ],
+      "cuisine": "cuban",
+      "address": "3805 Southwest 8th Street",
+      "website": "http://lacasitamiami.com/",
+      "hours": "Mo-Su 11:00-20:00"
+    },
+    {
+      "id": "n6073252994",
+      "name": "Chevron",
+      "kind": "convenience",
+      "at": [
+        25.76399,
+        -80.26278
+      ],
+      "address": "4190 Southwest 8th Street",
+      "website": "https://www.chevronwithtechron.com/station/801-SW-42nd-Ave-Miami-FL-33134-id202650"
+    },
+    {
+      "id": "n6073253051",
+      "name": "Original Uncle Tom's Barbecue",
+      "kind": "restaurant",
+      "at": [
+        25.76433,
+        -80.26138
+      ],
+      "cuisine": "barbecue;burger;american",
+      "address": "3988 Southwest 8th Street",
+      "website": "https://originaluncletomsbbq.com/",
+      "hours": "Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00; Su 12:00-22:00"
+    },
+    {
+      "id": "n6073264223",
+      "name": "Carrot Express",
+      "kind": "restaurant",
+      "at": [
+        25.7497,
+        -80.25993
+      ],
+      "address": "259 Miracle Mile",
+      "website": "https://carrotexpress.com/",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "id": "n6073264224",
+      "name": "Books & Books",
+      "kind": "books",
+      "at": [
+        25.75067,
+        -80.25983
+      ],
+      "address": "263 Aragon Avenue",
+      "hours": "Mo-Sa 09:00-23:00; Su 09:00-22:00"
+    },
+    {
+      "id": "n6073264999",
+      "name": "Bodega Taqueria y Tequila",
+      "kind": "restaurant",
+      "at": [
+        25.74976,
+        -80.26115
+      ],
+      "address": "317 Miracle Mile"
+    },
+    {
+      "id": "n6073265038",
+      "name": "Liquor Dreams",
+      "kind": "bar",
+      "at": [
+        25.751,
+        -80.25992
+      ],
+      "address": "248 Giralda Avenue"
+    },
+    {
+      "id": "n6073265043",
+      "name": "Jae's Jewelers",
+      "kind": "jewelry",
+      "at": [
+        25.7497,
+        -80.25957
+      ],
+      "address": "237 Miracle Mile",
+      "website": "https://www.jaesjewelers.com/"
+    },
+    {
+      "id": "n6073265069",
+      "name": "Hillstone Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.74978,
+        -80.25885
+      ],
+      "cuisine": "american",
+      "address": "201 Miracle Mile",
+      "website": "https://hillstonerestaurant.com/",
+      "hours": "Mo-Su 11:00-21:00"
+    },
+    {
+      "id": "n6073265218",
+      "name": "Fuku",
+      "kind": "restaurant",
+      "at": [
+        25.74986,
+        -80.25746
+      ],
+      "address": "135 Miracle Mile"
+    },
+    {
+      "id": "n6073265220",
+      "name": "Jimmy John's",
+      "kind": "fast_food",
+      "at": [
+        25.74987,
+        -80.25731
+      ],
+      "cuisine": "sandwich",
+      "address": "125 Miracle Mile",
+      "website": "https://locations.jimmyjohns.com/fl/coralgables/sandwiches-576.html",
+      "hours": "Mo-Fr 11:00-21:00; Sa-Su 11:00-19:00"
+    },
+    {
+      "id": "n6073265234",
+      "name": "Miller's Ale House",
+      "kind": "restaurant",
+      "at": [
+        25.74988,
+        -80.25688
+      ],
+      "cuisine": "american",
+      "address": "101 Miracle Mile",
+      "website": "https://millersalehouse.com/locations/coral-gables/",
+      "hours": "Mo-Tu 00:00-01:00, 11:00-24:00; We-Sa 00:00-02:00, 11:00-24:00; Su 11:00-24:00"
+    },
+    {
+      "id": "n6073265267",
+      "name": "Denny's",
+      "kind": "restaurant",
+      "at": [
+        25.75002,
+        -80.25525
+      ],
+      "cuisine": "american",
+      "address": "1 Miracle Mile",
+      "website": "https://locations.dennys.com/FL/CORAL-GABLES/209595",
+      "hours": "24/7"
+    },
+    {
+      "id": "n6073275038",
+      "name": "Here You Travel",
+      "kind": "travel_agency",
+      "at": [
+        25.764,
+        -80.25952
+      ],
+      "address": "814 Ponce de Leon Boulevard",
+      "website": "https://hereyoutravel.com/",
+      "hours": "Mo-Fr 09:00-17:00, Sa 09:00-13:00"
+    },
+    {
+      "id": "n6073275079",
+      "name": "Cava",
+      "kind": "restaurant",
+      "at": [
+        25.76443,
+        -80.25834
+      ],
+      "cuisine": "spanish",
+      "address": "3850 Southwest 8th Street",
+      "website": "https://cavamia.com/",
+      "hours": "Mo-We 11:30-16:00; Th 11:30-16:00, 18:30-22:00; Fr-Sa 11:30-16:00, 18:30-22:00; Su 12:00-22:00"
+    },
+    {
+      "id": "n6073277487",
+      "name": "Pizza Hut",
+      "kind": "restaurant",
+      "at": [
+        25.76446,
+        -80.25807
+      ],
+      "cuisine": "pizza",
+      "address": "3830 Southwest 8th Street",
+      "website": "https://locations.pizzahut.com/fl/miami/3830-sw-8th-st",
+      "hours": "Mo-Fr 11:00-24:00; Sa 00:00-01:00, 11:00-22:30; Su 11:00-24:00"
+    },
+    {
+      "id": "n6073277494",
+      "name": "Warsaw Grocery Store",
+      "kind": "convenience",
+      "at": [
+        25.76443,
+        -80.25781
+      ],
+      "address": "3818 Southwest 8th Street",
+      "website": "https://warsawgrocerystore.com/",
+      "hours": "Tu-Fr 11:00-19:00; Sa 10:00-16:00; Su 10:00-15:00"
+    },
+    {
+      "id": "n6073277503",
+      "name": "Veganlitaly",
+      "kind": "restaurant",
+      "at": [
+        25.76444,
+        -80.25756
+      ],
+      "address": "3808 Southwest 8th Street",
+      "website": "https://www.ittlelitaly.com/",
+      "hours": "Tu-We 15:30-21:00; Th 14:00-21:00; Fr 09:00-21:30; Sa 09:30-21:30; Su 09:30-21:00",
+      "checked": "2026-04-05"
+    },
+    {
+      "id": "n6074717989",
+      "name": "Majestic Portuguese Bakehouse",
+      "kind": "cafe",
+      "at": [
+        25.74975,
+        -80.24857
+      ],
+      "cuisine": "portuguese",
+      "address": "3340 Southwest 22nd Street",
+      "website": "http://www.majesticbakehouse.com/",
+      "hours": "Mo-Sa 07:30-19:00; Su 07:30-18:00"
+    },
+    {
+      "id": "n6076173901",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        25.73658,
+        -80.2463
+      ],
+      "cuisine": "burger",
+      "address": "3200 South Dixie Highway",
+      "website": "https://www.mcdonalds.com/us/en-us/location/7147.html",
+      "hours": "24/7"
+    },
+    {
+      "id": "n6076491366",
+      "name": "Pet Supermarket",
+      "kind": "pet",
+      "at": [
+        25.73911,
+        -80.23901
+      ],
+      "address": "2720 South Dixie Highway",
+      "website": "https://www.petsupermarket.com/storelocator/?storeId=136",
+      "hours": "Mo-Sa 09:00-21:00; Su 10:00-19:00"
+    },
+    {
+      "id": "n6076491380",
+      "name": "Milam's Market",
+      "kind": "supermarket",
+      "at": [
+        25.73698,
+        -80.24458
+      ],
+      "address": "2969 Southwest 32nd Avenue",
+      "website": "https://www.milamsmarkets.com/locations/",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n6076495316",
+      "name": "Pollo Tropical",
+      "kind": "fast_food",
+      "at": [
+        25.73915,
+        -80.23879
+      ],
+      "cuisine": "chicken",
+      "address": "2710 South Dixie Highway",
+      "website": "https://locations.pollotropical.com/fl/miami/2710-s.-dixie-hwy",
+      "hours": "Mo-Su 10:30-24:00",
+      "checked": "2024-09-23"
+    },
+    {
+      "id": "n6076527173",
+      "name": "Burger King",
+      "kind": "fast_food",
+      "at": [
+        25.73851,
+        -80.23747
+      ],
+      "cuisine": "burger",
+      "address": "2801 Southwest 27th Avenue",
+      "website": "https://www.bk.com/store-locator/store/restaurant_1236",
+      "hours": "Mo-Su 06:00-24:00"
+    },
+    {
+      "id": "n6076599687",
+      "name": "Domino's",
+      "kind": "fast_food",
+      "at": [
+        25.7428,
+        -80.23767
+      ],
+      "cuisine": "pizza",
+      "address": "2645 Southwest 27th Avenue",
+      "website": "https://pizza.dominos.com/florida/miami/2645-sw-27th-ave",
+      "hours": "Mo-Th 10:00-24:00; Fr-Sa 10:00-01:00; Su 10:00-24:00"
+    },
+    {
+      "id": "n6076599698",
+      "name": "Shell Lumber and Hardware",
+      "kind": "doityourself",
+      "at": [
+        25.74127,
+        -80.23766
+      ],
+      "address": "2733 Southwest 27th Avenue",
+      "hours": "Mo-Fr 07:00-17:00; Sa 08:00-17:00"
+    },
+    {
+      "id": "n6076599713",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        25.75013,
+        -80.23653
+      ],
+      "address": "2500 Southwest 22nd Street",
+      "website": "https://www.cvs.com/store-locator/miami-fl-pharmacies/2500-sw-22nd-st-miami-fl-33145/storeid=564"
+    },
+    {
+      "id": "n6079799028",
+      "name": "Tire Kingdom",
+      "kind": "tyres",
+      "at": [
+        25.76529,
+        -80.24057
+      ],
+      "address": "2821 Southwest 8th Street",
+      "website": "https://www.tirekingdom.com/store/6076/miami-fl-33135-4620",
+      "hours": "Mo-Sa 08:00-17:00; Su 09:00-17:00"
+    },
+    {
+      "id": "n6080057025",
+      "name": "Red Carpet Italian Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.76444,
+        -80.25137
+      ],
+      "cuisine": "italian",
+      "address": "3438 Southwest 8th Street",
+      "website": "https://www.redcarpetrestaurant.com/locations"
+    },
+    {
+      "id": "n6080057062",
+      "name": "La Carreta Cuban Restaurant - Little Havana",
+      "kind": "restaurant",
+      "at": [
+        25.76453,
+        -80.25385
+      ],
+      "cuisine": "cuban;latin_american",
+      "address": "3632 Southwest 8th Street",
+      "website": "http://lacarreta.com/locations/",
+      "hours": "Su-Th 08:00-24:00; Fr 08:00-02:00; Sa 08:00-03:00"
+    },
+    {
+      "id": "n6080057205",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        25.76492,
+        -80.24122
+      ],
+      "cuisine": "burger",
+      "address": "2920 Southwest 8th Street",
+      "website": "https://www.mcdonalds.com/us/en-us/location/7296.html",
+      "hours": "Mo-Su 05:00-24:00"
+    },
+    {
+      "id": "n6082620681",
+      "name": "Chase",
+      "kind": "bank",
+      "at": [
+        25.76497,
+        -80.23865
+      ],
+      "address": "801 Southwest 27th Avenue",
+      "website": "https://locator.chase.com/fl/miami/801-sw-27th-ave",
+      "hours": "Mo-Fr 09:00-17:00; Sa 09:00-14:00"
+    },
+    {
+      "id": "n6112915271",
+      "name": "Beehive Juice Bar",
+      "kind": "cafe",
+      "at": [
+        25.7331,
+        -80.30067
+      ],
+      "address": "6490 Bird Road",
+      "website": "https://www.beehivejuicebarandcafe.getsauce.com/",
+      "hours": "Mo-Sa 09:00-19:00"
+    },
+    {
+      "id": "n6114152485",
+      "name": "Al-Amir",
+      "kind": "fast_food",
+      "at": [
+        25.73329,
+        -80.2991
+      ],
+      "address": "6420 Southwest 40th Street"
+    },
+    {
+      "id": "n6299289289",
+      "name": "Cascade Pool Cafe at The Biltmore Hotel Miami",
+      "kind": "restaurant",
+      "at": [
+        25.74052,
+        -80.27879
+      ],
+      "cuisine": "american",
+      "address": "1200 Anastasia Avenue",
+      "website": "https://www.biltmorehotel.com/dining/cascade/",
+      "hours": "Mo-Su 11:00-17:00"
+    },
+    {
+      "id": "n6299289291",
+      "name": "Retail Shop",
+      "kind": "gift",
+      "at": [
+        25.7408,
+        -80.27883
+      ]
+    },
+    {
+      "id": "n6299289292",
+      "name": "Fontana Italian Biltmore Hotel Miami",
+      "kind": "restaurant",
+      "at": [
+        25.74058,
+        -80.27836
+      ],
+      "cuisine": "italian",
+      "address": "1200 Anastasia Avenue",
+      "website": "https://www.biltmorehotel.com/dining/fontana/",
+      "hours": "Mo-Sa 07:00-22:00; Su 10:00-22:00",
+      "level": "1"
+    },
+    {
+      "id": "n6299289294",
+      "name": "The Biltmore Bar",
+      "kind": "bar",
+      "at": [
+        25.74081,
+        -80.27835
+      ],
+      "address": "1200 Anastasia Avenue",
+      "level": "1"
+    },
+    {
+      "id": "n6299289299",
+      "name": "Golf Pro Shop",
+      "kind": "sports",
+      "at": [
+        25.73971,
+        -80.27946
+      ],
+      "hours": "Mo-Sa 09:30-18:00"
+    },
+    {
+      "id": "n6299289300",
+      "name": "Premier Golf Fitting",
+      "kind": "sports",
+      "at": [
+        25.73969,
+        -80.2793
+      ]
+    },
+    {
+      "id": "n6299289301",
+      "name": "19th Hole Sports Bar & Grill",
+      "kind": "pub",
+      "at": [
+        25.73983,
+        -80.27958
+      ],
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "n6358297685",
+      "name": "Publix",
+      "kind": "supermarket",
+      "at": [
+        25.77143,
+        -80.25501
+      ],
+      "address": "106 Ponce De Leon Boulevard",
+      "website": "https://www.publix.com/locations/1288",
+      "hours": "Mo-Sa 07:00-23:00, 09:00-18:00; Su 07:00-22:00"
+    },
+    {
+      "id": "n6440664791",
+      "name": "Pizza Hut",
+      "kind": "restaurant",
+      "at": [
+        25.74986,
+        -80.24919
+      ],
+      "cuisine": "pizza",
+      "address": "3396 Southwest 22nd Street",
+      "website": "https://locations.pizzahut.com/fl/miami/3396-coral-way",
+      "hours": "Mo-Th, Su 11:00-22:00; Fr, Sa 11:00-23:00"
+    },
+    {
+      "id": "n6440668419",
+      "name": "305 Peruvian Modern Cuisine",
+      "kind": "restaurant",
+      "at": [
+        25.74982,
+        -80.24947
+      ],
+      "cuisine": "peruvian"
+    },
+    {
+      "id": "n6446809493",
+      "name": "Don Pan International Bakery",
+      "kind": "restaurant",
+      "at": [
+        25.72599,
+        -80.26201
+      ],
+      "cuisine": "mexican;venezuelan;international;latin_american",
+      "address": "400 South Dixie Highway",
+      "website": "https://donpan.com/",
+      "hours": "Mo-Sa 07:00-21:00, Su 08:00-20:00"
+    },
+    {
+      "id": "n6446809494",
+      "name": "Chicken Kitchen",
+      "kind": "restaurant",
+      "at": [
+        25.72605,
+        -80.2619
+      ],
+      "cuisine": "american",
+      "address": "400 South Dixie Highway"
+    },
+    {
+      "id": "n6575655591",
+      "name": "KFC",
+      "kind": "fast_food",
+      "at": [
+        25.76552,
+        -80.23439
+      ],
+      "cuisine": "chicken",
+      "address": "2375 Southwest 8th Street",
+      "website": "https://locations.kfc.com/fl/miami/2375-sw-8th-street"
+    },
+    {
+      "id": "n6575658985",
+      "name": "Taco Bell",
+      "kind": "fast_food",
+      "at": [
+        25.76552,
+        -80.23424
+      ],
+      "cuisine": "tex-mex",
+      "address": "2375 Southwest 8th Street",
+      "website": "https://locations.tacobell.com/fl/miami/2375-sw-8th-street.html",
+      "hours": "Mo-Th 10:00-24:00; Fr-Sa 10:00-01:00; Su 10:00-24:00"
+    },
+    {
+      "id": "n6576671203",
+      "name": "Publix",
+      "kind": "pharmacy",
+      "at": [
+        25.7711,
+        -80.25505
+      ],
+      "hours": "Mo-Fr 09:00-21:00; Sa 09:00-19:00; Su 11:00-18:00; PH off"
+    },
+    {
+      "id": "n6833565213",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        25.73375,
+        -80.25329
+      ]
+    },
+    {
+      "id": "n6912995626",
+      "name": "Cinépolis Luxury Cinemas",
+      "kind": "cinema",
+      "at": [
+        25.7287,
+        -80.24237
+      ],
+      "address": "3105 Grand Avenue"
+    },
+    {
+      "id": "n6932414793",
+      "name": "Landmark at Merrick Park",
+      "kind": "cinema",
+      "at": [
+        25.73139,
+        -80.26091
+      ],
+      "website": "https://www.landmarktheatres.com/miami/the-landmark-at-merrick-park/"
+    },
+    {
+      "id": "n7141669758",
+      "name": "Citibank",
+      "kind": "bank",
+      "at": [
+        25.71498,
+        -80.27578
+      ],
+      "address": "1190 South Dixie Highway",
+      "hours": "Mo-Fr 10:00-17:00"
+    },
+    {
+      "id": "n7287105140",
+      "name": "Wild Fork Foods",
+      "kind": "supermarket",
+      "at": [
+        25.7152,
+        -80.27556
+      ],
+      "address": "1180 South Dixie Highway",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    {
+      "id": "n7390272501",
+      "name": "Ace Hardware",
+      "kind": "doityourself",
+      "at": [
+        25.73489,
+        -80.28758
+      ],
+      "address": "5749 Southwest 40th Street",
+      "hours": "Mo-Fr 08:00-20:00; Sa 08:00-19:00; Su 09:00-18:00"
+    },
+    {
+      "id": "n7390272502",
+      "name": "Crown",
+      "kind": "wine",
+      "at": [
+        25.73489,
+        -80.28767
+      ],
+      "address": "5749 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272503",
+      "name": "Subway",
+      "kind": "fast_food",
+      "at": [
+        25.73489,
+        -80.28748
+      ],
+      "cuisine": "sandwich",
+      "address": "5749 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272504",
+      "name": "New Company Beauty Shop",
+      "kind": "beauty",
+      "at": [
+        25.7349,
+        -80.28739
+      ],
+      "address": "5747 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272505",
+      "name": "Blue Sky Food by the Pound",
+      "kind": "restaurant",
+      "at": [
+        25.73488,
+        -80.28775
+      ],
+      "cuisine": "latin_american;cuban",
+      "address": "5751 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272507",
+      "name": "Jeweler's Gold and Gifts",
+      "kind": "jewelry",
+      "at": [
+        25.73481,
+        -80.28788
+      ],
+      "address": "5753 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272508",
+      "name": "Apizza Brooklyn",
+      "kind": "restaurant",
+      "at": [
+        25.73481,
+        -80.28802
+      ],
+      "cuisine": "italian",
+      "address": "5755 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272509",
+      "name": "Esthetique Spa",
+      "kind": "beauty",
+      "at": [
+        25.73481,
+        -80.28783
+      ],
+      "address": "5751 Southwest 40th Street"
+    },
+    {
+      "id": "n7390272518",
+      "name": "Space Coast Credit Union",
+      "kind": "bank",
+      "at": [
+        25.73418,
+        -80.28868
+      ],
+      "address": "5785 Southwest 40th Street"
+    },
+    {
+      "id": "n7411384660",
+      "name": "Vapor Shark",
+      "kind": "yes",
+      "at": [
+        25.7332,
+        -80.30165
+      ],
+      "address": "6550 Southwest 40th Street"
+    },
+    {
+      "id": "n7411384661",
+      "name": "L'Amour Boutique",
+      "kind": "clothes",
+      "at": [
+        25.7332,
+        -80.30177
+      ],
+      "address": "6558 Southwest 40th Street"
+    },
+    {
+      "id": "n7520589414",
+      "name": "El Mago de las Fritas",
+      "kind": "restaurant",
+      "at": [
+        25.76328,
+        -80.29081
+      ],
+      "cuisine": "cuban;latin_american",
+      "address": "5828 Southwest 8th Street",
+      "website": "http://www.elmagodelasfritas.com/",
+      "hours": "Mo-Sa 11:00-20:00"
+    },
+    {
+      "id": "n7523390744",
+      "name": "Rey's Pizza",
+      "kind": "restaurant",
+      "at": [
+        25.76312,
+        -80.29869
+      ],
+      "cuisine": "pizza;cuban",
+      "address": "6340 Southwest 8th Street",
+      "hours": "24/7"
+    },
+    {
+      "id": "n7523527707",
+      "name": "CVS Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        25.76391,
+        -80.28759
+      ],
+      "address": "5695 Southwest 8th Street",
+      "website": "https://www.cvs.com/store-locator/cvs-pharmacy-address/5695+Southwest+8th+Street-Miami-FL-33134/storeid=3443",
+      "hours": "Mo-Fr 08:00-20:00; Sa 09:00-18:00; Su 10:00-18:00"
+    },
+    {
+      "id": "n7523527708",
+      "name": "City National Bank",
+      "kind": "bank",
+      "at": [
+        25.76327,
+        -80.28929
+      ],
+      "address": "5782 Southwest 8th Street",
+      "hours": "Mo-Fr 08:30-16:00"
+    },
+    {
+      "id": "n7523588428",
+      "name": "Bank of America",
+      "kind": "bank",
+      "at": [
+        25.7636,
+        -80.29192
+      ],
+      "address": "5921 Southwest 8th Street",
+      "website": "https://locators.bankofamerica.com/fl/miami/sales-office-atm-miami-109888.html",
+      "hours": "Mo-Fr 10:00-16:00; Sa 09:00-15:00"
+    },
+    {
+      "id": "n7523588429",
+      "name": "La Palma",
+      "kind": "restaurant",
+      "at": [
+        25.76352,
+        -80.29478
+      ],
+      "cuisine": "latin_american;cuban",
+      "address": "6091 Southwest 8th Street",
+      "hours": "24/7"
+    },
+    {
+      "id": "n7523588432",
+      "name": "Chase",
+      "kind": "bank",
+      "at": [
+        25.75213,
+        -80.28762
+      ],
+      "address": "2000 Southwest 57th Avenue",
+      "website": "https://locator.chase.com/fl/miami/2000-sw-57th-ave",
+      "hours": "Mo-Fr 09:30-16:00; Sa 09:30-12:30"
+    },
+    {
+      "id": "n7524329314",
+      "name": "AutoZone",
+      "kind": "car_parts",
+      "at": [
+        25.76292,
+        -80.29362
+      ],
+      "address": "6010 Southwest 8th Street",
+      "website": "https://www.autozone.com/locations/fl/west-miami/6010-sw-8th-st.html",
+      "hours": "Mo-Sa 07:30-21:00; Su 08:00-20:00",
+      "checked": "2025-08-06"
+    },
+    {
+      "id": "n7524507212",
+      "name": "T-Mobile",
+      "kind": "mobile_phone",
+      "at": [
+        25.76334,
+        -80.28905
+      ],
+      "address": "5760 Southwest 8th Street",
+      "website": "https://www.t-mobile.com/store-locator/fl/miami/8th-sw-57th",
+      "hours": "Mo-Sa 09:00-21:00; Su 11:00-19:00"
+    },
+    {
+      "id": "n7524556918",
+      "name": "Sunstate Bank",
+      "kind": "bank",
+      "at": [
+        25.76326,
+        -80.28877
+      ],
+      "address": "5722 Southwest 8th Street",
+      "website": "https://www.sunstatefl.com/about-us/location-details.html?id=11100&location-information=west-miami-5722-sw-8th-street--west-miami-fl-33144",
+      "hours": "Mo-Th 09:00-16:00; Fr 09:00-18:00"
+    },
+    {
+      "id": "n7524682886",
+      "name": "Ocean Bank",
+      "kind": "bank",
+      "at": [
+        25.74742,
+        -80.26227
+      ],
+      "address": "2655 Southwest 42nd Avenue",
+      "website": "https://www.oceanbank.com/coral-gables-locations.html",
+      "hours": "Mo-Th 09:00-16:00; Fr 09:00-18:00"
+    },
+    {
+      "id": "n7527823811",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        25.76331,
+        -80.26292
+      ],
+      "cuisine": "burger",
+      "address": "4180 Southwest 9th Street",
+      "website": "https://www.mcdonalds.com/us/en-us/location/2287.html",
+      "hours": "24/7"
+    },
+    {
+      "id": "n7527893751",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        25.76427,
+        -80.27416
+      ],
+      "address": "4801 Southwest 8th Street",
+      "website": "https://www.cvs.com/store-locator/cvs-pharmacy-address/4801+Southwest+8th+Street-Miami-FL-33134/storeid=588",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    {
+      "id": "n7527993810",
+      "name": "Antigua Guatemala",
+      "kind": "restaurant",
+      "at": [
+        25.77247,
+        -80.23993
+      ],
+      "cuisine": "guatemalan;latin_american",
+      "address": "2741 West Flagler Street",
+      "website": "https://www.facebook.com/AntiguaGuatemalaRestaurant/",
+      "hours": "Mo-Th 09:00-23:00; Fr-Sa 09:00-24:00; Su 09:00-23:00"
+    },
+    {
+      "id": "n7535404474",
+      "name": "Burger King",
+      "kind": "fast_food",
+      "at": [
+        25.75292,
+        -80.26249
+      ],
+      "cuisine": "burger",
+      "address": "395 Alcazar Avenue",
+      "website": "https://www.bk.com/store-locator/store/restaurant_50",
+      "hours": "Mo-Su 06:00-23:00"
+    },
+    {
+      "id": "n7535708746",
+      "name": "Rey's Pizza",
+      "kind": "restaurant",
+      "at": [
+        25.77265,
+        -80.23462
+      ],
+      "cuisine": "pizza;cuban",
+      "address": "2391 West Flagler Street",
+      "hours": "24/7",
+      "checked": "2025-11-06"
+    },
+    {
+      "id": "n7535877337",
+      "name": "El Atlacatl",
+      "kind": "restaurant",
+      "at": [
+        25.76507,
+        -80.2468
+      ],
+      "cuisine": "salvadoran;latin_american",
+      "address": "3199 Southwest 8th Street",
+      "website": "https://elatlacatlmiami.com/",
+      "hours": "Mo-Su 08:00-24:00"
+    },
+    {
+      "id": "n7535969306",
+      "name": "Safelite AutoGlass",
+      "kind": "car_repair",
+      "at": [
+        25.76528,
+        -80.24021
+      ],
+      "address": "2757 Southwest 8th Street",
+      "website": "https://www.safelite.com/stores/Dade",
+      "hours": "Mo-Sa 08:00-17:00"
+    },
+    {
+      "id": "n7535981125",
+      "name": "Pollo Campero",
+      "kind": "fast_food",
+      "at": [
+        25.76492,
+        -80.24044
+      ],
+      "cuisine": "chicken",
+      "address": "2800 Southwest 8th Street",
+      "website": "https://us.campero.com/locations/calle-ocho",
+      "hours": "Mo-Su 11:00-20:00"
+    },
+    {
+      "id": "n7538451828",
+      "name": "Chipotle",
+      "kind": "fast_food",
+      "at": [
+        25.74933,
+        -80.25437
+      ],
+      "cuisine": "mexican",
+      "address": "2235 Southwest 37th Avenue",
+      "website": "https://locations.chipotle.com/fl/miami/2235-sw-37th-ave",
+      "hours": "Mo-Su 10:45-23:00"
+    },
+    {
+      "id": "n7538451829",
+      "name": "Pei Wei",
+      "kind": "restaurant",
+      "at": [
+        25.7492,
+        -80.25437
+      ],
+      "cuisine": "asian",
+      "address": "2283 Southwest 37th Avenue",
+      "website": "https://www.peiwei.com/florida/240-coral-gables/",
+      "hours": "Mo-Su 11:00-20:00"
+    },
+    {
+      "id": "n7538681786",
+      "name": "Target",
+      "kind": "department_store",
+      "at": [
+        25.75492,
+        -80.25904
+      ],
+      "address": "1906 Ponce de Leon Boulevard",
+      "website": "https://www.target.com/sl/coral-gables/3350",
+      "hours": "Mo-Su 08:00-23:00"
+    },
+    {
+      "id": "n7538874289",
+      "name": "Montes de Oca",
+      "kind": "restaurant",
+      "at": [
+        25.76398,
+        -80.28058
+      ],
+      "cuisine": "cuban",
+      "address": "5241 Southwest 8th Street",
+      "hours": "24/7"
+    },
+    {
+      "id": "n7557799358",
+      "name": "Verizon",
+      "kind": "mobile_phone",
+      "at": [
+        25.7389,
+        -80.2397
+      ],
+      "address": "2720 South Dixie Highway"
+    },
+    {
+      "id": "n7557799360",
+      "name": "AT&T",
+      "kind": "mobile_phone",
+      "at": [
+        25.73892,
+        -80.23962
+      ],
+      "address": "2720 South Dixie Highway",
+      "website": "https://www.att.com/stores/florida/miami/47095",
+      "hours": "Mo-Fr 10:00-20:00; Sa 10:00-18:00; Su 12:00-17:00"
+    },
+    {
+      "id": "n7557799361",
+      "name": "Subway",
+      "kind": "fast_food",
+      "at": [
+        25.73895,
+        -80.23938
+      ],
+      "cuisine": "sandwich",
+      "address": "2720 South Dixie Highway"
+    },
+    {
+      "id": "n7557799362",
+      "name": "Supercuts",
+      "kind": "hairdresser",
+      "at": [
+        25.73895,
+        -80.23943
+      ],
+      "address": "2720 South Dixie Highway",
+      "website": "https://www.supercuts.com/locations/fl/coconut-grove/dixie-highway-shopping-haircuts-82780.html",
+      "hours": "Mo-Su 10:00-18:00"
+    },
+    {
+      "id": "n7557799363",
+      "name": "Pet Supermarket",
+      "kind": "pet",
+      "at": [
+        25.739,
+        -80.2393
+      ],
+      "address": "2720 South Dixie Highway"
+    },
+    {
+      "id": "n7557799364",
+      "name": "TCBY",
+      "kind": "ice_cream",
+      "at": [
+        25.73904,
+        -80.23921
+      ],
+      "cuisine": "frozen_yogurt",
+      "address": "2720 South Dixie Highway",
+      "website": "https://www.tcby.com/find-a-store/"
+    },
+    {
+      "id": "n7557799365",
+      "name": "Subway",
+      "kind": "fast_food",
+      "at": [
+        25.73904,
+        -80.23914
+      ],
+      "cuisine": "sandwich",
+      "address": "2720 South Dixie Highway",
+      "website": "https://restaurants.subway.com/united-states/fl/miami/2720-b-south-dixie-highway",
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    {
+      "id": "n7590218582",
+      "name": "Visionworks",
+      "kind": "optician",
+      "at": [
+        25.75025,
+        -80.24902
+      ],
+      "address": "3301 Southwest 22nd Street",
+      "website": "https://locations.visionworks.com/ll/US/FL/Miami/3301-Coral-Way",
+      "hours": "Mo-Sa 11:00-18:00"
+    },
+    {
+      "id": "n7590218583",
+      "name": "The Vitamin Shoppe",
+      "kind": "nutrition_supplements",
+      "at": [
+        25.75025,
+        -80.24891
+      ],
+      "address": "3301 Southwest 22nd Street",
+      "website": "https://locations.vitaminshoppe.com/fl/miami/vitamins-supplements-miami-fl-481.html",
+      "hours": "Mo-Sa 09:30-18:30; Su 11:00-18:00"
+    },
+    {
+      "id": "n7613806831",
+      "name": "Panera Bread",
+      "kind": "fast_food",
+      "at": [
+        25.74986,
+        -80.25752
+      ],
+      "cuisine": "sandwich;bakery",
+      "address": "137 Miracle Mile",
+      "website": "https://locations.panerabread.com/fl/coral-gables/137-miracle-mile.html",
+      "hours": "Mo-Fr 07:00-21:00; Sa-Su 07:00-20:00"
+    },
+    {
+      "id": "n7613832770",
+      "name": "Kao Sushi & Grill",
+      "kind": "restaurant",
+      "at": [
+        25.74987,
+        -80.25737
+      ],
+      "cuisine": "sushi",
+      "address": "127 Miracle Mile",
+      "website": "https://www.kaosushigrill.com/location-contact/",
+      "hours": "Mo-We 11:30-22:00; Th-Sa 11:30-23:00; Su 11:30-22:00"
+    },
+    {
+      "id": "n763658377",
+      "name": "The Grove Spot",
+      "kind": "bar",
+      "at": [
+        25.72933,
+        -80.24177
+      ]
+    },
+    {
+      "id": "n763658494",
+      "name": "GreenStreet",
+      "kind": "cafe",
+      "at": [
+        25.72674,
+        -80.24399
+      ]
+    },
+    {
+      "id": "n763659225",
+      "name": "Barracuda",
+      "kind": "bar",
+      "at": [
+        25.72776,
+        -80.24322
+      ]
+    },
+    {
+      "id": "n8063849894",
+      "name": "iLash and Skincare",
+      "kind": "beauty",
+      "at": [
+        25.72541,
+        -80.2627
+      ],
+      "address": "430 South Dixie Highway"
+    },
+    {
+      "id": "n8301581236",
+      "name": "BankUnited",
+      "kind": "bank",
+      "at": [
+        25.76437,
+        -80.25444
+      ],
+      "address": "3650 Southwest 8th Street",
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    {
+      "id": "n8489802784",
+      "name": "Marathon",
+      "kind": "convenience",
+      "at": [
+        25.77426,
+        -80.256
+      ],
+      "address": "60 Northwest 2nd Terrace"
+    },
+    {
+      "id": "n8489980306",
+      "name": "National Funeral Homes",
+      "kind": "funeral_directors",
+      "at": [
+        25.77367,
+        -80.2553
+      ]
+    },
+    {
+      "id": "n8501929075",
+      "name": "Carvel",
+      "kind": "ice_cream",
+      "at": [
+        25.77225,
+        -80.25653
+      ],
+      "cuisine": "ice_cream"
+    },
+    {
+      "id": "n8501929076",
+      "name": "Optical 9",
+      "kind": "optician",
+      "at": [
+        25.77226,
+        -80.25648
+      ]
+    },
+    {
+      "id": "n8501929077",
+      "name": "Vicky Bakery",
+      "kind": "bakery",
+      "at": [
+        25.77226,
+        -80.25644
+      ]
+    },
+    {
+      "id": "n8501929078",
+      "name": "Five Star",
+      "kind": "jewelry",
+      "at": [
+        25.77226,
+        -80.2564
+      ]
+    },
+    {
+      "id": "n8501929079",
+      "name": "PT Nails",
+      "kind": "beauty",
+      "at": [
+        25.77226,
+        -80.25631
+      ]
+    },
+    {
+      "id": "n8501929081",
+      "name": "The UPS Store",
+      "kind": "copyshop",
+      "at": [
+        25.77226,
+        -80.25616
+      ]
+    },
+    {
+      "id": "n8501929082",
+      "name": "Little Caesars",
+      "kind": "fast_food",
+      "at": [
+        25.77222,
+        -80.25598
+      ],
+      "cuisine": "pizza",
+      "website": "https://littlecaesars.com/en-us/store/7779/"
+    },
+    {
+      "id": "n8501929085",
+      "name": "CosmoProf",
+      "kind": "hairdresser_supply",
+      "at": [
+        25.77223,
+        -80.25577
+      ]
+    },
+    {
+      "id": "n8501929086",
+      "name": "Sally Beauty",
+      "kind": "hairdresser_supply",
+      "at": [
+        25.77223,
+        -80.25571
+      ]
+    },
+    {
+      "id": "n8694944761",
+      "name": "Pauloluigi",
+      "kind": "restaurant",
+      "at": [
+        25.73564,
+        -80.23949
+      ],
+      "website": "https://www.pauloluigicg.com/"
+    },
+    {
+      "id": "n8699013758",
+      "name": "Monalisa Pizzeria Italian Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.76436,
+        -80.2727
+      ],
+      "cuisine": "pizza",
+      "website": "https://monalisapizzeria.menufy.com/"
+    },
+    {
+      "id": "n9044230448",
+      "name": "Edward Bernier",
+      "kind": "optician",
+      "at": [
+        25.72862,
+        -80.24222
+      ],
+      "address": "3015 Grand Avenue",
+      "website": "https://www.edwardbeiner.com/boutiques/coconut-grove/",
+      "hours": "Mo-We 11:00-19:00, Th-Sa 11:00-20:00, Su 12:00-20:00"
+    },
+    {
+      "id": "n9225069829",
+      "name": "Ferdinand Funeral Homes & Crematory",
+      "kind": "funeral_directors",
+      "at": [
+        25.76508,
+        -80.23729
+      ],
+      "address": "2546 SW 8th St",
+      "website": "https://www.ferdinandfuneralhomes.com/",
+      "hours": "24/7"
+    },
+    {
+      "id": "n9559444279",
+      "name": "Peacock Garden",
+      "kind": "restaurant",
+      "at": [
+        25.72689,
+        -80.24058
+      ],
+      "cuisine": "steak_house",
+      "address": "2889 McFarlane Road",
+      "website": "https://peacockgardenrestobar.com/"
+    },
+    {
+      "id": "n9649323333",
+      "name": "Van Orsdel Funeral & Cremation Services",
+      "kind": "funeral_directors",
+      "at": [
+        25.76399,
+        -80.271
+      ],
+      "address": "4600 Southwest 8th Street",
+      "website": "https://www.vanorsdel.com/",
+      "hours": "24/7"
+    },
+    {
+      "id": "n9738008725",
+      "name": "Pascal's On Ponce",
+      "kind": "restaurant",
+      "at": [
+        25.74759,
+        -80.25826
+      ],
+      "address": "2611 Ponce de Leon Boulevard"
+    },
+    {
+      "id": "n9768312811",
+      "name": "Benihana",
+      "kind": "restaurant",
+      "at": [
+        25.74929,
+        -80.2595
+      ],
+      "cuisine": "japanese;teppanyaki;steak",
+      "address": "242 Miracle Mile",
+      "hours": "Mo-Th 11:30-22:00; Fr 11:30-23:00; Sa 12:00-23:00; Su 12:00-22:00"
+    },
+    {
+      "id": "n9789284017",
+      "name": "Luis Galindo Latin America Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.76298,
+        -80.28803
+      ]
+    },
+    {
+      "id": "n9996482852",
+      "name": "Groovys Pizza & Grill",
+      "kind": "restaurant",
+      "at": [
+        25.74088,
+        -80.23812
+      ],
+      "cuisine": "pizza;burger",
+      "address": "2770 Southwest 27th Avenue",
+      "website": "https://www.groovyspizzaandgrill.com/"
+    },
+    {
+      "id": "n9996729384",
+      "name": "Bid Daddy's Wine & Liquors",
+      "kind": "alcohol",
+      "at": [
+        25.73572,
+        -80.23792
+      ]
+    },
+    {
+      "id": "r8731086",
+      "name": "Books and Books Bookstore/Cafe",
+      "kind": "books",
+      "at": [
+        25.75061,
+        -80.25996
+      ],
+      "address": "265 Aragon Avenue"
+    },
+    {
+      "id": "w1000779621",
+      "name": "Actors' Playhouse at the Miracle Theatre",
+      "kind": "theatre",
+      "at": [
+        25.74925,
+        -80.26033
+      ],
+      "address": "280 Miracle Mile",
+      "checked": "2026-07-22"
+    },
+    {
+      "id": "w1000837487",
+      "name": "Strada in the Grove",
+      "kind": "restaurant",
+      "at": [
+        25.72755,
+        -80.24502
+      ],
+      "cuisine": "italian",
+      "address": "3176 Commodore Plaza"
+    },
+    {
+      "id": "w1005780281",
+      "name": "Bugatti Bistro",
+      "kind": "restaurant",
+      "at": [
+        25.74843,
+        -80.25889
+      ],
+      "cuisine": "italian",
+      "address": "2504 Ponce de Leon Boulevard"
+    },
+    {
+      "id": "w1091515242",
+      "name": "Oak Harbor's laundry",
+      "kind": "laundry",
+      "at": [
+        25.73311,
+        -80.23832
+      ]
+    },
+    {
+      "id": "w1274267731",
+      "name": "Knight Center for Music Innovation",
+      "kind": "theatre",
+      "at": [
+        25.71806,
+        -80.28118
+      ],
+      "address": "5513 San Amaro Drive"
+    },
+    {
+      "id": "w1315213257",
+      "name": "Wendy's",
+      "kind": "fast_food",
+      "at": [
+        25.76512,
+        -80.23422
+      ],
+      "cuisine": "burger",
+      "address": "2370 Southwest 8th Street",
+      "website": "https://locations.wendys.com/united-states/fl/miami/2370-sw-8th-st",
+      "hours": "06:30-22:00"
+    },
+    {
+      "id": "w1334847135",
+      "name": "El Churrascaso Grill Bird Road",
+      "kind": "restaurant",
+      "at": [
+        25.73394,
+        -80.30106
+      ]
+    },
+    {
+      "id": "w1378291282",
+      "name": "Opulence Entertainment Group",
+      "kind": "party",
+      "at": [
+        25.74155,
+        -80.2628
+      ],
+      "address": "400 University Dr",
+      "website": "https://www.opulencemia.com/",
+      "hours": "Mo-Fr 10:00-20:00; Sa 11:00-21:00; Su closed",
+      "level": "2"
+    },
+    {
+      "id": "w274313761",
+      "name": "Shell",
+      "kind": "convenience",
+      "at": [
+        25.73925,
+        -80.23846
+      ],
+      "address": "2775 Southwest 28th Terrace"
+    },
+    {
+      "id": "w278823403",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        25.71593,
+        -80.2746
+      ],
+      "cuisine": "burger",
+      "address": "1148 South Dixie Highway",
+      "website": "https://www.mcdonalds.com/us/en-us/location/14782.html",
+      "hours": "Mo-Su 06:00-23:00"
+    },
+    {
+      "id": "w278823410",
+      "name": "Advance Auto Parts",
+      "kind": "car_parts",
+      "at": [
+        25.73333,
+        -80.25244
+      ],
+      "website": "https://stores.advanceautoparts.com/fl/miami/3095-mundy-st"
+    },
+    {
+      "id": "w278823433",
+      "name": "Taco Bell",
+      "kind": "fast_food",
+      "at": [
+        25.73648,
+        -80.24554
+      ],
+      "cuisine": "tex-mex",
+      "address": "2935 Southwest 32nd Avenue",
+      "website": "https://locations.tacobell.com/fl/miami/2935-sw-32nd-ave.html",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    {
+      "id": "w291775638",
+      "name": "Shops at Merrick Park",
+      "kind": "mall",
+      "at": [
+        25.73156,
+        -80.26015
+      ],
+      "address": "358 San Lorenzo Avenue",
+      "website": "https://www.villageofmerrickpark.com/"
+    },
+    {
+      "id": "w298111882",
+      "name": "Publix",
+      "kind": "supermarket",
+      "at": [
+        25.74812,
+        -80.26116
+      ],
+      "address": "2551 South Le Jeune Road",
+      "website": "https://www.publix.com/locations/84",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "w301295333",
+      "name": "The Home Depot",
+      "kind": "doityourself",
+      "at": [
+        25.7361,
+        -80.24432
+      ],
+      "address": "2999 Southwest 32nd Avenue",
+      "website": "https://www.homedepot.com/l/Coconut-Grove/FL/Miami/33133/6856",
+      "hours": "Mo-Sa 06:00-20:00; Su 07:00-20:00"
+    },
+    {
+      "id": "w301295334",
+      "name": "Grove Liquors",
+      "kind": "alcohol",
+      "at": [
+        25.73665,
+        -80.24443
+      ],
+      "address": "2991 Southwest 32nd Avenue",
+      "website": "https://www.milamsmarkets.com/locations/",
+      "hours": "Mo-Sa 09:00-21:00; Su 11:00-19:00"
+    },
+    {
+      "id": "w301295335",
+      "name": "BP Shop",
+      "kind": "convenience",
+      "at": [
+        25.73674,
+        -80.24563
+      ],
+      "address": "3198 South Dixie Highway"
+    },
+    {
+      "id": "w301301318",
+      "name": "Wendy's",
+      "kind": "fast_food",
+      "at": [
+        25.73385,
+        -80.25211
+      ],
+      "cuisine": "burger",
+      "address": "3600 South Dixie Highway",
+      "website": "https://locations.wendys.com/united-states/fl/miami/3600-s-dixie-hwy",
+      "hours": "06:30-22:00"
+    },
+    {
+      "id": "w301827431",
+      "name": "Winn-Dixie",
+      "kind": "supermarket",
+      "at": [
+        25.751,
+        -80.24778
+      ],
+      "address": "3275 Southwest 22nd Street",
+      "website": "https://www.winndixie.com/storedetails/miami/fl?search=251"
+    },
+    {
+      "id": "w301827436",
+      "name": "KFC",
+      "kind": "fast_food",
+      "at": [
+        25.75041,
+        -80.25093
+      ],
+      "cuisine": "chicken",
+      "address": "3535 Southwest 22nd Street",
+      "website": "https://locations.kfc.com/fl/miami/3535-sw-22nd-street"
+    },
+    {
+      "id": "w301827437",
+      "name": "Sears",
+      "kind": "department_store",
+      "at": [
+        25.75069,
+        -80.25327
+      ]
+    },
+    {
+      "id": "w301827440",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        25.75047,
+        -80.25159
+      ]
+    },
+    {
+      "id": "w301827442",
+      "name": "Taco Bell",
+      "kind": "fast_food",
+      "at": [
+        25.74976,
+        -80.24612
+      ],
+      "cuisine": "tex-mex",
+      "address": "3190 Southwest 22nd Street",
+      "website": "https://locations.tacobell.com/fl/miami/3190-coral-way.html"
+    },
+    {
+      "id": "w301827443",
+      "name": "Burger King",
+      "kind": "fast_food",
+      "at": [
+        25.75046,
+        -80.24351
+      ],
+      "cuisine": "burger",
+      "address": "3051 Coral Way",
+      "website": "https://www.bk.com/store-locator/store/restaurant_5",
+      "hours": "06:00-22:00"
+    },
+    {
+      "id": "w301827445",
+      "name": "Raising Cane's",
+      "kind": "fast_food",
+      "at": [
+        25.74962,
+        -80.25232
+      ],
+      "cuisine": "chicken"
+    },
+    {
+      "id": "w301827450",
+      "name": "Pollo Tropical",
+      "kind": "fast_food",
+      "at": [
+        25.75044,
+        -80.255
+      ],
+      "cuisine": "chicken",
+      "address": "2350 Douglas Road",
+      "website": "https://locations.pollotropical.com/fl/miami/2350-douglas-road",
+      "hours": "Mo-Su 10:00-24:00",
+      "checked": "2024-09-23"
+    },
+    {
+      "id": "w301827952",
+      "name": "Ross",
+      "kind": "department_store",
+      "at": [
+        25.74929,
+        -80.25491
+      ],
+      "address": "2 Miracle Mile",
+      "hours": "Mo-Th 08:00-23:00; Fr-Sa 08:00-24:00; Su 08:30-23:00"
+    },
+    {
+      "id": "w301827956",
+      "name": "Otto-Coming soon",
+      "kind": "restaurant",
+      "at": [
+        25.7511,
+        -80.2584
+      ],
+      "cuisine": "italian"
+    },
+    {
+      "id": "w301827958",
+      "name": "The Bar",
+      "kind": "bar",
+      "at": [
+        25.75114,
+        -80.25819
+      ],
+      "address": "172 Giralda Avenue",
+      "hours": "Mo-Su 15:00-03:00"
+    },
+    {
+      "id": "w301828284",
+      "name": "Office Depot",
+      "kind": "stationery",
+      "at": [
+        25.7499,
+        -80.23779
+      ],
+      "address": "2690 Coral Way",
+      "website": "https://www.officedepot.com/storelocator/fl/miami/office-depot-281",
+      "hours": "Mo-Fr 08:00-21:00; Sa 09:00-19:00; Su 10:00-18:00"
+    },
+    {
+      "id": "w301828287",
+      "name": "Starbucks",
+      "kind": "cafe",
+      "at": [
+        25.75056,
+        -80.23801
+      ],
+      "cuisine": "coffee_shop",
+      "address": "2645 Southwest 22nd Street",
+      "website": "https://www.starbucks.com/store-locator/store/6572/coral-way-and-sw-27-ave-2645-sw-22nd-st-miami-fl-331453405-us"
+    },
+    {
+      "id": "w310227352",
+      "name": "McDonald's",
+      "kind": "fast_food",
+      "at": [
+        25.74973,
+        -80.24812
+      ],
+      "cuisine": "burger",
+      "address": "3280 Coral Way",
+      "website": "https://www.mcdonalds.com/us/en-us/location/1789.html",
+      "hours": "24/7"
+    },
+    {
+      "id": "w310227353",
+      "name": "Sergio's",
+      "kind": "restaurant",
+      "at": [
+        25.74975,
+        -80.24747
+      ],
+      "cuisine": "cuban"
+    },
+    {
+      "id": "w310244817",
+      "name": "TD Bank",
+      "kind": "bank",
+      "at": [
+        25.74925,
+        -80.25841
+      ],
+      "website": "https://locations.td.com/us/2401-ponce-de-leon-boulevard-coral-gables-miracle-mile"
+    },
+    {
+      "id": "w310244818",
+      "name": "Truist",
+      "kind": "bank",
+      "at": [
+        25.74934,
+        -80.25695
+      ]
+    },
+    {
+      "id": "w310244822",
+      "name": "Maman Coffee Bakery Kitchen",
+      "kind": "fast_food",
+      "at": [
+        25.74932,
+        -80.25751
+      ],
+      "cuisine": "breakfast;coffee_shop",
+      "address": "136 Miracle Mile",
+      "hours": "Mo-Su 08:00-16:00"
+    },
+    {
+      "id": "w310245031",
+      "name": "Navarro Discount Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        25.74999,
+        -80.25651
+      ]
+    },
+    {
+      "id": "w310517059",
+      "name": "Bank of America",
+      "kind": "bank",
+      "at": [
+        25.7477,
+        -80.25479
+      ],
+      "website": "https://locators.bankofamerica.com/fl/coralgables/financial-centers-coral-gables-10065.html"
+    },
+    {
+      "id": "w310637943",
+      "name": "Neoklasik",
+      "kind": "bakery",
+      "at": [
+        25.74904,
+        -80.26205
+      ],
+      "address": "366 Miracle Mile",
+      "website": "https://neoklasikmiami.com/"
+    },
+    {
+      "id": "w319768605",
+      "name": "The Home Depot",
+      "kind": "doityourself",
+      "at": [
+        25.76327,
+        -80.24377
+      ],
+      "address": "3038 Southwest 8th Street",
+      "website": "https://www.homedepot.com/l/Miami-calle-Ocho/FL/Miami/33135/277",
+      "hours": "Mo-Sa 06:00-23:00; Su 07:00-20:00"
+    },
+    {
+      "id": "w322994098",
+      "name": "7-Eleven",
+      "kind": "convenience",
+      "at": [
+        25.73447,
+        -80.26098
+      ],
+      "address": "350 Southwest 40th Street",
+      "website": "https://www.7-eleven.com/locations/fl/coral-gables/350-bird-rd-10491",
+      "hours": "24/7"
+    },
+    {
+      "id": "w322994111",
+      "name": "Formula One Sports Cars",
+      "kind": "car",
+      "at": [
+        25.73464,
+        -80.25623
+      ],
+      "address": "3800 Southwest 40th Street",
+      "website": "https://formula-1-sport-cars.ebizautos.com/",
+      "hours": "Mo-We 09:00-18:30; Fr 09:00-18:30; Sa 10:00-16:00"
+    },
+    {
+      "id": "w356375040",
+      "name": "Coral Gables Art Cinema",
+      "kind": "cinema",
+      "at": [
+        25.75016,
+        -80.25984
+      ],
+      "address": "260 Aragon Avenue",
+      "website": "https://gablescinema.com/"
+    },
+    {
+      "id": "w366186665",
+      "name": "Gusman Concert Hall",
+      "kind": "theatre",
+      "at": [
+        25.71965,
+        -80.27951
+      ],
+      "address": "1314 Miller Road"
+    },
+    {
+      "id": "w375165787",
+      "name": "Jerry Herman Ring Theatre",
+      "kind": "theatre",
+      "at": [
+        25.71959,
+        -80.28011
+      ],
+      "address": "1312 Miller Road",
+      "website": "https://ring-theatre.as.miami.edu/index.html"
+    },
+    {
+      "id": "w396424976",
+      "name": "Walgreens",
+      "kind": "pharmacy",
+      "at": [
+        25.77189,
+        -80.23948
+      ],
+      "address": "2700 West Flagler Street",
+      "hours": "Mo-Fr 09:00-21:00; Sa 09:00-18:00; Su 10:00-18:00"
+    },
+    {
+      "id": "w405178209",
+      "name": "Bambi Baby",
+      "kind": "baby_goods",
+      "at": [
+        25.75578,
+        -80.25914
+      ],
+      "address": "1800 Ponce de Leon Boulevard",
+      "website": "https://www.bambibaby.com/pages/locations/baby-store-miami-fl",
+      "hours": "Mo-Sa 11:00-19:00; Su 12:00-18:00"
+    },
+    {
+      "id": "w405180508",
+      "name": "Navarro Discount Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        25.76496,
+        -80.26023
+      ]
+    },
+    {
+      "id": "w405180509",
+      "name": "7-Eleven",
+      "kind": "convenience",
+      "at": [
+        25.76419,
+        -80.26061
+      ],
+      "address": "3960 Southwest 8th Street",
+      "website": "https://www.7-eleven.com/locations/fl/coral-gables/3960-sw-8th-street-10535"
+    },
+    {
+      "id": "w405464529",
+      "name": "Domino's",
+      "kind": "fast_food",
+      "at": [
+        25.75883,
+        -80.25923
+      ],
+      "cuisine": "pizza",
+      "address": "1400 Ponce De Leon Boulevard",
+      "website": "https://pizza.dominos.com/florida/coral-gables/1400-ponce-de-leon-blvd",
+      "hours": "Su-Th 10:00-01:00, Fr,Sa 10:00-02:00"
+    },
+    {
+      "id": "w405464530",
+      "name": "Gables Laundry and Dry Cleaners",
+      "kind": "laundry",
+      "at": [
+        25.75868,
+        -80.25922
+      ],
+      "address": "1406 Ponce de Leon Boulevard",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    {
+      "id": "w405464532",
+      "name": "Copy Express",
+      "kind": "copyshop",
+      "at": [
+        25.75838,
+        -80.25921
+      ],
+      "address": "1424 Ponce de Leon Boulevard"
+    },
+    {
+      "id": "w406694191",
+      "name": "Zucca",
+      "kind": "restaurant",
+      "at": [
+        25.75287,
+        -80.25841
+      ],
+      "address": "162 Alcazar Avenue",
+      "hours": "Su-Th 12:00-22:00; Fr,Sa 12:00-23:00"
+    },
+    {
+      "id": "w416557606",
+      "name": "Seasons 52",
+      "kind": "restaurant",
+      "at": [
+        25.74968,
+        -80.2613
+      ],
+      "cuisine": "american",
+      "address": "321 Miracle Mile",
+      "hours": "Mo-Th 11:30-22:00; Fr,Sa 11:30-23:00; Su 11:30-21:00"
+    },
+    {
+      "id": "w416557610",
+      "name": "Doc B's Restaurant + Bar",
+      "kind": "restaurant",
+      "at": [
+        25.74976,
+        -80.26088
+      ],
+      "address": "301 Miracle Mile",
+      "hours": "Mo-Sa 11:30-22:00; Su 11:00-21:00"
+    },
+    {
+      "id": "w435237939",
+      "name": "Autonation Chevrolet Coral Gables",
+      "kind": "car",
+      "at": [
+        25.76472,
+        -80.26276
+      ],
+      "address": "4181 Southwest 8th Street",
+      "website": "https://www.autonationchevroletcoralgables.com/",
+      "hours": "Mo-Sa 09:00-21:00; Su 11:00-19:00"
+    },
+    {
+      "id": "w435376739",
+      "name": "tinta y cafe",
+      "kind": "cafe",
+      "at": [
+        25.75919,
+        -80.25848
+      ],
+      "cuisine": "coffee;sandwich",
+      "hours": "Mo-Fr 08:00-17:00; Sa,Su 08:00-16:00"
+    },
+    {
+      "id": "w435377627",
+      "name": "KFC",
+      "kind": "fast_food",
+      "at": [
+        25.7337,
+        -80.28918
+      ],
+      "cuisine": "chicken",
+      "address": "5826 Southwest 40th Street",
+      "website": "https://locations.kfc.com/fl/miami/5826-bird-road"
+    },
+    {
+      "id": "w435387717",
+      "name": "Rinconcito Superlatino 4",
+      "kind": "restaurant",
+      "at": [
+        25.73528,
+        -80.25587
+      ],
+      "cuisine": "cuban"
+    },
+    {
+      "id": "w435391086",
+      "name": "Marathon",
+      "kind": "convenience",
+      "at": [
+        25.77287,
+        -80.23556
+      ],
+      "address": "2445 West Flagler Street"
+    },
+    {
+      "id": "w435531106",
+      "name": "Walgreens",
+      "kind": "chemist",
+      "at": [
+        25.76399,
+        -80.26396
+      ],
+      "address": "4230 Southwest 8th Street",
+      "website": "https://www.walgreens.com/locator/walgreens-4200+sw+8th+st-coral+gables-fl-33134/id=3317"
+    },
+    {
+      "id": "w435565527",
+      "name": "Havana Harry's",
+      "kind": "restaurant",
+      "at": [
+        25.72916,
+        -80.26205
+      ],
+      "address": "4612 Southwest 42nd Avenue"
+    },
+    {
+      "id": "w435578573",
+      "name": "Burger King",
+      "kind": "fast_food",
+      "at": [
+        25.77209,
+        -80.23474
+      ],
+      "cuisine": "burger",
+      "address": "1 Southwest 24th Avenue",
+      "website": "https://www.bk.com/store-locator/store/restaurant_2360",
+      "hours": "06:00-21:00"
+    },
+    {
+      "id": "w435578868",
+      "name": "Happy Wine in the Grove",
+      "kind": "wine",
+      "at": [
+        25.73576,
+        -80.23875
+      ],
+      "address": "2833 Bird Avenue"
+    },
+    {
+      "id": "w435729459",
+      "name": "Sabor Latino Cubano Criollo",
+      "kind": "restaurant",
+      "at": [
+        25.73316,
+        -80.30113
+      ],
+      "cuisine": "cuban;latin_american",
+      "address": "6500 Southwest 40th Street",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "w435730442",
+      "name": "Publix",
+      "kind": "supermarket",
+      "at": [
+        25.74889,
+        -80.2391
+      ],
+      "address": "2270 Southwest 27th Avenue",
+      "website": "https://www.publix.com/locations/127",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "w435747775",
+      "name": "IberiaBank",
+      "kind": "bank",
+      "at": [
+        25.77344,
+        -80.2558
+      ],
+      "address": "100 Northwest 37th Avenue"
+    },
+    {
+      "id": "w435748067",
+      "name": "Casa Juancho",
+      "kind": "restaurant",
+      "at": [
+        25.76498,
+        -80.23581
+      ],
+      "address": "2436 Southwest 8th Street"
+    },
+    {
+      "id": "w435748426",
+      "name": "Vera Jewelry",
+      "kind": "jewelry",
+      "at": [
+        25.73377,
+        -80.30105
+      ],
+      "address": "6505 Southwest 40th Street"
+    },
+    {
+      "id": "w435748999",
+      "name": "Elio's Optical",
+      "kind": "optician",
+      "at": [
+        25.77226,
+        -80.23348
+      ],
+      "address": "2320 West Flagler Street"
+    },
+    {
+      "id": "w435809001",
+      "name": "AutoNation",
+      "kind": "car",
+      "at": [
+        25.76505,
+        -80.25028
+      ],
+      "address": "3333 Southwest 8th Street"
+    },
+    {
+      "id": "w435810294",
+      "name": "University Credit Union",
+      "kind": "bank",
+      "at": [
+        25.71278,
+        -80.28592
+      ],
+      "address": "6250 Southwest 57th Avenue"
+    },
+    {
+      "id": "w435847288",
+      "name": "EyeLab",
+      "kind": "optician",
+      "at": [
+        25.77202,
+        -80.25437
+      ],
+      "address": "3635 West Flagler Street"
+    },
+    {
+      "id": "w435881316",
+      "name": "Jaguar Restaurant",
+      "kind": "restaurant",
+      "at": [
+        25.72834,
+        -80.24282
+      ],
+      "address": "3067 Grand Avenue"
+    },
+    {
+      "id": "w435881561",
+      "name": "Trias Flowers & Gifts",
+      "kind": "florist",
+      "at": [
+        25.73317,
+        -80.30145
+      ],
+      "address": "6520 Southwest 40th Street"
+    },
+    {
+      "id": "w435884609",
+      "name": "Valero",
+      "kind": "convenience",
+      "at": [
+        25.7711,
+        -80.27343
+      ]
+    },
+    {
+      "id": "w436034162",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        25.77229,
+        -80.255
+      ],
+      "address": "3695 West Flagler Street",
+      "website": "https://www.cvs.com/store-locator/miami-fl-pharmacies/3695-w-flagler-st-miami-fl-33135/storeid=3327"
+    },
+    {
+      "id": "w436034456",
+      "name": "Wells Fargo",
+      "kind": "bank",
+      "at": [
+        25.73356,
+        -80.29028
+      ],
+      "address": "5880 Southwest 40th Street"
+    },
+    {
+      "id": "w436108386",
+      "name": "Circle K",
+      "kind": "convenience",
+      "at": [
+        25.77115,
+        -80.27129
+      ]
+    },
+    {
+      "id": "w436122121",
+      "name": "Volkswagen",
+      "kind": "car",
+      "at": [
+        25.73534,
+        -80.2527
+      ],
+      "hours": "Mo-Th 09:00-20:00; Fr 09:00-19:30; Sa 09:00-18:00; Su 00:00-18:00"
+    },
+    {
+      "id": "w468565615",
+      "name": "Publix",
+      "kind": "supermarket",
+      "at": [
+        25.75672,
+        -80.28818
+      ],
+      "address": "1500 Southwest 57th Avenue",
+      "website": "https://www.publix.com/locations/1494",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    {
+      "id": "w637377057",
+      "name": "Caffe Vialetto",
+      "kind": "restaurant",
+      "at": [
+        25.73431,
+        -80.26187
+      ],
+      "cuisine": "italian",
+      "address": "4019 Le Jeune Road"
+    },
+    {
+      "id": "w639823113",
+      "name": "AutoZone",
+      "kind": "car_parts",
+      "at": [
+        25.73372,
+        -80.3015
+      ],
+      "address": "6521 Southwest 40th Street",
+      "website": "https://www.autozone.com/locations/fl/miami/6521-bird-rd.html"
+    },
+    {
+      "id": "w790508627",
+      "name": "CVS Pharmacy",
+      "kind": "chemist",
+      "at": [
+        25.73357,
+        -80.28759
+      ],
+      "address": "6748 Southwest 40th Street",
+      "website": "https://www.cvs.com/store-locator/miami-fl-pharmacies/5748-sw-40th-st-miami-fl-33155/storeid=10111",
+      "hours": "24/7"
+    },
+    {
+      "id": "w836155956",
+      "name": "Bulla Gastrobar",
+      "kind": "restaurant",
+      "at": [
+        25.74851,
+        -80.25891
+      ],
+      "address": "2500 Ponce de Leon Boulevard"
+    },
+    {
+      "id": "w913967276",
+      "name": "Dollar Tree",
+      "kind": "variety_store",
+      "at": [
+        25.7721,
+        -80.25393
+      ],
+      "website": "https://www.dollartree.com/locations/fl/miami/6431/",
+      "hours": "Mo-Sa 08:00-22:00; Su 09:00-21:00",
+      "checked": "2024-07-11"
+    },
+    {
+      "id": "w914009691",
+      "name": "Extra Space Storage",
+      "kind": "storage_rental",
+      "at": [
+        25.77425,
+        -80.25528
+      ],
+      "address": "201 Northwest 37th Avenue",
+      "website": "https://www.extraspace.com/storage/facilities/us/florida/miami/3673/"
+    },
+    {
+      "id": "w914512681",
+      "name": "Regions",
+      "kind": "bank",
+      "at": [
+        25.77145,
+        -80.26319
+      ]
+    },
+    {
+      "id": "w914512682",
+      "name": "Regions Bank",
+      "kind": "bank",
+      "at": [
+        25.77145,
+        -80.26338
+      ]
+    },
+    {
+      "id": "w94907568",
+      "name": "The Fresh Market",
+      "kind": "supermarket",
+      "at": [
+        25.73071,
+        -80.23417
+      ],
+      "address": "2640 South Bayshore Drive",
+      "website": "https://www.thefreshmarket.com/my-market/store/2640south-bayshore-coconut-grove"
+    },
+    {
+      "id": "w952703182",
+      "name": "Extra Space Storage",
+      "kind": "storage_rental",
+      "at": [
+        25.74157,
+        -80.23479
+      ]
+    },
+    {
+      "id": "w956998469",
+      "name": "Extra Space Storage",
+      "kind": "storage_rental",
+      "at": [
+        25.764,
+        -80.26449
+      ]
+    }
+  ]
+}

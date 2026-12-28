@@ -1,0 +1,163 @@
+{
+ "id": "w942941015",
+ "name": "West Point",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 59.5,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/942941015"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7961873,
+     -1.5533851
+    ],
+    [
+     53.7961704,
+     -1.5531818
+    ],
+    [
+     53.7963839,
+     -1.553131
+    ],
+    [
+     53.7964008,
+     -1.5533343
+    ]
+   ],
+   "top": 59.5,
+   "wall": "#c8b898",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.7960628,
+     -1.5534148
+    ],
+    [
+     53.7960459,
+     -1.5532115
+    ],
+    [
+     53.7961704,
+     -1.5531818
+    ],
+    [
+     53.7961873,
+     -1.5533851
+    ]
+   ],
+   "top": 55.8,
+   "wall": "#c8b898",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.7957571,
+     -1.5535566
+    ],
+    [
+     53.7957346,
+     -1.5532855
+    ],
+    [
+     53.7960459,
+     -1.5532115
+    ],
+    [
+     53.7960684,
+     -1.5534825
+    ]
+   ],
+   "top": 52.3,
+   "wall": "#c8b898",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.7955049,
+     -1.5535782
+    ],
+    [
+     53.7954855,
+     -1.5533448
+    ],
+    [
+     53.7957346,
+     -1.5532855
+    ],
+    [
+     53.7957539,
+     -1.553519
+    ]
+   ],
+   "top": 46.3,
+   "wall": "#c8b898",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.795983,
+     -1.5541479
+    ],
+    [
+     53.7959305,
+     -1.5535154
+    ],
+    [
+     53.7960684,
+     -1.5534825
+    ],
+    [
+     53.7961209,
+     -1.5541151
+    ]
+   ],
+   "top": 49.7,
+   "wall": "#c8b898",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.7958823,
+     -1.5539722
+    ],
+    [
+     53.7958648,
+     -1.5537614
+    ],
+    [
+     53.7957366,
+     -1.5536383
+    ],
+    [
+     53.7955968,
+     -1.5537023
+    ]
+   ],
+   "top": 19.4,
+   "wall": "#c8b898",
+   "roofColor": "#8d8b86",
+   "windows": "glass"
+  }
+ ]
+}

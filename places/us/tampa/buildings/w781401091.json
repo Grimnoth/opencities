@@ -1,0 +1,70 @@
+{
+  "id": "w781401091",
+  "name": "500 Harbour Island",
+  "by": "unbowedgod",
+  "notes": "The 2007 surface predates this tower. Height estimated from 21 published stories. The footprint is mapped. Setbacks, cladding and colors are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/781401091/full.json",
+    "https://www.businessobserverfl.com/news/2019/sep/27/tampa-apartments-transactions-500-harbour-island-anchor-riverwalk-connor-group-northwestern-mutual-jll-hff-forge-capital-partners-framework-group-intown/",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9384792,
+          -82.451129
+        ],
+        [
+          27.9386438,
+          -82.4505344
+        ],
+        [
+          27.9381988,
+          -82.450369
+        ],
+        [
+          27.9381725,
+          -82.4506014
+        ],
+        [
+          27.9381159,
+          -82.4508443
+        ],
+        [
+          27.9380685,
+          -82.4509874
+        ]
+      ],
+      "top": 21.0,
+      "wall": "#cabca7",
+      "windows": "separate",
+      "roofColor": "#b4b1a5"
+    },
+    {
+      "outline": [
+        [
+          27.93815948,
+          -82.45064964
+        ],
+        [
+          27.93823039,
+          -82.45038707
+        ],
+        [
+          27.93864274,
+          -82.45052978
+        ],
+        [
+          27.93857183,
+          -82.45079235
+        ]
+      ],
+      "top": 71.0,
+      "wall": "#d7cec0",
+      "windows": "separate",
+      "roofColor": "#bdbdb5",
+      "base": 21.0
+    }
+  ]
+}

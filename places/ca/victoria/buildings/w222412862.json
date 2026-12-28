@@ -1,0 +1,14 @@
+{
+  "id": "w222412862",
+  "name": "Promontory",
+  "by": "gdilla",
+  "facts": {"height":{"value":71.9,"source":"https://www.skyscrapercenter.com/city/victoria","checked":"2026-12-27"}},
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/way/222412862"],
+  "notes": "Plain shapes on purpose. Steps in the roof are read from LidarBC's survey of 2023 at 1 m. Windows and colors are guesses.",
+  "sections": [
+    {"outline":[[48.428829,-123.3793043],[48.4287827,-123.3794516],[48.4286486,-123.3792874],[48.4286558,-123.3792092]],"top":6.5,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4289748,-123.3789904],[48.4286903,-123.3788636],[48.4286846,-123.3789996],[48.4286558,-123.3792092],[48.4288201,-123.3793247],[48.4288824,-123.3791819],[48.4288979,-123.3790984]],"top":60,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4289382,-123.3789991],[48.4287202,-123.378918],[48.4287041,-123.3790166],[48.4286972,-123.3791827],[48.4288032,-123.3792473],[48.4288849,-123.3791215]],"base":60,"top":66,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"glass"},
+    {"outline":[[48.4288804,-123.3790361],[48.4287543,-123.3789697],[48.4287245,-123.3791064],[48.4288105,-123.3791691]],"base":66,"top":71.9,"wall":"#b9c0c2","roofColor":"#8f979b","windows":"none"}
+  ]
+}

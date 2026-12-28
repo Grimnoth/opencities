@@ -1,0 +1,41 @@
+{
+  "id": "w1363923636",
+  "name": "Casa Gomez",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 3.5 m here. The mapped height better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1363923636/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9606839,
+          -82.445739
+        ],
+        [
+          27.9609133,
+          -82.4457412
+        ],
+        [
+          27.9609163,
+          -82.4455921
+        ],
+        [
+          27.9608884,
+          -82.4455608
+        ],
+        [
+          27.9606861,
+          -82.4455608
+        ]
+      ],
+      "top": 13.0,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

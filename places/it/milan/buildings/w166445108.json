@@ -1,0 +1,13 @@
+{
+  "id": "w166445108",
+  "name": "Torre Solaria",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 143,
+      "source": "https://www.skyscrapercenter.com/building/id/2525",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The shape is the survey's, which stands about 7 m higher than the published height."
+}

@@ -30,7 +30,7 @@ export const WALKS = [
   [1.4, "dirt", [-60, 129], [-52, 123], [-38, 102], [-33, 99]],
   [1.4, "dirt", [-16, 136], [3, 126]],
 ];
-/** The paved square in front of the Wawel Dragon, going clockwise, with no corner that points inward. */
+/** The paved square below the Dragon's Den, going clockwise, with no corner that points inward. */
 export const SQUARE = [[-9, -17], [-4, -6], [4, -5], [12, -8], [19, -20], [18, -32], [9, -37], [1, -28]];
 /** The 40 steps from the upper walk to the landing stage. */
 export const STEPS = [[41, -138], [27, -147], 40];

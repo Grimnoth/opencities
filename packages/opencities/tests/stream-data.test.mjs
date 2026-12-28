@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { addSites } from "../src/builder/sites.mjs";
 import { buildingGeometry } from "../src/engine/build.ts";
 import { compact } from "../src/engine/corners.ts";
 import { applyEdits, howKnown } from "../src/engine/data.ts";
@@ -9,12 +10,14 @@ import { decksOf, groundOf } from "../src/engine/hills.ts";
 import { modelGeometry } from "../src/engine/models.ts";
 import { partGeometry } from "../src/engine/parts.ts";
 import { cut } from "../src/engine/squares.ts";
-import { STYLES } from "../src/engine/styles.ts";
+import { withLook } from "../src/look.mjs";
+import { lookOf } from "../src/engine/styles.ts";
 import { weightOfPlace } from "../src/weight.mjs";
 
 const folder = new URL("../../../places/us/philadelphia/", import.meta.url);
 const read = (path) => JSON.parse(readFileSync(new URL(path, folder), "utf8"));
-const originals = read("scene.json"), place = read("place.json"), look = STYLES[place.style];
+const originals = read("scene.json"), place = withLook(fileURLToPath(folder), read("place.json")), look = lookOf(place);
+addSites(fileURLToPath(folder), place, originals, groundOf);
 const buildings = readdirSync(new URL("buildings/", folder)).filter((name) => name.endsWith(".json"))
   .map((name) => read(`buildings/${name}`));
 const edits = { buildings: Object.fromEntries(buildings.map((building) => [building.id, building])), businesses: [] };
@@ -63,8 +66,8 @@ test("Philadelphia square estimates cover their compact graphics data", () => {
   for (const spot of spots) {
     const { b, p, t, m = [] } = rows.get(spot.key);
     const blocks = { ...base, stadiums: [], buildings: b.map(([, ...row]) => row) };
-    const actual = bytes(buildingGeometry(blocks, ground, known, look.glass, b.map(([n]) => n), true))
-      + bytes(partGeometry([...p, ...t], known, ground, look.glass))
+    const actual = bytes(buildingGeometry(blocks, ground, known, look, b.map(([n]) => n), true))
+      + bytes(partGeometry([...p, ...t], known, ground, look))
       + bytes(roads(spot.d ?? [], spot.o ?? []))
       + m.reduce((n, [index, model]) => n + bytes(modelGeometry([model], known, [index])), 0);
     total += actual;

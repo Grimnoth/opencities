@@ -1,0 +1,72 @@
+{
+  "id": "w435388783",
+  "name": "The Atrium",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/435388783/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&geometry=-80.194%2C25.77&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=workunit%2Cproject%2Ccollect_end%2Cql%2Clpc_link&returnGeometry=false",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "The mapped height exceeds the broad roof returns in the 2024 scan. Roof steps and heights are estimated from the grid within the mapped footprint.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7733628,
+          -80.1891064
+        ],
+        [
+          25.7733575,
+          -80.1890917
+        ],
+        [
+          25.7733436,
+          -80.1890831
+        ],
+        [
+          25.7727318,
+          -80.189059
+        ],
+        [
+          25.7727123,
+          -80.1890846
+        ],
+        [
+          25.7727044,
+          -80.1894273
+        ],
+        [
+          25.7733542,
+          -80.1894568
+        ]
+      ],
+      "top": 19,
+      "wall": "#d0c6b5",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          25.77292849,
+          -80.18921191
+        ],
+        [
+          25.77292849,
+          -80.18911216
+        ],
+        [
+          25.77300934,
+          -80.18911216
+        ],
+        [
+          25.77300934,
+          -80.18921191
+        ]
+      ],
+      "top": 26.5,
+      "wall": "#c6bbab",
+      "windows": "none",
+      "base": 18.8
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "w648754600",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/648754600/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured overhanging trees (15.0 m scene height) completely covering this 55 square meter one-story structure. Estimated single-story height and neutral colors. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7829088,
+          -80.2105489
+        ],
+        [
+          25.7829009,
+          -80.2106776
+        ],
+        [
+          25.78301,
+          -80.2106858
+        ],
+        [
+          25.7830152,
+          -80.2105997
+        ],
+        [
+          25.7830744,
+          -80.2106041
+        ],
+        [
+          25.7830786,
+          -80.2105358
+        ],
+        [
+          25.7829631,
+          -80.2105272
+        ],
+        [
+          25.7829615,
+          -80.2105529
+        ]
+      ],
+      "top": 4.3,
+      "wall": "#d8d2c6",
+      "roofColor": "#9c9b97",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.7
+    }
+  ]
+}

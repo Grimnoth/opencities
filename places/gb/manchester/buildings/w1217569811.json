@@ -1,0 +1,53 @@
+{
+ "id": "w1217569811",
+ "name": "The Fernley",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 139,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Greater_Manchester",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1217569811"
+ ],
+ "notes": "Finished after the laser scan of early 2020, which shows its building site. The outline is the map's own, and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4712492,
+     -2.2462264
+    ],
+    [
+     53.4711055,
+     -2.246234
+    ],
+    [
+     53.4710111,
+     -2.2462038
+    ],
+    [
+     53.4710066,
+     -2.2459547
+    ],
+    [
+     53.4710381,
+     -2.2456226
+    ],
+    [
+     53.4712088,
+     -2.2456226
+    ],
+    [
+     53.4712492,
+     -2.2459623
+    ]
+   ],
+   "top": 139,
+   "wall": "#a08e80",
+   "windows": "separate"
+  }
+ ]
+}

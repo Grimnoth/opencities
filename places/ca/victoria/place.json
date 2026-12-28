@@ -1,0 +1,167 @@
+{
+  "id": "ca/victoria",
+  "name": "Victoria",
+  "region": "British Columbia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "维多利亚",
+      "region": "不列颠哥伦比亚省"
+    },
+    "es": {
+      "name": "Victoria",
+      "region": "Columbia Británica"
+    },
+    "fr": {
+      "name": "Victoria",
+      "region": "Colombie-Britannique"
+    },
+    "ja": {
+      "name": "Victoria",
+      "region": "ブリティッシュコロンビア州"
+    },
+    "de": {
+      "name": "Victoria",
+      "region": "Britisch-Kolumbien"
+    },
+    "pt": {
+      "name": "Victoria",
+      "region": "Colúmbia Britânica"
+    },
+    "it": {
+      "name": "Victoria",
+      "region": "Columbia Britannica"
+    },
+    "ko": {
+      "name": "빅토리아",
+      "region": "브리티시컬럼비아주"
+    },
+    "hi": {
+      "name": "Victoria",
+      "region": "ब्रिटिश कोलम्बिया"
+    },
+    "pl": {
+      "name": "Victoria",
+      "region": "Kolumbia Brytyjska"
+    },
+    "ru": {
+      "name": "Виктория",
+      "region": "Британская Колумбия"
+    },
+    "he": {
+      "name": "Victoria",
+      "region": "קולומביה הבריטית"
+    },
+    "fi": {
+      "name": "Victoria",
+      "region": "Brittiläinen Kolumbia"
+    },
+    "ar": {
+      "name": "فيكتوريا",
+      "region": "كولومبيا البريطانية"
+    },
+    "id": {
+      "name": "Victoria",
+      "region": "British Columbia"
+    },
+    "tr": {
+      "name": "Victoria",
+      "region": "Britanya Kolumbiyası"
+    },
+    "vi": {
+      "name": "Victoria",
+      "region": "British Columbia"
+    },
+    "ne": {
+      "name": "Victoria",
+      "region": "British Columbia"
+    },
+    "th": {
+      "name": "Victoria",
+      "region": "รัฐบริติชโคลัมเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    48.432,
+    -123.36
+  ],
+  "reach": 4500,
+  "population": 85792,
+  "populationSource": "https://www.openstreetmap.org/relation/2221062",
+  "qualifies": "Victoria has about 85,792 people.",
+  "osm": "relation/2221062",
+  "wikidata": "Q2132",
+  "style": "vancouver",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 45325,
+    "drawn": 44200,
+    "recorded": 43783,
+    "floors": 12,
+    "guessed": 405,
+    "sections": 12739,
+    "bridges": 47,
+    "trees": 52171,
+    "mappedTrees": 52171
+  },
+  "relief": 63,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "LidarBC, Province of British Columbia, edited by OpenCities",
+      "license": "Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "notice": "Contains information licensed under the Open Government Licence – British Columbia",
+      "used": "Bare ground, and heights and shapes of roofs, from the survey of November 2023"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Ground, roofs and trees along the western edge, which LidarBC's survey of 2023 leaves out"
+    },
+    {
+      "name": "LidarBC, Province of British Columbia, edited by OpenCities",
+      "license": "Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "notice": "Contains information licensed under the Open Government Licence – British Columbia",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "City of Victoria, Tree Species",
+      "license": "Open Government Licence – City of Victoria",
+      "url": "https://opendata.victoria.ca/datasets/36e90771770542baaa89afddce69195a_15",
+      "used": "Species of the trees that the City looks after, matched to treetops"
+    }
+  ],
+  "landmarks": [
+    {"id":"r1371742","name":"British Columbia Parliament Buildings","names":{"zh":"不列颠哥伦比亚省议会大厦","es":"British Columbia Parliament Buildings","fr":"Bâtiments du Parlement de Colombie-Britannique","ja":"ブリティッシュコロンビア州議事堂","pt":"Edifícios Legislativos da Colúmbia Britânica","it":"British Columbia Parliament Buildings","ko":"브리티시컬럼비아주 의사당","fi":"Brittiläisen Kolumbian parlamenttirakennukset","ar":"مباني برلمان كولومبيا البريطانية"}},
+    {"id":"r1371841","name":"The Fairmont Empress Hotel","names":{"zh":"皇后酒店","fr":"Empress Hotel","ja":"エンプレスホテル","de":"Empress","pt":"Empress Hotel","it":"The Empress"}},
+    {"id":"w137186174","name":"Craigdarroch Castle","wikidata":"Q5181657","names":{"es":"Castillo Craigdarroch","fr":"Château Craigdarroch","pt":"Castelo de Craigdarroch","it":"Castello di Craigdarroch","he":"טירת קרייגדארוך"}},
+    {"id":"w105518293","name":"Royal BC Museum","names":{"zh":"皇家卑詩博物館","fr":"Musée royal de la Colombie-Britannique","ja":"ロイヤル・ブリティッシュコロンビア博物館","de":"Royal British Columbia Museum","pt":"Museu Real da Colúmbia Britânica","ko":"왕립 브리티시컬럼비아 박물관","id":"Royal British Columbia Museum"}},
+    {"id":"w228922768","name":"Christ Church Cathedral","names":{"zh":"基督教会座堂","fr":"Cathédrale Christ Church","pt":"Christ Church Cathedral"}}
+  ],
+  "view": {
+    "at": [
+      48.4207,
+      -123.3698
+    ],
+    "facing": 165,
+    "distance": 900,
+    "rise": 0.36,
+    "lookUp": 30
+  }
+}

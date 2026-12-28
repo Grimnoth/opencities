@@ -1,0 +1,11 @@
+{
+  "about": "Nuku'alofa: white and cream walls under gray metal and clay-red roofs, among green grass and trees.",
+  "walls": ["#efeae0", "#e6dcc4", "#e9dfca", "#dccaa6", "#f0ede6", "#d9cbb8", "#d6d3c9"],
+  "roofs": ["#a5a29b", "#8b8985", "#bab6ae"],
+  "ground": "#959c78",
+  "road": "#636467",
+  "green": "#5f7d42",
+  "tiles": ["#a0523c", "#8a4836", "#b0634a", "#7a4a3c", "#6b5a52"],
+  "wild": "#6a7d4c",
+  "glass": 0.15
+}

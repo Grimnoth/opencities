@@ -1,0 +1,44 @@
+{
+ "id": "w1469833909",
+ "name": "Threadworks",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 75,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Leeds",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Leeds",
+  "https://www.openstreetmap.org/way/1469833909",
+  "https://www.placeyorkshire.co.uk/winvic-completes-leeds-pbsa/"
+ ],
+ "notes": "Built after the laser scan, so it is a plain shape on its outline from OpenStreetMap. Colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7979308,
+     -1.556355
+    ],
+    [
+     53.7980704,
+     -1.5562953
+    ],
+    [
+     53.7981808,
+     -1.5570353
+    ],
+    [
+     53.7980411,
+     -1.5570949
+    ]
+   ],
+   "top": 75,
+   "wall": "#a5705a",
+   "roofColor": "#85888b",
+   "windows": "separate"
+  }
+ ]
+}

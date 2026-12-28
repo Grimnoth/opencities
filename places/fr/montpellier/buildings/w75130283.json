@@ -1,0 +1,86 @@
+{
+ "id": "w75130283",
+ "name": "Église Don Bosco",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6073412, 3.8904239],
+    [43.6073457, 3.8903556],
+    [43.6074355, 3.8903618],
+    [43.607431, 3.8904301],
+    [43.6076062, 3.8904549],
+    [43.6076197, 3.8904363],
+    [43.6076241, 3.8903494],
+    [43.6075702, 3.8903432],
+    [43.6075568, 3.8903556],
+    [43.6075029, 3.8903494],
+    [43.6075208, 3.8901385],
+    [43.6076421, 3.8901571],
+    [43.6076511, 3.8900827],
+    [43.6071974, 3.8900206],
+    [43.6071705, 3.890399]
+   ],
+   "top": 6.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6073977, 3.8903545],
+    [43.6075063, 3.890369],
+    [43.6075272, 3.8900708],
+    [43.6072036, 3.8900276],
+    [43.6071776, 3.890398],
+    [43.6073385, 3.8904195],
+    [43.6073436, 3.8903473]
+   ],
+   "top": 7.3,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6076463, 3.8901639],
+    [43.6076517, 3.8900873],
+    [43.6075272, 3.8900708],
+    [43.6075219, 3.8901473]
+   ],
+   "top": 7.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6075558, 3.8903698],
+    [43.6074514, 3.8903617],
+    [43.6074463, 3.8904338],
+    [43.6075516, 3.8904479]
+   ],
+   "top": 7.3,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6075928, 3.8904034],
+    [43.6075769, 3.8903509],
+    [43.6075597, 3.8903689]
+   ],
+   "top": 9.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,4 +1,6 @@
 // France's national map, BD TOPO, by the mapping agency IGN: how high each building's gutter is, and what its roof and walls are made of.
+import sharp from "sharp";
+import { topsOf } from "./bavaria.mjs";
 import { boxOf, inside, METERS } from "./geo.mjs";
 import { getBytes, getJson } from "./net.mjs";
 
@@ -13,13 +15,19 @@ const N = Math.log(wide(44 * RAD) / wide(49 * RAD)) / (iso(49 * RAD) - iso(44 * 
 export const lambert93 = (lat, lon) => { const r = C * Math.exp(-N * iso(lat * RAD)), turn = N * (lon - 3) * RAD; return [700000 + r * Math.sin(turn), 6600000 + TOP - r * Math.cos(turn)]; };
 
 /** The bare ground inside a box of [south, west, north, east], as a function of latitude and longitude. The middle of nine spots 4 m apart, and undefined where the scan has nothing. */
-export async function franceGround([s, w, n, e], say = () => {}) {
-  const CELL = 4, SIZE = 1000, WIDE = CELL * SIZE, corners = [[s, w], [s, e], [n, w], [n, e], [(s + n) / 2, w], [(s + n) / 2, e], [s, (w + e) / 2], [n, (w + e) / 2]].map((q) => lambert93(...q)), [x0, y0, x1, y1] = boxOf(corners), tiles = new Map(), wanted = [];
+export const franceGround = (box, say) => laser(box, "MNT", 4, say);
+/** The same for what the scan saw from above, such as the road of a bridge: the middle of nine spots 2 m apart. */
+export const franceSurface = (box, say) => laser(box, "MNS", 2, say);
+/** How high the roads on bridges are, from the same scan, or null where it saw nothing. */
+export const franceBridges = async (box, say) => { const at = await franceSurface(box, say); return (lat, lon) => at(lat, lon) ?? null; };
+
+async function laser([s, w, n, e], model, CELL, say = () => {}) {
+  const SIZE = 1000, WIDE = CELL * SIZE, corners = [[s, w], [s, e], [n, w], [n, e], [(s + n) / 2, w], [(s + n) / 2, e], [s, (w + e) / 2], [n, (w + e) / 2]].map((q) => lambert93(...q)), [x0, y0, x1, y1] = boxOf(corners), tiles = new Map(), wanted = [];
   for (let i = Math.floor((x0 - 40) / WIDE); i <= Math.floor((x1 + 40) / WIDE); i++) for (let j = Math.floor((y0 - 40) / WIDE); j <= Math.floor((y1 + 40) / WIDE); j++) wanted.push([i, j]);
-  say(`Reading ${wanted.length} squares of bare ground from France's laser scan...`);
+  say(`Reading ${wanted.length} squares of ${model === "MNT" ? "bare ground" : "rooftops and bridges"} from France's laser scan...`);
   await Promise.all([0, 1, 2].map(async () => {
     for (let t; (t = wanted.pop()); ) {
-      const [i, j] = t, b = await getBytes(`https://data.geopf.fr/wms-r?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "IGNF_LIDAR-HD_MNT_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93", STYLES: "", CRS: "EPSG:2154", BBOX: [i * WIDE, j * WIDE, (i + 1) * WIDE, (j + 1) * WIDE].join(","), WIDTH: SIZE, HEIGHT: SIZE, FORMAT: "image/x-bil;bits=32" })}`, { timeout: 90_000 });
+      const [i, j] = t, b = await getBytes(`https://data.geopf.fr/wms-r?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `IGNF_LIDAR-HD_${model}_ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93`, STYLES: "", CRS: "EPSG:2154", BBOX: [i * WIDE, j * WIDE, (i + 1) * WIDE, (j + 1) * WIDE].join(","), WIDTH: SIZE, HEIGHT: SIZE, FORMAT: "image/x-bil;bits=32" })}`, { timeout: 90_000 });
       if (b.length !== SIZE * SIZE * 4) throw new Error("France's ground heights came back in another form.");
       tiles.set(t.join(), new DataView(b.buffer, b.byteOffset, b.length));
     }
@@ -30,6 +38,28 @@ export async function franceGround([s, w, n, e], say = () => {}) {
     for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const v = at(c + i, r + j); if (v !== null) seen.push(v); }
     return seen.length ? seen.sort((a, b) => a - b)[seen.length >> 1] : undefined;
   };
+}
+
+/** Every tree of a box that the laser scan shows above the ground, with its real height. A treetop is the highest spot around, and the scan's own class map marks it as a tall plant, not a building. */
+export async function franceTrees([s, w, n, e]) {
+  const SIZE = 2000, [x0, y0, x1, y1] = boxOf([[s, w], [s, e], [n, w], [n, e]].map((q) => lambert93(...q))).map(Math.floor), wide = x1 - x0, tall = y1 - y0, up = new Float32Array(wide * tall), wanted = [];
+  for (let i = 0; i < wide; i += SIZE) for (let j = 0; j < tall; j += SIZE) wanted.push([i, j]);
+  const layer = (i, j, name, format) => getBytes(`https://data.geopf.fr/wms-r?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: name, STYLES: "", CRS: "EPSG:2154", BBOX: [x0 + i, y0 + j, x0 + i + SIZE, y0 + j + SIZE].join(","), WIDTH: SIZE, HEIGHT: SIZE, FORMAT: format })}`, { timeout: 90_000 });
+  await Promise.all([0, 1].map(async () => {
+    for (let t; (t = wanted.pop()); ) {
+      const [i, j] = t, grid = "ELEVATION.ELEVATIONGRIDCOVERAGE.LAMB93", [top, ground, kinds] = await Promise.all([layer(i, j, `IGNF_LIDAR-HD_MNS_${grid}`, "image/x-bil;bits=32"), layer(i, j, `IGNF_LIDAR-HD_MNT_${grid}`, "image/x-bil;bits=32"), layer(i, j, "IGNF_LIDAR-HD_CLASS", "image/png").then((b) => sharp(b).removeAlpha().raw().toBuffer())]);
+      if (top.length !== SIZE * SIZE * 4 || ground.length !== top.length) throw new Error("France's heights came back in another form.");
+      const [a, b] = [top, ground].map((q) => new DataView(q.buffer, q.byteOffset, q.length));
+      for (let r = 0; r < SIZE; r++) for (let c = 0; c < SIZE; c++) {
+        const x = i + c, y = j + SIZE - 1 - r, k = r * SIZE + c, h = a.getFloat32(k * 4, true) - b.getFloat32(k * 4, true), [red, green, blue] = [kinds[k * 3], kinds[k * 3 + 1], kinds[k * 3 + 2]];
+        // The class map draws plants over 50 cm in one bright green.
+        if (x < wide && y < tall && h > 0 && h < 60 && green > red + 50 && green > blue + 50) up[y * wide + x] = h;
+      }
+    }
+  }));
+  // Back from the survey's grid, in small steps that end within a centimeter.
+  const back = (x, y) => { let lat = (s + n) / 2, lon = (w + e) / 2; for (let i = 0; i < 4; i++) { const [a, b] = lambert93(lat, lon), turn = N * (lon - 3) * RAD, dx = x - a, dy = y - b; lat += (dy * Math.cos(turn) - dx * Math.sin(turn)) / METERS; lon += (dx * Math.cos(turn) + dy * Math.sin(turn)) / (METERS * Math.cos(lat * RAD)); } return [lat, lon]; };
+  return topsOf(up, wide, tall).map(([x, y, m]) => { const [lat, lon] = back(x0 + x + 0.5, y0 + y + 0.5); return { lat, lon, tall: Math.round(m * 10) / 10 }; }).filter((q) => q.lat > s && q.lat < n && q.lon > w && q.lon < e);
 }
 
 /** The tax office's codes, up to two for each building. */
@@ -108,7 +138,9 @@ export async function addFrance(buildings, [lat0, lon0], [s, w, n, e]) {
     }
   }));
   // The south has pale, half-round canal tiles instead of the north's dark flat ones. Their colors were measured in Bordeaux, in the photo of BD ORTHO.
-  if (lat0 < 46.3) for (const r of records.values()) if (r.roof === "tile") r.roof = "canal";
+  // Around Toulouse they are redder: these were measured on 549 tiled roofs in the same photo, with its blue haze taken off.
+  const south = lat0 < 44.4 && lon0 > 0.6 && lon0 < 2.4 ? "terracotta" : "canal";
+  if (lat0 < 46.3) for (const r of records.values()) if (r.roof === "tile") r.roof = south;
   const added = match(buildings, [...records.values()], to);
   return added ? { added, source: TOPO } : null;
 }

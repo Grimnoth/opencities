@@ -1,0 +1,145 @@
+{
+ "id": "w1097790128",
+ "name": "Kindstugatan 7",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097790128",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.324583,
+     18.0723308
+    ],
+    [
+     59.3245381,
+     18.0722427
+    ],
+    [
+     59.3244842,
+     18.0723484
+    ],
+    [
+     59.3244303,
+     18.07241
+    ],
+    [
+     59.3244708,
+     18.0725245
+    ],
+    [
+     59.3245067,
+     18.0724716
+    ]
+   ],
+   "top": 21,
+   "roof": "gable",
+   "roofHeight": 3.5,
+   "wall": "#aa9a8e",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3245826,
+     18.0723311
+    ],
+    [
+     59.3245851,
+     18.0723263
+    ],
+    [
+     59.3245404,
+     18.0722387
+    ],
+    [
+     59.3245379,
+     18.0722436
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#cdc2b3",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244739,
+     18.0724083
+    ],
+    [
+     59.3244791,
+     18.0724191
+    ],
+    [
+     59.3244889,
+     18.072401
+    ],
+    [
+     59.3244837,
+     18.0723902
+    ]
+   ],
+   "base": 18.9,
+   "top": 22.1,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245155,
+     18.072375
+    ],
+    [
+     59.3245207,
+     18.0723858
+    ],
+    [
+     59.3245305,
+     18.0723677
+    ],
+    [
+     59.3245253,
+     18.0723569
+    ]
+   ],
+   "base": 18.9,
+   "top": 22.1,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245731,
+     18.0723126
+    ],
+    [
+     59.3245747,
+     18.0723094
+    ],
+    [
+     59.3245652,
+     18.0722908
+    ],
+    [
+     59.3245636,
+     18.0722939
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

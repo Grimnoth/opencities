@@ -1,0 +1,132 @@
+{
+ "id": "w1097790120",
+ "name": "House by Kindstugatan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097790120",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it is estimated. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3245291,
+     18.0725333
+    ],
+    [
+     59.3245067,
+     18.0724716
+    ],
+    [
+     59.3244708,
+     18.0725245
+    ],
+    [
+     59.3244303,
+     18.07241
+    ],
+    [
+     59.3243944,
+     18.072454
+    ],
+    [
+     59.3243989,
+     18.0727886
+    ],
+    [
+     59.3244483,
+     18.0727886
+    ],
+    [
+     59.3244438,
+     18.0726125
+    ],
+    [
+     59.3244752,
+     18.0726037
+    ]
+   ],
+   "top": 17,
+   "roof": "gable",
+   "roofHeight": 3,
+   "wall": "#c9b9a4",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3244478,
+     18.0727883
+    ],
+    [
+     59.3244513,
+     18.0727879
+    ],
+    [
+     59.3244467,
+     18.0726062
+    ],
+    [
+     59.3244432,
+     18.0726066
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#d9cebb",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244725,
+     18.0726063
+    ],
+    [
+     59.3244744,
+     18.072612
+    ],
+    [
+     59.3245307,
+     18.0725384
+    ],
+    [
+     59.3245287,
+     18.0725327
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#d9cebb",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244467,
+     18.0727455
+    ],
+    [
+     59.324449,
+     18.0727453
+    ],
+    [
+     59.3244483,
+     18.0727189
+    ],
+    [
+     59.3244461,
+     18.0727191
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

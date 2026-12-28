@@ -1,0 +1,116 @@
+{
+  "id": "w1282708106",
+  "name": "House",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1282708106/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "The 23 m fallback has only 41 class 6 cells, all below 6 m. Unclassified returns reach 7 m. NAIP shows a low roof in a residential block. Estimated two-level envelope, not a measured height.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.7364429,
+          -80.0356947
+        ],
+        [
+          26.7361544,
+          -80.0356997
+        ],
+        [
+          26.736154,
+          -80.0356689
+        ],
+        [
+          26.7358995,
+          -80.0356733
+        ],
+        [
+          26.735901,
+          -80.035777
+        ],
+        [
+          26.7358193,
+          -80.0357785
+        ],
+        [
+          26.7358167,
+          -80.0355884
+        ],
+        [
+          26.7358859,
+          -80.0355872
+        ],
+        [
+          26.735885,
+          -80.0355182
+        ],
+        [
+          26.7357736,
+          -80.0355201
+        ],
+        [
+          26.7357703,
+          -80.0352808
+        ],
+        [
+          26.7359227,
+          -80.0352782
+        ],
+        [
+          26.7359236,
+          -80.0353439
+        ],
+        [
+          26.7359544,
+          -80.0353433
+        ],
+        [
+          26.7359557,
+          -80.0354381
+        ],
+        [
+          26.7359242,
+          -80.0354386
+        ],
+        [
+          26.7359263,
+          -80.0355908
+        ],
+        [
+          26.7361483,
+          -80.035587
+        ],
+        [
+          26.7361462,
+          -80.0354388
+        ],
+        [
+          26.7362266,
+          -80.0354374
+        ],
+        [
+          26.7362274,
+          -80.0354933
+        ],
+        [
+          26.7363606,
+          -80.035491
+        ],
+        [
+          26.7363597,
+          -80.0354268
+        ],
+        [
+          26.7364391,
+          -80.0354254
+        ]
+      ],
+      "top": 7.5,
+      "wall": "#e5d7c4",
+      "windows": "separate"
+    }
+  ]
+}

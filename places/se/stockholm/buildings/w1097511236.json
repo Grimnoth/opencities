@@ -1,0 +1,116 @@
+{
+ "id": "w1097511236",
+ "name": "Skottgränd 7",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511236",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3247133,
+     18.0743118
+    ],
+    [
+     59.3247133,
+     18.0744086
+    ],
+    [
+     59.3247088,
+     18.0744262
+    ],
+    [
+     59.3247807,
+     18.074435
+    ],
+    [
+     59.3247852,
+     18.0743206
+    ]
+   ],
+   "top": 10.3,
+   "roof": "gable",
+   "roofHeight": 2.3,
+   "wall": "#e8dec7",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3247802,
+     18.0744346
+    ],
+    [
+     59.3247837,
+     18.0744351
+    ],
+    [
+     59.3247882,
+     18.0743214
+    ],
+    [
+     59.3247847,
+     18.0743208
+    ]
+   ],
+   "base": 7.45,
+   "top": 7.98,
+   "wall": "#e6ddc9",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247462,
+     18.0743896
+    ],
+    [
+     59.3247457,
+     18.0744044
+    ],
+    [
+     59.3247592,
+     18.074406
+    ],
+    [
+     59.3247596,
+     18.0743913
+    ]
+   ],
+   "base": 8.92,
+   "top": 11.4,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247819,
+     18.0743909
+    ],
+    [
+     59.3247842,
+     18.0743912
+    ],
+    [
+     59.3247852,
+     18.0743649
+    ],
+    [
+     59.324783,
+     18.0743645
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

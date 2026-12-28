@@ -1,0 +1,50 @@
+{
+ "id": "r5208",
+ "name": "Le Carré Montmorency",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 17.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6094881, 3.8880418],
+    [43.6095286, 3.8881845],
+    [43.6096588, 3.8881907],
+    [43.6096543, 3.8883768],
+    [43.6095241, 3.8883706],
+    [43.6095286, 3.8881845],
+    [43.6094881, 3.8880418],
+    [43.6094118, 3.8880356],
+    [43.6094118, 3.8885319],
+    [43.609542, 3.8885319],
+    [43.6097666, 3.8885257],
+    [43.6097711, 3.8880418]
+   ],
+   "top": 16.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6096335, 3.8885593],
+    [43.6096693, 3.8885598],
+    [43.6096701, 3.8884545],
+    [43.6095846, 3.8884533],
+    [43.6095841, 3.8885235],
+    [43.6096337, 3.8885241]
+   ],
+   "top": 17.2,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

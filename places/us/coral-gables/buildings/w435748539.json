@@ -1,0 +1,83 @@
+{
+  "id": "w435748539",
+  "name": "Extended Stay America Premier Suites",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/435748539/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_start,collect_end,ql,lpc_link&returnGeometry=false&f=pjson",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.25357867,25.7493694,-80.25291807,25.74996444&bboxSR=4326&imageSR=4326&size=220,220&adjustAspectRatio=false&format=jpg&compressionQuality=92&f=image"
+  ],
+  "notes": "Estimated main roof and rooftop enclosure from the 2024 returns. The mapped 66.1 m height predates this scan.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7497687,
+          -80.2530422
+        ],
+        [
+          25.7497183,
+          -80.253039
+        ],
+        [
+          25.7497191,
+          -80.2530221
+        ],
+        [
+          25.749664,
+          -80.2530187
+        ],
+        [
+          25.7496634,
+          -80.2530293
+        ],
+        [
+          25.749591,
+          -80.2530248
+        ],
+        [
+          25.7495686,
+          -80.2534666
+        ],
+        [
+          25.7496996,
+          -80.2534747
+        ],
+        [
+          25.7497003,
+          -80.2534599
+        ],
+        [
+          25.7497474,
+          -80.2534628
+        ]
+      ],
+      "top": 25.5
+    },
+    {
+      "outline": [
+        [
+          25.74962606,
+          -80.25331996
+        ],
+        [
+          25.74963311,
+          -80.25317058
+        ],
+        [
+          25.74970488,
+          -80.25317475
+        ],
+        [
+          25.74969783,
+          -80.25332414
+        ]
+      ],
+      "base": 25.5,
+      "top": 29.5,
+      "wall": "#e6d5b7",
+      "windows": "none",
+      "roofColor": "#e6d5b7"
+    }
+  ]
+}

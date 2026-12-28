@@ -1,0 +1,27 @@
+{
+  "id": "w96482010",
+  "name": "Shopping Cidade Jardim",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/96482010",
+    "https://psa.arq.br/projetos/parque-cidade-jardim/",
+    "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=443247#page=4"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. The total height, stepped galleries, roof garden and atrium are estimates. The residential towers keep their separate map outlines.",
+  "sections": [
+    {"outline":[[-23.5997021,-46.6977958],[-23.5997186,-46.6974139],[-23.5983637,-46.6973442],[-23.5983472,-46.6977261]],"top":9.5,"wall":"#a99380","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.5997021,-46.6977958],[-23.5997068,-46.6976881],[-23.5983518,-46.6976184],[-23.5983472,-46.6977261]],"base":9.5,"top":32,"wall":"#b98464","roofColor":"#858988","windows":"separate"},
+    {"outline":[[-23.5997068,-46.6976881],[-23.599714,-46.6975216],[-23.5994896,-46.6975101],[-23.5994824,-46.6976766]],"base":9.5,"top":32,"wall":"#baa492","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.5997034,-46.6977978],[-23.5997082,-46.6976862],[-23.5983506,-46.6976163],[-23.5983457,-46.697728]],"base":32,"top":33,"wall":"#d9d6cb","roofColor":"#72855a","windows":"none"},
+    {"outline":[[-23.5997069,-46.6976861],[-23.5997139,-46.6975236],[-23.5994896,-46.697512],[-23.5994825,-46.6976746]],"base":32,"top":33,"wall":"#d9d6cb","roofColor":"#72855a","windows":"none"},
+    {"outline":[[-23.5995009,-46.6977707],[-23.5995042,-46.6976924],[-23.5985531,-46.6976434],[-23.5985497,-46.6977218]],"base":33,"top":38,"wall":"#cbbb9f","roofColor":"#72855a","windows":"bands"},
+    {"outline":[[-23.599714,-46.6975216],[-23.5997186,-46.6974139],[-23.5983637,-46.6973442],[-23.598359,-46.6974519]],"base":9.5,"top":32,"wall":"#b98464","roofColor":"#858988","windows":"separate"},
+    {"outline":[[-23.5985762,-46.6976299],[-23.5985834,-46.6974634],[-23.598359,-46.6974519],[-23.5983518,-46.6976184]],"base":9.5,"top":32,"wall":"#baa492","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.5997152,-46.6975237],[-23.5997201,-46.697412],[-23.5983624,-46.6973422],[-23.5983576,-46.6974538]],"base":32,"top":33,"wall":"#d9d6cb","roofColor":"#72855a","windows":"none"},
+    {"outline":[[-23.5985762,-46.697628],[-23.5985833,-46.6974654],[-23.5983589,-46.6974539],[-23.5983519,-46.6976164]],"base":32,"top":33,"wall":"#d9d6cb","roofColor":"#72855a","windows":"none"},
+    {"outline":[[-23.5995127,-46.6974966],[-23.5995161,-46.6974182],[-23.5985649,-46.6973693],[-23.5985616,-46.6974476]],"base":33,"top":38,"wall":"#cbbb9f","roofColor":"#72855a","windows":"bands"},
+    {"outline":[[-23.5993366,-46.697669],[-23.5993438,-46.6975026],[-23.5992855,-46.6974996],[-23.5992783,-46.697666]],"base":22,"top":24,"wall":"#bdc5c6","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.5990585,-46.6976547],[-23.5990657,-46.6974883],[-23.5990073,-46.6974853],[-23.5990001,-46.6976517]],"base":22,"top":24,"wall":"#bdc5c6","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.5987803,-46.6976404],[-23.5987875,-46.697474],[-23.5987292,-46.697471],[-23.598722,-46.6976374]],"base":22,"top":24,"wall":"#bdc5c6","roofColor":"#858988","windows":"none"}
+  ]
+}

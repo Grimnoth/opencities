@@ -1,0 +1,11 @@
+{
+  "about": "Dark red and buff brick, limestone and gray steel, with gray and brown shingle roofs on the hillsides and deep green slopes between them.",
+  "walls": ["#8a4f3f", "#a26a50", "#c2a882", "#b5aea2", "#7a5a4b", "#8f979b"],
+  "roofs": ["#8f8e8b", "#76777a", "#b1afa9"],
+  "ground": "#9d9a8e",
+  "road": "#646569",
+  "green": "#5b7545",
+  "tiles": ["#66676a", "#575a5e", "#7a655a", "#6d5148"],
+  "wild": "#54693f",
+  "glass": 0.35
+}

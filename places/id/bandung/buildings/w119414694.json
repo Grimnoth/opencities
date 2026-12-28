@@ -1,0 +1,208 @@
+{
+  "id": "w119414694",
+  "name": "Aula Barat ITB",
+  "by": "anugrahandi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/119414694",
+    "https://commons.wikimedia.org/wiki/File:A2613-ITB-Aula_barat.jpg",
+    "https://commons.wikimedia.org/wiki/File:A2613-ITB-Aula_barat_2.jpg"
+  ],
+  "notes": "Built on the OpenStreetMap footprint of Aula Barat ITB. No official total ridge height in meters was found on opened sources, so heights (about 5.5 m veranda cornice, 12.5 m main gable, 16.5 m central ridge peak) and timber/shingle roof colors are estimated from Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          -6.8925426,
+          107.6096047
+        ],
+        [
+          -6.8926369,
+          107.6096047
+        ],
+        [
+          -6.8926279,
+          107.6100164
+        ],
+        [
+          -6.8925112,
+          107.6100164
+        ],
+        [
+          -6.8925067,
+          107.6101069
+        ],
+        [
+          -6.8923854,
+          107.6101069
+        ],
+        [
+          -6.8923899,
+          107.6099531
+        ],
+        [
+          -6.8922866,
+          107.6099531
+        ],
+        [
+          -6.8922911,
+          107.609668
+        ],
+        [
+          -6.8923854,
+          107.609668
+        ],
+        [
+          -6.8923854,
+          107.6095459
+        ],
+        [
+          -6.8925426,
+          107.6095504
+        ]
+      ],
+      "top": 5.5,
+      "wall": "#e8e2d5",
+      "roofColor": "#c9c1b2",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.892516,
+          107.6095493
+        ],
+        [
+          -6.892516,
+          107.610104
+        ],
+        [
+          -6.892384,
+          107.610104
+        ],
+        [
+          -6.892384,
+          107.6095493
+        ]
+      ],
+      "base": 5.5,
+      "top": 12.5,
+      "roof": "gable",
+      "roofHeight": 7,
+      "ridge": "long",
+      "wall": "#56483e",
+      "roofColor": "#56483e",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.8924954,
+          107.6096171
+        ],
+        [
+          -6.8924954,
+          107.6100153
+        ],
+        [
+          -6.8924145,
+          107.6100153
+        ],
+        [
+          -6.8924145,
+          107.6096171
+        ]
+      ],
+      "base": 11.5,
+      "top": 15.5,
+      "roof": "gable",
+      "roofHeight": 4,
+      "ridge": "long",
+      "wall": "#4a3e36",
+      "roofColor": "#4a3e36",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.8926328,
+          107.6096063
+        ],
+        [
+          -6.8926328,
+          107.6100153
+        ],
+        [
+          -6.8925097,
+          107.6100153
+        ],
+        [
+          -6.8925097,
+          107.6096063
+        ]
+      ],
+      "base": 5.5,
+      "top": 11,
+      "roof": "gable",
+      "roofHeight": 5.5,
+      "ridge": "long",
+      "wall": "#56483e",
+      "roofColor": "#56483e",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.8923894,
+          107.6096696
+        ],
+        [
+          -6.8923894,
+          107.6099519
+        ],
+        [
+          -6.8922888,
+          107.6099519
+        ],
+        [
+          -6.8922888,
+          107.6096696
+        ]
+      ],
+      "base": 5.5,
+      "top": 11,
+      "roof": "gable",
+      "roofHeight": 5.5,
+      "ridge": "long",
+      "wall": "#56483e",
+      "roofColor": "#56483e",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.892507,
+          107.6097483
+        ],
+        [
+          -6.892507,
+          107.6098841
+        ],
+        [
+          -6.8923993,
+          107.6098841
+        ],
+        [
+          -6.8923993,
+          107.6097483
+        ]
+      ],
+      "base": 12,
+      "top": 16.5,
+      "roof": "pointed",
+      "roofHeight": 4.5,
+      "wall": "#4a3e36",
+      "roofColor": "#4a3e36",
+      "windows": "none"
+    }
+  ]
+}

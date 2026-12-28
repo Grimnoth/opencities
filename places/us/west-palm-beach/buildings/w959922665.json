@@ -1,0 +1,85 @@
+{
+  "id": "w959922665",
+  "name": "House",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/959922665/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_PROPERTY_USE_PAPA/FeatureServer/14?f=json"
+  ],
+  "notes": "The available scan shows the site before the current roof. The 26.5 m fallback is unsupported. The aerial and county single-family use suggest a low house. Two levels estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.7327321,
+          -80.0361305
+        ],
+        [
+          26.7327194,
+          -80.0353154
+        ],
+        [
+          26.7326626,
+          -80.0353165
+        ],
+        [
+          26.7326628,
+          -80.0353311
+        ],
+        [
+          26.7324768,
+          -80.0353348
+        ],
+        [
+          26.7324783,
+          -80.0354255
+        ],
+        [
+          26.7326536,
+          -80.035422
+        ],
+        [
+          26.7326559,
+          -80.0355687
+        ],
+        [
+          26.732572,
+          -80.0355704
+        ],
+        [
+          26.7325708,
+          -80.0354985
+        ],
+        [
+          26.7324724,
+          -80.0355005
+        ],
+        [
+          26.7324783,
+          -80.0358763
+        ],
+        [
+          26.7325682,
+          -80.0358745
+        ],
+        [
+          26.7325666,
+          -80.0357742
+        ],
+        [
+          26.7326516,
+          -80.0357725
+        ],
+        [
+          26.7326572,
+          -80.0361319
+        ]
+      ],
+      "top": 7.5,
+      "wall": "#e5d7c4",
+      "windows": "separate"
+    }
+  ]
+}

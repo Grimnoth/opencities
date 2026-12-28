@@ -1,0 +1,21 @@
+{
+"w220645991":{"name":"Government Savings Bank","use":"bank"},
+"w220645996":{"name":"Muang Pathum Thani Police Station","use":"police"},
+"w220646000":{"name":"Siam Commercial Bank","use":"bank"},
+"w220646002":{"name":"Lotus's","use":"commercial"},
+"w220646069":{"name":"สถานพยาบาลเวชกรรม เมืองปทุม","use":"hospital"},
+"w544340087":{"name":"Makro"},
+"w544540116":{"name":"Big C Pathum Thani\t-บิ๊กซี ปทุมธานี"},
+"w633144194":{"name":"PTT","use":"fuel","website":"www.pttplc.com"},
+"w633150515":{"name":"PTT NGV","use":"fuel"},
+"w633150532":{"name":"อาคารหอประชุม","height":10.8,"use":"university"},
+"w633150533":{"name":"PTT NGV","use":"fuel"},
+"w1009340421":{"name":"Pathum Thani Provincial Court","use":"courthouse"},
+"w1323893691":{"name":"อาคาร 1","use":"university","website":"https://ptu.ac.th"},
+"r13513754":{"name":"Pathum Thani City Hall","use":"townhall"},
+"n4571891590":{"name":"Wat Hong Pathummawat"},
+"n891271924":{"name":"Pathum Thani City Pillar Shrine"},
+"w1038670621":{"name":"Old Pathum Thani Provincial Hall"},
+"w480005963":{"name":"Wat Makham"},
+"w965047592":{"name":"Pathum Thani 1 Bridge"}
+}

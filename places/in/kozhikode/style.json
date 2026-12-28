@@ -1,0 +1,11 @@
+{
+  "about": "Whitewashed plaster, warm cream and laterite-tinted stucco, and weathered concrete, under red Mangalore clay tiles and gray flat roofs, among Malabar coastal palms and green laterite hills.",
+  "walls": ["#ece7dc", "#e2d4ba", "#d9c5a4", "#e8e3d9", "#d4bfa8", "#c9cbc6", "#dfc9b2"],
+  "roofs": ["#a8a39a", "#8d8983", "#bfb9ae"],
+  "ground": "#9a9176",
+  "road": "#626467",
+  "green": "#4e7a3d",
+  "tiles": ["#a5523b", "#904735", "#b2644b", "#8c8983", "#a7a299", "#7c5e50"],
+  "wild": "#4d733d",
+  "glass": 0.22
+}

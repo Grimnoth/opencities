@@ -1,0 +1,23 @@
+{
+  "id": "w162042838",
+  "name": "Musée national des beaux-arts du Québec",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.donneesquebec.ca/recherche/dataset/donnees-lidar-du-quebec",
+    "https://www.openstreetmap.org/way/162042838",
+    "https://commons.wikimedia.org/wiki/File:Musée_national_des_beaux-arts_du_Québec_005.jpg",
+    "https://commons.wikimedia.org/wiki/File:General_James_Wolfe_Monument_in_2026.jpg"
+  ],
+  "notes": "Plain shapes on purpose, because the architects' work is recent. Outlines are from the map and heights from the laser scan of June 2025. The columns and reliefs on the front aren't drawn, and the colors are estimated from the photos.",
+  "sections": [
+    {"outline": [[46.7990127, -71.2249394], [46.7990047, -71.2247166], [46.7992828, -71.2246953], [46.7992908, -71.2249181]], "top": 21.49, "wall": "#c9c6bf", "roofColor": "#a7a7a3", "windows": "separate"},
+    {"outline": [[46.7988556, -71.2248726], [46.7986145, -71.2248477], [46.7986247, -71.2246287], [46.7988603, -71.2246514]], "top": 21.49, "wall": "#c9c6bf", "roofColor": "#a7a7a3", "windows": "separate"},
+    {"outline": [[46.7988652, -71.2249639], [46.7988506, -71.2245575], [46.7990211, -71.2245445], [46.7990356, -71.2249508]], "top": 21.49, "wall": "#c9c6bf", "roofColor": "#a7a7a3", "windows": "separate"},
+    {"outline": [[46.7988799, -71.2249969], [46.7988785, -71.2249602], [46.7990059, -71.2249505], [46.7990072, -71.2249872]], "top": 16.99, "wall": "#c9c6bf", "windows": "none"},
+    {"outline": [[46.7988748, -71.2250052], [46.7988731, -71.2249593], [46.7990113, -71.2249487], [46.7990129, -71.2249946]], "base": 16.99, "top": 21.49, "roof": "gable", "roofHeight": 3.39, "ridge": "short", "wall": "#c9c6bf", "roofColor": "#a7a7a3", "windows": "none"},
+    {"outline": [[46.7988857, -71.2251595], [46.7988799, -71.2249969], [46.7990099, -71.224987], [46.7990158, -71.2251495]], "top": 3.59, "wall": "#c9c6bf", "windows": "none"},
+    {"outline": [[46.7990465, -71.2248777], [46.7990427, -71.2247728], [46.7992401, -71.2247577], [46.7992439, -71.2248626]], "base": 21.49, "top": 22.39, "wall": "#b9c4c8", "windows": "none"},
+    {"outline": [[46.798873, -71.2245558], [46.7988773, -71.224424], [46.7990164, -71.2244134], [46.7990211, -71.2245445]], "top": 16.49, "wall": "#c9c6bf", "roofColor": "#8f9290", "windows": "none"},
+    {"outline": [[46.7988522, -71.224426], [46.7988591, -71.2241678], [46.7990664, -71.2241782], [46.799171, -71.2243358], [46.799175, -71.2244486], [46.7990175, -71.2244462], [46.7990164, -71.2244134]], "top": 11.99, "wall": "#c9c6bf", "roofColor": "#8f9290", "windows": "none"}
+  ]
+}

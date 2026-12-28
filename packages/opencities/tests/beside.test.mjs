@@ -62,9 +62,17 @@ test("only as many neighbors are drawn as fit into the memory", () => {
   assert.equal(closest([1, 2, 3, 4], Array(4).fill(false), { sizes: [1, 1, 1, 1], room: 250 }).wanted.length, 3);
 });
 
-test("the closest neighbor always comes, even when it is too large", () => {
+test("a neighbor that is too large comes once the view is almost there", () => {
   assert.deepEqual(closest([100, 200], [false, false], { sizes: [90, 10], room: 40 }).wanted, [0]);
   assert.deepEqual(closest([100, 600], [false, true], { sizes: [90, 10], room: 40 }), { wanted: [0], leave: [1] });
+  // From farther away it stays out, and a smaller one behind it can come.
+  assert.deepEqual(closest([301, null], [false, false], { sizes: [90, 10], room: 40 }).wanted, []);
+  assert.deepEqual(closest([301, 600], [false, false], { sizes: [90, 10], room: 40 }).wanted, [1]);
+  // One that is here stays a little longer, so it never comes and goes at the same spot, and leaves after that.
+  assert.deepEqual(closest([700], [true], { sizes: [90], room: 40 }), { wanted: [0], leave: [] });
+  assert.deepEqual(closest([701], [true], { sizes: [90], room: 40 }), { wanted: [], leave: [0] });
+  // One that fits comes from any distance.
+  assert.deepEqual(closest([2000], [false], { sizes: [40], room: 40 }).wanted, [0]);
   // Where the view is in a neighbor, that one comes, even if the one that is here is close.
   assert.deepEqual(closest([-1, 0], [false, true], { sizes: [90, 10], room: 40 }), { wanted: [0], leave: [1] });
 });
@@ -88,10 +96,10 @@ test("two neighbors that don't fit together never take turns at the border", () 
 });
 
 test("the size of a map counts its ground too, and uses the limit every place has", async () => {
-  const { MOST: LIMIT, sizeOf, weightOf } = await import("../src/weight.mjs"), { ROOM } = await import("../src/engine/beside.ts"), { STYLES } = await import("../src/engine/styles.ts");
+  const { MOST: LIMIT, sizeOf, weightOf } = await import("../src/weight.mjs"), { ROOM } = await import("../src/engine/beside.ts"), { lookOf } = await import("../src/engine/styles.ts"), { withLook } = await import("../src/look.mjs");
   assert.equal(ROOM * 1e6, LIMIT);
   const folder = new URL("../../../places/us/camden/", import.meta.url), read = async (f) => JSON.parse(await (await import("node:fs/promises")).readFile(new URL(f, folder), "utf8"));
-  const { center, style } = await read("place.json"), scene = await read("scene.json"), look = STYLES[style] ?? STYLES.city;
+  const place = withLook((await import("node:url")).fileURLToPath(folder), await read("place.json")), { center } = place, scene = await read("scene.json"), look = lookOf(place);
   const all = await sizeOf(scene, center, look), standing = weightOf(scene, center, look) / 1e6;
   assert.ok(all > standing && all < standing + 30, `${all} MB with the ground, ${standing} without`);
   assert.equal("innerWidth" in globalThis, false, "leaves nothing behind");

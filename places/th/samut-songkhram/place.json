@@ -1,0 +1,118 @@
+{
+  "id": "th/samut-songkhram",
+  "name": "Samut Songkhram",
+  "region": "Samut Songkhram Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "夜功",
+      "region": "沙沒頌堪府"
+    },
+    "fr": {
+      "name": "Samut Songkhram",
+      "region": "Samut Songkhram"
+    },
+    "ja": {
+      "name": "サムットソンクラーム",
+      "region": "サムットソンクラーム県"
+    },
+    "ru": {
+      "name": "Самутсонгкхрам",
+      "region": "Самутсонгкхрам"
+    },
+    "th": {
+      "name": "สมุทรสงคราม",
+      "region": "จังหวัดสมุทรสงคราม"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.4268,
+    99.9698
+  ],
+  "reach": 4200,
+  "elevation": 0,
+  "population": 29674,
+  "populationSource": "https://www.openstreetmap.org/node/585128821",
+  "qualifies": "Samut Songkhram has about 29,674 people.",
+  "osm": "node/585128821",
+  "wikidata": "Q1361155",
+  "style": "city",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1562,
+    "drawn": 1562,
+    "recorded": 61,
+    "floors": 125,
+    "guessed": 1376,
+    "sections": 5,
+    "bridges": 74,
+    "trees": 60089,
+    "mappedTrees": 89,
+    "joined": 47018,
+    "blocks": 29104,
+    "canopy": 727938
+  },
+  "relief": 3,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      13.42614,
+      99.9538
+    ],
+    "facing": 300,
+    "distance": 170,
+    "rise": 0.36,
+    "lookUp": 8
+  },
+  "walk": {
+    "at": [
+      13.4262,
+      99.95417
+    ],
+    "facing": 262
+  },
+  "landmarks": [
+    {"id":"w1372919704","name":"Wat Bang Kung","wikidata":"Q13020714","names":{"es":"Wat Bang Kung","fr":"Wat Bang Kung","ja":"ワット·クン","de":"Wat Bang Kung","it":"Wat Bang Kung","th":"วัดบางกุ้ง"}},
+    {"id":"n1571940335","name":"Wat Amphawan Chetiyaram","wikidata":"Q18121520","names":{"de":"Wat Amphawan Chetiyaram","th":"วัดอัมพวันเจติยาราม"}},
+    {"id":"w470584978","name":"Maeklong Railway Station","wikidata":"Q6633481","names":{"fr":"Maeklong","ja":"メークローン駅","hi":"मेक्लॉन्ग रेलवे स्टेशन","th":"สถานีรถไฟแม่กลอง"}},
+    {"id":"w538394327","name":"Wat Bang Khae Yai","wikidata":"Q16913316","names":{"de":"Wat Bang Khae Yai","th":"วัดบางแคใหญ่"}},
+    {"id":"n1591714998","name":"Wat Bang Kaphom","wikidata":"Q18121549","names":{"de":"Wat Bang Kaphom","th":"วัดบางกะพ้อม"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

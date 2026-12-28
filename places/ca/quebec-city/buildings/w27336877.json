@@ -1,0 +1,24 @@
+{
+  "id": "w27336877",
+  "name": "Price Building",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.donneesquebec.ca/recherche/dataset/donnees-lidar-du-quebec",
+    "https://www.openstreetmap.org/way/27336877",
+    "https://commons.wikimedia.org/wiki/File:Quebec_City_Skyline_in_2026.jpg"
+  ],
+  "notes": "Each stage, the steep roof and the top at 84 m are measured in the laser scan of June 2025. The windows, the small tower on the ridge and the colors are estimated from the photo.",
+  "sections": [
+    {"outline": [[46.8130651, -71.2079556], [46.8128218, -71.207968], [46.812825, -71.208178], [46.8129, -71.2082687], [46.8130722, -71.2082547]], "top": 18.58, "wall": "#c3b8a3", "roofColor": "#8f8d88", "windows": "separate"},
+    {"outline": [[46.812837, -71.2082273], [46.8128317, -71.2080069], [46.8130561, -71.2079955], [46.8130614, -71.2082158]], "base": 18.58, "top": 48.08, "wall": "#c3b8a3", "roofColor": "#8f8d88", "windows": "separate"},
+    {"outline": [[46.8128458, -71.208219], [46.8128409, -71.2080169], [46.8130618, -71.2080057], [46.8130666, -71.2082077]], "base": 48.08, "top": 58.08, "wall": "#c3b8a3", "roofColor": "#8f8d88", "windows": "separate"},
+    {"outline": [[46.8128523, -71.2081924], [46.8128487, -71.2080402], [46.8130462, -71.2080301], [46.8130498, -71.2081823]], "base": 58.08, "top": 68.58, "wall": "#c3b8a3", "roofColor": "#7fa08e", "windows": "separate"},
+    {"outline": [[46.8128628, -71.2081787], [46.8128598, -71.2080528], [46.8130321, -71.208044], [46.8130351, -71.2081699]], "base": 68.58, "top": 71.08, "wall": "#c3b8a3", "roofColor": "#7fa08e", "windows": "separate"},
+    {"outline": [[46.8128769, -71.2081675], [46.8128744, -71.2080625], [46.8130198, -71.2080551], [46.8130223, -71.20816]], "base": 71.08, "top": 72.08, "wall": "#c3b8a3", "roofColor": "#7fa08e", "windows": "none"},
+    {"outline": [[46.8128769, -71.2081675], [46.8128744, -71.2080625], [46.8129462, -71.2080589], [46.8129487, -71.2081638]], "base": 72.03, "top": 77.08, "roof": "pointed", "roofHeight": 5.04, "wall": "#7fa08e", "roofColor": "#7fa08e", "windows": "none"},
+    {"outline": [[46.8129505, -71.2081637], [46.812948, -71.2080588], [46.8130198, -71.2080551], [46.8130223, -71.20816]], "base": 72.03, "top": 77.08, "roof": "pointed", "roofHeight": 5.04, "wall": "#7fa08e", "roofColor": "#7fa08e", "windows": "none"},
+    {"outline": [[46.8129128, -71.2081656], [46.8129103, -71.2080607], [46.8129839, -71.2080569], [46.8129864, -71.2081619]], "base": 72.03, "top": 77.08, "roof": "gable", "roofHeight": 5.04, "wall": "#7fa08e", "roofColor": "#7fa08e", "windows": "none"},
+    {"outline": [[46.8129317, -71.2081305], [46.8129307, -71.2080859], [46.8129594, -71.2080845], [46.8129605, -71.2081291]], "base": 74.08, "top": 81.08, "wall": "#7fa08e", "windows": "none"},
+    {"outline": [[46.8129317, -71.2081305], [46.8129307, -71.2080859], [46.8129594, -71.2080845], [46.8129605, -71.2081291]], "base": 81.08, "top": 84.08, "roof": "pointed", "roofHeight": 2.79, "wall": "#7fa08e", "roofColor": "#7fa08e", "windows": "none"}
+  ]
+}

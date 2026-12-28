@@ -1,0 +1,42 @@
+{
+  "id": "w1122687941",
+  "name": "The Tampa EDITION",
+  "by": "unbowedgod",
+  "notes": "The 2007 grid predates this tower. The reported structural height is about 319 ft. The envelope and materials are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122687941/full.json",
+    "https://floridayimby.com/2021/04/a-breakdown-of-phase-1-at-water-street-tampa-residential-buildings.html",
+    "https://www.waterstreettampa.com/location/the-tampa-edition",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9439365,
+          -82.450523
+        ],
+        [
+          27.9439354,
+          -82.4507539
+        ],
+        [
+          27.9439331,
+          -82.4512184
+        ],
+        [
+          27.9436435,
+          -82.4512166
+        ],
+        [
+          27.943647,
+          -82.4505211
+        ]
+      ],
+      "top": 97.2,
+      "wall": "#dad3c5",
+      "windows": "separate",
+      "roofColor": "#b4b0a6"
+    }
+  ]
+}

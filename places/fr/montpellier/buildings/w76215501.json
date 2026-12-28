@@ -1,0 +1,77 @@
+{
+ "id": "w76215501",
+ "name": "CNRS Bâtiment C",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6381128, 3.8636756],
+    [43.6379646, 3.8636632],
+    [43.6379556, 3.8638803],
+    [43.6380499, 3.8640602],
+    [43.6381622, 3.863961],
+    [43.6381038, 3.8638431]
+   ],
+   "top": 6.6,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6381096, 3.8640121],
+    [43.6380301, 3.8638557],
+    [43.6379544, 3.8638845],
+    [43.638047, 3.8640683]
+   ],
+   "top": 7.9,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6380399, 3.8638749],
+    [43.638102, 3.8638538],
+    [43.6381068, 3.8636786],
+    [43.638026, 3.8636745],
+    [43.6380215, 3.8638391]
+   ],
+   "top": 8,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6380294, 3.8638545],
+    [43.6380215, 3.8638391],
+    [43.638026, 3.8636745],
+    [43.6379607, 3.8636712],
+    [43.6379544, 3.8638845]
+   ],
+   "top": 7.8,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6381599, 3.8639668],
+    [43.638102, 3.8638538],
+    [43.6380403, 3.8638747],
+    [43.6381096, 3.8640121]
+   ],
+   "top": 7,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  }
+ ]
+}

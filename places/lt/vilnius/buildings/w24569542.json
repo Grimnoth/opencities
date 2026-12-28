@@ -1,0 +1,180 @@
+{
+  "id": "w24569542",
+  "name": "Gediminas Tower",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://www.museums.lt/Zurnalas/2004'1/pilies_ikonografija.htm",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/24569542",
+    "https://www.openstreetmap.org/way/90844046",
+    "https://www.openstreetmap.org/way/90844047",
+    "https://commons.wikimedia.org/wiki/File:2_Gediminas_Castle,_Vilnius.jpg"
+  ],
+  "notes": "The journal of the Lithuanian museums association gives the surviving western tower three storeys and 20 m, the same as the map. The eight-sided outline and the two steps where the walls narrow, at 6 m and 12 m, are the map's own building parts. The 1 m parapet at the top, the brick color and the windows are estimated from a photo on Wikimedia Commons. The stone footing and the flagpole are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          54.6867097,
+          25.2906155
+        ],
+        [
+          54.6866964,
+          25.2907026
+        ],
+        [
+          54.6867228,
+          25.2907747
+        ],
+        [
+          54.6867712,
+          25.2907923
+        ],
+        [
+          54.6868116,
+          25.290746
+        ],
+        [
+          54.6868221,
+          25.2906721
+        ],
+        [
+          54.6867936,
+          25.2905924
+        ],
+        [
+          54.6867455,
+          25.2905773
+        ]
+      ],
+      "top": 6,
+      "wall": "#a5563a",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.6868193,
+          25.2906729
+        ],
+        [
+          54.6868093,
+          25.2907431
+        ],
+        [
+          54.6867707,
+          25.2907875
+        ],
+        [
+          54.6867244,
+          25.2907706
+        ],
+        [
+          54.6866993,
+          25.2907015
+        ],
+        [
+          54.686712,
+          25.2906185
+        ],
+        [
+          54.6867462,
+          25.2905822
+        ],
+        [
+          54.6867921,
+          25.2905963
+        ]
+      ],
+      "base": 6,
+      "top": 12,
+      "wall": "#a5563a",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.6868174,
+          25.2906737
+        ],
+        [
+          54.6868076,
+          25.290741
+        ],
+        [
+          54.6867703,
+          25.2907835
+        ],
+        [
+          54.6867263,
+          25.2907674
+        ],
+        [
+          54.6867024,
+          25.2907006
+        ],
+        [
+          54.6867141,
+          25.2906218
+        ],
+        [
+          54.6867466,
+          25.2905867
+        ],
+        [
+          54.6867908,
+          25.2905992
+        ]
+      ],
+      "base": 12,
+      "top": 19,
+      "wall": "#a5563a",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.6868174,
+          25.2906737
+        ],
+        [
+          54.6868076,
+          25.290741
+        ],
+        [
+          54.6867703,
+          25.2907835
+        ],
+        [
+          54.6867263,
+          25.2907674
+        ],
+        [
+          54.6867024,
+          25.2907006
+        ],
+        [
+          54.6867141,
+          25.2906218
+        ],
+        [
+          54.6867466,
+          25.2905867
+        ],
+        [
+          54.6867908,
+          25.2905992
+        ]
+      ],
+      "base": 19,
+      "top": 20,
+      "wall": "#a5563a",
+      "windows": "none"
+    }
+  ]
+}

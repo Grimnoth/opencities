@@ -1,4 +1,4 @@
-import { type PaintName, PAINTS, SEATS, shared, type Way, wayOf, WAYS } from "opencities/kit";
+import { type PaintName, PAINTS, SEATS, shared, type Seen, seenOf, SEEN } from "opencities/kit";
 
 /** Who someone can be, and what they can wear. People come in the hoodie, so only the other outfits are named, as in "a+astronaut". */
 export const PEOPLE = ["a", "b", "c", "d", "e", "f", "g", "h", "i"], OUTFITS = ["hoodie", "hero", "aviator", "astronaut"] as const;
@@ -38,7 +38,7 @@ export const FLOOD = 4002;
 export const LONGEST = 512;
 
 /** Where someone is on Earth, in degrees and in meters above the sea, which way they face, and how they get around. */
-export type Spot = { lat: number; lon: number; y: number; turn: number; /** Off the ground. */ air: boolean; /** Held up by something, instead of falling. */ hover: boolean; way: Way; coat: PaintName };
+export type Spot = { lat: number; lon: number; y: number; turn: number; /** Off the ground. */ air: boolean; /** Held up by something, instead of falling. */ hover: boolean; way: Seen; coat: PaintName };
 export type Packed = readonly [lat: number, lon: number, y: number, turn: number, up: number, way: string, coat: string];
 /** What two people on one ride share, so they find each other again on the next map. It names nobody. */
 export type Ticket = { key: string; /** Whether this is the one who drives. */ drives: boolean };
@@ -63,7 +63,7 @@ export type Heard =
 
 const round = (v: number, digits: number) => Math.round(v * 10 ** digits) / 10 ** digits;
 export const pack = (s: Spot): Packed => [round(s.lat, 7), round(s.lon, 7), round(s.y, 2), round(Math.atan2(Math.sin(s.turn), Math.cos(s.turn)), 2), Number(s.air) + 2 * Number(s.hover), s.way, s.coat];
-export const unpack = ([lat, lon, y, turn, up, way, coat]: Packed): Spot => ({ lat, lon, y, turn, air: (up & 1) > 0, hover: (up & 2) > 0, way: wayOf(way), coat: Object.hasOwn(PAINTS, coat) ? (coat as PaintName) : "red" });
+export const unpack = ([lat, lon, y, turn, up, way, coat]: Packed): Spot => ({ lat, lon, y, turn, air: (up & 1) > 0, hover: (up & 2) > 0, way: seenOf(way), coat: Object.hasOwn(PAINTS, coat) ? (coat as PaintName) : "red" });
 /** How far apart two people are, in meters. */
 export const apart = (a: Packed, b: Packed) => Math.hypot((a[0] - b[0]) * 111_320, (a[1] - b[1]) * 111_320 * Math.cos((a[0] * Math.PI) / 180), a[2] - b[2]);
 /** How close two people must be to share a ride. They move while the question is on its way, so it is generous. */
@@ -90,7 +90,7 @@ export const isAvatar = (v: unknown): v is string => {
 export const isName = (v: unknown): v is number => Number.isInteger(v) && within(v, 0, NAMES - 1);
 const isSpot = (v: unknown): v is Packed => Array.isArray(v) && v.length === 7
   && within(v[0], -90, 90) && within(v[1], -180, 180) && within(v[2], -1000, 20_000) && within(v[3], -4, 4) && Number.isInteger(v[4]) && within(v[4], 0, 3)
-  && ((WAYS as readonly unknown[]).includes(v[5]) || GONE.includes(v[5])) && typeof v[6] === "string" && Object.hasOwn(PAINTS, v[6]);
+  && ((SEEN as readonly unknown[]).includes(v[5]) || GONE.includes(v[5])) && typeof v[6] === "string" && Object.hasOwn(PAINTS, v[6]);
 
 /** What a browser said, or null for anything it shouldn't. Only the parts we know are kept, so nobody can pass words along. */
 export function read(text: unknown): Said | null {
@@ -106,7 +106,7 @@ export function read(text: unknown): Said | null {
     if (m.do === "go" && typeof m.map === "string" && roomIn(`/${m.map}`) === m.map && !m.map.includes("~")) return { t: "ride", do: "go", map: m.map };
     return null;
   }
-  if (m.t === "at" && isSpot(m.at)) return { t: "at", at: [m.at[0], m.at[1], m.at[2], m.at[3], m.at[4], wayOf(m.at[5]), m.at[6]] };
+  if (m.t === "at" && isSpot(m.at)) return { t: "at", at: [m.at[0], m.at[1], m.at[2], m.at[3], m.at[4], seenOf(m.at[5]), m.at[6]] };
   if (m.t === "emoji" && Number.isInteger(m.n) && within(m.n, 0, EMOJI.length - 1)) return { t: "emoji", n: m.n };
   return null;
 }

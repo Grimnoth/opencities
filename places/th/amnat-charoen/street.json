@@ -1,0 +1,11 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-27","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n10844216121","name":"Baan Me Hug","kind":"restaurant","at":[15.88178,104.62264],"cuisine":"coffee_shop;thai","hours":"Mo-Sa 16:00-22:00","checked":"2024-03-11"},
+{"id":"n13591555751","name":"Bank for Agriculture and Agricultural Co-operatives","kind":"bank","at":[15.86701,104.62726]},
+{"id":"n13591564602","name":"Big C","kind":"supermarket","at":[15.88166,104.62351]},
+{"id":"n418582530","name":"7-Eleven","kind":"convenience","at":[15.86121,104.61802]},
+{"id":"n4722859490","name":"7-Eleven","kind":"convenience","at":[15.86471,104.62943]},
+{"id":"n4722859491","name":"Kasikornbank","kind":"bank","at":[15.86431,104.62795]},
+{"id":"n4743479273","name":"Ban Nang Fah Amnatcharoen by Aof","kind":"beauty","at":[15.86327,104.64064]},
+{"id":"w1414898305","name":"Kiat Suranan Limited Partnership","kind":"motorcycle","at":[15.89496,104.62479]},
+{"id":"w484304532","name":"Bangkok Bank","kind":"bank","at":[15.86421,104.62746]}
+]}

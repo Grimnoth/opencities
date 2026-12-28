@@ -1,0 +1,232 @@
+{
+ "id": "w1097790124",
+ "name": "House by Kindstugatan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097790124",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3244887,
+     18.0721459
+    ],
+    [
+     59.3244303,
+     18.0720402
+    ],
+    [
+     59.3243674,
+     18.0721459
+    ],
+    [
+     59.3243809,
+     18.0721723
+    ],
+    [
+     59.3243225,
+     18.0722779
+    ],
+    [
+     59.3242596,
+     18.0721195
+    ],
+    [
+     59.3242237,
+     18.0721723
+    ],
+    [
+     59.3242821,
+     18.0724716
+    ],
+    [
+     59.3243854,
+     18.0723044
+    ]
+   ],
+   "top": 17.6,
+   "roof": "gable",
+   "roofHeight": 4.6,
+   "wall": "#c9b9a4",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3244883,
+     18.0721463
+    ],
+    [
+     59.3244907,
+     18.0721412
+    ],
+    [
+     59.3244325,
+     18.0720361
+    ],
+    [
+     59.3244302,
+     18.0720411
+    ]
+   ],
+   "base": 12.45,
+   "top": 12.98,
+   "wall": "#d9cebb",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3243835,
+     18.0721689
+    ],
+    [
+     59.3243811,
+     18.0721638
+    ],
+    [
+     59.3243182,
+     18.0722776
+    ],
+    [
+     59.3243206,
+     18.0722826
+    ]
+   ],
+   "base": 12.45,
+   "top": 12.98,
+   "wall": "#d9cebb",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3243241,
+     18.0722832
+    ],
+    [
+     59.3243268,
+     18.072279
+    ],
+    [
+     59.3242622,
+     18.0721161
+    ],
+    [
+     59.3242594,
+     18.0721203
+    ]
+   ],
+   "base": 12.45,
+   "top": 12.98,
+   "wall": "#d9cebb",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242893,
+     18.0722683
+    ],
+    [
+     59.3243013,
+     18.0722501
+    ],
+    [
+     59.3242941,
+     18.0722321
+    ],
+    [
+     59.3242822,
+     18.0722502
+    ]
+   ],
+   "base": 13.5,
+   "top": 15.3,
+   "wall": "#4c565c",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242634,
+     18.072203
+    ],
+    [
+     59.3242753,
+     18.0721848
+    ],
+    [
+     59.3242682,
+     18.0721667
+    ],
+    [
+     59.3242562,
+     18.0721849
+    ]
+   ],
+   "base": 13.5,
+   "top": 15.3,
+   "wall": "#4c565c",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3243542,
+     18.0722561
+    ],
+    [
+     59.3243472,
+     18.0722614
+    ],
+    [
+     59.324352,
+     18.0722861
+    ],
+    [
+     59.324359,
+     18.0722808
+    ]
+   ],
+   "base": 14.84,
+   "top": 18.7,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3243062,
+     18.0722382
+    ],
+    [
+     59.324308,
+     18.0722355
+    ],
+    [
+     59.3242997,
+     18.0722146
+    ],
+    [
+     59.3242979,
+     18.0722173
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "ca/st-john-s",
+  "name": "St. John's",
+  "region": "Newfoundland and Labrador",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "圣约翰斯",
+      "region": "纽芬兰与拉布拉多省"
+    },
+    "es": {
+      "name": "San Juan",
+      "region": "Terranova y Labrador"
+    },
+    "fr": {
+      "name": "Saint-Jean",
+      "region": "Terre-Neuve et Labrador"
+    },
+    "ja": {
+      "name": "セント・ジョンズ",
+      "region": "ニューファンドランド・ラブラドール州"
+    },
+    "de": {
+      "name": "St. John's",
+      "region": "Neufundland und Labrador"
+    },
+    "pt": {
+      "name": "São João",
+      "region": "Terra Nova e Labrador"
+    },
+    "it": {
+      "name": "St. John's",
+      "region": "Terranova e Labrador"
+    },
+    "ko": {
+      "name": "St. John's",
+      "region": "뉴펀들랜드 래브라도 주"
+    },
+    "hi": {
+      "name": "St. John's",
+      "region": "Newfoundland and Labrador"
+    },
+    "pl": {
+      "name": "St. John's",
+      "region": "Nowa Fundlandia i Labrador"
+    },
+    "ru": {
+      "name": "Сент-Джонс",
+      "region": "Ньюфаундленд и Лабрадор"
+    },
+    "he": {
+      "name": "סנט ג'ונס",
+      "region": "ניופאונדלנד ולברדור"
+    },
+    "fi": {
+      "name": "St. John's",
+      "region": "Newfoundland ja Labrador"
+    },
+    "ar": {
+      "name": "سانت جونز",
+      "region": "نيوفاوندلاند واللابرادور"
+    },
+    "id": {
+      "name": "St. John's",
+      "region": "Newfoundland dan Labrador"
+    },
+    "tr": {
+      "name": "St. John's",
+      "region": "Newfoundland ve Labrador"
+    },
+    "vi": {
+      "name": "St. John's",
+      "region": "Newfoundland và Labrador"
+    },
+    "ne": {
+      "name": "St. John's",
+      "region": "Newfoundland and Labrador"
+    },
+    "th": {
+      "name": "St. John's",
+      "region": "รัฐนิวฟันด์แลนด์และแลบราดอร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.533,
+    -52.722
+  ],
+  "reach": 9000,
+  "population": 110525,
+  "populationSource": "https://www.openstreetmap.org/relation/2805426",
+  "qualifies": "St. John's has about 110,525 people.",
+  "osm": "relation/2805426",
+  "wikidata": "Q2082",
+  "style": "stjohns",
+  "maintainers": [
+    "demetree"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19244,
+    "drawn": 44200,
+    "recorded": 43891,
+    "floors": 14,
+    "guessed": 295,
+    "sections": 10184,
+    "bridges": 196,
+    "trees": 141532,
+    "mappedTrees": 141841
+  },
+  "relief": 212,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      47.5662,
+      -52.6955
+    ],
+    "facing": 70,
+    "distance": 1800,
+    "rise": 0.27
+  },
+  "landmarks": [
+    {"id":"r7531386","name":"Cabot Tower","names":{"fr":"Tour Cabot","de":"Cabot Tower","ru":"Кэбот Тауэр"}},
+    {"id":"w39248805","name":"Cathedral Basilica of Saint John the Baptist","names":{"es":"Catedral basílica de San Juan Bautista","fr":"Basilique-cathédrale Saint-Jean-Baptiste de Saint-Jean","de":"Basilica Cathedral of St. John the Baptist","it":"Basilica cattedrale di Saint-Jean-Baptiste de Saint-Jean","fi":"Johannes Kastajan katedraali","id":"Basilika Santo Yohanes Pembaptis, St. John's"}},
+    {"id":"w653702966","name":"Confederation Building","wikidata":"Q5159774","names":{"es":"Confederation Building"}},
+    {"id":"w39248018","name":"Government House","names":{"fr":"Hôtel du Gouverneur","it":"Palazzo del Governo"}},
+    {"id":"w152636359","name":"Cape Spear Lighthouse","wikidata":"Q18668420","names":{"fr":"Phare du Cap-Spear"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Natural Resources Canada, lidar survey of St. John's, 2020, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Shapes of the landmarks"
+    }
+  ]
+}

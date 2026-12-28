@@ -1,0 +1,17 @@
+{
+  "id": "w249997410",
+  "name": "Brooklyn College Library",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 54.5,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:2016_Brooklyn_College_Library.jpg",
+    "https://commons.wikimedia.org/wiki/File:Brooklyn_College_panorama.jpg"
+  ],
+  "notes": "Photos by Beyond My Ken, GK tramrunner RU, on Wikimedia Commons (CC BY-SA 4.0). The height is the top of the tower in the public laser scan."
+}

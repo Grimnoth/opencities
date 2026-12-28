@@ -1,0 +1,235 @@
+{
+ "id": "w193807776",
+ "name": "North West Corner",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 14,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/193807776"
+ ],
+ "notes": "One part of Elland Road. Kept to plain sections because its design may still be protected. Footprint from OpenStreetMap, heights and roof lines measured from the laser scan of December 2019. Colors are estimated. Made by site/scripts/art/leeds-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7780803,
+     -1.5731292
+    ],
+    [
+     53.7781711,
+     -1.5734916
+    ],
+    [
+     53.7782501,
+     -1.5734046
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 125
+  },
+  {
+   "outline": [
+    [
+     53.7782501,
+     -1.5734046
+    ],
+    [
+     53.7781711,
+     -1.5734916
+    ],
+    [
+     53.7781782,
+     -1.5735201
+    ],
+    [
+     53.7782634,
+     -1.5734262
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7780894,
+     -1.5731441
+    ],
+    [
+     53.7780852,
+     -1.5731488
+    ],
+    [
+     53.7781782,
+     -1.5735201
+    ],
+    [
+     53.7782634,
+     -1.5734262
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7780803,
+     -1.5731292
+    ],
+    [
+     53.7780467,
+     -1.5735311
+    ],
+    [
+     53.7781711,
+     -1.5734915
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 97
+  },
+  {
+   "outline": [
+    [
+     53.7781711,
+     -1.5734915
+    ],
+    [
+     53.7780467,
+     -1.5735311
+    ],
+    [
+     53.7780441,
+     -1.5735628
+    ],
+    [
+     53.7781782,
+     -1.5735201
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7780852,
+     -1.5731488
+    ],
+    [
+     53.7780785,
+     -1.5731509
+    ],
+    [
+     53.7780441,
+     -1.5735628
+    ],
+    [
+     53.7781782,
+     -1.5735201
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7780803,
+     -1.5731292
+    ],
+    [
+     53.7779433,
+     -1.5734775
+    ],
+    [
+     53.7780466,
+     -1.5735323
+    ]
+   ],
+   "top": 9,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#3f62a3",
+   "roof": "slope",
+   "roofHeight": 8,
+   "slopeToward": 69
+  },
+  {
+   "outline": [
+    [
+     53.7780466,
+     -1.5735323
+    ],
+    [
+     53.7779433,
+     -1.5734775
+    ],
+    [
+     53.7779329,
+     -1.5735038
+    ],
+    [
+     53.7780441,
+     -1.5735628
+    ]
+   ],
+   "top": 13,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.7780785,
+     -1.5731509
+    ],
+    [
+     53.7780729,
+     -1.573148
+    ],
+    [
+     53.7779329,
+     -1.5735038
+    ],
+    [
+     53.7780441,
+     -1.5735628
+    ]
+   ],
+   "base": 13,
+   "top": 14,
+   "windows": "none",
+   "wall": "#a9adaf",
+   "roofColor": "#c4c7c8"
+  }
+ ]
+}

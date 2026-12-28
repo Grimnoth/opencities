@@ -1,0 +1,37 @@
+{
+  "id": "w1298780115",
+  "name": "7th & Oak",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 2.5 m here. The mapped level count at an estimated 3.4 m per floor better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1298780115/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9612562,
+          -82.4594022
+        ],
+        [
+          27.9612501,
+          -82.4581277
+        ],
+        [
+          27.9605042,
+          -82.4581321
+        ],
+        [
+          27.96051,
+          -82.4594067
+        ]
+      ],
+      "top": 23.8,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

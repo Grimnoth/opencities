@@ -1,0 +1,168 @@
+{
+  "id": "w472380415",
+  "name": "The Centaurus Mall",
+  "by": "MoNav26",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/472380415/full.json",
+    "https://en.wikipedia.org/wiki/The_Centaurus"
+  ],
+  "notes": "Multi-level retail podium matching the 30 m OpenStreetMap height, with warm sandstone stone bands, continuous glazed atrium levels, and recessed rooftop terrace parapet estimated from openly licensed photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.7071825,
+          73.0492701
+        ],
+        [
+          33.7080271,
+          73.0508966
+        ],
+        [
+          33.7086048,
+          73.0504631
+        ],
+        [
+          33.7077602,
+          73.0488366
+        ]
+      ],
+      "base": 0,
+      "top": 6,
+      "roof": "flat",
+      "wall": "#d6cab6",
+      "roofColor": "#b8ae9e",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          33.7071932,
+          73.049279
+        ],
+        [
+          33.7080251,
+          73.0508811
+        ],
+        [
+          33.7085941,
+          73.0504542
+        ],
+        [
+          33.7077622,
+          73.0488521
+        ]
+      ],
+      "base": 6,
+      "top": 12,
+      "roof": "flat",
+      "wall": "#e3dcd0",
+      "roofColor": "#b8ae9e",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7072038,
+          73.049288
+        ],
+        [
+          33.7080231,
+          73.0508657
+        ],
+        [
+          33.7085835,
+          73.0504452
+        ],
+        [
+          33.7077642,
+          73.0488675
+        ]
+      ],
+      "base": 12,
+      "top": 20,
+      "roof": "flat",
+      "wall": "#7c9db3",
+      "roofColor": "#a8b0b5",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          33.7071825,
+          73.0492701
+        ],
+        [
+          33.7080271,
+          73.0508966
+        ],
+        [
+          33.7086048,
+          73.0504631
+        ],
+        [
+          33.7077602,
+          73.0488366
+        ]
+      ],
+      "base": 20,
+      "top": 23,
+      "roof": "flat",
+      "wall": "#dfd8cb",
+      "roofColor": "#c2bbb0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7072109,
+          73.049294
+        ],
+        [
+          33.7080218,
+          73.0508554
+        ],
+        [
+          33.7085764,
+          73.0504392
+        ],
+        [
+          33.7077655,
+          73.0488778
+        ]
+      ],
+      "base": 23,
+      "top": 28,
+      "roof": "flat",
+      "wall": "#82a3b8",
+      "roofColor": "#a9b0b5",
+      "windows": "bands"
+    },
+    {
+      "outline": [
+        [
+          33.7072252,
+          73.0493059
+        ],
+        [
+          33.7080191,
+          73.0508348
+        ],
+        [
+          33.7085621,
+          73.0504273
+        ],
+        [
+          33.7077682,
+          73.0488984
+        ]
+      ],
+      "base": 28,
+      "top": 30,
+      "roof": "flat",
+      "wall": "#d7d0c3",
+      "roofColor": "#b5aea2",
+      "windows": "none"
+    }
+  ]
+}

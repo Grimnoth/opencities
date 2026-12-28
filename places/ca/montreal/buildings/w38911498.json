@@ -1,0 +1,12 @@
+{
+  "id": "w38911498",
+  "name": "Banque Royale du Canada",
+  "by": "gdilla",
+  "shapeSources": ["https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b","https://www.openstreetmap.org/way/38911498","https://commons.wikimedia.org/wiki/File:Royal_Bank_Tower_17.jpg"],
+  "notes": "Each terrace is read from the 2023 laser scan in Canada's national height mosaic at 1 m, and heights count from the average ground. The wall color is from a photo of the entrance, and the roof color is estimated.",
+  "sections": [
+    {"outline":[[45.502155,-73.5595802],[45.5019349,-73.558984],[45.5019574,-73.5589647],[45.5019529,-73.5589583],[45.5021595,-73.5588109],[45.5023167,-73.5586891],[45.5025952,-73.5592596]],"top":31,"wall":"#b9b4a7","roofColor":"#7b9389","windows":"separate"},
+    {"outline":[[45.5021765,-73.5594782],[45.5020336,-73.5590784],[45.5020321,-73.5590795],[45.5020117,-73.5590224],[45.5023054,-73.5588085],[45.5023258,-73.5588657],[45.5023428,-73.5588533],[45.5024857,-73.559253]],"top":92,"wall":"#b9b4a7","roofColor":"#7b9389","windows":"separate"},
+    {"outline":[[45.5021937,-73.5593937],[45.5020712,-73.5590511],[45.5023064,-73.5588797],[45.5024289,-73.5592224]],"top":118,"roof":"pointed","roofHeight":15,"wall":"#b9b4a7","roofColor":"#7b9389","windows":"separate"}
+  ]
+}

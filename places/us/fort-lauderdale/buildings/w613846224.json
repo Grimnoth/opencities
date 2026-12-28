@@ -1,0 +1,43 @@
+{
+  "id": "w613846224",
+  "name": "Retail building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/613846224/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json",
+    "https://www.csidfl.org/wp-content/uploads/2026/03/2025.11.17_csid_agenda_package.pdf"
+  ],
+  "notes": "Estimated height. The older commercial block has a roof at 5.1 m with a raised edge near 6.5 m. The aerial shows the low block here. The 35 m tag does not represent this footprint. The redevelopment approval describes a different design.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1263866,
+          -80.1437828
+        ],
+        [
+          26.126575,
+          -80.1437952
+        ],
+        [
+          26.1265708,
+          -80.1439863
+        ],
+        [
+          26.1265245,
+          -80.1439856
+        ],
+        [
+          26.1265178,
+          -80.1441137
+        ],
+        [
+          26.1263788,
+          -80.144111
+        ]
+      ],
+      "top": 6.5
+    }
+  ]
+}

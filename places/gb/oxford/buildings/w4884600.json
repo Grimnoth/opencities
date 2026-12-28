@@ -1,0 +1,13 @@
+{
+  "id": "w4884600",
+  "name": "Radcliffe Camera",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 42.7,
+      "source": "https://insidersoxford.com/radcliffe-camera/",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The laser scan of 2023 agrees within half a meter."
+}

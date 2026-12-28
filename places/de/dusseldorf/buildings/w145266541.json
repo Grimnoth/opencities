@@ -1,0 +1,195 @@
+{
+  "id": "w145266541",
+  "name": "Stadtmuseum Düsseldorf",
+  "by": "kinski69",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/145266541",
+    "https://www.tim-online.nrw.de/tim-online2/",
+    "https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht",
+    "https://de.wikipedia.org/wiki/Stadtmuseum_Landeshauptstadt_D%C3%BCsseldorf"
+  ],
+  "notes": "Simple shapes: modern museum footprints from TIM-online/ALKIS (DENW20AL00009U4lBL, ...9U4zBL, ...9U4ABL, ...9U4FBL, ...9U4uBL), heights estimated from the published storeys. No photos were used for the shape; windows, columns, canopy, roof garden and lettering are left out. Palais Spee is a separate model (r1965896).",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.2220295,
+          6.7696224
+        ],
+        [
+          51.2219459,
+          6.7696396
+        ],
+        [
+          51.2218848,
+          6.7698389
+        ],
+        [
+          51.2219387,
+          6.769882
+        ],
+        [
+          51.2219612,
+          6.7698461
+        ],
+        [
+          51.2219962,
+          6.7698232
+        ],
+        [
+          51.2220268,
+          6.7698217
+        ],
+        [
+          51.2220618,
+          6.7698404
+        ],
+        [
+          51.2220861,
+          6.7698734
+        ],
+        [
+          51.2221031,
+          6.7699193
+        ],
+        [
+          51.2221085,
+          6.769958
+        ],
+        [
+          51.222104,
+          6.7700168
+        ],
+        [
+          51.2221561,
+          6.7700584
+        ],
+        [
+          51.2222217,
+          6.7698648
+        ],
+        [
+          51.2222154,
+          6.7698318
+        ],
+        [
+          51.2221489,
+          6.7696855
+        ],
+        [
+          51.2220807,
+          6.7696295
+        ]
+      ],
+      "top": 12.4,
+      "wall": "#c8c1b1",
+      "roof": "flat",
+      "roofColor": "#8d918d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.2222011,
+          6.7699178
+        ],
+        [
+          51.2221579,
+          6.7700527
+        ],
+        [
+          51.222219,
+          6.7701029
+        ],
+        [
+          51.2222621,
+          6.769968
+        ]
+      ],
+      "top": 11.2,
+      "wall": "#c8c1b1",
+      "roof": "flat",
+      "roofColor": "#8d918d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.2221534,
+          6.7696525
+        ],
+        [
+          51.2221463,
+          6.7696926
+        ],
+        [
+          51.2221822,
+          6.7697457
+        ],
+        [
+          51.2222091,
+          6.7698103
+        ],
+        [
+          51.2222433,
+          6.7697027
+        ]
+      ],
+      "top": 8.6,
+      "wall": "#c8c1b1",
+      "roof": "flat",
+      "roofColor": "#8d918d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.2219989,
+          6.7695693
+        ],
+        [
+          51.221981,
+          6.7696252
+        ],
+        [
+          51.2220232,
+          6.7696209
+        ],
+        [
+          51.2220771,
+          6.7696353
+        ],
+        [
+          51.2220888,
+          6.7696181
+        ]
+      ],
+      "top": 9.8,
+      "wall": "#c8c1b1",
+      "roof": "flat",
+      "roofColor": "#8d918d",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.2219387,
+          6.769674
+        ],
+        [
+          51.2218777,
+          6.7697056
+        ],
+        [
+          51.2218974,
+          6.7698002
+        ]
+      ],
+      "top": 5.0,
+      "wall": "#c8c1b1",
+      "roof": "flat",
+      "roofColor": "#8d918d",
+      "windows": "none"
+    }
+  ]
+}

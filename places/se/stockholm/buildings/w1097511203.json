@@ -1,0 +1,163 @@
+{
+ "id": "w1097511203",
+ "name": "Kornhamnstorg 55-57",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511203",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The color of the walls is from OpenStreetMap. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3226427,
+     18.0718201
+    ],
+    [
+     59.3225573,
+     18.071961
+    ],
+    [
+     59.322746,
+     18.0722427
+    ],
+    [
+     59.3228044,
+     18.072093
+    ]
+   ],
+   "top": 21,
+   "roof": "gable",
+   "roofHeight": 5.5,
+   "ridge": "short",
+   "wall": "#e5e6e8",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3226428,
+     18.071821
+    ],
+    [
+     59.3226406,
+     18.0718158
+    ],
+    [
+     59.3225555,
+     18.0719562
+    ],
+    [
+     59.3225578,
+     18.0719614
+    ]
+   ],
+   "base": 14.95,
+   "top": 15.48,
+   "wall": "#e4e0d7",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3226293,
+     18.0719528
+    ],
+    [
+     59.3226248,
+     18.0719646
+    ],
+    [
+     59.3226355,
+     18.0719806
+    ],
+    [
+     59.32264,
+     18.0719688
+    ]
+   ],
+   "base": 17.7,
+   "top": 22.1,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3226894,
+     18.0720027
+    ],
+    [
+     59.3226849,
+     18.0720145
+    ],
+    [
+     59.3226956,
+     18.0720305
+    ],
+    [
+     59.3227001,
+     18.0720187
+    ]
+   ],
+   "base": 17.7,
+   "top": 22.1,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3227299,
+     18.0721031
+    ],
+    [
+     59.3227254,
+     18.0721148
+    ],
+    [
+     59.3227361,
+     18.0721308
+    ],
+    [
+     59.3227407,
+     18.0721191
+    ]
+   ],
+   "base": 17.7,
+   "top": 22.1,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3226055,
+     18.0718827
+    ],
+    [
+     59.322604,
+     18.0718793
+    ],
+    [
+     59.3225937,
+     18.0718964
+    ],
+    [
+     59.3225952,
+     18.0718997
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

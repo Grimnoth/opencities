@@ -1,0 +1,74 @@
+{
+ "id": "w76357166",
+ "name": "Bionettoyage Fonction Hôtelière",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.629754, 3.8650527],
+    [43.6298349, 3.8649411],
+    [43.6297406, 3.8648108],
+    [43.629781, 3.8647612],
+    [43.6296822, 3.8646185],
+    [43.6296283, 3.8646929],
+    [43.6297091, 3.8648046],
+    [43.6296867, 3.8648356],
+    [43.6296283, 3.864755],
+    [43.6296193, 3.8647736],
+    [43.6295879, 3.8647302],
+    [43.6295564, 3.8647736]
+   ],
+   "top": 3.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6297253, 3.8648422],
+    [43.6297046, 3.8648163],
+    [43.6296828, 3.8648463],
+    [43.6295938, 3.8647236],
+    [43.6295516, 3.8647816],
+    [43.6297093, 3.864999],
+    [43.6297886, 3.86489],
+    [43.6297389, 3.8648215]
+   ],
+   "top": 3.7,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6297798, 3.8647594],
+    [43.62967, 3.8646224],
+    [43.6296155, 3.8647051],
+    [43.6297253, 3.8648422]
+   ],
+   "top": 4.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6297512, 3.8650582],
+    [43.629831, 3.8649485],
+    [43.6297886, 3.86489],
+    [43.6297088, 3.8649997]
+   ],
+   "top": 4.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "w785470313",
+  "name": "Parque Cidade Jardim - Begônias",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/785470313",
+    "https://psa.arq.br/projetos/parque-cidade-jardim/",
+    "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?id=443247#page=4",
+    "https://jhsfresidences.jhsf.com.br/parque-cidade-jardim"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. Height estimated for 26–27 residential floors above a shared garden level. The base varies with the slope. Individual terraces and fittings are omitted.",
+  "sections": [
+    {"outline":[[-23.6000654,-46.6980813],[-23.6000744,-46.6978462],[-23.599841,-46.6978355],[-23.599832,-46.6980706]],"top":30.6,"wall":"#bba38a","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6000697,-46.6980864],[-23.6000791,-46.6978415],[-23.5998367,-46.6978304],[-23.5998273,-46.6980753]],"base":30.6,"top":31.6,"wall":"#e3d9c9","roofColor":"#8a936e","windows":"none"},
+    {"outline":[[-23.6000563,-46.6980726],[-23.6000647,-46.697854],[-23.5998501,-46.6978442],[-23.5998417,-46.6980628]],"base":31.6,"top":127.6,"wall":"#cfbca5","roofColor":"#858988","windows":"separate"},
+    {"outline":[[-23.6000277,-46.6980819],[-23.6000288,-46.6980537],[-23.5999971,-46.6980522],[-23.5999961,-46.6980805]],"base":31.6,"top":127.6,"wall":"#c0ab94","roofColor":"#c0ab94","windows":"separate"},
+    {"outline":[[-23.6000362,-46.6978613],[-23.6000367,-46.6978464],[-23.5998785,-46.6978392],[-23.599878,-46.6978541]],"base":31.6,"top":127.6,"wall":"#b2a495","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6000679,-46.6980843],[-23.6000772,-46.6978434],[-23.5998385,-46.6978325],[-23.5998292,-46.6980734]],"base":127.6,"top":128.8,"wall":"#e3d9c9","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6000474,-46.6980628],[-23.600055,-46.697863],[-23.599859,-46.697854],[-23.5998514,-46.6980538]],"base":128.8,"top":134.3,"wall":"#cfbca5","roofColor":"#858988","windows":"separate"},
+    {"outline":[[-23.6000519,-46.6980677],[-23.6000599,-46.6978585],[-23.5998545,-46.6978491],[-23.5998465,-46.6980583]],"base":134.3,"top":135.1,"wall":"#e3d9c9","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6000101,-46.6980285],[-23.6000145,-46.6979133],[-23.5998955,-46.6979079],[-23.5998911,-46.6980231]],"base":135.1,"top":139.6,"wall":"#c0ab94","roofColor":"#858988","windows":"none"}
+  ]
+}

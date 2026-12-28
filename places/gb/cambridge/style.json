@@ -1,0 +1,10 @@
+{
+  "about": "Pale yellow and gray gault brick, some red brick, cream limestone and white render, under Welsh slate and brown clay tiles.",
+  "walls": ["#b9ac8e", "#ada188", "#c2b699", "#9a6350", "#a69a82", "#cfc8b8", "#875848"],
+  "roofs": ["#8b8a87", "#9c9a95", "#6f7276"],
+  "ground": "#a09d92",
+  "road": "#606165",
+  "green": "#5f8046",
+  "tiles": ["#5a6066", "#666a6d", "#7d5848", "#8a6350", "#4f555b"],
+  "glass": 0.4
+}

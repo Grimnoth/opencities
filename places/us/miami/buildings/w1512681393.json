@@ -1,0 +1,38 @@
+{
+  "id": "w1512681393",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1512681393/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured overhanging Coconut Grove live oaks (15.5 m scene height) across this terracotta-roofed residential structure. Estimated roof height and colors. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7420343,
+          -80.2283357
+        ],
+        [
+          25.7420445,
+          -80.2279442
+        ],
+        [
+          25.7418723,
+          -80.2279387
+        ],
+        [
+          25.7418621,
+          -80.2283302
+        ]
+      ],
+      "top": 6.5,
+      "wall": "#d8d2c6",
+      "roofColor": "#b56748",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.9
+    }
+  ]
+}

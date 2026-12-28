@@ -1,95 +1,9 @@
-// Buildings of North Rhine-Westphalia from the state's own 3D model (LoD2), as EUBUCCO v0.1 shares them for all of Europe under the ODbL.
-// The state's own download server refuses connections from many data centers, so this reads the copy on Source Cooperative.
-// It is one file of 67 GB for Germany (https://flatgeobuf.org), with an index of where everything stands, so only the pieces inside a box are downloaded.
-import { boxOf, fromMercator, METERS, project } from "./geo.mjs";
+// Buildings, their roofs, photos from the air and paths of North Rhine-Westphalia, all from the state's survey office (Geobasis NRW) under the Datenlizenz Deutschland Zero 2.0.
+// The state's servers refuse connections from many data centers, so run this from a computer at home.
+import sharp from "sharp";
+import { readHouses } from "./bavaria.mjs";
+import { boxOf, fromMercator, inside, METERS, project } from "./geo.mjs";
 import { getBytes } from "./net.mjs";
-
-const FILE = "https://data.source.coop/abry-tudelft/eubucco/flatgeobuf/country/DEU.fgb";
-const NODE = 40, MAGIC = 8;
-
-/** A table in a FlatBuffer: where field `i` stands, or 0 when it was left out. */
-const field = (b, table, i) => { const v = table - b.readInt32LE(table); return 4 + i * 2 < b.readUInt16LE(v) && b.readUInt16LE(v + 4 + i * 2) ? table + b.readUInt16LE(v + 4 + i * 2) : 0; };
-const follow = (b, at) => at + b.readUInt32LE(at);
-
-/** What the start of the file says: how many buildings there are, how the index is divided, and the names and types of the columns. */
-export function readHeader(b, start = MAGIC) {
-  const table = follow(b, start + 4), count = field(b, table, 8), size = field(b, table, 9), cols = follow(b, field(b, table, 7)), columns = [];
-  for (let i = 0; i < b.readUInt32LE(cols); i++) {
-    const c = follow(b, cols + 4 + i * 4), name = follow(b, field(b, c, 0)), type = field(b, c, 1);
-    columns.push({ name: b.toString("utf8", name + 4, name + 4 + b.readUInt32LE(name)), type: type ? b[type] : 0 });
-  }
-  return { count: Number(b.readBigUInt64LE(count)), size: size ? b.readUInt16LE(size) : 16, columns, end: start + 4 + b.readUInt32LE(start) };
-}
-
-/** The index is a tree, written from its root to its leaves. Gives the first and last node of each level, the leaves first. */
-export function levelsOf(count, size) {
-  if (!(size > 1 && count > 0)) throw new Error("The index of the state's buildings came back in another form.");
-  const many = [count];
-  while (many.at(-1) > 1) many.push(Math.ceil(many.at(-1) / size));
-  let from = many.reduce((s, n) => s + n, 0);
-  return many.map((n) => [(from -= n), from + n]);
-}
-
-const BYTES = [1, 1, 1, 2, 2, 4, 4, 8, 8, 4, 8];
-/** One building: its columns by name, and its outer ring as [longitude, latitude] corners. */
-export function readFeature(b, start, columns) {
-  const table = follow(b, start + 4), shape = field(b, table, 0), values = field(b, table, 1), out = { ring: [] };
-  if (shape) {
-    let g = follow(b, shape);
-    // The largest piece comes first in a shape of several.
-    const parts = field(b, g, 7);
-    if (parts) { const list = follow(b, parts); g = follow(b, list + 4); }
-    const xy = field(b, g, 1), ends = field(b, g, 0), at = xy && follow(b, xy), last = ends && b.readUInt32LE(follow(b, ends)) ? b.readUInt32LE(follow(b, ends) + 4) : at ? b.readUInt32LE(at) / 2 : 0;
-    for (let i = 0; i < last; i++) out.ring.push([b.readDoubleLE(at + 4 + i * 16), b.readDoubleLE(at + 12 + i * 16)]);
-  }
-  if (values) {
-    const at = follow(b, values), end = at + 4 + b.readUInt32LE(at);
-    for (let p = at + 4; p < end; ) {
-      const { name, type } = columns[b.readUInt16LE(p)], long = BYTES[type] ?? 4 + b.readUInt32LE(p + 2);
-      out[name] = type === 10 ? b.readDoubleLE(p + 2) : type === 9 ? b.readFloatLE(p + 2) : BYTES[type] ? b.readIntLE(p + 2, Math.min(6, long)) : b.toString("utf8", p + 6, p + 2 + long);
-      p += 2 + long;
-    }
-  }
-  return out;
-}
-
-/** Joins pieces that stand close together in the file, so there are fewer requests. `list` holds [first, end], in order. */
-export const joinNear = (list, gap) => list.reduce((out, [a, b]) => { const last = out.at(-1); if (last && a - last[1] <= gap) last[1] = Math.max(last[1], b); else out.push([a, b]); return out; }, []);
-
-/** Every building the state measured inside a box of [south, west, north, east]: its outline, and the height of its walls in meters. */
-export async function nrwWalls([s, w, n, e], say = () => {}) {
-  const read = (from, end) => getBytes(FILE, { range: [from, end - from], timeout: 120_000 });
-  const { count, size, columns, end } = readHeader(await read(0, 16_384)), levels = levelsOf(count, size), first = end + levels[0][1] * NODE;
-  say("Reading walls that North Rhine-Westphalia's survey office measured...");
-  let wanted = [[0, 1]], found = [];
-  for (let level = levels.length - 1; level >= 0; level--) {
-    const next = [];
-    await inTurn(joinNear(wanted, 200), async ([a, b]) => {
-      const nodes = await read(end + a * NODE, end + b * NODE);
-      for (let i = 0; i < b - a; i++) {
-        const at = i * NODE;
-        if (nodes.readDoubleLE(at) > e || nodes.readDoubleLE(at + 16) < w || nodes.readDoubleLE(at + 8) > n || nodes.readDoubleLE(at + 24) < s) continue;
-        const to = Number(nodes.readBigUInt64LE(at + 32));
-        if (level) next.push([to, Math.min(to + size, levels[level - 1][1])]); else found.push(to);
-      }
-    });
-    wanted = next.sort((a, b) => a[0] - b[0]);
-  }
-  if (!found.length) return [];
-  found.sort((a, b) => a - b);
-  // A building takes a few hundred bytes. Its first four say how many, so a long last one is asked for again.
-  const out = [], ROOM = 4096;
-  await inTurn(joinNear(found.map((f) => [f, f + ROOM]), 100_000), async ([a, b]) => {
-    const bytes = await read(first + a, first + b);
-    for (const f of found.filter((f) => f >= a && f < b)) {
-      const long = bytes.readUInt32LE(f - a) + 4, own = f - a + long <= bytes.length;
-      const q = readFeature(own ? bytes : await read(first + f, first + f + long), own ? f - a : 0, columns), m = Number(q.height);
-      // The state's own numbers start with DENW. Lower Saxony and Hesse are in the same file.
-      if (q.id_source?.startsWith("DENW") && m >= 2 && m <= 200 && q.ring.length > 3) out.push({ ring: q.ring.slice(0, -1), m: Math.round(m * 10) / 10 });
-    }
-  });
-  return out;
-}
 
 /** Runs a few requests at a time. */
 async function inTurn(list, work) {
@@ -97,16 +11,73 @@ async function inTurn(list, work) {
   await Promise.all(Array.from({ length: 6 }, async () => { for (let q; (q = left.shift()); ) await work(q); }));
 }
 
-/** The model's height stops where the roof begins. The viewer puts a typical roof on a small house by itself, so the walls are all it needs, and the panel never shows them as the building's height. */
-export const wallsOnly = (_, __, m) => ({ eaves: m, roof: "flat", wall: "concrete", year: null });
-
 /** The state's grid is UTM zone 32 (EPSG:25832), in meters east and north, as [longitude, latitude]. */
-const fromGrid = (east, north) => fromMercator(east - 500000, north, 9, 0.9996);
+export const fromGrid = (east, north) => fromMercator(east - 500000, north, 9, 0.9996);
 /** The other way round, by closing in on the spot. */
 export function toGrid([lon, lat]) {
   let at = [500000, 0];
   for (let i = 0; i < 9; i++) { const [a, b] = fromGrid(...at); at = [at[0] + (lon - a) * METERS * Math.cos((lat * Math.PI) / 180), at[1] + (lat - b) * METERS]; }
   return at;
+}
+
+/** The state's own photos from the air, 20 cm sharp. */
+export const NRW_PHOTO = {
+  at: ([w, s, e, n], size) => `https://www.wms.nrw.de/geobasis/wms_nw_dop?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: "nw_dop_rgb", STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/jpeg" })}`,
+  source: { name: "Geobasis NRW, Digitale Orthophotos (DOP)", license: "Datenlizenz Deutschland Zero 2.0", url: "https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/luftbild-und-satellitenbildinformationen/aktuelle-luftbild-und-0" },
+};
+
+/** Square meters. A flat roof this wide shows the photo itself, with its skylights and vents. On a smaller one the photo is only a blur. */
+const WIDE = 120;
+const MODEL = "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml";
+/** The squares of the state's 3D model that touch a box of [south, west, north, east]: the southwest corner of each, in kilometers east and north. */
+export function tilesFor([s, w, n, e]) {
+  const [x0, y0, x1, y1] = boxOf([[w, s], [e, s], [e, n], [w, n]].map(toGrid)).map((v) => Math.floor(v / 1000)), out = [];
+  for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) out.push([x, y]);
+  return out;
+}
+
+/** Every building the state modeled inside a box, with its roof in the color that the photo from the air shows. Masts and wind turbines aren't buildings (51002). */
+export async function nrwHouses(box, say = () => {}) {
+  const [s, w, n, e] = box, tiles = tilesFor(box), out = [];
+  say(`Reading buildings and their roofs from North Rhine-Westphalia's 3D model, ${tiles.length} squares of a kilometer...`);
+  await inTurn(tiles, async ([x, y]) => {
+    const text = (await getBytes(`${MODEL}/LoD2_32_${x}_${y}_1_NW.gml`, { timeout: 300_000 })).toString("utf8"), houses = readHouses(text, { skip: /_?51002/ }).filter(({ ring }) => { const b = boxOf(ring); return b[0] <= e && b[2] >= w && b[1] <= n && b[3] >= s; });
+    if (!houses.length) return;
+    const SIZE = 1024, square = boxOf([[0, 0], [1, 0], [1, 1], [0, 1]].map(([a, b]) => fromGrid((x + a) * 1000, (y + b) * 1000)));
+    const photo = await sharp(await getBytes(NRW_PHOTO.at(square, SIZE), { timeout: 120_000 })).removeAlpha().raw().toBuffer();
+    for (const q of houses) out.push([`${x}_${y}`, painted(q, photo, square, SIZE)]);
+  });
+  // The squares arrive in any order, and the same map should come out every time.
+  return out.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([, q]) => q);
+}
+
+const CLAY = ["#7a4636", "#8d5140", "#a05d48", "#b06b53"], BROWN = ["#54463f", "#69564c", "#80695c", "#988172"], GRAY = ["#3d4146", "#505458", "#676a6d", "#808284", "#9c9c99", "#bdbdb8"];
+/** A color between those of a list, from its start at 0 to its end at 1, in a few dozen steps, so the houses of a street differ as much as they do in the photo. */
+const between = (list, t) => { const k = Math.round(Math.min(1, Math.max(0, t)) * (list.length - 1) * 6) / 6, i = Math.min(list.length - 2, Math.floor(k)), rgb = (c) => [1, 3, 5].map((j) => parseInt(c.slice(j, j + 2), 16)), b = rgb(list[i + 1]); return "#" + rgb(list[i]).map((v, j) => Math.round(v + (b[j] - v) * (k - i)).toString(16).padStart(2, "0")).join(""); };
+/** The color of a roof, from its pixels in the photo: clay tiles, brown ones, or gray, in calm shades. The sunny side shows what it is made of, because shade is blue. The whole roof shows how bright it is. */
+export function roofColor(pixels) {
+  const light = (q) => (q[0] + q[1] + q[2]) / 3, seen = [...pixels].sort((a, b) => light(a) - light(b)), mean = (list) => [0, 1, 2].map((k) => list.reduce((s, q) => s + q[k], 0) / list.length);
+  // Skylights and solar panels shine, so the very brightest are left out.
+  const [r, g, b] = mean(seen.slice(Math.floor(seen.length * 0.55), Math.max(Math.floor(seen.length * 0.55) + 1, Math.ceil(seen.length * 0.95)))), all = light(mean(seen));
+  const red = seen.filter((q) => light(q) > 60 && q[0] > q[1] * 1.15 && q[0] > q[2] * 1.2).length > seen.length * 0.3 || (r > g * 1.11 && r > b * 1.18);
+  const [list, low, high] = red ? [CLAY, 65, 150] : r > g * 1.03 && r > b * 1.08 ? [BROWN, 55, 150] : [GRAY, 45, 200];
+  return between(list, (all - low) / (high - low));
+}
+
+/** Gives a house the color of its roof, slope by slope. */
+function painted(q, photo, [w, s, e, n], size) {
+  const ring = q.ring.map(([lon, lat]) => [((lon - w) / (e - w)) * size, ((n - lat) / (n - s)) * size]), [x0, y0, x1, y1] = boxOf(ring), all = [], seen = [];
+  const at = (x, y) => { const k = (y * size + x) * 3; return [photo[k], photo[k + 1], photo[k + 2]]; };
+  for (let y = Math.max(0, Math.floor(y0)); y < Math.min(size, y1); y++) for (let x = Math.max(0, Math.floor(x0)); x < Math.min(size, x1); x++) {
+    const p = [x + 0.5, y + 0.5];
+    if (!inside(p, ring)) continue;
+    all.push(at(x, y));
+    // Walls, gutters and the shade beside them are left out where there is enough else.
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => inside([p[0] + a, p[1] + b], ring))) seen.push(at(x, y));
+  }
+  if (!all.length) return q;
+  const paint = { "roof:colour": roofColor(seen.length >= 6 ? seen : all) }, on = (roof, wide) => (!roof["roof:shape"] && wide > WIDE ? roof : { ...roof, ...paint });
+  return { ...q, roof: on(q.roof, all.length), ...(q.faces && { faces: q.faces.map((f) => ({ ...f, roof: on(f.roof, f.wide || all.length) })) }) };
 }
 
 const REGISTER = "https://www.wfs.nrw.de/geobasis/wfs_nw_alkis_vereinfacht", PIECE = 4000;

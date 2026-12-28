@@ -128,14 +128,180 @@
       "license": "MIT",
       "url": "https://www.wikidata.org/",
       "used": "Shapes of 14 landmark models, made by the contributor"
+    },
+    {
+      "name": "kinski69 (Kunstakademie Düsseldorf)",
+      "license": "ODbL-1.0",
+      "url": "https://de.wikipedia.org/wiki/Kunstakademie_D%C3%BCsseldorf_(Geb%C3%A4ude)",
+      "used": "Detailed shape of Kunstakademie Düsseldorf"
+    },
+    {
+      "name": "Jula2812 / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_D%C3%BCsseldorf,_Portal,_im_Januar_2026.jpg",
+      "used": "Kunstakademie Düsseldorf: portal and facade details"
+    },
+    {
+      "name": "Jula2812 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_D%C3%BCsseldorf_Ostseite_%C3%BCber_Haupteingang_am_Eiskellerberg,_Mosaik_mit_Abbildung_von_K%C3%BCnstlern_und_Namen-Fries.jpg",
+      "used": "Kunstakademie Düsseldorf: east side mosaics and name frieze"
+    },
+    {
+      "name": "Jula2812 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_D%C3%BCsseldorf_Westseite_am_Emma-Horion-Weg_Ecke_Eiskellerstra%C3%9Fe_mit_Mosaiken_und_Namen-Fries.jpg",
+      "used": "Kunstakademie Düsseldorf: west side mosaics and name frieze"
+    },
+    {
+      "name": "Wiegels / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_in_Duesseldorf-Altstadt,_von_Nordwesten.jpg",
+      "used": "Kunstakademie Düsseldorf: overall form from the northwest"
+    },
+    {
+      "name": "Jörg Wiegels / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kunstakademie_in_Duesseldorf-Altstadt,_von_Suedosten.jpg",
+      "used": "Kunstakademie Düsseldorf: overall form from the southeast"
+    },
+    {
+      "name": "kinski69",
+      "license": "ODbL-1.0",
+      "url": "https://de.wikipedia.org/wiki/Stadtmuseum_Landeshauptstadt_D%C3%BCsseldorf",
+      "used": "Shape of Palais Spee"
+    },
+    {
+      "name": "kinski69",
+      "license": "ODbL-1.0",
+      "url": "https://de.wikipedia.org/wiki/Maxkirche_(D%C3%BCsseldorf)",
+      "used": "Shape of St. Maximilian (Maxkirche)"
+    },
+    {
+      "name": "Geobasis NRW (ALKIS, TIM-online)",
+      "license": "dl-de/by-2-0",
+      "url": "https://www.govdata.de/dl-de/by-2-0",
+      "used": "Building footprints for Palais Spee, Stadtmuseum and St. Maximilian"
+    },
+    {
+      "name": "Kürschner / Wikimedia Commons",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_Palais_Spee,_2012_(1).jpg",
+      "used": "Palais Spee: garden facade and roof"
+    },
+    {
+      "name": "Frank Vincentz / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf_-_B%C3%A4ckerstra%C3%9Fe%2BAnna-Maria-Luisa-Medici-Platz%2BPalais_Spee_01_ies.jpg",
+      "used": "Palais Spee: street facade and roof shape"
+    },
+    {
+      "name": "RalfHuels / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Stadtmuseum_D%C3%BCsseldorf_Garten.jpg",
+      "used": "Palais Spee: garden facade"
+    },
+    {
+      "name": "Wiegels / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Maxkirche_in_Duesseldorf-Carlstadt,_von_Sueden.jpg",
+      "used": "St. Maximilian: apse, roof and windows"
+    },
+    {
+      "name": "PiotrMig / Wikimedia Commons",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:D%C3%BCsseldorf,_St._Maximilian_(1).jpg",
+      "used": "St. Maximilian: west facade and tower"
+    },
+    {
+      "name": "Belmann / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Maxkirche_D%C3%BCsseldorf-turm.jpg",
+      "used": "St. Maximilian: choir turret and lantern"
+    },
+    {
+      "name": "островский Александр, Киев / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:NRW,_D%C3%BCsseldorf_-_St._Maximilian.jpg",
+      "used": "St. Maximilian: west facade and roof"
     }
   ],
   "landmarks": [
-    {"id":"w161648930","name":"Rhine Tower","names":{"zh":"莱茵塔","es":"Torre del Rin","fr":"Rheinturm","ja":"ライン塔","de":"Rheinturm","pt":"Rheinturm","it":"Rheinturm","ko":"라인 타워","hi":"राइन टावर","pl":"Rheinturm","ru":"Рейнская башня","he":"מגדל הריין","fi":"Rheinturm"}},
-    {"id":"w23442540","name":"Neuer Zollhof","also":["w23442531","w25548488"],"names":{"zh":"新海关大院","fr":"Neuer Zollhof","ja":"ノイアー・ツォルホーフ","de":"Neuer Zollhof","ko":"노이어 촐호프","pl":"Neuer Zollhof","ru":"Новая таможня","ar":"نوير زولهوويرف أو دير نويه زولهوف"}},
-    {"id":"w23445439","name":"St. Lambertus","names":{"zh":"圣兰伯特圣殿","es":"Basílica de San Lamberto","fr":"Basilique Saint-Lambert","ja":"聖ランベルトゥス教会","de":"St. Lambertus","pt":"Basílica de São Lamberto","it":"Basilica di San Lamberto","ko":"성 람베르투스 성당","hi":"सेंट लैम्बर्टस","pl":"Bazylika św. Lamberta","ru":"Базилика Святого Ламберта","id":"Basilika Santo Lambertus, Düsseldorf"}},
-    {"id":"r6817636","name":"Kö-Bogen","wikidata":"Q1795612","names":{"de":"Kö-Bogen","it":"Kö-Bogen"}},
-    {"id":"w300707026","name":"Tonhalle","names":{"zh":"杜塞尔多夫音乐厅","fr":"Tonhalle de Düsseldorf","ja":"トーンハレ","de":"Tonhalle Düsseldorf","ko":"톤할레"}}
+    {
+      "id": "w161648930",
+      "name": "Rhine Tower",
+      "names": {
+        "zh": "莱茵塔",
+        "es": "Torre del Rin",
+        "fr": "Rheinturm",
+        "ja": "ライン塔",
+        "de": "Rheinturm",
+        "pt": "Rheinturm",
+        "it": "Rheinturm",
+        "ko": "라인 타워",
+        "hi": "राइन टावर",
+        "pl": "Rheinturm",
+        "ru": "Рейнская башня",
+        "he": "מגדל הריין",
+        "fi": "Rheinturm"
+      }
+    },
+    {
+      "id": "w23442540",
+      "name": "Neuer Zollhof",
+      "also": [
+        "w23442531",
+        "w25548488"
+      ],
+      "names": {
+        "zh": "新海关大院",
+        "fr": "Neuer Zollhof",
+        "ja": "ノイアー・ツォルホーフ",
+        "de": "Neuer Zollhof",
+        "ko": "노이어 촐호프",
+        "pl": "Neuer Zollhof",
+        "ru": "Новая таможня",
+        "ar": "نوير زولهوويرف أو دير نويه زولهوف"
+      }
+    },
+    {
+      "id": "w23445439",
+      "name": "St. Lambertus",
+      "names": {
+        "zh": "圣兰伯特圣殿",
+        "es": "Basílica de San Lamberto",
+        "fr": "Basilique Saint-Lambert",
+        "ja": "聖ランベルトゥス教会",
+        "de": "St. Lambertus",
+        "pt": "Basílica de São Lamberto",
+        "it": "Basilica di San Lamberto",
+        "ko": "성 람베르투스 성당",
+        "hi": "सेंट लैम्बर्टस",
+        "pl": "Bazylika św. Lamberta",
+        "ru": "Базилика Святого Ламберта",
+        "id": "Basilika Santo Lambertus, Düsseldorf"
+      }
+    },
+    {
+      "id": "r6817636",
+      "name": "Kö-Bogen",
+      "wikidata": "Q1795612",
+      "names": {
+        "de": "Kö-Bogen",
+        "it": "Kö-Bogen"
+      }
+    },
+    {
+      "id": "w300707026",
+      "name": "Tonhalle",
+      "names": {
+        "zh": "杜塞尔多夫音乐厅",
+        "fr": "Tonhalle de Düsseldorf",
+        "ja": "トーンハレ",
+        "de": "Tonhalle Düsseldorf",
+        "ko": "톤할레"
+      }
+    }
   ],
   "view": {
     "at": [

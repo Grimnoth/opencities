@@ -1,0 +1,47 @@
+{
+ "id": "w75247216",
+ "name": "Maison de la Poésie Jean Joubert",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6093534, 3.8956035],
+    [43.6094073, 3.8956221],
+    [43.6094163, 3.8955725],
+    [43.6094298, 3.8955787],
+    [43.6094432, 3.8955167],
+    [43.6094298, 3.8955105],
+    [43.6094432, 3.8954485],
+    [43.6093848, 3.8954236],
+    [43.6093669, 3.8955229]
+   ],
+   "top": 3.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6094227, 3.8955766],
+    [43.6094405, 3.8954518],
+    [43.6093819, 3.8954322],
+    [43.6093507, 3.8956094],
+    [43.609409, 3.8956289],
+    [43.6094184, 3.8955752]
+   ],
+   "top": 4.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

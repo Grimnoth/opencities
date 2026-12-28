@@ -1,0 +1,44 @@
+{
+  "id": "w23442302",
+  "name": "Stadttor Düsseldorf",
+  "by": "kinski69",
+  "facts": {
+    "height": {
+      "value": 75,
+      "source": "https://de.wikipedia.org/wiki/Stadttor_(D%C3%BCsseldorf)",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/23442302",
+    "https://de.wikipedia.org/wiki/Stadttor_(D%C3%BCsseldorf)"
+  ],
+  "notes": "Simple shape: parallelogram outline from OpenStreetMap, height 75 m from Wikipedia. No photos were used for the shape, and facade grids, bracing and the atrium are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.2159742,
+          6.7610711
+        ],
+        [
+          51.2155342,
+          6.7608999
+        ],
+        [
+          51.2150297,
+          6.76145
+        ],
+        [
+          51.2154707,
+          6.7616197
+        ]
+      ],
+      "top": 75,
+      "wall": "#93a9b8",
+      "roof": "flat",
+      "roofColor": "#77848d",
+      "windows": "none"
+    }
+  ]
+}

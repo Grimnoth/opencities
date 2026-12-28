@@ -1,0 +1,51 @@
+{
+  "id": "w1449570255",
+  "name": "Townhome building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1449570255/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Estimated four-story townhome height replacing 18.0 m pre-clearing forest canopy returns in the 2018 scan (OCPA parcel code 0122, four stories, built 2023).",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5683878,
+          -81.4119323
+        ],
+        [
+          28.5684236,
+          -81.4119325
+        ],
+        [
+          28.5684236,
+          -81.4119233
+        ],
+        [
+          28.5686239,
+          -81.4119238
+        ],
+        [
+          28.5686239,
+          -81.4119329
+        ],
+        [
+          28.5686637,
+          -81.411933
+        ],
+        [
+          28.568664,
+          -81.4118079
+        ],
+        [
+          28.5683881,
+          -81.411807
+        ]
+      ],
+      "top": 12.5
+    }
+  ]
+}

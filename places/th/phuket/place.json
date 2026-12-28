@@ -1,0 +1,135 @@
+{
+  "id": "th/phuket",
+  "name": "Phuket",
+  "region": "Phuket Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "普吉市",
+      "region": "普吉府"
+    },
+    "fr": {
+      "name": "Phuket",
+      "region": "Phuket"
+    },
+    "ja": {
+      "name": "プーケット",
+      "region": "プーケット県"
+    },
+    "de": {
+      "name": "Phuket",
+      "region": "Provinz Phuket"
+    },
+    "ko": {
+      "name": "푸껫시",
+      "region": "푸껫"
+    },
+    "hi": {
+      "name": "फूकेत",
+      "region": "फूकेत प्रान्त"
+    },
+    "ru": {
+      "name": "Пхукет",
+      "region": "Пхукет"
+    },
+    "he": {
+      "name": "פוקט",
+      "region": "פוקט"
+    },
+    "vi": {
+      "name": "Phu Kẹt",
+      "region": "Phuket"
+    },
+    "th": {
+      "name": "ภูเก็ต",
+      "region": "จังหวัดภูเก็ต"
+    }
+  },
+  "kind": "city",
+  "center": [
+    7.838,
+    98.345
+  ],
+  "reach": 10000,
+  "population": 79308,
+  "populationSource": "https://www.openstreetmap.org/relation/18271854",
+  "qualifies": "Phuket has about 79,308 people.",
+  "osm": "relation/18271854",
+  "wikidata": "Q844430",
+  "style": "phuket",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 58693,
+    "drawn": 44200,
+    "recorded": 165,
+    "floors": 1229,
+    "guessed": 42806,
+    "sections": 232,
+    "bridges": 4,
+    "trees": 51138,
+    "mappedTrees": 193
+  },
+  "relief": 287,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      7.846415,
+      98.337852
+    ],
+    "facing": 235,
+    "distance": 330,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      7.8459,
+      98.33829
+    ],
+    "facing": 320,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"w242673270","name":"Big Buddha","wikidata":"Q1548655","names":{"zh":"普吉大佛","fr":"Grand Bouddha de Phuket","de":"Großer Buddha von Phuket","it":"Grande Buddha di Phuket","ru":"Большой Будда на Пхукете","tr":"Phuket Büyük Buda","th":"พระพุทธมิ่งมงคลเอกนาคคีรี"}},
+    {"id":"w242673273","name":"Wat Chalong","wikidata":"Q461025","names":{"zh":"庆祖庙","fr":"Wat Chalong","de":"Wat Chalong","ru":"Ват Чалонг","vi":"Wat Chalong","th":"วัดฉลอง"}},
+    {"id":"w1020885012","name":"Phuket Thai Hua Museum","wikidata":"Q64555724","names":{"th":"พิพิธภัณฑ์ภูเก็ตไทยหัว"}},
+    {"id":"w488226202","name":"Promthep Cape Lighthouse","wikidata":"Q16307767","names":{"th":"ประภาคารกาญจนาภิเษก"}},
+    {"id":"r8869853","name":"Jungceylon","wikidata":"Q123163580","names":{"ja":"ジャンクセイロン","th":"จังซีลอน"}}
+  ],
+  "private": ["w221045314", "w317139099", "w477687577", "w616022004", "w668717128", "w668719898", "w736401255", "w1042984849", "w1042984850", "w1042984851", "w1051810484", "w1068804447", "w1068888484", "w1069488358", "w1070250861", "w1070250862", "w1070250863", "w1070250864", "w1070250865", "w1070250866", "w1070256685", "w1072675223", "w1072675228", "w1073652049", "w1073652066", "w1116543570", "w1174517046", "w1174517047", "w1174682799", "w1233752773", "w1246758345", "w1246758346", "w1246758347", "w1447973948", "w1447973950", "w1447973951", "w1447973952", "w1475543735", "w1557759586"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/242673270",
+      "used": "Base of Big Buddha"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/242673273",
+      "used": "Shape of Wat Chalong"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/488226202",
+      "used": "Shape of Promthep Cape Lighthouse"
+    }
+  ]
+}

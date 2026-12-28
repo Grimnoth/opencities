@@ -19,10 +19,10 @@ Cara termudah adalah membiarkan AI-mu menangani persiapannya. Salin prompt dari 
 ## Apa yang terjadi pada pull request-mu
 
 1. **Pemeriksaan otomatis** meninjau format, posisi, ukuran, dan sumber.
-2. **Seseorang** melihat hasilnya dalam 3D.
+2. **Seseorang** melihat hasilnya dalam 3D. Perubahan kecil pada satu tempat, seperti sebuah bangunan, digabungkan otomatis setelah lolos pemeriksaan.
 3. Setelah digabungkan, perubahanmu tayang di opencities.dev, dan nama pengguna GitHub-mu ditambahkan ke halaman kontributor.
 
-**Per orang per hari kami meninjau paling banyak 5 pull request kota, 5 pull request bangunan, dan 2 pull request untuk seluruh aplikasi,** supaya semua mendapat giliran. Kamu boleh membuka lebih banyak, dan sisanya menunggu hari berikutnya. Yang termasuk seluruh aplikasi adalah perubahan pada penampil, situs, atau kode lain yang dipakai semua kota, juga bila datang bersama sebuah kota.
+**Kamu boleh membuka pull request kota dan bangunan sebanyak yang kamu mau.** Untuk seluruh aplikasi, kami meninjau paling banyak 2 per orang per hari, dan sisanya menunggu hari berikutnya. Yang termasuk seluruh aplikasi adalah perubahan pada penampil, situs, atau kode lain yang dipakai semua kota, juga bila datang bersama sebuah kota.
 
 ## Kontribusi pertama yang bagus
 

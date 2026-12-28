@@ -1,0 +1,120 @@
+{
+  "id": "th/samut-sakhon",
+  "name": "Samut Sakhon",
+  "region": "Samut Sakhon Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "龍仔厝",
+      "region": "沙沒沙空府"
+    },
+    "fr": {
+      "name": "Samut Sakhon",
+      "region": "Samut Sakhon"
+    },
+    "ja": {
+      "name": "サムットサーコーン",
+      "region": "サムットサーコーン県"
+    },
+    "ru": {
+      "name": "Самутсакхон",
+      "region": "Самутсакхон"
+    },
+    "th": {
+      "name": "สมุทรสาคร",
+      "region": "จังหวัดสมุทรสาคร"
+    },
+    "de": {
+      "name": "Samut Sakhon",
+      "region": "Provinz Samut Sakhon"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.542,
+    100.274
+  ],
+  "reach": 2000,
+  "elevation": 0,
+  "population": 67515,
+  "populationSource": "https://www.openstreetmap.org/node/372810213",
+  "qualifies": "Samut Sakhon has about 67,515 people.",
+  "osm": "node/372810213",
+  "wikidata": "Q1365723",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 259,
+    "drawn": 21748,
+    "recorded": 0,
+    "floors": 7,
+    "guessed": 21741,
+    "sections": 2,
+    "bridges": 23,
+    "trees": 25547,
+    "mappedTrees": 10,
+    "canopy": 25537
+  },
+  "relief": 6,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      13.5447,
+      100.275
+    ],
+    "facing": 300,
+    "distance": 330,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      13.5444,
+      100.27385
+    ],
+    "facing": 310,
+    "rise": 0.03
+  },
+  "landmarks": [
+    {"id":"w1519446307","name":"Wichian Chodok Fort","names":{"th":"ป้อมวิเชียรโชฎก"}},
+    {"id":"w870016908","name":"Maha Chai Railway Station","wikidata":"Q6633385","names":{"fr":"Mahachai","ja":"マハーチャイ駅","hi":"महा चाई स्टेशन","th":"สถานีรถไฟมหาชัย"}},
+    {"id":"w1559095878","name":"Wat Tuek Mahachayaram","wikidata":"Q96782192","names":{"de":"Wat Tuek Maha Chaya Ram","th":"วัดตึกมหาชยาราม"}},
+    {"id":"w1468606672","name":"Wat Krok Krak","wikidata":"Q54910889","names":{"de":"Wat Krok Krak","th":"วัดโกรกกราก"}},
+    {"id":"w556171046","name":"Wat Suthiwat Wararam","wikidata":"Q13020875","names":{"de":"Wat Sutthiwat Wararam","th":"วัดสุทธิวาตวราราม"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+ "id": "w1097511242",
+ "name": "House by Nygränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511242",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3252388,
+     18.074752
+    ],
+    [
+     59.3252253,
+     18.0750073
+    ],
+    [
+     59.3252972,
+     18.0750161
+    ],
+    [
+     59.3253107,
+     18.0747696
+    ]
+   ],
+   "top": 23.8,
+   "roof": "gable",
+   "roofHeight": 2.8,
+   "wall": "#b1aa87",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3252392,
+     18.0747524
+    ],
+    [
+     59.3252358,
+     18.0747517
+    ],
+    [
+     59.3252223,
+     18.0750063
+    ],
+    [
+     59.3252258,
+     18.075007
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#d0c8b0",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252629,
+     18.0748187
+    ],
+    [
+     59.3252436,
+     18.0748148
+    ],
+    [
+     59.3252424,
+     18.0748376
+    ],
+    [
+     59.3252617,
+     18.0748415
+    ]
+   ],
+   "base": 21.33,
+   "top": 23.13,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252571,
+     18.0749289
+    ],
+    [
+     59.3252378,
+     18.074925
+    ],
+    [
+     59.3252366,
+     18.0749477
+    ],
+    [
+     59.3252559,
+     18.0749516
+    ]
+   ],
+   "base": 21.33,
+   "top": 23.13,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252968,
+     18.0750157
+    ],
+    [
+     59.3253003,
+     18.0750164
+    ],
+    [
+     59.3253137,
+     18.0747706
+    ],
+    [
+     59.3253102,
+     18.0747698
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#d0c8b0",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252731,
+     18.0749514
+    ],
+    [
+     59.3252924,
+     18.0749554
+    ],
+    [
+     59.3252936,
+     18.0749326
+    ],
+    [
+     59.3252743,
+     18.0749286
+    ]
+   ],
+   "base": 21.33,
+   "top": 23.13,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252789,
+     18.0748456
+    ],
+    [
+     59.3252982,
+     18.0748497
+    ],
+    [
+     59.3252994,
+     18.0748269
+    ],
+    [
+     59.3252801,
+     18.0748228
+    ]
+   ],
+   "base": 21.33,
+   "top": 23.13,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252832,
+     18.0748244
+    ],
+    [
+     59.3252757,
+     18.0748229
+    ],
+    [
+     59.3252743,
+     18.0748492
+    ],
+    [
+     59.3252818,
+     18.0748507
+    ]
+   ],
+   "base": 22.12,
+   "top": 24.9,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252778,
+     18.0749266
+    ],
+    [
+     59.3252703,
+     18.074925
+    ],
+    [
+     59.3252689,
+     18.0749513
+    ],
+    [
+     59.3252764,
+     18.0749528
+    ]
+   ],
+   "base": 22.12,
+   "top": 24.9,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252356,
+     18.0748206
+    ],
+    [
+     59.3252334,
+     18.0748202
+    ],
+    [
+     59.325232,
+     18.0748464
+    ],
+    [
+     59.3252342,
+     18.0748469
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#4b3526",
+   "roofColor": "#4b3526",
+   "windows": "none"
+  }
+ ]
+}

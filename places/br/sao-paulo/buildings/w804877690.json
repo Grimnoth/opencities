@@ -1,0 +1,29 @@
+{
+  "id": "w804877690",
+  "name": "Cidade Jardim Corporate Center - Capital Building",
+  "by": "Iucarassi",
+  "facts": {
+    "height": {
+      "value": 121.3,
+      "source": "https://www.skyscrapercenter.com/building/capital-building/30593",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/804877690",
+    "https://www.skyscrapercenter.com/building/capital-building/30593",
+    "https://fnet.bmfbovespa.com.br/fnet/publico/downloadDocumento?id=214302#page=16"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. The published height includes the landing pad. Its size and position are estimates.",
+  "sections": [
+    {"outline":[[-23.6013593,-46.6981874],[-23.6014394,-46.6979699],[-23.6011633,-46.6978488],[-23.6010832,-46.6980663]],"top":8,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.601369,-46.6982044],[-23.6014572,-46.697965],[-23.6011536,-46.6978318],[-23.6010654,-46.6980712]],"base":8,"top":8.8,"wall":"#ad9c8d","roofColor":"#ad9c8d","windows":"none"},
+    {"outline":[[-23.6013678,-46.6982022],[-23.6014549,-46.6979657],[-23.6011548,-46.697834],[-23.6010677,-46.6980705]],"base":8.8,"top":107.7,"wall":"#b1a99b","roofColor":"#858988","windows":"separate"},
+    {"outline":[[-23.6011982,-46.6981328],[-23.6012341,-46.6981486],[-23.6012373,-46.6981398],[-23.6012014,-46.6981241]],"base":8.8,"top":107.7,"wall":"#ad9c8d","roofColor":"#ad9c8d","windows":"none"},
+    {"outline":[[-23.6013682,-46.6982029],[-23.6014557,-46.6979655],[-23.6011544,-46.6978333],[-23.6010669,-46.6980707]],"base":107.7,"top":109.3,"wall":"#ad9c8d","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6013582,-46.6981856],[-23.6014375,-46.6979704],[-23.6011644,-46.6978506],[-23.6010851,-46.6980658]],"base":109.3,"top":114.3,"wall":"#bfb4a4","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6013371,-46.698153],[-23.6014016,-46.697978],[-23.6011855,-46.6978832],[-23.601121,-46.6980582]],"base":114.3,"top":118.5,"wall":"#9c9991","roofColor":"#696e70","windows":"none"},
+    {"outline":[[-23.6012931,-46.6980995],[-23.6013359,-46.6979834],[-23.6012295,-46.6979367],[-23.6011867,-46.6980528]],"base":118.3,"top":120.6,"wall":"#696e70","roofColor":"#696e70","windows":"none"},
+    {"outline":[[-23.6013161,-46.6981584],[-23.6013898,-46.6979583],[-23.6012065,-46.6978778],[-23.6011328,-46.6980779]],"base":120.6,"top":121.3,"wall":"#d9d6cb","roofColor":"#818a85","windows":"none"}
+  ]
+}

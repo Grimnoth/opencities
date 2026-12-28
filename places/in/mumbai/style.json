@@ -1,0 +1,10 @@
+{
+  "about": "Buff and gray local stone, cream and pastel plaster stained by the monsoon, and pale concrete towers, with clay tiles on old houses.",
+  "walls": ["#d8cbb2", "#c4b193", "#dcd6ca", "#b9a88f", "#cdb8a0", "#bfc0bb", "#d3bfa9"],
+  "roofs": ["#a39e95", "#8b8781", "#bbb5a9"],
+  "ground": "#a89f8f",
+  "road": "#646467",
+  "green": "#5b7a42",
+  "tiles": ["#9c5c46", "#8a5342", "#a66a50", "#7b6257"],
+  "glass": 0.3
+}

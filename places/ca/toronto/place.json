@@ -1,0 +1,823 @@
+{
+  "id": "ca/toronto",
+  "name": "Toronto",
+  "region": "Ontario",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "多伦多",
+      "region": "安大略省"
+    },
+    "es": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "fr": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "ja": {
+      "name": "トロント",
+      "region": "オンタリオ州"
+    },
+    "de": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "pt": {
+      "name": "Toronto",
+      "region": "Ontário"
+    },
+    "it": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "ko": {
+      "name": "토론토",
+      "region": "온타리오주"
+    },
+    "hi": {
+      "name": "टॊरॊंटो",
+      "region": "ओन्टारियो"
+    },
+    "pl": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "ru": {
+      "name": "Торонто",
+      "region": "Онтарио"
+    },
+    "he": {
+      "name": "טורונטו",
+      "region": "אונטריו"
+    },
+    "fi": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "ar": {
+      "name": "تورونتو",
+      "region": "أونتاريو"
+    },
+    "id": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "tr": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "vi": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "ne": {
+      "name": "Toronto",
+      "region": "Ontario"
+    },
+    "th": {
+      "name": "Toronto",
+      "region": "รัฐออนแทรีโอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.6455,
+    -79.382
+  ],
+  "reach": 3975,
+  "population": 2794356,
+  "populationSource": "Statistics Canada, 2021 Census, https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?geocode=A00053520005&pid=9810000401 (checked 2026-12-27)",
+  "qualifies": "Toronto has about 2,794,356 people.",
+  "osm": "relation/324211",
+  "wikidata": "Q172",
+  "style": "vancouver",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 38396,
+    "drawn": 38396,
+    "recorded": 17731,
+    "floors": 5674,
+    "guessed": 14991,
+    "sections": 9741,
+    "bridges": 253,
+    "trees": 62444,
+    "mappedTrees": 13145
+  },
+  "relief": 70,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      43.6426,
+      -79.3854
+    ],
+    "facing": 6,
+    "distance": 2140,
+    "rise": 0.43,
+    "lookUp": 120
+  },
+  "walk": {
+    "at": [
+      43.63975,
+      -79.38408
+    ],
+    "facing": 344,
+    "rise": -0.13
+  },
+  "landmarks": [
+    {
+      "id": "w32742038",
+      "name": "CN Tower",
+      "wikidata": "Q134883",
+      "names": {
+        "zh": "CN塔",
+        "es": "Torre CN",
+        "fr": "Tour CN",
+        "ja": "CNタワー",
+        "de": "CN Tower",
+        "pt": "Torre CN",
+        "it": "CN Tower",
+        "ko": "CN 타워",
+        "pl": "CN Tower",
+        "ru": "Си-Эн Тауэр",
+        "he": "מגדל סי אן",
+        "fi": "CN Tower",
+        "ar": "برج سي إن",
+        "id": "Menara CN",
+        "tr": "CN Kulesi",
+        "vi": "Tháp CN",
+        "th": "ซีเอ็นทาวเวอร์"
+      }
+    },
+    {
+      "id": "w7969701",
+      "name": "Rogers Centre",
+      "wikidata": "Q76318",
+      "names": {
+        "zh": "罗杰斯中心",
+        "es": "Rogers Centre",
+        "fr": "Centre Rogers",
+        "ja": "ロジャース・センター",
+        "de": "Rogers Centre",
+        "pt": "Rogers Centre",
+        "it": "Rogers Centre",
+        "ko": "로저스 센터",
+        "hi": "रोजर्स सेंटर",
+        "pl": "Rogers Centre",
+        "ru": "Роджерс Центр",
+        "he": "רוג'רס סנטר",
+        "fi": "Rogers Centre",
+        "ar": "مركز روجرز",
+        "tr": "Rogers Centre",
+        "vi": "Rogers Centre",
+        "th": "รอเจอส์เซนเตอร์"
+      }
+    },
+    {
+      "id": "w198500761",
+      "name": "Toronto City Hall",
+      "wikidata": "Q1093941",
+      "names": {
+        "zh": "多伦多市政厅",
+        "es": "Ayuntamiento de Toronto",
+        "fr": "Hôtel de ville de Toronto",
+        "ja": "トロント市庁舎",
+        "de": "City Hall",
+        "pt": "Prefeitura de Toronto",
+        "it": "Municipio di Toronto",
+        "ko": "토론토 시청",
+        "pl": "Toronto City Hall",
+        "ru": "Сити Холл Торонто",
+        "he": "בניין עיריית טורונטו",
+        "fi": "Toronton kaupungintalo",
+        "ar": "مبنى بلدية تورنتو",
+        "id": "Balai Kota Toronto",
+        "vi": "Toronto City Hall"
+      }
+    },
+    {
+      "id": "w4942687",
+      "name": "Royal Ontario Museum",
+      "wikidata": "Q649250",
+      "names": {
+        "zh": "安大略皇家博物馆",
+        "es": "Museo Real de Ontario",
+        "fr": "Musée royal de l'Ontario",
+        "ja": "ロイヤルオンタリオ博物館",
+        "de": "Royal Ontario Museum",
+        "pt": "Museu Real de Ontário",
+        "it": "Museo reale dell'Ontario",
+        "ko": "로열 온타리오 박물관",
+        "hi": "शाही ओंटारियो संग्रहालय",
+        "pl": "Królewskie Muzeum Ontario",
+        "ru": "Королевский музей Онтарио",
+        "he": "המוזיאון המלכותי של אונטריו",
+        "ar": "متحف أونتاريو الملكي",
+        "id": "Museum Kerajaan Ontario",
+        "tr": "Royal Ontario Müzesi",
+        "vi": "Bảo tàng Hoàng gia Ontario"
+      }
+    },
+    {
+      "id": "w24626769",
+      "name": "St. Lawrence Market",
+      "wikidata": "Q2320221",
+      "names": {
+        "zh": "圣劳伦斯市场",
+        "fr": "Marché St. Lawrence",
+        "de": "St. Lawrence Market",
+        "pl": "St. Lawrence Market"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Geospatial Ontario",
+      "license": "Open Government Licence – Ontario",
+      "url": "https://data.ontario.ca/en/dataset/ontario-digital-terrain-model-lidar-derived",
+      "used": "Bare-earth ground heights and LiDAR surface heights on the elevated Gardiner between Strachan and near Spadina"
+    },
+    {
+      "name": "City of Toronto",
+      "license": "Open Government Licence – Toronto",
+      "url": "https://open.toronto.ca/dataset/3d-massing/",
+      "used": "Contains information licensed under the Open Government Licence – Toronto. LiDAR heights on matched existing footprints in the 2025 3D Massing dataset, and 2026 massing references for SkyTower and both CIBC Square towers."
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/32742038",
+      "used": "Shape of CN Tower"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/542980",
+      "used": "Shape of Toronto City Hall"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1384489351",
+      "used": "Shape of One Bloor West"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/7969701",
+      "used": "Shape of Rogers Centre"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/85471",
+      "used": "Shape of Billy Bishop Toronto City Airport"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/22952678",
+      "used": "Shape of Princes' Gates"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/34530523",
+      "used": "Shape of Horticulture Building"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/3116",
+      "used": "Shape of Old City Hall"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/198471666",
+      "used": "Shape of Casa Loma"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://tpl.ca/blogs/post/gibraltar-point-lighthouse-history-old-pictures/",
+      "used": "Shape of Gibraltar Point Lighthouse"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/7779123",
+      "used": "Shape of Centre Island Formal Mall"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1175136270",
+      "used": "Shape of Centre Island Ferry Terminal"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/192836912",
+      "used": "Shape of Stone Distillery"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/192836911",
+      "used": "Shape of The Fermenting Cellar"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/205006663",
+      "used": "Shape of The Cooperage and Maltings"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/43807812",
+      "used": "Shape of Pure Spirits Still Houses"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/945953414",
+      "used": "Shape of Trinity Street Pipe Bridge"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/178676583",
+      "used": "Shape of The Pump House"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/24911884",
+      "used": "Alignment of Trinity Street's brick pedestrian segment"
+    }
+  ],
+  "pits": [
+    {
+      "name": "Rogers Centre playing field",
+      "edge": [
+        [
+          43.6422741,
+          -79.3894144
+        ],
+        [
+          43.6422955,
+          -79.3892578
+        ],
+        [
+          43.6423037,
+          -79.3890995
+        ],
+        [
+          43.6422985,
+          -79.3889417
+        ],
+        [
+          43.6422798,
+          -79.3887869
+        ],
+        [
+          43.6422479,
+          -79.3886375
+        ],
+        [
+          43.6422037,
+          -79.3884954
+        ],
+        [
+          43.6421476,
+          -79.3883626
+        ],
+        [
+          43.6420802,
+          -79.3882414
+        ],
+        [
+          43.6420019,
+          -79.3881346
+        ],
+        [
+          43.6419131,
+          -79.3880458
+        ],
+        [
+          43.6418168,
+          -79.3879746
+        ],
+        [
+          43.6417126,
+          -79.3879312
+        ],
+        [
+          43.6416057,
+          -79.3879075
+        ],
+        [
+          43.6414975,
+          -79.3879035
+        ],
+        [
+          43.6413897,
+          -79.3879194
+        ],
+        [
+          43.6412838,
+          -79.3879549
+        ],
+        [
+          43.6411812,
+          -79.3880088
+        ],
+        [
+          43.6410833,
+          -79.3880806
+        ],
+        [
+          43.6409913,
+          -79.3881691
+        ],
+        [
+          43.6409067,
+          -79.3882733
+        ],
+        [
+          43.6408305,
+          -79.3883919
+        ],
+        [
+          43.6407643,
+          -79.3885236
+        ],
+        [
+          43.6407097,
+          -79.388667
+        ],
+        [
+          43.6406703,
+          -79.3888206
+        ],
+        [
+          43.6406489,
+          -79.3889808
+        ],
+        [
+          43.6406442,
+          -79.3891427
+        ],
+        [
+          43.6406539,
+          -79.3893025
+        ],
+        [
+          43.640677,
+          -79.3894578
+        ],
+        [
+          43.6407126,
+          -79.3896066
+        ],
+        [
+          43.6407602,
+          -79.3897467
+        ],
+        [
+          43.640819,
+          -79.3898766
+        ],
+        [
+          43.6408884,
+          -79.3899941
+        ],
+        [
+          43.6409672,
+          -79.3900981
+        ],
+        [
+          43.6410549,
+          -79.3901863
+        ],
+        [
+          43.64115,
+          -79.3902576
+        ],
+        [
+          43.6412512,
+          -79.3903109
+        ],
+        [
+          43.6413571,
+          -79.3903455
+        ],
+        [
+          43.6414663,
+          -79.390352
+        ],
+        [
+          43.6415755,
+          -79.3903379
+        ],
+        [
+          43.6416826,
+          -79.3903005
+        ],
+        [
+          43.6417853,
+          -79.3902421
+        ],
+        [
+          43.6418822,
+          -79.3901655
+        ],
+        [
+          43.6419721,
+          -79.3900723
+        ],
+        [
+          43.6420536,
+          -79.389964
+        ],
+        [
+          43.6421255,
+          -79.389842
+        ],
+        [
+          43.6421868,
+          -79.3897084
+        ],
+        [
+          43.6422365,
+          -79.3895651
+        ]
+      ],
+      "floor": [
+        [
+          [
+            43.6422741,
+            -79.3894144,
+            77.38
+          ],
+          [
+            43.6422955,
+            -79.3892578,
+            77.38
+          ],
+          [
+            43.6423037,
+            -79.3890995,
+            77.38
+          ],
+          [
+            43.6422985,
+            -79.3889417,
+            77.38
+          ],
+          [
+            43.6422798,
+            -79.3887869,
+            77.38
+          ],
+          [
+            43.6422479,
+            -79.3886375,
+            77.38
+          ],
+          [
+            43.6422037,
+            -79.3884954,
+            77.38
+          ],
+          [
+            43.6421476,
+            -79.3883626,
+            77.38
+          ],
+          [
+            43.6420802,
+            -79.3882414,
+            77.38
+          ],
+          [
+            43.6420019,
+            -79.3881346,
+            77.38
+          ],
+          [
+            43.6419131,
+            -79.3880458,
+            77.38
+          ],
+          [
+            43.6418168,
+            -79.3879746,
+            77.38
+          ],
+          [
+            43.6417126,
+            -79.3879312,
+            77.38
+          ],
+          [
+            43.6416057,
+            -79.3879075,
+            77.38
+          ],
+          [
+            43.6414975,
+            -79.3879035,
+            77.38
+          ],
+          [
+            43.6413897,
+            -79.3879194,
+            77.38
+          ],
+          [
+            43.6412838,
+            -79.3879549,
+            77.38
+          ],
+          [
+            43.6411812,
+            -79.3880088,
+            77.38
+          ],
+          [
+            43.6410833,
+            -79.3880806,
+            77.38
+          ],
+          [
+            43.6409913,
+            -79.3881691,
+            77.38
+          ],
+          [
+            43.6409067,
+            -79.3882733,
+            77.38
+          ],
+          [
+            43.6408305,
+            -79.3883919,
+            77.38
+          ],
+          [
+            43.6407643,
+            -79.3885236,
+            77.38
+          ],
+          [
+            43.6407097,
+            -79.388667,
+            77.38
+          ],
+          [
+            43.6406703,
+            -79.3888206,
+            77.38
+          ],
+          [
+            43.6406489,
+            -79.3889808,
+            77.38
+          ],
+          [
+            43.6406442,
+            -79.3891427,
+            77.38
+          ],
+          [
+            43.6406539,
+            -79.3893025,
+            77.38
+          ],
+          [
+            43.640677,
+            -79.3894578,
+            77.38
+          ],
+          [
+            43.6407126,
+            -79.3896066,
+            77.38
+          ],
+          [
+            43.6407602,
+            -79.3897467,
+            77.38
+          ],
+          [
+            43.640819,
+            -79.3898766,
+            77.38
+          ],
+          [
+            43.6408884,
+            -79.3899941,
+            77.38
+          ],
+          [
+            43.6409672,
+            -79.3900981,
+            77.38
+          ],
+          [
+            43.6410549,
+            -79.3901863,
+            77.38
+          ],
+          [
+            43.64115,
+            -79.3902576,
+            77.38
+          ],
+          [
+            43.6412512,
+            -79.3903109,
+            77.38
+          ],
+          [
+            43.6413571,
+            -79.3903455,
+            77.38
+          ],
+          [
+            43.6414663,
+            -79.390352,
+            77.38
+          ],
+          [
+            43.6415755,
+            -79.3903379,
+            77.38
+          ],
+          [
+            43.6416826,
+            -79.3903005,
+            77.38
+          ],
+          [
+            43.6417853,
+            -79.3902421,
+            77.38
+          ],
+          [
+            43.6418822,
+            -79.3901655,
+            77.38
+          ],
+          [
+            43.6419721,
+            -79.3900723,
+            77.38
+          ],
+          [
+            43.6420536,
+            -79.389964,
+            77.38
+          ],
+          [
+            43.6421255,
+            -79.389842,
+            77.38
+          ],
+          [
+            43.6421868,
+            -79.3897084,
+            77.38
+          ],
+          [
+            43.6422365,
+            -79.3895651,
+            77.38
+          ]
+        ]
+      ]
+    }
+  ],
+  "heights": "OpenStreetMap, Toronto 3D Massing LiDAR height estimates for matched existing buildings, and separately sourced heights for selected skyline landmarks. Other heights come from floor counts or are estimated."
+}

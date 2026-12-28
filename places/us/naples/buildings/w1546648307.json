@@ -1,0 +1,14 @@
+{
+  "id": "w1546648307",
+  "name": "Small outbuilding",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1546648307/full.json",
+    "https://www.fisheries.noaa.gov/inport/item/59066",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.7686312%2C26.0995739%2C-81.7679508%2C26.1001848&bboxSR=4326&imageSR=4326&size=384%2C384&adjustAspectRatio=false&format=jpg&compressionQuality=92&interpolation=RSP_BilinearInterpolation&f=image"
+  ],
+  "notes": "Survey B reads 17.0 m here. A narrow crown and ground returns predate the small roof visible in the aerial. Height is estimated from the footprint and nearby low roofs, not measured.",
+  "sections": [
+    {"outline": [[26.0998502, -81.768321], [26.0998502, -81.768261], [26.0999086, -81.768261], [26.0999086, -81.768321]], "top": 3.3, "windows": "none"}
+  ]
+}

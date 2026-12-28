@@ -1,0 +1,116 @@
+{
+ "id": "w1097511191",
+ "name": "Baggensgatan 19",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511191",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3242911,
+     18.0735898
+    ],
+    [
+     59.3243091,
+     18.0734489
+    ],
+    [
+     59.3242956,
+     18.0734401
+    ],
+    [
+     59.3242462,
+     18.0734137
+    ],
+    [
+     59.3242282,
+     18.0735546
+    ]
+   ],
+   "top": 19.1,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#c9b9a4",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3242984,
+     18.0734425
+    ],
+    [
+     59.3242993,
+     18.0734359
+    ],
+    [
+     59.324244,
+     18.0734064
+    ],
+    [
+     59.3242431,
+     18.073413
+    ]
+   ],
+   "base": 15.95,
+   "top": 16.48,
+   "wall": "#d9cebb",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242798,
+     18.0734789
+    ],
+    [
+     59.3242871,
+     18.0734825
+    ],
+    [
+     59.3242904,
+     18.0734569
+    ],
+    [
+     59.3242831,
+     18.0734533
+    ]
+   ],
+   "base": 17.54,
+   "top": 20.2,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242773,
+     18.0734312
+    ],
+    [
+     59.3242778,
+     18.073427
+    ],
+    [
+     59.3242648,
+     18.07342
+    ],
+    [
+     59.3242643,
+     18.0734243
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

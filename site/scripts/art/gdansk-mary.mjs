@@ -13,21 +13,21 @@ export function church() {
   const k = masonry(), { s } = k;
   const { wall, flat, block, pointed, oval, reveal, border } = walls(k);
   /** Glass deep inside an opening, with stone posts, iron bars and tracery in its head. */
-  const glazing = (f, x, w, y0, y1, d) => {
+  const glazing = (f, x, w, y0, y1, d, m = STONE, ring = w > 2.4) => {
     flat(GLASS, f, pointed(x, w, y0, y1), d);
     const lights = max(2, round(w / 1.05)), rise = w * 0.95, spring = y1 - rise, post = 0.13, step = w / lights;
-    for (let i = 1; i < lights; i++) { const u = x - w / 2 + step * i; block(STONE, f, u - post / 2, u + post / 2, y0, spring + step * 0.5, d, d + 0.16); }
+    for (let i = 1; i < lights; i++) { const u = x - w / 2 + step * i; block(m, f, u - post / 2, u + post / 2, y0, spring + step * 0.5, d, d + 0.16); }
     for (let y = y0 + 1.9; y < spring - 0.4; y += 1.9) block(DARK, f, x - w / 2, x + w / 2, y - 0.035, y + 0.035, d, d + 0.07);
-    const curve = (from, to, foot, high) => { let last; for (let i = 0; i <= 8; i++) { const t = i / 8, p = f.at(mix(from, to, t), foot + high * sin(t * PI) ** 0.75, d + 0.08); if (last) s.bar(STONE, last, p, 0.13); last = p; } };
+    const curve = (from, to, foot, high) => { let last; for (let i = 0; i <= 8; i++) { const t = i / 8, p = f.at(mix(from, to, t), foot + high * sin(t * PI) ** 0.75, d + 0.08); if (last) s.bar(m, last, p, 0.13); last = p; } };
     for (let i = 0; i < lights; i++) curve(x - w / 2 + step * i, x - w / 2 + step * (i + 1), spring, step * 0.8);
-    if (w > 2.4) { const r = w * 0.19; let last; for (let i = 0; i <= 12; i++) { const a = (i / 12) * 2 * PI, p = f.at(x + r * cos(a), spring + rise * 0.55 + r * sin(a), d + 0.08); if (last) s.bar(STONE, last, p, 0.13); last = p; } }
+    if (ring) { const r = w * 0.19; let last; for (let i = 0; i <= 12; i++) { const a = (i / 12) * 2 * PI, p = f.at(x + r * cos(a), spring + rise * 0.55 + r * sin(a), d + 0.08); if (last) s.bar(m, last, p, 0.13); last = p; } }
   };
   /** A wall with pointed windows cut into it: [middle, width, sill, top, framed]. */
   const pierced = (f, x0, x1, y0, y1, windows, deep = 0.85) => {
     flat(BRICK, f, [[x0, y0], [x1, y0], [x1, y1], [x0, y1]], 0, windows.map(([x, w, a, b]) => pointed(x, w, a, b)));
-    for (const [x, w, a, b, framed] of windows) {
+    for (const [x, w, a, b, framed, posts] of windows) {
       const step = pointed(x, w - 0.5, a + 0.3, b - 0.35); flat(DEEP, f, pointed(x, w, a, b), -0.35, [step]); reveal(BRICK, f, pointed(x, w, a, b), 0, -0.35); reveal(DEEP, f, step, -0.35, -deep);
-      glazing(f, x, w - 0.5, a + 0.3, b - 0.35, -deep); border(framed ? WHITE : DEEP, f, x, w, a, b, framed ? 0.28 : 0.16, 0.05);
+      glazing(f, x, w - 0.5, a + 0.3, b - 0.35, -deep, posts); border(framed ? WHITE : DEEP, f, x, w, a, b, framed ? 0.28 : 0.16, 0.05);
       s.quad(STONE, f.at(x - w / 2, a, 0.1), f.at(x + w / 2, a, 0.1), f.at(x + w / 2, a + 0.5, -0.4), f.at(x - w / 2, a + 0.5, -0.4));
       if (framed) for (const g of [-1, 1]) block(WHITE, f, x + g * (w / 2 + 0.75) - 0.09, x + g * (w / 2 + 0.75) + 0.09, a, b + 1, 0, 0.07);
       if (framed) block(WHITE, f, x - w / 2 - 0.84, x + w / 2 + 0.84, b + 1, b + 1.18, 0, 0.07);
@@ -39,19 +39,67 @@ export function church() {
   const plan = [S0, S1, S2, S3, S4, S5, N5, N4, N3, N2, N1, N0, M1, M0], sides = plan.map((p, i) => wall(p, plan[(i + 1) % plan.length]));
   const [south, sw, transept, se, choirS, east, choirN, chapelE, chapelN, ne, north, nw, naveN, west] = sides, nave = [6.5, 13.5, 19, 24.6, 30.2, 36.1];
   const openings = [
-    [south, nave.map((u, i) => [u - 0.4, i ? 3 : 3.6, 4.6, 25.6, !i])], [sw, [[5.6, 3, 5, 25.4]]], [transept, [[6.2, 3.2, 4.6, 25.2], [16.8, 5.4, 7.4, 26.6, true], [28.6, 3.2, 4.6, 25.2]]],
+    [south, [[14.6, 3.2, 5.6, 25.6], [21, 3.2, 5.6, 25.6, false, DARK], [27.7, 3.2, 5.6, 25.6], [34.2, 3.2, 5.6, 25.6], [39.1, 2.6, 5.6, 26.4]]], [sw, [[5.6, 3, 5, 25.4]]], [transept, [[7.4, 3.2, 5.6, 25.5, false, DARK], [16.9, 5, 6.3, 27, true, DARK], [27.4, 3.2, 5.6, 25.5, false, DARK]]],
     [se, [[4.6, 2.7, 4.8, 25], [10.9, 3.6, 4.8, 25.4]]], [choirS, [[4, 2.5, 5, 24.6], [10.2, 2.8, 5, 24.8]]], [east, [[6.6, 3.8, 5.4, 25.2, true], [17.9, 6, 5.4, 26.6, true], [29, 3.8, 5.4, 25.2, true]]],
     [choirN, [[5.2, 2.8, 5, 24.8], [11.2, 2.8, 14, 24.8]]], [chapelE, [[4.3, 2.8, 14.5, 25]]], [chapelN, [[4.2, 3.2, 5, 25]]], [ne, []],
     [north, [[9.6, 5.4, 7.4, 26.6, true], [20.4, 3.4, 4.6, 25.4]]], [nw, [[6.6, 3, 5, 25.4]]], [naveN, nave.map((u, i) => [41.4 - u, i ? 3 : 3.8, i ? 4.6 : 7, 25.6, !i])], [west, []],
   ];
   for (const [f, list] of openings) {
-    pierced(f, 0, f.long, FOOT, CORNICE, list);
+    // The first window on the south side stands in a deep recess that reaches the ground, so the wall leaves room for it.
+    const [r0, r1] = f === south ? [4.9, 11.1] : [0, 0]; if (r1) flat(BRICK, f, [[r0, FOOT], [r1, FOOT], [r1, CORNICE], [r0, CORNICE]], 0, [pointed(8, 5.8, -0.3, 27.2)]); if (r1) pierced(f, 0, r0, FOOT, CORNICE, []);
+    pierced(f, r1, f.long, FOOT, CORNICE, list);
     // The sloping foot of the wall, a white ledge under the parapet, and dark rain pipes.
-    for (const [y0, y1, d0, d1, m] of [[FOOT, 2.2, 0.35, 0.35, BRICK], [2.2, 2.5, 0.35, 0, STONE], [CORNICE - 0.35, CORNICE, 0, 0.3, STONE]]) s.quad(m, f.at(0, y0, d0), f.at(f.long, y0, d0), f.at(f.long, y1, d1), f.at(0, y1, d1));
+    for (const [y0, y1, d0, d1, m] of [[FOOT, 2.2, 0.35, 0.35, BRICK], [2.2, 2.5, 0.35, 0, f === south || f === transept || f === sw ? BRICK : STONE], [CORNICE - 0.35, CORNICE, 0, 0.3, STONE]]) for (const [a, b] of r1 && y1 < 9 ? [[0, r0], [r1, f.long]] : [[0, f.long]]) s.quad(m, f.at(a, y0, d0), f.at(b, y0, d0), f.at(b, y1, d1), f.at(a, y1, d1));
     s.quad(STONE, f.at(0, CORNICE, 0.3), f.at(f.long, CORNICE, 0.3), f.at(f.long, CORNICE, -0.6), f.at(0, CORNICE, -0.6));
-    for (let i = 0; i + 1 < list.length; i++) { const x = (list[i][0] + (list[i][1] * (list[i + 1][0] > list[i][0] ? 1 : -1)) / 2 + list[i + 1][0] - (list[i + 1][1] * (list[i + 1][0] > list[i][0] ? 1 : -1)) / 2) / 2; s.bar(DARK, f.at(x, 0, 0.14), f.at(x, CORNICE - 0.3, 0.14), 0.16); }
+    if (f === south) s.bar(DARK, f.at(30.4, 0, 0.14), f.at(30.4, CORNICE - 0.3, 0.14), 0.16); else for (let i = 0; i + 1 < list.length; i++) { const x = (list[i][0] + (list[i][1] * (list[i + 1][0] > list[i][0] ? 1 : -1)) / 2 + list[i + 1][0] - (list[i + 1][1] * (list[i + 1][0] > list[i][0] ? 1 : -1)) / 2) / 2; s.bar(DARK, f.at(x, 0, 0.14), f.at(x, CORNICE - 0.3, 0.14), 0.16); }
   }
   k.lid(LEAD, plan, 28.1);
+  southSide();
+
+  /** What only the south side has: the first window in its stepped recess with a doorway below, the porch with battlements, the lean-to beside it, and the sundial. */
+  function southSide() {
+    const f = south, at = (i) => pointed(8, 5.8 - i * 0.46, -0.3 + i * 0.04, 27.2 - i * 0.34), n = 5;
+    for (let i = 0; i < n; i++) { reveal(i % 2 ? DEEP : BRICK, f, at(i), -i * 0.28, -(i + 1) * 0.28); flat(i + 1 < n ? (i % 2 ? BRICK : DEEP) : BRICK, f, at(i), -(i + 1) * 0.28, [i + 1 < n ? at(i + 1) : pointed(8, 3.2, 6, 25)]); }
+    border(DEEP, f, 8, 5.8, -0.3, 27.2, 0.2, 0.05); reveal(DEEP, f, pointed(8, 3.2, 6, 25), -1.4, -1.8); glazing(f, 8, 3.2, 6, 25, -1.8, STONE, false);
+    s.quad(BRICK, f.at(6, 5.6, -0.9), f.at(10, 5.6, -0.9), f.at(10, 6.2, -1.7), f.at(6, 6.2, -1.7)); block(BRICK, f, 6, 10, -0.3, 5.6, -1.4, -0.9);
+    // The doorway: a pointed opening under a curved stone hood that ends in a small finial.
+    const door = pointed(8, 1.9, 0, 3.7); flat(STONE, f, pointed(8, 2.7, 0, 4.3), -0.82); flat("paint #453a31", f, door, -0.78); for (let y = 0.5; y < 3.2; y += 0.5) block(DARK, f, 7.1, 8.9, y, y + 0.06, -0.78, -0.74); for (let x = 7.4; x < 8.8; x += 0.4) block(DARK, f, x, x + 0.06, 0, 3, -0.78, -0.74);
+    { const hood = [[-1.35, 2.6], [-1.3, 3.2], [-1, 3.8], [-0.5, 4.2], [-0.15, 4.6], [0, 5.1], [0.15, 4.6], [0.5, 4.2], [1, 3.8], [1.3, 3.2], [1.35, 2.6]]; hood.slice(1).forEach((p, i) => s.bar(STONE, f.at(8 + hood[i][0], hood[i][1], -0.72), f.at(8 + p[0], p[1], -0.72), 0.2)); block(STONE, f, 7.8, 8.2, 4.95, 5.15, -0.85, -0.6); }
+    // The white ledge that runs below the other windows, up to the porch.
+    for (const [a, b] of [[0, 4.9], [11.1, 29.6]]) s.quad(STONE, f.at(a, 5, 0.32), f.at(b, 5, 0.32), f.at(b, 5.35, 0), f.at(a, 5.35, 0)), block(STONE, f, a, b, 4.85, 5, 0, 0.32);
+
+    // The porch: brick with battlements round a small gable, and two doors under curved stone arches.
+    const P0 = [30, -23.2], P1 = [36.6, -23.2], p = wall(P0, P1), c = p.long / 2, body = [P0, P1, [36.6, -20.7], [30, -20.7]], faces = [p, wall(P1, body[2]), wall(body[3], P0)];
+    s.skin(BRICK, [FOOT, 7.4].map((y) => lift(body, y))); k.lid(LEAD, box(30.4, 36.2, -22.8, -20.7), 7.41);
+    for (const q of faces) {
+      block(DEEP, q, 0, q.long, 6.85, 7.05, 0, 0.12); block(DEEP, q, 0, q.long, 7.3, 7.42, -0.4, 0.08); const m = round(q.long / 0.95), w = q.long / m;
+      for (let i = 0; i < m; i++) if (q !== p || abs(w * (i + 0.5) - c) > 0.9) { block(BRICK, q, w * (i + 0.22), w * (i + 0.78), 7.4, 8.05, -0.35, 0); block(TILE, q, w * (i + 0.17), w * (i + 0.83), 8.05, 8.2, -0.4, 0.07); }
+    }
+    const peak = [[c - 0.85, 7.05], [c + 0.85, 7.05], [c + 0.85, 8], [c + 0.5, 8.45], [c, 8.85], [c - 0.5, 8.45], [c - 0.85, 8]]; flat(BRICK, p, peak, 0.1); flat(BRICK, { at: (x, y, d) => p.at(x, y, d - 0.35) }, [...peak].reverse(), 0); border(DEEP, p, c, 1.5, 4.9, 8.6, 0.16, 0.14); flat("brick #94604c", p, pointed(c, 1.3, 5, 8.35), 0.13);
+    for (const g of [-1.95, 1.95]) { flat(DEEP, p, [[c + g - 0.75, 5.1], [c + g + 0.75, 5.1], [c + g + 0.75, 6.8], [c + g - 0.75, 6.8]], 0.03); for (const e of [-0.36, 0.36]) flat("brick #94604c", p, pointed(c + g + e, 0.6, 5.2, 6.7, 0.8, 5), 0.05); }
+    const half = (x, y, a, b, m = 12) => Array.from({ length: m + 1 }, (_, i) => [x + a * cos((i / m) * PI), y + b * sin((i / m) * PI)]);
+    flat(DEEP, p, half(c, 3.6, 1.95, 1), 0.04); flat(LOUVER, p, half(c, 3.6, 1.6, 0.68), 0.06); for (let i = 1; i < 8; i++) { const a = (i / 8) * PI; s.bar(DARK, p.at(c, 3.62, 0.08), p.at(c + 1.55 * cos(a), 3.6 + 0.65 * sin(a), 0.08), 0.04); }
+    block(STONE, p, c - 1.85, c + 1.85, 0, 3.6, 0, 0.12); block(STONE, p, c - 2.15, c + 2.15, 2.8, 3.25, 0, 0.1);
+    for (const g of [-0.86, 0.86]) {
+      const x = c + g, arch = [[-0.62, 0], [0.62, 0], [0.62, 2.65], [0.5, 2.88], [0.3, 2.94], [0.22, 3.1], [0, 3.3], [-0.22, 3.1], [-0.3, 2.94], [-0.5, 2.88], [-0.62, 2.65]].map(([a, b]) => [x + a, b]); flat("paint #40352e", p, arch, 0.14);
+      arch.slice(2).forEach((q, i, l) => i && s.bar("stone #b9b1a0", p.at(...l[i - 1], 0.17), p.at(...q, 0.17), 0.1)); block("paint #2c2520", p, x - 0.03, x + 0.03, 0, 2.9, 0.14, 0.17); block("paint #2c2520", p, x - 0.6, x + 0.6, 1.5, 1.6, 0.14, 0.18);
+      for (let y = 0.25; y < 2.5; y += 0.42) for (const e of [-0.32, 0.32]) { const q = (a, b) => p.at(x + e + a, y + b, 0.17); s.quad("paint #594b40", q(0, -0.18), q(0.24, 0), q(0, 0.18), q(-0.24, 0)); }
+    }
+    // The lean-to between the porch and the transept. Its roof climbs to the east.
+    const A = [[36.6, -28.3], [41.3, -28.3], [41.3, -20.7], [36.6, -20.7]], h = (u) => mix(4.8, 6.2, (u - 36.6) / 4.7), a = wall(A[0], A[1]), b = wall(A[3], A[0]);
+    flat(BRICK, a, [[0, FOOT], [a.long, FOOT], [a.long, 6.6], [0, 5.2]], 0); flat(BRICK, b, [[0, FOOT], [b.long, FOOT], [b.long, 4.8], [0, 4.8]], 0); s.quad(LEAD, ...A.map(([u, v]) => [u, h(u), -v])); s.quad(DEEP, a.at(0, 5.2, 0.1), a.at(a.long, 6.6, 0.1), a.at(a.long, 6.6, -0.4), a.at(0, 5.2, -0.4)); s.bar(DEEP, a.at(0, 5.1, 0.05), a.at(a.long, 6.5, 0.05), 0.22); s.quad(BRICK, a.at(a.long, 6.1, -0.4), a.at(0, 4.7, -0.4), a.at(0, 5.2, -0.4), a.at(a.long, 6.6, -0.4));
+    flat("stone #a39d90", a, pointed(1.9, 1.9, 0, 3.6), 0.05); flat(LOUVER, a, pointed(1.9, 1.3, 0, 3.2), 0.08); flat(LOUVER, a, [[3.4, 3.9], [4, 3.9], [4, 4.9], [3.4, 4.9]], 0.04);
+
+    // The sundial: a dark sky with a gilded sun and stars, over half a dial with a black ring of hours. Narrow slits light the stairs behind the corner.
+    const t = transept, sx = 3.95, top = 17.6, mid = 16.3, star = (x, y, r, m) => { for (let i = 0; i < m; i++) { const w = (i / m) * 2 * PI, q = PI / m; s.tri(GOLD, t.at(x + r * 0.42 * cos(w - q), y + r * 0.42 * sin(w - q), 0.13), t.at(x + r * 0.42 * cos(w + q), y + r * 0.42 * sin(w + q), 0.13), t.at(x + r * cos(w), y + r * sin(w), 0.13)); } flat(GOLD, t, oval(x, y, r * 0.44, r * 0.44, m), 0.13); };
+    block("brick #9a6250", t, sx - 1.45, sx + 1.45, 14.6, top, 0, 0.05); block("slate #4c5259", t, sx - 1.45, sx + 1.45, mid, top, 0, 0.1); block(DARK, t, sx - 1.6, sx + 1.6, top, top + 0.1, 0, 0.35); star(sx, 16.95, 0.52, 14); for (const [x, y] of [[-1.1, 16.75], [-0.8, 17.25], [-0.72, 16.55], [0.75, 16.7], [0.72, 17.3], [1.15, 17.05]]) star(sx + x, y, 0.14, 5);
+    const low = (r, q) => half(sx, mid, r, -q, 18).reverse(); flat(GOLD, t, low(1.36, 1.46), 0.07); flat("paint #23211f", t, low(1.3, 1.4), 0.09); flat(GOLD, t, low(1.02, 1.1), 0.11); flat("stone #a99a84", t, low(0.97, 1.05), 0.13);
+    for (let i = 1; i < 12; i++) { const w = (i / 12) * PI, e = (r) => t.at(sx + r * cos(w), mid - r * 1.07 * sin(w), 0.12); s.bar(GOLD, e(1.08), e(1.24), 0.07, 0.02); s.bar("paint #5c5247", t.at(sx + 0.25 * cos(w), mid - 0.27 * sin(w), 0.14), t.at(sx + 0.92 * cos(w), mid - 0.98 * sin(w), 0.14), 0.025, 0.02); } s.bar(GOLD, t.at(sx, 16.95, 0.12), t.at(sx, mid - 0.4, 0.75), 0.05);
+    for (const y of [8.6, 12.3, 18.6, 22.6]) block(LOUVER, t, 1.75, 1.97, y, y + 1.3, 0, 0.04); for (const y of [9, 14, 20, 25]) block(LOUVER, t, 33.6, 33.82, y, y + 1.3, 0, 0.04);
+    // The doorway under the great window of the transept, and the ledge beside it.
+    const [w0, w1] = [14.4, 19.4]; for (const [e, g] of [[2, w0], [w1, t.long]]) { s.quad(STONE, t.at(e, 5, 0.32), t.at(g, 5, 0.32), t.at(g, 5.35, 0), t.at(e, 5.35, 0)); block(STONE, t, e, g, 4.85, 5, 0, 0.32); }
+    flat(STONE, t, pointed(16.9, 3.7, 0, 5.4), 0.38); flat("paint #453a31", t, pointed(16.9, 2.7, 0, 4.7), 0.42);
+  }
 
   /** The parapet of a long wall: small white niches in brick, with gaps between its tiled caps. */
   const parapet = (f, x0, x1) => {

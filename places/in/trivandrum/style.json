@@ -1,0 +1,11 @@
+{
+  "about": "White, cream and pastel plaster, under red Mangalore clay tiles and weathered gray concrete, among deep green palms and gardens.",
+  "walls": ["#e6e1d5", "#ddd0b4", "#e9e4da", "#d2bfa0", "#cfd3c6", "#d9b79f", "#c9cbc8"],
+  "roofs": ["#a7a39b", "#8d8983", "#bdb8ae"],
+  "ground": "#968d6c",
+  "road": "#626365",
+  "green": "#4f7a3c",
+  "tiles": ["#a4523c", "#a9a59c", "#8f4835", "#8f8c86", "#b0634a", "#b9b3a7", "#7d7a75"],
+  "wild": "#50753d",
+  "glass": 0.2
+}

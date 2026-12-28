@@ -1,0 +1,61 @@
+{
+ "id": "w1055810623",
+ "name": "Clinique Saint-Jean - Sud de France",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.5706272, 3.8352339],
+    [43.5705823, 3.8352339],
+    [43.5705598, 3.8352463],
+    [43.5705194, 3.8353269],
+    [43.5705194, 3.835389],
+    [43.5705284, 3.835451],
+    [43.5705464, 3.8355006],
+    [43.5705733, 3.8355192],
+    [43.5706047, 3.835513],
+    [43.5706317, 3.8354758],
+    [43.5706676, 3.835358],
+    [43.5706586, 3.8352897],
+    [43.5706407, 3.8352649]
+   ],
+   "top": 5.7,
+   "wall": "#e6e6e2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.5706007, 3.8355202],
+    [43.5706244, 3.8354965],
+    [43.5706392, 3.8354603],
+    [43.570654, 3.8353999],
+    [43.5706585, 3.8353388],
+    [43.5706515, 3.8353017],
+    [43.5706362, 3.8352699],
+    [43.5706129, 3.8352477],
+    [43.5705895, 3.8352413],
+    [43.5705608, 3.8352533],
+    [43.5705333, 3.8352894],
+    [43.5705199, 3.8353348],
+    [43.5705167, 3.8353884],
+    [43.5705237, 3.8354444],
+    [43.5705413, 3.835499],
+    [43.5705682, 3.8355223]
+   ],
+   "top": 6.1,
+   "wall": "#e6e6e2",
+   "windows": "separate"
+  }
+ ]
+}

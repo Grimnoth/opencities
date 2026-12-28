@@ -1,0 +1,149 @@
+{
+  "id": "jo/amman",
+  "name": "Amman",
+  "region": "Amman",
+  "country": "Jordan",
+  "names": {
+    "zh": {
+      "name": "安曼",
+      "region": "安曼省"
+    },
+    "es": {
+      "name": "Amán",
+      "region": "Gobernación de Ammán"
+    },
+    "fr": {
+      "name": "Amman",
+      "region": "Gouvernorat d'Amman"
+    },
+    "ja": {
+      "name": "アンマン",
+      "region": "アンマン"
+    },
+    "de": {
+      "name": "Amman",
+      "region": "Amman"
+    },
+    "pt": {
+      "name": "Amã",
+      "region": "Amã"
+    },
+    "it": {
+      "name": "Amman",
+      "region": "Governatorato di Amman"
+    },
+    "ko": {
+      "name": "암만",
+      "region": "암만"
+    },
+    "hi": {
+      "name": "अम्मान",
+      "region": "अम्मान प्रान्त"
+    },
+    "pl": {
+      "name": "Amman",
+      "region": "Prowincja Stołeczna"
+    },
+    "ru": {
+      "name": "Амман",
+      "region": "Амман"
+    },
+    "he": {
+      "name": "רבת עמון",
+      "region": "עמאן"
+    },
+    "fi": {
+      "name": "Amman",
+      "region": "Amman"
+    },
+    "ar": {
+      "name": "عمان",
+      "region": "عمان"
+    },
+    "id": {
+      "name": "Amman"
+    },
+    "tr": {
+      "name": "Amman",
+      "region": "Amman"
+    },
+    "vi": {
+      "name": "Amman"
+    },
+    "ne": {
+      "name": "अम्मान"
+    },
+    "th": {
+      "name": "อัมมาน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    31.9539,
+    35.934
+  ],
+  "reach": 5000,
+  "population": 4000000,
+  "populationSource": "https://www.openstreetmap.org/node/1643504896",
+  "qualifies": "Amman has about 4,000,000 people.",
+  "osm": "node/1643504896",
+  "wikidata": "Q3805",
+  "style": "amman",
+  "maintainers": [
+    "balwahidi"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 33261,
+    "drawn": 33261,
+    "recorded": 161,
+    "floors": 976,
+    "guessed": 32124,
+    "sections": 95,
+    "bridges": 499,
+    "trees": 11767,
+    "mappedTrees": 544
+  },
+  "relief": 267,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      31.95455,
+      35.93435
+    ],
+    "facing": 315,
+    "distance": 1100,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      31.95166,
+      35.93939
+    ],
+    "facing": 300,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w245144085","name":"Temple of Hercules","wikidata":"Q20423672","names":{"zh":"海克力士神廟","es":"Templo de Hércules","fr":"Temple d'Hercule à Amman","pt":"Templo de Hércules","it":"Tempio di Ercole","he":"מקדש הרקולס בעמאן","ar":"معبد هرقل"}},
+    {"id":"w608094627","name":"Roman Theater","wikidata":"Q2634316","names":{"zh":"羅馬劇院","es":"Teatro romano de Amán","fr":"Théâtre antique d'Amman","ja":"ローマ劇場","de":"Römisches Theater von Amman","it":"Teatro romano di Amman","he":"התיאטרון הרומי ברבת עמון","ar":"المدرج الروماني","tr":"Amman Roma Tiyatrosu"}},
+    {"id":"w333946090","name":"King Abdullah I Mosque","wikidata":"Q1574587","names":{"zh":"阿卜杜拉一世國王清真寺","es":"Mezquita del Rey Abdalá I","de":"König-Abdullah-Moschee","it":"Moschea re Abdullah I","hi":"राजा अब्दुल्ला प्रथम मस्जिद","pl":"Meczet króla Abdullaha I","he":"מסגד המלך עבדאללה הראשון","ar":"مسجد الملك عبد الله الأول","id":"Masjid Raja Abdullah I","tr":"Kral I. Abdullah Camii"}},
+    {"id":"w179440338","name":"The Jordan Museum","wikidata":"Q24521524","names":{"zh":"約旦博物館","es":"Museo de Jordania","ja":"ヨルダン博物館","de":"Jordanisches Museum","pt":"Museu da Jordânia","it":"Museo della Giordania","ru":"Иорданский музей","he":"המוזיאון הירדני","ar":"متحف الأردن"}},
+    {"id":"w374295414","name":"Rotana Tower","wikidata":"Q22948612","names":{"es":"Amman Rotana Hotel","fr":"Amman Rotana","he":"עמאן רוטנה","ar":"فندق روتانا عمان"}}
+  ]
+}

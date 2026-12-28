@@ -1,0 +1,160 @@
+{
+  "id": "et/addis-ababa",
+  "name": "Addis Ababa",
+  "region": "Addis Ababa",
+  "country": "Ethiopia",
+  "names": {
+    "zh": {
+      "name": "亚的斯亚贝巴",
+      "region": "亚的斯亚贝巴"
+    },
+    "es": {
+      "name": "Adís Abeba",
+      "region": "Adís Abeba"
+    },
+    "fr": {
+      "name": "Addis-Abeba",
+      "region": "Addis-Abeba"
+    },
+    "ja": {
+      "name": "アディスアベバ",
+      "region": "アディスアベバ"
+    },
+    "de": {
+      "name": "Addis Abeba",
+      "region": "Addis Abeba"
+    },
+    "pt": {
+      "name": "Adis Abeba",
+      "region": "Adis Abeba"
+    },
+    "it": {
+      "name": "Addis Abeba"
+    },
+    "ko": {
+      "name": "아디스아바바",
+      "region": "아디스아바바"
+    },
+    "hi": {
+      "name": "अदीस अबाबा"
+    },
+    "pl": {
+      "name": "Addis Abeba"
+    },
+    "ru": {
+      "name": "Аддис-Абеба",
+      "region": "Аддис-Абеба"
+    },
+    "he": {
+      "name": "אדיס אבבה",
+      "region": "אדיס אבבה"
+    },
+    "fi": {
+      "name": "Addis Abeba",
+      "region": "Addis Abeba"
+    },
+    "ar": {
+      "name": "أديس أبابا",
+      "region": "أديس أبابا"
+    },
+    "id": {
+      "name": "Addis Ababa",
+      "region": "Addis Ababa"
+    },
+    "tr": {
+      "name": "Addis Ababa",
+      "region": "Addis Ababa"
+    },
+    "vi": {
+      "name": "Addis Ababa",
+      "region": "Addis Ababa"
+    },
+    "th": {
+      "name": "แอดดิสอาบาบา",
+      "region": "แอดดิสอาบาบา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.0104,
+    38.7613
+  ],
+  "reach": 6000,
+  "population": 3500000,
+  "populationSource": "https://www.openstreetmap.org/node/27565076",
+  "qualifies": "Addis Ababa has about 3,500,000 people.",
+  "osm": "node/27565076",
+  "wikidata": "Q3624",
+  "style": "addis-ababa",
+  "maintainers": [
+    "yonas-g"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 21233,
+    "drawn": 21233,
+    "recorded": 19375,
+    "floors": 811,
+    "guessed": 1047,
+    "sections": 108,
+    "bridges": 906,
+    "trees": 60459,
+    "mappedTrees": 459,
+    "joined": 338200,
+    "blocks": 103610,
+    "canopy": 170479
+  },
+  "relief": 470,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      9.015,
+      38.756
+    ],
+    "facing": 330,
+    "distance": 1600,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w43456286","name":"Holy Trinity Cathedral","wikidata":"Q2599114","names":{"zh":"圣三一大教堂","es":"Catedral de la Santísima Trinidad","fr":"Cathédrale de la Sainte-Trinité d'Addis-Abeba","ja":"至聖三者大聖堂","de":"Kathedrale der Heiligsten Dreifaltigkeit","pt":"Catedral de Santíssima Trindade","it":"Cattedrale della Santissima Trinità","ru":"Собор Святой Троицы","he":"קתדרלת השילוש הקדוש","ar":"كاتدرائية الثالوث القدوس","id":"Gereja Tritunggal Kudus","tr":"Kutsal Üçleme Katedrali","th":"อาสนวิหารตรีเอกภาพอันศักดิ์สิทธิ์"},"also":["w1202702324","w1202702325"]},
+    {"id":"r20780702","name":"Adwa Victory Memorial Museum"},
+    {"id":"w855656485","name":"Commercial Bank of Ethiopia","wikidata":"Q27857526","names":{"zh":"埃塞俄比亚商业银行总部","es":"Sede del Banco Comercial de Etiopía","de":"Commercial Bank of Ethiopia Headquarters","it":"Torre della Banca Commerciale d'Etiopia","th":"สำนักงานใหญ่ธนาคารพาณิชย์แห่งเอธิโอเปีย"}},
+    {"id":"w1409395227","name":"African Union Headquarters","also":["w148082748"],"wikidata":"Q4655013","names":{"zh":"非盟会议中心","es":"AU Conference Center and Office Complex","fr":"Centre de conférence de l'Union africaine","ja":"アフリカ連合会議センター","it":"Palazzo dell'Unione africana","ar":"مركز المؤتمرات الاتحاد الأفريقي"}},
+    {"id":"w42981919","name":"Medhane Alem Cathedral","wikidata":"Q16934542","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ],
+  "walk": {
+    "at": [
+      9.01035,
+      38.7612
+    ],
+    "facing": 312
+  }
+}

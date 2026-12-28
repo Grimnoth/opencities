@@ -1,0 +1,174 @@
+{
+  "id": "fr/elven",
+  "name": "Elven",
+  "region": "Brittany",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "Elven",
+      "region": "布列塔尼"
+    },
+    "es": {
+      "name": "Elven",
+      "region": "Bretaña"
+    },
+    "fr": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "ja": {
+      "name": "Elven",
+      "region": "ブルターニュ地域圏"
+    },
+    "de": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "pt": {
+      "name": "Elven",
+      "region": "Bretanha"
+    },
+    "it": {
+      "name": "Elven",
+      "region": "Bretagna"
+    },
+    "ko": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "hi": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "pl": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "ru": {
+      "name": "Elven",
+      "region": "Бретань"
+    },
+    "he": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "fi": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "ar": {
+      "name": "Elven",
+      "region": "بروتاني"
+    },
+    "id": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "tr": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "vi": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "ne": {
+      "name": "Elven",
+      "region": "Bretagne"
+    },
+    "th": {
+      "name": "Elven",
+      "region": "Bretagne"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.73258,
+    -2.59067
+  ],
+  "reach": 5000,
+  "population": 6436,
+  "populationSource": "https://www.openstreetmap.org/relation/148333",
+  "qualifies": "Elven has about 6,436 people.",
+  "osm": "relation/148333",
+  "wikidata": "Q69601",
+  "style": "brittany",
+  "maintainers": [
+    "gjv9bdy422-prog"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "counts": {
+    "mapped": 7306,
+    "drawn": 7306,
+    "recorded": 6686,
+    "floors": 1,
+    "guessed": 619,
+    "sections": 1030,
+    "bridges": 81,
+    "trees": 60059,
+    "mappedTrees": 59,
+    "canopy": 527409
+  },
+  "relief": 99,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      47.72495,
+      -2.6182
+    ],
+    "facing": 335,
+    "distance": 165,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      47.7259,
+      -2.61835
+    ],
+    "facing": 180
+  },
+  "landmarks": [
+    {"id":"w254315137","name":"Tours d'Elven","also":["w254315136","w252873744"],"wikidata":"Q3078423","names":{"es":"Castillo de Largoët","fr":"Forteresse de Largoët","tr":"Largoët Kalesi"}},
+    {"id":"w252873410","name":"Église Saint-Alban","names":{"fr":"Église Saint-Alban d'Elven","hi":"संत आल्बां गिरजाघर, एल्वें","tr":"Saint-Alban d'Elven Kilisesi"}},
+    {"id":"w252875037","name":"Chapelle Sainte-Anne","names":{"fr":"Chapelle Sainte-Anne d'Elven","tr":"Sainte-Anne d'Elven Şapeli"}},
+    {"id":"w252873782","name":"Château de Kerfily","names":{"fr":"Château de Kerfily"}},
+    {"id":"w252875454","name":"Chapelle Saint-Clément","names":{"fr":"Chapelle Saint-Clément d'Elven","tr":"Saint-Clément d'Elven Şapeli"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "IGN, digital surface model (MNS)",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_MNS-CORREL",
+      "used": "Heights and shapes of the Tours d'Elven, the church, the Château de Kerfily, the chapels and Le Rouic"
+    }
+  ]
+}

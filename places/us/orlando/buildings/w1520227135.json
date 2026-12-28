@@ -1,0 +1,35 @@
+{
+  "id": "w1520227135",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1520227135/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "The old scan has an irregular crown across only part of this site. NAIP shows a later row of matching rectangular roofs. Replaced 15 m with an estimated 10.5 m. The parcel lists 3 stories, which may describe the main structure only. The outline follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.518117,
+          -81.3787854
+        ],
+        [
+          28.5181197,
+          -81.3786332
+        ],
+        [
+          28.5180051,
+          -81.3786307
+        ],
+        [
+          28.5180025,
+          -81.3787828
+        ]
+      ],
+      "top": 10.5
+    }
+  ]
+}

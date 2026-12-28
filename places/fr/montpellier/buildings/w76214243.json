@@ -1,0 +1,99 @@
+{
+ "id": "w76214243",
+ "name": "Bâtiment 34 - Maison des Étudiants Françoise Barré-Sinoussi",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6320358, 3.861002],
+    [43.6320807, 3.8609214],
+    [43.6321705, 3.860878],
+    [43.632148, 3.8608097],
+    [43.632148, 3.8607849],
+    [43.632175, 3.8607291],
+    [43.6320897, 3.8606422],
+    [43.6320627, 3.8605678],
+    [43.6320178, 3.8606484],
+    [43.6319459, 3.8607043],
+    [43.6319684, 3.8607663],
+    [43.6319684, 3.8607787],
+    [43.6319369, 3.8608531],
+    [43.6320088, 3.8609214]
+   ],
+   "top": 3.1,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6321302, 3.860788],
+    [43.6320646, 3.8605926],
+    [43.6319774, 3.860772]
+   ],
+   "top": 5.5,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6321297, 3.860789],
+    [43.6319767, 3.8607735],
+    [43.6320442, 3.8609661]
+   ],
+   "top": 5.5,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6321659, 3.8608664],
+    [43.6321449, 3.8608023],
+    [43.6321456, 3.8607786],
+    [43.632175, 3.8607189],
+    [43.6320942, 3.8606432],
+    [43.6321448, 3.8607902],
+    [43.6320832, 3.8609159]
+   ],
+   "top": 3.5,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6319343, 3.8608428],
+    [43.6320076, 3.8609102],
+    [43.6320112, 3.8609079],
+    [43.6319641, 3.8607715],
+    [43.6320251, 3.8606464],
+    [43.6320218, 3.860642],
+    [43.6319427, 3.8606958],
+    [43.6319644, 3.8607581],
+    [43.6319635, 3.8607836]
+   ],
+   "top": 3.5,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6319767, 3.8607735],
+    [43.6320646, 3.8605926],
+    [43.6320654, 3.8605774]
+   ],
+   "top": 6.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "w222945053",
+  "name": "Cathedral Gate Hotel",
+  "by": "jasoncartwright",
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey"
+  ],
+  "notes": "The outline on the map covers half of the archway of Christ Church Gate beside it. The laser scan shows that the two meet about 4 m farther east, so this house starts there. Heights are from the scan. The colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.2792377,
+          1.0812028
+        ],
+        [
+          51.2791886,
+          1.0813461
+        ],
+        [
+          51.2792531,
+          1.0814067
+        ],
+        [
+          51.2793008,
+          1.0812742
+        ]
+      ],
+      "top": 14.2,
+      "roof": "gable",
+      "roofHeight": 4.2,
+      "wall": "#9c5f49",
+      "roofColor": "#8a5440",
+      "windows": "separate"
+    }
+  ]
+}

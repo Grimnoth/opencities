@@ -1,0 +1,46 @@
+{
+  "id": "w638557784",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/638557784/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured live-oak canopy (15.0 m scene height, surrounding 17.5 m) over this single-story residential building. Height and neutral colors estimated. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7216748,
+          -80.2592712
+        ],
+        [
+          25.7215515,
+          -80.2592665
+        ],
+        [
+          25.7215484,
+          -80.2593667
+        ],
+        [
+          25.7215601,
+          -80.2593672
+        ],
+        [
+          25.7215581,
+          -80.2594319
+        ],
+        [
+          25.7216697,
+          -80.2594361
+        ]
+      ],
+      "top": 4.8,
+      "wall": "#d8d2c6",
+      "roofColor": "#b56748",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.9
+    }
+  ]
+}

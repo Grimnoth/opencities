@@ -1,0 +1,241 @@
+{
+  "id": "fr/montpellier",
+  "name": "Montpellier",
+  "region": "Occitania",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "蒙彼利埃",
+      "region": "奥克西塔尼大区"
+    },
+    "es": {
+      "name": "Montpellier",
+      "region": "Occitania"
+    },
+    "fr": {
+      "name": "Montpellier",
+      "region": "Occitanie"
+    },
+    "ja": {
+      "name": "モンペリエ",
+      "region": "オクシタニー地域圏"
+    },
+    "de": {
+      "name": "Montpellier",
+      "region": "Okzitanien"
+    },
+    "pt": {
+      "name": "Montpellier",
+      "region": "Occitânia"
+    },
+    "it": {
+      "name": "Montpellier",
+      "region": "Occitania"
+    },
+    "ko": {
+      "name": "몽펠리에",
+      "region": "Occitanie"
+    },
+    "hi": {
+      "name": "मोंटपेलियर",
+      "region": "Occitanie"
+    },
+    "pl": {
+      "name": "Montpellier",
+      "region": "Oksytania"
+    },
+    "ru": {
+      "name": "Монпелье",
+      "region": "Окситания"
+    },
+    "he": {
+      "name": "מונפלייה",
+      "region": "Occitanie"
+    },
+    "fi": {
+      "name": "Montpellier",
+      "region": "Oksitania"
+    },
+    "ar": {
+      "name": "مونبيلييه",
+      "region": "أوسيتاني"
+    },
+    "id": {
+      "name": "Montpellier",
+      "region": "Occitanie"
+    },
+    "tr": {
+      "name": "Montpellier",
+      "region": "Occitanie"
+    },
+    "vi": {
+      "name": "Montpellier",
+      "region": "Occitanie"
+    },
+    "ne": {
+      "name": "Montpellier",
+      "region": "Occitanie"
+    },
+    "th": {
+      "name": "มงเปอลีเย",
+      "region": "Occitanie"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.6085,
+    3.8795
+  ],
+  "reach": 5000,
+  "population": 302454,
+  "populationSource": "https://www.openstreetmap.org/relation/28722",
+  "qualifies": "Montpellier has about 302,454 people.",
+  "osm": "relation/28722",
+  "wikidata": "Q6441",
+  "style": "montpellier",
+  "maintainers": [
+    "valentinplanes"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 78144,
+    "drawn": 44200,
+    "recorded": 43575,
+    "floors": 31,
+    "guessed": 594,
+    "sections": 16735,
+    "bridges": 661,
+    "trees": 121000,
+    "mappedTrees": 71984,
+    "canopy": 93702
+  },
+  "relief": 87,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "Montpellier Méditerranée Métropole, Arbres de Montpellier",
+      "license": "ODbL-1.0",
+      "url": "https://data.montpellier3m.fr/dataset/arbres-dalignement-de-montpellier",
+      "used": "Positions and species of trees. Their heights are from IGN's LiDAR HD"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Montpellier Méditerranée Métropole, Bâtiments 3D",
+      "license": "ODbL-1.0",
+      "url": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+      "used": "Shape of Cathédrale Saint-Pierre"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Heights of trees and of the aqueduct"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/83286505",
+      "used": "Shape of Statue équestre de Louis XIV"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/4324886075",
+      "used": "Shape of Fontaine des Trois Grâces"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/435438119",
+      "used": "Shape of Fontaine des Licornes"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1582031497",
+      "used": "Shape of Monument aux morts"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/236825186",
+      "used": "Shape of Grille et lions du Peyrou"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/1243598339",
+      "used": "Shape of Portail du Jardin des plantes"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/2305313100",
+      "used": "Shape of Locomotive n° 81 du train de Palavas"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/2919581001",
+      "used": "Shape of Colonne Saint-Éloi"
+    },
+    {
+      "name": "Montpellier Méditerranée Métropole, Panoramax",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://api.panoramax.xyz",
+      "used": "Photos of the upper floors of 24 apartment houses"
+    }
+  ],
+  "view": {
+    "at": [
+      43.6112,
+      3.8712
+    ],
+    "facing": 75,
+    "distance": 620,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      43.61128,
+      3.87075
+    ],
+    "facing": 88
+  },
+  "landmarks": [
+    {"id":"w8656870","name":"Arc de Triomphe","names":{"zh":"佩鲁门","es":"Puerta de Peyrou","fr":"Arc de triomphe de Montpellier","de":"Porte du Peyrou","it":"Porte du Peyrou","ru":"Триумфальная арка Монпелье","he":"שער פיירו","fi":"Porte du Peyrou"}},
+    {"id":"w273442755","name":"Opéra Comédie","names":{"es":"Opéra Comédie","fr":"Opéra Comédie","ja":"モンペリエ国立歌劇場","de":"Opéra National de Montpellier","it":"Opéra national de Montpellier"}},
+    {"id":"w272804945","name":"Cathédrale Saint-Pierre","names":{"zh":"蒙彼利埃主教座堂","es":"Catedral de San Pedro de Montpellier","fr":"Cathédrale Saint-Pierre de Montpellier","ja":"モンペリエ大聖堂","de":"Kathedrale von Montpellier","it":"Cattedrale di Montpellier","pl":"Katedra św. Piotra w Montpellier","he":"קתדרלת מונפלייה","id":"Katedral Montpellier","tr":"Montpellier Katedrali","th":"มหาวิหารมงเปอลีเย"}},
+    {"id":"w25938154","name":"Château d'eau du Peyrou","wikidata":"Q59419247","also":["w380742761"],"names":{"es":"Torre de agua del Peyrou","fr":"Château d'eau du Peyrou","de":"Wasserturm Peyrou"}},
+    {"id":"w441634682","name":"L'Arbre Blanc","names":{"fr":"L'Arbre blanc"}}
+  ]
+}

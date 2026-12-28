@@ -1,0 +1,35 @@
+{
+  "id": "w1520227132",
+  "name": "Warehouse",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1520227132/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "The map has no height tag. Its 24.5 m scene estimate lacks a sustained 2018 roof plane. The property appraiser lists a single story and NAIP shows a broad industrial roof. Estimated 8 m with clearance for warehouse use. Polygon follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5176279,
+          -81.3806037
+        ],
+        [
+          28.5176299,
+          -81.3803161
+        ],
+        [
+          28.5170467,
+          -81.3803109
+        ],
+        [
+          28.5170447,
+          -81.3805984
+        ]
+      ],
+      "top": 8
+    }
+  ]
+}

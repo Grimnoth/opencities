@@ -1,0 +1,10 @@
+{
+  "about": "Cream, ocher and faded pink plaster, some red brick, gray panel concrete farther out, and red clay tiles with some dark metal roofs.",
+  "walls": ["#dccfb4", "#d3bd90", "#cbb9a0", "#c9c4b9", "#a9674f", "#d9b9a0", "#e3dccb"],
+  "roofs": ["#98938c", "#83817f", "#b3afa7"],
+  "ground": "#a09b8d",
+  "road": "#646467",
+  "green": "#5e7b45",
+  "tiles": ["#9c5542", "#ab644b", "#864b3c", "#6f6864"],
+  "glass": 0.35
+}

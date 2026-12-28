@@ -1,0 +1,52 @@
+{
+ "id": "w76357698",
+ "name": "Bâtiment C - Jean Cocteau",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 14.4,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6333922, 3.8686878],
+    [43.6336931, 3.8695438],
+    [43.6338234, 3.8694508],
+    [43.6335269, 3.868601],
+    [43.633482, 3.868632]
+   ],
+   "top": 12.9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6336979, 3.8695329],
+    [43.633822, 3.8694512],
+    [43.6335204, 3.868583],
+    [43.6333976, 3.8686682]
+   ],
+   "top": 14.4,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6336979, 3.8695329],
+    [43.6333976, 3.8686682],
+    [43.6333855, 3.8686762],
+    [43.6336873, 3.8695399]
+   ],
+   "top": 13.3,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

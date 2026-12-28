@@ -1,0 +1,21 @@
+{
+  "id": "w1454138041",
+  "name": "Teatro B32",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1454138041",
+    "https://www.b32.com.br/",
+    "https://itefal.com.br/projeto/teatro-b32/"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. The glazing contractor gives a 16 m facade. Total height estimated including the rooftop restaurant.",
+  "sections": [
+    {"outline":[[-23.5898949,-46.6828842],[-23.5897984,-46.6824913],[-23.589512,-46.682575],[-23.5896085,-46.6829679]],"top":16,"wall":"#657a80","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.5899173,-46.6829908],[-23.5899131,-46.6829737],[-23.589894,-46.6829793],[-23.5898982,-46.6829964]],"top":9.4,"wall":"#696e70","roofColor":"#696e70","windows":"none"},
+    {"outline":[[-23.589657,-46.6830669],[-23.5896528,-46.6830498],[-23.5896337,-46.6830554],[-23.5896379,-46.6830725]],"top":9.4,"wall":"#696e70","roofColor":"#696e70","windows":"none"},
+    {"outline":[[-23.5899235,-46.6830007],[-23.5898944,-46.6828823],[-23.5896081,-46.682966],[-23.5896371,-46.6830844]],"base":9.4,"top":10,"wall":"#bdc5c6","roofColor":"#bdc5c6","windows":"none"},
+    {"outline":[[-23.5899235,-46.6830007],[-23.5898944,-46.6828823],[-23.5896081,-46.682966],[-23.5896371,-46.6830844]],"base":10,"top":16,"wall":"#b2a68c","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.589926,-46.6830014],[-23.5897995,-46.6824864],[-23.5895088,-46.6825714],[-23.5896353,-46.6830864]],"base":16,"top":16.8,"wall":"#d9d6cb","roofColor":"#819466","windows":"none"},
+    {"outline":[[-23.5897961,-46.682804],[-23.589745,-46.6825957],[-23.5895888,-46.6826413],[-23.5896399,-46.6828496]],"base":16.8,"top":20.35,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.5898022,-46.6828098],[-23.5897476,-46.6825873],[-23.5895827,-46.6826355],[-23.5896373,-46.682858]],"base":20.35,"top":21,"wall":"#d9d6cb","roofColor":"#858988","windows":"none"}
+  ]
+}

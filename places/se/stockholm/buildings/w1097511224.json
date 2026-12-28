@@ -1,0 +1,188 @@
+{
+ "id": "w1097511224",
+ "name": "House by Ferkens Gränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511224",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3241743,
+     18.0744966
+    ],
+    [
+     59.3241294,
+     18.074796
+    ],
+    [
+     59.3241968,
+     18.0748224
+    ],
+    [
+     59.3242372,
+     18.0745143
+    ]
+   ],
+   "top": 9.6,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#b68e7f",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3241964,
+     18.0748218
+    ],
+    [
+     59.3241998,
+     18.0748236
+    ],
+    [
+     59.3242401,
+     18.0745161
+    ],
+    [
+     59.3242367,
+     18.0745144
+    ]
+   ],
+   "base": 6.45,
+   "top": 6.98,
+   "wall": "#d2bdad",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241765,
+     18.0747572
+    ],
+    [
+     59.3241957,
+     18.0747668
+    ],
+    [
+     59.3241986,
+     18.0747446
+    ],
+    [
+     59.3241795,
+     18.074735
+    ]
+   ],
+   "base": 7.31,
+   "top": 9.11,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241885,
+     18.0746658
+    ],
+    [
+     59.3242077,
+     18.0746755
+    ],
+    [
+     59.3242106,
+     18.0746533
+    ],
+    [
+     59.3241914,
+     18.0746436
+    ]
+   ],
+   "base": 7.31,
+   "top": 9.11,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3242005,
+     18.0745745
+    ],
+    [
+     59.3242197,
+     18.0745841
+    ],
+    [
+     59.3242226,
+     18.0745619
+    ],
+    [
+     59.3242034,
+     18.0745523
+    ]
+   ],
+   "base": 7.31,
+   "top": 9.11,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241632,
+     18.074726
+    ],
+    [
+     59.3241705,
+     18.0747296
+    ],
+    [
+     59.3241738,
+     18.0747041
+    ],
+    [
+     59.3241665,
+     18.0747004
+    ]
+   ],
+   "base": 8.04,
+   "top": 10.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3241793,
+     18.0746027
+    ],
+    [
+     59.3241866,
+     18.0746064
+    ],
+    [
+     59.32419,
+     18.0745808
+    ],
+    [
+     59.3241827,
+     18.0745771
+    ]
+   ],
+   "base": 8.04,
+   "top": 10.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

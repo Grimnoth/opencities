@@ -1,0 +1,111 @@
+{
+  "id": "w1122731230",
+  "name": "The Henry",
+  "by": "unbowedgod",
+  "notes": "The 2007 surface predates this tower. Height estimated from 23 published stories. The footprint is mapped. Setbacks, cladding and colors are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122731230/full.json",
+    "https://www.nilesbolton.com/news/project-spotlight-the-henry",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9519374,
+          -82.4609222
+        ],
+        [
+          27.9518954,
+          -82.4610392
+        ],
+        [
+          27.9517372,
+          -82.4614802
+        ],
+        [
+          27.9519885,
+          -82.4616022
+        ],
+        [
+          27.9522666,
+          -82.4616077
+        ],
+        [
+          27.9523558,
+          -82.4613502
+        ],
+        [
+          27.9523149,
+          -82.4613343
+        ],
+        [
+          27.9523407,
+          -82.4611786
+        ],
+        [
+          27.9522634,
+          -82.4611609
+        ],
+        [
+          27.9522917,
+          -82.4610788
+        ]
+      ],
+      "top": 21.0,
+      "wall": "#cabca7",
+      "windows": "separate",
+      "roofColor": "#b4b1a5"
+    },
+    {
+      "outline": [
+        [
+          27.95210816,
+          -82.46159648
+        ],
+        [
+          27.95210816,
+          -82.46118971
+        ],
+        [
+          27.95226985,
+          -82.46118971
+        ],
+        [
+          27.95226985,
+          -82.46159648
+        ]
+      ],
+      "top": 78.0,
+      "wall": "#d7cec0",
+      "windows": "separate",
+      "roofColor": "#bdbdb5",
+      "base": 21.0
+    },
+    {
+      "outline": [
+        [
+          27.95194646,
+          -82.46118869
+        ],
+        [
+          27.95194646,
+          -82.46104734
+        ],
+        [
+          27.95223392,
+          -82.46104734
+        ],
+        [
+          27.95223392,
+          -82.46118869
+        ]
+      ],
+      "top": 78.0,
+      "wall": "#c9c2b4",
+      "windows": "separate",
+      "roofColor": "#bdbdb5",
+      "base": 21.0
+    }
+  ]
+}

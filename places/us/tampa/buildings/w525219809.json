@@ -1,0 +1,101 @@
+{
+  "id": "w525219809",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 2.5 m here. The mapped height better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/525219809/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9415495,
+          -82.4610902
+        ],
+        [
+          27.9415027,
+          -82.461089
+        ],
+        [
+          27.9415021,
+          -82.4611079
+        ],
+        [
+          27.9412264,
+          -82.4611051
+        ],
+        [
+          27.941232,
+          -82.4613457
+        ],
+        [
+          27.9413003,
+          -82.4613465
+        ],
+        [
+          27.9413054,
+          -82.4612555
+        ],
+        [
+          27.9413396,
+          -82.4612553
+        ],
+        [
+          27.9413433,
+          -82.4613462
+        ],
+        [
+          27.9413553,
+          -82.4613492
+        ],
+        [
+          27.9413481,
+          -82.4615431
+        ],
+        [
+          27.9413007,
+          -82.4615423
+        ],
+        [
+          27.9413007,
+          -82.4615132
+        ],
+        [
+          27.9412403,
+          -82.4615155
+        ],
+        [
+          27.9412414,
+          -82.4616651
+        ],
+        [
+          27.9412733,
+          -82.4616656
+        ],
+        [
+          27.941273,
+          -82.461689
+        ],
+        [
+          27.94153,
+          -82.4616766
+        ],
+        [
+          27.9415353,
+          -82.4616472
+        ],
+        [
+          27.9415481,
+          -82.4616442
+        ]
+      ],
+      "top": 21.71,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

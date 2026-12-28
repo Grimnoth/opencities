@@ -1,0 +1,169 @@
+{
+  "id": "w1571239114",
+  "name": "King Taksin Shrine",
+  "by": "MrBigleg",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1571239114",
+    "https://travel.trueid.net/detail/gozrrbd8ya6o"
+  ],
+  "notes": "The plan is the outline on the map, and the second page describes a Thai building with a porch on each of its four sides. No published height and no openly licensed photo of the outside were found, so the height of about 11 m and the colors are estimates typical of such halls. The spire and other details are not drawn.",
+  "sections": [
+    {
+      "outline": [
+        [
+          12.679417,
+          101.2827343
+        ],
+        [
+          12.6794561,
+          101.2828413
+        ],
+        [
+          12.6796917,
+          101.2827521
+        ],
+        [
+          12.6796526,
+          101.2826451
+        ]
+      ],
+      "top": 0.9,
+      "roof": "flat",
+      "wall": "#d8d2c4",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          12.6794564,
+          101.2826624
+        ],
+        [
+          12.6795487,
+          101.2829153
+        ],
+        [
+          12.6796546,
+          101.2828752
+        ],
+        [
+          12.6795623,
+          101.2826223
+        ]
+      ],
+      "top": 0.9,
+      "roof": "flat",
+      "wall": "#d8d2c4",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          12.6794257,
+          101.2827369
+        ],
+        [
+          12.679461,
+          101.2828336
+        ],
+        [
+          12.679683,
+          101.2827495
+        ],
+        [
+          12.6796477,
+          101.2826528
+        ]
+      ],
+      "base": 0.9,
+      "top": 9.2,
+      "roof": "gable",
+      "roofHeight": 4.4,
+      "wall": "#e9e2d2",
+      "roofColor": "#a3402f",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          12.679464,
+          101.2826674
+        ],
+        [
+          12.6795513,
+          101.2829065
+        ],
+        [
+          12.679647,
+          101.2828702
+        ],
+        [
+          12.6795597,
+          101.2826312
+        ]
+      ],
+      "base": 0.9,
+      "top": 9.2,
+      "roof": "gable",
+      "roofHeight": 4.4,
+      "wall": "#e9e2d2",
+      "roofColor": "#a3402f",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          12.6794646,
+          101.2827379
+        ],
+        [
+          12.6794898,
+          101.2828069
+        ],
+        [
+          12.6796424,
+          101.2827492
+        ],
+        [
+          12.6796172,
+          101.2826801
+        ]
+      ],
+      "base": 4.8,
+      "top": 11,
+      "roof": "gable",
+      "roofHeight": 4.2,
+      "wall": "#e9e2d2",
+      "roofColor": "#a3402f",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          12.6794889,
+          101.2826934
+        ],
+        [
+          12.6795528,
+          101.2828685
+        ],
+        [
+          12.6796215,
+          101.2828425
+        ],
+        [
+          12.6795575,
+          101.2826674
+        ]
+      ],
+      "base": 4.8,
+      "top": 11,
+      "roof": "gable",
+      "roofHeight": 4.2,
+      "wall": "#e9e2d2",
+      "roofColor": "#a3402f",
+      "windows": "none"
+    }
+  ]
+}

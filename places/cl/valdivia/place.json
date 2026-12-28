@@ -1,0 +1,210 @@
+{
+  "id": "cl/valdivia",
+  "name": "Valdivia",
+  "region": "Los Ríos",
+  "country": "Chile",
+  "names": {
+    "zh": {
+      "name": "瓦尔迪维亚",
+      "region": "河大区"
+    },
+    "es": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "fr": {
+      "name": "Valdivia",
+      "region": "Fleuves"
+    },
+    "ja": {
+      "name": "Valdivia",
+      "region": "ロス・リオス州"
+    },
+    "de": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "pt": {
+      "name": "Valdivia",
+      "region": "Região de Los Rios"
+    },
+    "it": {
+      "name": "Valdivia",
+      "region": "Regione di Los Ríos"
+    },
+    "ko": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "hi": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "pl": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "ru": {
+      "name": "Вальдивия",
+      "region": "Лос-Риос"
+    },
+    "he": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "fi": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "ar": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "id": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "tr": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "vi": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "ne": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    },
+    "th": {
+      "name": "Valdivia",
+      "region": "Región de Los Ríos"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -39.8142,
+    -73.2459
+  ],
+  "reach": 6000,
+  "population": 150048,
+  "populationSource": "https://www.openstreetmap.org/relation/1785691",
+  "qualifies": "Valdivia has about 150,048 people.",
+  "osm": "relation/1785691",
+  "wikidata": "Q160687",
+  "style": "valdivia",
+  "maintainers": [
+    "luisns"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 12898,
+    "drawn": 12898,
+    "recorded": 11182,
+    "floors": 1268,
+    "guessed": 448,
+    "sections": 599,
+    "bridges": 22,
+    "trees": 75601,
+    "mappedTrees": 24175,
+    "joined": 49041,
+    "blocks": 25595
+  },
+  "relief": 247,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -39.8141,
+      -73.2478
+    ],
+    "facing": 80,
+    "distance": 560,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      -39.81238,
+      -73.24808
+    ],
+    "facing": 205
+  },
+  "landmarks": [
+    {
+      "id": "w173580991",
+      "name": "Submarino O'Brien",
+      "wikidata": "Q3008681",
+      "names": {
+        "es": "Submarino O'Brien",
+        "fr": "O'Brien",
+        "fi": "O’Brien"
+      }
+    },
+    {
+      "id": "w310581430",
+      "name": "Valdivia Cathedral",
+      "wikidata": "Q16490513",
+      "names": {
+        "zh": "玫瑰聖母教堂",
+        "es": "Catedral de Valdivia",
+        "id": "Katedral Valdivia"
+      }
+    },
+    {
+      "id": "w123276955",
+      "name": "Mercado Fluvial"
+    },
+    {
+      "id": "w775787255",
+      "name": "Torreón Los Canelos",
+      "wikidata": "Q16500105",
+      "names": {
+        "es": "Torreón Los Canelos"
+      }
+    },
+    {
+      "id": "w478749492",
+      "name": "Casa Anwandter",
+      "wikidata": "Q6940480",
+      "names": {
+        "es": "Museo Histórico y Antropológico de Valdivia Mauricio Van de Maele",
+        "pt": "Museu Histórico e Antropológico Maurice van de Maele"
+      }
+    }
+  ],
+  "private": [
+    "w776909190"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "luisns",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/valdivia.mjs",
+      "used": "Shape of Submarino O'Brien"
+    }
+  ]
+}

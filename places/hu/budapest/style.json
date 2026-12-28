@@ -1,0 +1,11 @@
+{
+  "about": "Ochre, cream and gray plaster over limestone, with red-brown clay tiles and some dark slate.",
+  "walls": ["#d8c49c", "#cdb78e", "#ddd2ba", "#c4b299", "#bfb8a8", "#d4bfa3", "#b99f7f"],
+  "roofs": ["#98938b", "#827f7c", "#b1aca2"],
+  "ground": "#a19a8d",
+  "road": "#646467",
+  "green": "#5f7a46",
+  "tiles": ["#8f5743", "#9c614a", "#7c4e40", "#6d625c"],
+  "glass": 0.3,
+  "photo": 0.3
+}

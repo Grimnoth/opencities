@@ -1,0 +1,69 @@
+{
+ "id": "w75130547",
+ "name": "Québec B",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 25.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6066944, 3.8870059],
+    [43.606645, 3.8870307],
+    [43.6066495, 3.8870555],
+    [43.6066225, 3.8870679],
+    [43.606618, 3.8870555],
+    [43.6065641, 3.8870741],
+    [43.6065776, 3.8871734],
+    [43.6065956, 3.887254],
+    [43.6066495, 3.8872292],
+    [43.606654, 3.8872478],
+    [43.6066854, 3.8872354],
+    [43.6066764, 3.8872044],
+    [43.6067303, 3.8871796],
+    [43.6067124, 3.8870803]
+   ],
+   "top": 22,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6065948, 3.8872497],
+    [43.6066492, 3.8872302],
+    [43.6066533, 3.8872518],
+    [43.6066818, 3.8872416],
+    [43.6066744, 3.8872029],
+    [43.6067285, 3.8871835],
+    [43.6066963, 3.8870133],
+    [43.6066407, 3.8870332],
+    [43.606646, 3.8870616],
+    [43.6066203, 3.8870708],
+    [43.606618, 3.8870588],
+    [43.6065625, 3.8870788]
+   ],
+   "top": 22.4,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6066716, 3.8871829],
+    [43.606662, 3.8871325],
+    [43.6066309, 3.8871436],
+    [43.6066405, 3.8871941]
+   ],
+   "top": 25.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "id": "w26548198",
+ "name": "Pavillon 36",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6294756, 3.855996],
+    [43.6295834, 3.8561945],
+    [43.6298079, 3.8559588],
+    [43.6297406, 3.855841],
+    [43.6297675, 3.8558099],
+    [43.6297271, 3.8557355]
+   ],
+   "top": 5.9,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6295883, 3.8561489],
+    [43.6296027, 3.856175],
+    [43.629829, 3.8559396],
+    [43.6297163, 3.8557343],
+    [43.62949, 3.8559697]
+   ],
+   "top": 9.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6295616, 3.8560545],
+    [43.6295834, 3.8560948],
+    [43.6296921, 3.855983],
+    [43.6296234, 3.8558588],
+    [43.6295155, 3.8559696]
+   ],
+   "top": 6.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6297069, 3.8559679],
+    [43.6296368, 3.8558412],
+    [43.6296222, 3.8558566],
+    [43.6296921, 3.855983]
+   ],
+   "top": 8.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6297121, 3.8559386],
+    [43.6296525, 3.8558288],
+    [43.6296381, 3.8558436],
+    [43.6297069, 3.8559679],
+    [43.6297204, 3.8559539]
+   ],
+   "top": 6.3,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

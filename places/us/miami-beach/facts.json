@@ -1,0 +1,2745 @@
+{
+  "w76689875": {
+    "name": "Miami Beach Convention Center",
+    "use": "exhibition_centre",
+    "wikidata": "Q6827269"
+  },
+  "w89640206": {
+    "name": "1 Hotel South Beach",
+    "height": 61.8,
+    "use": "hotel",
+    "website": "https://www.1hotels.com/south-beach",
+    "wikidata": "Q111393172"
+  },
+  "w100348830": {
+    "name": "Loews Miami Beach Hotel",
+    "use": "hotel",
+    "wikidata": "Q111393196"
+  },
+  "w100457586": {
+    "name": "Hilton Bentley Miami/South Beach",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miabmhf-hilton-bentley-miami-south-beach/",
+    "wikidata": "Q111393237"
+  },
+  "w110155605": {
+    "name": "The Gates Hotel South Beach",
+    "height": 7.4,
+    "use": "hotel",
+    "website": "https://www.gatessouthbeach.com/"
+  },
+  "w117631349": {
+    "name": "Isola",
+    "height": 68,
+    "use": "apartments"
+  },
+  "w117631353": {
+    "name": "Brickell Key I",
+    "height": 65,
+    "use": "apartments"
+  },
+  "w117631356": {
+    "name": "Courvoisier Centre II",
+    "height": 41.4,
+    "use": "apartments"
+  },
+  "w117631360": {
+    "name": "Courvoisier Courts",
+    "height": 83,
+    "use": "apartments"
+  },
+  "w117631362": {
+    "name": "Courvoisier Centre I",
+    "height": 35.9,
+    "use": "apartments"
+  },
+  "w117631363": {
+    "name": "Courts Brickell Key",
+    "height": 107,
+    "use": "apartments"
+  },
+  "w117631364": {
+    "name": "One Tequesta Point",
+    "height": 97.2,
+    "use": "apartments"
+  },
+  "w117631366": {
+    "name": "Asia",
+    "height": 147,
+    "use": "apartments",
+    "wikidata": "Q2866604"
+  },
+  "w117631367": {
+    "name": "Saint Louis",
+    "height": 105,
+    "use": "apartments"
+  },
+  "w117631372": {
+    "name": "Two Tequesta Point",
+    "height": 128.3,
+    "use": "apartments"
+  },
+  "w117635432": {
+    "name": "Three Tequesta Point",
+    "height": 146,
+    "use": "apartments"
+  },
+  "w117913336": {
+    "name": "Marriott Stanton South Beach",
+    "height": 38,
+    "use": "hotel",
+    "wikidata": "Q111393236"
+  },
+  "w117915438": {
+    "name": "Murano Grande at Portofino",
+    "height": 127,
+    "use": "apartments",
+    "wikidata": "Q6937329"
+  },
+  "w117915448": {
+    "name": "Apogee South Beach",
+    "height": 86.1,
+    "use": "apartments",
+    "website": "https://apogeecondominium.com/"
+  },
+  "w117915459": {
+    "name": "Portofino Tower",
+    "height": 151.2,
+    "use": "apartments",
+    "wikidata": "Q3399359"
+  },
+  "w117926314": {
+    "name": "Jungle Island",
+    "height": 7.4,
+    "use": "parking"
+  },
+  "w117927408": {
+    "name": "Parrot Bowl",
+    "use": "theatre"
+  },
+  "w117927410": {
+    "name": "Jungle Theatre",
+    "use": "theatre"
+  },
+  "w117927876": {
+    "name": "Serpentarium",
+    "use": "zoo"
+  },
+  "w117928207": {
+    "name": "Plant Nursery",
+    "height": 11.4
+  },
+  "w117928683": {
+    "name": "Event Pavillons",
+    "height": 8.2,
+    "use": "shelter"
+  },
+  "w120105957": {
+    "name": "Lincoln Theatre",
+    "height": 14.2,
+    "year": "1936",
+    "use": "commercial",
+    "wikidata": "Q6551047"
+  },
+  "w120105960": {
+    "name": "Shell Shop"
+  },
+  "w123899155": {
+    "name": "Garage G",
+    "use": "parking"
+  },
+  "w123899159": {
+    "name": "Cruise Terminal V",
+    "height": 16.5,
+    "use": "cruise_terminal"
+  },
+  "w134467794": {
+    "name": "Miami Beach Resort Spa",
+    "height": 7.4,
+    "use": "hotel",
+    "wikidata": "Q5297504"
+  },
+  "w134644421": {
+    "name": "Mimosa",
+    "height": 51.6,
+    "use": "hotel",
+    "website": "https://www.edenrochotelmiami.com/"
+  },
+  "w134644422": {
+    "name": "Foutainebleua Miami Beach"
+  },
+  "w134913101": {
+    "name": "Green Diamond Condominium",
+    "height": 123.5,
+    "use": "apartments",
+    "wikidata": "Q2907256"
+  },
+  "w135296603": {
+    "name": "Eden Roc Resort Miami Beach",
+    "year": "1956",
+    "architect": "Morris Lapidus",
+    "use": "hotel",
+    "website": "https://www.edenrochotelmiami.com/",
+    "wikidata": "Q5336912"
+  },
+  "w139496419": {
+    "name": "East Atlantic Gardens Condo",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w192461630": {
+    "name": "Belle Towers",
+    "height": 27.8,
+    "use": "apartments"
+  },
+  "w192461632": {
+    "name": "Belle Plaza",
+    "height": 55.8,
+    "year": "1962",
+    "use": "residential"
+  },
+  "w192637335": {
+    "name": "The Standard Spa, Miami Beach",
+    "height": 10.8,
+    "use": "hotel",
+    "website": "https://www.standardhotels.com/miami/properties/miami-beach"
+  },
+  "w192637861": {
+    "name": "Terrace Towers",
+    "height": 44.8,
+    "use": "apartments"
+  },
+  "w192637863": {
+    "name": "The Vistas",
+    "height": 21,
+    "use": "apartments"
+  },
+  "w192645616": {
+    "name": "Island Terrace Condominium",
+    "height": 51.6,
+    "use": "apartments"
+  },
+  "w192648345": {
+    "name": "The Grand Venetian Condominium",
+    "height": 85.6,
+    "use": "apartments"
+  },
+  "w207799793": {
+    "name": "The Ritz-Carlton, South Beach",
+    "use": "commercial",
+    "website": "https://www.ritzcarlton.com/en/hotels/miami/south-beach",
+    "wikidata": "Q111393192"
+  },
+  "w207799797": {
+    "name": "San Juan Hotel South Beach",
+    "use": "hotel"
+  },
+  "w207940948": {
+    "name": "Gale South Beach",
+    "use": "hotel",
+    "wikidata": "Q111393184"
+  },
+  "w237435613": {
+    "name": "Murano",
+    "height": 126.4,
+    "use": "apartments",
+    "wikidata": "Q15260285"
+  },
+  "w255191961": {
+    "name": "FIVESIXTY",
+    "use": "apartments",
+    "website": "https://fivesixtymiami.com/"
+  },
+  "w255394164": {
+    "name": "Southgate Towers North",
+    "height": 48.2,
+    "use": "apartments"
+  },
+  "w255394172": {
+    "name": "The Julia Hotel",
+    "use": "hotel",
+    "website": "https://www.atminehospitality.com/"
+  },
+  "w255394175": {
+    "name": "Hotel Shelley",
+    "height": 13.5,
+    "use": "hotel",
+    "website": "https://hotelshelley.com/",
+    "wikidata": "Q119265572"
+  },
+  "w255394176": {
+    "name": "Hotel Casa Coloretta",
+    "height": 4,
+    "use": "hotel"
+  },
+  "w255394184": {
+    "name": "The Flower Bazaar",
+    "use": "retail"
+  },
+  "w255394200": {
+    "name": "Heathcote Apartments,",
+    "height": 10.8
+  },
+  "w255394209": {
+    "name": "The Savoy Hotel",
+    "use": "hotel",
+    "wikidata": "Q111395257"
+  },
+  "w255394213": {
+    "name": "Southgate Towers South",
+    "height": 48.2,
+    "use": "apartments"
+  },
+  "w255394219": {
+    "name": "Whitelaw Hotel",
+    "use": "hotel",
+    "website": "https://www.whitelawhotel.com/"
+  },
+  "w255394222": {
+    "name": "Local House Hotel",
+    "use": "hotel",
+    "website": "https://sense-south-beach-hotel.miamibeachfl-hotel.com/en/"
+  },
+  "w255394236": {
+    "name": "Shoe Palace"
+  },
+  "w255394242": {
+    "name": "Chesterfield Hotel & Suites",
+    "use": "hotel",
+    "website": "https://www.thechesterfieldhotel.com/",
+    "wikidata": "Q119702456"
+  },
+  "w255394260": {
+    "name": "City National Bank",
+    "use": "commercial"
+  },
+  "w255394280": {
+    "name": "The Shoppes at West Avenue",
+    "height": 17.6,
+    "use": "parking"
+  },
+  "w255394286": {
+    "name": "The Fountain Condo Vacation Rentals",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w255394287": {
+    "name": "Majestic Hotel",
+    "use": "hotel",
+    "website": "https://www.majesticsouthbeach.com/",
+    "wikidata": "Q116272173"
+  },
+  "w255394288": {
+    "name": "Shops on 7th",
+    "use": "retail"
+  },
+  "w255394301": {
+    "name": "6th Street",
+    "height": 4,
+    "use": "toilets"
+  },
+  "w255394302": {
+    "name": "JURNY Miami Beach Apartments",
+    "height": 7.4,
+    "use": "apartments"
+  },
+  "w255394305": {
+    "name": "Jetset Franklin",
+    "use": "hotel",
+    "wikidata": "Q119692695"
+  },
+  "w255394306": {
+    "name": "Puerto Sagua Restaurant",
+    "use": "restaurant"
+  },
+  "w255394320": {
+    "name": "Blanc Kara",
+    "use": "hotel"
+  },
+  "w255394360": {
+    "name": "The Gabriel Miami South Beach, Curio Collection by Hilton",
+    "use": "hotel",
+    "wikidata": "Q116479658"
+  },
+  "w255394411": {
+    "name": "Park Central Hotel",
+    "use": "hotel",
+    "website": "http://www.theparkcentral.com/",
+    "wikidata": "Q116618794"
+  },
+  "w255394417": {
+    "name": "Walgreens",
+    "website": "https://www.walgreens.com/locator/walgreens-524+jefferson+ave-miami+beach-fl-33139/id=3162"
+  },
+  "w255394423": {
+    "name": "Casa Ocean",
+    "height": 7.4,
+    "use": "apartments"
+  },
+  "w255394427": {
+    "name": "The Brooklyn South Beach",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w255394440": {
+    "name": "Federation Towers",
+    "height": 38,
+    "use": "apartments",
+    "website": "https://www.federationtowersmiami.com/"
+  },
+  "w255394445": {
+    "name": "CrossFit Miami Beach",
+    "website": "https://www.crossfitmiamibeach.com/"
+  },
+  "w255394459": {
+    "name": "Armitage Place No 3 Condo",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w255394460": {
+    "name": "La Locanda",
+    "use": "restaurant"
+  },
+  "w255394472": {
+    "name": "Hotel Saint Augustine",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w255402002": {
+    "name": "Casa Boutique Hotel",
+    "use": "hotel"
+  },
+  "w255402008": {
+    "name": "Deco Walk",
+    "use": "hostel",
+    "website": "http://www.decowalkhostel.com/"
+  },
+  "w255402011": {
+    "name": "Flamingo Park Tennis Center",
+    "website": "https://www.flamingotenniscenter.com/"
+  },
+  "w255402018": {
+    "name": "The Clifton South Beach Hotel",
+    "use": "hotel",
+    "website": "http://www.cliftonmiamibeach.com/"
+  },
+  "w255402029": {
+    "name": "Suites On South Beach",
+    "use": "hotel",
+    "wikidata": "Q111331279"
+  },
+  "w255402041": {
+    "name": "Pelican Garage Parking",
+    "use": "parking"
+  },
+  "w255402047": {
+    "name": "The Shepley Hotel",
+    "use": "hotel",
+    "website": "https://theshepleyhotel.com/"
+  },
+  "w255402051": {
+    "name": "Azure Luxury Suites",
+    "use": "hotel"
+  },
+  "w255402079": {
+    "name": "Police Athletic League",
+    "use": "public"
+  },
+  "w255402104": {
+    "name": "Ocean Drive Studios Beach Front",
+    "use": "hotel"
+  },
+  "w255402110": {
+    "name": "14th Street",
+    "use": "toilets"
+  },
+  "w255402160": {
+    "name": "Kasa La Flora Miami Beach",
+    "use": "hotel",
+    "website": "https://kasa.com/properties/kasa-la-flora-miami-beach"
+  },
+  "w255402190": {
+    "name": "Ocean Reef Suites",
+    "use": "hotel",
+    "website": "https://oceanreefsuites.com/"
+  },
+  "w255402204": {
+    "name": "Mango's Tropical Cafe Miami Beach",
+    "use": "nightclub",
+    "website": "https://miami.mangos.com/"
+  },
+  "w255402236": {
+    "name": "Cavalier Hotel",
+    "use": "hotel",
+    "website": "https://cavaliersouthbeach.com/",
+    "wikidata": "Q111393206"
+  },
+  "w255402267": {
+    "name": "Fairwind Hotel Miami",
+    "use": "hotel",
+    "wikidata": "Q111393211"
+  },
+  "w255402268": {
+    "name": "The Marlin",
+    "height": 13.7,
+    "use": "hotel",
+    "website": "https://www.themarlinhotel.com",
+    "wikidata": "Q111393207"
+  },
+  "w255402270": {
+    "name": "Wynwood South Beach Hotel",
+    "use": "hotel"
+  },
+  "w255410012": {
+    "name": "The President Hotel South Beach",
+    "use": "hotel",
+    "website": "https://www.presidentsouthbeach.com/"
+  },
+  "w255410017": {
+    "name": "Island House",
+    "use": "guest_house",
+    "website": "https://islandhousesouthbeach.com/"
+  },
+  "w255410036": {
+    "name": "Nassau Suite Hotel",
+    "use": "hotel",
+    "website": "https://nassausuite.com/",
+    "wikidata": "Q124337701"
+  },
+  "w255410048": {
+    "name": "Delfino Suites South Beach",
+    "use": "guest_house"
+  },
+  "w255410067": {
+    "name": "The Odyssey of South Beach Hotel",
+    "use": "hotel",
+    "website": "https://www.odysseysouthbeachhotel.com/"
+  },
+  "w255410075": {
+    "name": "Hudson",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w255410078": {
+    "name": "The South Beach Plaza Villas"
+  },
+  "w255410083": {
+    "name": "Riviere South Beach Hotel",
+    "use": "hotel",
+    "website": "http://www.rivierehotel.com/"
+  },
+  "w255427145": {
+    "name": "Greenview",
+    "use": "hotel"
+  },
+  "w255427150": {
+    "name": "Miami Beach Community Church",
+    "use": "church",
+    "website": "https://www.miamibeachcommunitychurch.com/"
+  },
+  "w255427182": {
+    "name": "James",
+    "use": "hotel"
+  },
+  "w255427195": {
+    "name": "BankUnited",
+    "use": "retail"
+  },
+  "w255427251": {
+    "name": "United States Post Office, Carl Fisher",
+    "use": "post_office",
+    "website": "https://tools.usps.com/locations/details/1438636"
+  },
+  "w255427275": {
+    "name": "Maritime",
+    "height": 7.4
+  },
+  "w255427295": {
+    "name": "Drexel Suites South Beach"
+  },
+  "w255437886": {
+    "name": "Caribbean Miami Beach",
+    "use": "apartments",
+    "website": "https://3737collinsave.com/"
+  },
+  "w255437888": {
+    "name": "Ocean Villas"
+  },
+  "w255437899": {
+    "name": "Marseilles Beachfront Hotel",
+    "use": "hotel"
+  },
+  "w255437905": {
+    "name": "Alden Hotel Miami Beach",
+    "use": "hotel"
+  },
+  "w255437916": {
+    "name": "Walgreens",
+    "height": 7.4,
+    "use": "retail",
+    "website": "https://www.walgreens.com/locator/walgreens-2300+collins+ave-miami+beach-fl-33139/id=1924"
+  },
+  "w255437919": {
+    "name": "Westover Arms Hotel",
+    "height": 17.6,
+    "use": "hotel",
+    "website": "https://www.westoverarmshotel.com/"
+  },
+  "w255437920": {
+    "name": "Caesarea",
+    "height": 21,
+    "use": "hotel"
+  },
+  "w255437948": {
+    "name": "Plymouth Hotel",
+    "use": "hotel",
+    "website": "https://www.theplymouth.com/"
+  },
+  "w255437954": {
+    "name": "Riviera Hotel & Suites South Beach",
+    "use": "hotel",
+    "website": "https://www.rivierahotelsouthbeach.com/"
+  },
+  "w255449472": {
+    "name": "Miami Beach Marine Patrol",
+    "use": "police"
+  },
+  "w255449476": {
+    "name": "Terranova",
+    "use": "company"
+  },
+  "w255449482": {
+    "name": "Walgreens",
+    "use": "pharmacy",
+    "website": "https://www.walgreens.com/locator/walgreens-1845+alton+rd-miami+beach-fl-33139/id=2128"
+  },
+  "w255449498": {
+    "name": "Starbucks",
+    "use": "cafe",
+    "website": "https://www.starbucks.com/store-locator/store/1008638/827-arthur-godfrey-road-827-west-41st-street-unit-2-miami-beach-fl-3314033"
+  },
+  "w255449567": {
+    "name": "Burger King",
+    "use": "fast_food",
+    "website": "https://www.bk.com/store-locator/store/restaurant_24"
+  },
+  "w255449572": {
+    "name": "TD Bank",
+    "use": "bank",
+    "website": "https://locations.td.com/us/930-w-41st-street-miami-beach-41st-street"
+  },
+  "w255449575": {
+    "name": "Publix",
+    "website": "https://www.publix.com/"
+  },
+  "w255449579": {
+    "name": "FastCare Urgent Care",
+    "use": "clinic",
+    "website": "https://www.myfastcare.com/"
+  },
+  "w258238120": {
+    "name": "Hôtel Gaythering",
+    "use": "hotel",
+    "website": "https://www.gaythering.com/"
+  },
+  "w258238122": {
+    "name": "Mirasol Ocean Towers",
+    "height": 7.4,
+    "use": "apartments"
+  },
+  "w258423135": {
+    "name": "South Bay Club Condominium",
+    "height": 27.8,
+    "use": "apartments",
+    "website": "https://www.southbay-club.com/"
+  },
+  "w258423137": {
+    "name": "Rebecca Towers",
+    "height": 42.6,
+    "use": "apartments"
+  },
+  "w258423140": {
+    "name": "Rebecca Towers",
+    "height": 43.5,
+    "use": "apartments"
+  },
+  "w258423144": {
+    "name": "Walgreens",
+    "use": "pharmacy",
+    "website": "https://www.walgreens.com/locator/walgreens-1011+alton+rd-miami+beach-fl-33139/id=10983"
+  },
+  "w260119986": {
+    "name": "Villa Azur",
+    "use": "restaurant"
+  },
+  "w262990034": {
+    "name": "The Floridian Apartments",
+    "height": 112.8,
+    "use": "apartments"
+  },
+  "w262990035": {
+    "name": "Bentley Bay North Tower",
+    "height": 82.2,
+    "use": "apartments"
+  },
+  "w262990036": {
+    "name": "Bentley Bay South Tower",
+    "height": 89,
+    "use": "apartments"
+  },
+  "w262990048": {
+    "name": "Mirador Apartments South Tower",
+    "height": 58.4,
+    "use": "apartments"
+  },
+  "w262990050": {
+    "name": "Mondrian South Beach Hotel",
+    "height": 58.4,
+    "use": "hotel",
+    "website": "http://mondriansouthbeach.com/",
+    "wikidata": "Q111393182"
+  },
+  "w262990052": {
+    "name": "Mirador Apartments North Tower",
+    "height": 58.4,
+    "use": "apartments"
+  },
+  "w262990054": {
+    "name": "Bayview Terrace",
+    "height": 51.6,
+    "use": "apartments"
+  },
+  "w262990057": {
+    "name": "Bay Garden Manor",
+    "height": 51.6,
+    "use": "apartments"
+  },
+  "w263002505": {
+    "name": "South Pointe Tower",
+    "height": 95.3,
+    "use": "apartments",
+    "wikidata": "Q7568259"
+  },
+  "w263002521": {
+    "name": "Mirador 1125",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w263002523": {
+    "name": "Beit Chabad South Beach",
+    "height": 10.8,
+    "use": "synagogue",
+    "website": "https://www.beitchabadsouthbeach.com/"
+  },
+  "w263002543": {
+    "name": "Flamingo Point",
+    "height": 51.6,
+    "use": "apartments",
+    "website": "https://www.flamingo-point.com/"
+  },
+  "w263066055": {
+    "name": "Flamingo Point",
+    "height": 51.6,
+    "use": "apartments",
+    "website": "https://www.flamingo-point.com/"
+  },
+  "w263066057": {
+    "name": "Flamingo Point",
+    "height": 109.4,
+    "use": "apartments",
+    "website": "https://www.flamingo-point.com/"
+  },
+  "w263066058": {
+    "name": "Flamingo Point",
+    "height": 51.6,
+    "use": "apartments",
+    "website": "https://www.flamingo-point.com/"
+  },
+  "w263067292": {
+    "name": "Bayview Condominium"
+  },
+  "w263068139": {
+    "name": "Twin Towers Condominium"
+  },
+  "w263075185": {
+    "name": "Nine Island Avenue",
+    "height": 85.6,
+    "use": "apartments"
+  },
+  "w263075194": {
+    "name": "Ilona Lofts",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w263075203": {
+    "name": "Sundance Loft",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w263075215": {
+    "name": "Fletamentos Y Cargas Miami",
+    "use": "commercial"
+  },
+  "w263075219": {
+    "name": "The Gramercy Condominium Association Of South Beach, Inc.",
+    "height": 7.4,
+    "use": "apartments"
+  },
+  "w263075233": {
+    "name": "The Balfour Hotel",
+    "height": 10.8,
+    "use": "hotel",
+    "website": "https://www.thebalfourmiamibeach.com",
+    "wikidata": "Q112026585"
+  },
+  "w263233278": {
+    "name": "South Beach Hardgoods Company"
+  },
+  "w263233283": {
+    "name": "Public Storage",
+    "height": 10.8,
+    "use": "warehouse"
+  },
+  "w263233862": {
+    "name": "Alton Condo",
+    "use": "apartments"
+  },
+  "w263233864": {
+    "name": "Bank of America",
+    "height": 4,
+    "use": "bank",
+    "website": "https://locators.bankofamerica.com/fl/miamibeach/financial-centers-miami-beach-10008.html"
+  },
+  "w263238667": {
+    "name": "Hard Rock Cafe",
+    "use": "restaurant",
+    "website": "https://www.hardrock.com/cafes/miami/"
+  },
+  "w263238668": {
+    "name": "World Trade Center Miami"
+  },
+  "w263592315": {
+    "name": "Kimpton Surfcomber Hotel",
+    "use": "hotel",
+    "website": "https://www.surfcomber.com/",
+    "wikidata": "Q14686425"
+  },
+  "w263592316": {
+    "name": "The Raleigh",
+    "use": "hotel",
+    "website": "https://raleighhotel.com/",
+    "wikidata": "Q16900941"
+  },
+  "w263592317": {
+    "name": "The Richmond",
+    "use": "hotel"
+  },
+  "w263592318": {
+    "name": "South Seas",
+    "use": "hotel"
+  },
+  "w263592319": {
+    "name": "SLS South Beach",
+    "use": "hotel",
+    "website": "https://slshotels.com/south-beach/",
+    "wikidata": "Q7336919"
+  },
+  "w263592327": {
+    "name": "National",
+    "use": "car_rental",
+    "website": "https://nationalhotel.com/",
+    "wikidata": "Q56427609"
+  },
+  "w263592328": {
+    "name": "Sagamore Hotel South Beach",
+    "use": "hotel",
+    "website": "http://www.sagamorehotel.com/"
+  },
+  "w268373081": {
+    "name": "Townhouse Hotel Miami",
+    "use": "hotel",
+    "website": "https://www.townhousehotel.com/"
+  },
+  "w268564822": {
+    "name": "Terminal 10",
+    "height": 16.3
+  },
+  "w268564829": {
+    "name": "Cruise Terminal D",
+    "use": "cruise_terminal"
+  },
+  "w268564864": {
+    "name": "Cruise Terminal J",
+    "height": 20.2
+  },
+  "w268564869": {
+    "name": "Garage J",
+    "height": 21.3,
+    "use": "parking"
+  },
+  "w268564910": {
+    "name": "Biscayne Bay Pilots",
+    "height": 10
+  },
+  "w268565491": {
+    "name": "Tech Shops"
+  },
+  "w276999175": {
+    "name": "Albion Hotel South Beach",
+    "use": "hotel"
+  },
+  "w277037894": {
+    "name": "New World Center",
+    "year": "2011-01-26",
+    "use": "concert_hall",
+    "website": "https://www.nws.edu/new-world-center",
+    "wikidata": "Q11884284"
+  },
+  "w277037896": {
+    "name": "Pennsylvania Avenue Garage",
+    "height": 17.6,
+    "use": "garages"
+  },
+  "w277037899": {
+    "name": "Urbanica The Kaskades South Beach",
+    "use": "hotel"
+  },
+  "w281694152": {
+    "name": "Browns Hotel",
+    "use": "hotel"
+  },
+  "w288310687": {
+    "name": "The Catalina Hotel & Beach Club",
+    "use": "hotel",
+    "website": "https://www.catalinahotel.com/"
+  },
+  "w290515377": {
+    "name": "CVS Pharmacy",
+    "use": "pharmacy",
+    "website": "https://www.cvs.com/store-locator/miami-beach-fl-pharmacies/1421-alton-rd-miami-beach-fl-33139/storeid=3704"
+  },
+  "w290648245": {
+    "name": "Lexington by Hotel RL",
+    "use": "hotel",
+    "website": "https://www.redlion.com/hotel-rl/fl/miami-beach/lexington-hotel-rl-miami-beach"
+  },
+  "w290648246": {
+    "name": "Best Western Atlantic Beach Resort",
+    "use": "hotel",
+    "website": "http://www.bestwestern.com"
+  },
+  "w290648247": {
+    "name": "Holiday Inn Miami Beach-Oceanfront",
+    "use": "hotel",
+    "website": "https://www.ihg.com/holidayinn/hotels/us/en/miami-beach/miamb/hoteldetail"
+  },
+  "w296949744": {
+    "name": "Miami Beach City Hall",
+    "use": "office"
+  },
+  "w296949745": {
+    "name": "Municipal Garage No. 7",
+    "height": 17.6,
+    "use": "parking"
+  },
+  "w297279370": {
+    "name": "Everglades Building",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w297682281": {
+    "name": "17th Street Parking Garage (G5)",
+    "use": "parking",
+    "website": "https://www.miamibeachfl.gov/city-hall/parking/parking-garages-lot-locations/"
+  },
+  "w297682282": {
+    "name": "1111 Lincoln Road Garage",
+    "height": 27.8,
+    "year": "2010",
+    "architect": "Herzog & de Meuron",
+    "use": "parking",
+    "website": "https://www.premiumparking.com/P2562"
+  },
+  "w297682367": {
+    "name": "Regal Cinema",
+    "use": "commercial",
+    "website": "https://www.regmovies.com/Theatres/Theatre-Folder/Regal-South-Beach-Stadium-18-IMAX-1462",
+    "wikidata": "Q42421762"
+  },
+  "w301241459": {
+    "name": "Ross"
+  },
+  "w301712972": {
+    "name": "Hotel Victor",
+    "use": "hotel",
+    "website": "https://hotelvictorsouthbeach.com/",
+    "wikidata": "Q116234772"
+  },
+  "w301906634": {
+    "name": "Continuum on South Beach I",
+    "height": 149.1,
+    "use": "apartments",
+    "website": "https://continuumsouthbeach.org/",
+    "wikidata": "Q2995687"
+  },
+  "w301920897": {
+    "name": "Continuum at South Beach II",
+    "height": 130,
+    "use": "apartments",
+    "website": "https://continuumsouthbeach.org"
+  },
+  "w309222591": {
+    "name": "Soho Beach House",
+    "use": "hotel",
+    "website": "https://www.sohohouse.com/en-us/houses/soho-beach-house"
+  },
+  "w314353452": {
+    "name": "The Lincoln",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w319274844": {
+    "name": "Lincoln Center Parking",
+    "use": "garage"
+  },
+  "w319424911": {
+    "name": "7th Street Parking Garage (G1)",
+    "use": "garage",
+    "website": "https://www.miamibeachfl.gov/city-hall/parking/parking-garages-lot-locations/"
+  },
+  "w319437953": {
+    "name": "Miami Beach Parking Garage (G6)",
+    "use": "garage"
+  },
+  "w319446163": {
+    "name": "Finker-Frenkel Energy Center",
+    "use": "hospital"
+  },
+  "w319446164": {
+    "name": "Comprehensive Cancer Center",
+    "use": "hospital"
+  },
+  "w319446722": {
+    "name": "Donald L. Golden Family Medical Building",
+    "height": 21,
+    "use": "hospital"
+  },
+  "w319446724": {
+    "name": "Samuel L. Jacobson Healthcare Center",
+    "use": "hospital"
+  },
+  "w319676189": {
+    "name": "Walgreens",
+    "website": "https://www.walgreens.com/locator/walgreens-501+collins+ave-miami+beach-fl-33139/id=12463"
+  },
+  "w319676190": {
+    "name": "Ithaca of South Beach Hotel",
+    "use": "hotel"
+  },
+  "w321579394": {
+    "name": "Helen Mar Condominium",
+    "use": "apartments"
+  },
+  "w321579397": {
+    "name": "The Mantell Plaza",
+    "use": "hotel"
+  },
+  "w337802107": {
+    "name": "Burger King",
+    "use": "retail",
+    "website": "https://www.bk.com/store-locator/store/restaurant_11071"
+  },
+  "w337803266": {
+    "name": "The Betsy South Beach",
+    "use": "hotel",
+    "website": "https://www.thebetsyhotel.com/",
+    "wikidata": "Q111393202"
+  },
+  "w350186351": {
+    "name": "Vendome",
+    "use": "commercial"
+  },
+  "w350186361": {
+    "name": "Game Changer",
+    "use": "commercial"
+  },
+  "w350186367": {
+    "name": "South Beach Boxing",
+    "use": "commercial"
+  },
+  "w378875448": {
+    "name": "40th Street Substation"
+  },
+  "w379999522": {
+    "name": "Posh South Beach Hostel",
+    "use": "hostel",
+    "website": "http://www.poshsouthbeach.com",
+    "wikidata": "Q111121451"
+  },
+  "w380002543": {
+    "name": "Metropole South Beach",
+    "use": "hotel",
+    "website": "https://metropolesouthbeach.com/"
+  },
+  "w380002771": {
+    "name": "Sunbrite Apartments",
+    "use": "hotel",
+    "website": "https://www.sunbriteapartments.com/"
+  },
+  "w380002882": {
+    "name": "Lincoln Arms Suites",
+    "use": "hotel",
+    "website": "https://lincolnarmssuites.com/"
+  },
+  "w380005155": {
+    "name": "Hotel Croydon",
+    "use": "hotel",
+    "website": "https://www.hotelcroydonmiamibeach.com/",
+    "wikidata": "Q111393162"
+  },
+  "w380005809": {
+    "name": "Sapphire South Beach Hotel",
+    "use": "hotel",
+    "website": "http://www.sapphiresouthbeach.com"
+  },
+  "w380861898": {
+    "name": "Avalon Hotel",
+    "use": "hotel",
+    "website": "https://www.avalonhotel.com/default-en.html",
+    "wikidata": "Q116263988"
+  },
+  "w380861901": {
+    "name": "Beacon Hotel",
+    "height": 17.6,
+    "use": "hotel",
+    "website": "https://www.beaconsouthbeach.com/",
+    "wikidata": "Q111393217"
+  },
+  "w380861902": {
+    "name": "Boulevard Hotel",
+    "use": "hotel",
+    "website": "http://boulevardhotelsouthbeach.com/",
+    "wikidata": "Q118744786"
+  },
+  "w380861903": {
+    "name": "Cardozo Hotel South Beach",
+    "use": "hotel",
+    "website": "https://www.cardozohotel.com/"
+  },
+  "w380861904": {
+    "name": "Casa Grande Suite Hotel",
+    "use": "hotel",
+    "website": "https://www.casagrandesuitehotel.com/"
+  },
+  "w380861905": {
+    "name": "Penguin Hotel",
+    "use": "hotel",
+    "website": "http://www.crescentsuites.com/"
+  },
+  "w380861906": {
+    "name": "Marriott Vacation Club Pulse, South Beach",
+    "use": "hotel",
+    "website": "http://www.edgewatersouthbeach.com/"
+  },
+  "w380861908": {
+    "name": "Forte Dei Marmi",
+    "use": "restaurant",
+    "website": "fdmmiami.com"
+  },
+  "w380861912": {
+    "name": "CVS Pharmacy",
+    "website": "https://www.cvs.com/store-locator/miami-beach-fl-pharmacies/728-ocean-dr-miami-beach-fl-33139/storeid=10969"
+  },
+  "w380861913": {
+    "name": "McAlpin Hotel",
+    "use": "hotel"
+  },
+  "w380861916": {
+    "name": "Ocean Five Hotel",
+    "use": "hotel",
+    "website": "https://www.oceanfive.com/"
+  },
+  "w380861917": {
+    "name": "Pelican Hotel",
+    "height": 19.7,
+    "use": "hotel",
+    "website": "https://pelicanhotel.com/"
+  },
+  "w380861919": {
+    "name": "Beach Park Hotel",
+    "use": "hotel",
+    "website": "https://www.beachparkmiami.com/",
+    "wikidata": "Q124213896"
+  },
+  "w380861924": {
+    "name": "News Cafe",
+    "year": "1988",
+    "use": "cafe",
+    "website": "https://newscafesouthbeach.com/"
+  },
+  "w380861927": {
+    "name": "Leslie Hotel",
+    "use": "hotel",
+    "website": "https://www.lesliehotel.com/",
+    "wikidata": "Q111393209"
+  },
+  "w380861934": {
+    "name": "Crescent Hotel",
+    "use": "hotel"
+  },
+  "w380861935": {
+    "name": "Ocean Plaza Hotel",
+    "use": "hotel"
+  },
+  "w380861937": {
+    "name": "Shore Park Hotel",
+    "use": "hotel"
+  },
+  "w380861939": {
+    "name": "Waldorf Towers Hotel",
+    "use": "hotel",
+    "website": "https://www.waldorftowersmiami.com/",
+    "wikidata": "Q111393215"
+  },
+  "w380861941": {
+    "name": "Starlite Hotel",
+    "use": "hotel",
+    "website": "https://www.starlitehotel.com/",
+    "wikidata": "Q118592011"
+  },
+  "w380861943": {
+    "name": "The Barbizon",
+    "use": "hotel",
+    "website": "http://www.floridasouthbeachrentals.com/",
+    "wikidata": "Q118383575"
+  },
+  "w380861944": {
+    "name": "The Carlyle",
+    "use": "hotel",
+    "website": "https://www.carlyleoceandrive.com/",
+    "wikidata": "Q116250307"
+  },
+  "w380861945": {
+    "name": "The Century Hotel",
+    "use": "hotel",
+    "website": "https://www.centurymiamibeach.com/",
+    "wikidata": "Q118744983"
+  },
+  "w380861949": {
+    "name": "The Fritz Hotel",
+    "use": "hotel",
+    "website": "http://www.thefritzhotel.com/"
+  },
+  "w380861954": {
+    "name": "Eurostars Winter Haven",
+    "use": "hotel",
+    "website": "https://www.eurostarshotels.co.uk/eurostars-winter-haven.html",
+    "wikidata": "Q111393204"
+  },
+  "w380875533": {
+    "name": "The Villa Casa Casuarina",
+    "use": "hotel",
+    "website": "https://vmmiamibeach.com/",
+    "wikidata": "Q17514835"
+  },
+  "w380875534": {
+    "name": "Congress Hotel South Beach",
+    "use": "hotel",
+    "website": "https://www.congresshotelsouthbeach.com/",
+    "wikidata": "Q116671793"
+  },
+  "w380875536": {
+    "name": "Art Deco Welcome Center",
+    "use": "information",
+    "wikidata": "Q137479978"
+  },
+  "w380875537": {
+    "name": "Versace Mansion",
+    "height": 10.8,
+    "website": "https://vmmiamibeach.com/"
+  },
+  "w380875540": {
+    "name": "Edison Hotel",
+    "use": "hotel",
+    "website": "http://edisonhotelsouthbeach.com/",
+    "wikidata": "Q116671830"
+  },
+  "w380875541": {
+    "name": "Hotel Breakwater South Beach",
+    "use": "hotel",
+    "website": "http://breakwaterhotelsouthbeach.com/",
+    "wikidata": "Q67178780"
+  },
+  "w381111094": {
+    "name": "Tropics Hotel",
+    "use": "hotel",
+    "website": "https://www.atminehospitality.com/"
+  },
+  "w381111095": {
+    "name": "World Erotic Art Museum",
+    "use": "museum",
+    "website": "https://www.weammuseum.com",
+    "wikidata": "Q8035684"
+  },
+  "w381111098": {
+    "name": "16th and Collins",
+    "height": 24.4,
+    "use": "garages"
+  },
+  "w381111124": {
+    "name": "Pineapple Beach Resort"
+  },
+  "w381111129": {
+    "name": "Signature Market"
+  },
+  "w381111139": {
+    "name": "Henrosa Hotel",
+    "height": 14,
+    "use": "hotel",
+    "website": "https://www.henrosahotel.com/"
+  },
+  "w381111140": {
+    "name": "Beach Plaza Hotel",
+    "use": "hotel",
+    "website": "https://www.beachplazahotel.com/"
+  },
+  "w381126191": {
+    "name": "Dorset Hotel",
+    "use": "hotel"
+  },
+  "w381126193": {
+    "name": "Greystone Hotel",
+    "height": 14.2,
+    "wikidata": "Q117046484"
+  },
+  "w381126194": {
+    "name": "Prime Hotel Claremont",
+    "use": "hotel",
+    "website": "http://www.relaispatrizi.com/"
+  },
+  "w381126195": {
+    "name": "The Redbury South Beach",
+    "use": "hotel",
+    "website": "https://theredbury.com/southbeach/",
+    "wikidata": "Q111393177"
+  },
+  "w396472117": {
+    "name": "Sunset Harbour Shops"
+  },
+  "w396475617": {
+    "name": "The Tire Choice"
+  },
+  "w396475618": {
+    "name": "Alton Road Animal Hospital",
+    "use": "veterinary"
+  },
+  "w396477133": {
+    "name": "Social Security Administration",
+    "use": "government",
+    "website": "https://www.ssa.gov/"
+  },
+  "w396477134": {
+    "name": "Office Depot",
+    "website": "https://www.officedepot.com/storelocator/fl/miami-beach/office-depot-2294"
+  },
+  "w396823493": {
+    "name": "Gary Hennes Realty",
+    "height": 4
+  },
+  "w397472138": {
+    "name": "Sheridan Center",
+    "use": "commercial"
+  },
+  "w397665081": {
+    "name": "Nike",
+    "height": 10.8
+  },
+  "w399290051": {
+    "name": "Charter Club On Biscayne Bay",
+    "height": 79,
+    "use": "residential"
+  },
+  "w411892062": {
+    "name": "The Setai Miami Beach",
+    "use": "hotel",
+    "website": "https://www.thesetaihotel.com/",
+    "wikidata": "Q111516075"
+  },
+  "w419742855": {
+    "name": "Blue on the Bay",
+    "height": 17.6,
+    "use": "apartments",
+    "website": "https://www.miamiresidence.com/edgewater/blue-on-the-bay.htm",
+    "wikidata": "Q2907265"
+  },
+  "w419830507": {
+    "name": "Truist",
+    "use": "bank",
+    "website": "https://www.truist.com/branch/fl/miami-beach/33140/901-arthur-godfrey-rd"
+  },
+  "w419830513": {
+    "name": "Shaare Ezra Sephardic Congregation",
+    "use": "place_of_worship"
+  },
+  "w419830516": {
+    "name": "Giller Building",
+    "use": "office"
+  },
+  "w419830517": {
+    "name": "3D Dental",
+    "use": "dentist"
+  },
+  "w433295428": {
+    "name": "Fratelli La Bufala",
+    "use": "restaurant"
+  },
+  "w433295469": {
+    "name": "Geneva Hotel",
+    "use": "hotel"
+  },
+  "w433295494": {
+    "name": "Parisian Hotel",
+    "height": 13,
+    "use": "hotel"
+  },
+  "w433295502": {
+    "wikidata": "Q7721082"
+  },
+  "w433295731": {
+    "name": "Villa Paradiso Apartment Hotel",
+    "use": "hotel"
+  },
+  "w435234136": {
+    "name": "Pine Tree Gardens Inn",
+    "height": 8.8,
+    "use": "hotel"
+  },
+  "w435236351": {
+    "name": "Iberostar Waves",
+    "height": 11.7,
+    "use": "hotel",
+    "website": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-miami-beach/",
+    "wikidata": "Q135525868"
+  },
+  "w435236726": {
+    "name": "Prince Michael",
+    "height": 19.9,
+    "use": "apartments"
+  },
+  "w435236734": {
+    "name": "Sherbrooke All Suites Hotel",
+    "height": 16.3,
+    "use": "hotel"
+  },
+  "w435237380": {
+    "name": "Harrison Hotel",
+    "height": 9.5,
+    "use": "hotel"
+  },
+  "w435237864": {
+    "name": "Hotel Astor",
+    "height": 16.1,
+    "use": "hotel",
+    "website": "https://www.roami.com/destinations/miami-beach/68bd45d4846c200042b3f4f0?",
+    "wikidata": "Q124287360"
+  },
+  "w435237879": {
+    "name": "Club Atlantis Condominium",
+    "height": 73,
+    "use": "apartments"
+  },
+  "w435238971": {
+    "name": "Temple Emanu-El",
+    "height": 32.2,
+    "use": "temple",
+    "wikidata": "Q7698521"
+  },
+  "w435374454": {
+    "name": "Hotel Continental Miami Beach, Tapestry Collection by Hilton",
+    "height": 25.9,
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miacahx-hampton-miami-beach-mid-beach/"
+  },
+  "w435376300": {
+    "name": "Rivera Hotel Apartments",
+    "height": 19.6,
+    "use": "hotel"
+  },
+  "w435377273": {
+    "name": "Mercy Tower 2",
+    "height": 19.7
+  },
+  "w435378208": {
+    "name": "York Towers",
+    "height": 13.8,
+    "use": "apartments"
+  },
+  "w435379565": {
+    "name": "Hotel Belleza",
+    "height": 23.7,
+    "use": "hotel",
+    "website": "https://www.bellezahotel.com/"
+  },
+  "w435386310": {
+    "name": "SoBe You Bed And Breakfast",
+    "height": 8.9,
+    "use": "guest_house"
+  },
+  "w435386399": {
+    "name": "Comfort Station CS2",
+    "height": 8.8
+  },
+  "w435386869": {
+    "name": "The Palms Hotel & Spa",
+    "height": 7.4,
+    "use": "hotel",
+    "website": "https://www.thepalmshotel.com/",
+    "wikidata": "Q111393165"
+  },
+  "w435388022": {
+    "name": "Absolut Lofts",
+    "height": 17.9,
+    "use": "apartments"
+  },
+  "w435389172": {
+    "name": "Villa Italia South Beach Miami",
+    "height": 13.7,
+    "use": "hotel"
+  },
+  "w435389637": {
+    "name": "Stubborn Seed",
+    "height": 9.9,
+    "use": "restaurant",
+    "wikidata": "Q121113886"
+  },
+  "w435390637": {
+    "name": "Royal Club Condominium",
+    "height": 51.9,
+    "use": "apartments"
+  },
+  "w435391101": {
+    "name": "The Ritz-Carlton Residences, Miami Beach",
+    "height": 33.7,
+    "website": "https://theresidencesmiamibeach.com/"
+  },
+  "w435513518": {
+    "name": "Macy's",
+    "height": 21.4,
+    "website": "https://www.macys.com/stores/fl/miamibeach/south-beach_773.html"
+  },
+  "w435517160": {
+    "name": "La Côte",
+    "height": 11,
+    "use": "restaurant"
+  },
+  "w435519287": {
+    "name": "Orange - Hotel Suites",
+    "height": 10.4,
+    "use": "hotel"
+  },
+  "w435519612": {
+    "name": "Ascher Building",
+    "height": 15
+  },
+  "w435531573": {
+    "name": "Halegua Family Building",
+    "height": 16.1
+  },
+  "w435531614": {
+    "name": "Miami Women's Club",
+    "height": 23.5,
+    "wikidata": "Q11692364"
+  },
+  "w435532156": {
+    "name": "Kasa Impala",
+    "height": 17.7,
+    "use": "hotel",
+    "website": "https://kasa.com/properties/kasa-impala-miami-beach"
+  },
+  "w435532410": {
+    "name": "Vendome Place",
+    "height": 35.9,
+    "use": "apartments"
+  },
+  "w435532573": {
+    "name": "Notebook Hotel",
+    "height": 11.6,
+    "use": "hotel",
+    "website": "http://www.notebookmiamibeach.com/"
+  },
+  "w435536547": {
+    "name": "Freehand Miami",
+    "height": 15.8,
+    "use": "hotel",
+    "website": "https://freehandhotels.com/miami/",
+    "wikidata": "Q111121445"
+  },
+  "w435539003": {
+    "name": "Palihouse Miami Beach",
+    "height": 20.1,
+    "use": "hotel",
+    "wikidata": "Q111887630"
+  },
+  "w435540119": {
+    "name": "Abbey Hotel",
+    "height": 20.5,
+    "use": "hotel"
+  },
+  "w435540431": {
+    "name": "L Hotel Miami Beach",
+    "height": 11.8,
+    "use": "hotel"
+  },
+  "w435541615": {
+    "name": "Shell",
+    "height": 8,
+    "use": "fuel"
+  },
+  "w435541652": {
+    "height": 12.6,
+    "wikidata": "Q7768354"
+  },
+  "w435541690": {
+    "name": "Jurny suites Miami Beach",
+    "height": 12.8,
+    "use": "hotel"
+  },
+  "w435567152": {
+    "name": "Miami City Ballet - Official Site",
+    "height": 16.4
+  },
+  "w435567295": {
+    "name": "Casa Faena",
+    "height": 19.5,
+    "use": "hotel",
+    "wikidata": "Q56426582"
+  },
+  "w435567733": {
+    "name": "South Shore Community Center",
+    "height": 11.2,
+    "use": "community_centre"
+  },
+  "w435567770": {
+    "name": "Tropico",
+    "height": 14.6
+  },
+  "w435568127": {
+    "name": "Life House, South of Fifth",
+    "height": 10.7,
+    "use": "hotel",
+    "website": "https://www.atminehospitality.com/"
+  },
+  "w435568881": {
+    "name": "The Cove Hotel by Renzzi",
+    "height": 12,
+    "use": "hotel",
+    "website": "https://thecovebyrenzzi.com/book-now/"
+  },
+  "w435568987": {
+    "name": "Kenmore Village Hotel",
+    "height": 18.6,
+    "use": "hotel",
+    "website": "https://www.kenmorevillagehotel.com/",
+    "wikidata": "Q119703950"
+  },
+  "w435569168": {
+    "name": "Marathon",
+    "height": 7.8,
+    "use": "fuel"
+  },
+  "w435575285": {
+    "name": "The Goodtime Hotel",
+    "height": 11.6,
+    "use": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miasx-the-goodtime-hotel-miami-beach-a-tribute-portfolio-hotel/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+    "wikidata": "Q111887635"
+  },
+  "w435575298": {
+    "name": "Liberty Park Hotel - South Beach",
+    "height": 11.8,
+    "use": "hotel",
+    "website": "https://www.libertyparkhotel.com/"
+  },
+  "w435576127": {
+    "name": "Courtyard Apartments Part of the Oasis Casita Collection",
+    "height": 10.3,
+    "use": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/courtyard-apartments/"
+  },
+  "w435577249": {
+    "name": "The Sands at South Beach Care Center",
+    "height": 16.4,
+    "website": "https://onyxcares.com/"
+  },
+  "w435577305": {
+    "name": "Jasmine Condo",
+    "height": 12.3,
+    "use": "apartments"
+  },
+  "w435577870": {
+    "name": "Ocean Place",
+    "height": 33.3,
+    "use": "hotel"
+  },
+  "w435577886": {
+    "name": "Trinity Cathedral",
+    "height": 28.3,
+    "use": "cathedral"
+  },
+  "w435578344": {
+    "name": "The Tony Hotel South Beach",
+    "height": 19.1,
+    "use": "hotel",
+    "website": "https://www.thetonyhotel.com/"
+  },
+  "w435578688": {
+    "name": "Renzzi On The Beach",
+    "height": 13.1,
+    "use": "hotel",
+    "website": "https://renzzionthebeach.com"
+  },
+  "w435583521": {
+    "name": "Haddon Hall Hotel",
+    "height": 23.5,
+    "use": "hotel"
+  },
+  "w435584891": {
+    "name": "Comfort Station CS1",
+    "height": 9.3
+  },
+  "w435585345": {
+    "name": "Lincoln Place",
+    "height": 40.1,
+    "use": "commercial"
+  },
+  "w435585435": {
+    "name": "Armitage Place No 1A Condo",
+    "height": 17.8,
+    "use": "apartments"
+  },
+  "w435585833": {
+    "name": "Casa Gaby Apartments Part of the Oasis Casita Collection",
+    "height": 9.5,
+    "use": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/casa-gaby-apartments/"
+  },
+  "w435585959": {
+    "name": "Fountainhead Condominium Association",
+    "height": 15.3,
+    "use": "association"
+  },
+  "w435587482": {
+    "name": "Blue Moon Hotel",
+    "height": 19.1,
+    "use": "hotel",
+    "wikidata": "Q111393213"
+  },
+  "w435587753": {
+    "name": "The Colony Hotel",
+    "height": 16.1,
+    "use": "hotel",
+    "website": "https://colonymiami.com/",
+    "wikidata": "Q116618411"
+  },
+  "w435587813": {
+    "name": "Saxo Apartments",
+    "height": 30.5,
+    "use": "apartments"
+  },
+  "w435587921": {
+    "name": "Saint Patrick's Preschool",
+    "height": 11.9,
+    "use": "school"
+  },
+  "w435587986": {
+    "name": "Riviera Condominium",
+    "height": 53.5,
+    "use": "apartments"
+  },
+  "w435728599": {
+    "name": "Miami-Dade Public Library, Miami Beach Regional",
+    "height": 16.6,
+    "use": "library",
+    "website": "https://mdpls.org/branch-miami-beach-regional",
+    "wikidata": "Q6827243"
+  },
+  "w435730025": {
+    "name": "Hotel Rendale Miami Beach",
+    "height": 27.8,
+    "use": "hotel",
+    "website": "https://www.hotelrendalemiamibeach.com/"
+  },
+  "w435730542": {
+    "name": "Triton Tower Condominium",
+    "height": 55.3,
+    "use": "apartments"
+  },
+  "w435731256": {
+    "name": "Casa Victoria Orchid Hotel",
+    "height": 13,
+    "use": "hotel"
+  },
+  "w435731596": {
+    "name": "Cadet Hotel",
+    "height": 10.4,
+    "use": "hotel",
+    "wikidata": "Q111393181"
+  },
+  "w435731605": {
+    "name": "Jewish Museum of Florida",
+    "height": 13.5,
+    "use": "museum",
+    "website": "https://jmof.fiu.edu/",
+    "wikidata": "Q3178486"
+  },
+  "w435731892": {
+    "name": "Miami Beach Woman's Club",
+    "use": "events_venue"
+  },
+  "w435732222": {
+    "name": "Council Towers North",
+    "height": 46.5,
+    "use": "apartments"
+  },
+  "w435732506": {
+    "name": "UltraShape Spa",
+    "height": 7.8,
+    "use": "retail"
+  },
+  "w435732802": {
+    "name": "Lake Beach Club",
+    "height": 19.2,
+    "use": "apartments"
+  },
+  "w435733091": {
+    "name": "Mercy Tower 1",
+    "height": 14.3,
+    "use": "apartments"
+  },
+  "w435733155": {
+    "name": "Iberostar Waves Berkeley Shore",
+    "height": 14,
+    "use": "hotel",
+    "website": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-berkeley-shore/",
+    "wikidata": "Q111393190"
+  },
+  "w435736715": {
+    "name": "The Ocean Grill (At The Setai, Miami Beach)",
+    "height": 8.2,
+    "use": "restaurant",
+    "website": "https://www.thesetaihotels.com/en-us/hotels/miami-beach/dining#ocean-grill-section"
+  },
+  "w435736848": {
+    "name": "Crowne Plaza South Beach - Z Ocean Hotel",
+    "height": 18.4,
+    "use": "hotel"
+  },
+  "w435737396": {
+    "name": "Lorraine Hotel",
+    "height": 13.5,
+    "use": "hotel",
+    "website": "https://lorrainehotel.con"
+  },
+  "w435739223": {
+    "name": "Portugal Towers",
+    "height": 44.4,
+    "use": "apartments"
+  },
+  "w435740177": {
+    "name": "Hispaniola Apartments Part of the Oasis Casita Collection",
+    "height": 9.8,
+    "use": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/hispaniola-apartments/"
+  },
+  "w435740245": {
+    "name": "Council Towers South",
+    "height": 44,
+    "use": "apartments"
+  },
+  "w435740324": {
+    "name": "Faena Bazaar",
+    "height": 11.4,
+    "website": "https://www.faena.com/miami-beach/things-to-do/faena-bazaar"
+  },
+  "w435747736": {
+    "name": "Essex House Hotel",
+    "height": 16.7,
+    "use": "hotel",
+    "wikidata": "Q111393212"
+  },
+  "w435748190": {
+    "name": "Hotel Ocean",
+    "height": 12.1,
+    "use": "hotel"
+  },
+  "w435748748": {
+    "name": "Ocean Front Plaza",
+    "height": 55.7,
+    "use": "apartments"
+  },
+  "w435805398": {
+    "name": "Dorchester Miami Beach Hotel & Suites",
+    "height": 15.7,
+    "use": "hotel"
+  },
+  "w435805729": {
+    "name": "Pestana Miami South Beach",
+    "height": 13.5,
+    "use": "hotel"
+  },
+  "w435807291": {
+    "name": "Beth Israel Congregation",
+    "height": 11,
+    "use": "place_of_worship",
+    "website": "https://www.bethisraelmiami.org/"
+  },
+  "w435807813": {
+    "name": "Crowne Plaza South Beach - Z Ocean Hotel",
+    "height": 24.8,
+    "use": "hotel"
+  },
+  "w435808942": {
+    "name": "Armani Exchange",
+    "height": 11.8
+  },
+  "w435809108": {
+    "name": "COMO Metropolitan Miami Beach",
+    "height": 39.6,
+    "use": "hotel"
+  },
+  "w435809523": {
+    "name": "Armitage Condo",
+    "height": 18.1,
+    "use": "apartments"
+  },
+  "w435810651": {
+    "name": "Ocean Spray Hotel",
+    "height": 32.5,
+    "use": "hotel",
+    "wikidata": "Q277064"
+  },
+  "w435810756": {
+    "name": "Red South Beach Hotel",
+    "height": 29.5,
+    "use": "hotel",
+    "wikidata": "Q111393164"
+  },
+  "w435845018": {
+    "name": "Exxon",
+    "height": 7.1,
+    "use": "fuel"
+  },
+  "w435845136": {
+    "name": "Aqua Hotel Miami Beach",
+    "height": 17.5,
+    "use": "hotel",
+    "website": "https://www.aquamiami.com/"
+  },
+  "w435845922": {
+    "name": "1818 Meridian House",
+    "height": 8,
+    "use": "hotel"
+  },
+  "w435845981": {
+    "name": "Band Shell",
+    "height": 9.7
+  },
+  "w435847457": {
+    "name": "Fairview Condominium",
+    "height": 17.5,
+    "use": "apartments"
+  },
+  "w435879990": {
+    "name": "Harrison Hotel",
+    "height": 11.5,
+    "use": "hotel",
+    "wikidata": "Q124287491"
+  },
+  "w435881982": {
+    "name": "Queen Miami Beach",
+    "height": 21.4,
+    "year": "1935",
+    "architect": "Henry Hohauser",
+    "website": "https://www.queenmiamibeach.com"
+  },
+  "w435882554": {
+    "name": "Radisson Hotel Miami Beach",
+    "height": 39.2,
+    "use": "hotel",
+    "website": "https://www.choicehotels.com/florida/miami-beach/radisson-hotels/fl518"
+  },
+  "w435882584": {
+    "name": "Beds & Drinks",
+    "height": 11.5,
+    "use": "hotel",
+    "wikidata": "Q111121443"
+  },
+  "w435883103": {
+    "name": "Circa 39 Miami Beach by IHG",
+    "height": 14,
+    "use": "hotel",
+    "website": "https://www.ihg.com/spnd/hotels/us/en/miami-beach/miavi/hoteldetail"
+  },
+  "w435883801": {
+    "name": "Hotel Riu Plaza Miami Beach",
+    "height": 40.2,
+    "use": "hotel",
+    "website": "https://www.riu.com/en/hotel/usa/miami-beach/hotel-riu-plaza-miami-beach/",
+    "wikidata": "Q136503767"
+  },
+  "w435884090": {
+    "name": "Bayview Tower",
+    "height": 35.8,
+    "use": "apartments"
+  },
+  "w435884370": {
+    "name": "Borde Del Agua",
+    "height": 22.4,
+    "use": "apartments"
+  },
+  "w436033838": {
+    "name": "Belerest Apts",
+    "height": 12.5
+  },
+  "w436033915": {
+    "name": "Edwards Apartments",
+    "height": 28.1,
+    "use": "apartments"
+  },
+  "w436034275": {
+    "name": "Sweet Liberty Drinks & Supply",
+    "height": 22,
+    "use": "bar",
+    "website": "https://www.mysweetliberty.com/"
+  },
+  "w436038247": {
+    "name": "Chabad in South Beach",
+    "height": 7.3,
+    "use": "place_of_worship"
+  },
+  "w436039254": {
+    "name": "Waldorf Astoria Miami Beach",
+    "height": 70.4,
+    "use": "hotel",
+    "website": "https://stories.hilton.com/releases/waldorf-astoria-hotels-resorts-to-debut-in-miami-beach",
+    "wikidata": "Q111393174"
+  },
+  "w436039688": {
+    "name": "El Patio Restaurant – Bar Habana – La Terraza Rooftop",
+    "use": "restaurant",
+    "website": "https://elpatio-barhabana.com/"
+  },
+  "w436040636": {
+    "name": "Balit Construction Corporation",
+    "height": 19.4,
+    "use": "commercial"
+  },
+  "w436041675": {
+    "name": "Sunflower Villa",
+    "height": 8.7,
+    "use": "hotel"
+  },
+  "w436106260": {
+    "name": "Citibank",
+    "height": 8.1,
+    "use": "bank"
+  },
+  "w436108166": {
+    "name": "Palazzo Del Mare",
+    "height": 49.3
+  },
+  "w436108380": {
+    "name": "Old City Hall",
+    "height": 42.9,
+    "use": "townhall",
+    "wikidata": "Q124102256"
+  },
+  "w436109883": {
+    "name": "Andaz Miami Beach Resort & Spa",
+    "height": 55.8,
+    "use": "hotel",
+    "website": "https://www.hyatt.com/andaz/en-US/miaob-andaz-miami-beach"
+  },
+  "w436122705": {
+    "name": "Ocean Park",
+    "height": 14.1,
+    "use": "apartments"
+  },
+  "w436123285": {
+    "name": "Faena Hotel",
+    "height": 56.3,
+    "use": "hotel",
+    "website": "https://www.faena.com/miami-beach",
+    "wikidata": "Q7428863"
+  },
+  "w436123529": {
+    "name": "The Galbut Family - Jewish Comunity Center",
+    "height": 16.1,
+    "use": "community_centre",
+    "website": "https://mbjcc.org/"
+  },
+  "w436125222": {
+    "name": "The Hamilton",
+    "height": 92.8,
+    "use": "apartments",
+    "website": "https://www.thehamilton.com/"
+  },
+  "w436125635": {
+    "name": "Venezia Hotel Miami",
+    "height": 13.2,
+    "use": "hotel"
+  },
+  "w436125743": {
+    "name": "Kingdom Hall of Jehovah's Witnesses",
+    "height": 14.4,
+    "use": "place_of_worship",
+    "website": "https://www.jw.org/"
+  },
+  "w436125995": {
+    "name": "Cadillac Hotel & Beach Club",
+    "height": 56.1,
+    "use": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miakc-cadillac-hotel-and-beach-club-autograph-collection/overview/?scid=f2ae0541-1279-4f24-b197-a979c79310b0",
+    "wikidata": "Q2928530"
+  },
+  "w436126942": {
+    "name": "Prime Hotel",
+    "height": 17.4,
+    "use": "hotel"
+  },
+  "w441800751": {
+    "name": "Westgate South Beach",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w447042031": {
+    "name": "Fontainebleau",
+    "year": "1954",
+    "architect": "Morris Lapidus",
+    "use": "hotel",
+    "website": "https://www.fontainebleau.com/miamibeach/wellness/lapis-spa/",
+    "wikidata": "Q1435790"
+  },
+  "w449002308": {
+    "name": "The Wolfsonian - FIU",
+    "use": "museum",
+    "website": "https://wolfsonian.org/",
+    "wikidata": "Q2178180"
+  },
+  "w464464152": {
+    "name": "Garage K",
+    "use": "parking"
+  },
+  "w475940178": {
+    "name": "Yard House",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w475940180": {
+    "name": "The Lincoln Garage",
+    "height": 21,
+    "use": "garages"
+  },
+  "w480391179": {
+    "name": "Palazzo Del Sol"
+  },
+  "w480877634": {
+    "name": "USPS",
+    "height": 8.6,
+    "use": "post_office"
+  },
+  "w480955415": {
+    "name": "Shed B",
+    "height": 22.8
+  },
+  "w480955423": {
+    "name": "Garage C",
+    "height": 24.5,
+    "use": "parking"
+  },
+  "w480955424": {
+    "name": "Miami Children's Museum",
+    "height": 20.5,
+    "use": "museum",
+    "website": "https://www.miamichildrensmuseum.org/",
+    "wikidata": "Q3307878"
+  },
+  "w480955426": {
+    "name": "Petting Barn",
+    "height": 13.2
+  },
+  "w480955428": {
+    "name": "Miami Yacht Club Youth Sailing Foundation",
+    "height": 4.6,
+    "use": "garage"
+  },
+  "w480955442": {
+    "name": "Seaport / Port of Miami Fire Department Station 39",
+    "height": 9.2
+  },
+  "w480955443": {
+    "name": "Garage D",
+    "height": 17.4,
+    "use": "parking"
+  },
+  "w480955447": {
+    "name": "Shed G",
+    "height": 12.8
+  },
+  "w480955451": {
+    "name": "Shed E",
+    "height": 10.7
+  },
+  "w480955460": {
+    "name": "U.S. Coast Guard Station - Miami Beach",
+    "height": 11.1
+  },
+  "w480955466": {
+    "name": "Captain of the Port",
+    "height": 19.5,
+    "website": "https://navcen.uscg.gov/port-status?zone=MIAMI"
+  },
+  "w480955472": {
+    "name": "Comfort Station CS3",
+    "height": 7.6
+  },
+  "w480955473": {
+    "name": "Comfort Station CS4",
+    "height": 7.5
+  },
+  "w480955478": {
+    "name": "Service",
+    "height": 9.6,
+    "use": "industrial"
+  },
+  "w480955479": {
+    "name": "Office",
+    "height": 5.6
+  },
+  "w481296589": {
+    "name": "The Loft Hotel",
+    "height": 7.8,
+    "use": "hotel"
+  },
+  "w481296590": {
+    "name": "Viscay Hotel",
+    "height": 12.4,
+    "use": "hotel",
+    "website": "https://www.viscay.com/"
+  },
+  "w481296592": {
+    "name": "Stardust Hotel",
+    "height": 14.5,
+    "use": "hotel",
+    "wikidata": "Q7601602"
+  },
+  "w481296594": {
+    "name": "Nine20 Collins Apartments By Lowkl",
+    "height": 15,
+    "use": "hotel",
+    "website": "https://lowkl.com/property/nine20-apartments-miami-beach/"
+  },
+  "w481296596": {
+    "name": "Hotel Chelsea",
+    "height": 15.1,
+    "use": "hotel",
+    "website": "https://thehotelchelsea.com/",
+    "wikidata": "Q132797284"
+  },
+  "w481648934": {
+    "name": "ICON at South Beach",
+    "use": "apartments"
+  },
+  "w481648944": {
+    "name": "Estiatorio Milos Miami",
+    "height": 20,
+    "use": "restaurant",
+    "website": "https://www.estiatoriomilos.com/location/miami/"
+  },
+  "w481651652": {
+    "name": "Prime Private",
+    "height": 8.1,
+    "use": "restaurant",
+    "website": "https://mylesrestaurantgroup.com/book-miami-beach-private-event-venue/"
+  },
+  "w483322279": {
+    "name": "Bass Museum of Art",
+    "height": 16.4,
+    "use": "museum",
+    "website": "https://thebass.org/",
+    "wikidata": "Q4867942"
+  },
+  "w483323074": {
+    "name": "KAYAK Miami Beach",
+    "height": 15.6,
+    "use": "hotel",
+    "wikidata": "Q111887632"
+  },
+  "w483323075": {
+    "name": "Ansonia Hotel South Beach",
+    "height": 10,
+    "use": "hotel"
+  },
+  "w554350981": {
+    "name": "Scott Rakow Youth Center"
+  },
+  "w560720741": {
+    "name": "McAllister Spa",
+    "height": 4,
+    "use": "retail"
+  },
+  "w560720747": {
+    "name": "WalkInIV",
+    "use": "clinic",
+    "website": "https://WalkInIV.com"
+  },
+  "w564772302": {
+    "name": "Apple Store",
+    "height": 4,
+    "website": "https://www.apple.com/retail/lincolnroad/"
+  },
+  "w564984247": {
+    "name": "Hyatt Centric South Beach Miami",
+    "use": "hotel",
+    "website": "https://www.hyatt.com/thompson-hotels/en-us/miath-thompson-south-beach",
+    "wikidata": "Q111393194"
+  },
+  "w564984251": {
+    "name": "Lincoln Building",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w564987068": {
+    "name": "Lincoln-Drexel Building",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w564987071": {
+    "name": "Public Parking",
+    "use": "garages"
+  },
+  "w567439901": {
+    "name": "Candy Colored Lifeguard Tower",
+    "use": "lifeguard_tower"
+  },
+  "w567457236": {
+    "name": "Hilton Garden Inn Miami South Beach",
+    "height": 21,
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/miasbgi-hilton-garden-inn-miami-south-beach/"
+  },
+  "w567675306": {
+    "name": "Bentley South Beach",
+    "use": "hotel",
+    "website": "https://thebentleyhotel.com/",
+    "wikidata": "Q111887649"
+  },
+  "w586107955": {
+    "name": "Residence Inn Miami Beach South Beach",
+    "height": 17.6,
+    "use": "hotel",
+    "website": "https://www.marriott.com/hotel-info/miach-residence-inn-miami-beach-south-beach/experience-miami/ssunhb3/home-page.mi"
+  },
+  "w587787077": {
+    "height": 12.8,
+    "year": "2010",
+    "architect": "Herzog & de Meuron"
+  },
+  "w589360337": {
+    "name": "Colony Theatre / Miami New Drama",
+    "use": "theatre",
+    "website": "https://www.colonytheatremiamibeach.com/",
+    "wikidata": "Q42421694"
+  },
+  "w589547448": {
+    "name": "Marshalls",
+    "height": 10.8,
+    "website": "https://www.marshalls.com/us/store/stores/Miami-Beach-FL-33139/1343/aboutstore"
+  },
+  "w589549224": {
+    "name": "Meridian Center",
+    "height": 13.1,
+    "use": "commercial"
+  },
+  "w589663852": {
+    "name": "McDonald's",
+    "use": "fast_food",
+    "website": "https://www.mcdonalds.com/us/en-us/location/14372.html"
+  },
+  "w590909927": {
+    "name": "Nautilus Sonesta Miami Beach",
+    "use": "hotel",
+    "website": "https://www.sonesta.com/nautilus-sonesta-miami-beach"
+  },
+  "w590909936": {
+    "name": "Shore Club Private Collection",
+    "use": "apartment",
+    "website": "https://www.scprivatecollection.com"
+  },
+  "w591571018": {
+    "name": "Showfields",
+    "height": 7.4
+  },
+  "w594907393": {
+    "name": "Faena Art",
+    "height": 21,
+    "use": "arts_centre",
+    "website": "https://www.faenaart.org/program/project-room"
+  },
+  "w602149049": {
+    "name": "Faena House",
+    "height": 61.8,
+    "use": "apartments"
+  },
+  "w617933038": {
+    "name": "Mare Azur Design District Luxury Apartments",
+    "use": "apartments"
+  },
+  "w639617563": {
+    "name": "Faena Forum",
+    "use": "events_venue",
+    "website": "https://www.faena.com/miami-beach/gather/venues/faena-forum"
+  },
+  "w640170845": {
+    "name": "L’Etoile Apartments Part of the Oasis Casita Collection",
+    "use": "hotel",
+    "website": "https://www.oasiscasitacollection.com/resorts/miami-beach/oasis/letoile-apartments/"
+  },
+  "w640953799": {
+    "name": "The Kent Hotel",
+    "height": 14.3,
+    "use": "hotel",
+    "wikidata": "Q124102123"
+  },
+  "w640953825": {
+    "name": "Walgreens",
+    "website": "https://www.walgreens.com/locator/walgreens-1400+collins+ave-miami+beach-fl-33139/id=13162"
+  },
+  "w640953833": {
+    "name": "El Paseo Hotel",
+    "height": 12.4,
+    "use": "hotel",
+    "website": "https://kasa.com/properties/kasa-el-paseo-miami-beach?propertyType=&petsAllowed=&parking&bedCount=1&bedroomCount=0&bathroomCount=1&amenities=&adultGuestCount=1&childGuestCount=0&infantGuestCount=0&travelingForBusiness=false",
+    "wikidata": "Q111393198"
+  },
+  "w640954025": {
+    "name": "Royal Hotel South Beach",
+    "height": 16.9,
+    "use": "hotel"
+  },
+  "w643553505": {
+    "name": "Gran Paraiso",
+    "height": 187.6,
+    "use": "apartments",
+    "website": "https://www.granparaiso.com/"
+  },
+  "w643553506": {
+    "name": "Paraiso Bay",
+    "height": 184.2,
+    "use": "apartments",
+    "website": "https://www.paraisobay.net/"
+  },
+  "w643553509": {
+    "name": "Amara at Paraiso",
+    "use": "restaurant",
+    "website": "https://amaraatparaiso.com/"
+  },
+  "w643553511": {
+    "name": "One Paraiso",
+    "height": 180.8,
+    "use": "apartments"
+  },
+  "w646126751": {
+    "name": "Abae Hotel",
+    "height": 21,
+    "use": "hotel",
+    "website": "https://www.abaehotel.com/"
+  },
+  "w672180622": {
+    "name": "AC Hotel by Marriott Miami Beach",
+    "height": 24.4,
+    "use": "hotel",
+    "wikidata": "Q111393167"
+  },
+  "w672180628": {
+    "name": "The Miami Beach EDITION",
+    "height": 10.8,
+    "use": "hotel",
+    "wikidata": "Q111393168"
+  },
+  "w676349820": {
+    "name": "Tower 41",
+    "height": 61.8,
+    "use": "apartments"
+  },
+  "w688392280": {
+    "name": "Clevelander South Beach Hotel and Bar",
+    "use": "hotel",
+    "website": "https://www.clevelander.com/",
+    "wikidata": "Q111393214"
+  },
+  "w763447699": {
+    "name": "Cuban Hebrew Congregation of Miami",
+    "height": 17,
+    "year": "1961",
+    "use": "place_of_worship",
+    "wikidata": "Q5192020"
+  },
+  "w764057652": {
+    "name": "Mead Building",
+    "height": 4
+  },
+  "w827405068": {
+    "name": "4000 Collins Ave Parking Garage"
+  },
+  "w827412347": {
+    "name": "President Villa Miami Beach",
+    "use": "hotel",
+    "website": "https://www.presidentvillamiami.com/"
+  },
+  "w827412350": {
+    "name": "Esmé Miami Beach",
+    "use": "hotel",
+    "wikidata": "Q112026580"
+  },
+  "w827416827": {
+    "name": "Dade County Health Department",
+    "use": "government"
+  },
+  "w827740907": {
+    "name": "Monad Terrace",
+    "use": "apartments"
+  },
+  "w827740921": {
+    "name": "The Waverly",
+    "height": 123,
+    "use": "apartments"
+  },
+  "w827740924": {
+    "name": "Kimpton Hotel Palomar South Beach",
+    "use": "hotel",
+    "wikidata": "Q111887629"
+  },
+  "w828252890": {
+    "name": "Target",
+    "website": "https://www.target.com/sl/south-beach/3269"
+  },
+  "w828252897": {
+    "name": "Urbanica Euclid",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w828252898": {
+    "name": "Louver House",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w828252912": {
+    "name": "Fisher Island Club",
+    "use": "hotel",
+    "website": "https://www.fisherislandclub.com/"
+  },
+  "w834351547": {
+    "name": "Women's Club Mechanical",
+    "use": "service"
+  },
+  "w903188510": {
+    "height": 31.2,
+    "year": "1970",
+    "architect": "Adolfo Albasia",
+    "use": "office"
+  },
+  "w917283053": {
+    "name": "Royal Palm South Beach Miami, a Tribute Portfolio Resort",
+    "use": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miatx-royal-palm-south-beach-miami-a-tribute-portfolio-resort/overview/"
+  },
+  "w917311823": {
+    "name": "Shelborne South Beach",
+    "use": "hotel",
+    "website": "https://www.shelborne.com/",
+    "wikidata": "Q111393179"
+  },
+  "w917706881": {
+    "name": "Bayside Motor Inn",
+    "use": "motel"
+  },
+  "w917742178": {
+    "name": "Courtyard Miami Beach South Beach",
+    "use": "hotel",
+    "website": "https://www.marriott.com/miacb"
+  },
+  "w917757542": {
+    "name": "Dream South Beach",
+    "use": "hotel",
+    "wikidata": "Q111393210"
+  },
+  "w919072632": {
+    "name": "Moxy Miami South Beach",
+    "use": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/miaox-moxy-miami-south-beach/overview/",
+    "wikidata": "Q111887634"
+  },
+  "w936264331": {
+    "name": "Orchid House",
+    "height": 14.3,
+    "use": "hotel"
+  },
+  "w992801054": {
+    "name": "One Miami",
+    "height": 140
+  },
+  "w1001428035": {
+    "name": "Bâoli Miami",
+    "use": "restaurant"
+  },
+  "w1178292583": {
+    "name": "Wet Willie's",
+    "use": "bar",
+    "website": "https://wetwillies.com/south-beach/"
+  },
+  "w1178292585": {
+    "name": "Exchange",
+    "use": "nightclub"
+  },
+  "w1178292587": {
+    "name": "Do Not Sit On The Furniture",
+    "use": "nightclub",
+    "website": "https://donotsitonthefurniture.com"
+  },
+  "w1178550285": {
+    "name": "Dolce Vita"
+  },
+  "w1178550286": {
+    "name": "Simon's Sportswear"
+  },
+  "w1178550287": {
+    "name": "Miami Beach Scooter Rental",
+    "use": "motorcycle_rental"
+  },
+  "w1180320017": {
+    "name": "Five Park",
+    "architect": "Arquitectonica",
+    "use": "residential",
+    "website": "https://www.fivepark.com/"
+  },
+  "w1180472157": {
+    "name": "M2",
+    "use": "nightclub"
+  },
+  "w1180472158": {
+    "name": "Crunch Fitness",
+    "website": "https://www.crunch.com/locations/south-beach"
+  },
+  "w1180541351": {
+    "name": "Adidas Originals",
+    "use": "retail"
+  },
+  "w1180541352": {
+    "name": "Dion Atelier",
+    "use": "retail"
+  },
+  "w1180950699": {
+    "name": "Cortadito",
+    "use": "cafe"
+  },
+  "w1209768492": {
+    "name": "Domino's",
+    "use": "fast_food",
+    "website": "https://pizza.dominos.com/florida/miami-beach/4101-n-jefferson-ave"
+  },
+  "w1302246409": {
+    "name": "Garage AA",
+    "use": "parking"
+  },
+  "w1334561031": {
+    "name": "Sidman Family Parking",
+    "use": "parking"
+  },
+  "w1341575052": {
+    "name": "ASR Construction",
+    "use": "construction_company"
+  },
+  "w1360151970": {
+    "name": "Biscayne Beach",
+    "height": 167.6,
+    "year": "2017-04",
+    "use": "condominium",
+    "wikidata": "Q18398224"
+  },
+  "w1436966471": {
+    "name": "Blue Diamond Condominium",
+    "height": 123.5,
+    "use": "apartments",
+    "wikidata": "Q2907256"
+  },
+  "w1558857385": {
+    "name": "Ten30",
+    "height": 10.8,
+    "use": "terrace"
+  },
+  "w1558863566": {
+    "name": "Caribbean",
+    "use": "hotel",
+    "website": "https://3737collinsave.com/"
+  },
+  "w1560052901": {
+    "name": "Saint Patrick Catholic Church",
+    "height": 20,
+    "use": "place_of_worship",
+    "website": "https://www.stpatrickmiamibeach.com/",
+    "wikidata": "Q7590995"
+  },
+  "r3998956": {
+    "name": "Brickell Key II",
+    "height": 54,
+    "use": "apartments"
+  },
+  "r6163075": {
+    "name": "Crest Hotel Suites",
+    "use": "hotel"
+  },
+  "r6997318": {
+    "name": "Jeffersonian"
+  },
+  "r6997320": {
+    "name": "Lincoln Place Residences",
+    "use": "residential"
+  },
+  "r7078709": {
+    "name": "Miami-Dade Fire Rescue Station 42",
+    "height": 14.4,
+    "use": "fire_station"
+  },
+  "r7417722": {
+    "name": "Bayside Marketplace",
+    "use": "retail"
+  },
+  "r12268481": {
+    "name": "1111 Lincoln Road",
+    "architect": "Herzog & de Meuron",
+    "wikidata": "Q170391"
+  },
+  "r13417477": {
+    "name": "Hotel Ocean South Beach",
+    "use": "hotel",
+    "website": "https://hotelocean.com/"
+  },
+  "r13421207": {
+    "name": "Lennox Miami Beach",
+    "height": 9.5,
+    "use": "hotel",
+    "wikidata": "Q111393175"
+  },
+  "r13421427": {
+    "name": "Urbanica The Meridian Hotel",
+    "height": 14.1,
+    "use": "hotel",
+    "website": "https://www.meridianhotelmiami.com/",
+    "wikidata": "Q111393216"
+  },
+  "r15969518": {
+    "name": "The Mercury Hotel",
+    "use": "hotel"
+  }
+}

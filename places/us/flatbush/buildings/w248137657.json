@@ -1,0 +1,18 @@
+{
+  "id": "w248137657",
+  "name": "Flatbush Town Hall",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 26.4,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Flatbush_Town_Hall_jeh.JPG",
+    "https://commons.wikimedia.org/wiki/File:Flatbush_Town_Hall_from_west.jpg",
+    "https://commons.wikimedia.org/wiki/File:Flatbush_Town_Hall_from_front.jpg"
+  ],
+  "notes": "Photos by Jim.henderson, Beyond My Ken, on Wikimedia Commons (CC0, CC BY-SA 4.0). The height is the top of the tower roof in the public laser scan."
+}

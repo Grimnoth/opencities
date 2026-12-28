@@ -1,0 +1,36 @@
+{
+  "id": "w524520803",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "Height estimated from three mapped levels. The 2007 grid shows open ground.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524520803/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9480476,
+          -82.4748177
+        ],
+        [
+          27.9480488,
+          -82.4748875
+        ],
+        [
+          27.9482594,
+          -82.4748827
+        ],
+        [
+          27.9482582,
+          -82.4748129
+        ]
+      ],
+      "top": 10.5,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

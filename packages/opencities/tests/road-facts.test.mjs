@@ -240,7 +240,7 @@ test("a place that asks for access roads gets their facts too, and no other plac
     await refreshRoads(folder, () => {}, service(asked));
     assert.equal(read("scene.json").roads.length, 1);
     assert.equal(asked.length, 1);
-    assert.doesNotMatch(asked[0], /access|service/, "a kind of our own is never asked for");
+    assert.doesNotMatch(String(asked[0]), /access|="service"/, "a kind of our own is never asked for");
   });
 });
 

@@ -4,7 +4,7 @@ import { Builders } from "@/components/builders";
 import { Footer, Header } from "@/components/header";
 import { Part, Point } from "@/components/part";
 import { T } from "@/components/text";
-import { REPO } from "@/lib/brand";
+import { PACKAGE, REPO } from "@/lib/brand";
 import { LIVE } from "@/lib/live";
 
 export const metadata: Metadata = { title: "About" };
@@ -27,6 +27,7 @@ export default function About() {
               <Point icon="github"><T k="about.open.code" links={{ a: REPO }} /></Point>
               <Point icon="free"><T k="about.open.free" /></Point>
               <Point icon="people"><T k="about.open.change" /></Point>
+              <Point icon="browser"><T k="about.open.build" links={{ a: PACKAGE }} /></Point>
             </ul>
           </Part>
           <Part icon="real" tone="green" title="about.real">

@@ -1,0 +1,57 @@
+{
+  "id": "w647394045",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/647394045/full.json",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.14033699,25.80433998,-80.13945905,25.8051305&bboxSR=4326&imageSR=4326&size=512,512&adjustAspectRatio=false&format=jpg&f=image",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&geometry=-80.1455%2C25.787&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=workunit%2Cproject%2Ccollect_end%2Cql%2Clpc_link&returnGeometry=false&where=workunit%3D%27FL_MiamiDade_1_D23%27"
+  ],
+  "notes": "Estimated 4.4 m. The 2024 FL_MiamiDade_1_D23 surface has irregular high returns over this small footprint under tree cover in NAIP. Used the mapped height as an estimate. Reviewed 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.804745,
+          -80.1398408
+        ],
+        [
+          25.8046846,
+          -80.1398885
+        ],
+        [
+          25.8046907,
+          -80.139898
+        ],
+        [
+          25.8046596,
+          -80.1399226
+        ],
+        [
+          25.8046914,
+          -80.1399719
+        ],
+        [
+          25.804812,
+          -80.1398768
+        ],
+        [
+          25.8047963,
+          -80.1398525
+        ],
+        [
+          25.8047806,
+          -80.1398283
+        ],
+        [
+          25.8047517,
+          -80.1398511
+        ]
+      ],
+      "base": 0,
+      "top": 4.4,
+      "wall": "#e7d9be",
+      "windows": "auto"
+    }
+  ]
+}

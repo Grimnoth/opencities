@@ -1,0 +1,126 @@
+{
+ "id": "w140644370",
+ "name": "Kop Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 19.5,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/140644370"
+ ],
+ "notes": "One part of Bramall Lane, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3699889,
+     -1.4698493
+    ],
+    [
+     53.3708662,
+     -1.4701509
+    ],
+    [
+     53.370929,
+     -1.4696376
+    ],
+    [
+     53.3700517,
+     -1.4693361
+    ]
+   ],
+   "top": 11.7,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#a8494a",
+   "roof": "slope",
+   "roofHeight": 11.7,
+   "slopeToward": 258
+  },
+  {
+   "outline": [
+    [
+     53.3700517,
+     -1.4693361
+    ],
+    [
+     53.370929,
+     -1.4696376
+    ],
+    [
+     53.3709355,
+     -1.4695845
+    ],
+    [
+     53.3700582,
+     -1.469283
+    ]
+   ],
+   "top": 12.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.3699845,
+     -1.4698847
+    ],
+    [
+     53.3708619,
+     -1.4701863
+    ],
+    [
+     53.3708828,
+     -1.4700152
+    ],
+    [
+     53.3700055,
+     -1.4697136
+    ]
+   ],
+   "base": 16,
+   "top": 19.5,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 2.5,
+   "slopeToward": 258
+  },
+  {
+   "outline": [
+    [
+     53.3700055,
+     -1.4697136
+    ],
+    [
+     53.3708828,
+     -1.4700152
+    ],
+    [
+     53.3709355,
+     -1.4695845
+    ],
+    [
+     53.3700582,
+     -1.469283
+    ]
+   ],
+   "base": 12.1,
+   "top": 19.5,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 6.4,
+   "slopeToward": 78
+  }
+ ]
+}

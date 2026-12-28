@@ -1,0 +1,11 @@
+{
+  "about": "Red and pale yellow brick, cream render and golden limestone, under slate and brown tiles, between water meadows. The old buildings get their stone from the builder.",
+  "walls": ["#a06a56", "#cbb489", "#d8cdb6", "#ab7863", "#d0bb94", "#946553", "#e0d8c8", "#c2a27e"],
+  "roofs": ["#83868a", "#979489", "#6b7076"],
+  "ground": "#a29c8e",
+  "road": "#606165",
+  "green": "#5c7d43",
+  "tiles": ["#5b6167", "#666a6d", "#8a604f", "#765a4c"],
+  "wild": "#6f8150",
+  "glass": 0.4
+}

@@ -1,0 +1,91 @@
+{
+ "id": "w76215485",
+ "name": "Centre Bellevue",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6400128, 3.8602887],
+    [43.6400262, 3.8603135],
+    [43.6400442, 3.8603259],
+    [43.6400936, 3.8602763],
+    [43.6400756, 3.8602328],
+    [43.6400667, 3.8602452],
+    [43.6400083, 3.8601212],
+    [43.6399948, 3.8601336],
+    [43.6399095, 3.8599475],
+    [43.6399184, 3.8599351],
+    [43.6399095, 3.8599165],
+    [43.6399005, 3.8599227],
+    [43.6398825, 3.8598917],
+    [43.639878, 3.8598917],
+    [43.6398331, 3.8599289],
+    [43.6399544, 3.8601956],
+    [43.6399633, 3.8601894],
+    [43.6399993, 3.8602638]
+   ],
+   "top": 3.6,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6400301, 3.8602511],
+    [43.6399888, 3.8601648],
+    [43.6399835, 3.8601695],
+    [43.6398605, 3.8599082],
+    [43.6398305, 3.8599355],
+    [43.6399993, 3.860279]
+   ],
+   "top": 6.3,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6399888, 3.8601648],
+    [43.6400043, 3.860151],
+    [43.6398814, 3.8598896],
+    [43.6398605, 3.8599082],
+    [43.6399835, 3.8601695]
+   ],
+   "top": 6.3,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.640026, 3.8603132],
+    [43.6400428, 3.8603237],
+    [43.6400943, 3.8602783],
+    [43.6400655, 3.8602167],
+    [43.6400023, 3.8602763]
+   ],
+   "top": 4,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6400602, 3.8602237],
+    [43.640019, 3.8601378],
+    [43.6399888, 3.8601648],
+    [43.6400301, 3.8602511]
+   ],
+   "top": 6.3,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  }
+ ]
+}

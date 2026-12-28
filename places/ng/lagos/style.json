@@ -1,0 +1,11 @@
+{
+  "about": "Lagos: cream and ochre plaster, bare concrete, and sheet-metal roofs that the sea air has turned gray and rusty. The photo is from a satellite, too coarse for streets, so it only tints the ground.",
+  "walls": ["#d9cfba", "#c9b48e", "#e3ddd0", "#b9b2a5", "#cfa98a", "#c4c1b8", "#d8c39c"],
+  "roofs": ["#a49e94", "#8c8780", "#bdb7ab"],
+  "ground": "#a89d8a",
+  "road": "#656566",
+  "green": "#567840",
+  "tiles": ["#8d6350", "#7b746d", "#9a7563", "#6f5a50", "#a08f80"],
+  "glass": 0.35,
+  "photo": 0.35
+}

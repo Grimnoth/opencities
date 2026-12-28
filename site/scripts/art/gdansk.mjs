@@ -14,8 +14,9 @@ import { church } from "./gdansk-mary.mjs";
 import { MIDDLE, museum } from "./gdansk-museum.mjs";
 import { solidarity } from "./gdansk-solidarity.mjs";
 import { monument } from "./gdansk-westerplatte.mjs";
+import { lighten } from "./gdansk-light.mjs";
 import { goldenHouse } from "./gdansk-golden-house.mjs";
-import { GATE, greenGate } from "./gdansk-green-gate.mjs";
+import { GATE, WAYS, greenGate } from "./gdansk-green-gate.mjs";
 import { HALL, townHall } from "./gdansk-town-hall.mjs";
 import { artusCourt, neptune } from "./gdansk-artus.mjs";
 import { prisonNeck, prisonTower, tortureHouse } from "./gdansk-prison.mjs";
@@ -120,13 +121,13 @@ async function hall() {
 
 /** The Green Gate, at the river end of the market. */
 async function green() {
-  return { s: await greenGate(), at: inside(477624.7, 720470, GATE), building: "w60064091", name: "Green Gate", notes: `Drawn by site/scripts/art/gdansk-green-gate.mjs. The plan follows OpenStreetMap. The eaves at 13.7 m, the ledges above, the ridge at 23.7 m and the tops of the gables follow GUGiK's open surface model. Arches, windows, pilasters, arms, masks and statues are drawn by eye from ${COMMONS}Green_Gate_in_Gdańsk. The figures are simplified, and the back of the south wing is typical.` };
+  return { s: await greenGate(), at: inside(477624.7, 720470, GATE), building: "w60064091", gates: WAYS.map((l) => `3.55, 4.6, ${l.map(([u, v]) => inside(477624.7, 720470, { u, v, turn: GATE.turn })).join(", ")}`), name: "Green Gate", notes: `Drawn by site/scripts/art/gdansk-green-gate.mjs. The plan follows OpenStreetMap. The eaves at 13.7 m, the ledges above, the ridge at 23.7 m and the tops of the gables follow GUGiK's open surface model. Arches, windows, pilasters, arms, masks and statues are drawn by eye from ${COMMONS}Green_Gate_in_Gdańsk. The figures are simplified, and the back of the south wing is typical.` };
 }
 
 /** St. Mary's Church. */
 function mary() {
   const { s, east, north } = church();
-  return { s, at: spot(east, north), building: "w46426385", name: "St. Mary's Church", notes: `Drawn by site/scripts/art/gdansk-mary.mjs. The plan, the crossing roofs, the tower's steps and the spires are measured from GUGiK's open surface model, with the square at 6 m above the sea. Windows, tracery, gables, niches, the clock, the turrets' details and the colors are drawn by eye from ${COMMONS}Church_of_St._Mary_in_Gdańsk. The south side of the nave is drawn like the north side, because no open photo shows it.` };
+  return { s, at: spot(east, north), building: "w46426385", name: "St. Mary's Church", notes: `Drawn by site/scripts/art/gdansk-mary.mjs. The plan, roofs, the tower's steps and the spires are measured from GUGiK's open surface model, with the square at 6 m above the sea. Windows, tracery, gables, niches, the clock, the turrets' details and the colors are drawn by eye from ${COMMONS}Church_of_St._Mary_in_Gdańsk. The porch on the south side is measured too. The doorway under its first window and the one in the south transept are simplified, with estimated sizes.` };
 }
 
 /** Buildings whose height or shape on the map disagreed with the scan. Each was checked by itself in GUGiK's 0.5 m surface model, flown between May and October 2024, against the ground around it. */
@@ -188,15 +189,18 @@ function heights() {
   save({ id: "r6808053", name: "Museum of the Second World War", by: BY, facts: { height: { value: 40.51, source: `${WIKI}Muzeum_II_Wojny_Światowej_w_Gdańsku`, checked: DAY } } });
   save({ id: "w60064065", name: "Main Town Hall", by: BY, facts: { height: { value: 83.45, source: `${WIKI}Ratusz_Głównego_Miasta_w_Gdańsku`, checked: DAY } } });
   save({ id: "w60064091", name: "Green Gate", by: BY, facts: { height: { value: 27.5, source: LASER, checked: DAY2 } } });
+  save({ id: "w96209716", name: "St. Catherine's Church", by: BY, facts: { height: { value: 74.7, source: LASER, checked: "2026-12-27" } }, notes: "Up to the ball on the tower, the highest point in the open surface model. The cross above it is not counted." });
+  save({ id: "w168908193", name: "Oliwa Cathedral", by: BY, facts: { height: { value: 40.3, source: LASER, checked: "2026-12-27" } }, notes: "Up to the golden balls on the west towers, the highest points in the open surface model. The flags and crosses above them are not counted." });
   save({ id: "n463564935", name: "Westerplatte Monument", by: BY, facts: { height: { value: 25, source: `${WIKI}Pomnik_Obrońców_Wybrzeża`, checked: DAY } } });
 }
 
 const MODELS = { mary, museum: war, crane: zuraw, westerplatte, solidarity: centre, golden: goldenGate, george: mansion, upland: uplandGate, prison: tower, torture, neck, artus, fountain, goldenhouse, hall, green }, asked = process.argv.slice(2), dir = mkdtempSync(join(tmpdir(), "gdansk-"));
 for (const [k, make] of Object.entries(MODELS)) {
   if (asked.length && !asked.includes(k)) continue;
-  const { s, at, building, name, notes } = await make(), file = join(dir, `${k}.glb`);
+  const { s, at, building, name, notes, gates = [] } = await make(), file = join(dir, `${k}.glb`);
   writeFileSync(file, glb(s));
   console.log(`${k}: ${Math.round([...s.sets.values()].reduce((n, l) => n + l.length / 9, 0))} triangles at ${at}`);
-  console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes], { encoding: "utf8" }).trim());
+  console.log(execFileSync("npm", ["run", "-s", "landmark", "--", PLACE, file, "--building", building, "--name", name, "--by", BY, "--at", at, "--license", "ODbL-1.0", "--source", LASER, "--notes", notes, ...gates.flatMap((g) => ["--gate", g])], { encoding: "utf8" }).trim());
+  await lighten([building]);
 }
 for (const [k, make] of Object.entries({ heights, measured, terraces })) if (!asked.length || asked.includes(k)) make();

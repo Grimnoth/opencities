@@ -53,7 +53,15 @@ The order matters: when two of them pull against each other, the higher one wins
 
 - [ ] The speed in the report is within every [speed limit](../README.md#keep-every-place-fast)
 - [ ] Any speed test is two runs before and two after, on a computer that isn't busy. A new city has no before, so it gets two runs. If one is over a limit, say so in the report instead of measuring again
-- [ ] A normal city needs no speed test of your own when it changes nothing shared and the contributor's numbers, for the newest map, are about three quarters of each limit or less. A change to the whole site always gets one
+- [ ] A normal city needs no speed test of your own when it changes nothing shared, and both of these are about three quarters of each limit or less: the sizes that GitHub measured, and the contributor's own speed numbers for the newest map
+  - Find the sizes under **Sizes** in the pull request's checks. They only inform you and never block a merge. GitHub's computers have no graphics card, so they can't say how fast a place opens or whether it freezes
+  - If GitHub measured nothing, for example because the check still waits for an approval, the contributor's table is enough
+- [ ] A change to the whole site and a very big city, such as Paris or London, always get a speed test on a Mac, and it covers a first visit too:
+  - **No extra runs.** Of the two runs before, one is a normal visit and one a first visit, with `FIRST=1` in front of `npm run speed`. The same goes for the two runs after, in the same order. A new city has only the two after
+  - **Compare like with like:** the first visit before with the first visit after, and the normal one with the normal one. A first visit usually freezes for longer, so comparing it with a normal one says nothing. Measure before and after in one session on the Mac, one right after the other, because the same version can differ a lot from one hour to the next
+  - **The longest freeze stays under 200 ms on a first visit too.** The other limits are for a normal visit. The command checks all of them every time, so on a first visit look only at the freeze
+  - **After switching versions in a folder, run `npm run prepare-data -w site`** before you measure. The speed test loads the engine that it built, so without it "before" and "after" are the same code. The test warns when the built engine is older than the source
+  - One of the five cities we measured is over that today: Portsmouth with 213 and 229 ms (2026-12-27). Warsaw had 164 and 157, Paris 172 and 162, Oelde 111 and 106, and New York 76 and 77. First-visit numbers from before the correction of `FIRST=1` that day don't count. Until that is fixed, a change must not make its first visit worse. After that, the limit counts for it too, and this line goes
 - [ ] The place is within the size limits, which `npm run check` measures
 
 ### 4. True to the real place
@@ -85,29 +93,38 @@ The order matters: when two of them pull against each other, the higher one wins
 
 | Who | What they merge |
 | --- | --- |
-| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`) and **Rafael** (`kovashikawa`) | Buildings and cities, and shared changes when the recommendation is very clear |
-| **William** (`william-wei-zhu`) | Everything. Obvious screen changes and new gear go to him, and so do close calls that the six principles don't settle. He alone decides about licenses, privacy, secrets, costs and who may merge |
+| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`), **Rafael** (`kovashikawa`), **AnushkCoder** (`AnushkCoder`) and **szewong** (`szewong`) | Cities and parks, buildings that can't merge by themselves, and shared changes that come with them when the recommendation is very clear |
+| **Andy** (`andyszy`) | Everything, without asking William: their own pull requests, everybody else's, and changes to how the whole app looks. Andy decides everything that William does, and his yes counts the same, also where this page says to ask William (William, December 27, 2026). He reviews the app-level pull requests about how the map itself looks and feels, such as light, water, trees, facades and ground. Those with new buttons or features go to William's sessions. The checks and every speed limit stay |
+| **William** (`william-wei-zhu`) | Everything. Obvious screen changes and new gear go to him or Andy, and so do close calls that the six principles don't settle. Only he and Andy decide about licenses, privacy, secrets, costs and who may merge |
 
+- **Ben, Boxuan, Rafael, AnushkCoder and szewong take cities and parks, and the few buildings that still need a person** (William, December 27, 2026): one that Claude isn't sure about, or one with a detailed 3D model. All other buildings [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
-- **Never merge your own.** Ask one of the others.
+- **Never merge your own.** Ask one of the others. Only Andy and William may.
 - **First-time contributors go first.** Where you can, take a pull request from somebody with nothing merged yet before the others. This changes only the order: every rule on this page still applies.
-- **Review at most 5 cities, 5 buildings and 2 app-level changes a day from one contributor,** counting what all of us reviewed, merged or not, so everyone gets a turn. The three don't share: somebody who used up their cities can still have 5 buildings reviewed.
+- **There is no limit for cities and buildings** (William, December 27, 2026). **Review at most 2 app-level changes a day from one contributor,** counting what all of us reviewed, merged or not, so everyone gets a turn.
   - **City:** a new place, or a change to a whole place, such as its streets.
   - **Building:** only buildings, landmark models or businesses in a place that is already live.
   - **App-level:** it changes the engine, the site or other code that every city uses, also when it comes with a city.
-  - **When somebody has reached a limit,** their other pull requests of that kind stay unassigned until the next day. That says nothing about their quality. Take one from somebody who still has room.
-  - **Never sit idle because of a limit.** If nothing within the limits is left for you, take one that is over, from a first-time contributor first. The limit doesn't hold back its merge either: a clear go is merged right away, without waiting for the next day.
-  - **William's own sessions may review over the limits.** The limits are for contributors' turns, and he decides how many his sessions on his Mac take.
+  - **When somebody has reached the limit,** their other app-level pull requests stay unassigned until the next day. That says nothing about their quality.
+  - **Never sit idle because of the limit.** If nothing else is left for you, take one that is over, from a first-time contributor first. The limit doesn't hold back its merge either: a clear go is merged right away, without waiting for the next day.
+  - **The limit doesn't count for Andy,** and William's own sessions may review over it. It is for contributors' turns, and he decides how many his sessions on his Mac take.
   - **To count,** this lists what somebody had merged today. Add the ones that we sent back with questions:
 
     ```sh
     gh pr list -R william-wei-zhu/opencities --state merged --author USERNAME --search "merged:>=$(date +%Y-%m-%dT00:00:00%z)"
     ```
+- **Nobody holds a big pile.** William's orchestrator checks about once an hour while it runs, and moves work to whoever has time:
+  - **How many you hold** follows your last 24 hours: about a sixth of what you merged, at least 2 and at most 8. What waits for its contributor doesn't count. The rest waits unassigned, and you get the next one when you finish one.
+  - **No sign from you on GitHub for 4 hours,** such as a merge, a comment or a push: you get nothing new until you are back. That's fine, and you don't have to explain it.
+  - **What you haven't started may move** to somebody else when you hold too many, or after 4 quiet hours. A comment or a commit from you shows that you started.
+  - **What you started stays yours,** unless the contributor has waited 24 hours for your answer. Then somebody else goes on from your notes.
+  - **To keep one,** comment "keeping this" on it.
+  - **Before you merge, check that it is still assigned to you.**
 - **Shared code, copyright and names** have rules of their own, in "What you can decide yourself" below.
 - **Read every line of code before you run or merge it.** Whatever is on `main` runs when the site is built, and that build can read the site's secrets.
 - **Everything on `main` goes live by itself.** You don't need an account or a key for Vercel or Cloudflare: the build sends the map files to Cloudflare by itself. If a merge breaks something, revert it on `main`, and the site goes back.
 
-GitHub can't tell these kinds of change apart, so it lets all four push to `main`. Keeping to this is up to us.
+GitHub can't tell these kinds of change apart, so it lets everyone in this table push to `main`. Keeping to this is up to us.
 
 ## What you can decide yourself
 
@@ -130,6 +147,7 @@ Contributors shouldn't wait for an answer that you can give. These rules come fr
 - **Always ask William** about a new dependency, a cost or a large download, a license, privacy, secrets, and taking away something people use. Example: a new package for reading scans (#131).
 - **Flag these for William too, even when every test passes:** an obvious change to what people see on the screen in the whole app, such as a new button or panel, because it can crowd the screen. And any new equipment or gear, such as a vehicle or something to carry or wear.
 - **Something for one city only,** such as its night lights, goes ahead when every test passes and the recommendation is clear.
+- **Shared code first, then the city** (William, December 27, 2026). When a new city brings a change to code that other places use, ask the contributor to open that part as a small pull request of its own, with its test. Merge it first, then the city. A style or an option that only the new city uses comes with it, and so may a fix of a few lines that meets the three points above. The first part goes to William's sessions and doesn't count toward the limit of 2 app-level changes a day. A city that was open before this rule doesn't have to be split: go on as before, or split it when several cities clash over the same code. Example: the five English cities that all wait for the road heights in Birmingham (#599).
 - **Split large engine work without asking.** When a city brings more than about 200 new lines in `packages/opencities/src/engine/`, ask the contributor to open a pull request for the city first, and one for the engine part, which gets its own review as a change to the whole site. Examples: Las Vegas (#97) and Copenhagen (#149).
 
 **Copyright and names**
@@ -153,9 +171,9 @@ Decide which kind it is before you start, because each has its own review.
 
 | Kind | What it changes | How it is reviewed |
 | --- | --- | --- |
-| **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | The fast lane below. No speed test, no live check and two pictures. Several are reviewed and merged together. A cloud session can do it |
-| **A city** | A new place, or a large change to one | Every check under the six principles. Up to 5 places from one contributor [go together](#up-to-5-places-together). A cloud session can do it |
-| **The whole site** | Code, or anything else that other places can feel | Every check under the six principles, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says. Never review or merge it in a cloud session |
+| **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | Most [merge by themselves](#small-changes-merge-by-themselves), and nobody has to do anything. The others take the fast lane below: no speed test, no live check and two pictures, several together. A cloud session can do it |
+| **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then every check under the six principles. Several places from one contributor can [go together](#several-places-together). A cloud session can do it |
+| **The whole site** | Code, or anything else that other places can feel | Claude reads it too. Every check under the six principles, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says. Never review or merge it in a cloud session |
 
 When in doubt, take the slower kind.
 
@@ -189,9 +207,9 @@ When it is good, `npm run finish -- 31` does the rest. It merges the newest `mai
 
 It works for one full review at a time. Groups of places, and several pull requests that only change buildings, are merged by hand, as below.
 
-## Up to 5 places together
+## Several places together
 
-Review up to 5 places from one contributor together, and put them live at once. A change to a function that other places use goes alone.
+Review several places from one contributor together, and put them live at once. Take only as many as you can check carefully in one go. A change to a function that other places use goes alone.
 
 1. **Read every one first:** its description, comments, code, licenses, and anything private. If one has a problem, leave it out, ask the contributor, and go on with the rest
 2. **Make one worktree from the newest `main`.** Merge the newest commit of each pull request into it, one merge each, as in the fast lane below: `git merge --no-ff COMMIT -m "Merge pull request #56 from USERNAME/BRANCH" -m "TITLE"`
@@ -200,7 +218,50 @@ Review up to 5 places from one contributor together, and put them live at once. 
 5. **Push them together,** so the site deploys once: `git fetch origin main`, merge it in if it moved and repeat the checks it touches, then `git push origin HEAD:main`, never with force
 6. **Afterwards,** see that the checks on `main` pass and that each place opens on the live site. Then thank everyone with `npm run thank -- 56 59 63`, and remove the worktree
 
+## Small changes merge by themselves
+
+William decided this on December 27, 2026: single buildings, and small features that touch only one place, go in by themselves once GitHub's checks and Claude's review pass. Nobody looks at them afterwards, and a shape that looks odd is no reason to. A job on GitHub does it while the repository variable `AUTO_MERGE` is `on`.
+
+**They go in together, at most once an hour** (William, December 27, 2026). Every push to `main` builds the site, and builds cost money, so all that are ready share one push. The same goes by hand: collect approved pull requests that only add or change a single building, and push them together once an hour. The job looks every 20 minutes and whenever `main` changes, but it does nothing until an hour has passed since its last batch.
+
+**It goes in by itself** when all of this is true:
+
+- It changes only files in `buildings/`, `bridges/` and `businesses/`, `postboxes.json`, `SOURCES.md` or `LESSONS.md`, at most 40, in one place that is already live
+- All three checks and Claude's review passed on its newest version, and it joins `main` cleanly
+- It isn't a draft. Somebody's first contribution goes in like everyone else's (William, December 27, 2026)
+- Nothing in it links to a closed map or site, has a phone number or an email address, or says that it is a private home
+- No reviewer has commented on it
+
+**Everything else waits for a person:** new places, detailed 3D models, a place's map and facts, and all code. To hold one back, comment on it or add the label `hold`.
+
+**Afterwards:**
+
+- **When somebody reports that something is wrong,** revert that one merge on `main`. Every pull request in a batch has its own merge commit, so the others stay. Then add the label `taken-back`, and tell the contributor kindly what to change
+- **Two taken back among the last ten** stop the job, until somebody has improved the rules
+- **The job thanks everyone right after the merge,** with a link to their certificate, before the change is live. The comment says that the links work soon, usually within the hour. When posting fails, a later round does it. It never thanks twice, and never for a change that was taken back. For every other merge, `npm run finish` or `npm run thank -- NUMBER` thanks people once it is live
+
+## Claude reads every pull request
+
+Every ten minutes and whenever `main` changes, a job on GitHub lets Claude read the new versions and shows the answer as the check `claude-review`. [.github/claude-review.md](../.github/claude-review.md) says what it looks for, with a part of its own for small changes, for cities and for the whole site. To change what it looks for, change that page. Haiku reads all of them, to keep the cost low. It only gives a first direction on changes to the whole site, because those also get a full review on William's Mac or by Andy.
+
+| What the check shows | What it means |
+| --- | --- |
+| Green tick | Claude found nothing to stop it |
+| Red cross, "Claude found something to change" | The contributor changes it, or answers that Claude is wrong |
+| Yellow dot, "Claude isn't sure, so a person decides" | A person decides. Don't wait for the dot to change, because it stays until there is a new version |
+| Yellow dot, "Claude is reading it" | Wait a few minutes |
+| Red cross, "Claude couldn't …" | Claude couldn't read some files or gave no answer, so a person decides |
+
+- **Small changes to one place** go live by themselves only when it passes
+- **When it stops a city or a building, you don't need to look at it.** Claude's comment tells the contributor what to change, and the pull request comes off your list, unless you started on it or claimed it. It comes back when a new version passes, when Claude isn't sure, or when the contributor answers that Claude is wrong. It is never closed for this
+- **When it passes or isn't sure, it is a second pair of eyes.** You still review it, and you decide. When Claude is wrong, say so in a comment and go on
+- **It reads text only,** so it never replaces a look at the map
+- **To run it again,** open "Claude review" under Actions and type the number
+- **When it can't answer,** nothing breaks: the pull request waits for a person
+
 ## The fast lane for buildings
+
+**This is only for buildings that didn't [merge by themselves](#small-changes-merge-by-themselves):** one that Claude isn't sure about, one with a detailed 3D model, or one that a person has started on. If Claude found something to change, wait for the contributor instead.
 
 A pull request that only adds or changes files in `buildings/` can't break the site, so it skips most of the checks. Do all the waiting ones together, in a minute or two:
 
@@ -234,6 +295,30 @@ Use the commit that the report names, and run the review again if the pull reque
 
 **One landmark's 3D model counts as a building** when the pull request changes only that landmark: its files in `models/` and `near/`, its own lines in `scene.json`, `facts.json` and `place.json`, and its license notice in `SOURCES.md`. `npm run review -- buildings` doesn't take these yet, so do the same by hand: merge the newest `main` in a worktree, run `npm run check -- places/sg/singapore` and `npm test`, compare `scene.json` with `main` to see that only that landmark's blocks left, and take the two pictures. Lau Pa Sat (#86) was the first.
 
+## The inside of a building
+
+An inside is reviewed like the outside, under the [six principles](#our-six-principles). Give each one its own review, not the fast lane. `npm run review -- 31` lists the `.glb` model as a file that can run, because it isn't one of the data files it knows. `npm run check` reads it, so read the rest and go on with `--read`. [docs/interiors.md](interiors.md) has the rules for contributors.
+
+**Law, privacy and politics.** If one of these fails, don't merge.
+
+- [ ] Open the `public` page. It says that anyone may visit this room, and it is the building's own page or an official one
+- [ ] Not a home, hotel room, staff or service area, police station, prison, embassy or military building
+- [ ] Nothing shows security: guard posts, cameras, safes, secure rooms or escape routes
+- [ ] No flags, national emblems, party symbols, slogans, portraits of leaders or country names
+- [ ] No art that may still be protected, and no logos, ads or people's names
+- [ ] Every source may be used, has its credit in `SOURCES.md`, and the model has an open `license`. Plans marked private or confidential are never used
+- [ ] No pictures were copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
+
+**Speed.** `npm run check` holds each inside to 2 MB, 60,000 triangles and 4 lights at one time of day, with no pictures. Never raise a limit to let one in. It loads only when someone goes in, so a pull request with only insides needs no speed test.
+
+**Walk in,** on a computer, and on a phone if you can:
+
+- [ ] **Go inside** shows at the real door, the room appears within a few seconds, and walking stays smooth
+- [ ] Walls and columns stop people, all three views work, day and night, and **Go outside** brings them back to the door
+- [ ] It looks like the real room, with nothing plainly wrong
+
+**Ask William** when the building's ownership, history or use is disputed or politically sensitive, when a place of worship or memorial may not welcome this, or when you aren't sure about a right or a source.
+
 ## Do each thing once
 
 Don't repeat what the command already did:
@@ -241,11 +326,22 @@ Don't repeat what the command already did:
 | Step | How much |
 | --- | --- |
 | The pictures in the report | Look once at the sheet, and at a single picture only when something on it looks odd. The command flies the tour, so open Chrome only if it fails, or the change touches the tour or the viewer |
-| Speed | Only for a city or the whole site, never for a building. `npm run review` measures once, and a normal city whose own numbers are well within the limits needs no more. Any other speed test is two runs before and two after, as "Speed" above says |
+| Speed | Only for a city or the whole site, never for a building. `npm run review` measures once, and a normal city needs no more when GitHub's sizes and the contributor's numbers are well within the limits. Any other speed test is two runs before and two after. For the whole site or a very big city, one of each two is a first visit, as "Speed" above says |
 | Checks before the push | Skip them if they passed on a `main` from the last hour and the newest `main` merges without conflicts. GitHub runs them again on `main` |
 | Names of private people | Act on one you notice: take out the name and address, and list the home's map id under `"private"` in `place.json`, so a rebuild keeps them out. Don't search the files for them. The command finds phone numbers and email addresses |
 
 Never skip these: reading code before it runs, the automatic checks, and one look at the pictures.
+
+## Ask GitHub sparingly
+
+GitHub answers about 5,000 requests an hour for each account, and fewer when many come at once. Every session and script that uses your account shares that. On December 27, 2026, five sessions together asked so much that GitHub refused some of them, and merges had to wait.
+
+- **Don't use `gh run watch`.** It asks every 3 seconds. Look with `gh pr checks NUMBER`, and wait at least a minute between two looks
+- **Use `gh pr view`, `gh pr list` and `gh pr checks` before `gh api repos/...`.** They mostly use a second counter, which is nearly always free
+- **Ask for everything in one request,** such as `gh pr view NUMBER --json title,state,files,comments`, instead of one request for each thing
+- **Read files and history with git:** `git fetch` once, then `git show` and `git log`. That doesn't count
+- **When GitHub refuses,** do something else for 10 minutes. Don't try again in a loop. `gh api rate_limit` shows what is left and costs nothing
+- **A script that waits for something** asks at most once every 30 seconds, and stops after a set time
 
 ## The order of work
 

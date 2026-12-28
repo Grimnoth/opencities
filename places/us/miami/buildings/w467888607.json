@@ -1,0 +1,72 @@
+{
+  "id": "w467888607",
+  "name": "Courthouse East",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/467888607/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&geometry=-80.194%2C25.77&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=workunit%2Cproject%2Ccollect_end%2Cql%2Clpc_link&returnGeometry=false",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "The mapped height exceeds the broad roof returns in the 2024 scan. Roof steps and heights are estimated from the grid within the mapped footprint.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.774614,
+          -80.1943076
+        ],
+        [
+          25.7750289,
+          -80.1943231
+        ],
+        [
+          25.775037,
+          -80.1940544
+        ],
+        [
+          25.7747589,
+          -80.1940441
+        ],
+        [
+          25.7747599,
+          -80.1940098
+        ],
+        [
+          25.7746231,
+          -80.1940047
+        ],
+        [
+          25.7746186,
+          -80.1941547
+        ]
+      ],
+      "top": 16.5,
+      "wall": "#d0c6b5",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          25.77464427,
+          -80.19421945
+        ],
+        [
+          25.77464427,
+          -80.19408978
+        ],
+        [
+          25.77470715,
+          -80.19408978
+        ],
+        [
+          25.77470715,
+          -80.19421945
+        ]
+      ],
+      "top": 21.5,
+      "wall": "#c6bbab",
+      "windows": "none",
+      "base": 16.3
+    }
+  ]
+}

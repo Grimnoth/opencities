@@ -1,0 +1,79 @@
+{
+  "id": "w160833755",
+  "name": "West Parking Garage",
+  "by": "unbowedgod",
+  "notes": "Parking decks cluster near 14.5 m and the raised structures reach 22.3 m. Estimate from Pinellas 3DEP roof returns and the matching NAIP outline. The mapped 31 m top is unsupported.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/160833755",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7630882,
+          -82.6436319
+        ],
+        [
+          27.7630676,
+          -82.6436315
+        ],
+        [
+          27.7630521,
+          -82.6436314
+        ],
+        [
+          27.7630359,
+          -82.6436312
+        ],
+        [
+          27.7625475,
+          -82.6436271
+        ],
+        [
+          27.7624381,
+          -82.6436262
+        ],
+        [
+          27.7624353,
+          -82.644029
+        ],
+        [
+          27.7627282,
+          -82.6440316
+        ],
+        [
+          27.7627251,
+          -82.6444726
+        ],
+        [
+          27.7630825,
+          -82.6444757
+        ],
+        [
+          27.7630865,
+          -82.6438852
+        ],
+        [
+          27.7630872,
+          -82.6437871
+        ],
+        [
+          27.7630879,
+          -82.6436799
+        ],
+        [
+          27.763088,
+          -82.6436591
+        ],
+        [
+          27.7630882,
+          -82.6436386
+        ]
+      ],
+      "top": 22.5,
+      "windows": "auto"
+    }
+  ]
+}

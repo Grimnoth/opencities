@@ -1,0 +1,155 @@
+{
+  "id": "th/lampang",
+  "name": "Lampang",
+  "region": "Lampang Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "南邦",
+      "region": "南邦府"
+    },
+    "es": {
+      "name": "Lampang",
+      "region": "Provincia de Lampang"
+    },
+    "fr": {
+      "name": "Lampang",
+      "region": "Lampang"
+    },
+    "ja": {
+      "name": "ラムパーン",
+      "region": "ラムパーン県"
+    },
+    "de": {
+      "name": "Lampang",
+      "region": "Lampang"
+    },
+    "ru": {
+      "name": "Лампанг",
+      "region": "Лампанг"
+    },
+    "th": {
+      "name": "ลำปาง",
+      "region": "จังหวัดลำปาง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    18.3,
+    99.502
+  ],
+  "reach": 4500,
+  "population": 52124,
+  "populationSource": "https://www.openstreetmap.org/relation/18158221",
+  "qualifies": "Lampang has about 52,124 people.",
+  "osm": "relation/18158221",
+  "wikidata": "Q1012610",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 2927,
+    "drawn": 2927,
+    "recorded": 5,
+    "floors": 165,
+    "guessed": 2757,
+    "sections": 88,
+    "bridges": 100,
+    "trees": 44054,
+    "mappedTrees": 54,
+    "joined": 67440,
+    "blocks": 36958
+  },
+  "relief": 61,
+  "built": "2026-12-27",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      18.30147,
+      99.50895
+    ],
+    "facing": 185,
+    "distance": 235,
+    "rise": 0.3,
+    "lookUp": 14
+  },
+  "walk": {
+    "at": [
+      18.30182,
+      99.50893
+    ],
+    "facing": 182
+  },
+  "landmarks": [
+    {"id":"w1341477708","name":"Wat Phra Kaeo Don Tao","wikidata":"Q16004337","names":{"th":"วัดพระแก้วดอนเต้าสุชาดาราม"}},
+    {"id":"n1397568188","name":"Wat Phra Chedi Sao Lang","wikidata":"Q16004209","names":{"fr":"Wat Chedi Sao","th":"วัดพระเจดีย์ซาวหลัง"}},
+    {"id":"w126029839","name":"Ratsadaphisek Bridge","wikidata":"Q13022456","names":{"th":"สะพานรัษฎาภิเศก"}},
+    {"id":"w1540924277","name":"Wat Si Rong Mueang","wikidata":"Q56119468","names":{"th":"วัดศรีรองเมือง"}},
+    {"id":"n1482298381","name":"Baan Sao Nak"}
+  ],
+  "private": [
+    "w1559223074",
+    "w1559264222",
+    "w1584846235",
+    "w1584846239",
+    "w1593340418",
+    "w1593340444",
+    "w1597581142",
+    "w1597656723",
+    "w736401096",
+    "w1539044954",
+    "w1574979384",
+    "w1589695390",
+    "w681494732",
+    "w681494733",
+    "w681494738",
+    "w681494739",
+    "w681494742"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    }
+  ]
+}

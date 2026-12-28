@@ -1,0 +1,36 @@
+{
+  "id": "w467512570",
+  "name": "TGH Child Care Center",
+  "by": "unbowedgod",
+  "notes": "The one-story child care center has a coherent 6.3 m roof. The 34 m tag and scattered high edge points do not match the roof.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/467512570/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9360762,
+          -82.4573006
+        ],
+        [
+          27.9361736,
+          -82.4574042
+        ],
+        [
+          27.9359355,
+          -82.4576913
+        ],
+        [
+          27.935838,
+          -82.4575876
+        ]
+      ],
+      "top": 6.4,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

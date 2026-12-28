@@ -1,0 +1,97 @@
+{
+ "id": "w128130589",
+ "name": "Opera Krakowska",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 27.6,
+   "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/128130589",
+  "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+  "https://commons.wikimedia.org/wiki/File:Krakow_Opera_house%2C_2008_by_arch._Romuald_Loegler%2C_48_Lubicz_street%2C_Krak%C3%B3w%2C_Poland.jpg",
+  "https://commons.wikimedia.org/wiki/File:Krakow_opera.jpg"
+ ],
+ "notes": "The three parts and their heights are measured on the survey office's (GUGiK) 0.5 m surface model, read on 2026-12-27 for the square 568346-568475 east, 244647-244818 north (PL-1992): the stage tower's roof is 236.4 m above the sea and the street 208.8 m, the red hall around it is 24 m high, and the old riding hall on Lubicz Street rises from 6 m at the street to 11 m. Its curved roof is drawn as one slope. Colors and windows are estimated from the photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.0662334,
+     19.9560215
+    ],
+    [
+     50.0661387,
+     19.9565983
+    ],
+    [
+     50.0657737,
+     19.9564554
+    ],
+    [
+     50.0658714,
+     19.9558452
+    ]
+   ],
+   "top": 24,
+   "roof": "flat",
+   "wall": "#b3272c",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     50.0661937,
+     19.9561451
+    ],
+    [
+     50.0661529,
+     19.9564029
+    ],
+    [
+     50.0660228,
+     19.9563569
+    ],
+    [
+     50.066059,
+     19.9561117
+    ]
+   ],
+   "base": 24,
+   "top": 27.6,
+   "roof": "flat",
+   "wall": "#b3272c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     50.0657984,
+     19.9557431
+    ],
+    [
+     50.0658573,
+     19.9564641
+    ],
+    [
+     50.0656708,
+     19.9564981
+    ],
+    [
+     50.0656119,
+     19.9557771
+    ]
+   ],
+   "top": 11,
+   "roof": "slope",
+   "slopeToward": 172,
+   "roofHeight": 5,
+   "wall": "#8d8c86",
+   "roofColor": "#b4b8bb",
+   "windows": "separate"
+  }
+ ]
+}

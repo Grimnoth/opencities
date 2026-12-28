@@ -1,0 +1,93 @@
+{
+ "id": "w76170397",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 28.6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6065731, 3.8977995],
+    [43.6065462, 3.8977995],
+    [43.6065507, 3.8977002],
+    [43.6065821, 3.8977064],
+    [43.6065866, 3.8976134],
+    [43.6064653, 3.897632],
+    [43.6064563, 3.8977871],
+    [43.6064429, 3.8977871],
+    [43.6064294, 3.8979359],
+    [43.6064563, 3.8979421],
+    [43.6064519, 3.8979918],
+    [43.6065641, 3.897998],
+    [43.6065731, 3.8978429]
+   ],
+   "top": 23.8,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6065656, 3.8978833],
+    [43.6065708, 3.8978104],
+    [43.6064358, 3.8977922],
+    [43.6064306, 3.897865]
+   ],
+   "top": 28.6,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6065604, 3.897956],
+    [43.6065656, 3.8978833],
+    [43.6064306, 3.897865],
+    [43.6064254, 3.8979377]
+   ],
+   "top": 28.6,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6065772, 3.8977133],
+    [43.606584, 3.8976186],
+    [43.6064612, 3.897638],
+    [43.6064569, 3.8976971]
+   ],
+   "top": 27.1,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6065391, 3.8978009],
+    [43.6065456, 3.8977091],
+    [43.6064569, 3.8976971],
+    [43.6064504, 3.8977889]
+   ],
+   "top": 24.3,
+   "wall": "#dccbab",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.606519, 3.8980008],
+    [43.6065222, 3.8979555],
+    [43.6064539, 3.8979463],
+    [43.6064507, 3.897991]
+   ],
+   "top": 24.2,
+   "wall": "#dccbab",
+   "windows": "separate"
+  }
+ ]
+}

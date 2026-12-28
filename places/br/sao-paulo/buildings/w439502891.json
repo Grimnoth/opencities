@@ -1,0 +1,22 @@
+{
+  "id": "w439502891",
+  "name": "Thera Corporate",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/439502891",
+    "https://busca.cbre.com.br/imoveis/thera_corporate",
+    "https://fnet.bmfbovespa.com.br/fnet/publico/exibirDocumento?cod=0&cod_neg=TRXF11&id=1316624&tipo_comunicado=fato_relevante&utmi_cp=comunicado-comentado&utmi_pc=site#page=8"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. Height estimated from the 15 office floors plus lobby and rooftop equipment.",
+  "sections": [
+    {"outline":[[-23.5990195,-46.6901948],[-23.5988345,-46.6897916],[-23.5985167,-46.6899652],[-23.5987017,-46.6903684]],"top":7.5,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.5990446,-46.6902063],[-23.5988411,-46.6897627],[-23.5984916,-46.6899537],[-23.5986951,-46.6903973]],"base":7.5,"top":8.3,"wall":"#d9d6cb","roofColor":"#d9d6cb","windows":"none"},
+    {"outline":[[-23.5990414,-46.6902048],[-23.5988402,-46.6897665],[-23.5984948,-46.6899552],[-23.598696,-46.6903935]],"base":8.3,"top":67.4,"wall":"#547573","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.5985829,-46.6901576],[-23.5986002,-46.6901953],[-23.5986079,-46.6901911],[-23.5985906,-46.6901534]],"base":8.3,"top":67.4,"wall":"#d9d6cb","roofColor":"#d9d6cb","windows":"none"},
+    {"outline":[[-23.5990424,-46.6902053],[-23.5988405,-46.6897652],[-23.5984938,-46.6899547],[-23.5986957,-46.6903948]],"base":67.4,"top":69,"wall":"#d9d6cb","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.5990284,-46.6901655],[-23.5990221,-46.6901519],[-23.5986687,-46.6903451],[-23.598675,-46.6903587]],"base":8.3,"top":67,"wall":"#d3d4ca","roofColor":"#d3d4ca","windows":"none"},
+    {"outline":[[-23.5988675,-46.6898149],[-23.5988612,-46.6898013],[-23.5985078,-46.6899945],[-23.5985141,-46.6900081]],"base":8.3,"top":67,"wall":"#d3d4ca","roofColor":"#d3d4ca","windows":"none"},
+    {"outline":[[-23.598967,-46.6901851],[-23.5988102,-46.6898432],[-23.5985692,-46.6899749],[-23.598726,-46.6903168]],"base":69,"top":73,"wall":"#8ca09c","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.5988926,-46.6900996],[-23.5988202,-46.6899419],[-23.5986355,-46.6900428],[-23.5987079,-46.6902006]],"base":73,"top":77,"wall":"#bdc5c6","roofColor":"#858988","windows":"none"}
+  ]
+}

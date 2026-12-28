@@ -1,0 +1,149 @@
+{
+ "id": "w1097711794",
+ "name": "Prästgatan 7",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711794",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3254724,
+     18.0694429
+    ],
+    [
+     59.3255173,
+     18.0694077
+    ],
+    [
+     59.3255038,
+     18.0693373
+    ],
+    [
+     59.3255263,
+     18.0693285
+    ],
+    [
+     59.3255128,
+     18.069258
+    ],
+    [
+     59.3254858,
+     18.0692668
+    ],
+    [
+     59.3254409,
+     18.0693021
+    ]
+   ],
+   "top": 18.5,
+   "roof": "gable",
+   "roofHeight": 2.5,
+   "wall": "#e8e8e8",
+   "roofColor": "#3a3c3e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3254888,
+     18.0692654
+    ],
+    [
+     59.3254875,
+     18.0692591
+    ],
+    [
+     59.325437,
+     18.0692987
+    ],
+    [
+     59.3254383,
+     18.0693051
+    ]
+   ],
+   "base": 15.45,
+   "top": 15.98,
+   "wall": "#e6e1d7",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3254401,
+     18.0692962
+    ],
+    [
+     59.3254369,
+     18.069299
+    ],
+    [
+     59.3254695,
+     18.069445
+    ],
+    [
+     59.3254727,
+     18.0694422
+    ]
+   ],
+   "base": 15.45,
+   "top": 15.98,
+   "wall": "#e6e1d7",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3254823,
+     18.069338
+    ],
+    [
+     59.3254617,
+     18.0693557
+    ],
+    [
+     59.3254664,
+     18.0693766
+    ],
+    [
+     59.325487,
+     18.069359
+    ]
+   ],
+   "base": 16.24,
+   "top": 18.04,
+   "wall": "#4e585d",
+   "roofColor": "#3a3c3e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3254487,
+     18.0693347
+    ],
+    [
+     59.3254466,
+     18.0693364
+    ],
+    [
+     59.325452,
+     18.0693606
+    ],
+    [
+     59.3254541,
+     18.0693589
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#4b3526",
+   "roofColor": "#4b3526",
+   "windows": "none"
+  }
+ ]
+}

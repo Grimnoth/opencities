@@ -1,0 +1,55 @@
+{
+ "id": "w679139725",
+ "name": "Polyclinique Saint-Roch",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 28.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.5834102, 3.8614363],
+    [43.5831676, 3.86094],
+    [43.5830598, 3.8610392],
+    [43.5832844, 3.8614983]
+   ],
+   "top": 26,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.5833733, 3.8613712],
+    [43.5833528, 3.8613279],
+    [43.5833616, 3.8613201],
+    [43.5831745, 3.860925],
+    [43.5830569, 3.8610358],
+    [43.5832684, 3.8614826],
+    [43.5833528, 3.8614492],
+    [43.5833418, 3.8613995]
+   ],
+   "top": 26.4,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.5833996, 3.8614307],
+    [43.583372, 3.8613724],
+    [43.5833418, 3.8613995],
+    [43.5833528, 3.8614492]
+   ],
+   "top": 28.9,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  }
+ ]
+}

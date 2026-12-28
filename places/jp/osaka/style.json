@@ -1,0 +1,11 @@
+{
+  "about": "Beige and brown tile, pale concrete and gray-blue glass on a river plain, with older low houses under dark tiles.",
+  "walls": ["#d8cdbb", "#b3aca0", "#c3a888", "#e2dccf", "#a08069", "#c9b79c", "#a9aba8"],
+  "roofs": ["#aaa8a0", "#8c918e", "#c4c0b5"],
+  "ground": "#a39f95",
+  "road": "#5f6165",
+  "green": "#5a7845",
+  "tiles": ["#565b60", "#646a6f", "#4d535a", "#6c6964"],
+  "glass": 0.45,
+  "photo": 0.35
+}

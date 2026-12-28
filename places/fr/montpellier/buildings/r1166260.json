@@ -1,0 +1,90 @@
+{
+ "id": "r1166260",
+ "name": "Bâtiment H - Jean Hugo - Amphi 4",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 12.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6322019, 3.8711877],
+    [43.6323142, 3.8711753],
+    [43.6324445, 3.8710884],
+    [43.6325074, 3.8712869],
+    [43.6323816, 3.8713676],
+    [43.6323142, 3.8711753],
+    [43.6322019, 3.8711877],
+    [43.6321031, 3.8712497],
+    [43.6322199, 3.8715723],
+    [43.6322963, 3.8715227],
+    [43.6323726, 3.8717274],
+    [43.6327095, 3.8714979],
+    [43.6325208, 3.8709334],
+    [43.6321885, 3.8711567]
+   ],
+   "top": 5,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6326108, 3.8715673],
+    [43.6327115, 3.8715012],
+    [43.6325146, 3.8709343],
+    [43.632187, 3.8711499],
+    [43.6323108, 3.8715065],
+    [43.6322944, 3.8715173],
+    [43.6323675, 3.8717276]
+   ],
+   "top": 11.9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6323054, 3.8714909],
+    [43.6322018, 3.8711926],
+    [43.6321139, 3.87125],
+    [43.6322169, 3.8715487]
+   ],
+   "top": 5.4,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6323054, 3.8714909],
+    [43.6322169, 3.8715487],
+    [43.6321139, 3.87125],
+    [43.6322018, 3.8711926],
+    [43.6321974, 3.8711801],
+    [43.6321004, 3.8712439],
+    [43.6322124, 3.8715664],
+    [43.6323094, 3.8715025]
+   ],
+   "top": 5.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6325225, 3.8713175],
+    [43.6325146, 3.8712948],
+    [43.6324964, 3.8713068],
+    [43.6325043, 3.8713295]
+   ],
+   "top": 12.9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

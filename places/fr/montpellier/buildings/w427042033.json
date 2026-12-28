@@ -1,0 +1,100 @@
+{
+ "id": "w427042033",
+ "name": "Centre Spatial Universitaire, Bâtiment 6",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 14.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6362713, 3.8430872],
+    [43.6363297, 3.8431616],
+    [43.6362893, 3.8432174],
+    [43.6364015, 3.8433663],
+    [43.6365093, 3.8432174],
+    [43.6365677, 3.8432981],
+    [43.63668, 3.8431368],
+    [43.6366576, 3.8430996],
+    [43.63668, 3.8430685],
+    [43.6364824, 3.8427894]
+   ],
+   "top": 4.3,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6366115, 3.8429548],
+    [43.6365697, 3.8430132],
+    [43.6365286, 3.8429574],
+    [43.6365653, 3.8429061],
+    [43.636542, 3.8428745],
+    [43.6362942, 3.8432204],
+    [43.6364058, 3.843372],
+    [43.6366587, 3.8430189]
+   ],
+   "top": 11.8,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6365203, 3.842845],
+    [43.6365047, 3.8428668],
+    [43.6364922, 3.8428497],
+    [43.6365078, 3.842828],
+    [43.6364859, 3.8427982],
+    [43.6362738, 3.8430943],
+    [43.6363299, 3.8431706],
+    [43.636542, 3.8428745]
+   ],
+   "top": 4.7,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6366853, 3.8431431],
+    [43.6366588, 3.8431071],
+    [43.6366854, 3.8430701],
+    [43.6366533, 3.8430265],
+    [43.6365128, 3.8432227],
+    [43.6365713, 3.8433022]
+   ],
+   "top": 4.8,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6365167, 3.8431299],
+    [43.6364616, 3.8430551],
+    [43.6364274, 3.8431028],
+    [43.6364825, 3.8431777]
+   ],
+   "top": 13.7,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6366064, 3.8429619],
+    [43.6365653, 3.8429061],
+    [43.6365286, 3.8429574],
+    [43.6365697, 3.8430132]
+   ],
+   "top": 14.3,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  }
+ ]
+}

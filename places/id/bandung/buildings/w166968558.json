@@ -1,0 +1,166 @@
+{
+  "id": "w166968558",
+  "name": "Gedung Merdeka",
+  "by": "anugrahandi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/166968558",
+    "https://commons.wikimedia.org/wiki/File:Gedung_Merdeka_Bandung.jpg",
+    "https://commons.wikimedia.org/wiki/File:Musium_KAA.jpg"
+  ],
+  "notes": "Built on the OpenStreetMap footprint. No official height in meters was found on opened sources, so heights (about 11.5 m main cornice, 15 m Art Deco corner parapet) and daylight colors are estimated from Wikimedia Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          -6.9208304,
+          107.6091115
+        ],
+        [
+          -6.9212751,
+          107.6090527
+        ],
+        [
+          -6.921302,
+          107.6093287
+        ],
+        [
+          -6.9211493,
+          107.6093468
+        ],
+        [
+          -6.9208619,
+          107.609392
+        ],
+        [
+          -6.9208394,
+          107.6092518
+        ],
+        [
+          -6.9207047,
+          107.6092699
+        ],
+        [
+          -6.9207361,
+          107.6094916
+        ],
+        [
+          -6.9206418,
+          107.6095097
+        ],
+        [
+          -6.9206013,
+          107.6091432
+        ]
+      ],
+      "top": 11.5,
+      "wall": "#eeeae0",
+      "roofColor": "#8c5642",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9212751,
+          107.6090527
+        ],
+        [
+          -6.9212938,
+          107.6091963
+        ],
+        [
+          -6.9211513,
+          107.6092151
+        ],
+        [
+          -6.9211326,
+          107.6090715
+        ]
+      ],
+      "top": 13.5,
+      "wall": "#f0ece2",
+      "roofColor": "#d9d2c4",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -6.9212635,
+          107.6090679
+        ],
+        [
+          -6.9212758,
+          107.6091621
+        ],
+        [
+          -6.9211822,
+          107.6091745
+        ],
+        [
+          -6.92117,
+          107.6090803
+        ]
+      ],
+      "base": 13.5,
+      "top": 15,
+      "wall": "#f0ece2",
+      "roofColor": "#d9d2c4",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.9211338,
+          107.6090805
+        ],
+        [
+          -6.9211653,
+          107.6093228
+        ],
+        [
+          -6.9209159,
+          107.6093557
+        ],
+        [
+          -6.9208844,
+          107.6091135
+        ]
+      ],
+      "base": 11.5,
+      "top": 14.8,
+      "roof": "gable",
+      "roofHeight": 3.3,
+      "ridge": "long",
+      "wall": "#eeeae0",
+      "roofColor": "#8c5642",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -6.9208344,
+          107.6091475
+        ],
+        [
+          -6.9208707,
+          107.6094256
+        ],
+        [
+          -6.9206747,
+          107.6094515
+        ],
+        [
+          -6.9206385,
+          107.6091734
+        ]
+      ],
+      "base": 11.5,
+      "top": 14.5,
+      "roof": "gable",
+      "roofHeight": 3,
+      "ridge": "long",
+      "wall": "#eeeae0",
+      "roofColor": "#8c5642",
+      "windows": "none"
+    }
+  ]
+}

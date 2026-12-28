@@ -1,0 +1,167 @@
+{
+  "id": "gb/leeds",
+  "name": "Leeds",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "利兹",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Leeds",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Leeds",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "リーズ",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Leeds",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Leeds",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Leeds",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "리즈",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "लीड्स",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Leeds",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Лидс",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "לידס",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Leeds",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ليدز",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Leeds",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Leeds",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Leeds",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Leeds",
+      "region": "England"
+    },
+    "th": {
+      "name": "ลีดส์",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.803,
+    -1.548
+  ],
+  "reach": 5000,
+  "population": 766399,
+  "populationSource": "https://www.openstreetmap.org/node/358309",
+  "qualifies": "Leeds has about 766,399 people.",
+  "osm": "relation/118362",
+  "wikidata": "Q39121",
+  "style": "leeds",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 117922,
+    "drawn": 26000,
+    "recorded": 25567,
+    "floors": 80,
+    "guessed": 353,
+    "sections": 9558,
+    "bridges": 483,
+    "trees": 84453,
+    "mappedTrees": 37666,
+    "joined": 91921,
+    "blocks": 39635
+  },
+  "relief": 120,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      53.8002,
+      -1.5497
+    ],
+    "facing": 22,
+    "distance": 620,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      53.79955,
+      -1.55005
+    ],
+    "facing": 15
+  },
+  "landmarks": [
+    {"id":"w27779500","name":"Leeds Town Hall","names":{"zh":"利兹市政厅","fr":"Hôtel de ville de Leeds","ja":"リーズ・タウン・ホール","ko":"리즈 시청사","fi":"Leedsin kaupungintalo","id":"Balai Kota Leeds"}},
+    {"id":"w28930190","name":"Leeds Corn Exchange","names":{"zh":"里茲穀物交易所","pl":"Leeds Corn Exchange","id":"Leeds Corn Exchange"}},
+    {"id":"w156853488","name":"Kirkstall Abbey","wikidata":"Q1421579","names":{"zh":"柯克斯托尔修道院","es":"Abadía de Kirkstall","fr":"Abbaye de Kirkstall","de":"Kirkstall Abbey","it":"Abbazia di Kirkstall","hi":"किर्कस्टॉल एबी","ru":"Киркстальское аббатство","tr":"Kirkstall Abbey"}},
+    {"id":"w78431237","name":"Royal Armouries","names":{"zh":"皇家兵械庫博物館","fr":"Royal Armouries Museum","ja":"王立武具博物館","pt":"Museu Real das Armaduras","he":"מוזיאון בית הנשק המלכותי","id":"Royal Armouries Museum"}},
+    {"id":"w41438140","name":"Elland Road","wikidata":"Q619505","shape":[{"ends":[[53.77716, -1.571362],[53.77855, -1.572666]],"width":163,"low":39,"high":74}],"names":{"zh":"艾兰路球场","es":"Elland Road","fr":"Elland Road","ja":"エランド・ロード","de":"Elland Road","pt":"Elland Road","it":"Elland Road","ko":"엘런드 로드","pl":"Elland Road","ru":"Элланд Роуд","he":"אלנד רואד","fi":"Elland Road","ar":"إيلاند رود","id":"Elland Road","tr":"Elland Road","th":"เอลแลนด์โรด"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

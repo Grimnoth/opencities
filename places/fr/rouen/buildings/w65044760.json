@@ -1,0 +1,21 @@
+{
+  "id": "w65044760",
+  "name": "Tour des Archives",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 84,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Vue_Tour_des_Archives.JPG"
+  ],
+  "notes": "Footprint and heights are measured in IGN's laser scan (LiDAR HD), which puts the tower a few meters southeast of its outline on OpenStreetMap. The roof is 81 m above the ground beside it, and the plant room on it reaches 84 m. The scan misses the thin mast. The map had 104 m, and the regional culture office gives 90 m, and 104 m above the Seine: the scan has the roof 89.6 m above the sea. Colors and windows are estimated from a photo. The tower is kept to two plain blocks, because its design may still be protected.",
+  "sections": [
+    {"outline":[[49.4347406,1.0918215],[49.4348958,1.092114],[49.4348072,1.0922244],[49.434652,1.091932]],"top":81,"roof":"flat","wall":"#b7b0a2","roofColor":"#8f8e8a","windows":"separate"},
+    {"outline":[[49.4348159,1.0919462],[49.4348308,1.0919743],[49.4347993,1.0920135],[49.4347844,1.0919855]],"base":81,"top":84,"roof":"flat","wall":"#8f8b83","roofColor":"#8f8e8a","windows":"none"}
+  ]
+}

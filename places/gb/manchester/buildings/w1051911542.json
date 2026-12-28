@@ -1,0 +1,41 @@
+{
+ "id": "w1051911542",
+ "name": "Affinity Living Riverview",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 110,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Greater_Manchester",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1051911542"
+ ],
+ "notes": "Finished after the laser scan of early 2020, which shows its building site. The outline is the map's own, and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4823793,
+     -2.2527774
+    ],
+    [
+     53.4821637,
+     -2.2533208
+    ],
+    [
+     53.4820155,
+     -2.2531547
+    ],
+    [
+     53.482231,
+     -2.2526113
+    ]
+   ],
+   "top": 110,
+   "wall": "#8a8f94",
+   "windows": "separate"
+  }
+ ]
+}

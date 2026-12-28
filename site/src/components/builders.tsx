@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Anchor } from "@/components/copy";
 import { Icon } from "@/components/part";
 import { T } from "@/components/text";
 import { BUILDERS } from "@/lib/brand";
@@ -12,9 +13,13 @@ const PAGES = [["linkedin", "LinkedIn"], ["github", "GitHub"], ["x", "X"], ["you
 
 /** The core builders, hanging from the bridge. Each portrait leads to their LinkedIn page, and the icons to their other pages too. */
 export const Builders = () => (
-  <section className="relative overflow-hidden rounded-lg border border-line pb-7 md:col-span-2">
+  <section id="core-builders" className="relative scroll-mt-5 overflow-hidden rounded-lg border border-line pb-7 md:col-span-2">
     <div className="mx-auto grid gap-3 px-6 pt-7 text-center md:h-[263px] md:max-w-[29rem] md:content-start md:px-0 md:pt-9">
-      <h2 className="text-[2rem] leading-tight md:text-[2.4rem]"><T k="about.builders" /></h2>
+      {/* The space before the heading is as wide as the link after it, so the heading stays in the middle of the bridge. */}
+      <div className="flex items-center justify-center sm:ps-11">
+        <h2 className="text-[2rem] leading-tight md:text-[2.4rem]"><T k="about.builders" /></h2>
+        <Anchor id="core-builders" title="about.builders" />
+      </div>
       <p className="text-balance md:text-[17px]"><T k="about.feedback.text" /></p>
     </div>
     <svg viewBox={`0 0 1000 ${DECK + 1}`} preserveAspectRatio="none" fill="none" aria-hidden className="mt-3 block h-28 w-full md:absolute md:inset-x-0 md:top-0 md:mt-0 md:h-[263px] [&_path]:[vector-effect:non-scaling-stroke]">

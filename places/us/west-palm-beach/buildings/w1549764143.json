@@ -1,0 +1,73 @@
+{
+  "id": "w1549764143",
+  "name": "Department store",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1549764143/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_PROPERTY_USE_PAPA/FeatureServer/14?f=json"
+  ],
+  "notes": "Only part of this broad retail roof returned class 6 samples. Its 2098 cells center near 7.1 m. Aerial and parcel use support a low store. The 9 m parapet is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.718138,
+          -80.087136
+        ],
+        [
+          26.7183013,
+          -80.0869205
+        ],
+        [
+          26.7183346,
+          -80.0869521
+        ],
+        [
+          26.7189277,
+          -80.0861697
+        ],
+        [
+          26.7194321,
+          -80.086649
+        ],
+        [
+          26.7194032,
+          -80.0866872
+        ],
+        [
+          26.7195296,
+          -80.0868059
+        ],
+        [
+          26.7194601,
+          -80.0868988
+        ],
+        [
+          26.7193333,
+          -80.0867798
+        ],
+        [
+          26.7187994,
+          -80.0874829
+        ],
+        [
+          26.718719,
+          -80.0875538
+        ],
+        [
+          26.7187062,
+          -80.0875418
+        ],
+        [
+          26.7186516,
+          -80.0876151
+        ]
+      ],
+      "top": 9,
+      "wall": "#e5d7c4",
+      "windows": "none"
+    }
+  ]
+}

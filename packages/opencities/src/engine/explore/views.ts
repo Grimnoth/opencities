@@ -1,9 +1,15 @@
 /** The sums behind the ways of looking at someone who roams, apart from three.js so they can be tested. Angles are like the rest of roaming: 0 is north, and they grow toward the west. */
 
 /** Behind the person, through their eyes, or circling them to take a picture, while they hold still. */
-export const VIEWS = ["behind", "first", "orbit"] as const;
-export type View = (typeof VIEWS)[number];
-export const nextView = (v: View): View => VIEWS[(VIEWS.indexOf(v) + 1) % VIEWS.length];
+export type View = "behind" | "first" | "orbit";
+
+/** The camera for a picture. With `eyes` it is still where their eyes are, because they saw the city that way before. */
+export type Spin = { yaw: number; pitch: number; far: number; eyes: boolean };
+/** Where a picture starts: with what they were seeing. */
+export const spinFrom = (from: View, yaw: number, pitch: number, far: number): Spin => (from === "first" ? { yaw, pitch, far: ORBIT.near, eyes: true } : { yaw, pitch: tilted("orbit", Math.max(0.12, pitch)), far, eyes: false });
+export const turned = (s: Spin, dx: number, dy: number): Spin => ({ ...s, yaw: s.yaw - dx * 0.005, pitch: tilted(s.eyes ? "first" : "orbit", s.pitch + dy * 0.004) });
+/** Moving away from their eyes, the camera comes out behind them and circles from there. */
+export const pulled = (s: Spin, by: number): Spin => (!s.eyes ? { ...s, far: zoomed(s.far, by) } : by > 1 ? { ...s, pitch: tilted("orbit", s.pitch), far: zoomed(ORBIT.near, by), eyes: false } : s);
 
 /** How far down they can look, and up with a number below 0. Through their own eyes they can look up at a tower, and circling they can look down from above. */
 export const PITCH: Record<View, [least: number, most: number]> = { behind: [-0.5, 1.2], first: [-1.2, 1.2], orbit: [-0.6, 1.45] };

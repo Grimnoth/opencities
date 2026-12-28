@@ -1,0 +1,36 @@
+{
+  "id": "w524373591",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The registered scan shows a nearly level 3.4 m roof. The old 15 m value is a retained map height.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524373591/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9598843,
+          -82.4244465
+        ],
+        [
+          27.9598843,
+          -82.4245951
+        ],
+        [
+          27.9600032,
+          -82.4245961
+        ],
+        [
+          27.9600027,
+          -82.4244459
+        ]
+      ],
+      "top": 3.5,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

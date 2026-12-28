@@ -1,0 +1,259 @@
+{
+ "id": "w39694944",
+ "name": "The Rooms",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 32,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+ ],
+ "notes": "Simple blocks on purpose, because Canada's exception for buildings in public places doesn't mention 3D models and the building's architect may still be protected. The three gabled halls, the flat part between them and the low terrace were measured in Canada's laser scan. The ground falls about 4 m along the building, and heights count from its middle. Windows are left out, and colors are estimated from the photos listed in SOURCES.md.",
+ "sections": [
+  {
+   "outline": [
+    [
+     47.566204,
+     -52.711086
+    ],
+    [
+     47.566437,
+     -52.71112
+    ],
+    [
+     47.566408,
+     -52.71155
+    ],
+    [
+     47.566176,
+     -52.711516
+    ]
+   ],
+   "top": 22.5,
+   "wall": "#e6dfcd",
+   "roofColor": "#9c2f2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.566204,
+     -52.711086
+    ],
+    [
+     47.566437,
+     -52.71112
+    ],
+    [
+     47.566408,
+     -52.71155
+    ],
+    [
+     47.566176,
+     -52.711516
+    ]
+   ],
+   "base": 22.5,
+   "top": 32,
+   "roof": "gable",
+   "roofHeight": 9.5,
+   "wall": "#e6dfcd",
+   "roofColor": "#9c2f2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.565746,
+     -52.711415
+    ],
+    [
+     47.565903,
+     -52.711209
+    ],
+    [
+     47.566078,
+     -52.711501
+    ],
+    [
+     47.565922,
+     -52.711707
+    ]
+   ],
+   "top": 22,
+   "wall": "#e6dfcd",
+   "roofColor": "#9c2f2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.565746,
+     -52.711415
+    ],
+    [
+     47.565903,
+     -52.711209
+    ],
+    [
+     47.566078,
+     -52.711501
+    ],
+    [
+     47.565922,
+     -52.711707
+    ]
+   ],
+   "base": 22,
+   "top": 31,
+   "roof": "gable",
+   "roofHeight": 9,
+   "wall": "#e6dfcd",
+   "roofColor": "#9c2f2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.566145,
+     -52.711973
+    ],
+    [
+     47.565951,
+     -52.712246
+    ],
+    [
+     47.565815,
+     -52.712032
+    ],
+    [
+     47.56601,
+     -52.71176
+    ]
+   ],
+   "top": 22,
+   "wall": "#e6dfcd",
+   "roofColor": "#9c2f2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.566145,
+     -52.711973
+    ],
+    [
+     47.565951,
+     -52.712246
+    ],
+    [
+     47.565815,
+     -52.712032
+    ],
+    [
+     47.56601,
+     -52.71176
+    ]
+   ],
+   "base": 22,
+   "top": 32,
+   "roof": "gable",
+   "roofHeight": 10,
+   "wall": "#e6dfcd",
+   "roofColor": "#9c2f2c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.565845,
+     -52.711595
+    ],
+    [
+     47.56594,
+     -52.71181
+    ],
+    [
+     47.566047,
+     -52.711825
+    ],
+    [
+     47.566138,
+     -52.711872
+    ],
+    [
+     47.566262,
+     -52.711709
+    ],
+    [
+     47.566292,
+     -52.711533
+    ],
+    [
+     47.566176,
+     -52.711516
+    ],
+    [
+     47.566192,
+     -52.711271
+    ],
+    [
+     47.566058,
+     -52.711252
+    ],
+    [
+     47.565979,
+     -52.711347
+    ]
+   ],
+   "top": 25,
+   "wall": "#d6d2c6",
+   "roofColor": "#8f9396",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.565907,
+     -52.711211
+    ],
+    [
+     47.566094,
+     -52.710953
+    ],
+    [
+     47.566444,
+     -52.711004
+    ],
+    [
+     47.566414,
+     -52.711523
+    ],
+    [
+     47.566292,
+     -52.711533
+    ],
+    [
+     47.566192,
+     -52.711271
+    ],
+    [
+     47.566058,
+     -52.711252
+    ],
+    [
+     47.565979,
+     -52.711347
+    ]
+   ],
+   "top": 8.5,
+   "wall": "#c9c4b7",
+   "roofColor": "#8f9396",
+   "windows": "none"
+  }
+ ]
+}

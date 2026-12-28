@@ -1,0 +1,93 @@
+{
+ "id": "w1072235976",
+ "name": "CNRS",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6373897, 3.8641905],
+    [43.6371831, 3.8637066],
+    [43.6367699, 3.8640416],
+    [43.636954, 3.8644882],
+    [43.6371471, 3.8643952]
+   ],
+   "top": 3.3,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.637212, 3.8642958],
+    [43.6373771, 3.8641652],
+    [43.6372674, 3.8639037],
+    [43.6370463, 3.8640795],
+    [43.6371806, 3.8643999],
+    [43.6372366, 3.8643548]
+   ],
+   "top": 4.8,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6370802, 3.8643941],
+    [43.6371081, 3.8643719],
+    [43.6369641, 3.8640284],
+    [43.6368126, 3.8641488],
+    [43.636963, 3.8645078],
+    [43.6371, 3.8644412]
+   ],
+   "top": 4,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6370473, 3.8638206],
+    [43.6369645, 3.8638867],
+    [43.6370012, 3.863974],
+    [43.6372232, 3.8637969],
+    [43.6371864, 3.8637096],
+    [43.6370586, 3.8638116],
+    [43.6370664, 3.8638307],
+    [43.6370551, 3.8638396]
+   ],
+   "top": 3.7,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6368611, 3.8640852],
+    [43.6368245, 3.8639983],
+    [43.6367686, 3.8640429],
+    [43.6368052, 3.8641298]
+   ],
+   "top": 3.8,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6370296, 3.8639214],
+    [43.6370799, 3.8638811],
+    [43.6370711, 3.8638605],
+    [43.6370209, 3.8639008]
+   ],
+   "top": 3.4,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  }
+ ]
+}

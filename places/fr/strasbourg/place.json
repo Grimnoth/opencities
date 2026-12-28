@@ -1,0 +1,185 @@
+{
+  "id": "fr/strasbourg",
+  "name": "Strasbourg",
+  "region": "Grand Est",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "斯特拉斯堡",
+      "region": "大东部大区"
+    },
+    "es": {
+      "name": "Estrasburgo",
+      "region": "Gran Este"
+    },
+    "fr": {
+      "name": "Strasbourg",
+      "region": "Grand Est"
+    },
+    "ja": {
+      "name": "ストラスブール",
+      "region": "グラン・テスト"
+    },
+    "de": {
+      "name": "Straßburg",
+      "region": "Grand Est"
+    },
+    "pt": {
+      "name": "Estrasburgo",
+      "region": "Grande Leste"
+    },
+    "it": {
+      "name": "Strasburgo",
+      "region": "Grande Est"
+    },
+    "ko": {
+      "name": "스트라스부르",
+      "region": "Grand Est"
+    },
+    "hi": {
+      "name": "स्ट्रासबर्ग",
+      "region": "Grand Est"
+    },
+    "pl": {
+      "name": "Strasburg",
+      "region": "Grand Est"
+    },
+    "ru": {
+      "name": "Страсбург",
+      "region": "Гранд-Эст"
+    },
+    "he": {
+      "name": "שטרסבורג",
+      "region": "Grand Est"
+    },
+    "fi": {
+      "name": "Strasbourg",
+      "region": "Grand Est"
+    },
+    "ar": {
+      "name": "ستراسبورغ",
+      "region": "الشرق العظيم"
+    },
+    "id": {
+      "name": "Strasbourg",
+      "region": "Grand Est"
+    },
+    "tr": {
+      "name": "Strazburg",
+      "region": "Grand Est"
+    },
+    "vi": {
+      "name": "Strasbourg",
+      "region": "Grand Est"
+    },
+    "ne": {
+      "name": "Strasbourg",
+      "region": "Grand Est"
+    },
+    "th": {
+      "name": "สทราซบูร์",
+      "region": "Grand Est"
+    }
+  },
+  "kind": "city",
+  "center": [
+    48.58189,
+    7.75103
+  ],
+  "reach": 6000,
+  "population": 291313,
+  "populationSource": "https://www.openstreetmap.org/relation/71033",
+  "qualifies": "Strasbourg has about 291,313 people.",
+  "osm": "relation/71033",
+  "wikidata": "Q6602",
+  "style": "strasbourg",
+  "maintainers": [
+    "ThomasBuu"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 92366,
+    "drawn": 44200,
+    "recorded": 38902,
+    "floors": 398,
+    "guessed": 4900,
+    "sections": 24292,
+    "bridges": 864,
+    "trees": 100000,
+    "mappedTrees": 102757,
+    "canopy": 211114
+  },
+  "relief": 33,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      48.5817,
+      7.7503
+    ],
+    "facing": 52,
+    "distance": 780,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      48.5801,
+      7.7525
+    ],
+    "facing": 326,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"r3541088","name":"Cathédrale Notre-Dame","names":{"zh":"聖瑪麗教堂","es":"Catedral de Estrasburgo","fr":"Cathédrale Notre-Dame de Strasbourg","ja":"ストラスブール大聖堂","de":"Straßburger Münster","pt":"Catedral de Estrasburgo","it":"Cattedrale di Strasburgo","ko":"스트라스부르 대성당","hi":"स्त्रासबुर कैथेड्रल","pl":"Katedra Najświętszej Marii Panny w Strasburgu","ru":"Страсбургский собор","he":"קתדרלת שטרסבורג","fi":"Strasbourgin katedraali","ar":"كاتدرائية ستراسبورغ","id":"Katedral Strasbourg","tr":"Strazburg Notre Dame Katedrali","vi":"Nhà thờ lớn Strasbourg","th":"อาสนวิหารสทราซบูร์"}},
+    {"id":"w40217747","name":"Barrage Vauban","wikidata":"Q2885001","names":{"zh":"沃邦拦河坝","fr":"Barrage Vauban","ja":"バラージュ・ヴォーバン","it":"Barrage Vauban","hi":"बाराज वोबाँ"}},
+    {"id":"r275451","name":"Parlement européen","names":{"zh":"欧盟议会大厦","es":"Edificio Louise Weiss","fr":"Bâtiment Louise-Weiss","ja":"ルイーズ・ワイス","de":"Louise-Weiss-Gebäude","fi":"Louise Weiss","ar":"مقر البرلمان الأوروبي في ستراسبورغ"}},
+    {"id":"w40457313","name":"Église Saint-Paul","names":{"zh":"圣保罗教堂","es":"Iglesia San Pablo de Estrasburgo","fr":"Église Saint-Paul de Strasbourg","de":"Paulskirche","it":"Chiesa di San Paolo","hi":"सेंट पॉल्स चर्च, स्ट्रासबर्ग","ru":"Церковь Святого Павла"}},
+    {"id":"r226986","name":"Palais du Rhin","names":{"zh":"莱茵宫","fr":"Palais du Rhin","de":"Palais du Rhin","pt":"Palais du Rhin","it":"Palais du Rhin","hi":"पाले दु रैं"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "Ville et Eurométropole de Strasbourg, Patrimoine arboré",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.strasbourg.eu/explore/dataset/patrimoine_arbore/",
+      "used": "Positions, heights and species of the city's own trees"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "private": [
+    "w45679481"
+  ]
+}

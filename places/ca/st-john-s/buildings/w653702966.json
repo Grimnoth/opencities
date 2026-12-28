@@ -1,0 +1,310 @@
+{
+ "id": "w653702966",
+ "name": "Confederation Building",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 56,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+ ],
+ "notes": "Simple blocks on purpose, because Canada's exception for buildings in public places doesn't mention 3D models and the building's architect may still be protected. The wings, the steps of the tower and its roof were measured in Canada's laser scan. The lantern and flagpole on top are left out. Colors are estimated from the photos listed in SOURCES.md.",
+ "sections": [
+  {
+   "outline": [
+    [
+     47.582629,
+     -52.724313
+    ],
+    [
+     47.582757,
+     -52.724222
+    ],
+    [
+     47.58284,
+     -52.72448
+    ],
+    [
+     47.582712,
+     -52.724571
+    ]
+   ],
+   "top": 14,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.582755,
+     -52.724216
+    ],
+    [
+     47.582884,
+     -52.724124
+    ],
+    [
+     47.582971,
+     -52.724392
+    ],
+    [
+     47.582841,
+     -52.724484
+    ]
+   ],
+   "top": 18,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.58288,
+     -52.724112
+    ],
+    [
+     47.583196,
+     -52.723887
+    ],
+    [
+     47.58329,
+     -52.724175
+    ],
+    [
+     47.582974,
+     -52.7244
+    ]
+   ],
+   "top": 22.5,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.583178,
+     -52.72383
+    ],
+    [
+     47.583372,
+     -52.723691
+    ],
+    [
+     47.58348,
+     -52.724025
+    ],
+    [
+     47.583286,
+     -52.724163
+    ]
+   ],
+   "top": 41.5,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.583217,
+     -52.723806
+    ],
+    [
+     47.58334,
+     -52.723719
+    ],
+    [
+     47.583445,
+     -52.724044
+    ],
+    [
+     47.583322,
+     -52.724132
+    ]
+   ],
+   "top": 51,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate",
+   "base": 41.5
+  },
+  {
+   "outline": [
+    [
+     47.583217,
+     -52.723806
+    ],
+    [
+     47.58334,
+     -52.723719
+    ],
+    [
+     47.583445,
+     -52.724044
+    ],
+    [
+     47.583322,
+     -52.724132
+    ]
+   ],
+   "top": 56,
+   "wall": "#d3bd92",
+   "roofColor": "#7fae9c",
+   "windows": "none",
+   "base": 51,
+   "roof": "pointed",
+   "roofHeight": 5
+  },
+  {
+   "outline": [
+    [
+     47.583389,
+     -52.723743
+    ],
+    [
+     47.583713,
+     -52.723513
+    ],
+    [
+     47.5838,
+     -52.723783
+    ],
+    [
+     47.583476,
+     -52.724013
+    ]
+   ],
+   "top": 20,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.583713,
+     -52.723513
+    ],
+    [
+     47.583818,
+     -52.723438
+    ],
+    [
+     47.583906,
+     -52.723708
+    ],
+    [
+     47.5838,
+     -52.723783
+    ]
+   ],
+   "top": 15.8,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.583818,
+     -52.723438
+    ],
+    [
+     47.584029,
+     -52.723288
+    ],
+    [
+     47.584116,
+     -52.723558
+    ],
+    [
+     47.583906,
+     -52.723708
+    ]
+   ],
+   "top": 11.3,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.583282,
+     -52.724166
+    ],
+    [
+     47.583474,
+     -52.724029
+    ],
+    [
+     47.583583,
+     -52.724365
+    ],
+    [
+     47.58339,
+     -52.724502
+    ]
+   ],
+   "top": 16.3,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.58339,
+     -52.724502
+    ],
+    [
+     47.583583,
+     -52.724365
+    ],
+    [
+     47.583711,
+     -52.724759
+    ],
+    [
+     47.583518,
+     -52.724896
+    ]
+   ],
+   "top": 13.3,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.58357,
+     -52.724859
+    ],
+    [
+     47.583668,
+     -52.72479
+    ],
+    [
+     47.583694,
+     -52.724871
+    ],
+    [
+     47.583597,
+     -52.72494
+    ]
+   ],
+   "top": 12.5,
+   "wall": "#d3bd92",
+   "roofColor": "#8b8d8c",
+   "windows": "separate"
+  }
+ ]
+}

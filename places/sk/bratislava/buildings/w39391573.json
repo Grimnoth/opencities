@@ -1,0 +1,316 @@
+{
+ "id": "w39391573",
+ "name": "Michael's Gate",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 51,
+   "source": "https://en.wikipedia.org/wiki/Michael%27s_Gate",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/39391573",
+  "https://commons.wikimedia.org/wiki/File:Michalsk%C3%A1_Br%C3%A1na_Bratislava.jpg",
+  "https://commons.wikimedia.org/wiki/File:Michalsk%C3%A1_br%C3%A1na_Bratislava_October_2006_006.jpg"
+ ],
+ "notes": "English Wikipedia gives 51 m to the top, with the statue of St. Michael; the map has the same value and no better page could be opened. The square shaft is the map's outline simplified to four corners. Where the gallery, the eight-sided storey, the copper onion roof and its lantern begin (27 m, 35 m, 41.5 m and 45.5 m), their widths and the colors are estimated from two photos on Wikimedia Commons. The statue is drawn as a small point.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.145103,
+     17.106832
+    ],
+    [
+     48.145081,
+     17.106723
+    ],
+    [
+     48.145153,
+     17.106681
+    ],
+    [
+     48.145178,
+     17.106793
+    ]
+   ],
+   "top": 27,
+   "wall": "#e9e4d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.145101,
+     17.106836
+    ],
+    [
+     48.145078,
+     17.106721
+    ],
+    [
+     48.145154,
+     17.106676
+    ],
+    [
+     48.145181,
+     17.106795
+    ]
+   ],
+   "base": 27,
+   "top": 27.6,
+   "wall": "#4a4a48",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.145141,
+     17.106803
+    ],
+    [
+     48.145159,
+     17.106776
+    ],
+    [
+     48.145159,
+     17.106738
+    ],
+    [
+     48.145141,
+     17.106711
+    ],
+    [
+     48.145116,
+     17.106711
+    ],
+    [
+     48.145098,
+     17.106738
+    ],
+    [
+     48.145098,
+     17.106776
+    ],
+    [
+     48.145116,
+     17.106803
+    ]
+   ],
+   "base": 27.6,
+   "top": 35,
+   "wall": "#e9e4d6",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.145144,
+     17.106811
+    ],
+    [
+     48.145164,
+     17.106779
+    ],
+    [
+     48.145164,
+     17.106735
+    ],
+    [
+     48.145144,
+     17.106704
+    ],
+    [
+     48.145114,
+     17.106704
+    ],
+    [
+     48.145093,
+     17.106735
+    ],
+    [
+     48.145093,
+     17.106779
+    ],
+    [
+     48.145114,
+     17.106811
+    ]
+   ],
+   "base": 35,
+   "top": 35.5,
+   "wall": "#3f4a45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.145144,
+     17.106811
+    ],
+    [
+     48.145164,
+     17.106779
+    ],
+    [
+     48.145164,
+     17.106735
+    ],
+    [
+     48.145144,
+     17.106704
+    ],
+    [
+     48.145114,
+     17.106704
+    ],
+    [
+     48.145093,
+     17.106735
+    ],
+    [
+     48.145093,
+     17.106779
+    ],
+    [
+     48.145114,
+     17.106811
+    ]
+   ],
+   "base": 35.5,
+   "top": 41.5,
+   "roof": "dome",
+   "roofHeight": 6,
+   "wall": "#6f9c86",
+   "roofColor": "#6f9c86",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.145135,
+     17.106778
+    ],
+    [
+     48.145143,
+     17.106766
+    ],
+    [
+     48.145143,
+     17.106748
+    ],
+    [
+     48.145135,
+     17.106736
+    ],
+    [
+     48.145123,
+     17.106736
+    ],
+    [
+     48.145115,
+     17.106748
+    ],
+    [
+     48.145115,
+     17.106766
+    ],
+    [
+     48.145123,
+     17.106778
+    ]
+   ],
+   "base": 40.5,
+   "top": 45.5,
+   "wall": "#3f4a45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.145136,
+     17.106783
+    ],
+    [
+     48.145146,
+     17.106768
+    ],
+    [
+     48.145146,
+     17.106746
+    ],
+    [
+     48.145136,
+     17.106731
+    ],
+    [
+     48.145122,
+     17.106731
+    ],
+    [
+     48.145111,
+     17.106746
+    ],
+    [
+     48.145111,
+     17.106768
+    ],
+    [
+     48.145122,
+     17.106783
+    ]
+   ],
+   "base": 45.5,
+   "top": 48.5,
+   "roof": "dome",
+   "roofHeight": 3,
+   "wall": "#6f9c86",
+   "roofColor": "#6f9c86",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.14513,
+     17.106763
+    ],
+    [
+     48.145133,
+     17.10676
+    ],
+    [
+     48.145133,
+     17.106755
+    ],
+    [
+     48.14513,
+     17.106751
+    ],
+    [
+     48.145127,
+     17.106751
+    ],
+    [
+     48.145125,
+     17.106755
+    ],
+    [
+     48.145125,
+     17.10676
+    ],
+    [
+     48.145127,
+     17.106763
+    ]
+   ],
+   "base": 48,
+   "top": 51,
+   "roof": "pointed",
+   "roofHeight": 2.5,
+   "wall": "#6f9c86",
+   "roofColor": "#6f9c86",
+   "windows": "none"
+  }
+ ]
+}

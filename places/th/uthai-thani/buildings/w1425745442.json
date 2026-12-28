@@ -1,0 +1,60 @@
+{
+  "id": "w1425745442",
+  "name": "Crystal Temple",
+  "by": "MrBigleg",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1425745442"
+  ],
+  "notes": "A plain block on OpenStreetMap's outline, because the open photos I found only show the inside. OpenStreetMap's main name is the Thai one, which means the 100 meter glass hall, and Crystal Temple is its other English name there. The height of 10 m and the color are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          15.332787,
+          100.072194
+        ],
+        [
+          15.332664,
+          100.072135
+        ],
+        [
+          15.332683,
+          100.07209
+        ],
+        [
+          15.332516,
+          100.072004
+        ],
+        [
+          15.332491,
+          100.072057
+        ],
+        [
+          15.332405,
+          100.07202
+        ],
+        [
+          15.331955,
+          100.072997
+        ],
+        [
+          15.332211,
+          100.07312
+        ],
+        [
+          15.332232,
+          100.073055
+        ],
+        [
+          15.332343,
+          100.073102
+        ]
+      ],
+      "top": 10,
+      "wall": "#e4e1da",
+      "roofColor": "#b9bbbb",
+      "windows": "auto"
+    }
+  ]
+}

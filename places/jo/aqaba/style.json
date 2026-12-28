@@ -1,0 +1,11 @@
+{
+  "about": "Cream and honey walls with pale flat roofs against the reddish brown hills above the Gulf.",
+  "walls": ["#eadcc7", "#d8bc98", "#ece2d6", "#d4b296", "#e9ccac", "#d4cabb"],
+  "roofs": ["#c8bcaa", "#ded6c8", "#c9b39e"],
+  "ground": "#cda980",
+  "road": "#696260",
+  "green": "#64834b",
+  "wild": "#b88f69",
+  "clear": 7800,
+  "glass": 0.35
+}

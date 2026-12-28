@@ -1,0 +1,70 @@
+{
+  "id": "w522563657",
+  "name": "Waterfront structure",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/522563657/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Estimated low residential boathouse/outbuilding height replacing an imported 18.13 m OSM height tag on Snell Isle where 2018 LIDAR shows zero roof returns and 5.0 m p90 unclassified returns.",
+  "sections": [
+    {
+      "outline": [
+        [
+          27.8002641,
+          -82.6103363
+        ],
+        [
+          27.8003066,
+          -82.6103274
+        ],
+        [
+          27.8003491,
+          -82.6103185
+        ],
+        [
+          27.8003429,
+          -82.6102809
+        ],
+        [
+          27.8003004,
+          -82.6102897
+        ],
+        [
+          27.8002579,
+          -82.6102986
+        ],
+        [
+          27.8002154,
+          -82.6103074
+        ],
+        [
+          27.8002216,
+          -82.6103451
+        ],
+        [
+          27.8001791,
+          -82.610354
+        ],
+        [
+          27.8001366,
+          -82.6103628
+        ],
+        [
+          27.8001428,
+          -82.6104005
+        ],
+        [
+          27.8001853,
+          -82.6103916
+        ],
+        [
+          27.8002703,
+          -82.6103739
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

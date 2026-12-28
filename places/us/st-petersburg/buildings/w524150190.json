@@ -1,0 +1,35 @@
+{
+  "id": "w524150190",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The 15.5 m map height is inconsistent with the low-rise footprint in NAIP and Pinellas 3DEP. No reliable high roof plane. Height estimated from the median of nearby low roof returns within 45 m, rounded to half a meter. This is a shape estimate only.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/524150190",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7807811,
+          -82.6668331
+        ],
+        [
+          27.78066,
+          -82.6668313
+        ],
+        [
+          27.780658,
+          -82.6669511
+        ],
+        [
+          27.7807791,
+          -82.6669529
+        ]
+      ],
+      "top": 4.0,
+      "windows": "auto"
+    }
+  ]
+}

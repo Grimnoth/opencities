@@ -1,0 +1,265 @@
+{
+  "id": "gb/cambridge",
+  "name": "Cambridge",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "剑桥",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Cambridge",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Cambridge",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ケンブリッジ",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Cambridge",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Cambridge",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Cambridge",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "케임브리지",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "कैम्ब्रिज",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Cambridge",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Кембридж",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "Cambridge",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Cambridge",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "كامبريدج",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Cambridge",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Cambridge",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Cambridge",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "क्याम्ब्रिज",
+      "region": "England"
+    },
+    "th": {
+      "name": "เคมบริดจ์",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.201,
+    0.125
+  ],
+  "reach": 5000,
+  "population": 145818,
+  "populationSource": "https://www.openstreetmap.org/node/20971094",
+  "qualifies": "Cambridge has about 145,818 people.",
+  "osm": "relation/295355",
+  "wikidata": "Q350",
+  "style": "cambridge",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 46983,
+    "drawn": 44200,
+    "recorded": 42495,
+    "floors": 728,
+    "guessed": 977,
+    "sections": 18182,
+    "bridges": 136,
+    "trees": 82760,
+    "mappedTrees": 82760,
+    "joined": 2783,
+    "blocks": 1240
+  },
+  "relief": 46,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      52.2046,
+      0.115
+    ],
+    "facing": 72,
+    "distance": 330,
+    "rise": 0.16
+  },
+  "walk": {
+    "at": [
+      52.20435,
+      0.11445
+    ],
+    "facing": 68
+  },
+  "landmarks": [
+    {
+      "id": "w164848633",
+      "name": "King's College Chapel",
+      "wikidata": "Q1263246",
+      "names": {
+        "zh": "国王学院礼拜堂",
+        "es": "Capilla del King's College",
+        "fr": "King's College Chapel",
+        "ja": "キングス・カレッジ・チャペル",
+        "de": "King's College Chapel",
+        "pt": "King's College Chapel",
+        "it": "Cappella del King's College",
+        "pl": "King’s College Chapel",
+        "ru": "Часовня Королевского колледжа",
+        "he": "קפלת קינגס קולג'",
+        "ar": "كنيسة كلية الملك، كامبريدج",
+        "tr": "King's College Şapeli"
+      }
+    },
+    {
+      "id": "w151179441",
+      "name": "Trinity College",
+      "wikidata": "Q332342",
+      "names": {
+        "zh": "剑桥大学三一学院",
+        "es": "Trinity College",
+        "fr": "Trinity College",
+        "ja": "トリニティ・カレッジ",
+        "de": "Trinity College",
+        "pt": "Trinity College",
+        "it": "Trinity College",
+        "ko": "트리니티 대학교",
+        "hi": "ट्रिनिटी कॉलेज, कैम्ब्रिज",
+        "pl": "Trinity College",
+        "ru": "Тринити-колледж Кембриджского университета",
+        "he": "טריניטי קולג'",
+        "fi": "Trinity College",
+        "ar": "كلية الثالوث، كامبريدج",
+        "tr": "Trinity College",
+        "vi": "Cao đẳng Trinity"
+      }
+    },
+    {
+      "id": "w172186487",
+      "name": "Bridge of Sighs",
+      "wikidata": "Q3397409",
+      "names": {
+        "zh": "叹息桥",
+        "es": "Puente de los Suspiros",
+        "fr": "Pont des Soupirs",
+        "ja": "ため息橋",
+        "it": "Ponte dei Sospiri",
+        "ru": "Мост Вздохов"
+      }
+    },
+    {
+      "id": "w148215555",
+      "name": "Mathematical Bridge",
+      "wikidata": "Q2980588",
+      "names": {
+        "zh": "数学桥",
+        "es": "Puente matemático",
+        "fr": "Mathematical Bridge",
+        "de": "Mathematical Bridge",
+        "ru": "Математический мост",
+        "fi": "Mathematical Bridge"
+      }
+    },
+    {
+      "id": "w5649709",
+      "name": "Fitzwilliam Museum",
+      "wikidata": "Q1421440",
+      "names": {
+        "zh": "菲茨威廉博物馆",
+        "es": "Museo Fitzwilliam",
+        "fr": "Fitzwilliam Museum",
+        "ja": "フィッツウィリアム美術館",
+        "de": "Fitzwilliam-Museum",
+        "pt": "Museu Fitzwilliam",
+        "it": "Fitzwilliam Museum",
+        "ko": "피츠윌리엄 박물관",
+        "pl": "Fitzwilliam Museum",
+        "ru": "Музей Фицуильяма",
+        "he": "מוזיאון פיצוויליאם",
+        "ar": "متحف فيتزوليم",
+        "id": "Fitzwilliam Museum",
+        "tr": "Fitzwilliam Müzesi"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme 1 m (2023), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2023. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Historic England, National Heritage List for England, edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://historicengland.org.uk/listing/the-list/data-downloads/",
+      "notice": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026",
+      "used": "Where old buildings stand, to paint them as stone, brick or plaster"
+    },
+    {
+      "name": "Environment Agency, National LIDAR Programme 1 m (2023), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2023. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021 and 2026) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Gardens and farmland that the map doesn't have"
+    }
+  ]
+}

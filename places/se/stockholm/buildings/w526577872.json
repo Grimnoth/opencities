@@ -1,0 +1,162 @@
+{
+ "id": "w526577872",
+ "name": "House by Skeppar Karls Gränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/526577872",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The color of the walls is from OpenStreetMap. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3255577,
+     18.0743382
+    ],
+    [
+     59.3255622,
+     18.0744614
+    ],
+    [
+     59.3256745,
+     18.074435
+    ],
+    [
+     59.325652,
+     18.0742941
+    ]
+   ],
+   "top": 23.6,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#cbb880",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3255582,
+     18.0743385
+    ],
+    [
+     59.3255547,
+     18.0743389
+    ],
+    [
+     59.3255591,
+     18.0744615
+    ],
+    [
+     59.3255626,
+     18.074461
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#dacead",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.325674,
+     18.0744349
+    ],
+    [
+     59.3256773,
+     18.0744329
+    ],
+    [
+     59.325655,
+     18.0742927
+    ],
+    [
+     59.3256517,
+     18.0742947
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#dacead",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.325583,
+     18.0743974
+    ],
+    [
+     59.3255839,
+     18.0744121
+    ],
+    [
+     59.3255973,
+     18.074409
+    ],
+    [
+     59.3255964,
+     18.0743943
+    ]
+   ],
+   "base": 22.04,
+   "top": 24.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3256279,
+     18.0743869
+    ],
+    [
+     59.3256288,
+     18.0744016
+    ],
+    [
+     59.3256422,
+     18.0743984
+    ],
+    [
+     59.3256413,
+     18.0743837
+    ]
+   ],
+   "base": 22.04,
+   "top": 24.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3256648,
+     18.0743774
+    ],
+    [
+     59.325667,
+     18.0743761
+    ],
+    [
+     59.325663,
+     18.0743509
+    ],
+    [
+     59.3256608,
+     18.0743522
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

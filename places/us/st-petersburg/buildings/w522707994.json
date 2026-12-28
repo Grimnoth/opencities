@@ -1,0 +1,50 @@
+{
+  "id": "w522707994",
+  "name": "Residential building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/522707994/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Estimated low residential height replacing an imported 16.30 m OSM height tag on a cleared or low residential lot where 2018 LIDAR has zero classified roof returns and 0.2 m p90 unclassified returns.",
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7601292,
+          -82.6632392
+        ],
+        [
+          27.7601284,
+          -82.6630826
+        ],
+        [
+          27.7598745,
+          -82.6630844
+        ],
+        [
+          27.7598759,
+          -82.6633402
+        ],
+        [
+          27.759957,
+          -82.6633396
+        ],
+        [
+          27.7599566,
+          -82.663264
+        ],
+        [
+          27.759977,
+          -82.6632638
+        ],
+        [
+          27.7599769,
+          -82.6632403
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

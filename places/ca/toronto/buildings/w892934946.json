@@ -1,0 +1,18 @@
+{
+  "id": "w892934946",
+  "name": "Gibraltar Point Lighthouse",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 24.99,
+      "source": "https://tpl.ca/blogs/post/gibraltar-point-lighthouse-history-old-pictures/",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/892934946",
+    "https://tpl.ca/blogs/post/gibraltar-point-lighthouse-history-old-pictures/",
+    "https://commons.wikimedia.org/wiki/File:Gibraltar_Point_Toronto.jpg"
+  ],
+  "notes": "The Toronto Public Library gives 82 ft to the vane and 64 ft of stonework. The original model uses the mapped hexagonal footprint, with approximate lantern trim and openings."
+}

@@ -1,0 +1,88 @@
+{
+ "id": "w798092377",
+ "name": "Nib International Bank Headquarters",
+ "by": "yonas-g",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/798092377",
+  "https://sites.research.google/gr/open-buildings/temporal/",
+  "https://addisfortune.news/nib-bank-finds-home-in-hive",
+  "https://commons.wikimedia.org/wiki/File:Abenezer_shewag_addis_001.jpg"
+ ],
+ "notes": "Drawn 140 m tall, which is estimated from a skyline photo and its 37 floors. Wikipedia's list of Africa's tallest buildings says 159 m, which no other source confirms, so no height is given. The tower's place on its lot is from satellite heights.",
+ "sections": [
+  {
+   "outline": [
+    [
+     9.0148009,
+     38.7499942
+    ],
+    [
+     9.0152424,
+     38.7507186
+    ],
+    [
+     9.0150362,
+     38.7508916
+    ],
+    [
+     9.0144818,
+     38.7502324
+    ]
+   ],
+   "top": 18,
+   "windows": "bands",
+   "wall": "#c5bfb2",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     9.0146178,
+     38.7502551
+    ],
+    [
+     9.0148774,
+     38.7506807
+    ],
+    [
+     9.0151067,
+     38.7505373
+    ],
+    [
+     9.0148471,
+     38.7501117
+    ]
+   ],
+   "base": 18,
+   "top": 133,
+   "windows": "glass",
+   "wall": "#7b8a90",
+   "roofColor": "#8a9094"
+  },
+  {
+   "outline": [
+    [
+     9.0146549,
+     38.7502639
+    ],
+    [
+     9.0148862,
+     38.7506431
+    ],
+    [
+     9.0150696,
+     38.7505284
+    ],
+    [
+     9.0148383,
+     38.7501492
+    ]
+   ],
+   "base": 133,
+   "top": 140,
+   "windows": "none",
+   "wall": "#8d9499",
+   "roofColor": "#8d9499"
+  }
+ ]
+}

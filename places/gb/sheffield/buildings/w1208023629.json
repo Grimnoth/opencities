@@ -1,0 +1,65 @@
+{
+ "id": "w1208023629",
+ "name": "Block 2, Tenter Street",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 46,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1208023629",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence). Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3839211,
+     -1.4730077
+    ],
+    [
+     53.3841438,
+     -1.472574
+    ],
+    [
+     53.3840492,
+     -1.4724374
+    ],
+    [
+     53.3838264,
+     -1.4728711
+    ]
+   ],
+   "top": 26.5,
+   "wall": "#8f6350",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3840492,
+     -1.4724374
+    ],
+    [
+     53.3840802,
+     -1.4723769
+    ],
+    [
+     53.3841749,
+     -1.4725135
+    ],
+    [
+     53.3841438,
+     -1.472574
+    ]
+   ],
+   "top": 46,
+   "wall": "#6d6a68",
+   "windows": "separate"
+  }
+ ]
+}

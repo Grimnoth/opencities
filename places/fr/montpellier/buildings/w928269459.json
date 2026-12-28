@@ -1,0 +1,102 @@
+{
+ "id": "w928269459",
+ "name": "Maladie Infectieuse Tropicale",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 11.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6277239, 3.8551152],
+    [43.62767, 3.855171],
+    [43.6277149, 3.8552579],
+    [43.627652, 3.8553199],
+    [43.6276071, 3.8552392],
+    [43.6274454, 3.8554129],
+    [43.6276161, 3.8557479],
+    [43.6279035, 3.8554502]
+   ],
+   "top": 7.8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.627702, 3.8554667],
+    [43.6276258, 3.8555459],
+    [43.6276925, 3.8556675],
+    [43.6279006, 3.8554513],
+    [43.6277095, 3.8551028],
+    [43.6275041, 3.8553163],
+    [43.6275418, 3.8553851],
+    [43.6275541, 3.8553724],
+    [43.6275839, 3.8554268],
+    [43.6276452, 3.8553632]
+   ],
+   "top": 11.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6276146, 3.8555575],
+    [43.6276427, 3.8555283],
+    [43.6275541, 3.8553724],
+    [43.6275418, 3.8553851],
+    [43.6275041, 3.8553163],
+    [43.6274199, 3.8554037],
+    [43.6274687, 3.8554927],
+    [43.6275125, 3.8554474],
+    [43.6275243, 3.8554691],
+    [43.6275513, 3.8554412]
+   ],
+   "top": 8.4,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.627611, 3.8557522],
+    [43.6276925, 3.8556675],
+    [43.6276258, 3.8555459],
+    [43.6275443, 3.8556306]
+   ],
+   "top": 8.2,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6275443, 3.8556306],
+    [43.6276146, 3.8555575],
+    [43.6275513, 3.8554412],
+    [43.6275243, 3.8554691],
+    [43.6275125, 3.8554474],
+    [43.6274687, 3.8554927]
+   ],
+   "top": 11.9,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6276055, 3.8554604],
+    [43.6276648, 3.8553988],
+    [43.6276452, 3.8553632],
+    [43.6275859, 3.8554247]
+   ],
+   "top": 4.6,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

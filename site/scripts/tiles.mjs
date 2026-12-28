@@ -32,7 +32,7 @@ const spanOf = (ring) => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min
 export function headOf(id, place) {
   const [lat, lon] = place.center, wide = M * Math.cos((lat * Math.PI) / 180), reach = place.reach * EDGE, up = reach / M, side = reach / wide;
   return {
-    id, center: place.center, reach, border: place.border, style: place.style,
+    id, center: place.center, reach, border: place.border, /** Places with the same style share their colors. One with its own goes by its id. */ style: place.look ? id : place.style,
     /** West, south, east and north, in degrees. */
     box: [lon - side, lat - up, lon + side, lat + up],
     /** The same box in this place's own meters. */
@@ -67,7 +67,10 @@ async function open(head, folder, place) {
     for (const [group, id] of rows.x ?? []) rows.p = [...rows.p.filter((r) => r[8] !== group), ...json(join(files, `${id}.json`))];
     if (rows.s) rows.p.push(...json(join(files, `${key}-small.json`)).p);
     Object.assign(known, rows.k);
-    if (rows.m?.length) throw new Error(`${head.id} has 3D landmarks, which the shared map can't show yet`);
+    for (const [, model] of rows.m ?? []) {
+      if (!model.site) throw new Error(`${head.id} has 3D landmarks, which the shared map can't show yet`);
+      add("sites", model.id, [[model.id, ...model.site.flat()]], model.site, 0);
+    }
     for (const r of rows.b) add("b", r[1], [r], two(r.slice(3)), r[2] / 2);
     for (const kind of ["p", "t"]) {
       const groups = new Map();
@@ -142,7 +145,7 @@ export function fullTile(box, places, things) {
   const towns = new Map(), town = (place) => towns.get(place.style) ?? towns.set(place.style, { style: place.style, b: [], p: [], t: [], s: [], k: {} }).get(place.style);
   for (const t of things) {
     const own = town(t.place), to = stepsIn(box, t.place);
-    for (const r of t.rows) own[t.kind].push(moved(r, { b: 3, p: 10, t: 10, s: 1 }[t.kind], to));
+    for (const r of t.rows) (own[t.kind] ??= []).push(moved(r, { b: 3, p: 10, t: 10, s: 1, sites: 1 }[t.kind], to));
     if (t.place.known[t.id]) own.k[t.id] = t.place.known[t.id];
   }
   const decks = [], around = [], posts = [], trees = [];
@@ -167,7 +170,7 @@ const steps = (list) => list.map((v, i) => v - (i ? list[i - 1] : 0));
 export function simpleTile(zoom, box, places, cells) {
   const keep = KEEP[zoom], blocks = {};
   for (const [cell, things] of cells) for (const t of things) {
-    if (t.kind === "s" || (t.high < keep.tall && t.size < keep.wide)) continue;
+    if (t.kind === "s" || t.kind === "sites" || (t.high < keep.tall && t.size < keep.wide)) continue;
     const to = stepsIn(box, t.place), r = t.rows.reduce((a, b) => (t.kind === "b" || areaOf(two(b.slice(10))) <= areaOf(two(a.slice(10))) ? a : b));
     ((blocks[cell] ??= {})[t.place.style] ??= []).push(t.kind === "b" ? moved(r, 3, to) : [r[8] % 1e6, r[9], Math.round(t.high * 2), ...two(r.slice(10)).flatMap(to)]);
   }
@@ -243,7 +246,7 @@ export async function makeTiles(ids, from, to, say = () => {}) {
     };
     root[key] = [...(await make(TOP, gx, gy)).entry, stamp];
   }
-  writeFileSync(join(to, "root.json"), JSON.stringify({ tiles: root }));
+  writeFileSync(join(to, "root.json"), JSON.stringify({ tiles: root, looks: Object.fromEntries(heads.filter((h) => h.place.look).map((h) => [h.id, h.place.look])) }));
   for (const f of readdirSync(to)) if (!used.has(f)) rmSync(join(to, f));
   return count;
 }

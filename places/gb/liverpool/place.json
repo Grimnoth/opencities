@@ -1,0 +1,264 @@
+{
+  "id": "gb/liverpool",
+  "name": "Liverpool",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "利物浦",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Liverpool",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Liverpool",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "リヴァプール",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Liverpool",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Liverpool",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Liverpool",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "리버풀",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "लिवरपूल",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Liverpool",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Ливерпуль",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "ליברפול",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Liverpool",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "ليفربول",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Liverpool",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Liverpool",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Liverpool",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "लिभरपुल",
+      "region": "England"
+    },
+    "th": {
+      "name": "ลิเวอร์พูล",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.4113,
+    -2.9955
+  ],
+  "reach": 5500,
+  "population": 434900,
+  "populationSource": "https://www.openstreetmap.org/node/21421501",
+  "qualifies": "Liverpool has about 434,900 people.",
+  "osm": "relation/172987",
+  "wikidata": "Q24826",
+  "style": "northern",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 145370,
+    "drawn": 26000,
+    "recorded": 25623,
+    "floors": 97,
+    "guessed": 280,
+    "sections": 12254,
+    "bridges": 266,
+    "trees": 82408,
+    "mappedTrees": 37614,
+    "joined": 119370,
+    "blocks": 45957
+  },
+  "relief": 67,
+  "built": "2026-12-27",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      53.4049,
+      -2.995
+    ],
+    "facing": 78,
+    "distance": 900,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      53.4053,
+      -2.9975
+    ],
+    "facing": 68,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {
+      "id": "w24611033",
+      "name": "Royal Liver Building",
+      "names": {
+        "zh": "皇家利物大厦",
+        "es": "Royal Liver Building",
+        "fr": "Royal Liver Building",
+        "ja": "ロイヤル・リヴァー・ビルディング",
+        "de": "Royal Liver Building",
+        "it": "Royal Liver Building",
+        "pl": "Royal Liver Building",
+        "ru": "Royal Liver Building",
+        "he": "בניין ליבר המלכותי"
+      }
+    },
+    {
+      "id": "w157514651",
+      "name": "Royal Albert Dock",
+      "wikidata": "Q2831123",
+      "also": [
+        "w155196209",
+        "w25695226",
+        "w155196210",
+        "w155196214",
+        "w157514652"
+      ],
+      "names": {
+        "zh": "阿爾伯特碼頭",
+        "es": "Royal Albert Dock",
+        "fr": "Royal Albert Dock",
+        "ja": "アルバート・ドック",
+        "it": "Albert Dock",
+        "ru": "Albert dog",
+        "he": "מעגן אלברט"
+      }
+    },
+    {
+      "id": "w263988289",
+      "name": "Liverpool Cathedral",
+      "names": {
+        "zh": "利物浦座堂",
+        "es": "Catedral de Liverpool",
+        "fr": "Cathédrale de Liverpool",
+        "ja": "リバプール大聖堂",
+        "de": "Liverpool Cathedral",
+        "pt": "Catedral de Liverpool",
+        "it": "Cattedrale di Liverpool",
+        "ko": "리버풀 대성당",
+        "pl": "Katedra w Liverpoolu",
+        "ru": "Ливерпульский собор",
+        "he": "קתדרלת ליברפול",
+        "ar": "كاتدرائية ليفربول",
+        "tr": "Liverpool Katedrali"
+      }
+    },
+    {
+      "id": "w44722328",
+      "name": "Metropolitan Cathedral",
+      "names": {
+        "zh": "利物浦基督君王都主教座堂",
+        "es": "Catedral Metropolitana de Liverpool",
+        "fr": "Cathédrale métropolitaine du Christ-Roi de Liverpool",
+        "ja": "リヴァプールメトロポリタン大聖堂",
+        "de": "Liverpool Metropolitan Cathedral",
+        "pt": "Catedral Metropolitana de Liverpool",
+        "it": "Cattedrale metropolitana di Cristo Re",
+        "pl": "Katedra Metropolitarna w Liverpoolu",
+        "ru": "Ливерпульский католический собор",
+        "id": "Katedral Kristus Raja, Liverpool",
+        "tr": "Liverpool Metropoliten Katedrali"
+      }
+    },
+    {
+      "id": "w188699284",
+      "name": "Anfield",
+      "wikidata": "Q45671",
+      "also": [
+        "w188699281",
+        "w188699282",
+        "w188699283"
+      ],
+      "names": {
+        "zh": "安菲尔德球场",
+        "es": "Anfield",
+        "fr": "Anfield",
+        "ja": "アンフィールド",
+        "de": "Anfield",
+        "pt": "Anfield",
+        "it": "Anfield",
+        "ko": "안필드",
+        "pl": "Anfield",
+        "ru": "Энфилд",
+        "he": "אצטדיון אנפילד",
+        "fi": "Anfield",
+        "ar": "ملعب أنفيلد",
+        "id": "Anfield",
+        "tr": "Anfield",
+        "vi": "Sân vận động Anfield",
+        "th": "แอนฟีลด์"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Ground heights, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

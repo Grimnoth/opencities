@@ -1,0 +1,13 @@
+{
+  "id": "w996820014",
+  "name": "Gioia 22",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 121.4,
+      "source": "https://www.skyscrapercenter.com/building/gioia-22/31426",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The shape is the survey's, which stops at 110 m, because the region measured the tower before it was finished."
+}

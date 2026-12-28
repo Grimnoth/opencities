@@ -24,18 +24,28 @@ export function wideWater(list, [lat0]) {
   return list.filter((e) => e.tags?.natural === "water").flatMap((e) => (e.geometry ? [e.geometry.map((p) => [p.lon, p.lat])] : ringsOf(e.members ?? []))).filter((r) => r.length > 3 && Math.abs(area(r.map(([x, y]) => [x * kx * 2, y * METERS * 2]))) > 100_000);
 }
 
-/** Water lies level, but its measured heights are bumpy and pick up the towers on its shore. Each outline takes a height from its lower parts, and outlines that touch, such as a river and its bay, share the lowest. */
-export function levelWater(up, across, half, [lat0, lon0], outlines) {
+/** Outlines of the islands in those lakes, as [longitude, latitude] corners. */
+export const islandsOf = (list) => list.filter((e) => e.tags?.natural === "water").flatMap((e) => ringsOf((e.members ?? []).filter((m) => m.role === "inner").map((m) => ({ ...m, role: "outer" }))));
+
+/** Water lies level, but its measured heights are bumpy and pick up the towers on its shore. Each outline takes a height from its lower parts, and outlines that touch, such as a river and its bay, share the lowest. With `islands`, those keep their own heights, and the shore is low enough for the water to end there. */
+export function levelWater(up, across, half, [lat0, lon0], outlines, islands = null) {
   const cell = (2 * half) / (across - 1), kx = METERS * Math.cos((lat0 * Math.PI) / 180), out = Array.from(up), pools = [];
-  for (const ring of outlines) {
+  const spotsIn = (ring) => {
     const in_ = [], xs = ring.map((p) => ((p[0] - lon0) * kx + half) / cell), ys = ring.map((p) => (half - (p[1] - lat0) * METERS) / cell);
     for (let j = Math.max(0, Math.ceil(Math.min(...ys))); j <= Math.min(across - 1, Math.max(...ys)); j++) for (let i = Math.max(0, Math.ceil(Math.min(...xs))); i <= Math.min(across - 1, Math.max(...xs)); i++) if (inside([lon0 + (i * cell - half) / kx, lat0 + (half - j * cell) / METERS], ring)) in_.push(j * across + i);
+    return in_;
+  };
+  const dry = new Set((islands ?? []).flatMap(spotsIn));
+  for (const ring of outlines) {
+    const in_ = spotsIn(ring).filter((k) => !dry.has(k));
     if (in_.length < 20) continue;
     pools.push({ in_, corners: new Set(ring.map(String)), level: in_.map((k) => up[k]).sort((a, b) => a - b)[in_.length >> 2] });
   }
   const touching = pools.flatMap((a, i) => pools.slice(i + 1).filter((b) => [...a.corners].some((c) => b.corners.has(c))).map((b) => [a, b]));
   for (let again = true; again; ) { again = false; for (const [a, b] of touching) if (a.level !== b.level) { a.level = b.level = Math.min(a.level, b.level); again = true; } }
   for (const { in_, level } of pools) for (const k of in_) out[k] = level;
+  // A cliff starts one spot behind the shore. Between two spots, the water would climb its foot.
+  if (islands) { const wet = new Set(pools.flatMap((p) => p.in_)); for (const { in_, level } of pools) for (const k of in_) for (const dj of [-1, 0, 1]) for (const di of [-1, 0, 1]) { const i = (k % across) + di, j = Math.floor(k / across) + dj, q = j * across + i; if (i >= 0 && j >= 0 && i < across && j < across && !wet.has(q)) out[q] = Math.min(out[q], level + 0.5); } }
   return out;
 }
 

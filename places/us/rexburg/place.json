@@ -1,0 +1,195 @@
+{
+  "id": "us/rexburg",
+  "name": "Rexburg",
+  "region": "Idaho",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Rexburg",
+      "region": "爱达荷州"
+    },
+    "es": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "fr": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "ja": {
+      "name": "Rexburg",
+      "region": "アイダホ州"
+    },
+    "de": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "pt": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "it": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "ko": {
+      "name": "Rexburg",
+      "region": "아이다호"
+    },
+    "hi": {
+      "name": "Rexburg",
+      "region": "आयडाहो"
+    },
+    "pl": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "ru": {
+      "name": "Рексберг",
+      "region": "Айдахо"
+    },
+    "he": {
+      "name": "Rexburg",
+      "region": "איידהו"
+    },
+    "fi": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "ar": {
+      "name": "Rexburg",
+      "region": "أيداهو"
+    },
+    "id": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "tr": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "vi": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "ne": {
+      "name": "Rexburg",
+      "region": "Idaho"
+    },
+    "th": {
+      "name": "Rexburg",
+      "region": "รัฐไอดาโฮ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.82608,
+    -111.78373
+  ],
+  "reach": 5000,
+  "population": 40695,
+  "populationSource": "https://www.openstreetmap.org/relation/121293",
+  "qualifies": "Rexburg has about 40,695 people.",
+  "osm": "relation/121293",
+  "wikidata": "Q818311",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      43.81091,
+      -111.77909
+    ],
+    "mid": [
+      43.8231,
+      -111.7845
+    ]
+  },
+  "counts": {
+    "mapped": 5539,
+    "drawn": 5539,
+    "recorded": 1,
+    "floors": 91,
+    "guessed": 5447,
+    "sections": 288,
+    "bridges": 20,
+    "trees": 9729,
+    "mappedTrees": 124,
+    "canopy": 9605,
+    "measured": 5533,
+    "notMeasured": 6
+  },
+  "relief": 122,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2018 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/rexburg-temple.mjs",
+      "used": "Shape of Rexburg Idaho Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/rexburg-temple-grounds.mjs",
+      "used": "Shape of Rexburg Idaho Temple grounds"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "landmarks": [
+    {"id":"w289415710","name":"Rexburg Idaho Temple","names":{"zh":"愛達荷雷克斯堡聖殿","es":"Templo de Rexburg","fr":"Temple mormon de Rexburg","pt":"Templo de Rexburg"}},
+    {"id":"w289575690","name":"Rexburg Tabernacle"},
+    {"id":"w299928003","name":"BYU–Idaho Center"},
+    {"id":"w289575678","name":"Madison County Courthouse","names":{}},
+    {"id":"w289299526","name":"Legacy Flight Museum"}
+  ],
+  "view": {
+    "at": [
+      43.81091,
+      -111.77904
+    ],
+    "facing": 303,
+    "distance": 245,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      43.810971,
+      -111.778094
+    ],
+    "facing": 264,
+    "rise": -0.12
+  }
+}

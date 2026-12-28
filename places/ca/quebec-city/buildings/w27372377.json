@@ -1,0 +1,18 @@
+{
+  "id": "w27372377",
+  "name": "Édifice Marie-Guyart",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.donneesquebec.ca/recherche/dataset/donnees-lidar-du-quebec",
+    "https://www.openstreetmap.org/way/27372377",
+    "https://commons.wikimedia.org/wiki/File:Quebec_City_Skyline_in_2026.jpg",
+    "https://www.skyscrapercenter.com/building/edifice-marie-guyart/14676"
+  ],
+  "notes": "A plain tower. The roof, at 132 m, and the tip of the mast, at 182.5 m, are measured in the laser scan of June 2025. The Skyscraper Center gives 126.5 m without the mast. The map's own shape drew the mast as a wide cone. Colors are estimated from the photo.",
+  "sections": [
+    {"outline": [[46.8083346, -71.21748], [46.808243, -71.2177187], [46.8081496, -71.2179623], [46.8080226, -71.2178583], [46.8077796, -71.2176593], [46.8078504, -71.2174747], [46.8079645, -71.217177], [46.808131, -71.2173133]], "top": 131.5, "wall": "#a89f90", "roofColor": "#8a857c", "windows": "separate"},
+    {"outline": [[46.8082108, -71.2175252], [46.8081604, -71.2176565], [46.808109, -71.2177905], [46.8080392, -71.2177333], [46.8079055, -71.2176238], [46.8079445, -71.2175223], [46.8080072, -71.2173586], [46.8080988, -71.2174335]], "base": 131.5, "top": 137, "wall": "#a89f90", "roofColor": "#8a857c", "windows": "none"},
+    {"outline": [[46.8080635, -71.2175702], [46.8080675, -71.2175804], [46.8080635, -71.2175907], [46.8080554, -71.2175907], [46.8080513, -71.2175804], [46.8080554, -71.2175702]], "base": 137, "top": 160, "wall": "#c9c9c9", "windows": "none"},
+    {"outline": [[46.8080614, -71.2175753], [46.8080635, -71.2175804], [46.8080614, -71.2175856], [46.8080574, -71.2175856], [46.8080554, -71.2175804], [46.8080574, -71.2175753]], "base": 160, "top": 182.5, "wall": "#c9c9c9", "windows": "none"}
+  ]
+}

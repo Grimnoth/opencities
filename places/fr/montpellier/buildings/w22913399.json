@@ -1,0 +1,73 @@
+{
+ "id": "w22913399",
+ "name": "Antigone",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 14,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6073861, 3.8886125],
+    [43.6073142, 3.8886063],
+    [43.6072783, 3.8890033],
+    [43.6075882, 3.8890405],
+    [43.6075927, 3.8889971],
+    [43.6076062, 3.8889847],
+    [43.6076107, 3.8889723],
+    [43.6076107, 3.8889599],
+    [43.6075972, 3.8889413],
+    [43.6076017, 3.8888917],
+    [43.6075613, 3.8888731],
+    [43.6075208, 3.888842],
+    [43.6074894, 3.8887986],
+    [43.607449, 3.888718],
+    [43.6074355, 3.8886745],
+    [43.6074265, 3.8886187]
+   ],
+   "top": 12.6,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6075989, 3.8889561],
+    [43.6075943, 3.8889364],
+    [43.6075836, 3.8889225],
+    [43.6075885, 3.8888678],
+    [43.6075347, 3.8888338],
+    [43.6074885, 3.8887811],
+    [43.6074538, 3.8887136],
+    [43.6074416, 3.8886758],
+    [43.6074295, 3.8886038],
+    [43.6072976, 3.8885866],
+    [43.6072611, 3.8890125],
+    [43.6075718, 3.8890552],
+    [43.6075769, 3.8889981],
+    [43.6075933, 3.8889823]
+   ],
+   "top": 13,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6074569, 3.8889223],
+    [43.6073653, 3.8887632],
+    [43.6073545, 3.8888777],
+    [43.6073723, 3.8889087]
+   ],
+   "top": 14,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

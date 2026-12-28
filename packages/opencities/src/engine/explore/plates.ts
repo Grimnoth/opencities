@@ -2,8 +2,9 @@ import * as THREE from "three";
 import type { Solid } from "../pick.ts";
 import type { World } from "./collide.ts";
 import type { Style } from "./plate-styles.ts";
+import { reach } from "./fronts.ts";
 import type { Roads } from "./roads.ts";
-import { reach, signFragment, signVertex } from "./shops.ts";
+import { signFragment, signVertex } from "./shops.ts";
 
 type Road = [width: number, ...line: number[]];
 type Point = { x: number; z: number };
@@ -104,7 +105,7 @@ export function onPost(world: World, net: Roads, { name, post }: Corner, style: 
 
 /** A place for the plate on the first flat wall after a crossing, the same short way from the building's corner each time, or null. */
 export function mount(world: World, { name, line, half, side }: Corner, style: Style): Plate | null {
-  const { wide, tall } = sheetOf(style, name), room = wide / 2 + EDGE, [first] = line, walls = world.near(first.x, first.z, 45).filter((s) => !s.rough && !s.open);
+  const { wide, tall } = sheetOf(style, name), room = wide / 2 + EDGE, [first] = line, walls = world.near(first.x, first.z, 45).filter((s) => !s.rough && !s.open && !s.site);
   const long = line.slice(1).map((p, i) => Math.hypot(p.x - line[i].x, p.z - line[i].z)), all = long.reduce((sum, l) => sum + l, 0);
   const at = (t: number, on?: Solid): { plate: Plate; solid: Solid } | null => {
     let i = 0, left = t;

@@ -1,11 +1,21 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { backOf, nextView, ORBIT, PITCH, tilted, zoomed } from "../src/engine/explore/views.ts";
+import { backOf, ORBIT, PITCH, pulled, spinFrom, tilted, turned, zoomed } from "../src/engine/explore/views.ts";
 
-test("one button goes round the three views", () => {
-  assert.equal(nextView("behind"), "first");
-  assert.equal(nextView("first"), "orbit");
-  assert.equal(nextView("orbit"), "behind");
+test("a picture starts with what they were seeing", () => {
+  const up = spinFrom("first", 1, -1.1, 4.6);
+  assert.deepEqual([up.yaw, up.pitch, up.eyes], [1, -1.1, true]);
+  assert.equal(spinFrom("behind", 1, 0.3, 7).far, 7);
+  assert.equal(spinFrom("behind", 1, 0.3, 7).eyes, false);
+});
+
+test("a picture through their eyes stays there until they zoom out, and then circles them", () => {
+  const eyes = spinFrom("first", 0, -1.1, 4.6), near = pulled(eyes, 0.5), out = pulled(eyes, 1.1);
+  assert.equal(near.eyes, true);
+  assert.equal(turned(eyes, 0, -1000).pitch, PITCH.first[0]);
+  assert.equal(out.eyes, false);
+  assert.ok(out.far >= ORBIT.near && out.pitch >= PITCH.orbit[0]);
+  assert.equal(turned(out, 0, 1000).pitch, PITCH.orbit[1]);
 });
 
 test("through their own eyes they look up higher than from behind", () => {

@@ -1,0 +1,161 @@
+{
+  "id": "ma/marrakech",
+  "name": "Marrakech",
+  "region": "Marrakech-Safi",
+  "country": "Morocco",
+  "names": {
+    "zh": {
+      "name": "马拉喀什"
+    },
+    "es": {
+      "name": "Marrakesh",
+      "region": "Marrakech-Safí"
+    },
+    "fr": {
+      "name": "Marrakech",
+      "region": "Marrakech-Safi"
+    },
+    "ja": {
+      "name": "マラケシュ"
+    },
+    "de": {
+      "name": "Marrakesch"
+    },
+    "pt": {
+      "name": "Marraquexe"
+    },
+    "it": {
+      "name": "Marrakech"
+    },
+    "ko": {
+      "name": "마라케시"
+    },
+    "hi": {
+      "name": "मराकेश"
+    },
+    "pl": {
+      "name": "Marrakesz",
+      "region": "Marrakesz-Safi"
+    },
+    "ru": {
+      "name": "Марракеш",
+      "region": "Марракеш — Сафи"
+    },
+    "he": {
+      "name": "מרקש"
+    },
+    "fi": {
+      "name": "Marrakech"
+    },
+    "ar": {
+      "name": "مراكش",
+      "region": "مراكش-أسفي"
+    },
+    "id": {
+      "name": "Marrakesh"
+    },
+    "tr": {
+      "name": "Merakeş"
+    },
+    "vi": {
+      "name": "Marrakech"
+    },
+    "ne": {
+      "name": "मर्राकेश"
+    },
+    "th": {
+      "name": "มาร์ราคิช"
+    }
+  },
+  "kind": "city",
+  "center": [
+    31.6245,
+    -7.9965
+  ],
+  "reach": 4000,
+  "population": 1002697,
+  "populationSource": "https://www.openstreetmap.org/relation/2799538",
+  "qualifies": "Marrakech has about 1,002,697 people.",
+  "osm": "relation/2799538",
+  "wikidata": "Q101625",
+  "style": "marrakech",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 33796,
+    "drawn": 44200,
+    "recorded": 190,
+    "floors": 100,
+    "guessed": 43910,
+    "sections": 139,
+    "bridges": 5,
+    "trees": 60400,
+    "mappedTrees": 400,
+    "canopy": 164210
+  },
+  "relief": 69,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      31.6245,
+      -7.9925
+    ],
+    "facing": 75,
+    "distance": 900,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      31.62555,
+      -7.9899
+    ],
+    "facing": 245
+  },
+  "landmarks": [
+    {"id":"r12255861","name":"Koutoubia Mosque","wikidata":"Q1137533","names":{"zh":"库图比亚清真寺","es":"Mezquita Kutubía","fr":"Mosquée Koutoubia","ja":"クトゥビーヤ・モスク","de":"Koutoubia-Moschee","pt":"Mesquita de Koutoubia","it":"Moschea della Kutubiyya","ko":"쿠투비아 모스크","hi":"कुतुबिया मस्जिद","pl":"Kutubijja","ru":"Кутубия","he":"מסגד כותבייה","ar":"جامع الكتبية","id":"Masjid Koutoubia","tr":"Kutubiye Camii","th":"มัสยิดอัลกุตุบียะฮ์"}},
+    {"id":"w1132585098","name":"Jemaa el-Fna","wikidata":"Q258348","shape":[{"ends":[[31.62545,-7.98975],[31.6263,-7.98835]],"width":70,"low":0,"high":3}],"names":{"zh":"埃尔弗纳广场","es":"Plaza de Yamaa el Fna","fr":"Jemaa el-Fna","ja":"ジャマ・エル・フナ広場","de":"Djemaa el Fna","pt":"Praça Jemaa El Fna","it":"Jamaa el Fna","ko":"자마엘프나","hi":"जमा अल-फ़ना","pl":"Dżamaa al-Fina","ru":"Джемаа аль-Фна","he":"ג'אמע אל-פנא","fi":"Djemaa el-Fna","ar":"ساحة جامع الفنا","id":"Jemaa el-Fnaa","tr":"Câmiü'l-Fenâ"}},
+    {"id":"r1770461","name":"Ben Youssef Madrasa","wikidata":"Q1560540","names":{"zh":"本優素福伊斯蘭學院","es":"Medersa Ben Youssef","fr":"Médersa Ben Youssef","ja":"ベン・ユーセフ・マドラサ","de":"Medersa Ben Youssef","pt":"Madraça Ben Youssef","it":"Madrasa di Ben Youssef","pl":"Meczet i medresa Alego ibn Jusufa","ru":"Медресе Бен Юсефа","ar":"مدرسة ابن يوسف"}},
+    {"id":"r7117612","name":"Bahia Palace","wikidata":"Q2465115","names":{"zh":"巴西亞王宮","es":"Bahia Palacio","fr":"Palais El Bahia","de":"Bahia Palast","pt":"Palácio da Bahia","it":"Palazzo El Bahia","ru":"Дворец Бахия","ar":"قصر الباهية"}},
+    {"id":"w41922120","name":"Majorelle Garden","wikidata":"Q1395431","shape":[{"ends":[[31.64127,-8.0036],[31.64127,-8.0021]],"width":90,"low":0,"high":6}],"names":{"zh":"馬若雷勒花園","es":"Jardín Majorelle","fr":"Jardin Majorelle","ja":"マジョレル庭園","de":"Jardin Majorelle","pt":"Jardim Majorelle","it":"Giardini Majorelle","hi":"माजोरेल बाग़","pl":"Ogród Majorelle","ru":"Парк Мажорель","ar":"حديقة ماجوريل","tr":"Majorelle Bahçesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

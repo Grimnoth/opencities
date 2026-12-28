@@ -1,0 +1,103 @@
+{
+ "id": "w75989542",
+ "name": "Institut Agro Montpellier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 8.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6178918, 3.8538559],
+    [43.618058, 3.8537505],
+    [43.6180266, 3.8536574],
+    [43.617784, 3.8538125],
+    [43.6177706, 3.8537815],
+    [43.6175999, 3.8538869],
+    [43.6176134, 3.853918],
+    [43.6175864, 3.8539366],
+    [43.6176044, 3.8539862],
+    [43.6176313, 3.8539738],
+    [43.6176448, 3.854011]
+   ],
+   "top": 4.4,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6180273, 3.8536462],
+    [43.6177798, 3.8537974],
+    [43.6177964, 3.8538487],
+    [43.6180439, 3.8536974]
+   ],
+   "top": 7.9,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6177682, 3.8537613],
+    [43.6175879, 3.8538728],
+    [43.6176531, 3.8539198],
+    [43.6177917, 3.8538341]
+   ],
+   "top": 5.8,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6177964, 3.8538487],
+    [43.6177917, 3.8538341],
+    [43.6176531, 3.8539198],
+    [43.6176353, 3.8540181],
+    [43.6178152, 3.853907]
+   ],
+   "top": 5.7,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6177964, 3.8538487],
+    [43.6178128, 3.8538996],
+    [43.6180603, 3.8537484]
+   ],
+   "top": 7.5,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6177964, 3.8538487],
+    [43.6180603, 3.8537484],
+    [43.6180439, 3.8536974]
+   ],
+   "top": 8.2,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6175879, 3.8538728],
+    [43.6176046, 3.8539148],
+    [43.6176355, 3.8539301],
+    [43.6176244, 3.8539753],
+    [43.6176353, 3.8540181],
+    [43.6176531, 3.8539198]
+   ],
+   "top": 4.8,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

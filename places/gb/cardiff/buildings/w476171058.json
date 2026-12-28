@@ -1,0 +1,88 @@
+{
+  "id": "w476171058",
+  "name": "Premier Inn, Custom House Street",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 58.6,
+      "source": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+    "https://www.openstreetmap.org/way/476171058"
+  ],
+  "notes": "The levels and their heights are measured from the laser scan of November 2020. The height is that of the highest large roof, without lifts, plant or masts on it. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.476321,
+          -3.175979
+        ],
+        [
+          51.476423,
+          -3.17567
+        ],
+        [
+          51.476487,
+          -3.175475
+        ],
+        [
+          51.47632,
+          -3.175333
+        ],
+        [
+          51.476199,
+          -3.175533
+        ],
+        [
+          51.476267,
+          -3.175804
+        ],
+        [
+          51.476239,
+          -3.175909
+        ]
+      ],
+      "top": 10.8,
+      "windows": "glass",
+      "wall": "#8f9499",
+      "roofColor": "#8d8f90"
+    },
+    {
+      "outline": [
+        [
+          51.476199,
+          -3.175534
+        ],
+        [
+          51.476322,
+          -3.175336
+        ],
+        [
+          51.47649,
+          -3.175478
+        ],
+        [
+          51.476431,
+          -3.175623
+        ],
+        [
+          51.476347,
+          -3.175724
+        ],
+        [
+          51.476263,
+          -3.175773
+        ]
+      ],
+      "base": 10.8,
+      "top": 58.6,
+      "windows": "separate",
+      "wall": "#bfbab0",
+      "roofColor": "#8d8f90"
+    }
+  ]
+}

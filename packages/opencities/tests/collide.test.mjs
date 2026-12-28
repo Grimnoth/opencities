@@ -3,9 +3,63 @@ import test from "node:test";
 import { roofsNear, roofsOf } from "../src/engine/explore/roofs.ts";
 import { streetNear } from "../src/engine/explore/street-near.ts";
 import { pavedOn, worldOf } from "../src/engine/explore/collide.ts";
+import { driveOf } from "../src/engine/explore/drive.ts";
+import { solidsOf } from "../src/engine/pick.ts";
 
 /** A 20 meter square building with its middle at 0, 0. Outlines are east and north. */
 const box = (low, high, r = 10) => ({ id: "w1", low, high, ring: [[-r, -r], [r, -r], [r, r], [-r, r]].map(([x, y]) => ({ x, y })), box: { min: { x: -r, y: low, z: -r }, max: { x: r, y: high, z: r } } });
+
+const yard = (ground, site = [[-45, 0], [45, 0], [45, -40], [-45, -40]]) => {
+  const walls = solidsOf({ buildings: [], models: [{ id: "w1", open: true, site }] }, ground, true);
+  return worldOf(walls, ground, [], (_, x, z) => ground(x, z));
+};
+
+test("walkers, runners, bikes and cars cross the fence only at the gate, from either side", () => {
+  for (const ground of [() => 0, (x, z) => 10 + x * 0.15 + z * 0.1]) {
+    const world = yard(ground);
+    for (const dir of [-1, 1]) for (const mode of ["walk", "run", "bike", "car"]) {
+      const go = (x, angle) => {
+        const p = { x, z: -4 * dir, y: ground(x, -4 * dir) }, heading = (dir < 0 ? Math.PI : 0) + angle;
+        const ride = mode === "bike" || mode === "car" ? driveOf(world, mode) : null, step = mode === "run" ? 0.25 : 0.1;
+        ride?.set(40, heading);
+        for (let i = 0; i < (ride ? 20 : 8 / step); i++) {
+          if (ride) ride.step(p, heading, 0.05, { gas: 1, boost: true, steer: 0, air: false });
+          else { p.x += Math.sin(heading) * step; p.z += Math.cos(heading) * step; world.push(p, 0.35, 1.8); }
+          p.y = ride ? ride.floor(p, heading) : world.floor(p.x, p.y, p.z);
+        }
+        return p.z * dir;
+      };
+      assert.ok(go(-11, 0) < -0.59 && go(-11, 0.25) < -0.59, mode);
+      assert.ok(go(0, 0) > 2, mode);
+    }
+  }
+});
+
+test("a jump clears the local fence top and a landing in the fence leaves room to move", () => {
+  const ground = (x) => x / 5 + 10, world = yard(ground), y = ground(-10);
+  const p = { x: -10, y: y + 2.31, z: 2 };
+  for (let i = 0; i < 16; i++) { p.z -= 0.25; world.push(p, 0.35, 1.8); }
+  assert.equal(p.z, -2);
+  assert.equal(world.floor(p.x, y, 0), y);
+  assert.equal(world.floor(p.x, y + 3, 0), y + 2.3);
+  for (const z of [-0.25, -0.1, 0, 0.1, 0.25]) {
+    const at = { x: -10, y, z };
+    world.push(at, 0.35, 1.8);
+    assert.ok(Math.abs(at.z) >= 0.59);
+    for (const ride of ["car", "bike"]) {
+      const drive = driveOf(world, ride), at = { x: -10, y, z };
+      assert.ok(drive.settle(at, 0) && Math.abs(at.z) > drive.ends[0] + drive.radius, ride);
+    }
+  }
+});
+
+test("running into a sharp corner cannot squeeze someone through either fence", () => {
+  const world = yard(() => 0, [[0, 0], [160, 8], [160, -8]]), p = { x: 30, y: 0, z: 0 };
+  for (let i = 0; i < 200; i++) { p.x -= 0.25; world.push(p, 0.35, 1.8); }
+  assert.ok(p.x >= 12 && p.x < 13 && Math.abs(p.z) < 0.01);
+  for (let i = 0; i < 20; i++) { p.x += 0.25; world.push(p, 0.35, 1.8); }
+  assert.ok(p.x > 16);
+});
 
 test("a wall stops someone, who slides along it", () => {
   const world = worldOf([box(0, 30)], () => 0, []), at = { x: -14, y: 0, z: 0 };

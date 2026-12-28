@@ -1,0 +1,49 @@
+{
+  "id": "w490228118",
+  "name": "Naples Art Institute at Cambier Park",
+  "by": "unbowedgod",
+  "facts": {
+    "height": {
+      "value": 13.3,
+      "source": "https://www.fisheries.noaa.gov/inport/item/59066",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/490228118/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southwest_B_2018_LAS_2019/ept.json",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.7982788%2C26.140091%2C-81.7969781%2C26.1412588&bboxSR=4326&imageSR=4326&size=384%2C384&adjustAspectRatio=false&format=jpg&compressionQuality=92&interpolation=RSP_BilinearInterpolation&f=image",
+    "https://www.naplesart.org/history"
+  ],
+  "notes": "Survey B profiles show hipped roofs around two wells and a higher diagonal connector. The connector crest is about 13.3 m above ground after excluding isolated returns. Turquoise roof color and skylight layout follow the USGS aerial. Wall color, glazing, piers and roof pitches are approximate.",
+  "sections": [
+    {"outline": [[26.1404808, -81.7977839], [26.1404987, -81.7976212], [26.1406736, -81.7976451], [26.1406557, -81.7978078]], "top": 9.6, "wall": "#f6ecd5", "roofColor": "#f6ecd5", "windows": "separate"},
+    {"outline": [[26.1404784, -81.7977858], [26.1404969, -81.7976186], [26.1405381, -81.7976774], [26.1405312, -81.7977399]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 173},
+    {"outline": [[26.1404969, -81.7976186], [26.140676, -81.7976431], [26.1406232, -81.797689], [26.1405381, -81.7976774]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 83},
+    {"outline": [[26.140676, -81.7976431], [26.1406575, -81.7978103], [26.1406163, -81.7977516], [26.1406232, -81.797689]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 353},
+    {"outline": [[26.1406575, -81.7978103], [26.1404784, -81.7977858], [26.1405312, -81.7977399], [26.1406163, -81.7977516]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 263},
+    {"outline": [[26.1405312, -81.7977399], [26.1405381, -81.7976774], [26.1406232, -81.797689], [26.1406163, -81.7977516]], "base": 9.51, "top": 11.98, "wall": "#8d9291", "roofColor": "#acb1b0", "windows": "none"},
+    {"outline": [[26.1404795, -81.7977825], [26.14048, -81.7977779], [26.1404829, -81.7977783], [26.1404824, -81.7977829]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1404838, -81.7977435], [26.1404843, -81.797739], [26.1404872, -81.7977394], [26.1404867, -81.7977439]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1404881, -81.7977046], [26.1404886, -81.7977], [26.1404915, -81.7977004], [26.1404909, -81.797705]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1404924, -81.7976657], [26.1404929, -81.7976611], [26.1404957, -81.7976615], [26.1404952, -81.7976661]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1404967, -81.7976268], [26.1404972, -81.7976222], [26.1405, -81.7976226], [26.1404995, -81.7976271]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.140674, -81.7976607], [26.1407023, -81.7974045], [26.1408326, -81.7974223], [26.1408044, -81.7976785]], "top": 9.6, "wall": "#f6ecd5", "roofColor": "#f6ecd5", "windows": "separate"},
+    {"outline": [[26.1406716, -81.7976627], [26.1407004, -81.7974019], [26.1407426, -81.797462], [26.1407256, -81.7976157]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 173},
+    {"outline": [[26.1407004, -81.7974019], [26.140835, -81.7974203], [26.1407811, -81.7974673], [26.1407426, -81.797462]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 83},
+    {"outline": [[26.140835, -81.7974203], [26.1408063, -81.7976811], [26.1407641, -81.797621], [26.1407811, -81.7974673]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 353},
+    {"outline": [[26.1408063, -81.7976811], [26.1406716, -81.7976627], [26.1407256, -81.7976157], [26.1407641, -81.797621]], "base": 9.51, "top": 12.04, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none", "roof": "slope", "roofHeight": 2.38, "slopeToward": 263},
+    {"outline": [[26.1407256, -81.7976157], [26.1407426, -81.797462], [26.1407811, -81.7974673], [26.1407641, -81.797621]], "base": 9.51, "top": 11.98, "wall": "#8d9291", "roofColor": "#acb1b0", "windows": "none"},
+    {"outline": [[26.1406727, -81.7976593], [26.1406732, -81.7976547], [26.1406761, -81.7976551], [26.1406756, -81.7976597]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1406796, -81.797597], [26.1406801, -81.7975924], [26.140683, -81.7975928], [26.1406825, -81.7975974]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1406865, -81.7975347], [26.140687, -81.7975301], [26.1406898, -81.7975305], [26.1406893, -81.7975351]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1406934, -81.7974724], [26.1406939, -81.7974678], [26.1406967, -81.7974682], [26.1406962, -81.7974727]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1407002, -81.79741], [26.1407007, -81.7974055], [26.1407036, -81.7974059], [26.1407031, -81.7974104]], "top": 9.51, "wall": "#fff1d5", "roofColor": "#fff1d5", "windows": "none"},
+    {"outline": [[26.1405648, -81.7978203], [26.1405676, -81.7977957], [26.1406552, -81.7978077], [26.1406525, -81.7978323]], "top": 9.6, "wall": "#ebd9b8", "roofColor": "#629fa0", "windows": "none"},
+    {"outline": [[26.1408044, -81.7976785], [26.1408169, -81.7975654], [26.1408354, -81.7975679], [26.1408229, -81.797681]], "top": 9.62, "wall": "#f6ecd5", "roofColor": "#629fa0", "windows": "none"},
+    {"outline": [[26.1406645, -81.7977243], [26.1406066, -81.7976418], [26.140683, -81.7975791], [26.1407389, -81.7976641]], "top": 9.77, "wall": "#ebd9b8", "roofColor": "#ebd9b8", "windows": "glass"},
+    {"outline": [[26.1406645, -81.7977243], [26.1406066, -81.7976418], [26.140683, -81.7975791], [26.1407389, -81.7976641]], "base": 9.77, "top": 13.3, "wall": "#fff1d5", "roofColor": "#91aead", "windows": "none", "roof": "pointed", "roofHeight": 3.26},
+    {"outline": [[26.1405431, -81.7977347], [26.1405483, -81.7976873], [26.1406064, -81.7976953], [26.1406012, -81.7977427]], "base": 9.59, "top": 11.77, "wall": "#919c99", "roofColor": "#b6bbb2", "windows": "none"},
+    {"outline": [[26.1407626, -81.7975476], [26.14077, -81.7974809], [26.1407896, -81.7974835], [26.1407822, -81.7975503]], "base": 11.93, "top": 12.57, "wall": "#8b9591", "roofColor": "#adb0ab", "windows": "none"}
+  ]
+}

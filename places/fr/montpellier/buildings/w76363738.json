@@ -1,0 +1,80 @@
+{
+ "id": "w76363738",
+ "name": "Bâtiment 10",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6315282, 3.8657599],
+    [43.6314204, 3.8653815],
+    [43.6313081, 3.8654435],
+    [43.6314024, 3.8657785],
+    [43.6315327, 3.8662127],
+    [43.631645, 3.8661507]
+   ],
+   "top": 5.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6314485, 3.8656892],
+    [43.6314664, 3.8656793],
+    [43.6315279, 3.8658898],
+    [43.6315085, 3.8659006],
+    [43.6315905, 3.8661813],
+    [43.6316467, 3.8661502],
+    [43.6314211, 3.8653784],
+    [43.6313649, 3.8654094],
+    [43.6313758, 3.8654465],
+    [43.6313949, 3.865436],
+    [43.6314331, 3.8655665],
+    [43.6314139, 3.8655771]
+   ],
+   "top": 6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.631447, 3.8656901],
+    [43.6314139, 3.8655771],
+    [43.6313972, 3.8655864],
+    [43.631359, 3.8654559],
+    [43.6313758, 3.8654465],
+    [43.6313649, 3.8654094],
+    [43.6313113, 3.8654391],
+    [43.6315368, 3.866211],
+    [43.6315905, 3.8661813],
+    [43.6315085, 3.8659006],
+    [43.6314921, 3.8659096],
+    [43.6314306, 3.8656992]
+   ],
+   "top": 6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6314015, 3.865584],
+    [43.6313634, 3.8654534],
+    [43.631359, 3.8654559],
+    [43.6313972, 3.8655864]
+   ],
+   "top": 7.8,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

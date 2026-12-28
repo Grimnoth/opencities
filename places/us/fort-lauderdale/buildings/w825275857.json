@@ -1,0 +1,42 @@
+{
+  "id": "w825275857",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/825275857/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. An uneven crown crosses the north edge and reaches 21 m. A few returns around 4 to 5 m and adjacent low roofs guide this uncertain estimate. The parcel is classified as vacant, so the mapped outline may be outdated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1219275,
+          -80.1268339
+        ],
+        [
+          26.1219269,
+          -80.126751
+        ],
+        [
+          26.121982,
+          -80.1267505
+        ],
+        [
+          26.1219819,
+          -80.1267334
+        ],
+        [
+          26.1220611,
+          -80.1267328
+        ],
+        [
+          26.1220618,
+          -80.1268329
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

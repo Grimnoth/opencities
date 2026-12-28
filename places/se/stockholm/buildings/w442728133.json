@@ -1,0 +1,270 @@
+{
+ "id": "w442728133",
+ "name": "House by Tyska Brunnsplan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/442728133",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The color of the walls is read from an aerial photo. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3234646,
+     18.0724188
+    ],
+    [
+     59.3234961,
+     18.0725069
+    ],
+    [
+     59.3234736,
+     18.0725333
+    ],
+    [
+     59.323532,
+     18.0726741
+    ],
+    [
+     59.3236847,
+     18.0724364
+    ],
+    [
+     59.3235904,
+     18.0722163
+    ]
+   ],
+   "top": 15.6,
+   "roof": "gable",
+   "roofHeight": 4.6,
+   "wall": "#e8e7a6",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3234633,
+     18.0724134
+    ],
+    [
+     59.3234604,
+     18.0724173
+    ],
+    [
+     59.3234953,
+     18.0725152
+    ],
+    [
+     59.3234982,
+     18.0725113
+    ]
+   ],
+   "base": 10.45,
+   "top": 10.98,
+   "wall": "#e6e0bc",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.323472,
+     18.0725281
+    ],
+    [
+     59.3234693,
+     18.0725324
+    ],
+    [
+     59.3235295,
+     18.0726776
+    ],
+    [
+     59.3235323,
+     18.0726733
+    ]
+   ],
+   "base": 10.45,
+   "top": 10.98,
+   "wall": "#e6e0bc",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235931,
+     18.0722132
+    ],
+    [
+     59.3235908,
+     18.0722079
+    ],
+    [
+     59.3234603,
+     18.072418
+    ],
+    [
+     59.3234626,
+     18.0724233
+    ]
+   ],
+   "base": 10.45,
+   "top": 10.98,
+   "wall": "#e6e0bc",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235943,
+     18.0722912
+    ],
+    [
+     59.3235791,
+     18.072255
+    ],
+    [
+     59.3235701,
+     18.0722695
+    ],
+    [
+     59.3235853,
+     18.0723057
+    ]
+   ],
+   "base": 11.21,
+   "top": 13.01,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235663,
+     18.0723362
+    ],
+    [
+     59.3235512,
+     18.0723
+    ],
+    [
+     59.3235421,
+     18.0723146
+    ],
+    [
+     59.3235573,
+     18.0723508
+    ]
+   ],
+   "base": 11.21,
+   "top": 13.01,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235384,
+     18.0723813
+    ],
+    [
+     59.3235232,
+     18.0723451
+    ],
+    [
+     59.3235142,
+     18.0723596
+    ],
+    [
+     59.3235293,
+     18.0723958
+    ]
+   ],
+   "base": 11.21,
+   "top": 13.01,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235104,
+     18.0724263
+    ],
+    [
+     59.3234952,
+     18.0723901
+    ],
+    [
+     59.3234862,
+     18.0724046
+    ],
+    [
+     59.3235014,
+     18.0724408
+    ]
+   ],
+   "base": 11.21,
+   "top": 13.01,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235682,
+     18.0724316
+    ],
+    [
+     59.3235729,
+     18.0724432
+    ],
+    [
+     59.3235834,
+     18.0724267
+    ],
+    [
+     59.3235788,
+     18.0724152
+    ]
+   ],
+   "base": 12.84,
+   "top": 16.7,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3235557,
+     18.0722734
+    ],
+    [
+     59.3235542,
+     18.07227
+    ],
+    [
+     59.3235438,
+     18.0722868
+    ],
+    [
+     59.3235452,
+     18.0722902
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

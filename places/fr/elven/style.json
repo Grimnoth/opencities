@@ -1,0 +1,11 @@
+{
+  "about": "White and cream render and gray granite, under blue-gray slate, among hedges and oak woods.",
+  "walls": ["#ece7dc", "#e4dccb", "#efece4", "#d8cfbd", "#b3aa99", "#e8e0d0"],
+  "roofs": ["#8d9094", "#a5a6a5", "#73787e"],
+  "ground": "#8f9a70",
+  "road": "#636569",
+  "green": "#5f7d42",
+  "tiles": ["#565c64", "#4c525a", "#646a71", "#5c6068"],
+  "wild": "#5f7446",
+  "glass": 0.15
+}

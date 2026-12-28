@@ -1,0 +1,20 @@
+{
+  "id": "w80428517",
+  "name": "St Florian's Cathedral",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 75,
+      "source": "https://www.wikidata.org/wiki/Q497026",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/80428517",
+    "https://www.openstreetmap.org/way/358378989",
+    "https://www.openstreetmap.org/way/358378992",
+    "https://www.openstreetmap.org/way/358378995",
+    "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Micha%C5%82a_i_Floriana_w_Warszawie_2016.jpg"
+  ],
+  "notes": "The shape on the map is the 3D model in models/. It stands in for a simpler shape by dzienisz, made from OpenStreetMap building parts and a photo, whose facts and sources are kept here. The 75 m is the height of the two towers given by Wikidata."
+}

@@ -4,7 +4,10 @@ import { BAY } from "./facades.ts";
 import { FACADE } from "./shaders.ts";
 
 /** A building's true shape: walls and roof as triangles. Corners are east, up and north in decimeters, each written as the change from the one before it. */
-export type Model = { /** People can walk through it, as on a bridge. */ open?: boolean; /** Other buildings stand inside its outline, as within a city wall, so only the shape itself can be tapped. */ hollow?: boolean; /** Ways through it on foot, such as a gate under a wall: how wide and how high above the street, then the two ends, all in decimeters. */ gates?: [width: number, height: number, ax: number, ay: number, bx: number, by: number][]; /** A detailed version waits in the `near` folder: how far east and north of the center its own spot is, in decimeters. */ near?: [east: number, north: number]; name?: string; id?: string; /** The houses of a row, to tap one by one: each with its map id, how high it is, and its outline as east and north, all in decimeters. */ houses?: [id: string, high: number, ...ring: number[]][]; /** The street, in decimeters. */ foot: number; corners: number[]; faces: [color: string, kind: keyof typeof KINDS, ...corner: number[]][] };
+export type Model = {
+  /** Construction outlines in half meters, so shared tiles can rebuild the yard on their own ground. */
+  site?: number[][];
+  /** People can walk through it, as on a bridge. */ open?: boolean; /** Other buildings stand inside its outline, as within a city wall, so only the shape itself can be tapped. */ hollow?: boolean; /** Ways through it on foot, such as a gate under a wall: how wide and how high above the street, then the two ends, all in decimeters. */ gates?: [width: number, height: number, ax: number, ay: number, bx: number, by: number][]; /** A detailed version waits in the `near` folder: how far east and north of the center its own spot is, in decimeters. */ near?: [east: number, north: number]; name?: string; id?: string; /** The houses of a row, to tap one by one: each with its map id, how high it is, and its outline as east and north, all in decimeters. */ houses?: [id: string, high: number, ...ring: number[]][]; /** The street, in decimeters. */ foot: number; corners: number[]; faces: [color: string, kind: keyof typeof KINDS, ...corner: number[]][] };
 /** Plain walls have no windows, and lit ones glow after dark. */
 const KINDS = { plain: FACADE.plain, windows: FACADE.punched, glass: FACADE.glass, stone: FACADE.piers, bands: FACADE.ribbon, lit: FACADE.lit } as const;
 /** Faces that meet more gently than this share their light, so domes look round. */
@@ -12,7 +15,7 @@ const GENTLE = Math.cos((38 * Math.PI) / 180);
 
 const BARE = [-1, -1, -1];
 
-export function modelGeometry(models: Model[], known: (id: string | 0) => number, numbers = models.map((_, i) => i)) {
+export function modelGeometry(models: Model[], known: (id: string | 0) => number, numbers = models.map((_, i) => i), packed = false) {
   const all = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4, aPaint: 3 }, 24);
   models.forEach(({ id, foot, corners, faces }, index) => {
     // Plain numbers instead of vectors, because a detailed landmark has thousands of corners and the opening view waits for them.
@@ -66,5 +69,5 @@ export function modelGeometry(models: Model[], known: (id: string | 0) => number
       }
     }
   });
-  return all.done();
+  return all.done(packed);
 }

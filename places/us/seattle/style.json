@@ -1,0 +1,9 @@
+{
+  "about": "Gray-blue glass, pale concrete and old red brick, under dark firs.",
+  "walls": ["#8f9ea8", "#c9c5bb", "#7f8f9a", "#9a5d4a", "#b3bcc0", "#d7d2c6"],
+  "roofs": ["#9b9e9f", "#83888b", "#bcbfbd"],
+  "ground": "#a09e97",
+  "road": "#616569",
+  "green": "#4f7048",
+  "tiles": ["#5f6468", "#52595d", "#7a5a4c"]
+}

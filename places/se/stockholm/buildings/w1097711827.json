@@ -1,0 +1,141 @@
+{
+ "id": "w1097711827",
+ "name": "Stora Nygatan 15",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711827",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3248391,
+     18.0685449
+    ],
+    [
+     59.3247852,
+     18.068404
+    ],
+    [
+     59.3247627,
+     18.0684304
+    ],
+    [
+     59.3247447,
+     18.0684656
+    ],
+    [
+     59.3247986,
+     18.0686065
+    ]
+   ],
+   "top": 16.1,
+   "roof": "gable",
+   "roofHeight": 2.1,
+   "wall": "#aa9a8e",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3248386,
+     18.0685451
+    ],
+    [
+     59.3248414,
+     18.068541
+    ],
+    [
+     59.3247858,
+     18.0683956
+    ],
+    [
+     59.324783,
+     18.0683997
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#cdc2b3",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247433,
+     18.0684603
+    ],
+    [
+     59.3247405,
+     18.0684644
+    ],
+    [
+     59.3247961,
+     18.0686098
+    ],
+    [
+     59.3247989,
+     18.0686057
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#cdc2b3",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247838,
+     18.0684704
+    ],
+    [
+     59.3247899,
+     18.0684616
+    ],
+    [
+     59.3247818,
+     18.0684404
+    ],
+    [
+     59.3247758,
+     18.0684493
+    ]
+   ],
+   "base": 14.84,
+   "top": 17.2,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248158,
+     18.0684855
+    ],
+    [
+     59.3248176,
+     18.0684829
+    ],
+    [
+     59.3248095,
+     18.0684618
+    ],
+    [
+     59.3248077,
+     18.0684644
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

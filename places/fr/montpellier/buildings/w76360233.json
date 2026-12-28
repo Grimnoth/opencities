@@ -1,0 +1,107 @@
+{
+ "id": "w76360233",
+ "name": "Bâtiment 8 - Bibliothèque Universitaire Sciences",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 14.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6317528, 3.8646743],
+    [43.6315821, 3.8640974],
+    [43.6312767, 3.8642711],
+    [43.6312273, 3.8643021],
+    [43.6312318, 3.8643207],
+    [43.6311374, 3.8643766],
+    [43.6312946, 3.8649163],
+    [43.6313665, 3.864879],
+    [43.6313755, 3.8648666],
+    [43.6313845, 3.8648666],
+    [43.6313935, 3.8648852],
+    [43.6314249, 3.8648666]
+   ],
+   "top": 11.8,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6314014, 3.8648479],
+    [43.6314037, 3.8648558],
+    [43.6317627, 3.8646567],
+    [43.6315977, 3.864093],
+    [43.6312388, 3.864292],
+    [43.6312411, 3.8643001],
+    [43.6311413, 3.8643555],
+    [43.6313016, 3.8649033]
+   ],
+   "top": 12.2,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.631612, 3.8645182],
+    [43.6315585, 3.8643356],
+    [43.6315195, 3.8643573],
+    [43.631573, 3.8645399]
+   ],
+   "top": 13.5,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6315619, 3.864546],
+    [43.6315085, 3.8643634],
+    [43.6314696, 3.864385],
+    [43.631523, 3.8645676]
+   ],
+   "top": 13.5,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6314066, 3.8648657],
+    [43.6317611, 3.8646692],
+    [43.6317582, 3.8646592],
+    [43.6314037, 3.8648558]
+   ],
+   "top": 11.6,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6314205, 3.8645567],
+    [43.6314014, 3.8644915],
+    [43.6313553, 3.864517],
+    [43.6313744, 3.8645823]
+   ],
+   "top": 14.2,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.631573, 3.8645399],
+    [43.6315195, 3.8643573],
+    [43.6315085, 3.8643634],
+    [43.6315619, 3.864546]
+   ],
+   "top": 13,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

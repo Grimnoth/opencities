@@ -1,0 +1,28 @@
+{
+  "id": "w348405306",
+  "name": "Rochaverá Corporate Towers - Diamond Tower",
+  "by": "Iucarassi",
+  "facts": {
+    "height": {
+      "value": 40,
+      "source": "https://aflalogasperini.com.br/rochavera-corporate-towers/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/348405306",
+    "https://aflalogasperini.com.br/rochavera-corporate-towers/",
+    "https://www.b3.com.br/data/files/0A/B1/E7/1D/9BED371045F0BD37AC094EA8/Anexo%20C.1%20-%20Prospecto%20Preliminar%20_Diagramado%20Limpo_%20-%20FII%20Autonomy.pdf#page=49",
+    "https://acervoaflalogasperini.arq.br/rochavera-corporate/"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. Tower D. The design firm's published heights replace the older estimates in the map.",
+  "sections": [
+    {"outline":[[-23.623354,-46.7013588],[-23.6234434,-46.7011656],[-23.6234987,-46.7011961],[-23.6238065,-46.7009413],[-23.6235925,-46.7008234],[-23.6235627,-46.7008878],[-23.6234963,-46.7008512],[-23.6232802,-46.7013182]],"top":6.4,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.623335,-46.7013858],[-23.6234334,-46.7011732],[-23.6234943,-46.7012068],[-23.6238328,-46.7009265],[-23.6235975,-46.7007968],[-23.6235647,-46.7008676],[-23.6234916,-46.7008274],[-23.6232539,-46.701341]],"base":6.4,"top":7.2,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.6233375,-46.7013823],[-23.6234347,-46.7011722],[-23.6234949,-46.7012054],[-23.6238293,-46.7009284],[-23.6235968,-46.7008002],[-23.6235644,-46.7008703],[-23.6234922,-46.7008305],[-23.6232573,-46.7013381]],"base":7.2,"top":33.4,"wall":"#839b9c","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6237323,-46.7008696],[-23.6236978,-46.7008506],[-23.6236939,-46.700859],[-23.6237284,-46.700878]],"base":7.2,"top":33.4,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.6233367,-46.7013834],[-23.6234343,-46.7011726],[-23.6234947,-46.7012058],[-23.6238305,-46.7009278],[-23.623597,-46.7007991],[-23.6235645,-46.7008694],[-23.623492,-46.7008294],[-23.6232562,-46.7013391]],"base":33.4,"top":35,"wall":"#c7bbac","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6233643,-46.7013442],[-23.6234489,-46.7011615],[-23.6235012,-46.7011903],[-23.6237922,-46.7009494],[-23.6235899,-46.7008378],[-23.6235617,-46.7008987],[-23.6234989,-46.7008641],[-23.6232945,-46.7013057]],"base":35,"top":37.2,"wall":"#6e8e95","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.6235554,-46.7011289],[-23.6236283,-46.7009714],[-23.6235161,-46.7009095],[-23.6234431,-46.701067]],"base":37.2,"top":40,"wall":"#adaca6","roofColor":"#858988","windows":"none"}
+  ]
+}

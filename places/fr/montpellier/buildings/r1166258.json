@@ -1,0 +1,63 @@
+{
+ "id": "r1166258",
+ "name": "Bâtiment L - Administration - Les Guilhems",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6329206, 3.8687498],
+    [43.6326241, 3.8689421],
+    [43.6326825, 3.8691096],
+    [43.6326331, 3.8691406],
+    [43.6326466, 3.8691903],
+    [43.632687, 3.8693019],
+    [43.6327364, 3.8692647],
+    [43.6328532, 3.8696059],
+    [43.6333338, 3.8692895],
+    [43.6331182, 3.8686754],
+    [43.6331047, 3.8686258],
+    [43.6330284, 3.8686754],
+    [43.6330553, 3.8687746],
+    [43.6330733, 3.8687684],
+    [43.633235, 3.8692337],
+    [43.6332215, 3.8692523],
+    [43.6328891, 3.8694694],
+    [43.6328442, 3.8693391],
+    [43.6329161, 3.8692957],
+    [43.6329026, 3.8692523],
+    [43.6328802, 3.8692709],
+    [43.6328352, 3.869153],
+    [43.6328218, 3.8691655],
+    [43.6327544, 3.8689732],
+    [43.6328936, 3.8688801],
+    [43.6330553, 3.8687746],
+    [43.6330284, 3.8686754]
+   ],
+   "top": 8.6,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6328578, 3.8695865],
+    [43.6326347, 3.8689441],
+    [43.6326251, 3.8689504],
+    [43.6328482, 3.8695929]
+   ],
+   "top": 9,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

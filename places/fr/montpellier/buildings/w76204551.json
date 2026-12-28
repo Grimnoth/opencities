@@ -1,0 +1,63 @@
+{
+ "id": "w76204551",
+ "name": "Institut Universitaire de Recherche Clinique",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6333787, 3.8464927],
+    [43.6333697, 3.8466354],
+    [43.6335, 3.8466788],
+    [43.6335764, 3.8467222],
+    [43.6335494, 3.8468029],
+    [43.6336976, 3.8468463],
+    [43.633747, 3.8469145],
+    [43.6337875, 3.846989],
+    [43.6339267, 3.8470324],
+    [43.6338773, 3.8469083],
+    [43.6338369, 3.8468339],
+    [43.633765, 3.8467284],
+    [43.6336976, 3.846654],
+    [43.6336572, 3.8466168],
+    [43.6335584, 3.8465547],
+    [43.6333967, 3.8464927]
+   ],
+   "top": 7.3,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6338322, 3.8468301],
+    [43.6337384, 3.8467007],
+    [43.6336274, 3.8465983],
+    [43.6335056, 3.8465283],
+    [43.6333804, 3.8464926],
+    [43.6333695, 3.8466364],
+    [43.6334413, 3.8466531],
+    [43.633511, 3.8466822],
+    [43.6335775, 3.8467232],
+    [43.6335435, 3.8468041],
+    [43.6336983, 3.8468455],
+    [43.6337479, 3.8469129],
+    [43.633789, 3.8469903],
+    [43.6339233, 3.8470298],
+    [43.6338829, 3.8469272]
+   ],
+   "top": 7.7,
+   "wall": "#d9dcdd",
+   "windows": "separate"
+  }
+ ]
+}

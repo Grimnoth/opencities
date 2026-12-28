@@ -1,0 +1,52 @@
+{
+ "id": "w76214191",
+ "name": "Bâtiment E Génie Biologique",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 12.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6371157, 3.8503883],
+    [43.6370304, 3.850196],
+    [43.6365902, 3.8505744],
+    [43.6363971, 3.8507481],
+    [43.6364824, 3.8509342]
+   ],
+   "top": 10.6,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6364787, 3.8509343],
+    [43.6371105, 3.8503845],
+    [43.6370249, 3.850198],
+    [43.6363931, 3.8507478]
+   ],
+   "top": 11,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6367851, 3.8505922],
+    [43.6367591, 3.8505356],
+    [43.636743, 3.8505496],
+    [43.636769, 3.8506063]
+   ],
+   "top": 12.7,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

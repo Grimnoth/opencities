@@ -1,0 +1,162 @@
+{
+  "id": "w281758813",
+  "name": "Temple Visitor Center",
+  "by": "tbrecheisen",
+  "facts": {},
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Visitors_Center.jpg",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "The outline is from OpenStreetMap, and the height of the roof edge from the public 2017 laser scan. The white band and the glass at the two northern corners follow an openly licensed photo of 2023. How far the glass runs along the east side is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.0999021,
+          -113.577592
+        ],
+        [
+          37.0998679,
+          -113.5775515
+        ],
+        [
+          37.0998697,
+          -113.5772879
+        ],
+        [
+          37.0999183,
+          -113.5772316
+        ],
+        [
+          37.1001311,
+          -113.5772339
+        ],
+        [
+          37.100159,
+          -113.5772688
+        ],
+        [
+          37.1001581,
+          -113.5775346
+        ],
+        [
+          37.1001123,
+          -113.5775977
+        ]
+      ],
+      "top": 4.6,
+      "wall": "#efede6",
+      "windows": "none",
+      "roof": "flat",
+      "roofColor": "#d9d5cb"
+    },
+    {
+      "outline": [
+        [
+          37.0999003,
+          -113.5775977
+        ],
+        [
+          37.0998635,
+          -113.5775537
+        ],
+        [
+          37.0998652,
+          -113.5772857
+        ],
+        [
+          37.0999165,
+          -113.577226
+        ],
+        [
+          37.1001329,
+          -113.5772282
+        ],
+        [
+          37.1001635,
+          -113.5772665
+        ],
+        [
+          37.1001626,
+          -113.5775369
+        ],
+        [
+          37.1001141,
+          -113.5776033
+        ]
+      ],
+      "base": 4.6,
+      "top": 7.7,
+      "wall": "#f3f1ea",
+      "windows": "none",
+      "roof": "flat",
+      "roofColor": "#d9d5cb"
+    },
+    {
+      "outline": [
+        [
+          37.1000584,
+          -113.577565
+        ],
+        [
+          37.1001347,
+          -113.5774693
+        ],
+        [
+          37.1001608,
+          -113.5774693
+        ],
+        [
+          37.1001608,
+          -113.5775357
+        ],
+        [
+          37.1001132,
+          -113.577601
+        ],
+        [
+          37.1000584,
+          -113.577601
+        ]
+      ],
+      "top": 4.6,
+      "wall": "#4a565c",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#d9d5cb"
+    },
+    {
+      "outline": [
+        [
+          37.1001347,
+          -113.5773341
+        ],
+        [
+          37.1000764,
+          -113.5772665
+        ],
+        [
+          37.1000764,
+          -113.5772305
+        ],
+        [
+          37.100132,
+          -113.5772305
+        ],
+        [
+          37.1001617,
+          -113.5772677
+        ],
+        [
+          37.1001617,
+          -113.5773341
+        ]
+      ],
+      "top": 4.6,
+      "wall": "#4a565c",
+      "windows": "glass",
+      "roof": "flat",
+      "roofColor": "#d9d5cb"
+    }
+  ]
+}

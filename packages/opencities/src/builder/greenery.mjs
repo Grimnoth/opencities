@@ -3,7 +3,7 @@
 // It also finds the gardens, orchards and wild slopes that nobody has drawn on the map, which would otherwise look like bare ground.
 // ESA WorldCover, a map of the whole world made from the same satellites, tells farmland from trees.
 import sharp from "sharp";
-import { area, METERS } from "./geo.mjs";
+import { area, insideOf, METERS } from "./geo.mjs";
 import { getBytes } from "./net.mjs";
 
 const SIZE = 1024;
@@ -84,27 +84,30 @@ export const thinsAround = (groves) => ([x, y]) => groves.reduce((least, [a, b, 
 /** What WorldCover calls trees and farmland. */
 const TREES = 10, FARMED = 40;
 
-/** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. */
-export async function greeneryFor([lat0, lon0], half, { day, cover, groves }) {
-  const kx = METERS * Math.cos((lat0 * Math.PI) / 180), box = [lon0 - half / kx, lat0 - half / METERS, lon0 + half / kx, lat0 + half / METERS];
+/** The land cover at each pixel, from one or more squares of the same size, each as its pixels and how many channels they have. WorldCover is cut every 3 degrees, so a city such as Addis Ababa needs two. Outside its own square, each says 0. */
+export const coverFrom = (squares) => (i) => { for (const [land, step] of squares) if (land[i * step]) return land[i * step]; return 0; };
+
+/** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. `cover` can be a list, for a city where two squares of WorldCover meet. `mapped` is an outline of [lat, lon] corners where the map already draws every lawn and path, so the satellite adds no green ground there. `lawns` are outlines of [lat, lon] corners of lawns that nobody has drawn yet. */
+export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapped, lawns = [] }) {
+  const kx = METERS * Math.cos((lat0 * Math.PI) / 180), spot = ([lat, lon]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2], box = [lon0 - half / kx, lat0 - half / METERS, lon0 + half / kx, lat0 + half / METERS];
   const read = async (ask, channels) => {
     const { data, info } = await sharp(await getBytes(`https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${box.map((v) => v.toFixed(6)).join(",")}/${SIZE}x${SIZE}.png?${new URLSearchParams(ask)}`, { timeout: 60_000 })).raw().toBuffer({ resolveWithObject: true });
     if (info.width !== SIZE || info.channels < channels) throw new Error("The satellite's picture came back in another form.");
     return [data, info.channels];
   };
-  const [[photo, layers], [land, step]] = await Promise.all([
+  const [[photo, layers], ...squares] = await Promise.all([
     // Since 2022, a reading of 1000 means no light at all.
     read([["collection", "sentinel-2-l2a"], ["item", day], ["assets", "B08"], ["assets", "B04"], ["assets", "B03"], ["rescale", "1000,6000"], ["nodata", "0"], ["resampling", "bilinear"]], 3),
-    read([["collection", "esa-worldcover"], ["item", cover], ["assets", "map"], ["rescale", "0,255"], ["resampling", "nearest"]], 1),
+    ...[cover].flat().map((item) => read([["collection", "esa-worldcover"], ["item", item], ["assets", "map"], ["rescale", "0,255"], ["resampling", "nearest"]], 1)),
   ]);
-  const green = greenFrom(photo, SIZE, layers, half), tree = treesFrom(green);
-  const kind = (x, y) => { const c = Math.floor(((x / 2 + half) / (2 * half)) * SIZE), r = Math.floor(((half - y / 2) / (2 * half)) * SIZE); return c < 0 || r < 0 || c >= SIZE || r >= SIZE ? 0 : land[(r * SIZE + c) * step]; };
-  const farmed = (x, y) => kind(x, y) === FARMED;
+  const green = greenFrom(photo, SIZE, layers, half), tree = treesFrom(green), land = coverFrom(squares);
+  const kind = (x, y) => { const c = Math.floor(((x / 2 + half) / (2 * half)) * SIZE), r = Math.floor(((half - y / 2) / (2 * half)) * SIZE); return c < 0 || r < 0 || c >= SIZE || r >= SIZE ? 0 : land(r * SIZE + c); };
+  const farmed = (x, y) => kind(x, y) === FARMED, holds = mapped && insideOf(mapped.map(spot));
   return Object.assign(tree, {
     ...(groves && { thins: thinsAround(groves.map(([lat, lon, r]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2, r * 2])) }),
     // Outside parks, a green spot may also be a crop or a lawn.
     wild: (q) => !farmed(...q) && tree(q, kind(...q) === TREES ? 1 : 0.3),
-    fields: fieldsFrom((x, y) => (farmed(x, y) ? 0.8 : green(x, y)), half),
+    fields: [...lawns.map((r) => r.map((q) => spot(q).map(Math.round))), ...fieldsFrom((x, y) => (holds?.([x, y]) ? -1 : farmed(x, y) ? 0.8 : green(x, y)), half)],
     plots: plotsFrom(green, farmed, half),
   });
 }

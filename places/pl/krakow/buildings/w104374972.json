@@ -1,0 +1,23 @@
+{
+  "id": "w104374972",
+  "name": "Church of Saints Peter and Paul",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 57.2,
+      "source": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1261_gml.zip",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/104374972",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1261_gml.zip",
+    "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_20240813-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82%C5%9Awi%C4%99tychAposto%C5%82%C3%B3wPiotraIPaw%C5%82a-Fasada-UlicaGrodzka52A-POL,_Krak%C3%B3w.jpg",
+    "https://commons.wikimedia.org/wiki/File:Ko%C5%9Bci%C3%B3%C5%82%C5%9AwAposto%C5%82%C3%B3wPiotraIPaw%C5%82a-WidokZWawelu-POL,_Krak%C3%B3w.jpg",
+    "https://commons.wikimedia.org/wiki/File:Krakow_kosciol_sw_Piotra_i_Pawla_kopula.jpg",
+    "https://commons.wikimedia.org/wiki/File:2015_Krak%C3%B3w,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:2025_Krak%C3%B3w,_ul._Grodzka_52a,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Awi%C4%99tych_Aposto%C5%82%C3%B3w_Piotra_i_Paw%C5%82a,_1.jpg"
+  ],
+  "notes": "The shape is the 3D model in models/church-of-saints-peter-and-paul.json, drawn by site/scripts/art/st-peter-paul.mjs. The plan, eaves, ridges and dome follow the survey office's LoD2 model, and the height is to the top of the dome's lantern in it, above the ground at the front door. The front was measured in a straight-on photo, scaled by the width of that model. The twelve apostles stand where OpenStreetMap has them. Carving and colors are drawn by eye."
+}

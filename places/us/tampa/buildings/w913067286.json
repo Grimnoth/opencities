@@ -1,0 +1,77 @@
+{
+  "id": "w913067286",
+  "name": "Ferman Center for The Arts",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 4.5 m here. The mapped level count at an estimated 3.4 m per floor better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/913067286/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9463012,
+          -82.4692138
+        ],
+        [
+          27.9462959,
+          -82.4686497
+        ],
+        [
+          27.94579,
+          -82.4686549
+        ],
+        [
+          27.9457917,
+          -82.4688723
+        ],
+        [
+          27.9459711,
+          -82.4688692
+        ],
+        [
+          27.9459711,
+          -82.4688869
+        ],
+        [
+          27.9459819,
+          -82.4689041
+        ],
+        [
+          27.9460038,
+          -82.4689175
+        ],
+        [
+          27.9460286,
+          -82.4689172
+        ],
+        [
+          27.9460467,
+          -82.4689041
+        ],
+        [
+          27.9460579,
+          -82.468886
+        ],
+        [
+          27.9460586,
+          -82.4688658
+        ],
+        [
+          27.9460712,
+          -82.4688657
+        ],
+        [
+          27.9460766,
+          -82.4692169
+        ]
+      ],
+      "top": 13.6,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

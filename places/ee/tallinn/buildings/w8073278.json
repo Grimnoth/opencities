@@ -1,0 +1,144 @@
+{
+ "id": "w8073278",
+ "name": "Kadriorg Palace",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 15,
+   "source": "https://geoportaal.maaruum.ee/est/Ruumiandmed/Korgusandmed/Laadi-korgusandmed-alla-p614.html",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/8073278",
+  "https://geoportaal.maaruum.ee/est/Ruumiandmed/Korgusandmed/Laadi-korgusandmed-alla-p614.html",
+  "https://commons.wikimedia.org/wiki/File:Tallinn_asv2022-04_img55_Kadriorg_Palace.jpg"
+ ],
+ "notes": "The outline is the map's. The split into a main block, two wings and a lower part behind is measured from the 2024 laser scan (Kõrgusandmed 2024, Maa- ja Ruumiamet, sheet 589544). The ground is about 3.3 m lower on one side, and heights are above the average. The scan gives the main ridge at 14.8 m, close to the map's 15 m, the wings at 13.2 m and the lower part at 7.6 m. Chimneys reach 2 to 4 m above the ridge in the scan and are left out, also of the height. Hipped roofs are drawn as gables. The wall color is from a Wikimedia Commons photo; the roof is hidden there, so its color is a guess.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.438364,
+     24.79073
+    ],
+    [
+     59.438691,
+     24.790948
+    ],
+    [
+     59.438649,
+     24.791189
+    ],
+    [
+     59.438322,
+     24.79097
+    ]
+   ],
+   "top": 14.8,
+   "roof": "gable",
+   "roofHeight": 3,
+   "wall": "#d0695a",
+   "roofColor": "#3f3d3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.43867,
+     24.79107
+    ],
+    [
+     59.438712,
+     24.791098
+    ],
+    [
+     59.438676,
+     24.791302
+    ],
+    [
+     59.438634,
+     24.791274
+    ]
+   ],
+   "top": 13.2,
+   "roof": "gable",
+   "roofHeight": 1.6,
+   "wall": "#d0695a",
+   "roofColor": "#3f3d3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.438312,
+     24.79081
+    ],
+    [
+     59.438346,
+     24.790833
+    ],
+    [
+     59.438306,
+     24.791062
+    ],
+    [
+     59.438272,
+     24.791039
+    ]
+   ],
+   "top": 13.2,
+   "roof": "gable",
+   "roofHeight": 1.6,
+   "wall": "#d0695a",
+   "roofColor": "#3f3d3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.438322,
+     24.79097
+    ],
+    [
+     59.438649,
+     24.791189
+    ],
+    [
+     59.438634,
+     24.791277
+    ],
+    [
+     59.438307,
+     24.791059
+    ]
+   ],
+   "top": 7.6,
+   "wall": "#d0695a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.438397,
+     24.791119
+    ],
+    [
+     59.438548,
+     24.79122
+    ],
+    [
+     59.438535,
+     24.791297
+    ],
+    [
+     59.438384,
+     24.791196
+    ]
+   ],
+   "top": 7.6,
+   "wall": "#d0695a",
+   "windows": "separate"
+  }
+ ]
+}

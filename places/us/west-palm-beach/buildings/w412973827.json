@@ -1,0 +1,40 @@
+{
+  "id": "w412973827",
+  "name": "Retail building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/412973827/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "A ten-level tag triggered the since test. The 2019 roof has 330 class 6 cells around 8.3 m and the aerial shows continuity with the retail row. Estimated roof instead of a 34.5 m tower.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.7348661,
+          -80.0533003
+        ],
+        [
+          26.73487,
+          -80.0534511
+        ],
+        [
+          26.7346906,
+          -80.0534569
+        ],
+        [
+          26.7346764,
+          -80.0534574
+        ],
+        [
+          26.7346725,
+          -80.0533066
+        ]
+      ],
+      "top": 8.5,
+      "wall": "#e5d7c4",
+      "windows": "separate"
+    }
+  ]
+}

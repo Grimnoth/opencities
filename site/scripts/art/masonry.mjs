@@ -128,7 +128,7 @@ export function masonry() {
 }
 
 /** Adds pictured triangles to a .glb file made by tools.mjs. */
-function withPictures(file, pictures) {
+export function withPictures(file, pictures) {
   const long = file.readUInt32LE(12), g = JSON.parse(file.subarray(20, 20 + long).toString()), chunks = [file.subarray(28 + long)];
   let at = chunks[0].length;
   const add = (b) => { const pad = Buffer.alloc((4 - (b.length % 4)) % 4), view = g.bufferViews.push({ buffer: 0, byteOffset: at, byteLength: b.length }) - 1; chunks.push(b, pad); at += b.length + pad.length; return view; };

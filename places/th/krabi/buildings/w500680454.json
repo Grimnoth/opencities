@@ -1,0 +1,268 @@
+{
+ "id": "w500680454",
+ "name": "Great Chedi of the Tiger Cave Temple",
+ "by": "MrBigleg",
+ "facts": {
+  "height": {
+   "value": 90.9,
+   "source": "https://th.wikipedia.org/wiki/%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%96%E0%B9%89%E0%B8%B3%E0%B9%80%E0%B8%AA%E0%B8%B7%E0%B8%AD_(%E0%B8%88%E0%B8%B1%E0%B8%87%E0%B8%AB%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%B5%E0%B9%88)",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/500680454",
+  "https://commons.wikimedia.org/wiki/File:Wat_Tham_Suea_09.jpg",
+  "https://commons.wikimedia.org/wiki/File:2016-04-08_Tiger_Cave_Temple_17.jpg",
+  "https://commons.wikimedia.org/wiki/File:Krabi_-_Wat_Tham_Suea_-_0015.jpg"
+ ],
+ "notes": "The 90.90 m height is from Thai Wikipedia, the only source found. A photo from the summit, with the camera's data, gives about 93 m. It looks recent, and it isn't clear whether a detailed model is allowed, so it is a simple shape on purpose: its main steps, the bell and the spire as plain parts, with estimated heights and widths. Please don't add detail without checking that first.",
+ "sections": [
+  {
+   "outline": [
+    [
+     8.1242662,
+     98.9251859
+    ],
+    [
+     8.1241108,
+     98.9252494
+    ],
+    [
+     8.1240003,
+     98.9255135
+    ],
+    [
+     8.1240443,
+     98.9256532
+    ],
+    [
+     8.1243138,
+     98.9257612
+    ],
+    [
+     8.1244369,
+     98.9257249
+    ],
+    [
+     8.12456,
+     98.9254236
+    ],
+    [
+     8.1244944,
+     98.9252821
+    ]
+   ],
+   "top": 12.5,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#c9c4b8"
+  },
+  {
+   "outline": [
+    [
+     8.1243284,
+     98.9256086
+    ],
+    [
+     8.1244062,
+     98.92553
+    ],
+    [
+     8.1244062,
+     98.9254189
+    ],
+    [
+     8.1243284,
+     98.9253403
+    ],
+    [
+     8.1242184,
+     98.9253403
+    ],
+    [
+     8.1241406,
+     98.9254189
+    ],
+    [
+     8.1241406,
+     98.92553
+    ],
+    [
+     8.1242184,
+     98.9256086
+    ]
+   ],
+   "base": 12.5,
+   "top": 27,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.1243129,
+     98.9255709
+    ],
+    [
+     8.1243688,
+     98.9255144
+    ],
+    [
+     8.1243688,
+     98.9254345
+    ],
+    [
+     8.1243129,
+     98.925378
+    ],
+    [
+     8.1242339,
+     98.925378
+    ],
+    [
+     8.1241779,
+     98.9254345
+    ],
+    [
+     8.1241779,
+     98.9255144
+    ],
+    [
+     8.1242339,
+     98.9255709
+    ]
+   ],
+   "base": 27,
+   "top": 34,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.1242975,
+     98.9255331
+    ],
+    [
+     8.1243315,
+     98.9254988
+    ],
+    [
+     8.1243315,
+     98.9254501
+    ],
+    [
+     8.1242975,
+     98.9254158
+    ],
+    [
+     8.1242493,
+     98.9254158
+    ],
+    [
+     8.1242153,
+     98.9254501
+    ],
+    [
+     8.1242153,
+     98.9254988
+    ],
+    [
+     8.1242493,
+     98.9255331
+    ]
+   ],
+   "base": 34,
+   "top": 46.5,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.1242878,
+     98.9255097
+    ],
+    [
+     8.1243082,
+     98.925489
+    ],
+    [
+     8.1243082,
+     98.9254599
+    ],
+    [
+     8.1242878,
+     98.9254392
+    ],
+    [
+     8.124259,
+     98.9254392
+    ],
+    [
+     8.1242385,
+     98.9254599
+    ],
+    [
+     8.1242385,
+     98.925489
+    ],
+    [
+     8.124259,
+     98.9255097
+    ]
+   ],
+   "base": 46.5,
+   "top": 55,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.124281,
+     98.9254929
+    ],
+    [
+     8.1242916,
+     98.9254821
+    ],
+    [
+     8.1242916,
+     98.9254668
+    ],
+    [
+     8.124281,
+     98.925456
+    ],
+    [
+     8.1242658,
+     98.925456
+    ],
+    [
+     8.1242551,
+     98.9254668
+    ],
+    [
+     8.1242551,
+     98.9254821
+    ],
+    [
+     8.1242658,
+     98.9254929
+    ]
+   ],
+   "base": 55,
+   "top": 90.9,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4",
+   "roof": "pointed",
+   "roofHeight": 34
+  }
+ ]
+}

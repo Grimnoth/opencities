@@ -1,0 +1,12 @@
+{
+  "about": "White, cream and pastel painted walls, under clay orange, rust, gray and faded blue or green roofs, with deep green forest on the hills.",
+  "walls": ["#ece8dd", "#e2d8c4", "#f0ece4", "#dcc9a6", "#d9b9a4", "#c9d0c8", "#cfc9bd"],
+  "roofs": ["#b0aca2", "#969591", "#c6c0b4"],
+  "ground": "#aaa38f",
+  "road": "#636467",
+  "green": "#4c7439",
+  "tiles": ["#b0633f", "#a0563c", "#8a5443", "#8b8c89", "#6f8a86", "#b87a52"],
+  "wild": "#486b38",
+  "glass": 0.25,
+  "rock": "#94826b"
+}

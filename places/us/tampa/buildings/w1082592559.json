@@ -1,0 +1,61 @@
+{
+  "id": "w1082592559",
+  "name": "Low-rise building",
+  "by": "unbowedgod",
+  "notes": "The registered 16.0 m surface is unreliable on this footprint. Vegetation, neighboring returns or a retained map tag can overstate the roof. Height estimated from footprint size and nearby low-rise scale. The footprint follows live OpenStreetMap. Colors are approximate.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1082592559/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.977378,
+          -82.4600595
+        ],
+        [
+          27.977345,
+          -82.4600593
+        ],
+        [
+          27.9773453,
+          -82.459954
+        ],
+        [
+          27.9773426,
+          -82.459954
+        ],
+        [
+          27.9773427,
+          -82.4599292
+        ],
+        [
+          27.9772822,
+          -82.4599289
+        ],
+        [
+          27.9772821,
+          -82.4599537
+        ],
+        [
+          27.9772794,
+          -82.4599537
+        ],
+        [
+          27.9772789,
+          -82.4601024
+        ],
+        [
+          27.9773779,
+          -82.4601029
+        ]
+      ],
+      "top": 5.0,
+      "wall": "#d3c6b0",
+      "windows": "auto",
+      "roofColor": "#918982"
+    }
+  ]
+}

@@ -15,6 +15,9 @@ test("only what we know gets through", () => {
   assert.deepEqual(say({ t: "join", avatar: "a+hero", note: "x" }), { t: "join", avatar: "a+hero" });
   for (const n of EMOJI.keys()) assert.deepEqual(say({ t: "emoji", n, text: "hello" }), { t: "emoji", n });
 });
+test("others can see someone ski, or roll along in a snowball", () => {
+  for (const way of ["ski", "snowball"]) assert.equal(say({ t: "at", at: pack({ ...here, way }) }).at[5], way);
+});
 test("every emoji is there once", () => { assert.equal(new Set(EMOJI).size, EMOJI.length); assert.ok(EMOJI.length >= 50 && EMOJI.length <= 100); });
 test("anything else is left out", () => {
   const bent = (i, v) => ({ t: "at", at: at.map((x, k) => (k === i ? v : x)) });

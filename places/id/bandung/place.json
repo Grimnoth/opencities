@@ -1,0 +1,159 @@
+{
+  "id": "id/bandung",
+  "name": "Bandung",
+  "region": "West Java",
+  "country": "Indonesia",
+  "names": {
+    "zh": {
+      "name": "万隆",
+      "region": "西爪哇省"
+    },
+    "es": {
+      "name": "Bandung",
+      "region": "Java Occidental"
+    },
+    "fr": {
+      "name": "Bandung",
+      "region": "Java occidental"
+    },
+    "ja": {
+      "name": "バンドン",
+      "region": "Jawa Barat"
+    },
+    "de": {
+      "name": "Bandung",
+      "region": "West-Java"
+    },
+    "pt": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "it": {
+      "name": "Bandung",
+      "region": "Giava Occidentale"
+    },
+    "ko": {
+      "name": "반둥",
+      "region": "서자와주"
+    },
+    "hi": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "pl": {
+      "name": "Bandung",
+      "region": "Jawa Zachodnia"
+    },
+    "ru": {
+      "name": "Бандунг",
+      "region": "Западная Ява"
+    },
+    "he": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "fi": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "ar": {
+      "name": "باندونق",
+      "region": "جاوة الغربية"
+    },
+    "id": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "tr": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "vi": {
+      "name": "Bandung",
+      "region": "Tỉnh Tây Java"
+    },
+    "ne": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    },
+    "th": {
+      "name": "Bandung",
+      "region": "Jawa Barat"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -6.92185,
+    107.60708
+  ],
+  "reach": 6000,
+  "population": 2390120,
+  "populationSource": "https://www.openstreetmap.org/relation/13290062",
+  "qualifies": "Bandung has about 2,390,120 people.",
+  "osm": "relation/13290062",
+  "wikidata": "Q10389",
+  "style": "chiang-mai",
+  "maintainers": [
+    "anugrahandi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 399284,
+    "drawn": 26000,
+    "recorded": 50,
+    "floors": 865,
+    "guessed": 25085,
+    "sections": 336,
+    "bridges": 519,
+    "trees": 48970,
+    "mappedTrees": 1486,
+    "joined": 373284,
+    "blocks": 84071
+  },
+  "relief": 215,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      -6.90266,
+      107.61878
+    ],
+    "facing": 15,
+    "distance": 260,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      -6.90165,
+      107.61878
+    ],
+    "facing": 180,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w634270768","name":"Gedung Sate","wikidata":"Q2147972","names":{"zh":"沙爹大樓","ja":"グドゥンサテ","ar":"غدونغ ساتيه","id":"Gedung sate","vi":"Gedung Sate","th":"เกอดุงซาเต"}},
+    {"id":"w157838266","name":"Grand Mosque of Bandung","wikidata":"Q13094993","names":{"ar":"مسجد باندونغ الكبير","id":"Masjid Raya Bandung"}},
+    {"id":"w166968558","name":"Gedung Merdeka","also":["w166968559"],"wikidata":"Q2622475","names":{"zh":"独立大厦","ja":"ムルデカ会館","ar":"مبنى ميرديكا","id":"Gedung Merdeka","th":"อาคารเมอร์เดกา"}},
+    {"id":"w119414694","name":"Bandung Institute of Technology","also":["w119419739"],"wikidata":"Q1191295","names":{"zh":"2009年西班牙摩托車大獎賽","es":"Gran Premio de España de motociclismo de 2009","fr":"Grand Prix moto d'Espagne 2009","ja":"2009年のスペイングランプリ","pt":"Grande Prêmio da Espanha de 2009","it":"Gran Premio motociclistico di Spagna 2009","pl":"Motocyklowe Grand Prix Hiszpanii 2009","ru":"Мото Гран-при Испании 2009","fi":"Espanjan Grand Prix 2009","ar":"جائزة إسبانيا الكبرى للدراجات النارية 2009"}},
+    {"id":"w125174070","name":"Geological Museum","wikidata":"Q7475825","names":{"es":"Museo Geológico de Bandung","id":"Museum Geologi Bandung"}}
+  ],
+  "private": [
+    "w463567993",
+    "w884581743",
+    "w884581744"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

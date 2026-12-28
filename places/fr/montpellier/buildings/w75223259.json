@@ -1,0 +1,88 @@
+{
+ "id": "w75223259",
+ "name": "Rives du Lez",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 19.4,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6024499, 3.8936061],
+    [43.6023331, 3.893451],
+    [43.6022163, 3.8935751],
+    [43.6022972, 3.8936805],
+    [43.6023511, 3.8936991],
+    [43.60236, 3.8936867],
+    [43.602378, 3.8937116],
+    [43.6023825, 3.8937054]
+   ],
+   "top": 18.2,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6022403, 3.8936485],
+    [43.6022806, 3.8936071],
+    [43.602328, 3.8935864],
+    [43.6023353, 3.8934628],
+    [43.6022089, 3.8935925]
+   ],
+   "top": 19.3,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6024483, 3.8936128],
+    [43.6023353, 3.8934628],
+    [43.602328, 3.8935864]
+   ],
+   "top": 18.6,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.602354, 3.8936826],
+    [43.6023759, 3.8936143],
+    [43.602328, 3.8935864],
+    [43.6022806, 3.8936071],
+    [43.6022949, 3.8936776]
+   ],
+   "top": 19.4,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6023768, 3.8937131],
+    [43.6024124, 3.8936632],
+    [43.6023759, 3.8936143],
+    [43.602354, 3.8936826]
+   ],
+   "top": 19,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6024124, 3.8936632],
+    [43.6024479, 3.8936134],
+    [43.6023759, 3.8936143]
+   ],
+   "top": 19.3,
+   "wall": "#d9c3a0",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w469680916",
+  "name": "Orbi Tower",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 102.4,
+      "source": "https://www.skyscrapercenter.com/building/orbi-tower/18920",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "OpenStreetMap says 135 m. Austria's laser scan of 2023 shows most of the roof near 101 m, close to this source."
+}

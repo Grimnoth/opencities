@@ -1,0 +1,82 @@
+{
+ "id": "w399604756",
+ "name": "Titanic Belfast",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 38.5,
+   "source": "https://en.wikipedia.org/wiki/Titanic_Belfast",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.arcgis.com/home/item.html?id=a8cc7cc1603443139e41b9c6ef5b67f1"
+ ],
+ "notes": "The corners and the heights of the roofs come from the 2021 NI 3D Coastal Survey, and the hall is as high as the building's published height. The building is from 2012, so it is a simple shape with upright walls and flat roofs. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [54.6085073, -5.9103116],
+    [54.6083851, -5.9098881],
+    [54.6083034, -5.9099083],
+    [54.6081893, -5.9102294],
+    [54.6082135, -5.9103503]
+   ],
+   "top": 29.67,
+   "wall": "#c6ccd0",
+   "roofColor": "#a9b0b5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [54.6083348, -5.9096632],
+    [54.6082944, -5.909277],
+    [54.6080734, -5.9095515],
+    [54.6080815, -5.9096384],
+    [54.608271, -5.9097237]
+   ],
+   "top": 29.59,
+   "wall": "#c6ccd0",
+   "roofColor": "#a9b0b5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [54.6080105, -5.9095888],
+    [54.6077509, -5.9096896],
+    [54.6078902, -5.9100401],
+    [54.607971, -5.9098354],
+    [54.6080267, -5.9096508]
+   ],
+   "top": 29.83,
+   "wall": "#c6ccd0",
+   "roofColor": "#a9b0b5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [54.608121, -5.910265],
+    [54.6079027, -5.910524],
+    [54.6078695, -5.9101487],
+    [54.6079324, -5.9101068],
+    [54.6081075, -5.9102294]
+   ],
+   "top": 30.21,
+   "wall": "#c6ccd0",
+   "roofColor": "#a9b0b5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [54.6083537, -5.9097858],
+    [54.6080267, -5.9096167],
+    [54.6078866, -5.9100742],
+    [54.6081695, -5.9102743]
+   ],
+   "top": 38.5,
+   "wall": "#5d7480",
+   "roofColor": "#7d8a92",
+   "windows": "none"
+  }
+ ]
+}

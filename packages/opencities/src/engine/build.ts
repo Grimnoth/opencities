@@ -1,13 +1,16 @@
 import * as THREE from "three";
 import { flowers } from "./season.ts";
-import { type Car, clearAhead, copyTraffic, joined, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
+import { type Car, copyTraffic, fitBuses, joined, lanesOf, moveCars, type Road, type Rules } from "./traffic.ts";
+import { kindOf, seedOf } from "./fleet-kinds.ts";
+import { placement, spotOf } from "./lanes.ts";
 import { buildLight, type Time } from "./light.ts";
 import { skyPictures } from "./sky.ts";
-import { BAY, facadeOf, pairs, rollOf } from "./facades.ts";
+import { BAY, bayOf, facadeOf, frontOf, pairs, rollOf } from "./facades.ts";
 import { bounds, compact, cornersOf, letGo } from "./corners.ts";
 import { CONTRIBUTED, flatten } from "./data.ts";
 import { type Part, partGeometry } from "./parts.ts";
 import { buildDetail, type Extras } from "./detail.ts";
+import { buildingSurfaces } from "./surfaces.ts";
 import type { Piece } from "./explore/roofs.ts";
 import { numbersOf, type Rows, type Spot } from "./squares.ts";
 import { type Model, modelGeometry } from "./models.ts";
@@ -94,7 +97,7 @@ const UNITS_WITHIN = 1600;
 
 export type Known = (id: string | 0) => number;
 
-export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" | "gone" | "joinedFrom">, ground: Ground, known: Known, glass?: number, numbers = numbersOf(data.buildings.length, data.gone), localRoofs = false) {
+export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" | "gone" | "joinedFrom">, ground: Ground, known: Known, look?: Look, numbers = numbersOf(data.buildings.length, data.gone), localRoofs = false, packed = false) {
   let foot = 0;
   const all = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4 });
   type About = readonly [seed: number, kind: number, facade: number, height: number];
@@ -127,14 +130,15 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
     foot = under.foot;
     const k = known(id);
     const s = (index * 7.31) % 97;
-    const facade = facadeOf(height / 2, rollOf(index, 1), glass), about = [s, k, facade, h] as const;
+    const facade = facadeOf(height / 2, rollOf(index, 1), look?.glass), about = [s, k, facade, h] as const;
+    const bay = bayOf(facade, k, height / 2, s, look?.front);
     // Each long wall holds a whole number of windows. Short pieces of a curve share them.
     let bays = 0;
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length];
       const len = a.distanceTo(b);
-      const whole = len > BAY[facade] * 1.5, from = whole ? Math.ceil(bays) : bays;
-      const to = from + (whole ? Math.round(len / BAY[facade]) : len / BAY[facade]);
+      const whole = len > bay * 1.5, from = whole ? Math.ceil(bays) : bays;
+      const to = from + (whole ? Math.round(len / bay) : len / bay);
       wall(a.x, -a.y, b.x, -b.y, 0, h, (b.y - a.y) / len, (b.x - a.x) / len, from, to, 0, h, about);
       bays = to;
     });
@@ -176,7 +180,7 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
       for (const [p, y] of [[a, height], [b, height], [inner[j], 2 + under.rise], [a, height], [inner[j], 2 + under.rise], [inner[i], 2 + under.rise]] as const) put(p.x, y, -p.y, slope, 0, -1, [11, 0, FACADE.piers, height]);
     });
   }
-  return all.done();
+  return all.done(packed);
 }
 
 export function flatGeometry(rings: THREE.Vector2[][]) {
@@ -192,23 +196,33 @@ async function flatInSteps(rings: number[][], pause: () => Promise<void> | undef
   return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
 }
 
-export function roadGeometry(roads: SceneData["roads"]) {
-  const position: number[] = [];
-  for (const [width, ...flat] of roads) {
-    const line = pairs(flat);
-    for (let i = 0; i + 1 < line.length; i++) {
-      const [a, b] = [line[i], line[i + 1]];
-      const d = b.clone().sub(a);
-      if (d.lengthSq() < 0.01) continue;
+export function roadGeometry(roads: SceneData["roads"], sidewalks = false) {
+  let count = 0;
+  for (const road of roads) count += Math.max(0, (road.length - 3) >> 1);
+  const position = new Float32Array(count * 18);
+  let at = 0;
+  for (const road of roads) {
+    const width = sidewalks ? road[0] + (road[0] >= 9 ? 7 : 5) : road[0];
+    for (let i = 1; i + 3 < road.length; i += 2) {
+      const x = road[i] / 2, y = road[i + 1] / 2, u = road[i + 2] / 2, v = road[i + 3] / 2;
+      const east = u - x, north = v - y, square = east * east + north * north;
+      if (square < 0.01) continue;
       // Run each piece slightly long so bends have no gaps.
-      const along = d.clone().normalize().multiplyScalar(width * 0.3);
-      const side = new THREE.Vector2(-d.y, d.x).normalize().multiplyScalar(width / 2);
-      const [p, q] = [a.clone().sub(along), b.clone().add(along)];
-      const [ax, ay, bx, by, cx, cy, dx, dy] = [p.x - side.x, p.y - side.y, q.x - side.x, q.y - side.y, q.x + side.x, q.y + side.y, p.x + side.x, p.y + side.y];
-      position.push(ax, 0, -ay, bx, 0, -by, cx, 0, -cy, ax, 0, -ay, cx, 0, -cy, dx, 0, -dy);
+      const one = 1 / Math.sqrt(square), ex = east * one, ey = north * one;
+      const alongX = ex * (width * 0.3), alongY = ey * (width * 0.3), sideX = -ey * (width / 2), sideY = ex * (width / 2);
+      const px = x - alongX, py = y - alongY, qx = u + alongX, qy = v + alongY;
+      position[at] = position[at + 9] = px - sideX;
+      position[at + 2] = position[at + 11] = -(py - sideY);
+      position[at + 3] = qx - sideX;
+      position[at + 5] = -(qy - sideY);
+      position[at + 6] = position[at + 12] = qx + sideX;
+      position[at + 8] = position[at + 14] = -(qy + sideY);
+      position[at + 15] = px + sideX;
+      position[at + 17] = -(py + sideY);
+      at += 18;
     }
   }
-  return new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  return new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(position.subarray(0, at), 3));
 }
 
 /** A small car, in the same double size as the plain one: a body, a cabin that narrows toward the roof, and wheels. */
@@ -243,7 +257,7 @@ function lights(count: number, scale: THREE.IUniform<number>, level: THREE.IUnif
 }
 
 /** The ground, the sky, the streets and the traffic. Buildings, landmarks and raised roads come after, a square at a time. `rest` lets the page answer between the longer steps. */
-export async function buildCity(data: SceneData, look: Look, extras: Extras & { stream?: boolean }, rest: () => Promise<void>) {
+export async function buildCity(data: SceneData, look: Look, extras: Extras & { stream?: boolean; country?: string }, rest: () => Promise<void>) {
   const scene = new THREE.Scene();
   const time = { value: 0 }, scale = { value: 1 }, ballpark = { value: 0.04 };
   const light = buildLight();
@@ -264,13 +278,13 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
 
   const sun = { ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uBloom: bloom, ...(extras.christmas && { uFestive: merry, uTime: time, uMiddle: { value: new THREE.Vector3(0, 0, 0) } }) };
   // The stencil lets each patch of ground darken only once, however many shadows cross it.
-  const makeShadow = (vertexShader: string, geometry: THREE.BufferGeometry) => {
-    const shadow = new THREE.Mesh(geometry, new THREE.ShaderMaterial({ vertexShader, fragmentShader: shadowFragment, uniforms: { ...light.uniforms, uStorm: storm, uFar, uGrown: { value: 1 } }, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
+  const makeShadow = (vertexShader: string, geometry: THREE.BufferGeometry, uGrown = { value: 1 }) => {
+    const shadow = new THREE.Mesh(geometry, new THREE.ShaderMaterial({ vertexShader, fragmentShader: shadowFragment, uniforms: { ...light.uniforms, uStorm: storm, uFar, uGrown }, transparent: true, depthWrite: false, side: THREE.DoubleSide, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
     shadow.renderOrder = 6;
     return shadow;
   };
-  const shadowOf = (vertexShader: string, geometry: THREE.BufferGeometry) => {
-    const shadow = makeShadow(vertexShader, geometry);
+  const shadowOf = (vertexShader: string, geometry: THREE.BufferGeometry, uGrown: { value: number }) => {
+    const shadow = makeShadow(vertexShader, geometry, uGrown);
     scene.add(shadow);
     return shadow;
   };
@@ -296,7 +310,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const flat = (geometry: THREE.BufferGeometry, color: string, order: number, water = 0, lamp = 0, edge?: string) => {
     const mesh = new THREE.Mesh(
       geometry,
-      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }), ...(data.hills?.level && { LEVEL: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...(data.hills?.level && sun), ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
+      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }), ...(data.hills?.level && { LEVEL: 1 }), ...(data.hills?.pits?.length && { SUNKEN: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...(data.hills?.level && sun), ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
     );
     mesh.renderOrder = order;
     mesh.frustumCulled = false;
@@ -319,7 +333,9 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     paint.push(...await shores(data.sand), await layer(data.water, LIGHT.water), await layer(data.islands, look.green), ...await shores(sandOnIslands(data.sand, data.islands)), await layer(data.piers, look.ground), { geometry: roadGeometry(data.roads), color: look.road, over: true }, await layer(data.stadiums.map(([, ...r]) => r), "#5f8746", true));
     // The layers and the ground each take a while on a phone, so the page gets a moment between them.
     await rest();
-    hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock);
+    // The sharper picture of the middle also has sidewalks, as wide as those that someone sees on foot.
+    const WALK = "#b9b1a2", close = look.close ? { half: look.close, walk: WALK, paint: [...paint.slice(0, -2), { geometry: roadGeometry(data.roads, true), color: WALK, over: true }, ...paint.slice(-2)] } : undefined;
+    hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock, close);
     scene.add(hills.mesh);
     // From low down, a rim of the flat land shows between the hills and the water. On a beach it is sand too.
     if (shore && hills.beaches) { shore.defines.SHORE = 1; Object.assign(shore.uniforms, hills.beaches); }
@@ -344,10 +360,32 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   if (data.falls?.length) scene.add(buildFalls(data.falls, ground, sun, time, scale));
 
   const colors = (list: string[]) => ({ value: list.map((c) => new THREE.Color(c)) });
-  const lit = { ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uTone: tones, uHelp: helping, uWalls: colors(look.walls), uRoofs: colors(look.roofs) };
-  type Defines = { PAINT?: number; MODEL?: number };
-  const paintOf = (defines: Defines, show = { value: 1 }) => new THREE.ShaderMaterial({ defines: { ...defines, ...extra.defines }, vertexShader: buildingVertex, fragmentShader: buildingFragment, uniforms: { ...lit, ...extra.uniforms, uShow: show }, side: THREE.DoubleSide, transparent: show.value < 1 });
+  const hoursHere = { value: 0 }, lit = { ...light.uniforms, uHours: hoursHere, uFar, uSnow: snow, uStorm: storm, uTone: tones, uHelp: helping, uFront: frontOf(look), uWalls: colors(look.walls), uRoofs: colors(look.roofs) };
+  const surfaces = buildingSurfaces();
+  type Defines = { PAINT?: number; MODEL?: number; SURFACES?: number };
+  // Decks and landmarks share the building programs but not the surface texture.
+  const plain = { uSurfaces: { value: null }, uSurfacesReady: { value: false } };
+  // Buildings that stand and buildings that fade in share one program. three.js would make a second one for NormalBlending, and here NoBlending looks the same.
+  const paintOf = ({ PAINT, MODEL, SURFACES }: Defines, show = { value: 1 }) => {
+    const material = new THREE.ShaderMaterial({
+      defines: { PAINT: 1, ...(MODEL ? { MODEL: 1 } : { SURFACES: 1 }), ...extra.defines },
+      vertexShader: buildingVertex, fragmentShader: buildingFragment,
+      uniforms: { ...lit, ...extra.uniforms, ...(SURFACES ? surfaces.uniforms : plain), uPainted: { value: Boolean(PAINT) }, uShow: show },
+      side: THREE.DoubleSide, transparent: show.value < 1, blending: show.value < 1 ? THREE.NormalBlending : THREE.NoBlending,
+    });
+    // Plain blocks have no paint buffer. Zero alpha means no recorded color.
+    if (!PAINT) Object.assign(material.defaultAttributeValues, { aPaint: [0, 0, 0, 0] });
+    return material;
+  };
   const skins = new Map<string, THREE.ShaderMaterial>(), paintFor = (defines: Defines) => { const key = Object.keys(defines).join(), p = skins.get(key) ?? paintOf(defines); skins.set(key, p); return p; };
+  // What buildings are drawn with, on a shape that shows nothing. The graphics chip can prepare it before the first building stands.
+  const nothing = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array(3), 3)), kinds: Defines[] = [{}, { PAINT: 1, MODEL: 1 }];
+  const early = new THREE.Group();
+  for (const defines of kinds) early.add(new THREE.Mesh(nothing, paintFor(defines)));
+  if (!hills) early.add(makeShadow(shadowVertex, nothing));
+  // Trees have a normal at each corner, which makes a program of its own.
+  const leaf = nothing.clone().setAttribute("normal", new THREE.BufferAttribute(new Float32Array(3), 3));
+  early.add(...detail.sample(leaf));
   /** Squares that just arrived, on their way to fully visible. */
   const arriving = new Set<Standing>();
   const compactOf = (g: THREE.BufferGeometry) => compact(bounds(g));
@@ -424,7 +462,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     (shadow as THREE.Mesh & { boundingSphere?: THREE.Sphere }).boundingSphere = all.getBoundingSphere(new THREE.Sphere());
     shadow.frustumCulled = castTo.y > 0.01;
   };
-  const deckShapes = decks.length ? decksOf(decks, look.road, data.deckColors, { ground, banks: data.banks ?? (data.posts && []), posts: data.posts, paths: data.deckPaths }) : null;
+  const deckShapes = decks.length ? decksOf(decks, look.road, data.deckColors, { ground, banks: data.banks ?? (data.posts && []), posts: data.posts, paths: data.deckPaths, floors: data.floors }) : null;
 
   /** A square full of detailed houses is built a few houses at a time, so a slow phone doesn't freeze. A house stays whole, because its sections share its footing. */
   const inTurn = (parts: Part[]) => {
@@ -442,12 +480,12 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     const known = (id: string | 0) => k[id] ?? 0;
     const steps: (() => void)[] = [], step = (make: Standing["make"], defines: Defines, model?: number) => steps.push(() => put(make, defines, model));
     const own = { ...data, stadiums: [], buildings: b.map(([, ...rest]) => rest as SceneData["buildings"][number]) }, numbers = b.map(([n]) => n), heavy = new Set(x.map(([group]) => group)), sections = [...p.filter((r) => !heavy.has(r[8])), ...t];
-    if (b.length) step(() => buildingGeometry(own, ground, known, look.glass, numbers, extras.stream), {});
-    for (const some of inTurn(sections)) step(() => partGeometry(some, known, ground, look.glass), { PAINT: 1 });
+    if (b.length) step(() => buildingGeometry(own, ground, known, look, numbers, extras.stream, true), { SURFACES: 1 });
+    for (const some of inTurn(sections)) step(() => partGeometry(some, known, ground, look, [], true), { PAINT: 1, SURFACES: 1 });
     // These stand alone, so their detailed version can take their place.
-    for (const group of heavy) { const simple = p.filter((r) => r[8] === group); step(() => partGeometry(simple, known, ground, look.glass), { PAINT: 1 }, group); }
+    for (const group of heavy) { const simple = p.filter((r) => r[8] === group); step(() => partGeometry(simple, known, ground, look), { PAINT: 1 }, group); }
     if (deckShapes && (spot.d || spot.o)) step(() => deckShapes(spot.d ?? [], spot.o ?? []), { PAINT: 1 });
-    for (const [index, model] of m) step(() => modelGeometry([model], known, [index]), { PAINT: 1, MODEL: 1 }, index);
+    for (const [index, model] of m) step(() => modelGeometry([model], known, [index], true), { PAINT: 1, MODEL: 1 }, index);
     return steps;
   };
 
@@ -480,7 +518,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
 
   // Street lamps on both sides of every street, nearest the center first. They are only drawn after dark.
   const spots: [x: number, y: number, z: number, wide: number][] = [], glow = { value: 0 };
-  for (const [wide, ...line] of (look.country ? [] : [...data.roads]).sort((a, b) => Math.hypot(a[1], a[2]) - Math.hypot(b[1], b[2]))) {
+  const nearest = (look.country ? [] : data.roads).map((road) => ({ road, away: Math.hypot(road[1], road[2]) })).sort((a, b) => a.away - b.away);
+  for (const { road: [wide, ...line] } of nearest) {
     if (spots.length > (detail.small ? 7000 : 20000)) break;
     let next = 20, side = 1;
     for (let i = 0; i + 3 < line.length; i += 2) {
@@ -517,17 +556,34 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     scene.add(garlands.group);
   };
 
+  // The shops that are open now. Nobody downloads their hours before the first night.
+  let openNow: ReturnType<typeof import("./open.ts").openLights> | null = null, asked = 0, nudge = () => {}, getReady: (what: THREE.Object3D) => Promise<void> = async () => {};
+  const lightUp = async () => {
+    const [{ openLights }, r] = await Promise.all([import("./open.ts"), fetch(extras.hours!)]);
+    if (!r.ok) throw new Error(`Opening hours: ${r.status}`);
+    const file = (await r.json()) as import("./open.ts").Lights;
+    if (closed) return;
+    const lights = openLights(file, ground, { uNight: light.uniforms.uNight, uFar, uScale: scale });
+    lights.follow();
+    await getReady(lights.group);
+    if (closed) return lights.dispose();
+    openNow = lights;
+    scene.add(openNow.group);
+    nudge();
+  };
+
   // Traffic on the main roads.
   const busy = (r: Road) => r[0] >= 9 && Math.hypot(r[1], r[2]) < 5000, single = new Set(data.oneWay?.roads), both = joined(data.roads.filter((r, i) => busy(r) && !single.has(i))), streets = [...both, ...joined(data.roads.filter((r, i) => busy(r) && single.has(i)), true)], routes = streets.map(([, ...r]) => pairs(r));
   /** The routes where all traffic goes one way. */
   const oneWay = new Set(routes.slice(both.length)), singleDecks = new Set(data.oneWay?.decks);
-  const raised = new Map<THREE.Vector2[], number[]>();
+  const raised = new Map<THREE.Vector2[], number[]>(), widths = streets.map((s) => s[0]), country = extras.country ?? "";
   for (const [i, [w, ...line]] of decks.entries()) {
     if (data.deckPaths?.[i] && data.deckPaths[i] !== "lanes") continue;
     if (w < 9 || Math.hypot(line[0], line[1]) > 12_000) continue;
     const route = pairs(line.filter((_, i) => i % 3 < 2));
     raised.set(route, line.filter((_, i) => i % 3 === 2).map((up) => up / 2));
     routes.push(route);
+    widths.push(w);
     if (singleDecks.has(i)) oneWay.add(route);
   }
   const cars: Car[] = [];
@@ -544,8 +600,10 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     let r = 0;
     while (r < room.length - 1 && (pick > room[r] || !room[r])) pick -= room[r++];
     const at = rand() * totals[r], way = rand() > 0.5 ? 1 : -1, speed = 9 + rand() * 7, one = oneWay.has(routes[r]);
-    cars.push({ points: routes[r], heights: raised.get(routes[r]), lengths: weights[r], total: totals[r], at, speed: one ? speed : way * speed, now: 9, route: r, ...(one && { lane: way }) });
+    const seed = seedOf(cars.length, r, at), kind = kindOf(country, (seed * 997) % 1, widths[r] >= 13 && totals[r] >= 400);
+    cars.push({ points: routes[r], heights: raised.get(routes[r]), lengths: weights[r], total: totals[r], at, speed: one ? speed : way * speed, now: 9, route: r, ...(one && { lane: way }), kind, seed, rolled: 0, brake: 0 });
   }
+  fitBuses(cars, country);
   // Real car proportions, in the scene's half meters.
   const body: THREE.BufferGeometry = new THREE.BoxGeometry(3.8, 3, 9).translate(0, 1.6, 0);
   const traffic = new THREE.InstancedMesh<THREE.BufferGeometry, THREE.ShaderMaterial>(body, new THREE.ShaderMaterial({ vertexShader: carVertex, fragmentShader: carFragment, uniforms: { ...light.uniforms, uFar } }), cars.length);
@@ -585,10 +643,30 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
 
   let rules: Rules | null = null, lanes: Car[][] = [], gates: Gate[][] | null = null;
   /** Where each car is, for people who bump into it. */
-  const solid = cars.map(() => ({ x: 0, y: -999, z: 0, sin: 0, cos: 1 }));
+  const solid = cars.map(spotOf);
+  let place: ReturnType<typeof placement> | undefined;
+  let fleet: Awaited<ReturnType<typeof import("./explore/vehicles.ts").vehiclesOf>> | undefined, wanting = false, visit = 0;
+  const leave = () => { visit++; wanting = false; fleet?.dispose(); fleet = undefined; };
+  const loadFleet = async (url: string, turn: number) => {
+    const { vehiclesOf } = await import("./explore/vehicles.ts");
+    if (turn !== visit) return;
+    const made = await vehiclesOf(scene, traffic, solid, light.uniforms, uFar, storm, detail.small, url);
+    if (turn !== visit) made.dispose(); else fleet = made;
+  };
   const drive = (dt: number) => {
     moveCars(cars, dt, rules, lanes, gates);
-    cars.forEach((c, i) => {
+    for (let i = 0; i < cars.length; i++) {
+      const c = cars[i];
+      if (real) {
+        const p = solid[i];
+        place!(i, p, dt, rules?.who);
+        seat.position.set(p.x, p.y, p.z);
+        seat.rotation.set(-p.pitch, Math.atan2(p.sin, p.cos), 0, "YXZ");
+        seat.scale.set(p.wide / 1.82, p.tall / 2.86, p.long / 4.5);
+        seat.updateMatrix();
+        traffic.setMatrixAt(i, seat.matrix);
+        continue;
+      }
       let rest = c.at, s = 0;
       while (s < c.lengths.length - 1 && rest > c.lengths[s]) rest -= c.lengths[s++];
       const a = c.points[s], b = c.points[s + 1], t = c.lengths[s] ? rest / c.lengths[s] : 0;
@@ -600,14 +678,10 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       const way = Math.sign(c.speed);
       seat.rotation.set(-Math.atan(climb) * way, Math.atan2(dx * way, -dy * way), 0, "YXZ");
       // Twice their real size on the map, so they can be seen from far away.
-      seat.scale.setScalar(real ? 0.5 : 1);
+      seat.scale.setScalar(1);
       seat.updateMatrix();
       traffic.setMatrixAt(i, seat.matrix);
-      if (!rules?.who) return;
-      const block = solid[i], sin = dx * way, cos = -dy * way;
-      block.x = x; block.y = seat.position.y; block.z = z; block.sin = sin; block.cos = cos;
-      c.clear = clearAhead(rules.who, x, block.y, z, sin, cos);
-    });
+    }
     traffic.instanceMatrix.needsUpdate = true;
   };
 
@@ -618,9 +692,13 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     ballpark,
     far: uFar,
     light: light.uniforms,
-    pictures, sky,
+    pictures, sky, surfaces,
+    /** How buildings and trees are drawn, to prepare before the first ones stand. */
+    early,
+    breathe(from: typeof pictures.uniforms) { light.breathe(from, storm.value); },
     /** Brings in the photos and trees, where a city has them. */
-    async load(renderer: THREE.WebGLRenderer, done: () => void, rest: () => Promise<void>) {
+    async load(renderer: THREE.WebGLRenderer, done: () => void, rest: () => Promise<void>, ready = getReady) {
+      nudge = done; getReady = ready;
       hills?.draw(renderer, detail.small);
       await rest();
       detail.load(renderer, done, rest);
@@ -650,8 +728,9 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     terrainStatus: () => hills?.status() ?? null,
     /** Adds the tracks and trains of a place that has them. They come after the first view, in a file of their own. */
-    async addRails(data: Rails, rest: () => Promise<void>) {
+    async addRails(data: Rails, rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>) {
       const { buildRails } = await import("./rails.ts"), made = await buildRails(data, ground, this.skin, rest);
+      if (!closed) await ready(made.group);
       if (closed || rails) return made.dispose();
       rails = made;
       scene.add(made.group);
@@ -664,18 +743,38 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     /** The trains that run right now, or null where there are none. */
     rails: () => rails,
     /** Draws things at their real size, for someone standing in the street. */
-    close(on: boolean) { real = on; traffic.geometry = on ? near.body : far.body; traffic.material = on ? near.paint : far.paint; },
+    close(on: boolean) {
+      if (on === real) return;
+      real = on; traffic.geometry = on ? near.body : far.body; traffic.material = on ? near.paint : far.paint;
+      if (on) {
+        place ??= placement(cars, ground, extras.left);
+        // The map next door has traffic too, but no lights of its own.
+        if (!rules) this.obey({ stops: [], round: { value: 0 } });
+        drive(0);
+      } else { this.obey(null); leave(); }
+    },
+    /** Show plain cars for the first street view, and wherever the models aren't available. */
+    showTraffic(camera: THREE.Camera, url?: string, around?: number) {
+      if (!real || closed || !url || !cars.length) return;
+      if (fleet) fleet.show(camera, around);
+      else if (!wanting) {
+        wanting = true;
+        const turn = visit;
+        setTimeout(() => { if (turn === visit) void loadFleet(url, turn).catch(() => {}); }, 0);
+      }
+    },
     /** The sun as it stands now, for its flare in the lens. */
     sun: () => ({ disc: light.uniforms.uDisc.value as THREE.Vector3, tint: light.uniforms.uGlare.value as THREE.Vector3, much: (1 - light.uniforms.uNight.value) * (1 - storm.value) }),
     /** What a new surface needs to share the city's light, shadows and weather. */
     skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } },
+    terrain: data.hills?.level ? undefined : hills?.material,
     /** What a landmark's detailed version needs from the city. */
     closeUp: {
       scene, small: detail.small, skin: { defines: extra.defines, uniforms: { ...lit, ...extra.uniforms } },
       swap(index: number, detailed: boolean) { if (closed) return; if (detailed) hidden.add(index); else hidden.delete(index); const m = landmarks.get(index); if (m) m.visible = !detailed; },
       /** Puts up all sections of a building in place of its simple version. */
       sections(index: number, parts: Part[], known: number) {
-        const own = stand(() => partGeometry(parts, () => known, ground, look.glass), { PAINT: 1 }), plain = [...standing].filter((s) => s.model === index);
+        const own = stand(() => partGeometry(parts, () => known, ground, look), { PAINT: 1 }), plain = [...standing].filter((s) => s.model === index);
         if (castTo.y) spread(own);
         this.swap(index, true);
         for (const s of plain) if (s.shadow) s.shadow.visible = false;
@@ -684,7 +783,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       },
     },
     spots,
-    country: Boolean(look.country),
+    look, country: Boolean(look.country),
     /** How far the air is clear, where the style says so. */
     clear: look.clear,
     /** The main streets in one piece each, as traffic follows them, and then all other streets. */
@@ -723,7 +822,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     /** Steps that build what doesn't belong to a square: open stadiums, and towers measured in a laser scan. */
     first(): (() => void)[] {
       return [
-        ...(data.stadiums.some(isBowl) ? [() => void stand(() => buildingGeometry({ stadiums: data.stadiums, buildings: [] }, ground, () => 0, look.glass), {})] : []),
+        ...(data.stadiums.some(isBowl) ? [() => void stand(() => buildingGeometry({ stadiums: data.stadiums, buildings: [] }, ground, () => 0, look), {})] : []),
         ...(data.tapers || data.beams ? [() => void stand(() => landmarkGeometry(data.tapers ?? [], data.beams ?? [], ground), { PAINT: 1 })] : []),
       ];
     },
@@ -736,7 +835,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     /** Steps that add a square's small pieces to what `square` built. */
     small(rows: Rows, small: Rows, fresh: boolean) {
-      return inTurn(small.p).map((some) => { const own = new Set(some.map((p) => p[8])), beside = rows.p.filter((p) => own.has(p[8])); return () => { const added = stand(() => partGeometry(some, (id) => rows.k?.[id] ?? 0, ground, look.glass, beside), { PAINT: 1 }, fresh); if (castTo.y) spread(added); }; });
+      return inTurn(small.p).map((some) => { const own = new Set(some.map((p) => p[8])), beside = rows.p.filter((p) => own.has(p[8])); return () => { const added = stand(() => partGeometry(some, (id) => rows.k?.[id] ?? 0, ground, look, beside), { PAINT: 1, SURFACES: 1 }, fresh); if (castTo.y) spread(added); }; });
     },
     /** Mounts all of one square together and lets the caller release it again. */
     mountSquare(spot: Spot, rows: Rows, fresh: boolean) {
@@ -821,6 +920,10 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
         if (garlands) garlands.glow(merry.value);
         else if (merry.value > 0.05 && !wished) { wished = 1; hangUp().catch(() => setTimeout(() => { wished = 0; }, 10_000)); }
       }
+      if (extras.hours) {
+        if (openNow) { openNow.group.visible = night > 0.05; if (openNow.group.visible) openNow.follow(); hoursHere.value += (1 - hoursHere.value) * step; }
+        else if (night > 0.05 && !asked) { asked = 1; lightUp().catch(() => setTimeout(() => { asked = 0; }, 10_000)); }
+      }
       bulb.value = scale.value * (real ? 0.16 : 1);
     },
     /** Before a picture is drawn: how large it is. */
@@ -835,15 +938,20 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     dispose() {
       if (closed) return;
       closed = true;
+      leave();
+      surfaces.dispose();
       rails?.dispose();
       for (const unload of mounted) unload();
       for (const own of standing) takeDown(own);
       hidden.clear();
       for (const paint of skins.values()) paint.dispose();
+      nothing.dispose(); leaf.dispose();
+      for (const o of early.children) ((o as THREE.Mesh).material as THREE.Material).dispose();
       detail.dispose();
       hills?.dispose();
       past?.dispose();
       garlands?.dispose();
+      openNow?.dispose();
       for (const c of [near, far]) { c.body.dispose(); c.paint.dispose(); }
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh || o instanceof THREE.Points || o instanceof THREE.LineSegments) {

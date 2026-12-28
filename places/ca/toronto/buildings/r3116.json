@@ -1,0 +1,13 @@
+{
+  "id": "r3116",
+  "name": "Old City Hall",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 103.6,
+      "source": "https://www.heritagetoronto.org/explore/toronto-through-ten-architectural-landmarks/old-city-hall-1899/",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "Clock tower height, converted from Heritage Toronto’s 340 feet. The model includes the roof and finial."
+}

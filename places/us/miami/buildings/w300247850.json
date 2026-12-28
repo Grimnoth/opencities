@@ -1,0 +1,84 @@
+{
+  "id": "w300247850",
+  "name": "JW Marriott",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/300247850/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&geometry=-80.194%2C25.77&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=workunit%2Cproject%2Ccollect_end%2Cql%2Clpc_link&returnGeometry=false",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "The mapped height exceeds the broad roof returns in the 2024 scan. Roof steps and heights are estimated from the grid within the mapped footprint.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7627708,
+          -80.1913315
+        ],
+        [
+          25.7627034,
+          -80.1911471
+        ],
+        [
+          25.7622762,
+          -80.1912489
+        ],
+        [
+          25.7622967,
+          -80.1913538
+        ],
+        [
+          25.7623153,
+          -80.1914489
+        ],
+        [
+          25.7623613,
+          -80.1914511
+        ],
+        [
+          25.7623685,
+          -80.1914967
+        ],
+        [
+          25.762563,
+          -80.1914538
+        ],
+        [
+          25.7627429,
+          -80.1913921
+        ],
+        [
+          25.7627345,
+          -80.1913519
+        ]
+      ],
+      "top": 65,
+      "wall": "#d0c6b5",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          25.76241825,
+          -80.19140645
+        ],
+        [
+          25.76241825,
+          -80.19124685
+        ],
+        [
+          25.76263385,
+          -80.19124685
+        ],
+        [
+          25.76263385,
+          -80.19140645
+        ]
+      ],
+      "top": 75.5,
+      "wall": "#c6bbab",
+      "windows": "none",
+      "base": 64.8
+    }
+  ]
+}

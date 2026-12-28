@@ -1,0 +1,42 @@
+{
+  "id": "w825275817",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/825275817/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. A rounded tree crown covers this roof. Lower returns cluster near 4.5 to 5 m, consistent with nearby roofs and the small floor area.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1265654,
+          -80.1258809
+        ],
+        [
+          26.1265657,
+          -80.1258063
+        ],
+        [
+          26.1266413,
+          -80.1258067
+        ],
+        [
+          26.1266416,
+          -80.1257339
+        ],
+        [
+          26.1267014,
+          -80.1257342
+        ],
+        [
+          26.1267008,
+          -80.1258816
+        ]
+      ],
+      "top": 4.8
+    }
+  ]
+}

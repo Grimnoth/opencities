@@ -1,0 +1,30 @@
+{
+  "about": "Dillenburg, up the Dill from Herborn, in Hesse: white and cream plaster between dark timber, gray slate on roofs and weather sides, and some brick.",
+  "walls": [
+    "#e9e5da",
+    "#e2d9c6",
+    "#d9cdb4",
+    "#efece4",
+    "#8d9094",
+    "#c9bfae",
+    "#a87a62"
+  ],
+  "roofs": [
+    "#8e8f8f",
+    "#75787c",
+    "#a9a7a1"
+  ],
+  "ground": "#959c78",
+  "road": "#56585c",
+  "green": "#5f7d42",
+  "tiles": [
+    "#54575c",
+    "#62656a",
+    "#4a4d53",
+    "#6a6663",
+    "#8a5644"
+  ],
+  "wild": "#6a7d4c",
+  "glass": 0.15,
+  "photo": 0.7
+}

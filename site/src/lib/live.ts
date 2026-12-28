@@ -1,11 +1,11 @@
-import { type CityView, ME, SEATS, shared, type Way } from "opencities/engine";
+import { type CityView, ME, SEATS, shared, type Seen } from "opencities/engine";
 export { type Invited, inviteLink, invitedTo } from "./invite";
 import { EMOJI, FLOOD, type Heard, isPass, isRoomCode, NEAR, pack, PATIENCE, roomCode, roomFor, type Said, ticket as digits, unpack } from "opencities-live/rules";
 
 /** The small server in `live/`. Without it, as in every fork and local copy, nobody else is seen and nothing is sent. */
 const SERVER = process.env.NEXT_PUBLIC_LIVE_URL?.replace(/\/$/, "");
 export const LIVE = Boolean(SERVER);
-const KEY = "opencities-live", DEVICE = "opencities-device", ROOM = "opencities-room", EVERY = 250, HIDDEN = 30_000, PING = 30_000;
+const KEY = "opencities-live", DEVICE = "opencities-device", ROOM = "opencities-room", EVERY = 250, HIDDEN = 30_000, PING = 30_000, REST = 60_000;
 
 /** Seeing others is on, unless someone turned it off here. */
 export const wantsLive = () => { try { return localStorage.getItem(KEY) !== "off"; } catch { return true; /* storage is blocked */ } };
@@ -53,6 +53,8 @@ export const leaveRoom = () => { invited = null; };
 export type Rides = { aboard: { id: string; name: string } | null; riders: number; asked: { id: string; name: string; does: "ask" | "offer" } | null; waiting: { id: string; name: string } | null };
 /** Someone close enough to share a ride with, and what this person can do about it. */
 export type Close = { id: string; name: string; ask: boolean; offer: boolean };
+/** Someone else here: their avatar, how many meters away they are, and for how many more seconds nobody can go to them again from here. */
+export type Person = { id: string; name: string; avatar: string; far: number; rest: number; /** On this person's own ride. */ mine: boolean };
 const NOBODY: Rides = { aboard: null, riders: 0, asked: null, waiting: null };
 
 export type Live = ReturnType<typeof goLive>;
@@ -63,8 +65,10 @@ export function goLive({ view, place, room, avatar, name, names, car, count, rid
   /** Everybody here, with their avatar. */
   const people = new Map<string, string>(), named = (n?: number) => (n === undefined ? "" : names[n] ?? "");
   /** What everybody is called, what they ride, and whose ride they are on. `self` is this person's id here, and `ticket` what the people on one ride share, so they find each other on the next map. */
-  const called = new Map<string, string>(), ways = new Map<string, Way>(), sits = new Map<string, string>();
+  const called = new Map<string, string>(), ways = new Map<string, Seen>(), sits = new Map<string, string>();
   let self = "", aboard: string | null = null, ticket: { key: string; drives: boolean } | null = null, asked: Rides["asked"] = null, waiting: string | null = null, coming = false, quiet: ReturnType<typeof setTimeout> | undefined, patience: ReturnType<typeof setTimeout> | undefined;
+  /** When this person last went to someone. In Public that rests for a minute, so nobody is followed around with a click. */
+  const went = new Map<string, number>(), restOf = (id: string) => (room ? 0 : Math.max(0, Math.ceil(((went.get(id) ?? -Infinity) + REST - performance.now()) / 1000)));
   const nameOf = (id: string) => called.get(id) || "🙂", ridersOf = (id: string) => [...sits.values()].filter((on) => on === id).length;
   const report = () => rides({ aboard: aboard ? { id: aboard, name: nameOf(aboard) } : null, riders: ridersOf(self), asked, waiting: waiting ? { id: waiting, name: nameOf(waiting) } : null });
   /** Someone got on a ride, or off it. */
@@ -152,12 +156,21 @@ export function goLive({ view, place, room, avatar, name, names, car, count, rid
     close(): Close[] {
       const walker = now.view.walker(), way = now.view.presence()?.way;
       if (!walker || !way || socket?.readyState !== 1 || aboard || asked || waiting) return [];
-      const free = (w: Way | undefined, id: string) => Boolean(w) && shared(w) && ridersOf(id) < SEATS[w] - 1;
+      const free = (w: Seen | undefined, id: string) => Boolean(w) && shared(w) && ridersOf(id) < SEATS[w] - 1;
       return walker.nearby(NEAR * 0.75).flatMap((o) => {
         if (!people.has(o.id) || sits.has(o.id)) return [];
         const ask = !ridersOf(self) && free(ways.get(o.id), o.id), offer = !ridersOf(o.id) && free(way, self);
         return ask || offer ? [{ id: o.id, name: nameOf(o.id), ask, offer }] : [];
       });
+    },
+    /** Everybody else here, nearest first. */
+    people(): Person[] { return (now.view.walker()?.everybody() ?? []).filter((o) => people.has(o.id)).map((o) => ({ id: o.id, name: nameOf(o.id), avatar: people.get(o.id)!, far: o.far, rest: restOf(o.id), mine: o.mine })).sort((a, b) => a.far - b.far); },
+    /** Goes to someone, once. It says whether that worked: not on someone's ride, and not twice in a minute in Public. */
+    async go(id: string) {
+      if (aboard || !people.has(id) || restOf(id)) return false;
+      const done = await now.view.join(id);
+      if (done) went.set(id, performance.now());
+      return done;
     },
     /** Asks someone for a ride, or offers them one. They have half a minute to answer. */
     ask(id: string, does: "ask" | "offer") {

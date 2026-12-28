@@ -1,0 +1,37 @@
+{
+  "id": "w1122680051",
+  "name": "ReliaQuest",
+  "by": "unbowedgod",
+  "notes": "The 2007 surface predates this office or hotel. Height follows the architectural top reported by CVU. The footprint is mapped. Setbacks, cladding and colors are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122680051/full.json",
+    "https://www.skyscrapercenter.com/building/1001-water/35044",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.94366,
+          -82.4498125
+        ],
+        [
+          27.9436514,
+          -82.4502335
+        ],
+        [
+          27.944183,
+          -82.4502535
+        ],
+        [
+          27.9441877,
+          -82.4498268
+        ]
+      ],
+      "top": 90.4,
+      "wall": "#cabca7",
+      "windows": "glass",
+      "roofColor": "#b4b1a5"
+    }
+  ]
+}

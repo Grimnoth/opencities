@@ -1,0 +1,186 @@
+{
+  "id": "w165880544",
+  "name": "Sky Tower",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 212,
+      "source": "https://pl.wikipedia.org/wiki/Sky_Tower_(Wroc%C5%82aw)",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/165880544",
+    "https://commons.wikimedia.org/wiki/File:2017_Sky_Tower_we_Wroc%C5%82awiu.jpg"
+  ],
+  "notes": "Outline is from OpenStreetMap. The 212 m is the total height on Wikipedia, which also gives 205.82 m for the roof. The tower is one oval shaft with a slanted top. How much of the height the slanted top takes (26 m), the direction it faces (south, as OpenStreetMap says) and the colors are estimated from the photo. The low mall and the lower 'sail' building beside it are separate buildings on the map and are not part of this shape.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.0948834,
+          17.0189115
+        ],
+        [
+          51.0948794,
+          17.0188829
+        ],
+        [
+          51.0948732,
+          17.0188444
+        ],
+        [
+          51.0948578,
+          17.0188056
+        ],
+        [
+          51.0948262,
+          17.0187697
+        ],
+        [
+          51.0947912,
+          17.0187372
+        ],
+        [
+          51.0947687,
+          17.0187223
+        ],
+        [
+          51.0947424,
+          17.0187122
+        ],
+        [
+          51.0947007,
+          17.0187048
+        ],
+        [
+          51.0946789,
+          17.0187047
+        ],
+        [
+          51.0946712,
+          17.0187046
+        ],
+        [
+          51.0946269,
+          17.0187157
+        ],
+        [
+          51.0945889,
+          17.0187333
+        ],
+        [
+          51.0945617,
+          17.0187508
+        ],
+        [
+          51.0945298,
+          17.0187817
+        ],
+        [
+          51.0945074,
+          17.018808
+        ],
+        [
+          51.0944792,
+          17.0188508
+        ],
+        [
+          51.0944526,
+          17.0189048
+        ],
+        [
+          51.0944426,
+          17.0189578
+        ],
+        [
+          51.0944402,
+          17.0189947
+        ],
+        [
+          51.0944434,
+          17.0190323
+        ],
+        [
+          51.0944523,
+          17.0190698
+        ],
+        [
+          51.0944655,
+          17.019102
+        ],
+        [
+          51.0944855,
+          17.0191318
+        ],
+        [
+          51.0945011,
+          17.0191572
+        ],
+        [
+          51.0945411,
+          17.0191879
+        ],
+        [
+          51.0945841,
+          17.019202
+        ],
+        [
+          51.0946264,
+          17.019207
+        ],
+        [
+          51.0946636,
+          17.0192012
+        ],
+        [
+          51.0947015,
+          17.0191925
+        ],
+        [
+          51.0947324,
+          17.019184
+        ],
+        [
+          51.0947647,
+          17.0191662
+        ],
+        [
+          51.0947772,
+          17.0191559
+        ],
+        [
+          51.0947984,
+          17.0191385
+        ],
+        [
+          51.0948304,
+          17.0190972
+        ],
+        [
+          51.0948619,
+          17.0190476
+        ],
+        [
+          51.0948756,
+          17.0190174
+        ],
+        [
+          51.094884,
+          17.0189802
+        ],
+        [
+          51.094886,
+          17.0189449
+        ]
+      ],
+      "top": 212,
+      "roof": "slope",
+      "roofHeight": 26,
+      "slopeToward": 171,
+      "wall": "#66747b",
+      "roofColor": "#6b7666",
+      "windows": "bands"
+    }
+  ]
+}

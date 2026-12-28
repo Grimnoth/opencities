@@ -1,0 +1,81 @@
+{
+ "id": "w75247217",
+ "name": "Moulin de l'Évèque",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 11.2,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6093444, 3.8953802],
+    [43.6094702, 3.895436],
+    [43.6095196, 3.8953492],
+    [43.6094253, 3.8953058],
+    [43.6094432, 3.8952437],
+    [43.6094073, 3.8952313],
+    [43.6093938, 3.8952934],
+    [43.6093714, 3.895281]
+   ],
+   "top": 10.3,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6095283, 3.8953489],
+    [43.6095041, 3.8953294],
+    [43.609437, 3.8952974],
+    [43.6094072, 3.8953121],
+    [43.6093917, 3.8952769],
+    [43.6093619, 3.8952653],
+    [43.6093496, 3.895325],
+    [43.6095054, 3.8953858]
+   ],
+   "top": 11,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6094761, 3.8954328],
+    [43.6095054, 3.8953858],
+    [43.6093496, 3.895325],
+    [43.6093384, 3.8953791]
+   ],
+   "top": 11.2,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.609437, 3.8952974],
+    [43.609454, 3.8952305],
+    [43.6094307, 3.8952193],
+    [43.6094072, 3.8953121]
+   ],
+   "top": 10.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6094072, 3.8953121],
+    [43.6094307, 3.8952193],
+    [43.609409, 3.8952089],
+    [43.6093917, 3.8952769]
+   ],
+   "top": 10.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

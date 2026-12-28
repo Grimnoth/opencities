@@ -1,0 +1,10 @@
+{
+  "about": "White and cream stucco, warm tan and pale concrete, with blue-gray glass downtown and red clay tiles on the houses, over dry coastal ground.",
+  "walls": ["#ebe4d6", "#d9c9ae", "#c9c6be", "#e3d6c1", "#b9a58c", "#a9b5bb"],
+  "roofs": ["#b9b5ac", "#98968f", "#d2cec5"],
+  "ground": "#aaa18d",
+  "road": "#67676a",
+  "green": "#6c7d4b",
+  "tiles": ["#a65f47", "#b4735a", "#8f7767", "#94938c", "#7d7a74"],
+  "glass": 0.5
+}

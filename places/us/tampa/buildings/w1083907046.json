@@ -1,0 +1,101 @@
+{
+  "id": "w1083907046",
+  "name": "Low-rise building",
+  "by": "unbowedgod",
+  "notes": "The registered 15.0 m surface is unreliable on this footprint. Vegetation, neighboring returns or a retained map tag can overstate the roof. Height estimated from footprint size and nearby low-rise scale. The footprint follows live OpenStreetMap. Colors are approximate.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1083907046/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9348893,
+          -82.4593966
+        ],
+        [
+          27.9348728,
+          -82.4593961
+        ],
+        [
+          27.9348725,
+          -82.4594085
+        ],
+        [
+          27.9348477,
+          -82.4594076
+        ],
+        [
+          27.9348455,
+          -82.4594912
+        ],
+        [
+          27.934873,
+          -82.4594921
+        ],
+        [
+          27.9348727,
+          -82.4595045
+        ],
+        [
+          27.9348892,
+          -82.4595051
+        ],
+        [
+          27.9348895,
+          -82.4594927
+        ],
+        [
+          27.9349445,
+          -82.4594946
+        ],
+        [
+          27.9349498,
+          -82.4592933
+        ],
+        [
+          27.9349333,
+          -82.4592928
+        ],
+        [
+          27.934934,
+          -82.459268
+        ],
+        [
+          27.934879,
+          -82.4592662
+        ],
+        [
+          27.9348788,
+          -82.4592724
+        ],
+        [
+          27.9348513,
+          -82.4592714
+        ],
+        [
+          27.9348504,
+          -82.4593086
+        ],
+        [
+          27.9348668,
+          -82.4593091
+        ],
+        [
+          27.9348829,
+          -82.4593283
+        ],
+        [
+          27.9348911,
+          -82.4593285
+        ]
+      ],
+      "top": 6.5,
+      "wall": "#d3c6b0",
+      "windows": "auto",
+      "roofColor": "#918982"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "w522698751",
+  "name": "Residential house",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/522698751/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Estimated one-story residential height replacing an imported 19.01 m OSM height tag where 2018 LIDAR has zero classified roof returns and 2.1 m p60 unclassified returns.",
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7504778,
+          -82.6667424
+        ],
+        [
+          27.7503795,
+          -82.6667418
+        ],
+        [
+          27.7503786,
+          -82.6669377
+        ],
+        [
+          27.7504769,
+          -82.6669383
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "about": "Dark red and brown brick beside white and cream plaster, under red and dark gray clay tiles, among hedges and fields in the Münsterland.",
+  "walls": ["#96503f", "#a8634c", "#e6e1d6", "#7f473a", "#d9d0bf", "#efebe3", "#b07a5f"],
+  "roofs": ["#a19f9a", "#85868a", "#bab7b0"],
+  "ground": "#959c78",
+  "road": "#636467",
+  "green": "#5c7a42",
+  "tiles": ["#9a4f3b", "#8a4636", "#55585c", "#a65c45", "#6b4a40"],
+  "wild": "#667c49",
+  "glass": 0.15
+}

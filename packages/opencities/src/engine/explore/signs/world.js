@@ -1,0 +1,120 @@
+import { drawing, panel, polygon, put, rect } from './drawing.js';
+import { label } from './fonts.js';
+import { outerRight } from './names.js';
+export function generic({ name, name2, green }) {
+    const line = (text, cap) => label(text, 'Overpass', cap, 0, true);
+    let main = line(name, name2 ? 34 : 41), lower = name2 ? line(name2, 26) : undefined;
+    // At 384 pixels, give a long dedication two lines before reducing the type size.
+    if (!lower && main.width > 880) {
+        const gaps = [...name.matchAll(/ /g)].map(m => m.index);
+        const split = gaps.sort((a, b) => Math.abs(a - name.length / 2) - Math.abs(b - name.length / 2))[0];
+        if (split) {
+            main = line(name.slice(0, split), 34);
+            lower = line(name.slice(split + 1), 34);
+        }
+    }
+    const h = lower ? 144 : 96, w = Math.min(1152, Math.max(288, main.width + 56, (lower?.width ?? 0) + 56));
+    const d = drawing(w, h, lower ? .3 : .2);
+    // MUTCD 11th edition, section 2D.45, paragraphs 26 and 28: standard guide sign color of green, white legend.
+    // Read in the Internet Archive's copy: https://web.archive.org/web/20260706182751/https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/Chapter2d.pdf
+    panel(d, green ? '#00694b' : '#3d4a57', 8);
+    rect(d, 6, 6, w - 12, h - 12, 4, '#fff', 2.5);
+    function centre(run, y, room) {
+        run.scale = Math.min(1, (w - 56) / run.width, room / (run.ascent + run.descent));
+        run.width *= run.scale;
+        // Center capitals on the plate. Other scripts go by their own height.
+        put(d, run, w / 2, y + (run.ascent - (run.device ? run.descent : 0)) * run.scale / 2, '#fff', 'center');
+    }
+    centre(main, lower ? 43 : 48, lower ? 56 : 70);
+    if (lower)
+        centre(lower, 104, 50);
+    return d;
+}
+export function berlin(sign) {
+    const main = label(sign.name, 'DINish', 28);
+    const w = main.width + 44;
+    const d = drawing(w, 56, .15);
+    panel(d, '#f4f4f0', 6);
+    rect(d, 3, 3, w - 6, 50, 4, '#15171a', 2);
+    put(d, main, 22, 41, '#15171a');
+    return d;
+}
+function pointed(width, h, right, korea) {
+    const d = drawing(width, h, korea ? .35 : .3);
+    const tip = korea ? 28 : 32;
+    const edge = (inset) => {
+        const points = [];
+        function corner(x, y, r, start, end) {
+            for (let i = 0; i <= 6; i++) {
+                const a = start + (end - start) * i / 6;
+                points.push([x + r * Math.cos(a), y + r * Math.sin(a)]);
+            }
+        }
+        const angle = Math.atan2(tip, h / 2), r = 10 - inset * .6;
+        const p = tip + 6 + inset * .48;
+        corner(p, inset + r, r, Math.PI + angle, 1.5 * Math.PI);
+        corner(width - inset - r, inset + r, r, -Math.PI / 2, 0);
+        corner(width - inset - r, h - inset - r, r, 0, Math.PI / 2);
+        corner(p, h - inset - r, r, Math.PI / 2, Math.PI - angle);
+        points.push([inset * 1.18, h / 2]);
+        return right ? points.reverse().map(([x, y]) => [width - x, y]) : points;
+    };
+    polygon(d, edge(0), korea ? '#e6e9ec' : '#eef1f3', true);
+    polygon(d, edge(korea ? 6 : 5), korea ? '#10318f' : '#1558b8');
+    return d;
+}
+export function korea(sign) {
+    const right = outerRight(sign);
+    const main = label(sign.name, 'Gothic A1', 32, .01);
+    const roman = label(sign.name2 ?? '', 'Overpass', 20);
+    const from = label(String(sign.range?.from ?? ''), 'Overpass', 16);
+    const to = label(String(sign.range?.to ?? ''), 'Overpass', 16);
+    const range = sign.range ? from.width + to.width + 56 : 0;
+    const w = Math.max(320, main.width + range + 76, roman.width + 81);
+    const d = pointed(w, 96, right, true);
+    const end = w - (right ? 42 : 18);
+    if (sign.range) {
+        const x = right ? 18 : 39;
+        put(d, from, x, 41);
+        put(d, to, x + from.width + 28, 41);
+        const arrow = [[0, 0], [8, -8], [10, -6], [5, -1.6], [17, -1.6], [17, 1.6], [5, 1.6], [10, 6], [8, 8]];
+        polygon(d, arrow.map(([a, b]) => [x + from.width + 5 + (sign.arrow === 'right' ? 17 - a : a), 33 + b]), '#fff');
+    }
+    put(d, main, end, roman.width ? 47 : 62, '#fff', 'right');
+    put(d, roman, end, 80, '#fff', 'right');
+    return d;
+}
+function bilingual(sign) {
+    const second = sign.name2 ?? '';
+    return /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u.test(sign.name)
+        ? { local: sign.name, english: second } : { local: second, english: sign.name };
+}
+export function tokyo(sign) {
+    const { local, english } = bilingual(sign);
+    const main = label(local, 'Japanese', 28);
+    const lower = label(english, 'Overpass', 17);
+    const w = Math.max(310, main.width + 76, lower.width + 76);
+    const right = outerRight(sign);
+    const d = pointed(w, 84, right, false);
+    const x = w / 2 + (right ? -16 : 16);
+    put(d, main, x, english ? 41 : 53, '#fff', 'center');
+    put(d, lower, x, local ? 68 : 50, '#fff', 'center');
+    return d;
+}
+export function hongKong(sign) {
+    const { local, english } = bilingual(sign);
+    const main = label(english, 'Overpass', 22);
+    const lower = label(local, 'Chinese', 26, .22);
+    const w = Math.max(310, main.width + 68, lower.width + 68);
+    const d = drawing(w, 84, .3);
+    const right = outerRight(sign);
+    panel(d, '#f4f4f0', 5);
+    const corner = d.outline[0];
+    const end = corner.filter(([x]) => x <= 5);
+    const points = [[34, 84], ...end, [34, 0], [8, 42]];
+    polygon(d, right ? points.map(([x, y]) => [w - x, y]) : points, '#111');
+    const x = w / 2 + (right ? -16 : 16);
+    put(d, main, x, local ? 37 : 53, '#111', 'center');
+    put(d, lower, x + lower.spacing / 2, english ? 72 : 53, '#111', 'center');
+    return d;
+}

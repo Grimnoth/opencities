@@ -1,0 +1,18 @@
+{
+  "id": "w41032088",
+  "name": "The Monastery (Ad-Deir)",
+  "by": "balwahidi",
+  "facts": {
+    "height": {
+      "value": 48.3,
+      "source": "https://visitpetra.jo/en/Location/90",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/41032088",
+    "https://visitpetra.jo/en/Location/90",
+    "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG"
+  ],
+  "notes": "A simplified rock-cut facade. The official size is 46.77 m wide by 48.3 m high. Columns, niches, the broken upper facade and tholos are approximated from the openly licensed photo; shallow carving is omitted."
+}

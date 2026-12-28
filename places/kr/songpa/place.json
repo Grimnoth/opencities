@@ -1,0 +1,101 @@
+{
+  "id": "kr/songpa",
+  "name": "Songpa",
+  "region": "Seoul",
+  "country": "South Korea",
+  "names": {
+    "zh": {
+      "name": "松坡区",
+      "region": null
+    },
+    "ja": {
+      "name": "松坡区",
+      "region": null
+    },
+    "ko": {
+      "name": "송파구",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.5155,
+    127.1105
+  ],
+  "reach": 2600,
+  "population": 661515,
+  "populationSource": "https://www.wikidata.org/wiki/Q50415",
+  "qualifies": "Songpa has about 661,515 people.",
+  "osm": "relation/2419954",
+  "wikidata": "Q50415",
+  "style": "hong-kong",
+  "maintainers": [
+    "andyszy"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7224,
+    "drawn": 7224,
+    "recorded": 1764,
+    "floors": 949,
+    "guessed": 4511,
+    "sections": 110,
+    "bridges": 255,
+    "trees": 10125,
+    "mappedTrees": 33
+  },
+  "relief": 40,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      37.51236,
+      127.10255
+    ],
+    "facing": 292,
+    "distance": 1650,
+    "rise": 0.28,
+    "lookUp": 55
+  },
+  "walk": {
+    "at": [
+      37.511763,
+      127.107114
+    ],
+    "facing": 282.5,
+    "rise": -0.43
+  },
+  "landmarks": [
+    {"id":"r8824257","name":"Lotte World Tower","also":["w914963586"],"wikidata":"Q494895","names":{"zh":"乐天世界大厦","es":"Lotte World Tower","fr":"Lotte World Tower","ja":"ロッテワールドタワー","de":"Lotte World Tower","pt":"Lotte World Tower","it":"Lotte World Tower","ko":"롯데월드타워","pl":"Lotte World Tower","ru":"Lotte World Tower","he":"לוטה מגדל העולם","fi":"Lotte World Tower","ar":"برج لوت العالمي","id":"Menara Lotte World","tr":"Lotte World Tower","vi":"Lotte World Tower","th":"ลอตเตเวิลด์ทาวเวอร์"}},
+    {"id":"w26281660","name":"Lotte World","names":{"zh":"乐天世界","es":"Lotte World","fr":"Lotte World","ja":"ロッテワールド","de":"Lotte World","pt":"Lotte World","it":"Lotte World","ko":"롯데월드","ru":"Lotte World","he":"לוטה וורלד","ar":"عالم لوت","id":"Lotte World","tr":"Lotte World","vi":"Lotte World","th":"ล็อตเตเวิลด์"}},
+    {"id":"r16563734","name":"Olympic Park World Peace Gate","names":{"zh":"和平之門","ko":"평화의 문"}},
+    {"id":"w75956855","name":"KSPO Dome","names":{"zh":"首尔奥林匹克体操竞技场","es":"Olympic Gymnastics Arena","ja":"ソウルオリンピック体操競技場","de":"Olympic Gymnastics Arena","pt":"Olympic Gymnastics Arena","it":"Olympic Gymnastics Arena","ko":"올림픽체조경기장","pl":"Olympic Gymnastics Arena","ar":"ساحة الجمباز الأولمبية","id":"Olympic Gymnastics Arena","vi":"Sân vận động Olympic Gymnastics"}},
+    {"id":"w415026027","name":"Seoul Baekje Museum","names":{"zh":"漢城百濟博物館","ja":"漢城百済博物館","ko":"한성백제박물관"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/75956856",
+      "used": "Olympic Swimming Pool outline"
+    }
+  ]
+}

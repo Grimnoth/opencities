@@ -1,0 +1,170 @@
+{
+ "id": "w1097581296",
+ "name": "House by Helga Lekamens Gränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097581296",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3252882,
+     18.0684921
+    ],
+    [
+     59.3253241,
+     18.068448
+    ],
+    [
+     59.3252927,
+     18.0683248
+    ],
+    [
+     59.3252433,
+     18.0681751
+    ],
+    [
+     59.3251984,
+     18.0682367
+    ],
+    [
+     59.3252433,
+     18.0683512
+    ]
+   ],
+   "top": 19.9,
+   "roof": "gable",
+   "roofHeight": 3.4,
+   "wall": "#e8d982",
+   "roofColor": "#7fa08c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3253237,
+     18.0684481
+    ],
+    [
+     59.3253268,
+     18.068445
+    ],
+    [
+     59.3252941,
+     18.0683167
+    ],
+    [
+     59.3252909,
+     18.0683198
+    ]
+   ],
+   "base": 15.95,
+   "top": 16.48,
+   "wall": "#e6dbae",
+   "roofColor": "#7fa08c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.325294,
+     18.0683303
+    ],
+    [
+     59.3252969,
+     18.0683265
+    ],
+    [
+     59.325246,
+     18.0681721
+    ],
+    [
+     59.325243,
+     18.0681759
+    ]
+   ],
+   "base": 15.95,
+   "top": 16.48,
+   "wall": "#e6dbae",
+   "roofColor": "#7fa08c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252686,
+     18.0683916
+    ],
+    [
+     59.3252749,
+     18.0683836
+    ],
+    [
+     59.3252676,
+     18.0683614
+    ],
+    [
+     59.3252613,
+     18.0683694
+    ]
+   ],
+   "base": 17.86,
+   "top": 21,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252624,
+     18.0683145
+    ],
+    [
+     59.3252687,
+     18.0683065
+    ],
+    [
+     59.3252614,
+     18.0682843
+    ],
+    [
+     59.3252551,
+     18.0682924
+    ]
+   ],
+   "base": 17.86,
+   "top": 21,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3252802,
+     18.0682884
+    ],
+    [
+     59.3252821,
+     18.068286
+    ],
+    [
+     59.3252747,
+     18.0682639
+    ],
+    [
+     59.3252729,
+     18.0682663
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

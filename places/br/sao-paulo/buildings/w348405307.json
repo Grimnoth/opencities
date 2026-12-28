@@ -1,0 +1,30 @@
+{
+  "id": "w348405307",
+  "name": "Rochaverá Corporate Towers - Ebony Tower",
+  "by": "Iucarassi",
+  "facts": {
+    "height": {
+      "value": 80,
+      "source": "https://aflalogasperini.com.br/rochavera-corporate-towers/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/348405307",
+    "https://aflalogasperini.com.br/rochavera-corporate-towers/",
+    "https://www.openstreetmap.org/way/563180000",
+    "https://www.b3.com.br/data/files/0A/B1/E7/1D/9BED371045F0BD37AC094EA8/Anexo%20C.1%20-%20Prospecto%20Preliminar%20_Diagramado%20Limpo_%20-%20FII%20Autonomy.pdf#page=49",
+    "https://acervoaflalogasperini.arq.br/rochavera-corporate/"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. Tower A. The design firm's published heights replace the older estimates in the map.",
+  "sections": [
+    {"outline":[[-23.6226684,-46.700739],[-23.6228687,-46.7004988],[-23.6225814,-46.7002134],[-23.6223811,-46.7004536]],"top":6.4,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.6226728,-46.7007652],[-23.622893,-46.700501],[-23.622577,-46.7001872],[-23.6223568,-46.7004514]],"base":6.4,"top":7.2,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.6226722,-46.7007618],[-23.6228899,-46.7005007],[-23.6225776,-46.7001906],[-23.6223599,-46.7004517]],"base":7.2,"top":70.4,"wall":"#839b9c","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6224989,-46.700596],[-23.6225275,-46.7006244],[-23.6225333,-46.7006174],[-23.6225047,-46.7005891]],"base":7.2,"top":70.4,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.6226724,-46.7007629],[-23.6228909,-46.7005008],[-23.6225774,-46.7001895],[-23.6223589,-46.7004516]],"base":70.4,"top":72,"wall":"#c7bbac","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6226661,-46.7007247],[-23.6228554,-46.7004975],[-23.6225837,-46.7002277],[-23.6223944,-46.7004549]],"base":72,"top":77.2,"wall":"#6e8e95","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.6227337,-46.7005655],[-23.6228073,-46.7004772],[-23.6227264,-46.7003968],[-23.6226528,-46.7004852]],"base":77,"top":79.3,"wall":"#696e70","roofColor":"#696e70","windows":"none"},
+    {"outline":[[-23.6227363,-46.7006266],[-23.6228633,-46.7004743],[-23.6227238,-46.7003358],[-23.6225968,-46.7004881]],"base":79.3,"top":80,"wall":"#d9d6cb","roofColor":"#818a85","windows":"none"}
+  ]
+}

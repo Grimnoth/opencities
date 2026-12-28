@@ -1,0 +1,246 @@
+{
+  "id": "w611847297",
+  "name": "Aiwan-e-Sadr (President House)",
+  "by": "MoNav26",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/611847297/full.json",
+    "https://en.wikipedia.org/wiki/Aiwan-e-Sadr"
+  ],
+  "notes": "Height is estimated from openly licensed photos of the stepped five-tier white-marble ziggurat (no published measured height found). Shows receding terraced levels with broad overhanging canopy slabs.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.731956,
+          73.0971754
+        ],
+        [
+          33.7312397,
+          73.0977113
+        ],
+        [
+          33.7321257,
+          73.0993572
+        ],
+        [
+          33.7328446,
+          73.0988532
+        ]
+      ],
+      "base": 0,
+      "top": 5.5,
+      "roof": "flat",
+      "wall": "#ece8df",
+      "roofColor": "#d8d3c9",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.731956,
+          73.0971754
+        ],
+        [
+          33.7312397,
+          73.0977113
+        ],
+        [
+          33.7321257,
+          73.0993572
+        ],
+        [
+          33.7328446,
+          73.0988532
+        ]
+      ],
+      "base": 5.5,
+      "top": 6.8,
+      "roof": "flat",
+      "wall": "#f4f1ea",
+      "roofColor": "#dedad0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7319637,
+          73.0972743
+        ],
+        [
+          33.7313119,
+          73.097762
+        ],
+        [
+          33.7321181,
+          73.0992597
+        ],
+        [
+          33.7327723,
+          73.0988011
+        ]
+      ],
+      "base": 6.8,
+      "top": 11.8,
+      "roof": "flat",
+      "wall": "#ebe7de",
+      "roofColor": "#d6d1c7",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.731962,
+          73.0972523
+        ],
+        [
+          33.7312958,
+          73.0977507
+        ],
+        [
+          33.7321198,
+          73.0992814
+        ],
+        [
+          33.7327884,
+          73.0988127
+        ]
+      ],
+      "base": 11.8,
+      "top": 13,
+      "roof": "flat",
+      "wall": "#f4f1ea",
+      "roofColor": "#dedad0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7319714,
+          73.0973732
+        ],
+        [
+          33.731384,
+          73.0978126
+        ],
+        [
+          33.7321105,
+          73.0991623
+        ],
+        [
+          33.7327,
+          73.098749
+        ]
+      ],
+      "base": 13,
+      "top": 17.8,
+      "roof": "flat",
+      "wall": "#ebe7de",
+      "roofColor": "#d6d1c7",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.7319697,
+          73.0973512
+        ],
+        [
+          33.731368,
+          73.0978014
+        ],
+        [
+          33.7321122,
+          73.0991839
+        ],
+        [
+          33.7327161,
+          73.0987606
+        ]
+      ],
+      "base": 17.8,
+      "top": 19,
+      "roof": "flat",
+      "wall": "#f4f1ea",
+      "roofColor": "#dedad0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7319799,
+          73.0974831
+        ],
+        [
+          33.7314642,
+          73.0978689
+        ],
+        [
+          33.7321021,
+          73.099054
+        ],
+        [
+          33.7326197,
+          73.0986911
+        ]
+      ],
+      "base": 19,
+      "top": 23.8,
+      "roof": "flat",
+      "wall": "#ebe7de",
+      "roofColor": "#d4cfc4",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          33.7319782,
+          73.0974611
+        ],
+        [
+          33.7314482,
+          73.0978577
+        ],
+        [
+          33.7321038,
+          73.0990756
+        ],
+        [
+          33.7326358,
+          73.0987027
+        ]
+      ],
+      "base": 23.8,
+      "top": 25,
+      "roof": "flat",
+      "wall": "#f4f1ea",
+      "roofColor": "#dedad0",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.7319902,
+          73.0976149
+        ],
+        [
+          33.7315604,
+          73.0979365
+        ],
+        [
+          33.732092,
+          73.098924
+        ],
+        [
+          33.7325234,
+          73.0986216
+        ]
+      ],
+      "base": 25,
+      "top": 28.5,
+      "roof": "flat",
+      "wall": "#e5e0d5",
+      "roofColor": "#cfc9bd",
+      "windows": "none"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "w1123373582",
+  "name": "Heights Union East",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 2.5 m here. The mapped height better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1123373582/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9619858,
+          -82.4610585
+        ],
+        [
+          27.9619828,
+          -82.4617186
+        ],
+        [
+          27.9619735,
+          -82.4617185
+        ],
+        [
+          27.9617349,
+          -82.4617171
+        ],
+        [
+          27.9616959,
+          -82.4617169
+        ],
+        [
+          27.9616976,
+          -82.4613449
+        ],
+        [
+          27.9616521,
+          -82.4613447
+        ],
+        [
+          27.961618,
+          -82.4613445
+        ],
+        [
+          27.961619,
+          -82.4611392
+        ],
+        [
+          27.9616194,
+          -82.4610564
+        ],
+        [
+          27.961642,
+          -82.4610565
+        ],
+        [
+          27.9616558,
+          -82.4610566
+        ],
+        [
+          27.9616699,
+          -82.4610567
+        ]
+      ],
+      "top": 24.0,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

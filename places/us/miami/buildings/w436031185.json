@@ -1,0 +1,84 @@
+{
+  "id": "w436031185",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/436031185/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&geometry=-80.194%2C25.77&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=workunit%2Cproject%2Ccollect_end%2Cql%2Clpc_link&returnGeometry=false",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Narrow elevated strips with a mast-like peak over a much lower site look like construction equipment in the 2024 scan. The roof height is estimated from the remaining low surface and mapped outline.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7820756,
+          -80.2039117
+        ],
+        [
+          25.7820662,
+          -80.2039114
+        ],
+        [
+          25.7820068,
+          -80.2039093
+        ],
+        [
+          25.7820076,
+          -80.2038833
+        ],
+        [
+          25.7818746,
+          -80.2038787
+        ],
+        [
+          25.7817094,
+          -80.2038729
+        ],
+        [
+          25.7817092,
+          -80.2038818
+        ],
+        [
+          25.7816324,
+          -80.2038791
+        ],
+        [
+          25.7816125,
+          -80.2045721
+        ],
+        [
+          25.7817122,
+          -80.2045757
+        ],
+        [
+          25.7817126,
+          -80.204561
+        ],
+        [
+          25.7819142,
+          -80.2045681
+        ],
+        [
+          25.7819135,
+          -80.2045943
+        ],
+        [
+          25.7819742,
+          -80.2045964
+        ],
+        [
+          25.7820562,
+          -80.2045993
+        ],
+        [
+          25.7820626,
+          -80.2043744
+        ]
+      ],
+      "top": 3.5,
+      "wall": "#d8cdbc",
+      "windows": "separate"
+    }
+  ]
+}

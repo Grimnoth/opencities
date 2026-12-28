@@ -1,0 +1,11 @@
+{
+  "about": "Rendered concrete in cream, ochre and gray with some brick and gray trachyte, blue glass on the towers, and sheets of tin on the roofs, from new silver to brown rust.",
+  "walls": ["#d8ccb4", "#c4b496", "#b7b1a6", "#cdb48c", "#a87860", "#e0d8c8"],
+  "roofs": ["#a9a7a2", "#94908a", "#8f7566", "#bcb9b2"],
+  "ground": "#a3957e",
+  "road": "#646466",
+  "green": "#5f7c43",
+  "tiles": ["#8f6a58", "#9a9894", "#7d5a4b", "#a7a5a0"],
+  "wild": "#75804e",
+  "glass": 0.3
+}

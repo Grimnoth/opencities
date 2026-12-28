@@ -1,0 +1,59 @@
+{
+  "id": "w1007099401",
+  "name": "Amazon",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1007099401/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "The map has no height tag. Its 25 m scene estimate lacks a sustained 2018 roof plane. The property appraiser lists a single story and NAIP shows a broad industrial roof. Estimated 10.5 m with clearance for warehouse use. Polygon follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5277711,
+          -81.3998534
+        ],
+        [
+          28.5272307,
+          -81.3998563
+        ],
+        [
+          28.5272272,
+          -81.3996619
+        ],
+        [
+          28.5270598,
+          -81.3996593
+        ],
+        [
+          28.5270753,
+          -81.3980886
+        ],
+        [
+          28.5272888,
+          -81.3980893
+        ],
+        [
+          28.5272912,
+          -81.3979778
+        ],
+        [
+          28.5278954,
+          -81.3979878
+        ],
+        [
+          28.5278813,
+          -81.3996162
+        ],
+        [
+          28.5277735,
+          -81.399612
+        ]
+      ],
+      "top": 10.5
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { aside } from "./aside.ts";
 import { HOURS, type Time } from "./light.ts";
 import type { skyUniforms } from "./sky.ts";
+import { prepare } from "./prepare.ts";
 
 const NOISE3 = /* glsl */ `
 float h31(vec3 p) { p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
@@ -135,12 +136,7 @@ export function heaven(renderer: THREE.WebGLRenderer, sky: ReturnType<typeof sky
         renderer.autoClear = false;
         renderer.setRenderTarget(to);
         if (warm) {
-          const gl = renderer.getContext();
-          if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
-            console.warn("Half-float sky target unavailable; keeping the gradient.");
-            return;
-          }
-          void renderer.compileAsync(scene, camera).then(() => {
+          void prepare(renderer, scene, camera, null, () => closed).then(() => {
             if (!closed) { ready = true; wake(); }
           }).catch((error) => console.warn("Could not prepare the sky.", error));
         } else renderer.render(scene, camera);

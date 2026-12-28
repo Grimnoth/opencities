@@ -1,0 +1,11 @@
+{
+  "about": "Orange-red and dark red Nottingham brick and terracotta, some Portland stone, buff sandstone and pale render, under Welsh slate and red clay tiles.",
+  "walls": ["#9f5742", "#ad6850", "#87493a", "#b77a60", "#cbc3b2", "#bfa98a", "#98958f"],
+  "roofs": ["#838588", "#969490", "#6c7074"],
+  "ground": "#9c998e",
+  "road": "#5f6064",
+  "green": "#5d7e45",
+  "tiles": ["#555b61", "#8d5846", "#62676c", "#7b5145"],
+  "wild": "#697b4e",
+  "glass": 0.5
+}

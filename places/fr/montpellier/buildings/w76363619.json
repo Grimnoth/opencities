@@ -1,0 +1,68 @@
+{
+ "id": "w76363619",
+ "name": "La Villa des Cent Regards",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6334147, 3.8813858],
+    [43.6333428, 3.8812989],
+    [43.6333158, 3.8813424],
+    [43.6333473, 3.8813858],
+    [43.6333024, 3.8814478],
+    [43.6333428, 3.8814974]
+   ],
+   "top": 2.8,
+   "wall": "#d9cdb5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.6333493, 3.8814458],
+    [43.6333576, 3.8814485],
+    [43.6333995, 3.8813664],
+    [43.6333699, 3.8813378],
+    [43.6333228, 3.8814302],
+    [43.6333435, 3.8814502]
+   ],
+   "top": 3.2,
+   "wall": "#d9cdb5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.6333192, 3.8813451],
+    [43.6333498, 3.8813772],
+    [43.6333699, 3.8813378],
+    [43.6333398, 3.8813087]
+   ],
+   "top": 3.7,
+   "wall": "#d9cdb5",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [43.63335, 3.8814758],
+    [43.6333618, 3.8814653],
+    [43.6333596, 3.8814506],
+    [43.6333531, 3.8814457],
+    [43.6333407, 3.8814567],
+    [43.6333413, 3.8814669]
+   ],
+   "top": 6.5,
+   "wall": "#d9cdb5",
+   "windows": "none"
+  }
+ ]
+}

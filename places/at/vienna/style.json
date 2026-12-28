@@ -1,0 +1,11 @@
+{
+  "about": "Cream, pale yellow and gray plaster with some limestone, under red-brown clay and gray sheet metal.",
+  "walls": ["#ddd0b3", "#e4d9c2", "#d8c592", "#cfc6b6", "#e6e0d3", "#c9b999", "#c6c1b6"],
+  "roofs": ["#8f8e8b", "#7d7f82", "#aaa7a0"],
+  "ground": "#a09a8f",
+  "road": "#66666a",
+  "green": "#5e7a46",
+  "tiles": ["#94553f", "#a65f45", "#7d4a3a", "#6b6560"],
+  "glass": 0.35,
+  "photo": 0.4
+}

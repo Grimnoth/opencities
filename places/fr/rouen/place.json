@@ -1,0 +1,261 @@
+{
+  "id": "fr/rouen",
+  "name": "Rouen",
+  "region": "Normandy",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "鲁昂",
+      "region": "诺曼底"
+    },
+    "es": {
+      "name": "Ruan",
+      "region": "Normandía"
+    },
+    "fr": {
+      "name": "Rouen",
+      "region": "Normandie"
+    },
+    "ja": {
+      "name": "ルーアン",
+      "region": "ノルマンディー地域圏"
+    },
+    "de": {
+      "name": "Rouen",
+      "region": "Normandie"
+    },
+    "pt": {
+      "name": "Ruão",
+      "region": "Normandia"
+    },
+    "it": {
+      "name": "Rouen",
+      "region": "Normandia"
+    },
+    "ko": {
+      "name": "루앙",
+      "region": "Normandie"
+    },
+    "hi": {
+      "name": "रुआं",
+      "region": "Normandie"
+    },
+    "pl": {
+      "name": "Rouen",
+      "region": "Normandia"
+    },
+    "ru": {
+      "name": "Руан",
+      "region": "Нормандия"
+    },
+    "he": {
+      "name": "רואן",
+      "region": "נורמנדי"
+    },
+    "fi": {
+      "name": "Rouen",
+      "region": "Normandia"
+    },
+    "ar": {
+      "name": "روان",
+      "region": "نورماندي"
+    },
+    "id": {
+      "name": "Rouen",
+      "region": "Normandie"
+    },
+    "tr": {
+      "name": "Rouen",
+      "region": "Normandie"
+    },
+    "vi": {
+      "name": "Rouen",
+      "region": "Normandie"
+    },
+    "ne": {
+      "name": "Rouen",
+      "region": "Normandie"
+    },
+    "th": {
+      "name": "รูอ็อง",
+      "region": "Normandie"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.4402,
+    1.095
+  ],
+  "reach": 3000,
+  "population": 114083,
+  "populationSource": "https://www.openstreetmap.org/relation/75628",
+  "qualifies": "Rouen has about 114,083 people.",
+  "osm": "relation/75628",
+  "wikidata": "Q30974",
+  "style": "paris",
+  "maintainers": [
+    "omartineau"
+  ],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 57464,
+    "drawn": 44200,
+    "recorded": 42855,
+    "floors": 41,
+    "guessed": 1304,
+    "sections": 17153,
+    "bridges": 330,
+    "trees": 55603,
+    "mappedTrees": 9912,
+    "canopy": 45691
+  },
+  "relief": 154,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      49.4402,
+      1.095
+    ],
+    "facing": 60,
+    "distance": 700,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      49.44057,
+      1.09386
+    ],
+    "facing": 116,
+    "rise": -0.25
+  },
+  "landmarks": [
+    {
+      "id": "w63420359",
+      "name": "Rouen Cathedral",
+      "names": {
+        "zh": "鲁昂主教座堂",
+        "es": "Catedral de Ruán",
+        "fr": "Cathédrale Notre-Dame de Rouen",
+        "ja": "ルーアン大聖堂",
+        "de": "Kathedrale von Rouen",
+        "pt": "Catedral de Ruão",
+        "it": "Cattedrale di Notre-Dame",
+        "ko": "루앙 대성당",
+        "pl": "Katedra Najświętszej Marii Panny w Rouen",
+        "ru": "Руанский собор",
+        "he": "קתדרלת רואן",
+        "fi": "Rouenin katedraali",
+        "ar": "كاتدرائية روان",
+        "id": "Katedral Rouen",
+        "tr": "Rouen Katedrali",
+        "th": "มหาวิหารรูอ็อง"
+      }
+    },
+    {
+      "id": "w63205872",
+      "name": "Gros-Horloge",
+      "names": {
+        "zh": "大时钟",
+        "es": "Gros Horloge",
+        "fr": "Gros-Horloge",
+        "de": "Gros Horloge",
+        "pt": "Relógio Gros",
+        "it": "Gros-Horloge",
+        "tr": "Gros Horloge"
+      }
+    },
+    {
+      "id": "w63606197",
+      "name": "Church of St Joan of Arc",
+      "names": {
+        "zh": "圣女贞德教堂",
+        "fr": "Église Sainte-Jeanne-d'Arc de Rouen",
+        "ja": "聖ジャンヌ・ダルク教会",
+        "de": "Église Sainte-Jeanne-d'Arc",
+        "pt": "Igreja de Santa Joana d'Arc",
+        "hi": "सेंट जोआन ऑफ आर्क चर्च"
+      }
+    },
+    {
+      "id": "w64451463",
+      "name": "Saint-Ouen Abbey Church",
+      "names": {
+        "zh": "圣旺教堂",
+        "es": "Iglesia abacial de Saint-Ouen",
+        "fr": "Abbatiale de Saint-Ouen de Rouen",
+        "ja": "サントゥーアン教会",
+        "de": "Abteikirche von St-Ouen",
+        "it": "Chiesa abbaziale di Saint-Ouen",
+        "ru": "Аббатство Сент-Уэн",
+        "he": "כנסיית סנט אואן"
+      }
+    },
+    {
+      "id": "w64201735",
+      "name": "Aître Saint-Maclou",
+      "wikidata": "Q2876188",
+      "names": {
+        "zh": "圣玛洛公墓",
+        "fr": "Aître Saint-Maclou",
+        "de": "Aître Saint-Maclou",
+        "it": "Atrio di San Maclovio"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "IGN, LiDAR HD 0561-6929",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "used": "Heights and roof profiles for the Gros-Horloge, its belfry and Notre-Dame Cathedral"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Roof profiles of Saint-Ouen, the Aître Saint-Maclou and Sainte-Jeanne-d’Arc, heights of Bonsecours and the Archives tower, and profiles of the seven Seine crossings"
+    },
+    {
+      "name": "IGN, LiDAR HD 0561-6930",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6930_PTS_LAMB93_IGN69.copc.laz",
+      "used": "Clock tower, roof and forecourt of Rouen Rive-Droite station"
+    },
+    {
+      "name": "IGN, LiDAR HD 0560-6929",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
+      "used": "Heights, machinery and jib positions of both Picasso cranes"
+    }
+  ]
+}

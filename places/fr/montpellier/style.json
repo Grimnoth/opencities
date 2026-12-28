@@ -1,0 +1,12 @@
+{
+  "about": "Bordeaux's stone and clay tile. The hills blur the painted ground, so more of the photo shows.",
+  "walls": ["#d9c8a4", "#cdb98f", "#e2d5b8", "#c4b08a", "#bcae93", "#ddd0b4", "#e4dccb"],
+  "roofs": ["#b08a70", "#a88268", "#b8947c"],
+  "ground": "#aca28f",
+  "road": "#676768",
+  "green": "#607b46",
+  "tiles": ["#b27d5f", "#a5694d", "#bd8d6e", "#97644c"],
+  "glass": 0.2,
+  "photo": 0.75,
+  "close": 1000
+}

@@ -1,0 +1,110 @@
+{
+ "id": "w22913754",
+ "name": "Antigone",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 15.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6085, 3.8922352],
+    [43.608482, 3.8924833],
+    [43.6085674, 3.8924957],
+    [43.6086572, 3.8925081],
+    [43.6086752, 3.89226]
+   ],
+   "top": 15.4,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6085759, 3.8923767],
+    [43.6085842, 3.8922488],
+    [43.6084896, 3.8922372]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6085677, 3.8925046],
+    [43.6085759, 3.8923767],
+    [43.6084731, 3.892493]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6084731, 3.892493],
+    [43.6085759, 3.8923767],
+    [43.6084813, 3.8923651]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6085759, 3.8923767],
+    [43.6084896, 3.8922372],
+    [43.6084813, 3.8923651]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6086621, 3.8925161],
+    [43.6086703, 3.8923882],
+    [43.6085759, 3.8923767]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6086703, 3.8923882],
+    [43.6086786, 3.8922603],
+    [43.6085759, 3.8923767]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6086621, 3.8925161],
+    [43.6085759, 3.8923767],
+    [43.6085677, 3.8925046]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6085759, 3.8923767],
+    [43.6086786, 3.8922603],
+    [43.6085842, 3.8922488]
+   ],
+   "top": 15.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

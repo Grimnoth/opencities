@@ -1,0 +1,63 @@
+{
+ "id": "w87174363",
+ "name": "Bâtiment B - Joë Bousquet",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 18.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6333473, 3.8687188],
+    [43.633482, 3.868632],
+    [43.6333518, 3.868266],
+    [43.633217, 3.8683528],
+    [43.633226, 3.8683776]
+   ],
+   "top": 16,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6334752, 3.8686172],
+    [43.6333509, 3.8682593],
+    [43.6332262, 3.8683414],
+    [43.6333505, 3.8686993]
+   ],
+   "top": 17,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6333505, 3.8686993],
+    [43.6332262, 3.8683414],
+    [43.633214, 3.8683494],
+    [43.6333383, 3.8687073]
+   ],
+   "top": 16.4,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6333557, 3.8683088],
+    [43.6333456, 3.8682797],
+    [43.6333185, 3.8682976],
+    [43.6333286, 3.8683267]
+   ],
+   "top": 18.1,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

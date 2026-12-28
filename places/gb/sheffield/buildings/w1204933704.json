@@ -1,0 +1,142 @@
+{
+ "id": "w1204933704",
+ "name": "Cosmos",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 47.5,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1204933704",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence) Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3763459,
+     -1.4776256
+    ],
+    [
+     53.3757951,
+     -1.4767964
+    ],
+    [
+     53.3758795,
+     -1.476638
+    ],
+    [
+     53.376326,
+     -1.4773477
+    ],
+    [
+     53.3763741,
+     -1.4772479
+    ],
+    [
+     53.3764681,
+     -1.4773946
+    ]
+   ],
+   "top": 15,
+   "wall": "#a06a4f",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3757951,
+     -1.4767964
+    ],
+    [
+     53.3756965,
+     -1.4766425
+    ],
+    [
+     53.3757779,
+     -1.4764938
+    ],
+    [
+     53.3758758,
+     -1.4766467
+    ]
+   ],
+   "top": 41,
+   "wall": "#8b8f92",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3758758,
+     -1.4766467
+    ],
+    [
+     53.3757779,
+     -1.4764938
+    ],
+    [
+     53.3758666,
+     -1.4763319
+    ],
+    [
+     53.376,
+     -1.4764188
+    ]
+   ],
+   "top": 47.5,
+   "wall": "#6f7478",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3763679,
+     -1.4770714
+    ],
+    [
+     53.3762033,
+     -1.4768947
+    ],
+    [
+     53.376278,
+     -1.4767273
+    ],
+    [
+     53.3764368,
+     -1.4769053
+    ]
+   ],
+   "top": 23.5,
+   "wall": "#a06a4f",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3762033,
+     -1.4768947
+    ],
+    [
+     53.3759174,
+     -1.4765676
+    ],
+    [
+     53.3760019,
+     -1.4764155
+    ],
+    [
+     53.376278,
+     -1.4767273
+    ]
+   ],
+   "top": 26.3,
+   "wall": "#a06a4f",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "w1042713674",
+  "name": "Modera Encore",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 6.0 m here. The mapped level count at an estimated 3.4 m per floor better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1042713674/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9552477,
+          -82.4531
+        ],
+        [
+          27.955234,
+          -82.4531976
+        ],
+        [
+          27.9552212,
+          -82.4532931
+        ],
+        [
+          27.9552109,
+          -82.4534385
+        ],
+        [
+          27.9552122,
+          -82.4535879
+        ],
+        [
+          27.9552181,
+          -82.4537429
+        ],
+        [
+          27.9552127,
+          -82.4537556
+        ],
+        [
+          27.9551943,
+          -82.4537591
+        ],
+        [
+          27.955118,
+          -82.4537627
+        ],
+        [
+          27.9543333,
+          -82.4537632
+        ],
+        [
+          27.9542871,
+          -82.4537535
+        ],
+        [
+          27.9542606,
+          -82.4537342
+        ],
+        [
+          27.9542494,
+          -82.4537042
+        ],
+        [
+          27.9542534,
+          -82.4530223
+        ],
+        [
+          27.9542601,
+          -82.4530131
+        ],
+        [
+          27.9551938,
+          -82.4530167
+        ]
+      ],
+      "top": 27.2,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

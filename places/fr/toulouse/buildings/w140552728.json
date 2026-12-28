@@ -1,0 +1,78 @@
+{
+ "id": "w140552728",
+ "name": "Arche Marengo",
+ "by": "jeremygirard",
+ "shapeSources": [
+  "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+  "https://geoservices.ign.fr/bdortho"
+ ],
+ "notes": "Kept as a few plain blocks on purpose, because the building is recent and its architecture may still be protected. Heights were measured in IGN's laser scan. The brick walls come from OpenStreetMap. The glass top floors and the gray roof follow IGN's aerial photo and an openly licensed photo on Wikimedia Commons.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.610452,
+     1.455883
+    ],
+    [
+     43.610335,
+     1.455708
+    ],
+    [
+     43.610169,
+     1.45546
+    ],
+    [
+     43.610273,
+     1.455329
+    ],
+    [
+     43.610463,
+     1.455614
+    ],
+    [
+     43.610555,
+     1.455752
+    ]
+   ],
+   "base": 25,
+   "top": 33.6,
+   "wall": "#5d7075",
+   "roofColor": "#747d80",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     43.610452,
+     1.455883
+    ],
+    [
+     43.610335,
+     1.455708
+    ],
+    [
+     43.610169,
+     1.45546
+    ],
+    [
+     43.610273,
+     1.455329
+    ],
+    [
+     43.610463,
+     1.455614
+    ],
+    [
+     43.610555,
+     1.455752
+    ]
+   ],
+   "base": 33.6,
+   "top": 35,
+   "wall": "#9aa3a4",
+   "roofColor": "#747d80",
+   "windows": "none"
+  }
+ ]
+}

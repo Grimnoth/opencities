@@ -1,0 +1,181 @@
+{
+  "id": "w151149202",
+  "name": "DC Tower 1",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 250,
+      "source": "https://www.wien.gv.at/umwelt/energie-projekt-dc-tower",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/253582206",
+    "https://www.skyscrapercenter.com/building/dc-tower-i/1245"
+  ],
+  "notes": "The 250 m include the antenna. The roof is at 220 m, as the Skyscraper Center says. OpenStreetMap's antenna was 82 m tall by mistake, which made the tower 302 m. The slope of the roof and the thickness of the antenna are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.231898,
+          16.413155
+        ],
+        [
+          48.231886,
+          16.41317
+        ],
+        [
+          48.231857,
+          16.413116
+        ],
+        [
+          48.231868,
+          16.413103
+        ],
+        [
+          48.231834,
+          16.413041
+        ],
+        [
+          48.231823,
+          16.413054
+        ],
+        [
+          48.231792,
+          16.412994
+        ],
+        [
+          48.231782,
+          16.413006
+        ],
+        [
+          48.231753,
+          16.412953
+        ],
+        [
+          48.231774,
+          16.412929
+        ],
+        [
+          48.231741,
+          16.412868
+        ],
+        [
+          48.231737,
+          16.412873
+        ],
+        [
+          48.231707,
+          16.412817
+        ],
+        [
+          48.231719,
+          16.412802
+        ],
+        [
+          48.231684,
+          16.412736
+        ],
+        [
+          48.231665,
+          16.412759
+        ],
+        [
+          48.231638,
+          16.412707
+        ],
+        [
+          48.231657,
+          16.412683
+        ],
+        [
+          48.231617,
+          16.412608
+        ],
+        [
+          48.231778,
+          16.412413
+        ],
+        [
+          48.232037,
+          16.412932
+        ],
+        [
+          48.232084,
+          16.41302
+        ],
+        [
+          48.232003,
+          16.413118
+        ],
+        [
+          48.231927,
+          16.413209
+        ]
+      ],
+      "top": 220,
+      "roof": "slope",
+      "roofHeight": 7,
+      "slopeToward": 141,
+      "wall": "#2b3350",
+      "roofColor": "#4a4f57",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          48.232173,
+          16.412767
+        ],
+        [
+          48.231815,
+          16.412097
+        ],
+        [
+          48.23169,
+          16.412248
+        ],
+        [
+          48.231778,
+          16.412413
+        ],
+        [
+          48.232037,
+          16.412932
+        ]
+      ],
+      "top": 17,
+      "wall": "#6d747c",
+      "roofColor": "#8b8f92",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          48.231848,
+          16.412758
+        ],
+        [
+          48.231817,
+          16.412792
+        ],
+        [
+          48.231844,
+          16.412847
+        ],
+        [
+          48.231875,
+          16.412813
+        ]
+      ],
+      "base": 214,
+      "top": 250,
+      "roof": "pointed",
+      "roofHeight": 31,
+      "wall": "#b4483c",
+      "roofColor": "#b4483c",
+      "windows": "none"
+    }
+  ]
+}

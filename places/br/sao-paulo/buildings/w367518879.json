@@ -1,0 +1,22 @@
+{
+  "id": "w367518879",
+  "name": "Edifício Pedro Mariz - Birmann 31",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/367518879",
+    "https://www.openstreetmap.org/way/563180233",
+    "https://www.gbcbrasil.org.br/wp-content/uploads/2025/02/Anuario-GBC-Brasil-2024-digital-mai25.pdf#page=79"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. Total height estimated for 15 floors and the mapped landing pad on top.",
+  "sections": [
+    {"outline":[[-23.5903937,-46.6823082],[-23.5902639,-46.6818046],[-23.5899537,-46.6818998],[-23.5900738,-46.6823829]],"top":8.5,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.5904155,-46.6823296],[-23.5902728,-46.6817757],[-23.5899315,-46.6818804],[-23.5900636,-46.6824117]],"base":8.5,"top":9.3,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.5904126,-46.6823268],[-23.5902716,-46.6817795],[-23.5899344,-46.6818829],[-23.590065,-46.682408]],"base":9.3,"top":59.4,"wall":"#8b9ea2","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.5902208,-46.6823764],[-23.5902586,-46.6823676],[-23.5902568,-46.6823584],[-23.590219,-46.6823672]],"base":9.3,"top":59.4,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.5904136,-46.6823277],[-23.590272,-46.6817782],[-23.5899334,-46.6818821],[-23.5900645,-46.6824092]],"base":59.4,"top":61,"wall":"#c7bbac","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.5903572,-46.6822929],[-23.5902884,-46.6819169],[-23.5901641,-46.6818328],[-23.5899908,-46.6819572],[-23.5900954,-46.682363]],"base":61,"top":67,"wall":"#668896","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.5903052,-46.6821816],[-23.5902396,-46.6819268],[-23.5900407,-46.6819878],[-23.5901063,-46.6822426]],"base":67,"top":71.2,"wall":"#b7b3a8","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.590251,-46.6821126],[-23.5902214,-46.6819976],[-23.590116,-46.6820299],[-23.5901456,-46.6821449]],"base":71,"top":73.3,"wall":"#696e70","roofColor":"#696e70","windows":"none"},
+    {"outline":[[-23.5902998,-46.6821425],[-23.5902488,-46.6819443],[-23.5900672,-46.682],[-23.5901182,-46.6821982]],"base":73.3,"top":74,"wall":"#d9d6cb","roofColor":"#818a85","windows":"none"}
+  ]
+}

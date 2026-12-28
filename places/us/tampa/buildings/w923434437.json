@@ -1,0 +1,98 @@
+{
+  "id": "w923434437",
+  "name": "Channel Club Apartments",
+  "by": "unbowedgod",
+  "notes": "The 2007 surface predates this tower. Height estimated from 22 published stories. The footprint is mapped. Setbacks, cladding and colors are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/923434437/full.json",
+    "https://www.ecigroups.com/eci-group-announces-136-million-sale-of-channel-club-apartment-tower-in-tampa-fl/",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9521401,
+          -82.44777
+        ],
+        [
+          27.9521415,
+          -82.4480683
+        ],
+        [
+          27.9521424,
+          -82.4482517
+        ],
+        [
+          27.9520592,
+          -82.4482519
+        ],
+        [
+          27.9520594,
+          -82.4483286
+        ],
+        [
+          27.9519616,
+          -82.4483288
+        ],
+        [
+          27.9519615,
+          -82.4482488
+        ],
+        [
+          27.9515961,
+          -82.4482497
+        ],
+        [
+          27.9515957,
+          -82.4480297
+        ],
+        [
+          27.9515147,
+          -82.4480299
+        ],
+        [
+          27.9515147,
+          -82.4478661
+        ],
+        [
+          27.9515147,
+          -82.4477702
+        ],
+        [
+          27.9518508,
+          -82.4477688
+        ]
+      ],
+      "top": 21.0,
+      "wall": "#cabca7",
+      "windows": "separate",
+      "roofColor": "#b4b1a5"
+    },
+    {
+      "outline": [
+        [
+          27.95151527,
+          -82.44799009
+        ],
+        [
+          27.95151527,
+          -82.44776637
+        ],
+        [
+          27.95214409,
+          -82.44776637
+        ],
+        [
+          27.95214409,
+          -82.44799009
+        ]
+      ],
+      "top": 75.0,
+      "wall": "#d7cec0",
+      "windows": "separate",
+      "roofColor": "#bdbdb5",
+      "base": 21.0
+    }
+  ]
+}

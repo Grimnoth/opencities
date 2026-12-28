@@ -1,0 +1,238 @@
+{
+  "id": "gb/nottingham",
+  "name": "Nottingham",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "诺丁汉",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Nottingham",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Nottingham",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ノッティンガム",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Nottingham",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Nottingham",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Nottingham",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "노팅엄",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "नॉटिंघम",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Nottingham",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Ноттингем",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "נוטינגהאם",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Nottingham",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "نوتنغهام",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Nottingham",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Nottingham",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Nottingham",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "नटिङ्घम",
+      "region": "England"
+    },
+    "th": {
+      "name": "นอตทิงแฮม",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.951,
+    -1.158
+  ],
+  "reach": 5000,
+  "population": 305700,
+  "populationSource": "https://www.openstreetmap.org/relation/123292",
+  "qualifies": "Nottingham has about 305,700 people.",
+  "osm": "relation/123292",
+  "wikidata": "Q21885994",
+  "style": "nottingham",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 131835,
+    "drawn": 44200,
+    "recorded": 42937,
+    "floors": 76,
+    "guessed": 1187,
+    "sections": 22808,
+    "bridges": 178,
+    "trees": 86980,
+    "mappedTrees": 43478,
+    "joined": 87635,
+    "blocks": 41267
+  },
+  "relief": 91,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      52.9494,
+      -1.154
+    ],
+    "facing": 18,
+    "distance": 400,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      52.9532,
+      -1.1503
+    ],
+    "facing": 75
+  },
+  "landmarks": [
+    {
+      "id": "w16459858",
+      "name": "Nottingham Castle",
+      "names": {
+        "zh": "諾丁漢城",
+        "es": "Nottingham Castle",
+        "fr": "Château de Nottingham",
+        "ja": "ノッティンガム城",
+        "de": "Nottingham Castle",
+        "pt": "Castelo de Nottingham",
+        "it": "Castello di Nottingham",
+        "ru": "Ноттингемский замок",
+        "he": "טירת נוטינגהאם",
+        "tr": "Nottingham Kalesi"
+      }
+    },
+    {
+      "id": "w67187268",
+      "name": "Council House",
+      "names": {
+        "zh": "諾丁漢議會大樓",
+        "hi": "नॉटिंघम काउंसिल हाउस"
+      }
+    },
+    {
+      "id": "w4438894",
+      "name": "Wollaton Hall",
+      "names": {
+        "zh": "沃萊頓廳",
+        "es": "Wollaton Hall",
+        "fr": "Wollaton Hall",
+        "ja": "ウラトン・ホール",
+        "de": "Wollaton Hall",
+        "pt": "Wollaton Hall",
+        "it": "Wollaton Hall",
+        "ru": "Уоллатон-холл"
+      }
+    },
+    {
+      "id": "w24724754",
+      "name": "The City Ground",
+      "wikidata": "Q593446",
+      "names": {
+        "zh": "城市足球場",
+        "es": "City Ground",
+        "fr": "City Ground",
+        "ja": "シティ・グラウンド",
+        "de": "City Ground",
+        "pt": "City Ground",
+        "it": "City Ground",
+        "ko": "시티 그라운드",
+        "pl": "City Ground",
+        "ru": "Сити Граунд",
+        "he": "סיטי גראונד",
+        "fi": "City Ground",
+        "ar": "سيتي غراوند",
+        "id": "City Ground",
+        "tr": "City Ground",
+        "th": "ซิตี้กราวด์"
+      }
+    },
+    {
+      "id": "w222030385",
+      "name": "Green's Windmill",
+      "names": {
+        "it": "Mulino di Green"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights from the Environment Agency's LIDAR Composite",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/67187268",
+      "used": "Shape of Council House"
+    }
+  ]
+}

@@ -764,7 +764,7 @@
       "name": "Główny Urząd Geodezji i Kartografii (GUGiK), ground heights (NMT) 2025, edited by OpenCities",
       "license": "Free for any use, with the source named",
       "url": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-terenu-nmt/",
-      "used": "Ground of the Warsaw Escarpment and the banks of the Vistula between the Citadel and Trasa Łazienkowska. Ground of Theatre Square and under Teatr Wielki. Heights of the railway tracks, and their cuttings"
+      "used": "Ground of the Warsaw Escarpment and the banks of the Vistula between the Citadel and Trasa Łazienkowska. Ground of Theatre Square and under Teatr Wielki. Ground of Górka Szczęśliwicka, the Warsaw Uprising Mound and the Moczydło Mound, with their ponds. Heights of the railway tracks, and their cuttings"
     },
     {
       "name": "pablo-mano",
@@ -825,6 +825,12 @@
       "license": "ODbL-1.0",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/presidential-palace.mjs",
       "used": "Shapes of the Presidential Palace's forecourt, with its lions, fence and the Prince Józef Poniatowski Monument, made from OpenStreetMap data and drawn by eye from photos"
+    },
+    {
+      "name": "pablo-mano",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/warsaw-wola.mjs",
+      "used": "Shapes of the Warsaw Rising Museum, Fabryka Norblina, Browary Warszawskie and Willa Schielego in Wola, made from OpenStreetMap and GUGiK data and drawn by eye from photos"
     }
   ]
 }

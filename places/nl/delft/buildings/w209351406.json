@@ -1,0 +1,13 @@
+{
+  "id": "w209351406",
+  "name": "City Hall",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 43.4,
+      "source": "https://service.pdok.nl/rws/ahn/wcs/v1_0?service=WCS&version=2.0.1&request=GetCoverage&coverageId=dsm_05m&format=image/tiff&subset=x(84342,84402)&subset=y(447480,447540)",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the vane on the old tower in the laser scan AHN4. The link gives that square of the scan as a picture of heights above sea level. The highest is 44.4 m, and the ground here is 1.0 m."
+}

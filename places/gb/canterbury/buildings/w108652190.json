@@ -1,0 +1,182 @@
+{
+  "id": "w108652190",
+  "name": "Marlowe Theatre",
+  "by": "jasoncartwright",
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey"
+  ],
+  "notes": "Plain blocks on purpose: the building is from 2011, and the UK's exception for drawing buildings doesn't mention 3D models. Plan and heights are measured from the Environment Agency's laser scan of 2017. Colors are estimated, and the columns, the glass and the mesh are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.280975,
+          1.078229
+        ],
+        [
+          51.280956,
+          1.078285
+        ],
+        [
+          51.280934,
+          1.078265
+        ],
+        [
+          51.28082,
+          1.078568
+        ],
+        [
+          51.280843,
+          1.078827
+        ],
+        [
+          51.281028,
+          1.078999
+        ],
+        [
+          51.281058,
+          1.07892
+        ],
+        [
+          51.281136,
+          1.078987
+        ],
+        [
+          51.281151,
+          1.078948
+        ],
+        [
+          51.281184,
+          1.078977
+        ],
+        [
+          51.281329,
+          1.078547
+        ],
+        [
+          51.281307,
+          1.078528
+        ],
+        [
+          51.281327,
+          1.078467
+        ],
+        [
+          51.28105,
+          1.078229
+        ],
+        [
+          51.281032,
+          1.078278
+        ]
+      ],
+      "top": 9.2,
+      "wall": "#cfccc4",
+      "roofColor": "#98a0a5",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.281007,
+          1.078266
+        ],
+        [
+          51.2809,
+          1.078584
+        ],
+        [
+          51.281095,
+          1.078751
+        ],
+        [
+          51.281202,
+          1.078434
+        ]
+      ],
+      "base": 9,
+      "top": 17.9,
+      "wall": "#b9bec2",
+      "roofColor": "#98a0a5",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.280924,
+          1.078678
+        ],
+        [
+          51.280868,
+          1.078842
+        ],
+        [
+          51.281047,
+          1.078996
+        ],
+        [
+          51.281103,
+          1.078831
+        ]
+      ],
+      "base": 9,
+      "top": 17.6,
+      "wall": "#cfccc4",
+      "roofColor": "#98a0a5",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.280969,
+          1.078641
+        ],
+        [
+          51.280949,
+          1.078701
+        ],
+        [
+          51.281126,
+          1.078853
+        ],
+        [
+          51.281146,
+          1.078794
+        ]
+      ],
+      "base": 9,
+      "top": 15,
+      "wall": "#b9bec2",
+      "roofColor": "#98a0a5",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          51.281199,
+          1.078435
+        ],
+        [
+          51.281094,
+          1.078749
+        ],
+        [
+          51.281217,
+          1.078855
+        ],
+        [
+          51.281323,
+          1.078541
+        ]
+      ],
+      "base": 9,
+      "top": 24.5,
+      "roof": "slope",
+      "roofHeight": 3,
+      "slopeToward": 298,
+      "wall": "#b9bec2",
+      "roofColor": "#98a0a5",
+      "windows": "none"
+    }
+  ]
+}

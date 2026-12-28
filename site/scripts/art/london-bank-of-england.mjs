@@ -1,0 +1,68 @@
+// Draws the Bank of England: a windowless wall with columns around the whole block, and the tall bank that rises behind it.
+//   node site/scripts/art/london-bank-of-england.mjs places/gb/london
+// Plan and heights: the Environment Agency's laser scans. Fronts: photos on Wikimedia Commons, named in SOURCES.md in the place's folder.
+import { M, arc, around, bays, box, landmark, side, within } from "./london-kit.mjs";
+
+const ZERO = 11.78, STREET = 12.6, LOW = 10.5, CAP = 20.4, LEDGE = 22.4, RAIL = 23.9; // The map's ground, the street, the top of the outer wall's columns, its cornice, and its railing.
+const CORNICE = 35.6, EAVES = 40, ROOF = 47.8; // The tall building's main cornice, the edge of its roof, and the flat top.
+const B = { ...M, stone: "stone #cbc4b4", trim: "stone #d8d1c2", old: "stone #b5ad9d", block: "ashlar #aca493", slate: "slate #4b5057", copper: "copper #6f9d8a", sky: "metal #8fa0a8" };
+
+await landmark((d) => {
+  const { k } = d;
+
+  // ---------- The outer wall ----------
+  /** Part of the wall. `cols` lists where columns stand, and `doors` where there are doorways. */
+  const screen = (f, { cols = [], doors = [], niches = [], e = [1, 1], rail = true } = {}) => {
+    const holes = [...doors.map(([u, w, h]) => d.hole(f, u, w, LOW, STREET + h, { arch: h > 5, fill: d.plain(B.door), deep: 0.8 })), ...niches.map((u) => d.hole(f, u, 1.9, STREET + 1.8, 17.6, { fill: d.plain(B.old), deep: 0.35 }))];
+    k.wall(B.old, f, 0, f.long, LOW, LEDGE - 0.9, 0, holes); d.band(f, 0, f.long, LOW, STREET + 1.2, 0.22, B.old, e); d.courses(B.block, f, 0, f.long, STREET + 1.2, CAP, { pitch: 0.82, joint: 0.1, out: 0.07, holes }); for (const h of holes) d.dress(f, h, 0.02, { m: B.trim, hood: h.y0 > STREET ? "tri" : undefined });
+    d.band(f, 0, f.long, CAP, CAP + 0.7, 0.3, B.trim, e); d.cornice(f, 0, f.long, LEDGE, { out: 0.85, h: 0.8, m: B.trim, teeth: 0.45, ends: e }); if (rail) d.balustrade(f, 0, f.long, LEDGE, RAIL, { every: 6, m: B.trim });
+    for (const u of cols) { k.block(B.old, f, u - 0.75, u + 0.75, LOW, STREET + 1.2, 0, 1.2); d.column(f, u, 0.55, STREET + 1.2, CAP, 0.52, { cap: "leaf", m: B.old, trim: B.trim, n: 16 }); k.block(B.trim, f, u - 0.7, u + 0.7, CAP, LEDGE - 0.75, 0, 1.15); }
+  };
+  const S = -66.4, W = -56.6, E = 57, r = 5, n0 = [55.6, 12.4], n1 = [-44.6, 67.2], row = (a, b, n) => Array.from({ length: n }, (_, i) => a + ((b - a) * i) / (n - 1));
+  const south = side([W + r, S], [E - r, S]), mid = south.long / 2; screen(south, { cols: [...row(mid - 36, mid - 17, 8), ...row(mid + 17, mid + 36, 8), mid - 42, mid + 42, mid - 9.6, mid - 7.6, mid - 2.8, mid + 2.8, mid + 7.6, mid + 9.6], doors: [[mid, 3.4, 5.4], [mid - 5.2, 2, 4.4], [mid + 5.2, 2, 4.4]], niches: [mid - 39, mid + 39, mid - 13, mid + 13] });
+  const east = side([E, S + r], [E, 9.4]); screen(east, { cols: [30, 32, 38, 40], doors: [[35, 2.6, 5.2]], niches: [8, 14, 20, 50, 56, 62] }); const north = side(n0, n1); screen(north, { cols: [22, 24, 30, 32, 82, 84], doors: [[27, 2.8, 5.4], [96, 4, 5.8], [58, 3, 5.2]], niches: [8, 40, 48, 68, 76] });
+  const west = side([W, 57], [W, S + r]); screen(west, { cols: [56, 58, 64, 66], doors: [[61, 2.6, 5.2]], niches: [10, 18, 26, 34, 42, 80, 88, 96, 104] });
+  for (const p of [arc([W + r, S + r], r, 180, 270, 4), arc([E - r, S + r], r, 270, 360, 4), [[E, 9.4], [E - 0.2, 11.2], n0]]) for (let i = 0; i + 1 < p.length; i++) { const f = side(p[i], p[i + 1]); screen(f, { cols: p.length > 4 && i % 2 ? [0.2, f.long - 0.2] : [], doors: p.length > 4 && i % 2 === 0 ? [[f.long / 2, 1.1, 3.4]] : [], e: [0.3, 0.3] }); if (p.length > 4) k.block(B.trim, f, 0, f.long, RAIL, RAIL + 0.8, -0.5, 0.1); const g = side(f.plan(f.long, -0.45), f.plan(0, -0.45)); k.pane(B.trim, g, -0.2, g.long + 0.2, LEDGE - 0.1, RAIL + 0.8, 0); }
+  k.lid(B.lead, [[W + r, S], [E - r, S], [E, S + r], [E, 9.4], n0, n1, [-50, 68.4], [W, 62], [W, S + r]], LEDGE - 0.1);
+
+  // ---------- The north-west corner: a ring of columns, and a copper dome with a stone lantern and a gilded figure ----------
+  { const [u, v] = [-49.4, 60.4], R = 7.4; for (const f of around(arc([u, v], R - 2.4, 0, 345, 23))) k.pane(B.old, f, 0, f.long, LOW, CAP + 0.4, 0); const out = arc([u, v], R, 30, 215, 14);
+    for (let i = 0; i + 1 < out.length; i++) { const f = side(out[i], out[i + 1]), e = [0.12, 0.12]; k.block(B.old, f, 0, f.long, LOW, STREET + 0.9, -1.4, 0); k.block(B.old, f, 0, f.long, CAP, LEDGE - 0.6, -2.6, 0); d.cornice(f, 0, f.long, LEDGE, { out: 0.8, h: 0.7, m: B.trim, teeth: 0.4, ends: e }); k.block(B.trim, f, 0, f.long, LEDGE, RAIL + 0.3, -0.7, 0); { const g = side(f.plan(f.long, -0.68), f.plan(0, -0.68)); k.pane(B.trim, g, -0.1, g.long + 0.1, LEDGE - 0.1, RAIL + 0.3, 0); } if (i % 2 === 0) d.column(f, f.long / 2, -0.6, STREET + 0.9, CAP, 0.56, { cap: "leaf", m: B.old, trim: B.trim, n: 16 }); if (i % 4 === 1) { const [x, , z] = f.at(f.long / 2, 0, -0.35); d.urn(x, -z, RAIL + 0.3, 1.3, B.trim); } }
+    k.lid(B.lead, arc([u, v], R, 0, 345, 23), LEDGE - 0.05);
+    const [a, b] = [-44.4, 51]; k.turned(B.stone, a, b, [[9, LEDGE - 0.2], [9, 24.2], [9.3, 24.3], [9.3, 24.7], [8.6, 24.7]], 32); d.dome(B.copper, a, b, 8.6, 24.7, 7, { n: 32, steps: 9, stop: 0.72 }); for (let i = 0; i < 16; i++) { const t = (i / 16) * 2 * Math.PI, p = (q) => [a + Math.cos(t) * (8.65 * Math.cos(q)), 24.7 + 7.05 * Math.sin(q), -(b + Math.sin(t) * (8.65 * Math.cos(q)))]; for (let j = 0; j < 5; j++) k.s.bar(B.copper, p(j * 0.22), p((j + 1) * 0.22), -0.08, 0.08); }
+    k.turned(B.stone, a, b, [[3.9, 29.6], [3.9, 31], [4.1, 31.1], [4.1, 31.5], [2.3, 31.5]], 24); for (const [i, f] of around(arc([a, b], 2.3, 0, 315, 7)).entries()) k.wall(B.stone, f, 0, f.long, 31.5, 35.4, 0, i % 2 ? [] : [d.hole(f, f.long / 2, 1, 32, 34.3, { arch: true, cols: 2, rows: 4, deep: 0.2 })]); d.ring(a, b, 3.2, 31.5, 35.2, 12, 0.28, { m: B.stone, cap: "leaf" });
+    k.turned(B.trim, a, b, [[3.5, 35.2], [3.5, 35.8], [3.9, 35.9], [3.9, 36.3], [2.7, 36.3], [2.7, 36.9]], 24); d.dome(B.old, a, b, 2.7, 36.9, 2.5, { n: 24, steps: 7, stop: 0.95 }); d.ball(a, b, 39.3, 0.4, B.gold); d.figure(a, b, 40, 2.4, B.gold); }
+  // The smaller dome at the other end of that front.
+  { const [a, b] = [48.8, 4.6]; for (const [i, f] of around(arc([a, b], 5.3, 0, 337.5, 15)).entries()) { k.wall(B.stone, f, 0, f.long, LEDGE - 0.2, 27.6, 0, i % 2 ? [] : [d.hole(f, f.long / 2, 1.1, 23.6, 26, { arch: true, cols: 2, rows: 3, deep: 0.2 })]); d.cornice(f, 0, f.long, 28.1, { out: 0.45, h: 0.5, m: B.trim, ends: [0.2, 0.2] }); } d.dome(B.copper, a, b, 5.2, 28.1, 4.6, { n: 28, steps: 8, stop: 0.88 }); k.turned(B.sky, a, b, [[0.9, 32.2], [0.9, 32.9], [0.02, 33.7]], 12); }
+
+  // ---------- Low halls behind the wall, with glass roofs ----------
+  for (const [u, v] of [[48.6, -12], [48.6, -26], [48.6, -40.2], [47.6, -57.4], [17.2, -57.4], [30.4, -57.4], [-49.4, 36.4], [-49.4, 22.8], [-49.4, 9.4]]) { const p = arc([u, v], 4.5, 22.5, 337.5, 7); for (const f of around(p)) { k.wall(B.stone, f, 0, f.long, LEDGE - 0.2, 25, 0, [d.hole(f, f.long / 2, 2.2, 23, 24.5, { cols: 3, rows: 2, deep: 0.12 })]); d.band(f, 0, f.long, 25, 25.3, 0.2, B.trim, [0.4, 0.4]); } k.turned(B.sky, u, v, [[4.4, 25.3], [1.1, 26.7], [1.1, 27.1], [0.02, 27.5]], 8); }
+  d.prism(B.stone, B.lead, [[-53.4, -62], [-14.4, -62], [-14.4, -52], [-43.4, -52], [-43.4, -24], [-53.4, -24]], LEDGE - 0.1, 25.6); d.prism(B.stone, B.lead, [[-36, 47], [-22, 42.4], [-18, 48.6], [-34, 57.4]], LEDGE - 0.1, 26.7); d.prism(B.stone, B.lead, [[40, 3], [46, 13], [21, 26.6], [17, 19.6]], LEDGE - 0.1, 26.8);
+
+  // ---------- The tall building ----------
+  const rows = [{ y: [24.6, 27.2], w: 1.5, rows: 4, m: B.trim }, { y: [28.8, 32], w: 1.6, rows: 5, m: B.trim, hood: "flat" }, { y: [33, 34.2], w: 1.4, rows: 2, m: B.trim }, { y: [36.6, 38.7], w: 1.4, rows: 3, m: B.trim }];
+  const tall = (f, { e = [1, 1], from = LEDGE - 0.2, low = false, dorm = true } = {}) => {
+    const n = Math.max(1, Math.round(f.long / 4.1)), at = bays(0, f.long, n), all = (low ? [{ ...rows[0], y: [17, 19.4] }, { ...rows[0], y: [20.8, 23.2] }, ...rows] : rows).map((q) => ({ ...q, at })), holes = d.front(f, 0, f.long, from, EAVES - 0.6, all, { m: B.stone });
+    if (!low) { d.courses(B.trim, f, 0, f.long, from, 27.8, { pitch: 0.75, joint: 0.1, out: 0.06, holes }); for (const u of [0, f.long - 1.6]) d.courses(B.trim, f, u, u + 1.6, 28.4, CORNICE - 0.8, { pitch: 0.75, joint: 0.12, out: 0.08 }); d.band(f, 0, f.long, 27.9, 28.3, 0.25, B.trim, e); d.cornice(f, 0, f.long, CORNICE, { out: 0.95, h: 0.9, m: B.trim, teeth: 0.6, ends: e }); }
+    d.cornice(f, 0, f.long, EAVES, { out: 0.5, h: 0.5, m: B.trim, ends: e }); if (dorm) for (const u of at) if (u > 3.4 && u < f.long - 3.4) d.dormer(f, u, 1.8, EAVES + 0.6, EAVES + 2.9, -0.7, -3.4, { m: B.trim, trim: B.trim, top: "flat" });
+  };
+  const main = [[-42.6, -50.2], [41, -50.2], [41, -4], [33, 7], [-14, 33], [-23, 43], [-42.6, 43]], court = box(-27.5, 26.5, -37.5, -13), well = box(-28, -12, 5, 21); around(main).forEach((f) => tall(f, { dorm: f.long > 14 })); for (const [c, z] of [[court, 15.6], [well, 17]]) { for (const f of within(c)) tall(f, { e: [-1, -1], from: z, low: true }); k.lid(B.dark, c, z); }
+  const mansard = (p) => d.mansard(B.slate, B.lead, p, EAVES, ROOF, 3.4);
+  for (const p of [box(-42.6, -27.5, -50.2, 43), box(26.5, 41, -50.2, -4), box(-42.6, 41, -50.2, -37.5), box(-42.6, 30, -13, 5), [[-12, -13], [41, -13], [41, -4], [33, 7], [-14, 33]], [[-42.6, 21], [-5, 21], [-14, 33], [-23, 43], [-42.6, 43]]]) mansard(p);
+  for (const [a, b, c, e, h] of [[-26, 28, -7.4, 1, 52.8], [-20, -9, -5, 3.4, 54], [0, 10, 3, 9, 51.6], [-31, -29.4, 20, 40, 49.4]]) d.box(B.lead, a, b, c, e, ROOF - 0.5, h);
+  for (const [a, b] of [[-22.6, -17], [16.2, 21]]) d.box(B.stone, a, b, -37.5, -13, 15.6, 30.2);
+  // Two wings that reach the north street.
+  const t = [0.873, -0.488], o = [0.488, 0.873]; for (const [u, v, l] of [[-20.6, 33, 14], [7.6, 17.6, 14.5]]) { const q = (s, e) => [u + t[0] * s + o[0] * e, v + t[1] * s + o[1] * e], p = [q(5, 0), q(5, l), q(-5, l), q(-5, 0)]; around(p).slice(0, 3).forEach((f) => tall(f, { dorm: false })); d.mansard(B.slate, B.lead, p, EAVES, 44.8, 2.6); }
+
+  // ---------- The temple front over the south entrance ----------
+  { const [a, b, y0, y1, v] = [-12.6, 12.2, 26.4, 36, S + 1.4], f = side([a, v], [b, v]), c = f.long / 2, e = [1, 1]; k.wall(B.stone, f, 0, f.long, LEDGE - 0.2, y0, 0); d.courses(B.trim, f, 0, f.long, LEDGE, y0 - 0.4, { pitch: 0.7, joint: 0.1, out: 0.06 }); d.band(f, 0, f.long, y0 - 0.4, y0, 0.3, B.trim, e);
+    const holes = [-6.6, -2.2, 2.2, 6.6].flatMap((g) => [d.hole(f, c + g, 1.6, 27.4, 31, { cols: 3, rows: 5 }), d.hole(f, c + g, 1.4, 32.6, 34.6, { cols: 3, rows: 3 })]); k.wall(B.stone, { ...f, at: (s, y, q) => f.at(s, y, q - 1.9) }, 1.4, f.long - 1.4, y0, y1, 0, holes); k.s.quad(B.trim, f.at(1.4, y0, -1.9), f.at(1.4, y0, 0), f.at(f.long - 1.4, y0, 0), f.at(f.long - 1.4, y0, -1.9)); for (const u of [0, f.long - 1.4]) k.block(B.stone, f, u, u + 1.4, y0, y1, -1.9, 0);
+    for (const g of [-10.2, -8.7, -4.4, 0, 4.4, 8.7, 10.2]) d.column(f, c + g * 0.98, -0.7, y0, y1, 0.55, { cap: "leaf", m: B.stone, trim: B.trim, n: 16 }); k.block(B.stone, f, 0, f.long, y1, 38, -1.9, 0); d.cornice(f, 0, f.long, 38.6, { out: 0.8, h: 0.7, m: B.trim, teeth: 0.5, ends: e }); d.pediment(f, c, c, 38.6, 3.8, -1, 0.1, { m: B.stone, trim: B.trim, thick: 0.5, out: 0.7, teeth: 0.5 });
+    for (const g of [side([b, v], [b, -50.2]), side([a, -50.2], [a, v])]) { const at = bays(0, g.long, 3), h = d.front(g, 0, g.long, LEDGE - 0.2, 38, [{ y: [24, 25.6], w: 1.4, at: [at[1]], rows: 2, m: B.trim }, { y: [28.4, 32], w: 1.8, at: [at[1]], rows: 5, arch: true, m: B.trim }, { y: [34.4, 36], w: 1.3, at: [at[1]], rows: 2, m: B.trim }], { m: B.stone }); d.courses(B.trim, g, 0, g.long, LEDGE, 26, { pitch: 0.7, joint: 0.1, out: 0.06, holes: h }); d.band(g, 0, g.long, 26, 26.4, 0.3, B.trim, e); d.cornice(g, 0, g.long, 38.6, { out: 0.8, h: 0.7, m: B.trim, teeth: 0.5, ends: e }); }
+    d.ridged(B.lead, a - 0.3, b + 0.3, v, -48, 38.62, 42.3, { along: "v", wall: B.stone }); d.pole(-0.2, S + 5, 42, 51, B.white); }
+  // The round pavilion on the west side.
+  { const p = [[-42.6, -22], [-42.6, -1.4], [-47.6, -1.4], [-47.6, -22]]; for (const f of around(p).slice(1)) { const h = d.front(f, 0, f.long, LEDGE - 0.2, 38, f.long > 8 ? [{ y: [24.6, 27.2], w: 1.5, at: [2.4, f.long - 2.4], rows: 4, m: B.trim }, { y: [30, 33.4], w: 1.6, at: [2.4, f.long - 2.4], rows: 5, arch: true, m: B.trim }] : [], { m: B.stone }); d.courses(B.trim, f, 0, f.long, LEDGE, 28, { pitch: 0.75, joint: 0.1, out: 0.06, holes: h }); d.cornice(f, 0, f.long, 38.4, { out: 0.7, h: 0.7, m: B.trim, ends: [1, 1] }); } k.lid(B.lead, p, 38.4);
+    const [a, b] = [-48.6, -11.7]; k.turned(B.stone, a, b, [[5, LEDGE - 0.2], [5, 28], [5.3, 28.1], [5.3, 28.6], [3.4, 28.6]], 28); for (const [i, f] of around(arc([a, b], 3.5, 0, 337.5, 15)).entries()) k.wall(B.stone, f, 0, f.long, 28.6, 36.4, 0, i % 2 ? [] : [d.hole(f, f.long / 2, 0.9, 29.4, 33.6, { cols: 2, rows: 6, deep: 0.15 })]); d.ring(a, b, 4.5, 28.6, 36.2, 14, 0.38, { m: B.stone, cap: "leaf" }); k.turned(B.trim, a, b, [[4.95, 36.2], [4.95, 37.4], [5.6, 37.6], [5.6, 38.1], [5, 38.2], [5, 39.2], [4.6, 39.2], [4.6, 38.3], [0.01, 38.3]], 28); }
+}, {
+  zero: ZERO, turn: 24.55, building: "r553472", id: "bank-of-england", name: "Bank of England", at: [51.514301, -0.088555], notes: "Plan and heights are from the Environment Agency's laser scans. The fronts are estimated from photos, and the north and east sides, which photos show less of, follow the same pattern. Sculpture is simplified, and flags are left out.",
+});

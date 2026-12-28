@@ -1,0 +1,35 @@
+{
+  "id": "w828949178",
+  "name": "Residential house",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/828949178/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Estimated one-story residential height from the 4.4 m class 6 roof median, replacing 16.0 m overhanging tree canopy returns (OCPA parcel code 0104, one story, built 1949).",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5352809,
+          -81.3544685
+        ],
+        [
+          28.5351717,
+          -81.3544625
+        ],
+        [
+          28.5351708,
+          -81.3543252
+        ],
+        [
+          28.5352853,
+          -81.3543272
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

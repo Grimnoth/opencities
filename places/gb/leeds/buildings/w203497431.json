@@ -1,0 +1,99 @@
+{
+ "id": "w203497431",
+ "name": "Opal Tower",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 73.1,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/203497431"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated. Lists say 90 m, but the laser found the roof 73 m above the street.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.8029675,
+     -1.5410955
+    ],
+    [
+     53.8028347,
+     -1.5411703
+    ],
+    [
+     53.8028194,
+     -1.5410924
+    ],
+    [
+     53.8026292,
+     -1.5411996
+    ],
+    [
+     53.8026365,
+     -1.5412368
+    ],
+    [
+     53.8026155,
+     -1.5412487
+    ],
+    [
+     53.8026606,
+     -1.541478
+    ],
+    [
+     53.8026804,
+     -1.5414668
+    ],
+    [
+     53.8026886,
+     -1.5415088
+    ],
+    [
+     53.8028785,
+     -1.5414017
+    ],
+    [
+     53.8028658,
+     -1.5413372
+    ],
+    [
+     53.8030001,
+     -1.5412615
+    ]
+   ],
+   "top": 67.9,
+   "wall": "#b8b2a6",
+   "roofColor": "#7d8083",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.802773,
+     -1.5414442
+    ],
+    [
+     53.8027175,
+     -1.5411548
+    ],
+    [
+     53.80282,
+     -1.5410984
+    ],
+    [
+     53.8028756,
+     -1.5413878
+    ]
+   ],
+   "top": 73.1,
+   "wall": "#d8d8d4",
+   "roofColor": "#7d8083",
+   "windows": "separate"
+  }
+ ]
+}

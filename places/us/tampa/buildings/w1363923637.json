@@ -1,0 +1,45 @@
+{
+  "id": "w1363923637",
+  "name": "Casa Marti",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 6.0 m here. The mapped level count at an estimated 3.4 m per floor better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1363923637/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9609147,
+          -82.445758
+        ],
+        [
+          27.9609154,
+          -82.4465775
+        ],
+        [
+          27.9606689,
+          -82.4465777
+        ],
+        [
+          27.9606687,
+          -82.4463727
+        ],
+        [
+          27.9607312,
+          -82.4463726
+        ],
+        [
+          27.9607308,
+          -82.4457581
+        ]
+      ],
+      "top": 13.6,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

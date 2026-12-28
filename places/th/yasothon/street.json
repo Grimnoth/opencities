@@ -1,0 +1,19 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-27","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n12194136305","name":"ข้าวต้มหยก ยโสธร","kind":"restaurant","at":[15.79174,104.14642],"cuisine":"ข้าวต้ม"},
+{"id":"n12260473107","name":"บริษัท ยโสธรเบฟเวอเรจ","kind":"beverages","at":[15.79787,104.14672],"address":"249/23-25 ถนนอุทัยรามฤทธิ์"},
+{"id":"n12531387619","name":"Café Amazon","kind":"cafe","at":[15.78515,104.15273],"cuisine":"coffee_shop"},
+{"id":"n13537182491","name":"ชูรส by ลาบห้องข่า","kind":"restaurant","at":[15.80614,104.15361],"address":"406 ถนนวิทยะธำรงค์","hours":"Mo-Su 10:00-22:00"},
+{"id":"n13832454946","name":"LaabRuen Yasothon","kind":"restaurant","at":[15.79918,104.14325],"cuisine":"regional;อาหารอีสาน;thai;hotpot;ลาบอีสาน","address":"136/4 วารีราชเดช","hours":"Mo-Su 11.00-22.00"},
+{"id":"n1817419105","name":"7-Eleven","kind":"convenience","at":[15.80335,104.14437],"hours":"24/7"},
+{"id":"n4187003089","name":"7-Eleven","kind":"convenience","at":[15.78559,104.15284],"hours":"24/7"},
+{"id":"n4561546691","name":"ข้าวมันไก่หลังศาล จ.ยโสธร","kind":"restaurant","at":[15.79938,104.14175]},
+{"id":"n4561601189","name":"ข้าวมันไก่หน้า รพ.นายแพทย์หาญ","kind":"restaurant","at":[15.79217,104.14488]},
+{"id":"n7856832638","name":"Café Amazon","kind":"cafe","at":[15.80338,104.14404],"cuisine":"coffee_shop"},
+{"id":"n7856854343","name":"Sa Leng","kind":"restaurant","at":[15.80419,104.14458]},
+{"id":"n7856907406","name":"Chill Chill","kind":"restaurant","at":[15.79952,104.14138]},
+{"id":"n7857119901","name":"Lovely Cake","kind":"cafe","at":[15.8025,104.13814]},
+{"id":"n7857159207","name":"CP Pork Shop","kind":"butcher","at":[15.80178,104.13842]},
+{"id":"n7857167721","name":"Government Housing Bank","kind":"bank","at":[15.79961,104.14173]},
+{"id":"n7857203881","name":"Lovely Cake","kind":"cafe","at":[15.80628,104.13673]},
+{"id":"w1486736488","name":"Kiat Suranont Yasothon Co., Ltd.","kind":"motorcycle","at":[15.78739,104.15267]}
+]}

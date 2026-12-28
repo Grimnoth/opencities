@@ -1,0 +1,10 @@
+{
+  "about": "Strasbourg: white and cream plaster between dark timber, pink Vosges sandstone, and the pale buff stone of the Neustadt, under brown-red flat tiles and some slate.",
+  "walls": ["#e6decd", "#ddcfb4", "#cfab97", "#e9e4d8", "#d3bf9f", "#c9b5a2", "#d9cdbb"],
+  "roofs": ["#9a9893", "#83827f", "#b4b1a9"],
+  "ground": "#a19a8d",
+  "road": "#646467",
+  "green": "#5f7b45",
+  "tiles": ["#8f5442", "#9d604a", "#7d4a3c", "#a56b54", "#6b6562"],
+  "glass": 0.3
+}

@@ -1,0 +1,19 @@
+{
+  "id": "trumpet-and-camera",
+  "name": "Trumpet and camera",
+  "building": "w209305447",
+  "by": "tbrecheisen",
+  "at": [
+    21.641304,
+    -157.923352
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/laie-trumpet-camera.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "A trumpet and a camera on the walk beside the ring road, in life size. They aren't on OpenStreetMap or in the laser scan.",
+  "corners": [0,1,2,0,0,1,0,1,0,0,0,-1,-1,-1,1,0,1,0,0,0,1,0,-1,0,1,1,0],
+  "faces": [["#1d1e20","plain",0,1,2,0,2,3,1,4,5,1,5,2,4,0,3,4,3,5,5,3,2,4,1,0,2,6,7,2,7,8,6,2,8,6,8,7]]
+}

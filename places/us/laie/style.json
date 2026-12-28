@@ -1,0 +1,13 @@
+{
+  "about": "Low white, cream and green painted houses under gray and brown roofs, on a lush green shelf between the reef and the mountains, which the aerial photo shows best.",
+  "walls": ["#ece8dd", "#dccfb8", "#cfd6c4", "#e3d6c3", "#b9c4bf", "#c9b79c"],
+  "roofs": ["#c4c0b6", "#9b9b98", "#d8d4ca"],
+  "ground": "#8f9a72",
+  "road": "#636467",
+  "green": "#56803c",
+  "tiles": ["#7d7f7c", "#6d7a6c", "#8a7263", "#8f8b80", "#94604c"],
+  "wild": "#4d6f39",
+  "glass": 0.2,
+  "photo": 0.75,
+  "clear": 30000
+}

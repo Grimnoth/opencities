@@ -1,0 +1,437 @@
+{
+ "id": "r16609274",
+ "name": "St. Martin's Cathedral",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 85,
+   "source": "https://en.wikipedia.org/wiki/St_Martin%27s_Cathedral,_Bratislava",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/16609274",
+  "https://en.wikipedia.org/wiki/St_Martin%27s_Cathedral,_Bratislava",
+  "https://commons.wikimedia.org/wiki/File:St._Martin%27s_Cathedral,_Bratislava_2005.jpg"
+ ],
+ "notes": "English Wikipedia gives 85 m for the tower with its spire and gilded crown; the map has the same value and no better page could be opened. The parts are the map's own, simplified. The nave ridge at 34 m, the chancel at 25 m and the chapel of St. John the Almsgiver at 15.5 m are the map's values. The eaves, the chapel of St. Anne at 12 m, the porch at 8 m, the end of the stone shaft at 46 m, the steps of the copper spire, the crown and the colors are estimated from a photo on Wikimedia Commons.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.142038,
+     17.104547
+    ],
+    [
+     48.141788,
+     17.104644
+    ],
+    [
+     48.14191,
+     17.105203
+    ],
+    [
+     48.142146,
+     17.105111
+    ]
+   ],
+   "top": 34,
+   "roof": "gable",
+   "roofHeight": 18,
+   "wall": "#d8d1bf",
+   "roofColor": "#8f4a3a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.141971,
+     17.105186
+    ],
+    [
+     48.142027,
+     17.105475
+    ],
+    [
+     48.142133,
+     17.105456
+    ],
+    [
+     48.14208,
+     17.10514
+    ]
+   ],
+   "top": 25,
+   "roof": "gable",
+   "roofHeight": 9,
+   "wall": "#d8d1bf",
+   "roofColor": "#8f4a3a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.142027,
+     17.105475
+    ],
+    [
+     48.14206,
+     17.105536
+    ],
+    [
+     48.142114,
+     17.105524
+    ],
+    [
+     48.142133,
+     17.105456
+    ]
+   ],
+   "top": 25,
+   "roof": "pointed",
+   "roofHeight": 9,
+   "wall": "#d8d1bf",
+   "roofColor": "#8f4a3a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.142091,
+     17.10482
+    ],
+    [
+     48.142126,
+     17.104804
+    ],
+    [
+     48.142164,
+     17.104992
+    ],
+    [
+     48.142127,
+     17.10501
+    ],
+    [
+     48.142096,
+     17.104849
+    ]
+   ],
+   "top": 12,
+   "roof": "slope",
+   "roofHeight": 3,
+   "wall": "#d8d1bf",
+   "roofColor": "#8f4a3a",
+   "windows": "separate",
+   "slopeToward": 345
+  },
+  {
+   "outline": [
+    [
+     48.14208,
+     17.10514
+    ],
+    [
+     48.14211,
+     17.105126
+    ],
+    [
+     48.142146,
+     17.105111
+    ],
+    [
+     48.142161,
+     17.105187
+    ],
+    [
+     48.142102,
+     17.105248
+    ]
+   ],
+   "top": 15.5,
+   "wall": "#d8d1bf",
+   "roofColor": "#86a79a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.141874,
+     17.105036
+    ],
+    [
+     48.141831,
+     17.105053
+    ],
+    [
+     48.141809,
+     17.104973
+    ],
+    [
+     48.141852,
+     17.104938
+    ]
+   ],
+   "top": 8,
+   "wall": "#d8d1bf",
+   "roofColor": "#8f4a3a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.141954,
+     17.104563
+    ],
+    [
+     48.141851,
+     17.104612
+    ],
+    [
+     48.141879,
+     17.10474
+    ],
+    [
+     48.14198,
+     17.104688
+    ]
+   ],
+   "top": 46,
+   "wall": "#d8d1bf",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.141957,
+     17.104557
+    ],
+    [
+     48.141846,
+     17.104609
+    ],
+    [
+     48.141876,
+     17.104746
+    ],
+    [
+     48.141984,
+     17.104691
+    ]
+   ],
+   "base": 46,
+   "top": 47,
+   "wall": "#d8d1bf",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.141933,
+     17.104713
+    ],
+    [
+     48.141957,
+     17.104677
+    ],
+    [
+     48.141957,
+     17.104625
+    ],
+    [
+     48.141933,
+     17.104589
+    ],
+    [
+     48.141899,
+     17.104589
+    ],
+    [
+     48.141875,
+     17.104625
+    ],
+    [
+     48.141875,
+     17.104677
+    ],
+    [
+     48.141899,
+     17.104713
+    ]
+   ],
+   "base": 47,
+   "top": 58,
+   "roof": "dome",
+   "roofHeight": 9,
+   "wall": "#86a79a",
+   "roofColor": "#86a79a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.141924,
+     17.104678
+    ],
+    [
+     48.141934,
+     17.104662
+    ],
+    [
+     48.141934,
+     17.104639
+    ],
+    [
+     48.141924,
+     17.104623
+    ],
+    [
+     48.141908,
+     17.104623
+    ],
+    [
+     48.141898,
+     17.104639
+    ],
+    [
+     48.141898,
+     17.104662
+    ],
+    [
+     48.141908,
+     17.104678
+    ]
+   ],
+   "base": 56,
+   "top": 66,
+   "wall": "#86a79a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.141925,
+     17.104683
+    ],
+    [
+     48.141938,
+     17.104664
+    ],
+    [
+     48.141938,
+     17.104637
+    ],
+    [
+     48.141925,
+     17.104618
+    ],
+    [
+     48.141907,
+     17.104618
+    ],
+    [
+     48.141894,
+     17.104637
+    ],
+    [
+     48.141894,
+     17.104664
+    ],
+    [
+     48.141907,
+     17.104683
+    ]
+   ],
+   "base": 66,
+   "top": 83.5,
+   "roof": "pointed",
+   "roofHeight": 17.5,
+   "wall": "#86a79a",
+   "roofColor": "#86a79a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.141919,
+     17.104662
+    ],
+    [
+     48.141923,
+     17.104655
+    ],
+    [
+     48.141923,
+     17.104646
+    ],
+    [
+     48.141919,
+     17.10464
+    ],
+    [
+     48.141913,
+     17.10464
+    ],
+    [
+     48.141909,
+     17.104646
+    ],
+    [
+     48.141909,
+     17.104655
+    ],
+    [
+     48.141913,
+     17.104662
+    ]
+   ],
+   "base": 83,
+   "top": 84,
+   "wall": "#c9a23f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.141918,
+     17.104658
+    ],
+    [
+     48.141921,
+     17.104654
+    ],
+    [
+     48.141921,
+     17.104648
+    ],
+    [
+     48.141918,
+     17.104643
+    ],
+    [
+     48.141914,
+     17.104643
+    ],
+    [
+     48.141911,
+     17.104648
+    ],
+    [
+     48.141911,
+     17.104654
+    ],
+    [
+     48.141914,
+     17.104658
+    ]
+   ],
+   "base": 84,
+   "top": 85,
+   "roof": "pointed",
+   "roofHeight": 0.8,
+   "wall": "#c9a23f",
+   "roofColor": "#c9a23f",
+   "windows": "none"
+  }
+ ]
+}

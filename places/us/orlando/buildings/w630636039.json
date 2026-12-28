@@ -1,0 +1,35 @@
+{
+  "id": "w630636039",
+  "name": "Shed",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/630636039/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Irregular high returns extend beyond the roof in the 2018 scan. No reliable lower roof plane is visible through the cover. Replaced 21 m with an estimated 3 m. The parcel lists 1 story, which may describe the main structure only. The outline follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.548126,
+          -81.3673147
+        ],
+        [
+          28.5481256,
+          -81.3672189
+        ],
+        [
+          28.5481598,
+          -81.3672187
+        ],
+        [
+          28.5481602,
+          -81.3673145
+        ]
+      ],
+      "top": 3.0
+    }
+  ]
+}

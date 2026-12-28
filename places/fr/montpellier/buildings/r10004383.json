@@ -1,0 +1,47 @@
+{
+ "id": "r10004383",
+ "name": "Bâtiment K - Archéologie Germaine Richier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 5.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6321256, 3.8699098],
+    [43.6322334, 3.8702262],
+    [43.6325478, 3.8700153],
+    [43.63244, 3.8697051],
+    [43.632193, 3.8698664],
+    [43.6322513, 3.8699098],
+    [43.6323008, 3.8698726],
+    [43.6323591, 3.8700463],
+    [43.6323097, 3.8700773],
+    [43.6322513, 3.8699098],
+    [43.632193, 3.8698664]
+   ],
+   "top": 5.3,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6322641, 3.8701728],
+    [43.6322559, 3.8701494],
+    [43.632237, 3.8701619],
+    [43.6322452, 3.8701854]
+   ],
+   "top": 5.7,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

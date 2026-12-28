@@ -1,0 +1,9 @@
+{
+  "about": "Warm Mesopotamian buff brick, sandstone and pale plaster with flat sand roofs and date-palm green parks.",
+  "walls": ["#d4c09e", "#c4ab85", "#dfd3be", "#b89b78", "#cbb694", "#e5ddd0"],
+  "roofs": ["#c8bfae", "#b3aa9a", "#d6cfc2"],
+  "ground": "#b5a68c",
+  "road": "#6b6865",
+  "green": "#5c7544",
+  "glass": 0.2
+}

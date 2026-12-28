@@ -110,16 +110,17 @@
   "counts": {
     "mapped": 21240,
     "drawn": 21240,
-    "recorded": 19491,
-    "floors": 59,
-    "guessed": 1690,
-    "sections": 207,
+    "recorded": 20633,
+    "floors": 11,
+    "guessed": 596,
+    "sections": 40422,
     "bridges": 38,
-    "trees": 91297,
-    "mappedTrees": 1297
+    "trees": 88554,
+    "mappedTrees": 1297,
+    "surveyed": 527892
   },
   "relief": 74,
-  "built": "2026-12-26",
+  "built": "2026-12-27",
   "added": "2026-12-26",
   "view": {
     "at": [
@@ -194,22 +195,22 @@
       "used": "Buildings, streets, water, parks"
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "The mountains beyond the map"
-    },
-    {
       "name": "Geobasis NRW, Digitales Geländemodell (DGM1), through Mapterhorn",
       "license": "Datenlizenz Deutschland Zero 2.0",
       "url": "https://mapterhorn.com/attribution/",
       "used": "Ground heights"
     },
     {
-      "name": "Geobasis NRW, 3D building models LoD2, through EUBUCCO v0.1",
-      "license": "ODbL-1.0 (EUBUCCO); Datenlizenz Deutschland Zero 2.0 (Geobasis NRW)",
-      "url": "https://doi.org/10.5281/zenodo.7225259",
-      "used": "Heights of walls of buildings that the map has no height for. The roofs on top are typical"
+      "name": "Geobasis NRW, 3D building models LoD2, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://www.bezreg-koeln.nrw.de/geobasis-nrw/produkte-und-dienste/3d-gebaeudemodelle",
+      "used": "Heights of buildings that the map has no height for, and the shapes of roofs. Their colors come from the aerial photos"
+    },
+    {
+      "name": "Geobasis NRW, 3D-Messdaten Laserscanning and normalisiertes Digitales Oberflächenmodell (nDOM50)",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://www.opengeodata.nrw.de/produkte/geobasis/hm/3dm_l_las/3dm_l_las/",
+      "used": "Positions and heights of trees"
     },
     {
       "name": "Geobasis NRW, Digitale Orthophotos (DOP)",

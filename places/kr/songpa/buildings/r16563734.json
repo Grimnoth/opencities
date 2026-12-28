@@ -1,0 +1,31 @@
+{
+  "id": "r16563734",
+  "name": "Olympic Park World Peace Gate",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 24,
+      "source": "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a30104000000",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/relation/16563734.json",
+    "https://www.ksponco.or.kr/olympicpark/menu.es?mid=a30104000000"
+  ],
+  "notes": "Two plain supports and a flat beam across the mapped opening. Olympic Park gives the 62 m span and 24 m maximum height. Support positions, depth, clearance and colors are estimates. No curves, artwork or figures.",
+  "sections": [
+    {
+      "outline": [[37.5180131,127.1153849], [37.5185366,127.1151447], [37.5186103,127.1154002], [37.5180868,127.1156404]],
+      "base": 17, "top": 24, "wall": "#d2ccbf", "roofColor": "#c6c5be", "windows": "none"
+    },
+    {
+      "outline": [[37.5181563,127.1153674], [37.5182154,127.1153403], [37.5182645,127.1155106], [37.5182054,127.1155377]],
+      "top": 17, "wall": "#c8c2b5", "roofColor": "#c8c2b5", "windows": "none"
+    },
+    {
+      "outline": [[37.5183589,127.1152744], [37.518418,127.1152473], [37.5184672,127.1154177], [37.5184081,127.1154448]],
+      "top": 17, "wall": "#c8c2b5", "roofColor": "#c8c2b5", "windows": "none"
+    }
+  ]
+}

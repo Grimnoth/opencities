@@ -2,17 +2,17 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildLight, HOURS } from "../src/engine/light.ts";
 import { equator, heaven, skyLight } from "../src/engine/heaven.ts";
-import { skyUniforms } from "../src/engine/sky.ts";
+import { skyPictures, skyUniforms } from "../src/engine/sky.ts";
 import { Matrix3, Vector3 } from "three";
 
 test("the sky keeps partial pictures hidden and restores the headset target", async (t) => {
   const original = globalThis.matchMedia;
   globalThis.matchMedia = () => ({ matches: true });
   t.after(() => { if (original) globalThis.matchMedia = original; else delete globalThis.matchMedia; });
-  const eyes = {}, gl = { FRAMEBUFFER_COMPLETE: 1, checkFramebufferStatus: () => 1 };
+  const eyes = {}, gl = {};
   let target = eyes, draws = 0;
   const renderer = {
-    xr: { enabled: true }, autoClear: true, getContext: () => gl,
+    xr: { enabled: true }, autoClear: true, info: { programs: [] }, getContext: () => gl,
     getRenderTarget: () => target, setRenderTarget: (to) => { target = to; },
     getActiveCubeFace: () => 0, getActiveMipmapLevel: () => 0,
     compileAsync: async () => {},
@@ -82,4 +82,17 @@ test("the light reaches each time of day, and shadows never cross the whole city
   assert.equal(turns, 2);
   assert.equal(u.uNight.value, 0);
   assert.ok(u.uSun.value.distanceTo(day) < 1e-6);
+});
+
+test("the sky asks once whether its pictures can be drawn, and believes the graphics chip over its extensions", () => {
+  for (const [has, answer, wanted, asks] of [[true, 1, true, 1], [true, 0, false, 1], [false, 1, false, 0]]) {
+    let asked = 0, target = null;
+    const gl = { FRAMEBUFFER: 0, FRAMEBUFFER_COMPLETE: 1, checkFramebufferStatus: () => { asked++; assert.ok(target); return answer; } };
+    const renderer = { extensions: { has: () => has }, getContext: () => gl, getRenderTarget: () => target, setRenderTarget: (to) => { target = to; } };
+    const sky = skyPictures();
+    assert.equal(sky.check(renderer), wanted);
+    assert.equal(sky.check(renderer), wanted);
+    assert.equal(asked, asks);
+    assert.equal(target, null);
+  }
 });

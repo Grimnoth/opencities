@@ -1,0 +1,88 @@
+{
+  "id": "w861198537",
+  "name": "Lloyds Bank",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 39.6,
+      "source": "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://datamap.gov.wales/layers/geonode:welsh_government_lidar_tile_catalogue_2020_2023",
+    "https://www.openstreetmap.org/way/861198537"
+  ],
+  "notes": "The levels and their heights are measured from the laser scan of November 2020. The height is that of the highest large roof, without lifts, plant or masts on it. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.475709,
+          -3.17275
+        ],
+        [
+          51.47606,
+          -3.173021
+        ],
+        [
+          51.476196,
+          -3.172567
+        ],
+        [
+          51.475959,
+          -3.172383
+        ],
+        [
+          51.475927,
+          -3.17249
+        ],
+        [
+          51.475813,
+          -3.172403
+        ]
+      ],
+      "top": 35.7,
+      "windows": "glass",
+      "wall": "#6c8798",
+      "roofColor": "#8d8f90"
+    },
+    {
+      "outline": [
+        [
+          51.475748,
+          -3.172713
+        ],
+        [
+          51.475854,
+          -3.172427
+        ],
+        [
+          51.475926,
+          -3.172483
+        ],
+        [
+          51.475958,
+          -3.172379
+        ],
+        [
+          51.476196,
+          -3.17258
+        ],
+        [
+          51.476056,
+          -3.173016
+        ],
+        [
+          51.475748,
+          -3.172777
+        ]
+      ],
+      "base": 35.7,
+      "top": 39.6,
+      "windows": "glass",
+      "wall": "#6c8798",
+      "roofColor": "#8d8f90"
+    }
+  ]
+}

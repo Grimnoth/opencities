@@ -1,0 +1,51 @@
+{
+ "id": "w76015282",
+ "name": "Serre",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6198052, 3.8530991],
+    [43.6197154, 3.8529937],
+    [43.6195762, 3.8532232],
+    [43.619666, 3.8533287]
+   ],
+   "top": 4,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6197175, 3.8530089],
+    [43.6195765, 3.8532396],
+    [43.619621, 3.8532912],
+    [43.619762, 3.8530606]
+   ],
+   "top": 4.5,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6196654, 3.8533425],
+    [43.6198064, 3.8531118],
+    [43.619762, 3.8530606],
+    [43.619621, 3.8532912]
+   ],
+   "top": 4.4,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

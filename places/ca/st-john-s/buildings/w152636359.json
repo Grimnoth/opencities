@@ -1,0 +1,155 @@
+{
+ "id": "w152636359",
+ "name": "Cape Spear Lighthouse",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 10.6,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+ ],
+ "notes": "The old lighthouse of 1836. Its walls, roof, lantern and dome were measured in Canada's laser scan, whose highest spot on the dome is 10.6 m above the ground. The colors are from the openly licensed photos listed in SOURCES.md, where the dome is striped red and white. Here it is red. The newer, taller tower beside it isn't a building on OpenStreetMap yet.",
+ "sections": [
+  {
+   "outline": [
+    [
+     47.519965,
+     -52.623492
+    ],
+    [
+     47.519914,
+     -52.623385
+    ],
+    [
+     47.519841,
+     -52.623462
+    ],
+    [
+     47.519891,
+     -52.623568
+    ]
+   ],
+   "top": 6.6,
+   "roof": "pointed",
+   "roofHeight": 1.9,
+   "wall": "#ecebe5",
+   "roofColor": "#77777a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.519911,
+     -52.623448
+    ],
+    [
+     47.519922,
+     -52.623465
+    ],
+    [
+     47.519922,
+     -52.623488
+    ],
+    [
+     47.519911,
+     -52.623505
+    ],
+    [
+     47.519895,
+     -52.623505
+    ],
+    [
+     47.519884,
+     -52.623488
+    ],
+    [
+     47.519884,
+     -52.623465
+    ],
+    [
+     47.519895,
+     -52.623448
+    ]
+   ],
+   "base": 5.6,
+   "top": 8,
+   "roof": "flat",
+   "wall": "#efeee9",
+   "roofColor": "#d9d8d2",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.519909,
+     -52.623455
+    ],
+    [
+     47.519917,
+     -52.623468
+    ],
+    [
+     47.519917,
+     -52.623486
+    ],
+    [
+     47.519909,
+     -52.623498
+    ],
+    [
+     47.519897,
+     -52.623498
+    ],
+    [
+     47.519888,
+     -52.623486
+    ],
+    [
+     47.519888,
+     -52.623468
+    ],
+    [
+     47.519897,
+     -52.623455
+    ]
+   ],
+   "base": 8,
+   "top": 10.6,
+   "roof": "dome",
+   "roofHeight": 1.7,
+   "wall": "#e9e7e0",
+   "roofColor": "#b3342d",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.51989,
+     -52.623438
+    ],
+    [
+     47.519895,
+     -52.623449
+    ],
+    [
+     47.519888,
+     -52.623457
+    ],
+    [
+     47.519882,
+     -52.623446
+    ]
+   ],
+   "base": 5.4,
+   "top": 9.6,
+   "roof": "flat",
+   "wall": "#96302c",
+   "roofColor": "#5d2422",
+   "windows": "none"
+  }
+ ]
+}

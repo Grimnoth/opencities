@@ -1,0 +1,7 @@
+# Sources for Linköping
+
+- **Ground heights** from [Markhöjdmodell](https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/) by Lantmäteriet, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), read through [Mapterhorn](https://mapterhorn.com/).
+- **Height of the cathedral,** 107 m, from [its own page](https://www.svenskakyrkan.se/linkoping/hur-stor-ar-domkyrkan).
+- **Landmarks** are drawn from OpenStreetMap, under the ODbL. Their proportions and colors are estimated from photos on Wikimedia Commons:
+  - The cathedral [from the northeast](https://commons.wikimedia.org/wiki/File:Lkpgdomkyrka-ne.jpg) and [the southeast](https://commons.wikimedia.org/wiki/File:Lkpgdomkyrka-se.jpg) (Lars Aronsson, CC SA 1.0), [its south side](https://commons.wikimedia.org/wiki/File:Southern_facade_of_Link%C3%B6ping_Cathedral_from_Domkyrkoparken_on_2013-08-06.jpg) and [its tower](https://commons.wikimedia.org/wiki/File:Tower_of_Link%C3%B6ping_Cathedral_from_the_southwest_on_2013-08-06.jpg) (Sandor Bordas, CC BY-SA 3.0), and [the tower from the north](https://commons.wikimedia.org/wiki/File:Link%C3%B6pings_domkyrka,_vy_fr%C3%A5n_norr,_2025d.jpg) (Bysmon, CC BY-SA 4.0).
+  - The castle [from the yard](https://commons.wikimedia.org/wiki/File:Link%C3%B6pings_slott.jpg) (Atlasgatan, CC BY-SA 3.0) and from outside, [one](https://commons.wikimedia.org/wiki/File:Link%C3%B6pings_slott,_Link%C3%B6ping,_2025a.jpg) and [two](https://commons.wikimedia.org/wiki/File:Link%C3%B6pings_slott,_Link%C3%B6ping,_2025b.jpg) (Bysmon, CC BY-SA 4.0).

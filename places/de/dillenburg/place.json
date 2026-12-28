@@ -1,0 +1,213 @@
+{
+  "id": "de/dillenburg",
+  "name": "Dillenburg",
+  "region": "Hesse",
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "Dillenburg",
+      "region": "黑森州"
+    },
+    "es": {
+      "name": "Dillenburg",
+      "region": "Hesse"
+    },
+    "fr": {
+      "name": "Dillenburg",
+      "region": "Hesse"
+    },
+    "ja": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "de": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "pt": {
+      "name": "Dillenburg",
+      "region": "Hesse"
+    },
+    "it": {
+      "name": "Dillenburg",
+      "region": "Assia"
+    },
+    "ko": {
+      "name": "Dillenburg",
+      "region": "헤센"
+    },
+    "hi": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "pl": {
+      "name": "Dillenburg",
+      "region": "Hesja"
+    },
+    "ru": {
+      "name": "Dillenburg",
+      "region": "Гессен"
+    },
+    "he": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "fi": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "ar": {
+      "name": "Dillenburg",
+      "region": "هسن"
+    },
+    "id": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "tr": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "vi": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "ne": {
+      "name": "Dillenburg",
+      "region": "Hessen"
+    },
+    "th": {
+      "name": "Dillenburg",
+      "region": "รัฐเฮ็สเซิน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.74,
+    8.288
+  ],
+  "reach": 4000,
+  "population": 23728,
+  "populationSource": "https://www.openstreetmap.org/relation/215966",
+  "qualifies": "Dillenburg has about 23,728 people.",
+  "osm": "relation/215966",
+  "wikidata": "Q517381",
+  "style": "dillenburg",
+  "maintainers": [
+    "dnsm"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "counts": {
+    "mapped": 11005,
+    "drawn": 11005,
+    "recorded": 10479,
+    "floors": 4,
+    "guessed": 522,
+    "sections": 19262,
+    "bridges": 194,
+    "trees": 133802,
+    "mappedTrees": 355518
+  },
+  "relief": 226,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), terrain model DGM1, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), 3D building models LoD2, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Heights of buildings that the map has no height for, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), surface model DOM1, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Positions and heights of trees, and heights of bridges"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), aerial photo DOP20, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Useibert (photo)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Dillenburg_Forstdenkmal.JPG",
+      "used": "Photo that guided the shape of Forstdenkmal"
+    },
+    {
+      "name": "Muck (photo)",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Bismarcktempel_(Dillenburg)-01.jpg",
+      "used": "Photo that guided the shape of Bismarcktempel"
+    }
+  ],
+  "view": {
+    "at": [
+      50.7386,
+      8.2862
+    ],
+    "facing": 300,
+    "distance": 520,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w26166672",
+      "name": "Wilhelmsturm",
+      "names": {
+        "fr": "Wilhelmsturm",
+        "de": "Wilhelmsturm",
+        "ru": "Башня Вильгельмстурм"
+      }
+    },
+    {
+      "id": "w209860406",
+      "name": "Dillenburg Town Church",
+      "names": {
+        "fr": "Église évangélique de Dillenburg",
+        "de": "Evangelische Stadtkirche Dillenburg",
+        "hi": "इवांजेलिशे श्टाटकिर्शे",
+        "ru": "Протестантская городская церковь в Дилленбурге"
+      }
+    },
+    {
+      "id": "w786147713",
+      "name": "Old Town Hall",
+      "names": {
+        "de": "Altes Rathaus"
+      }
+    },
+    {
+      "id": "w27232015",
+      "name": "Villa Grün",
+      "names": {
+        "de": "Villa Grün"
+      }
+    },
+    {
+      "id": "w98492122",
+      "name": "Orangery",
+      "names": {
+        "de": "Orangerie"
+      }
+    }
+  ]
+}

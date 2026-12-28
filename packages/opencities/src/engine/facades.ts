@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { FACADE } from "./shaders.ts";
+import { FACADE, type Look } from "./shaders.ts";
 
 /** Turns a flat list of half meters into points in meters. */
 export const pairs = (flat: number[]) => {
@@ -10,6 +10,16 @@ export const pairs = (flat: number[]) => {
 
 /** Meters between windows on each kind of facade. */
 export const BAY = [3.4, 1.9, 4.2, 2.8, 3, 3];
+/** Keep one spacing around the whole building. Towers and contributed shapes keep their original bays. */
+export function bayOf(facade: number, kind: number, height: number, seed: number, front?: Look["front"]) {
+  if (facade !== FACADE.punched || kind === 3 || height >= 40) return BAY[facade];
+  const local = Math.min(1, (40 - height) / 16);
+  return BAY[facade] + local * ((front?.bay ?? BAY[facade]) - BAY[facade] + (seed % 1 - 0.5) * 0.5);
+}
+
+export function frontOf({ front }: Look) {
+  return { value: front ? [front.inset, front.sill, front.frame, front.brick] : [0.27, 0.28, 0.12, 1.65] };
+}
 /** Picks a likely facade. Towers are mostly glass or tall piers, small buildings mostly separate windows. */
 export function facadeOf(height: number, roll: number, share = 1) {
   const [glass, piers, ribbon] = height > 60 ? [0.42, 0.74, 0.9] : height > 18 ? [0.14, 0.32, 0.55] : [0.03, 0.08, 0.2];

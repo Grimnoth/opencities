@@ -1,0 +1,72 @@
+{
+ "id": "w76014534",
+ "name": "Bâtiment 31 - UMR Iate",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 5.4,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6193381, 3.8536574],
+    [43.6193246, 3.8536388],
+    [43.6192573, 3.8537381],
+    [43.6192842, 3.8537691],
+    [43.6192618, 3.8538001],
+    [43.6192393, 3.8537753],
+    [43.6191585, 3.8538993],
+    [43.6192483, 3.8540048],
+    [43.6193246, 3.8538807],
+    [43.6192977, 3.8538497],
+    [43.6193202, 3.8538187],
+    [43.6193471, 3.8538497],
+    [43.61941, 3.8537505],
+    [43.6193741, 3.8537008]
+   ],
+   "top": 4.1,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6191548, 3.8539084],
+    [43.6192418, 3.854016],
+    [43.6193237, 3.8538907],
+    [43.6192367, 3.853783]
+   ],
+   "top": 5.4,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6194159, 3.8537475],
+    [43.6193293, 3.8536404],
+    [43.6192555, 3.8537534],
+    [43.619342, 3.8538605]
+   ],
+   "top": 5.4,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6192555, 3.8538063],
+    [43.6193068, 3.8538698],
+    [43.6193263, 3.8538411],
+    [43.6192751, 3.8537777]
+   ],
+   "top": 4.5,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

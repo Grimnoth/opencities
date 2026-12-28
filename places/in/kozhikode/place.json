@@ -1,0 +1,254 @@
+{
+  "id": "in/kozhikode",
+  "name": "Kozhikode",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "科泽科德",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Calicut",
+      "region": "Kerala"
+    },
+    "ja": {
+      "name": "コーリコード",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Calecute",
+      "region": "Kerala"
+    },
+    "it": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "코지코드",
+      "region": "케랄라주"
+    },
+    "hi": {
+      "name": "कोष़िक्कोड",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Кожикоде",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "קוזי'קוד",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "قاليقوط",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Kozhikode",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "कोझिकोड",
+      "region": "केरल"
+    },
+    "th": {
+      "name": "โคชิโคด",
+      "region": "รัฐเกรละ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    11.262,
+    75.782
+  ],
+  "reach": 6000,
+  "population": 431560,
+  "populationSource": "https://www.openstreetmap.org/node/1348192542",
+  "qualifies": "Kozhikode has about 431,560 people.",
+  "osm": "node/1348192542",
+  "wikidata": "Q28729",
+  "style": "kozhikode",
+  "maintainers": [
+    "eskrishnaram-ai"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 6842,
+    "drawn": 6842,
+    "recorded": 26,
+    "floors": 133,
+    "guessed": 6683,
+    "sections": 107,
+    "bridges": 167,
+    "trees": 60018,
+    "mappedTrees": 18,
+    "joined": 149242,
+    "blocks": 90583,
+    "canopy": 631319
+  },
+  "relief": 41,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      11.24515,
+      75.7765
+    ],
+    "facing": 322,
+    "distance": 165,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      11.24518,
+      75.77645
+    ],
+    "facing": 335
+  },
+  "landmarks": [
+    {
+      "id": "w362581916",
+      "name": "Mishkal Mosque",
+      "wikidata": "Q6875570",
+      "names": {
+        "hi": "मिशकाल मस्जिद",
+        "ar": "مسجد مشكال"
+      }
+    },
+    {
+      "id": "w799277151",
+      "name": "Tali Maha Shiva Temple",
+      "wikidata": "Q13112426",
+      "names": {}
+    },
+    {
+      "id": "w804376215",
+      "name": "Kozhikode Lighthouse",
+      "wikidata": "Q18126954",
+      "names": {}
+    },
+    {
+      "id": "w1335581703",
+      "name": "Mother of God Cathedral",
+      "wikidata": "Q131310679",
+      "names": {
+        "ja": "神の母大聖堂",
+        "id": "Katedral Calicut"
+      }
+    },
+    {
+      "id": "w798844442",
+      "name": "Pazhassi Raja Archaeological Museum",
+      "wikidata": "Q4163676",
+      "names": {
+        "es": "Museo arqueológico Pazhassi Raja",
+        "hi": "पजहस्सी राजा पुरातत्व संग्रहालय"
+      }
+    }
+  ],
+  "private": [
+    "w341385868",
+    "w390463406",
+    "w516380601",
+    "w516380604",
+    "w699024687",
+    "w753465853",
+    "w753468198",
+    "w753471870",
+    "w753486945",
+    "w792842499",
+    "w797204149",
+    "w798615966",
+    "w798615970",
+    "w798621562",
+    "w798621564",
+    "w798621565",
+    "w799022675",
+    "w799819795",
+    "w801664487",
+    "w802992947",
+    "w802995818",
+    "w803696783",
+    "w803758853",
+    "w804517837",
+    "w804517838",
+    "w804929146",
+    "w824531705",
+    "w824531712",
+    "w893156032",
+    "w893156034",
+    "w893156038",
+    "w894897648",
+    "w894948801",
+    "w938379086",
+    "w1026102031",
+    "w1028576272",
+    "w1116574374",
+    "w1116575159",
+    "w1252806650"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted along the OpenStreetMap shoreline"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "eskrishnaram-ai",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kozhikode.mjs",
+      "used": "Shapes of six historic landmarks"
+    }
+  ]
+}

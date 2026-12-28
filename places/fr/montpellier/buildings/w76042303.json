@@ -1,0 +1,40 @@
+{
+ "id": "w76042303",
+ "name": "Bâtiment 3",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6356829, 3.8394335],
+    [43.6355526, 3.839787],
+    [43.6360826, 3.840153],
+    [43.6362129, 3.8398057]
+   ],
+   "top": 4.5,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6362119, 3.8398044],
+    [43.6356838, 3.8394331],
+    [43.6355538, 3.8397837],
+    [43.6360819, 3.840155]
+   ],
+   "top": 4.9,
+   "wall": "#d6d8d8",
+   "windows": "separate"
+  }
+ ]
+}

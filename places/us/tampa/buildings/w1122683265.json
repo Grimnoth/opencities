@@ -1,0 +1,133 @@
+{
+  "id": "w1122683265",
+  "name": "Cora",
+  "by": "unbowedgod",
+  "notes": "The 2007 grid predates this tower. The reported structural height is about 283 ft. The envelope and materials are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122683265/full.json",
+    "https://floridayimby.com/2021/04/a-breakdown-of-phase-1-at-water-street-tampa-residential-buildings.html",
+    "https://www.waterstreettampa.com/live",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9444908,
+          -82.4498335
+        ],
+        [
+          27.9445148,
+          -82.4498756
+        ],
+        [
+          27.9446956,
+          -82.4498794
+        ],
+        [
+          27.9447177,
+          -82.4498168
+        ],
+        [
+          27.9449168,
+          -82.449819
+        ],
+        [
+          27.9449156,
+          -82.4502263
+        ],
+        [
+          27.9443286,
+          -82.4502347
+        ],
+        [
+          27.9443267,
+          -82.4498741
+        ],
+        [
+          27.9443423,
+          -82.4498301
+        ]
+      ],
+      "top": 22.0,
+      "wall": "#c7bda8",
+      "windows": "bands",
+      "roofColor": "#aaa79d"
+    },
+    {
+      "outline": [
+        [
+          27.94432878,
+          -82.45022732
+        ],
+        [
+          27.94432878,
+          -82.45002393
+        ],
+        [
+          27.94491538,
+          -82.45002393
+        ],
+        [
+          27.94491538,
+          -82.45022732
+        ]
+      ],
+      "top": 86.3,
+      "wall": "#ded8c9",
+      "windows": "separate",
+      "roofColor": "#afada8",
+      "base": 22.0
+    },
+    {
+      "outline": [
+        [
+          27.94432878,
+          -82.45002393
+        ],
+        [
+          27.94432878,
+          -82.44983173
+        ],
+        [
+          27.94452641,
+          -82.44983173
+        ],
+        [
+          27.94452641,
+          -82.45002393
+        ]
+      ],
+      "top": 86.3,
+      "wall": "#ddd8ce",
+      "windows": "separate",
+      "roofColor": "#afada8",
+      "base": 22.0
+    },
+    {
+      "outline": [
+        [
+          27.94471506,
+          -82.45002393
+        ],
+        [
+          27.94471506,
+          -82.44983173
+        ],
+        [
+          27.94491268,
+          -82.44983173
+        ],
+        [
+          27.94491268,
+          -82.45002393
+        ]
+      ],
+      "top": 86.3,
+      "wall": "#ddd8ce",
+      "windows": "separate",
+      "roofColor": "#afada8",
+      "base": 22.0
+    }
+  ]
+}

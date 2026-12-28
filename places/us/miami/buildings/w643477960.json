@@ -1,0 +1,70 @@
+{
+  "id": "w643477960",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/643477960/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured dense Coconut Grove live-oak canopy (17.0 m scene height) overhanging this 83 square meter residential structure. Estimated roof height and neutral colors. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7408917,
+          -80.2265744
+        ],
+        [
+          25.7408018,
+          -80.2265707
+        ],
+        [
+          25.7408054,
+          -80.2264639
+        ],
+        [
+          25.7407592,
+          -80.2264621
+        ],
+        [
+          25.7407583,
+          -80.2264878
+        ],
+        [
+          25.7407448,
+          -80.2264873
+        ],
+        [
+          25.7407387,
+          -80.2266676
+        ],
+        [
+          25.74076,
+          -80.2266685
+        ],
+        [
+          25.7407594,
+          -80.2266856
+        ],
+        [
+          25.7407828,
+          -80.2266866
+        ],
+        [
+          25.7407805,
+          -80.2267531
+        ],
+        [
+          25.7408855,
+          -80.2267574
+        ]
+      ],
+      "top": 7,
+      "wall": "#d8d2c6",
+      "roofColor": "#9c9b97",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.9
+    }
+  ]
+}

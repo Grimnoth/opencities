@@ -1,0 +1,144 @@
+{
+  "id": "ee/tallinn",
+  "name": "Tallinn",
+  "region": "Harju County",
+  "country": "Estonia",
+  "names": {
+    "zh": {
+      "name": "塔林",
+      "region": null
+    },
+    "es": {
+      "name": "Tallin",
+      "region": null
+    },
+    "fr": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "ja": {
+      "name": "タリン",
+      "region": null
+    },
+    "de": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "pt": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "it": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "ko": {
+      "name": "탈린",
+      "region": null
+    },
+    "hi": {
+      "name": "ताल्लिन",
+      "region": null
+    },
+    "pl": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "ru": {
+      "name": "Таллинн",
+      "region": null
+    },
+    "he": {
+      "name": "טאלין",
+      "region": null
+    },
+    "fi": {
+      "name": "Tallinna",
+      "region": null
+    },
+    "ar": {
+      "name": "تالين",
+      "region": null
+    },
+    "id": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "tr": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "vi": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "ne": {
+      "name": "Tallinn",
+      "region": null
+    },
+    "th": {
+      "name": "ทาลลินน์",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    59.43724,
+    24.75727
+  ],
+  "reach": 6000,
+  "population": 443623,
+  "populationSource": "https://www.openstreetmap.org/relation/2164745",
+  "qualifies": "Tallinn has about 443,623 people.",
+  "osm": "relation/2164745",
+  "wikidata": "Q1770",
+  "style": "prague",
+  "maintainers": [
+    "dzienisz"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 33966,
+    "drawn": 26000,
+    "recorded": 21412,
+    "floors": 1015,
+    "guessed": 3573,
+    "sections": 8234,
+    "bridges": 148,
+    "trees": 85829,
+    "mappedTrees": 35831
+  },
+  "relief": 63,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      59.4372,
+      24.744
+    ],
+    "facing": 300,
+    "distance": 650,
+    "rise": 0.22
+  },
+  "landmarks": [
+    {"id":"r4061219","name":"Tallinn Town Hall","wikidata":"Q904057","names":{"zh":"塔林市政厅","es":"Ayuntamiento de Tallin","fr":"Hôtel de ville de Tallinn","de":"Tallinner Rathaus","it":"Municipio di Tallinn","ko":"탈린 시청사","pl":"Ratusz w Tallinnie","ru":"Таллинская ратуша","he":"בניין עיריית טאלין","fi":"Tallinnan raatihuone","tr":"Tallinn Belediye Binası"}},
+    {"id":"w26899255","name":"Alexander Nevsky Cathedral","wikidata":"Q568214","names":{"zh":"塔林亚历山大·涅夫斯基主教座堂","es":"Catedral de Alejandro Nevski de Tallin","fr":"Cathédrale Alexandre-Nevski","ja":"アレクサンドル・ネフスキー大聖堂","de":"Alexander-Newski-Kathedrale","pt":"Catedral de Alexandre Nevsky","it":"Cattedrale di Aleksandr Nevskij","pl":"Sobór św. Aleksandra Newskiego","ru":"Александро-Невский собор","he":"קתדרלת אלכסנדר נבסקי","fi":"Aleksanteri Nevskin katedraali","id":"Katedral Aleksander Nevski, Tallinn","tr":"Aleksandr Nevski Katedrali","vi":"Nhà thờ chính tòa Alexander Nevsky, Tallinn","th":"อาสนวิหารอะเลคซันดร์ เนฟสกี"}},
+    {"id":"w26889368","name":"St Olaf's Church","wikidata":"Q834511","names":{"zh":"圣奥拉夫教堂","es":"Iglesia de San Olaf","fr":"Saint-Olaf","ja":"聖オーラフ教会","de":"Olaikirche","pt":"Igreja de São Olavo","it":"Chiesa di Sant'Olav","ko":"성 올라프 교회","hi":"सेंट ओलाफ़ चर्च","pl":"Kościół św. Olafa w Tallinnie","ru":"Церковь Святого Олафа","he":"כנסיית אולף הקדוש","fi":"Olevisten kirkko","id":"Gereja Santo Olaf, Tallinn","tr":"Aziz Olaf Kilisesi"}},
+    {"id":"r3502552","name":"Toompea Castle","wikidata":"Q859010","names":{"zh":"座堂山城堡","es":"Castillo de Toompea","fr":"Château de Toompea","ja":"トームペア城","de":"Tallinner Schloss","pt":"Castelo de Toompea","it":"Castello di Toompea","ko":"톰페아성","pl":"Zamek Toompea","ru":"Замок Тоомпеа","he":"טירת טומפאה","fi":"Toompean linna","id":"Kastil Toompea","tr":"Toompea Kalesi"}},
+    {"id":"w8073278","name":"Kadriorg Palace","wikidata":"Q7722735","names":{"zh":"卡德里奥宫","es":"Palacio Kadriorg","fr":"Château de Kadriorg","ja":"カドリオルグ宮殿","de":"Schloss Katharinental","pt":"Palácio Kadriorg","it":"Palazzo Kadriorg","ko":"카드리오르그궁","pl":"Pałac Kadriorg","ru":"Кадриорг","fi":"Kadriorgin palatsi","id":"Istana Kadriorg","tr":"Kadriorg Sarayı","vi":"Cung điện Kadriorg"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

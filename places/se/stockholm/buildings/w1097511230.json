@@ -1,0 +1,92 @@
+{
+ "id": "w1097511230",
+ "name": "House by Stora Hoparegränd",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511230",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3247088,
+     18.0745319
+    ],
+    [
+     59.3247088,
+     18.0744262
+    ],
+    [
+     59.3247133,
+     18.0744086
+    ],
+    [
+     59.3246594,
+     18.074391
+    ],
+    [
+     59.3246549,
+     18.0745319
+    ]
+   ],
+   "top": 8.5,
+   "roof": "gable",
+   "roofHeight": 2,
+   "wall": "#e8e8e8",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3246598,
+     18.0743914
+    ],
+    [
+     59.3246563,
+     18.074391
+    ],
+    [
+     59.3246519,
+     18.0745311
+    ],
+    [
+     59.3246554,
+     18.0745316
+    ]
+   ],
+   "base": 5.95,
+   "top": 6.48,
+   "wall": "#e6e1d7",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3246843,
+     18.0744696
+    ],
+    [
+     59.3246768,
+     18.0744686
+    ],
+    [
+     59.324676,
+     18.074495
+    ],
+    [
+     59.3246835,
+     18.0744959
+    ]
+   ],
+   "base": 7.3,
+   "top": 9.6,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

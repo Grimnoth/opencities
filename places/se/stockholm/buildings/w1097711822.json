@@ -1,0 +1,121 @@
+{
+ "id": "w1097711822",
+ "name": "Didrik Ficks Gränd 5",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711822",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3247492,
+     18.0689763
+    ],
+    [
+     59.3247807,
+     18.0689323
+    ],
+    [
+     59.3247582,
+     18.0688618
+    ],
+    [
+     59.3247313,
+     18.0688002
+    ],
+    [
+     59.3246998,
+     18.068853
+    ],
+    [
+     59.3247088,
+     18.0688794
+    ]
+   ],
+   "top": 16.2,
+   "roof": "gable",
+   "roofHeight": 2.2,
+   "wall": "#e8e8e8",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3247802,
+     18.0689324
+    ],
+    [
+     59.3247832,
+     18.0689288
+    ],
+    [
+     59.3247592,
+     18.0688536
+    ],
+    [
+     59.3247562,
+     18.0688572
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6e1d7",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247599,
+     18.068867
+    ],
+    [
+     59.3247625,
+     18.0688625
+    ],
+    [
+     59.3247337,
+     18.0687966
+    ],
+    [
+     59.324731,
+     18.068801
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#e6e1d7",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3247502,
+     18.0688763
+    ],
+    [
+     59.3247443,
+     18.0688857
+    ],
+    [
+     59.3247529,
+     18.0689061
+    ],
+    [
+     59.3247587,
+     18.0688968
+    ]
+   ],
+   "base": 14.88,
+   "top": 17.3,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  }
+ ]
+}

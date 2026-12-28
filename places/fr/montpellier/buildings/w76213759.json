@@ -1,0 +1,51 @@
+{
+ "id": "w76213759",
+ "name": "Animalerie",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6371921, 3.8499355],
+    [43.6371202, 3.8497742],
+    [43.6369944, 3.8498859],
+    [43.6370708, 3.8500472]
+   ],
+   "top": 3.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6371386, 3.8499819],
+    [43.6370661, 3.8498256],
+    [43.6369957, 3.8498875],
+    [43.6370682, 3.8500439]
+   ],
+   "top": 3.8,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6371938, 3.8499334],
+    [43.6371213, 3.849777],
+    [43.6370661, 3.8498256],
+    [43.6371386, 3.8499819]
+   ],
+   "top": 3.7,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

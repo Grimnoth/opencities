@@ -1,0 +1,20 @@
+{
+  "id": "w488848937",
+  "name": "The Treasury (Al-Khazneh)",
+  "by": "balwahidi",
+  "facts": {
+    "height": {
+      "value": 39.5,
+      "source": "https://visitpetra.jo/en/Location/2",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/488848937",
+    "https://visitpetra.jo/en/Location/2",
+    "https://commons.wikimedia.org/wiki/File:Al_khazneh.jpg",
+    "https://universes.art/en/art-destinations/jordan/petra/al-khazneh",
+    "https://commons.wikimedia.org/wiki/File:Al_Khazneh_02.jpg"
+  ],
+  "notes": "The facade is 25 m wide, wider than the mapped chamber. Visit Petra gives its height as 39.5 m. The cliff, stepped approach, column profiles and relief depths are estimated."
+}

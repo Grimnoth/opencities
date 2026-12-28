@@ -1,0 +1,13 @@
+{
+  "id": "r12715128",
+  "name": "Faisal Mosque",
+  "by": "MoNav26",
+  "facts": {
+    "height": {
+      "value": 90,
+      "source": "https://en.wikipedia.org/wiki/Faisal_Mosque",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "Keeps OpenStreetMap's 25-part geometry (four 90 m minarets and eight-sided tent hall); updates the building height fact from the mapped 8 m podium height to the 90 m minarets."
+}

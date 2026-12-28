@@ -1,0 +1,43 @@
+{
+  "id": "w1548945602",
+  "name": "Palm Beach Mitsubishi",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1548945602/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_PROPERTY_USE_PAPA/FeatureServer/14?f=json"
+  ],
+  "notes": "Estimated 6.5 m height for this one-story auto dealership built after the 2019 scan, replacing a 26.5 m unmeasured area fallback.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.6891545,
+          -80.0743008
+        ],
+        [
+          26.6891511,
+          -80.073884
+        ],
+        [
+          26.6891154,
+          -80.0738853
+        ],
+        [
+          26.6891166,
+          -80.0737593
+        ],
+        [
+          26.6889036,
+          -80.073753
+        ],
+        [
+          26.6889092,
+          -80.0742971
+        ]
+      ],
+      "top": 6.5
+    }
+  ]
+}

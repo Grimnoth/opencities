@@ -1,0 +1,270 @@
+{
+ "id": "w217859580",
+ "name": "South Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 28.6,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/217859580"
+ ],
+ "notes": "One part of Hillsborough Stadium, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4112232,
+     -1.5017007
+    ],
+    [
+     53.4109518,
+     -1.4999738
+    ],
+    [
+     53.4105922,
+     -1.5001329
+    ],
+    [
+     53.4108636,
+     -1.5018597
+    ]
+   ],
+   "top": 22,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 20,
+   "slopeToward": 15
+  },
+  {
+   "outline": [
+    [
+     53.4108636,
+     -1.5018597
+    ],
+    [
+     53.4105922,
+     -1.5001329
+    ],
+    [
+     53.4105662,
+     -1.5001444
+    ],
+    [
+     53.4108376,
+     -1.5018713
+    ]
+   ],
+   "top": 25.3,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4112354,
+     -1.5016953
+    ],
+    [
+     53.410964,
+     -1.4999684
+    ],
+    [
+     53.4108233,
+     -1.5000307
+    ],
+    [
+     53.4110947,
+     -1.5017575
+    ]
+   ],
+   "base": 18,
+   "top": 29.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 10.6,
+   "slopeToward": 15
+  },
+  {
+   "outline": [
+    [
+     53.4110947,
+     -1.5017575
+    ],
+    [
+     53.4108233,
+     -1.5000307
+    ],
+    [
+     53.4105662,
+     -1.5001444
+    ],
+    [
+     53.4108376,
+     -1.5018713
+    ]
+   ],
+   "base": 25.3,
+   "top": 29.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 3.3,
+   "slopeToward": 195
+  },
+  {
+   "outline": [
+    [
+     53.4107484,
+     -1.5018125
+    ],
+    [
+     53.4107258,
+     -1.5016682
+    ],
+    [
+     53.4108005,
+     -1.5016352
+    ],
+    [
+     53.4108231,
+     -1.5017795
+    ]
+   ],
+   "top": 24.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4105293,
+     -1.5004179
+    ],
+    [
+     53.410507,
+     -1.5002765
+    ],
+    [
+     53.4105817,
+     -1.5002435
+    ],
+    [
+     53.410604,
+     -1.5003849
+    ]
+   ],
+   "top": 24.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.410654,
+     -1.5012355
+    ],
+    [
+     53.4106036,
+     -1.5009149
+    ],
+    [
+     53.4106818,
+     -1.5008803
+    ],
+    [
+     53.4107322,
+     -1.5012009
+    ]
+   ],
+   "top": 26.2,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4106324,
+     -1.5013698
+    ],
+    [
+     53.4106141,
+     -1.5012532
+    ],
+    [
+     53.4107322,
+     -1.5012009
+    ],
+    [
+     53.4107505,
+     -1.5013175
+    ]
+   ],
+   "top": 4.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4105637,
+     -1.5009326
+    ],
+    [
+     53.4105385,
+     -1.5007723
+    ],
+    [
+     53.4106566,
+     -1.50072
+    ],
+    [
+     53.4106818,
+     -1.5008803
+    ]
+   ],
+   "top": 4.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4106141,
+     -1.5012532
+    ],
+    [
+     53.4105637,
+     -1.5009326
+    ],
+    [
+     53.4106036,
+     -1.5009149
+    ],
+    [
+     53.410654,
+     -1.5012355
+    ]
+   ],
+   "top": 4.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  }
+ ]
+}

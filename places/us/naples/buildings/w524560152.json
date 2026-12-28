@@ -1,0 +1,14 @@
+{
+  "id": "w524560152",
+  "name": "Small structure",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524560152/full.json",
+    "https://www.fisheries.noaa.gov/inport/item/59066",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.7621527%2C26.1444356%2C-81.7614723%2C26.1450464&bboxSR=4326&imageSR=4326&size=384%2C384&adjustAspectRatio=false&format=jpg&compressionQuality=92&interpolation=RSP_BilinearInterpolation&f=image"
+  ],
+  "notes": "Survey B reads 14.0 m here. A crown crosses the footprint beside straight overhead returns and low neighboring roofs. Height is estimated from the footprint and nearby low roofs, not measured.",
+  "sections": [
+    {"outline": [[26.1447163, -81.7617875], [26.1447657, -81.7617875], [26.1447657, -81.7618375], [26.1447163, -81.7618375]], "top": 3.4, "windows": "none"}
+  ]
+}

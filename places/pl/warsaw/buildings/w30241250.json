@@ -1,0 +1,22 @@
+{
+  "id": "w30241250",
+  "name": "Church of the Holiest Saviour",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 76,
+      "source": "https://api.openstreetmap.org/api/0.6/way/1315215914/full.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/30241250",
+    "https://www.openstreetmap.org/way/1315793432",
+    "https://www.openstreetmap.org/way/1315215914",
+    "https://www.openstreetmap.org/way/1315215915",
+    "https://www.openstreetmap.org/way/923043133",
+    "https://commons.wikimedia.org/wiki/File:Warszawa,_Ko%C5%9Bci%C3%B3%C5%82_Naj%C5%9Bwi%C4%99tszego_Zbawiciela_-_fotopolska.eu_(310289).jpg",
+    "https://parafiazbawiciela.org/historia/"
+  ],
+  "notes": "The shape on the map is the 3D model in models/. It stands in for a simpler shape by dzienisz, made from OpenStreetMap building parts and a photo, whose facts and sources are kept here. The 76 m is the height OpenStreetMap volunteers gave the towers, not a laser scan."
+}

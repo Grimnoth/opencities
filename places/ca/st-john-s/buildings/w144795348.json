@@ -1,0 +1,173 @@
+{
+ "id": "w144795348",
+ "name": "St. Patrick's",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 47,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=2164"
+ ],
+ "notes": "The hall, its lower sides, the tower and the spire were measured in Canada's laser scan, whose highest spot on the spire is 47 m above the ground. The provincial heritage register gives the spire alone 19 m, which fits. The map gives 60 m for the whole church, which drew it as one block that tall. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     47.55358,
+     -52.716471
+    ],
+    [
+     47.553853,
+     -52.717033
+    ],
+    [
+     47.55375,
+     -52.717142
+    ],
+    [
+     47.553478,
+     -52.716579
+    ]
+   ],
+   "top": 10.5,
+   "roof": "flat",
+   "wall": "#8d8a82",
+   "roofColor": "#4f5357",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.55358,
+     -52.716471
+    ],
+    [
+     47.553853,
+     -52.717033
+    ],
+    [
+     47.55375,
+     -52.717142
+    ],
+    [
+     47.553478,
+     -52.716579
+    ]
+   ],
+   "base": 10.5,
+   "top": 24.5,
+   "roof": "gable",
+   "roofHeight": 14,
+   "wall": "#8d8a82",
+   "roofColor": "#4f5357",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.55362,
+     -52.716461
+    ],
+    [
+     47.553882,
+     -52.717002
+    ],
+    [
+     47.553853,
+     -52.717033
+    ],
+    [
+     47.553591,
+     -52.716492
+    ]
+   ],
+   "top": 9.5,
+   "roof": "flat",
+   "wall": "#8d8a82",
+   "roofColor": "#4f5357",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.553525,
+     -52.716677
+    ],
+    [
+     47.55375,
+     -52.717142
+    ],
+    [
+     47.553721,
+     -52.717173
+    ],
+    [
+     47.553496,
+     -52.716708
+    ]
+   ],
+   "top": 9.5,
+   "roof": "flat",
+   "wall": "#8d8a82",
+   "roofColor": "#4f5357",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     47.5535,
+     -52.716556
+    ],
+    [
+     47.553544,
+     -52.716648
+    ],
+    [
+     47.553482,
+     -52.716714
+    ],
+    [
+     47.553438,
+     -52.716622
+    ]
+   ],
+   "top": 28,
+   "roof": "flat",
+   "wall": "#8d8a82",
+   "roofColor": "#4f5357",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     47.553499,
+     -52.716564
+    ],
+    [
+     47.553539,
+     -52.716647
+    ],
+    [
+     47.553483,
+     -52.716707
+    ],
+    [
+     47.553443,
+     -52.716623
+    ]
+   ],
+   "base": 28,
+   "top": 47,
+   "roof": "pointed",
+   "roofHeight": 19,
+   "wall": "#8d8a82",
+   "roofColor": "#4f5357",
+   "windows": "none"
+  }
+ ]
+}

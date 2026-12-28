@@ -1,0 +1,169 @@
+{
+  "id": "fr/rennes",
+  "name": "Rennes",
+  "region": "Brittany",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "雷恩",
+      "region": "布列塔尼"
+    },
+    "es": {
+      "name": "Rennes",
+      "region": "Bretaña"
+    },
+    "fr": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "ja": {
+      "name": "レンヌ",
+      "region": "ブルターニュ地域圏"
+    },
+    "de": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "pt": {
+      "name": "Rennes",
+      "region": "Bretanha"
+    },
+    "it": {
+      "name": "Rennes",
+      "region": "Bretagna"
+    },
+    "ko": {
+      "name": "렌",
+      "region": "Bretagne"
+    },
+    "hi": {
+      "name": "रेन्नेस",
+      "region": "Bretagne"
+    },
+    "pl": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "ru": {
+      "name": "Ренн",
+      "region": "Бретань"
+    },
+    "he": {
+      "name": "רן",
+      "region": "Bretagne"
+    },
+    "fi": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "ar": {
+      "name": "رين",
+      "region": "بروتاني"
+    },
+    "id": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "tr": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "vi": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "ne": {
+      "name": "Rennes",
+      "region": "Bretagne"
+    },
+    "th": {
+      "name": "แรน",
+      "region": "Bretagne"
+    }
+  },
+  "kind": "city",
+  "center": [
+    48.11134,
+    -1.68002
+  ],
+  "reach": 6000,
+  "population": 225081,
+  "populationSource": "https://www.openstreetmap.org/relation/54517",
+  "qualifies": "Rennes has about 225,081 people.",
+  "osm": "relation/54517",
+  "wikidata": "Q647",
+  "style": "city",
+  "maintainers": [
+    "GuillaumeASSIER"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 60230,
+    "drawn": 44200,
+    "recorded": 42671,
+    "floors": 89,
+    "guessed": 1440,
+    "sections": 15316,
+    "bridges": 705,
+    "trees": 100000,
+    "mappedTrees": 50677,
+    "canopy": 236714
+  },
+  "relief": 47,
+  "built": "2026-12-27",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      48.11282,
+      -1.67781
+    ],
+    "facing": 0,
+    "distance": 400,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      48.1123,
+      -1.6778
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {"id":"r4027","name":"Parlement de Bretagne","names":{"zh":"布列塔尼议会宫","es":"Palacio del Parlamento de Bretaña","fr":"Palais du parlement de Bretagne","pt":"Palácio do Parlamento da Bretanha","it":"Palazzo del Parlamento di Bretagna","ru":"Дворец парламента Бретани"}},
+    {"id":"w30447530","name":"Cathédrale Saint-Pierre","names":{"zh":"雷恩主教座堂","es":"Catedral de San Pedro","fr":"Cathédrale Saint-Pierre de Rennes","ja":"レンヌ大聖堂","de":"Kathedrale von Rennes","it":"Cattedrale di Rennes","pl":"Archikatedra św. Piotra w Rennes","id":"Katedral Rennes","tr":"Rennes Katedrali","th":"มหาวิหารแรน"}},
+    {"id":"w888507995","name":"Couvent des Jacobins","names":{"fr":"Couvent des Jacobins"},"wikidata":"Q3001720"},
+    {"id":"w19609638","name":"Palais du Commerce","names":{"zh":"商业宫","es":"Palais du Commerce","fr":"Palais du Commerce"},"wikidata":"Q3361161"},
+    {"id":"w19609637","name":"Opéra de Rennes","names":{"zh":"雷恩歌剧院","fr":"Opéra de Rennes","ja":"レンヌ歌劇場","de":"Opéra de Rennes"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

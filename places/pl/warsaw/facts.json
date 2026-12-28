@@ -115,7 +115,7 @@
 "w26174597":{"name":"Bazylika pw. Najświętszego Serca Jezusowego","use":"church","wikidata":"Q9167706"},
 "w26174598":{"name":"Plebania","height":14.7,"use":"presbytery"},
 "w26174603":{"name":"Caritas Diecezji Warszawsko-Praskiej","height":21.1,"use":"commercial"},
-"w26174631":{"name":"Cerkiew metropolitalna Świętej Równej Apostołom Marii Magdaleny","use":"church","wikidata":"Q651018"},
+"w26174631":{"name":"Cathedral of St. Mary Magdalene","use":"church","wikidata":"Q651018"},
 "w26222812":{"name":"Volkswagen Cichy-Zasada","height":6.9,"use":"retail"},
 "w27089132":{"name":"Centrum Zdrowia Woli i Śródmieścia","height":15,"use":"doctors"},
 "w27334358":{"name":"Autolacks-Service","height":4,"use":"retail","website":"https://moto-market.waw.pl/pol-lack/"},
@@ -709,7 +709,7 @@
 "w80428482":{"name":"Szpitalny Oddział Ratunkowy","height":22.9,"use":"hospital"},
 "w80428485":{"name":"Lidl","height":8,"use":"supermarket"},
 "w80428509":{"name":"Krajowa Sekcja Kolejarzy NSZZ \"Solidarność\"","height":19.4,"use":"office","website":"http://www.ksk.org.pl/"},
-"w80428517":{"name":"Bazylika Katedralna Świętego Michała Archanioła i Świętego Floriana Męczennika","height":75,"year":"1887..1901","use":"church","website":"https://katedra-floriana.waw.pl/","wikidata":"Q497026"},
+"w80428517":{"name":"St. Florian's Cathedral","height":75,"year":"1887..1901","use":"church","website":"https://katedra-floriana.waw.pl/","wikidata":"Q497026"},
 "w80851003":{"name":"E. Leclerc","height":7.6,"use":"retail"},
 "w80851090":{"name":"BP","height":4,"use":"retail"},
 "w80851160":{"name":"Kościół parafialny pw. Matki Bożej Wspomożycielki Wiernych","year":"1982..2003","use":"church","website":"www.wspomozycielka.waw.pl","wikidata":"Q61607635"},
@@ -1844,7 +1844,7 @@
 "w238559058":{"name":"Plac Unii","height":90,"use":"retail","website":"https://placunii.pl/","wikidata":"Q1750504"},
 "w238605130":{"name":"Warsaw East","use":"train_station"},
 "w238605131":{"name":"Warszawa Wschodnia (podmiejski)","use":"train_station"},
-"w238713516":{"name":"St. Alexander's Church","use":"church","website":"http://www.swaleksander.pl","wikidata":"Q3354467","height":17.6},
+"w238713516":{"name":"St. Alexander's Church","use":"church","website":"http://www.swaleksander.pl","wikidata":"Q3354467"},
 "w238767037":{"name":"Cedet","height":24.4,"use":"office","website":"https://www.immobelpoland.com/en/projects/123-cedet","wikidata":"Q1236560"},
 "w238772839":{"name":"Centrum Królewska","height":54,"use":"office","website":"https://krolewska.waw.pl/","wikidata":"Q60861069"},
 "w238784261":{"name":"Eurocentrum Alfa","height":88,"wikidata":"Q9256200"},
@@ -3391,7 +3391,7 @@
 "r3201433":{"name":"Stodoła","height":8.9,"year":"1972","use":"hall","website":"https://stodola.pl/","wikidata":"Q11740269"},
 "r3211061":{"name":"Wola Center","height":55,"use":"office","website":"https://wolacenter.pl/","wikidata":"Q9377565"},
 "r3222688":{"name":"Plac Konstytucji 5","height":27,"use":"apartments"},
-"r3224791":{"name":"Sejm of the Republic of Poland","height":26.5,"use":"government","website":"https://www.sejm.gov.pl/","wikidata":"Q11741983"},
+"r3224791":{"name":"Sejm of the Republic of Poland","use":"government","website":"https://www.sejm.gov.pl/","wikidata":"Q11741983"},
 "r3228333":{"name":"Babka Tower","height":96,"use":"residential"},
 "r3236809":{"height":19.6,"use":"apartments","wikidata":"Q33601131"},
 "r3262190":{"name":"Embassy of Italy","height":10.5,"use":"apartments","website":"https://ambvarsavia.esteri.it/","wikidata":"Q2377634"},
@@ -3535,5 +3535,6 @@
 "w781070401":{"name":"Warszawa neon sign"},
 "w1327606552":{"name":"Warsaw Uprising Monument"},
 "w320220423":{"name":"New Town Market Square"},
-"w436004310":{"name":"Prince Józef Poniatowski Monument"}
+"w436004310":{"name":"Prince Józef Poniatowski Monument"},
+"n1412975465":{"name":"Candelabra of Constitution Square"}
 }

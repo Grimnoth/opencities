@@ -120,7 +120,7 @@
       18.0575
     ],
     "facing": 300,
-    "distance": 900,
+    "distance": 1500,
     "rise": 0.24
   },
   "landmarks": [
@@ -255,6 +255,60 @@
       "license": "ODbL-1.0",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm.mjs",
       "used": "Shape of Stockholm City Hall"
+    },
+    {
+      "name": "OpenCities, the Royal Palace in Stockholm drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-palace.mjs",
+      "used": "Shape of Royal Palace"
+    },
+    {
+      "name": "OpenCities, landmarks of Stockholm's old town drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-old-town.mjs",
+      "used": "Shape of Great Church"
+    },
+    {
+      "name": "OpenCities, landmarks of Stockholm's old town drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-stortorget.mjs",
+      "used": "Shape of Schantzska and Seyfridtzska huset and their neighbors"
+    },
+    {
+      "name": "OpenCities, the Parliament House in Stockholm drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-riksdag.mjs",
+      "used": "Shape of Parliament House"
+    },
+    {
+      "name": "OpenCities, buildings on Riddarholmen drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-riddarholmen.mjs",
+      "used": "Shape of Wrangel Palace"
+    },
+    {
+      "name": "OpenCities, the Nordic Museum drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-nordic-museum.mjs",
+      "used": "Shape of Nordic Museum"
+    },
+    {
+      "name": "OpenCities, Skansen drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-skansen.mjs",
+      "used": "Shape of Town quarter at Skansen"
+    },
+    {
+      "name": "OpenCities, Gröna Lund drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-grona-lund.mjs",
+      "used": "Shape of Gröna Lund's rides"
+    },
+    {
+      "name": "OpenCities, landmarks on Djurgården drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-djurgarden.mjs",
+      "used": "Shape of Biological Museum"
     }
   ]
 }

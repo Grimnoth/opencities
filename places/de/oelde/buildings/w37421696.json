@@ -15,7 +15,7 @@
   "https://de.wikipedia.org/wiki/St._Johannes_(Oelde)",
   "https://www.openstreetmap.org/way/37421696"
  ],
- "notes": "The height is that of the tower, which the local history society had measured. The west front was measured in the first photo against the width of the tower on the map. The height of the nave's ridge, the windows on its long sides, the choir, the chapel, the sacristies, the color of the roof and all other colors are estimated.",
+ "notes": "The height is that of the tower, which the local history society had measured. The west front was measured in the first photo against the width of the tower on the map. The height of the nave's ridge, the windows on its long sides, the choir, the chapel, the sacristies and all other colors are estimated. The gray of the roof follows the state's aerial photo of March 2026, and the state's 3D model puts the ridge at 24 m, where it is drawn at 23.2 m.",
  "sections": [
   {
    "outline": [
@@ -5127,7 +5127,7 @@
    "windows": "none",
    "roof": "gable",
    "roofHeight": 10.0,
-   "roofColor": "#7a4a3c"
+   "roofColor": "#6d6964"
   },
   {
    "outline": [
@@ -7303,7 +7303,7 @@
    "windows": "none",
    "roof": "pointed",
    "roofHeight": 7.5,
-   "roofColor": "#7a4a3c"
+   "roofColor": "#6d6964"
   },
   {
    "outline": [
@@ -7334,7 +7334,7 @@
    "roof": "slope",
    "roofHeight": 2.6,
    "slopeToward": 355,
-   "roofColor": "#7a4a3c"
+   "roofColor": "#6d6964"
   },
   {
    "outline": [

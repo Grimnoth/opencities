@@ -1,0 +1,10 @@
+{
+  "about": "White and cream plaster with red clay tile roofs on the houses, and deep green parks and street trees.",
+  "walls": ["#f0ece2", "#e8dfcc", "#efe9db", "#ddd2ba", "#e9e2d2", "#d8cdb4"],
+  "roofs": ["#c9c4b8", "#b3aea2", "#d6d1c4"],
+  "ground": "#a8a58c",
+  "road": "#62605c",
+  "green": "#55763e",
+  "tiles": ["#a85a40", "#b56a4c", "#96503a", "#a98068"],
+  "glass": 0.15
+}

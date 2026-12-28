@@ -1,0 +1,119 @@
+{
+ "id": "w203756290",
+ "name": "K2",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 62.7,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/203756290"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated. Lists say 74 m, but the laser found the roof 63 m above the street.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.8008203,
+     -1.5458296
+    ],
+    [
+     53.800814,
+     -1.545776
+    ],
+    [
+     53.800833,
+     -1.5457702
+    ],
+    [
+     53.8007728,
+     -1.5450814
+    ],
+    [
+     53.8007157,
+     -1.5451
+    ],
+    [
+     53.8006442,
+     -1.5450628
+    ],
+    [
+     53.8006175,
+     -1.5450491
+    ],
+    [
+     53.8003482,
+     -1.5450678
+    ],
+    [
+     53.8004132,
+     -1.5458882
+    ],
+    [
+     53.8006365,
+     -1.5458242
+    ],
+    [
+     53.8006445,
+     -1.5458859
+    ]
+   ],
+   "top": 17.2,
+   "wall": "#a9b0b4",
+   "roofColor": "#85888b",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.800425,
+     -1.5456959
+    ],
+    [
+     53.8003913,
+     -1.5452892
+    ],
+    [
+     53.8005158,
+     -1.5452596
+    ],
+    [
+     53.8005496,
+     -1.5456663
+    ]
+   ],
+   "top": 21.0,
+   "wall": "#a9b0b4",
+   "roofColor": "#85888b",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.8006423,
+     -1.5456903
+    ],
+    [
+     53.8006104,
+     -1.5453062
+    ],
+    [
+     53.8008017,
+     -1.5452607
+    ],
+    [
+     53.8008335,
+     -1.5456448
+    ]
+   ],
+   "top": 62.7,
+   "wall": "#8fa3b0",
+   "roofColor": "#7d8285",
+   "windows": "glass"
+  }
+ ]
+}

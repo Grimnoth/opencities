@@ -1,0 +1,35 @@
+{
+  "id": "w1465276340",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1465276340/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "The patchy upper surface in the old scan does not track the low building in the aerial. Replaced 17 m with an estimated 4 m. The parcel lists 2 stories, which may describe the main structure only. The outline follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5305119,
+          -81.4094136
+        ],
+        [
+          28.5305119,
+          -81.4093412
+        ],
+        [
+          28.5304406,
+          -81.4093412
+        ],
+        [
+          28.5304406,
+          -81.4094136
+        ]
+      ],
+      "top": 4
+    }
+  ]
+}

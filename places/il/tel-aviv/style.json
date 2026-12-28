@@ -1,0 +1,10 @@
+{
+  "about": "White Bauhaus plaster and cream render, pale flat roofs, clay tiles on small Jaffa houses, and blue-gray glass towers.",
+  "walls": ["#f0ece2", "#e6ddcb", "#efe9db", "#ddd2ba", "#e9e2d2", "#d8cdb4"],
+  "roofs": ["#c9c4b8", "#b3aea2", "#d6d1c4"],
+  "ground": "#b0a58f",
+  "road": "#62605c",
+  "green": "#5d7a44",
+  "tiles": ["#a8674a", "#b0755a", "#94604a", "#a98068"],
+  "glass": 0.3
+}

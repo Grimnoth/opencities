@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { buildLight } from "../light.ts";
-import { gearOf } from "./gear/index.ts";
+import { type Gear, gearOf } from "./gear/index.ts";
 import type { Worn } from "./kit.ts";
 import { poseOf } from "./gear/pose.ts";
 import { jetsOf } from "./jets.ts";
@@ -52,7 +52,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
   body.traverse((o) => { if (o instanceof THREE.Bone) bones.push(o); });
   const hold = () => bones.map((b) => [b.position.clone(), b.quaternion.clone(), b.scale.clone()] as const), put = (h: ReturnType<typeof hold>) => { bones.forEach((b, i) => { b.position.copy(h[i][0]); b.quaternion.copy(h[i][1]); b.scale.copy(h[i][2]); }); body.updateMatrixWorld(true); }, rest = hold();
   const seats = seatsOf(body);
-  let gear: Worn = "jetpack", jetpack = gearOf(gear, body), jets = jetsOf(renderer, lights, jetpack.trail?.color);
+  let gear: Worn | ((body: THREE.Object3D) => Gear) = "jetpack", jetpack = gearOf("jetpack", body), jets = jetsOf(renderer, lights, jetpack.trail?.color);
   body.position.y -= 0.9;
   middle.add(body);
   // Leaning into a turn comes after leaning forward.
@@ -73,7 +73,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
     /** Its trail, which stays behind in the city. */
     get jets() { return jets.points; },
     /** Changes what holds them up, at any moment. The new one grows in as if just put on. */
-    wear(name: Worn) {
+    wear(name: Worn | ((body: THREE.Object3D) => Gear)) {
       if (name === gear) return;
       gear = name;
       const scene = jets.points.parent;
@@ -86,7 +86,7 @@ export async function loadAvatar(folder: string, name: string, renderer: THREE.W
       body.removeFromParent();
       body.position.y += 0.9;
       put(rest);
-      jetpack = gearOf(name, body); jets = jetsOf(renderer, lights, jetpack.trail?.color);
+      jetpack = typeof name === "function" ? name(body) : gearOf(name, body); jets = jetsOf(renderer, lights, jetpack.trail?.color);
       body.position.copy(place);
       middle.add(body);
       put(moving);

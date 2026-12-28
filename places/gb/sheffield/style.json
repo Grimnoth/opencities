@@ -1,0 +1,11 @@
+{
+  "about": "Orange-red brick for the workshops and terraces, dark buff gritstone from the Pennine edge for the villas and public buildings, brown postwar brick and gray concrete, under slate and stone-gray tiles.",
+  "walls": ["#96543f", "#a7654c", "#824a3b", "#a28b68", "#b07a5c", "#c3b295", "#8f8c86"],
+  "roofs": ["#82858a", "#95938e", "#6a6f74"],
+  "ground": "#9b988f",
+  "road": "#5e6064",
+  "green": "#5b7d44",
+  "tiles": ["#51565c", "#5e6368", "#474d53", "#74503f"],
+  "wild": "#6d7a4c",
+  "glass": 0.5
+}

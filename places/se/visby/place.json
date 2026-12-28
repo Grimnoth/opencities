@@ -1,0 +1,168 @@
+{
+  "id": "se/visby",
+  "name": "Visby",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "维斯比",
+      "region": null
+    },
+    "es": {
+      "name": "Visby",
+      "region": null
+    },
+    "fr": {
+      "name": "Visby",
+      "region": null
+    },
+    "ja": {
+      "name": "ヴィースビ",
+      "region": null
+    },
+    "de": {
+      "name": "Visby",
+      "region": null
+    },
+    "pt": {
+      "name": "Visby",
+      "region": null
+    },
+    "it": {
+      "name": "Visby",
+      "region": null
+    },
+    "ko": {
+      "name": "비스뷔",
+      "region": null
+    },
+    "hi": {
+      "name": "Visby",
+      "region": null
+    },
+    "pl": {
+      "name": "Visby",
+      "region": null
+    },
+    "ru": {
+      "name": "Висбю",
+      "region": null
+    },
+    "he": {
+      "name": "Visby",
+      "region": null
+    },
+    "fi": {
+      "name": "Visby",
+      "region": null
+    },
+    "ar": {
+      "name": "فيسبي",
+      "region": null
+    },
+    "id": {
+      "name": "Visby",
+      "region": null
+    },
+    "tr": {
+      "name": "Visby",
+      "region": null
+    },
+    "vi": {
+      "name": "Visby",
+      "region": null
+    },
+    "ne": {
+      "name": "भिस्बी",
+      "region": null
+    },
+    "th": {
+      "name": "Visby",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    57.6395,
+    18.296
+  ],
+  "reach": 3000,
+  "population": 26305,
+  "populationSource": "https://www.openstreetmap.org/node/27150427",
+  "qualifies": "Visby has about 26,305 people.",
+  "osm": "node/27150427",
+  "wikidata": "Q54757",
+  "style": "visby",
+  "maintainers": [
+    "jgerell"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7581,
+    "drawn": 7581,
+    "recorded": 2,
+    "floors": 398,
+    "guessed": 7181,
+    "sections": 25,
+    "bridges": 0,
+    "trees": 47735,
+    "mappedTrees": 325
+  },
+  "relief": 70,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      57.6412,
+      18.2975
+    ],
+    "facing": 300,
+    "distance": 520,
+    "rise": 0.32
+  },
+  "landmarks": [
+    {"id":"w471666622","name":"Visby City Wall","wikidata":"Q1474383","also":["w471666618","w471666623","w471666621","w471666592","w471666598","w1251166884","w7979178","w455294736"],"names":{"zh":"维斯比城墙","es":"Muralla de Visby","fr":"Remparts de Visby","de":"Stadtbefestigung Visby","pt":"Muralhas de Visby","it":"Mura di Visby","pl":"Mury obronne w Visby","ru":"Крепостные стены Висбю","he":"חומת ויסבי","fi":"Visbyn kehämuuri","vi":"Tường thành Visby"}},
+    {"id":"w127396508","name":"Visby Cathedral","names":{"zh":"維斯比主教座堂","es":"Catedral de Visby","fr":"Cathédrale de Visby","de":"Dom zu Visby","pt":"Catedral de Visby","it":"Cattedrale di Visby","pl":"Katedra w Visby","ru":"Кафедральный собор Висбю","fi":"Visbyn tuomiokirkko"}},
+    {"id":"w227838338","name":"Sankta Karin","wikidata":"Q2319831","names":{"fr":"Église Sainte-Catherine","de":"St. Karin","pl":"Ruiny kościoła Sankta Katarina w Visby","fi":"Pyhän Katariinan kirkko"}},
+    {"id":"w126807117","name":"Sankt Nicolai","wikidata":"Q10659417","names":{"fr":"Église Saint-Nicolas","pl":"Ruiny kościoła Sankt Nicolaus w Visby"}},
+    {"id":"w455294754","name":"Gotland Museum","wikidata":"Q3182302","names":{"de":"Gotlands Museum","pt":"Museu da Gotland","ru":"Готландский исторический музей","ar":"متحف جوتلاندز","tr":"Gotland Müzesi"}}
+  ],
+  "private": [
+    "w549419345",
+    "w602245712"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Lantmäteriet, Markhöjdmodell, through Mapterhorn",
+      "license": "CC0",
+      "url": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "OpenCities, landmarks of Visby drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/visby.mjs",
+      "used": "Shape of Visby City Wall"
+    }
+  ],
+  "walk": {
+    "at": [
+      57.64693,
+      18.2968
+    ],
+    "facing": 210,
+    "rise": 0.05
+  }
+}

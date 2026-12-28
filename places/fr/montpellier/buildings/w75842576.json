@@ -1,0 +1,126 @@
+{
+ "id": "w75842576",
+ "name": "Halle Tropisme",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6022792, 3.8592589],
+    [43.6025038, 3.8586014],
+    [43.6019603, 3.8582416],
+    [43.6017312, 3.8589053]
+   ],
+   "top": 6.2,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6022835, 3.8592826],
+    [43.6023138, 3.859196],
+    [43.6017562, 3.8588261],
+    [43.6017259, 3.8589127]
+   ],
+   "top": 6.6,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6024603, 3.8587777],
+    [43.6024894, 3.8586948],
+    [43.6019318, 3.8583249],
+    [43.6019028, 3.8584078]
+   ],
+   "top": 6.7,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6024019, 3.8589444],
+    [43.602431, 3.8588615],
+    [43.6018734, 3.8584916],
+    [43.6018444, 3.8585745]
+   ],
+   "top": 6.7,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6023726, 3.8590282],
+    [43.601815, 3.8586583],
+    [43.6017859, 3.8587413],
+    [43.6023435, 3.8591112]
+   ],
+   "top": 6.6,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6019318, 3.8583249],
+    [43.6024894, 3.8586948],
+    [43.6025181, 3.8586129],
+    [43.6019605, 3.858243]
+   ],
+   "top": 6.7,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6018734, 3.8584916],
+    [43.602431, 3.8588615],
+    [43.6024597, 3.8587796],
+    [43.6019021, 3.8584097]
+   ],
+   "top": 6.7,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.601815, 3.8586583],
+    [43.6023726, 3.8590282],
+    [43.6024013, 3.8589464],
+    [43.6018437, 3.8585765]
+   ],
+   "top": 6.6,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  },
+  {
+   "outline": [
+    [43.6017562, 3.8588261],
+    [43.6023138, 3.859196],
+    [43.6023424, 3.8591142],
+    [43.6017849, 3.8587443]
+   ],
+   "top": 6.6,
+   "wall": "#d8cdb6",
+   "windows": "separate",
+   "roofColor": "#a97a5e"
+  }
+ ]
+}

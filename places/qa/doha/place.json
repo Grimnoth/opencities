@@ -1,0 +1,284 @@
+{
+  "id": "qa/doha",
+  "name": "Doha",
+  "region": "Doha",
+  "country": "Qatar",
+  "names": {
+    "zh": {
+      "name": "多哈",
+      "region": "多哈"
+    },
+    "es": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "fr": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "ja": {
+      "name": "ドーハ",
+      "region": "ドーハ"
+    },
+    "de": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "pt": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "it": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "ko": {
+      "name": "도하",
+      "region": "도하"
+    },
+    "hi": {
+      "name": "दोहा",
+      "region": "दोहा, क़तर"
+    },
+    "pl": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "ru": {
+      "name": "Доха",
+      "region": "Доха"
+    },
+    "he": {
+      "name": "דוחה",
+      "region": "דוחה"
+    },
+    "fi": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "ar": {
+      "name": "الدوحة",
+      "region": "الدوحة"
+    },
+    "id": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "tr": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "vi": {
+      "name": "Doha",
+      "region": "Doha"
+    },
+    "ne": {
+      "name": "दोहा",
+      "region": "दोहा"
+    },
+    "th": {
+      "name": "โดฮา",
+      "region": "โดฮา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    25.305,
+    51.495
+  ],
+  "reach": 8000,
+  "elevation": 15,
+  "population": 1312947,
+  "populationSource": "https://www.openstreetmap.org/node/1676664890",
+  "qualifies": "Doha has about 1,312,947 people.",
+  "osm": "node/1676664890",
+  "wikidata": "Q3861",
+  "style": "dubai",
+  "maintainers": [
+    "vamsi736"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 123857,
+    "drawn": 44200,
+    "recorded": 815,
+    "floors": 3156,
+    "guessed": 40229,
+    "sections": 748,
+    "bridges": 487,
+    "trees": 16324,
+    "mappedTrees": 5561
+  },
+  "relief": 29,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "access": true,
+  "view": {
+    "at": [
+      25.2975,
+      51.5385
+    ],
+    "facing": 342,
+    "distance": 1500,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      25.2942,
+      51.5405
+    ],
+    "facing": 328
+  },
+  "landmarks": [
+    {
+      "id": "r10671567",
+      "name": "Museum of Islamic Art",
+      "names": {
+        "zh": "多哈伊斯兰艺术博物馆",
+        "es": "Museo de Arte Islámico de Doha",
+        "fr": "Musée d’Art islamique de Doha",
+        "ja": "イスラム美術館",
+        "de": "Museum für Islamische Kunst",
+        "it": "Museo d'arte islamica",
+        "ko": "이슬람 미술관",
+        "ru": "Музей исламского искусства",
+        "he": "המוזיאון לאמנות האסלאם",
+        "fi": "Islamilaisen taiteen museo",
+        "ar": "متحف الفن الإسلامي في الدوحة",
+        "id": "Museum Seni Islam, Doha",
+        "tr": "İslam Eserleri Müzesi, Doha"
+      }
+    },
+    {
+      "id": "w43688092",
+      "name": "Souq Waqif",
+      "wikidata": "Q4117959",
+      "shape": [
+        {
+          "ends": [
+            [
+              25.2868,
+              51.5332
+            ],
+            [
+              25.2898,
+              51.5332
+            ]
+          ],
+          "width": 210,
+          "low": 0,
+          "high": 12
+        }
+      ],
+      "names": {
+        "zh": "瓦其夫市场",
+        "es": "Souq Waqif",
+        "ko": "수크 와키프",
+        "ru": "Сук Вакиф",
+        "he": "שוק ואקיף",
+        "ar": "سوق واقف",
+        "id": "Souq Waqif",
+        "th": "ซูกวากิฟ"
+      }
+    },
+    {
+      "id": "w680315530",
+      "name": "National Museum of Qatar",
+      "names": {
+        "zh": "卡達國家博物館",
+        "es": "Museo nacional de Catar",
+        "fr": "Musée national du Qatar",
+        "ja": "カタール国立博物館",
+        "de": "Nationalmuseum von Katar",
+        "it": "Museo nazionale del Qatar",
+        "ko": "카타르 국립박물관",
+        "ru": "Национальный музей Катара",
+        "fi": "Qatarin kansallismuseo",
+        "ar": "متحف قطر الوطني",
+        "id": "Museum Nasional Qatar"
+      }
+    },
+    {
+      "id": "w770633250",
+      "name": "Aspire Tower",
+      "names": {
+        "zh": "阿爾發塔",
+        "es": "Torre Aspire",
+        "fr": "Aspire Tower",
+        "ja": "アスパイアタワー",
+        "de": "Aspire Tower",
+        "pt": "Aspire Tower",
+        "it": "Aspire Tower",
+        "ko": "어스파이어 타워",
+        "ru": "Aspire Tower",
+        "he": "מגדל אספירה",
+        "fi": "Aspire Tower",
+        "ar": "برج أسباير",
+        "id": "Menara Aspire",
+        "tr": "Aspire Tower"
+      }
+    },
+    {
+      "id": "w156193169",
+      "name": "Sheraton Grand Doha",
+      "wikidata": "Q7494677",
+      "names": {
+        "zh": "杜哈喜來登度假會議大酒店",
+        "es": "Hotel de Convenciones y Resort Sheraton Doha",
+        "fr": "Sheraton Doha Resort & Convention Hotel",
+        "ru": "Sheraton Grand Doha Resort & Convention Hotel",
+        "ar": "فندق ومنتجع شيراتون الدوحة"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/769723482",
+      "used": "Rows of palms at the Museum of Islamic Art and its park"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/769755406",
+      "used": "Shape of Museum of Islamic Art entrance bridge"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/769768754",
+      "used": "Shape of Museum of Islamic Art footbridge"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/149997793",
+      "used": "Paths, paving and fountains of Museum of Islamic Art Park"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/769768752",
+      "used": "Line of the roof over the Museum of Islamic Art footbridge"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/149997794",
+      "used": "Canopies over the Museum of Islamic Art Parking Lot"
+    }
+  ]
+}

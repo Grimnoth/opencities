@@ -9,10 +9,9 @@
   ],
   "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
   "license": "ODbL-1.0",
-  "near": true,
   "partly": true,
   "replaces": [],
-  "notes": "What stops people beside the passage. It lies hidden inside the walls of st-florian-s-gate.",
+  "notes": "What stops people beside the passage. It lies hidden inside the walls of st-florian-s-gate, so it has no detailed version.",
   "corners": [-58,-43,-46,24,0,-6,0,70,0,-24,0,6,27,-70,9,0,70,0,-24,-70,6,0,70,0,0,-70,1,31,0,-8,0,70,0,-31,0,8,50,-70,75,0,70,0,-31,-70,7,0,70,0],
   "faces": [["#c8c1b0","plain",0,1,2,0,2,3,1,4,5,1,5,2,4,6,7,4,7,5,6,0,3,6,3,7,3,2,5,3,5,7,1,6,4,1,0,6,8,9,10,8,10,11,9,12,13,9,13,10,12,14,15,12,15,13,14,8,11,14,11,15,10,13,15,10,15,11,9,14,12,9,8,14]]
 }

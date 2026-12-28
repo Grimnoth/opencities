@@ -1,0 +1,144 @@
+{
+  "id": "sk/bratislava",
+  "name": "Bratislava",
+  "region": "Region of Bratislava",
+  "country": "Slovakia",
+  "names": {
+    "zh": {
+      "name": "布拉迪斯拉发",
+      "region": "布拉迪斯拉发州"
+    },
+    "es": {
+      "name": "Bratislava",
+      "region": "Región de Bratislava"
+    },
+    "fr": {
+      "name": "Bratislava",
+      "region": "Région de Bratislava"
+    },
+    "ja": {
+      "name": "ブラチスラヴァ",
+      "region": "Bratislavský kraj"
+    },
+    "de": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "pt": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "it": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "ko": {
+      "name": "브라티슬라바",
+      "region": "Bratislavský kraj"
+    },
+    "hi": {
+      "name": "ब्रातिस्लावा",
+      "region": "Bratislavský kraj"
+    },
+    "pl": {
+      "name": "Bratysława",
+      "region": "Kraj bratysławski"
+    },
+    "ru": {
+      "name": "Братислава",
+      "region": "Братиславский край"
+    },
+    "he": {
+      "name": "ברטיסלאבה",
+      "region": "Bratislavský kraj"
+    },
+    "fi": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "ar": {
+      "name": "براتيسلافا",
+      "region": "إقليم براتيسلافا"
+    },
+    "id": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "tr": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "vi": {
+      "name": "Bratislava",
+      "region": "Bratislavský kraj"
+    },
+    "ne": {
+      "name": "ब्रातिस्लाभा",
+      "region": "Bratislavský kraj"
+    },
+    "th": {
+      "name": "บราติสลาวา",
+      "region": "Bratislavský kraj"
+    }
+  },
+  "kind": "city",
+  "center": [
+    48.144,
+    17.1085
+  ],
+  "reach": 6000,
+  "population": 432801,
+  "populationSource": "https://www.openstreetmap.org/relation/1702499",
+  "qualifies": "Bratislava has about 432,801 people.",
+  "osm": "relation/1702499",
+  "wikidata": "Q1780",
+  "style": "prague",
+  "maintainers": [
+    "dzienisz"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 52304,
+    "drawn": 26000,
+    "recorded": 411,
+    "floors": 11595,
+    "guessed": 13994,
+    "sections": 9015,
+    "bridges": 685,
+    "trees": 59028,
+    "mappedTrees": 8643
+  },
+  "relief": 220,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      48.1421,
+      17.1003
+    ],
+    "facing": 325,
+    "distance": 750,
+    "rise": 0.25
+  },
+  "landmarks": [
+    {"id":"r14610630","name":"Bratislava Castle","wikidata":"Q593311","names":{"zh":"布拉迪斯拉发城堡","es":"Castillo de Bratislava","fr":"Château de Bratislava","ja":"ブラチスラヴァ城","de":"Bratislavaer Burg","pt":"Castelo de Bratislava","it":"Castello di Bratislava","ko":"브라티슬라바성","pl":"Zamek Bratysławski","ru":"Братиславский Град","he":"טירת ברטיסלאבה","fi":"Bratislavan linna","ar":"قلعة براتيسلافا","id":"Kastel Bratislava","tr":"Bratislava Kalesi","vi":"Lâu đài Bratislava","th":"ปราสาทบราติสลาวา"}},
+    {"id":"r16609274","name":"St. Martin's Cathedral","names":{"zh":"聖馬爾定主教座堂","es":"Catedral de San Martín","fr":"Cathédrale Saint-Martin de Bratislava","ja":"聖マルティン大聖堂","de":"Martinsdom","it":"Duomo di San Martino","hi":"सेंट मार्टिन कैथेड्रल, ब्रातिस्लावा","pl":"Katedra św. Marcina w Bratysławie","ru":"Собор Святого Мартина в Братиславе","fi":"Pyhän Martinuksen katedraali","ar":"كاتدرائية سانت مارتن براتيسلافا","id":"Katedral Santo Martinus, Bratislava","tr":"Aziz Martin Katedrali","vi":"Nhà thờ Thánh Martin ở Bratislava"}},
+    {"id":"w39391573","name":"Michael's Gate","names":{"zh":"邁克爾門","es":"Puerta de Miguel","fr":"Porte Michel","de":"Michaelertor","it":"Porta di San Michele","ko":"미칼스카 브라나","pl":"Brama Michalska","ru":"Михайловские ворота","fi":"Mikaelin portti","tr":"Michael Kapısı","vi":"Cổng Michalská"}},
+    {"id":"w39962221","name":"Blue Church","names":{"zh":"聖伊麗莎白教堂","es":"La iglesia de St. Isabel","fr":"Église Sainte-Élisabeth de Bratislava","ja":"聖エリザベス教会","de":"St. Elisabeth","it":"Chiesa Blu","ko":"성 엘리사벳 성당","hi":"सेंट एलिज़ाबेथ चर्च","pl":"Kościół św. Elżbiety w Bratysławie","ru":"Церковь Святой Елизаветы","he":"הכנסייה הכחולה","fi":"Pyhän Elisabetin kirkko","id":"Gereja Biru","tr":"Mavi Kilise","th":"โบสถ์สีน้ำเงิน"}},
+    {"id":"w378574918","name":"UFO Observation Deck","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

@@ -13,10 +13,10 @@ test("France's grid starts where the survey office says, and leans in the west",
   assert.ok(Math.abs(Math.hypot(b[0] - a[0], b[1] - a[1]) - 1111) < 2);
 });
 
-test("Bordeaux stands on the laser scan's ground, and Paris keeps its own", () => {
+test("Bordeaux and Paris stand on the laser scan's ground", () => {
   assert.equal(groundCredit([44.8465, -0.565]), LIDAR);
   assert.ok(wholeGround([44.8465, -0.565]));
   assert.ok(needsCalm([44.8465, -0.565]));
-  assert.equal(groundCredit([48.8635, 2.3225]), null);
+  assert.equal(groundCredit([48.8635, 2.3225]), LIDAR);
   assert.equal(needsCalm([48.8635, 2.3225]), false);
 });

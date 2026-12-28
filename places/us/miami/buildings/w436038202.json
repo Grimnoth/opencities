@@ -1,0 +1,82 @@
+{
+  "id": "w436038202",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/436038202/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "OSM recorded 21.1 m on this dark-shingled two-story building, while sparse 2024 LIDAR returns show p50 6.4 m and p90 11.0 m. Estimated two-story height and dark roof colors. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7762126,
+          -80.2245299
+        ],
+        [
+          25.7761547,
+          -80.2245279
+        ],
+        [
+          25.7761551,
+          -80.2245134
+        ],
+        [
+          25.7760126,
+          -80.2245086
+        ],
+        [
+          25.776013,
+          -80.2244928
+        ],
+        [
+          25.7759253,
+          -80.2244899
+        ],
+        [
+          25.7758292,
+          -80.2244866
+        ],
+        [
+          25.7758213,
+          -80.224772
+        ],
+        [
+          25.7759607,
+          -80.2247767
+        ],
+        [
+          25.7759627,
+          -80.2247047
+        ],
+        [
+          25.7760038,
+          -80.2247061
+        ],
+        [
+          25.7760044,
+          -80.2246834
+        ],
+        [
+          25.7761281,
+          -80.2246876
+        ],
+        [
+          25.7761287,
+          -80.2246648
+        ],
+        [
+          25.7762088,
+          -80.2246675
+        ]
+      ],
+      "top": 8.5,
+      "wall": "#d8d2c6",
+      "roofColor": "#55524f",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 1.2
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "ca/conception-bay-south",
+  "name": "Conception Bay South",
+  "region": "Newfoundland and Labrador",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Conception Bay South",
+      "region": "纽芬兰与拉布拉多省"
+    },
+    "es": {
+      "name": "Conception Bay South",
+      "region": "Terranova y Labrador"
+    },
+    "fr": {
+      "name": "Conception Bay South",
+      "region": "Terre-Neuve et Labrador"
+    },
+    "ja": {
+      "name": "Conception Bay South",
+      "region": "ニューファンドランド・ラブラドール州"
+    },
+    "de": {
+      "name": "Conception Bay South",
+      "region": "Neufundland und Labrador"
+    },
+    "pt": {
+      "name": "Conception Bay South",
+      "region": "Terra Nova e Labrador"
+    },
+    "it": {
+      "name": "Conception Bay South",
+      "region": "Terranova e Labrador"
+    },
+    "ko": {
+      "name": "Conception Bay South",
+      "region": "뉴펀들랜드 래브라도 주"
+    },
+    "hi": {
+      "name": "Conception Bay South",
+      "region": "Newfoundland and Labrador"
+    },
+    "pl": {
+      "name": "Conception Bay South",
+      "region": "Nowa Fundlandia i Labrador"
+    },
+    "ru": {
+      "name": "Conception Bay South",
+      "region": "Ньюфаундленд и Лабрадор"
+    },
+    "he": {
+      "name": "Conception Bay South",
+      "region": "ניופאונדלנד ולברדור"
+    },
+    "fi": {
+      "name": "Conception Bay South",
+      "region": "Newfoundland ja Labrador"
+    },
+    "ar": {
+      "name": "Conception Bay South",
+      "region": "نيوفاوندلاند واللابرادور"
+    },
+    "id": {
+      "name": "Conception Bay South",
+      "region": "Newfoundland dan Labrador"
+    },
+    "tr": {
+      "name": "Conception Bay South",
+      "region": "Newfoundland ve Labrador"
+    },
+    "vi": {
+      "name": "Conception Bay South",
+      "region": "Newfoundland và Labrador"
+    },
+    "ne": {
+      "name": "Conception Bay South",
+      "region": "Newfoundland and Labrador"
+    },
+    "th": {
+      "name": "Conception Bay South",
+      "region": "รัฐนิวฟันด์แลนด์และแลบราดอร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.49,
+    -52.983
+  ],
+  "reach": 12000,
+  "population": 27168,
+  "populationSource": "https://www.openstreetmap.org/relation/2805032",
+  "qualifies": "Conception Bay South has about 27,168 people.",
+  "osm": "relation/2805032",
+  "wikidata": "Q1123842",
+  "style": "stjohns",
+  "maintainers": [
+    "demetree"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 26366,
+    "drawn": 32474,
+    "recorded": 31173,
+    "floors": 13,
+    "guessed": 1288,
+    "sections": 7224,
+    "bridges": 95,
+    "trees": 147830,
+    "mappedTrees": 147887
+  },
+  "relief": 214,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      47.5215,
+      -52.956
+    ],
+    "facing": 235,
+    "distance": 1700,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {
+      "id": "w518906752",
+      "name": "Manuels River Interpretation Centre"
+    },
+    {
+      "id": "w519406721",
+      "name": "St. Thomas of Villanova Church"
+    },
+    {
+      "id": "w153060802",
+      "name": "Robert French Memorial Stadium"
+    },
+    {
+      "id": "w560393685",
+      "name": "Saint Peters"
+    },
+    {
+      "id": "w303992144",
+      "name": "Holy Cross Parish"
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

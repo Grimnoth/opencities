@@ -1,0 +1,12 @@
+{
+  "about": "Cream Bath stone, gray-brown Pennant sandstone, red brick, and the painted render of the terraces above the harbor, under slate and clay pantiles.",
+  "walls": ["#cfbf9c", "#978b7a", "#9a5f4c", "#ddd3bf", "#c9b48c", "#a4694f", "#d9b79c", "#b3a083", "#c6cbc6", "#dcc9a4"],
+  "roofs": ["#8d8e8d", "#a3a19b", "#6e7376"],
+  "ground": "#9f9c8e",
+  "road": "#5f6164",
+  "green": "#5b7b43",
+  "tiles": ["#5b6065", "#94573f", "#6b6a68", "#a4654b", "#7d5546"],
+  "wild": "#5c7447",
+  "rock": "#a3937f",
+  "glass": 0.4
+}

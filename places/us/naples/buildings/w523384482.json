@@ -1,0 +1,14 @@
+{
+  "id": "w523384482",
+  "name": "Small outbuilding",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/523384482/full.json",
+    "https://www.fisheries.noaa.gov/inport/item/59066",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.7564947%2C26.1520465%2C-81.7558143%2C26.1526574&bboxSR=4326&imageSR=4326&size=384%2C384&adjustAspectRatio=false&format=jpg&compressionQuality=92&interpolation=RSP_BilinearInterpolation&f=image"
+  ],
+  "notes": "Survey B reads 21.5 m here. A tree crown crosses the roof. Low cells near 2.7 m survive along the south edge. Height is estimated from the footprint and nearby low roofs, not measured.",
+  "sections": [
+    {"outline": [[26.1523879, -81.7561645], [26.152343, -81.7561945], [26.152316, -81.7561445], [26.1523609, -81.7561145]], "top": 3.1, "windows": "none"}
+  ]
+}

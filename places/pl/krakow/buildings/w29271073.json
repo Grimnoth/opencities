@@ -1,0 +1,21 @@
+{
+  "id": "w29271073",
+  "name": "St. Andrew's Church",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 35.6,
+      "source": "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1261_gml.zip",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/29271073",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1261_gml.zip",
+    "https://commons.wikimedia.org/wiki/File:2015_Krak%C3%B3w,_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Andrzeja_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w_-_Ko%C5%9Bci%C3%B3%C5%82_%C5%9Bw._Andrzeja_20240813-01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Krak%C3%B3w,_wie%C5%BCe_ko%C5%9Bcio%C5%82a_%C5%9Bw._Andrzeja.jpg",
+    "https://commons.wikimedia.org/wiki/File:St._Andrew's_church_facade_(Krak%C3%B3w,_Poland).jpg"
+  ],
+  "notes": "The shape is the 3D model in models/st-andrew-s-church.json, drawn by site/scripts/art/st-andrew.mjs. The plan, eaves, ridges and towers follow the survey office's LoD2 model, and the height is to the top of the towers in it, above the ground on the street and without the crosses. Windows and helmets were measured in photos, scaled by the towers of that model. Patches of brick and brown stone, and colors, are drawn by eye."
+}

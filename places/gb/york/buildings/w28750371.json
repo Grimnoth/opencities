@@ -1,0 +1,9 @@
+{
+  "id": "w28750371",
+  "name": "York Minster",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": { "value": 61.3, "source": "https://www.skyscrapercenter.com/building/york-minster/29064", "checked": "2026-12-27" }
+  },
+  "notes": "The height is that of the central tower. The Environment Agency's laser scan agrees, at 61 m above the street. Several other pages say 71 or 72 m, which the scan rules out. The shape is a 3D model, drawn by site/scripts/art/york-minster.mjs."
+}

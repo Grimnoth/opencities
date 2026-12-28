@@ -1,0 +1,87 @@
+{
+ "id": "w75991579",
+ "name": "Clinique Clémentville",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.612475, 3.8519577],
+    [43.6125693, 3.8520322],
+    [43.6126861, 3.8516972],
+    [43.6127445, 3.8515483],
+    [43.6127041, 3.8515173],
+    [43.6126053, 3.8517779],
+    [43.6125649, 3.8517468],
+    [43.612511, 3.8518957],
+    [43.6124975, 3.8518895]
+   ],
+   "top": 2.5,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6126309, 3.8517011],
+    [43.612603, 3.8517823],
+    [43.6125588, 3.8517535],
+    [43.6124835, 3.8519724],
+    [43.6125647, 3.8520254],
+    [43.6126672, 3.8517277]
+   ],
+   "top": 2.8,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6126963, 3.8516655],
+    [43.6126976, 3.8515186],
+    [43.6126283, 3.8516992]
+   ],
+   "top": 6,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6127292, 3.8515408],
+    [43.6126976, 3.8515186],
+    [43.6126963, 3.8516655]
+   ],
+   "top": 6.5,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6126963, 3.8516655],
+    [43.6126283, 3.8516992],
+    [43.6126713, 3.8517307]
+   ],
+   "top": 6.6,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6126963, 3.8516655],
+    [43.6127422, 3.8515491],
+    [43.6127292, 3.8515408]
+   ],
+   "top": 7.1,
+   "wall": "#e2dccd",
+   "windows": "separate"
+  }
+ ]
+}

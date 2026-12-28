@@ -1,0 +1,137 @@
+{
+ "id": "w1097511204",
+ "name": "House by Västerlånggatan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511204",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.322746,
+     18.0723748
+    ],
+    [
+     59.3228628,
+     18.0725333
+    ],
+    [
+     59.3228897,
+     18.072454
+    ],
+    [
+     59.3227774,
+     18.0722867
+    ]
+   ],
+   "top": 23.1,
+   "roof": "gable",
+   "roofHeight": 2.1,
+   "wall": "#bea387",
+   "roofColor": "#35373a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3228625,
+     18.0725325
+    ],
+    [
+     59.3228654,
+     18.0725363
+    ],
+    [
+     59.3228922,
+     18.0724576
+    ],
+    [
+     59.3228892,
+     18.0724538
+    ]
+   ],
+   "base": 20.45,
+   "top": 20.98,
+   "wall": "#d5c5b0",
+   "roofColor": "#35373a",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3227968,
+     18.0723539
+    ],
+    [
+     59.3227925,
+     18.072366
+    ],
+    [
+     59.3228036,
+     18.0723811
+    ],
+    [
+     59.3228079,
+     18.0723689
+    ]
+   ],
+   "base": 21.84,
+   "top": 24.2,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3228343,
+     18.0724433
+    ],
+    [
+     59.32283,
+     18.0724555
+    ],
+    [
+     59.3228411,
+     18.0724705
+    ],
+    [
+     59.3228454,
+     18.0724584
+    ]
+   ],
+   "base": 21.84,
+   "top": 24.2,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3228673,
+     18.0725184
+    ],
+    [
+     59.3228692,
+     18.0725209
+    ],
+    [
+     59.3228766,
+     18.0724989
+    ],
+    [
+     59.3228748,
+     18.0724964
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

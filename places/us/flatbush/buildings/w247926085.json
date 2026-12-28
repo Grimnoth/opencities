@@ -1,0 +1,19 @@
+{
+  "id": "w247926085",
+  "name": "Jewish Center of Kings Highway",
+  "by": "hehbveh",
+  "facts": {
+    "height": {
+      "value": 14.9,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/NY_NewYorkCity/ept.json",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Jewish_Center_of_Kings_Highway_Brooklyn.JPG",
+    "https://commons.wikimedia.org/wiki/File:Jewish_Center_of_Kings_Highway.JPG",
+    "https://commons.wikimedia.org/wiki/File:Jewish_Center_of_Kings_Highway_-_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Jewish_Center_of_Kings_Highway_-_03.jpg"
+  ],
+  "notes": "Photos by Smallbones, George Paichadze, Oleg Yunakov, on Wikimedia Commons (CC BY-SA 3.0, CC BY-SA 4.0). The height is the top of the front in the public laser scan."
+}

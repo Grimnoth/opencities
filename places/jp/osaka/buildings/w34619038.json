@@ -1,0 +1,19 @@
+{
+  "id": "w34619038",
+  "name": "Osaka Castle",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 52.7,
+      "source": "https://www.pref.osaka.lg.jp/documents/140847/shousai_oskajyo.pdf",
+      "checked": "2026-12-27"
+    },
+    "year": {
+      "value": "1931",
+      "source": "https://www.pref.osaka.lg.jp/documents/140847/shousai_oskajyo.pdf",
+      "checked": "2026-12-27",
+      "corrects": "1583"
+    }
+  },
+  "notes": "The height counts from the foot of the stone base, which is 13.3 m of it. The year is that of today's main tower. The shape is in models."
+}

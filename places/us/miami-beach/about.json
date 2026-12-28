@@ -1,0 +1,2256 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-27",
+  "buildings": {
+    "r12268481": {
+      "address": "1111 Lincoln Road"
+    },
+    "r13417477": {
+      "address": "1230 Ocean Drive"
+    },
+    "r13421207": {
+      "address": "1900 Collins Avenue"
+    },
+    "r13421427": {
+      "address": "418 Meridian Avenue"
+    },
+    "r13471331": {
+      "address": "2000 Collins Avenue"
+    },
+    "r15969518": {
+      "address": "100 Collins Avenue"
+    },
+    "r3998956": {
+      "address": "540 Brickell Key Drive"
+    },
+    "r4427186": {
+      "address": "1666 West Avenue"
+    },
+    "r6457714": {
+      "address": "720 Collins Avenue"
+    },
+    "r6458122": {
+      "address": "1725 James Avenue"
+    },
+    "r6461961": {
+      "address": "640 Pennsylvania Avenue"
+    },
+    "r6461978": {
+      "address": "101 Collins Avenue"
+    },
+    "r6462144": {
+      "address": "350 Collins Avenue"
+    },
+    "r6464108": {
+      "address": "950 Euclid Avenue"
+    },
+    "r6464113": {
+      "address": "1900 Liberty Avenue"
+    },
+    "r6467573": {
+      "address": "1045 10th Street"
+    },
+    "r6997320": {
+      "address": "1610 Lenox Avenue"
+    },
+    "r7078709": {
+      "address": "65 Fisher Island Drive"
+    },
+    "r8889699": {
+      "address": "1119 Collins Avenue"
+    },
+    "r9337296": {
+      "address": "1881 Washington Avenue"
+    },
+    "w1001428035": {
+      "address": "1906 Collins Avenue"
+    },
+    "w100348830": {
+      "address": "1601 Collins Avenue"
+    },
+    "w100457586": {
+      "address": "101 Ocean Drive"
+    },
+    "w1069013338": {
+      "address": "1560 Lenox Avenue"
+    },
+    "w1069013339": {
+      "address": "1538 Lenox Avenue"
+    },
+    "w110155605": {
+      "address": "2360 Collins Avenue"
+    },
+    "w117631349": {
+      "address": "770 Claughton Island Drive"
+    },
+    "w117631353": {
+      "address": "520 Brickell Key Drive"
+    },
+    "w117631364": {
+      "address": "888 Brickell Key Drive"
+    },
+    "w117631367": {
+      "address": "800 Claughton Island Drive"
+    },
+    "w117631372": {
+      "address": "808 Brickell Key Drive"
+    },
+    "w117635432": {
+      "address": "848 Brickell Key Drive"
+    },
+    "w1178292583": {
+      "address": "760 Ocean Drive"
+    },
+    "w1178292585": {
+      "address": "1532 Washington Avenue"
+    },
+    "w1178292587": {
+      "address": "423 16th Street",
+      "hours": "We 22:00-24:00; Th-Sa 00:00-06:00,22:00-24:00; Su 00:00-06:00"
+    },
+    "w1178550285": {
+      "address": "600 Collins Avenue"
+    },
+    "w1178550286": {
+      "address": "604 Collins Avenue"
+    },
+    "w1178550287": {
+      "address": "213 6th Street"
+    },
+    "w117913336": {
+      "address": "161 Ocean Drive"
+    },
+    "w117915438": {
+      "address": "400 Alton Road"
+    },
+    "w117915448": {
+      "address": "800 South Pointe Drive"
+    },
+    "w117915459": {
+      "address": "300 South Pointe Drive"
+    },
+    "w117926305": {
+      "address": "1099 Macarthur Causeway"
+    },
+    "w117926314": {
+      "entry": "ticket"
+    },
+    "w117928207": {
+      "address": "1111 Macarthur Causeway"
+    },
+    "w1180320017": {
+      "address": "501 West Avenue"
+    },
+    "w1180472157": {
+      "address": "1235 Washington Avenue"
+    },
+    "w1180472158": {
+      "address": "1259 Washington Avenue",
+      "hours": "Mo-Th 05:30-23:00; Fr 05:30-22:00; Sa-Su 08:00-21:00"
+    },
+    "w1180541351": {
+      "address": "226 8th Street"
+    },
+    "w1180541352": {
+      "address": "224 8th Street"
+    },
+    "w1180950699": {
+      "address": "1429 Washington Avenue"
+    },
+    "w1180991366": {
+      "address": "546 Lincoln Road"
+    },
+    "w120105960": {
+      "address": "845 5th Street",
+      "hours": "24/7"
+    },
+    "w1209768492": {
+      "address": "4101 Jefferson Avenue",
+      "hours": "Mo-Th 10:00-24:00; Fr-Sa 10:00-01:00; Su 10:00-24:00"
+    },
+    "w123899155": {
+      "entry": "ticket"
+    },
+    "w1302246409": {
+      "entry": "ticket"
+    },
+    "w134644421": {
+      "address": "4747 Collins Avenue"
+    },
+    "w134913101": {
+      "address": "4775 Collins Avenue",
+      "website": "http://www.blueandgreendiamond.com/"
+    },
+    "w135296603": {
+      "address": "4525 Collins Avenue",
+      "website": "https://www.edenrochotelmiami.com/"
+    },
+    "w139496419": {
+      "address": "325 Ocean Drive"
+    },
+    "w139496420": {
+      "address": "345 Ocean Drive"
+    },
+    "w139496421": {
+      "address": "335 Ocean Drive"
+    },
+    "w1436966471": {
+      "website": "http://www.blueandgreendiamond.com/"
+    },
+    "w150570640": {
+      "address": "7300 Fisher Island Drive"
+    },
+    "w151067994": {
+      "address": "6000 Fisher Island Drive"
+    },
+    "w1558857385": {
+      "address": "1030 15th Street"
+    },
+    "w1558863566": {
+      "address": "3739 Collins Avenue"
+    },
+    "w1560052901": {
+      "address": "3716 Garden Avenue"
+    },
+    "w165582919": {
+      "address": "2400 Pine Tree Drive"
+    },
+    "w192461630": {
+      "address": "16 Island Avenue East"
+    },
+    "w192461631": {
+      "address": "11 Island Avenue East"
+    },
+    "w192461632": {
+      "address": "20 Island Avenue East"
+    },
+    "w192637335": {
+      "address": "40 Island Avenue"
+    },
+    "w192637861": {
+      "address": "3 Island Avenue West"
+    },
+    "w192637863": {
+      "address": "1 Century Lane"
+    },
+    "w192645616": {
+      "address": "5 Island Avenue West"
+    },
+    "w192648345": {
+      "address": "10 Venetian Way"
+    },
+    "w207799793": {
+      "address": "1 Lincoln Road",
+      "website": "https://www.ritzcarlton.com/en/hotels/miami/south-beach/"
+    },
+    "w207940948": {
+      "address": "1690 Collins Avenue"
+    },
+    "w237435613": {
+      "address": "1000 South Pointe Drive"
+    },
+    "w255394164": {
+      "address": "910 West Avenue"
+    },
+    "w255394172": {
+      "address": "336 Collins Avenue"
+    },
+    "w255394175": {
+      "address": "844 Collins Avenue"
+    },
+    "w255394176": {
+      "address": "355 Washington Avenue"
+    },
+    "w255394190": {
+      "address": "736 Collins Avenue"
+    },
+    "w255394200": {
+      "address": "626 Ocean Drive"
+    },
+    "w255394213": {
+      "address": "900 West Avenue"
+    },
+    "w255394219": {
+      "address": "808 Collins Avenue"
+    },
+    "w255394222": {
+      "address": "400 Ocean Drive"
+    },
+    "w255394233": {
+      "address": "444 Ocean Drive"
+    },
+    "w255394236": {
+      "address": "740 Collins Avenue"
+    },
+    "w255394242": {
+      "address": "855 Collins Avenue",
+      "hours": "24/7"
+    },
+    "w255394243": {
+      "address": "1125 9th Street"
+    },
+    "w255394260": {
+      "address": "446 Collins Avenue",
+      "hours": "Mo-Th 08:30-16:00; Fr 08:30-18:00"
+    },
+    "w255394280": {
+      "entry": "ticket"
+    },
+    "w255394286": {
+      "address": "334 Euclid Avenue"
+    },
+    "w255394287": {
+      "address": "660 Ocean Drive"
+    },
+    "w255394302": {
+      "address": "320 Ocean Drive"
+    },
+    "w255394306": {
+      "address": "700 Collins Avenue"
+    },
+    "w255394320": {
+      "address": "205 Collins Avenue"
+    },
+    "w255394323": {
+      "address": "910 Jefferson Avenue"
+    },
+    "w255394335": {
+      "address": "344 Euclid Avenue"
+    },
+    "w255394360": {
+      "address": "650 Ocean Drive"
+    },
+    "w255394365": {
+      "address": "326 Ocean Drive"
+    },
+    "w255394376": {
+      "address": "727 Collins Avenue"
+    },
+    "w255394387": {
+      "address": "200 Ocean Drive"
+    },
+    "w255394399": {
+      "address": "624 Collins Avenue"
+    },
+    "w255394406": {
+      "address": "345 Collins Avenue"
+    },
+    "w255394411": {
+      "address": "640 Ocean Drive"
+    },
+    "w255394417": {
+      "address": "524 Jefferson Avenue",
+      "hours": "Mo-Fr 06:00-24:00"
+    },
+    "w255394423": {
+      "address": "334 Ocean Drive"
+    },
+    "w255394427": {
+      "address": "320 Euclid Avenue"
+    },
+    "w255394440": {
+      "address": "757 West Avenue"
+    },
+    "w255394445": {
+      "address": "930 Alton Road",
+      "hours": "Mo-Fr 06:00-20:00; Sa 09:00-13:00; Su 09:00-12:00"
+    },
+    "w255394454": {
+      "entry": "free"
+    },
+    "w255394459": {
+      "address": "300 Euclid Avenue"
+    },
+    "w255394460": {
+      "address": "419 Washington Avenue"
+    },
+    "w255394472": {
+      "address": "347 Washington Avenue"
+    },
+    "w255394474": {
+      "address": "360 Collins Avenue"
+    },
+    "w255402002": {
+      "address": "1334 Washington Avenue"
+    },
+    "w255402008": {
+      "address": "928 Ocean Drive"
+    },
+    "w255402011": {
+      "hours": "Mo-Su 07:30-21:00"
+    },
+    "w255402018": {
+      "address": "1343 Collins Avenue"
+    },
+    "w255402041": {
+      "entry": "ticket"
+    },
+    "w255402047": {
+      "address": "1340 Collins Avenue"
+    },
+    "w255402104": {
+      "address": "1024 Ocean Drive"
+    },
+    "w255402136": {
+      "address": "918 Ocean Drive"
+    },
+    "w255402166": {
+      "address": "1080 Ocean Drive"
+    },
+    "w255402180": {
+      "address": "1236 Alton Road"
+    },
+    "w255402190": {
+      "address": "1130 Collins Court"
+    },
+    "w255402202": {
+      "address": "1235 West Avenue"
+    },
+    "w255402204": {
+      "address": "900 Ocean Drive",
+      "hours": "Mo-Fr 12:00-05:00; Sa-Su 11:00-05:00",
+      "entry": "ticket"
+    },
+    "w255402236": {
+      "address": "1320 Ocean Drive"
+    },
+    "w255402267": {
+      "address": "1000 Collins Avenue"
+    },
+    "w255402268": {
+      "address": "1200 Collins Avenue"
+    },
+    "w255410012": {
+      "address": "1423 Collins Avenue"
+    },
+    "w255410017": {
+      "address": "1428 Collins Avenue"
+    },
+    "w255410036": {
+      "address": "1414 Collins Avenue"
+    },
+    "w255410048": {
+      "address": "1321 15th Street"
+    },
+    "w255410067": {
+      "address": "1420 Collins Avenue"
+    },
+    "w255410075": {
+      "address": "420 15th Street"
+    },
+    "w255410078": {
+      "address": "1411 Collins Avenue"
+    },
+    "w255410083": {
+      "address": "1424 Collins Avenue"
+    },
+    "w255427145": {
+      "address": "1671 Washington Avenue"
+    },
+    "w255427150": {
+      "address": "1620 Drexel Avenue"
+    },
+    "w255427182": {
+      "address": "1680 James Avenue"
+    },
+    "w255427187": {
+      "address": "1701 Meridian Avenue"
+    },
+    "w255427195": {
+      "address": "1695 Alton Road"
+    },
+    "w255427251": {
+      "address": "1661 West Avenue",
+      "hours": "Mo-Fr 08:00-17:30"
+    },
+    "w255427275": {
+      "address": "1616 Euclid Avenue"
+    },
+    "w255437886": {
+      "address": "3737 Collins Avenue"
+    },
+    "w255437888": {
+      "address": "3700 Collins Avenue"
+    },
+    "w255437893": {
+      "address": "2939 Indian Creek Drive"
+    },
+    "w255437899": {
+      "address": "1741 Collins Avenue"
+    },
+    "w255437905": {
+      "address": "2925 Indian Creek Drive"
+    },
+    "w255437912": {
+      "address": "3621 Collins Avenue"
+    },
+    "w255437916": {
+      "address": "2300 Collins Avenue",
+      "hours": "24/7"
+    },
+    "w255437919": {
+      "address": "4100 Collins Avenue"
+    },
+    "w255437920": {
+      "address": "4122 Collins Avenue"
+    },
+    "w255437929": {
+      "address": "3651 Collins Avenue"
+    },
+    "w255437930": {
+      "address": "228 West 40th Street"
+    },
+    "w255437941": {
+      "address": "4141 Collins Avenue"
+    },
+    "w255437948": {
+      "address": "336 21st Street"
+    },
+    "w255437954": {
+      "address": "318 20th Street"
+    },
+    "w255449476": {
+      "address": "801 West 41st Street"
+    },
+    "w255449479": {
+      "address": "301 Arthur Godfrey Road"
+    },
+    "w255449482": {
+      "address": "1845 Alton Road",
+      "hours": "Mo-Su 07:00-24:00"
+    },
+    "w255449498": {
+      "address": "827 West 41st Street",
+      "hours": "Mo-Su 05:00-21:00"
+    },
+    "w255449502": {
+      "address": "1833 Bay Road"
+    },
+    "w255449567": {
+      "address": "910 Arthur Godfrey Road",
+      "hours": "24/7"
+    },
+    "w255449572": {
+      "address": "930 West 41st Street",
+      "hours": "Mo-We 09:00-17:00; Th-Fr 09:00-18:00; Sa 09:00-13:00"
+    },
+    "w255449575": {
+      "address": "1045 20th Street",
+      "hours": "07:00-23:00"
+    },
+    "w255449579": {
+      "address": "825 Arthur Godfrey Road",
+      "hours": "Mo-Fr 09:00-21:00; Sa-Su 09:00-17:00"
+    },
+    "w258238120": {
+      "address": "1409 Lincoln Road"
+    },
+    "w258238122": {
+      "address": "2655 Collins Avenue"
+    },
+    "w258423135": {
+      "address": "800 West Avenue"
+    },
+    "w258423136": {
+      "address": "833 West Avenue"
+    },
+    "w258423137": {
+      "address": "150 Alton Road"
+    },
+    "w258423140": {
+      "address": "200 Alton Road"
+    },
+    "w258423141": {
+      "address": "899 West Avenue"
+    },
+    "w258423143": {
+      "address": "1100 5th Street"
+    },
+    "w258423144": {
+      "address": "1011 Alton Road",
+      "hours": "Mo-Su 06:00-24:00"
+    },
+    "w260119986": {
+      "address": "309 23rd Street"
+    },
+    "w262990034": {
+      "address": "650 West Avenue"
+    },
+    "w262990035": {
+      "address": "520 West Avenue"
+    },
+    "w262990036": {
+      "address": "540 West Avenue"
+    },
+    "w262990048": {
+      "address": "1000 West Avenue"
+    },
+    "w262990050": {
+      "address": "1100 West Avenue"
+    },
+    "w262990052": {
+      "address": "1200 West Avenue"
+    },
+    "w262990054": {
+      "address": "1228 West Avenue"
+    },
+    "w262990057": {
+      "address": "1250 West Avenue"
+    },
+    "w263002505": {
+      "address": "400 South Pointe Drive"
+    },
+    "w263002519": {
+      "address": "1035 West Avenue"
+    },
+    "w263002520": {
+      "address": "1240 11th Street"
+    },
+    "w263002521": {
+      "address": "1125 West Avenue"
+    },
+    "w263002523": {
+      "address": "1140 Alton Road"
+    },
+    "w263002525": {
+      "address": "1225 West Avenue"
+    },
+    "w263002526": {
+      "address": "1200 Alton Road"
+    },
+    "w263002531": {
+      "address": "1245 West Avenue"
+    },
+    "w263002533": {
+      "address": "1250 Alton Road"
+    },
+    "w263002537": {
+      "address": "1300 Alton Road"
+    },
+    "w263067285": {
+      "address": "1688 West Avenue"
+    },
+    "w263067291": {
+      "address": "1331 Lincoln Road"
+    },
+    "w263067292": {
+      "address": "1345 Lincoln Road"
+    },
+    "w263067294": {
+      "address": "1340 Lincoln Road"
+    },
+    "w263068139": {
+      "address": "1614 West Avenue"
+    },
+    "w263075185": {
+      "address": "9 Island Avenue West"
+    },
+    "w263075194": {
+      "address": "221 Jefferson Avenue"
+    },
+    "w263075231": {
+      "address": "301 Ocean Drive"
+    },
+    "w263075233": {
+      "address": "350 Ocean Drive"
+    },
+    "w263233278": {
+      "address": "1665 Alton Road",
+      "hours": "Mo-Fr 08:00-20:00; Sa 08:00-18:00; Su 09:00-18:00"
+    },
+    "w263233283": {
+      "address": "1301 West Avenue"
+    },
+    "w263233287": {
+      "address": "1784 West Avenue"
+    },
+    "w263233858": {
+      "address": "1345 West Avenue"
+    },
+    "w263233862": {
+      "address": "1200 14th Street"
+    },
+    "w263233864": {
+      "address": "1414 Alton Road",
+      "hours": "Mo-Fr 09:00-17:00; Sa 09:00-14:00"
+    },
+    "w263233866": {
+      "address": "1318 Alton Road"
+    },
+    "w263233867": {
+      "address": "1100 Alton Road"
+    },
+    "w263233870": {
+      "address": "960 Alton Road"
+    },
+    "w263233872": {
+      "address": "852 Alton Road"
+    },
+    "w263234347": {
+      "address": "955 Alton Road"
+    },
+    "w263234348": {
+      "address": "1100 10th Street"
+    },
+    "w263234349": {
+      "address": "942 Lenox Avenue"
+    },
+    "w263238667": {
+      "address": "401 Biscayne Boulevard",
+      "hours": "Mo-Su 11:00-00:00"
+    },
+    "w263592315": {
+      "address": "1717 Collins Avenue",
+      "website": "http://www.surfcomber.com/"
+    },
+    "w263592316": {
+      "address": "1775 Collins Avenue"
+    },
+    "w263592319": {
+      "address": "1701 Collins Avenue"
+    },
+    "w263592327": {
+      "address": "1677 Collins Avenue",
+      "website": "https://nationalhotel.com/"
+    },
+    "w263592328": {
+      "address": "1671 Collins Avenue"
+    },
+    "w264127000": {
+      "address": "1119 16th Street"
+    },
+    "w268373081": {
+      "address": "150 20th Street"
+    },
+    "w268564864": {
+      "address": "1120 Caribbean Way"
+    },
+    "w268564869": {
+      "entry": "ticket"
+    },
+    "w277037894": {
+      "address": "500 17th Street",
+      "website": "http://www.newworldcenter.com/"
+    },
+    "w277037896": {
+      "address": "1661 Pennsylvania Avenue",
+      "entry": "ticket"
+    },
+    "w277037897": {
+      "address": "1665 Washington Avenue"
+    },
+    "w277037899": {
+      "address": "300 17th Street"
+    },
+    "w281694152": {
+      "address": "112 Ocean Drive"
+    },
+    "w288310687": {
+      "address": "1732 Collins Avenue"
+    },
+    "w290515377": {
+      "address": "1421 Alton Road",
+      "hours": "24/7"
+    },
+    "w290648245": {
+      "address": "4299 Collins Avenue"
+    },
+    "w290648246": {
+      "address": "4101 Collins Avenue"
+    },
+    "w290648247": {
+      "address": "4333 Collins Avenue"
+    },
+    "w296949744": {
+      "address": "1700 Convention Center Drive"
+    },
+    "w296949745": {
+      "address": "1755 Meridian Avenue",
+      "entry": "ticket"
+    },
+    "w297279370": {
+      "address": "536 14th Street"
+    },
+    "w297682281": {
+      "address": "640 17th Street",
+      "entry": "ticket"
+    },
+    "w297682282": {
+      "entry": "ticket"
+    },
+    "w297682367": {
+      "address": "1120 Lincoln Road",
+      "website": "http://www.regalcinemas.com/"
+    },
+    "w301241459": {
+      "address": "230 Lincoln Road",
+      "hours": "Mo-Sa 09:00-22:30; Su 09:00-22:00"
+    },
+    "w301241461": {
+      "address": "326 Lincoln Road"
+    },
+    "w301712972": {
+      "address": "1144 Ocean Drive"
+    },
+    "w301906634": {
+      "address": "100 South Pointe Drive"
+    },
+    "w301920897": {
+      "address": "200 South Pointe Drive"
+    },
+    "w309222591": {
+      "address": "4385 Collins Avenue"
+    },
+    "w314353452": {
+      "address": "1691 North Michigan Avenue"
+    },
+    "w319274844": {
+      "entry": "ticket"
+    },
+    "w319424911": {
+      "entry": "ticket"
+    },
+    "w319437953": {
+      "entry": "ticket"
+    },
+    "w319446163": {
+      "address": "4302 Alton Road"
+    },
+    "w319446164": {
+      "address": "4306 Alton Road"
+    },
+    "w319446167": {
+      "address": "4300 Alton Road"
+    },
+    "w319446722": {
+      "address": "4308 Alton Road"
+    },
+    "w319446724": {
+      "address": "4304 Alton Road"
+    },
+    "w319676189": {
+      "address": "501 Collins Avenue"
+    },
+    "w319676190": {
+      "address": "601 6th Street"
+    },
+    "w321579394": {
+      "address": "2421 Lake Pancoast Drive"
+    },
+    "w321579397": {
+      "address": "255 West 24th Street"
+    },
+    "w337802107": {
+      "address": "1101 Washington Avenue",
+      "hours": "Mo-Su 09:00-22:00"
+    },
+    "w337803266": {
+      "address": "1440 Ocean Drive",
+      "website": "https://www.thebetsyhotel.com/"
+    },
+    "w350186351": {
+      "address": "743 Washington Avenue"
+    },
+    "w350186361": {
+      "address": "739 Washington Avenue"
+    },
+    "w350186367": {
+      "address": "723, 715 Washington Avenue"
+    },
+    "w379999522": {
+      "address": "820 Collins Avenue"
+    },
+    "w380002543": {
+      "address": "635 Collins Avenue"
+    },
+    "w380002771": {
+      "address": "1330 Pennsylvania Avenue"
+    },
+    "w380002882": {
+      "address": "1800 James Avenue"
+    },
+    "w380005155": {
+      "address": "3720 Collins Avenue"
+    },
+    "w380005809": {
+      "address": "1524 Lenox Avenue"
+    },
+    "w380861898": {
+      "address": "700 Ocean Drive"
+    },
+    "w380861901": {
+      "address": "720 Ocean Drive"
+    },
+    "w380861902": {
+      "address": "740 Ocean Drive"
+    },
+    "w380861903": {
+      "address": "1300 Ocean Drive"
+    },
+    "w380861904": {
+      "address": "834 Ocean Drive"
+    },
+    "w380861905": {
+      "address": "1420 Ocean Drive"
+    },
+    "w380861906": {
+      "address": "1410 Ocean Drive"
+    },
+    "w380861908": {
+      "address": "150 Ocean Drive"
+    },
+    "w380861909": {
+      "address": "760 Ocean Drive"
+    },
+    "w380861910": {
+      "address": "158 Ocean Drive"
+    },
+    "w380861912": {
+      "address": "728 Ocean Drive"
+    },
+    "w380861913": {
+      "address": "1424 Ocean Drive"
+    },
+    "w380861916": {
+      "address": "436 Ocean Drive"
+    },
+    "w380861917": {
+      "address": "826 Ocean Drive"
+    },
+    "w380861919": {
+      "address": "600 Ocean Drive"
+    },
+    "w380861924": {
+      "address": "800 Ocean Drive",
+      "hours": "Su-Th 08:00-22:45; Fr-Sa 08:00-23:45"
+    },
+    "w380861927": {
+      "address": "1244 Ocean Drive"
+    },
+    "w380861934": {
+      "address": "1420 Ocean Drive"
+    },
+    "w380861935": {
+      "address": "1430 Ocean Drive"
+    },
+    "w380861937": {
+      "address": "820 Ocean Drive"
+    },
+    "w380861939": {
+      "address": "860 Ocean Drive"
+    },
+    "w380861941": {
+      "address": "750 Ocean Drive"
+    },
+    "w380861943": {
+      "address": "530 Ocean Drive"
+    },
+    "w380861944": {
+      "address": "1250 Ocean Drive"
+    },
+    "w380861945": {
+      "address": "140 Ocean Drive"
+    },
+    "w380861949": {
+      "address": "524 Ocean Drive"
+    },
+    "w380861954": {
+      "address": "1400 Ocean Drive"
+    },
+    "w380875533": {
+      "address": "1116 Ocean Drive",
+      "hours": "Mo-Fr 11:00-15:30, 17:30-22:00; Sa 11:00-15:30, 17:30-23:00; Su 11:00-15:30, 17:30-22:00",
+      "website": "http://www.vmmiamibeach.com/"
+    },
+    "w380875534": {
+      "address": "1036 Ocean Drive"
+    },
+    "w380875535": {
+      "address": "1052 Ocean Drive"
+    },
+    "w380875536": {
+      "address": "1001 Ocean Drive"
+    },
+    "w380875537": {
+      "address": "1116 Ocean Drive"
+    },
+    "w380875538": {
+      "address": "1052 Ocean Drive"
+    },
+    "w380875539": {
+      "address": "1200 Ocean Drive"
+    },
+    "w380875540": {
+      "address": "960 Ocean Drive"
+    },
+    "w380875541": {
+      "address": "940 Ocean Drive"
+    },
+    "w381111094": {
+      "address": "1551 Collins Avenue"
+    },
+    "w381111095": {
+      "address": "1205 Washington Avenue",
+      "website": "http://www.weam.com/"
+    },
+    "w381111098": {
+      "entry": "ticket"
+    },
+    "w381111101": {
+      "address": "260 Ocean Drive"
+    },
+    "w381111124": {
+      "address": "1127 Washington Avenue"
+    },
+    "w381111129": {
+      "address": "1141 Washington Avenue"
+    },
+    "w381111138": {
+      "address": "1301 Washington Avenue"
+    },
+    "w381111139": {
+      "address": "1435 Collins Avenue"
+    },
+    "w381111140": {
+      "address": "1401 Collins Avenue"
+    },
+    "w381126191": {
+      "address": "1720 Collins Avenue"
+    },
+    "w381126193": {
+      "address": "1920 Collins Avenue"
+    },
+    "w381126194": {
+      "address": "1700 Collins Avenue"
+    },
+    "w381126195": {
+      "address": "1776 Collins Avenue"
+    },
+    "w396472119": {
+      "address": "1930 Bay Road"
+    },
+    "w396475617": {
+      "address": "1850 Alton Road"
+    },
+    "w396475618": {
+      "address": "1828 Alton Road"
+    },
+    "w396477133": {
+      "address": "1801 Alton Road",
+      "hours": "Mo-Fr 09:00-16:00"
+    },
+    "w396477134": {
+      "address": "1771 West Avenue",
+      "hours": "Mo-Th 08:30-19:30; Fr 08:00-20:00; Sa 09:00-19:00; Su 10:00-17:00"
+    },
+    "w396477135": {
+      "address": "1741 Alton Road"
+    },
+    "w396823493": {
+      "address": "1335 Lincoln Road"
+    },
+    "w397181085": {
+      "address": "407 Lincoln Road"
+    },
+    "w397472138": {
+      "address": "400 41st Street"
+    },
+    "w397665081": {
+      "address": "1035 Lincoln Road"
+    },
+    "w411892062": {
+      "address": "2001 Collins Avenue",
+      "website": "https://www.thesetaihotels.com/en-us/hotels/miami-beach"
+    },
+    "w419830507": {
+      "address": "901 West 41st Street",
+      "hours": "Mo-Th 09:00-17:00; Fr 09:00-18:00"
+    },
+    "w419830513": {
+      "address": "945 West 41st Street"
+    },
+    "w419830516": {
+      "address": "975 West 41st Street"
+    },
+    "w419830517": {
+      "address": "925 West 41st Street"
+    },
+    "w433295344": {
+      "address": "745 Collins Avenue"
+    },
+    "w433295391": {
+      "address": "335 Washington Avenue"
+    },
+    "w433295429": {
+      "address": "323 Washington Avenue"
+    },
+    "w433295469": {
+      "address": "1520 Collins Avenue"
+    },
+    "w433295494": {
+      "address": "1510 Collins Avenue"
+    },
+    "w433295540": {
+      "address": "821 Collins Avenue"
+    },
+    "w433295696": {
+      "address": "865 Collins Avenue"
+    },
+    "w433295731": {
+      "address": "1415 Collins Avenue"
+    },
+    "w433295796": {
+      "address": "751 Collins Avenue"
+    },
+    "w433295812": {
+      "address": "126 8th Street"
+    },
+    "w435234136": {
+      "address": "2931 Sheridan Avenue"
+    },
+    "w435236351": {
+      "address": "334 20th Street",
+      "hours": "24/7",
+      "website": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-miami-beach/"
+    },
+    "w435236649": {
+      "address": "3535 Indian Creek Drive"
+    },
+    "w435236726": {
+      "address": "2618 Collins Avenue"
+    },
+    "w435236734": {
+      "address": "901 Collins Avenue"
+    },
+    "w435237045": {
+      "address": "1020 Meridian Avenue"
+    },
+    "w435237333": {
+      "address": "1831 James Avenue"
+    },
+    "w435237380": {
+      "address": "401 Collins Avenue"
+    },
+    "w435237864": {
+      "address": "956 Washington Avenue"
+    },
+    "w435237879": {
+      "address": "2555 Collins Avenue"
+    },
+    "w435237963": {
+      "address": "2150 Park Avenue"
+    },
+    "w435238153": {
+      "address": "821 Euclid Avenue"
+    },
+    "w435238335": {
+      "address": "310 Meridian Avenue"
+    },
+    "w435238370": {
+      "address": "910 Michigan Avenue"
+    },
+    "w435238463": {
+      "address": "1033 Lenox Avenue"
+    },
+    "w435238704": {
+      "address": "1545 Lenox Avenue"
+    },
+    "w435238718": {
+      "address": "221 28th Street"
+    },
+    "w435238971": {
+      "address": "1701 Washington Avenue"
+    },
+    "w435374454": {
+      "address": "4000 Collins Avenue"
+    },
+    "w435376300": {
+      "address": "2000 Liberty Avenue"
+    },
+    "w435377273": {
+      "address": "2730 Collins Avenue"
+    },
+    "w435377745": {
+      "address": "1446 Ocean Drive"
+    },
+    "w435377751": {
+      "address": "641 Espanola Way"
+    },
+    "w435378103": {
+      "address": "1617 Jefferson Avenue"
+    },
+    "w435378208": {
+      "address": "460 15th Street"
+    },
+    "w435378304": {
+      "address": "363 Washington Avenue"
+    },
+    "w435378918": {
+      "address": "1360 Collins Avenue"
+    },
+    "w435379565": {
+      "address": "2115 Washington Avenue"
+    },
+    "w435386310": {
+      "address": "1018 Jefferson Avenue"
+    },
+    "w435386399": {
+      "address": "2315 Antarctica Way"
+    },
+    "w435386869": {
+      "address": "3025 Collins Avenue",
+      "hours": "24/7"
+    },
+    "w435388022": {
+      "address": "245 Michigan Avenue"
+    },
+    "w435389172": {
+      "address": "354 Washington Avenue"
+    },
+    "w435389593": {
+      "address": "235 Washington Avenue"
+    },
+    "w435389637": {
+      "address": "101 Washington Avenue"
+    },
+    "w435389642": {
+      "address": "801 Meridian Avenue"
+    },
+    "w435390637": {
+      "address": "2457 Collins Avenue"
+    },
+    "w435390884": {
+      "address": "240 Collins Avenue"
+    },
+    "w435391044": {
+      "address": "815 Lenox Avenue"
+    },
+    "w435391101": {
+      "address": "4701 North Meridian Avenue"
+    },
+    "w435513518": {
+      "address": "1675 Meridian Avenue",
+      "hours": "Mo-Sa 10:00-21:00; Su 11:00-19:00"
+    },
+    "w435517160": {
+      "address": "4441 Collins Avenue",
+      "entry": "ticket"
+    },
+    "w435519046": {
+      "address": "614 Collins Avenue"
+    },
+    "w435519280": {
+      "address": "841 Collins Avenue"
+    },
+    "w435519287": {
+      "address": "350 Euclid Avenue"
+    },
+    "w435519536": {
+      "address": "1300 Collins Avenue"
+    },
+    "w435519604": {
+      "address": "1615 Meridian Avenue"
+    },
+    "w435519612": {
+      "address": "4308 Alton Road"
+    },
+    "w435519762": {
+      "address": "4021 Indian Creek Drive"
+    },
+    "w435520324": {
+      "address": "909 Collins Avenue"
+    },
+    "w435520383": {
+      "address": "926 Michigan Avenue"
+    },
+    "w435520448": {
+      "address": "1928 Purdy Avenue"
+    },
+    "w435530371": {
+      "address": "702 13th Street"
+    },
+    "w435530699": {
+      "address": "1700 Meridian Avenue"
+    },
+    "w435530769": {
+      "address": "1030 9th Street"
+    },
+    "w435530943": {
+      "address": "851 Meridian Avenue"
+    },
+    "w435531395": {
+      "address": "1498 Jefferson Avenue"
+    },
+    "w435531573": {
+      "address": "1920 Meridian Avenue"
+    },
+    "w435531614": {
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/74002257"
+    },
+    "w435532003": {
+      "address": "4201 Collins Avenue"
+    },
+    "w435532063": {
+      "address": "1455 West Avenue"
+    },
+    "w435532156": {
+      "address": "1228 Collins Avenue"
+    },
+    "w435532304": {
+      "address": "1940 Park Avenue"
+    },
+    "w435532401": {
+      "address": "1950 Michigan Avenue"
+    },
+    "w435532410": {
+      "address": "4301 Collins Avenue"
+    },
+    "w435532573": {
+      "address": "216 West 43rd Street"
+    },
+    "w435536547": {
+      "address": "2727 Indian Creek Drive"
+    },
+    "w435538109": {
+      "address": "1515 Euclid Avenue"
+    },
+    "w435539003": {
+      "address": "3101 Indian Creek Drive"
+    },
+    "w435539755": {
+      "address": "2129 Washington Avenue"
+    },
+    "w435539933": {
+      "address": "701 Collins Avenue"
+    },
+    "w435540119": {
+      "address": "300 21st Street"
+    },
+    "w435540322": {
+      "address": "1439 West Avenue"
+    },
+    "w435540415": {
+      "address": "3100 Collins Avenue"
+    },
+    "w435540431": {
+      "address": "4121 Indian Creek Drive"
+    },
+    "w435540466": {
+      "address": "1518 Drexel Avenue"
+    },
+    "w435540627": {
+      "address": "1255 Collins Avenue"
+    },
+    "w435540656": {
+      "address": "3003 Indian Creek Drive"
+    },
+    "w435541029": {
+      "address": "248 Washington Avenue"
+    },
+    "w435541477": {
+      "address": "1058 Collins Avenue"
+    },
+    "w435541563": {
+      "address": "947 Lenox Avenue"
+    },
+    "w435541615": {
+      "address": "508 41st Street",
+      "hours": "24/7"
+    },
+    "w435541652": {
+      "address": "1415 Euclid Avenue"
+    },
+    "w435541690": {
+      "address": "852 Collins Avenue"
+    },
+    "w435541807": {
+      "address": "3411 Indian Creek Drive"
+    },
+    "w435567152": {
+      "address": "2200 Liberty Avenue"
+    },
+    "w435567295": {
+      "address": "3500 Collins Avenue",
+      "website": "http://www.faena.com/casa-faena/"
+    },
+    "w435567733": {
+      "address": "833 6th Street"
+    },
+    "w435567770": {
+      "address": "1614 Euclid Avenue"
+    },
+    "w435568014": {
+      "address": "1460 Ocean Drive"
+    },
+    "w435568127": {
+      "address": "321 Collins Avenue"
+    },
+    "w435568356": {
+      "address": "701 Euclid Avenue"
+    },
+    "w435568477": {
+      "address": "1430 Washington Avenue"
+    },
+    "w435568716": {
+      "address": "528 Meridian Avenue"
+    },
+    "w435568881": {
+      "address": "534 Washington Avenue"
+    },
+    "w435568987": {
+      "address": "1050 Washington Avenue"
+    },
+    "w435569168": {
+      "address": "945 5th Street",
+      "hours": "24/7"
+    },
+    "w435569210": {
+      "address": "934 Michigan Avenue"
+    },
+    "w435575285": {
+      "address": "601 Washington Avenue"
+    },
+    "w435575298": {
+      "address": "236 21st Street"
+    },
+    "w435576127": {
+      "address": "1536 Jefferson Avenue"
+    },
+    "w435577249": {
+      "address": "42 Collins Avenue"
+    },
+    "w435577305": {
+      "address": "2615 Collins Avenue"
+    },
+    "w435577348": {
+      "address": "361 Collins Avenue"
+    },
+    "w435577389": {
+      "address": "411 Meridian Avenue"
+    },
+    "w435577392": {
+      "address": "555 Jefferson Avenue"
+    },
+    "w435577559": {
+      "address": "610 Espanola Way"
+    },
+    "w435577870": {
+      "address": "226 Ocean Drive"
+    },
+    "w435578344": {
+      "address": "801 Collins Avenue"
+    },
+    "w435578688": {
+      "address": "942 Pennsylvania Avenue"
+    },
+    "w435579150": {
+      "address": "1740 Jefferson Avenue"
+    },
+    "w435579204": {
+      "address": "190 Macarthur Causeway"
+    },
+    "w435579227": {
+      "address": "725 Lenox Avenue"
+    },
+    "w435583521": {
+      "address": "1500 Collins Avenue"
+    },
+    "w435584676": {
+      "address": "3120 Collins Avenue"
+    },
+    "w435584891": {
+      "address": "2191 Antarctica Way"
+    },
+    "w435585345": {
+      "address": "1601 Washington Avenue"
+    },
+    "w435585833": {
+      "address": "1032 Michigan Avenue"
+    },
+    "w435585959": {
+      "address": "361 Jefferson Avenue"
+    },
+    "w435586161": {
+      "address": "3624 Collins Avenue"
+    },
+    "w435586721": {
+      "address": "3030 Collins Avenue"
+    },
+    "w435587001": {
+      "address": "430 21st Street"
+    },
+    "w435587482": {
+      "address": "944 Collins Avenue"
+    },
+    "w435587753": {
+      "address": "736 Ocean Drive"
+    },
+    "w435587791": {
+      "address": "215 30th Street"
+    },
+    "w435587813": {
+      "address": "1746 Meridian Avenue"
+    },
+    "w435587921": {
+      "address": "3885 North Meridian Avenue"
+    },
+    "w435587986": {
+      "address": "2401 Collins Avenue E"
+    },
+    "w435728599": {
+      "address": "227 22nd Street"
+    },
+    "w435728631": {
+      "address": "2720 Collins Avenue"
+    },
+    "w435730025": {
+      "address": "3120 Collins Avenue"
+    },
+    "w435730542": {
+      "address": "2899 Collins Avenue"
+    },
+    "w435731256": {
+      "address": "507 Española Way"
+    },
+    "w435731331": {
+      "address": "919 Collins Avenue"
+    },
+    "w435731545": {
+      "address": "2800 Collins Avenue"
+    },
+    "w435731596": {
+      "address": "1701 James Avenue"
+    },
+    "w435731605": {
+      "address": "301 Washington Avenue",
+      "hours": "We-Su 10:00-16:00; PH off",
+      "entry": "ticket",
+      "website": "http://www.jewishmuseum.com/"
+    },
+    "w435731791": {
+      "address": "1615 Michigan Avenue"
+    },
+    "w435731892": {
+      "address": "2401 Pine Tree Drive"
+    },
+    "w435732222": {
+      "address": "1040 Collins Avenue"
+    },
+    "w435732487": {
+      "address": "335 Collins Avenue"
+    },
+    "w435732490": {
+      "address": "3600 Collins Avenue"
+    },
+    "w435732506": {
+      "address": "941 4th Street"
+    },
+    "w435732802": {
+      "address": "2600 Collins Avenue"
+    },
+    "w435733091": {
+      "address": "2700 Collins Avenue"
+    },
+    "w435733155": {
+      "address": "1610 Collins Avenue",
+      "hours": "24/7",
+      "website": "https://www.iberostar.com/eu/hotels/miami/iberostar-waves-berkeley-shore/"
+    },
+    "w435736715": {
+      "address": "2001 Collins Avenue"
+    },
+    "w435737396": {
+      "address": "2601 Collins Avenue"
+    },
+    "w435738579": {
+      "address": "1005 8th Street"
+    },
+    "w435738779": {
+      "address": "400 Euclid Avenue"
+    },
+    "w435738927": {
+      "address": "212 Collins Avenue"
+    },
+    "w435739039": {
+      "address": "225 Collins Avenue"
+    },
+    "w435739136": {
+      "address": "525 Meridian Avenue"
+    },
+    "w435739223": {
+      "address": "3200 Collins Avenue"
+    },
+    "w435739613": {
+      "address": "1038 11th Street"
+    },
+    "w435740177": {
+      "address": "1440 Pennsylvania Avenue"
+    },
+    "w435740245": {
+      "address": "533 Collins Avenue"
+    },
+    "w435740324": {
+      "address": "3400 Collins Avenue",
+      "hours": "Mo-Su 11:00-20:00"
+    },
+    "w435740561": {
+      "address": "919 4th Street"
+    },
+    "w435747128": {
+      "address": "1612 Jefferson Avenue"
+    },
+    "w435747498": {
+      "address": "3605 Indian Creek Drive"
+    },
+    "w435747651": {
+      "address": "2924 Collins Avenue"
+    },
+    "w435747736": {
+      "address": "1001 Collins Avenue"
+    },
+    "w435747758": {
+      "address": "1600 Euclid Avenue"
+    },
+    "w435747839": {
+      "address": "3800 Collins Avenue"
+    },
+    "w435747849": {
+      "address": "1919 Purdy Avenue"
+    },
+    "w435747872": {
+      "address": "1455 Ocean Drive"
+    },
+    "w435747964": {
+      "address": "837 4th Street"
+    },
+    "w435748003": {
+      "address": "3588 Collins Avenue"
+    },
+    "w435748190": {
+      "address": "1130 Collins Avenue"
+    },
+    "w435748331": {
+      "address": "3901 Indian Creek Drive"
+    },
+    "w435748369": {
+      "address": "4210 Collins Avenue"
+    },
+    "w435748506": {
+      "address": "421 Meridian Avenue"
+    },
+    "w435748557": {
+      "address": "3637 Indian Creek Drive"
+    },
+    "w435748594": {
+      "address": "2814 Collins Avenue"
+    },
+    "w435748748": {
+      "address": "2625 Collins Avenue"
+    },
+    "w435748949": {
+      "address": "358 Euclid Avenue"
+    },
+    "w435749059": {
+      "address": "1035 9th Street"
+    },
+    "w435805729": {
+      "address": "1817 James Avenue"
+    },
+    "w435807291": {
+      "address": "770 West 40th Street"
+    },
+    "w435807475": {
+      "address": "1004 10th Street"
+    },
+    "w435808657": {
+      "address": "1688 Meridian Avenue"
+    },
+    "w435808807": {
+      "address": "120 Macarthur Causeway"
+    },
+    "w435808942": {
+      "address": "760 Collins Avenue"
+    },
+    "w435809096": {
+      "address": "820 Arthur Godfrey Road"
+    },
+    "w435809108": {
+      "address": "2445 Collins Avenue"
+    },
+    "w435809241": {
+      "address": "1605 Pennsylvania Avenue"
+    },
+    "w435809479": {
+      "address": "2181 Port Boulevard"
+    },
+    "w435809498": {
+      "address": "2160 Park Avenue"
+    },
+    "w435809523": {
+      "address": "730 3rd Street"
+    },
+    "w435809675": {
+      "address": "1550 Pennsylvania Avenue"
+    },
+    "w435810651": {
+      "address": "4130 Collins Avenue",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/04000564"
+    },
+    "w435810756": {
+      "address": "3010 Collins Avenue"
+    },
+    "w435845018": {
+      "address": "1840 Alton Road"
+    },
+    "w435845136": {
+      "address": "1530 Collins Avenue"
+    },
+    "w435845922": {
+      "address": "1816 Meridian Avenue"
+    },
+    "w435846923": {
+      "address": "435 21st Street"
+    },
+    "w435847153": {
+      "address": "550 9th Street"
+    },
+    "w435847214": {
+      "address": "1732 Meridian Avenue"
+    },
+    "w435847457": {
+      "address": "1754 Meridian Avenue"
+    },
+    "w435847493": {
+      "address": "1120 Collins Avenue"
+    },
+    "w435847584": {
+      "address": "1420 Washington Avenue"
+    },
+    "w435847644": {
+      "address": "1552 Washington Avenue"
+    },
+    "w435847802": {
+      "address": "1428 Euclid Avenue"
+    },
+    "w435847823": {
+      "address": "600 Lenox Avenue"
+    },
+    "w435847945": {
+      "address": "524 Washington Avenue"
+    },
+    "w435848407": {
+      "address": "1801 West Avenue"
+    },
+    "w435848520": {
+      "address": "245 18th Street"
+    },
+    "w435848795": {
+      "address": "230 1st Street"
+    },
+    "w435848819": {
+      "address": "2000 Park Avenue"
+    },
+    "w435849029": {
+      "address": "337 20th Street"
+    },
+    "w435879990": {
+      "address": "411 Washington Avenue"
+    },
+    "w435881982": {
+      "address": "550 Washington Avenue"
+    },
+    "w435882554": {
+      "address": "4343 Collins Avenue"
+    },
+    "w435882584": {
+      "address": "1676 James Avenue"
+    },
+    "w435883060": {
+      "address": "1045 Lenox Avenue"
+    },
+    "w435883103": {
+      "address": "3900 Collins Avenue"
+    },
+    "w435883245": {
+      "address": "1150 Euclid Avenue"
+    },
+    "w435883801": {
+      "address": "3101 Collins Avenue",
+      "hours": "24/7",
+      "website": "https://www.riu.com/en/hotel/united-states/miami-beach/hotel-riu-plaza-miami-beach"
+    },
+    "w435883959": {
+      "address": "334 Washington Avenue"
+    },
+    "w435884368": {
+      "address": "1334 Collins Avenue"
+    },
+    "w435884456": {
+      "address": "1240 14th Street"
+    },
+    "w435884666": {
+      "address": "3025 Indian Creek Drive"
+    },
+    "w435884838": {
+      "address": "1451 Ocean Drive"
+    },
+    "w436033234": {
+      "address": "935 8th Street"
+    },
+    "w436033364": {
+      "address": "1150 Collins Avenue"
+    },
+    "w436033838": {
+      "address": "1569 Euclid Avenue"
+    },
+    "w436033915": {
+      "address": "953 Collins Avenue"
+    },
+    "w436033976": {
+      "address": "161 Washington Avenue"
+    },
+    "w436034275": {
+      "address": "237 20th Street",
+      "hours": "Mo-Su 16:00-05:00"
+    },
+    "w436034816": {
+      "address": "3737 Indian Creek Drive"
+    },
+    "w436034896": {
+      "address": "1800 Bay Road"
+    },
+    "w436035094": {
+      "address": "949 Pennsylvania Avenue"
+    },
+    "w436035140": {
+      "address": "1000 5th Street"
+    },
+    "w436039254": {
+      "address": "2201 Collins Avenue"
+    },
+    "w436039688": {
+      "address": "660 Washington Avenue",
+      "hours": "Su-We 07:00-22:30; Th-Sa 07:00-23:00"
+    },
+    "w436039728": {
+      "address": "247 Collins Avenue"
+    },
+    "w436040529": {
+      "address": "1040 10th Street"
+    },
+    "w436040636": {
+      "address": "900 4th Street"
+    },
+    "w436040891": {
+      "address": "1800 Collins Avenue"
+    },
+    "w436040980": {
+      "address": "1944 Michigan Avenue"
+    },
+    "w436041015": {
+      "address": "1775 Washington Avenue"
+    },
+    "w436041095": {
+      "address": "2155 Washington Court"
+    },
+    "w436041267": {
+      "address": "1600 Collins Avenue"
+    },
+    "w436041298": {
+      "address": "2130 Park Avenue"
+    },
+    "w436041675": {
+      "address": "927 Jefferson Avenue"
+    },
+    "w436106260": {
+      "address": "830 5th Street",
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w436108380": {
+      "address": "1130 Washington Avenue"
+    },
+    "w436108476": {
+      "address": "168 Macarthur Causeway"
+    },
+    "w436108756": {
+      "address": "1610 Drexel Avenue"
+    },
+    "w436108774": {
+      "address": "1826 Collins Avenue"
+    },
+    "w436109284": {
+      "address": "2100 Park Avenue"
+    },
+    "w436109461": {
+      "address": "1701 Collins Avenue"
+    },
+    "w436109883": {
+      "address": "4041 Collins Avenue"
+    },
+    "w436109974": {
+      "address": "40 South Pointe Drive"
+    },
+    "w436110162": {
+      "address": "401 Jefferson Avenue"
+    },
+    "w436122705": {
+      "address": "125 Ocean Drive"
+    },
+    "w436123285": {
+      "address": "3201 Collins Avenue"
+    },
+    "w436123529": {
+      "address": "4221 Pine Tree Drive"
+    },
+    "w436125635": {
+      "address": "3865 Indian Creek Drive"
+    },
+    "w436125743": {
+      "address": "300 West 40th Street"
+    },
+    "w436125852": {
+      "address": "3925 Collins Avenue"
+    },
+    "w436125995": {
+      "address": "3921 Collins Avenue",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/05001117"
+    },
+    "w436126068": {
+      "address": "1000 17th Street"
+    },
+    "w436126161": {
+      "address": "1424 Drexel Avenue"
+    },
+    "w436126199": {
+      "address": "2829 Indian Creek Drive"
+    },
+    "w436126247": {
+      "address": "227 Michigan Avenue"
+    },
+    "w436126373": {
+      "address": "259 Washington Avenue"
+    },
+    "w436126567": {
+      "address": "3801 Collins Avenue"
+    },
+    "w436126583": {
+      "address": "800 Collins Avenue"
+    },
+    "w436126801": {
+      "address": "735 Collins Avenue"
+    },
+    "w436126842": {
+      "address": "4391 Collins Avenue"
+    },
+    "w436126942": {
+      "address": "100 Ocean Drive"
+    },
+    "w441800751": {
+      "address": "3611 Collins Avenue"
+    },
+    "w447042031": {
+      "address": "4441 Collins Avenue",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/08001318",
+      "website": "https://fontainebleau.com/"
+    },
+    "w449002308": {
+      "address": "1001 Washington Avenue",
+      "hours": "We,Th 10:00-18:00; Fr 10:00-21:00; Sa,Su 10:00-18:00; Mo,Tu off",
+      "website": "http://www.wolfsonian.org/"
+    },
+    "w464464152": {
+      "entry": "ticket"
+    },
+    "w475940178": {
+      "address": "1681 Lenox Avenue"
+    },
+    "w475940180": {
+      "address": "1691 North Lincoln Lane"
+    },
+    "w480877634": {
+      "address": "6400 Fisher Island Drive"
+    },
+    "w480955423": {
+      "address": "1630 Port Boulevard",
+      "entry": "ticket"
+    },
+    "w480955424": {
+      "address": "980 Macarthur Causeway",
+      "hours": "Mo-Su 10:00-18:00",
+      "entry": "ticket",
+      "website": "http://miamichildrensmuseum.org/"
+    },
+    "w480955430": {
+      "address": "1000 Macarthur Causeway"
+    },
+    "w480955437": {
+      "address": "1020 Caribbean Way"
+    },
+    "w480955442": {
+      "address": "641 Europe Way"
+    },
+    "w480955443": {
+      "entry": "ticket"
+    },
+    "w480955446": {
+      "address": "1050 Caribbean Way"
+    },
+    "w480955451": {
+      "address": "2191 Port Boulevard"
+    },
+    "w480955460": {
+      "address": "100 MacArthur Causeway"
+    },
+    "w480955466": {
+      "address": "100 Macarthur Causeway"
+    },
+    "w480955472": {
+      "address": "2579 Antarctica Way"
+    },
+    "w480955473": {
+      "address": "2857 Antarctica Way"
+    },
+    "w480955480": {
+      "address": "140 Macarthur Causeway"
+    },
+    "w480955481": {
+      "address": "150 Macarthur Causeway"
+    },
+    "w481296589": {
+      "address": "952 Collins Avenue"
+    },
+    "w481296590": {
+      "address": "960 Collins Avenue"
+    },
+    "w481296592": {
+      "address": "910 Collins Avenue"
+    },
+    "w481296594": {
+      "address": "920 Collins Avenue"
+    },
+    "w481296596": {
+      "address": "944 Washington Avenue"
+    },
+    "w481648934": {
+      "address": "450 Alton Road"
+    },
+    "w481648943": {
+      "address": "816 Commerce Street"
+    },
+    "w481648944": {
+      "address": "730 1st Street",
+      "hours": "Mo-Th 12:00-15:00, 17:30-23:00; Fr 12:00-15:30, 17:30-00:00; Sa 12:00-00:00; Su 12:00-15:00, 17:30-23:00"
+    },
+    "w481648945": {
+      "address": "344 Alton Road"
+    },
+    "w481651651": {
+      "address": "61 Collins Avenue"
+    },
+    "w481651652": {
+      "address": "36 Ocean Drive",
+      "hours": "Mo-Th 12:00-15:00, 17:30-24:00; Fr 12:00-15:00, 17:30-01:00; Sa 12:00-15:00, 18:30-01:00"
+    },
+    "w483322279": {
+      "address": "2100 Collins Avenue",
+      "hours": "We-Su 12:00-17:00; Nov Th[4] off; Dec 25 off",
+      "entry": "ticket",
+      "website": "http://www.bassmuseum.org/"
+    },
+    "w483323074": {
+      "address": "2216 Park Avenue"
+    },
+    "w483323075": {
+      "address": "318 21st Street"
+    },
+    "w560720741": {
+      "address": "1301 Alton Road"
+    },
+    "w560720747": {
+      "address": "1329 Alton Road",
+      "hours": "Su-Sa 08:00-19:00"
+    },
+    "w560720748": {
+      "address": "1329 Alton Road"
+    },
+    "w564772302": {
+      "address": "1021 Lincoln Road",
+      "hours": "Mo-Sa 10:00-23:00; Su 12:00-22:00"
+    },
+    "w564984247": {
+      "address": "1685 Washington Avenue"
+    },
+    "w564984251": {
+      "address": "350 Lincoln Road"
+    },
+    "w564987071": {
+      "address": "1601 Drexel Avenue",
+      "entry": "ticket"
+    },
+    "w567457236": {
+      "address": "2940 Collins Avenue"
+    },
+    "w567675306": {
+      "address": "510 Ocean Drive"
+    },
+    "w586107955": {
+      "address": "1231 17th Street"
+    },
+    "w589360337": {
+      "address": "1040 Lincoln Road",
+      "hours": "Tu-Sa 12:00-17:00",
+      "website": "http://www.colonytheatremiamibeach.com/"
+    },
+    "w589360340": {
+      "address": "1000 Lincoln Road"
+    },
+    "w589547448": {
+      "address": "723 North Lincoln Lane",
+      "hours": "Mo-Su 09:30-21:30"
+    },
+    "w589549222": {
+      "address": "1674 Meridian Avenue"
+    },
+    "w589663852": {
+      "address": "1601 Alton Road",
+      "hours": "24/7"
+    },
+    "w590909927": {
+      "address": "1825 Collins Avenue",
+      "hours": "24/7"
+    },
+    "w590909936": {
+      "address": "1901 Collins Avenue"
+    },
+    "w591571018": {
+      "address": "530 Lincoln Road"
+    },
+    "w594907393": {
+      "address": "3420 Collins Avenue",
+      "hours": "Tu-Sa 11:00-18:00"
+    },
+    "w602149049": {
+      "address": "3315 Collins Avenue"
+    },
+    "w602698097": {
+      "address": "11 Washington Avenue"
+    },
+    "w637335321": {
+      "address": "246 Jefferson Avenue"
+    },
+    "w639617563": {
+      "address": "3300 Collins Avenue"
+    },
+    "w640170845": {
+      "address": "1534 Euclid Avenue"
+    },
+    "w640953799": {
+      "address": "1131 Collins Avenue"
+    },
+    "w640953802": {
+      "address": "1111 Collins Avenue"
+    },
+    "w640953825": {
+      "address": "1400 Collins Avenue",
+      "hours": "24/7"
+    },
+    "w640953833": {
+      "address": "405 Española Way"
+    },
+    "w640954428": {
+      "address": "2469 Collins Avenue"
+    },
+    "w640954578": {
+      "address": "2000 Convention Center Drive"
+    },
+    "w646126751": {
+      "address": "1215 West Avenue"
+    },
+    "w672180622": {
+      "address": "2912 Collins Avenue"
+    },
+    "w672180628": {
+      "address": "2901 Collins Avenue",
+      "website": "https://www.marriott.com/hotels/travel/miaeb-the-miami-beach-edition/"
+    },
+    "w676349820": {
+      "address": "4101 Pine Tree Drive"
+    },
+    "w688392280": {
+      "address": "1020 Ocean Drive"
+    },
+    "w763447699": {
+      "address": "1700 Michigan Avenue",
+      "website": "http://www.cubanhebrew.com/"
+    },
+    "w76689875": {
+      "address": "1901 Convention Center Drive"
+    },
+    "w772061842": {
+      "address": "1550 Lenox Avenue"
+    },
+    "w827405028": {
+      "address": "424 West 40th Street"
+    },
+    "w827405068": {
+      "address": "4000 Collins Avenue"
+    },
+    "w827412347": {
+      "address": "1425 Collins Avenue"
+    },
+    "w827412354": {
+      "address": "2315 Pinetree Drive"
+    },
+    "w827416826": {
+      "address": "320 Ocean Drive"
+    },
+    "w827416827": {
+      "address": "615 Collins Avenue"
+    },
+    "w827740907": {
+      "address": "1300 Monad Terrace"
+    },
+    "w827740921": {
+      "address": "1330 West Avenue"
+    },
+    "w827740924": {
+      "address": "1750 Alton Road"
+    },
+    "w828252890": {
+      "address": "1045 5th Street",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    "w828252897": {
+      "address": "426 Euclid Avenue"
+    },
+    "w828252912": {
+      "address": "1 Fisher Island Drive"
+    },
+    "w828252913": {
+      "address": "180 MacArthur Causeway"
+    },
+    "w89640206": {
+      "address": "2341 Collins Avenue"
+    },
+    "w903188510": {
+      "address": "1111 Lincoln Road"
+    },
+    "w917283053": {
+      "address": "1545 Collins Avenue"
+    },
+    "w917311823": {
+      "address": "1801 Collins Avenue",
+      "website": "https://shelborne.com/"
+    },
+    "w917742178": {
+      "address": "1530 Washington Avenue"
+    },
+    "w919072632": {
+      "address": "915 Washington Avenue"
+    },
+    "w936264331": {
+      "address": "1350 Collins Avenue"
+    }
+  }
+}

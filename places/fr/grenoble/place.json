@@ -1,0 +1,160 @@
+{
+  "id": "fr/grenoble",
+  "name": "Grenoble",
+  "region": "Auvergne-Rhône-Alpes",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "格勒诺布尔",
+      "region": "奥弗涅-罗讷-阿尔卑斯"
+    },
+    "es": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "fr": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "ja": {
+      "name": "グルノーブル",
+      "region": "オーヴェルニュ＝ローヌ＝アルプ地域圏"
+    },
+    "de": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhone-Alpen"
+    },
+    "pt": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "it": {
+      "name": "Grenoble",
+      "region": "Alvernia-Rodano-Alpi"
+    },
+    "ko": {
+      "name": "그르노블",
+      "region": "오베르뉴론알프"
+    },
+    "hi": {
+      "name": "ग्रेनोब्ल",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "pl": {
+      "name": "Grenoble",
+      "region": "Owernia-Rodan-Alpy"
+    },
+    "ru": {
+      "name": "Гренобль",
+      "region": "Овернь — Рона — Альпы"
+    },
+    "he": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "fi": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "ar": {
+      "name": "غرونوبل",
+      "region": "أوفيرن-رون ألب"
+    },
+    "id": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "tr": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "vi": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "ne": {
+      "name": "Grenoble",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "th": {
+      "name": "เกรอนอบล์",
+      "region": "Auvergne-Rhône-Alpes"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.18756,
+    5.73578
+  ],
+  "reach": 3000,
+  "population": 157477,
+  "populationSource": "https://www.openstreetmap.org/relation/80348",
+  "qualifies": "Grenoble has about 157,477 people.",
+  "osm": "relation/80348",
+  "wikidata": "Q1289",
+  "style": "city",
+  "maintainers": ["thomascharbonneau-tech"],
+  "photos": [
+    600,
+    1380,
+    3150
+  ],
+  "counts": {
+    "mapped": 26356,
+    "drawn": 26000,
+    "recorded": 24449,
+    "floors": 190,
+    "guessed": 1361,
+    "sections": 13101,
+    "bridges": 334,
+    "trees": 100000,
+    "mappedTrees": 42876,
+    "canopy": 68230
+  },
+  "relief": 405,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [45.1906, 5.7278],
+    "facing": 45,
+    "distance": 600,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [45.1898, 5.7262],
+    "facing": 30
+  },
+  "landmarks": [
+    {"id":"w33695011","name":"Cathédrale Notre-Dame","wikidata":"Q2942283","names":{"zh":"格勒诺布尔主教座堂","es":"Catedral de Nuestra Señora","fr":"Cathédrale Notre-Dame de Grenoble","ja":"大聖堂","de":"Kathedrale von Grenoble","it":"Cattedrale di Grenoble","ru":"Гренобльский собор","id":"Katedral Grenoble","tr":"Grenoble Katedrali"}},
+    {"id":"w28696571","name":"Tour Perret","wikidata":"Q2446035","names":{"zh":"佩雷塔","fr":"Tour Perret","de":"Tour Perret","it":"Torre Perret","tr":"Perret Kulesi"}},
+    {"id":"w5107373","name":"Musée de Grenoble","wikidata":"Q1952944","names":{"zh":"格勒諾布爾美術館","es":"Museo de Grenoble","fr":"Musée de Grenoble","ja":"グルノーブル美術館","de":"Musée de Grenoble","pt":"Museu de Grenoble","it":"Museo di Grenoble","ko":"그르노블 미술관","pl":"Musée de Grenoble","he":"מוזיאון גרנובל"}},
+    {"id":"r105588","name":"Palais du Parlement du Dauphiné","wikidata":"Q3361193","names":{"zh":"多菲内议会宫","es":"Palacio del Parlamento del Delfinado","fr":"Palais du parlement du Dauphiné","ja":"高等法院の庁舎","it":"Palazzo del Parlamento del Delfinato"}},
+    {"id":"w35095625","name":"Muséum d'histoire naturelle","names":{"fr":"Muséum d'histoire naturelle de Grenoble","tr":"Grenoble Doğa Tarihi Müzesi"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

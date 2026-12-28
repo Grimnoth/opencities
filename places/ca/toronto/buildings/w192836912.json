@@ -1,0 +1,17 @@
+{
+  "id": "w192836912",
+  "name": "Stone Distillery",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 32.7,
+      "source": "https://open.toronto.ca/dataset/3d-massing/",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/192836912",
+    "https://www.toronto.ca/legdocs/mmis/2016/pb/bgrd/backgroundfile-98818.pdf#page=75"
+  ],
+  "notes": "Height at the stone distillery chimney above the City of Toronto survey's local grade in 3D Massing group 3134."
+}

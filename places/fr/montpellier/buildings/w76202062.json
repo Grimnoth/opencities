@@ -1,0 +1,95 @@
+{
+ "id": "w76202062",
+ "name": "Université Paul-Valéry",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 15.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.622599, 3.8730238],
+    [43.6225316, 3.872937],
+    [43.6224777, 3.8730238],
+    [43.6224822, 3.8730363],
+    [43.6222307, 3.8734333],
+    [43.6222981, 3.8735077]
+   ],
+   "top": 3.2,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6222999, 3.8735173],
+    [43.6225586, 3.8731035],
+    [43.622485, 3.8730164],
+    [43.6222264, 3.8734302]
+   ],
+   "top": 13.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6222969, 3.8735056],
+    [43.6225506, 3.8731026],
+    [43.6224903, 3.8731088],
+    [43.6222927, 3.8734225]
+   ],
+   "top": 15.1,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6222927, 3.8734225],
+    [43.6224903, 3.8731088],
+    [43.6224861, 3.8730257],
+    [43.6222324, 3.8734287]
+   ],
+   "top": 15.1,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6225563, 3.8731008],
+    [43.622607, 3.8730179],
+    [43.6225358, 3.8729352],
+    [43.622485, 3.8730164]
+   ],
+   "top": 3.6,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6224903, 3.8731088],
+    [43.6225506, 3.8731026],
+    [43.6224861, 3.8730257]
+   ],
+   "top": 14.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6222969, 3.8735056],
+    [43.6222927, 3.8734225],
+    [43.6222324, 3.8734287]
+   ],
+   "top": 14.8,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

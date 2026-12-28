@@ -1,0 +1,80 @@
+{
+ "id": "w1072002986",
+ "name": "Institut Agro Montpellier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6176358, 3.8575034],
+    [43.6176313, 3.8575344],
+    [43.6179008, 3.8578756],
+    [43.6178829, 3.8579004],
+    [43.6179008, 3.8579252],
+    [43.61782, 3.8580555],
+    [43.6178649, 3.8581051],
+    [43.6179951, 3.8579066],
+    [43.6178155, 3.8576771],
+    [43.6178379, 3.8576399],
+    [43.6177885, 3.8575779],
+    [43.6177975, 3.8575717],
+    [43.6176852, 3.8574352]
+   ],
+   "top": 3.1,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6178921, 3.8578703],
+    [43.6179046, 3.8578859],
+    [43.6179378, 3.8578353],
+    [43.6178168, 3.8576854],
+    [43.6178425, 3.8576462],
+    [43.6177931, 3.8575851],
+    [43.617763, 3.8576311],
+    [43.6176424, 3.8574817],
+    [43.6176269, 3.8575053],
+    [43.6175813, 3.8574489],
+    [43.6175841, 3.8574447],
+    [43.617579, 3.8574384],
+    [43.617563, 3.8574629]
+   ],
+   "top": 3.6,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.617763, 3.8576311],
+    [43.6178025, 3.8575707],
+    [43.6176819, 3.8574212],
+    [43.6176424, 3.8574817]
+   ],
+   "top": 3.5,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6179965, 3.857908],
+    [43.6179378, 3.8578353],
+    [43.6178917, 3.8579058],
+    [43.6179504, 3.8579785]
+   ],
+   "top": 3.8,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

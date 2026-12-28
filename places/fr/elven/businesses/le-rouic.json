@@ -1,0 +1,13 @@
+{
+  "id": "le-rouic",
+  "name": "Le Rouic",
+  "category": "truck body builder",
+  "at": [47.72105, -2.58703],
+  "building": "w839602404",
+  "address": "Allée Maryse Bastié, ZA de Lamboux",
+  "website": "https://www.lerouic.com/",
+  "hours": "Mon to Fri 8:00 to 12:00, 13:15 to 17:00",
+  "source": "https://www.lerouic.com/contact.html",
+  "checked": "2026-12-26",
+  "by": "gjv9bdy422-prog"
+}

@@ -63,7 +63,7 @@ test("traffic lights stand beside a crossing, facing the drivers, and take turns
 });
 test("a lamp knows its own street", () => assert.equal(streetOf(roadsOf([[12, -400, 0, 400, 0], [6, 0, -400, 0, 400]]), [30, 8, 6, 12]).road, 0));
 
-function signFixture(t, centers) {
+function signFixture(t, centers, records) {
   t.mock.method(performance, "now", () => 0);
   const pen = { measureText: (text) => ({ width: text.length * 10 }), fillRect() {}, strokeRect() {}, fillText() {} };
   const doc = globalThis.document;
@@ -72,12 +72,34 @@ function signFixture(t, centers) {
   const renderer = { initTexture() {}, copyTextureToTexture() {} }, ground = () => 0, noRoof = () => -Infinity;
   const blocks = solidsOf({ buildings: centers.map((x) => [`w${x}`, 20, 2 * x - 15, -15, 2 * x + 15, -15, 2 * x + 15, 15, 2 * x - 15, 15]) }, ground, true);
   const world = worldOf([], ground, []), roads = roadsOf([[12, -100, -45, 220, -45]]);
-  const file = { shops: centers.map((x) => ({ id: `n${x}`, kind: "cafe", name: "Cafe", at: [x, 0] })), timeZone: "UTC" };
-  const shops = shopsOf(new THREE.Scene(), world, roads, file, (at) => at, {}, true);
+  const file = { shops: centers.map((x, i) => ({ id: `n${x}`, kind: "cafe", name: "Cafe", ...records?.[i], at: [x, 0] })), timeZone: "UTC" };
+  const scene = new THREE.Scene(), shops = shopsOf(scene, world, roads, file, (at) => at, {}, true);
   t.after(() => shops.dispose());
   const follow = (solids) => { world.setSolids(solids, noRoof); shops.follow(renderer, 0, 20, solids); };
-  return { shops, blocks, follow };
+  const lowest = (mesh = 0) => {
+    const p = scene.children[mesh].geometry.attributes.position;
+    let y = Infinity;
+    for (let i = 0; i < p.count; i++) if (p.getZ(i)) y = Math.min(y, p.getY(i));
+    return y;
+  };
+  return { shops, blocks, follow, lowest };
 }
+
+test("a chain's shop window looks like any other shop's, and leaves with its wall", (t) => {
+  const { blocks, follow, lowest } = signFixture(t, [0], [{ kind: "convenience", name: "7-Eleven" }]);
+  follow(blocks); // The sign, then its light on the pavement, then the window with a room behind it
+  assert.ok(lowest() > 3 && lowest() < Infinity);
+  assert.ok(lowest(2) < 0);
+  follow([]);
+  assert.equal(lowest(), Infinity);
+  assert.equal(lowest(2), Infinity);
+});
+
+test("a fence never gets a shop sign, even when its uphill end is tall enough", (t) => {
+  const { shops, blocks, follow } = signFixture(t, [0]);
+  follow([{ ...blocks[0], site: true }]);
+  assert.equal(shops.count(), 0);
+});
 
 test("a streamed shop sign follows its wall arriving, leaving and returning", (t) => {
   const { shops, blocks, follow } = signFixture(t, [0]);

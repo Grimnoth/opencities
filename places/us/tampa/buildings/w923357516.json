@@ -1,0 +1,107 @@
+{
+  "id": "w923357516",
+  "name": "JW Marriott Tampa Water Street",
+  "by": "unbowedgod",
+  "notes": "The 2007 surface predates this office or hotel. Height follows the architectural top reported by CVU. The footprint is mapped. Setbacks, cladding and colors are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/923357516/full.json",
+    "https://www.skyscrapercenter.com/building/jw-marriott-tampa/31061",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9423829,
+          -82.453239
+        ],
+        [
+          27.9420036,
+          -82.4543521
+        ],
+        [
+          27.9419581,
+          -82.4543309
+        ],
+        [
+          27.9414717,
+          -82.4541068
+        ],
+        [
+          27.9415182,
+          -82.4539224
+        ],
+        [
+          27.9415269,
+          -82.4538877
+        ],
+        [
+          27.9415358,
+          -82.4538522
+        ],
+        [
+          27.9417595,
+          -82.4529651
+        ],
+        [
+          27.9418533,
+          -82.4530063
+        ]
+      ],
+      "top": 21.0,
+      "wall": "#cabca7",
+      "windows": "separate",
+      "roofColor": "#b4b1a5"
+    },
+    {
+      "outline": [
+        [
+          27.94166478,
+          -82.45418636
+        ],
+        [
+          27.94175574,
+          -82.45392089
+        ],
+        [
+          27.94209912,
+          -82.45407167
+        ],
+        [
+          27.94200816,
+          -82.45433714
+        ]
+      ],
+      "top": 90.8,
+      "wall": "#d7cec0",
+      "windows": "bands",
+      "roofColor": "#bdbdb5",
+      "base": 21.0
+    },
+    {
+      "outline": [
+        [
+          27.94190649,
+          -82.45398709
+        ],
+        [
+          27.94201694,
+          -82.45366473
+        ],
+        [
+          27.94220957,
+          -82.45374931
+        ],
+        [
+          27.94209912,
+          -82.45407167
+        ]
+      ],
+      "top": 90.8,
+      "wall": "#d7cec0",
+      "windows": "bands",
+      "roofColor": "#d7cec0",
+      "base": 21.0
+    }
+  ]
+}

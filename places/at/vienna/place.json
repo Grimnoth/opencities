@@ -1,0 +1,235 @@
+{
+  "id": "at/vienna",
+  "name": "Vienna",
+  "region": null,
+  "country": "Austria",
+  "names": {
+    "zh": {
+      "name": "维也纳",
+      "region": null
+    },
+    "es": {
+      "name": "Viena",
+      "region": null
+    },
+    "fr": {
+      "name": "Vienne",
+      "region": null
+    },
+    "ja": {
+      "name": "ウィーン",
+      "region": null
+    },
+    "de": {
+      "name": "Wien",
+      "region": null
+    },
+    "pt": {
+      "name": "Viena",
+      "region": null
+    },
+    "it": {
+      "name": "Vienna",
+      "region": null
+    },
+    "ko": {
+      "name": "빈",
+      "region": null
+    },
+    "hi": {
+      "name": "वियना",
+      "region": null
+    },
+    "pl": {
+      "name": "Wiedeń",
+      "region": null
+    },
+    "ru": {
+      "name": "Вена",
+      "region": null
+    },
+    "he": {
+      "name": "וינה",
+      "region": null
+    },
+    "fi": {
+      "name": "Wien",
+      "region": null
+    },
+    "ar": {
+      "name": "فيينا",
+      "region": null
+    },
+    "id": {
+      "name": "Wina",
+      "region": null
+    },
+    "tr": {
+      "name": "Viyana",
+      "region": null
+    },
+    "vi": {
+      "name": "Viên",
+      "region": null
+    },
+    "ne": {
+      "name": "भिएना",
+      "region": null
+    },
+    "th": {
+      "name": "เวียนนา",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    48.2035,
+    16.352
+  ],
+  "reach": 5000,
+  "population": 2042036,
+  "populationSource": "https://www.openstreetmap.org/relation/109166",
+  "qualifies": "Vienna has about 2,042,036 people.",
+  "osm": "relation/109166",
+  "wikidata": "Q1741",
+  "style": "vienna",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 76669,
+    "drawn": 44200,
+    "recorded": 43677,
+    "floors": 376,
+    "guessed": 147,
+    "sections": 33619,
+    "bridges": 581,
+    "trees": 110000,
+    "mappedTrees": 158361,
+    "canopy": 0
+  },
+  "relief": 163,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      48.2085,
+      16.3731
+    ],
+    "facing": 35,
+    "distance": 430,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      48.2064,
+      16.3638
+    ],
+    "facing": 149
+  },
+  "landmarks": [
+    {"id":"w212496461","name":"St. Stephen's Cathedral","names":{"zh":"斯德望主教座堂","es":"Catedral de San Esteban","fr":"Cathédrale Saint-Étienne de Vienne","ja":"シュテファン大聖堂","de":"Stephansdom","pt":"Catedral de Santo Estêvão","it":"Cattedrale metropolitana di Santo Stefano","ko":"슈테판 대성당","pl":"Katedra św. Szczepana w Wiedniu","ru":"Собор Святого Стефана в Вене","he":"קתדרלת סטפנוס הקדוש","fi":"Stephansdom","ar":"كاتدرائية القديس إسطيفانوس","id":"Katedral St. Stephan","tr":"Aziz Stephan Katedrali","vi":"Nhà thờ St. Stephen","th":"ชเต็ฟฟันส์โดม"}},
+    {"id":"w8756754","name":"Schönbrunn Palace","names":{"zh":"美泉宫","es":"Palacio de Schönbrunn","fr":"Château de Schönbrunn","ja":"シェーンブルン宮殿","de":"Schloss Schönbrunn","pt":"Palácio de Schönbrunn","it":"Castello di Schönbrunn","ko":"쇤브룬궁","hi":"शनब्रन महल","pl":"Pałac Schönbrunn","ru":"Шёнбрунн","he":"ארמון שנברון","fi":"Schönbrunnin linna","ar":"قصر شونبرون","id":"Istana Schönbrunn","tr":"Schönbrunn Sarayı","vi":"Dinh Schönbrunn","th":"พระราชวังเชินบรุน"}},
+    {"id":"w97979331","name":"Giant Ferris Wheel","wikidata":"Q697578","names":{"zh":"维也纳摩天轮","es":"Noria de Viena","fr":"Grande Roue de Vienne","ja":"大観覧車","de":"Wiener Riesenrad","it":"Riesenrad","ko":"빈 대관람차","pl":"Wiener Riesenrad","he":"וינר ריזנראד","id":"Riesenrad"}},
+    {"id":"w8097149","name":"Karlskirche","names":{"zh":"查理教堂","es":"Iglesia de San Carlos Borromeo","fr":"Église Saint-Charles-Borromée","ja":"カールス教会","de":"Wiener Karlskirche","pt":"Igreja de São Carlos Borromeu","it":"Chiesa di San Carlo Borromeo","ko":"카를 성당","hi":"कार्लस्किर्खे","pl":"Kościół św. Karola Boromeusza w Wiedniu","ru":"Карлскирхе","he":"קארלסקירכה","fi":"Karlskirche","ar":"كنيسة كارل في فيينا","id":"Karlskirche","tr":"Karl Kilisesi","vi":"Karlskirche"}},
+    {"id":"w5887599","name":"Upper Belvedere","names":{"de":"Oberes Belvedere","ru":"Верхний Бельведер","tr":"Yukarı Belvedere Sarayı"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.48677/5848e256-511d-452b-a74d-db758917a1e9",
+      "name": "Bundesamt für Eich- und Vermessungswesen (BEV), ALS DTM 1 m, flown in 2023 over Vienna, edited by OpenCities",
+      "used": "Bare ground"
+    },
+    {
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.48677/5848e256-511d-452b-a74d-db758917a1e9",
+      "name": "Bundesamt für Eich- und Vermessungswesen (BEV), ALS DSM 1 m, flown in 2023 over Vienna, edited by OpenCities",
+      "used": "Heights, shapes and colors of roofs, and towers that the map has no sections for"
+    },
+    {
+      "license": "CC BY 4.0",
+      "url": "https://doi.org/10.48677/5848e256-511d-452b-a74d-db758917a1e9",
+      "name": "Bundesamt für Eich- und Vermessungswesen (BEV), ALS DSM 1 m, flown in 2023 over Vienna, edited by OpenCities",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "armandParser",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/212496461",
+      "used": "Shape of St. Stephen's Cathedral"
+    },
+    {
+      "name": "armandParser",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/8756754",
+      "used": "Shape of Schönbrunn Palace"
+    },
+    {
+      "name": "armandParser",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/97979331",
+      "used": "Shape of Giant Ferris Wheel"
+    },
+    {
+      "name": "armandParser",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/8097149",
+      "used": "Shape of Karlskirche"
+    },
+    {
+      "name": "armandParser",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/5887599",
+      "used": "Shape of Upper Belvedere"
+    },
+    {
+      "license": "CC BY 4.0",
+      "url": "https://data.wien.gv.at",
+      "name": "Datenquelle: Stadt Wien – data.wien.gv.at, Orthofoto 2025, edited by OpenCities",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/23329490",
+      "used": "Shape of Peterskirche"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/11101",
+      "used": "Shape of Vienna City Hall"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/54286",
+      "used": "Shape of Austrian Parliament Building"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/8097595",
+      "used": "Shape of Vienna State Opera"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/3898175",
+      "used": "Shape of Hofburg"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "w907364216",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "Parking roof median is 13.6 m. The shifted grid picked up the Fifth Third office beside it.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/907364216/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.947141,
+          -82.4583767
+        ],
+        [
+          27.9470961,
+          -82.4585061
+        ],
+        [
+          27.9470921,
+          -82.4585047
+        ],
+        [
+          27.9470739,
+          -82.4584964
+        ],
+        [
+          27.9470549,
+          -82.4584881
+        ],
+        [
+          27.9470116,
+          -82.4584694
+        ],
+        [
+          27.9468677,
+          -82.4584071
+        ],
+        [
+          27.9467981,
+          -82.4583769
+        ],
+        [
+          27.946936,
+          -82.457969
+        ],
+        [
+          27.9470513,
+          -82.4580199
+        ],
+        [
+          27.947197,
+          -82.4580833
+        ],
+        [
+          27.9471172,
+          -82.4583129
+        ]
+      ],
+      "top": 13.6,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

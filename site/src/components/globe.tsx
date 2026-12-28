@@ -35,9 +35,11 @@ const ballFragment = `uniform sampler2D uMap; uniform float uShow; varying vec2 
 const airFragment = "varying vec3 vN; void main() { float a = pow(max(0.0, 0.6 - dot(normalize(vN), vec3(0.0, 0.0, 1.0))), 5.0); gl_FragColor = vec4(0.36, 0.62, 0.95, 1.0) * a * 2.4; }";
 const pinVertex = "attribute vec3 aColor; varying vec3 vColor; varying vec2 vAt; void main() { vColor = aColor; vAt = position.xz; gl_Position = projectionMatrix * modelViewMatrix * instanceMatrix * vec4(position, 1.0); }";
 // A fine dot with a dark hairline and a soft glow.
+/** How much of a disc is its bright dot. */
+const CORE = 0.42;
 const pinFragment = `varying vec3 vColor; varying vec2 vAt;
   void main() {
-    float r = length(vAt), soft = fwidth(r), core = 1.0 - smoothstep(0.42 - soft, 0.42, r), line = 1.0 - smoothstep(0.49 - soft, 0.49, r), glow = 0.6 * pow(max(0.0, 1.0 - r), 2.0);
+    float r = length(vAt), soft = fwidth(r), core = 1.0 - smoothstep(${CORE} - soft, ${CORE}, r), line = 1.0 - smoothstep(0.49 - soft, 0.49, r), glow = 0.6 * pow(max(0.0, 1.0 - r), 2.0);
     gl_FragColor = vec4(mix(mix(vColor, vec3(0.05, 0.12, 0.18), line), vColor, core), max(line, glow));
   }`;
 
@@ -81,9 +83,14 @@ export function Globe(props: Props) {
     const size = new ResizeObserver(() => { width = Math.max(1, el.clientWidth); height = Math.max(1, el.clientHeight); renderer.setSize(width, height, false); camera.aspect = width / height; camera.fov = width < height ? 32 / Math.max(0.5, camera.aspect) : 32; camera.updateProjectionMatrix(); renderer.render(scene, camera); /* resizing clears the picture */ });
     size.observe(el);
     const flat = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), m = new THREE.Matrix4(), q = new THREE.Quaternion(), color = new THREE.Color();
+    /** How far each place is from the one next to it, on a globe whose radius is 1. */
+    const apart = spots.map((a, i) => spots.reduce((least, b, j) => (i === j ? least : Math.min(least, a.distanceTo(b))), 9));
+    /** How many pixels one unit covers at a place. */
+    const scale = (i: number) => height / (2 * Math.tan((camera.fov * D) / 2) * spots[i].distanceTo(camera.position));
+    /** A dot's radius on screen, in pixels. Dots with close neighbors are smaller, and grow to full size as people zoom in and they move apart. */
+    const wide = (i: number) => { const small = width < 700, least = small ? 6 : 9, most = small ? 11 : 13; return Math.max(least, Math.min(most, apart[i] * scale(i) * 0.5)); };
     /** Where a place is on screen, or null behind the globe. */
-    const screen = (i: number): [number, number] | null => { if (spots[i].dot(camera.position) < 1.02) return null; flat.copy(spots[i]).multiplyScalar(1.0 + tall() * 0.7).project(camera); return [(flat.x * 0.5 + 0.5) * width, (-flat.y * 0.5 + 0.5) * height]; };
-    const tall = () => (cam.far - 1) * (places.length > 60 ? 0.0105 : 0.017);
+    const screen = (i: number): [number, number] | null => { if (spots[i].dot(camera.position) < 1.02) return null; flat.copy(spots[i]).project(camera); return [(flat.x * 0.5 + 0.5) * width, (-flat.y * 0.5 + 0.5) * height]; };
 
     const draw = (now: number) => {
       const dt = Math.max(0, Math.min(0.05, (now - before) / 1000)) /* the first frame can be stamped before we started */, { shown, hover, dive, onArrive } = live.current, follow = still ? 1 : 1 - Math.exp(-dt * (dive ? 5 : 7));
@@ -94,13 +101,14 @@ export function Globe(props: Props) {
       camera.position.copy(at([cam.lat, cam.lon], cam.far));
       camera.lookAt(0, 0, 0);
       camera.updateMatrixWorld();
-      const on = new Set(shown), high = tall();
+      const on = new Set(shown), over = places.findIndex((p) => p.id === hover);
       places.forEach((p, i) => {
-        const big = p.id === hover ? 1.8 : 1, s = on.has(p) ? high * big : 0;
+        // The one under the pointer is drawn last, so it lies on top of its neighbors.
+        const slot = i === over ? places.length - 1 : over >= 0 && i > over ? i - 1 : i, s = on.has(p) ? ((wide(i) / CORE) * (i === over ? 1.4 : 1)) / scale(i) : 0;
         q.setFromUnitVectors(up, spots[i]);
-        pins.setMatrixAt(i, m.compose(spots[i], q, flat.setScalar(s)));
+        pins.setMatrixAt(slot, m.compose(spots[i], q, flat.setScalar(s)));
         color.set(p.id === hover ? "#ffffff" : p.kind === "park" ? "#8cf0b4" : "#ffd68c");
-        paint.setXYZ(i, color.r, color.g, color.b);
+        paint.setXYZ(slot, color.r, color.g, color.b);
       });
       pins.instanceMatrix.needsUpdate = paint.needsUpdate = true;
       renderer.render(scene, camera);
@@ -115,7 +123,7 @@ export function Globe(props: Props) {
         node.style.color = p === first ? "#000" : "#fff";
         node.style.zIndex = p === first ? "2" : "1";
         node.style.visibility = "visible";
-        node.style.transform = `translate(${xy[0]}px,${xy[1] - 12}px) translate(-50%,-100%)`;
+        node.style.transform = `translate(${xy[0]}px,${xy[1] - wide(places.indexOf(p)) * 1.4 - 5}px) translate(-50%,-100%)`;
       });
       frame = requestAnimationFrame(draw);
     };
@@ -123,7 +131,8 @@ export function Globe(props: Props) {
 
     const near = (e: PointerEvent) => {
       const r = view.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, on = new Set(live.current.shown);
-      let best: Listed | null = null, d = e.pointerType === "touch" ? 30 : 18;
+      // The nearest one wins, so a wide reach does no harm where dots are close together.
+      let best: Listed | null = null, d = e.pointerType === "touch" ? 40 : 28;
       places.forEach((p, i) => { if (!on.has(p)) return; const s = screen(i); if (!s) return; const l = Math.hypot(s[0] - x, s[1] - y); if (l < d) [best, d] = [p, l]; });
       return best as Listed | null;
     };
@@ -142,7 +151,7 @@ export function Globe(props: Props) {
         if (g0) goal.far = Math.min(6, Math.max(1.35, 1 + (goal.far - 1) * (g0 / Math.max(1, gap()))));
         else { goal.lon -= (dx * per) / Math.max(0.35, Math.cos(goal.lat * D)); goal.lat = Math.max(-80, Math.min(80, goal.lat + dy * per)); }
       },
-      pointerup: (e) => { fingers.delete(e.pointerId); if (walked < 8 && !e.button) { const p = near(e); if (p) live.current.onPick(p); } },
+      pointerup: (e) => { fingers.delete(e.pointerId); /* A fingertip rolls a little on every tap. */ if (walked < (e.pointerType === "touch" ? 16 : 8) && !e.button) { const p = near(e); if (p) live.current.onPick(p); } },
       pointercancel: (e) => void fingers.delete(e.pointerId),
       pointerleave: () => live.current.onHover(null),
     };

@@ -18,6 +18,30 @@ regenerate Orakai and Nakwon, and with `seoul-sejong.mjs`, `seoul-jongno.mjs` or
 Way 1136100460 is a construction area, not a building, so `completed` cannot
 restore G1 Seoul. Recheck both footprints when OpenStreetMap adds the towers.
 
+## Cheonggyecheon, from Cheonggye Plaza to Samilgyo
+
+`npm run new` fills the stream in again: it drops the cut in the ground, the
+bridge decks, the moved lanes, the sidewalk colors and the street trees. Run all
+the scripts above first, then these three, in this order:
+
+```sh
+export NODE_OPTIONS=--experimental-strip-types
+node site/scripts/art/cheonggyecheon-line.mjs --read .cache/Seoul.osm.pbf
+node site/scripts/art/cheonggyecheon-ground.mjs
+node site/scripts/art/cheonggyecheon.mjs
+```
+
+The second script cuts the ground once and refuses to cut it again. Keep a copy of
+the scene.json that `npm run new` made, and to change the cut pass it with
+`--from copy.json`. The third can run any number of times. All three write the
+same files every time.
+
+- From OpenStreetMap: the lines of the walls, water, paths, stairs, fountain basin, stepping stones and crossings.
+- Estimated: every height (the water is 5 m below the street), where the wall steps back, the shore, the planting, the willows, the 94 street trees, the bridge beams and piers, the cascade and the exact place of the lanes. Lanes beside the stream moved away from the wall so that no car drives over its edge. Keep them 9 m wide where there is room, because the viewer puts no traffic on narrower streets. The north street between Gwanggyo and Samilgyo has no room, so it has none.
+- Phones hold 140,000 triangles of close-up shapes at once, for everything nearby. The third script stops if a landmark would lose its close-up within 500 m, so thin the planting before adding more.
+- People bump into the light shape, not the detailed one. Its barriers are 1.9 m high and reach 0.7 m behind the wall, because anyone on a deck can step up 1.6 m. Its cascade starts below the street for the same reason: a flat lip there is a foothold around the railing.
+- The map draws its own thin rail beside a footbridge in pieces of up to 3.5 m. A piece that ends past the stream's railing becomes a step over it, so the deck's length is chosen to stop short.
+
 - Works by living or recent designers may still be protected in South Korea, where people can picture them in public but not sell the copies. A maintainer asked for plain shapes: the main forms, the right height and plain colors. Leave the figure out of a statue and keep its base. Old palaces, gates and Myeongdong Cathedral can have detail.
 - The automatic estimates turn any large footprint without floors into a tower, so a palace hall came out 56 m tall. Look at every old palace, shrine and school on the map, not only the one with the opening view.
 - The world terrain put Cheonggye Plaza on a false hill: the surface dropped over 20 m in 80 m near 37.56922, 126.97885. GEDTM30 with road settling brings the difference below 2 m. Check this again if a rebuild falls back to the coarse heights.

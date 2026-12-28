@@ -1,0 +1,145 @@
+{
+ "id": "w1097511237",
+ "name": "Bacchus 6",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097511237",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is from OpenStreetMap. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.324893,
+     18.0741709
+    ],
+    [
+     59.3248615,
+     18.0741797
+    ],
+    [
+     59.3248615,
+     18.0742589
+    ],
+    [
+     59.3248211,
+     18.0742589
+    ],
+    [
+     59.3248166,
+     18.0744086
+    ],
+    [
+     59.3248974,
+     18.0744086
+    ]
+   ],
+   "top": 10.4,
+   "roof": "gable",
+   "roofHeight": 2.4,
+   "wall": "#d29786",
+   "roofColor": "#3a3b3c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3248215,
+     18.0742593
+    ],
+    [
+     59.324818,
+     18.0742589
+    ],
+    [
+     59.3248136,
+     18.0744079
+    ],
+    [
+     59.3248171,
+     18.0744083
+    ]
+   ],
+   "base": 7.45,
+   "top": 7.98,
+   "wall": "#ddc0af",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248524,
+     18.0743262
+    ],
+    [
+     59.3248273,
+     18.0743233
+    ],
+    [
+     59.3248266,
+     18.0743461
+    ],
+    [
+     59.3248518,
+     18.074349
+    ]
+   ],
+   "base": 8.18,
+   "top": 9.98,
+   "wall": "#4e575c",
+   "roofColor": "#3a3b3c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248478,
+     18.0743425
+    ],
+    [
+     59.3248554,
+     18.074342
+    ],
+    [
+     59.3248549,
+     18.0743156
+    ],
+    [
+     59.3248473,
+     18.0743161
+    ]
+   ],
+   "base": 8.96,
+   "top": 11.5,
+   "wall": "#4a4644",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3248205,
+     18.0742937
+    ],
+    [
+     59.3248183,
+     18.0742934
+    ],
+    [
+     59.3248175,
+     18.0743198
+    ],
+    [
+     59.3248197,
+     18.0743201
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#5a2f28",
+   "roofColor": "#5a2f28",
+   "windows": "none"
+  }
+ ]
+}

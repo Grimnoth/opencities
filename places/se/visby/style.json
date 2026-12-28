@@ -1,0 +1,12 @@
+{
+  "about": "Gray limestone and lime plaster in white, cream, yellow and pink, with some tarred wood, under orange-red clay tiles.",
+  "walls": ["#e6dfd0", "#d9c08f", "#ede8dd", "#c9c2b1", "#dbb59c", "#d8cdb8", "#b7ae9c"],
+  "roofs": ["#a45d44", "#8d8a84", "#9b5842", "#ad664b", "#76777a"],
+  "ground": "#a39e91",
+  "road": "#67676a",
+  "green": "#637d48",
+  "tiles": ["#b0593a", "#a65036", "#bb6745", "#97503b"],
+  "wild": "#6b7550",
+  "glass": 0.25,
+  "rock": "#aaa492"
+}

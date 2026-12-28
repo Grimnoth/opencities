@@ -1,0 +1,88 @@
+{
+ "id": "w76358644",
+ "name": "Maison des personnels",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 7.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6336078, 3.8721864],
+    [43.6336617, 3.8721244],
+    [43.6336527, 3.872112],
+    [43.633747, 3.8720065],
+    [43.6336258, 3.8717646],
+    [43.6335449, 3.871839],
+    [43.6336123, 3.8719693],
+    [43.6335584, 3.8720251],
+    [43.6335359, 3.8719941],
+    [43.6334506, 3.8720748],
+    [43.6334955, 3.8721554],
+    [43.6335045, 3.8721802],
+    [43.6334865, 3.872205],
+    [43.633518, 3.8722547],
+    [43.6335988, 3.8721678]
+   ],
+   "top": 3.1,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6334825, 3.8722012],
+    [43.6335107, 3.8722537],
+    [43.6336046, 3.8721582],
+    [43.6335215, 3.8720033],
+    [43.6334494, 3.8720766],
+    [43.6334847, 3.8721424],
+    [43.6335085, 3.8721183],
+    [43.6335281, 3.8721548]
+   ],
+   "top": 3.6,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6336173, 3.872183],
+    [43.6336863, 3.8721129],
+    [43.6336113, 3.871973],
+    [43.6335427, 3.8720427]
+   ],
+   "top": 3.5,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6337176, 3.8719783],
+    [43.6336064, 3.871771],
+    [43.6335729, 3.871805],
+    [43.6336841, 3.8720123]
+   ],
+   "top": 7.7,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6336841, 3.8720123],
+    [43.6335729, 3.871805],
+    [43.6335394, 3.871839],
+    [43.6336506, 3.8720464]
+   ],
+   "top": 7.7,
+   "wall": "#dcd6c8",
+   "windows": "separate"
+  }
+ ]
+}

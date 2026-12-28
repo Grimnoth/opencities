@@ -1,0 +1,187 @@
+{
+  "id": "us/brigham-city",
+  "name": "Brigham City",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Brigham City",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Brigham City",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Brigham City",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Brigham City",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Brigham City",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Brigham City",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Brigham City",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Brigham City",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Brigham City",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.51104,
+    -112.0155
+  ],
+  "reach": 5000,
+  "population": 19650,
+  "populationSource": "https://www.openstreetmap.org/relation/198812",
+  "qualifies": "Brigham City has about 19,650 people.",
+  "osm": "relation/198812",
+  "wikidata": "Q482976",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      41.50544,
+      -112.01662
+    ],
+    "mid": [
+      41.50544,
+      -112.01662
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 10027,
+    "drawn": 10027,
+    "recorded": 0,
+    "floors": 21,
+    "guessed": 10006,
+    "sections": 48,
+    "bridges": 31,
+    "trees": 62904,
+    "mappedTrees": 2904,
+    "canopy": 182659
+  },
+  "relief": 906,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brigham-city-temple.mjs",
+      "used": "Shape of Brigham City Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/brigham-city-temple-grounds.mjs",
+      "used": "Shape of Brigham City Utah Temple grounds"
+    }
+  ],
+  "view": {
+    "at": [
+      41.50544,
+      -112.01662
+    ],
+    "facing": 65,
+    "distance": 310,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      41.50494,
+      -112.01585
+    ],
+    "facing": 315,
+    "rise": -0.12
+  },
+  "private": ["w826794934"],
+  "landmarks": [
+    {"id":"w226267687","name":"Brigham City Utah Temple","names":{"zh":"猶他布里格姆城聖殿","es":"Templo de Brigham City","fr":"Temple mormon de Brigham City"}},
+    {"id":"w37194127","name":"Box Elder Tabernacle"},
+    {"id":"w247657244","name":"Box Elder County Courthouse","names":{}},
+    {"id":"w374454823","name":"Brigham City Depot Museum"},
+    {"id":"w386296335","name":"Brigham City Museum","names":{}}
+  ]
+}

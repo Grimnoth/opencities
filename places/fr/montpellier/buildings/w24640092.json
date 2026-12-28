@@ -1,0 +1,84 @@
+{
+ "id": "w24640092",
+ "name": "Halles Jacques Coeur",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6091288, 3.8899958],
+    [43.6090884, 3.8905727],
+    [43.6091782, 3.8905789],
+    [43.6092186, 3.8900082]
+   ],
+   "top": 4.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091322, 3.8905831],
+    [43.6091718, 3.890001],
+    [43.6091471, 3.8899978],
+    [43.6091075, 3.8905799]
+   ],
+   "top": 5.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091565, 3.8905862],
+    [43.6091961, 3.8900041],
+    [43.6091718, 3.890001],
+    [43.6091322, 3.8905831]
+   ],
+   "top": 5.2,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091862, 3.8905874],
+    [43.6092255, 3.8900091],
+    [43.6092065, 3.8900066],
+    [43.6091672, 3.890585]
+   ],
+   "top": 6.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6090959, 3.8905784],
+    [43.6091075, 3.8905799],
+    [43.6091471, 3.8899978],
+    [43.6091355, 3.8899963]
+   ],
+   "top": 5.6,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091672, 3.890585],
+    [43.609209, 3.8900058],
+    [43.6091961, 3.8900041],
+    [43.6091565, 3.8905862]
+   ],
+   "top": 5.6,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

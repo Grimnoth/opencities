@@ -1,0 +1,25 @@
+{
+  "id": "w689674689",
+  "name": "Morumbi Corporate - Diamond Tower",
+  "by": "Iucarassi",
+  "facts": {
+    "height": {
+      "value": 95,
+      "source": "https://www.skyscrapercenter.com/building/morumbi-corporate-diamond-tower/29809",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/689674689",
+    "https://www.skyscrapercenter.com/building/morumbi-corporate-diamond-tower/29809",
+    "https://acervoaflalogasperini.arq.br/morumbi-corporate/"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. The podium reaches 11.8 m. The Skyscraper Center gives a taller tip than the 50 m mapped here.",
+  "sections": [
+    {"outline":[[-23.6245925,-46.7016595],[-23.6247535,-46.7012264],[-23.624345,-46.7009892],[-23.6241679,-46.7014244]],"top":11.8,"wall":"#506269","roofColor":"#7b916c","windows":"glass"},
+    {"outline":[[-23.6245833,-46.7016359],[-23.6247331,-46.7012332],[-23.6243531,-46.7010126],[-23.6241885,-46.7014173]],"base":11.8,"top":86.5,"wall":"#779399","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6245859,-46.7016427],[-23.6247389,-46.7012312],[-23.6243508,-46.7010059],[-23.6241826,-46.7014193]],"base":86.5,"top":88,"wall":"#d1c7b3","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6245716,-46.7016057],[-23.6247068,-46.7012419],[-23.6243637,-46.7010426],[-23.6242149,-46.7014082]],"base":88,"top":91,"wall":"#94a5a6","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.6245089,-46.7015033],[-23.6246227,-46.7012585],[-23.6244145,-46.7011431],[-23.6243007,-46.7013879]],"base":91,"top":95,"wall":"#bdc5c6","roofColor":"#858988","windows":"none"}
+  ]
+}

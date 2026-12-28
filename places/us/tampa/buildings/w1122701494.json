@@ -1,0 +1,109 @@
+{
+  "id": "w1122701494",
+  "name": "AVE Tampa Riverwalk",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 2.5 m here. The mapped level count at an estimated 3.4 m per floor better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122701494/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9517897,
+          -82.4620701
+        ],
+        [
+          27.9517322,
+          -82.4622308
+        ],
+        [
+          27.9518367,
+          -82.4622787
+        ],
+        [
+          27.9518031,
+          -82.4623724
+        ],
+        [
+          27.9516728,
+          -82.4623105
+        ],
+        [
+          27.9516343,
+          -82.4624202
+        ],
+        [
+          27.9518438,
+          -82.4625143
+        ],
+        [
+          27.951834,
+          -82.4625423
+        ],
+        [
+          27.9524789,
+          -82.4628316
+        ],
+        [
+          27.9524354,
+          -82.4629559
+        ],
+        [
+          27.9523252,
+          -82.4632708
+        ],
+        [
+          27.9522272,
+          -82.4633222
+        ],
+        [
+          27.9513372,
+          -82.4629299
+        ],
+        [
+          27.9513104,
+          -82.462882
+        ],
+        [
+          27.9513114,
+          -82.4628266
+        ],
+        [
+          27.9513197,
+          -82.4627793
+        ],
+        [
+          27.9513658,
+          -82.4626484
+        ],
+        [
+          27.951576,
+          -82.4620521
+        ],
+        [
+          27.9516091,
+          -82.462067
+        ],
+        [
+          27.9516424,
+          -82.4619726
+        ],
+        [
+          27.9517494,
+          -82.4620207
+        ],
+        [
+          27.9517399,
+          -82.4620472
+        ]
+      ],
+      "top": 27.2,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

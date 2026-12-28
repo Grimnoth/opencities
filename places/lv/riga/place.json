@@ -1,0 +1,145 @@
+{
+  "id": "lv/riga",
+  "name": "Riga",
+  "region": null,
+  "country": "Latvia",
+  "names": {
+    "zh": {
+      "name": "里加",
+      "region": null
+    },
+    "es": {
+      "name": "Riga",
+      "region": null
+    },
+    "fr": {
+      "name": "Riga",
+      "region": null
+    },
+    "ja": {
+      "name": "リガ",
+      "region": null
+    },
+    "de": {
+      "name": "Riga",
+      "region": null
+    },
+    "pt": {
+      "name": "Riga",
+      "region": null
+    },
+    "it": {
+      "name": "Riga",
+      "region": null
+    },
+    "ko": {
+      "name": "리가",
+      "region": null
+    },
+    "hi": {
+      "name": "रीगा",
+      "region": null
+    },
+    "pl": {
+      "name": "Ryga",
+      "region": null
+    },
+    "ru": {
+      "name": "Рига",
+      "region": null
+    },
+    "he": {
+      "name": "ריגה",
+      "region": null
+    },
+    "fi": {
+      "name": "Riika",
+      "region": null
+    },
+    "ar": {
+      "name": "ريغا",
+      "region": null
+    },
+    "id": {
+      "name": "Riga",
+      "region": null
+    },
+    "tr": {
+      "name": "Riga",
+      "region": null
+    },
+    "vi": {
+      "name": "Riga",
+      "region": null
+    },
+    "ne": {
+      "name": "Rīga",
+      "region": null
+    },
+    "th": {
+      "name": "รีกา",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    56.9494,
+    24.10518
+  ],
+  "reach": 6000,
+  "elevation": 9.7,
+  "population": 588911,
+  "populationSource": "https://www.openstreetmap.org/relation/13048688",
+  "qualifies": "Riga has about 588,911 people.",
+  "osm": "relation/13048688",
+  "wikidata": "Q1773",
+  "style": "gdansk",
+  "maintainers": [
+    "dzienisz"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 44804,
+    "drawn": 26000,
+    "recorded": 84,
+    "floors": 11543,
+    "guessed": 14373,
+    "sections": 6701,
+    "bridges": 519,
+    "trees": 80345,
+    "mappedTrees": 30339
+  },
+  "relief": 22,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      56.9478,
+      24.1085
+    ],
+    "facing": 70,
+    "distance": 900,
+    "rise": 0.25
+  },
+  "landmarks": [
+    {"id":"w45069779","name":"St. Peter's Church","wikidata":"Q727809","names":{"zh":"圣彼得教堂","es":"Iglesia de San Pedro","fr":"Église Saint-Pierre","ja":"聖ペテロ教会","de":"Petrikirche","pt":"Igreja de São Pedro","it":"Chiesa di San Pietro","ko":"성 베드로 교회","hi":"सेंट पीटर्स चर्च","pl":"Kościół św. Piotra w Rydze","ru":"Церковь Святого Петра","he":"כנסיית פטרוס הקדוש","fi":"Pyhän Pietarin kirkko","ar":"كنيسة القديس بطرس"}},
+    {"id":"w45105364","name":"Riga Cathedral","wikidata":"Q1133059","names":{"zh":"里加主教座堂","es":"Catedral de Riga","fr":"Cathédrale protestante de Riga","ja":"リガ大聖堂","de":"Dom zu Riga","pt":"Catedral de Riga","it":"Cattedrale di Riga","ko":"리가 대성당","hi":"रीगा कैथेड्रल","pl":"Katedra w Rydze","ru":"Домский собор в Риге","he":"קתדרלת ריגה","fi":"Riian tuomiokirkko","ar":"كاتدرائية ريغا","id":"Katedral Riga","tr":"Riga Katedrali"}},
+    {"id":"w87182656","name":"Freedom Monument","wikidata":"Q337179","names":{"zh":"自由纪念碑","es":"Monumento a la Libertad","fr":"Monument de la Liberté","ja":"自由の記念碑","de":"Freiheitsdenkmal","pt":"Monumento da Liberdade de Riga","it":"Monumento alla Libertà","ko":"자유 기념비","pl":"Pomnik Wolności w Rydze","ru":"Памятник Свободы","he":"אנדרטת החירות","fi":"Vapauden muistomerkki","ar":"نصب الحرية","id":"Monumen Kemerdekaan","tr":"Özgürlük Anıtı"}},
+    {"id":"w87570115","name":"Latvian Academy of Sciences","wikidata":"Q458599","names":{"zh":"拉脱维亚科学院","fr":"Gratte-ciel de l'Académie des sciences","de":"Hochhaus der Wissenschaftsakademie","pt":"Palácio da Cultura e Ciência","it":"Palazzo dell'Accademia lettone delle Scienze","pl":"Wieżowiec Akademii Nauk Łotwy","ru":"Здание Академии наук Латвии","fi":"Latvian tiedeakatemian rakennus"}},
+    {"id":"w159024970","name":"National Library of Latvia","wikidata":"Q4189920","names":{"fr":"Bâtiment principal de la bibliothèque nationale de Lettonie","ru":"Здание Латвийской Национальной библиотеки"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

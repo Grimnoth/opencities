@@ -1,0 +1,50 @@
+{
+  "id": "w522562601",
+  "name": "Residential house",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/522562601/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Estimated two-story Snell Isle residential height replacing an imported 17.64 m OSM height tag where 2018 LIDAR has zero classified roof returns and 4.8 m p90 unclassified returns under trees.",
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7933362,
+          -82.6229039
+        ],
+        [
+          27.7932558,
+          -82.6229353
+        ],
+        [
+          27.7932393,
+          -82.6228846
+        ],
+        [
+          27.7931581,
+          -82.6229165
+        ],
+        [
+          27.7931744,
+          -82.622966
+        ],
+        [
+          27.7930105,
+          -82.6230301
+        ],
+        [
+          27.7930444,
+          -82.6231328
+        ],
+        [
+          27.7933698,
+          -82.6230071
+        ]
+      ],
+      "top": 7
+    }
+  ]
+}

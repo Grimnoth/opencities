@@ -1,0 +1,95 @@
+{
+  "id": "w25678457",
+  "name": "Hyatt Place",
+  "by": "unbowedgod",
+  "notes": "The 2007 surface predates this tower. Height estimated from 17 published stories. The footprint is mapped. Setbacks, cladding and colors are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/25678457/full.json",
+    "https://newsroom.hyatt.com/news-releases?item=124057",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9479197,
+          -82.4569312
+        ],
+        [
+          27.9481269,
+          -82.4563209
+        ],
+        [
+          27.9475819,
+          -82.4560852
+        ],
+        [
+          27.9473775,
+          -82.4566909
+        ],
+        [
+          27.9474841,
+          -82.4567381
+        ],
+        [
+          27.9476986,
+          -82.4568332
+        ]
+      ],
+      "top": 21.0,
+      "wall": "#cabca7",
+      "windows": "separate",
+      "roofColor": "#b4b1a5"
+    },
+    {
+      "outline": [
+        [
+          27.94737406,
+          -82.45669492
+        ],
+        [
+          27.94758521,
+          -82.45607866
+        ],
+        [
+          27.94781134,
+          -82.45617795
+        ],
+        [
+          27.94760019,
+          -82.45679421
+        ]
+      ],
+      "top": 58.0,
+      "wall": "#d7cec0",
+      "windows": "separate",
+      "roofColor": "#bdbdb5",
+      "base": 21.0
+    },
+    {
+      "outline": [
+        [
+          27.94760019,
+          -82.45679421
+        ],
+        [
+          27.94767165,
+          -82.45658563
+        ],
+        [
+          27.94798153,
+          -82.4567217
+        ],
+        [
+          27.94791007,
+          -82.45693028
+        ]
+      ],
+      "top": 58.0,
+      "wall": "#d7cec0",
+      "windows": "separate",
+      "roofColor": "#d7cec0",
+      "base": 21.0
+    }
+  ]
+}

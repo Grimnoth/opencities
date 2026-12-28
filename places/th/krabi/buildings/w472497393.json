@@ -1,0 +1,168 @@
+{
+ "id": "w472497393",
+ "name": "Wat Kaew Korawaram",
+ "by": "MrBigleg",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/472497393",
+  "https://commons.wikimedia.org/wiki/File:Kaewkorawaram_temple_3.JPG",
+  "https://commons.wikimedia.org/wiki/File:2016-04-09_Wat_Kaew_Korawaram_temple_2.jpg",
+  "https://commons.wikimedia.org/wiki/File:Krabi_-_Wat_Kaeo_Korawaram_-_0015-Pano.jpg"
+ ],
+ "notes": "No published height was found, so the hall is drawn 17 m high to its ridge, measured from photos with the length of its outline as the scale. The colors are estimated from the same photos. No page was found that says how old it is, so it counts as modern and is only a plain shape.",
+ "sections": [
+  {
+   "outline": [
+    [
+     8.0632281,
+     98.9139544
+    ],
+    [
+     8.0631453,
+     98.914223
+    ],
+    [
+     8.0632036,
+     98.9142413
+    ],
+    [
+     8.0632864,
+     98.9139728
+    ]
+   ],
+   "top": 2.2,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.063178,
+     98.9139767
+    ],
+    [
+     8.0631149,
+     98.9141811
+    ],
+    [
+     8.0632522,
+     98.9142243
+    ],
+    [
+     8.0633152,
+     98.9140198
+    ]
+   ],
+   "top": 2.2,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.0631877,
+     98.9140063
+    ],
+    [
+     8.0631396,
+     98.9141623
+    ],
+    [
+     8.0632425,
+     98.9141946
+    ],
+    [
+     8.0632906,
+     98.9140387
+    ]
+   ],
+   "base": 2.2,
+   "top": 9.4,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#eceae4"
+  },
+  {
+   "outline": [
+    [
+     8.0632261,
+     98.9139519
+    ],
+    [
+     8.0631422,
+     98.9142239
+    ],
+    [
+     8.0632057,
+     98.9142439
+    ],
+    [
+     8.0632895,
+     98.9139719
+    ]
+   ],
+   "base": 7.7,
+   "top": 12.6,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#3d4a72",
+   "roof": "gable",
+   "roofHeight": 4.6
+  },
+  {
+   "outline": [
+    [
+     8.0631759,
+     98.9139741
+    ],
+    [
+     8.0631118,
+     98.914182
+    ],
+    [
+     8.0632542,
+     98.9142268
+    ],
+    [
+     8.0633183,
+     98.9140189
+    ]
+   ],
+   "base": 7.7,
+   "top": 13,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#3d4a72",
+   "roof": "gable",
+   "roofHeight": 5
+  },
+  {
+   "outline": [
+    [
+     8.0632024,
+     98.9140072
+    ],
+    [
+     8.0631522,
+     98.91417
+    ],
+    [
+     8.0632277,
+     98.9141938
+    ],
+    [
+     8.0632779,
+     98.9140309
+    ]
+   ],
+   "base": 9.4,
+   "top": 17,
+   "windows": "none",
+   "wall": "#eceae4",
+   "roofColor": "#3d4a72",
+   "roof": "gable",
+   "roofHeight": 5.4
+  }
+ ]
+}

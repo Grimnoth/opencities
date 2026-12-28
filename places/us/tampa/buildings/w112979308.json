@@ -1,0 +1,68 @@
+{
+  "id": "w112979308",
+  "name": "Parking Garage",
+  "by": "unbowedgod",
+  "notes": "The low garage west of the tall condominium has a 3.8 m registered median. The original height sampled the tower.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/112979308/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9388986,
+          -82.4623463
+        ],
+        [
+          27.9389081,
+          -82.4621961
+        ],
+        [
+          27.9390455,
+          -82.462011
+        ],
+        [
+          27.9390805,
+          -82.4619688
+        ],
+        [
+          27.9393642,
+          -82.4622803
+        ],
+        [
+          27.939376,
+          -82.4622642
+        ],
+        [
+          27.9395446,
+          -82.4624419
+        ],
+        [
+          27.9395926,
+          -82.4623897
+        ],
+        [
+          27.9397659,
+          -82.4625716
+        ],
+        [
+          27.9396592,
+          -82.4627004
+        ],
+        [
+          27.938965,
+          -82.4627111
+        ],
+        [
+          27.9388797,
+          -82.4626226
+        ]
+      ],
+      "top": 4.5,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

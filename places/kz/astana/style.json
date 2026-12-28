@@ -1,0 +1,10 @@
+{
+  "about": "Cream and pale stone-colored panels, sand plaster and blue-green glass, with gray and rust metal roofs on dry steppe ground.",
+  "walls": ["#ddd3bf", "#cdbfa6", "#e6e0d3", "#c2a98c", "#b7bbb8", "#a98873", "#8fa6ac"],
+  "roofs": ["#a3a19c", "#87898a", "#c3c0b8"],
+  "ground": "#aca48f",
+  "road": "#646669",
+  "green": "#6c7f4c",
+  "tiles": ["#8a4f42", "#5f6f7a", "#6d7470", "#9a6550"],
+  "glass": 0.5
+}

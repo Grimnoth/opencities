@@ -1,0 +1,19 @@
+{
+  "id": "w456656118",
+  "name": "Grand Hyatt São Paulo",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/456656118",
+    "https://metodo.com.br/projetos-em-destaque/grand-hyatt-sp/"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. The hotel wing, ballroom wing and total height are estimated from the builder's description of 26 floors.",
+  "sections": [
+    {"outline":[[-23.6165186,-46.698656],[-23.6165603,-46.6984301],[-23.6166352,-46.6984466],[-23.6168278,-46.6974038],[-23.6167398,-46.6973845],[-23.616746,-46.6973508],[-23.6163629,-46.6972665],[-23.6162723,-46.6978067],[-23.6165673,-46.6978716],[-23.6164918,-46.69828],[-23.6164126,-46.6982626],[-23.6163469,-46.6986182]],"top":10,"wall":"#c7bbac","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6165744,-46.6978581],[-23.6166614,-46.6973872],[-23.6163796,-46.6973252],[-23.6162926,-46.6977961]],"base":10,"top":17.4,"wall":"#c3baad","roofColor":"#a2a09a","windows":"none"},
+    {"outline":[[-23.616509,-46.6986339],[-23.6165675,-46.6983167],[-23.6164178,-46.6982838],[-23.6163593,-46.6986009]],"base":10,"top":14,"wall":"#bdc5c6","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.6166379,-46.6984272],[-23.6168154,-46.6974661],[-23.6166499,-46.6974297],[-23.6164723,-46.6983908]],"base":10,"top":85,"wall":"#d3c8b7","roofColor":"#858988","windows":"separate"},
+    {"outline":[[-23.6166396,-46.6984301],[-23.6168181,-46.6974642],[-23.6166481,-46.6974268],[-23.6164697,-46.6983927]],"base":85,"top":86,"wall":"#d9d6cb","roofColor":"#d9d6cb","windows":"none"},
+    {"outline":[[-23.6166415,-46.698343],[-23.6167942,-46.6975165],[-23.6166515,-46.6974851],[-23.6164988,-46.6983116]],"base":86,"top":90,"wall":"#c7bbac","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6166762,-46.6981006],[-23.6167401,-46.6977546],[-23.6166168,-46.6977275],[-23.6165529,-46.6980734]],"base":90,"top":94,"wall":"#a3a39e","roofColor":"#858988","windows":"none"}
+  ]
+}

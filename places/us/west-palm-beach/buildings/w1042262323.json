@@ -1,0 +1,117 @@
+{
+  "id": "w1042262323",
+  "name": "Townhouses",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1042262323/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_PROPERTY_USE_PAPA/FeatureServer/14?f=json"
+  ],
+  "notes": "Low roof returns cover only part of this townhouse row. Aerial divisions and the county townhouse classification support an estimated two levels rather than the 24.5 m fallback.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.6971873,
+          -80.0627682
+        ],
+        [
+          26.697371,
+          -80.0629646
+        ],
+        [
+          26.6970797,
+          -80.0633061
+        ],
+        [
+          26.696894,
+          -80.0631077
+        ],
+        [
+          26.6969214,
+          -80.0630755
+        ],
+        [
+          26.6969379,
+          -80.0630724
+        ],
+        [
+          26.6969557,
+          -80.0630502
+        ],
+        [
+          26.6969525,
+          -80.063044
+        ],
+        [
+          26.6969588,
+          -80.0630419
+        ],
+        [
+          26.6969613,
+          -80.0630356
+        ],
+        [
+          26.6969565,
+          -80.0630291
+        ],
+        [
+          26.697005,
+          -80.062984
+        ],
+        [
+          26.6970142,
+          -80.0629847
+        ],
+        [
+          26.6970361,
+          -80.0629609
+        ],
+        [
+          26.6970327,
+          -80.0629518
+        ],
+        [
+          26.6970359,
+          -80.0629456
+        ],
+        [
+          26.697042,
+          -80.0629446
+        ],
+        [
+          26.6970406,
+          -80.0629336
+        ],
+        [
+          26.6970811,
+          -80.0628897
+        ],
+        [
+          26.6970871,
+          -80.0628966
+        ],
+        [
+          26.6971162,
+          -80.0628651
+        ],
+        [
+          26.6971141,
+          -80.0628572
+        ],
+        [
+          26.6971272,
+          -80.0628478
+        ],
+        [
+          26.697124,
+          -80.0628423
+        ]
+      ],
+      "top": 8,
+      "wall": "#e5d7c4",
+      "windows": "separate"
+    }
+  ]
+}

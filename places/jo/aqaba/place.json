@@ -1,0 +1,121 @@
+{
+  "id": "jo/aqaba",
+  "name": "Aqaba",
+  "region": "Aqaba Governorate",
+  "country": "Jordan",
+  "names": {
+    "zh": {
+      "name": "亚喀巴",
+      "region": "亞喀巴省"
+    },
+    "fr": {
+      "name": "Aqaba",
+      "region": "Gouvernorat d'Aqaba"
+    },
+    "de": {
+      "name": "Akaba",
+      "region": "Aqaba"
+    },
+    "it": {
+      "name": "Aqaba",
+      "region": "Governatorato di Aqaba"
+    },
+    "ko": {
+      "name": "아카바",
+      "region": "아카바주"
+    },
+    "hi": {
+      "name": "अक़बा",
+      "region": "अक़ाबा प्रान्त"
+    },
+    "ru": {
+      "name": "Акаба",
+      "region": "Акаба"
+    },
+    "he": {
+      "name": "עקבה",
+      "region": "עקבה"
+    },
+    "ar": {
+      "name": "العقبة",
+      "region": "العقبة"
+    },
+    "tr": {
+      "name": "Akabe",
+      "region": "Akabe"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.531,
+    35.0135
+  ],
+  "reach": 3900,
+  "population": 103100,
+  "populationSource": "https://www.openstreetmap.org/node/798842911",
+  "qualifies": "Aqaba has about 103,100 people.",
+  "osm": "node/798842911",
+  "wikidata": "Q180522",
+  "style": "aqaba",
+  "maintainers": [
+    "balwahidi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7837,
+    "drawn": 7837,
+    "recorded": 1,
+    "floors": 4,
+    "guessed": 7832,
+    "sections": 12,
+    "bridges": 33,
+    "trees": 6905,
+    "mappedTrees": 876
+  },
+  "relief": 645,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Aqaba landmarks by balwahidi",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/balwahidi/opencities/blob/6dec44948467b5a7b7759da4fb0280d60f6feaab/site/scripts/art/aqaba.mjs",
+      "used": "Shapes of all five tour landmarks"
+    }
+  ],
+  "view": {
+    "at": [
+      29.52165,
+      35.00115
+    ],
+    "facing": 155,
+    "distance": 530,
+    "rise": 0.29
+  },
+  "walk": {
+    "at": [
+      29.52199,
+      35.00204
+    ],
+    "facing": 180
+  },
+  "landmarks": [
+    {"id":"w106995824","name":"Aqaba Castle","facing":165,"wikidata":"Q4782454","names":{"zh":"亞喀巴城堡","es":"Castillo de Áqaba","fr":"Forteresse d'Aqaba","de":"Burg Aila","hi":"अकाबा महल","he":"מצודת עקבה","ar":"قلعة العقبة","tr":"Akabe Kalesi"}},
+    {"id":"n1507836211","name":"Aqaba Flagpole","wikidata":"Q3126572","names":{"zh":"亚喀巴大旗杆","es":"Mástil de bandera en Aqaba","fr":"Hampe de drapeau d'Aqaba","ru":"Флагшток Акабы","he":"תורן הדגל בעקבה","ar":"سارية العقبة"}},
+    {"id":"w93325184","name":"Sharif Hussein bin Ali Mosque","facing":120,"names":{"ar":"مسجد الشريف الحسين بن علي"}},
+    {"id":"w107234118","name":"Ayla","facing":50,"wikidata":"Q407451","names":{"es":"Ayla","fr":"Ayla","de":"Ayla","hi":"आयला","he":"איילה","ar":"آيلة"}},
+    {"id":"w486154423","name":"Aqaba Church","facing":75,"wikidata":"Q2845916","names":{"es":"Iglesia de Áqaba","fr":"Ancienne église d'Aqaba","it":"Chiesa di Aqaba","hi":"अकाबा चर्च","ar":"كنيسة العقبة"}}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "about": "Red, orange and tan brick apartment houses, limestone and pale stucco, and wooden houses with white and cream siding under dark shingle roofs.",
+  "walls": ["#9c5a44", "#b9a488", "#8a4f3f", "#ddd6c8", "#b07a5a", "#c8b89c", "#e6e1d6"],
+  "roofs": ["#a3a19d", "#84827f", "#c2bfb9"],
+  "ground": "#9e9b93",
+  "road": "#606064",
+  "green": "#62794a",
+  "tiles": ["#5b5f63", "#6e6863", "#4f5357", "#74594c", "#66705f"],
+  "glass": 0.1
+}

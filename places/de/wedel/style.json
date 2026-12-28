@@ -1,0 +1,11 @@
+{
+  "about": "Red and brown brick and pale plaster, with clay and dark gray tiles, as in towns on the lower Elbe.",
+  "walls": ["#9a5a45", "#d9d2c4", "#8a5342", "#e6e1d6", "#b0705a", "#bcb3a4"],
+  "roofs": ["#a3a19c", "#87868a", "#bbb7ae"],
+  "ground": "#a09d92",
+  "road": "#636468",
+  "green": "#647f4b",
+  "tiles": ["#a4583f", "#8f4c3a", "#5a5c60", "#b0664a", "#6a4f46"],
+  "glass": 0.2,
+  "photo": 0.35
+}

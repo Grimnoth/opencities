@@ -16,24 +16,36 @@ const KIND = { 1: "other", 2: "ground", 3: "plant", 4: "plant", 5: "plant", 6: "
 
 async function get(url, { slow, headers } = {}) {
   for (let tries = 0; ; tries++) {
+    let wait = 1000 * (tries + 1);
     try {
       const r = await fetch(url, { headers, signal: AbortSignal.timeout(slow ? 300_000 : 60_000) });
       // A city's scan has no file where there is only sea, or past its border.
+      if (!r.ok) await r.body?.cancel();
       if (own && r.status === 404) return null;
+      if (r.status === 429 || r.status === 503) {
+        const after = r.headers.get("Retry-After")?.trim(), delay = /^\d+$/.test(after) ? Number(after) * 1000 : Date.parse(after) - Date.now();
+        wait = Math.max(Math.min(90_000, delay || 0), Math.min(60_000, 1000 * 2 ** tries)) + Math.random() * 1000;
+      }
       if (!r.ok) throw new Error(`The laser scan server answered ${r.status}`);
       return new Uint8Array(await r.arrayBuffer());
-    } catch (e) { if (tries > (slow ? 7 : 3)) throw e; await new Promise((r) => setTimeout(r, 1000 * (tries + 1))); }
+    } catch (e) { if (tries >= (slow ? 10 : 4)) throw e; await new Promise((r) => setTimeout(r, wait)); }
   }
 }
 
 /** The server for plain files is slow for each request, so one is read in several pieces at once. */
-const PIECE = 8_000_000;
+// Four workers read one file each, for at most 40 requests at once, including retries.
+const PIECE = 4_000_000;
 async function whole({ url, size }) {
   const file = new Uint8Array(size);
-  await Promise.all(Array.from({ length: Math.ceil(size / PIECE) }, async (_, i) => {
-    const from = i * PIECE, to = Math.min(size, from + PIECE), bytes = await get(url, { slow: true, headers: { range: `bytes=${from}-${to - 1}` } });
-    if (bytes.length !== to - from) throw new Error("The laser scan server sent the wrong part of a file");
-    file.set(bytes, from);
+  let next = 0;
+  await Promise.all(Array.from({ length: 10 }, async () => {
+    while (next < size) {
+      const from = next, to = Math.min(size, from + PIECE);
+      next = to;
+      const bytes = await get(url, { slow: true, headers: { range: `bytes=${from}-${to - 1}` } });
+      if (bytes.length !== to - from) throw new Error("The laser scan server sent the wrong part of a file");
+      file.set(bytes, from);
+    }
   }));
   return file;
 }

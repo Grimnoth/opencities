@@ -1,0 +1,13 @@
+{
+  "id": "w241283582",
+  "name": "Sarah Swift Building",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": {
+      "value": 23.5,
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "OpenStreetMap says 30 m. The Environment Agency's laser scan of 2022 shows a flat roof about 21 m above the street, with a rim and machines up to 23.5 m."
+}

@@ -3,10 +3,12 @@ import { treeVariation } from "../scenery-format.mjs";
 import { OPEN, shapeIn, PALM, SPREADING, tallOf } from "../tree-shapes.mjs";
 import type { Roads } from "./roads.ts";
 
-/** An upright post: a trunk, a lamp or a traffic light. */
-export type Post = { x: number; z: number; r: number; tall: number };
+/** An upright post: a trunk, a lamp, a traffic light, a postbox or a street sign. */
+export type Post = { x: number; z: number; r: number; tall: number; to?: { x: number; z: number } };
+/** A hydrant, bin, bench or planter. Before it turns, its front faces -z. */
+export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter"; x: number; y: number; z: number; turn: number; posts: Post[] };
 /** A car in traffic. `sin` and `cos` point where it goes. */
-export type Block = { x: number; y: number; z: number; sin: number; cos: number };
+export type Block = { x: number; y: number; z: number; sin: number; cos: number; long?: number; wide?: number; tall?: number };
 type Spot = { x: number; y: number; z: number };
 const CELL = 16;
 /** Half of a traffic car's width and length, and its height, in meters. */
@@ -14,8 +16,10 @@ export const CAR = { wide: 0.95, long: 2.2, tall: 1.4 };
 
 /** The things in the street that stop people and cars, besides buildings. */
 export function thingsOf(ground: Ground, roads: Roads) {
-  const trees = new Map<number, Post[]>(), posts = new Map<number, Post[]>(), onRoad = new Map<Post, boolean>();
-  let cars: Block[] = [];
+  const trees = new Map<number, Post[]>(), posts = new Map<number, Post[]>(), boxes = new Map<number, Post[]>(), signs = new Map<number, Post[]>(), hedges = new Map<number, Post[]>(), onRoad = new Map<Post, boolean>();
+  const furniture = new Map<number, Post[]>();
+  const cars: Block[] = [];
+  let lamps: Post[] = [], mail: Post[] = [], named: Post[] = [], furnishings: Furnishing[] = [], revision = 0, changes = 0, planting = 0;
   /** One number for each square. Text took twice as long, and Warsaw has 178,000 trees to sort when someone starts to walk. */
   const square = (i: number, j: number) => i * 65536 + j, key = (x: number, z: number) => square(Math.floor(x / CELL), Math.floor(z / CELL));
   const put = (into: Map<number, Post[]>, p: Post) => { const k = key(p.x, p.z), l = into.get(k); if (l) l.push(p); else into.set(k, [p]); };
@@ -24,6 +28,8 @@ export function thingsOf(ground: Ground, roads: Roads) {
   return {
     /** The place's trees, three numbers each: east and north in half meters, and height in tenths of a meter with the shape of the crown. The numbers match how trees are drawn. */
     plant(list: Int16Array | null, streamed = false) {
+      planting++;
+      revision++;
       trees.clear();
       onRoad.clear();
       if (!list) return;
@@ -35,30 +41,71 @@ export function thingsOf(ground: Ground, roads: Roads) {
         put(trees, { x: east / 2, z: -north / 2, r: radius, tall: height * (shape === PALM ? 0.87 : shape === SPREADING || shape === OPEN ? 0.56 : 0.45) });
       }
     },
-    /** The lamps and traffic lights that stand now. */
-    stand(list: Post[]) { posts.clear(); for (const p of list) put(posts, p); },
+    /** The lamps, traffic lights and street plate posts that stand now, or with `names` the street signs. Those change more often, and neither replaces the other. */
+    stand(list: Post[], names = false) {
+      const into = names ? signs : posts;
+      if (names) named = list; else { lamps = list; revision++; }
+      changes++; into.clear();
+      for (const p of list) put(into, p);
+    },
+    /** The postboxes that stand now. Where they stand is real, so street signs and furniture keep out of their way. */
+    box(list: Post[]) { mail = list; revision++; changes++; boxes.clear(); for (const p of list) put(boxes, p); },
+    /** The hedges and shrubs close by, each as a row of posts. */
+    hedge(list: Post[]) { hedges.clear(); for (const p of list) put(hedges, p); },
+    /** Goes up for everything that street signs keep clear of. */
+    get revision() { return revision; },
+    /** Goes up when anything in `standing` may have changed, street signs too. */
+    get changes() { return changes; },
+    get planting() { return planting; },
+    get standing() { return [...lamps, ...mail, ...named]; },
+    /** The street furniture within about 150 m, farther than it is drawn, so people can plan their way around it. */
+    furnish(list: Furnishing[]) { furnishings = list; furniture.clear(); for (const { posts } of list) for (const p of posts) put(furniture, p); },
+    get furniture() { return furnishings; },
+    /** Leave room for lamps, signals, street plate posts, postboxes and tree trunks, and with `names` for street signs too. */
+    clear(x: number, z: number, half = 0, names = false) {
+      const room = 1.2 + half;
+      for (let i = Math.floor((x - room) / CELL); i <= Math.floor((x + room) / CELL); i++) for (let j = Math.floor((z - room) / CELL); j <= Math.floor((z + room) / CELL); j++) for (const from of names ? [trees, posts, boxes, signs] : [trees, posts, boxes]) {
+        for (const p of from.get(square(i, j)) ?? []) if (Math.hypot(x - p.x, z - p.z) < room) return false;
+      }
+      return true;
+    },
     /** The traffic close enough to touch. */
-    drive(list: Block[]) { cars = list; },
+    drive(list: Block[], at?: Spot) {
+      cars.length = 0;
+      for (const c of list) {
+        const reach = 14 + Math.max(0, (c.long ?? CAR.long) - CAR.long);
+        if (!at || (Math.abs(c.x - at.x) < reach && Math.abs(c.z - at.z) < reach)) cars.push(c);
+      }
+    },
     /** Moves a round body out of anything it is in. Returns whether it touched something. */
     push(p: Spot, radius: number, tall: number) {
       let touched = false;
-      for (let i = Math.floor((p.x - 2) / CELL); i <= Math.floor((p.x + 2) / CELL); i++) for (let j = Math.floor((p.z - 2) / CELL); j <= Math.floor((p.z + 2) / CELL); j++) for (const from of [trees, posts]) for (const t of from.get(square(i, j)) ?? []) {
-        const dx = p.x - t.x, dz = p.z - t.z, far = Math.hypot(dx, dz), room = radius + t.r;
+      for (let i = Math.floor((p.x - 2) / CELL); i <= Math.floor((p.x + 2) / CELL); i++) for (let j = Math.floor((p.z - 2) / CELL); j <= Math.floor((p.z + 2) / CELL); j++) for (const from of [trees, posts, boxes, signs, furniture, hedges]) for (const t of from.get(square(i, j)) ?? []) {
+        let { x, z } = t;
+        // A railing spans the gap between its posts.
+        const ex = t.to ? t.to.x - x : 0, ez = t.to ? t.to.z - z : 0, long = Math.hypot(ex, ez);
+        if (long) {
+          const along = Math.max(0, Math.min(1, ((p.x - x) * ex + (p.z - z) * ez) / long ** 2));
+          x += along * ex; z += along * ez;
+        }
+        const dx = p.x - x, dz = p.z - z, far = Math.hypot(dx, dz), room = radius + t.r;
         if (far >= room) continue;
         const base = ground(t.x, t.z);
         if (p.y > base + t.tall || p.y + tall < base || (from === trees && skip(t))) continue;
         const k = far > 1e-6 ? room / far : 0;
-        p.x = k ? t.x + dx * k : t.x + room; p.z = k ? t.z + dz * k : t.z;
+        p.x = k ? x + dx * k : x + (long ? -ez / long : 1) * room;
+        p.z = k ? z + dz * k : z + (long ? ex / long : 0) * room;
         touched = true;
       }
       for (const c of cars) {
-        if (p.y > c.y + CAR.tall || p.y + tall < c.y) continue;
+        if (p.y > c.y + (c.tall ?? CAR.tall) || p.y + tall < c.y) continue;
+        const long = c.long ?? CAR.long, wide = c.wide ?? CAR.wide;
         const dx = p.x - c.x, dz = p.z - c.z, along = dx * c.sin + dz * c.cos, side = dx * c.cos - dz * c.sin;
-        const a = Math.max(-CAR.long, Math.min(CAR.long, along)), s = Math.max(-CAR.wide, Math.min(CAR.wide, side)), off = Math.hypot(along - a, side - s);
+        const a = Math.max(-long, Math.min(long, along)), s = Math.max(-wide, Math.min(wide, side)), off = Math.hypot(along - a, side - s);
         if (off >= radius) continue;
         let toA = along, toS = side;
         // Inside a car, the way out is over the nearest side.
-        if (off < 1e-6) { if (CAR.wide - Math.abs(side) < CAR.long - Math.abs(along)) toS = (side < 0 ? -1 : 1) * (CAR.wide + radius); else toA = (along < 0 ? -1 : 1) * (CAR.long + radius); }
+        if (off < 1e-6) { if (wide - Math.abs(side) < long - Math.abs(along)) toS = (side < 0 ? -1 : 1) * (wide + radius); else toA = (along < 0 ? -1 : 1) * (long + radius); }
         else { toA = a + ((along - a) / off) * radius; toS = s + ((side - s) / off) * radius; }
         p.x = c.x + toA * c.sin + toS * c.cos; p.z = c.z + toA * c.cos - toS * c.sin;
         touched = true;

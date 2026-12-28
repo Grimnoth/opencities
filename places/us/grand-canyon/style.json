@@ -1,0 +1,14 @@
+{
+  "about": "Brown log and board siding, buff Kaibab limestone and red sandstone, under brown and gray shingles, among pinyon, juniper and ponderosa. The cliffs are red and buff sandstone, limestone and shale.",
+  "walls": ["#6b5644", "#8a7058", "#a8957b", "#7d5f4a", "#b8a78c", "#5f5043"],
+  "roofs": ["#7b7168", "#8f8375", "#6a625b"],
+  "ground": "#ab9674",
+  "road": "#6f6b66",
+  "green": "#6b754c",
+  "tiles": ["#6f6257", "#7d6a59", "#5f5a55"],
+  "wild": "#a88f6e",
+  "conifers": true,
+  "country": true,
+  "rock": "#b27a58",
+  "clear": 34000
+}

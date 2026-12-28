@@ -1,0 +1,11 @@
+{
+  "id": "w1393637302",
+  "name": "Haleco",
+  "by": "gdilla",
+  "shapeSources": ["https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b","https://www.openstreetmap.org/way/1393637302"],
+  "notes": "Each terrace is read from the 2023 laser scan in Canada's national height mosaic at 1 m, and heights count from the average ground. The open court inside its outline stays open. Colors and windows are estimated.",
+  "sections": [
+    {"outline":[[45.494749,-73.5538183],[45.4946368,-73.5538992],[45.4945902,-73.5537674],[45.494534,-73.5538079],[45.4943916,-73.5534052],[45.4943195,-73.5534572],[45.4942393,-73.5532304],[45.4943114,-73.5531784],[45.4943199,-73.5532023],[45.494376,-73.5531619],[45.4943897,-73.5532006],[45.494502,-73.5531198]],"top":8,"windows":"auto"},
+    {"outline":[[45.494749,-73.5538183],[45.4946368,-73.5538992],[45.4944422,-73.553349],[45.4943139,-73.5534415],[45.4942426,-73.5532399],[45.4943709,-73.5531475],[45.4943897,-73.5532006],[45.494502,-73.5531198]],"top":18,"windows":"auto"}
+  ]
+}

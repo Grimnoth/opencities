@@ -1,0 +1,38 @@
+{
+  "id": "w1072450201",
+  "name": "Heron I",
+  "by": "unbowedgod",
+  "notes": "The 2007 grid predates this tower. The reported structural height is about 247 ft. The envelope and materials are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1072450201/full.json",
+    "https://floridayimby.com/2021/04/a-breakdown-of-phase-1-at-water-street-tampa-residential-buildings.html",
+    "https://www.waterstreettampa.com/live",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9433806,
+          -82.4502349
+        ],
+        [
+          27.9433817,
+          -82.4499639
+        ],
+        [
+          27.9426795,
+          -82.4499581
+        ],
+        [
+          27.9426801,
+          -82.4502293
+        ]
+      ],
+      "top": 75.3,
+      "wall": "#dad3c5",
+      "windows": "separate",
+      "roofColor": "#b4b0a6"
+    }
+  ]
+}

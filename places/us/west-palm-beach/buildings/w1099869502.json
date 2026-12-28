@@ -1,0 +1,51 @@
+{
+  "id": "w1099869502",
+  "name": "Parking garage",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1099869502/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_PalmBeach_2019/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://gis.pbcgov.org/arcgis/rest/services/Parcels/PARCEL_PROPERTY_USE_PAPA/FeatureServer/14?f=json"
+  ],
+  "notes": "Estimated 13.5 m height for this four-level medical-campus parking garage built after the 2019 scan, replacing a 26.5 m unmeasured fallback taller than the adjacent 22.5 m office building.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.7239591,
+          -80.0522683
+        ],
+        [
+          26.7239603,
+          -80.0523226
+        ],
+        [
+          26.7239665,
+          -80.0526004
+        ],
+        [
+          26.7242497,
+          -80.0525925
+        ],
+        [
+          26.7242486,
+          -80.0525423
+        ],
+        [
+          26.7242578,
+          -80.052542
+        ],
+        [
+          26.724252,
+          -80.0522872
+        ],
+        [
+          26.7242514,
+          -80.0522601
+        ]
+      ],
+      "top": 13.5
+    }
+  ]
+}

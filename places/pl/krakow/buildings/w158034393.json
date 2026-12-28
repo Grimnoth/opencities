@@ -1,0 +1,244 @@
+{
+ "id": "w158034393",
+ "name": "Błękitek",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 105,
+   "source": "https://krakow.eska.pl/ktory-budynek-jest-najwyzszy-w-krakowie-trudno-wybrac-zwyciezce-zdjecia-aa-DpQV-JJ9X-o17P.html",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/158034393",
+  "https://commons.wikimedia.org/wiki/File:Krakow_Blekitek_1.jpg",
+  "https://commons.wikimedia.org/wiki/File:K1(B%C5%82%C4%99kitek)-WidokZP%C3%B3%C5%82nocnegoZachodu-POL%2C_Krak%C3%B3w.jpg",
+  "https://commons.wikimedia.org/wiki/File:CracoviaBusinessCenter(B%C5%82%C4%99kitek)-WidokZeSzczytuKopcaKraka-POL%2C_Krak%C3%B3w.jpg"
+ ],
+ "notes": "The outline is the one on OpenStreetMap. The same page gives 105 m with the masts and 77 m to the roof. The photos show the top floors under one long glass slope that faces north and ends in a ridge along the south side; where the slope starts, 57 m, is estimated from the photos. The short slope south of the ridge is left out. The antenna frame on the ridge (77 m to 84 m) and the places of the two masts are estimated from the photos. Colors are estimated from the photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.0571444,
+     19.9607886
+    ],
+    [
+     50.057144,
+     19.960781
+    ],
+    [
+     50.0573425,
+     19.9607653
+    ],
+    [
+     50.0573428,
+     19.9607722
+    ],
+    [
+     50.057347,
+     19.9607718
+    ],
+    [
+     50.0573547,
+     19.9610024
+    ],
+    [
+     50.057357,
+     19.9610809
+    ],
+    [
+     50.0573527,
+     19.9610815
+    ],
+    [
+     50.0573529,
+     19.9610885
+    ],
+    [
+     50.0573206,
+     19.9610912
+    ],
+    [
+     50.0572398,
+     19.961097
+    ],
+    [
+     50.0571989,
+     19.9611001
+    ],
+    [
+     50.0571543,
+     19.9611026
+    ],
+    [
+     50.0571542,
+     19.9610954
+    ],
+    [
+     50.0571491,
+     19.9610954
+    ],
+    [
+     50.0571394,
+     19.9607889
+    ]
+   ],
+   "top": 57,
+   "roof": "flat",
+   "wall": "#4f7fb5",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     50.0571444,
+     19.9607886
+    ],
+    [
+     50.057144,
+     19.960781
+    ],
+    [
+     50.0573425,
+     19.9607653
+    ],
+    [
+     50.0573428,
+     19.9607722
+    ],
+    [
+     50.057347,
+     19.9607718
+    ],
+    [
+     50.0573547,
+     19.9610024
+    ],
+    [
+     50.057357,
+     19.9610809
+    ],
+    [
+     50.0573527,
+     19.9610815
+    ],
+    [
+     50.0573529,
+     19.9610885
+    ],
+    [
+     50.0573206,
+     19.9610912
+    ],
+    [
+     50.0572398,
+     19.961097
+    ],
+    [
+     50.0571989,
+     19.9611001
+    ],
+    [
+     50.0571543,
+     19.9611026
+    ],
+    [
+     50.0571542,
+     19.9610954
+    ],
+    [
+     50.0571491,
+     19.9610954
+    ],
+    [
+     50.0571394,
+     19.9607889
+    ]
+   ],
+   "base": 57,
+   "top": 77,
+   "roof": "slope",
+   "slopeToward": 357,
+   "roofHeight": 20,
+   "wall": "#4f7fb5",
+   "roofColor": "#5d8fc2",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     50.0571475,
+     19.9607971
+    ],
+    [
+     50.0571565,
+     19.9610839
+    ],
+    [
+     50.0571673,
+     19.9610825
+    ],
+    [
+     50.0571583,
+     19.9607957
+    ]
+   ],
+   "base": 77,
+   "top": 84,
+   "roof": "flat",
+   "wall": "#7d8791",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     50.0571484,
+     19.9607985
+    ],
+    [
+     50.0571484,
+     19.9608083
+    ],
+    [
+     50.0571547,
+     19.9608083
+    ],
+    [
+     50.0571547,
+     19.9607985
+    ]
+   ],
+   "base": 84,
+   "top": 105,
+   "roof": "flat",
+   "wall": "#8a9199",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     50.0571574,
+     19.9610713
+    ],
+    [
+     50.0571574,
+     19.9610811
+    ],
+    [
+     50.0571637,
+     19.9610811
+    ],
+    [
+     50.0571637,
+     19.9610713
+    ]
+   ],
+   "base": 84,
+   "top": 105,
+   "roof": "flat",
+   "wall": "#8a9199",
+   "windows": "none"
+  }
+ ]
+}

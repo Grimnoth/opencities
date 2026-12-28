@@ -1,0 +1,154 @@
+{
+ "id": "w140644373",
+ "name": "John Street Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 20.9,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/140644373"
+ ],
+ "notes": "One part of Bramall Lane, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3706143,
+     -1.4718349
+    ],
+    [
+     53.3708206,
+     -1.4701491
+    ],
+    [
+     53.3710626,
+     -1.4702322
+    ],
+    [
+     53.3708563,
+     -1.4719181
+    ]
+   ],
+   "top": 14.2,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#a8494a",
+   "roof": "slope",
+   "roofHeight": 13.5,
+   "slopeToward": 168
+  },
+  {
+   "outline": [
+    [
+     53.3708563,
+     -1.4719181
+    ],
+    [
+     53.3710626,
+     -1.4702322
+    ],
+    [
+     53.3711444,
+     -1.4702604
+    ],
+    [
+     53.3709382,
+     -1.4719462
+    ]
+   ],
+   "top": 14.5,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.3706099,
+     -1.4718334
+    ],
+    [
+     53.3708162,
+     -1.4701475
+    ],
+    [
+     53.3709306,
+     -1.4701869
+    ],
+    [
+     53.3707243,
+     -1.4718727
+    ]
+   ],
+   "base": 18.6,
+   "top": 20.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 1,
+   "slopeToward": 348
+  },
+  {
+   "outline": [
+    [
+     53.3707243,
+     -1.4718727
+    ],
+    [
+     53.3709306,
+     -1.4701869
+    ],
+    [
+     53.3710362,
+     -1.4702232
+    ],
+    [
+     53.3708299,
+     -1.471909
+    ]
+   ],
+   "base": 17.6,
+   "top": 19.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 1,
+   "slopeToward": 348
+  },
+  {
+   "outline": [
+    [
+     53.3708299,
+     -1.471909
+    ],
+    [
+     53.3710362,
+     -1.4702232
+    ],
+    [
+     53.3711444,
+     -1.4702604
+    ],
+    [
+     53.3709382,
+     -1.4719462
+    ]
+   ],
+   "base": 14.5,
+   "top": 18.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 3.1,
+   "slopeToward": 348
+  }
+ ]
+}

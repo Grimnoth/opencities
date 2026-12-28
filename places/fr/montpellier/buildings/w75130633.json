@@ -1,0 +1,43 @@
+{
+ "id": "w75130633",
+ "name": "Boucherie Antigone",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 3.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6072379, 3.8864786],
+    [43.6071885, 3.8864538],
+    [43.6071795, 3.8865034],
+    [43.607157, 3.8865096],
+    [43.607166, 3.8865593],
+    [43.607157, 3.8865779],
+    [43.6072064, 3.8866027]
+   ],
+   "top": 3.3,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.607209, 3.8866118],
+    [43.6072334, 3.8864846],
+    [43.6071865, 3.8864676],
+    [43.6071621, 3.8865947]
+   ],
+   "top": 3.7,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

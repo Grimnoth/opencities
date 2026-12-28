@@ -1,0 +1,262 @@
+{
+  "id": "fr/toulouse",
+  "name": "Toulouse",
+  "region": "Occitania",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "图卢兹",
+      "region": "奥克西塔尼大区"
+    },
+    "es": {
+      "name": "Toulouse",
+      "region": "Occitania"
+    },
+    "fr": {
+      "name": "Toulouse",
+      "region": "Occitanie"
+    },
+    "ja": {
+      "name": "トゥールーズ",
+      "region": "オクシタニー地域圏"
+    },
+    "de": {
+      "name": "Toulouse",
+      "region": "Okzitanien"
+    },
+    "pt": {
+      "name": "Toulouse",
+      "region": "Occitânia"
+    },
+    "it": {
+      "name": "Tolosa",
+      "region": "Occitania"
+    },
+    "ko": {
+      "name": "툴루즈",
+      "region": "Occitanie"
+    },
+    "hi": {
+      "name": "तुलूज़",
+      "region": "Occitanie"
+    },
+    "pl": {
+      "name": "Tuluza",
+      "region": "Oksytania"
+    },
+    "ru": {
+      "name": "Тулуза",
+      "region": "Окситания"
+    },
+    "he": {
+      "name": "טולוז",
+      "region": "Occitanie"
+    },
+    "fi": {
+      "name": "Toulouse",
+      "region": "Oksitania"
+    },
+    "ar": {
+      "name": "تولوز",
+      "region": "أوسيتاني"
+    },
+    "id": {
+      "name": "Toulouse",
+      "region": "Occitanie"
+    },
+    "tr": {
+      "name": "Toulouse",
+      "region": "Occitanie"
+    },
+    "vi": {
+      "name": "Toulouse",
+      "region": "Occitanie"
+    },
+    "ne": {
+      "name": "Toulouse",
+      "region": "Occitanie"
+    },
+    "th": {
+      "name": "ตูลูซ",
+      "region": "Occitanie"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.60158,
+    1.44162
+  ],
+  "reach": 2360,
+  "population": 504078,
+  "populationSource": "https://www.openstreetmap.org/relation/35738",
+  "qualifies": "Toulouse has about 504,078 people.",
+  "osm": "relation/35738",
+  "wikidata": "Q7880",
+  "style": "toulouse",
+  "maintainers": [
+    "jeremygirard"
+  ],
+  "photos": [
+    472,
+    1086,
+    2478
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 42285,
+    "drawn": 42285,
+    "recorded": 41121,
+    "floors": 67,
+    "guessed": 1097,
+    "sections": 19914,
+    "bridges": 339,
+    "trees": 55165,
+    "mappedTrees": 51521,
+    "canopy": 5165
+  },
+  "relief": 59,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      43.6042,
+      1.4431
+    ],
+    "facing": 97,
+    "distance": 330,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      43.60445,
+      1.44295
+    ],
+    "facing": 98
+  },
+  "landmarks": [
+    {
+      "id": "r367073",
+      "name": "Capitole de Toulouse",
+      "also": [
+        "r11148976",
+        "w10157283"
+      ],
+      "names": {
+        "zh": "图卢兹市政厅",
+        "es": "Capitolio de Toulouse",
+        "fr": "Capitole de Toulouse",
+        "ja": "キャピトール・ド・トゥールーズ",
+        "de": "Kapitol",
+        "it": "Campidoglio di Tolosa",
+        "ko": "Capitole toulouse",
+        "ru": "Тулузская ратуша",
+        "he": "קפיטול דה טולוז",
+        "ar": "كابيتول دي تولوز",
+        "id": "Capitole de Toulouse",
+        "vi": "Capitole de Toulouse"
+      }
+    },
+    {
+      "id": "w260584755",
+      "name": "Basilica of Saint-Sernin",
+      "names": {
+        "zh": "圣塞宁教堂",
+        "es": "Basílica de San Sernín",
+        "fr": "Basilique Saint-Sernin de Toulouse",
+        "ja": "トゥールーズ大聖堂",
+        "de": "St-Sernin",
+        "pt": "Basílica Saint-Sernin de Toulouse",
+        "it": "Basilica di Saint-Sernin",
+        "pl": "Bazylika św. Saturnina w Tuluzie",
+        "ru": "Базилика Святого Сатурнина",
+        "he": "כנסיית סן סרנין",
+        "id": "Basilika Santo Saturnin, Toulouse",
+        "tr": "Saint-Sernin Bazilikası"
+      }
+    },
+    {
+      "id": "r1562254",
+      "name": "Church of the Jacobins",
+      "names": {
+        "zh": "雅各賓教堂",
+        "es": "Convento de los Dominicos de Toulouse",
+        "fr": "Couvent des Jacobins de Toulouse",
+        "ja": "ジャコバン教会",
+        "de": "Jakobinerkonvent",
+        "it": "Convento dei domenicani di Tolosa",
+        "tr": "Jacobins Kilisesi"
+      }
+    },
+    {
+      "id": "w22718253",
+      "name": "Hôtel-Dieu Saint-Jacques",
+      "wikidata": "Q15950372",
+      "names": {
+        "fr": "Hôtel-Dieu Saint-Jacques",
+        "tr": "Hôtel Dieu de Toulouse"
+      }
+    },
+    {
+      "id": "w219747752",
+      "name": "Dome of La Grave",
+      "names": {
+        "es": "Iglesia de l’hospice de La Grave",
+        "fr": "Église de l'hospice de La Grave de Toulouse",
+        "de": "Kirche l’hospice de La Grave"
+      }
+    }
+  ],
+  "private": [
+    "w74682785"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "Toulouse Métropole, Arbres urbains",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.toulouse-metropole.fr/explore/dataset/arbres-urbains/",
+      "used": "Positions, height classes and species of the city's own trees. Trees in private gardens and on the banks come from IGN's LiDAR HD (Licence Ouverte 2.0)"
+    },
+    {
+      "name": "IGN, LiDAR HD surface model",
+      "license": "CC-BY-4.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Heights, roofs and shapes of the landmarks"
+    },
+    {
+      "name": "IGN, BD ORTHO aerial photo",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/bd-ortho-r",
+      "used": "Plans of Port Saint-Sauveur, the lock and the boats on the canal"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, where trees stand in parks, and the plans of quays, docks and squares"
+    },
+    {
+      "name": "Ministry of Culture, base Mérimée",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/immeubles-proteges-au-titre-des-monuments-historiques-2",
+      "used": "Which buildings are listed monuments"
+    }
+  ]
+}

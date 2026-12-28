@@ -1,0 +1,11 @@
+{
+  "about": "Whitewashed colonial plaster, warm cream and pastel stucco, and weathered concrete, under red Mangalore clay tiles and gray flat roofs, among deep green coastal palms and backwater trees.",
+  "walls": ["#ece7dc", "#e2d4ba", "#d9c6a6", "#e8e3d9", "#d4c3b2", "#c9cbc6", "#dfd1be"],
+  "roofs": ["#a9a49b", "#8d8a84", "#c0bbb0"],
+  "ground": "#9c9478",
+  "road": "#626467",
+  "green": "#4e7a3d",
+  "tiles": ["#a5533c", "#914836", "#b2654c", "#8c8983", "#a8a39a", "#7c6052"],
+  "wild": "#4d733d",
+  "glass": 0.25
+}

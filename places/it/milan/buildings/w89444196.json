@@ -1,0 +1,13 @@
+{
+  "id": "w89444196",
+  "name": "Pirelli Tower",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 127.1,
+      "source": "https://www.skyscrapercenter.com/building/id/4633",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The shape is the map's own and simple on purpose, because the tower is recent."
+}

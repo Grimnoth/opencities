@@ -1,0 +1,11 @@
+{
+  "about": "Deep red pressed brick, with buff brick, limestone and gray granite downtown, under silver and white flat roofs, and gray, brown and slate shingles on the houses.",
+  "walls": ["#8a4a3a", "#9c5a45", "#743f33", "#b89f84", "#b9b3a6", "#a3705a"],
+  "roofs": ["#b3b1ac", "#8f8e8b", "#cfccc5"],
+  "ground": "#a39d8f",
+  "road": "#67676a",
+  "green": "#5e7a45",
+  "tiles": ["#6b6765", "#7a695c", "#565a5e", "#7d5346"],
+  "wild": "#5b7443",
+  "glass": 0.3
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Your own world in Chicago</title>
+<style>
+  body { margin: 0; overflow: hidden; font: 14px/1.5 system-ui, sans-serif; }
+  #name, #credit { position: absolute; background: rgba(10, 10, 10, .7); color: #fff; padding: 6px 10px; }
+  #name { left: 12px; top: 12px; }
+  #credit { right: 0; bottom: 0; font-size: 11px; }
+  #credit a { color: inherit; }
+</style>
+<div id="name">Loading…</div>
+<div id="credit"></div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/",
+  "opencities/three": "https://cdn.jsdelivr.net/npm/opencities@0.2/three.js"
+} }
+</script>
+<script type="module">
+  import * as THREE from "three";
+  import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+  import { loadCity } from "opencities/three";
+
+  // An ordinary three.js scene.
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#a9c8e0");
+  scene.fog = new THREE.Fog("#a9c8e0", 800, 2600);
+  const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 2, 6000);
+  camera.position.set(420, 330, 620);
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  document.body.prepend(renderer.domElement);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.maxPolarAngle = 1.5;
+  controls.target.set(0, 120, 0);
+
+  scene.add(new THREE.HemisphereLight("#dcebff", "#8a8172", 1.6));
+  const sun = new THREE.DirectionalLight("#fff1da", 3);
+  sun.position.set(-700, 800, 500);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, { left: -1100, right: 1100, top: 1100, bottom: -1100, far: 2600 });
+  sun.shadow.normalBias = 1.5;
+  scene.add(sun);
+
+  // The city: 1 km to each side of Willis Tower. One unit is a meter.
+  const willis = [41.8789, -87.6359];
+  const city = await loadCity("us/chicago", { at: willis, radius: 1000 });
+  scene.add(city.group);
+  document.querySelector("#credit").innerHTML = city.credit.html;
+  document.querySelector("#name").textContent = "Click a building";
+
+  // Something of your own, placed by latitude and longitude, 240 m above the street.
+  const balloon = new THREE.Mesh(new THREE.SphereGeometry(28, 32, 16), new THREE.MeshStandardMaterial({ color: "#e8452c", roughness: 0.4 }));
+  balloon.position.copy(city.toScene([41.8765, -87.6335], 240));
+  balloon.castShadow = true;
+  scene.add(balloon);
+
+  // What did someone click?
+  const ray = new THREE.Raycaster();
+  let down = [0, 0];
+  renderer.domElement.addEventListener("pointerdown", (e) => { down = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("click", (e) => {
+    if (Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5) return;
+    ray.setFromCamera(new THREE.Vector2((e.clientX / innerWidth) * 2 - 1, 1 - (e.clientY / innerHeight) * 2), camera);
+    const hit = ray.intersectObject(city.layers.buildings)[0], building = hit && city.buildingAt(hit.point);
+    document.querySelector("#name").textContent = building ? `${building.name ?? "A building without a name"}, ${Math.round(building.height)} m` : "Click a building";
+  });
+
+  addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+  renderer.setAnimationLoop((t) => { balloon.position.y = 240 + Math.sin(t / 900) * 8; controls.update(); renderer.render(scene, camera); });
+</script>

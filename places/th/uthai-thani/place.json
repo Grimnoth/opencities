@@ -1,0 +1,104 @@
+{
+  "id": "th/uthai-thani",
+  "name": "Uthai Thani",
+  "region": "Uthai Thani Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "色梗港",
+      "region": "烏泰他尼府"
+    },
+    "fr": {
+      "name": "Uthai Thani",
+      "region": "Uthai Thani"
+    },
+    "ja": {
+      "name": "ウタイターニー",
+      "region": "ウタイターニー県"
+    },
+    "ru": {
+      "name": "Утхайтхани",
+      "region": "Утхайтхани"
+    },
+    "th": {
+      "name": "อุทัยธานี",
+      "region": "จังหวัดอุทัยธานี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    15.3585,
+    100.0455
+  ],
+  "reach": 4800,
+  "population": 16787,
+  "populationSource": "https://www.openstreetmap.org/relation/20582318",
+  "qualifies": "Uthai Thani has about 16,787 people.",
+  "osm": "relation/20582318",
+  "wikidata": "Q1332721",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 52,
+    "drawn": 20105,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 20104,
+    "sections": 4,
+    "bridges": 2,
+    "trees": 30284,
+    "mappedTrees": 0
+  },
+  "relief": 17,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      15.329346,
+      100.069214
+    ],
+    "facing": 10,
+    "distance": 250,
+    "rise": 0.42,
+    "lookUp": 26
+  },
+  "walk": {
+    "at": [
+      15.329885,
+      100.06893
+    ],
+    "facing": 152,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {"id":"w1425745439","name":"Golden Castle, Wat Tha Sung","wikidata":"Q25541132","names":{"th":"วัดจันทาราม"}},
+    {"id":"w1425745442","name":"Crystal Temple"},
+    {"id":"w1485650898","name":"Wat Uposatharam","wikidata":"Q109363049","names":{"de":"Wat Uposatharam","th":"วัดอุโปสถาราม"}},
+    {"id":"n14483086504","name":"Wat Sangkat Rattana Khiri","wikidata":"Q13020860","names":{"th":"วัดสังกัสรัตนคีรี"}},
+    {"id":"w1486031997","name":"Wat Mani Sathit Kapittharam","wikidata":"Q109490004","names":{"th":"วัดมณีสถิตกปิฏฐาราม"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ],
+  "private": ["w1420370777"]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "jacques-cartier-bridge",
+  "name": "Pont Jacques-Cartier",
+  "by": "gdilla",
+  "type": "truss",
+  "deck": 50,
+  "width": 20,
+  "lowest": 14,
+  "color": "#76908a",
+  "towerColor": "#6b857f",
+  "legs": 2,
+  "legThickness": 1.3,
+  "crossbars": [
+    90,
+    78,
+    64
+  ],
+  "braced": true,
+  "towers": [
+    {
+      "at": [
+        45.5223,
+        -73.54464
+      ],
+      "top": 92
+    },
+    {
+      "at": [
+        45.52155,
+        -73.5405
+      ],
+      "top": 91
+    }
+  ],
+  "ends": [
+    [
+      45.52263,
+      -73.54642
+    ],
+    [
+      45.52126,
+      -73.53878
+    ]
+  ],
+  "shapeSources": [
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://www.openstreetmap.org/way/420427004"
+  ],
+  "notes": "The road's height, the two towers and the lowest point of the truss between them are read from the 2023 laser scan in Canada's national height mosaic at 1 m. The scan has the road 47 m above the water at both ends of the trusses and about 55 m in the middle, and one level of 50 m is drawn. The truss pattern, crossbars and color are estimated, and the spires on the towers are left out."
+}

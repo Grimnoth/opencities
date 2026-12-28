@@ -1,0 +1,129 @@
+{
+  "id": "w25913899",
+  "name": "Sykes Chapel and Center for Faith and Values",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 5.0 m here. The mapped height better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/25913899/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9466682,
+          -82.466419
+        ],
+        [
+          27.9466687,
+          -82.4664443
+        ],
+        [
+          27.9467139,
+          -82.4664436
+        ],
+        [
+          27.9467138,
+          -82.4664188
+        ],
+        [
+          27.9467445,
+          -82.4664187
+        ],
+        [
+          27.9467452,
+          -82.4664408
+        ],
+        [
+          27.9467986,
+          -82.4664409
+        ],
+        [
+          27.9467991,
+          -82.4663627
+        ],
+        [
+          27.9468253,
+          -82.4663626
+        ],
+        [
+          27.9468231,
+          -82.4660723
+        ],
+        [
+          27.946795,
+          -82.4660724
+        ],
+        [
+          27.9467943,
+          -82.4659859
+        ],
+        [
+          27.9467375,
+          -82.4659863
+        ],
+        [
+          27.9467372,
+          -82.4660078
+        ],
+        [
+          27.9467168,
+          -82.4660077
+        ],
+        [
+          27.9467168,
+          -82.4659859
+        ],
+        [
+          27.9466594,
+          -82.4659868
+        ],
+        [
+          27.9466589,
+          -82.4660135
+        ],
+        [
+          27.9466356,
+          -82.4660133
+        ],
+        [
+          27.9466359,
+          -82.4659978
+        ],
+        [
+          27.9465532,
+          -82.4659968
+        ],
+        [
+          27.9465524,
+          -82.4660832
+        ],
+        [
+          27.9465765,
+          -82.4660834
+        ],
+        [
+          27.946577,
+          -82.4665059
+        ],
+        [
+          27.9466397,
+          -82.4665045
+        ],
+        [
+          27.9466393,
+          -82.4664196
+        ],
+        [
+          27.9466499,
+          -82.4664195
+        ]
+      ],
+      "top": 23.63,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

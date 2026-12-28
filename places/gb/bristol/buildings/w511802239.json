@@ -1,0 +1,13 @@
+{
+ "id": "w511802239",
+ "name": "Clifton Suspension Bridge",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 101,
+   "source": "https://en.wikipedia.org/wiki/Clifton_Suspension_Bridge",
+   "checked": "2026-12-26"
+  }
+ },
+ "notes": "331 ft (101 m) from high water to the top of the towers, which stand 26 m above the road."
+}

@@ -1,0 +1,14 @@
+{
+  "id": "w1537830395",
+  "name": "Small structure",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1537830395/full.json",
+    "https://www.fisheries.noaa.gov/inport/item/59066",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.7628781%2C26.1155639%2C-81.7621977%2C26.1161747&bboxSR=4326&imageSR=4326&size=384%2C384&adjustAspectRatio=false&format=jpg&compressionQuality=92&interpolation=RSP_BilinearInterpolation&f=image"
+  ],
+  "notes": "Survey B reads 16.5 m here. A narrow crown cuts across the path edge. Most of the surrounding ground is open. Height is estimated from the footprint and nearby low roofs, not measured.",
+  "sections": [
+    {"outline": [[26.115867, -81.7625729], [26.1158401, -81.7625479], [26.1158715, -81.7625029], [26.1158985, -81.7625279]], "top": 3.5, "windows": "none"}
+  ]
+}

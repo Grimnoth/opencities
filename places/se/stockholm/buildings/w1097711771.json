@@ -1,0 +1,112 @@
+{
+ "id": "w1097711771",
+ "name": "House by Skomakargatan",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097711771",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. Nobody recorded a height, so it has the usual height of the houses around it. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The roof is hidden in the photo, so it is black, as most are. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3244393,
+     18.070878
+    ],
+    [
+     59.3243809,
+     18.0709397
+    ],
+    [
+     59.3244213,
+     18.0710805
+    ],
+    [
+     59.3244797,
+     18.0710101
+    ]
+   ],
+   "top": 16.6,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "wall": "#c5a174",
+   "roofColor": "#4a4c4e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3244394,
+     18.070879
+    ],
+    [
+     59.3244377,
+     18.0708729
+    ],
+    [
+     59.3243796,
+     18.0709342
+    ],
+    [
+     59.3243813,
+     18.0709403
+    ]
+   ],
+   "base": 13.45,
+   "top": 13.98,
+   "wall": "#d8c4a8",
+   "roofColor": "#4a4c4e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244305,
+     18.0709951
+    ],
+    [
+     59.324424,
+     18.0710023
+    ],
+    [
+     59.3244306,
+     18.0710254
+    ],
+    [
+     59.3244371,
+     18.0710181
+    ]
+   ],
+   "base": 15.04,
+   "top": 17.7,
+   "wall": "#8e6a58",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244163,
+     18.0709034
+    ],
+    [
+     59.3244152,
+     18.0708995
+    ],
+    [
+     59.3244033,
+     18.070912
+    ],
+    [
+     59.3244044,
+     18.0709159
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#39424a",
+   "roofColor": "#39424a",
+   "windows": "none"
+  }
+ ]
+}

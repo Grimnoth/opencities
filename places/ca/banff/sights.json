@@ -1,0 +1,9 @@
+{"source":"OpenStreetMap contributors and Wikidata","license":"ODbL","read":"2026-12-28",
+"sights":{
+"n2687647516":{"kind":"peak","name":"Sulphur Mountain","at":[51.1236232,-115.5550275],"elevation":2451,"wikidata":"Q842987","names":{"zh":"硫磺山","fr":"mont Sulphur","ru":"Салфер","ar":"جبل الكبريت (ألبرتا)"}},
+"n2684623547":{"kind":"peak","name":"Mount Rundle","at":[51.1245751,-115.4691932],"elevation":2949},
+"n2681581164":{"kind":"peak","name":"Cascade Mountain","at":[51.2290043,-115.5629368],"elevation":3006,"wikidata":"Q2940838","names":{"ja":"カスケード山","he":"הר קסקייד"}},
+"n2689320591":{"kind":"peak","name":"Mount Brewster","at":[51.2462017,-115.6551965],"elevation":2859,"wikidata":"Q3321713","names":{"fr":"mont Brewster","he":"הר ברוסטר"}},
+"n263425880":{"kind":"peak","name":"Tunnel Mountain","at":[51.1775391,-115.5537599],"elevation":1692,"wikidata":"Q7853288","names":{"ru":"Таннел"}},
+"n2687647507":{"kind":"peak","name":"Sanson Peak","at":[51.1517715,-115.5831812],"elevation":2256,"wikidata":"Q22421554"}
+}}

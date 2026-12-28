@@ -1,0 +1,91 @@
+{
+ "id": "w934520313",
+ "name": "Leeds School of Arts",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 36.2,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/934520313"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated. It was nearly at its full height when it was scanned.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.8030916,
+     -1.5493979
+    ],
+    [
+     53.8029754,
+     -1.5491272
+    ],
+    [
+     53.8033352,
+     -1.5486846
+    ],
+    [
+     53.8034513,
+     -1.5489553
+    ]
+   ],
+   "top": 36.2,
+   "wall": "#4c5054",
+   "roofColor": "#5a5d60",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.8029645,
+     -1.5491406
+    ],
+    [
+     53.8029091,
+     -1.5490114
+    ],
+    [
+     53.8032797,
+     -1.5485554
+    ],
+    [
+     53.8033352,
+     -1.5486846
+    ]
+   ],
+   "top": 20.8,
+   "wall": "#4c5054",
+   "roofColor": "#5a5d60",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     53.8029644,
+     -1.5495544
+    ],
+    [
+     53.8028483,
+     -1.5492836
+    ],
+    [
+     53.8029754,
+     -1.5491272
+    ],
+    [
+     53.8030916,
+     -1.5493979
+    ]
+   ],
+   "top": 20.8,
+   "wall": "#4c5054",
+   "roofColor": "#5a5d60",
+   "windows": "glass"
+  }
+ ]
+}

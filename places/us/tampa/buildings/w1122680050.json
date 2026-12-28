@@ -1,0 +1,46 @@
+{
+  "id": "w1122680050",
+  "name": "USF Morsani College of Medicine",
+  "by": "unbowedgod",
+  "notes": "The downtown medical college opened after the scan. CVU reports 81 m. The outline uses the map footprint and the cladding is approximate.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122680050/full.json",
+    "https://www.skyscrapercenter.com/pdf/building/28451",
+    "https://health.usf.edu/medicine/history",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9441917,
+          -82.4490933
+        ],
+        [
+          27.9441887,
+          -82.4496421
+        ],
+        [
+          27.9440789,
+          -82.4496444
+        ],
+        [
+          27.9437974,
+          -82.449538
+        ],
+        [
+          27.9436553,
+          -82.4494837
+        ],
+        [
+          27.9436628,
+          -82.4490902
+        ]
+      ],
+      "top": 81.0,
+      "wall": "#acbfc1",
+      "windows": "glass",
+      "roofColor": "#b4b0a6"
+    }
+  ]
+}

@@ -5,7 +5,8 @@ import { layOut, levels } from "../src/builder/roads.mjs";
 import { clipLine } from "../src/builder/shapes.mjs";
 import { signalsNear } from "../src/engine/explore/posts.ts";
 import { roadsOf } from "../src/engine/explore/roads.ts";
-import { copyTraffic, drivesLeft, joined, lanesOf, lightAt, moveCars, ROUND, stopsOf } from "../src/engine/traffic.ts";
+import { KINDS } from "../src/engine/fleet-kinds.ts";
+import { copyTraffic, drivesLeft, fitBuses, joined, lanesOf, lightAt, moveCars, ROUND, stopsOf } from "../src/engine/traffic.ts";
 
 const car = (at, speed, total = 400) => ({ points: [], lengths: [total], total, at, speed, now: Math.abs(speed), route: 0 });
 test("pieces of a street become one, and side streets stay apart", () => {
@@ -58,6 +59,52 @@ test("the other way stops on the other side, also when the computer is slow", ()
   for (let i = 0; i < 12 * 20; i++) moveCars(cars, 1 / 20, rules, lanesOf(cars));
   assert.ok(cars[0].at >= 214 && cars[0].at < 220, `${cars[0].at}`);
 });
+test("a bus and a car stop bumper to bumper with the same room in either order", () => {
+  const stops = stopsOf([{ at: 200, half: 6, first: true }], 400), rules = { stops: [stops], round: { value: 15 } };
+  for (const way of [1, -1]) for (const first of [0, 5]) {
+    const a = { ...car(200 - 100 * way, 14 * way), kind: first, brake: 0 }, b = { ...car(200 - 125 * way, 15 * way), kind: 5 - first, brake: 0 };
+    const cars = [a, b], lanes = lanesOf(cars);
+    for (let i = 0; i < 400; i++) moveCars(cars, 0.05, rules, lanes);
+    const front = a.at + way * KINDS[a.kind].long, gap = (a.at - b.at) * way - KINDS[a.kind].long - KINDS[b.kind].long;
+    assert.ok(Math.abs(front - (200 - 11.8 * way)) < 0.31, `${front}`);
+    assert.ok(Math.abs(gap - 2) < 0.3, `${gap}`);
+    assert.ok(a.brake > 0.99 && b.brake > 0.99);
+    for (let i = 0; i < 100; i++) moveCars(cars, 0.05, { ...rules, stops: [] }, lanes);
+    assert.ok(a.brake < 0.01 && b.brake < 0.01);
+    const bus = first ? a : b;
+    assert.ok(bus.now < Math.abs(bus.speed));
+    for (let i = 0; i < 40; i++) moveCars(cars, 0.05, null, []);
+    assert.equal(bus.now, Math.abs(bus.speed));
+  }
+});
+test("a bus needs space in its own lane, including across the ends of a route", () => {
+  for (const at of [4, 397]) {
+    const bus = { ...car(0, 10), kind: 5, seed: 0.6 };
+    fitBuses([bus, { ...car(at, 10), kind: 0 }], "us");
+    assert.notEqual(bus.kind, 5);
+  }
+  const bus = { ...car(0, 10), kind: 5, seed: 0.6 };
+  fitBuses([bus, { ...car(1, -10), kind: 0 }], "us");
+  assert.equal(bus.kind, 5);
+});
+test("cars already overlapping when they come into view pull apart without passing or jumping", () => {
+  for (const at of [10, 10.1]) {
+    const cars = [{ ...car(10, 15), kind: 5 }, { ...car(at, 9), kind: 0 }], lanes = lanesOf(cars);
+    for (let i = 0; i < 120; i++) {
+      const was = cars[0].at;
+      moveCars(cars, 0.05, { stops: [], round: { value: 0 } }, lanes);
+      assert.ok(cars[0].at >= was && cars[0].at <= was + 0.751 && cars[0].at < cars[1].at);
+    }
+    assert.ok(cars[1].at - cars[0].at > 10);
+  }
+});
+test("a short lane that fits two small cars may not fit a bus and a car", () => {
+  for (const kind of [2, 5]) {
+    const cars = [{ ...car(0, 9, 20), kind }, { ...car(5, 9, 20), kind: 2, now: 0 }];
+    moveCars(cars, 0.05, { stops: [], round: { value: 0 } }, lanesOf(cars));
+    assert.equal(cars[0].now < 9, kind === 2);
+  }
+});
 test("crossings close together are one", () => assert.equal(stopsOf([{ at: 100, half: 5, first: true }, { at: 116, half: 5, first: true }], 400).length, 2));
 test("London drives on the left, with its lights there too", () => {
   assert.ok(drivesLeft("gb/london") && !drivesLeft("us/boston") && !drivesLeft("ca/vancouver"));
@@ -82,4 +129,13 @@ test("a different set of roads never receives half the traffic", () => {
   assert.equal(copyTraffic(cars, source.slice(0, 1)), false);
   assert.equal(copyTraffic(cars, source), false);
   assert.deepEqual(cars.map((c) => c.at), [0, 0]);
+});
+
+test("a handoff keeps the wheels and brake lights but never turns a car into a bus", () => {
+  const old = { ...car(70, 10), kind: 5, rolled: 120, brake: 0.8 }, next = { ...car(12, 10), kind: 0 };
+  assert.equal(copyTraffic([next], [old]), false);
+  assert.equal(next.at, 12);
+  next.kind = 5;
+  assert.ok(copyTraffic([next], [old]));
+  assert.deepEqual(next, old);
 });

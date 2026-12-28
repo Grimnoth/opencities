@@ -1,0 +1,33 @@
+{
+  "id": "r1371841",
+  "name": "The Fairmont Empress Hotel",
+  "by": "gdilla",
+  "shapeSources": ["https://lidar.gov.bc.ca/","https://www.openstreetmap.org/relation/1371841","https://commons.wikimedia.org/wiki/File:Victoria_Montage_2020.jpg"],
+  "notes": "Wings, eaves and ridges are read from LidarBC's survey of 2023 at 1 m, which sees the northwest tower at 47 m, or 49.3 m at its very top, and the older roofs at 33 to 36 m. The map's 35.4 m fits those roofs, not the tower. Turrets, dormers and chimneys are left out, and windows and colors are estimated from a photo. The conference center beside it is a building of its own.",
+  "sections": [
+    {"outline":[[48.4224813,-123.3672279],[48.4222656,-123.3665428],[48.4221,-123.366666],[48.4223089,-123.3673456]],"top":36.3,"roof":"gable","roofHeight":11,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4223561,-123.367426],[48.422511,-123.3673051],[48.4224522,-123.3671178],[48.4222816,-123.3672351],[48.4223108,-123.3674067]],"top":47.5,"roof":"pointed","roofHeight":17,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4223277,-123.3667473],[48.4223026,-123.3666705],[48.4221368,-123.3667909],[48.4221619,-123.3668677]],"base":22,"top":35.8,"roof":"gable","roofHeight":9,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4216905,-123.3675148],[48.4216727,-123.3673203],[48.422309,-123.3671884],[48.4223268,-123.3673829]],"top":34.4,"roof":"gable","roofHeight":8,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4220264,-123.3674698],[48.422015,-123.367345],[48.4221263,-123.367322],[48.4221377,-123.3674467]],"top":40,"roof":"pointed","roofHeight":12,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4216974,-123.3675407],[48.4216809,-123.3673596],[48.4217699,-123.3673412],[48.4217864,-123.3675223]],"top":35.5,"roof":"pointed","roofHeight":9,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4217879,-123.3679866],[48.4217439,-123.3675037],[48.4218578,-123.3674801],[48.4219019,-123.367963]],"top":31.5,"roof":"gable","roofHeight":6,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4218848,-123.367905],[48.421867,-123.3677105],[48.4219115,-123.3677013],[48.4219293,-123.3678958]],"top":28.5,"roof":"gable","ridge":"short","roofHeight":4,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4214159,-123.3680336],[48.4213941,-123.3677949],[48.4218747,-123.3676953],[48.4218965,-123.367934]],"top":33.3,"roof":"gable","roofHeight":8,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4217886,-123.3679933],[48.421772,-123.3678122],[48.4218815,-123.3677895],[48.421898,-123.3679706]],"top":36.5,"roof":"pointed","roofHeight":11,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4214463,-123.3680683],[48.4214294,-123.3678832],[48.4215718,-123.3678537],[48.4215887,-123.3680388]],"top":36.5,"roof":"pointed","roofHeight":11,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4213954,-123.3680078],[48.4213771,-123.3678066],[48.4214305,-123.3677956],[48.4214488,-123.3679967]],"top":28,"roof":"gable","ridge":"short","roofHeight":5,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4214043,-123.3678065],[48.4213835,-123.3675784],[48.4215214,-123.3675498],[48.4215422,-123.3677779]],"top":29.5,"roof":"gable","roofHeight":5.5,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4211551,-123.3676599],[48.4211351,-123.36744],[48.42154,-123.367356],[48.4215601,-123.367576]],"top":33.5,"roof":"gable","roofHeight":9,"wall":"#a4735f","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4215531,-123.3677483],[48.4215005,-123.3671715],[48.4216518,-123.3671402],[48.4217044,-123.3677169]],"top":11.5,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4215703,-123.3675397],[48.4215361,-123.3671642],[48.4216206,-123.3671466],[48.4216549,-123.3675222]],"base":11.5,"top":13.5,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4216594,-123.3673231],[48.4216426,-123.3671393],[48.4219986,-123.3670656],[48.4220154,-123.3672493]],"top":8,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4220021,-123.3679094],[48.4219711,-123.3675687],[48.4221695,-123.3675276],[48.4222006,-123.3678683]],"top":8,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4220336,-123.3678468],[48.4220159,-123.3676524],[48.4221405,-123.3676265],[48.4221582,-123.367821]],"base":8,"top":13.4,"roof":"pointed","roofHeight":3.5,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4219156,-123.3677961],[48.4219089,-123.3677224],[48.4219863,-123.3677063],[48.4219931,-123.3677801]],"top":7.5,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4220391,-123.3675587],[48.422028,-123.367438],[48.4221019,-123.3674227],[48.4221129,-123.3675434]],"top":7.5,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4222272,-123.3675334],[48.4222149,-123.3673993],[48.422344,-123.3673725],[48.4223562,-123.3675067]],"top":4.2,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4212942,-123.3679618],[48.421288,-123.3678934],[48.4213672,-123.367877],[48.4213734,-123.3679454]],"top":7,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"},
+    {"outline":[[48.4214375,-123.3680715],[48.4214337,-123.3680299],[48.4218947,-123.3679344],[48.4218985,-123.367976]],"top":6.5,"wall":"#c9bba3","roofColor":"#5a636a","windows":"separate"}
+  ]
+}

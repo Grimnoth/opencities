@@ -1,0 +1,61 @@
+{
+ "id": "w76016038",
+ "name": "Bâtiment 33 - Amélioration des Plantes",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 10.9,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6190596, 3.8531984],
+    [43.6191764, 3.8530123],
+    [43.6191764, 3.8529503],
+    [43.6190372, 3.8527828],
+    [43.6189923, 3.852789],
+    [43.618871, 3.8529813],
+    [43.6188755, 3.8530433],
+    [43.6190102, 3.8532046]
+   ],
+   "top": 8.3,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6190628, 3.8532159],
+    [43.6191857, 3.8530246],
+    [43.6191822, 3.8529545],
+    [43.6190441, 3.8527864],
+    [43.6189956, 3.8527911],
+    [43.6188703, 3.8529862],
+    [43.6188734, 3.8530539],
+    [43.6190113, 3.8532217]
+   ],
+   "top": 8.7,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6190173, 3.8529638],
+    [43.6190079, 3.8529525],
+    [43.6189904, 3.8529797],
+    [43.6190046, 3.8530085],
+    [43.619021, 3.852983],
+    [43.619012, 3.852972]
+   ],
+   "top": 10.9,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

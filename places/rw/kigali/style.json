@@ -1,0 +1,11 @@
+{
+  "about": "Plaster in cream, ochre and terracotta with some red brick, under brown and rust-red roofs of tile and sheet metal, on red earth between green valleys.",
+  "walls": ["#dccdb0", "#cfb48d", "#e6dcc8", "#b98563", "#a5664c", "#c9bfb0", "#d9b89a"],
+  "roofs": ["#a8a49c", "#96918a", "#b9b5ac", "#8d6a58"],
+  "ground": "#a59079",
+  "road": "#666463",
+  "green": "#5f8445",
+  "tiles": ["#94563f", "#7f4c3b", "#a4684c", "#8a6a5a", "#9b8f86"],
+  "wild": "#6d8449",
+  "glass": 0.25
+}

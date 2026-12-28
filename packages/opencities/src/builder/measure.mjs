@@ -7,7 +7,8 @@ import { groundFrom } from "./bridges.mjs";
 import { area, boxOf, project, simplify, tidy } from "./geo.mjs";
 import { placeModel } from "./models.mjs";
 import { cityRoofs } from "./roofs.mjs";
-import { EMPTY, fillScan, readScan, scansFor } from "./scan.mjs";
+import * as survey from "./scan.mjs";
+import { EMPTY, fillScan } from "./scan.mjs";
 
 const pairs = (f) => { const r = []; for (let i = 0; i < f.length; i += 2) r.push([f[i], f[i + 1]]); return r; };
 const ranked = (list, q) => list[Math.min(list.length - 1, Math.floor(list.length * q))];
@@ -139,29 +140,48 @@ export function marksTrees({ plant, ground }) {
 /** The roofs of a scan that fills gaps and marks few or none: a marked roof where there is one, otherwise the highest point. */
 export const roofsOf = ({ roof, other }) => roof.map((v, k) => (v === EMPTY ? other[k] : v));
 
-export async function measure(folder, say = console.log) {
+/**
+ * The height of a roof under trees. Leaves are rough, and a roof is even whether it is flat or slopes, so its even points tell its height, and otherwise its lowest ones.
+ * A home is hardly ever taller than it is wide, so whatever is still taller isn't a roof, and gives null. Each point says in its fifth number whether those around it lie in line with it.
+ */
+export function belowTrees(points, size, ground, top) {
+  const most = Math.max(5, Math.sqrt(size) * 0.9), even = points.filter((p) => p[4]), up = (list, q) => ranked(list.map((p) => p[2]).sort((a, b) => a - b), q);
+  if (top - ground <= most || (even.length >= points.length * 0.3 && Math.abs(up(even, 0.55) - top) < CLOSE)) return top;
+  return [...(even.length >= 8 ? [up(even, 0.55)] : []), up(points, 0.2)].find((v) => v - ground >= 2 && v - ground <= most) ?? null;
+}
+
+export async function measure(folder, say = console.log, { scansFor = survey.scansFor, readScan = survey.readScan, canopyFor: photo } = {}) {
   const open = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = open("place.json"), scene = open("scene.json"), { center } = place;
   if (!place.built) throw new Error(`${place.name} was measured before this command existed.`);
   if (place.measured) throw new Error(`${place.name} is already measured. To measure it again, build it again with "npm run new" first.`);
+  if (!scene.hills) throw new Error(`${place.name} is flat, and measuring flat places isn't ready yet.`);
   const half = Math.round(place.reach * 1.05), scans = await scansFor(center, half, say), found = scans[0];
   if (!found) throw new Error(`No public laser scan covers ${place.name} yet.`);
   // Some scans tell the ground from everything else and nothing more, as King County's 2021 one does.
   // The highest point inside a building's outline is then taken for its roof, and the trees the map came with stay.
   const read = async (from, fills = false) => { const s = await readScan(from, center, half, { say, fills }), sorted = sortedOut(s); if (!sorted) s.roof = fills ? roofsOf(s) : s.other; return { s, sorted }; };
   let { s: scan, sorted } = await read(found);
+  // Some surveys label roofs but leave every tree unclassified.
+  const primaryTrees = sorted && marksTrees(scan), unlabeled = [];
+  let hasTrees = primaryTrees;
   const { n } = scan, used = [found];
   for (const more of scans.slice(1)) {
     const next = await read(more, true);
     // Without this, `roof` and `other` are one grid, and it would look filled the second time.
     if (scan.roof === scan.other) scan.other = new Int16Array(n * n).fill(EMPTY);
     if (!next.sorted) next.s.other = new Int16Array(n * n).fill(EMPTY);
-    if (!fillScan(scan, next.s)) continue;
+    const plants = marksTrees(next.s);
+    if (!fillScan(scan, next.s, 32, primaryTrees && !plants ? unlabeled : null)) continue;
     used.push(more);
-    sorted &&= next.sorted || marksTrees(next.s);
+    hasTrees &&= plants;
+    sorted &&= next.sorted || plants;
   }
+  // Loaded here, because the list of cities itself needs this file.
+  const { isWooded } = await import("./records.mjs"), wooded = !sorted && isWooded(center);
+  const evenAt = (k) => [1, n].every((d) => scan.roof[k - d] !== EMPTY && scan.roof[k + d] !== EMPTY && Math.abs(scan.roof[k - d] + scan.roof[k + d] - 2 * scan.roof[k]) <= 3);
   const years = [...new Set(used.map((s) => s.year))].sort((a, b) => b - a).join(" and "), laser = used.length > 1 ? `${years} laser scans` : `${years} laser scan`;
-  if (!sorted) say("This scan doesn't mark roofs or plants, so roofs are the highest points inside each outline, and trees are whatever tall the aerial photo shows as green.");
-  if (!scene.hills) throw new Error(`${place.name} is flat, and measuring flat places isn't ready yet.`);
+  if (!sorted) say("Where roofs are unmarked, the highest points inside each outline are used.");
+  if (!hasTrees) say("Some areas lack tree labels. An infrared photo can help identify trees there.");
   const low = countFromSea(scene), { hills, at, under } = groundOf(scan, scene.hills);
   scene.hills = hills;
   // A contributed model stands on the ground, or gives its road's height above the measured map's zero, so it is placed again.
@@ -189,7 +209,7 @@ export async function measure(folder, say = console.log) {
     const k = r * n + c, b = homes[label[k] - 1];
     if (!b) continue;
     b.cells++;
-    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3]);
+    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3, wooded && evenAt(k)]);
   }
 
   // The city's own roofs, each given to the building it mostly sits on.
@@ -229,12 +249,16 @@ export async function measure(folder, say = console.log) {
       } else set((mid?.up ?? b.was + b.ground) - b.ground);
       continue;
     }
-    const s = fromScan(b.ring, b.got, b.cells);
-    // Guesses are rarely this tall, so a recorded height far above the scan means it was built since, unless the map says it is older.
-    const since = s && b.was > 28 && s.peak - b.ground < b.was * 0.6 && !stoodBefore(known[b.id], ...used.map((s) => s.year));
+    const s = fromScan(b.ring, b.got, b.cells), tall = known[b.id]?.height ?? 0;
+    // Unnamed buildings can lack facts, but guesses stay below 28 m. A recorded height far above the scan means it was built since, unless the map says it is older.
+    const since = s && b.was > 28 && (!known[b.id] || tall > 28) && s.peak - b.ground < b.was * 0.6 && !stoodBefore(known[b.id], ...used.map((s) => s.year));
     // Dublin's old scan also found building sites, with little more than a fence.
-    const up = s ? s.main - b.ground : 0, tall = known[b.id]?.height ?? 0, site = s && found.unsorted && ((b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (tall > 12 && up < tall * 0.5));
+    const up = s ? s.main - b.ground : 0, site = s && found.unsorted && ((b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (tall > 12 && up < tall * 0.5));
     if (!s || since || site) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
+    if (wooded && b.size < 800) {
+      const up = belowTrees(b.got, b.size, b.ground, s.main);
+      if (up !== s.main) { if (up === null) { counts.kept++; set(b.was); } else { counts.scan++; set(up - b.ground); } continue; }
+    }
     counts.scan++;
     const high = s.split > Math.max(8, (s.low - b.ground) * 0.35) ? b.got.filter((p) => p[2] >= s.line) : [];
     // A tree over a low roof isn't a tower. Higher than trees grow, rough points are real, such as a dome of open steel.
@@ -293,12 +317,22 @@ export async function measure(folder, say = console.log) {
   counts.bridges = liftDecks(scan, scene.decks ?? [], at);
   // Supports move with the road they hold up.
   if (scene.posts) { const up = heightsOf(scene.decks); for (const q of scene.posts) q[2] = Math.round((up(q[0] / 2, q[1] / 2, q[2] / 2) ?? q[2] / 2) * 20) / 10; }
-  let planted = sorted;
-  if (!sorted) {
+  let planted = primaryTrees;
+  if (!hasTrees) {
     // Loaded here, because the photos' file reads some that need this one.
     const { canopyFor, leaves } = await import("./canopy.mjs");
-    const green = place.id.startsWith("us/") ? await canopyFor(center, half, [[-half * 2, -half * 2, half * 2, half * 2]], { find: leaves }).catch((e) => (say(`The trees stay as they were, because the infrared photo couldn't be read: ${e.message}`), null)) : null;
-    if (green) { const marked = scan.plant; scan.plant = greenOf(roofsOf(scan), (k) => label[k] || drawn[k], n, half, green); if (used.length > 1) marked.forEach((v, k) => { if (v !== EMPTY) scan.plant[k] = v; }); planted = true; }
+    const green = place.id.startsWith("us/") ? await (photo ?? canopyFor)(center, half, [[-half * 2, -half * 2, half * 2, half * 2]], { find: leaves }).catch((e) => (say(`The infrared photo couldn't be read: ${e.message}`), null)) : null;
+    if (green) {
+      const inferred = greenOf(sorted ? scan.other : roofsOf(scan), (k) => label[k] || drawn[k], n, half, green);
+      if (primaryTrees) {
+        // A clear cell in a classified scan is evidence too. Only fill the gaps from unlabeled surveys.
+        for (const [r0, r1, c0, c1] of unlabeled) for (let r = r0; r < r1; r++) scan.plant.set(inferred.subarray(r * n + c0, r * n + c1), r * n + c0);
+      } else {
+        if (used.length > 1) scan.plant.forEach((v, k) => { if (v !== EMPTY) inferred[k] = v; });
+        scan.plant = inferred;
+      }
+      planted = true;
+    }
   }
   // A map that may draw more buildings may draw more trees too.
   const trees = planted ? treesOf(scan, label, drawn, at, scene, spans, place.most > 26000 ? 90000 : 45000, { old: readFileSync(join(folder, "trees.bin")), spot: place.photoSpots?.near && spot(place.photoSpots.near) }) : readFileSync(join(folder, "trees.bin"));

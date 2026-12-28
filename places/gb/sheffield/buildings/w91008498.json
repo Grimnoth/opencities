@@ -1,0 +1,207 @@
+{
+ "id": "w91008498",
+ "name": "North West Corner",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 10.6,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/91008498"
+ ],
+ "notes": "One part of Hillsborough Stadium, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4118805,
+     -1.5013788
+    ],
+    [
+     53.4121151,
+     -1.501275
+    ],
+    [
+     53.4121209,
+     -1.5014335
+    ]
+   ],
+   "top": 7.1,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 7.1,
+   "slopeToward": 184
+  },
+  {
+   "outline": [
+    [
+     53.4121151,
+     -1.501275
+    ],
+    [
+     53.4121368,
+     -1.5012654
+    ],
+    [
+     53.4121431,
+     -1.5014386
+    ],
+    [
+     53.4121209,
+     -1.5014335
+    ]
+   ],
+   "top": 9.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4118805,
+     -1.5013788
+    ],
+    [
+     53.4121209,
+     -1.5014335
+    ],
+    [
+     53.4120901,
+     -1.5015836
+    ]
+   ],
+   "top": 7.1,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 7.1,
+   "slopeToward": 161
+  },
+  {
+   "outline": [
+    [
+     53.4121209,
+     -1.5014335
+    ],
+    [
+     53.4121431,
+     -1.5014386
+    ],
+    [
+     53.4121095,
+     -1.5016026
+    ],
+    [
+     53.4120901,
+     -1.5015836
+    ]
+   ],
+   "top": 9.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4118805,
+     -1.5013788
+    ],
+    [
+     53.4120901,
+     -1.5015836
+    ],
+    [
+     53.4120274,
+     -1.5017026
+    ]
+   ],
+   "top": 7.1,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 7.1,
+   "slopeToward": 139
+  },
+  {
+   "outline": [
+    [
+     53.4120901,
+     -1.5015836
+    ],
+    [
+     53.4121095,
+     -1.5016026
+    ],
+    [
+     53.412041,
+     -1.5017326
+    ],
+    [
+     53.4120274,
+     -1.5017026
+    ]
+   ],
+   "top": 9.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4118805,
+     -1.5013788
+    ],
+    [
+     53.4120274,
+     -1.5017026
+    ],
+    [
+     53.4119424,
+     -1.5017722
+    ]
+   ],
+   "top": 7.1,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 7.1,
+   "slopeToward": 116
+  },
+  {
+   "outline": [
+    [
+     53.4120274,
+     -1.5017026
+    ],
+    [
+     53.412041,
+     -1.5017326
+    ],
+    [
+     53.4119481,
+     -1.5018087
+    ],
+    [
+     53.4119424,
+     -1.5017722
+    ]
+   ],
+   "top": 9.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  }
+ ]
+}

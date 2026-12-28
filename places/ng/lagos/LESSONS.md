@@ -1,0 +1,11 @@
+# Lagos
+
+- **Most heights are estimates.** Only about 6% of the buildings OpenStreetMap has here give a height or a number of floors, and we found no open laser scan of the city. Google's Open Buildings 2.5D reads too low here: four floors came out at about 8.5 m, and NECOM House at 88 m instead of 160 m. We used it for nothing.
+- **Houses are missing on the islands, not on the mainland.** On Victoria Island, Ikoyi and in Lekki, Overture has several times more houses than OpenStreetMap, so `builder/cities/ng-lagos.mjs` adds its outlines. Over the limit, small ones are joined into blocks.
+- **Pick the satellite day after the first rains.** From November to February, dust from the Sahara makes even woods look half as green, on days without a cloud. With May 5, 2023 instead of December 20, 2024, the map got 60,000 trees instead of 35,000. Part of Eko Atlantic was still water that day.
+- **The theatre's park is a lawn drawn as a relation,** because roads and the building cut holes in it. The builder reads such lawns only with `lawns: true` in the city's own file. Without it the best-known landmark stood on bare ground, with no trees around it.
+- **Look for `building:condition=under construction`.** Many towers in Eko Atlantic have an ordinary `building` tag and only say there that they aren't finished. They are listed as `unfinished` in `place.json`.
+- **NECOM House is 160 m only with its mast.** The map gives the whole office slab that height. Photos show that the slab ends at about 100 m.
+- **The bridge's tower is only a 50 m support on the map.** Its spot was measured on two Sentinel-2 images. The road needs `along` in the model, or it reaches the deck too late.
+- **The old iron gates of Tafawa Balewa Square are left out,** because they were removed in January 2023. Many openly licensed photos still show them.
+- **Landmarks are simple shapes on purpose.** We found no exception for 3D models of buildings in Nigeria's Copyright Act of 2022. The bridge is from 2013, so its tower and cables are the plain ones that the project draws for any `stayed` bridge. That type needs two towers and this bridge has one, so `site/scripts/art/lagos.mjs` draws it as a model without a version for up close.

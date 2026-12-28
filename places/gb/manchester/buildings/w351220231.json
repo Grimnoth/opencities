@@ -1,0 +1,169 @@
+{
+ "id": "w351220231",
+ "name": "East Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 33,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/351220231"
+ ],
+ "notes": "One stand of Old Trafford, kept to plain sections because its design may be protected. Footprint from OpenStreetMap, heights and roof lines measured from the Environment Agency's 1 m laser scan. Seats and colors are estimated. Made by site/scripts/art/manchester-stadiums.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4628925,
+     -2.2903324
+    ],
+    [
+     53.4635873,
+     -2.2907429
+    ],
+    [
+     53.4637848,
+     -2.2899319
+    ],
+    [
+     53.4630531,
+     -2.2894995
+    ]
+   ],
+   "top": 18.8,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#a5544f",
+   "roof": "slope",
+   "roofHeight": 17.8,
+   "slopeToward": 250
+  },
+  {
+   "outline": [
+    [
+     53.4630531,
+     -2.2894995
+    ],
+    [
+     53.4637848,
+     -2.2899319
+    ],
+    [
+     53.4637916,
+     -2.2899039
+    ],
+    [
+     53.4630586,
+     -2.2894708
+    ]
+   ],
+   "top": 22.8,
+   "windows": "none",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8"
+  },
+  {
+   "outline": [
+    [
+     53.4628798,
+     -2.2903249
+    ],
+    [
+     53.4636128,
+     -2.290758
+    ],
+    [
+     53.4637916,
+     -2.2899039
+    ],
+    [
+     53.4630586,
+     -2.2894708
+    ]
+   ],
+   "base": 22.8,
+   "top": 33,
+   "windows": "none",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 9.2,
+   "slopeToward": 250
+  },
+  {
+   "outline": [
+    [
+     53.462873,
+     -2.2903209
+    ],
+    [
+     53.4630518,
+     -2.2894668
+    ],
+    [
+     53.4630586,
+     -2.2894708
+    ],
+    [
+     53.4628798,
+     -2.2903249
+    ]
+   ],
+   "top": 32,
+   "windows": "none",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8",
+   "roof": "slope",
+   "roofHeight": 9.2,
+   "slopeToward": 251
+  },
+  {
+   "outline": [
+    [
+     53.4631306,
+     -2.2895134
+    ],
+    [
+     53.4631485,
+     -2.289428
+    ],
+    [
+     53.4632417,
+     -2.289483
+    ],
+    [
+     53.4633494,
+     -2.2895147
+    ],
+    [
+     53.4634541,
+     -2.2895605
+    ],
+    [
+     53.4635528,
+     -2.2896348
+    ],
+    [
+     53.4636485,
+     -2.2897234
+    ],
+    [
+     53.4637332,
+     -2.2897735
+    ],
+    [
+     53.4637154,
+     -2.2898589
+    ]
+   ],
+   "top": 23.4,
+   "windows": "glass",
+   "wall": "#8c9296",
+   "roofColor": "#c4c7c8"
+  }
+ ]
+}

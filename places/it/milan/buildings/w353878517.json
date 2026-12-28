@@ -1,0 +1,13 @@
+{
+  "id": "w353878517",
+  "name": "Allianz Tower",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 209.2,
+      "source": "https://www.skyscrapercenter.com/building/id/1295",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "Without the antenna, whose tip the same page puts at 242 m. The shape is the survey's, up to the roof at 200.5 m."
+}

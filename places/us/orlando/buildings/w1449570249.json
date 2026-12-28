@@ -1,0 +1,47 @@
+{
+  "id": "w1449570249",
+  "name": "Ancillary building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1449570249/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "High returns continue across the surrounding grounds in the old scan. The aerial shows a small ancillary footprint beside a much larger building. Replaced 23 m with an estimated 5 m. The parcel lists 2 stories, which may describe the main structure only. The outline follows the live OSM way.",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.569636,
+          -81.4105399
+        ],
+        [
+          28.5697317,
+          -81.4106001
+        ],
+        [
+          28.5697574,
+          -81.4105445
+        ],
+        [
+          28.5697093,
+          -81.4104475
+        ],
+        [
+          28.5696822,
+          -81.4104693
+        ],
+        [
+          28.5696591,
+          -81.4104956
+        ],
+        [
+          28.5696466,
+          -81.4105129
+        ]
+      ],
+      "top": 5
+    }
+  ]
+}

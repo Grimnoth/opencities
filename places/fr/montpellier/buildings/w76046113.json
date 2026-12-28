@@ -1,0 +1,94 @@
+{
+ "id": "w76046113",
+ "name": "Affaires Juridiques",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6276475, 3.8651086],
+    [43.6277239, 3.8652202],
+    [43.6278676, 3.8650279],
+    [43.6278631, 3.8650217],
+    [43.6278945, 3.8649783],
+    [43.6278182, 3.864879]
+   ],
+   "top": 3.5,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.627721, 3.865121],
+    [43.6278069, 3.865006],
+    [43.6277911, 3.8649836],
+    [43.6278157, 3.8649506],
+    [43.6277853, 3.8649076],
+    [43.6276413, 3.8651005],
+    [43.6277194, 3.8652109],
+    [43.6277529, 3.8651661]
+   ],
+   "top": 7.4,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6277503, 3.8651625],
+    [43.6278658, 3.8650148],
+    [43.627845, 3.8649854],
+    [43.6278179, 3.8650216],
+    [43.6278069, 3.865006],
+    [43.627721, 3.865121]
+   ],
+   "top": 3.9,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6278593, 3.8650056],
+    [43.6278884, 3.8649666],
+    [43.6278183, 3.8648635],
+    [43.6277853, 3.8649076]
+   ],
+   "top": 8,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6277461, 3.865175],
+    [43.627757, 3.8651904],
+    [43.627824, 3.8651008],
+    [43.6278105, 3.8650818],
+    [43.6277503, 3.8651625],
+    [43.6277529, 3.8651661]
+   ],
+   "top": 4.1,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6278179, 3.8650216],
+    [43.627845, 3.8649854],
+    [43.6278181, 3.8649474],
+    [43.6277911, 3.8649836]
+   ],
+   "top": 7.9,
+   "wall": "#e4dfd3",
+   "windows": "separate"
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "id": "w76213816",
+ "name": "Bâtiment D Atelier",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6364015, 3.8512568],
+    [43.6362398, 3.8509094],
+    [43.6359838, 3.8511389],
+    [43.6361455, 3.8514801],
+    [43.6362848, 3.8513622]
+   ],
+   "top": 4.5,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6362497, 3.8512],
+    [43.636312, 3.851336],
+    [43.6363984, 3.8512609],
+    [43.6362401, 3.8509156],
+    [43.6361537, 3.8509907]
+   ],
+   "top": 4.9,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6361427, 3.8514832],
+    [43.636312, 3.851336],
+    [43.6362922, 3.8512927],
+    [43.6361229, 3.8514399]
+   ],
+   "top": 5.4,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360033, 3.851179],
+    [43.6361726, 3.8510318],
+    [43.6361537, 3.8509907],
+    [43.6359844, 3.8511379]
+   ],
+   "top": 5.3,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360639, 3.8513112],
+    [43.6362332, 3.851164],
+    [43.6362152, 3.8511249],
+    [43.6360459, 3.8512721]
+   ],
+   "top": 5.4,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360203, 3.8512162],
+    [43.6361896, 3.851069],
+    [43.6361726, 3.8510318],
+    [43.6360033, 3.851179]
+   ],
+   "top": 5.4,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360804, 3.8513472],
+    [43.6362497, 3.8512],
+    [43.6362332, 3.851164],
+    [43.6360639, 3.8513112]
+   ],
+   "top": 5.4,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6361229, 3.8514399],
+    [43.6362922, 3.8512927],
+    [43.6362764, 3.8512583],
+    [43.6361071, 3.8514055]
+   ],
+   "top": 5.4,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6361071, 3.8514055],
+    [43.6362764, 3.8512583],
+    [43.6362627, 3.8512284],
+    [43.6360934, 3.8513756]
+   ],
+   "top": 5.8,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360934, 3.8513756],
+    [43.6362627, 3.8512284],
+    [43.6362497, 3.8512],
+    [43.6360804, 3.8513472]
+   ],
+   "top": 6,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360333, 3.8512445],
+    [43.6362026, 3.8510973],
+    [43.6361896, 3.851069],
+    [43.6360203, 3.8512162]
+   ],
+   "top": 6,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6360459, 3.8512721],
+    [43.6362152, 3.8511249],
+    [43.6362026, 3.8510973],
+    [43.6360333, 3.8512445]
+   ],
+   "top": 5.9,
+   "wall": "#dad5c9",
+   "windows": "separate"
+  }
+ ]
+}

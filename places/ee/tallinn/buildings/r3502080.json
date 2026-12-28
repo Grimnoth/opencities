@@ -1,0 +1,150 @@
+{
+ "id": "r3502080",
+ "name": "Fat Margaret",
+ "by": "dzienisz",
+ "facts": {
+  "height": {
+   "value": 20,
+   "source": "https://www.openstreetmap.org/relation/3502080",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/3502080",
+  "https://et.wikipedia.org/wiki/Paks_Margareeta",
+  "https://commons.wikimedia.org/wiki/File:14-08-14-Tallinn-RalfR-128.jpg"
+ ],
+ "notes": "The outline and the 20 m height are the map's. Estonian Wikipedia gives a tower 25 m across, 16 m high on its west side and 22 m on its east side, which agrees with the map. How the 20 m splits into 16 m of wall and a 4 m cone of roof, and the colors, are estimated from a photo on Wikimedia Commons.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.442453,
+     24.749672
+    ],
+    [
+     59.442469,
+     24.74971
+    ],
+    [
+     59.442481,
+     24.74973
+    ],
+    [
+     59.442498,
+     24.749747
+    ],
+    [
+     59.442526,
+     24.749773
+    ],
+    [
+     59.44254,
+     24.74978
+    ],
+    [
+     59.442554,
+     24.74978
+    ],
+    [
+     59.442568,
+     24.749777
+    ],
+    [
+     59.442584,
+     24.749771
+    ],
+    [
+     59.442599,
+     24.749756
+    ],
+    [
+     59.442614,
+     24.749737
+    ],
+    [
+     59.442628,
+     24.749715
+    ],
+    [
+     59.442642,
+     24.749687
+    ],
+    [
+     59.442652,
+     24.749653
+    ],
+    [
+     59.442659,
+     24.74962
+    ],
+    [
+     59.442665,
+     24.749551
+    ],
+    [
+     59.442664,
+     24.749519
+    ],
+    [
+     59.442661,
+     24.749486
+    ],
+    [
+     59.442655,
+     24.749446
+    ],
+    [
+     59.442645,
+     24.749412
+    ],
+    [
+     59.442633,
+     24.749387
+    ],
+    [
+     59.442621,
+     24.749368
+    ],
+    [
+     59.442608,
+     24.749356
+    ],
+    [
+     59.442595,
+     24.749347
+    ],
+    [
+     59.442577,
+     24.749338
+    ],
+    [
+     59.442543,
+     24.749336
+    ],
+    [
+     59.442507,
+     24.749336
+    ],
+    [
+     59.442504,
+     24.749462
+    ],
+    [
+     59.442441,
+     24.749619
+    ],
+    [
+     59.442447,
+     24.749645
+    ]
+   ],
+   "top": 20,
+   "wall": "#aaa598",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 4,
+   "roofColor": "#a65f45"
+  }
+ ]
+}

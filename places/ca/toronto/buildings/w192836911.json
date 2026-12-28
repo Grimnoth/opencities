@@ -1,0 +1,17 @@
+{
+  "id": "w192836911",
+  "name": "The Fermenting Cellar",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 11.4,
+      "source": "https://open.toronto.ca/dataset/3d-massing/",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/192836911",
+    "https://www.toronto.ca/legdocs/mmis/2016/pb/bgrd/backgroundfile-98818.pdf#page=75"
+  ],
+  "notes": "Height at the fermenting cellar ridge above the City of Toronto survey's local grade in 3D Massing group 3134."
+}

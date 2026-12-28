@@ -11,6 +11,7 @@ import { claimed, Claims, taken, useClaims } from "./claims";
 import { type Here, type Target, useFinds } from "./finds";
 import { Globe } from "./globe";
 import { Pages } from "./pages";
+import { AddCity } from "./wish";
 import { NearButton, type OnNear } from "./near";
 import { Handle, type Height, heights } from "./sheet";
 
@@ -75,7 +76,7 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
           {page === 0 && kind === "all" && spots.length > 0 && <ul className="mb-4 divide-y divide-line rounded-lg border border-line">{spots.map((f) => (
             <li key={f.key}><button onClick={() => onFind(f.target)} className="ph-no-capture flex min-h-12 w-full items-center justify-between gap-4 px-4 py-1.5 text-start hover:bg-surface"><span className="min-w-0 truncate font-semibold">{f.name}</span><span className="label max-w-[55%] shrink-0 truncate text-muted">{f.note}</span></button></li>
           ))}</ul>}
-          {missing && <Missing name={typed.trim()} onAdd={onAdd} />}
+          {missing && <AddCity name={typed} onBuild={onAdd} className="mb-3 rounded-lg border border-line" />}
           <p className={shown.length === places.length || !shown.length ? "sr-only" : "label mb-3 text-muted"} role="status">{count("places", shown.length)}</p>
           <div className="grid grid-cols-2 gap-3 sm:max-lg:grid-cols-3">{shown.slice(page * PAGE, (page + 1) * PAGE).map((p) => <PlaceCard key={p.id} place={p} current={p.id === current.id} lit={p.id === hover} onPick={pick} onHover={setHover} />)}</div>
           <Pages page={page} count={Math.ceil(shown.length / PAGE)} onPage={turn} />
@@ -89,14 +90,3 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
     </div>
   );
 }
-
-/** A failed search is an invitation. */
-export const Missing = ({ name, onAdd }: { name: string; onAdd: (name: string) => void }) => {
-  const { t } = useText(), title = name.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase());
-  return (
-  <button onClick={() => onAdd(title)} className="ph-no-capture mb-3 flex min-h-14 w-full items-center justify-between gap-3 rounded-lg bg-[#0b5cad] px-5 py-2.5 text-start font-semibold text-white hover:brightness-110">
-    <span className="min-w-0 truncate text-lg first-letter:uppercase">{t("search.add", { name: title })}</span>
-    <span className="shrink-0">{t("search.build")}</span>
-  </button>
-  );
-};

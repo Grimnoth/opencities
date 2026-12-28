@@ -1,0 +1,85 @@
+{
+  "id": "w1123373583",
+  "name": "Heights Union West",
+  "by": "unbowedgod",
+  "notes": "The historical scan reads only 2.5 m here. The mapped height better represents the standing building. Color is estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1123373583/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.962047,
+          -82.4619049
+        ],
+        [
+          27.9620458,
+          -82.4622259
+        ],
+        [
+          27.9620199,
+          -82.4622258
+        ],
+        [
+          27.9619335,
+          -82.4622254
+        ],
+        [
+          27.9618539,
+          -82.462225
+        ],
+        [
+          27.9618132,
+          -82.4622248
+        ],
+        [
+          27.9616039,
+          -82.4622237
+        ],
+        [
+          27.9615708,
+          -82.4622236
+        ],
+        [
+          27.961458,
+          -82.462223
+        ],
+        [
+          27.9614593,
+          -82.4618761
+        ],
+        [
+          27.9614595,
+          -82.4618233
+        ],
+        [
+          27.9614596,
+          -82.4618111
+        ],
+        [
+          27.9616149,
+          -82.4618119
+        ],
+        [
+          27.9617157,
+          -82.4618124
+        ],
+        [
+          27.9617154,
+          -82.4619032
+        ],
+        [
+          27.9619727,
+          -82.4619045
+        ]
+      ],
+      "top": 24.0,
+      "wall": "#c2b39f",
+      "windows": "separate",
+      "roofColor": "#bdbab3"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "w76360249",
+ "name": "Department of Mathematics, Mathematics’ institute Alexander Grothendieck, Research institute for the teaching of science",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 20.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6309353, 3.8657351],
+    [43.6311195, 3.8663492],
+    [43.6311868, 3.8663182],
+    [43.6312452, 3.866281],
+    [43.6310701, 3.8656668],
+    [43.6310027, 3.8656979]
+   ],
+   "top": 17,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6312575, 3.866274],
+    [43.6310792, 3.8656631],
+    [43.6309546, 3.8657321],
+    [43.6311328, 3.8663429]
+   ],
+   "top": 18,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6311328, 3.8663429],
+    [43.6309546, 3.8657321],
+    [43.6309471, 3.8657362],
+    [43.6311253, 3.8663471]
+   ],
+   "top": 17.4,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6310697, 3.8658622],
+    [43.6310434, 3.8657722],
+    [43.6309964, 3.8657982],
+    [43.6310227, 3.8658882]
+   ],
+   "top": 20.3,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

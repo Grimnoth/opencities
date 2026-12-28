@@ -4,7 +4,7 @@ import { Footer, Header } from "@/components/header";
 import { ShareCertificate } from "@/components/share";
 import { PassportLink, TakeTour } from "@/components/take";
 import { findBadge } from "@/lib/badge";
-import { NAME, SITE } from "@/lib/brand";
+import { NAME, ON_X, SITE } from "@/lib/brand";
 import { badgeOf } from "@/lib/tour";
 import { dirOf } from "@/lib/language";
 
@@ -15,7 +15,7 @@ const find = async ({ params }: Props) => (await findBadge((await params).path))
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const b = await find(props), { page, image } = badgeOf(b.language, b.place.id), images = [{ url: image, width: 2400, height: 1260, alt: `${b.title}. ${b.landmarks.join(", ")}.` }];
-  return { title: b.title, description: b.told, alternates: { canonical: page }, openGraph: { title: b.title, description: b.told, url: page, siteName: NAME, type: "website", images }, twitter: { card: "summary_large_image", title: b.title, description: b.told, images } };
+  return { title: b.title, description: b.told, alternates: { canonical: page }, openGraph: { title: b.title, description: b.told, url: page, siteName: NAME, type: "website", images }, twitter: { ...ON_X, title: b.title, description: b.told, images } };
 }
 
 /** What a shared badge opens. Its main button starts the same tour for whoever followed the link. */

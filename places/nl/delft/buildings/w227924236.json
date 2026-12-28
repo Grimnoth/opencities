@@ -1,0 +1,13 @@
+{
+  "id": "w227924236",
+  "name": "Nieuwe Kerk",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 108.75,
+      "source": "https://oudeennieuwekerkdelft.nl/en/new-church/tower/history",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the top of its tower, as the church gives it. The laser scan AHN4 reads 102.8 m, because it misses the thin cross. The ridge of the choir is at 35.5 m."
+}

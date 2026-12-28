@@ -1,0 +1,70 @@
+{
+  "id": "w643477328",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/643477328/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured a tall live-oak crown (19.5 m scene height) overhanging this 46 square meter low-rise residential structure. Estimated low roof height and neutral colors. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7470029,
+          -80.2081413
+        ],
+        [
+          25.7469821,
+          -80.2081237
+        ],
+        [
+          25.7469945,
+          -80.2081058
+        ],
+        [
+          25.7469504,
+          -80.2080686
+        ],
+        [
+          25.7469433,
+          -80.2080788
+        ],
+        [
+          25.7468784,
+          -80.2080241
+        ],
+        [
+          25.7468288,
+          -80.2080958
+        ],
+        [
+          25.7468496,
+          -80.2081134
+        ],
+        [
+          25.7468408,
+          -80.2081262
+        ],
+        [
+          25.7469312,
+          -80.2082025
+        ],
+        [
+          25.7469489,
+          -80.2081769
+        ],
+        [
+          25.7469675,
+          -80.2081925
+        ]
+      ],
+      "top": 6,
+      "wall": "#d8d2c6",
+      "roofColor": "#9c9b97",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.8
+    }
+  ]
+}

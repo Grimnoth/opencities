@@ -1,0 +1,20 @@
+{
+  "id": "w63178753",
+  "name": "Musée d'Orsay",
+  "by": "antoninguyot",
+  "facts": {
+    "height": {
+      "value": 43,
+      "source": "https://geoservices.ign.fr/lidarhd",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.openstreetmap.org/way/63178753",
+    "https://commons.wikimedia.org/wiki/File:MuseeDOrsay.jpg",
+    "https://commons.wikimedia.org/wiki/File:Parvis_du_mus%C3%A9e_d%27Orsay,_Paris_29_November_2008.jpg"
+  ],
+  "notes": "The height is the finial of the western clock pavilion, measured on IGN's laser scan. The roof of the great hall is about 35 m high, as on https://www.pss-archi.eu/immeubles/FR-75056-8182.html."
+}

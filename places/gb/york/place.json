@@ -1,0 +1,245 @@
+{
+  "id": "gb/york",
+  "name": "York",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "约克",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "York",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "York",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ヨーク",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "York",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Iorque",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "York",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "요크",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "York",
+      "region": "England"
+    },
+    "pl": {
+      "name": "York",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Йорк",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "יורק",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "York",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "يورك",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "York",
+      "region": "England"
+    },
+    "tr": {
+      "name": "York",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "York",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "York",
+      "region": "England"
+    },
+    "th": {
+      "name": "York",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.959,
+    -1.08
+  ],
+  "reach": 4500,
+  "elevation": 13.6,
+  "population": 137000,
+  "populationSource": "https://www.openstreetmap.org/node/20913294",
+  "qualifies": "York has about 137,000 people.",
+  "osm": "relation/134353",
+  "wikidata": "Q42462",
+  "style": "york",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 44925,
+    "drawn": 44200,
+    "recorded": 43406,
+    "floors": 104,
+    "guessed": 690,
+    "sections": 22473,
+    "bridges": 159,
+    "trees": 86655,
+    "mappedTrees": 41322,
+    "joined": 725,
+    "blocks": 272
+  },
+  "relief": 17,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      53.96215,
+      -1.0823
+    ],
+    "facing": 42,
+    "distance": 330,
+    "rise": 0.33
+  },
+  "walk": {
+    "at": [
+      53.96161,
+      -1.08139
+    ],
+    "facing": 325,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {
+      "id": "w28750371",
+      "name": "York Minster",
+      "names": {
+        "zh": "约克大教堂",
+        "es": "Catedral de York",
+        "fr": "Cathédrale d'York",
+        "ja": "ヨーク・ミンスター",
+        "de": "York Minster",
+        "pt": "Catedral de Iorque",
+        "it": "Cattedrale di York",
+        "hi": "यॉर्क मिंस्टर",
+        "pl": "York Minster",
+        "ru": "Йоркский собор",
+        "he": "קתדרלת יורק",
+        "fi": "Yorkin tuomiokirkko",
+        "ar": "كاتدرائية يورك",
+        "id": "York Minster",
+        "tr": "York Katedrali",
+        "th": "มหาวิหารยอร์ก"
+      }
+    },
+    {
+      "id": "w402955086",
+      "name": "The Shambles",
+      "wikidata": "Q7763628",
+      "names": {
+        "zh": "肉铺街",
+        "fr": "The Shambles",
+        "ja": "シャンブルズ",
+        "de": "The Shambles",
+        "it": "The Shambles",
+        "pl": "Shambles",
+        "ru": "Шемблз"
+      }
+    },
+    {
+      "id": "r2755833",
+      "name": "Clifford's Tower",
+      "names": {
+        "zh": "克利福德塔",
+        "es": "Castillo de York",
+        "fr": "Château d'York",
+        "ja": "ヨーク城",
+        "de": "York Castle",
+        "pt": "Castelo de York",
+        "it": "Castello di York",
+        "ko": "요크성",
+        "ru": "Йоркский замок",
+        "he": "טירת יורק",
+        "fi": "Yorkin linna",
+        "ar": "قلعة يورك",
+        "id": "Kastil York",
+        "tr": "York Kalesi"
+      }
+    },
+    {
+      "id": "w28759787",
+      "name": "Micklegate Bar",
+      "names": {}
+    },
+    {
+      "id": "w59292078",
+      "name": "National Railway Museum",
+      "wikidata": "Q579958",
+      "names": {
+        "zh": "国家铁路博物馆",
+        "es": "Museo Nacional del Ferrocarril de York",
+        "fr": "National Railway Museum",
+        "ja": "国立鉄道博物館",
+        "de": "National Railway Museum",
+        "it": "National Railway Museum",
+        "ko": "국립 철도박물관",
+        "pl": "National Railway Museum",
+        "ru": "Национальный железнодорожный музей",
+        "he": "מוזיאון הרכבת הלאומי",
+        "fi": "National Railway Museum",
+        "tr": "Ulusal Demiryolları Müzesi"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

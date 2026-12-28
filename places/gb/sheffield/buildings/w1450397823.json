@@ -1,0 +1,104 @@
+{
+ "id": "w1450397823",
+ "name": "true student",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 85,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Sheffield",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1450397823",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "Finished after the laser scan of March 2021. The height comes from a published list. The plans describe a building of 10 to 27 floors, and which part carries the tower is estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3837127,
+     -1.4747267
+    ],
+    [
+     53.3835824,
+     -1.4747884
+    ],
+    [
+     53.3835851,
+     -1.4745068
+    ],
+    [
+     53.3836157,
+     -1.4743848
+    ],
+    [
+     53.3837145,
+     -1.4743848
+    ],
+    [
+     53.3836813,
+     -1.4745158
+    ]
+   ],
+   "top": 33,
+   "wall": "#8d6552",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3836157,
+     -1.4743848
+    ],
+    [
+     53.3836678,
+     -1.474177
+    ],
+    [
+     53.3836956,
+     -1.4741213
+    ],
+    [
+     53.3838879,
+     -1.4743095
+    ],
+    [
+     53.3839049,
+     -1.4744074
+    ],
+    [
+     53.3836813,
+     -1.4745158
+    ],
+    [
+     53.3837145,
+     -1.4743848
+    ]
+   ],
+   "top": 85,
+   "wall": "#c4bcae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3836956,
+     -1.4741213
+    ],
+    [
+     53.3838133,
+     -1.4738833
+    ],
+    [
+     53.3838879,
+     -1.4743095
+    ]
+   ],
+   "top": 48,
+   "wall": "#8d6552",
+   "windows": "separate"
+  }
+ ]
+}

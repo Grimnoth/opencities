@@ -1,0 +1,137 @@
+{
+ "id": "w24423634",
+ "name": "Halles Jacques Coeur",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.8,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6091603, 3.8893507],
+    [43.6091243, 3.889878],
+    [43.6092097, 3.8898966],
+    [43.6092995, 3.8898966],
+    [43.609304, 3.8893631]
+   ],
+   "top": 5.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6092205, 3.8895959],
+    [43.6092222, 3.8895502],
+    [43.609241, 3.8895516],
+    [43.6092479, 3.8893721],
+    [43.6092175, 3.8893693],
+    [43.609182, 3.8898839],
+    [43.609228, 3.8898904],
+    [43.6092393, 3.8895973]
+   ],
+   "top": 6,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6092393, 3.8895973],
+    [43.609228, 3.8898904],
+    [43.6092737, 3.8898911],
+    [43.6092779, 3.8893725],
+    [43.6092479, 3.8893721],
+    [43.609241, 3.8895516],
+    [43.6092589, 3.8895529],
+    [43.609258, 3.8895986]
+   ],
+   "top": 5.9,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6093008, 3.8898915],
+    [43.609305, 3.889373],
+    [43.6092824, 3.8893726],
+    [43.6092783, 3.8898912]
+   ],
+   "top": 5.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091777, 3.8898834],
+    [43.6092131, 3.8893689],
+    [43.6091911, 3.889366],
+    [43.6091556, 3.8898805]
+   ],
+   "top": 5.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091455, 3.8898767],
+    [43.6091807, 3.8893652],
+    [43.6091623, 3.8893628],
+    [43.609127, 3.8898743]
+   ],
+   "top": 6.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6091441, 3.889879],
+    [43.6091556, 3.8898805],
+    [43.6091911, 3.889366],
+    [43.6091795, 3.8893645]
+   ],
+   "top": 5.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6092783, 3.8898912],
+    [43.6092824, 3.8893726],
+    [43.6092779, 3.8893725],
+    [43.6092737, 3.8898911]
+   ],
+   "top": 5.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.609182, 3.8898839],
+    [43.6092175, 3.8893693],
+    [43.6092131, 3.8893689],
+    [43.6091777, 3.8898834]
+   ],
+   "top": 5.1,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6092332, 3.8897539],
+    [43.609235, 3.889708],
+    [43.6092184, 3.8897068],
+    [43.6092166, 3.8897527]
+   ],
+   "top": 6.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

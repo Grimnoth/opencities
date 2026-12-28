@@ -58,17 +58,17 @@ export const railFragment = /* glsl */ `
     #ifndef OVER
     if (vAbout.z > 3.5 && vAbout.z < 4.5) c += uNight * vec3(0.34, 0.27, 0.17);
     #endif
-    gl_FragColor = vec4(haze(c, vDist), alpha);
+    gl_FragColor = vec4(haze(c, vDist, vPos), alpha);
   }
 `;
 export const wireVertex = /* glsl */ `
-  varying float vDist;
-  void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }
+  varying float vDist; varying vec3 vPos;
+  void main() { vPos = position; vec4 mv = modelViewMatrix * vec4(position, 1.0); vDist = -mv.z; gl_Position = projectionMatrix * mv; }
 `;
 export const wireFragment = /* glsl */ `
   ${fog}
-  varying float vDist;
-  void main() { gl_FragColor = vec4(haze(vec3(0.20, 0.21, 0.22) * (0.3 + 0.7 * uGround), vDist), 0.55 * (1.0 - smoothstep(120.0, 420.0, vDist))); }
+  varying float vDist; varying vec3 vPos;
+  void main() { gl_FragColor = vec4(haze(vec3(0.20, 0.21, 0.22) * (0.3 + 0.7 * uGround), vDist, vPos), 0.55 * (1.0 - smoothstep(120.0, 420.0, vDist))); }
 `;
 
 /** One car of a train. uCar: half its length, the length of its nose, and 0 for a coach, 1 for a locomotive, 2 for an open wagon. */
@@ -127,6 +127,6 @@ export const trainFragment = /* glsl */ `
     lit += uGlare * pow(max(dot(reflect(-eye, n), normalize(uDisc)), 0.0), 40.0) * 0.35 * (1.0 - uStorm) * step(0.5, y);
     if (uCar.z < 0.5) lit = mix(lit, vec3(1.0, 0.84, 0.58), glass * uNight * 0.9 * step(nose, 0.05));
     lit = mix(lit, vec3(1.0, 0.96, 0.84), lamp * (0.45 + 0.55 * uNight));
-    gl_FragColor = vec4(haze(lit, vDist), 1.0);
+    gl_FragColor = vec4(haze(lit, vDist, vPos), 1.0);
   }
 `;

@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { createServer } from "node:http";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { area } from "../src/builder/geo.mjs";
 import { shapeBridge } from "../src/builder/bridges.mjs";
-import { cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
+import { belowTrees, cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, measure, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
 import { unscanned } from "../src/builder/measure.mjs";
-import { depthOf, EMPTY, fillScan, LOFTY, pickScans, withHigh } from "../src/builder/scan.mjs";
+import { depthOf, EMPTY, fillScan, LOFTY, pickScans, readScan, withHigh } from "../src/builder/scan.mjs";
+import { buildScene } from "../src/builder/scene.mjs";
 import { color } from "../src/builder/sections.mjs";
 
 // A 40 by 40 meter block, in half meters, with a 20 by 20 meter tower in one corner.
@@ -217,4 +222,144 @@ test("trees stay where the scan holds nothing, such as past the city's border", 
   for (let r = 0; r < n; r++) for (let c = 0; c < half; c++) scan.ground[r * n + c] = 50;
   const old = Buffer.from(new Int16Array([-60, 10, 80, 60, 10, 90, 100, -100, 70]).buffer);
   assert.deepEqual(unscanned(scan, old), [60, 10, 90, 100, -100, 70]);
+});
+
+test("a home under redwoods is as tall as its roof, not as its trees", () => {
+  const point = (z, even) => [0, 0, z, false, even], many = (n, z, even) => Array.from({ length: n }, (_, i) => point(z + (even ? 0 : (i % 7) * 1.3), even));
+  // The roof is 4 m above the ground at 20 m, and branches cover most of it.
+  assert.equal(belowTrees([...many(14, 24, true), ...many(26, 50, false)], 90, 20, 55), 24);
+  assert.equal(belowTrees([...many(12, 24, false), ...many(26, 50, false)], 90, 20, 55) < 30, true);
+  assert.equal(belowTrees(many(40, 50, false), 90, 20, 54), null, "only trees");
+  assert.equal(belowTrees(many(40, 38, true), 90, 20, 38), 38, "an even roof that is tall");
+  assert.equal(belowTrees(many(40, 26, false), 90, 20, 28), 28, "a usual height stays");
+});
+
+function block(t, flat = false) {
+  const folder = mkdtempSync(join(tmpdir(), "measure-")), n = 128, grid = (v) => new Int16Array(n * n).fill(v);
+  t.after(() => rmSync(folder, { recursive: true, force: true }));
+  const write = (name, value) => writeFileSync(join(folder, name), JSON.stringify(value));
+  write("place.json", { id: "test/block", name: "Block", built: true, center: [0, 0], reach: 61, counts: {}, sources: [] });
+  write("scene.json", { hills: flat ? null : { half: 64, across: 2, steps: [0, 0, 0, 0] }, land: [], roads: [], water: [], islands: [],
+    buildings: [["guess", 64, ...ring.flat()], ["tower", 64, ...ring.map(([x, y]) => [x - 100, y]).flat()]] });
+  write("facts.json", { guess: { name: "Guess" }, tower: { year: "2024", height: 32 } });
+  const trees = Buffer.from([1, 0, 2, 0, 70, 0]);
+  writeFileSync(join(folder, "trees.bin"), trees);
+  const scan = { n, half: 64, ground: grid(0), roof: grid(80), plant: grid(EMPTY), other: grid(EMPTY) };
+  const survey = { scansFor: async () => [{ year: 2018 }], readScan: async () => scan };
+  return { folder, trees, survey, scan, write };
+}
+
+test("a scan with roofs but no plant labels keeps the old trees without a photo", async (t) => {
+  const { folder, trees, survey } = block(t);
+  const result = await measure(folder, () => {}, survey);
+  result.save();
+  assert.deepEqual(readFileSync(join(folder, "trees.bin")), trees);
+});
+
+test("only a recorded tower can keep its height above a lower scan", async (t) => {
+  const { folder, survey } = block(t);
+  const { scene, newer } = await measure(folder, () => {}, survey);
+  assert.deepEqual(scene.buildings.map((b) => b[1] / 2), [8, 32]);
+  assert.deepEqual(newer, [["tower", 32, 8]]);
+});
+
+test("a flat place stops before looking for scans", async (t) => {
+  const { folder, survey } = block(t, true);
+  const find = t.mock.method(survey, "scansFor");
+  await assert.rejects(measure(folder, () => {}, survey), /is flat/);
+  assert.equal(find.mock.callCount(), 0);
+});
+
+test("a plain scan waits for Retry-After with at most ten pieces in flight", { timeout: 15000 }, async (t) => {
+  // Hold the other pieces until the first retries. A short reply stops before decoding.
+  let start, first, waited, requests = 0;
+  const server = createServer((req, res) => {
+    if (++requests === 1) {
+      first = req.headers.range;
+      start = performance.now();
+      res.writeHead(429, { "Retry-After": "2" }).end();
+    } else if (req.headers.range === first) {
+      waited = performance.now() - start;
+      res.writeHead(206).end("short");
+    }
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => { server.close(); server.closeAllConnections(); });
+  const files = [{ url: `http://127.0.0.1:${server.address().port}/tile.laz`, size: 88_000_000 }];
+  await assert.rejects(readScan({ name: `test-${Date.now()}-${Math.random()}`, files }, [0, 0], 2), /wrong part/);
+  assert.equal(requests - 1, 10);
+  assert.ok(waited >= 1950, `retried after ${waited} ms`);
+});
+
+for (const towers of [false, true]) test(`nearby towers never raise a guess above 28 m (towers=${towers})`, () => {
+  const buildings = Array.from({ length: 21 }, (_, id) => ({
+    type: "way", id: id + 1, tags: { building: "office", ...(id && { height: "50" }) },
+    geometry: [[0, 0], [1, 0], [1, 1], [0, 1], [0, 0]].map(([x, y]) => ({ lon: (id * 2 + x) / 10000, lat: y / 10000 })),
+  }));
+  const { scene, facts } = buildScene({ center: [0, 0], reach: 1000, kind: "city", towers, map: { buildings, parts: [], ground: [] } });
+  assert.ok(scene.buildings.find(([id]) => id === "w1")[1] / 2 <= 28);
+  assert.equal(scene.buildings.filter(([, h]) => h === 100).length, 20);
+  assert.equal(facts.w2, undefined);
+});
+
+test("an unnamed 50 m tower without a facts entry keeps its height above an older scan", async (t) => {
+  const { folder, survey, write } = block(t);
+  write("facts.json", { guess: { name: "Guess" } });
+  const scene = JSON.parse(readFileSync(join(folder, "scene.json")));
+  scene.buildings[1][1] = 100;
+  write("scene.json", scene);
+  const { newer } = await measure(folder, () => {}, survey);
+  assert.deepEqual(newer, [["tower", 50, 8]]);
+});
+
+function canopyBlock(t, mixed, photo) {
+  const { folder, survey, scan, write } = block(t);
+  const place = JSON.parse(readFileSync(join(folder, "place.json")));
+  write("place.json", { ...place, id: "us/test" });
+  survey.canopyFor = async () => { if (!photo) throw new Error("offline"); return () => true; };
+  const crown = (grid, x, height) => {
+    for (let r = 95; r < 102; r++) grid.fill(height, r * scan.n + x + 1, r * scan.n + x + 8);
+    grid[98 * scan.n + x + 4]++;
+  };
+  crown(scan.other, 60, 90);
+  if (mixed) {
+    const fill = structuredClone(scan);
+    for (const grid of [scan.ground, scan.roof]) for (let r = 96; r < 128; r++) grid.fill(EMPTY, r * scan.n, r * scan.n + 32);
+    crown(scan.plant, 88, 100);
+    crown(fill.other, 20, 110);
+    survey.scansFor = async () => [{ year: 2018 }, { year: 2017 }];
+    survey.readScan = async ({ year }) => year === 2018 ? scan : fill;
+  }
+  return { folder, survey, scan };
+}
+
+for (const photo of [false, true]) test(`an unlabeled corner preserves primary tree labels and clear cells (photo=${photo})`, async (t) => {
+  const { folder, survey, scan } = canopyBlock(t, true, photo);
+  const { trees } = await measure(folder, () => {}, survey);
+  assert.equal(scan.plant[98 * scan.n + 92], 101);
+  assert.equal(scan.plant[98 * scan.n + 64], EMPTY);
+  assert.equal(scan.plant[98 * scan.n + 24], photo ? 111 : EMPTY);
+  assert.deepEqual(Array.from({ length: trees.length / 6 }, (_, i) => trees.readInt16LE(i * 6 + 4)), photo ? [101, 111] : [101]);
+});
+
+test("a roof-only scan uses unclassified points for photographed trees", async (t) => {
+  const { folder, survey, scan } = canopyBlock(t, false, true);
+  const { trees } = await measure(folder, () => {}, survey);
+  assert.equal(scan.plant[98 * scan.n + 64], 91);
+  assert.equal(trees.readInt16LE(4), 91);
+});
+
+test("a failed file closes a sibling worker's pending request", { timeout: 10000 }, async (t) => {
+  let fail, pending;
+  const closed = Promise.withResolvers();
+  const server = createServer((req, res) => {
+    if (req.url === "/fail") fail = res;
+    else { pending = res; res.on("close", closed.resolve); }
+    if (fail && pending) fail.writeHead(206).end("short");
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => { server.close(); server.closeAllConnections(); });
+  const files = ["fail", "pending"].map((path) => ({ url: `http://127.0.0.1:${server.address().port}/${path}`, size: 100 }));
+  await assert.rejects(readScan({ name: `test-${Date.now()}-${Math.random()}`, files }, [0, 0], 2), /wrong part/);
+  await closed.promise;
 });

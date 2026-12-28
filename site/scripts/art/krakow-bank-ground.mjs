@@ -62,6 +62,6 @@ const sides = new Map(); for (const t of tris) t.forEach((a, i) => sides.set(`${
 const next = new Map([...sides.values()].filter(([a, b]) => !sides.has(`${b},${a}`)).map(([a, b]) => [a, b])), start = next.keys().next().value, rim = [start]; for (let k = next.get(start); k !== start && rim.length < 999; k = next.get(k)) rim.push(k);
 const spot = (k, high) => { const [x, y, z] = points[k], [lon, lat] = fromGrid(x + E0, y + N0); return [round(lat * 1e7) / 1e7, round(lon * 1e7) / 1e7, ...(high ? [round(z * 100) / 100] : [])]; };
 const pit = { name: "Czerwieński Boulevard", edge: rim.map((k) => spot(k)), floor: tris.map((t) => t.map((k) => spot(k, true))) };
-const url = new URL("../../../places/pl/krakow/place.json", import.meta.url), text = readFileSync(url, "utf8").replace(/ {2}"pits": .*\n/, "");
-writeFileSync(url, text.replace(/ {2}"sources": /, `  "pits": ${JSON.stringify([pit])},\n  "sources": `));
+const url = new URL("../../../places/pl/krakow/place.json", import.meta.url), old = readFileSync(url, "utf8"), others = (JSON.parse(old).pits ?? []).filter((p) => p.name !== pit.name), text = old.replace(/ {2}"pits": .*\n/, "");
+writeFileSync(url, text.replace(/ {2}"sources": /, `  "pits": ${JSON.stringify([pit, ...others])},\n  "sources": `));
 console.log(`${tris.length} pieces, ${rim.length} of ${next.size} corners on the rim, within ${(error * size).toFixed(2)} m, ${(JSON.stringify(pit).length / 1000).toFixed(0)} KB`);

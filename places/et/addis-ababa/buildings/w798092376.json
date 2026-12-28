@@ -1,0 +1,86 @@
+{
+ "id": "w798092376",
+ "name": "National Insurance Company of Ethiopia",
+ "by": "yonas-g",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/798092376",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "Drawn 100 m tall. The satellite heights stop near there, so the real tower may be a little taller. Its place on its lot is from the same heights, and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     9.015195,
+     38.7509339
+    ],
+    [
+     9.0154584,
+     38.7506142
+    ],
+    [
+     9.015945,
+     38.7509405
+    ],
+    [
+     9.0157666,
+     38.7512778
+    ]
+   ],
+   "top": 14,
+   "windows": "bands",
+   "wall": "#c5bfb2",
+   "roofColor": "#a9a59c"
+  },
+  {
+   "outline": [
+    [
+     9.0157198,
+     38.7508139
+    ],
+    [
+     9.0155186,
+     38.7510585
+    ],
+    [
+     9.0157325,
+     38.7512389
+    ],
+    [
+     9.0159338,
+     38.7509944
+    ]
+   ],
+   "base": 14,
+   "top": 95,
+   "windows": "glass",
+   "wall": "#8296a0",
+   "roofColor": "#8a9094"
+  },
+  {
+   "outline": [
+    [
+     9.0157233,
+     38.7508523
+    ],
+    [
+     9.0155565,
+     38.751055
+    ],
+    [
+     9.015729,
+     38.7512005
+    ],
+    [
+     9.0158958,
+     38.7509979
+    ]
+   ],
+   "base": 95,
+   "top": 100,
+   "windows": "none",
+   "wall": "#8d9499",
+   "roofColor": "#8d9499"
+  }
+ ]
+}

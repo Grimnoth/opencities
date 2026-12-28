@@ -1,0 +1,13 @@
+{
+ "id": "w172186487",
+ "name": "Bridge of Sighs",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 8.8,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "notes": "The height is from the river to the top of the roof, in the Environment Agency's laser scan of 2023."
+}

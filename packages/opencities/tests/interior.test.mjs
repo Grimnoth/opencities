@@ -13,6 +13,7 @@ test("only public places get an inside", () => {
   assert.match(check({ public: { source: "https://example.org/visit" } })[0], /"public"/);
   assert.match(check({}, { homes: ["r3374342"] })[0], /private home/);
   for (const use of ["house", "apartments", "residential"]) assert.match(check({}, { use })[0], /people live/);
+  for (const use of ["police", "prison", "diplomatic", "military"]) assert.match(check({}, { use })[0], /secured place/);
 });
 
 test("people arrive on the floor", () => {

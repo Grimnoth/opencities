@@ -1,0 +1,36 @@
+{
+  "id": "w524509645",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The aligned roof surface is near 4.4 m. The retained 18 m tag is far above this low industrial roof.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524509645/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9397516,
+          -82.4401304
+        ],
+        [
+          27.9398852,
+          -82.4401295
+        ],
+        [
+          27.9398842,
+          -82.4399361
+        ],
+        [
+          27.9397506,
+          -82.4399369
+        ]
+      ],
+      "top": 4.5,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

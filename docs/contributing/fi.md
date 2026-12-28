@@ -19,10 +19,10 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 ## Mitä pull requestillesi tapahtuu
 
 1. **Automaattiset tarkistukset** käyvät läpi muodon, sijainnin, koon ja lähteet.
-2. **Ihminen** katsoo tulosta 3D:nä.
+2. **Ihminen** katsoo tulosta 3D:nä. Pienet muutokset yhteen paikkaan, kuten yksi rakennus, yhdistetään automaattisesti tarkistusten jälkeen.
 3. Yhdistämisen jälkeen muutos julkaistaan osoitteessa opencities.dev, ja GitHub-käyttäjänimesi lisätään tekijöiden sivulle.
 
-**Käymme läpi päivässä henkilöä kohti enintään 5 kaupunkeja, 5 rakennuksia ja 2 koko sovellusta koskevaa pull requestia,** jotta kaikki saavat vuoron. Voit avata enemmänkin, ja loput odottavat seuraavaan päivään. Koko sovellusta koskee muutos katseluohjelmaan, sivustoon tai muuhun koodiin, jota kaikki kaupungit käyttävät, myös silloin kun se tulee kaupungin mukana.
+**Voit avata niin monta kaupunkeja ja rakennuksia koskevaa pull requestia kuin haluat.** Koko sovellusta koskevia käymme läpi enintään 2 henkilöä kohti päivässä, ja loput odottavat seuraavaan päivään. Koko sovellusta koskee muutos katseluohjelmaan, sivustoon tai muuhun koodiin, jota kaikki kaupungit käyttävät, myös silloin kun se tulee kaupungin mukana.
 
 ## Hyviä ensimmäisiä töitä
 

@@ -1,0 +1,25 @@
+{
+  "id": "w96143656",
+  "name": "Ratusz Starego Miasta",
+  "by": "dzienisz",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/96143656",
+    "https://zabytek.pl/pl/obiekty/gdansk-ratusz-staromiejski",
+    "https://commons.wikimedia.org/wiki/File:Ratusz_Starego_Miasta_Gda%C5%84sk.jpg",
+    "https://commons.wikimedia.org/wiki/File:Gda%C5%84sk,_Ratusz_Starego_Miasta_w_Gda%C5%84sku.jpg"
+  ],
+  "notes": "No published height was found, so all heights are estimated from the two photos, scaled by the 24 m side in the heritage record: walls with attic 12.5 m, ridges 18.5 m, turret top 36 m. The outline is from OpenStreetMap. The record describes two hipped roofs side by side, a turret with three lanterns on one ridge and small turrets on the front corners; the roofs are drawn as gables, the turret stands on the ridge behind the Korzenna front as in the photos, and the dormer and ridge-end spires are left out. Colors are from the photos.",
+  "sections": [
+    {"outline":[[54.3540393,18.6478031],[54.3538324,18.647908],[54.3538885,18.6482335],[54.3540954,18.6481286]],"top":12.5,"wall":"#a4483a","windows":"separate"},
+    {"outline":[[54.3538604,18.6480708],[54.3538885,18.6482335],[54.3540954,18.6481286],[54.3540673,18.6479659]],"base":12.5,"top":18.5,"roof":"gable","roofHeight":6,"wall":"#a4483a","roofColor":"#b5523c","windows":"none"},
+    {"outline":[[54.3538324,18.647908],[54.3538604,18.6480708],[54.3540673,18.6479659],[54.3540393,18.6478031]],"base":12.5,"top":18.5,"roof":"gable","roofHeight":6,"wall":"#a4483a","roofColor":"#b5523c","windows":"none"},
+    {"outline":[[54.3539934,18.6480918],[54.3539857,18.6480753],[54.3539733,18.6480731],[54.3539637,18.6480864],[54.3539624,18.6481075],[54.3539702,18.648124],[54.3539825,18.6481263],[54.3539921,18.6481129]],"base":15.5,"top":23,"wall":"#3c4648","windows":"none"},
+    {"outline":[[54.3539969,18.6480901],[54.3539874,18.6480699],[54.3539723,18.6480672],[54.3539606,18.6480835],[54.353959,18.6481093],[54.3539685,18.6481295],[54.3539835,18.6481322],[54.3539953,18.6481159]],"base":23,"top":24,"wall":"#3c4648","windows":"none"},
+    {"outline":[[54.3539891,18.648094],[54.3539835,18.6480821],[54.3539746,18.6480805],[54.3539677,18.6480901],[54.3539667,18.6481054],[54.3539723,18.6481173],[54.3539812,18.6481189],[54.3539882,18.6481092]],"base":24,"top":27.5,"wall":"#3c4648","windows":"none"},
+    {"outline":[[54.3539917,18.6480927],[54.3539848,18.648078],[54.3539739,18.648076],[54.3539653,18.6480879],[54.3539641,18.6481067],[54.3539711,18.6481213],[54.353982,18.6481233],[54.3539906,18.6481115]],"base":27.5,"top":28.3,"wall":"#3c4648","windows":"none"},
+    {"outline":[[54.3539857,18.6480957],[54.3539818,18.6480875],[54.3539756,18.6480864],[54.3539708,18.648093],[54.3539702,18.6481036],[54.3539741,18.6481119],[54.3539802,18.648113],[54.353985,18.6481063]],"base":28.3,"top":31,"wall":"#3c4648","windows":"none"},
+    {"outline":[[54.353984,18.6480966],[54.3539809,18.6480902],[54.3539761,18.6480893],[54.3539724,18.6480945],[54.3539719,18.6481027],[54.3539749,18.6481092],[54.3539797,18.64811],[54.3539834,18.6481048]],"base":31,"top":36,"roof":"pointed","roofHeight":5,"wall":"#3c4648","roofColor":"#3c4648","windows":"none"},
+    {"outline":[[54.3538884,18.648235],[54.3539005,18.6482289],[54.3538969,18.6482082],[54.3538849,18.6482143]],"base":12.5,"top":17.5,"roof":"pointed","roofHeight":1.5,"wall":"#a4483a","roofColor":"#8d8f8c","windows":"none"},
+    {"outline":[[54.3540839,18.6481359],[54.3540959,18.6481298],[54.3540924,18.6481091],[54.3540803,18.6481152]],"base":12.5,"top":17.5,"roof":"pointed","roofHeight":1.5,"wall":"#a4483a","roofColor":"#8d8f8c","windows":"none"}
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "id": "us/west-palm-beach",
+  "name": "West Palm Beach",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "West Palm Beach",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "West Palm Beach",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "West Palm Beach",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "West Palm Beach",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "West Palm Beach",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "West Palm Beach",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "West Palm Beach",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Уэст-Палм-Бич",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "West Palm Beach",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "West Palm Beach",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "West Palm Beach",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "West Palm Beach",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "West Palm Beach",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.711,
+    -80.055
+  ],
+  "reach": 3500,
+  "population": 117415,
+  "populationSource": "https://www.openstreetmap.org/relation/117925",
+  "qualifies": "West Palm Beach has about 117,415 people.",
+  "osm": "relation/117925",
+  "wikidata": "Q163749",
+  "style": "city",
+  "maintainers": [
+    "unbowedgod"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "most": 30000,
+  "counts": {
+    "mapped": 12945,
+    "drawn": 12945,
+    "recorded": 15,
+    "floors": 103,
+    "guessed": 12829,
+    "sections": 293,
+    "bridges": 117,
+    "trees": 74168,
+    "mappedTrees": 2757,
+    "canopy": 13653,
+    "measured": 12542,
+    "notMeasured": 406
+  },
+  "relief": 9,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "landmarks": [
+    {
+      "id": "w325845717",
+      "name": "Historic 1916 Courthouse",
+      "wikidata": "Q17029062",
+      "names": {
+        "zh": "理查德和帕特约翰逊棕榈滩县历史博物馆"
+      }
+    },
+    {
+      "id": "w406277855",
+      "name": "Comeau Building",
+      "wikidata": "Q5151381",
+      "names": {}
+    },
+    {
+      "id": "w303232782",
+      "name": "West Palm Beach Station",
+      "wikidata": "Q4419968",
+      "names": {
+        "zh": "西棕櫚灘站",
+        "es": "Estación West Palm Beach",
+        "fr": "West Palm Beach",
+        "ja": "ウェストパームビーチ駅",
+        "de": "Bahnhof West Palm Beach",
+        "hi": "वेस्ट पाम बीच स्टेशन",
+        "pl": "West Palm Beach"
+      }
+    },
+    {
+      "id": "r18734320",
+      "name": "Henry Morrison Flagler Museum",
+      "wikidata": "Q1607060",
+      "names": {
+        "zh": "弗拉格勒博物馆",
+        "es": "Whitehall",
+        "fr": "Whitehall",
+        "de": "Henry Morrison Flagler House",
+        "it": "Whitehall",
+        "ru": "Музей Флаглера"
+      }
+    },
+    {
+      "id": "r3444539",
+      "name": "The Breakers Palm Beach",
+      "wikidata": "Q4272804",
+      "names": {
+        "zh": "浪花酒店",
+        "fr": "Breakers Hotel",
+        "hi": "ब्रेकर्स होटल",
+        "fi": "Breakers Hotel",
+        "id": "Breakers Hotel"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      26.71351527,
+      -80.05268706
+    ],
+    "facing": 70,
+    "distance": 1960,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      26.71329698,
+      -80.05088699
+    ],
+    "facing": 271,
+    "rise": -0.07
+  },
+  "private": [
+    "r18690182",
+    "r18690184",
+    "r19747681",
+    "r20107951",
+    "r20131194",
+    "r20131336",
+    "r20155283",
+    "r20170543",
+    "r20172309",
+    "w1035746434",
+    "w1042261947",
+    "w1042261999",
+    "w1042262000",
+    "w1042262013",
+    "w1042262030",
+    "w1042262033",
+    "w1042262127",
+    "w1042262186",
+    "w1042262265",
+    "w1042262320",
+    "w1042262334",
+    "w1231985907",
+    "w1251743736",
+    "w1251743738",
+    "w1251743754",
+    "w1251743765",
+    "w1251743767",
+    "w1251743772",
+    "w1251743777",
+    "w1251743778",
+    "w1251743780",
+    "w1251743782",
+    "w1251743784",
+    "w1251743786",
+    "w1251743791",
+    "w1415801352",
+    "w1415801353",
+    "w1415801354",
+    "w1415801355",
+    "w1415801356",
+    "w1467042534",
+    "w1467928546",
+    "w1468110333",
+    "w1468577526",
+    "w1468577529",
+    "w1468577534",
+    "w1469484210",
+    "w1469786048",
+    "w1469786063",
+    "w1469877889",
+    "w1469891193",
+    "w1470122069",
+    "w1470122076",
+    "w256986884",
+    "w294779939",
+    "w406277850",
+    "w452313033",
+    "w471663559",
+    "w471663565",
+    "w472136941",
+    "w472206369",
+    "w472456747",
+    "w871028122",
+    "w871028123",
+    "w934618285",
+    "w934618533",
+    "w934618652",
+    "w934618928",
+    "w934619189",
+    "w934619276",
+    "w934619291",
+    "w934619293",
+    "w934619542",
+    "w934619559",
+    "w934620005",
+    "w934620062",
+    "w934620219",
+    "w934623080",
+    "w934623105",
+    "w934623120",
+    "w934623141",
+    "w934623226",
+    "w934623232",
+    "w934623240",
+    "w934623297",
+    "w934623305",
+    "w934623312",
+    "w934623444",
+    "w934623562",
+    "w934623584",
+    "w934623616",
+    "w934623626",
+    "w934623790",
+    "w934623816",
+    "w934623825",
+    "w934623888",
+    "w934623897",
+    "w934623949",
+    "w934624352",
+    "w934624364",
+    "w934624412",
+    "w934624416",
+    "w934624537",
+    "w934624552",
+    "w934624691",
+    "w934624914",
+    "w934624936",
+    "w934624989",
+    "w934624997",
+    "w934625024",
+    "w934625114",
+    "w934625139",
+    "w934625235",
+    "w934625294",
+    "w934625310",
+    "w934625312",
+    "w934625397",
+    "w934625517",
+    "w934625531",
+    "w934625613",
+    "w934625689",
+    "w934625894",
+    "w934625939",
+    "w934625985",
+    "w934625987",
+    "w934626184",
+    "w934626220",
+    "w934626245",
+    "w934626373",
+    "w934626396",
+    "w934626475",
+    "w934626477",
+    "w934626515",
+    "w954520255"
+  ],
+  "unfinished": [
+    {
+      "id": "w1538489024",
+      "why": "The December 18 update reports One West Palm still under construction. The agreement sets a December 2027 deadline to apply for temporary occupancy of both towers.",
+      "source": "https://www.floridaluxurycondos.com/news/one-west-palm-west-palm-beach-why-it-took-so-long-and-when-it-opens",
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "w1538489025",
+      "why": "The Q3 construction survey lists The Belvedere by Soleste at 508 N Rosemary under construction, with delivery expected in March 2027.",
+      "source": "https://mmgrea.com/research/south-florida-q3-2026-pipeline-report/",
+      "checked": "2026-12-27"
+    }
+  ]
+}

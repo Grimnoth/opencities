@@ -1,0 +1,71 @@
+{
+ "id": "w431723034",
+ "name": "Triangle Yard",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 94,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Leeds",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Leeds",
+  "https://www.openstreetmap.org/way/431723034"
+ ],
+ "notes": "Built after the laser scan, so it is a plain shape on its outline from OpenStreetMap. Colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7975888,
+     -1.5581629
+    ],
+    [
+     53.7978151,
+     -1.5581354
+    ],
+    [
+     53.7978609,
+     -1.5581949
+    ],
+    [
+     53.7976478,
+     -1.5586672
+    ],
+    [
+     53.7974773,
+     -1.559045
+    ],
+    [
+     53.7972825,
+     -1.5588894
+    ],
+    [
+     53.7972539,
+     -1.55864
+    ],
+    [
+     53.7972793,
+     -1.5585622
+    ],
+    [
+     53.7975058,
+     -1.5584978
+    ],
+    [
+     53.797547,
+     -1.5584817
+    ],
+    [
+     53.7975835,
+     -1.558377
+    ]
+   ],
+   "top": 94,
+   "wall": "#a4664c",
+   "roofColor": "#85888b",
+   "windows": "separate"
+  }
+ ]
+}

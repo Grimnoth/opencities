@@ -60,8 +60,35 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
     },
     /** Keeps the corner, or points at the same one if it was among the last few. A flat roof has as many corners as its outline, so it needs a longer look back. */
     end(far = back) { keep(far); },
-    done() {
+    /** For the viewer, write the layout of `put` straight into the buffers that `compact` would make. */
+    done(packed = false) {
       const g = new THREE.BufferGeometry();
+      if (packed) {
+        const position = new Float32Array(corners * 3), wall = new Float32Array(corners * 2);
+        const turn = new Int16Array(corners * 4), low = new Float32Array(corners * 2);
+        const paint = layout.aPaint ? new Uint8Array(corners * 4) : null;
+        for (let i = 0, j = 0; i < corners; i++, j += wide) {
+          position[3 * i] = list[j]; position[3 * i + 1] = list[j + 1]; position[3 * i + 2] = list[j + 2];
+          wall[2 * i] = list[j + 6]; wall[2 * i + 1] = list[j + 7];
+          turn[4 * i] = Math.round(list[j + 3] * 32767);
+          turn[4 * i + 1] = Math.round(list[j + 4] * 32767);
+          turn[4 * i + 2] = Math.round(list[j + 5] * 32767);
+          turn[4 * i + 3] = list[j + 9] * 8 + list[j + 10];
+          low[2 * i] = list[j + 8]; low[2 * i + 1] = list[j + 11];
+          if (paint && list[j + 12] >= 0) {
+            paint[4 * i] = Math.round(list[j + 12] * 255);
+            paint[4 * i + 1] = Math.round(list[j + 13] * 255);
+            paint[4 * i + 2] = Math.round(list[j + 14] * 255);
+            paint[4 * i + 3] = 255;
+          }
+        }
+        g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+        g.setAttribute("aWall", new THREE.BufferAttribute(wall, 2));
+        if (paint) g.setAttribute("aPaint", new THREE.BufferAttribute(paint, 4, true));
+        g.setAttribute("aTurn", new THREE.BufferAttribute(turn, 4, true));
+        g.setAttribute("aLow", new THREE.BufferAttribute(low, 2));
+        return g.setIndex(new THREE.BufferAttribute(corners < 65536 ? new Uint16Array(order.subarray(0, used)) : order.slice(0, used), 1));
+      }
       let at = 0;
       for (const [name, size] of parts) {
         const own = new Float32Array(corners * size);
@@ -76,6 +103,7 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
 
 /** The same shape in smaller numbers: 36 bytes a corner instead of 48, or 40 instead of 60 with paint. Positions, and what picks a wall's colors and windows, stay exact. `buildingVertex` in `shaders.ts` reads it. */
 export function compact(g: THREE.BufferGeometry) {
+  if (g.attributes.aTurn) return g;
   const count = g.attributes.position.count, normal = g.attributes.normal.array, about = g.attributes.aBuild.array, paint = g.attributes.aPaint?.array, order = g.index!.array;
   // Which way a wall faces, with its kind of wall and how much is known about it in the fourth number.
   const turn = new Int16Array(count * 4), low = new Float32Array(count * 2);

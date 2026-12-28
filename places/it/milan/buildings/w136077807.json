@@ -1,0 +1,13 @@
+{
+  "id": "w136077807",
+  "name": "Palazzo Lombardia",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 161.3,
+      "source": "https://www.skyscrapercenter.com/building/id/2690",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The map gives the height of its low wings. The shape is the map's and the survey's."
+}

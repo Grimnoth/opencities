@@ -1,0 +1,38 @@
+{
+  "id": "r17722724",
+  "name": "Spokane Washington East Stake Center",
+  "by": "tbrecheisen",
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/relation/17722724"
+  ],
+  "notes": "A plain shape of the meetinghouse beside the temple: one long gable roof, at about the heights in the public 2022 laser scan. Colors are typical, from the public aerial photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          47.619791,
+          -117.222119
+        ],
+        [
+          47.619791,
+          -117.221636
+        ],
+        [
+          47.62042,
+          -117.221636
+        ],
+        [
+          47.62042,
+          -117.222119
+        ]
+      ],
+      "top": 9.4,
+      "roof": "gable",
+      "roofHeight": 6,
+      "wall": "#a5735c",
+      "roofColor": "#66524a",
+      "windows": "none"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "w1226444963",
+  "name": "Truck yard of Maesod Shipping Service",
+  "by": "MrBigleg",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1226444963",
+    "https://www.openstreetmap.org/node/11373163283",
+    "https://docs.overturemaps.org/attribution/"
+  ],
+  "notes": "OpenStreetMap draws this whole yard, about 230 m long, as one building, though it lists a container yard of two trucking companies here. Overture has no building inside it, so it is drawn as flat paving. The color is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          16.70098,
+          98.5282884
+        ],
+        [
+          16.7007829,
+          98.5277937
+        ],
+        [
+          16.7005816,
+          98.5272887
+        ],
+        [
+          16.6989336,
+          98.5272273
+        ],
+        [
+          16.6991749,
+          98.5283395
+        ],
+        [
+          16.6989305,
+          98.5284632
+        ],
+        [
+          16.699193,
+          98.5290653
+        ],
+        [
+          16.7007734,
+          98.5283782
+        ]
+      ],
+      "top": 0.3,
+      "roof": "flat",
+      "wall": "#b8b1a3",
+      "roofColor": "#b8b1a3",
+      "windows": "none"
+    }
+  ]
+}

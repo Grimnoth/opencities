@@ -1,0 +1,159 @@
+{
+  "id": "se/linkoping",
+  "name": "Linköping",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "林雪平",
+      "region": null
+    },
+    "es": {
+      "name": "Linköping",
+      "region": null
+    },
+    "fr": {
+      "name": "Linköping",
+      "region": null
+    },
+    "ja": {
+      "name": "リンシェーピング",
+      "region": null
+    },
+    "de": {
+      "name": "Linköping",
+      "region": null
+    },
+    "pt": {
+      "name": "Linköping",
+      "region": null
+    },
+    "it": {
+      "name": "Linköping",
+      "region": null
+    },
+    "ko": {
+      "name": "린셰핑",
+      "region": null
+    },
+    "hi": {
+      "name": "Linköping",
+      "region": null
+    },
+    "pl": {
+      "name": "Linköping",
+      "region": null
+    },
+    "ru": {
+      "name": "Линчёпинг",
+      "region": null
+    },
+    "he": {
+      "name": "Linköping",
+      "region": null
+    },
+    "fi": {
+      "name": "Linköping",
+      "region": null
+    },
+    "ar": {
+      "name": "لينشوبينغ",
+      "region": null
+    },
+    "id": {
+      "name": "Linköping",
+      "region": null
+    },
+    "tr": {
+      "name": "Linköping",
+      "region": null
+    },
+    "vi": {
+      "name": "Linköping",
+      "region": null
+    },
+    "ne": {
+      "name": "Linköping",
+      "region": null
+    },
+    "th": {
+      "name": "ลินเชอปิง",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    58.4095,
+    15.608
+  ],
+  "reach": 6000,
+  "population": 116851,
+  "populationSource": "https://www.openstreetmap.org/node/20975578",
+  "qualifies": "Linköping has about 116,851 people.",
+  "osm": "node/20975578",
+  "wikidata": "Q25413",
+  "style": "stockholm",
+  "maintainers": [
+    "jgerell"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 29763,
+    "drawn": 26000,
+    "recorded": 22,
+    "floors": 13974,
+    "guessed": 12004,
+    "sections": 9301,
+    "bridges": 175,
+    "trees": 54665,
+    "mappedTrees": 3200
+  },
+  "relief": 64,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      58.4108,
+      15.6163
+    ],
+    "facing": 35,
+    "distance": 420,
+    "rise": 0.26
+  },
+  "landmarks": [
+    {"id":"w28178610","name":"Linköping Cathedral","names":{"zh":"林雪坪主教座堂","es":"Catedral de Linköping","fr":"Cathédrale de Linköping","ja":"リンショーピング大聖堂","de":"Dom zu Linköping","pt":"Catedral de Linköping","it":"Cattedrale di Linköping","pl":"Katedra w Linköping","ru":"Кафедральный собор Линчёпинга","fi":"Linköpingin tuomiokirkko"}},
+    {"id":"w150565551","name":"Gamla Linköping","wikidata":"Q1493142","names":{"fr":"Musée en plein air du vieux Linköping","de":"Das Freilichtmuseum Altes Linköping","pl":"Muzeum na świeżym powietrzu","ru":"Музей под открытым небом Старый Линчёпинг","fi":"Ulkomuseo Vanha Linköping"}},
+    {"id":"w192498113","name":"Swedish Air Force Museum","names":{"es":"Museo de la Fuerza Aérea Sueca","fr":"Musée de l'armée de l'air suédoise","ja":"スウェーデン空軍博物館","de":"Flygvapenmuseum","pt":"Museu da Força Aérea","it":"Flygvapenmuseum","pl":"Flygvapenmuseum","ru":"Музей ВВС Швеции","fi":"Ruotsin ilmavoimien museo","th":"พิพิธภัณฑ์กองทัพอากาศสวีเดน"}},
+    {"id":"w30656203","name":"Linköping Castle","names":{"zh":"林雪坪城堡","es":"Castillo de Linköping","fr":"Château de Linköping","ja":"リンショーピング城","pt":"Palácio de Linköping","it":"Castello di Linköping","ru":"Линчёпингский замок","fi":"Linköpingin linna"}},
+    {"id":"w38556618","name":"Saab Arena","names":{"es":"Saab Arena","fr":"Saab Arena","ja":"サーブ・アリーナ","de":"Saab Arena","pt":"Cloetta Center","pl":"Cloetta Center","fi":"Saab Arena"}}
+  ],
+  "private": [
+    "w128816527"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Lantmäteriet, Markhöjdmodell, through Mapterhorn",
+      "license": "CC0",
+      "url": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "OpenCities, landmarks of Linköping drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/linkoping.mjs",
+      "used": "Shape of Linköping Cathedral"
+    }
+  ]
+}

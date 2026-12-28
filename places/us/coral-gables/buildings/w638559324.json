@@ -1,0 +1,54 @@
+{
+  "id": "w638559324",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/638559324/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_start,collect_end,ql,lpc_link&returnGeometry=false&f=pjson",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-80.26039544,25.72083417,-80.25975717,25.72140909&bboxSR=4326&imageSR=4326&size=220,220&adjustAspectRatio=false&format=jpg&compressionQuality=92&f=image"
+  ],
+  "notes": "Estimated low roof under tree cover. The high irregular returns extend beyond the outline into the surrounding canopy. The wall and roof finishes are unspecified.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7212495,
+          -80.2600587
+        ],
+        [
+          25.7212308,
+          -80.260058
+        ],
+        [
+          25.7212318,
+          -80.2600264
+        ],
+        [
+          25.7210989,
+          -80.2600212
+        ],
+        [
+          25.7210981,
+          -80.2600448
+        ],
+        [
+          25.7210437,
+          -80.2600427
+        ],
+        [
+          25.721041,
+          -80.2601251
+        ],
+        [
+          25.7212471,
+          -80.2601333
+        ],
+        [
+          25.7212483,
+          -80.260096
+        ]
+      ],
+      "top": 8
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cheonggyecheon-solid-gwangtonggyo-north",
+  "name": "Cheonggyecheon, Gwanggyo",
+  "building": "r10718843",
+  "by": "andyszy",
+  "at": [
+    37.5690212,
+    126.98103817
+  ],
+  "source": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "partly": true,
+  "replaces": [],
+  "notes": "Walls, water, paths, stairs, fountain and crossings from OpenStreetMap. Heights estimated from the old ground with water 5 m below the street. The cascade, wall split, shore curves, steps, planting, street trees, lane positions beside the stream, colors, bridge piers, widths and thicknesses are estimates. The east cut ends beneath Samilgyo. Drawing: https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/cheonggyecheon.mjs",
+  "corners": [-59,60,142,0,-1,0,1,0,0,-3,1,30,0,-1,0,1,0,0,144,1,-43,0,-1,0,1,0,0,6,1,29,0,-1,0,1,0,0],
+  "faces": [["#aaa9a3","plain",0,1,2,3,4,5,6,7,8,9,10,11]]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "w638579226",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/638579226/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured overhanging oak canopy (14.0 m scene height) over this 137 square meter single-story residential building. Single-story height and colors estimated. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7428789,
+          -80.2567719
+        ],
+        [
+          25.7428783,
+          -80.2568081
+        ],
+        [
+          25.7429947,
+          -80.2568103
+        ],
+        [
+          25.7429965,
+          -80.2566955
+        ],
+        [
+          25.7429517,
+          -80.2566947
+        ],
+        [
+          25.7429068,
+          -80.2566938
+        ],
+        [
+          25.7429061,
+          -80.2567362
+        ],
+        [
+          25.7428795,
+          -80.2567357
+        ]
+      ],
+      "top": 4.5,
+      "wall": "#d8d2c6",
+      "roofColor": "#b56748",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.8
+    }
+  ]
+}

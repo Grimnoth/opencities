@@ -1,0 +1,2449 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-27",
+  "buildings": {
+    "r11047693": {
+      "address": "6320 Southwest 8th Street"
+    },
+    "r11097491": {
+      "address": "950 Southwest 57th Avenue"
+    },
+    "r17960362": {
+      "address": "1239 Dickenson Drive"
+    },
+    "r18045300": {
+      "address": "1280 Stanford Drive"
+    },
+    "r18045946": {
+      "address": "5100 Brunson Drive"
+    },
+    "r20440803": {
+      "address": "3210 Southwest 24th Street"
+    },
+    "r3257625": {
+      "address": "5250 University Drive"
+    },
+    "r6454773": {
+      "address": "950 University Drive"
+    },
+    "r6454792": {
+      "address": "6125 Southwest 31st Street"
+    },
+    "r6454872": {
+      "address": "1311 Miller Drive"
+    },
+    "r6454888": {
+      "address": "4340 Northwest 3rd Street"
+    },
+    "r6454900": {
+      "address": "6495 Southwest 8th Street"
+    },
+    "r6457701": {
+      "address": "320 Palermo Avenue",
+      "hours": "Mo-Fr 09:30-17:00"
+    },
+    "r6457728": {
+      "address": "50 Alhambra Plaza"
+    },
+    "r6458130": {
+      "address": "5050 Brunson Drive"
+    },
+    "r6458133": {
+      "address": "4601 Southwest 8th Street"
+    },
+    "r6458456": {
+      "address": "2609 Southwest 25th Avenue"
+    },
+    "r6458458": {
+      "address": "4525 Southwest 8th Street"
+    },
+    "r6461875": {
+      "address": "3201 Southwest 67th Avenue"
+    },
+    "r6461878": {
+      "address": "2439 Southwest 31st Avenue"
+    },
+    "r6461960": {
+      "address": "5500 Granada Boulevard"
+    },
+    "r6462117": {
+      "address": "1301 Stanford Drive",
+      "website": "https://www.lowe.miami.edu/"
+    },
+    "r6463210": {
+      "address": "2890 Southwest 27th Avenue"
+    },
+    "r6467555": {
+      "address": "3010 De Soto Boulevard"
+    },
+    "r6467562": {
+      "address": "5291 Northwest 1st Street"
+    },
+    "r6474399": {
+      "address": "3000 Florida Avenue"
+    },
+    "r6474400": {
+      "address": "1575 Liguria Avenue"
+    },
+    "r6474405": {
+      "address": "1585 Albenga Avenue"
+    },
+    "r6474409": {
+      "address": "1570 Liguria Avenue"
+    },
+    "r7118394": {
+      "address": "3444 Main Highway"
+    },
+    "r8358613": {
+      "address": "3760 Bird Rd."
+    },
+    "r8731086": {
+      "address": "265 Aragon Avenue"
+    },
+    "r8990622": {
+      "address": "105 Minorca Avenue"
+    },
+    "r9351650": {
+      "address": "1200 Anastasia Avenue",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/72000306",
+      "website": "https://www.biltmorehotel.com/"
+    },
+    "w1000779621": {
+      "address": "280 Miracle Mile"
+    },
+    "w1000837487": {
+      "address": "3176 Commodore Plaza"
+    },
+    "w1100717262": {
+      "address": "3060 Southwest 37th Court"
+    },
+    "w1268274037": {
+      "address": "1201 Memorial Drive"
+    },
+    "w1274267731": {
+      "address": "5513 San Amaro Drive"
+    },
+    "w1303862447": {
+      "address": "5709 Ponce de Leon Boulevard"
+    },
+    "w1307631580": {
+      "address": "1240 Dickenson Drive"
+    },
+    "w1307631582": {
+      "address": "1215 Dickenson Drive"
+    },
+    "w1310953548": {
+      "address": "1221 Stanford Drive"
+    },
+    "w1314475806": {
+      "address": "1218 Theo Dickenson Drive"
+    },
+    "w1315213257": {
+      "address": "2370 Southwest 8th Street",
+      "hours": "06:30-22:00"
+    },
+    "w1337255763": {
+      "address": "5479 San Amaro Drive"
+    },
+    "w1363671591": {
+      "address": "3090 Southwest 37th Avenue"
+    },
+    "w1435545199": {
+      "address": "515 Valencia Avenue"
+    },
+    "w1435545200": {
+      "address": "525 Valencia Avenue"
+    },
+    "w1435545203": {
+      "address": "427 Biltmore Way"
+    },
+    "w1529521451": {
+      "address": "2669 South Bayshore Drive"
+    },
+    "w1529521452": {
+      "address": "2669 South Bayshore Drive"
+    },
+    "w1548250391": {
+      "address": "5603 San Amaro Drive"
+    },
+    "w274313761": {
+      "address": "2775 Southwest 28th Terrace"
+    },
+    "w278823380": {
+      "address": "5600 Pavia Street"
+    },
+    "w278823403": {
+      "address": "1148 South Dixie Highway",
+      "hours": "Mo-Su 06:00-23:00"
+    },
+    "w278823433": {
+      "address": "2935 Southwest 32nd Avenue",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    "w278823438": {
+      "address": "1320 South Dixie Highway"
+    },
+    "w294606172": {
+      "address": "1590 Scodella Avenue"
+    },
+    "w294606210": {
+      "address": "1541 Brescia Avenue"
+    },
+    "w294606291": {
+      "address": "1525 Albenga Avenue"
+    },
+    "w294615868": {
+      "address": "717 Ponce de Leon Boulevard"
+    },
+    "w294615915": {
+      "address": "5760 Southwest 8th Street"
+    },
+    "w294617096": {
+      "address": "335 Southwest 27th Avenue"
+    },
+    "w294617105": {
+      "address": "295 Southwest 27th Avenue"
+    },
+    "w294620981": {
+      "address": "201 Southwest 27th Avenue"
+    },
+    "w298111882": {
+      "address": "2551 South Le Jeune Road",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    "w301295333": {
+      "address": "2999 Southwest 32nd Avenue",
+      "hours": "Mo-Sa 06:00-20:00; Su 07:00-20:00"
+    },
+    "w301295334": {
+      "address": "2991 Southwest 32nd Avenue",
+      "hours": "Mo-Sa 09:00-21:00; Su 11:00-19:00"
+    },
+    "w301295335": {
+      "address": "3198 South Dixie Highway"
+    },
+    "w301301318": {
+      "address": "3600 South Dixie Highway",
+      "hours": "06:30-22:00"
+    },
+    "w301827431": {
+      "address": "3275 Southwest 22nd Street"
+    },
+    "w301827434": {
+      "address": "3301 Southwest 22nd Street",
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    "w301827436": {
+      "address": "3535 Southwest 22nd Street"
+    },
+    "w301827442": {
+      "address": "3190 Southwest 22nd Street"
+    },
+    "w301827443": {
+      "address": "3051 Coral Way",
+      "hours": "06:00-22:00"
+    },
+    "w301827450": {
+      "address": "2350 Douglas Road",
+      "hours": "Mo-Su 10:00-24:00"
+    },
+    "w301827952": {
+      "address": "2 Miracle Mile",
+      "hours": "Mo-Th 08:00-23:00; Fr-Sa 08:00-24:00; Su 08:30-23:00"
+    },
+    "w301827958": {
+      "address": "172 Giralda Avenue",
+      "hours": "Mo-Su 15:00-03:00"
+    },
+    "w301828284": {
+      "address": "2690 Coral Way",
+      "hours": "Mo-Fr 08:00-21:00; Sa 09:00-19:00; Su 10:00-18:00"
+    },
+    "w301828287": {
+      "address": "2645 Southwest 22nd Street"
+    },
+    "w310227352": {
+      "address": "3280 Coral Way",
+      "hours": "24/7"
+    },
+    "w310244822": {
+      "address": "136 Miracle Mile",
+      "hours": "Mo-Su 08:00-16:00"
+    },
+    "w310500063": {
+      "address": "3443 Segovia Street"
+    },
+    "w310637943": {
+      "address": "366 Miracle Mile"
+    },
+    "w310637990": {
+      "address": "296 Andalusia Avenue",
+      "hours": "24/7"
+    },
+    "w310891758": {
+      "address": "5225 Ponce de Leon Boulevard"
+    },
+    "w314353194": {
+      "address": "1400 Miller Road"
+    },
+    "w314353530": {
+      "address": "1205 Mariposa Avenue"
+    },
+    "w317634305": {
+      "address": "1300 Memorial Drive",
+      "website": "https://www.library.miami.edu/richter/index.html"
+    },
+    "w319768605": {
+      "address": "3038 Southwest 8th Street",
+      "hours": "Mo-Sa 06:00-23:00; Su 07:00-20:00"
+    },
+    "w319768612": {
+      "address": "701 Southwest 27th Avenue"
+    },
+    "w322994098": {
+      "address": "350 Southwest 40th Street",
+      "hours": "24/7"
+    },
+    "w322994111": {
+      "address": "3800 Southwest 40th Street",
+      "hours": "Mo-We 09:00-18:30; Fr 09:00-18:30; Sa 10:00-16:00"
+    },
+    "w322994112": {
+      "address": "3071 Southwest 38th Avenue"
+    },
+    "w356375040": {
+      "address": "260 Aragon Avenue"
+    },
+    "w356375263": {
+      "entry": "ticket"
+    },
+    "w364271716": {
+      "address": "5507 San Amaro Drive"
+    },
+    "w364271717": {
+      "address": "5511 San Amaro Drive"
+    },
+    "w364271718": {
+      "address": "5509 San Amaro Drive"
+    },
+    "w364271720": {
+      "address": "5489 San Amaro Drive"
+    },
+    "w364271722": {
+      "address": "5469 San Amaro Drive"
+    },
+    "w366186662": {
+      "address": "1211 Theo Dickenson Drive"
+    },
+    "w366186663": {
+      "address": "1306 Stanford Drive"
+    },
+    "w366186665": {
+      "address": "1314 Miller Road"
+    },
+    "w366186666": {
+      "address": "1330 Miller Road"
+    },
+    "w370749755": {
+      "address": "1111 Memorial Drive"
+    },
+    "w375165655": {
+      "address": "5499 San Amaro Drive"
+    },
+    "w375165787": {
+      "address": "1312 Miller Road",
+      "website": "https://ring-theatre.as.miami.edu/"
+    },
+    "w377577026": {
+      "address": "6125 Southwest 40th Street"
+    },
+    "w396424837": {
+      "address": "2987 West Flagler Street"
+    },
+    "w396424947": {
+      "address": "42 Northwest 27th Avenue"
+    },
+    "w396424976": {
+      "address": "2700 West Flagler Street",
+      "hours": "Mo-Fr 09:00-21:00; Sa 09:00-18:00; Su 10:00-18:00"
+    },
+    "w405178209": {
+      "address": "1800 Ponce de Leon Boulevard",
+      "hours": "Mo-Sa 11:00-19:00; Su 12:00-18:00"
+    },
+    "w405180509": {
+      "address": "3960 Southwest 8th Street"
+    },
+    "w405464529": {
+      "address": "1400 Ponce De Leon Boulevard",
+      "hours": "Su-Th 10:00-01:00, Fr,Sa 10:00-02:00"
+    },
+    "w405464530": {
+      "address": "1406 Ponce de Leon Boulevard",
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    "w405464531": {
+      "address": "1418 Ponce de Leon Boulevard",
+      "hours": "Mo-Fr 09:00-17:00; Sa,Su off"
+    },
+    "w405464532": {
+      "address": "1424 Ponce de Leon Boulevard"
+    },
+    "w405559335": {
+      "address": "285 Aragon Avenue",
+      "hours": "Su-Fr 11:00-17:00; Sa 10:00-18:00",
+      "entry": "ticket",
+      "website": "http://coralgablesmuseum.org/",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/84000354"
+    },
+    "w406693945": {
+      "entry": "ticket"
+    },
+    "w406694191": {
+      "address": "162 Alcazar Avenue",
+      "hours": "Su-Th 12:00-22:00; Fr,Sa 12:00-23:00"
+    },
+    "w406694445": {
+      "address": "1721 Ponce de Leon Boulevard"
+    },
+    "w416557593": {
+      "address": "405 Biltmore Way",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/74000616"
+    },
+    "w416557606": {
+      "address": "321 Miracle Mile",
+      "hours": "Mo-Th 11:30-22:00; Fr,Sa 11:30-23:00; Su 11:30-21:00"
+    },
+    "w416557607": {
+      "address": "317 Miracle Mile"
+    },
+    "w416557610": {
+      "address": "301 Miracle Mile",
+      "hours": "Mo-Sa 11:30-22:00; Su 11:00-21:00"
+    },
+    "w416557617": {
+      "address": "281 Miracle Mile"
+    },
+    "w417065195": {
+      "address": "251 Valencia Avenue",
+      "hours": "Mo-Fr 08:30-18:00; Su 08:30-14:00"
+    },
+    "w417066960": {
+      "address": "41 Valencia Avenue"
+    },
+    "w423877815": {
+      "address": "6200 San Amaro Drive"
+    },
+    "w423877950": {
+      "address": "5665 Ponce de Leon Boulevard"
+    },
+    "w423879191": {
+      "address": "5821 San Amaro Drive"
+    },
+    "w423879192": {
+      "address": "1241 Dickenson Drive"
+    },
+    "w423879289": {
+      "address": "5701 San Amaro Drive"
+    },
+    "w435235205": {
+      "address": "2515 West Flagler Street"
+    },
+    "w435235975": {
+      "address": "2711 Indian Mound Trail"
+    },
+    "w435235979": {
+      "address": "1300 Campo Sano Avenue"
+    },
+    "w435236009": {
+      "address": "1531 Brescia Avenue"
+    },
+    "w435236036": {
+      "address": "1365 Memorial Drive"
+    },
+    "w435236175": {
+      "address": "1550 Brescia Avenue"
+    },
+    "w435236752": {
+      "address": "101 Southwest 27th Avenue"
+    },
+    "w435236778": {
+      "address": "365 Palermo Avenue"
+    },
+    "w435237036": {
+      "address": "2290 Southwest 8th Street"
+    },
+    "w435237118": {
+      "address": "3200 Southwest 62nd Avenue"
+    },
+    "w435237188": {
+      "address": "3080 West Flagler Street"
+    },
+    "w435237272": {
+      "address": "3800 Southwest 8th Street"
+    },
+    "w435237293": {
+      "address": "2800 Ponce de Leon Boulevard"
+    },
+    "w435237348": {
+      "address": "140 Southwest 57th Avenue"
+    },
+    "w435237405": {
+      "address": "2298 Southwest 8th Street"
+    },
+    "w435237419": {
+      "address": "801 Monterey Street"
+    },
+    "w435237460": {
+      "address": "2625 Southwest 22nd Street"
+    },
+    "w435237499": {
+      "address": "700 Biltmore Way"
+    },
+    "w435237534": {
+      "address": "2600 West Flagler Street"
+    },
+    "w435237751": {
+      "address": "411 Southwest 27th Avenue"
+    },
+    "w435237912": {
+      "address": "4790 Southwest 8th Street"
+    },
+    "w435237939": {
+      "address": "4181 Southwest 8th Street",
+      "hours": "Mo-Sa 09:00-21:00; Su 11:00-19:00"
+    },
+    "w435238030": {
+      "address": "5246 Southwest 8th Street"
+    },
+    "w435238066": {
+      "address": "120 Northwest 27th Avenue"
+    },
+    "w435238074": {
+      "address": "5500 West Flagler Street"
+    },
+    "w435238251": {
+      "address": "1999 Southwest 27th Avenue"
+    },
+    "w435238256": {
+      "address": "306 Alcazar Avenue"
+    },
+    "w435238273": {
+      "address": "836 Ponce de Leon Boulevard"
+    },
+    "w435238319": {
+      "address": "51 South Le Jeune Road"
+    },
+    "w435238526": {
+      "address": "6421 Southwest 8th Street"
+    },
+    "w435238595": {
+      "address": "1235 Southwest 27th Avenue"
+    },
+    "w435238644": {
+      "address": "69 Northwest 27th Avenue"
+    },
+    "w435238888": {
+      "address": "2267 Southwest 1st Street"
+    },
+    "w435238955": {
+      "address": "3132 Ponce de Leon Boulevard"
+    },
+    "w435375321": {
+      "address": "5202 University Drive"
+    },
+    "w435376739": {
+      "hours": "Mo-Fr 08:00-17:00; Sa,Su 08:00-16:00"
+    },
+    "w435377256": {
+      "address": "3214 Grand Avenue"
+    },
+    "w435377336": {
+      "address": "2835 Tigertail Avenue"
+    },
+    "w435377445": {
+      "address": "5180 West Flagler Street"
+    },
+    "w435377627": {
+      "address": "5826 Southwest 40th Street"
+    },
+    "w435377653": {
+      "address": "2434 Southwest 28th Lane"
+    },
+    "w435377673": {
+      "address": "3840 Main Highway"
+    },
+    "w435377705": {
+      "address": "1990 Southwest 27th Avenue"
+    },
+    "w435377718": {
+      "address": "3020 Southwest 38th Avenue"
+    },
+    "w435377722": {
+      "address": "4580 Southwest 8th Street"
+    },
+    "w435377777": {
+      "address": "3401 William Avenue"
+    },
+    "w435377798": {
+      "address": "2525 Southwest 27th Avenue"
+    },
+    "w435377863": {
+      "address": "4431 Southwest 8th Street"
+    },
+    "w435378100": {
+      "address": "3138 Southwest 22nd Street"
+    },
+    "w435378113": {
+      "address": "2460 Southwest 27th Avenue"
+    },
+    "w435378327": {
+      "address": "6400 Southwest 8th Street"
+    },
+    "w435378332": {
+      "address": "4800 Le Jeune Road"
+    },
+    "w435378360": {
+      "address": "3598 Southwest 8th Street"
+    },
+    "w435378519": {
+      "address": "1697 Southwest 32nd Avenue"
+    },
+    "w435378541": {
+      "address": "3675 Southwest 24th Street"
+    },
+    "w435378544": {
+      "address": "6440 Southwest 40th Street"
+    },
+    "w435378554": {
+      "address": "2901 West Flagler Street"
+    },
+    "w435378678": {
+      "address": "3516 Main Highway"
+    },
+    "w435378684": {
+      "address": "6448 Bird Road"
+    },
+    "w435378721": {
+      "address": "2988 Southwest 27th Avenue"
+    },
+    "w435379009": {
+      "address": "2705 Southwest 3rd Street"
+    },
+    "w435379040": {
+      "address": "2855 Tigertail Avenue"
+    },
+    "w435379073": {
+      "address": "2455 Southwest 27th Avenue"
+    },
+    "w435379076": {
+      "address": "2318 Southwest 9th Street"
+    },
+    "w435379104": {
+      "address": "2631 Southwest 27th Street"
+    },
+    "w435379150": {
+      "address": "5701 Southwest 40th Street",
+      "hours": "24/7"
+    },
+    "w435379341": {
+      "address": "3420 Southwest 23rd Terrace"
+    },
+    "w435379529": {
+      "address": "3360 West Flagler Street"
+    },
+    "w435379586": {
+      "address": "5535 Southwest 8th Street"
+    },
+    "w435379676": {
+      "address": "2490 Coral Way"
+    },
+    "w435388277": {
+      "address": "25 Northwest 27th Avenue"
+    },
+    "w435388482": {
+      "address": "5727 Southwest 24th Street"
+    },
+    "w435389111": {
+      "address": "951 South Le Jeune Road"
+    },
+    "w435389168": {
+      "address": "888 Southwest 57th Avenue"
+    },
+    "w435389274": {
+      "address": "2486 Southwest 27th Terrace"
+    },
+    "w435389286": {
+      "address": "2912 Southwest 37th Avenue"
+    },
+    "w435389596": {
+      "address": "2650 Southwest 28th Lane"
+    },
+    "w435389842": {
+      "address": "1215 Southwest 37th Avenue"
+    },
+    "w435389855": {
+      "address": "1300 Southwest 27th Avenue"
+    },
+    "w435389980": {
+      "address": "400 University Drive"
+    },
+    "w435390172": {
+      "address": "3000 Southwest 28th Lane"
+    },
+    "w435390226": {
+      "address": "2400 Southwest 27th Avenue"
+    },
+    "w435390259": {
+      "address": "2299 Southwest 37th Avenue"
+    },
+    "w435390317": {
+      "address": "6150 West Flagler Street"
+    },
+    "w435390343": {
+      "address": "1271 Anastasia Avenue"
+    },
+    "w435390377": {
+      "address": "4800 West Flagler Street"
+    },
+    "w435390384": {
+      "address": "120 Southwest 37th Avenue"
+    },
+    "w435390410": {
+      "address": "4111 Southwest 4th Street"
+    },
+    "w435390449": {
+      "address": "4600 Southwest 8th Street"
+    },
+    "w435390457": {
+      "address": "2300 South Dixie Highway"
+    },
+    "w435390493": {
+      "address": "5975 Southwest 8th Street"
+    },
+    "w435390503": {
+      "address": "835 Southwest 24th Avenue"
+    },
+    "w435390523": {
+      "address": "2660 Southwest 3rd Street"
+    },
+    "w435390662": {
+      "address": "6150 Southwest 30th Street"
+    },
+    "w435390683": {
+      "address": "6001 Bird Road"
+    },
+    "w435390887": {
+      "address": "2222 Southwest 32nd Avenue"
+    },
+    "w435391086": {
+      "address": "2445 West Flagler Street"
+    },
+    "w435391131": {
+      "address": "3228 Ponce de Leon Boulevard"
+    },
+    "w435391207": {
+      "address": "2285 West Flagler Street"
+    },
+    "w435391275": {
+      "address": "301 Giralda Avenue",
+      "entry": "ticket"
+    },
+    "w435391299": {
+      "address": "3910 West Flagler Street"
+    },
+    "w435517954": {
+      "address": "3465 Brooker Street"
+    },
+    "w435518446": {
+      "address": "5101 Southwest 8th Street"
+    },
+    "w435518665": {
+      "address": "305 Palermo Avenue"
+    },
+    "w435518770": {
+      "address": "3215 Grand Avenue"
+    },
+    "w435518808": {
+      "address": "2424 Southwest 22nd Street"
+    },
+    "w435519232": {
+      "address": "2875 Oak Avenue"
+    },
+    "w435519409": {
+      "address": "3201 Southwest 8th Street"
+    },
+    "w435519420": {
+      "address": "201 Bird Road"
+    },
+    "w435519467": {
+      "address": "5960 Southwest 57th Avenue"
+    },
+    "w435519505": {
+      "address": "3429 Devon Road",
+      "website": "http://www.plymouthmiami.com/",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/74000615"
+    },
+    "w435519949": {
+      "address": "4315 Southwest 8th Street"
+    },
+    "w435519988": {
+      "address": "1601 Southwest 42nd Avenue"
+    },
+    "w435519990": {
+      "address": "2620 South Bayshore Drive"
+    },
+    "w435520054": {
+      "address": "1450 Southwest 24th Avenue"
+    },
+    "w435520075": {
+      "address": "3641 Main Highway"
+    },
+    "w435520268": {
+      "address": "29 Southwest 36th Avenue"
+    },
+    "w435520311": {
+      "address": "555 Biltmore Way"
+    },
+    "w435520431": {
+      "address": "2801 Salzedo Street"
+    },
+    "w435520452": {
+      "address": "3713 Main Highway"
+    },
+    "w435520517": {
+      "address": "6375 West Flagler Street"
+    },
+    "w435520677": {
+      "address": "3676 Southwest 2nd Street"
+    },
+    "w435528570": {
+      "address": "5200 Brunson Drive"
+    },
+    "w435528699": {
+      "address": "3161 Southwest 21st Terrace"
+    },
+    "w435529604": {
+      "address": "90 Northwest 27th Avenue"
+    },
+    "w435529777": {
+      "address": "3040 West Flagler Street"
+    },
+    "w435530229": {
+      "address": "2401 Southwest 37th Avenue"
+    },
+    "w435530251": {
+      "address": "2420 Coral Way"
+    },
+    "w435530360": {
+      "address": "3006 Aviation Avenue"
+    },
+    "w435530564": {
+      "address": "4100 Red Road"
+    },
+    "w435530674": {
+      "address": "3970 West Flagler Street"
+    },
+    "w435530682": {
+      "address": "3418 Southwest 23rd Terrace"
+    },
+    "w435530708": {
+      "address": "2340 Southwest 32nd Avenue"
+    },
+    "w435530730": {
+      "address": "2695 Southwest 18th Street"
+    },
+    "w435530806": {
+      "address": "3021 Southwest 8th Street"
+    },
+    "w435530908": {
+      "address": "2298 Southwest 1st Street"
+    },
+    "w435530984": {
+      "address": "3231 Southwest 8th Street"
+    },
+    "w435531019": {
+      "address": "2281 Southwest 27th Avenue"
+    },
+    "w435531059": {
+      "address": "3473 West Flagler Street"
+    },
+    "w435531066": {
+      "address": "4425 Southwest 8th Street"
+    },
+    "w435531106": {
+      "address": "4230 Southwest 8th Street"
+    },
+    "w435531130": {
+      "address": "2920 Coral Way"
+    },
+    "w435531161": {
+      "address": "2420 Southwest 27th Avenue"
+    },
+    "w435531165": {
+      "address": "2732 Southwest 32nd Avenue"
+    },
+    "w435531333": {
+      "address": "6237 West Flagler Street"
+    },
+    "w435531394": {
+      "address": "2316 Red Road"
+    },
+    "w435531653": {
+      "address": "247 Malaga Avenue"
+    },
+    "w435531723": {
+      "address": "5390 West Flagler Street"
+    },
+    "w435531764": {
+      "address": "2641 Southwest 27th Street"
+    },
+    "w435531854": {
+      "address": "4011 West Flagler Street"
+    },
+    "w435531860": {
+      "address": "2780 Southwest 37th Avenue"
+    },
+    "w435531912": {
+      "address": "3646 Main Highway"
+    },
+    "w435531934": {
+      "address": "2720 Southwest 22nd Street"
+    },
+    "w435532068": {
+      "address": "804 Ponce de Leon Boulevard"
+    },
+    "w435532186": {
+      "address": "2800 Southwest 28th Terrace"
+    },
+    "w435532201": {
+      "address": "4000 West Flagler Street"
+    },
+    "w435532250": {
+      "address": "5915 Southwest 8th Street"
+    },
+    "w435532289": {
+      "address": "5190 Southwest 8th Street"
+    },
+    "w435537113": {
+      "address": "396 Alhambra Circle"
+    },
+    "w435537747": {
+      "address": "38 Northwest 57th Avenue"
+    },
+    "w435538284": {
+      "address": "5121 West Flagler Street"
+    },
+    "w435538308": {
+      "address": "1150 Stanford Drive"
+    },
+    "w435539217": {
+      "address": "2300 West Flagler Street"
+    },
+    "w435539328": {
+      "address": "4141 West Flagler Street"
+    },
+    "w435539366": {
+      "address": "3352 Douglas Road"
+    },
+    "w435539740": {
+      "address": "5779 Southwest 8th Street"
+    },
+    "w435539765": {
+      "address": "3100 Ponce de Leon Boulevard"
+    },
+    "w435539801": {
+      "address": "3621 South Dixie Highway"
+    },
+    "w435539812": {
+      "address": "348 Minorca Avenue"
+    },
+    "w435540024": {
+      "address": "6 Palermo Avenue"
+    },
+    "w435540028": {
+      "address": "2916 Southwest 37th Avenue"
+    },
+    "w435540200": {
+      "address": "5200 University Drive"
+    },
+    "w435540247": {
+      "address": "5900 Southwest 40th Street"
+    },
+    "w435540300": {
+      "address": "1097 Southwest 42nd Avenue"
+    },
+    "w435540368": {
+      "address": "1908 Southwest 57th Avenue"
+    },
+    "w435540385": {
+      "address": "4401 Southwest 8th Street"
+    },
+    "w435540618": {
+      "address": "2255 Southwest 32nd Avenue"
+    },
+    "w435540660": {
+      "address": "3585 Marler Avenue"
+    },
+    "w435541085": {
+      "address": "2608 Southwest 8th Street"
+    },
+    "w435541094": {
+      "address": "4491 Southwest 8th Street"
+    },
+    "w435541442": {
+      "address": "2300 Southwest 22nd Street"
+    },
+    "w435541487": {
+      "address": "3280 Ponce de Leon Boulevard"
+    },
+    "w435541537": {
+      "address": "4520 Ponce de Leon Boulevard"
+    },
+    "w435541670": {
+      "address": "1425 Southwest 27th Avenue"
+    },
+    "w435564519": {
+      "address": "4995 West Flagler Street"
+    },
+    "w435565080": {
+      "address": "1107 South Greenway Drive"
+    },
+    "w435565150": {
+      "address": "1251 Stanford Drive"
+    },
+    "w435565527": {
+      "address": "4612 Southwest 42nd Avenue"
+    },
+    "w435565895": {
+      "address": "1000 Memorial Drive"
+    },
+    "w435566898": {
+      "address": "1715 Southwest 37th Avenue"
+    },
+    "w435567042": {
+      "address": "134 Madeira Avenue"
+    },
+    "w435567233": {
+      "address": "216 Palermo Avenue"
+    },
+    "w435567251": {
+      "address": "4455 Southwest 8th Street"
+    },
+    "w435567381": {
+      "address": "455 South Dixie Highway"
+    },
+    "w435567620": {
+      "address": "3380 Plaza Street"
+    },
+    "w435567725": {
+      "address": "1530 Liguria Avenue"
+    },
+    "w435567851": {
+      "address": "2990 Southwest 35th Avenue"
+    },
+    "w435568581": {
+      "address": "16 Northwest 26th Avenue"
+    },
+    "w435568798": {
+      "address": "5859 Southwest 16th Street"
+    },
+    "w435568828": {
+      "address": "3080 Southwest 38th Court"
+    },
+    "w435568830": {
+      "address": "4201 Southwest 11th Street"
+    },
+    "w435568865": {
+      "address": "101 Northwest 46th Avenue"
+    },
+    "w435568928": {
+      "address": "1821 Southwest 27th Avenue"
+    },
+    "w435568970": {
+      "address": "2441 Southwest 22nd Street"
+    },
+    "w435569008": {
+      "address": "55 Northwest 27th Avenue"
+    },
+    "w435569189": {
+      "address": "2701 Salzedo Street"
+    },
+    "w435569218": {
+      "address": "2500 West Flagler Street"
+    },
+    "w435575398": {
+      "address": "1007 South Greenway Drive"
+    },
+    "w435575623": {
+      "address": "2048 Southwest 57th Avenue"
+    },
+    "w435575697": {
+      "address": "4871 West Flagler Street"
+    },
+    "w435577033": {
+      "address": "2390 Southwest 8th Street"
+    },
+    "w435577269": {
+      "address": "2901 Le Jeune Road"
+    },
+    "w435577275": {
+      "address": "2200 Red Road"
+    },
+    "w435577278": {
+      "address": "3500 Southwest 8th Street"
+    },
+    "w435577313": {
+      "address": "4908 Southwest 8th Street"
+    },
+    "w435577411": {
+      "address": "101 Northwest 27th Avenue"
+    },
+    "w435577531": {
+      "address": "4001 West Flagler Street"
+    },
+    "w435577607": {
+      "address": "1101 Southwest 27th Avenue"
+    },
+    "w435577642": {
+      "address": "1085 Southwest 37th Avenue"
+    },
+    "w435577647": {
+      "address": "5911 West Flagler Street"
+    },
+    "w435577659": {
+      "address": "1901 Southwest 27th Avenue"
+    },
+    "w435577768": {
+      "address": "5855 Southwest 40th Street"
+    },
+    "w435577864": {
+      "address": "6241 Southwest 8th Street"
+    },
+    "w435578084": {
+      "address": "2695 West Flagler Street"
+    },
+    "w435578088": {
+      "address": "5920 Southwest 8th Street"
+    },
+    "w435578199": {
+      "address": "747 Ponce de Leon Boulevard"
+    },
+    "w435578253": {
+      "address": "3230 West Flagler Street"
+    },
+    "w435578367": {
+      "address": "177 South Le Jeune Road"
+    },
+    "w435578371": {
+      "address": "2800 Bird Avenue"
+    },
+    "w435578373": {
+      "address": "1800 Southwest 27th Avenue"
+    },
+    "w435578463": {
+      "address": "2640 South Bayshore Drive"
+    },
+    "w435578475": {
+      "address": "340 Alhambra Circle"
+    },
+    "w435578502": {
+      "address": "2555 Southwest 8th Street"
+    },
+    "w435578518": {
+      "address": "2440 Southwest 27th Avenue"
+    },
+    "w435578573": {
+      "address": "1 Southwest 24th Avenue",
+      "hours": "06:00-21:00"
+    },
+    "w435578584": {
+      "address": "3344 Southwest 37th Avenue"
+    },
+    "w435578591": {
+      "address": "45 Southwest 36th Court"
+    },
+    "w435578627": {
+      "address": "4211 Northwest 2nd Terrace"
+    },
+    "w435578683": {
+      "address": "2655 Le Jeune Road"
+    },
+    "w435578692": {
+      "address": "401 Southwest 27th Avenue"
+    },
+    "w435578765": {
+      "address": "300 Sevilla Avenue"
+    },
+    "w435578868": {
+      "address": "2833 Bird Avenue"
+    },
+    "w435578869": {
+      "address": "3117 Bird Avenue"
+    },
+    "w435579220": {
+      "address": "4750 Jefferson Street"
+    },
+    "w435584885": {
+      "address": "1217 Dickenson Drive"
+    },
+    "w435585335": {
+      "address": "2701 West Flagler Street"
+    },
+    "w435585913": {
+      "address": "2000 Alhambra Circle"
+    },
+    "w435585931": {
+      "address": "5720 Southwest 17th Street"
+    },
+    "w435586375": {
+      "address": "3500 Charles Avenue"
+    },
+    "w435586477": {
+      "address": "214 Northwest 42nd Avenue"
+    },
+    "w435586480": {
+      "address": "1898 Southwest 27th Avenue"
+    },
+    "w435586488": {
+      "address": "3071 Southwest 38th Avenue"
+    },
+    "w435586552": {
+      "address": "3390 Southwest 8th Street"
+    },
+    "w435586870": {
+      "address": "105 Southwest 57th Avenue"
+    },
+    "w435586999": {
+      "address": "3692 Southwest 24th Street"
+    },
+    "w435587071": {
+      "address": "5712 Southwest 19th Street"
+    },
+    "w435587095": {
+      "address": "2510 Southwest 27th Avenue"
+    },
+    "w435587173": {
+      "address": "29 Southwest 36th Court"
+    },
+    "w435587295": {
+      "address": "2424 South Dixie Highway"
+    },
+    "w435587531": {
+      "address": "4138 Southwest 16th Terrace"
+    },
+    "w435587756": {
+      "address": "4380 Southwest 8th Street"
+    },
+    "w435587824": {
+      "address": "2340 Southwest 22nd Street"
+    },
+    "w435587859": {
+      "address": "2336 Northwest 1st Street"
+    },
+    "w435587879": {
+      "address": "3750 West Flagler Street"
+    },
+    "w435587892": {
+      "address": "2900 Southwest 28th Terrace"
+    },
+    "w435587905": {
+      "address": "2964 Aviation Avenue"
+    },
+    "w435587929": {
+      "address": "401 Southwest 42nd Avenue"
+    },
+    "w435729459": {
+      "address": "6500 Southwest 40th Street",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    "w435730070": {
+      "address": "1320 Campo Sano Avenue"
+    },
+    "w435730442": {
+      "address": "2270 Southwest 27th Avenue",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    "w435731253": {
+      "address": "3050 Southwest 38th Court"
+    },
+    "w435731318": {
+      "address": "2601 Southwest 37th Avenue"
+    },
+    "w435731338": {
+      "address": "250 Southwest 42nd Avenue"
+    },
+    "w435731398": {
+      "address": "800 South Dixie Highway"
+    },
+    "w435731512": {
+      "address": "3160 Southwest 22nd Street"
+    },
+    "w435731539": {
+      "address": "4000 Grand Avenue"
+    },
+    "w435731587": {
+      "address": "1500 Southwest 27th Avenue"
+    },
+    "w435731667": {
+      "address": "1330 Southwest 57th Avenue"
+    },
+    "w435731872": {
+      "address": "1909 Southwest 27th Avenue"
+    },
+    "w435731918": {
+      "address": "2635 Southwest 12th Street"
+    },
+    "w435731939": {
+      "address": "2230 Southwest 57th Avenue"
+    },
+    "w435732071": {
+      "address": "5550 West Flagler Street"
+    },
+    "w435732165": {
+      "address": "5890 Southwest 8th Street"
+    },
+    "w435732256": {
+      "address": "133 Ponce de Leon Boulevard"
+    },
+    "w435732258": {
+      "address": "1890 Southwest 57th Avenue"
+    },
+    "w435732369": {
+      "address": "2901 Bridgeport Avenue"
+    },
+    "w435732384": {
+      "address": "2341 Southwest 32nd Avenue"
+    },
+    "w435732706": {
+      "address": "5911 Southwest 40th Street"
+    },
+    "w435732875": {
+      "address": "3134 Southwest 22nd Street"
+    },
+    "w435733074": {
+      "address": "405 University Drive",
+      "hours": "Mo-Fr 06:00-22:00; Sa 07:00-19:00"
+    },
+    "w435733143": {
+      "address": "131 Northwest 55th Court"
+    },
+    "w435736703": {
+      "address": "5901 Southwest 16th Street"
+    },
+    "w435737525": {
+      "address": "345 Southwest 27th Avenue"
+    },
+    "w435738514": {
+      "address": "4795 West Flagler Street"
+    },
+    "w435738582": {
+      "address": "2428 Southwest 8th Street"
+    },
+    "w435738660": {
+      "address": "2779 Bird Avenue"
+    },
+    "w435738738": {
+      "address": "3382 Douglas Road"
+    },
+    "w435738755": {
+      "address": "241 Northwest 57th Avenue"
+    },
+    "w435738852": {
+      "address": "151 Southwest 27th Avenue"
+    },
+    "w435738911": {
+      "address": "1312 Southwest 27th Avenue"
+    },
+    "w435738921": {
+      "address": "35 Southwest 36th Court"
+    },
+    "w435739049": {
+      "address": "1102 Southwest 27th Avenue"
+    },
+    "w435739099": {
+      "address": "90 Southwest 27th Avenue"
+    },
+    "w435739183": {
+      "address": "5521 Southwest 8th Street"
+    },
+    "w435739280": {
+      "address": "1960 Southwest 27th Avenue"
+    },
+    "w435739302": {
+      "address": "3081 Salzedo Street"
+    },
+    "w435739319": {
+      "address": "3663 Southwest 8th Street",
+      "hours": "Mo-Fr 09:00-16:00"
+    },
+    "w435739434": {
+      "address": "3461 Main Highway"
+    },
+    "w435739461": {
+      "address": "2924 West Flagler Street"
+    },
+    "w435739851": {
+      "address": "4640 West Flagler Street"
+    },
+    "w435739985": {
+      "address": "3434 West Flagler Street"
+    },
+    "w435740181": {
+      "address": "4911 West Flagler Street"
+    },
+    "w435740391": {
+      "address": "2455 West Flagler Street"
+    },
+    "w435740418": {
+      "address": "1251 Memorial Drive"
+    },
+    "w435740539": {
+      "address": "2425 Southwest 8th Street"
+    },
+    "w435740556": {
+      "address": "31 Southwest 57th Avenue"
+    },
+    "w435740644": {
+      "address": "90 Almeria Avenue"
+    },
+    "w435744676": {
+      "address": "5995 West Flagler Street"
+    },
+    "w435746373": {
+      "address": "3500 Pan American Drive",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/75000548"
+    },
+    "w435747002": {
+      "address": "39 Northwest 57th Court"
+    },
+    "w435747198": {
+      "address": "1693 Southwest 27th Avenue"
+    },
+    "w435747275": {
+      "address": "410 Andalusia Avenue"
+    },
+    "w435747469": {
+      "address": "215 Grand Avenue"
+    },
+    "w435747501": {
+      "address": "2660 Southwest 17th Street"
+    },
+    "w435747775": {
+      "address": "100 Northwest 37th Avenue"
+    },
+    "w435747883": {
+      "address": "4675 Ponce de Leon Boulevard"
+    },
+    "w435747946": {
+      "address": "3618 West Flagler Street"
+    },
+    "w435747963": {
+      "address": "866 Ponce de Leon Boulevard"
+    },
+    "w435747972": {
+      "address": "1252 Memorial Drive"
+    },
+    "w435748067": {
+      "address": "2436 Southwest 8th Street"
+    },
+    "w435748418": {
+      "address": "3125 Southwest 25th Street"
+    },
+    "w435748426": {
+      "address": "6505 Southwest 40th Street"
+    },
+    "w435748446": {
+      "address": "5810 West Flagler Street"
+    },
+    "w435748467": {
+      "address": "1301 Memorial Drive"
+    },
+    "w435748539": {
+      "address": "3640 Coral Way"
+    },
+    "w435748647": {
+      "address": "5200 Southwest 8th Street"
+    },
+    "w435748743": {
+      "address": "3101 Southwest 8th Street"
+    },
+    "w435748921": {
+      "address": "2516 Southwest 8th Street"
+    },
+    "w435748999": {
+      "address": "2320 West Flagler Street"
+    },
+    "w435749023": {
+      "address": "1689 Southwest 27th Avenue"
+    },
+    "w435749030": {
+      "address": "310 Sevilla Avenue"
+    },
+    "w435749061": {
+      "address": "2542 Southwest 8th Street"
+    },
+    "w435805763": {
+      "address": "2121 Ponce de Leon Boulevard"
+    },
+    "w435805765": {
+      "address": "730 South Dixie Highway"
+    },
+    "w435807365": {
+      "address": "5741 West Flagler Street"
+    },
+    "w435807748": {
+      "address": "6100 Southwest 57th Avenue"
+    },
+    "w435808245": {
+      "address": "5513 Pavia Street"
+    },
+    "w435808547": {
+      "website": "https://www.ritzcarlton.com/en/hotels/miami/coconut-grove/"
+    },
+    "w435808565": {
+      "address": "1201 Stanford Drive"
+    },
+    "w435808887": {
+      "address": "4700 Southwest 8th Street"
+    },
+    "w435808903": {
+      "address": "3940 West Flagler Street"
+    },
+    "w435809001": {
+      "address": "3333 Southwest 8th Street"
+    },
+    "w435809367": {
+      "address": "2541 Southwest 37th Avenue"
+    },
+    "w435809369": {
+      "address": "122 Minorca Avenue"
+    },
+    "w435809372": {
+      "address": "904 Southwest 23rd Avenue"
+    },
+    "w435809578": {
+      "address": "2850 Southwest 37th Avenue"
+    },
+    "w435809624": {
+      "address": "2320 South Dixie Highway"
+    },
+    "w435810007": {
+      "address": "4505 West Flagler Street"
+    },
+    "w435810086": {
+      "address": "2324 Southwest 8th Street"
+    },
+    "w435810271": {
+      "address": "2843 South Bayshore Drive"
+    },
+    "w435810294": {
+      "address": "6250 Southwest 57th Avenue"
+    },
+    "w435810306": {
+      "address": "3501 Southwest 8th Street"
+    },
+    "w435810471": {
+      "address": "1953 Southwest 27th Avenue"
+    },
+    "w435810533": {
+      "address": "6201 Southwest 8th Street"
+    },
+    "w435810733": {
+      "address": "700 Biltmore Way"
+    },
+    "w435844075": {
+      "address": "1251 Stanford Drive"
+    },
+    "w435844203": {
+      "address": "1600 Red Road"
+    },
+    "w435844646": {
+      "address": "1350 Red Road"
+    },
+    "w435844727": {
+      "address": "110 Northwest 27th Avenue"
+    },
+    "w435845003": {
+      "address": "1100 Stanford Drive"
+    },
+    "w435846612": {
+      "address": "6299 San Amaro Drive"
+    },
+    "w435847000": {
+      "address": "6205 Southwest 40th Street"
+    },
+    "w435847012": {
+      "address": "4391 Southwest 8th Street"
+    },
+    "w435847075": {
+      "address": "3400 Southwest 22nd Street"
+    },
+    "w435847097": {
+      "address": "336 Alhambra Circle"
+    },
+    "w435847146": {
+      "address": "2975 Oak Avenue"
+    },
+    "w435847288": {
+      "address": "3635 West Flagler Street"
+    },
+    "w435847385": {
+      "address": "3012 Southwest 27th Avenue"
+    },
+    "w435847388": {
+      "address": "4950 South Le Jeune Road"
+    },
+    "w435847507": {
+      "address": "2859 Bird Road"
+    },
+    "w435847551": {
+      "address": "235 Southwest 42nd Avenue"
+    },
+    "w435847573": {
+      "address": "2140 Southwest 57th Avenue"
+    },
+    "w435847690": {
+      "address": "5152 West Flagler Street"
+    },
+    "w435847703": {
+      "address": "1619 South Le Jeune Road"
+    },
+    "w435847729": {
+      "address": "2575 Southwest 28th Street"
+    },
+    "w435847783": {
+      "address": "4394 Southwest 8th Street"
+    },
+    "w435847888": {
+      "address": "2541 Southwest 27th Avenue"
+    },
+    "w435847964": {
+      "address": "2906 Southwest 37th Avenue"
+    },
+    "w435847986": {
+      "address": "1900 Southwest 57th Avenue"
+    },
+    "w435848026": {
+      "address": "5511 Southwest 8th Street"
+    },
+    "w435848081": {
+      "address": "3310 Ponce de Leon Boulevard"
+    },
+    "w435848223": {
+      "address": "3600 West Flagler Street"
+    },
+    "w435848248": {
+      "address": "2100 Ponce de Leon Boulevard"
+    },
+    "w435848257": {
+      "address": "2075 Southwest 27th Avenue"
+    },
+    "w435848286": {
+      "address": "1210 Anastasia Avenue"
+    },
+    "w435848572": {
+      "address": "2310 Southwest 9th Street"
+    },
+    "w435848590": {
+      "address": "133 Grand Avenue"
+    },
+    "w435848649": {
+      "address": "4180 Southwest 5th Terrace"
+    },
+    "w435848749": {
+      "address": "2627 Southwest 27th Avenue"
+    },
+    "w435848826": {
+      "address": "3255 Southwest 6th Street"
+    },
+    "w435848869": {
+      "address": "2238 Southwest 57th Avenue"
+    },
+    "w435849020": {
+      "address": "1099 Southwest 42nd Avenue"
+    },
+    "w435849022": {
+      "address": "430 South Dixie Highway"
+    },
+    "w435849048": {
+      "address": "5455 Southwest 8th Street"
+    },
+    "w435880257": {
+      "address": "5030 Brunson Drive"
+    },
+    "w435880521": {
+      "address": "2100 Southwest 27th Avenue",
+      "hours": "09:00-21:00"
+    },
+    "w435880767": {
+      "address": "6201 San Amaro Drive"
+    },
+    "w435881316": {
+      "address": "3067 Grand Avenue"
+    },
+    "w435881415": {
+      "address": "2485 West Flagler Street"
+    },
+    "w435881445": {
+      "address": "3385 Pan American Drive"
+    },
+    "w435881561": {
+      "address": "6520 Southwest 40th Street"
+    },
+    "w435882617": {
+      "address": "731 Southwest 64th Court"
+    },
+    "w435882648": {
+      "address": "3695 Northwest 1st Street"
+    },
+    "w435882687": {
+      "address": "4291 Southwest 9th Terrace"
+    },
+    "w435882772": {
+      "address": "3690 Southwest 40th Street"
+    },
+    "w435882878": {
+      "address": "5688 West Flagler Street"
+    },
+    "w435882967": {
+      "address": "4301 Southwest 8th Street"
+    },
+    "w435883144": {
+      "address": "6075 Southwest 64th Street"
+    },
+    "w435883163": {
+      "address": "4275 Northwest 1st Street"
+    },
+    "w435883259": {
+      "address": "2526 West Flagler Street"
+    },
+    "w435883386": {
+      "address": "4941 Southwest 8th Street"
+    },
+    "w435883390": {
+      "address": "3001 Southwest 28th Lane"
+    },
+    "w435883401": {
+      "address": "175 Southwest 57th Avenue"
+    },
+    "w435883454": {
+      "address": "1115 Levante Avenue"
+    },
+    "w435883553": {
+      "address": "3095 Southwest 39th Avenue"
+    },
+    "w435883610": {
+      "address": "3175 Royal Road"
+    },
+    "w435883682": {
+      "address": "3840 Florida Avenue"
+    },
+    "w435883726": {
+      "address": "3749 Grand Avenue"
+    },
+    "w435883754": {
+      "address": "3090 Southwest 8th Street"
+    },
+    "w435883963": {
+      "address": "4200 West Flagler Street"
+    },
+    "w435884146": {
+      "address": "1690 Southwest 57th Avenue"
+    },
+    "w435884247": {
+      "address": "4295 West Flagler Street"
+    },
+    "w435884259": {
+      "address": "40 Southwest 57th Avenue"
+    },
+    "w435884273": {
+      "address": "2503 Southwest 27th Avenue"
+    },
+    "w435884286": {
+      "address": "1646 Southwest 27th Avenue"
+    },
+    "w435884361": {
+      "address": "4445 Southwest 8th Street"
+    },
+    "w435884454": {
+      "address": "1710 Southwest 27th Avenue"
+    },
+    "w435884559": {
+      "address": "3587 West Flagler Street"
+    },
+    "w435884562": {
+      "address": "3855 Bird Road"
+    },
+    "w435884578": {
+      "address": "1190 Southwest 42nd Avenue"
+    },
+    "w435884581": {
+      "address": "2597 Southwest 37th Avenue"
+    },
+    "w435884610": {
+      "address": "300 Alhambra Circle"
+    },
+    "w435884630": {
+      "address": "2200 Southwest 29th Avenue"
+    },
+    "w435884817": {
+      "address": "2350 Southwest 22nd Street"
+    },
+    "w435885015": {
+      "address": "3401 West Flagler Street"
+    },
+    "w436031002": {
+      "address": "2340 Southwest 8th Street"
+    },
+    "w436032488": {
+      "address": "1674 Southwest 57th Avenue"
+    },
+    "w436032992": {
+      "address": "2320 Red Road"
+    },
+    "w436033275": {
+      "address": "3606 Grand Avenue"
+    },
+    "w436033430": {
+      "address": "3650 Southwest 8th Street"
+    },
+    "w436033755": {
+      "address": "3753 Bird Road"
+    },
+    "w436033785": {
+      "address": "6100 Caballero Boulevard"
+    },
+    "w436033824": {
+      "address": "1790 Southwest 27th Avenue"
+    },
+    "w436033888": {
+      "address": "713 Biltmore Way"
+    },
+    "w436034027": {
+      "address": "990 Southwest 42nd Avenue"
+    },
+    "w436034091": {
+      "address": "1040 Southwest 27th Avenue"
+    },
+    "w436034162": {
+      "address": "3695 West Flagler Street"
+    },
+    "w436034166": {
+      "address": "1223 Dickinson Drive"
+    },
+    "w436034170": {
+      "address": "1 Alhambra Plaza"
+    },
+    "w436034255": {
+      "address": "2051 South Le Jeune Road"
+    },
+    "w436034265": {
+      "address": "3099 Southwest 8th Street"
+    },
+    "w436034456": {
+      "address": "5880 Southwest 40th Street"
+    },
+    "w436034561": {
+      "address": "2766 Southwest 37th Avenue"
+    },
+    "w436034623": {
+      "address": "4343 West Flagler Street"
+    },
+    "w436034626": {
+      "address": "1365 Memorial Drive"
+    },
+    "w436034636": {
+      "address": "3944 West Flagler Street"
+    },
+    "w436034642": {
+      "address": "145 Menores Avenue"
+    },
+    "w436034653": {
+      "address": "4300 West Flagler Street"
+    },
+    "w436034688": {
+      "address": "6000 San Amaro Drive"
+    },
+    "w436034727": {
+      "address": "2901 Southwest 7th Street"
+    },
+    "w436034814": {
+      "address": "1221 Southwest 27th Avenue"
+    },
+    "w436034827": {
+      "address": "301 Almeria Avenue"
+    },
+    "w436034860": {
+      "address": "4500 Le Jeune Road"
+    },
+    "w436034878": {
+      "address": "3906 Southwest 8th Street"
+    },
+    "w436034952": {
+      "address": "999 Ponce de Leon Boulevard"
+    },
+    "w436034966": {
+      "address": "2600 South Bayshore Drive",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/02001535"
+    },
+    "w436035075": {
+      "address": "2651 Southwest 27th Avenue"
+    },
+    "w436035109": {
+      "address": "2729 Southwest 2nd Street"
+    },
+    "w436037838": {
+      "address": "3301 West Flagler Street"
+    },
+    "w436040330": {
+      "address": "5850 San Amaro Drive"
+    },
+    "w436040740": {
+      "address": "3400 Devon Road"
+    },
+    "w436040984": {
+      "address": "198 Northwest 37th Avenue"
+    },
+    "w436041269": {
+      "address": "1675 Southwest 27th Avenue"
+    },
+    "w436041458": {
+      "address": "1600 Ponce de Leon Boulevard"
+    },
+    "w436041632": {
+      "address": "6002 Southwest 8th Street"
+    },
+    "w436041681": {
+      "address": "2745 Ponce de Leon Boulevard"
+    },
+    "w436041786": {
+      "address": "620 Southwest 42nd Avenue"
+    },
+    "w436041809": {
+      "address": "5984 Southwest 8th Street"
+    },
+    "w436041832": {
+      "address": "4411 West Flagler Street"
+    },
+    "w436041836": {
+      "address": "3990 West Flagler Street"
+    },
+    "w436042028": {
+      "address": "3211 Grand Avenue"
+    },
+    "w436042049": {
+      "address": "3091 Southwest 22nd Street"
+    },
+    "w436106786": {
+      "address": "1540 Corniche Avenue"
+    },
+    "w436106839": {
+      "address": "1565 Liguria Avenue"
+    },
+    "w436107374": {
+      "address": "6024 Southwest 8th Street"
+    },
+    "w436107384": {
+      "address": "1560 Liguria Avenue"
+    },
+    "w436108011": {
+      "address": "2627 South Bayshore Drive"
+    },
+    "w436108013": {
+      "address": "3150 Southwest 38th Avenue"
+    },
+    "w436108455": {
+      "address": "221 Catalonia Avenue"
+    },
+    "w436108522": {
+      "address": "6355 Southwest 8th Street"
+    },
+    "w436108636": {
+      "address": "400 South Dixie Highway"
+    },
+    "w436108717": {
+      "address": "2356 Southwest 8th Street"
+    },
+    "w436108862": {
+      "address": "4201 Southwest 6th Street"
+    },
+    "w436108923": {
+      "address": "2221 Southwest 32nd Avenue"
+    },
+    "w436109259": {
+      "address": "3225 Aviation Avenue"
+    },
+    "w436109331": {
+      "address": "501 Southwest 37th Avenue"
+    },
+    "w436109347": {
+      "address": "4849 Southwest 8th Street"
+    },
+    "w436109354": {
+      "address": "3255 Plaza Street",
+      "hours": "Mo-Th 09:30-20:00; Fr,Sa 09:30-18:00"
+    },
+    "w436109398": {
+      "address": "3000 Southwest 62nd Avenue"
+    },
+    "w436109689": {
+      "address": "161 Almeria Avenue"
+    },
+    "w436109757": {
+      "address": "3501 South Dixie Highway"
+    },
+    "w436109918": {
+      "address": "1520 Liguria Avenue"
+    },
+    "w436109928": {
+      "address": "3183 Southwest 38th Court"
+    },
+    "w436109975": {
+      "address": "6230 Southwest 57th Avenue"
+    },
+    "w436110056": {
+      "address": "5920 West Flagler Street"
+    },
+    "w436110115": {
+      "address": "3326 Mary Street"
+    },
+    "w436110116": {
+      "address": "2701 Le Jeune Road"
+    },
+    "w436110147": {
+      "address": "5790 Southwest 8th Street"
+    },
+    "w436110166": {
+      "address": "2649 South Bayshore Drive"
+    },
+    "w436122121": {
+      "hours": "Mo-Th 09:00-20:00; Fr 09:00-19:30; Sa 09:00-18:00; Su 00:00-18:00"
+    },
+    "w436122365": {
+      "address": "5151 San Amaro Drive"
+    },
+    "w436122433": {
+      "address": "5723 Southwest 17th Street"
+    },
+    "w436122706": {
+      "address": "4100 West Flagler Street"
+    },
+    "w436123912": {
+      "address": "2315 West Flagler Street"
+    },
+    "w436124235": {
+      "address": "115 Alhambra Circle"
+    },
+    "w436125064": {
+      "address": "2108 Red Road"
+    },
+    "w436125253": {
+      "address": "3971 Southwest 8th Street"
+    },
+    "w436125263": {
+      "address": "3747 Main Highway",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/74000614"
+    },
+    "w436125272": {
+      "address": "2937 Southwest 27th Avenue"
+    },
+    "w436125321": {
+      "address": "30 Northwest 43rd Avenue"
+    },
+    "w436125329": {
+      "address": "3270 Southwest 29th Street"
+    },
+    "w436125384": {
+      "address": "267 Minorca Avenue"
+    },
+    "w436125423": {
+      "address": "1000 Southwest 57th Avenue"
+    },
+    "w436125593": {
+      "address": "350 South Dixie Highway"
+    },
+    "w436125694": {
+      "address": "2665 South Bayshore Drive"
+    },
+    "w436125894": {
+      "address": "6004 Southwest 8th Street"
+    },
+    "w436125957": {
+      "address": "2920 Southwest 27th Avenue"
+    },
+    "w436125963": {
+      "address": "1245 Dauer Drive"
+    },
+    "w436126040": {
+      "address": "2299 Southwest 27th Avenue"
+    },
+    "w436126106": {
+      "address": "3180 Southwest 22nd Street"
+    },
+    "w436126107": {
+      "address": "5986 Southwest 8th Street"
+    },
+    "w436126115": {
+      "address": "2425 Southwest 27th Avenue"
+    },
+    "w436126125": {
+      "address": "1669 Southwest 27th Avenue"
+    },
+    "w436126183": {
+      "address": "3850 Bird Road"
+    },
+    "w436126231": {
+      "address": "6006 Southwest 8th Street"
+    },
+    "w436126301": {
+      "address": "1700 Southwest 62nd Avenue"
+    },
+    "w436126368": {
+      "address": "5988 Southwest 8th Street"
+    },
+    "w436126385": {
+      "address": "2272 Southwest 8th Street"
+    },
+    "w436126536": {
+      "address": "2850 Southwest 27th Avenue"
+    },
+    "w436126564": {
+      "address": "283 Catalonia Avenue"
+    },
+    "w436126713": {
+      "address": "2510 Southwest 2nd Street"
+    },
+    "w436126734": {
+      "address": "2855 Le Jeune Road"
+    },
+    "w436126854": {
+      "address": "2464 Southwest 22nd Street"
+    },
+    "w436134536": {
+      "address": "5753 Southwest 8th Street"
+    },
+    "w436134673": {
+      "address": "2857 Southwest 27th Avenue"
+    },
+    "w450843045": {
+      "address": "2524 Le Jeune Road"
+    },
+    "w468565615": {
+      "address": "1500 Southwest 57th Avenue",
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    "w483481831": {
+      "address": "2951 South Bayshore Drive"
+    },
+    "w497510895": {
+      "address": "148 Giralda Avenue"
+    },
+    "w532606923": {
+      "address": "247 Greco Avenue"
+    },
+    "w595470728": {
+      "address": "5600 Merrick Drive"
+    },
+    "w622464692": {
+      "address": "5555 Ponce de Leon Boulevard"
+    },
+    "w622469331": {
+      "address": "5150 Brunson Drive"
+    },
+    "w637333192": {
+      "address": "801 Santiago Street"
+    },
+    "w637372108": {
+      "address": "907 Southwest 24th Street",
+      "website": "https://www.coralgables.com/department/historical-resources-cultural-arts/merrick-house",
+      "record": "https://npgallery.nps.gov/AssetDetail/NRIS/73000573"
+    },
+    "w637372948": {
+      "address": "2901 Granada Boulevard"
+    },
+    "w637377057": {
+      "address": "4019 Le Jeune Road"
+    },
+    "w637377194": {
+      "address": "900 University Drive"
+    },
+    "w637378101": {
+      "address": "525 South Dixie Highway"
+    },
+    "w637378204": {
+      "address": "710 South Dixie Highway"
+    },
+    "w637851204": {
+      "address": "4573 Ponce de Leon Boulevard"
+    },
+    "w637851207": {
+      "address": "4559 Ponce de Leon Boulevard"
+    },
+    "w637851211": {
+      "address": "4547 Ponce de Leon Boulevard"
+    },
+    "w637851212": {
+      "address": "4545 Ponce de Leon Boulevard"
+    },
+    "w637851213": {
+      "address": "4539 Ponce de Leon Boulevard"
+    },
+    "w637851216": {
+      "address": "4525 Ponce de Leon Boulevard"
+    },
+    "w638047339": {
+      "address": "750 Southwest 49th Avenue"
+    },
+    "w638048533": {
+      "address": "281 Southwest 48th Court"
+    },
+    "w638051737": {
+      "address": "5645 Southwest 2nd Street"
+    },
+    "w638052679": {
+      "address": "5210 West Flagler Street"
+    },
+    "w638054490": {
+      "address": "5800 San Amaro Drive"
+    },
+    "w638054492": {
+      "address": "5400 Ponce de Leon Boulevard"
+    },
+    "w638557851": {
+      "address": "3971 Douglas Road"
+    },
+    "w638558226": {
+      "address": "3975 Douglas Road"
+    },
+    "w638572517": {
+      "address": "117 Grand Avenue"
+    },
+    "w638572543": {
+      "address": "3793 Frow Avenue"
+    },
+    "w638572645": {
+      "address": "3455 Royal Road"
+    },
+    "w638572921": {
+      "address": "3641 Frow Avenue"
+    },
+    "w638573027": {
+      "address": "3288 Charles Avenue"
+    },
+    "w638573251": {
+      "address": "3795 Frow Avenue"
+    },
+    "w638900611": {
+      "address": "6020 Bird Road"
+    },
+    "w638900635": {
+      "address": "6080 Southwest 40th Street"
+    },
+    "w638900801": {
+      "address": "6030 Bird Road"
+    },
+    "w638901391": {
+      "address": "6000 Bird Road"
+    },
+    "w638902834": {
+      "address": "5710 Southwest 41st Street"
+    },
+    "w639191126": {
+      "address": "6402 Southwest 41st Street"
+    },
+    "w639193359": {
+      "address": "6050 Red Road"
+    },
+    "w639193791": {
+      "address": "6141 Southwest 64th Street"
+    },
+    "w639821586": {
+      "address": "6419 Bird Road"
+    },
+    "w639822027": {
+      "address": "6321 Southwest 40th Street"
+    },
+    "w639823113": {
+      "address": "6521 Southwest 40th Street"
+    },
+    "w639823682": {
+      "address": "6455 Bird Road"
+    },
+    "w639823779": {
+      "address": "6291 Bird Road"
+    },
+    "w639823863": {
+      "address": "6395 Southwest 40th Street"
+    },
+    "w639828676": {
+      "address": "6400 Southwest 24th Street"
+    },
+    "w639829409": {
+      "address": "6498 Southwest 24th Street"
+    },
+    "w643426776": {
+      "address": "6431 Coral Way"
+    },
+    "w643427599": {
+      "address": "6507 Southwest 24th Street"
+    },
+    "w643428770": {
+      "address": "6517 Southwest 24th Street"
+    },
+    "w645647140": {
+      "address": "36 Oviedo Avenue"
+    },
+    "w645647151": {
+      "address": "3700 West Flagler Street"
+    },
+    "w645647717": {
+      "address": "760 Ponce de Leon Boulevard"
+    },
+    "w645648119": {
+      "address": "305 Southwest 43rd Avenue"
+    },
+    "w646363445": {
+      "address": "4139 Southwest 13th Terrace"
+    },
+    "w646363920": {
+      "address": "1560 South Le Jeune Road"
+    },
+    "w646593655": {
+      "address": "2710 Southwest 23rd Street"
+    },
+    "w646850688": {
+      "address": "2710 Southwest 37th Avenue"
+    },
+    "w646850711": {
+      "address": "2700 Southwest 37th Avenue"
+    },
+    "w646850732": {
+      "address": "3060 Southwest 37th Court"
+    },
+    "w646850794": {
+      "address": "2966 Southwest 27th Lane"
+    },
+    "w646851135": {
+      "address": "2650 Southwest 27th Avenue"
+    },
+    "w646851303": {
+      "address": "2720 Southwest 37th Avenue"
+    },
+    "w646862551": {
+      "address": "2929 Southwest 21st Terrace"
+    },
+    "w646890187": {
+      "address": "2482 Southwest 27th Terrace"
+    },
+    "w646891153": {
+      "address": "2915 Southwest 27th Avenue"
+    },
+    "w646891197": {
+      "address": "2398 South Dixie Highway"
+    },
+    "w646891212": {
+      "address": "2380 South Dixie Highway"
+    },
+    "w647414512": {
+      "address": "3098 Southwest 14th Street"
+    },
+    "w647414690": {
+      "address": "3087 Southwest 15th Street"
+    },
+    "w647422348": {
+      "address": "1835 Southwest 27th Avenue"
+    },
+    "w647764034": {
+      "address": "1241 Southwest 27th Avenue"
+    },
+    "w647764066": {
+      "address": "2600 Southwest 10th Street"
+    },
+    "w744214925": {
+      "address": "50 Minorca Avenue"
+    },
+    "w790508627": {
+      "address": "6748 Southwest 40th Street",
+      "hours": "24/7"
+    },
+    "w797984760": {
+      "address": "6290 Southwest 8th Street"
+    },
+    "w807390258": {
+      "address": "2880 Southwest 28th Lane"
+    },
+    "w815965094": {
+      "address": "718 Valencia Avenue"
+    },
+    "w836141224": {
+      "address": "2151 Salzedo Street",
+      "hours": "24/7"
+    },
+    "w836155956": {
+      "address": "2500 Ponce de Leon Boulevard"
+    },
+    "w902157870": {
+      "address": "315 Palermo Avenue"
+    },
+    "w902157871": {
+      "address": "329 Palermo Avenue"
+    },
+    "w902157872": {
+      "address": "333 Palermo Avenue"
+    },
+    "w902157873": {
+      "address": "337 Palermo Avenue"
+    },
+    "w902157874": {
+      "address": "345 Palermo Avenue"
+    },
+    "w902157875": {
+      "address": "355 Palermo Avenue"
+    },
+    "w913967276": {
+      "hours": "Mo-Sa 08:00-22:00; Su 09:00-21:00"
+    },
+    "w914009691": {
+      "address": "201 Northwest 37th Avenue"
+    },
+    "w916266981": {
+      "address": "2649 South Bayshore Drive"
+    },
+    "w918546296": {
+      "address": "2889 McFarlane Road"
+    },
+    "w936323302": {
+      "address": "180 Aragon Avenue"
+    },
+    "w942645250": {
+      "address": "1307 Stanford Drive"
+    },
+    "w94907544": {
+      "address": "2990 South Bayshore Drive",
+      "hours": "Tu-We 16:00-22:00;Th-Su 11:00-22:00"
+    },
+    "w94907568": {
+      "address": "2640 South Bayshore Drive"
+    },
+    "w955804179": {
+      "address": "5100 Brunson Drive"
+    },
+    "w955804679": {
+      "address": "5401 Ponce de Leon Boulevard"
+    },
+    "w965853770": {
+      "address": "5851 San Amaro Drive"
+    },
+    "w967475915": {
+      "address": "1224 Dickenson Drive"
+    },
+    "w972089559": {
+      "address": "2988 McFarlane Road"
+    },
+    "w988780334": {
+      "address": "1310 Campo Sano Avenue"
+    }
+  }
+}

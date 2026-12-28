@@ -1,0 +1,47 @@
+{
+ "id": "w1062376777",
+ "name": "Kop Corner",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 3.2,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/1062376777"
+ ],
+ "notes": "One part of Hillsborough Stadium, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4117352,
+     -1.499579
+    ],
+    [
+     53.4116659,
+     -1.4996346
+    ],
+    [
+     53.4116018,
+     -1.4992266
+    ],
+    [
+     53.4117086,
+     -1.4993445
+    ],
+    [
+     53.4116683,
+     -1.4993841
+    ]
+   ],
+   "top": 3.3,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#aeb1b0"
+  }
+ ]
+}

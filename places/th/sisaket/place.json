@@ -1,0 +1,116 @@
+{
+  "id": "th/sisaket",
+  "name": "Sisaket",
+  "region": "Sisaket Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "四色菊",
+      "region": "四色菊府"
+    },
+    "fr": {
+      "name": "Si Sa Ket",
+      "region": "Sisaket"
+    },
+    "ja": {
+      "name": "シーサケート",
+      "region": "シーサケート県"
+    },
+    "th": {
+      "name": "ศรีสะเกษ",
+      "region": "จังหวัดศรีสะเกษ"
+    },
+    "de": {
+      "name": "Si Sa Ket",
+      "region": "Si Sa Ket"
+    }
+  },
+  "kind": "city",
+  "center": [
+    15.1049,
+    104.3285
+  ],
+  "reach": 1700,
+  "elevation": 128.3,
+  "population": 42193,
+  "populationSource": "https://www.openstreetmap.org/relation/17770690",
+  "qualifies": "Sisaket has about 42,193 people.",
+  "osm": "relation/17770690",
+  "wikidata": "Q1207432",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 6372,
+    "drawn": 10904,
+    "recorded": 55,
+    "floors": 4,
+    "guessed": 10845,
+    "sections": 15,
+    "bridges": 2,
+    "trees": 33022,
+    "mappedTrees": 290,
+    "canopy": 32732
+  },
+  "relief": 13,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      15.1175,
+      104.3286
+    ],
+    "facing": 10,
+    "distance": 190,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      15.11797,
+      104.32836
+    ],
+    "facing": 125,
+    "rise": 0
+  },
+  "landmarks": [
+    {"id":"w394399757","name":"Wat Maha Phuttharam","wikidata":"Q16004234","names":{"th":"วัดมหาพุทธาราม"}},
+    {"id":"n5428300948","name":"Sisaket City Pillar Shrine","wikidata":"Q16140372","names":{"th":"ศาลหลักเมืองศรีสะเกษ"}},
+    {"id":"w560273583","name":"Sisaket railway station","wikidata":"Q6633377","names":{"fr":"Sisaket","ja":"シーサケート駅","hi":"सी सा केत रेलवे स्टेशन","th":"สถานีรถไฟศรีสะเกษ"}},
+    {"id":"w1126003302","name":"Khun Amphai Building","wikidata":"Q13023913","names":{"th":"อาคารขุนอำไพพาณิชย์"}},
+    {"id":"w176281383","name":"Sisaket Aquarium","names":{"th":"ศูนย์แสดงพันธุ์สัตว์น้ำศรีสะเกษ"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

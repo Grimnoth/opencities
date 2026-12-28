@@ -53,13 +53,16 @@ test("one wrong height is taken out, and a real hill stays", () => {
 });
 
 test("where the scan holds every tree, none are made up for a wood, and none stand on a railway", () => {
-  const at = ([lat, lon]) => ({ lat, lon }), build = ([lat, lon]) => {
+  const at = ([lat, lon]) => ({ lat, lon }), build = ([lat, lon], more) => {
     const wood = { type: "way", id: 1, tags: { natural: "wood" }, geometry: [[lat, lon], [lat, lon + 0.004], [lat + 0.003, lon + 0.004], [lat + 0.003, lon], [lat, lon]].map(at) };
     const rail = { type: "way", id: 2, tags: { railway: "rail" }, geometry: [[lat - 0.002, lon - 0.004], [lat - 0.002, lon + 0.004]].map(at) };
-    return buildScene({ center: [lat, lon], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground: [wood, rail] }, planted: [-0.002, -0.004].map((d) => ({ lat: lat + d, lon, tall: 8, scanned: true })) }).counts.trees;
+    return buildScene({ center: [lat, lon], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground: [wood, rail] }, planted: [-0.002, -0.004].map((d) => ({ lat: lat + d, lon, tall: 8, scanned: true })), ...more }).counts.trees;
   };
   assert.equal(build([55.95, -3.19]), 1);
   assert.ok(build([0, 0]) > 100);
+  // The same on a wide map, which knows where people look from.
+  assert.equal(build([55.95, -3.19], { looked: [[55.95, -3.19]] }), 1);
+  assert.ok(build([0, 0], { looked: [[0, 0]] }) > 50);
 });
 
 test("in Scotland a measured roof is lower where its slopes would run into each other, and elsewhere it stays as measured", () => {

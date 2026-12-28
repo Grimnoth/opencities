@@ -28,9 +28,12 @@ export function driveOf(world: World, ride?: RideName) {
   const spot = { x: 0, y: 0, z: 0 };
   /** Moves the whole length of the car out of any wall. Returns false when there is no room. */
   const settle = (at: Spot, heading: number) => {
+    let ends = ENDS;
     for (let round = 0; round < 4; round++) {
       let free = true;
-      for (const o of ENDS) {
+      // A car can land astride a fence. Push at shorter intervals so the two ends agree on a side.
+      if (round === 2 && !cycling && world.near(at.x, at.z, 3).some((s) => s.site)) ends = [ENDS[0], ENDS[0] / 2, 0, ENDS[2] / 2, ENDS[2]];
+      for (const o of ends) {
         const x = at.x + Math.sin(heading) * o, z = at.z + Math.cos(heading) * o;
         Object.assign(spot, { x, y: at.y, z });
         if (!world.push(spot, WIDE, TALL)) continue;

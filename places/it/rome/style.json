@@ -1,0 +1,10 @@
+{
+  "about": "Ocher, apricot and faded red plaster with pale travertine, under clay tiles and light roof terraces.",
+  "walls": ["#d9b383", "#cf9f72", "#e0c9a0", "#c58d6b", "#e3d6bd", "#d4bd97"],
+  "roofs": ["#b9a893", "#a99a87", "#c6b8a4"],
+  "ground": "#ada390",
+  "road": "#646260",
+  "green": "#5f763f",
+  "tiles": ["#b0704f", "#a5654a", "#b97d5c", "#98614a"],
+  "glass": 0.12
+}

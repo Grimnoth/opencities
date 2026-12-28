@@ -1,0 +1,259 @@
+{
+  "id": "us/orlando",
+  "name": "Orlando",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "奥兰多",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Orlando",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "オーランド",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Orlando",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "올랜도",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Orlando",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Orlando",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Орландо",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "אורלנדו",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "أورلاندو",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Orlando",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Orlando",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "ออร์แลนโด",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.542,
+    -81.38
+  ],
+  "reach": 3600,
+  "population": 307573,
+  "populationSource": "https://www.openstreetmap.org/relation/1128379",
+  "qualifies": "Orlando has about 307,573 people.",
+  "osm": "relation/1128379",
+  "wikidata": "Q49233",
+  "style": "city",
+  "maintainers": [
+    "unbowedgod"
+  ],
+  "photos": [
+    720,
+    1656,
+    3780
+  ],
+  "most": 30000,
+  "counts": {
+    "mapped": 24534,
+    "drawn": 24534,
+    "recorded": 168,
+    "floors": 68,
+    "guessed": 24298,
+    "sections": 603,
+    "bridges": 500,
+    "trees": 89046,
+    "mappedTrees": 713,
+    "canopy": 14626,
+    "measured": 24363,
+    "notMeasured": 180
+  },
+  "relief": 12,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "landmarks": [
+    {
+      "id": "w47026386",
+      "name": "Orange County Regional History Center",
+      "wikidata": "Q7099581",
+      "names": {}
+    },
+    {
+      "id": "w47027012",
+      "name": "Church Street Station",
+      "wikidata": "Q5116717",
+      "names": {
+        "zh": "教堂街站",
+        "es": "Estación de Church Street",
+        "fr": "Church Street",
+        "ja": "チャーチ・ストリート駅",
+        "hi": "चर्च स्ट्रीट स्टेशन"
+      }
+    },
+    {
+      "id": "w78597354",
+      "name": "Bob Carr Theater",
+      "wikidata": "Q4932021",
+      "names": {}
+    },
+    {
+      "id": "w80591912",
+      "name": "Dr. Phillips House",
+      "wikidata": "Q5304313",
+      "names": {
+        "fr": "Dr. P. Phillips House"
+      }
+    },
+    {
+      "id": "r19096304",
+      "name": "Saint James Cathedral",
+      "wikidata": "Q7588438",
+      "names": {
+        "es": "Catedral de Santiago",
+        "id": "Katedral Orlando"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      28.54307797,
+      -81.37744353
+    ],
+    "distance": 1590,
+    "facing": 244,
+    "rise": 0.43,
+    "lookUp": 36
+  },
+  "walk": {
+    "at": [
+      28.54299504,
+      -81.37824314
+    ],
+    "facing": 68.5
+  },
+  "photoSpots": {
+    "near": [
+      28.54209,
+      -81.37755
+    ]
+  },
+  "private": [
+    "w1068590348",
+    "w1068590796",
+    "w1130285739",
+    "w1177617529",
+    "w1177625277",
+    "w1177625278",
+    "w1177625280",
+    "w1177625281",
+    "w1177625446",
+    "w1177625447",
+    "w424550406",
+    "w586148984",
+    "w810276630",
+    "w810276632",
+    "w810276633",
+    "w810276634",
+    "w810276636",
+    "w828963872",
+    "w829589231",
+    "w829589233",
+    "w829589234",
+    "w829589235",
+    "w829589239",
+    "w829589240",
+    "w829589241",
+    "w829903226",
+    "w846186179",
+    "w846186180",
+    "w846186181",
+    "w846186186",
+    "w846186187",
+    "w846186190",
+    "w921534877",
+    "w921537573",
+    "w921883169",
+    "w921883170",
+    "w934394883",
+    "w946962355",
+    "w947057064",
+    "w961117865",
+    "w961119361"
+  ]
+}

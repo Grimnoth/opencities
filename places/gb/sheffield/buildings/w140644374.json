@@ -1,0 +1,68 @@
+{
+ "id": "w140644374",
+ "name": "Blades Enterprise Centre",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 25.4,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/140644374"
+ ],
+ "notes": "One part of Bramall Lane, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.370644,
+     -1.4721694
+    ],
+    [
+     53.3706821,
+     -1.4718582
+    ],
+    [
+     53.3709408,
+     -1.4719471
+    ],
+    [
+     53.3709027,
+     -1.4722583
+    ]
+   ],
+   "top": 22.2,
+   "windows": "separate",
+   "wall": "#d3d3cf",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.3707356,
+     -1.4720057
+    ],
+    [
+     53.3707471,
+     -1.4719113
+    ],
+    [
+     53.3709275,
+     -1.4719733
+    ],
+    [
+     53.370916,
+     -1.4720677
+    ]
+   ],
+   "base": 22.2,
+   "top": 24.7,
+   "windows": "none",
+   "wall": "#d3d3cf",
+   "roofColor": "#aeb1b0"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-28","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n4586831989","name":"บ้านเหนือน้ำ","kind":"restaurant","at":[14.02494,100.53662]},
+{"id":"n5729563921","name":"Budsaban chicken","kind":"restaurant","at":[14.02447,100.53889]},
+{"id":"n8333768134","name":"Deeco Cafe'","kind":"cafe","at":[14.00925,100.52172],"address":"70/16 307","website":"https://deeco-cafe.business.site/","hours":"Mo-Su 07:00-18:00"},
+{"id":"n891272636","name":"ตลาดชายน้ำจังหวัดปทุมธานี","kind":"convenience","at":[14.01855,100.5349]},
+{"id":"n954641558","name":"7-Eleven","kind":"convenience","at":[14.03033,100.53176]},
+{"id":"n954641588","name":"Cafe Amazon","kind":"cafe","at":[14.03046,100.53177]},
+{"id":"n9608347117","name":"ปิ่นโตนามีตาล","kind":"restaurant","at":[14.02052,100.54459]},
+{"id":"w220646002","name":"Lotus's","kind":"supermarket","at":[14.02043,100.52633]},
+{"id":"w544340087","name":"Makro","kind":"wholesale","at":[14.03103,100.52341]},
+{"id":"w544540116","name":"Big C Pathum Thani\t-บิ๊กซี ปทุมธานี","kind":"mall","at":[14.0053,100.51935]}
+]}

@@ -1,0 +1,93 @@
+{
+ "id": "w203474462",
+ "name": "Giotto Tower",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 39.2,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/203474462"
+ ],
+ "notes": "Heights and the shape of the upper floors come from the laser scan of December 2019. Colors and windows are estimated. The map says 26 m, but the laser found the top 39 m above the street.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.7924456,
+     -1.5529045
+    ],
+    [
+     53.7924973,
+     -1.5528843
+    ],
+    [
+     53.7925104,
+     -1.5529807
+    ],
+    [
+     53.7924587,
+     -1.5530008
+    ]
+   ],
+   "top": 36.6,
+   "wall": "#a9563c",
+   "roofColor": "#8d8b86",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.7924424,
+     -1.5529011
+    ],
+    [
+     53.7924993,
+     -1.5528789
+    ],
+    [
+     53.7925136,
+     -1.5529841
+    ],
+    [
+     53.7924567,
+     -1.5530063
+    ]
+   ],
+   "base": 36.6,
+   "top": 38.3,
+   "wall": "#c98a5e",
+   "roofColor": "#8d8b86",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.7924564,
+     -1.5529159
+    ],
+    [
+     53.7924905,
+     -1.5529026
+    ],
+    [
+     53.7924996,
+     -1.5529693
+    ],
+    [
+     53.7924655,
+     -1.5529826
+    ]
+   ],
+   "base": 38.3,
+   "top": 39.2,
+   "wall": "#a9563c",
+   "roofColor": "#8d8b86",
+   "windows": "none"
+  }
+ ]
+}

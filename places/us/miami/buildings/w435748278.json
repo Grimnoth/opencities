@@ -1,0 +1,36 @@
+{
+  "id": "w435748278",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/435748278/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR shows 3 to 5 m flat roof on the north half and an overhanging 17 to 22 m tree on the south half of this 57 square meter one-story structure. Estimated height and colors. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7751209,
+          -80.2123047
+        ],
+        [
+          25.7751192,
+          -80.2123835
+        ],
+        [
+          25.7753756,
+          -80.2123902
+        ],
+        [
+          25.7753773,
+          -80.2123114
+        ]
+      ],
+      "top": 4.5,
+      "wall": "#d8d2c6",
+      "roofColor": "#9c9b97",
+      "windows": "none"
+    }
+  ]
+}

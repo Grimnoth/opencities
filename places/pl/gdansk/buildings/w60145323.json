@@ -1,0 +1,126 @@
+{
+  "id": "w60145323",
+  "name": "Baszta Jacek",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 36,
+      "source": "https://pl.wikipedia.org/wiki/Baszta_Jacek",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/60145323",
+    "https://commons.wikimedia.org/wiki/File:Baszta_Jacek_Gda%C5%84sk.JPG",
+    "https://pl.wikipedia.org/wiki/Baszta_Jacek"
+  ],
+  "notes": "Wikipedia gives 36 m with the weathervane, and walls of the shaft 22 m high. The eight-sided outline is from OpenStreetMap. The overhanging top floor from 22 to 26.5 m, the roof's height and the colors are estimated from the photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          54.3528334,
+          18.6513062
+        ],
+        [
+          54.3528095,
+          18.6512694
+        ],
+        [
+          54.3528081,
+          18.6512146
+        ],
+        [
+          54.3528296,
+          18.6511739
+        ],
+        [
+          54.3528613,
+          18.6511715
+        ],
+        [
+          54.3528852,
+          18.6512086
+        ],
+        [
+          54.3528866,
+          18.6512625
+        ],
+        [
+          54.3528653,
+          18.6513035
+        ]
+      ],
+      "top": 22,
+      "wall": "#7a4b3a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          54.3528324,
+          18.6513109
+        ],
+        [
+          54.3528068,
+          18.6512715
+        ],
+        [
+          54.3528054,
+          18.6512129
+        ],
+        [
+          54.3528284,
+          18.6511694
+        ],
+        [
+          54.3528623,
+          18.6511668
+        ],
+        [
+          54.3528878,
+          18.6512065
+        ],
+        [
+          54.3528893,
+          18.6512642
+        ],
+        [
+          54.3528666,
+          18.651308
+        ]
+      ],
+      "base": 22,
+      "top": 34.5,
+      "roof": "pointed",
+      "roofHeight": 8,
+      "wall": "#7a4b3a",
+      "roofColor": "#b4553d",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          54.3528465,
+          18.6512372
+        ],
+        [
+          54.3528465,
+          18.6512403
+        ],
+        [
+          54.3528483,
+          18.6512403
+        ],
+        [
+          54.3528483,
+          18.6512372
+        ]
+      ],
+      "base": 34.5,
+      "top": 36,
+      "wall": "#3c3f41",
+      "windows": "none"
+    }
+  ]
+}

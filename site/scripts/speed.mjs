@@ -2,13 +2,34 @@
 //   node site/scripts/speed.mjs fr/paris gb/london      as a phone with a slow processor
 //   SLOW=1 node site/scripts/speed.mjs fr/paris         and on a phone connection, 9 megabits a second
 //   DESKTOP=1 node site/scripts/speed.mjs fr/paris      as this computer
+//   FIRST=1 node site/scripts/speed.mjs fr/paris        as someone's first visit, when the graphics chip knows none of the shaders yet
+//   SIZES=out.json node site/scripts/speed.mjs fr/paris  writes only the numbers to a file, on a computer without a graphics card. sizes.mjs uses it
 // One page at a time, so the numbers are fair. Compare two versions on the same computer, never two computers.
+import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 /** What a place may take, as a phone sees it. Times depend on the computer, so these allow for one a little slower than ours. */
 const MOST = { "opens ms": 2000, "longest freeze ms": 200, "shapes MB": 250, "page MB": 150, "data to open MB": 2.5 };
 const site = process.env.SITE ?? "http://localhost:3517", desktop = Boolean(process.env.DESKTOP), rows = [];
-const browser = await chromium.launch({ channel: process.env.CHANNEL, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist", "--enable-precise-memory-info", "--js-flags=--expose-gc"] });
+/** The page loads the engine that `prepare-data` built. After switching versions it is still the old one, and "before" and "after" would measure the same code. */
+const source = new URL("../../packages/opencities/src/", import.meta.url), built = new URL("../public/opencities.js", import.meta.url);
+if (/\/\/(localhost|127\.0\.0\.1)\b/.test(site) && existsSync(built)) {
+  const newest = Math.max(...readdirSync(source, { recursive: true }).map((f) => statSync(new URL(f, source)).mtimeMs));
+  if (newest > statSync(built).mtimeMs) console.warn("⚠ The built engine is older than the source, so this measures the old one. Run `npm run prepare-data -w site` first.");
+}
+/** A computer remembers every shader it has prepared, also for a new browser. This puts a number into each one that nobody used before, without changing what it draws. It notes what kind each shader is when the page makes it: asking the graphics chip later would stop the page until the chip is free, and that wait isn't the site's. */
+function newShaders(n) {
+  const GL = WebGL2RenderingContext.prototype, old = GL.shaderSource, make = GL.createShader, kinds = new WeakMap();
+  GL.createShader = function (kind) { const shader = make.call(this, kind); if (shader) kinds.set(shader, kind); return shader; };
+  window.newShaders = 0;
+  GL.shaderSource = function (shader, code) {
+    const line = kinds.get(shader) === this.FRAGMENT_SHADER ? `if (gl_FragCoord.x < -${n}.0) return;` : `if (gl_VertexID < -${n}) return;`;
+    const next = code.replace(/void\s+main\s*\(\s*(void)?\s*\)\s*\{/, (start) => `${start} ${line}`);
+    if (next !== code) window.newShaders++;
+    return old.call(this, shader, next);
+  };
+}
+const browser = await chromium.launch({ channel: process.env.CHANNEL, args: [...(process.env.SIZES ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--disable-dev-shm-usage"] : ["--use-angle=metal", "--enable-gpu"]), "--ignore-gpu-blocklist", "--enable-precise-memory-info", "--js-flags=--expose-gc"] });
 for (const place of process.argv.slice(2)) {
   const context = await browser.newContext(desktop ? { viewport: { width: 1200, height: 750 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage(), wire = await context.newCDPSession(page), names = new Map();
@@ -17,6 +38,7 @@ for (const place of process.argv.slice(2)) {
   await wire.send("Network.enable");
   wire.on("Network.responseReceived", (e) => names.set(e.requestId, e.response.url));
   wire.on("Network.loadingFinished", (e) => { if (/\/places\/.*\.json/.test(names.get(e.requestId) ?? "") && !names.get(e.requestId).endsWith("index.json")) bytes += e.encodedDataLength; });
+  if (process.env.FIRST) await page.addInitScript(newShaders, 1000 + Math.floor(Math.random() * 9e6));
   await page.addInitScript(() => {
     const m = (window.measured = { buffers: 0, triangles: 0, draws: 0, tasks: [] }), GL = WebGL2RenderingContext.prototype, sizes = new WeakMap(), bound = {};
     new PerformanceObserver((l) => l.getEntries().forEach((e) => m.tasks.push([e.startTime, e.duration]))).observe({ type: "longtask", buffered: true });
@@ -57,6 +79,7 @@ for (const place of process.argv.slice(2)) {
 }
 await browser.close();
 console.table(rows);
+if (process.env.SIZES) { writeFileSync(process.env.SIZES, JSON.stringify(rows)); process.exit(); }
 if (!desktop && !process.env.SLOW) for (const r of rows) {
   const over = Object.entries(MOST).filter(([k, most]) => r[k] > most);
   console.log(over.length ? `✗ ${r.place} is over the limit: ${over.map(([k, most]) => `${k} ${r[k]}, at most ${most}`).join("; ")}` : `✓ ${r.place} is within every limit`);

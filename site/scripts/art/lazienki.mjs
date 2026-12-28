@@ -8,6 +8,7 @@ import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs
 import { lightShape, packNear, sheetOf, soup } from "../../../packages/opencities/src/builder/detail.mjs";
 import { surfaceOf } from "../../../packages/opencities/src/builder/glb.mjs";
 import { addToScene, saveModel } from "../../../packages/opencities/src/builder/landmark.mjs";
+import { groundOf } from "../../../packages/opencities/src/engine/hills.ts";
 import { masonry } from "./masonry.mjs";
 import { ball, clamp, egg, join, mesh, mix, rod, step } from "./sculpt.mjs";
 
@@ -23,14 +24,11 @@ const turning = (r) => r.reduce((n, [x, y], i) => { const [a, b] = r[(i + 1) % r
 const middle = (r) => [0, 1].map((k) => r.reduce((n, p) => n + p[k], 0) / r.length);
 const inRing = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = [r[i], r[j]]; if (a[1] > y !== b[1] > y && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
 
-// The ground as the viewer draws it: two triangles in every cell.
+// The ground as the viewer draws it: two triangles in every cell, and in every finer square.
 const { half, across } = hills, up = new Float32Array(hills.steps.length), cell = (2 * half) / (across - 1);
 hills.steps.reduce((s, v, i) => { up[i] = (s + v) / 10; return s + v; }, 0);
 const smooth = groundFrom(hills);
-function ground(x, y) {
-  const c = (x + half) / cell, r = (half - y) / cell, i = floor(c), j = floor(r), u = c - i, v = r - j, k = j * across + i, [a, b, d, e] = [up[k], up[k + 1], up[k + across], up[k + across + 1]];
-  return u + v <= 1 ? a + (b - a) * u + (d - a) * v : e + (d - e) * (1 - u) + (b - e) * (1 - v);
-}
+const viewed = groundOf(hills), ground = (x, y) => viewed(x, -y);
 
 /** Which way the ground faces, blended across cells so that lawns and ponds show no seams. Takes [east, height, south]. */
 function slope([x, , z]) { const e = (ground(x - cell, -z) - ground(x + cell, -z)) / (2 * cell), n = (ground(x, -z - cell) - ground(x, -z + cell)) / (2 * cell), l = hypot(e, 1, n); return [e / l, 1 / l, -n / l]; }

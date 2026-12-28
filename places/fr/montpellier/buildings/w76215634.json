@@ -1,0 +1,91 @@
+{
+ "id": "w76215634",
+ "name": "CNRS Bâtiment B",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 6.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6387506, 3.8649783],
+    [43.6386563, 3.8649845],
+    [43.6386563, 3.8649473],
+    [43.6386653, 3.8649473],
+    [43.6386608, 3.8648356],
+    [43.638571, 3.8648418],
+    [43.6385755, 3.8649349],
+    [43.6385171, 3.8649411],
+    [43.6385216, 3.8650279],
+    [43.6386294, 3.8650217],
+    [43.6386338, 3.8650961],
+    [43.6386024, 3.8651023],
+    [43.6386114, 3.8652512],
+    [43.6386877, 3.865245],
+    [43.6386833, 3.865152],
+    [43.6387551, 3.8651458]
+   ],
+   "top": 2.9,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6387548, 3.865146],
+    [43.6387475, 3.864985],
+    [43.6386227, 3.8649959],
+    [43.6386301, 3.8651568]
+   ],
+   "top": 6.5,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6386227, 3.8649959],
+    [43.6386541, 3.8649931],
+    [43.6386528, 3.864965],
+    [43.6386649, 3.8649639],
+    [43.6386591, 3.8648374],
+    [43.6385634, 3.8648457],
+    [43.6385723, 3.8650251],
+    [43.6386239, 3.8650206]
+   ],
+   "top": 3.3,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6386794, 3.8651525],
+    [43.6386301, 3.8651568],
+    [43.6386283, 3.8651177],
+    [43.6385915, 3.8651209],
+    [43.6385989, 3.8652833],
+    [43.6386851, 3.8652758]
+   ],
+   "top": 3.9,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6385727, 3.865033],
+    [43.6385678, 3.8649258],
+    [43.6385048, 3.8649313],
+    [43.6385097, 3.8650385]
+   ],
+   "top": 3.7,
+   "wall": "#d8d9d6",
+   "windows": "separate"
+  }
+ ]
+}

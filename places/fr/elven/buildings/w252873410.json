@@ -1,0 +1,13 @@
+{
+ "id": "w252873410",
+ "name": "Église Saint-Alban",
+ "by": "gjv9bdy422-prog",
+ "facts": {
+  "height": {
+   "value": 53,
+   "source": "https://www.cirkwi.com/fr/point-interet/238316-elven-eglise-saint-alban",
+   "checked": "2026-12-26"
+  }
+ },
+ "notes": "IGN's surface model reads 36 m at the foot of the spire and misses its thin top, so the height is the published one."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "w759155480",
+  "name": "Plac Konesera 2, Koneser",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 8.5,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/759155480",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1465_gml.zip",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "The building is newer than the 3D model, so its flat roofs come from the laser grid.  Roof planes come from the survey office's LoD2 model, chimneys and heights from its laser grid, and the plan from OpenStreetMap. Windows, ornament and colors are estimated from photos, and walls that face the yard have typical windows.",
+  "sections": [
+    {"outline": [[52.2551343, 21.0459289], [52.2549886, 21.0459935], [52.2549211, 21.0459366], [52.2549183, 21.0459209], [52.2551861, 21.045807], [52.255268, 21.0463002], [52.2552016, 21.0463285]], "top": 8.53, "windows": "separate", "wall": "#a9604a", "roofColor": "#8f9395"}
+  ]
+}

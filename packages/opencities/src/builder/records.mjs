@@ -8,11 +8,14 @@ import { boxOf, inside, METERS, middle } from "./geo.mjs";
 export const CITIES = (await Promise.all(readdirSync(new URL("./cities/", import.meta.url)).filter((f) => f.endsWith(".mjs")).sort().map((f) => import(new URL(`./cities/${f}`, import.meta.url))))).map((m) => m.default);
 const cityAt = ([lat, lon]) => CITIES.find(({ box: [s, w, n, e] }) => lat > s && lat < n && lon > w && lon < e);
 
+/** Whether the city's list holds far more trees than a map can draw, so a share of them is picked that stands evenly. */
+export const spreadsTrees = (center) => Boolean(cityAt(center)?.trees?.spread);
+
 /** The city's own list of trees inside a box, or null if it doesn't publish one we know of. One that is `whole` has every tree, so none are added in woods and parks. One that is `measured` holds every treetop in the built-up land, so typical trees only fill the woods beyond it. */
-export async function cityTrees(center, box, shapesOnly = false) {
+export async function cityTrees(center, box, shapesOnly = false, say) {
   const trees = cityAt(center)?.trees;
   if (!trees || (shapesOnly && trees.positionsOnly)) return null;
-  return { list: await trees.read(box), source: trees.source, shapeSource: trees.shapeSource, whole: Boolean(trees.whole), measured: Boolean(trees.measured) };
+  return { list: await trees.read(box, say), source: trees.source, shapeSource: trees.shapeSource, whole: Boolean(trees.whole), neat: Boolean(trees.neat), treeless: trees.treeless ?? [], measured: Boolean(trees.measured) };
 }
 
 /** A survey that names trees already on the map, without planting new ones. */
@@ -33,8 +36,22 @@ export const groundStep = (center) => cityAt(center)?.step ?? null;
 /** Whether raised railways are drawn as well as raised roads. */
 export const raisesRails = (center) => Boolean(cityAt(center)?.rails);
 
+/** Where this city's ground is drawn finer, such as between quay walls, and what reads it. */
+export const finerIn = (center) => cityAt(center)?.finer ?? null;
+
+/** Whether tall trees lean over this city's homes, and its scan doesn't tell them from roofs. */
+export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
+
+/** How many of the trees at a spot are palms, from 0 to 1, for trees whose species nobody recorded. */
+export const palmsIn = (center) => cityAt(center)?.palms ?? null;
+
 /** The streets whose shops stand back under the floors above them. */
 export const arcadesIn = (center) => cityAt(center)?.arcades ?? [];
+/** Whether lawns that the map draws as a relation, with gaps for roads and buildings, are read too. */
+export const lawnsIn = (center) => Boolean(cityAt(center)?.lawns);
+
+/** Dry docks that stay full of water, such as one with a museum ship in it, by map id. */
+export const floodedIn = (center) => cityAt(center)?.flooded ?? [];
 
 /** Local roof estimates for buildings without detailed sections. */
 export const typicalRoofIn = (center) => cityAt(center)?.typicalRoof;
@@ -47,6 +64,22 @@ export function surfacePassages(center, ways) {
     delete way.tags.layer;
   }
 }
+
+/** The sizes of a sharper photo of the middle of this city, for computers and phones, in pixels. */
+export const closerPhotoIn = (center) => cityAt(center)?.closerPhoto ?? null;
+
+/** Footbridges whose line somebody measured, as [lat, lon, height], in place of the map's. They are 3 m wide. */
+export function measuredPaths(center, ways) {
+  const lines = cityAt(center)?.footbridges;
+  if (lines) for (const way of ways) if (lines[way.id] && way.type === "way") {
+    way.geometry = lines[way.id].map(([lat, lon]) => ({ lat, lon }));
+    way.tags = { ...way.tags, across: 3 };
+    delete way.nodes;
+  }
+}
+
+/** The same footbridges for `heightsAlong`, as if each were a model with a measured road. `low` is the map's zero above the sea. */
+export const pathsAlong = (center, low = 0) => Object.values(cityAt(center)?.footbridges ?? {}).map((l) => ({ road: { width: 4, ends: [l[0], l.at(-1)], along: l.map(([lat, lon, up]) => [lat, lon, up - low]) } }));
 
 /** Stadiums with a roof that the map doesn't mention, by map id. */
 export const roofedIn = (center) => cityAt(center)?.roofed ?? [];
@@ -67,6 +100,13 @@ export const stonesIn = (center) => cityAt(center)?.stones ?? null;
 
 /** A canopy survey estimates crowns rather than locating individual trunks. */
 export const treePlacementIn = (center) => cityAt(center)?.trees?.place;
+
+
+/** How many floors a building has, by map id, where the map's own height is plainly a mistake. Null means that nobody knows, so it gets the usual height for its size. */
+export const trueFloorsIn = (center) => cityAt(center)?.trueFloors ?? {};
+
+/** Whether a building without a height is compared only with its own kind, as `towers` in `LOCAL` does for a whole country. */
+export const comparesKinds = (center) => Boolean(cityAt(center)?.towers);
 
 /** The satellite picture that shows how green a city without open aerial photos is, or undefined. */
 export const greeneryIn = (center) => cityAt(center)?.greenery;
@@ -94,8 +134,22 @@ export const settles = (center) => cityAt(center)?.settle ?? null;
 /** Whether this city's hills are kept although they cover little of its map. */
 export const keepsHills = (center) => Boolean(cityAt(center)?.hilly);
 
+/** Whether nothing here lies below the sea, so the ground comes down to the water along the coast. */
+export const countsFromSea = (center) => Boolean(cityAt(center)?.fromSea);
+
+/** A lake whose identified shore continues beyond the city's map. */
+export const lakeShoreIn = (center) => cityAt(center)?.lakeShore;
+
+/** Heights of surveyed sections of elevated roads, by OpenStreetMap way. */
+export const roadSurveyIn = (center, projection, low) => cityAt(center)?.roadSurvey?.(projection, low);
+
 /** The bare ground's height, where a city publishes it. Satellite heights include the tops of tall buildings, which look like hills. */
 export async function cityGround(center, box, say, ways) { return (await cityAt(center)?.ground?.(box, say, ways)) ?? null; }
+/** Measured heights of the roads on a city's bridges, as an answer for a point in meters east and north, in meters above the map's zero. Undefined where nobody measured them. `low` is how high that zero is above the sea. The answer is told what height was expected there, which helps where a scan also shows roofs. */
+export async function cityBridges(center, box, p, low, say) {
+  const at = await cityAt(center)?.bridges?.(box, say);
+  return at && Object.assign((x, y, expected) => { const { lat, lon } = p.from([x * 2, y * 2]), up = at(lat, lon, expected + low); return up === null ? null : up - low; }, { sure: true });
+}
 
 /** Whom to credit for the bare ground, where that isn't already the source of the building heights. */
 export const groundCredit = (center) => cityAt(center)?.groundSource ?? null;
@@ -111,6 +165,8 @@ export const drawsPaths = (center) => Boolean(cityAt(center)?.paths);
 export const isFlat = (center) => Boolean(cityAt(center)?.flat);
 /** Whether tall buildings must be taken out of the world's ground heights here. A number is how tall they must be, in meters, for a city with ordinary houses on a real slope. */
 export const needsBare = (center) => cityAt(center)?.bare ?? false;
+/** Whether lakes must be levelled here, all but their islands, because steep shores in the world's ground heights reach into the water. */
+export const levelsLakes = (center) => Boolean(cityAt(center)?.levelLakes);
 
 const lineOf = (b) => (b.geometry ?? b.members?.filter((m) => m.role === "outer").flatMap((m) => m.geometry ?? []) ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
 
@@ -137,10 +193,10 @@ export function heightsFrom(outlines) {
   };
 }
 
-/** Looks up the measured roof of a building, where the survey has one of about the same size and height in the same spot. A roof over part of a building says nothing about the rest. */
+/** Looks up the measured roof of a building, where the survey has one of about the same size and height in the same spot. A roof over part of a building says nothing about the rest. Surveys whose roofs are a set of tags have `addRoofs` for them. */
 export function roofsFrom(outlines) {
   const CELL = 0.0005, grid = new Map(), key = ([x, y]) => Math.floor(x / CELL) * 1e6 + Math.floor(y / CELL);
-  for (const o of outlines) if (o.roof) { const q = { ...o, size: sizeOf(o.ring) }, k = key(middle(o.ring)); (grid.get(k) ?? grid.set(k, []).get(k)).push(q); }
+  for (const o of outlines) if (typeof o.roof === "string") { const q = { ...o, size: sizeOf(o.ring) }, k = key(middle(o.ring)); (grid.get(k) ?? grid.set(k, []).get(k)).push(q); }
   return (line, m) => {
     const c = middle(line), size = sizeOf(line);
     for (const dx of [0, -CELL, CELL]) for (const dy of [0, -CELL, CELL]) for (const q of grid.get(key([c[0] + dx, c[1] + dy])) ?? []) if (Math.abs(q.m - m) < 0.5 && size > q.size * 0.7 && size < q.size * 1.4 && inside(middle(q.ring), line)) return q;

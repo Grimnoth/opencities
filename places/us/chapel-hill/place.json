@@ -1,0 +1,145 @@
+{
+  "id": "us/chapel-hill",
+  "name": "Chapel Hill",
+  "region": "North Carolina",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Chapel Hill",
+      "region": "北卡罗来纳州"
+    },
+    "es": {
+      "name": "Chapel Hill",
+      "region": "Carolina del Norte"
+    },
+    "fr": {
+      "name": "Chapel Hill",
+      "region": "Caroline du Nord"
+    },
+    "ja": {
+      "name": "Chapel Hill",
+      "region": "ノースカロライナ州"
+    },
+    "de": {
+      "name": "Chapel Hill",
+      "region": "Nord-Carolina"
+    },
+    "pt": {
+      "name": "Chapel Hill",
+      "region": "Carolina do Norte"
+    },
+    "it": {
+      "name": "Chapel Hill",
+      "region": "Carolina del Nord"
+    },
+    "ko": {
+      "name": "Chapel Hill",
+      "region": "노스캐롤라이나"
+    },
+    "hi": {
+      "name": "Chapel Hill",
+      "region": "उत्तर केरोलाइना"
+    },
+    "pl": {
+      "name": "Chapel Hill",
+      "region": "Karolina Północna"
+    },
+    "ru": {
+      "name": "Chapel Hill",
+      "region": "Северная Каролина"
+    },
+    "he": {
+      "name": "Chapel Hill",
+      "region": "קרוליינה הצפונית"
+    },
+    "fi": {
+      "name": "Chapel Hill",
+      "region": "Pohjois-Carolina"
+    },
+    "ar": {
+      "name": "Chapel Hill",
+      "region": "كارولاينا الشمالية"
+    },
+    "id": {
+      "name": "Chapel Hill",
+      "region": "Carolina Utara"
+    },
+    "tr": {
+      "name": "Chapel Hill",
+      "region": "Kuzey Karolina"
+    },
+    "vi": {
+      "name": "Chapel Hill",
+      "region": "Bắc Carolina"
+    },
+    "ne": {
+      "name": "Chapel Hill",
+      "region": "North Carolina"
+    },
+    "th": {
+      "name": "Chapel Hill",
+      "region": "รัฐนอร์ทแคโรไลนา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.91315,
+    -79.05578
+  ],
+  "reach": 5500,
+  "population": 61960,
+  "populationSource": "https://www.openstreetmap.org/relation/179860",
+  "qualifies": "Chapel Hill has about 61,960 people.",
+  "osm": "relation/179860",
+  "wikidata": "Q671812",
+  "style": "newengland",
+  "maintainers": [
+    "blockchainmom"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 24575,
+    "drawn": 24575,
+    "recorded": 6,
+    "floors": 6791,
+    "guessed": 17778,
+    "sections": 271,
+    "bridges": 85,
+    "trees": 70329,
+    "mappedTrees": 10329,
+    "canopy": 726496
+  },
+  "relief": 98,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      35.9086,
+      -79.0492
+    ],
+    "facing": 0,
+    "distance": 900,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {"id":"w44341889","name":"Morehead-Patterson Bell Tower","names":{"ru":"Колокольня Морхеда-Паттерсона"}},
+    {"id":"w44345694","name":"Dean Smith Center","names":{"zh":"迪恩史密斯中心","es":"Dean Smith Center","fr":"Dean Smith Center","ja":"ディーン・スミス・センター","de":"Dean E. Smith Student Activities Center"}},
+    {"id":"w44341651","name":"Morehead Planetarium","names":{"zh":"莫尔黑德天文和科学中心","es":"Morehead Planetarium and Science Center","fr":"Morehead Planetarium and Science Center","de":"Morehead Planetarium and Science Center","it":"Morehead Planetarium and Science Center","pl":"Morehead Planetarium and Science Center","ru":"Morehead Planetarium and Science Center"}},
+    {"id":"w44342484","name":"Ackland Art Museum","names":{"fr":"Musée d'Art Ackland","ja":"ノースカロライナ大学オークランド・アート・ミュージアム","de":"Kunstmuseum Ackland","ru":"Художественный музей Экленда","ar":"متحف أكلاند للفنون"}},
+    {"id":"w44343900","name":"The Carolina Inn","names":{"fr":"Carolina Inn","ru":"Каролина-инн"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

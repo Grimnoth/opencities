@@ -1,0 +1,10 @@
+{
+  "about": "Yellow, ochre and cream plaster, gray ceppo stone, some red brick and much gray postwar tile and concrete, under red-brown clay tiles.",
+  "walls": ["#d9b976", "#d3c3a0", "#c9a468", "#b5aea1", "#dcd2bd", "#a9684f", "#bfb6a4"],
+  "roofs": ["#a29f99", "#8b8a87", "#bbb6ac"],
+  "ground": "#a49d91",
+  "road": "#636467",
+  "green": "#5f7a44",
+  "tiles": ["#a2614a", "#935640", "#ad6e55", "#86523f"],
+  "glass": 0.3
+}

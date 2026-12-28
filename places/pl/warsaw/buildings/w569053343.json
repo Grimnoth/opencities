@@ -1,0 +1,22 @@
+{
+  "id": "w569053343",
+  "name": "Plac Konesera 3, Koneser",
+  "by": "pablo-mano",
+  "facts": {
+    "height": {
+      "value": 13.2,
+      "source": "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/569053343",
+    "https://opendata.geoportal.gov.pl/InneDane/Budynki3D/LOD2/1465_gml.zip",
+    "https://www.geoportal.gov.pl/pl/dane/numeryczny-model-pokrycia-terenu-nmpt/"
+  ],
+  "notes": "The building is newer than the 3D model, so its flat roofs come from the laser grid.  Roof planes come from the survey office's LoD2 model, chimneys and heights from its laser grid, and the plan from OpenStreetMap. Windows, ornament and colors are estimated from photos, and walls that face the yard have typical windows.",
+  "sections": [
+    {"outline": [[52.2551022, 21.04527], [52.2550932, 21.0453412], [52.2551413, 21.0454554], [52.255076, 21.045489], [52.2550296, 21.0453002], [52.2550176, 21.0452265], [52.2550261, 21.045223], [52.2550603, 21.045223], [52.2550663, 21.0452068], [52.2550757, 21.045203]], "top": 5.23, "windows": "separate", "wall": "#a9a9a5", "roofColor": "#8f9395"},
+    {"outline": [[52.2550566, 21.0454096], [52.255076, 21.0454888], [52.2551412, 21.0454553], [52.2550931, 21.0453412], [52.2551021, 21.04527], [52.2550756, 21.045203], [52.2550825, 21.0452002], [52.2550433, 21.0449714], [52.2552331, 21.0448918], [52.2553408, 21.0455458], [52.2552445, 21.0455866], [52.2552439, 21.0455833], [52.2552083, 21.0455996], [52.2552122, 21.0456251], [52.2551554, 21.0456487], [52.2551321, 21.0455098], [52.2550683, 21.0455376], [52.2550482, 21.0454142]], "top": 13.26, "windows": "separate", "wall": "#a9a9a5", "roofColor": "#8f9395"}
+  ]
+}

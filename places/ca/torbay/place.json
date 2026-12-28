@@ -1,0 +1,179 @@
+{
+  "id": "ca/torbay",
+  "name": "Torbay",
+  "region": "Newfoundland and Labrador",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Torbay",
+      "region": "纽芬兰与拉布拉多省"
+    },
+    "es": {
+      "name": "Torbay",
+      "region": "Terranova y Labrador"
+    },
+    "fr": {
+      "name": "Torbay",
+      "region": "Terre-Neuve et Labrador"
+    },
+    "ja": {
+      "name": "Torbay",
+      "region": "ニューファンドランド・ラブラドール州"
+    },
+    "de": {
+      "name": "Torbay",
+      "region": "Neufundland und Labrador"
+    },
+    "pt": {
+      "name": "Torbay",
+      "region": "Terra Nova e Labrador"
+    },
+    "it": {
+      "name": "Torbay",
+      "region": "Terranova e Labrador"
+    },
+    "ko": {
+      "name": "Torbay",
+      "region": "뉴펀들랜드 래브라도 주"
+    },
+    "hi": {
+      "name": "Torbay",
+      "region": "Newfoundland and Labrador"
+    },
+    "pl": {
+      "name": "Torbay",
+      "region": "Nowa Fundlandia i Labrador"
+    },
+    "ru": {
+      "name": "Torbay",
+      "region": "Ньюфаундленд и Лабрадор"
+    },
+    "he": {
+      "name": "Torbay",
+      "region": "ניופאונדלנד ולברדור"
+    },
+    "fi": {
+      "name": "Torbay",
+      "region": "Newfoundland ja Labrador"
+    },
+    "ar": {
+      "name": "Torbay",
+      "region": "نيوفاوندلاند واللابرادور"
+    },
+    "id": {
+      "name": "Torbay",
+      "region": "Newfoundland dan Labrador"
+    },
+    "tr": {
+      "name": "Torbay",
+      "region": "Newfoundland ve Labrador"
+    },
+    "vi": {
+      "name": "Torbay",
+      "region": "Newfoundland và Labrador"
+    },
+    "ne": {
+      "name": "Torbay",
+      "region": "Newfoundland and Labrador"
+    },
+    "th": {
+      "name": "Torbay",
+      "region": "รัฐนิวฟันด์แลนด์และแลบราดอร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.7,
+    -52.78
+  ],
+  "reach": 12000,
+  "population": 7395,
+  "populationSource": "https://www.openstreetmap.org/node/836898657",
+  "qualifies": "Torbay has about 7,395 people.",
+  "osm": "node/836898657",
+  "wikidata": null,
+  "style": "stjohns",
+  "maintainers": [
+    "demetree"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 16690,
+    "drawn": 23521,
+    "recorded": 22612,
+    "floors": 3,
+    "guessed": 906,
+    "sections": 4504,
+    "bridges": 34,
+    "trees": 144011,
+    "mappedTrees": 144925
+  },
+  "relief": 204,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w220142092",
+      "name": "Holy Trinity Catholic Church"
+    },
+    {
+      "id": "w245183675",
+      "name": "St Michael's Church"
+    },
+    {
+      "id": "w1547961341",
+      "name": "St Agnes' Church"
+    },
+    {
+      "id": "w1566636167",
+      "name": "Holy Rosary Catholic Church and Parish"
+    },
+    {
+      "id": "w128419947",
+      "name": "Marine Sciences Research Lab"
+    }
+  ],
+  "view": {
+    "at": [
+      47.6615,
+      -52.7345
+    ],
+    "facing": 60,
+    "distance": 1800,
+    "rise": 0.3
+  }
+}

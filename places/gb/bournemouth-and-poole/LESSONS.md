@@ -1,0 +1,9 @@
+# Lessons from Bournemouth and Poole
+
+- **How to build it again.** Take the Dorset extract from [Geofabrik](https://download.geofabrik.de/europe/united-kingdom/england/dorset.html) and run `npm run new -- "Bournemouth, England" --name "Bournemouth and Poole"` with the center, `reach` and `most` in `place.json`, and `--extract`. Then run `bournemouth-piers.mjs` and `bournemouth-landmarks.mjs` in `site/scripts/art/`, each with `places/gb/bournemouth-and-poole`.
+- **Two towns, one map.** They are one built-up area, and their best-known places lie along one coast. The map lookup knows only one town at a time, so a rebuild writes Bournemouth's own population, name and Wikidata number. Put back `population`, `populationSource`, `qualifies`, `osm` and the `names`. `border.json` joins the borders of both, relations 130884 and 130891.
+- **Count a pier's height from its sea end.** The light version of a model lays everything lower than its own foot on the ground. With its foot on the promenade, the whole deck of Boscombe Pier fell into the sea.
+- **The piers stay simple.** Bournemouth's pier theatre and Boscombe's entrance are from around 1960, so what stands on the decks is plain blocks at the heights of the laser scan. The scan also has no sea floor, so the length of the posts is a guess.
+- **Check what the map links to.** OpenStreetMap linked the Custom House to the Wikidata page of the four bollards in front of it. `facts.json` has the right one, Q17533741, and a rebuild brings the wrong one back until OpenStreetMap is corrected.
+- **One square of the scan is missing on purpose.** SZ1080 is open sea, and the server says it has no data there.
+- The laser scan can take the roof over a pier's walkway for trees, and the map can have a kiosk under it. Walk along the deck, and look for both. The pier script takes them away.

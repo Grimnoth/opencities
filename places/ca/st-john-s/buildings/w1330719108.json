@@ -1,0 +1,43 @@
+{
+ "id": "w1330719108",
+ "name": "GreatStart Fitness",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 7.1,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+ ],
+ "notes": "The map gives 351 m, which must be a slip. Canada's laser scan has the roof at 7.1 m. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     47.463994,
+     -52.771139
+    ],
+    [
+     47.463971,
+     -52.770939
+    ],
+    [
+     47.464111,
+     -52.770906
+    ],
+    [
+     47.464133,
+     -52.771099
+    ]
+   ],
+   "top": 7.1,
+   "roof": "flat",
+   "wall": "#b3b5b1",
+   "roofColor": "#6c6d70",
+   "windows": "separate"
+  }
+ ]
+}

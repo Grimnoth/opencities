@@ -1,0 +1,292 @@
+{
+  "id": "gb/sheffield",
+  "name": "Sheffield",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "谢菲尔德",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Sheffield",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Sheffield",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "シェフィールド",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Sheffield",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Sheffield",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Sheffield",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "셰필드",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "शेफ़ील्ड",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Sheffield",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Шеффилд",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "שפילד",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Sheffield",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "شفيلد",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Sheffield",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Sheffield",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Sheffield",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "सेफिल्ड",
+      "region": "England"
+    },
+    "th": {
+      "name": "เชฟฟีลด์",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.388,
+    -1.462
+  ],
+  "reach": 5000,
+  "population": 547000,
+  "populationSource": "https://www.openstreetmap.org/relation/106956",
+  "qualifies": "Sheffield has about 547,000 people.",
+  "osm": "relation/106956",
+  "wikidata": "Q42448",
+  "style": "sheffield",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 103306,
+    "drawn": 44200,
+    "recorded": 43062,
+    "floors": 111,
+    "guessed": 1027,
+    "sections": 22915,
+    "bridges": 245,
+    "trees": 139388,
+    "mappedTrees": 79396,
+    "joined": 59106,
+    "blocks": 29671,
+    "canopy": 617834
+  },
+  "relief": 202,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      53.3806,
+      -1.4691
+    ],
+    "facing": 30,
+    "distance": 740,
+    "rise": 0.42
+  },
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021, 2026) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "How green gardens, woods and hillsides are"
+    },
+    {
+      "name": "Sheffield City Council, conservation areas, from planning.data.gov.uk, edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://www.planning.data.gov.uk/dataset/conservation-area",
+      "notice": "© Crown copyright and database right 2026",
+      "used": "Where old houses are drawn in gritstone"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r1995564",
+      "name": "Sheffield Town Hall",
+      "wikidata": "Q7492762",
+      "names": {
+        "zh": "謝菲爾德市政廳",
+        "ja": "シェフィールド市庁舎"
+      }
+    },
+    {
+      "id": "w103906516",
+      "name": "Winter Garden",
+      "wikidata": "Q7492783",
+      "names": {
+        "fr": "Sheffield Winter Gardens",
+        "ja": "シェフィールド・ウィンター・ガーデン"
+      }
+    },
+    {
+      "id": "w23032889",
+      "name": "Park Hill",
+      "wikidata": "Q7137779",
+      "also": [
+        "w199668742",
+        "w199668744"
+      ],
+      "names": {
+        "zh": "公园山公寓",
+        "es": "Park Hill",
+        "fr": "Park Hill"
+      }
+    },
+    {
+      "id": "w731980938",
+      "name": "Bramall Lane",
+      "wikidata": "Q897533",
+      "names": {
+        "zh": "布拉莫巷体育场",
+        "es": "Bramall Lane",
+        "fr": "Bramall Lane",
+        "ja": "ブラモール・レーン",
+        "de": "Bramall Lane",
+        "pt": "Bramall Lane",
+        "it": "Bramall Lane",
+        "ko": "브레이몰 레인",
+        "pl": "Bramall Lane",
+        "ru": "Брэмолл Лейн",
+        "he": "בראמל ליין",
+        "fi": "Bramall Lane",
+        "ar": "ملعب برامول لين",
+        "id": "Bramall Lane",
+        "tr": "Bramall Lane",
+        "vi": "Bramall Lane",
+        "th": "บรามอลล์เลน"
+      },
+      "shape": [
+        {
+          "ends": [
+            [
+              53.370225,
+              -1.472039
+            ],
+            [
+              53.370546,
+              -1.469414
+            ]
+          ],
+          "width": 154,
+          "low": 41,
+          "high": 67
+        }
+      ]
+    },
+    {
+      "id": "w23049323",
+      "name": "Hillsborough Stadium",
+      "wikidata": "Q642557",
+      "names": {
+        "zh": "希尔斯堡球场",
+        "es": "Estadio Hillsborough",
+        "fr": "Hillsborough",
+        "ja": "ヒルズボロ・スタジアム",
+        "de": "Hillsborough Stadium",
+        "pt": "Estádio Hillsborough",
+        "it": "Stadio di Hillsborough",
+        "ko": "힐스버러 스타디움",
+        "pl": "Hillsborough Stadium",
+        "ru": "Хилсборо",
+        "he": "אצטדיון הילסבורו",
+        "fi": "Hillsborough Stadium",
+        "ar": "ملعب هيلزبره",
+        "id": "Stadion Hillsborough",
+        "tr": "Hillsborough Stadyumu",
+        "vi": "Sân vận động Hillsborough",
+        "th": "สนามกีฬาฮิลส์โบโร"
+      },
+      "shape": [
+        {
+          "ends": [
+            [
+              53.411637,
+              -1.502079
+            ],
+            [
+              53.411169,
+              -1.499106
+            ]
+          ],
+          "width": 193,
+          "low": 37,
+          "high": 66
+        }
+      ]
+    }
+  ],
+  "walk": {
+    "at": [
+      53.379855,
+      -1.46945
+    ],
+    "facing": 344,
+    "rise": -0.2
+  }
+}

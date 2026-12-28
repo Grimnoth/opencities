@@ -1,0 +1,214 @@
+{
+  "id": "us/kansas-city",
+  "name": "Kansas City",
+  "region": "Missouri",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "堪萨斯城",
+      "region": "密苏里州"
+    },
+    "es": {
+      "name": "Kansas City",
+      "region": "Misuri"
+    },
+    "fr": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "ja": {
+      "name": "カンザスシティ",
+      "region": "ミズーリ州"
+    },
+    "de": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "pt": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "it": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "ko": {
+      "name": "캔자스시티",
+      "region": "미주리"
+    },
+    "hi": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "pl": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "ru": {
+      "name": "Канзас-Сити",
+      "region": "Миссури"
+    },
+    "he": {
+      "name": "קנזס סיטי",
+      "region": "מיזורי"
+    },
+    "fi": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "ar": {
+      "name": "كانساس سيتي",
+      "region": "ميزوري"
+    },
+    "id": {
+      "name": "Kota Kansas",
+      "region": "Missouri"
+    },
+    "tr": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "vi": {
+      "name": "Thành phố Kansas",
+      "region": "Missouri"
+    },
+    "ne": {
+      "name": "Kansas City",
+      "region": "Missouri"
+    },
+    "th": {
+      "name": "แคนซัสซิตี",
+      "region": "รัฐมิสซูรี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.152,
+    -94.543
+  ],
+  "reach": 10000,
+  "population": 463202,
+  "populationSource": "https://www.openstreetmap.org/relation/141008",
+  "qualifies": "Kansas City has about 463,202 people.",
+  "osm": "relation/141008",
+  "wikidata": "Q41819",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    2000,
+    4600,
+    10500
+  ],
+  "photoSpots": {
+    "near": [
+      39.22026,
+      -94.50133
+    ],
+    "mid": [
+      39.22026,
+      -94.50133
+    ]
+  },
+  "counts": {
+    "mapped": 94157,
+    "drawn": 44200,
+    "recorded": 251,
+    "floors": 3133,
+    "guessed": 40816,
+    "sections": 3606,
+    "bridges": 1710,
+    "trees": 142342,
+    "mappedTrees": 34412,
+    "canopy": 997724,
+    "measured": 43188,
+    "notMeasured": 643
+  },
+  "relief": 87,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 and 2018 laser scans"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kansas-city-temple.mjs",
+      "used": "Shape of Kansas City Missouri Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kansas-city-temple-grounds.mjs",
+      "used": "Shape of Kansas City Missouri Temple grounds"
+    },
+    {
+      "name": "Valerie Anderson, Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansas_City_Missouri_Temple_12.jpg",
+      "used": "Reference for the colors and grounds of Kansas City Missouri Temple"
+    },
+    {
+      "name": "Fullrabb, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansas_City_Temple_Exterior.jpg",
+      "used": "Reference for the colors and grounds of Kansas City Missouri Temple"
+    },
+    {
+      "name": "Fullrabb, Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kansas_City_Temple.jpg",
+      "used": "Reference for the colors and grounds of Kansas City Missouri Temple"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2020 and 2018 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      39.0815,
+      -94.5861
+    ],
+    "facing": 12,
+    "distance": 620,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      39.0826,
+      -94.5861
+    ],
+    "facing": 10,
+    "rise": -0.05
+  },
+  "private": ["w1092684265", "w1123805113"],
+  "landmarks": [
+    {"id":"w466820799","name":"Liberty Memorial","names":{"zh":"第一次世界大戰國家紀念博物館","es":"Museo y Monumento Nacional de la Primera Guerra Mundial","fr":"Mémorial de la Liberté","ja":"国立第一次世界大戦記念博物館","de":"Liberty Memorial","it":"National World War I Museum and Memorial","fi":"Liberty Memorial","vi":"Đài tưởng niệm Đệ nhất Thế chiến Quốc gia"}},
+    {"id":"w23770231","name":"Union Station","names":{"zh":"聯合車站","es":"Union Station","fr":"Kansas City Union","ja":"ユニオン駅","de":"Union Station","hi":"यूनियन स्टेशन","pl":"Kansas City Union Station"}},
+    {"id":"w175514558","name":"Kauffman Center","names":{"zh":"考夫曼表演艺术中心","de":"Kauffman Center for the Performing Arts","it":"Kauffman Center for the Performing Arts"}},
+    {"id":"w38501411","name":"T-Mobile Center","names":{"zh":"斯普林特中心","es":"T-Mobile Center","fr":"T-Mobile Center","ja":"スプリント・センター","de":"Sprint Center","pt":"T-Mobile Center","it":"T-Mobile Center","ko":"스프린트 센터","pl":"T-Mobile Center","ru":"Ти-Мобайл Центр","ar":"تي موبايل سنتر"}},
+    {"id":"w178169553","name":"Kansas City Missouri Temple","names":{"zh":"密蘇里堪薩斯城聖殿","es":"Templo de Kansas City","fr":"Temple mormon de Kansas City"}}
+  ]
+}

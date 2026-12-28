@@ -1,0 +1,95 @@
+{
+ "id": "w76016540",
+ "name": "Bâtiment 8 - Cœur d'école",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 10.1,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6191225, 3.8553509],
+    [43.6190282, 3.8550469],
+    [43.6189923, 3.8549725],
+    [43.6189653, 3.8549415],
+    [43.6189429, 3.8548671],
+    [43.618889, 3.8548919],
+    [43.6187991, 3.8548981],
+    [43.6187003, 3.8549539],
+    [43.6187138, 3.8549973],
+    [43.6186824, 3.8550159],
+    [43.6187138, 3.8551276],
+    [43.6188441, 3.8550469],
+    [43.6189294, 3.8553323],
+    [43.6188036, 3.8554067],
+    [43.6188351, 3.8555184]
+   ],
+   "top": 9.7,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6188655, 3.8552266],
+    [43.6188761, 3.8552335],
+    [43.6189019, 3.8553172],
+    [43.6187939, 3.8553802],
+    [43.6188355, 3.8555155],
+    [43.619119, 3.8553501],
+    [43.6190253, 3.8550461],
+    [43.6189984, 3.8550619],
+    [43.6189366, 3.8548615],
+    [43.6186802, 3.8550113],
+    [43.6187212, 3.8551451],
+    [43.6188297, 3.855082],
+    [43.6188549, 3.8551641],
+    [43.6188525, 3.8551994]
+   ],
+   "top": 10.1,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6188449, 3.854888],
+    [43.6188056, 3.8548958],
+    [43.6187622, 3.85492],
+    [43.6187735, 3.8549568],
+    [43.6188843, 3.8548921]
+   ],
+   "top": 6.2,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6189939, 3.8549778],
+    [43.6189595, 3.8549356],
+    [43.6189984, 3.8550619],
+    [43.6190253, 3.8550461]
+   ],
+   "top": 6.2,
+   "wall": "#dccdae",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6187138, 3.8549917],
+    [43.6187735, 3.8549568],
+    [43.6187622, 3.85492],
+    [43.6187025, 3.8549549]
+   ],
+   "top": 9.7,
+   "wall": "#dccdae",
+   "windows": "separate"
+  }
+ ]
+}

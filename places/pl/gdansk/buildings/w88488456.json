@@ -1,0 +1,16 @@
+{
+  "id": "w88488456",
+  "name": "Hala Olivia",
+  "by": "dzienisz",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/88488456",
+    "https://commons.wikimedia.org/wiki/File:Gdansk_hala_Olivia_2.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hala_Olivia_Gdansk_20190228.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hala_Olivia,_back.jpg"
+  ],
+  "notes": "No reliable published height was found, so there is no height fact and all heights are estimated from the photos, scaled by the two-storey base: the low buildings and the base 7 m, the main hall roof 20 m at its front edge falling to 8 m at the back. The outline is from OpenStreetMap; the main hall is the large four-cornered part of it, and its front is taken to face east-northeast from where Olivia Star stands in the second photo. The curve of the roof, the overhanging front and the terraces are left out. Colors are from the photos.",
+  "sections": [
+    {"outline":[[54.4007408,18.5714213],[54.4007545,18.5714107],[54.400605,18.570812],[54.4005778,18.5707064],[54.4005526,18.5706083],[54.400672,18.570521],[54.4006816,18.5705574],[54.400749,18.570509],[54.400767,18.570584],[54.400772,18.570579],[54.400775,18.570589],[54.400774,18.57059],[54.400783,18.570625],[54.40128,18.57026],[54.401302,18.570351],[54.40132,18.570424],[54.401318,18.570425],[54.401469,18.571024],[54.40147,18.571023],[54.401495,18.571125],[54.4015072,18.5711161],[54.401543,18.57109],[54.401501,18.570921],[54.401498,18.570923],[54.401411,18.570579],[54.401517,18.5705],[54.40156,18.57067],[54.401604,18.570845],[54.401674,18.570794],[54.401737,18.571054],[54.401631,18.571132],[54.401644,18.571182],[54.401543,18.571259],[54.401808,18.572316],[54.4013601,18.5726453],[54.40123,18.572741],[54.400985,18.571763],[54.400934,18.571799],[54.4009227,18.5717527],[54.400854,18.571803],[54.4007991,18.571587],[54.4007812,18.5716002],[54.4007851,18.5716154],[54.4007635,18.5716319],[54.4007116,18.5714312],[54.4007381,18.571411]],"top":7,"wall":"#c9c6bd","roofColor":"#8f9396","windows":"bands"},
+    {"outline":[[54.401543,18.571259],[54.401808,18.572316],[54.40123,18.572741],[54.400985,18.571763]],"base":7,"top":20,"roof":"slope","roofHeight":12,"slopeToward":246,"wall":"#c9c6bd","roofColor":"#4a4f55","windows":"none"}
+  ]
+}

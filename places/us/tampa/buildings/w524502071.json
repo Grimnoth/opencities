@@ -1,0 +1,37 @@
+{
+  "id": "w524502071",
+  "name": "Low-rise building",
+  "by": "unbowedgod",
+  "notes": "A single 833.6 m grid cell was noise. Estimated height follows the realigned low roof. The footprint follows OpenStreetMap.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524502071/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9491719,
+          -82.4340274
+        ],
+        [
+          27.9491719,
+          -82.4341417
+        ],
+        [
+          27.9493182,
+          -82.4341419
+        ],
+        [
+          27.9493182,
+          -82.4340275
+        ]
+      ],
+      "top": 5.5,
+      "wall": "#c9bba7",
+      "windows": "auto",
+      "roofColor": "#94877e"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "about": "Red and brown brick under dark Staffordshire tiles.",
+  "walls": ["#8b5642", "#9c6149", "#7a4c3d", "#b7a48b", "#a56e55", "#c9bfae"],
+  "roofs": ["#7d7f80", "#94928d", "#62676b"],
+  "ground": "#9f9b92",
+  "road": "#5f6064",
+  "green": "#5f7d47",
+  "tiles": ["#565b60", "#5d5855", "#6f5548", "#4d5257"],
+  "glass": 0.4
+}

@@ -1,0 +1,86 @@
+{
+ "id": "r13200013",
+ "name": "Kigali Convention Centre",
+ "by": "yonas-g",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/13200013",
+  "https://commons.wikimedia.org/wiki/File:An_aerial_of_Kigali_Convention_Center_on_June_19,_2019._Photo_by_Emmanuel_Kwizera.jpg",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "The low halls around the dome, which has a file of its own. Their height is from satellite heights, and the colors are estimated from a photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -1.9541297,
+     30.0934708
+    ],
+    [
+     -1.9545413,
+     30.095191
+    ],
+    [
+     -1.9552852,
+     30.0950345
+    ],
+    [
+     -1.9549928,
+     30.0937694
+    ],
+    [
+     -1.9549676,
+     30.0936604
+    ],
+    [
+     -1.9548885,
+     30.093318
+    ],
+    [
+     -1.9545092,
+     30.0933944
+    ]
+   ],
+   "top": 11,
+   "windows": "glass",
+   "wall": "#8c9698",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     -1.9541297,
+     30.0934708
+    ],
+    [
+     -1.9545413,
+     30.095191
+    ],
+    [
+     -1.9552852,
+     30.0950345
+    ],
+    [
+     -1.9549928,
+     30.0937694
+    ],
+    [
+     -1.9549676,
+     30.0936604
+    ],
+    [
+     -1.9548885,
+     30.093318
+    ],
+    [
+     -1.9545092,
+     30.0933944
+    ]
+   ],
+   "base": 11,
+   "top": 12,
+   "windows": "none",
+   "wall": "#dcd9d0",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}

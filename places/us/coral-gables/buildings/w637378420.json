@@ -1,0 +1,62 @@
+{
+  "id": "w637378420",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/637378420/full.json",
+    "https://index.nationalmap.gov/arcgis/rest/services/3DEPElevationIndex/MapServer/24/query?f=json&where=workunit%3D%27FL_MiamiDade_1_D23%27&outFields=workunit,project,collect_end,ql,lpc_link&returnGeometry=false"
+  ],
+  "notes": "2024 LIDAR captured a 21 to 24 m tree crown (19.0 m scene height) overhanging the east half of this single-story building with exposed 4 to 5 m west roof. Height and colors estimated. Checked 2026-12-27.",
+  "sections": [
+    {
+      "outline": [
+        [
+          25.7405442,
+          -80.2610527
+        ],
+        [
+          25.7405409,
+          -80.2611152
+        ],
+        [
+          25.7406284,
+          -80.2611209
+        ],
+        [
+          25.7406319,
+          -80.2610551
+        ],
+        [
+          25.7406609,
+          -80.2610569
+        ],
+        [
+          25.740663,
+          -80.261018
+        ],
+        [
+          25.740725,
+          -80.261022
+        ],
+        [
+          25.7407291,
+          -80.2609449
+        ],
+        [
+          25.7405668,
+          -80.2609344
+        ],
+        [
+          25.7405604,
+          -80.2610538
+        ]
+      ],
+      "top": 4.8,
+      "wall": "#d8d2c6",
+      "roofColor": "#b56748",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 0.9
+    }
+  ]
+}

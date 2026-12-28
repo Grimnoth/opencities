@@ -7,9 +7,10 @@
   "https://commons.wikimedia.org/wiki/File:Stromberg_-_Haus_Nottbeck_-_4.jpg",
   "https://commons.wikimedia.org/wiki/File:Stromberg_-_Haus_Nottbeck_-_5.jpg",
   "https://commons.wikimedia.org/wiki/File:Stromberg_-_Haus_Nottbeck_-_6.jpg",
-  "https://www.openstreetmap.org/way/64591072"
+  "https://www.openstreetmap.org/way/64591072",
+  "https://www.opengeodata.nrw.de/produkte/geobasis/3dg/lod2_gml/lod2_gml/"
  ],
- "notes": "No published height was found, so none is given as a fact. The eaves (4.2 m) and the ridge (9.6 m) are estimated from the photos and lie around the 5.5 m of the state survey. The timber frame is simplified.",
+ "notes": "No published height was found, so none is given as a fact. The ridge (11.1 m) and the eaves (4.9 m) follow the state's 3D model (LoD2), counted from the average ground. Everything between is estimated from the photos. The timber frame is simplified.",
  "sections": [
   {
    "outline": [
@@ -30,7 +31,7 @@
      8.2302699
     ]
    ],
-   "top": 4.2,
+   "top": 4.87,
    "wall": "#96503c",
    "windows": "none"
   },
@@ -53,8 +54,8 @@
      8.23034
     ]
    ],
-   "base": 3.3,
-   "top": 4.2,
+   "base": 3.83,
+   "top": 4.87,
    "wall": "#96503c",
    "windows": "none"
   },
@@ -77,7 +78,7 @@
      8.2303593
     ]
    ],
-   "top": 4.2,
+   "top": 4.87,
    "wall": "#96503c",
    "windows": "none"
   },
@@ -100,13 +101,13 @@
      8.2302832
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 9.6,
+   "base": 4.52,
+   "top": 11.14,
    "wall": "#96503c",
    "windows": "none",
    "roof": "gable",
    "ridge": "long",
-   "roofHeight": 5.6,
+   "roofHeight": 6.5,
    "roofColor": "#a85a3e"
   },
   {
@@ -128,13 +129,13 @@
      8.2302791
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 8.7,
+   "base": 4.52,
+   "top": 10.09,
    "wall": "#96503c",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 4.699999999999999,
+   "roofHeight": 5.45,
    "roofColor": "#a85a3e"
   },
   {
@@ -156,13 +157,13 @@
      8.2305186
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 8.7,
+   "base": 4.52,
+   "top": 10.09,
    "wall": "#96503c",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 4.699999999999999,
+   "roofHeight": 5.45,
    "roofColor": "#a85a3e"
   },
   {
@@ -184,13 +185,13 @@
      8.2302721
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 7.8,
+   "base": 4.52,
+   "top": 9.05,
    "wall": "#96503c",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 3.8,
+   "roofHeight": 4.41,
    "roofColor": "#a85a3e"
   },
   {
@@ -212,13 +213,13 @@
      8.2305257
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 7.8,
+   "base": 4.52,
+   "top": 9.05,
    "wall": "#96503c",
    "windows": "none",
    "roof": "gable",
    "ridge": "short",
-   "roofHeight": 3.8,
+   "roofHeight": 4.41,
    "roofColor": "#a85a3e"
   },
   {
@@ -240,8 +241,8 @@
      8.2302357
     ]
    ],
-   "base": 1.02,
-   "top": 2.98,
+   "base": 1.18,
+   "top": 3.46,
    "wall": "#eeeae0",
    "windows": "none"
   },
@@ -264,8 +265,8 @@
      8.2302364
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -288,8 +289,8 @@
      8.2302399
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -312,8 +313,8 @@
      8.2302509
     ]
    ],
-   "base": 1.02,
-   "top": 2.98,
+   "base": 1.18,
+   "top": 3.46,
    "wall": "#eeeae0",
    "windows": "none"
   },
@@ -336,8 +337,8 @@
      8.2302516
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -360,8 +361,8 @@
      8.2302551
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -384,8 +385,8 @@
      8.2303034
     ]
    ],
-   "base": 1.02,
-   "top": 2.98,
+   "base": 1.18,
+   "top": 3.46,
    "wall": "#eeeae0",
    "windows": "none"
   },
@@ -408,8 +409,8 @@
      8.2303042
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -432,8 +433,8 @@
      8.2303077
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -456,8 +457,8 @@
      8.2303186
     ]
    ],
-   "base": 1.02,
-   "top": 2.98,
+   "base": 1.18,
+   "top": 3.46,
    "wall": "#eeeae0",
    "windows": "none"
   },
@@ -480,8 +481,8 @@
      8.2303194
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -504,8 +505,8 @@
      8.2303229
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -528,8 +529,8 @@
      8.2303519
     ]
    ],
-   "base": 1.02,
-   "top": 2.98,
+   "base": 1.18,
+   "top": 3.46,
    "wall": "#eeeae0",
    "windows": "none"
   },
@@ -552,8 +553,8 @@
      8.2303527
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -576,8 +577,8 @@
      8.2303562
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -600,8 +601,8 @@
      8.2303735
     ]
    ],
-   "base": 1.02,
-   "top": 2.98,
+   "base": 1.18,
+   "top": 3.46,
    "wall": "#eeeae0",
    "windows": "none"
   },
@@ -624,8 +625,8 @@
      8.2303743
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -648,8 +649,8 @@
      8.2303778
     ]
    ],
-   "base": 1.1,
-   "top": 2.9,
+   "base": 1.28,
+   "top": 3.36,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -672,7 +673,7 @@
      8.23027
     ]
    ],
-   "top": 3.1,
+   "top": 3.6,
    "wall": "#6f787a",
    "windows": "none"
   },
@@ -695,7 +696,7 @@
      8.2302747
     ]
    ],
-   "top": 2.6,
+   "top": 3.02,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -718,7 +719,7 @@
      8.2303308
     ]
    ],
-   "top": 3.1,
+   "top": 3.6,
    "wall": "#6f787a",
    "windows": "none"
   },
@@ -741,7 +742,7 @@
      8.2303354
     ]
    ],
-   "top": 2.6,
+   "top": 3.02,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -764,7 +765,7 @@
      8.2301789
     ]
    ],
-   "top": 2.2,
+   "top": 2.55,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -787,8 +788,8 @@
      8.2301812
     ]
    ],
-   "base": 2.8,
-   "top": 3.4,
+   "base": 3.25,
+   "top": 3.94,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -811,8 +812,8 @@
      8.2301497
     ]
    ],
-   "base": 2.8,
-   "top": 3.4,
+   "base": 3.25,
+   "top": 3.94,
    "wall": "#4a5258",
    "windows": "none"
   },
@@ -835,8 +836,8 @@
      8.2302706
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -859,8 +860,8 @@
      8.2302804
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -883,8 +884,8 @@
      8.2302903
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -907,8 +908,8 @@
      8.2303001
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -931,8 +932,8 @@
      8.2303099
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -955,8 +956,8 @@
      8.2303198
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -979,8 +980,8 @@
      8.2303296
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1003,8 +1004,8 @@
      8.2303395
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1027,8 +1028,8 @@
      8.2302706
     ]
    ],
-   "base": 0.7,
-   "top": 0.88,
+   "base": 0.81,
+   "top": 1.02,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1051,8 +1052,8 @@
      8.2302706
     ]
    ],
-   "base": 1.7666666666666666,
-   "top": 1.95,
+   "base": 2.05,
+   "top": 2.26,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1075,8 +1076,8 @@
      8.2302706
     ]
    ],
-   "base": 2.833333333333333,
-   "top": 3.01,
+   "base": 3.29,
+   "top": 3.49,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1099,8 +1100,8 @@
      8.2302706
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 4.08,
+   "base": 4.52,
+   "top": 4.73,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1123,8 +1124,8 @@
      8.2303599
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1147,8 +1148,8 @@
      8.23037
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1171,8 +1172,8 @@
      8.2303801
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1195,8 +1196,8 @@
      8.2303901
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1219,8 +1220,8 @@
      8.2304002
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1243,8 +1244,8 @@
      8.2304103
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1267,8 +1268,8 @@
      8.2304203
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1291,8 +1292,8 @@
      8.2304304
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1315,8 +1316,8 @@
      8.2304405
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1339,8 +1340,8 @@
      8.2304505
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1363,8 +1364,8 @@
      8.2304606
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1387,8 +1388,8 @@
      8.2304707
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1411,8 +1412,8 @@
      8.2304808
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1435,8 +1436,8 @@
      8.2304908
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1459,8 +1460,8 @@
      8.2305009
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1483,8 +1484,8 @@
      8.230511
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1507,8 +1508,8 @@
      8.230521
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1531,8 +1532,8 @@
      8.2305311
     ]
    ],
-   "base": 0.7,
-   "top": 3.9,
+   "base": 0.81,
+   "top": 4.52,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1555,8 +1556,8 @@
      8.2303599
     ]
    ],
-   "base": 0.7,
-   "top": 0.88,
+   "base": 0.81,
+   "top": 1.02,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1579,8 +1580,8 @@
      8.2303599
     ]
    ],
-   "base": 1.7666666666666666,
-   "top": 1.95,
+   "base": 2.05,
+   "top": 2.26,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1603,8 +1604,8 @@
      8.2303599
     ]
    ],
-   "base": 2.833333333333333,
-   "top": 3.01,
+   "base": 3.29,
+   "top": 3.49,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1627,8 +1628,8 @@
      8.2303599
     ]
    ],
-   "base": 3.9000000000000004,
-   "top": 4.08,
+   "base": 4.52,
+   "top": 4.73,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1651,8 +1652,8 @@
      8.2304905
     ]
    ],
-   "base": 0.3,
-   "top": 3.8,
+   "base": 0.35,
+   "top": 4.41,
    "wall": "#39464b",
    "windows": "none"
   },
@@ -1675,7 +1676,7 @@
      8.2302715
     ]
    ],
-   "top": 0.6,
+   "top": 0.7,
    "wall": "#c4bfb2",
    "windows": "none"
   },
@@ -1698,7 +1699,7 @@
      8.2303609
     ]
    ],
-   "top": 0.6,
+   "top": 0.7,
    "wall": "#c4bfb2",
    "windows": "none"
   },
@@ -1721,7 +1722,7 @@
      8.2302692
     ]
    ],
-   "top": 0.6,
+   "top": 0.7,
    "wall": "#c4bfb2",
    "windows": "none"
   },
@@ -1744,8 +1745,8 @@
      8.2301299
     ]
    ],
-   "base": 0.6,
-   "top": 4.2,
+   "base": 0.7,
+   "top": 4.87,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1768,8 +1769,8 @@
      8.2301496
     ]
    ],
-   "base": 0.6,
-   "top": 5.54,
+   "base": 0.7,
+   "top": 6.43,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1792,8 +1793,8 @@
      8.2301694
     ]
    ],
-   "base": 0.6,
-   "top": 7.02,
+   "base": 0.7,
+   "top": 8.14,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1816,8 +1817,8 @@
      8.2301892
     ]
    ],
-   "base": 0.6,
-   "top": 7.15,
+   "base": 0.7,
+   "top": 8.29,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1840,8 +1841,8 @@
      8.230209
     ]
    ],
-   "base": 0.6,
-   "top": 7.15,
+   "base": 0.7,
+   "top": 8.29,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1864,8 +1865,8 @@
      8.2302287
     ]
    ],
-   "base": 0.6,
-   "top": 7.02,
+   "base": 0.7,
+   "top": 8.14,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1888,8 +1889,8 @@
      8.2302485
     ]
    ],
-   "base": 0.6,
-   "top": 5.54,
+   "base": 0.7,
+   "top": 6.43,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1912,8 +1913,8 @@
      8.2302683
     ]
    ],
-   "base": 0.6,
-   "top": 4.2,
+   "base": 0.7,
+   "top": 4.87,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1936,8 +1937,8 @@
      8.2302683
     ]
    ],
-   "base": 1.9,
-   "top": 2.08,
+   "base": 2.2,
+   "top": 2.41,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1960,8 +1961,8 @@
      8.2302683
     ]
    ],
-   "base": 3.2,
-   "top": 3.38,
+   "base": 3.71,
+   "top": 3.92,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -1984,8 +1985,8 @@
      8.2302683
     ]
    ],
-   "base": 4.4,
-   "top": 4.58,
+   "base": 5.1,
+   "top": 5.31,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2008,8 +2009,8 @@
      8.2302377
     ]
    ],
-   "base": 5.9,
-   "top": 6.08,
+   "base": 6.84,
+   "top": 7.05,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2032,8 +2033,8 @@
      8.2301842
     ]
    ],
-   "base": 4.8,
-   "top": 5.7,
+   "base": 5.57,
+   "top": 6.61,
    "wall": "#59636a",
    "windows": "none"
   },
@@ -2056,8 +2057,8 @@
      8.2302215
     ]
    ],
-   "base": 4.8,
-   "top": 5.7,
+   "base": 5.57,
+   "top": 6.61,
    "wall": "#59636a",
    "windows": "none"
   },
@@ -2080,7 +2081,7 @@
      8.230529
     ]
    ],
-   "top": 0.6,
+   "top": 0.7,
    "wall": "#c4bfb2",
    "windows": "none"
   },
@@ -2103,8 +2104,8 @@
      8.2303892
     ]
    ],
-   "base": 0.6,
-   "top": 4.2,
+   "base": 0.7,
+   "top": 4.87,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2127,8 +2128,8 @@
      8.230409
     ]
    ],
-   "base": 0.6,
-   "top": 5.54,
+   "base": 0.7,
+   "top": 6.43,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2151,8 +2152,8 @@
      8.2304288
     ]
    ],
-   "base": 0.6,
-   "top": 7.02,
+   "base": 0.7,
+   "top": 8.14,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2175,8 +2176,8 @@
      8.2304486
     ]
    ],
-   "base": 0.6,
-   "top": 7.15,
+   "base": 0.7,
+   "top": 8.29,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2199,8 +2200,8 @@
      8.2304683
     ]
    ],
-   "base": 0.6,
-   "top": 7.15,
+   "base": 0.7,
+   "top": 8.29,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2223,8 +2224,8 @@
      8.2304881
     ]
    ],
-   "base": 0.6,
-   "top": 7.02,
+   "base": 0.7,
+   "top": 8.14,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2247,8 +2248,8 @@
      8.2305079
     ]
    ],
-   "base": 0.6,
-   "top": 5.54,
+   "base": 0.7,
+   "top": 6.43,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2271,8 +2272,8 @@
      8.2305276
     ]
    ],
-   "base": 0.6,
-   "top": 4.2,
+   "base": 0.7,
+   "top": 4.87,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2295,8 +2296,8 @@
      8.2305276
     ]
    ],
-   "base": 1.9,
-   "top": 2.08,
+   "base": 2.2,
+   "top": 2.41,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2319,8 +2320,8 @@
      8.2305276
     ]
    ],
-   "base": 3.2,
-   "top": 3.38,
+   "base": 3.71,
+   "top": 3.92,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2343,8 +2344,8 @@
      8.2305276
     ]
    ],
-   "base": 4.4,
-   "top": 4.58,
+   "base": 5.1,
+   "top": 5.31,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2367,8 +2368,8 @@
      8.230497
     ]
    ],
-   "base": 5.9,
-   "top": 6.08,
+   "base": 6.84,
+   "top": 7.05,
    "wall": "#40362f",
    "windows": "none"
   },
@@ -2391,8 +2392,8 @@
      8.2304438
     ]
    ],
-   "base": 4.8,
-   "top": 5.7,
+   "base": 5.57,
+   "top": 6.61,
    "wall": "#59636a",
    "windows": "none"
   },
@@ -2415,8 +2416,8 @@
      8.2304811
     ]
    ],
-   "base": 4.8,
-   "top": 5.7,
+   "base": 5.57,
+   "top": 6.61,
    "wall": "#59636a",
    "windows": "none"
   }

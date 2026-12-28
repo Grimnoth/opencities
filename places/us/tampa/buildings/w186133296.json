@@ -1,0 +1,40 @@
+{
+  "id": "w186133296",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The shifted grid put the Theatre tower over this office. Its registered roof is around 15 m.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/186133296/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9502448,
+          -82.4585702
+        ],
+        [
+          27.9501772,
+          -82.4585406
+        ],
+        [
+          27.9501736,
+          -82.458539
+        ],
+        [
+          27.9500681,
+          -82.4588475
+        ],
+        [
+          27.9501393,
+          -82.4588787
+        ]
+      ],
+      "top": 15.5,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

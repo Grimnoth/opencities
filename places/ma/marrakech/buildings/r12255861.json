@@ -1,0 +1,13 @@
+{
+  "id": "r12255861",
+  "name": "Koutoubia Mosque",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 77,
+      "source": "https://en.wikipedia.org/wiki/Kutubiyya_Mosque",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "The height of the minaret from the ground to the top of its finial. The shape is a 3D model, in models/koutoubia-mosque.json."
+}

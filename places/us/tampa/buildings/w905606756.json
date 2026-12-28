@@ -1,0 +1,36 @@
+{
+  "id": "w905606756",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The small structure falls by the arena. The offset scan assigned its neighbor to it. Small roof height estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/905606756/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9422051,
+          -82.4512902
+        ],
+        [
+          27.942146,
+          -82.4512892
+        ],
+        [
+          27.9421454,
+          -82.4513327
+        ],
+        [
+          27.9422046,
+          -82.4513336
+        ]
+      ],
+      "top": 5.5,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

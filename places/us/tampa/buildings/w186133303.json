@@ -1,0 +1,36 @@
+{
+  "id": "w186133303",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The registered roof north of the office block is about 9.5 m above grade. The shared 46.44 m map tag would repeat the office tower here. Color and parapet height estimated.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/186133303/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.950608,
+          -82.4590841
+        ],
+        [
+          27.9507135,
+          -82.4587758
+        ],
+        [
+          27.9505081,
+          -82.4586859
+        ],
+        [
+          27.9504026,
+          -82.458994
+        ]
+      ],
+      "top": 9.6,
+      "wall": "#b88663",
+      "windows": "separate",
+      "roofColor": "#616970"
+    }
+  ]
+}

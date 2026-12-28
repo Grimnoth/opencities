@@ -1,0 +1,152 @@
+{
+ "id": "w217859583",
+ "name": "North Stand",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 18.1,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/217859583"
+ ],
+ "notes": "One part of Hillsborough Stadium, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4118733,
+     -1.5013446
+    ],
+    [
+     53.4116209,
+     -1.4997386
+    ],
+    [
+     53.4119441,
+     -1.4995957
+    ],
+    [
+     53.4121964,
+     -1.5012016
+    ]
+   ],
+   "top": 14.6,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 14.6,
+   "slopeToward": 195
+  },
+  {
+   "outline": [
+    [
+     53.4121964,
+     -1.5012016
+    ],
+    [
+     53.4119441,
+     -1.4995957
+    ],
+    [
+     53.4119649,
+     -1.4995865
+    ],
+    [
+     53.4122173,
+     -1.5011924
+    ]
+   ],
+   "top": 15.6,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4118664,
+     -1.5013476
+    ],
+    [
+     53.411614,
+     -1.4997417
+    ],
+    [
+     53.4119649,
+     -1.4995865
+    ],
+    [
+     53.4122173,
+     -1.5011924
+    ]
+   ],
+   "base": 15.6,
+   "top": 17.1,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 0.5,
+   "slopeToward": 195
+  },
+  {
+   "outline": [
+    [
+     53.4121824,
+     -1.5006748
+    ],
+    [
+     53.4120523,
+     -1.4998471
+    ],
+    [
+     53.4120784,
+     -1.4998356
+    ],
+    [
+     53.4122084,
+     -1.5006633
+    ]
+   ],
+   "top": 10.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 1.2,
+   "slopeToward": 195
+  },
+  {
+   "outline": [
+    [
+     53.4122084,
+     -1.5006633
+    ],
+    [
+     53.4120784,
+     -1.4998356
+    ],
+    [
+     53.4121131,
+     -1.4998202
+    ],
+    [
+     53.4122432,
+     -1.5006479
+    ]
+   ],
+   "top": 10.4,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 1.4,
+   "slopeToward": 15
+  }
+ ]
+}

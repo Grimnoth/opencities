@@ -1,0 +1,40 @@
+{
+  "id": "w524788018",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "Registered 2007 roof is 12 m. The old scan window overlapped its taller neighbor.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/524788018/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9530686,
+          -82.4605805
+        ],
+        [
+          27.9530675,
+          -82.4603331
+        ],
+        [
+          27.9530675,
+          -82.4603281
+        ],
+        [
+          27.9529595,
+          -82.4603287
+        ],
+        [
+          27.9529607,
+          -82.4605811
+        ]
+      ],
+      "top": 12.0,
+      "wall": "#c7b8a3",
+      "windows": "auto",
+      "roofColor": "#aaa8a2"
+    }
+  ]
+}

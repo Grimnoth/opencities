@@ -1,0 +1,174 @@
+{
+ "id": "w103990381",
+ "name": "The Gate",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 64,
+   "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_and_structures_in_Sheffield",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/103990381",
+  "https://environment.data.gov.uk/survey"
+ ],
+ "notes": "The heights of the roofs come from the Environment Agency's laser scan of March 2021 (1 m, Open Government Licence), and the height of the tower from a published list, which agrees with it. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.3769269,
+     -1.4699053
+    ],
+    [
+     53.376974,
+     -1.4694682
+    ],
+    [
+     53.3768803,
+     -1.4694398
+    ],
+    [
+     53.3768332,
+     -1.469877
+    ]
+   ],
+   "top": 60,
+   "wall": "#3f4346",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3768696,
+     -1.4696661
+    ],
+    [
+     53.3768896,
+     -1.4694809
+    ],
+    [
+     53.3769426,
+     -1.4694969
+    ],
+    [
+     53.3769227,
+     -1.4696822
+    ]
+   ],
+   "base": 60,
+   "top": 64,
+   "wall": "#55595c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.376974,
+     -1.4694682
+    ],
+    [
+     53.376977,
+     -1.46944
+    ],
+    [
+     53.3769315,
+     -1.4693206
+    ],
+    [
+     53.3768335,
+     -1.4694256
+    ]
+   ],
+   "top": 30.5,
+   "wall": "#9b6a53",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3768619,
+     -1.4696102
+    ],
+    [
+     53.3768803,
+     -1.4694398
+    ],
+    [
+     53.3768335,
+     -1.4694256
+    ],
+    [
+     53.3766881,
+     -1.4695805
+    ],
+    [
+     53.3767387,
+     -1.4696953
+    ],
+    [
+     53.376831,
+     -1.4696009
+    ]
+   ],
+   "top": 25,
+   "wall": "#9b6a53",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3767387,
+     -1.4696953
+    ],
+    [
+     53.3766881,
+     -1.4695805
+    ],
+    [
+     53.3766241,
+     -1.4696484
+    ],
+    [
+     53.3767045,
+     -1.4698517
+    ],
+    [
+     53.376766,
+     -1.4697801
+    ]
+   ],
+   "top": 22.3,
+   "wall": "#9b6a53",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     53.3769269,
+     -1.4699053
+    ],
+    [
+     53.3769202,
+     -1.4699676
+    ],
+    [
+     53.3767993,
+     -1.4701069
+    ],
+    [
+     53.3767541,
+     -1.4699923
+    ],
+    [
+     53.3768465,
+     -1.469881
+    ]
+   ],
+   "top": 36,
+   "wall": "#7d7f80",
+   "windows": "separate"
+  }
+ ]
+}

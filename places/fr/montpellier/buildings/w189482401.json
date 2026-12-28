@@ -1,0 +1,40 @@
+{
+ "id": "w189482401",
+ "name": "Bâtiment 50 - Plateforme d'imagerie RMN",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6324669, 3.8656296],
+    [43.6325478, 3.8655862],
+    [43.6324265, 3.8651768],
+    [43.6323412, 3.8652202]
+   ],
+   "top": 4.3,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6325199, 3.8655818],
+    [43.6324073, 3.8651948],
+    [43.6323454, 3.8652289],
+    [43.632458, 3.8656159]
+   ],
+   "top": 4.7,
+   "wall": "#d9d4c9",
+   "windows": "separate"
+  }
+ ]
+}

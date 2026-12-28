@@ -1,0 +1,270 @@
+{
+ "id": "w1097790109",
+ "name": "Svartmangatan 11-13",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1097790109",
+  "https://commons.wikimedia.org/wiki/File:Gamla_stan_February_2013_01.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height is from OpenStreetMap. The shape of the roof is typical for the old town. The walls can't be seen in the sun in the aerial photo, so their color is taken from a house nearby. The color of the roof is read from the aerial photo. Cornices, doors, dormers and chimneys are typical for the old town, not measured.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3245381,
+     18.071556
+    ],
+    [
+     59.3244124,
+     18.0717145
+    ],
+    [
+     59.3244618,
+     18.0718289
+    ],
+    [
+     59.3244932,
+     18.0717761
+    ],
+    [
+     59.3245246,
+     18.0718641
+    ],
+    [
+     59.32461,
+     18.0717585
+    ]
+   ],
+   "top": 21.8,
+   "roof": "gable",
+   "roofHeight": 4.3,
+   "wall": "#ae9e8b",
+   "roofColor": "#424547",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     59.3245382,
+     18.0715569
+    ],
+    [
+     59.3245363,
+     18.0715511
+    ],
+    [
+     59.3244109,
+     18.0717092
+    ],
+    [
+     59.3244128,
+     18.071715
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#cec3b1",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245333,
+     18.071632
+    ],
+    [
+     59.3245214,
+     18.0715959
+    ],
+    [
+     59.3245116,
+     18.0716083
+    ],
+    [
+     59.3245234,
+     18.0716444
+    ]
+   ],
+   "base": 17.75,
+   "top": 19.55,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244964,
+     18.0716785
+    ],
+    [
+     59.3244845,
+     18.0716424
+    ],
+    [
+     59.3244747,
+     18.0716547
+    ],
+    [
+     59.3244866,
+     18.0716909
+    ]
+   ],
+   "base": 17.75,
+   "top": 19.55,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244595,
+     18.071725
+    ],
+    [
+     59.3244476,
+     18.0716888
+    ],
+    [
+     59.3244378,
+     18.0717012
+    ],
+    [
+     59.3244497,
+     18.0717374
+    ]
+   ],
+   "base": 17.75,
+   "top": 19.55,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245246,
+     18.0718632
+    ],
+    [
+     59.3245264,
+     18.071869
+    ],
+    [
+     59.3246115,
+     18.0717637
+    ],
+    [
+     59.3246096,
+     18.0717579
+    ]
+   ],
+   "base": 16.95,
+   "top": 17.48,
+   "wall": "#cec3b1",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245288,
+     18.0717894
+    ],
+    [
+     59.3245405,
+     18.0718257
+    ],
+    [
+     59.3245504,
+     18.0718135
+    ],
+    [
+     59.3245387,
+     18.0717772
+    ]
+   ],
+   "base": 17.75,
+   "top": 19.55,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245639,
+     18.071746
+    ],
+    [
+     59.3245756,
+     18.0717823
+    ],
+    [
+     59.3245855,
+     18.0717701
+    ],
+    [
+     59.3245738,
+     18.0717337
+    ]
+   ],
+   "base": 17.75,
+   "top": 19.55,
+   "wall": "#515b61",
+   "roofColor": "#424547",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3245352,
+     18.0717037
+    ],
+    [
+     59.3245311,
+     18.0716913
+    ],
+    [
+     59.3245198,
+     18.0717056
+    ],
+    [
+     59.3245238,
+     18.071718
+    ]
+   ],
+   "base": 19.22,
+   "top": 22.9,
+   "wall": "#b7ab98",
+   "roofColor": "#2f3133",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     59.3244812,
+     18.0716288
+    ],
+    [
+     59.3244799,
+     18.0716251
+    ],
+    [
+     59.3244686,
+     18.0716394
+    ],
+    [
+     59.3244698,
+     18.0716431
+    ]
+   ],
+   "top": 2.8,
+   "wall": "#2f4a3f",
+   "roofColor": "#2f4a3f",
+   "windows": "none"
+  }
+ ]
+}

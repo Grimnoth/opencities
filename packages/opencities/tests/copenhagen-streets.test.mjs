@@ -61,6 +61,13 @@ test("foot decks have railings and no invisible 80 cm road shoulders", () => {
   assert.equal(world.floor(4, 3, 2.01), 0);
 });
 
+test("a raised road has no low wall beside a floor that a landmark's own model draws at its height", () => {
+  const road = [[8, 0, 0, 14, 80, 0, 14]], walls = (floors) => { const at = deckGeometry(road, "#606060", [], { banks: [], floors }).getAttribute("position"); return new Set(Array.from({ length: at.count }, (_, i) => (at.getY(i) > 7.5 ? Math.sign(at.getZ(i)) : 0)).filter(Boolean)); };
+  assert.equal(walls().size, 2);
+  assert.deepEqual([...walls([[4, 0, 13, 13.8, 80, 13, 13.8]])], [1]);
+  assert.equal(walls([[4, 0, 13, 6, 80, 13, 6]]).size, 2);
+});
+
 test("Cirkelbroen supports walking across all five platforms including their outer edges", () => {
   const decks = [], paths = { 0: "circle" };
   platforms(decks, paths, [{ id: "cirkelbroen" }]);

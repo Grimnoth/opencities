@@ -1,0 +1,87 @@
+{
+  "id": "w1122687954",
+  "name": "Asher",
+  "by": "unbowedgod",
+  "notes": "The 2007 grid predates this tower. The reported structural height is about 273 ft. The envelope and materials are schematic.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1122687954/full.json",
+    "https://floridayimby.com/2021/04/a-breakdown-of-phase-1-at-water-street-tampa-residential-buildings.html",
+    "https://www.waterstreettampa.com/live",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9448939,
+          -82.450527
+        ],
+        [
+          27.9448943,
+          -82.45121
+        ],
+        [
+          27.944292,
+          -82.4512104
+        ],
+        [
+          27.944088,
+          -82.4512106
+        ],
+        [
+          27.9440878,
+          -82.4507539
+        ],
+        [
+          27.9440876,
+          -82.4505276
+        ]
+      ],
+      "top": 23.0,
+      "wall": "#c0ae93",
+      "windows": "separate",
+      "roofColor": "#b0aba3"
+    },
+    {
+      "outline": [
+        [
+          27.94408624,
+          -82.45120356
+        ],
+        [
+          27.94408624,
+          -82.45053239
+        ],
+        [
+          27.94489472,
+          -82.45053239
+        ],
+        [
+          27.94489472,
+          -82.45120356
+        ],
+        [
+          27.94469709,
+          -82.45120356
+        ],
+        [
+          27.94469709,
+          -82.45075611
+        ],
+        [
+          27.94429285,
+          -82.45075611
+        ],
+        [
+          27.94429285,
+          -82.45120356
+        ]
+      ],
+      "top": 83.2,
+      "wall": "#cbb296",
+      "windows": "separate",
+      "roofColor": "#b1ada7",
+      "base": 23.0
+    }
+  ]
+}

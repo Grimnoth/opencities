@@ -1,0 +1,35 @@
+{
+  "id": "w613846223",
+  "name": "Retail annex",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/613846223/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json",
+    "https://www.csidfl.org/wp-content/uploads/2026/03/2025.11.17_csid_agenda_package.pdf"
+  ],
+  "notes": "Estimated height. The 1958 commercial parcel has a low rear range, with a 3.4 m roof and 4 m edge. The 35 m tag is inconsistent with both the scan and the existing roof in the aerial. The redevelopment approval describes a different design.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1265937,
+          -80.1437756
+        ],
+        [
+          26.1266721,
+          -80.1437797
+        ],
+        [
+          26.1266683,
+          -80.1439278
+        ],
+        [
+          26.1265882,
+          -80.1439237
+        ]
+      ],
+      "top": 4
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Islamabad lessons
+
+- **Faisal Mosque (`r12715128`):** OpenStreetMap's multipolygon relation already contains 25 detailed building parts (eight-sided tent hall and four 90 m minarets), while the relation's own `height` tag is `8` (the podium). Keeping `buildings/r12715128.json` without `sections` preserves OSM's 25-part geometry while correcting the `height` fact to 90 m. Because Vedat Dalokay died in 1991 and Pakistan lacks a clear freedom-of-panorama exception for detailed 3D models, keep the existing simple shape rather than adding a custom `.glb` model (same applies to Pakistan Monument by Arif Masood).
+- **Satellite greenery:** `packages/opencities/src/builder/cities/pk-islamabad.mjs` uses the 0.16%-cloud Sentinel-2 L2A scene of 2026-09-26 and ESA WorldCover 10 m (`CC BY 4.0`) to fill unmapped green sectors, Shakarparian Forest, and Margalla Hills slopes with real trees and canopy coverage.
+- **Estimated heights:** Only 10 of 9,779 mapped buildings had recorded heights and 66 had floors, so most buildings are estimated. Saudi Pak Tower (`w23520214`) was estimated at 25.5 m and is 72 m.
+- **No city border relation:** OpenStreetMap has no administrative boundary relation for Islamabad linked to `node/316440978`, so roaming transitions halfway into overlapping neighbors (`pk/rawalpindi`).
+- **Terrain relief:** The Margalla Hills rise roughly 400 m above the plains at the north edge of the 4 km reach.

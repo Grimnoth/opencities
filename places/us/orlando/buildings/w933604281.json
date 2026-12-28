@@ -1,0 +1,43 @@
+{
+  "id": "w933604281",
+  "name": "Residential house",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/933604281/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_FDEM_Orange_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://vgispublic.ocpafl.org/server/rest/services/DynamicForJs/PARCEL/MapServer/1"
+  ],
+  "notes": "Estimated two-story residential height replacing 19.5 m pre-construction tree canopy returns in the 2018 scan (OCPA parcel code 0104, two stories, built 2019).",
+  "sections": [
+    {
+      "outline": [
+        [
+          28.5706836,
+          -81.3878308
+        ],
+        [
+          28.5705245,
+          -81.3878283
+        ],
+        [
+          28.5705236,
+          -81.3877707
+        ],
+        [
+          28.5705103,
+          -81.3877686
+        ],
+        [
+          28.5705079,
+          -81.3877036
+        ],
+        [
+          28.5706851,
+          -81.3877086
+        ]
+      ],
+      "top": 7.5
+    }
+  ]
+}

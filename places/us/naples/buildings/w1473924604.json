@@ -1,0 +1,14 @@
+{
+  "id": "w1473924604",
+  "name": "Building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1473924604/full.json",
+    "https://www.fisheries.noaa.gov/inport/item/59066",
+    "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer/exportImage?bbox=-81.7672918%2C26.0974668%2C-81.7666115%2C26.0980776&bboxSR=4326&imageSR=4326&size=384%2C384&adjustAspectRatio=false&format=jpg&compressionQuality=92&interpolation=RSP_BilinearInterpolation&f=image"
+  ],
+  "notes": "Survey B reads 18.0 m here. The scan predates clearing. Canopy texture continues across both new footprints and the aerial shows cleared ground. Height is estimated from the footprint and nearby low roofs, not measured.",
+  "sections": [
+    {"outline": [[26.0977706, -81.7670904], [26.0977706, -81.7671054], [26.0976942, -81.7671004], [26.0977212, -81.7668102], [26.097793, -81.7668202], [26.097793, -81.7668052], [26.0978155, -81.7667902], [26.0978514, -81.7667952], [26.09782, -81.7670954]], "top": 8.5, "windows": "auto"}
+  ]
+}

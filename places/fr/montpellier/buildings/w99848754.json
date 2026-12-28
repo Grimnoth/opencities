@@ -1,0 +1,53 @@
+{
+ "id": "w99848754",
+ "name": "CIRAD",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.7,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6502131, 3.8690724],
+    [43.6501322, 3.8688305],
+    [43.6501188, 3.8688057],
+    [43.6501008, 3.8687995],
+    [43.6500379, 3.8688367],
+    [43.650011, 3.8688615],
+    [43.6500065, 3.8688739],
+    [43.6500065, 3.8688863],
+    [43.6501008, 3.869153],
+    [43.6501188, 3.8691592],
+    [43.6502041, 3.8691034],
+    [43.6502131, 3.8690848]
+   ],
+   "top": 4.3,
+   "wall": "#ddd5c4",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.65021, 3.869099],
+    [43.6502166, 3.8690851],
+    [43.6502172, 3.8690684],
+    [43.6501203, 3.868802],
+    [43.6500987, 3.8687938],
+    [43.6500083, 3.868857],
+    [43.6500021, 3.8688877],
+    [43.6500991, 3.8691532],
+    [43.6501212, 3.8691604]
+   ],
+   "top": 4.7,
+   "wall": "#ddd5c4",
+   "windows": "separate"
+  }
+ ]
+}

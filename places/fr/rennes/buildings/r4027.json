@@ -1,0 +1,245 @@
+{
+  "id": "r4027",
+  "name": "Parlement de Bretagne",
+  "by": "GuillaumeASSIER",
+  "facts": {
+    "height": {
+      "value": 32,
+      "source": "https://www.openstreetmap.org/relation/4027",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/relation/4027/full.json",
+    "https://en.wikipedia.org/wiki/Palais_du_Parlement_de_Bretagne"
+  ],
+  "notes": "The walls stand 18.3 m up to the gutter, measured in IGN BD TOPO, the French national map. The steep slate roofs are drawn as gables: the wings reach 29.5 m and the central pavilion of the south facade the map's recorded 32 m. The real roofs are mansards of three pavilions with dormers, simplified here. The four wings are drawn apart so the inner courtyard stays open. Colors estimated from photos on Wikimedia Commons.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.11297,
+          -1.67824
+        ],
+        [
+          48.11297,
+          -1.67739
+        ],
+        [
+          48.11311,
+          -1.67739
+        ],
+        [
+          48.11311,
+          -1.67824
+        ]
+      ],
+      "top": 18.3,
+      "roof": "flat",
+      "wall": "#a3a099",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.11297,
+          -1.67824
+        ],
+        [
+          48.11297,
+          -1.67739
+        ],
+        [
+          48.11311,
+          -1.67739
+        ],
+        [
+          48.11311,
+          -1.67824
+        ]
+      ],
+      "base": 18.3,
+      "top": 29.5,
+      "roof": "gable",
+      "roofHeight": 11.2,
+      "wall": "#4d5560",
+      "roofColor": "#4d5560"
+    },
+    {
+      "outline": [
+        [
+          48.11253,
+          -1.67824
+        ],
+        [
+          48.11253,
+          -1.67739
+        ],
+        [
+          48.11279,
+          -1.67739
+        ],
+        [
+          48.11279,
+          -1.67824
+        ]
+      ],
+      "top": 18.3,
+      "roof": "flat",
+      "wall": "#a3a099",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.11253,
+          -1.67824
+        ],
+        [
+          48.11253,
+          -1.67739
+        ],
+        [
+          48.11279,
+          -1.67739
+        ],
+        [
+          48.11279,
+          -1.67824
+        ]
+      ],
+      "base": 18.3,
+      "top": 29.5,
+      "roof": "gable",
+      "roofHeight": 11.2,
+      "wall": "#4d5560",
+      "roofColor": "#4d5560"
+    },
+    {
+      "outline": [
+        [
+          48.11279,
+          -1.67764
+        ],
+        [
+          48.11279,
+          -1.67739
+        ],
+        [
+          48.11297,
+          -1.67739
+        ],
+        [
+          48.11297,
+          -1.67764
+        ]
+      ],
+      "top": 18.3,
+      "roof": "flat",
+      "wall": "#a3a099",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.11279,
+          -1.67764
+        ],
+        [
+          48.11279,
+          -1.67739
+        ],
+        [
+          48.11297,
+          -1.67739
+        ],
+        [
+          48.11297,
+          -1.67764
+        ]
+      ],
+      "base": 18.3,
+      "top": 29.5,
+      "roof": "gable",
+      "roofHeight": 11.2,
+      "wall": "#4d5560",
+      "roofColor": "#4d5560"
+    },
+    {
+      "outline": [
+        [
+          48.11279,
+          -1.67824
+        ],
+        [
+          48.11279,
+          -1.67799
+        ],
+        [
+          48.11297,
+          -1.67799
+        ],
+        [
+          48.11297,
+          -1.67824
+        ]
+      ],
+      "top": 18.3,
+      "roof": "flat",
+      "wall": "#a3a099",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          48.11279,
+          -1.67824
+        ],
+        [
+          48.11279,
+          -1.67799
+        ],
+        [
+          48.11297,
+          -1.67799
+        ],
+        [
+          48.11297,
+          -1.67824
+        ]
+      ],
+      "base": 18.3,
+      "top": 29.5,
+      "roof": "gable",
+      "roofHeight": 11.2,
+      "wall": "#4d5560",
+      "roofColor": "#4d5560"
+    },
+    {
+      "outline": [
+        [
+          48.11253,
+          -1.67795
+        ],
+        [
+          48.11253,
+          -1.67768
+        ],
+        [
+          48.11279,
+          -1.67768
+        ],
+        [
+          48.11279,
+          -1.67795
+        ]
+      ],
+      "base": 18.3,
+      "top": 32,
+      "roof": "pointed",
+      "roofHeight": 13.7,
+      "wall": "#4d5560",
+      "roofColor": "#4d5560"
+    }
+  ]
+}

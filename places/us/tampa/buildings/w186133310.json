@@ -1,0 +1,93 @@
+{
+  "id": "w186133310",
+  "name": "Tampa Theatre auditorium",
+  "by": "unbowedgod",
+  "notes": "Rear auditorium behind the Franklin Street offices. Most of its broad roof is 16 to 21.7 m above grade, with a 12 m east service strip. The sloping profile approximates the truss envelope. The duplicate 46.44 m tag belongs to neither this hall nor the adjacent shop.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/186133310/full.json",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_HillsboroughCo_2007/ept.json",
+    "https://npgallery.nps.gov/GetAsset/c94a4626-ea47-4b29-9e76-3f43c0936d42/"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.9505081,
+          -82.4586859
+        ],
+        [
+          27.9504421,
+          -82.4586569
+        ],
+        [
+          27.9505461,
+          -82.4583522
+        ],
+        [
+          27.9508176,
+          -82.458471
+        ],
+        [
+          27.9507135,
+          -82.4587758
+        ]
+      ],
+      "top": 12.1,
+      "wall": "#9b4939",
+      "windows": "none",
+      "roofColor": "#616970"
+    },
+    {
+      "outline": [
+        [
+          27.95044211,
+          -82.45865663
+        ],
+        [
+          27.95052963,
+          -82.45840056
+        ],
+        [
+          27.9507994,
+          -82.4585187
+        ],
+        [
+          27.95071189,
+          -82.45877478
+        ]
+      ],
+      "top": 21.7,
+      "wall": "#9b4939",
+      "windows": "none",
+      "roofColor": "#616970",
+      "base": 12.1,
+      "roof": "gable",
+      "roofHeight": 5.7
+    },
+    {
+      "outline": [
+        [
+          27.95052963,
+          -82.45840056
+        ],
+        [
+          27.95054551,
+          -82.45835408
+        ],
+        [
+          27.95060834,
+          -82.4583816
+        ],
+        [
+          27.95059246,
+          -82.45842808
+        ]
+      ],
+      "top": 17.0,
+      "wall": "#9b4939",
+      "windows": "none",
+      "roofColor": "#616970",
+      "base": 12.1
+    }
+  ]
+}

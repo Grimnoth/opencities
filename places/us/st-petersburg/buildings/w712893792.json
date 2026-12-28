@@ -1,0 +1,51 @@
+{
+  "id": "w712893792",
+  "name": "Building",
+  "by": "unbowedgod",
+  "notes": "The warehouse roof rises from 9 m to roughly 13 m. Estimate from Pinellas 3DEP roof returns and the matching NAIP outline. The mapped 15 m top is unsupported.",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/712893792",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/FL_Peninsular_Pinellas_2018/ept.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "sections": [
+    {
+      "outline": [
+        [
+          27.7700796,
+          -82.6576354
+        ],
+        [
+          27.77008,
+          -82.6564013
+        ],
+        [
+          27.7688369,
+          -82.6563975
+        ],
+        [
+          27.7685094,
+          -82.6563965
+        ],
+        [
+          27.7685019,
+          -82.6573172
+        ],
+        [
+          27.7687169,
+          -82.6573194
+        ],
+        [
+          27.7687143,
+          -82.6576362
+        ],
+        [
+          27.7691974,
+          -82.6576359
+        ]
+      ],
+      "top": 13,
+      "windows": "auto"
+    }
+  ]
+}

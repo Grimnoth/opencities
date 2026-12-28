@@ -1,0 +1,113 @@
+{
+  "id": "th/nakhon-sawan",
+  "name": "Nakhon Sawan",
+  "region": "Nakhon Sawan Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "北榄坡",
+      "region": "那空沙旺府"
+    },
+    "es": {
+      "name": "Nakhon Sawan",
+      "region": "Provincia de Nakhon Sawan"
+    },
+    "fr": {
+      "name": "Nakhon Sawan",
+      "region": "Nakhon Sawan"
+    },
+    "ja": {
+      "name": "ナコン サワン",
+      "region": "ナコーンサワン県"
+    },
+    "de": {
+      "name": "Nakhon Sawan",
+      "region": "Nakhon Sawan"
+    },
+    "ru": {
+      "name": "Накхонсаван",
+      "region": "Накхонсаван"
+    },
+    "th": {
+      "name": "นครสวรรค์",
+      "region": "จังหวัดนครสวรรค์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    15.707,
+    100.129
+  ],
+  "reach": 4500,
+  "population": 82305,
+  "populationSource": "https://www.openstreetmap.org/relation/19985406",
+  "qualifies": "Nakhon Sawan has about 82,305 people.",
+  "osm": "relation/19985406",
+  "wikidata": "Q1012434",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1760,
+    "drawn": 1760,
+    "recorded": 0,
+    "floors": 6,
+    "guessed": 1754,
+    "sections": 5,
+    "bridges": 27,
+    "trees": 43277,
+    "mappedTrees": 0,
+    "joined": 56333,
+    "blocks": 31454
+  },
+  "relief": 34,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      15.71841,
+      100.12588
+    ],
+    "facing": 125,
+    "distance": 210,
+    "rise": 0.42,
+    "lookUp": 36
+  },
+  "walk": {
+    "at": [
+      15.718496,
+      100.1256
+    ],
+    "facing": 107,
+    "rise": 0.12
+  },
+  "landmarks": [
+    {"id":"w1477779826","name":"Wat Khiri Wong","wikidata":"Q56479335","names":{"de":"Wat Khiri Wong","th":"วัดคีรีวงศ์"}},
+    {"id":"n3549062434","name":"Wat Woranat Banphot","wikidata":"Q13020819","names":{"de":"Wat Woranat Banphot","th":"วัดวรนาถบรรพต"}},
+    {"id":"n11212239866","name":"Phasan"},
+    {"id":"w1477368477","name":"Chao Pho Thepharak Shrine"},
+    {"id":"n4935897321","name":"Sawan Park"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    }
+  ]
+}

@@ -59,16 +59,17 @@ export function readExtract(file, lists, [south, west, north, east], coast = [so
   const out = lists.map(() => []), relations = [], members = new Set();
   const open = (raw) => {
     const r = new Reader(raw), words = [], groups = [];
-    let grain = 100, lat0 = 0, lon0 = 0;
+    let grain = 100, dateGrain = 1000, lat0 = 0, lon0 = 0;
     r.each((f) => {
       if (f === 1) { const s = r.sub(); s.each((g) => { if (g === 1) { const w = s.sub(); words.push([w.at, w.end]); return 1; } }); return 1; }
       if (f === 2) { groups.push(r.sub()); return 1; }
       if (f === 17) { grain = r.int(); return 1; }
+      if (f === 18) { dateGrain = r.int(); return 1; }
       if (f === 19) { lat0 = r.int(); return 1; }
       if (f === 20) { lon0 = r.int(); return 1; }
     });
     const word = (i) => { const w = words[i]; return typeof w === "string" ? w : (words[i] = raw.toString("utf8", w[0], w[1])); };
-    return { groups, word, lat: (v) => (lat0 + grain * v) / 1e9, lon: (v) => (lon0 + grain * v) / 1e9 };
+    return { groups, word, dateGrain, lat: (v) => (lat0 + grain * v) / 1e9, lon: (v) => (lon0 + grain * v) / 1e9 };
   };
   const tagsOf = (keys, vals, word) => { const t = {}; keys.forEach((k, i) => (t[word(k)] = word(vals[i]))); return t; };
 
@@ -100,7 +101,7 @@ export function readExtract(file, lists, [south, west, north, east], coast = [so
   const touches = (line, [south, west, north, east]) => { let s = 90, w = 180, u = -90, e = -180; for (const p of line) if (p) { s = Math.min(s, p.lat); u = Math.max(u, p.lat); w = Math.min(w, p.lon); e = Math.max(e, p.lon); } return s <= north && u >= south && w <= east && e >= west; };
   const kept = new Map();
   for (const raw of blocks(file)) {
-    const { groups, word, lat, lon } = open(raw);
+    const { groups, word, dateGrain, lat, lon } = open(raw);
     for (const g of groups) g.each((f) => {
       if (f === 2) {
         const r = g.sub();
@@ -121,8 +122,8 @@ export function readExtract(file, lists, [south, west, north, east], coast = [so
       }
       if (f === 3) {
         const r = g.sub();
-        let id = 0, keys = [], vals = [], refs = null;
-        r.each((k) => { if (k === 1) id = r.int(); else if (k === 2) keys = r.list(); else if (k === 3) vals = r.list(); else if (k === 8) refs = r.sub(); else return; return 1; });
+        let id = 0, keys = [], vals = [], refs = null, info;
+        r.each((k) => { if (k === 1) id = r.int(); else if (k === 2) keys = r.list(); else if (k === 3) vals = r.list(); else if (k === 4) info = r.sub(); else if (k === 8) refs = r.sub(); else return; return 1; });
         const needed = members.has(id);
         if ((!needed && !keys.length) || !refs) return 1;
         const tags = tagsOf(keys, vals, word), lists = wants("way", tags);
@@ -130,7 +131,11 @@ export function readExtract(file, lists, [south, west, north, east], coast = [so
         const line = [], nodes = [];
         for (let ref = 0; refs.at < refs.end; ) { nodes.push((ref += refs.signed())); line.push(find(ref)); }
         if (needed) kept.set(id, line);
-        if (lists.length && touches(line, tags.natural === "coastline" ? coast : [south, west, north, east])) for (const l of lists) out[l].push({ type: "way", id, tags, nodes, geometry: line });
+        if (lists.length && touches(line, tags.natural === "coastline" ? coast : [south, west, north, east])) {
+          let timestamp;
+          info?.each((k) => { if (k === 2) { timestamp = new Date(info.int() * dateGrain).toISOString().slice(0, 19) + "Z"; return 1; } });
+          for (const l of lists) out[l].push({ type: "way", id, tags, nodes, geometry: line, ...(timestamp && { timestamp }) });
+        }
         return 1;
       }
     });

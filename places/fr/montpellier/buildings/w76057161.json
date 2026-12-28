@@ -1,0 +1,64 @@
+{
+ "id": "w76057161",
+ "name": "Salle polyvalente Agropolis International",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 4.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6466153, 3.869153],
+    [43.6465345, 3.8692337],
+    [43.646512, 3.8693019],
+    [43.6464806, 3.8693702],
+    [43.6464312, 3.8694322],
+    [43.6463503, 3.8694942],
+    [43.646265, 3.869519],
+    [43.6461707, 3.8696121],
+    [43.6462875, 3.8696369],
+    [43.6463683, 3.8696245],
+    [43.6464671, 3.8695563],
+    [43.6465525, 3.869426],
+    [43.6465929, 3.8693205]
+   ],
+   "top": 3.9,
+   "wall": "#dccfb6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6462712, 3.8695194],
+    [43.6461754, 3.8696218],
+    [43.6462303, 3.8696306],
+    [43.6462869, 3.8696305],
+    [43.6463413, 3.8696163],
+    [43.6464211, 3.8695733],
+    [43.6464665, 3.8695339],
+    [43.6465044, 3.8694886],
+    [43.6465388, 3.8694348],
+    [43.6465677, 3.8693753],
+    [43.6465894, 3.8693108],
+    [43.6466043, 3.8692435],
+    [43.6466125, 3.8691549],
+    [43.64651, 3.8692665],
+    [43.6465139, 3.869274],
+    [43.6464837, 3.8693516],
+    [43.6464483, 3.8694101],
+    [43.6464183, 3.8694451],
+    [43.6463474, 3.8694971]
+   ],
+   "top": 4.3,
+   "wall": "#dccfb6",
+   "windows": "separate"
+  }
+ ]
+}

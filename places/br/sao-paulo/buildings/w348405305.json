@@ -1,0 +1,28 @@
+{
+  "id": "w348405305",
+  "name": "Rochaverá Corporate Towers - Marble Tower",
+  "by": "Iucarassi",
+  "facts": {
+    "height": {
+      "value": 80,
+      "source": "https://aflalogasperini.com.br/rochavera-corporate-towers/",
+      "checked": "2026-12-26"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/348405305",
+    "https://aflalogasperini.com.br/rochavera-corporate-towers/",
+    "https://www.b3.com.br/data/files/0A/B1/E7/1D/9BED371045F0BD37AC094EA8/Anexo%20C.1%20-%20Prospecto%20Preliminar%20_Diagramado%20Limpo_%20-%20FII%20Autonomy.pdf#page=49",
+    "https://acervoaflalogasperini.arq.br/rochavera-corporate/"
+  ],
+  "notes": "Marginal Pinheiros. Simplified OSM footprint. Colors, setbacks, lobby and roof levels are estimates. Tower B. The design firm's published heights replace the older estimates in the map.",
+  "sections": [
+    {"outline":[[-23.623451,-46.7005484],[-23.6236149,-46.7001941],[-23.623401,-46.7000762],[-23.6232371,-46.7004305]],"top":6.4,"wall":"#506269","roofColor":"#506269","windows":"glass"},
+    {"outline":[[-23.6234535,-46.700572],[-23.6236338,-46.7001823],[-23.6233985,-46.7000526],[-23.6232182,-46.7004423]],"base":6.4,"top":7.2,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.6234532,-46.7005689],[-23.6236314,-46.7001839],[-23.6233988,-46.7000557],[-23.6232206,-46.7004407]],"base":7.2,"top":70.4,"wall":"#839b9c","roofColor":"#858988","windows":"bands"},
+    {"outline":[[-23.6233177,-46.7004995],[-23.6233522,-46.7005185],[-23.6233561,-46.7005101],[-23.6233216,-46.7004911]],"base":7.2,"top":70.4,"wall":"#c7bbac","roofColor":"#c7bbac","windows":"none"},
+    {"outline":[[-23.6234533,-46.70057],[-23.6236322,-46.7001834],[-23.6233987,-46.7000546],[-23.6232198,-46.7004412]],"base":70.4,"top":72,"wall":"#c7bbac","roofColor":"#858988","windows":"none"},
+    {"outline":[[-23.6234496,-46.7005356],[-23.6236047,-46.7002006],[-23.6234024,-46.700089],[-23.6232473,-46.700424]],"base":72,"top":77.2,"wall":"#6e8e95","roofColor":"#858988","windows":"glass"},
+    {"outline":[[-23.6234457,-46.700422],[-23.6235186,-46.7002645],[-23.6234063,-46.7002026],[-23.6233334,-46.7003601]],"base":77.2,"top":80,"wall":"#adaca6","roofColor":"#858988","windows":"none"}
+  ]
+}

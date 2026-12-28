@@ -1,0 +1,120 @@
+{
+  "id": "th/phayao",
+  "name": "Phayao",
+  "region": "Phayao Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Phayao",
+      "region": "Phayao"
+    },
+    "ja": {
+      "name": "パヤオ",
+      "region": "パヤオ県"
+    },
+    "ru": {
+      "name": "Пхаяу",
+      "region": "Пхаяу"
+    },
+    "th": {
+      "name": "พะเยา",
+      "region": "จังหวัดพะเยา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    19.172,
+    99.896
+  ],
+  "reach": 4000,
+  "population": 19118,
+  "populationSource": "https://www.openstreetmap.org/node/367367305",
+  "qualifies": "Phayao has about 19,118 people.",
+  "osm": "node/367367305",
+  "wikidata": "Q1207122",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 319,
+    "drawn": 319,
+    "recorded": 0,
+    "floors": 7,
+    "guessed": 312,
+    "sections": 14,
+    "bridges": 4,
+    "trees": 45432,
+    "mappedTrees": 4,
+    "joined": 29345,
+    "blocks": 16891
+  },
+  "relief": 39,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      19.17585,
+      99.8893
+    ],
+    "facing": 285,
+    "distance": 150,
+    "rise": 0.27,
+    "lookUp": 6
+  },
+  "walk": {
+    "at": [
+      19.17599,
+      99.88974
+    ],
+    "facing": 252,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w534387042","name":"Wat Si Khom Kham","wikidata":"Q13020844","names":{"th":"วัดศรีโคมคำ"}},
+    {"id":"n11235911872","name":"Wat Phra That Chom Thong","wikidata":"Q13020744","names":{"de":"Wat Phra That Chom Thong","th":"วัดพระธาตุจอมทอง"}},
+    {"id":"n6315215537","name":"Nagas of Phayao Lake"},
+    {"id":"w1212763493","name":"Wat Si Umong Kham","wikidata":"Q56598951","names":{"de":"Wat Si Umong Kham","th":"วัดศรีอุโมงค์คำ"}},
+    {"id":"n5230006780","name":"Wat Tilok Aram","wikidata":"Q16004173","names":{"de":"Wat Tilok Aram","it":"Wat Tilok Aram","th":"วัดติโลกอาราม"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    }
+  ],
+  "private": ["w669272987"]
+}

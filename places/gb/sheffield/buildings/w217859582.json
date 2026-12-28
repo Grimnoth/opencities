@@ -1,0 +1,134 @@
+{
+ "id": "w217859582",
+ "name": "Spion Kop",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 23.1,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/217859582"
+ ],
+ "notes": "One part of Hillsborough Stadium, kept to plain sections because the design may be protected. Footprint from OpenStreetMap, and heights and roof lines from the Environment Agency's 1 m laser scan of March 2021. Seats and colors are estimated. Made by site/scripts/art/sheffield-plain.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.4108277,
+     -1.5000116
+    ],
+    [
+     53.4107352,
+     -1.4994228
+    ],
+    [
+     53.4115534,
+     -1.4990609
+    ],
+    [
+     53.411646,
+     -1.4996496
+    ]
+   ],
+   "top": 15.8,
+   "windows": "none",
+   "wall": "#a7a59f",
+   "roofColor": "#5b7fa8",
+   "roof": "slope",
+   "roofHeight": 15.4,
+   "slopeToward": 285
+  },
+  {
+   "outline": [
+    [
+     53.4107282,
+     -1.4994259
+    ],
+    [
+     53.4108181,
+     -1.4992646
+    ],
+    [
+     53.4114378,
+     -1.4989874
+    ],
+    [
+     53.4115647,
+     -1.4990559
+    ]
+   ],
+   "top": 19.7,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0"
+  },
+  {
+   "outline": [
+    [
+     53.4108162,
+     -1.4999855
+    ],
+    [
+     53.4107489,
+     -1.4995571
+    ],
+    [
+     53.4115853,
+     -1.4991871
+    ],
+    [
+     53.4116472,
+     -1.4995805
+    ]
+   ],
+   "base": 16.4,
+   "top": 22.5,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 5.1,
+   "slopeToward": 285
+  },
+  {
+   "outline": [
+    [
+     53.4107489,
+     -1.4995571
+    ],
+    [
+     53.4107276,
+     -1.4994215
+    ],
+    [
+     53.4108181,
+     -1.4992646
+    ],
+    [
+     53.4114378,
+     -1.4989874
+    ],
+    [
+     53.4115643,
+     -1.499053
+    ],
+    [
+     53.4115853,
+     -1.4991871
+    ]
+   ],
+   "base": 19.7,
+   "top": 22.5,
+   "windows": "none",
+   "wall": "#8f9497",
+   "roofColor": "#aeb1b0",
+   "roof": "slope",
+   "roofHeight": 1.8,
+   "slopeToward": 105
+  }
+ ]
+}

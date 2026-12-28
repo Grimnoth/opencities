@@ -1,0 +1,135 @@
+{
+  "id": "th/rayong",
+  "name": "Rayong",
+  "region": "Rayong Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "罗勇",
+      "region": "羅勇府"
+    },
+    "fr": {
+      "name": "Rayong",
+      "region": "Rayong"
+    },
+    "ja": {
+      "name": "ラヨーン",
+      "region": "ラヨーン県"
+    },
+    "ru": {
+      "name": "Районг",
+      "region": "Районг"
+    },
+    "th": {
+      "name": "ระยอง",
+      "region": "จังหวัดระยอง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    12.68179,
+    101.27777
+  ],
+  "reach": 5000,
+  "population": 63565,
+  "populationSource": "https://www.openstreetmap.org/relation/20062101",
+  "qualifies": "Rayong has about 63,565 people.",
+  "osm": "relation/20062101",
+  "wikidata": "Q1015123",
+  "style": "bangkok",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1601,
+    "drawn": 1601,
+    "recorded": 2,
+    "floors": 9,
+    "guessed": 1590,
+    "sections": 4,
+    "bridges": 45,
+    "trees": 11080,
+    "mappedTrees": 0,
+    "joined": 58776,
+    "blocks": 33144
+  },
+  "relief": 28,
+  "built": "2026-12-26",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      12.666094,
+      101.241866
+    ],
+    "facing": 48,
+    "distance": 75,
+    "rise": 0.09,
+    "lookUp": 6
+  },
+  "walk": {
+    "at": [
+      12.665955,
+      101.242045
+    ],
+    "facing": 308,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {"id":"n2711505254","name":"Phra Chedi Klang Nam","wikidata":"Q30673285","names":{"th":"พระเจดีย์กลางน้ำ"}},
+    {"id":"w168899785","name":"Wat Pa Pradu","wikidata":"Q1702650","names":{"de":"Wat Pa Pradu","th":"วัดป่าประดู่"}},
+    {"id":"w1571239114","name":"King Taksin Shrine","names":{"th":"ศาลสมเด็จพระเจ้าตากสิน"}},
+    {"id":"n4626780495","name":"Wat Khot Thimtharam","wikidata":"Q104164645","names":{"de":"Wat Khot Thimtharam","th":"วัดโขดทิมทาราม"}},
+    {"id":"w1558593604","name":"Shrine of Phra Phuttha Angkhirot","names":{"th":"หอพระพุทธอังคีรส"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:(2022)_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9B%E0%B9%88%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B9%E0%B9%88_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87,Wat_Pa_Pradu,Rayong_(28).jpg",
+      "used": "Shape of Wat Pa Pradu"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88_%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%A5%E0%B8%B8%E0%B9%88%E0%B8%A1.JPG",
+      "used": "Shape of Wat Lum Mahachai Chumphon"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:%E0%B8%AD%E0%B8%B8%E0%B9%82%E0%B8%9A%E0%B8%AA%E0%B8%96(%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88)%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B9%82%E0%B8%82%E0%B8%94%E0%B8%97%E0%B8%B4%E0%B8%A1%E0%B8%97%E0%B8%B2%E0%B8%A3%E0%B8%B2%E0%B8%A1.JPG",
+      "used": "Shape of Wat Khot Thimtharam"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:(2022)_%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%81%E0%B8%A5%E0%B8%B2%E0%B8%87%E0%B8%99%E0%B9%89%E0%B8%B3_%E0%B8%AD.%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87_%E0%B8%88.%E0%B8%A3%E0%B8%B0%E0%B8%A2%E0%B8%AD%E0%B8%87_(1).jpg",
+      "used": "Shape of Phra Chedi Klang Nam"
+    }
+  ]
+}

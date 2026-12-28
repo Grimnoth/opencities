@@ -1,0 +1,75 @@
+{
+  "id": "w396858778",
+  "name": "Olivia Star",
+  "by": "dzienisz",
+  "facts": {
+    "height": {
+      "value": 180,
+      "source": "https://www.oliviacentre.com/budynki/olivia-star/",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/396858778",
+    "https://commons.wikimedia.org/wiki/File:Gdansk_Olivia_BC.jpg",
+    "https://pl.wikipedia.org/wiki/Olivia_Star"
+  ],
+  "notes": "The owner's page gives 156/180 m: the glass front ends at 156 m and the mast at 180 m. The outline, and the roof's 10 m fall toward the west-south-west, are from OpenStreetMap. The mast's place and 1.6 m width and the colors are estimated from the photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          54.4032253,
+          18.5706492
+        ],
+        [
+          54.4033133,
+          18.5710025
+        ],
+        [
+          54.4036542,
+          18.5707509
+        ],
+        [
+          54.4035265,
+          18.5702354
+        ],
+        [
+          54.4031867,
+          18.5704881
+        ]
+      ],
+      "top": 156,
+      "roof": "slope",
+      "roofHeight": 10,
+      "slopeToward": 247,
+      "wall": "#5b7fa3",
+      "roofColor": "#6f7b86",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [
+          54.4034509,
+          18.5708015
+        ],
+        [
+          54.4034509,
+          18.5708262
+        ],
+        [
+          54.4034653,
+          18.5708262
+        ],
+        [
+          54.4034653,
+          18.5708015
+        ]
+      ],
+      "base": 146,
+      "top": 180,
+      "wall": "#d9dcdf",
+      "windows": "none"
+    }
+  ]
+}

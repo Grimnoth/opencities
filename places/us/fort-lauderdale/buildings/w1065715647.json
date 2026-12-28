@@ -1,0 +1,34 @@
+{
+  "id": "w1065715647",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1065715647/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. The canopy continues across the footprint boundaries without a level roof patch. This estimate uses neighboring low roofs. The scan gives little direct evidence for the roof beneath the trees.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1120519,
+          -80.1375942
+        ],
+        [
+          26.1120551,
+          -80.1376691
+        ],
+        [
+          26.1119501,
+          -80.1376748
+        ],
+        [
+          26.1119469,
+          -80.1375999
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}

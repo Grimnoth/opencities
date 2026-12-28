@@ -1,0 +1,173 @@
+{
+  "id": "us/naples",
+  "name": "Naples",
+  "region": "Florida",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Naples",
+      "region": "佛罗里达州"
+    },
+    "es": {
+      "name": "Nápoles",
+      "region": "Florida"
+    },
+    "fr": {
+      "name": "Naples",
+      "region": "Floride"
+    },
+    "ja": {
+      "name": "Naples",
+      "region": "フロリダ州"
+    },
+    "de": {
+      "name": "Naples",
+      "region": "Florida"
+    },
+    "pt": {
+      "name": "Naples",
+      "region": "Flórida"
+    },
+    "it": {
+      "name": "Napoli",
+      "region": "Florida"
+    },
+    "ko": {
+      "name": "Naples",
+      "region": "플로리다"
+    },
+    "hi": {
+      "name": "Naples",
+      "region": "फ़्लोरिडा"
+    },
+    "pl": {
+      "name": "Naples",
+      "region": "Floryda"
+    },
+    "ru": {
+      "name": "Нейплс",
+      "region": "Флорида"
+    },
+    "he": {
+      "name": "Naples",
+      "region": "פלורידה"
+    },
+    "fi": {
+      "name": "Naples",
+      "region": "Florida"
+    },
+    "ar": {
+      "name": "Naples",
+      "region": "فلوريدا"
+    },
+    "id": {
+      "name": "Naples",
+      "region": "Florida"
+    },
+    "tr": {
+      "name": "Naples",
+      "region": "Florida"
+    },
+    "vi": {
+      "name": "Naples",
+      "region": "Florida"
+    },
+    "ne": {
+      "name": "Naples",
+      "region": "फ्लोरिडा"
+    },
+    "th": {
+      "name": "Naples",
+      "region": "รัฐฟลอริดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.126,
+    -81.785
+  ],
+  "reach": 3350,
+  "population": 19115,
+  "populationSource": "https://www.openstreetmap.org/relation/1216778",
+  "qualifies": "Naples has about 19,115 people.",
+  "osm": "relation/1216778",
+  "wikidata": "Q257830",
+  "style": "city",
+  "maintainers": [
+    "unbowedgod"
+  ],
+  "photos": [
+    670,
+    1541,
+    3518
+  ],
+  "counts": {
+    "mapped": 11779,
+    "drawn": 11779,
+    "recorded": 0,
+    "floors": 20,
+    "guessed": 11759,
+    "sections": 253,
+    "bridges": 7,
+    "trees": 3036,
+    "mappedTrees": 725,
+    "canopy": 2311,
+    "measured": 11475,
+    "notMeasured": 303
+  },
+  "relief": 5,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights and ground heights from the 2019 laser scan"
+    }
+  ],
+  "landmarks": [
+    {"id":"w523306142","name":"The Naples Players at Sugden Theatre","wikidata":"Q14686267","names":{}},
+    {"id":"w490228118","name":"Naples Art Institute at Cambier Park"},
+    {"id":"w1184573470","name":"Tin City Building 1"},
+    {"id":"w1001719001","name":"Naples Depot Museum","wikidata":"Q72602193","names":{}},
+    {"id":"w524562348","name":"Kapnick Hall at Naples Botanical Garden"}
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      26.1420282,
+      -81.7976159
+    ],
+    "facing": 278,
+    "distance": 610,
+    "rise": 0.43
+  },
+  "walk": {
+    "at": [
+      26.1419467,
+      -81.7976162
+    ],
+    "facing": 353,
+    "rise": -0.19
+  }
+}

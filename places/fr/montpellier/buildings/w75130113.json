@@ -1,0 +1,68 @@
+{
+ "id": "w75130113",
+ "name": "Havre Saint-Pierre G",
+ "by": "valentinplanes",
+ "facts": {
+  "height": {
+   "value": 27.5,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-27"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights of the main roofs are from the city's official 3D model of 2020. The color and the kind of window are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [43.6066989, 3.8886063],
+    [43.6067573, 3.8885815],
+    [43.6067663, 3.8886249],
+    [43.6067887, 3.8886125],
+    [43.6067887, 3.8885939],
+    [43.6068696, 3.8885691],
+    [43.6068336, 3.8883954],
+    [43.6067842, 3.888414],
+    [43.6067887, 3.8884264],
+    [43.6067303, 3.8884388],
+    [43.6067258, 3.888414],
+    [43.6066674, 3.8884326],
+    [43.6066854, 3.8885381]
+   ],
+   "top": 24.8,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6066986, 3.8886086],
+    [43.6067529, 3.8885897],
+    [43.6067597, 3.8886266],
+    [43.6067881, 3.8886167],
+    [43.6067842, 3.8885958],
+    [43.6068649, 3.8885677],
+    [43.6068333, 3.8883958],
+    [43.6067792, 3.8884147],
+    [43.6067817, 3.888428],
+    [43.6067271, 3.888447],
+    [43.6067218, 3.8884184],
+    [43.6066671, 3.8884374]
+   ],
+   "top": 25.2,
+   "wall": "#dcc096",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.6067785, 3.8885582],
+    [43.6067718, 3.8885214],
+    [43.6067408, 3.8885322],
+    [43.6067476, 3.888569]
+   ],
+   "top": 27.5,
+   "wall": "#dcc096",
+   "windows": "separate"
+  }
+ ]
+}

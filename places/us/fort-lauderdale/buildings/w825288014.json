@@ -1,0 +1,34 @@
+{
+  "id": "w825288014",
+  "name": "Low building",
+  "by": "unbowedgod",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/825288014/full.json",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_FL_Southeast_B1_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Estimated height. The east end is under a tree reaching 19 m. A large patch on the other end is level at 4 to 4.5 m, consistent with nearby low roofs.",
+  "sections": [
+    {
+      "outline": [
+        [
+          26.1242257,
+          -80.1256462
+        ],
+        [
+          26.1242272,
+          -80.1253993
+        ],
+        [
+          26.1241321,
+          -80.1253987
+        ],
+        [
+          26.1241306,
+          -80.1256455
+        ]
+      ],
+      "top": 4.5
+    }
+  ]
+}
