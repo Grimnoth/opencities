@@ -8,6 +8,9 @@ test("a signature names the exact model", () => {
   assert.deepEqual(helpersIn(signed("Claude Opus 5.6", "Claude Opus 5.6 (1M context)", "Copilot")), ["Claude Opus 5.6", "GitHub Copilot"]);
   assert.deepEqual(helpersIn(signed("GPT-5.6 Sol", "Gemini 4 Pro", "Grok 4.7", "Devin AI", "Codex")), ["GPT-5.6 Sol", "Gemini 4 Pro", "Grok 4.7", "Devin", "Codex"]);
 });
+test("capital letters don't make another model", () => {
+  assert.deepEqual(helpersIn(signed("codex", "Codex", "gpt-6.3 sol", "GPT-6.3 Sol", "claude opus 5.6", "GEMINI 4 pro", "Gemini 4 Pro")), ["Codex", "GPT-6.3 Sol", "Claude Opus 5.6", "Gemini 4 Pro"]);
+});
 test("a tool without its model counts only when no model of that company signed", () => {
   assert.deepEqual(helpersIn(signed("Claude")), ["Claude"]);
   assert.deepEqual(helpersIn(signed("Claude", "Claude Sonnet 5.6")), ["Claude Sonnet 5.6"]);
@@ -39,6 +42,14 @@ test("only the contributor's own commits count, signatures are asked for once, a
   assert.equal(questions.length, 1);
   assert.doesNotMatch(questions[0], /p2:/);
   assert.deepEqual(await readHelpers(async () => { throw new Error("403"); }, [known(1)]), [known(1)]);
+});
+test("someone whose name starts like a tool is still a person, and a long pull request is read to its end", async () => {
+  const page = (nodes, more) => ({ commits: { pageInfo: { hasNextPage: more, endCursor: "next" }, nodes } }), asked = [];
+  const ask = async (q) => { asked.push(q); return { repository: { p1: q.includes('after:"next"') ? page([made("Devin", "ada")], false) : page([made("Gemini 4 Pro", "claude-smith"), made("Claude Opus 5.6", "claude")], true) } }; };
+  assert.deepEqual((await readHelpers(ask, [known(1)]))[0].ai, ["Claude Opus 5.6", "Devin"]);
+  assert.equal(asked.length, 2);
+  // When a later page fails, nothing is saved, so the next version of the site asks again.
+  assert.equal((await readHelpers(async (q) => { if (q.includes("after:")) throw new Error("502"); return ask(q); }, [known(1)]))[0].ai, undefined);
 });
 test("a new version keeps the signatures that the live site has", async () => {
   const list = { repository: { pullRequests: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: [{ number: 1, title: "A", mergedAt: "2026-12-10T00:00:00Z", author: { __typename: "User", login: "ada" } }] } } };

@@ -56,13 +56,22 @@ export async function readMerged(ask: Ask, known: Pull[] = []): Promise<Pull[]> 
   return found.map((n) => ({ number: n.number, title: n.title, merged_at: n.mergedAt, user: { login: n.author.login, type: "User" }, files: kept.get(n.number)! })).sort((a, b) => b.merged_at.localeCompare(a.merged_at));
 }
 
+/** The accounts that AI tools commit with. */
+const TOOLS = new Set(["claude", "codex", "copilot", "copilot-swe-agent", "devin-ai-integration"]);
+type Signed = { headRefName?: string; body?: string; commits: { pageInfo?: { hasNextPage: boolean; endCursor: string }; nodes: { commit: Commit }[] } };
 /** Adds the AI models that signed each pull request, asking only about new ones. Only what the contributor made counts: a merge, or a commit that a reviewer added, says nothing about who built it. They are an extra: if GitHub refuses, the list stays as it is, and the next version of the site asks again. */
 export async function readHelpers(ask: Ask, pulls: Pull[]): Promise<Pull[]> {
-  const found = new Map<number, string[]>(), by = new Map(pulls.map((p) => [p.number, p.user.login.toLowerCase()])), missing = pulls.filter((p) => !p.ai).map((p) => p.number);
+  const found = new Map<number, string[]>(), missing = pulls.filter((p) => !p.ai);
+  const read = async (some: { number: number; cursor?: string }[]) => ((await ask(`{repository(owner:"${owner}",name:"${name}"){${some.map(({ number: n, cursor }) => `p${n}:pullRequest(number:${n}){headRefName body commits(first:100${after(cursor)}){pageInfo{hasNextPage endCursor} nodes{commit{message parents{totalCount} author{user{login}}}}}}`).join(" ")}}}`)) as { repository: Record<string, Signed> }).repository;
   try {
     for (let at = 0; at < missing.length; at += 25) {
-      const some = missing.slice(at, at + 25), { repository } = await ask(`{repository(owner:"${owner}",name:"${name}"){${some.map((n) => `p${n}:pullRequest(number:${n}){headRefName body commits(first:50){nodes{commit{message parents{totalCount} author{user{login}}}}}}`).join(" ")}}}`) as { repository: Record<string, { headRefName?: string; body?: string; commits: { nodes: { commit: Commit }[] } }> };
-      for (const n of some) { const p = repository[`p${n}`]; const own = p.commits.nodes.map((c) => c.commit).filter((c) => { const who = c.author?.user?.login.toLowerCase(); return c.parents.totalCount < 2 && (!who || who === by.get(n) || /^(copilot|devin|claude|codex)/.test(who)); }); found.set(n, helpersIn(own.map((c) => c.message), p.headRefName, p.body)); }
+      const some = missing.slice(at, at + 25), first = await read(some.map(({ number }) => ({ number })));
+      for (const { number, user } of some) {
+        const { headRefName, body, commits } = first[`p${number}`], all = [...commits.nodes];
+        for (let page = commits.pageInfo; page?.hasNextPage; ) { const next = (await read([{ number, cursor: page.endCursor }]))[`p${number}`].commits; all.push(...next.nodes); page = next.pageInfo; }
+        const own = all.map((c) => c.commit).filter((c) => { const who = c.author?.user?.login.toLowerCase().replace("[bot]", ""); return c.parents.totalCount < 2 && (!who || who === user.login.toLowerCase() || TOOLS.has(who)); });
+        found.set(number, helpersIn(own.map((c) => c.message), headRefName, body));
+      }
     }
   } catch { /* What was found so far still counts. */ }
   return pulls.map((p) => (found.has(p.number) ? { ...p, ai: found.get(p.number) } : p));

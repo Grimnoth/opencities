@@ -9,7 +9,7 @@ function modelOf(signature: string): string | null {
   const s = signature.replace(/\(.*?\)|\[bot\]/g, "").trim();
   const claude = s.match(/^claude(?: code)?(?: (opus|sonnet|haiku|fable)(?: ([\d.]+))?)?$/i);
   if (claude) return ["Claude", claude[1] && claude[1][0].toUpperCase() + claude[1].slice(1).toLowerCase(), claude[2]].filter(Boolean).join(" ");
-  if (/^(gpt-[\d.]+|gemini [\d.]+|grok [\d.]+)( [a-z][\w.-]*)*$/i.test(s) || /^(codex|gemini|grok)$/i.test(s)) return s;
+  if (/^(gpt-[\d.]+|gemini [\d.]+|grok [\d.]+)( [a-z][\w.-]*)*$/i.test(s) || /^(codex|gemini|grok)$/i.test(s)) return s.toLowerCase().replace(/^gpt/, "GPT").replace(/(^| )[a-z]/g, (c) => c.toUpperCase());
   if (/^(github )?copilot/i.test(s)) return "GitHub Copilot";
   if (/^devin(-ai-integration| ai)?$/i.test(s)) return "Devin";
   return /^mistral vibe/i.test(s) ? "Mistral Vibe" : null;
