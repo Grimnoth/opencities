@@ -147,10 +147,13 @@ function borders(m, start, end) {
         (d >= 179 && d < 196) ||
         (d >= 238 && d < 250) ||
         d >= 325);
-    const corners = ring.map(([x, d, z]) => [x, z + 0.023, -d]);
+    // The banks between the stone stairs and the escalators twist at each
+    // landing. Color the floor triangles themselves, with no second slope.
+    const bank = d >= 238 && d < 250 && ring.every(([x]) => abs(x) >= 27 && abs(x) <= 36.75);
+    const corners = ring.map(([x, d, z]) => [x, z + (bank ? 0.065 : 0.023), -d]);
     const [a, b, c] = ring;
     if ((b[0] - a[0]) * (c[1] - a[1]) < (b[1] - a[1]) * (c[0] - a[0])) corners.reverse();
-    if (ring.length === 3) m.tri(lawn ? grass : pave, ...corners);
+    if (ring.length === 3) m.tri(lawn || bank ? grass : pave, ...corners);
     else m.quad(pave, ...corners);
   }
 }
@@ -511,31 +514,6 @@ function columns(m, light) {
     flight(m, light, side * 19.4, 14.8, 232, 244.5);
     path(m, pave, side * 19.4, 14.8, 244.5, 250);
     path(m, pave, side * 10.7, 2.6, 248, 250);
-    for (const [a, b] of [
-      [232, 236],
-      [236, 238],
-      [238, 239.5],
-      [239.5, 244.5],
-      [244.5, 250],
-    ]) {
-      const corners = (d) => [
-        [27 * side, height(d) + 0.08, -d],
-        [
-          36.75 * side,
-          along(
-            [
-              [238, 46.6],
-              [250, 43],
-            ],
-            d,
-          ) + 0.08,
-          -d,
-        ],
-      ];
-      const [p, q] = corners(a),
-        [r, t] = corners(b);
-      m.quad(grass, ...(side > 0 ? [p, q, t, r] : [p, r, t, q]));
-    }
     for (const x of [12, 26.8])
       for (const [a, b] of [
         [232, 236],
