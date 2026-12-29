@@ -21,7 +21,7 @@ Cards and pictures are deleted after 180 days, by the same daily job as old city
 
 ## Limits
 
-One connection can send 10 cards in an hour, and everybody together 200 in a day. A card that arrives twice counts once. A picture can be at most 700 KB as text. The numbers are in `site/src/lib/fix-its.ts` and `site/src/lib/fix-it.ts`.
+One connection can send 10 cards in an hour, and everybody together 200 in a day. A card that arrives twice counts once. It counts before it is stored, so whoever reads "sent" has a card that stays. A picture can be at most 700 KB as text. The numbers are in `site/src/lib/fix-its.ts` and `site/src/lib/fix-it.ts`.
 
 ## Where things are
 

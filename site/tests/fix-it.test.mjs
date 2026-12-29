@@ -73,6 +73,35 @@ test("cards sent all at once can't get past the limit", async () => {
   assert.equal(got.filter((s) => s === 202).length, LIMITS.connection);
   assert.deepEqual([b.list("fixits").length, b.list("fixpictures").length], [LIMITS.connection, LIMITS.connection]);
 });
+test("a yes means that the card is there for good, whatever else arrives meanwhile", async () => {
+  const card = (n, from) => [{ report: { ...report, id: id(n) }, picture }, { from }];
+  // The last free spot of the connection, and then of the day.
+  for (const [most, from] of [[LIMITS.connection, () => "1.2.3.4"], [LIMITS.all, (n) => `10.0.${n >> 8}.${n & 255}`]]) {
+    const almost = base();
+    for (let i = 1; i < most; i++) await send(almost, ...card(i, from(i)));
+    // No card takes more steps than this.
+    const steps = 8;
+    for (let other = 1; other <= steps; other++) for (let again = other; again <= steps; again++) {
+      const b = base(), said = [], x = card(500, from(500));
+      for (const [k, d] of almost.store.docs) b.store.docs.set(k, d);
+      // Before one step of a card someone else takes the last spot, and before the same step or a later one the card itself is sent again.
+      let step = 0;
+      const store = Object.fromEntries(["get", "commit"].map((what) => [what, async (...asked) => {
+        step++;
+        if (step === other) await send(b, ...card(501, from(501)));
+        if (step === again) said.push(await send(b, ...x));
+        return b.store[what](...asked);
+      }]));
+      said.push(await send({ ...b, store }, ...x));
+      assert.ok(step < steps, `a card took ${step} steps`);
+      const why = `the other card before step ${other}, the same one before step ${again}: ${said}`, kept = b.list("fixits");
+      if (said.includes(202)) assert.ok(b.store.docs.has(`fixits/${id(500)}`) && b.store.docs.has(`fixpictures/${id(500)}`), why);
+      assert.deepEqual([kept.length, b.list("fixpictures").length], [most, most], why);
+      // What was refused or came twice is counted back.
+      assert.equal([...b.store.docs].filter(([k]) => k.startsWith("limits/")).reduce((sum, [, d]) => sum + d.n, 0), 2 * most, why);
+    }
+  }
+});
 test("everybody together has a limit for a day", async () => {
   const b = base(), one = (n) => send(b, { report: { ...report, id: id(n) }, picture }, { from: `10.0.${n >> 8}.${n & 255}` });
   for (let i = 0; i < LIMITS.all; i++) assert.equal(await one(i), 202);

@@ -21,13 +21,12 @@ async function keep(base: Base, report: Report, picture: string, from: string): 
   const hour = `card ${from} ${Math.floor(now / HOUR)}`, day = `cards ${Math.floor(now / DAY)}`;
   if (await store.get(card)) return "sent";
   if (!(await limits.room(hour, LIMITS.connection)) || !(await limits.room(day, LIMITS.all))) return "often";
-  const counts = await store.commit([{ add: card, data: pack(report, now) }, { add: drawn, data: { picture, at: now } }, limits.one(hour), limits.one(day)]);
-  // The same card arrived twice at the same moment. The other one is kept, and nothing counts twice.
-  if (!counts) return "sent";
-  if (counts[0] <= LIMITS.connection && counts[1] <= LIMITS.all) return "sent";
-  // Many came at once, and this one was too many.
-  await store.commit([{ drop: card }, { drop: drawn }]);
-  return "often";
+  // It counts before it is kept, so a card that is there stays there, and "sent" is always true. Many may come at once, and then this one can still be too many.
+  if (!(await limits.take(hour, LIMITS.connection))) { await limits.back(hour); return "often"; }
+  if (!(await limits.take(day, LIMITS.all))) { await limits.back(hour, day); return "often"; }
+  // The same card may have arrived twice at the same moment. The other one is kept, and nothing counts twice.
+  if (!(await store.commit([{ add: card, data: pack(report, now) }, { add: drawn, data: { picture, at: now } }]))) await limits.back(hour, day);
+  return "sent";
 }
 
 /** Takes a card from our own page, and gives the number to answer with. `places` lists the ids of every place on the map. */
