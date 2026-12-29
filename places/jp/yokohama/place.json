@@ -101,17 +101,40 @@
     "recorded": 32705,
     "floors": 87,
     "guessed": 1208,
-    "sections": 14569,
+    "sections": 14558,
     "bridges": 2191,
     "trees": 64071,
     "mappedTrees": 4071,
     "joined": 192376,
-    "blocks": 72771,
-    "canopy": 153735
+    "blocks": 72767,
+    "canopy": 153743
   },
   "relief": 65,
-  "built": "2026-12-28",
+  "built": "2026-12-29",
   "added": "2026-12-28",
+  "view": {
+    "at": [
+      35.4552,
+      139.6345
+    ],
+    "facing": 248,
+    "distance": 1250,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      35.45565,
+      139.6404
+    ],
+    "facing": 250
+  },
+  "landmarks": [
+    {"id":"w64891750","name":"Landmark Tower","wikidata":"Q587108","names":{"zh":"橫濱地標大廈","es":"Yokohama Landmark Tower","fr":"Landmark Tower","ja":"横浜ランドマークタワー","de":"Yokohama Landmark Tower","pt":"Yokohama Landmark Tower","it":"Yokohama Landmark Tower","ko":"요코하마 랜드마크 타워","pl":"Yokohama Landmark Tower","ru":"Yokohama Landmark Tower","he":"יוקוהמה לנדמרק טאוור","fi":"Yokohama Landmark Tower","ar":"برج يوكوهاما","id":"Yokohama Landmark Tower","tr":"Yokohama Landmark Tower","vi":"Yokohama Landmark Tower","th":"โยะโกะฮะมะแลนด์มาร์กทาวเวอร์"}},
+    {"id":"w72998296","name":"Red Brick Warehouse","also":["w72998303"],"wikidata":"Q5363823","names":{"zh":"橫濱紅磚倉庫","fr":"Entrepôts de briques rouges de Yokohama","ja":"横浜赤レンガ倉庫","it":"Yokohama Red Brick Warehouse","ko":"요코하마 아카렌가 창고","pl":"Magazyn z czerwonej cegły w Jokohamie"}},
+    {"id":"w363854124","name":"Cosmo Clock 21","wikidata":"Q843426","names":{"zh":"宇宙時鐘21","es":"Cosmo Clock 21","fr":"Cosmo Clock 21","ja":"コスモクロック21","de":"Cosmo Clock 21","ko":"코스모 클락 21","pl":"Cosmo Clock 21","ru":"Cosmo Clock 21"}},
+    {"id":"r2304441","name":"Marine Tower","wikidata":"Q1207989","names":{"zh":"橫濱海洋塔","es":"Torre marina de Yokohama","fr":"Tour marine de Yokohama","ja":"横浜マリンタワー","de":"Marine Tower Yokohama","it":"Torre marittima di Yokohama","ko":"요코하마 마린타워","ru":"Марин-тауэр","ar":"برج يوكوهاما البحري","id":"Yokohama Marin Tawā","tr":"Yokohama Deniz Kulesi"}},
+    {"id":"w95639574","name":"Sankeien Pagoda"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -136,12 +159,6 @@
       "license": "CC BY 4.0",
       "url": "https://esa-worldcover.org/en/data-access",
       "used": "Where there is farmland, and where wild trees stand"
-    },
-    {
-      "name": "Contains modified Copernicus Sentinel data 2023, and GSI Japan photos edited by OpenCities",
-      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
-      "url": "https://maps.gsi.go.jp/development/ichiran.html",
-      "used": "Aerial photos"
     },
     {
       "name": "OpenCities, original landmark shapes",
@@ -172,29 +189,16 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/relation/12273499",
       "used": "Shape of Yokohama Stadium"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2023, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
     }
   ],
-  "view": {
-    "at": [
-      35.4552,
-      139.6345
-    ],
-    "facing": 248,
-    "distance": 1250,
-    "rise": 0.24
-  },
-  "walk": {
-    "at": [
-      35.45565,
-      139.6404
-    ],
-    "facing": 250
-  },
-  "landmarks": [
-    {"id":"w64891750","name":"Landmark Tower","wikidata":"Q587108","names":{"zh":"橫濱地標大廈","es":"Yokohama Landmark Tower","fr":"Landmark Tower","ja":"横浜ランドマークタワー","de":"Yokohama Landmark Tower","pt":"Yokohama Landmark Tower","it":"Yokohama Landmark Tower","ko":"요코하마 랜드마크 타워","pl":"Yokohama Landmark Tower","ru":"Yokohama Landmark Tower","he":"יוקוהמה לנדמרק טאוור","fi":"Yokohama Landmark Tower","ar":"برج يوكوهاما","id":"Yokohama Landmark Tower","tr":"Yokohama Landmark Tower","vi":"Yokohama Landmark Tower","th":"โยะโกะฮะมะแลนด์มาร์กทาวเวอร์"}},
-    {"id":"w72998296","name":"Red Brick Warehouse","also":["w72998303"],"wikidata":"Q5363823","names":{"zh":"橫濱紅磚倉庫","fr":"Entrepôts de briques rouges de Yokohama","ja":"横浜赤レンガ倉庫","it":"Yokohama Red Brick Warehouse","ko":"요코하마 아카렌가 창고","pl":"Magazyn z czerwonej cegły w Jokohamie"}},
-    {"id":"w363854124","name":"Cosmo Clock 21","wikidata":"Q843426","names":{"zh":"宇宙時鐘21","es":"Cosmo Clock 21","fr":"Cosmo Clock 21","ja":"コスモクロック21","de":"Cosmo Clock 21","ko":"코스모 클락 21","pl":"Cosmo Clock 21","ru":"Cosmo Clock 21"}},
-    {"id":"r2304441","name":"Marine Tower","wikidata":"Q1207989","names":{"zh":"橫濱海洋塔","es":"Torre marina de Yokohama","fr":"Tour marine de Yokohama","ja":"横浜マリンタワー","de":"Marine Tower Yokohama","it":"Torre marittima di Yokohama","ko":"요코하마 마린타워","ru":"Марин-тауэр","ar":"برج يوكوهاما البحري","id":"Yokohama Marin Tawā","tr":"Yokohama Deniz Kulesi"}},
-    {"id":"w95639574","name":"Sankeien Pagoda"}
+  "private": [
+    "w441098829",
+    "w450359708"
   ]
 }

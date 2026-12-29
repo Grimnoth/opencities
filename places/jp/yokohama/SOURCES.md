@@ -14,3 +14,14 @@ These parts of the map are under other terms than the rest of the city data. See
   - [Sankeien sanjuunotou.jpg](https://commons.wikimedia.org/wiki/File:Sankeien_sanjuunotou.jpg), CC BY-SA 3.0
 
 The Landmark Tower was designed by Hugh Stubbins and Associates with Mitsubishi Estate. Japan's law lets people use buildings in public places in any way except building them again. Artworks and advertising signs are left out, and the clock on Cosmo Clock 21 is a plain dark panel.
+
+## Looks odd, and is right
+
+- **Three buildings stand in water:** the museum ships Hikawa Maru and Nippon Maru, and a pavilion in a pond of Sankeien.
+- **Thirteen streets cross water** for 10 to 35 m. The aerial photo shows a bridge or a covered channel at each, which the map doesn't mark as a bridge.
+- **Some sections start in the air:** two glass walkways at 16 m, and upper floors that OpenStreetMap maps without what is under them.
+
+## Not right yet
+
+- **Ground comes up through 18 roofs,** by 11.3 m at worst. Most are buildings that step down a hillside, drawn as one flat block.
+- **Four raised roads dip into the ground** by 0.7 to 1.7 m.
