@@ -16,7 +16,7 @@ import type { Part } from "./parts.ts";
 import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight } from "./data.ts";
 import { readFacts } from "./facts.ts";
 import type { Time } from "./light.ts";
-import { apart, beside, blocksOf, holds, only, pick, pickAt, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
+import { apart, beside, blocksOf, holds, only, pick, pickAt, seenOf, shell, type Solid, solidsOf, standing, wallsInSteps } from "./pick.ts";
 import { prepare as prepareFor } from "./prepare.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
 import { tilesOf } from "./house-roofs.ts";
@@ -407,10 +407,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const nameUnder = (e: { clientX: number; clientY: number }, room: number) => tags.find((t) => { if (!(t.sight ?? t.pin) || t.node.style.visibility === "hidden") return false; const r = t.node.getBoundingClientRect(); return e.clientX > r.left - room && e.clientX < r.right + room && e.clientY > r.top - room && e.clientY < r.bottom + room; });
   const idUnder = (e: { clientX: number; clientY: number }, room: number) => { const t = nameUnder(e, room); return t?.sight ?? t?.pin; };
   const rayAt = (x: number, y: number, eye = camera) => { const caster = new THREE.Raycaster(); caster.setFromCamera(new THREE.Vector2(x, y), eye); return caster.ray; };
-  /** The first building a look meets. One without a map id has nothing to tell, but it still stands in front of others. */
-  const inFront = (ray: THREE.Ray) => pickAt(ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground);
-  /** The map id of the building at a spot on the screen, from -1 to 1 each way. */
-  const under = (x: number, y: number) => inFront(rayAt(x, y))?.solid.id || null;
+  /** The map id of the building at a spot on the screen, from -1 to 1 each way. One without an id has nothing to tell, but it still stands in front of others. */
+  const under = (x: number, y: number) => pick(rayAt(x, y), [...solids(), ...(streaming ? mapWalls() : walls())], city.ground)?.id || null;
   /** The side to look from: open country far below, and not much of a turn. A cliff shows its face there, and a fall its whole drop. */
   const facing = (x: number, z: number, distance: number) => {
     const at = new THREE.Vector3(x, city.ground(x, z) + 12, z), eye = new THREE.Vector3();
@@ -806,9 +804,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (!out) return null;
     const eye = camera.clone(), far = city.far.value, at = eye.position, way = eye.getWorldDirection(new THREE.Vector3());
     const spot = (x: number, z: number): [number, number] => [place.center[0] - z / 111320, place.center[1] + x / (111320 * Math.cos((place.center[0] * Math.PI) / 180))], [lat, lon] = spot(at.x, at.z);
+    // Squares may come and go while someone looks at the picture. A whole map has one list for all of them, so the first one brings the walls.
+    const stood = streaming ? standing(blocks, held.values(), solidIn) : standing(known, here.map((rows, i) => ({ rows, solids: i < counted ? [] : undefined, walls: every ? (i ? [] : every) : undefined })), solidIn);
     const picture = await lightJpeg(out);
     return picture && { picture, width: out.width, height: out.height, eye: { lat, lon, y: at.y + zeroOf(data.hills, place), facing: Math.atan2(-way.x, -way.z), tilt: Math.asin(Math.max(-1, Math.min(1, way.y))) }, under(x, y) {
-      const across = onScreen(crop, w, h, x, y), ray = rayAt(...across, eye), wall = inFront(ray);
+      const across = onScreen(crop, w, h, x, y), ray = rayAt(...across, eye), wall = pickAt(ray, stood(), city.ground);
       if (wall?.solid.id) { const p = ray.at(wall.far, new THREE.Vector3()); return { id: wall.solid.id, at: spot(p.x, p.z) }; }
       // A summit is a point, so a mark close to it means the peak.
       const v = new THREE.Vector3(), away = (t: Tag) => { v.copy(t.at).project(eye); return v.z < 1 ? Math.hypot((v.x - across[0]) * w, (v.y - across[1]) * h) / 2 : Infinity; };

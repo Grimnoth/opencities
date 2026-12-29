@@ -156,6 +156,13 @@ export function pickAt(ray: THREE.Ray, solids: Solid[], ground?: Ground): { soli
   if (best && ground) for (let k = 2; k < near - 6; k += Math.max(2, k * 0.03)) if (ground(o.x + d.x * k, o.z + d.z * k) > o.y + d.y * k + 0.5) return null;
   return best && { solid: best, far: near };
 }
+/** What stands in these squares right now, for later: `ready` and what was worked out before, and for the rest only its rows, which are read when someone asks. What comes, leaves or changes meanwhile makes no difference. */
+export function standing(ready: Solid[], squares: Iterable<{ rows: Rows; solids?: Solid[]; walls?: Solid[] }>, read: (rows: Rows, all?: boolean) => Solid[]) {
+  // A building that gets its real walls gets new rows in the same square, so the square is copied and the rows aren't.
+  const first = [...ready], then = Array.from(squares, ({ rows, solids, walls }) => ({ rows: { ...rows }, solids, walls }));
+  let all: Solid[] | null = null;
+  return () => (all ??= [...first, ...then.flatMap((s) => s.solids ?? read(s.rows)), ...then.flatMap((s) => s.walls ?? read(s.rows, true))]);
+}
 /** The first building a ray meets. */
 export const pick = (ray: THREE.Ray, solids: Solid[], ground?: Ground) => pickAt(ray, solids, ground)?.solid ?? null;
 

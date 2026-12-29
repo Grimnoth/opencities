@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import * as THREE from "three";
 import { addTraveler, travelersIn } from "../src/engine/beside.ts";
-import { pickAt } from "../src/engine/pick.ts";
+import { pickAt, solidsOf, standing } from "../src/engine/pick.ts";
+import { listed } from "../src/engine/squares.ts";
 import { cropOf, groundUnder, onScreen, without } from "../src/engine/still.ts";
 
 test("a picture is cut around its middle, and only when it is too wide or too tall", () => {
@@ -50,4 +51,30 @@ test("a mark on a wall knows how far away the wall is", () => {
   const found = pickAt(new THREE.Ray(new THREE.Vector3(0, 2, 0), new THREE.Vector3(0, 0, -1)), [wall]);
   assert.equal(found.solid.id, "w1");
   assert.ok(Math.abs(found.far - 40) < 1e-9);
+});
+test("a spot keeps its building, whatever comes, leaves or changes after the picture", () => {
+  // A square with one house, 10 m wide and so far to the north, in half meters.
+  const ring = (away) => [-10, away, 10, away, 10, away + 20, -10, away + 20], house = (id, away, high = 60) => ({ rows: { b: [[0, id, high, ...ring(away)]], p: [], t: [] } }), part = (id, away, high) => [high, 0, 0, high, 0, 0, 0, 0, 1, id, ...ring(away)];
+  const read = (rows, all) => solidsOf({ buildings: [], ...listed(rows) }, () => 0, all), at = (stood, up = 0) => pickAt(new THREE.Ray(new THREE.Vector3(0, 2, 0), new THREE.Vector3(0, up, -1).normalize()), stood())?.solid.id;
+  for (const known of [false, true]) {
+    const far = house("w1", 400), squares = new Map([["far", far]]);
+    // Someone may have tapped there before.
+    if (known) Object.assign(far, { solids: read(far.rows), walls: read(far.rows, true) });
+    const then = standing([], squares.values(), read), asked = standing([], squares.values(), read);
+    assert.equal(at(asked), "w1");
+    squares.set("near", house("w2", 80));
+    for (const stood of [then, asked]) assert.equal(at(stood), "w1", "one came");
+    assert.equal(at(standing([], squares.values(), read)), "w2");
+    squares.clear();
+    for (const stood of [then, asked]) assert.equal(at(stood), "w1", "all left");
+  }
+  // Up close a building gets its real walls: here a tower where the picture shows a low house.
+  const low = { rows: { b: [], p: [part("w3", 80, 10)], t: [] } }, then = standing([], [low], read);
+  low.rows.p = [part("w3", 80, 200)];
+  assert.equal(at(then, 0.5), undefined);
+  assert.equal(at(standing([], [low], read), 0.5), "w3");
+  // What was worked out already, such as a bridge's blocks, isn't worked out again, and a list that grows later changes nothing.
+  const ready = read(house("w4", 200).rows), stood = standing(ready, [], () => assert.fail("nothing to read"));
+  ready.push(...read(house("w5", 80).rows));
+  assert.equal(at(stood), "w4");
 });
