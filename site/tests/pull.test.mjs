@@ -46,3 +46,14 @@ test("a title loses a programmer's prefix, and nothing else", () => {
   assert.equal(plain("feat!: add Oakland"), "Add Oakland");
   for (const title of ["Boston: add shops", "Fix the bridges", "Add a night view", "fix:"]) assert.equal(plain(title), title);
 });
+
+test("a postcard shows the thing the headline names first, a new place's opening view, or nothing in particular", () => {
+  const shows = (files) => tell("ana", "A title", files.map(([status, f]) => ({ status, filename: f })), works, places).shows;
+  // The model is the more detailed file of Vancouver House, so the postcard frames it.
+  assert.deepEqual(shows([["modified", v("buildings/w1")], ["added", v("models/vh")], ["added", v("buildings/w2")]]), { place: "ca/vancouver", work: "ca/vancouver/models/vh" });
+  assert.deepEqual(shows([["added", v("place")], ["added", v("buildings/w3")]]), { place: "ca/vancouver" });
+  // Its words name the place, not what changed in it, so no picture could show what changed.
+  assert.deepEqual(shows([["modified", v("scene")]]), { places: ["ca/vancouver"] });
+  assert.deepEqual(shows([["modified", v("signs")], ["modified", "places/us/boston/signs.json"], ["modified", "site/src/app/page.tsx"]]), { places: ["ca/vancouver", "us/boston"] });
+  assert.deepEqual(shows([["modified", "site/src/app/page.tsx"]]), { places: [] });
+});

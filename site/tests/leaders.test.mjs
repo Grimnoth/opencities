@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { leaders, onMap, ranked } from "../src/lib/leaders.ts";
+import { leaders, matches, onMap, ranked, typeOf } from "../src/lib/leaders.ts";
 
 const place = (id, more = {}) => ({ id, added: "2026-12-01", center: [0, 0], ...more });
 const adds = (user, places, founder = false) => ({ user, founder, places: places.map((p) => ({ place: p, did: { added: 1 } })) });
@@ -25,4 +25,12 @@ test("each place knows how much somebody did there, so the globe can show it", (
 test("a place without a date is on the map from the start", () => {
   assert.deepEqual([null, undefined, "1970-01-03", "1970-01-05"].map((d) => onMap(d, 3)), [true, true, true, false]);
   assert.equal(onMap("1970-01-05", null), true);
+});
+test("a change is a new place, buildings or something else", () => {
+  assert.deepEqual([{ added: 1 }, { added: 1, buildings: 4 }, { buildings: 2 }, { bridges: 1 }, { businesses: 3 }, undefined].map((did) => typeOf({ did })), ["added", "added", "buildings", "buildings", "buildings", "other"]);
+});
+test("a search finds a username, a place or a building, and all of its words have to fit", () => {
+  const found = (typed, text = "sao paulo brazil 圣保罗 museum of art") => matches("Ana-Lee", text, typed);
+  assert.deepEqual(["", "na-l", "são", "museum paulo", "ana museum", "保罗", " Art "].map((t) => found(t)), Array(7).fill(true));
+  assert.deepEqual(["aulo", "museum rome", "ana rome", "?!"].map((t) => found(t)), Array(4).fill(false));
 });

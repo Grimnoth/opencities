@@ -3,7 +3,7 @@
 ## Map, ground, buildings and greenery
 
 - **OpenStreetMap contributors** (ODbL-1.0, https://www.openstreetmap.org/copyright): building outlines, streets, water, shops and addresses, from the Geofabrik extract of December 27, 2026.
-- **Overture Maps Foundation** (ODbL-1.0 and CC BY 4.0, https://docs.overturemaps.org/attribution/): houses that OpenStreetMap doesn't have, joined into blocks.
+- **Overture Maps Foundation** (ODbL-1.0 and CC BY 4.0, https://docs.overturemaps.org/attribution/): houses that OpenStreetMap doesn't have, joined into blocks. Outlines on a road or in water are left out: `packages/opencities/src/builder/cities/data/in-tiruvalla-misplaced.json`.
 - **OpenGeoHub, GEDTM30 v1.2** (CC BY 4.0, https://zenodo.org/records/18887460): bare ground.
 - **Copernicus Sentinel-2 and ESA WorldCover 2021** (CC BY 4.0, https://esa-worldcover.org/en/data-access): where the ground is green, where trees stand and where there is farmland. The scene is `S2B_MSIL2A_20250117T051039_R019_T43PFL_20250117T093134`.
 

@@ -1,0 +1,152 @@
+{
+  "id": "w659699491",
+  "name": "Casa de los Penalva",
+  "by": "coloratto",
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:Art_Nouveau_Architecture_-_panoramio.jpg",
+    "https://www.openstreetmap.org/way/659699491"
+  ],
+  "notes": "Early 20th-century Art Nouveau mansion on its OpenStreetMap U-shaped outline. Pale ashlar stone plinth, warm buff brick and carved stone upper facade, and pitched clay tile roof estimated from Wikimedia Commons photo and Cadastre floor count.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.808751,
+          -2.539597
+        ],
+        [
+          37.80862,
+          -2.539665
+        ],
+        [
+          37.808625,
+          -2.539688
+        ],
+        [
+          37.808544,
+          -2.539688
+        ],
+        [
+          37.808544,
+          -2.539659
+        ],
+        [
+          37.808463,
+          -2.539654
+        ],
+        [
+          37.808454,
+          -2.539512
+        ],
+        [
+          37.808531,
+          -2.539512
+        ],
+        [
+          37.808625,
+          -2.539472
+        ],
+        [
+          37.808602,
+          -2.539352
+        ],
+        [
+          37.808531,
+          -2.539352
+        ],
+        [
+          37.808526,
+          -2.539307
+        ],
+        [
+          37.808611,
+          -2.539284
+        ],
+        [
+          37.808715,
+          -2.539279
+        ],
+        [
+          37.808728,
+          -2.539472
+        ]
+      ],
+      "top": 1.6,
+      "roof": "flat",
+      "wall": "#cfc5b2",
+      "roofColor": "#cfc5b2",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.808751,
+          -2.539597
+        ],
+        [
+          37.80862,
+          -2.539665
+        ],
+        [
+          37.808625,
+          -2.539688
+        ],
+        [
+          37.808544,
+          -2.539688
+        ],
+        [
+          37.808544,
+          -2.539659
+        ],
+        [
+          37.808463,
+          -2.539654
+        ],
+        [
+          37.808454,
+          -2.539512
+        ],
+        [
+          37.808531,
+          -2.539512
+        ],
+        [
+          37.808625,
+          -2.539472
+        ],
+        [
+          37.808602,
+          -2.539352
+        ],
+        [
+          37.808531,
+          -2.539352
+        ],
+        [
+          37.808526,
+          -2.539307
+        ],
+        [
+          37.808611,
+          -2.539284
+        ],
+        [
+          37.808715,
+          -2.539279
+        ],
+        [
+          37.808728,
+          -2.539472
+        ]
+      ],
+      "base": 1.6,
+      "top": 11.4,
+      "roof": "gable",
+      "roofHeight": 2.2,
+      "wall": "#c29c76",
+      "roofColor": "#a86d48",
+      "windows": "separate"
+    }
+  ]
+}

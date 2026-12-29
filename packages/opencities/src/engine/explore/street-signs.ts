@@ -7,7 +7,7 @@ import type { World } from "./collide.ts";
 import { lettering, nycRatio, pylon, type Station, surround, tubeRatio } from "./entrances.ts";
 import { transitFont } from "./signs/transit.js";
 import { free as disposeShape } from "./shapes.ts";
-import type { Roads } from "./roads.ts";
+import { onMedian, type Roads } from "./roads.ts";
 import { signFragment, signVertex } from "./shops.ts";
 import { draw, fontsFor, measure, type Sign, type StyleId } from "./signs/index.js";
 import { districtSign } from "./signs/districts.js";
@@ -23,7 +23,7 @@ type Paths = { net: Roads; walks: number };
 type Street = { index: number; style: StyleId; name2?: string; dx: number; dz: number; wide: number; tall: number };
 type Things = ReturnType<typeof thingsOf>;
 const SEEN = 110, CELL = 60, W = 384, H = 96, COLS = 4, RADIUS = 0.036;
-const sided = (style: StyleId) => style === "korea" || style === "tokyo" || style === "hong-kong" || style === "los-angeles";
+const sided = (style: StyleId) => style === "korea" || style === "seoul" || style === "tokyo" || style === "hong-kong" || style === "los-angeles" || style === "mumbai";
 const nameOf = ({ names, green, id }: SignFile, i: number): Sign => {
   const [name, second, companion] = names[i];
   return { name, name2: companion ?? second, name3: companion ? second : undefined, green: green ?? id?.startsWith("us/") };
@@ -81,7 +81,7 @@ function standing(world: World, roads: Roads, px: number, pz: number, a: Street,
   for (const { x, z, side } of sidewalks(roads, px, pz, a, b, paths)) {
     if (found[side] || (keep?.post && side !== 3 - keep.post.side) || !clear(x, z)) continue;
     const edge = roads.edge(x, z), path = paths?.net.edge(x, z) ?? Infinity, y = world.ground(x, z);
-    if (edge < 0.5 || path < 0.3 || Math.min(edge, path) > 3.5 || world.bridge(x, Infinity, z) > y || world.push({ x, y, z }, 0.15, tall)) continue;
+    if (edge < 0.5 || path < 0.3 || Math.min(edge, path) > 3.5 || onMedian(roads, x, z) || world.bridge(x, Infinity, z) > y || world.push({ x, y, z }, 0.15, tall)) continue;
     const plates: Plate[] = [];
     let bottom = y + 2.9;
     for (const { index, style, name2, dx, dz, wide, tall } of [a, b]) {
@@ -407,6 +407,7 @@ export function streetSigns(scene: THREE.Scene, world: World, roads: Roads, thin
           const sign: Sign = plate.station ? { name: plate.station[3] } : nameOf(file, plate.index);
           if (plate.name2) sign.name2 = plate.name2;
           if (typeof k === "number" && sided(plate.style)) sign.outer = k % 2 ? "left" : "right";
+          if (plate.style === "mumbai") sign.arrow = sign.outer;
           const picture = { sign, plate, slot: slot++, loading: false, ready: false, painted: false };
           pictures.set(k, picture);
         }

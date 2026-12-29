@@ -30,7 +30,11 @@ export function Search({ places, place, here, onPlace, onFind, onAdd, className 
     const q = plain(query);
     if (!q) return { rows: [], build: false };
     const found = search(places, q);
-    const city = (p: Listed): Row => ({ key: p.id, name: p.name, note: p.kind === "park" ? (where(p) ? t("search.park", { where: where(p) }) : t("search.park.only")) : where(p), go: () => onPlace(p) });
+    const city = (p: Listed): Row => {
+      const region = p.id === "gb/london" ? t("search.greaterLondon") : where(p);
+      const note = p.kind === "park" ? (region ? t("search.park", { where: region }) : t("search.park.only")) : region;
+      return { key: p.id, name: p.name, note, go: () => onPlace(p) };
+    };
     const spot = ({ target, ...r }: Find): Row => ({ ...r, go: () => onFind(target) });
     const rows = [
       ...found.slice(0, 5).map(city),

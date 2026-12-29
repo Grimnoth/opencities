@@ -23,7 +23,7 @@ export const LINKEDIN_PAGE = "https://www.linkedin.com/company/open-cities-oss";
 export const ON_X = { card: "summary_large_image", site: X_NAME } as const;
 /** For people who build their own things on our cities. See docs/package.md. */
 export const PACKAGE = "https://www.npmjs.com/package/opencities";
-export type Listed = { /** The days its cherry trees flower, for the button that brings them out. */ blossoms?: Blossoms; id: string; name: string; region: string | null; /** Only for finding it. Never shown. */ country: string; kind: "city" | "park"; center: [number, number]; buildings: number | null; edits: number; /** Buildings someone can already go into. */ insides?: string[]; picture?: boolean; /** The day it was added. Older places have none. */ added?: string; /** The moment it went live, for places of the last two days. */ joined?: string; /** What other languages call it. */ names?: Record<string, { name: string; region?: string | null }>; /** Its usual name, when `name` is in another language. */ english?: string; /** Its region on the map, when `region` is in another language. */ state?: string | null };
+export type Listed = { /** The days its cherry trees flower, for the button that brings them out. */ blossoms?: Blossoms; id: string; name: string; region: string | null; /** Only for finding it. Never shown. */ country: string; kind: "city" | "park"; center: [number, number]; population?: number; buildings: number | null; edits: number; /** Buildings someone can already go into. */ insides?: string[]; picture?: boolean; /** The day it was added. Older places have none. */ added?: string; /** The moment it went live, for places of the last two days. */ joined?: string; /** What other languages call it. */ names?: Record<string, { name: string; region?: string | null }>; /** Its usual name, when `name` is in another language. */ english?: string; /** Its region on the map, when `region` is in another language. */ state?: string | null };
 /** The place with its name and region in a language, or as they are on the map. */
 export const placeIn = (p: Listed, language: string): Listed => { const n = p.names?.[language]; return n ? { ...p, name: n.name, region: n.region ?? p.region, english: p.name, state: p.region } : p; };
 /** Countries of their own to many people, though the map files them as regions. */
@@ -36,11 +36,18 @@ export const fullName = (p: Listed) => [p.name, where(p)].filter(Boolean).join("
 export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const words = new WeakMap<Listed, string>();
 /** The country behind a place, in every language. Hong Kong and Jerusalem are found by both of their names. */
-const countryOf = (p: Listed) => { const code = p.id.split("/")[0]; return [p.country, ...countryNames(code), ...(code === "hk" ? countryNames("cn") : []), ...(p.id === "il/jerusalem" ? [...countryNames("ps"), ...countryNames("ps", "short")] : [])].join(" "); };
-const textOf = (p: Listed) => { let t = words.get(p); if (!t) words.set(p, (t = plain(`${p.name} ${p.english ?? ""} ${p.region ?? ""} ${p.state ?? ""} ${countryOf(p)} ${p.kind === "park" ? "park" : ""} ${Object.values(p.names ?? {}).map((n) => `${n.name} ${n.region ?? ""}`).join(" ")}`))); return t; };
-/** Places that match what was typed, names that start with it first. */
+const countryOf = (p: Listed) => { const code = p.id.split("/")[0]; return [p.country, ...countryNames(code), ...(code === "gb" ? ["UK"] : []), ...(code === "hk" ? countryNames("cn") : []), ...(p.id === "il/jerusalem" ? [...countryNames("ps"), ...countryNames("ps", "short")] : [])].join(" "); };
+/** Everything that finds a place: its names in every language, its region and its country. */
+export const textOf = (p: Listed) => { let t = words.get(p); if (!t) words.set(p, (t = plain(`${p.name} ${p.english ?? ""} ${p.region ?? ""} ${p.state ?? ""} ${countryOf(p)} ${p.kind === "park" ? "park" : ""} ${Object.values(p.names ?? {}).map((n) => `${n.name} ${n.region ?? ""}`).join(" ")}`))); return t; };
+/** Prefer a whole name, then a prefix. Population breaks ties, not the order of folders. */
 export const search = (places: Listed[], query: string) => {
   const q = plain(query);
   if (!q) return places;
-  return places.filter((p) => q.split(" ").every((w) => ` ${textOf(p)}`.includes(` ${w}`))).sort((a, b) => Number(plain(b.name).startsWith(q)) - Number(plain(a.name).startsWith(q)));
+  const parts = q.split(" ");
+  const rank = (name: string) => name === q ? 2 : Number(name.startsWith(q));
+  const score = (p: Listed) => Math.max(rank(plain(p.name)), p.english ? rank(plain(p.english)) : 0);
+  return places.filter((p) => {
+    const text = ` ${textOf(p)}${p.id === "gb/london" ? " greater london" : ""}`;
+    return parts.every((w) => text.includes(` ${w}`));
+  }).sort((a, b) => score(b) - score(a) || (b.population ?? 0) - (a.population ?? 0));
 };

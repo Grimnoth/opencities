@@ -13,7 +13,7 @@ This summary is not the license. Please read the full text.
 
 ## Street name signs
 
-The names, crossings and station entrances in `signs.json` come from OpenStreetMap under the ODbL, as does the City of Sydney boundary in `sydney-sign-border.json`. The [bilingual plates](packages/opencities/src/engine/explore/signs/DISTRICTS.md) list the sources for their inscriptions and street limits. The viewer draws them with [sheetmetalsigns](packages/opencities/src/engine/explore/signs/LICENSE) (MIT, © 2026 andyszy).
+The names, crossings and station entrances in `signs.json` come from OpenStreetMap under the ODbL, as does the City of Sydney boundary in `sydney-sign-border.json`. The [local and bilingual plates](packages/opencities/src/engine/explore/signs/DISTRICTS.md) list the sources for their designs, inscriptions and street limits. The viewer draws them with [SheetMetalSigns](https://github.com/andyszy/sheetmetalsigns/tree/7acc16e4e9492c4a385880b4fa08e48a42f102d2) ([MIT](packages/opencities/src/engine/explore/signs/LICENSE), © 2026 andyszy).
 
 Archivo Narrow, Barlow, Barlow Condensed, Cabin, Cinzel, Daikonic Transit Sans, DINish, Gothic A1, Libre Baskerville, MetroSong TC, Overpass, Stardos Stencil and Tinos are under the SIL Open Font License 1.1. Roboto Slab is under the [Apache License 2.0](packages/opencities/src/engine/explore/signs/fonts/roboto-slab-Apache.txt). The [font list](packages/opencities/src/engine/explore/signs/FONTS.md) links to their sources and license texts and describes the subsets.
 

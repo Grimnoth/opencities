@@ -1,0 +1,42 @@
+{
+  "id": "w632376840",
+  "name": "Grand Chateau Kobe",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/632376840"
+  ],
+  "notes": "No source that could be opened gives the height, so it is estimated from the 10 floors on OpenStreetMap, at 3.5 m each. Hyogo Prefecture's laser scan gave 12 m here, too low for the floors. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.6782948,
+          135.1772586
+        ],
+        [
+          34.6782223,
+          135.177217
+        ],
+        [
+          34.6782599,
+          135.1771203
+        ],
+        [
+          34.6782751,
+          135.177129
+        ],
+        [
+          34.6783325,
+          135.1769814
+        ],
+        [
+          34.6783897,
+          135.1770142
+        ]
+      ],
+      "top": 35.0,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

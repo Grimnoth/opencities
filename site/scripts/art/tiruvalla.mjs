@@ -1,8 +1,10 @@
 // Tiruvalla's old landmarks: original shapes drawn from OpenStreetMap outlines and openly licensed photos.
 // Run after each build of the place, from the repository's folder: node site/scripts/art/tiruvalla.mjs [name ...]
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
+import { project } from "../../../packages/opencities/src/builder/geo.mjs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { glb, rect, round, shape } from "./tools.mjs";
 
@@ -101,56 +103,79 @@ const plain = (s, [x, z, w, d], h = 3.2) => s.box(PLAIN, x, z, w, d, 0, h);
 /** Ways through a model on foot: how wide and how high, then its two ends in meters east and south of the model's own spot. */
 const passages = ([lat, lon], list) => list.map(([width, height, ...ends]) => ({ width, height, ends: ends.map(([x, z]) => [lat - z / 111320, lon + x / (111320 * Math.cos((lat * Math.PI) / 180))].map((n) => Math.round(n * 1e7) / 1e7)) }));
 
+/** The ground around Sreevallabha Temple, in meters above or below its middle. The yard falls about 3 m from west to east. */
+const SREEVALLABHA = [9.37371, 76.56262];
+const slope = (() => {
+  const read = (file) => JSON.parse(readFileSync(`places/in/tiruvalla/${file}.json`, "utf8")), ground = groundFrom(read("scene").hills), [x0, y0] = project(read("place").center).exact({ lat: SREEVALLABHA[0], lon: SREEVALLABHA[1] }), foot = ground([x0, y0]);
+  return (x, z) => ground([x0 + x * 2, y0 - z * 2]) - foot;
+})();
+
+/** Draws a building as if on flat ground, then sets it on the slope: its floor at the ground's usual height under it, and its foot down to the lowest ground. */
+function standing(s, west, east, north, south, draw) {
+  const loose = shape(), under = [];
+  for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) under.push(slope(west + ((east - west) * i) / 8, north + ((south - north) * j) / 8));
+  const floor = under.reduce((a, b) => a + b, 0) / under.length, foot = min(...under) - 0.3;
+  draw(loose);
+  for (const [m, list] of loose.sets) for (let i = 0; i < list.length; i += 9) s.tri(m, ...[0, 3, 6].map((k) => [list[i + k], list[i + k + 1] < 0.01 ? foot : list[i + k + 1] + floor, list[i + k + 2]]));
+}
+/** A plain block on the slope. */
+const plainStanding = (s, b) => standing(s, b[0] - b[2] / 2, b[0] + b[2] / 2, b[1] - b[3] / 2, b[1] + b[3] / 2, (o) => plain(o, b));
+
 /** Under the whole roof of the open hall behind Sreevallabha Temple's east gate, so people go in and out on every side. The wall needs this too, because its outline covers the whole yard. */
 const THROUGH_HALL = [[14, 4, [56, -0.6], [48.2, -0.6]]];
 
 const LANDMARKS = {
   // The shrines and halls inside the compound. Meters east and south of 9.37371, 76.56262, from the outlines on OpenStreetMap. Heights are measured from photos, against the people in them.
   "sreevallabha-temple"() {
-    const s = shape();
-    // No photo shows the sanctum, so it is a plain round block on its outline, no higher than the cloister that hides it.
-    s.skin(PLAIN, [round(8, 0, 40, -20.5, -0.1), round(8, 3.2, 40, -20.5, -0.1)]);
-    // The cloister around it: dark racks of oil lamps under a low roof with a cream edge. Photos show its south, north and east sides. The west side is part of the same outline and is taken to be like them.
-    for (const b of [block(-41.5, -35.6, -21.4, 20.4), block(-35.6, 5.5, 14.5, 20.4), block(-35.6, 5.3, -21.5, -16)]) {
-      const [x, z, w, d] = b;
-      racks(s, x, z, w, d, 0.7, 2.8);
-      s.box(CREAM, x, z, w + 1.4, d + 1.4, 2.7, 3);
-      s.skin(CREAM, [rect(x, z, w + 0.9, d + 0.9, 3), rect(x, z, max(0.4, w - 2.6), max(0.4, d - 2.6), 3.9)]);
-    }
-    // The small upper floor on the corner of the cloister.
-    { const [x, z, w, d] = block(-1.6, 4.6, 14.9, 20); s.box(CREAM, x, z, w - 0.8, d - 0.8, 3.4, 4.8); crowned(s, OLD_TILE, x, z, w, d, 4.7, 7.6, "x", 0.6); }
-    // The hall in front of the sanctum and three small shrines, which no photo shows.
-    for (const b of [block(-11.4, -2.9, -4.8, 3.9), block(-14.3, -11.5, -14.3, -10.8), block(-9.1, -4.1, -14.1, -6.2), block(-33.9, -29.6, -2.6, 2)]) plain(s, b);
-    // The entrance hall: a steep lower roof, a band of carved wood, and an upper roof with gables to the north, south and east.
-    for (const [b, along] of [[block(1.8, 9.6, -10, 11.4), "z"], [block(5, 13.1, -5.4, 5.2), "x"]]) {
-      const [x, z, w, d] = b;
-      racks(s, x, z, w, d, 0.8, 2.2);
-      skirt(s, TILE, x, z, w, d, 1.9, 5, 1.3, 1.1);
-      s.box(WOOD, x, z, w - 2, d - 2, 4.8, 5.8);
-      s.skin(WOOD, [rect(x, z, w - 2, d - 2, 5.8), rect(x, z, w - 0.2, d - 0.2, 6.5)]);
-      crowned(s, TILE, x, z, w, d, 6.3, 9, along, 0.4);
-    }
-    for (const z of [-9, 0.7, 10.4]) finial(s, 5.7, z, 8.9, 0.9, WOOD);
-    finial(s, 13, -0.1, 8.9, 0.9, WOOD);
-    // The low roofs that join it to the cloister.
-    for (const z of [-13.3, 13.2]) gabled(s, TILE, 4.2, z, 3.6, 5.4, 2.9, 4.6, "z", 0.5);
+    const all = shape();
+    // The yard slopes, so each building stands at its own height. The cloister and the entrance hall are joined and share one.
+    standing(all, -41.5, 13.1, -21.5, 20.4, (s) => {
+      // No photo shows the sanctum, so it is a plain round block on its outline, no higher than the cloister that hides it.
+      s.skin(PLAIN, [round(8, 0, 40, -20.5, -0.1), round(8, 3.2, 40, -20.5, -0.1)]);
+      // The cloister around it: dark racks of oil lamps under a low roof with a cream edge. Photos show its south, north and east sides. The west side is part of the same outline and is taken to be like them.
+      for (const b of [block(-41.5, -35.6, -21.4, 20.4), block(-35.6, 5.5, 14.5, 20.4), block(-35.6, 5.3, -21.5, -16)]) {
+        const [x, z, w, d] = b;
+        racks(s, x, z, w, d, 0.7, 2.8);
+        s.box(CREAM, x, z, w + 1.4, d + 1.4, 2.7, 3);
+        s.skin(CREAM, [rect(x, z, w + 0.9, d + 0.9, 3), rect(x, z, max(0.4, w - 2.6), max(0.4, d - 2.6), 3.9)]);
+      }
+      // The small upper floor on the corner of the cloister.
+      { const [x, z, w, d] = block(-1.6, 4.6, 14.9, 20); s.box(CREAM, x, z, w - 0.8, d - 0.8, 3.4, 4.8); crowned(s, OLD_TILE, x, z, w, d, 4.7, 7.6, "x", 0.6); }
+      // The hall in front of the sanctum and three small shrines, which no photo shows.
+      for (const b of [block(-11.4, -2.9, -4.8, 3.9), block(-14.3, -11.5, -14.3, -10.8), block(-9.1, -4.1, -14.1, -6.2), block(-33.9, -29.6, -2.6, 2)]) plain(s, b);
+      // The entrance hall: a steep lower roof, a band of carved wood, and an upper roof with gables to the north, south and east.
+      for (const [b, along] of [[block(1.8, 9.6, -10, 11.4), "z"], [block(5, 13.1, -5.4, 5.2), "x"]]) {
+        const [x, z, w, d] = b;
+        racks(s, x, z, w, d, 0.8, 2.2);
+        skirt(s, TILE, x, z, w, d, 1.9, 5, 1.3, 1.1);
+        s.box(WOOD, x, z, w - 2, d - 2, 4.8, 5.8);
+        s.skin(WOOD, [rect(x, z, w - 2, d - 2, 5.8), rect(x, z, w - 0.2, d - 0.2, 6.5)]);
+        crowned(s, TILE, x, z, w, d, 6.3, 9, along, 0.4);
+      }
+      for (const z of [-9, 0.7, 10.4]) finial(s, 5.7, z, 8.9, 0.9, WOOD);
+      finial(s, 11.4, -0.1, 8.9, 0.9, WOOD);
+      // The low roofs that join it to the cloister.
+      for (const z of [-13.3, 13.2]) gabled(s, TILE, 4.2, z, 3.6, 5.4, 2.9, 4.6, "z", 0.5);
+    });
     // The long porch: a cream parapet, wooden bars, and one plain roof with a gable of boards to the east.
-    {
+    standing(all, 13.1, 26.7, -5.6, 3.6, (s) => {
       const [x, z, w, d] = block(13.1, 26.7, -5.6, 3.6);
       s.box(GRANITE, x, z, w, d, 0, 0.3);
       for (const f of [-1, 1]) { s.box(CREAM, x, z + f * (d / 2 - 0.2), w, 0.3, 0.3, 1.2); for (const y of [1.6, 2, 2.4]) s.box(WOOD, x, z + f * (d / 2 - 0.2), w, 0.12, y, y + 0.1); }
       for (let i = 0; i <= 6; i++) for (const f of [-1, 1]) s.box(CREAM, x - w / 2 + 0.2 + (i * (w - 0.4)) / 6, z + f * (d / 2 - 0.2), 0.36, 0.36, 0.3, 3.1);
       for (let i = 1; i < 30; i++) for (const f of [-1, 1]) s.box(WOOD, x - w / 2 + (i * w) / 30, z + f * (d / 2 - 0.2), 0.1, 0.1, 1.2, 2.7);
       gabled(s, OLD_TILE, x, z, w, d, 2.6, 6.7, "x", 0.9, { end: TIMBER });
-    }
-    flagmast(s, 30.4, -0.9, 0, 14);
+    });
+    standing(all, 28.8, 32, -2.5, 0.7, (s) => flagmast(s, 30.4, -0.9, 0, 14));
     // The bell between two posts.
-    for (const x of [23.4, 24.9]) s.box(CREAM, x, -9.4, 0.42, 0.42, 0, 4.9);
-    s.box(WOOD, 24.15, -9.4, 2, 0.16, 4.7, 4.9);
-    s.skin(DARK, [round(0.32, 3.9, 10, 24.15, -9.4), round(0.2, 4.4, 10, 24.15, -9.4)], { base: true });
-    gabled(s, TILE, 24.15, -9.4, 1.8, 1.6, 4.9, 6, "x", 0.4);
+    standing(all, 23.2, 25.1, -9.6, -9.2, (s) => {
+      for (const x of [23.4, 24.9]) s.box(CREAM, x, -9.4, 0.42, 0.42, 0, 4.9);
+      s.box(WOOD, 24.15, -9.4, 2, 0.16, 4.7, 4.9);
+      s.skin(DARK, [round(0.32, 3.9, 10, 24.15, -9.4), round(0.2, 4.4, 10, 24.15, -9.4)], { base: true });
+      gabled(s, TILE, 24.15, -9.4, 1.8, 1.6, 4.9, 6, "x", 0.4);
+    });
     // The tower around Garuda's pillar: a cross of black pillars, three roofs with a gable on each side, and the gilded figure on top.
-    {
+    standing(all, 36.4, 48, -6.3, 5.3, (s) => {
       const [x, z] = [42.2, -0.5], cross = (w, d, y0, y1, m) => { s.box(m, x, z, w, d, y0, y1); s.box(m, x, z, d, w, y0, y1); };
       const roofs = (w, d, eave, ridge, over) => { crowned(s, TILE, x, z, w, d, eave, ridge, "x", over); crowned(s, TILE, x, z, d, w, eave, ridge - 0.02, "z", over); };
       cross(11.6, 4.4, 0, 0.6, DARK); s.box(DARK, x, z, 7.8, 8.3, 0, 0.6);
@@ -171,14 +196,14 @@ const LANDMARKS = {
       // A seated figure with its wings half open, kept simple.
       s.skin(GOLD, [round(0.62, 11.95, 12, x, z), round(0.55, 12.25, 12, x, z), round(0.3, 12.4, 12, x, z), round(0.36, 12.8, 12, x, z), round(0.12, 13, 12, x, z), round(0.2, 13.15, 12, x, z), round(0.15, 13.35, 12, x, z), round(0.03, 13.6, 12, x, z)]);
       for (const f of [-1, 1]) s.tri(GOLD, [x - 0.1, 12.4, z + f * 0.3], [x - 0.1, 12.45, z + f * 0.85], [x - 0.1, 12.95, z + f * 0.8]);
-    }
+    });
     // The open hall east of it.
-    hall(s, block(48.6, 53.6, -6.2, 5), 0.1, 3.3, 6.2);
+    standing(all, 48.6, 53.6, -6.2, 5, (s) => hall(s, block(48.6, 53.6, -6.2, 5), 0.1, 3.3, 6.2));
     // The other halls in the yard, which no photo shows clearly.
-    for (const b of [block(-50.6, -45.8, -5.9, 4.3), block(-26, -16.4, 34.3, 41.8), block(-59, -46.5, 33.6, 38.1), block(29, 33.8, -45.7, -39.2), block(25.9, 36.9, -51.3, -45.7), block(33.1, 47.8, 32.8, 40.9), block(47.8, 56.1, 28.5, 44.9)]) plain(s, b);
+    for (const b of [block(-50.6, -45.8, -5.9, 4.3), block(-26, -16.4, 34.3, 41.8), block(-59, -46.5, 33.6, 38.1), block(29, 33.8, -45.7, -39.2), block(25.9, 36.9, -51.3, -45.7), block(33.1, 47.8, 32.8, 40.9), block(47.8, 56.1, 28.5, 44.9)]) plainStanding(all, b);
     return {
-      s, at: [9.37371, 76.56262], building: "w684832328", name: "Sreevallabha Temple",
-      gates: passages([9.37371, 76.56262], THROUGH_HALL),
+      s: all, at: SREEVALLABHA, fit: true, building: "w684832328", name: "Sreevallabha Temple",
+      gates: passages(SREEVALLABHA, THROUGH_HALL),
       replaces: "w389563820,w684832324,w684832325,w684832326,w684832327,w684832329,w684832330,w684832331,w684832296,w684832297,w684832294,w637014562,w684832293,w637014558",
       notes: "The outlines are OpenStreetMap's. The porch, the entrance hall, the flagmast and Garuda's tower are measured from openly licensed photos, to about 1 m. No photo shows the round sanctum, the halls and shrines around it or the outer halls, so those are plain blocks on their outlines. The cloister's west side is taken to be like the other three.",
     };
@@ -191,19 +216,27 @@ const LANDMARKS = {
     corners.forEach((a, i) => {
       const b = corners[(i + 1) % 4], [gx, gz, half] = gates[i] ?? [], [near, next] = gates[i] ? [[gx, gz - half], [gx, gz + half]].sort((p, q) => Math.hypot(p[0] - a[0], p[1] - a[1]) - Math.hypot(q[0] - a[0], q[1] - a[1])) : [];
       for (const [p, q] of near ? [[a, near], [next, b]] : [[a, b]]) {
-        wall(s, CREAM, [p[0], y / 2, p[1]], [q[0], y / 2, q[1]], w, y);
-        wall(s, RED, [p[0], y + 0.1, p[1]], [q[0], y + 0.1, q[1]], w + 0.3, 0.2);
+        // In pieces of at most 20 m that follow the ground, with upright ends, and their foot 0.6 m below it.
+        const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 20), at = (k) => [0, 1].map((j) => p[j] + ((q[j] - p[j]) * k) / n);
+        for (let k = 0; k < n; k++) {
+          const [a, b] = [at(k), at(k + 1)], [ya, yb] = [slope(...a), slope(...b)], o = shape();
+          wall(o, CREAM, [a[0], y / 2 - 0.3, a[1]], [b[0], y / 2 - 0.3, b[1]], w, y + 0.6);
+          wall(o, RED, [a[0], y + 0.1, a[1]], [b[0], y + 0.1, b[1]], w + 0.3, 0.2);
+          for (const [m, list] of o.sets) for (let i = 0; i < list.length; i += 9) s.tri(m, ...[0, 3, 6].map((e) => { const [x, h, z] = list.slice(i + e, i + e + 3); return [x, h + (Math.hypot(x - a[0], z - a[1]) < Math.hypot(x - b[0], z - b[1]) ? ya : yb), z]; }));
+        }
       }
     });
-    gatehouse(s, 64.7, 0.3, 11, 7, "x");
+    standing(s, 61.2, 71.4, -5.2, 5.8, (o) => gatehouse(o, 64.7, 0.3, 11, 7, "x"));
     // Google Open Buildings has a small building in the middle of the north and the south wall. No photo shows them, so they are plain blocks on those outlines.
-    for (const b of [block(-24.4, -18.7, -88.2, -83.7), block(-24.7, -18.9, 84.4, 88.5)]) plain(s, b);
+    for (const b of [block(-24.4, -18.7, -88.2, -83.7), block(-24.7, -18.9, 84.4, 88.5)]) plainStanding(s, b);
     // The painted porch in front of the east gate, on the road. Its figures are left out.
-    for (const z of [-3.4, 4]) { s.box(YELLOW, 70.6, z, 1.3, 1.3, 0, 3.6); s.box(BLUE, 70.6, z, 1.5, 1.5, 0, 0.5); s.box(RED, 70.6, z, 1.5, 1.5, 3.3, 3.6); }
-    s.box(BLUE, 69.8, 0.3, 3.2, 9.6, 3.6, 5); s.box(YELLOW, 69.8, 0.3, 3.3, 7.8, 3.8, 4.8); s.box(RED, 69.8, 0.3, 4, 10.6, 5, 5.25); s.box(WHITE, 69.8, 0.3, 3.4, 9.8, 5.25, 5.6);
-    for (const z of [-2.4, 3]) { s.box(YELLOW, 70.4, z, 1, 1, 5.6, 6.7); s.box(RED, 70.4, z, 1.3, 1.3, 6.7, 6.85); finial(s, 70.4, z, 6.85, 0.6); }
-    s.box(RED, 70.4, 0.3, 1, 1.9, 5.6, 7); s.box(BLUE, 70.4, 0.3, 0.9, 1.4, 7, 8.4); s.skin(GOLD, [rect(70.4, 0.3, 1, 1.7, 8.4), rect(70.4, 0.3, 0.3, 0.6, 9)], { base: true });
-    return { s, at: [9.37371, 76.56262], building: "w389556426", name: "Sreevallabha Temple wall", hollow: true, gates: passages([9.37371, 76.56262], [[2.9, 4, [74, 0.3], [59, 0.3]], [2.9, 4, [-114, -0.7], [-100, -0.7]], ...THROUGH_HALL]), notes: "The wall's line is from OpenStreetMap. Its height, about 3.7 m, is judged against a person in one openly licensed photo, to about 1 m, and its thickness is not known. The east gatehouse and its porch are drawn from photos. No photo shows the other three sides, so they are plain wall, with an opening in the west, where the map has a path, and plain blocks where Google Open Buildings has a small building in the north and the south wall." };
+    standing(s, 61.2, 71.4, -5.2, 5.8, (s) => {
+      for (const z of [-3.4, 4]) { s.box(YELLOW, 70.6, z, 1.3, 1.3, 0, 3.6); s.box(BLUE, 70.6, z, 1.5, 1.5, 0, 0.5); s.box(RED, 70.6, z, 1.5, 1.5, 3.3, 3.6); }
+      s.box(BLUE, 69.8, 0.3, 3.2, 9.6, 3.6, 5); s.box(YELLOW, 69.8, 0.3, 3.3, 7.8, 3.8, 4.8); s.box(RED, 69.8, 0.3, 4, 10.6, 5, 5.25); s.box(WHITE, 69.8, 0.3, 3.4, 9.8, 5.25, 5.6);
+      for (const z of [-2.4, 3]) { s.box(YELLOW, 70.4, z, 1, 1, 5.6, 6.7); s.box(RED, 70.4, z, 1.3, 1.3, 6.7, 6.85); finial(s, 70.4, z, 6.85, 0.6); }
+      s.box(RED, 70.4, 0.3, 1, 1.9, 5.6, 7); s.box(BLUE, 70.4, 0.3, 0.9, 1.4, 7, 8.4); s.skin(GOLD, [rect(70.4, 0.3, 1, 1.7, 8.4), rect(70.4, 0.3, 0.3, 0.6, 9)], { base: true });
+    });
+    return { s, at: SREEVALLABHA, fit: true, building: "w389556426", name: "Sreevallabha Temple wall", hollow: true, gates: passages(SREEVALLABHA, [[2.9, 4, [74, 0.3], [59, 0.3]], [2.9, 4, [-114, -0.7], [-100, -0.7]], ...THROUGH_HALL]), notes: "The wall's line is from OpenStreetMap. Its height, about 3.7 m, is judged against a person in one openly licensed photo, to about 1 m, and its thickness is not known. The east gatehouse and its porch are drawn from photos. No photo shows the other three sides, so they are plain wall, with an opening in the west, where the map has a path, and plain blocks where Google Open Buildings has a small building in the north and the south wall." };
   },
 
   // The old temple at Kaviyoor, on its low hill. The map has only the compound's edge, so the plan inside comes from Google's open building outlines, and the shapes from photos. Meters east and south of 9.3964, 76.61084.

@@ -1,0 +1,196 @@
+{
+  "id": "us/columbus",
+  "name": "Columbus",
+  "region": "Ohio",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Columbus",
+      "region": "俄亥俄州"
+    },
+    "es": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "fr": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "ja": {
+      "name": "コロンバス",
+      "region": "オハイオ州"
+    },
+    "de": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "pt": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "it": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "ko": {
+      "name": "콜럼버스",
+      "region": "오하이오"
+    },
+    "hi": {
+      "name": "Columbus",
+      "region": "ओहायो"
+    },
+    "pl": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "ru": {
+      "name": "Колумбус",
+      "region": "Огайо"
+    },
+    "he": {
+      "name": "קולומבוס",
+      "region": "אוהיו"
+    },
+    "fi": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "ar": {
+      "name": "كولومبوس",
+      "region": "أوهايو"
+    },
+    "id": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "tr": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "vi": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "ne": {
+      "name": "Columbus",
+      "region": "Ohio"
+    },
+    "th": {
+      "name": "Columbus",
+      "region": "รัฐโอไฮโอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.979,
+    -83.058
+  ],
+  "reach": 7000,
+  "population": 905748,
+  "populationSource": "https://www.openstreetmap.org/relation/182706",
+  "qualifies": "Columbus has about 905,748 people.",
+  "osm": "relation/182706",
+  "wikidata": "Q16567",
+  "style": "city",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1400,
+    3220,
+    7350
+  ],
+  "photoSpots": {
+    "near": [
+      39.962475,
+      -83.002019
+    ],
+    "mid": [
+      39.99406,
+      -83.11326
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 128193,
+    "drawn": 44200,
+    "recorded": 71,
+    "floors": 3043,
+    "guessed": 41086,
+    "sections": 2136,
+    "bridges": 992,
+    "trees": 89953,
+    "mappedTrees": 15245,
+    "canopy": 202168,
+    "measured": 44044,
+    "notMeasured": 143
+  },
+  "relief": 66,
+  "built": "2026-12-29",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      39.962475,
+      -83.002019
+    ],
+    "facing": 70,
+    "distance": 700,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      39.96085,
+      -83.0049
+    ],
+    "facing": 52,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"w752671107","name":"LeVeque Tower","names":{"zh":"莱韦克大厦","es":"LeVeque Tower","fr":"LeVeque Tower","ja":"ルヴェック・タワー","de":"American Insurance Union Citadel"}},
+    {"id":"w244030768","name":"Columbus Ohio Temple","names":{"zh":"俄亥俄哥倫布聖殿","es":"Templo de Columbus","fr":"Temple mormon de Columbus","pt":"Templo de Columbus"}},
+    {"id":"w30172308","name":"Thompson Library","names":{"es":"William Oxley Thompson Memorial Library"}},
+    {"id":"w32873150","name":"COSI","names":{"es":"COSI Columbus","fr":"COSI Columbus","ja":"COSIコロンバス科学博物館","de":"COSI Columbus","it":"COSI Columbus"}},
+    {"id":"w30266537","name":"Nationwide Arena","names":{"zh":"Nationwide体育馆","es":"Nationwide Arena","fr":"Nationwide Arena","ja":"ネイションワイド・アリーナ","de":"Nationwide Arena","pt":"Nationwide Arena","it":"Nationwide Arena","ko":"네이션와이드 아레나","hi":"नेशनवाइड एरिना","pl":"Nationwide Arena","ru":"Нэшнуайд-арена","fi":"Nationwide Arena","ar":"نيشن وايد أرينا","tr":"Nationwide Arena"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/columbus-temple.mjs",
+      "used": "Shape of Columbus Ohio Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/columbus-temple-grounds.mjs",
+      "used": "Shape of Columbus Ohio Temple grounds"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2021 laser scan"
+    }
+  ],
+  "measured": "2026-12-29",
+  "heights": "Measured by the 2021 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

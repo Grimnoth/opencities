@@ -2,17 +2,18 @@
 import Image, { getImageProps } from "next/image";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Listed } from "@/lib/brand";
+import { type Listed, plain, textOf } from "@/lib/brand";
 import type { Columns } from "@/lib/columns";
 import type { Change } from "@/lib/contributors";
 import { localeOf, pathOf } from "@/lib/language";
-import { type Leader, onMap, type Ranking, RANKINGS, ranked } from "@/lib/leaders";
+import { type Leader, matches, onMap, type Ranking, RANKINGS, ranked, type Type, typeOf, TYPES } from "@/lib/leaders";
 import { pagesIn } from "@/lib/paging";
 import { useDid } from "./did";
 import { Footer, Header } from "./header";
 import { Pages } from "./pages";
 import { Back, usePlaces, useText } from "./text";
 import { Ticket } from "./ticket";
+import { Tool } from "./tool";
 
 /** How many rows a page shows, so it fits a screen beside the globe. */
 const EACH = 8;
@@ -26,10 +27,16 @@ type Row = { key: string; user: string; rank?: number; /** What stands beside th
 export function Leaderboard({ changes, leaders, places: listed }: { changes: Change[]; leaders: Leader[]; places: Listed[] }) {
   const { t, count, language } = useText(), did = useDid(), router = useRouter(), places = usePlaces(listed), locale = localeOf(language);
   const box = useRef<HTMLDivElement>(null), globe = useRef<Columns | null>(null), top = useRef<HTMLDivElement>(null);
-  const [tab, setTab] = useState<Tab>("recent"), [search, setSearch] = useState(""), [who, setWho] = useState(""), [page, setPage] = useState(0), [open, setOpen] = useState<string | null>(null), [ready, setReady] = useState(false), [day, setDay] = useState<number | null>(null), [growing, setGrowing] = useState(false), [now, setNow] = useState<number | null>(null);
+  const [tab, setTab] = useState<Tab>("recent"), [search, setSearch] = useState(""), [type, setType] = useState<Type | "all">("all"), [who, setWho] = useState(""), [page, setPage] = useState(0), [open, setOpen] = useState<string | null>(null), [ready, setReady] = useState(false), [day, setDay] = useState<number | null>(null), [growing, setGrowing] = useState(false), [now, setNow] = useState<number | null>(null);
   const byId = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]), adder = useMemo(() => new Map(leaders.flatMap((l) => Object.keys(l.made.places).map((id) => [id, l.user] as const))), [leaders]);
   // The days on which places were added, for the slider that shows the map grow.
   const span = useMemo(() => { const all = places.flatMap((p) => (p.added ? [Date.parse(p.added) / 864e5] : [])); return { from: Math.min(...all), to: Math.max(...all) }; }, [places]);
+
+  // The names of the buildings load when someone goes to the search, so the page opens without them.
+  const [names, setNames] = useState<Record<string, string> | null>(null), asked = useRef(false);
+  const askNames = () => { if (asked.current) return; asked.current = true; void fetch("/api/contributors/names").then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).then(setNames).catch(() => { asked.current = false; }); };
+  /** What finds each change, by its path: its place, its title and its buildings. Made at the first search. */
+  const searching = Boolean(search.trim()), texts = useMemo(() => new Map(!searching ? [] : changes.map((c) => { const place = c.place ? byId.get(c.place) : undefined; return [c.path, `${place ? textOf(place) : ""} ${plain(`${c.title ?? ""} ${names?.[c.path] ?? ""}`)}`] as const; })), [searching, changes, byId, names]);
 
   // The time now is only known in the browser.
   useEffect(() => { setNow(Date.now()); }, []);
@@ -59,8 +66,9 @@ export function Leaderboard({ changes, leaders, places: listed }: { changes: Cha
     const minutes = Math.max(1, Math.round((now - Date.parse(when)) / 60_000)), say = new Intl.RelativeTimeFormat(locale, { style: "short", numeric: "auto" });
     return minutes < 60 ? say.format(-minutes, "minute") : minutes < 1440 ? say.format(-Math.round(minutes / 60), "hour") : say.format(-Math.round(minutes / 1440), "day");
   };
-  const theirs = who ? changes.filter((c) => c.user.toLowerCase() === who) : [], one = theirs[0]?.user, sought = search.trim().toLowerCase(), named = (x: { user: string }) => x.user.toLowerCase().includes(sought);
-  const found = one ? theirs : tab === "recent" ? changes.filter(named) : ranked(leaders, tab).filter(named);
+  const theirs = who ? changes.filter((c) => c.user.toLowerCase() === who) : [], one = theirs[0]?.user;
+  const builtBy = (l: Leader) => changes.filter((c) => c.did && c.user === l.user).map((c) => texts.get(c.path)).join(" "), placesOf = (l: Leader, by: Ranking) => Object.keys(l.made[by]).flatMap((id) => { const p = byId.get(id); return p ? [textOf(p)] : []; }).join(" ");
+  const found = one ? theirs : tab === "recent" ? changes.filter((c) => (type === "all" || typeOf(c) === type) && (!searching || matches(c.user, texts.get(c.path)!, search))) : ranked(leaders, tab).filter((l) => !searching || matches(l.user, `${placesOf(l, tab)} ${tab === "custom" ? builtBy(l) : ""}`, search));
   const rows = found.slice(page * EACH, (page + 1) * EACH).map((x): Row => {
     if ("path" in x) {
       const place = x.place ? byId.get(x.place) : undefined;
@@ -89,7 +97,8 @@ export function Leaderboard({ changes, leaders, places: listed }: { changes: Cha
 
   const address = (to: Tab) => history.replaceState(null, "", to === "recent" ? location.pathname : `${location.pathname}?by=${to}`);
   const choose = (to: Tab) => { setTab(to); setPage(0); setOpen(null); address(to); };
-  const seek = (words: string) => { setSearch(words); setPage(0); setOpen(null); };
+  const seek = (words: string) => { askNames(); setSearch(words); setPage(0); setOpen(null); };
+  const narrow = (to: Type | "all") => { setType(to); setPage(0); setOpen(null); };
   /** Opens everything one person did, at an address they can share. */
   const visit = (user: string) => { history.pushState(null, "", `${location.pathname}${location.search}#${user}`); setWho(user.toLowerCase()); setPage(0); setOpen(null); setGrowing(false); setDay(null); top.current?.scrollIntoView(); };
   const leave = () => { address(tab); setWho(""); setPage(0); setOpen(null); };
@@ -102,6 +111,11 @@ export function Leaderboard({ changes, leaders, places: listed }: { changes: Cha
         <div className="sticky top-0 z-10 h-[44svh] max-h-[25rem] overflow-hidden bg-[#03070c] text-white min-[900px]:top-16 min-[900px]:h-[calc(100svh-4rem)] min-[900px]:max-h-none">
           <div ref={box} className="absolute inset-0 isolate overflow-hidden bg-[#03070c] select-none" dir="ltr" />
           <p className="pointer-events-none absolute start-4 top-3 text-xl font-medium tabular-nums [text-shadow:0_1px_8px_#03070c] min-[900px]:start-6 min-[900px]:top-5">{count("leaders.places", shown)}</p>
+          {/* The same two buttons as over a city. */}
+          {ready && <div className="glass absolute end-3 top-3 grid rounded-lg">
+            <Tool name={t("tool.in")} d="M12 5v14M5 12h14" onClick={() => globe.current?.zoom(0.7)} />
+            <Tool name={t("tool.out")} d="M5 12h14" onClick={() => globe.current?.zoom(1.4)} />
+          </div>}
           {ready && <div className="absolute inset-x-4 bottom-3 flex items-center gap-3 min-[900px]:inset-x-6 min-[900px]:bottom-5">
             <button aria-pressed={growing} aria-label={t("leaders.grow")} title={t("leaders.grow")} onClick={() => { setOpen(null); if (!growing && day === null) setDay(span.from); setGrowing(!growing); }} className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f3c56b] text-black hover:brightness-105"><svg viewBox="0 0 14 14" className="size-4" fill="currentColor" aria-hidden><path d={growing ? "M2 1h3.5v12H2zM8.5 1H12v12H8.5z" : "M3 1l10 6-10 6z"} /></svg></button>
             <input type="range" aria-label={t("leaders.grow")} min={span.from} max={span.to} step="any" value={day ?? span.to} onChange={(e) => { const to = +e.target.value; setGrowing(false); setOpen(null); setDay(to >= span.to ? null : to); }} className="h-11 min-w-0 flex-1 cursor-pointer accent-[#f3c56b]" />
@@ -118,7 +132,13 @@ export function Leaderboard({ changes, leaders, places: listed }: { changes: Cha
           <div className="flex gap-x-4 sm:gap-x-6 overflow-x-auto border-b border-line [scrollbar-width:none]">
             {TABS.map((x) => <button key={x} aria-pressed={x === tab} onClick={() => choose(x)} className={`min-h-12 shrink-0 border-b-3 text-base font-semibold sm:text-lg whitespace-nowrap ${x === tab ? "border-[#f3c56b]" : "border-transparent text-muted hover:text-ink"}`}>{t(x === "recent" ? "people.recent" : `leaders.by.${x}`)}</button>)}
           </div>
-          <input type="search" aria-label={t("people.find")} placeholder={t("people.find")} value={search} onChange={(e) => seek(e.target.value)} className="h-12 w-full rounded-lg border border-line bg-page px-4" />
+          <div className="flex gap-2">
+            <input type="search" aria-label={t("people.find")} placeholder={t("people.find")} value={search} onFocus={askNames} onChange={(e) => seek(e.target.value)} className="h-12 w-full min-w-0 flex-1 rounded-lg border border-line bg-page px-4 max-sm:px-3 max-sm:text-base" />
+            {tab === "recent" && <select aria-label={t("fact.type")} value={type} onChange={(e) => narrow(e.target.value as Type | "all")} className="h-12 max-w-[60%] shrink-0 rounded-lg border border-line bg-page px-3 max-sm:field-sizing-content max-sm:text-base">
+              <option value="all">{t("kind.all")}</option>
+              {TYPES.map((x) => <option key={x} value={x}>{t(`people.type.${x}`)}</option>)}
+            </select>}
+          </div>
             </>}
           </div>
           <ol className="-mx-2 grid">

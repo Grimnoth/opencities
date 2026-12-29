@@ -33,6 +33,7 @@
     "review": "node site/scripts/review.mjs",
     "fix-its": "node --experimental-strip-types site/scripts/fix-its.mjs",
     "finish": "node --experimental-strip-types site/scripts/finish.mjs",
+    "decided": "node --experimental-strip-types site/scripts/decided.mjs",
     "thank": "node --experimental-strip-types site/scripts/thank.mjs",
     "maps": "node site/scripts/clean-maps.mjs",
     "tune": "node site/scripts/tune.mjs",

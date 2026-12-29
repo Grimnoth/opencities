@@ -1,0 +1,47 @@
+{
+  "id": "w916254820",
+  "name": "Estem Court Shin-Kobe II Ekimae Yamate",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/916254820",
+    "https://www.nomu.com/mansion/library/id/P0043202/"
+  ],
+  "notes": "No source that could be opened gives the height, so it is estimated from the 15 floors on OpenStreetMap and a property page, at 3.5 m each. Hyogo Prefecture's laser scan ended in 2018, before this building was finished, and measured 26.5 m here. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.7058291,
+          135.1975018
+        ],
+        [
+          34.7059366,
+          135.1974789
+        ],
+        [
+          34.7059763,
+          135.1975135
+        ],
+        [
+          34.7059932,
+          135.1976235
+        ],
+        [
+          34.7059811,
+          135.197625
+        ],
+        [
+          34.7059815,
+          135.1976389
+        ],
+        [
+          34.7058512,
+          135.1976553
+        ]
+      ],
+      "top": 52.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

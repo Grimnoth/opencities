@@ -1,0 +1,50 @@
+{
+  "id": "w249660706",
+  "name": "Daiwa Kobe Building",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/249660706"
+  ],
+  "notes": "No source that could be opened gives the height, so it is estimated from the 10 floors on OpenStreetMap, at 3.5 m each. Hyogo Prefecture's laser scan ended in 2018, before this building was finished, and measured 15 m here. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.6903165,
+          135.1925845
+        ],
+        [
+          34.6901223,
+          135.1926813
+        ],
+        [
+          34.690073,
+          135.1925315
+        ],
+        [
+          34.6900834,
+          135.1925062
+        ],
+        [
+          34.6902454,
+          135.192429
+        ],
+        [
+          34.6903515,
+          135.1924693
+        ],
+        [
+          34.6903894,
+          135.1925857
+        ],
+        [
+          34.6903269,
+          135.1926191
+        ]
+      ],
+      "top": 35.0,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

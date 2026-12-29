@@ -15,24 +15,33 @@ import { thank } from "./thank.mjs";
 import { changes, sinceRead } from "./train.mjs";
 
 const SITE = "https://opencities.dev", HOUR = 3600_000, stop = (m) => { console.error(m); process.exit(1); }, wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
-const { values, positionals: [number, ...more] } = parseArgs({ allowPositionals: true, options: { thanks: { type: "string" }, trailer: { type: "string", multiple: true }, train: { type: "boolean" }, at: { type: "string" }, not: { type: "boolean" } } });
+const { values, positionals: [number, ...more] } = parseArgs({ allowPositionals: true, options: { thanks: { type: "string" }, trailer: { type: "string", multiple: true }, train: { type: "boolean" }, at: { type: "string" }, not: { type: "boolean" }, mark: { type: "string" } } });
 if (!/^\d+$/.test(number ?? "") || more.length) stop("Name one pull request that you reviewed, such as: npm run finish -- 31");
 if ((values.train || values.not) && (values.thanks || values.trailer || values.train === values.not)) stop("Use --train or --not alone. A train writes the merge's message itself, and your own thank-you goes with the last run, after the merge.");
-if (!values.train !== (values.at === undefined) || (values.train && !/^[0-9a-f]{40}$/.test(values.at))) stop(`--train needs the whole commit that the maintainer said yes to, all 40 characters: npm run finish -- ${number} --train --at COMMIT`);
+const whole = /^[0-9a-f]{40}$/.test(values.at ?? "");
+if (values.not ? (values.at !== undefined || values.mark !== undefined) && !(whole && /^\d+$/.test(values.mark ?? "")) : values.mark !== undefined) stop(`To take back only one mark, give its whole commit and its id: npm run finish -- ${number} --not --at COMMIT --mark ID`);
+if (!values.not && (!values.train !== (values.at === undefined) || (values.train && !whole))) stop(`--train needs the whole commit that the maintainer said yes to, all 40 characters: npm run finish -- ${number} --train --at COMMIT`);
 const thanks = values.thanks && readFileSync(values.thanks, "utf8").trim();
 if (values.thanks && !thanks) stop(`${values.thanks} is empty.`);
 const root = dirname(await must("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { cwd: import.meta.dirname })), tree = resolve(root, `../opencities-pr-${number}`), cache = join(root, ".cache/review", number), at = { cwd: tree }, top = { cwd: root };
 const read = async () => JSON.parse(await must("gh", ["pr", "view", number, "-R", REPO, "--json", "title,author,state,headRefOid,headRefName,mergeCommit,comments"], top));
 let pr = await read();
 const user = pr.author.login, branch = `review-${number}`;
-if (pr.state === "CLOSED") stop(`#${number} was closed without a merge.`);
+// One mark can go from a closed one too: it would count again if somebody reopens it at the same commit.
+if (pr.state === "CLOSED" && !values.mark) stop(`#${number} was closed without a merge.`);
 
 /** Says on GitHub whether trains may take this exact commit of this pull request. Only a mark from somebody in "Who can merge" that names this pull request counts. */
-const mark = (state, words) => must("gh", ["api", `repos/${REPO}/statuses/${pr.headRefOid}`, "-f", `state=${state}`, "-f", `context=${MARK}`, "-f", `target_url=${pullUrl(number)}`, "-f", `description=${words}`], top);
+const mark = (state, words, sha = pr.headRefOid) => must("gh", ["api", `repos/${REPO}/statuses/${sha}`, "-f", `state=${state}`, "-f", `context=${MARK}`, "-f", `target_url=${pullUrl(number)}`, "-f", `description=${words}`], top);
 if (values.train && pr.state === "MERGED") stop(`#${number} is merged already. Do what is left with: npm run finish -- ${number}`);
 if (values.not) {
   if (pr.state === "MERGED") stop(`#${number} is merged already, so it can't be taken back this way. Revert it instead: see docs/reviewing.md.`);
-  await mark("failure", `#${number} isn't cleared for a merge train any more`);
+  // With --mark it takes back that one mark, on its own commit, whatever is pushed meanwhile. GitHub can't compare and mark in one step, so it asks for the newest one right before.
+  if (values.mark) {
+    const newest = JSON.parse(await must("gh", ["api", `repos/${REPO}/commits/${values.at}/statuses?per_page=100`], top)).find((s) => s.context === MARK);
+    if (String(newest?.id) !== values.mark) stop(`The newest mark on ${values.at} isn't ${values.mark}, so nothing was taken back. Look at who changed it.`);
+  }
+  await mark("failure", `#${number} isn't cleared for a merge train any more`, values.at);
+  if (values.mark) { console.log(`✓ Mark ${values.mark} on ${values.at} doesn't count any more, and trains leave that commit of #${number} out. One that was landing this very moment can still have taken it.`); process.exit(0); }
   console.log(`✓ #${number} is no longer cleared, and trains leave it out. One that was landing this very moment can still have taken it. The label "hold" keeps a pull request out of everything that merges by itself.`);
   process.exit(0);
 }
@@ -63,8 +72,9 @@ if (pr.state === "OPEN" && values.train) {
   if (ran) stop(`Nothing was cleared: ${ran}. Wait for GitHub's checks on ${passed.sha.slice(0, 12)}, then run this again.`);
   const twins = await twinsNow(number, passed.sha);
   if (twins) stop(`Nothing was cleared: ${twins}. A mark is on a commit, so trains take only a pull request whose newest commit is its own.`);
-  await mark("success", clearWords(number, me, seen));
+  const { id } = JSON.parse(await mark("success", clearWords(number, me, seen), passed.sha));
   console.log(`✓ #${number} is cleared at ${passed.sha.slice(0, 12)}. It isn't merged yet. A new commit, or a comment from a maintainer, means that it has to be cleared again.`);
+  console.log(`To take back exactly this mark: npm run finish -- ${number} --not --at ${passed.sha} --mark ${id}`);
   const why = await still({ number, sha: passed.sha }, joined, (n, files) => forTrain(n, async () => people, files, { main, cwd: root })), { ok, said } = await run("gh", ["api", `repos/${REPO}/actions/variables/TRAINS`, "-q", ".value"], top);
   if (why) console.log(`! It still waits: ${why}.`);
   if (!ok || said.toLowerCase() !== "land") console.log(`! ${ok ? "Trains only report for now" : "GitHub didn't say whether trains land"}. Until TRAINS is "land", merge it yourself: npm run review -- ${number}, then npm run finish -- ${number}`);

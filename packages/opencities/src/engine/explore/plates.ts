@@ -1,9 +1,10 @@
 import * as THREE from "three";
+import { draw, loadFonts, measure } from "./signs/index.js";
 import type { Solid } from "../pick.ts";
 import type { World } from "./collide.ts";
 import type { Style } from "./plate-styles.ts";
 import { reach } from "./fronts.ts";
-import type { Roads } from "./roads.ts";
+import { onMedian, type Roads } from "./roads.ts";
 import { signFragment, signVertex } from "./shops.ts";
 
 type Road = [width: number, ...line: number[]];
@@ -15,16 +16,10 @@ export type Plate = { name: string; x: number; y: number; z: number; nx: number;
 const TALL = 0.56, UP = 3.1, SEEN = 60, ALONG = 18, GO = 40, /** How far a wall may be from the edge of the street, across a wide sidewalk or a front garden. */ OFF_STREET = 13, EDGE = 0.35, BACK = 8, CELL = 40, COLS = 4, W = 512, ON_POST = 2.95, OFF = 0.7;
 /** The height of one name in the shared picture. A sign on a post is longer and lower. */
 const rowOf = (style: Style) => (style.post ? 100 : 168);
-/** How large the letters are, as parts of the plate's height: the name, and the small line over it. */
-const sizeOf = (style: Style, lines: number) => (style.small ? (lines > 1 ? [0.285, 0.19] : [0.37, 0.24]) : [lines > 1 ? 0.37 : 0.6, 0]);
-/** A plate's width and height in meters. */
 export function sheetOf(style: Style, name: string) {
-  if (style.inscription) {
-    const { width, height } = style.inscription.lettering.measure(style.inscription.style, { name, name2: style.inscription.name2 });
-    return { wide: Math.min(width, height * W / rowOf(style)), tall: height };
-  }
-  const all = style.lines(name), lines = style.small ? all.slice(1) : all, tall = style.tall[lines.length > 1 ? 1 : 0];
-  return { tall, wide: Math.min((W / rowOf(style)) * tall, Math.max(style.small ? 0.95 : 0.6, (0.4 + Math.max(...lines.map((l) => l.length)) * sizeOf(style, lines.length)[0] * 0.56) * tall)) };
+  const { width, height } = measure(style.blade, { name, name2: style.name2 });
+  const wide = Math.min(width, 2.5);
+  return { wide, tall: height * (wide / width) };
 }
 
 /** Whether a spot is outside all of these areas, whose corners are in the scene's meters. */
@@ -103,7 +98,7 @@ export function stripOf({ low, high }: Pick<Solid, "low" | "high">, ground: numb
 /** The sign on its post, or null where the post would stand in a street or a building. */
 export function onPost(world: World, net: Roads, { name, post }: Corner, style: Style): Plate | null {
   const { x, z, dx, dz } = post!, { wide, tall } = sheetOf(style, name), ground = world.ground(x, z), far = wide / 2 + 0.05;
-  if (net.edge(x, z) < 0.3 || world.floor(x, ground + 0.5, z) > ground + 0.45 || world.push({ x, y: ground, z }, 0.1, 2)) return null;
+  if (net.edge(x, z) < 0.3 || onMedian(net, x, z) || world.floor(x, ground + 0.5, z) > ground + 0.45 || world.push({ x, y: ground, z }, 0.1, 2)) return null;
   return { name, x: x + dx * far, y: ground + ON_POST, z: z + dz * far, nx: -dz, nz: dx, wide, tall, style };
 }
 
@@ -143,7 +138,7 @@ export function mount(world: World, { name, line, half, side }: Corner, style: S
 }
 
 /** Plates with the street's name, on the walls at each corner. Only the nearest are up, and they share one picture. */
-export function platesOf(scene: THREE.Scene, world: World, roads: Road[], nameOf: (road: number) => string | undefined, within: (p: Point) => boolean, styleAt: (p: Point, name: string) => Style | Promise<Style>, style: Style, net: Roads, uniforms: Record<string, THREE.IUniform>, small: boolean) {
+export function platesOf(scene: THREE.Scene, world: World, roads: Road[], nameOf: (road: number) => string | undefined, within: (p: Point) => boolean, styleAt: (p: Point, name: string) => Style, style: Style, net: Roads, uniforms: Record<string, THREE.IUniform>, small: boolean, fonts: string) {
   const H = rowOf(style), slots = (small ? 16 : 32) * (style.post ? 2 : 1), sides = style.post ? 2 : 1, each = sides * 6, rows = slots / COLS, turns = cornersOf(roads, nameOf, within, style.bare, style.post), found = new Map<Corner, Plate | null>();
   let before = new Map<Corner, Plate | null>();
   const sheet = new THREE.DataTexture(new Uint8Array(COLS * W * rows * H * 4), COLS * W, rows * H), strip = Object.assign(document.createElement("canvas"), { width: W, height: H }), pen = strip.getContext("2d")!, page = new THREE.CanvasTexture(strip);
@@ -159,55 +154,39 @@ export function platesOf(scene: THREE.Scene, world: World, roads: Road[], nameOf
   const shown: (Plate | null)[] = Array(slots).fill(null);
   let lastX = Infinity, lastZ = 0, lastWalls: Solid[] | undefined, todo: Corner[] = [], around: Corner[] = [], settled = true;
 
-  const inscriptions = new WeakMap<Corner, Style>();
   const placed = (c: Corner) => {
     if (!found.has(c)) {
-      let own = inscriptions.get(c) ?? styleAt(c.line[0], c.name);
-      if (own instanceof Promise) {
-        // Reserve the wall or post for shops and street furniture while lettering loads.
-        void own.then((ready) => { inscriptions.set(c, ready); found.delete(c); lastX = Infinity; });
-        own = style;
-        inscriptions.set(c, own);
-      }
-      const p = c.post ? onPost(world, net, c, own) : mount(world, c, own), old = before.get(c);
-      found.set(c, p && old && old.style === own && Math.hypot(p.x - old.x, p.y - old.y, p.z - old.z) < 0.01 ? old : p);
+      const old = before.get(c), own = old?.style ?? styleAt(c.line[0], c.name);
+      const p = c.post ? onPost(world, net, c, own) : mount(world, c, own);
+      found.set(c, p && old && Math.hypot(p.x - old.x, p.y - old.y, p.z - old.z) < 0.01 ? old : p);
     }
     return found.get(c)!;
   };
   const near = (x: number, z: number, n: number) => { const out: Corner[] = [], cx = Math.floor(x / CELL), cz = Math.floor(z / CELL); for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) out.push(...turns.in(cx + i, cz + j)); return out; };
 
-  const ordinary = ({ name, wide, tall, style }: Plate) => {
-    const w = (wide / tall) * H, all = style.lines(name), [kind, lines] = style.small ? [all[0], all.slice(1)] : ["", all], [large, little] = sizeOf(style, lines.length), font = (n: number) => (pen.font = style.font.replace("$", String(n)));
-    pen.fillStyle = style.colors[0][0]; pen.fillRect(0, 0, W, H);
-    for (const [color, inset] of style.colors.slice(1)) { const o = Math.round(inset * H); pen.fillStyle = color; pen.fillRect(o, o, w - o * 2, H - o * 2); }
-    pen.fillStyle = style.ink; pen.textAlign = style.left ? "left" : "center"; pen.textBaseline = "middle";
-    const x = style.left ? 0.15 * H : w / 2, middles = lines.length > 1 ? (kind ? [0.5, 0.79] : [0.32, 0.71]) : [kind ? 0.64 : 0.52];
-    let size = Math.round(large * H);
-    while (size > 20 && (font(size), Math.max(...lines.map((l) => pen.measureText(l).width)) > w - 0.31 * H)) size -= 2;
-    const end = style.raised?.exec(lines[0])?.[1];
-    if (end) {
-      // The ending is small, and its top is as high as the name's.
-      const name = lines[0].slice(0, -end.length), low = size * 0.62;
-      pen.textAlign = "left"; pen.textBaseline = "alphabetic";
-      font(size); const long = pen.measureText(name.trimEnd()).width + size * 0.2;
-      font(low); const from = (w - long - pen.measureText(end).width) / 2, foot = H * 0.5 + size * 0.36;
-      pen.fillText(end, from + long, foot - (size - low) * 0.72);
-      font(size); pen.fillText(name.trimEnd(), from, foot);
-    } else { font(size); lines.forEach((l, i) => pen.fillText(l, x, H * middles[i])); }
-    if (kind) { font(Math.round(little * H)); pen.fillText(kind, x, H * (lines.length > 1 ? 0.235 : 0.3)); }
+  // Reserve the exact mount immediately, but only load fonts for visible faces.
+  const ready = new WeakMap<Plate, boolean>();
+  const loaded = (p: Plate) => {
+    if (!ready.has(p)) {
+      ready.set(p, false);
+      void loadFonts(p.style.blade, { name: p.name, name2: p.style.name2 }, { base: fonts }).then(() => {
+        ready.set(p, true);
+        settled = false;
+      }).catch((e) => console.warn("Street inscription:", e));
+    }
+    return ready.get(p);
   };
   const paint = (renderer: THREE.WebGLRenderer, p: Plate, k: number) => {
-    const local = p.style.inscription;
-    if (local) {
-      pen.clearRect(0, 0, W, H);
-      local.lettering.draw(pen, local.style, { name: p.name, name2: local.name2 }, { width: p.wide / p.tall * H, height: H });
-    } else ordinary(p);
+    pen.clearRect(0, 0, W, H);
+    const scale = Math.min(W / p.wide, H / p.tall);
+    draw(pen, p.style.blade, { name: p.name, name2: p.style.name2 }, { width: p.wide * scale, height: p.tall * scale });
     page.needsUpdate = true;
     renderer.initTexture(sheet);
     renderer.copyTextureToTexture(page, sheet, null, new THREE.Vector2((k % COLS) * W, Math.floor(k / COLS) * H));
   };
   const build = ({ x, y, z, nx, nz, wide, tall }: Plate, k: number) => {
-    const u0 = (k % COLS) / COLS, v0 = Math.floor(k / COLS) / rows, u1 = u0 + ((wide / tall) * H) / (COLS * W), v1 = v0 + 1 / rows;
+    const scale = Math.min(W / wide, H / tall);
+    const u0 = (k % COLS) / COLS, v0 = Math.floor(k / COLS) / rows, u1 = u0 + wide * scale / (COLS * W), v1 = v0 + tall * scale / (rows * H);
     // From the street, the left end is where the text starts.
     const t = [[u0, v1], [u1, v1], [u1, v0], [u0, v0]];
     for (let s = 0; s < sides; s++) {
@@ -247,7 +226,7 @@ export function platesOf(scene: THREE.Scene, world: World, roads: Road[], nameOf
       for (const [k, p] of shown.entries()) if (p && !keep.has(p)) { shown[k] = null; at.fill(0, k * each * 3, (k + 1) * each * 3); changed++; }
       let painted = 0;
       for (const p of wanted) {
-        if (has.has(p)) continue;
+        if (has.has(p) || !loaded(p)) continue;
         if (painted >= 3) break;
         const k = shown.indexOf(null);
         shown[k] = p; paint(renderer, p, k); build(p, k);

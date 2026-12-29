@@ -3,6 +3,7 @@ import { aside } from "./aside.ts";
 import { prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
+import { lawn, patchFor } from "./lawn.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
@@ -11,20 +12,20 @@ export type Spot = { index: number; name: string; /** Its own spot in the scene.
 export type Cost = { triangles: number; bytes: number };
 type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** Where each picture is on the sheet. */ spots?: number[][] };
 type Shown = { spot: Spot; cost: Cost; away: () => void; own?: Own };
-type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3 };
+type Patch = { rank: (feet: THREE.Vector3) => number; follow: (feet: THREE.Vector3 | undefined, dt: number, left: Cost, first: boolean, overlap: boolean) => void };
+type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3; grass?: Patch };
 
 /** Meters from a landmark where its detail starts to load, and where it is let go. */
 const NEAR = 560, GONE = 1000;
 
-/** How much detail may be open at once, on a phone and on a computer. The nearest buildings get it first. */
+/** How much detail may be open at once, on a phone and on a computer. */
 export const ROOM = { small: { triangles: 140_000, bytes: 45e6 }, large: { triangles: 650_000, bytes: 250e6 } };
 /** What a landmark takes before its file has said so. */
 const GUESS = { small: { triangles: 45_000, bytes: 15e6 }, large: { triangles: 120_000, bytes: 50e6 } };
-/** Which of the open ones make room for the next, farthest first. Null when it has to wait, because closer ones fill the room. */
+/** Lowest priority first. A small difference keeps the current detail, so two never keep taking each other's place. */
 export function makeRoom<T extends { cost: Cost; far: number }>(open: T[], next: { cost: Cost; far: number }, most: Cost): T[] | null {
   const left = [...open].sort((a, b) => a.far - b.far), out: T[] = [], sum = (k: keyof Cost) => left.reduce((n, o) => n + o.cost[k], next.cost[k]);
   while (left.length && (sum("triangles") > most.triangles || sum("bytes") > most.bytes)) {
-    // One that is about as close stays, so two never keep taking each other's place.
     if (left[left.length - 1].far <= next.far + 60) return null;
     out.push(left.pop()!);
   }
@@ -49,62 +50,189 @@ export function readNear(file: ArrayBuffer) {
   for (const j of [0, 1, 2]) { const change = triple(n); for (let i = 0, v = 0; i < n; i++) { const z = change(i); v += (z >>> 1) ^ -(z & 1); place[i * 4 + j] = v; } }
   for (const j of [0, 1, 2]) { const p = plane(n); for (let i = 0; i < n; i++) normal[i * 4 + j] = ((p[i] << 24) >> 24) * 4; }
   const kind = plane(n), paint = plane(n), open = plane(n), colors = Array.from({ length: head.palette.length / 6 }, (_, i) => parseInt(head.palette.slice(i * 6, i * 6 + 6), 16)), spots = plane(head.drawn * 4);
+  const grass = new THREE.Box3(), point = new THREE.Vector3();
   for (let i = 0, d = 0; i < n; i++) {
     const c = colors[paint[i]];
     color.set([c >> 16, (c >> 8) & 255, c & 255, open[i] * 8], i * 4);
     place[i * 4 + 3] = kind[i];
+    if ((kind[i] & 15) === 14) grass.expandByPoint(point.fromArray(place, i * 4));
     if ((kind[i] & 15) === 10 || (kind[i] & 15) === 11) { picture[i * 2] = spots[d] | (spots[d + 1] << 8); picture[i * 2 + 1] = spots[d + 2] | (spots[d + 3] << 8); d += 4; }
   }
-  return { head, index, place, normal, color, picture, image: head.picture ? all.slice(at) : null };
+  return { head, index, place, normal, color, picture, grass, image: head.picture ? all.slice(at) : null };
 }
 
 /** Swaps a landmark's plain shape for its detailed one while the view is close, one download at a time. `spots` may grow as more of the map arrives. */
-export function nearby(spots: Spot[], folder: string, host: Host, wake: () => void) {
+export function nearby(spots: Spot[], folder: string, host: Host, wake: () => void, teach?: (object: THREE.Object3D) => void) {
   const shown = new Map<number, Shown>(), failed = new Set<number>(), eye = new THREE.Vector3(), device = host.small ? "small" : "large", costs = new Map<number, Cost>(), view = new THREE.Frustum();
+  const lawns: Patch[] = [];
+  const resting: ((left: Cost) => void)[] = [];
   let loading: { spot: Spot; stop: AbortController } | null = null, gone = false;
   const away = (s: Spot) => s.box.distanceToPoint(eye);
-  // A long building fills more of the screen, so its detail shows from farther away.
-  const reach = (s: Spot) => NEAR + Math.max(...s.box.getSize(new THREE.Vector3()).toArray()) * 0.25;
-  /** What is on the screen comes first, then what is closest. */
-  const order = (s: Spot) => away(s) + (view.intersectsBox(s.box) ? 0 : 2000);
+  const size = new THREE.Vector3(), projection = new THREE.Matrix4(), ranks = new Map<Spot, number>();
+  const corners = Array.from({ length: 8 }, () => new THREE.Vector4()), cut = new THREE.Vector4();
+  const facing = new THREE.Quaternion(), sight = new THREE.Ray(eye), point = new THREE.Vector3();
+  let challenger: Spot | undefined;
+  const losing = new Set<Shown>();
+  let deadline = 0;
+  let settling: ReturnType<typeof setTimeout> | undefined;
+  let deferred: { spot: Spot; data: ReturnType<typeof readNear> } | undefined;
+  const reach = (s: Spot) => {
+    s.box.getSize(size);
+    return NEAR + Math.max(size.x, size.y, size.z) * 0.25;
+  };
+  /** Express projected screen size as a distance bonus for both loading and eviction. */
+  const projectedRank = (box: THREE.Box3, distance: number) => {
+    const hidden = distance + 2000;
+    if (!view.intersectsBox(box)) return hidden;
+    // Inside a loose box we may be looking straight out of it (County Hall beside
+    // Westminster Bridge). Give full weight when looking at least as far as its center.
+    if (box.containsPoint(eye)) {
+      const center = box.getCenter(point).distanceToSquared(eye);
+      const area = center && sight.intersectBox(box, point) ? Math.min(1, point.distanceToSquared(eye) / center) : 1;
+      return area ? -GONE * Math.sqrt(area) : hidden;
+    }
+    let left = 1, right = -1, bottom = 1, top = -1;
+    const include = (corner: THREE.Vector4) => {
+      const x = THREE.MathUtils.clamp(corner.x / corner.w, -1, 1), y = THREE.MathUtils.clamp(corner.y / corner.w, -1, 1);
+      left = Math.min(left, x); right = Math.max(right, x);
+      bottom = Math.min(bottom, y); top = Math.max(top, y);
+    };
+    let clipped = false;
+    for (let i = 0; i < 8; i++) {
+      const c = corners[i].set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z, 1).applyMatrix4(projection);
+      if (c.z >= -c.w) include(c);
+      else clipped = true;
+    }
+    // Each bit changes one axis. Visit each of the twelve edges once, at z = -w in WebGL.
+    if (clipped) for (let i = 0; i < 8; i++) for (let bit = 1; bit <= 4; bit *= 2) {
+      if (i & bit) continue;
+      const a = corners[i], b = corners[i | bit], da = a.z + a.w, db = b.z + b.w;
+      if ((da < 0) !== (db < 0)) include(cut.lerpVectors(a, b, da / (da - db)));
+    }
+    const area = Math.max(0, right - left) * Math.max(0, top - bottom) / 4;
+    // Fade in over the outer 2% of the view, so a sliver doesn't get the
+    // whole visibility bonus. A thin landmark near the center still counts.
+    const inward = Math.min(1 - left, 1 + right, 1 - bottom, 1 + top);
+    return THREE.MathUtils.lerp(hidden, distance * 0.25 - GONE * Math.sqrt(area), THREE.MathUtils.smoothstep(inward, 0, 0.04));
+  };
+  const order = (s: Spot) => {
+    const previous = ranks.get(s);
+    if (previous !== undefined) return previous;
+    const rank = projectedRank(s.box, away(s));
+    ranks.set(s, rank);
+    return rank;
+  };
 
   const drop = (s: Shown) => {
     s.away();
     shown.delete(s.spot.index);
   };
+  // Back off after eviction or a wasted replacement download. Either can
+  // repeat when the camera sways across a ranking boundary.
+  const cooling = new Map<Spot, { timer: ReturnType<typeof setTimeout>; evictedAt?: THREE.Ray }>();
+  const cool = (spot: Spot, evictedAt?: THREE.Ray) => {
+    clearTimeout(cooling.get(spot)?.timer);
+    const timer = setTimeout(() => {
+      cooling.delete(spot);
+      wake();
+    }, 10_000);
+    cooling.set(spot, { timer, evictedAt });
+  };
 
   const costOf = (s: Spot): Cost => costs.get(s.index) ?? (s.sections ? { triangles: s.sections.triangles, bytes: s.sections.triangles * 130 } : GUESS[device]);
-  /** Closes farther ones until this one fits. */
-  const fits = (spot: Spot) => {
-    const out = makeRoom([...shown.values()].map((s) => ({ s, cost: s.cost, far: away(s.spot) })), { cost: costOf(spot), far: away(spot) }, ROOM[device]);
-    out?.forEach(({ s }) => drop(s));
-    return Boolean(out);
+  const residents = () => [...shown.values()].map((s) => ({ s, cost: s.cost, far: order(s.spot) }));
+  const roomFor = (spot: Spot, open = residents()) => {
+    const out = makeRoom(open, { cost: costOf(spot), far: order(spot) }, ROOM[device]);
+    const wait = cooling.get(spot);
+    if (!out?.length || !wait) return out;
+    // A real turn or move back can reclaim detail from off-screen landmarks.
+    // Keep the backoff for small shifts and for downloads that never mounted.
+    const from = wait.evictedAt;
+    if (!from || (from.origin.distanceToSquared(eye) < 100 && from.direction.dot(sight.direction) > Math.SQRT1_2)) return null;
+    return order(spot) < NEAR && out.every(({ s }) => !view.intersectsBox(s.spot.box)) ? out : null;
+  };
+  const choose = (camera: THREE.Camera) => {
+    const candidates = spots.filter((s) => !shown.has(s.index) && !failed.has(s.index) && away(s) < reach(s)).sort((a, b) => order(a) - order(b));
+    const open = candidates.length ? residents() : [];
+    let replacement: Spot | undefined, spare: Spot | undefined, evictions: typeof open | undefined;
+    for (const spot of candidates) {
+      const out = roomFor(spot, open);
+      if (!out) continue;
+      if (!out.length) { spare = spot; break; }
+      if (!replacement) { replacement = spot; evictions = out; }
+    }
+    // Different-sized contenders can trade the lead. Keep the deadline while
+    // at least one resident has lost to every contender since the wait began.
+    for (const resident of losing) {
+      if (!evictions?.some(({ s }) => s === resident)) losing.delete(resident);
+    }
+    const newWait = replacement && !losing.size;
+    if (newWait || replacement !== challenger || (replacement && facing.angleTo(camera.quaternion) > Math.PI / 18)) {
+      const now = Date.now();
+      if (newWait) {
+        deadline = now + 8000;
+        evictions?.forEach(({ s }) => losing.add(s));
+      }
+      challenger = replacement;
+      facing.copy(camera.quaternion);
+      clearTimeout(settling);
+      settling = replacement && now < deadline ? setTimeout(() => { settling = undefined; wake(); }, Math.min(350, deadline - now)) : undefined;
+    }
+    if (deferred && deferred.spot !== replacement && deferred.spot !== spare) deferred = undefined;
+    return replacement && settling === undefined ? replacement : spare;
   };
 
   const load = async (spot: Spot, renderer: THREE.WebGLRenderer, camera: THREE.Camera) => {
     const stop = new AbortController();
+    // After the deadline, finish a winning download even if another candidate
+    // overtakes it. roomFor still checks the current margin and actual cost.
+    const replacement = spot === challenger;
+    const committed = replacement && Date.now() >= deadline;
+    const fits = () => {
+      const out = roomFor(spot);
+      if (!out) return false;
+      // A spare load can finish out to GONE unless its real cost requires eviction.
+      if (!replacement && !out.length) return away(spot) <= GONE;
+      if (away(spot) >= reach(spot)) return false;
+      if (!out.length) return true;
+      if (!committed && (spot !== challenger || settling !== undefined)) return false;
+      out.forEach(({ s }) => { drop(s); cool(s.spot, sight.clone()); });
+      return true;
+    };
     loading = { spot, stop };
     try {
       if (spot.sections) {
         const parts = await spot.sections.get(stop.signal);
-        if (gone || stop.signal.aborted || !fits(spot)) return;
+        if (gone || stop.signal.aborted || !fits()) return;
         shown.set(spot.index, { spot, cost: costOf(spot), away: host.sections(spot.index, parts, spot.sections.known) });
-        wake();
         return;
       }
-      const r = await fetch(`${folder}/${spot.name}${host.small ? "-small" : ""}.bin`, { signal: stop.signal });
-      if (!r.ok) throw new Error(`${spot.name}: ${r.status}`);
-      const { head, index, place, normal, color, picture, image } = readNear(await unpack(r)), g = new THREE.BufferGeometry(), blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
-      let sheet: THREE.Texture = blank;
+      let data;
+      if (deferred?.spot === spot) {
+        data = deferred.data;
+        deferred = undefined;
+      } else {
+        const r = await fetch(`${folder}/${spot.name}${host.small ? "-small" : ""}.bin`, { signal: stop.signal });
+        if (!r.ok) throw new Error(`${spot.name}: ${r.status}`);
+        data = readNear(await unpack(r));
+      }
+      const { head, index, place, normal, color, picture, image, grass } = data, g = new THREE.BufferGeometry(), blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+      let sheet: THREE.Texture = blank, bitmap: ImageBitmap | undefined;
       blank.needsUpdate = true;
       if (image) {
-        sheet = new THREE.Texture(await createImageBitmap(new Blob([image], { type: "image/webp" })));
+        bitmap = await createImageBitmap(new Blob([image], { type: "image/webp" }));
+        sheet = new THREE.Texture(bitmap);
         Object.assign(sheet, { flipY: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, anisotropy: 8, needsUpdate: true });
       }
       const side = host.small ? 1024 : 2048, drawn = sheet.image as { width: number; height: number };
       // Corners, pictures with their smaller copies, and the landmark's own shadow.
       costs.set(spot.index, { triangles: head.faces, bytes: index.byteLength + place.byteLength + normal.byteLength + color.byteLength + picture.byteLength + drawn.width * drawn.height * 5.4 + side * side * 5 });
-      if (gone || stop.signal.aborted || !fits(spot)) { sheet.dispose(); blank.dispose(); return; }
+      if (gone || stop.signal.aborted || !fits()) {
+        // A guessed cost can fit where the real one needs an eviction. Keep one decoded
+        // model off the GPU while it competes for the same wait as every other replacement.
+        if (!gone && !stop.signal.aborted && !deferred) deferred = { spot, data };
+        sheet.dispose(); blank.dispose(); bitmap?.close(); return;
+      }
       g.setIndex(new THREE.BufferAttribute(index, 1));
       const packed = new THREE.InterleavedBuffer(place, 4);
       g.setAttribute("position", new THREE.InterleavedBufferAttribute(packed, 3, 0));
@@ -122,21 +250,86 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       mesh.updateMatrixWorld();
       // Keep the plain shape visible while the detailed shader compiles.
       const cancelled = () => gone || stop.signal.aborted;
-      const release = () => { for (const o of new Set([g, material, sheet, blank, shadow])) o.dispose(); };
+      const release = () => { for (const o of new Set([g, material, sheet, blank, shadow])) o.dispose(); bitmap?.close(); };
       try {
+        teach?.(mesh);
         await prepare(renderer, mesh, camera, host.scene, cancelled);
-        if (cancelled() || !fits(spot)) return;
+        if (cancelled() || !fits()) return;
         host.scene.add(mesh);
-        shown.set(spot.index, { spot, cost: costOf(spot), own: { mesh, shadow, sun: new THREE.Vector3() }, away() { host.swap(spot.index, false); host.scene.remove(mesh); release(); } });
+        let blades: ReturnType<typeof lawn>;
+        const own: Own = { mesh, shadow, sun: new THREE.Vector3() };
+        let admitted = false;
+        const clear = () => { blades?.dispose(); blades = undefined; admitted = false; };
+        if (!grass.isEmpty()) {
+          grass.applyMatrix4(mesh.matrixWorld);
+          const reserve = (left: Cost) => {
+            if (!blades) return;
+            const { cost } = blades.size;
+            if (cost.triangles > left.triangles || cost.bytes > left.bytes) return clear();
+            left.triangles -= cost.triangles;
+            left.bytes -= cost.bytes;
+            return true;
+          };
+          const follow: Patch["follow"] = (feet, dt, left, first, overlap) => {
+            const distance = feet ? grass.distanceToPoint(feet) : Infinity;
+            if (distance > 24 || material.uniforms.uSnow.value >= 0.8) return clear();
+            const size = patchFor(host.small, left, first);
+            if (!size) return clear();
+            if (blades && blades.size !== size) clear();
+            const close = distance <= 6;
+            if (!close && !admitted) return clear();
+            if (!blades) {
+              blades = lawn(index, place, normal, color, mesh.position, head.step, size, material.uniforms, host.skin.defines);
+              if (!blades) { own.grass = undefined; return; }
+            }
+            if (overlap && close && feet) {
+              blades.follow(feet, dt);
+              if (!blades.hasBlades()) {
+                // Keep the patch through a jump unless another lawn needs its room.
+                blades.mesh.visible = false;
+                if (admitted) resting.push(reserve);
+                return;
+              }
+            } else if (blades.mesh.parent) blades.follow(close ? feet : undefined, dt);
+            if (!reserve(left)) return;
+            if (!admitted) {
+              admitted = true;
+              const patch = blades;
+              const stale = () => cancelled() || blades !== patch;
+              teach?.(patch.mesh);
+              void prepare(renderer, patch.mesh, camera, host.scene, stale).then(() => {
+                if (stale()) return;
+                host.scene.add(patch.mesh);
+                wake();
+              }).catch((error) => {
+                if (stale()) return;
+                clear();
+                own.grass = undefined;
+                console.error(`Could not prepare grass for ${spot.name}`, error);
+              });
+            }
+          };
+          own.grass = { follow, rank(feet) {
+            const distance = grass.distanceToPoint(feet);
+            // Small steps along a seam shouldn't rebuild the patch on every crossing.
+            return blades?.mesh.visible && distance < blades.size.radius ? distance - 2 : distance;
+          } };
+        }
+        shown.set(spot.index, { spot, cost: costOf(spot), own, away() { clear(); host.swap(spot.index, false); host.scene.remove(mesh); release(); } });
       } finally {
         if (!mesh.parent) release();
       }
       host.swap(spot.index, true);
-      wake();
     } catch {
       // The plain shape stays.
       if (!stop.signal.aborted) failed.add(spot.index);
-    } finally { if (loading?.stop === stop) loading = null; }
+    } finally {
+      if (loading?.stop === stop) {
+        loading = null;
+        if (replacement && !shown.has(spot.index) && !failed.has(spot.index)) cool(spot);
+        if (!gone) wake();
+      }
+    }
   };
 
   /** A sharp shadow of the landmark on itself. It is drawn again only when the sun moves. */
@@ -159,21 +352,55 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
     s.sun.copy(sun);
   };
 
+  /** A hidden map keeps its mounted detail, not work for a view that has gone away. */
+  const park = () => {
+    for (const { timer } of cooling.values()) clearTimeout(timer);
+    cooling.clear();
+    clearTimeout(settling);
+    settling = undefined;
+    challenger = undefined;
+    losing.clear();
+    deferred = undefined;
+    loading?.stop.abort();
+    loading = null;
+  };
+
   return {
+    park,
     /** Looks at what is close, before each picture is drawn. */
-    step(renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
+    step(renderer: THREE.WebGLRenderer, camera: THREE.Camera, feet?: THREE.Vector3, dt = 0) {
       eye.copy(camera.position);
       camera.updateMatrixWorld();
-      view.setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      sight.direction.set(0, 0, -1).applyQuaternion(camera.quaternion);
+      view.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      ranks.clear();
       for (const s of [...shown.values()]) if (away(s.spot) > GONE) drop(s);
       if (loading && away(loading.spot) > GONE) { loading.stop.abort(); loading = null; }
-      if (!loading) {
-        // The first one that fits. A light one may fit where a heavy one has to wait.
-        for (const next of spots.filter((s) => !shown.has(s.index) && !failed.has(s.index) && away(s) < reach(s)).sort((a, b) => order(a) - order(b))) if (fits(next)) { void load(next, renderer, camera); break; }
+      // A pending replacement must keep its lead even during another download.
+      if (!loading || challenger || deferred) {
+        const next = choose(camera);
+        if (!loading && next) void load(next, renderer, camera);
       }
       const sun = host.skin.uniforms.uSun.value as THREE.Vector3;
-      for (const { spot, own } of shown.values()) if (own && !own.sun.equals(sun)) cast(renderer, spot, own, sun);
+      // Landmarks always come first. A patch can use spare room but never evict a neighbor.
+      const left = { ...ROOM[device] };
+      lawns.length = 0;
+      for (const { spot, own, cost } of shown.values()) {
+        left.triangles -= cost.triangles;
+        left.bytes -= cost.bytes;
+        if (!own) continue;
+        if (!own.sun.equals(sun)) cast(renderer, spot, own, sun);
+        if (own.grass) lawns.push(own.grass);
+      }
+      // The jump margin can overlap the next lawn. Rank the original surfaces instead.
+      if (feet && lawns.length > 1) lawns.sort((a, b) => a.rank(feet) - b.rank(feet));
+      // A jumping walker can still own a resting patch beyond the 6 m start range.
+      const available = left.triangles, overlap = lawns.length > 1;
+      for (const patch of lawns) patch.follow(feet, dt, left, left.triangles === available, overlap);
+      for (const reserve of resting) reserve(left);
+      resting.length = 0;
+      lawns.length = 0;
     },
-    dispose() { gone = true; loading?.stop.abort(); for (const s of [...shown.values()]) drop(s); },
+    dispose() { gone = true; park(); for (const s of [...shown.values()]) drop(s); },
   };
 }

@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { answerIn, answerOnce, askClaude, cardIn, filesOf, kindOf, MODELS, plain, resultOf, rulesFor, shorter, textOf, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
+import { answerIn, answerOnce, askClaude, cardIn, filesOf, kindOf, MODELS, plain, readGitHub, resultOf, rulesFor, shorter, textOf, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
 
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
 test("each kind gets its own rules", () => {
@@ -160,4 +160,20 @@ test("the review of a version that started last has the last word", async () => 
   assert.deepEqual([await answerOnce(alone, 1, "success", ""), alone.list[0].state], [true, "success"]);
   assert.deepEqual([await answerOnce(late, 1, "success", ""), late.list[0].id], [false, 2]);
   assert.equal(await answerOnce(both, 1, "success", ""), false); assert.equal(both.list[0].state, "pending");
+});
+
+test("Claude reads a pull request's code as it was written, on every page", async () => {
+  const patch = String.raw`+part.replace(/[\f\u0085\u2028]+/g, " ")`, asked = [];
+  const ask = async (url, { headers }) => {
+    asked.push([url, headers.authorization]);
+    const second = url.endsWith("page=2");
+    return new Response(JSON.stringify([{ patch: second ? "+b" : patch }]), { headers: second ? {} : { link: '<https://api.github.com/x?page=2>; rel="next", <https://api.github.com/x?page=2>; rel="last"' } });
+  };
+  assert.deepEqual(await readGitHub("pulls/1/files", { pages: true, token: "t", ask }), [[{ patch }], [{ patch: "+b" }]]);
+  assert.deepEqual(asked.map(([, a]) => a), ["Bearer t", "Bearer t"]);
+  assert.deepEqual(await readGitHub("compare/a...b", { ask }), [{ patch }]);
+  await assert.rejects(readGitHub("pulls/1", { ask: async () => new Response("", { status: 502 }) }), /502/);
+  let sent = 0;
+  await assert.rejects(readGitHub("pulls/1/files", { pages: true, token: "t", ask: async () => { sent++; return new Response("[]", { headers: { link: '<https://api.github.com.example.org/2>; rel="next"' } }); } }), /somewhere else/);
+  assert.equal(sent, 1, "the token goes only to GitHub");
 });

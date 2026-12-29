@@ -1,0 +1,207 @@
+{
+  "id": "us/boise",
+  "name": "Boise",
+  "region": "Idaho",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Boise",
+      "region": "爱达荷州"
+    },
+    "es": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "fr": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "ja": {
+      "name": "ボイシ",
+      "region": "アイダホ州"
+    },
+    "de": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "pt": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "it": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "ko": {
+      "name": "보이시",
+      "region": "아이다호"
+    },
+    "hi": {
+      "name": "बोइस",
+      "region": "आयडाहो"
+    },
+    "pl": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "ru": {
+      "name": "Бойсе",
+      "region": "Айдахо"
+    },
+    "he": {
+      "name": "בויסי",
+      "region": "איידהו"
+    },
+    "fi": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "ar": {
+      "name": "بويسي",
+      "region": "أيداهو"
+    },
+    "id": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "tr": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "vi": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "ne": {
+      "name": "Boise",
+      "region": "Idaho"
+    },
+    "th": {
+      "name": "Boise",
+      "region": "รัฐไอดาโฮ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.605,
+    -116.236
+  ],
+  "reach": 5200,
+  "population": 235684,
+  "populationSource": "https://www.openstreetmap.org/relation/121360",
+  "qualifies": "Boise has about 235,684 people.",
+  "osm": "relation/121360",
+  "wikidata": "Q35775",
+  "style": "boise",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1300,
+    1200,
+    5460
+  ],
+  "photoSpots": {
+    "near": [
+      43.6125,
+      -116.203
+    ],
+    "mid": [
+      43.59355,
+      -116.27528
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 59418,
+    "drawn": 44200,
+    "recorded": 21,
+    "floors": 19254,
+    "guessed": 24925,
+    "sections": 799,
+    "bridges": 268,
+    "trees": 89452,
+    "mappedTrees": 1596,
+    "canopy": 39270,
+    "measured": 44079,
+    "notMeasured": 113
+  },
+  "relief": 137,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2024 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/boise-temple.mjs",
+      "used": "Shape of Boise Idaho Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/boise-temple-grounds.mjs",
+      "used": "Shape of Boise Idaho Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/boise-stadium.mjs",
+      "used": "Shape of Albertsons Stadium"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2024 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "private": [
+    "w1006650590",
+    "w764055447",
+    "w1006652035"
+  ],
+  "view": {
+    "at": [
+      43.61765,
+      -116.1998
+    ],
+    "facing": 35,
+    "distance": 330,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      43.61697,
+      -116.20049
+    ],
+    "facing": 35,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {"id":"w32113664","name":"Idaho State Capitol","names":{"zh":"愛達荷州議會大廈","es":"Capitolio del Estado de Idaho","fr":"Capitole de l'État d'Idaho","ja":"アイダホ州会議事堂","de":"Idaho State Capitol","pt":"Capitólio Estadual de Idaho","it":"Campidoglio","ru":"Капитолий штата Айдахо","he":"קפיטול מדינת איידהו"}},
+    {"id":"w903939183","name":"Boise Idaho Temple","names":{"zh":"愛達荷博伊西聖殿","es":"Templo de Boise","fr":"Temple mormon de Boise","de":"Boise-Idaho-Tempel","pt":"Templo de Boise"}},
+    {"id":"r9450532","name":"Albertsons Stadium","names":{"zh":"艾博森體育場","fr":"Bronco Stadium","de":"Albertsons Stadium","pt":"Albertsons Stadium","it":"Bronco Stadium"}},
+    {"id":"w661654288","name":"Boise Union Depot"},
+    {"id":"w232379791","name":"Boise Airport"}
+  ]
+}

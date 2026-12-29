@@ -35,3 +35,41 @@ shows white mixed-case lettering and an abbreviated suffix on green. Montreal's
 [Avenue Viger at Rue Saint-Urbain](https://commons.wikimedia.org/wiki/File:MTL_Rue_Saint-Urbain_Avenue_Viger_signage_2015.jpg)
 shows the smaller street type above the name in black on white. Dimensions,
 typefaces and colours are estimates; the viewer doesn't infer a borough.
+
+## Regional plates and lettering
+
+Checked **2026-12-29**. The layouts are from the MIT-licensed
+[SheetMetalSigns source at 7acc16e](https://github.com/andyszy/sheetmetalsigns/tree/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src).
+The evidence below is for the design, not for the position of each post.
+The names and crossings come from OpenStreetMap. We don't infer house numbers,
+postal codes, wards, biographies or translations from examples.
+
+| Place | Evidence and limits |
+| --- | --- |
+| New York | [SheetMetalSigns blade](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/america.ts) on posts, including East 40th Street. Historic districts keep the brown background. Canal and Mott retain the inscriptions above. |
+| Paris, London, Amsterdam | The same renderer draws wall plates. See [the existing street references and excluded areas](../plate-styles.ts). No inferred postal or arrondissement numbers. |
+| Warsaw | [ZDM technical drawings, panel 6](https://zdm.waw.pl/wp-content/uploads/2020/10/2_Dokumentacja-techniczna-468.pdf). Blue over red. Only show a street type when the map supplies it. |
+| Osaka | [119-B crossing-street blade](https://www.mlit.go.jp/road/sign/sign/douro/ichiran.pdf). Both ends point outwards. Keep the mapped Japanese and Latin lines; don't apply this to Tokyo's single-ended plates. |
+| Seoul | [Road-name plate regulation](https://law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1024555011&chrClsCd=010202) for the layout; [Seoul lettering](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/world.ts) is an approximation using local fonts. |
+| São Paulo | [CET IVL-1D](https://www.cetsp.com.br/media/1469459/PlacaIdentVLogradRev00.pdf). A short name above the full street name. |
+| Brasília | [Agência Brasília on blue location signs and green directions](https://agenciabrasilia.df.gov.br/w/placas-de-brasilia-sao-reconhecidas-internacionalmente-voce-sabe-diferencia-las). Estimate the blue location panel only; no arrow or destination. This is an explanation, not a drawing. |
+| Rio de Janeiro | [Rua César Pernetta](https://commons.wikimedia.org/wiki/File:2023-07-07_Placa_da_rua_C%C3%A9sar_Pernetta,_Ilha_do_Fund%C3%A3o,_Rio_de_Janeiro,_Brasil.jpg) shows the street type and name stacked on blue. The lower strip is the library's estimate. Do not apply the separate wall plaque to posts. |
+| Calgary | [17 Avenue SW](https://commons.wikimedia.org/wiki/File:17th_Avenue_SW,_Calgary_\(7853825600\).jpg). Green with a quadrant from the name itself. |
+| Ottawa | [Dorion and Lennox Park](https://commons.wikimedia.org/wiki/File:Bilingual_street_signs,_Ottawa.jpeg). White on blue. Unlike the library example we don't translate an English suffix into an extra French prefix. Across the municipal boundary use plain plates. |
+| Toronto | [Lawrence Avenue East](https://commons.wikimedia.org/wiki/File:Lawrence_Avenue_East_Street_Sign,_October_3_2025.jpg) shows the blue name blade; [Queens Quay](https://commons.wikimedia.org/wiki/File:Queens_Quay_Street_Sign.jpg) shows the older version, not used by default. The Bloor rule above still takes precedence. |
+| Mumbai | [Maharshi Karve Road](https://commons.wikimedia.org/wiki/File:Signage_of_Maharshi_Karve_Road_at_Churchgate,_Mumbai.jpg) shows local and Latin lettering on blue as well as another design. The chevron is the [library's interpretation](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/asia.ts), not evidence of a surveyed direction. |
+| Dubai | Only the crossing above uses `dubai-zaabeel`. The library's black-on-white `dubai` is not a map-wide default. |
+
+### Library examples, not map assignments
+
+Checked **2026-12-29**. These are references for the code, **not** evidence
+that those designs belong on our streets. `cityPlates` in the builder opts in
+separately. A source link to a library module means no independent street
+reference was established here.
+
+- [Other Japanese cities and Tenjin](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/japan.ts): the same 119-B drawing above except for the [2006 trial](https://tenjin.keizai.biz/headline/801/). The [studio photos](https://www.gk-graphics.jp/archives/works/works-145) aren't an open photo source. Never select the trial by city or district.
+- [Oceania](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/oceania.ts): [Brisbane BSD-3102](https://docs.brisbane.qld.gov.au/standard-drawings/v23-City-Plan/3000-series-Traffic-management/BSD-3102-C-Street-name-plate-setout-sign-code-G5-2.pdf), [Auckland 1009](https://at.govt.nz/media/165098/1009-street-name-blade-design-all-other-cbd.pdf), Melbourne, Adelaide, Perth, Christchurch, Hamilton and Tauranga.
+- [North American blades](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/northAmerica.ts): [Edmonton guidelines](https://www.edmonton.ca/sites/default/files/public-files/documents/PDF/Guidelines_for_Street_Identification_Signs.pdf), Houston and Phoenix. [North Andover, Melrose and two unidentified blades](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/america.ts) don't determine the style of nearby towns.
+- [Birmingham, Manchester, Glasgow, Leeds and Sheffield](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/britain.ts): [Fairfield Street](https://commons.wikimedia.org/wiki/File:Fairfield_Street,_Manchester,_September_2016.JPG) and [Arundel Gate](https://commons.wikimedia.org/wiki/File:Arundel_Gate_street_sign.jpg) differ from the examples. No city-wide assignment. [Szczecin and Moscow](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/europe.ts) also remain examples.
+- [Fortaleza, Salvador and Belo Horizonte](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/brazil.ts); [Shanghai, Beijing and Dhaka](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/asia.ts); [Jakarta, Guangzhou and Manila](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/east.ts).
+- [Delhi and Kolkata](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/india.ts) ([report on four languages](https://www.newindianexpress.com/cities/delhi/2024/Dec/20/delhi-diversity-signages-to-have-info-in-four-languages)), [Bengaluru, Hyderabad, Chennai and Ahmedabad](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/indianMetros.ts), [Karachi, Lahore and Cairo](https://github.com/andyszy/sheetmetalsigns/blob/7acc16e4e9492c4a385880b4fa08e48a42f102d2/src/urduArabic.ts). The Karachi layout here omits the crescent and star.

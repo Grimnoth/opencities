@@ -28,6 +28,16 @@ test("no place shows its country, in any language", () => {
   assert.deepEqual(["us/boston", "hk/hong-kong", "gb/london", "us/new-york", "jp/tokyo"].map(label), ["Boston, Massachusetts", "Hong Kong", "London", "New York", "Tokyo, Kanto"]);
   assert.equal(where(placeIn(places.find((p) => p.id === "gb/london"), "fr")), "");
 });
+test("a more populous London comes first, but only among equally good matches", () => {
+  const london = places.find((p) => p.id === "gb/london"), ontario = places.find((p) => p.id === "ca/london-ontario");
+  const both = [ontario, london];
+  for (const q of ["lon", "london"]) assert.deepEqual(search(both, q), [london, ontario]);
+  assert.deepEqual(search(both, "london ontario"), [ontario]);
+  assert.deepEqual(search(both, "london uk"), [london]);
+  assert.deepEqual(search(both, "greater london"), [london]);
+  assert.equal(search(both.map((p) => placeIn(p, "fr")), "london")[0].id, london.id);
+  assert.equal(search([{ ...london, name: "London Heights" }, ontario], "london")[0], ontario);
+});
 test("a country still finds its places, in any language", () => {
   for (const [q, id] of [["Japan", "jp/tokyo"], ["日本", "jp/tokyo"], ["Japon", "jp/tokyo"], ["China", "hk/hong-kong"], ["中国", "hk/hong-kong"], ["Deutschland", "de/dusseldorf"], ["united kingdom", "gb/london"], ["England", "gb/london"], ["Israel", "il/jerusalem"], ["Palestine", "il/jerusalem"], ["فلسطين", "il/jerusalem"]]) assert.ok(search(places, q).some((p) => p.id === id), q);
   const taiwan = { id: "tw/fengyuan-taichung", name: "Fengyuan", region: "Taichung", country: "Taiwan", kind: "city" };

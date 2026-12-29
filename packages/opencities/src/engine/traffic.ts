@@ -3,6 +3,9 @@ import type { Gate } from "./gates.ts";
 import { kindOf, KINDS } from "./fleet-kinds.ts";
 
 export type Road = [width: number, ...line: number[]];
+/** The street shader splits each half of a wide road in two. Use the lane nearest the center. */
+export const FOUR_LANES = 12.8;
+export const laneCenter = (width: number) => width / (width >= FOUR_LANES ? 8 : 4);
 /** A place a car stops when the light is red: how far along its route, for cars going forward (1) or back (-1). */
 export type Stop = { at: number; way: 1 | -1; first: boolean };
 export type Rules = { stops: Stop[][]; /** Seconds into the round of the lights. */ round: { value: number }; /** Who is in the street right now. */ who?: Body[] };
@@ -11,6 +14,7 @@ export type Car = {
   /** The usual speed. Below zero goes back along the line. */ speed: number;
   /** The speed right now, never below zero. */ now: number; route: number;
   /** Which side of a one-way street it keeps to. Everywhere else the way it goes decides that. */ lane?: 1 | -1;
+  /** Meters from the middle of the road to the center of its lane. */ offset: number;
   /** Free meters in front of it, up to someone in its lane. */ clear?: number;
   kind: number; seed: number; rolled: number; brake: number;
 };

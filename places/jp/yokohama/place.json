@@ -1,0 +1,200 @@
+{
+  "id": "jp/yokohama",
+  "name": "Yokohama",
+  "region": "Kanagawa Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "横滨市",
+      "region": "神奈川县"
+    },
+    "es": {
+      "name": "Yokohama",
+      "region": "prefectura de Kanagawa"
+    },
+    "fr": {
+      "name": "Yokohama",
+      "region": "Préfecture de Kanagawa"
+    },
+    "ja": {
+      "name": "横浜市",
+      "region": "神奈川県"
+    },
+    "de": {
+      "name": "Yokohama",
+      "region": "Präfektur Kanagawa"
+    },
+    "pt": {
+      "name": "Yokohama",
+      "region": "Prefeitura de Kanagawa"
+    },
+    "it": {
+      "name": "Yokohama",
+      "region": "Prefettura di Kanagawa"
+    },
+    "ko": {
+      "name": "요코하마시",
+      "region": "가나가와현"
+    },
+    "hi": {
+      "name": "योकोहामा शहर"
+    },
+    "pl": {
+      "name": "Jokohama",
+      "region": "Kanagawa"
+    },
+    "ru": {
+      "name": "Йокогама",
+      "region": "Канагава"
+    },
+    "he": {
+      "name": "יוקוהמה",
+      "region": "קנאגווה"
+    },
+    "fi": {
+      "name": "Jokohama"
+    },
+    "ar": {
+      "name": "يوكوهاما",
+      "region": "كاناغاوا"
+    },
+    "id": {
+      "name": "Yokohama",
+      "region": "Prefektur Kanagawa"
+    },
+    "tr": {
+      "name": "Yokohama",
+      "region": "Kanagawa ili"
+    },
+    "vi": {
+      "name": "Yokohama"
+    },
+    "th": {
+      "name": "โยโกฮามะ",
+      "region": "จังหวัดคานางาวะ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.453,
+    139.637
+  ],
+  "reach": 6000,
+  "population": 3777491,
+  "populationSource": "https://www.openstreetmap.org/relation/2689482",
+  "qualifies": "Yokohama has about 3,777,491 people.",
+  "osm": "relation/2689482",
+  "wikidata": "Q38283",
+  "style": "yokohama",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "most": 34000,
+  "counts": {
+    "mapped": 226376,
+    "drawn": 34000,
+    "recorded": 32705,
+    "floors": 87,
+    "guessed": 1208,
+    "sections": 14569,
+    "bridges": 2191,
+    "trees": 64071,
+    "mappedTrees": 4071,
+    "joined": 192376,
+    "blocks": 72771,
+    "canopy": 153735
+  },
+  "relief": 65,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism (Japan), edited by OpenCities",
+      "license": "CC BY 4.0, also usable under the ODbL",
+      "url": "https://www.mlit.go.jp/plateau/",
+      "used": "Ground heights, shapes of some landmarks, and heights of buildings that the map has no height for"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2023, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "OpenCities, original landmark shapes",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/yokohama.mjs",
+      "used": "Shapes of Cosmo Clock 21, the Marine Tower and Sankeien's pagoda"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "ODbL-1.0",
+      "url": "https://www.welcome.city.yokohama.jp/spot/details.php?bbid=199",
+      "used": "Shape of Cosmo Clock 21"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "ODbL-1.0",
+      "url": "https://www.bunka.go.jp/kindai/kenzoubutsu/research/kanagawa/011/index.html",
+      "used": "Shape of Yokohama Marine Tower"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "ODbL-1.0",
+      "url": "https://www.sankeien.or.jp/project/toumyouji_sanju/",
+      "used": "Shape of Sankeien Three-Story Pagoda"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/12273499",
+      "used": "Shape of Yokohama Stadium"
+    }
+  ],
+  "view": {
+    "at": [
+      35.4552,
+      139.6345
+    ],
+    "facing": 248,
+    "distance": 1250,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      35.45565,
+      139.6404
+    ],
+    "facing": 250
+  },
+  "landmarks": [
+    {"id":"w64891750","name":"Landmark Tower","wikidata":"Q587108","names":{"zh":"橫濱地標大廈","es":"Yokohama Landmark Tower","fr":"Landmark Tower","ja":"横浜ランドマークタワー","de":"Yokohama Landmark Tower","pt":"Yokohama Landmark Tower","it":"Yokohama Landmark Tower","ko":"요코하마 랜드마크 타워","pl":"Yokohama Landmark Tower","ru":"Yokohama Landmark Tower","he":"יוקוהמה לנדמרק טאוור","fi":"Yokohama Landmark Tower","ar":"برج يوكوهاما","id":"Yokohama Landmark Tower","tr":"Yokohama Landmark Tower","vi":"Yokohama Landmark Tower","th":"โยะโกะฮะมะแลนด์มาร์กทาวเวอร์"}},
+    {"id":"w72998296","name":"Red Brick Warehouse","also":["w72998303"],"wikidata":"Q5363823","names":{"zh":"橫濱紅磚倉庫","fr":"Entrepôts de briques rouges de Yokohama","ja":"横浜赤レンガ倉庫","it":"Yokohama Red Brick Warehouse","ko":"요코하마 아카렌가 창고","pl":"Magazyn z czerwonej cegły w Jokohamie"}},
+    {"id":"w363854124","name":"Cosmo Clock 21","wikidata":"Q843426","names":{"zh":"宇宙時鐘21","es":"Cosmo Clock 21","fr":"Cosmo Clock 21","ja":"コスモクロック21","de":"Cosmo Clock 21","ko":"코스모 클락 21","pl":"Cosmo Clock 21","ru":"Cosmo Clock 21"}},
+    {"id":"r2304441","name":"Marine Tower","wikidata":"Q1207989","names":{"zh":"橫濱海洋塔","es":"Torre marina de Yokohama","fr":"Tour marine de Yokohama","ja":"横浜マリンタワー","de":"Marine Tower Yokohama","it":"Torre marittima di Yokohama","ko":"요코하마 마린타워","ru":"Марин-тауэр","ar":"برج يوكوهاما البحري","id":"Yokohama Marin Tawā","tr":"Yokohama Deniz Kulesi"}},
+    {"id":"w95639574","name":"Sankeien Pagoda"}
+  ]
+}

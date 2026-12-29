@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { gunzipSync } from "node:zlib";
 import sharp from "sharp";
 import { checkNear } from "../src/check.mjs";
+import { lightShape, packNear, SURFACES } from "../src/builder/detail.mjs";
 import { readGlb, surfaceOf } from "../src/builder/glb.mjs";
 import { addLandmark } from "../src/builder/landmark.mjs";
 import { readNear } from "../src/engine/near.ts";
@@ -69,4 +70,16 @@ test("files that can't be read say what to do", async () => {
 });
 test("materials become surfaces by name", () => {
   assert.deepEqual([{ name: "Window glass" }, { name: "Gold leaf" }, { name: "Slate" }, {}].map(surfaceOf), [8, 6, 3, 7]);
+});
+test("only named greenery gets close-up detail, on phones too", async () => {
+  const { soup, ...pictures } = await readGlb(await boxGlb({ materials: [{ name: "planting" }, { name: "Lawn" }] }));
+  const { full, small } = await packNear(soup, pictures);
+  for (const file of [full, small]) {
+    const raw = gunzipSync(file), n = readNear(raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.length));
+    assert.equal(n.head.drawn, 0);
+    assert.deepEqual(new Set(Array.from({ length: n.head.corners }, (_, i) => SURFACES[n.place[i * 4 + 3]])), new Set(["planting", "lawn"]));
+  }
+  assert.ok((await lightShape(soup)).faces.every((f) => f[1] === "plain"));
+  assert.deepEqual(["grass", "planter", "lawn paint", "planting stone", "green roof"].map((name) => surfaceOf({ name })), [7, 7, 4, 1, 3]);
+  assert.equal(surfaceOf({ name: "lawn", pbrMetallicRoughness: { baseColorTexture: { index: 0 } } }), 11);
 });

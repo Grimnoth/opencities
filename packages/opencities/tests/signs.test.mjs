@@ -126,6 +126,57 @@ test("the second line belongs to this sign, not the first available translation"
   assert.deepEqual(tokyo({ "name:en": "銀座", "name:ja-Latn": "Ginza Dori" })[1], ["銀座通り", "Ginza Dori"]);
 });
 
+test("local plates stop at the city edge and historical examples are not defaults", () => {
+  const osaka = { id: "jp/osaka", center: [34.68, 135.5], reach: 1000, contains: ([lat]) => lat < 34.685 };
+  assert.equal(signStyle(osaka, osaka.center), "osaka");
+  assert.equal(signStyle(osaka, [34.69, 135.5]), "generic");
+  assert.equal(signStyle({ id: "jp/fukuoka-tenjin", center: [33.59, 130.4] }), "generic");
+  const { names } = crossing(osaka, { name: "御堂筋", "name:ja_rm": "Midōsuji", "name:fr": "Autre" }, { name: "北久宝寺町通" });
+  assert.deepEqual(names.find(([n]) => n === "御堂筋"), ["御堂筋", "Midōsuji"]);
+  assert.match(toSVG("osaka", { name: "御堂筋", name2: "Midōsuji" }), />御堂筋<.*>Midōsuji</);
+  assert.doesNotMatch(toSVG("ottawa", { name: "Main Street" }), />rue</i);
+  assert.doesNotMatch(toSVG("warsaw", { name: "Aleje Jerozolimskie" }), />ulica</i);
+});
+
+test("Seoul uses its own local face, with the same bundled fallback as other Korean streets", () => {
+  const sign = { name: "삼일대로", name2: "Samil-daero" };
+  const seoul = signStyle({ id: "kr/seoul", center: [37.57, 126.98] });
+  const busan = signStyle({ id: "kr/busan", center: [35.18, 129.07] });
+  assert.match(toSVG(seoul, sign), /Seoul Namsan.*삼일대로.*Samil-daero/);
+  assert.match(toSVG(busan, sign), /Hangil.*삼일대로.*Samil-daero/);
+  assert.deepEqual(fontsFor(seoul, sign), fontsFor(busan, sign));
+  assert.notEqual(toSVG(seoul, { ...sign, outer: "left" }), toSVG(seoul, { ...sign, outer: "right" }));
+});
+
+test("restyling removes bridge approaches without moving the other names onto different nodes", () => {
+  const place = { id: "br/sao-paulo", center: [-23.56, -46.66] };
+  const data = { ...file, nodes: [11, 12, 13], names: [["Ponte das Bandeiras"], ["Rua Augusta"], ["Avenida Brasil"], ["Alameda Jaú"]],
+    corners: [[...place.center, 0, 0, 1, 90], [...place.center, 1, 10, 3, 100], [...place.center, 2, 0, 3, 90]] };
+  const next = restyle(data, place);
+  assert.deepEqual(next.nodes, [12]);
+  assert.equal(next.names.length, 2);
+  const [[, , a, u, b, v]] = next.corners;
+  assert.deepEqual([next.names[a], u, next.names[b], v], [["Rua Augusta"], 10, ["Alameda Jaú"], 100]);
+  assert.deepEqual(restyle(next, place), next);
+  assert.deepEqual(crossing({ ...place, reach: 1000 }, { name: "Viaduto Gasômetro" }, { name: "Rua Augusta" }).corners, []);
+  assert.equal(crossing({ ...place, reach: 1000 }, { name: "Rua Assis Brasil" }, { name: "Rua Augusta" }).corners.length, 1);
+});
+
+test("local layouts preserve joined scripts, right-to-left text and natural letter proportions", () => {
+  for (const [style, name, name2] of [
+    ["mumbai", "खाडीलकर रस्ता", "Khadilkar Marg"], ["bangkok", "ถนนสุขุมวิท", "Sukhumvit Road"],
+    ["jerusalem", "רחוב יפו", "شارع يافا"], ["dubai-zaabeel", "شارع المجلس", "Al Majlis Street"],
+    ["osaka", "なにわ筋", "Naniwa-suji"], ["calgary", "8 Avenue SW"], ["sao-paulo", "Rua Augusta"],
+  ]) {
+    const svg = toSVG(style, { name, name2 });
+    assert.doesNotMatch(svg, /<text[^>]+scale\([^)]* [^)]*\)/);
+    if (name2) assert.ok(svg.includes(name) && svg.includes(name2), style);
+    if (style === "jerusalem" || style === "dubai-zaabeel") assert.match(svg, /direction="rtl"/);
+    const f = { ...file, style, names: [[name, name2]] };
+    assert.ok(street(f, corner, 0, 0).wide <= 2.5);
+  }
+});
+
 test("numbered streets stay, but not unsigned alley numbers or labels too wide for a blade", () => {
   const la = { id: "us/los-angeles", center: [34.09, -118.285], reach: 1000 }, avenue = { name: "Avenue 26" };
   const long = { name: "West General Thaddeus Kosciuszko Way" };
@@ -348,7 +399,7 @@ test("only one blade changes on a mixed corner and the same name reverts down th
   assert.equal(street(signs, inside, 1, 100).style, "san-francisco");
   assert.equal(street(signs, [37.798778, -122.407227, 0, 10, 1, 100], 0, 10).style, "san-francisco");
   const dubai = { ...file, id: "ae/dubai", style: "generic", names: [["شارع المجلس", "Al Majlis Street"]] };
-  assert.equal(street(dubai, [25.220382, 55.300058], 0, 0).style, "dubai");
+  assert.equal(street(dubai, [25.220382, 55.300058], 0, 0).style, "dubai-zaabeel");
   assert.equal(street(dubai, [25.21, 55.31], 0, 0).style, "generic");
 });
 
@@ -411,6 +462,15 @@ test("diagonally opposite posts carry the same two real-size blades, readable fr
       assert.ok(Math.abs(i ? dx : dz) < 1e-8);
       assert.ok(Math.abs(dx * nz - dz * nx - size.width) < 1e-8);
     }
+  }
+});
+
+test("a second carriageway beyond the crossing search still keeps signs off the island", () => {
+  const divided = roadsOf([[12, -400, 0, 400, 0], [12, 400, 38, -400, 38], [10, 0, -400, 0, 400]]);
+  for (const z of [0, -19]) {
+    const mounts = mountSigns(file, corner, [0, z], world, divided, yes);
+    assert.equal(mounts.length, 1);
+    assert.ok(z === 0 ? mounts[0].post.z > 6 : mounts[0].post.z < -25);
   }
 });
 

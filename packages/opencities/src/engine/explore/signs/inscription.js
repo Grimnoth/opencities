@@ -1,5 +1,5 @@
 import { center, path } from './drawing.js';
-import { bladeLabel as label } from './fonts.js';
+import { label } from './fonts.js';
 // Barcelona plaque capitals. Widths and pen paths use a 20-unit cap height.
 const letters = {
     A: [18, 'M1 20L9 1L17 20M4 13H14'],
@@ -58,8 +58,8 @@ export function inscription(d, text, baseline, height, room, color = '#2d3040', 
     const alphabet = athens ? enamel : letters;
     const glyphs = Array.from(text.replaceAll('’', "'"), ch => ch.normalize('NFD'));
     if (glyphs.some(([ch, mark]) => !alphabet[ch] || (mark && !accents[mark]))) {
-        const run = label(text, 'Overpass', height, 1, .08);
-        center(d, label(text, 'Overpass', height * Math.min(1, room / run.width), 1, .08), baseline, color);
+        const run = label(text, 'Overpass', height, .08);
+        center(d, label(text, 'Overpass', height * Math.min(1, room / run.width), .08), baseline, color);
         return;
     }
     const gap = athens ? 8 : 4;

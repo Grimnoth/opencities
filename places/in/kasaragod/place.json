@@ -404,6 +404,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kasaragod.mjs",
       "used": "Shapes of Bekal Fort, Madhur Temple, Malik Deenar Mosque, Chandragiri Fort and Sri Mukhyaprana Temple"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/kasaragod/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
     }
   ]
 }

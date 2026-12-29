@@ -39,6 +39,7 @@ type Item = ({
     x: number;
     y: number;
     color: string;
+    centered?: boolean;
 });
 export declare function drawing(width: number, plateHeight: number, metres: number, top?: number, foot?: number): {
     width: number;
@@ -54,9 +55,23 @@ export declare function drawing(width: number, plateHeight: number, metres: numb
     items: Item[];
 };
 export type Drawing = ReturnType<typeof drawing>;
-export declare function plate(width: number, height: number, metres: number, color: string, radius?: number): Drawing;
+export declare function plate(width: number, height: number, metres: number, color: string, radius?: number): {
+    width: number;
+    height: number;
+    unit: number;
+    plate: {
+        x: number;
+        y: number;
+        width: number;
+        height: number;
+    };
+    outline: Point[][];
+    items: Item[];
+};
 export declare function frame(d: Drawing, inset: number, color: string, stroke: number, radius?: number): void;
-export declare function center(d: Drawing, run: TextRun, baseline: number, color?: string, x?: number): void;
+export declare function center(d: Drawing, run: TextRun & {
+    rise?: number;
+}, baseline: number, color?: string, x?: number): void;
 export declare function rect(d: Drawing, x: number, y: number, width: number, height: number, radius: number, color: string, stroke?: number): void;
 export declare function panel(d: Drawing, color: string, radius?: number, box?: Box): void;
 export declare function path(d: Drawing, data: string, color: string, stroke?: number, x?: number, y?: number, scale?: number, clip?: Box): void;

@@ -264,6 +264,12 @@
       "license": "MIT",
       "url": "https://github.com/cvdfoundation/google-landmark",
       "used": "Shape of Cheng Hoon Teng"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/my/malacca/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
     }
   ]
 }

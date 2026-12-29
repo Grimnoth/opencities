@@ -37,6 +37,12 @@ test("an empty map is no picture", () => {
   assert.equal(isBlank(names(map), empty), true);
 });
 
+test("a narrow card's picture is measured by its own width", () => {
+  const look = (dot) => Uint8Array.from({ length: 60 * 75 }, (_, i) => dot(i % 60, Math.floor(i / 60)));
+  assert.equal(isBlank(look(() => 200), undefined, 60), true);
+  assert.equal(isBlank(look((x, y) => (x * 37 + y * 11) % 200), undefined, 60), false);
+});
+
 test("a step that never ends is given up", async () => {
   await assert.rejects(within(20, new Promise(() => {}), "too late"), /too late/);
   assert.equal(await within(1000, Promise.resolve(7), "too late"), 7);

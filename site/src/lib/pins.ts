@@ -1,4 +1,9 @@
 type Spot = { x: number; y: number; z: number };
+/** How near and how far the camera goes, from the middle of an earth with radius 1. The same as on the page with every place, because any closer the picture of the earth is only a blur. */
+const NEAREST = 1.35, FARTHEST = 6;
+/** How far away the camera is after a zoom. Half of `by` halves its height over the ground, so each step feels the same from anywhere. */
+export const zoomed = (far: number, by: number) => Math.min(FARTHEST, Math.max(NEAREST, 1 + (far - 1) * by));
+
 /** How many columns stand on the whole earth seen from afar, and how far apart they are at least, in radians. */
 const MOST = 60, APART = 0.1;
 

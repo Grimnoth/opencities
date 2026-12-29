@@ -59,7 +59,7 @@ export function projectedDistricts(id, spot) {
 export function districtSign(id, lat, lon, name) {
   // Only the Zaa'beel 1 crossing of these two roads, allowing for map refinements.
   if (id === "ae/dubai" && Math.abs(lat - 25.220382) < .0001 && Math.abs(lon - 55.300058) < .0001 &&
-      (name === "شارع 49" || name === "شارع المجلس")) return { style: "dubai" };
+      (name === "شارع 49" || name === "شارع المجلس")) return { style: "dubai-zaabeel" };
   return match(corridors.get(id), lat, lon, name);
 }
 

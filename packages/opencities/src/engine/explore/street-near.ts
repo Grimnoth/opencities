@@ -1,5 +1,6 @@
 import type { Deck } from "../hills.ts";
 import type { Sides } from "../road-facts.ts";
+import { laneCenter } from "../traffic.ts";
 import { roadsOf } from "./roads.ts";
 import { nearRoad, sidewalkEnds, sidewalkWidth } from "./sidewalk-width.ts";
 
@@ -42,7 +43,7 @@ export function streetNear(roads: number[][], decks: Deck[], px: number, pz: num
         const length = Math.sqrt(long), along = Math.atan2(-dx, -dz);
         // The other lane, for someone who faces the other way or drives on the left.
         const other = lane && Math.cos(along - lane.facing) < 0 !== lane.left ? -1 : 1;
-        const offset = pedestrian ? 0 : lane ? other * width / 4 : step === 3 ? Math.max(0, width / 2 - 0.8)
+        const offset = pedestrian ? 0 : lane ? other * laneCenter(width) : step === 3 ? Math.max(0, width / 2 - 0.8)
           : sidewalk ? walkingOffset(roads, road, x, z, dz / length, -dx / length, sidewalk) : width / 2 + INSET;
         const k = offset / length;
         return { x: x - dz * k, z: z + dx * k, y: step === 3 ? (l[i + 2] + (l[i + 5] - l[i + 2]) * t) / 2 : undefined, along, far: d };

@@ -19,8 +19,14 @@ test("an invitation from a private room carries its code", () => {
   assert.ok(Math.abs(to.facing) <= Math.PI);
 });
 
+test("a location link can use the ground or an optional height", () => {
+  assert.deepEqual(invitedTo("?at=37.569563,126.985755"), { at: [37.569563, 126.985755] });
+  for (const spaced of ["?at=37.569563, 126.985755", "?at=37.569563,+126.985755", "?at=37.569563%2C%20126.985755"]) assert.deepEqual(invitedTo(spaced), { at: [37.569563, 126.985755] }, spaced);
+  assert.deepEqual(invitedTo("?at=37.569563,126.985755,20"), { at: [37.569563, 126.985755], y: 20 });
+});
+
 test("anything else is no invitation", () => {
-  for (const bad of ["", "?at=1,2,3", "?at=1,2,3,x", "?at=91,2,3,0", "?at=1,181,3,0", "?at=1,2,99999,0", "?at=1,2,3,9", "?at=1e3,2,3,0", "?building=w1"]) assert.equal(invitedTo(bad), null, bad);
+  for (const bad of ["", "?at=1", "?at=1,2,x", "?at=1,", "?at=1, ,3", "?at=1,2,3,x", "?at=1,2,3,4,5", "?at=91,2", "?at=1,181", "?at=1,2,99999", "?at=1,2,3,99999", "?at=1e3,2", "?building=w1"]) assert.equal(invitedTo(bad), null, bad);
   // A code of the wrong shape is left out, and the spot still works.
   assert.equal(invitedTo("?at=1,2,3,0&room=<script>&pass=0123456789abcdef").room, undefined);
 });

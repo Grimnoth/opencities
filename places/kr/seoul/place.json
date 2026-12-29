@@ -249,6 +249,30 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/239346929",
       "used": "Shape of Nakwon Arcade"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/380863259",
+      "used": "Shape of Injeongjeon Hall"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/380863260",
+      "used": "Shape of Myeongjeongjeon"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/181574577",
+      "used": "Shape of Junghwajeon"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/196072052",
+      "used": "Shape of Sungjeongjeon"
     }
   ]
 }

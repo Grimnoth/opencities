@@ -120,11 +120,19 @@ function pointed(width, h, right, korea) {
     return d;
 }
 export function korea(sign) {
+    return koreanPlate(sign, '"Hangil", "한길체"');
+}
+export function seoul(sign) {
+    return koreanPlate(sign, '"Seoul Namsan", "SeoulNamsan", "서울남산체", "SeoulNamsan B", "서울남산체 B"');
+}
+function koreanPlate(sign, local) {
     const right = outerRight(sign);
     const main = label(sign.name, 'Gothic A1', 32, .01);
     const roman = label(sign.name2 ?? '', 'Overpass', 20);
     const from = label(String(sign.range?.from ?? ''), 'Overpass', 16);
     const to = label(String(sign.range?.to ?? ''), 'Overpass', 16);
+    for (const run of [main, roman, from, to])
+        run.family = `${local}, ${run.family}`;
     const range = sign.range ? from.width + to.width + 56 : 0;
     const w = Math.max(320, main.width + range + 76, roman.width + 81);
     const d = pointed(w, 96, right, true);

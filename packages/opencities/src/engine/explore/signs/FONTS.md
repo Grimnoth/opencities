@@ -1,10 +1,11 @@
 # Fonts
 
 The viewer serves these local WOFF2 files alongside its scripts. Sizes are in bytes.
-The street plates use [SheetMetalSigns](https://github.com/andyszy/sheetmetalsigns/tree/d7c8915b0a8895505eab24f74e8c627bb9e90984)
+The street plates use [SheetMetalSigns](https://github.com/andyszy/sheetmetalsigns/tree/7acc16e4e9492c4a385880b4fa08e48a42f102d2)
 layouts and fonts alongside the existing city and station faces. Sydney uses
 local Gill Sans Regular when available and Cabin Regular otherwise. Bengali, Chinese and Japanese
-street lettering uses device fonts.
+street lettering uses device fonts. Seoul prefers local Seoul Namsan and other
+Korean plates prefer local Hangil, with Gothic A1 for Hangul when unavailable.
 
 | Family / weight | Version | Source | License | Reserved font name | Changes | Size |
 | --- | --- | --- | --- | --- | --- | ---: |

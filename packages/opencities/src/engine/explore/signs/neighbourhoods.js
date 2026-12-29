@@ -1,11 +1,11 @@
 import { arrow, sanFrancisco } from './america.js';
 import { center, drawing, frame, panel, plate, polygon, put, rect } from './drawing.js';
-import { bladeLabel as label } from './fonts.js';
+import { label } from './fonts.js';
 import { gothic } from './gothic.js';
 import { abbreviate } from './names.js';
 const ink = '#18191d', white = '#faf9f3';
 function chinese(sign, cap, tracking = .14) {
-    const run = label(sign.name2?.trim() ?? '', 'Chinese', cap, 1, tracking);
+    const run = label(sign.name2?.trim() ?? '', 'Chinese', cap, tracking);
     run.family = '"Kaiti TC", "STKaiti", "DFKai-SB", "Noto Serif CJK TC", serif';
     return run;
 }
@@ -61,7 +61,7 @@ function losAngelesChinatown(sign) {
 }
 function honoluluChinatown(sign) {
     const { name, suffix } = abbreviate('honolulu', sign.name);
-    const main = label(name, 'Roboto Slab', 25, 1, .015);
+    const main = label(name, 'Roboto Slab', 25, .015);
     const end = label(suffix, 'Roboto Slab', 14);
     const block = label(String(sign.block ?? ''), 'Roboto Slab', 13);
     const han = chinese(sign, 17, .06);
@@ -100,8 +100,8 @@ function vancouverChinatown(sign) {
 }
 function londonChinatown(sign) {
     const [first, last = ''] = sign.name.trim().toUpperCase().split(/ (?=\S+$)/);
-    const main = label(first, 'Archivo Narrow', 25, 1, .035);
-    const end = label(last, 'Archivo Narrow', 25, 1, .035);
+    const main = label(first, 'Archivo Narrow', 25, .035);
+    const end = label(last, 'Archivo Narrow', 25, .035);
     const district = label(String(sign.district ?? 'W1'), 'Archivo Narrow', 25);
     const han = chinese(sign, 23, .37);
     const w = Math.max(250, main.width + 42, end.width + district.width + 53, han.width + 35);
@@ -111,7 +111,7 @@ function londonChinatown(sign) {
     put(d, district, 29 + end.width, 69, '#a62539');
     put(d, han, 19, 101, ink);
     rect(d, 0, 108, w, 1, 0, ink);
-    put(d, label('CITY OF WESTMINSTER', 'Barlow Condensed', 12, 1, .06), 19, 126, '#923041');
+    put(d, label('CITY OF WESTMINSTER', 'Barlow Condensed', 12, .06), 19, 126, '#923041');
     put(d, label('西敏市', 'Chinese', 11), w - 34, 126, ink, 'right');
     return d;
 }
@@ -135,7 +135,7 @@ function banglatown(sign) {
 }
 function torontoKoreatown(sign) {
     const main = gothic(sign.name.toUpperCase(), 32, .78, .12, .14);
-    const korean = label(sign.name2 ?? '', 'Gothic A1', 15, 1, .17);
+    const korean = label(sign.name2 ?? '', 'Gothic A1', 15, .17);
     const w = Math.max(255, main.width + 48, korean.width + 42), x = w / 2;
     const d = drawing(w, 98, .25, 14, 18);
     // Offset the same curves along their normals so the rim follows both tabs.
@@ -164,7 +164,7 @@ function torontoKoreatown(sign) {
     const { top, bottom } = rim(7);
     const blue = '#27366a';
     polygon(d, [...top, [w - 7, 43], [7, 43]], '#c44428');
-    center(d, label('KOREAN BUSINESS AREA', 'Archivo Narrow', 12, 1, .05), 37);
+    center(d, label('KOREAN BUSINESS AREA', 'Archivo Narrow', 12, .05), 37);
     put(d, main, x, 80, blue, 'center');
     polygon(d, [...bottom, [w - 7, 85], [7, 85]], blue);
     center(d, korean, 104);

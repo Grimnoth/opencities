@@ -1,9 +1,13 @@
 import { mirror } from "./mirror.ts";
-import { fog, skylight, sunlight } from "./shaders.ts";
+import { fog, foliage, grass, skylight, sunlight } from "./shaders.ts";
+
+export const nearVaryings = /* glsl */ `
+  varying vec3 vPos; varying vec3 vNear; varying vec3 vNormal2; varying vec4 vColor2; varying vec2 vPicture; varying float vDist; flat varying int vKind; flat varying int vSpot;
+`;
 
 export const nearVertex = /* glsl */ `
   attribute vec4 aColor; attribute vec2 aPicture; attribute float aKind;
-  varying vec3 vPos; varying vec3 vNear; varying vec3 vNormal2; varying vec4 vColor2; varying vec2 vPicture; varying float vDist; flat varying int vKind; flat varying int vSpot;
+  ${nearVaryings}
   void main() {
     vec4 at = modelMatrix * vec4(position, 1.0);
     vPos = at.xyz; vNear = position * modelMatrix[0][0]; vNormal2 = normal; vColor2 = aColor; vPicture = aPicture * 32.0;
@@ -15,20 +19,32 @@ export const nearVertex = /* glsl */ `
   }
 `;
 
-/** 0 stone blocks, 1 smooth stone, 2 brick, 3 slate and lead, 4 paint, 5 metal, 6 gold, 7 dull things, 8 glass, 9 lamps, 10 a picture that is lit after dark, 11 any other picture, 12 neon, which glows in its own color, 13 stone blocks in white floodlight after dark. */
+/** 0 stone blocks, 1 smooth stone, 2 brick, 3 slate and lead, 4 paint, 5 metal, 6 gold, 7 dull things, 8 glass, 9 lamps, 10 a picture that is lit after dark, 11 any other picture, 12 neon, which glows in its own color, 13 stone blocks in white floodlight after dark, 14 lawn, 15 planting. */
 export const nearFragment = /* glsl */ `
   ${fog}
   ${sunlight}
   ${skylight}
+  ${grass}
+  ${foliage}
   uniform vec3 uTone[4]; uniform float uHelp; uniform float uStorm; uniform vec3 uSky;
   ${mirror}
   uniform sampler2D uSheet; uniform sampler2D uOwnMap; uniform mat4 uOwnView; uniform float uOwnCell; uniform float uFoot;
-  varying vec3 vPos; varying vec3 vNear; varying vec3 vNormal2; varying vec4 vColor2; varying vec2 vPicture; varying float vDist; flat varying int vKind; flat varying int vSpot;
+  ${nearVaryings}
   uniform vec4 uSpots[16];
   float hash(vec3 p) { p = fract(p * 0.1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
   float noise(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
+  }
+  // A folded leaf over a darker layer. Keep its tip inside the cell even when turned.
+  float leafLayer(vec2 p, float below, float blur) {
+    p.x += 0.5 * floor(p.y);
+    float seed = hash(vec3(floor(p), 7.0));
+    vec2 axis = vec2(cos(seed * 6.283185), sin(seed * 6.283185));
+    vec2 q = (fract(p) - 0.5 - 0.07 * axis) * mat2(axis, vec2(-axis.y, axis.x));
+    float edge = q.x * q.x + abs(q.y) * 0.94;
+    return mix(below, 1.16 + 0.4 * (seed - 0.5) + 0.12 * smoothstep(-blur, blur, q.y),
+               1.0 - smoothstep(0.16 - blur, 0.16 + blur, edge));
   }
   float own(vec3 p, vec3 n) {
     vec3 s = (uOwnView * vec4(p + n * uOwnCell * 1.6, 1.0)).xyz * 0.5 + 0.5;
@@ -44,11 +60,48 @@ export const nearFragment = /* glsl */ `
     // Which way the triangle itself faces decides which side is seen.
     vec3 flat2 = normalize(cross(dFdx(vPos), dFdy(vPos)));
     if (dot(flat2, eye) < 0.0) flat2 = -flat2;
+    #ifdef BLADES
+    flat2 = vec3(0.0, 1.0, 0.0);
+    #else
     if (dot(n, flat2) < 0.0) n = -n;
+    #endif
     float open = clamp(vColor2.a * 255.0 / 248.0, 0.0, 1.0), px = max(length(dFdx(vNear)), length(dFdy(vNear))), rough = 0.9, shine = 0.0, lamp = 0.0, cover = 1.0;
     bool wall = abs(n.y) < 0.6;
     vec2 along = normalize(vec2(-n.z, n.x) + 1e-5), at = vec2(dot(vNear.xz, along), vNear.y);
-    if (vKind == 10 || vKind == 11) {
+    float clump = 0.5;
+    // The model's broad patches stay visible after the close grass detail fades.
+    bool weathered = vKind <= 3 || vKind == 7 || vKind == 13;
+    if (weathered || vKind == 14) {
+      float broad = noise(vNear * 0.21) * 0.6 + noise(vNear * 0.9) * 0.4;
+      paint *= 0.95 + 0.2 * broad;
+    }
+    #ifndef BLADES
+    if (vKind == 14) {
+      if (vDist < 160.0 && !wall) {
+        paint *= 1.0 + 0.38 * grassDetail(vPos.xz, vDist);
+        if (px < 0.025) {
+          vec2 p = vNear.xz * mat2(0.8, 0.6, -0.6, 0.8);
+          float grain = (soft(p * 38.0) - 0.5) * (1.0 - smoothstep(0.008, 0.025, px));
+          grain += (soft(vNear.xz * 97.0) - 0.5) * (1.0 - smoothstep(0.003, 0.01, px));
+          paint *= 1.0 + 0.18 * grain;
+        }
+      }
+    } else if (vKind == 15) {
+      // Keep the local plants' own colors. Smaller sprays break up the sides as well as the top.
+      if (vDist < 160.0) {
+        float close = 1.0 - smoothstep(20.0, 160.0, vDist);
+        clump = mix(0.5, noise(vPos * 5.3), close);
+        paint *= leafShade(clump, 1.0);
+        if (px < 0.12) paint *= leafShade(noise(vPos * 17.0), close * (1.0 - smoothstep(0.03, 0.12, px)));
+        if (px < 0.03) {
+          vec2 p = abs(n.y) > 0.6 ? vNear.xz : abs(n.x) > abs(n.z) ? vNear.zy : vNear.xy;
+          float blur = clamp(px * 5.0, 0.012, 0.09);
+          float low = leafLayer(p * 16.0, 0.89, blur);
+          float high = leafLayer(p * mat2(0.8, 0.6, -0.6, 0.8) * 12.0 + 0.37, low, blur);
+          paint *= mix(1.0, high, close * (1.0 - smoothstep(0.006, 0.03, px)));
+        }
+      }
+    } else if (vKind == 10 || vKind == 11) {
       // A picture can repeat. From far away it stays inside its own spot on the sheet.
       vec4 spot = uSpots[vSpot]; vec2 dx = dFdx(vPicture), dy = dFdy(vPicture); float wide = max(1.0, 8.0 * max(length(dx), length(dy)));
       vec4 c = textureGrad(uSheet, spot.xy + fract(vPicture) * spot.zw, dx * spot.zw / wide, dy * spot.zw / wide);
@@ -63,10 +116,8 @@ export const nearFragment = /* glsl */ `
       cover = mix(clamp((c.a - 0.5) / max(fwidth(c.a), 0.001) + 0.5, 0.0, 1.0), c.a, max(blur, smoothstep(0.02, 0.1, max(length(dx), length(dy)))));
       if (cover < 0.05) discard;
       paint *= c.rgb; rough = 0.5; lamp = 0.9;
-    } else if (vKind <= 3 || vKind == 7 || vKind == 13) {
-      // Weather: broad patches, streaks under ledges, and a fine grain up close.
-      float broad = noise(vNear * 0.21) * 0.6 + noise(vNear * 0.9) * 0.4, grain = 1.0 - smoothstep(0.03, 0.12, px);
-      paint *= 0.95 + 0.2 * broad;
+    } else if (weathered) {
+      float grain = 1.0 - smoothstep(0.03, 0.12, px);
       // Limestone is warmer than the open sky makes it look.
       if (vKind < 2 || vKind == 13) paint = pow(paint, vec3(0.86)) * vec3(1.03, 1.0, 0.94);
       if (wall) paint *= 1.0 - 0.12 * smoothstep(0.55, 0.85, noise(vNear * vec3(1.1, 0.1, 1.1)));
@@ -86,15 +137,16 @@ export const nearFragment = /* glsl */ `
         paint *= 1.0 - 0.2 * sharp * (1.0 - smoothstep(0.03, 0.09, min(seam, 1.0 - seam)));
         rough = 0.6; shine = 0.12;
       }
-      // Rain washes what it reaches and leaves soot where it doesn't.
-      paint *= mix(vec3(0.88, 0.86, 0.82), vec3(1.0), smoothstep(0.05, 0.5, open));
     } else if (vKind == 4) { rough = 0.35; shine = 0.14; paint *= 0.95 + 0.1 * noise(vNear * 0.8); }
     else if (vKind == 5) { rough = 0.4; shine = 0.4; }
     else if (vKind == 6) { rough = 0.3; shine = 0.55; paint *= 0.9 + 0.2 * noise(vNear * 1.3); }
     else if (vKind == 8) { rough = 0.08; shine = 0.5; vec3 room = floor(vNear * vec3(0.62, 0.3, 0.62) + n * 0.01); lamp = step(0.55, hash(room)) * (0.4 + 0.6 * hash(room + 7.0)); }
     else { lamp = 1.0; if (vKind == 12) paint = mix(min(paint * 1.65, vec3(1.0)), paint, uNight); }
+    #endif
+    if (weathered || vKind == 14) paint *= mix(vec3(0.88, 0.86, 0.82), vec3(1.0), smoothstep(0.05, 0.5, open));
     paint = mix(paint, vec3(dot(paint, vec3(0.3, 0.59, 0.11))), 0.12);
-    if (n.y > 0.35) paint = mix(paint, vec3(1.1), uSnow * 0.9 * open * smoothstep(0.35, 0.7, n.y));
+    if (vKind == 15) paint = leafSnow(paint, n.y, clump);
+    else if (n.y > 0.35) paint = mix(paint, vec3(1.1), uSnow * 0.9 * open * smoothstep(0.35, 0.7, n.y));
 
     vec3 tone = uTone[3];
     paint = mix(paint, tone, uHelp * 0.6);

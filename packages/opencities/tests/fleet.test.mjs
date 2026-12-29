@@ -37,12 +37,20 @@ test("the same roads get the same fleet, and the original draws still put every 
     assert.ok(Math.abs(c.at - at - way * Math.min(9.175, speed) * 0.05) < 1e-8);
     traffic.getMatrixAt(i, matrix);
     assert.equal(matrix.elements[12], Math.fround(c.total - c.at));
-    assert.equal(matrix.elements[14], Math.fround(-c.points[0].y - way * 3.4));
+    assert.equal(matrix.elements[14], Math.fround(-c.points[0].y - way * (c.route === 1 ? 2.75 : 1.75)));
+    const widthScale = new THREE.Vector3().setFromMatrixScale(matrix).x;
+    if (c.route === 1) assert.equal(widthScale, 1);
+    else assert.ok(widthScale * 1.9 < 1.75 && widthScale * 1.9 > KINDS[c.kind].wide);
     assert.equal(matrix.getMaxScaleOnAxis(), 1);
   }
   const rain = city.scene.children.find((m) => m.isLineSegments && m.geometry.attributes.aEnd);
   assert.deepEqual(Array.from(rain.geometry.attributes.position.array.slice(0, 3)), [(rand() - 0.5) * 1000, rand() * 320, (rand() - 0.5) * 1000].map(Math.fround));
   city.close(true);
+  for (const [i, c] of cars.entries()) {
+    traffic.getMatrixAt(i, matrix);
+    assert.equal(city.cars[i].z, -c.points[0].y - Math.sign(c.speed) * (c.route === 1 ? 2.75 : 1.75));
+    assert.equal(matrix.elements[14], Math.fround(city.cars[i].z));
+  }
   const i = cars.indexOf(buses[0]), p = city.cars[i];
   traffic.getMatrixAt(i, matrix);
   const scale = new THREE.Vector3().setFromMatrixScale(matrix);
@@ -87,7 +95,7 @@ test("only a street view with a model address asks for traffic, once per visit o
 
 const car = (speed, kind = 0) => ({
   points: [{ x: -50, y: 0 }, { x: 0, y: 0 }, { x: 0, y: -50 }], lengths: [50, 50], total: 100, at: 0,
-  speed, now: Math.abs(speed), route: 0, kind, seed: 0.2, rolled: 0, brake: 0,
+  speed, now: Math.abs(speed), route: 0, offset: 2.25, kind, seed: 0.2, rolled: 0, brake: 0,
 });
 
 test("both sides of a bend turn smoothly, including both lanes of a one-way road", () => {
@@ -106,7 +114,7 @@ test("both sides of a bend turn smoothly, including both lanes of a one-way road
       const edge = Math.min(Math.hypot(Math.max(0, p.x), p.z), Math.hypot(p.x, Math.min(0, p.z)));
       assert.ok(edge + p.wide < 4.5, `${p.x}, ${p.z}`);
       assert.ok((p.x + p.z < 0 ? p.z : -p.x) * side > 1);
-      if (!i || i === 2000) assert.ok(Math.abs(edge - 3.4) < 0.01);
+      if (!i || i === 2000) assert.ok(Math.abs(edge - 2.25) < 0.01);
     }
     assert.ok(p.rolled > 90 && p.rolled < 110);
   }

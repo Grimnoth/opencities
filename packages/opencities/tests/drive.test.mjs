@@ -47,6 +47,7 @@ test("a car starts in the lane, not on the sidewalk", () => {
   assert.equal(streetNear(roads, [], 9, 0, { left: false, facing: 0 }).x, 2.5);
   assert.equal(streetNear(roads, [], 9, 0, { left: false, facing: Math.PI }).x, -2.5);
   assert.equal(streetNear(roads, [], 9, 0, { left: true, facing: 0 }).x, -2.5);
+  assert.equal(streetNear([[13, 0, -200, 0, 200]], [], 9, 0, { left: true, facing: 0 }).x, -1.625);
   assert.ok(Math.abs(streetNear(roads, [], 9, 0).x) > 5);
 });
 test("a railing keeps a car on a bridge, and a jump goes over it", () => {

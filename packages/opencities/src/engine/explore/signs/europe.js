@@ -1,5 +1,5 @@
 import { center, drawing, frame, panel, path, plate, polygon, put, rect } from './drawing.js';
-import { bladeLabel as label } from './fonts.js';
+import { label } from './fonts.js';
 import { inscription } from './inscription.js';
 const cream = '#faf8ed', ink = '#232325', white = '#fafbfa';
 const text = (value) => String(value ?? '').trim().replace(/\s+/g, ' ');
@@ -45,7 +45,7 @@ function tiles(d, size) {
 }
 function lisbon({ name }) {
     const blue = '#194989', sky = '#548ac1';
-    const main = label(capitals(name), 'Cinzel', 22, 1, .04);
+    const main = label(capitals(name), 'Cinzel', 22, .04);
     const w = Math.max(6, Math.ceil((main.width + 94) / 48)) * 48;
     const d = drawing(w, 144, .42);
     panel(d, '#fffdf2');
@@ -77,8 +77,8 @@ function lisbon({ name }) {
 }
 function rome({ name }) {
     const parts = /^(VIA|VIALE|PIAZZA|PIAZZALE|VICOLO|CORSO|LARGO) (.+)$/.exec(capitals(name));
-    const kind = label(parts?.[1] ?? '', 'Cinzel', 16, 1, .1);
-    const main = label(parts?.[2] ?? capitals(name), 'Cinzel', 28, 1, .045);
+    const kind = label(parts?.[1] ?? '', 'Cinzel', 16, .1);
+    const main = label(parts?.[2] ?? capitals(name), 'Cinzel', 28, .045);
     const w = Math.max(216, main.width + 66, kind.width + 60);
     const d = stone(w, 112, .4, '#e7d6b8');
     frame(d, 10, '#9a8466', 1.5);
@@ -93,7 +93,7 @@ function rome({ name }) {
     return d;
 }
 function venice({ name }) {
-    const main = label(capitals(name), 'Stardos Stencil', 32, 1, .035);
+    const main = label(capitals(name), 'Stardos Stencil', 32, .035);
     const w = Math.max(175, main.width + 50);
     const d = drawing(w, 72, .26);
     polygon(d, [[1, 1], [w * .4, 0], [w, 1], [w - 1, 39], [w, 71], [w * .7, 72], [0, 71]], '#fffcf1', true);
@@ -102,7 +102,7 @@ function venice({ name }) {
     return d;
 }
 function florence({ name }) {
-    const main = label(capitals(name), 'Cinzel', 22, 1, .055);
+    const main = label(capitals(name), 'Cinzel', 22, .055);
     const d = stone(Math.max(208, main.width + 64), 104, .35, '#dedbd2');
     frame(d, 10, '#68645b', 1);
     const red = '#922a2f';
@@ -157,7 +157,7 @@ function barcelona({ name }) {
     return d;
 }
 function amsterdam({ name }) {
-    const main = label(capitals(name), 'Archivo Narrow', 32, .97, .025);
+    const main = label(capitals(name), 'Archivo Narrow', 32, .025);
     const d = enamel(Math.max(195, main.width + 58), 74, .22, '#163d89', 9);
     frame(d, 5, white, 2.4, 5);
     studs(d, 14);
@@ -166,7 +166,7 @@ function amsterdam({ name }) {
 }
 function vienna({ name, district }) {
     const number = label(text(district).replace(/^(\d+)$/, '$1.'), 'Roboto Slab', 25);
-    const main = label(text(name), 'Roboto Slab', 27, 1, .005);
+    const main = label(text(name), 'Roboto Slab', 27, .005);
     const extra = number.width ? number.width + 15 : 0;
     const d = enamel(Math.max(253, main.width + extra + 46), 76, .27, '#182f62', 4);
     frame(d, 5, cream, 1.8, 1);
@@ -176,8 +176,8 @@ function vienna({ name, district }) {
     return d;
 }
 function prague({ name, district }) {
-    const main = label(capitals(name), 'Archivo Narrow', 30, .96, .04);
-    const area = label(capitals(district), 'Barlow Condensed', 15, 1, .08);
+    const main = label(capitals(name), 'Archivo Narrow', 30, .04);
+    const area = label(capitals(district), 'Barlow Condensed', 15, .08);
     const d = enamel(Math.max(211, main.width + 56, area.width + 50), area.width ? 103 : 76, .32, '#b21e2b', 9);
     frame(d, 5, cream, 2.3, 5);
     frame(d, 9, cream, .9, 2);
@@ -186,8 +186,8 @@ function prague({ name, district }) {
     return d;
 }
 function budapest({ name, district }) {
-    const area = label(capitals(district), 'Overpass', 14, .94, .07);
-    const main = label(text(name), 'Archivo Narrow', 25, 1, .025);
+    const area = label(capitals(district), 'Overpass', 14, .07);
+    const main = label(text(name), 'Archivo Narrow', 25, .025);
     const w = Math.max(188, main.width + 52, area.width + 42);
     const d = enamel(w, area.width ? 99 : 72, .3, '#fbfaf2', 3);
     frame(d, 5, ink, 2.5);
@@ -199,7 +199,7 @@ function budapest({ name, district }) {
     return d;
 }
 function copenhagen({ name }) {
-    const main = label(text(name), 'Overpass', 27, 1, .012);
+    const main = label(text(name), 'Overpass', 27, .012);
     const d = enamel(Math.max(155, main.width + 44), 60, .16, '#183751', 2);
     frame(d, 4, white, 1);
     center(d, main, 42);
@@ -219,16 +219,16 @@ function stockholm({ name, block }) {
     return d;
 }
 function helsinki({ name, name2 }) {
-    const main = label(text(name), 'Overpass', 22, .98);
-    const other = label(text(name2), 'Overpass', 22, .98);
+    const main = label(text(name), 'Overpass', 22);
+    const other = label(text(name2), 'Overpass', 22);
     const d = enamel(Math.max(173, main.width + 44, other.width + 44), other.width ? 90 : 56, .23, white, 2);
     put(d, main, 19, 37, ink);
     put(d, other, 19, 73, ink);
     return d;
 }
 function brussels({ name, name2 }) {
-    const main = label(capitals(name), 'Barlow Condensed', 24, 1, .04);
-    const other = label(capitals(name2), 'Barlow Condensed', 24, 1, .04);
+    const main = label(capitals(name), 'Barlow Condensed', 24, .04);
+    const other = label(capitals(name2), 'Barlow Condensed', 24, .04);
     const w = Math.max(214, main.width + 55, other.width + 55);
     const d = enamel(w, other.width ? 111 : 72, .36, '#173f73', 8);
     frame(d, 6, white, 2, 4);
@@ -241,8 +241,8 @@ function brussels({ name, name2 }) {
 }
 function dublin({ name, name2 }) {
     const english = text(name2);
-    const main = label(capitals(english || name), 'Archivo Narrow', 27, .96, .03);
-    const irish = label(english ? capitals(name) : '', 'Archivo Narrow', 27, .96, .03);
+    const main = label(capitals(english || name), 'Archivo Narrow', 27, .03);
+    const irish = label(english ? capitals(name) : '', 'Archivo Narrow', 27, .03);
     const d = enamel(Math.max(204, main.width + 56, irish.width + 56), irish.width ? 100 : 68, .227, '#007cb0', 6);
     frame(d, 5, white, 2.5, 3);
     studs(d, 13);
@@ -251,7 +251,7 @@ function dublin({ name, name2 }) {
     return d;
 }
 function edinburgh({ name }) {
-    const main = label(capitals(name), 'Archivo Narrow', 24, 1, .06);
+    const main = label(capitals(name), 'Archivo Narrow', 24, .06);
     const w = Math.max(172, main.width + 56);
     const d = stone(w, 72, .24, '#d0c1a7');
     rect(d, 7, 7, w - 14, 58, 1, '#282c2c');
@@ -260,8 +260,8 @@ function edinburgh({ name }) {
     return d;
 }
 function liverpool({ name, district }) {
-    const main = label(capitals(name), 'Archivo Narrow', 34, .91, .025);
-    const postcode = label(capitals(district), 'Overpass', 21, .95);
+    const main = label(capitals(name), 'Archivo Narrow', 34, .025);
+    const postcode = label(capitals(district), 'Overpass', 21);
     const extra = postcode.width ? postcode.width + 24 : 0;
     const w = Math.max(173, main.width + 48) + extra;
     const d = enamel(w, 75, .2, '#f7f7f0', 5);
@@ -286,8 +286,8 @@ function athens({ name, name2 }) {
     return d;
 }
 function istanbul({ name, district }) {
-    const main = label(text(name).toLocaleUpperCase('tr'), 'Barlow Condensed', 31, 1, .02);
-    const area = label(text(district).toLocaleUpperCase('tr'), 'Archivo Narrow', 13, 1, .04);
+    const main = label(text(name).toLocaleUpperCase('tr'), 'Barlow Condensed', 31, .02);
+    const area = label(text(district).toLocaleUpperCase('tr'), 'Archivo Narrow', 13, .04);
     const w = Math.max(186, main.width + 46, area.width + 46);
     const d = enamel(w, area.width ? 95 : 68, .25, '#c51e32', 4);
     if (area.width) {
@@ -299,13 +299,89 @@ function istanbul({ name, district }) {
     return d;
 }
 function zurich({ name }) {
-    const main = label(text(name), 'Overpass', 29, 1);
+    const main = label(text(name), 'Overpass', 29);
     const d = enamel(Math.max(150, main.width + 40), 64, .18, '#0055a4', 5);
     frame(d, 3.5, white, 2.5, 2.5);
     center(d, main, 45);
     return d;
 }
+function polishStreet({ name, range }) {
+    const full = text(name).replace(/^al\.? Jerozolimskie$/i, 'Aleje Jerozolimskie');
+    const parts = /^(ulica|ul\.?|aleja|al\.?|plac|pl\.?|rondo|skwer|bulwar|most|park|osiedle) (.+)$/i.exec(full);
+    // Plural Aleje belongs to the name on the blade, unlike the singular type aleja.
+    const prefix = parts?.[1] ?? '';
+    const kind = prefix.replace(/^ul\.?$/i, 'ulica').replace(/^al\.?$/i, 'aleja').replace(/^pl\.?$/i, 'plac');
+    const numbers = [text(range?.from), text(range?.to)].filter(Boolean);
+    return { kind, street: parts?.[2] ?? full, numbers };
+}
+function warsaw(sign) {
+    const { kind, street, numbers } = polishStreet(sign);
+    const type = label(kind, 'Cabin', 40);
+    const range = label(numbers.join('-'), 'Cabin', 40);
+    const main = label(street, 'Cabin', 77);
+    const area = label(text(sign.district), 'Cabin', 40);
+    // ZDM Warszawa, MSI §6: 280 mm blades, 45 mm end margins, four stock lengths.
+    const needed = Math.max(main.width, area.width, type.width + range.width + 40) + 90;
+    const w = [550, 800, 1050, 1350].find(width => width >= needed) ?? needed;
+    const d = plate(w, 280, .28, '#1352ac', 0);
+    rect(d, 0, 215, w, 65, 0, '#da2925');
+    put(d, type, 45, 54);
+    put(d, range, w - 45, 54, white, 'right');
+    center(d, main, 175);
+    center(d, area, 264);
+    return d;
+}
+function szczecin(sign) {
+    const { kind, street, numbers } = polishStreet(sign);
+    const type = label(kind, 'Cabin', 36);
+    const range = label(numbers.join(' - '), 'Cabin', 36);
+    const main = label(street, 'Cabin', 94);
+    const area = label(text(sign.district), 'Cabin', 40);
+    const w = Math.max(980, main.width + 100, area.width + 70, type.width + 70, range.width * 2 + 100);
+    const d = plate(w, 420, .42, white, 0);
+    const blue = '#159ed3', green = '#18856d';
+    // The two overlapping waves form the top of Szczecin's SIM street panels.
+    const cross = w * .39, end = w - 8;
+    path(d, `M8 84Q${w * .16} 43 ${cross} 62Q${w * .65} 27 ${end} 38V332H8Z`, green);
+    path(d, `M8 84Q${w * .16} 43 ${cross} 62Q${w * .16} 90 8 181Z`, blue);
+    path(d, `M${cross} 62Q${w * .65} 27 ${end} 38V121Q${w * .69} 107 ${cross} 62Z`, '#90c961');
+    rect(d, 8, 339, w - 16, 73, 0, blue);
+    center(d, type, 165);
+    put(d, range, w - 40, 97, white, 'right');
+    center(d, main, 287);
+    center(d, area, 394);
+    return d;
+}
+// Moscow's rectangular address plates pair a street panel with a separate number.
+function moscow({ name, name2, block }) {
+    const street = capitals(name);
+    const kinds = 'УЛИЦА|ПЕРЕУЛОК|ПРОСПЕКТ|ПЛОЩАДЬ|БУЛЬВАР|НАБЕРЕЖНАЯ|ШОССЕ|ПРОЕЗД|ТУПИК|АЛЛЕЯ';
+    const prefix = new RegExp(`^(${kinds}) (.+)$`).exec(street);
+    const suffix = new RegExp(`^(.+) (${kinds})$`).exec(street);
+    const main = label(prefix?.[2] ?? suffix?.[1] ?? street, 'Overpass', 40, .025);
+    const type = label(prefix?.[1] ?? suffix?.[2] ?? '', 'Overpass', 17, .115);
+    const latin = label(text(name2), 'Overpass', 15);
+    const number = label(capitals(block), 'Overpass', 58);
+    const w = Math.max(320, main.width + 48, type.width + 48, latin.width + 48);
+    const end = number.width ? Math.max(130, number.width + 40) : 0;
+    const d = drawing(w + (end ? end + 34 : 0), 130, .3);
+    const section = (x, width) => {
+        panel(d, '#0b4376', 6, { x, y: 0, width, height: 130 });
+        rect(d, x + 9, 9, width - 18, 112, 3, white, 2);
+    };
+    section(0, w);
+    const baseline = 85 + (latin.width ? 13 : 0) - (type.width ? 15 : 0);
+    center(d, latin, baseline - 53, white, w / 2);
+    center(d, main, baseline, white, w / 2);
+    center(d, type, baseline + 29, white, w / 2);
+    if (end) {
+        section(w + 34, end);
+        center(d, number, 94, white, w + 34 + end / 2);
+    }
+    return d;
+}
 export const europe = {
     lisbon, rome, venice, florence, madrid, barcelona, amsterdam, vienna, prague, budapest,
     copenhagen, stockholm, helsinki, brussels, dublin, edinburgh, liverpool, athens, istanbul, zurich,
+    warsaw, szczecin, moscow,
 };

@@ -1,0 +1,153 @@
+{
+  "id": "th/chumphon",
+  "name": "Chumphon",
+  "region": "Chumphon Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "春蓬",
+      "region": "春蓬府"
+    },
+    "fr": {
+      "name": "Chumphon",
+      "region": "Chumphon"
+    },
+    "ja": {
+      "name": "チュムポーン",
+      "region": "チュムポーン県"
+    },
+    "de": {
+      "name": "Chumphon",
+      "region": "Provinz Chumphon"
+    },
+    "ru": {
+      "name": "Чумпхон",
+      "region": "Чумпхон"
+    },
+    "th": {
+      "name": "ชุมพร",
+      "region": "จังหวัดชุมพร"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.508,
+    99.184
+  ],
+  "reach": 2700,
+  "population": 33522,
+  "populationSource": "https://www.openstreetmap.org/node/484267714",
+  "qualifies": "Chumphon has about 33,522 people.",
+  "osm": "node/484267714",
+  "wikidata": "Q637500",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 671,
+    "drawn": 16630,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 16627,
+    "sections": 2,
+    "bridges": 84,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 276949
+  },
+  "relief": 26,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      10.492665,
+      99.179326
+    ],
+    "facing": 27,
+    "distance": 46,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      10.493134,
+      99.179532
+    ],
+    "facing": 27,
+    "rise": 0
+  },
+  "landmarks": [
+    {
+      "id": "n10934090706",
+      "name": "Chumphon City Pillar Shrine",
+      "names": {
+        "th": "ศาลหลักเมืองชุมพร"
+      }
+    },
+    {
+      "id": "w1158901795",
+      "name": "Chumphon National Museum",
+      "wikidata": "Q1968655",
+      "names": {
+        "de": "Nationalmuseum Chumphon",
+        "th": "พิพิธภัณฑสถานแห่งชาติ ชุมพร"
+      }
+    },
+    {
+      "id": "w955239741",
+      "name": "Former Chumphon Train Station",
+      "names": {
+        "th": "สถานีรถไฟชุมพรเก่า"
+      }
+    },
+    {
+      "id": "w1158901836",
+      "name": "Wat Sam Kaeo",
+      "wikidata": "Q99654439",
+      "names": {
+        "de": "Wat Sam Kaeo",
+        "th": "วัดสามแก้ว"
+      }
+    },
+    {
+      "id": "w1596877554",
+      "name": "Chumphon Night Market",
+      "names": {
+        "th": "ตลาดกลางคืนชุมพร"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

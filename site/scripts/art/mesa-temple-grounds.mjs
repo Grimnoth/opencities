@@ -12,7 +12,7 @@ import { grounds } from "./wasatch-grounds.mjs";
 const [out, part] = process.argv.slice(2), SPLIT = 63.3, { PI, atan2, cos, floor, hypot, max, min, sin } = Math, TAU = 2 * PI;
 if (!out) throw new Error("Say where to save it: node site/scripts/art/mesa-temple-grounds.mjs OUT.glb");
 const k = grounds(...TEMPLE, { land: land() }), g = k.ground, UP = lift(), Z = (v) => v + UP;
-const LAWN = "dull #5b773b", LAWN2 = "dull #607c3f", PAVE = "concrete #c9bba9", PALE = "concrete #d8cebf", GRANITE = "dull #c2a585", CURB = "stone #ddd3c4", WALL = "paint #d9c0a9", COPE = "stone #e9dfd0", STONE = "stone #eadfce", WATER = "metal #22363c", IRON = "metal #24272a", SOIL = "dull #6a4f3b", ASPHALT = "dull #67686b", MULCH = "dull #a88b6c";
+const LAWN = "lawn #5b773b", LAWN2 = "lawn #607c3f", PAVE = "concrete #c9bba9", PALE = "concrete #d8cebf", GRANITE = "dull #c2a585", CURB = "stone #ddd3c4", WALL = "paint #d9c0a9", COPE = "stone #e9dfd0", STONE = "stone #eadfce", WATER = "metal #22363c", IRON = "metal #24272a", SOIL = "dull #6a4f3b", ASPHALT = "dull #67686b", MULCH = "dull #a88b6c";
 const box = (x0, y0, x1, y1) => [[min(x0, x1), min(y0, y1)], [max(x0, x1), min(y0, y1)], [max(x0, x1), max(y0, y1)], [min(x0, x1), max(y0, y1)]];
 const stripes = (x, y) => (floor(x / 5.2) % 2 ? LAWN : LAWN2), lawn = (x0, y0, x1, y1, h = 0.06) => k.area(stripes, box(x0, y0, x1, y1), h, { cell: 5 }), pave = (x0, y0, x1, y1, m = PAVE, h = 0.1) => k.area(m, box(x0, y0, x1, y1), h, { cell: 8 }), edge = (x0, y0, x1, y1, h = 0.17) => { const r = box(x0, y0, x1, y1); k.curb([...r, r[0]], { m: CURB, h, thick: 0.2 }); };
 /** Joints across a paved place, on both axes. */
@@ -20,8 +20,9 @@ const joints = (x0, y0, x1, y1, step, h = 0.112) => { for (let x = x0 + step; x 
 
 // ---- Plants ----
 
-const REDS = ["paint #c02338", "paint #d8405c", "paint #a81d33", "paint #e27a92"], MIXED = ["paint #c02338", "paint #e88fa5", "paint #f3e9e2", "paint #8e5cae"], SAGE = ["paint #8f9d84", "paint #7d8f72", "paint #a2ad93"], GREENS = ["paint #55713e", "paint #4a6638", "paint #66824a"], DESERT = ["paint #8f9d84", "paint #7f9271", "paint #5f7a45", "paint #8d9560", "paint #6f8759", "paint #58733f", "paint #9aa58d", "paint #6b8350"];
-const flowers = (r, colors = REDS, o = {}) => k.flowers(r, { colors, edge: null, soil: SOIL, step: 0.6, band: 0.55, high: 0.4, ...o });
+// The May 2021 grounds photo and west entrance on the page above show gray-green beds beside watered lawns and red borders (checked 2026-12-29).
+const REDS = ["planting #c02338", "planting #d8405c", "planting #a81d33", "planting #e27a92"], MIXED = ["planting #c02338", "planting #e88fa5", "planting #f3e9e2", "planting #8e5cae"], SAGE = ["planting #8f9d84", "planting #7d8f72", "planting #a2ad93"], GREENS = ["planting #55713e", "planting #4a6638", "planting #66824a"], DESERT = ["planting #8f9d84", "planting #7f9271", "planting #5f7a45", "planting #8d9560", "planting #6f8759", "planting #58733f", "planting #9aa58d", "planting #6b8350"];
+const flowers = (r, colors = REDS, o = {}) => k.flowers(r, { colors, leaves: "planting #4d7238", edge: null, soil: SOIL, step: 0.6, band: 0.55, high: 0.4, ...o });
 /** Round low plants of uneven size over bark, some of them in flower. */
 function bed(r, m = DESERT, { step = 1.25, high = 0.62, h = 0.1 } = {}) {
   k.area(MULCH, r, h); const xs = r.map((p) => p[0]), ys = r.map((p) => p[1]); let i = 0;
@@ -44,7 +45,7 @@ const lamp = (x, y) => k.lamp(x, y, { tall: 3.9, iron: IRON });
 /** A stone urn with a lid, for the gate posts. */
 const finial = (x, y, z) => { const r = (q, h) => [gon(x, y, q, 14), z + h]; k.skin(STONE, [r(0.17, 0), r(0.17, 0.08), r(0.08, 0.16), r(0.09, 0.24), r(0.22, 0.5), r(0.25, 0.68), r(0.23, 0.76), r(0.26, 0.8), r(0.13, 0.94), r(0.06, 1.12), r(0.02, 1.24)]); };
 /** An open stone bowl on a square foot, full of flowers. */
-const bowl = (x, y, z = g(x, y)) => { const r = (q, h) => [gon(x, y, q, 18), z + h]; k.prism(STONE, box(x - 0.5, y - 0.5, x + 0.5, y + 0.5), z - 0.1, z + 0.5); k.skin(STONE, [r(0.26, 0.5), r(0.16, 0.64), r(0.2, 0.74), r(0.6, 1), r(0.7, 1.14), r(0.76, 1.18), r(0.76, 1.25), r(0.6, 1.26)]); for (let i = 0; i < 9; i++) { const a = (i / 8) * TAU, q = i === 8 ? 0 : 0.42; k.bush(x + q * cos(a), y + q * sin(a), 0.24, 0.34, i % 3 ? "paint #c93552" : "paint #5b7a42", { z: z + 1.16, sides: 6, rings: 2 }); } };
+const bowl = (x, y, z = g(x, y)) => { const r = (q, h) => [gon(x, y, q, 18), z + h]; k.prism(STONE, box(x - 0.5, y - 0.5, x + 0.5, y + 0.5), z - 0.1, z + 0.5); k.skin(STONE, [r(0.26, 0.5), r(0.16, 0.64), r(0.2, 0.74), r(0.6, 1), r(0.7, 1.14), r(0.76, 1.18), r(0.76, 1.25), r(0.6, 1.26)]); for (let i = 0; i < 9; i++) { const a = (i / 8) * TAU, q = i === 8 ? 0 : 0.42; k.bush(x + q * cos(a), y + q * sin(a), 0.24, 0.34, i % 3 ? "planting #c93552" : "planting #5b7a42", { z: z + 1.16, sides: 6, rings: 2 }); } };
 /** A gate post of stone blocks with an urn on top. */
 const post = (x, y, w = 0.86) => { const z = g(x, y); for (const [a, b, e] of [[-0.2, 0.3, 0.07], [0.3, 2.05, 0], [2.05, 2.16, 0.08], [2.16, 2.3, 0.13]]) k.prism(STONE, box(x - w / 2 - e, y - w / 2 - e, x + w / 2 + e, y + w / 2 + e), z + a, z + b, { base: a > 0 }); finial(x, y, z + 2.3); };
 /** The iron fence: thin square bars with spear tips between two rails, and a stouter bar with a ball every few meters. */
@@ -54,7 +55,7 @@ function fence(points, { high = 1.75, skip = () => false } = {}) {
 /** A pool: a stone rim, dark water a little below it, and blue tiles at the edge of the water. */
 function pool(ring, base, { rim = 0.45, high = 0.2, water = high - 0.12 } = {}) { const o = k.inset(ring, -rim); k.skin(COPE, [[o, base - 0.3], [o, base + high - 0.05], [k.inset(ring, -rim - 0.05), base + high - 0.04], [k.inset(ring, -rim - 0.05), base + high], [ring, base + high]], { cap: false }); k.skin("paint #33506f", [[ring, base + high], [ring, base + water - 0.05]], { cap: false }); k.area(WATER, ring, base + water, { cell: 30, level: () => 0 }); }
 /** A raised bed with a stone wall around it. */
-function planter(x0, y0, x1, y1, high, { m = REDS, base = g((x0 + x1) / 2, (y0 + y1) / 2), t = 0.42, plants = true } = {}) { const r = box(x0, y0, x1, y1), i = k.inset(r, t); k.skin(WALL, [[r, base - 0.6], [r, base + high - 0.14]], { cap: false }); k.skin(COPE, [[r, base + high - 0.14], [k.inset(r, -0.07), base + high - 0.13], [k.inset(r, -0.07), base + high], [i, base + high], [i, base + high - 0.2]], { cap: false }); if (plants) k.flowers(i, { colors: m, edge: null, soil: SOIL, step: 0.62, band: 0.6, high: 0.42, level: () => base + high - 0.28 }); else k.area(SOIL, i, base + high - 0.14, { level: () => 0 }); }
+function planter(x0, y0, x1, y1, high, { m = REDS, base = g((x0 + x1) / 2, (y0 + y1) / 2), t = 0.42, plants = true } = {}) { const r = box(x0, y0, x1, y1), i = k.inset(r, t); k.skin(WALL, [[r, base - 0.6], [r, base + high - 0.14]], { cap: false }); k.skin(COPE, [[r, base + high - 0.14], [k.inset(r, -0.07), base + high - 0.13], [k.inset(r, -0.07), base + high], [i, base + high], [i, base + high - 0.2]], { cap: false }); if (plants) flowers(i, m, { step: 0.62, band: 0.6, high: 0.42, level: () => base + high - 0.28 }); else k.area(SOIL, i, base + high - 0.14, { level: () => 0 }); }
 
 // ---- The lawns around the terrace ----
 

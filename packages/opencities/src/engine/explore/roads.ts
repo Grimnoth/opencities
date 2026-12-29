@@ -1,6 +1,26 @@
 /** One straight piece of street, in the scene's meters. `from` is how far along its road it starts. */
 export type Piece = { road: number; width: number; ax: number; az: number; dx: number; dz: number; from: number; long: number };
 export type Roads = ReturnType<typeof roadsOf>;
+
+/** A narrow strip between two parallel carriageways, not a sidewalk beyond both. */
+export function onMedian(net: Roads, x: number, z: number) {
+  const sides: Piece[] = [];
+  for (const p of net.near(x, z, 25)) {
+    const along = (x - p.ax) * p.dx + (z - p.az) * p.dz;
+    if (along < 0 || along > p.long) continue;
+    const across = (x - p.ax) * p.dz - (z - p.az) * p.dx;
+    const gap = Math.abs(across) - p.width / 2;
+    if (gap < 0 || gap > 16) continue;
+    for (const q of sides) {
+      const dot = p.dx * q.dx + p.dz * q.dz;
+      if (Math.abs(dot) < 0.97 || p.road === q.road) continue;
+      const other = (x - q.ax) * q.dz - (z - q.az) * q.dx;
+      if (across * other * dot < 0 && gap + Math.abs(other) - q.width / 2 <= 16) return true;
+    }
+    sides.push(p);
+  }
+  return false;
+}
 /** Where a road meets another: how far along, how wide the other is, and which of the two gets the green light first. */
 export type Crossing = { at: number; half: number; first: boolean };
 const CELL = 40, MOTORWAY = 16;

@@ -15,7 +15,7 @@ export function spotOf(c: Car): VehicleSpot {
 type Point = { at: number; x: number; y: number; z: number; turn: number; tx: number; tz: number };
 /** Keep distances along the road, even where the outside lane takes a longer way round. */
 function lineOf(c: Car, side: number) {
-  const line: Point[] = [], offset = side * 3.4;
+  const line: Point[] = [], offset = side * c.offset;
   const add = (at: number, x: number, y: number, z: number) => line.push({ at, x, y, z, turn: 0, tx: 0, tz: 0 });
   let at = 0, last = 0, ux = 0, uz = 0;
   for (let i = 0; i < c.lengths.length; i++) {
@@ -27,7 +27,7 @@ function lineOf(c: Car, side: number) {
     else {
       // Rounding the inside corner takes the axles toward the curb. Leave room for that.
       const dot = ux * dx + uz * dz, cross = ux * dz - uz * dx, inside = cross * side > 0;
-      const across = 3.4 - (inside ? 1.4 * Math.abs(cross) : 0);
+      const across = c.offset - (inside ? Math.max(0, c.offset - 2) * Math.abs(cross) : 0);
       // Leave a wheelbase between inside joins, or most of the piece on a tight hairpin.
       const short = Math.min(last, length);
       const limit = inside ? Math.max(0.12 * short, (short - 3) / 2) / Math.abs(cross) : Infinity;

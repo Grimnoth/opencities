@@ -1,0 +1,111 @@
+{
+  "id": "th/satun",
+  "name": "Satun",
+  "region": "Satun Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "沙敦",
+      "region": "沙敦府"
+    },
+    "fr": {
+      "name": "Satun",
+      "region": "Satun"
+    },
+    "th": {
+      "name": "สตูล",
+      "region": "จังหวัดสตูล"
+    },
+    "de": {
+      "name": "Satun",
+      "region": "Provinz Satun"
+    }
+  },
+  "kind": "city",
+  "center": [
+    6.616,
+    100.067
+  ],
+  "reach": 2700,
+  "population": 21498,
+  "populationSource": "https://www.openstreetmap.org/node/302295621",
+  "qualifies": "Satun has about 21,498 people.",
+  "osm": "node/302295621",
+  "wikidata": "Q1365666",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 71,
+    "drawn": 9980,
+    "recorded": 0,
+    "floors": 11,
+    "guessed": 9969,
+    "sections": 1,
+    "bridges": 15,
+    "trees": 60001,
+    "mappedTrees": 1,
+    "canopy": 190644
+  },
+  "relief": 27,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      6.6143,
+      100.0659
+    ],
+    "facing": 352,
+    "distance": 110,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      6.6173,
+      100.06616
+    ],
+    "facing": 6,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w1022907133","name":"Kuden Mansion","wikidata":"Q67187631","names":{"th":"คฤหาสน์กูเด็น"}},
+    {"id":"w1024449237","name":"Mambang Mosque","names":{"th":"มัสยิดมำบัง"}},
+    {"id":"n3098316345","name":"Wat Chanathip Chaloem","wikidata":"Q13020657","names":{"th":"วัดชนาธิปเฉลิม"}},
+    {"id":"n9357239042","name":"Satun Clock Tower","names":{"th":"หอนาฬิกาสตูล"}},
+    {"id":"w1013763136","name":"Satun City Hall","names":{"th":"ศาลากลางจังหวัดสตูล"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

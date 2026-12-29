@@ -113,10 +113,10 @@
   },
   "counts": {
     "mapped": 1552,
-    "drawn": 9268,
+    "drawn": 9144,
     "recorded": 4,
     "floors": 23,
-    "guessed": 9241,
+    "guessed": 9117,
     "sections": 7,
     "bridges": 10,
     "trees": 90020,
@@ -236,6 +236,12 @@
       "license": "Copernicus Sentinel data terms (free, full and open)",
       "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
       "used": "Aerial photos"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/munnar/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
     }
   ]
 }
