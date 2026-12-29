@@ -7,7 +7,7 @@
   "https://www.usgs.gov/3d-elevation-program",
   "https://commons.wikimedia.org/wiki/File:Weston_Observatory,_Derryfield_Park.jpg"
  ],
- "notes": "The height, the ledge and the position come from the 2019 USGS laser scan, which puts the tower about 1.7 m west of its outline on OpenStreetMap. The taper, the open lookout and the colors are estimated from an old public-domain postcard.",
+ "notes": "The height, the ledge and the position come from the 2019 USGS laser scan, which puts the tower about 1.7 m west of its outline on OpenStreetMap. The taper, the open lookout and the colors are estimated from a 1906 postcard on Wikimedia Commons, the third link in shapeSources, which Commons lists as public domain in the United States (PD-US).",
  "sections": [
   {
    "outline": [

@@ -1,0 +1,17 @@
+{
+"w150811170":{"name":"Lotus"},
+"w293434126":{"name":"PTT","use":"fuel","website":"www.pttplc.com"},
+"w321412750":{"name":"Fantasy Resort","use":"hotel"},
+"w658747390":{"name":"วัดแม่พระเมืองลูร์ด สระบุรี","use":"place_of_worship"},
+"w817136549":{"name":"7-Eleven"},
+"w906232407":{"name":"Saraburi Railway Station","use":"train_station"},
+"w1304281035":{"name":"ลาน คาเฟ่ ลิตเติ้ลพิก","use":"cafe","website":"https://www.facebook.com/LittlePigBoardgameandCafe/?locale=th_TH"},
+"w1312714560":{"name":"ลานกิจกรรม สุขอนันต์ ปาร์ค สระบุรี"},
+"w1551012886":{"name":"Burger King","use":"fast_food"},
+"w1551012889":{"name":"Café Amazon","use":"cafe"},
+"r14582852":{"name":"Saraburi City Hall","use":"townhall"},
+"n14104500656":{"name":"Wat Phra Phutthachai"},
+"n4625489767":{"name":"Wat Phra Phutthachai"},
+"n5589680721":{"name":"Saraburi City Pillar Shrine"},
+"w1536434901":{"name":"Wat Khao Khuba"}
+}

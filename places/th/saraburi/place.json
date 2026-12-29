@@ -1,0 +1,127 @@
+{
+  "id": "th/saraburi",
+  "name": "Saraburi",
+  "region": "Saraburi Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "北标",
+      "region": "北标府"
+    },
+    "fr": {
+      "name": "Saraburi",
+      "region": "Saraburi"
+    },
+    "ja": {
+      "name": "サラブリー",
+      "region": "サラブリー県"
+    },
+    "ru": {
+      "name": "Сарабури",
+      "region": "Сарабури"
+    },
+    "th": {
+      "name": "สระบุรี",
+      "region": "จังหวัดสระบุรี"
+    },
+    "de": {
+      "name": "Saraburi",
+      "region": "Provinz Saraburi"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.4985,
+    100.93
+  ],
+  "reach": 5500,
+  "population": 61900,
+  "populationSource": "https://www.openstreetmap.org/relation/17788923",
+  "qualifies": "Saraburi has about 61,900 people.",
+  "osm": "relation/17788923",
+  "wikidata": "Q686387",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 303,
+    "drawn": 303,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 302,
+    "sections": 1,
+    "bridges": 166,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "joined": 47324,
+    "blocks": 28879,
+    "canopy": 676263
+  },
+  "relief": 98,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      14.45943,
+      100.9491
+    ],
+    "facing": 345,
+    "distance": 60,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      14.52885,
+      100.90937
+    ],
+    "facing": 275,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"n4625489767","name":"Wat Phra Phutthachai","wikidata":"Q13020771","names":{"de":"Wat Phra Phutthachai","th":"วัดพระพุทธฉาย"}},
+    {"id":"n5589680721","name":"Saraburi City Pillar Shrine","names":{"th":"ศาลหลักเมืองสระบุรี"}},
+    {"id":"w906232407","name":"Saraburi Railway Station","wikidata":"Q6633392","names":{"zh":"沙拉武里站","fr":"Saraburi","ja":"サラブリー駅","hi":"सराबुरी रेलवे स्टेशन","th":"สถานีรถไฟสระบุรี"}},
+    {"id":"w1536434901","name":"Wat Khao Khuba","names":{"th":"วัดเขาคูบา"}},
+    {"id":"r14582852","name":"Saraburi City Hall","names":{"th":"ศาลากลางจังหวัดสระบุรี"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2025"
+    }
+  ]
+}

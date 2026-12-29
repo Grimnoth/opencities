@@ -182,12 +182,13 @@ estimates. The modern buildings use simple shapes throughout.
 * The three arms of the [fountain](scene.json) were drawn as a solid
   21 m wall. The arms are low and only the centre reaches 21 m. The
   simple stone and bronze shapes omit the sculpture.
-* The [Palau Nacional](facts.json) keeps the mapped outline and the two
-  open courts. The INSPIRE parts locate the oval hall and the four
-  corners of the main range. The [landmark list](https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/pipeline/landmarks_list.py)
-  suggests 58 m and the orientation of the building. We drew the hall,
-  the stepped towers, the two lower domes and the main dome with plain
-  sections. Their other dimensions, spacing and colors are estimates.
+* The [Palau Nacional](buildings/r21195792.json) keeps the mapped outline
+  and both open courts. Two plain sections represent the main block and
+  its higher centre. The INSPIRE parts help locate the central range. One
+  plain dome fits between the courts and brings the building to the 58 m
+  suggested by the [landmark list](https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/pipeline/landmarks_list.py).
+  The lower heights, dome proportions and colors are estimates. We left
+  out the towers and lanterns because the design may still be protected.
 * On the hillside we kept the mapped heights of the archaeology museum,
   the chapel of Santa Madrona and the lighthouse. The small octagon
   locates the lantern on the lighthouse. Floor counts in the open

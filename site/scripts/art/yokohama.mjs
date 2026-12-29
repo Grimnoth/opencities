@@ -39,15 +39,18 @@ async function surfacesOf(id, tile) {
 /** The stretches of an upright or leaning face at one height, along its own level direction. */
 const cuts = (flat, y) => { const x = []; flat.forEach(([u, v], i) => { const [a, b] = flat[(i + 1) % flat.length]; if (v > y !== b > y) x.push(u + ((y - v) / (b - v)) * (a - u)); }); x.sort((a, b) => a - b); return Array.from({ length: x.length >> 1 }, (_, i) => [x[i * 2], x[i * 2 + 1]]); };
 
-/** A building with its highest corner at `top`. What lies below the street stays in the ground. `floor`, `sill` and `tall` place the windows in meters. With a `pitch` they are single windows `wide` meters across, and without one they are long strips. */
-async function fromPlateau({ id, tile, top, wall, roof, windows: { floor: step, sill, tall, pitch, wide, color } }) {
+/** The part of a flat shape above a height (side 1) or below it (side -1). */
+const part = (ring, y, side) => ring.flatMap((p, i) => { const q = ring[(i + 1) % ring.length], a = (p[1] - y) * side, b = (q[1] - y) * side, t = a / (a - b); return [...(a >= 0 ? [p] : []), ...(a > 0 !== b > 0 && a !== 0 && b !== 0 ? [[mix(p[0], q[0], t), y, mix(p[2], q[2], t)]] : [])]; });
+
+/** A building with its highest corner at `top`. What lies below the street stays in the ground. `floor`, `sill` and `tall` place the windows in meters. `crown` is [height, material] for walls that are lit after dark from that height up. With a `pitch` they are single windows `wide` meters across, and without one they are long strips. `late` is the material of about a third of the strips, which stay lit after dark. */
+async function fromPlateau({ id, tile, top, wall, roof, crown, windows: { floor: step, sill, tall, pitch, wide, color, late } }) {
   const all = await surfacesOf(id, tile), points = all.flatMap(([, r]) => r), at = [0, 1].map((j) => (min(...points.map((p) => p[j])) + max(...points.map((p) => p[j]))) / 2), high = max(...points.map((p) => p[2])), kx = METERS * cos((at[0] * PI) / 180), s = shape(), faces = [];
   const to = ([lat, lon, h]) => [(lon - at[1]) * kx, h - high + top, -(lat - at[0]) * METERS];
   for (const [kind, ring] of all) {
     const r = ring.map(to), n = unit(r.reduce((t, p, i) => plus(t, cross(p, r[(i + 1) % r.length])), [0, 0, 0]));
     if (!Number.isFinite(n[0]) || max(...r.map((p) => p[1])) < 0.2) continue;
     const upright = abs(n[1]) < 0.75, u = upright ? unit([n[2], 0, -n[0]]) : unit(cross(n, [0, 0, 1])), v = cross(n, u), flat = r.map((p) => new Vector2(dot(p, u), dot(p, v)));
-    for (const [a, b, c] of ShapeUtils.triangulateShape(flat, [])) { const t = [r[a], r[b], r[c]]; if (dot(cross(sub(t[1], t[0]), sub(t[2], t[0])), n) < 0) t.reverse(); s.tri(kind === "Roof" || !upright ? roof : wall, ...t); }
+    for (const [a, b, c] of ShapeUtils.triangulateShape(flat, [])) { const t = [r[a], r[b], r[c]]; if (dot(cross(sub(t[1], t[0]), sub(t[2], t[0])), n) < 0) t.reverse(); if (kind === "Roof" || !upright) s.tri(roof, ...t); else if (!crown) s.tri(wall, ...t); else for (const [m, side] of [[wall, -1], [crown[1], 1]]) { const p = part(t, crown[0], side); for (let i = 1; i + 1 < p.length; i++) s.tri(m, p[0], p[i], p[i + 1]); } }
     if (!upright || kind !== "Wall") continue;
     const same = faces.find((f) => dot(f.n, n) > 0.999 && r.every((p) => abs(dot(sub(p, f.from), f.n)) < 0.04));
     if (same) same.rings.push(r); else faces.push({ n, u, from: r[0], rings: [r] });
@@ -57,7 +60,7 @@ async function fromPlateau({ id, tile, top, wall, roof, windows: { floor: step, 
     // A spot on the face at a height, a little in front of it.
     const on = (x, y) => { const p = [u[0] * x, y, u[2] * x], k = (dot(from, n) - dot(p, n) + 0.07) / (n[0] ** 2 + n[2] ** 2); return [p[0] + n[0] * k, y, p[2] + n[2] * k]; };
     const flat = rings.map((r) => r.map((p) => [dot(p, u), p[1]])), heights = flat.flat().map((p) => p[1]), low = max(0, min(...heights)), up = max(...heights);
-    const pane = (a, b, y) => s.quad(color, on(a, y), on(b, y), on(b, y + tall), on(a, y + tall));
+    const pane = (a, b, y) => s.quad(late && abs(sin(a * 12.9 + y * 78.2) * 43758.5) % 1 < 0.35 ? late : color, on(a, y), on(b, y), on(b, y + tall), on(a, y + tall));
     /** The stretches of the whole wall at one height. */
     const whole = (y) => flat.flatMap((f) => cuts(f, y)).sort((a, b) => a[0] - b[0]).reduce((list, [a, b]) => { const last = list.at(-1); if (last && a < last[1] + 0.05) last[1] = max(last[1], b); else list.push([a, b]); return list; }, []);
     for (let y = ceil((low + 0.3 - sill) / step) * step + sill; y + tall < up - 0.3; y += step) {
@@ -81,12 +84,12 @@ const WHEEL = [35.455365, 139.636756], TOWER = [35.443934, 139.650899], PAGODA =
 
 /** A wheel of 100 m with its top 112.5 m above the street. It turns 7 degrees from north, as the government's aerial photo shows. */
 function wheel() {
-  const s = shape(), HUB = 62.5, WHITE = "paint #e4e6e6", STEEL = "metal #c3c8ca", N = 60, spot = (r, a, x) => [x, HUB + r * sin(a), r * cos(a)], turn = (i) => (i / N) * 2 * PI;
+  const s = shape(), HUB = 62.5, WHITE = "paint #e4e6e6", STEEL = "metal #c3c8ca", LIGHT = "neon #bfe6f2", N = 60, spot = (r, a, x) => [x, HUB + r * sin(a), r * cos(a)], turn = (i) => (i / N) * 2 * PI;
   for (let i = 0; i < N; i++) {
     const [a, b] = [turn(i), turn(i + 1)];
     for (const x of [-2.4, 2.4]) {
-      s.bar(WHITE, spot(46.6, a, x), spot(46.6, b, x), 0.55); s.bar(WHITE, spot(42.8, a, x), spot(42.8, b, x), 0.4);
-      s.bar(WHITE, spot(42.8, a, x), spot(46.6, b, x), 0.28); s.bar(STEEL, spot(2.6, a, x * 1.3), spot(42.8, a, x), 0.2);
+      s.bar(LIGHT, spot(46.6, a, x), spot(46.6, b, x), 0.8); s.bar(LIGHT, spot(42.8, a, x), spot(42.8, b, x), 0.55);
+      s.bar(WHITE, spot(42.8, a, x), spot(46.6, b, x), 0.28); s.bar(i % 3 ? STEEL : LIGHT, spot(2.6, a, x * 1.3), spot(42.8, a, x), i % 3 ? 0.2 : 0.3);
     }
     s.bar(WHITE, spot(46.6, a, -2.4), spot(46.6, a, 2.4), 0.35);
     // A closed cabin hangs outside the rim. Its colors run from white to red around the wheel, as in open photos.
@@ -151,7 +154,7 @@ function pagoda() {
 
 /** Iron galleries along one side of the second warehouse, and the low canopy on the other. The map gives where they stand. */
 function galleries({ s, at }) {
-  const IRON = "metal #4d5052", DECK = "wood #77695b", kx = METERS * cos((at[0] * PI) / 180), to = ([lat, lon]) => [(lon - at[1]) * kx, -(lat - at[0]) * METERS];
+  const IRON = "metal #4d5052", DECK = "wood #77695b", GLOW = "lamp #77695b", kx = METERS * cos((at[0] * PI) / 180), to = ([lat, lon]) => [(lon - at[1]) * kx, -(lat - at[0]) * METERS];
   for (const { from, end, deep, decks, top, posts } of [
     { from: [35.452601, 139.642199], end: [35.452886, 139.64361], deep: 4, decks: [3.55, 7.1], top: 10.9, posts: 34 },
     { from: [35.452497, 139.642914], end: [35.452652, 139.643678], deep: 3.1, decks: [], top: 3.7, posts: 14 },
@@ -159,6 +162,8 @@ function galleries({ s, at }) {
     const a = to(from), b = to(end), n = unit([-(b[1] - a[1]), 0, b[0] - a[0]]), on = (t, side, y) => [mix(a[0], b[0], t) + (n[0] * side * deep) / 2, y, mix(a[1], b[1], t) + (n[2] * side * deep) / 2];
     for (const y of decks) s.bar(DECK, on(0, 0, y), on(1, 0, y), deep, 0.22);
     s.bar("slate #5d6266", on(0, 0, top), on(1, 0, top), deep, 0.16);
+    // A row of warm lamps under each floor and under the roof, on the open side.
+    for (const y of [...decks, top]) for (const side of [-1, 1]) s.bar(GLOW, on(0, side * 0.97, y - 0.25), on(1, side * 0.97, y - 0.25), 0.2, 0.3);
     for (const side of [-1, 1]) {
       for (let i = 0; i <= posts; i++) s.bar(IRON, on(i / posts, side * 0.95, 0), on(i / posts, side * 0.95, top), 0.18);
       for (const y of decks) s.bar(IRON, on(0, side * 0.95, y + 1.1), on(1, side * 0.95, y + 1.1), 0.1);
@@ -188,7 +193,7 @@ function stadium() {
       else if (q) s.quad(WALL, ...[...q].reverse());
     }
   };
-  level(CLAY, r.field, 0.3); level(TURF, r.turf, 0.4); level(TURF, r.infield, 0.45); level(CLAY, r.mound, 0.5);
+  level(CLAY, r.field, 0.8); level(TURF, r.turf, 0.9); level(TURF, r.infield, 0.95); level(CLAY, r.mound, 1);
   seats(r.field, r.bowl, 3, 24); seats(r.right, r.right, 23.5, 31); seats(r.left, r.left, 23.5, 31);
   block(r.home, 35, WALL); block(r.entrance, 9, WALL); block(r.seatsRight, 2, SEATS); block(r.seatsLeft, 2, SEATS);
   return { s, at };
@@ -196,18 +201,18 @@ function stadium() {
 
 // ---- On the map ----
 
-const BRICK = { wall: "brick #96573f", roof: "slate #595f63", top: 17.8, windows: { floor: 3.55, sill: 1.1, tall: 1.7, pitch: 3.1, wide: 1.05, color: "glass #3a4247" } };
+const BRICK = { wall: "brick #96573f", roof: "slate #595f63", top: 17.8, windows: { floor: 3.55, sill: 1.1, tall: 1.7, pitch: 3.1, wide: 1.05, color: "lamp #3a4247" } };
 const WAREHOUSE = "https://www.city.yokohama.lg.jp/kanko-bunka/minato/taikan/asobu/spot/red-renga/gaiyo/architecture.html";
 const MODELS = {
-  tower: { id: "yokohama-landmark-tower", name: "Yokohama Landmark Tower", building: "w64891750", height: [296.3, "https://www.skyscrapercenter.com/building/wd/547"], source: PLATEAU, draw: () => fromPlateau({ id: "69a627f6-25ba-4713-9051-02756aad1fcc", tile: "53391540", top: 296.3, wall: "stone #cbc7c0", roof: "concrete #b3b0aa", windows: { floor: 4.05, sill: 1.2, tall: 1.9, color: "glass #56646d" } }),
-    notes: "Walls and roofs are from PLATEAU, fitted to the published 296.3 m. The strips of windows are typical ones, not the real ones." },
+  tower: { id: "yokohama-landmark-tower", name: "Yokohama Landmark Tower", building: "w64891750", height: [296.3, "https://www.skyscrapercenter.com/building/wd/547"], source: PLATEAU, draw: () => fromPlateau({ id: "69a627f6-25ba-4713-9051-02756aad1fcc", tile: "53391540", top: 296.3, wall: "stone #cbc7c0", crown: [266, "flood #cbc7c0"], roof: "concrete #b3b0aa", windows: { floor: 4.05, sill: 1.2, tall: 1.9, color: "glass #56646d", late: "lamp #56646d" } }),
+    notes: "Walls and roofs are from PLATEAU, fitted to the published 296.3 m. The strips of windows are typical ones, not the real ones. Which of them stay lit after dark, and the lit crown, are estimated." },
   warehouse2: { id: "red-brick-warehouse-2", name: "Yokohama Red Brick Warehouse", building: "w72998296", replaces: ["w1586804270", "w1586804271"], height: [17.8, WAREHOUSE], source: PLATEAU, draw: async () => galleries(await fromPlateau({ ...BRICK, id: "8c4375ce-6b1a-4aac-ae20-67a3dc2eece9", tile: "53391541" })),
-    notes: "Building 2, from 1911. Walls and roofs are from PLATEAU, fitted to the 17.8 m that the city gives. The windows are typical ones. The iron galleries stand where the map has them, and their floors, posts and colors are estimated from an open photo." },
+    notes: "Building 2, from 1911. Walls and roofs are from PLATEAU, fitted to the 17.8 m that the city gives. The windows are typical ones. The iron galleries stand where the map has them, and their floors, posts, lamps and colors are estimated from an open photo." },
   warehouse1: { id: "red-brick-warehouse-1", name: "Yokohama Red Brick Warehouse", building: "w72998303", height: [17.8, WAREHOUSE], source: PLATEAU, draw: () => fromPlateau({ ...BRICK, id: "dab0780e-d01b-41ff-b662-d6a43627513d", tile: "53391541" }),
     notes: "Building 1, from 1913. Walls and roofs are from PLATEAU, fitted to the 17.8 m that the city gives. The windows are typical ones, and the iron verandas are left out." },
   wheel: { id: "cosmo-clock-21", name: "Cosmo Clock 21", building: "w363854124", open: true, height: [112.5, "https://en.wikipedia.org/wiki/Cosmo_Clock_21"], source: "https://www.welcome.city.yokohama.jp/spot/details.php?bbid=199", draw: wheel,
-    notes: "A simple wheel of 100 m with 60 cabins, 112.5 m tall. Its direction is measured in the aerial photo of the Geospatial Information Authority of Japan. The clock is a plain dark panel. The legs, spokes and colors are estimated from open photos." },
-  marine: { id: "yokohama-marine-tower", name: "Yokohama Marine Tower", building: "r2304441", replaces: ["w47574838"], height: [106, "https://www.city.yokohama.lg.jp/kanko-bunka/kanko-event/kankojoho/marinetower/marine_koubo.html"], source: "https://www.bunka.go.jp/kindai/kenzoubutsu/research/kanagawa/011/index.html", draw: marineTower,
+    notes: "A simple wheel of 100 m with 60 cabins, 112.5 m tall. Its direction is measured in the aerial photo of the Geospatial Information Authority of Japan. The clock is a plain dark panel. The legs, spokes and colors are estimated from open photos. After dark the rims and some spokes glow in one plain color, not in the wheel's own light show." },
+  marine: { id: "yokohama-marine-tower", name: "Yokohama Marine Tower", building: "r2304441", replaces: ["w47574838", "w319050351"], height: [106, "https://www.city.yokohama.lg.jp/kanko-bunka/kanko-event/kankojoho/marinetower/marine_koubo.html"], source: "https://www.bunka.go.jp/kindai/kenzoubutsu/research/kanagawa/011/index.html", draw: marineTower,
     notes: "The height of each roof is from PLATEAU, and the widths are the map's. The lattice has ten sides, as the Agency for Cultural Affairs says. Its braces, the windows and the colors are estimated from open photos." },
   pagoda: { id: "sankeien-pagoda", name: "Sankeien Three-Story Pagoda", building: "w95639574", height: [24, "https://www.sankeien.or.jp/project/toumyouji_sanju/"], source: "https://www.sankeien.or.jp/project/toumyouji_sanju/", draw: pagoda,
     notes: "The width of the lowest roof and its direction are the map's, and the garden gives about 24 m in all. The size of each floor, the upper roofs, the spire and the colors are estimated from an open photo." },
@@ -230,4 +235,13 @@ for (const [name, { draw, height, ...o }] of Object.entries(MODELS)) {
   mkdirSync(join(FOLDER, "buildings"), { recursive: true });
   writeFileSync(join(FOLDER, "buildings", `${o.building}.json`), `${JSON.stringify({ id: o.building, name: o.name, by: BY, facts: { height: { value, source, checked: CHECKED } } }, null, 2)}\n`);
 }
-if (!keep) rmSync(out, { recursive: true });
+if (!keep) {
+  rmSync(out, { recursive: true });
+  // A new build writes place.json's sources again, without this one.
+  const file = join(FOLDER, "place.json"), place = JSON.parse(readFileSync(file, "utf8")), name = "OpenCities, original landmark shapes";
+  if (!place.sources.some((s) => s.name === name)) {
+    const at = place.sources.findIndex((s) => s.name === BY), own = { name, license: "MIT", url: "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/yokohama.mjs", used: "Shapes of Cosmo Clock 21, the Marine Tower and Sankeien's pagoda" };
+    place.sources.splice(at < 0 ? place.sources.length : at, 0, own);
+    writeFileSync(file, `${JSON.stringify(place, null, 2)}\n`);
+  }
+}
