@@ -74,6 +74,14 @@ export default function Privacy() {
               <Point icon="server"><T k="privacy.wish.host" links={{ a: "https://resend.com/legal/privacy-policy" }} /></Point>
             </ul>
           </Part>}
+          {process.env.NEXT_PUBLIC_FIX_IT === "1" && <Part wide icon="flag" tone="blue" title="privacy.card">
+            <ul className="grid gap-x-12 gap-y-3.5 md:grid-cols-2">
+              <Point icon="press"><T k="privacy.card.get" /></Point>
+              <Point icon="never"><T k="privacy.card.never" /></Point>
+              <Point icon="forget"><T k="privacy.card.keep" /></Point>
+              <Point icon="server"><T k="privacy.card.limit" /></Point>
+            </ul>
+          </Part>}
           <Part icon="server" tone="gold" title="privacy.services">
             <ul className="grid gap-3.5">
               <Point icon="shield"><T k="privacy.services.host" /></Point>
