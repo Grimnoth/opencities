@@ -115,3 +115,12 @@ npm run roads -- places/fr/rouen
 node --experimental-strip-types site/scripts/art/rouen-rails.mjs
 node --experimental-strip-types site/scripts/art/rouen-walls.mjs
 ```
+
+## Seine Innopolis
+
+Original exterior model by omartineau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Run `node site/scripts/art/seine-innopolis.mjs` from the repository root to regenerate both GLBs and all three map versions. Sources checked on 2026-12-29.
+
+- © OpenStreetMap contributors, [way 238996287](https://api.openstreetmap.org/api/0.6/way/238996287/full.json), [ODbL](https://www.openstreetmap.org/copyright). The west wall sets the alignment. The model origin is on the long ridge, west of the centre of the combined footprint.
+- IGN [LiDAR HD surface](https://www.data.gouv.fr/datasets/mns-lidar-hd), [ground](https://www.data.gouv.fr/datasets/mnt-lidar-hd) and [BD ORTHO](https://geoservices.ign.fr/bdortho), [Licence Ouverte 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/). The 50 cm grids cover eastings 559592–559699 and northings 6927090–6927271 in Lambert-93. Above the surrounding ground at about 8.23 m, the long ridge reaches 21.1 m and the highest roof on the north pavilion about 24.2 m. The [Mérimée survey](https://pop.culture.gouv.fr/notice/merimee/IA76000534) gives 147 m long and 25 m high. The present outline and the scan agree on about 131 m between the outer walls. The model follows those measurements.
+- The [Normandy inventory](https://inventaire-patrimoine.normandie.fr/dossier/IA76003530) describes the light wells, tile roof, glazed links and planted terrace. The [east and west elevations by Reichen et Robert & Associés, figure 1](https://journals.openedition.org/artefact/pdf/18900#page=10) inform the bay counts. [Rouen Normandie Création](https://www.rouen-normandie-creation.fr/hebergements/seine-innopolis) shows the entrance and the north court. The modern wing is simplified and omits the decorative pattern and signs.
+- Visual references on Wikimedia Commons show the [pediment](https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_02.jpg), [south pavilion](https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_04.jpg), [engine house](https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_05.jpg) and [west wall](https://commons.wikimedia.org/wiki/File:Caserne_Tallandier_07.jpg). The window recesses, colours, mouldings and roundels are estimates. No photographs or plans are embedded.
