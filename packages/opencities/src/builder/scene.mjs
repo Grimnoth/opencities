@@ -37,7 +37,7 @@ import { measuredPaths, pathsAlong } from "./records.mjs";
 import { pavedWalkIn } from "./records.mjs";
 import { asWalked } from "./paved.mjs";
 import { spreadsTrees } from "./records.mjs";
-import { lightWells, matchesTrees } from "./records.mjs";
+import { lightWells, matchesTrees, slightCorners } from "./records.mjs";
 import { withoutWells } from "./wells.mjs";
 import { matched } from "./matched.mjs";
 import { raisesPeaks } from "./records.mjs";
@@ -396,8 +396,9 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   // Some mappers say in a note that they drew a section from Google's pictures. Nothing here may come from those.
   const closed = (t) => Object.entries(t).some(([k, v]) => /^(note|source|description|comment)/.test(k) && /google/i.test(v));
   // Real sections: setbacks, towers, domes and spires.
+  const slight = slightCorners(center), straight = slight ? (r) => tidy(simplify([...r, r[0]], slight)) ?? r : (r) => r;
   const pieces = map.parts.flatMap((e) => {
-    const t = tagsOf(e), whole = tidy(outers(e)[0] ?? []), yards = whole ? holes(e) : [], ring = whole && cut(whole, yards);
+    const t = tagsOf(e), drawn = tidy(outers(e)[0] ?? []), whole = drawn && straight(drawn), yards = whole ? holes(e).map(straight) : [], ring = whole && cut(whole, yards);
     if (!ring || area(ring) < 1.5 || t["building:part"] === "no" || isSupport(e)) return [];
     const [top, how] = heightOf(t, 0, home), base = number(t.min_height) ?? (number(t["building:min_level"]) ?? 0) * 3.4;
     if (!how || top - base < 0.4) return [];

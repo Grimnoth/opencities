@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EMPTY, heightOf, scaleOf, wholePicture } from "../src/builder/catalonia.mjs";
-import { lightWells } from "../src/builder/records.mjs";
+import { lightWells, slightCorners } from "../src/builder/records.mjs";
 import { matched } from "../src/builder/matched.mjs";
 import sharp from "sharp";
 import { enclosed, withoutWells } from "../src/builder/wells.mjs";
@@ -39,6 +39,8 @@ test("one treetop belongs to the nearest mapped tree only", () => {
 test("only Barcelona leaves out the light wells inside its blocks", () => {
   assert.deepEqual(lightWells([41.387, 2.1701]), { most: 40, under: 0.75 });
   assert.equal(lightWells([48.8566, 2.3522]), undefined);
+  assert.equal(slightCorners([41.387, 2.1701]), 0.5);
+  assert.equal(slightCorners([48.8566, 2.3522]), 0);
 });
 
 const box = (x, y, w, h, top = 40) => ({ ring: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], size: (w * h) / 4, base: 0, top });

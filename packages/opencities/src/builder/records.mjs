@@ -47,6 +47,8 @@ export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
 
 /** How large a building's low sections may be to be left out as light wells: `most` square meters, and `under` that share of its full height. Undefined keeps them all. */
 export const lightWells = (center) => cityAt(center)?.wells;
+/** How far, in half meters, a corner of a building's section may stand out from a straight wall and still be left out. 0 keeps every corner. */
+export const slightCorners = (center) => cityAt(center)?.slight ?? 0;
 /** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
 export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
 
