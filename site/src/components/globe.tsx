@@ -38,7 +38,7 @@ const pinVertex = "attribute vec3 aColor; varying vec3 vColor; varying vec2 vAt;
 
 /** The large cities still open, as hollow rings: which ones, the chosen one, and the part of the world to turn to. */
 export type Rings = { open?: { name: string; center: [number, number]; people: number }[] | null; wish?: number | null; onWish?: (i: number) => void; facing?: { at: [number, number]; far: number } | null };
-type Props = Rings & { places: Listed[]; /** Pins that match the search. */ shown: Listed[]; start: [number, number]; hover: string | null; onHover: (id: string | null) => void; onPick: (p: Listed) => void; /** Set to dive to a place. */ dive: Listed | null; onArrive: () => void };
+type Props = Rings & { /** Stops turning while the page fades away, so only one 3D view is drawn at a time. */ still?: boolean; places: Listed[]; /** Pins that match the search. */ shown: Listed[]; start: [number, number]; hover: string | null; onHover: (id: string | null) => void; onPick: (p: Listed) => void; /** Set to dive to a place. */ dive: Listed | null; onArrive: () => void };
 
 export function Globe(props: Props) {
   const box = useRef<HTMLDivElement>(null), live = useRef(props);
@@ -101,6 +101,7 @@ export function Globe(props: Props) {
     const spot = (s: THREE.Vector3): [number, number] | null => { if (s.dot(camera.position) < 1.02) return null; flat.copy(s).project(camera); return [(flat.x * 0.5 + 0.5) * width, (-flat.y * 0.5 + 0.5) * height]; }, screen = (i: number) => spot(spots[i]);
 
     const draw = (now: number) => {
+      if (live.current.still) { before = now; frame = requestAnimationFrame(draw); return; }
       const dt = Math.max(0, Math.min(0.05, (now - before) / 1000)) /* the first frame can be stamped before we started */, { shown, hover, dive, onArrive } = live.current, follow = still ? 1 : 1 - Math.exp(-dt * (dive ? 5 : 7));
       before = now;
       follows();

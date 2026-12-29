@@ -18,7 +18,8 @@ export function Divider({ width, open, onWidth, onOpen }: { width: number; open:
     from.current = null;
     if (!f || f.now === f.width) return;
     // Dragged well past the narrowest width means close it.
-    if (f.now < MIN - 110) { bar.current!.parentElement!.style.setProperty("--side", `${f.width}px`); onOpen(false); } else save(fit(f.now));
+    // It slides away as narrow as it is, and has its width again when it comes back.
+    if (f.now < MIN - 110) { onOpen(false); const row = bar.current!.parentElement!; setTimeout(() => row.style.setProperty("--side", `${f.width}px`), 400); } else save(fit(f.now));
   };
   return (
     <div ref={bar} className="relative z-20 w-0 max-lg:hidden">

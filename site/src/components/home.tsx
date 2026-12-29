@@ -17,6 +17,7 @@ import type { Here, Target } from "./finds";
 import { Search } from "./search";
 import { addressIn, localeOf, pathOf, readAddress } from "@/lib/language";
 import { Back, usePlaces, useText } from "./text";
+import { useStay, useSteadyMap } from "./motion";
 import { Handle, type Height, HEIGHTS } from "./sheet";
 import { badgeOf, landmarkIn, nextOf, seenOf } from "@/lib/tour";
 import { type Burst, Confetti } from "./confetti";
@@ -91,6 +92,15 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   // On a phone the header and the panel would take the room that the stick and the buttons need, most of all with the phone on its side. So they wait out of sight while someone roams, and the panel comes over the city when a building is chosen.
   const tucked = walk === "walk" && !wide && !full, sided = !full && !photo && (!tucked || chosen || Boolean(page));
   const place = places.find((p) => p.id === id)!;
+  /** The panel slides away on a computer. Reading a building's page while roaming brings it back. */
+  const shut = !open && !reading, drawer = useRef<HTMLDivElement>(null);
+  useSteadyMap(shut, drawer, box);
+  // The city stays until the globe has covered it, and the globe until it has faded away. The page that fades keeps the name of the city it came from.
+  const listed = useStay(exploring), globed = useStay(world), uncovered = useStay(!away), from = useRef(place);
+  if (exploring) from.current = place;
+  /** Set to null by the first change of page, so nothing moves when the site opens. */
+  const began = useRef<string | null>(panel);
+  if (panel !== began.current) began.current = null;
   said.current = t("map.label", { place: place.name });
   /** They pressed the headset button on the map, so roaming starts right in VR. */
   const [intoVr, setIntoVr] = useState(false);
@@ -434,11 +444,11 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           <NearButton short places={places} onFound={(p, spot) => { near(p, spot); if (p) go(p); }} className="-me-2 border-transparent max-[379px]:hidden md:hidden" />
         </>} />
       )}
-      <div className="relative flex min-h-0 flex-1 flex-row rtl:flex-row-reverse" style={{ "--side": `${width}px`, "--panel": HEIGHTS[height], "--map": full || tucked || photo ? "0px" : HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties}>
-        <div hidden={!sided} inert={boarding && walk === "walk" && !reading} className={`z-10 flex-col bg-page max-lg:absolute max-lg:z-35 max-lg:overflow-hidden max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-(--panel) max-lg:border-t max-lg:border-line max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:w-(--side) lg:flex-none lg:border-r lg:border-line ${!sided ? "" : open || reading ? "flex" : "flex lg:hidden"}`}>
+      <div className="relative flex min-h-0 flex-1 flex-row overflow-x-clip rtl:flex-row-reverse" style={{ "--side": `${width}px`, "--panel": HEIGHTS[height], "--map": full || tucked || photo ? "0px" : HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties}>
+        <div ref={drawer} hidden={!sided} inert={boarding && walk === "walk" && !reading} className={`z-10 flex-col bg-page max-lg:absolute max-lg:z-35 max-lg:overflow-hidden max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-(--panel) max-lg:border-t max-lg:border-line max-lg:transition-[height] max-lg:duration-250 lg:transition-[margin,visibility] lg:duration-350 lg:ease-[cubic-bezier(.4,.1,.15,1)] motion-reduce:transition-none! lg:w-(--side) lg:flex-none lg:border-r lg:border-line ${sided ? "flex" : ""} ${shut ? "lg:invisible lg:-ml-(--side)" : ""}`}>
         <Handle title={panel === "home" ? t("tagline") : panel === "picked" ? (picked?.type === "business" ? picked.business.name : picked?.type === "sight" ? picked.sight.name : picked?.edit?.name ?? picked?.facts.name ?? t(picked?.site ? "site" : "unnamed")) : panel === "add" ? t("contribute") : panel === "makers" ? t("makers.title", { place: place.name }) : t("use")} height={height} onHeight={settle} />
-        <main ref={side} className={`min-h-0 flex-1 overflow-y-auto ${height === "closed" ? "max-lg:invisible" : ""} px-4 pt-1 pb-4 [scrollbar-width:thin] sm:px-5 sm:pb-5 lg:pt-5`}>
-          <div className={`@container mx-auto grid max-w-xl gap-4 max-sm:gap-3 ${panel === "home" ? "lg:min-h-full lg:grid-rows-[auto_1fr_auto] lg:gap-6" : ""}`}>
+        <main ref={side} className={`min-h-0 flex-1 overflow-x-hidden overflow-y-auto ${height === "closed" ? "max-lg:invisible" : ""} px-4 pt-1 pb-4 [scrollbar-width:thin] sm:px-5 sm:pb-5 lg:pt-5`}>
+          <div key={panel} className={`@container mx-auto grid max-w-xl gap-4 max-sm:gap-3 ${panel === "home" ? "lg:min-h-full lg:grid-rows-[auto_1fr_auto] lg:gap-6" : ""} ${began.current === null ? (panel === "home" ? "turned-back" : "turned") : ""}`}>
             {panel !== "home" && <button onClick={() => show()} className="-my-1 -ms-2 min-h-11 justify-self-start rounded-lg px-2 font-medium text-link">{reading ? `✕ ${t("walk.close")}` : <><Back /> {t("back", { place: place.name })}</>}</button>}
             {panel === "home" && (
               <>
@@ -468,10 +478,10 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
         </main>
         </div>
         {!full && !photo && <Divider width={width} open={open} onWidth={setWidth} onOpen={setOpen} />}
-        <div className={`relative bg-[#0a0a0a] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:bottom-(--map) lg:flex-1 ${rising ? "max-lg:[transition:bottom_0s_.25s]" : ""} ${away ? "invisible" : ""}`}>
-          {world && <World places={places} current={place} onPick={go} open={tab === "open" && still ? still.open : null} wish={wish} onWish={(i) => { setWish(i); reveal(); }} facing={part === null || !still ? null : still.parts[part]} />}
+        <div className={`relative bg-[#0a0a0a] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:bottom-(--map) lg:flex-1 ${rising ? "max-lg:[transition:bottom_0s_.25s]" : ""} ${world || !uncovered ? "invisible" : ""}`}>
           {/* Hidden while a globe shows, so only one 3D view runs at a time. */}
-          <div ref={box} onPointerDown={(e) => { if (e.pointerType === "touch") setHint(!e.isPrimary ? "done" : hint === "new" ? "shown" : hint); }} className={away ? "hidden" : "absolute inset-0 isolate"} />
+          <div ref={box} onPointerDown={(e) => { if (e.pointerType === "touch") setHint(!e.isPrimary ? "done" : hint === "new" ? "shown" : hint); }} className={uncovered ? "visible absolute inset-0 isolate" : "hidden"} />
+          {globed && <World leaving={!world} places={places} current={place} onPick={go} open={tab === "open" && still ? still.open : null} wish={wish} onWish={(i) => { setWish(i); reveal(); }} facing={part === null || !still ? null : still.parts[part]} />}
           {arrived && !photo && <p role="status" className="pointer-events-none absolute inset-x-3 top-[22%] z-20 mx-auto w-fit glass rounded-lg px-6 py-3 text-center text-3xl font-semibold tracking-tight max-lg:top-[30%] max-lg:px-4 max-lg:py-2 max-lg:text-lg">{arrived}</p>}
           {found && !walk && state === "ready" && <Shop key={found.id} shop={found} over onClose={() => { setFound(null); city.current?.select(null); }} />}
           {walk && <Walk key={roamed} snowy={sky === "snow"} onPhoto={setPhoto} places={places} found={found} area={area?.id ?? (walk === "walk" ? load.id : id)} box={box} layer={layer} listen={listen} dress={dress} onCross={cross} city={city} ready={state === "ready"} step={walk} reading={chosen} guided={guide} onJump={() => { if (guideNow.current === "jump") setGuide("click"); }} stop={stop} arrive={arrive} again={again} intoVr={intoVr} mingles={mingles} ridden={ridden} voyage={voyage} paused={away} starred={Boolean(tour.stops) && seenOf(told, tour.id, tour.stops).length === tour.stops!.length} full={full} onFull={() => fill(false)} onCities={() => show("explore")} onSwap={redress} headset={headset} vrSlot={vrSlot} onAir={(up) => { flying.current = up; }} onWorn={setWorn} onClose={() => city.current?.select(null)} onStep={(to) => { if (to) stroll(to); else toMap(); }} />}
@@ -523,7 +533,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
       <Spot show={guide === "roam" && panel === "home" && !walk && !away && state === "ready" && !party} target={roam} onSkip={() => setGuide(null)} onAway={() => setGuide("wait")} />
       {burst && <Confetti burst={burst} />}
       {party && <Celebrate place={places.find((p) => p.id === party.id) ?? place} party={party.fresh} onClose={() => setParty(null)} onExplore={() => { setParty(null); show("explore"); }} />}
-      {exploring && <Explore places={places} current={place} here={here} onFind={visit} onPick={go} onNear={near} onAdd={add} onClose={close} />}
+      {listed && <Explore leaving={!exploring} places={places} current={from.current} here={here} onFind={visit} onPick={go} onNear={near} onAdd={add} onClose={close} />}
     </div>
   );
 }

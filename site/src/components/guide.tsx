@@ -45,7 +45,7 @@ export function Spot({ show, target, onSkip, onAway }: { show: boolean; target: 
   away.current = onAway;
   useEffect(() => {
     if (!here) return;
-    const measure = () => { const r = target.current?.getBoundingClientRect(); setBox(r && r.width > 0 && r.bottom > 0 && r.top < innerHeight ? r : null); };
+    const measure = () => { const r = target.current?.getBoundingClientRect(); setBox(r && r.width > 0 && r.right > 0 && r.bottom > 0 && r.top < innerHeight ? r : null); };
     measure();
     const again = setInterval(measure, 200);
     addEventListener("resize", measure);

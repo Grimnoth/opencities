@@ -23,7 +23,7 @@ const MIDDLE: [number, number] = [26, 0.6], HEIGHTS = heights(MIDDLE);
 const PassportIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3c56b" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4.500" y="2.500" width="15" height="19" rx="2.200" /><circle cx="12" cy="10" r="4" /><path d="M8 10h8M12 6c-2 2.400-2 5.600 0 8M12 6c2 2.400 2 5.600 0 8M9 18h6" /></svg>;
 
 /** Every place, on a globe and as pictures. On a phone the pictures are in a panel that pulls up over the globe. */
-export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, onClose }: { places: Listed[]; current: Listed; /** The city behind this list. */ here: Here; onPick: (p: Listed) => void; /** Goes to a landmark, building, street or shop. */ onFind: (to: Target) => void; onNear: OnNear; onAdd: (name: string) => void; onClose: () => void }) {
+export function Explore({ leaving, places, current, here, onPick, onFind, onNear, onAdd, onClose }: { /** It fades away over the city. */ leaving: boolean; places: Listed[]; current: Listed; /** The city behind this list. */ here: Here; onPick: (p: Listed) => void; /** Goes to a landmark, building, street or shop. */ onFind: (to: Target) => void; onNear: OnNear; onAdd: (name: string) => void; onClose: () => void }) {
   const { t, count, language } = useText();
   const [query, setQuery] = useState(""), [kind, setKind] = useState<(typeof KINDS)[number]>("all"), [hover, setHover] = useState<string | null>(null), [dive, setDive] = useState<Listed | null>(null), [lost, setLost] = useState(false), [height, setHeight] = useState<Height>("open");
   const typed = useDeferredValue(query), box = useRef<HTMLDivElement>(null), claims = useClaims(places);
@@ -34,11 +34,12 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
   const looked = `${typed}|${kind}`, [turned, setTurned] = useState({ looked, page: 0 }), page = turned.looked === looked ? turned.page : 0, list = useRef<HTMLDivElement>(null);
   const turn = (to: number) => { setTurned({ looked, page: to }); list.current?.scrollTo(0, 0); };
   useEffect(() => {
+    if (leaving) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", key);
     if (matchMedia("(pointer: fine)").matches) box.current?.querySelector("input")?.focus();
     return () => removeEventListener("keydown", key);
-  }, [onClose]);
+  }, [onClose, leaving]);
   const missing = Boolean(typed.trim()) && !taken(claims, typed) && !shown.some((p) => [p.name, p.english ?? ""].some((n) => plain(n) === plain(typed))) && !spots.some((f) => plain(f.name) === plain(typed));
   const pick = (p: Listed) => { if (p.id === current.id) return onClose(); setHeight("closed"); /* so a phone shows the dive */ setDive(p); };
   const hidden = height === "closed" ? "max-lg:invisible" : "";
@@ -46,9 +47,9 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
   const add = <><p className="text-lg leading-tight font-semibold">{t("missing")}</p><button onClick={() => onAdd("")} className="min-h-12 shrink-0 rounded-lg bg-[#0b5cad] px-5 text-lg font-semibold text-white hover:brightness-110">{t("missing.add")}</button></>;
 
   return (
-    <div ref={box} role="dialog" aria-modal="true" aria-label={t("explore.label")} style={{ "--panel": HEIGHTS[height], "--under": HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties} className="fixed inset-0 z-50 flex bg-black lg:flex-row-reverse rtl:lg:flex-row lg:bg-page">
-      <div className="bg-[radial-gradient(circle_at_50%_45%,#101418,#000_70%)] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-[calc(100%-var(--under))] max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:relative lg:flex-1">
-        <Globe places={places} shown={shown} start={current.center} hover={hover} onHover={setHover} onPick={pick} dive={dive} onArrive={() => dive && onPick(dive)} />
+    <div ref={box} inert={leaving} role="dialog" aria-modal="true" aria-label={t("explore.label")} style={{ "--panel": HEIGHTS[height], "--under": HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties} className={`fixed inset-0 z-50 flex bg-black transition-opacity duration-250 motion-reduce:transition-none starting:opacity-0 lg:flex-row-reverse rtl:lg:flex-row lg:bg-page ${leaving ? "pointer-events-none opacity-0" : ""}`}>
+      <div className="bg-[radial-gradient(circle_at_50%_45%,#101418,#000_70%)] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-[calc(100%-var(--under))] max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none! lg:relative lg:flex-1">
+        <Globe still={leaving} places={places} shown={shown} start={current.center} hover={hover} onHover={setHover} onPick={pick} dive={dive} onArrive={() => dive && onPick(dive)} />
         <div className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-500 ${dive ? "opacity-70 delay-500" : "opacity-0"}`} />
       </div>
       <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-start gap-2 *:pointer-events-auto lg:hidden">
@@ -56,7 +57,7 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
         <Link href={addressIn(language, "/passport")} aria-label={t("passport")} title={t("passport")} className="ms-auto grid size-11 shrink-0 place-items-center rounded-lg bg-[#1d6b4c] hover:brightness-110"><PassportIcon /></Link>
         <LanguagePicker />
       </div>
-      <section className="flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:w-[560px]">
+      <section className={`@container flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl transition-[height,translate] duration-250 motion-reduce:transition-none! max-lg:starting:translate-y-12 lg:w-[560px] lg:starting:-translate-x-8 ${leaving ? "max-lg:translate-y-12 lg:-translate-x-8" : ""}`}>
         <Handle title={title} height={height} onHeight={setHeight} middle={MIDDLE} />
         <div className={`grid gap-2.5 border-b border-line px-4 pt-1 pb-3 lg:gap-3 lg:p-5 landscape:max-lg:grid-cols-2 ${hidden}`}>
           <div className="flex items-center justify-between gap-3 max-lg:hidden"><button onClick={onClose} className="-ms-2 min-h-11 rounded-lg px-2 text-start font-medium text-link">{back}</button><LanguagePicker /></div>
@@ -74,6 +75,8 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
           </div>
         </div>
         <div ref={list} onScroll={(e) => { if (height === "open" && e.currentTarget.scrollTop > 8) setHeight("tall"); }} className={`min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin] sm:p-5 ${hidden}`}>
+          {/* The scrollbar lies in the margin, so the list lines up with the search above it. */}
+          <div className="w-[calc(100cqw-2rem)] sm:w-[calc(100cqw-2.5rem)]">
           {page === 0 && kind === "all" && <div className="mb-4 empty:hidden"><Claims claims={typed.trim() ? claimed(claims, typed) : claims} /></div>}
           {page === 0 && kind === "all" && spots.length > 0 && <ul className="mb-4 divide-y divide-line rounded-lg border border-line">{spots.map((f) => (
             <li key={f.key}><button onClick={() => onFind(f.target)} className="ph-no-capture flex min-h-12 w-full items-center justify-between gap-4 px-4 py-1.5 text-start hover:bg-surface"><span className="min-w-0 truncate font-semibold">{f.name}</span><span className="label max-w-[55%] shrink-0 truncate text-muted">{f.note}</span></button></li>
@@ -83,6 +86,7 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
           <div className="grid grid-cols-2 gap-3 sm:max-lg:grid-cols-3">{shown.slice(page * PAGE, (page + 1) * PAGE).map((p) => <PlaceCard key={p.id} place={p} current={p.id === current.id} lit={p.id === hover} onPick={pick} onHover={setHover} />)}</div>
           <Pages page={page} count={Math.ceil(shown.length / PAGE)} onPage={turn} />
           {!missing && <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4 lg:hidden">{add}</div>}
+          </div>
         </div>
         {/* A search with no match offers the same thing at the top, with the name filled in. */}
         {!missing && (

@@ -57,4 +57,10 @@ input, select { font: inherit; }
 .shared-ring { transform-origin: center; animation: shared-ring .42s .12s ease-out backwards; }
 .shared-tick { stroke-dasharray: 1; animation: shared-tick .3s .42s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { .shared, .shared-ring, .shared-tick { animation: none; } }
+/* A page in the panel comes in from the side it lies on: the city's own from the start, the others from the end. */
+@keyframes turned { from { opacity: 0; translate: var(--from) 0; } }
+.turned, .turned-back { --from: 14px; animation: turned .25s cubic-bezier(.3, .7, .2, 1); }
+.turned-back { --from: -14px; }
+:root:dir(rtl) .turned { --from: -14px; } :root:dir(rtl) .turned-back { --from: 14px; }
+@media (prefers-reduced-motion: reduce) { .turned, .turned-back { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .flap-top { display: none; } .flap-bottom { animation: none; } }
