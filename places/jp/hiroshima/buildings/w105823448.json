@@ -1,0 +1,13 @@
+{
+  "id": "w105823448",
+  "name": "Hiroshima Castle",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 39,
+      "source": "https://www.city.hiroshima.lg.jp/www/koho/shimintoshiseir030720/shimintoshisei/special/spe03.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The city gives 12.4 m for the stone base and 26.6 m for the keep on it, which makes 39 m. That counts from the moat, about 5 m below the ground beside the keep on this map. The shape is in models."
+}

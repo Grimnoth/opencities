@@ -23,7 +23,7 @@ const newest = async (cwd) => { await git(cwd, "fetch", "-q", "--no-tags", "orig
 
 /** Whether main's own workflow ran it. A pull request that changes the workflow can start one of the same name. */
 export const ours = (r) => r.checkSuite?.branch?.name === "main" && ["push", "schedule", "workflow_run", "workflow_dispatch"].includes(r.checkSuite.workflowRun?.event);
-/** What the trains of the last day did, newest first. Only runs with a train have more than five jobs, so only those are read in full, because every answer counts toward GitHub's limit. */
+/** What the trains of the last day did, newest first. Only runs with a train have more than five jobs, so only those are read in full, because every answer counts toward GitHub's limit. Ten at a time: GitHub gives up on a question after about 10 seconds, and 29 trains at once took longer. */
 async function history() {
   const trains = [], runs = [], day = Date.now() - 86_400_000;
   for (let after = "null", left = 50; after && left; left--) {
@@ -33,8 +33,8 @@ async function history() {
     trains.push(...recent.filter((r) => ours(r) && r.checkSuite.checkRuns.totalCount > 5));
     after = recent.length === resource.runs.nodes.length && resource.runs.pageInfo.hasNextPage ? JSON.stringify(resource.runs.pageInfo.endCursor) : null;
   }
-  for (let i = 0; i < trains.length; i += 50) {
-    const some = trains.slice(i, i + 50), { nodes } = await askAll(`nodes(ids: ${JSON.stringify(some.map((r) => r.checkSuite.id))}) { ... on CheckSuite { checkRuns(first: 20) { nodes { name conclusion steps(first: 12) { nodes { name conclusion } } } } } }`);
+  for (let i = 0; i < trains.length; i += 10) {
+    const some = trains.slice(i, i + 10), { nodes } = await askAll(`nodes(ids: ${JSON.stringify(some.map((r) => r.checkSuite.id))}) { ... on CheckSuite { checkRuns(first: 20) { nodes { name conclusion steps(first: 12) { nodes { name conclusion } } } } } }`);
     runs.push(...some.map((r, n) => ({ at: Date.parse(r.updatedAt), checks: (nodes[n]?.checkRuns.nodes ?? []).map((c) => ({ ...c, steps: c.steps?.nodes })) })));
   }
   return historyOf(runs);

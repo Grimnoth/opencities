@@ -1,0 +1,15 @@
+# Lessons from Kovalam
+
+- **False pits in the sea lift the whole town.** The world's heights have pits of 5 m beside the shore here. The map counts from its lowest spot, so every beach stood 5 m above the water. `settle` in `builder/cities/in-kovalam.mjs` lets nothing be lower than the sea, and `fromSea` makes the sea flat. Look at `hills.low` in `scene.json`: on a coast it should be 0.
+- **Look for hills cut off flat.** `townGround` lowers real hills in a town without tall buildings, and a limit for the slope behind the shore also held far inland. Together they cut everything above 41 m, up to 51 m too low. `bareGround` keeps the hills, and the limit now ends 200 m from the shore.
+- **Rocks that people walk on.** A model with `open` is left out of walking, so people went through the boulders. Walkers use the light shape, so every boulder is in it, 40 cm wider than up close. Palms are a model of their own, still open, because their leaves would count as a roof.
+- **A new port isn't in the world's heights.** Vizhinjam's seaport was built on the sea in the 2020s, so its ground lay at sea level. `PORT` lifts OpenStreetMap's outline of it to the usual height of a quay.
+- **Two models with one map id both need `partly`.** The northern cranes lacked it, so they took the northern container yard off the map without a word. Compare the names in `models/` with those in `scene.json` after every build.
+- **Look at the feet of everything that stands on new ground.** The port's raised ground ended behind the quay, so the cranes hung 4.5 m in the air. The quay is now a model of its own.
+- **Outlines read from satellite pictures take containers for houses.** Cranes, stacks, boats and breakwater stones came as small houses, some of them standing in the sea. `ashore` leaves them out.
+- **Boats show in Sentinel-2 pictures.** One pixel is 10 m, which is too coarse for a boat, but bright specks tell on which sides of a harbor the boats lie and where container blocks stand.
+- **A beach needs its own slope.** The shore's heights every 30 m end a beach in a step, so sand rises 8 cm for each meter from the water, and rock up to 70 cm.
+- **Take out addresses of home businesses.** Many tailors here are on OpenStreetMap with a person's name and house as the address. `street.json` keeps only addresses that are a street, and leaves out the units that people run at home. Do this again after every `npm run new`.
+- **Small numbers for the tilt.** `rise` in `view` is in radians. 14 gives a picture from straight above.
+- **Rebuild in this order:** delete `models/` and `near/`, run `npm run new`, then `node site/scripts/art/kovalam.mjs OUT_FOLDER rajivjc`, because every model stands on the new ground.
+- **Copyright.** Section 52(1)(s) of India's Copyright Act of 1957 lists painting, drawing, engraving and photography of buildings rather than 3D models. The rock temple is from the 8th century, so it has a detailed model. The lighthouse of 1972 is a simple shape with its bands. The modern mosques, churches and hotels stay plain blocks. This is our careful reading, not legal advice.

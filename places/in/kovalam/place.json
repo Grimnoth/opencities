@@ -1,0 +1,277 @@
+{
+  "id": "in/kovalam",
+  "name": "Kovalam",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Kovalam",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Kovalam",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Kovalam",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Kovalam",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Kovalam",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "कोवलम",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Ковалам",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Kovalam",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "كووالام",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Kovalam",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    8.383,
+    76.985
+  ],
+  "reach": 4000,
+  "population": 20714,
+  "populationSource": "https://www.census2011.co.in/data/village/628538-vizhinjam-kerala.html",
+  "qualifies": "Vizhinjam, the harbor town on this map, had 20,714 people in 2011.",
+  "osm": "node/304916587",
+  "wikidata": "Q1785641",
+  "style": "kovalam",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 1344,
+    "drawn": 31995,
+    "recorded": 9,
+    "floors": 16,
+    "guessed": 31970,
+    "sections": 24,
+    "bridges": 56,
+    "trees": 60001,
+    "mappedTrees": 1,
+    "canopy": 267690
+  },
+  "relief": 66,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      8.3845,
+      76.9793
+    ],
+    "facing": 163,
+    "distance": 390,
+    "rise": 0.16
+  },
+  "walk": {
+    "at": [
+      8.38465,
+      76.97975
+    ],
+    "facing": 185
+  },
+  "landmarks": [
+    {
+      "id": "n309907456",
+      "name": "Kovalam Lighthouse",
+      "wikidata": "Q18395643"
+    },
+    {
+      "id": "w217049531",
+      "name": "Lighthouse Beach"
+    },
+    {
+      "id": "n3984414354",
+      "name": "Vizhinjam Rock Cut Cave Temple"
+    },
+    {
+      "id": "n4658659652",
+      "name": "Vizhinjam Fishing Harbour"
+    },
+    {
+      "id": "w1126744103",
+      "name": "Vizhinjam International Seaport",
+      "wikidata": "Q7938012"
+    }
+  ],
+  "private": [
+    "w798365203",
+    "w798425860",
+    "w798425861",
+    "w955825343",
+    "w1575805963",
+    "w1575805964",
+    "w1037945657",
+    "w790650289",
+    "w1575796454"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted along the OpenStreetMap shoreline and its beaches"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "Kerala Tourism / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Kovalam_Lighthouse.jpg",
+      "used": "Photo for the shape of Kovalam Lighthouse and its headland"
+    },
+    {
+      "name": "Dipu TR / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Light_house_beach_kovalam_-_panoramio.jpg",
+      "used": "Photo for the shape of Kovalam Lighthouse and its headland"
+    },
+    {
+      "name": "Dr Ajay Balachandran / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vizhinjam_light_6.JPG",
+      "used": "Photo for the shape of Kovalam Lighthouse and its headland"
+    },
+    {
+      "name": "arun... / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Lighthouse_kovalam_kerala.jpg",
+      "used": "Photo for the shape of Kovalam Lighthouse and its headland"
+    },
+    {
+      "name": "Harisub / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vizhinjam_cave_temple.JPG",
+      "used": "Photo for the shape of Vizhinjam Rock Cut Cave Temple"
+    },
+    {
+      "name": "Dr Ajay Balachandran / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vizhinjam_rock_temple.JPG",
+      "used": "Photo for the shape of Vizhinjam Rock Cut Cave Temple"
+    },
+    {
+      "name": "Ms Sarah Welch / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:8th_century_rock_cut_Vizhinjam_Shaivism_Hindu_temple_near_Kovallam_Kerala,_Nataraja,_Parvati,_Tripurantaka,_Dakshinamurti.jpg",
+      "used": "Photo for the shape of Vizhinjam Rock Cut Cave Temple"
+    },
+    {
+      "name": "Ms Sarah Welch / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:8th_century_rock_cut_Vizhinjam_Hindu_temple_near_Kovalam_Kerala,_Tripurantaka,_Dakshinamurti.jpg",
+      "used": "Photo for the shape of Vizhinjam Rock Cut Cave Temple"
+    },
+    {
+      "name": "Prasad0224 / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Rock_cut_cave_-_Vizhinjam,_Kerala,_India.jpg",
+      "used": "Photo for the shape of Vizhinjam Rock Cut Cave Temple"
+    },
+    {
+      "name": "Dr Ajay Balachandran / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vizhinjam_fishing_harbor_1.JPG",
+      "used": "Photo for the shape of Vizhinjam's harbor"
+    },
+    {
+      "name": "arun... / Wikimedia Commons",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Natural_harbor_in_Vizhinjam_930218630_a6a5d892d0_o.jpg",
+      "used": "Photo for the shape of Vizhinjam's harbor"
+    },
+    {
+      "name": "Koshy Koshy / Wikimedia Commons",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Vizhinjam_Tilt_Shift_(3946966415).jpg",
+      "used": "Photo for the shape of Vizhinjam's harbor"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kovalam.mjs",
+      "used": "Shapes drawn in code"
+    }
+  ]
+}

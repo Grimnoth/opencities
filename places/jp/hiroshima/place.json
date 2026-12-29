@@ -1,0 +1,174 @@
+{
+  "id": "jp/hiroshima",
+  "name": "Hiroshima",
+  "region": "Hiroshima Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "广岛市",
+      "region": "广岛县"
+    },
+    "es": {
+      "name": "Hiroshima",
+      "region": "Prefectura de Hiroshima"
+    },
+    "fr": {
+      "name": "Hiroshima",
+      "region": "Préfecture de Hiroshima"
+    },
+    "ja": {
+      "name": "広島市",
+      "region": "広島県"
+    },
+    "de": {
+      "name": "Hiroshima",
+      "region": "Präfektur Hiroshima"
+    },
+    "pt": {
+      "name": "Hiroshima"
+    },
+    "it": {
+      "name": "Hiroshima"
+    },
+    "ko": {
+      "name": "히로시마시",
+      "region": "히로시마현"
+    },
+    "hi": {
+      "name": "हिरोशिमा"
+    },
+    "pl": {
+      "name": "Hiroszima",
+      "region": "Prefektura Hiroszima"
+    },
+    "ru": {
+      "name": "Хиросима",
+      "region": "Хиросима"
+    },
+    "he": {
+      "name": "הירושימה"
+    },
+    "fi": {
+      "name": "Hiroshima"
+    },
+    "ar": {
+      "name": "هيروشيما",
+      "region": "محافظة هيروشيما"
+    },
+    "id": {
+      "name": "Hiroshima",
+      "region": "Prefektur Hiroshima"
+    },
+    "tr": {
+      "name": "Hiroşima"
+    },
+    "vi": {
+      "name": "Hiroshima"
+    },
+    "ne": {
+      "name": "हिरोसिमा"
+    },
+    "th": {
+      "name": "ฮิโรชิมะ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.3955,
+    132.4536
+  ],
+  "reach": 5000,
+  "population": 1200754,
+  "populationSource": "https://www.openstreetmap.org/relation/4097196",
+  "qualifies": "Hiroshima has about 1,200,754 people.",
+  "osm": "relation/4097196",
+  "wikidata": "Q34664",
+  "style": "hiroshima",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 133177,
+    "drawn": 44200,
+    "recorded": 42985,
+    "floors": 113,
+    "guessed": 1102,
+    "sections": 21243,
+    "bridges": 780,
+    "trees": 61226,
+    "mappedTrees": 1226,
+    "joined": 88975,
+    "blocks": 45841,
+    "canopy": 414509
+  },
+  "relief": 289,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      34.39548,
+      132.4536
+    ],
+    "facing": 70,
+    "distance": 450,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      34.39495,
+      132.45275
+    ],
+    "facing": 55
+  },
+  "landmarks": [
+    {"id":"r1506282","name":"Atomic Bomb Dome","wikidata":"Q231140","names":{"zh":"原子弹爆炸圆顶屋","es":"Monumento de la Paz de Hiroshima","fr":"Dôme de Genbaku","ja":"原爆ドーム","de":"Friedensdenkmal in Hiroshima","pt":"Memorial da Paz de Hiroshima","it":"Memoriale della pace di Hiroshima","ko":"원폭 돔","pl":"Kopuła Bomby Atomowej","ru":"Купол Гэмбаку","he":"אנדרטת השלום בהירושימה","fi":"Hiroshiman rauhanmuistomerkki","ar":"قبة غنباكو","id":"Monumen Perdamaian Hiroshima","tr":"Hiroşima Barış Anıtı","vi":"Khu tưởng niệm Hòa bình Hiroshima","th":"อนุสรณ์สันติภาพฮิโระชิมะ"}},
+    {"id":"w60867023","name":"Peace Memorial Museum","wikidata":"Q1200076","also":["w60867022"],"names":{"zh":"广岛和平纪念资料馆","es":"Museo Memorial de la Paz de Hiroshima","fr":"Musée du mémorial de la Paix de Hiroshima","ja":"広島平和記念資料館","de":"Friedensmuseum Hiroshima","it":"Museo della Pace di Hiroshima","ko":"히로시마 평화기념자료관","pl":"Muzeum Pokoju w Hiroszimie","ru":"Мемориальный музей мира в Хиросиме","he":"מוזיאון ההנצחה לשלום בהירושימה","ar":"متحف هيروشيما التذكاري للسلام","id":"Museum Peringatan Perdamaian Hiroshima","tr":"Hiroşima Barış Anıtı Müzesi"}},
+    {"id":"w105823448","name":"Hiroshima Castle","wikidata":"Q41977","names":{"zh":"廣島城","es":"Castillo de Hiroshima","fr":"Château de Hiroshima","ja":"広島城","de":"Burg Hiroshima","pt":"Castelo de Hiroshima","it":"Castello di Hiroshima","ko":"히로시마성","pl":"Zamek Hiroshima","ru":"Замок Хиросима","he":"טירת הירושימה","ar":"قلعة هيروشيما","id":"Istana Hiroshima","tr":"Hiroşima Kalesi"}},
+    {"id":"w105820830","name":"Shukkeien","wikidata":"Q2576732","names":{"zh":"縮景園","fr":"Jardin Shukkei","ja":"縮景園","de":"Shukkei-en","it":"Shukkei-en","ko":"슛케이엔","pl":"Shukkei-en","ru":"Сюккэйэн","tr":"Shukkei-en"}},
+    {"id":"w125451009","name":"World Peace Memorial Cathedral","wikidata":"Q4425941","names":{"zh":"幟町教會","es":"Catedral de la Asunción de María","ja":"世界平和記念聖堂","de":"Weltfriedenskirche","ko":"세계평화기념성당","pl":"Katedra Światowego Pokoju w Hiroszimie","ru":"Собор Наборито","id":"Katedral Hiroshima","tr":"Dünya Barışı Anıtı Katedrali"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism (Japan), edited by OpenCities",
+      "license": "CC BY 4.0, also usable under the ODbL",
+      "url": "https://www.mlit.go.jp/plateau/",
+      "used": "Ground heights, shapes of some landmarks, and heights of buildings that the map has no height for"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/1506282",
+      "used": "Shape of Atomic Bomb Dome"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    }
+  ]
+}

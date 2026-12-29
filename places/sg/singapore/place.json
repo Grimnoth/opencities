@@ -164,6 +164,12 @@
       "used": "Shapes of landmarks such as Lau Pa Sat, Saint Andrew's Cathedral and the Armenian Church"
     },
     {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "Open licenses, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/sg/singapore/SOURCES.md",
+      "used": "Photos that ten landmarks, such as Lau Pa Sat and Raffles Hotel, are drawn after"
+    },
+    {
       "name": "Bob T",
       "license": "CC BY-SA 4.0",
       "url": "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Anderson_Bridge_over_the_Singapore_River.jpg",
