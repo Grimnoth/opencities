@@ -168,8 +168,8 @@ async function visit(browser, site, place) {
   return result;
 }
 
-/** `watch` runs each visit that counts and may add to its result. The butter worker uses it to sample the graphics chip. */
-export async function measure(places, capture, watch) {
+/** With a schedule, each attempt gets its own browser, including warm-ups. Keep the servers and their gzip caches. */
+export async function measure(places, capture, schedule) {
   if (!places.length || ![runs, STEPS].every((n) => Number.isInteger(n) && n > 0) || !(visitSeconds > 0)) throw Error("Give a place and positive RUNS, STEPS and VISIT_SECONDS.");
   const odd = places.find((place) => !/^[a-z]{2}\/[a-z0-9-]+$/.test(place));
   if (odd) throw Error(`Not a place: ${odd}`);
@@ -184,8 +184,11 @@ export async function measure(places, capture, watch) {
     const args = [...fence(proxy.address().port, servers.map((s) => s.address().port)), `--use-angle=${angle}`, "--enable-gpu", "--ignore-gpu-blocklist", "--disable-frame-rate-limit", "--disable-gpu-vsync"];
     if (angle === "swiftshader") args.push("--enable-unsafe-swiftshader", "--disable-dev-shm-usage");
     if (angle === "vulkan") args.push("--enable-features=Vulkan");
-    browser = await chromium.launch({ chromiumSandbox: true, timeout: 60_000, channel: process.env.CHANNEL, executablePath: process.env.CHROMIUM, headless: !process.env.HEADED, args });
-    if (angle === "vulkan") await proveSandbox(browser);
+    const launch = async () => {
+      browser = await chromium.launch({ chromiumSandbox: true, timeout: 60_000, channel: process.env.CHANNEL, executablePath: process.env.CHROMIUM, headless: !process.env.HEADED, args });
+      if (angle === "vulkan") await proveSandbox(browser);
+    };
+    if (!schedule) await launch();
     for (const place of places) {
       const seen = Object.fromEntries(sides.map(([side]) => [side, []]));
       // The first visit also compresses the files on the server. Leave it out of repeated tests.
@@ -194,7 +197,11 @@ export async function measure(places, capture, watch) {
         const order = run % 2 ? [...sides.keys()].reverse() : [...sides.keys()];
         for (const i of order) {
           const go = () => within(visit(browser, `http://127.0.0.1:${servers[i].address().port}`, place), visitSeconds * 1000, `${place} ${sides[i][0]}`);
-          const v = await (watch && run >= 0 ? watch(go) : go());
+          const v = schedule ? await schedule(async (watch) => {
+            await launch();
+            try { return await watch(go); }
+            finally { await within(browser.close(), 10_000, "Closing the visit"); }
+          }) : await go();
           if (run >= 0) seen[sides[i][0]].push(v);
           if (!countsOnly) console.error(place, sides[i][0], run + 1, Math.round(v.opens), Object.values(v.parts).map((p) => round(middle(p.times))));
         }
@@ -222,7 +229,10 @@ export async function measure(places, capture, watch) {
       }
       if (process.env.OUT) writeFileSync(process.env.OUT, JSON.stringify({ when: new Date().toISOString(), seconds: (Date.now() - began) / 1000, browser: browser.version(), phone, raf, countsOnly, runs, steps: STEPS, results: all }));
     }
-    if (capture) await capture(browser, servers.map((server) => `http://127.0.0.1:${server.address().port}`));
+    if (capture) {
+      if (schedule) await launch();
+      await capture(browser, servers.map((server) => `http://127.0.0.1:${server.address().port}`));
+    }
   } finally {
     // A page that hangs can keep Chrome from closing. Leaving this program then stops it.
     if (browser) await within(browser.close(), 10_000, "Closing the browser").catch((e) => console.error(e.message));

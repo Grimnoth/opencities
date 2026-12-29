@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { proof, SIZE } from "./frame-proof.mjs";
 import { metrics, places } from "./butter-result.mjs";
 import { within } from "./frame-sandbox.mjs";
-import { anyLowState, watchGpu } from "./gpu-state.mjs";
+import { anyLowState, pacedVisit } from "./gpu-state.mjs";
 
 Object.assign(process.env, { A: "/input/base", B: "/input/head", ANGLE: "vulkan", CHROMIUM: "/usr/bin/chromium", RUNS: "7" });
 const { measure } = await import("./frames.mjs");
@@ -16,7 +16,7 @@ async function preview(base, head) {
     tiles.push({ input, left: tiles.length % 2 * 320, top: Math.floor(tiles.length / 2) * 200 });
   }
 }
-const first = await measure(places, undefined, (visit) => watchGpu(visit));
+const first = await measure(places, undefined, pacedVisit);
 const repeat = await measure(places, async (browser, sites) => {
   const open = async () => {
     const context = await browser.newContext({ viewport: SIZE, serviceWorkers: "block", acceptDownloads: false });
@@ -25,7 +25,7 @@ const repeat = await measure(places, async (browser, sites) => {
   for (const place of places) {
     results[place] = { proof: await within(proof(browser, sites, place, { open, preview }), 300000, "Picture controls") };
   }
-}, (visit) => watchGpu(visit));
+}, pacedVisit);
 for (const place of places) {
   const groups = [first, repeat].flatMap((run) => run.results.filter((v) => v.place === place).map((v) => v.visits));
   const row = results[place];

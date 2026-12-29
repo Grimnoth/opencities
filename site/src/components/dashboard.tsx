@@ -15,7 +15,7 @@ import type { Flow, Flows, Pulse } from "@/lib/metrics";
 // and below them what supports each one. Charts are drawn by hand: one accent color for what matters, grey for context, labels on the data instead of axes.
 
 export type Board = Awaited<ReturnType<typeof dashboard>>;
-export type PulseNow = { at: string; pulse: Pulse; flows: Record<Window, Flows> };
+export type PulseNow = { at: string; pulse: Pulse; flows: Record<Window, Flows>; from: string | null };
 
 const ACCENT = "#0b5cad", GREY = "#8a9099", LINK = "font-medium text-link underline", NUM = "tabular-nums";
 const number = (language: Language, n: number, digits = 0) => new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: digits }).format(n);
@@ -176,7 +176,7 @@ export function Speed({ d }: { d: Board }) {
           {sp.latest.map((x) => {
             const p = place(x.place);
             return (
-              <li key={x.place} className="grid grid-cols-[minmax(6rem,10rem)_1fr] items-center gap-3 text-base">
+              <li key={x.place} className="grid grid-cols-[minmax(6rem,10rem)_minmax(0,1fr)] items-center gap-3 text-base">
                 {p.href ? <a className={LINK} href={p.href}>{p.name}</a> : <span>{p.name}</span>}
                 <div dir="ltr" className="flex items-center gap-2">
                   <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="h-4 min-w-0 flex-1" aria-hidden>
@@ -267,8 +267,8 @@ function Days({ days, of, title }: { days: { day: string }[]; of: (i: number) =>
 /** How fast contributions land: the pulse of pull requests in the window against the window before it. */
 export function Landing({ p, w, since }: { p: PulseNow; w: Window; since: string }) {
   const { t, language } = useText(), f = p.flows[w], shown = p.pulse.days.filter((d) => d.day >= since.slice(0, 10)), labels: Key[] = ["dev.age.day", "dev.age.three", "dev.age.week", "dev.age.older"], most = Math.max(1, ...p.pulse.ages);
-  // The window before this one: as long, and ending where this one begins.
-  const than = f.since ? days(language).formatRange(new Date(f.since), new Date(Date.parse(f.since) + DAYS_IN[w] * 86_400_000 - 1)) : undefined;
+  // The window before this one: as long, and ending where this one begins. Node and browsers put different spaces around the dash, so they are made the same.
+  const than = f.since ? days(language).formatRange(new Date(f.since), new Date(Date.parse(f.since) + DAYS_IN[w] * 86_400_000 - 1)).replace(/\s/g, " ") : undefined;
   const row = (k: Key, of: (x: Flow) => number | null, higher: boolean | null, digits = 0) => {
     const now = f.now && of(f.now), was = f.before && of(f.before);
     const c: Change = now === null || now === undefined ? { kind: "none" } : was === null || was === undefined || !f.since ? { kind: "none" } : { kind: "diff", since: f.since, from: was, diff: now - was, pct: was > 0 ? ((now - was) / was) * 100 : null, better: higher === null || now === was ? null : now > was === higher };
@@ -290,7 +290,7 @@ export function Landing({ p, w, since }: { p: PulseNow; w: Window; since: string
           {row("dev.flow.people", (x) => x.people, true)}
         </ul>
       ) : null}
-      {(!f.now || f.now.opened === null) && <p className="text-base text-muted">{t("dev.flow.far", { days: number(language, p.pulse.days.length) })}</p>}
+      {p.from ? <p className="text-base text-muted">{t("dev.flow.from", { when: iso(dayName(language, p.from)) })}</p> : (!f.now || f.now.opened === null) && <p className="text-base text-muted">{t("dev.flow.far", { days: number(language, p.pulse.days.length) })}</p>}
       {shown.length > 0 && (
         <div className="grid gap-6 md:grid-cols-2">
           <Days days={shown} of={(i) => shown[i].merged} title="dev.chart.merged" />
@@ -298,8 +298,8 @@ export function Landing({ p, w, since }: { p: PulseNow; w: Window; since: string
         </div>
       )}
       <div className="grid gap-2">
-        <h3 className="text-base font-semibold">{t("dev.open.now", { n: number(language, p.pulse.open) })}</h3>
-        <ul className="grid gap-1">
+        <h3 className="text-base font-semibold">{t(p.pulse.openMore ? "dev.open.more" : "dev.open.now", { n: number(language, p.pulse.open) })}</h3>
+        {!p.pulse.openMore && <ul className="grid gap-1">
           {p.pulse.ages.map((n, i) => (
             <li key={labels[i]} className="grid grid-cols-[8rem_1fr_3rem] items-center gap-3 text-base">
               <span>{t(labels[i])}</span>
@@ -307,7 +307,7 @@ export function Landing({ p, w, since }: { p: PulseNow; w: Window; since: string
               <span className={`${NUM} text-end`}>{number(language, n)}</span>
             </li>
           ))}
-        </ul>
+        </ul>}
         {p.pulse.oldest && <p className="text-sm"><T k="dev.oldest" values={{ number: p.pulse.oldest.number, when: iso(dayName(language, p.pulse.oldest.created)) }} links={{ a: `${REPO}/pull/${p.pulse.oldest.number}` }} /></p>}
       </div>
     </section>

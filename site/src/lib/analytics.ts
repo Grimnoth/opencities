@@ -27,8 +27,8 @@ async function load(before: boolean) {
 
 /** Waits until the page has loaded and has a quiet moment, so the map always comes first. */
 export function startAnalytics() {
-  // The links in our emails have a secret key in their address, so that page is never counted.
-  if (!TOKEN || !HOST || location.pathname.startsWith("/wish")) return;
+  // The links in our emails have a secret key in their address, so that page is never counted. Nor is the decision board, where maintainers type notes.
+  if (!TOKEN || !HOST || location.pathname.startsWith("/wish") || /^(?:\/[a-z-]+)?\/dev\/decisions(?:\/|$)/.test(location.pathname)) return;
   const before = beenHere(() => localStorage);
   const quiet = () => { const go = () => void load(before).catch(() => {}); if ("requestIdleCallback" in window) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1000); };
   if (document.readyState === "complete") quiet(); else addEventListener("load", quiet, { once: true });

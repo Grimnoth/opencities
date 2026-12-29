@@ -19,13 +19,13 @@ function once<T>(read: () => Promise<T>): () => Promise<T> {
   return () => (running ??= read().finally(() => { running = null; }));
 }
 
-/** The queue, kept for 5 minutes. About 5 questions to GitHub's GraphQL, at most 16. Needs GITHUB_TOKEN, as GraphQL does. */
+/** The queue, kept for 5 minutes. About 8 questions to GitHub's GraphQL, at most 21. Needs GITHUB_TOKEN, as GraphQL does. */
 export const queue = unstable_cache(once(async () => {
   const places = await allPlaces(), ids = new Set(places.map((p) => p.id));
   return readQueue(graph, (id) => ids.has(id), new Date(), places);
 }), ["dev-queue"], { revalidate: 300 });
 
-/** The pulse, kept for an hour. About 3 to 5 questions to GitHub's REST answers, at most 14, and it works without a token. */
+/** The pulse, kept for an hour. About 10 questions to GitHub's REST answers, at most 36, and it works without a token. */
 export const pulse = unstable_cache(once(() => readPulse(<T,>(path: string) => github<T>(path, { cache: "no-store" })).then((p) => ({ at: new Date().toISOString(), ...p }))), ["dev-pulse"], { revalidate: 3600 });
 
 /**

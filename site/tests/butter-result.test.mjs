@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { describe as format, metrics, places } from "../scripts/butter-result.mjs";
+import { pictureTime } from "../scripts/frame-proof.mjs";
 
 const origin = { source: "andyszy/opencities-timings", revision: "c".repeat(40) };
 const describe = (data, expected) => format(data, expected, origin);
@@ -15,6 +16,16 @@ function report() {
   return { ...identity, cores: "4-7", governors: ["schedutil", "performance"],
     result: Object.fromEntries(places.map((p) => [p, structuredClone({ proof, counts: true, lowState: false, timings })])) };
 }
+
+test("picture proofs use the same fixed instant for every place or all predate the clock field", () => {
+  const data = report();
+  for (const row of Object.values(data.result)) row.proof.pictureTime = pictureTime;
+  assert.equal(describe(data, identity).description, "No confirmed slowdown");
+  data.result["gb/fareham"].proof.pictureTime = "2026-06-17T12:15:00.000Z";
+  assert.throws(() => describe(data, identity), /Invalid butter/);
+  delete data.result["gb/fareham"].proof.pictureTime;
+  assert.throws(() => describe(data, identity), /Invalid butter/);
+});
 
 test("one confirmed slower measure outweighs speedups and any visual mismatch needs review", () => {
   const data = report(), paris = data.result["fr/paris"];

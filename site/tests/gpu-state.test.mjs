@@ -5,7 +5,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { places } from "../scripts/butter-result.mjs";
-import { parseStats, watchGpu } from "../scripts/gpu-state.mjs";
+import { pacedVisit, parseStats, watchGpu } from "../scripts/gpu-state.mjs";
 
 const stats = (util, pstate) => `util0 12\nutil1 ${util}\npstate ${pstate}\n`;
 
@@ -22,10 +22,26 @@ async function watched(t, texts, { skip = 0, visit = { opens: 5 } } = {}) {
   } finally { t.mock.timers.reset(); }
 }
 
-test("six busy samples in a low state flag a visit, and the visit stays", async (t) => {
+test("six busy samples stop a visit without waiting for the page", async (t) => {
   const low = stats(95, 3), fine = [stats(94, 3), stats(100, 4)];
-  assert.deepEqual(await watched(t, [low, low, low, ...fine, low, low, low]), { opens: 5, lowState: true });
+  assert.deepEqual(await watched(t, [low, low, low, ...fine, low, low, low], { visit: new Promise(() => {}) }), { lowState: true });
   assert.deepEqual(await watched(t, [low, low, low, ...fine, low, low]), { opens: 5, lowState: false });
+});
+
+test("only GPU interruptions get a bounded retry, with a rest before every attempt", async () => {
+  const events = [], rest = async (ms) => events.push(ms);
+  let tries = 0;
+  const result = await pacedVisit(async () => {
+    events.push("visit");
+    return { lowState: ++tries === 1, opens: tries * 3000 };
+  }, rest);
+  assert.deepEqual(events, [10000, "visit", 10000, "visit"]);
+  assert.deepEqual(result, { lowState: false, opens: 6000 });
+  tries = 0;
+  await assert.rejects(pacedVisit(async () => { tries++; return { lowState: true }; }, rest), /stayed low/);
+  assert.equal(tries, 3);
+  await assert.rejects(pacedVisit(async () => ({}), rest), /no GPU samples/);
+  await assert.rejects(pacedVisit(async () => { throw Error("Incomplete GPU sampling"); }, rest), /Incomplete GPU sampling/);
 });
 
 test("missing or incomplete samples stop the measurement", async (t) => {
@@ -36,26 +52,35 @@ test("missing or incomplete samples stop the measurement", async (t) => {
   assert.equal((await watched(t, [good, good], { skip: 999 })).lowState, false);
 });
 
-test("frames.mjs watches only the visits that count, and only when asked", async () => {
+test("scheduled attempts close before resting, including warm-ups and retries, without changing pair order", async () => {
   const cache = fileURLToPath(new URL("../../.cache/", import.meta.url));
   mkdirSync(cache, { recursive: true });
   const root = mkdtempSync(join(cache, "gpu-test-"));
   const part = { times: [1], draws: 1, triangles: 1, counts: [[1, 1]] };
-  const page = { on() {}, addInitScript() {}, goto() {}, evaluate: async () => ({ opens: 5, chip: "Test", parts: { turn: part } }) };
+  const origins = [];
+  const page = { on() {}, addInitScript() {}, goto(url) { origins.push(url); }, evaluate: async () => ({ opens: origins.length, chip: "Test", parts: { turn: part } }) };
   const context = { newPage: async () => page, newCDPSession: async () => ({}), close: async () => {} };
-  globalThis.fakeBrowser = { newContext: async () => context, version: () => "1", close: async () => {} };
+  let active = false;
+  globalThis.fakeBrowser = () => {
+    assert.equal(active, false);
+    active = true;
+    return { newContext: async () => context, version: () => "1", close: async () => { active = false; } };
+  };
   const hooks = registerHooks({ resolve: (name, from, next) => name === "playwright-core"
-    ? { url: "data:text/javascript,export const chromium = { launch: async () => globalThis.fakeBrowser };", shortCircuit: true } : next(name, from) });
+    ? { url: "data:text/javascript,export const chromium = { launch: async () => globalThis.fakeBrowser() };", shortCircuit: true } : next(name, from) });
   const kept = { ...process.env };
   try {
     mkdirSync(join(root, "site/public"), { recursive: true });
     for (const name of ["B", "PHONE", "OUT", "WALK", "RAF", "COUNTS", "STEPS"]) delete process.env[name];
-    Object.assign(process.env, { A: root, RUNS: "2", ANGLE: "metal" });
+    Object.assign(process.env, { A: root, B: root, RUNS: "2", ANGLE: "metal" });
     const { measure } = await import("../scripts/frames.mjs");
-    let watches = 0;
-    const { results } = await measure(["fr/paris"], undefined, async (visit) => ({ ...await visit(), lowState: ++watches === 2 }));
-    assert.deepEqual(results[0].visits.map((v) => v.lowState), [false, true]);
-    assert.equal(watches, 2);
+    const { results } = await measure(["fr/paris"], async () => assert.ok(active), (attempt) =>
+      pacedVisit(() => attempt(async (visit) => ({ ...await visit(), lowState: origins.length === 4 })), async () => assert.equal(active, false)));
+    const [b, a] = origins;
+    assert.notEqual(a, b);
+    assert.deepEqual(origins, [b, a, a, b, b, b, a]);
+    assert.deepEqual(results.map((r) => r.visits.map((v) => v.opens)), [[3, 7], [5, 6]]);
+    assert.equal(active, false);
     const plain = await measure(["fr/paris"]);
     assert.ok(plain.results[0].visits.every((v) => !("lowState" in v)));
   } finally {

@@ -1,5 +1,5 @@
 import { fullName, type Listed } from "./brand.ts";
-import { countryNames, isCountry } from "./countries.ts";
+import { countryNames, isCountry, namesCountry, namesState } from "./countries.ts";
 import { plain } from "./pull.ts";
 
 // How a pull request's title is shown on a page of the site: without a prefix for programmers, and without a country or its flag.
@@ -25,11 +25,30 @@ function countryAt(text: string, known: (name: string) => boolean): number {
 }
 
 /**
- * The title as the site shows it. `ids` are the places whose files the pull request changes, and `places` every place on the map.
+ * The title as the site shows it, or "" when only the pull request's number can be shown. `ids` are the places whose files it changes, and `places` every place on the map. `all` is false when it changes more files than were read, so perhaps more places too.
+ * A country can be written in more ways than anyone can list, so whatever `cleaned` leaves is looked at once more. If it may still name a country, the title isn't shown:
+ * the name of the one place it changes stands in for it. That also hides a harmless title now and then, such as one with Japan House, which only makes it plainer.
+ */
+export function titled(title: string, ids: string[] = [], places: Listed[] = [], all = true): string {
+  if (namesState(title)) return stands(ids, places, all);
+  const said = cleaned(title, all ? ids : [], places), mine = places.filter((p) => ids.includes(p.id)), whole = (n: string | null | undefined): n is string => !!n && !isCountry(n) && n !== "Georgia" && namesCountry(n);
+  // Names that the site itself shows: every place's and region's that is more than a country's, a city called as its own country, states and provinces with a country in their name, and the places that this one changes.
+  const fine = ["New Mexico", "North Holland", "South Holland", ...(all && ids.length && ids.every((id) => id.startsWith("us/")) ? ["Georgia"] : []), ...places.flatMap((p) => [p.name, p.region].filter(whole)), ...places.filter((p) => p.name === p.country).map((p) => p.name), ...mine.flatMap((p) => [fullName(p), p.name]), ...ids.map((id) => id.split("/")[1])];
+  if (!namesCountry(said, fine)) return said;
+  return stands(ids, places, all);
+}
+/** What stands in for a title: the name of the only place it changes, if there is one. */
+function stands(ids: string[], places: Listed[], all: boolean) {
+  const place = all && ids.length === 1 && places.find((p) => p.id === ids[0]);
+  return place ? fullName(place) : "";
+}
+
+/**
+ * The title without the countries that are easy to tell. `ids` are the places whose files the pull request changes, and `places` every place on the map.
  * A country that comes right after the one place's own name, as in "Kyoto in Japan", becomes the name the site gives that place.
  * Where the title doesn't name the place, as in "Shape Kinkaku-ji in Japan", the place's name stands in for the country.
  */
-export function titled(title: string, ids: string[] = [], places: Listed[] = []): string {
+function cleaned(title: string, ids: string[], places: Listed[]): string {
   const place = ids.length === 1 ? places.find((p) => p.id === ids[0]) : undefined;
   const codes = ids.map((id) => id.split("/")[0]), own = new Set(codes.flatMap((c) => countryNames(c)).map(plainly));
   // A place can be called as its country is, such as Singapore, and one that isn't on the map yet is known by its folder.

@@ -1,5 +1,6 @@
 // Only fixed labels and checked numbers go into a comment. Never trust a verdict from the measured page.
 import { verdict } from "./frame-stats.mjs";
+import { pictureTime } from "./frame-proof.mjs";
 
 export const places = ["fr/paris", "gb/london", "gb/fareham"];
 export const metrics = ["opens", ...["turn", "low", "across"].flatMap((route) => [route + ".middle", route + ".p95"])];
@@ -20,6 +21,7 @@ export function describe(data, expected, { source, revision }) {
     data.governors.every((v) => ["performance", "schedutil"].includes(v)));
   const { result } = data;
   fields(result, places);
+  const dated = Object.hasOwn(result[places[0]]?.proof ?? {}, "pictureTime");
   let held = false, changed = false;
   const rows = [], reasons = [];
   for (const place of places) {
@@ -29,7 +31,8 @@ export function describe(data, expected, { source, revision }) {
     if (row.lowState) reasons.push(`${place}: sustained low GPU state`);
     fields(row.timings, metrics);
     const { proof } = row;
-    fields(proof, ["sameGeometry", "sameCounts", "samePictures", "bytes", "views"]);
+    fields(proof, ["sameGeometry", "sameCounts", "samePictures", "bytes", "views", ...(dated ? ["pictureTime"] : [])]);
+    if (dated) check(proof.pictureTime === pictureTime);
     check([row.counts, proof.sameGeometry, proof.sameCounts, proof.samePictures].every((v) => typeof v === "boolean"));
     check(Number.isSafeInteger(proof.bytes) && proof.bytes > 0 && proof.bytes < 2e9);
     check(Array.isArray(proof.views) && proof.views.length === 2);

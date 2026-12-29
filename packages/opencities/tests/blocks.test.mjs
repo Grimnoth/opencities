@@ -34,6 +34,16 @@ test("a jagged row of houses gives a block with few corners", () => {
   assert.ok(out[0].length <= 6, `${out[0].length} corners`);
 });
 
+test("stacked sections share a wall only up to the next floor, even when the upper section comes first", () => {
+  const lower = [22, 0, 0, 0, 0, 0, "", "", 1, "w1", ...box(0, 0, 40).flat()];
+  const upper = [124, 20, 0, 0, 0, 0, "", "", 1, "w1", ...box(0, 0, 40, 20).flat()];
+  const { position, normal } = partGeometry([upper, lower], () => 0, () => 3).attributes;
+  const heights = (direction) => Array.from({ length: position.count }, (_, i) => i)
+    .filter((i) => normal.getZ(i) === direction).map((i) => position.getY(i)).sort((a, b) => a - b);
+  assert.deepEqual(heights(1), [3, 3, 13, 13, 13, 13, 65, 65]);
+  assert.deepEqual(heights(-1), [3, 3, 13, 13, 14, 14, 65, 65]);
+});
+
 test("raised roads and flat roofs store each corner once", () => {
   const road = deckGeometry([[8, 0, 0, 20, 200, 0, 20, 400, 40, 20]], "#666666", [""]);
   assert.equal(road.attributes.position.count, (road.index.count / 6) * 4);
