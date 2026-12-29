@@ -349,7 +349,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   // It begins here, while the map still loads.
   // Asked while the chip has nothing to do yet, so nobody waits for the answer.
   city.pictures.check(renderer);
-  if (data.hills) renderer.capabilities.getMaxAnisotropy();
+  renderer.capabilities.getMaxAnisotropy();
   const preparing = Promise.all([prepare(city.early), prepare(city.scene)]);
   /** The ground of this city, or of the one next to it. */
   const groundAt = (x: number, z: number) => next?.ground(x, z) ?? city.ground(x, z);

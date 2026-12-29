@@ -1,0 +1,13 @@
+{
+  "id": "w1433959973",
+  "name": "Long Beach International Gateway",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 157,
+      "source": "https://newgdbridge.com/about-the-bridge",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The page says 515 feet for both towers. The USGS laser scan CA_LosAngeles_1_B23 sees their tops 159 m above the sea."
+}

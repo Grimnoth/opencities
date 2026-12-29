@@ -1,0 +1,20 @@
+{
+  "id": "pittock-grounds",
+  "name": "Pittock Acres Park",
+  "building": "w130708133",
+  "by": "modeselektr",
+  "at": [
+    45.52521,
+    -122.716283
+  ],
+  "source": "https://www.openstreetmap.org/way/130708133",
+  "license": "ODbL-1.0",
+  "near": true,
+  "partly": true,
+  "open": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "Pittock garden and overlook from OpenStreetMap paths, 2019 Metro laser survey and mapped amenities. Paths follow the refined ground. Estimated widths, plantings, retaining edges, stairs, furnishings and colors. See SOURCES.md and site/scripts/art/portland-pittock-grounds.mjs.",
+  "corners": [956,-28,383,0,0,1,0,13,-1,0,0,1,0,-13,-8,0,13,0,2,0,10,-5,0,0,0,1,0,5,0,0,0,0,-13,-5,0,0,0,-1,0,5,0,0,-4,1,13,0,-1,0,4,2,0,-4,-1,-13,0,-1,0,4,2,0],
+  "faces": [["#293632","plain",0,1,3,0,3,2,1,0,2,1,2,3],["#34433a","plain",6,7,8,6,8,9,10,11,12,10,12,13,9,8,11,9,11,10,8,7,12,8,12,11,7,6,13,7,13,12,6,9,10,6,10,13,14,15,16,15,14,16,17,18,19,18,17,19],["#ddd4b6","plain",14,17,19,14,19,16]]
+}

@@ -12,6 +12,8 @@ export const TYPES = ["added", "buildings", "other"] as const;
 export type Type = (typeof TYPES)[number];
 /** What type a change is. A new place counts as one, also when it came with custom buildings. "other" is everything without a place of its own, such as the site, the engine or a city's streets. */
 export const typeOf = ({ did }: { did?: { added?: number } }): Type => (did ? (did.added ? "added" : "buildings") : "other");
+/** The changes that the page lists. The founder's work on the site itself would crowd out everyone else, so only their places and buildings are in it. Their certificates still work. */
+export const listed = <C extends { user: string; did?: { added?: number } }>(changes: C[], founder: string) => changes.filter((c) => typeOf(c) !== "other" || c.user.toLowerCase() !== founder);
 
 /** Writing without spaces between words, where a search may start anywhere. */
 const JOINED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;

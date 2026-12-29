@@ -1,0 +1,417 @@
+{
+  "id": "us/long-beach",
+  "name": "Long Beach",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "长滩",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Long Beach",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Long Beach",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "ロングビーチ",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Long Beach",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Long Beach",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Long Beach",
+      "region": "California"
+    },
+    "ko": {
+      "name": "롱비치",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "लंबे समुद्र तट",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Long Beach",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Лонг-Бич",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "חוף ארוך",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Long Beach",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "لونغ بيتش",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Long Beach",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Long Beach",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Long Beach",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Long Beach",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "ลองบีช",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.772,
+    -118.194
+  ],
+  "reach": 4500,
+  "population": 469450,
+  "populationSource": "https://www.openstreetmap.org/relation/112100",
+  "qualifies": "Long Beach has about 469,450 people.",
+  "osm": "relation/112100",
+  "wikidata": "Q16739",
+  "style": "long-beach",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 48289,
+    "drawn": 44200,
+    "recorded": 43349,
+    "floors": 17,
+    "guessed": 834,
+    "sections": 1212,
+    "bridges": 442,
+    "trees": 74968,
+    "mappedTrees": 178,
+    "canopy": 7507,
+    "measured": 43485,
+    "notMeasured": 715
+  },
+  "relief": 40,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      33.7532,
+      -118.19
+    ],
+    "facing": 25,
+    "distance": 620,
+    "rise": 0.17
+  },
+  "walk": { "at": [33.75729, -118.189177], "facing": 186 },
+  "landmarks": [
+    {"id":"w438331516","name":"Queen Mary","wikidata":"Q752939","names":{"zh":"玛丽女王号","es":"RMS Queen Mary","fr":"Queen Mary","ja":"クイーン・メリー","de":"Queen Mary","pt":"Queen Mary","it":"RMS Queen Mary","pl":"RMS Queen Mary","ru":"RMS Queen Mary","he":"קווין מרי","fi":"RMS Queen Mary","ar":"آر إم إس كوين ماري","id":"RMS Queen Mary","tr":"RMS Queen Mary","vi":"RMS Queen Mary","th":"อาร์เอ็มเอส ควีนแมรี"}},
+    {"id":"w1433959973","name":"Long Beach International Gateway","shape":[{"ends":[[33.763709,-118.224207],[33.765988,-118.218273]],"width":46,"low":56,"high":71},{"ends":[[33.764255,-118.222784],[33.764293,-118.222686]],"width":10,"low":0,"high":159},{"ends":[[33.765404,-118.219794],[33.765442,-118.219696]],"width":10,"low":0,"high":159}]},
+    {"id":"w687590204","name":"Aquarium of the Pacific","wikidata":"Q4782759","names":{"zh":"太平洋水族馆","es":"Acuario del Pacífico","fr":"Aquarium du Pacifique","de":"Aquarium of the Pacific","id":"Aquarium of the Pacific"}},
+    {"id":"w186985276","name":"Villa Riviera","wikidata":"Q7930479","names":{}},
+    {"id":"w440740756","name":"Long Beach Museum of Art","wikidata":"Q6672317","names":{"zh":"长滩艺术博物馆","fr":"Long Beach Museum of Art","de":"Long Beach Museum of Art","it":"Long Beach Museum of Art"}}
+  ],
+  "unfinished": [
+    {
+      "id": "w408790310",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790204",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441059063",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441208383",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408346754",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441460236",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790285",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408516787",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408515939",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790200",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441376917",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790595",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441376898",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408346584",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441225572",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w407441829",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790482",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790045",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441217373",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408346582",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790524",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408348414",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441065742",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408790626",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408516085",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408512128",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441301253",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408511677",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408512475",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w408513918",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441019331",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441460270",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441460128",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441032363",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441460130",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441462499",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441460150",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w407442161",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441005897",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w441011133",
+      "why": "Taken down. The laser scan of 2023 shows open ground here.",
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-28"
+    }
+  ],
+  "private": [
+    "w440270323",
+    "w440270897",
+    "w440271695",
+    "w441277567",
+    "w441286203",
+    "w441314490"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2023 laser scan"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2023 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

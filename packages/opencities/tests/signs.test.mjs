@@ -410,6 +410,29 @@ test("only one blade changes on a mixed corner and the same name reverts down th
   assert.equal(street(dubai, [25.21, 55.31], 0, 0).style, "generic");
 });
 
+test("local blades stop at city limits without moving crossings or changing the fallback color", () => {
+  for (const [id, name, lettering, font] of [
+    ["us/oakland", "Watts Street", ">Watts</text>", "SMS Overpass"],
+    ["us/redwood-city", "Jefferson Avenue", ">Jefferson Avenue</text>", "SMS Barlow Condensed"],
+    ["id/bandung", "Jalan Braga", ">JALAN BRAGA</text>", "SMS DINish"],
+  ]) {
+    const folder = new URL(`../../../places/${id}/`, import.meta.url);
+    const read = (f) => JSON.parse(readFileSync(new URL(`${f}.json`, folder)));
+    const place = signPlace(folder.pathname, read("place")), data = read("signs");
+    const index = data.names.findIndex(([s]) => s === name);
+    const inside = data.corners.find((c) => !c[6] && (c[2] === index || c[4] === index));
+    const outside = data.corners.find((c) => c[6]);
+    assert.ok(inside && outside);
+    assert.deepEqual(restyle(data, place), data);
+    assert.equal(data.green, id.startsWith("us/") ? true : undefined);
+    const { style } = street(data, inside, index, 0);
+    assert.equal(style, id.split("/")[1]);
+    assert.ok(toSVG(style, { name }).includes(lettering));
+    assert.equal(fontsFor(style, { name })[0].family, font);
+    assert.equal(street(data, outside, outside[2], 0).style, "generic");
+  }
+});
+
 test("Atlanta uses six numbers and green, while a plain corner outside Berlin uses seven and no green", () => {
   const atlanta = { id: "us/atlanta", center: [33.75, -84.39], reach: 1000 };
   const style = signStyle(atlanta), data = crossing(atlanta, { name: "Beacon Street" }, { name: "Park Street" });

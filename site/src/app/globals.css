@@ -26,6 +26,19 @@ h1, h2, .serif { font-family: var(--font-geist-serif-regular), serif; font-weigh
 @utility glass { background: rgb(10 10 10 / .74); color: #fff; border: 1px solid rgb(255 255 255 / .16); backdrop-filter: blur(16px) saturate(1.4);
   button&:hover, & button:hover { background: rgb(38 38 38 / .9); }
 }
+/* The name of a button that shows only an icon, beside it while someone points at it. Phones have no pointer, so nothing covers their map. */
+@layer components {
+  [data-tip] { position: relative; }
+  [data-tip]::after { content: attr(data-tip); position: absolute; z-index: 1; top: 50%; right: calc(100% + .5rem); translate: 0 -50%; padding: .375rem .625rem; border-radius: .375rem; background: rgb(10 10 10 / .9); color: #fff; font-size: 14px; line-height: 1.25rem; white-space: nowrap; pointer-events: none; visibility: hidden; }
+  [data-tip]:focus-visible::after { visibility: visible; }
+  @media (hover: hover) { [data-tip]:hover::after { visibility: visible; } }
+  /* While a list is open, no name covers its choices. */
+  .glass:has([role=group]) [data-tip]::after { visibility: hidden; }
+  /* These buttons move to the left edge in Arabic and Hebrew, so the name goes on their other side. */
+  .tips-end [data-tip]:dir(rtl)::after { right: auto; left: calc(100% + .5rem); }
+  /* While roaming on a small screen the buttons are in a row, so the name goes under them. */
+  @media (max-width: 1023px) { .tips-below [data-tip]::after { top: calc(100% + .5rem); right: 0; translate: none; } }
+}
 /* The page waits a moment for its language, so it never flashes English first. */
 html[data-wait] body { visibility: hidden; }
 /* Geist has no Chinese, Japanese, Korean, Hindi, Nepali, Thai, Hebrew or Arabic letters, and its serif has no Russian ones. */

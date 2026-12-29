@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { bring, slimOf } from "../scripts/bring.mjs";
 import { codeOf, fingerprintOf, keeperOf } from "../scripts/kept.mjs";
 import { sendMaps } from "../scripts/maps.mjs";
@@ -26,6 +26,36 @@ async function around(work) {
 test("only the largest kinds of map files are left out", () => {
   for (const f of ["places/fr/paris/scene.json", "places/fr/paris/trees.bin", "places/fr/paris/near.webp", "places/fr/paris/beyond-small.webp", "examples/bay/bridge/scene.json"]) assert.ok(isBig(f), f);
   for (const f of ["places/fr/paris/place.json", "places/fr/paris/preview-small.webp", "places/fr/paris/buildings/1.json", "places/fr/paris/models/a.bin", "site/public/drive/near.webp", "scene.json"]) assert.ok(!isBig(f), f);
+});
+
+test("the live site follows main, or release when asked, and never goes back", () => around(async ({ root, thin, put, first }) => {
+  const script = fileURLToPath(new URL("../scripts/slim.mjs", import.meta.url)), run = (...more) => execFileSync(process.execPath, [script, "--go", ...more], { cwd: thin, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  const live = () => JSON.parse(git(root, "show", "slim:slim.json")).commit, passed = (sha) => git(root, "branch", "-f", "release", sha);
+  passed(first);
+  const second = put({ "README.md": "second" }, "second"), third = put({ "README.md": "third" }, "third");
+  assert.match(run(), /Moved/);
+  assert.equal(live(), third, "without --release it is the newest main");
+  for (const older of [first, second]) { passed(older); assert.match(run("--release"), /stays where it is/); assert.equal(live(), third); }
+  passed(third);
+  assert.match(run("--release"), /already has/);
+  const fourth = put({ "README.md": "fourth" }, "fourth"), fifth = put({ "README.md": "fifth" }, "fifth"), before = git(root, "rev-parse", "slim");
+  passed(fourth);
+  assert.match(run("--release"), /Moved/);
+  assert.equal(live(), fourth, `${fifth} hasn't passed`);
+  assert.equal(git(root, "rev-parse", "slim^"), before);
+  git(root, "checkout", "-q", "-b", "other", first);
+  passed(put({ "README.md": "other" }, "other"));
+  assert.throws(() => run("--release"), /isn't on main/);
+  assert.equal(live(), fourth);
+}));
+
+test("exactly one job makes the slim copy, whatever the variables say", () => {
+  const read = (f) => readFileSync(new URL(`../../.github/workflows/${f}.yml`, import.meta.url), "utf8"), on = (rule, vars) => Function("vars", `return ${rule}`)(vars);
+  const own = /&& (vars\.SLIM == 'on' .*)\n/.exec(read("slim"))[1], after = /- if: (vars\..*)\n\s+run: node site\/scripts\/slim\.mjs --go --release\n/.exec(read("release"))[1];
+  for (const SLIM of ["on", "off", undefined]) for (const RELEASE of ["on", "off", undefined]) for (const SLIM_RELEASE of ["on", "off", undefined]) {
+    const vars = { SLIM, RELEASE, SLIM_RELEASE }, gated = RELEASE === "on" && SLIM_RELEASE === "on";
+    assert.deepEqual([on(own, vars), on(after, vars)], SLIM === "on" ? [!gated, gated] : [false, false], JSON.stringify(vars));
+  }
 });
 
 test("the slim copy holds everything else, says what is missing, and never downloads a map", () => around(async ({ root, thin, copy, put, first, checkout }) => {

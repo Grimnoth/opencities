@@ -21,6 +21,7 @@ const cityPlates = new Set([
   "beverly-hills", "santa-fe", "savannah", "toronto", "montreal", "vancouver", "mexico-city", "havana", "san-juan",
   "singapore", "bangkok", "taipei", "shanghai", "beijing", "macau", "mumbai", "jerusalem", "buenos-aires", "rio-de-janeiro",
   "sydney", "wellington", "cape-town", "warsaw", "osaka", "seoul", "sao-paulo", "ottawa", "calgary", "brasilia",
+  "oakland", "redwood-city", "bandung",
 ]);
 
 export function signPlace(folder, place) {

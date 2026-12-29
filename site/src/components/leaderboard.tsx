@@ -112,7 +112,7 @@ export function Leaderboard({ changes, leaders, places: listed }: { changes: Cha
           <div ref={box} className="absolute inset-0 isolate overflow-hidden bg-[#03070c] select-none" dir="ltr" />
           <p className="pointer-events-none absolute start-4 top-3 text-xl font-medium tabular-nums [text-shadow:0_1px_8px_#03070c] min-[900px]:start-6 min-[900px]:top-5">{count("leaders.places", shown)}</p>
           {/* The same two buttons as over a city. */}
-          {ready && <div className="glass absolute end-3 top-3 grid rounded-lg">
+          {ready && <div className="tips-end glass absolute end-3 top-3 grid rounded-lg">
             <Tool name={t("tool.in")} d="M12 5v14M5 12h14" onClick={() => globe.current?.zoom(0.7)} />
             <Tool name={t("tool.out")} d="M5 12h14" onClick={() => globe.current?.zoom(1.4)} />
           </div>}

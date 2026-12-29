@@ -1,0 +1,14 @@
+{
+  "about": "Johannesburg: buff and brown face brick, cream plaster and gray concrete towers, red clay tiles on the houses, all under a forest of planted trees, on red earth that dries to straw in winter.",
+  "walls": ["#b99a78", "#d9cdb8", "#a57358", "#b8b2a6", "#e2dacb", "#8f7259", "#c9b392"],
+  "roofs": ["#a19c94", "#8b8782", "#b9b3a8"],
+  "ground": "#a08d76",
+  "road": "#636366",
+  "green": "#6b7d45",
+  "tiles": ["#9a5a44", "#a8664c", "#7d5344", "#6e6a66", "#8a5f4c"],
+  "wild": "#9a8f5e",
+  "glass": 0.5,
+  "rock": "#9b8269",
+  "photo": 0.35,
+  "clear": 30000
+}

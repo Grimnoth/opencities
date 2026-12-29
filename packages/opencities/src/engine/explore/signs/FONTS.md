@@ -9,6 +9,10 @@ Condensed otherwise. Bengali, Chinese and Japanese
 street lettering uses device fonts. Seoul prefers local Seoul Namsan and other
 Korean plates prefer local Hangil, with Gothic A1 for Hangul when unavailable.
 
+Oakland, Redwood City and Bandung use the [a884461 layouts](https://github.com/andyszy/sheetmetalsigns/tree/a88446177fbd2036d17bba072ed59fdc7e84c9c9/src)
+with the existing Overpass, Barlow Condensed and DINish faces respectively.
+Bandung's mapped names have no Sundanese line; no translation is inferred.
+
 | Family / weight | Version | Source | License | Reserved font name | Changes | Size |
 | --- | --- | --- | --- | --- | --- | ---: |
 | Archivo Narrow 700 | Version 3.002 | [@fontsource/archivo-narrow 5.3.1](https://www.npmjs.com/package/@fontsource/archivo-narrow/v/5.3.1) | [OFL 1.1](fonts/archivo-narrow-OFL.txt) | None | latin, unchanged | 11,776 |

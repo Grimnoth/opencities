@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { answerIn, answerOnce, askClaude, cardIn, filesOf, kindOf, MODELS, plain, readGitHub, resultOf, rulesFor, shorter, textOf, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
+import { answerIn, answerOnce, askClaude, cardIn, filesOf, kindOf, MODELS, orderOf, plain, readGitHub, resultOf, rulesFor, schemaFor, setLabel, shorter, textOf, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
 
 const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url), "utf8");
 test("each kind gets its own rules", () => {
@@ -84,7 +84,9 @@ test("without decision cards, Claude is asked exactly what it was asked before",
   const [without, withCard] = [await askClaude("app", "R", "T"), await askClaude("app", "R", "T", true)], schemaOf = (asked) => asked.output_config.format.schema;
   if (before === undefined) delete process.env.ANTHROPIC_SDK; else process.env.ANTHROPIC_SDK = before;
   rmSync(folder, { recursive: true });
-  assert.deepEqual(schemaOf(without).properties, rest);
+  const { order, ...before_ } = schemaOf(without).properties;
+  assert.deepEqual(before_, rest);
+  assert.ok(order);
   assert.equal(Object.keys(schemaOf(withCard).properties).at(-1), "card", "it comes after the verdict");
   assert.deepEqual({ ...withCard, output_config: null }, { ...without, output_config: null }, "nothing else differs");
 });
@@ -127,6 +129,33 @@ test("a whole review counts, also when the card after it was cut off or is broke
     rmSync(folder, { recursive: true });
   }
   assert.equal(cardIn(review, { unread: [], sha: "a".repeat(40), review: "r1", number: 7 }), "", "and then there is no card");
+});
+test("only a change to the whole site gets a turn, after the verdict", () => {
+  for (const kind of ["small", "city"]) for (const card of [false, true]) {
+    assert.ok(!schemaFor(kind, card).properties.order);
+    assert.doesNotMatch(rulesFor(kind, read(".github/claude-review.md"), card), /KPI/);
+    assert.deepEqual(orderOf({ verdict: "pass", order: { turn: "first", why: "x" } }, kind), { label: null, line: null });
+  }
+  assert.match(rulesFor("app", read(".github/claude-review.md")), /never a finding/);
+  assert.deepEqual(Object.keys(schemaFor("app", true).properties), ["findings", "summary", "verdict", "order", "headline", "card"]);
+  assert.deepEqual(schemaFor("app", true).required, ["findings", "summary", "verdict", "order", "card"]);
+  const labelOf = (turn, verdict = "pass") => orderOf({ verdict, order: { turn, why: "x" } }, "app").label;
+  assert.deepEqual(["first", "normal", "later", "skip", "now"].map((t) => labelOf(t)), ["goes-first", null, "goes-later", null, null]);
+  assert.equal(labelOf("first", "stop"), null, "what it stopped waits for its contributor");
+  assert.equal(orderOf({ verdict: "pass" }, "app").line, null, "an answer without a turn still counts");
+  assert.equal(orderOf({ verdict: "pass", order: { turn: "later", why: "Ask @bob\n# <b>" } }, "app").line, "**Order of review:** later. Ask @\u200bbob # &lt;b&gt;");
+  // The turn never changes the review, and a review that is cut off inside it still counts.
+  const review = { findings: [], summary: "x", verdict: "stop" }, text = JSON.stringify({ ...review, order: { turn: "first", why: "x" }, card: CARD });
+  assert.deepEqual(resultOf(JSON.parse(text), []), resultOf(review, []));
+  assert.deepEqual(answerIn(text.slice(0, text.indexOf('"why"'))), review);
+});
+test("a pull request has one label for its turn at most, and a label that fails stops nothing", async () => {
+  const asked = async (label, has, fail) => { const said = []; await setLabel(label, has, async (path, ...more) => { said.push([path, ...more].join(" ")); if (fail) throw new Error("403"); }, 7); return said; };
+  const add = "issues/7/labels -X POST -f labels[]=goes-first", remove = "issues/7/labels/goes-later -X DELETE";
+  assert.deepEqual(await asked("goes-first", ["hold", "goes-later"]), [add, remove]);
+  assert.deepEqual(await asked("goes-first", ["goes-first"]), []);
+  assert.deepEqual(await asked(null, ["hold", "goes-later"]), [remove]);
+  assert.deepEqual(await asked("goes-first", ["goes-later"], true), [add, remove]);
 });
 test("only printing a card needs a number, and never takes the place of a review that waits", () => {
   assert.match(read(".github/workflows/claude-review.yml"), /\n  group: claude-review-\$\{\{ inputs\.card && 'card-' \|\| '' \}\}\$\{\{ inputs\.number \|\| 'new' \}\}\n/);

@@ -1,0 +1,35 @@
+{
+  "id": "w408512574",
+  "name": "Refinery structure",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/408512574"
+  ],
+  "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan CA_LosAngeles_1_B23, whose highest point here is 42.4 m above the ground around it. The pipes and platforms between the parts are drawn as solid.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.7948441,
+          -118.2347628
+        ],
+        [
+          33.7948441,
+          -118.2347195
+        ],
+        [
+          33.7947722,
+          -118.2347195
+        ],
+        [
+          33.7947722,
+          -118.2347628
+        ]
+      ],
+      "top": 41.5,
+      "windows": "none",
+      "wall": "#b9b7b0"
+    }
+  ]
+}

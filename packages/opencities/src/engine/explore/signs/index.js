@@ -15,9 +15,11 @@ import { japan } from './japan.js';
 import { neighbourhoods } from './neighbourhoods.js';
 import { dimensions, needed, paint, svg } from './drawing.js';
 import { load } from './fonts.js';
+import { bandung, oakland, redwoodCity } from './cityPlates.js';
 export { abbreviate, styleFor } from './names.js';
 export { transitFont, loadTransitFonts } from './transit.js';
 const styles = {
+    bandung, oakland, 'redwood-city': redwoodCity,
     'san-francisco': sanFrancisco, 'new-york': newYork, 'new-york-historic': newYorkHistoric, 'los-angeles': losAngeles,
     london, 'new-orleans': newOrleans, korea, paris, berlin, tokyo, 'hong-kong': hongKong,
     'north-andover': northAndover, melrose, 'massachusetts-red': massachusettsRed,

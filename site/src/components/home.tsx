@@ -2,10 +2,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { type CityView, type Landmark, mountCity, type Options, type Picked, type Region, type ShopCard, type Shown, type Time } from "opencities/engine";
-import { Music } from "./music";
 import { NearButton, type OnNear, remember } from "./near";
 import { Weekly } from "./weekly";
-import { track } from "@/lib/analytics";
+import { track, versionOf } from "@/lib/analytics";
 import { fullName, type Listed, where } from "@/lib/brand";
 import { HERE } from "@/lib/early";
 import { Divider, WIDTH } from "./divider";
@@ -240,6 +239,9 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   // It starts folded on a phone. Until this runs, the classes below decide by the width, so nothing jumps.
   useEffect(() => setFolded((f) => f ?? !beside()), []);
   const [burst, setBurst] = useState<Burst | null>(null), [cheer, setCheer] = useState<{ text: string; half: boolean; next?: Landmark } | null>(null), [party, setParty] = useState<{ id: string; fresh: boolean } | null>(null);
+  const pointing = guide === "roam" && panel === "home" && !walk && !away && state === "ready" && !party;
+  // The first A/B test has two identical versions, to check that visitors are split and counted right. So the answer changes nothing.
+  useEffect(() => { if (pointing) void versionOf("two-identical-versions"); }, [pointing]);
   aimNow.current = aim;
   const pin = useCallback((c: CityView, to: string | null) => { const stops = c.place.landmarks ?? []; c.tour(stops.map((s) => ({ ...s, name: landmarkIn(s, language) })), seenOf(progress.read(), c.place.id, stops), to); }, [language]);
   const pinNow = useRef(pin);
@@ -517,12 +519,12 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           <FreeHint show={guide === "free" && walk === "walk" && !worn && (wide || !reading)} onDone={() => setGuide(null)} />
           {cheer && walk === "walk" && <Cheer {...cheer} next={reading ? undefined : cheer.next} onNext={lead} />}
           </div>
-          <div hidden={photo} className={`absolute top-3 right-3 glass grid rounded-lg [&[hidden]]:hidden ${walk === "walk" ? `z-30 max-lg:flex max-lg:max-w-[calc(100%-6.5rem)] max-lg:flex-wrap ${folded === false ? "max-lg:[&_button.size-11]:w-[min(2.75rem,calc((100vw-6.75rem)/7))]" : ""}` : `z-30 ${folded === false ? "short:grid-cols-2" : ""}`}`}>
-            {/* It stays in the corner, so folding and opening happen in the same spot. On a phone, all seven buttons share one row. */}
-            <button onClick={() => setFolded(!folded)} aria-expanded={!folded} aria-controls="map-tools" aria-label={t(folded ? "tool.show" : "tool.hide")} title={t(folded ? "tool.show" : "tool.hide")} className={`grid size-11 place-items-center ${walk === "walk" ? "max-lg:order-last" : folded === false ? "short:col-start-2 short:row-start-1" : ""}`}>
+          <div hidden={photo} onMouseDown={(e) => e.preventDefault()} className={`absolute top-3 right-3 glass grid rounded-lg [&[hidden]]:hidden ${walk === "walk" ? `tips-below z-30 max-lg:flex max-lg:max-w-[calc(100%-6.5rem)] max-lg:flex-wrap ${folded === false ? "max-lg:[&_button.size-11]:w-[min(2.75rem,calc((100vw-6.75rem)/6))]" : ""}` : `z-30 ${folded === false ? "short:grid-cols-2" : ""}`}`}>
+            {/* It stays in the corner, so folding and opening happen in the same spot. On a phone, all six buttons share one row. */}
+            <button onClick={() => setFolded(!folded)} aria-expanded={!folded} aria-controls="map-tools" aria-label={t(folded ? "tool.show" : "tool.hide")} data-tip={t(folded ? "tool.show" : "tool.hide")} className={`grid size-11 place-items-center ${walk === "walk" ? "max-lg:order-last" : folded === false ? "short:col-start-2 short:row-start-1" : ""}`}>
               <svg className={folded === false && walk === "walk" ? "max-lg:rotate-90" : ""} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{folded !== false && <path className={folded === null ? "lg:hidden" : ""} d="M4 7h9M19 7h1M4 17h1M11 17h9M13 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0" />}{!folded && <path className={folded === null ? "max-lg:hidden" : ""} d="M5 15l7-7 7 7" />}</svg>
             </button>
-            {/* Hidden rather than removed, so the music plays on. */}
+            {/* Hidden rather than removed, so the place for the VR button stays. */}
             <div id="map-tools" className={folded === null ? "contents max-lg:hidden" : folded ? "hidden" : "contents"}>
             <Tool name={t(full ? "tool.leave" : "tool.full")} d={full ? "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" : "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"} onClick={() => fill(!full)} />
             {walk !== "walk" && <>
@@ -530,7 +532,6 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
             <Tool name={t("tool.out")} d="M5 12h14" onClick={() => city.current?.zoom(1.4)} />
             </>}
             {!walk && !world && state === "ready" && <Tool name={t("walk.view.photo")} d={CAMERA} onClick={() => { setFound(null); city.current?.select(null); setPhoto(true); }} />}
-            <Music place={id} below={walk === "walk"} />
             <TimeOfDay time={time} onChange={pass} below={walk === "walk"} />
             <Weather sky={sky} onChange={change} below={walk === "walk"} blossoms={place.blossoms && { days: place.blossoms, on: bloom, onChange: flower }} />
             {headset.ready && !walk && !world && state === "ready" && <Tool name={t("walk.vr")} d={VR} onClick={() => { setIntoVr(true); setWalk("pick"); }} />}
@@ -539,7 +540,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           </div>
         </div>
       </div>
-      <Spot show={guide === "roam" && panel === "home" && !walk && !away && state === "ready" && !party} target={roam} onSkip={() => setGuide(null)} onAway={() => setGuide("wait")} />
+      <Spot show={pointing} target={roam} onSkip={() => setGuide(null)} onAway={() => setGuide("wait")} />
       {burst && <Confetti burst={burst} />}
       {party && <Celebrate place={places.find((p) => p.id === party.id) ?? place} party={party.fresh} onClose={() => setParty(null)} onExplore={() => { setParty(null); show("explore"); }} />}
       {exploring && <Explore places={places} current={place} here={here} onFind={visit} onPick={go} onNear={near} onAdd={add} onClose={close} />}

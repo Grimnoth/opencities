@@ -16,7 +16,7 @@ They help you decide what to add, and help us decide what to merge. The most imp
 5. **Simplicity.** The change doesn't overwhelm the screen.
 6. **Delight.** Once the first five are met, make it as delightful as the available sources allow: for developers, and for players who just want to enjoy the place, above all when they explore it as an avatar.
 
-**Please don't add any music.** The site has its own.
+**Please don't add any music.** The site has none.
 
 ## What happens to your pull request
 
@@ -29,6 +29,15 @@ They help you decide what to add, and help us decide what to merge. The most imp
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
 
 **Open as many city and building pull requests as you like.** Of app-level ones we review at most 2 per person per day, so everyone gets a turn, and the rest wait for the next day. App-level means that it changes the viewer, the site or other code that every city uses, also when it comes with a city.
+
+**In an app-level pull request, say which of our five KPIs it moves,** and how, in one line of the description. We use it to [decide what to review first](docs/reviewing.md#the-order-of-app-level-pull-requests), never whether to merge it. Cities, buildings and changes to how the map itself looks or works don't need it.
+
+- **Contributor acquisition:** more people add something for the first time
+- **Contributor retention and satisfaction:** they come back, and enjoy it
+- **Developer acquisition:** more developers start to build with OpenCities
+- **Developer retention and satisfaction:** they keep building with it, and it works well for them
+- **Speed, stability and scalability:** the site stays fast and dependable, and can grow. Big migrations that help it grow count too
+- **None of them?** Say that it is other maintenance. That is welcome too
 
 ## Good first contributions
 

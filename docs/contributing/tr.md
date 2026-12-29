@@ -14,7 +14,7 @@ En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https:
 5. **Sadelik.** Değişiklik ekranı boğmaz.
 6. **Keyif.** İlk beşi sağlandığında, eldeki kaynakların izin verdiği kadar keyifli yap: hem geliştiriciler için hem de sadece yerin tadını çıkarmak isteyen oyuncular için, özellikle avatarla gezerken.
 
-**Lütfen müzik ekleme.** Sitenin kendi müziği var.
+**Lütfen müzik ekleme.** Sitede müzik yok.
 
 ## Pull request'ine ne olur
 
@@ -23,6 +23,8 @@ En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https:
 3. Birleştirildikten sonra değişikliğin opencities.dev'de yayımlanır ve GitHub kullanıcı adın katkıda bulunanlar sayfasına eklenir.
 
 **İstediğin kadar şehir ve bina pull requesti açabilirsin.** Tüm uygulamayla ilgili olanlardan kişi başına günde en fazla 2 tanesini inceliyoruz, kalanlar ertesi günü bekler. Görüntüleyiciyi, siteyi veya bütün şehirlerin kullandığı başka bir kodu değiştiren her şey, bir şehirle birlikte gelse bile tüm uygulama sayılır.
+
+**Değişiklik uygulamanın tamamıyla ilgiliyse, beş göstergemizden hangisini iyileştirdiğini tek satırda yazın:** yeni katkıcılar, memnun kalıp geri dönen katkıcılar, yeni geliştiriciler, memnun kalıp devam eden geliştiriciler ya da büyük geçişler dahil hız, kararlılık ve ölçeklenebilirlik. Hiçbiri değilse başka bir bakım olduğunu yazın. Bu yalnızca neyi önce inceleyeceğimizi belirler. Şehirler, binalar ve haritanın görünümü için gerekmez.
 
 ## İyi ilk katkılar
 

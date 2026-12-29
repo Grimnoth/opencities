@@ -21,7 +21,7 @@ The plain sign, the low signs on two legs and the 110 m viewing distance are ada
 
 ## Not included: the music
 
-The background music on opencities.dev is not in this repository and is not covered by the MIT License or the ODbL. It was made with ElevenLabs Music through Higgsfield for the site only. Please don't copy or reuse it.
+The background music that opencities.dev had until December 2026 is not in this repository and is not covered by the MIT License or the ODbL. It was made with ElevenLabs Music through Higgsfield for the site only. Please don't copy or reuse it.
 
 ## Sources under other terms
 

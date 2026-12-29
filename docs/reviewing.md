@@ -101,7 +101,7 @@ The order matters: when two of them pull against each other, the higher one wins
 - **Ben, Boxuan, Rafael, AnushkCoder, szewong and derlewis take cities and parks, and the few buildings that still need a person** (William, December 27, 2026): one that Claude isn't sure about, or one with a detailed 3D model. All other buildings [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else.
 - **Never merge your own.** Ask one of the others. Only Andy and William may.
-- **First-time contributors go first.** Where you can, take a pull request from somebody with nothing merged yet before the others. This changes only the order: every rule on this page still applies.
+- **First-time contributors go first.** Where you can, take a pull request from somebody with nothing merged yet before the others. This changes only the order: every rule on this page still applies. Among app-level ones, [Claude's order](#the-order-of-app-level-pull-requests) comes after this.
 - **There is no limit for cities and buildings** (William, December 27, 2026). **Review at most 2 app-level changes a day from one contributor,** counting what all of us reviewed, merged or not, so everyone gets a turn.
   - **City:** a new place, or a change to a whole place, such as its streets.
   - **Building:** only buildings, landmark models or businesses in a place that is already live.
@@ -265,9 +265,9 @@ A merge train joins every small change that is ready and everything that a maint
 
 - **When `main` moves during the checks,** the same pull requests join the new `main` and still land, if they fit and every rule still holds (Andy, December 28, 2026). That exact mix is then checked on `main` afterwards, not before, just as when the job merged without trains. A bad mix could be live until somebody fixes it. When one of the train's files changed on `main` too, or would come out differently than it was checked, nothing lands, and the next train checks the two edits together
 - **While the checks on `main` fail,** no train leaves or lands. The newest clear answer counts, because the newest commit is usually still being checked. Only one train may go then: the pull request that takes back the merge blamed for this very failure, alone, and only while `TAKE_BACK` is `on`. Switching it off also stops one that is already open. It is checked like any train, and asked again right before the push. The App in `TAKE_BACK_APP` opened it, by GitHub's own record of the author. The checks of `main` are read again, and they still blame the merge that it takes back, for the same failed check and the same attempt of it. It is still the one commit that undoes that merge and nothing else. It lands only on the very version of `main` it was checked on, so if `main` moved, the next train checks it again. Only what these checks let through in the same try may land while `main` fails, never what a pull request's own text says, because anybody can edit that. Last of all, right before the push, the failed check is read once more: it must still be the same attempt, finished and failed. The pull request must still have the head that was checked, and the newest clear answer of the checks on `main` must still fail, because a newer version may have passed meanwhile. Fewer than two others may have landed within a day, counted by when they landed, or still be open. The list of checks on `main` is read last, after `main` and its pushes, and the answer comes from it alone. In that same last list, the failed check must still be the first failure after the newest version of `main` that passed, in the order of `main` and at the same attempt. Every push since that pass needs a finished, failed check. So a rerun started meanwhile, or a newer version that passed, stops it even when a later version fails too. Every other train needs that answer to pass. If anything is unclear, nothing lands
-- **The next train leaves at least 2 minutes after the last one landed,** which is the owner's limit from above. Its checks then take about 10 to 15 minutes, so expect at most about four an hour. A direct merge doesn't start the wait again. The repository variable `TRAIN_MINUTES` holds the 2. Without it the wait is an hour, and `0` means no wait. Set it to `0` once the live site follows a release branch, because then landing no longer builds the site
+- **The next train leaves at least 2 minutes after the last one landed,** which is the owner's limit from above. Its checks then take about 10 to 15 minutes, so expect at most about four an hour. A direct merge doesn't start the wait again. The repository variable `TRAIN_MINUTES` holds the 2. Without it the wait is an hour, and `0` means no wait. Where the live site follows `release`, most landings still build the site once their checks pass, so keep the wait
 - **When a train fails,** the others go on together, and the failed one is tried again by halves. Only one that fails alone twice within a day stays out, until it has a new commit or that day is over. A check that stopped or gave no answer never counts against anyone. When `main` itself breaks twice in a day before its own checks say so, a good one can stay out by mistake until that day is over
-- **A pull request stays open until its train lands.** Then GitHub shows all of them as merged at about the same moment, and they are live a few minutes later. One that didn't make it stays open
+- **A pull request stays open until its train lands.** Then GitHub shows all of them as merged at about the same moment, and they are live a few minutes later, or once the checks on `main` pass if the live site [follows `release`](#the-release-branch). One that didn't make it stays open
 - **One that conflicts** stays out of this train, and the others go on
 - **A train never changes `.github/`, and never adds a symbolic link,** also not one that a person cleared. A person merges that. What a cleared one changes, and so who may clear it, comes from git, which lists every file and where a renamed one was
 - **Every landed pull request gets a comment** that says a train landed it, and the label `merged-by-itself`. The rules above for changes that were taken back stay the same
@@ -295,11 +295,11 @@ First `npm run review -- 31 --train` prepares everything to read, as the usual r
 
 ## The release branch
 
-`release` is the newest version of `main` whose checks passed: its "last known good" version. Everything lands on `main`, and a job moves `release` forward after the checks. [Chromium](https://chromium.googlesource.com/infra/infra/+/main/infra/services/lkgr_finder/__main__.py) keeps such a branch, and [Mozilla](https://wiki.mozilla.org/Tree_Rules) and [Google](https://abseil.io/resources/swe-book/html/ch23.html) work in a similar way. **The live site doesn't follow it yet,** so for now it changes nothing for visitors.
+`release` is the newest version of `main` whose checks passed: its "last known good" version. Everything lands on `main`, and a job moves `release` forward after the checks. [Chromium](https://chromium.googlesource.com/infra/infra/+/main/infra/services/lkgr_finder/__main__.py) keeps such a branch, and [Mozilla](https://wiki.mozilla.org/Tree_Rules) and [Google](https://abseil.io/resources/swe-book/html/ch23.html) work in a similar way. **The live site follows it only while the repository variable `SLIM_RELEASE` is `on`.** Otherwise it follows the newest `main`, passed or not.
 
 - **It runs while the repository variable `RELEASE` is `on`.** Otherwise it only says in the summary of its run what it would do. `site/scripts/release.mjs` has the rules, and `node site/scripts/release.mjs` shows the same on your computer
 - **It only goes forward,** to a version that is on `main` and whose own checks there passed. A check that was stopped or gave no answer isn't a pass. Never push to `release` by hand
-- **It builds nothing yet.** Vercel builds the live site from `slim`, a small copy of the newest `main`, and would build it again for every move of `release`. So `site/vercel.json` turns builds of `release` off until the live site follows it. To make it move less often, set the repository variable `RELEASE_MINUTES` to the least number of minutes between two moves. With it set, nothing moves until GitHub's list of pushes shows the last move. Without it, or with `0`, nothing waits
+- **Vercel never builds `release` itself.** It builds `slim`, a small copy, and `site/vercel.json` turns builds of `release` off. With `SLIM_RELEASE` on, the same job copies `release` to `slim` after moving it. [How to switch that on, and back](shared-map.md#publish-only-versions-that-passed). To make it move less often, set the repository variable `RELEASE_MINUTES` to the least number of minutes between two moves. With it set, nothing moves until GitHub's list of pushes shows the last move. Without it, or with `0`, nothing waits
 - **When a version fails,** `release` stays where it is until a newer one passes. If nothing passes for an hour, the job opens an issue that names the first version that failed. Fix or revert that one on `main`, unless the job [does it by itself](#when-a-change-breaks-main). The issue closes by itself once `release` has moved. A check that somebody stopped blames no version: start it again
 - **Speed is only advice for now.** The summary says what the benchmark machine measured, and whether it would have held the version back
 
@@ -349,6 +349,7 @@ Every ten minutes and whenever `main` changes, a job on GitHub lets Claude read 
 - **When it stops a city or a building, you don't need to look at it.** Claude's comment tells the contributor what to change, and the pull request comes off your list, unless you started on it or claimed it. It comes back when a new version passes, when Claude isn't sure, or when the contributor answers that Claude is wrong. It is never closed for this
 - **When it passes or isn't sure, it is a second pair of eyes.** You still review it, and you decide. When Claude is wrong, say so in a comment and go on
 - **It reads text only,** so it never replaces a look at the map
+- **It also says which app-level pull requests go first.** See [the order of app-level pull requests](#the-order-of-app-level-pull-requests)
 - **It can write a decision card too,** for pull requests that a person decides about, while the repository variable `DECISION_CARDS` is `on`. The card is marked as Claude's on `/dev/decisions` and changes nothing about the check or what may merge. See [decision-cards.md](decision-cards.md#cards-by-claude)
 - **To run it again,** open "Claude review" under Actions and type the number
 - **When it can't answer,** nothing breaks: the pull request waits for a person
@@ -451,11 +452,27 @@ GitHub answers about 5,000 requests an hour for each account, and fewer when man
 - **When GitHub refuses,** do something else for 10 minutes. Don't try again in a loop. `gh api rate_limit` shows what is left and costs nothing
 - **A script that waits for something** asks at most once every 30 seconds, and stops after a set time
 
+## The order of app-level pull requests
+
+An app-level pull request says which of [our five KPIs](../CONTRIBUTING.md#what-happens-to-your-pull-request) it moves, or that it is other maintenance. Claude checks that against the change, puts a label on it and gives the reason in its comment. Take them in this order, the oldest first in each group:
+
+| Label | What it is |
+| --- | --- |
+| `goes-first` | It clearly moves a KPI, repairs something that is broken for people now, or closes a security or privacy gap |
+| No label | Other maintenance, and everything that Claude hasn't read yet |
+| `goes-later` | It moves the KPIs only in passing or not at all, or has many problems or risks. A big migration isn't a risk only because it is big. A repair, security or privacy never lands here |
+
+- **First-time contributors still go first,** whatever the label. Among several of them, the label decides
+- **It changes only the order.** The check `claude-review`, what may merge and the limit of 2 a day stay as they are. A missing or wrong claim never stops a pull request, and naming more KPIs doesn't help, because the change itself decides
+- **Cities, buildings and changes to how the map itself looks or works** get no label. Andy takes the look of the map, as before
+- **To see them:** `gh pr list -R william-wei-zhu/opencities --label goes-first`
+- **When Claude is wrong,** change the label. It stays until Claude reads a new version
+
 ## The order of work
 
 The checks themselves are under "Our six principles".
 
-1. **Pick one.** First-time contributors first, then the oldest open pull request: `gh pr list --state open --json number,title,createdAt --jq 'sort_by(.createdAt)'`
+1. **Pick one.** First-time contributors first, then [Claude's order](#the-order-of-app-level-pull-requests) for app-level ones, then the oldest open pull request: `gh pr list --state open --json number,title,createdAt --jq 'sort_by(.createdAt)'`
 2. **Read before you run.** Read the description, and every change outside `places/`. See what changed in the rules since the branch started: `git fetch upstream main && git diff $(git merge-base upstream/main <branch>) upstream/main -- AGENTS.md BUILDING.md`
 3. **Merge `main` into it, in a separate worktree.** Fix conflicts by keeping both sides' intent. Run `npm ci` in the worktree, because a link to another folder's `node_modules` tests that folder's code instead
 4. **Run the checks and look at the pictures.** Bring it up to today's rules where `npm run check` fails. Its warnings and ideas can wait

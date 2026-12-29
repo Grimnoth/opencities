@@ -1,0 +1,200 @@
+{
+  "id": "za/johannesburg",
+  "name": "Johannesburg",
+  "region": "Gauteng",
+  "country": "South Africa",
+  "names": {
+    "zh": {
+      "name": "约翰内斯堡",
+      "region": "Gauteng"
+    },
+    "es": {
+      "name": "Johannesburgo",
+      "region": "Gauteng"
+    },
+    "fr": {
+      "name": "Johannesbourg",
+      "region": "Gauteng"
+    },
+    "ja": {
+      "name": "ヨハネスブルグ",
+      "region": "ハウテン州"
+    },
+    "de": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "pt": {
+      "name": "Joanesburgo",
+      "region": "Gautengue"
+    },
+    "it": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "ko": {
+      "name": "요하네스버그",
+      "region": "Gauteng"
+    },
+    "hi": {
+      "name": "जोहान्सबर्ग",
+      "region": "Gauteng"
+    },
+    "pl": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "ru": {
+      "name": "Йоханнесбург",
+      "region": "Гаутенг"
+    },
+    "he": {
+      "name": "יוהנסבורג",
+      "region": "Gauteng"
+    },
+    "fi": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "ar": {
+      "name": "جوهانسبرغ",
+      "region": "غاوتينج"
+    },
+    "id": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "tr": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "vi": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "ne": {
+      "name": "Johannesburg",
+      "region": "Gauteng"
+    },
+    "th": {
+      "name": "โจฮันเนสเบิร์ก",
+      "region": "Gauteng"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -26.1905,
+    28.0455
+  ],
+  "reach": 5000,
+  "population": 4434827,
+  "populationSource": "https://www.openstreetmap.org/node/261833893",
+  "qualifies": "Johannesburg has about 4,434,827 people.",
+  "osm": "node/261833893",
+  "wikidata": "Q34647",
+  "style": "johannesburg",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": null,
+  "photoSpots": {
+    "near": [
+      -26.17808,
+      28.03922
+    ],
+    "mid": [
+      -26.204,
+      28.044
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 30622,
+    "drawn": 44200,
+    "recorded": 39354,
+    "floors": 575,
+    "guessed": 4271,
+    "sections": 2178,
+    "bridges": 581,
+    "trees": 61388,
+    "mappedTrees": 1388,
+    "canopy": 282554
+  },
+  "relief": 179,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      -26.17782,
+      28.03902
+    ],
+    "facing": 140,
+    "distance": 185,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      -26.17862,
+      28.03975
+    ],
+    "facing": 325,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"w759354705","name":"Ponte City","wikidata":"Q1812844","names":{"zh":"庞特城市公寓","es":"Ponte City Apartments","fr":"Tour Ponte City","ja":"ポンテシティアパート","de":"Ponte City","pt":"Ponte City Apartments","it":"Ponte City Apartments","ko":"폰테시티 아파트","pl":"Ponte City Apartments","ru":"Ponte City Apartments","he":"מגדל פונטה","ar":"بونتي سيتي","th":"พอนทีซิตี"}},
+    {"id":"w470541381","name":"Johannesburg South Africa Temple","wikidata":"Q3845280","names":{"zh":"南非約翰內斯堡聖殿","es":"Templo de Johannesburgo","fr":"Temple mormon de Johannesbourg","pt":"Templo de Joanesburgo"}},
+    {"id":"w144031920","name":"Constitutional Court","names":{"zh":"南非憲法法院","es":"Tribunal Constitucional de Sudáfrica","fr":"Cour constitutionnelle d'Afrique du Sud","ja":"憲法裁判所","de":"Verfassungsgericht der Republik Südafrika","pt":"Corte Constitucional da África do Sul","it":"Corte costituzionale del Sudafrica","ru":"Конституционный суд Южноафриканской Республики","he":"בית  המשפט החוקתי של דרום אפריקה","id":"Mahkamah Konstitusi Afrika Selatan"}},
+    {"id":"w763928228","name":"Nelson Mandela Bridge","wikidata":"Q10991765","shape":[{"ends":[[-26.195479,28.033845],[-26.197936,28.03453]],"width":18,"low":168,"high":173},{"ends":[[-26.196062,28.033925],[-26.196028,28.034081]],"width":4,"low":163,"high":204},{"ends":[[-26.197596,28.034352],[-26.197562,28.034508]],"width":4,"low":163,"high":189}],"names":{"zh":"納爾遜·曼德拉大橋","es":"Puente Nelson Mandela","fr":"Nelson Mandela Bridge","ja":"ネルソン・マンデラ橋","hi":"नेल्सन मंडेला सेतु","ar":"جسر نيلسون مانديلا"}},
+    {"id":"w540452153","name":"Carlton Centre","wikidata":"Q976172","names":{"zh":"卡爾登中心辦公大樓","es":"Carlton Centre","fr":"Carlton Centre","ja":"カールトン・センター","de":"Carlton Centre","pt":"Carlton Centre","it":"Carlton Centre","ko":"칼튼 센터","pl":"Carlton Centre Office Tower","ru":"Карлтон-центр","he":"קרלטון סנטר","fi":"Carlton Centre","tr":"Carlton Centre","th":"คาร์ลตันเซ็นเตอร์"}}
+  ],
+  "private": [
+    "w628246347",
+    "w800986144",
+    "w681586241",
+    "w681586243"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/johannesburg-temple.mjs",
+      "used": "Shape of Johannesburg South Africa Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/johannesburg-temple-grounds.mjs",
+      "used": "Shape of Johannesburg South Africa Temple grounds"
+    }
+  ]
+}

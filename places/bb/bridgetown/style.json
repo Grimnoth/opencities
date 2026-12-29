@@ -1,0 +1,30 @@
+{
+  "about": "White, cream and pale pastel painted walls and some coral stone, under light gray, dull red and green metal roofs, on pale limestone ground with bright tropical green. Estimated, not measured.",
+  "walls": [
+    "#ebe6da",
+    "#ded3bd",
+    "#e6dcc4",
+    "#d9c6ae",
+    "#c9d2cd",
+    "#e2cfc2",
+    "#cfc6b4"
+  ],
+  "roofs": [
+    "#bdb9b0",
+    "#a09e9a",
+    "#cfcbc2"
+  ],
+  "ground": "#b1a78f",
+  "road": "#636467",
+  "green": "#5b7d42",
+  "tiles": [
+    "#a9aaa7",
+    "#8f9391",
+    "#96574a",
+    "#6c7f72",
+    "#b8b4aa",
+    "#7f6a5c"
+  ],
+  "wild": "#66804a",
+  "glass": 0.25
+}

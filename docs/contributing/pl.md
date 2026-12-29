@@ -14,7 +14,7 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 5. **Prostota.** Zmiana nie przytłacza ekranu.
 6. **Radość.** Gdy pierwsze pięć jest spełnionych, daj tyle radości, na ile pozwalają dostępne źródła: twórcom oraz graczom, którzy chcą po prostu cieszyć się miejscem, zwłaszcza gdy zwiedzają je jako awatar.
 
-**Prosimy, nie dodawaj muzyki.** Strona ma własną.
+**Prosimy, nie dodawaj muzyki.** Na stronie nie ma muzyki.
 
 ## Co dzieje się z pull requestem
 
@@ -23,6 +23,8 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 3. Po scaleniu zmiana trafia na opencities.dev, a Twoja nazwa użytkownika z GitHuba na stronę współtwórców.
 
 **Pull requestów z miastami i budynkami możesz otworzyć, ile chcesz.** Tych dotyczących całej aplikacji sprawdzamy najwyżej 2 dziennie od jednej osoby, a reszta czeka do następnego dnia. Całej aplikacji dotyczy zmiana w przeglądarce map, na stronie lub w innym kodzie, z którego korzystają wszystkie miasta, także gdy przychodzi razem z miastem.
+
+**Jeśli zmiana dotyczy całej aplikacji, napisz w jednym wierszu, który z naszych pięciu wskaźników poprawia:** nowi współtwórcy, zadowoleni współtwórcy, którzy wracają, nowi programiści, zadowoleni programiści, którzy zostają, albo szybkość, stabilność i skalowalność, także dzięki dużym migracjom. Jeśli żaden, napisz, że to inna konserwacja. Decyduje to tylko o tym, co sprawdzamy najpierw. Miasta, budynki i wygląd mapy tego nie potrzebują.
 
 ## Dobre pomysły na początek
 

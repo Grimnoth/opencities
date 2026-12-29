@@ -109,7 +109,7 @@
     "guessed": 10349,
     "sections": 3100,
     "bridges": 1232,
-    "trees": 67708,
+    "trees": 67753,
     "mappedTrees": 7708,
     "canopy": 276390,
     "measured": 25841,
@@ -208,6 +208,18 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/689036831",
       "used": "Shape of Union Station Annex"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/73908289",
+      "used": "Shape of Pittock Mansion"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/130708133",
+      "used": "Pittock Acres Park paths, lawn and viewpoint"
     }
   ],
   "measured": "2026-12-26",
@@ -231,7 +243,7 @@
   },
   "landmarks": [
     {"id":"w681305114","name":"Powell's City of Books","wikidata":"Q2106972","names":{"zh":"Powell's书店","es":"Powell's Books","fr":"Powell's Books","ja":"パウエルズ・ブックス","de":"Powell’s","pt":"Powell's Books","it":"Powell's Books","pl":"Powell's Books","ru":"Книжный магазин Пауэлла","he":"פאוולז","ar":"باولز","tr":"Powell's Books"}},
-    {"id":"w73908289","name":"Pittock Mansion","names":{"zh":"皮托克邸","es":"Mansión Pittock","ja":"ピトック邸"}},
+    {"id":"w73908289","name":"Pittock Mansion","facing":234,"names":{"zh":"皮托克邸","es":"Mansión Pittock","ja":"ピトック邸"}},
     {"id":"w156423744","name":"Portland Union Station","names":{"zh":"波特蘭聯合車站","es":"Union Station","fr":"Portland Union","ja":"ポートランド・ユニオン駅","de":"Portland Union Station","it":"Stazione di Portland Union","hi":"यूनियन स्टेशन","pl":"Portland Union Station"}},
     {"id":"w31732583","name":"Pioneer Courthouse","names":{}},
     {"id":"w25667700","name":"Oregon Convention Center","names":{"zh":"奧勒岡會議中心","es":"Centro de Convenciones de Oregón","fr":"Oregon Convention Center","ja":"オレゴン コンベンション センター","it":"Oregon Convention Center","pl":"Oregon Convention Center","ru":"Орегонский конференц-центр"}}

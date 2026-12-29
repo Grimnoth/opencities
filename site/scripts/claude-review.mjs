@@ -110,6 +110,30 @@ export const WITH_CARD = {
   ...SCHEMA, required: [...SCHEMA.required, "card"],
   properties: { ...SCHEMA.properties, card: { type: "object", additionalProperties: false, required: ["does", "questions", "risk", "recommend", "why", "draft"], properties: { does: words("What changes when it goes in"), questions: { type: "array", items: words("One question for the person who decides") }, risk: words("What could go wrong"), recommend: { type: "string", enum: ["Go", "Not yet", "No"] }, why: words("Why you recommend that"), draft: words("A draft of a comment to the author, or nothing") } } },
 };
+/** Changes to the whole site also get a turn, for the order in which people review them. It comes after the verdict, so it can't change it. */
+const ORDER = { type: "object", additionalProperties: false, required: ["turn", "why"], properties: { turn: { type: "string", enum: ["first", "normal", "later", "skip"] }, why: words("One short sentence for the contributor") } };
+export function schemaFor(kind, card = false) {
+  const schema = card ? WITH_CARD : SCHEMA;
+  if (kind !== "app") return schema;
+  const { findings, summary, verdict, ...rest } = schema.properties;
+  return { ...schema, required: [...SCHEMA.required, "order", ...(card ? ["card"] : [])], properties: { findings, summary, verdict, order: ORDER, ...rest } };
+}
+/** The label for each turn. Any other turn has none. docs/reviewing.md says what they mean, and no script that merges reads them. */
+export const LABELS = { first: "goes-first", later: "goes-later" };
+/** The label and the line for the comment, both null without a usable turn. What Claude stopped waits for its contributor, so it never goes first. */
+export function orderOf({ order, verdict }, kind) {
+  const none = { label: null, line: null };
+  if (kind !== "app" || !["first", "normal", "later"].includes(order?.turn) || typeof order.why !== "string") return none;
+  const turn = order.turn === "first" && verdict === "stop" ? "normal" : order.turn;
+  return { label: LABELS[turn] ?? null, line: `**Order of review:** ${turn}. ${plain(order.why.replace(/\s+/g, " ").trim().slice(0, 300))}` };
+}
+/** Puts the one label on and takes the other off. Only the order depends on them, so a failure is only printed. */
+export async function setLabel(label, has, api, number) {
+  for (const l of Object.values(LABELS)) try {
+    if (l === label && !has.includes(l)) await api(`issues/${number}/labels`, "-X", "POST", "-f", `labels[]=${l}`);
+    if (l !== label && has.includes(l)) await api(`issues/${number}/labels/${l}`, "-X", "DELETE");
+  } catch (e) { console.error(`The label ${l} didn't change: ${e.message}`); }
+}
 /**
  * The answer to a question with a card in it. The card comes last, so when it was cut off or is broken, the review before it is whole, and counts as it would without cards.
  * Null when the review itself isn't whole.
@@ -210,7 +234,7 @@ export async function askClaude(kind, rules, text, card = false) {
   const { default: Anthropic } = await import(process.env.ANTHROPIC_SDK ? pathToFileURL(process.env.ANTHROPIC_SDK).href : "@anthropic-ai/sdk");
   const { model, effort } = MODELS[kind];
   const stream = new Anthropic().beta.messages.stream({
-    model, max_tokens: 32_000, thinking: { type: "adaptive" }, output_config: { effort, format: { type: "json_schema", schema: card ? WITH_CARD : SCHEMA } },
+    model, max_tokens: 32_000, thinking: { type: "adaptive" }, output_config: { effort, format: { type: "json_schema", schema: schemaFor(kind, card) } },
     system: [{ type: "text", text: rules, cache_control: { type: "ephemeral" } }],
     messages: [{ role: "user", content: `<pull_request>\n${text}\n</pull_request>\n\nReview the pull request above by your rules, and suggest a headline for its certificate as the answer's format says.` }],
   });
@@ -289,10 +313,11 @@ async function main(number, look, dry = false) {
   console.log(`Headline: ${headline ? JSON.stringify(headline) : "none"}`);
   let hidden = "";
   try { if (card) hidden = cardIn(answer, { unread, sha, review: id, number }); } catch (e) { console.error(`No card: ${e.message}`); }
+  const order = orderOf(answer, kind);
   if (dry) {
     const now = (await api(`commits/${sha}/statuses?per_page=100`)).find((s) => s.context === CONTEXT)?.description ?? null;
     // GitHub reads "##[" in a job's log as a command.
-    return console.log(JSON.stringify({ number: pull.number, kind, now, says: resultOf(answer, unread).says, card: hidden ? JSON.parse(hidden.slice(CARD.length, -4)) : null, headline }, null, 2).replaceAll("##[", "# #["));
+    return console.log(JSON.stringify({ number: pull.number, kind, now, says: resultOf(answer, unread).says, order, card: hidden ? JSON.parse(hidden.slice(CARD.length, -4)) : null, headline }, null, 2).replaceAll("##[", "# #["));
   }
   // Somebody pushed meanwhile: that version gets a review of its own.
   if ((await api(`pulls/${number}`)).head.sha !== sha) { await say("error", "There is a newer version"); return console.log("There is a newer version, so this answer doesn't count"); }
@@ -301,12 +326,14 @@ async function main(number, look, dry = false) {
   const { state, says } = resultOf(answer, unread);
   const findings = answer.findings.slice(0, 5).map((f) => `- **${plain(f.file)}:** ${plain(f.problem)} ${plain(f.change)}`);
   // The headline is hidden, for the certificate, which checks it again with what the merged pull request shows. Claude's card stays last.
-  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findings.join("\n"), "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
+  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findings.join("\n"), order.line, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
   const old = (await api(`issues/${number}/comments?per_page=100`, "--paginate", "--slurp")).flat().find((c) => c.user?.login === "github-actions[bot]" && c.body?.startsWith(MARK));
   // Also when all is well, so everybody sees that Claude was here (William, December 27, 2026). A newer version changes the same comment, which sends no new email.
   if (old) await api(`issues/comments/${old.id}`, "-X", "PATCH", "-f", `body=${body}`);
   else await api(`issues/${number}/comments`, "-X", "POST", "-f", `body=${body}`);
-  console.log(await say(state, says) ? `#${number} ${kind}: ${says}` : "Another review of this version started later, so this answer doesn't count");
+  if (!await say(state, says)) return console.log("Another review of this version started later, so this answer doesn't count");
+  await setLabel(order.label, pull.labels.map((l) => l.name), api, number);
+  console.log(`#${number} ${kind}: ${says}${order.label ? `, ${order.label}` : ""}`);
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const look = process.argv.includes("--look"), dry = process.argv.includes("--card") || process.env.ONLY_CARD === "true";

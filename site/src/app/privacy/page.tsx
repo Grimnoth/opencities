@@ -44,7 +44,7 @@ export default function Privacy() {
               <Point icon="press"><T k="privacy.count.receives" /></Point>
               <Point icon="flag"><T k="privacy.count.tours" /></Point>
               <Point icon="flag"><T k="privacy.count.ways" /></Point>
-              <Point icon="music"><T k="privacy.count.music" /></Point>
+              <Point icon="press"><T k="privacy.count.versions" /></Point>
               <Point icon="press"><T k="privacy.count.connector" /></Point>
               <Point icon="day"><T k="privacy.count.ip" /></Point>
               <Point icon="never"><T k="privacy.count.never" /></Point>

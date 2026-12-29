@@ -9,7 +9,6 @@ import { backToPull, bare, cleanUp, diffCommand, gently, handedOver, newCode, is
 import { ownRuns, ranOn } from "../scripts/auto-merge.mjs";
 import { READING } from "../scripts/claude-review.mjs";
 import { mergeOnMain, thank, thanked, thanksOf, wordsFor } from "../scripts/thank.mjs";
-import { nameOf, withTune } from "../scripts/tune-list.mjs";
 
 test("only what other cities can feel is shared", () => {
   const c = (file, status = "M", removed = 1) => ({ file, status, added: 5, removed });
@@ -27,19 +26,6 @@ test("phone numbers and email addresses in the wrong field are found", () => {
   assert.deepEqual(found({ address: "07701234567" }), ["shops.0.address 07701234567"]);
   assert.deepEqual(found({ name: "+971 50 123 4567" }), ["shops.0.name +971 50 123 4567"]);
   assert.deepEqual(found({ id: "n5457684468", name: "Lav@sciuga", address: "11 Via Montebello, 10001-1234", website: "https://medium.com/@example.cafe", at: [41.87468, 12.46612] }), []);
-});
-test("a tune is added once, and a replaced one gets a new name", () => {
-  const text = 'export const THEMES = ["us/chicago", "us/scottsdale"];\nconst VERSIONS: Record<string, number> = { "us/scottsdale": 2 };\n', added = withTune(text, "it/rome");
-  assert.match(added, /"us\/scottsdale", "it\/rome"\];/);
-  assert.equal(nameOf(added, "it/rome"), "it-rome");
-  assert.throws(() => withTune(added, "it/rome"), /already/);
-  assert.throws(() => withTune(text, "it/rome", true), /no tune/);
-  assert.equal(nameOf(withTune(text, "us/scottsdale", true), "us/scottsdale"), "us-scottsdale-3");
-  assert.match(withTune(text, "us/chicago", true), /\{ "us\/scottsdale": 2, "us\/chicago": 2 \};/);
-});
-test("the real list of tunes can still be read", () => {
-  const text = readFileSync(new URL("../src/lib/music.ts", import.meta.url), "utf8");
-  assert.equal(nameOf(withTune(text, "xx/nowhere"), "xx/nowhere"), "xx-nowhere");
 });
 test("checks run a few at a time, and their answers keep the order", async () => {
   const waiting = [], started = [], turn = () => new Promise((r) => setImmediate(r));

@@ -1,0 +1,264 @@
+{
+  "id": "us/bellevue",
+  "name": "Bellevue",
+  "region": "Washington",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "贝尔维尤",
+      "region": "华盛顿州"
+    },
+    "es": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "fr": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "ja": {
+      "name": "ベルビュー",
+      "region": "ワシントン州"
+    },
+    "de": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "pt": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "it": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "ko": {
+      "name": "벨뷰",
+      "region": "워싱턴주"
+    },
+    "hi": {
+      "name": "Bellevue",
+      "region": "वाशिंगटन"
+    },
+    "pl": {
+      "name": "Bellevue",
+      "region": "Waszyngton"
+    },
+    "ru": {
+      "name": "Белвью",
+      "region": "Вашингтон"
+    },
+    "he": {
+      "name": "Bellevue",
+      "region": "וושינגטון"
+    },
+    "fi": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "ar": {
+      "name": "بالفيو",
+      "region": "واشنطن"
+    },
+    "id": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "tr": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "vi": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "ne": {
+      "name": "Bellevue",
+      "region": "Washington"
+    },
+    "th": {
+      "name": "Bellevue",
+      "region": "รัฐวอชิงตัน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.5985,
+    -122.169
+  ],
+  "reach": 5000,
+  "population": 151854,
+  "populationSource": "https://www.openstreetmap.org/relation/237868",
+  "qualifies": "Bellevue has about 151,854 people.",
+  "osm": "relation/237868",
+  "wikidata": "Q214164",
+  "style": "bellevue",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photoSpots": {
+    "near": [
+      47.58407,
+      -122.14096
+    ],
+    "mid": [
+      47.6135,
+      -122.2025
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 40549,
+    "drawn": 40549,
+    "recorded": 8,
+    "floors": 937,
+    "guessed": 39604,
+    "sections": 1250,
+    "bridges": 531,
+    "trees": 88684,
+    "mappedTrees": 6965,
+    "canopy": 180730,
+    "measured": 35872,
+    "notMeasured": 4672
+  },
+  "relief": 245,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2021 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seattle-temple.mjs",
+      "used": "Shape of Seattle Washington Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seattle-temple-grounds.mjs",
+      "used": "Shape of Seattle Washington Temple grounds"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2021 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      47.612989,
+      -122.202502
+    ],
+    "facing": 60,
+    "distance": 900,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      47.611597,
+      -122.203967
+    ],
+    "facing": 34,
+    "rise": -0.12
+  },
+  "private": ["w74747059", "w992165427", "w61015263", "w392719451", "w45094812", "w35833588"],
+  "landmarks": [
+    {
+      "id": "w24547844",
+      "name": "Bellevue Downtown Park",
+      "shape": [
+        {
+          "ends": [
+            [
+              47.61245,
+              -122.2062
+            ],
+            [
+              47.61245,
+              -122.2028
+            ]
+          ],
+          "width": 200,
+          "low": 36,
+          "high": 49
+        }
+      ],
+      "wikidata": "Q4883926",
+      "names": {
+        "zh": "市中心公园",
+        "hi": "बेलेवू डाउनटाउन पार्क"
+      }
+    },
+    {
+      "id": "w104105714",
+      "name": "Seattle Washington Temple",
+      "names": {
+        "zh": "華盛頓西雅圖聖殿",
+        "es": "Templo de Seattle",
+        "fr": "Temple mormon de Seattle",
+        "pt": "Templo de Seattle"
+      }
+    },
+    {
+      "id": "w29234887",
+      "name": "Bellevue Square",
+      "names": {
+        "ja": "ベルビュースクウェア"
+      }
+    },
+    {
+      "id": "r19654064",
+      "name": "Bellevue Botanical Garden",
+      "shape": [
+        {
+          "ends": [
+            [
+              47.6092,
+              -122.1789
+            ],
+            [
+              47.6067,
+              -122.1789
+            ]
+          ],
+          "width": 170,
+          "low": 57,
+          "high": 78
+        }
+      ],
+      "wikidata": "Q4883922",
+      "names": {
+        "es": "Jardín Botánico de Bellevue"
+      }
+    },
+    {
+      "id": "w231239185",
+      "name": "Winters House"
+    }
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ]
+}
