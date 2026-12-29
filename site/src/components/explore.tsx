@@ -9,7 +9,8 @@ import { PlaceCard } from "./card";
 import { destinations } from "@/lib/find";
 import { claimed, Claims, taken, useClaims } from "./claims";
 import { type Here, type Target, useFinds } from "./finds";
-import { Globe } from "./globe";
+import { type Flight, Globe, warm } from "./globe";
+export { warm };
 import { Pages } from "./pages";
 import { AddCity } from "./wish";
 import { NearButton, type OnNear } from "./near";
@@ -23,7 +24,7 @@ const MIDDLE: [number, number] = [26, 0.6], HEIGHTS = heights(MIDDLE);
 const PassportIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3c56b" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4.500" y="2.500" width="15" height="19" rx="2.200" /><circle cx="12" cy="10" r="4" /><path d="M8 10h8M12 6c-2 2.400-2 5.600 0 8M12 6c2 2.400 2 5.600 0 8M9 18h6" /></svg>;
 
 /** Every place, on a globe and as pictures. On a phone the pictures are in a panel that pulls up over the globe. */
-export function Explore({ first, leaving, places, current, here, onPick, onFind, onNear, onAdd, onClose }: { /** The site opened on this page, so it is simply there. */ first: boolean; /** It fades away over the city. */ leaving: boolean; places: Listed[]; current: Listed; /** The city behind this list. */ here: Here; onPick: (p: Listed) => void; /** Goes to a landmark, building, street or shop. */ onFind: (to: Target) => void; onNear: OnNear; onAdd: (name: string) => void; onClose: () => void }) {
+export function Explore({ first, leaving, flight, onReady, places, current, here, onPick, onFind, onNear, onAdd, onClose }: { /** The site opened on this page, so it is simply there. */ first: boolean; /** It fades away over the city. */ leaving: boolean; /** Set when it comes out of the city, and goes back down to it. */ flight: Flight; onReady: (middle: [number, number]) => void; places: Listed[]; current: Listed; /** The city behind this list. */ here: Here; onPick: (p: Listed) => void; /** Goes to a landmark, building, street or shop. */ onFind: (to: Target) => void; onNear: OnNear; onAdd: (name: string) => void; onClose: () => void }) {
   const { t, count, language } = useText();
   const [query, setQuery] = useState(""), [kind, setKind] = useState<(typeof KINDS)[number]>("all"), [hover, setHover] = useState<string | null>(null), [dive, setDive] = useState<Listed | null>(null), [lost, setLost] = useState(false), [height, setHeight] = useState<Height>("open");
   const typed = useDeferredValue(query), box = useRef<HTMLDivElement>(null), claims = useClaims(places);
@@ -38,7 +39,7 @@ export function Explore({ first, leaving, places, current, here, onPick, onFind,
     if (leaving) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", key);
-    if (matchMedia("(pointer: fine)").matches) box.current?.querySelector("input")?.focus();
+    if (matchMedia("(pointer: fine)").matches) box.current?.querySelector("input")?.focus({ preventScroll: true });
     return () => removeEventListener("keydown", key);
   }, [onClose, leaving]);
   const missing = Boolean(typed.trim()) && !taken(claims, typed) && !shown.some((p) => [p.name, p.english ?? ""].some((n) => plain(n) === plain(typed))) && !spots.some((f) => plain(f.name) === plain(typed));
@@ -48,17 +49,18 @@ export function Explore({ first, leaving, places, current, here, onPick, onFind,
   const add = <><p className="text-lg leading-tight font-semibold">{t("missing")}</p><button onClick={() => onAdd("")} className="min-h-12 shrink-0 rounded-lg bg-[#0b5cad] px-5 text-lg font-semibold text-white hover:brightness-110">{t("missing.add")}</button></>;
 
   return (
-    <div ref={box} inert={leaving} role="dialog" aria-modal="true" aria-label={t("explore.label")} style={{ "--panel": HEIGHTS[height], "--under": HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties} className={`fixed inset-0 z-50 flex bg-black transition-opacity duration-180 motion-reduce:transition-none ${first ? "" : "starting:opacity-0"} lg:flex-row-reverse rtl:lg:flex-row lg:bg-page ${leaving ? "pointer-events-none opacity-0" : ""}`}>
-      <div className="bg-[radial-gradient(circle_at_50%_45%,#101418,#000_70%)] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-[calc(100%-var(--under))] max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none! lg:relative lg:flex-1">
-        <Globe still={leaving} places={places} shown={shown} start={current.center} hover={hover} onHover={setHover} onPick={pick} dive={dive} onArrive={() => dive && onPick(dive)} />
+    <div ref={box} inert={leaving} role="dialog" aria-modal="true" aria-label={t("explore.label")} style={{ "--panel": HEIGHTS[height], "--under": HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties} className={`fixed inset-0 z-50 flex lg:flex-row-reverse rtl:lg:flex-row ${leaving ? "pointer-events-none" : ""} ${flight ? "overflow-clip" : `bg-black transition-opacity duration-(--move-globe) motion-reduce:transition-none lg:bg-page ${first ? "" : "starting:opacity-0"} ${leaving ? "opacity-0" : ""}`}`}>
+      {flight && <div className={`absolute inset-0 bg-black transition-opacity duration-[calc(var(--move-flight)*.2)] ${flight === "out" ? "" : "opacity-0"} ${flight === "home" ? "delay-[calc(var(--move-flight)*.4)]" : ""}`} />}
+      <div style={flight ? { opacity: flight === "out" ? 1 : 0, transition: `opacity calc(var(--move-flight) * .2) calc(var(--move-flight) * ${flight === "home" ? 0.4 : 0})` } : undefined} className="bg-[radial-gradient(circle_at_50%_45%,#101418,#000_70%)] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-[calc(100%-var(--under))] max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none! lg:relative lg:flex-1">
+        <Globe still={leaving && !flight} flight={flight} onReady={onReady} places={places} shown={shown} start={current.center} hover={hover} onHover={setHover} onPick={pick} dive={dive} onArrive={() => dive && onPick(dive)} />
         <div className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-500 ${dive ? "opacity-70 delay-500" : "opacity-0"}`} />
       </div>
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-start gap-2 *:pointer-events-auto lg:hidden">
+      <div className={`pointer-events-none absolute inset-x-3 top-3 z-20 flex items-start gap-2 *:pointer-events-auto lg:hidden ${flight ? `transition-opacity duration-[calc(var(--move-flight)*.2)] ${flight === "out" ? "delay-[calc(var(--move-flight)*.4)]" : "opacity-0"}` : ""}`}>
         <button onClick={onClose} className="min-h-11 min-w-0 truncate glass rounded-lg px-4 font-medium">{back}</button>
         <Link href={addressIn(language, "/passport")} aria-label={t("passport")} title={t("passport")} className="ms-auto grid size-11 shrink-0 place-items-center rounded-lg bg-[#1d6b4c] hover:brightness-110"><PassportIcon /></Link>
         <LanguagePicker />
       </div>
-      <section className={`@container flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl transition-[height,translate] duration-[250ms,180ms] motion-reduce:transition-none! lg:w-[560px] ${first ? "" : "max-lg:starting:translate-y-12 lg:starting:-translate-x-8"} ${leaving ? "max-lg:translate-y-12 lg:-translate-x-8" : ""}`}>
+      <section className={`@container flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl transition-[height,translate] motion-reduce:transition-none! lg:relative lg:z-10 lg:w-[560px] ${flight ? `${flight === "out" ? "duration-[250ms,calc(var(--move-flight)*.3)] delay-[0ms,calc(var(--move-flight)*.57)] ease-[ease,cubic-bezier(.2,.8,.2,1)]" : "duration-[250ms,calc(var(--move-flight)*.2)] max-lg:translate-y-full lg:-translate-x-full lg:rtl:translate-x-full"}` : `duration-[250ms,var(--move-globe)] ${first ? "" : "max-lg:starting:translate-y-12 lg:starting:-translate-x-8"} ${leaving ? "max-lg:translate-y-12 lg:-translate-x-8" : ""}`}`}>
         <Handle title={title} height={height} onHeight={setHeight} middle={MIDDLE} />
         <div className={`grid gap-2.5 border-b border-line px-4 pt-1 pb-3 lg:gap-3 lg:p-5 landscape:max-lg:grid-cols-2 ${hidden}`}>
           <div className="flex items-center justify-between gap-3 max-lg:hidden"><button onClick={onClose} className="-ms-2 min-h-11 rounded-lg px-2 text-start font-medium text-link">{back}</button><LanguagePicker /></div>

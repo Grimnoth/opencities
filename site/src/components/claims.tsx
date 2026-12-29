@@ -37,7 +37,7 @@ export function Claims({ claims }: { claims: Claim[] }) {
       <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={list} className="flex min-h-11 w-full items-center justify-between gap-3 text-start">
         <span className="font-semibold">{t("claims.title")}</span><span className="shrink-0 font-medium text-link underline">{t(open ? "panel.collapse" : "panel.expand")}</span>
       </button>
-      <div className={`grid transition-[grid-template-rows,visibility] duration-120 motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
+      <div className={`grid transition-[grid-template-rows,visibility] duration-(--move-claims) motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "invisible grid-rows-[0fr]"}`}>
       {/* The scrollbar lies in the margin, so the names line up with the button above them. */}
       <ul id={list} className="-me-4 max-h-44 min-h-0 overflow-x-hidden overflow-y-auto [scrollbar-width:thin]">
         {claims.map((c) => (

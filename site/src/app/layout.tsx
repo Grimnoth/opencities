@@ -1,3 +1,4 @@
+import { moveStyles } from "@/lib/moves";
 import type { Metadata, Viewport } from "next";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
@@ -17,5 +18,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#000000" }] };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  return <html lang="en" suppressHydrationWarning className={`${GeistSans.variable} ${GeistMono.variable} ${GeistSerifRegular.variable} antialiased`}><body><script dangerouslySetInnerHTML={{ __html: EARLY }} />{children}<LanguageLoader /></body></html>;
+  return <html lang="en" suppressHydrationWarning style={moveStyles} className={`${GeistSans.variable} ${GeistMono.variable} ${GeistSerifRegular.variable} antialiased`}><body><script dangerouslySetInnerHTML={{ __html: EARLY }} />{children}<LanguageLoader /></body></html>;
 }

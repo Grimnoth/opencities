@@ -893,7 +893,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   /** Nothing is drawn until the first view is whole. */
   let releaseDraw: (() => void) | undefined
   const firstDraw = new Promise<void>(resolve => {releaseDraw=resolve})
-  let opened = false, resting = false, askedForSurfaces = false;
+  let opened = false, resting = false, outgrown = false, askedForSurfaces = false;
   const wake = () => { if (!opened || resting || !visible || worn || gone() || frame) return; before = performance.now(); frame = requestAnimationFrame(draw); };
   const nudge = () => { limit(); if (still) wake(); };
 
@@ -1174,6 +1174,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   view.addEventListener("wheel", (e) => { reveal(); e.preventDefault(); if (vehicle?.frame) return; goal.distance *= Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035)); nudge(); }, { passive: false });
   // A new size wipes the canvas, so the picture is drawn again before the screen shows it. Waiting for the next frame would flash.
   const sizes = new ResizeObserver(() => {
+    // A resting map keeps its picture, and takes the new size when it wakes.
+    if (resting) { outgrown = true; return; }
     resize();
     wake();
     if (!frame) return;
@@ -1658,6 +1660,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     rest(on: boolean, keep?: string) {
       if (resting === on) return;
       resting = on;
+      if (!on && outgrown) { outgrown = false; resize(); }
       if (on) {
         next?.park(keep);
         cancelAnimationFrame(frame); frame = 0;

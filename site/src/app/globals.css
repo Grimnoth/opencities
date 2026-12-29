@@ -57,16 +57,20 @@ input, select { font: inherit; }
 .shared-ring { transform-origin: center; animation: shared-ring .42s .12s ease-out backwards; }
 .shared-tick { stroke-dasharray: 1; animation: shared-tick .3s .42s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { .shared, .shared-ring, .shared-tick { animation: none; } }
-/* What opens over the city while roaming rises a little into place. `fadeAway` in motion.ts takes it out again. */
+/* How long each transition takes, and its off switch, is in lib/moves.ts. */
+/* What opens over the city while roaming rises a little into place, in the time `--move` gives. `fadeAway` in motion.ts takes it out again. */
 @keyframes appear { from { opacity: 0; } }
 @keyframes rise { from { opacity: 0; translate: 0 10px; } }
-.appear { animation: appear .18s ease-out; }
-.rise { animation: rise .18s cubic-bezier(.2, .8, .2, 1); }
+.appear { animation: appear var(--move) ease-out; }
+.rise { animation: rise var(--move) cubic-bezier(.2, .8, .2, 1); }
 @media (prefers-reduced-motion: reduce) { .appear, .rise { animation: none; } }
 /* A page in the panel comes in from the side it lies on: the city's own from the start, the others from the end. */
 @keyframes turned { from { opacity: 0; translate: var(--from) 0; } }
-.turned, .turned-back { --from: 14px; animation: turned .18s cubic-bezier(.2, .8, .2, 1); }
+.turned, .turned-back { --from: 14px; animation: turned var(--move-page) cubic-bezier(.2, .8, .2, 1); }
 .turned-back { --from: -14px; }
 :root:dir(rtl) .turned { --from: -14px; } :root:dir(rtl) .turned-back { --from: 14px; }
 @media (prefers-reduced-motion: reduce) { .turned, .turned-back { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .flap-top { display: none; } .flap-bottom { animation: none; } }
+/* The city falls away while Explore opens, over the globe that comes out from under it, and comes back when it closes. The mask comes last, because the minifier gives its timing to whatever follows it. */
+.falls { z-index: 60; pointer-events: none; mask: radial-gradient(closest-side, #000 45%, transparent) center / 400% 400% no-repeat; transition: translate calc(var(--move-flight) * .5) cubic-bezier(.45,.05,.2,1) calc(var(--move-flight) * .2), scale calc(var(--move-flight) * .5) cubic-bezier(.45,.05,.2,1) calc(var(--move-flight) * .2), opacity calc(var(--move-flight) * .2) calc(var(--move-flight) * .2), mask-size calc(var(--move-flight) * .35) ease-in calc(var(--move-flight) * .3); }
+.fallen { scale: .3; opacity: 0; mask-size: 100% 100%; transition: translate calc(var(--move-flight) * .5) cubic-bezier(.45,.05,.2,1), scale calc(var(--move-flight) * .5) cubic-bezier(.45,.05,.2,1), opacity calc(var(--move-flight) * .2) ease-out calc(var(--move-flight) * .27), mask-size calc(var(--move-flight) * .35) cubic-bezier(.2,.8,.2,1); }
