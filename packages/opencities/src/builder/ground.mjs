@@ -8,6 +8,7 @@ import { SAO_PAULO_PHOTO } from "./cbers.mjs";
 import { DALLAS, DALLAS_DAY, DALLAS_PHOTO, dallasPhoto } from "./dallas.mjs";
 import { CANYON, CANYON_CURVE, CANYON_DAY, CANYON_PHOTO, canyonPhoto } from "./canyon.mjs";
 import { capePhoto } from "./capetown.mjs";
+import { shadeUnderTrees } from "./catalonia.mjs";
 import { BELFAST, BELFAST_PHOTO, belfastPhoto } from "./belfast.mjs";
 import { COLOGNE_PHOTO } from "./cologne.mjs";
 import { DUBLIN, DUBLIN_PHOTO, dublinPhoto } from "./dublin.mjs";
@@ -213,9 +214,9 @@ export const PHOTOS = {
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geo.dgterritorio.gov.pt/wms/ortos2025?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `Ortos2025-${infrared ? "IRG" : "RGB"}`, STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Direção-Geral do Território, Ortofotos 25 cm, Portugal Continental, 2025", license: "CC BY 4.0", url: "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/" },
   },
-  // Only around Barcelona. Its roofs and trees fill the whole middle photo, which takes three times as many bytes as elsewhere, so that one is saved smaller. The photos end a little way out to sea, and come back see-through there.
+  // Only around Barcelona. Its roofs and trees fill the whole middle photo, which takes three times as many bytes as elsewhere, so that one is saved smaller. `under` changes a photo with something else that is known about its ground. The photos end a little way out to sea, and come back see-through there.
   barcelona: {
-    country: "es", area: [41.32, 2.08, 41.46, 2.25], box: [41.32, 2.08, 41.46, 2.25], cast: [1, 1, 1], midSize: [2560, 1536],
+    country: "es", area: [41.32, 2.08, 41.46, 2.25], box: [41.32, 2.08, 41.46, 2.25], cast: [1, 1, 1], midSize: [2560, 1536], under: shadeUnderTrees,
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: `ortofoto_25cm_${infrared ? "infraroig" : "color"}_2025`, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), Orthophoto of Catalonia 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
   },
@@ -398,7 +399,10 @@ export async function paintRoads(photo, roads, { half, middle: [mx, my] = [0, 0]
 }
 
 /** Gets one square photo. */
-const photoOf = (country, box, size, options, net) => (PHOTOS[country].read ? PHOTOS[country].read(box, size) : photoFrom(PHOTOS[country].at(box, size, options), net));
+const photoOf = async (country, box, size, options, net) => {
+  const from = PHOTOS[country], photo = await (from.read ? from.read(box, size) : photoFrom(from.at(box, size, options), net));
+  return from.under ? from.under(photo, box, size) : photo;
+};
 /** Whether the photos are one city's own, which end at its border and have gaps to fill. */
 export const endsAtBorder = (from) => Boolean(from?.box && !from.read);
 

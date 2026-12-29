@@ -45,6 +45,8 @@ export const finerIn = (center) => cityAt(center)?.finer ?? null;
 /** Whether tall trees lean over this city's homes, and its scan doesn't tell them from roofs. */
 export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
 
+/** How large a building's low sections may be to be left out as light wells: `most` square meters, and `under` that share of its full height. Undefined keeps them all. */
+export const lightWells = (center) => cityAt(center)?.wells;
 /** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
 export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EMPTY, heightOf, scaleOf } from "../src/builder/catalonia.mjs";
+import { lightWells } from "../src/builder/records.mjs";
 import { matched } from "../src/builder/matched.mjs";
 
 const colorOf = (n) => [n >> 16, (n >> 8) & 255, n & 255];
@@ -31,4 +32,9 @@ test("a mapped tree keeps its place and shape and takes the height of the treeto
 
 test("one treetop belongs to the nearest mapped tree only", () => {
   assert.deepEqual(matched([[0, 0, 7], [6, 0, 7]], [[5, 0, 12]]), [[0, 0, 7], [6, 0, 12]]);
+});
+
+test("only Barcelona leaves out the light wells inside its blocks", () => {
+  assert.deepEqual(lightWells([41.387, 2.1701]), { most: 40, under: 0.75 });
+  assert.equal(lightWells([48.8566, 2.3522]), undefined);
 });

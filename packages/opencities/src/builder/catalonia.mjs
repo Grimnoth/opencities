@@ -89,3 +89,16 @@ export async function cataloniaTrees(box, options) {
   const { center, half } = around(box);
   return treesIn(await once("plants", center, half), center, { rough: 0, ...options });
 }
+
+/** An aerial photo with the ground under every plant taller than 2 m in green shade. The map draws a tree as one round crown, so without it the pale earth of a photo shines through between the crowns of a thick wood. */
+export async function shadeUnderTrees(photo, [w, s, e, n], size) {
+  const body = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: LAYERS.plants.name, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: String(size), HEIGHT: String(size), FORMAT: "image/png", SLD_BODY: scaleOf(LAYERS.plants.name, 20, 10, 60) }).toString();
+  const plants = await sharp(await getBytes(SERVER, { body, whole: (b) => b.readUInt32BE(0) === 0x89504e47, timeout: 90_000 })).ensureAlpha().raw().toBuffer();
+  const tall = Buffer.alloc(size * size);
+  for (let i = 0; i < tall.length; i++) if (plants[i * 4 + 3] > 127 && (plants[i * 4] << 16) + (plants[i * 4 + 1] << 8) + plants[i * 4 + 2] > 1) tall[i] = 255;
+  const soft = await sharp(tall, { raw: { width: size, height: size, channels: 1 } }).blur(1.5).extractChannel(0).raw().toBuffer(), { data, info } = await sharp(photo).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  for (let i = 0; i < soft.length; i++) for (let c = 0, a = soft[i] / 255; c < 3; c++) data[i * 4 + c] = Math.round(shaded(data[i * 4 + c], c, a));
+  return sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png({ compressionLevel: 1 }).toBuffer();
+}
+/** A color of the photo on its way to the floor of a wood, as far as `a` says. */
+const FLOOR = [62, 74, 46], shaded = (v, c, a) => v + (Math.min(v, v * 0.35 + FLOOR[c] * 0.65) - v) * a;
