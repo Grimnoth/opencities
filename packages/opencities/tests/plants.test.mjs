@@ -39,6 +39,13 @@ test("OpenStreetMap's species come first, then the kind of leaves", () => {
   assert.equal(shapeFrom({ natural: "tree" }), USUAL);
 });
 
+test("Valdivia's trees are found, and a cabbage tree looks like a palm", () => {
+  for (const [name, shape] of [["Nothofagus dombeyi", OVAL], ["Nothofagus obliqua", OVAL], ["Drimys winteri", OVAL], ["Fitzroya cupressoides", CONE], ["Cordyline australis", PALM], ["Luma apiculata", ROUND], ["Embothrium coccineum", ROUND]]) {
+    assert.ok(plantOf(name), name);
+    assert.equal(shapeOf(name), shape, name);
+  }
+});
+
 test("an entry that would break the catalog is refused", () => {
   assert.equal(saysOf(maple), "");
   assert.match(saysOf({ ...maple, parent: "sapindaceae" }), /parent "sapindaceae" isn't in the catalog/);

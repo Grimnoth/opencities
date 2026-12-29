@@ -1,0 +1,372 @@
+{
+ "id": "r17314437",
+ "name": "Castillo de Chapultepec",
+ "by": "andyszy",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/relation/17314437/full.json",
+  "https://commons.wikimedia.org/wiki/File:Chapultepec_Castle_Mexico_City.webp",
+  "https://commons.wikimedia.org/wiki/File:Foto_del_castillo_de_chapultepec._Ciudad_de_M%C3%A9xico,_M%C3%A9xico.jpg",
+  "https://commons.wikimedia.org/wiki/File:Castillo_de_Chapultepec_003.jpg",
+  "https://commons.wikimedia.org/wiki/File:Castillo_de_Chapultepec_2025.jpg"
+ ],
+ "notes": "Footprint from OpenStreetMap, split into the west gallery wing, the link block, the four ranges of the Alcazar around its courtyard, and the Caballero Alto tower. No page gives a height, so heights are estimated from photos by counting storeys (wings about 11 to 14 m, tower about 20 m), measured from the hilltop terrace; the retaining walls and hill are not drawn. Colours are estimated from photos. The gallery's vaulted roof is a simple gable. Turrets, balustrades, arcades, ramp and terraces are left out, and the tower's position is judged from photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     19.420021,
+     -99.182496
+    ],
+    [
+     19.420417,
+     -99.182653
+    ],
+    [
+     19.420605,
+     -99.182119
+    ],
+    [
+     19.420666,
+     -99.181947
+    ],
+    [
+     19.420279,
+     -99.18196
+    ],
+    [
+     19.420197,
+     -99.182194
+    ],
+    [
+     19.420224,
+     -99.182205
+    ],
+    [
+     19.42015,
+     -99.182417
+    ],
+    [
+     19.420061,
+     -99.182382
+    ]
+   ],
+   "top": 11,
+   "wall": "#c9b99a",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.420375,
+     -99.182533
+    ],
+    [
+     19.420528,
+     -99.182105
+    ],
+    [
+     19.420392,
+     -99.182052
+    ],
+    [
+     19.42024,
+     -99.18248
+    ]
+   ],
+   "base": 11,
+   "top": 14.5,
+   "roof": "gable",
+   "roofHeight": 3.5,
+   "wall": "#e6e3dc",
+   "roofColor": "#e6e3dc",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     19.420664,
+     -99.181948
+    ],
+    [
+     19.420789,
+     -99.181595
+    ],
+    [
+     19.420483,
+     -99.181595
+    ],
+    [
+     19.420456,
+     -99.181681
+    ],
+    [
+     19.420393,
+     -99.181652
+    ],
+    [
+     19.420329,
+     -99.181843
+    ],
+    [
+     19.420275,
+     -99.181814
+    ],
+    [
+     19.42023,
+     -99.181938
+    ],
+    [
+     19.420275,
+     -99.181957
+    ]
+   ],
+   "top": 13,
+   "wall": "#d2c3a2",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.420789,
+     -99.181595
+    ],
+    [
+     19.420836,
+     -99.181462
+    ],
+    [
+     19.42089,
+     -99.181071
+    ],
+    [
+     19.420781,
+     -99.181186
+    ],
+    [
+     19.420836,
+     -99.181309
+    ],
+    [
+     19.420736,
+     -99.181586
+    ]
+   ],
+   "top": 14,
+   "wall": "#d6c8a8",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.42089,
+     -99.181071
+    ],
+    [
+     19.420601,
+     -99.180957
+    ],
+    [
+     19.420474,
+     -99.181024
+    ],
+    [
+     19.420591,
+     -99.181109
+    ],
+    [
+     19.420781,
+     -99.181186
+    ]
+   ],
+   "top": 14,
+   "wall": "#d6c8a8",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.420474,
+     -99.181024
+    ],
+    [
+     19.42042,
+     -99.181205
+    ],
+    [
+     19.420383,
+     -99.18129
+    ],
+    [
+     19.42032,
+     -99.181462
+    ],
+    [
+     19.420383,
+     -99.181443
+    ],
+    [
+     19.420438,
+     -99.1813
+    ],
+    [
+     19.420591,
+     -99.181109
+    ]
+   ],
+   "top": 14,
+   "wall": "#d6c8a8",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.420789,
+     -99.181595
+    ],
+    [
+     19.420736,
+     -99.181586
+    ],
+    [
+     19.420383,
+     -99.181443
+    ],
+    [
+     19.42032,
+     -99.181462
+    ],
+    [
+     19.420501,
+     -99.181538
+    ],
+    [
+     19.420483,
+     -99.181595
+    ]
+   ],
+   "top": 14,
+   "wall": "#d6c8a8",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.420664,
+     -99.181629
+    ],
+    [
+     19.420693,
+     -99.181637
+    ],
+    [
+     19.420715,
+     -99.18166
+    ],
+    [
+     19.420723,
+     -99.181691
+    ],
+    [
+     19.420715,
+     -99.181721
+    ],
+    [
+     19.420693,
+     -99.181744
+    ],
+    [
+     19.420664,
+     -99.181752
+    ],
+    [
+     19.420634,
+     -99.181744
+    ],
+    [
+     19.420613,
+     -99.181721
+    ],
+    [
+     19.420605,
+     -99.181691
+    ],
+    [
+     19.420613,
+     -99.18166
+    ],
+    [
+     19.420634,
+     -99.181637
+    ]
+   ],
+   "base": 13,
+   "top": 18,
+   "wall": "#b3a285",
+   "windows": "separate",
+   "roof": "flat"
+  },
+  {
+   "outline": [
+    [
+     19.420664,
+     -99.181641
+    ],
+    [
+     19.420687,
+     -99.181648
+    ],
+    [
+     19.420705,
+     -99.181666
+    ],
+    [
+     19.420711,
+     -99.181691
+    ],
+    [
+     19.420705,
+     -99.181715
+    ],
+    [
+     19.420687,
+     -99.181733
+    ],
+    [
+     19.420664,
+     -99.18174
+    ],
+    [
+     19.42064,
+     -99.181733
+    ],
+    [
+     19.420623,
+     -99.181715
+    ],
+    [
+     19.420617,
+     -99.181691
+    ],
+    [
+     19.420623,
+     -99.181666
+    ],
+    [
+     19.42064,
+     -99.181648
+    ]
+   ],
+   "base": 18,
+   "top": 20,
+   "wall": "#a89878",
+   "windows": "none",
+   "roof": "flat"
+  }
+ ]
+}

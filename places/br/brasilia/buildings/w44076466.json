@@ -1,0 +1,13 @@
+{
+ "id": "w44076466",
+ "name": "Juscelino Kubitschek Bridge",
+ "by": "gonzalolebron",
+ "facts": {
+  "height": {
+   "value": 60,
+   "source": "https://en.wikipedia.org/wiki/Juscelino_Kubitschek_bridge",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "Wikipedia gives 60 m in its table and 61 m in its text, both for the arches."
+}

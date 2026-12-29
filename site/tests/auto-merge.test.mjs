@@ -236,6 +236,11 @@ test("a batch goes in with one push, never forces, and leaves out another commit
     assert.equal(await minutesLeft(here), 0);
     const none = await joinMain(here, [{ number: 1, sha: first, title: "x" }, { number: 2, sha: clash, title: "x" }], () => null);
     assert.deepEqual([none.merged.size, none.out.get(1), none.out.get(2)], [0, "it has just changed", "it doesn't join main cleanly"]);
+    // The same with a git that speaks French.
+    const path = process.env.PATH, french = join(at, "french"); mkdirSync(french);
+    writeFileSync(join(french, "git"), `#!/bin/sh\nPATH="${path}"\ngit "$@" > "$0.out"; code=$?\nsed "s/^CONFLICT/CONFLIT/" "$0.out"; exit $code\n`, { mode: 0o755 });
+    process.env.PATH = `${french}:${path}`;
+    try { assert.equal((await joinMain(here, [{ number: 2, sha: clash, title: "x" }], () => null)).out.get(2), "it doesn't join main cleanly"); } finally { process.env.PATH = path; }
     assert.equal(git(far, "rev-parse", "main"), newer);
     writeFileSync(join(far, "hooks/post-receive"), "#!/bin/sh\necho push >> pushes\n", { mode: 0o755 });
     const held = await joinMain(here, [{ number: 1, sha: pull, title: "x" }], () => "Claude hasn't passed it");

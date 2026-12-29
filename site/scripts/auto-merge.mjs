@@ -336,8 +336,10 @@ export async function joinMain(cwd, pulls, why = still) {
     // Without renames, because a change must not follow a file that main has moved out of the small ones.
     for (const { number, sha, title } of good) {
       const joined = await run("git", ["-c", "merge.renames=false", "-c", "merge.directoryRenames=false", "merge-tree", "--write-tree", tip, sha], { cwd });
-      if (!joined.ok) { clash.set(number, /CONFLICT/.test(joined.out) ? "it doesn't join main cleanly" : joined.out.split("\n").at(-1)); continue; }
-      const tree = joined.said.split("\n")[0], [stray] = await strays(cwd, main, tip, tree, sha);
+      const tree = joined.said.split("\n")[0];
+      // Only a real conflict comes with a tree. Git's words don't say it, because git speaks the language of the computer.
+      if (!joined.ok) { clash.set(number, joined.code === 1 && /^[0-9a-f]{40}$/.test(tree) ? "it doesn't join main cleanly" : joined.out.split("\n").at(-1)); continue; }
+      const [stray] = await strays(cwd, main, tip, tree, sha);
       if (stray) { clash.set(number, `it would also change ${stray}, which isn't among its files`); continue; }
       const now = await changes(cwd, tip, tree), twice = await everChanged(cwd, sha, tip, now);
       // Two good edits of one file can fit together for git and still make a broken file, and nobody checked them together.
