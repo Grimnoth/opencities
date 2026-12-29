@@ -37,9 +37,9 @@ import { measuredPaths, pathsAlong } from "./records.mjs";
 import { pavedWalkIn } from "./records.mjs";
 import { asWalked } from "./paved.mjs";
 import { spreadsTrees } from "./records.mjs";
-import { lightWells, matchesTrees, slightCorners } from "./records.mjs";
+import { lightWells, leavesOldBlocks, matchesTrees, slightCorners } from "./records.mjs";
 import { withoutWells } from "./wells.mjs";
-import { besideRoads, matched } from "./matched.mjs";
+import { besideRoads, matched, withoutOldBlocks } from "./matched.mjs";
 import { raisesPeaks } from "./records.mjs";
 import { onRoads, standing, within } from "./standing.mjs";
 import { asAccess, NAMED, namedStreets } from "./ways.mjs";
@@ -309,6 +309,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     twins.set(b.t.name, [...same, { c, size: b.size }]);
     return true;
   });
+  if (leavesOldBlocks(center)) found = withoutOldBlocks(found, (b) => keeps(b.t));
   const mapped = found.length;
   const dense = more.length > 0 || found.length > most * DENSE || (joinsHouses(center) && found.length > most);
   let houses = [];
@@ -598,7 +599,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   if (neatTrees) { planted = planted.flatMap((t) => { const at = neat(p.to(t), t.tall); return at ? [{ ...t, at }] : []; }); const kept = mappedTrees.flatMap(([x, y, tall, ...more]) => { const at = neat([x, y], tall); return at ? [[...at, tall, ...more]] : []; }); mappedTrees.length = 0; for (const q of kept) mappedTrees.push(q); }
   const fromMap = mappedTrees.length;
   for (const t of planted) { const at = t.at ?? p.to(t); if (Math.max(...at.map(Math.abs)) <= h && !(t.scanned && (onRoof(at) || wetAt(at) || wired.has(spot(...at)))) && !(dryTrees && isWet(at))) mappedTrees.push([...at, t.tall, t.shape]); }
-  if (matchesTrees(center)) { const pairs = matched(mappedTrees.slice(0, fromMap), mappedTrees.slice(fromMap)), own = pairs.slice(0, fromMap), wide = roads.filter(([w]) => w > 3).map(([w, ...l]) => [w, Array.from({ length: l.length / 2 }, (_, i) => l.slice(i * 2, i * 2 + 2))]); mappedTrees.length = 0; for (const t of [...own, ...besideRoads(pairs.slice(fromMap), wide, { standing: own, closed: (q) => onRoof(q) || wetAt(q) })]) mappedTrees.push(t); }
+  if (matchesTrees(center)) { const pairs = matched(mappedTrees.slice(0, fromMap), mappedTrees.slice(fromMap)), wide = roads.filter(([w]) => w > 3).map(([w, ...l]) => [w, Array.from({ length: l.length / 2 }, (_, i) => l.slice(i * 2, i * 2 + 2))]), closed = (q) => onRoof(q) || wetAt(q), own = besideRoads(pairs.slice(0, fromMap), wide, { closed, most: 2, keep: true }); mappedTrees.length = 0; for (const t of [...own, ...besideRoads(pairs.slice(fromMap), wide, { standing: own, closed })]) mappedTrees.push(t); }
   // The city's list and the map often hold the same tree.
   if (planted.length && !matchesTrees(center)) { const seen = new Set(); for (let i = mappedTrees.length - 1; i >= 0; i--) { const k = spot(mappedTrees[i][0], mappedTrees[i][1]); if (i < fromMap && seen.has(k)) mappedTrees.splice(i, 1); else seen.add(k); } }
   if (planted.length) mappedTrees.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]));

@@ -49,6 +49,8 @@ export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
 export const lightWells = (center) => cityAt(center)?.wells;
 /** How far, in half meters, a corner of a building's section may stand out from a straight wall and still be left out. 0 keeps every corner. */
 export const slightCorners = (center) => cityAt(center)?.slight ?? 0;
+/** Whether outlines of whole blocks go where the map also has each of their houses. */
+export const leavesOldBlocks = (center) => Boolean(cityAt(center)?.oldBlocks);
 /** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
 export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
 

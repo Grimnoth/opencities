@@ -1,6 +1,8 @@
 // Brings together the trees that mappers drew one by one and the treetops that a laser scan found, where both hold most of a city's trees.
 // A mapper knows where the trunk stands and often the species, and the scan knows how tall the tree is. So a mapped tree keeps its place and shape, and takes the height of the treetop beside it.
 
+import { inside, middle } from "./geo.mjs";
+
 /** `mapped` and `scanned` are [x, y, meters tall, shape] in half meters. Each treetop goes to at most one mapped tree, up to `far` half meters away, the nearest pairs first. Mapped trees without one stay as they are, because young ones are too small for a scan. */
 export function matched(mapped, scanned, far = 8) {
   const cells = new Map(), key = (x, y) => Math.floor(x / far) * 100003 + Math.floor(y / far), pairs = [];
@@ -11,8 +13,28 @@ export function matched(mapped, scanned, far = 8) {
   return [...mapped.map(([x, y, h, ...more], m) => [x, y, tall.get(m) ?? h, ...more]), ...scanned.filter((_, i) => !used.has(i))];
 }
 
-/** Moves treetops that hang over a street back to its edge, because the trunk stands on the sidewalk. `roads` holds each street's width in meters and its middle line, and `closed` says where no tree can stand. One further than `most` meters in, or without room beside the street or another tree, goes. */
-export function besideRoads(trees, roads, { standing = [], closed = () => false, most = 4 } = {}) {
+/** Buildings without the old outlines of whole blocks that stayed on the map after somebody drew each house in them. Such an outline has at least three smaller buildings inside, which cover nearly all of it. `keeps` says which ones always stay. */
+export function withoutOldBlocks(buildings, keeps = () => false) {
+  const CELL = 200, cells = new Map();
+  for (const b of buildings) { const [x, y] = middle(b.ring), k = Math.floor(x / CELL) * 100003 + Math.floor(y / CELL); (cells.get(k) ?? cells.set(k, []).get(k)).push(b); }
+  return buildings.filter((b) => {
+    if (keeps(b) || b.size < 300) return true;
+    const [x0, y0, x1, y1] = b.box, within = [];
+    for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(y0 / CELL); j <= Math.floor(y1 / CELL); j++) for (const o of cells.get(i * 100003 + j) ?? []) if (o !== b && o.size < b.size * 0.7 && inside(middle(o.ring), b.ring)) within.push(o);
+    if (within.length < 3) return true;
+    let all = 0, under = 0;
+    for (let i = 0; i < 30; i++) for (let j = 0; j < 30; j++) {
+      const q = [x0 + ((i + 0.5) / 30) * (x1 - x0), y0 + ((j + 0.5) / 30) * (y1 - y0)];
+      if (!inside(q, b.ring)) continue;
+      all++;
+      if (within.some((o) => inside(q, o.outer ?? o.ring))) under++;
+    }
+    return under < all * 0.85;
+  });
+}
+
+/** Moves treetops that hang over a street back to its edge, because the trunk stands on the sidewalk. `roads` holds each street's width in meters and its middle line, and `closed` says where no tree can stand. One further than `most` meters in, or without room beside the street or another tree, goes, or stays where it is with `keep`. */
+export function besideRoads(trees, roads, { standing = [], closed = () => false, most = 4, keep = false } = {}) {
   const CELL = 40, key = (x, y) => Math.floor(x / CELL) * 100003 + Math.floor(y / CELL), cells = new Map(), stood = new Map();
   for (const [w, line] of roads) for (let i = 1; i < line.length; i++) {
     const [a, b] = [line[i - 1], line[i]], wide = w + 2;
@@ -33,9 +55,8 @@ export function besideRoads(trees, roads, { standing = [], closed = () => false,
   const kept = [], over = [];
   for (const t of trees) { const [far, out] = deepest(t); if (far <= 0) { kept.push(t); put(t); } else over.push([far, out, t]); }
   for (const [far, out, t] of over) {
-    if (far > most * 2) continue;
     const at = [Math.round(t[0] + out[0] * (far + 1.4)), Math.round(t[1] + out[1] * (far + 1.4))];
-    if (deepest(at)[0] > 0 || closed(at) || crowded(at)) continue;
+    if (far > most * 2 || deepest(at)[0] > 0 || closed(at) || crowded(at)) { if (keep) { kept.push(t); put(t); } continue; }
     const moved = [...at, ...t.slice(2)];
     kept.push(moved); put(moved);
   }

@@ -103,17 +103,17 @@
   ],
   "most": 44200,
   "counts": {
-    "mapped": 54651,
+    "mapped": 54645,
     "drawn": 44208,
     "recorded": 43294,
     "floors": 723,
     "guessed": 191,
-    "sections": 95238,
+    "sections": 95271,
     "bridges": 987,
-    "trees": 134078,
-    "mappedTrees": 134497,
-    "joined": 10449,
-    "blocks": 6441
+    "trees": 134077,
+    "mappedTrees": 134496,
+    "joined": 10443,
+    "blocks": 6438
   },
   "relief": 300,
   "built": "2026-12-29",

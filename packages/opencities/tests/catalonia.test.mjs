@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EMPTY, heightOf, scaleOf, wholePicture } from "../src/builder/catalonia.mjs";
 import { lightWells, slightCorners } from "../src/builder/records.mjs";
-import { besideRoads, matched } from "../src/builder/matched.mjs";
+import { besideRoads, matched, withoutOldBlocks } from "../src/builder/matched.mjs";
 import sharp from "sharp";
 import { enclosed, withoutWells } from "../src/builder/wells.mjs";
 
@@ -71,4 +71,14 @@ test("a treetop over a street goes back to the sidewalk, and none stands in the 
   // The one on the sidewalk stays, the ones near the edge move out, and the ones in the middle or beside another tree go.
   assert.deepEqual(kept, [[30, 0, 9], [11, 0, 9], [-11, 80, 12, 3]]);
   assert.deepEqual(besideRoads([[7, 0, 9]], roads, { closed: ([x]) => x > 10 }), []);
+  // One that a mapper drew moves only a little, and is never lost.
+  assert.deepEqual(besideRoads([[8, 0, 9], [1, 50, 9]], roads, { most: 2, keep: true }), [[11, 0, 9], [1, 50, 9]]);
+});
+
+test("the old outline of a block goes once each of its houses is on the map", () => {
+  const house = (x, y, w, h) => ({ ...box(x, y, w, h), box: [x, y, x + w, y + h] }), block = house(0, 0, 90, 60), houses = [house(0, 0, 30, 60), house(30, 0, 30, 60), house(60, 0, 30, 60)];
+  assert.deepEqual(withoutOldBlocks([block, ...houses]), houses);
+  // A large building with a few small ones on it, and one that somebody named, stay.
+  assert.equal(withoutOldBlocks([block, ...houses.slice(0, 2), house(65, 5, 5, 5)]).length, 4);
+  assert.equal(withoutOldBlocks([block, ...houses], (b) => b === block).length, 4);
 });
