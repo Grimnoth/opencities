@@ -216,7 +216,7 @@ export const PHOTOS = {
   },
   // Only around Barcelona. Its roofs and trees fill the whole middle photo, which takes three times as many bytes as elsewhere, so that one is saved smaller. `under` changes a photo with something else that is known about its ground. The photos end a little way out to sea, and come back see-through there.
   barcelona: {
-    country: "es", area: [41.32, 2.08, 41.46, 2.25], box: [41.32, 2.08, 41.46, 2.25], cast: [1, 1, 1], midSize: [2560, 1536], under: shadeUnderTrees,
+    country: "es", area: [41.32, 2.08, 41.46, 2.25], box: [41.32, 2.08, 41.46, 2.25], cast: [0.87, 0.89, 0.88], midSize: [2560, 1536], roads: true, under: shadeUnderTrees,
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: `ortofoto_25cm_${infrared ? "infraroig" : "color"}_2025`, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), Orthophoto of Catalonia 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
   },
