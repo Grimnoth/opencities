@@ -128,8 +128,8 @@ export function beside<T extends { id: string; reach: number }>(buildings: T[], 
   return best;
 }
 
-/** The first building a ray meets. With the ground, a building behind a hill doesn't count. */
-export function pick(ray: THREE.Ray, solids: Solid[], ground?: Ground): Solid | null {
+/** The first building a ray meets, and how far along the ray it is. With the ground, a building behind a hill doesn't count. */
+export function pickAt(ray: THREE.Ray, solids: Solid[], ground?: Ground): { solid: Solid; far: number } | null {
   let best: Solid | null = null, near = Infinity;
   const hit = new THREE.Vector3(), { origin: o, direction: d } = ray;
   for (const s of solids) {
@@ -154,8 +154,10 @@ export function pick(ray: THREE.Ray, solids: Solid[], ground?: Ground): Solid | 
   }
   // Steps grow with the distance. The last part is the building's own foot, which may be in a slope.
   if (best && ground) for (let k = 2; k < near - 6; k += Math.max(2, k * 0.03)) if (ground(o.x + d.x * k, o.z + d.z * k) > o.y + d.y * k + 0.5) return null;
-  return best;
+  return best && { solid: best, far: near };
 }
+/** The first building a ray meets. */
+export const pick = (ray: THREE.Ray, solids: Solid[], ground?: Ground) => pickAt(ray, solids, ground)?.solid ?? null;
 
 /** A see-through shell around the chosen building. */
 export function shell(solids: Solid[]) {

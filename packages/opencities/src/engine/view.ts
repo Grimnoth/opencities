@@ -16,7 +16,7 @@ import type { Part } from "./parts.ts";
 import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, type Landmark, type Place, type Sight } from "./data.ts";
 import { readFacts } from "./facts.ts";
 import type { Time } from "./light.ts";
-import { apart, beside, blocksOf, holds, only, pick, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
+import { apart, beside, blocksOf, holds, only, pick, pickAt, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
 import { prepare as prepareFor } from "./prepare.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
 import { tilesOf } from "./house-roofs.ts";
@@ -34,7 +34,8 @@ import type { SignFile } from "./explore/street-signs.ts";
 import type { SmallMap } from "./explore/map.ts";
 import type { wear } from "./explore/vr.ts";
 import { highestOf } from "./hills.ts";
-import { besides, type Neighbor } from "./beside.ts";
+import { besides, type Neighbor, travelersIn } from "./beside.ts";
+import { credited, cropOf, groundUnder, lightJpeg, LONGEST, onScreen, type Still, without } from "./still.ts";
 
 /** Someone who roams, as others see them: a spot on Earth in degrees, meters above the sea, and which way they face. */
 export type Presence = { lat: number; lon: number; y: number; turn: number; /** Off the ground. */ air: boolean; /** Held up, instead of falling. */ hover: boolean; way: Seen; coat: PaintName };
@@ -394,8 +395,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     tag.low = kind === "camp" || kind === "icefall";
   }
   /** Whether the ground leaves a spot in view. A `low` one, such as a camp in a valley, is easily hidden by the brow of the hill someone stands on, so the ground is read more closely. */
-  const inView = (at: THREE.Vector3, low = false) => {
-    const eye = camera.position, long = eye.distanceTo(at), n = Math.min(60, Math.ceil(long / 80));
+  const inView = (at: THREE.Vector3, low = false, eye = camera.position) => {
+    const long = eye.distanceTo(at), n = Math.min(60, Math.ceil(long / 80));
     const hidden = (t: number, slack: number) => city.ground(eye.x + (at.x - eye.x) * t, eye.z + (at.z - eye.z) * t) > eye.y + (at.y - eye.y) * t + slack;
     // The rock right around a peak or a fall doesn't count.
     if (low) for (let d = 3; long - d > 160; d += Math.min(40, 2 + d * 0.1)) { if (hidden(d / long, Math.min(1, d * 0.02))) return false; }
@@ -405,13 +406,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   /** The named sight under a tap or the mouse, with some room around it for fingers. */
   const nameUnder = (e: { clientX: number; clientY: number }, room: number) => tags.find((t) => { if (!(t.sight ?? t.pin) || t.node.style.visibility === "hidden") return false; const r = t.node.getBoundingClientRect(); return e.clientX > r.left - room && e.clientX < r.right + room && e.clientY > r.top - room && e.clientY < r.bottom + room; });
   const idUnder = (e: { clientX: number; clientY: number }, room: number) => { const t = nameUnder(e, room); return t?.sight ?? t?.pin; };
+  const rayAt = (x: number, y: number, eye = camera) => { const caster = new THREE.Raycaster(); caster.setFromCamera(new THREE.Vector2(x, y), eye); return caster.ray; };
+  /** The first building a look meets. One without a map id has nothing to tell, but it still stands in front of others. */
+  const inFront = (ray: THREE.Ray) => pickAt(ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground);
   /** The map id of the building at a spot on the screen, from -1 to 1 each way. */
-  const under = (x: number, y: number) => {
-    const caster = new THREE.Raycaster();
-    caster.setFromCamera(new THREE.Vector2(x, y), camera);
-    // Buildings without a map id have nothing to tell, but they still stand in front of others.
-    return pick(caster.ray, [...solids(), ...(streaming ? mapWalls() : walls())], city.ground)?.id || null;
-  };
+  const under = (x: number, y: number) => inFront(rayAt(x, y))?.solid.id || null;
   /** The side to look from: open country far below, and not much of a turn. A cliff shows its face there, and a fall its whole drop. */
   const facing = (x: number, z: number, distance: number) => {
     const at = new THREE.Vector3(x, city.ground(x, z) + 12, z), eye = new THREE.Vector3();
@@ -794,22 +793,30 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const comeOut = () => { entry++; inside?.leave(); inside = null; };
   /** The picture on the screen, with the credit that the map licenses require. It must be read right after it is drawn. */
   const keep = (done: (picture: Blob | null) => void) => {
-    const out = document.createElement("canvas"), c = out.getContext("2d");
-    if (!c) return done(null);
-    out.width = view.width; out.height = view.height;
-    c.drawImage(view, 0, 0);
-    const size = Math.max(11, Math.round(out.width / 90)), pad = size / 2, lines: string[] = [];
-    c.font = `500 ${size}px system-ui,sans-serif`;
-    for (const part of (credit.textContent ?? "").split(" | ")) {
-      const longer = lines.length ? `${lines[lines.length - 1]} | ${part}` : part;
-      if (lines.length && c.measureText(longer).width <= out.width - pad * 2) lines[lines.length - 1] = longer; else lines.push(part);
-    }
-    const wide = Math.max(...lines.map((l) => c.measureText(l).width)) + pad * 2, tall = lines.length * size * 1.4 + pad;
-    c.fillStyle = "rgba(10,10,10,.6)";
-    c.fillRect(out.width - wide, out.height - tall, wide, tall);
-    c.fillStyle = "#fff"; c.textAlign = "right"; c.textBaseline = "top";
-    lines.forEach((l, i) => c.fillText(l, out.width - pad, out.height - tall + pad / 2 + i * size * 1.4));
+    const out = credited(view, credit.textContent ?? "");
+    if (!out) return done(null);
     out.toBlob(done, "image/jpeg", 0.92);
+  };
+  /** Waits for a picture without anyone in it. */
+  let empty: ((still: Promise<Still | null> | null) => void) | null = null;
+  const noStill = () => { empty?.(null); empty = null; };
+  /** Copies the picture that was just drawn, and remembers from where. It finds out what a spot shows only when someone asks. */
+  const stillNow = async (): Promise<Still | null> => {
+    const crop = cropOf(view.width, view.height), out = credited(view, credit.textContent ?? "", crop, LONGEST), [w, h] = [view.width, view.height];
+    if (!out) return null;
+    const eye = camera.clone(), far = city.far.value, at = eye.position, way = eye.getWorldDirection(new THREE.Vector3());
+    const spot = (x: number, z: number): [number, number] => [place.center[0] - z / 111320, place.center[1] + x / (111320 * Math.cos((place.center[0] * Math.PI) / 180))], [lat, lon] = spot(at.x, at.z);
+    const picture = await lightJpeg(out);
+    return picture && { picture, width: out.width, height: out.height, eye: { lat, lon, y: at.y + zeroOf(data.hills, place), facing: Math.atan2(-way.x, -way.z), tilt: Math.asin(Math.max(-1, Math.min(1, way.y))) }, under(x, y) {
+      const across = onScreen(crop, w, h, x, y), ray = rayAt(...across, eye), wall = inFront(ray);
+      if (wall?.solid.id) { const p = ray.at(wall.far, new THREE.Vector3()); return { id: wall.solid.id, at: spot(p.x, p.z) }; }
+      // A summit is a point, so a mark close to it means the peak.
+      const v = new THREE.Vector3(), away = (t: Tag) => { v.copy(t.at).project(eye); return v.z < 1 ? Math.hypot((v.x - across[0]) * w, (v.y - across[1]) * h) / 2 : Infinity; };
+      const named = tags.filter((t) => t.sight && away(t) < crop.width * 0.04 && at.distanceTo(t.at) < (t.from ?? 0) && inView(t.at, t.low, at)).sort((a, b) => away(a) - away(b))[0]?.sight;
+      if (named) return { id: named, at: parkSights[named].at };
+      const p = wall ? ray.at(wall.far, new THREE.Vector3()) : groundUnder(ray, groundAt, far);
+      return p && { id: null, at: spot(p.x, p.z) };
+    } };
   };
   const flare = sunFlare(renderer, city.pictures.uniforms);
   const draw = (now: number) => {
@@ -821,6 +828,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     const elapsed = now - before, dt = Math.max(0, Math.min(0.05, elapsed / 1000 || 0)), follow = still ? 1 : Math.min(1, dt * 9);
     before = now;
     if (inside) {
+      noStill();
       // The room follows the city's time of day, also when it changes while someone is inside.
       city.settle(still ? 1 : Math.min(1, dt * 2.6));
       inside.step(dt);
@@ -872,19 +880,29 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     edge.material.opacity = still ? 0.6 : Math.max(0.3, Math.min(1, 3 - (now - chosenAt) / 1200));
     close?.step(renderer, camera);
     // Both eyes share one picture, which the cut between two maps can't follow yet, so a headset shows this map alone.
-    if (headset) { for (const t of tags) t.node.style.visibility = "hidden"; city.clip(camera.position, city.far.value); city.before(renderer); return renderer.render(city.scene, headset.eyes); }
-    city.before(renderer);
-    if (next) {
-      const riding = Boolean(person || vehicle?.frame);
-      next.look(camera, look, riding ? 2200 : 900 + cam.distance * 2);
-      next.step(settle, still ? 0 : dt, !!person);
-      next.render(city.scene, camera, look, riding ? 60 : cam.distance, city.far.value, city.scale.value, trafficUrl);
-    } else renderer.render(city.scene, camera);
-    city.finish(renderer);
-    flare.draw(camera, city.sun(), dt, still, wake);
+    if (headset) { noStill(); for (const t of tags) t.node.style.visibility = "hidden"; city.clip(camera.position, city.far.value); city.before(renderer); return renderer.render(city.scene, headset.eyes); }
+    const paint = () => {
+      city.before(renderer);
+      if (next) {
+        const riding = Boolean(person || vehicle?.frame);
+        next.look(camera, look, riding ? 2200 : 900 + cam.distance * 2);
+        next.step(settle, still ? 0 : dt, !!person);
+        next.render(city.scene, camera, look, riding ? 60 : cam.distance, city.far.value, city.scale.value, trafficUrl);
+      } else renderer.render(city.scene, camera);
+      city.finish(renderer);
+      flare.draw(camera, city.sun(), dt, still, wake);
+    };
+    const alone = revealed ? empty : null;
+    if (alone) {
+      empty = null;
+      let taken: Promise<Still | null> | null = null;
+      try { without([...travelersIn(city.scene), glow, edge], () => { paint(); taken = stillNow().catch(() => null); }); } finally { alone(taken); }
+      // Without motion nothing else would bring everybody back.
+      if (still) wake();
+    } else paint();
     if (!revealed && coming?.covered()) reveal();
     if(releaseDraw){setTimeout(releaseDraw,0);releaseDraw=undefined}
-    if (shot && revealed) { const done = shot; shot = null; keep(done); }
+    if (shot && revealed && !alone) { const done = shot; shot = null; keep(done); }
     if (revealed && !askedForSurfaces) {
       askedForSurfaces = true;
       void city.surfaces.load(base, wake);
@@ -1195,6 +1213,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     disposed = true;
     clearTimeout(deadline);
     shot?.(null); shot = null;
+    noStill();
     entering++;
     cancelLanding();
     buildingStream?.dispose();
@@ -1571,6 +1590,11 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       if (!person || worn || resting || !visible || gone()) return Promise.resolve(null);
       return new Promise((done) => { shot?.(null); shot = done; wake(); });
     },
+    /** The next picture of the city without anyone in it, from the map or while someone roams. It says what is at each of its spots too. Null when there is none to take, such as inside a building. */
+    still(): Promise<Still | null> {
+      if (!revealed || inside || vehicle || worn || resting || !visible || gone()) return Promise.resolve(null);
+      return new Promise((done) => { noStill(); empty = done; wake(); });
+    },
     /** Puts a person in the city, on the street nearest to a spot, to the place's own starting spot, or to the middle of the view if someone has moved it. Facing is a compass direction in degrees. With a stop of the tour, they start in the air a short flight from it. With `where`, they arrive exactly at the spot, at that height above the sea and looking that way, as someone who was invited there. */
     async explore(folder: string, avatar: string, at?: [lat: number, lon: number], facing = 0, stop?: Landmark, where?: { y: number; facing: number }) {
       if (person || enteringStreet || vehicle || loadingVehicle || gone()) return null;
@@ -1660,6 +1684,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       if (resting === on) return;
       resting = on;
       if (on) {
+        noStill();
         next?.park(keep);
         cancelAnimationFrame(frame); frame = 0;
       } else if (person && !gone()) {

@@ -16,6 +16,8 @@ export function addTraveler(scene: THREE.Scene, ...parts: THREE.Object3D[]) {
   for (const part of parts) part.traverse((o) => traveling.add(o));
   scene.add(...parts);
 }
+/** Everybody in a scene: the person at this screen and all others, with their rides, names and light. */
+export const travelersIn = (scene: THREE.Scene) => scene.children.filter((o) => traveling.has(o));
 
 /** A map right next to this one. */
 export type Neighbor = Area & { name: string; /** How much graphics memory its shapes take, in megabytes. */ shapes?: number };

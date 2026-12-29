@@ -12,3 +12,4 @@ export type { View } from "./explore/views.ts";
 export { neighborsOf, regions, type Region, type Shown } from "./regions.ts";
 export { type Time } from "./light.ts";
 export { STYLES } from "./styles.ts";
+export type { Still } from "./still.ts";
