@@ -45,6 +45,9 @@ export const finerIn = (center) => cityAt(center)?.finer ?? null;
 /** Whether tall trees lean over this city's homes, and its scan doesn't tell them from roofs. */
 export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
 
+/** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
+export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
+
 /** How many of the trees at a spot are palms, from 0 to 1, for trees whose species nobody recorded. */
 export const palmsIn = (center) => cityAt(center)?.palms ?? null;
 

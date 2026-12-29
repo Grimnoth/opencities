@@ -213,6 +213,12 @@ export const PHOTOS = {
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geo.dgterritorio.gov.pt/wms/ortos2025?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `Ortos2025-${infrared ? "IRG" : "RGB"}`, STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Direção-Geral do Território, Ortofotos 25 cm, Portugal Continental, 2025", license: "CC BY 4.0", url: "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/" },
   },
+  // Only around Barcelona. Its roofs and trees fill the whole middle photo, which takes three times as many bytes as elsewhere, so that one is saved smaller. The photos end a little way out to sea, and come back see-through there.
+  barcelona: {
+    country: "es", area: [41.32, 2.08, 41.46, 2.25], box: [41.32, 2.08, 41.46, 2.25], cast: [1, 1, 1], midSize: [2560, 1536],
+    at: ([w, s, e, n], size, { infrared } = {}) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: `ortofoto_25cm_${infrared ? "infraroig" : "color"}_2025`, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
+    source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), Orthophoto of Catalonia 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
+  },
   // Only around Mount Fuji.
   jp: { area: FUJI, snowy: true, read: fujiPhoto, source: FUJI_PHOTO },
   // Only around Kyoto.
@@ -473,7 +479,7 @@ export async function photosFor([lat0, lon0], reach, folder, { country = "us", y
   const toned = async (png, across, even, off) => { const { data, info } = await raw(png); return sharp(even(data, info.width, across, off), { raw: { width: info.width, height: info.height, channels: 3 } }); };
   const saved = await Promise.all(shots.map(async ({ name, wide, lit: png }, k) => {
     const lit = tone ? await toned(png, widths[k] / widths[2], tone, [middles[k][0] / (2 * widths[2]), -middles[k][1] / (2 * widths[2])]) : sharp(png);
-    const [full, small] = (name === "far" && PHOTOS[country].farSize) || (name === "near" && closer) || [3584, wide ? 2048 : 1024];
+    const [full, small] = (name === "far" && PHOTOS[country].farSize) || (name === "mid" && PHOTOS[country].midSize) || (name === "near" && closer) || [3584, wide ? 2048 : 1024];
     return [name, await lit.clone().resize({ width: full, withoutEnlargement: true }).webp({ quality: wide ? 60 : 68 }).toBuffer(), await lit.clone().resize({ width: small, withoutEnlargement: true }).webp({ quality: 66 }).toBuffer()];
   }));
   if (beyond && !endsAtBorder(PHOTOS[country])) {

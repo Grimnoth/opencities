@@ -96,22 +96,173 @@
   "maintainers": [
     "tongtongflyaway"
   ],
-  "photos": null,
+  "photos": [
+    880,
+    2024,
+    4620
+  ],
   "most": 44200,
   "counts": {
     "mapped": 54651,
     "drawn": 44200,
-    "recorded": 262,
-    "floors": 26668,
-    "guessed": 17270,
-    "sections": 69318,
-    "bridges": 1117,
-    "trees": 85272,
-    "mappedTrees": 60664
+    "recorded": 43294,
+    "floors": 715,
+    "guessed": 191,
+    "sections": 100049,
+    "bridges": 959,
+    "trees": 135938,
+    "mappedTrees": 136413,
+    "joined": 10449,
+    "blocks": 6462
   },
-  "relief": 301,
-  "built": "2026-12-27",
+  "relief": 299,
+  "built": "2026-12-29",
   "added": "2026-12-27",
+  "view": {
+    "at": [
+      41.4036,
+      2.1744
+    ],
+    "facing": 12,
+    "distance": 800,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      41.40475,
+      2.17612
+    ],
+    "facing": 228,
+    "rise": -0.25
+  },
+  "landmarks": [
+    {
+      "id": "r9194723",
+      "name": "Sagrada Família",
+      "wikidata": "Q48435",
+      "names": {
+        "zh": "圣家堂",
+        "es": "Templo Expiatorio de la Sagrada Familia",
+        "fr": "Sagrada Família",
+        "ja": "サグラダ・ファミリア",
+        "de": "Sagrada Família",
+        "pt": "Templo Expiatório da Sagrada Família",
+        "it": "Sagrada Família",
+        "ko": "사그라다 파밀리아",
+        "hi": "सग्रादा फैमिलिया",
+        "pl": "Sagrada Família",
+        "ru": "Саграда Фамилия",
+        "he": "סגרדה פמיליה",
+        "fi": "Sagrada Família",
+        "ar": "ساغرادا فاميليا",
+        "id": "Sagrada Família",
+        "tr": "Sagrada Família",
+        "vi": "Sagrada Família",
+        "th": "ซากราดาฟามิลิอา"
+      }
+    },
+    {
+      "id": "w672895475",
+      "name": "Park Güell",
+      "wikidata": "Q212867",
+      "also": [
+        "w576889603",
+        "w126856515"
+      ],
+      "names": {
+        "zh": "桂尔公园",
+        "es": "Park Güell",
+        "fr": "Parc Güell",
+        "ja": "グエル公園",
+        "de": "Park Güell",
+        "pt": "Parque Güell",
+        "it": "Parco Güell",
+        "ko": "구엘 공원",
+        "hi": "पार्क गुएल",
+        "pl": "Park Güell",
+        "ru": "Парк Гуэль",
+        "he": "פארק גואל",
+        "fi": "Güellin puisto",
+        "ar": "منتزه غويل",
+        "id": "Park Güell",
+        "tr": "Güell Parkı",
+        "th": "ปาร์กเกว็ลย์"
+      }
+    },
+    {
+      "id": "r8974896",
+      "name": "Casa Milà",
+      "wikidata": "Q207870",
+      "names": {
+        "zh": "米拉之家",
+        "es": "Casa Milá",
+        "fr": "Casa Milà",
+        "ja": "カサ・ミラ",
+        "de": "Casa Milà",
+        "pt": "Casa Milà",
+        "it": "Casa Milà",
+        "ko": "카사 밀라",
+        "hi": "कासा मीला",
+        "pl": "Casa Milà",
+        "ru": "Каса-Мила",
+        "he": "קאזה מילה",
+        "fi": "Casa Milà",
+        "ar": "كازاميلا",
+        "id": "Casa Milà",
+        "tr": "Casa Milà",
+        "vi": "Casa Milà"
+      }
+    },
+    {
+      "id": "r5503051",
+      "name": "Camp Nou",
+      "wikidata": "Q159848",
+      "names": {
+        "zh": "诺坎普球场",
+        "es": "Camp Nou",
+        "fr": "Camp Nou",
+        "ja": "カンプ・ノウ",
+        "de": "Camp Nou",
+        "pt": "Camp Nou",
+        "it": "Camp Nou",
+        "ko": "캄 노우",
+        "hi": "कैम्प नोऊ",
+        "pl": "Camp Nou",
+        "ru": "Камп Ноу",
+        "he": "קאמפ נואו",
+        "fi": "Camp Nou",
+        "ar": "كامب نو",
+        "id": "Camp Nou",
+        "tr": "Camp Nou",
+        "vi": "Sân vận động Nou Camp",
+        "ne": "क्याम्प नउ",
+        "th": "กัมนอว์"
+      }
+    },
+    {
+      "id": "r3298476",
+      "name": "Barcelona Cathedral",
+      "wikidata": "Q17155",
+      "names": {
+        "zh": "巴塞罗那主教座堂",
+        "es": "Catedral de Santa Eulalia de Barcelona",
+        "fr": "Cathédrale Sainte-Eulalie de Barcelone",
+        "ja": "サンタ・エウラリア大聖堂",
+        "de": "Kathedrale von Barcelona",
+        "pt": "Catedral de Barcelona",
+        "it": "Cattedrale di Barcellona",
+        "hi": "बार्सिलोना गिरजाघर",
+        "pl": "Katedra św. Eulalii w Barcelonie",
+        "ru": "Собор Святого Креста и Святой Евлалии",
+        "he": "קתדרלת אולליה הקדושה",
+        "fi": "Pyhän Ristin ja Pyhän Eulaalian katedraali",
+        "ar": "كاتدرائية برشلونة",
+        "id": "Katedral Barcelona",
+        "tr": "Barselona Katedrali",
+        "vi": "Nhà thờ chính tòa Barcelona"
+      }
+    }
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -123,13 +274,19 @@
       "name": "Terrain Tiles (Mapzen, hosted by AWS)",
       "license": "Various open licenses",
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights along the water"
+      "used": "Ground heights"
     },
     {
-      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), laser scans of 2021 to 2023, edited by OpenCities",
       "license": "CC BY 4.0",
-      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
-      "used": "Ground heights on land"
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Elevations/Territorial-elevations/Elevation-models",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), laser scans of 2021 to 2023, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Data-and-products/Elevations/Territorial-elevations/Elevation-models",
+      "used": "Positions and heights of trees"
     },
     {
       "name": "tongtongflyaway",
@@ -148,30 +305,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/poble-sec.mjs",
       "used": "El Molino, Plaça de la Bella Dorita and the steps on Carrer de Salvà"
+    },
+    {
+      "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), Orthophoto of Catalonia 25 cm, 2025",
+      "license": "CC BY 4.0",
+      "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
+      "used": "Aerial photos"
     }
-  ],
-  "view": {
-    "at": [
-      41.4036,
-      2.1744
-    ],
-    "facing": 12,
-    "distance": 800,
-    "rise": 0.27
-  },
-  "landmarks": [
-    {"id":"r9194723","name":"Sagrada Família","wikidata":"Q48435","names":{"zh":"圣家堂","es":"Templo Expiatorio de la Sagrada Familia","fr":"Sagrada Família","ja":"サグラダ・ファミリア","de":"Sagrada Família","pt":"Templo Expiatório da Sagrada Família","it":"Sagrada Família","ko":"사그라다 파밀리아","hi":"सग्रादा फैमिलिया","pl":"Sagrada Família","ru":"Саграда Фамилия","he":"סגרדה פמיליה","fi":"Sagrada Família","ar":"ساغرادا فاميليا","id":"Sagrada Família","tr":"Sagrada Família","vi":"Sagrada Família","th":"ซากราดาฟามิลิอา"}},
-    {"id":"w672895475","name":"Park Güell","wikidata":"Q212867","also":["w576889603","w126856515"],"names":{"zh":"桂尔公园","es":"Park Güell","fr":"Parc Güell","ja":"グエル公園","de":"Park Güell","pt":"Parque Güell","it":"Parco Güell","ko":"구엘 공원","hi":"पार्क गुएल","pl":"Park Güell","ru":"Парк Гуэль","he":"פארק גואל","fi":"Güellin puisto","ar":"منتزه غويل","id":"Park Güell","tr":"Güell Parkı","th":"ปาร์กเกว็ลย์"}},
-    {"id":"r8974896","name":"Casa Milà","wikidata":"Q207870","names":{"zh":"米拉之家","es":"Casa Milá","fr":"Casa Milà","ja":"カサ・ミラ","de":"Casa Milà","pt":"Casa Milà","it":"Casa Milà","ko":"카사 밀라","hi":"कासा मीला","pl":"Casa Milà","ru":"Каса-Мила","he":"קאזה מילה","fi":"Casa Milà","ar":"كازاميلا","id":"Casa Milà","tr":"Casa Milà","vi":"Casa Milà"}},
-    {"id":"r5503051","name":"Camp Nou","wikidata":"Q159848","names":{"zh":"诺坎普球场","es":"Camp Nou","fr":"Camp Nou","ja":"カンプ・ノウ","de":"Camp Nou","pt":"Camp Nou","it":"Camp Nou","ko":"캄 노우","hi":"कैम्प नोऊ","pl":"Camp Nou","ru":"Камп Ноу","he":"קאמפ נואו","fi":"Camp Nou","ar":"كامب نو","id":"Camp Nou","tr":"Camp Nou","vi":"Sân vận động Nou Camp","ne":"क्याम्प नउ","th":"กัมนอว์"}},
-    {"id":"r3298476","name":"Barcelona Cathedral","wikidata":"Q17155","names":{"zh":"巴塞罗那主教座堂","es":"Catedral de Santa Eulalia de Barcelona","fr":"Cathédrale Sainte-Eulalie de Barcelone","ja":"サンタ・エウラリア大聖堂","de":"Kathedrale von Barcelona","pt":"Catedral de Barcelona","it":"Cattedrale di Barcellona","hi":"बार्सिलोना गिरजाघर","pl":"Katedra św. Eulalii w Barcelonie","ru":"Собор Святого Креста и Святой Евлалии","he":"קתדרלת אולליה הקדושה","fi":"Pyhän Ristin ja Pyhän Eulaalian katedraali","ar":"كاتدرائية برشلونة","id":"Katedral Barcelona","tr":"Barselona Katedrali","vi":"Nhà thờ chính tòa Barcelona"}}
-  ],
-  "walk": {
-    "at": [
-      41.40475,
-      2.17612
-    ],
-    "facing": 228,
-    "rise": -0.25
-  }
+  ]
 }
