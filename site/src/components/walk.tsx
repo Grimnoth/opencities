@@ -288,7 +288,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
     // Reading it now, because walking starts on foot.
     const rode = again && !wearing ? ridden.current : null;
     try {
-      const walker = await city.current?.explore(FOLDER, a, arrive?.at, 0, arrive ? undefined : stop ?? undefined, arrive ? { y: arrive.y, facing: arrive.facing } : undefined);
+      const walker = await city.current?.explore(FOLDER, a, arrive?.at, 0, arrive ? undefined : stop ?? undefined, arrive ?? undefined);
       if (request.signal.aborted) return;
       if (!walker) return setState("failed");
       me.current = walker;

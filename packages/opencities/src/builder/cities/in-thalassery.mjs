@@ -1,4 +1,4 @@
-import { GEDTM, townGround } from "../gedtm.mjs";
+import { bareGround, GEDTM } from "../gedtm.mjs";
 import { insideOf, METERS, project } from "../geo.mjs";
 import { overpass } from "../net.mjs";
 import { overturePieces } from "../overture.mjs";
@@ -8,8 +8,10 @@ import { landFrom } from "../shapes.mjs";
 const unit = (v) => Math.max(0, Math.min(1, v));
 const smooth = (v) => { const t = unit(v); return t * t * (3 - 2 * t); };
 
-async function coastalGround(box, say, ways) {
-  const ground = await townGround(box, say, ways);
+async function coastalGround(box, say) {
+  say("Reading bare ground from GEDTM30...");
+  // `townGround` would cut real hillsides here, by up to 20 m, to make the lanes on them less steep. The town has few towers that could leave false hills.
+  const ground = await bareGround(box);
   const [s, w, n, e] = box, projection = project([(s + n) / 2, (w + e) / 2]);
   const edge = Math.round((n - s) * METERS) + 400;
   const bounds = [s - 0.003, w - 0.003, n + 0.003, e + 0.003].map((v) => v.toFixed(5));
@@ -47,6 +49,9 @@ export default {
   groundSource: { ...GEDTM, used: "Bare ground, adjusted along the OpenStreetMap shoreline" },
   outlines: overturePieces,
   houses: unmapped,
+  // The world's heights have false pits in the sea, up to 2.7 m deep here. Heights count from the lowest spot, so those pits would lift the whole shore above the water.
+  fromSea: true,
+  settle: (up) => up.map((v) => Math.max(v, 0)),
   hilly: true,
   calm: true,
   joins: true,

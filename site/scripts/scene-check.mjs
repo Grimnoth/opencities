@@ -59,9 +59,14 @@ function spotsIn(ring, most = 100) {
   return out.length ? out : [[ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length]];
 }
 
+/** Whether two boxes overlap, or come within half a meter of each other. */
+const beside = (a, b) => a[0] <= b[2] + 1 && b[0] <= a[2] + 1 && a[1] <= b[3] + 1 && b[1] <= a[3] + 1;
+
+/** How far a spot is from a line between two others. */
+const off = ([x, y], [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - t * dx, y - ay - t * dy); };
+
 /** Whether two outlines overlap, or come within half a meter of each other. */
 function meet(a, b) {
-  const off = ([x, y], [ax, ay], [bx, by]) => { const dx = bx - ax, dy = by - ay, t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - t * dx, y - ay - t * dy); };
   const left = ([ax, ay], [bx, by], [x, y]) => (bx - ax) * (y - ay) > (by - ay) * (x - ax);
   return inside(a[0], b) || inside(b[0], a) || a.some((p, i) => { const q = a[(i + 1) % a.length]; return b.some((c, j) => { const d = b[(j + 1) % b.length]; return off(p, c, d) <= 1 || off(c, p, q) <= 1 || (left(p, q, c) !== left(p, q, d) && left(c, d, p) !== left(c, d, q)); }); });
 }
@@ -70,6 +75,19 @@ function meet(a, b) {
 function heightAt([[ax, ay, a], [bx, by, b], [cx, cy, c]], [x, y]) {
   const all = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy), u = ((by - cy) * (x - cx) + (cx - bx) * (y - cy)) / all, v = ((cy - ay) * (x - cx) + (ax - cx) * (y - cy)) / all;
   return a * u + b * v + c * (1 - u - v);
+}
+
+/** What of a triangle lies between two heights, as an outline on the map. Of a wall that stands straight up, that is a line. */
+function between(t, low, high) {
+  const cut = (l, at, side) => l.flatMap((p, i) => { const q = l[(i + 1) % l.length], d = (p[2] - at) * side, e = (q[2] - at) * side, k = d / (d - e); return [...(d >= 0 ? [p] : []), ...(d * e < 0 ? [[p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, at]] : [])]; });
+  return cut(cut(t, low, 1), high, -1);
+}
+
+/** Whether two triangles come within half a meter of each other at one and the same height. From every spot of one to every spot of the other at its height is a set of steps without hollows, so its corners say whether it holds a step of half a meter or less. */
+function joined(a, b) {
+  const steps = (l, m, way) => l.flatMap((p, i) => { const q = l[(i + 1) % 3]; return m.flatMap((r) => { const d = p[2] - r[2], e = q[2] - r[2], k = d && d / (d - e); return d === 0 || d * e < 0 ? [[(p[0] + (q[0] - p[0]) * k - r[0]) * way, (p[1] + (q[1] - p[1]) * k - r[1]) * way]] : []; }); });
+  const l = [...steps(a, b, 1), ...steps(b, a, -1)], turns = l.map(([x, y]) => Math.atan2(y, x)).sort((x, y) => x - y);
+  return l.some((p, i) => l.slice(i).some((q) => off([0, 0], p, q) <= 1)) || turns.every((t, i) => (turns[i + 1] ?? turns[0] + 2 * Math.PI) - t < Math.PI);
 }
 
 /** Stops at a shape that can't be measured, so a broken map never looks like one without faults. */
@@ -93,20 +111,24 @@ function measurable(scene, models, buildings) {
 
 /** A model's corners in half meters and its heights in meters, and its triangles by corner number. */
 function modelOf(m, ground) {
-  const c = cornersOf(m).map(([x, up, y]) => [x / 5, y / 5, up / 10]), tris = [];
+  const c = cornersOf(m).map(([x, up, y]) => [x / 5, y / 5, up / 10]), tris = [], steep = [];
   for (const [, , ...f] of m.faces) for (let i = 0; i < f.length; i += 3) {
     // A triangle without a size draws nothing, so its corners hold nothing up either.
-    const [p, q, r] = [c[f[i]], c[f[i + 1]], c[f[i + 2]]], [u, v] = [q, r].map((e) => [(e[0] - p[0]) / 2, (e[1] - p[1]) / 2, e[2] - p[2]]);
-    if (Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) > 1e-6) tris.push([f[i], f[i + 1], f[i + 2]]);
+    const [p, q, r] = [c[f[i]], c[f[i + 1]], c[f[i + 2]]], [u, v] = [q, r].map((e) => [(e[0] - p[0]) / 2, (e[1] - p[1]) / 2, e[2] - p[2]]), up = u[0] * v[1] - u[1] * v[0], size = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], up);
+    if (!(size > 1e-6)) continue;
+    tris.push([f[i], f[i + 1], f[i + 2]]);
+    // Steeper than 60 degrees, so a wall and not a roof.
+    if (Math.abs(up) < size / 2) steep.push([p, q, r]);
   }
   if (!tris.length) throw new Error("the shape of a model can't be read");
   const used = [...new Set(tris.flat())], top = Math.max(...used.map((i) => c[i][2])), foot = m.foot / 10;
   // Paving and railings don't stand for a building, as in `coverOf`. A model that is low all over does.
   const low = foot + Math.min(4, (top - foot) / 2), roofs = tris.map((t) => t.map((i) => c[i])).filter((t) => Math.max(...t.map((q) => q[2])) > low && areaOf(t) > 0.01), near = index(roofs.map(boxOf));
-  const clear = used.map((i) => c[i][2] - ground(c[i][0] / 2, -c[i][1] / 2));
-  let flat, under;
+  const clear = used.map((i) => c[i][2] - ground(c[i][0] / 2, -c[i][1] / 2)), box = boxOf(used.map((i) => c[i]));
+  const pieceOf = (t) => ({ low: Math.min(...t.map((q) => q[2])), high: Math.max(...t.map((q) => q[2])), box: boxOf(t), t, meets: (w) => joined(w, t) });
+  let flat, under, pieces, walls;
   return {
-    corners: c, tris, used, top, foot, low: Math.min(...used.map((i) => c[i][2])), stands: Math.min(...clear) <= LIMITS.floating, box: boxOf(used.map((i) => c[i])), clear,
+    corners: c, tris, used, top, foot, low: Math.min(...used.map((i) => c[i][2])), stands: Math.min(...clear) <= LIMITS.floating, box, clear,
     /** How high the model is over a spot, or undefined beside it. */
     over: (q) => { let up; for (const n of near(q)) if (inside(q, roofs[n])) up = Math.max(up ?? -Infinity, heightAt(roofs[n], q)); return up; },
     /** The height of the surface under something that reaches from `up` to `high` over a spot, paving too. When it passes through a surface it is held where it is. */
@@ -114,6 +136,13 @@ function modelOf(m, ground) {
       flat ??= tris.map((t) => t.map((i) => c[i])).filter((t) => areaOf(t) > 0.01), under ??= index(flat.map(boxOf));
       const levels = under(q).filter((n) => inside(q, flat[n])).map((n) => heightAt(flat[n], q));
       return levels.some((h) => h > up && h < high) ? up : Math.max(-Infinity, ...levels.filter((h) => h <= up + LIMITS.floating));
+    },
+    /** Every triangle, with how low and how high it reaches and whether a wall meets it. */
+    pieces: () => (pieces ??= tris.map((t) => pieceOf(t.map((i) => c[i])))),
+    /** Whether one of these pieces touches a wall of the model at a height that both have, as a bridge between two towers does. A wall that ends where a piece starts doesn't hold it, and rounding doesn't make it longer. */
+    touches(others) {
+      const list = others.filter((o) => beside(o.box, box) && o.low < top), all = boxOf(list.flatMap(({ box: [a, b, x, y] }) => [[a, b], [x, y]]));
+      return (walls ??= steep.map(pieceOf)).some((w) => beside(w.box, all) && list.some((o) => w.high > o.low + 0.05 && w.low < o.high - 0.05 && beside(w.box, o.box) && o.meets(w.t)));
     },
   };
 }
@@ -236,10 +265,11 @@ function misplacedIn({ now }) {
   });
 }
 
-/** The parts of a shape that nothing holds up: neither the ground, nor another part that reaches them, nor another building or model right under them. With them comes how far each of them is above what is there. */
+/** The parts of a shape that nothing holds up: neither the ground, nor another part that reaches them, nor another building or model right under them, nor the wall of a model beside them. With them comes how far each of them is above what is there. */
 function hangingIn(now, list) {
-  const held = new Set(list.filter((t) => t.base <= LIMITS.floating)), touch = (a, b) => a.box[0] <= b.box[2] + 1 && b.box[0] <= a.box[2] + 1 && a.box[1] <= b.box[3] + 1 && b.box[1] <= a.box[3] + 1 && a.base <= b.tall + 0.5 && b.base <= a.tall + 0.5 && meet(a.ring, b.ring);
-  const gapsOf = (x) => spotsIn(x.ring, 36).map((q) => Math.max(0, Math.min(x.base, ...now.near(q).map((n) => now.things[n]).filter((o) => (o.owner !== x.owner || held.has(o)) && o.base < x.base && inside(q, o.ring)).map((o) => x.base - o.tall), ...now.models.filter((m) => m.stands || m.low < x.low).map((m) => x.low - m.holds(q, x.low, x.high)))));
+  const models = (x) => now.models.filter((m) => m.stands || m.low < x.low), fixed = (x) => models(x).some((m) => beside(m.box, x.box) && m.touches([{ ...x, meets: (w) => meet(between(w, x.low, x.high), x.ring) }]));
+  const held = new Set(list.filter((t) => t.base <= LIMITS.floating || fixed(t))), touch = (a, b) => beside(a.box, b.box) && a.base <= b.tall + 0.5 && b.base <= a.tall + 0.5 && meet(a.ring, b.ring);
+  const gapsOf = (x) => spotsIn(x.ring, 36).map((q) => Math.max(0, Math.min(x.base, ...now.near(q).map((n) => now.things[n]).filter((o) => (o.owner !== x.owner || held.has(o)) && o.base < x.base && inside(q, o.ring)).map((o) => x.base - o.tall), ...models(x).map((m) => x.low - m.holds(q, x.low, x.high)))));
   for (;;) {
     for (const h of held) for (const t of list) if (!held.has(t) && touch(h, t)) held.add(t);
     const hanging = list.filter((t) => !held.has(t)).map((t) => [t, gapsOf(t)]), resting = hanging.filter(([, gaps]) => gaps.filter((g) => g <= LIMITS.floating).length / gaps.length >= LIMITS.lost);
@@ -248,14 +278,29 @@ function hangingIn(now, list) {
   }
 }
 
+/** Whether a raised road or a track runs through the space that a model takes up, as on a truss bridge. That can't show that it holds the model. */
+function crossed(m, { scene, model, rails }) {
+  // A model with a `road` of its own holds the road, and no posts stand under tracks of kinds 4 and 5, so those can't hold a model either.
+  const file = model(m.name), room = [[m.box[0], m.box[2]], [m.box[1], m.box[3]], [m.low, m.top]];
+  if (!file || file.road) return false;
+  const spots = (l) => { const out = []; for (let i = 1; i + 2 < l.length; i += 3) out.push(l.slice(i, i + 3)); return out; };
+  // Tracks are in decimeters, each spot counted from the one before it.
+  const along = (l) => { let at = [0, 0, 0]; return spots(l).map((d) => (at = at.map((v, k) => v + d[k]))).map(([x, y, up]) => [x / 5, y / 5, up / 10]); };
+  const enters = (a, b) => { let from = 0, to = 1; room.forEach(([low, high], k) => { const d = b[k] - a[k], ends = d ? [(low - a[k]) / d, (high - a[k]) / d] : a[k] >= low && a[k] <= high ? [0, 1] : [1, 0]; from = Math.max(from, d ? Math.min(...ends) : ends[0]); to = Math.min(to, d ? Math.max(...ends) : ends[1]); }); return from <= to; };
+  const lines = [...(scene.decks ?? []).map((l) => spots(l).map(([x, y, up]) => [x, y, up / 2])), ...(rails()?.tracks ?? []).filter(([kind]) => kind !== 4 && kind !== 5).map(along)];
+  return lines.some((l) => l.some((b, i) => i > 0 && enters(l[i - 1], b)));
+}
+
 /** How models and raised parts meet the ground. A plain block always stands on it. */
 function footingsIn({ now, version }) {
   const out = [];
   for (const m of now.models.filter((x) => !x.raw.site)) {
     // A crane can stand on a quay that is a model of its own, so what is under each corner counts like the ground. Only what stands on the ground or starts lower than the model can hold it, so two in the air never hold each other.
-    const under = (q) => Math.max(...now.near(q).map((n) => now.things[n]).filter((o) => (o.base <= LIMITS.floating || o.low < m.low) && inside(q, o.ring)).map((o) => o.high), ...now.models.filter((o) => o !== m && (o.stands || o.low < m.low)).map((o) => o.holds(q, q[2], m.top)));
-    const bare = Math.min(...m.clear), clear = bare > LIMITS.floating ? Math.min(bare, ...m.used.map((i) => Math.max(0, m.corners[i][2] - under(m.corners[i])))) : bare, over = m.used.filter((i) => m.corners[i][2] <= m.foot + 0.3).map((i) => m.corners[i]).reduce((most, [x, y]) => Math.max(most, now.ground(x / 2, -y / 2) - m.foot), 0), at = { ...nameOf(m), spot: middleOf([m]) };
-    if (clear > LIMITS.floating) out.push({ kind: "floating", severity: "error", who: m.name, bad: clear, slack: 0.5, ...at, numbers: { clear: round(clear), height: round(m.top - m.foot) }, text: `hangs in the air. Its lowest corner is ${round(clear)} m above the ground and above anything else under it` });
+    const others = now.models.filter((o) => o !== m && (o.stands || o.low < m.low)), fixed = () => others.some((o) => beside(o.box, m.box) && o.touches(m.pieces()));
+    const under = (q) => Math.max(...now.near(q).map((n) => now.things[n]).filter((o) => (o.base <= LIMITS.floating || o.low < m.low) && inside(q, o.ring)).map((o) => o.high), ...others.map((o) => o.holds(q, q[2], m.top)));
+    const bare = Math.min(...m.clear), gap = bare > LIMITS.floating ? Math.min(bare, ...m.used.map((i) => Math.max(0, m.corners[i][2] - under(m.corners[i])))) : bare, clear = gap > LIMITS.floating && fixed() ? 0 : gap, over = m.used.filter((i) => m.corners[i][2] <= m.foot + 0.3).map((i) => m.corners[i]).reduce((most, [x, y]) => Math.max(most, now.ground(x / 2, -y / 2) - m.foot), 0), at = { ...nameOf(m), spot: middleOf([m]) };
+    const through = clear > LIMITS.floating && crossed(m, version);
+    if (clear > LIMITS.floating) out.push({ kind: "floating", severity: through ? "warning" : "error", who: m.name, bad: clear, slack: 0.5, ...at, numbers: { clear: round(clear), height: round(m.top - m.foot) }, text: `hangs in the air. Its lowest corner is ${round(clear)} m above the ground and above anything else under it${through ? ". A road or track runs through it, which may hold it as on a truss bridge" : ""}` });
     if (Math.max(...m.clear) <= 0) out.push({ kind: "buried", severity: "error", who: m.name, bad: -Math.max(...m.clear), slack: 0.5, ...at, numbers: { under: round(-Math.max(...m.clear)) }, text: `is wholly under the ground` });
     else if (over >= LIMITS.buried) out.push({ kind: "buried", severity: "info", who: m.name, bad: over, slack: 0.5, ...at, numbers: { under: round(over), height: round(m.top - m.foot) }, text: `stands on a slope. The map's ground rises up to ${round(over)} m over its foot` });
   }
@@ -325,11 +370,11 @@ export function versionAt(commit, place) {
   for (let at = 0; read.length < wanted.length; ) { const end = said.indexOf(10, at), size = Number(said.subarray(at, end).toString().split(" ").at(-1)); if (!Number.isInteger(size)) throw new Error(`${wanted[read.length]} can't be read at ${commit}`); read.push(JSON.parse(said.subarray(end + 1, end + 1 + size))); at = end + size + 2; }
   const [about, scene, ...shapes] = read, odd = shapes.findIndex((b) => !/^[nwr]\d+$/.test(b?.id));
   if (odd >= 0) throw new Error(`${wanted[odd + 2]} has no map id`);
-  return { place: about, scene, buildings: Object.assign(Object.create(null), Object.fromEntries(shapes.map((b) => [b.id, b]))), models: folder("models").map((f) => f.split("/").at(-1).slice(0, -5)), model: (name) => quiet(() => JSON.parse(git(["show", `${commit}:${place}/models/${name}.json`]))) };
+  return { place: about, scene, buildings: Object.assign(Object.create(null), Object.fromEntries(shapes.map((b) => [b.id, b]))), models: folder("models").map((f) => f.split("/").at(-1).slice(0, -5)), model: (name) => quiet(() => JSON.parse(git(["show", `${commit}:${place}/models/${name}.json`]))), rails: () => quiet(() => JSON.parse(git(["show", `${commit}:${place}/rails.json`]))) };
 }
 
 /** What git keeps for the files of a place that a map is drawn from, to see whether two commits draw the same one. */
-const drawnFrom = (commit, place) => git(["ls-tree", "-r", commit, "--", `${place}/place.json`, `${place}/scene.json`, `${place}/buildings/`, `${place}/models/`]).toString();
+const drawnFrom = (commit, place) => git(["ls-tree", "-r", commit, "--", `${place}/place.json`, `${place}/scene.json`, `${place}/rails.json`, `${place}/buildings/`, `${place}/models/`]).toString();
 
 /** Gets commits that aren't here yet, without moving a branch. A shallow copy stays shallow. */
 function bring(remote, commits) {

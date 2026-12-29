@@ -3,6 +3,7 @@ import { aside } from "./aside.ts";
 import { prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
+import { lawn, patchFor } from "./lawn.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
@@ -11,7 +12,8 @@ export type Spot = { index: number; name: string; /** Its own spot in the scene.
 export type Cost = { triangles: number; bytes: number };
 type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** Where each picture is on the sheet. */ spots?: number[][] };
 type Shown = { spot: Spot; cost: Cost; away: () => void; own?: Own };
-type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3 };
+type Patch = { rank: (feet: THREE.Vector3) => number; follow: (feet: THREE.Vector3 | undefined, dt: number, left: Cost, first: boolean, overlap: boolean) => void };
+type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3; grass?: Patch };
 
 /** Meters from a landmark where its detail starts to load, and where it is let go. */
 const NEAR = 560, GONE = 1000;
@@ -48,18 +50,22 @@ export function readNear(file: ArrayBuffer) {
   for (const j of [0, 1, 2]) { const change = triple(n); for (let i = 0, v = 0; i < n; i++) { const z = change(i); v += (z >>> 1) ^ -(z & 1); place[i * 4 + j] = v; } }
   for (const j of [0, 1, 2]) { const p = plane(n); for (let i = 0; i < n; i++) normal[i * 4 + j] = ((p[i] << 24) >> 24) * 4; }
   const kind = plane(n), paint = plane(n), open = plane(n), colors = Array.from({ length: head.palette.length / 6 }, (_, i) => parseInt(head.palette.slice(i * 6, i * 6 + 6), 16)), spots = plane(head.drawn * 4);
+  const grass = new THREE.Box3(), point = new THREE.Vector3();
   for (let i = 0, d = 0; i < n; i++) {
     const c = colors[paint[i]];
     color.set([c >> 16, (c >> 8) & 255, c & 255, open[i] * 8], i * 4);
     place[i * 4 + 3] = kind[i];
+    if ((kind[i] & 15) === 14) grass.expandByPoint(point.fromArray(place, i * 4));
     if ((kind[i] & 15) === 10 || (kind[i] & 15) === 11) { picture[i * 2] = spots[d] | (spots[d + 1] << 8); picture[i * 2 + 1] = spots[d + 2] | (spots[d + 3] << 8); d += 4; }
   }
-  return { head, index, place, normal, color, picture, image: head.picture ? all.slice(at) : null };
+  return { head, index, place, normal, color, picture, grass, image: head.picture ? all.slice(at) : null };
 }
 
 /** Swaps a landmark's plain shape for its detailed one while the view is close, one download at a time. `spots` may grow as more of the map arrives. */
-export function nearby(spots: Spot[], folder: string, host: Host, wake: () => void) {
+export function nearby(spots: Spot[], folder: string, host: Host, wake: () => void, teach?: (object: THREE.Object3D) => void) {
   const shown = new Map<number, Shown>(), failed = new Set<number>(), eye = new THREE.Vector3(), device = host.small ? "small" : "large", costs = new Map<number, Cost>(), view = new THREE.Frustum();
+  const lawns: Patch[] = [];
+  const resting: ((left: Cost) => void)[] = [];
   let loading: { spot: Spot; stop: AbortController } | null = null, gone = false;
   const away = (s: Spot) => s.box.distanceToPoint(eye);
   const size = new THREE.Vector3(), projection = new THREE.Matrix4(), ranks = new Map<Spot, number>();
@@ -210,7 +216,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         if (!r.ok) throw new Error(`${spot.name}: ${r.status}`);
         data = readNear(await unpack(r));
       }
-      const { head, index, place, normal, color, picture, image } = data, g = new THREE.BufferGeometry(), blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
+      const { head, index, place, normal, color, picture, image, grass } = data, g = new THREE.BufferGeometry(), blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
       let sheet: THREE.Texture = blank, bitmap: ImageBitmap | undefined;
       blank.needsUpdate = true;
       if (image) {
@@ -246,10 +252,70 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       const cancelled = () => gone || stop.signal.aborted;
       const release = () => { for (const o of new Set([g, material, sheet, blank, shadow])) o.dispose(); bitmap?.close(); };
       try {
+        teach?.(mesh);
         await prepare(renderer, mesh, camera, host.scene, cancelled);
         if (cancelled() || !fits()) return;
         host.scene.add(mesh);
-        shown.set(spot.index, { spot, cost: costOf(spot), own: { mesh, shadow, sun: new THREE.Vector3() }, away() { host.swap(spot.index, false); host.scene.remove(mesh); release(); } });
+        let blades: ReturnType<typeof lawn>;
+        const own: Own = { mesh, shadow, sun: new THREE.Vector3() };
+        let admitted = false;
+        const clear = () => { blades?.dispose(); blades = undefined; admitted = false; };
+        if (!grass.isEmpty()) {
+          grass.applyMatrix4(mesh.matrixWorld);
+          const reserve = (left: Cost) => {
+            if (!blades) return;
+            const { cost } = blades.size;
+            if (cost.triangles > left.triangles || cost.bytes > left.bytes) return clear();
+            left.triangles -= cost.triangles;
+            left.bytes -= cost.bytes;
+            return true;
+          };
+          const follow: Patch["follow"] = (feet, dt, left, first, overlap) => {
+            const distance = feet ? grass.distanceToPoint(feet) : Infinity;
+            if (distance > 24 || material.uniforms.uSnow.value >= 0.8) return clear();
+            const size = patchFor(host.small, left, first);
+            if (!size) return clear();
+            if (blades && blades.size !== size) clear();
+            const close = distance <= 6;
+            if (!close && !admitted) return clear();
+            if (!blades) {
+              blades = lawn(index, place, normal, color, mesh.position, head.step, size, material.uniforms, host.skin.defines);
+              if (!blades) { own.grass = undefined; return; }
+            }
+            if (overlap && close && feet) {
+              blades.follow(feet, dt);
+              if (!blades.hasBlades()) {
+                // Keep the patch through a jump unless another lawn needs its room.
+                blades.mesh.visible = false;
+                if (admitted) resting.push(reserve);
+                return;
+              }
+            } else if (blades.mesh.parent) blades.follow(close ? feet : undefined, dt);
+            if (!reserve(left)) return;
+            if (!admitted) {
+              admitted = true;
+              const patch = blades;
+              const stale = () => cancelled() || blades !== patch;
+              teach?.(patch.mesh);
+              void prepare(renderer, patch.mesh, camera, host.scene, stale).then(() => {
+                if (stale()) return;
+                host.scene.add(patch.mesh);
+                wake();
+              }).catch((error) => {
+                if (stale()) return;
+                clear();
+                own.grass = undefined;
+                console.error(`Could not prepare grass for ${spot.name}`, error);
+              });
+            }
+          };
+          own.grass = { follow, rank(feet) {
+            const distance = grass.distanceToPoint(feet);
+            // Small steps along a seam shouldn't rebuild the patch on every crossing.
+            return blades?.mesh.visible && distance < blades.size.radius ? distance - 2 : distance;
+          } };
+        }
+        shown.set(spot.index, { spot, cost: costOf(spot), own, away() { clear(); host.swap(spot.index, false); host.scene.remove(mesh); release(); } });
       } finally {
         if (!mesh.parent) release();
       }
@@ -302,7 +368,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
   return {
     park,
     /** Looks at what is close, before each picture is drawn. */
-    step(renderer: THREE.WebGLRenderer, camera: THREE.Camera) {
+    step(renderer: THREE.WebGLRenderer, camera: THREE.Camera, feet?: THREE.Vector3, dt = 0) {
       eye.copy(camera.position);
       camera.updateMatrixWorld();
       sight.direction.set(0, 0, -1).applyQuaternion(camera.quaternion);
@@ -316,7 +382,24 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         if (!loading && next) void load(next, renderer, camera);
       }
       const sun = host.skin.uniforms.uSun.value as THREE.Vector3;
-      for (const { spot, own } of shown.values()) if (own && !own.sun.equals(sun)) cast(renderer, spot, own, sun);
+      // Landmarks always come first. A patch can use spare room but never evict a neighbor.
+      const left = { ...ROOM[device] };
+      lawns.length = 0;
+      for (const { spot, own, cost } of shown.values()) {
+        left.triangles -= cost.triangles;
+        left.bytes -= cost.bytes;
+        if (!own) continue;
+        if (!own.sun.equals(sun)) cast(renderer, spot, own, sun);
+        if (own.grass) lawns.push(own.grass);
+      }
+      // The jump margin can overlap the next lawn. Rank the original surfaces instead.
+      if (feet && lawns.length > 1) lawns.sort((a, b) => a.rank(feet) - b.rank(feet));
+      // A jumping walker can still own a resting patch beyond the 6 m start range.
+      const available = left.triangles, overlap = lawns.length > 1;
+      for (const patch of lawns) patch.follow(feet, dt, left, left.triangles === available, overlap);
+      for (const reserve of resting) reserve(left);
+      resting.length = 0;
+      lawns.length = 0;
     },
     dispose() { gone = true; park(); for (const s of [...shown.values()]) drop(s); },
   };

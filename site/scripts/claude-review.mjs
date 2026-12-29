@@ -241,10 +241,24 @@ export async function answerOnce({ status, last }, mine, state, says) {
   return false;
 }
 
+/** Reads GitHub without `gh`, which rewrites what looks like a control character in any JSON it prints: `\u0085` in a contributor's code came out as `^E`, and Claude called it a bug. With `pages`, a list of every page; with `raw`, the file's own text. */
+export async function readGitHub(path, { pages = false, raw = false, token = "", ask = fetch } = {}) {
+  const got = [];
+  for (let url = `https://api.github.com/repos/${REPO}/${path}`; url;) {
+    if (new URL(url).origin !== "https://api.github.com") throw new Error(`GitHub's next page for ${path} is somewhere else`);
+    const r = await ask(url, { headers: { accept: `application/vnd.github${raw ? ".raw" : ""}+json`, ...(token && { authorization: `Bearer ${token}` }) }, signal: AbortSignal.timeout(60_000) });
+    if (!r.ok) throw new Error(`GitHub answered ${r.status} for ${path}`);
+    got.push(raw ? await r.text() : await r.json());
+    url = pages ? r.headers.get("link")?.match(/<([^>]+)>; rel="next"/)?.[1] : null;
+  }
+  return pages ? got : got[0];
+}
+
 async function main(number, look, dry = false) {
   if (!/^[1-9]\d{0,6}$/.test(number ?? "")) throw new Error(`${dry ? "A card is printed for one pull request only. " : ""}Say which pull request, such as 663`);
   const api = async (path, ...more) => JSON.parse(await must("gh", ["api", `repos/${REPO}/${path}`, ...more]));
-  const pull = await api(`pulls/${number}`), sha = pull.head.sha;
+  const token = process.env.GH_TOKEN || (await must("gh", ["auth", "token"])).trim(), read = (path, ...more) => readGitHub(path, { token, pages: more.includes("--paginate") });
+  const pull = await read(`pulls/${number}`), sha = pull.head.sha;
   if (pull.state !== "open" || pull.draft) return console.log(`#${number} is ${pull.draft ? "a draft" : pull.state}, so there is nothing to review`);
   // Both answers of one review have the same link, so that auto-merge.mjs can tell them from another review's.
   const id = randomUUID(), status = (state, description) => api(`statuses/${sha}`, "-X", "POST", "-f", `state=${state}`, "-f", `context=${CONTEXT}`, "-f", `description=${description.slice(0, 140)}`, "-f", `target_url=https://github.com/${REPO}/pull/${number}#review-${id}`);
@@ -253,9 +267,9 @@ async function main(number, look, dry = false) {
   /** Whether any other review of this version has said something since this one's `id`. */
   const last = async (id, nth = 0) => (await api(`commits/${sha}/statuses?per_page=100`)).filter((s) => s.context === CONTEXT)[nth]?.id === id;
   const say = (state, says) => answerOnce({ status, last }, mine, state, says);
-  const { files, all } = await filesOf(pull, api);
+  const { files, all } = await filesOf(pull, read);
   // As data only: the text is never run. A file that was deleted has nothing to read.
-  for (const f of files) if (f.patch === undefined && f.changes && f.status !== "removed" && !MADE.test(f.filename)) { const got = await run("gh", ["api", `repos/${REPO}/git/blobs/${f.sha}`, "-H", "Accept: application/vnd.github.raw+json"]); if (got.ok) f.whole = got.said; }
+  for (const f of files) if (f.patch === undefined && f.changes && f.status !== "removed" && !MADE.test(f.filename)) f.whole = await readGitHub(`git/blobs/${f.sha}`, { raw: true, token }).catch(() => undefined);
   const kind = kindOf(files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean))), card = dry || process.env.DECISION_CARDS === "on", rules = rulesFor(kind, readFileSync(join(fileURLToPath(import.meta.url), "../../../.github/claude-review.md"), "utf8"), card), { text, unread } = textOf({ title: pull.title, body: pull.body, files });
   if (!all) unread.push("more files than GitHub lists");
   if (look) return console.log(JSON.stringify({ number: pull.number, kind, model: MODELS[kind].model, files: files.length, characters: rules.length + text.length, unread }));

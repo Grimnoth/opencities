@@ -4,7 +4,7 @@ import { MeshoptEncoder, MeshoptSimplifier as M } from "meshoptimizer";
 import sharp from "sharp";
 
 /** The kinds of surface, by number, as the viewer draws them. A lit picture glows after dark, as a clock face does. */
-export const SURFACES = ["stone blocks", "smooth stone", "brick", "slate or lead", "paint", "metal", "gold", "dull", "glass", "lamp", "lit picture", "picture", "neon", "floodlit stone"];
+export const SURFACES = ["stone blocks", "smooth stone", "brick", "slate or lead", "paint", "metal", "gold", "dull", "glass", "lamp", "lit picture", "picture", "neon", "floodlit stone", "lawn", "planting"];
 const PICTURE = 10, NEON = 12, FLOOD = 13, LAMP = 9, GLASS = 8;
 /** At most this many triangles in the detailed shape, the one for phones and the light one. */
 const MOST = 250_000, PHONE = 45_000, LIGHT = 5000;

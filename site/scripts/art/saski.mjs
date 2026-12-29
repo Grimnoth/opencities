@@ -117,7 +117,8 @@ function figure(kind) {
   return mesh(f, [-0.5, -0.06, -0.55, 0.5, 2, 0.55], 0.055);
 }
 const SAND = "stone #b9ab8e", OLD = "stone #a69c88", PLASTER = "stone #e4e1d9", GREY = "stone #a09789", BASE = "stone #8f8d88", DARK = "stone #2b2c2e", IRON = "metal #202224", GRANITE = "stone #bab7b0";
-const GRASS = "plain #6f8449", PATH = "stone #b7ae9f", GRAVEL = "stone #c9bfa8", HEDGE = "plain #5d2338";
+// Lawn and flower borders: https://upload.wikimedia.org/wikipedia/commons/4/4d/Warszawa-Ogr%C3%B3d_Saski_fontanna.jpg (checked 2026-12-29).
+const GRASS = "lawn #6f8449", PATH = "stone #b7ae9f", GRAVEL = "stone #c9bfa8", HEDGE = "planting #5d2338";
 
 // ---------------------------------------------------------------- the tomb
 function tomb() {
@@ -305,7 +306,7 @@ function garden() {
   m.drape("stone #cfc8b8", grow(pond, 0.7), 0.13); m.drape("glass #47614f", rim, 0.16);
   // The fountain's lawn, with a ring of low plants at its edge.
   const ring = (name, r0, r1, lift) => { for (let i = 0; i < 72; i++) { const [a, b] = [i, i + 1].map((j) => (j / 72) * 2 * PI), p = (r, t) => [c[0] + r * cos(t), c[1] + r * sin(t)]; m.drape(name, [p(r0, a), p(r1, a), p(r1, b), p(r0, b)], lift); } };
-  ring("plain #7a5348", 13.3, 14.2, 0.2); ring(GRASS, 9.6, 13.3, 0.15); fountain(m);
+  ring("planting #7a5348", 13.3, 14.2, 0.2); ring(GRASS, 9.6, 13.3, 0.15); fountain(m);
   // Flower beds stand up a little, and every bed has its own colors.
   const flowers = ["#a8324a", "#c9a24b", "#d8d2c4", "#7d2b52", "#b9552f"];
   for (const [color, r] of D.garden) {
@@ -314,7 +315,7 @@ function garden() {
     m.block(color === "white" ? "stone #d5cdbd" : HEDGE, ring, y - 0.4, y + (color === "white" ? 0.17 : 0.34));
     if (color === "white") continue;
     const box = [0, 1].map((j) => [min(...ring.map((p) => p[j])), max(...ring.map((p) => p[j]))]), n = min(260, floor(Math.abs(turning(ring)) * 1.4));
-    for (let i = 0; i < n; i++) { const p = box.map(([a, b]) => a + (b - a) * chance()); if (!inRing(p, ring)) continue; const h = 0.42 + chance() * 0.25; k.square(`plain ${chance() < 0.35 ? "#4d6b35" : flowers[floor(chance() * 5)]}`, ...p, [[0.16, y + 0.3], [0.1, y + h]], chance() * 90); }
+    for (let i = 0; i < n; i++) { const p = box.map(([a, b]) => a + (b - a) * chance()); if (!inRing(p, ring)) continue; const h = 0.42 + chance() * 0.25; k.square(`planting ${chance() < 0.35 ? "#4d6b35" : flowers[floor(chance() * 5)]}`, ...p, [[0.16, y + 0.3], [0.1, y + h]], chance() * 90); }
   }
   // Baroque figures in sandstone, on their pedestals along the main avenue, looking across it.
   const bodies = [0, 1, 2].map(figure), tomb = middle(pairs(D.tomb.find((p) => p[0] === 598519574)[1])), way = [tomb[0] - c[0], tomb[1] - c[1]].map((v) => v / hypot(tomb[0] - c[0], tomb[1] - c[1])), boy = D.statues.find((q) => q[2] === "Chłopiec z łabędziem");

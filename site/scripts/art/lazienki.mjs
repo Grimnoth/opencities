@@ -146,7 +146,8 @@ const CELL = 0.075, bodies = {
 const figure = (kind, i = 0) => { const key = `${kind}${i}`; if (!made.has(key)) made.set(key, bodies[kind][i % bodies[kind].length]()); return made.get(key); };
 
 const SAND = "stone #cdc4ae", PLINTH = "stone #b9b09c", PLASTER = "stone #ece8dd", CREAM = "stone #dcd4c2", OLD = "stone #aca391", BRONZE = "copper #4d5a4a", IRON = "metal #2a2e2b", WOOD = "wood #8d6b4c", WHITE = "paint #e6e2d8";
-const LAYERS = { path: ["stone #c4b79d", 0.055], sand: ["stone #d1c4a3", 0.065], slab: ["stone #bdb6a8", 0.07], sett: ["stone #a39c90", 0.07], asphalt: ["stone #8f8d89", 0.07], wood: [WOOD, 0.09], steps: ["stone #b3aa98", 0.09], lawn: ["plain #6f8449", 0.08], bed: ["plain #4f5c36", 0.09], water: ["glass #3f6480", 0.05] };
+// Lawns and beds by the Chopin monument: https://www.lazienki-krolewskie.pl/en/ogrody/ogrod-modernistyczny-xx-wieku (checked 2026-12-29).
+const LAYERS = { path: ["stone #c4b79d", 0.055], sand: ["stone #d1c4a3", 0.065], slab: ["stone #bdb6a8", 0.07], sett: ["stone #a39c90", 0.07], asphalt: ["stone #8f8d89", 0.07], wood: [WOOD, 0.09], steps: ["stone #b3aa98", 0.09], lawn: ["lawn #6f8449", 0.08], bed: ["planting #4f5c36", 0.09], water: ["glass #3f6480", 0.05] };
 const FLOWERS = ["#a8324a", "#c9a24b", "#e2dccf", "#7d2b52", "#c0623a", "#8b6fa8"];
 
 // ---------------------------------------------------------------- what every part of the park has
@@ -156,7 +157,7 @@ function common(m, zone) {
   // Flowers stand in their beds in loose clumps, each bed in two or three colors.
   for (const piece of D.ground[zone].bed ?? []) {
     const ring = unpacked(piece[0]), size = abs(turning(ring)), box = [0, 1].map((j) => [min(...ring.map((p) => p[j])), max(...ring.map((p) => p[j]))]), roses = zone === "west" && hypot(ring[0][0] - 1160, ring[0][1] + 2816) < 60, own = roses ? ["#a8324a", "#c04457"] : [among(FLOWERS), among(FLOWERS)], n = min(520, size * 3.2);
-    for (let i = 0; i < n; i++) { const p = box.map(([a, b]) => a + (b - a) * chance()); if (!inRing(p, ring)) continue; const y = m.low(...p); k.square(`plain ${chance() < 0.25 ? "#567539" : among(own)}`, ...p, [[0.29, y + 0.02], [0.19, y + 0.18 + chance() * 0.14]], chance() * 90); }
+    for (let i = 0; i < n; i++) { const p = box.map(([a, b]) => a + (b - a) * chance()); if (!inRing(p, ring)) continue; const y = m.low(...p); k.square(`planting ${chance() < 0.25 ? "#567539" : among(own)}`, ...p, [[0.29, y + 0.02], [0.19, y + 0.18 + chance() * 0.14]], chance() * 90); }
   }
   for (const [x, n, a, white] of Z.benches) {
     const y = m.low(x, n) + 0.05, f = [cos(a), sin(a)], t = [-f[1], f[0]], p = (u, d) => [x + t[0] * u + f[0] * d, n + t[1] * u + f[1] * d], plank = white ? WHITE : "wood #6d5138";

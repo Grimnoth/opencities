@@ -37,7 +37,8 @@ export const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/
 const words = new WeakMap<Listed, string>();
 /** The country behind a place, in every language. Hong Kong and Jerusalem are found by both of their names. */
 const countryOf = (p: Listed) => { const code = p.id.split("/")[0]; return [p.country, ...countryNames(code), ...(code === "gb" ? ["UK"] : []), ...(code === "hk" ? countryNames("cn") : []), ...(p.id === "il/jerusalem" ? [...countryNames("ps"), ...countryNames("ps", "short")] : [])].join(" "); };
-const textOf = (p: Listed) => { let t = words.get(p); if (!t) words.set(p, (t = plain(`${p.name} ${p.english ?? ""} ${p.region ?? ""} ${p.state ?? ""} ${countryOf(p)} ${p.kind === "park" ? "park" : ""} ${Object.values(p.names ?? {}).map((n) => `${n.name} ${n.region ?? ""}`).join(" ")}`))); return t; };
+/** Everything that finds a place: its names in every language, its region and its country. */
+export const textOf = (p: Listed) => { let t = words.get(p); if (!t) words.set(p, (t = plain(`${p.name} ${p.english ?? ""} ${p.region ?? ""} ${p.state ?? ""} ${countryOf(p)} ${p.kind === "park" ? "park" : ""} ${Object.values(p.names ?? {}).map((n) => `${n.name} ${n.region ?? ""}`).join(" ")}`))); return t; };
 /** Prefer a whole name, then a prefix. Population breaks ties, not the order of folders. */
 export const search = (places: Listed[], query: string) => {
   const q = plain(query);

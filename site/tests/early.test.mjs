@@ -4,6 +4,7 @@ import { runInNewContext } from "node:vm";
 import { eyeOf, firstFiles, homeOf } from "../../packages/opencities/src/engine/opening.ts";
 import { squaresFrom } from "../../packages/opencities/src/engine/pack.ts";
 import { turnOf } from "../../packages/opencities/src/engine/squares.ts";
+import { DAILY, turnOn } from "../src/lib/daily.ts";
 import { early, HERE } from "../src/lib/early.ts";
 
 // A city of 20 by 20 squares of 500 m each.
@@ -28,9 +29,9 @@ test("a site that keeps its own maps, and places that choose their squares thems
   assert.equal(firstFiles({ ...place, squares: undefined }, "/places"), null);
 });
 
-const open = (home, { stored = null, search = "", here = [], root = new Set() } = {}) => {
+const open = (home, { stored = null, search = "", here = [], root = new Set(), files = { folder: "/places/us/test", at: "https://maps.example/x", names: ["base", "16_1_1"] }, now = Date.now() } = {}) => {
   const links = [], scripts = ["/a.js", "/b.js"].map((src) => ({ src, async: true, heard: {}, addEventListener(type, f) { this.heard[type] = f; } }));
-  runInNewContext(early({ folder: "/places/us/test", at: "https://maps.example/x", names: ["base", "16_1_1"] }, home), { localStorage: { getItem: () => stored }, location: { search }, performance: { getEntriesByName: (n) => (here.includes(n) ? [1] : []) }, document: { documentElement: { hasAttribute: (n) => root.has(n) }, scripts: [{ src: "" }, ...scripts], createElement: () => ({}), head: { appendChild: (l) => links.push(l) } } });
+  runInNewContext(early(files, home), { Date: { now: () => now }, localStorage: { getItem: () => stored }, location: { search }, performance: { getEntriesByName: (n) => (here.includes(n) ? [1] : []) }, document: { documentElement: { hasAttribute: (n) => root.has(n) }, scripts: [{ src: "" }, ...scripts], createElement: () => ({}), head: { appendChild: (l) => links.push(l) } } });
   return { links, scripts };
 };
 test("connects at once, asks for the ground when the scripts are here, and then for the squares", () => {
@@ -60,4 +61,12 @@ test("the home page stays out of the way of someone who opens another city there
   assert.equal(open(true, { stored: "40.7,-74" }).links.length, 0);
   assert.equal(open(true, { search: "?place=us/boston" }).links.length, 0);
   assert.equal(open(false, { stored: "40.7,-74" }).links.length, 3);
+});
+test("the home page asks only for the city of the day, the same one the page opens", () => {
+  const files = DAILY.map((id) => ({ folder: `/places/${id}`, at: `https://maps.example/${id}`, names: ["base"] }));
+  for (let day = -20; day < 40; day++) for (const ms of [0, 86_399_999]) {
+    const now = Date.UTC(2026, 11, 29 + day) + ms, { links } = open(true, { files, now, here: ["/a.js", "/b.js"] }), id = DAILY[turnOn(now, DAILY.length)];
+    assert.deepEqual(links.map((l) => l.href), [`https://maps.example/${id}`, `/places/${id}/place.json`, `/places/${id}/edits-light.json`, `https://maps.example/${id}/base.json`]);
+  }
+  assert.equal(open(true, { files: [null] }).links.length, 0, "a city that chooses its files itself");
 });

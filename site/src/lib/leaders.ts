@@ -1,9 +1,25 @@
+import { plain } from "./brand.ts";
+
 /** Every way to rank people. */
 export const RANKINGS = ["places", "custom"] as const;
 export type Ranking = (typeof RANKINGS)[number];
 
 /** Whether a place was on the map on a day, counted in days since 1970. Without a day, everything is. A place without a date was there from the start. */
 export const onMap = (added: string | null | undefined, day: number | null) => day === null || !added || Date.parse(added) / 864e5 <= day;
+
+/** The types of change that the list of recent ones can be narrowed to. */
+export const TYPES = ["added", "buildings", "other"] as const;
+export type Type = (typeof TYPES)[number];
+/** What type a change is. A new place counts as one, also when it came with custom buildings. "other" is everything without a place of its own, such as the site, the engine or a city's streets. */
+export const typeOf = ({ did }: { did?: { added?: number } }): Type => (did ? (did.added ? "added" : "buildings") : "other");
+
+/** Writing without spaces between words, where a search may start anywhere. */
+const JOINED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+/** Whether every word that was typed is part of someone's username or begins a word in what they did, such as "ana eiffel". `text` has been through `plain`. */
+export function matches(user: string, text: string, typed: string) {
+  const name = user.toLowerCase(), whole = typed.trim().toLowerCase(), words = plain(typed).split(" ").filter(Boolean);
+  return name.includes(whole) || (words.length > 0 && words.every((w) => name.includes(w) || (JOINED.test(w) ? text.includes(w) : ` ${text}`.includes(` ${w}`))));
+}
 
 type Spot = { id: string; added?: string | null };
 type Person = { user: string; founder: boolean; places: { place: Spot; did: { added?: number; buildings?: number; bridges?: number } }[] };

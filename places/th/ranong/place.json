@@ -1,0 +1,148 @@
+{
+  "id": "th/ranong",
+  "name": "Ranong",
+  "region": "Ranong Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "拉廊",
+      "region": "拉廊府"
+    },
+    "fr": {
+      "name": "Ranong",
+      "region": "Ranong"
+    },
+    "ja": {
+      "name": "ラノーン",
+      "region": "ラノーン県"
+    },
+    "de": {
+      "name": "Ranong",
+      "region": "Provinz Ranong"
+    },
+    "th": {
+      "name": "ระนอง",
+      "region": "จังหวัดระนอง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.9675,
+    98.639
+  ],
+  "reach": 2700,
+  "population": 16163,
+  "populationSource": "https://www.openstreetmap.org/node/301181330",
+  "qualifies": "Ranong has about 16,163 people.",
+  "osm": "node/301181330",
+  "wikidata": "Q1012440",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 146,
+    "drawn": 13188,
+    "recorded": 2,
+    "floors": 1,
+    "guessed": 13185,
+    "sections": 6,
+    "bridges": 14,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 292201
+  },
+  "relief": 384,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      9.96472,
+      98.63608
+    ],
+    "facing": 33,
+    "distance": 46,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      9.96515,
+      98.63607
+    ],
+    "facing": 35,
+    "rise": 0
+  },
+  "landmarks": [
+    {
+      "id": "w761933868",
+      "name": "Rattana Rangsan Palace",
+      "wikidata": "Q16305413",
+      "names": {
+        "th": "พระราชวังรัตนรังสรรค์"
+      }
+    },
+    {
+      "id": "w1582227715",
+      "name": "Raksawarin Hot Springs",
+      "names": {
+        "th": "บ่อน้ำร้อนรักษะวาริน"
+      }
+    },
+    {
+      "id": "w1582227713",
+      "name": "Ranong Governor's Residence",
+      "names": {
+        "th": "จวนเจ้าเมืองระนอง"
+      }
+    },
+    {
+      "id": "w1424557213",
+      "name": "Ranong City Pillar Shrine",
+      "names": {
+        "th": "ศาลหลักเมืองระนอง"
+      }
+    },
+    {
+      "id": "w1424605267",
+      "name": "Wat Suwan Khiri Wihan",
+      "wikidata": "Q16004388",
+      "names": {
+        "de": "Wat Suwan Khiri Wihan",
+        "th": "วัดสุวรรณคีรีวิหาร"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

@@ -99,6 +99,17 @@ export async function changes(): Promise<Change[]> {
   ];
 }
 
+/** What finds a change besides what its row says: the title of its pull request, and the names of what it built in the place it shows. By the address of its certificate. */
+export async function namesOfChanges(): Promise<Record<string, string>> {
+  const [all, pulls, works] = await Promise.all([changes(), merged(), published("works.json") as Promise<Works>]), byPath = new Map(pulls.map((p) => [`${p.user.login}/${p.number}`, p]));
+  return Object.fromEntries(all.flatMap(({ user, path, place }) => {
+    if (!place) return [];
+    const pull = byPath.get(path), own = (f: string) => f.startsWith(`${place}/`) && works[f] !== undefined;
+    const files = pull ? filesOf(pull.files).map((f) => f.filename.slice(7, -5)).filter(own) : Object.keys(works).filter((f) => own(f) && works[f].by?.toLowerCase() === user.toLowerCase());
+    return [[path, [...new Set([...(pull ? [plain(pull.title)] : []), ...files.map((f) => works[f].name)])].join("\n")]];
+  }));
+}
+
 /** Who built one place, or null when there is no such place. */
 export async function makers(id: string): Promise<Makers | null> {
   const [credits, works, places] = await Promise.all([published("credits.json") as Promise<Credit[]>, published("works.json") as Promise<Works>, allPlaces()]);

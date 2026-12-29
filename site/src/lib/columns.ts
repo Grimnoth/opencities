@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import type { Listed } from "./brand";
 import { apartOf, CITY, CORE, dotFragment, dotRange, dotShape, PARK } from "./dots";
-import { standing } from "./pins.ts";
+import { standing, zoomed } from "./pins.ts";
 
 const D = Math.PI / 180;
 const at = (lat: number, lon: number, r = 1) => new THREE.Vector3(Math.cos(lat * D) * Math.sin(lon * D), Math.sin(lat * D), Math.cos(lat * D) * Math.cos(lon * D)).multiplyScalar(r);
@@ -33,8 +33,10 @@ export type Columns = {
   show: (values: Map<string, number>, says?: (id: string) => string, /** Which places are on the map, if not all of them. */ there?: (id: string) => boolean, /** Turns the places without a number gray, so the others stand out. */ dim?: boolean) => void;
   /** Turns to some places, and comes close enough to tell them apart. */
   look: (ids: string[]) => void;
-  /** Goes back to the whole earth, which then turns by itself. */
+  /** Goes back to the whole earth after a look at some places. A view that someone chose by hand stays. */
   rest: () => void;
+  /** Comes closer or goes farther away: 0.5 halves the height over the ground. */
+  zoom: (by: number) => void;
   gone: () => void;
 };
 type Options = { still: boolean; /** The picture beside a place's name. */ face: (id: string) => string | null; onPick: (p: Listed) => void; };
@@ -118,16 +120,17 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
     if (!seen || document.hidden || now - before > 1000) stir();
     before = now;
     if (!seen || document.hidden) return;
-    const turning = !still && !looking && now - touched > 3000;
+    // Up close, turning would carry away what someone is looking at.
+    const turning = !still && !looking && goal.far > home.far - 0.1 && now - touched > 3000;
     if (turning) goal.lon += dt * 3;
     // The camera flies, or the first lights come on.
-    if (turning || Math.abs(goal.lat - cam.lat) + Math.abs(goal.lon - cam.lon) > 0.01 || Math.abs(goal.far - cam.far) > 0.001 || (!still && now - born < 5000)) stir();
+    if (turning || Math.abs(goal.lat - cam.lat) + Math.abs(goal.lon - cam.lon) > 0.01 * Math.min(1, cam.far - 1) || Math.abs(goal.far - cam.far) > 0.001 * (cam.far - 1) || (!still && now - born < 5000)) stir();
     if (now > busy) return;
     const f = still ? 1 : 1 - Math.exp(-dt * 4), g = still ? 1 : 1 - Math.exp(-dt * 7);
-    cam.lat += (goal.lat - cam.lat) * f; cam.lon += (goal.lon - cam.lon) * f; cam.far += (goal.far - cam.far) * f;
+    cam.lat += (goal.lat - cam.lat) * f; cam.lon += (goal.lon - cam.lon) * f; cam.far = 1 + (cam.far - 1) * ((goal.far - 1) / (cam.far - 1)) ** f;
     camera.position.copy(at(cam.lat, cam.lon, cam.far)); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
     // Columns shrink as the camera comes closer, so they stay the same size on screen.
-    grow = Math.max(0.25, Math.min(1, (cam.far - 1) / 3.5));
+    grow = Math.min(1, (cam.far - 1) / 3.5);
     if (Math.abs(grow / stoodAt - 1) > 0.12) stand();
     const thick = 0.0036 * Math.min(1.7, (cam.far - 1) / 1.9), lit = hover ?? picked;
     let c = 0;
@@ -145,10 +148,12 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
     columns.instanceMatrix.needsUpdate = paint.needsUpdate = true;
     renderer.render(scene, camera);
     // Names, wherever there is room. The one being pointed out comes first.
-    const used: [number, number, number][] = [], top = 64;
+    const used: [number, number, number][] = [], top = 96;
     let k = 0;
-    for (const i of new Set([...(lit !== null ? [lit] : []), ...order])) {
+    // Up close every place in view may have its name, because the ground says little there.
+    for (const i of new Set([...(lit !== null ? [lit] : []), ...order, ...(grow < 0.3 ? spots.keys() : [])])) {
       if (k >= (width < 700 ? 4 : tags.length)) break;
+      if (lit4.getW(i) === 0) continue;
       const on = i === lit, { id, name } = places[i], number = on && share[i] > 0 ? says?.(id) : undefined, words = number ? `${name} · ${number}` : name;
       const xy = screen(i), w = words.length * 7.6 + 42;
       if (!xy || xy[0] < w / 2 || xy[0] > width - w / 2 || xy[1] < top || xy[1] > height - 64 || used.some(([a, b, c]) => Math.abs(a - xy[0]) < (c + w) / 2 + 4 && Math.abs(b - xy[1]) < 28)) continue;
@@ -171,20 +176,39 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
     for (let i = 0; i < n; i++) { if (lit4.getW(i) === 0) continue; for (const h of [0, tall[i] / 2, tall[i]]) { const s = screen(i, h); if (!s) break; const l = Math.hypot(s[0] - x, s[1] - y); if (l < d) [best, d] = [i, l]; } }
     return best;
   };
-  let down: [number, number] | null = null, moved = 0;
+  const zoom = (by: number) => { touched = performance.now(); goal.far = zoomed(goal.far, by); stir(); };
+  const fingers = new Map<number, [number, number]>();
+  let moved = 0;
+  /** How far apart two fingers are. */
+  const gap = () => { const [a, b] = [...fingers.values()]; return Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])); };
   const on: Record<string, (e: PointerEvent) => void> = {
-    pointerdown: (e) => { down = [e.clientX, e.clientY]; moved = 0; view.setPointerCapture(e.pointerId); },
+    // A second finger is never a tap.
+    pointerdown: (e) => { moved = fingers.size ? 99 : 0; fingers.set(e.pointerId, [e.clientX, e.clientY]); view.setPointerCapture(e.pointerId); },
     pointermove: (e) => {
-      if (!down) { const was = hover; hover = near(e); if (hover !== was) stir(); view.style.cursor = hover === null ? "grab" : "pointer"; return; }
-      const dx = e.clientX - down[0], dy = e.clientY - down[1], per = ((goal.far - 1) * 36) / height;
-      down = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); touched = performance.now();
-      goal.lon -= dx * per; goal.lat = Math.max(-75, Math.min(75, goal.lat + dy * per));
+      const was = fingers.get(e.pointerId);
+      if (!was) { const old = hover; hover = near(e); if (hover !== old) stir(); view.style.cursor = hover === null ? "grab" : "pointer"; return; }
+      const before = fingers.size === 2 ? gap() : 0;
+      fingers.set(e.pointerId, [e.clientX, e.clientY]);
+      if (before) zoom(before / gap());
+      // Two fingers also move the globe, by the point between them, so each of them counts for half.
+      const dx = e.clientX - was[0], dy = e.clientY - was[1], per = ((goal.far - 1) * 36) / height / fingers.size;
+      moved += Math.abs(dx) + Math.abs(dy); touched = performance.now();
+      goal.lon -= (dx * per) / Math.max(0.35, Math.cos(goal.lat * D)); goal.lat = Math.max(-75, Math.min(75, goal.lat + dy * per));
     },
-    pointerup: (e) => { if (down && moved < 8) { const i = near(e); if (i !== null) onPick(places[i]); } down = null; },
-    pointercancel: () => { down = null; },
+    pointerup: (e) => { if (fingers.delete(e.pointerId) && moved < 8) { const i = near(e); if (i !== null) onPick(places[i]); } },
+    pointercancel: (e) => void fingers.delete(e.pointerId),
     pointerleave: () => { if (hover !== null) stir(); hover = null; },
   };
   for (const [k, f] of Object.entries(on)) view.addEventListener(k, f as EventListener);
+  // A trackpad reports a pinch as a wheel with Ctrl, in smaller steps.
+  view.addEventListener("wheel", (e) => {
+    const was = goal.far;
+    zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035)));
+    // At its nearest or farthest, the wheel scrolls the page again. A pinch never does, because it would zoom the whole page.
+    if (e.ctrlKey || goal.far !== was) e.preventDefault();
+  }, { passive: false });
+  // One finger may scroll the page, but two always hold the globe.
+  for (const k of ["touchstart", "touchmove"] as const) view.addEventListener(k, (e) => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
 
   return {
     show(values, say, there, dim) {
@@ -210,7 +234,8 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
       goal.lat = Math.max(-70, Math.min(70, Math.asin(mid.y) / D - Math.min(14, 6 + wide * 20))); goal.lon = round(Math.atan2(mid.x, mid.z) / D, goal.lon);
       goal.far = Math.max(some.length === 1 ? 2.3 : 2.1, Math.min(4.6, 1.9 + wide * 3.2));
     },
-    rest() { stir(); looking = false; picked = null; goal.far = home.far; goal.lat = home.lat; },
+    rest() { stir(); if (looking) { goal.far = home.far; goal.lat = home.lat; } looking = false; picked = null; },
+    zoom,
     gone() {
       over = true;
       cancelAnimationFrame(frame); sizes.disconnect(); watch.disconnect();

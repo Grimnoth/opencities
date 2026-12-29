@@ -1,5 +1,6 @@
 // Munnar's hills: tea estates between dark patches of forest, below open grass. No open photo of them is sharper than a satellite's, which sees 10 m.
 // One clear day gives the color, and says where tea grows and where trees stand. The picking paths between the bushes are drawn, because the satellite can't see them.
+import { readFileSync } from "node:fs";
 import sharp from "sharp";
 import { townGround } from "./gedtm.mjs";
 import { METERS, simplify } from "./geo.mjs";
@@ -167,9 +168,13 @@ export function munnarStreets(up, across, half, [lat0, lon0]) {
   });
 }
 
-/** Overture's houses, without the powerhouse and the valve house at the foot of the dam. The dam's 3D model has both. */
+/** The middles of Overture's outlines that stand on a road or in water of this map, as [latitude, longitude]. */
+const MISPLACED = new Set(JSON.parse(readFileSync(new URL("./cities/data/in-munnar-misplaced.json", import.meta.url), "utf8")).map(String));
+const misplaced = (ring) => MISPLACED.has(String([1, 0].map((k) => Number((ring.reduce((sum, q) => sum + q[k], 0) / ring.length).toFixed(6)))));
+
+/** Overture's houses, without those on a road, and without the powerhouse and the valve house at the foot of the dam. The dam's 3D model has both. */
 export async function munnarHouses(box, say) {
-  return (await overturePieces(box, say)).filter(({ ring }) => { const [lon, lat] = [0, 1].map((k) => ring.reduce((sum, q) => sum + q[k], 0) / ring.length), { at, down } = damSpot(lat, lon); return !(at > 60 && at < 110 && down > 25 && down < 60); });
+  return (await overturePieces(box, say)).filter(({ ring }) => { if (misplaced(ring)) return false; const [lon, lat] = [0, 1].map((k) => ring.reduce((sum, q) => sum + q[k], 0) / ring.length), { at, down } = damSpot(lat, lon); return !(at > 60 && at < 110 && down > 25 && down < 60); });
 }
 
 /** The middle of CSI Christ Church, by OpenStreetMap's way 1597414133. Photos show the church and the yard before it on one level, cut into the hillside. */

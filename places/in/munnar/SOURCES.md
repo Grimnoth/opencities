@@ -3,7 +3,7 @@
 - **OpenStreetMap contributors** (ODbL-1.0, https://www.openstreetmap.org/copyright): buildings, roads, water, tea and forest, names, and the heights of the peaks.
 - **OpenGeoHub, GEDTM30 v1.2** (CC BY 4.0, https://zenodo.org/records/18887460): bare ground.
 - **Terrain Tiles** (https://github.com/tilezen/joerd/blob/master/docs/attribution.md): the mountains beyond the map, and the slopes that the picking paths follow.
-- **Overture Maps Foundation**, from Microsoft Global ML Building Footprints (ODbL-1.0) and Google Open Buildings (CC BY 4.0, also offered under ODbL-1.0): houses that OpenStreetMap doesn't have.
+- **Overture Maps Foundation**, from Microsoft Global ML Building Footprints (ODbL-1.0) and Google Open Buildings (CC BY 4.0, also offered under ODbL-1.0): houses that OpenStreetMap doesn't have. Outlines on a road or in water are left out: `packages/opencities/src/builder/cities/data/in-munnar-misplaced.json`.
 - **Copernicus Sentinel-2**, `S2A_MSIL2A_20240207T051001_R019_T43PGM_20240207T101743`, February 7, 2024, contains modified Copernicus Sentinel data 2024: the ground's colors, and where tea and forest grow.
 
 ## Landmarks

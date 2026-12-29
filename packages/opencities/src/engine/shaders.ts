@@ -727,6 +727,15 @@ const pitMask = /* glsl */ `
   }
   #endif`;
 
+export const grass = /* glsl */ `
+  float dots(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dots(i), dots(i + vec2(1.0, 0.0)), f.x), mix(dots(i + vec2(0.0, 1.0)), dots(i + vec2(1.0, 1.0)), f.x), f.y); }
+  float rough(vec2 p) { return soft(p) * 0.5 + soft(p * 2.1 + 5.0) * 0.27 + soft(p * 4.3 + 11.0) * 0.15 + soft(p * 8.9 + 17.0) * 0.08; }
+  float grassDetail(vec2 p, float d) {
+    return (0.55 * (rough(p * 3.0) - 0.5) + 0.3 * (rough(p * 0.7) - 0.5)) * (1.0 - smoothstep(20.0, 160.0, d));
+  }
+`;
+
 export const terrainFragment = /* glsl */ `
   ${fog}
   uniform float uStorm; uniform float uTime; uniform vec3 uSky;
@@ -751,9 +760,7 @@ export const terrainFragment = /* glsl */ `
   ${sand}
   #endif
   #ifdef CLIFFS
-  float dots(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
-  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(dots(i), dots(i + vec2(1.0, 0.0)), f.x), mix(dots(i + vec2(0.0, 1.0)), dots(i + vec2(1.0, 1.0)), f.x), f.y); }
-  float rough(vec2 p) { return soft(p) * 0.5 + soft(p * 2.1 + 5.0) * 0.27 + soft(p * 4.3 + 11.0) * 0.15 + soft(p * 8.9 + 17.0) * 0.08; }
+  ${grass}
   /** Granite seen from the side, at a spot along the wall and up it: broad stains, streaks that water left, and ledges. */
   float granite(vec2 p, float d) {
     // Bent a little everywhere, so no line is ever straight.
@@ -826,7 +833,7 @@ export const terrainFragment = /* glsl */ `
     wild *= 1.0 - beach;
     #endif
     // Blades and clumps of grass, close up.
-    real *= 1.0 + wild * (0.55 * (rough(vPos.xz * 3.0) - 0.5) + 0.3 * (rough(vPos.xz * 0.7) - 0.5)) * (1.0 - smoothstep(20.0, 160.0, vDist));
+    real *= 1.0 + wild * grassDetail(vPos.xz, vDist);
     // A photo from above is only a smear on a wall, so steep rock is drawn, in the color the photo has around it.
     float steep = n.y;
     #ifndef COUNTRY
@@ -1113,6 +1120,13 @@ export const treeVertex = /* glsl */ `
   }
 `;
 
+export const foliage = /* glsl */ `
+  float leafShade(float clump, float close) { return 1.0 + close * (clump - 0.5) * 0.75; }
+  vec3 leafSnow(vec3 c, float up, float clump) {
+    return mix(c, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(-0.1, 0.6, up + (clump - 0.5) * 0.6) * 0.85);
+  }
+`;
+
 export const treeLight = /* glsl */ `
   ${fog}
   ${sunlight}
@@ -1137,6 +1151,7 @@ export const treeLight = /* glsl */ `
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(mix(hash(i), hash(i + vec3(1, 0, 0)), f.x), mix(hash(i + vec3(0, 1, 0)), hash(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(hash(i + vec3(0, 0, 1)), hash(i + vec3(1, 0, 1)), f.x), mix(hash(i + vec3(0, 1, 1)), hash(i + vec3(1, 1, 1)), f.x), f.y), f.z);
   }
+  ${foliage}
   vec3 treeColor(vec3 tint, float through, vec3 n) {
     vec3 eye = normalize(cameraPosition - vPos);
     bool needles = vForm >= 0.0;
@@ -1199,7 +1214,7 @@ export const treeLight = /* glsl */ `
       bark *= 1.6; // the picture of the bark has its own dark cracks
       #endif
     }
-    vec3 c = (vLeaf > 0.5 ? green * (1.0 + close * (clump - 0.5) * 0.75) : bark) * tint;
+    vec3 c = (vLeaf > 0.5 ? green * leafShade(clump, close) : bark) * tint;
     if (bloom > 0.0 && vLeaf > 0.5) {
       // Kanzan is pink, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
       bool pink = is(16.0);
@@ -1215,7 +1230,7 @@ export const treeLight = /* glsl */ `
       #endif
       c = mix(c, petal, bloom);
     }
-    c = mix(c, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(-0.1, 0.6, n.y + (clump - 0.5) * 0.6) * 0.85);
+    c = leafSnow(c, n.y, clump);
     float sun = (max(dot(n, uSun) * 0.75 + 0.25, 0.0) + through) * (1.0 - uStorm * 0.75) * reached(vPos, n);
     c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72;
     c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
