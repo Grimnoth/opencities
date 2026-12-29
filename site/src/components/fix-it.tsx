@@ -4,7 +4,7 @@ import { type FocusEvent, type PointerEvent, useEffect, useLayoutEffect, useRedu
 import { MOST, type Tag, TAGS } from "@/lib/fix-it";
 import { act, blank, reportOf, type Spot } from "@/lib/fix-it-card";
 import { localeOf } from "@/lib/language";
-import css from "./fix-it.module.css";
+import "./fix-it.css";
 import { useText } from "./text";
 
 /** A tag from the tray or a mark on the card, on its way. A finger covers the spot, so on a touch screen the tag hangs `up` pixels above it. */
@@ -171,46 +171,46 @@ export function FixIt({ still, id, place, onClose, onSent }: { still: Still; /**
   const shown = marks.some((m) => m.key === lit?.key) && lit, name = (tag: Tag) => t(`fix.${tag}`), day = new Intl.DateTimeFormat(localeOf(language), { month: "short", day: "numeric" }).format();
   const hint = step === "sending" ? t("fix.sending") : step === "failed" ? t(card.often ? "fix.often" : "fix.failed") : step === "sent" ? "" : sky ? t("fix.sky") : chosen ? t("fix.tap") : full ? t("fix.full") : t(marks.length ? "fix.link" : "fix.drag");
   return (
-    <div ref={over} onClickCapture={() => { if (step === "sent") onSent(); }} className={`${css.over} ${step === "sent" ? css.mailed : ""} ${mail === "fly" ? css.gone : ""}`}>
-      <div className={css.shade} />
-      <div ref={desk} role="dialog" aria-modal="true" aria-labelledby="fix-it" aria-describedby="fix-it-hint" tabIndex={-1} className={css.desk}>
-        <div ref={paper} style={{ "--ratio": still.width / still.height } as React.CSSProperties} className={`${css.card} ${chosen ? css.aim : ""}`}
+    <div ref={over} onClickCapture={() => { if (step === "sent") onSent(); }} className={`fix-over ${step === "sent" ? "fix-mailed" : ""} ${mail === "fly" ? "fix-gone" : ""}`}>
+      <div className="fix-shade" />
+      <div ref={desk} role="dialog" aria-modal="true" aria-labelledby="fix-it" aria-describedby="fix-it-hint" tabIndex={-1} className="fix-desk">
+        <div ref={paper} style={{ "--ratio": still.width / still.height } as React.CSSProperties} className={`fix-card ${chosen ? "fix-aim" : ""}`}
           onPointerOver={(e) => { if (e.pointerType !== "mouse" || held.current || step === "sent") return; const key = keyOf(e); if (key !== null) { if (lit?.key !== key || !lit.stay) glow(key, { paint: lit?.key !== key, stay: true }); } else if (lit?.stay) setLit(null); }}
           onPointerLeave={(e) => { if (e.pointerType === "mouse" && !held.current && lit?.stay) setLit(null); }}
           onFocus={(e: FocusEvent) => { const key = keyOf(e); if (key !== null && e.target.matches(":focus-visible")) glow(key); }}>
           {/* A picture and the spots on it never turn around, whichever way people read. */}
-          <div ref={pic} dir="ltr" role="group" aria-label={t("fix.picture", { place })} style={{ backgroundImage: url && `url(${url})` }} className={css.picture}
+          <div ref={pic} dir="ltr" role="group" aria-label={t("fix.picture", { place })} style={{ backgroundImage: url && `url(${url})` }} className="fix-picture"
             onClick={(e) => { if (ate.current || !open) return; const at = inside(e.clientX, e.clientY); if (chosen) { if (at) put(chosen, null, spotAt(at[0], at[1])); return; } const key = keyOf(e); if (key === null) setLit(null); else glow(key); }}>
-            {marks.map((m, i) => <button key={m.key} data-key={m.key} aria-label={t("fix.mark", { number: i + 1, name: name(m.tag) })} style={{ left: `${m.x / 10}%`, top: `${m.y / 10}%` }} className={`${css.mark} ${drag?.key === m.key ? css.taken : ""}`}
-              onPointerDown={(e) => grab(e, m.tag, m.key)} onPointerMove={moved} onPointerUp={(e) => drop(e)} onPointerCancel={(e) => drop(e, true)}><span className={css.dot}>{i + 1}</span></button>)}
+            {marks.map((m, i) => <button key={m.key} data-key={m.key} aria-label={t("fix.mark", { number: i + 1, name: name(m.tag) })} style={{ left: `${m.x / 10}%`, top: `${m.y / 10}%` }} className={`fix-mark ${drag?.key === m.key ? "fix-taken" : ""}`}
+              onPointerDown={(e) => grab(e, m.tag, m.key)} onPointerMove={moved} onPointerUp={(e) => drop(e)} onPointerCancel={(e) => drop(e, true)}><span className="fix-dot">{i + 1}</span></button>)}
           </div>
-          <svg ref={rays} className={css.rays} aria-hidden>{shown && <g key={shown.n} className={shown.stay ? "" : css.fade}><g className={shown.paint ? css.shoot : ""}><path pathLength="1" /><path pathLength="1" /><path pathLength="1" /></g></g>}</svg>
-          <div className={css.names}>
-            {marks.length ? marks.map((m, i) => <button key={m.key} data-key={m.key} data-name={m.key} onClick={() => glow(m.key)}><span className={`${css.pill} ${shown && shown.key === m.key ? css.lit : ""}`}>{i + 1} {name(m.tag)}</span></button>) : t("fix.names")}
+          <svg ref={rays} className="fix-rays" aria-hidden>{shown && <g key={shown.n} className={shown.stay ? "" : "fix-fade"}><g className={shown.paint ? "fix-shoot" : ""}><path pathLength="1" /><path pathLength="1" /><path pathLength="1" /></g></g>}</svg>
+          <div className="fix-names">
+            {marks.length ? marks.map((m, i) => <button key={m.key} data-key={m.key} data-name={m.key} onClick={() => glow(m.key)}><span className={`fix-pill ${shown && shown.key === m.key ? "fix-lit" : ""}`}>{i + 1} {name(m.tag)}</span></button>) : t("fix.names")}
           </div>
-          <div className={css.foot}>
+          <div className="fix-foot">
             <div className="min-w-0"><h2 id="fix-it">{t("fix.title", { place })}</h2><p dir="ltr" className="text-start">OpenCities | © OpenStreetMap contributors</p></div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {!mail && <img src="/brand/logo.png" alt="" width={30} height={30} />}
           </div>
-          {mail && <div className={css.stamp} aria-hidden><div style={{ backgroundImage: url && `url(${url})` }} /></div>}
-          {(mail === "ink" || mail === "fly") && <svg className={css.ink} viewBox="0 0 100 60" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><circle cx="30" cy="30" r="25" /><circle cx="30" cy="30" r="18" strokeWidth="1.5" /><path d="M58 20q8-6 16 0t16 0M58 30q8-6 16 0t16 0M58 40q8-6 16 0t16 0" /><text x="30" y="33.5" textAnchor="middle" fontSize={Math.min(9, 54 / day.length)} fontWeight="600" fill="currentColor" stroke="none">{day}</text></svg>}
+          {mail && <div className="fix-stamp" aria-hidden><div style={{ backgroundImage: url && `url(${url})` }} /></div>}
+          {(mail === "ink" || mail === "fly") && <svg className="fix-ink" viewBox="0 0 100 60" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><circle cx="30" cy="30" r="25" /><circle cx="30" cy="30" r="18" strokeWidth="1.5" /><path d="M58 20q8-6 16 0t16 0M58 30q8-6 16 0t16 0M58 40q8-6 16 0t16 0" /><text x="30" y="33.5" textAnchor="middle" fontSize={Math.min(9, 54 / day.length)} fontWeight="600" fill="currentColor" stroke="none">{day}</text></svg>}
         </div>
-        <div className={css.side}>
-          <p id="fix-it-hint" role="status" className={css.hint}>{hint}</p>
-          <div className={`${css.tray} ${full || !open ? css.full : ""}`}>
+        <div className="fix-side">
+          <p id="fix-it-hint" role="status" className="fix-hint">{hint}</p>
+          <div className={`fix-tray ${full || !open ? "fix-full" : ""}`}>
             {TAGS.map((tag) => <button key={tag} disabled={full || !open} aria-pressed={chosen === tag} onPointerDown={(e) => grab(e, tag, null)} onPointerMove={moved} onPointerUp={(e) => drop(e)} onPointerCancel={(e) => drop(e, true)}
-              onClick={(e) => { if (ate.current) return; setSky(false); if (e.detail === 0) middle(tag); else setChosen(chosen === tag ? null : tag); }}><span className={`${css.pill} ${chosen === tag ? css.lit : ""}`}>{name(tag)}</span></button>)}
+              onClick={(e) => { if (ate.current) return; setSky(false); if (e.detail === 0) middle(tag); else setChosen(chosen === tag ? null : tag); }}><span className={`fix-pill ${chosen === tag ? "fix-lit" : ""}`}>{name(tag)}</span></button>)}
           </div>
-          <div className={css.acts}>
+          <div className="fix-acts">
             <button onClick={() => close.current()}>{t("ride.cancel")}</button>
-            <button onClick={() => void send()} disabled={!marks.length || step === "sending" || step === "sent"} className={css.send}>{t(step === "failed" ? "fix.again" : "fix.send")}</button>
+            <button onClick={() => void send()} disabled={!marks.length || step === "sending" || step === "sent"} className="fix-send">{t(step === "failed" ? "fix.again" : "fix.send")}</button>
           </div>
         </div>
       </div>
-      {drag && <div ref={ghost} className={css.ghost} aria-hidden>{drag.key === null ? <span className={css.pill}>{name(drag.tag)}</span> : <span className={css.dot}>{marks.findIndex((m) => m.key === drag.key) + 1}</span>}</div>}
-      {mail === "fly" && <><svg className={css.sky} aria-hidden><path ref={trail} pathLength="1" /></svg><svg ref={plane} style={{ visibility: "hidden" }} className={css.plane} viewBox="0 0 84 60" aria-hidden>{PLANE.map(([d, fill]) => <path key={d} d={d} fill={fill} />)}</svg></>}
-      <div className={css.flash} />
+      {drag && <div ref={ghost} className="fix-ghost" aria-hidden>{drag.key === null ? <span className="fix-pill">{name(drag.tag)}</span> : <span className="fix-dot">{marks.findIndex((m) => m.key === drag.key) + 1}</span>}</div>}
+      {mail === "fly" && <><svg className="fix-sky" aria-hidden><path ref={trail} pathLength="1" /></svg><svg ref={plane} style={{ visibility: "hidden" }} className="fix-plane" viewBox="0 0 84 60" aria-hidden>{PLANE.map(([d, fill]) => <path key={d} d={d} fill={fill} />)}</svg></>}
+      <div className="fix-flash" />
     </div>
   );
 }

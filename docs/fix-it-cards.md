@@ -30,7 +30,7 @@ One connection can send 10 cards in an hour, and everybody together 200 in a day
 | The picture, and what is at each spot of it | `still` in `packages/opencities/src/engine/view.ts`, and `still.ts` beside it |
 | The tags, and how a card is read and checked | `site/src/lib/fix-it.ts` |
 | Placing, moving and removing marks, and sending again | `site/src/lib/fix-it-card.ts` |
-| The card on the screen | `site/src/components/fix-it.tsx` and `fix-it.module.css`, loaded only after someone presses the button |
+| The card on the screen | `site/src/components/fix-it.tsx` and `fix-it.css`, loaded only after someone presses the button |
 | Taking, listing and deleting cards | `site/src/lib/fix-its.ts` and `site/src/app/api/fix-its` |
 | The database and the sign-in at Google | `site/src/lib/database.ts` |
 | The page for maintainers | `site/scripts/fix-its.mjs` |

@@ -108,8 +108,8 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     snapping.current = false;
     if (still) setFix({ still, id: at.id, name: at.name }); else setMailed("fix.none");
   };
-  // Someone who roams would get the city back in their hands at once, so the button takes the focus a moment later.
-  const unfix = (says: "" | "fix.sent" = "") => { setFix(null); setMailed(says); setTimeout(() => fixer.current?.focus({ preventScroll: true }), 60); };
+  // Someone who roams gets the city back in their hands, so Space jumps instead of opening another card.
+  const unfix = (says: "" | "fix.sent" = "") => { setFix(null); setMailed(says); if (walk !== "walk") fixer.current?.focus({ preventScroll: true }); };
   /** They pressed the headset button on the map, so roaming starts right in VR. */
   const [intoVr, setIntoVr] = useState(false);
   const stroll = (to: "walk" | null) => { setIntoVr(false); if (!to) { setFound(null); setAgain(false); setStop(null); setArrive(null); setAim(null); setCheer(null); setBoarding(false); } if (to) track("roam started", { place: id });
