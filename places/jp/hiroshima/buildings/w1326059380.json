@@ -1,0 +1,73 @@
+{
+  "id": "w1326059380",
+  "name": "Gladis Nishi-Hiroshima Ekimae The Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 59.995,
+      "source": "https://skyskysky.net/construction/202599-35.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1326059380"
+  ],
+  "notes": "Finished in 2025, after the survey, which measured 23.5 m here. The outline is OpenStreetMap's. The plain shape and the color are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.3975264,
+          132.4288964
+        ],
+        [
+          34.3976232,
+          132.4290217
+        ],
+        [
+          34.397618,
+          132.4290276
+        ],
+        [
+          34.3976256,
+          132.4290375
+        ],
+        [
+          34.3976089,
+          132.4290564
+        ],
+        [
+          34.3976169,
+          132.4290667
+        ],
+        [
+          34.397523,
+          132.4291733
+        ],
+        [
+          34.3975004,
+          132.4291532
+        ],
+        [
+          34.3974011,
+          132.4290246
+        ],
+        [
+          34.3974784,
+          132.4289369
+        ],
+        [
+          34.3975096,
+          132.4289016
+        ],
+        [
+          34.3975153,
+          132.428909
+        ]
+      ],
+      "top": 59.995,
+      "wall": "#cfcac0",
+      "windows": "auto"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "w1489472421",
+  "name": "fav Hiroshima Heiwaodori",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1489472421"
+  ],
+  "notes": "No source gives the height, so it is estimated from the 14 floors on OpenStreetMap, at 3.5 m each. The survey's 11 m is too low for them. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.3885632,
+          132.4667193
+        ],
+        [
+          34.3886741,
+          132.4666323
+        ],
+        [
+          34.3886822,
+          132.4666475
+        ],
+        [
+          34.3887099,
+          132.4666257
+        ],
+        [
+          34.388719,
+          132.4666257
+        ],
+        [
+          34.3887246,
+          132.4666363
+        ],
+        [
+          34.3887228,
+          132.4666377
+        ],
+        [
+          34.3887356,
+          132.4666616
+        ],
+        [
+          34.3887191,
+          132.4666745
+        ],
+        [
+          34.3887366,
+          132.4667073
+        ],
+        [
+          34.3887208,
+          132.4667197
+        ],
+        [
+          34.388736,
+          132.4667483
+        ],
+        [
+          34.3886251,
+          132.4668353
+        ]
+      ],
+      "top": 49,
+      "wall": "#c9c5bd",
+      "windows": "auto"
+    }
+  ]
+}

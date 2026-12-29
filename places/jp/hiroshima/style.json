@@ -1,0 +1,28 @@
+{
+  "about": "Pale concrete, beige and brown tile on a river delta, with low houses under gray tiles and wooded hills close by.",
+  "walls": [
+    "#dcd6c8",
+    "#c2bcb0",
+    "#b99f86",
+    "#e6e2d8",
+    "#a48c78",
+    "#cfc2ac",
+    "#a7aaa9"
+  ],
+  "roofs": [
+    "#b0aea6",
+    "#93968f",
+    "#c8c5bb"
+  ],
+  "ground": "#a8a498",
+  "road": "#606266",
+  "green": "#567541",
+  "tiles": [
+    "#5a5f64",
+    "#686d72",
+    "#50565c",
+    "#726a64"
+  ],
+  "glass": 0.35,
+  "photo": 0.35
+}

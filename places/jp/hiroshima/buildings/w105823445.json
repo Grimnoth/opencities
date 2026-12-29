@@ -1,0 +1,13 @@
+{
+  "id": "w105823445",
+  "name": "Orizuru Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 51.5,
+      "source": "https://orizurutower.jp/en/about/facility",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The building’s own page gives this height."
+}
