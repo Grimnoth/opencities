@@ -1,0 +1,80 @@
+/* The Fix-it card. It has a file of its own, so it loads with the card and never with the map. */
+.over { --paper: #faf7f0; --pen: #16140f; --red: #b3261e; --blue: #0b5cad; position: fixed; inset: 0; z-index: 60; overflow: hidden auto; overscroll-behavior: contain; color: var(--pen); font-size: 16px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.over button { cursor: pointer; }
+.over button:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.over .side button:focus-visible { outline-color: #fff; }
+.shade, .flash { position: fixed; inset: 0; pointer-events: none; }
+.shade { background: #0b1a28; opacity: .62; transition: opacity .35s; animation: shade .35s both; }
+@keyframes shade { from { opacity: 0; } }
+.flash { background: #fff; opacity: 0; animation: flash .42s ease-out; }
+@keyframes flash { from { opacity: .95; } }
+
+/* --tall is the room that is left for the picture, and --ratio its width by its height. */
+.desk { --tall: max(150px, calc(100dvh - 402px)); position: relative; min-height: 100%; padding: 12px; display: grid; align-content: center; justify-items: center; gap: 8px; }
+.over .desk { outline: 0; }
+.side { display: grid; justify-items: center; gap: 8px; max-width: 560px; transition: opacity .2s; }
+.card { position: relative; width: min(100%, 560px, max(330px, calc(var(--tall) * var(--ratio) + 20px))); background: var(--paper); padding: 10px; border-radius: 5px; box-shadow: 0 10px 30px #0007; animation: land .42s cubic-bezier(.2, .9, .3, 1); }
+@keyframes land { from { scale: 1.5; opacity: .3; } }
+.picture { position: relative; width: min(100%, calc(var(--tall) * var(--ratio))); aspect-ratio: var(--ratio); margin: auto; background: #8fb0c6 center / cover; touch-action: manipulation; }
+.aim .picture { cursor: crosshair; box-shadow: inset 0 0 0 3px var(--red); }
+.foot { display: flex; align-items: end; justify-content: space-between; gap: 10px; padding-top: 6px; }
+.foot h2 { font-size: clamp(20px, 5.6vw, 27px); line-height: 1.1; }
+.foot p { font-size: 13px; line-height: 1.3; color: #5d584c; }
+.foot img { width: 30px; height: 30px; border-radius: 3px; }
+.names { display: flex; flex-wrap: wrap; align-items: center; gap: 0 7px; min-height: 46px; padding-top: 2px; font-size: 14px; color: #5d584c; }
+.names button { min-height: 44px; }
+.tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 7px; }
+.tray button { min-height: 44px; touch-action: none; cursor: grab; }
+.full { opacity: .4; }
+.hint { min-height: 23px; color: #fff; font-size: 15px; line-height: 1.5; text-align: center; }
+.acts { display: flex; gap: 10px; }
+.acts button { min-height: 48px; padding: 0 20px; border-radius: 10px; font-weight: 600; background: #fff2; color: #fff; }
+.acts .send { background: var(--red); }
+.acts button:disabled { opacity: .45; cursor: default; }
+
+.pill { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 17px; background: var(--paper); color: var(--red); border: 2px solid var(--red); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--red); font-weight: 600; font-size: 13px; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.lit { background: var(--red); color: #fff; box-shadow: inset 0 0 0 2px var(--red), inset 0 0 0 3px #fff; }
+.mark { position: absolute; width: 44px; height: 44px; translate: -50% -50%; display: grid; place-items: center; touch-action: none; }
+.over .mark { cursor: grab; }
+.over .mark:focus-visible { border-radius: 50%; outline-offset: 0; }
+.taken { opacity: .25; }
+.dot { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--red); border: 3px solid var(--paper); color: #fff; font-size: 13px; font-weight: 600; line-height: 1; box-shadow: 0 1px 5px #0008; animation: thunk .26s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes thunk { from { scale: 1.9; opacity: 0; } }
+.ghost { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; }
+.ghost .dot { position: absolute; translate: -50% -50%; animation: none; }
+.ghost .pill { position: absolute; width: max-content; translate: -50% calc(-100% - 11px); box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--red), 0 8px 16px #0007; }
+.ghost .pill::after { content: ""; position: absolute; left: 50%; bottom: -11px; translate: -50%; border: 7px solid transparent; border-top: 10px solid var(--red); border-bottom: 0; }
+
+.rays { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; stroke: var(--red); stroke-width: 2.5; stroke-linecap: round; }
+.rays path:first-child { stroke-width: 8; opacity: .28; }
+.rays path:last-child { stroke: #ff6a5e; stroke-width: 1; }
+.shoot path { stroke-dasharray: 1; animation: shoot .28s ease-out both; }
+@keyframes shoot { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* Shown for a moment, then gone. */
+.fade { animation: fade .26s 1.8s both; }
+@keyframes fade { to { opacity: 0; } }
+
+.stamp { position: absolute; right: -4px; top: -8px; padding: 5px; background: radial-gradient(circle at 4px 4px, transparent 2.2px, #fff 2.6px) -4px -4px / 8px 8px; filter: drop-shadow(0 1px 2px #0006); rotate: 4deg; animation: stick .18s; }
+.stamp div { width: 78px; height: 62px; background: 50% 45% / 260%; }
+@keyframes stick { from { scale: 1.4; opacity: 0; } }
+.ink { position: absolute; right: 26px; top: 24px; width: 128px; rotate: -12deg; color: #143a6b; animation: ink .19s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes ink { from { scale: 2.2; opacity: 0; } }
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sky path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; }
+.plane { position: fixed; left: 0; top: 0; width: 84px; pointer-events: none; }
+.mailed .desk { pointer-events: none; }
+.mailed .side { opacity: 0; }
+.gone .shade { opacity: 0; animation: none; }
+
+@media (max-width: 520px) { .foot p { font-size: 12px; } }
+@media (min-width: 900px) and (min-height: 600px) {
+  .desk { --tall: max(150px, calc(100dvh - 330px)); }
+  .card { width: min(100%, 620px, max(330px, calc(var(--tall) * var(--ratio) + 20px))); }
+}
+/* A phone on its side has the card and the tags next to each other. */
+@media (max-height: 520px) and (min-width: 560px) {
+  .desk { --tall: max(130px, calc(100dvh - 136px)); grid-template-columns: minmax(0, 1fr) minmax(0, 270px); align-items: center; justify-content: center; gap: 14px; }
+  .card { justify-self: end; }
+  .foot p { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .over *, .over { animation: none !important; transition: none !important; } }
