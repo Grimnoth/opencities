@@ -1,0 +1,21 @@
+{
+  "id": "w1551383070",
+  "name": "Fierte Saint-Romain ou chapelle Saint-Romain, à la Haute-Vieille-Tour",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 21.2,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1551383070/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.rouen.fr/halletoiles",
+    "https://commons.wikimedia.org/wiki/File:Fierte_Saint-Romain_et_la_halle_aux_toiles4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Rouen_207DSC_0924_%2831694442948%29.jpg",
+    "https://commons.wikimedia.org/wiki/File:Fierte_Saint-Romain_et_la_halle_aux_toiles.jpg"
+  ],
+  "notes": "The cross is the highest point in the IGN scan. The loggia shares the exterior model of the hall. The lantern, carved stonework, arches and stair details are approximate. See SOURCES.md for the other references."
+}

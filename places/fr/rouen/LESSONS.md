@@ -7,6 +7,7 @@
 
 ## Heights
 
+- **Check the chimney above the ridge.** At the Halle aux Toiles the class 1 points form a rectangular stack on the south slope up to 25.46 m, 1.86 m above the ridge previously used for the height.
 - **Check the raw returns as well as the grid.** IGN's surface model shows a platform at 101 m around the cathedral's spire. The worksite is temporary. Its grid also stops at 68 m on Saint-Romain. In the point cloud, returns including class 1 follow the slate cap up to 79.95 m and the spire to 146.72 m. For the tips we used the cathedral's published heights of 82 and 151 m. Heights around the edges of the Butter Tower vary too, so its crown follows the published 75 m.
 - **Measure each roof separately.** The aisle roofs rise from about 17 to 20 m and the axial chapel's ridge reaches nearly 27 m, where the map's building parts gave just 14 m. A section across the point cloud separates the pinnacles, roof and gutter. On a surface grid, count only the cells that no higher part covers and that lie 1 m in from the edge, or the wall of the nave is measured with the aisle.
 - **Ask from where a published height is counted.** The map gave the Archives tower 104 m, and the regional culture office gives 90 m, and 104 m above the Seine. In the scan its roof is 81 m above the ground beside it, which is 89.6 m above the sea, and its plant room reaches 84 m. The file gives the measured height and says so in its notes.
