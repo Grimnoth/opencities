@@ -31,6 +31,7 @@
     "ready": "node site/scripts/ready.mjs",
     "split": "node site/scripts/split.mjs",
     "review": "node site/scripts/review.mjs",
+    "fix-its": "node --experimental-strip-types site/scripts/fix-its.mjs",
     "finish": "node --experimental-strip-types site/scripts/finish.mjs",
     "thank": "node --experimental-strip-types site/scripts/thank.mjs",
     "maps": "node site/scripts/clean-maps.mjs",

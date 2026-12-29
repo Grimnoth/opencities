@@ -1,13 +1,15 @@
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { randomBytes, timingSafeEqual } from "node:crypto";
 import type { Store } from "./firestore.ts";
+import { type Base, code, DAY, HOUR, limitsOf } from "./limits.ts";
 
 /**
  * "Tell me when my city is here." Someone asks, confirms from their inbox, and gets one email on the day the city goes live.
  * The database has a list for each step: `asked` (not confirmed yet), `waiting` (confirmed), `wanted` (how many wait for each city, without addresses) and `limits` (how often someone asked, under a code made from the address).
  */
 export type Mail = { to: string; id: string; kind: "confirm" | "live" | "week"; city: string; language: string; /** Where its button leads. */ go: string; /** Takes them off the list, also with one click in the mail program. */ stop: string };
-export type Desk = { store: Store; send: (m: Mail) => Promise<boolean>; secret: string; site: string; now: () => number };
-export const DAY = 86_400_000, KEPT = 7 * DAY;
+export type Desk = Base & { send: (m: Mail) => Promise<boolean>; site: string };
+export { DAY };
+export const KEPT = 7 * DAY;
 /** What someone asks for who wants the weekly email instead of one city. They are on a list of their own, `weekly`, until they leave it. */
 export const WEEKLY = "weekly";
 const listOf = (city: string) => (city === WEEKLY ? "weekly" : "waiting");
@@ -16,7 +18,6 @@ export const weekOf = (now: number) => Math.floor((now - 2 * DAY) / (7 * DAY));
 /** How often one connection may ask in an hour, one address may be written to in a day, and everybody together may ask in a day. */
 export const LIMITS = { connection: 5, address: 3, all: 2000 };
 
-const code = (secret: string, text: string) => createHmac("sha256", secret).update(text).digest("hex").slice(0, 32);
 /** An address as people write it, or null when it can't be one. */
 export const addressOf = (x: unknown) => { const a = typeof x === "string" ? x.trim() : ""; return a.length <= 254 && /^[^\s@<>"(),:;\\[\]]{1,64}@[^\s@<>"(),:;\\[\]]+\.[^\s@<>"(),:;\\[\].]{2,}$/.test(a) ? a : null; };
 /** Whether the key of a link belongs to its id. */
@@ -25,8 +26,7 @@ const links = ({ secret, site }: Desk, id: string, city: string) => { const q = 
 
 /** Keeps a request and sends the email that asks to confirm it. */
 export async function ask(desk: Desk, { email, city, language, from }: { email: string; city: string; language: string; /** The connection it came from. Only a code made from it is kept, for a day. */ from: string }): Promise<"sent" | "often"> {
-  const { store, secret } = desk, now = desk.now(), id = code(secret, `${email.toLowerCase()} ${city}`), day = Math.floor(now / DAY), hour = Math.floor(now / 3_600_000);
-  const limit = async (what: string, most: number) => ((await store.commit([{ count: `limits/${code(secret, what)}`, by: 1, data: { at: now } }]))?.[0] ?? Infinity) <= most;
+  const { store, secret } = desk, now = desk.now(), id = code(secret, `${email.toLowerCase()} ${city}`), day = Math.floor(now / DAY), hour = Math.floor(now / HOUR), limit = limitsOf(desk).take;
   if (!(await limit(`${from} ${hour}`, LIMITS.connection))) return "often";
   // Whoever asked for this city before hears the same answer, so nobody can find out who is on the list.
   if ((await store.get(`${listOf(city)}/${id}`)) || !(await limit(`${email.toLowerCase()} ${day}`, LIMITS.address))) return "sent";
@@ -113,7 +113,7 @@ export async function totals({ store, now }: Pick<Desk, "store" | "now">, send: 
 }
 
 /** Deletes requests that nobody confirmed for 7 days, and yesterday's limits. */
-export async function clean({ store, now }: Desk, most = 300) {
+export async function clean({ store, now }: Pick<Base, "store" | "now">, most = 300) {
   let gone = 0;
   for (const [list, age] of [["asked", KEPT], ["limits", DAY]] as const) for (const { id } of await store.find(list, "at", "LESS_THAN", now() - age, most)) if (await store.commit([{ drop: `${list}/${id}` }])) gone++;
   return gone;
