@@ -4,7 +4,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { shape, glb, along, mix, round } from "./tools.mjs";
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
-import { project } from "../../../packages/opencities/src/builder/geo.mjs";
+import { inside, project } from "../../../packages/opencities/src/builder/geo.mjs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { fingerprint } from "../../../packages/opencities/src/engine/road-facts.ts";
 import { outlinesOf } from "../../../packages/opencities/src/check.mjs";
@@ -58,6 +58,12 @@ const height = (d) => along(levels, d);
 const width = (d) => along([[0,19],[15,26],[24,44],[83,44],[97,31],[176,31],
   [184,31],[196,53],[238,53],[258,39],[320,39],[325,36],[337.5,36]], d);
 
+// Radius, base and water level of each raised pool at the Font Màgica.
+const upperPools = [
+  [17.5, 42.94, 44.45],
+  [6, 44.44, 46.3],
+];
+
 // The coarse terrain used to turn every staircase and terrace into a hill.
 // Blend back to its actual triangles outside the walk and under the halls.
 const pavingPieces = [];
@@ -69,17 +75,19 @@ function terrace() {
   const boundary = [[-1,26],[20,50],[84,50],[108,33],[182,33],
     [196,58],[239,58],[260,45],[320,45],[340,39]];
   const edgeWidth = (d) => along(boundary, d);
-  // A centimetre of overlap on the outside absorbs millimetre rounding
-  // where the site turns the latitudes back into local coordinates.
-  const ends = boundary.map(([d]) => d);
+  // Extend the floor past both sides and both ends of the cut. The site
+  // rounds the edge and the individual floor pieces to the nearest mm.
+  const overlap = 0.01,
+    ends = boundary.map(([d]) => d);
   const rows = [
     ...new Set([...ends, ...levels.map(([d]) => d), 238, 13.8, 24, 75, ...Array.from({ length: 41 }, (_, i) => 8 * (i + 1))]),
   ].sort((a, b) => a - b);
   function line(d) {
     const w = width(d),
-      outer = edgeWidth(d) + 0.01;
+      outer = edgeWidth(d) + overlap,
+      row = d === ends[0] ? d - overlap : d === ends.at(-1) ? d + overlap : d;
     if (w >= outer) throw Error("Walk outside the edge at " + d);
-    return [-outer, -w, 0, w, outer].map((x) => [x, d, abs(x) > w || d === 340 ? ground(x, d) : height(d)]);
+    return [-outer, -w, 0, w, outer].map((x) => [x, row, abs(x) > w || d === ends.at(-1) ? ground(x, d) : height(d)]);
   }
   const lines = rows.map(line);
   const trianglePair = (a, b, c, d) => floor.push([a, b, c], [a, c, d]);
@@ -127,8 +135,33 @@ function terrace() {
   }
   const edge = sides.flatMap((side) => (side < 0 ? ends : ends.toReversed()).map((d) => spot(side * edgeWidth(d), d)));
   pavingPieces.push(...floor);
+  // The walker uses the first matching surface. Put the smaller pool above
+  // the larger one and both before the plaza, leaving the first landing as
+  // the fallback. Hide each solid surface just inside the stone rim.
+  const pools = upperPools.toReversed().map(([radius, , level]) =>
+    round(radius - 0.05, level - 0.08, 64, 0, -290).map(([x, z, v]) => [x, -v, z]),
+  );
+  floor.splice(1, 0, ...pools);
   const corners = floor.map((ring) => ring.map(([x, d, z]) => [...spot(x, d), +(z + scene.hills.low).toFixed(3)]));
+  checkEdge(edge, corners);
   place.pits = [...(place.pits ?? []).filter((p) => p.name !== name), { name, edge, floor: corners }];
+}
+
+// Check every 10 cm around the cut after the same rounding as site/scripts/place.mjs.
+function checkEdge(edge, floor) {
+  const mm = ([lat, lon]) => {
+    const [x, y] = flat.exact({ lat, lon });
+    return [Math.round(x * 500), Math.round(-y * 500)];
+  };
+  const pieces = floor.map((ring) => ring.map(mm));
+  edge.map(mm).forEach(([x, y], i, ring) => {
+    const [u, v] = ring[(i + 1) % ring.length];
+    const steps = Math.ceil(Math.hypot(u - x, v - y) / 100);
+    for (let j = 0; j < steps; j++) {
+      const point = [mix(x, u, j / steps), mix(y, v, j / steps)];
+      if (!pieces.some((piece) => inside(point, piece))) throw Error("Missing floor along Montjuïc edge " + i);
+    }
+  });
 }
 
 // Carry the paths and planted banks out to the cut edge. Use the same
@@ -446,10 +479,7 @@ function fountain(m, light) {
   m.skin(grass, [tier(lawn, 42.81, 0.987)]);
   m.skin(coping, [tier(basin, 42.79, 1.022), tier(basin, 43.04, 1.022), tier(basin, 43.04), tier(basin, 42.95)], { cap: false });
   m.skin(deep, [tier(basin, 42.95)]);
-  for (const [radius, lo, hi] of [
-    [17.5, 42.94, 44.45],
-    [6, 44.44, 46.3],
-  ]) {
+  for (const [radius, lo, hi] of upperPools) {
     const disc = (z, off = 0) => round(radius + off, z, light ? 32 : 64, 0, -290);
     m.skin(stone, [disc(lo, -0.6), disc(hi - 0.27, -0.35)], { cap: false });
     m.skin(coping, [disc(hi - 0.27, -0.35), disc(hi - 0.15), disc(hi + 0.05), disc(hi + 0.05, -0.33), disc(hi, -0.33)], { cap: false });

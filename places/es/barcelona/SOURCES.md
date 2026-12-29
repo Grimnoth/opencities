@@ -356,6 +356,8 @@ city's half-metre grid.
   by Carles Buïgas has circular upper pools 35 m and 12 m across, with
   rises of 1.50 m and 1.85 m. The outer pool and lawn use w35816134
   and w305835540. The plain basins show the fountain at rest.
+  The two raised pools have solid footprints just inside their rims so
+  walkers can pass around them without walking under the water.
   [Jordi Domènech’s photograph](https://commons.wikimedia.org/wiki/File:La_font_de_Montju%C3%AFc_amb_Collserola_al_fons.jpg) helped locate the rings.
   [The view from Rius i Taulet](https://commons.wikimedia.org/wiki/File:Barcelona_-_Avinguda_de_Rius_i_Taulet_-_View_SSE_towards_Pla%C3%A7a_de_Carles_Bu%C3%AFgas_%26_Font_Magica_de_Montju%C3%AFc_1922_by_Carles_Bu%C3%AFgas%2C_4_Ionic_Columns_%281928%2C_rebuilt_in_2011%29_by_Josep_Puig_i_Cadafalch_%26_Palau_Nacional_1929.jpg) shows the lower steps on either side
   of the three channels w532827757, w560644410 and w560644411.
@@ -385,8 +387,9 @@ trees on the newly paved area are omitted. The mapped trees remain.
 The [OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376)
 and the existing Barcelona scene give the outlines. The open INSPIRE
 building parts credited above help locate the changes in height at the
-Palau del Vestit and Hall 1. They also show that Restaurant Buffet beside
-Hall 1 has two levels. Its generated 24.5 m block becomes 8.7 m.
+Palau del Vestit and Hall 1. They also show that the restaurant building
+beside Hall 1 (w1106176151) has two levels. Its generated 24.5 m block
+becomes 8.7 m.
 
 [Fira’s venue guide](https://guestevents.firabarcelona.com/web/app/uploads/2022/02/fira-montjuic-2.pdf)
 shows the open Plaça de l’Univers, the exhibition halls and their roof
