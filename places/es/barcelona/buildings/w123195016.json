@@ -1,0 +1,22 @@
+{
+  "id": "w123195016",
+  "name": "Edifici al carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n10718916805, n6179287425. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3759148,2.1526549],[41.3760181,2.1525292],[41.3756588,2.15214],[41.3755959,2.1522238]],"top":27,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3758729,2.1526001],[41.3759093,2.1526493],[41.3759105,2.1526477],[41.3758741,2.1525985]],"top":3.47,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3758733,2.1526024],[41.3758824,2.1526147],[41.3758832,2.1526136],[41.3758742,2.1526013]],"top":3.09,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3758836,2.1526159],[41.3758952,2.1526315],[41.3758959,2.1526306],[41.3758844,2.152615]],"base":0.31,"top":3.09,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3758962,2.1526329],[41.3759077,2.1526484],[41.3759084,2.1526475],[41.3758969,2.1526319]],"base":0.31,"top":3.09,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3756247,2.1522647],[41.3756581,2.1523099],[41.3756594,2.1523082],[41.375626,2.152263]],"top":3.47,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3756481,2.1522979],[41.3756564,2.1523092],[41.3756573,2.1523081],[41.3756489,2.1522968]],"top":3.09,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3756253,2.1522667],[41.3756357,2.1522808],[41.3756364,2.1522799],[41.375626,2.1522658]],"base":0.31,"top":3.09,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3756367,2.1522822],[41.3756472,2.1522963],[41.3756479,2.1522954],[41.3756375,2.1522813]],"base":0.31,"top":3.09,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

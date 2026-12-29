@@ -9,6 +9,7 @@ import { type Key, localeOf, pathOf, unitsOf } from "@/lib/language";
 import { contributePrompt, usePrompt } from "@/lib/prompts";
 import WORDS from "@/i18n/en.json";
 import { Copy, CopyLine, Share } from "./copy";
+import { ReportedHere, ReportWrong, useReported } from "./report";
 import { Hours, useOpen } from "./hours";
 import { Exa, useFound } from "./more";
 import { ModelBy } from "./makers";
@@ -17,6 +18,9 @@ import { Challenge } from "./challenge";
 import { Claims, useClaims } from "./claims";
 import { StillOpen } from "./still-open";
 import { MostWanted } from "./wish";
+import { REPORTS } from "@/lib/report";
+import type { Target } from "./finds";
+import { ReportedList } from "./reported";
 
 const H = ({ children }: { children: React.ReactNode }) => <h2 className="text-[2.5rem] leading-none max-sm:text-[2rem]">{children}</h2>;
 
@@ -29,17 +33,17 @@ const Prompt = ({ title, text }: { title: string; text: string }) => {
     <Copy label={t("copy.prompt")} text={text} />
   </>;
 };
-type ContributeProps = { subject: string; places: Listed[]; /** Chooses a wanted city to build. */ onPick: (name: string) => void; /** The cities still open, once their tab has been opened. */ still: Omit<React.ComponentProps<typeof StillOpen>, "onBuild"> | null; tab: ContributeTab; onTab: (tab: ContributeTab) => void };
-export type ContributeTab = "prompt" | "open";
+type ContributeProps = { subject: string; places: Listed[]; /** Chooses a wanted city to build. */ onPick: (name: string) => void; /** The cities still open, once their tab has been opened. */ still: Omit<React.ComponentProps<typeof StillOpen>, "onBuild"> | null; tab: ContributeTab; onTab: (tab: ContributeTab) => void; /** Goes to a building that visitors reported. */ onOpen: (to: Target) => void };
+export type ContributeTab = "prompt" | "open" | "reported";
 /** The prompt, and beside it the large cities to use it for. Names no city unless someone chose or searched for a missing one, so adding and improving both stay open. */
-export const ContributePanel = ({ subject, places, onPick, still, tab, onTab }: ContributeProps) => {
+export const ContributePanel = ({ subject, places, onPick, still, tab, onTab, onOpen }: ContributeProps) => {
   const text = useText(), { t } = text, claims = useClaims(places), open = tab === "open";
   return <>
-    <H>{subject && !open ? t("build.title", { name: subject }) : t("contribute")}</H>
-    <div role="tablist" className="flex gap-6 border-b border-line">
-      {([["prompt", "copy.title"], ["open", "open.tab"]] as const).map(([k, words]) => <button key={k} role="tab" aria-selected={k === tab} onClick={() => onTab(k)} className={`-mb-px min-h-11 border-b-3 text-lg font-semibold ${k === tab ? "border-[#f3c56b]" : "border-transparent text-muted hover:border-line"}`}>{t(words)}</button>)}
+    <H>{subject && tab === "prompt" ? t("build.title", { name: subject }) : t("contribute")}</H>
+    <div role="tablist" className="flex flex-wrap gap-x-6 border-b border-line max-sm:gap-x-4">
+      {([["prompt", "copy.title"], ["open", "open.tab"], ...(REPORTS ? [["reported", "reported.tab"] as const] : [])] as const).map(([k, words]) => <button key={k} role="tab" aria-selected={k === tab} onClick={() => onTab(k)} className={`-mb-px min-h-11 border-b-3 text-lg font-semibold ${k === tab ? "border-[#f3c56b]" : "border-transparent text-muted hover:border-line"}`}>{t(words)}</button>)}
     </div>
-    {open ? still && <StillOpen {...still} onBuild={onPick} /> : <>
+    {tab === "reported" ? <ReportedList places={places} onOpen={onOpen} /> : open ? still && <StillOpen {...still} onBuild={onPick} /> : <>
       <Challenge places={places} /><MostWanted most={10} onPick={onPick} className="rounded-lg border border-line p-1.5" /><Claims claims={claims} />
       <p className="text-lg">{t("paste")}</p>
       <Copy label={t("copy.prompt")} text={contributePrompt(text, { missing: subject })} />
@@ -98,7 +102,7 @@ const Known = ({ rows }: { rows: Row[] }) => {
 
 /** The page of a park's peak or waterfall, laid out like a building's. */
 function Wild({ picked: { id, sight: s }, place }: { picked: Extract<Picked, { type: "sight" }>; place: Listed }) {
-  const text = useText(), { t, language } = text, [about, setAbout] = useState<About | null>(null), found = useFound(place.id, id, Boolean(about));
+  const text = useText(), { t, language } = text, [about, setAbout] = useState<About | null>(null), found = useFound(place.id, id, Boolean(about)), reported = useReported(place.id, id);
   useEffect(() => { let here = true; void aboutBuilding(place.id, id).then((a) => { if (here) setAbout(a); }); return () => { here = false; }; }, [place.id, id]);
   const meters = (n: number) => `${new Intl.NumberFormat(localeOf(language)).format(n)} ${unitsOf(language)[0]}`, site = web(about?.website);
   const rows: Row[] = [...(s.height ? [{ k: "height", v: meters(s.height) }] : []), ...(s.elevation ? [{ k: "elevation", v: meters(s.elevation) }] : [])];
@@ -117,7 +121,9 @@ function Wild({ picked: { id, sight: s }, place }: { picked: Extract<Picked, { t
         {site && <Go href={site}>{t("fact.website")}</Go>}
         <Go href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: `${s.name}, ${place.english ?? place.name}` })}`}>{t("link.google")}</Go>
       </p>
-      <Copy fold color="bg-[#f3c56b] text-black hover:brightness-110" label={t("improve.sight")} text={contributePrompt(text, { place, building: { id, name: s.name, at: s.at } })} />
+      <ReportedHere key={`reported ${id}`} place={place.id} on={id} {...reported} />
+      <ReportWrong key={id} place={place.id} on={id} onSent={reported.add} />
+      <Copy fold color="bg-[#f3c56b] text-black hover:brightness-110" label={t(reported.known.length ? "improve.sight.fix" : "improve.sight")} text={contributePrompt(text, { place, building: { id, name: s.name, at: s.at }, reported: reported.known.map((tag) => t(`report.${tag}`)) })} />
       <p className="-mt-2 text-[15px] text-muted">{t("paste.building")}</p>
       <p className="text-[15px]"><Out href={`https://www.openstreetmap.org/node/${id.slice(1)}`}>OpenStreetMap</Out></p>
     </>
@@ -146,7 +152,7 @@ const PUBLIC = /^(museum|gallery|library|church|cathedral|basilica|chapel|mosque
 
 /** What Exa finds, the key facts, what is inside and where to go next. What isn't known is left out. */
 function Building({ picked: { facts: f, edit, id, at }, place, onMakers }: { picked: Extract<Picked, { type: "building" }>; place: Listed; onMakers?: () => void }) {
-  const text = useText(), { t, language } = text, [about, setAbout] = useState<About | null>(null), [all, setAll] = useState(false), open = useOpen(), found = useFound(place.id, id, Boolean(about && (f.name || about.address)));
+  const text = useText(), { t, language } = text, [about, setAbout] = useState<About | null>(null), [all, setAll] = useState(false), open = useOpen(), found = useFound(place.id, id, Boolean(about && (f.name || about.address))), reported = useReported(place.id, id);
   useEffect(() => { let here = true; void aboutBuilding(place.id, id).then((a) => { if (here) setAbout(a); }); return () => { here = false; }; }, [place.id, id]);
   const a = about ?? {}, given = edit?.facts ?? {}, named = edit?.name ?? f.name, name = named ?? a.address ?? t("unnamed");
   const use = f.use && f.use !== "yes" ? (`use.${f.use}` in WORDS ? t(`use.${f.use}` as Key) : KINDS.includes(f.use) ? t(`shop.kind.${f.use}` as Key) : words(f.use)) : undefined;
@@ -202,7 +208,9 @@ function Building({ picked: { facts: f, edit, id, at }, place, onMakers }: { pic
         <Go href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: named ? [named, a.address, place.name].filter(Boolean).join(", ") : at.join(",") })}`}>{t("link.google")}</Go>
         {a.record && <Go href={a.record}>{t("link.record")}</Go>}
       </p>
-      <Copy fold color="bg-[#f3c56b] text-black hover:brightness-110" label={t("improve")} text={contributePrompt(text, { place, building: { id, name: named, at }, inside: Boolean(named) && PUBLIC.test(f.use ?? "") && !place.insides?.includes(id) })} />
+      <ReportedHere key={`reported ${id}`} place={place.id} on={id} {...reported} />
+      <ReportWrong key={id} place={place.id} on={id} onSent={reported.add} />
+      <Copy fold color="bg-[#f3c56b] text-black hover:brightness-110" label={t(reported.known.length ? "improve.fix" : "improve")} text={contributePrompt(text, { place, building: { id, name: named, at }, reported: reported.known.map((tag) => t(`report.${tag}`)), inside: Boolean(named) && PUBLIC.test(f.use ?? "") && !place.insides?.includes(id) })} />
       <p className="-mt-2 text-[15px] text-muted">{t("paste.building")}</p>
       {edit?.notes && <p>{edit.notes}</p>}
       <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">

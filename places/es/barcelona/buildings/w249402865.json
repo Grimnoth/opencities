@@ -1,0 +1,19 @@
+{
+  "id": "w249402865",
+  "name": "131-133 Carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13300220301. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3814799,2.1600424],[41.3815787,2.1601741],[41.3818123,2.1598808],[41.3817628,2.1598209],[41.3816056,2.1600005]],"top":25,"wall":"#cfae8c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3815406,2.1601253],[41.3815734,2.160169],[41.3815746,2.1601674],[41.3815419,2.1601237]],"top":3.56,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3815635,2.1601575],[41.3815717,2.1601684],[41.3815725,2.1601673],[41.3815643,2.1601564]],"top":3.25,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3815413,2.1601274],[41.3815514,2.1601409],[41.3815521,2.16014],[41.381542,2.1601265]],"base":0.46,"top":3.25,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3815524,2.1601423],[41.3815626,2.1601558],[41.3815633,2.1601549],[41.3815531,2.1601414]],"base":0.46,"top":3.25,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

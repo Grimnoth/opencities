@@ -1,0 +1,15 @@
+{
+  "id": "w1298789004",
+  "name": "Edifici a prop del carrer de la Font Honrada",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 3 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3732244,2.1555345],[41.3731436,2.1555345],[41.373148,2.1555464],[41.3731525,2.1558577],[41.3732334,2.1558577],[41.3732244,2.1556063]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.373154,2.1558577],[41.3731844,2.1558577],[41.3731824,2.1558139],[41.3732019,2.1558136],[41.3732019,2.1558577],[41.3732333,2.1558565],[41.3732312,2.1557975],[41.3732216,2.1557993],[41.3732198,2.1557775],[41.3732123,2.1557776],[41.3732107,2.155737],[41.3732291,2.1557365],[41.3732244,2.1556057],[41.3731847,2.1556096],[41.3731869,2.1556574],[41.3731497,2.155661],[41.3731512,2.1557677]],"base":4,"top":11,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

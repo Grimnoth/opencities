@@ -1,0 +1,17 @@
+{
+  "id": "r17679217",
+  "name": "Edifici a prop del carrer de Sant Isidre",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3710415,2.1587254],[41.3709651,2.1589708],[41.3710101,2.1590307],[41.3710685,2.1589708],[41.371064,2.1589648],[41.3710999,2.1589229],[41.3711044,2.1589289],[41.3711358,2.158899],[41.3711313,2.158893],[41.3711403,2.1588571],[41.3711628,2.158869],[41.3712077,2.1588211],[41.3710685,2.1587433]],"top":4,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3710563,2.1587858],[41.3710622,2.1587893],[41.3710416,2.1588527],[41.371008,2.158833],[41.3709771,2.1589322],[41.3710101,2.1589531],[41.3709777,2.1589875],[41.3710101,2.1590307],[41.3710674,2.1589718],[41.371064,2.1589648],[41.3710999,2.158923],[41.3711049,2.1589284],[41.3711356,2.1588986],[41.3711319,2.1588907],[41.3711162,2.1588814],[41.3711032,2.1588689],[41.371113,2.158836],[41.3711413,2.1588576],[41.3711543,2.1588645],[41.371161,2.1588438],[41.3711648,2.1588459],[41.3711778,2.1588044],[41.3710695,2.1587439]],"base":4,"top":28,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3710438,2.1587269],[41.371008,2.158833],[41.3710416,2.1588527],[41.3710622,2.1587893],[41.3710563,2.1587858],[41.3710695,2.1587439]],"base":4,"top":24.57,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3709653,2.158971],[41.3709777,2.1589875],[41.3710101,2.1589531],[41.3709771,2.1589322]],"base":4,"top":24.57,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

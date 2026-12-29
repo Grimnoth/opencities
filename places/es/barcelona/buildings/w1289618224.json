@@ -1,0 +1,15 @@
+{
+  "id": "w1289618224",
+  "name": "Edifici a prop del carrer de Radas",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 3 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3736152,2.1612218],[41.3736376,2.161138],[41.3736646,2.1610003],[41.3736107,2.1609823],[41.3735882,2.1610901],[41.3736062,2.1611021],[41.3736017,2.161126],[41.3735837,2.16112],[41.3735523,2.1612637],[41.3736062,2.1612817],[41.3736152,2.1612278]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3736032,2.1610181],[41.3736236,2.1610262],[41.3736162,2.161061],[41.3735959,2.1610531],[41.373589,2.1610906],[41.3736062,2.1611021],[41.3736017,2.161126],[41.3735831,2.1611227],[41.3735642,2.1612094],[41.373583,2.1612173],[41.3735876,2.1612316],[41.3736055,2.1612371],[41.3736148,2.1612298],[41.3736156,2.1612201],[41.3736378,2.1611369],[41.3736644,2.1610011],[41.373611,2.1609824]],"base":4,"top":11,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

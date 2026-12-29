@@ -1,0 +1,53 @@
+{
+ "id": "w196485672",
+ "name": "Torre de los Carros",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/196485672"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1759021,
+     -3.5893598
+    ],
+    [
+     37.1759359,
+     -3.5893416
+    ],
+    [
+     37.1759281,
+     -3.58932
+    ],
+    [
+     37.1759234,
+     -3.5893071
+    ],
+    [
+     37.1759039,
+     -3.5892475
+    ],
+    [
+     37.17587,
+     -3.5892657
+    ],
+    [
+     37.1758856,
+     -3.5893115
+    ],
+    [
+     37.1758949,
+     -3.5893389
+    ]
+   ],
+   "top": 9,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roofColor": "#b9a184"
+  }
+ ]
+}

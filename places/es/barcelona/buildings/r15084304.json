@@ -1,0 +1,24 @@
+{
+  "id": "r15084304",
+  "name": "Edifici a prop de l’avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 7 levels to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n11034130518, n3968616457. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.376355,2.1546185],[41.3763101,2.1545586],[41.3762966,2.1545167],[41.3762787,2.1545227],[41.3762697,2.1544928],[41.3762113,2.1545287],[41.3762517,2.1546484],[41.3762921,2.1547921],[41.3763281,2.1547981],[41.3764089,2.1546903],[41.3763685,2.1546365],[41.376346,2.1546484],[41.3763415,2.1546245]],"top":24.4,"wall":"#b58a6a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3762966,2.1545167],[41.3762787,2.1545227],[41.3762703,2.1544948],[41.3762444,2.1545083],[41.3762876,2.154653],[41.3763036,2.1546458],[41.3763548,2.1546186],[41.3763095,2.1545568]],"base":24.4,"top":28,"wall":"#b58a6a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3763221,2.1547073],[41.3763565,2.1546884],[41.3763584,2.1546937],[41.3763848,2.1546582],[41.3763697,2.1546381],[41.3763466,2.1546481],[41.3763119,2.1546711],[41.3762959,2.1546785],[41.3763021,2.1547045],[41.376292,2.1547108],[41.3763029,2.1547492],[41.3763306,2.1547342]],"base":24.4,"top":28,"wall":"#b58a6a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3762193,2.1545558],[41.3762495,2.1546452],[41.3762511,2.1546442],[41.3762209,2.1545549]],"top":3.73,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3762427,2.1546279],[41.3762481,2.1546438],[41.3762491,2.1546432],[41.3762437,2.1546272]],"top":3.5,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3762193,2.154558],[41.3762305,2.1545911],[41.3762314,2.1545905],[41.3762202,2.1545575]],"base":0.14,"top":3.5,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3762311,2.1545928],[41.3762422,2.1546259],[41.3762432,2.1546254],[41.376232,2.1545923]],"base":0.14,"top":3.5,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3762723,2.1547254],[41.3762863,2.1547752],[41.3762879,2.1547743],[41.3762739,2.1547246]],"top":3.64,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.376272,2.1547277],[41.3762755,2.1547402],[41.3762766,2.1547396],[41.3762731,2.1547272]],"top":3.33,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3762762,2.154742],[41.3762851,2.1547736],[41.376286,2.1547731],[41.3762771,2.1547415]],"base":0.46,"top":3.33,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

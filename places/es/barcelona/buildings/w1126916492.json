@@ -1,0 +1,20 @@
+{
+  "id": "w1126916492",
+  "name": "Edifici a prop del carrer de Tamarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n4126257971. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3757531,2.1575939],[41.3758385,2.1577076],[41.3758609,2.1576717],[41.3758609,2.1574382],[41.375825,2.1573843],[41.3757127,2.157534],[41.3757307,2.157558]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3757354,2.1575038],[41.3757531,2.1575268],[41.3757312,2.1575587],[41.375745,2.1575809],[41.3758374,2.1577062],[41.3758608,2.157672],[41.3758609,2.1574382],[41.3758241,2.1573855]],"base":4,"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.375862,2.1576531],[41.375862,2.1575869],[41.3758602,2.1575869],[41.3758602,2.1576531]],"top":3.56,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3758628,2.157651],[41.3758628,2.1576345],[41.3758617,2.1576345],[41.3758617,2.157651]],"top":3.18,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3758626,2.1576325],[41.3758626,2.1576117],[41.3758616,2.1576117],[41.3758616,2.1576325]],"base":0.31,"top":3.18,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3758626,2.1576098],[41.3758626,2.157589],[41.3758616,2.157589],[41.3758616,2.1576098]],"base":0.31,"top":3.18,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

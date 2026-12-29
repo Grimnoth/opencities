@@ -1,0 +1,15 @@
+{
+  "id": "w123195247",
+  "name": "50 Avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3763775,2.154391],[41.3764673,2.1542713],[41.3764448,2.1542054],[41.3764583,2.1541875],[41.376364,2.1540677],[41.376346,2.1540737],[41.3762337,2.1541575],[41.3761215,2.1542294],[41.3762113,2.1545287],[41.3762876,2.1544868],[41.3762831,2.1544808],[41.376337,2.1544509],[41.3763326,2.1544449]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3762867,2.1544856],[41.376285,2.1544798],[41.376336,2.1544495],[41.376312,2.1543669],[41.3762494,2.1544012],[41.3762411,2.1543721],[41.3763035,2.1543385],[41.3762802,2.1542596],[41.3762173,2.1542932],[41.3762093,2.1542656],[41.3762721,2.154232],[41.3762473,2.1541474],[41.3762334,2.1541577],[41.3761234,2.1542281],[41.3762133,2.1545276],[41.3762705,2.1544962]],"base":4,"top":24.5,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

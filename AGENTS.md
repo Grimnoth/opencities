@@ -101,6 +101,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run finish -- 31` | For whoever may merge it: merge a reviewed pull request, push, check the live pages and clean up. With `--train` it pushes nothing and clears the reviewed commit for the next merge train, and `--not` takes that back. See "Who can merge" in [docs/reviewing.md](docs/reviewing.md) |
 | `npm run decided -- decisions.json` | For maintainers: take the choices copied on `/dev/decisions`, and say which commits with a Go may be cleared for the next merge train, which have to be read first and which are left alone. `--go 31@COMMIT` says so on that pull request and clears it. See "Land what got a Go" in [docs/decision-cards.md](docs/decision-cards.md) |
 | `npm run thank -- 31 32` | For whoever merged by hand: thank the contributors, with links to their work and their certificates. `npm run finish` does it by itself. `--show` only prints the words |
+| `npm run reports` | For maintainers: read what visitors reported as wrong, building by building. See [docs/reports.md](docs/reports.md) |
 | `npm run check` | Check every place. Add `-- places/us/chicago` for one |
 | `npm test` | Run the tests |
 

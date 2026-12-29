@@ -1,0 +1,17 @@
+{
+  "id": "r15085305",
+  "name": "Edifici al carrer de Tamarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13283344601. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3759014,2.1565642],[41.3758744,2.1565342],[41.3758475,2.1565702],[41.3758609,2.1565941],[41.375843,2.156618],[41.3758115,2.1565821],[41.3757576,2.156648],[41.3757531,2.15666],[41.3757621,2.1566719],[41.3757262,2.1567198],[41.3757172,2.1567078],[41.3756409,2.1568036],[41.3756723,2.1568515],[41.3757172,2.1569054],[41.3757891,2.1568096],[41.3757801,2.1567917],[41.375816,2.1567498],[41.375825,2.1567617],[41.3758879,2.1566779],[41.375852,2.15663]],"top":28,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3756828,2.1568659],[41.3757123,2.1569014],[41.3757135,2.1568996],[41.3756839,2.1568642]],"top":3.56,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3756833,2.1568681],[41.3756907,2.156877],[41.3756915,2.1568758],[41.3756841,2.156867]],"top":3.18,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.375692,2.1568781],[41.3757107,2.1569006],[41.3757114,2.1568997],[41.3756926,2.1568772]],"base":0.31,"top":3.18,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

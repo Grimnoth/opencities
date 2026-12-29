@@ -1,0 +1,18 @@
+{
+  "id": "w249402206",
+  "name": "11 Carrer de Muntaner",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13070261578. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3840311,2.1626825],[41.3841029,2.1625808],[41.3839772,2.1624131],[41.3839053,2.1625149]],"top":18,"wall":"#e2d6bf","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3840535,2.1626528],[41.3840842,2.1626093],[41.3840829,2.1626077],[41.3840522,2.1626512]],"top":3.73,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3840552,2.1626521],[41.3840629,2.1626412],[41.384062,2.1626402],[41.3840543,2.162651]],"top":3.35,"wall":"#62544e","windows":"none","roofColor":"#62544e"},
+    {"outline":[[41.3840638,2.1626395],[41.3840836,2.1626114],[41.3840829,2.1626105],[41.384063,2.1626386]],"base":0.31,"top":3.35,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

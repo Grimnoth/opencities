@@ -1,0 +1,22 @@
+{
+  "id": "w217141713",
+  "name": "Espai Bombers - Parc de la Prevenció de Barcelona",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Two storeys and a narrow projecting bay in the open floor survey. A simple row of dark appliance doors faces Carrer de Lleida. Bay spacing, height and colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3737544,2.154379],[41.3737769,2.1543671],[41.3737679,2.1543311],[41.3737454,2.1543431],[41.3737095,2.1542354],[41.3735119,2.1543431],[41.3735927,2.1546065],[41.3737903,2.1544988]],"top":9.12,"wall":"#ba7455","windows":"separate","roofColor":"#9e7764"},
+    {"outline":[[41.3737428,2.1543455],[41.3737538,2.1543805],[41.3737766,2.1543679],[41.3737656,2.1543329]],"base":9.12,"top":12.58,"wall":"#a85f49","windows":"separate","roofColor":"#b47a61"},
+    {"outline":[[41.3735935,2.1546042],[41.3735945,2.1546073],[41.3737909,2.154499],[41.3737899,2.1544959]],"top":4.39,"wall":"#ba8162","windows":"none","roofColor":"#ba8162"},
+    {"outline":[[41.3735997,2.1546034],[41.3736004,2.1546055],[41.3736293,2.1545895],[41.3736286,2.1545874]],"top":3.72,"wall":"#544844","windows":"none","roofColor":"#544844"},
+    {"outline":[[41.3736385,2.154582],[41.3736392,2.1545841],[41.3736682,2.1545681],[41.3736675,2.154566]],"top":3.72,"wall":"#544844","windows":"none","roofColor":"#544844"},
+    {"outline":[[41.3736774,2.1545605],[41.373678,2.1545626],[41.373707,2.1545467],[41.3737063,2.1545446]],"top":3.72,"wall":"#544844","windows":"none","roofColor":"#544844"},
+    {"outline":[[41.3737162,2.1545391],[41.3737169,2.1545412],[41.3737458,2.1545252],[41.3737452,2.1545231]],"top":3.72,"wall":"#544844","windows":"none","roofColor":"#544844"},
+    {"outline":[[41.3737551,2.1545177],[41.3737557,2.1545198],[41.3737847,2.1545038],[41.373784,2.1545017]],"top":3.72,"wall":"#544844","windows":"none","roofColor":"#544844"},
+    {"outline":[[41.3735931,2.1546042],[41.373595,2.15461],[41.3737921,2.1545013],[41.3737903,2.1544954]],"base":4.23,"top":4.54,"wall":"#ccaf89","windows":"none","roofColor":"#ccaf89"}
+  ]
+}

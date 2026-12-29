@@ -1,0 +1,17 @@
+{
+  "id": "r17572435",
+  "name": "Edifici al carrer de Margarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n3954672458. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3723036,2.1633051],[41.3723351,2.1631555],[41.3722318,2.1631196],[41.3722048,2.1632632]],"top":7.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3722786,2.1631345],[41.3722351,2.1631193],[41.3722346,2.1631215],[41.3722782,2.1631367]],"top":3,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3722774,2.1631328],[41.3722665,2.163129],[41.3722662,2.1631305],[41.3722771,2.1631343]],"top":2.62,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.372265,2.1631288],[41.3722367,2.163119],[41.3722365,2.1631202],[41.3722647,2.1631301]],"base":0.31,"top":2.62,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

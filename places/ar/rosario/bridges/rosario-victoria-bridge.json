@@ -1,0 +1,50 @@
+{
+ "id": "rosario-victoria-bridge",
+ "name": "Rosario-Victoria Bridge",
+ "by": "gonzalolebron",
+ "type": "stayed",
+ "color": "#d9d9d4",
+ "towerColor": "#bdb8ab",
+ "width": 22,
+ "deck": 61,
+ "ends": [
+  [
+   -32.869702,
+   -60.682405
+  ],
+  [
+   -32.870534,
+   -60.688765
+  ]
+ ],
+ "towers": [
+  {
+   "at": [
+    -32.869876,
+    -60.683727
+   ],
+   "top": 128
+  },
+  {
+   "at": [
+    -32.870364,
+    -60.687442
+   ],
+   "top": 128
+  }
+ ],
+ "stays": 12,
+ "facts": {
+  "height": {
+   "value": 120,
+   "source": "https://www.lanacion.com.ar/arquitectura/union-el-puente-rosario-victoria-listo-nid497602/",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.lanacion.com.ar/arquitectura/union-el-puente-rosario-victoria-listo-nid497602/",
+  "https://www.openstreetmap.org/way/368369442",
+  "https://www.openstreetmap.org/way/368369457"
+ ],
+ "notes": "The plain towers and cables that the project draws for any cable-stayed bridge, on purpose, because its design is recent. The towers and the ends stand in the middle between the two roadways of OpenStreetMap. The newspaper gives 120 m for them above their footings and 50.3 m of free height over the river. The heights above the sea are worked out from that, and the number of cables is a sample."
+}

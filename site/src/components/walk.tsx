@@ -12,6 +12,7 @@ import { EMOJI, OUTFITS, PEOPLE } from "opencities-live/rules";
 import { closes, picked } from "@/lib/roaming";
 import type { Step } from "./guide";
 import { Hours, useOpen } from "./hours";
+import { CAMERA, PhotoTools } from "./photo";
 import { Back, useText } from "./text";
 
 const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin";
@@ -22,7 +23,6 @@ const look = (person: string, outfit: Outfit) => `${FOLDER}/looks/${nameOf(perso
 type Walker = Awaited<ReturnType<CityView["explore"]>>;
 const KEYS: Record<string, string> = { KeyW: "up", ArrowUp: "up", KeyS: "down", ArrowDown: "down", KeyA: "left", ArrowLeft: "left", KeyD: "right", ArrowRight: "right", ShiftLeft: "fast", ShiftRight: "fast" };
 const SKI = "M15 3.500a1.600 1.600 0 1 0 0 3.200 1.600 1.600 0 0 0 0-3.200ZM13.500 8l-4 3 3.500 2.500-2 4M9.500 11 6 10M13.500 8l1.500 4 3 .500M3 17.500l14 3.500c1.500.400 3-.200 3.500-1.500";
-const CAMERA = "M4 8h3.500L9 5.500h6L16.500 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7Z";
 const EYE = "M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z";
 const HOVER = "M6.500 6a2 2 0 0 1 4 0v8h-4ZM13.500 6a2 2 0 0 1 4 0v8h-4ZM10.500 9h3M8.500 17v3.500M15.500 17v3.500";
 const CROSS = "M6 6l12 12M18 6 6 18";
@@ -213,7 +213,6 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   const takePhoto = () => { if (viewNow.current === "orbit") return see(beforePhoto.current); beforePhoto.current = viewNow.current; see("orbit"); };
   /** Through their eyes, or from behind. Pictures have a button of their own. */
   const turnView = () => { if (viewNow.current === "orbit") return takePhoto(); see(viewNow.current === "first" ? "behind" : "first"); };
-  const [saving, setSaving] = useState<"idle" | "busy" | "failed">("idle");
   const goIn = async () => {
     const view = city.current;
     if (!door || !view || entering === "loading") return;
@@ -224,14 +223,14 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       if (!made) return;
       room.current = made;
       made.watch(setFloating);
-      setFloating(false); setIndoors(true); setSaving("idle"); setView("behind"); viewNow.current = "behind";
+      setFloating(false); setIndoors(true); setView("behind"); viewNow.current = "behind";
       setTray(false); setEmoji(false); setCrowd(false); setShop(null); setBig(false); setShared(null); setHelp(false); onClose();
     } catch (error) { console.error(error); setEntering("failed"); }
   };
   const goOut = () => {
     city.current?.exit();
     room.current = null;
-    setIndoors(false); setSaving("idle"); setView("behind"); viewNow.current = "behind";
+    setIndoors(false); setView("behind"); viewNow.current = "behind";
     me.current?.setView("behind");
     area.current?.focus({ preventScroll: true });
   };
@@ -239,20 +238,6 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   inside.current = { goOut, goIn: () => void goIn(), can: Boolean(door) && !driving && !hovering && !high && !ride.aboard };
   // Going in or out puts another layer over the picture, which takes the keys.
   useEffect(() => { area.current?.focus({ preventScroll: true }); }, [indoors]);
-  const save = async () => {
-    setSaving("busy");
-    const picture = await city.current?.snapshot().catch(() => null);
-    if (!picture) return setSaving("failed");
-    const file = new File([picture], `opencities-${standing.current.split("/").pop()}.jpg`, { type: picture.type });
-    // A phone saves a photo from its share sheet. Elsewhere it is downloaded.
-    if (matchMedia("(pointer: coarse)").matches && navigator.canShare?.({ files: [file] })) {
-      try { await navigator.share({ files: [file] }); return setSaving("idle"); } catch (error) { if ((error as Error).name === "AbortError") return setSaving("idle"); }
-    }
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(file); link.download = file.name; link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
-    setSaving("idle");
-  };
   /** Watches for the next city, and the map to leave when the roaming ends. */
   const next = useRef<ReturnType<typeof regions> | null>(null), left = useRef<(view: CityView) => void>(() => {});
   const listing = useRef<AbortController | null>(null);
@@ -292,7 +277,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       if (request.signal.aborted) return;
       if (!walker) return setState("failed");
       me.current = walker;
-      setView("behind"); viewNow.current = "behind"; setSaving("idle"); room.current = null; setIndoors(false);
+      setView("behind"); viewNow.current = "behind"; room.current = null; setIndoors(false);
       // The city may have opened after this did, as with an invitation or another city, and it must be the one to leave.
       if (city.current) left.current(city.current);
       setWay("walk"); setTray(false); setCar("idle");
@@ -554,17 +539,14 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       {/* On a phone inside a building they stand in a column, clear of the stick. A finger beside them still turns the view. All of this shows only inside a building or in photo mode, never while walking outside. On a phone the five inside show only their pictures, so the room stays in sight, and a screen reader still says their names. */}
       <div className={`pointer-events-none absolute right-3 bottom-12 z-30 flex gap-2 *:pointer-events-auto max-lg:bottom-16 ${indoors && !photo ? "max-lg:flex-col max-lg:*:justify-center" : ""}`}>
         {indoors && !photo && <button onClick={goOut} title="Esc" className={round}><Back /><span className="max-lg:sr-only">{t("walk.exit")}</span></button>}
-        {photo ? <>
-          <button onClick={takePhoto} title="Esc" className={round}><Icon path={CROSS} />{t("walk.close")}</button>
-          <button onClick={() => void save()} disabled={saving === "busy"} className={`${round} bg-[#f3c56b]! text-black`}><Icon path={CAMERA} />{t("walk.photo.save")}</button>
-        </> : <>
+        {!photo && <>
           <button onClick={() => setFloating(room.current!.hover())} onMouseDown={(e) => e.preventDefault()} aria-pressed={floating} title="H" className={`${round} ${floating ? "text-[#f3c56b]" : ""}`}><Icon path={HOVER} /><span className="max-lg:sr-only">{t("walk.hover")}</span></button>
           <button onClick={() => setFloating(room.current!.jump())} onMouseDown={(e) => e.preventDefault()} title={t("walk.space")} className={round}><Icon path="M12 19V5M5.500 11.500 12 5l6.500 6.500" /><span className="max-lg:sr-only">{t("walk.jump")}</span></button>
           <button onClick={turnView} aria-pressed={view === "first"} title="V" className={`${round} ${view === "first" ? "text-[#f3c56b]" : ""}`}><Icon path={EYE} /><span className="max-lg:sr-only">{t("walk.view.first")}</span></button>
           <button onClick={takePhoto} title="P" className={round}><Icon path={CAMERA} /><span className="max-lg:sr-only">{t("walk.view.photo")}</span></button>
         </>}
       </div>
-      {saving === "failed" && <p role="alert" className="absolute inset-x-6 top-1/3 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.failed")}</p>}
+      {photo && <PhotoTools take={async () => (await city.current?.snapshot()) ?? null} place={at?.name ?? ""} file={`opencities-${standing.current.split("/").pop()}`} onClose={takePhoto} />}
     </>
   );
   return (

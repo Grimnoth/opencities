@@ -1,0 +1,152 @@
+{
+  "id": "my/kuala-lumpur",
+  "name": "Kuala Lumpur",
+  "region": null,
+  "country": "Malaysia",
+  "names": {
+    "zh": {
+      "name": "吉隆坡"
+    },
+    "es": {
+      "name": "Kuala Lumpur"
+    },
+    "fr": {
+      "name": "Kuala Lumpur"
+    },
+    "ja": {
+      "name": "クアラルンプール"
+    },
+    "de": {
+      "name": "Kuala Lumpur"
+    },
+    "pt": {
+      "name": "Kuala Lumpur"
+    },
+    "it": {
+      "name": "Kuala Lumpur"
+    },
+    "ko": {
+      "name": "쿠알라룸푸르"
+    },
+    "hi": {
+      "name": "कुआलालम्पुर"
+    },
+    "pl": {
+      "name": "Kuala Lumpur"
+    },
+    "ru": {
+      "name": "Куала-Лумпур"
+    },
+    "he": {
+      "name": "קואלה לומפור"
+    },
+    "fi": {
+      "name": "Kuala Lumpur"
+    },
+    "ar": {
+      "name": "كوالا لمبور"
+    },
+    "id": {
+      "name": "Kuala Lumpur"
+    },
+    "tr": {
+      "name": "Kuala Lumpur"
+    },
+    "vi": {
+      "name": "Kuala Lumpur"
+    },
+    "ne": {
+      "name": "क्वालालम्पुर"
+    },
+    "th": {
+      "name": "กัวลาลัมเปอร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    3.15,
+    101.704
+  ],
+  "reach": 3500,
+  "population": 1982112,
+  "populationSource": "https://www.openstreetmap.org/relation/2939672",
+  "qualifies": "Kuala Lumpur has about 1,982,112 people.",
+  "osm": "relation/2939672",
+  "wikidata": "Q1865",
+  "style": "singapore",
+  "maintainers": [
+    "chengboonrong"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19371,
+    "drawn": 19371,
+    "recorded": 582,
+    "floors": 2461,
+    "guessed": 16328,
+    "sections": 979,
+    "bridges": 1436,
+    "trees": 50232,
+    "mappedTrees": 2544
+  },
+  "relief": 63,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "chengboonrong and OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/645604854",
+      "used": "Shape of Merdeka 118"
+    },
+    {
+      "name": "chengboonrong and OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/585264338",
+      "used": "Shape of National Mosque"
+    },
+    {
+      "name": "chengboonrong and OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/122007489",
+      "used": "Shape of National Mosque Minaret"
+    }
+  ],
+  "view": {
+    "at": [
+      3.1579,
+      101.7118
+    ],
+    "facing": 302,
+    "distance": 1370,
+    "rise": 0.23,
+    "lookUp": 215
+  },
+  "walk": {
+    "at": [
+      3.1558,
+      101.713
+    ],
+    "facing": 330,
+    "rise": -0.38
+  },
+  "landmarks": [
+    {"id":"w279944536","name":"Petronas Twin Towers","names":{"zh":"双子塔","es":"Torres Petronas","fr":"Tours Petronas","ja":"ペトロナスツインタワー","de":"Petronas Towers","pt":"Petronas Twin Towers","it":"Petronas Twin Towers","ko":"페트로나스 트윈 타워","hi":"पेट्रोनास जुड़वा मीनार","pl":"Petronas Towers","ru":"Башни Петронас","he":"מגדלי פטרונס","fi":"Petronas Towers","ar":"برجا بتروناس التوأم","id":"Menara Kembar Petronas","tr":"Petronas İkiz Kuleleri","vi":"Tháp đôi Petronas","ne":"पेट्रोनस टावर","th":"เปโตรนาสทาวเวอร์"}},
+    {"id":"w589740576","name":"Menara Kuala Lumpur","names":{"zh":"吉隆坡塔","es":"Menara Kuala Lumpur","fr":"Tour Kuala Lumpur","ja":"クアラ・ルンプール・タワー","de":"Menara Kuala Lumpur","pt":"Torre de Cuala Lumpur","it":"KL Tower","ko":"쿠알라룸푸르 타워","hi":"कुआला लंपुर की मीनार","pl":"Menara Kuala Lumpur","ru":"Менара Куала-Лумпур","he":"מגדל מנרה קואלה לומפור","fi":"Menara Kuala Lumpur","ar":"برج كوالالمبور","id":"Menara Kuala Lumpur","tr":"Menara Kuala Lumpur","th":"หอคอยกัวลาลัมเปอร์"}},
+    {"id":"w645604854","name":"Merdeka 118","names":{"zh":"默迪卡118","es":"Merdeka 118","fr":"Merdeka 118","ja":"PNB118","de":"Merdeka 118","pt":"Merdeka 118","it":"Merdeka 118","ko":"KL118","hi":"मर्देका ११८","pl":"Merdeka 118","ru":"Merdeka 118","he":"Merdeka 118","fi":"Merdeka 118","ar":"ميرديكا 118","id":"Merdeka 118","tr":"Merdeka 118","vi":"Merdeka 118","th":"เมอร์เดกา 118"}},
+    {"id":"w801337963","name":"Sultan Abdul Samad Building","names":{"zh":"苏丹阿都沙末大厦","es":"Edificio del Sultán Abdul Samad","fr":"Édifice Sultan Abdul Samad","ja":"スルタン・アブドゥル・サマド・ビル","de":"Sultan-Abdul-Samad-Gebäude","ko":"술탄 압둘 사마드 빌딩","ru":"Здание султана Абдул-Самада","fi":"Sultan Abdul Samad Building","ar":"مبنى السلطان عبد الصمد","id":"Gedung Sultan Abdul Samad"},"facing":107},
+    {"id":"w585264338","name":"National Mosque","names":{"zh":"国家清真寺","es":"Mezquita Nacional","fr":"Masjid Negara","ja":"マスジッド・ネガラ","de":"Masjid Negara","it":"Moschea Negara","ko":"마스지드 느가르","hi":"राष्ट्रीय मस्जिद","pl":"Masjid Negara","ru":"Национальная мечеть","fi":"Kansallismoskeija","ar":"مسجد نغارا","id":"Masjid Negara","tr":"Negara Camii"},"facing":248,"also":["w122007489"]}
+  ]
+}

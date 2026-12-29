@@ -1,0 +1,17 @@
+{
+  "id": "r17537128",
+  "name": "Edifici al carrer del Poeta Cabanyes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n3988548467. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3725417,2.164724],[41.3725372,2.1647539],[41.3725057,2.1647419],[41.3725057,2.1647479],[41.3725013,2.1647838],[41.3724923,2.1648018],[41.3725731,2.1648317],[41.3725866,2.1647719],[41.3726135,2.1646881],[41.3724563,2.1646342],[41.3724429,2.164694],[41.3724788,2.164706],[41.3724833,2.164706],[41.3725147,2.164718]],"top":21,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.372554,2.1646662],[41.3725104,2.1646513],[41.3725099,2.1646535],[41.3725536,2.1646685]],"top":3.31,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3725527,2.1646646],[41.3725418,2.1646609],[41.3725415,2.1646624],[41.3725524,2.1646661]],"top":3,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3725403,2.1646606],[41.372512,2.164651],[41.3725118,2.1646522],[41.37254,2.1646619]],"base":0.46,"top":3,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

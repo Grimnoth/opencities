@@ -1,0 +1,13 @@
+{
+  "id": "w690051743",
+  "name": "Santa Madrona",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json"
+  ],
+  "notes": "The chapel has a rectangular outline and a height of 4 m on the map. The simple ridge, stone and tile are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3687059,2.155301],[41.3688047,2.1552711],[41.3687733,2.1551094],[41.3686745,2.1551453]],"top":4,"wall":"#c7af8c","windows":"none","roofColor":"#a5654c","roof":"gable","roofHeight":1.38}
+  ]
+}

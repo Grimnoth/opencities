@@ -1,0 +1,21 @@
+{
+  "id": "w217140865",
+  "name": "Edifici a prop del carrer de Sant Isidre",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n6139362987. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.370534,2.1578812],[41.370489,2.1578573],[41.3703633,2.1582704],[41.3709651,2.1585996],[41.3710954,2.1581925],[41.3710505,2.1581686],[41.371028,2.1582524],[41.3709786,2.1582285],[41.3709696,2.1582584],[41.3709786,2.1582644],[41.3709202,2.158438],[41.3705654,2.1582464],[41.3705699,2.1582404],[41.3705429,2.1582285],[41.3705429,2.1582344],[41.3704845,2.1582045],[41.3705519,2.157989],[41.370507,2.1579591]],"top":4,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3704478,2.158151],[41.3704937,2.1581754],[41.3705429,2.1580177],[41.3704981,2.1579911],[41.3705327,2.1578806],[41.3704901,2.1578579],[41.3703634,2.15827],[41.3709651,2.1585996],[41.3710949,2.158194],[41.3710528,2.1581698],[41.3709428,2.158522],[41.3708166,2.1584517],[41.3708349,2.1583919],[41.3707113,2.1583252],[41.370693,2.158383],[41.3704224,2.1582327]],"base":4,"top":17.5,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3709786,2.1582644],[41.3709193,2.1584375],[41.3708561,2.1584034],[41.3708381,2.1584636],[41.3709428,2.158522],[41.3710171,2.1582843]],"base":4,"top":10.75,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.370969,2.158591],[41.3709885,2.1585301],[41.3709869,2.1585292],[41.3709674,2.1585901]],"top":3.15,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3709838,2.1585477],[41.3709887,2.1585325],[41.3709876,2.1585319],[41.3709828,2.1585471]],"top":2.77,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3709702,2.1585895],[41.3709763,2.1585703],[41.3709754,2.1585698],[41.3709693,2.158589]],"base":0.31,"top":2.77,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3709769,2.1585686],[41.370983,2.1585494],[41.3709821,2.1585489],[41.370976,2.1585681]],"base":0.31,"top":2.77,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

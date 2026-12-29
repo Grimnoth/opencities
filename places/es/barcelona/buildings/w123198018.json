@@ -1,0 +1,21 @@
+{
+  "id": "w123198018",
+  "name": "Hotel Vilamari",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Vilamarí street block with receding upper floors. The Vilamarí wall is lower than the inner roof in the floor data. Estimated setbacks and doorway. No lettering. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3767413,2.1523436],[41.37662,2.1524932],[41.3767907,2.1527207],[41.376903,2.1525651],[41.376876,2.1525292]],"top":18.87,"wall":"#d4c7b1","windows":"separate","roofColor":"#a99886"},
+    {"outline":[[41.3766439,2.1525211],[41.3767917,2.1527135],[41.3769014,2.152565],[41.3767536,2.1523726]],"base":18.87,"top":22.37,"wall":"#d6ccb9","windows":"separate","roofColor":"#a69486"},
+    {"outline":[[41.3767059,2.1524916],[41.3768003,2.1526146],[41.3768502,2.152547],[41.3767557,2.152424]],"base":22.37,"top":25,"wall":"#c5b399","windows":"separate","roofColor":"#a29b90"},
+    {"outline":[[41.3767086,2.152381],[41.3766449,2.1524596],[41.3766476,2.1524636],[41.3767113,2.1523849]],"top":4.19,"wall":"#a48b72","windows":"none","roofColor":"#a48b72"},
+    {"outline":[[41.3767055,2.1523832],[41.3766871,2.1524058],[41.3766882,2.1524074],[41.3767066,2.1523848]],"top":3.68,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3766853,2.1524081],[41.3766669,2.1524308],[41.376668,2.1524323],[41.3766864,2.1524097]],"top":3.68,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3766651,2.152433],[41.3766467,2.1524557],[41.3766479,2.1524573],[41.3766662,2.1524346]],"top":3.68,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3767045,2.1523724],[41.3766387,2.1524537],[41.3766469,2.1524653],[41.3767127,2.1523841]],"base":3.89,"top":4.27,"wall":"#827766","windows":"none","roofColor":"#827766"}
+  ]
+}

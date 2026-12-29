@@ -1,0 +1,17 @@
+{
+  "id": "w1274231038",
+  "name": "Edifici a prop del carrer del Roser",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 5 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3712885,2.1654065],[41.3712122,2.1653586],[41.3711223,2.165604],[41.3711493,2.165616],[41.3711493,2.165604],[41.3711807,2.165622],[41.3711852,2.165604],[41.3711942,2.16561],[41.3712032,2.1655801],[41.3712257,2.165592],[41.3712796,2.1654364]],"top":17.6,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3711824,2.1655397],[41.3711941,2.1655475],[41.3711984,2.1655343],[41.3712369,2.1655595],[41.3712701,2.1654637],[41.3712328,2.1654389],[41.3712298,2.1654478],[41.3712128,2.1654367],[41.3712156,2.165429],[41.3711919,2.1654139],[41.3711232,2.1656017],[41.3711477,2.1656153],[41.371151,2.165605],[41.3711574,2.1656086]],"base":17.6,"top":28,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.371179,2.165621],[41.3711849,2.1656053],[41.3711937,2.1656097],[41.3712035,2.1655802],[41.3712233,2.1655908],[41.3712369,2.1655595],[41.3711984,2.1655343],[41.3711941,2.1655475],[41.3711824,2.1655397],[41.3711574,2.1656086]],"base":17.6,"top":22.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3711919,2.1654139],[41.3712156,2.165429],[41.3712128,2.1654367],[41.3712298,2.1654478],[41.3712328,2.1654389],[41.3712701,2.1654637],[41.3712788,2.1654386],[41.371201,2.1653892]],"base":17.6,"top":22.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "w260816263",
+  "name": "Cathédrale Sainte-Cécile",
+  "by": "camilleroux",
+  "facts": {
+    "height": {
+      "value": 78,
+      "source": "https://albi.fr/sites/default/files/2025-01/la%20cit%C3%A9%20%C3%A9piscopale-ALBI-2022.pdf",
+      "checked": "2026-12-29"
+    }
+  },
+  "notes": "IGN's laser scan puts the top of the bell tower about 78 m above the lowest ground, at the east end, and about 75 m above the ground at the tower."
+}

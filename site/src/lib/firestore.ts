@@ -15,6 +15,9 @@ export type Store = {
   commit(writes: Write[]): Promise<number[] | null>;
 };
 
+/** Whether these settings name a database and a way in: the site's own, through Google, or an emulator. next.config.ts asks too, so a page never offers what the server can't keep. */
+export const hasDatabase = ({ FIRESTORE_PROJECT: project, FIRESTORE_HOST: host, GOOGLE_AUDIENCE: audience, GOOGLE_ACCOUNT: account }: Record<string, string | undefined>) => Boolean(project && (host || (audience && account)));
+
 const pack = (data: Data) => Object.fromEntries(Object.entries(data).map(([k, v]) => [k, typeof v === "number" ? { integerValue: String(v) } : { stringValue: v }]));
 type Packed = Record<string, { integerValue?: string; stringValue?: string }>;
 const unpack = (fields: Packed = {}): Data => Object.fromEntries(Object.entries(fields).map(([k, v]) => [k, v.integerValue !== undefined ? Number(v.integerValue) : v.stringValue ?? ""]));

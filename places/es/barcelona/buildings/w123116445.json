@@ -1,0 +1,25 @@
+{
+  "id": "w123116445",
+  "name": "Edifici a l’avinguda de Mistral",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n11034130526, n11034130528, n11821408638. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3758699,2.1529183],[41.3757082,2.1527088],[41.3756723,2.1527267],[41.3758115,2.1531877],[41.375843,2.1532057],[41.3758699,2.1531637]],"top":26,"wall":"#d3b88c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3756948,2.1528049],[41.3757128,2.1528643],[41.3757144,2.1528635],[41.3756964,2.1528041]],"top":3.56,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3757069,2.152848],[41.3757114,2.1528629],[41.3757125,2.1528623],[41.375708,2.1528474]],"top":3.25,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3756948,2.1528071],[41.3757004,2.1528257],[41.3757013,2.1528252],[41.3756957,2.1528067]],"base":0.46,"top":3.25,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3757009,2.1528275],[41.3757065,2.152846],[41.3757074,2.1528455],[41.3757018,2.152827]],"base":0.46,"top":3.25,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3757824,2.1530948],[41.3757979,2.1531464],[41.3757996,2.1531455],[41.375784,2.1530939]],"top":3.73,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3757821,2.1530971],[41.375786,2.15311],[41.3757871,2.1531094],[41.3757832,2.1530965]],"top":3.42,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3757868,2.1531118],[41.3757968,2.1531448],[41.3757977,2.1531443],[41.3757877,2.1531113]],"base":0.46,"top":3.42,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3757139,2.1528681],[41.375743,2.1529645],[41.3757446,2.1529636],[41.3757155,2.1528672]],"top":3.73,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3757137,2.1528704],[41.3757185,2.1528866],[41.3757196,2.1528861],[41.3757147,2.1528698]],"top":3.5,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3757193,2.1528884],[41.3757303,2.1529248],[41.3757312,2.1529243],[41.3757202,2.1528879]],"base":0.14,"top":3.5,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3757308,2.1529265],[41.3757418,2.1529629],[41.3757427,2.1529624],[41.3757318,2.1529261]],"base":0.14,"top":3.5,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

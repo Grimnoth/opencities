@@ -1,0 +1,17 @@
+{
+  "id": "w1266182623",
+  "name": "Edifici al passeig de Montjuïc",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n7323872560. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3723845,2.1708423],[41.372362,2.1708304],[41.372353,2.1708663],[41.3723441,2.1708603],[41.3723396,2.1708723],[41.3722902,2.1708483],[41.3723171,2.1710579],[41.372371,2.1708783]],"top":31,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3722989,2.1709243],[41.3723059,2.1709791],[41.3723077,2.1709787],[41.3723006,2.1709239]],"top":3.14,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3722983,2.1709265],[41.3723,2.1709402],[41.3723012,2.17094],[41.3722994,2.1709263]],"top":2.83,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3723005,2.1709422],[41.372305,2.1709773],[41.372306,2.170977],[41.3723015,2.170942]],"base":0.46,"top":2.83,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

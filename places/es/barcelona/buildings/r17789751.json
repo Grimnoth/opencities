@@ -1,0 +1,15 @@
+{
+  "id": "r17789751",
+  "name": "Edifici a prop del carrer de la Concòrdia",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746886,2.1607369],[41.3746168,2.160665],[41.3745449,2.1607967],[41.3745808,2.1608267],[41.3745674,2.1608506],[41.3745359,2.1608207],[41.3744236,2.1610242],[41.3745135,2.161108],[41.3746976,2.1607488]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3744901,2.1609037],[41.3745122,2.1609253],[41.3744936,2.1609612],[41.3744701,2.1609399],[41.3744257,2.1610262],[41.3745119,2.1611066],[41.3745581,2.161021],[41.374534,2.1609997],[41.3745532,2.1609638],[41.3745761,2.1609859],[41.3746297,2.1608813],[41.3745793,2.1608295],[41.3745683,2.1608489],[41.3745359,2.1608207]],"base":4,"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

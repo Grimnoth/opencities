@@ -1,0 +1,20 @@
+{
+  "id": "w731027855",
+  "name": "Teatre Apolo",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "The mapped venue locates the entrance. The upper parts keep their mapped outlines and heights. Plain openings and a shallow canopy mark the venue at street level. Colors, width and depth are estimates. No signs or logos. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746123,2.1704712],[41.3746078,2.1705251],[41.3745808,2.1705071],[41.3745584,2.1705849],[41.3744012,2.1705071],[41.3744236,2.1704293],[41.3742395,2.1703275],[41.3741856,2.1705071],[41.374244,2.170543],[41.3744596,2.1706508],[41.3746752,2.1707645],[41.3747381,2.1707106],[41.3747515,2.1704831]],"top":28,"wall":"#d6cdb9","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.374774,2.170088],[41.3747785,2.1700341],[41.3747201,2.1698665],[41.374491,2.1697528],[41.3744551,2.1698605],[41.3744326,2.1699204],[41.3746437,2.1700282]],"top":28,"wall":"#d6cdb9","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3747515,2.1704831],[41.3747605,2.1703035],[41.374774,2.170088],[41.3746437,2.1700282],[41.3746123,2.1704712]],"top":31,"wall":"#d6cdb9","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3747566,2.1704241],[41.374763,2.1702976],[41.3747592,2.1702973],[41.3747529,2.1704238]],"top":4.28,"wall":"#b7947a","windows":"none","roofColor":"#b7947a"},
+    {"outline":[[41.3747583,2.1704181],[41.374764,2.1703038],[41.3747621,2.1703037],[41.3747564,2.170418]],"base":0.05,"top":3.86,"wall":"#39484d","windows":"none","roofColor":"#39484d"},
+    {"outline":[[41.3747608,2.1703812],[41.3747609,2.170379],[41.3747593,2.1703789],[41.3747592,2.170381]],"top":3.89,"wall":"#c5ad8d","windows":"none","roofColor":"#c5ad8d"},
+    {"outline":[[41.3747627,2.1703431],[41.3747628,2.1703409],[41.3747612,2.1703408],[41.3747611,2.1703429]],"top":3.89,"wall":"#c5ad8d","windows":"none","roofColor":"#c5ad8d"},
+    {"outline":[[41.3747659,2.1704273],[41.3747724,2.1702961],[41.374759,2.1702949],[41.3747525,2.1704261]],"base":3.91,"top":4.36,"wall":"#776059","windows":"none","roofColor":"#776059"}
+  ]
+}

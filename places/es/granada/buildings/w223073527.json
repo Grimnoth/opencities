@@ -1,0 +1,37 @@
+{
+ "id": "w223073527",
+ "name": "Puerta de Bib-Rambla",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/223073527"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1754853,
+     -3.590028
+    ],
+    [
+     37.1755972,
+     -3.5900265
+    ],
+    [
+     37.1755964,
+     -3.5899381
+    ],
+    [
+     37.1754846,
+     -3.5899396
+    ]
+   ],
+   "top": 8,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roofColor": "#b9a184"
+  }
+ ]
+}

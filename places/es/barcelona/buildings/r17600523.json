@@ -1,0 +1,23 @@
+{
+  "id": "r17600523",
+  "name": "Edifici a prop del carrer de Margarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n5303280844. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.373943,2.1633411],[41.3738352,2.1632932],[41.3737769,2.1635566],[41.3738532,2.1635865],[41.3739341,2.163365]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3737902,2.1634962],[41.3738752,2.1635262],[41.3739144,2.1634189],[41.3738151,2.1633839]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3738273,2.163329],[41.373821,2.1633575],[41.3739232,2.1633947],[41.3739333,2.1633671]],"base":4,"top":17.67,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3738151,2.1633839],[41.3739144,2.1634189],[41.3739232,2.1633947],[41.373821,2.1633575]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3737837,2.1635259],[41.3738646,2.1635552],[41.3738752,2.1635262],[41.3737902,2.1634962]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3738535,2.1635858],[41.3738646,2.1635552],[41.3737837,2.1635259],[41.3737787,2.1635573]],"base":4,"top":17.67,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3737863,2.1635617],[41.3738292,2.1635785],[41.3738297,2.1635763],[41.3737868,2.1635595]],"top":3.48,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3737875,2.1635634],[41.3737983,2.1635676],[41.3737986,2.1635661],[41.3737879,2.1635619]],"top":3.1,"wall":"#62544e","windows":"none","roofColor":"#62544e"},
+    {"outline":[[41.3737998,2.1635679],[41.3738275,2.1635788],[41.3738278,2.1635775],[41.3738001,2.1635666]],"base":0.31,"top":3.1,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

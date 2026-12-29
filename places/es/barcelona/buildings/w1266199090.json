@@ -1,0 +1,17 @@
+{
+  "id": "w1266199090",
+  "name": "Edifici a prop del carrer de Lafont",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3729908,2.1685315],[41.3729235,2.1684836],[41.3728471,2.168765],[41.3728426,2.1687829],[41.3729145,2.1688129],[41.3729684,2.1686153]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3728469,2.1687658],[41.3728832,2.1687825],[41.3728927,2.1687515],[41.3729267,2.1687681],[41.3729329,2.1687452],[41.3729063,2.1687327],[41.3729167,2.1686976],[41.3729424,2.1687104],[41.3729606,2.168644],[41.3728894,2.1686092]],"base":4,"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3728927,2.1687515],[41.3728832,2.1687825],[41.3728469,2.1687658],[41.3728433,2.1687802],[41.3729139,2.1688126],[41.3729267,2.1687681]],"base":4,"top":17.6,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3728894,2.1686092],[41.3729606,2.168644],[41.3729678,2.1686176],[41.3728967,2.1685824]],"base":4,"top":7.4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

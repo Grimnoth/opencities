@@ -1,0 +1,20 @@
+{
+  "id": "w1269079402",
+  "name": "Edifici a prop de la plaça de la Bella Dorita",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n4659702094. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.374747,2.1680047],[41.374792,2.1679987],[41.374792,2.167843],[41.3745898,2.1677532],[41.3745404,2.1679209],[41.3746572,2.1679807],[41.3746527,2.1680047],[41.3746707,2.1680047]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3747466,2.1680047],[41.374792,2.1679987],[41.374792,2.167846],[41.3745931,2.1677547],[41.3745892,2.1677555],[41.3745413,2.1679213],[41.3746554,2.1679798],[41.3746527,2.1680047]],"base":4,"top":21,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.374793,2.1679433],[41.374793,2.1678767],[41.3747912,2.1678767],[41.3747912,2.1679433]],"top":3.48,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3747939,2.1679413],[41.3747939,2.1679246],[41.3747927,2.1679246],[41.3747927,2.1679413]],"top":3.1,"wall":"#62544e","windows":"none","roofColor":"#62544e"},
+    {"outline":[[41.3747936,2.1679226],[41.3747936,2.1679016],[41.3747926,2.1679016],[41.3747926,2.1679226]],"base":0.31,"top":3.1,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3747936,2.1678997],[41.3747936,2.1678787],[41.3747926,2.1678787],[41.3747926,2.1678997]],"base":0.31,"top":3.1,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

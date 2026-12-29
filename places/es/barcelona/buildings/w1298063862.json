@@ -1,0 +1,17 @@
+{
+  "id": "w1298063862",
+  "name": "Edifici a prop del carrer de la Concòrdia",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3738128,2.1601322],[41.3738173,2.1601202],[41.3737948,2.1601023],[41.3738038,2.1600843],[41.3737679,2.1600125],[41.3736691,2.160216],[41.3736376,2.1602699],[41.3736331,2.1602879],[41.3737005,2.1603537],[41.3738083,2.1601382]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3737087,2.1602012],[41.3737208,2.1601991],[41.3737314,2.1602088],[41.3737373,2.1601999],[41.3737582,2.1602187],[41.3737422,2.1602493],[41.3737328,2.1602408],[41.3737297,2.1602432],[41.3737265,2.1602514],[41.3737443,2.1602662],[41.3738079,2.1601391],[41.3738073,2.1601303],[41.373788,2.1601133],[41.3737852,2.1601179],[41.373781,2.1601134],[41.3737862,2.1601036],[41.3737535,2.1600748],[41.3737507,2.1600789],[41.373746,2.1600742],[41.3737431,2.1600797],[41.3737379,2.1600742],[41.3736786,2.1601963],[41.3737011,2.1602161],[41.3737048,2.160211]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3736431,2.1602605],[41.3737151,2.1603246],[41.3737443,2.1602662],[41.3737265,2.1602514],[41.3737297,2.1602432],[41.3737091,2.1602253],[41.3737048,2.160211],[41.3737011,2.1602161],[41.3736786,2.1601963]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3737102,2.1603344],[41.3736382,2.1602689],[41.3736331,2.1602879],[41.3737014,2.160352]],"base":4,"top":17.67,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

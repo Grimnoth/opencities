@@ -1,0 +1,20 @@
+{
+  "id": "w1126916477",
+  "name": "Edifici a prop del carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n13283336355. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3756004,2.157516],[41.375542,2.1575879],[41.3757352,2.1578393],[41.3757981,2.1577555],[41.3756723,2.1575879],[41.3756678,2.1575939]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3756717,2.1575887],[41.3756087,2.1576747],[41.3757352,2.1578393],[41.3757981,2.1577555]],"base":4,"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.375746,2.1578268],[41.3757952,2.1577612],[41.375794,2.1577596],[41.3757448,2.1578252]],"top":3.47,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3757855,2.1577759],[41.3757948,2.1577635],[41.3757939,2.1577624],[41.3757846,2.1577748]],"top":3.24,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3757476,2.157826],[41.3757654,2.1578022],[41.3757647,2.1578013],[41.3757469,2.1578251]],"base":0.14,"top":3.24,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3757664,2.1578009],[41.3757842,2.1577771],[41.3757835,2.1577762],[41.3757657,2.1577999]],"base":0.14,"top":3.24,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

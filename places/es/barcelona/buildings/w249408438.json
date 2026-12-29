@@ -1,0 +1,15 @@
+{
+  "id": "w249408438",
+  "name": "83 Carrer de Sepúlveda",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3794901,2.1567138],[41.3795844,2.156624],[41.3795126,2.1564804],[41.3793958,2.156624],[41.3791533,2.1569533],[41.3792296,2.1570551]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3791533,2.1569533],[41.379227,2.1570516],[41.3793512,2.1568958],[41.3793386,2.1568802],[41.3793632,2.1568464],[41.3793755,2.1568639],[41.3794095,2.1568194],[41.3793299,2.1567135]],"base":4,"top":25,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

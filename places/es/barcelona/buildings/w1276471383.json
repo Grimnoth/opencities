@@ -1,0 +1,17 @@
+{
+  "id": "w1276471383",
+  "name": "Carrer de Salvà, 41",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Mapped entrance and footprint. Open floor data inform the setbacks. Heights, plaster and opening sizes are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3728965,2.1656459],[41.3728516,2.165616],[41.3727797,2.1658016],[41.3728291,2.1658315],[41.3728696,2.1657118],[41.3728875,2.1656759]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3727924,2.1657686],[41.3728386,2.1658015],[41.3728713,2.1657138],[41.3728546,2.165703],[41.3728589,2.1656907],[41.3728292,2.1656689]],"base":4,"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3728292,2.1656689],[41.3728589,2.1656907],[41.3728695,2.1656631],[41.3728858,2.1656748],[41.3728969,2.1656453],[41.3728497,2.1656134]],"base":4,"top":17.6,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3728844,2.165636],[41.3728749,2.1656297],[41.3728741,2.1656318],[41.3728836,2.165638]],"top":3.16,"wall":"#45574d","windows":"none","roofColor":"#45574d"}
+  ]
+}

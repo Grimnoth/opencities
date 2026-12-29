@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import type { NextConfig } from "next";
 import { slimOf } from "./scripts/bring.mjs";
+import { hasDatabase } from "./src/lib/firestore.ts";
 import { GUIDES } from "./src/lib/guides.ts";
 import { MOVED } from "./src/lib/moved.ts";
 
@@ -25,14 +26,18 @@ const RENAMED = { Fatmanzbx: "zhou-boxuan" };
 
 const config: NextConfig = {
   devIndicators: false,
-  // The version of main that this build is made from, for /api/version. The slim copy has a commit of its own.
-  env: { LIVE_COMMIT: slimOf(join(import.meta.dirname, ".."))?.commit ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "" },
+  env: {
+    // The version of main that this build is made from, for /api/version. The slim copy has a commit of its own.
+    LIVE_COMMIT: slimOf(join(import.meta.dirname, ".."))?.commit ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "",
+    // "Report what's wrong" is there wherever there is a database to keep a report in.
+    NEXT_PUBLIC_REPORTS: hasDatabase(process.env) ? "1" : "",
+  },
   // Contributors' GitHub pictures come through this site, so visitors never contact GitHub.
   images: { remotePatterns: [{ protocol: "https", hostname: "github.com", pathname: "/*.png" }, { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/**" }] },
   transpilePackages: ["opencities", "opencities-live"],
   outputFileTracingRoot: join(import.meta.dirname, ".."),
   // The contributor pages, the certificates and the MCP server read these files when they answer.
-  outputFileTracingIncludes: { "/api/wishes/**": ["./public/places/cities/*.json", "./public/places/index.json"], "/places/**": ["./public/places/*/*/place.json"], "/api/contributors": CREDITS, "/api/contributors/names": CREDITS, "/api/makers/**": CREDITS, "/contributors": CREDITS, "/contributors/**": [...CREDITS, "./public/postcards/*.json"], "/certificates/**": [...CREDITS, "./assets/*.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf", "./public/brand/logo-large.webp", "./public/places/**/preview.jpg", "./public/places/*/*/place.json", "../node_modules/@expo-google-fonts/noto-*/400Regular/*.ttf", "./public/postcards/*"], "/tours/**": ["./public/places/index.json", "./public/places/*/*/place.json"], "/passport": ["./public/places/index.json"], "/dev/**": ["./public/places/index.json", "./public/places/regions.json", "./public/places/merged.json", "../docs/reviewing.md"], "/badges/**": BADGES, "/api/here": ["./public/places/index.json"], "/api/more": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/sights.json", "./public/places/**/about/*.json"], "/api/mcp": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/edits.json", ...GUIDES.map((f) => `../${f}`)] },
+  outputFileTracingIncludes: { "/api/reports": ["./public/places/index.json"], "/api/reports/**": CREDITS, "/api/reported": [...CREDITS, "./public/places/**/facts.json", "./public/places/**/sights.json"], "/api/wishes/**": ["./public/places/cities/*.json", "./public/places/index.json"], "/places/**": ["./public/places/*/*/place.json"], "/api/contributors": CREDITS, "/api/contributors/names": CREDITS, "/api/makers/**": CREDITS, "/contributors": CREDITS, "/contributors/**": [...CREDITS, "./public/postcards/*.json"], "/certificates/**": [...CREDITS, "./assets/*.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.ttf", "../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.ttf", "./public/brand/logo-large.webp", "./public/places/**/preview.jpg", "./public/places/*/*/place.json", "../node_modules/@expo-google-fonts/noto-*/400Regular/*.ttf", "./public/postcards/*"], "/tours/**": ["./public/places/index.json", "./public/places/*/*/place.json"], "/passport": ["./public/places/index.json"], "/dev/**": ["./public/places/index.json", "./public/places/regions.json", "./public/places/merged.json", "../docs/reviewing.md"], "/badges/**": BADGES, "/api/here": ["./public/places/index.json"], "/api/more": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/sights.json", "./public/places/**/about/*.json"], "/api/mcp": ["./public/places/index.json", "./public/places/**/facts.json", "./public/places/**/edits.json", ...GUIDES.map((f) => `../${f}`)] },
   async headers() {
     return [
       {

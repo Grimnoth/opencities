@@ -107,12 +107,12 @@
     "bridges": 12,
     "trees": 60139,
     "mappedTrees": 139,
-    "joined": 136046,
-    "blocks": 57402,
-    "canopy": 2557752
+    "joined": 136042,
+    "blocks": 57394,
+    "canopy": 2560832
   },
   "relief": 979,
-  "built": "2026-12-28",
+  "built": "2026-12-29",
   "added": "2026-12-28",
   "view": {
     "at": [
@@ -147,7 +147,7 @@
       "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
       "license": "CC BY 4.0",
       "url": "https://zenodo.org/records/18887460",
-      "used": "Ground heights"
+      "used": "Ground heights, with the land under the widest roofs laid on the slope around it"
     },
     {
       "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",

@@ -1,0 +1,17 @@
+{
+  "id": "w1298787755",
+  "name": "14 Carrer de Grases",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3728246,2.1563965],[41.3728246,2.1563906],[41.3727573,2.1563906],[41.3727528,2.1563127],[41.3727573,2.1562529],[41.3726854,2.1562529],[41.3726854,2.1562708],[41.3726001,2.1562768],[41.3726001,2.1562529],[41.3725686,2.1562529],[41.3725641,2.1563307],[41.3725552,2.1563307],[41.3725686,2.156654],[41.3728291,2.156642],[41.3728246,2.1566061],[41.3728246,2.1564025]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.372697,2.156409],[41.3725997,2.1564133],[41.3725995,2.1564038],[41.3725725,2.1564053],[41.3725727,2.1564146],[41.3725587,2.1564153],[41.3725671,2.1566184],[41.3728247,2.1566067],[41.3728246,2.156403],[41.3727877,2.1564047],[41.3727882,2.1564154],[41.3727687,2.1564164],[41.3727692,2.1564264],[41.3727371,2.1564281],[41.3727364,2.156407],[41.372724,2.1564077],[41.3727236,2.1563981],[41.3726965,2.1563994]],"base":4,"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3728247,2.1566067],[41.3725671,2.1566184],[41.3725686,2.156654],[41.3728268,2.1566421]],"base":4,"top":17.6,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3726963,2.1563858],[41.3725992,2.1563901],[41.3725997,2.1564133],[41.372697,2.156409]],"base":4,"top":17.6,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

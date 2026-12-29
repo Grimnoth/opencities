@@ -1,0 +1,20 @@
+{
+  "id": "w1274229134",
+  "name": "Edifici a prop del carrer del Roser",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n13277478109. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3731211,2.1665739],[41.3730717,2.1665439],[41.3729998,2.1667535],[41.3729998,2.1667594],[41.3730313,2.1667774],[41.3730268,2.1667894],[41.3729953,2.1667654],[41.3729549,2.1668852],[41.3729998,2.1669091],[41.3730897,2.1666577]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3730524,2.1666712],[41.3730443,2.1666648],[41.3730547,2.1666355],[41.3730426,2.1666287],[41.3730023,2.1667462],[41.3730477,2.166775],[41.3730896,2.1666579],[41.3730634,2.1666412]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3730426,2.1666287],[41.3730896,2.1666579],[41.3731207,2.166575],[41.3730722,2.1665442]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3731102,2.1665658],[41.373075,2.1665444],[41.3730743,2.1665465],[41.3731095,2.1665679]],"top":3.48,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3730855,2.1665495],[41.3730767,2.1665442],[41.3730763,2.1665456],[41.3730851,2.1665509]],"top":3.17,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3731091,2.1665641],[41.3730868,2.1665507],[41.3730864,2.1665518],[41.3731087,2.1665653]],"base":0.46,"top":3.17,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

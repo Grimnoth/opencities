@@ -1,0 +1,16 @@
+{
+  "id": "w1276474469",
+  "name": "Carrer de Salvà, 79",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/enmarc4/opencities/blob/a3784b279077113b591f0f41e595ffc2d41a16a6/site/scripts/art/salva-infill.mjs",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Mapped entrance and footprint. Open floor data inform the setbacks. Heights, plaster and opening sizes are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3715086,2.1650293],[41.3714592,2.1650113],[41.3714233,2.165179],[41.3714727,2.1651969]],"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3714647,2.1650736],[41.3714574,2.1651084],[41.3714379,2.1651014],[41.3714212,2.1651798],[41.3714723,2.1651993],[41.3715035,2.1650523],[41.3714518,2.1650357],[41.3714452,2.1650669]],"base":21,"top":24.4,"wall":"#cfae8c","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3715025,2.1650253],[41.3714921,2.1650216],[41.3714916,2.1650238],[41.371502,2.1650276]],"top":3.16,"wall":"#534137","windows":"none","roofColor":"#534137"}
+  ]
+}

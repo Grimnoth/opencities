@@ -1,0 +1,17 @@
+{
+  "id": "w1011014667",
+  "name": "Edifici a prop del carrer de Magalhaes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 5 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3726854,2.1599107],[41.3726764,2.1599406],[41.372627,2.1599227],[41.3726225,2.1599287],[41.372618,2.1599227],[41.3726091,2.1599766],[41.3726135,2.1599766],[41.3726135,2.1599885],[41.372663,2.1600125],[41.372654,2.1600604],[41.3727752,2.1601023],[41.3727932,2.1600245],[41.3727483,2.1599766]],"top":17.6,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.372685,2.1599121],[41.3726769,2.1599391],[41.3726542,2.1600605],[41.3727256,2.1600851],[41.3727482,2.1599765]],"base":17.6,"top":24.5,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3727482,2.1599765],[41.3727256,2.1600851],[41.3727515,2.1600941],[41.372771,2.1600007]],"base":17.6,"top":21.05,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3726502,2.1599311],[41.3726361,2.1599994],[41.372663,2.1600125],[41.3726769,2.1599391]],"base":17.6,"top":21.05,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

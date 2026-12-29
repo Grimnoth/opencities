@@ -5,6 +5,7 @@ import { Part, Point } from "@/components/part";
 import { T } from "@/components/text";
 import { PEOPLE, REPO } from "@/lib/brand";
 import { LIVE } from "@/lib/live";
+import { REPORTS } from "@/lib/report";
 import { WISHES } from "@/lib/world";
 
 export const metadata: Metadata = { title: "Privacy" };
@@ -72,6 +73,14 @@ export default function Privacy() {
               {process.env.NEXT_PUBLIC_WEEKLY === "1" && <Point icon="press"><T k="privacy.wish.week" /></Point>}
               {process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && process.env.NEXT_PUBLIC_POSTHOG_HOST && <Point icon="chart"><T k="privacy.wish.total" /></Point>}
               <Point icon="server"><T k="privacy.wish.host" links={{ a: "https://resend.com/legal/privacy-policy" }} /></Point>
+            </ul>
+          </Part>}
+          {REPORTS && <Part wide icon="flag" tone="blue" title="privacy.report">
+            <ul className="grid gap-x-12 gap-y-3.5 md:grid-cols-2">
+              <Point icon="press"><T k="privacy.report.get" /></Point>
+              <Point icon="never"><T k="privacy.report.never" /></Point>
+              <Point icon="forget"><T k="privacy.report.keep" /></Point>
+              <Point icon="server"><T k="privacy.report.limit" /></Point>
             </ul>
           </Part>}
           <Part icon="server" tone="gold" title="privacy.services">

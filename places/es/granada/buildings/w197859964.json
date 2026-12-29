@@ -1,0 +1,103 @@
+{
+ "id": "w197859964",
+ "name": "Cuarto Dorado",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/197859964"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1774404,
+     -3.5898717
+    ],
+    [
+     37.1774951,
+     -3.5898709
+    ],
+    [
+     37.1774957,
+     -3.5899537
+    ],
+    [
+     37.177461,
+     -3.5899543
+    ],
+    [
+     37.177441,
+     -3.5899538
+    ],
+    [
+     37.1774409,
+     -3.5899352
+    ],
+    [
+     37.1774407,
+     -3.5899139
+    ],
+    [
+     37.1774405,
+     -3.5898909
+    ]
+   ],
+   "top": 7.5,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 1.8,
+   "roofColor": "#a87450"
+  },
+  {
+   "outline": [
+    [
+     37.1774722,
+     -3.5898717
+    ],
+    [
+     37.1774633,
+     -3.5898718
+    ],
+    [
+     37.1774632,
+     -3.5898696
+    ],
+    [
+     37.1774722,
+     -3.5898694
+    ]
+   ],
+   "top": 4.85,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 3.15
+  },
+  {
+   "outline": [
+    [
+     37.1774951,
+     -3.5899179
+    ],
+    [
+     37.177495,
+     -3.5899067
+    ],
+    [
+     37.1774968,
+     -3.5899066
+    ],
+    [
+     37.1774969,
+     -3.5899179
+    ]
+   ],
+   "top": 4.85,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 3.15
+  }
+ ]
+}

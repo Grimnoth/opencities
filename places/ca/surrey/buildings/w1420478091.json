@@ -1,0 +1,135 @@
+{
+ "id": "w1420478091",
+ "name": "Plaza Two at King George Hub",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 141.4,
+   "source": "https://en.wikipedia.org/wiki/King_George_Hub",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://lidar.gov.bc.ca/",
+  "https://www.openstreetmap.org/way/1420478091"
+ ],
+ "notes": "The province's laser scan was flown while the tower was being built, at about 96 m. Its outline is from the scan and its height is the published one. Windows and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.1811847,
+     -122.842832
+    ],
+    [
+     49.1808299,
+     -122.8428114
+    ],
+    [
+     49.1808388,
+     -122.8427632
+    ],
+    [
+     49.1808074,
+     -122.8427564
+    ],
+    [
+     49.1808658,
+     -122.8420897
+    ],
+    [
+     49.1810095,
+     -122.8421172
+    ],
+    [
+     49.1811757,
+     -122.8425708
+    ],
+    [
+     49.1811577,
+     -122.8425846
+    ],
+    [
+     49.1811892,
+     -122.842667
+    ]
+   ],
+   "top": 16.5,
+   "wall": "#b9b6ae",
+   "windows": "auto",
+   "roofColor": "#8f9294"
+  },
+  {
+   "outline": [
+    [
+     49.1809152,
+     -122.8426739
+    ],
+    [
+     49.1809466,
+     -122.8422959
+    ],
+    [
+     49.1810904,
+     -122.8423234
+    ],
+    [
+     49.1810544,
+     -122.8427083
+    ]
+   ],
+   "top": 140.9,
+   "wall": "#c3cbd0",
+   "windows": "glass",
+   "roofColor": "#8f9294"
+  },
+  {
+   "outline": [
+    [
+     49.1808568,
+     -122.8425227
+    ],
+    [
+     49.1808838,
+     -122.8421997
+    ],
+    [
+     49.1809556,
+     -122.8422135
+    ],
+    [
+     49.1809242,
+     -122.8425433
+    ]
+   ],
+   "top": 141.4,
+   "wall": "#c3cbd0",
+   "windows": "glass",
+   "roofColor": "#8f9294"
+  },
+  {
+   "outline": [
+    [
+     49.1810544,
+     -122.8427083
+    ],
+    [
+     49.1810724,
+     -122.8425158
+    ],
+    [
+     49.1811622,
+     -122.8425365
+    ],
+    [
+     49.1811443,
+     -122.842722
+    ]
+   ],
+   "top": 139.9,
+   "wall": "#c3cbd0",
+   "windows": "glass",
+   "roofColor": "#8f9294"
+  }
+ ]
+}

@@ -19,6 +19,8 @@ export const REPO = "https://github.com/william-wei-zhu/opencities";
 export const X_NAME = "@Open_Cities";
 export const X_PAGE = "https://x.com/Open_Cities";
 export const LINKEDIN_PAGE = "https://www.linkedin.com/company/open-cities-oss";
+/** Our chat. This invitation never expires. */
+export const DISCORD_PAGE = "https://discord.gg/ct9mxYj3J9";
 /** What every shared link shows on X: a large picture, and whose page it is. */
 export const ON_X = { card: "summary_large_image", site: X_NAME } as const;
 /** For people who build their own things on our cities. See docs/package.md. */

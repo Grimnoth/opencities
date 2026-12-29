@@ -107,12 +107,12 @@
     "bridges": 136,
     "trees": 60054,
     "mappedTrees": 54,
-    "joined": 278130,
-    "blocks": 72637,
-    "canopy": 377395
+    "joined": 278120,
+    "blocks": 72622,
+    "canopy": 377624
   },
   "relief": 109,
-  "built": "2026-12-28",
+  "built": "2026-12-29",
   "added": "2026-12-28",
   "view": {
     "at": [
@@ -135,7 +135,7 @@
     {"id":"w98347976","name":"Casa de Gobierno","wikidata":"Q7851196","names":{"zh":"圖庫曼政府宮","es":"Casa de Gobierno"}},
     {"id":"w98348068","name":"San Miguel de Tucumán Cathedral","wikidata":"Q2942789","names":{"es":"Catedral de San Miguel de Tucumán","fr":"Cathédrale de San Miguel de Tucumán","de":"Kathedrale von Tucumán","it":"Cattedrale di Nostra Signora dell'Incarnazione","id":"Katedral San Miguel de Tucumán"}},
     {"id":"w98715290","name":"Basílica de San Francisco","wikidata":"Q5722000","names":{"es":"Basílica de San Francisco"}},
-    {"id":"w615748755","name":"Estadio Monumental José Fierro","wikidata":"Q1369432","shape":[{"ends":[[-26.81205,-65.19932],[-26.81335,-65.19955]],"width":125,"low":443,"high":463}],"names":{"zh":"約瑟·費羅羅球場","es":"Estadio Monumental José Fierro","fr":"Stade Monumental José Fierro","de":"Estadio Monumental José Fierro","pt":"Estádio Monumental José Fierro","it":"Stadio monumentale José Fierro","ar":"ملعب خوسيه فييرو","id":"Stadion Monumental Jose Fierro"}}
+    {"id":"w97329684","name":"Teatro San Martín","wikidata":"Q6139897","names":{"es":"Teatro San Martín","de":"Teatro San Martín"}}
   ],
   "private": [
     "w1278125050"
@@ -157,7 +157,7 @@
       "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
       "license": "CC BY 4.0",
       "url": "https://zenodo.org/records/18887460",
-      "used": "Ground heights"
+      "used": "Ground heights, with the land under the widest roofs laid on the slope around it"
     },
     {
       "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",

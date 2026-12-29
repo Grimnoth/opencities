@@ -1,0 +1,99 @@
+{
+ "id": "w283661651",
+ "name": "Puerta del Vino",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/283661651"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1766158,
+     -3.5907935
+    ],
+    [
+     37.1766521,
+     -3.5907826
+    ],
+    [
+     37.1766885,
+     -3.5907717
+    ],
+    [
+     37.1766808,
+     -3.5907309
+    ],
+    [
+     37.1766729,
+     -3.5906897
+    ],
+    [
+     37.1766352,
+     -3.590701
+    ],
+    [
+     37.1766002,
+     -3.5907115
+    ]
+   ],
+   "top": 8.5,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 1.8,
+   "roofColor": "#a87450"
+  },
+  {
+   "outline": [
+    [
+     37.1766055,
+     -3.5907469
+    ],
+    [
+     37.1766036,
+     -3.590737
+    ],
+    [
+     37.1766053,
+     -3.5907365
+    ],
+    [
+     37.1766072,
+     -3.5907464
+    ]
+   ],
+   "top": 7.28,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 5.78
+  },
+  {
+   "outline": [
+    [
+     37.1766096,
+     -3.5907688
+    ],
+    [
+     37.1766077,
+     -3.590759
+    ],
+    [
+     37.1766095,
+     -3.5907584
+    ],
+    [
+     37.1766114,
+     -3.5907683
+    ]
+   ],
+   "top": 7.28,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 5.78
+  }
+ ]
+}

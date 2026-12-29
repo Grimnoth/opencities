@@ -1,0 +1,26 @@
+{
+  "id": "w249402942",
+  "name": "Renoir Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The map reports 25 m. The floor survey shows one level on both sides of the hall. We kept the mapped height and a plain upper wall. The width and height of the inset cinema doors, projecting canopy and finishes are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.381956,2.1624131],[41.3821222,2.1621916],[41.381965,2.1619761],[41.3815967,2.162467],[41.3817539,2.1626765]],"top":5.32,"wall":"#8d6854","windows":"none","roofColor":"#a27a62"},
+    {"outline":[[41.381956,2.1624131],[41.3821222,2.1621916],[41.381965,2.1619761],[41.3815967,2.162467],[41.3817539,2.1626765]],"base":5.32,"top":23.91,"wall":"#c5ad8b","windows":"none","roofColor":"#a68a73"},
+    {"outline":[[41.381956,2.1624131],[41.3821222,2.1621916],[41.381965,2.1619761],[41.3815967,2.162467],[41.3817539,2.1626765]],"base":23.91,"top":25,"wall":"#ad8468","windows":"none","roofColor":"#957f70"},
+    {"outline":[[41.3816114,2.1624898],[41.3817374,2.1626576],[41.3817402,2.1626538],[41.3816143,2.162486]],"top":4.7,"wall":"#a97c5e","windows":"none","roofColor":"#a97c5e"},
+    {"outline":[[41.3816132,2.1624938],[41.3816319,2.1625187],[41.3816331,2.1625172],[41.3816144,2.1624923]],"top":4.19,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3816337,2.1625211],[41.3816524,2.162546],[41.3816535,2.1625445],[41.3816348,2.1625196]],"top":4.19,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3816542,2.1625484],[41.3816729,2.1625733],[41.381674,2.1625718],[41.3816553,2.1625469]],"top":4.19,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3816746,2.1625757],[41.3816933,2.1626006],[41.3816945,2.1625991],[41.3816758,2.1625742]],"top":4.19,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3816951,2.162603],[41.3817138,2.1626279],[41.381715,2.1626264],[41.3816963,2.1626015]],"top":4.19,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3817156,2.1626303],[41.3817343,2.1626552],[41.3817355,2.1626537],[41.3817168,2.1626288]],"top":4.19,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3815996,2.1625027],[41.3817275,2.1626733],[41.3817416,2.1626547],[41.3816136,2.1624842]],"base":4.4,"top":4.78,"wall":"#8e4f40","windows":"none","roofColor":"#8e4f40"},
+    {"outline":[[41.381596,2.162469],[41.3817446,2.1626694],[41.3817493,2.1626632],[41.3816007,2.1624628]],"base":4.67,"top":5.4,"wall":"#e1ccac","windows":"none","roofColor":"#e1ccac"}
+  ]
+}

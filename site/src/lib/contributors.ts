@@ -142,3 +142,13 @@ async function certificateIn(list: Pull[], path: string): Promise<Certificate | 
   }
   return place.length ? all?.find((w) => w.link === `/${place.join("/")}`) : all?.[0];
 }
+
+/** When each building of a place, or of all places, was last improved, as the version that is live knows it. */
+export async function improved(id?: string): Promise<Map<string, number>> {
+  const [pulls, works] = await Promise.all([merged(), published("works.json") as Promise<Works>]), last = new Map<string, number>();
+  for (const p of pulls) for (const f of filesOf(p.files)) {
+    const key = f.filename.slice(7, -5), work = !id || key.startsWith(`${id}/`) ? works[key] : undefined;
+    if (work) last.set(work.id, Math.max(last.get(work.id) ?? 0, Date.parse(p.merged_at)));
+  }
+  return last;
+}

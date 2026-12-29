@@ -1,0 +1,15 @@
+{
+  "id": "r17490689",
+  "name": "105 Carrer del Roser",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 5 levels to 6 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.371055,2.1652867],[41.371064,2.1652628],[41.3709876,2.1652149],[41.3709292,2.1653825],[41.3710056,2.1654304],[41.3710505,2.1652927],[41.371055,2.1652927]],"top":17.6,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.371053,2.1652927],[41.3709777,2.1652435],[41.3709297,2.1653811],[41.371006,2.1654291],[41.371043,2.1653156],[41.371052,2.1652927]],"base":17.6,"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

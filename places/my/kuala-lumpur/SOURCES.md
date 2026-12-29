@@ -1,0 +1,29 @@
+# Kuala Lumpur
+
+The map, street and ground credits are in `place.json`. Map outlines and building parts are from OpenStreetMap contributors (ODbL 1.0). The procedural models are by chengboonrong under the project's ODbL 1.0 data terms. The photographs linked below are visual references only. No photograph or architectural drawing is embedded in the models.
+
+## Petronas Twin Towers
+
+The [tower operator](https://www.petronastwintowers.com.my/the-towers/the-stories/) gives the 451.9 m height and the 170 m skybridge level. The [mapped complex](https://www.openstreetmap.org/way/279944536), [annex](https://www.openstreetmap.org/way/137396360) and [bridge](https://www.openstreetmap.org/way/137396365) locate the parts.
+
+Both towers repeat a simplified eight-point star. The rounded lobes between its points use estimated radii of 84–94.5% of the outer radius. I rebuilt the sections from the map without using the operator's design page. The first tower's [lower outline](https://www.openstreetmap.org/way/137396348) gives a radius of about 29 m and points about 45° apart. The [second tower](https://www.openstreetmap.org/way/137331252) has a similar footprint. The next four setbacks use rounded radii from mapped parts [295 m](https://www.openstreetmap.org/way/137396383), [325 m](https://www.openstreetmap.org/way/137396351), [355 m](https://www.openstreetmap.org/way/137396381) and [370 m](https://www.openstreetmap.org/way/137396367). Four plain disks follow [380](https://www.openstreetmap.org/way/137396374), [390](https://www.openstreetmap.org/way/137396379), [400](https://www.openstreetmap.org/way/137396371) and [410 m](https://www.openstreetmap.org/way/137396372), with a [single mast](https://www.openstreetmap.org/way/137396373) above them. A short collar eases the transition to the mast. Silver bands at bridge level and halfway up to it, the collar and night lighting are estimates informed by [Iamsantanubose's night photograph](https://commons.wikimedia.org/wiki/File:PETRONAS_TWIN_TOWER.jpg) (CC BY-SA 4.0).
+
+## Menara Kuala Lumpur
+
+The [city guide, page 2](https://storage.ebrochures.malaysia.travel/storage/KL%20Map%20%26%20Guide_23.pdf#page=2) gives 421 m. The [mapped podium and tower parts](https://www.openstreetmap.org/way/589740576) locate the shaft. The [tower description and photographs](https://en.wikipedia.org/wiki/Kuala_Lumpur_Tower) show the roof at 336.5 m and the form of the head. The flared collar, glazing bands and mast widths are estimates.
+
+## Merdeka 118
+
+[Arup](https://www.arup.com/en-us/projects/merdeka-118/) gives an architectural height of 678.9 m. The model approximates the light above the spire with a tip at 680 m. The [published roof height](https://en.wikipedia.org/wiki/Merdeka_118) is 518.2 m.
+
+The earlier model cited architectural drawings. The replacement shaft, crown and spire were built without consulting or measuring those drawings. In local axes facing the [mapped mast](https://www.openstreetmap.org/way/629116778), the [OSM outline](https://www.openstreetmap.org/way/645604854) spans about 50 by 74 m. The mast is about 33.5 m from the model origin at a bearing of 29.6°. The model rounds the outline to a chamfered diamond. It divides each mapped height interval in two for the facets, using [125](https://www.openstreetmap.org/way/471963796), [250](https://www.openstreetmap.org/way/629114913), [375](https://www.openstreetmap.org/way/629114914) and [500 m](https://www.openstreetmap.org/way/629126589). The lantern narrows to about 37 m across, using the width of the [upper part](https://www.openstreetmap.org/way/629126767).
+
+The alternating insets, diagonal ribs, three bands, glazing and hexagonal taper are stylized estimates informed by Ahmad Ali Karim's [full view](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_full_1.jpg) and [spire detail](https://commons.wikimedia.org/wiki/File:Merdeka_Tower_20241022_-_spire_3.jpg) (both CC0). The mall keeps its own footprint.
+
+## National Mosque
+
+The mapped [main complex](https://www.openstreetmap.org/way/585264338) and [minaret](https://www.openstreetmap.org/way/122007489) set the two origins. The model turns the halls and pools 22.5° clockwise from north. The [visitor guide, page 11](https://storage.ebrochures.malaysia.travel/storage/IDB_PDF_MTG_EN.pdf#page=11) gives 73 m for the minaret.
+
+The roof follows the 16 folds described by [Warisan KL](https://www.warisankl.my/bm/mercu-tanda/masjid-negara). The [conservation study](https://irep.iium.edu.my/64456/) describes a 144 ft span and 16 round supports. I used that span as the support circle diameter (43.89 m), an approximation. I rebuilt the overhang without the previously cited drawing. I chose a roof diameter of four thirds of the support circle diameter, guided by the apparent width of the canopy relative to the hall in [Pangalau's oblique view](https://commons.wikimedia.org/wiki/File:Masjid_Negara_view_from_Kuala_Lumpur_Tower_2023.jpg) (CC BY-SA 4.0). This gives a 29.26 m outer radius. The alternate radius is 90% of that. The two rim heights and apex above the terrace are artistic estimates of 37%, 28% and 60% of the span. The photograph is oblique, so these proportions are approximate.
+
+The [entrance](https://commons.wikimedia.org/wiki/File:20190822_National_Mosque_of_Malaysia_entrance-1.jpg), [screens](https://commons.wikimedia.org/wiki/File:Masjid_Negara_and_its_73-meter_high_minaret._Islamic_patterns_adornate_its_fa%C3%A7ade_%2818951379926%29.jpg) and [minaret](https://commons.wikimedia.org/wiki/File:20190822_National_Mosque_of_Malaysia_minaret-1.jpg) informed the exterior. The tiling, grilles, lights, planting and fountain details are procedural approximations. The terraces and stairs fit the local terrain. The neighboring assembly hall and mausoleum keep their mapped shapes.

@@ -1,0 +1,22 @@
+{
+  "id": "w123194849",
+  "name": "Edifici al carrer del Parlament",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n5980982393, n7997561910. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3768176,2.1628861],[41.3769344,2.1627244],[41.3767952,2.1625389],[41.3768042,2.1625269],[41.3767682,2.162479],[41.3768042,2.1624251],[41.3766874,2.1622754],[41.3765257,2.162491]],"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3767369,2.1627787],[41.3767703,2.162824],[41.3767716,2.1628223],[41.3767381,2.1627771]],"top":3.73,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3767373,2.162781],[41.3767457,2.1627923],[41.3767465,2.1627912],[41.3767382,2.1627799]],"top":3.35,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3767469,2.1627936],[41.3767573,2.1628077],[41.376758,2.1628067],[41.3767476,2.1627926]],"base":0.31,"top":3.35,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3767584,2.162809],[41.3767688,2.1628231],[41.3767695,2.1628222],[41.3767591,2.1628081]],"base":0.31,"top":3.35,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3765428,2.1625161],[41.3765799,2.1625663],[41.3765812,2.1625647],[41.3765441,2.1625145]],"top":3.47,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.376569,2.1625532],[41.3765782,2.1625657],[41.3765791,2.1625646],[41.3765699,2.1625521]],"top":3.09,"wall":"#654f40","windows":"none","roofColor":"#654f40"},
+    {"outline":[[41.3765434,2.1625182],[41.3765553,2.1625342],[41.376556,2.1625333],[41.3765441,2.1625173]],"base":0.31,"top":3.09,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3765563,2.1625356],[41.3765681,2.1625516],[41.3765688,2.1625506],[41.376557,2.1625346]],"base":0.31,"top":3.09,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

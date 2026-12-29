@@ -1,0 +1,14 @@
+{
+  "id": "r17519415",
+  "name": "Carrer de Salvà, 59",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3722857,2.1655142],[41.3723216,2.1653167],[41.3722497,2.1652927],[41.3722093,2.1654843]],"top":21,"wall":"#d3b88c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3722916,2.1653049],[41.3722793,2.1653009],[41.3722789,2.1653031],[41.3722912,2.1653072]],"top":3.16,"wall":"#534137","windows":"none","roofColor":"#534137"}
+  ]
+}

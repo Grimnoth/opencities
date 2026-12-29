@@ -1,0 +1,16 @@
+{
+  "id": "w249404735",
+  "name": "24 Carrer del Comte d'Urgell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 9 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3802492,2.1618085],[41.3803076,2.1617366],[41.3801234,2.1614912],[41.380065,2.161569]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3801382,2.1615109],[41.3800799,2.1615883],[41.3802273,2.16178],[41.3802829,2.1617038]],"base":4,"top":26.5,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3800799,2.1615883],[41.3801382,2.1615109],[41.3801219,2.1614932],[41.380065,2.161569]],"base":4,"top":23.69,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

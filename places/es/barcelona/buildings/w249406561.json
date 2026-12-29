@@ -1,0 +1,15 @@
+{
+  "id": "w249406561",
+  "name": "43 Ronda de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3828947,2.1634907],[41.3829307,2.1629998],[41.3828857,2.1629819],[41.382769,2.1630417],[41.3827375,2.1634668]],"top":4,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3829162,2.1631979],[41.3827589,2.1631778],[41.3827379,2.1634619],[41.3828953,2.1634827]],"base":4,"top":26,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

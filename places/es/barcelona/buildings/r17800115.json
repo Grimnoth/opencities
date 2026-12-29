@@ -1,0 +1,19 @@
+{
+  "id": "r17800115",
+  "name": "Edifici a prop del carrer de Lleida",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n14211902601. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3732513,2.1553668],[41.3732424,2.1551094],[41.373193,2.1551393],[41.373193,2.1551872],[41.3731974,2.1552711],[41.3732109,2.1552711],[41.3732109,2.1553189],[41.3731974,2.1553189],[41.3732019,2.1555345],[41.3732783,2.1555285],[41.3732513,2.1553788]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3732285,2.1552379],[41.3732298,2.1552723],[41.3732109,2.1552723],[41.3732109,2.1553189],[41.3731975,2.1553208],[41.3731992,2.155404],[41.3732513,2.1553765],[41.3732424,2.1551098],[41.3731942,2.1551386],[41.373193,2.1551694],[41.3731957,2.1552376]],"base":4,"top":24.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3732311,2.1551147],[41.3731954,2.1551364],[41.3731961,2.1551385],[41.3732318,2.1551168]],"top":3.23,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3732054,2.1551291],[41.3731964,2.1551345],[41.3731969,2.1551359],[41.3732058,2.1551305]],"top":2.85,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3732295,2.1551148],[41.3732068,2.1551285],[41.3732073,2.1551297],[41.3732299,2.155116]],"base":0.31,"top":2.85,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

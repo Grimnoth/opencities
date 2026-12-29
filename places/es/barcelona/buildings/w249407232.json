@@ -1,0 +1,17 @@
+{
+  "id": "w249407232",
+  "name": "51 Ronda de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3832136,2.1635267],[41.3833214,2.1635446],[41.3833439,2.1632692],[41.3832361,2.1632513]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3832168,2.1634871],[41.3833248,2.1635028],[41.3833402,2.1633142],[41.3832322,2.163299]],"base":4,"top":25.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3833248,2.1635028],[41.3832168,2.1634871],[41.3832138,2.1635245],[41.3833219,2.1635389]],"base":4,"top":21.92,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3832383,2.1632998],[41.3833312,2.163313],[41.3833326,2.1633],[41.383239,2.1632871]],"base":4,"top":7.58,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

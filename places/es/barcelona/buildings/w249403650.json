@@ -1,0 +1,17 @@
+{
+  "id": "w249403650",
+  "name": "169 Carrer de Tamarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3790859,2.1613715],[41.3792521,2.1611619],[41.3791847,2.1610721],[41.3791533,2.1610482],[41.378996,2.1612577]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.379036,2.1612045],[41.3790702,2.1612509],[41.3790963,2.1612182],[41.3791183,2.1612471],[41.3790926,2.1612807],[41.3791241,2.1613232],[41.3791804,2.1612523],[41.3791358,2.1611933],[41.3791599,2.1611622],[41.3791138,2.1611008]],"base":4,"top":22.5,"wall":"#cfae8c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3790859,2.1613715],[41.3791241,2.1613232],[41.379036,2.1612045],[41.3789976,2.1612557]],"base":4,"top":18.8,"wall":"#cfae8c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3791358,2.1611933],[41.3791804,2.1612523],[41.3792045,2.1612219],[41.3791599,2.1611622]],"base":4,"top":18.8,"wall":"#cfae8c","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

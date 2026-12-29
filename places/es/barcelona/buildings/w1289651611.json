@@ -1,0 +1,19 @@
+{
+  "id": "w1289651611",
+  "name": "Edifici a prop del passeig de l'Exposició",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 9 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3712706,2.1590067],[41.3711673,2.158863],[41.3710101,2.1590307],[41.3711134,2.1591803],[41.3712391,2.1590367]],"top":4,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3711163,2.1589174],[41.3711241,2.1589279],[41.3711041,2.1589531],[41.3711298,2.1589898],[41.3711186,2.1590036],[41.3710887,2.158964],[41.3710641,2.1589952],[41.3711537,2.1591208],[41.3711751,2.159093],[41.3711571,2.15907],[41.3711776,2.1590437],[41.3711938,2.159066],[41.371207,2.1590488],[41.3712168,2.1590621],[41.3712385,2.1590374],[41.3711361,2.1588962]],"base":4,"top":31,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3711537,2.1591208],[41.3710551,2.1589827],[41.3710275,2.1590121],[41.3710526,2.1590482],[41.371037,2.1590697],[41.371089,2.1591451],[41.3711068,2.1591216],[41.3711327,2.1591582],[41.3711815,2.1591025],[41.3711751,2.159093]],"base":4,"top":27.63,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3711678,2.1588638],[41.3711623,2.1588683],[41.3711361,2.1588962],[41.3712385,2.1590374],[41.3712699,2.1590058]],"base":4,"top":27.63,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3711068,2.1591216],[41.371089,2.1591451],[41.3711151,2.1591783],[41.3711327,2.1591582]],"base":4,"top":24.25,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3710112,2.1590323],[41.371037,2.1590697],[41.3710526,2.1590482],[41.3710275,2.1590121]],"base":4,"top":24.25,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

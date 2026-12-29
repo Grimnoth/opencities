@@ -1,0 +1,22 @@
+{
+  "id": "w249407479",
+  "name": "Casa Granell Manresa",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Six floors facing Gran Via and one set back above the rear of the house. The back half of the plot is low in the survey. Estimated pale plaster, cornices and entrance. No ornamental facade is reproduced. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3844308,2.1630298],[41.3845207,2.1631495],[41.384889,2.1626706],[41.3848036,2.1625508]],"top":4.06,"wall":"#c5ad8f","windows":"separate","roofColor":"#af8d79"},
+    {"outline":[[41.3848022,2.1625533],[41.3846367,2.1627697],[41.3847228,2.1628857],[41.3848883,2.1626694]],"base":4.06,"top":21,"wall":"#dfcca9","windows":"separate","roofColor":"#b49a86"},
+    {"outline":[[41.3848017,2.1626366],[41.3847833,2.1626606],[41.3848065,2.1626917],[41.3847258,2.1627972],[41.3847537,2.1628349],[41.3848528,2.1627054]],"base":21,"top":24.4,"wall":"#cfb793","windows":"separate","roofColor":"#b2907b"},
+    {"outline":[[41.3848036,2.1625501],[41.3848007,2.1625539],[41.3848874,2.1626708],[41.3848903,2.1626671]],"top":4.03,"wall":"#baa486","windows":"none","roofColor":"#baa486"},
+    {"outline":[[41.3848376,2.1625935],[41.3848358,2.1625959],[41.3848537,2.1626201],[41.3848555,2.1626177]],"top":3.55,"wall":"#464445","windows":"none","roofColor":"#464445"},
+    {"outline":[[41.3848042,2.162549],[41.3847996,2.162555],[41.3848866,2.1626724],[41.3848913,2.1626663]],"base":3.91,"top":4.27,"wall":"#dfd5c2","windows":"none","roofColor":"#dfd5c2"},
+    {"outline":[[41.3848038,2.1625489],[41.3847988,2.1625554],[41.3848862,2.1626733],[41.3848912,2.1626667]],"base":20.33,"top":21.04,"wall":"#dfd5c2","windows":"none","roofColor":"#dfd5c2"},
+    {"outline":[[41.3848118,2.1625589],[41.3848098,2.1625615],[41.38483,2.1625888],[41.3848321,2.1625861]],"base":0.41,"top":3.28,"wall":"#4f6269","windows":"none","roofColor":"#4f6269"},
+    {"outline":[[41.3848625,2.1626272],[41.3848605,2.1626299],[41.3848807,2.1626572],[41.3848827,2.1626545]],"base":0.41,"top":3.28,"wall":"#4f6269","windows":"none","roofColor":"#4f6269"}
+  ]
+}

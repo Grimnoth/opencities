@@ -1,0 +1,19 @@
+{
+  "id": "w123195441",
+  "name": "25 Carrer del Marquès de Campo Sagrado",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n6402068964. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3765931,2.1647779],[41.3767188,2.1646102],[41.3766335,2.1644965],[41.3765032,2.1646641]],"top":24,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3765319,2.1647023],[41.3765671,2.1647469],[41.3765683,2.1647452],[41.3765331,2.1647006]],"top":3.81,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3765566,2.1647352],[41.3765654,2.1647464],[41.3765662,2.1647452],[41.3765574,2.1647341]],"top":3.43,"wall":"#654f40","windows":"none","roofColor":"#654f40"},
+    {"outline":[[41.3765325,2.1647043],[41.3765436,2.1647183],[41.3765443,2.1647173],[41.3765332,2.1647034]],"base":0.31,"top":3.43,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3765446,2.1647196],[41.3765557,2.1647336],[41.3765563,2.1647326],[41.3765453,2.1647187]],"base":0.31,"top":3.43,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

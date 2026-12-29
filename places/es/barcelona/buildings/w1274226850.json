@@ -1,0 +1,19 @@
+{
+  "id": "w1274226850",
+  "name": "Edifici del Poble-sec",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3740419,2.1680825],[41.37397,2.1680466],[41.373961,2.1680645],[41.3739386,2.1681543],[41.3741946,2.168298],[41.3742485,2.168322],[41.3742844,2.1682142],[41.3740868,2.1681064]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3740909,2.1682398],[41.3741949,2.1682981],[41.3742168,2.1682197],[41.3742311,2.168227],[41.3742429,2.1681916],[41.374222,2.1681802],[41.3742132,2.1681997],[41.3742053,2.1682084],[41.3741782,2.1681937],[41.3741873,2.1681613],[41.3741232,2.1681263]],"base":4,"top":28,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3740881,2.1681072],[41.3740545,2.1682194],[41.3740909,2.1682398],[41.3741232,2.1681263]],"base":4,"top":24.57,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3742311,2.168227],[41.3742168,2.1682197],[41.3741949,2.1682981],[41.3742091,2.1683045],[41.3742188,2.1682718],[41.3742578,2.1682939],[41.3742757,2.1682404],[41.3742339,2.1682188]],"base":4,"top":24.57,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3742188,2.1682718],[41.3742091,2.1683045],[41.3742485,2.168322],[41.3742578,2.1682939]],"base":4,"top":21.14,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3742339,2.1682188],[41.3742757,2.1682404],[41.3742821,2.1682129],[41.3742429,2.1681916]],"base":4,"top":21.14,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

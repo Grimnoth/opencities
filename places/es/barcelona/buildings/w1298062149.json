@@ -1,0 +1,24 @@
+{
+  "id": "w1298062149",
+  "name": "Edifici a prop del carrer de la Concòrdia",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n6223029485, n8712483217. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746392,2.1612278],[41.3746752,2.1612577],[41.3748144,2.1612457],[41.3748144,2.1610063],[41.374765,2.1610123],[41.3746572,2.1611978]],"top":7.4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3747583,2.1611484],[41.3747582,2.1611764],[41.3747236,2.1611807],[41.3746873,2.161146],[41.3746572,2.1611979],[41.3746816,2.1612197],[41.3747046,2.161218],[41.3747053,2.1612452],[41.3747421,2.1612421],[41.3747419,2.1612153],[41.3747883,2.1612119],[41.3747885,2.1610094],[41.3747653,2.1610122],[41.3747173,2.1610944],[41.3747537,2.1611279]],"base":7.4,"top":34.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3747885,2.1610094],[41.3747883,2.1612119],[41.3747419,2.1612153],[41.3747421,2.1612421],[41.3747053,2.1612452],[41.3747046,2.161218],[41.3746816,2.1612197],[41.3746572,2.1611979],[41.3746401,2.1612263],[41.3746745,2.1612572],[41.374813,2.1612459],[41.3748144,2.1610087],[41.374813,2.1610064]],"base":7.4,"top":31.11,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3748154,2.1611546],[41.3748154,2.161092],[41.3748137,2.161092],[41.3748137,2.1611546]],"top":3.14,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3748163,2.1611526],[41.3748163,2.1611369],[41.3748151,2.1611369],[41.3748151,2.1611526]],"top":2.83,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3748161,2.1611349],[41.3748161,2.1611154],[41.3748151,2.1611154],[41.3748151,2.1611349]],"base":0.46,"top":2.83,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3748161,2.1611135],[41.3748161,2.1610941],[41.3748151,2.1610941],[41.3748151,2.1611135]],"base":0.46,"top":2.83,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3748154,2.161088],[41.3748154,2.161031],[41.3748137,2.161031],[41.3748137,2.161088]],"top":3.31,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3748163,2.1610859],[41.3748163,2.1610717],[41.3748151,2.1610717],[41.3748151,2.1610859]],"top":3,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3748161,2.1610697],[41.3748161,2.161033],[41.3748151,2.161033],[41.3748151,2.1610697]],"base":0.46,"top":3,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

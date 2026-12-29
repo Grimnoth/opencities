@@ -1,0 +1,164 @@
+{
+  "id": "es/granada",
+  "name": "Granada",
+  "region": "Andalusia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "格拉纳达",
+      "region": "安达鲁西亚"
+    },
+    "es": {
+      "name": "Granada",
+      "region": "Andalucía"
+    },
+    "fr": {
+      "name": "Grenade",
+      "region": "Andalousie"
+    },
+    "ja": {
+      "name": "グラナダ",
+      "region": "アンダルシア州"
+    },
+    "de": {
+      "name": "Granada",
+      "region": "Andalusien"
+    },
+    "pt": {
+      "name": "Granada",
+      "region": "Andaluzia"
+    },
+    "it": {
+      "name": "Granada",
+      "region": "Andalusia"
+    },
+    "ko": {
+      "name": "그라나다",
+      "region": "안달루시아"
+    },
+    "hi": {
+      "name": "ग्रनाड",
+      "region": "Andalucía"
+    },
+    "pl": {
+      "name": "Grenada",
+      "region": "Andaluzja"
+    },
+    "ru": {
+      "name": "Гранада",
+      "region": "Андалусия"
+    },
+    "he": {
+      "name": "גרנדה",
+      "region": "אנדלוסיה"
+    },
+    "fi": {
+      "name": "Granada",
+      "region": "Andalucia"
+    },
+    "ar": {
+      "name": "غرناطة",
+      "region": "أندلوسيا"
+    },
+    "id": {
+      "name": "Granada",
+      "region": "Andalucía"
+    },
+    "tr": {
+      "name": "Gırnata",
+      "region": "Andalucía"
+    },
+    "vi": {
+      "name": "Granada",
+      "region": "Andalucía"
+    },
+    "ne": {
+      "name": "Granada",
+      "region": "Andalucía"
+    },
+    "th": {
+      "name": "Granada",
+      "region": "Andalucía"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.1765,
+    -3.5965
+  ],
+  "reach": 3000,
+  "population": 235294,
+  "populationSource": "https://www.openstreetmap.org/relation/344685",
+  "qualifies": "Granada has about 235,294 people.",
+  "osm": "relation/344685",
+  "wikidata": "Q8810",
+  "style": "granada",
+  "maintainers": [
+    "ajcontreras"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 21266,
+    "drawn": 23636,
+    "recorded": 33,
+    "floors": 20910,
+    "guessed": 2693,
+    "sections": 63453,
+    "bridges": 177,
+    "trees": 51798,
+    "mappedTrees": 6668
+  },
+  "relief": 310,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      37.1768,
+      -3.5899
+    ],
+    "facing": 152,
+    "distance": 620,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      37.18105,
+      -3.59268
+    ],
+    "facing": 148,
+    "rise": 0
+  },
+  "landmarks": [
+    {"id":"w196481141","name":"Alhambra","wikidata":"Q47476","also":["w26935518","r2640220"],"names":{"zh":"阿尔罕布拉宫","es":"Alhambra","fr":"Alhambra","ja":"アルハンブラ宮殿","de":"Alhambra","pt":"Alhambra","it":"Alhambra","ko":"알람브라 궁전","hi":"अल हम्रा","pl":"Alhambra","ru":"Альгамбра","he":"אלהמברה","fi":"Alhambra","ar":"قصر الحمراء","id":"Alhambra","tr":"Elhamra Sarayı","vi":"Pháo đài Alhambra","th":"อาลัมบรา"}},
+    {"id":"w124069145","name":"Catedral de Granada","wikidata":"Q5419362","names":{"zh":"格拉纳达主教座堂","es":"Catedral de Granada","fr":"Iglesia Catedral de la Anunciación","ja":"グラナダ大聖堂","de":"Iglesia Catedral de la Anunciación","pt":"Catedral de Granada","it":"Cattedrale di Granada","hi":"ग्रानादा गिरजाघर","pl":"Katedra w Grenadzie","ru":"Гранадский собор","he":"קתדרלה גרנדה","ar":"كاتدرائية غرناطة","id":"Katedral Granada","tr":"Granada Katedrali","vi":"Nhà thờ chính tòa Granada"}},
+    {"id":"r14361006","name":"Generalife","wikidata":"Q72624765","names":{"es":"Generalife"}},
+    {"id":"w100271171","name":"Iglesia de San Nicolás","wikidata":"Q2216874","names":{"es":"Iglesia de San Nicolás","fr":"Église Saint-Nicolas de Grenade","de":"Iglesia de San Nicolás","hi":"इग्लेसिया दे सैन निकोलास"}},
+    {"id":"r5429567","name":"Monasterio de la Cartuja","wikidata":"Q2961287","names":{"zh":"加尔都西会修道院","es":"Monasterio de la Cartuja","fr":"Chartreuse de Grenade","de":"Cartuja von Granada","pt":"Cartuja de Granada","it":"Certosa di Granada"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "EUBUCCO v0.1 (from Dirección General del Catastro)",
+      "license": "ODbL-1.0",
+      "url": "https://eubucco.com/",
+      "used": "Building outlines and floor counts that OpenStreetMap doesn't have"
+    }
+  ]
+}

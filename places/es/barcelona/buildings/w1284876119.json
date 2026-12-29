@@ -1,0 +1,19 @@
+{
+  "id": "w1284876119",
+  "name": "Edifici a prop del carrer de Murillo",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3731076,2.1618803],[41.3730941,2.1619462],[41.3733277,2.16203],[41.3733322,2.1619581],[41.3731301,2.1618923],[41.3731301,2.1618863]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3731865,2.1619679],[41.3732226,2.1619798],[41.3732211,2.1619917],[41.3732469,2.162001],[41.373263,2.1619356],[41.3732107,2.1619186],[41.3732034,2.1619559],[41.3731905,2.1619506]],"base":4,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3731281,2.1618858],[41.3731139,2.1619533],[41.3731452,2.1619645],[41.3731582,2.1619015],[41.3731301,2.1618894]],"base":4,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.373263,2.1619356],[41.3732469,2.162001],[41.373269,2.1620089],[41.3732831,2.1619422]],"base":4,"top":17.67,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3731783,2.1619455],[41.3731844,2.16191],[41.3731582,2.1619015],[41.3731496,2.1619427],[41.3731653,2.1619495],[41.3731632,2.1619603],[41.3731789,2.1619653],[41.3731833,2.1619476]],"base":4,"top":21.08,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3730944,2.1619463],[41.3731139,2.1619533],[41.3731281,2.1618858],[41.3731083,2.1618805]],"base":4,"top":17.67,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "ar/rosario",
+  "name": "Rosario",
+  "region": "Santa Fe",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "罗萨里奥",
+      "region": "圣菲省"
+    },
+    "es": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "fr": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "ja": {
+      "name": "ロサリオ",
+      "region": "サンタフェ州"
+    },
+    "de": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "pt": {
+      "name": "Rosário",
+      "region": "Santa Fe"
+    },
+    "it": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "ko": {
+      "name": "로사리오",
+      "region": "Santa Fe"
+    },
+    "hi": {
+      "name": "रोसारियो",
+      "region": "Santa Fe"
+    },
+    "pl": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "ru": {
+      "name": "Росарио",
+      "region": "Санта-Фе"
+    },
+    "he": {
+      "name": "רוסאריו",
+      "region": "סנטה פה"
+    },
+    "fi": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "ar": {
+      "name": "روساريو",
+      "region": "سانتا في"
+    },
+    "id": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "tr": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "vi": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "ne": {
+      "name": "Rosario",
+      "region": "Santa Fe"
+    },
+    "th": {
+      "name": "โรซาริโอ",
+      "region": "Santa Fe"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -32.9475,
+    -60.6315
+  ],
+  "reach": 12000,
+  "population": 1348725,
+  "populationSource": "https://www.argentina.gob.ar/pais/poblacion/centros",
+  "qualifies": "The wider Rosario area has about 1,348,725 people.",
+  "osm": "relation/3594027",
+  "wikidata": "Q52535",
+  "style": "rosario",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 34000,
+  "counts": {
+    "mapped": 36092,
+    "drawn": 34000,
+    "recorded": 30061,
+    "floors": 2681,
+    "guessed": 1258,
+    "sections": 1306,
+    "bridges": 600,
+    "trees": 66912,
+    "mappedTrees": 6912,
+    "joined": 323135,
+    "blocks": 85990,
+    "canopy": 1274425
+  },
+  "relief": 32,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -32.94775,
+      -60.63
+    ],
+    "facing": 285,
+    "distance": 330,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      -32.94805,
+      -60.62865
+    ],
+    "facing": 285
+  },
+  "landmarks": [
+    {"id":"w318264532","name":"National Flag Memorial","wikidata":"Q798629","names":{"zh":"国旗历史纪念碑","es":"Monumento histórico nacional a la Bandera","fr":"Monument national au drapeau","ja":"国旗記念碑","pt":"Monumento Nacional a la Bandera","it":"Monumento nazionale alla Bandiera","hi":"राष्ट्रीय ध्वज स्मारक","he":"האנדרטה הלאומית לדגל ארגנטינה","ar":"النصب التذكاري الوطني للعلم","id":"Monumen Bendera Nasional"}},
+    {"id":"w185914322","name":"Rosario Cathedral","wikidata":"Q2942275","names":{"zh":"罗萨里奥玫瑰圣母圣殿主教座堂","es":"Basílica catedral de Nuestra Señora del Rosario","fr":"Cathédrale Notre-Dame-du-Rosaire de Rosario","de":"Kathedrale von Rosario","it":"Cattedrale di Nostra Signora del Rosario","he":"בזיליקה קתדרלית גבירתנו של הרוסאריו","id":"Katedral Rosario"}},
+    {"id":"r5623942","name":"Palacio de los Leones","wikidata":"Q959586","names":{"es":"Palacio de los Leones","pt":"Palacio de los Leones","id":"Palacio de los Leones"}},
+    {"id":"w187199201","name":"MACRO Museum","wikidata":"Q6033866","names":{"es":"Museo de Arte Contemporáneo de Rosario","fr":"Musée d'art contemporain de Rosario","ru":"Музей современного искусства"}},
+    {"id":"w368369459","name":"Rosario-Victoria Bridge","wikidata":"Q2385650","shape":[{"ends":[[-32.869637,-60.682417],[-32.870498,-60.688772]],"width":24,"low":57,"high":63},{"ends":[[-32.869696,-60.683754],[-32.869936,-60.683722]],"width":8,"low":0,"high":128},{"ends":[[-32.870199,-60.687467],[-32.870439,-60.687435]],"width":8,"low":0,"high":128}],"names":{"zh":"罗萨里奥－维多利亚大桥","es":"Puente Rosario-Victoria","fr":"Pont Rosario-Victoria","de":"Rosario-Victoria-Brücke","pt":"Ponte Rosário-Victoria","it":"Ponte Rosario-Victoria","hi":"रोसारियो-बिक्तोरिया सेतु","ru":"Мост Росарио-Виктория","he":"גשר רוסאריו-ויקטוריה","ar":"جسر روساريو فكتوريا"}}
+  ],
+  "private": [
+    "w534181547"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    }
+  ]
+}

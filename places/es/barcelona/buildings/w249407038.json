@@ -1,0 +1,21 @@
+{
+  "id": "w249407038",
+  "name": "49 Ronda de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Ground-floor glazing near n9282796409. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3831867,2.1631016],[41.3830879,2.1630836],[41.3830519,2.1635087],[41.3832136,2.1635267],[41.3832361,2.1632333]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.383074,2.163248],[41.3830599,2.1634142],[41.3831005,2.1634195],[41.3830992,2.1634372],[41.3831825,2.1634484],[41.383184,2.1634306],[41.3832206,2.1634353],[41.3832334,2.1632689]],"base":4,"top":23,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3832206,2.1634353],[41.383184,2.1634306],[41.3831825,2.1634484],[41.3830992,2.1634372],[41.3831005,2.1634195],[41.3830599,2.1634142],[41.3830524,2.1635035],[41.3832108,2.1635263]],"base":4,"top":19.83,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3830578,2.1635107],[41.3831006,2.1635155],[41.3831007,2.1635132],[41.3830579,2.1635084]],"top":3.81,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3830592,2.163512],[41.3830699,2.1635132],[41.38307,2.1635117],[41.3830593,2.1635105]],"top":3.5,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3830715,2.1635131],[41.383099,2.1635162],[41.3830991,2.1635149],[41.3830716,2.1635118]],"base":0.46,"top":3.5,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

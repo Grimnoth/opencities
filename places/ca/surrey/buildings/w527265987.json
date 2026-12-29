@@ -1,0 +1,12 @@
+{
+ "id": "w527265987",
+ "name": "SkyBridge",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 123,
+   "source": "https://en.wikipedia.org/wiki/SkyBridge_(TransLink)",
+   "checked": "2026-12-28"
+  }
+ }
+}

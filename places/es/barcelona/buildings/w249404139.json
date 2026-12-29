@@ -1,0 +1,22 @@
+{
+  "id": "w249404139",
+  "name": "Splendid Hotel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The mapped theatre entrance is near the north end of the long wall on Muntaner. The address of the building differs from the theatre door. Plain canopy on the street. Lower rear wing and roof setback estimated from the open survey. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3843365,2.1631375],[41.3841434,2.1628741],[41.3838694,2.1632333],[41.3839682,2.163365],[41.3841479,2.1631255],[41.3842422,2.1632573]],"top":4.59,"wall":"#af987b","windows":"separate","roofColor":"#ab7e60"},
+    {"outline":[[41.3838728,2.1632324],[41.3839675,2.1633601],[41.384149,2.1631228],[41.3842005,2.1631923],[41.384288,2.1630779],[41.3841423,2.1628796]],"base":4.59,"top":21.35,"wall":"#d2b798","windows":"separate","roofColor":"#b29b86"},
+    {"outline":[[41.3839557,2.1631943],[41.3840183,2.1632788],[41.3842266,2.1630065],[41.3841639,2.162922]],"base":21.35,"top":24.5,"wall":"#caa688","windows":"separate","roofColor":"#ab7e60"},
+    {"outline":[[41.3841348,2.1628823],[41.3840843,2.1629485],[41.3840871,2.1629524],[41.3841376,2.1628861]],"top":4.62,"wall":"#8e775c","windows":"none","roofColor":"#8e775c"},
+    {"outline":[[41.3841317,2.1628847],[41.3841177,2.162903],[41.3841189,2.1629046],[41.3841329,2.1628862]],"top":4.11,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3841159,2.1629054],[41.3841019,2.1629238],[41.384103,2.1629253],[41.3841171,2.1629069]],"top":4.11,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3841001,2.1629261],[41.3840861,2.1629445],[41.3840872,2.162946],[41.3841012,2.1629276]],"top":4.11,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3841301,2.1628733],[41.3840776,2.1629422],[41.3840864,2.1629541],[41.384139,2.1628852]],"base":4.32,"top":4.7,"wall":"#8e4f40","windows":"none","roofColor":"#8e4f40"}
+  ]
+}

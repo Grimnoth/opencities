@@ -1,4 +1,4 @@
-{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-28","timeZone":"America/Argentina/Tucuman","raised":{},"buried":["w601880895","w601880897","w718488698","w718488706","w1168425305","w1225208449"],"shops":[
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","timeZone":"America/Argentina/Tucuman","raised":{},"buried":["w601880895","w601880897","w718488698","w718488706","w1168425305","w1225208449"],"shops":[
 {"id":"n1015210424","name":"Super Vea","kind":"supermarket","at":[-26.83687,-65.19442]},
 {"id":"n1015238587","name":"Tienda San Juan","kind":"clothes","at":[-26.82593,-65.20555],"address":"354 Muñecas"},
 {"id":"n10245808943","name":"RefiShop","kind":"convenience","at":[-26.83687,-65.19854],"hours":"Mo-Th 07:00-24:00; Fr-Su 07:00-01:00"},

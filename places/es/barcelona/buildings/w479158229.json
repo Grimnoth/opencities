@@ -1,0 +1,20 @@
+{
+  "id": "w479158229",
+  "name": "Edifici al carrer del Parlament",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n4423998761, n5424673421. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3772893,2.1638559],[41.377168,2.1640116],[41.3772309,2.1640954],[41.3773521,2.1639337]],"top":15.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3773505,2.1639299],[41.3773225,2.1638952],[41.3773213,2.1638969],[41.3773493,2.1639316]],"top":3.06,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.37735,2.1639277],[41.377343,2.163919],[41.3773422,2.1639201],[41.3773492,2.1639288]],"top":2.69,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3773417,2.1639178],[41.3773241,2.1638959],[41.3773234,2.1638969],[41.3773411,2.1639188]],"base":0.31,"top":2.69,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3773203,2.1638924],[41.3772923,2.1638578],[41.3772911,2.1638595],[41.3773191,2.1638941]],"top":3.06,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.377301,2.163867],[41.377294,2.1638583],[41.3772932,2.1638594],[41.3773002,2.1638681]],"top":2.83,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3773196,2.1638904],[41.3773019,2.1638686],[41.3773013,2.1638695],[41.3773189,2.1638914]],"base":0.14,"top":2.83,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

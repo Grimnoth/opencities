@@ -1,0 +1,19 @@
+{
+  "id": "w123197070",
+  "name": "55,57 Ronda de Sant Pau",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n4568296892. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3770557,2.1641612],[41.3773791,2.1645923],[41.3774914,2.1644426],[41.3773611,2.164263],[41.377168,2.1640116]],"top":21.5,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3774257,2.164532],[41.3774616,2.1644842],[41.3774604,2.1644825],[41.3774245,2.1645304]],"top":3.64,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3774274,2.1645314],[41.3774364,2.1645194],[41.3774356,2.1645184],[41.3774266,2.1645303]],"top":3.26,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.3774373,2.1645178],[41.3774487,2.1645027],[41.377448,2.1645018],[41.3774366,2.1645169]],"base":0.31,"top":3.26,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3774497,2.1645013],[41.377461,2.1644862],[41.3774603,2.1644853],[41.377449,2.1645004]],"base":0.31,"top":3.26,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

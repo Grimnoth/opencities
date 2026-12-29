@@ -1,0 +1,23 @@
+{
+  "id": "w217141698",
+  "name": "Teatre Mercat de les Flors",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json"
+  ],
+  "notes": "The large rectangular hall is set apart from the smaller mapped wings by a shallow tiled ridge. The map gives 7.4 m. Estimated roof pitch, wall finish and dark entrance bays on the theatre square. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3712481,2.1568934],[41.3713514,2.1568216],[41.3714233,2.1567737],[41.3713874,2.1566719],[41.37132,2.1564923],[41.3712975,2.1564265],[41.3712212,2.1562229],[41.3712122,2.156199],[41.3709517,2.1563726],[41.3711313,2.1568396],[41.3711718,2.1569353]],"top":7.4,"wall":"#c89772","windows":"none","roofColor":"#aa6550","roof":"gable","roofHeight":2.13},
+    {"outline":[[41.3713739,2.1568934],[41.3714278,2.1568874],[41.3714233,2.1567737],[41.3713514,2.1568216]],"top":7.5,"wall":"#c88665","windows":"separate","roofColor":"#aa6550"},
+    {"outline":[[41.371329,2.1571568],[41.3713829,2.1571628],[41.3713829,2.157091],[41.3713065,2.157091],[41.3713065,2.1571568]],"top":7.5,"wall":"#c88665","windows":"separate","roofColor":"#aa6550"},
+    {"outline":[[41.3712301,2.157097],[41.3712706,2.157067],[41.3712751,2.157073],[41.3712391,2.1569772],[41.3711942,2.1570072]],"top":7.5,"wall":"#c88665","windows":"separate","roofColor":"#aa6550"},
+    {"outline":[[41.3714278,2.1570371],[41.3713963,2.1570371],[41.3714008,2.157085],[41.3714278,2.157085]],"top":7.5,"wall":"#c88665","windows":"separate","roofColor":"#aa6550"},
+    {"outline":[[41.3712514,2.1568957],[41.3713489,2.156828],[41.3713469,2.1568231],[41.3712495,2.1568908]],"top":4.13,"wall":"#c4a07a","windows":"none","roofColor":"#c4a07a"},
+    {"outline":[[41.3712579,2.1568932],[41.3712815,2.1568768],[41.3712801,2.1568731],[41.3712564,2.1568895]],"top":3.82,"wall":"#554641","windows":"none","roofColor":"#554641"},
+    {"outline":[[41.3712887,2.1568718],[41.3713123,2.1568554],[41.3713109,2.1568517],[41.3712872,2.1568681]],"top":3.82,"wall":"#554641","windows":"none","roofColor":"#554641"},
+    {"outline":[[41.3713195,2.1568504],[41.3713431,2.156834],[41.3713417,2.1568303],[41.371318,2.1568467]],"top":3.82,"wall":"#554641","windows":"none","roofColor":"#554641"},
+    {"outline":[[41.3712519,2.1568984],[41.3713509,2.1568295],[41.3713478,2.1568217],[41.3712488,2.1568905]],"base":3.98,"top":4.41,"wall":"#dbc3a2","windows":"none","roofColor":"#dbc3a2"}
+  ]
+}

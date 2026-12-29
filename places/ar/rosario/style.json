@@ -1,0 +1,29 @@
+{
+  "about": "Rosario, on the high bank of the Paraná: pale apartment towers along the river and the avenues, a cream and gray center from around 1900, and low houses with flat gray roofs behind them.",
+  "walls": [
+    "#ddd3c0",
+    "#e8e3d8",
+    "#c9b79c",
+    "#d2cdc2",
+    "#b98a70",
+    "#ece8df",
+    "#bdb9b0"
+  ],
+  "roofs": [
+    "#a9a59c",
+    "#959189",
+    "#bab4a9"
+  ],
+  "ground": "#a59d88",
+  "road": "#646467",
+  "green": "#5f7f45",
+  "tiles": [
+    "#a4634b",
+    "#94958f",
+    "#ae7050",
+    "#8b8d8c"
+  ],
+  "wild": "#5b7343",
+  "clear": 30000,
+  "glass": 0.25
+}

@@ -1,0 +1,15 @@
+{
+  "id": "w1127738944",
+  "name": "24I Carrer d'Entença",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 3 levels to 4 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.377141,2.1552112],[41.3770467,2.1550795],[41.3769524,2.1549597],[41.3767593,2.1552232],[41.3767727,2.1552411],[41.3767548,2.1552651],[41.3769838,2.1555704],[41.3770332,2.1555165],[41.3770467,2.1555285],[41.3770512,2.1555405],[41.3770737,2.1554626],[41.377159,2.1553429],[41.3772219,2.1553189],[41.377159,2.1552291]],"top":10.8,"wall":"#b58a6a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3769512,2.1549613],[41.3767593,2.1552232],[41.3767714,2.1552428],[41.3767555,2.1552661],[41.3769441,2.1555175],[41.3771604,2.1552312],[41.3771414,2.1552115],[41.3770476,2.1550807]],"base":10.8,"top":14,"wall":"#b58a6a","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

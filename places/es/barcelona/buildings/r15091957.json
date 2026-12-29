@@ -1,0 +1,15 @@
+{
+  "id": "r15091957",
+  "name": "Edifici a prop del carrer de Ricart",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3736241,2.1582344],[41.3736197,2.1581267],[41.3735568,2.1580189],[41.3735208,2.158001],[41.3734759,2.1581806],[41.3734984,2.1581866],[41.3734984,2.1582404],[41.3735927,2.1582404]],"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3734767,2.1581776],[41.3734984,2.158189],[41.3734993,2.1582404],[41.3735922,2.1582404],[41.3735908,2.1581741],[41.3735886,2.1581419],[41.373556,2.1580854],[41.3735399,2.1580543],[41.3735108,2.1580412]],"base":21,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

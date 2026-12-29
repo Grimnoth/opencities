@@ -1,0 +1,20 @@
+{
+  "id": "w1276469505",
+  "name": "Carrer de Salvà, 23 i 25",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Mapped entrance and footprint. Open floor data inform the setbacks. Heights, plaster and opening sizes are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3735882,2.1661069],[41.3734939,2.166047],[41.3734265,2.1662266],[41.3734175,2.1662386],[41.373413,2.1662685],[41.373431,2.1662805],[41.3734265,2.1662925],[41.3734714,2.1663284],[41.3734804,2.1663104],[41.3734939,2.1663224],[41.3735074,2.1663164],[41.3735568,2.1661967],[41.3735702,2.1661488]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3734255,2.1662245],[41.373518,2.1662879],[41.373531,2.1662549],[41.3735179,2.1662458],[41.3735414,2.1661864],[41.3735547,2.1661944],[41.3735716,2.1661504],[41.3734802,2.1660858]],"base":4,"top":24.4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3734958,2.1660461],[41.3734802,2.1660858],[41.3735716,2.1661504],[41.3735883,2.1661081]],"base":4,"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3734135,2.1662552],[41.3734977,2.1663149],[41.3735057,2.1663193],[41.373518,2.1662879],[41.3734255,2.1662245]],"base":4,"top":21,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3734184,2.1662588],[41.3734148,2.1662679],[41.3734308,2.1662784],[41.3734248,2.1662926],[41.3734735,2.1663269],[41.3734795,2.1663127],[41.3734949,2.1663226],[41.3734977,2.1663149]],"base":4,"top":17.6,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3735711,2.1660942],[41.3735578,2.1660858],[41.3735571,2.1660879],[41.3735703,2.1660963]],"top":3.16,"wall":"#384248","windows":"none","roofColor":"#384248"},
+    {"outline":[[41.3735562,2.1660847],[41.373543,2.1660763],[41.3735422,2.1660784],[41.3735554,2.1660868]],"top":3.16,"wall":"#384248","windows":"none","roofColor":"#384248"}
+  ]
+}

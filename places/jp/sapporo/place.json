@@ -1,0 +1,168 @@
+{
+  "id": "jp/sapporo",
+  "name": "Sapporo",
+  "region": "Hokkaido Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "札幌市",
+      "region": "北海道"
+    },
+    "es": {
+      "name": "Sapporo",
+      "region": "Prefectura de Hokkaido"
+    },
+    "fr": {
+      "name": "Sapporo",
+      "region": "Préfecture de Hokkaidō"
+    },
+    "ja": {
+      "name": "札幌市",
+      "region": "北海道"
+    },
+    "de": {
+      "name": "Sapporo",
+      "region": "Präfektur Hokkaido"
+    },
+    "pt": {
+      "name": "Sapporo",
+      "region": "Prefeitura de Hokkaido"
+    },
+    "it": {
+      "name": "Sapporo",
+      "region": "Prefettura di Hokkaidō"
+    },
+    "ko": {
+      "name": "삿포로시",
+      "region": "홋카이도"
+    },
+    "hi": {
+      "name": "साप्पोरो"
+    },
+    "pl": {
+      "name": "Sapporo",
+      "region": "Prefektura Hokkaido"
+    },
+    "ru": {
+      "name": "Саппоро",
+      "region": "Хоккайдо"
+    },
+    "he": {
+      "name": "סאפורו"
+    },
+    "fi": {
+      "name": "Sapporo"
+    },
+    "ar": {
+      "name": "سابورو",
+      "region": "محافظة هوكايدو"
+    },
+    "id": {
+      "name": "Sapporo",
+      "region": "Hokkaido"
+    },
+    "tr": {
+      "name": "Sapporo"
+    },
+    "vi": {
+      "name": "Sapporo"
+    },
+    "th": {
+      "name": "ซัปโปโระ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.0621,
+    141.3544
+  ],
+  "reach": 5000,
+  "population": 1973395,
+  "populationSource": "https://www.openstreetmap.org/relation/4085749",
+  "qualifies": "Sapporo has about 1,973,395 people.",
+  "osm": "relation/4085749",
+  "wikidata": "Q37951",
+  "style": "sapporo",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 151918,
+    "drawn": 44200,
+    "recorded": 42570,
+    "floors": 359,
+    "guessed": 1271,
+    "sections": 991,
+    "bridges": 517,
+    "trees": 64603,
+    "mappedTrees": 4603,
+    "joined": 107715,
+    "blocks": 56055,
+    "canopy": 311100
+  },
+  "relief": 310,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      43.0611,
+      141.356
+    ],
+    "facing": 76,
+    "distance": 430,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      43.060743,
+      141.355877
+    ],
+    "facing": 48,
+    "rise": -0.35
+  },
+  "landmarks": [
+    {"id":"w199758828","name":"Sapporo TV Tower","names":{"zh":"札幌电视塔","es":"Torre de televisión de Sapporo","fr":"Tour de télévision de Sapporo","ja":"さっぽろテレビ塔","de":"Fernsehturm Sapporo","pt":"Torre de Televisão de Sapporo","it":"Torre televisiva di Sapporo","ko":"삿포로 TV타워","pl":"Sapporo TV Tower","ru":"Телевизионная башня Саппоро","he":"מגדל הטלוויזיה של סאפורו","id":"Menara TV Sapporo","tr":"Sapporo Televizyon Kulesi","th":"ซัปโปะโระทีวีทาวเวอร์"}},
+    {"id":"w36331476","name":"Former Hokkaido Government Office","names":{"zh":"北海道厅旧本厅舍","fr":"Anciens bureaux du gouvernement de Hokkaidō","ja":"北海道庁旧本庁舎","it":"Vecchio Palazzo del Governo di Hokkaidō","ko":"홋카이도청 구 본청사","th":"ศาลาว่าการเก่าฮกไกโด"}},
+    {"id":"w263954220","name":"Hokkaido Shrine","wikidata":"Q710826","names":{"zh":"北海道神宫","es":"Santuario de Hokkaidō","fr":"Hokkaidō-jingū","ja":"北海道神宮","de":"Hokkaidō-jingū","ko":"홋카이도 신궁","ru":"Хоккайдо-дзингу","he":"מקדש הוקאידו","id":"Kuil Agung Hokkaido","th":"ศาลเจ้าฮกไกโด"}},
+    {"id":"w219728956","name":"Sapporo Beer Museum","names":{"zh":"札幌啤酒博物館","fr":"Musée de la bière de Sapporo","ja":"サッポロビール博物館","ko":"삿포로 맥주 박물관","ru":"Музей пива в Саппоро","id":"Museum Bir Sapporo","tr":"Sapporo Bira Müzesi","th":"พิพิธภัณฑ์เบียร์ซัปโปโระ"}},
+    {"id":"w481384876","name":"JR Tower","names":{"zh":"JR塔廣場","ja":"JRタワースクエア"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism (Japan), edited by OpenCities",
+      "license": "CC BY 4.0, also usable under the ODbL",
+      "url": "https://www.mlit.go.jp/plateau/",
+      "used": "Ground heights, shapes of some landmarks, and heights of buildings that the map has no height for"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    }
+  ]
+}

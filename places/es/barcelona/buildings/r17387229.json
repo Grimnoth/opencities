@@ -1,0 +1,21 @@
+{
+  "id": "r17387229",
+  "name": "Edifici a prop del carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n13277479914. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.372362,2.167424],[41.3722722,2.1673282],[41.3721464,2.1675916],[41.3722677,2.1676754],[41.3722767,2.1676515],[41.3722452,2.1676335],[41.3721868,2.1675736],[41.3721958,2.1675557],[41.3722587,2.1676215],[41.3722857,2.1676395],[41.3723396,2.1674838]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3722023,2.1675002],[41.3721943,2.1674913],[41.3721736,2.1675346],[41.3721976,2.1675575],[41.3722581,2.1676209],[41.3722838,2.1676382],[41.3723388,2.1674861],[41.372297,2.1674578],[41.3722723,2.1675256],[41.3722471,2.1675087],[41.3722586,2.1674784],[41.3722235,2.1674542]],"base":4,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.372241,2.1673936],[41.3722483,2.1673987],[41.3722235,2.1674542],[41.3722586,2.1674784],[41.3722651,2.1674599],[41.3722729,2.1674426],[41.3723388,2.1674861],[41.372362,2.167424],[41.3722717,2.1673293]],"base":4,"top":21.08,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3723307,2.1673888],[41.3722753,2.1673297],[41.3722742,2.1673315],[41.3723296,2.1673906]],"top":3.48,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3722873,2.167341],[41.372277,2.1673301],[41.3722763,2.1673313],[41.3722866,2.1673422]],"top":3.25,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3723299,2.1673868],[41.3723097,2.1673653],[41.3723091,2.1673663],[41.3723293,2.1673879]],"base":0.14,"top":3.25,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3723085,2.1673641],[41.3722883,2.1673425],[41.3722877,2.1673436],[41.3723079,2.1673651]],"base":0.14,"top":3.25,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

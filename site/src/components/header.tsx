@@ -5,8 +5,8 @@ import { Fragment } from "react";
 import { LanguagePicker } from "./language";
 import { useText } from "./text";
 import { addressIn } from "@/lib/language";
-import { LINKEDIN_PAGE, NAME, REPO, X_NAME, X_PAGE } from "@/lib/brand";
-import { LINKEDIN, X } from "@/lib/logos";
+import { DISCORD_PAGE, LINKEDIN_PAGE, NAME, REPO, X_NAME, X_PAGE } from "@/lib/brand";
+import { DISCORD, LINKEDIN, X } from "@/lib/logos";
 
 export const Header = ({ middle }: { middle?: React.ReactNode }) => {
   const { t, language } = useText();
@@ -29,11 +29,11 @@ export const Header = ({ middle }: { middle?: React.ReactNode }) => {
 };
 
 /** Our pages elsewhere. */
-const PAGES = [{ name: `X: ${X_NAME}`, href: X_PAGE, logo: X }, { name: `LinkedIn: ${NAME}`, href: LINKEDIN_PAGE, logo: LINKEDIN }];
+const PAGES = [{ name: `X: ${X_NAME}`, href: X_PAGE, logo: X }, { name: `LinkedIn: ${NAME}`, href: LINKEDIN_PAGE, logo: LINKEDIN }, { name: `Discord: ${NAME}`, href: DISCORD_PAGE, logo: DISCORD }];
 export const Footer = () => {
   const { t } = useText();
   return (
-  <footer className="flex items-center gap-x-4 text-base whitespace-nowrap text-muted max-sm:gap-x-2.5 max-sm:text-[15px] max-[389px]:gap-x-2 max-[389px]:text-[clamp(13px,3.6vw,14px)]">
+  <footer className="flex flex-wrap items-center gap-x-4 text-base whitespace-nowrap text-muted max-sm:gap-x-2.5 max-sm:text-[15px] max-[389px]:gap-x-2 max-[389px]:text-[clamp(13px,3.6vw,14px)]">
     {(["about", "contributors", "privacy"] as const).map((k) => <Link key={k} href={`/${k}`} className="py-2 hover:underline">{t(`footer.${k}`)}</Link>)}
     {/* Each logo can be tapped 44 px wide, so the row reaches a little into the page's margin. */}
     <div className="-ms-2 -me-3 flex">

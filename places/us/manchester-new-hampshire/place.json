@@ -1,0 +1,172 @@
+{
+  "id": "us/manchester-new-hampshire",
+  "name": "Manchester",
+  "region": "New Hampshire",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Manchester",
+      "region": "新罕布什尔州"
+    },
+    "es": {
+      "name": "Manchester",
+      "region": "Nuevo Hampshire"
+    },
+    "fr": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "ja": {
+      "name": "Manchester",
+      "region": "ニューハンプシャー州"
+    },
+    "de": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "pt": {
+      "name": "Manchester",
+      "region": "Nova Hampshire"
+    },
+    "it": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "ko": {
+      "name": "맨체스터",
+      "region": "뉴햄프셔"
+    },
+    "hi": {
+      "name": "Manchester",
+      "region": "नया हेम्पशायर"
+    },
+    "pl": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "ru": {
+      "name": "Манчестер",
+      "region": "Нью-Гэмпшир"
+    },
+    "he": {
+      "name": "Manchester",
+      "region": "ניו המפשייר"
+    },
+    "fi": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "ar": {
+      "name": "Manchester",
+      "region": "نيوهامشير"
+    },
+    "id": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "tr": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "vi": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "ne": {
+      "name": "Manchester",
+      "region": "New Hampshire"
+    },
+    "th": {
+      "name": "Manchester",
+      "region": "รัฐนิวแฮมป์เชียร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.9915,
+    -71.461
+  ],
+  "reach": 4500,
+  "population": 109497,
+  "populationSource": "https://www.openstreetmap.org/relation/305467",
+  "qualifies": "Manchester has about 109,497 people.",
+  "osm": "relation/305467",
+  "wikidata": "Q48370",
+  "style": "newengland",
+  "maintainers": [
+    "davemitchell"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "counts": {
+    "mapped": 34764,
+    "drawn": 26000,
+    "recorded": 0,
+    "floors": 2546,
+    "guessed": 23454,
+    "sections": 1488,
+    "bridges": 244,
+    "trees": 45216,
+    "mappedTrees": 23,
+    "canopy": 245908,
+    "measured": 25262,
+    "notMeasured": 549
+  },
+  "relief": 114,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      42.991,
+      -71.46312
+    ],
+    "facing": 285,
+    "distance": 112,
+    "rise": 0.6
+  },
+  "walk": {
+    "at": [
+      42.99108,
+      -71.4629
+    ],
+    "facing": 262
+  },
+  "landmarks": [
+    {"id":"w1018343017","name":"Manchester City Hall","names":{"fr":"Hôtel de ville de Manchester"}},
+    {"id":"w1021407142","name":"SEE Science Center"},
+    {"id":"w1014925046","name":"Currier Museum of Art","wikidata":"Q3007727","names":{"es":"Currier Museum of Art","fr":"Currier Museum of Art","ja":"キュリア美術館","de":"Currier Museum of Art","pt":"Currier Museum of Art","it":"Currier Museum of Art","pl":"Currier Museum of Art","tr":"Currier Museum of Art"}},
+    {"id":"w1046220602","name":"SNHU Arena","wikidata":"Q1568947","names":{"es":"SNHU Arena","fr":"SNHU Arena","ja":"SNHUアリーナ","de":"SNHU Arena","pt":"SNHU Arena","ko":"SNHU 아레나","fi":"SNHU Arena"}},
+    {"id":"w244606750","name":"Weston Observatory","wikidata":"Q7989459","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scans"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2019 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

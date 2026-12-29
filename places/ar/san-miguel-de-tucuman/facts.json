@@ -1,4 +1,5 @@
 {
+"w98348068":{"name":"Catedral de San Miguel de Tucumán","use":"church"},
 "w87483055":{"name":"Santa Cruz","use":"place_of_worship"},
 "w88411830":{"name":"Las Torres"},
 "w88966892":{"name":"Carrefour"},
@@ -18,7 +19,6 @@
 "w97329685":{"name":"Casino de Tucumán","use":"casino","website":"https://www.casinodetucuman.com/"},
 "w97329686":{"name":"EX- Legislatura de Tucumán","use":"parliament"},
 "w98347976":{"name":"Casa de Gobierno","use":"townhall"},
-"w98348068":{"name":"Catedral de San Miguel de Tucumán","use":"church"},
 "w98680898":{"name":"Mercado del Norte","use":"commercial"},
 "w98681296":{"name":"Argentine Mail","use":"office","website":"https://www.correoargentino.com.ar/"},
 "w98715290":{"name":"San Francisco","use":"church","wikidata":"Q5722000"},
@@ -239,5 +239,6 @@
 "r7300925":{"name":"Casa Historica de la Independencia","use":"house"},
 "r16770397":{"name":"Agronomia y Zootecnia","use":"university"},
 "r18114684":{"name":"Terminal de Omnibus de San Miguel de Tucumán","height":7.4,"use":"bus_station"},
-"w615748755":{"name":"Estadio Monumental José Fierro"}
+"w615748755":{"name":"Estadio Monumental José Fierro","use":"stadium","wikidata":"Q1369432"},
+"r1325228":{"name":"Estadio La Ciudadela","use":"stadium","wikidata":"Q5400316"}
 }

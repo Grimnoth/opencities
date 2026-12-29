@@ -1,0 +1,16 @@
+{
+  "id": "w1126913787",
+  "name": "Edifici a prop del carrer de Viladomat",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3754881,2.1622395],[41.3754522,2.1622874],[41.3756184,2.1625149],[41.3756543,2.162461],[41.3755286,2.1622934]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3755205,2.162301],[41.3755112,2.1622894],[41.3754908,2.1623164],[41.3755,2.1623297],[41.3754916,2.1623413],[41.3755592,2.1624338],[41.3755796,2.1624083],[41.3755884,2.1624211],[41.3755969,2.1624088],[41.3756042,2.162418],[41.3756133,2.1624064],[41.3755273,2.1622917]],"base":4,"top":24.5,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3756042,2.162418],[41.3755969,2.1624088],[41.3755884,2.1624211],[41.3755796,2.1624083],[41.3755592,2.1624338],[41.3755687,2.1624469],[41.3755766,2.1624378],[41.3755772,2.1624468],[41.3755865,2.1624601],[41.3755823,2.1624655],[41.3756165,2.1625124],[41.3756538,2.1624619],[41.3756133,2.1624064]],"base":4,"top":21.08,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

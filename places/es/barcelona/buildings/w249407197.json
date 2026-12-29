@@ -1,0 +1,16 @@
+{
+  "id": "w249407197",
+  "name": "50 Carrer de Villarroel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3827824,2.160665],[41.3828273,2.1605692],[41.3826387,2.1603238],[41.3825848,2.1604016]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3826832,2.1605327],[41.3827403,2.1604559],[41.3826407,2.1603264],[41.3825848,2.1604016]],"base":4,"top":21.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3826832,2.1605327],[41.3827026,2.1605586],[41.3827585,2.1604797],[41.3827403,2.1604559]],"base":4,"top":7.5,"wall":"#d8c3a8","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

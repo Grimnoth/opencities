@@ -1,0 +1,24 @@
+{
+  "about": "Beige, gray and white blocks on a wide grid of streets, with flat roofs and colored metal ones that shed the snow, and red brick from the 1800s.",
+  "walls": [
+    "#d9d2c5",
+    "#bdb8ae",
+    "#c9b096",
+    "#e8e5de",
+    "#a9826b",
+    "#cbc4b8",
+    "#a3a7a8"
+  ],
+  "roofs": [
+    "#a9aaa6",
+    "#8b9092",
+    "#7d5a50",
+    "#5f7484",
+    "#c3c3be"
+  ],
+  "ground": "#a5a397",
+  "road": "#5f6266",
+  "green": "#5b7c44",
+  "glass": 0.4,
+  "photo": 0.35
+}

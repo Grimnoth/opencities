@@ -1,0 +1,18 @@
+{
+  "id": "w123195514",
+  "name": "Edifici al carrer del Comte Borrell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n4668670695. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3771994,2.1626825],[41.3770737,2.1625149],[41.3769883,2.1626227],[41.3771096,2.1627903]],"top":25.5,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3771342,2.1627626],[41.377169,2.1627209],[41.3771678,2.1627192],[41.3771331,2.1627609]],"top":3.47,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3771597,2.1627335],[41.3771684,2.1627231],[41.3771676,2.162722],[41.377159,2.1627324]],"top":3.16,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3771358,2.1627619],[41.3771466,2.1627489],[41.3771459,2.1627479],[41.3771351,2.1627609]],"base":0.46,"top":3.16,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3771477,2.1627476],[41.3771585,2.1627347],[41.3771578,2.1627337],[41.377147,2.1627467]],"base":0.46,"top":3.16,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

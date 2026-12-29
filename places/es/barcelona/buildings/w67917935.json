@@ -1,0 +1,16 @@
+{
+  "id": "w67917935",
+  "name": "Pavelló Mies van der Rohe",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The open floor data indicate a single-storey pavilion. A simple low slab and glazing replace the old 25 m block. Roof, color and height are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.370498,2.149907],[41.3704217,2.1499549],[41.3704801,2.1501046],[41.3706148,2.1500148],[41.3706822,2.1499669],[41.3706238,2.1498232]],"top":0.57,"wall":"#c5b495","windows":"none","roofColor":"#c8bcaa"},
+    {"outline":[[41.370498,2.149907],[41.3704217,2.1499549],[41.3704801,2.1501046],[41.3706148,2.1500148],[41.3706822,2.1499669],[41.3706238,2.1498232]],"base":0.57,"top":3.85,"wall":"#a8b2ae","windows":"glass","roofColor":"#dfd5c2"},
+    {"outline":[[41.370498,2.149907],[41.3704217,2.1499549],[41.3704801,2.1501046],[41.3706148,2.1500148],[41.3706822,2.1499669],[41.3706238,2.1498232]],"base":3.85,"top":4.2,"wall":"#dfd5c2","windows":"none","roofColor":"#d1c9b8"}
+  ]
+}

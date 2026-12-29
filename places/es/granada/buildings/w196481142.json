@@ -1,0 +1,45 @@
+{
+ "id": "w196481142",
+ "name": "Torre de Machuca",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/196481142"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1775177,
+     -3.5902039
+    ],
+    [
+     37.1775479,
+     -3.590203
+    ],
+    [
+     37.177547,
+     -3.5901551
+    ],
+    [
+     37.1775157,
+     -3.5901561
+    ],
+    [
+     37.1775007,
+     -3.5901565
+    ],
+    [
+     37.1775016,
+     -3.5902044
+    ]
+   ],
+   "top": 9.5,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roofColor": "#b9a184"
+  }
+ ]
+}

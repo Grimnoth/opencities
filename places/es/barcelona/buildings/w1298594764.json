@@ -1,0 +1,15 @@
+{
+  "id": "w1298594764",
+  "name": "Edifici a prop del carrer de Grases",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 4 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3733906,2.1568755],[41.3733906,2.1567378],[41.3732828,2.1567378],[41.3732963,2.1571149],[41.3733726,2.1571389],[41.3733726,2.157085],[41.3733951,2.157085],[41.3733951,2.1569294]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3732898,2.156933],[41.373314,2.156931],[41.373315,2.1569341],[41.3733298,2.1569391],[41.373342,2.1569402],[41.3733543,2.1569386],[41.3733681,2.1569327],[41.3733749,2.1569278],[41.3733949,2.1569267],[41.3733906,2.1568745],[41.3733897,2.1567378],[41.3732829,2.1567396]],"base":4,"top":14,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

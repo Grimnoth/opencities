@@ -1,0 +1,41 @@
+{
+ "id": "w196485671",
+ "name": "Torre de los Abencerrajes",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/196485671"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1756356,
+     -3.5887284
+    ],
+    [
+     37.175683,
+     -3.5886844
+    ],
+    [
+     37.1756182,
+     -3.5885911
+    ],
+    [
+     37.1755885,
+     -3.5886235
+    ],
+    [
+     37.1755707,
+     -3.588643
+    ]
+   ],
+   "top": 9,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roofColor": "#b9a184"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "w1266199025",
+  "name": "Edifici a prop del carrer de Lafont",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3731346,2.1686692],[41.3730627,2.1686393],[41.3730672,2.1686213],[41.3730358,2.1686033],[41.3729684,2.1688428],[41.3731031,2.1689087],[41.3731256,2.1688189],[41.3731705,2.1686752],[41.373166,2.1686572],[41.3731391,2.1686393],[41.3731346,2.1686572]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3730193,2.1686617],[41.3730054,2.1687111],[41.3730363,2.1687265],[41.3730353,2.1687315],[41.3730622,2.1687441],[41.3730608,2.1687489],[41.3730984,2.1687668],[41.3730915,2.1687901],[41.3730543,2.1687722],[41.3730536,2.1687748],[41.3730267,2.168762],[41.3730247,2.168767],[41.3729942,2.168751],[41.372985,2.1687836],[41.3731179,2.1688498],[41.3731255,2.1688192],[41.3730999,2.1688058],[41.3731104,2.1687633],[41.3731389,2.1687763],[41.3731541,2.1687276]],"base":4,"top":28,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3731335,2.1686688],[41.3730633,2.168637],[41.3730668,2.168623],[41.3730349,2.1686062],[41.3730193,2.1686617],[41.3731541,2.1687276],[41.3731703,2.1686742],[41.3731346,2.1686582]],"base":4,"top":24.57,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3731118,2.1688741],[41.3729785,2.1688068],[41.3729697,2.1688435],[41.3731025,2.1689083]],"base":4,"top":21.14,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3729785,2.1688068],[41.3731118,2.1688741],[41.3731179,2.1688498],[41.372985,2.1687836]],"base":4,"top":24.57,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

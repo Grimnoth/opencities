@@ -1,0 +1,16 @@
+{
+  "id": "w123196772",
+  "name": "59 Carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 8 levels to 10 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3775049,2.1554686],[41.3775183,2.1554806],[41.3775677,2.1554147],[41.3775677,2.1551813],[41.3774869,2.1550795],[41.3773521,2.1552591],[41.3775004,2.1554626]],"top":27.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3774814,2.1554367],[41.3775139,2.1553917],[41.3775144,2.1552121],[41.3774514,2.1551267],[41.3773525,2.1552596]],"base":27.8,"top":34.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3774514,2.1551267],[41.3775144,2.1552121],[41.3775139,2.1553917],[41.3774814,2.1554367],[41.3774995,2.1554615],[41.3775405,2.1554069],[41.377541,2.1551981],[41.377469,2.1551034]],"base":27.8,"top":31.15,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

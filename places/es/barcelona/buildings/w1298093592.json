@@ -1,0 +1,17 @@
+{
+  "id": "w1298093592",
+  "name": "10-8 Carrer de Jaume Fabra",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 4 levels to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3745045,2.1596653],[41.374509,2.1596593],[41.3745045,2.1596473],[41.3744371,2.1597371],[41.3744955,2.1598149],[41.3745449,2.1598748],[41.3745449,2.1596952],[41.3745359,2.1597072]],"top":14.2,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3745437,2.1596969],[41.3745359,2.1597072],[41.3745047,2.1596655],[41.3745088,2.1596587],[41.3745053,2.1596495],[41.3744596,2.1597072],[41.3745187,2.1597856],[41.3745376,2.159761],[41.3745449,2.1597619],[41.3745449,2.1596999]],"base":14.2,"top":28,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3744959,2.1598154],[41.3745187,2.1597856],[41.3744596,2.1597072],[41.3744388,2.1597349]],"base":14.2,"top":24.55,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3745449,2.1598448],[41.3745449,2.1597619],[41.3745376,2.159761],[41.374509,2.1597982]],"base":14.2,"top":17.65,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

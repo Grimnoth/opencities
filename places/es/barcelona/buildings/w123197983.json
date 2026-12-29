@@ -1,0 +1,16 @@
+{
+  "id": "w123197983",
+  "name": "Biblioteca Sant Antoni - Joan Oliver",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json"
+  ],
+  "notes": "Three mapped parts of the library, including the 7 m high passage to the garden. The rust and glass colors are estimates. Simple masses only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3775812,2.1630896],[41.3776396,2.1630118],[41.3775498,2.1628921],[41.3774195,2.1627185],[41.3773656,2.1627903],[41.3775273,2.1630178]],"top":21,"wall":"#95644f","windows":"bands","roofColor":"#887b6f"},
+    {"outline":[[41.3773432,2.1628142],[41.3773207,2.1628442],[41.3774869,2.1630717],[41.3775093,2.1630417],[41.3775273,2.1630178],[41.3773656,2.1627903]],"base":7,"top":21,"wall":"#805043","windows":"glass","roofColor":"#887b6f"},
+    {"outline":[[41.3773656,2.1629519],[41.3774599,2.1630777],[41.3774689,2.1630896],[41.3774869,2.1630717],[41.3773207,2.1628442],[41.3773027,2.1628681]],"top":21,"wall":"#95644f","windows":"bands","roofColor":"#887b6f"},
+    {"outline":[[41.3773186,2.1628417],[41.3773225,2.1628472],[41.3773657,2.1627926],[41.3773618,2.1627872]],"base":7,"top":7.52,"wall":"#575b59","windows":"none","roofColor":"#575b59"}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "w1284879424",
+  "name": "Edifici a la plaça del Sortidor",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n6516690104. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3723441,2.1619881],[41.3723306,2.1619821],[41.3723396,2.1619402],[41.3723845,2.1619581],[41.3724069,2.1618504],[41.3723575,2.1618264],[41.372353,2.1618444],[41.3723306,2.1618384],[41.3723261,2.1618564],[41.3723081,2.1619342],[41.3723036,2.1619701],[41.3722857,2.1620479],[41.3723216,2.1620599],[41.372362,2.1620719],[41.3723755,2.1620001]],"top":17.5,"wall":"#c9a28a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3723272,2.162063],[41.3723587,2.1620723],[41.3723591,2.16207],[41.3723276,2.1620607]],"top":3.32,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.372348,2.1620703],[41.372357,2.162073],[41.3723573,2.1620715],[41.3723482,2.1620688]],"top":3.01,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3723286,2.1620643],[41.3723465,2.1620696],[41.3723467,2.1620683],[41.3723288,2.162063]],"base":0.46,"top":3.01,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

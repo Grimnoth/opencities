@@ -1,0 +1,15 @@
+{
+  "id": "w1298789011",
+  "name": "Edifici a prop del carrer de l'Olivera",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3735568,2.1552591],[41.3735523,2.1551872],[41.3734894,2.1551872],[41.3734804,2.1551932],[41.3733816,2.1551932],[41.3733547,2.1551992],[41.3733547,2.1552651],[41.3734849,2.1552591]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3734135,2.1551932],[41.3733812,2.1551933],[41.3733832,2.1552638],[41.373452,2.1552606],[41.3734514,2.1552297],[41.3734828,2.1552284],[41.3734844,2.1552591],[41.3735549,2.1552591],[41.3735523,2.1551872]],"base":4,"top":24.5,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

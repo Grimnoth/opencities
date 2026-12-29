@@ -1,0 +1,17 @@
+{
+  "id": "w249407745",
+  "name": "64, 66 Carrer del Comte Borrell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 9 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3790499,2.1605513],[41.3789646,2.160665],[41.3791622,2.1609284],[41.3792476,2.1608147]],"top":3.8,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3790237,2.1607214],[41.3790426,2.1607475],[41.379035,2.1607588],[41.3790664,2.1608008],[41.3790757,2.1607889],[41.379101,2.1608238],[41.3790928,2.1608359],[41.3791053,2.1608525],[41.3791907,2.1607389],[41.3791695,2.1607107],[41.3791611,2.1607197],[41.379144,2.1606988],[41.3791529,2.1606885],[41.3791202,2.1606449],[41.3791118,2.1606552],[41.3790931,2.1606294],[41.3790679,2.1606637],[41.3791156,2.1607277],[41.3790956,2.1607549],[41.3790471,2.16069]],"base":3.8,"top":25,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3790426,2.1607475],[41.3790237,2.1607214],[41.3790931,2.1606294],[41.3791118,2.1606552],[41.3791202,2.1606449],[41.3790517,2.1605536],[41.3789657,2.1606664],[41.379035,2.1607588]],"base":3.8,"top":22.35,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3791421,2.1609017],[41.3792278,2.1607883],[41.3791907,2.1607389],[41.3791053,2.1608525]],"base":3.8,"top":22.35,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

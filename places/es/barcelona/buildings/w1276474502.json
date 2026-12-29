@@ -1,0 +1,14 @@
+{
+  "id": "w1276474502",
+  "name": "Carrer de Salvà, 81",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/enmarc4/opencities/blob/a3784b279077113b591f0f41e595ffc2d41a16a6/site/scripts/art/salva-infill.mjs",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3713739,2.165143],[41.3714278,2.165161],[41.3714592,2.1650113],[41.3714053,2.1649934]],"top":21,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3714387,2.1650028],[41.3714277,2.1649991],[41.3714273,2.1650014],[41.3714383,2.1650051]],"top":3.16,"wall":"#45574d","windows":"none","roofColor":"#45574d"}
+  ]
+}

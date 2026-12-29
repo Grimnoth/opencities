@@ -1,0 +1,18 @@
+{
+  "id": "w123196892",
+  "name": "Edifici al carrer de Manso",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n3794002046. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3772937,2.161581],[41.3772039,2.1614613],[41.3770826,2.1616169],[41.3770243,2.1616947],[41.3771141,2.1618145],[41.3771365,2.1617845]],"top":21.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3772653,2.1615412],[41.3772293,2.1614931],[41.377228,2.1614947],[41.3772641,2.1615428]],"top":3.56,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3772649,2.1615389],[41.3772558,2.1615269],[41.377255,2.161528],[41.377264,2.16154]],"top":3.18,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.3772546,2.1615257],[41.3772432,2.1615105],[41.3772425,2.1615114],[41.3772539,2.1615266]],"base":0.31,"top":3.18,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3772422,2.1615091],[41.3772308,2.1614939],[41.3772301,2.1614949],[41.3772415,2.16151]],"base":0.31,"top":3.18,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

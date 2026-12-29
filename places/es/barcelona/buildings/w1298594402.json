@@ -1,0 +1,18 @@
+{
+  "id": "w1298594402",
+  "name": "Edifici a prop del carrer de Ricart",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 11 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3745494,2.1581686],[41.3745494,2.1583302],[41.3747066,2.1584021],[41.3748189,2.1582943],[41.3748189,2.1581686],[41.3745898,2.1581686]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3747903,2.1582761],[41.3747166,2.1583488],[41.3746768,2.1583469],[41.3745494,2.1582909],[41.3745494,2.1583302],[41.3746665,2.1583837],[41.374728,2.1583816],[41.3748168,2.1582963],[41.3748176,2.1581686],[41.374791,2.1581686]],"base":4,"top":31.2,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.374649,2.1582896],[41.3746317,2.1582891],[41.3745494,2.1582539],[41.3745494,2.1582909],[41.3746768,2.1583469],[41.3747166,2.1583488],[41.3747903,2.1582761],[41.374791,2.1581686],[41.3747643,2.1581686],[41.3747637,2.1582298],[41.3747701,2.1582292],[41.374768,2.1582785],[41.3747314,2.1582783],[41.3747329,2.1582898],[41.3747002,2.1583203],[41.3746776,2.1583113],[41.3746773,2.1582711],[41.3746488,2.15827]],"base":4,"top":34.6,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3745882,2.1582247],[41.3745494,2.158224],[41.3745494,2.1582539],[41.3746317,2.1582891],[41.374649,2.1582896],[41.3746484,2.1582153],[41.374665,2.1582153],[41.3746661,2.1581686],[41.3745894,2.1581686]],"base":4,"top":38,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3747325,2.1582295],[41.3747637,2.1582298],[41.3747643,2.1581686],[41.3747166,2.1581686],[41.374716,2.1582151],[41.3746897,2.1582152],[41.3746892,2.1582707],[41.3746773,2.1582711],[41.3746776,2.1583113],[41.3747002,2.1583203],[41.3747329,2.1582898],[41.3747314,2.1582783]],"base":4,"top":38,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

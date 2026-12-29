@@ -1,0 +1,20 @@
+{
+  "id": "r17799948",
+  "name": "Edifici a l’avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13283334104, n6538169632. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3747201,2.1572466],[41.3747291,2.1572287],[41.3748189,2.1572287],[41.3748189,2.1571149],[41.3747021,2.1571149],[41.3747021,2.1571509],[41.3746931,2.1571509],[41.3746931,2.1571988],[41.3747021,2.1571988],[41.3747021,2.1572347]],"top":28,"wall":"#b58a6a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3748199,2.1571741],[41.3748199,2.1571259],[41.3748182,2.1571259],[41.3748182,2.1571741]],"top":3.48,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3748208,2.157172],[41.3748208,2.1571597],[41.3748196,2.1571597],[41.3748196,2.157172]],"top":3.17,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3748206,2.1571577],[41.3748206,2.157128],[41.3748196,2.157128],[41.3748196,2.1571577]],"base":0.46,"top":3.17,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3748199,2.1572245],[41.3748199,2.157182],[41.3748182,2.157182],[41.3748182,2.1572245]],"top":3.31,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3748208,2.1572225],[41.3748208,2.1572102],[41.3748196,2.1572102],[41.3748196,2.1572225]],"top":2.93,"wall":"#62544e","windows":"none","roofColor":"#62544e"},
+    {"outline":[[41.3748206,2.1572081],[41.3748206,2.1571841],[41.3748196,2.1571841],[41.3748196,2.1572081]],"base":0.31,"top":2.93,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

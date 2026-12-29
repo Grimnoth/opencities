@@ -1,0 +1,16 @@
+{
+  "id": "w123195493",
+  "name": "10-12 Carrer de Calàbria",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3758609,2.1607369],[41.3759957,2.1605573],[41.3758205,2.1603298],[41.3756678,2.1605273]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3759246,2.160465],[41.3758831,2.1605205],[41.3758886,2.1605276],[41.3758464,2.1605836],[41.3758021,2.1605242],[41.375844,2.1604684],[41.3758494,2.1604755],[41.3758906,2.1604208],[41.3758205,2.1603298],[41.3756687,2.1605262],[41.3758603,2.1607362],[41.3759949,2.1605583]],"base":4,"top":21.57,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.375844,2.1604684],[41.3758021,2.1605242],[41.3758464,2.1605836],[41.3758886,2.1605276]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

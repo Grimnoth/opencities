@@ -1,0 +1,9 @@
+# What Albi taught us
+
+- **A model of a place with `franceGround` counts its heights from the map's lowest ground.** `groundFrom(scene.hills)` gives meters above that, not above the sea. Add `zeroOf(hills, place)` before comparing it with the laser scan, or the model ends up more than 100 m too tall.
+- **The aerial photo shows what the laser scan blurs.** The scan gives the height of the cathedral's wall, but its 28 half-round buttresses could only be placed one by one from the photo.
+- **A bridge can have two sides.** The Pont-Vieux is a pointed stone bridge that was widened in brick on one side only, so its model has two sets of arches.
+- **A wall that runs into a round buttress needs a corner beside it.** The light is worked out at the corners of each piece of wall. When all of them are hidden inside buttresses, the whole piece turns black.
+- **In France, add `bridges: franceBridges` to the place's file in `builder/cities/`.** Albi's bridges run from cliff to cliff, high over the river. Without the scan their roads were guessed from the ground at the banks, so the Pont Neuf hung 12 m too low and didn't meet its street.
+- **Paint a bridge's road in its model.** The map draws the road of every bridge as a plain gray strip. The Pont Neuf's model lays asphalt, white lines and sidewalks 10 cm over it, so set the heights in `along` 10 cm lower. At a bank where the street, the bridge and a side street cross at nearly one height, one sheet just over all three hides the ragged edges.
+- **Car parks are missing from the map, so draw them.** The outlines are on OpenStreetMap, and `bays` and `car` in `wasatch-grounds.mjs` draw the spaces. On a slope, the builder and the viewer read the height at a model's spot up to 20 cm apart, which buried the asphalt. `albi-car-parks.mjs` shows how to make up the difference.

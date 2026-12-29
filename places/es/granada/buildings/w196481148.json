@@ -1,0 +1,119 @@
+{
+ "id": "w196481148",
+ "name": "Torre del Peinador de la Reina",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/196481148"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1776041,
+     -3.5892533
+    ],
+    [
+     37.1776483,
+     -3.5892664
+    ],
+    [
+     37.1776591,
+     -3.589209
+    ],
+    [
+     37.1776164,
+     -3.5891963
+    ],
+    [
+     37.1775895,
+     -3.5891884
+    ],
+    [
+     37.1775787,
+     -3.5892458
+    ]
+   ],
+   "top": 14,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 1.8,
+   "roofColor": "#a87450"
+  },
+  {
+   "outline": [
+    [
+     37.1776298,
+     -3.5892628
+    ],
+    [
+     37.1776219,
+     -3.5892604
+    ],
+    [
+     37.1776223,
+     -3.5892582
+    ],
+    [
+     37.1776302,
+     -3.5892606
+    ]
+   ],
+   "top": 11.02,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 9.52
+  },
+  {
+   "outline": [
+    [
+     37.177656,
+     -3.5892332
+    ],
+    [
+     37.1776542,
+     -3.5892431
+    ],
+    [
+     37.1776524,
+     -3.5892425
+    ],
+    [
+     37.1776543,
+     -3.5892327
+    ]
+   ],
+   "top": 11.02,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 9.52
+  },
+  {
+   "outline": [
+    [
+     37.1775818,
+     -3.5892216
+    ],
+    [
+     37.1775836,
+     -3.5892117
+    ],
+    [
+     37.1775854,
+     -3.5892123
+    ],
+    [
+     37.1775835,
+     -3.5892221
+    ]
+   ],
+   "top": 11.02,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 9.52
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "w214447039",
+  "name": "Edifici a Montjuïc",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The floor survey shows a low building by the gardens. Kept the outline and estimated the height from its levels. Colors and openings are approximate. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3694156,2.1604615],[41.3693347,2.1605333],[41.369456,2.1607848],[41.3695413,2.1607189]],"top":7.58,"wall":"#d4c6ad","windows":"separate","roofColor":"#b47a61"}
+  ]
+}

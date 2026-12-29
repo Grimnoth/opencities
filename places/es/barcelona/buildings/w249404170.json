@@ -1,0 +1,18 @@
+{
+  "id": "w249404170",
+  "name": "Edifici a prop del carrer del Comte d'Urgell",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3793015,2.1627963],[41.3792161,2.1626825],[41.3790724,2.1628681],[41.3790634,2.162928],[41.3791038,2.1629699],[41.379279,2.1629938]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3791674,2.1627454],[41.3790733,2.162867],[41.3790719,2.1628712],[41.3790774,2.1628712],[41.3791117,2.1629109],[41.379169,2.1628325],[41.3792002,2.1628742],[41.3792327,2.1628312],[41.3792453,2.1628485],[41.3792769,2.1628067],[41.3792991,2.162817],[41.3792999,2.1627941],[41.3792483,2.1627254],[41.379221,2.1627617],[41.3792391,2.1627861],[41.3792201,2.162811],[41.3792171,2.1628132],[41.3791991,2.1627912],[41.3792007,2.162789]],"base":4,"top":19,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3791117,2.1629109],[41.3790774,2.1628712],[41.3790719,2.1628712],[41.3790645,2.1629291],[41.3791017,2.1629677],[41.3792793,2.1629912],[41.3792815,2.1629723],[41.3792205,2.162966],[41.3792212,2.1629612],[41.3792146,2.1629599],[41.3792149,2.1629512],[41.3791907,2.1629477],[41.3791918,2.1629216],[41.3791672,2.1629176],[41.3791861,2.1628928],[41.3791547,2.1628523]],"base":4,"top":22,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3792146,2.1629599],[41.3792212,2.1629612],[41.3792205,2.162966],[41.3792815,2.1629723],[41.3792881,2.1629139],[41.3792163,2.1629029],[41.3792153,2.1629144],[41.379218,2.1629153]],"base":4,"top":19,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3791674,2.1627454],[41.3792007,2.162789],[41.3792483,2.1627254],[41.3792152,2.1626837]],"base":4,"top":16,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

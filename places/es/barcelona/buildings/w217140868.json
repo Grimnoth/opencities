@@ -1,0 +1,14 @@
+{
+  "id": "w217140868",
+  "name": "Edifici al costat del Teatre Grec",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The floor survey shows a low building by the gardens. Kept the outline and estimated the height from its levels. Colors and openings are approximate. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3699051,2.1595755],[41.3698737,2.1595575],[41.369739,2.1598927],[41.3697973,2.1599287],[41.3698198,2.1598748],[41.3698018,2.1598628],[41.3698737,2.1596832]],"top":4.39,"wall":"#ccaf89","windows":"separate","roofColor":"#b47a61"}
+  ]
+}

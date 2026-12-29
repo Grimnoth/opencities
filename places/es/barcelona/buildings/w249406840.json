@@ -1,0 +1,19 @@
+{
+  "id": "w249406840",
+  "name": "47 Carrer de Villarroel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n5247181321. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3822928,2.1601083],[41.3824276,2.1602879],[41.3825174,2.1601621],[41.3824006,2.1600185]],"top":24.5,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3824448,2.1602657],[41.3824766,2.1602213],[41.3824753,2.1602197],[41.3824436,2.1602641]],"top":3.56,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3824465,2.160265],[41.3824545,2.1602539],[41.3824536,2.1602529],[41.3824457,2.160264]],"top":3.18,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3824554,2.1602523],[41.3824652,2.1602385],[41.3824645,2.1602376],[41.3824546,2.1602514]],"base":0.31,"top":3.18,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3824662,2.1602371],[41.382476,2.1602234],[41.3824753,2.1602225],[41.3824655,2.1602362]],"base":0.31,"top":3.18,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}
