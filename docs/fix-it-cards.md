@@ -45,12 +45,12 @@ One connection can send 10 cards in an hour, and everybody together 200 in a day
 
 ## Settings
 
-The button is hidden and the server takes nothing unless these are set. Forks and local copies need none of them.
+Without all of these the button and the part on the privacy page are hidden, and the server takes nothing. That is decided in `site/next.config.ts` when the site is built, so build it again after a change. Forks and local copies need none of them.
 
 | Name | What it is |
 | --- | --- |
 | `NEXT_PUBLIC_FIX_IT` | `1` shows the button and the part on the privacy page, and lets the server take cards |
-| `FIRESTORE_PROJECT`, `GOOGLE_AUDIENCE`, `GOOGLE_ACCOUNT` | The database, as for the [city requests](city-requests.md#settings). Emails aren't needed |
+| `FIRESTORE_PROJECT`, `GOOGLE_AUDIENCE`, `GOOGLE_ACCOUNT` | The database, as for the [city requests](city-requests.md#settings). Emails aren't needed. With the emulator, `FIRESTORE_HOST` stands in for the last two |
 
 ## Reading the cards
 

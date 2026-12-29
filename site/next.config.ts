@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import type { NextConfig } from "next";
 import { slimOf } from "./scripts/bring.mjs";
+import { hasDatabase } from "./src/lib/firestore.ts";
 import { GUIDES } from "./src/lib/guides.ts";
 import { MOVED } from "./src/lib/moved.ts";
 
@@ -22,8 +23,12 @@ const RENAMED = { Fatmanzbx: "zhou-boxuan" };
 
 const config: NextConfig = {
   devIndicators: false,
-  // The version of main that this build is made from, for /api/version. The slim copy has a commit of its own.
-  env: { LIVE_COMMIT: slimOf(join(import.meta.dirname, ".."))?.commit ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "" },
+  env: {
+    // The version of main that this build is made from, for /api/version. The slim copy has a commit of its own.
+    LIVE_COMMIT: slimOf(join(import.meta.dirname, ".."))?.commit ?? process.env.VERCEL_GIT_COMMIT_SHA ?? "",
+    // This takes the place of the setting itself, on the page and on the server. Without a database nobody can send a Fix-it card.
+    NEXT_PUBLIC_FIX_IT: process.env.NEXT_PUBLIC_FIX_IT === "1" && hasDatabase(process.env) ? "1" : "",
+  },
   // Contributors' GitHub pictures come through this site, so visitors never contact GitHub.
   images: { remotePatterns: [{ protocol: "https", hostname: "github.com", pathname: "/*.png" }, { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/**" }] },
   transpilePackages: ["opencities", "opencities-live"],

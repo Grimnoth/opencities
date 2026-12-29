@@ -1,5 +1,5 @@
 import { getVercelOidcToken } from "@vercel/functions/oidc";
-import { firestore } from "./firestore.ts";
+import { firestore, hasDatabase } from "./firestore.ts";
 import type { Base } from "./limits.ts";
 import { secretOf } from "./wishes.ts";
 
@@ -21,8 +21,8 @@ async function google() {
 let secret: string | null = null;
 /** The database, or nothing when this site has none. */
 export async function database(): Promise<Base | null> {
-  if (!project || (!host && (!audience || !account))) return null;
-  const store = firestore(project, google, host);
+  if (!hasDatabase(process.env)) return null;
+  const store = firestore(project!, google, host);
   secret ??= await secretOf(store);
   return { store, secret, now: Date.now };
 }
