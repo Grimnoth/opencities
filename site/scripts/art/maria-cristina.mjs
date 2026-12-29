@@ -149,7 +149,8 @@ function borders(m, start, end) {
         d >= 325);
     // The banks between the stone stairs and the escalators twist at each
     // landing. Color the floor triangles themselves, with no second slope.
-    const bank = d >= 238 && d < 250 && ring.every(([x]) => abs(x) >= 27 && abs(x) <= 36.75);
+    const side = Math.sign(ring[0][0]);
+    const bank = d >= 238 && d < 250 && ring.every(([x]) => side * x >= 27 && side * x <= 36.75);
     const corners = ring.map(([x, d, z]) => [x, z + (bank ? 0.065 : 0.023), -d]);
     const [a, b, c] = ring;
     if ((b[0] - a[0]) * (c[1] - a[1]) < (b[1] - a[1]) * (c[0] - a[0])) corners.reverse();
