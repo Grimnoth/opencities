@@ -242,6 +242,12 @@ export function hidePrivate(map, ids) {
   for (const b of map.buildings) if (b.tags && homes.has(b.type[0] + b.id)) b.tags = { ...Object.fromEntries(Object.entries(b.tags).filter(([k]) => !PERSONAL.test(k))), [KEPT]: "yes" };
 }
 
+/** Keeps every building that someone shaped by hand on a crowded map, however small it is. Otherwise its file in `buildings/` would have nothing to stand on. */
+export function keepShaped(map, ids) {
+  const shaped = new Set(ids);
+  for (const b of map.buildings) if (b.tags && shaped.has(b.type[0] + b.id)) b.tags = { ...b.tags, [KEPT]: "yes" };
+}
+
 /** Draws buildings mapped as construction when their completion has been confirmed since the map was last checked. */
 export function includeCompleted(map, ids) {
   const wanted = new Set(ids);

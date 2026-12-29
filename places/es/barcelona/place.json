@@ -104,16 +104,16 @@
   "most": 44200,
   "counts": {
     "mapped": 54651,
-    "drawn": 44200,
+    "drawn": 44208,
     "recorded": 43294,
-    "floors": 715,
+    "floors": 723,
     "guessed": 191,
-    "sections": 95244,
+    "sections": 95238,
     "bridges": 987,
-    "trees": 134079,
-    "mappedTrees": 134498,
+    "trees": 134078,
+    "mappedTrees": 134497,
     "joined": 10449,
-    "blocks": 6455
+    "blocks": 6441
   },
   "relief": 300,
   "built": "2026-12-29",
@@ -305,6 +305,18 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/poble-sec.mjs",
       "used": "El Molino, Plaça de la Bella Dorita and the steps on Carrer de Salvà"
+    },
+    {
+      "name": "Dirección General del Catastro via orbitaloop/barcelona-3d",
+      "license": "INSPIRE reuse conditions",
+      "url": "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/docs/credits/city.md",
+      "used": "Transformed floor counts and building footprints, December 2026. Neither cadastral cartography nor official cadastral information."
+    },
+    {
+      "name": "enmarc4",
+      "license": "MIT",
+      "url": "https://github.com/enmarc4/opencities/blob/2f530a244242fbed77a118c6e12262efb129a7aa/site/scripts/art/paral-lel.mjs",
+      "used": "Torres Venecianes, Xemeneies de la Fecsa and Teatre Grec"
     },
     {
       "name": "Institut Cartogràfic i Geològic de Catalunya (ICGC), Orthophoto of Catalonia 25 cm, 2025",
