@@ -1,0 +1,24 @@
+{
+  "id": "w64922465",
+  "name": "Église Sainte-Madeleine",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 39,
+      "source": "https://www.pss-archi.eu/immeubles/FR-76540-62422.html",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/64922465/full.json",
+    "https://api.openstreetmap.org/api/0.6/way/69946813/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6930_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.seine-maritime.gouv.fr/contenu/telechargement/66952/472107/file/Livret%20-%20Histoire%20des%20lieux%20de%20l%27%C3%89tat%20en%20Seine-Maritime.pdf#page=23",
+    "https://eugenearchitectes.com/sites/eglise-sainte-madeleine",
+    "https://commons.wikimedia.org/wiki/File:Eglise_Sainte-Madeleine_de_l%27H%C3%B4tel-Dieu_de_Rouen.JPG",
+    "https://commons.wikimedia.org/wiki/File:%C3%89glise_Sainte-Madeleine_Rouen.jpg"
+  ],
+  "notes": "PSS estimates 39 m to the top of the spire. The IGN scan includes a temporary cover over the crossing, so the model uses photographs for the shape of the dome. It includes the separately mapped portico. See SOURCES.md."
+}

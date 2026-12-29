@@ -249,7 +249,7 @@
       "name": "IGN, LiDAR HD 0561-6929",
       "license": "Licence Ouverte 2.0",
       "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
-      "used": "Heights and roof profiles for the Gros-Horloge, its belfry and Notre-Dame Cathedral"
+      "used": "Heights and roof profiles for the Gros-Horloge, its belfry, Notre-Dame Cathedral and the Théâtre des Arts"
     },
     {
       "name": "IGN, LiDAR HD",
@@ -268,6 +268,12 @@
       "license": "Licence Ouverte 2.0",
       "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
       "used": "Heights, machinery and jib positions of both Picasso cranes"
+    },
+    {
+      "name": "IGN, LiDAR HD 0560-6930",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6930_PTS_LAMB93_IGN69.copc.laz",
+      "used": "Lantern over the Hôtel-Dieu and roof profiles at Sainte-Madeleine"
     }
   ],
   "pits": [

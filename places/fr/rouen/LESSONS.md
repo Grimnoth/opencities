@@ -13,6 +13,7 @@
 - **A tower can stand beside its outline.** The scan has the Archives tower a few meters southeast of its outline on the map. Its footprint is the box around every cell more than 60 m above the ground, turned along their longest direction.
 - **The basilica of Bonsecours and the church of St Joan of Arc had no published height.** The map drew them 13 m and 8 m tall. The scan gives 47.6 m for the spire and 29 m for the crest of the church's roof.
 - **The Gros-Horloge lantern almost disappears from the surface grid.** The 50 cm grid stops at 36.8 m. The original points, including those outside the building class, show the open lantern, its cap at 42.1 m and the vane up to 43.5 m. The same scan separates the pavilion roof at 20.1 m from the ornaments up to 22.7 m.
+- **Separate the two groups of roof lights at the Théâtre des Arts.** The twelve small squares facing Place des Arts rise just above a 26 m roof. The taller group sits on the stage tower at 31.7 m. Follow each roof across the scan before assigning the height to the block below it. The roof behind the tower drops to about 10 m between the wings.
 
 ## Shapes
 
@@ -46,3 +47,8 @@
 ## Seine Innopolis
 
 - **Measure from the two stair pavilions.** The inventory gives 147 m for the mill. The mapped west wall and the IGN roof edges agree on about 131 m. Fit the forty bays between the pavilions to that span. The entrance wing shifts the centre of the combined footprint east, so use the midpoint of the mill ridge to place the model.
+
+## Hôtel-Dieu
+
+- **Look behind the clock for the lantern.** Its axis is about 11 m behind the façade. The surface grid misses the cupola, so the two chimneys on the north wing appear highest. Including class 1 in the point cloud brings back the columns and cupola at 26.15 m above the site.
+- **Fit the western car park to the drawn ground.** The site drops nearly six metres from the north wall to the railings by the square. Cut even the narrow white stripes along the terrain triangles. Otherwise parts of a row disappear below the asphalt. Use `terrainFit` for the whole model and extend the masonry below the ground on the downhill side.
