@@ -136,6 +136,13 @@ test("local plates stop at the city edge and historical examples are not default
   assert.match(toSVG("osaka", { name: "御堂筋", name2: "Midōsuji" }), />御堂筋<.*>Midōsuji</);
   assert.doesNotMatch(toSVG("ottawa", { name: "Main Street" }), />rue</i);
   assert.doesNotMatch(toSVG("warsaw", { name: "Aleje Jerozolimskie" }), />ulica</i);
+  // The city's drawings ask for 97 mm condensed letters. A blade never mixes two faces.
+  const plain = toSVG("warsaw", { name: "ulica Senatorska", district: "Wola" });
+  const polish = toSVG("warsaw", { name: "ulica Marszałkowska", district: "Wola" });
+  assert.equal(plain.match(/Humnst777 Cn BT/g).length, 3);
+  assert.doesNotMatch(polish, /Humnst777/);
+  assert.equal(polish.match(/SMS Encode Sans Condensed&quot;/g).length, 3);
+  assert.equal(measure("warsaw", { name: "ulica Marszałkowska" }).width, 1.05);
 });
 
 test("Seoul uses its own local face, with the same bundled fallback as other Korean streets", () => {

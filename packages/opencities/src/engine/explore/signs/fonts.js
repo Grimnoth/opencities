@@ -2,7 +2,7 @@ import { metrics, syllables } from './advances.js';
 const capRatio = {
     Cinzel: .7, 'Stardos Stencil': .694, Bengali: .75, 'Roboto Slab': .711, Cabin: .7,
     'Archivo Narrow': .686, Barlow: .7, 'Barlow Condensed': .7, 'Gothic A1': .8,
-    'Libre Baskerville': .77, DINish: .69, Overpass: .7, Tinos: .655, Japanese: .85, Chinese: .85,
+    'Libre Baskerville': .77, DINish: .69, 'Encode Sans Condensed': .74, Overpass: .7, Tinos: .655, Japanese: .85, Chinese: .85,
 };
 // Separate CSS names prevent a late Latin-ext load from replacing the base face.
 const catalog = Object.entries(metrics).map(([file, [family, weight, em, chars, widths]]) => {

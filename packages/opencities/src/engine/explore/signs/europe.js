@@ -314,13 +314,22 @@ function polishStreet({ name, range }) {
     const numbers = [text(range?.from), text(range?.to)].filter(Boolean);
     return { kind, street: parts?.[2] ?? full, numbers };
 }
+// ZDM Warszawa, MSI §6 (1997): Humanist 777 Roman Condensed. Commercial, so a local face only.
+const humanist = '"Humnst777 Cn BT", "Frutiger LT 57 Cn"';
 function warsaw(sign) {
     const { kind, street, numbers } = polishStreet(sign);
-    const type = label(kind, 'Cabin', 40);
-    const range = label(numbers.join('-'), 'Cabin', 40);
-    const main = label(street, 'Cabin', 77);
-    const area = label(text(sign.district), 'Cabin', 40);
-    // ZDM Warszawa, MSI §6: 280 mm blades, 45 mm end margins, four stock lengths.
+    const face = 'Encode Sans Condensed';
+    const type = label(kind, face, 40);
+    const range = label(numbers.join('-'), face, 40);
+    const main = label(street, face, 97);
+    const area = label(text(sign.district), face, 40);
+    const runs = [type, range, main, area];
+    // Older cuts lack Polish letters, and a blade must not mix two faces.
+    if (!runs.some(run => /[^\x00-\xff]/.test(run.value))) {
+        for (const run of runs)
+            run.family = `${humanist}, ${run.family}`;
+    }
+    // 280 mm blades, 45 mm end margins, four stock lengths.
     const needed = Math.max(main.width, area.width, type.width + range.width + 40) + 90;
     const w = [550, 800, 1050, 1350].find(width => width >= needed) ?? needed;
     const d = plate(w, 280, .28, '#1352ac', 0);

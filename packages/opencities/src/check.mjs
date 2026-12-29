@@ -19,7 +19,7 @@ import { onFloor } from "./engine/room.ts";
 import { fingerprint } from "./engine/road-facts.ts";
 import { KINDS as PLANTS, LIMITS as SIZES, unpack } from "./engine/garden-kinds.mjs";
 import { STYLES } from "./engine/styles.ts";
-import { checkStyle, checkStyleName } from "./look.mjs";
+import { checkOtherStyles, checkStyle, checkStyleName } from "./look.mjs";
 import { KINDS as BOXES, postOf } from "./engine/postbox-kinds.mjs";
 import { CLOSED } from "./sources.mjs";
 import { adviseOn, allChangedSince, baseOf, before, changedSince, checkContribution, citesWiki, OWNERS, placesTouched } from "./changed.mjs";
@@ -821,8 +821,14 @@ export async function check(target) {
   let ok = true, base = null, files = [];
   try { base = baseOf(); if (base) files = changedSince(base); } catch (e) { if (process.env.BASE) throw e; }
   // On a pull request, places it can't have changed were checked when they reached main.
-  const touched = !target && base && process.env.ONLY === "changed" ? placesTouched(allChangedSince(base)) : null, folders = target ? [target.replace(/\/$/, "")] : touched ? touched.filter((f) => existsSync(f)) : placeFolders();
+  const changed = !target && base && process.env.ONLY === "changed" ? allChangedSince(base) : null;
+  const touched = changed ? placesTouched(changed) : null, folders = target ? [target.replace(/\/$/, "")] : touched ? touched.filter((f) => existsSync(f)) : placeFolders();
   if (touched) console.log(`This change can only alter ${folders.length} of ${placeFolders().length} places, so only those are checked.`);
+  if (touched) {
+    // A place that leaves a shared style can leave one other place alone on it, and main would fail there. It only warns until STYLE_CHECK is on.
+    const strict = process.env.STYLE_CHECK === "on", left = new Set(changed.filter((f) => /^places\/[^/]+\/[^/]+\/place\.json$/.test(f)).map((f) => before(base, f)?.style).filter(Boolean));
+    for (const m of checkOtherStyles(left.size ? placeFolders() : [], touched, left, Object.keys(STYLES))) { console.log(`${strict ? "✗" : "!"} ${m}`); note(strict ? "error" : "warning", m); if (strict) ok = false; }
+  }
   for (const m of checkPlants()) { console.log(`✗ ${m}`); note("error", m); ok = false; }
   for (const folder of folders) {
     const { bad, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };

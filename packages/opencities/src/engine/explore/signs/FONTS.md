@@ -3,7 +3,9 @@
 The viewer serves these local WOFF2 files alongside its scripts. Sizes are in bytes.
 The street plates use [SheetMetalSigns](https://github.com/andyszy/sheetmetalsigns/tree/7acc16e4e9492c4a385880b4fa08e48a42f102d2)
 layouts and fonts alongside the existing city and station faces. Sydney uses
-local Gill Sans Regular when available and Cabin Regular otherwise. Bengali, Chinese and Japanese
+local Gill Sans Regular when available and Cabin Regular otherwise. Warsaw uses local
+Humanist 777 or Frutiger Condensed on blades without Polish letters, and Encode Sans
+Condensed otherwise. Bengali, Chinese and Japanese
 street lettering uses device fonts. Seoul prefers local Seoul Namsan and other
 Korean plates prefer local Hangil, with Gothic A1 for Hangul when unavailable.
 
@@ -20,6 +22,8 @@ Korean plates prefer local Hangil, with Gothic A1 for Hangul when unavailable.
 | Cinzel 600 | Version 2.000 | [@fontsource/cinzel 5.3.1](https://www.npmjs.com/package/@fontsource/cinzel/v/5.3.1) | [OFL 1.1](fonts/cinzel-OFL.txt) | None | latin, unchanged | 15,204 |
 | Cinzel 600 | Version 2.000 | [@fontsource/cinzel 5.3.1](https://www.npmjs.com/package/@fontsource/cinzel/v/5.3.1) | [OFL 1.1](fonts/cinzel-OFL.txt) | None | latin-ext, unchanged | 8,352 |
 | DINish 600 | Version 4.007 | [@fontsource/dinish 5.2.1](https://www.npmjs.com/package/@fontsource/dinish/v/5.2.1) | [OFL 1.1](fonts/dinish-OFL.txt) | None | latin, unchanged | 28,704 |
+| Encode Sans Condensed 500 | Version 2.000 | [@fontsource/encode-sans-condensed 5.3.1](https://www.npmjs.com/package/@fontsource/encode-sans-condensed/v/5.3.1) | [OFL 1.1](fonts/encode-sans-condensed-OFL.txt) | Encode Sans | latin, unchanged | 23,180 |
+| Encode Sans Condensed 500 | Version 2.000 | [@fontsource/encode-sans-condensed 5.3.1](https://www.npmjs.com/package/@fontsource/encode-sans-condensed/v/5.3.1) | [OFL 1.1](fonts/encode-sans-condensed-OFL.txt) | Encode Sans | latin-ext, unchanged | 21,084 |
 | Gothic A1 700 | Version 2.50 | [@fontsource/gothic-a1 5.3.1](https://www.npmjs.com/package/@fontsource/gothic-a1/v/5.3.1) | [OFL 1.1](fonts/gothic-a1-OFL.txt) | None | KS X 1001 syllables, ASCII digits, space and punctuation; unhinted | 108,376 |
 | Libre Baskerville 700 | Version 2.005 | [@fontsource/libre-baskerville 5.3.1](https://www.npmjs.com/package/@fontsource/libre-baskerville/v/5.3.1) | [OFL 1.1](fonts/libre-baskerville-OFL.txt) | None | latin, unchanged | 20,436 |
 | Libre Baskerville 700 | Version 2.005 | [@fontsource/libre-baskerville 5.3.1](https://www.npmjs.com/package/@fontsource/libre-baskerville/v/5.3.1) | [OFL 1.1](fonts/libre-baskerville-OFL.txt) | None | latin-ext, unchanged | 21,708 |

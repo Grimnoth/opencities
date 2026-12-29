@@ -39,3 +39,12 @@ export function checkStyleName({ id, style }, own, shared, places) {
   if (!shared.includes(style)) return [`there is no shared style "${style}". Put the place's own colors in ${file}`];
   return places.length === 1 && !["city", "park"].includes(style) ? [`only this place uses the style "${style}" in packages/opencities/src/engine/styles.ts. Move it from there to ${file}, so it doesn't collide with other pull requests`] : [];
 }
+
+/** What becomes wrong with the unchanged places that still name a style which a changed or deleted place used before. `left` are those styles. */
+export function checkOtherStyles(folders, touched, left, shared) {
+  if (!left.size) return [];
+  // One that can't be read is left to the check of that place, which says what is wrong with it.
+  const places = folders.flatMap((folder) => { try { return [{ folder, place: JSON.parse(readFileSync(join(folder, "place.json"), "utf8")) }]; } catch { return []; } });
+  return places.filter(({ folder, place }) => left.has(place.style) && !touched.includes(folder)).flatMap(({ folder, place }) =>
+    checkStyleName(place, existsSync(join(folder, "style.json")), shared, places.filter((p) => p.place.style === place.style)).map((m) => `${folder}: after this change, ${m}`));
+}

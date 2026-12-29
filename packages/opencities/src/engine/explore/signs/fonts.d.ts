@@ -8,7 +8,7 @@ export type FontOptions = {
     base: string | URL;
     fontSet?: FontFaceSet;
 };
-type Face = 'Archivo Narrow' | 'Barlow' | 'Barlow Condensed' | 'Cabin' | 'Gothic A1' | 'Libre Baskerville' | 'DINish' | 'Overpass' | 'Tinos' | 'Japanese' | 'Chinese' | 'Cinzel' | 'Stardos Stencil' | 'Bengali' | 'Roboto Slab';
+type Face = 'Archivo Narrow' | 'Barlow' | 'Barlow Condensed' | 'Cabin' | 'Gothic A1' | 'Libre Baskerville' | 'DINish' | 'Encode Sans Condensed' | 'Overpass' | 'Tinos' | 'Japanese' | 'Chinese' | 'Cinzel' | 'Stardos Stencil' | 'Bengali' | 'Roboto Slab';
 export declare function setFont(ctx: Context, run: TextRun): void;
 export type TextRun = {
     kind: 'text';
