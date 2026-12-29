@@ -1,0 +1,28 @@
+{
+  "about": "White, beige and gray blocks on a narrow strip between the harbor and steep green mountains, with blue-gray glass by the water.",
+  "walls": [
+    "#dfdad0",
+    "#c4beb3",
+    "#c7ae92",
+    "#ebe8e1",
+    "#a98f7a",
+    "#d1c6b4",
+    "#a5abae"
+  ],
+  "roofs": [
+    "#b0afa8",
+    "#90959a",
+    "#c9c6bd"
+  ],
+  "ground": "#a6a298",
+  "road": "#606367",
+  "green": "#4f7140",
+  "tiles": [
+    "#5b6065",
+    "#6a6f73",
+    "#52575d",
+    "#7a6358"
+  ],
+  "glass": 0.45,
+  "photo": 0.35
+}

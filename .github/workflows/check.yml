@@ -31,7 +31,7 @@ jobs:
       - run: npm run neighbors
   tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15 # Tests took 7 to 9.4 minutes on December 29, 2026, and two runs were stopped at 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

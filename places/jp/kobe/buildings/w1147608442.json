@@ -1,0 +1,51 @@
+{
+  "id": "w1147608442",
+  "name": "Laurel Shin-Nagata",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1147608442",
+    "https://mansion-market.com/mansions/detail/99217"
+  ],
+  "notes": "No source that could be opened gives the height, so it is estimated from the 9 floors on OpenStreetMap and a property page, at 3.5 m each. Hyogo Prefecture's laser scan gave 14 m here, too low for the floors. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.6548975,
+          135.1498921
+        ],
+        [
+          34.6548265,
+          135.1499604
+        ],
+        [
+          34.6547261,
+          135.1498061
+        ],
+        [
+          34.6548021,
+          135.149733
+        ],
+        [
+          34.6546724,
+          135.1495334
+        ],
+        [
+          34.6547397,
+          135.1494687
+        ],
+        [
+          34.6549057,
+          135.149724
+        ],
+        [
+          34.6548334,
+          135.1497935
+        ]
+      ],
+      "top": 31.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}
