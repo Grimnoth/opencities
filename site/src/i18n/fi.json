@@ -504,6 +504,8 @@
   "open.none": "Se ei ole tällä listalla. Kartalle pääsee mikä tahansa vähintään 5 000 asukkaan paikkakunta.",
   "open.lit": "Kartalla {seen}/{all}",
   "open.free": "Vielä puuttuu kartalta: {name}. Rakenna se, niin se kantaa nimeäsi.",
+  "open.checking": "Tarkistetaan, kuka jo rakentaa…",
+  "open.unsure": "Juuri nyt emme näe, kuka jo rakentaa. Katso ensin avoimet issuet GitHubissa.",
   "open.claim": "Varaa: {name}",
   "open.claims": "GitHubissa avautuu lomake, jotta muut tietävät sinun rakentavan. Mitään ei lähetetä, ennen kuin lähetät sen siellä.",
   "open.more": "Näytä lisää",

@@ -9,9 +9,9 @@ export async function GET() {
   try {
     return Response.json(await readClaims(ask, Date.now()));
   } catch (e) {
-    // While building, go on without them. Later, failing keeps the last good list.
+    // While building, go on without them, and say that they are unknown. Later, failing keeps the last good list.
     if (process.env.NEXT_PHASE !== "phase-production-build") throw e;
     console.warn("Built without the places being built:", e);
-    return Response.json([]);
+    return Response.json(null);
   }
 }

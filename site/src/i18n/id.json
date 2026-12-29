@@ -504,6 +504,8 @@
   "open.none": "Tidak ada di daftar ini. Kota mana pun dengan 5.000 penduduk atau lebih bisa masuk peta.",
   "open.lit": "{seen} dari {all} ada di peta",
   "open.free": "{name} belum ada di peta. Bangunlah, dan kota itu akan membawa namamu.",
+  "open.checking": "Memeriksa siapa yang sudah membangun…",
+  "open.unsure": "Saat ini kami tidak bisa melihat siapa yang sudah membangun. Lihat dulu issue yang terbuka di GitHub.",
   "open.claim": "Klaim {name}",
   "open.claims": "Formulir di GitHub akan terbuka, agar orang lain tahu kamu sedang membangunnya. Tidak ada yang dikirim sampai kamu mengirimkannya di sana.",
   "open.more": "Tampilkan lagi",

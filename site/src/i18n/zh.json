@@ -504,6 +504,8 @@
   "open.none": "不在此列表中。任何 5,000 人以上的城镇都可以加入地图。",
   "open.lit": "{all} 座中已有 {seen} 座在地图上",
   "open.free": "{name}还不在地图上。建好它，它就会带上你的名字。",
+  "open.checking": "正在查看是否已有人在建造……",
+  "open.unsure": "目前无法查看谁已经在建造。请先查看 GitHub 上未关闭的 issue。",
   "open.claim": "认领{name}",
   "open.claims": "认领会在 GitHub 上打开一个表单，让别人知道你正在建。在那里提交之前，不会发送任何内容。",
   "open.more": "显示更多",

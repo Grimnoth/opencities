@@ -4,7 +4,7 @@ import { type Listed, plain, REPO } from "@/lib/brand";
 import { buildersOf, type OpenCity, type Part } from "@/lib/cities";
 import { localeOf } from "@/lib/language";
 import { contributePrompt, ideaPrompt } from "@/lib/prompts";
-import { useClaims } from "./claims";
+import { useAllClaims } from "./claims";
 import { Copy } from "./copy";
 import { useText } from "./text";
 
@@ -13,15 +13,14 @@ const FIELD = "h-12 w-full min-w-0 rounded-lg border border-line bg-page px-3 te
 /** How many cities show at first. */
 const SOME = 12;
 
-/** Every claim counts here, also one that shares its name with a place on the map. */
-const NONE: Listed[] = [];
 type StillOpenProps = { open: OpenCity[]; parts: Part[]; /** The part of the world shown, if not all of them. */ part: number | null; onPart: (k: number | null) => void; chosen: number | null; onChoose: (i: number | null) => void };
 /** The large cities that nobody has built yet, each with a way to claim it and a prompt to build it. */
 export function StillOpen({ open, parts, part, onPart, chosen, onChoose }: StillOpenProps) {
   const text = useText(), { t, language } = text, locale = localeOf(language), [asked, setAsked] = useState(""), [all, setAll] = useState(false), q = plain(asked.trim());
   const found = open.map((c, i) => ({ ...c, i })).filter((c) => (q ? plain(`${c.name} ${c.region}`).includes(q) : part === null || c.part === part)), few = found.slice(0, all ? undefined : SOME);
   const shown = chosen !== null && !few.some((c) => c.i === chosen) ? [{ ...open[chosen], i: chosen }, ...few] : few;
-  const claims = useClaims(NONE), builders = useMemo(() => buildersOf(open, claims), [open, claims]);
+  // Every claim counts here, also one that shares its name with a place on the map. Until they are known, no city is called free.
+  const claims = useAllClaims(), builders = useMemo(() => buildersOf(open, claims ?? []), [open, claims]);
   /** One of the cities that nobody is building. */
   const pick = () => { const nobody = open.flatMap((_, i) => (builders[i] ? [] : [i])); setAsked(""); onChoose(nobody[Math.floor(Math.random() * nobody.length)] ?? null); };
   const people = new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 });
@@ -29,7 +28,7 @@ export function StillOpen({ open, parts, part, onPart, chosen, onChoose }: Still
     <div className="grid gap-4 pt-5">
       <div className="flex flex-wrap gap-2">
         <input type="search" value={asked} onChange={(e) => { setAsked(e.target.value); onChoose(null); }} placeholder={t("open.find")} aria-label={t("open.find")} autoComplete="off" className={`${FIELD} ph-no-capture flex-1 basis-52`} />
-        <button onClick={pick} className="flex min-h-12 items-center rounded-lg bg-[#f3c56b] px-4 text-base font-semibold whitespace-nowrap text-black hover:brightness-105 max-sm:grow max-sm:justify-center">{t("open.pick")}</button>
+        <button onClick={pick} disabled={claims === undefined} className="disabled:opacity-60 flex min-h-12 items-center rounded-lg bg-[#f3c56b] px-4 text-base font-semibold whitespace-nowrap text-black hover:brightness-105 max-sm:grow max-sm:justify-center">{t("open.pick")}</button>
       </div>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {parts.map((p, k) => (
@@ -51,8 +50,8 @@ export function StillOpen({ open, parts, part, onPart, chosen, onChoose }: Still
                 <span className="font-semibold tabular-nums">{people.format(c.people * 1e6)}</span>
               </button>
               {on && <div className="grid gap-3 px-3 pb-4 text-base">
-                {by ? <a href={by.url} target="_blank" rel="noopener noreferrer" className={`${BUTTON} justify-self-start bg-page`}>{by.name} · {t("claims.by", { user: by.user })}</a> : <>
-                  <p>{t("open.free", { name: c.name })}</p>
+                {claims === undefined ? <p role="status">{t("open.checking")}</p> : by ? <a href={by.url} target="_blank" rel="noopener noreferrer" className={`${BUTTON} justify-self-start bg-page`}>{by.name} · {t("claims.by", { user: by.user })}</a> : <>
+                  {claims ? <p>{t("open.free", { name: c.name })}</p> : <p><a href={`${REPO}/issues`} target="_blank" rel="noopener noreferrer" className="text-link underline">{t("open.unsure")}</a></p>}
                   <a href={`${REPO}/issues/new?template=place.yml&title=${encodeURIComponent(full)}&name=${encodeURIComponent(full)}`} target="_blank" rel="noopener noreferrer" className={`${BUTTON} justify-self-start bg-page`}>{t("open.claim", { name: c.name })}</a>
                   <p className="text-muted">{t("open.claims")}</p>
                   <h3 className="pt-1 text-lg font-semibold">{t("with.ai")}</h3>

@@ -504,6 +504,8 @@
   "open.none": "Elle n’est pas dans cette liste. Toute ville d’au moins 5 000 habitants peut rejoindre la carte.",
   "open.lit": "{seen} sur {all} sur la carte",
   "open.free": "{name} n’est pas encore sur la carte. Construisez-la, et elle portera votre nom.",
+  "open.checking": "Vérification des villes déjà en construction…",
+  "open.unsure": "Pour le moment, nous ne pouvons pas voir qui construit déjà. Regardez d’abord les issues ouvertes sur GitHub.",
   "open.claim": "Réserver {name}",
   "open.claims": "Un formulaire s’ouvre sur GitHub, pour que les autres sachent que vous la construisez. Rien n’est envoyé avant votre validation là-bas.",
   "open.more": "Afficher plus",

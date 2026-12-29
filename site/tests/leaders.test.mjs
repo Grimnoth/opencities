@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { landOf, leaders, ranked } from "../src/lib/leaders.ts";
+import { landOf, leaders, onMap, ranked } from "../src/lib/leaders.ts";
 
 const place = (id, more = {}) => ({ id, added: "2026-12-01", center: [0, 0], ...more });
 const adds = (user, places, founder = false) => ({ user, founder, places: places.map((p) => ({ place: p, did: { added: 1 } })) });
@@ -45,4 +45,13 @@ test("a place without sizes, such as one from an older build, breaks nothing", (
 test("the places behind a score come with the one that counts most first", () => {
   const [ana] = leaders([{ ...adds("ana", [place("a"), place("b", { center: [0, 90] }), place("c", { center: [0, 10] })]), places: [...adds("ana", [place("a"), place("b", { center: [0, 90] }), place("c", { center: [0, 10] })]).places, { place: place("d"), did: { buildings: 2 } }] }], { a: size({ mapped: 1 }), b: size({ mapped: 9, population: 1 }), c: size({ mapped: 5, population: 8 }) });
   assert.deepEqual([ana.places.density, ana.places.population[0], ana.places.reach, ana.places.custom], [["b", "c", "a"], "c", ["a", "b", "c"], ["d"]]);
+});
+test("people who show the same number share a rank, also when the exact land differs", () => {
+  const people = [adds("late", [place("a", { added: "2026-12-09" })]), adds("early", [place("b", { added: "2026-12-02" })]), adds("small", [place("c")])];
+  const sizes = { a: size({ reach: 6003 }), b: size({ reach: 6000 }), c: size({ reach: 5000 }) };
+  assert.deepEqual(say(people, sizes, "land"), ["1 early 144", "1 late 144", "3 small 100"]);
+});
+test("a place without a date was there from the start", () => {
+  assert.deepEqual([undefined, null, "2026-12-01", "2026-12-03"].map((added) => onMap(added, Date.parse("2026-12-02") / 864e5)), [true, true, true, false]);
+  assert.equal(onMap("2026-12-03", null), true);
 });

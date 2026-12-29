@@ -72,7 +72,7 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
   const stars = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(Array.from({ length: 700 }, () => new THREE.Vector3().randomDirection().multiplyScalar(18).toArray()).flat(), 3));
   scene.add(new THREE.Points(stars, new THREE.PointsMaterial({ color: "#cfe8ff", size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.5 })));
   let over = false;
-  new THREE.TextureLoader().load(innerWidth < 700 ? "/earth-small.webp" : "/earth.webp", (t) => { if (over) return t.dispose(); t.anisotropy = 8; ball.uniforms.uMap.value = t; ball.uniforms.uShow.value = 1; });
+  new THREE.TextureLoader().load(innerWidth < 700 ? "/earth-small.webp" : "/earth.webp", (t) => { if (over) return t.dispose(); t.anisotropy = 8; ball.uniforms.uMap.value = t; ball.uniforms.uShow.value = 1; stir(); });
 
   const n = places.length, index = new Map(places.map((p, i) => [p.id, i])), spots = places.map((p) => at(...p.center)), up = new THREE.Vector3(0, 1, 0), turns = spots.map((s) => new THREE.Quaternion().setFromUnitVectors(up, s));
   const columns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.72, 1, 1, 6).translate(0, 0.5, 0), new THREE.ShaderMaterial({ vertexShader: columnVertex, fragmentShader: columnFragment }), n), paint = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
@@ -103,7 +103,9 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
   const mine = -new Date().getTimezoneOffset() / 4, home = { lat: 24, lon: mine + 12, far: 4.5 }, goal = { ...home }, cam = { ...home, lon: still ? home.lon : mine - 80, far: still ? 4.5 : 6.4 };
   // The first picture can stay for a while in a page that nobody looks at. So the camera has its place by then: from the middle of the earth, where it starts, the glow is all white.
   camera.position.copy(at(cam.lat, cam.lon, cam.far)); camera.lookAt(0, 0, 0);
-  let grow = 1, width = 1, height = 1, before = performance.now(), touched = 0, looking = false, hover: number | null = null, hint: number | null = null, picked: number | null = null, seen = true, frame = 0;
+  let grow = 1, width = 1, height = 1, before = performance.now(), touched = 0, looking = false, hover: number | null = null, hint: number | null = null, picked: number | null = null, seen = true, frame = 0, busy = 0;
+  /** Something changed, so the next frames are drawn. While nothing moves, none are, which saves the battery. */
+  const stir = () => { busy = performance.now() + 300; };
   const tags = Array.from({ length: 7 }, () => { const t = document.createElement("span"); t.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:6px;border-radius:99px;padding:3px 9px 3px 4px;font-size:13px;font-weight:500;visibility:hidden"; el.append(t); return t; });
   const fit = () => {
     width = Math.max(1, el.clientWidth); height = Math.max(1, el.clientHeight);
@@ -114,7 +116,7 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
     camera.updateProjectionMatrix();
     renderer.render(scene, camera);
   };
-  const sizes = new ResizeObserver(fit), watch = new IntersectionObserver((all) => { seen = all.at(-1)!.isIntersecting; });
+  const sizes = new ResizeObserver(() => { fit(); stir(); }), watch = new IntersectionObserver((all) => { seen = all.at(-1)!.isIntersecting; });
   sizes.observe(el); watch.observe(el);
   const screen = (i: number, h = tall[i]): [number, number] | null => { if (spots[i].dot(camera.position) < 1) return null; v.copy(spots[i]).multiplyScalar(1 + h * grow).project(camera); return [(v.x * 0.5 + 0.5) * width, (-v.y * 0.5 + 0.5) * height]; };
   const point = (s: THREE.Vector3, h: number): [number, number] | null => { v.copy(s).normalize(); if (v.dot(camera.position) < 1) return null; v.multiplyScalar(1 + h * grow).project(camera); return [(v.x * 0.5 + 0.5) * width, (-v.y * 0.5 + 0.5) * height]; };
@@ -130,9 +132,15 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw);
     const dt = Math.max(0, Math.min(0.05, (now - before) / 1000));
+    // Back in view, or back from another tab.
+    if (!seen || document.hidden || now - before > 1000) stir();
     before = now;
     if (!seen || document.hidden) return;
-    if (!still && !looking && now - touched > 3000) goal.lon += dt * 3;
+    const turning = !still && !looking && now - touched > 3000;
+    if (turning) goal.lon += dt * 3;
+    // The camera flies, the first lights come on, a ring runs out, or a line or a beam grows.
+    if (turning || Math.abs(goal.lat - cam.lat) + Math.abs(goal.lon - cam.lon) > 0.01 || Math.abs(goal.far - cam.far) > 0.001 || (!still && (now - born < 5000 || now - waveFrom < 1800 || (arc && now - arcFrom < 1200))) || (dreamed !== null && 0.26 - beamTall > 0.001)) stir();
+    if (now > busy) return;
     const f = still ? 1 : 1 - Math.exp(-dt * 4), g = still ? 1 : 1 - Math.exp(-dt * 7);
     cam.lat += (goal.lat - cam.lat) * f; cam.lon += (goal.lon - cam.lon) * f; cam.far += (goal.far - cam.far) * f;
     camera.position.copy(at(cam.lat, cam.lon, cam.far)); camera.lookAt(0, 0, 0); camera.updateMatrixWorld();
@@ -143,6 +151,7 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
     let c = 0;
     for (const i of active) {
       tall[i] += ((now - born < wake[i] ? 0 : want[i]) - tall[i]) * g;
+      if (Math.abs(want[i] - tall[i]) > 5e-4) stir();
       if (!want[i] && tall[i] < 0.002) { tall[i] = 0; active.delete(i); continue; }
       const w = thick * (i === lit ? 1.4 : 1) * Math.min(1, tall[i] / 0.01);
       columns.setMatrixAt(c, m.compose(spots[i], turns[i], size.set(w, Math.max(1e-6, tall[i] * grow), w)));
@@ -177,6 +186,7 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
     for (; k < tags.length; k++) tags[k].style.visibility = "hidden";
   };
   fit();
+  stir();
   frame = requestAnimationFrame(draw);
 
   /** The place under the pointer, anywhere along its column. */
@@ -191,19 +201,20 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
   const on: Record<string, (e: PointerEvent) => void> = {
     pointerdown: (e) => { down = [e.clientX, e.clientY]; moved = 0; view.setPointerCapture(e.pointerId); },
     pointermove: (e) => {
-      if (!down) { const free = rings.visible ? nearOpen(e) : null; hover = rings.visible ? null : near(e); view.style.cursor = hover === null && free === null ? "grab" : "pointer"; return; }
+      if (!down) { const free = rings.visible ? nearOpen(e) : null; const was = hover; hover = rings.visible ? null : near(e); if (hover !== was) stir(); view.style.cursor = hover === null && free === null ? "grab" : "pointer"; return; }
       const dx = e.clientX - down[0], dy = e.clientY - down[1], per = ((goal.far - 1) * 36) / height;
       down = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy); touched = performance.now();
       goal.lon -= dx * per; goal.lat = Math.max(-75, Math.min(75, goal.lat + dy * per));
     },
     pointerup: (e) => { if (down && moved < 8) { const free = rings.visible ? nearOpen(e) : null, i = free === null ? near(e) : null; if (free !== null) onOpen(free); else if (i !== null) onPick(places[i]); } down = null; },
     pointercancel: () => { down = null; },
-    pointerleave: () => { hover = null; },
+    pointerleave: () => { if (hover !== null) stir(); hover = null; },
   };
   for (const [k, f] of Object.entries(on)) view.addEventListener(k, f as EventListener);
 
   return {
     show(values, say, ends, there) {
+      stir();
       const max = Math.max(...values.values(), 1e-9), even = new Set(values.values()).size <= 1;
       says = say;
       share = Float32Array.from(places, (p) => { const x = values.get(p.id) ?? 0; return x && (even ? 0.2 : x / max); });
@@ -228,25 +239,26 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
       if (mid.length() < 0.05) mid.copy(spots[some[0]]);
       mid.normalize();
       const wide = Math.max(...some.map((i) => spots[i].angleTo(mid)));
-      looking = true; picked = some.length === 1 ? some[0] : null;
+      stir(); looking = true; picked = some.length === 1 ? some[0] : null;
       goal.lat = Math.max(-70, Math.min(70, Math.asin(mid.y) / D - Math.min(14, 6 + wide * 20))); goal.lon = round(Math.atan2(mid.x, mid.z) / D, goal.lon);
       goal.far = Math.max(some.length === 1 ? 2.3 : 2.1, Math.min(4.6, 1.9 + wide * 3.2));
     },
-    rest() { looking = false; picked = null; goal.far = home.far; goal.lat = home.lat; },
-    ground(names) { rings.visible = names !== null; if (names) { order = names; dropArc(); arcKey = ""; } else dreamed = null; },
+    rest() { stir(); looking = false; picked = null; goal.far = home.far; goal.lat = home.lat; },
+    ground(names) { stir(); rings.visible = names !== null; if (names) { order = names; dropArc(); arcKey = ""; } else dreamed = null; },
     dream(i) {
+      stir();
       if (i === null || !open[i]) { dreamed = null; return; }
       if (dreamed !== i) beamTall = 0;
       dreamed = i; beam.position.copy(holes[i]); beam.quaternion.setFromUnitVectors(up, v.copy(holes[i]).normalize());
       this.face(...open[i].center, 2.5);
     },
     face(lat, lon, far) { looking = true; picked = null; goal.lat = Math.max(-70, Math.min(70, lat - 6)); goal.lon = round(lon, goal.lon); goal.far = far; },
-    hint(id) { hint = id === null ? null : index.get(id) ?? null; },
-    fall(id) { const i = index.get(id); if (i === undefined) return; looking = true; picked = i; [goal.lat] = places[i].center; goal.lon = round(places[i].center[1], goal.lon); goal.far = 1.28; },
+    hint(id) { stir(); hint = id === null ? null : index.get(id) ?? null; },
+    fall(id) { const i = index.get(id); if (i === undefined) return; stir(); looking = true; picked = i; [goal.lat] = places[i].center; goal.lon = round(places[i].center[1], goal.lon); goal.far = 1.28; },
     ping(id) {
       const i = index.get(id);
       if (i === undefined) return;
-      wave.position.copy(spots[i]).multiplyScalar(1.004); wave.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), spots[i]); waveFrom = performance.now() + 500; hint = i;
+      wave.position.copy(spots[i]).multiplyScalar(1.004); wave.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), spots[i]); waveFrom = performance.now() + 500; hint = i; stir();
       if (!still && !looking && performance.now() - touched > 4000) goal.lon = round(places[i].center[1], goal.lon);
     },
     zoom(by) { goal.far = Math.max(1.35, Math.min(5.2, 1 + (goal.far - 1) * by)); touched = performance.now(); },

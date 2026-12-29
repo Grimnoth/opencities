@@ -504,6 +504,8 @@
   "open.none": "Bu listede yok. Nüfusu 5.000 veya üzeri olan her yer haritaya girebilir.",
   "open.lit": "Haritada: {seen}/{all}",
   "open.free": "Henüz haritada değil: {name}. İnşa et, senin adını taşısın.",
+  "open.checking": "Kimin yapmakta olduğuna bakılıyor…",
+  "open.unsure": "Şu anda kimin yapmakta olduğunu göremiyoruz. Önce GitHub'daki açık issue'lara bak.",
   "open.claim": "Sahiplen: {name}",
   "open.claims": "GitHub’da bir form açılır; böylece başkaları onu senin yaptığını bilir. Orada göndermeden hiçbir şey iletilmez.",
   "open.more": "Daha fazla göster",

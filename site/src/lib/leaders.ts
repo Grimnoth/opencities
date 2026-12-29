@@ -64,8 +64,11 @@ export function heights(people: Person[], sizes: Record<string, Size>): Record<s
   return Object.fromEntries(Object.entries(sizes).map(([id, s]) => { const land = ((2 * s.reach) / 1000) ** 2; return [id, { land, places: 1, buildings: s.drawn, density: Math.round(s.mapped / land), population: s.population, custom: custom.get(id) ?? 0, reach: 1 }]; }));
 }
 
-/** Everyone with a score in one ranking, the highest first. People with the same score share a rank, and whoever got there first is listed first. */
+/** Whether a place was on the map by a day, counted in days since 1970. The oldest places have no date, so they were there from the start. */
+export const onMap = (added: string | null | undefined, day: number | null) => day === null || !added || Date.parse(added) / 864e5 <= day;
+
+/** Everyone with a score in one ranking, the highest first. People who show the same whole number share a rank, and whoever got there first is listed first. */
 export function ranked(people: Leader[], by: Ranking): (Leader & { rank: number })[] {
-  const all = people.filter((l) => l.scores[by] > 0).sort((a, b) => b.scores[by] - a.scores[by] || a.last.localeCompare(b.last) || a.user.localeCompare(b.user));
-  return all.map((l) => ({ ...l, rank: 1 + all.findIndex((x) => x.scores[by] === l.scores[by]) }));
+  const shown = (l: Leader) => Math.round(l.scores[by]), all = people.filter((l) => l.scores[by] > 0).sort((a, b) => shown(b) - shown(a) || a.last.localeCompare(b.last) || a.user.localeCompare(b.user));
+  return all.map((l) => ({ ...l, rank: 1 + all.findIndex((x) => shown(x) === shown(l)) }));
 }

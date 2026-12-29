@@ -504,6 +504,8 @@
   "open.none": "Không có trong danh sách này. Mọi thị trấn từ 5.000 dân trở lên đều có thể lên bản đồ.",
   "open.lit": "{seen} trên {all} đã có trên bản đồ",
   "open.free": "{name} chưa có trên bản đồ. Hãy dựng nó, và nó sẽ mang tên bạn.",
+  "open.checking": "Đang kiểm tra xem ai đã bắt đầu xây dựng…",
+  "open.unsure": "Hiện chúng tôi chưa xem được ai đang xây dựng. Trước tiên hãy xem các issue đang mở trên GitHub.",
   "open.claim": "Nhận {name}",
   "open.claims": "Một biểu mẫu trên GitHub sẽ mở ra để mọi người biết bạn đang dựng. Không có gì được gửi cho đến khi bạn gửi ở đó.",
   "open.more": "Hiện thêm",

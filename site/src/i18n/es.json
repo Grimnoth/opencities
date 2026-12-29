@@ -504,6 +504,8 @@
   "open.none": "No está en esta lista. Cualquier localidad de 5.000 habitantes o más puede entrar en el mapa.",
   "open.lit": "{seen} de {all} en el mapa",
   "open.free": "{name} aún no está en el mapa. Constrúyela y llevará tu nombre.",
+  "open.checking": "Comprobando quién construye ya…",
+  "open.unsure": "Ahora mismo no podemos ver quién está construyendo ya. Mira primero los issues abiertos en GitHub.",
   "open.claim": "Reservar {name}",
   "open.claims": "Al reservar se abre un formulario en GitHub, para que los demás sepan que la estás construyendo. No se envía nada hasta que lo envíes allí.",
   "open.more": "Mostrar más",

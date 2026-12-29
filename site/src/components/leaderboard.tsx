@@ -2,13 +2,13 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { type Listed, NAME } from "@/lib/brand";
+import { type Listed, NAME, where } from "@/lib/brand";
 import type { OpenCity, Part } from "@/lib/cities";
 import type { Columns } from "@/lib/columns";
 import { localeOf, pathOf } from "@/lib/language";
-import { type Leader, type Ranking, RANKINGS, ranked } from "@/lib/leaders";
+import { type Leader, onMap, type Ranking, RANKINGS, ranked } from "@/lib/leaders";
 import type { Makers } from "@/lib/makers";
-import { EACH, pagesIn } from "@/lib/paging";
+import { boardAddress, boardAsked, EACH, pagesIn } from "@/lib/paging";
 import type { News } from "@/lib/contributors";
 import { BuildWith, IDEAS, StillOpen } from "./board-tabs";
 import { Landed } from "./landed";
@@ -38,17 +38,29 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
   const span = useMemo(() => { const all = places.flatMap((p) => (p.added ? [Date.parse(p.added) / 864e5] : [])); return { from: Math.min(...all), to: Math.max(...all) }; }, [places]);
   const chosen = list.find((l) => l.user === open);
 
-  useEffect(() => { const r = new URLSearchParams(location.search).get("by"); if (RANKINGS.includes(r as Ranking)) setBy(r as Ranking); }, []);
   useEffect(() => { document.title = `${t(TABS.find(([, href]) => href === tab)![0])} | ${NAME}`; }, [tab, t]);
-  // The tabs change in the page, so the globe stays, and the back button works.
-  useEffect(() => { const back = () => { const at = TABS.find(([, href]) => location.pathname.endsWith(href))?.[1]; if (at) { setTab(at); setInside(null); } }; addEventListener("popstate", back); return () => removeEventListener("popstate", back); }, []);
-  const turn = (to: Tab) => { if (to === tab) return; setTouring(false); setGrowing(false); setDay(null); setInside(null); setOpen(null); setDream(null); setPart(null); setBy(RANKINGS[0]); setPage(0); setTab(to); history.pushState(null, "", to); };
   const [sought, setSought] = useState<string | null>(null);
+  // The tabs change in the page, so the globe stays, and the back button works. A shared link opens the same ranking, page and person.
+  useEffect(() => {
+    const read = () => {
+      const at = TABS.find(([, href]) => location.pathname.endsWith(href))?.[1];
+      if (at !== TABS[0][1]) return at;
+      const { by, page, user } = boardAsked(location.search, location.hash, RANKINGS, (r) => ranked(leaders, r).map((l) => l.user));
+      setBy(by); setPage(page); setOpen(user); setSought(user);
+      return at;
+    };
+    const back = () => { const at = read(); if (at) { setTouring(false); setTab(at); setInside(null); } };
+    read();
+    addEventListener("popstate", back);
+    return () => removeEventListener("popstate", back);
+  }, [leaders]);
+  const address = (r: Ranking, to: number, user: string | null) => boardAddress(location.pathname, r, to, user, RANKINGS[0]);
+  const turn = (to: Tab) => { if (to === tab) return; setTouring(false); setGrowing(false); setDay(null); setInside(null); setOpen(null); setDream(null); setPart(null); setBy(RANKINGS[0]); setPage(0); setTab(to); history.pushState(null, "", to); };
   /** Shows somebody in the ranking, or among all contributors when they aren't in it. */
   const visit = (user: string) => {
-    const at = ranked(leaders, board ? by : RANKINGS[0]).findIndex((l) => l.user === user);
+    const r = board ? by : RANKINGS[0], at = ranked(leaders, r).findIndex((l) => l.user === user);
     if (at < 0) { location.href = `/contributors#${user}`; return; }
-    turn(TABS[0][1]); setInside(null); setPage(Math.floor(at / EACH)); setOpen(user); setSought(user);
+    turn(TABS[0][1]); setInside(null); setPage(Math.floor(at / EACH)); setOpen(user); setSought(user); history.replaceState(null, "", address(r, 0, user));
   };
   // Their row can be far below on a phone.
   useEffect(() => { if (!sought || tab !== TABS[0][1]) return; rows.current?.querySelector(`[data-user="${CSS.escape(sought)}"]`)?.scrollIntoView(); setSought(null); }, [sought, tab]);
@@ -68,7 +80,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
     if (!choosing) globe.current?.ground(null);
     if (choosing) { globe.current?.show(new Map()); return globe.current?.ground(free.flatMap((c, i) => (part === null || c.part === part ? [i] : [])).slice(0, 24)); }
     if (!board) return globe.current?.show(new Map(IDEAS.map(([, id]) => [id, 1])));
-    const there = (id: string) => { const added = byId.get(id)?.added; return day === null || (added != null && Date.parse(added) / 864e5 <= day); };
+    const there = (id: string) => onMap(byId.get(id)?.added, day);
     const ids = (chosen ? chosen.places[by] : Object.keys(heights)).filter(there), ends = by === "reach" && day === null ? (chosen ?? list[0])?.places.reach : null;
     const values = new Map(ids.flatMap((id) => { const x = chosen && by === "custom" ? chosen.made[id] : heights[id]?.[by]; return x ? [[id, x] as const] : []; }));
     // For these two, one place alone has no number to tell.
@@ -98,7 +110,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
     tops.current = now;
   }, [by, page]);
 
-  const choose = (r: Ranking) => { setTouring(false); setInside(null); setBy(r); setPage(0); setOpen(null); history.replaceState(null, "", r === RANKINGS[0] ? location.pathname : `${location.pathname}?by=${r}`); };
+  const choose = (r: Ranking) => { setTouring(false); setInside(null); setBy(r); setPage(0); setOpen(null); history.replaceState(null, "", address(r, 0, null)); };
   const tour = () => { if (touring) return setTouring(false); setInside(null); setBy(RANKINGS[0]); setPage(0); setOpen(first[RANKINGS[0]]?.user ?? null); setTouring(true); };
 
   const stage = (
@@ -112,7 +124,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
       {!inside && ready && board && <div className="absolute inset-x-3 bottom-3 flex items-center gap-2.5 min-[900px]:inset-x-5 min-[900px]:bottom-5">
         <button aria-pressed={growing} onClick={() => { setTouring(false); setOpen(null); if (!growing && day === null) setDay(span.from); setGrowing(!growing); }} className={`${GLASS} flex min-h-11 shrink-0 items-center gap-2 px-3.5 text-[15px]`}><svg viewBox="0 0 14 14" className="size-3.5" fill="currentColor" aria-hidden><path d={growing ? "M2 1h3.5v12H2zM8.5 1H12v12H8.5z" : "M2 1l11 6-11 6z"} /></svg><span className="max-sm:sr-only">{t("leaders.grow")}</span></button>
         <input type="range" aria-label={t("leaders.grow")} min={span.from} max={span.to} step="any" value={day ?? span.to} onChange={(e) => { const to = +e.target.value; setGrowing(false); setDay(to >= span.to ? null : to); }} className="h-11 min-w-0 flex-1 cursor-pointer accent-[#f3c56b]" />
-        <span className="shrink-0 text-end text-sm tabular-nums [text-shadow:0_1px_8px_#03070c]">{new Intl.DateTimeFormat(localeOf(language), { month: "short", day: "numeric", timeZone: "UTC" }).format((day ?? span.to) * 864e5)}<br />{count("leaders.places", day === null ? places.length : places.filter((p) => p.added && Date.parse(p.added) / 864e5 <= day).length)}</span>
+        <span className="shrink-0 text-end text-sm tabular-nums [text-shadow:0_1px_8px_#03070c]">{new Intl.DateTimeFormat(localeOf(language), { month: "short", day: "numeric", timeZone: "UTC" }).format((day ?? span.to) * 864e5)}<br />{count("leaders.places", day === null ? places.length : places.filter((p) => onMap(p.added, day)).length)}</span>
       </div>}
       {!inside && <div className="absolute end-5 bottom-24 hidden gap-1.5 min-[900px]:grid">
         <button aria-label={t("leaders.closer")} onClick={() => globe.current?.zoom(0.7)} className={`${GLASS} size-11 text-xl`}>+</button>
@@ -147,7 +159,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
             const on = l.user === open;
             return (
               <li key={l.user} data-user={l.user} className={`scroll-mt-[46svh] rounded-lg min-[900px]:scroll-mt-20 ${on ? "bg-surface outline-2 outline-[#f3c56b]" : "hover:bg-surface"}`}>
-                <button aria-expanded={on} onClick={() => { setTouring(false); setInside(null); setOpen(on ? null : l.user); }} className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-start sm:px-3">
+                <button aria-expanded={on} onClick={() => { setTouring(false); setInside(null); setOpen(on ? null : l.user); history.replaceState(null, "", address(by, page, on ? null : l.user)); }} className="flex w-full items-center gap-3 rounded-lg px-2 py-2.5 text-start sm:px-3">
                   <span className={`grid size-9 shrink-0 place-items-center rounded-full font-semibold tabular-nums ${l.rank === 1 ? "bg-[#f3c56b] text-black" : ""}`}>{number.format(l.rank)}</span>
                   <Image src={`https://github.com/${l.user}.png`} alt="" width={44} height={44} className="size-11 shrink-0 rounded-full bg-surface" />
                   <span className="grid min-w-0 flex-1 gap-1.5">
@@ -165,7 +177,7 @@ export function Leaderboard({ tab: asked, open: free, parts, news, leaders, plac
             );
           })}
         </ol>
-        <Pages page={page} count={pagesIn(list.length)} onPage={(to) => { setTouring(false); setPage(to); setOpen(null); top.current?.scrollIntoView(); }} />
+        <Pages page={page} count={pagesIn(list.length)} onPage={(to) => { setTouring(false); setPage(to); setOpen(null); history.pushState(null, "", address(by, to, null)); top.current?.scrollIntoView(); }} />
       </div>}
     </People>
   );
@@ -196,7 +208,7 @@ function Inside({ place, onClose, onUser }: { place: Listed; onClose: () => void
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent" />
       <button aria-label={t("leaders.globe")} title={t("leaders.globe")} onClick={onClose} className={`${GLASS} absolute end-3 top-3 grid size-11 place-items-center min-[900px]:end-5 min-[900px]:top-5`}><svg viewBox="0 0 14 14" className="size-3.5" stroke="currentColor" strokeWidth="1.8" aria-hidden><path d="M1 1l12 12M13 1L1 13" /></svg></button>
       <div className="absolute inset-x-0 bottom-0 grid gap-2.5 p-4 min-[900px]:gap-4 min-[900px]:p-7">
-        <div><h2 className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none">{place.name}</h2>{place.region && <p className="mt-1.5 text-base text-[#d3dbe2]">{place.region}</p>}</div>
+        <div><h2 className="font-serif text-[clamp(2rem,5vw,4rem)] leading-none">{place.name}</h2>{where(place) && <p className="mt-1.5 text-base text-[#d3dbe2]">{where(place)}</p>}</div>
         {makers.length > 0 && <div className="flex flex-wrap items-center gap-2 text-base">
           {makers.slice(0, 6).map((user) => <button key={user} onClick={() => onUser(user)} title={user} aria-label={user} className="flex min-h-11 items-center gap-2 rounded-full pe-1 font-semibold hover:underline"><Image src={`https://github.com/${user}.png`} alt="" width={34} height={34} className="size-8.5 rounded-full ring-2 ring-white/70" />{makers.length < 3 && user}</button>)}
         </div>}

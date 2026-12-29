@@ -34,7 +34,8 @@ export function Landed({ news, places, onNews, onPlace }: { news: News[]; places
     return minutes < 60 ? say.format(-minutes, "minute") : minutes < 1440 ? say.format(-Math.round(minutes / 60), "hour") : say.format(-Math.round(minutes / 1440), "day");
   };
   const what = (n: News) => { const p = places.get(n.place)!; return <><b className="font-semibold">{n.user}</b> <span className="text-muted">·</span> {p.name}<span className="text-muted">: {says(p, n.did)}</span></>; };
-  const day = new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric" }), days = now === null ? [] : [...Map.groupBy(list, (n) => day.format(new Date(n.when)))];
+  const day = new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric" }), days = new Map<string, News[]>();
+  if (now !== null) for (const n of list) { const on = day.format(new Date(n.when)); days.set(on, [...(days.get(on) ?? []), n]); }
   return (
     <section onPointerEnter={() => { held.current = true; }} onPointerLeave={() => { held.current = false; }} onFocus={() => { held.current = true; }} onBlur={() => { held.current = false; }} className="isolate overflow-hidden rounded-lg border border-line text-base">
       <button aria-expanded={open} onClick={() => setOpen(!open)} className={`group relative isolate block w-full overflow-hidden text-start text-white ${open ? "bg-[#15202b]" : "min-h-34 bg-[#15202b]"}`}>
@@ -54,7 +55,7 @@ export function Landed({ news, places, onNews, onPlace }: { news: News[]; places
         {!open && list.length > 1 && <span aria-hidden key={`time ${shown.number}`} className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#f3c56b] motion-safe:animate-[fill_5s_linear_forwards] motion-reduce:hidden group-hover:[animation-play-state:paused] rtl:origin-right" />}
       </button>
       {open && <div className="max-h-[34rem] overflow-y-auto overscroll-contain border-t border-line px-3 pb-3">
-        {days.map(([name, some]) => (
+        {[...days].map(([name, some]) => (
           <div key={name}>
             <h3 className="sticky top-0 z-10 bg-page pt-3 pb-1.5 text-sm font-semibold text-muted">{name}</h3>
             {/* A line runs down through each day, so the days read as one story. */}
