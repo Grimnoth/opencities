@@ -203,6 +203,16 @@ function draw(near) {
   facade(corner[2], row(5, 3.75), 13.18);
   const eastEnd = wing(box(110.61, 124.29, 35.47, 45.13), 9.35, 12.95, false, 3.45);
   for (const f of eastEnd) facade(f, row(Math.floor(f.long / 3.2), 3.12), 9.35, { west: true });
+  // The two administrative footprints together form a single high
+  // pavilion behind the lower return occupied by the museum.
+  const link = wing(box(96.08, 110.72, -37, -19.94), 13.11, 21.03, true, 6.03);
+  for (const i of [0, 2]) facade(link[i], row(4, 3.2), 13.11, { dormers: 2 });
+  for (const i of [1, 3]) facade(link[i], row(2, 3.04, i === 1 ? -4.41 : 4.41), 13.11);
+  if (near) {
+    stack(link[0], 0.2, -8.6, 19.5, 22.25);
+    stack(link[0], 1.61, -4.55, 17.04, 21.62);
+  }
+
   // The concave brick fronts of the paired lodges turn towards the gate.
   for (const e of both) {
     const outside = e > 0 ? 35.47 : -17.16;
@@ -366,6 +376,6 @@ await publish(
   "w64924158",
   at,
   angle,
-  "Exterior drawn in site/scripts/art/rouen-hotel-dieu.mjs. The connected ranges follow the OSM plan and IGN roof profiles. The clock, dormers, chimneys, window spacing and colours are estimated. Includes both gate lodges, the enclosing walls and the west car park. Railing details, bay markings and parked vehicles are illustrative.",
-  { plain, hollow: true, terrainFit: true, replaces: ["w64924317"] },
+  "Exterior drawn in site/scripts/art/rouen-hotel-dieu.mjs. The connected ranges follow the OSM plan and IGN roof profiles. The clock, dormers, chimneys, window spacing and colours are estimated. Includes both gate lodges, the enclosing walls and the west car park, adjoining south pavilion, gardens and courts. Garden beds, canopy positions and paving are approximate. Railing details, bay markings and parked vehicles are illustrative.",
+  { plain, hollow: true, terrainFit: true, replaces: ["w64924317", "w64913215", "w64914191"] },
 );

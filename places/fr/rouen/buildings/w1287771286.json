@@ -1,0 +1,22 @@
+{
+  "id": "w1287771286",
+  "name": "Théâtre de La Foudre",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 11.24,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6927_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/1287771286/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6927_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://api.openstreetmap.org/api/0.6/way/65323393/full.json",
+    "https://www.petit-quevilly.fr/fileadmin/user_upload/MAG_SEPTEMBRE_2021_mag_web.pdf"
+  ],
+  "notes": "The west foyer and gallery share the theatre model. The highest return on the foyer is at 20.26 m above sea level, over local ground at 9.02 m. Window depths, frame divisions and colours are approximate. Poster artwork is omitted."
+}

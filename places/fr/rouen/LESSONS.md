@@ -53,3 +53,12 @@
 
 - **Look behind the clock for the lantern.** Its axis is about 11 m behind the façade. The surface grid misses the cupola, so the two chimneys on the north wing appear highest. Including class 1 in the point cloud brings back the columns and cupola at 26.15 m above the site.
 - **Fit the western car park to the drawn ground.** The site drops nearly six metres from the north wall to the railings by the square. Cut even the narrow white stripes along the terrain triangles. Otherwise parts of a row disappear below the asphalt. Use `terrainFit` for the whole model and extend the masonry below the ground on the downhill side.
+
+## Rouen neighbourhoods
+
+- **Compare both spires in the point cloud.** A one-metre sampling interval missed the tips at Saint-Paul by several metres. The raw returns reach almost exactly the same height on both sides. At Saint-André the highest returns belong to the stair turret above the roof terrace.
+- **Look on both sides of a narrow outline.** At Porte Guillaume-Lion the survey places the ridge about 3 m closer to the quay than the mapped centre. Move the passage with the model so that the walkable strip stays under the arch.
+- **Check the raw returns on the port buildings.** The surface grid misses the Marégraphe roof, which appears in the unclassified points. At the sugar silo the bare ground grid follows the cone. Compare levels on the apron around the drum before placing the model. The port script lowers only the high samples under and beside that roof and leaves the fine quay grids intact.
+- **Compare the raw points with a cross section.** Tree crowns over the clock house reach 20 m in the grid. The glass roof reaches just over 10 m. At Saint-Julien, the same grid misses the west cross, which has returns at 14.97 m.
+- **Fit the base of Fontaine Sainte-Marie at street level.** The reservoir lawn sits about 4.5 m higher than the entrance steps. Using the middle of the footprint as the datum buries the lower flight.
+- **Check the tree layer in the cour d’honneur.** The four rows are already in `trees.bin`. The Hôtel-Dieu script supplies low planting and the walks around them.

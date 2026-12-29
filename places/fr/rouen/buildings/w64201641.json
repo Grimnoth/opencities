@@ -1,0 +1,20 @@
+{
+  "id": "w64201641",
+  "name": "Hôtel de Région de Normandie",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 22.94,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0562_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/64201641/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Rouen_-_H%C3%B4tel_de_r%C3%A9gion_%28caserne_Jeanne_d%27Arc%29.jpg",
+    "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG%3A2154&BBOX=562307%2C6928064%2C562497%2C6928214&WIDTH=1330&HEIGHT=1050&FORMAT=image%2Fjpeg"
+  ],
+  "notes": "Main roof above the pediment at 29.23 m above sea level over ground at 6.29 m. Includes the original range along the forecourt, up to the modern extension. Dormers, window spacing, colours and the simplified relief are estimates."
+}

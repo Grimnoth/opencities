@@ -1,0 +1,21 @@
+{
+  "id": "w63606072",
+  "name": "Tour Saint-André",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 34.3,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0561_6929_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "notes": "IGN LiDAR HD relative to local ground at 12.58 m above sea level. The flat top lies below the three pinnacles and stair turret. The model follows the roof scan about 0.8 m from the mapped centre. The openings, carving and balustrade are approximate.",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/63606072/full.json",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Tour_Saint_Andr%C3%A9_-_Rouen_%28FR76%29_-_2021-11-14_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:RouenEgliseStAndre_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:Tour_Saint_Andr%C3%A9_-_Rouen_%28FR76%29_-_2023-06-17_-_2.jpg"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "w65318582",
+  "name": "Chapelle Saint-Julien",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 14.97,
+      "source": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6927_PTS_LAMB93_IGN69.copc.laz",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/65318582/full.json",
+    "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0559_6927_PTS_LAMB93_IGN69.copc.laz",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://data.geopf.fr/wms-r?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG%3A2154&BBOX=559028%2C6926294%2C559100%2C6926361&WIDTH=360&HEIGHT=335&FORMAT=image%2Fjpeg",
+    "https://www.petit-quevilly.fr/fileadmin/medias/DECOUVRIR_LA_VILLE/Patrimoine_et_histoire/Histoire/Chapelle_saint_julien/Chapelle_Saint-Julien.pdf#page=2",
+    "https://commons.wikimedia.org/wiki/File:Chapelle_Saint-Julien_de_Petit-Quevilly2.JPG",
+    "https://commons.wikimedia.org/wiki/File:Chapelle_Saint-Julien_Petit-Quevilly.JPG",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_occidentale_chapelle_Saint-Julien_de_Petit-Quevilly.JPG"
+  ],
+  "notes": "The highest return on the west cross reaches 14.97 m above ground. The exterior includes the projecting buttresses around the nave, choir and apse. The portal, cross, opening sizes and stonework are approximate."
+}

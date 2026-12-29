@@ -19,6 +19,180 @@ export function enclosure(s, at, angle, near) {
   const map = ([x, n]) => [x * c - n * d, x * d + n * c];
   const area = (m, ring, h) => g.area(m, ring.map(map), h, { cell: near ? 1.6 : 5.3 });
 
+  // Gravel beds and walks around the cour d'honneur. The five green
+  // islands and all 22 trees already belong to the city (trees.bin).
+  const gravel = "stone #d4c6a9",
+    lawn = "planting #72824d";
+  const path = (points, width, h = 0.13) => g.walk(points.map(map), width, { m: gravel, h, every: 0 });
+  path(
+    [
+      [39.8, 7.77],
+      [76.7, 7.77],
+    ],
+    3.65,
+  );
+  path(
+    [
+      [82.3, 7.85],
+      [118.5, 7.85],
+    ],
+    3.65,
+  );
+  for (const [x0, x1] of [
+    [43.4, 48],
+    [77.55, 81.25],
+    [101.7, 108.9],
+  ])
+    for (const [n0, n1] of [
+      [-19.85, x0 > 70 && x0 < 80 ? 5.7 : 6.1],
+      [x0 > 70 && x0 < 80 ? 10.95 : 9.55, 35.6],
+    ])
+      area(gravel, box(x0, x1, n0, n1), 0.11);
+  const circle = (x, n, r) =>
+    Array.from({ length: near ? 32 : 12 }, (_, i) => {
+      const a = (2 * Math.PI * i) / (near ? 32 : 12);
+      return [x + r * Math.cos(a), n + r * Math.sin(a)];
+    });
+  const border = (ring, h = 0.235) => g.curb([...ring, ring[0]].map(map), { m: stone, h, thick: 0.19 });
+  border(circle(79.48, 7.83, 2.77));
+  if (near) {
+    for (const [a, b, n] of [
+      [52.9, 73, 1.52],
+      [83.23, 98.6, 1.95],
+      [53, 73.1, 14.24],
+      [83.3, 98.7, 14.64],
+    ])
+      g.leafy(
+        [
+          [a - 1.6, n],
+          [b + 1.6, n],
+        ].map(map),
+        { wide: 2.55, high: 0.84, m: "planting #506238" },
+      );
+    g.bush(...map([79.48, 7.83]), 2.08, 1.07, "planting #744d41");
+  }
+
+  // The round opening on the north terrace is below paving level in
+  // the survey. Keep the raised rim but do not excavate the terrain.
+  area("stone #c8c0b4", box(-31.1, 15.4, 16.9, 54.8), 0.1);
+  const well = circle(-1.5, 40.5, 4.61);
+  area("stone #615e52", well, 0.27);
+  border(well, 1.33);
+  border(circle(-1.5, 40.5, 5.25), 0.37);
+  if (near) {
+    for (let i = -6; i <= 3; i++) area(stone, box(4.5 * i - 0.045, 4.5 * i + 0.045, 16.9, 54.8), 0.14);
+    for (let i = 0; i < 8; i++) area(stone, box(-31.1, 15.4, 20 + i * 4.5, 20.07 + i * 4.5), 0.15);
+  }
+
+  // The two small yards and the clipped walks behind the west range.
+  area(gravel, box(-83, -38.7, -17.35, 4.5), 0.11);
+  area(lawn, box(-75.1, -39.2, 12.4, 33.85), 0.15);
+  const walk = [
+    [-69.1, 16.4],
+    [-44, 16.4],
+    [-44, 30.5],
+    [-69.1, 30.5],
+  ];
+  path([...walk, walk[0]], 2.14, 0.23);
+  if (near) {
+    for (const n of [19.9, 26.8]) {
+      const line = [
+        [-66.7, n],
+        [-49.2, n],
+      ].map(map);
+      g.leafy(line, { wide: 2.45, high: 2.6, m: "planting #607141" });
+      for (const [x, y] of g.spots(line, 3.55, 0.9))
+        g.bush(x, y, 1.75, 2.17, "planting #53663e", { z: g.ground(x, y) + 2.4 });
+    }
+  }
+
+  // Garden behind the south wing, with the enclosed beds and short paths
+  // visible south of the Flaubert pavilion. Canopy positions are estimates.
+  area(
+    lawn,
+    [
+      [45.8, -67.35],
+      [79, -67.35],
+      [79, -60.6],
+      [105.2, -60.6],
+      [105.2, -52],
+      [124.25, -52],
+      [124.25, -30],
+      [110.7, -30],
+      [110.7, -37],
+      [96.1, -37],
+      [96.1, -29],
+      [45.8, -29],
+    ],
+    0.12,
+  );
+  path(
+    [
+      [107.2, -44],
+      [108.4, -48.9],
+      [104.2, -50.5],
+      [98.6, -47.6],
+    ],
+    1.2,
+    0.22,
+  );
+  path(
+    [
+      [108.4, -48.9],
+      [115.7, -50.4],
+      [121.7, -48.3],
+    ],
+    1.26,
+    0.225,
+  );
+  path(
+    [
+      [47, -41],
+      [49.1, -41],
+      [49.1, -36.4],
+      [83, -36.4],
+    ],
+    1.55,
+    0.23,
+  );
+  if (near) {
+    for (const [x, n, w, h] of [
+      [52, -33.5, 7, 3.6],
+      [60, -33.5, 4.1, 3.6],
+      [66, -33.5, 7.7, 3.6],
+      [102, -46.5, 3.4, 3.1],
+      [111, -45.9, 5.5, 2.9],
+      [117.2, -46.6, 3.1, 3.4],
+    ]) {
+      const p = box(x, x + w, n - h / 2, n + h / 2);
+      area("planting #796949", p, 0.27);
+      border(p, 0.38);
+      for (let j = 0; j < 2; j++)
+        g.leafy(
+          [
+            [x + 0.41, n + (j - 0.5) * 1.3],
+            [x + w - 0.41, n + (j - 0.5) * 1.3],
+          ].map(map),
+          { wide: 0.94, high: 0.71, m: j ? "planting #87905b" : "planting #737744" },
+        );
+    }
+    for (const [x, n, h, r] of [
+      [52, -49, 6.8, 4.2],
+      [59, -46, 7, 4.3],
+      [64, -54, 5.8, 3.2],
+      [61, -62, 6, 3.6],
+      [72, -46, 6.7, 4.4],
+      [77, -57, 5, 3.6],
+      [83, -51, 7.2, 4.2],
+      [90, -54, 13.2, 5.4],
+      [95, -49, 12, 4.6],
+      [100, -41.3, 15.2, 4.9],
+      [113.7, -39.8, 10.3, 3.3],
+      [121.2, -38.8, 16.3, 4.15],
+    ])
+      g.small(...map([x, n]), h, r, x % 2 ? "planting #51663a" : "planting #657a42", { clumps: 5 });
+  }
+
   // Western lot, OSM 102219808. The bare northern apron is separate from
   // the marked rows. The short south return runs behind the end pavilion.
   const lot = [
@@ -140,7 +314,7 @@ export function enclosure(s, at, angle, near) {
   );
   wall(
     [
-      [124.5, -29.9],
+      [124.5, -33.52],
       [124.5, -51.2],
       [123.6, -52.2],
       [105.6, -52.3],

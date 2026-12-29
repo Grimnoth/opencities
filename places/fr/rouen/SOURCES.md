@@ -125,7 +125,7 @@ node --experimental-strip-types site/scripts/art/rouen-rails.mjs
 node --experimental-strip-types site/scripts/art/rouen-walls.mjs
 ```
 
-## Seine Innopolis, Hôtel-Dieu, Sainte-Madeleine and Théâtre des Arts
+## Seine Innopolis and the Rouen neighbourhoods
 
 Original exterior models by omartineau, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sources checked on 2026-12-29. Run each script from the repository root with Node. The building files below list the exact map, survey and photo links. No images or plans are embedded.
 
@@ -151,3 +151,12 @@ The [church](buildings/w64922465.json) includes its separately mapped portico. A
 Run `node site/scripts/art/rouen-theatre.mjs`. The [survey and photo references](buildings/w63210904.json) include tile 0561-6929. The 50 cm grids cover the Lambert-93 rectangle from 561349, 6928293 to 561462, 6928430. The roof facing the square is about 23 m high, the rear wing 17.4 m and the stage tower 30.85 m. The roof lights reach 31.67 m above ground at 10.55 m. The [IGN aerial view](https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=ORTHOIMAGERY.ORTHOPHOTOS&CRS=EPSG:4326&BBOX=49.4390,1.0887,49.4402,1.09040&WIDTH=984&HEIGHT=1068&FORMAT=image/jpeg&STYLES=) separates the two groups of roof lights.
 
 The opera's visitor guide and Wikimedia Commons show the entrance recess. The side and rear window bands follow Panoramax views by TheFighter137 (east and west), tykayn (north) and ludo7620 (north-east), all [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This recent building has simple volumes, generic openings and estimated colours. Lettering, posters and sculpture are omitted.
+
+### Additional landmarks
+
+Run `node site/scripts/art/rouen-<group>.mjs` with the group names below. Each file in [buildings](buildings/) gives the individual references, survey tile, height datum and estimates. The licences and date above apply throughout.
+
+- `musees` draws [Flaubert](buildings/w64920532.json), the [Muséum](buildings/w64180707.json) as surveyed before redevelopment, and the historic [Hôtel de Région](buildings/w64201641.json). `fontaine` draws [Sainte-Marie](buildings/w64452088.json) from the lower landing. Commons photographs by Parisette, François Leclercq, Fab5669, Paubry76, Chabe01 and Giogo informed these models. The south pavilion, beds and walks belong to `hotel-dieu`.
+- `clochers` draws Saint-Godard, Saint-Paul, Tour Saint-André and Porte Guillaume-Lion. The raw returns place the gate about 3 m towards the quay from its OSM outline. Its grille is shown open.
+- `jardin` draws the clock house, tropical ranges, orangery and pavilion. The city plans and aerial view supersede the old tropical ranges. `saint-julien` draws the chapel from the municipal booklet and the scan.
+- `port` draws the Marégraphe, Chai à vin, silo and Théâtre de la Foudre. The silo cap reaches 57.33 m NGF, 50.81 m above its apron. OSM gives 31.2 m. The script corrects anomalous ground samples within 36 m of the centre. The two theatre wings keep distinct outlines. The glazing follows the cover and page 14 of Petit Quevilly Mag, September 2021.
