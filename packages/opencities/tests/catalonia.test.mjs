@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EMPTY, heightOf, scaleOf, wholePicture } from "../src/builder/catalonia.mjs";
 import { lightWells, slightCorners } from "../src/builder/records.mjs";
-import { matched } from "../src/builder/matched.mjs";
+import { besideRoads, matched } from "../src/builder/matched.mjs";
 import sharp from "sharp";
 import { enclosed, withoutWells } from "../src/builder/wells.mjs";
 
@@ -62,4 +62,13 @@ test("a picture that was cut off isn't taken for a whole one", async () => {
   assert.equal(wholePicture(png.subarray(0, png.length - 5)), false);
   assert.equal(wholePicture(png.subarray(0, 30)), false);
   assert.equal(wholePicture(Buffer.from("<html>busy</html>")), false);
+});
+
+test("a treetop over a street goes back to the sidewalk, and none stands in the traffic", () => {
+  // A street 10 m wide that runs north, in half meters.
+  const roads = [[10, [[0, -200], [0, 200]]]], trees = [[7, 0, 9], [30, 0, 9], [1, 50, 9], [-6, 80, 12, 3], [8, 100, 9]];
+  const kept = besideRoads(trees, roads, { standing: [[12, 101, 8]] });
+  // The one on the sidewalk stays, the ones near the edge move out, and the ones in the middle or beside another tree go.
+  assert.deepEqual(kept, [[30, 0, 9], [11, 0, 9], [-11, 80, 12, 3]]);
+  assert.deepEqual(besideRoads([[7, 0, 9]], roads, { closed: ([x]) => x > 10 }), []);
 });
