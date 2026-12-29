@@ -11,7 +11,7 @@ import type { Key } from "@/lib/language";
 
 const KEY = "opencities.decisions", WHO = "opencities.decisions.who";
 const LINK = "font-medium text-link underline", CHIP = "rounded-md border border-line px-1.5 py-0.5 font-mono text-xs uppercase tracking-wide text-muted";
-const GROUPS: Group[] = ["decide", "stale", "plain"];
+const GROUPS: Group[] = ["decide", "stale", "claude", "plain"];
 const WORD: Record<(typeof PLAIN)[number], Key> = { "Go": "dev.decisions.choice.go", "Not yet": "dev.decisions.choice.notyet", "No": "dev.decisions.choice.no" };
 const read = <T,>(key: string, or: T): T => { try { return JSON.parse(localStorage.getItem(key) ?? "null") ?? or; } catch { return or; } };
 const keep = (key: string, value: unknown) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* storage is blocked */ } };
@@ -19,7 +19,7 @@ const short = (sha: string) => <code dir="ltr">{sha.slice(0, 9)}</code>;
 
 function Card({ i, c, set }: { i: Item; c: Choice | undefined; set: (c: Choice) => void }) {
   const { t } = useText(), card = i.card, sha = shaOf(i), key = cardKeyOf(i), options = optionsOf(i), chosen = answers(c, i) ? c : undefined;
-  const choose = (choice: string) => set({ sha, card: key, choice, note: chosen?.note ?? "" });
+  const put = (more: Partial<Choice>) => set({ sha, card: key, choice: chosen?.choice ?? "", note: chosen?.note ?? "", settled: chosen?.settled ?? [], ...more });
   // The plain choices are the site's own words, so they are translated, on a card too. A card's own choices are shown as its agent wrote them.
   const label = (o: string) => (Object.hasOwn(WORD, o) ? t(WORD[o as keyof typeof WORD]) : o);
   return (
@@ -41,6 +41,7 @@ function Card({ i, c, set }: { i: Item; c: Choice | undefined; set: (c: Choice) 
         </p>
       </header>
       {i.group === "stale" && card && <p className="rounded-lg border border-[#9a6700] p-3 text-base"><T k="dev.decisions.stale" values={{ card: `\u2066${card.sha.slice(0, 9)}\u2069`, head: `\u2066${i.head.slice(0, 9)}\u2069` }} /></p>}
+      {card?.claude && <p className="rounded-lg border border-line p-3 text-base text-muted"><T k="dev.decisions.claude" values={{ take: t("dev.decisions.take") }} /></p>}
       {card ? <p dir="auto">{card.summary}</p> : <p className="text-base text-muted"><T k="dev.decisions.nocard" /></p>}
       {i.pictures.length > 0 ? (
         <div className={`grid gap-3 ${i.pictures.length >= 3 ? "sm:grid-cols-3" : i.pictures.length === 2 ? "sm:grid-cols-2" : ""}`}>
@@ -55,18 +56,35 @@ function Card({ i, c, set }: { i: Item; c: Choice | undefined; set: (c: Choice) 
       {card && card.evidence.length > 0 && <ul className="list-disc ps-5 text-base">{card.evidence.map((e, n) => <li key={n} dir="auto">{e}</li>)}</ul>}
       {card?.risk && <p className="text-base"><b><T k="dev.decisions.risk" /></b> <span dir="auto">{card.risk}</span></p>}
       {card?.first && <p className="text-base"><b><T k="dev.decisions.first" /></b> <span dir="auto">{card.first}</span></p>}
-      {(card?.recommendation || card?.why) && <p className="text-base text-[#1d6b4c]"><b><T k="dev.decisions.recommendation" /></b> <span dir="auto">{[card.recommendation, card.why].filter(Boolean).join(". ")}</span></p>}
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={i.title}>
+      {card && card.questions.length > 0 && (
+        <fieldset className="m-0 grid gap-1.5 border-0 p-0 text-base">
+          <legend className="mb-1.5 p-0 font-bold"><T k="dev.decisions.questions" /></legend>
+          {card.questions.map((q) => (
+            <label key={q} className="flex cursor-pointer items-baseline gap-2">
+              <input type="checkbox" className="accent-link" checked={!!chosen?.settled?.includes(q)} onChange={(e) => put({ settled: [...(chosen?.settled ?? []).filter((s) => s !== q), ...(e.target.checked ? [q] : [])] })} />
+              <span dir="auto">{q}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {(card?.recommendation || card?.why) && <p className={`text-base ${card.claude ? "" : "text-[#1d6b4c]"}`}><b><T k={card.claude ? "dev.decisions.suggests" : "dev.decisions.recommendation"} /></b> <span dir="auto">{[card.recommendation, card.why].filter(Boolean).join(". ")}</span></p>}
+      {card?.draft && (
+        <details className="text-base">
+          <summary className="cursor-pointer font-medium"><T k="dev.decisions.draft" /></summary>
+          <p className="mt-1.5 select-all rounded-lg border border-line p-3" dir="auto">{card.draft}</p>
+        </details>
+      )}
+      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={i.title || `#${i.number}`}>
         {[...options, ""].map((o) => (
           <label key={o || "later"} className="cursor-pointer rounded-full border border-line px-3.5 py-1.5 font-medium has-[:checked]:border-link has-[:checked]:shadow-[inset_0_0_0_1px_var(--color-link)]">
-            <input type="radio" className="me-1.5 accent-link" name={`c-${i.number}`} value={o} checked={(chosen?.choice ?? "") === o} onChange={() => choose(o)} />
+            <input type="radio" className="me-1.5 accent-link" name={`c-${i.number}`} value={o} checked={(chosen?.choice ?? "") === o} onChange={() => put({ choice: o })} />
             {o ? <span dir="auto">{label(o)}</span> : <span className="font-normal text-muted"><T k="dev.decisions.later" /></span>}
-            {o && o === card?.recommendation && <span className="ms-1.5 text-xs font-semibold text-[#1d6b4c]"><T k="dev.decisions.recommended" /></span>}
+            {o && o === card?.recommendation && <span className={`ms-1.5 text-xs ${card.claude ? "text-muted" : "font-semibold text-[#1d6b4c]"}`}><T k={card.claude ? "dev.decisions.suggested" : "dev.decisions.recommended"} /></span>}
           </label>
         ))}
       </div>
       <textarea className="ph-no-capture w-full resize-y rounded-lg border border-line bg-transparent px-3 py-2 text-base" rows={2} dir="auto" maxLength={4000}
-        placeholder={t("dev.decisions.note")} value={chosen?.note ?? ""} onChange={(e) => set({ sha, card: key, choice: chosen?.choice ?? "", note: e.target.value })} />
+        placeholder={t("dev.decisions.note")} value={chosen?.note ?? ""} onChange={(e) => put({ note: e.target.value })} />
     </section>
   );
 }
@@ -81,7 +99,7 @@ export function DecisionBoard({ b }: { b: Board }) {
   const done = shown.filter((i) => answers(choices[i.number], i) && choices[i.number].choice).length;
   const take = () => setChoices((all) => {
     const next = { ...all };
-    for (const i of shown) if (i.card?.recommendation && i.group === "decide" && !(answers(next[i.number], i) && next[i.number].choice)) next[i.number] = { sha: shaOf(i), card: cardKeyOf(i), choice: i.card.recommendation, note: answers(next[i.number], i) ? next[i.number].note : "" };
+    for (const i of shown) if (i.card?.recommendation && i.group === "decide" && !(answers(next[i.number], i) && next[i.number].choice)) next[i.number] = { sha: shaOf(i), card: cardKeyOf(i), choice: i.card.recommendation, note: answers(next[i.number], i) ? next[i.number].note : "", settled: answers(next[i.number], i) ? next[i.number].settled : [] };
     keep(KEY, next);
     return next;
   });

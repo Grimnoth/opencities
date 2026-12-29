@@ -22,7 +22,7 @@ const pulls = unstable_cache(() => (running ??= readPulls(graph).finally(() => {
  */
 export async function board(): Promise<Board> {
   const [q, p, people] = await Promise.all([queue(), pulls(), trusted()]);
-  return boardOf(p.raw, q.pulls, people, p.at, p.cut);
+  return boardOf(p.raw, q.pulls, people, p.at, p.cut || q.more);
 }
 
 /**

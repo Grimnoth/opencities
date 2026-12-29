@@ -346,6 +346,7 @@ Every ten minutes and whenever `main` changes, a job on GitHub lets Claude read 
 - **When it stops a city or a building, you don't need to look at it.** Claude's comment tells the contributor what to change, and the pull request comes off your list, unless you started on it or claimed it. It comes back when a new version passes, when Claude isn't sure, or when the contributor answers that Claude is wrong. It is never closed for this
 - **When it passes or isn't sure, it is a second pair of eyes.** You still review it, and you decide. When Claude is wrong, say so in a comment and go on
 - **It reads text only,** so it never replaces a look at the map
+- **It can write a decision card too,** for pull requests that a person decides about, while the repository variable `DECISION_CARDS` is `on`. The card is marked as Claude's on `/dev/decisions` and changes nothing about the check or what may merge. See [decision-cards.md](decision-cards.md#cards-by-claude)
 - **To run it again,** open "Claude review" under Actions and type the number
 - **When it can't answer,** nothing breaks: the pull request waits for a person
 

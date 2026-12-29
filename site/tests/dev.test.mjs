@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { daysTo, flowsOf, groundOf, pulseOf, readPulls } from "../src/lib/metrics.ts";
-import { filesFor, kindOf, pullOf, readQueue, shapeQueue } from "../src/lib/queue.ts";
+import { filesFor, kindOf, pullOf, questionFor, readQueue, shapeQueue } from "../src/lib/queue.ts";
 import { titled } from "../src/lib/titled.ts";
 
 // Answers as GitHub gives them, cut down to what the pages read.
@@ -10,7 +10,7 @@ const run = (name, conclusion, workflow = "Check") => ({ __typename: "CheckRun",
 const claude = (state, description = null, login = "github-actions", targetUrl = "https://github.com/william-wei-zhu/opencities/pull/1#review-1") => ({ __typename: "StatusContext", context: "claude-review", state, description, targetUrl, creator: { login } });
 const PASSED = [run("places", "SUCCESS"), run("tests", "SUCCESS"), run("build", "SUCCESS")];
 const node = (more = {}) => ({
-  number: 1, title: "Add a building", isDraft: false, mergeable: "MERGEABLE", createdAt: "2026-05-01T00:00:00Z", baseRefName: "main", author: { login: "ana" },
+  number: 1, headRefOid: "a".repeat(40), title: "Add a building", isDraft: false, mergeable: "MERGEABLE", createdAt: "2026-05-01T00:00:00Z", baseRefName: "main", author: { login: "ana" },
   labels: { nodes: [] }, assignees: { nodes: [] }, reviewRequests: { nodes: [] }, reviews: { nodes: [] },
   files: { totalCount: 1, nodes: [{ path: "places/us/boston/buildings/w1.json", changeType: "MODIFIED" }] },
   ...more,
@@ -30,6 +30,13 @@ test("a pull request is a building, a place or the whole site, by its files", ()
   assert.equal(kinds(["places/us/boston/buildings/w1.json"], 120), "site", "a list GitHub cut short");
   assert.equal(kinds([]), "site");
   assert.equal(kinds(["packages/opencities/src/builder/cities/us-boston.mjs"]), "site", "code alone is no place");
+});
+
+test("the queue says which commit and which review of Claude's it is about", () => {
+  const p = pullOf(node(), live);
+  assert.deepEqual([p.head, p.review], ["a".repeat(40), "https://github.com/william-wei-zhu/opencities/pull/1#review-1"]);
+  assert.equal(pullOf(node({ contexts: [claude("SUCCESS", null, "someone")] }), live).review, null, "only the job's own check");
+  assert.match(questionFor(null, "2026-05-01T00:00:00Z"), /nodes \{ number headRefOid /);
 });
 
 test("a new place brings its own code and stays a place, as the guide asks", () => {

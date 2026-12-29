@@ -9,8 +9,8 @@ import { type Queue, type QueuePull, type Result, STATES, type Why } from "@/lib
 
 const LINK = "font-medium text-link underline", CARD = "grid gap-3 rounded-xl border border-line bg-surface p-5";
 const MARK: Record<Result, string> = { pass: "✓", fail: "✗", wait: "…", none: "–" };
-const TONE: Record<Result, string> = { pass: "text-[#1d6b4c]", fail: "text-[#b42318]", wait: "text-muted", none: "text-muted" };
-const CLAUDE: Record<QueuePull["claude"], string> = { pass: "text-[#1d6b4c]", fail: "text-[#b42318]", unsure: "text-[#9a6700]", reading: "", none: "" };
+const TONE: Record<Result, string> = { pass: "text-good", fail: "text-bad", wait: "text-muted", none: "text-muted" };
+const CLAUDE: Record<QueuePull["claude"], string> = { pass: "text-good", fail: "text-bad", unsure: "text-unsure", reading: "", none: "" };
 const number = (language: Language, n: number, digits = 0) => new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: digits }).format(n);
 /** How long before `at`, as "3 days ago" in the visitor's language. Counted from when GitHub was asked, so the server and the browser say the same. */
 function ago(language: Language, from: string, at: string) {

@@ -46,5 +46,6 @@ prism(s, core, at, w1203371173, -1, 120);
 
 await installPlain(s, {
   id: "jongno-tower", building: "w1206228046", name: "종로타워", at,
+  facades: { "#79939a": "glass" },
   notes: "Plain shape only. Mapped outlines and heights. The top slab is an estimate.",
 });

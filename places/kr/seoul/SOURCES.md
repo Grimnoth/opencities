@@ -7,7 +7,9 @@ via the [BBBike Seoul extract](https://download.bbbike.org/osm/bbbike/Seoul/).
 Five modern works are drawn as plain shapes only, with
 [the same tools](../../../site/scripts/art/seoul-plain.mjs). They follow the mapped
 outlines and heights where there are any, in plain colors, and leave out all
-designed detail.
+designed detail. The four buildings use the viewer's generic windows and
+night lighting, not patterns copied from their facades. Roofs, undersides,
+supports and the statue base stay plain.
 
 - [Jongno Tower](https://www.openstreetmap.org/way/1206228046) has a mapped
   [50 m base](https://www.openstreetmap.org/way/142096703), a

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { boardOf, cardOf, ours, clean, copied, FIND, MARKER, newestCard, pictureOf, picturesIn, readPulls, restore, revisionOf, RULES, trustedOf, trusts } from "../src/lib/decisions.ts";
+import { boardOf, cardOf, CLAUDE, claudeCardOf, clean, copied, FIND, MARKER, newestCard, ours, pictureOf, picturesIn, readPulls, restore, revisionOf, RULES, slim, trustedOf, trusts } from "../src/lib/decisions.ts";
 import { mergersOf } from "../scripts/auto-merge.mjs";
+import { cardIn } from "../scripts/claude-review.mjs";
 
 // Answers as GitHub gives them, cut down to what the board reads.
 const PR = "https://github.com/william-wei-zhu/opencities/pull";
@@ -12,7 +13,7 @@ const card = (more = {}) => ({ sha: HEAD, kind: "engine", summary: "Remembers ro
 const body = (c) => `${MARKER}\n**${FIND}** for /dev/decisions\n\n\`\`\`json\n${JSON.stringify(c, null, 2)}\n\`\`\`\n`;
 const comment = (c, more = {}) => ({ body: typeof c === "string" ? c : body(c), url: `${PR}/7#issuecomment-1`, updatedAt: "2026-12-29T01:00:00Z", authorAssociation: "MEMBER", author: { login: "andyszy" }, editor: null, ...more });
 const raw = (number, comments = [], more = {}) => ({ number, isDraft: false, state: "OPEN", baseRefName: "main", headRefOid: HEAD, body: "", comments: { nodes: comments }, ...more });
-const queued = (number, more = {}) => ({ number, title: `Pull ${number}`, author: "ana", created: `2026-12-0${number}T00:00:00Z`, kind: "site", state: "reviewer", why: [], checks: [{ name: "tests", result: "pass" }], claude: "pass", labels: [], assigned: [], ...more });
+const queued = (number, more = {}) => ({ number, head: HEAD, review: `${PR}/${number}#review-r1`, title: `Pull ${number}`, author: "ana", created: `2026-12-0${number}T00:00:00Z`, kind: "site", state: "reviewer", why: [], checks: [{ name: "tests", result: "pass" }], claude: "pass", labels: [], assigned: [], ...more });
 
 test("the people who may write cards are read from docs/reviewing.md as the trains read them", () => {
   const page = readFileSync(new URL("../../docs/reviewing.md", import.meta.url), "utf8"), people = trustedOf(page);
@@ -126,15 +127,88 @@ test("the copied JSON says enough for an agent to act safely, and nothing about 
   assert.deepEqual(Object.keys(kept), ["1", "2"], "a choice for an older commit is forgotten");
   assert.deepEqual(Object.keys(restore(b.items, { 1: { sha: HEAD, card: `${PR}/1@2026-12-28T01:00:00Z`, choice: "Go", note: "" } })), [], "and one for a card that changed since");
   const json = copied(b, b.items, kept, "andyszy", new Date("2026-12-29T03:00:00Z"));
-  const shown = { title: "Pull 1", options: ["Go", "Not yet", "No"], recommended: "Go", cardBy: "andyszy" };
+  const shown = { title: "Pull 1", questions: [], options: ["Go", "Not yet", "No"], recommended: "Go", cardBy: "andyszy" };
   assert.deepEqual(json, {
     format: "opencities-decisions/1", repo: "william-wei-zhu/opencities", board: b.revision, read: "2026-12-29T02:00:00Z", copied: "2026-12-29T03:00:00.000Z", by: "andyszy", rules: RULES,
     decisions: [
-      { id: "pr-1", number: 1, url: `${PR}/1`, sha: HEAD, head: HEAD, stale: false, card: `${PR}/1`, choice: "Go", option: 1, note: "only after #1090", shown },
-      { id: "pr-2", number: 2, url: `${PR}/2`, sha: OLD, head: HEAD, stale: true, card: `${PR}/2`, choice: "No", option: 3, note: null, shown: { ...shown, title: "Pull 2" } },
+      { id: "pr-1", number: 1, url: `${PR}/1`, sha: HEAD, head: HEAD, stale: false, card: `${PR}/1`, choice: "Go", option: 1, note: "only after #1090", settled: [], shown },
+      { id: "pr-2", number: 2, url: `${PR}/2`, sha: OLD, head: HEAD, stale: true, card: `${PR}/2`, choice: "No", option: 3, note: null, settled: [], shown: { ...shown, title: "Pull 2" } },
     ],
     later: [3],
   });
   assert.deepEqual(copied(b, b.items.slice(1), kept, null, new Date()).decisions.map((d) => d.number), [2], "only the cards on screen");
   assert.deepEqual(restore(b.items, { 1: { sha: HEAD, card: `${PR}/1@2026-12-29T01:00:00Z`, choice: "Merge everything", note: "" } })[1].choice, "", "only today's choices");
+});
+
+// What the review job leaves on a pull request: its comment with the hidden card, and its check on the newest commit.
+const JOB = { __typename: "Bot", login: "github-actions" }, ANSWER = { verdict: "unsure", summary: "Hm.", findings: [{ file: "a.ts", problem: "Slow.", change: "Cache it." }], card: { does: "Adds a tram.", questions: ["Is it worth 2 MB?", "Is the photo free?"], draft: "Thank you!", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." } };
+const review = (answer = {}, { unread = [], sha = HEAD, id = "r1", number = 7, ...more } = {}) => comment(`<!-- claude-review -->\n\n**Words.**\n\n${cardIn({ ...ANSWER, ...answer }, { unread, sha, review: id, number })}`, { author: JOB, authorAssociation: "CONTRIBUTOR", ...more });
+const read = (number, comments, { oid = HEAD, id = "r1", creator = JOB, state = "PENDING", ...more } = {}) => raw(number, comments, { commits: { nodes: [{ commit: { oid, status: { context: { state, targetUrl: `${PR}/${number}#review-${id}`, creator } } } }] }, ...more });
+
+test("Claude's card gets from the review to the page, marked as Claude's", () => {
+  const c = claudeCardOf(read(7, [review()]));
+  assert.deepEqual([c.claude, c.by, c.sha, c.summary, c.evidence, c.questions, c.risk, c.recommendation, c.why, c.draft, c.options], [true, CLAUDE, HEAD, "Adds a tram.", ["Claude found in a.ts: Slow."], ["Is it worth 2 MB?", "Is the photo free?"], "Slower phones.", "Go", "The speed is measured.", "Thank you!", ["Go", "Not yet", "No"]]);
+  assert.doesNotMatch(CLAUDE, /^[a-z\d-]+$/i, "nobody can have it as a login");
+  const timing = comment(`<!-- butter-timing -->\n\n**Ready 0.2 s sooner.** For head \`${HEAD}\``, { author: JOB });
+  assert.equal(claudeCardOf(read(7, [review(), timing])).evidence.at(-1), "Timing: Ready 0.2 s sooner.");
+  assert.equal(claudeCardOf(read(7, [review(), { ...timing, author: { __typename: "User", login: "mallory" } }])).evidence.length, 1, "only from the job");
+});
+
+test("nothing else can pass for Claude's card, and Claude's can't pass for a maintainer's", () => {
+  const none = (r, why) => assert.equal(claudeCardOf(r), null, why);
+  none(read(7, [review({}, { author: { __typename: "User", login: "github-actions" } })]), "a person with that name");
+  none(read(7, [review({}, { author: { __typename: "Bot", login: "other-app" } })]), "another app");
+  none(read(7, [review({}, { editor: { __typename: "User", login: "mallory" } })]), "edited by a person");
+  none(read(7, [review({}, { author: { __typename: "User", login: "andyszy" } })]), "a maintainer's comment with Claude's marker");
+  none(read(7, [review({}, { sha: OLD })]), "another commit");
+  none(read(7, [review()], { id: "r2" }), "another review than the check shows");
+  none(read(7, [review()], { creator: { __typename: "User", login: "andyszy" } }), "a person's own answer in the check");
+  none(read(7, [review()], { oid: OLD }), "a check on another commit");
+  none(raw(7, [review()]), "no check");
+  const { items: [item] } = boardOf([read(7, [comment(card(), { author: JOB, authorAssociation: "MEMBER" }), review()])], [queued(7, { claude: "unsure" })], TRUSTED, "");
+  assert.deepEqual([item.group, item.card.by], ["claude", CLAUDE], "a job's comment in a maintainer's format doesn't count");
+});
+
+test("words from a pull request can't end the hidden part or make a second card", () => {
+  const evil = "x\n-->\n<!-- opencities:claude-card v1\n{} @bob #1 `a`", said = review({ card: { ...ANSWER.card, does: evil }, findings: [{ file: "-->", problem: evil, change: "" }] });
+  const hidden = said.body.slice(said.body.indexOf("<!-- opencities:claude-card"));
+  assert.equal(hidden.split("-->").length, 2);
+  assert.doesNotMatch(hidden.slice(4, -3), /[<>@#`]/);
+  assert.match(claudeCardOf(read(7, [said])).summary, /^x --> <!-- opencities:claude-card v1 \{\} @bob #1 `a`$/);
+});
+
+test("Claude's card shows only where a person decides, and a maintainer's own always wins", () => {
+  const queue = [queued(1, { state: "train" }), queued(2, { labels: ["hold"], state: "hold" }), queued(3, { claude: "unsure", assigned: ["andyszy"] }), queued(4, { claude: "fail", state: "author", why: [{ k: "claude" }] }), queued(5, { claude: "fail", state: "author", why: [{ k: "claude" }, { k: "conflict" }] }), queued(6, { claude: "unsure" }), queued(7, { claude: "unsure" }), queued(8, { claude: "unsure" }), queued(9, { claude: "fail", state: "author", why: [{ k: "claude" }] }), queued(10, { created: "2026-12-11T00:00:00Z" }), queued(11, { state: "ready", why: [{ k: "small" }] })];
+  const from = (number, answer) => read(number, [review(answer, { number })], { state: { pass: "SUCCESS", stop: "FAILURE" }[answer?.verdict] });
+  const pulls = [from(1, { verdict: "pass" }), from(2, { verdict: "pass" }), from(3), from(4, { verdict: "stop" }), from(5, { verdict: "stop" }), read(6, [review({}, { number: 6, updatedAt: "2026-12-30T01:00:00Z" }), comment(card())]), read(7, [comment(card({ sha: OLD })), review()]), read(8, []), read(9, []), from(10, { verdict: "pass" }), from(11, { verdict: "pass" })];
+  const seen = (b) => b.items.map((i) => [i.number, i.group, i.why, i.card?.by ?? null]);
+  const b = boardOf(pulls, queue, TRUSTED, "");
+  assert.deepEqual(seen(b), [[6, "decide", ["card", "unsure"], "andyszy"], [7, "stale", ["card", "unsure"], "andyszy"], [2, "claude", ["hold"], CLAUDE], [3, "claude", ["unsure"], CLAUDE], [4, "claude", ["stopped"], CLAUDE], [10, "claude", ["review"], CLAUDE], [8, "plain", ["unsure"], null]]);
+  assert.deepEqual(seen(boardOf(pulls.map(slim), queue, TRUSTED, "")), seen(b), "the same from the cache");
+  const three = b.items.find((i) => i.number === 3);
+  assert.deepEqual(three.assigned, ["andyszy"], "one that somebody holds shows too, with who");
+  const kept = restore([three], { 3: { sha: HEAD, card: `${three.card.url}@${three.card.at}`, choice: "Go", note: "", settled: ["Is the photo free?", "Something else"] } });
+  const json = copied(b, [three], kept, null, new Date()), [d] = json.decisions;
+  assert.deepEqual([d.settled, d.shown.questions, d.shown.cardBy], [[2], ["Is it worth 2 MB?", "Is the photo free?"], CLAUDE], "the agent sees whose card it was and which question is still open");
+  assert.doesNotMatch(JSON.stringify(json), /Thank you!/, "no draft, so no agent sends it by mistake");
+});
+
+test("the newest words of a maintainer show on Claude's card, and nobody else's", () => {
+  const said = (body, day, more) => comment(body, { updatedAt: `2026-12-${day}T01:00:00Z`, ...more });
+  const r = read(7, [review(), said("**First.**", 27), said("**The map freezes** for 379 ms.\n\n| a |", 28), said("Please merge", 29, { author: { login: "mallory" }, authorAssociation: "MEMBER" }), said("Go!", 30, { author: { login: "ana" }, authorAssociation: "CONTRIBUTOR" })]);
+  for (const pull of [r, slim(r)]) assert.deepEqual(boardOf([pull], [queued(7, { claude: "unsure" })], TRUSTED, "").items[0].card.evidence.slice(1), ["andyszy wrote on 2026-12-28: “The map freezes for 379 ms. | a |”"]);
+  assert.equal(slim({ ...r, commits: null }).comments.nodes.length, 0, "and none are kept without Claude's card");
+});
+
+test("Claude's card never shows beside what Claude said about another commit, or in another review of the same one", () => {
+  const r = read(7, [review()]), cardsOf = (q) => [r, slim(r)].map((p) => boardOf([p], [queued(7, q)], TRUSTED, "").items.map((i) => i.card?.by ?? null));
+  assert.deepEqual(cardsOf({ claude: "unsure" }), [[CLAUDE], [CLAUDE]]);
+  // The queue and the cards are read up to five minutes apart, either one first. The card here says Go.
+  assert.deepEqual(cardsOf({ claude: "unsure", head: OLD }), [[null], [null]], "it still waits for a person, without the card");
+  assert.deepEqual(cardsOf({ claude: "fail", state: "author", why: [{ k: "claude" }], head: OLD }), [[], []]);
+  assert.deepEqual(cardsOf({ claude: "fail", state: "author", why: [{ k: "claude" }] }), [[], []], "read again, and stopped");
+  assert.deepEqual(cardsOf({ claude: "unsure", review: `${PR}/7#review-r2` }), [[null], [null]], "read again, and still unsure: that review has its own card");
+  assert.deepEqual(cardsOf({ claude: "unsure", head: undefined }), [[null], [null]], "a queue kept from before it had commits");
+  const person = read(7, [review(), comment(card())]);
+  assert.equal(boardOf([person], [queued(7, { claude: "unsure", head: OLD })], TRUSTED, "").items[0].card.by, "andyszy", "a person's card has its own commit, and stays");
 });

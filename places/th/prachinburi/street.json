@@ -1,0 +1,8 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n14087623913","name":"ตามสั่งตำแซ่บ","kind":"restaurant","at":[14.05344,101.39086],"cuisine":"thai;ส้มตำ","address":"50/8 หมู่บ้านเพชรไพบูลย์2","hours":"10.00-18.00 น."},
+{"id":"n2676351791","name":"7-Eleven","kind":"convenience","at":[14.07152,101.37481]},
+{"id":"n6594614085","name":"Check in","kind":"restaurant","at":[14.05644,101.36121]},
+{"id":"w431905645","name":"Tesco Lotus Prachinburi Branch","kind":"supermarket","at":[14.05879,101.39127]},
+{"id":"w443770351","name":"Robinson","kind":"department_store","at":[14.05902,101.39603]},
+{"id":"w949749148","name":"ธกส","kind":"bank","at":[14.06586,101.37392]}
+]}

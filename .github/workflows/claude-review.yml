@@ -11,14 +11,17 @@ on:
     inputs:
       number:
         description: Pull request number, or nothing for all new versions
+      card:
+        description: Only print the card Claude would write, and change nothing on GitHub. Needs a number
+        type: boolean
 permissions:
   contents: read
   checks: read # When a version was pushed
   pull-requests: write # One comment
   issues: write
   statuses: write # The check named "claude-review"
-concurrency:
-  group: claude-review-${{ inputs.number || 'new' }}
+concurrency: # A new run takes the place of one that waits in the same group, so one that only prints a card has its own
+  group: claude-review-${{ inputs.card && 'card-' || '' }}${{ inputs.number || 'new' }}
 jobs:
   review:
     if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
@@ -40,6 +43,8 @@ jobs:
       - run: node site/scripts/claude-review.mjs "${NUMBER:---new}"
         env:
           NUMBER: ${{ inputs.number }}
+          ONLY_CARD: ${{ inputs.card }}
+          DECISION_CARDS: ${{ vars.DECISION_CARDS }} # "on" also writes a card for /dev/decisions. See docs/decision-cards.md
           GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_SDK: ${{ runner.temp }}/claude/node_modules/@anthropic-ai/sdk/index.mjs

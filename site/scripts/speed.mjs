@@ -7,11 +7,13 @@
 //   SIZES=out.json node site/scripts/speed.mjs fr/paris  writes only the numbers to a file, on a computer without a graphics card. sizes.mjs uses it
 // One page at a time, so the numbers are fair. Compare two versions on the same computer, never two computers.
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { arch, cpus, release, type } from "node:os";
 import { chromium } from "playwright-core";
 
 /** What a place may take, as a phone sees it. Times depend on the computer, so these allow for one a little slower than ours. */
 const MOST = { "opens ms": 2000, "longest freeze ms": 200, "shapes MB": 250, "page MB": 150, "data to open MB": 2.5 };
 const site = process.env.SITE ?? "http://localhost:3517", desktop = Boolean(process.env.DESKTOP), rows = [];
+let chip = "unknown";
 /** The page loads the engine that `prepare-data` built. After switching versions it is still the old one, and "before" and "after" would measure the same code. */
 const source = new URL("../../packages/opencities/src/", import.meta.url), built = new URL("../public/opencities.js", import.meta.url);
 if (/\/\/(localhost|127\.0\.0\.1)\b/.test(site) && existsSync(built)) {
@@ -63,6 +65,7 @@ for (const place of process.argv.slice(2)) {
   }, [place, Boolean(process.env.TOUR)]);
   const opening = bytes;
   const r = await page.evaluate(async () => {
+    const chipOf = (gl) => gl?.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) ?? "unknown";
     const m = window.measured, wait = (ms) => new Promise((r) => setTimeout(r, ms));
     await m.city.complete?.();
     const whole = performance.now() - m.from;
@@ -74,14 +77,18 @@ for (const place of process.argv.slice(2)) {
     m.triangles = m.draws = 0;
     let frames = 0;
     for (let i = 0; i < 8; i++) { m.city.turn(); const t = performance.now(); while (performance.now() - t < 600) { await new Promise(requestAnimationFrame); frames++; } }
-    return { ready: m.ready, whole, longest, heap, buffers: m.buffers, triangles: m.triangles / frames, draws: m.draws / frames };
+    return { ready: m.ready, whole, longest, heap, buffers: m.buffers, triangles: m.triangles / frames, draws: m.draws / frames, chip: chipOf(document.querySelector("#city canvas")?.getContext("webgl2")) };
   });
+  chip = r.chip;
   const mb = (n) => Math.round(n / 1e6);
   rows.push({ place, "opens ms": Math.round(r.ready), "all in ms": Math.round(r.whole), "longest freeze ms": Math.round(r.longest), "shapes MB": mb(r.buffers), "page MB": mb(r.heap), "data to open MB": +(opening / 1e6).toFixed(2), "M triangles": +(r.triangles / 1e6).toFixed(2), draws: Math.round(r.draws) });
   await context.close();
 }
+const about = `${cpus()[0]?.model.trim()}, ${type()} ${release()} ${arch()}, ${process.env.CHANNEL ?? "chromium"} ${browser.version()}, graphics: ${chip}`;
 await browser.close();
 console.table(rows);
+// A time means nothing without the computer it was measured on. site/src/data/timings.json keeps this in `machines`.
+console.log(`Measured on ${about}`);
 if (process.env.SIZES) { writeFileSync(process.env.SIZES, JSON.stringify(rows)); process.exit(); }
 if (!desktop && !process.env.SLOW) for (const r of rows) {
   const over = Object.entries(MOST).filter(([k, most]) => r[k] > most);

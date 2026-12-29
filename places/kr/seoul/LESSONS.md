@@ -15,6 +15,9 @@ regenerates the station entrances from `.cache/Seoul.osm.pbf`.
 Run `node --experimental-strip-types` with `site/scripts/art/seoul-plain.mjs` to
 regenerate Orakai and Nakwon, and with `seoul-sejong.mjs`, `seoul-jongno.mjs` or
 `seoul-g1.mjs` in the same folder for King Sejong's base, Jongno Tower or G1 Seoul.
+For simple buildings, use `facades` to give occupied walls the viewer's
+generic windows without reproducing the architect's design. Exclude supports
+by color or set `windowsAbove` to the top of the piers in meters.
 Way 1136100460 is a construction area, not a building, so `completed` cannot
 restore G1 Seoul. Recheck both footprints when OpenStreetMap adds the towers.
 

@@ -46,3 +46,9 @@ export function change(series: Point[], w: Window, now: Date, higher: boolean | 
 export const NOISE = 15;
 /** The limits in "Speed" in BUILDING.md that a timing is held to, in milliseconds. */
 export const OPENS_WITHIN = 2000, FREEZES_UNDER = 200;
+
+/** Puts each value, smallest first, on the lowest level where it doesn't cover another one. `apart` is how far apart two dots are at least, in the values' unit. */
+export function stack(values: number[], apart: number): number[] {
+  const last: number[] = [];
+  return values.map((v) => { let level = last.findIndex((l) => v - l >= apart); if (level < 0) level = last.length; last[level] = v; return level; });
+}

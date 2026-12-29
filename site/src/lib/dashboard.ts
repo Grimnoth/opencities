@@ -1,10 +1,10 @@
 import { groundOf } from "./metrics.ts";
 
-// The three numbers at the top of /dev/metrics, coverage, speed and realism, and how each changed over a window of time.
+// The four numbers at the top of /dev/metrics, coverage, load time, smoothness and realism, and how each changed over a window of time.
 // Everything here is worked out from files in this version of the site, so the page asks nobody for them.
 
 export * from "./window.ts";
-import { addDays, dayOf, FREEZES_UNDER, median, NOISE, OPENS_WITHIN, startOf, timeOf, WINDOWS, type Point, type Window } from "./window.ts";
+import { addDays, dayOf, median, NOISE, startOf, timeOf, WINDOWS, type Point, type Window } from "./window.ts";
 
 // --- Coverage ---
 
@@ -79,31 +79,33 @@ export function placeHighlights(places: Place[], regions: Region[], million: Mil
   }).sort((a, b) => (b.big?.[1] ?? 0) - (a.big?.[1] ?? 0) || b.buildings - a.buildings || b.km2 - a.km2 || a.id.localeCompare(b.id)).slice(0, n);
 }
 
-// --- Speed ---
+// --- Load time and smoothness ---
 
-export type Timing = { place: string; metric: "open" | "freeze"; value: number; machine: string; date: string; commit: string; runs: number };
-export type Speed = { slowest: Point[]; latest: { place: string; open: number; freeze: number | null }[]; timed: number; within: number; machine: string | null; date: string | null; runs: number | null };
-/** The slowest opening among the places timed on each day, and the latest timing of each place. Lower is better. */
-export function speedOf(timings: Timing[]): Speed {
-  const days = [...new Set(timings.map((t) => t.date))].sort();
-  type Latest = { place: string; open: number; freeze: number | null; date: string };
-  // Each place's newest opening time and longest freeze as of a day, so a day's slowest compares the same places as the number at the top.
-  const asOf = (day: string) => {
-    const latest = new Map<string, Latest>();
-    for (const t of [...timings].filter((t) => t.date <= day).sort((a, b) => a.date.localeCompare(b.date))) {
-      const was = latest.get(t.place) ?? { place: t.place, open: NaN, freeze: null, date: t.date };
-      latest.set(t.place, { ...was, date: t.date, ...(t.metric === "open" ? { open: t.value } : { freeze: t.value }) });
-    }
-    return [...latest.values()].filter((t) => Number.isFinite(t.open)).sort((a, b) => b.open - a.open);
-  };
-  const now = asOf(days.at(-1) ?? ""), last = timings.filter((t) => t.date === days.at(-1));
-  return {
-    slowest: days.map((day) => ({ day, value: asOf(day)[0]?.open ?? NaN })).filter((p) => Number.isFinite(p.value)),
-    latest: now.map(({ place, open, freeze }) => ({ place, open, freeze })), timed: now.length,
-    // Only a place whose freeze was measured too can be said to be within both limits.
-    within: now.filter((t) => t.freeze !== null && t.open <= OPENS_WITHIN && t.freeze < FREEZES_UNDER).length,
-    machine: last[0]?.machine ?? null, date: days.at(-1) ?? null, runs: last[0]?.runs ?? null,
-  };
+/** What did the measuring. `null` where nobody wrote it down. `limits` is whether the limits in BUILDING.md are meant for it. */
+export type Machine = { name: string; system: string | null; browser: string | null; graphics: string | null; limits: boolean };
+/** `open` is the time until a place shows, `frame` what 1 frame in 20 goes over, and `freeze` the longest stop while it opens. */
+export type Metric = "open" | "frame" | "freeze";
+export type Timing = { place: string; metric: Metric; value: number; machine: string; date: string; commit: string; runs: number; /** Every visit, where they were kept. */ each?: number[] };
+export type Row = { place: string; value: number; date: string; runs: number; each: number[] | null };
+export type Timed = { machine: Machine; /** The first and last day of `rows`, and their fewest and most visits. */ dates: [string, string]; runs: [number, number]; rows: Row[]; slowest: Point[]; /** Visits that took over twice as long as the middle one, of all that were kept. */ stalled: number; visits: number };
+/**
+ * One metric on each computer that measured it, the latest first. Computers are never mixed, since a time on one says nothing about another.
+ * `rows` are each place's latest timing, slowest first, and `slowest` is the slowest place of each round, a day on which all of
+ * them were timed. Readings from different days are never put together, so `rows` compare with it only when they are from one day. Lower is better.
+ */
+export function timedOf(timings: Timing[], metric: Metric, machines: Record<string, Machine>): Timed[] {
+  return [...Map.groupBy(timings.filter((t) => t.metric === metric), (t) => t.machine)].map(([id, all]): Timed => {
+    const days = [...new Set(all.map((t) => t.date))].sort();
+    // Each place's newest timing as of a day.
+    const asOf = (day: string) => [...new Map(all.filter((t) => t.date <= day).sort((a, b) => a.date.localeCompare(b.date)).map((t) => [t.place, t])).values()].sort((a, b) => b.value - a.value);
+    const now = asOf(days.at(-1)!), dates = now.map((t) => t.date).sort(), runs = now.map((t) => t.runs), kept = now.filter((t) => t.each?.length);
+    const rounds = days.flatMap((day) => { const then = asOf(day); return then.length === now.length && then.every((t) => t.date === day) ? [{ day, value: then[0].value }] : []; });
+    return {
+      machine: machines[id] ?? { name: id, system: null, browser: null, graphics: null, limits: false }, dates: [dates[0], dates.at(-1)!], runs: [Math.min(...runs), Math.max(...runs)],
+      rows: now.map((t) => ({ place: t.place, value: t.value, date: t.date, runs: t.runs, each: t.each?.length ? [...t.each].sort((a, b) => a - b) : null })), slowest: rounds,
+      stalled: kept.reduce((n, t) => n + t.each!.filter((x) => x > 2 * t.value).length, 0), visits: kept.reduce((n, t) => n + t.each!.length, 0),
+    };
+  }).sort((a, b) => b.dates[1].localeCompare(a.dates[1]));
 }
 
 // --- Realism ---

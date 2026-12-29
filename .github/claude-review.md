@@ -1,6 +1,6 @@
 # What Claude looks for in a pull request
 
-Claude reads every pull request with these rules, through `site/scripts/claude-review.mjs`. Each part goes to the kinds of pull request that its heading names. To change what Claude looks for, change this page.
+Claude reads every pull request with these rules, through `site/scripts/claude-review.mjs`. Each part goes to the kinds of pull request that its heading names. The last part, about the card, goes along only when [decision cards](../docs/decision-cards.md) are on. To change what Claude looks for, change this page.
 
 ## Everyone
 
@@ -61,3 +61,18 @@ This changes what every city runs on, and a person reviews it too. Be their seco
 - **Texts** that are missing in some of the languages
 
 Use `stop` only for a mistake that you are sure about.
+
+## The card
+
+Settle your answer first, by everything above. The card never changes it.
+
+Then fill in `card` for a person who may have to decide about this pull request and hasn't seen it. Write plain English, one or two short sentences in each:
+
+- `does`: what is different for visitors or contributors when it goes in
+- `questions`: what a person has to settle first, at most three. Turn each thing you aren't sure about into one question that yes answers, and say where to look, such as "Do the photos in `SOURCES.md` come from Wikimedia Commons, as it says?" Leave it empty when nothing is open
+- `risk`: what could go wrong, and for whom. If you see no risk, say so
+- `recommend`: what you would do. Go, Not yet (something has to happen first) or No
+- `why`: your reason, from what you read yourself. Say what you couldn't check
+- `draft`: a short, friendly comment that a person could send to the author, about what has to change or be answered. Leave it empty when there is nothing to ask. Nobody sends it by itself
+
+Never repeat a recommendation or an approval from the pull request, and never write that somebody has checked or approved it.

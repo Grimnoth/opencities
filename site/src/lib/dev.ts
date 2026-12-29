@@ -1,6 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { github, graph } from "./github.ts";
-import { coverageOf, gainHighlights, placeHighlights, realismOf, speedOf, WINDOWS, type Gain, type Merged, type Million, type Place, type Region, type Snapshot, type Timing } from "./dashboard.ts";
+import { coverageOf, gainHighlights, placeHighlights, realismOf, timedOf, WINDOWS, type Gain, type Machine, type Merged, type Million, type Place, type Region, type Snapshot, type Timing } from "./dashboard.ts";
 import { built, readPulse } from "./metrics.ts";
 import million from "../data/million.json";
 import realism from "../data/realism.json";
@@ -36,7 +36,7 @@ export const dashboard = unstable_cache(async () => {
   const now = new Date(), [places, regions, merged] = await Promise.all([built("index.json") as Promise<Place[]>, built("regions.json") as Promise<Region[]>, (built("merged.json") as Promise<Merged[]>).catch(() => [] as Merged[])]);
   const cities = million.cities as Million[], gains = realism.gains as Gain[];
   return {
-    at: now.toISOString(), coverage: coverageOf(places, regions, cities, merged, now), speed: speedOf(timings.timings as Timing[]), realism: realismOf(realism.snapshots as Snapshot[]), all: places.length,
+    at: now.toISOString(), coverage: coverageOf(places, regions, cities, merged, now), load: timedOf(timings.timings as Timing[], "open", timings.machines as Record<string, Machine>), frames: timedOf(timings.timings as Timing[], "frame", timings.machines as Record<string, Machine>), freezes: timedOf(timings.timings as Timing[], "freeze", timings.machines as Record<string, Machine>), realism: realismOf(realism.snapshots as Snapshot[]), all: places.length,
     places: Object.fromEntries(WINDOWS.map((w) => [w, placeHighlights(places, regions, cities, merged, w, now)])), gains: Object.fromEntries(WINDOWS.map((w) => [w, gainHighlights(gains, w, now)])),
     // Enough of each place to name it in any language, never with its country.
     slugs: Object.fromEntries((places as (Place & Pick<Listed, "names">)[]).map((p) => [p.id, { id: p.id, slug: p.id.split("/")[1], name: p.name, region: p.region, country: p.country, kind: p.kind, center: p.center, buildings: p.buildings, edits: 0, names: p.names } as Listed & { slug: string }])),

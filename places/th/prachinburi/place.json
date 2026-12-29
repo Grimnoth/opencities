@@ -1,0 +1,120 @@
+{
+  "id": "th/prachinburi",
+  "name": "Prachinburi",
+  "region": "Prachinburi Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Prachinburi",
+      "region": "Prachinburi"
+    },
+    "ja": {
+      "name": "プラーチーンブリー",
+      "region": "プラーチーンブリー県"
+    },
+    "ru": {
+      "name": "Прачинбури",
+      "region": "Прачинбури"
+    },
+    "th": {
+      "name": "ปราจีนบุรี",
+      "region": "จังหวัดปราจีนบุรี"
+    },
+    "de": {
+      "name": "Prachinburi",
+      "region": "Provinz Prachinburi"
+    },
+    "zh": {
+      "name": "巴真武里",
+      "region": "巴真武里府"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.058,
+    101.382
+  ],
+  "reach": 2700,
+  "elevation": 0,
+  "population": 19910,
+  "populationSource": "https://www.openstreetmap.org/node/119012479",
+  "qualifies": "Prachinburi has about 19,910 people.",
+  "osm": "node/119012479",
+  "wikidata": "Q1365804",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 52,
+    "drawn": 13764,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 13763,
+    "sections": 1,
+    "bridges": 26,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 99946
+  },
+  "relief": 14,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      14.05476,
+      101.39562
+    ],
+    "facing": 235,
+    "distance": 46,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      14.05437,
+      101.39516
+    ],
+    "facing": 245,
+    "rise": -0.04
+  },
+  "landmarks": [
+    {"id":"w242744876","name":"Chao Phraya Abhaibhubejhr Building","names":{"th":"ตึกเจ้าพระยาอภัยภูเบศร"}},
+    {"id":"n11954218326","name":"Wat Kaeo Phichit","wikidata":"Q16004251","names":{"de":"Wat Kaeo Phichit","th":"วัดแก้วพิจิตร"}},
+    {"id":"n14432377683","name":"Prachinburi National Museum","wikidata":"Q97355708","names":{"th":"พิพิธภัณฑสถานแห่งชาติ ปราจีนบุรี"},"shape":[{"ends":[[14.04735,101.37402],[14.04736,101.37429]],"width":22,"low":0,"high":14}]},
+    {"id":"n6183136402","name":"City Pillar Shrine","names":{"th":"ศาลหลักเมืองปราจีนบุรี"}},
+    {"id":"w949746121","name":"Prachin Buri Railway Station","wikidata":"Q6895728","names":{"fr":"Gare de Prachinburi","ja":"プラーチーンブリー駅","hi":"प्राचिन बुरी रेलवे स्टेशन","th":"สถานีรถไฟปราจีนบุรี"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

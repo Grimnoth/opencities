@@ -1,0 +1,120 @@
+{
+  "id": "th/chachoengsao",
+  "name": "Chachoengsao",
+  "region": "Chachoengsao Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "北柳",
+      "region": "北柳府"
+    },
+    "fr": {
+      "name": "Chachoengsao",
+      "region": "Chachoengsao"
+    },
+    "ja": {
+      "name": "チャチューンサオ",
+      "region": "チャチューンサオ県"
+    },
+    "ru": {
+      "name": "Чаченгсау",
+      "region": "Чаченгсау"
+    },
+    "th": {
+      "name": "ฉะเชิงเทรา",
+      "region": "จังหวัดฉะเชิงเทรา"
+    },
+    "de": {
+      "name": "Chachoengsao",
+      "region": "Provinz Chachoengsao"
+    }
+  },
+  "kind": "city",
+  "center": [
+    13.685,
+    101.072
+  ],
+  "reach": 2700,
+  "elevation": 0,
+  "population": 60893,
+  "populationSource": "https://www.openstreetmap.org/node/1685715520",
+  "qualifies": "Chachoengsao has about 60,893 people.",
+  "osm": "node/1685715520",
+  "wikidata": "Q1026368",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 433,
+    "drawn": 24655,
+    "recorded": 1,
+    "floors": 11,
+    "guessed": 24643,
+    "sections": 9,
+    "bridges": 59,
+    "trees": 60003,
+    "mappedTrees": 3,
+    "canopy": 95233
+  },
+  "relief": 4,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      13.67366,
+      101.068
+    ],
+    "facing": 292,
+    "distance": 150,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      13.67376,
+      101.06822
+    ],
+    "facing": 262,
+    "rise": -0.25
+  },
+  "landmarks": [
+    {"id":"w334736764","name":"Wat Sothon Wararam Worawihan","wikidata":"Q6630551","names":{"zh":"索通寺","fr":"Wat Sothonwararam","de":"Wat Sothonwararam","id":"Wat Sothonwararam","th":"วัดโสธรวรารามวรวิหาร"}},
+    {"id":"w1326196679","name":"Old Town Hall","names":{"th":"ศาลากลางหลังเก่า"}},
+    {"id":"w1241709852","name":"Old City Wall","names":{"th":"กำแพงเมือง"}},
+    {"id":"n4425032894","name":"Wat Uphai Phatikaram","wikidata":"Q16004421","names":{"de":"Wat Uphai Phatikaram","th":"วัดอุภัยภาติการาม"},"shape":[{"ends":[[13.69604,101.08872],[13.6962,101.08841]],"width":26,"low":0,"high":12}]},
+    {"id":"w891534259","name":"Chachoengsao Junction","wikidata":"Q6633237","names":{"fr":"Chachoengsao Junction","ja":"チャチューンサオ駅","hi":"छाचोएंगसाओ जंक्शन रेलवे स्टेशन","vi":"Nhà ga nút giao Chachoengsao","th":"สถานีรถไฟชุมทางฉะเชิงเทรา"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

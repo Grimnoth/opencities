@@ -4,13 +4,16 @@
 :root {
   color-scheme: light;
   --page: #ffffff; --surface: #f7f7f7; --ink: #0a0a0a; --muted: #565656; --line: #e4e4e4; --code: #0a0a0a; --code-ink: #ededed; --link: #0059d1;
+  /* For the charts and numbers under /dev: what matters, what is beside it, and better, worse or uncertain. */
+  --accent: #0b5cad; --aside: #8a9099; --good: #1d6b4c; --bad: #b42318; --unsure: #8a5a00;
 }
 @media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --page: #000000; --surface: #111111; --ink: #ededed; --muted: #a3a3a3; --line: #2a2a2a; --code: #0d0d0d; --code-ink: #ededed; --link: #6cb0ff; }
+  :root { color-scheme: dark; --page: #000000; --surface: #111111; --ink: #ededed; --muted: #a3a3a3; --line: #2a2a2a; --code: #0d0d0d; --code-ink: #ededed; --link: #6cb0ff; --accent: #6cb0ff; --aside: #7d838c; --good: #5cc995; --bad: #ff8a7a; --unsure: #e3b04b; }
 }
 @theme inline {
   --font-sans: var(--font-geist-sans); --font-mono: var(--font-geist-mono); --font-serif: var(--font-geist-serif-regular);
   --color-page: var(--page); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--muted); --color-line: var(--line); --color-code: var(--code); --color-code-ink: var(--code-ink); --color-link: var(--link);
+  --color-good: var(--good); --color-bad: var(--bad); --color-unsure: var(--unsure);
   --color-blue: #0a72ef;
 }
 body { background: var(--page); color: var(--ink); font-family: var(--font-geist-sans), sans-serif; font-size: 17px; line-height: 1.5; }
