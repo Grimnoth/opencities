@@ -7,6 +7,7 @@ import { groundOf } from "../engine/hills.ts";
 import { timeline } from "../engine/timetable.ts";
 import { readExtract } from "./extract.mjs";
 import { inside, insideOf, METERS, project } from "./geo.mjs";
+import { carrierOf } from "./models.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { viaductsIn } from "./records.mjs";
 import { clearBlocks, layViaducts, onMap } from "./viaducts.mjs";
@@ -357,7 +358,9 @@ export function layRails(elements, { center, reach }, scene, say = () => {}, { m
   const water = ringsOf(scene.water), islands = ringsOf(scene.islands), land = ringsOf(scene.land), within = (rings, x, y) => rings.some(({ box, in: on }) => x >= box[0] && y >= box[1] && x <= box[2] && y <= box[3] && on([x, y]));
   const wet = (x, y) => !within(islands, x, y) && (within(water, x, y) || (land.length > 0 && !within(land, x, y)));
   const spans = new Squares(); for (const m of models) { const line = (m.road?.along ?? []).map(([lat, lon]) => flat({ lat, lon })); for (let i = 0; i + 1 < line.length; i++) spans.add(...line[i], ...line[i + 1], [...line[i], ...line[i + 1]]); }
-  const modeled = (x, y) => [...spans.near(x, y, x, y, 12)].some((s) => toLine(x, y, ...s)[0] < 12);
+  // A station's model can hold up the tracks with its own columns.
+  const carriers = models.filter((m) => m.carries).map((m) => carrierOf(m, center));
+  const modeled = (x, y) => [...spans.near(x, y, x, y, 12)].some((s) => toLine(x, y, ...s)[0] < 12) || carriers.some((on) => on([x * 2, y * 2]));
   const tracksNear = raise(net, { ground, roads, bridges, wet, measured, modeled });
   // Light rail that runs in the street like a tram.
   for (const l of links) if (l.kind === "light_rail" && !l.tunnel && !l.bridge) { const A = nodes[l.a], B = nodes[l.b], x = (A.x + B.x) / 2, y = (A.y + B.y) / 2; l.street = [...roads.near(x, y, x, y, 10)].some((r) => r.width >= 6 && along(B.x - A.x, B.y - A.y, r.c - r.a, r.d - r.b) && toLine(x, y, r.a, r.b, r.c, r.d)[0] < r.width / 2); }
