@@ -38,6 +38,7 @@ import { pavedWalkIn } from "./records.mjs";
 import { asWalked } from "./paved.mjs";
 import { spreadsTrees } from "./records.mjs";
 import { lightWells, matchesTrees } from "./records.mjs";
+import { withoutWells } from "./wells.mjs";
 import { matched } from "./matched.mjs";
 import { raisesPeaks } from "./records.mjs";
 import { onRoads, standing, within } from "./standing.mjs";
@@ -454,8 +455,8 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
         if (mine.some((m) => (m.base < 6 || m.row[3] > 120) && inside(q, m.ring))) covered++;
       }
       whole = covered >= all * 0.65;
-      // Some cities map every light well and shed inside a block. A well is a hole there anyway, so leaving it out changes little and saves a lot of memory.
-      if (wells) { const high = Math.max(...mine.map((m) => m.top)); for (const m of mine) if (m.base < 1 && m.size < wells.most && m.top <= high * wells.under) m.used = true; mine = mine.filter((m) => !m.used); }
+      // Some cities map every light well inside a block. A well is a hole there anyway, so leaving it out changes little and saves a lot of memory.
+      if (wells) { const kept = withoutWells(mine, wells); for (const m of mine) if (!kept.includes(m)) m.used = true; mine = kept; }
       for (const m of mine) { m.used = true; if (b.clay && m.row[2]) m.row[7] ||= b.clay.color; if (solemn(t) && !m.row[5]) { m.row[5] = 3; m.row[6] ||= STONE; } if (whole || wing || m.top > b.height + 1) parts.push([...m.row, group, id, ...m.ring.flat()]); }
       // A typical roof on top is no recorded height.
       if (whole) { const top = mine.reduce((a, m) => (m.top > a.top ? m : a)); if (facts[id] && !top.typical) facts[id].height = Math.round(top.top * 10) / 10; }
