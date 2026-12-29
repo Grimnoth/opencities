@@ -97,7 +97,8 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   useSteadyMap(shut, drawer, box);
   // The city stays until the globe has covered it, and the globe until it has faded away. The page that fades keeps the name of the city it came from.
   const listed = useStay(exploring), globed = useStay(world), uncovered = useStay(!away), from = useRef(place);
-  if (exploring) from.current = place;
+  const direct = useRef(exploring);
+  if (exploring) from.current = place; else direct.current = false;
   /** Set to null by the first change of page, so nothing moves when the site opens. */
   const began = useRef<string | null>(panel);
   if (panel !== began.current) began.current = null;
@@ -533,7 +534,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
       <Spot show={guide === "roam" && panel === "home" && !walk && !away && state === "ready" && !party} target={roam} onSkip={() => setGuide(null)} onAway={() => setGuide("wait")} />
       {burst && <Confetti burst={burst} />}
       {party && <Celebrate place={places.find((p) => p.id === party.id) ?? place} party={party.fresh} onClose={() => setParty(null)} onExplore={() => { setParty(null); show("explore"); }} />}
-      {listed && <Explore leaving={!exploring} places={places} current={from.current} here={here} onFind={visit} onPick={go} onNear={near} onAdd={add} onClose={close} />}
+      {listed && <Explore first={direct.current} leaving={!exploring} places={places} current={from.current} here={here} onFind={visit} onPick={go} onNear={near} onAdd={add} onClose={close} />}
     </div>
   );
 }

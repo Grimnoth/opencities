@@ -1173,7 +1173,17 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   for (const [name, f] of Object.entries(on)) view.addEventListener(name, f as EventListener);
   view.addEventListener("wheel", (e) => { reveal(); e.preventDefault(); if (vehicle?.frame) return; goal.distance *= Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0035)); nudge(); }, { passive: false });
   // A new size wipes the canvas, so the picture is drawn again before the screen shows it. Waiting for the next frame would flash.
-  const sizes = new ResizeObserver(() => { resize(); wake(); if (frame) { cancelAnimationFrame(frame); draw(performance.now()); } });
+  const sizes = new ResizeObserver(() => {
+    resize();
+    wake();
+    if (!frame) return;
+    cancelAnimationFrame(frame);
+    draw(performance.now());
+    if (!frame) return;
+    // This was the next picture too, so while someone drags the window's edge there is one a frame, not two.
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => { frame = requestAnimationFrame(draw); });
+  });
   sizes.observe(box);
   const watch = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) wake(); else { cancelAnimationFrame(frame); frame = 0; } });
   watch.observe(box);

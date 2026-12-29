@@ -106,6 +106,8 @@ export function Globe(props: Props) {
       before = now;
       follows();
       if (dive) { goal.lat = dive.center[0]; goal.lon += ((((dive.center[1] - goal.lon) % 360) + 540) % 360) - 180; goal.far = Math.hypot(goal.lat - cam.lat, goal.lon - cam.lon) < 6 ? 1.03 : 3.2; if (!arrived && (cam.far < 1.12 || still)) { arrived = true; onArrive(); } }
+      // Opened again before it had faded away.
+      else if (arrived) { arrived = false; goal.far = 4.4; }
       else if (!still && now - touched > 4000 && !hover && wished === null && !faced) goal.lon -= dt * 2;
       cam.lat += (goal.lat - cam.lat) * follow; cam.lon += (goal.lon - cam.lon) * follow; cam.far += (goal.far - cam.far) * follow;
       camera.position.copy(at([cam.lat, cam.lon], cam.far));

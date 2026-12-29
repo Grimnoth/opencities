@@ -23,8 +23,11 @@ export function useSteadyMap(shut: boolean, panel: RefObject<HTMLElement | null>
     // As wide as the map without the panel, which is its size at one end of the slide.
     Object.assign(el.style, { width: `${panel.current!.parentElement!.clientWidth}px`, left: "50%", right: "auto", translate: "-50%" });
     const free = () => { Object.assign(el.style, { width: "", left: "", right: "", translate: "" }); };
-    slide.finished.then(free, () => {});
-    return free;
+    // It also ends when it is cut short, as by full screen. A newer slide has a size of its own.
+    let over = false;
+    const end = () => { if (!over) free(); };
+    slide.finished.then(end, end);
+    return () => { over = true; free(); };
   }, [shut, panel, map]);
 }
 
@@ -40,7 +43,9 @@ export function fadeAway(el: HTMLElement | null) {
     const copy = el.cloneNode(true) as HTMLElement;
     copy.inert = true;
     copy.ariaHidden = "true";
-    copy.style.animation = "none";
+    for (const part of [copy, ...copy.querySelectorAll<HTMLElement>(".rise, .appear")]) part.style.animation = "none";
+    const chosen = el.querySelectorAll("select");
+    copy.querySelectorAll("select").forEach((s, i) => { s.value = chosen[i].value; });
     parent.append(copy);
     copy.animate({ opacity: 0, translate: "0 6px" }, { duration: 160, easing: "ease-out", fill: "forwards" }).finished.finally(() => copy.remove());
   });
