@@ -1,0 +1,23 @@
+{
+  "id": "w126916652",
+  "name": "Néonatalogie",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 12.5,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126916652",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 23.9 m NGF. Roof levels at 11.5, 12.5 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.48237,-0.555051],[47.482428,-0.555024],[47.482482,-0.555019],[47.482535,-0.555033],[47.482565,-0.55505],[47.482595,-0.555075],[47.482641,-0.555133],[47.48266,-0.55517],[47.482687,-0.555247],[47.4827,-0.555338],[47.4827,-0.555373],[47.482694,-0.555441],[47.482679,-0.555507],[47.482649,-0.555579],[47.482623,-0.555619],[47.482579,-0.555665],[47.482556,-0.555682],[47.482497,-0.555705],[47.48245,-0.555707],[47.482405,-0.555695],[47.482373,-0.555678],[47.482354,-0.555665],[47.482324,-0.555634],[47.482292,-0.555591],[47.482268,-0.555543],[47.482253,-0.555499],[47.48224,-0.555443],[47.482234,-0.555375],[47.482238,-0.555294],[47.482245,-0.555258],[47.482268,-0.555184],[47.482289,-0.555142],[47.4823272,-0.5550919]],"top":11.5,"wall":"#e4dfd4","windows":"bands","roofColor":"#92989a"},
+    {"outline":[[47.482422,-0.5552971],[47.4824086,-0.5553237],[47.4824374,-0.5553555],[47.4824482,-0.5553342]],"top":12.5,"base":11.5,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4825732,-0.5552646],[47.4825714,-0.5552461],[47.4825416,-0.555205],[47.482511,-0.5551879],[47.4825029,-0.5552038],[47.4825074,-0.5552171],[47.4825651,-0.5552806]],"top":12.5,"base":11.5,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

@@ -86,6 +86,7 @@ function crossingsOf(segs) {
  * and `known` lists bridges whose height over the water somebody has written down. One that is `whole` has no gaps, even where the map leaves out that a stretch is a bridge. `seen` gives a measured height near a point, also of a bridge closed to cars that crosses no road, null where there is none, or undefined outside the map, and is told what was expected. Where it is `sure`, every bridge is measured, also one that seemed to lie on the ground. With `doubt`, it comes from a scan that can also see a gap or the road above, so a height goes when no road could be that steep. With `every`, a bridge that crosses no road is measured too, such as a street over a railway in a cutting, which would dip into it with the ground.
  * `surveyed` gives a height on a specific way without replacing the estimated approaches outside its survey.
  * `told` gives the height of a deck that a contributed model measured. It counts even where a bridge between low banks was worked out to lie on the ground.
+ * A way marked as `walked` is a walking street that `street.json` paves. It counts like any street here, so a bridge over it clears it, and `layOut` leaves it out of the roads on the ground. Only the builder's own `true` is that mark, never a tag of the same name on the map.
  */
 export function levels(ways, { to, ground = () => 0, wet = () => false, known = [], seen, told, surveyed, shown = ground, built = () => false }) {
   const V = [], ids = new Map(), all = [];
@@ -94,7 +95,7 @@ export function levels(ways, { to, ground = () => 0, wet = () => false, known = 
   for (const w of ways) {
     const t = w.tags, line = w.geometry ?? [], flow = flowOf(t), bridge = yes(t.bridge) || (line.length > 1 && line.every(Boolean) && known.some((b) => b.whole && line.every((q) => b.near(to(q))))), layer = Number.parseInt(t.layer ?? "", 10) || 0;
     // Part of a road can lie outside a downloaded map.
-    if (line.length > 1 && line.every(Boolean)) all.push({ id: w.id, kind: t.highway, surfaceKind: t.surfaceKind, piers: t.piers, width: widthOf(t), one: flow !== 0, bridge, loose: t.loose, layer: bridge ? Math.max(1, layer) : layer, points: ((l) => (flow < 0 ? l.reverse() : l))(line.map((q, i) => node(q, w.nodes?.[i] ?? `${q.lat},${q.lon}`))) });
+    if (line.length > 1 && line.every(Boolean)) all.push({ id: w.id, kind: t.highway, surfaceKind: t.surfaceKind, piers: t.piers, width: widthOf(t), one: flow !== 0, bridge, loose: t.loose, walked: t.walked === true, layer: bridge ? Math.max(1, layer) : layer, points: ((l) => (flow < 0 ? l.reverse() : l))(line.map((q, i) => node(q, w.nodes?.[i] ?? `${q.lat},${q.lon}`))) });
   }
   const link = (a, b, l) => { const d = Math.hypot(V[a].x - V[b].x, V[a].y - V[b].y); if (d < 1e-6) return; V[a].out.push([b, d, l]); V[b].out.push([a, d, l]); };
   const segs = all.flatMap((l) => (l.segs = l.points.slice(1).map((q, i) => ({ l, a: V[l.points[i]], b: V[q], cuts: [] })))), cuts = crossingsOf(segs), crossed = cuts.filter(([s, t]) => !s.l.loose && !t.l.loose); // A bridge closed to cars has no road leading up to it, so it meets the streets at its ends instead of passing over them.
@@ -480,15 +481,15 @@ function floors(V, here, { wet, known }) {
 
 /** Turns heights into the scene's data, in half meters: roads on the ground, raised roads, which of those are earth ramps, the posts that hold up the rest, and which main roads are one-way. */
 export function layOut({ V, h, lines, flat, here }, { wet, h: edge, clip, simplify, held = () => false }) {
-  const lift = (v) => h[v] - V[v].g, n1 = (v) => Math.round(v * 10) / 10, half = (v) => [Math.round(V[v].x * 2), Math.round(V[v].y * 2)], roads = [], decks = [], banks = [], posts = [], deckPaths = {}, oneWay = { roads: [], decks: [] };
-  // Tracks on the ground aren't roads, so only their raised part is drawn.
-  const lay = (width, path, one) => { if (width && path.length > 1) for (const c of clip(path.map(half), edge)) { if (one && width >= BUSY) oneWay.roads.push(roads.length); roads.push([width, ...simplify(c, 1.2).flat()]); } };
-  for (const l of flat) lay(ROADS[l.kind], l.points, l.one);
+  const lift = (v) => h[v] - V[v].g, n1 = (v) => Math.round(v * 10) / 10, half = (v) => [Math.round(V[v].x * 2), Math.round(V[v].y * 2)], roads = [], walks = [], decks = [], banks = [], posts = [], deckPaths = {}, oneWay = { roads: [], decks: [] };
+  // Tracks on the ground aren't roads, so only their raised part is drawn. A paved walking street isn't one either, and goes to `walks`, where no post of a bridge may stand.
+  const lay = (width, path, one, into = roads) => { if (width && path.length > 1) for (const c of clip(path.map(half), edge)) { if (one && width >= BUSY && into === roads) oneWay.roads.push(roads.length); into.push([width, ...simplify(c, 1.2).flat()]); } };
+  for (const l of flat) lay(ROADS[l.kind], l.points, l.one, l.walked ? walks : roads);
   const isIn = (v) => Math.abs(V[v].x * 2) <= edge && Math.abs(V[v].y * 2) <= edge;
   for (const l of lines) {
     // A road is drawn on the ground until it is well clear of it, so its raised part starts without a step. Not where a bridge leaves a quay, because a street down the wall would show beneath it.
     const run = (is, save) => { let path = []; const end = () => { if (path.length > 1) save(path); path = []; }; for (let i = 0; i + 1 < l.path.length; i++) { const [a, b] = [l.path[i], l.path[i + 1]]; if (a === b) continue; if (is(a, b)) { if (!path.length) path.push(a); path.push(b); } else end(); } end(); };
-    run((a, b) => Math.min(lift(a), lift(b)) < 0.6 && Math.max(lift(a), lift(b)) < 2 && !(l.arched && held((V[a].x + V[b].x) / 2, (V[a].y + V[b].y) / 2)), (path) => { if (!l.surfaceKind || l.surfaceKind === "lanes") lay(ROADS[l.kind], path, l.one); });
+    run((a, b) => Math.min(lift(a), lift(b)) < 0.6 && Math.max(lift(a), lift(b)) < 2 && !(l.arched && held((V[a].x + V[b].x) / 2, (V[a].y + V[b].y) / 2)), (path) => { if (!l.surfaceKind || l.surfaceKind === "lanes") lay(ROADS[l.kind], path, l.one, l.walked ? walks : roads); });
     run((a, b) => Math.max(lift(a), lift(b)) > 0.06 && isIn(a) && isIn(b), (path) => {
       if (!l.bridge) banks.push(decks.length);
       // The model of a small bridge has its own path. People walk on the map's, which stays out of sight.
@@ -503,7 +504,7 @@ export function layOut({ V, h, lines, flat, here }, { wet, h: edge, clip, simpli
   // Posts under the middle of a bridge, wherever they wouldn't stand on another road.
   const near = new Map(), beside = new Map();
   // Roads on the ground, as short pieces, since their points can be far apart.
-  for (const [width, ...f] of roads) for (let i = 0; i + 3 < f.length; i += 2) { const s = [f[i] / 2, f[i + 1] / 2, f[i + 2] / 2, f[i + 3] / 2, width / 2]; for (let a = Math.floor((Math.min(s[0], s[2]) - 12) / CELL); a <= Math.floor((Math.max(s[0], s[2]) + 12) / CELL); a++) for (let b = Math.floor((Math.min(s[1], s[3]) - 12) / CELL); b <= Math.floor((Math.max(s[1], s[3]) + 12) / CELL); b++) push(beside, `${a},${b}`, s); }
+  for (const [width, ...f] of [...roads, ...walks]) for (let i = 0; i + 3 < f.length; i += 2) { const s = [f[i] / 2, f[i + 1] / 2, f[i + 2] / 2, f[i + 3] / 2, width / 2]; for (let a = Math.floor((Math.min(s[0], s[2]) - 12) / CELL); a <= Math.floor((Math.max(s[0], s[2]) + 12) / CELL); a++) for (let b = Math.floor((Math.min(s[1], s[3]) - 12) / CELL); b <= Math.floor((Math.max(s[1], s[3]) + 12) / CELL); b++) push(beside, `${a},${b}`, s); }
   const onRoad = (x, y) => (beside.get(`${Math.floor(x / CELL)},${Math.floor(y / CELL)}`) ?? []).some(([ax, ay, bx, by, r]) => { const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(ax + dx * t - x, ay + dy * t - y) < r + 1.2; });
   for (const l of lines) for (const v of l.path) push(near, `${Math.floor(V[v].x / CELL)},${Math.floor(V[v].y / CELL)}`, [v, l]);
   for (const l of lines) if (l.bridge) {

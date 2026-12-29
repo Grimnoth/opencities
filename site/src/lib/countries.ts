@@ -20,5 +20,7 @@ function everyName() {
   const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
   return (all = new Set([...ALSO, ...letters.flatMap((a) => letters.map((b) => a + b)).filter((c) => !STATES.has(c)).flatMap((c) => countryNames(c))].map(plain)));
 }
+/** Whether a name on its own is a country's, in any language of the site. */
+export const isCountry = (name: string) => everyName().has(plain(name));
 /** "Fengyuan, Taichung, Taiwan" without its country. Only a whole part after a comma goes, so "Mexico City" and "Atlanta, Georgia" stay. */
 export const withoutCountry = (said: string) => { const [first, ...rest] = said.split(/([,，、]\s*)/); let kept = first; for (let i = 0; i < rest.length; i += 2) if (!everyName().has(plain(rest[i + 1]))) kept += rest[i] + rest[i + 1]; return kept; };

@@ -7,6 +7,7 @@ import { NearButton, type OnNear, remember } from "./near";
 import { Weekly } from "./weekly";
 import { track } from "@/lib/analytics";
 import { fullName, type Listed, where } from "@/lib/brand";
+import { HERE } from "@/lib/early";
 import { Divider, WIDTH } from "./divider";
 import { Footer, Header } from "./header";
 import { ContributePanel, type ContributeTab, PickedPanel, UsePanel } from "./panels";
@@ -339,8 +340,10 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     box.current!.append(node);
     const mine = () => layer.current?.node === node;
     layer.current = { node, remove: () => {} };
+    // From here the viewer asks for the map itself. See lib/early.ts.
+    document.documentElement.setAttribute(HERE, "");
     layer.current.remove = mountCity(node, {
-      ...listen(node), place: id, base: "/places", label: said.current,
+      ...listen(node), place: id, base: "/places", preloaded: true, label: said.current,
       onReady: (c) => { if (!mine()) return; city.current = c; setLoad((l) => ({ ...l, state: "ready" })); setTour({ id: c.place.id, stops: c.place.landmarks }); setAim(null); dress(c); if (wanted.current) { c.select(wanted.current); wanted.current = undefined; } },
       onError: (e) => { if (mine()) setLoad({ id, state: /3D/.test(e.message) ? "no3d" : "failed", tileError: false }); },
     });

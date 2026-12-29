@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { dirname, join, resolve } from "node:path";
 import { readPull, reviewBuildings } from "./buildings-lane.mjs";
 import { changesOf, privateIn, sharedOf } from "./findings.mjs";
-import { NO_HOOKS, backToPull, cell, diffCommand, gently, checks, isCode, contributed, mainRemote, missing, must, readForTrain, pictures, placeAt, REPO, REVIEW, run, sheet, tour, withSite } from "./pull-request.mjs";
+import { NO_HOOKS, backToPull, cell, diffCommand, gently, checks, isCode, contributed, mainRemote, missing, must, readForTrain, pictures, placeAt, REPO, REVIEW, run, sheet, speedOf, tour, withSite } from "./pull-request.mjs";
 import { split } from "./split.mjs";
 import { readAs, readWord } from "./train.mjs";
 
@@ -89,8 +89,8 @@ if (places.length && !train) try {
     // One place at a time, and never while something else is measured. What the pictures don't take is left for the next place.
     let left = REVIEW;
     for (const p of places) {
-      speeds[p] = await run("node", ["site/scripts/speed.mjs", p], { cwd: tree, env: { SITE: site }, bare: true });
-      console.log(`${speeds[p].ok ? "✓" : "✗"} speed ${p}`);
+      speeds[p] = await speedOf(tree, p, site, { bare: true });
+      console.log(`${speeds[p].ok ? "✓" : "✗"} speed ${p}${speeds[p].problem ? `: ${speeds[p].problem}` : ""}`);
       const stops = placeAt(tree, p).landmarks ?? [], folder = join(out, p.replace("/", "-"));
       const began = Date.now();
       shots[p] = await pictures(site, p, stops, folder, { until: began + left });

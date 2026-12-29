@@ -5,7 +5,7 @@ import { frontsOf, inside, reach, SEEN, TALL } from "./fronts.ts";
 import { cardOf, nowIn, openNow, readHours, type State, type Week } from "./hours.ts";
 import type { Plate } from "./plates.ts";
 import type { Paths } from "./streets.ts";
-import type { Roads } from "./roads.ts";
+import { roadsOf, type Roads } from "./roads.ts";
 import { COLORS, LONG, OUT, sortOf } from "../open.ts";
 
 export type Shop = { id: string; name: string; kind: string; at: [lat: number, lon: number]; address?: string; website?: string; hours?: string; level?: string; checked?: string };
@@ -22,6 +22,10 @@ const GROUPS: [RegExp, string][] = [
   [/^(bank|dry_cleaning|laundry|copyshop|travel_agency|ticket|storage_rental|car_repair|car|tailor|optician|hairdresser|beauty|massage|tattoo|cosmetics)$/, "#31404c"],
 ];
 const colorOf = (kind: string) => GROUPS.find(([r]) => r.test(kind))?.[1] ?? "#1f5273";
+/** The streets that shops face where a place paves its walking streets, which are then no streets for cars: those for cars, the walking streets, and the edges of the paved squares.
+ * People walk under an awning there, so a walking street counts as its middle line, without width. */
+export const shopStreets = (streets: [width: number, ...line: number[]][], paths: Paths) => roadsOf([...streets, ...paths.walk.map(([, ...line]): [number, ...number[]] => [0, ...line]), ...paths.plazas.map((ring): [number, ...number[]] => [0, ...ring, ring[0], ring[1]])]);
+
 /** A shop on another floor has no sign on the street. */
 const onStreet = (s: Shop) => !s.level || s.level.split(";").some((v) => v.trim() === "0");
 const wallCell = (x: number, z: number) => `${Math.floor(x / 12)},${Math.floor(z / 12)}`;
@@ -132,7 +136,7 @@ const paneFragment = /* glsl */ `
   }`;
 
 /** Signs over the shop doors. They go up as someone comes near, and share one picture. */
-export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], uniforms: Record<string, THREE.IUniform>, small: boolean, plates?: (x: number, z: number) => Plate[]) {
+export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], uniforms: Record<string, THREE.IUniform>, small: boolean, plates?: (x: number, z: number) => Plate[], /** The businesses whose names already hang on an upper floor, from lights.json, which can arrive later. They get no sign on the street. */ upstairs: () => ReadonlySet<string> | null = () => null) {
   const slots = small ? 48 : 96, rows = slots / COLS, waiting = new Map<string, Shop[]>(), taken = new Map<string, Sign[]>(), up = new Map<string, Sign[]>(), key = (x: number, z: number) => `${Math.floor(x / CELL)},${Math.floor(z / CELL)}`;
   const put = <T>(into: Map<string, T[]>, k: string, v: T) => { const l = into.get(k); if (l) l.push(v); else into.set(k, [v]); };
   const waitForWall = (shop: Shop) => put(waiting, key(...spot(shop.at)), shop);
@@ -170,13 +174,13 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
   };
   const fronts = frontsOf(scene, world, roads, uniforms, small, shown, taken, colorOf, plates, (k) => open[k * stride], (k, fits) => plain(k, !fits));
   let lastX = Infinity, lastZ = 0, wanted: Sign[] = [], todo: Shop[] = [], fresh = false;
-  let lastWalls: Solid[] | undefined, mounted = new Set<Solid>();
+  let lastWalls: Solid[] | undefined, mounted = new Set<Solid>(), above: ReadonlySet<string> | null = null;
 
-  /** Forget signs whose walls have streamed out, including their reserved space on the wall. */
-  const forget = (wall: Set<Solid>) => {
+  /** Forget signs whose walls have streamed out, or whose names hang on an upper floor, including their reserved space on the wall. */
+  const forget = (stays: (s: Sign) => boolean) => {
     for (const [k, signs] of up) {
       const live = signs.filter((s) => {
-        if (wall.has(s.wall)) return true;
+        if (stays(s)) return true;
         waitForWall(s.shop);
         const place = wallCell(s.x, s.z), others = taken.get(place)!.filter((o) => o !== s);
         if (others.length) taken.set(place, others); else taken.delete(place);
@@ -186,7 +190,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
       if (live.length) up.set(k, live); else up.delete(k);
     }
     let removed = false;
-    for (const [i, s] of shown.entries()) if (s && !wall.has(s.wall)) {
+    for (const [i, s] of shown.entries()) if (s && !stays(s)) {
       shown[i] = null;
       fronts.clear(i);
       at.fill(0, i * stride * 3, (i + 1) * stride * 3); paneAt.fill(0, i * 36, (i + 1) * 36);
@@ -228,13 +232,15 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
   return {
     /** Keeps the nearest signs up as someone moves. A little work each frame, so nothing stutters. */
     follow(renderer: THREE.WebGLRenderer, x: number, z: number, solids?: Solid[]) {
-      let wallsChanged = false, removed = false;
+      let wallsChanged = false, removed = false, moot = false;
       if (solids && solids !== lastWalls) {
         lastWalls = solids;
         const next = new Set(solids);
         wallsChanged = next.size !== mounted.size || solids.some((s) => !mounted.has(s));
-        if (wallsChanged) { mounted = next; removed = forget(next); }
+        if (wallsChanged) { mounted = next; removed = forget((s) => next.has(s.wall)); }
       }
+      const hung = upstairs();
+      if (hung !== above) { above = hung; moot = true; if (forget((s) => !hung?.has(s.shop.id))) removed = true; }
       const moved = Math.hypot(x - lastX, z - lastZ) > 6;
       if (moved || wallsChanged) {
         lastX = x; lastZ = z;
@@ -244,11 +250,13 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
       }
       const until = performance.now() + 2.5;
       while (todo.length && performance.now() < until) {
-        const shop = todo.shift()!, s = hang(world, roads, shop, spot(shop.at), taken, plates);
+        const shop = todo.shift()!;
+        if (above?.has(shop.id)) continue;
+        const s = hang(world, roads, shop, spot(shop.at), taken, plates);
         if (s) { put(up, key(s.x, s.z), s); fronts.changed(s); fresh = true; }
         else if (solids) waitForWall(shop);
       }
-      if (moved || wallsChanged || (fresh && !todo.length) || (fresh && !wanted.length)) {
+      if (moved || wallsChanged || moot || (fresh && !todo.length) || (fresh && !wanted.length)) {
         fresh = false;
         const near: [number, Sign][] = [], n = Math.ceil(SEEN / CELL), cx = Math.floor(x / CELL), cz = Math.floor(z / CELL);
         for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) for (const s of up.get(`${cx + i},${cz + j}`) ?? []) { const d = Math.hypot(s.x - x, s.z - z); if (d < SEEN + 6) near.push([d, s]); }

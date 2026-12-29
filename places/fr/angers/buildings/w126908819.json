@@ -1,0 +1,29 @@
+{
+  "id": "w126908819",
+  "name": "Bâtiment administratif",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 16.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126908819",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://geoservices.ign.fr/bdtopo"
+  ],
+  "notes": "IGN LiDAR HD at 50 cm, roof 38.75 m NGF and median ground 22.79 m. See also BD TOPO BATIMENT0000000313198473. A rectangular light well cuts down through the main roof. Two clusters of rooftop service cores rise on opposite sides. Section boundaries, roof details, windows and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.481476,-0.557047],[47.481405,-0.556786],[47.481419,-0.556775],[47.481395,-0.556685],[47.481379,-0.556693],[47.481356,-0.556605],[47.480932,-0.556854],[47.481053,-0.557298]],"top":5.1,"wall":"#c9b9a2","windows":"separate","roof":"flat","roofColor":"#949791"},
+    {"outline":[[47.481053,-0.557298],[47.4812613,-0.5571741],[47.4812086,-0.5569801],[47.4811501,-0.5570146],[47.4811294,-0.5569382],[47.4811879,-0.5569037],[47.4811412,-0.5567317],[47.480932,-0.556854]],"base":5.1,"top":11.95,"wall":"#e6e3d9","windows":"separate","roof":"flat","roofColor":"#949791"},
+    {"outline":[[47.481379,-0.556693],[47.481356,-0.556605],[47.4811412,-0.5567317],[47.4811879,-0.5569037],[47.4812464,-0.5568691],[47.4812671,-0.5569455],[47.4812086,-0.5569801],[47.4812613,-0.5571741],[47.481476,-0.557047],[47.4813798,-0.5566926]],"base":5.1,"top":11.95,"wall":"#e6e3d9","windows":"separate","roof":"flat","roofColor":"#949791"},
+    {"outline":[[47.4810475,-0.557101],[47.481106,-0.5570664],[47.4810893,-0.5570048],[47.4810308,-0.5570394]],"base":11.95,"top":14.4,"wall":"#9b9d98","windows":"none","roof":"flat","roofColor":"#677580"},
+    {"outline":[[47.4810572,-0.5569651],[47.4810864,-0.5569478],[47.4810741,-0.5569022],[47.4810448,-0.5569195]],"base":11.95,"top":14.4,"wall":"#9b9d98","windows":"none","roof":"flat","roofColor":"#677580"},
+    {"outline":[[47.4812974,-0.5568962],[47.4813433,-0.5568691],[47.48133,-0.5568198],[47.481284,-0.5568469]],"base":11.95,"top":14.4,"wall":"#9b9d98","windows":"none","roof":"flat","roofColor":"#677580"},
+    {"outline":[[47.48124,-0.5568385],[47.4812709,-0.5568203],[47.4812522,-0.5567512],[47.4812213,-0.5567695]],"base":11.95,"top":12.89,"wall":"#9b9d98","windows":"none","roof":"flat","roofColor":"#677580"},
+    {"outline":[[47.481048,-0.557085],[47.4810672,-0.5570736],[47.4810595,-0.5570453],[47.4810403,-0.5570566]],"base":14.4,"top":16.0,"wall":"#9b9d98","windows":"none","roof":"flat","roofColor":"#677580"}
+  ]
+}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { type Listed, NAME, ON_X, placeIn, TAGLINE } from "./brand";
 import { titleOf } from "./title";
-import { addressIn, type Key, type Language, OTHERS, PAGES, type Words } from "./language";
+import { addressIn, type DEV, type Key, type Language, OTHERS, PAGES, type Words } from "./language";
 
 /** Tells search engines where the same page is in every language. */
 export const inEvery = (rest: string, language: Language = "en"): Metadata["alternates"] => ({
@@ -14,6 +14,14 @@ const PICTURE = { url: "/opengraph-image.jpg", width: 1200, height: 630, alt: `$
 export function pageMeta(url: string, title: string, description: string): Metadata {
   const images = [PICTURE];
   return { title, description, alternates: inEvery(url), openGraph: { title: `${title} | ${NAME}`, description, url, siteName: NAME, type: "website", images }, twitter: { ...ON_X, title: `${title} | ${NAME}`, description, images } };
+}
+
+/** A project page: the last part of its path in DEV. */
+export type DevPage = (typeof DEV)[number] extends `dev/${infer P}` ? P : never;
+/** The tab of one of the project's own pages. Search engines are asked to leave them alone, so it says nothing about the other languages. */
+export async function devMeta(language: Language, page: DevPage): Promise<Metadata> {
+  const words: Words = (await import(`../i18n/${language}.json`)).default;
+  return { title: { absolute: `${words[`dev.${page}`]} | ${words.name}` }, robots: { index: false, follow: false } };
 }
 
 /** The same for the home page, a page or a place in another language. */

@@ -1,0 +1,33 @@
+{
+  "id": "w126923355",
+  "name": "Bibliothèque Annie Fratellini",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 12.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126923355",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. High point 45.4 m NGF minus median ground 33.4 m. The raised U-shaped end, sloping side roofs, long lower reading wing and projecting bay follow the height grid. Door positions, glazing, fascia and colours are estimated.",
+  "sections": [
+    {"outline":[[47.472125,-0.53086],[47.472125,-0.530862],[47.472107,-0.530873],[47.472143,-0.531014],[47.472147,-0.531012],[47.472154,-0.531039],[47.4721997,-0.5310128],[47.4721545,-0.5308428]],"top":12,"wall":"#e5dbc6","windows":"bands","roof":"slope","roofHeight":0.24,"roofColor":"#c5cbca","slopeToward":21},
+    {"outline":[[47.472178,-0.530832],[47.472178,-0.530829],[47.4721545,-0.5308428],[47.4721642,-0.5308793],[47.4722304,-0.5308409],[47.4722213,-0.5308067]],"top":11.76,"wall":"#e5dbc6","windows":"bands","roof":"slope","roofHeight":1.22,"roofColor":"#c5cbca","slopeToward":21},
+    {"outline":[[47.472266,-0.5309747],[47.472256,-0.5309373],[47.4721899,-0.5309757],[47.4721997,-0.5310128]],"top":11.76,"wall":"#e5dbc6","windows":"bands","roof":"slope","roofHeight":1.22,"roofColor":"#c5cbca","slopeToward":21},
+    {"outline":[[47.4722304,-0.5308409],[47.472256,-0.5309373],[47.4721899,-0.5309757],[47.4721642,-0.5308793]],"top":8.85,"wall":"#62757e","windows":"glass","roofColor":"#8c9497"},
+    {"outline":[[47.472567,-0.530734],[47.4725373,-0.5306213],[47.472447,-0.530672],[47.472448,-0.530674],[47.4722213,-0.5308067],[47.472266,-0.5309747],[47.472582,-0.5307919]],"top":8.88,"wall":"#c7c1af","windows":"bands","roofColor":"#8c9497"},
+    {"outline":[[47.472583,-0.530724],[47.472553,-0.530612],[47.4725373,-0.5306213],[47.4725672,-0.5307339]],"top":9.23,"wall":"#c5cbca","windows":"none","roofColor":"#c5cbca"},
+    {"outline":[[47.472316,-0.530946],[47.472322,-0.530967],[47.472397,-0.530924],[47.4723911,-0.5309025]],"top":9.18,"wall":"#62757e","windows":"glass","roofColor":"#c5cbca"},
+    {"outline":[[47.4723913,-0.5308998],[47.472398,-0.5309249],[47.4723217,-0.530969],[47.4723151,-0.530944]],"base":4.35,"top":4.63,"wall":"#e5dbc6","windows":"none","roofColor":"#e5dbc6"},
+    {"outline":[[47.4725371,-0.5306201],[47.4725386,-0.5306254],[47.4722213,-0.5308091],[47.4722199,-0.5308038]],"base":8.63,"top":9.17,"wall":"#c5cbca","windows":"none","roofColor":"#c5cbca"},
+    {"outline":[[47.4725813,-0.5307879],[47.4725825,-0.5307923],[47.4722657,-0.5309758],[47.4722645,-0.5309714]],"base":8.64,"top":9.13,"wall":"#c5cbca","windows":"none","roofColor":"#c5cbca"},
+    {"outline":[[47.4725667,-0.5307323],[47.4725825,-0.5307914],[47.4725794,-0.5307932],[47.4725636,-0.5307341]],"base":8.67,"top":9.12,"wall":"#c5cbca","windows":"none","roofColor":"#c5cbca"},
+    {"outline":[[47.4725361,-0.5306206],[47.4725375,-0.530626],[47.4722238,-0.5308077],[47.4722223,-0.5308023]],"base":3.9,"top":4.14,"wall":"#e5dbc6","windows":"none","roofColor":"#e5dbc6"},
+    {"outline":[[47.4723609,-0.530942],[47.4723618,-0.5309454],[47.4723553,-0.5309492],[47.4723544,-0.5309457]],"base":0.05,"top":4.36,"wall":"#464e56","windows":"none","roofColor":"#464e56"}
+  ]
+}

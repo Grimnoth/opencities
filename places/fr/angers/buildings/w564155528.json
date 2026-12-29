@@ -1,0 +1,22 @@
+{
+  "id": "w564155528",
+  "name": "Chaufferie",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 12.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/564155528",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 43.8 m NGF. Roof levels at 8.9, 12.0 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4893663,-0.5550034],[47.489019,-0.5552288],[47.488907,-0.5548586],[47.4892555,-0.5546304]],"top":8.9,"wall":"#b6bbb9","windows":"bands","roofColor":"#939c9e"},
+    {"outline":[[47.4893297,-0.5549134],[47.4893335,-0.5549262],[47.4893418,-0.5549208],[47.4892818,-0.5547189],[47.4892736,-0.5547243],[47.4892773,-0.554737],[47.4889922,-0.5549228],[47.4890449,-0.555099]],"top":12.0,"base":8.9,"wall":"#b6bbb9","windows":"bands","roofColor":"#939c9e"}
+  ]
+}

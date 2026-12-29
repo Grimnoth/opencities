@@ -1,0 +1,185 @@
+{
+  "id": "fr/angers",
+  "name": "Angers",
+  "region": "Pays de la Loire",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "昂热",
+      "region": "卢瓦尔河"
+    },
+    "es": {
+      "name": "Angers",
+      "region": "Países del Loira"
+    },
+    "fr": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "ja": {
+      "name": "アンジェ",
+      "region": "ペイ・ド・ラ・ロワール地域圏"
+    },
+    "de": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "pt": {
+      "name": "Angers",
+      "region": "País do Loire"
+    },
+    "it": {
+      "name": "Angers",
+      "region": "Paesi della Loira"
+    },
+    "ko": {
+      "name": "앙제",
+      "region": "페이드라루아르"
+    },
+    "hi": {
+      "name": "एन्जर्स",
+      "region": "Pays de la Loire"
+    },
+    "pl": {
+      "name": "Angers",
+      "region": "Kraj Loary"
+    },
+    "ru": {
+      "name": "Анже",
+      "region": "Земли Луары"
+    },
+    "he": {
+      "name": "אנז'ה",
+      "region": "פיי דה לה לואר"
+    },
+    "fi": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "ar": {
+      "name": "أنجيه",
+      "region": "وادي اللوار"
+    },
+    "id": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "tr": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "vi": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "ne": {
+      "name": "Angers",
+      "region": "Pays de la Loire"
+    },
+    "th": {
+      "name": "Angers",
+      "region": "แคว้นเปอีเดอลาลัวร์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.47135,
+    -0.5577
+  ],
+  "reach": 4350,
+  "population": 157175,
+  "populationSource": "https://www.openstreetmap.org/relation/178351",
+  "qualifies": "Angers has about 157,175 people.",
+  "osm": "relation/178351",
+  "wikidata": "Q38380",
+  "style": "angers",
+  "maintainers": [
+    "Alexandrevbr"
+  ],
+  "photos": [
+    870,
+    2001,
+    4568
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 60370,
+    "drawn": 44200,
+    "recorded": 43010,
+    "floors": 85,
+    "guessed": 1105,
+    "sections": 15044,
+    "bridges": 513,
+    "trees": 77565,
+    "mappedTrees": 17565,
+    "canopy": 113850
+  },
+  "relief": 39,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      47.46992,
+      -0.55997
+    ],
+    "facing": 36,
+    "distance": 426,
+    "rise": 0.52
+  },
+  "walk": {
+    "at": [
+      47.46931,
+      -0.55824
+    ],
+    "facing": 306,
+    "rise": -0.085
+  },
+  "landmarks": [
+    {"id":"r6370229","name":"Château d’Angers","wikidata":"Q1048155","names":{"zh":"昂热城堡","es":"Castillo de Angers","fr":"Château d'Angers","ja":"アンジェ城","de":"Schloss Angers","pt":"Castelo de Angers","it":"Castello di Angers","ko":"앙제성","hi":"शातो दाँजे","pl":"Zamek w Angers","ru":"Анжерский замок","he":"טירת אנז'ה","ar":"قلعة أنجيه","id":"Château d'Angers","tr":"Angers Şatosu"}},
+    {"id":"w126915366","name":"Cathédrale Saint-Maurice","names":{"zh":"聖茂禮主教座堂","es":"Catedral de San Mauricio","fr":"Cathédrale Saint-Maurice d'Angers","ja":"アンジェ大聖堂","de":"Kathedrale von Angers","it":"Cattedrale di Angers","hi":"अंजे गिरजाघर","pl":"Katedra św. Maurycego w Angers","ru":"Собор святого Маврикия","he":"קתדרלת אנז'ה","id":"Gereja Katedral","tr":"Angers Katedrali","th":"มหาวิหารอ็องเฌ"}},
+    {"id":"w126911720","name":"Maison Bleue","names":{"zh":"蓝屋","fr":"Maison bleue"}},
+    {"id":"w1486263431","name":"Hôpital Saint-Jean","names":{"zh":"圣若望医院","es":"Hospital de San Juan","fr":"Hôpital Saint-Jean","de":"St. Jean in Angers"}},
+    {"id":"w302691255","name":"Stade Raymond-Kopa","wikidata":"Q387213","names":{"zh":"雷蒙·科帕球场","es":"Estadio Raymond-Kopa","fr":"Stade Raymond-Kopa","ja":"スタッド・レイモン・コパ","de":"Stade Raymond-Kopa","it":"Stadio Raymond Kopa","pl":"Stade Raymond-Kopa","he":"אצטדיון רמון קופה","fi":"Stade Raymond Kopa","ar":"ملعب رايموند-كوبا","id":"Stadion Raymond Kopa"}}
+  ],
+  "private": [
+    "w73524753"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "IGN, LiDAR HD MNS",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Surface elevations of landmarks, roofs and bridge decks"
+    },
+    {
+      "name": "Alexandrevbr",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/angers-statues.mjs",
+      "used": "Six original sculpture models"
+    }
+  ]
+}

@@ -33,6 +33,12 @@ const hull = (points: THREE.Vector2[]) => {
   return [...half(p).slice(0, -1), ...half([...p].reverse()).slice(0, -1)];
 };
 
+/** The buildings of a square with one of these map ids. */
+export const only = (rows: Rows, ids: Set<string>): Rows => {
+  const has = (id: string | 0 | undefined) => Boolean(id) && ids.has(id as string);
+  return { b: rows.b.filter((r) => has(r[1])), p: rows.p.filter((p) => has(p[9])), t: rows.t.filter((p) => has(p[9])), m: rows.m?.filter(([, m]) => has(m.id) || m.houses?.some(([id]) => has(id))) };
+};
+
 /** Only buildings with a map id can be tapped. `all` adds the others, which still stop people who walk. */
 export function solidsOf(data: SceneData, ground: Ground, all = false, street?: { flat: Rows["b"]; ordinary: (id: string | 0) => boolean }): Solid[] {
   const out: Solid[] = [];

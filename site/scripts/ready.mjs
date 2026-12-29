@@ -3,7 +3,7 @@
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { nameInFacts } from "../../packages/opencities/src/builder/tour.mjs";
-import { cell, checks, clear, contributed, missing, must, pictures, placeAt, REPO, run, tooSlow, withSite } from "./pull-request.mjs";
+import { cell, checks, clear, contributed, missing, must, pictures, placeAt, REPO, run, speedOf, tooSlow, withSite } from "./pull-request.mjs";
 
 const root = resolve(import.meta.dirname, "../.."), id = process.argv[2]?.replace(/^places\/|\/$/g, "");
 if (!/^[a-z]{2}\/[a-z0-9-]+$/.test(id ?? "") || !existsSync(join(root, "places", id, "place.json"))) { console.error("Name a place that you have built, such as: npm run ready -- us/portland"); process.exit(1); }
@@ -24,14 +24,14 @@ console.log(names.ok ? "✓ names in every language" : `! Names couldn't be read
 // The pictures of the last run show the place as it was then.
 clear(out);
 const results = await checks(root, [id], { BASE: main, ...(author.ok && { AUTHOR: author.said }) }), place = placeAt(root, id), landmarks = place.landmarks ?? [];
-/** @type {{ ok: boolean, out: string } | undefined} */
+/** @type {{ ok: boolean, out: string, problem?: string } | undefined} */
 let speed;
 let shots = [];
 if (results[0].ok) try {
   // Speed comes first and alone, so nothing else slows it down.
   await withSite(root, id, async (site) => {
-    speed = await run("node", ["site/scripts/speed.mjs", id], { cwd: root, env: { SITE: site } });
-    console.log(`${speed.ok ? "✓" : "✗"} speed`);
+    speed = await speedOf(root, id, site);
+    console.log(`${speed.ok ? "✓" : "✗"} speed${speed.problem ? `: ${speed.problem}` : ""}`);
     shots = await pictures(site, id, landmarks, out);
   }, { reuse: "http://localhost:3517" });
 } catch (e) { console.log(`! ${e.message.split("\n")[0]}\n  Pictures and speed need a browser: npx playwright-core install chromium, or set CHANNEL=chrome`); }

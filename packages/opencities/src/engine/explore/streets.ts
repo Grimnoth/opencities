@@ -10,7 +10,8 @@ import { lieOf, mirrorOf } from "./puddles.ts";
 import { streetFragment, streetVertex } from "../shaders.ts";
 
 type Road = [width: number, ...line: number[]];
-export type Paths = { walk: Road[]; plazas: number[][]; cycles: Road[]; blue: Road[] };
+/** With `setts`, stones lie in rows across each street instead of facing north. That many of the first walking streets and squares are small setts, and the rest are slabs. */
+export type Paths = { walk: Road[]; plazas: number[][]; cycles: Road[]; blue: Road[]; setts?: [walk: number, plazas: number] };
 export type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> };
 /** How far streets are drawn in detail, how far someone walks before they are drawn again, and how long each piece is. */
 const REACH = 280, AGAIN = 70, STEP = 3;
@@ -22,16 +23,21 @@ export function mappedSidewalk(quays: ReadonlySet<string> | undefined, road?: Pi
   return road?.name && quays?.has(road.name) ? { ...road.sidewalk, quay: true } : road?.sidewalk;
 }
 
-/** Real streets around a person: asphalt, sidewalks, lines and crossings. The map alone has only a picture of the ground. The widths come from the map, and the markings are typical. */
-export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = []) {
-  const cut = inPit(pits), mirror = mirrorOf();
-  // Where three or more arms meet is a crossing. A street that only changes its name isn't.
-  const arms = new Map<string, { n: number; half: number }>(), key = (x: number, y: number) => `${x},${y}`;
+const key = (x: number, y: number) => `${x},${y}`;
+/** Where three or more arms meet is a crossing. A street that only changes its name isn't. */
+export function armsOf(roads: Road[]) {
+  const arms = new Map<string, { n: number; half: number }>();
   for (const l of roads) for (let i = 1; i < l.length; i += 2) { const w=l[0]
     const k = key(l[i], l[i + 1]), a = arms.get(k) ?? { n: 0, half: 0 };
     a.n += i === 1 || i === l.length - 2 ? 1 : 2; a.half = Math.max(a.half, w / 2);
     arms.set(k, a);
   }
+  return arms;
+}
+
+/** Real streets around a person: asphalt, sidewalks, lines and crossings. The map alone has only a picture of the ground. The widths come from the map, and the markings are typical. */
+export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = [], arms = armsOf(roads)) {
+  const cut = inPit(pits), mirror = mirrorOf();
   const parks = green.map((g) => { const ring = pairs(g); return { ring, box: new THREE.Box2().setFromPoints(ring) }; });
   const inPark = (p: THREE.Vector2) => parks.some(({ ring, box }) => { if (!box.containsPoint(p)) return false; let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) is = !is; } return is; });
   const mesh = (order: number, walk: number) => {
@@ -219,7 +225,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       const plain=entries.filter(entry=>!join(entry))
       for(const {cuts} of plain)for(const {e,side,lo,hi} of cuts)addGap(e,side,lo,hi)
     }
-    const draw = (lines: Road[], layer: number) => {
+    const draw = (lines: Road[], layer: number, stone?: number) => {
       for (const [road, id] of lines.entries()) { if(layer!==1&&!close(id))continue; const [w,...flat]=id; const holes=layer===1?gaps.get(id):undefined;
         // Reject distant paths before allocating vectors for their bends.
         let near = false;
@@ -297,7 +303,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
               into.position.push(x, y + 0.03 + curbRise, z);
               into.lie.push(east, south, sunken);
               into.way.push(side.y / turn, side.x / turn, long);
-              if(layer<=2)into.road.push(at,u*half,w/2,free)
+              if(layer<=2)into.road.push(at,u*half,w/2,stone??free)
               else into.road.push(at,u*half,w/2)
              }
             // A street isn't draped down the walls of a pit, whose own floor is drawn.
@@ -320,18 +326,27 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
     };
     draw(local, 1);
     if (paths) {
-      draw(paths.walk, 2);
+      const rows = paths.setts;
+      if (rows) { draw(paths.walk.slice(0, rows[0]), 2, 0); draw(paths.walk.slice(rows[0]), 2, 1); }
+      else draw(paths.walk, 2);
       draw(paths.cycles, 3);
       draw(paths.blue, 4);
       // A mapped pedestrian area covers its interior, not just its perimeter.
       const fill = sets[2];
-      for (const flat of paths.plazas) {
+      for (const [n, flat] of paths.plazas.entries()) {
         const ring = pairs(flat);
         if (!ring.some((v) => Math.hypot(v.x - cx, v.y + cz) < REACH)) continue;
         const triangles = THREE.ShapeUtils.triangulateShape(ring, []), before = fill.position.length / 3;
+        // Rows run along the longest side of a square. A cut to a lawn inside it runs both ways, so it isn't a side.
+        let from = ring[0], side = new THREE.Vector2(1, 0), longest = 0;
+        if (rows) ring.forEach((a, i) => {
+          const b = ring[(i + 1) % ring.length], long = a.distanceToSquared(b);
+          if (long > longest && !ring.some((c, j) => c.equals(b) && ring[(j + 1) % ring.length].equals(a))) { longest = long; from = a; side = b.clone().sub(a).normalize(); }
+        });
         for (const { x, y } of ring) {
           fill.position.push(x, ground(x, -y) + 0.03, -y);
-          fill.road.push(y,x,0,0);
+          if (rows) fill.road.push((y - from.y) * side.x - (x - from.x) * side.y, (x - from.x) * side.x + (y - from.y) * side.y, 0, n < rows[1] ? 0 : 1);
+          else fill.road.push(y,x,0,0);
           fill.lie.push(...lieOf(ground, x, -y));
           fill.way.push(0, 0, 0);
         }
@@ -423,7 +438,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       cx = Infinity;
     },
     paths(data: Paths) {
-      if (!paths) layers.push(mesh(5.15, 2), mesh(5.25, 3), mesh(5.3, 4));
+      if (!paths) layers.push(mesh(5.15, data.setts ? 5 : 2), mesh(5.25, 3), mesh(5.3, 4));
       paths = data;
       cx = Infinity;
     },

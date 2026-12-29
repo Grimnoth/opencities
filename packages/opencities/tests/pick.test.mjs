@@ -3,7 +3,7 @@ import test from "node:test";
 import * as THREE from "three";
 import { siteModel } from "../src/builder/site-model.mjs";
 import { groundOf } from "../src/engine/hills.ts";
-import { apart, beside, blocksOf, pick, seenOf, solidsOf, wallsInSteps } from "../src/engine/pick.ts";
+import { apart, beside, blocksOf, only, pick, seenOf, solidsOf, wallsInSteps } from "../src/engine/pick.ts";
 import { cut, listed } from "../src/engine/squares.ts";
 
 const tower = (id, x, z, high) => ({ id, low: 0, high, ring: [[-5, -5], [5, -5], [5, 5], [-5, 5]].map(([a, b]) => new THREE.Vector2(x + a, -z + b)), box: new THREE.Box3(new THREE.Vector3(x - 5, 0, z - 5), new THREE.Vector3(x + 5, high, z + 5)) });
@@ -85,6 +85,14 @@ test("the houses of a row that is one model are buildings, not construction site
     assert.deepEqual(solids.map((s) => s.id), ["w1", "w2"]);
     assert.ok(solids.every((s) => s.rough && !s.site));
   }
+});
+
+test("a few buildings have the same tap shapes when the rest isn't worked out", () => {
+  const ring = (x) => [x, 0, x + 40, 0, x + 40, 40, x, 40], section = (x, nth, id) => [30, 0, 0, 0, 0, 1, "", "", nth, id, ...ring(x)];
+  const rows = { b: [[0, "w1", 20, ...ring(0)], [1, "w2", 30, ...ring(100)], [2, 0, 9, ...ring(200)]], p: [section(300, 3, "w3"), section(400, 4, "r4")], t: [[...section(500, 5, "w2")]] }, ground = groundOf({ half: 300, across: 7, steps: Array(49).fill(0) });
+  const all = solidsOf(listed(rows), ground), ids = new Set(["w2", "r4", "w99"]), few = solidsOf(listed(only(rows, ids)), ground);
+  assert.ok(few.length >= 3 && few.length < all.length);
+  assert.deepEqual(few, all.filter((s) => ids.has(s.id)));
 });
 
 test("walls that change while they are read are read again, and nobody gets the old ones", async () => {

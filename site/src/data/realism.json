@@ -1,0 +1,757 @@
+{
+ "$about": "Realism scores of tour landmarks, one snapshot per measurement. A newer measurement is added as another entry, never written over an older one. No photos are kept here.",
+ "snapshots": [
+  {
+   "date": "2026-12-29",
+   "judge": "Claude Sonnet 5.6",
+   "method": "framed camera, one openly licensed Wikimedia Commons photo per landmark, median of three blind readings",
+   "note": "First calibration",
+   "landmarks": [
+    {
+     "place": "za/cape-town",
+     "id": "w158441581",
+     "name": "V&A Waterfront Clock Tower",
+     "score": 83,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "za/cape-town",
+     "id": "w1524822758",
+     "name": "Cape Town City Hall",
+     "score": 76,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "za/cape-town",
+     "id": "w885400249",
+     "name": "Auwal Mosque",
+     "score": 76,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "za/cape-town",
+     "id": "w112264998",
+     "name": "Table Mountain",
+     "score": 66,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "za/cape-town",
+     "id": "r57263",
+     "name": "Castle of Good Hope",
+     "score": 40,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "de/dillenburg",
+     "id": "w786147713",
+     "name": "Old Town Hall",
+     "score": 74,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "de/dillenburg",
+     "id": "w209860406",
+     "name": "Dillenburg Town Church",
+     "score": 69,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "de/dillenburg",
+     "id": "w27232015",
+     "name": "Villa Grün",
+     "score": 61,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "ae/dubai",
+     "id": "w446646206",
+     "name": "Burj Khalifa",
+     "score": 87,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "ae/dubai",
+     "id": "w386649647",
+     "name": "Dubai Frame",
+     "score": 83,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "ae/dubai",
+     "id": "r23154417",
+     "name": "Museum of the Future",
+     "score": 69,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "ae/dubai",
+     "id": "w89790675",
+     "name": "Atlantis, The Palm",
+     "score": 59,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "ae/dubai",
+     "id": "w12700546",
+     "name": "Burj Al Arab",
+     "score": 44,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "eg/giza",
+     "id": "w4420396",
+     "name": "Pyramid of Khafre",
+     "score": 89,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "eg/giza",
+     "id": "w4420397",
+     "name": "Great Pyramid of Giza",
+     "score": 88,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "eg/giza",
+     "id": "w540058405",
+     "name": "Great Sphinx",
+     "score": 74,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "eg/giza",
+     "id": "r19540751",
+     "name": "Cairo University",
+     "score": 68,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "eg/giza",
+     "id": "r16783121",
+     "name": "Grand Egyptian Museum",
+     "score": 40,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "hk/hong-kong",
+     "id": "w25589595",
+     "name": "Two International Finance Centre",
+     "score": 87,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "hk/hong-kong",
+     "id": "w25590249",
+     "name": "International Commerce Centre",
+     "score": 80,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "hk/hong-kong",
+     "id": "w25604760",
+     "name": "Bank of China Tower",
+     "score": 74,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "hk/hong-kong",
+     "id": "w37664321",
+     "name": "Tsim Sha Tsui Clock Tower",
+     "score": 69,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "hk/hong-kong",
+     "id": "w143716612",
+     "name": "Peak Tower",
+     "score": 61,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/honolulu",
+     "id": "w38547440",
+     "name": "Diamond Head",
+     "score": 78,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/honolulu",
+     "id": "w61759072",
+     "name": "Royal Hawaiian Hotel",
+     "score": 74,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/honolulu",
+     "id": "w61956192",
+     "name": "Aloha Tower",
+     "score": 72,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/honolulu",
+     "id": "w67136074",
+     "name": "ʻIolani Palace",
+     "score": 70,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/honolulu",
+     "id": "w832411386",
+     "name": "Bishop Museum",
+     "score": 26,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/las-vegas",
+     "id": "w135457469",
+     "name": "Stratosphere Tower",
+     "score": 87,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "us/las-vegas",
+     "id": "w976405284",
+     "name": "Sphere",
+     "score": 77,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "us/las-vegas",
+     "id": "w27858544",
+     "name": "Luxor",
+     "score": 74,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "us/las-vegas",
+     "id": "w25723909",
+     "name": "Bellagio",
+     "score": 54,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "us/las-vegas",
+     "id": "w206147646",
+     "name": "Fremont Street Experience",
+     "score": 38,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "gb/lewes",
+     "id": "w256167880",
+     "name": "Lewes Castle",
+     "score": 79,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "gb/lewes",
+     "id": "w445500399",
+     "name": "Barbican House Museum",
+     "score": 62,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "gb/lewes",
+     "id": "w341608491",
+     "name": "Anne of Cleves House",
+     "score": 56,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "gb/lewes",
+     "id": "w224754523",
+     "name": "Southover Grange",
+     "score": 54,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "gb/lewes",
+     "id": "w445454500",
+     "name": "Harvey's Brewery",
+     "score": 34,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "gb/london",
+     "id": "w204068874",
+     "name": "London Eye",
+     "score": 89,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "gb/london",
+     "id": "w123557148",
+     "name": "Big Ben",
+     "score": 87,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "gb/london",
+     "id": "w367652787",
+     "name": "Tower Bridge",
+     "score": 81,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "gb/london",
+     "id": "w369135772",
+     "name": "Tower of London",
+     "score": 62,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "gb/london",
+     "id": "r5208404",
+     "name": "Buckingham Palace",
+     "score": 57,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "mx/mexico-city",
+     "id": "w1095452896",
+     "name": "Torre Latinoamericana",
+     "score": 81,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "mx/mexico-city",
+     "id": "w862852010",
+     "name": "Catedral Metropolitana",
+     "score": 73,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "mx/mexico-city",
+     "id": "w157051087",
+     "name": "Palacio de Bellas Artes",
+     "score": 66,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "mx/mexico-city",
+     "id": "r17314437",
+     "name": "Castillo de Chapultepec",
+     "score": 27,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "mx/mexico-city",
+     "id": "w1423783282",
+     "name": "Templo Mayor",
+     "score": 22,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "in/mumbai",
+     "id": "w1466720480",
+     "name": "Rajabai Clock Tower",
+     "score": 81,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "in/mumbai",
+     "id": "w28845634",
+     "name": "Gateway of India",
+     "score": 72,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "in/mumbai",
+     "id": "w970357483",
+     "name": "Haji Ali Dargah",
+     "score": 71,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "in/mumbai",
+     "id": "w206808196",
+     "name": "CSMVS Museum",
+     "score": 60,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "in/mumbai",
+     "id": "w107441516",
+     "name": "Chhatrapati Shivaji Maharaj Terminus",
+     "score": 60,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/new-york",
+     "id": "w713565776",
+     "name": "One World Trade Center",
+     "score": 84,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/new-york",
+     "id": "w34633854",
+     "name": "Empire State Building",
+     "score": 84,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/new-york",
+     "id": "w32965412",
+     "name": "Statue of Liberty",
+     "score": 65,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/new-york",
+     "id": "w42500770",
+     "name": "Chrysler Building",
+     "score": 52,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/new-york",
+     "id": "w375157262",
+     "name": "Brooklyn Bridge",
+     "score": 45,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fr/paris",
+     "id": "w5013364",
+     "name": "Eiffel Tower",
+     "score": 91,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fr/paris",
+     "id": "w226413508",
+     "name": "Arc de Triomphe",
+     "score": 85,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fr/paris",
+     "id": "w201611261",
+     "name": "Notre-Dame",
+     "score": 85,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fr/paris",
+     "id": "w23762981",
+     "name": "Sacré-Cœur",
+     "score": 74,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fr/paris",
+     "id": "r3262297",
+     "name": "Louvre Palace",
+     "score": 38,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "br/rio-de-janeiro",
+     "id": "w273632542",
+     "name": "Sugarloaf Cable Car",
+     "score": 83,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "br/rio-de-janeiro",
+     "id": "r22756127",
+     "name": "Copacabana Palace",
+     "score": 80,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "br/rio-de-janeiro",
+     "id": "w107748847",
+     "name": "Theatro Municipal",
+     "score": 71,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "br/rio-de-janeiro",
+     "id": "w154966398",
+     "name": "Arcos da Lapa",
+     "score": 66,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "br/rio-de-janeiro",
+     "id": "w372720167",
+     "name": "Museum of Tomorrow",
+     "score": 44,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "au/sydney",
+     "id": "r3178788",
+     "name": "Sydney Harbour Bridge",
+     "score": 87,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "au/sydney",
+     "id": "w214485654",
+     "name": "Sydney Tower",
+     "score": 83,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "au/sydney",
+     "id": "r9596872",
+     "name": "Sydney Opera House",
+     "score": 79,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "au/sydney",
+     "id": "w40717424",
+     "name": "Queen Victoria Building",
+     "score": 68,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "au/sydney",
+     "id": "w16749128",
+     "name": "St Mary's Cathedral",
+     "score": 62,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "jp/tokyo",
+     "id": "r4247312",
+     "name": "Tokyo Tower",
+     "score": 88,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "jp/tokyo",
+     "id": "w288269147",
+     "name": "Tokyo Skytree",
+     "score": 88,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "jp/tokyo",
+     "id": "w91008673",
+     "name": "Sensō-ji",
+     "score": 79,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "jp/tokyo",
+     "id": "r4856156",
+     "name": "Tokyo Station",
+     "score": 68,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "jp/tokyo",
+     "id": "w617560918",
+     "name": "Shibuya Scramble Square",
+     "score": 66,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fi/turku",
+     "id": "w437169589",
+     "name": "Turku Cathedral",
+     "score": 76,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fi/turku",
+     "id": "w178299341",
+     "name": "Suomen Joutsen",
+     "score": 62,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fi/turku",
+     "id": "r11290149",
+     "name": "Turku Castle",
+     "score": 58,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fi/turku",
+     "id": "w9166246",
+     "name": "Turku Market Hall",
+     "score": 50,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "fi/turku",
+     "id": "w26491362",
+     "name": "Turku Art Museum",
+     "score": 42,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "se/visby",
+     "id": "w127396508",
+     "name": "Visby Cathedral",
+     "score": 80,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "se/visby",
+     "id": "w126807117",
+     "name": "Sankt Nicolai",
+     "score": 75,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "se/visby",
+     "id": "w227838338",
+     "name": "Sankta Karin",
+     "score": 70,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "se/visby",
+     "id": "w471666622",
+     "name": "Visby City Wall",
+     "score": 62,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "se/visby",
+     "id": "w455294754",
+     "name": "Gotland Museum",
+     "score": 42,
+     "commit": "2ab3841"
+    },
+    {
+     "place": "pl/warsaw",
+     "id": "w186141946",
+     "name": "POLIN Museum",
+     "score": 83,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "pl/warsaw",
+     "id": "r1319250",
+     "name": "Palace of Culture and Science",
+     "score": 79,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "pl/warsaw",
+     "id": "w1325609735",
+     "name": "Palace on the Isle",
+     "score": 78,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "pl/warsaw",
+     "id": "w504034835",
+     "name": "Copernicus Science Centre",
+     "score": 78,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "pl/warsaw",
+     "id": "r64436",
+     "name": "Royal Castle",
+     "score": 77,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/yosemite",
+     "id": "n4338669222",
+     "name": "Half Dome",
+     "score": 64,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/yosemite",
+     "id": "n6256710614",
+     "name": "El Capitan",
+     "score": 60,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/yosemite",
+     "id": "n2389658224",
+     "name": "Upper Yosemite Fall",
+     "score": 58,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/yosemite",
+     "id": "n2169177764",
+     "name": "Bridalveil Fall",
+     "score": 54,
+     "commit": "a38b3c2"
+    },
+    {
+     "place": "us/yosemite",
+     "id": "w164025859",
+     "name": "The Ahwahnee",
+     "score": 54,
+     "commit": "a38b3c2"
+    }
+   ]
+  }
+ ],
+ "$gains": "Before and after scores of one landmark across one pull request, on the same framed camera (batch b9), by the same judge. These are on a newer camera than the first calibration, so they compare with each other, not with its median. `merged` is when the pull request merged, or null while it is open; only merged ones are shown.",
+ "gains": [
+  {
+   "pr": 985,
+   "place": "us/honolulu",
+   "id": "w832411386",
+   "name": "Bishop Museum",
+   "before": 29,
+   "after": 46,
+   "date": "2026-12-29",
+   "merged": "2026-12-28T18:30:18Z",
+   "by": "andyszy"
+  },
+  {
+   "pr": 984,
+   "place": "fi/turku",
+   "id": "w9166246",
+   "name": "Turku Market Hall",
+   "before": 54,
+   "after": 66,
+   "date": "2026-12-29",
+   "merged": "2026-12-28T18:30:17Z",
+   "by": "andyszy"
+  },
+  {
+   "pr": 984,
+   "place": "fi/turku",
+   "id": "w26491362",
+   "name": "Turku Art Museum",
+   "before": 46,
+   "after": 54,
+   "date": "2026-12-29",
+   "merged": "2026-12-28T18:30:17Z",
+   "by": "andyszy"
+  },
+  {
+   "pr": 986,
+   "place": "mx/mexico-city",
+   "id": "r17314437",
+   "name": "Chapultepec Castle",
+   "before": 30,
+   "after": 36,
+   "date": "2026-12-29",
+   "merged": "2026-12-29T00:13:15Z",
+   "by": "andyszy"
+  },
+  {
+   "pr": 1008,
+   "place": "se/visby",
+   "id": "w455294754",
+   "name": "Fornsalen",
+   "before": 47,
+   "after": 65,
+   "date": "2026-12-29",
+   "merged": null,
+   "by": "andyszy"
+  }
+ ]
+}

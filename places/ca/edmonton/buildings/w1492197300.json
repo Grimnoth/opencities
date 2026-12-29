@@ -1,0 +1,188 @@
+{
+ "id": "w1492197300",
+ "name": "Falcon One",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 96.5,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/1492197300"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated. The builder said in October 2024 that the tower was finished in the main and lived in (https://www.grahambuilds.com/news/falcon-one-tower-transforming-downtown-edmonton-living/). The Skyscraper Center still has an older plan of 123 m.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.539421,
+     -113.498516
+    ],
+    [
+     53.539389,
+     -113.498516
+    ],
+    [
+     53.539389,
+     -113.498395
+    ],
+    [
+     53.539421,
+     -113.498395
+    ],
+    [
+     53.539421,
+     -113.498456
+    ]
+   ],
+   "base": 7,
+   "top": 11,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.539542,
+     -113.499075
+    ],
+    [
+     53.539542,
+     -113.49903
+    ],
+    [
+     53.539452,
+     -113.49903
+    ],
+    [
+     53.539452,
+     -113.498977
+    ],
+    [
+     53.539385,
+     -113.498977
+    ],
+    [
+     53.539389,
+     -113.498516
+    ],
+    [
+     53.539389,
+     -113.498395
+    ],
+    [
+     53.539421,
+     -113.498395
+    ],
+    [
+     53.539421,
+     -113.498456
+    ],
+    [
+     53.539493,
+     -113.498463
+    ],
+    [
+     53.539493,
+     -113.498493
+    ],
+    [
+     53.539569,
+     -113.498493
+    ],
+    [
+     53.539591,
+     -113.498463
+    ],
+    [
+     53.539785,
+     -113.498463
+    ],
+    [
+     53.53978,
+     -113.499083
+    ]
+   ],
+   "top": 85,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.539542,
+     -113.49903
+    ],
+    [
+     53.539452,
+     -113.49903
+    ],
+    [
+     53.539452,
+     -113.498977
+    ],
+    [
+     53.539457,
+     -113.498546
+    ],
+    [
+     53.539767,
+     -113.498554
+    ],
+    [
+     53.539762,
+     -113.49903
+    ]
+   ],
+   "top": 88,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.539498,
+     -113.498618
+    ],
+    [
+     53.539697,
+     -113.498623
+    ],
+    [
+     53.539694,
+     -113.498974
+    ],
+    [
+     53.539495,
+     -113.498969
+    ]
+   ],
+   "base": 88,
+   "top": 93.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.539499,
+     -113.498636
+    ],
+    [
+     53.539625,
+     -113.498639
+    ],
+    [
+     53.539622,
+     -113.498972
+    ],
+    [
+     53.539497,
+     -113.498969
+    ]
+   ],
+   "base": 93.7,
+   "top": 96.5,
+   "windows": "none"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 // Building heights and trees that cities publish themselves. Heights are used only for buildings whose height the map doesn't have.
 import { readdirSync } from "node:fs";
 import { isUndrawn } from "./undrawn.mjs";
+import { leavesStreets, overBridge } from "./paved.mjs";
 import { addFrance } from "./france.mjs";
 import { boxOf, inside, METERS, middle } from "./geo.mjs";
 
@@ -88,6 +89,18 @@ export function measuredPaths(center, ways) {
   }
 }
 
+/** Whether walking streets and squares get paving where the map says they are paved with stones, and only there. */
+export const pavesWalks = (center) => Boolean(cityAt(center)?.paved);
+
+/** Tells which ways are no streets for cars there, because `street.json` paves them. It only tells, and the ways stay in the map, so the houses on the two sides of such a street stay apart.
+ * They also stay among the roads, marked with `asWalked`, so a bridge over one is worked out as before.
+ * One that the roads raise as a bridge is still a street, also where only a contributed bridge says so. `known` are those bridges, and `p` is the map's projection. */
+export function pavedWalkIn(center, known = [], p) {
+  if (!pavesWalks(center)) return () => false;
+  const bridged = overBridge(known, p);
+  return (way) => leavesStreets(way.tags) && !bridged(way);
+}
+
 /** The same footbridges for `heightsAlong`, as if each were a model with a measured road. `low` is the map's zero above the sea. */
 export const pathsAlong = (center, low = 0) => Object.values(cityAt(center)?.footbridges ?? {}).map((l) => ({ road: { width: 4, ends: [l[0], l.at(-1)], along: l.map(([lat, lon, up]) => [lat, lon, up - low]) } }));
 
@@ -98,6 +111,8 @@ export const roofedIn = (center) => cityAt(center)?.roofed ?? [];
 export const joinsHouses = (center) => Boolean(cityAt(center)?.joins);
 /** Whether the smallest of those blocks keep four corners. Without it, some come out as thin triangles. */
 export const squareBlocks = (center) => Boolean(cityAt(center)?.square);
+/** How far those blocks may be made plainer, for a wide city that would take too much graphics memory. */
+export const lighterBlocks = (center) => cityAt(center)?.lighter;
 
 /** How many mapped trees are drawn, where that is more than usual. */
 export const mostTreesIn = (center) => cityAt(center)?.mostTrees;

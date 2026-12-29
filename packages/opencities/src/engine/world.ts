@@ -139,7 +139,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, ...shores(tile.sand), layer(tile.water, LIGHT.water), layer(tile.islands, look.green), ...shores(sandOnIslands(tile.sand, tile.islands)), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
     photo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 }, uOpen: { value: look.open ?? 1e5 } };
-    const land = new THREE.ShaderMaterial({ defines: { ...defines, ...(tile.sand?.length && { SAND: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
+    const land = new THREE.ShaderMaterial({ defines: { ...defines, ...(tile.sand?.length && { SAND: 1 }), ...(small && { FEW_WAVES: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });
     const group = new THREE.Group(), materials: THREE.Material[] = [land], tile3: Here = { node, group, ground, shown: { value: 1 }, whole: false, cells: new Map(), solid: [], trees: null, dispose() {} };
     const floor = (cells: number[], into: THREE.Object3D) => { const m = new THREE.Mesh(groundGeometry(up, span, cells, full ? 6 : 25), land); m.renderOrder = 5; into.add(m); };
     const skins = new Map<string, THREE.ShaderMaterial>();
@@ -317,7 +317,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     uFar.value = 1500 + cam.distance * 4.5;
     sky.position.copy(camera.position);
     plain.position.set(cam.x, 0, cam.z);
-    time.value += dt;
+    if (!reduced) time.value += dt;
     light.settle(Math.min(1, dt * 2.6), 0, () => shade(true));
     const spot = [camera.position.x, camera.position.z, cam.distance].map((v) => Math.round(v / 60)).join() + [cam.angle, cam.rise].map((v) => Math.round(v * 30)).join();
     if (spot !== asked) {

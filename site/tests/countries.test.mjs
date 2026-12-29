@@ -5,7 +5,7 @@ import test from "node:test";
 import { checkAddress, TAKEN as CHECKED } from "../../packages/opencities/src/check.mjs";
 import { fullName, placeIn, search, where } from "../src/lib/brand.ts";
 import { countryNames, withoutCountry } from "../src/lib/countries.ts";
-import { addressIn, LANGUAGES, OTHERS, PAGES, pathOf, readAddress, TAKEN } from "../src/lib/language.ts";
+import { addressIn, DEV, LANGUAGES, OTHERS, PAGES, pathOf, readAddress, TAKEN } from "../src/lib/language.ts";
 import { MOVED } from "../src/lib/moved.ts";
 import { badgeOf } from "../src/lib/tour.ts";
 
@@ -65,10 +65,15 @@ test("no new address is taken for an old one", () => {
   for (const { id } of places) for (const path of [pathOf(id), badgeOf("en", id).page, `/contributors/ana/${id.split("/")[1]}`, `/certificates/ana/${id.split("/")[1]}.jpg`, `/badges/${id.split("/")[1]}.jpg`, `/places/${id}/preview.jpg`, ...OTHERS.flatMap((l) => [addressIn(l, pathOf(id)), badgeOf(l, id).page, `/badges/${id.split("/")[1]}/${l}.jpg`])]) assert.equal(moved(path), null, path);
   for (const l of OTHERS) for (const page of PAGES) assert.equal(moved(`/${l}/${page}`), null);
   assert.equal(moved("/contributors/ana/31"), null);
+  assert.deepEqual([moved("/dev"), readAddress("/dev")], [null, null]);
+  for (const page of DEV) {
+    assert.deepEqual([moved(`/${page}`), readAddress(`/${page}`)], [null, { language: null, rest: `/${page}` }]);
+    for (const l of OTHERS) assert.deepEqual([addressIn(l, `/${page}`), moved(`/${l}/${page}`), readAddress(`/${l}/${page}`)], [`/${l}/${page}`, null, { language: l, rest: `/${page}` }]);
+  }
 });
 test("a place's address is its own", () => {
   assert.deepEqual([...PAGES, ...TAKEN].sort(), [...CHECKED].sort());
   for (const dir of ["../src/app/", "../public/"]) for (const f of names(new URL(dir, import.meta.url))) if (!f.startsWith("[") && statSync(new URL(dir + f, import.meta.url)).isDirectory()) assert.ok(CHECKED.includes(f), `${f} is a page or folder of the site, so add it to TAKEN`);
   const says = (id, more = {}) => checkAddress({ id, region: "Maine", country: "United States", ...more }, ["us/portland", id]).length;
-  assert.deepEqual([says("us/portland"), says("us/portland-maine"), says("gb/portland"), says("us/use"), says("fr/eu"), says("us/x-town", { region: "United States" })], [0, 0, 1, 1, 1, 1]);
+  assert.deepEqual([says("us/portland"), says("us/portland-maine"), says("gb/portland"), says("us/use"), says("us/dev"), says("fr/eu"), says("us/x-town", { region: "United States" })], [0, 0, 1, 1, 1, 1, 1]);
 });

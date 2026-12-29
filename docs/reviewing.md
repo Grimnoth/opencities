@@ -93,7 +93,7 @@ The order matters: when two of them pull against each other, the higher one wins
 
 | Who | What they merge |
 | --- | --- |
-| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`), **Rafael** (`kovashikawa`), **AnushkCoder** (`AnushkCoder`), **szewong** (`szewong`) and **derlewis** (`derlewis`) | Cities and parks, buildings that can't merge by themselves, and shared changes that come with them when the recommendation is very clear |
+| **Ben** (`Grimnoth`), **Boxuan** (`zhou-boxuan`), **Rafael** (`kovashikawa`), **AnushkCoder** (`AnushkCoder`), **szewong** (`szewong`), **derlewis** (`derlewis`) and **smukh0** (`smukh0`) | Cities and parks, buildings that can't merge by themselves, and shared changes that come with them when the recommendation is very clear |
 | **Andy** (`andyszy`) | Everything, without asking William: their own pull requests, everybody else's, and changes to how the whole app looks. Andy decides everything that William does, and his yes counts the same, also where this page says to ask William (William, December 27, 2026). He reviews the app-level pull requests about how the map itself looks and feels, such as light, water, trees, facades and ground. Those with new buttons or features go to William's sessions. The checks and every speed limit stay |
 | **William** (`william-wei-zhu`) | Everything. Obvious screen changes and new gear go to him or Andy, and so do close calls that the six principles don't settle. Only he and Andy decide about licenses, privacy, secrets, costs and who may merge |
 

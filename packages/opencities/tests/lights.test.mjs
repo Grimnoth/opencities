@@ -3,8 +3,10 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import * as THREE from "three";
 import { solidsOf } from "../src/engine/pick.ts";
-import { checkLights } from "../src/check.mjs";
+import { checkLights, storeyOf } from "../src/check.mjs";
+import { onBlade } from "../../../site/scripts/art/signs.mjs";
 import { FACES, facesShader } from "../src/engine/faces.ts";
+import { cellsOf, hung, sheetOf, stacked } from "../src/engine/boards.ts";
 import { draped, neon } from "../src/engine/neon.ts";
 import { player } from "../src/engine/player.ts";
 import { SHOWS, showsShader } from "../src/engine/shows.ts";
@@ -156,4 +158,94 @@ test("a lake's lights lie on ground that slopes, not over it", () => {
   assert.ok(draped([[a, b, c], [a, c, d]]).length <= 8001);
   const thin = Array.from({ length: 100 }, (_, i) => [[0, i * 5], [8000, i * 5], [0, i * 5 + 5]].map((p) => new THREE.Vector2(...p)));
   assert.ok(draped(thin).length <= 8001);
+});
+
+const plate = { at: [36.13, -115.163], out: 90, up: 8, size: [0.9, 2.8], hang: "blade", look: "plain", colors: ["#a8382a", "#fff6e4"] };
+const verticals = [{ name: "Example", box: [36.129, -115.164, 36.131, -115.162], source: "https://example.org/photo" }];
+test("a board's name must come from the map", () => {
+  const says = (board, what) => { const bad = checkLights({ ...lights, verticals, boards: [{ ...plate, ...board }] }, about).join(" "); if (what) assert.match(bad, what); else assert.equal(bad, ""); };
+  says({});
+  const floor = { "addr:floor": "2" };
+  says({ name: "왕비집", id: "n12070973559", floor });
+  says({ name: "왕비집", id: "n12070973559" }, /boards 1/);
+  says({ name: "왕비집", id: "n12070973559", floor: { level: "1" } }, /boards 1/);
+  says({ name: "왕비집", id: "n12070973559", floor: { ...floor, note: "Sale" } }, /boards 1/);
+  says({ floor }, /boards 1/);
+  for (const wrong of [{ glow: "1" }, { up: "8" }, { colors: [["#a8382a"], "#fff6e4"] }, { size: ["0.9", 2.8] }]) says(wrong, /boards 1/);
+  says({ name: "Made up" }, /boards 1/);
+  says({ name: "Sale", id: "sale", floor }, /boards 1/);
+  says({ name: "Sale", id: "n0", floor }, /boards 1/);
+  says({ name: "Sale", id: ["n1"], floor }, /boards 1/);
+  says({ out: null }, /boards 1/);
+  says({ round: "false" }, /boards 1/);
+  assert.match(checkLights({ ...lights, boards: [1, 2].map((up) => ({ ...plate, up, name: "Example", id: "n1", floor })) }, about).join(" "), /n1 on two boards/);
+  says({ text: "50% off" }, /boards 1/);
+  says({ look: "logo" }, /boards 1/);
+  says({ size: [0.9, 200] }, /boards 1/);
+  const window = { from: plate.at, to: [36.13, -115.1629], high: 3, color: "#ffc983" }, wrong = (more) => checkLights({ ...lights, ...more }, about).length;
+  assert.equal(wrong({ fronts: [window] }), 0);
+  for (const change of [{ to: window.from }, { high: "3" }, { color: ["#ffc983"] }, { from: "36.13" }]) assert.equal(wrong({ fronts: [{ ...window, ...change }] }), 1);
+  for (const bad of [{ up: 0 }, { up: 2.4 }, { at: [...plate.at, 5] }]) assert.equal(wrong({ boards: [{ ...plate, ...bad }] }), 1, JSON.stringify(bad));
+  for (const boards of [{}, "none", [null]]) assert.equal(wrong({ boards }), 1);
+  assert.match(checkLights({ ...lights, boards: Array(1501).fill(plate) }, about).join(" "), /limit/);
+});
+
+test("names hang only in the neighborhoods that a place lists, and once each", () => {
+  const sign = { ...plate, name: "Example", id: "n1", floor: { level: "2" } }, says = (more) => checkLights({ ...lights, verticals, boards: [sign], ...more }, about).join(" ");
+  assert.equal(says({}), "");
+  assert.match(says({ verticals: undefined }), /Example outside/);
+  assert.match(says({ verticals: [{ ...verticals[0], box: [36.131, -115.164, 36.133, -115.162] }] }), /Example outside/);
+  assert.equal(says({ verticals: undefined, boards: [plate] }), "", "a board without a name may hang anywhere");
+  for (const wrong of [{ source: undefined }, { name: "" }, { box: [36.131, -115.164, 36.129, -115.162] }, { box: [36.12, -115.17, 36.14, -115.15] }, { box: [36.129, -115.164] }]) assert.match(says({ verticals: [{ ...verticals[0], ...wrong }], boards: [plate] }), /verticals 1/, JSON.stringify(wrong));
+  assert.match(says({ boards: [sign, { ...sign, id: "n2", up: 12 }] }), /Example twice/);
+  assert.equal(says({ boards: [sign, { ...sign, id: "n2", at: [36.1306, -115.163] }] }), "", "two branches of a chain");
+});
+
+test("a name hangs on a blade when it is short enough, in any letters, and flat only when it is long", () => {
+  for (const name of ["Koa", "tiara", "Bar Piment", "왕비집", "송계옥 블랙"]) assert.ok(onBlade(name) > 0, name);
+  for (const name of ["MusicKorea 2nd Store", "オリエンタルトラフィック"]) assert.equal(onBlade(name), 0, name);
+  // A flat sign stays in the strip below the windows, which is about 1 m high.
+  for (const place of ["kr/seoul", "jp/osaka"]) {
+    const { boards } = JSON.parse(readFileSync(new URL(`../../../places/${place}/lights.json`, import.meta.url), "utf8"));
+    for (const b of boards.filter((b) => b.name)) assert.ok(b.up >= 4.7 && (b.hang === "blade") === (onBlade(b.name) > 0) && (b.hang === "blade" || b.size[1] <= 0.95), b.name);
+  }
+});
+
+test("a business has a floor only where its tags say one clearly", () => {
+  const cases = [[{ "addr:floor": "2" }, 2], [{ level: "2" }, 3], [{ level: "0" }, 1], [{ level: "1", "addr:floor": "2" }, 2], [{ level: "1", "level:ref": "2F" }, 2], [{ "addr:floor": "2층" }, 2],
+    [{ level: "1" }, null], [{ level: "2", "addr:floor": "2" }, null], [{ level: "1;2" }, null], [{ level: "2", "addr:floor": "2-3" }, null], [{ level: "1.5", "addr:floor": "2" }, null], [{ "addr:floor": "B1" }, null], [{}, null],
+    [{ level: "01" }, null], [{ level: "2", "addr:floor": "03" }, null], [{ "addr:floor": "9".repeat(400) }, null]];
+  for (const [tags, storey] of cases) assert.equal(storeyOf(tags), storey, JSON.stringify(tags));
+});
+
+test("an upright name stands letter by letter, and Latin words lie on their side", () => {
+  assert.deepEqual(stacked("왕비집").map((p) => p.text), ["왕", "비", "집"]);
+  assert.deepEqual(stacked("バー Moxy 2"), [{ text: "バ", turned: false }, { text: "ー", turned: true }, { text: "Moxy 2", turned: true }]);
+});
+
+test("names never share a spot on their picture", () => {
+  const sizes = Array.from({ length: 80 }, (_, i) => i % 3 ? [72, 150 + i] : [300 + i * 9, 72]), { cells, across, down } = cellsOf(sizes);
+  cells.forEach(([x, y, w, h], i) => {
+    assert.ok(x >= 4 && y >= 4 && x + w <= across - 4 && y + h <= down);
+    // Clear pixels between them, for the small copies of the picture.
+    for (const [a, b, c, d] of cells.slice(i + 1)) assert.ok(x + w + 8 <= a || a + c + 8 <= x || y + h + 8 <= b || b + d + 8 <= y);
+  });
+  // The most names that a place may have, as big as they may be.
+  for (const small of [false, true]) assert.ok(sheetOf(Array(1500).fill([0.3, 30]), small).down <= (small ? 1024 : 4096));
+});
+
+test("boards hang by day too, on the side of the wall they face, and their light waits for the night", () => {
+  const value = (v) => ({ value: v }), shared = (night) => ({ uNight: value(night), uFar: value(6000), uTime: value(0), uScale: value(1) });
+  const file = { boards: [plate, { ...plate, up: 12, size: [1.1, 1.1], round: true, look: "edge" }, { ...plate, size: [5, 1], hang: "wall", name: "Example", id: "n1" }], fronts: [{ from: [36.1299, -115.163], to: [36.13, -115.163], high: 3, color: "#ffe2b4" }] };
+  const made = neon(file, about.center, () => 0, shared(1), false, "", { hung }), [boards, ...light] = made.group.children, box = new THREE.Box3().setFromObject(boards);
+  assert.equal(boards.name, "boards");
+  assert.ok(box.min.x > 0 && box.max.x < 1.4, `from ${box.min.x} to ${box.max.x} meters east of the wall`);
+  assert.ok(Math.abs(box.min.y - 8) < 0.01 && Math.abs(box.max.y - 13.1) < 0.01);
+  assert.equal(light.length, 2);
+  made.night(false);
+  assert.deepEqual([boards, ...light].map((m) => m.visible), [true, false, false], "by day again");
+  made.night(true);
+  assert.ok(light.every((m) => m.visible));
+  made.dispose();
+  assert.equal(neon({ boards: [], fronts: [] }, about.center, () => 0, shared(1), false, "", { hung }).group.children.length, 0);
 });

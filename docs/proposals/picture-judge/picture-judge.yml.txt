@@ -1,0 +1,83 @@
+name: Picture judge pictures
+# Pictures of buildings named in review comments, at the commit where a reviewer saw a fault and after it, for a trial of a
+# picture judge (william-wei-zhu/opencities). It runs code from pull requests, so it gets no secrets and may only read.
+on:
+  workflow_dispatch:
+    inputs:
+      targets: { description: "Name of a JSON file in picture-judge/ listing {sha, place, id, tag, facings}", type: string, required: true }
+      name: { description: Artifact name prefix, type: string, default: judge }
+permissions:
+  contents: read
+concurrency: { group: "picture-judge-${{ inputs.name }}" }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { runs: "${{ steps.g.outputs.runs }}" }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - id: g
+        env: { TARGETS: "${{ inputs.targets }}" }
+        run: |
+          [[ "$TARGETS" =~ ^[a-z0-9-]+\.json$ ]]
+          echo "runs=$(node -e '
+            const t = JSON.parse(require("fs").readFileSync("picture-judge/" + process.env.TARGETS, "utf8"));
+            const keys = [...new Set(t.map((x) => x.sha + " " + x.place))];
+            console.log(JSON.stringify(keys.map((k) => { const [sha, place] = k.split(" "); return { sha, place }; })));')" >> "$GITHUB_OUTPUT"
+  pictures:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: { run: "${{ fromJSON(needs.plan.outputs.runs) }}" }
+    env:
+      SHA: ${{ matrix.run.sha }}
+      PLACE: ${{ matrix.run.place }}
+      TARGETS_FILE: ${{ inputs.targets }}
+      FRAME: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { path: lab, persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: 22 }
+      - name: Get the code at its exact SHA
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ && "$PLACE" =~ ^[a-z]+/[a-z0-9-]+$ ]]
+          git init -q -b main city && cd city
+          git remote add up https://github.com/william-wei-zhu/opencities.git
+          git fetch -q --depth 1 up "$SHA"
+          git checkout -q FETCH_HEAD
+          [ "$(git rev-parse HEAD)" = "$SHA" ]
+      - name: Keep only this place
+        working-directory: city
+        run: |
+          for d in places/*/*/; do [ "${d%/}" = "places/$PLACE" ] || rm -rf "$d"; done
+          # A bridge deck shared by two maps names both; keep only the pairs whose places are still here.
+          [ ! -f examples/shared-decks.json ] || node -e '
+            const fs = require("fs"), f = "examples/shared-decks.json";
+            fs.writeFileSync(f, JSON.stringify(JSON.parse(fs.readFileSync(f, "utf8")).filter((d) => (d.places ?? []).every((p) => fs.existsSync("places/" + p + "/place.json")))));'
+          node -e '
+            const t = JSON.parse(require("fs").readFileSync("../lab/picture-judge/" + process.env.TARGETS_FILE, "utf8"));
+            require("fs").writeFileSync("../targets.json", JSON.stringify(t.filter((x) => x.sha === process.env.SHA && x.place === process.env.PLACE)));'
+      - working-directory: city
+        run: |
+          npm ci --no-audit --no-fund
+          npx playwright-core install chromium
+      - name: Prepare the place
+        working-directory: city
+        run: |
+          node ../lab/realism/patch.mjs
+          node site/scripts/prepare.mjs
+        env: { PREPARE_ONLY: "${{ matrix.run.place }}" }
+      - name: Take the pictures
+        working-directory: city
+        run: |
+          cp ../lab/picture-judge/shoot.mjs site/scripts/judge-shoot.mjs
+          TARGETS="$PWD/../targets.json" node site/scripts/judge-shoot.mjs "$PWD" "$GITHUB_WORKSPACE/out" "$PLACE"
+      - id: n
+        run: echo "n=${SHA:0:10}-$(echo "$PLACE" | tr '/' '_')" >> "$GITHUB_OUTPUT"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "${{ inputs.name }}-${{ steps.n.outputs.n }}", path: out, retention-days: 7, if-no-files-found: ignore }

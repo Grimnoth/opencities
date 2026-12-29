@@ -196,12 +196,14 @@ const LANDMARKS = {
       }
     });
     gatehouse(s, 64.7, 0.3, 11, 7, "x");
+    // Google Open Buildings has a small building in the middle of the north and the south wall. No photo shows them, so they are plain blocks on those outlines.
+    for (const b of [block(-24.4, -18.7, -88.2, -83.7), block(-24.7, -18.9, 84.4, 88.5)]) plain(s, b);
     // The painted porch in front of the east gate, on the road. Its figures are left out.
     for (const z of [-3.4, 4]) { s.box(YELLOW, 70.6, z, 1.3, 1.3, 0, 3.6); s.box(BLUE, 70.6, z, 1.5, 1.5, 0, 0.5); s.box(RED, 70.6, z, 1.5, 1.5, 3.3, 3.6); }
     s.box(BLUE, 69.8, 0.3, 3.2, 9.6, 3.6, 5); s.box(YELLOW, 69.8, 0.3, 3.3, 7.8, 3.8, 4.8); s.box(RED, 69.8, 0.3, 4, 10.6, 5, 5.25); s.box(WHITE, 69.8, 0.3, 3.4, 9.8, 5.25, 5.6);
     for (const z of [-2.4, 3]) { s.box(YELLOW, 70.4, z, 1, 1, 5.6, 6.7); s.box(RED, 70.4, z, 1.3, 1.3, 6.7, 6.85); finial(s, 70.4, z, 6.85, 0.6); }
     s.box(RED, 70.4, 0.3, 1, 1.9, 5.6, 7); s.box(BLUE, 70.4, 0.3, 0.9, 1.4, 7, 8.4); s.skin(GOLD, [rect(70.4, 0.3, 1, 1.7, 8.4), rect(70.4, 0.3, 0.3, 0.6, 9)], { base: true });
-    return { s, at: [9.37371, 76.56262], building: "w389556426", name: "Sreevallabha Temple wall", hollow: true, gates: passages([9.37371, 76.56262], [[2.9, 4, [74, 0.3], [59, 0.3]], [2.9, 4, [-114, -0.7], [-100, -0.7]], ...THROUGH_HALL]), notes: "The wall's line is from OpenStreetMap. Its height, about 3.7 m, is judged against a person in one openly licensed photo, to about 1 m, and its thickness is not known. The east gatehouse and its porch are drawn from photos. No photo shows the other three sides, so they are plain wall, with an opening in the west, where the map has a path." };
+    return { s, at: [9.37371, 76.56262], building: "w389556426", name: "Sreevallabha Temple wall", hollow: true, gates: passages([9.37371, 76.56262], [[2.9, 4, [74, 0.3], [59, 0.3]], [2.9, 4, [-114, -0.7], [-100, -0.7]], ...THROUGH_HALL]), notes: "The wall's line is from OpenStreetMap. Its height, about 3.7 m, is judged against a person in one openly licensed photo, to about 1 m, and its thickness is not known. The east gatehouse and its porch are drawn from photos. No photo shows the other three sides, so they are plain wall, with an opening in the west, where the map has a path, and plain blocks where Google Open Buildings has a small building in the north and the south wall." };
   },
 
   // The old temple at Kaviyoor, on its low hill. The map has only the compound's edge, so the plan inside comes from Google's open building outlines, and the shapes from photos. Meters east and south of 9.3964, 76.61084.
@@ -209,7 +211,8 @@ const LANDMARKS = {
     const s = shape(), y = 0.35, axis = 0, road = -2.3, rise = (y - road) / 20;
     // The level yard on the hilltop, with a wall along its edge. The stairs climb to it from the road in the east, which lies about 2.6 m lower.
     const edge = (k, up) => [[-54 + k, up, 25.5 - k], [44 - k, up, 31.5 - k], [44 - k, up, -26 + k], [-60 + k, up, -30 + k]];
-    s.skin("stone #9a6a4c", [edge(-1.2, -5), edge(0, y)], { cap: false });
+    // It stands upright, because people on the site can walk up a leaning wall.
+    s.skin("stone #9a6a4c", [edge(0, -5), edge(0, y)], { cap: false });
     s.quad(EARTH, ...edge(0, y));
     const rim = edge(0.3, y);
     rim.forEach((a, i) => {
@@ -219,9 +222,11 @@ const LANDMARKS = {
     // Twenty steps, with a sloping cream wall on both sides.
     for (let i = 0; i < 20; i++) s.box(i % 2 ? GRANITE : "stone #7c756b", 44 + 0.18 + i * 0.36, axis, 0.36, 11, -4, y - i * rise);
     for (const f of [-1, 1]) {
-      const z = axis + f * 5.75, [n, m] = [z - 0.25, z + 0.25], a = 44, b = 51.6, end = road + 0.45;
-      s.quad(CREAM, [a, -4, m], [b, -4, m], [b, end, m], [a, y + 0.8, m]); s.quad(CREAM, [b, -4, n], [a, -4, n], [a, y + 0.8, n], [b, end, n]);
-      s.quad(RED, [a, y + 0.8, m], [b, end, m], [b, end, n], [a, y + 0.8, n]); s.quad(RED, [b, -4, m], [b, -4, n], [b, end, n], [b, end, m]);
+      const z = axis + f * 5.75, [n, m] = [z - 0.25, z + 0.25], a = 44, b = 51.6, end = road + 0.85;
+      s.quad(CREAM, [a, -4, m], [b, -4, m], [b, end, m], [a, y + 0.85, m]); s.quad(CREAM, [b, -4, n], [a, -4, n], [a, y + 0.85, n], [b, end, n]);
+      s.quad(RED, [a, y + 0.85, m], [b, end, m], [b, end, n], [a, y + 0.85, n]); s.quad(RED, [b, -4, m], [b, -4, n], [b, end, n], [b, end, m]);
+      // The red pillar at the foot of it, which also keeps people from walking up the sloping wall.
+      s.box(RED, b + 0.2, z, 0.8, 0.8, -4, road + 1.5);
     }
     const lifted = shape();
     // The gatehouse at the top of the stairs, with a gabled porch.

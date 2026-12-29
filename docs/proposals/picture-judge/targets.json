@@ -1,0 +1,2054 @@
+[
+ {
+  "case": 0,
+  "kind": "faulty",
+  "pr": 23,
+  "place": "in/mumbai",
+  "sha": "2494dcaf995ae8f3edafac6d2d0ea17fd49acde7",
+  "id": "w206808196",
+  "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main",
+  "tag": "faulty-0"
+ },
+ {
+  "case": 0,
+  "kind": "after",
+  "pr": 23,
+  "place": "in/mumbai",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w206808196",
+  "name": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix",
+  "tag": "after-0"
+ },
+ {
+  "case": 1,
+  "kind": "faulty",
+  "pr": 25,
+  "place": "il/tel-aviv",
+  "sha": "289ebe8c93f1225454555fa4085ffedd0e701681",
+  "id": "w90723265",
+  "name": "Azrieli Circular",
+  "facings": [
+   295,
+   115
+  ],
+  "fault": "false-hill",
+  "note": "main; ground under the Azrieli towers",
+  "tag": "faulty-1"
+ },
+ {
+  "case": 1,
+  "kind": "after",
+  "pr": 25,
+  "place": "il/tel-aviv",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w90723265",
+  "name": "Azrieli Circular",
+  "facings": [
+   295,
+   115
+  ],
+  "fault": "false-hill",
+  "note": "main; after the fix; ground under the Azrieli towers",
+  "tag": "after-1"
+ },
+ {
+  "case": 2,
+  "kind": "faulty",
+  "pr": 27,
+  "place": "de/dusseldorf",
+  "sha": "a179c285ac6dcefbe1fdfe160b32f92b50113254",
+  "id": "w161648930",
+  "name": "Rheinturm",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "floating",
+  "note": "main",
+  "tag": "faulty-2"
+ },
+ {
+  "case": 2,
+  "kind": "after",
+  "pr": 27,
+  "place": "de/dusseldorf",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w161648930",
+  "name": "Rheinturm",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "floating",
+  "note": "main; after the fix",
+  "tag": "after-2"
+ },
+ {
+  "case": 3,
+  "kind": "faulty",
+  "pr": 31,
+  "place": "fi/turku",
+  "sha": "d38ab511df6051ee9ce2ce772fba7c0fa9f6fb01",
+  "id": "w178299341",
+  "name": "Suomen Joutsen",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main",
+  "tag": "faulty-3"
+ },
+ {
+  "case": 3,
+  "kind": "after",
+  "pr": 31,
+  "place": "fi/turku",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w178299341",
+  "name": "Suomen Joutsen",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix",
+  "tag": "after-3"
+ },
+ {
+  "case": 4,
+  "kind": "faulty",
+  "pr": 38,
+  "place": "np/itahari",
+  "sha": "d039aa9aa21af638f9c7460d15bdd2d1f0b25cf5",
+  "id": "n4779829038",
+  "name": "Itahari Chowk",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "blocks-road-water",
+  "note": "main; monument in the road; moved after the fix",
+  "tag": "faulty-4"
+ },
+ {
+  "case": 4,
+  "kind": "after",
+  "pr": 38,
+  "place": "np/itahari",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n4779829038",
+  "name": "Itahari Chowk",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "blocks-road-water",
+  "note": "main; after the fix; monument in the road; moved after the fix",
+  "tag": "after-4"
+ },
+ {
+  "case": 5,
+  "kind": "faulty",
+  "pr": 43,
+  "place": "br/recife",
+  "sha": "f0d2253c5aead4810104497dda2d318559653dfc",
+  "id": "w372357321",
+  "name": "Basílica do Carmo",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main",
+  "tag": "faulty-5"
+ },
+ {
+  "case": 5,
+  "kind": "after",
+  "pr": 43,
+  "place": "br/recife",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w372357321",
+  "name": "Basílica do Carmo",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix",
+  "tag": "after-5"
+ },
+ {
+  "case": 6,
+  "kind": "faulty",
+  "pr": 98,
+  "place": "us/henderson",
+  "sha": "9228416608056e92d89e9b28bead72b254ad291a",
+  "id": "w549661145",
+  "name": "Trumpet on the field",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "people-logo-text",
+  "note": "main; model removed later",
+  "tag": "faulty-6"
+ },
+ {
+  "case": 6,
+  "kind": "after",
+  "pr": 98,
+  "place": "us/henderson",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w549661145",
+  "name": "Green Valley High School",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "people-logo-text",
+  "note": "main; after the fix; model removed later",
+  "tag": "after-6"
+ },
+ {
+  "case": 7,
+  "kind": "faulty",
+  "pr": 297,
+  "place": "us/las-vegas",
+  "sha": "bb6b655fae9ef66b1f8e8672219e15f777c6214f",
+  "id": "w116761428",
+  "name": "Flamingo Las Vegas",
+  "facings": [
+   90,
+   120
+  ],
+  "fault": "people-logo-text",
+  "note": "main; Strip signs; Flamingo used as the sample, sign faces the Strip; night may help",
+  "tag": "faulty-7"
+ },
+ {
+  "case": 7,
+  "kind": "after",
+  "pr": 297,
+  "place": "us/las-vegas",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w116761428",
+  "name": "Flamingo Las Vegas",
+  "facings": [
+   90,
+   120
+  ],
+  "fault": "people-logo-text",
+  "note": "main; after the fix; Strip signs; Flamingo used as the sample, sign faces the Strip; night may help",
+  "tag": "after-7"
+ },
+ {
+  "case": 8,
+  "kind": "faulty",
+  "pr": 297,
+  "place": "us/las-vegas",
+  "sha": "93d0ce1f9441624650a830445710eaa5ca58e553",
+  "id": "w206147646",
+  "name": "Fremont Street Experience",
+  "facings": [
+   118,
+   298
+  ],
+  "fault": "people-logo-text",
+  "note": "main; look along Fremont Street; night may help",
+  "tag": "faulty-8"
+ },
+ {
+  "case": 8,
+  "kind": "after",
+  "pr": 297,
+  "place": "us/las-vegas",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w206147646",
+  "name": "Fremont Street Experience",
+  "facings": [
+   118,
+   298
+  ],
+  "fault": "people-logo-text",
+  "note": "main; after the fix; look along Fremont Street; night may help",
+  "tag": "after-8"
+ },
+ {
+  "case": 9,
+  "kind": "faulty",
+  "pr": 297,
+  "place": "us/las-vegas",
+  "sha": "b700fcb789d89ff6ca0f57269ed9466725a43cc9",
+  "id": "w25723909",
+  "name": "Bellagio Las Vegas",
+  "facings": [
+   270,
+   300
+  ],
+  "fault": "floating",
+  "note": "main; across the lake toward the hotel; night",
+  "tag": "faulty-9"
+ },
+ {
+  "case": 9,
+  "kind": "after",
+  "pr": 297,
+  "place": "us/las-vegas",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w25723909",
+  "name": "Bellagio Las Vegas",
+  "facings": [
+   270,
+   300
+  ],
+  "fault": "floating",
+  "note": "main; after the fix; across the lake toward the hotel; night",
+  "tag": "after-9"
+ },
+ {
+  "case": 10,
+  "kind": "faulty",
+  "pr": 366,
+  "place": "us/new-york",
+  "sha": "0ad9f5f34e95a0e451ffee205d28a9acaf7d750a",
+  "id": "w1372586180",
+  "name": "Unnamed building w1372586180",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "sunk",
+  "note": "main; id only in the map files, so go to 'at'",
+  "at": [
+   40.73478,
+   -74.05739
+  ],
+  "tag": "faulty-10"
+ },
+ {
+  "case": 10,
+  "kind": "after",
+  "pr": 366,
+  "place": "us/new-york",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1372586180",
+  "name": "Unnamed building w1372586180",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "sunk",
+  "note": "main; after the fix; id only in the map files, so go to 'at'",
+  "at": [
+   40.73478,
+   -74.05739
+  ],
+  "tag": "after-10"
+ },
+ {
+  "case": 11,
+  "kind": "faulty",
+  "pr": 366,
+  "place": "us/new-york",
+  "sha": "0ad9f5f34e95a0e451ffee205d28a9acaf7d750a",
+  "id": "w366526283",
+  "name": "Unnamed building w366526283",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "sunk",
+  "note": "main; id only in the map files, so go to 'at'",
+  "at": [
+   40.73127,
+   -74.06109
+  ],
+  "tag": "faulty-11"
+ },
+ {
+  "case": 13,
+  "kind": "faulty",
+  "pr": 422,
+  "place": "gb/london",
+  "sha": "f481299f7e8c62b69bab15110e1289f9ed2e5e42",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "wrong-colour",
+  "note": "main",
+  "tag": "faulty-13"
+ },
+ {
+  "case": 13,
+  "kind": "after",
+  "pr": 422,
+  "place": "gb/london",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "wrong-colour",
+  "note": "main; after the fix",
+  "tag": "after-13"
+ },
+ {
+  "case": 14,
+  "kind": "faulty",
+  "pr": 428,
+  "place": "us/laie",
+  "sha": "c1bda56300ac498a04e7e4e1ca301925910e9b51",
+  "id": "w209305447",
+  "name": "Brigham Young University–Hawaii",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "people-logo-text",
+  "note": "main; two-students model at 21.641304,-157.923352, not the campus as a whole",
+  "at": [
+   21.641304,
+   -157.923352
+  ],
+  "tag": "faulty-14"
+ },
+ {
+  "case": 14,
+  "kind": "after",
+  "pr": 428,
+  "place": "us/laie",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w209305447",
+  "name": "Brigham Young University–Hawaii",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "people-logo-text",
+  "note": "main; after the fix; two-students model at 21.641304,-157.923352, not the campus as a whole",
+  "at": [
+   21.641304,
+   -157.923352
+  ],
+  "tag": "after-14"
+ },
+ {
+  "case": 15,
+  "kind": "faulty",
+  "pr": 564,
+  "place": "fr/paris",
+  "sha": "a9839fd0e07fe3c3103a2580242f5863c0b51194",
+  "id": "w68907112",
+  "name": "Services du Premier Ministre - site Fontenoy",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "wrong-colour",
+  "note": "main; flat roofs beside UNESCO/École Militaire; see from above",
+  "tag": "faulty-15"
+ },
+ {
+  "case": 15,
+  "kind": "after",
+  "pr": 564,
+  "place": "fr/paris",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w68907112",
+  "name": "Services du Premier Ministre - site Fontenoy",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "wrong-colour",
+  "note": "main; after the fix; flat roofs beside UNESCO/École Militaire; see from above",
+  "tag": "after-15"
+ },
+ {
+  "case": 16,
+  "kind": "faulty",
+  "pr": 564,
+  "place": "us/philadelphia",
+  "sha": "ff105e32766037ffd4f85b3cfc1132d944b64004",
+  "id": "w40086417",
+  "name": "Liberty Bell Center",
+  "facings": [
+   90,
+   270
+  ],
+  "fault": "other-visual",
+  "note": "main; shop windows, on foot, at 39.95003,-75.14979",
+  "at": [
+   39.95003,
+   -75.14979
+  ],
+  "tag": "faulty-16"
+ },
+ {
+  "case": 16,
+  "kind": "after",
+  "pr": 564,
+  "place": "us/philadelphia",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w40086417",
+  "name": "Liberty Bell Center",
+  "facings": [
+   90,
+   270
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix; shop windows, on foot, at 39.95003,-75.14979",
+  "at": [
+   39.95003,
+   -75.14979
+  ],
+  "tag": "after-16"
+ },
+ {
+  "case": 17,
+  "kind": "faulty",
+  "pr": 621,
+  "place": "us/fort-lauderdale",
+  "sha": "075b23ee96cf69df424a4cd6e1580179994ec2cf",
+  "id": "w532105760",
+  "name": "NSU Art Museum Fort Lauderdale",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main; link view (?building=) was inside the tower",
+  "tag": "faulty-17"
+ },
+ {
+  "case": 17,
+  "kind": "after",
+  "pr": 621,
+  "place": "us/fort-lauderdale",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w532105760",
+  "name": "NSU Art Museum Fort Lauderdale",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main; after the fix; link view (?building=) was inside the tower",
+  "tag": "after-17"
+ },
+ {
+  "case": 18,
+  "kind": "faulty",
+  "pr": 674,
+  "place": "cl/santiago",
+  "sha": "f2dc69335761e48de639e0171ed346216917d284",
+  "id": "w919288144",
+  "name": "Estación de Embarque Teleférico",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "wrong-colour",
+  "note": "main; gondola posts and cabins; needs night",
+  "tag": "faulty-18"
+ },
+ {
+  "case": 18,
+  "kind": "after",
+  "pr": 674,
+  "place": "cl/santiago",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w919288144",
+  "name": "Estación de Embarque Teleférico",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "wrong-colour",
+  "note": "main; after the fix; gondola posts and cabins; needs night",
+  "tag": "after-18"
+ },
+ {
+  "case": 19,
+  "kind": "faulty",
+  "pr": 776,
+  "place": "us/kansas-city",
+  "sha": "ede6e2fe0d5b7fba351a34d3b217b6ae8cd9aa9a",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main",
+  "tag": "faulty-19"
+ },
+ {
+  "case": 19,
+  "kind": "after",
+  "pr": 776,
+  "place": "us/kansas-city",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main; after the fix",
+  "tag": "after-19"
+ },
+ {
+  "case": 20,
+  "kind": "faulty",
+  "pr": 788,
+  "place": "us/albuquerque",
+  "sha": "d95ddc7784dc10227d23ec91827396dfd942a433",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main",
+  "tag": "faulty-20"
+ },
+ {
+  "case": 20,
+  "kind": "after",
+  "pr": 788,
+  "place": "us/albuquerque",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main; after the fix",
+  "tag": "after-20"
+ },
+ {
+  "case": 21,
+  "kind": "faulty",
+  "pr": 795,
+  "place": "th/pathum-thani",
+  "sha": "7815f18317ea3db2646fb539aa7c8398fda36f97",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main",
+  "tag": "faulty-21"
+ },
+ {
+  "case": 21,
+  "kind": "after",
+  "pr": 795,
+  "place": "th/pathum-thani",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "main; after the fix",
+  "tag": "after-21"
+ },
+ {
+  "case": 22,
+  "kind": "faulty",
+  "pr": 857,
+  "place": "fr/paris",
+  "sha": "c1ecf5d713d41f513df4a2faa6c26c57f80c4eab",
+  "id": "w83861441",
+  "name": "Unnamed building w83861441",
+  "facings": [
+   20,
+   200
+  ],
+  "fault": "seam",
+  "note": "main; rail steps at about 48.8572,2.2860 (tracks 532/533, 605/606); id only in the map files, so go to 'at'",
+  "at": [
+   48.8572,
+   2.286
+  ],
+  "tag": "faulty-22"
+ },
+ {
+  "case": 22,
+  "kind": "after",
+  "pr": 857,
+  "place": "fr/paris",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w83861441",
+  "name": "Unnamed building w83861441",
+  "facings": [
+   20,
+   200
+  ],
+  "fault": "seam",
+  "note": "main; after the fix; rail steps at about 48.8572,2.2860 (tracks 532/533, 605/606); id only in the map files, so go to 'at'",
+  "at": [
+   48.8572,
+   2.286
+  ],
+  "tag": "after-22"
+ },
+ {
+  "case": 23,
+  "kind": "faulty",
+  "pr": 857,
+  "place": "fr/paris",
+  "sha": "c1ecf5d713d41f513df4a2faa6c26c57f80c4eab",
+  "id": "w56224815",
+  "name": "Unnamed building w56224815",
+  "facings": [
+   52,
+   232
+  ],
+  "fault": "blocks-road-water",
+  "note": "main; viaduct pier in the street at about 48.84739,2.36545; look along the road; id only in the map files, so go to 'at'",
+  "at": [
+   48.84739,
+   2.36545
+  ],
+  "tag": "faulty-23"
+ },
+ {
+  "case": 23,
+  "kind": "after",
+  "pr": 857,
+  "place": "fr/paris",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w56224815",
+  "name": "Unnamed building w56224815",
+  "facings": [
+   52,
+   232
+  ],
+  "fault": "blocks-road-water",
+  "note": "main; after the fix; viaduct pier in the street at about 48.84739,2.36545; look along the road; id only in the map files, so go to 'at'",
+  "at": [
+   48.84739,
+   2.36545
+  ],
+  "tag": "after-23"
+ },
+ {
+  "case": 24,
+  "kind": "faulty",
+  "pr": 857,
+  "place": "fr/paris",
+  "sha": "c1ecf5d713d41f513df4a2faa6c26c57f80c4eab",
+  "id": "w78006461",
+  "name": "Unnamed building w78006461",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main; missing masts about 2540 m east, 2310 m north of center (under line 2); id only in the map files, so go to 'at'",
+  "at": [
+   48.88427,
+   2.35722
+  ],
+  "tag": "faulty-24"
+ },
+ {
+  "case": 24,
+  "kind": "after",
+  "pr": 857,
+  "place": "fr/paris",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w78006461",
+  "name": "Unnamed building w78006461",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix; missing masts about 2540 m east, 2310 m north of center (under line 2); id only in the map files, so go to 'at'",
+  "at": [
+   48.88427,
+   2.35722
+  ],
+  "tag": "after-24"
+ },
+ {
+  "case": 25,
+  "kind": "faulty",
+  "pr": 878,
+  "place": "it/rome",
+  "sha": "a1a9df7a8665892661f19fb8359b5ab7349adfbe",
+  "id": "r3598355",
+  "name": "Unnamed building r3598355",
+  "facings": [
+   270,
+   220
+  ],
+  "fault": "duplicate",
+  "note": "main; church front faces east; id only in the map files, so go to 'at'",
+  "tag": "faulty-25"
+ },
+ {
+  "case": 25,
+  "kind": "after",
+  "pr": 878,
+  "place": "it/rome",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r3598355",
+  "name": "Porch of Santa Maria in Trastevere",
+  "facings": [
+   270,
+   220
+  ],
+  "fault": "duplicate",
+  "note": "main; after the fix; church front faces east; id only in the map files, so go to 'at'",
+  "tag": "after-25"
+ },
+ {
+  "case": 26,
+  "kind": "faulty",
+  "pr": 878,
+  "place": "it/rome",
+  "sha": "a1a9df7a8665892661f19fb8359b5ab7349adfbe",
+  "id": "w51368975",
+  "name": "Basilica di Santa Maria in Trastevere",
+  "facings": [
+   270,
+   0
+  ],
+  "fault": "other-visual",
+  "note": "main",
+  "tag": "faulty-26"
+ },
+ {
+  "case": 26,
+  "kind": "after",
+  "pr": 878,
+  "place": "it/rome",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w51368975",
+  "name": "Basilica di Santa Maria in Trastevere",
+  "facings": [
+   270,
+   0
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix",
+  "tag": "after-26"
+ },
+ {
+  "case": 29,
+  "kind": "faulty",
+  "pr": 950,
+  "place": "fr/rouen",
+  "sha": "a810ec194ef9a942ccb17958131a6f2fd8cf596c",
+  "id": "w82565552",
+  "name": "Pont Boieldieu",
+  "facings": [
+   110,
+   290
+  ],
+  "fault": "sunk",
+  "note": "pull; lower road under Pont Boieldieu 49.43735,1.09563; also near 49.4393,1.0874",
+  "at": [
+   49.43735,
+   1.09563
+  ],
+  "tag": "faulty-29"
+ },
+ {
+  "case": 29,
+  "kind": "after",
+  "pr": 950,
+  "place": "fr/rouen",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w82565552",
+  "name": "Pont Boieldieu",
+  "facings": [
+   110,
+   290
+  ],
+  "fault": "sunk",
+  "note": "main; after the fix; lower road under Pont Boieldieu 49.43735,1.09563; also near 49.4393,1.0874",
+  "at": [
+   49.43735,
+   1.09563
+  ],
+  "tag": "after-29"
+ },
+ {
+  "case": 30,
+  "kind": "faulty",
+  "pr": 950,
+  "place": "fr/rouen",
+  "sha": "3abf9def8d5d4baf8a75c0882242d2615f0058fd",
+  "id": "w1466094938",
+  "name": "Unnamed building w1466094938",
+  "facings": [
+   112,
+   292
+  ],
+  "fault": "sunk",
+  "note": "pull; Quai du Havre road edges at 49.43944,1.08691; look along the road; id only in the map files, so go to 'at'",
+  "at": [
+   49.43944,
+   1.08691
+  ],
+  "tag": "faulty-30"
+ },
+ {
+  "case": 30,
+  "kind": "after",
+  "pr": 950,
+  "place": "fr/rouen",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1466094938",
+  "name": "Unnamed building w1466094938",
+  "facings": [
+   112,
+   292
+  ],
+  "fault": "sunk",
+  "note": "main; after the fix; Quai du Havre road edges at 49.43944,1.08691; look along the road; id only in the map files, so go to 'at'",
+  "at": [
+   49.43944,
+   1.08691
+  ],
+  "tag": "after-30"
+ },
+ {
+  "case": 31,
+  "kind": "faulty",
+  "pr": 996,
+  "place": "pk/islamabad",
+  "sha": "ca801fe98f37381fed89872e714edc50c31d6dfc",
+  "id": "w1596766752",
+  "name": "Unnamed building w1596766752",
+  "facings": [
+   0,
+   90
+  ],
+  "fault": "other-visual",
+  "note": "pull; block rising through the Stock Exchange and Ufone towers; id only in the map files, so go to 'at'",
+  "at": [
+   33.71157,
+   73.05758
+  ],
+  "tag": "faulty-31"
+ },
+ {
+  "case": 31,
+  "kind": "after",
+  "pr": 996,
+  "place": "pk/islamabad",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1596766752",
+  "name": "Unnamed building w1596766752",
+  "facings": [
+   0,
+   90
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix; block rising through the Stock Exchange and Ufone towers; id only in the map files, so go to 'at'",
+  "at": [
+   33.71157,
+   73.05758
+  ],
+  "tag": "after-31"
+ },
+ {
+  "case": 32,
+  "kind": "faulty",
+  "pr": 996,
+  "place": "pk/islamabad",
+  "sha": "ca801fe98f37381fed89872e714edc50c31d6dfc",
+  "id": "w1211654155",
+  "name": "Unnamed building w1211654155",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "blocks-road-water",
+  "note": "pull; added block on a road at 33.69886,73.05279 (block 14029); see from above; id only in the map files, so go to 'at'",
+  "at": [
+   33.69886,
+   73.05279
+  ],
+  "tag": "faulty-32"
+ },
+ {
+  "case": 32,
+  "kind": "after",
+  "pr": 996,
+  "place": "pk/islamabad",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1211654155",
+  "name": "Unnamed building w1211654155",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "blocks-road-water",
+  "note": "main; after the fix; added block on a road at 33.69886,73.05279 (block 14029); see from above; id only in the map files, so go to 'at'",
+  "at": [
+   33.69886,
+   73.05279
+  ],
+  "tag": "after-32"
+ },
+ {
+  "case": 33,
+  "kind": "faulty",
+  "pr": 996,
+  "place": "pk/islamabad",
+  "sha": "ca801fe98f37381fed89872e714edc50c31d6dfc",
+  "id": "w1596763530",
+  "name": "Unnamed building w1596763530",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "duplicate",
+  "note": "pull; block 18210 doubles w1596763530/w1596763525; id only in the map files, so go to 'at'",
+  "at": [
+   33.71331,
+   73.08323
+  ],
+  "tag": "faulty-33"
+ },
+ {
+  "case": 33,
+  "kind": "after",
+  "pr": 996,
+  "place": "pk/islamabad",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1596763530",
+  "name": "Unnamed building w1596763530",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "duplicate",
+  "note": "main; after the fix; block 18210 doubles w1596763530/w1596763525; id only in the map files, so go to 'at'",
+  "at": [
+   33.71331,
+   73.08323
+  ],
+  "tag": "after-33"
+ },
+ {
+  "case": 34,
+  "kind": "faulty",
+  "pr": 999,
+  "place": "us/columbus",
+  "sha": "651488d2c42a6d177db6733e186b4673fb56a552",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "pull",
+  "tag": "faulty-34"
+ },
+ {
+  "case": 35,
+  "kind": "faulty",
+  "pr": 1004,
+  "place": "ar/buenos-aires",
+  "sha": "a4f4d96acfe1fa56012bac5e188778ec2ae91941",
+  "id": "r18016440",
+  "name": "Popular Visitante Guillermo Stábile",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "duplicate",
+  "note": "pull; old stands of Estadio Tomás Adolfo Ducó",
+  "tag": "faulty-35"
+ },
+ {
+  "case": 36,
+  "kind": "faulty",
+  "pr": 1004,
+  "place": "ar/buenos-aires",
+  "sha": "a4f4d96acfe1fa56012bac5e188778ec2ae91941",
+  "id": "r4161394",
+  "name": "Estadio Diego Armando Maradona",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "other-visual",
+  "note": "pull; stand behind a goal reaches onto the pitch",
+  "tag": "faulty-36"
+ },
+ {
+  "case": 37,
+  "kind": "faulty",
+  "pr": 1018,
+  "place": "gb/london",
+  "sha": "06c4e374f3d2870a7c9e3d9ae25046d033ee91f4",
+  "id": "w378537247",
+  "name": "Fulham Railway Bridge",
+  "facings": [
+   90,
+   270
+  ],
+  "fault": "through",
+  "note": "pull; footpath through the Fulham Railway Bridge girder",
+  "tag": "faulty-37"
+ },
+ {
+  "case": 38,
+  "kind": "faulty",
+  "pr": 1019,
+  "place": "gb/london",
+  "sha": "c2fdf1aa6a024ac3a637451fd3125baa870663f2",
+  "id": "w37281135",
+  "name": "Chester Terrace",
+  "facings": [
+   270,
+   0
+  ],
+  "fault": "other-visual",
+  "note": "pull; house just east of the Chester Terrace model disappears",
+  "tag": "faulty-38"
+ },
+ {
+  "case": 38,
+  "kind": "after",
+  "pr": 1019,
+  "place": "gb/london",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w37281135",
+  "name": "Chester Terrace",
+  "facings": [
+   270,
+   0
+  ],
+  "fault": "other-visual",
+  "note": "main; after the fix; house just east of the Chester Terrace model disappears",
+  "tag": "after-38"
+ },
+ {
+  "case": 39,
+  "kind": "faulty",
+  "pr": 1021,
+  "place": "us/boise",
+  "sha": "1af3e476141a4dab6f2cff9951de39cfa9465f53",
+  "id": "view",
+  "name": "Opening view",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "out-of-frame",
+  "note": "pull",
+  "tag": "faulty-39"
+ },
+ {
+  "case": 40,
+  "kind": "faulty",
+  "pr": 1021,
+  "place": "us/boise",
+  "sha": "1af3e476141a4dab6f2cff9951de39cfa9465f53",
+  "id": "r9450532",
+  "name": "Albertsons Stadium",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "sunk",
+  "note": "pull; far view",
+  "tag": "faulty-40"
+ },
+ {
+  "case": 41,
+  "kind": "faulty",
+  "pr": 1045,
+  "place": "jp/osaka",
+  "sha": "6085900abf8cf9ff46f209a79499875e402b5cc0",
+  "id": "w162183788",
+  "name": "North Gate Building",
+  "facings": [
+   270,
+   180
+  ],
+  "fault": "through",
+  "note": "pull; glass corner at the east end over the northern track",
+  "tag": "faulty-41"
+ },
+ {
+  "case": 41,
+  "kind": "after",
+  "pr": 1045,
+  "place": "jp/osaka",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w162183788",
+  "name": "North Gate Building",
+  "facings": [
+   270,
+   180
+  ],
+  "fault": "through",
+  "note": "main; after the fix; glass corner at the east end over the northern track",
+  "tag": "after-41"
+ },
+ {
+  "case": 42,
+  "kind": "faulty",
+  "pr": 1045,
+  "place": "jp/osaka",
+  "sha": "6085900abf8cf9ff46f209a79499875e402b5cc0",
+  "id": "w162183788",
+  "name": "North Gate Building",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "people-logo-text",
+  "note": "pull; drawn people in the station model",
+  "tag": "faulty-42"
+ },
+ {
+  "case": 42,
+  "kind": "after",
+  "pr": 1045,
+  "place": "jp/osaka",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w162183788",
+  "name": "North Gate Building",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": "people-logo-text",
+  "note": "main; after the fix; drawn people in the station model",
+  "tag": "after-42"
+ },
+ {
+  "case": 43,
+  "kind": "faulty",
+  "pr": 1048,
+  "place": "br/brasilia",
+  "sha": "3cc0c3598247adcc8406a20a3b45254529a1576a",
+  "id": "r3749555",
+  "name": "Mané Garrincha Stadium",
+  "facings": [
+   0,
+   90
+  ],
+  "fault": "floating",
+  "note": "main",
+  "tag": "faulty-43"
+ },
+ {
+  "case": 43,
+  "kind": "after",
+  "pr": 1048,
+  "place": "br/brasilia",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r3749555",
+  "name": "Mané Garrincha Stadium",
+  "facings": [
+   0,
+   90
+  ],
+  "fault": "floating",
+  "note": "main; after the fix",
+  "tag": "after-43"
+ },
+ {
+  "case": 44,
+  "kind": "faulty",
+  "pr": 1049,
+  "place": "se/stockholm",
+  "sha": "c0f9063bd8fdd4a8ef769c0560352a01d2adbfff",
+  "id": "w1391913204",
+  "name": "Slussen",
+  "facings": [
+   142,
+   170
+  ],
+  "fault": "through",
+  "note": "pull; metro mouth is west of the id, about 59.32083,18.07062; camera looks south-east into it",
+  "at": [
+   59.32083,
+   18.07062
+  ],
+  "tag": "faulty-44"
+ },
+ {
+  "case": 44,
+  "kind": "after",
+  "pr": 1049,
+  "place": "se/stockholm",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1391913204",
+  "name": "Slussen",
+  "facings": [
+   142,
+   170
+  ],
+  "fault": "through",
+  "note": "main; after the fix; metro mouth is west of the id, about 59.32083,18.07062; camera looks south-east into it",
+  "at": [
+   59.32083,
+   18.07062
+  ],
+  "tag": "after-44"
+ },
+ {
+  "case": 0,
+  "kind": "fine",
+  "pr": 937,
+  "place": "in/munnar",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n5224499201",
+  "name": "Anamudi",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-0"
+ },
+ {
+  "case": 1,
+  "kind": "fine",
+  "pr": 936,
+  "place": "in/wayanad",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1149213707",
+  "name": "Chembra Peak Heart Lake",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-1"
+ },
+ {
+  "case": 36,
+  "kind": "fine",
+  "pr": 935,
+  "place": "in/tiruvalla",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w36494136",
+  "name": "Kaviyoor Mahadeva Temple",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-36"
+ },
+ {
+  "case": 3,
+  "kind": "fine",
+  "pr": 933,
+  "place": "in/thalassery",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w886603920",
+  "name": "Gundert Bungalow",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-3"
+ },
+ {
+  "case": 4,
+  "kind": "fine",
+  "pr": 971,
+  "place": "ar/san-miguel-de-tucuman",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r7300925",
+  "name": "Casa Historica de la Independencia",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-4"
+ },
+ {
+  "case": 5,
+  "kind": "fine",
+  "pr": 969,
+  "place": "fr/rouen",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w64915954",
+  "name": "Hangar 107",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-5"
+ },
+ {
+  "case": 6,
+  "kind": "fine",
+  "pr": 997,
+  "place": "de/geisenfeld",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w182258026",
+  "name": "Augsburger Straße 11",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-6"
+ },
+ {
+  "case": 7,
+  "kind": "fine",
+  "pr": 967,
+  "place": "fr/paris",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w16407465",
+  "name": "Panthéon",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-7"
+ },
+ {
+  "case": 8,
+  "kind": "fine",
+  "pr": 902,
+  "place": "nl/haarlem",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w106057791",
+  "name": "KPN toren",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-8"
+ },
+ {
+  "case": 9,
+  "kind": "fine",
+  "pr": 903,
+  "place": "mf/saint-martin",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n9374437978",
+  "name": "Pic Paradis",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-9"
+ },
+ {
+  "case": 10,
+  "kind": "fine",
+  "pr": 876,
+  "place": "th/chai-nat",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n13957012305",
+  "name": "Chai Nat City Pillar Shrine",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-10"
+ },
+ {
+  "case": 11,
+  "kind": "fine",
+  "pr": 874,
+  "place": "ca/calgary",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w100406162",
+  "name": "Stock Exchange Tower",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-11"
+ },
+ {
+  "case": 12,
+  "kind": "fine",
+  "pr": 869,
+  "place": "jp/hachijo",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n4352573427",
+  "name": "Hachijō-Fuji",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-12"
+ },
+ {
+  "case": 13,
+  "kind": "fine",
+  "pr": 861,
+  "place": "sg/singapore",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w155980025",
+  "name": "Saint Andrew's Cathedral",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-13"
+ },
+ {
+  "case": 49,
+  "kind": "fine",
+  "pr": 820,
+  "place": "nl/utrecht",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r3571498",
+  "name": "De Inktpot",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-49"
+ },
+ {
+  "case": 18,
+  "kind": "fine",
+  "pr": 786,
+  "place": "nl/delft",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w130410494",
+  "name": "Oostpoort",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-18"
+ },
+ {
+  "case": 20,
+  "kind": "fine",
+  "pr": 773,
+  "place": "th/nonthaburi",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n1517831428",
+  "name": "Nonthaburi City Pillar Shrine",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-20"
+ },
+ {
+  "case": 21,
+  "kind": "fine",
+  "pr": 793,
+  "place": "th/samut-songkhram",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n1571940335",
+  "name": "Wat Amphawan Chetiyaram",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-21"
+ },
+ {
+  "case": 22,
+  "kind": "fine",
+  "pr": 767,
+  "place": "ca/banff",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w24823886",
+  "name": "Fairmont Banff Springs",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-22"
+ },
+ {
+  "case": 56,
+  "kind": "fine",
+  "pr": 600,
+  "place": "gb/cambridge",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w148215555",
+  "name": "Mathematical Bridge",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-56"
+ },
+ {
+  "case": 24,
+  "kind": "fine",
+  "pr": 594,
+  "place": "gb/bath",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w217539955",
+  "name": "St John the Evangelist",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-24"
+ },
+ {
+  "case": 25,
+  "kind": "fine",
+  "pr": 614,
+  "place": "ca/london-ontario",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w110364018",
+  "name": "City Place I",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-25"
+ },
+ {
+  "case": 26,
+  "kind": "fine",
+  "pr": 579,
+  "place": "pl/gdansk",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1248650329",
+  "name": "Długie Pobrzeże 1",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-26"
+ },
+ {
+  "case": 27,
+  "kind": "fine",
+  "pr": 608,
+  "place": "gb/york",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w28750371",
+  "name": "York Minster",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-27"
+ },
+ {
+  "case": 28,
+  "kind": "fine",
+  "pr": 82,
+  "place": "us/denver",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w34008043",
+  "name": "State Capitol Building",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-28"
+ },
+ {
+  "case": 29,
+  "kind": "fine",
+  "pr": 81,
+  "place": "us/dallas",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w28182729",
+  "name": "Renaissance Tower",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-29"
+ },
+ {
+  "case": 30,
+  "kind": "fine",
+  "pr": 52,
+  "place": "pl/warsaw",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w367491792",
+  "name": "Warsaw Central",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-30"
+ },
+ {
+  "case": 31,
+  "kind": "fine",
+  "pr": 49,
+  "place": "us/washington",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r1029374",
+  "name": "Library of Congress, Thomas Jefferson Building",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-31"
+ },
+ {
+  "case": 32,
+  "kind": "fine",
+  "pr": 18,
+  "place": "mx/mexico-city",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1095452896",
+  "name": "Torre Latinoamericana",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-32"
+ },
+ {
+  "case": 33,
+  "kind": "fine",
+  "pr": 28,
+  "place": "ar/bariloche",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r3441941",
+  "name": "Unidad Regional N° 3",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-33"
+ },
+ {
+  "case": 52,
+  "kind": "fine",
+  "pr": 785,
+  "place": "ca/ottawa",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w128127767",
+  "name": "Peace Tower",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-52"
+ },
+ {
+  "case": 34,
+  "kind": "fine",
+  "pr": 937,
+  "place": "in/munnar",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1597414133",
+  "name": "CSI Christ Church",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-34"
+ },
+ {
+  "case": 35,
+  "kind": "fine",
+  "pr": 936,
+  "place": "in/wayanad",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w810414624",
+  "name": "Karapuzha Dam",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-35"
+ },
+ {
+  "case": 68,
+  "kind": "fine",
+  "pr": 935,
+  "place": "in/tiruvalla",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w389556426",
+  "name": "Sreevallabha Temple wall",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-68"
+ },
+ {
+  "case": 37,
+  "kind": "fine",
+  "pr": 933,
+  "place": "in/thalassery",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n1668662467",
+  "name": "Overbury's Folly",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-37"
+ },
+ {
+  "case": 38,
+  "kind": "fine",
+  "pr": 971,
+  "place": "ar/san-miguel-de-tucuman",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w98347976",
+  "name": "Casa de Gobierno",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-38"
+ },
+ {
+  "case": 39,
+  "kind": "fine",
+  "pr": 969,
+  "place": "fr/rouen",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w64920777",
+  "name": "Le 108",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-39"
+ },
+ {
+  "case": 40,
+  "kind": "fine",
+  "pr": 997,
+  "place": "de/geisenfeld",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w320024123",
+  "name": "Building on Münchener Straße",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-40"
+ },
+ {
+  "case": 42,
+  "kind": "fine",
+  "pr": 902,
+  "place": "nl/haarlem",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w1417622500",
+  "name": "Grote Markt 20A",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-42"
+ },
+ {
+  "case": 43,
+  "kind": "fine",
+  "pr": 903,
+  "place": "mf/saint-martin",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w22901563",
+  "name": "Maho Beach",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; landmark",
+  "tag": "fine-43"
+ },
+ {
+  "case": 44,
+  "kind": "fine",
+  "pr": 876,
+  "place": "th/chai-nat",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n13957840863",
+  "name": "Wat Pathommathetsana Aranyawasi",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-44"
+ },
+ {
+  "case": 45,
+  "kind": "fine",
+  "pr": 874,
+  "place": "ca/calgary",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w127741514",
+  "name": "TC Energy Tower",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-45"
+ },
+ {
+  "case": 46,
+  "kind": "fine",
+  "pr": 869,
+  "place": "jp/hachijo",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "n4437101868",
+  "name": "Mount Mihara",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-46"
+ },
+ {
+  "case": 14,
+  "kind": "fine",
+  "pr": 862,
+  "place": "sg/singapore",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "w300380459",
+  "name": "Sri Mariamman Temple",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; models",
+  "tag": "fine-14"
+ },
+ {
+  "case": 16,
+  "kind": "fine",
+  "pr": 820,
+  "place": "nl/utrecht",
+  "sha": "b0762d3aab33f0cbc018c3115527fea6668bfb75",
+  "id": "r3564783",
+  "name": "Sint-Willibrordkerk",
+  "facings": [
+   0,
+   180
+  ],
+  "fault": null,
+  "note": "main; buildings",
+  "tag": "fine-16"
+ }
+]

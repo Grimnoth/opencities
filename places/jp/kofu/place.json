@@ -1,0 +1,138 @@
+{
+  "id": "jp/kofu",
+  "name": "Kofu",
+  "region": "Yamanashi Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "甲府市",
+      "region": "山梨县"
+    },
+    "es": {
+      "name": "Kofu",
+      "region": "Prefectura de Yamanashi"
+    },
+    "fr": {
+      "name": "Kōfu",
+      "region": "Préfecture de Yamanashi"
+    },
+    "ja": {
+      "name": "甲府市",
+      "region": "山梨県"
+    },
+    "ko": {
+      "name": "고후시",
+      "region": "야마나시현"
+    },
+    "pl": {
+      "name": "Kōfu",
+      "region": "Prefektura Yamanashi"
+    },
+    "ru": {
+      "name": "Кофу",
+      "region": "Яманаси"
+    },
+    "ar": {
+      "name": "كوفو"
+    },
+    "id": {
+      "name": "Kofu",
+      "region": "Prefektur Yamanashi"
+    },
+    "th": {
+      "name": "โคฟุ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.668,
+    138.5735
+  ],
+  "reach": 4000,
+  "population": 192325,
+  "populationSource": "https://www.openstreetmap.org/relation/4791896",
+  "qualifies": "Kofu has about 192,325 people.",
+  "osm": "relation/4791896",
+  "wikidata": "Q201932",
+  "style": "city",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 50504,
+    "drawn": 44200,
+    "recorded": 42359,
+    "floors": 11,
+    "guessed": 1830,
+    "sections": 34894,
+    "bridges": 261,
+    "trees": 60208,
+    "mappedTrees": 208,
+    "joined": 26687,
+    "blocks": 16368,
+    "canopy": 398338
+  },
+  "relief": 623,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      35.66575,
+      138.5719
+    ],
+    "facing": 220,
+    "distance": 640,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w226826581","name":"Kofu Castle","wikidata":"Q969909","names":{"zh":"甲府城","es":"Castillo de Kōfu","fr":"Château de Kōfu","ja":"甲府城","de":"Burg Kōfu","ko":"고후성"}},
+    {"id":"n2354928303","name":"Takeda Shingen Statue","wikidata":"Q15060261","names":{"fr":"Statue de Takeda Shingen","ja":"武田信玄公像","de":"Takeda-Shingen-Statue"}},
+    {"id":"w226737076","name":"Yamanashi Culture Hall","names":{"zh":"山梨文化會館","ja":"山梨文化会館"}},
+    {"id":"w226949641","name":"Takeda Shrine","names":{"zh":"武田神社","fr":"Takeda-jinja","ja":"武田神社","de":"Takeda-Schrein","pt":"Takeda Jinja","id":"Kuil Takeda","tr":"Takeda Tapınağı","th":"ศาลเจ้าทาเกดะ"}},
+    {"id":"w168133506","name":"Kai Zenko-ji","names":{"zh":"甲斐善光寺","ja":"甲斐善光寺","de":"Zenkō-ji","id":"Wihara Kai Zenkō-ji"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism (Japan), edited by OpenCities",
+      "license": "CC BY 4.0, also usable under the ODbL",
+      "url": "https://www.mlit.go.jp/plateau/",
+      "used": "Ground heights, stepped roofs, heights of buildings that the map has no height for, and houses that the map lacks"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "gdilla",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kofu.mjs",
+      "used": "Shape of Kofu Castle"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2023, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    }
+  ]
+}

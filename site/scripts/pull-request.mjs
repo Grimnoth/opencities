@@ -1,5 +1,5 @@
 // What `npm run ready` and `npm run review` share: running checks side by side, a site to look at, and pictures of the landmarks.
-import { spawn } from "node:child_process";
+import { execFile, spawn } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { totalmem } from "node:os";
@@ -37,6 +37,100 @@ export const run = (command, args, { cwd, env, timeout, bare: strip, input } = {
   p.on("error", (e) => done({ ok: false, out: e.message, said: "" }));
   p.on("close", (code) => done({ ok: code === 0, code, out: out.trim(), said: said.trim() }));
 });
+/** How long the speed test of one place may take. It usually takes under a minute, and a few minutes without a graphics card. */
+export const SPEED = 10 * 60_000;
+/** Measures the speed of one place with `npm run speed`, in a program of its own. A browser that freezes never says so, so after `limit` milliseconds the program is stopped,
+ *  and after `grace` more it is killed, with what it started. Nothing it says after that counts. `problem` says what froze. `ps` gets `look` milliseconds each time.
+ *  @param {string} cwd
+ *  @param {string} place
+ *  @param {string} site
+ *  @param {{ bare?: boolean, limit?: number, grace?: number, script?: string, look?: number, list?: () => string | Promise<string>, signal?: (pid: number, signal: NodeJS.Signals) => unknown }} [options]
+ *  @returns {Promise<{ ok: boolean, code?: number | null, out: string, problem?: string }>} */
+export const speedOf = (cwd, place, site, { bare: strip, limit = SPEED, grace = 10_000, script = "site/scripts/speed.mjs", look = 3000, list = ps, signal = process.kill } = {}) => new Promise((done) => {
+  const p = spawn("node", [script, place], { cwd, env: { ...(strip ? bare() : process.env), SITE: site }, stdio: ["ignore", "pipe", "pipe"] });
+  /** @type {NodeJS.Timeout[]} */
+  const timers = [];
+  let out = "", froze = "", code = /** @type {number | null} */ (null), over = false, cleaned = false;
+  /** @type {Promise<Proc[] | null>} */
+  let first = Promise.resolve(null);
+  /** @param {{ ok: boolean, code?: number | null, out: string, problem?: string }} r */
+  const end = (r) => { if (over) return; over = true; timers.forEach(clearTimeout); p.stdout.destroy(); p.stderr.destroy(); done(r); };
+  const finish = () => end(froze ? { ok: false, code, out: `${out.trim()}\n✗ ${froze}`.trim(), problem: froze } : { ok: code === 0, code, out: out.trim() });
+  /** The processes now, or null when `ps` fails, says nothing it can read, or takes longer than `look`. */
+  const listing = () => Promise.race([Promise.resolve().then(list).catch(() => ""), new Promise((ok) => setTimeout(ok, look, "").unref())]).then(processes);
+  // Playwright starts its browser in a process group of its own, which a signal to this program never reaches. So what the program started is found with `ps`.
+  const clean = async () => {
+    if (cleaned) return;
+    cleaned = true;
+    const was = await first, ids = strays(p.pid, was, await listing());
+    if (!was || !ids) froze += "\nA browser it started may still be running. Find it with: ps -A | grep -i chrom";
+    for (const id of ids ?? []) try { signal(id, "SIGKILL"); } catch { /* gone */ }
+    try { p.kill("SIGKILL"); } catch { /* gone */ }
+    finish();
+  };
+  for (const s of [p.stdout, p.stderr]) { s.setEncoding("utf8"); s.on("data", (d) => { if (!froze) out += d; }); }
+  timers.push(setTimeout(() => {
+    froze = `The speed test of ${place} froze: the browser didn't answer in ${Math.round(limit / 60_000)} minutes. Close other programs and run it again: npm run speed -- ${place}`;
+    p.kill("SIGTERM");
+    first = listing();
+    timers.push(setTimeout(clean, grace));
+  }, limit));
+  p.on("error", (e) => end({ ok: false, out: e.message }));
+  // A browser it started may still hold its output open, so the program is over once it ends, and what it says a moment later still counts.
+  p.on("exit", (c) => {
+    code = c;
+    if (froze) clean(); else { clearTimeout(timers[0]); timers.push(setTimeout(finish, 2000)); }
+  });
+  p.on("close", () => { if (!froze) finish(); });
+});
+/** @typedef {{ pid: number, ppid: number, pgid: number, start: string }} Proc */
+/** Every process, with when it started, on macOS and Linux. Windows has no `ps`, so there it finds none.
+ *  @returns {Promise<string>} */
+const ps = () => new Promise((ok) => {
+  if (process.platform === "win32") return ok("");
+  execFile("ps", ["-A", "-o", "pid=,ppid=,pgid=,lstart="], { encoding: "utf8", timeout: 3000, killSignal: "SIGKILL", maxBuffer: 8 << 20, env: { ...process.env, LC_ALL: "C" } }, (e, said) => ok(e ? "" : said));
+});
+/** The lines of `ps` that read fully, or null when none does.
+ *  @param {unknown} said
+ *  @returns {Proc[] | null} */
+export function processes(said) {
+  const found = [];
+  for (const line of String(said ?? "").split("\n")) {
+    const m = /^\s*(\d+)\s+(\d+)\s+(\d+)\s+([A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d\d:\d\d:\d\d\s+\d{4})\s*$/.exec(line);
+    if (m) found.push({ pid: Number(m[1]), ppid: Number(m[2]), pgid: Number(m[3]), start: m[4].replace(/\s+/g, " ") });
+  }
+  return found.length ? found : null;
+}
+/** What may be stopped of what `root` started: a process that `before` showed under it and that has the same start time now, or one that `now` shows under it, if
+ *  `root` itself still has the start time it had then. So a number that another program got since is left alone. A group only when its first process is one of those.
+ *  Null when `now` can't be read.
+ *  @param {number | undefined} root
+ *  @param {Proc[] | null} before
+ *  @param {Proc[] | null} now
+ *  @returns {number[] | null} */
+export function strays(root, before, now, self = process.pid) {
+  if (!now) return null;
+  /** @param {Proc} r */
+  const key = (r) => `${r.pid} ${r.start}`;
+  /** @param {Proc[]} rows */
+  const under = (rows) => {
+    /** @type {Map<number, Proc[]>} */
+    const kids = new Map();
+    for (const r of rows) { const k = kids.get(r.ppid); if (k) k.push(r); else kids.set(r.ppid, [r]); }
+    /** @type {Proc[]} */
+    const found = [];
+    const seen = new Set([root]);
+    for (const todo = [root]; todo.length;) for (const r of kids.get(/** @type {number} */ (todo.pop())) ?? []) if (!seen.has(r.pid)) { seen.add(r.pid); found.push(r); todo.push(r.pid); }
+    return found;
+  };
+  const top = before?.find((r) => r.pid === root), still = top && now.some((r) => r.pid === root && r.start === top.start);
+  const was = new Set(before && top ? under(before).map(key) : []), fresh = new Set(still ? under(now).map((r) => r.pid) : []), mine = now.find((r) => r.pid === self)?.pgid;
+  /** @param {number} id */
+  const safe = (id) => Number.isInteger(id) && id > 1 && id !== self && id !== root && id !== mine;
+  const pids = new Set(now.filter((r) => safe(r.pid) && (fresh.has(r.pid) || was.has(key(r)))).map((r) => r.pid));
+  const groups = new Set(now.filter((r) => pids.has(r.pid) && pids.has(r.pgid)).map((r) => r.pgid));
+  return [...pids, ...[...groups].map((g) => -g)];
+}
 /** The same, for a command that has to work.
  *  @param {Parameters<typeof run>} a */
 export async function must(...a) { const r = await run(...a); if (!r.ok) throw new Error(`${a[0]} ${a[1].join(" ")}\n${r.out}`); return r.said; }
@@ -376,6 +470,8 @@ const chromium = async () => (await import("playwright-core")).chromium.launch({
 const drawsWith = () => { const gl = document.createElement("canvas").getContext("webgl2"), more = gl?.getExtension("WEBGL_debug_renderer_info"); return gl ? gl.getParameter(more ? more.UNMASKED_RENDERER_WEBGL : gl.RENDERER) : "software, without WebGL 2"; };
 /** Closes a browser, but never waits for one that hangs. Playwright kills that one after 30 seconds, or when the command ends. */
 const shut = (browser) => within(10_000, browser.close(), "").catch(() => { /* it hangs */ });
+/** How long a browser may take to start for the tour. Playwright itself gives up on starting one after 3 minutes. */
+export const TOUR_START = 3 * 60_000;
 /** How long the pictures of one review may take, however many places it has. */
 export const REVIEW = 45 * 60_000;
 /** The opening view and each landmark, one after another in one browser. `around` adds one from behind, and one from high above in case neighbors stand in the way. All of them together get `minutes`, and never go on past `until`. What doesn't fit says so. */
@@ -441,13 +537,29 @@ export async function pictures(site, place, landmarks, out, { opening = true, ar
 }
 
 /** Flies the whole tour like a visitor, up to the badge. Says how far it came, and keeps a picture of the end. */
-export async function tour(site, place, stops, out) {
-  const { chromium } = await import("playwright-core"), browser = await chromium.launch({ channel: process.env.CHANNEL, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] });
-  let seen = 0, page;
+export async function tour(site, place, stops, out, { launch = chromium, startup = TOUR_START } = {}) {
+  /** @type {import("playwright-core").Browser | undefined} */
+  let browser;
+  /** @type {import("playwright-core").Page} */
+  let page;
+  let seen = 0, late = false;
   mkdirSync(out, { recursive: true });
   const shot = async () => { try { await page.screenshot({ path: join(out, "tour.jpg"), type: "jpeg", quality: 80 }); } catch { /* the page is gone */ } };
+  // A browser that starts after the time is up is closed at once. A page that opens after it is never used.
+  const open = async () => {
+    const b = await launch();
+    if (late) { await shut(b); throw new Error("It started too late"); }
+    browser = b;
+    return (await b.newContext({ viewport: { width: 1200, height: 750 } })).newPage();
+  };
+  try { page = await within(startup, open(), `The browser froze while the tour started: it didn't open a page in ${Math.round(startup / 60_000)} minutes. Close other programs and run it again`); } catch (e) {
+    late = true;
+    // As before, a browser that can't start at all ends the review. One that started and then failed or froze ends only this tour.
+    if (!browser && !e.slow) throw e;
+    if (browser) await shut(browser);
+    return { ok: false, seen, problem: e.slow ? e.message.split("\n")[0] : `The browser didn't open a page for the tour: ${e.message.split("\n")[0]}` };
+  }
   try {
-    page = await (await browser.newContext({ viewport: { width: 1200, height: 750 } })).newPage();
     await page.goto(`${site}/${place.split("/").at(-1)}`);
     await page.getByRole("button", { name: /^Tour the top 5 landmarks/ }).click({ timeout: 60_000 });
     // A flight can pass another landmark on its way and check off both, so wait for the count to go up, not for the next number.
@@ -459,7 +571,7 @@ export async function tour(site, place, stops, out) {
     await page.getByRole("dialog").getByText("You visited all five!").waitFor({ timeout: 20_000 });
     await wait(1500);
     return { ok: true, seen };
-  } catch (e) { return { ok: false, seen, problem: e.message.split("\n")[0] }; } finally { if (page) await shot(); await shut(browser); }
+  } catch (e) { return { ok: false, seen, problem: e.message.split("\n")[0] }; } finally { await shot(); await shut(browser); }
 }
 /** All pictures of a place on one sheet, two in a row, so one look is enough. */
 export async function sheet(files, to) {

@@ -1,0 +1,275 @@
+{
+  "id": "in/nilambur",
+  "name": "Nilambur",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Nilambur",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Nilambur",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Nilambur",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Nilambur",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Nilambur",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "निलंबूर",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Ниламбур",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Nilambur",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "Nilambur",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Nilambur",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    11.315,
+    76.225
+  ],
+  "reach": 6500,
+  "population": 46366,
+  "populationSource": "https://www.census2011.co.in/data/town/627488-nilambur-kerala.html",
+  "qualifies": "Nilambur had 46,366 people in the 2011 census.",
+  "osm": "node/392593661",
+  "wikidata": "Q3525638",
+  "style": "nilambur",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": [
+    1300,
+    2990,
+    6825
+  ],
+  "photoSpots": {
+    "near": [
+      11.2776,
+      76.2275
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 2972,
+    "drawn": 44200,
+    "recorded": 2,
+    "floors": 19,
+    "guessed": 44179,
+    "sections": 31,
+    "bridges": 8,
+    "trees": 99875,
+    "mappedTrees": 99885
+  },
+  "relief": 604,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      11.3527,
+      76.2043
+    ],
+    "facing": 330,
+    "distance": 210,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      11.3543,
+      76.20356
+    ],
+    "facing": 322
+  },
+  "landmarks": [
+    {
+      "id": "n5356356021",
+      "name": "Adyanpara Falls",
+      "wikidata": "Q3595210",
+      "facing": 330
+    },
+    {
+      "id": "w863003761",
+      "name": "Teak Museum",
+      "names": {
+        "es": "Museo Teak"
+      }
+    },
+    {
+      "id": "n3451521104",
+      "name": "Conolly's Plot",
+      "facing": 0,
+      "shape": [
+        {
+          "ends": [
+            [
+              11.269,
+              76.205
+            ],
+            [
+              11.2694,
+              76.2072
+            ]
+          ],
+          "width": 70,
+          "low": 33,
+          "high": 58
+        }
+      ]
+    },
+    {
+      "id": "n11083898836",
+      "name": "Chaliyar Parakkadavu",
+      "wikidata": "Q121095048",
+      "facing": 30
+    },
+    {
+      "id": "w863446424",
+      "name": "Nilambur Road Station",
+      "wikidata": "Q28169979",
+      "names": {
+        "fr": "Nilambur Road",
+        "hi": "निलंबुर रोड़ रेलवे स्टेशन"
+      }
+    }
+  ],
+  "private": [
+    "w750041723",
+    "w750046344",
+    "w750049184",
+    "w958346440",
+    "w1227532501"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Google Open Buildings",
+      "license": "CC BY 4.0, also offered under ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2018",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "നിരക്ഷരൻ / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Adhyan_para_water_fall.jpg",
+      "used": "Photo that Adyanpara Falls is drawn after"
+    },
+    {
+      "name": "Sidheeq / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Acr814.jpg",
+      "used": "Photo that Adyanpara Falls is drawn after"
+    },
+    {
+      "name": "Sidheeq / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Acr717.jpg",
+      "used": "Photo that Adyanpara Falls is drawn after"
+    },
+    {
+      "name": "Dvellakat / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Adyanpara_109.JPG",
+      "used": "Photo that Adyanpara Falls is drawn after"
+    },
+    {
+      "name": "Vengolis / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Teak_Museum_Nilambur_04200.JPG",
+      "used": "Photo that the Teak Museum's simple shape is drawn after"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/nilambur.mjs",
+      "used": "Shape of Adyanpara Falls"
+    }
+  ]
+}

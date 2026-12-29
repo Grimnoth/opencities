@@ -63,7 +63,7 @@ test("traffic lights stand beside a crossing, facing the drivers, and take turns
 });
 test("a lamp knows its own street", () => assert.equal(streetOf(roadsOf([[12, -400, 0, 400, 0], [6, 0, -400, 0, 400]]), [30, 8, 6, 12]).road, 0));
 
-function signFixture(t, centers, records) {
+function signFixture(t, centers, records, upstairs) {
   t.mock.method(performance, "now", () => 0);
   const pen = { measureText: (text) => ({ width: text.length * 10 }), fillRect() {}, strokeRect() {}, fillText() {} };
   const doc = globalThis.document;
@@ -73,7 +73,7 @@ function signFixture(t, centers, records) {
   const blocks = solidsOf({ buildings: centers.map((x) => [`w${x}`, 20, 2 * x - 15, -15, 2 * x + 15, -15, 2 * x + 15, 15, 2 * x - 15, 15]) }, ground, true);
   const world = worldOf([], ground, []), roads = roadsOf([[12, -100, -45, 220, -45]]);
   const file = { shops: centers.map((x, i) => ({ id: `n${x}`, kind: "cafe", name: "Cafe", ...records?.[i], at: [x, 0] })), timeZone: "UTC" };
-  const scene = new THREE.Scene(), shops = shopsOf(scene, world, roads, file, (at) => at, {}, true);
+  const scene = new THREE.Scene(), shops = shopsOf(scene, world, roads, file, (at) => at, {}, true, undefined, upstairs);
   t.after(() => shops.dispose());
   const follow = (solids) => { world.setSolids(solids, noRoof); shops.follow(renderer, 0, 20, solids); };
   const lowest = (mesh = 0) => {
@@ -93,6 +93,30 @@ test("a chain's shop window looks like any other shop's, and leaves with its wal
   follow([]);
   assert.equal(lowest(), Infinity);
   assert.equal(lowest(2), Infinity);
+});
+
+test("a shop whose name hangs on an upper floor loses its sign on the street, also when the lights arrive late", (t) => {
+  let names = null;
+  const { shops, blocks, follow } = signFixture(t, [0, 40], undefined, () => names), ids = () => shops.up().map((s) => s.shop.id).sort();
+  follow(blocks);
+  assert.deepEqual(ids(), ["n0", "n40"]);
+  names = new Set(["n40"]);
+  follow(blocks);
+  assert.deepEqual(ids(), ["n0"]);
+  const early = signFixture(t, [0, 40], undefined, () => names);
+  early.follow(early.blocks);
+  assert.deepEqual(early.shops.up().map((s) => s.shop.id), ["n0"]);
+});
+
+test("a sign waiting for the next frame isn't drawn when its name turns out to hang upstairs", (t) => {
+  let names = null;
+  const { shops, blocks, follow } = signFixture(t, [0, 22, 44, 84], undefined, () => names);
+  follow(blocks);
+  assert.equal(shops.count(), 3);
+  names = new Set(["n84"]);
+  follow(blocks);
+  follow(blocks);
+  assert.equal(shops.count(), 3);
 });
 
 test("a fence never gets a shop sign, even when its uphill end is tall enough", (t) => {

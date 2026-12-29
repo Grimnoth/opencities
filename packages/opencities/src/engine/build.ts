@@ -320,7 +320,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const flat = (geometry: THREE.BufferGeometry, color: string, order: number, water = 0, lamp = 0, edge?: string) => {
     const mesh = new THREE.Mesh(
       geometry,
-      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }), ...(data.hills?.level && { LEVEL: 1 }), ...(data.hills?.pits?.length && { SUNKEN: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...(data.hills?.level && sun), ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
+      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }), ...(data.hills?.level && { LEVEL: 1 }), ...(data.hills?.pits?.length && { SUNKEN: 1 }), ...(detail.small && { FEW_WAVES: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...(data.hills?.level && sun), ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
     );
     mesh.renderOrder = order;
     mesh.frustumCulled = false;
@@ -328,8 +328,13 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     return mesh.material;
   };
   const coastal = !data.inland && data.land.length > 0, faded = look.fades && data.beyond ? data.beyond.half.toFixed(1) : undefined;
-  flat(new THREE.PlaneGeometry(120_000, 120_000).rotateX(-Math.PI / 2), coastal ? LIGHT.water : (data.inland && look.wild) || look.ground, 0, coastal ? 1 : 0, 0, faded);
-  const shore = coastal ? flat(flatGeometry(data.land.map(pairs)), look.ground, 1) : null;
+  const sea = flat(new THREE.PlaneGeometry(120_000, 120_000).rotateX(-Math.PI / 2), coastal ? LIGHT.water : (data.inland && look.wild) || look.ground, 1, coastal ? 1 : 0, 0, faded);
+  const shore = coastal ? flat(flatGeometry(data.land.map(pairs)), look.ground, 0) : null;
+  // The land comes first and marks its place, so the waves are never worked out under it. Shadows and cars count with 1.
+  if (shore) {
+    Object.assign(shore, { stencilWrite: true, stencilRef: 2, stencilZPass: THREE.ReplaceStencilOp });
+    Object.assign(sea, { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });
+  }
   await rest();
   let hills: ReturnType<typeof buildHills> | null = null;
   const farms = FIELDS.map((color, k) => ({ color, rings: (data.fields ?? []).filter(([shade]) => shade === k).map(([, ...r]) => r) })).filter(({ rings }) => rings.length);
@@ -345,7 +350,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     await rest();
     // The sharper picture of the middle also has sidewalks, as wide as those that someone sees on foot.
     const WALK = "#b9b1a2", close = look.close ? { half: look.close, walk: WALK, paint: [...paint.slice(0, -2), { geometry: roadGeometry(data.roads, true), color: WALK, over: true }, ...paint.slice(-2)] } : undefined;
-    hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock, close);
+    hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uTime: time, uRoadColor: { value: new THREE.Color(look.road) } }, Boolean(data.beyond), Boolean(look.country), extras.stream, look.rock, close, detail.small);
     scene.add(hills.mesh);
     // From low down, a rim of the flat land shows between the hills and the water. On a beach it is sand too.
     if (shore && hills.beaches) { shore.defines.SHORE = 1; Object.assign(shore.uniforms, hills.beaches); }
@@ -563,16 +568,18 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   await rest();
 
   // Famous lights, such as those of the Las Vegas Strip. They come once the city itself is up, because names and round screens show by day too.
-  let famous: ReturnType<typeof import("./neon.ts").neon> | null = null, called = 0, since = 0;
+  let famous: ReturnType<typeof import("./neon.ts").neon> | null = null, called = 0, since = 0, upstairs: ReadonlySet<string> | null = null;
   const again = () => { if (!closed) extras.again?.(); };
   const lightStreet = async () => {
     const [{ neon }, r] = await Promise.all([import("./neon.ts"), fetch(`${extras.base}/lights.json`)]);
     if (!r.ok) throw new Error(`Lights: ${r.status}`);
     const lights = await r.json();
+    const hung = lights.boards || lights.fronts ? (await import("./boards.ts")).hung : undefined;
     if (closed) return;
-    famous = neon(lights, extras.lights!, ground, { uNight: light.uniforms.uNight, uFar, uTime: time, uScale: scale }, detail.small, extras.base, { roads: data.roads, sun: { uSun: light.uniforms.uSun, uBeam: light.uniforms.uBeam, uShade: light.uniforms.uShade } }, true, again);
+    famous = neon(lights, extras.lights!, ground, { uNight: light.uniforms.uNight, uFar, uTime: time, uScale: scale }, detail.small, extras.base, { roads: data.roads, hung, sun: { uSun: light.uniforms.uSun, uBeam: light.uniforms.uBeam, uShade: light.uniforms.uShade } }, true, again);
     famous.close(real);
     scene.add(famous.group);
+    upstairs = new Set((lights.boards ?? []).flatMap((b: { id?: string }) => b.id ?? []));
     again();
   };
 
@@ -800,6 +807,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     /** What a new surface needs to share the city's light, shadows and weather. */
     skin: { defines: extra.defines, uniforms: { uTime: time, ...extra.uniforms, ...sun } },
     terrain: data.hills?.level ? undefined : hills?.material,
+    /** The businesses whose names hang on an upper floor. */
+    upstairs: () => upstairs,
     /** What a landmark's detailed version needs from the city. */
     closeUp: {
       scene, small: detail.small, skin: { defines: extra.defines, uniforms: { ...lit, ...extra.uniforms } },

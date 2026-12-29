@@ -4,9 +4,22 @@ import { unmapped } from "../rio.mjs";
 
 // Tiruvalla, a temple and church town between the Manimala River's flat rice fields in the west and low laterite hills in the east.
 // OpenStreetMap lacks many of its homes among the trees, so Overture Maps fills them in.
-/** The yards of the two temples, as [west, south, east, north]. Their halls stand there as 3D models, so the satellite's outlines would show through. */
-const YARDS = [[76.56164, 9.37291, 76.56321, 9.37447], [76.61034, 9.39612, 76.61124, 9.39666]];
+/** The yards of the two temples, as [west, south, east, north]. Their halls stand there as 3D models, so the satellite's outlines would show through. The small building in the north wall of the first is part of its model too. */
+const YARDS = [[76.56164, 9.37291, 76.56321, 9.37449], [76.61034, 9.39612, 76.61124, 9.39666]];
 const inYard = ({ ring }) => { const [x, y] = [0, 1].map((j) => ring.reduce((t, c) => t + c[j], 0) / ring.length); return YARDS.some(([w, s, e, n]) => x > w && x < e && y > s && y < n); };
+
+/** The north wall of Kaviyoor's temple, 2 m outside its face, from west to east. The satellite's outline of a neighbor reaches 2 m into the yard, so it ends here. */
+const WALL = [[76.61045, 9.396681], [76.611241, 9.396652]];
+/** How far a point lies north of that line, in degrees. */
+const past = ([x, y]) => { const [[a, b], [c, d]] = WALL; return y - b - ((x - a) * (d - b)) / (c - a); };
+function besideWall(p) {
+  const [a, c] = [WALL[0][0], WALL[1][0]], { ring } = p, off = ring.map(past);
+  if (!ring.some(([x]) => x > a && x < c) || Math.max(...off) < 0 || Math.min(...off) >= 0 || Math.max(...off) > 0.0002) return p;
+  return { ...p, ring: ring.flatMap((q, i) => {
+    const k = (i + 1) % ring.length, next = ring[k], cut = off[i] >= 0 === off[k] >= 0 ? [] : [q.map((v, j) => v + ((next[j] - v) * off[i]) / (off[i] - off[k]))];
+    return off[i] >= 0 ? [q, ...cut] : cut;
+  }) };
+}
 
 export default {
   box: [9.32, 76.51, 9.45, 76.64],
@@ -15,7 +28,7 @@ export default {
   groundSource: { ...GEDTM, used: "Bare ground" },
   hilly: true,
   calm: true,
-  outlines: async (...all) => (await overturePieces(...all)).filter((p) => !inYard(p)),
+  outlines: async (...all) => (await overturePieces(...all)).filter((p) => !inYard(p)).map(besideWall),
   houses: unmapped,
   joins: true,
   square: true,

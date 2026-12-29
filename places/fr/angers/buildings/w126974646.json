@@ -1,0 +1,25 @@
+{
+  "id": "w126974646",
+  "name": "Théâtre Chanzy",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 9.9,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126974646",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. High point 54.4 m NGF minus median ground 44.5 m. The hall has two sloping roof planes and a low foyer across the north end. The small crest at the south end reaches 54.4 m NGF. The volume, eaves, edge strip, roof vents and glazing are simplified.",
+  "sections": [
+    {"outline":[[47.4604849,-0.5565871],[47.4608537,-0.5562387],[47.4608845,-0.5563146],[47.4609,-0.5563008],[47.4609993,-0.5565455],[47.4610235,-0.556524],[47.4610693,-0.5566368],[47.4610295,-0.5566721],[47.4610724,-0.5567779],[47.4610024,-0.5568546],[47.4609401,-0.5567198],[47.4606728,-0.5569951]],"top":3.49,"wall":"#d7cdb5","windows":"bands","roofColor":"#8c9497"},
+    {"outline":[[47.4606685,-0.5569888],[47.4604846,-0.5565858],[47.4608221,-0.5562707],[47.4609946,-0.5566666]],"top":8.95,"wall":"#bcb8ae","windows":"none","roof":"gable","roofHeight":5.22,"roofColor":"#687685"},
+    {"outline":[[47.4606096,-0.5567287],[47.4606267,-0.5567131],[47.4606439,-0.5567538],[47.4606269,-0.5567695]],"base":8.1,"top":9.9,"wall":"#8c9497","windows":"none","roofColor":"#c5cbca"},
+    {"outline":[[47.4606969,-0.556386],[47.4608092,-0.5562828],[47.4608204,-0.5563094],[47.4607081,-0.5564126]],"top":6.08,"wall":"#d7cdb5","windows":"bands","roofColor":"#8b9196"},
+    {"outline":[[47.4608551,-0.5563487],[47.4608719,-0.5563333],[47.4609936,-0.5566214],[47.4609768,-0.5566368]],"top":4.95,"wall":"#c5cbca","windows":"glass","roofColor":"#8c9497"}
+  ]
+}

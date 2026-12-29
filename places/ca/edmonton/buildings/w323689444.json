@@ -1,0 +1,110 @@
+{
+ "id": "w323689444",
+ "name": "Sun Life Place",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 105,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/323689444"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.542044,
+     -113.487451
+    ],
+    [
+     53.5423,
+     -113.487557
+    ],
+    [
+     53.542286,
+     -113.487633
+    ],
+    [
+     53.542345,
+     -113.487655
+    ],
+    [
+     53.542363,
+     -113.487701
+    ],
+    [
+     53.542376,
+     -113.487708
+    ],
+    [
+     53.5423,
+     -113.488237
+    ],
+    [
+     53.542035,
+     -113.488124
+    ],
+    [
+     53.542048,
+     -113.488003
+    ],
+    [
+     53.541976,
+     -113.487965
+    ]
+   ],
+   "top": 6,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.542044,
+     -113.488124
+    ],
+    [
+     53.542111,
+     -113.487595
+    ],
+    [
+     53.542358,
+     -113.487686
+    ],
+    [
+     53.542286,
+     -113.488215
+    ]
+   ],
+   "top": 101,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.542285,
+     -113.487654
+    ],
+    [
+     53.542229,
+     -113.488072
+    ],
+    [
+     53.542085,
+     -113.488017
+    ],
+    [
+     53.542142,
+     -113.487598
+    ]
+   ],
+   "base": 101,
+   "top": 105,
+   "windows": "none"
+  }
+ ]
+}

@@ -6,6 +6,7 @@ import { FACES, type Face, facesShader } from "./faces.ts";
 import { footing, type Ground } from "./hills.ts";
 import { player } from "./player.ts";
 import type { ShowName } from "./shows.ts";
+import type { Board, Front, hung } from "./boards.ts";
 
 type At = [lat: number, lon: number];
 /** The lights of a street that is famous after dark, from a place's `lights.json`. Heights are meters above the ground, and colors are what a camera sees at night. */
@@ -40,6 +41,9 @@ export type Lights = {
   mall?: { from: At; to: At; half: number; high: number; panel: number; left: string[]; right: string[]; };
   /** Fountains, lit from below. */
   jets?: { at: At; high: number }[];
+  /** Signs above each other on the walls of a narrow street, by day too, and its shop windows after dark. `boards.ts` draws them, and only a place that has some loads it. */
+  boards?: Board[];
+  fronts?: Front[];
 };
 
 const head = /* glsl */ `
@@ -232,7 +236,7 @@ const lakeFragment = /* glsl */ `
     else {
       float ripple = (soft2(vSpot.xz * vec2(0.5, 0.5) + uTime * 0.55) - 0.5) * 0.030 + (soft2(vSpot.xz * 1.9 - uTime * 0.9) - 0.5) * 0.012, x = (turn + ripple) * 46.0, streak = pow(soft2(vec2(x, 3.0)), 3.0), fine = pow(soft2(vec2(x * 3.1, 8.0)), 4.0);
       float low = clamp(1.0 - normalize(cameraPosition - vSpot).y, 0.0, 1.0);
-      c = (mix(vColor, vNext, smoothstep(0.35, 0.65, soft2(vec2(x * 0.45, 1.0)))) * streak * 0.62 + vec3(1.0, 0.85, 0.6) * fine * 0.34) * (0.35 + 0.65 * low) * (0.65 + 0.7 * soft2(vec2(x * 0.3, away * 0.16 - uTime * 0.5)));
+      c = (mix(vColor, vNext, smoothstep(0.35, 0.65, soft2(vec2(x * 0.45, 1.0)))) * streak * 0.62 + vec3(1.0, 0.85, 0.6) * fine * 0.34 * max(vColor.r, max(vColor.g, vColor.b))) * (0.35 + 0.65 * low) * (0.65 + 0.7 * soft2(vec2(x * 0.3, away * 0.16 - uTime * 0.5)));
     }
     gl_FragColor = vec4(c * uNight * reach(), 1.0);
   }
@@ -384,7 +388,7 @@ export function draped(tris: THREE.Vector2[][]) {
   return done;
 }
 
-export function neon(lights: Lights, center: At, ground: Ground, shared: Record<"uNight" | "uFar" | "uTime" | "uScale", THREE.IUniform<number>>, small: boolean, /** Where the place's files are. */ base = "", /** The map's streets, for the glitter, and the daylight, for what stands there by day too. */ city: { roads?: number[][]; sun?: Record<"uSun" | "uBeam" | "uShade", THREE.IUniform<THREE.Vector3 | THREE.Color>> } = {}, /** Builds a little at a time, and shows each part once the graphics chip is ready for it, so the page never stops. */ slowly = false, /** Asks for a new picture. A map that stands still draws one only when something changed. */ again: () => void = () => {}) {
+export function neon(lights: Lights, center: At, ground: Ground, shared: Record<"uNight" | "uFar" | "uTime" | "uScale", THREE.IUniform<number>>, small: boolean, /** Where the place's files are. */ base = "", /** The map's streets, for the glitter, and the daylight, for what stands there by day too. */ city: { roads?: number[][]; hung?: typeof hung; sun?: Record<"uSun" | "uBeam" | "uShade", THREE.IUniform<THREE.Vector3 | THREE.Color>> } = {}, /** Builds a little at a time, and shows each part once the graphics chip is ready for it, so the page never stops. */ slowly = false, /** Asks for a new picture. A map that stands still draws one only when something changed. */ again: () => void = () => {}) {
   const group = new THREE.Group(), always = new Set<THREE.Object3D>(), flat = flatten(center), to = (p: At) => { const [x, y] = flat(p); return new THREE.Vector2(x / 2, y / 2); };
   let near = false;
   const own: { dispose(): void }[] = [], level = { value: 1 }, halo = { value: 0.16 }, additive = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } as const;
@@ -415,8 +419,11 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
 
   const screenings = player(board, shared.uTime, again), shownOn: ReturnType<typeof screenings.add>[] = [];
   own.push(screenings);
+  const signs = city.hung?.(lights.boards ?? [], lights.fronts ?? [], { to, ground, rgb, head, place, daylight, own, small, layer });
   /** What shows by day too: the names, the round screens, the marquees and a covered street. */
   function* day() {
+  const hanging = signs?.day();
+  if (hanging) { always.add(hanging); yield; }
   for (const b of lights.balls ?? []) {
     const p = to(b.at), geometry = new THREE.SphereGeometry(b.radius, 64, 40), middle = new THREE.Vector3(p.x, under(p) + b.middle, -p.y), faces = (b.faces ?? []).slice(0, 12);
     geometry.translate(middle.x, middle.y, middle.z);
@@ -474,6 +481,7 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
   }
   /** Everything else, which waits until someone wants to see the night. */
   function* dark() {
+  if (signs) { signs.dark(); yield; }
   const wash = { position: [[], 3], aAt: [[], 2], aHigh: [[], 3], aColor: [[], 3] } as Record<string, [number[], number]>;
   for (const w of lights.washes ?? []) { yield;
     let ring = w.outline.map(to);

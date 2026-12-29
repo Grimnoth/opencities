@@ -1,0 +1,22 @@
+{
+  "id": "w968243478",
+  "name": "Bâtiment Sarthe",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 14.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/968243478",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 46.011 m NGF, median ground 32.036 m. A small offset core breaks the broad roof. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4444241,-0.5457242],[47.4444291,-0.5456843],[47.4444779,-0.5451527],[47.4443178,-0.5451005],[47.444268,-0.5456706]],"top":11.4,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4443522,-0.5454222],[47.4443611,-0.5454239],[47.4443641,-0.5453911],[47.4443909,-0.5453963],[47.4443965,-0.5453841],[47.4443894,-0.5453626],[47.4443537,-0.5453555],[47.4443501,-0.545395]],"base":11.4,"top":14.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

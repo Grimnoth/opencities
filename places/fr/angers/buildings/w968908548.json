@@ -1,0 +1,22 @@
+{
+  "id": "w968908548",
+  "name": "Bâtiment Layon",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 10.4,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/968908548",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 43.478 m NGF, median ground 33.071 m. A short diagonal enclosure sits near the middle of the roof. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4438568,-0.5428324],[47.4436355,-0.5433325],[47.4437672,-0.5434599],[47.4439885,-0.5429598]],"top":7.6,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4438037,-0.5431463],[47.443825,-0.5431589],[47.4438584,-0.5431198],[47.4438408,-0.5430869],[47.4438271,-0.5431055],[47.4438085,-0.5431113],[47.4438048,-0.5431316]],"base":7.6,"top":10.4,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

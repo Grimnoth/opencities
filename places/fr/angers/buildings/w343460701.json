@@ -1,0 +1,26 @@
+{
+  "id": "w343460701",
+  "name": "Bâtiment J",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 9.8,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/343460701",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 43.5 m NGF. Roof levels at 8.1, 8.9, 9.8 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4814329,-0.5999393],[47.4813042,-0.600004],[47.4812216,-0.5996433],[47.4812706,-0.5996391],[47.4812609,-0.5995985],[47.4813331,-0.5995931],[47.4813416,-0.599634],[47.4813623,-0.5996326],[47.4813722,-0.5996756],[47.4813882,-0.5996676],[47.4813935,-0.5996973],[47.4813926,-0.5997311],[47.4813858,-0.5997345]],"top":8.1,"wall":"#ddd5c5","windows":"bands","roofColor":"#858990"},
+    {"outline":[[47.481371,-0.5999564],[47.4813692,-0.5999476],[47.4813322,-0.5999759],[47.4813349,-0.5999886],[47.4813826,-0.5999646],[47.48138,-0.5999519]],"top":8.9,"base":8.1,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4812853,-0.5997007],[47.4812906,-0.5997261],[47.4813293,-0.5997087],[47.4813241,-0.5996833],[47.4812913,-0.5996841]],"top":8.9,"base":8.1,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4813921,-0.5997145],[47.4813686,-0.5997396],[47.4813568,-0.5996824],[47.4813323,-0.5997004],[47.4813402,-0.5997385],[47.4813488,-0.5997346],[47.4813527,-0.5997537],[47.4813312,-0.5997634],[47.4813351,-0.5997824],[47.4813827,-0.5997623],[47.4813857,-0.5997755],[47.4813941,-0.5997705],[47.4813858,-0.5997345],[47.4813926,-0.5997311]],"top":8.9,"base":8.1,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4812916,-0.5997129],[47.4813188,-0.5997081],[47.4813194,-0.5996882],[47.481297,-0.5996867]],"base":8.9,"top":9.8,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4813499,-0.5997235],[47.4813632,-0.599731],[47.4813597,-0.5996976],[47.4813417,-0.5996964],[47.4813411,-0.5997163]],"base":8.9,"top":9.8,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

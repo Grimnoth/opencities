@@ -34,5 +34,8 @@ export async function readStreets(folder, { center, reach, access }, read = (q) 
     // The longer private roads of a place that asks for them, such as those of a port or a hospital.
     found = access ? [...streets, ...asAccess(await ask('way["highway"="service"][!"service"][!"tunnel"]'), streets)] : streets;
   }
+  // A walking street that `street.json` paves is no street for cars, also among ways that were read before. It stays in the list as `walked`, so the roads that cross it keep their heights. Any other city keeps its list as it is.
+  const { pavesWalks, pavedWalkIn } = await import("./records.mjs");
+  if (pavesWalks(center)) { const walked = pavedWalkIn(center, known, p), { asWalked } = await import("./paved.mjs"); found = found.map((w) => (walked(w) ? asWalked(w) : w)); }
   return { p, known, models, ask, found };
 }

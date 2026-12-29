@@ -1,0 +1,24 @@
+{
+  "id": "w126915366",
+  "name": "Cathédrale Saint-Maurice",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 76.4,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126915366",
+    "https://www.openstreetmap.org/way/1497869722",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://www.angers.fr/ressources_opendata/merimee/IA49000779.html",
+    "https://www.destination-angers.com/tourisme/inspirations/patrimoine-culture/cathedrale-saint-maurice-angers-portail-polychrome-galerie-kengo-kuma/",
+    "https://commons.wikimedia.org/wiki/File:Saint-Maurice_cathedral,_west_facade._Angers,_France.jpg",
+    "https://commons.wikimedia.org/wiki/File:Angers_(49)_Cath%C3%A9drale_Saint-Maurice_-_Ext%C3%A9rieur_-_Massif_occidental_-_04.jpg",
+    "https://commons.wikimedia.org/wiki/File:FrancePaysDeLoireAngersCathedraleStMauriceChevet.jpg"
+  ],
+  "notes": "IGN LiDAR HD at 50 cm gives the north spire 120.30 m above sea level over ground at 43.92 m. The south spire measures 75.4 m and the lantern 59.4 m above local ground. The scan shows a temporary cover on the nave, so its pitch follows the transept. Windows, tracery, small roofs and colours are estimated. The modern shelter uses only a simple envelope. See SOURCES.md."
+}

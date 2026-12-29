@@ -142,22 +142,35 @@ export function bringIn({ openingReach = Infinity, firstDraw, onCovered, focusFi
     const own = await load(`${spot.key}-small`).catch(() => null);
     if (own) for (const step of small!(rows, own)) { if (over()) return; step(); await breathe(6); }
   };
+  /** Builds whichever of these has arrived, nearest first, instead of waiting for one that is still on its way. */
+  const asTheyArrive = async (list: (readonly [number, Spot])[]) => {
+    const left = new Set(list), here = new Set<Spot>();
+    let arrived = () => {};
+    for (const [, s] of list) void coming.get(s)!.then(() => { here.add(s); arrived(); });
+    while (left.size && !over()) {
+      const s = [...left].find(([, spot]) => here.has(spot));
+      if (!s) { await new Promise<void>((r) => { arrived = r; }); continue; }
+      left.delete(s);
+      await one(s);
+    }
+  };
   const pending: (readonly [number, Spot])[] = [];
   let covered = false;
   const open = async () => {
     const seen = next().filter(([turn]) => turn < 0);
     fetchAhead(seen, seen.length);
     for (const step of first) { if (over()) return; step(); await breathe(30); }
+    const now: typeof seen = [];
     for (const [i,s] of seen.entries()) {
-      if (over()) return;
       const b=s[1].box;
       if (focusFirst && i>=4 && (focusFirst[0]<b[0]/2-210 || focusFirst[0]>b[2]/2+210 || focusFirst[1]<-b[3]/2-210 || focusFirst[1]>-b[1]/2+210)) {
         // A tile intersecting the opening range counts even when its centre lies beyond it.
         if (s[0]+1e6 <= openingReach + Math.hypot(b[2]-b[0], b[3]-b[1])/4) pending.push(s);
         continue;
       }
-      await one(s);
+      now.push(s);
     }
+    await asTheyArrive(now);
   };
   // Closing a hidden viewer may prevent its first animation frame altogether.
   let cancelDraw: (() => void) | undefined;
@@ -168,10 +181,8 @@ export function bringIn({ openingReach = Infinity, firstDraw, onCovered, focusFi
     if (over()) return missed;
     opened = true;
     // Finish initial visible blocks before fetching window panes.
-    for (const item of pending) {
-      if (over()) return missed;
-      await one(item);
-    }
+    await asTheyArrive(pending);
+    if (over()) return missed;
     covered = !over() && !missed.length;
     if (covered) onCovered?.();
     while ((late.length || waiting.size) && !over()) {

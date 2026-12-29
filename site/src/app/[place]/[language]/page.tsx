@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Map from "../../page";
+import { MapPage } from "@/components/map";
 import Passport from "../../passport/page";
 import { type Language, OTHERS, PAGES, pathOf } from "@/lib/language";
 import { metaIn } from "@/lib/meta";
@@ -15,4 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return p ? metaIn(language as Language, pathOf(p.id), p) : metaIn(place as Language, `/${language}`);
 }
 /** The passport stands on its own. The other pages open beside the map. */
-export default async function Page({ params }: Props) { return (await params).language === "passport" ? <Passport /> : <Map />; }
+export default async function Page({ params }: Props) {
+  const { place, language } = await params;
+  return language === "passport" ? <Passport /> : <MapPage id={(await allPlaces()).find((p) => pathOf(p.id) === `/${place}`)?.id} away={language === "explore" || language === "contribute"} />;
+}

@@ -1,0 +1,23 @@
+{
+  "id": "w633889430",
+  "name": "Maison médicale des spécialistes",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 12.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/633889430",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 49.001 m NGF, median ground 37.023 m. A lower entrance bay occupies one end. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4563944,-0.5123462],[47.4564878,-0.5122892],[47.4564484,-0.512141],[47.4564656,-0.5121316],[47.4564307,-0.5120035],[47.4563477,-0.5120619],[47.4563219,-0.512084]],"top":7.3,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4564305,-0.5120036],[47.4563477,-0.5120619],[47.4563219,-0.512084],[47.4563808,-0.512297],[47.4564748,-0.5122403],[47.4564484,-0.512141],[47.4564656,-0.5121316],[47.4564406,-0.51204]],"base":7.3,"top":10.9,"wall":"#ece5d7","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4564197,-0.5122448],[47.4564273,-0.5122546],[47.4564356,-0.5122496],[47.4564322,-0.5122373],[47.4564105,-0.5122289],[47.4564021,-0.512234],[47.4564014,-0.5122488]],"base":10.9,"top":12.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

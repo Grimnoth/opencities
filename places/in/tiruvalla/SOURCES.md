@@ -58,5 +58,5 @@ The models in `site/scripts/art/tiruvalla.mjs` are original shapes (MIT). These 
 
 These are plain on purpose. Photos are welcome.
 
-- **Sreevallabha Temple**: the round sanctum, the hall and small shrines around it and the halls in the yard are plain blocks on their outlines. Three sides of the long wall are plain, with an opening in the west, where the map has a path.
+- **Sreevallabha Temple**: the round sanctum, the hall and small shrines around it and the halls in the yard are plain blocks on their outlines. Three sides of the long wall are plain, with an opening in the west, where the map has a path. The small building in the north wall and the one in the south wall are plain blocks on their Google Open Buildings outlines.
 - **Kaviyoor Mahadeva Temple**: the sanctum has no outline and no photo, so it is left out. Two halls in the south and a small one in the north are plain blocks.

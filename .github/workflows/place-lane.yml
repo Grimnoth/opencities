@@ -1,0 +1,38 @@
+name: Place lane (trial)
+# Says, for each open pull request about one place, whether it matches the trial rules for merging without a person, and every reason it doesn't. A trial: it merges nothing, sets no status or label and writes no comment, only this job's summary. See site/scripts/place-lane.mjs.
+# It runs only the code on main. A pull request's files are fetched as data and read with git, never checked out or run, and the job has no secrets and no write permission.
+on:
+  schedule:
+    - cron: "37 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: place-lane
+jobs:
+  look:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      pull-requests: read
+      checks: read
+      actions: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            site/src/lib
+            site/src/i18n
+            packages/opencities/src/engine
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/scripts/place-lane.mjs --open
+        env:
+          GH_TOKEN: ${{ github.token }}

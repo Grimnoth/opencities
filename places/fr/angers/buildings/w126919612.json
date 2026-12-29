@@ -1,0 +1,22 @@
+{
+  "id": "w126919612",
+  "name": "Athéna",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 43.6,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126919612",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 72.197 m NGF, median ground 28.547 m. A compact enclosure breaks the flat roof of this tower. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.448079,-0.558845],[47.44797,-0.558835],[47.447969,-0.558819],[47.447919,-0.558814],[47.447922,-0.558724],[47.447935,-0.558724],[47.44794,-0.558579],[47.44792,-0.558576],[47.447923,-0.558497],[47.447985,-0.558503],[47.447986,-0.55847],[47.448092,-0.558479],[47.448091,-0.558531],[47.448193,-0.558539],[47.448183,-0.558793],[47.448081,-0.558784]],"top":40.8,"wall":"#ece5d7","windows":"separate","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4479985,-0.5586456],[47.4480569,-0.5586504],[47.4480594,-0.5585842],[47.448001,-0.5585794]],"base":40.8,"top":43.6,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

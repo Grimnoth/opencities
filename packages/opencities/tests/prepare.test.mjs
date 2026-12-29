@@ -20,3 +20,30 @@ test("it never waits forever, nor for a chip that is gone", async () => {
   assert.ok(!lost.calls.includes("ask"));
   await caughtUp(chip(0, { fence: null }));
 });
+
+test("street preparation lets the browser finish the frame before continuing", async (t) => {
+  const { streetFrame } = await import("../src/engine/prepare.ts");
+  let frame, continued = false;
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const done = streetFrame((draw) => { frame = draw; return 1; }, () => assert.fail("frame already ran")).then(() => { continued = true; });
+  t.mock.timers.tick(1);
+  await Promise.resolve();
+  assert.equal(continued, false);
+  frame(0);
+  await Promise.resolve();
+  assert.equal(continued, false);
+  t.mock.timers.tick(1);
+  await done;
+  t.mock.timers.tick(1000);
+  assert.equal(continued, true);
+});
+
+test("street preparation releases a frame that never arrives in a hidden tab", async (t) => {
+  const { streetFrame } = await import("../src/engine/prepare.ts");
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const cancelled = [];
+  const done = streetFrame(() => 42, (id) => cancelled.push(id));
+  t.mock.timers.tick(100);
+  await done;
+  assert.deepEqual(cancelled, [42]);
+});

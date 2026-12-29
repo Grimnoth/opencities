@@ -31,3 +31,15 @@ export async function caughtUp(gl: WebGL2RenderingContext, most = 1500) {
   while (!gl.isContextLost() && gl.getSyncParameter(fence, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - since < most);
   gl.deleteSync(fence);
 }
+
+/** A scheduler yield can run the next task before the browser draws. Leave the
+ * frame callback itself short, and don't wait indefinitely in a hidden tab. */
+export function streetFrame(frame = requestAnimationFrame, cancel = cancelAnimationFrame) {
+  return new Promise<void>((resolve) => {
+    const id = frame(() => {
+      clearTimeout(timeout);
+      setTimeout(resolve, 0);
+    });
+    const timeout = setTimeout(() => { cancel(id); resolve(); }, 50);
+  });
+}

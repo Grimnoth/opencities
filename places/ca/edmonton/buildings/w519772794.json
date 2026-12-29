@@ -1,0 +1,87 @@
+{
+ "id": "w519772794",
+ "name": "Windsor Park Plaza",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 79,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/519772794"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.518355,
+     -113.518484
+    ],
+    [
+     53.518355,
+     -113.518152
+    ],
+    [
+     53.518876,
+     -113.518159
+    ],
+    [
+     53.518881,
+     -113.518484
+    ]
+   ],
+   "top": 73,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.51871,
+     -113.518378
+    ],
+    [
+     53.518522,
+     -113.518378
+    ],
+    [
+     53.518522,
+     -113.518257
+    ],
+    [
+     53.51871,
+     -113.518257
+    ]
+   ],
+   "base": 73,
+   "top": 76.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.51871,
+     -113.518363
+    ],
+    [
+     53.51862,
+     -113.518363
+    ],
+    [
+     53.51862,
+     -113.518257
+    ],
+    [
+     53.51871,
+     -113.518257
+    ]
+   ],
+   "base": 75.4,
+   "top": 79,
+   "windows": "none"
+  }
+ ]
+}

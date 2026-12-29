@@ -47,3 +47,20 @@ same files every time.
 - The world terrain put Cheonggye Plaza on a false hill: the surface dropped over 20 m in 80 m near 37.56922, 126.97885. GEDTM30 with road settling brings the difference below 2 m. Check this again if a rebuild falls back to the coarse heights.
 - Samil-daero runs at grade beneath Nakwon Arcade. The map labels those carriageways as tunnels. Keep the raised model open, replace both overlapping blocks and include the surface roads on a road refresh too.
 - Tapgol Park is relation 11504980. Anchor the whole park at 37.571206, 126.988295, not the pavilion center. Fit the park to local ground at each vertex before importing: a flat version floats at the west wall and sinks at the east. Keep `open` and `hollow` on the model, and `open` on Nakwon. Regenerate the scene after changing these flags, since the importer copies them into the scene.
+
+## The lights of the Avenue of Youth
+
+```sh
+node --experimental-strip-types site/scripts/art/seoul-lights.mjs
+```
+
+It writes `lights.json`, and the `notes` in that file say what comes from the map,
+what from photos and what is estimated. Run it again after the buildings or the
+roads change. It asks OpenStreetMap once and keeps the answers in `.cache/`, so
+delete `.cache/avenue-of-youth.json` and `.cache/seoul-floors.json` to read the map again.
+
+- To put a name on a sign, add the business to OpenStreetMap with its `level`, and its `addr:floor` too, because `level` 1 alone is left out. To take one down, correct it there. Never write a name into the script.
+- Names hang only in the two neighborhoods in `VERTICALS`, the Avenue of Youth and Myeong-dong. Both are known for signs on every floor, and a photo shows it. To add another, add its box and an openly licensed photo.
+- A business that the map has twice within 60 m gets no second sign, also when the other one is at street level.
+- No business on the avenue itself has a floor on the map, so its boards carry no writing yet. One in a lane east of it does, and it has its name.
+- The roof over the middle of the avenue, its stalls and the signs on the pavement aren't on the map, so they are left out.

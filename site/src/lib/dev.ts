@@ -1,0 +1,44 @@
+import { unstable_cache } from "next/cache";
+import { github, graph } from "./github.ts";
+import { coverageOf, gainHighlights, placeHighlights, realismOf, speedOf, WINDOWS, type Gain, type Merged, type Million, type Place, type Region, type Snapshot, type Timing } from "./dashboard.ts";
+import { built, readPulse } from "./metrics.ts";
+import million from "../data/million.json";
+import realism from "../data/realism.json";
+import timings from "../data/timings.json";
+import type { Listed } from "./brand.ts";
+import { allPlaces } from "./places.ts";
+import { readQueue } from "./queue.ts";
+
+// What /dev/queue and /dev/metrics show, read on the server and shared by every visitor for a while, so GitHub is asked once per while however many people look.
+// A failed answer isn't kept, so the next visit asks again. Neither page starts a build of the site.
+// Visitors who come while a server is already asking wait for that answer instead of asking again.
+
+/** One question at a time from this server: everyone who asks while it runs shares its answer. */
+function once<T>(read: () => Promise<T>): () => Promise<T> {
+  let running: Promise<T> | null = null;
+  return () => (running ??= read().finally(() => { running = null; }));
+}
+
+/** The queue, kept for 5 minutes. About 5 questions to GitHub's GraphQL, at most 16. Needs GITHUB_TOKEN, as GraphQL does. */
+export const queue = unstable_cache(once(async () => {
+  const places = await allPlaces(), ids = new Set(places.map((p) => p.id));
+  return readQueue(graph, (id) => ids.has(id), new Date(), places);
+}), ["dev-queue"], { revalidate: 300 });
+
+/** The pulse, kept for an hour. About 3 to 5 questions to GitHub's REST answers, at most 14, and it works without a token. */
+export const pulse = unstable_cache(once(() => readPulse(<T,>(path: string) => github<T>(path, { cache: "no-store" })).then((p) => ({ at: new Date().toISOString(), ...p }))), ["dev-pulse"], { revalidate: 3600 });
+
+/**
+ * The three numbers at the top, from the files of this build and the snapshots in src/data, and the highlights of every window, so switching windows asks for nothing new.
+ * Kept for an hour, only so the windows move on with the clock. No question to GitHub.
+ */
+export const dashboard = unstable_cache(async () => {
+  const now = new Date(), [places, regions, merged] = await Promise.all([built("index.json") as Promise<Place[]>, built("regions.json") as Promise<Region[]>, (built("merged.json") as Promise<Merged[]>).catch(() => [] as Merged[])]);
+  const cities = million.cities as Million[], gains = realism.gains as Gain[];
+  return {
+    at: now.toISOString(), coverage: coverageOf(places, regions, cities, merged, now), speed: speedOf(timings.timings as Timing[]), realism: realismOf(realism.snapshots as Snapshot[]), all: places.length,
+    places: Object.fromEntries(WINDOWS.map((w) => [w, placeHighlights(places, regions, cities, merged, w, now)])), gains: Object.fromEntries(WINDOWS.map((w) => [w, gainHighlights(gains, w, now)])),
+    // Enough of each place to name it in any language, never with its country.
+    slugs: Object.fromEntries((places as (Place & Pick<Listed, "names">)[]).map((p) => [p.id, { id: p.id, slug: p.id.split("/")[1], name: p.name, region: p.region, country: p.country, kind: p.kind, center: p.center, buildings: p.buildings, edits: 0, names: p.names } as Listed & { slug: string }])),
+  };
+}, ["dev-dashboard"], { revalidate: 3600 });

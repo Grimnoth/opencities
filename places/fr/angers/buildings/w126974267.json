@@ -1,0 +1,13 @@
+{
+  "id": "w126974267",
+  "name": "Maison d’Adam",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 19.8,
+      "source": "https://geoservices.ign.fr/bdtopo",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "IGN BD TOPO, BATIMENT0000000313196332. Highest roof altitude 61.3 m minus lowest ground altitude 41.5 m. The 14.6 m height in the same record stops at the gutter. Gable shapes and colours follow photographs after restoration. See SOURCES.md."
+}

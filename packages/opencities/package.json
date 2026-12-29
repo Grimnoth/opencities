@@ -6,7 +6,7 @@
   "license": "MIT",
   "type": "module",
   "bin": { "opencities": "bin/opencities.mjs" },
-  "exports": { "./engine": "./src/engine/index.ts", "./kit": "./src/engine/explore/kit.ts", "./hours": "./src/engine/explore/hours.ts", "./road-facts": "./src/engine/road-facts.ts", "./season": "./src/engine/season.ts", "./world": "./src/engine/world.ts" },
+  "exports": { "./engine": "./src/engine/index.ts", "./kit": "./src/engine/explore/kit.ts", "./opening": "./src/engine/opening.ts", "./hours": "./src/engine/explore/hours.ts", "./road-facts": "./src/engine/road-facts.ts", "./season": "./src/engine/season.ts", "./world": "./src/engine/world.ts" },
   "files": ["bin", "src"],
   "engines": { "node": ">=22" },
   "scripts": { "build": "node npm/build.mjs", "test": "node --test tests/*.test.mjs" },

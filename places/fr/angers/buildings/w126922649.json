@@ -1,0 +1,13 @@
+{
+  "id": "w126922649",
+  "name": "Grand Théâtre",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 31.2,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "IGN LiDAR HD at 50 cm resolution (Lambert-93 box 432452,6713795,432552,6713895). The tip of the lantern over the auditorium reaches 69.44 m above sea level, 31.2 m above the square at the central doors. The map gives 30 m. See SOURCES.md."
+}

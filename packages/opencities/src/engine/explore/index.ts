@@ -29,14 +29,15 @@ import { type BoxFile, postboxesOf } from "./postboxes.ts";
 import { postsOf } from "./posts.ts";
 import { FLYING, heldFor, ON_FOOT, rushOf, gearOf } from "./rush.ts";
 import { roadsOf } from "./roads.ts";
-import { type ShopFile, shopsOf } from "./shops.ts";
+import { type ShopFile, shopsOf, shopStreets } from "./shops.ts";
 import type { Look } from "../shaders.ts";
 import { thingsOf } from "./things.ts";
 import { streetNear } from "./street-near.ts";
 import type { Furniture, streetFurniture } from "./street-furniture.ts";
 import type { SignFile, streetSigns } from "./street-signs.ts";
 import { leavesOf } from "./leaves.ts";
-import { mappedSidewalk, streetsOf } from "./streets.ts";
+import { streetFrame } from "../prepare.ts";
+import { armsOf, mappedSidewalk, streetsOf } from "./streets.ts";
 import { takesTrim, trimOf } from "./trim.ts";
 import { PACE, type Roam, strideOf } from "./headset.ts";
 import { backOf, EYES, pulled, type Spin, spinFrom, tilted, turned, type View } from "./views.ts";
@@ -76,8 +77,13 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
   const avatar = await loadAvatar(folder, name, renderer, city.light);
   if (cancelled()) { avatar.dispose(); return null; }
   const ground = pavedOn(city.ground, floors), walls = worldOf(solids, ground, decks, roofsNear(street ? [] : city.pieces()), tunnels, pits, deckPaths, () => city.rails()?.footing ?? null);
-  const pauseEntry=async()=>{await ((globalThis as typeof globalThis & {scheduler?:{yield?:()=>Promise<void>}}).scheduler?.yield?.() ?? new Promise<void>(r=>setTimeout(r,0)));if(cancelled()){avatar.dispose();return true}return false}
-  if(await pauseEntry())return null
+  const pauseEntry = async () => {
+    await streetFrame();
+    if (!cancelled()) return false;
+    avatar.dispose();
+    return true;
+  };
+  if (await pauseEntry()) return null;
   const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);
   /** Buildings, and also trees, posts and cars. */
   let paving: ReturnType<typeof streetsOf> | undefined;
@@ -87,7 +93,11 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
       return paving ? paving.floor(x, base, z) : base;
     },
     push(p: { x: number; y: number; z: number }, radius: number, tall: number) { const a = things.push(p, radius, tall), b = walls.push(p, radius, tall); return a || b; } };
-  if(await pauseEntry())return null
+  if (await pauseEntry()) return null;
+  // Prepare traffic and sidewalk crossings before adding anything to the scene.
+  const met = net.crossings(net.pieces), long = new Map(net.pieces.map((p) => [p.road, p.from + p.long]));
+  const arms = armsOf(roads);
+  if (await pauseEntry()) return null;
   const at = new THREE.Vector3(start.x, 0, start.z), held = new Set<string>(), eye = new THREE.Vector3(), aim = new THREE.Vector3(), ray = new THREE.Ray();
   let yaw = start.facing, pitch = 0.12, turn = 0, away = 4.6, rising = 0, air = false, soaring = false, above = 0, close = 0, jumps = 0, from = 0, speed = 1, sideways = 0, forward = 0;
   /** `pack` is on from the first jump, or from when someone asks to hover, until they land or turn it off. `carry` is on while they have flying gear with them, on the ground too. */
@@ -110,7 +120,6 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
   /** Circling is for pictures, so nobody moves. Someone on another's ride still goes where it goes. */
   const still = () => view === "orbit";
   /** The light on everybody, what this person says, and the other people here, once there are any. */
-  const lamp = lampOf(city.light), bubble = bubbleOf(), label = labelOf(), head = new THREE.Vector3();
   let others: ReturnType<typeof othersOf> | null = null, named = true;
   let drive = driveOf(world);
   const say = () => tell({ driving, hovering: pack, skiing: Boolean(skis), high, diving });
@@ -296,15 +305,16 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
     if (start.high !== undefined && start.high - at.y > 2) aloft(start.high, start.facing, true);
     else { yaw = start.facing; turn = yaw + Math.PI; drive.set(0, turn); }
   } else if (start.high !== undefined) aloft(start.high, start.facing);
+  if (await pauseEntry()) return null;
+  const lamp = lampOf(city.light), bubble = bubbleOf(), label = labelOf(), head = new THREE.Vector3();
   avatar.group.position.copy(at);
   addTraveler(city.scene, avatar.group, avatar.jets, lamp.group, bubble.sprite, label.sprite);
-  const streets = streetsOf(city.scene, roads, green, city.ground, city.skin, city.country, pits), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(city.scene, net, walls, surface, city.spots, city.dim, left, things.stand, city.country);
+  const streets = streetsOf(city.scene, roads, green, city.ground, city.skin, city.country, pits, arms), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(city.scene, net, walls, surface, city.spots, city.dim, left, things.stand, city.country);
   const fronts = frontages(city.scene, walls, city.district, city.light.uNight, things, net, streets, city.look, (id) => takesShops(id, useOf(id), landmarks));
   paving = streets;
   if (sides) void sides.then(() => { if (!closed() && sidewalk) streets.sidewalks(sidewalk); });
   const leaves = leavesOf(city, renderer), who: Body[] = [];
   // Traffic follows the same lights that people see.
-  const met = net.crossings(net.pieces), long = new Map(net.pieces.map((p) => [p.road, p.from + p.long]));
   city.obey({ stops: streetsNow.map((_, i) => (met.has(i) && !city.country ? stopsOf(met.get(i)!, long.get(i)!) : [])), round: posts.round, who });
   const trim = trimOf(city.scene, walls, net, city.look, surface, city.closeUp.small);
   let shops: ReturnType<typeof shopsOf> | null = null, plates: ReturnType<typeof platesOf> | null = null, lens: THREE.PerspectiveCamera | null = null;
@@ -331,7 +341,8 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
       if (style.post) posts.named(plates.posts);
     }
     if (!f) return;
-    shops = shopsOf(city.scene, walls, net, f, spot, surface, city.closeUp.small, plates?.around);
+    // Where a place paves its walking streets, they are no streets for cars, and shops face them all the same. `setts` says that it does. Any other place keeps its streets as they are.
+    shops = shopsOf(city.scene, walls, f.paths?.setts ? shopStreets(streetsNow, f.paths) : net, f, spot, surface, city.closeUp.small, plates?.around, city.upstairs);
     if (f.paths) {
       streets.paths(f.paths);
       const net = roadsOf([...f.paths.walk, ...f.paths.cycles, ...f.paths.blue]);

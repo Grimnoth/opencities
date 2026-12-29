@@ -1,0 +1,11 @@
+{
+ "$about": "How fast places open on a real graphics card, measured with `npm run speed`. Each line is one measurement; a newer one is added, never written over an older one. `open` and `freeze` are milliseconds, medians of `runs` runs.",
+ "timings": [
+  { "place": "pl/warsaw", "metric": "open", "value": 1012, "machine": "Mac mini (M4)", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9 },
+  { "place": "pl/warsaw", "metric": "freeze", "value": 107, "machine": "Mac mini (M4)", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9 },
+  { "place": "fr/paris", "metric": "open", "value": 605, "machine": "Mac mini (M4)", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9 },
+  { "place": "fr/paris", "metric": "freeze", "value": 79, "machine": "Mac mini (M4)", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9 },
+  { "place": "gb/london", "metric": "open", "value": 757, "machine": "Mac mini (M4)", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9 },
+  { "place": "gb/london", "metric": "freeze", "value": 84, "machine": "Mac mini (M4)", "date": "2026-12-29", "commit": "399c4517769712bb6d0a40ba4217f31c9311ebd1", "runs": 9 }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "w126922719",
+  "name": "ECHO - Dialyse",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 12.4,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126922719",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 27.8 m NGF. Roof levels at 11.3, 12.4 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.484999,-0.553229],[47.485081,-0.553423],[47.485103,-0.553443],[47.485106,-0.553435],[47.485134,-0.553461],[47.48513,-0.55347],[47.485149,-0.553487],[47.485136,-0.553498],[47.485148,-0.55353],[47.485156,-0.553524],[47.485236,-0.553672],[47.485244,-0.553666],[47.485263,-0.553702],[47.485213,-0.553743],[47.485203,-0.553715],[47.485183,-0.55373],[47.48518,-0.553722],[47.485098,-0.553786],[47.485037,-0.553619],[47.485045,-0.553613],[47.484926,-0.553288]],"top":11.3,"wall":"#e4dfd4","windows":"bands","roofColor":"#92989a"},
+    {"outline":[[47.4850977,-0.5536201],[47.4851177,-0.5536565],[47.4851293,-0.5536463],[47.4851131,-0.5536064]],"top":12.4,"base":11.3,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4850577,-0.553431],[47.4850345,-0.5534514],[47.4850461,-0.5534799],[47.4850692,-0.5534594]],"top":12.4,"base":11.3,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4850659,-0.5533983],[47.4850388,-0.5533231],[47.485031,-0.5533299],[47.485036,-0.5533417],[47.4850138,-0.5533614],[47.4850369,-0.5534184],[47.4850539,-0.5533957],[47.4850456,-0.5533643],[47.4850621,-0.5534034]],"top":12.4,"base":11.3,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"},
+    {"outline":[[47.4851718,-0.5536088],[47.4851556,-0.5535689],[47.485144,-0.5535792],[47.4851632,-0.5536396],[47.4851949,-0.5536271],[47.4851857,-0.5536043]],"top":12.4,"base":11.3,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

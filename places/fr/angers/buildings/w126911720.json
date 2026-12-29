@@ -1,0 +1,28 @@
+{
+  "id": "w126911720",
+  "name": "Maison Bleue",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 34.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126911720",
+    "https://pop.culture.gouv.fr/notice/merimee/PA49000016",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://www.angers.fr/fileadmin/user_upload/plaquette_odorico.pdf#page=2",
+    "https://www.angers.fr/vivre-a-angers/culture/patrimoine/angers-patrimoine/ressources/fiches-patrimoine/laissez-vous-conter-la-maison-bleue/index.html"
+  ],
+  "notes": "The main block follows the OpenStreetMap footprint. The three upper floors step back from rue d’Alsace. Their setbacks, intermediate levels and plain colours are estimates. IGN LiDAR HD surface and ground grids at 50 cm resolution give a main roof around 27.1 m and a peak of 79.504 m NGF above median ground at 45.425 m. One plain rooftop block marks the peak.",
+  "sections": [
+    {"outline":[[47.469937,-0.549393],[47.469828,-0.549548],[47.4696943,-0.5493381],[47.469605,-0.549198],[47.469606,-0.5491742],[47.469609,-0.549146],[47.4696542,-0.5490849],[47.469703,-0.549019],[47.469823,-0.549213],[47.469821,-0.549215],[47.469872,-0.549295],[47.469877,-0.54929],[47.469918,-0.54935],[47.469913,-0.549357]],"top":18,"wall":"#c8bda2","windows":"separate","roofColor":"#928d81"},
+    {"outline":[[47.469937,-0.549393],[47.4698326,-0.54954146],[47.46960554,-0.54918509],[47.469606,-0.5491742],[47.469609,-0.549146],[47.4696542,-0.5490849],[47.469703,-0.549019],[47.469823,-0.549213],[47.469821,-0.549215],[47.469872,-0.549295],[47.469877,-0.54929],[47.469918,-0.54935],[47.469913,-0.549357]],"base":18,"top":21.1,"wall":"#7399ae","windows":"separate","roofColor":"#868987"},
+    {"outline":[[47.469937,-0.549393],[47.46983739,-0.54953465],[47.46960625,-0.54917187],[47.469609,-0.549146],[47.4696542,-0.5490849],[47.469703,-0.549019],[47.469823,-0.549213],[47.469821,-0.549215],[47.469872,-0.549295],[47.469877,-0.54929],[47.469918,-0.54935],[47.469913,-0.549357]],"base":21.1,"top":24.1,"wall":"#7399ae","windows":"separate","roofColor":"#868987"},
+    {"outline":[[47.469937,-0.549393],[47.46984218,-0.54952783],[47.46960756,-0.54915958],[47.469609,-0.549146],[47.4696542,-0.5490849],[47.469703,-0.549019],[47.469823,-0.549213],[47.469821,-0.549215],[47.469872,-0.549295],[47.469877,-0.54929],[47.469918,-0.54935],[47.469913,-0.549357]],"base":24.1,"top":27.1,"wall":"#7399ae","windows":"separate","roofColor":"#868987"},
+    {"outline":[[47.4697573,-0.5491784],[47.4697354,-0.5492089],[47.4697223,-0.5491882],[47.4697442,-0.5491577]],"base":27.1,"top":34.1,"wall":"#b3afa5","windows":"none","roofColor":"#84817c"}
+  ]
+}

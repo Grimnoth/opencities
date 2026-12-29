@@ -26,9 +26,9 @@ export function greenFrom(photo, size, channels, half) {
 /** Whether a tree stands at a spot. `share` is how close trees are next to those in a park. */
 export const treesFrom = (green) => (q, share = 1) => chance(q) < Math.min(1, Math.max(0, (green(...q) - BARE) / (LEAFY - BARE))) * share;
 
-/** Farmland cut into typical plots with a low bank between them, as `[shade, ...corners]`. The shade is how green the satellite saw the plot: 0 is bare soil, 1 young or thin, 2 lush. Where one plot ends and the next begins is a guess. */
-export function plotsFrom(green, farmed, half) {
-  const LONG = 90, WIDE = 44, BANK = 3, TURN = 0.35, c = Math.cos(TURN), s = Math.sin(TURN), n = Math.ceil((half * 3) / WIDE), plots = [];
+/** Farmland cut into typical plots with a low bank between them, as `[shade, ...corners]`. The shade is how green the satellite saw the plot: 0 is bare soil, 1 young or thin, 2 lush. Where one plot ends and the next begins is a guess. The last argument is a plot's length and width, in half meters. */
+export function plotsFrom(green, farmed, half, [LONG, WIDE] = [90, 44]) {
+  const BANK = 3, TURN = 0.35, c = Math.cos(TURN), s = Math.sin(TURN), n = Math.ceil((half * 3) / WIDE), plots = [];
   for (let i = -Math.ceil((half * 3) / LONG); i * LONG < half * 3; i++) for (let j = -n; j < n; j++) {
     // Each column starts elsewhere, so the banks don't run across the whole country.
     const x = i * LONG, y = j * WIDE + chance([i, 7]) * WIDE, at = ([u, v]) => [Math.round((x + u) * c - (y + v) * s), Math.round((x + u) * s + (y + v) * c)];
@@ -40,9 +40,9 @@ export function plotsFrom(green, farmed, half) {
   return plots;
 }
 
-/** Outlines of the green ground, in half meters from the center. They are cut into squares of 100 m, so none needs a hole for the houses in it. */
-export function fieldsFrom(green, half) {
-  const CELL = 40, TILE = 5, n = Math.floor((half * 2) / CELL), known = new Map(), rings = [];
+/** Outlines of the green ground, in half meters from the center. They are cut into squares of `TILE` cells of 20 m, usually 100 m, so none needs a hole for the houses in it. */
+export function fieldsFrom(green, half, TILE = 5) {
+  const CELL = 40, n = Math.floor((half * 2) / CELL), known = new Map(), rings = [];
   // The mean of nine spots, so one garden tree doesn't make a field.
   const at = (i, j) => {
     const k = (i + n) * (2 * n + 1) + j + n;
@@ -88,7 +88,7 @@ const TREES = 10, FARMED = 40, WATER = 80;
 export const coverFrom = (squares) => (i) => { for (const [land, step] of squares) if (land[i * step]) return land[i * step]; return 0; };
 
 /** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. `cover` can be a list, for a city where two squares of WorldCover meet. `mapped` is an outline of [lat, lon] corners where the map already draws every lawn and path, so the satellite adds no green ground there. `lawns` are outlines of [lat, lon] corners of lawns that nobody has drawn yet. `dry` keeps wild trees off what WorldCover calls water, for a coast where the shadow of a cloud on the sea looks green. */
-export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapped, lawns = [], dry }) {
+export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapped, lawns = [], dry, plot, tile }) {
   const kx = METERS * Math.cos((lat0 * Math.PI) / 180), spot = ([lat, lon]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2], box = [lon0 - half / kx, lat0 - half / METERS, lon0 + half / kx, lat0 + half / METERS];
   const read = async (ask, channels) => {
     const { data, info } = await sharp(await getBytes(`https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/${box.map((v) => v.toFixed(6)).join(",")}/${SIZE}x${SIZE}.png?${new URLSearchParams(ask)}`, { timeout: 60_000 })).raw().toBuffer({ resolveWithObject: true });
@@ -107,7 +107,7 @@ export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapp
     ...(groves && { thins: thinsAround(groves.map(([lat, lon, r]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2, r * 2])) }),
     // Outside parks, a green spot may also be a crop or a lawn.
     wild: (q) => !farmed(...q) && !(dry && kind(...q) === WATER) && tree(q, kind(...q) === TREES ? 1 : 0.3),
-    fields: [...lawns.map((r) => r.map((q) => spot(q).map(Math.round))), ...fieldsFrom((x, y) => (holds?.([x, y]) ? -1 : farmed(x, y) ? 0.8 : green(x, y)), half)],
-    plots: plotsFrom(green, farmed, half),
+    fields: [...lawns.map((r) => r.map((q) => spot(q).map(Math.round))), ...fieldsFrom((x, y) => (holds?.([x, y]) ? -1 : farmed(x, y) ? 0.8 : green(x, y)), half, tile)],
+    plots: plotsFrom(green, farmed, half, plot),
   });
 }

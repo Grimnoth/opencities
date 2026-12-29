@@ -94,6 +94,18 @@ test("a model of one wing keeps the rest of its building's facts and covers only
   assert.ok(over([20, 20]) && !over([80, 20]));
 });
 
+test("a model of one wing keeps the plain block of a building without sections, and never brings it back beside drawn ones", () => {
+  const box = (x, w) => [[x, 0], [x + w, 0], [x + w, 20], [x, 20], [x, 0]].map(([a, b]) => p.from([a * 2, b * 2])), hall = { ...block(1, 0, 0, 20), geometry: box(0, 40) };
+  const part = (id, x) => ({ type: "way", id, tags: { "building:part": "yes", height: "12" }, geometry: box(x, 20) }), wing = part(8, 0), rest = part(9, 20);
+  const made = (parts, more) => buildScene({ center, reach: 1000, kind: "city", map: { buildings: [hall], parts, ground: [] }, models: more ? [{ ...model, replaces: [], ...more }] : [] }).scene;
+  const drawn = ({ buildings, parts }) => [buildings.filter((b) => b[0] === "w1"), parts.filter((q) => q[9] === "w1")], plain = drawn(made([]));
+  assert.deepEqual(plain.map((l) => l.length), [1, 0]);
+  assert.deepEqual(drawn(made([], { partly: true })), plain);
+  assert.deepEqual(drawn(made([wing], { partly: true })), plain, "its only section is under the model, so the block is all that's left");
+  assert.deepEqual(drawn(made([wing, rest], { partly: true })), [[], drawn(made([wing, rest]))[1].slice(1)], "the section beside the model stands for the rest");
+  for (const parts of [[], [wing, rest]]) assert.deepEqual(drawn(made(parts, {})), [[], []], "a model of the whole building replaces all of it");
+});
+
 test("a model stands on the ground", () => {
   const placed = placeModel(model, center, () => 12), up = cornersOf(placed).map((c) => c[1]);
   assert.equal(placed.foot, 120);

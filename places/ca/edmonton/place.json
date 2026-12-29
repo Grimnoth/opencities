@@ -1,0 +1,205 @@
+{
+  "id": "ca/edmonton",
+  "name": "Edmonton",
+  "region": "Alberta",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Edmonton",
+      "region": "艾伯塔省"
+    },
+    "es": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "fr": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "ja": {
+      "name": "エドモントン",
+      "region": "アルバータ州"
+    },
+    "de": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "pt": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "it": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "ko": {
+      "name": "에드먼턴",
+      "region": "앨버타주"
+    },
+    "hi": {
+      "name": "Edmonton",
+      "region": "अल्बर्टा"
+    },
+    "pl": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "ru": {
+      "name": "Эдмонтон",
+      "region": "Альберта"
+    },
+    "he": {
+      "name": "אדמונטון",
+      "region": "אלברטה"
+    },
+    "fi": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "ar": {
+      "name": "إدمونتون",
+      "region": "ألبرتا"
+    },
+    "id": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "tr": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "vi": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "ne": {
+      "name": "Edmonton",
+      "region": "Alberta"
+    },
+    "th": {
+      "name": "Edmonton",
+      "region": "รัฐแอลเบอร์ตา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.5385,
+    -113.4925
+  ],
+  "reach": 4000,
+  "population": 1010899,
+  "populationSource": "https://www.openstreetmap.org/relation/2564500",
+  "qualifies": "Edmonton has about 1,010,899 people.",
+  "osm": "relation/2564500",
+  "wikidata": "Q2096",
+  "style": "city",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 64297,
+    "drawn": 44200,
+    "recorded": 43555,
+    "floors": 8,
+    "guessed": 637,
+    "sections": 9097,
+    "bridges": 184,
+    "trees": 79667,
+    "mappedTrees": 79667,
+    "joined": 20097,
+    "blocks": 14546
+  },
+  "relief": 61,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      53.5348,
+      -113.5062
+    ],
+    "facing": 22,
+    "distance": 640,
+    "rise": 0.2
+  },
+  "private": ["w326417175"],
+  "landmarks": [
+    {"id":"w42782487","name":"Alberta Legislature","names":{"zh":"亞伯達省議會大廈","es":"Edificio de la Legislatura de Alberta","fr":"Édifice de l'Assemblée législative de l'Alberta","ja":"アルバータ州議会議事堂","pl":"Alberta Legislature Building"}},
+    {"id":"r17644228","name":"Muttart Conservatory","names":{"zh":"穆塔德植物園","es":"Conservatorio Muttart","fr":"Muttart Conservatory","ja":"ムタート植物園","pt":"Muttart Conservatory","ko":"뮤타트 식물원"}},
+    {"id":"w448626254","name":"Rogers Place","names":{"zh":"羅傑斯廣場","es":"Rogers Place","fr":"Rogers Place","ja":"ロジャーズ・プレイス","de":"Rogers Place","pt":"Rogers Place","it":"Rogers Place","ko":"로저스 플레이스","pl":"Rogers Place","ru":"Роджерс Плэйс","fi":"Rogers Place","ar":"روجرز بليس","tr":"Rogers Place"}},
+    {"id":"w198826612","name":"Hotel Macdonald","names":{"zh":"麥當勞旅店","fr":"Hôtel Macdonald","ja":"ホテル・マクドナルド"}},
+    {"id":"w221525672","name":"Art Gallery of Alberta","names":{"zh":"亞伯達省立美術館","es":"Galería de Arte de Alberta","fr":"Galerie d'art de l'Alberta","ja":"アルバータ美術館","de":"Art Gallery of Alberta","ru":"Художественная галерея Альберты"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "City of Edmonton, 2025 Lidar – Bare Earth, edited by OpenCities",
+      "license": "Open Government Licence – City of Edmonton",
+      "notice": "Contains information licensed under the Open Government Licence – City of Edmonton.",
+      "url": "https://data.edmonton.ca/d/i85g-8mg6",
+      "used": "Bare ground, from the survey of June 2025"
+    },
+    {
+      "name": "City of Edmonton, 2025 Lidar – Full Feature, edited by OpenCities",
+      "license": "Open Government Licence – City of Edmonton",
+      "notice": "Contains information licensed under the Open Government Licence – City of Edmonton.",
+      "url": "https://data.edmonton.ca/d/sz3i-y5ze",
+      "used": "Heights and shapes of roofs, bridges, and positions and heights of trees, from the survey of June 2025"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/42782487",
+      "used": "Shape of Alberta Legislature"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/198826612",
+      "used": "Shape of Hotel Macdonald"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/448626254",
+      "used": "Shape of Rogers Place"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/221525672",
+      "used": "Shape of Art Gallery of Alberta"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/17644228",
+      "used": "Shape of Muttart Conservatory"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/461598489",
+      "used": "Shape of High Level Bridge"
+    },
+    {
+      "name": "City of Edmonton, Trees",
+      "license": "Open Government Licence – City of Edmonton",
+      "notice": "Contains information licensed under the Open Government Licence – City of Edmonton.",
+      "url": "https://data.edmonton.ca/d/eecg-fc54",
+      "used": "Species of the trees that the City looks after, matched to treetops"
+    }
+  ]
+}
