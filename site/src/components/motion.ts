@@ -28,8 +28,8 @@ export function useSteadyMap(shut: boolean, panel: RefObject<HTMLElement | null>
   }, [shut, panel, map]);
 }
 
-/** How long the small map takes to grow. The engine's own zoom takes as long. */
-const GROW = 350, EASE = "cubic-bezier(.4,.1,.15,1)", calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** How long the small map takes to grow, and how. The engine's own zoom goes the same way. */
+const GROW = 350, EASE = "cubic-bezier(.215,.61,.355,1)", calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** A `ref` for something that opens over the city. When it closes, a still copy of it fades away, so nothing has to wait for that. */
 export function fadeAway(el: HTMLElement | null) {
