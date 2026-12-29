@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EMPTY, heightOf, scaleOf, wholePicture } from "../src/builder/catalonia.mjs";
-import { lightWells, slightCorners } from "../src/builder/records.mjs";
+import { lightWells, readsAcrossEdge, slightCorners } from "../src/builder/records.mjs";
 import { besideRoads, matched, withoutOldBlocks } from "../src/builder/matched.mjs";
 import sharp from "sharp";
 import { enclosed, withoutWells } from "../src/builder/wells.mjs";
@@ -41,6 +41,8 @@ test("only Barcelona leaves out the light wells inside its blocks", () => {
   assert.equal(lightWells([48.8566, 2.3522]), undefined);
   assert.equal(slightCorners([41.387, 2.1701]), 0.5);
   assert.equal(slightCorners([48.8566, 2.3522]), 0);
+  assert.equal(readsAcrossEdge([41.387, 2.1701]), true);
+  assert.equal(readsAcrossEdge([48.8566, 2.3522]), false);
 });
 
 const box = (x, y, w, h, top = 40) => ({ ring: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], size: (w * h) / 4, base: 0, top });

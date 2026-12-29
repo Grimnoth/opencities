@@ -51,6 +51,8 @@ export const lightWells = (center) => cityAt(center)?.wells;
 export const slightCorners = (center) => cityAt(center)?.slight ?? 0;
 /** Whether outlines of whole blocks go where the map also has each of their houses. */
 export const leavesOldBlocks = (center) => Boolean(cityAt(center)?.oldBlocks);
+/** Whether a downloaded map gives this city the addresses of buildings that stand across the map's edge. */
+export const readsAcrossEdge = (center) => Boolean(cityAt(center)?.acrossEdge);
 /** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
 export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
 
