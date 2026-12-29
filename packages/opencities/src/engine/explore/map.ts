@@ -13,6 +13,8 @@ const INK = { sea: "#a9cde4", land: "#efece5", green: "#c9e0b8", sand: "#f3e4b8"
 const FAR = 40, NEAR = 0.35, MARGIN = 0.3;
 /** How often the dots of other people move, in milliseconds. Their steps come as often. */
 const LOOK = 250;
+/** How long the picture takes to zoom when the map grows or shrinks, in milliseconds. The site's frame around it takes as long. */
+const GROW = 350;
 
 const shape = (flat: number[], width = 0, step = 2): Shape => {
   const path: number[] = [];
@@ -43,7 +45,7 @@ export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Sol
   };
 
   const picture = document.createElement("canvas"), pen = picture.getContext("2d")!, out = canvas.getContext("2d")!;
-  let per = 1.6, cx = person.at.x, cy = person.at.z, follow = true, labels = false, drawn = { x: NaN, y: NaN, per: 0, w: 0, h: 0 }, sharpAt = 0, frame = 0, last = "", px = person.at.x, pz = person.at.z;
+  let per = 1.6, cx = person.at.x, cy = person.at.z, follow = true, labels = false, drawn = { x: NaN, y: NaN, per: 0, w: 0, h: 0 }, sharpAt = 0, trip: { from: number; to: number; at: number } | null = null, frame = 0, last = "", px = person.at.x, pz = person.at.z;
 
   const paint = (w: number, h: number, ratio: number) => {
     const wide = w * (1 + 2 * MARGIN), high = h * (1 + 2 * MARGIN), x0 = cx - (wide / 2) * per, y0 = cy - (high / 2) * per, x1 = cx + (wide / 2) * per, y1 = cy + (high / 2) * per;
@@ -73,13 +75,19 @@ export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Sol
     if (Math.hypot(person.at.x - px, person.at.z - pz) > 0.5) { px = person.at.x; pz = person.at.z; follow = true; }
     if (follow && !fingers.size) { cx = person.at.x; cy = person.at.z; }
     if (person.others && now - looked > LOOK) { looked = now; dots = person.others(); moves = dots.map((d) => `${d.id} ${d.name} ${d.x.toFixed(1)} ${d.z.toFixed(1)}`).join(); }
+    if (trip) {
+      const done = Math.min(1, (now - trip.at) / GROW), { from, to } = trip;
+      per = done < 1 ? from * (to / from) ** (1 - (1 - Math.max(0, done)) ** 3) : to;
+      if (done === 1) trip = null;
+    }
     const facing = person.facing(), state = [cx, cy, per, person.at.x, person.at.z, facing, w, h, labels, moves].map((v) => (typeof v === "number" ? v.toFixed(2) : v)).join();
     const off = Math.max(Math.abs(cx - drawn.x) / per / w, Math.abs(cy - drawn.y) / per / h), resized = drawn.w !== w || drawn.h !== h;
     // While zooming, the last picture is stretched, and drawn again when it settles.
     const stale = changed() || resized || !(off < MARGIN * 0.9) || (drawn.per !== per && now > sharpAt);
     if (!stale && state === last) return;
     last = state;
-    if (stale) paint(w, h, ratio);
+    // On the way it is drawn once, as wide as it gets, and stretched.
+    if (stale) { const now = per; if (trip) per = Math.max(now, trip.to); paint(w, h, ratio); per = now; }
     if (canvas.width !== Math.round(w * ratio) || canvas.height !== Math.round(h * ratio)) { canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); }
     if (drawn.per !== per) last = "";
     const k = drawn.per / per, wide = w * (1 + 2 * MARGIN) * k, high = h * (1 + 2 * MARGIN) * k;
@@ -161,6 +169,7 @@ export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Sol
   /** Zooms while the spot under the pointer stays put. */
   const zoom = (by: number, x = canvas.clientWidth / 2, y = canvas.clientHeight / 2) => {
     const to = Math.max(NEAR, Math.min(FAR, (2.4 * reach) / Math.min(canvas.clientWidth, canvas.clientHeight), per * by)), dx = x - canvas.clientWidth / 2, dy = y - canvas.clientHeight / 2;
+    trip = null;
     if (dx || dy) follow = false;
     cx += dx * (per - to); cy += dy * (per - to); per = to; sharpAt = performance.now() + 140; hold();
   };
@@ -198,7 +207,13 @@ export function smallMap(canvas: HTMLCanvasElement, data: SceneData, solids: Sol
   return {
     zoom: (by: number) => zoom(by),
     /** A larger map shows more of the city, with the names of its best-known buildings. */
-    big(is: boolean) { labels = is; per = is ? Math.min(9, (1.6 * reach) / Math.max(300, Math.min(innerWidth, innerHeight))) : 1.6; follow = true; sharpAt = 0; },
+    big(is: boolean) {
+      const to = is ? Math.min(9, (1.6 * reach) / Math.max(300, Math.min(innerWidth, innerHeight))) : 1.6;
+      labels = is; follow = true; sharpAt = 0;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { per = to; return; }
+      trip = { from: per, to, at: performance.now() };
+      sharpAt = trip.at + GROW + 80;
+    },
     remove() { cancelAnimationFrame(frame); for (const [name, f] of Object.entries(on)) canvas.removeEventListener(name, f as EventListener); },
   };
 }
