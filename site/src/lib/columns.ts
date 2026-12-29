@@ -77,6 +77,7 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
   const n = places.length, index = new Map(places.map((p, i) => [p.id, i])), spots = places.map((p) => at(...p.center)), up = new THREE.Vector3(0, 1, 0), turns = spots.map((s) => new THREE.Quaternion().setFromUnitVectors(up, s));
   const columns = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.72, 1, 1, 6).translate(0, 0.5, 0), new THREE.ShaderMaterial({ vertexShader: columnVertex, fragmentShader: columnFragment }), n), paint = new THREE.InstancedBufferAttribute(new Float32Array(n * 3), 3);
   columns.frustumCulled = false;
+  columns.count = 0;
   columns.geometry.setAttribute("aColor", paint);
   scene.add(columns);
   const tall = new Float32Array(n), want = new Float32Array(n), wake = new Float32Array(n);
@@ -100,6 +101,8 @@ export function makeColumns(el: HTMLElement, places: Listed[], { still, face, on
 
   // It opens on the visitor's side of the earth, from the clock of their own device. Nothing is sent anywhere.
   const mine = -new Date().getTimezoneOffset() / 4, home = { lat: 24, lon: mine + 12, far: 4.5 }, goal = { ...home }, cam = { ...home, lon: still ? home.lon : mine - 80, far: still ? 4.5 : 6.4 };
+  // The first picture can stay for a while in a page that nobody looks at. So the camera has its place by then: from the middle of the earth, where it starts, the glow is all white.
+  camera.position.copy(at(cam.lat, cam.lon, cam.far)); camera.lookAt(0, 0, 0);
   let grow = 1, width = 1, height = 1, before = performance.now(), touched = 0, looking = false, hover: number | null = null, hint: number | null = null, picked: number | null = null, seen = true, frame = 0;
   const tags = Array.from({ length: 7 }, () => { const t = document.createElement("span"); t.style.cssText = "position:absolute;left:0;top:0;pointer-events:none;white-space:nowrap;display:flex;align-items:center;gap:6px;border-radius:99px;padding:3px 9px 3px 4px;font-size:13px;font-weight:500;visibility:hidden"; el.append(t); return t; });
   const fit = () => {
