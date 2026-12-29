@@ -48,7 +48,7 @@ export function Explore({ first, leaving, places, current, here, onPick, onFind,
   const add = <><p className="text-lg leading-tight font-semibold">{t("missing")}</p><button onClick={() => onAdd("")} className="min-h-12 shrink-0 rounded-lg bg-[#0b5cad] px-5 text-lg font-semibold text-white hover:brightness-110">{t("missing.add")}</button></>;
 
   return (
-    <div ref={box} inert={leaving} role="dialog" aria-modal="true" aria-label={t("explore.label")} style={{ "--panel": HEIGHTS[height], "--under": HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties} className={`fixed inset-0 z-50 flex bg-black transition-opacity duration-250 motion-reduce:transition-none ${first ? "" : "starting:opacity-0"} lg:flex-row-reverse rtl:lg:flex-row lg:bg-page ${leaving ? "pointer-events-none opacity-0" : ""}`}>
+    <div ref={box} inert={leaving} role="dialog" aria-modal="true" aria-label={t("explore.label")} style={{ "--panel": HEIGHTS[height], "--under": HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties} className={`fixed inset-0 z-50 flex bg-black transition-opacity duration-180 motion-reduce:transition-none ${first ? "" : "starting:opacity-0"} lg:flex-row-reverse rtl:lg:flex-row lg:bg-page ${leaving ? "pointer-events-none opacity-0" : ""}`}>
       <div className="bg-[radial-gradient(circle_at_50%_45%,#101418,#000_70%)] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-[calc(100%-var(--under))] max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none! lg:relative lg:flex-1">
         <Globe still={leaving} places={places} shown={shown} start={current.center} hover={hover} onHover={setHover} onPick={pick} dive={dive} onArrive={() => dive && onPick(dive)} />
         <div className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-500 ${dive ? "opacity-70 delay-500" : "opacity-0"}`} />
@@ -58,7 +58,7 @@ export function Explore({ first, leaving, places, current, here, onPick, onFind,
         <Link href={addressIn(language, "/passport")} aria-label={t("passport")} title={t("passport")} className="ms-auto grid size-11 shrink-0 place-items-center rounded-lg bg-[#1d6b4c] hover:brightness-110"><PassportIcon /></Link>
         <LanguagePicker />
       </div>
-      <section className={`@container flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl transition-[height,translate] duration-250 motion-reduce:transition-none! lg:w-[560px] ${first ? "" : "max-lg:starting:translate-y-12 lg:starting:-translate-x-8"} ${leaving ? "max-lg:translate-y-12 lg:-translate-x-8" : ""}`}>
+      <section className={`@container flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl transition-[height,translate] duration-[250ms,180ms] motion-reduce:transition-none! lg:w-[560px] ${first ? "" : "max-lg:starting:translate-y-12 lg:starting:-translate-x-8"} ${leaving ? "max-lg:translate-y-12 lg:-translate-x-8" : ""}`}>
         <Handle title={title} height={height} onHeight={setHeight} middle={MIDDLE} />
         <div className={`grid gap-2.5 border-b border-line px-4 pt-1 pb-3 lg:gap-3 lg:p-5 landscape:max-lg:grid-cols-2 ${hidden}`}>
           <div className="flex items-center justify-between gap-3 max-lg:hidden"><button onClick={onClose} className="-ms-2 min-h-11 rounded-lg px-2 text-start font-medium text-link">{back}</button><LanguagePicker /></div>

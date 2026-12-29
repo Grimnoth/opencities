@@ -12,7 +12,7 @@ import { EMOJI, OUTFITS, PEOPLE } from "opencities-live/rules";
 import { closes, picked } from "@/lib/roaming";
 import type { Step } from "./guide";
 import { Hours, useOpen } from "./hours";
-import { fadeAway, useGrow } from "./motion";
+import { fadeAway } from "./motion";
 import { Back, useText } from "./text";
 
 const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin";
@@ -588,7 +588,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
           <span className={`${LABEL} ${social && full ? "max-lg:hidden" : ""}`}>{t(social ? "live.public" : "live.private")}{here !== null && here > 1 && <span className="lg:hidden"> · {here}</span>}</span>
           {social && full && <span role="status" className={`${LABEL} lg:border-s lg:border-white/40 lg:ps-2`}>{t("live.full")}</span>}
           {here !== null && here > 1 && <span className="border-s border-white/40 ps-2 max-lg:hidden">{count("live.here", here)}</span>}
-          <svg className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none max-lg:hidden ${crowd ? "rotate-180" : ""}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 9l7 7 7-7" /></svg>
+          <svg className={`shrink-0 transition-transform duration-120 motion-reduce:transition-none max-lg:hidden ${crowd ? "rotate-180" : ""}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 9l7 7 7-7" /></svg>
         </button>}
         {LIVE && here !== null && <button onClick={invite} onMouseDown={(e) => e.preventDefault()} aria-label={t("invite")} title={t("invite.note")} className={TOP}>
           {/* A person and a plus. */}
@@ -645,14 +645,14 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
         <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 max-lg:size-6 ${car === "loading" ? "animate-pulse" : ""}`} aria-hidden><path d={skiing ? SKI : DRAWN[way]} /></svg>
         <span className="min-w-0 flex-1"><span className="block truncate text-[15px] leading-tight max-lg:sr-only">{t("walk.ways")}</span><span className="block truncate text-[15px] leading-tight font-semibold lg:text-xl">{skiing ? t("walk.way.ski") : t(`walk.way.${way}`)}</span></span>
         <kbd className="rounded border border-black/40 px-1.5 text-[12px] leading-5 max-lg:hidden pointer-coarse:hidden" aria-hidden>F</kbd>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none max-lg:size-3.5 ${tray ? "rotate-180" : ""} lg:-scale-y-100`} aria-hidden><path d="M5 9l7 7 7-7" /></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 transition-transform duration-120 motion-reduce:transition-none max-lg:size-3.5 ${tray ? "rotate-180" : ""} lg:-scale-y-100`} aria-hidden><path d="M5 9l7 7 7-7" /></svg>
       </button>}
-      {!big && emoji && here !== null && <section ref={fadeAway} aria-label={t("live.say")} className="rise ph-no-capture absolute right-3 bottom-28 z-40 w-[min(23rem,calc(100%-1.5rem))] lg:right-17 max-h-[calc(100%-11rem)] overflow-y-auto rounded-xl bg-white p-2 text-black shadow-2xl pointer-coarse:bottom-50 pointer-coarse:max-h-[calc(100%-17rem)] landscape:pointer-coarse:bottom-3 landscape:pointer-coarse:max-h-[calc(100%-1.5rem)]">
+      {!big && emoji && here !== null && <section aria-label={t("live.say")} className="ph-no-capture absolute right-3 bottom-28 z-40 w-[min(23rem,calc(100%-1.5rem))] lg:right-17 max-h-[calc(100%-11rem)] overflow-y-auto rounded-xl bg-white p-2 text-black shadow-2xl pointer-coarse:bottom-50 pointer-coarse:max-h-[calc(100%-17rem)] landscape:pointer-coarse:bottom-3 landscape:pointer-coarse:max-h-[calc(100%-1.5rem)]">
         <div className="grid grid-cols-8">
           {EMOJI.map((x, n) => <button key={x} onMouseDown={(e) => e.preventDefault()} onClick={() => say(n)} title={n < 8 ? String(n + 1) : undefined} className="grid aspect-square touch-manipulation place-items-center rounded-lg text-[26px] leading-none hover:bg-black/10">{x}</button>)}
         </div>
       </section>}
-      {!big && tray && !ride.aboard && <section ref={fadeAway} aria-label={t("walk.ways")} className="rise absolute inset-x-3 bottom-12 z-31 ml-auto max-w-lg rounded-xl bg-white p-3 text-black shadow-2xl lg:bottom-49 lg:left-auto lg:w-2xl lg:max-w-none">
+      {!big && tray && !ride.aboard && <section ref={fadeAway} aria-label={t("walk.ways")} className="rise [animation-duration:.12s] absolute inset-x-3 bottom-12 z-31 ml-auto max-w-lg rounded-xl bg-white p-3 text-black shadow-2xl lg:bottom-49 lg:left-auto lg:w-2xl lg:max-w-none">
         <div role="group" aria-label={t("walk.ways")} className={`grid gap-2 ${canSki ? "grid-cols-5" : "grid-cols-4 landscape:grid-cols-8 lg:grid-cols-8"}`}>
           {canSki && <Tile name={t("walk.way.ski")} drawn={SKI} on={skiing} onPick={() => { void ski(); setTray(false); }} />}
           {WAYS.map((w) => <Tile key={w} name={t(`walk.way.${w}`)} drawn={DRAWN[w]} on={w === way && !skiing} onPick={() => { void use(w); if (w !== "coupe") { setTray(false); area.current?.focus({ preventScroll: true }); } }} />)}
@@ -761,11 +761,9 @@ function Crowd({ live, social, connected, still, named, onNamed, onSocial, onGo,
   );
 }
 
-/** Where the small map lies. Large, it is over the other buttons on phones, and beside them on larger screens. */
-const mapPlace = (big: boolean) => `absolute overflow-hidden rounded-lg border-2 border-white shadow-lg ${big ? "inset-3 z-40 lg:top-30 lg:right-17 lg:bottom-10 lg:left-10 lg:z-20" : "top-17 left-3 z-20 h-24 w-28 lg:top-auto lg:bottom-10 lg:h-36 lg:w-48"}`;
 /** Where you are, in the corner. Choosing a street goes there, and a larger map reaches the whole city. */
 function SmallMap({ next, onLeave, onPerson, city, big, onBig }: { /** Goes to someone whose dot was chosen. */ onPerson: (id: string) => void; /** Cities someone can go on to. */ next: { id: string; name: string; center: [number, number] }[]; /** Goes to a spot on another map. */ onLeave: (at: [number, number], city?: string) => void; city: RefObject<CityView | null>; big: boolean; onBig: (to: boolean) => void }) {
-  const { t } = useText(), canvas = useRef<HTMLCanvasElement>(null), map = useRef<Awaited<ReturnType<CityView["map"]>>>(null), change = useRef(onBig), cities = useRef(next), leave = useRef(onLeave), person = useRef(onPerson), size = useRef(big), box = useRef<HTMLElement>(null);
+  const { t } = useText(), canvas = useRef<HTMLCanvasElement>(null), map = useRef<Awaited<ReturnType<CityView["map"]>>>(null), change = useRef(onBig), cities = useRef(next), leave = useRef(onLeave), person = useRef(onPerson), size = useRef(big);
   change.current = onBig; leave.current = onLeave; person.current = onPerson;
   useEffect(() => {
     let gone = false;
@@ -773,12 +771,11 @@ function SmallMap({ next, onLeave, onPerson, city, big, onBig }: { /** Goes to s
     return () => { gone = true; map.current?.remove(); map.current = null; };
   }, [city]);
   useEffect(() => { if (size.current === big) return; size.current = big; map.current?.big(big); }, [big]);
-  useGrow(box, big, mapPlace);
   const tool = "grid size-11 place-items-center", icon = (d: string) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
   return (
-    <section ref={box} aria-label={t("walk.map")} className={mapPlace(big)}>
+    <section aria-label={t("walk.map")} className={`absolute overflow-hidden rounded-lg border-2 border-white shadow-lg ${big ? /* Over the other buttons on phones, and beside them on larger screens. */ "inset-3 z-40 lg:top-30 lg:right-17 lg:bottom-10 lg:left-10 lg:z-20" : "top-17 left-3 z-20 h-24 w-28 lg:top-auto lg:bottom-10 lg:h-36 lg:w-48"}`}>
       <canvas ref={canvas} className="block size-full cursor-pointer" />
-      {big && <p className="appear pointer-events-none absolute top-2 left-2 glass rounded-lg px-3.5 py-2 text-[15px]">{t("walk.map")}</p>}
+      {big && <p className="pointer-events-none absolute top-2 left-2 glass rounded-lg px-3.5 py-2 text-[15px]">{t("walk.map")}</p>}
       <div className={`absolute grid ${big ? "top-2 right-2 glass rounded-lg" : "top-0 right-0"}`}>
         <button onClick={() => onBig(!big)} aria-label={t(big ? "walk.smaller" : "walk.bigger")} title={t(big ? "walk.smaller" : "walk.bigger")} className={big ? tool : "grid size-11 justify-items-end"}>{big ? icon("M6 6l12 12M18 6 6 18") : /* Drawn smaller than it can be tapped, to leave the map in sight. */ <span className="grid size-7 place-items-center self-start rounded-bl-lg bg-[#0a0a0a]/75 text-white [&>svg]:size-4">{icon("M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7")}</span>}</button>
         {big && <><button onClick={() => map.current?.zoom(0.6)} aria-label={t("tool.in")} className={tool}>{icon("M12 5v14M5 12h14")}</button><button onClick={() => map.current?.zoom(1.6)} aria-label={t("tool.out")} className={tool}>{icon("M5 12h14")}</button></>}

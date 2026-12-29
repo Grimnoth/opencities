@@ -19,7 +19,7 @@ export function Divider({ width, open, onWidth, onOpen }: { width: number; open:
     if (!f || f.now === f.width) return;
     // Dragged well past the narrowest width means close it.
     // It slides away as narrow as it is, and has its width again when it comes back.
-    if (f.now < MIN - 110) { onOpen(false); const row = bar.current!.parentElement!, panel = bar.current!.previousElementSibling as HTMLElement; setTimeout(() => { panel.style.transition = "none"; row.style.setProperty("--side", `${f.width}px`); void panel.offsetWidth; panel.style.transition = ""; }, 400); } else save(fit(f.now));
+    if (f.now < MIN - 110) { onOpen(false); const row = bar.current!.parentElement!, panel = bar.current!.previousElementSibling as HTMLElement; setTimeout(() => { panel.style.transition = "none"; row.style.setProperty("--side", `${f.width}px`); void panel.offsetWidth; panel.style.transition = ""; }, 230); } else save(fit(f.now));
   };
   return (
     <div ref={bar} className="relative z-20 w-0 max-lg:hidden">
