@@ -42,8 +42,8 @@ export function parse(sent: unknown, places: { has(id: string): boolean }): Repo
   }
   return { id, place, eye: { lat, lon, y, facing, tilt }, marks: read, version };
 }
-/** The picture of a card as base64, or null when it isn't a JPEG or too large. Every JPEG begins with the same three bytes. */
-export const jpegIn = (x: unknown) => (typeof x === "string" && x.length <= HEAVIEST && x.length > 4 && x.length % 4 === 0 && x.startsWith("/9j/") && /^[A-Za-z0-9+/]+={0,2}$/.test(x) ? x : null);
+/** The picture of a card as base64, or null when it isn't a JPEG or too large. Every JPEG begins with the same three bytes and ends with the same two, so one that was cut off is none. Nobody looks at what is between them. */
+export const jpegIn = (x: unknown) => (typeof x === "string" && x.length <= HEAVIEST && x.length > 4 && x.length % 4 === 0 && x.startsWith("/9j/") && /^[A-Za-z0-9+/]+={0,2}$/.test(x) && atob(x.slice(-8)).endsWith("\xff\xd9") ? x : null);
 
 /** The link that brings someone to where a card's picture was taken. An invitation ends at 20 km up. */
 export const linkOf = (site: string, { place, eye }: Pick<Report, "place" | "eye">) => inviteLink(`${site}${pathOf(place)}`, { at: [eye.lat, eye.lon], y: Math.min(20_000, eye.y), facing: eye.facing }, null);

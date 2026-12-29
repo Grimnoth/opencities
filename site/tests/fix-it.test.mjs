@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import sharp from "sharp";
 import { invitedTo } from "../src/lib/invite.ts";
 import { jpegIn, linkOf, parse, TAGS } from "../src/lib/fix-it.ts";
 import { clean, DAY, KEPT, LIMITS, newest, receive } from "../src/lib/fix-its.ts";
@@ -7,7 +8,8 @@ import { pageOf } from "../scripts/fix-its.mjs";
 
 const places = new Set(["pt/lisbon"]), id = (n) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const mark = { tag: "shape", x: 500, y: 250, on: "w123", lat: 38.7, lon: -9.14 };
-const report = { id: id(1), place: "pt/lisbon", eye: { lat: 38.71, lon: -9.13, y: 120.5, facing: -1.2, tilt: -0.4 }, marks: [mark], version: "" }, picture = "/9j/4AAQSkZJRgABAQAA";
+const report = { id: id(1), place: "pt/lisbon", eye: { lat: 38.71, lon: -9.13, y: 120.5, facing: -1.2, tilt: -0.4 }, marks: [mark], version: "" };
+const jpeg = await sharp({ create: { width: 4, height: 3, channels: 3, background: "#88a" } }).jpeg().toBuffer(), picture = jpeg.toString("base64");
 
 /** A database in memory with the same rules: all of it or none. */
 function memory() {
@@ -40,9 +42,15 @@ test("a card is read only when every part of it makes sense", () => {
     "an eye off the Earth": eye({ lon: 181 }), "an endless height": eye({ y: Infinity }), "a wild turn": eye({ facing: 9 }), "no eye": { ...report, eye: null }, "words as the version": { ...report, version: "hello" },
   })) assert.equal(parse(x, places), null, why);
 });
-test("only a JPEG of a fair size is a picture", () => {
-  assert.equal(jpegIn(picture), picture);
-  for (const x of [undefined, 5, "", "/9j/", "iVBORw0KGgoAAAANSUhEUgAA", `data:image/jpeg;base64,${picture}`, `${picture}"><b>`, `/9j/${"A".repeat(700_000)}`]) assert.equal(jpegIn(x), null, String(x).slice(0, 40));
+test("only a whole JPEG of a fair size is a picture", () => {
+  // A note of 0, 1 or 2 letters moves the end of the file to each of the three ways that base64 can end.
+  const noted = (n) => Buffer.concat([jpeg.subarray(0, 2), Buffer.from([0xff, 0xfe, 0, 2 + n]), Buffer.alloc(n), jpeg.subarray(2)]);
+  for (const n of [0, 1, 2]) {
+    const whole = noted(n), text = whole.toString("base64");
+    assert.equal(jpegIn(text), text, `${n} letters`);
+    for (const end of [1, 2, 3, 200]) assert.equal(jpegIn(whole.subarray(0, -end).toString("base64")), null, `${n} letters without the last ${end}`);
+  }
+  for (const x of [undefined, 5, "", "/9j/", "/9j/4AAQSkZJRgABAQAA", "iVBORw0KGgoAAAANSUhEUgAA", `data:image/jpeg;base64,${picture}`, `${picture}"><b>`, Buffer.concat([jpeg.subarray(0, -2), Buffer.alloc(600_000), jpeg.subarray(-2)]).toString("base64")]) assert.equal(jpegIn(x), null, String(x).slice(0, 40));
 });
 test("a card and its picture are kept apart, and nothing says who sent it", async () => {
   const b = base();
