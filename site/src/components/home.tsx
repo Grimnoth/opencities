@@ -372,12 +372,13 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     setArea(null);
   }, [walk]);
   // The city waits behind the list of cities and the globe, and whoever rides along stays aboard.
+  const waits = (away || landing) && (walk === "walk" || tripping);
   useEffect(() => {
     const c = city.current;
-    if (!(away || landing) || !(walk === "walk" || tripping) || !c) return;
+    if (!waits || !c) return;
     c.rest(true);
     return () => { if (city.current === c) c.rest(false); };
-  }, [away, walk, landing, tripping]);
+  }, [waits]);
   // The name of the next city shows for a moment, like a new region in a game.
   const [arrived, setArrived] = useState<string | null>(null);
   useEffect(() => {
@@ -461,7 +462,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
         </>} />
       )}
       <div className="relative flex min-h-0 flex-1 flex-row overflow-x-clip rtl:flex-row-reverse" style={{ "--side": `${width}px`, "--panel": HEIGHTS[height], "--map": full || tucked || photo ? "0px" : HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties}>
-        <div ref={drawer} style={tripping ? { transition: `translate calc(var(--move-flight) * .23) cubic-bezier(.2,.8,.2,1) calc(var(--move-flight) * ${exploring ? 0 : 0.5})` } : undefined} hidden={!sided} inert={boarding && walk === "walk" && !reading} className={`z-10 flex-col bg-page max-lg:absolute max-lg:z-35 max-lg:overflow-hidden max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-(--panel) max-lg:border-t max-lg:border-line max-lg:transition-[height] max-lg:duration-250 lg:transition-[margin,visibility] lg:duration-(--move-drawer) lg:ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none! lg:w-(--side) lg:flex-none lg:border-r lg:border-line ${sided ? "flex" : ""} ${shut ? "lg:invisible lg:-ml-(--side)" : ""} ${tripping && exploring ? "max-lg:translate-y-full lg:-translate-x-full lg:rtl:translate-x-full" : ""}`}>
+        <div ref={drawer} style={tripping ? { transition: `translate calc(var(--move-flight) * .23) cubic-bezier(.2,.8,.2,1) calc(var(--move-flight) * ${exploring ? 0 : 0.5})` } : undefined} hidden={!sided} inert={boarding && walk === "walk" && !reading} className={`z-10 flex-col bg-page max-lg:absolute max-lg:z-35 max-lg:overflow-hidden max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-(--panel) max-lg:border-t max-lg:border-line max-lg:transition-[height] max-lg:duration-250 lg:transition-[margin,visibility] lg:duration-(--move-drawer) lg:ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none! lg:w-(--side) lg:flex-none lg:border-r lg:border-line ${sided ? "flex" : ""} ${shut ? "lg:invisible lg:-ml-(--side)" : ""} ${tripping && exploring ? "max-lg:translate-y-full lg:-translate-x-full" : ""}`}>
         <Handle title={panel === "home" ? t("tagline") : panel === "picked" ? (picked?.type === "business" ? picked.business.name : picked?.type === "sight" ? picked.sight.name : picked?.edit?.name ?? picked?.facts.name ?? t(picked?.site ? "site" : "unnamed")) : panel === "add" ? t("contribute") : panel === "makers" ? t("makers.title", { place: place.name }) : t("use")} height={height} onHeight={settle} />
         <main ref={side} className={`min-h-0 flex-1 overflow-x-hidden overflow-y-auto ${height === "closed" ? "max-lg:invisible" : ""} px-4 pt-1 pb-4 [scrollbar-width:thin] sm:px-5 sm:pb-5 lg:pt-5`}>
           <div key={panel} className={`@container mx-auto grid max-w-xl gap-4 max-sm:gap-3 ${panel === "home" ? "lg:min-h-full lg:grid-rows-[auto_1fr_auto] lg:gap-6" : ""} ${began.current === null ? (panel === "home" ? "turned-back" : "turned") : ""}`}>
