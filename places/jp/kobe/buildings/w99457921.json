@@ -1,0 +1,13 @@
+{
+  "id": "w99457921",
+  "name": "Kobe Port Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 108,
+      "source": "https://www.obayashi.co.jp/thinking/detail/back003.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is from Obayashi, which built the tower. The shape is in models."
+}

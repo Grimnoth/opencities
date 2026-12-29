@@ -1,0 +1,51 @@
+{
+  "id": "w583449007",
+  "name": "Esleed Kobe Residence",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/583449007",
+    "https://www.nomu.com/mansion/library/id/P0035116/"
+  ],
+  "notes": "No source that could be opened gives the height, so it is estimated from the 11 floors on OpenStreetMap and a property page, at 3.5 m each. Hyogo Prefecture's laser scan ended in 2018, before this building was finished, and measured 20.5 m here. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.6807627,
+          135.1727644
+        ],
+        [
+          34.6809171,
+          135.173026
+        ],
+        [
+          34.6807922,
+          135.173135
+        ],
+        [
+          34.6807006,
+          135.1729799
+        ],
+        [
+          34.6807285,
+          135.1729556
+        ],
+        [
+          34.6806783,
+          135.1728705
+        ],
+        [
+          34.6806917,
+          135.1728588
+        ],
+        [
+          34.680679,
+          135.1728375
+        ]
+      ],
+      "top": 38.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}
