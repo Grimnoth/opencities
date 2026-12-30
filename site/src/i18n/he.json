@@ -770,6 +770,7 @@
   "dev.submit.reopen": "לפתוח מחדש",
   "dev.submit.reopened": "נפתח מחדש",
   "dev.cannot.stale": "הכרטיס מתאר קומיט ישן יותר, אז קודם צריך כרטיס חדש.",
+  "dev.cannot.old": "בחרתם את זה לפני זמן מה. הסתכלו שוב ואז בחרו.",
   "dev.cannot.closed": "מישהו כבר סגר את זה.",
   "dev.cannot.merged": "זה כבר מוזג.",
   "dev.cannot.checks": "יש בדיקה שנכשלה או עדיין רצה.",

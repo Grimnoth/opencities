@@ -3,15 +3,15 @@ import { unpack } from "../garden-kinds.mjs";
 import type { Ground } from "../hills.ts";
 import { WIDE } from "../stair-kinds.mjs";
 import type { World } from "./collide.ts";
-import { lit, type Room, roomOf } from "./garden.ts";
+import { lit, type Plant, type Room, roomOf } from "./garden.ts";
 import type { Roads } from "./roads.ts";
 import { sidewalkWidth } from "./sidewalk-width.ts";
 
 type Kind = "steps" | "trail" | "landing";
 /** `stairs.json`, which the builder writes. */
 export type StairFile = { flights: [id: string, kind: Kind, line: number[], wide?: number][] };
-/** Flights whose risers are covered in tiles, from `mosaics` in `place.json`. The colors run from the lowest step to the highest. */
-export type Mosaic = { name: string; flights: string[]; colors: string[]; source?: string };
+/** Flights whose risers are covered in tiles, from `mosaics` in `place.json`. `colors` are the background from the lowest step to the highest, and `ribbons` flow over it, also from low to high. `garden` is how many meters are planted on both sides, on a slope that comes up to the steps. */
+export type Mosaic = { name: string; flights: string[]; colors: string[]; ribbons?: string[]; garden?: number; source?: string };
 /** East and south, in meters. */
 type Spot = [x: number, z: number];
 type Rgb = [number, number, number];
@@ -30,7 +30,11 @@ const JOIN = 7;
 /** A long flight is drawn in pieces of at most this length, so none takes long to make. */
 const MOST_LONG = 40;
 const rgb = (c: string) => new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace).toArray() as Rgb;
-const STONE = rgb("#a8a59c"), EDGE = rgb("#c4c1b7"), SIDE = rgb("#8d8a82"), EARTH = rgb("#8a7759"), WOOD = rgb("#6d5136"), RAIL = rgb("#4b5052"), TILE = rgb("#d6cfc3");
+const STONE = rgb("#a8a59c"), EDGE = rgb("#c4c1b7"), SIDE = rgb("#8d8a82"), EARTH = rgb("#8a7759"), WOOD = rgb("#6d5136"), RAIL = rgb("#4b5052");
+/** Tiled stairs: worn concrete with a warm edge to each step, and pale metal rails. */
+const WORN = rgb("#8d877c"), CURB = rgb("#96928a"), LIP = rgb("#85705f"), PALE = rgb("#aeb2b5"), GROUND = rgb("#5a5138");
+/** How far the curb beside tiled stairs reaches out, and what is planted beside them: a color, what flowers on it, and how high and how wide it grows. */
+const OUT = 0.28, PLANTS = [["#4c6336", "", 0.6, 1.5], ["#7f8b6d", "", 0.6, 1.3], ["#62793a", "", 0.8, 1.2], ["#66743f", "#d2a53a", 0.8, 1.3], ["#73836a", "#6f659c", 1.15, 1.4], ["#8a8d62", "#c08a6a", 0.3, 0.9], ["#3f5534", "", 0.5, 1.6]].map(([leaf, bloom, high, wide]) => ({ leaf: rgb(leaf as string), bloom: bloom ? rgb(bloom as string) : undefined, high: high as number, wide: wide as number }));
 
 export function flightsOf(file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number]): Flight[] {
   const all = file.flights.flatMap(([id, kind, steps, wide]): Flight[] => {
@@ -189,18 +193,58 @@ export function treadAt(s: Stretch, x: number, z: number) {
   return best;
 }
 
+/** A planted slope: how many meters wide it is on each side, and how high it stands beside the first and the last step of a stretch. */
+export type Bank = { reach: number; ends: [number, number] };
+/** Slopes that go on from one stretch to the next without a step, and run out into the ground where the stairs begin and end. */
+export function banksOf(list: Stretch[], reach: number, ground: Ground) {
+  const ends = list.flatMap((s) => [{ at: s.line[0], y: s.treads[0].low }, { at: s.line[s.line.length - 1], y: s.treads[s.treads.length - 1].high }]);
+  return list.map((_, i): Bank => ({ reach, ends: [ends[2 * i], ends[2 * i + 1]].map(({ at }) => {
+    const here = ends.filter((e) => Math.hypot(e.at[0] - at[0], e.at[1] - at[1]) < 0.4);
+    return here.length > 1 ? Math.min(...here.map((e) => e.y)) : ground(...at) - 0.1;
+  }) as [number, number] }));
+}
+/** How high the planted slope beside a stretch is over a spot. It comes up to the steps and meets the map's ground `reach` meters out. Nothing where there is none. */
+export function bankAt(s: Stretch, x: number, z: number, { reach, ends: [y0, y1] }: Bank, ground: Ground) {
+  let from = 0, long = 0, best = -Infinity;
+  for (let i = 1; i < s.line.length; i++) long += Math.hypot(s.line[i][0] - s.line[i - 1][0], s.line[i][1] - s.line[i - 1][1]);
+  for (let i = 1; i < s.line.length; i++) {
+    const [a, b] = [s.line[i - 1], s.line[i]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, t = ((x - a[0]) * dx + (z - a[1]) * dz) / l, out = (Math.abs((x - a[0]) * dz - (z - a[1]) * dx) / l - s.half - OUT) / reach;
+    if (t >= -0.3 && t <= l + 0.3 && out > -0.05 && out < 1) best = Math.max(best, bankOf(y0 + ((y1 - y0) * (from + Math.max(0, Math.min(l, t)))) / long, ground(x, z), Math.max(0, out)));
+    from += l;
+  }
+  return best;
+}
+/** From the curb, a little under its top, down to the ground in a soft curve. */
+const bankOf = (steps: number, ground: number, out: number) => ground + 0.07 + Math.max(0, steps + 0.1 - ground) * (1 - out * out * (3 - 2 * out));
+
+/** What grows on both sides of a stretch, the same each time. */
+export function plantedOn(s: Stretch, bank: Bank, ground: Ground): Plant[] {
+  const { reach } = bank, { long, spot } = track(s.line), out: Plant[] = [], dice = (n: number) => { const v = Math.sin(n * 127.1 + s.line[0][0] * 3.7 + s.line[0][1] * 1.3) * 43758.5453; return v - Math.floor(v); };
+  let k = 0;
+  for (const side of [1, -1]) for (let d = 0.5; d < long; d += 1.15) for (let u = 0.55; u < reach; u += 1.15) {
+    const n = ++k * 7 + side, r = dice(n), at = d + (dice(n + 1) - 0.5) * 0.9, off = u + (dice(n + 2) - 0.5) * 0.7;
+    // Some soil stays bare, and kinds grow in groups.
+    if (r < 0.12) continue;
+    const near = off < 1, kind = PLANTS[near ? [5, 0, 1, 5][Math.floor(dice(n + 3) * 4)] : Math.floor((Math.sin(at * 0.45 + side * 2) + Math.sin(off * 0.8 + at * 0.21 + side) + 2 + 1.6 * dice(n + 3)) * 1.25) % PLANTS.length], grown = 0.75 + 0.5 * dice(n + 4), wide = Math.min(kind.wide * grown, near ? off * 1.7 : 9), [x, z] = spot(Math.max(0, Math.min(long, at)), side * (s.half + OUT + off)), y = bankAt(s, x, z, bank, ground);
+    if (y > -Infinity) out.push({ kind: "shrub", line: [[x, z]], high: kind.high * grown * (near ? 0.7 : 1), wide, seed: Math.floor(r * 1e6) + k, y: y - 0.05, leaf: kind.leaf, bloom: kind.bloom, box: [x - 1, z - 1, x + 1, z + 1] });
+  }
+  return out;
+}
+
 type Sheet = { position: number[]; normal: number[]; color: number[]; tile: number[] };
-/** Draws one stretch into lists of corners. `tint` gives the two colors of a tiled riser from how high up it is, 0 to 1. */
-export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground, [ox, oy, oz]: [number, number, number], tint?: (t: number) => [Rgb, Rgb]) {
+/** Two colors in two numbers. */
+const packed = (c: Rgb) => c.reduce((n, v) => n * 256 + Math.round(Math.max(0, Math.min(1, v)) * 255), 0);
+/** Draws one stretch into lists of corners. `tint` gives the background and the ribbon of a tiled riser from how high up it is, 0 to 1, and `garden` the planted slopes beside it. */
+export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground, [ox, oy, oz]: [number, number, number], tint?: (t: number) => [Rgb, Rgb], garden?: Bank) {
   const { spot, bends, long } = track(s.line), { half, up, treads } = s;
   type P = [number, number, number];
-  const quad = (a: P, b: P, c: P, d: P, color: Rgb, tile: [Rgb, number] | null = null) => {
+  const quad = (a: P, b: P, c: P, d: P, color: Rgb, tile: ((p: P) => [ribbon: number, across: number, flag: number]) | null = null) => {
     const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(n[0], n[1], n[2]) || 1;
-    for (const p of [a, b, c, a, c, d]) { sheet.position.push(p[0] - ox, p[1] - oy, p[2] - oz); sheet.normal.push(n[0] / l, n[1] / l, n[2] / l); sheet.color.push(...color); sheet.tile.push(...(tile ? [...tile[0], p === a || p === d ? 1 : 1 + 2 * half] : [0, 0, 0, 0])); }
+    for (const p of [a, b, c, a, c, d]) { sheet.position.push(p[0] - ox, p[1] - oy, p[2] - oz); sheet.normal.push(n[0] / l, n[1] / l, n[2] / l); sheet.color.push(...color); sheet.tile.push(...(tile ? tile(p) : [0, 0, 0])); }
   };
   const at = (d: number, u: number, y: number): P => { const [x, z] = spot(d, u); return [x, y, z]; };
   const low = (d: number, u: number) => ground(...spot(d, u)) - 0.08;
-  const soft = kind === "trail", face = soft ? EARTH : tint ? TILE : STONE, foot = Math.min(...treads.map((t) => t.low)), span = Math.max(...treads.map((t) => t.high)) - foot || 1;
+  const soft = kind === "trail", face = soft ? EARTH : tint ? WORN : STONE, foot = Math.min(...treads.map((t) => t.low)), span = Math.max(...treads.map((t) => t.high)) - foot || 1;
   for (const [i, t] of treads.entries()) {
     const cuts = [t.from, ...bends(t.from, t.to), t.to], y = (d: number) => t.low + ((t.high - t.low) * (d - t.from)) / (t.to - t.from), shade = 0.94 + 0.1 * ((Math.abs(Math.sin((i + 1) * 12.9898 + s.line[0][0]) * 43758.5453)) % 1), paint = face.map((v) => v * shade) as Rgb;
     for (let k = 0; k + 1 < cuts.length; k++) {
@@ -212,9 +256,10 @@ export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground
     // The riser at its lower end, and at the open ends of the stretch a wall down to the ground.
     const front = (d: number, facing: number, to: number, y0: (u: number) => number, step: boolean) => {
       const tiles = step && tint?.(Math.max(0, Math.min(1, (to - foot) / span))), e = facing * half;
-      quad(at(d, e, y0(e)), at(d, -e, y0(-e)), at(d, -e, to), at(d, e, to), tiles ? tiles[0] : soft ? WOOD : SIDE.map((v) => v * 0.96) as Rgb, tiles ? [tiles[1], 1] : null);
+      const [foot0, foot1, top1, top0] = [at(d, e, y0(e)), at(d, -e, y0(-e)), at(d, -e, to), at(d, e, to)];
+      quad(foot0, foot1, top1, top0, tiles ? tiles[0] : soft ? WOOD : SIDE.map((v) => v * 0.96) as Rgb, tiles ? (p) => [packed(tiles[1]), p === foot0 || p === top0 ? e : -e, 1] : null);
       // A lighter edge on each step makes them easy to tell apart from above.
-      if (step && !soft) { const g = d - facing * 0.045; quad(at(d, e, to + 0.003), at(d, -e, to + 0.003), at(g, -e, to + 0.003), at(g, e, to + 0.003), EDGE); }
+      if (step && !soft) { const g = d - facing * 0.045; quad(at(d, e, to + 0.003), at(d, -e, to + 0.003), at(g, -e, to + 0.003), at(g, e, to + 0.003), tint ? LIP : EDGE); }
     };
     // `facing` is 1 for a wall that looks along the line, and -1 for one that looks back.
     const before = treads[i - 1], after = treads[i + 1];
@@ -224,15 +269,21 @@ export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground
     else if (t.high > after.low + 0.005) front(t.to, 1, t.high, () => after.low, up !== 0);
   }
   // Tiled steps lie between low concrete walls, as the photos of the first ones show.
-  if (tint && up) {
-    const n = Math.max(1, Math.ceil(long / 0.8)), [y0, y1] = [treads[0].low, treads[treads.length - 1].high], top = (d: number) => y0 + ((y1 - y0) * d) / long + 0.3;
+  if (tint) {
+    const n = Math.max(1, Math.ceil(long / 0.8)), [y0, y1] = [treads[0].low, treads[treads.length - 1].high], top = (d: number) => y0 + ((y1 - y0) * d) / long + 0.24;
     for (const e of [1, -1]) for (let i = 0; i < n; i++) {
-      const a = (long * i) / n, b = (long * (i + 1)) / n, [u, v] = e > 0 ? [half + 0.28, half] : [-half, -half - 0.28];
-      quad(at(a, u, top(a)), at(b, u, top(b)), at(b, v, top(b)), at(a, v, top(a)), EDGE);
-      quad(at(a, u, low(a, u)), at(b, u, low(b, u)), at(b, u, top(b)), at(a, u, top(a)), STONE);
-      quad(at(b, v, low(b, v)), at(a, v, low(a, v)), at(a, v, top(a)), at(b, v, top(b)), STONE);
-      if (!i) quad(at(a, v, low(a, v)), at(a, u, low(a, u)), at(a, u, top(a)), at(a, v, top(a)), STONE);
-      if (i === n - 1) quad(at(b, u, low(b, u)), at(b, v, low(b, v)), at(b, v, top(b)), at(b, u, top(b)), STONE);
+      const a = (long * i) / n, b = (long * (i + 1)) / n, [u, v] = e > 0 ? [half + OUT, half] : [-half, -half - OUT], paint = CURB.map((c) => c * (0.95 + 0.1 * Math.abs(Math.sin(i * 7.7 + y0)))) as Rgb;
+      quad(at(a, u, top(a)), at(b, u, top(b)), at(b, v, top(b)), at(a, v, top(a)), paint);
+      quad(at(a, u, low(a, u)), at(b, u, low(b, u)), at(b, u, top(b)), at(a, u, top(a)), paint);
+      quad(at(b, v, low(b, v)), at(a, v, low(a, v)), at(a, v, top(a)), at(b, v, top(b)), paint);
+      if (!i) quad(at(a, v, low(a, v)), at(a, u, low(a, u)), at(a, u, top(a)), at(a, v, top(a)), paint);
+      if (i === n - 1) quad(at(b, u, low(b, u)), at(b, v, low(b, v)), at(b, v, top(b)), at(b, u, top(b)), paint);
+    }
+    // The planted slope: soil that comes up to the curb and fades into the ground.
+    if (garden) for (const e of [1, -1]) {
+      const rows = 7, spots = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: rows + 1 }, (_, j): P => { const d = (long * i) / n, o = j / rows, [x, z] = spot(d, e * (half + OUT + o * garden.reach)); return [x, bankOf(garden.ends[0] + ((garden.ends[1] - garden.ends[0]) * d) / long, ground(x, z), o), z]; }));
+      const outer = new Map(spots.flatMap((row) => row.map((p, j) => [p, j / rows] as const))), edge = (p: P): [number, number, number] => [0, 0, -1 - (outer.get(p) ?? 0)];
+      for (let i = 0; i < n; i++) for (let j = 0; j < rows; j++) { const [p, q, r, o] = [spots[i][j], spots[i + 1][j], spots[i + 1][j + 1], spots[i][j + 1]]; if (e > 0) quad(o, r, q, p, GROUND, edge); else quad(p, q, r, o, GROUND, edge); }
     }
   }
   // A rail on both sides, or beside a street only on the side of the houses. How stairs are railed isn't on the map. A street that climbs gently in long steps has none.
@@ -241,55 +292,99 @@ export function drawStretch(sheet: Sheet, s: Stretch, kind: Kind, ground: Ground
   const bar = (a: P, b: P, r: number) => {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d) || 1, flat = Math.hypot(d[0], d[2]), side = flat > 0.01 ? [-d[2] / flat, 0, d[0] / flat] : [1, 0, 0], over = [(d[1] * side[2]) / l, (d[2] * side[0] - d[0] * side[2]) / l, (-d[1] * side[0]) / l];
     const c = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([p, q]) => side.map((v, k) => (v * p + over[k] * q) * r));
-    for (let k = 0; k < 4; k++) { const [p, q] = [c[k], c[(k + 1) % 4]], v = (o: P, e: number[]) => o.map((w, j) => w + e[j]) as P; quad(v(a, q), v(b, q), v(b, p), v(a, p), RAIL); }
+    for (let k = 0; k < 4; k++) { const [p, q] = [c[k], c[(k + 1) % 4]], v = (o: P, e: number[]) => o.map((w, j) => w + e[j]) as P; quad(v(a, q), v(b, q), v(b, p), v(a, p), tint ? PALE : RAIL); }
   };
   for (const e of s.beside ? [s.beside] : [1, -1]) {
-    const u = e * (tint ? half + 0.14 : half - 0.07);
+    const u = e * (tint ? half + OUT / 2 : half - 0.07);
     for (const d of stands) bar(at(d, u, top(d) - 0.02), at(d, u, top(d) + 0.92), 0.018);
     for (let i = 0; i < posts; i++) bar(at(stands[i], u, top(stands[i]) + 0.92), at(stands[i + 1], u, top(stands[i + 1]) + 0.92), 0.022);
   }
 }
 
 const vertex = /* glsl */ `
-  attribute vec3 aColor; attribute vec4 aTile;
-  varying vec3 vColor; varying vec4 vTile; varying vec3 vOut; varying vec3 vAt; varying float vDist;
-  void main() { vColor = aColor; vTile = aTile; vOut = normal; vec4 at = modelMatrix * vec4(position, 1.0); vAt = position; vec4 mv = viewMatrix * at; vDist = -mv.z; gl_Position = projectionMatrix * mv; }`;
-/** Small stones set in mortar, in two colors that flow into each other. No real mosaic is copied. */
+  attribute vec3 aColor; attribute vec3 aTile;
+  varying vec3 vColor, vRibbon, vOut, vAt; varying vec2 vTile; varying float vDist;
+  void main() {
+    vColor = aColor; vTile = aTile.yz; vOut = normal;
+    vRibbon = mod(floor(vec3(aTile.x / 65536.0, aTile.x / 256.0, aTile.x)), 256.0) / 255.0;
+    vec4 at = modelMatrix * vec4(position, 1.0); vAt = at.xyz;
+    vec4 mv = viewMatrix * at; vDist = -mv.z; gl_Position = projectionMatrix * mv;
+  }`;
+/** Small stones set in mortar. Two ribbons, one pale and one between both colors, flow up over the background from flight to flight. No real mosaic is copied. The planted slopes are soil with fallen leaves and low green. */
 const fragment = /* glsl */ `
   ${lit}
-  varying vec3 vColor; varying vec4 vTile; varying vec3 vOut; varying vec3 vAt; varying float vDist;
-  float roll(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  varying vec3 vColor, vRibbon, vOut, vAt; varying vec2 vTile; varying float vDist;
+  float roll(vec2 p) { return fract(sin(dot(mod(p, 289.0), vec2(127.1, 311.7))) * 43758.5453); }
+  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(roll(i), roll(i + vec2(1.0, 0.0)), f.x), mix(roll(i + vec2(0.0, 1.0)), roll(i + 1.0), f.x), f.y); }
+  vec3 picture(vec2 p) {
+    float bend = 0.62 * sin(p.y * 0.95) + 0.22 * sin(p.y * 2.3 + 1.0), other = 0.75 * sin(p.y * 0.95 + 2.4) + 0.2 * sin(p.y * 1.7);
+    float one = abs(p.x - bend) - 0.2 - 0.1 * sin(p.y * 1.4), two = abs(p.x - other) - 0.3 - 0.1 * sin(p.y * 1.1 + 2.0);
+    vec3 between = mix(vColor, vRibbon, 0.5) * vec3(0.8, 0.98, 0.92);
+    return mix(mix(vColor, between, 0.85 * smoothstep(0.05, -0.05, two)), vRibbon, 0.9 * smoothstep(0.04, -0.04, one));
+  }
   void main() {
     vec3 n = normalize(vOut), c = vColor;
-    if (vTile.w > 0.5) {
-      vec2 p = vec2(vTile.w, vAt.y) / 0.042; p.x += 0.35 * sin(p.y * 0.9);
+    float open = n.y > 0.5 ? 1.0 : 0.86;
+    if (vTile.y > 0.5) {
+      vec2 here = vec2(vTile.x, vAt.y), p = here / 0.034;
+      float row = floor(p.y); p.x += 7.0 * roll(vec2(row, 3.0)) + 0.3 * sin(p.y * 1.7);
       vec2 cell = floor(p), edge = abs(fract(p) - 0.5);
-      float wave = sin(vTile.w * 2.3 + vAt.y * 1.7) + 0.6 * sin(vTile.w * 5.1 - vAt.y * 2.9), blur = smoothstep(9.0, 26.0, vDist);
-      vec3 stone = mix(vColor, vTile.rgb, smoothstep(-0.25, 0.25, wave + 0.7 * (roll(cell + 7.0) - 0.5))) * (0.8 + 0.42 * roll(cell));
-      stone = mix(stone, vec3(0.80, 0.78, 0.73), smoothstep(0.41, 0.47, max(edge.x, edge.y)) * 0.8);
-      c = mix(stone, mix(vColor, vTile.rgb, smoothstep(-0.5, 0.5, wave)), blur);
+      // Each stone has the color of the picture at its middle, so ribbons have rough edges, as real ones do.
+      vec2 mid = here + (cell + 0.5 - p) * 0.034;
+      float chance = roll(cell), near = 1.0 - smoothstep(7.0, 20.0, vDist);
+      vec3 stone = picture(mid) * (0.86 + 0.24 * chance);
+      stone = mix(stone, vRibbon * vec3(1.0, 0.94, 0.84), step(0.94, chance) * 0.6);
+      stone = mix(stone, vec3(0.47, 0.46, 0.44), smoothstep(0.38, 0.48, max(edge.x, edge.y)) * 0.55);
+      c = mix(picture(here) * 0.95, stone, near);
+    } else if (vTile.y < -0.5) {
+      float out_ = -vTile.y - 1.0, patch_ = soft(vAt.xz * 0.7) * 0.6 + soft(vAt.xz * 2.3) * 0.4, fine = mix(soft(vAt.xz * 24.0), 0.5, smoothstep(6.0, 25.0, vDist));
+      if (out_ + 0.35 * (patch_ - 0.5) > 0.6 + 0.4 * roll(floor(vAt.xz * 40.0))) discard;
+      c = mix(vColor * 0.95, vec3(0.33, 0.35, 0.23), smoothstep(0.42, 0.62, patch_)) * (0.72 + 0.5 * fine);
+      open = 0.9;
+    } else {
+      // Concrete and stone are never one flat color.
+      float grain = mix(soft(vAt.xz * 31.0 + vAt.y * 17.0), 0.5, smoothstep(5.0, 18.0, vDist));
+      c *= 0.9 + 0.12 * soft(vAt.xz * 2.1 + vAt.y) + 0.08 * grain;
     }
-    gl_FragColor = vec4(far(lit(c, n, n.y > 0.5 ? 1.0 : 0.86), vDist), 1.0);
+    gl_FragColor = vec4(far(lit(c, n, open), vDist), 1.0);
   }`;
 
 /** The real stairs around a person, and how high their steps are. Each flight is drawn once, a little in each frame, and again when buildings arrive around it. `laid` says where a landmark's own floor lies, because its model already has the steps there. */
 export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: StairFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, mosaics: Mosaic[] = [], laid?: (x: number, z: number) => boolean) {
   const flights = flightsOf(file, spot), limits = small ? PHONE : DESKTOP, material = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms, side: THREE.DoubleSide });
   type Drawn = { mesh: THREE.Mesh | null; stretches: Stretch[]; walls: unknown; is: string };
-  const drawn = new Map<Flight, Drawn>(), tiled = new Map<string, { colors: Rgb[]; low: number; high: number }>();
   let near: Flight[] = [], todo: Flight[] = [], cx = Infinity, cz = Infinity, walls: unknown = null, room: Room = () => 0;
   const look = (): Room => { const free = roomOf(roads, world); return laid ? (x, z) => (laid(x, z) ? 0 : free(x, z)) : free; };
   const free = (d?: Drawn) => { if (d?.mesh) { d.mesh.removeFromParent(); d.mesh.geometry.dispose(); } };
-  // The colors run over all flights of a mosaic together.
+  const drawn = new Map<Flight, Drawn>(), tiled = new Map<Flight, { colors: Rgb[]; ribbons: Rgb[]; banks?: [Stretch, Bank][]; low: number; high: number }>(), planted: Plant[] = [];
+  // The colors run over all flights of a mosaic together, and over the landings between them.
   for (const m of mosaics) {
-    const own = new Set(m.flights), all = flights.filter((f) => own.has(f.id)), h = all.flatMap((f) => [f.line[0], f.line[f.line.length - 1]].map((p) => world.ground(...p)));
-    for (const f of all) tiled.set(f.id, { colors: m.colors.map(rgb), low: Math.min(...h), high: Math.max(...h) });
+    const own = new Set(m.flights), all = flights.filter((f) => own.has(f.id) || f.joins.some((g) => g && f.kind === "landing" && own.has(g.id))), h = all.flatMap((f) => [f.line[0], f.line[f.line.length - 1]].map((p) => world.ground(...p)));
+    const parts = m.garden ? all.map((f) => stretchesOf(f, world.ground, () => 9, roads)) : [], banks = banksOf(parts.flat(), m.garden ?? 0, world.ground);
+    let k = 0;
+    all.forEach((f, i) => tiled.set(f, { colors: m.colors.map(rgb), ribbons: (m.ribbons ?? m.colors.slice(1)).map(rgb), banks: parts[i]?.map((s) => [s, banks[k++]]), low: Math.min(...h), high: Math.max(...h) }));
+    parts.flat().forEach((s, i) => planted.push(...plantedOn(s, banks[i], world.ground)));
   }
+  /** The slope beside a stretch as it is drawn. A wall or a street may have made it shorter than the flight it is part of. */
+  const bankBy = (f: Flight, s: Stretch): Bank | undefined => {
+    const banks = tiled.get(f)?.banks;
+    if (!banks?.length) return;
+    const height = ([x, z]: Spot) => {
+      let least = Infinity, y = 0;
+      for (const [{ line }, { ends }] of banks) {
+        const a = line[0], b = line[line.length - 1], dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z);
+        if (d < least) { least = d; y = ends[0] + (ends[1] - ends[0]) * t; }
+      }
+      return y;
+    };
+    return { reach: banks[0][1].reach, ends: [height(s.line[0]), height(s.line[s.line.length - 1])] };
+  };
+  const along = (list: Rgb[], t: number) => { const v = Math.max(0, Math.min(0.9999, t)) * (list.length - 1), i = Math.floor(v); return list.length < 2 ? list[0] : list[i].map((c, k) => c + (list[i + 1][k] - c) * (v - i)) as Rgb; };
   const tintOf = (f: Flight, s: Stretch) => {
-    const m = tiled.get(f.id);
-    if (!m || m.colors.length < 2) return;
+    const m = tiled.get(f);
+    if (!m) return;
     const foot = Math.min(...s.treads.map((t) => t.low)), span = Math.max(...s.treads.map((t) => t.high)) - foot;
-    return (t: number): [Rgb, Rgb] => { const v = Math.max(0, Math.min(0.999, (foot + span * t - m.low) / (m.high - m.low || 1))) * (m.colors.length - 1), i = Math.floor(v); return [m.colors[i], m.colors[i + 1]]; };
+    return (t: number): [Rgb, Rgb] => { const v = (foot + span * t - m.low) / (m.high - m.low || 1); return [along(m.colors, v), along(m.ribbons, v)]; };
   };
   const make = (f: Flight) => {
     const stretches = stretchesOf(f, world.ground, room, roads), old = drawn.get(f), is = JSON.stringify(stretches.map((s) => [s.half, s.line, s.treads.length]));
@@ -297,14 +392,16 @@ export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniform
     let mesh: THREE.Mesh | null = null;
     if (stretches.length) {
       const sheet: Sheet = { position: [], normal: [], color: [], tile: [] }, [ox, oz] = f.line[0], from: [number, number, number] = [ox, world.ground(ox, oz), oz];
-      for (const s of stretches) drawStretch(sheet, s, f.kind, world.ground, from, tintOf(f, s));
+      for (const s of stretches) drawStretch(sheet, s, f.kind, world.ground, from, tintOf(f, s), bankBy(f, s));
       const g = new THREE.BufferGeometry();
-      for (const [name, a, n] of [["position", sheet.position, 3], ["normal", sheet.normal, 3], ["aColor", sheet.color, 3], ["aTile", sheet.tile, 4]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(a, n));
+      for (const [name, a, n] of [["position", sheet.position, 3], ["normal", sheet.normal, 3], ["aColor", sheet.color, 3], ["aTile", sheet.tile, 3]] as const) g.setAttribute(name, new THREE.Float32BufferAttribute(a, n));
       mesh = new THREE.Mesh(g, material); mesh.position.set(...from); mesh.renderOrder = 10; scene.add(mesh);
     }
     free(old); drawn.set(f, { mesh, stretches, walls, is });
   };
   return {
+    /** What grows beside tiled stairs, for the garden to draw. */
+    planted,
     /** `contact` changes when walls around the person arrive or change. */
     follow(x: number, z: number, contact?: unknown) {
       if (Math.hypot(x - cx, z - cz) >= 12 || contact !== walls) {
@@ -323,7 +420,7 @@ export function stairsOf(scene: THREE.Scene, roads: Roads, world: World, uniform
       for (const f of near) {
         const [a, b, c, d] = f.box;
         if (x < a || z < b || x > c || z > d) continue;
-        for (const s of drawn.get(f)?.stretches ?? []) { const h = treadAt(s, x, z); if (h > up && Math.max(y, base) > world.ground(x, z) - 0.5) up = h; }
+        for (const s of drawn.get(f)?.stretches ?? []) { const bank = bankBy(f, s), h = Math.max(treadAt(s, x, z), bank ? bankAt(s, x, z, bank, world.ground) : -Infinity); if (h > up && Math.max(y, base) > world.ground(x, z) - 0.5) up = h; }
       }
       return up;
     },

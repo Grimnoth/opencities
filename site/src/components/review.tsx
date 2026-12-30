@@ -8,7 +8,7 @@ import { Swipe } from "@/components/swipe";
 import { T, useText } from "@/components/text";
 import { alone } from "@/lib/ask";
 import { REPO } from "@/lib/brand";
-import { closedSince, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No } from "@/lib/decide";
+import { aged, closedSince, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No } from "@/lib/decide";
 import { answers, barred, cardKeyOf, clashes, copied, glanceOf, keptOf, optionsOf, PLAIN, pointsOf, refreshed, restore, SECTIONS, shaOf, withPoint, type Choice, type Item, type Review } from "@/lib/decisions";
 import type { Key } from "@/lib/language";
 import { GITHUB } from "@/lib/logos";
@@ -126,7 +126,7 @@ function Body({ i, c, set, no, next, brief }: { i: Item; c: Choice | undefined; 
   return (
     <>
       {i.group === "stale" && card && <p className="rounded-lg border border-unsure p-3 text-base"><T k="dev.decisions.stale" values={{ card: `\u2066${card.sha.slice(0, 9)}\u2069`, head: `\u2066${i.head.slice(0, 9)}\u2069` }} /> <a className={LINK} href={`${REPO}/pull/${i.number}/files/${card.sha}..${i.head}`} target="_blank" rel="noopener noreferrer">{t("dev.submit.changed")}</a></p>}
-      {((c?.choice && !chosen) || saw !== now) && <p role="status" className="rounded-lg border border-unsure p-3 text-base">{t("dev.decisions.moved")}</p>}
+      {((c?.choice && !chosen) || saw !== now) && <p role="status" className="rounded-lg border border-unsure p-3 text-base">{t(saw === now && c?.card === "old" ? "dev.cannot.old" : "dev.decisions.moved")}</p>}
       {!brief && <>
       {card?.claude && <p className="rounded-lg border border-line p-3 text-base text-muted"><T k="dev.decisions.claude" values={{ take: t("dev.decisions.take") }} /></p>}
       {card ? <p dir="auto">{card.summary}</p> : <p className="text-base text-muted"><T k="dev.decisions.nocard" /></p>}
@@ -289,10 +289,10 @@ export function ReviewQueue({ b }: { b: Review }) {
   const [choices, setChoices] = useState<Record<number, Choice>>({}), [who, setWho] = useState(""), [said, setSaid] = useState<"" | "copied" | "manual">(""), [text, setText] = useState("");
   const [picked, setPicked] = useState<Shown | "">("person"), [open, setOpen] = useState(0), [stay, setStay] = useState<Record<number, Tab>>({}), [how, setHow] = useState<"" | "itself" | "asked">(""), [clock, setClock] = useState(0);
   // What this browser kept. Read after the first paint, so the server's page and the browser's agree. Where storage is blocked, a new reading of the list keeps what is on the page.
-  useEffect(() => { setChoices((all) => restore(b.items, { ...all, ...read(KEY, {}) })); setWho(String(read(WHO, ""))); }, [b.items]);
+  useEffect(() => { setChoices((all) => aged(restore(b.items, { ...all, ...read(KEY, {}) }), b.at)); setWho(String(read(WHO, ""))); }, [b.items]);
   // What another tab keeps or takes back is so in this one too, and never comes back from here.
   useEffect(() => {
-    const other = (e: StorageEvent) => { if (e.key === KEY || e.key === null) setChoices(restore(b.items, read(KEY, {}))); };
+    const other = (e: StorageEvent) => { if (e.key === KEY || e.key === null) setChoices(aged(restore(b.items, read(KEY, {})), b.at)); };
     addEventListener("storage", other);
     return () => removeEventListener("storage", other);
   }, [b.items]);
@@ -337,7 +337,7 @@ export function ReviewQueue({ b }: { b: Review }) {
   const change = (i: Item, c: Choice) => { hold(i); setChoices((all) => { const next = { ...all, [i.number]: keptOf(c, b) }; keep(KEY, next); return next; }); };
   const saidIn = (list: Decided[], a: Answer) => list.find((o) => o.said.number === a.number)!.said;
   // One that is about an older card, or a main of long ago, has to be chosen again beside what is on the page now. Its note stays.
-  const told = (a: Answer, list: Decided[]) => { const s = saidIn(list, a); if ("why" in a && a.why === "card") setChoices((all) => { if (!isSent(all[a.number], s)) return all; const next = { ...all, [a.number]: { ...all[a.number], card: "?" } }; keep(KEY, next); return next; }); };
+  const told = (a: Answer, list: Decided[]) => { const s = saidIn(list, a); if ("why" in a && (a.why === "card" || a.why === "old")) setChoices((all) => { if (!isSent(all[a.number], s)) return all; const next = { ...all, [a.number]: { ...all[a.number], card: a.why === "old" ? "old" : "?" } }; keep(KEY, next); return next; }); };
   const undone = (a: NonNullable<Sent["answer"]>) => { if ("ok" in a && a.ok === "back") setChoices((all) => { if (!all[a.number]) return all; const next = { ...all, [a.number]: withoutGo(all[a.number]) }; keep(KEY, next); return next; }); };
   // Somebody who opened what was said since they chose has seen it, so it no longer stands in the way.
   const saw = (n: number, at: number) => setChoices((all) => { if (!all[n] || !at) return all; const next = { ...all, [n]: { ...all[n], read: new Date(at).toISOString() } }; keep(KEY, next); return next; });

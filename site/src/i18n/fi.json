@@ -758,6 +758,7 @@
   "dev.submit.reopen": "Avaa uudelleen",
   "dev.submit.reopened": "Taas avoinna",
   "dev.cannot.stale": "Sen kortti koskee vanhempaa committia, joten ensin tarvitaan uusi kortti.",
+  "dev.cannot.old": "Valitsit tämän jokin aika sitten. Katso uudelleen ja valitse sitten.",
   "dev.cannot.closed": "Joku on sulkenut sen.",
   "dev.cannot.merged": "Se on jo yhdistetty.",
   "dev.cannot.checks": "Jokin tarkistus epäonnistui tai on yhä käynnissä.",

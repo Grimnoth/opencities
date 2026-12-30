@@ -1,5 +1,6 @@
 import { meaning } from "./gesture.ts";
 import { sunFlare } from "./flare.ts";
+import { solid } from "./solid.ts";
 import { carVertex } from "./shaders.ts";
 import { vehicleFrame, type VehiclePose } from "./vehicle.ts";
 import * as THREE from "three";
@@ -931,6 +932,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     } else renderer.render(city.scene, camera);
     city.finish(renderer);
     flare.draw(camera, city.sun(), dt, still, wake);
+    solid(renderer);
     if (!revealed && coming?.covered()) reveal();
     if(releaseDraw){setTimeout(releaseDraw,0);releaseDraw=undefined}
     if (shot && revealed) { const done = shot; shot = null; keep(done); }
@@ -1623,7 +1625,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
               coupe.group.visible = coupe.jets.visible = true;
               resize();
             }
-            coupe.pose(pose.dt, { x: ride.x, y: ride.y, z: ride.z, heading: ride.heading, slope: ride.slope, speed: pose.speed, wheel: pose.wheel, high: 0, air: false, hovering: false, boost: false, rising: 0 });
+            city.tunnels.own = { x: ride.x, y: ride.y, z: ride.z, sin: Math.sin(ride.heading), cos: Math.cos(ride.heading), pitch: ride.slope, long: 2.2 };
+            coupe.pose(pose.dt, { under: city.tunnels.at(ride.x, ride.y + 0.5, ride.z), x: ride.x, y: ride.y, z: ride.z, heading: ride.heading, slope: ride.slope, speed: pose.speed, wheel: pose.wheel, high: 0, air: false, hovering: false, boost: false, rising: 0 });
             chase(ride);
             updateDemand();
             wake();

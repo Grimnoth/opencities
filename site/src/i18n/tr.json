@@ -758,6 +758,7 @@
   "dev.submit.reopen": "Yeniden aç",
   "dev.submit.reopened": "Yeniden açık",
   "dev.cannot.stale": "Karttaki commit eski, bu yüzden önce yeni bir kart gerekiyor.",
+  "dev.cannot.old": "Bunu bir süre önce seçtin. Yeniden bak, sonra seç.",
   "dev.cannot.closed": "Biri bunu kapatmış.",
   "dev.cannot.merged": "Zaten birleştirildi.",
   "dev.cannot.checks": "Bir kontrol başarısız oldu ya da hâlâ sürüyor.",

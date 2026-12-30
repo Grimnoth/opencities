@@ -1,0 +1,73 @@
+{
+  "id": "w1548102967",
+  "name": "Nailer's Yard",
+  "by": "dirk1978",
+  "facts": {},
+  "shapeSources": [
+    "https://moderngovwebpublic.bromsgrove.gov.uk/documents/s57740/Committee%20Report%20-%2023.01121.FUL%20-%20Land%20at%20St%20John%20Street.pdf",
+    "https://www.openstreetmap.org/way/1548102967"
+  ],
+  "notes": "A plain shape. The plan is from OpenStreetMap and the four floors from the council's planning report. The report gives no height, so the 15 meters are estimated from the floors. The building is newer than the laser scan. Colors are estimated from the contributor's own drone video.",
+  "sections": [
+    {
+      "outline": [
+        [
+          52.333661,
+          -2.0629
+        ],
+        [
+          52.333518,
+          -2.062928
+        ],
+        [
+          52.333588,
+          -2.063304
+        ],
+        [
+          52.33355,
+          -2.063404
+        ],
+        [
+          52.33354,
+          -2.063434
+        ],
+        [
+          52.333538,
+          -2.063467
+        ],
+        [
+          52.333543,
+          -2.063499
+        ],
+        [
+          52.333553,
+          -2.063522
+        ],
+        [
+          52.333568,
+          -2.063537
+        ],
+        [
+          52.333588,
+          -2.063539
+        ],
+        [
+          52.333605,
+          -2.063529
+        ],
+        [
+          52.333617,
+          -2.063513
+        ],
+        [
+          52.333715,
+          -2.063256
+        ]
+      ],
+      "top": 15,
+      "wall": "#a03d30",
+      "roofColor": "#a9a297",
+      "windows": "separate"
+    }
+  ]
+}

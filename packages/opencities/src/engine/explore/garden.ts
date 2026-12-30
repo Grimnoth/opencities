@@ -11,7 +11,7 @@ type Kind = "hedge" | "block" | "bed" | "shrub" | "meadow" | "prairie" | "wild";
 export type GardenFile = { /** Millimeters in an average year, for the color of wild grass. */ rain?: number; plants: [id: string, kind: Kind, line: number[], high?: number, wide?: number][] };
 /** East and south, in meters. */
 export type Spot = [x: number, z: number];
-export type Plant = { kind: Kind; line: Spot[]; high: number; wide: number; seed: number; box: [x0: number, z0: number, x1: number, z1: number] };
+export type Plant = { kind: Kind; line: Spot[]; high: number; wide: number; seed: number; /** For a shrub on a bank that isn't part of the map's ground, how high it stands. */ y?: number; leaf?: Rgb; bloom?: Rgb; box: [x0: number, z0: number, x1: number, z1: number] };
 /** `cards` and `corners` are the most that are ever drawn. `leaves` is how far plants have leaves, and `reach` how far they are drawn at all. */
 export type Limits = { cards: number; corners: number; leaves: number; reach: number; thick: number };
 export const DESKTOP: Limits = { cards: 60_000, corners: 60_000, leaves: 110, reach: 240, thick: 1 };
@@ -187,14 +187,15 @@ export function* planting(plants: Plant[], x: number, z: number, sheet: Sheet, l
       if (sheet.corners + PIECE > limits.corners) return;
       const [[px, pz]] = line;
       roll = dice(seed);
-      const r = high * (0.45 + 0.15 * roll()), q = r * 0.7;
+      const r = wide / 2 || high * (0.45 + 0.15 * roll()), q = r * 0.7;
       if (room(px, pz) >= r) {
-        const y = ground(px, pz), part = share(px, pz) || 0.03, grow = size(part), c = GREENS[seed % GREENS.length];
+        const y = p.y ?? ground(px, pz), part = share(px, pz) || 0.03, grow = size(part), c = p.leaf ?? GREENS[seed % GREENS.length], tone = (): Rgb => { if (!p.leaf) return green(seed); const k = 0.8 + 0.4 * roll(); return [p.leaf[0] * k, p.leaf[1] * k, p.leaf[2] * k]; };
         // A small dome behind the leaves, so there is something to see where they don't show.
         const ring = (a: number, up: number, out: number) => [px + Math.cos(a) * r * out, y + high * up, pz + Math.sin(a) * r * out, Math.cos(a), up, Math.sin(a), c] as const;
         for (let k = 0; k < 6; k++) { const a = k * 1.0472, b = a + 1.0472, [a0, b0, a1, b1, tip] = [ring(a, -0.05, 0.55), ring(b, -0.05, 0.55), ring(a, 0.5, 0.75), ring(b, 0.5, 0.75), ring(a, 0.85, 0)]; for (const v of [a0, b0, b1, a0, b1, a1, a1, b1, tip]) corner(...v); }
-        for (let k = Math.ceil(230 * Math.min(1, high) * part); k > 0; k--) { const a = roll() * 6.283, v = roll() * 1.05 - 0.05, c = Math.sqrt(1 - v * v), d = 0.7 + 0.32 * roll(), nx = Math.cos(a) * c, nz = Math.sin(a) * c; card(px + nx * r * d, y + high * (0.1 + 0.85 * Math.max(0, v) * d), pz + nz * r * d, (0.3 + 0.14 * roll()) * Math.min(1.3, high) * Math.min(1.8, grow), nx, v + 0.15, nz, green(seed), roll() * 2 | 0, 0.25 + 0.7 * Math.max(0, v) * d); }
-        stand(px, pz, Math.min(q, 1.5), high * 0.9);
+        for (let k = Math.ceil((wide ? 95 * Math.min(1.4, wide * Math.max(0.5, high)) : 230 * Math.min(1, high)) * part); k > 0; k--) { const a = roll() * 6.283, v = roll() * 1.05 - 0.05, c = Math.sqrt(1 - v * v), d = 0.7 + 0.32 * roll(), nx = Math.cos(a) * c, nz = Math.sin(a) * c; card(px + nx * r * d, y + high * (0.1 + 0.85 * Math.max(0, v) * d), pz + nz * r * d, (0.3 + 0.14 * roll()) * Math.min(1.3, wide ? 1.3 * Math.max(0.6, high) : high) * Math.min(1.8, grow), nx, v + 0.15, nz, tone(), roll() * 2 | 0, 0.25 + 0.7 * Math.max(0, v) * d); if (p.bloom && v > 0.25 && roll() < 0.45) card(px + nx * r, y + high * (0.18 + 0.84 * v), pz + nz * r, (0.065 + 0.04 * roll()) * Math.min(1.5, grow), nx, v + 0.4, nz, p.bloom, FLOWER, 0.9); }
+        // People wade through the low plants on a slope beside stairs. They stand so close that whoever left the steps would be stuck between them.
+        if (p.y === undefined) stand(px, pz, Math.min(q, 1.5), high * 0.9);
       }
       yield;
     } else if (p.kind === "hedge") {
@@ -395,8 +396,8 @@ async function spraysOf(small: boolean) {
 export const shadeOf = (uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
 
 /** The hedges, shrubs and flower beds near a person. `solid` hears what people can bump into. */
-export function gardenOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: GardenFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, solid: (list: Post[]) => void) {
-  const plants = plantsOf(file, spot), limits = small ? PHONE : DESKTOP, leafy = { value: limits.leaves }, picture: THREE.IUniform<THREE.Texture | null> = { value: null }, pictured = { value: 0 };
+export function gardenOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: GardenFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, solid: (list: Post[]) => void, more: Plant[] = []) {
+  const plants = [...plantsOf(file, spot), ...more], limits = small ? PHONE : DESKTOP, leafy = { value: limits.leaves }, picture: THREE.IUniform<THREE.Texture | null> = { value: null }, pictured = { value: 0 };
   const leaves = new THREE.ShaderMaterial({ vertexShader: cardVertex, fragmentShader: cardFragment, side: THREE.DoubleSide, uniforms: { ...uniforms, uLeaves: picture } });
   const body = new THREE.ShaderMaterial({ vertexShader: bodyVertex, fragmentShader: bodyFragment, side: THREE.DoubleSide, uniforms: { ...uniforms, uLeafy: leafy, uLeaves: picture, uPictured: pictured } });
   const shade = shadeOf(uniforms);

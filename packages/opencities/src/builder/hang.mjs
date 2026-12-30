@@ -44,9 +44,46 @@ export function liftRoads(scene, b, center) {
   });
   // Beside a road at the right height, another one can still be too low. A lower deck, right under it, belongs there.
   const under = (o) => own.some((q) => q !== o && q.half && q.half.z > o.half.z && Math.abs(q.half.m - o.half.m) < (q.d[0] + o.d[0]) / 2 - 1);
-  const low = own.filter((o) => road <= high - LOW || (o.half && Math.abs(o.half.m) < b.width / 2 && o.half.z <= high - LOW && !under(o)));
-  for (const { d, points } of low) points.forEach(([s], i) => { const z = Math.round((high - Math.max(0, -s, s - long) * SLOPE) * 2); if (z > d[3 + i * 3]) d[3 + i * 3] = z; });
+  const low = own.filter((o) => (road <= high - LOW ? !o.half || o.half.z <= high - LOW : o.half && Math.abs(o.half.m) < b.width / 2 && o.half.z <= high - LOW && !under(o)));
+  // Beside a road at the right height, the low one goes as high as the nearest such road, and no higher.
+  const right = road > high - LOW ? own.filter((o) => o.half && !low.includes(o) && o.half.z > high - LOW) : [];
+  const top = (o, s) => {
+    const side = o.half && right.reduce((p, q) => (p && Math.abs(p.half.m - o.half.m) <= Math.abs(q.half.m - o.half.m) ? p : q), null);
+    if (!side) return high;
+    const q = side.points, k = q.findIndex((_, i) => i && (q[i - 1][0] - s) * (q[i][0] - s) <= 0), z = (i) => side.d[3 + i * 3] / 2;
+    if (k < 1) return z(Math.abs(q[0][0] - s) < Math.abs(q.at(-1)[0] - s) ? 0 : q.length - 1);
+    return z(k - 1) + ((z(k) - z(k - 1)) * (s - q[k - 1][0])) / (q[k][0] - q[k - 1][0] || 1);
+  };
+  const old = scene.decks.map((d) => d.slice());
+  for (const o of low) o.points.forEach(([s], i) => { const { d } = o, z = Math.round((top(o, Math.max(0, Math.min(long, s))) - Math.max(0, -s, s - long) * SLOPE) * 2); if (z > d[3 + i * 3]) d[3 + i * 3] = z; });
+  carryOn(scene, old);
   return low.length;
+}
+
+/** The roads that go on from a lifted one rise with it and sink back to their own heights, so no road breaks off in the air. `old` holds the roads as they were. The posts under them grow too. */
+function carryOn(scene, old) {
+  const { decks } = scene, size = (d) => (d.length - 1) / 3, meets = (d, i, e, k) => Math.hypot(d[1 + i * 3] - e[1 + k * 3], d[2 + i * 3] - e[2 + k * 3]) <= 2 && Math.abs(d[3 + i * 3] - e[3 + k * 3]) <= 3;
+  const roads = old.flatMap((d, n) => (d[0] >= 2 ? [n] : [])), raised = (n, i) => decks[n][3 + i * 3] - old[n][3 + i * 3], queue = roads.filter((n) => old[n].some((v, i) => v !== decks[n][i]));
+  if (!queue.length) return;
+  const last = (n, i) => i === 0 || i === size(old[n]) - 1;
+  while (queue.length) {
+    const n = queue.shift();
+    for (let i = 0; i < size(old[n]); i++) if (raised(n, i) > 0) for (const m of roads) if (m !== n) for (let k = 0; k < size(old[m]); k++) {
+      if (!(last(n, i) || last(m, k)) || decks[m][3 + k * 3] >= decks[n][3 + i * 3] || !meets(old[n], i, old[m], k)) continue;
+      const e = decks[m], was = old[m], from = decks[n][3 + i * 3], far = (j) => Math.hypot(e[1 + j * 3] - e[4 + j * 3], e[2 + j * 3] - e[5 + j * 3]) / 2;
+      e[3 + k * 3] = from;
+      for (const step of [-1, 1]) {
+        const end = step < 0 ? 0 : size(e) - 1, rise = from - was[3 + k * 3], along = [0];
+        for (let j = k; j !== end; j += step) along.push(along.at(-1) + far(step < 0 ? j - 1 : j));
+        // Where it reaches the ground, it has to be back at its own height.
+        const loose = !roads.some((r) => r !== m && old[r].length > 4 && Array.from({ length: size(old[r]) }, (_, q) => q).some((q) => meets(was, end, old[r], q)));
+        along.slice(1).forEach((far, a) => { const j = k + step * (a + 1), z = Math.round(Math.min(from - far * SLOPE * 2, loose ? was[3 + j * 3] + rise * (1 - far / along.at(-1)) : Infinity)); if (z > e[3 + j * 3]) e[3 + j * 3] = z; });
+      }
+      if (!queue.includes(m)) queue.push(m);
+    }
+  }
+  const before = roadHeights(old), after = roadHeights(decks);
+  for (const q of scene.posts ?? []) { const z = before(q, 4), now = after(q, 4); if (z !== null && now > z && Math.abs(q[2] / 2 - z) < 2) q[2] = Math.round((q[2] + (now - z) * 2) * 10) / 10; }
 }
 
 /** The scene with these bridges drawn on it. What stood there for them goes: their old cables and ropes, and the plain blocks of their towers. */
@@ -65,6 +102,7 @@ export function hang(scene, bridges, center) {
   if (scene.banks) scene.banks = again(scene.banks);
   if (scene.oneWay?.decks) scene.oneWay.decks = again(scene.oneWay.decks);
   if (scene.deckPaths) scene.deckPaths = Object.fromEntries(Object.entries(scene.deckPaths).flatMap(([i, kind]) => (moved.has(Number(i)) ? [[moved.get(Number(i)), kind]] : [])));
+  if (scene.drives) scene.drives = scene.drives.map((d) => d.flatMap(([list, i]) => (list !== "decks" ? [[list, i]] : moved.has(i) ? [[list, moved.get(i)]] : [])));
   scene.decks = scene.decks.filter((_, i) => keep[i]);
   scene.deckColors = colors.filter((_, i) => keep[i]);
   scene.beams = (scene.beams ?? []).filter((r) => !mine([[r[2], r[3]], [r[5], r[6]]]));

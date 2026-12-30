@@ -161,7 +161,7 @@ export function checkBridge(b, file) {
   return bad;
 }
 
-const MODEL = ["id", "name", "building", "by", "at", "source", "license", "partly", "hollow", "land", "near", "terrainFit", "replaces", "houses", "fences", "open", "road", "notes", "corners", "faces"];
+const MODEL = ["id", "name", "building", "by", "at", "source", "license", "partly", "hollow", "land", "near", "terrainFit", "afloat", "replaces", "houses", "fences", "open", "road", "notes", "corners", "faces"];
 const OPEN = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "CC0-1.0", "CC-BY-4.0", "ODbL-1.0"], KINDS = ["plain", "windows", "glass", "stone", "bands", "lit", "flood"];
 /** The height of a map's lowest ground above its zero. A measured map counts from the sea, so an inland city's is far above it. */
 export function lowestOf(hills) {
@@ -183,7 +183,7 @@ export function checkModel(m, file, { center, reach, outlines, low = 0 }) {
     else if (!m.houses.some((h) => h.building === m.building)) say(`"houses" must include ${m.building}, the model's own building`);
   }
   if (m.fences !== undefined && !(Array.isArray(m.fences) && m.fences.length && m.fences.every((id) => /^w\d{1,15}$/.test(id)))) say('"fences" must be a list of the fences and walls on the map that this model draws');
-  for (const k of ["partly", "hollow", "land", "near", "terrainFit"]) if (m[k] !== undefined && typeof m[k] !== "boolean") say(`"${k}" must be true or false`);
+  for (const k of ["partly", "hollow", "land", "near", "terrainFit", "afloat"]) if (m[k] !== undefined && typeof m[k] !== "boolean") say(`"${k}" must be true or false`);
   if (!spot(m.at)) say("needs \"at\", as [latitude, longitude]");
   else if (Math.max(...project(center).to({ lat: m.at[0], lon: m.at[1] }).map(Math.abs)) > reach * 2) say("is outside this map");
   say(link(m.source, "source"));
@@ -565,6 +565,19 @@ export function checkBorder({ source, checked, rings }, { center, reach }) {
   return bad;
 }
 
+/** Cars follow each drive from one piece to the next, so every piece has to begin near the end of the one before it. */
+export function checkDrives({ drives, roads = [], decks = [] }) {
+  if (drives === undefined) return [];
+  const lists = { roads, decks }, piece = ([list, i] = []) => (Object.hasOwn(lists, list) ? lists[list][i] : undefined);
+  const fits = (d) => Array.isArray(d) && d.length > 0 && d.every((p, k) => {
+    const now = piece(p), before = k ? d[k - 1][0] : null;
+    if (!now || !k) return !!now;
+    const last = piece(d[k - 1]), [x, y] = last.slice(before === "decks" ? -3 : -2);
+    return Math.hypot(now[1] - x, now[2] - y) / 2 <= 30;
+  });
+  return Array.isArray(drives) && drives.every(fits) ? [] : ["\"drives\" must list pieces of \"roads\" and \"decks\" that follow each other. Run the script that made them again"];
+}
+
 /** Maps can only join when it is known how high each one's zero is, and where it is on the world grid. */
 export function checkJoins(place, scene) {
   const bad = [], low = scene.hills?.low, { elevation } = place, real = (v) => Number.isFinite(v) && v > -430 && v < 9000;
@@ -670,6 +683,7 @@ export function checkMosaics(mosaics, file) {
   const known = new Set(file?.flights?.map((f) => f[0]));
   return mosaics.flatMap((m) => [
     !m?.name && '"mosaics" needs a "name" for each', !(m?.colors?.length > 1 && m.colors.every((c) => HEX.test(c))) && `${m?.name}: "colors" needs two or more, from the lowest step to the highest`,
+    m?.ribbons !== undefined && !(m.ribbons?.length > 1 && m.ribbons.every((c) => HEX.test(c))) && `${m?.name}: "ribbons" needs two or more colors, from the lowest step to the highest`, m?.garden !== undefined && !(m.garden >= 1 && m.garden <= 12) && `${m?.name}: "garden" is how many meters are planted on both sides, from 1 to 12`,
     !/^https:\/\//.test(m?.source ?? "") && `${m?.name}: needs a "source", a page that describes it`, ...(m?.flights?.length ? m.flights.filter((f) => !known.has(f)).map((f) => `${m.name}: ${f} isn't in stairs.json`) : [`${m?.name}: needs "flights", their map ids`]),
   ].filter(Boolean));
 }
@@ -883,6 +897,7 @@ export function checkPlace(folder) {
   for (const m of checkStyleName(place, ownStyle, Object.keys(STYLES), placeFolders().filter((f) => existsSync(join(f, "place.json")) && JSON.parse(readFileSync(join(f, "place.json"), "utf8")).style === place.style))) say("place.json", m);
   if (existsSync(join(folder, "houses.json"))) try { for (const m of checkHouses(read("houses.json"), place.center, existsSync(join(folder, "road-facts.json")) ? read("road-facts.json") : undefined)) say("houses.json", m); } catch (e) { say("houses.json", e.message); }
   if (!["city", "park"].includes(place.kind)) say("place.json", "\"kind\" must be city or park");
+  for (const h of place.hillsInWater ?? []) if (!(Array.isArray(h.at) && h.at.length === 2 && h.at.every(Number.isFinite) && h.radius > 0 && h.radius <= 5000 && h.why)) say("place.json", "each of \"hillsInWater\" needs \"at\", a \"radius\" of at most 5000 m and \"why\"");
   if (place.tallGrass) for (const m of checkTallGrass(place.tallGrass, existsSync(join(folder, "gardens.json")) ? read("gardens.json").plants : [])) say("place.json", m);
   if (place.wildGrass) for (const m of checkWildGrass(place.wildGrass, place.center[0], existsSync(join(folder, "gardens.json")) ? read("gardens.json") : null, place.sources)) say("place.json", m);
   for (const m of checkMosaics(place.mosaics, existsSync(join(folder, "stairs.json")) ? read("stairs.json") : null)) say("place.json", m);
@@ -902,6 +917,7 @@ export function checkPlace(folder) {
   const fine = scene.hills?.fine, cells = (scene.hills?.across ?? 1) ** 2;
   if (fine && !(Number.isInteger(fine.across) && fine.across > 1 && fine.steps?.length === fine.squares?.length * fine.across ** 2 && fine.squares.every((q, i) => Number.isInteger(q) && (q > 0 || (!i && q >= 0))) && fine.squares.reduce((a, b) => a + b, 0) < cells)) say("scene.json", "\"hills.fine\" needs \"across\", its squares in order, and across × across heights for each of them");
   if (scene.oneWay && !["roads", "decks"].every((k) => scene.oneWay[k]?.every((i) => scene[k]?.[i]?.[0] >= BUSY))) say("scene.json", "\"oneWay\" must be places in the lists of \"roads\" and \"decks\". Run \"npm run roads\" again");
+  for (const m of checkDrives(scene)) say("scene.json", m);
   for (const m of checkJoins(place, scene)) say("place.json", m);
   if (place.pits) { if (!scene.hills) say("place.json", "has \"pits\", which need a map with hills"); else for (const m of checkPits(place.pits, { center: place.center, reach: scene.reach })) say("place.json", m); }
   for (const m of checkWild(scene)) say("scene.json", m);

@@ -70,11 +70,14 @@ for (const place of process.argv.slice(2)) {
       await wait(1500);
       const from = performance.now(), walker = await m.city.explore("/avatars", "a"), until = performance.now();
       if (!walker) throw new Error("Nobody started to walk");
+      // The first picture on foot may still freeze the page, so the walk is only there after it.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r))));
+      const seen = performance.now() - from;
       await wait(4000);
       const stops = m.tasks.filter(([at, long]) => at + long > from).map(([, long]) => long);
-      return { until: until - from, longest: Math.max(0, ...stops), over: stops.reduce((sum, long) => sum + Math.max(0, long - 50), 0) };
+      return { seen, until: until - from, longest: Math.max(0, ...stops), over: stops.reduce((sum, long) => sum + Math.max(0, long - 50), 0) };
     });
-    rows.push({ place, "walking after ms": Math.round(r.until), "longest freeze ms": Math.round(r.longest), "all freezes over 50 ms": Math.round(r.over) });
+    rows.push({ place, "walking after ms": Math.round(r.until), "first picture on foot after ms": Math.round(r.seen), "longest freeze ms": Math.round(r.longest), "all freezes over 50 ms": Math.round(r.over) });
     await context.close();
     continue;
   }

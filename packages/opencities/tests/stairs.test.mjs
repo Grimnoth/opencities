@@ -3,8 +3,9 @@ import * as THREE from "three";
 import test from "node:test";
 import { stairsFrom } from "../src/builder/stairs.mjs";
 import { checkMosaics, checkStairs } from "../src/check.mjs";
+import { DESKTOP, planting, sheetOf } from "../src/engine/explore/garden.ts";
 import { roadsOf } from "../src/engine/explore/roads.ts";
-import { beside, flightsOf, stairsOf, stretchesOf, treadAt, treadsOf } from "../src/engine/explore/stairs.ts";
+import { bankAt, banksOf, beside, flightsOf, plantedOn, stairsOf, stretchesOf, treadAt, treadsOf } from "../src/engine/explore/stairs.ts";
 import { unpack } from "../src/engine/garden-kinds.mjs";
 
 const place = { center: [37.76, -122.44], reach: 1000 }, KX = 111320 * Math.cos((37.76 * Math.PI) / 180);
@@ -125,4 +126,30 @@ test("the check names what is wrong", () => {
   assert.deepEqual(checkMosaics(undefined, null), []);
   assert.equal(checkMosaics([{ ...tiles, flights: ["w9"] }], good).length, 1);
   assert.equal(checkMosaics([{ ...tiles, colors: ["blue"], source: "" }], good).length, 2);
+});
+
+test("the planted slope beside tiled stairs meets the steps, the next stretch and the ground", () => {
+  const ground = (x) => x * 0.4, stretch = (a, b) => ({ line: [[a, 0], [b, 0]], half: 1, up: 1, beside: 0, treads: [{ from: 0, to: b - a, low: ground(a) + 0.5, high: ground(b) + 1 }] });
+  const list = [stretch(0, 5), stretch(5, 9)], banks = banksOf(list, 6, ground);
+  assert.equal(banks[0].ends[1], banks[1].ends[0]);
+  // It starts and ends at the ground, and never stands over the steps.
+  assert.ok(Math.abs(banks[0].ends[0] - ground(0)) < 0.2 && Math.abs(banks[1].ends[1] - ground(9)) < 0.2);
+  assert.ok(banks[0].ends[1] <= ground(5) + 0.5 + 1e-9);
+  const beside = bankAt(list[0], 4.9, 1.4, banks[0], ground), far = bankAt(list[0], 4.9, 7.2, banks[0], ground);
+  assert.ok(beside > ground(4.9) + 0.4 && far < ground(4.9) + 0.1 && far >= ground(4.9));
+  assert.equal(bankAt(list[0], 4.9, 9, banks[0], ground), -Infinity);
+  const plants = plantedOn(list[0], banks[0], ground);
+  assert.ok(plants.length > 10);
+  assert.deepEqual(plants, plantedOn(list[0], banks[0], ground));
+  // They let people through, while a shrub of the same size elsewhere doesn't.
+  const solids = (all) => { const sheet = sheetOf(DESKTOP); for (const _ of planting(all, ...plants[0].line[0], sheet, DESKTOP, ground, () => 9)); return sheet.solid.length; };
+  assert.equal(solids(plants), 0);
+  assert.ok(solids(plants.map(({ y, ...p }) => p)) > 5);
+  // Nothing grows over the steps.
+  for (const p of plants) assert.ok(Math.abs(p.line[0][1]) - p.wide / 2 > 1);
+});
+test("the check names a garden that is too wide and a color that isn't one", () => {
+  const said = JSON.stringify(checkMosaics([{ name: "Steps", flights: ["w1"], colors: ["#112233", "#445566"], ribbons: ["blue", "#445566"], garden: 40 }], { flights: [["w1", "steps", [0, 0, 1, 1]]] }));
+  assert.match(said, /ribbons/);
+  assert.match(said, /garden/);
 });

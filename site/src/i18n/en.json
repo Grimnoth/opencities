@@ -758,6 +758,7 @@
   "dev.submit.reopen": "Open it again",
   "dev.submit.reopened": "Open again",
   "dev.cannot.stale": "Its card is about an older commit, so it needs a new card first.",
+  "dev.cannot.old": "You chose this a while ago. Look again, then choose.",
   "dev.cannot.closed": "Somebody has closed it.",
   "dev.cannot.merged": "It has already landed.",
   "dev.cannot.checks": "A check failed or is still running.",

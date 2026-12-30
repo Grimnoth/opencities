@@ -8,6 +8,7 @@ import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
 import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
+import { settleWater } from "../../packages/opencities/src/builder/water.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
 import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
 import { walksOf } from "../../packages/opencities/src/engine/freeways.ts";
@@ -49,6 +50,8 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
     raw = Buffer.from(JSON.stringify(data));
     files.set("scene.json", raw);
   }
+  // The water lies level before anything is placed by it.
+  const ships = new Set(read("models").filter((m) => m.afloat).map((m) => m.id)), away = flatten(place.center), calm = settleWater(data, (name) => ships.has(name), place.hillsInWater?.map(({ at, radius }) => [...away(at).map((v) => v / 2), radius]));
   // The few freeways with a sidewalk, from what the map says about its streets.
   const said = existsSync(join(folder, "road-facts.json")) ? roadFactsOf(json(join(folder, "road-facts.json")), data) : null, walks = said ? walksOf(data.roads, said.road) : [];
   if (walks.length) data.walks = walks;
@@ -57,7 +60,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans });
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shared || smoothed || sites || walks.length || buried.length ? JSON.stringify(data) : raw;
+  const scene = shared || smoothed || sites || calm || walks.length || buried.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);

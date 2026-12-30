@@ -159,13 +159,15 @@ export function answerIn(text) {
 }
 /** The start of Claude's card inside its comment. site/src/lib/decisions.ts looks for the same words. A maintainer's card has another marker, so the two can't be mistaken for each other. */
 const CARD = "<!-- opencities:claude-card v1\n";
+/** At most `most` letters of a text. A longer one ends after a whole word, with three dots, so nobody reads half a word. */
+const endsAt = (text, most) => (text.length <= most ? text : `${text.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
 /**
  * Claude's card for /dev/queue, at the end of its comment, where GitHub doesn't show it. Empty when a part is missing: a card never changes or stops a review.
  * It names the commit and the review it belongs to. What Claude found and couldn't read comes from the review, not from more questions.
  * Every line of Claude's starts with "Claude found" or "Claude couldn't read", so none can pass for one that the page adds from GitHub. The draft is for a person to send: nothing here does.
  */
 export function cardIn(answer, { unread, sha, review, number }) {
-  const c = answer.card ?? {}, cut = (v, most) => String(v).trim().slice(0, most);
+  const c = answer.card ?? {}, cut = (v, most) => endsAt(String(v).trim(), most);
   if (!["does", "risk", "why"].every((k) => typeof c[k] === "string" && c[k].trim())) return "";
   const stopped = answer.verdict === "stop";
   const card = {

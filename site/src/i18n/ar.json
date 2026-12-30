@@ -806,6 +806,7 @@
   "dev.submit.reopen": "أعد فتحه",
   "dev.submit.reopened": "مفتوح من جديد",
   "dev.cannot.stale": "بطاقته تصف إيداعًا أقدم، لذا يحتاج أولًا إلى بطاقة جديدة.",
+  "dev.cannot.old": "اخترت هذا منذ مدة. اطّلع عليه مجددًا ثم اختر.",
   "dev.cannot.closed": "أغلقه أحدهم.",
   "dev.cannot.merged": "دُمج بالفعل.",
   "dev.cannot.checks": "هناك فحص فشل أو ما زال قيد التشغيل.",

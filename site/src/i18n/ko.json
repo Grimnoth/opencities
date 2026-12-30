@@ -758,6 +758,7 @@
   "dev.submit.reopen": "다시 열기",
   "dev.submit.reopened": "다시 열림",
   "dev.cannot.stale": "카드가 이전 커밋 기준이라, 새 카드가 먼저 필요합니다.",
+  "dev.cannot.old": "선택한 지 시간이 지났습니다. 다시 살펴보고 선택하세요.",
   "dev.cannot.closed": "누군가 이미 닫았습니다.",
   "dev.cannot.merged": "이미 병합되었습니다.",
   "dev.cannot.checks": "실패했거나 아직 실행 중인 검사가 있습니다.",

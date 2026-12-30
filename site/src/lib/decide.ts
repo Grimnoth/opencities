@@ -18,13 +18,17 @@ export type Batch = { dry: boolean; asked?: string; decisions: Said[] };
 export type Undo = { number: number; sha: string; what: "back" | "open" };
 export const BATCH = 10;
 /** Why a decision wasn't sent. The page has words for each. */
-export const REASONS = ["moved", "stale", "closed", "merged", "draft", "hold", "checks", "claude", "waiting", "spoke", "changes", "twin", "github", "look", "role", "assigned", "card", "option", "note", "down", "still", "signin"] as const;
+export const REASONS = ["moved", "stale", "closed", "merged", "draft", "hold", "checks", "claude", "waiting", "spoke", "changes", "twin", "github", "look", "role", "assigned", "card", "old", "option", "note", "down", "still", "signin"] as const;
 export type Reason = (typeof REASONS)[number];
 export type No = { why: Reason; who?: string };
 /** What became of one: it can be sent, it waits for a train, its author has it, it is closed, open again, or off the train. */
 export type Done = { ok: "ready" | "train" | "author" | "closed" | "open" | "back"; url?: string; /** It conflicts with main, which has to be solved before the Go can land it. */ conflicts?: true };
 /** A choice after a Take back. The next Submit doesn't send that Go again. Its note stays, and so does a Not yet or No that was chosen since. */
 export const withoutGo = (c: Choice): Choice => (doesOf(c.choice) === "go" ? { ...c, choice: "" } : c);
+/** How long a Go counts that nobody has sent. */
+const LASTS = 6 * 3_600_000;
+/** The choices that this browser kept, on a page from the time `at`. A Go of long ago has to be chosen again beside what is there now. Its note stays, and so does a Not yet or No. */
+export const aged = (kept: Record<number, Choice>, at: string): Record<number, Choice> => Object.fromEntries(Object.entries(kept).map(([n, c]) => [n, doesOf(c.choice) === "go" && !(Date.parse(at) - Date.parse(c.read ?? "") <= LASTS) ? { ...c, card: "old" } : c]));
 /** Whether somebody closed one that was waiting for a train or its author, so that the answer from before says nothing any more. */
 export const closedSince = (a: Answer, now?: { closed?: boolean }) => "ok" in a && (a.ok === "train" || a.ok === "author") && !!now?.closed;
 export type Answer = { number: number } & (No | Done);
@@ -63,7 +67,7 @@ const PAGES = 5;
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 /** What stops a new Go and no train asks about, so that a Go from before would still land. */
-const UNASKED: Reason[] = ["spoke", "card", "option", "assigned", "waiting", "look", "down"];
+const UNASKED: Reason[] = ["spoke", "card", "old", "option", "assigned", "waiting", "look", "down"];
 const failed = (status: number): Reason => (status === 401 ? "signin" : [403, 404, 422].includes(status) ? "look" : "down");
 
 /** The decisions in a request, or null when it isn't one that our page sends. */
@@ -123,7 +127,7 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   // An author has to hear why. Nobody has to write that to themselves.
   if (does !== "go") return d.note.trim() || same(p.author?.login, me) ? null : { why: "note" };
   // What isn't shown could be the label hold, or a person who said no. A take-back has rules of its own, and a mark never counts for one.
-  if (!l.main.includes(d.main)) return { why: "card" };
+  if (!l.main.includes(d.main)) return { why: "old" };
   if (!files || !p.author || [p.tags, p.said, p.judged].some((x) => x.nodes.length !== x.totalCount) || (commitOf(p)?.statusCheckRollup?.contexts.totalCount ?? 0) > 100 || p.body?.startsWith("<!-- take-back ") || p.headRefName.startsWith("take-back/")) return { why: "look" };
   if (!mayClear(l.people, me, p.author.login, files, l.places)) return { why: "role" };
   if (files.some((f) => f.startsWith(".github/"))) return { why: "github" };

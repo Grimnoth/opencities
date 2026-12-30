@@ -758,6 +758,7 @@
   "dev.submit.reopen": "もう一度開く",
   "dev.submit.reopened": "再オープン済み",
   "dev.cannot.stale": "カードが古いコミットのものなので、先に新しいカードが必要です。",
+  "dev.cannot.old": "選んでから時間がたっています。もう一度確認してから選んでください。",
   "dev.cannot.closed": "誰かがクローズしました。",
   "dev.cannot.merged": "すでにマージされています。",
   "dev.cannot.checks": "チェックが失敗したか、まだ実行中です。",

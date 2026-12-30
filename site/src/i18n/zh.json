@@ -758,6 +758,7 @@
   "dev.submit.reopen": "重新打开",
   "dev.submit.reopened": "已重新打开",
   "dev.cannot.stale": "它的卡片写的还是旧提交，得先写一张新卡片。",
+  "dev.cannot.old": "这是你一段时间前选的。请再看一遍，然后选择。",
   "dev.cannot.closed": "已经有人把它关闭了。",
   "dev.cannot.merged": "它已经合并了。",
   "dev.cannot.checks": "有检查未通过，或仍在运行。",

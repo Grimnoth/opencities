@@ -758,6 +758,7 @@
   "dev.submit.reopen": "Buka lagi",
   "dev.submit.reopened": "Terbuka lagi",
   "dev.cannot.stale": "Kartunya membahas commit lama, jadi perlu kartu baru dulu.",
+  "dev.cannot.old": "Kamu memilih ini sudah agak lama. Lihat lagi, lalu pilih.",
   "dev.cannot.closed": "Sudah ada yang menutupnya.",
   "dev.cannot.merged": "Ini sudah digabung.",
   "dev.cannot.checks": "Ada pemeriksaan yang gagal atau masih berjalan.",

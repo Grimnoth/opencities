@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { alone, ask, decide } from "../src/lib/ask.ts";
-import { BATCH, batchOf, closedSince, doesOf, isSent, saidOf, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
+import { aged, BATCH, batchOf, closedSince, doesOf, isSent, saidOf, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
 import { leave } from "../src/lib/one.ts";
 import { clearedBy, mergersOf, objection } from "../scripts/auto-merge.mjs";
 import { answers, keptOf, MARKER, restore } from "../src/lib/decisions.ts";
@@ -102,7 +102,7 @@ test("a dry run says what can't be sent, and writes nothing", async () => {
   assert.deepEqual([1, 2, 3, 4, 5].map((n) => got[n].why ?? got[n].ok), ["look", "look", "look", "look", "ready"]);
   const twins = hub([{ number: 1 }, { number: 2, head: headOf(1) }]);
   assert.deepEqual((await send(twins, [said(1)], { dry: true }))[1], { why: "twin", who: "#2" });
-  for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "card", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
+  for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "old", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
 });
 
 test("a choice counts only for the card that was on the page", async () => {
@@ -270,6 +270,15 @@ test("a choice keeps the main that was on the page when it was made, whatever th
   const next = saidOf({ ...item, number: 2, head: headOf(2) }, keptOf({ sha: headOf(2), card: "", head: headOf(2), choice: "Go", note: "" }, later), later.at), h = hub([{ number: 1 }, { number: 2 }], { main: [MAIN, OLD] });
   await send(h, [saidOf(item, again, later.at), { ...next, read: iso(START) }]);
   assert.deepEqual([1, 2].map((n) => clearedBy(h.state.get(n).mark, { number: n, author: "ana", files: h.state.get(n).files }, PEOPLE).read), [OLD.slice(0, 12), MAIN.slice(0, 12)]);
+});
+
+test("a Go that nobody sent for a long time has to be chosen again", () => {
+  const item = { number: 1, head: headOf(1), card: null }, now = iso(START), hours = (n) => iso(START - n * 3_600_000);
+  const kept = (choice, read) => aged(restore([item], { 1: { sha: headOf(1), card: "", head: headOf(1), choice, note: "Lovely.", ...(read && { read }), main: MAIN } }), now)[1];
+  assert.ok(answers(kept("Go", hours(5)), item));
+  // One that an older page kept doesn't say when.
+  for (const read of [hours(7), undefined]) { const old = kept("Go", read); assert.equal(answers(old, item), false); assert.deepEqual([old.choice, old.note], ["Go", "Lovely."]); }
+  for (const choice of ["Not yet", "No", ""]) assert.ok(answers(kept(choice, hours(70)), item), "what lands nothing stays");
 });
 
 test("one that somebody closed later doesn't go on waiting", () => {

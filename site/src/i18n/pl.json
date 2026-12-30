@@ -782,6 +782,7 @@
   "dev.submit.reopen": "Otwórz ponownie",
   "dev.submit.reopened": "Znowu otwarte",
   "dev.cannot.stale": "Karta opisuje starszy commit, więc najpierw potrzebna jest nowa.",
+  "dev.cannot.old": "Ten wybór jest sprzed dłuższego czasu. Obejrzyj jeszcze raz i wybierz.",
   "dev.cannot.closed": "Ktoś to już zamknął.",
   "dev.cannot.merged": "Jest już scalone.",
   "dev.cannot.checks": "Jedno ze sprawdzeń nie przeszło albo jeszcze trwa.",

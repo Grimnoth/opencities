@@ -758,6 +758,7 @@
   "dev.submit.reopen": "Mở lại",
   "dev.submit.reopened": "Đã mở lại",
   "dev.cannot.stale": "Thẻ của nó viết cho commit cũ, nên phải có thẻ mới trước đã.",
+  "dev.cannot.old": "Bạn đã chọn mục này từ khá lâu. Hãy xem lại rồi chọn.",
   "dev.cannot.closed": "Đã có người đóng nó.",
   "dev.cannot.merged": "Nó đã được gộp rồi.",
   "dev.cannot.checks": "Có bước kiểm tra không đạt hoặc vẫn đang chạy.",

@@ -758,6 +758,7 @@
   "dev.submit.reopen": "Riaprila",
   "dev.submit.reopened": "Riaperta",
   "dev.cannot.stale": "La sua scheda riguarda un commit più vecchio, quindi prima ne serve una nuova.",
+  "dev.cannot.old": "L’hai scelta un po’ di tempo fa. Guardala di nuovo, poi scegli.",
   "dev.cannot.closed": "Qualcuno l’ha chiusa.",
   "dev.cannot.merged": "È già entrata.",
   "dev.cannot.checks": "Un controllo non è riuscito o è ancora in corso.",

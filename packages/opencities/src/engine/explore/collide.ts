@@ -37,6 +37,18 @@ export function pavedOn(ground: Ground, floors: Deck[] = []): Ground {
   return (x, z) => Math.max(ground(x, z), bridge(x, 1e5, z));
 }
 
+/** The nearest spot on a dock for someone who arrived beside or under it, or null. A link's address is rounded to about a meter, and many docks are hardly wider. */
+export function ontoDock(p: { x: number; z: number }, dock: Ground, ground: Ground): { x: number; z: number } | null {
+  const on = (x: number, z: number) => dock(x, z) > ground(x, z) + 0.05;
+  if (on(p.x, p.z)) return null;
+  for (let r = 0.25; r <= 2; r += 0.25) for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8, x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r;
+    // Only from the water, so nobody is moved off a shore. A little farther in, they don't stand on its edge.
+    if (on(x, z) && dock(x, z) > ground(p.x, p.z) + 0.3) { const far = r + 0.4, bx = p.x + Math.cos(a) * far, bz = p.z + Math.sin(a) * far; return on(bx, bz) ? { x: bx, z: bz } : { x, z }; }
+  }
+  return null;
+}
+
 /** What a person can stand on and bump into: the ground, buildings, raised roads and railways. Sorted into squares, so only the nearest are ever looked at. The railways come after the city, so `railway` answers null until they are there. */
 export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s: Solid, x: number, z: number) => number = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null, pier: () => ((x: number, z: number) => number) | null = () => null) {
   let sunken = nearPit(pits), walking = earth;

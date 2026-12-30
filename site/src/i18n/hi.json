@@ -758,6 +758,7 @@
   "dev.submit.reopen": "फिर से खोलें",
   "dev.submit.reopened": "फिर से खुला",
   "dev.cannot.stale": "इसका कार्ड पुराने commit का है, इसलिए पहले नया कार्ड चाहिए।",
+  "dev.cannot.old": "आपने इसे काफ़ी पहले चुना था। फिर से देखें, फिर चुनें।",
   "dev.cannot.closed": "किसी ने इसे बंद कर दिया है।",
   "dev.cannot.merged": "यह पहले ही merge हो चुका है।",
   "dev.cannot.checks": "कोई जाँच विफल रही है या अभी चल रही है।",
