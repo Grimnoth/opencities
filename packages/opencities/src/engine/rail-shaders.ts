@@ -164,8 +164,8 @@ export const railFragment = /* glsl */ `
     if (vAbout.z > 9.5 && vAbout.z < 10.5) c += uNight * vec3(0.46, 0.38, 0.25);
     if (vAbout.z > 11.5 && vAbout.z < 12.5) c += uNight * vec3(0.07, 0.05, 0.03);
     #endif
-    // Deep in a tunnel there is no light but a little from its mouth. From outside its walls are as light as any.
-    float within = (vAbout.z - floor(vAbout.z + 0.5)) / 0.45; if (within > 0.02 && dot(vN, cameraPosition - vPos) > 0.0) c *= 1.0 - 0.95 * sqrt(min(within, 1.0));
+    // Deep in a tunnel there is no light but a little from its mouth. From outside its walls are as light as any, but far in only the tunnel beside it sees that side.
+    float within = (vAbout.z - floor(vAbout.z + 0.5)) / 0.45; if (within > 0.02 && (within > 0.6 || dot(vN, cameraPosition - vPos) > 0.0)) c *= 1.0 - 0.95 * sqrt(min(within, 1.0));
     gl_FragColor = vec4(haze(c, vDist, vPos), alpha);
   }
 `;
