@@ -34,8 +34,8 @@ export function heightOf(red, green, blue, low, step, steps = STEPS) {
   return k < 1 || k > steps + 1 ? EMPTY : k === steps + 1 ? Infinity : low + (k - 1) * step + (step >> 1);
 }
 
-/** Whether a PNG picture came through to its end. A download that was cut off starts like a good one, so the first bytes don't tell. */
-export const wholePicture = (b) => b.length > 20 && b.readUInt32BE(0) === 0x89504e47 && b.toString("latin1", b.length - 8, b.length - 4) === "IEND";
+/** Whether a PNG picture came through to its end, at the size that was asked for. A download that was cut off starts like a good one, so the first bytes don't tell. */
+export const wholePicture = (b, w, h) => b.length > 24 && b.readUInt32BE(0) === 0x89504e47 && b.toString("latin1", b.length - 8, b.length - 4) === "IEND" && b.readUInt32BE(16) === w && b.readUInt32BE(20) === h;
 
 /** Heights in decimeters above the sea on a square grid around a center, a spot every meter, row by row from the northwest. The grid is kept on disk. */
 export async function heights(layer, center, half) {
@@ -48,7 +48,7 @@ export async function heights(layer, center, half) {
     // A hill higher than the scale is asked for again with a scale that starts where the last one ended.
     for (let from = low, left = true; left && from < 32000; from += STEPS * step) {
       const body = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: name, STYLES: "", SRS: "EPSG:4326", BBOX: box.map((v) => v.toFixed(8)).join(","), WIDTH: String(w), HEIGHT: String(h), FORMAT: "image/png", SLD_BODY: scaleOf(name, from, step) }).toString();
-      const { data, info } = await sharp(await getBytes(SERVER, { body, whole: wholePicture, timeout: 90_000 })).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      const { data, info } = await sharp(await getBytes(SERVER, { body, whole: (b) => wholePicture(b, w, h), timeout: 90_000 })).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
       if (info.width !== w || info.height !== h) throw new Error("Catalonia's laser scan came back in another form.");
       left = false;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
@@ -95,7 +95,7 @@ export async function cataloniaTrees(box, options) {
 /** An aerial photo with the ground under every plant taller than 2 m in green shade. The map draws a tree as one round crown, so without it the pale earth of a photo shines through between the crowns of a thick wood. */
 export async function shadeUnderTrees(photo, [w, s, e, n], size) {
   const body = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: LAYERS.plants.name, STYLES: "", SRS: "EPSG:4326", BBOX: [w, s, e, n].join(","), WIDTH: String(size), HEIGHT: String(size), FORMAT: "image/png", SLD_BODY: scaleOf(LAYERS.plants.name, 20, 10, 60) }).toString();
-  const { data: plants, info: got } = await sharp(await getBytes(SERVER, { body, whole: wholePicture, timeout: 90_000 })).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data: plants, info: got } = await sharp(await getBytes(SERVER, { body, whole: (b) => wholePicture(b, size, size), timeout: 90_000 })).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   if (got.width !== size || got.height !== size) throw new Error("Catalonia's map of plants came back in another form.");
   const tall = Buffer.alloc(size * size);
   for (let i = 0; i < tall.length; i++) if (plants[i * 4 + 3] > 127 && (plants[i * 4] << 16) + (plants[i * 4 + 1] << 8) + plants[i * 4 + 2] > 1) tall[i] = 255;

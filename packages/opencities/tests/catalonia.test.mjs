@@ -60,10 +60,11 @@ test("a low section goes only when the rest of its building is all around it", (
 
 test("a picture that was cut off isn't taken for a whole one", async () => {
   const png = await sharp({ create: { width: 40, height: 40, channels: 3, background: "#456" } }).png().toBuffer();
-  assert.equal(wholePicture(png), true);
-  assert.equal(wholePicture(png.subarray(0, png.length - 5)), false);
-  assert.equal(wholePicture(png.subarray(0, 30)), false);
-  assert.equal(wholePicture(Buffer.from("<html>busy</html>")), false);
+  assert.equal(wholePicture(png, 40, 40), true);
+  assert.equal(wholePicture(png.subarray(0, png.length - 5), 40, 40), false);
+  assert.equal(wholePicture(png.subarray(0, 30), 40, 40), false);
+  assert.equal(wholePicture(Buffer.from("<html>busy</html>"), 40, 40), false);
+  assert.equal(wholePicture(png, 40, 41), false);
 });
 
 test("a treetop over a street goes back to the sidewalk, and none stands in the traffic", () => {

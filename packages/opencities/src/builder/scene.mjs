@@ -336,7 +336,7 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     houses = houses.filter((b) => b.id || !spots.some((q) => inside(q, b.ring)));
     const over = found.length + houses.length - most;
     if (more.length && over > 0 && over <= most * SPARE) {
-      const drop = new Set([...found, ...houses].filter((b) => !b.t.name && !b.t.wikidata).sort((a, b) => a.size - b.size).slice(0, over));
+      const drop = new Set([...found, ...houses].filter((b) => !keeps(b.t)).sort((a, b) => a.size - b.size).slice(0, over));
       found = found.filter((b) => !drop.has(b));
       houses = houses.filter((b) => !drop.has(b));
     }

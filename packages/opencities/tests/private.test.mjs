@@ -54,3 +54,14 @@ test("a building that someone shaped stays itself on a crowded map", () => {
   assert.ok(ids(["w1"]).includes("w1"));
   assert.ok(!ids([]).includes("w1"));
 });
+
+test("a building that someone shaped also stays when a city's own houses bring its map just over the limit", () => {
+  const plain = Array.from({ length: 19 }, (_, i) => ({ type: "way", id: i + 10, tags: { building: "yes" }, geometry: box(0.0008 * (i % 5) - 0.003, 0.0008 * Math.floor(i / 5) - 0.003, 0.0003) }));
+  const small = { type: "way", id: 1, tags: { building: "yes" }, geometry: box(0.005, 0.005, 0.00008) }, more = [{ ring: box(0.004, 0, 0.0003).map(({ lon, lat }) => [lon, lat]) }], ids = (shaped) => {
+    const map = { buildings: [small, ...plain].map((b) => ({ ...b, tags: { ...b.tags } })), parts: [], ground: [], trees: [] };
+    keepShaped(map, shaped);
+    return buildScene({ center: [0, 0], reach: 1000, kind: "city", map, most: 20, more }).scene.buildings.map((b) => b[0]);
+  };
+  assert.ok(ids(["w1"]).includes("w1"));
+  assert.ok(!ids([]).includes("w1"));
+});
