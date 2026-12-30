@@ -77,17 +77,26 @@ banks = unite(line(north).buffer(5).difference(inside.buffer(.5)).difference(law
               line(low[10:]).buffer(4.7).difference(east).difference(lawn),
               line(stair[10:]).buffer(3.1).difference(west),overlook.buffer(2.1),
               patch([[8,-21],[13,-19],[18,-12],[17,-6],[12,-11],[7,-17]]))
-# Retain pockets of turf beside the lower asphalt, as in the aerial.
-banks = banks.difference(line(low[10:19]).buffer(2.56))
+# Metro 2019 lidar along OSM way 113897000 toward the overlook. Between
+# 1.85 and 2.75 m from the smoothed line, only 1 of 1,074 returns on the
+# right was 0.3–2 m above ground. On the left, 5 of 675 between points
+# 13 and 15 were that high, versus 263 of 1,103 elsewhere on that side.
+# Single-sided buffers stop at the surveyed sections. Negative is right.
+verge = 2.75
+right = line(service[10:19]).buffer(-verge, single_sided=True)
+left = line(service[13:16]).buffer(verge, single_sided=True)
+banks = banks.difference(unite(right, left))
 beds = unite(border,slope,east,grove,corner,southbed,banks,
              Point(-47.9,-6.4).buffer(6.75),line(circle).buffer(3)).simplify(.055)
-grass = unite(lawn,sh.box(70.7,28,76.4,38.6),west,inside,line(stair).buffer(2.25),line(low[8:]).buffer(2.75),
+grass = unite(lawn,sh.box(70.7,28,76.4,38.6),west,inside,line(stair).buffer(2.25),line(low[8:]).buffer(verge),
               line(north).buffer(2.48),walk.buffer(.24))
 footprint = Polygon([[-12.1,4.4],[-8.8,13.7],[1.9,13.3],[8.4,12.7],[14,9.5],
                      [16.4,3.8],[15,-5.1],[9.8,-15.7],[4,-18],[-2,-18],[-5.6,-7.9],[-5,-2.5],[-10,0]])
 used = unite(plates,walk,edge,footprint)
-beds = beds.difference(sh.box(68,28,75.7,38.6)).difference(used).difference(south.buffer(1.35)).simplify(.055)
-grass = grass.difference(unite(used,beds)).simplify(.035)
+# Clip last so simplifying the planting edges cannot cross back onto the paving.
+beds = beds.difference(sh.box(68,28,75.7,38.6)).difference(south.buffer(1.35)).simplify(.055).difference(used)
+grass = grass.simplify(.035).difference(unite(used,beds))
+assert grass.intersection(walk).area < 1e-6 and beds.intersection(walk).area < 1e-6
 shapes = dict(paving=walk, stone=edge, slab=plates.difference(walk), grass=grass, mulch=beds)
 
 # Cut the plan against the same north-east to south-west diagonals used

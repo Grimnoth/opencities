@@ -60,13 +60,10 @@ function alberta({ name, district }) {
 }
 function calgary(sign) {
     const { base, suffix, direction } = alberta(sign);
-    const main = label([base, suffix].filter(Boolean).join(' '), 'Overpass', 38);
-    const quadrant = label(direction, 'Overpass', 24);
-    const end = quadrant.width ? quadrant.width + 17 : 0;
-    const d = plate(Math.max(185, main.width + end + 42), 76, .3, '#006747', 6);
+    const main = label([base, suffix, direction].filter(Boolean).join(' ').toUpperCase(), 'Overpass', 38);
+    const d = plate(Math.max(185, main.width + 42), 76, .3, '#006747', 6);
     frame(d, 4, white, 2, 3);
-    put(d, main, (d.width - main.width - end) / 2, 55);
-    put(d, quadrant, (d.width + main.width + end) / 2, 55, white, 'right');
+    put(d, main, (d.width - main.width) / 2, 57);
     return d;
 }
 function ottawa({ name }) {

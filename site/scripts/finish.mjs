@@ -143,7 +143,7 @@ const get = async (path) => { try { const r = await fetch(`${SITE}/${path}`, { s
 const certificate = `contributors/${user}/${number}`, live = [...places.map((p) => p.split("/").at(-1)), certificate];
 let good = true;
 for (const path of live) { const ok = await until(2, async () => { const r = await get(path); return r.ok && (path !== certificate || r.text.includes(`/certificates/${user}/${number}.jpg`)); }); good &&= Boolean(ok); console.log(`${ok ? "✓" : "✗"} ${SITE}/${path}`); }
-console.log((await get("contributors")).text.includes(`${user}/${number}`) ? "✓ on the contributors page" : "! Not on the contributors page yet. It updates itself, usually within an hour.");
+console.log((await get("contributors")).text.includes(`${user}/${number}`) ? "✓ on the contributors page" : "! Not on the contributors page yet. It updates itself, usually within an hour. William's own work on the site never shows there.");
 if (!good) stop("A live page doesn't work, so nothing was posted or cleaned up. Look at it, then run this again.");
 
 /** Asks the site once more right before something that can't be undone, because it can go back to an older version while this runs. Only a site that never named a commit gets past without one. */

@@ -1,0 +1,164 @@
+{
+  "id": "th/nakhon-nayok",
+  "name": "Nakhon Nayok",
+  "region": "Nakhon Nayok Province",
+  "country": "Thailand",
+  "names": {
+    "fr": {
+      "name": "Nakhon Nayok",
+      "region": "Nakhon Nayok"
+    },
+    "ja": {
+      "name": "ナコーンナーヨック",
+      "region": "ナコーンナーヨック県"
+    },
+    "ru": {
+      "name": "Накхоннайок",
+      "region": "Накхоннайок"
+    },
+    "th": {
+      "name": "นครนายก",
+      "region": "จังหวัดนครนายก"
+    },
+    "de": {
+      "name": "Nakhon Nayok",
+      "region": "Provinz Nakhon Nayok"
+    },
+    "zh": {
+      "name": "那空那育",
+      "region": "那空那育府"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.207,
+    101.2225
+  ],
+  "reach": 2700,
+  "elevation": 5.9,
+  "population": 17385,
+  "populationSource": "https://www.openstreetmap.org/node/119012474",
+  "qualifies": "Nakhon Nayok has about 17,385 people.",
+  "osm": "node/119012474",
+  "wikidata": "Q595853",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": [
+    540,
+    1242,
+    2835
+  ],
+  "counts": {
+    "mapped": 81,
+    "drawn": 12279,
+    "recorded": 0,
+    "floors": 5,
+    "guessed": 12274,
+    "sections": 9,
+    "bridges": 0,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 105271
+  },
+  "relief": 5,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      14.21093,
+      101.22684
+    ],
+    "facing": 283,
+    "distance": 46,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      14.21105,
+      101.22628
+    ],
+    "facing": 268,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {
+      "id": "w1486089407",
+      "name": "Wat Yai Thakkhinaram",
+      "wikidata": "Q78207048",
+      "names": {
+        "th": "วัดใหญ่ทักขิณาราม"
+      }
+    },
+    {
+      "id": "w1486089424",
+      "name": "Wat Udom Thani",
+      "wikidata": "Q56062434",
+      "names": {
+        "th": "วัดอุดมธานี"
+      }
+    },
+    {
+      "id": "w1486089412",
+      "name": "Wat Dong",
+      "wikidata": "Q131404972",
+      "names": {
+        "th": "วัดดง"
+      }
+    },
+    {
+      "id": "w1486089415",
+      "name": "Wat Pho Sai",
+      "wikidata": "Q131404920",
+      "names": {
+        "th": "วัดโพธิ์ไทร"
+      }
+    },
+    {
+      "id": "w1312834293",
+      "name": "Nakhon Nayok City Pillar Shrine",
+      "names": {
+        "th": "ศาลหลักเมืองนครนายก"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2024",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

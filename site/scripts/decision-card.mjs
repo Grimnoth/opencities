@@ -1,4 +1,4 @@
-// Posts or updates the decision card of a pull request for /dev/decisions, from a JSON file. The format is in docs/decision-cards.md.
+// Posts or updates the decision card of a pull request for /dev/queue, from a JSON file. The format is in docs/decision-cards.md.
 //   node site/scripts/decision-card.mjs 1090 card.json             post it, or update your own card on that pull request
 //   node site/scripts/decision-card.mjs 1090 card.json --dry-run   only print what it would post
 //   --repo owner/name   another repository, for a trial; --old   allow a card about a commit that isn't the head any more
@@ -24,7 +24,7 @@ const card = JSON.parse(readFileSync(file, "utf8"));
 if (typeof card.sha !== "string" || !/^[0-9a-f]{40}$/.test(card.sha)) throw new Error(`The card needs "sha": the whole commit you looked at. #${number} is now at ${pull.head.sha}.`);
 if (card.sha !== pull.head.sha && !old) throw new Error(`The card is about ${card.sha}, and #${number} is now at ${pull.head.sha}. Look at the new commits and describe those, or add --old.`);
 
-const body = `${MARKER}\n**${FIND}** for /dev/decisions, about commit ${card.sha.slice(0, 7)}. The format is in docs/decision-cards.md.\n\n\`\`\`json\n${JSON.stringify(card, null, 2)}\n\`\`\`\n`;
+const body = `${MARKER}\n**${FIND}** for /dev/queue, about commit ${card.sha.slice(0, 7)}. The format is in docs/decision-cards.md.\n\n\`\`\`json\n${JSON.stringify(card, null, 2)}\n\`\`\`\n`;
 const read = cardOf(body);
 if (!read) throw new Error("The page couldn't read this card: it needs a whole 40-letter sha and a summary. See docs/decision-cards.md.");
 const lost = [

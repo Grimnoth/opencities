@@ -51,7 +51,7 @@ No. The code and the data both come "as is", without any warranty. Some heights 
 
 ## What is not included
 
-- **The music and the avatars** on opencities.dev, and **the portraits of the core builders**. Please don't reuse them.
+- **The avatars** on opencities.dev, and **the portraits of the core builders and reviewers**. Please don't reuse them.
 - **Other people's rights,** such as trademarks on a building's name or logo. The ODbL doesn't cover those.
 
 ## For your legal team

@@ -1,4 +1,4 @@
-import { center, drawing, frame, plate, polygon, rect } from './drawing.js';
+import { center, drawing, frame, panel, path, plate, polygon, rect } from './drawing.js';
 import { label } from './fonts.js';
 function inscriptions(sign, local, urdu = false) {
     const names = [sign.name, sign.name2, urdu ? sign.name3 : undefined]
@@ -22,14 +22,29 @@ function inscriptions(sign, local, urdu = false) {
     return { width, height, draw };
 }
 function bengaluru(sign) {
-    const { width: w, height, draw } = inscriptions(sign, /\p{Script=Kannada}/u);
-    const h = height + 30;
-    const d = drawing(w, h, .5);
-    const ink = '#282420';
-    // The older ochre road markers have sloping shoulders above the street name.
-    polygon(d, [[0, 30], [w * .2, 30], [w / 2, 0], [w * .8, 30], [w, 30], [w, h], [0, h]], ink, true);
-    polygon(d, [[3, 33], [w * .2, 33], [w / 2, 3], [w * .8, 33], [w - 3, 33], [w - 3, h - 3], [3, h - 3]], '#efb537');
-    draw(d, 30, ink);
+    const { width, height, draw } = inscriptions(sign, /\p{Script=Kannada}/u);
+    const post = 22, top = 76, board = height + 8, w = width + 2 * post + 20, h = top + board + 14;
+    const d = drawing(w, h, .95);
+    const ink = '#2a2521', ochre = '#e8a92f', c = w / 2;
+    // A scrolled pediment over the board: half its outline, mirrored about the middle.
+    const half = Math.min(118, w * .36);
+    const crown = (inset) => {
+        const s = (half - inset) / 118, y = (v) => inset + v * (1 - inset / top);
+        const p = (a, b) => `${(a * s).toFixed(1)} ${y(b).toFixed(1)}`;
+        return `M${p(-118, top)}Q${p(-112, 56)} ${p(-92, 58)}Q${p(-82, 58)} ${p(-78, 44)}Q${p(-66, 48)} ${p(-56, 32)}Q${p(-34, 2)} ${p(0, 1)}`
+            + `Q${p(34, 2)} ${p(56, 32)}Q${p(66, 48)} ${p(78, 44)}Q${p(82, 58)} ${p(92, 58)}Q${p(112, 56)} ${p(118, top)}Z`;
+    };
+    path(d, crown(0), ink, 0, c);
+    path(d, crown(7), ochre, 0, c);
+    d.outline.push([[c - half, top], [c - half * .66, 42], [c - half * .3, 8], [c, 1], [c + half * .3, 8], [c + half * .66, 42], [c + half, top]]);
+    panel(d, ochre, 2, { x: 0, y: top, width: w, height: board + 14 });
+    for (const x of [0, w - post]) {
+        rect(d, x, top, post, board + 14, 2, '#b9801c', 1);
+        rect(d, x + post / 2 - 3.5, top + 16, 7, board - 20, 3.5, ink);
+    }
+    rect(d, post + 3, top + 3, w - 2 * post - 6, board - 2, 0, '#6fb3dc');
+    rect(d, post + 10, top + 10, w - 2 * post - 20, board - 16, 0, ochre);
+    draw(d, top + 5, ink);
     return d;
 }
 function hyderabad(sign) {

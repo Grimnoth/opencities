@@ -1,7 +1,7 @@
 import { REPO } from "./brand.ts";
-import type { Claude, QueuePull } from "./queue.ts";
+import { TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
 
-// The decision board at /dev/decisions: the pull requests that wait on a maintainer's decision, as cards.
+// The cards of the review queue at /dev/queue: what a person decides about each open pull request.
 // A card comes from one marked comment that a maintainer's agent posts on the pull request (docs/decision-cards.md), or, without one, from GitHub's own data.
 // Without a maintainer's card, the one that Claude wrote in its review shows, always marked as Claude's.
 // Everything a comment says is untrusted text: only comments of people in "Who can merge" and of the review job count, and their words are shown as plain text, never as Markdown or HTML.
@@ -26,11 +26,10 @@ export type RawPull = { number: number; title?: string; isDraft: boolean; state?
 /** A card with who wrote it and where. `claude` is true for one by the review job, which is nobody's word but Claude's, which also has the link of its check, `review`, and what that said. */
 export type Shown = Card & { by: string; url: string; at: string; claude: boolean; review?: string; says?: Claude };
 export type Group = "decide" | "stale" | "claude" | "plain";
-export type Reason = "card" | "hold" | "unsure" | "stopped" | "review";
-export type Item = {
-  number: number; title: string; author: string | null; head: string; kind: QueuePull["kind"]; checks: QueuePull["checks"]; claude: QueuePull["claude"]; labels: string[]; assigned: string[];
-  group: Group; why: Reason[]; card: Shown | null; pictures: Picture[];
-};
+/** Why a person is asked: a maintainer wrote a card, somebody approved it and nobody has said Go, Claude isn't sure, nothing has moved for an hour, or what it changes. */
+export type Ask = { k: "card" | "approved" | "started"; who: string } | { k: "unsure" | "slow" | "kind" };
+/** An open pull request as /dev/queue shows it, with its card. */
+export type Item = QueuePull & { tab: Tab; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[] };
 export type Board = { at: string; revision: string; items: Item[]; trusted: string[]; cut: boolean };
 
 const SHA = /^[0-9a-f]{40}$/, MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/;
@@ -172,28 +171,36 @@ export function revisionOf(items: Pick<Item, "number" | "head" | "card">[]): str
   return h.toString(16).padStart(8, "0");
 }
 const ORDER: Group[] = ["decide", "stale", "claude", "plain"];
+/** The tab of a pull request, why it asks a person there, and how old its card is. A maintainer's card for the newest commit always asks, until somebody says Go, unless it is a draft. */
+function placed(p: QueuePull, card: Shown | null): Pick<Item, "tab" | "ask" | "group"> {
+  const group = !card ? "plain" : card.sha !== p.head ? "stale" : card.claude ? "claude" : "decide", own = group === "decide" && !p.draft && p.state !== "train", tab = own ? "person" : tabOf(p), approved = p.why.flatMap((w) => (w.k === "approved" ? [w.who] : []))[0];
+  return { tab, group, ask: tab !== "person" ? null : own ? { k: "card", who: card!.by } : p.slow ? { k: "slow" } : p.claude === "unsure" ? { k: "unsure" } : approved ? { k: "approved", who: approved } : p.kind === "building" && p.helper ? { k: "started", who: p.helper } : { k: "kind" } };
+}
 /**
- * The board: open pull requests for main, not drafts, that carry a trusted card, the label `hold`, or a "not sure" from Claude while nobody waits for its author or a train.
- * With Claude's card, one that it stopped shows too when nothing else waits on its author, and one that passed but doesn't go in by itself, such as a city. A maintainer's card always wins over Claude's, also an older one.
- * `raw` are GitHub's answers for those pull requests, `queue` is /dev/queue's reading of every open one. Grouped by card, oldest first in each group, as the queue orders them.
+ * Every open pull request for main, each in its tab. Those that need a person come first, by how good their card is and then the oldest first.
+ * `raw` are GitHub's answers with the comments and pictures, read at `at`, and `queue` is the reading of checks and labels, read at `asked`. The newer one says which commit is the newest. One that only the queue has is shown without a card.
  */
-export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], at: string, cut = false): Board {
+export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], at: string, cut = false, asked = ""): Board {
   const byNumber = new Map(raw.map((r) => [r.number, r])), items: Item[] = [];
   for (const q of queue) {
     const r = byNumber.get(q.number);
-    if (!r || r.isDraft || r.baseRefName !== "main" || (r.state && r.state !== "OPEN") || !SHA.test(r.headRefOid)) continue;
-    // The queue is read at another moment. Claude's card shows only beside its own commit and the answer of the very review that wrote it, never beside another's.
-    const own = newestCard(r.comments?.nodes ?? [], trusted, q.number), written = r.claude !== undefined ? r.claude : claudeCardOf(r), claude = !own && q.head === r.headRefOid && written?.review === q.review && written?.says === q.claude ? written : null, card = own ?? (claude && { ...claude, evidence: [...claude.evidence, ...wordsOf(r.comments?.nodes ?? [], trusted)] });
-    const stopped = claude && q.state === "author" && q.claude === "fail" && q.why.every((w) => w.k === "claude");
-    const why: Reason[] = [...(own ? ["card" as const] : []), ...(q.labels.includes("hold") ? ["hold" as const] : []), ...(q.claude === "unsure" && q.state !== "author" && q.state !== "train" ? ["unsure" as const] : []), ...(stopped ? ["stopped" as const] : []), ...(claude && q.claude === "pass" && q.state === "reviewer" ? ["review" as const] : [])];
-    if (!why.length) continue;
-    items.push({
-      number: q.number, title: q.title, author: q.author, head: r.headRefOid, kind: q.kind, checks: q.checks, claude: q.claude, labels: q.labels, assigned: q.assigned,
-      group: !card ? "plain" : card.claude ? "claude" : card.sha === r.headRefOid ? "decide" : "stale", why, card, pictures: [card?.pictures ?? [], r.pictures ?? picturesIn(r.body)].map((l) => l.filter((p) => ours(p.url, q.author))).find((l) => l.length) ?? [],
-    });
+    if (r && (r.baseRefName !== "main" || (r.state && r.state !== "OPEN") || !SHA.test(r.headRefOid))) continue;
+    // The two are read at different moments. Claude's card shows only beside its own commit and the answer of the very review that wrote it, never beside another's.
+    const last = r && asked <= at ? r : null, head = last?.headRefOid ?? q.head, comments = r?.comments?.nodes ?? [], own = newestCard(comments, trusted, q.number), written = r && (r.claude !== undefined ? r.claude : claudeCardOf(r)), claude = !own && q.head === head && written?.review === q.review && written?.says === q.claude ? written : null, card = own ?? (claude && { ...claude, evidence: [...claude.evidence, ...wordsOf(comments, trusted)] }) ?? null;
+    const p = { ...q, head, draft: last?.isDraft ?? q.draft };
+    items.push({ ...p, ...placed(p, card), card, pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
   }
-  items.sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group) || queue.findIndex((q) => q.number === a.number) - queue.findIndex((q) => q.number === b.number));
+  const at0 = new Map(queue.map((q, n) => [q.number, n])), rank = (i: Item) => TABS.indexOf(i.tab) * 10 + (i.tab === "person" ? ORDER.indexOf(i.group) : 0);
+  items.sort((a, b) => rank(a) - rank(b) || at0.get(a.number)! - at0.get(b.number)!);
   return { at, revision: revisionOf(items), items, trusted, cut };
+}
+/** What /dev/queue shows: the board, and what the queue knows besides the open pull requests. */
+export type Review = Board & { queue: Omit<Queue, "pulls"> };
+/** An item as GitHub says it is now. Its card stays, with a word that it is older when new commits came, but Claude's goes once Claude answered again. */
+export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): Item {
+  if (!l) return i;
+  const { landing: _, closed: __, ...now } = l, p = { ...i, ...now }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
+  return { ...p, card, ...placed(p, card) };
 }
 
 /** A reader's choice and note for one pull request, kept in their browser for the commit and the exact card they saw. */
@@ -205,13 +212,17 @@ export const cardKeyOf = (i: Item) => (i.card ? `${i.card.url}@${i.card.at}` : "
 /** Whether a kept choice still answers this card. */
 export const answers = (c: Choice | undefined, i: Item): c is Choice => !!c && c.sha === shaOf(i) && c.card === cardKeyOf(i);
 export const optionsOf = (i: Item): string[] => i.card?.options ?? [...PLAIN];
-/** A kept choice counts only for the same commit, and only as one of today's choices, so a new commit or a changed card starts again at "Decide later". */
+/**
+ * What this browser kept for the pull requests that are still open. A choice for an older commit or card stays with its note, so that nobody's words are lost, but `answers` says that it doesn't count.
+ * One for this very card has to be one of today's choices.
+ */
 export function restore(items: Item[], kept: Record<string, Choice | undefined>): Record<number, Choice> {
   const out: Record<number, Choice> = {};
   for (const i of items) {
     const k = kept?.[i.number];
-    if (!answers(k, i) || typeof k.note !== "string") continue;
-    out[i.number] = { sha: k.sha, card: k.card, choice: optionsOf(i).includes(k.choice) ? k.choice : "", note: k.note.slice(0, 4000), settled: (i.card?.questions ?? []).filter((q) => Array.isArray(k.settled) && k.settled.includes(q)) };
+    if (!k || ![k.sha, k.card, k.choice, k.note].every((s) => typeof s === "string")) continue;
+    const settled = Array.isArray(k.settled) ? k.settled : [], now = answers(k, i);
+    out[i.number] = { sha: k.sha, card: k.card, choice: !now || optionsOf(i).includes(k.choice) ? k.choice : "", note: k.note.slice(0, 4000), settled: now ? (i.card?.questions ?? []).filter((q) => settled.includes(q)) : [] };
   }
   return out;
 }

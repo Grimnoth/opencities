@@ -825,8 +825,8 @@ export async function check(target) {
   const touched = changed ? placesTouched(changed) : null, folders = target ? [target.replace(/\/$/, "")] : touched ? touched.filter((f) => existsSync(f)) : placeFolders();
   if (touched) console.log(`This change can only alter ${folders.length} of ${placeFolders().length} places, so only those are checked.`);
   if (touched) {
-    // A place that leaves a shared style can leave one other place alone on it, and main would fail there. It only warns until STYLE_CHECK is on.
-    const strict = process.env.STYLE_CHECK === "on", left = new Set(changed.filter((f) => /^places\/[^/]+\/[^/]+\/place\.json$/.test(f)).map((f) => before(base, f)?.style).filter(Boolean));
+    // A place that leaves a shared style can leave one other place alone on it, and main would fail there. GitHub gives a pull request from a fork no variables, so this stops one unless STYLE_CHECK says "off".
+    const strict = process.env.STYLE_CHECK !== "off", left = new Set(changed.filter((f) => /^places\/[^/]+\/[^/]+\/place\.json$/.test(f)).map((f) => before(base, f)?.style).filter(Boolean));
     for (const m of checkOtherStyles(left.size ? placeFolders() : [], touched, left, Object.keys(STYLES))) { console.log(`${strict ? "✗" : "!"} ${m}`); note(strict ? "error" : "warning", m); if (strict) ok = false; }
   }
   for (const m of checkPlants()) { console.log(`✗ ${m}`); note("error", m); ok = false; }

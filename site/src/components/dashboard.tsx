@@ -6,7 +6,7 @@ import { Down, Read } from "@/components/dev";
 import { T, useText } from "@/components/text";
 import { fullName, placeIn, REPO, type Listed } from "@/lib/brand";
 import { addressIn, localeOf, type Key, type Language } from "@/lib/language";
-import { stack, type Change, change, type Point, type Window, DAYS_IN, NOISE, OPENS_WITHIN, FREEZES_UNDER, WINDOWS, wider, windowOf } from "@/lib/window";
+import { binsOf, binWidth, type Bin, type Change, change, type Point, type Window, DAYS_IN, NOISE, OPENS_WITHIN, FREEZES_UNDER, WINDOWS, wider, windowOf } from "@/lib/window";
 import type { Measure, Timed } from "@/lib/dashboard";
 import type { dashboard } from "@/lib/dev";
 import type { Flow, Flows, Pulse } from "@/lib/metrics";
@@ -182,9 +182,24 @@ export function Coverage({ d, w }: { d: Board; w: Window }) {
   );
 }
 
-/** One metric on one computer: every visit to each place as a dot on a shared scale from zero, with a line at the middle one. Without the visits only the line is left. */
+/** The bars of a histogram on a baseline at `base`, over a scale from 0 to `most`. A bar is as high as its count, and `tallest` is the count that fills `high` pixels. */
+function Bars({ bins, most, tallest, base, high, every, name }: { bins: Bin[]; most: number; tallest: number; base: number; high: number; /** Whether each bar shows its count, or only the highest one. */ every?: boolean; /** What a bar says when someone points at it. */ name: (b: Bin) => string }) {
+  const { language } = useText(), top = Math.max(...bins.map((b) => b.values.length)), first = bins.findIndex((b) => b.values.length === top);
+  return bins.map((b, i) => {
+    const n = b.values.length, h = Math.max(2, (n / tallest) * high), wide = ((b.to - b.from) / most) * 100;
+    return (
+      <g key={b.from}>
+        <rect x={`${((b.from / most) * 100 + wide * 0.06).toFixed(2)}%`} width={`${(wide * 0.88).toFixed(2)}%`} y={base - h} height={h} fill={GREY}><title>{name(b)}</title></rect>
+        {(every || i === first) && <text x={`${((b.from / most) * 100 + wide / 2).toFixed(2)}%`} y={base - h - 3} textAnchor="middle" fontSize={11} fill="var(--muted)">{number(language, n)}</text>}
+      </g>
+    );
+  });
+}
+
+/** One metric on one computer: a histogram of the visits to each place, with the same scales and steps for all of them, and a line at the middle visit. Without the visits only the line is left. */
 function Visits({ d, x, title, limit, digits = 0 }: { d: Board; x: Timed; title: Key; limit?: number; digits?: number }) {
-  const { t, language } = useText(), place = usePlace(d.slugs), m = x.machine, held = m.limits ? limit : undefined, most = Math.max(held ?? 0, ...x.rows.flatMap((r) => [r.value, ...(r.each ?? [])])) * 1.04, at = (v: number) => `${((v / most) * 100).toFixed(2)}%`;
+  const { t, language } = useText(), place = usePlace(d.slugs), m = x.machine, held = m.limits ? limit : undefined, longest = Math.max(held ?? 0, ...x.rows.flatMap((r) => [r.value, ...(r.each ?? [])])), step = binWidth(longest), most = (Math.floor(longest / step) + 1) * step, at = (v: number) => `${((v / most) * 100).toFixed(2)}%`;
+  const bins = x.rows.map((r) => binsOf(r.each ?? [], step)), tallest = Math.max(1, ...bins.flat().map((b) => b.values.length));
   const facts = [m.name, m.system, m.browser, m.graphics].filter((f) => f !== null);
   return (
     <figure className="grid grid-cols-1 content-start gap-2">
@@ -193,9 +208,8 @@ function Visits({ d, x, title, limit, digits = 0 }: { d: Board; x: Timed; title:
         <span className="text-sm text-muted">{t("dev.timed.on", { machine: iso(facts.join(", ")), ...groupOf(language, x) })}{(!m.system || !m.browser) && ` ${t("dev.timed.unknown")}`}</span>
       </figcaption>
       <ul className="grid gap-1.5">
-        {x.rows.map((r) => {
-          // A dot is 3.5 px wide and the scale at least 108 px, on a 280 px phone, so dots 3.5% of it apart never touch.
-          const p = place(r.place), levels = stack(r.each ?? [], most * 0.035), base = Math.max(12, 6 + 4 * Math.max(0, ...levels));
+        {x.rows.map((r, i) => {
+          const p = place(r.place), base = r.each ? 54 : 12;
           return (
             <li key={r.place} className="grid grid-cols-1 items-center gap-x-3 text-base sm:grid-cols-[minmax(0,11rem)_minmax(0,1fr)]">
               {p.href ? <a className={LINK} href={p.href}>{p.name}</a> : <span>{p.name}</span>}
@@ -203,7 +217,7 @@ function Visits({ d, x, title, limit, digits = 0 }: { d: Board; x: Timed; title:
                 <svg className="w-0 min-w-0 flex-1 overflow-visible" style={{ height: base + 7 }} aria-hidden>
                   <line x1="0" x2="100%" y1={base} y2={base} stroke="var(--line)" />
                   {held && <line x1={at(held)} x2={at(held)} y1={base - 12} y2={base + 7} stroke={GREY} strokeDasharray="3 2" />}
-                  {r.each?.map((v, i) => <circle key={i} cx={at(v)} cy={base - 3 - levels[i] * 4} r={1.75} fill={GREY} />)}
+                  <Bars bins={bins[i]} most={most} tallest={tallest} base={base} high={40} name={(b) => `${number(language, b.from)}–${number(language, b.to)}: ${number(language, b.values.length)}`} />
                   <line x1={at(r.value)} x2={at(r.value)} y1={r.each ? base : base - 10} y2={base + 7} stroke={ACCENT} strokeWidth={2.5} />
                 </svg>
                 <span className={`${NUM} w-30 text-sm`}><Time value={r.value} unit="millisecond" digits={digits} big="font-semibold" />{r.each && <span className="block text-xs text-muted" dir="ltr">{number(language, r.each[0], digits)}–{number(language, r.each.at(-1)!, digits)}</span>}</span>
@@ -213,7 +227,7 @@ function Visits({ d, x, title, limit, digits = 0 }: { d: Board; x: Timed; title:
         })}
       </ul>
       <p className="text-sm text-muted">
-        {t(x.visits ? "dev.timed.dots" : "dev.timed.middle")}{held && ` ${t("dev.timed.limit", { limit: number(language, held) })}`}
+        {x.visits ? t("dev.timed.bars", { step: number(language, step) }) : t("dev.timed.middle")}{held && ` ${t("dev.timed.limit", { limit: number(language, held) })}`}
         {x.stalled > 0 && <span className="text-unsure"> {t("dev.timed.stalled", { n: number(language, x.stalled), all: number(language, x.visits) })}</span>}
       </p>
     </figure>
@@ -248,7 +262,7 @@ export function Smoothness({ d }: { d: Board }) {
 }
 
 export function Realism({ d, w }: { d: Board; w: Window }) {
-  const { t, language } = useText(), place = usePlace(d.slugs), r = d.realism, list = d.gains[w] ?? [], marks = r.snapshot?.landmarks ?? [], mid = r.median.at(-1)?.value;
+  const { t, language } = useText(), place = usePlace(d.slugs), r = d.realism, list = d.gains[w] ?? [], marks = r.snapshot?.landmarks ?? [], mid = r.median.at(-1)?.value, scores = binsOf(marks.map((m) => m.score), 5, 100);
   const mark = (m: { place: string; id: string; name: string }) => { const p = place(m.place); return p.href ? <a className={LINK} href={`${p.href}?building=${m.id}`} dir="auto">{m.name}</a> : <span dir="auto">{m.name}</span>; };
   return (
     <section className="grid gap-4">
@@ -274,11 +288,11 @@ export function Realism({ d, w }: { d: Board; w: Window }) {
       {marks.length > 0 && (
         <figure className="grid gap-1">
           <figcaption className="text-sm">{t("dev.realism.strip", { n: number(language, marks.length) })}</figcaption>
-          <svg viewBox="0 0 1000 70" className="w-full" style={{ direction: "ltr" }} role="img" aria-label={t("dev.realism.strip", { n: number(language, marks.length) })}>
-            <line x1={0} x2={1000} y1={40} y2={40} stroke={GREY} strokeWidth={0.5} />
-            {marks.map((m, i) => <circle key={`${m.place}-${m.id}`} cx={m.score * 10} cy={22 + ((i * 7) % 15)} r={4} fill={GREY} fillOpacity={0.55}><title>{`${m.name}: ${m.score}`}</title></circle>)}
-            {mid !== undefined && <><line x1={mid * 10} x2={mid * 10} y1={8} y2={44} stroke={ACCENT} strokeWidth={2.5} /><text x={mid * 10} y={62} textAnchor="middle" fontSize={15} fill={ACCENT} fontWeight={600}>{t("dev.realism.median", { n: number(language, mid) })}</text></>}
-            {[0, 50, 100].map((v) => <text key={v} x={v * 10} y={62} textAnchor={v ? (v === 100 ? "end" : "middle") : "start"} fontSize={13} fill={GREY}>{number(language, v)}</text>)}
+          <svg className="w-full overflow-visible" style={{ height: 150, direction: "ltr" }} role="img" aria-label={t("dev.realism.strip", { n: number(language, marks.length) })}>
+            <Bars bins={scores} most={100} tallest={Math.max(...scores.map((b) => b.values.length))} base={118} high={100} every name={(b) => `${number(language, b.from)}–${number(language, b.to === 100 ? 100 : b.to - 1)}: ${marks.filter((m) => b.values.includes(m.score)).map((m) => m.name).join(", ")}`} />
+            <line x1="0" x2="100%" y1={118} y2={118} stroke="var(--line)" />
+            {mid !== undefined && <><line x1={`${mid}%`} x2={`${mid}%`} y1={118} y2={127} stroke={ACCENT} strokeWidth={2.5} /><text x={`${mid}%`} y={142} textAnchor="middle" fontSize={13} fill={ACCENT} fontWeight={600}>{t("dev.realism.median", { n: number(language, mid) })}</text></>}
+            {[0, 100].map((v) => <text key={v} x={`${v}%`} y={142} textAnchor={v ? "end" : "start"} fontSize={12} fill="var(--muted)">{number(language, v)}</text>)}
           </svg>
         </figure>
       )}

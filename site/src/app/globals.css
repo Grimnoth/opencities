@@ -36,8 +36,6 @@ h1, h2, .serif { font-family: var(--font-geist-serif-regular), serif; font-weigh
   .glass:has([role=group]) [data-tip]::after { visibility: hidden; }
   /* These buttons move to the left edge in Arabic and Hebrew, so the name goes on their other side. */
   .tips-end [data-tip]:dir(rtl)::after { right: auto; left: calc(100% + .5rem); }
-  /* While roaming on a small screen the buttons are in a row, so the name goes under them. */
-  @media (max-width: 1023px) { .tips-below [data-tip]::after { top: calc(100% + .5rem); right: 0; translate: none; } }
 }
 /* The page waits a moment for its language, so it never flashes English first. */
 html[data-wait] body { visibility: hidden; }

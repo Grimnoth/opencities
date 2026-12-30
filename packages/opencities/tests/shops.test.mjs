@@ -95,6 +95,14 @@ test("a chain's shop window looks like any other shop's, and leaves with its wal
   assert.equal(lowest(2), Infinity);
 });
 
+test("only open, visible shop windows contribute reflections", (t) => {
+  const { shops, blocks, follow } = signFixture(t, [0, 40, 80], [{ hours: "24/7" }, { hours: "off" }, {}]);
+  follow(blocks);
+  assert.equal(shops.lights().length, 1);
+  follow([]);
+  assert.equal(shops.lights().length, 0);
+});
+
 test("a shop whose name hangs on an upper floor loses its sign on the street, also when the lights arrive late", (t) => {
   let names = null;
   const { shops, blocks, follow } = signFixture(t, [0, 40], undefined, () => names), ids = () => shops.up().map((s) => s.shop.id).sort();

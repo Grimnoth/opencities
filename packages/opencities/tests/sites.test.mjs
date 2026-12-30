@@ -7,6 +7,8 @@ import { readExtract } from "../src/builder/extract.mjs";
 import { project } from "../src/builder/geo.mjs";
 import { cornersOf } from "../src/builder/models.mjs";
 import { siteModel } from "../src/builder/site-model.mjs";
+import { Color } from "three";
+import { DIRT, RUBBLE, STEEL } from "../src/engine/fence.mjs";
 import { groundOf } from "../src/engine/hills.ts";
 import { modelGeometry } from "../src/engine/models.ts";
 
@@ -135,6 +137,19 @@ test("flat ground keeps the same triangles, and dirt folds over a ridge without 
     const [a, b] = key.split(",").map((i) => points[i]);
     assert.equal(count, [0, 2].some((i) => a[i] === b[i] && Math.abs(a[i]) === 300) ? 1 : 2, key);
   }
+});
+
+test("dirt, rubble and steel take snow as ground does, and the crane and other models as roofs do", () => {
+  const model = siteModel("w2", square(60), () => 0), count = (m) => {
+    const g = modelGeometry([m], () => 0), wall = g.attributes.aWall, paint = g.attributes.aPaint, yard = new Set(), roof = new Set();
+    for (let i = 0; i < wall.count; i++) if (wall.getY(i) < 0) (wall.getX(i) < -1.5 ? yard : roof).add(`#${new Color(paint.getX(i), paint.getY(i), paint.getZ(i)).getHexString()}`);
+    return { yard, roof };
+  };
+  const lying = [DIRT, STEEL, ...RUBBLE], { yard, roof } = count(model);
+  assert.ok(yard.has(DIRT) && yard.has(STEEL) && [...yard].every((c) => lying.includes(c)));
+  assert.ok(roof.size > 0 && !lying.some((c) => roof.has(c)));
+  // Another model may use the same color on a real roof.
+  assert.equal(count({ ...model, site: undefined }).yard.size, 0);
 });
 
 test("an empty construction lot supersedes its nested tower, not at the planned height", () => {

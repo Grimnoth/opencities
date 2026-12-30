@@ -14,8 +14,6 @@ O jeito mais fácil é deixar sua IA preparar tudo. Copie um prompt de [openciti
 5. **Simplicidade.** A mudança não sobrecarrega a tela.
 6. **Encanto.** Com os cinco primeiros atendidos, ofereça tanto encanto quanto as fontes disponíveis permitirem: para quem desenvolve e para quem joga e só quer curtir o lugar, principalmente ao explorá-lo com um avatar.
 
-**Não adicione música, por favor.** O site não tem nenhuma.
-
 ## O que acontece com o seu pull request
 
 1. **Verificações automáticas** conferem o formato, a posição, o tamanho e as fontes.
@@ -23,6 +21,8 @@ O jeito mais fácil é deixar sua IA preparar tudo. Copie um prompt de [openciti
 3. Depois de aceito, ele aparece no opencities.dev, e seu nome de usuário do GitHub entra na página de colaboradores.
 
 **Abra quantos pull requests de cidades e edifícios quiser.** Do aplicativo inteiro, revisamos no máximo 2 por pessoa por dia, e o restante espera até o dia seguinte. É do aplicativo inteiro o que muda o visualizador, o site ou outro código usado por todas as cidades, mesmo que venha com uma cidade.
+
+**Se a mudança for do aplicativo inteiro, diga em uma linha qual dos nossos cinco indicadores ela melhora:** novos colaboradores, colaboradores satisfeitos que voltam, novos desenvolvedores, desenvolvedores satisfeitos que continuam, ou velocidade, estabilidade e escalabilidade, também com grandes migrações. Se não for nenhum, diga que é outra manutenção. Isso só decide o que revisamos primeiro. Cidades, edifícios e a aparência do mapa não precisam disso.
 
 ## Boas primeiras contribuições
 

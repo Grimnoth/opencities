@@ -54,7 +54,7 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
       <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-start gap-2 *:pointer-events-auto lg:hidden">
         <button onClick={onClose} className="min-h-11 min-w-0 truncate glass rounded-lg px-4 font-medium">{back}</button>
         <Link href={addressIn(language, "/passport")} aria-label={t("passport")} title={t("passport")} className="ms-auto grid size-11 shrink-0 place-items-center rounded-lg bg-[#1d6b4c] hover:brightness-110"><PassportIcon /></Link>
-        <LanguagePicker />
+        <LanguagePicker className="bg-page text-ink" />
       </div>
       <section className="flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:w-[560px]">
         <Handle title={title} height={height} onHeight={setHeight} middle={MIDDLE} />
@@ -66,7 +66,7 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
           </div>
           <div className="flex gap-2">
           <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setHeight("tall"); }} onClick={() => setHeight("tall")} placeholder={t("search.hint")} aria-label={t("search")} className="min-h-12 w-full min-w-0 rounded-lg border border-line bg-surface px-4 placeholder:text-muted" />
-          <NearButton short="phone" places={places} onFound={(p, spot) => { setLost(!p); onNear(p, spot); if (p) pick(p); }} />
+          <NearButton short="phone" className="border border-line bg-page" places={places} onFound={(p, spot) => { setLost(!p); onNear(p, spot); if (p) pick(p); }} />
           </div>
           {lost && <p role="alert" className="text-base landscape:max-lg:col-span-2">{t("near.failed")}</p>}
           <div className="flex items-center gap-2 max-lg:gap-1.5 max-lg:-mx-4 max-lg:overflow-x-auto max-lg:px-4 max-lg:[scrollbar-width:none] lg:flex-wrap">

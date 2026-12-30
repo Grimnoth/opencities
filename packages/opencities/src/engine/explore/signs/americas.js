@@ -16,17 +16,24 @@ function boston({ name }) {
     put(d, end, d.width - 15, 50, white, 'right');
     return d;
 }
-function philadelphia({ name, block }) {
-    const main = label(caps(name), 'Archivo Narrow', 39);
-    const number = label(caps(block), 'Archivo Narrow', 20);
-    const end = number.width ? number.width + 31 : 0;
-    const d = blade(Math.max(220, main.width + 36) + end, 72, .23, '#006442');
-    frame(d, 3, white, 1.8, 2);
-    put(d, main, (d.width - end) / 2, 56, white, 'center');
-    if (end) {
-        rect(d, d.width - end, 13, 1.5, 46, 0, white);
-        put(d, number, d.width - 16, 46, white, 'right');
-    }
+function philadelphia(sign) {
+    const { name, suffix } = abbreviate('philadelphia', sign.name);
+    const main = gothic(name, 120, .93, .155, .15);
+    const end = gothic(suffix, 78, .95, .16, .15);
+    const tail = suffix ? end.width + 48 : 0;
+    const w = Math.max(735, main.width + tail + 72);
+    const h = 245;
+    const d = drawing(w, h, .305);
+    const edge = [[0, 54], [w * .265, 0], [w * .735, 0], [w, 54]];
+    for (const [cx, start] of [[w - 14, 0], [14, 1]])
+        for (let i = 0; i <= 6; i++) {
+            const a = (start + i / 6) * Math.PI / 2;
+            edge.push([cx + 14 * Math.cos(a), h - 14 + 14 * Math.sin(a)]);
+        }
+    polygon(d, edge, '#2f7458', true);
+    const left = 36, right = w - 22 - (tail ? end.width + 24 : 14);
+    put(d, main, (left + right) / 2, 222, white, 'center');
+    put(d, end, w - 22, 222, white, 'right');
     return d;
 }
 function washington({ name, district }) {
@@ -194,22 +201,19 @@ function torontoLegacy({ name }) {
     rect(d, w / 2 - 23, 100, 46, 2, 1, black);
     return d;
 }
-function montreal({ name, district }) {
-    const [, kind, street] = /^(rue|avenue|boulevard|chemin|place|allée|côte)\s+(.+)$/i.exec(name) ?? [];
-    const prefix = label(kind ?? '', 'Overpass', 14);
-    const main = label(street ?? name, 'Overpass', 32);
-    const borough = label(String(district ?? '').trim(), 'Overpass', 12);
-    const w = Math.max(222, main.width + 40, prefix.width + 40, borough.width + 64);
-    const h = prefix.width ? 88 : 68;
-    const d = blade(w, h + (borough.width ? 27 : 0), .3, white, 6);
-    frame(d, 2, black, 2, 4);
-    put(d, prefix, 19, 24, black);
-    put(d, main, 18, h - 18, black);
-    if (borough.width) {
-        rect(d, 2, h, w - 4, 25, 3, black);
-        rect(d, 13, h + 6, 14, 14, 2, '#cd2835');
-        put(d, borough, 36, h + 18);
-    }
+function montreal({ name, suffixDirection }) {
+    const [, kind, rest] = /^(rue|avenue|boulevard|chemin|place|allée|côte|square|ruelle)\s+(.+)$/i.exec(name.trim()) ?? [];
+    const [, base, way] = /^(.+?)\s+(est|ouest|nord|sud)$/i.exec(rest ?? name.trim()) ?? [];
+    const ink = '#1d1e20';
+    const prefix = label(kind ?? '', 'Arimo', 12);
+    const side = label(suffixDirection?.trim() || way?.toLowerCase() || '', 'Arimo', 12);
+    const main = label(base ?? rest ?? name, 'Arimo Bold', 35);
+    const w = Math.max(222, main.width + 44, prefix.width + side.width + 64);
+    const d = blade(w, 90, .3, white, 3);
+    frame(d, 2.5, ink, 2, 1.5);
+    put(d, prefix, 20, 25, ink);
+    put(d, side, w - 20, 25, ink, 'right');
+    put(d, main, 19, 73, ink);
     return d;
 }
 function vancouver({ name, district }) {
@@ -230,7 +234,7 @@ function vancouver({ name, district }) {
     return d;
 }
 // Split only at word boundaries, measuring each candidate in the final typeface.
-function lines(name, type, limit) {
+export function lines(name, type, limit) {
     const full = type(name);
     let best = [full], width = full.width;
     if (width > limit) {
@@ -294,16 +298,39 @@ function havana({ name }) {
     runs.forEach((run, i) => put(d, run, w / 2 - 4, 80 + 45 * i, black, 'center'));
     return d;
 }
-function buenosAires({ name, block }) {
-    const main = label(name, 'Overpass', 36);
-    const range = label(caps(block), 'Overpass', 19);
-    const w = Math.max(218, main.width + 36, range.width + 40);
-    const d = blade(w, range.width ? 102 : 72, .3, '#151617', 1);
-    put(d, main, 16, 53);
-    if (range.width) {
-        rect(d, 15, 67, w - 30, 1.8, 0, white);
-        put(d, range, w - 16, 93, white, 'right');
+function buenosAires({ name, block, range: addressRange, arrow: direction, district }) {
+    const main = label(name, 'Overpass', 37);
+    const address = addressRange
+        ? `${addressRange.from} - ${addressRange.to}`
+        : block !== undefined && String(block).trim() ? String(block).trim() : '';
+    const range = label(address, 'Overpass', 25);
+    const area = String(district ?? '').trim();
+    const comuna = label(/^\d+$/.test(area) ? `Comuna ${area}` : area, 'Overpass', 17);
+    const arrowSpace = direction ? 142 : 0;
+    const w = Math.max(300, main.width + 44 + arrowSpace, range.width + 44 + arrowSpace);
+    const h = 178;
+    const d = blade(w, h, .38, '#151617', 1);
+    put(d, main, 20, 58, white);
+    if (range.width)
+        put(d, range, 20, 111, white);
+    put(d, comuna, 20, range.width ? 151 : 100, white);
+    const x = w - 126, y = 88;
+    if (direction === 'left' || direction === 'right') {
+        arrow(d, x, y, direction === 'right', white, 3);
     }
+    else if (direction === 'both') {
+        arrow(d, x, y + 20, true, white, 3);
+        arrow(d, x, y - 20, false, white, 3);
+    }
+    return d;
+}
+function santiago({ name }) {
+    const { runs, width } = lines(caps(name), value => label(value, 'Archivo Narrow Regular', 26, .02), 190);
+    const w = Math.max(190, width + 36), h = 92, face = '#2b2c2e';
+    const d = drawing(w, h, .3);
+    panel(d, face, 8);
+    rect(d, 4, 4, w - 8, h - 8, 5, white, 1.8);
+    runs.forEach((run, i) => put(d, run, 18, runs.length === 1 ? 59 : 40 + 37 * i, white));
     return d;
 }
 function rioName(name) {
@@ -428,7 +455,7 @@ function capeTown({ name }) {
     return d;
 }
 export const americas = {
-    boston, philadelphia, 'washington-dc': washington, seattle, portland,
+    boston, philadelphia, santiago, 'washington-dc': washington, seattle, portland,
     'miami-beach': miamiBeach, 'beverly-hills': beverlyHills, 'santa-fe': santaFe, savannah,
     toronto, 'toronto-legacy': torontoLegacy, montreal, vancouver, 'mexico-city': sign => ceramic(sign, true), havana,
     'san-juan': sign => ceramic(sign, false), 'buenos-aires': buenosAires, 'rio-de-janeiro': rio,

@@ -20,7 +20,7 @@ export type Front = { from: [lat: number, lon: number]; to: [lat: number, lon: n
 type List = Record<string, [number[], number]>;
 type Tools = {
   to: (p: [number, number]) => THREE.Vector2; ground: (x: number, z: number) => number; rgb: (c: string) => [number, number, number];
-  head: string; place: string; daylight: Record<string, THREE.IUniform>; own: { dispose(): void }[]; small: boolean;
+  head: string; place: string; daylight: Record<string, THREE.IUniform>; own: { dispose(): void }[]; small: boolean; storm: THREE.IUniform<number>;
   layer: (vertex: string, fragment: string, lists: List, more?: THREE.ShaderMaterialParameters) => THREE.Mesh | THREE.Points;
 };
 
@@ -140,6 +140,24 @@ const fragment = (head: string) => /* glsl */ `
 const airVertex = (place: string) => /* glsl */ `attribute vec2 aAt; attribute vec3 aColor; varying vec2 vAt; varying vec3 vColor; varying float vDist; void main() { vAt = aAt; vColor = aColor; vec3 p = position; ${place} }`;
 /** The light of a board on what is around it. */
 const airFragment = (head: string) => /* glsl */ `${head} varying vec2 vAt; varying vec3 vColor; void main() { float a = max(0.0, 1.0 - dot(vAt, vAt)); gl_FragColor = vec4(vColor * a * a * uNight * reach(), 1.0); }`;
+const mistVertex = /* glsl */ `
+  attribute vec2 aAt; attribute vec3 aColor; attribute vec2 aSize;
+  varying vec2 vAt; varying vec3 vColor; varying float vDist;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0); vDist = -mv.z; vAt = aAt;
+    // Someone right beside a sign stands in its glow, and a sheet across the whole screen would only cost time.
+    float away = smoothstep(5.0, 20.0, vDist); vColor = aColor * away;
+    mv.xy += aAt * aSize * step(0.001, away); gl_Position = projectionMatrix * mv;
+    // Compared as if it hung in front of its wall, or the wall would cut it off along a hard edge.
+    vec4 front = projectionMatrix * vec4(mv.xy, mv.z + min(max(aSize.x, aSize.y), vDist * 0.5), 1.0);
+    gl_Position.z = front.z / front.w * gl_Position.w;
+  }
+`;
+const mistFragment = (head: string) => /* glsl */ `
+  ${head}
+  uniform float uStorm; varying vec2 vAt; varying vec3 vColor;
+  void main() { float a = max(0.0, 1.0 - dot(vAt, vAt)); gl_FragColor = vec4(vColor * a * a * uNight * mix(0.2, 1.0, uStorm) * reach() * 0.3, 1.0); }
+`;
 /** A shop window: bright under its ceiling, with posts between the panes and dark counters and shelves below. It only adds light to the wall or the room that is drawn there. */
 const frontFragment = (head: string) => /* glsl */ `
   ${head} varying vec2 vAt; varying vec3 vColor;
@@ -153,7 +171,7 @@ const frontFragment = (head: string) => /* glsl */ `
 
 const ROUND = 20;
 /** Draws the boards and shop windows of `lights.json`. The boards are there by day too, and their light after dark. */
-export function hung(boards: Board[], fronts: Front[], { to, ground, rgb, head, place, daylight, own, small, layer }: Tools) {
+export function hung(boards: Board[], fronts: Front[], { to, ground, rgb, head, place, daylight, own, small, layer, storm }: Tools) {
   const spots = boards.map((b) => {
     const p = to(b.at), a = (b.out * Math.PI) / 180, out = new THREE.Vector3(Math.sin(a), 0, -Math.cos(a)), foot = ground(p.x + out.x, -p.y + out.z) + b.up, [w, h] = b.size, blade = b.hang === "blade";
     return { p, out, w, h, blade, middle: new THREE.Vector3(p.x, foot + h / 2, -p.y).addScaledVector(out, blade ? 0.12 + w / 2 : 0.14) };
@@ -185,11 +203,18 @@ export function hung(boards: Board[], fronts: Front[], { to, ground, rgb, head, 
     },
     /** Their light on the wall and the pavement, and the shop windows. */
     dark() {
-      const air: List = { position: [[], 3], aAt: [[], 2], aColor: [[], 3] }, glass: List = structuredClone(air), up = new THREE.Vector3(0, 1, 0);
+      const air: List = { position: [[], 3], aAt: [[], 2], aColor: [[], 3] }, glass: List = structuredClone(air), mist: List = { ...structuredClone(air), aSize: [[], 2] }, up = new THREE.Vector3(0, 1, 0);
+      const halo = (at: THREE.Vector3, wide: number, tall: number, color: number[]) => {
+        if (small) return;
+        for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) {
+          mist.position[0].push(at.x, at.y, at.z); mist.aAt[0].push(u, v); mist.aColor[0].push(...color); mist.aSize[0].push(wide, tall);
+        }
+      };
       const sheet = (at: THREE.Vector3, right: THREE.Vector3, rise: THREE.Vector3, color: number[]) => { for (const [u, v] of [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]) { const q = at.clone().addScaledVector(right, u).addScaledVector(rise, v); air.position[0].push(q.x, q.y, q.z); air.aAt[0].push(u, v); air.aColor[0].push(...color); } };
       const floor = (x: number, z: number, wide: number, color: number[]) => sheet(new THREE.Vector3(x, ground(x, z) + 0.3, z), new THREE.Vector3(wide, 0, 0), new THREE.Vector3(0, 0, wide), color);
       boards.forEach((b, i) => {
         const { p, out, w, h, blade, middle } = spots[i], c = rgb(b.colors[b.look === "edge" ? 1 : 0]).map((v) => v * (b.glow ?? 1)), right = new THREE.Vector3(out.z, 0, -out.x);
+        halo(middle, Math.min(5, w / 2 + 1.5), Math.min(5, h / 2 + 1.5), c);
         // On the wall behind it.
         sheet(new THREE.Vector3(p.x, middle.y, -p.y).addScaledVector(out, 0.07), right.clone().multiplyScalar(blade ? 1.5 : w / 2 + 0.8), up.clone().multiplyScalar(h / 2 + 0.9), c.map((v) => v * 0.30));
         // In the air around it.
@@ -199,12 +224,15 @@ export function hung(boards: Board[], fronts: Front[], { to, ground, rgb, head, 
       });
       for (const f of fronts) {
         const a = to(f.from), b = to(f.to), long = a.distanceTo(b) || 1, out = new THREE.Vector3(-(b.y - a.y) / long, 0, -(b.x - a.x) / long), c = rgb(f.color).map((v) => v * (f.glow ?? 1));
+        const x = (a.x + b.x) / 2, z = -(a.y + b.y) / 2;
+        halo(new THREE.Vector3(x + out.x * 0.1, ground(x, z) + f.high / 2, z + out.z * 0.1), Math.min(5, long / 2 + 0.8), f.high / 2 + 0.8, c);
         for (const [q, u, v] of [[a, 0, 0], [b, 1, 0], [b, 1, 1], [a, 0, 0], [b, 1, 1], [a, 0, 1]] as const) { glass.position[0].push(q.x + out.x * 0.06, ground(q.x, -q.y) + 0.25 + v * (f.high - 0.25), -q.y + out.z * 0.06); glass.aAt[0].push(u * long, v); glass.aColor[0].push(...c.map((k) => k * 0.62)); }
         for (let i = 0, many = Math.max(1, Math.round(long / 4)); i < many; i++) { const q = a.clone().lerp(b, (i + 0.5) / many); floor(q.x + out.x * 1.4, -q.y + out.z * 1.4, 3.6, c.map((v) => v * 0.2)); }
       }
       const made: (THREE.Mesh | THREE.Points)[] = [], over = { side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };
       if (air.position[0].length) made.push(layer(airVertex(place), airFragment(head), air, over));
       if (glass.position[0].length) made.push(layer(airVertex(place), frontFragment(head), glass, over));
+      if (mist.position[0].length) made.push(layer(mistVertex, mistFragment(head), mist, { uniforms: { uStorm: storm }, side: THREE.DoubleSide }));
       made.forEach((m) => { m.renderOrder = 19; });
       return made;
     },

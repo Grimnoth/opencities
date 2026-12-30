@@ -25,6 +25,8 @@ When we decide where to put our effort, these come in this order.
 
 The [six principles](../CONTRIBUTING.md#our-six-principles) decide what goes into each pull request. They are openness, working and breaking nothing, speed, staying true to the real place, simplicity and delight, in that order. The four priorities above decide where the project spends its time. Both point the same way.
 
+Three of the priorities also have KPIs. For community and developers, they are how many people come, and how many stay and are happy. For speed, it is a site that stays fast and dependable, and can grow. They only set [the order in which we review app-level pull requests](reviewing.md#the-order-of-app-level-pull-requests).
+
 ## Speed and accuracy
 
 For now, speed comes before exact accuracy. A building that passes the checks goes in by itself, even with a simple shape or a small mistake, because anyone can correct it later. What we never accept is a place that misleads on purpose. As more places get sources and more people review them, we will raise the bar on accuracy.

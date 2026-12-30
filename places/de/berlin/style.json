@@ -1,0 +1,11 @@
+{
+  "about": "Cream, beige, ocher and gray plaster with some sandstone and dark red brick, under red-brown clay tiles and gray flat roofs.",
+  "walls": ["#d6cab2", "#c9bda6", "#d9c59a", "#bdb8ad", "#e0d9ca", "#b9a07f", "#a4634d", "#cdb8a0", "#a9a9a4", "#d8cfc0"],
+  "roofs": ["#96979a", "#83858a", "#adaba6", "#6f7276"],
+  "ground": "#a09c91",
+  "road": "#636569",
+  "green": "#5d7a45",
+  "tiles": ["#94553f", "#a2634b", "#7d4a3a", "#6b6560", "#84503f"],
+  "glass": 0.4,
+  "photo": 0.4
+}

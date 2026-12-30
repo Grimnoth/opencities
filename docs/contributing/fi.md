@@ -14,8 +14,6 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 5. **Yksinkertaisuus.** Muutos ei kuormita näyttöä.
 6. **Ilo.** Kun viisi ensimmäistä täyttyvät, tee kokemuksesta niin ilahduttava kuin saatavilla olevat lähteet sallivat: kehittäjille ja pelaajille, jotka haluavat vain nauttia paikasta, etenkin avatarina liikkuessaan.
 
-**Älä lisää musiikkia.** Sivustolla ei ole musiikkia.
-
 ## Mitä pull requestillesi tapahtuu
 
 1. **Automaattiset tarkistukset** käyvät läpi muodon, sijainnin, koon ja lähteet.
@@ -23,6 +21,8 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 3. Yhdistämisen jälkeen muutos julkaistaan osoitteessa opencities.dev, ja GitHub-käyttäjänimesi lisätään tekijöiden sivulle.
 
 **Voit avata niin monta kaupunkeja ja rakennuksia koskevaa pull requestia kuin haluat.** Koko sovellusta koskevia käymme läpi enintään 2 henkilöä kohti päivässä, ja loput odottavat seuraavaan päivään. Koko sovellusta koskee muutos katseluohjelmaan, sivustoon tai muuhun koodiin, jota kaikki kaupungit käyttävät, myös silloin kun se tulee kaupungin mukana.
+
+**Jos muutos koskee koko sovellusta, kerro yhdellä rivillä, mitä viidestä mittaristamme se parantaa:** uudet tekijät, tyytyväiset tekijät, jotka palaavat, uudet kehittäjät, tyytyväiset kehittäjät, jotka pysyvät mukana, tai nopeus, vakaus ja skaalautuvuus, myös suurten siirtojen avulla. Jos ei mitään niistä, kerro, että kyse on muusta ylläpidosta. Se vaikuttaa vain siihen, mitä tarkistamme ensin. Kaupungit, rakennukset ja kartan ulkoasu eivät tarvitse sitä.
 
 ## Hyviä ensimmäisiä töitä
 

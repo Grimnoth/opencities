@@ -26,8 +26,8 @@ export const choose = (reads: readonly (string | null | undefined)[]): Language 
 export const MAPS = ["contribute", "use", "explore"] as const;
 /** Pages with an address in every language. So do the home page and each place. */
 export const PAGES = [...MAPS, "passport"] as const;
-/** The project's own pages, which nothing links to. They have an address in every language too, as in /zh/dev/queue. */
-export const DEV = ["dev/metrics", "dev/queue", "dev/decisions"] as const;
+/** The project's own pages, which only link to each other. The first lists the rest. They have an address in every language too, as in /zh/dev/queue. */
+export const DEV = ["dev", "dev/metrics", "dev/queue"] as const;
 export const OTHERS = (Object.keys(LANGUAGES) as Language[]).filter((l) => l !== "en");
 /** The site's other pages and folders. No place may be called one of these. `npm run check` has the same list, and the tests compare them. */
 export const TAKEN = ["about", "api", "avatars", "badges", "brand", "certificates", "contributors", "dev", "drive", "music", "places", "privacy", "share", "shared-map", "tours", "viewer", "wish"] as const;

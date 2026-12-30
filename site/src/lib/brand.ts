@@ -2,12 +2,18 @@ import type { Blossoms } from "opencities/engine";
 import { countryNames } from "./countries.ts";
 
 export const NAME = "OpenCities";
+export type Person = { name: string; /** A square picture in `site/public/brand/builders`, 464 pixels wide, that they agreed to. Their initials show without it. */ photo?: string; linkedin?: string; /** Their other pages, only ones they list themselves on GitHub or their own site. */ github: string; x?: string; youtube?: string; website?: string };
 /** The people who run it, named equally on the About and Privacy pages. */
-export const BUILDERS: { name: string; photo: string; linkedin: string; /** Their other pages, only ones they list themselves on GitHub or their own site. */ github: string; x?: string; youtube?: string; website?: string }[] = [
+export const BUILDERS: (Person & { photo: string; linkedin: string })[] = [
   { name: "William Zhu", photo: "/brand/builders/william-zhu.webp", linkedin: "https://www.linkedin.com/in/william-wei-zhu/", github: "https://github.com/william-wei-zhu", x: "https://x.com/WilliamZhu3541", youtube: "https://www.youtube.com/channel/UCfMZjG2MKviY-Y70d6SRx9w", website: "https://williamzhu.ai" },
   { name: "Boxuan Zhou", photo: "/brand/builders/boxuan-zhou.webp", linkedin: "https://www.linkedin.com/in/boxuan-zhou", github: "https://github.com/zhou-boxuan" },
   { name: "Ben Young", photo: "/brand/builders/ben-young.webp", linkedin: "https://www.linkedin.com/in/obenyoung/", github: "https://github.com/Grimnoth", website: "https://benyoung.ai" },
   { name: "Rafael Kovashikawa", photo: "/brand/builders/rafael-kovashikawa.webp", linkedin: "https://www.linkedin.com/in/rkovashikawa/", github: "https://github.com/kovashikawa", x: "https://x.com/rafaelkov", website: "https://kovashikawa.com/about/" },
+];
+/** The people who review and merge with them, in a second row on the About page. */
+export const REVIEWERS: Person[] = [
+  { name: "Sze Wong", photo: "/brand/builders/sze-wong.webp", linkedin: "https://www.linkedin.com/in/szeywong/", github: "https://github.com/szewong", website: "https://www.szewong.com" },
+  { name: "Anushk Pokharna", photo: "/brand/builders/anushk-pokharna.webp", linkedin: "https://www.linkedin.com/in/anushk05", github: "https://github.com/AnushkCoder", x: "https://x.com/pokharna_anushk", website: "https://anushk.tech" },
 ];
 const [a, b, c, d] = BUILDERS;
 /** Their names and links, for a sentence with `<a>{a}</a>`, `<b>{b}</b>`, `<c>{c}</c>` and `<d>{d}</d>`. */

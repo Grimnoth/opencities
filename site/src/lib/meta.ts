@@ -16,8 +16,9 @@ export function pageMeta(url: string, title: string, description: string): Metad
   return { title, description, alternates: inEvery(url), openGraph: { title: `${title} | ${NAME}`, description, url, siteName: NAME, type: "website", images }, twitter: { ...ON_X, title: `${title} | ${NAME}`, description, images } };
 }
 
-/** A project page: the last part of its path in DEV. */
-export type DevPage = (typeof DEV)[number] extends `dev/${infer P}` ? P : never;
+type Last<P> = P extends `dev/${infer L}` ? L : "all";
+/** A project page: the last part of its path in DEV, or "all" for /dev itself. */
+export type DevPage = Last<(typeof DEV)[number]>;
 /** The tab of one of the project's own pages. Search engines are asked to leave them alone, so it says nothing about the other languages. */
 export async function devMeta(language: Language, page: DevPage): Promise<Metadata> {
   const words: Words = (await import(`../i18n/${language}.json`)).default;

@@ -1,0 +1,181 @@
+{
+  "id": "ca/kitchener-waterloo",
+  "name": "Kitchener-Waterloo",
+  "region": "Ontario",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "基秦拿-滑铁卢",
+      "region": "安大略"
+    },
+    "es": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "fr": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "ja": {
+      "name": "Kitchener-Waterloo",
+      "region": "オンタリオ州"
+    },
+    "de": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "pt": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontário"
+    },
+    "it": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "ko": {
+      "name": "키치너-워털루",
+      "region": "온타리오주"
+    },
+    "hi": {
+      "name": "Kitchener-Waterloo",
+      "region": "ओन्टारियो"
+    },
+    "pl": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "ru": {
+      "name": "Китченер — Уотерлу",
+      "region": "Онтарио"
+    },
+    "he": {
+      "name": "Kitchener-Waterloo",
+      "region": "אונטריו"
+    },
+    "fi": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "ar": {
+      "name": "Kitchener-Waterloo",
+      "region": "أونتاريو"
+    },
+    "id": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "tr": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "vi": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "ne": {
+      "name": "Kitchener-Waterloo",
+      "region": "Ontario"
+    },
+    "th": {
+      "name": "Kitchener-Waterloo",
+      "region": "รัฐออนแทรีโอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.462,
+    -80.519
+  ],
+  "reach": 5000,
+  "population": 378321,
+  "populationSource": "https://www.thecanadianencyclopedia.ca/en/article/kitchener-waterloo",
+  "qualifies": "Kitchener had 256,885 people and Waterloo 121,436 in the census of 2021, together 378,321.",
+  "osm": "relation/2062153",
+  "wikidata": "Q200166",
+  "style": "kitchener-waterloo",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 63221,
+    "drawn": 44200,
+    "recorded": 43742,
+    "floors": 220,
+    "guessed": 238,
+    "sections": 15037,
+    "bridges": 136,
+    "trees": 60000,
+    "mappedTrees": 61469,
+    "joined": 19021,
+    "blocks": 11632
+  },
+  "relief": 81,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      43.44821,
+      -80.49415
+    ],
+    "facing": 35,
+    "distance": 270,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      43.44825,
+      -80.49411
+    ],
+    "facing": 35
+  },
+  "landmarks": [
+    {"id":"n481297037","name":"Victoria Park Clock Tower"},
+    {"id":"w43352704","name":"St. Mary Our Lady of the Seven Sorrows","wikidata":"Q106613212","names":{}},
+    {"id":"w240741299","name":"Perimeter Institute","wikidata":"Q2004561","names":{"zh":"普里美特理论物理研究所","es":"Instituto Perimeter de Física Teórica","fr":"Institut Périmètre de physique théorique","ja":"ペリメータ理論物理研究所","de":"Perimeter Institute for Theoretical Physics","pt":"Instituto Perimeter de Física Teórica","it":"Perimeter Institute","pl":"Perimeter Institute for Theoretical Physics","he":"מכון פרימטר לפיזיקה תאורטית","ar":"معهد بريمتر للفيزياء النظرية"}},
+    {"id":"w43250626","name":"Dana Porter Library","wikidata":"Q72934822","names":{}},
+    {"id":"w788225168","name":"Waterloo County Gaol","wikidata":"Q23073415","names":{"fr":"Prison du comté de Waterloo"}}
+  ],
+  "private": ["w157486889", "w171000774", "w178425548", "w638265186", "w740483264"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs, from the surveys of 2018 and, along the west edge, 2025"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/43352704",
+      "used": "Shape of St. Mary Our Lady of the Seven Sorrows"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/node/481297037",
+      "used": "Shape of Victoria Park Clock Tower"
+    }
+  ]
+}

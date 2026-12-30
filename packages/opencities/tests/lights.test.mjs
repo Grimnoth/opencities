@@ -237,15 +237,20 @@ test("names never share a spot on their picture", () => {
 test("boards hang by day too, on the side of the wall they face, and their light waits for the night", () => {
   const value = (v) => ({ value: v }), shared = (night) => ({ uNight: value(night), uFar: value(6000), uTime: value(0), uScale: value(1) });
   const file = { boards: [plate, { ...plate, up: 12, size: [1.1, 1.1], round: true, look: "edge" }, { ...plate, size: [5, 1], hang: "wall", name: "Example", id: "n1" }], fronts: [{ from: [36.1299, -115.163], to: [36.13, -115.163], high: 3, color: "#ffe2b4" }] };
-  const made = neon(file, about.center, () => 0, shared(1), false, "", { hung }), [boards, ...light] = made.group.children, box = new THREE.Box3().setFromObject(boards);
+  const storm = value(1), made = neon(file, about.center, () => 0, shared(1), false, "", { hung, storm }), [boards, ...light] = made.group.children, box = new THREE.Box3().setFromObject(boards);
   assert.equal(boards.name, "boards");
   assert.ok(box.min.x > 0 && box.max.x < 1.4, `from ${box.min.x} to ${box.max.x} meters east of the wall`);
   assert.ok(Math.abs(box.min.y - 8) < 0.01 && Math.abs(box.max.y - 13.1) < 0.01);
-  assert.equal(light.length, 2);
+  assert.equal(light.length, 3);
+  assert.equal(light[2].material.uniforms.uStorm, storm);
+  assert.match(light[2].material.fragmentShader, /uNight \* mix\(0\.2, 1\.0, uStorm\)/);
   made.night(false);
-  assert.deepEqual([boards, ...light].map((m) => m.visible), [true, false, false], "by day again");
+  assert.deepEqual([boards, ...light].map((m) => m.visible), [true, false, false, false], "by day again");
   made.night(true);
   assert.ok(light.every((m) => m.visible));
   made.dispose();
+  const phone = neon(file, about.center, () => 0, shared(1), true, "", { hung, storm });
+  assert.equal(phone.group.children.length, 3);
+  phone.dispose();
   assert.equal(neon({ boards: [], fronts: [] }, about.center, () => 0, shared(1), false, "", { hung }).group.children.length, 0);
 });

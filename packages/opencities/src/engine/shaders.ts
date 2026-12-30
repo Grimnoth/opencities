@@ -217,6 +217,8 @@ export const buildingFragment = /* glsl */ `
     return ((floor(p.y)-floor(p.x))*vec2(split,end-split)+vec2(lo.y-lo.x,hi.y-hi.x))/w;
   }
   float band(float x, float a, float b, float w) { w = max(w, 0.001); return (upTo(x + w * 0.5, a, b) - upTo(x - w * 0.5, a, b)) / w; }
+  // Soft uneven patches, one to a unit.
+  float mottle(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(vec3(i, 1.0)), hash(vec3(i + vec2(1.0, 0.0), 1.0)), f.x), mix(hash(vec3(i + vec2(0.0, 1.0), 1.0)), hash(vec3(i + 1.0, 1.0)), f.x), f.y); }
   void main() {
     float seed = vBuild.x, kind = vBuild.y, facade = vBuild.z, tall = vBuild.w;
     vec3 n = normalize(vNormal2), eye = normalize(cameraPosition - vPos);
@@ -224,9 +226,11 @@ export const buildingFragment = /* glsl */ `
     // The back of a parapet, seen across the roof.
     bool inner = !roof && dot(n, eye) < 0.0;
     if (inner) n = -n;
-    float sun = max(dot(n, uSun), 0.0) * (1.0 - uStorm * 0.75);
+    // The dirt, rubble and steel of a building site, see YARD in models.ts.
+    bool yard = roof && vWall.x < -1.5;
+    float sun = max(dot(n, uSun), 0.0) * (1.0 - uStorm * 0.75), open = 1.0;
     #ifdef PHOTO
-    if (sun > 0.0) sun *= reached(vPos, n);
+    if (sun > 0.0) { open = reached(vPos, n); sun *= open; }
     #endif
     float pick = hash(vec3(seed, 1.7, 4.2));
     vec3 paint = roof ? uRoofs[0] : uWalls[0];
@@ -318,7 +322,14 @@ export const buildingFragment = /* glsl */ `
       #ifdef SURFACES
       else paint *= grain;
       #endif
-      paint = mix(paint, vec3(1.14, 1.13, 1.12), uSnow * 0.92);
+      if (yard) {
+        // People and trucks churn the snow on a building site, so mud shows in patches and a few wheel tracks, and it slides off steep heaps.
+        vec2 at = vPos.xz, way = at + 3.0 * sin(at.yx * 0.06 + seed);
+        float worn = smoothstep(0.42, 0.78, 0.62 * mottle(at / 9.0) + 0.38 * mottle(at / 2.6 + 7.0)), w = fwidth(way.x) / 17.0;
+        float ruts = (band(way.x / 17.0, 0.30, 0.335, w) + band(way.x / 17.0, 0.42, 0.455, w)) * (0.35 + 0.65 * mottle(at / 4.0 + 31.0));
+        float cover = 0.86 * (1.0 - 0.7 * max(worn, 0.8 * ruts)) * smoothstep(0.3, 0.95, n.y);
+        paint = mix(paint, mix(paint * 0.62, vec3(0.90, 0.92, 0.95), cover), uSnow);
+      } else paint = mix(paint, vec3(1.14, 1.13, 1.12), uSnow * 0.92);
     } else if (inner) paint *= 0.9;
     else if (facade > 3.5) {
       float w = fwidth(vWall.y / 0.6);
@@ -522,6 +533,8 @@ export const buildingFragment = /* glsl */ `
     float over = vPos.y;
     #endif
     lit *= mix(0.72, 1.0, smoothstep(0.0, 14.0, over));
+    // Snow in a yard lies in the same light as the snow on the ground around it, see terrainFragment.
+    if (yard) lit = mix(lit, mix(paint * mix(1.0, clamp(dot(n, uSun) / uSun.y, 0.45, 1.4), 0.55 * (1.0 - uStorm * 0.6)), vec3(0.13, 0.16, 0.24), uDark * (1.0 - uStorm * 0.8) * (1.0 - open)) * uGround, uSnow);
     // Sunny streets throw warm light back up the walls.
     if (!roof) lit += paint * uBeam * vec3(0.12, 0.10, 0.07) * exp(-max(over, 0.0) / 24.0) * (1.0 - pane) * (1.0 - uNight) * (1.0 - uStorm);
     // Street lamps wash the lowest floors.
@@ -1298,6 +1311,9 @@ export const shadowFragment = /* glsl */ `
  */
 const wet = /* glsl */ `
   uniform sampler2D uRoofs; uniform vec3 uRoofsAt; uniform float uTime;
+  #ifndef SMALL
+  uniform vec4 uNightSources[8]; uniform vec3 uNightColors[8]; uniform int uNightCount;
+  #endif
   varying vec3 vLie; varying vec3 vWay;
   /** The sky while it rains, in the same colors as skyFragment. */
   vec3 clouds(float up) { return mix(mix(uHorizon, uHorizon * 0.88, smoothstep(-0.01, 0.12, up)), uHorizon * 0.68, smoothstep(0.08, 0.4, up)); }
@@ -1350,6 +1366,42 @@ const wet = /* glsl */ `
     }
     return vec3(1.0, 0.66, 0.32) * sum;
   }
+  #ifndef SMALL
+  /** Whether no building stands between a spot on the ground and a light. The last meters don't count, because a sign hangs on a building of its own, and the picture of rooftops is too coarse to tell its wall from the street. */
+  float clearTo(vec3 at, vec3 to) {
+    float far = length(to.xz - at.xz);
+    // One step for each cell of that picture, so no building is stepped over.
+    for (int k = 1; k < 25; k++) {
+      float gone = float(k) * 4.0;
+      if (gone > far - 6.0) break;
+      vec3 p = mix(at, to, gone / far);
+      if (roofAt(p.xz) > p.y + 2.0) return 0.0;
+    }
+    return 1.0;
+  }
+  /** Signs, shop windows and headlights in the water: sharp in a puddle, and long soft streaks on damp asphalt. */
+  vec3 reflectedLights(vec3 at, vec3 r, float still, float strength) {
+    vec3 sum = vec3(0.0);
+    vec2 way = r.xz / max(length(r.xz), 0.001);
+    float climb = r.y / max(length(r.xz), 0.001);
+    for (int i = 0; i < 8; i++) {
+      if (i >= uNightCount) break;
+      vec4 source = uNightSources[i];
+      vec2 delta = source.xz - at.xz;
+      float away = dot(delta, way);
+      if (away <= 1.0 || away > 100.0) continue;
+      float beside = (delta.x * way.y - delta.y * way.x) / (source.w + away * mix(0.05, 0.025, still));
+      float rise = (climb - (source.y - at.y) / away) / mix(0.65, 0.32, still);
+      float off = beside * beside + rise * rise;
+      if (off > 5.5) continue;
+      float much = exp(-off) / (1.0 + away * 0.025) * strength;
+      // Too faint to see, so it isn't worth looking for buildings in between.
+      if (much < 0.002) continue;
+      sum += uNightColors[i] * much * clearTo(at, source.xyz);
+    }
+    return sum;
+  }
+  #endif
   /** x: how damp it is, y: how much water stands there, z: how much runs down. */
   vec3 rainOn(float across, float along, float half_, float rain) {
     float slope = length(vLie.xy), level = 1.0 - smoothstep(0.018, 0.045, slope);
@@ -1396,6 +1448,9 @@ const wet = /* glsl */ `
     if (rain.y > 0.01) seen = mix(seen, around(vPos, r), rain.y);
     c = mix(c, seen, shine);
     if (uNight > 0.05 && vWay.z > 0.0) c += uNight * lamplight(across, along, half_, r, rain.y) * mix(0.45 * damp + 0.2 * runs, 1.0, rain.y) * (0.12 + 0.88 * much);
+    #ifndef SMALL
+    if (uNight > 0.05 && uNightCount > 0) c += reflectedLights(vPos, r, rain.y, uNight * mix(0.7 * damp + 0.2 * runs, 1.0, rain.y) * (0.3 + 0.7 * much));
+    #endif
     return c;
   }
 `;

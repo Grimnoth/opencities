@@ -2,6 +2,7 @@
 // This file holds only the rules. It starts nothing by itself, writes nothing on GitHub and never pushes.
 // It handles commits as data: `merge-tree` and `commit-tree` write no files, so nothing from a pull request runs here.
 // The ideas come from Andy's own Merge Marshal: a train is bound to exact versions, an unclear answer is never a pass, and a pull request stays out only after failing alone.
+import { createHash } from "node:crypto";
 import { must, run } from "./pull-request.mjs";
 
 /** The most pull requests in one train. Their numbers and versions have to fit in the name of a check. */
@@ -33,10 +34,20 @@ export async function fetchCars(cwd, cars) {
   return out;
 }
 
+/** What git's raw list of changes says, with zeros between its parts: every path with its new mode and the name of what it holds. */
+export function readRaw(said) {
+  const parts = said.split("\0").filter(Boolean);
+  return parts.flatMap((p, i) => { if (i % 2) return []; const [, mode, , blob] = p.split(" "); return [{ mode, blob, path: parts[i + 1] }]; });
+}
+/** Whether a change is a symbolic link that puts one of our own skills where Claude Code looks for it: `.claude/skills/land` leading to `.agents/skills/land`. Git names a file after what it holds, so this knows where the link leads without following it. Any other link is refused.
+ *  @param {{ mode: string, path: string, blob?: string }} change */
+export function skillLink({ mode, blob, path }) {
+  const name = /^\.claude\/skills\/([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(path)?.[1], to = `../../.agents/skills/${name}`;
+  return mode === "120000" && !!name && blob === createHash("sha1").update(`blob ${to.length}\0${to}`).digest("hex");
+}
 /** What differs between two commits: every path with its new mode. */
 export async function changes(cwd, from, to) {
-  const parts = (await git(cwd, "diff-tree", "-r", "-z", "--no-renames", from, to)).split("\0").filter(Boolean);
-  return parts.flatMap((p, i) => (i % 2 ? [] : [{ mode: p.split(" ")[1], path: parts[i + 1] }]));
+  return readRaw(await git(cwd, "diff-tree", "-r", "-z", "--no-renames", "--no-abbrev", from, to));
 }
 
 /** The newest commit of pull request `number`, and what joining only it to `base` would change, from git without renames. `changed` is null when it doesn't join cleanly. */
@@ -46,12 +57,12 @@ export async function joinsAs(cwd, base, number) {
   return { sha, changed: r.ok && SHA.test(tree) ? await changes(cwd, base, tree) : null };
 }
 
-/** Why what a pull request really changes isn't what the rules looked at, or null: only ordinary files that GitHub lists for it. One that a person `cleared` may also delete files, or make them programs, because they looked. A pull request that takes a change `back` may only delete one, because taking back a merge that added a file deletes it.
- *  @param {{ mode: string, path: string }[]} changed
+/** Why what a pull request really changes isn't what the rules looked at, or null: only ordinary files that GitHub lists for it. One that a person `cleared` may also delete files, make them programs, or link one of our skills, because they looked. A pull request that takes a change `back` may only delete one, because taking back a merge that added a file deletes it.
+ *  @param {{ mode: string, path: string, blob?: string }[]} changed
  *  @param {string[]} files
  *  @param {string | false} [how] */
 export function odd(changed, files, how = false) {
-  const plain = how === "cleared" ? /^(100644|100755|000000)$/ : how === "back" ? /^(100644|000000)$/ : /^100644$/, c = changed.find((x) => !plain.test(x.mode) || !files.includes(x.path));
+  const plain = how === "cleared" ? /^(100644|100755|000000)$/ : how === "back" ? /^(100644|000000)$/ : /^100644$/, c = changed.find((x) => !(plain.test(x.mode) || (how === "cleared" && skillLink(x))) || !files.includes(x.path));
   return c ? `it would also change ${c.path}, which isn't among its files` : null;
 }
 /** The first of these files that also changed between two commits, if any. */
@@ -112,7 +123,7 @@ export async function strays(cwd, base, tip, tree, sha) {
   return (await changes(cwd, tip, tree)).map((c) => c.path).filter((p) => !own.has(p));
 }
 
-/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file or a program, or delete it, and none that an earlier one changes. */
+/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. */
 export async function joinCars(cwd, { base, cars, at }) {
   const joined = [], out = new Map(), changed = new Map();
   let tip = base;

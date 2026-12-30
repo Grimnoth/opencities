@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { leaders, matches, onMap, ranked, typeOf } from "../src/lib/leaders.ts";
+import { leaders, listed, matches, onMap, ranked, typeOf } from "../src/lib/leaders.ts";
 
 const place = (id, more = {}) => ({ id, added: "2026-12-01", center: [0, 0], ...more });
 const adds = (user, places, founder = false) => ({ user, founder, places: places.map((p) => ({ place: p, did: { added: 1 } })) });
@@ -28,6 +28,10 @@ test("a place without a date is on the map from the start", () => {
 });
 test("a change is a new place, buildings or something else", () => {
   assert.deepEqual([{ added: 1 }, { added: 1, buildings: 4 }, { buildings: 2 }, { bridges: 1 }, { businesses: 3 }, undefined].map((did) => typeOf({ did })), ["added", "added", "buildings", "buildings", "buildings", "other"]);
+});
+test("the founder's other changes are left out, and nobody else's", () => {
+  const all = [{ user: "Boss", title: "Site" }, { user: "Boss", did: { buildings: 1 } }, { user: "Boss", did: { added: 1 } }, { user: "ana", title: "Engine" }];
+  assert.deepEqual(listed(all, "boss"), all.slice(1));
 });
 test("a search finds a username, a place or a building, and all of its words have to fit", () => {
   const found = (typed, text = "sao paulo brazil 圣保罗 museum of art") => matches("Ana-Lee", text, typed);

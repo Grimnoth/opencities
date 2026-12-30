@@ -14,8 +14,6 @@ Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [ope
 5. **Simplicité.** Le changement ne surcharge pas l'écran.
 6. **Plaisir.** Une fois les cinq premiers respectés, offrez autant de plaisir que les sources disponibles le permettent : aux développeurs, et aux joueurs qui veulent simplement profiter du lieu, surtout en l'explorant avec un avatar.
 
-**N'ajoutez pas de musique, s'il vous plaît.** Le site n'en a pas.
-
 ## Ce que devient votre pull request
 
 1. **Des contrôles automatiques** vérifient le format, la position, la taille et les sources.
@@ -23,6 +21,8 @@ Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [ope
 3. Une fois acceptée, elle est en ligne sur opencities.dev, avec votre nom d'utilisateur GitHub à côté.
 
 **Vous pouvez ouvrir autant de pull requests de villes et de bâtiments que vous le souhaitez.** Pour toute l'application, nous en examinons au plus 2 par personne et par jour, et les autres attendent le lendemain. Une pull request concerne toute l'application si elle modifie la visionneuse, le site ou un autre code utilisé par toutes les villes, même si elle arrive avec une ville.
+
+**Pour un changement de toute l'application, indiquez en une ligne lequel de nos cinq indicateurs il améliore :** de nouveaux contributeurs, des contributeurs satisfaits qui reviennent, de nouveaux développeurs, des développeurs satisfaits qui restent, ou la vitesse, la stabilité et la capacité à grandir, y compris par de grandes migrations. Sinon, dites qu'il s'agit d'une autre maintenance. Cela décide seulement de ce que nous relisons en premier. Les villes, les bâtiments et l'aspect de la carte n'en ont pas besoin.
 
 ## Pour une première contribution
 

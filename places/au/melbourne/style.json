@@ -1,0 +1,10 @@
+{
+  "about": "Red and brown brick, cream render, dark bluestone and pale concrete, with gray metal roofs and terracotta tiles on the houses, below towers of blue-gray glass.",
+  "walls": ["#a05f4b", "#ddd1b8", "#8a8d90", "#c9c5bb", "#8b6b58", "#b9a88c", "#e4dfd4", "#93a2ab"],
+  "roofs": ["#b2b4b3", "#94979a", "#cbcac5"],
+  "ground": "#9e9c93",
+  "road": "#5f6165",
+  "green": "#63803f",
+  "tiles": ["#9da1a3", "#a35c43", "#8a8f92", "#8f4f3b", "#b3b5b4"],
+  "glass": 0.55
+}

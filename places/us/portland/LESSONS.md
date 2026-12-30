@@ -50,4 +50,20 @@ Run `node site/scripts/art/portland-pittock-grounds.mjs` from the repository roo
 
 Cut the paving against every terrain triangle it crosses. A wide strip with only its outside edges sampled can disappear in the middle of a bend. Test the walking line through the porch opening and both ways across the fan steps. The rounded end of a high floor strip can project across the final risers. Continue each curved strip down to the toe to remove that drop.
 
+Check the whole veranda rim against the walking floor, including the bends around both turrets. At 9.65 m east and 10 m north of the house origin the floor should be at 284.19 m. A 2 m strip reaches 1.8 m to each side in `pavedOn`. Keep that reach clear of the first riser. Walk both curved flights up and down, including the outer corners of the fan.
+
 Inspect the small file from the lawn bench and at the viewing rail. Reducing a mass of flower heads and the slender steel furniture together can remove the bench legs. Thin the flowers first and retain the painted frame faces. Moving only misplaced trees within their existing slots also keeps the rest of the city's variations stable.
+
+# Pioneer Courthouse Square
+
+Fit the ground to the two actual platform lips in rails.json. The street height alone leaves a drop beside the trains. The renderer and the walking map round their vertices differently. A sliver of exposed terrain on Morrison dropped the walker over a metre in a single step. Tucking the edge 24 mm underneath the platform closed the gap. Check both directions and a little to each side of the route.
+
+Use the same triangles to set out paving and carry a person. The south landing has a different slope and radius from both banks of steps. Let each bank lose steps as it narrows. Keep the small distant click target over the entrance so the open floor leaves the café and courthouse easy to select. Rebuild with `node site/scripts/art/portland-pioneer-square.mjs places/us/portland` after regenerating Portland and check the platform coordinates before accepting a new rail map.
+
+Check the lectern and entrance separately. Some LiDAR cells at the fountain contain both the lower walk and the upper coping. A median across both can put a step in midair. Follow the stair from the west and the dry walk from the east. Keep the transverse brick courses, grate and rail feet on the drawing surface so they do not change the walking grade.
+
+A correct plan area alone missed a gap at the foot of the lectern. Split the long side of a floor triangle where another triangle ends against it before rounding to latitude and longitude. After including the rim, each plan edge should occur twice. Keep the two different elevations along a real drop. Sample the joints themselves as well as the regular grid.
+
+Inspect repeated patterns on the small model at walking height. Simplifying the individual chess squares bent their rows on the angled boards. A generated grid on one flat surface kept all eight rows straight and needed fewer triangles.
+
+Keep the full survey rim for the floor. The ground cut can skip points along a straight street if the new line stays inside that rim after rounding to map millimetres. Check the narrow strip against the actual MAX platforms. The floor search takes the first matching piece in each 8 m cell. Keep its fallback first and try pieces covering more of each cell before thin slivers. Compare heights on the joints before accepting a new order.

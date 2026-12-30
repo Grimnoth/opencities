@@ -219,11 +219,11 @@ function stockholm({ name, block }) {
     return d;
 }
 function helsinki({ name, name2 }) {
-    const main = label(text(name), 'Overpass', 22);
-    const other = label(text(name2), 'Overpass', 22);
-    const d = enamel(Math.max(173, main.width + 44, other.width + 44), other.width ? 90 : 56, .23, white, 2);
-    put(d, main, 19, 37, ink);
-    put(d, other, 19, 73, ink);
+    const main = label(text(name), 'Arimo Bold', 25, -.01);
+    const other = label(text(name2), 'Arimo Bold', 25, -.01);
+    const d = enamel(Math.max(173, main.width + 34, other.width + 34), other.width ? 84 : 52, .23, white, 2);
+    center(d, main, 38, '#20243a');
+    center(d, other, 70, '#20243a');
     return d;
 }
 function brussels({ name, name2 }) {
@@ -285,19 +285,6 @@ function athens({ name, name2 }) {
     }
     return d;
 }
-function istanbul({ name, district }) {
-    const main = label(text(name).toLocaleUpperCase('tr'), 'Barlow Condensed', 31, .02);
-    const area = label(text(district).toLocaleUpperCase('tr'), 'Archivo Narrow', 13, .04);
-    const w = Math.max(186, main.width + 46, area.width + 46);
-    const d = enamel(w, area.width ? 95 : 68, .25, '#c51e32', 4);
-    if (area.width) {
-        rect(d, 3, 3, w - 6, 26, 1, '#922334');
-        rect(d, 3, 29, w - 6, 1.3, 0, white);
-        put(d, area, 20, 22);
-    }
-    put(d, main, 20, area.width ? 77 : 49);
-    return d;
-}
 function zurich({ name }) {
     const main = label(text(name), 'Overpass', 29);
     const d = enamel(Math.max(150, main.width + 40), 64, .18, '#0055a4', 5);
@@ -305,7 +292,7 @@ function zurich({ name }) {
     center(d, main, 45);
     return d;
 }
-function polishStreet({ name, range }) {
+export function polishStreet({ name, range }) {
     const full = text(name).replace(/^al\.? Jerozolimskie$/i, 'Aleje Jerozolimskie');
     const parts = /^(ulica|ul\.?|aleja|al\.?|plac|pl\.?|rondo|skwer|bulwar|most|park|osiedle) (.+)$/i.exec(full);
     // Plural Aleje belongs to the name on the blade, unlike the singular type aleja.
@@ -391,6 +378,6 @@ function moscow({ name, name2, block }) {
 }
 export const europe = {
     lisbon, rome, venice, florence, madrid, barcelona, amsterdam, vienna, prague, budapest,
-    copenhagen, stockholm, helsinki, brussels, dublin, edinburgh, liverpool, athens, istanbul, zurich,
+    copenhagen, stockholm, helsinki, brussels, dublin, edinburgh, liverpool, athens, zurich,
     warsaw, szczecin, moscow,
 };

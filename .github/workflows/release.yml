@@ -38,3 +38,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_MINUTES: ${{ vars.RELEASE_MINUTES }}
+      # With SLIM_RELEASE on, the live site is built from "release". It happens here because a push made with a job's own token starts no other job.
+      - if: vars.SLIM_RELEASE == 'on' && vars.SLIM == 'on' && vars.RELEASE == 'on'
+        run: node site/scripts/slim.mjs --go --release

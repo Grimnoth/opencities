@@ -2,16 +2,41 @@ import Image from "next/image";
 import { Anchor } from "@/components/copy";
 import { Icon } from "@/components/part";
 import { T } from "@/components/text";
-import { BUILDERS } from "@/lib/brand";
+import { BUILDERS, type Person, REVIEWERS } from "@/lib/brand";
 
 // A suspension bridge like the one in the logo, in its sky colors: the cable, its hangers and the deck.
 const DECK = 262, height = (x: number) => 218 - 196 * ((x - 500) / 500) ** 2;
 const hangers = (first: number) => Array.from({ length: 20 }, (_, i) => first + i * 50).map((x) => `M${x} ${height(x).toFixed(1)}V${DECK}`).join("");
 
-// The small icons under each name, in this order. A builder shows only the pages they have.
+// The small icons under each name, in this order. Everybody shows only the pages they have.
 const PAGES = [["linkedin", "LinkedIn"], ["github", "GitHub"], ["x", "X"], ["youtube", "YouTube"], ["website", <T key="website" k="fact.website" />]] as const;
 
-/** The core builders, hanging from the bridge. Each portrait leads to their LinkedIn page, and the icons to their other pages too. */
+const ROW = "grid grid-cols-2 gap-x-4 gap-y-7 px-6 sm:grid-cols-4 sm:gap-x-6 sm:px-7";
+const initials = (name: string) => name.split(" ").map((word) => word[0]).join("");
+
+/** One person. The portrait leads to their LinkedIn page, or GitHub without one, and the icons to their other pages too. */
+const Portrait = ({ person, hangs }: { person: Person; /** From the bridge, so its upper corners are square. */ hangs?: boolean }) => (
+  <li>
+    <a href={person.linkedin ?? person.github} target="_blank" rel="noopener noreferrer" className="group block">
+      <span className={`block overflow-hidden border border-line ${hangs ? "rounded-b-lg" : "rounded-lg"}`}>
+        {person.photo
+          ? <Image src={person.photo} alt={person.name} width={464} height={464} unoptimized className="aspect-square w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105" />
+          : <span aria-hidden className="serif grid aspect-square w-full place-items-center bg-[#0b5cad] text-6xl text-white">{initials(person.name)}</span>}
+      </span>
+      <span className="serif mt-3 block text-[1.3rem] leading-tight underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-300 group-hover:decoration-current sm:max-lg:text-lg">{person.name}</span>
+    </a>
+    <div className="-ms-1.5 mt-1.5 flex flex-wrap">
+      {PAGES.map(([page, label]) => person[page] && (
+        <a key={page} href={person[page]} target="_blank" rel="noopener noreferrer" className="grid size-7 place-items-center rounded text-muted transition-colors hover:text-ink">
+          <Icon name={page} size={17} />
+          <span className="sr-only">{person.name}, {label}</span>
+        </a>
+      ))}
+    </div>
+  </li>
+);
+
+/** The core builders, hanging from the bridge, and the reviewers in a row beneath them. */
 export const Builders = () => (
   <section id="core-builders" className="relative scroll-mt-5 overflow-hidden rounded-lg border border-line pb-7 md:col-span-2">
     <div className="mx-auto grid gap-3 px-6 pt-7 text-center md:h-[263px] md:max-w-[29rem] md:content-start md:px-0 md:pt-9">
@@ -29,25 +54,8 @@ export const Builders = () => (
       <path d="M0 22Q500 414 1000 22" stroke="url(#bridge-sky)" strokeWidth="3" />
       <path d={`M0 ${DECK - 0.5}H1000`} stroke="#e3a77c" strokeWidth="3" />
     </svg>
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-7 px-6 sm:grid-cols-4 sm:gap-x-6 sm:px-7">
-      {BUILDERS.map((person) => (
-        <li key={person.name}>
-          <a href={person.linkedin} target="_blank" rel="noopener noreferrer" className="group block">
-            <span className="block overflow-hidden rounded-b-lg border border-line">
-              <Image src={person.photo} alt={person.name} width={464} height={464} unoptimized className="aspect-square w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105" />
-            </span>
-            <span className="serif mt-3 block text-[1.3rem] leading-tight underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-300 group-hover:decoration-current sm:max-lg:text-lg">{person.name}</span>
-          </a>
-          <div className="-ms-1.5 mt-1.5 flex flex-wrap">
-            {PAGES.map(([page, label]) => person[page] && (
-              <a key={page} href={person[page]} target="_blank" rel="noopener noreferrer" className="grid size-7 place-items-center rounded text-muted transition-colors hover:text-ink">
-                <Icon name={page} size={17} />
-                <span className="sr-only">{person.name}, {label}</span>
-              </a>
-            ))}
-          </div>
-        </li>
-      ))}
-    </ul>
+    <ul className={ROW}>{BUILDERS.map((person) => <Portrait key={person.name} person={person} hangs />)}</ul>
+    {/* The two of them stand in the middle of the four columns above. */}
+    <ul className={`mt-7 ${ROW} ${REVIEWERS.length === 2 ? "sm:[&>:first-child]:col-start-2" : ""}`}>{REVIEWERS.map((person) => <Portrait key={person.name} person={person} />)}</ul>
   </section>
 );

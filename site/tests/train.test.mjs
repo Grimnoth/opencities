@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { everChanged, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead } from "../scripts/train.mjs";
+import { everChanged, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink } from "../scripts/train.mjs";
 import { joinMain } from "../scripts/auto-merge.mjs";
 import { byMain, land, mainSays, ours, stands, whileRed } from "../scripts/run-train.mjs";
 import { bodyOf, standing, undo } from "../scripts/take-back.mjs";
@@ -53,6 +53,16 @@ test("what a person cleared is read from git in full, and may only become ordina
   await fetchCars(here, [link, program]);
   const { train, out } = await joinCars(here, { base, cars: [link, program], at });
   assert.deepEqual(train.cars.map((c) => c.number), [4]); assert.match(out.get(3), /also change l,/);
+}));
+test("a cleared pull request may link our own skill where Claude Code looks for it, and nothing else", () => repo(async ({ here, make, base }) => {
+  const link = (number, path, to, cleared = true) => { git(make, "checkout", "-q", "--detach", base); mkdirSync(dirname(join(make, path)), { recursive: true }); symlinkSync(to, join(make, path)); git(make, "add", "-A"); git(make, "commit", "-qm", "x"); const sha = git(make, "rev-parse", "HEAD"); git(make, "push", "-qf", "origin", `${sha}:refs/pull/${number}/head`); return { number, sha, title: "x", from: "ann/b", ...(cleared ? { cleared } : { files: [path] }) }; };
+  const own = "../../.agents/skills/land", bad = [["land", "../../.agents/skills/submit-pr"], ["land", "/etc"], ["land", `${own}/../../..`], ["land", `${own}/`], ["Land", "../../.agents/skills/Land"], ["a/land", own]].map(([name, to], i) => link(i + 2, `.claude/skills/${name}`, to));
+  const cars = [link(1, ".claude/skills/land", own), ...bad, link(20, "places/x/land", own), link(21, ".claude/skills/land", own, false)];
+  await fetchCars(here, cars);
+  for (const car of cars) { const { train } = await joinCars(here, { base, cars: [car], at }); assert.equal(!!train, car.number === 1, String(car.number)); }
+  // Every skill in the project is linked like this, so the rule and the project agree.
+  const top = join(import.meta.dirname, "../.."), links = git(top, "ls-files", "-s", "-z", "--", ".claude/skills").split("\0").map((l) => /^(120000) (\w+) \d\t([^]+)$/.exec(l)).filter(Boolean).map(([, mode, blob, path]) => ({ mode, blob, path }));
+  assert.ok(links.length >= 3); for (const l of links) assert.ok(skillLink(l), l.path);
 }));
 test("what a person read on main stops counting once main changes one of its files", () => repo(async ({ here, base, pull, onMain }) => {
   const car = pull(1, { b: "2\n" }), read = base.slice(0, 12), since = (r, main) => sinceRead(here, r, main, car.sha);

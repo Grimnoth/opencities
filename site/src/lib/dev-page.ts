@@ -1,6 +1,6 @@
-// What every project page under /dev needs to have an address in each language, as in /zh/dev/queue. A new page needs four things:
-// its path in DEV in language.ts, its name as "dev.<page>" in every file in i18n, `devMeta("en", "<page>")` in app/dev/<page>/page.tsx,
-// and an app/[place]/dev/<page>/page.tsx like the two there. Next.js reads `dynamicParams`, `revalidate` and `dynamic` from that file itself, so they can't live here.
+// What every project page under /dev needs to have an address in each language, as in /zh/dev/queue. A new page needs five things:
+// its path in DEV in language.ts, its name and a line about it as "dev.<page>" and "dev.<page>.about" in every file in i18n, `devMeta("en", "<page>")`
+// and <DevHeader> in app/dev/<page>/page.tsx, and an app/[place]/dev/<page>/page.tsx like the ones there. The row under the header and the list on /dev follow by themselves. Next.js reads `dynamicParams`, `revalidate` and `dynamic` from that file itself, so they can't live here.
 import { notFound } from "next/navigation";
 import { type Language, OTHERS } from "./language";
 import { devMeta, type DevPage } from "./meta";

@@ -35,6 +35,13 @@ test("a street passes under a bridge on the floor of a basin", async () => {
   const now = await finerGround(hills, center, [[51, 0, 40]], read(() => 25), { roads: (x, y) => (Math.abs(y) < 5 ? 20 : undefined), basins: [{ up: 24, corners: [spot(-9, -20), spot(9, -20), spot(9, 20), spot(-9, 20)] }] });
   assert.equal(at(now, 1, 1), 14); assert.equal(at(now, 13, 1), 20);
 });
+test("a city can keep the small bumps that the usual limit smooths away", async () => {
+  // 20 cm of waves on level ground: less than flat ground may miss by, unless the city sets `rough` to 0.
+  const bumpy = read((x) => 25 + 0.2 * Math.sin(x));
+  assert.equal(await finerGround(hills, center, [[51, 0, 40]], bumpy), hills);
+  assert.equal(await finerGround(hills, center, [[51, 0, 40]], bumpy, { rough: undefined }), hills, "a city that sets nothing keeps the usual limit");
+  assert.ok((await finerGround(hills, center, [[51, 0, 40]], bumpy, { rough: 0 })).fine.squares.length > 0);
+});
 test("flat ground stays as it is", async () => assert.equal(await finerGround(hills, center, [[51, 0, 40]], read(() => 25)), hills));
 
 test("the yard in front of a basement is filled up to the street, and a slope isn't", () => {

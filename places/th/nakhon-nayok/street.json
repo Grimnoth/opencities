@@ -1,0 +1,19 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n11959569952","name":"Bank of Ayudhya","kind":"bank","at":[14.20235,101.2136]},
+{"id":"n11959569953","name":"Bangkok Bank","kind":"bank","at":[14.20266,101.21349]},
+{"id":"n11959587396","name":"Government Savings Bank","kind":"bank","at":[14.20322,101.21407]},
+{"id":"n12151767385","name":"Nakhon Nayok Hospital Co-op","kind":"convenience","at":[14.20891,101.21383],"hours":"24/7"},
+{"id":"n3933240074","name":"7-Eleven","kind":"convenience","at":[14.21055,101.20471]},
+{"id":"n4330770389","name":"Большой рынок по пятницам и понедельникам","kind":"convenience","at":[14.21066,101.2046]},
+{"id":"n4893037921","name":"lerdros pochana","kind":"restaurant","at":[14.20309,101.22989],"address":"3239"},
+{"id":"n5448425802","name":"7-Eleven","kind":"convenience","at":[14.19786,101.21996]},
+{"id":"n6006909385","name":"แดงแกงป่า","kind":"restaurant","at":[14.20045,101.21304]},
+{"id":"w1289793085","name":"Lotus's","kind":"supermarket","at":[14.20752,101.21775]},
+{"id":"w1312834287","name":"TMBThanachart Bank","kind":"bank","at":[14.20757,101.20808]},
+{"id":"w1312834288","name":"หจก เสียงทิพย์วิทยุ","kind":"electronics","at":[14.20743,101.20833]},
+{"id":"w1312834289","name":"หจก บุญไทยวัสดุก่อสร้าง","kind":"hardware","at":[14.20885,101.20799]},
+{"id":"w1312834290","name":"Bank for Agriculture and Agricultural Co-operatives","kind":"bank","at":[14.2093,101.20715]},
+{"id":"w1312834291","name":"Sampheng Nakhon Nayok","kind":"variety_store","at":[14.21034,101.20625]},
+{"id":"w755916061","name":"Dawn Bakery","kind":"bakery","at":[14.20687,101.21369]},
+{"id":"w805978178","name":"Lotus's go fresh","kind":"convenience","at":[14.19825,101.21978]}
+]}

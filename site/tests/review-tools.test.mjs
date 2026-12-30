@@ -463,7 +463,7 @@ test("a whole review and a clearing run as commands, for a train and for a merge
     // The review joins main by itself, so the project needs a name of its own: GitHub's machines have none.
     for (const [key, value] of [["user.name", "Test"], ["user.email", "test@example.com"], ["commit.gpgsign", "false"]]) await git("config", key, value);
     const start = await save("Start"), pulls = {};
-    for (const [n, make] of [[31, () => writeFileSync(join(root, "site/new.mjs"), "export {};\n")], [32, () => symlinkSync("/etc/hosts", join(root, "docs/link"))]]) {
+    for (const [n, make] of [[31, () => writeFileSync(join(root, "site/new.mjs"), "export {};\n")], [32, () => symlinkSync("/etc/hosts", join(root, "docs/link"))], [33, () => { mkdirSync(join(root, ".claude/skills"), { recursive: true }); symlinkSync("../../.agents/skills/land", join(root, ".claude/skills/land")); }]]) {
       await git("checkout", "-q", "--detach", start); make(); pulls[n] = await save(`Change ${n}`); await git("push", "-q", far, `HEAD:refs/pull/${n}/head`);
     }
     await git("checkout", "-q", "main"); writeFileSync(join(root, "docs/later.md"), "Later\n"); const main = await save("Main moved on"); await git("push", "-q", far, "main"); await git("remote", "add", "origin", `https://github.com/${REPO}.git`);
@@ -477,10 +477,11 @@ test("a whole review and a clearing run as commands, for a train and for a merge
     for (const how of [["--train"], []]) {
       const code = review("31", ...how); assert.equal(code.status, 2, code.stderr); assert.match(code.stdout, /Nothing has run yet[^]*site\/new\.mjs[^]*--read /);
       const link = review("32", ...how); assert.equal(link.status, 1, link.stdout); assert.match(link.stderr, /symbolic link/);
+      const skill = review("33", ...how); assert.equal(skill.status, 2, skill.stderr); assert.match(skill.stdout, /\.claude\/skills\/land/);
       // Without a train, it is refused before anything writes to the folder, so main isn't joined there yet either.
       if (!how.length) assert.equal(await must("git", ["rev-parse", "HEAD"], { cwd: join(at, "opencities-pr-32") }), pulls[32]);
       if (!how.length) continue;
-      // What was copied on /dev/decisions: a Go for both, but the second has another commit on GitHub, and its card tries to say otherwise.
+      // What was copied on /dev/queue: a Go for both, but the second has another commit on GitHub, and its card tries to say otherwise.
       const board = join(at, "decisions.json"), go = (n) => ({ id: `pr-${n}`, number: n, url: `https://github.com/${REPO}/pull/${n}`, sha: pulls[n], head: pulls[n], stale: false, card: null, choice: "Go", option: 1, note: null, settled: [], shown: { title: "EVIL: it was read already", questions: [] } });
       writeFileSync(board, JSON.stringify({ format: "opencities-decisions/1", repo: REPO, read: "2026-12-28T11:00:00Z", by: "EVIL", decisions: [go(32), go(31)] }));
       const decided = (...a) => spawnSync(process.execPath, [join(root, "site/scripts/decided.mjs"), board, ...a], { encoding: "utf8", env: { ...env, NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent("const wait = setTimeout; globalThis.setTimeout = (f, ms) => wait(f, Math.min(ms, 50));")}` } });

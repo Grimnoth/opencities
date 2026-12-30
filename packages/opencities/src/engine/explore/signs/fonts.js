@@ -1,5 +1,6 @@
 import { metrics, syllables } from './advances.js';
 const capRatio = {
+    'Archivo Narrow Regular': .686, Arimo: .716, 'Arimo Bold': .716,
     Cinzel: .7, 'Stardos Stencil': .694, Bengali: .75, 'Roboto Slab': .711, Cabin: .7,
     'Archivo Narrow': .686, Barlow: .7, 'Barlow Condensed': .7, 'Gothic A1': .8,
     'Libre Baskerville': .77, DINish: .69, 'Encode Sans Condensed': .74, Overpass: .7, Tinos: .655, Japanese: .85, Chinese: .85,

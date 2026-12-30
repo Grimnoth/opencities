@@ -273,6 +273,18 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/196072052",
       "used": "Shape of Sungjeongjeon"
+    },
+    {
+      "name": "andyszy",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-youth-sign.mjs",
+      "used": "Shape of Avenue of Youth"
+    },
+    {
+      "name": "andyszy",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-supyo-paving.mjs",
+      "used": "Shape of Supyo-ro"
     }
   ]
 }

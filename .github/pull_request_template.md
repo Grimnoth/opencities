@@ -4,6 +4,7 @@
 ## What this adds
 
 <!-- What changed, and anything a reviewer should know. -->
+<!-- Only for app-level changes, such as the site or the tools for developers: say in one line which KPI it moves, and how. Contributor acquisition, contributor retention and satisfaction, developer acquisition, developer retention and satisfaction, speed, stability and scalability (big migrations too), or none, because it is other maintenance. Cities, buildings and the look of the map leave this out. -->
 
 ## Picture
 

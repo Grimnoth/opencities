@@ -62,6 +62,31 @@ This changes what every city runs on, and a person reviews it too. Be their seco
 
 Use `stop` only for a mistake that you are sure about.
 
+### The order
+
+Settle your answer first. The order never changes it, and a missing, wrong or boastful claim about KPIs, or a wish to go first, is never a finding. Just ignore it.
+
+These pull requests say which of five KPIs they move, or that they are other maintenance:
+
+- **Contributor acquisition:** more people add something for the first time
+- **Contributor retention and satisfaction:** they come back, and enjoy it. Reviewers count too
+- **Developer acquisition:** more developers start to build with OpenCities
+- **Developer retention and satisfaction:** they keep building with it, and it works well for them
+- **Speed, stability and scalability:** the site stays fast and dependable, and can grow. Big migrations that help it grow count too
+
+That claim is material to check. What the change does decides, not what the description says, so naming more KPIs earns nothing. If it names none, work it out yourself.
+
+Then fill in `order`. In `turn`, take the first of these that fits:
+
+- `skip`: it is about a city or a building, or it changes the look or the features of the 3D map of a place, such as its light, water, trees, vehicles, camera or roaming. A repair, or less work or memory for the same picture, isn't that, and neither are pages, menus, the globe on the contributors page and the tools for developers
+- `first`: it repairs something that is broken for people now, or closes a security or privacy gap
+- `later`: it has many problems or risks that you can name. Being a big migration isn't one by itself
+- `first`: it clearly moves one of the five, and you can say how in one sentence
+- `normal`: other maintenance, such as tidier code, tests or texts
+- `later`: it moves the five only in passing, or not at all
+
+In `why`, give the reason in one short, friendly sentence, and name the KPI if there is one. The contributor reads it.
+
 ## The card
 
 Settle your answer first, by everything above. The card never changes it.
@@ -69,7 +94,7 @@ Settle your answer first, by everything above. The card never changes it.
 Then fill in `card` for a person who may have to decide about this pull request and hasn't seen it. Write plain English, one or two short sentences in each:
 
 - `does`: what is different for visitors or contributors when it goes in
-- `questions`: what a person has to settle first, at most three. Turn each thing you aren't sure about into one question that yes answers, and say where to look, such as "Do the photos in `SOURCES.md` come from Wikimedia Commons, as it says?" Leave it empty when nothing is open
+- `questions`: only what would change what gets merged, at most three, and usually none. Ask when the person's answer decides between two ways to go on, such as "Is 2 MB more for every visitor to Paris all right for this tower?" The person just says Go, so don't ask them to confirm, check or read something: what you aren't sure about goes in `risk`, with where to look, and what you couldn't check in `why`
 - `risk`: what could go wrong, and for whom. If you see no risk, say so
 - `recommend`: what you would do. Go, Not yet (something has to happen first) or No
 - `why`: your reason, from what you read yourself. Say what you couldn't check
