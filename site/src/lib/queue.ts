@@ -1,8 +1,9 @@
+import { onlyPlaces } from "../../scripts/clearing.mjs";
 import { type Listed, REPO } from "./brand.ts";
 import { titled } from "./titled.ts";
 
 // The review queue at /dev/queue: every open pull request and where it stands, read from GitHub in a few questions.
-// It shows only what GitHub shows anyone: numbers, titles, public usernames, labels and the results of checks. Never the text of a pull request, a comment or a review.
+// It shows only what GitHub shows anyone: numbers, titles, public usernames, labels, the results of checks, and who wrote last. Never the text of a pull request, a comment or a review.
 
 /** Where a pull request stands. The first that fits wins, in this order. */
 export const STATES = ["hold", "author", "train", "ready", "reviewer"] as const;
@@ -13,8 +14,12 @@ export type Result = "pass" | "fail" | "wait" | "none";
 export type Claude = "pass" | "unsure" | "reading" | "fail" | "none";
 /** Why it is in its state, for the words beside it. */
 export type Why = { k: "draft" | "conflicts" | "claude" | "small" } | { k: "check"; name: string } | { k: "approved" | "train"; who: string } | { k: "changes"; who: string; /** When they said Not yet on the review queue. */ at?: string };
+/** The newest word of a maintainer about the newest commit that its author hasn't answered, or null. `yes` says that it approved. */
+export type Spoke = { who: string; at: string; yes: boolean } | null;
+/** What its files need: only places with their own scripts, more than that, or `.github`, which no merge train takes. */
+export type Reach = "places" | "site" | "github";
 /** `review` is the link of Claude's check, which no other review of any version has. */
-export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null };
+export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[] };
 /** How a pull request got into main: by itself, on somebody's Go with a merge train, or merged by hand. `commit` is when its merge commit was made, to tell whether the live site has it. */
 export type Landing = { at: string; how: "itself" | "go" | "hand"; by: string | null; commit: string | null };
 export type Merged = { number: number; title: string; author: string | null } & Landing;
@@ -40,11 +45,13 @@ const UNSURE = /a person decides$/;
 /** The tabs of the page: what needs a person, what goes on without one, what its author has to change or somebody put on hold, and what landed in the last day. */
 export const TABS = ["person", "auto", "author", "landed"] as const;
 export type Tab = (typeof TABS)[number];
-export function tabOf(p: Pick<QueuePull, "state" | "small" | "slow" | "claude"> & { checks: { name: string; result: Result }[] }): Tab {
+/** Whether it conflicts with main. A train solves that only for one that a person cleared, so nothing lands it by itself. */
+export const conflicts = (p: Partial<Pick<QueuePull, "why">>) => !!p.why?.some((w) => w.k === "conflicts");
+export function tabOf(p: Pick<QueuePull, "state" | "small" | "slow" | "claude"> & Partial<Pick<QueuePull, "why">> & { checks: { name: string; result: Result }[] }): Tab {
   if (p.state === "hold" || p.state === "author") return "author";
   if (p.state === "train") return p.slow ? "person" : "auto";
   if (!passed(p.checks) || p.claude === "reading" || p.claude === "none") return p.slow ? "person" : "auto";
-  return p.small && p.claude === "pass" ? "auto" : "person";
+  return p.small && p.claude === "pass" && !conflicts(p) ? "auto" : "person";
 }
 
 type File = { path: string; changeType?: string };
@@ -55,7 +62,7 @@ type Mark = { state: string; createdAt?: string; creator: { login: string; __typ
 export type PullNode = {
   number: number; headRefOid: string; title: string; isDraft: boolean; mergeable: string; createdAt: string; baseRefName: string; author: { login: string } | null;
   labels: Node<{ name: string }>; assignees: Node<{ login: string }>; reviewRequests: Node<{ requestedReviewer: { login?: string } | null }>;
-  files: (Node<File> & { pageInfo?: { hasNextPage: boolean; endCursor: string | null } }) | null; reviews: Node<{ state: string; authorAssociation: string; author: { login: string } | null; commit: { oid: string } | null }>; comments?: Node<{ authorAssociation: string; author: { login: string } | null }>;
+  files: (Node<File> & { pageInfo?: { hasNextPage: boolean; endCursor: string | null } }) | null; reviews: Node<{ state: string; authorAssociation: string; submittedAt?: string | null; author: { login: string } | null; commit: { oid: string } | null }>; comments?: Node<{ authorAssociation: string; createdAt?: string; author: { login: string } | null }>;
   commits: Node<{ commit: { committedDate?: string; status: { context: Mark | null } | null; statusCheckRollup: { contexts: Node<Context> } | null } }>;
 };
 type Commit = { oid: string; statusCheckRollup: { contexts: Node<Context> } | null };
@@ -104,9 +111,9 @@ const placesOf = (paths: string[]) => [...new Set(paths.flatMap((p) => PLACE.exe
 
 /** What can change while the files stay the same, so it is all that a page asks for again. */
 export type Moving = Pick<PullNode, "number" | "headRefOid" | "isDraft" | "mergeable" | "author" | "labels" | "assignees" | "reviewRequests" | "reviews" | "comments" | "commits">;
-export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper">;
-/** Checks and Claude's review usually take under half an hour together, and so does the wait for a merge train. */
-const LONG = 3600_000;
+export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "spoke" | "owners">;
+/** Checks and Claude's review usually take under half an hour together. In December 2026 half of the merge trains came within 26 minutes, and the slowest of 60 after 2 hours. */
+const LONG = 3600_000, TRAINS = 2 * LONG;
 /** Where a pull request stands. `small` says whether its files alone make it a small change. */
 export function standing(pr: Moving, small: boolean, now: Date): Live {
   const commit = list(pr.commits)[0]?.commit, contexts = list(commit?.statusCheckRollup?.contexts), labels = list(pr.labels).map((l) => l.name);
@@ -128,12 +135,18 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   ];
   // As in auto-merge.mjs: once a maintainer has written on it, or anybody else has reviewed it, or somebody took it off a train, the job for small changes leaves it to them.
   const other = (who: { login: string } | null) => who?.login !== pr.author?.login, helped = list(pr.comments).find((c) => MAINTAINER.test(c.authorAssociation) && other(c.author) && c.author?.login !== "github-actions") ?? reviews.find((r) => other(r.author));
+  // Who wrote last about the newest commit: a maintainer, or its author.
+  const words = [...list(pr.comments).map((c) => ({ ...c, at: c.createdAt, yes: false })), ...reviews.map((r) => ({ ...r, at: r.submittedAt, yes: r.state === "APPROVED" }))].filter((w) => !!w.at && !!w.author && w.at > (commit?.committedDate ?? "~")).sort((a, b) => a.at!.localeCompare(b.at!));
+  const last = words.findLast((w) => !other(w.author) || (MAINTAINER.test(w.authorAssociation) && w.author!.login !== "github-actions")), spoke = last && other(last.author) ? { who: last.author!.login, at: last.at!, yes: last.yes } : null;
+  // A conflict alone sends nothing back: a person can say Go, and the train or an agent solves it.
+  const clash = author.filter((w) => w.k === "conflicts"), stops = author.length > clash.length;
   const off = mark?.state === "FAILURE" ? { author: mark.creator } : null, person = off ?? helped, alone = small && !person;
   let state: State, why: Why[] = [];
   // A Not yet answers a card on hold too.
   if (labels.includes("hold")) { state = "hold"; why = author.filter((w) => w.k === "changes" && w.at); }
-  else if (author.length) { state = "author"; why = author; }
-  else if (mark?.state === "SUCCESS") { state = "train"; why = [{ k: "train", who: mark.creator?.login ?? "?" }]; }
+  else if (stops) { state = "author"; why = author; }
+  else if (mark?.state === "SUCCESS") { state = "train"; why = [{ k: "train", who: mark.creator?.login ?? "?" }, ...clash]; }
+  else if (clash.length) { state = "reviewer"; why = clash; }
   else if (passed(checks) && approved.length) { state = "ready"; why = approved.map((who) => ({ k: "approved", who })); }
   else if (passed(checks) && alone && claude === "pass") { state = "ready"; why = [{ k: "small" }]; }
   else state = "reviewer";
@@ -141,8 +154,8 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   // Since when it waits: the end of its last check, or the commit when no check ever ran. While one runs, GitHub's own limits end it.
   const ends = contexts.flatMap((c) => (c.checkSuite && c.completedAt ? [Date.parse(c.completedAt)] : [])), since = ends.length ? Math.max(...ends) : Date.parse(commit?.committedDate ?? "");
   // A train that leaves a cleared one behind, as when main has changed one of its files, says so only in its own report. So a mark that nothing came of asks a person again.
-  const slow = state === "train" ? now.getTime() - Date.parse(mark?.createdAt ?? "") > LONG : !checks.some((c) => c.result === "wait") && (!passed(checks) || claude === "none" || claude === "reading") && now.getTime() - since > LONG;
-  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null };
+  const slow = state === "train" ? now.getTime() - Date.parse(mark?.createdAt ?? "") > TRAINS : !checks.some((c) => c.result === "wait") && (!passed(checks) || claude === "none" || claude === "reading") && now.getTime() - since > LONG;
+  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, spoke, owners: list(pr.assignees).map((a) => a.login) };
 }
 /** One open pull request as the page shows it. `places` are the ones on the map, for their names. */
 export function pullOf(pr: PullNode, live: (id: string) => boolean, places: Listed[] = [], now = new Date()): QueuePull {
@@ -150,7 +163,8 @@ export function pullOf(pr: PullNode, live: (id: string) => boolean, places: List
   // What the page can see of the job's rules: small files of one place that is on the map, only added or changed. The job reads more before it lands one.
   const ids = new Set(files.map((f) => SMALL.exec(f)?.[1]));
   const small = files.length > 0 && files.length === total && files.length <= MOST && ids.size === 1 && !ids.has(undefined) && live([...ids][0]!) && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED");
-  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), ...standing(pr, small, now) };
+  const reach = files.some((f) => f.startsWith(".github/")) ? "github" : files.length > 0 && files.length >= total && onlyPlaces(files, places.map((p) => p.id)) ? "places" : "site";
+  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), reach, ...standing(pr, small, now) };
 }
 /** How one landed. A merge train pushes as whoever runs it, so its mark says whose Go it was, and the label says that nobody had to say anything. */
 export function landingOf(n: Pick<Landed, "mergedAt" | "mergedBy" | "mergeCommit" | "labels" | "commits">): Landing {
@@ -189,7 +203,7 @@ export const PROJECT = `repository(owner: "${owner}", name: "${name}")`;
 const CONTEXTS = `contexts(first: 100) { nodes { __typename ... on CheckRun { name conclusion completedAt checkSuite { app { slug } workflowRun { workflow { name } } } } ... on StatusContext { context state description targetUrl creator { login } } } }`;
 const TRAIN = `status { context(name: "train") { state createdAt creator { __typename login } } }`, HOW = `mergedAt mergedBy { login } mergeCommit { oid }`;
 export const MOVING = `number headRefOid isDraft mergeable author { login } labels(first: 20) { nodes { name } } assignees(first: 10) { nodes { login } }
-  reviewRequests(first: 10) { nodes { requestedReviewer { ... on User { login } } } } reviews(last: 30) { nodes { state authorAssociation author { login } commit { oid } } } comments(last: 100) { nodes { authorAssociation author { login } } }
+  reviewRequests(first: 10) { nodes { requestedReviewer { ... on User { login } } } } reviews(last: 30) { nodes { state authorAssociation submittedAt author { login } commit { oid } } } comments(last: 100) { nodes { authorAssociation createdAt author { login } } }
   commits(last: 1) { nodes { commit { committedDate ${TRAIN} statusCheckRollup { ${CONTEXTS} } } } }`;
 const PULLS = `${MOVING} title createdAt baseRefName files(first: 100) { totalCount nodes { path changeType } pageInfo { hasNextPage endCursor } }`;
 /** What merged since `since`, 50 at a time, because a hundred with how each landed took GitHub 7 of the 10 seconds it allows. GitHub can't sort by when a pull request merged, so every page is read and sorted here.

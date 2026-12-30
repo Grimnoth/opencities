@@ -25,5 +25,5 @@ await place.model({
   at: across.at(across.long / 2, 0), id: "rossio-paving", name: "Dom Pedro IV", building: "w663311597",
   notes: "The waves of Rossio, the Wide Sea. Their shape is from openly licensed photos. Their size is estimated from a person in one of them: 2.2 m from crest to crest, and bands 52 cm wide. The square's outline is the map's streets, moved in by the sidewalk's curb. Left out: the plain borders around the fountains and the column, and the benches.",
 }, (to) => fill(to, square, basins, waves, across, { up: UP, edge: "stone #b9b3a3", plain: "stone #929289" }));
-for (let u = -110; u <= 60; u += 3.6) for (const [a, b] of inside(square, basins, across, u)) if (b - a > 4) place.hold(across, a + 1.6, b - 1.6, u, 1.8, UP - 0.01);
+place.tread(across, -120, 60, (u) => inside(square, basins, across, u), UP);
 place.finish("Paving of Rossio");

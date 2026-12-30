@@ -7051,7 +7051,7 @@
 {"id":"w1029063113","name":"5àsec","kind":"dry_cleaning","at":[-23.58866,-46.61034],"address":"545 Avenida Nazaré","hours":"Mo-Sa 08:00-18:00"},
 {"id":"w1030140562","name":"Padaria Flor da Vila Guilherme","kind":"bakery","at":[-23.50647,-46.60175],"address":"1399 Rua Maria Cândida","hours":"Mo-Sa 06:00-22:00; Su 06:00-20:00"},
 {"id":"w1030140564","name":"O Acústico Instrumentos Musicais","kind":"musical_instrument","at":[-23.50646,-46.60185],"address":"1383 Rua Maria Cândida"},
-{"id":"w1030140565","name":"F@ma.com Drogaria","kind":"pharmacy","at":[-23.5068,-46.60172],"address":"1412 Rua Maria Cândida","hours":"Mo-Su 08:00-22:00"},
+{"id":"w1030140565","name":"Drogaria","kind":"pharmacy","at":[-23.5068,-46.60172],"address":"1412 Rua Maria Cândida","hours":"Mo-Su 08:00-22:00"},
 {"id":"w1030140566","name":"Casa de Carnes Sempre Mais","kind":"butcher","at":[-23.5068,-46.60162],"address":"43 Praça Oscar da Silva"},
 {"id":"w1030140567","name":"Black & White","kind":"hairdresser","at":[-23.50689,-46.60158],"address":"25 Praça Oscar Silva","hours":"Mo-Sa 09:00-19:00"},
 {"id":"w1030144858","name":"McDonald's","kind":"ice_cream","at":[-23.50145,-46.6151],"cuisine":"burger"},

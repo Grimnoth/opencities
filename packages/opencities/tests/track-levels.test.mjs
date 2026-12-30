@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { level } from "../src/builder/track-levels.mjs";
 import { packed, unpacked } from "../src/builder/trains.mjs";
-import { buildRails } from "../src/engine/rails.ts";
+import { FINE, buildRails } from "../src/engine/rails.ts";
 
 const line = (...points) => packed(points.map(([x, y, up]) => ({ x, y, up })));
 const upAt = (flat, x) => { const p = unpacked(flat); for (let i = 1; i < p.length; i++) if (p[i].x >= x) { const t = (x - p[i - 1].x) / (p[i].x - p[i - 1].x || 1); return p[i - 1].up + (p[i].up - p[i - 1].up) * t; } };
@@ -26,7 +26,7 @@ test("tracks that share a bed lie level, and those apart, on bridges or in a dee
 test("two tracks beside each other share one bed without a gap or a bank between them", async () => {
   const widest = async (apart) => {
     const { group } = await buildRails({ period: 60, cars: {}, trains: {}, routes: [], trips: [], platforms: [], tracks: [[1, ...line([0, 0, 1], [100, 0, 1])], [1, ...line([0, apart, 1], [100, apart, 1])]] }, flat, { defines: {}, uniforms: {} }, async () => {}), banks = [];
-    group.traverse((m) => { const g = m.geometry; if (g?.attributes.aAbout && g.index) for (const i of g.index.array) if (g.attributes.aAbout.getZ(i) === 1) banks.push(-g.attributes.position.getZ(i)); });
+    group.traverse((m) => { const g = m.geometry; if (g?.attributes.aAbout && g.index) for (const i of g.index.array) if (g.attributes.aAbout.getY(i) === FINE.what) banks.push(-g.attributes.position.getZ(i)); });
     return banks.filter((y) => y > 0.1 && y < apart - 0.1).length;
   };
   assert.equal(await widest(4.5), 0);
@@ -39,7 +39,7 @@ test("tracks don't climb a little more each time a command runs", () => {
 /** The corners that are drawn, each with its number: 20 is a track of the first kind, 120 only its rails and 220 only ties. */
 const drawn = async (tracks, more = {}) => {
   const { group } = await buildRails({ period: 60, cars: {}, trains: {}, routes: [], trips: [], platforms: [], tracks, ...more }, flat, { defines: {}, uniforms: {} }, async () => {}), out = [];
-  group.traverse((m) => { const g = m.geometry; if (g?.attributes.aAbout && g.index) for (const i of g.index.array) out.push({ what: +g.attributes.aAbout.getZ(i).toFixed(1), x: g.attributes.position.getX(i), y: g.attributes.position.getY(i), n: -g.attributes.position.getZ(i), over: m.renderOrder === 8 }); });
+  group.traverse((m) => { const g = m.geometry; if (g?.attributes.aAbout && g.index) for (const i of g.index.array) out.push({ what: g.attributes.aAbout.getY(i) / FINE.what, x: g.attributes.position.getX(i), y: g.attributes.position.getY(i), n: -g.attributes.position.getZ(i), over: m.renderOrder === 8 }); });
   return out;
 };
 test("a track that branches off shares the ties of the one it leaves, and gets its own once it is clear", async () => {

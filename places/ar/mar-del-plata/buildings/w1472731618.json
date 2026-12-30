@@ -1,0 +1,115 @@
+{
+ "id": "w1472731618",
+ "name": "Estadio José Alberto Valle",
+ "by": "gonzalolebron",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1472731618"
+ ],
+ "notes": "Plain stands, drawn the same way for every football ground in Mar del Plata. Their height is estimated from how deep a stand is. The steps are estimated too.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -38.015748,
+     -57.598878
+    ],
+    [
+     -38.015764,
+     -57.59889
+    ],
+    [
+     -38.015706,
+     -57.599051
+    ]
+   ],
+   "top": 1.3,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -38.015689,
+     -57.599044
+    ],
+    [
+     -38.015706,
+     -57.599051
+    ],
+    [
+     -38.015764,
+     -57.59889
+    ],
+    [
+     -38.015748,
+     -57.598878
+    ],
+    [
+     -38.015781,
+     -57.598897
+    ],
+    [
+     -38.015722,
+     -57.599063
+    ]
+   ],
+   "top": 2.5,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -38.01547,
+     -57.59939
+    ],
+    [
+     -38.015548,
+     -57.59935
+    ],
+    [
+     -38.015554,
+     -57.599383
+    ],
+    [
+     -38.015481,
+     -57.59942
+    ],
+    [
+     -38.015489,
+     -57.599451
+    ]
+   ],
+   "top": 1.3,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -38.015481,
+     -57.59942
+    ],
+    [
+     -38.015554,
+     -57.599383
+    ],
+    [
+     -38.015548,
+     -57.59935
+    ],
+    [
+     -38.015568,
+     -57.599411
+    ]
+   ],
+   "top": 2.6,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  }
+ ]
+}

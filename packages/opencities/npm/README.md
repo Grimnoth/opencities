@@ -73,6 +73,8 @@ const remove = mountCity("#city", {
 });
 ```
 
+`city.time(new Date())` shows the sun, or the night, that the place has right now. Call it every minute to follow the sun.
+
 In React, call it in an effect: `useEffect(() => mountCity(box.current, { place }), [place])`.
 
 ## Find a place

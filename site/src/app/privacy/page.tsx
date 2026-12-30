@@ -88,6 +88,7 @@ export default function Privacy() {
             <ul className="grid gap-3.5">
               <Point icon="shield"><T k="privacy.services.host" /></Point>
               <Point icon="search"><T k="privacy.services.exa" links={{ a: "https://exa.ai/privacy-policy" }} /></Point>
+              <Point icon="day"><T k="privacy.services.weather" links={{ a: "https://api.met.no/" }} /></Point>
               <Point icon="open"><T k="privacy.services.apps" /></Point>
             </ul>
           </Part>

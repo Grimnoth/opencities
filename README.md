@@ -135,6 +135,12 @@ Every city and park uses the same viewer, so these rules apply to all of them:
 
 [Everyone who has built OpenCities, and what they added](https://opencities.dev/contributors). The newest change comes first, beside a globe that shows the map grow. [Still open](https://opencities.dev/contribute?tab=open) shows the large cities that nobody has built yet. The page updates itself when a pull request is merged, and each pull request gets its own certificate to share.
 
+## Sponsors
+
+![Exa logo](https://exa.imgix.net/site/brand/exa-mark-email.png)
+
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_d8fbcdd75ce5eda7aa084fdfe76f09ee>)
+
 ## Licenses
 
 The code is [MIT](LICENSE). The city data is mostly [ODbL](DATA-LICENSE.md): credit OpenStreetMap and OpenCities, and share improvements to the data under the same license. Keep the credit line that the viewer shows. [ATTRIBUTION.md](ATTRIBUTION.md) explains how to credit OpenCities. **Using it at a company?** [Read what you can do and what you must do](docs/companies.md).

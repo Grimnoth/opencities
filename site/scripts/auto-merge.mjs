@@ -26,6 +26,8 @@ export { clearedBy, clearWords, MARK, mayClear, mergersOf, objection, pullUrl, t
 export const openHeads = (asks = ask) => headsOf(asks);
 /** Those people as main says at the commit `main`, which has to be the exact one that a train goes onto. Without one it names nobody. */
 export async function mergers(main, cwd) { const page = main && await run("git", ["show", `${main}:docs/reviewing.md`], { cwd }); return mergersOf(page?.ok ? page.said : ""); }
+/** The places that main has at that commit, such as "us/boston". Without a commit, or when git can't say, it names none, and then no script counts as a place's own. */
+export async function placesAt(main, cwd) { const all = main && await run("git", ["ls-tree", "-r", "-d", "--name-only", main, "--", "places/"], { cwd }); return all?.ok ? all.said.split("\n").flatMap((f) => /^places\/([a-z]{2}\/[a-z0-9-]+)$/.exec(f)?.[1] ?? []) : []; }
 /** `twinsOf` with the list read again once when it was incomplete, because pull requests open and close while it is read. */
 export async function twinsFor(number, sha, asks = ask, heads = openHeads) {
   const why = twinsOf(await heads(asks), number, sha);
@@ -150,11 +152,12 @@ export async function readPull(number, { quick = false, trains = false, table = 
   const twins = mark && await twinsFor(pr.number, pr.headRefOid, asks, heads);
   if (twins) return { ...found, why: `${twins}, so the mark can't count` };
   const paths = changed ? changed.map((c) => c.path) : list.length === pr.files?.totalCount ? found.files : null;
-  const cleared = mark && !found.back && clearedBy(mark, { number: pr.number, author: login, files: paths }, await table());
+  const cleared = mark && !found.back && clearedBy(mark, { number: pr.number, author: login, files: paths }, await table(), await placesAt(main, cwd));
   /** Whose checks and review these are, unless there is a reason already. Where a person cleared it, Claude's doubt counts as an answer. */
   const own = async (why) => why ?? (quick ? null : await ownRuns(pr) ?? await ownReview(pr, get, !!cleared));
   const judge = (more) => reasonFor({
-    state: pr.state, base: pr.baseRefName, draft: pr.isDraft, conflicts: pr.mergeable === "CONFLICTING", labels: names(pr.labels), cleared,
+    state: pr.state, base: pr.baseRefName, draft: pr.isDraft, // GitHub calls it a conflict too when both sides only added lines. The train can join that for one that a person cleared, and `changed` says that it did.
+    conflicts: pr.mergeable === "CONFLICTING" && !(cleared && changed), labels: names(pr.labels), cleared,
     checks: said.filter((c) => c.name).map((c) => ({ name: c.name, result: c.conclusion, app: c.checkSuite?.app?.slug, from: `${c.checkSuite?.workflowRun?.event} ${c.checkSuite?.workflowRun?.workflow.resourcePath}` })),
     // Only GitHub's own job may say so. See claude-review.mjs.
     review: claude?.state, answer: claude && { text: claude.description, at: claude.createdAt }, back: found.back, ...more,

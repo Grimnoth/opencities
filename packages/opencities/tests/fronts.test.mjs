@@ -138,22 +138,17 @@ test("mapped trades come first, then the name, then a plain counter and shelves"
   for (const kind of ["unlisted", "yes"]) assert.equal(waresOf(shop("n4", kind, "Smith & Co.")), WARES.any);
 });
 
-test("the single front mesh waits for compilation and refits when a neighboring sign arrives or leaves", async (t) => {
+test("the single front mesh waits for the signs and refits when a neighboring sign arrives or leaves", (t) => {
   t.mock.method(performance, "now", () => 0);
   const scene = new THREE.Scene(), a = sign(), b = sign(3, "n3"), shown = [a], taken = new Map([["0,0", [a]]]);
   const fronts = frontsOf(scene, world, roads, {}, false, shown, taken, () => "#6b4128");
   t.after(() => fronts.dispose());
-  const { promise, resolve } = Promise.withResolvers(), renderer = { compileAsync: () => promise };
   assert.equal(scene.children.length, 1);
   const mesh = scene.children[0], p = mesh.geometry.attributes.position;
   fronts.replace(0);
-  fronts.follow(renderer, false);
+  fronts.follow(false);
   assert.equal(p.getX(1), 0);
-  fronts.follow(renderer, true);
-  assert.equal(mesh.visible, false);
-  resolve();
-  await promise;
-  assert.equal(mesh.visible, true);
+  fronts.follow(true);
   const end = p.getX(1);
   assert.ok(end > 2);
   close(p.getZ(1), 0.06);
@@ -161,11 +156,11 @@ test("the single front mesh waits for compilation and refits when a neighboring 
   close(p.getY(2), 3.705);
   taken.get("0,0").push(b);
   fronts.changed(b);
-  fronts.follow(renderer, true);
+  fronts.follow(true);
   close(p.getX(1), 1.49);
   taken.get("0,0").pop();
   fronts.changed(b);
-  fronts.follow(renderer, true);
+  fronts.follow(true);
   close(p.getX(1), end);
   fronts.clear(0);
   assert.ok(p.array.every((x) => x === 0));

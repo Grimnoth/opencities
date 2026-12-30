@@ -1,4 +1,5 @@
 import type { Deck } from "../hills.ts";
+import { sidesOf } from "../freeways.ts";
 import type { Sides } from "../road-facts.ts";
 import { laneCenter } from "../traffic.ts";
 import { roadsOf } from "./roads.ts";
@@ -20,8 +21,8 @@ function walkingOffset(roads: number[][], road: number, x: number, z: number, nx
     local.push(line);
     indices.push(i);
   }
-  const ends = sidewalkEnds(indices.indexOf(road), width, x, z, nx, nz, roadsOf(local).pieces, i => read(indices[i]));
-  const sides = read(road), left = ends.left - curb, right = ends.right - curb;
+  const ends = sidewalkEnds(indices.indexOf(road), width, x, z, nx, nz, roadsOf(local).pieces, i => sidesOf(roads[indices[i]][0], read(indices[i])));
+  const sides = sidesOf(width, read(road)), left = ends.left - curb, right = ends.right - curb;
   const useLeft = sides?.left !== false && (sides?.right === false || (right < INSET && left > right));
   return useLeft ? -(curb + Math.min(INSET, left / 2)) : curb + Math.min(INSET, right / 2);
 }
@@ -35,7 +36,7 @@ export function streetNear(roads: number[][], decks: Deck[], px: number, pz: num
       if (d >= near) continue;
       // On foot, prefer a nearby street with room to walk. Limit the detour
       // to one road width so an isolated road still gives a local arrival.
-      const sides = !lane && road >= 0 ? sidewalk?.(road) : undefined;
+      const sides = !lane && road >= 0 ? sidesOf(width, sidewalk?.(road)) : undefined;
       const rank = sides?.left === false && sides.right === false ? d + width : d;
       if (rank >= near) continue;
       near = rank;

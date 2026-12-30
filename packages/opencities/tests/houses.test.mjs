@@ -1,0 +1,162 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { DRAWN, houseFronts, MOST } from "../src/engine/house-fronts.ts";
+import { HOUSES, styleHouses } from "../src/engine/houses.ts";
+import { checkHouses } from "../src/houses.mjs";
+
+const CENTER = [40, -74], SOURCE = { source: "https://example.org/houses", checked: "2026-12-30" };
+/** A row of eight houses, 6 m wide and 12 m deep, with a street along their south side. Heights and corners are in half meters. */
+const row = (height = 24) => ({
+  buildings: Array.from({ length: 8 }, (_, i) => { const x = i * 12; return ["w" + (100 + i), height, x, 0, x + 12, 0, x + 12, 24, x, 24]; }),
+  roads: [[8, -100, -20, 200, -20]], parts: [],
+});
+const dress = (style, data = row(), known = {}, rule = {}) => styleHouses(data, CENTER, { rules: [{ style, ...SOURCE, ...rule }] }, data.buildings.map((_, i) => i * 7919 + 13), known);
+const marksOf = (styled, name) => [...styled.marks.values()].filter(([n]) => n === name).flatMap(([, m]) => m);
+
+test("every style in the list has a front to draw, and the other way around", () => assert.deepEqual([...DRAWN].sort(), Object.keys(HOUSES).sort()));
+
+test("each house of a row turns its front to the street, and only the ends have free sides", () => {
+  const styled = dress("brownstone"), marks = marksOf(styled, "brownstone");
+  assert.equal(styled.taken.size, 8);
+  assert.equal(marks.length, 8);
+  // Side 0 is the south side. Side 2 is the garden, 1 and 3 are the neighbors.
+  assert.ok(marks.every((m) => m[2] === 0));
+  assert.deepEqual(marks.map((m) => m[3] & 0b1010), [0b1000, 0, 0, 0, 0, 0, 0, 0b0010]);
+});
+
+test("the same houses always get the same colors, and all of them come from the style", () => {
+  const colors = () => dress("brownstone").whole.map((p) => p[6]);
+  assert.deepEqual(colors(), colors());
+  assert.ok(colors().every((c) => HOUSES.brownstone.walls.includes(c)));
+});
+
+test("a shophouse keeps its outline upstairs and steps back at the street", () => {
+  const styled = dress("shophouse", row(16)), upper = styled.split.filter((p) => p[1] > 0), lower = styled.split.filter((p) => p[1] === 0);
+  assert.deepEqual([upper.length, lower.length], [8, 8]);
+  upper.forEach((p, i) => assert.deepEqual(p.slice(10), row(16).buildings[i].slice(2)));
+  const south = (p) => Math.min(...p.slice(10).filter((_, i) => i % 2));
+  const walk = HOUSES.shophouse.walk;
+  assert.ok(lower.every((p) => Math.abs(south(p) - walk * 2) < 0.11));
+  assert.ok(marksOf(styled, "shophouse").every((m) => m[6] === Math.round(walk * 10)));
+});
+
+test("landmarks, public buildings and what a rule leaves out keep their own look", () => {
+  const known = { facts: { w100: { wikidata: "Q1" }, w101: { use: "church" } }, keep: new Set(["w102"]) };
+  assert.deepEqual([...dress("brownstone", row(), known).taken], [3, 4, 5, 6, 7]);
+  assert.equal(dress("brownstone", row(), {}, { height: [20, 30] }).taken.size, 0);
+  const far = [[40.01, -74], [40.01, -73.99], [40.02, -73.99]];
+  assert.equal(dress("brownstone", row(), {}, { area: far }).taken.size, 0);
+  const data = row(), skipped = styleHouses(data, CENTER, { rules: [{ skip: true, height: [0, 50] }, { style: "brownstone", ...SOURCE }] }, data.buildings.map((_, i) => i));
+  assert.equal(skipped.taken.size, 0);
+});
+
+test("a rule can name the streets and the local colors", () => {
+  const data = row(), known = { streets: ["South Street"] };
+  assert.equal(dress("half-timbered", data, known, { streets: ["South Street"] }).taken.size, 8);
+  assert.equal(dress("half-timbered", data, known, { streets: ["North Street"] }).taken.size, 0);
+  // A second row behind the first has the street within reach of no wall.
+  const behind = { ...data, buildings: data.buildings.map(([id, h, ...ring]) => [id, h, ...ring.map((v, i) => (i % 2 ? v + 40 : v))]) };
+  assert.equal(dress("half-timbered", behind, known, { streets: ["South Street"] }).taken.size, 0);
+  const local = dress("half-timbered", data, known, { walls: ["#aabbcc"], roofs: ["#445566"] });
+  assert.ok(local.whole.every((p) => p[6] === "#aabbcc" && p[7] === "#445566"));
+  assert.match(checkHouses({ rules: [{ style: "brownstone", ...SOURCE, streets: ["No Street"], walls: ["red"] }] }, CENTER, { names: ["", "South Street"] }).join("\n"), /colors[^]*No Street/);
+});
+
+test("a house without a street keeps its own look", () => assert.equal(dress("brownstone", { ...row(), roads: [] }).taken.size, 0));
+
+test("a contributed building is never touched, and a measured one keeps its shape", () => {
+  const ring = [0, 0, 12, 0, 12, 24, 0, 24], measured = [24, 0, 0, 0, 0, 0, "", "", 5, "w9", ...ring], higher = [30, 24, 0, 0, 0, 0, "", "", 5, "w9", 2, 2, 8, 2, 8, 8, 2, 8], own = [24, 0, 0, 0, 0, 0, "", "", 1_000_000_000, "w8", ...ring.map((v, i) => (i % 2 ? v : v + 40))];
+  const styled = dress("brownstone", { buildings: [], roads: row().roads, parts: [measured, higher, own] });
+  assert.ok(![...styled.marks.keys()].includes(own[8]));
+  assert.ok(!styled.repaint.has(own));
+  for (const [before, after] of styled.repaint) { assert.deepEqual(after.slice(0, 5), before.slice(0, 5)); assert.deepEqual(after.slice(7), before.slice(7)); }
+  assert.equal(styled.gone.size, 0);
+});
+
+test("a house of recorded brick, or a measured one with flat roofs, gets no timbers", () => {
+  const part = (group, roof, wall, from = 0) => [24, 0, roof, roof ? 6 : 0, 0, 4, wall, "", group, "w9", from, 0, from + 12, 0, from + 12, 24, from, 24];
+  const marks = (...parts) => dress("half-timbered", { buildings: [], roads: row().roads, parts }).marks.size;
+  assert.equal(marks(part(5, 3, "#f0eeea")), 1);
+  assert.equal(marks(part(5, 3, "#a2684f")), 0);
+  assert.equal(marks(part(5, 3, ""), part(5, 3, "", 12)), 1);
+  assert.equal(marks(part(5, 0, ""), part(5, 0, "", 12)), 0);
+});
+
+test("a long outline of several row houses has a front on each of its streets, and a single house has one", () => {
+  const block = (x) => ({ buildings: [["w1", 18, 0, 0, x, 0, x, 60, 0, 60]], parts: [], roads: [[8, -100, -20, 200, -20], [8, x + 20, -100, x + 20, 200]] });
+  assert.deepEqual(marksOf(dress("georgian", block(80)), "georgian").map((m) => m[2]).sort(), [0, 1]);
+  assert.equal(marksOf(dress("brownstone", block(80)), "brownstone").length, 1);
+});
+
+test("a height that goes to the ridge leaves the house as tall as it was measured", () => {
+  const house = { buildings: [["w1", 13, 0, 0, 16, 0, 16, 40, 0, 40]], parts: [], roads: [[8, -100, -20, 200, -20]] };
+  const [part] = dress("craftsman", house).whole;
+  assert.equal(part[0], 13);
+  assert.ok(part[3] > 0 && part[0] - part[3] >= 2 * 3.6 - 1);
+});
+
+test("fronts have real corners and stay within the limit of triangles", () => {
+  for (const name of DRAWN) for (const walking of [true, false]) {
+    const styled = dress(name, row(18)), h = {};
+    for (const [n, m] of styled.marks.values()) (h[n] ??= []).push(...m);
+    let triangles = 0;
+    for (const g of houseFronts([{ b: [], p: [...styled.whole, ...styled.split], t: [], h }], () => 0, 25, 10, walking, true)) {
+      if (!g?.attributes) continue;
+      const at = g.attributes.position.array;
+      assert.ok(at.length > 0 && at.every(Number.isFinite), name);
+      triangles += (g.index?.count ?? at.length / 3) / 3;
+    }
+    assert.ok(triangles > 0, `${name} draws something`);
+    assert.ok(triangles <= MOST.small, name);
+  }
+});
+
+test("upright pieces count as wall, so lamps light them and snow stays off", () => {
+  for (const name of DRAWN) {
+    const styled = dress(name, row(18)), h = {};
+    for (const [n, m] of styled.marks.values()) (h[n] ??= []).push(...m);
+    for (const g of houseFronts([{ b: [], p: [...styled.whole, ...styled.split], t: [], h }], () => 0, 25, 10, true, true)) {
+      if (!g?.attributes) continue;
+      const { aTurn: turn, aWall } = g.attributes;
+      // The shader reads a wall's height below zero as a roof.
+      for (let i = 0; i < turn.count; i++) assert.equal(aWall.getY(i) < 0, turn.getY(i) > 0.5, name);
+    }
+  }
+});
+
+test("the check names what is wrong in a houses.json", () => {
+  const good = { rules: [{ style: "brownstone", ...SOURCE }] };
+  assert.deepEqual(checkHouses(good, CENTER), []);
+  for (const [bad, words] of [[{}, /rules/], [{ rules: [{ style: "castle", ...SOURCE }] }, /style/], [{ rules: [{ style: "brownstone" }] }, /source/], [{ rules: [{ ...good.rules[0], area: [[1, 2], [3, 4], [5, 6]] }] }, /area/], [{ rules: [{ ...good.rules[0], share: 2 }] }, /share/], [{ rules: [{ ...good.rules[0], owner: "x" }] }, /owner/]]) assert.match(checkHouses(bad, CENTER).join("\n"), words);
+});
+
+test("every place's houses.json follows the rules", () => {
+  const places = new URL("../../../places/", import.meta.url);
+  for (const country of readdirSync(places)) for (const place of readdirSync(new URL(`${country}/`, places))) {
+    const file = new URL(`${country}/${place}/houses.json`, places);
+    if (existsSync(file)) assert.deepEqual(checkHouses(JSON.parse(readFileSync(file, "utf8")), JSON.parse(readFileSync(new URL("place.json", file), "utf8")).center, existsSync(new URL("road-facts.json", file)) ? JSON.parse(readFileSync(new URL("road-facts.json", file), "utf8")) : undefined), [], place);
+  }
+});
+
+test("a front leaves the shop on its wall and the shop's sign free", () => {
+  // A sign in the middle of the front, 20 m from the corner, and another shop with only a sign.
+  const spots = (geometries, inside) => geometries.flatMap((g) => {
+    const at = g?.attributes.position, corners = Array.from(g?.index?.array ?? Array(at?.count ?? 0).keys()), out = [];
+    for (let i = 0; i < corners.length; i += 3) out.push(["getX", "getY", "getZ"].map((c) => (at[c](corners[i]) + at[c](corners[i + 1]) + at[c](corners[i + 2])) / 3));
+    return out;
+  }).filter(inside);
+  for (const name of DRAWN) {
+    const styled = dress(name, { buildings: [["w1", 24, 0, 0, 24, 0, 24, 30, 0, 30]], parts: [], roads: [[8, -100, -20, 200, -20]] }), h = {};
+    for (const [n, m] of styled.marks.values()) (h[n] ??= []).push(...m);
+    const rows = [{ b: [], p: [...styled.whole, ...styled.split], t: [], h }], draw = (shops) => [...houseFronts(rows, () => 0, 6, 5, true, false, shops)];
+    // The front is on the south side, so out is +z.
+    const window = { x: 6, z: 0, nx: 0, nz: 1, left: -2.5, right: 2.5, high: 4.45 }, sign = { ...window, low: 3.7 };
+    const behind = (low) => ([x, y, z]) => Math.abs(x - 6) < 2.5 && y > low && y < 4.45 && Math.abs(z) < 1.5;
+    assert.ok(spots(draw([]), behind(0.1)).length, `${name} has a front`);
+    assert.equal(spots(draw([window]), behind(-1)).length, 0, `${name} covers a shop`);
+    assert.equal(spots(draw([sign]), behind(3.7)).length, 0, `${name} covers a sign`);
+    // A shop on the other side of the house changes nothing.
+    assert.equal(spots(draw([{ ...window, z: -15, nz: -1 }]), behind(0.1)).length, spots(draw([]), behind(0.1)).length);
+  }
+});

@@ -57,7 +57,7 @@ export function swellAt(hills, at) {
 
 /** Things to look at in a new or changed place. They never fail the check. */
 export function adviseOn(place, scene, { facts = {}, sights = {}, outlines, shaped }) {
-  const look = [], ideas = [], landmarks = Array.isArray(place.landmarks) ? place.landmarks : [], kx = METERS * Math.cos((place.center[0] * Math.PI) / 180);
+  const look = [], ideas = [], { mapped, drawn } = place.counts ?? {}, landmarks = Array.isArray(place.landmarks) ? place.landmarks : [], kx = METERS * Math.cos((place.center[0] * Math.PI) / 180);
   const spots = landmarks.map((l) => {
     if (l.shape?.[0]) { const [a, b] = l.shape[0].ends; return [((a[1] + b[1]) / 2 - place.center[1]) * kx * 2, ((a[0] + b[0]) / 2 - place.center[0]) * METERS * 2]; }
     const ring = outlines.get(l.id)?.[0];
@@ -72,10 +72,23 @@ export function adviseOn(place, scene, { facts = {}, sights = {}, outlines, shap
     }
     if (!l.id?.startsWith("n") && !l.shape && ![l.id, ...(l.also ?? [])].some((id) => shaped.has(id))) ideas.push(l.name);
   });
+  // Maps built before December 30, 2026 dropped what they had no room for.
+  if (mapped > drawn * 1.25 && !scene.joinedFrom) look.push(`the map knows ${mapped} buildings here and only ${drawn} are drawn, so streets far from the center may stand empty. "npm run houses" adds the rest`);
   if (scene.hills && place.kind === "city") {
     const tall = (scene.buildings ?? []).filter((b) => b[1] > 0).toSorted((a, b) => b[1] - a[1]).slice(0, 30).map(([id, , ...f]) => [facts[id]?.name ?? id, [f[0], f[1]]]);
     const swells = [...landmarks.map((l, i) => [l.name, spots[i]]), ...tall].filter(([, at]) => at).map(([name, at]) => [name, swellAt(scene.hills, at)]).filter(([, m]) => m > 8).toSorted((a, b) => b[1] - a[1]);
     if (swells.length) look.push(`the ground rises ${Math.round(swells[0][1])} m under ${swells[0][0]}${swells.length > 1 ? ` and ${swells.length - 1} other tall building${swells.length > 2 ? "s" : ""}` : ""}. If there is no hill in real life, set "bare" in its file in builder/cities/`);
   }
+  look.push(...checkRopes(scene));
   return { look, ideas };
+}
+
+/** Bridges that hang from cables, and that this map draws as a plain road or with cables that nothing hangs from. */
+export function checkRopes(scene) {
+  const look = [], beams = scene.beams ?? [], plain = (scene.unhung ?? []).map(([id, name]) => name || id);
+  if (plain.length) look.push(`${plain.join(", ")} hang${plain.length > 1 ? "" : "s"} from cables, but ${plain.length > 1 ? "are" : "is"} drawn as a plain road. Describe the well-known ones in "bridges/", then run "npm run bridges"`);
+  // Cables are the decks under 2 m wide. Their ropes end on them, at one of their corners.
+  const bald = (scene.decks ?? []).filter(([width, ...f]) => width < 2 && !beams.some((b) => { for (let i = 0; i < f.length; i += 3) if (Math.hypot(b[5] - f[i], b[6] - f[i + 1]) < 4 || Math.hypot(b[2] - f[i], b[3] - f[i + 1]) < 4) return true; return false; }));
+  if (bald.length) look.push(`${bald.length} main cable${bald.length > 1 ? "s have" : " has"} no ropes down to the road. Describe the bridge in "bridges/", then run "npm run bridges"`);
+  return look;
 }

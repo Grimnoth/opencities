@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { OPENED } from "./paved.ts";
 import type { Ground } from "./hills.ts";
 import type { Corners, Point } from "./rails.ts";
 
@@ -104,13 +105,13 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   };
 }
 
-/** Opens the ground under the lids: where one can be seen, whatever was drawn there counts as far away, so what lies below shows. Those pixels keep the number 1 in the stencil, as if a shadow had fallen there already, so neither another shadow nor the paving of a street covers them. */
+/** Opens the ground under the lids: where one can be seen, whatever was drawn there counts as far away, so what lies below shows. Those pixels keep the number `OPENED` in the stencil, so neither a shadow nor the paving of a street covers them. */
 export function openGround(lids: number[], flat: boolean) {
   const shape = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(lids, 3));
   const ink = (code: string, more: THREE.ShaderMaterialParameters) => new THREE.ShaderMaterial({ vertexShader: "void main() { gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: `void main() { ${code} }`, stencilWrite: true, ...more });
-  // The first pass finds where a lid can be seen. On a map without hills nothing hides one yet when it is drawn. The second one takes away what was drawn there, and turns the stencil's 254 into 1.
-  const found = ink("gl_FragColor = vec4(1.0);", { colorWrite: false, depthWrite: false, depthTest: !flat, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, stencilRef: 254, stencilZPass: THREE.ReplaceStencilOp });
-  const gone = ink("gl_FragColor = vec4(0.16, 0.155, 0.15, 1.0); gl_FragDepth = 1.0;", { depthFunc: THREE.AlwaysDepth, stencilFunc: THREE.EqualStencilFunc, stencilRef: 254, stencilZPass: THREE.InvertStencilOp });
+  // The first pass finds where a lid can be seen. On a map without hills nothing hides one yet when it is drawn. The second one takes away what was drawn there, and turns the number in the stencil around, into `OPENED`.
+  const found = ink("gl_FragColor = vec4(1.0);", { colorWrite: false, depthWrite: false, depthTest: !flat, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4, stencilRef: 255 - OPENED, stencilZPass: THREE.ReplaceStencilOp });
+  const gone = ink("gl_FragColor = vec4(0.16, 0.155, 0.15, 1.0); gl_FragDepth = 1.0;", { depthFunc: THREE.AlwaysDepth, stencilFunc: THREE.EqualStencilFunc, stencilRef: 255 - OPENED, stencilZPass: THREE.InvertStencilOp });
   const made: THREE.Mesh[] = [found, gone].map((paint, i) => { const m = new THREE.Mesh(shape, paint); m.renderOrder = 6.9 + i * 0.02; m.frustumCulled = false; return m; });
   // A map without hills paints its ground without depth, so what lies below it would show everywhere.
   if (flat) {

@@ -15,7 +15,7 @@ import { REPO } from "./pull-request.mjs";
 
 const PLACE = /^places\/([a-z]{2})\/([a-z0-9-]+)\/(.+)$/;
 /** The files that `npm run check` knows, as `checkPlace` in packages/opencities/src/check.mjs reads them. Anything else is something no check reads. */
-const DATA = /^(?:(?:place|scene|facts|street|furniture|signs|road-facts|about|border|sights|sites|christmas|rails|postboxes|gardens|style|lights)\.json|trees\.bin|lights-[a-z]+(?:-small)?\.webp|(?:near|mid|far|beyond)(?:-small)?\.webp|preview(?:-small\.webp|\.jpg)|(?:SOURCES|LESSONS)\.md|(?:buildings|businesses|bridges|models)\/[a-z0-9-]+\.json|near\/[a-z0-9-]+\.bin|interiors\/[a-z0-9-]+\.(?:json|glb))$/;
+const DATA = /^(?:(?:place|scene|facts|street|furniture|signs|road-facts|about|border|sights|sites|christmas|rails|lifts|postboxes|gardens|stairs|fences|piers|style|lights)\.json|trees\.bin|lights-[a-z]+(?:-small)?\.webp|(?:near|mid|far|beyond)(?:-small)?\.webp|preview(?:-small\.webp|\.jpg)|(?:SOURCES|LESSONS)\.md|(?:buildings|businesses|bridges|models)\/[a-z0-9-]+\.json|near\/[a-z0-9-]+\.bin|interiors\/[a-z0-9-]+\.(?:json|glb))$/;
 /** Code that only one place uses, as AGENTS.md prescribes: its file for the builder, and its drawing scripts, which start with its name. */
 export const ownCode = (path, country, name) => path === `packages/opencities/src/builder/cities/${country}-${name}.mjs` || new RegExp(`^site/scripts/art/${name}(?:-[a-z0-9-]+)?\\.(?:mjs|json)$`).test(path);
 /** Where the checks start. What they import, file by file, is the code that decides the limits. */

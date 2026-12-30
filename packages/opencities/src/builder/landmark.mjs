@@ -28,7 +28,7 @@ export function moved(s, { scale = 1, turn = 0, by = [0, 0, 0] }) {
 }
 const boxOf = (p) => { const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity]; p.forEach((v, i) => { low[i % 3] = Math.min(low[i % 3], v); high[i % 3] = Math.max(high[i % 3], v); }); return { low, high }; };
 
-/** `o.far` changes a color of the light shape, for a material that looks darker from far away than up close. `o.plain` is another glTF Binary file, with a simpler drawing for the light shape, when simplifying the detailed one would lose its columns. */
+/** `o.far` changes a color of the light shape, for a material that looks darker from far away than up close. `o.plain` is another glTF Binary file, with a simpler drawing for the light shape, when simplifying the detailed one would lose its columns. `o.paving` says that it lies on a street, so the viewer never lets the asphalt cover it. */
 export async function addLandmark(folder, file, o, say = () => {}) {
   for (const k of ["building", "name", "by", "source", "license"]) if (!o[k]) throw new Error(`Add --${k}. See "Add a 3D model of a landmark" in AGENTS.md.`);
   const json = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = json("place.json"), scene = json("scene.json"), outlines = outlinesOf(scene), facts = existsSync(join(folder, "facts.json")) ? json("facts.json") : {};
@@ -52,7 +52,7 @@ export async function addLandmark(folder, file, o, say = () => {}) {
   if (o.terrainFit) model.terrainFit = true;
   const bad = checkModel(model, `${id}.json`, { center: place.center, reach: scene.reach, outlines, low: lowestOf(scene.hills) });
   if (bad.length) throw new Error(bad.join("\n"));
-  const { full, small, faces: count } = await packNear(s, pictures);
+  const { full, small, faces: count } = await packNear(s, { ...pictures, paving: o.paving });
   for (const f of ["models", "near"]) mkdirSync(join(folder, f), { recursive: true });
   writeFileSync(join(folder, "near", `${id}.bin`), full);
   writeFileSync(join(folder, "near", `${id}-small.bin`), small);

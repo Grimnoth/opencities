@@ -1,0 +1,46 @@
+{
+  "id": "muelheimer-bruecke",
+  "name": "Mülheimer Brücke",
+  "by": "andyszy",
+  "type": "suspension",
+  "deck": 17,
+  "lowest": 2,
+  "width": 22,
+  "color": "#6f9a83",
+  "legs": 2,
+  "legThickness": 1.6,
+  "towerWidth": 24,
+  "crossbars": [],
+  "towers": [
+    {
+      "at": [
+        50.96363,
+        6.99758
+      ],
+      "top": 52
+    },
+    {
+      "at": [
+        50.96488,
+        6.99355
+      ],
+      "top": 52
+    }
+  ],
+  "ends": [
+    [
+      50.9633,
+      6.99867
+    ],
+    [
+      50.96522,
+      6.99246
+    ]
+  ],
+  "shapeSources": [
+    "https://www.stadt-koeln.de/leben-in-koeln/verkehr/bruecken/muelheimer-bruecke",
+    "https://www.kuladig.de/Objektansicht/Drucken/O-89014-20140324-7",
+    "https://www.openstreetmap.org/way/583391135"
+  ],
+  "notes": "The city gives the spans of 85, 315 and 85 m, and KuLaDig the width of 27.2 m, the green and pylons that stand beside the road. OpenStreetMap has the piers. No source gave the pylons' height, so their tops are estimated from the span, a ninth of it above the road. The distance between the ropes and the thickness of the steel are estimated."
+}

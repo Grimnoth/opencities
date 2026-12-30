@@ -140,3 +140,16 @@ export async function readScan({ name, files }, center, half, { depth, fills = f
   for (const k of KINDS) writeFileSync(file(k), Buffer.from(grids[k].buffer));
   return { n, half, ...Object.fromEntries(KINDS.map((k) => [k, grids[k]])) };
 }
+
+/** How high roofs stand above the sea, and which ground is bare, from every US scan that covers a map. Used where a finished map gets houses it lacked. */
+export async function roofScan(center, half, say = () => {}) {
+  const scans = await scansFor(center, half, say);
+  let whole = null;
+  for (const from of scans) {
+    const { n, ground, roof, other } = await readScan(from, center, half, { say, fills: true });
+    // Some scans don't say what a roof is, so the highest points inside an outline have to do.
+    const s = { n, half, ground, roof: roof.map((v, k) => (v === EMPTY ? other[k] : v)) };
+    if (whole) fillScan(whole, s); else whole = s;
+  }
+  return whole;
+}

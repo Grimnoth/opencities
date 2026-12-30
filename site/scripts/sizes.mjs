@@ -22,6 +22,8 @@ export function placesIn(files) {
   for (const f of files) { const id = f.match(/^places\/([a-z0-9-]+\/[a-z0-9-]+)\/(?!buildings\/)/)?.[1]; if (id) count.set(id, (count.get(id) ?? 0) + 1); }
   return [...count].sort((a, b) => b[1] - a[1]).map(([id]) => id);
 }
+/** The changed places that are measured. */
+export const measured = (files) => placesIn(files).slice(0, MOST);
 /** What a reviewer should know about one place, in a few words. Without sizes, it didn't finish. */
 export function verdict(sizes) {
   if (!sizes) return "Too big to measure here. Measure this on a Mac";
@@ -47,10 +49,10 @@ function serve(folder) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const root = fileURLToPath(new URL("../..", import.meta.url)), files = join(root, "site/public"), asked = process.argv.slice(2);
-  const changed = asked.length ? asked : placesIn(execFileSync("git", ["diff", "--name-only", "HEAD^1", "HEAD"], { cwd: root, encoding: "utf8", maxBuffer: 1e8 }).split("\n"));
-  const places = changed.filter((id) => existsSync(join(files, "places", id, "place.json"))), rows = [];
+  const changed = asked.length ? asked : placesIn(execFileSync("git", ["diff", "--name-only", "--no-renames", "HEAD^1", "HEAD"], { cwd: root, encoding: "utf8", maxBuffer: 1e8 }).split("\n"));
+  const there = (id, folder) => existsSync(join(folder, "places", id, "place.json")), places = changed.filter((id) => there(id, root)), rows = [];
   const server = await serve(files), folder = mkdtempSync(join(tmpdir(), "sizes-"));
-  for (const id of places.slice(0, MOST)) {
+  for (const id of places.slice(0, MOST).filter((id) => there(id, files))) {
     const out = join(folder, "sizes.json"); rmSync(out, { force: true });
     // The files are served from this process, so it can't stand still while the browser runs.
     await new Promise((done) => {

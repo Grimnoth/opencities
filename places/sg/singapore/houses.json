@@ -1,0 +1,10 @@
+{
+  "about": "Shophouses in the conservation areas of Chinatown, Kampong Glam, Little India, Jalan Besar and Joo Chiat. Their colors, windows and tiles are typical, not recorded for each house.",
+  "rules": [
+    { "style": "shophouse", "height": [5.5, 15], "size": [35, 330], "area": [[1.2849, 103.844], [1.2836, 103.8461], [1.2826, 103.8475], [1.2814, 103.848], [1.2795, 103.8466], [1.2773, 103.8435], [1.278, 103.8404], [1.2797, 103.8397]], "source": "https://www.ura.gov.sg/conservation/conservation-areas/historic-districts/", "checked": "2026-12-30" },
+    { "style": "shophouse", "height": [5.5, 15], "size": [35, 330], "area": [[1.3019, 103.8571], [1.3051, 103.8602], [1.3016, 103.8623], [1.2998, 103.8593]], "source": "https://www.ura.gov.sg/conservation/conservation-areas/historic-districts/", "checked": "2026-12-30" },
+    { "style": "shophouse", "height": [5.5, 15], "size": [35, 330], "area": [[1.3051, 103.8508], [1.3035, 103.8541], [1.3098, 103.8573], [1.3119, 103.8554]], "source": "https://www.ura.gov.sg/conservation/conservation-areas/historic-districts/", "checked": "2026-12-30" },
+    { "style": "shophouse", "height": [5.5, 15], "size": [35, 330], "area": [[1.3119, 103.8554], [1.3098, 103.8573], [1.3139, 103.8603], [1.3165, 103.858]], "source": "https://www.ura.gov.sg/conservation/conservation-areas/secondary-settlements/", "checked": "2026-12-30" },
+    { "style": "shophouse", "height": [5.5, 15], "size": [35, 330], "area": [[1.3165, 103.8975], [1.316, 103.901], [1.3105, 103.9035], [1.3065, 103.9065], [1.304, 103.903], [1.309, 103.901]], "source": "https://www.ura.gov.sg/conservation/conservation-areas/secondary-settlements/", "checked": "2026-12-30" }
+  ]
+}

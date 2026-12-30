@@ -1,7 +1,9 @@
 // Janardhana Temple in Varkala. The plans of the wall, the halls, the west gate and the open court are from OpenStreetMap. The rest was measured in openly licensed photos, listed in places/in/varkala/SOURCES.md, to about 1 m on the ground and 0.5 m in height.
 // The shrine inside the court and the depth of the open pavilion are estimates. How the east gate looks isn't known, so there is only the opening that the map has.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { project } from "../../../packages/opencities/src/builder/geo.mjs";
+import { groundOf } from "../../../packages/opencities/src/engine/hills.ts";
 import { glb, mix, rect, round, shape } from "./tools.mjs";
 
 const NAME = "janardanaswamy-temple", ORIGIN = [8.73202, 76.70999];
@@ -105,6 +107,25 @@ function niche(e, n, y, r, facing, back = NIGHT) {
 }
 niche(28.2, 23.5, 3.55, 1.55, "north");
 
+// The red steps climb from the road to the north gate, between two sloping walls. A photo shows the steps, the walls and the gate, but not how high they climb: that is the drop of the map's own ground from the gate to the road, and about 60 steps are counted in the photo.
+// `FLIGHT` is where people walk on it: its width, then its middle line from the gate down to the road, as [east, north, height].
+const e0 = 26.3, e1 = 30.1, n0 = 28.6, n1 = 54, drop = 15, STEPS = 60, FLIGHT = { wide: e1 - e0, line: [[24, 0.02], [n0, 0], [n1, -drop], [n1 + 1.5, -drop - 2]].map(([n, y]) => [(e0 + e1) / 2, n, y]) };
+{
+  const down = (k) => [n0 + ((n1 - n0) * k) / STEPS, (-drop * k) / STEPS];
+  box(PLINTH, e0, e1, 23, n0, -1.5, 0.02);
+  for (let k = 0; k < STEPS; k++) {
+    const [n, y] = down(k), [far, low] = down(k + 1), m = k % 2 ? "stone #9a4a3a" : "stone #a85443";
+    face(m, at(e0, n, y), at(e0, n, low), at(e1, n, low), at(e1, n, y));
+    face(m, at(e0, n, low), at(e0, far, low), at(e1, far, low), at(e1, n, low));
+  }
+  for (const [a, b] of [[e0 - 0.4, e0], [e1, e1 + 0.4]]) {
+    const top = [at(a, n0, 0.95), at(b, n0, 0.95), at(b, n1, 0.95 - drop), at(a, n1, 0.95 - drop)], foot = [at(a, n0, -4), at(b, n0, -4), at(b, n1, -4 - drop), at(a, n1, -4 - drop)];
+    face(CORAL, top[0], top[3], top[2], top[1]);
+    face(CREAM, top[1], top[2], foot[2], foot[1]); face(CREAM, top[3], top[0], foot[0], foot[3]); face(CREAM, top[2], top[3], foot[3], foot[2]);
+    box(CREAM, a, b, 24.1, n0, -2, 0.95); box(CREAM, a - 0.15, b + 0.15, n1 - 0.3, n1 + 0.4, -drop - 2, 1.6 - drop); box(CORAL, a - 0.25, b + 0.25, n1 - 0.4, n1 + 0.5, 1.6 - drop, 1.85 - drop);
+  }
+}
+
 // The halls around the open court: granite walls, a cream band and a low tiled roof on both sides of a ridge.
 const OUT = [-20.8, 7, -21, 0], IN = [-15.6, 1.9, -16.6, -4];
 {
@@ -200,9 +221,25 @@ for (const e of [24.1, 30.7]) turned(DARK, e, -10.6, [[0.08, 6.9], [0.05, 8]], 6
 // The long hall in the north wall. One photo shows its roof, so its walls are plain.
 box(CREAM, -17.2, 12.4, 14, 22.6, 0, 2.6); hip(-18, 13.2, 13.2, 23.4, 2.7, 5.7);
 
-const [out] = process.argv.slice(2);
+const [out, folder] = process.argv.slice(2);
 if (!out) throw new Error("Say where the .glb file goes.");
 mkdirSync(out, { recursive: true });
 const file = glb(s);
 writeFileSync(join(out, `${NAME}.glb`), file);
 console.log(`${NAME}: ${file.length} bytes, ${[...s.sets.values()].reduce((n, p) => n + p.length / 9, 0)} triangles, origin [${ORIGIN.join(", ")}]`);
+
+// With a place's folder as well, this puts what people walk on into `floors` in its scene.json: the steps to the north gate, the open pavilion, the porches at the two doors and the halls. The temple is open, so people walk through its shapes, and without this they sink into them. Run it after `npm run landmark`.
+if (folder) {
+  const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), scene = read("scene.json"), p = project(read("place.json").center), [x, y] = p.to({ lat: ORIGIN[0], lon: ORIGIN[1] }), foot = groundOf(scene.hills)(x / 2, -y / 2);
+  // Positions are in half meters there. The site lets people walk 0.8 m past each side of the written width.
+  const floor = (wide, line) => [Math.round((wide - 1.6) * 100) / 100, ...line.flatMap(([e, n, up]) => [Math.round(x + 2 * e), Math.round(y + 2 * n), Math.round((foot + up) * 20) / 10])];
+  // A rectangle is a row of strips that overlap. Each one has round ends, half as long as it is wide.
+  const paving = (e0, e1, n0, n1, up, wide = 3.6) => { const n = Math.ceil((n1 - n0 - wide) / 1.5); return Array.from({ length: n + 1 }, (_, k) => { const at = n0 + wide / 2 + (n ? ((n1 - n0 - wide) * k) / n : 0); return floor(wide, [[e0 + wide / 2, at, up], [e1 - wide / 2, at, up]]); }); };
+  const floors = [floor(FLIGHT.wide, FLIGHT.line), ...paving(22.4, 32.4, -15.4, -5.8, 0.35),
+    // The porches at the north and the west door. Their middle lies in the wall, so the round end is as deep as the porch.
+    floor(3.6, [[-7, 0, 0.45], [-7, -1.5, 0.45]]), floor(3.6, [[-21, -11, 0.45], [-19.5, -11, 0.45]]),
+    // The floor of the halls, which ends with the ledge at the foot of their walls.
+    floor(3.6, [[-19.5, -19.5, 0.55], [5.5, -19.5, 0.55], [5.5, -1.5, 0.55], [-19.5, -1.5, 0.55], [-19.5, -19.5, 0.55]])];
+  writeFileSync(join(folder, "scene.json"), JSON.stringify({ ...scene, floors }));
+  console.log(`${floors.length} floors are in scene.json, first the steps: ${floors[0].join(", ")}`);
+}

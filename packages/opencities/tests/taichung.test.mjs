@@ -51,6 +51,7 @@ test("shops on a named street stand back under their upper floors, on pillars at
 
 test("a building site on the map doesn't count as a building, but an ordinary house does", () => {
   assert.ok(isUndrawn({ building: "construction" }) && isUndrawn({ building: "yes", location: "underground" }));
+  assert.ok(isUndrawn({ building: "yes", man_made: "outfall" }));
   assert.ok(!isUndrawn({ building: "house" }) && !isUndrawn(undefined));
 });
 

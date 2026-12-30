@@ -106,5 +106,5 @@ test("a saved result can't write outside its place", () => {
 test("the site's words and pages aren't a part of any place, so changing them makes none again", async () => {
   const root = fileURLToPath(new URL("../..", import.meta.url));
   const { metafile: { inputs } } = await bundled({ entryPoints: [join(root, "site/scripts/place.mjs")], absWorkingDir: root, bundle: true, format: "esm", platform: "node", write: false, metafile: true });
-  assert.deepEqual(Object.keys(inputs).filter((f) => f.startsWith("site/")).sort(), ["site/scripts/place.mjs", "site/scripts/shared-decks.mjs", "site/src/lib/shops.ts"]);
+  assert.deepEqual(Object.keys(inputs).filter((f) => f.startsWith("site/")).sort(), ["site/scripts/parts.mjs", "site/scripts/place.mjs", "site/scripts/shared-decks.mjs", "site/src/lib/shops.ts"]);
 });

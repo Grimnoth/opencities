@@ -145,6 +145,7 @@ For now, the site also keeps its own copy of every map file, in case something g
 - **When in doubt, a place is made again,** as when a result is damaged or R2 doesn't answer. Without `MAPS_URL`, as on your computer, every place is always made.
 - **Every version for the live site also makes three unchanged places again** and compares them. If one comes out differently, no saved result is used for that version.
 - **`site/scripts/place.mjs` makes a place,** and may read only that place's folder and what it is handed. Anything else would be missing from the fingerprint, and the site could show an old map.
+- **GitHub's checks of a pull request download and make only the places that it changes, and a few of each kind.** `site/scripts/lean.mjs` picks them. All places together are over 4 GB, and saved results fit only until the code that makes a place changes, so every check used to make every city again. The merge train still makes them all before it merges.
 - **GitHub's checks of a pull request and of a merge train read the saved results too,** and never write any. They build with the same version of Node as Vercel, because another one makes another fingerprint. The checks of `main` make every place, so a change that breaks an untouched place still shows.
 - **To make everything again,** set `FRESH=1` in Vercel for one version.
 

@@ -4,7 +4,7 @@ import { settle } from "./roads.mjs";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { groundFrom } from "./bridges.mjs";
-import { area, boxOf, project, simplify, tidy } from "./geo.mjs";
+import { area, boxOf, insideOf, middle, project, simplify, tidy } from "./geo.mjs";
 import { placeModel } from "./models.mjs";
 import { cityRoofs } from "./roofs.mjs";
 import * as survey from "./scan.mjs";
@@ -142,11 +142,12 @@ export const roofsOf = ({ roof, other }) => roof.map((v, k) => (v === EMPTY ? ot
 
 /**
  * The height of a roof under trees. Leaves are rough, and a roof is even whether it is flat or slopes, so its even points tell its height, and otherwise its lowest ones.
+ * One crown can look even over most of a hut, so a small roof needs more even points.
  * A home is hardly ever taller than it is wide, so whatever is still taller isn't a roof, and gives null. Each point says in its fifth number whether those around it lie in line with it.
  */
 export function belowTrees(points, size, ground, top) {
-  const most = Math.max(5, Math.sqrt(size) * 0.9), even = points.filter((p) => p[4]), up = (list, q) => ranked(list.map((p) => p[2]).sort((a, b) => a - b), q);
-  if (top - ground <= most || (even.length >= points.length * 0.3 && Math.abs(up(even, 0.55) - top) < CLOSE)) return top;
+  const most = Math.max(5, Math.sqrt(size) * 0.9), even = points.filter((p) => p[4]), sure = size < 60 ? 0.5 : 0.3, up = (list, q) => ranked(list.map((p) => p[2]).sort((a, b) => a - b), q);
+  if (top - ground <= most || (even.length >= points.length * sure && Math.abs(up(even, 0.55) - top) < CLOSE)) return top;
   return [...(even.length >= 8 ? [up(even, 0.55)] : []), up(points, 0.2)].find((v) => v - ground >= 2 && v - ground <= most) ?? null;
 }
 
@@ -198,7 +199,9 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
   // A block with a recorded color but no roof shape is measured like any other block.
   const blocks = [...groups.values()].filter((g) => g.length === 1 && !g[0][1] && !g[0][2]).map(([p]) => ({ row: p, id: p[9], was: p[0], f: p.slice(10) }));
   const single = new Set(blocks.map((b) => b.row));
-  const homes = [...scene.buildings.map((b) => ({ from: b, id: b[0], was: b[1], f: b.slice(2) })), ...blocks].map(({ f, was, ...b }, i) => { const ring = pairs(f); return { ...b, i, ring, was: was / 2, size: area(ring), ground: under(ring), cells: 0, open: 0, got: [], roofs: [], covered: 0 }; });
+  // A hut under the trees of a park is measured as it is in a wooded city. A scan that marks its roofs doesn't need it.
+  const parks = sorted || wooded ? [] : (scene.green ?? []).map((g) => insideOf(pairs(g))), inPark = (ring) => parks.some((park) => park(middle(ring)));
+  const homes = [...scene.buildings.map((b) => ({ from: b, id: b[0], was: b[1], f: b.slice(2) })), ...blocks].map(({ f, was, ...b }, i) => { const ring = pairs(f); return { ...b, i, ring, was: was / 2, size: area(ring), ground: under(ring), cells: 0, open: 0, got: [], roofs: [], covered: 0, leafy: wooded || inPark(ring) }; });
   const label = new Int32Array(n * n);
   for (const b of [...homes].sort((a, b) => b.size - a.size)) cells(b.ring, half, n, (k) => { label[k] = b.i + 1; });
   // A tower that the map draws in sections often stands on a base with its own outline. Its roof isn't the base's.
@@ -210,7 +213,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     if (!b) continue;
     b.cells++;
     if (scan.ground[k] !== EMPTY && (scan.roof[k] === EMPTY || scan.roof[k] - scan.ground[k] < 10)) b.open++;
-    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3, wooded && evenAt(k)]);
+    if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3, b.leafy && evenAt(k)]);
   }
 
   // The city's own roofs, each given to the building it mostly sits on.
@@ -257,7 +260,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     // Dublin's old scan also found building sites, with little more than a fence.
     const up = s ? s.main - b.ground : 0, site = s && found.unsorted && ((b.was > 6 && s.peak - b.ground < 2) || (b.was > 12 && up < 4.5) || (tall > 12 && up < tall * 0.5));
     if (!s || since || site) { if (s) newer.push([b.id, b.was, s.peak - b.ground]); counts.kept++; set(b.was); continue; }
-    if (wooded && b.size < 800) {
+    if (b.leafy && b.size < 800) {
       const up = belowTrees(b.got, b.size, b.ground, s.main);
       if (up !== s.main) { if (up === null) { counts.kept++; set(b.was); } else { counts.scan++; set(up - b.ground); } continue; }
     }

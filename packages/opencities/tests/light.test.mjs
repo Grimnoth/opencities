@@ -26,20 +26,20 @@ test("the sky keeps partial pictures hidden and restores the headset target", as
     const u = skyUniforms();
     let sky;
     await new Promise((wake) => { sky = heaven(renderer, u, still, wake); });
-    sky.update("noon", .05, 45);
+    sky.update(HOURS.noon, .05, 45);
     const first = u.uDome.value, before = draws;
     assert.ok(first);
-    for (let i = 0; i < 5; i++) sky.update("noon", .05, 45);
+    for (let i = 0; i < 5; i++) sky.update(HOURS.noon, .05, 45);
     assert.equal(u.uNextDome.value, first);
     assert.equal(target, eyes);
     assert.ok(renderer.xr.enabled && renderer.autoClear);
     if (still) {
       assert.equal(draws, before);
       assert.equal(u.uDrawn.value, 1);
-      sky.update("sunset", 0, 45);
+      sky.update(HOURS.sunset, 0, 45);
       assert.equal(draws, before + 1);
     } else {
-      for (let i = 0; i < 40; i++) sky.update("noon", .05, 45);
+      for (let i = 0; i < 40; i++) sky.update(HOURS.noon, .05, 45);
       assert.notEqual(u.uDome.value, first);
     }
     sky.dispose();
@@ -72,12 +72,12 @@ test("the light reaches each time of day, and shadows never cross the whole city
   const run = (steps, step) => { for (let i = 0; i < steps; i++) settle(step, 0, () => turns++); };
   run(5, 0.1);
   assert.equal(turns, 0);
-  set("night");
+  set(HOURS.night);
   run(300, 0.1);
   assert.equal(turns, 1);
   assert.ok(u.uNight.value > 0.99);
   // One full step is enough, for people who turned motion off.
-  set("afternoon");
+  set(HOURS.afternoon);
   run(1, 1);
   assert.equal(turns, 2);
   assert.equal(u.uNight.value, 0);

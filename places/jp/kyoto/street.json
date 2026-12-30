@@ -3204,7 +3204,7 @@
 {"id":"n2382149371","name":"FamilyMart","kind":"convenience","at":[35.01817,135.76932],"hours":"24/7","level":"0","checked":"2026-11-15"},
 {"id":"n2382153935","name":"Angers","kind":"variety_store","at":[35.0101,135.76879],"hours":"10:59-21:01"},
 {"id":"n2382158005","name":"エステレーラ","kind":"restaurant","at":[35.00779,135.77118]},
-{"id":"n2382395378","name":"HUB京都京劇店","kind":"pub","at":[35.00825,135.76951],"address":"075-212-9026 河原町三条下ル大黒町71京劇会館ビル１F"},
+{"id":"n2382395378","name":"HUB京都京劇店","kind":"pub","at":[35.00825,135.76951],"address":"河原町三条下ル大黒町71京劇会館ビル１F"},
 {"id":"n2383267614","name":"餃子の三宝","kind":"restaurant","at":[35.02884,135.73751]},
 {"id":"n2384203186","name":"にぎり長次郎","kind":"restaurant","at":[35.04745,135.75173],"cuisine":"sushi"},
 {"id":"n2384229608","name":"SoftBankShop","kind":"mobile_phone","at":[34.99717,135.72647]},

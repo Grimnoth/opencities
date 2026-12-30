@@ -20,7 +20,7 @@ export const MAIN = "rounded-lg bg-ink px-4 py-2 font-semibold text-page disable
 /** Sends decisions, and forgets who is signed in when GitHub has ended it, so that the page doesn't say that somebody is. */
 export async function decide(...what: Parameters<typeof sendAll>) { if (await sendAll(...what)) await signOut(); }
 
-const WORDS: Partial<Record<No["why"], Key>> = { moved: "dev.decisions.moved", card: "dev.decisions.moved", draft: "dev.why.draft", hold: "dev.state.hold", conflicts: "dev.why.conflicts", claude: "dev.why.claude", waiting: "dev.status.claude", changes: "dev.why.changes" };
+const WORDS: Partial<Record<No["why"], Key>> = { moved: "dev.decisions.moved", card: "dev.decisions.moved", draft: "dev.why.draft", hold: "dev.state.hold", claude: "dev.why.claude", waiting: "dev.status.claude", changes: "dev.why.changes" };
 /** Why one can't be sent. */
 export function Because({ no }: { no: No }) {
   const { t } = useText();
@@ -76,7 +76,7 @@ export function Confirm({ list, me, close, saw, told, undone, send }: { list: On
         <h2 id="submit" className="text-2xl font-semibold">{count("dev.submit", good.length)}</h2>
         {PARTS.map(([does, tone, k]) => {
           const some = good.filter((o) => doesOf(o.said.choice) === does);
-          return part(does, tone, t(k), some, (o) => <>{does === "go" && o.i.card?.first && <First says={o.i.card.first} />}{note(o)}</>, does === "go" && <p className="text-muted">{t("dev.submit.soon")}{some.some((o) => wordsOf(o.said)) && <> {t("dev.submit.gonote")}</>}</p>);
+          return part(does, tone, t(k), some, (o) => <>{(answers[o.said.number] as { conflicts?: true } | undefined)?.conflicts && <p className="text-muted">{t("dev.conflicts.go")}</p>}{does === "go" && o.i.card?.first && <First says={o.i.card.first} />}{note(o)}</>, does === "go" && <p className="text-muted">{t("dev.submit.soon")}{some.some((o) => wordsOf(o.said)) && <> {t("dev.submit.gonote")}</>}</p>);
         })}
         {part("cannot", "text-muted", t("dev.submit.cannot"), bad, (o) => <><p className="text-muted"><Because no={no(o)!} />{no(o)!.why !== "down" && no(o)!.why !== "signin" && <> · <a className={`whitespace-nowrap ${LINK}`} href={whereTo(o.said, no(o)!)} target="_blank" rel="noopener noreferrer" onClick={() => saw(o.said, answers[o.said.number].at)}>{t("dev.submit.see")}</a></>}</p>{no(o)!.why === "still" && <div className="mt-1.5"><UndoIt u={{ number: o.said.number, sha: o.said.sha, what: "back" }} done={undone} /></div>}</>)}
         <p className="border-t border-line pt-3 text-muted"><T k="dev.submit.public" values={{ who: `\u2068@${me}\u2069` }} /></p>

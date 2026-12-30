@@ -96,6 +96,13 @@ test("plain blocks, painted parts and decks share one warmed program through the
   square.dispose();
 });
 
+test("a landmark that people walk through is never the roof of the building beside it", async t => {
+  const city = await cityOf(t), slab = { foot: 0, corners: [0, 5, 0, 200, 0, 0, 0, 0, 200], faces: [["#4c6a34", "plain", 0, 1, 2]] };
+  const drawn = open => { const square = city.mountSquare(spot, { b: [], p: [], t: [], m: [[0, { ...slab, id: "w4", name: "lawn", ...(open && { open }) }]] }, true), n = city.pieces().length; square.dispose(); return n; };
+  const solid = drawn(false);
+  assert.equal(drawn(true), solid - 1);
+});
+
 test("unloads settled geometry without disposing paint used by another square", async t => {
   const city = await cityOf(t), before = [...city.scene.children];
   const first = city.mountSquare(spot, rows, true);

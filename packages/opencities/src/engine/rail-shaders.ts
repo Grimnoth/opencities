@@ -1,8 +1,8 @@
 import { fog, photo, sunlight } from "./shaders.ts";
 
-/** Tracks, their beds and slopes, platforms, bridges and posts. aAbout: meters across, meters along, and what it is, as in rails.ts. */
+/** Tracks, their beds and slopes, platforms, bridges and posts. aAbout: 256ths of a meter across, and ten times what it is, as in rails.ts. aAlong: meters along. */
 export const railVertex = /* glsl */ `
-  attribute vec3 aAbout;
+  attribute vec2 aAbout; attribute float aAlong;
   varying vec3 vPos; varying vec3 vN; varying vec3 vAbout; varying float vDist;
   void main() {
     #ifdef MANY
@@ -10,7 +10,7 @@ export const railVertex = /* glsl */ `
     #else
     vec4 at = vec4(position, 1.0); vN = normal;
     #endif
-    vPos = at.xyz; vAbout = aAbout;
+    vPos = at.xyz; vAbout = vec3(aAbout.x / 256.0, aAlong, aAbout.y / 10.0);
     vec4 mv = modelViewMatrix * at;
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -103,10 +103,16 @@ export const railFragment = /* glsl */ `
       vec2 on = abs(n.y) > 0.5 ? vPos.xz : vec2(dot(vPos.xz, normalize(vec2(n.z + 0.0001, -n.x))), vPos.y * 0.35);
       c = vec3(0.60, 0.59, 0.56) * (0.90 + 0.14 * soft(on / 1.9) + 0.06 * soft(on * 2.3)) * (1.0 + (soft(on * 19.0) - 0.5) * 0.10 * (1.0 - smoothstep(12.0, 60.0, vDist)));
     }
+    else if (kind > 14.5 && kind < 15.5) {
+      // The wall that holds a bank beside a bridge: rows of pale stone under a coping, lit by the sky where the sun doesn't reach it.
+      float w = fwidth(vAbout.y) / 0.45, row = vAbout.y / 0.45, joint = (upTo(row + w * 0.5, 0.08) - upTo(row - w * 0.5, 0.08)) / max(w, 0.0001);
+      c = vec3(0.61, 0.575, 0.515) * (0.93 + 0.14 * mix(0.5, grain(vec2(floor(row) * 3.0, floor(vAbout.x / 0.9 + 0.5 * mod(floor(row), 2.0)))), close)) * (1.0 - 0.25 * clamp(joint, 0.0, 1.0));
+      c = mix(c, vec3(0.68, 0.65, 0.59), 1.0 - smoothstep(0.28, 0.32, vAbout.y)); n = normalize(n + vec3(0.0, 0.45, 0.0));
+    }
     else if (kind > 15.5) c = kind < 16.5 ? vec3(0.79, 0.76, 0.66) : vec3(0.37, 0.31, 0.27);
     else if (kind < 1.5) {
       // Stones slide down over the top of the bank, and thin out before they reach its foot.
-      float loose = 0.7 * soft(vPos.xz / 1.3) + 0.3 * soft(vPos.xz * mat2(0.8, -0.6, 0.6, 0.8) / 0.25) - 0.5, down = vAbout.x + 0.5 * loose, bare = max(smoothstep(0.4, 1.0, down), smoothstep(0.5, 0.95, vAbout.y + 0.3 * loose));
+      float loose = 0.35 * soft(vPos.xz / 1.3) + 0.65 * soft(vPos.xz * mat2(0.8, -0.6, 0.6, 0.8) / 0.25) - 0.5, down = vAbout.x + 0.35 * loose, bare = max(smoothstep(0.25, 1.05, down), smoothstep(0.45, 1.0, vAbout.y + 0.2 * loose));
       c = bare > 0.99 ? land() : mix(gravel(vPos.xz), land(), bare); sloped = 0.6 * smoothstep(0.2, 2.5, vAbout.x);
     }
     else if (kind < 2.5) c = vec3(0.42, 0.45, 0.44);
@@ -141,7 +147,7 @@ export const railFragment = /* glsl */ `
     else if (kind > 5.5) c = n.y < -0.5 ? vec3(0.40, 0.40, 0.41) : vec3(0.72, 0.73, 0.74);
     else c = vec3(0.70, 0.69, 0.66) * (1.0 + (grain(vPos.xz * 2.0) - 0.5) * 0.08 * close);
     #endif
-    c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.75 * max(n.y, 0.0));
+    c = mix(c, vec3(0.90, 0.92, 0.95), frostAt(vPos.y) * 0.75 * max(n.y, 0.0));
     float sun = 1.0;
     #ifdef PHOTO
     sun = reached(vPos + vec3(0.0, 0.6, 0.0), n);
@@ -224,7 +230,7 @@ export const trainFragment = /* glsl */ `
     #ifdef PHOTO
     if (sun > 0.0) sun *= reached(vPos, n);
     #endif
-    c = mix(c, vec3(1.0), uSnow * 0.7 * smoothstep(0.5, 0.9, n.y));
+    c = mix(c, vec3(1.0), frostAt(vPos.y) * 0.7 * smoothstep(0.5, 0.9, n.y));
     vec3 lit = mix(c * (uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.66), dark * (0.35 + 0.65 * uShade), glass);
     lit += uGlare * pow(max(dot(reflect(-eye, n), normalize(uDisc)), 0.0), 40.0) * 0.35 * (1.0 - uStorm) * step(0.5, y);
     if (uCar.z < 0.5) lit = mix(lit, vec3(1.0, 0.84, 0.58), glass * uNight * 0.9 * step(nose, 0.05));

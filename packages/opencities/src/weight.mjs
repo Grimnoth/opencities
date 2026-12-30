@@ -10,6 +10,7 @@ import { partGeometry } from "./engine/parts.ts";
 import { tilesOf } from "./engine/house-roofs.ts";
 import { cut } from "./engine/squares.ts";
 import { lookOf } from "./engine/styles.ts";
+import { housesOf } from "./houses.mjs";
 import { withLook } from "./look.mjs";
 import { STREAMED } from "./streamed.mjs";
 import { addSites } from "./builder/sites.mjs";
@@ -17,30 +18,31 @@ import { addSites } from "./builder/sites.mjs";
 /** The most a place's shapes may take. Phones have little to spare, and Safari reloads a page that takes too much. */
 export const MOST = 250e6;
 
-/** The bytes that one map's buildings, landmarks and raised roads take. */
-export function weightOf(data, center, look, stream = false) {
-  const ground = groundOf(data.hills), known = () => 0, { base, spots, rows } = cut(data, center, tilesOf(look), known, stream);
+/** The bytes that one map's buildings, landmarks and raised roads take. `each` hears what every square takes. */
+export function weightOf(data, center, look, stream = false, houses = undefined, each = () => {}) {
+  const ground = groundOf(data.hills), known = () => 0, { base, spots, rows } = cut(data, center, tilesOf(look), known, stream, houses);
   let bytes = 0;
   const add = (g) => { compact(g); for (const a of [g.index, ...Object.values(g.attributes)]) bytes += a.array.byteLength; };
   const roads = decksOf(base.decks ?? [], look.road, base.deckColors, { ground, banks: base.banks ?? (base.posts && []), posts: base.posts, paths: base.deckPaths });
   for (const { key, d = [], o = [] } of spots) {
-    const { b, p, t, m = [] } = rows.get(key);
+    const { b, p, t, m = [] } = rows.get(key), before = bytes;
     if (b.length) add(buildingGeometry({ ...base, stadiums: [], buildings: b.map(([, ...row]) => row) }, ground, known, look, b.map(([n]) => n), stream));
     if (p.length + t.length) add(partGeometry([...p, ...t], known, ground, look));
     if (d.length + o.length) add(roads(d, o));
     for (const [n, model] of m) add(modelGeometry([model], known, [n]));
+    each(key, bytes - before);
   }
   return bytes;
 }
 
 /** All shapes of one map in megabytes, with its ground, water and streets. The viewer needs it before it loads a neighbor. */
-export async function sizeOf(data, center, look, stream = false) {
+export async function sizeOf(data, center, look, stream = false, houses = undefined, each = undefined) {
   // The viewer asks for the screen, and here there is none.
   const screen = { matchMedia: () => ({ matches: false }), innerWidth: 390, innerHeight: 844, devicePixelRatio: 2 }, missing = Object.keys(screen).filter((k) => !(k in globalThis));
   for (const k of missing) globalThis[k] = screen[k];
   try {
     const city = await buildCity(cut(data, center, tilesOf(look), () => 0, stream).base, look, { base: "", photos: null, first: true }, async () => {}), counted = new Set();
-    let bytes = weightOf(data, center, look, stream);
+    let bytes = weightOf(data, center, look, stream, houses, each);
     city.scene.traverse(({ geometry: g }) => { for (const a of g ? [g.index, ...Object.values(g.attributes)] : []) { const array = a?.array ?? a?.data?.array; if (array && !counted.has(array)) { counted.add(array); bytes += array.byteLength; } } });
     city.dispose();
     return Math.ceil(bytes / 1e6);
@@ -51,5 +53,5 @@ export function weightOfPlace(folder) {
   const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = withLook(folder, read("place.json")), own = existsSync(join(folder, "buildings")) ? readdirSync(join(folder, "buildings")).filter((f) => f.endsWith(".json")).map((f) => read(`buildings/${f}`)) : [];
   const scene = read("scene.json");
   addSites(folder, place, scene, groundOf);
-  return weightOf(applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id));
+  return weightOf(applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id), housesOf(folder, place));
 }

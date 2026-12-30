@@ -7,7 +7,7 @@ export const UNSURE = "Claude isn't sure, so a person decides";
 /** The status that clears one exact commit for a merge train. `npm run finish -- 31 --train` sets it. */
 export const MARK = "train";
 export const MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/, same = (a, b) => a?.toLowerCase() === b?.toLowerCase();
-/** What the words of "Who can merge" let a person clear: "Everything" is all of it, and "Cities and parks" only files of places. Other words give nothing, so a new kind of row clears nothing until this learns it. */
+/** What the words of "Who can merge" let a person clear: "Everything" is all of it, and "Cities and parks" only places with their own code. Other words give nothing, so a new kind of row clears nothing until this learns it. */
 /** @type {[RegExp, string][]} */
 const SCOPES = [[/^Everything\b/, "all"], [/^Cities and parks\b/, "places"]];
 /** The people in "Who can merge" in docs/reviewing.md, in small letters, and what they may clear. A page that can't be read names nobody. */
@@ -16,19 +16,37 @@ export function mergersOf(page) {
   for (const [, who, what] of part.matchAll(/^\| (\*\*.+?) \| (.+) \|$/gm)) { const scope = SCOPES.find(([words]) => words.test(what))?.[1]; if (scope) for (const [, login] of who.matchAll(/\(`([a-z\d-]+)`\)/gi)) people.set(login.toLowerCase(), scope); }
   return people;
 }
-/** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything outside a place. Files that aren't all known count as outside. */
-export const mayClear = (people, login, author, files) => {
+const PLACE = /^places\/([a-z]{2}\/[a-z0-9-]+)\/./, BUILDER = /^packages\/opencities\/src\/builder\/cities\/([a-z]{2})-([a-z0-9-]+)\.mjs$/, ART = /^site\/scripts\/art\/([a-z0-9-]+)\.(?:mjs|json)$/;
+/** Whether these `files` belong only to places: what is in their folders, and for a place that they change there, its own file for the builder and the drawing scripts that start with its name (William, December 30, 2026).
+ *  `places` are all places on main, such as "us/boston". The name of a drawing script has no country and can begin like another place's, so it has to fit exactly one place, and a new place never takes one that fits a place on main. Without that list no script counts, and files that aren't all known never do.
+ *  @param {string[] | null | undefined} files @param {string[]} [places] */
+export function onlyPlaces(files, places = []) {
+  if (!Array.isArray(files) || !files.length || files.some((f) => f.split("/").some((part) => part === ".." || part === "."))) return false;
+  const changed = new Set(files.flatMap((f) => PLACE.exec(f)?.[1] ?? [])), known = new Set(places);
+  // A new place counts once it has its place.json. A lone file in a folder that isn't a place can't claim a script.
+  for (const id of changed) if (places.length && files.includes(`places/${id}/place.json`)) known.add(id);
+  const builder = (f) => { const m = BUILDER.exec(f), id = m && `${m[1]}/${m[2]}`; return !!id && known.has(id) && changed.has(id); };
+  const art = (f) => {
+    const name = ART.exec(f)?.[1], fit = (ids) => (name ? ids.filter((id) => name === id.slice(3) || name.startsWith(`${id.slice(3)}-`)) : []), all = fit([...known]), old = fit(places);
+    // A new place with the same name as one on main leaves it unclear whose it is.
+    const fits = old.length ? all.filter((id) => old.includes(id) || old.some((o) => o.slice(3) === id.slice(3))) : all, longest = Math.max(...fits.map((id) => id.length)), [id, ...more] = fits.filter((i) => i.length === longest);
+    return !!id && !more.length && changed.has(id);
+  };
+  return files.every((f) => PLACE.test(f) || builder(f) || art(f));
+}
+/** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything that isn't only places. */
+export const mayClear = (people, login, author, files, places = []) => {
   const scope = people.get(login?.toLowerCase());
-  return scope === "all" || (scope === "places" && !same(login, author) && Array.isArray(files) && files.length > 0 && files.every((f) => /^places\/[a-z]{2}\/[a-z0-9-]+\/./.test(f) && !f.split("/").some((part) => part === ".." || part === ".")));
+  return scope === "all" || (scope === "places" && !same(login, author) && onlyPlaces(files, places));
 };
 /** Where a mark points and what it says. Both name the pull request, so a mark for one never counts for another with the same commit. */
 export const pullUrl = (number) => `https://github.com/${REPO}/pull/${number}`;
 /** `main` is the first 12 characters of the main that the person had before them, so that a train can tell whether main has changed its files since. */
 export const clearWords = (number, login, main) => `#${number} cleared by ${login} for the next merge train, on main ${main}`;
-/** Who cleared pull request `number`, when, and on which main they `read` it, or null. GitHub gives only the newest mark of a commit, so a later one takes an earlier one back. Marks from before December 30, 2026 say "read on main", and still count. Whatever is missing or odd doesn't count. */
-export function clearedBy(mark, { number, author, files }, people) {
+/** Who cleared pull request `number`, when, and on which main they `read` it, or null. GitHub gives only the newest mark of a commit, so a later one takes an earlier one back. Marks from before December 30, 2026 say "read on main", and still count. Whatever is missing or odd doesn't count. `places` are those on main, for `onlyPlaces`. */
+export function clearedBy(mark, { number, author, files }, people, places = []) {
   const at = Date.parse(mark?.createdAt), by = mark?.creator, says = mark?.description?.replace(", read on main ", ", on main "), read = /, on main ([0-9a-f]{12,40})$/.exec(says ?? "")?.[1];
-  return mark?.context === MARK && mark.state === "SUCCESS" && by?.__typename === "User" && mark.targetUrl === pullUrl(number) && read && says === clearWords(number, by.login, read) && mayClear(people, by.login, author, files) && Number.isFinite(at) ? { login: by.login, at, read } : null;
+  return mark?.context === MARK && mark.state === "SUCCESS" && by?.__typename === "User" && mark.targetUrl === pullUrl(number) && read && says === clearWords(number, by.login, read) && mayClear(people, by.login, author, files, places) && Number.isFinite(at) ? { login: by.login, at, read } : null;
 }
 /** Every open pull request with its newest commit, from one complete list. GitHub doesn't name a pull request from another copy of the repository as one of its commit's, so only this list tells. `asks` asks GitHub about the repository. */
 export async function openHeads(asks) {

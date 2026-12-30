@@ -1,6 +1,6 @@
 import { clearedBy, clearWords, MARK, mayClear, mergersOf, objection, openHeads, pullUrl, same, twinsOf, UNLISTED, UNSURE } from "../../scripts/clearing.mjs";
 import { SITE } from "./brand.ts";
-import { cardKeyOf, claudeCardOf, newestCard, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
+import { cardKeyOf, claudeCardOf, newestCard, optionsOf, shaOf, type Choice, type Comment, type Item, type RawPull } from "./decisions.ts";
 import { MOVING, PROJECT, REQUIRED, standing, type Moving } from "./queue.ts";
 
 // What Submit on /dev/queue does with somebody's decisions. Everything is written on GitHub in that person's own name, and nothing is kept here.
@@ -18,13 +18,17 @@ export type Batch = { dry: boolean; asked?: string; decisions: Said[] };
 export type Undo = { number: number; sha: string; what: "back" | "open" };
 export const BATCH = 10;
 /** Why a decision wasn't sent. The page has words for each. */
-export const REASONS = ["moved", "stale", "closed", "merged", "draft", "hold", "conflicts", "checks", "claude", "waiting", "spoke", "changes", "twin", "github", "look", "role", "assigned", "card", "option", "note", "down", "still", "signin"] as const;
+export const REASONS = ["moved", "stale", "closed", "merged", "draft", "hold", "checks", "claude", "waiting", "spoke", "changes", "twin", "github", "look", "role", "assigned", "card", "old", "option", "note", "down", "still", "signin"] as const;
 export type Reason = (typeof REASONS)[number];
 export type No = { why: Reason; who?: string };
 /** What became of one: it can be sent, it waits for a train, its author has it, it is closed, open again, or off the train. */
-export type Done = { ok: "ready" | "train" | "author" | "closed" | "open" | "back"; url?: string };
+export type Done = { ok: "ready" | "train" | "author" | "closed" | "open" | "back"; url?: string; /** It conflicts with main, which has to be solved before the Go can land it. */ conflicts?: true };
 /** A choice after a Take back. The next Submit doesn't send that Go again. Its note stays, and so does a Not yet or No that was chosen since. */
 export const withoutGo = (c: Choice): Choice => (doesOf(c.choice) === "go" ? { ...c, choice: "" } : c);
+/** How long a Go counts that nobody has sent. */
+const LASTS = 6 * 3_600_000;
+/** The choices that this browser kept, on a page from the time `at`. A Go of long ago has to be chosen again beside what is there now. Its note stays, and so does a Not yet or No. */
+export const aged = (kept: Record<number, Choice>, at: string): Record<number, Choice> => Object.fromEntries(Object.entries(kept).map(([n, c]) => [n, doesOf(c.choice) === "go" && !(Date.parse(at) - Date.parse(c.read ?? "") <= LASTS) ? { ...c, card: "old" } : c]));
 /** Whether somebody closed one that was waiting for a train or its author, so that the answer from before says nothing any more. */
 export const closedSince = (a: Answer, now?: { closed?: boolean }) => "ok" in a && (a.ok === "train" || a.ok === "author") && !!now?.closed;
 export type Answer = { number: number } & (No | Done);
@@ -35,7 +39,7 @@ type Status = { context: string; state: string; description: string | null; targ
 type Word = Comment & { id: string; createdAt: string; lastEditedAt: string | null };
 type Judged = { author: Who; authorAssociation: string; state: string; submittedAt: string; lastEditedAt: string | null; body: string; url: string; commit: { oid: string } | null };
 type Pull = Moving & { state: string; baseRefName: string; headRefName: string; body: string | null; tags: List<{ name: string }>; said: List<Word>; judged: List<Judged>; changed: List<{ path: string; changeType: string }> | null; shut?: { nodes: { actor: Who }[] }; newest: { nodes: { commit: { oid: string; status: { mark: Status | null; claude: Status | null } | null; statusCheckRollup: { contexts: { totalCount: number } } | null } }[] } };
-type Look = { pulls: Map<number, Pull>; main: string[]; people: Map<string, string>; /** The account that has the person's name on GitHub now. */ id: number | null; heads: Awaited<ReturnType<typeof openHeads>> };
+type Look = { pulls: Map<number, Pull>; main: string[]; people: Map<string, string>; /** The places on main, such as "us/boston". */ places: string[]; /** The account that has the person's name on GitHub now. */ id: number | null; heads: Awaited<ReturnType<typeof openHeads>> };
 
 const STATUS = "context state description targetUrl createdAt creator { __typename login }", WHO = "{ __typename login }";
 const FIELDS = `${MOVING} state baseRefName headRefName body tags: labels(first: 100) { totalCount nodes { name } } changed: files(first: 100) { totalCount nodes { path changeType } }
@@ -63,7 +67,7 @@ const PAGES = 5;
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 /** What stops a new Go and no train asks about, so that a Go from before would still land. */
-const UNASKED: Reason[] = ["spoke", "card", "option", "assigned", "waiting", "look", "down"];
+const UNASKED: Reason[] = ["spoke", "card", "old", "option", "assigned", "waiting", "look", "down"];
 const failed = (status: number): Reason => (status === 401 ? "signin" : [403, 404, 422].includes(status) ? "look" : "down");
 
 /** The decisions in a request, or null when it isn't one that our page sends. */
@@ -78,6 +82,8 @@ export function undoOf(body: unknown): Undo | null {
 }
 /** What a choice does here, or null for a choice in a card's own words that only a person or an agent can carry out. */
 export const doesOf = (choice: string) => (/^(go|not yet|no)(?=:|$)/i.exec(choice.trim())?.[1].toLowerCase() ?? null) as "go" | "not yet" | "no" | null;
+/** The Go of a card, or null when it has more than one, so that somebody has to read which. */
+export function goOf(i: Item): string | null { const all = optionsOf(i).filter((o) => doesOf(o) === "go"); return all.length === 1 ? all[0] : null; }
 /** What is written for a choice: what its card says beyond the plain word, then the note. */
 export const wordsOf = (d: Said) => [doesOf(d.choice) === d.choice.trim().toLowerCase() ? "" : d.choice.trim(), d.note.replace(/\r\n?/g, "\n").trim()].filter(Boolean).join("\n\n");
 /** Whole seconds, as GitHub counts them. A clock that runs ahead can't hide what was said since. */
@@ -85,15 +91,15 @@ const since = (at: string, now: number) => Math.min(Math.floor(Date.parse(at) / 
 const alike = (a: string, b: string) => a.replace(/\r/g, "").trim() === b.trim();
 
 async function look(numbers: number[], heads: boolean, { ask, me }: Tools): Promise<Look> {
-  type Read = { repository: Record<`p${number}`, Pull | null> & { main: { target: { history: { nodes: { oid: string }[] } } } | null; page: { text: string | null } | null }; user: { databaseId: number } | null };
+  type Read = { repository: Record<`p${number}`, Pull | null> & { main: { target: { history: { nodes: { oid: string }[] } } } | null; page: { text: string | null } | null; land: { entries: { name: string; object: { entries?: { name: string }[] } | null }[] } | null }; user: { databaseId: number } | null };
   const list = () => openHeads(async (inside: string) => ((await ask(`{ ${PROJECT} { ${inside} } }`)) as { repository: unknown }).repository as never);
-  const [{ repository: { main, page, ...pulls }, user }, open] = await Promise.all([
-    ask(`{ ${PROJECT} { main: ref(qualifiedName: "refs/heads/main") { target { ... on Commit { history(first: 100) { nodes { oid } } } } } page: object(expression: "main:docs/reviewing.md") { ... on Blob { text } } ${numbers.map((n) => `p${n}: pullRequest(number: ${n}) { number ${FIELDS} }`).join(" ")} } user(login: ${JSON.stringify(me)}) { databaseId } }`) as Promise<Read>,
+  const [{ repository: { main, page, land, ...pulls }, user }, open] = await Promise.all([
+    ask(`{ ${PROJECT} { main: ref(qualifiedName: "refs/heads/main") { target { ... on Commit { history(first: 100) { nodes { oid } } } } } page: object(expression: "main:docs/reviewing.md") { ... on Blob { text } } land: object(expression: "main:places") { ... on Tree { entries { name object { ... on Tree { entries { name } } } } } } ${numbers.map((n) => `p${n}: pullRequest(number: ${n}) { number ${FIELDS} }`).join(" ")} } user(login: ${JSON.stringify(me)}) { databaseId } }`) as Promise<Read>,
     heads ? list() : null,
   ]);
   // Pull requests open and close while the list is read, so one that doesn't add up is read again once.
   const again = heads && numbers.some((n) => pulls[`p${n}`] && twinsOf(open, n, pulls[`p${n}`]!.headRefOid) === UNLISTED);
-  return { pulls: new Map(numbers.flatMap((n) => { const p = pulls[`p${n}`]; return p ? [[n, p]] : []; })), main: main?.target.history.nodes.map((c) => c.oid) ?? [], people: mergersOf(page?.text ?? ""), id: user?.databaseId ?? null, heads: again ? await list() : open };
+  return { pulls: new Map(numbers.flatMap((n) => { const p = pulls[`p${n}`]; return p ? [[n, p]] : []; })), main: main?.target.history.nodes.map((c) => c.oid) ?? [], people: mergersOf(page?.text ?? ""), places: land?.entries.flatMap((c) => c.object?.entries?.map((p) => `${c.name}/${p.name}`) ?? []) ?? [], id: user?.databaseId ?? null, heads: again ? await list() : open };
 }
 
 const commitOf = (p: Pull) => p.newest.nodes[0]?.commit, markOf = (p: Pull) => commitOf(p)?.status?.mark ?? null;
@@ -106,7 +112,7 @@ function cardOf(p: Pull, people: Map<string, string>) {
 const unsure = (p: Pull) => { const c = commitOf(p)?.status?.claude; return c?.state === "PENDING" && c.description === UNSURE; };
 
 /** Why a decision can't be sent as things are now, or null. The first that fits wins. A Go needs all that a merge train asks for and a web server can know. The train asks the rest. */
-export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "people" | "id" | "heads">, files: string[] | null, { me, id, now }: { me: string; id: number; now: number }): No | null {
+export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "people" | "places" | "id" | "heads">, files: string[] | null, { me, id, now }: { me: string; id: number; now: number }): No | null {
   if (l.id !== id) return { why: "signin" };
   if (!p) return { why: "look" };
   if (p.state !== "OPEN") return { why: p.state === "MERGED" ? "merged" : "closed" };
@@ -118,16 +124,16 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
   // As `npm run decided` has it: a card about an older commit can't carry a Go.
   if (does === "go" && (d.sha !== d.head || (card && card.sha !== d.head))) return { why: "stale" };
   if (!l.people.has(me.toLowerCase())) return { why: "role" };
-  if (does !== "go") return d.note.trim() ? null : { why: "note" };
+  // An author has to hear why. Nobody has to write that to themselves.
+  if (does !== "go") return d.note.trim() || same(p.author?.login, me) ? null : { why: "note" };
   // What isn't shown could be the label hold, or a person who said no. A take-back has rules of its own, and a mark never counts for one.
-  if (!l.main.includes(d.main)) return { why: "card" };
+  if (!l.main.includes(d.main)) return { why: "old" };
   if (!files || !p.author || [p.tags, p.said, p.judged].some((x) => x.nodes.length !== x.totalCount) || (commitOf(p)?.statusCheckRollup?.contexts.totalCount ?? 0) > 100 || p.body?.startsWith("<!-- take-back ") || p.headRefName.startsWith("take-back/")) return { why: "look" };
-  if (!mayClear(l.people, me, p.author.login, files)) return { why: "role" };
+  if (!mayClear(l.people, me, p.author.login, files, l.places)) return { why: "role" };
   if (files.some((f) => f.startsWith(".github/"))) return { why: "github" };
   const read = since(d.read, now), stands = standing(p, false, new Date(read));
   if (p.isDraft) return { why: "draft" };
   if (p.tags.nodes.some((t) => t.name === "hold")) return { why: "hold" };
-  if (p.mergeable === "CONFLICTING") return { why: "conflicts" };
   if (REQUIRED.some((name) => stands.checks.find((c) => c.name === name)?.result !== "pass")) return { why: "checks" };
   if (stands.claude === "fail") return { why: "claude" };
   if (stands.claude !== "pass" && !unsure(p)) return { why: "waiting" };
@@ -146,9 +152,9 @@ export function whyNot(d: Said, p: Pull | undefined, l: Pick<Look, "main" | "peo
 
 /** Sends a batch, and calls `tell` once for each decision as soon as it is known what became of it. Sending the same again writes only what is missing. */
 export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void): Promise<void> {
-  const { me, wait = pause, now = Date.now } = tools, began = now(), told = new Set<number>(), lasting = new Set<number>(), known = new Map<string, Promise<string[] | null>>(), as = { me, id: tools.id, now: began };
+  const { me, wait = pause, now = Date.now } = tools, began = now(), told = new Set<number>(), lasting = new Set<number>(), clash = new Set<number>(), known = new Map<string, Promise<string[] | null>>(), as = { me, id: tools.id, now: began };
   /** `lasting` holds the Goes that this person's own mark from before still lets land, so that none of them is told as refused. */
-  const say = (number: number, a: No | Done) => { if (!told.has(number)) { told.add(number); tell({ number, ...("why" in a && UNASKED.includes(a.why) && lasting.has(number) ? { why: "still" } as const : a) }); } };
+  const say = (number: number, a: No | Done) => { if (!told.has(number)) { told.add(number); tell({ number, ...("why" in a && UNASKED.includes(a.why) && lasting.has(number) ? { why: "still" } as const : "ok" in a && ["ready", "train"].includes(a.ok) && clash.has(number) ? { ...a, conflicts: true } as const : a) }); } };
   const left = (some: Said[]) => some.filter((d) => !told.has(d.number)), isGo = (d: Said) => doesOf(d.choice) === "go";
   /** Every path that it changes, also the old name of a renamed file, or null when GitHub doesn't list them all. One version's files never change. */
   const files = (p: Pull) => {
@@ -162,19 +168,18 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void):
     if (!known.has(key)) known.set(key, read().catch((e: Error) => { console.warn(`/api/decide: the files of #${p.number}: ${e.message}`); return null; }));
     return known.get(key)!;
   };
-  const cleared = async (p: Pull, l: Look) => clearedBy(markOf(p), { number: p.number, author: p.author?.login, files: await files(p) }, l.people);
+  const cleared = async (p: Pull, l: Look) => clearedBy(markOf(p), { number: p.number, author: p.author?.login, files: await files(p) }, l.people, l.places);
   /** Whether a mark is there that a train still takes, so that this Go adds nothing: nobody spoke since, and it is from the same main or a newer one. */
   const stands = async (d: Said, p: Pull, l: Look) => { const c = await cleared(p, l), at = c ? l.main.findIndex((sha) => sha.startsWith(c.read)) : -1; return at >= 0 && at <= l.main.indexOf(d.main) && !objection({ author: p.author!.login, comments: p.said.nodes, reviews: p.judged.nodes }, c!); };
   /** Whether this person's Go from before is still on this commit and a train takes it, whatever stands in the way of a new one. */
   const lands = async (d: Said, p: Pull, l: Look) => { const c = p.headRefOid === d.sha ? await cleared(p, l) : null; return !!c && same(c.login, me) && !objection({ author: p.author?.login, comments: p.said.nodes, reviews: p.judged.nodes }, c); };
   /** Looks at these, and tells those that can't be sent any more. With `heads` from a moment ago it is only a quick look. */
   const see = async (some: Said[], heads?: Look["heads"]) => {
-    const read = async () => { const l = await look(some.map((d) => d.number), heads === undefined && some.some(isGo), tools); return heads === undefined ? l : { ...l, heads }; }, unknown = (l: Look) => some.some((d) => { const p = l.pulls.get(d.number); return isGo(d) && p?.state === "OPEN" && p.mergeable === "UNKNOWN"; });
-    let l = await read();
-    // Each time main moves, GitHub works out the conflicts again and doesn't know them for a moment. A Go counts when it still doesn't, because the train asks git itself.
-    for (let n = 0; n < 3 && heads === undefined && unknown(l); n++) { await wait(1500); l = await read(); }
+    const all = await look(some.map((d) => d.number), heads === undefined && some.some(isGo), tools), l = heads === undefined ? all : { ...all, heads };
     for (const d of some) {
       const p = l.pulls.get(d.number), no = whyNot(d, p, l, p && isGo(d) ? await files(p) : null, as);
+      // A conflict never stops a Go. The train joins what it can, and the page says so of the others.
+      if (p?.mergeable === "CONFLICTING") clash.add(d.number); else clash.delete(d.number);
       if (isGo(d) && p) { if (await lands(d, p, l)) lasting.add(d.number); else lasting.delete(d.number); }
       if (no) say(d.number, no);
     }
@@ -224,11 +229,11 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void):
       if (doesOf(d.choice) === "not yet") {
         // GitHub lets nobody ask themselves for changes, so on one's own it is a comment.
         const asks = p.judged.nodes.find((r) => same(r.author?.login, me) && r.state === "CHANGES_REQUESTED" && !r.lastEditedAt && r.commit?.oid === p.headRefOid && alike(r.body, words));
-        const { url } = own ? await comment(d, p, words) : asks ?? await send(d, "POST", `pulls/${p.number}/reviews`, { commit_id: p.headRefOid, event: "REQUEST_CHANGES", body: words }) ?? {}, m = markOf(p);
+        const { url } = own ? words ? await comment(d, p, words) : { url: pullUrl(d.number) } : asks ?? await send(d, "POST", `pulls/${p.number}/reviews`, { commit_id: p.headRefOid, event: "REQUEST_CHANGES", body: words }) ?? {}, m = markOf(p);
         // The mark keeps this very commit off every train, also a small change of one's own, and tells the queue that it waits for its author. The next commit has none.
         if (url && ((m?.state === "PENDING" && same(m.creator?.login, me)) || await send(d, ...marking(d, p.headRefOid, "pending", laterWords(d.number, me))))) say(d.number, { ok: "author", url });
       } else {
-        const { url } = await comment(d, p, words);
+        const { url } = words ? await comment(d, p, words) : { url: pullUrl(d.number) };
         if (url && await again(d) && await send(d, "PATCH", `pulls/${p.number}`, { state: "closed" })) say(d.number, { ok: "closed", url });
       }
     });

@@ -22,12 +22,12 @@ export function handedOver(folder, number, sha, train = false) {
 const SECRET = /TOKEN|SECRET|PASS|CREDENTIAL|KEY|AUTH|COOKIE|SESSION|IPC_HANDLE|^GIT_CONFIG|^(GH|GITHUB|NPM_CONFIG|AWS|AZURE|GCP|GOOGLE|OPENAI|ANTHROPIC|EXA|CLOUDFLARE|CF|VERCEL|POSTHOG|SENTRY|DOCKER|HF)_/i;
 /** The settings of this computer without those, for code from a pull request. What git and gh keep in files, such as gh's own login, that code can still read. */
 export const bare = (env = process.env) => Object.fromEntries(Object.entries(env).filter(([k]) => !SECRET.test(k)));
-/** Runs a program without a shell. `out` is everything it printed, and `said` only its answer, without hints and warnings. After `timeout` milliseconds it is stopped. With `bare` it gets none of the keys and logins in the settings, for code from a pull request. `input` is what it reads.
+/** Runs a program without a shell. `out` is everything it printed, and `said` only its answer, without hints and warnings. After `timeout` milliseconds it is stopped. With `bare` it gets none of the keys and logins in the settings, for code from a pull request. `input` is what it reads. With `whole`, spaces and lines at the ends of `said` stay.
  *  @param {string} command
  *  @param {string[]} args
- *  @param {{ cwd?: string, env?: Record<string, string>, timeout?: number, bare?: boolean, input?: string }} [options]
+ *  @param {{ cwd?: string, env?: Record<string, string>, timeout?: number, bare?: boolean, input?: string, whole?: boolean }} [options]
  *  @returns {Promise<any>} */
-export const run = (command, args, { cwd, env, timeout, bare: strip, input } = {}) => new Promise((done) => {
+export const run = (command, args, { cwd, env, timeout, bare: strip, input, whole } = {}) => new Promise((done) => {
   const p = spawn(command, args, { cwd, env: { ...(strip ? bare() : process.env), ...env }, stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"], timeout });
   let out = "", said = "";
   for (const s of [p.stdout, p.stderr]) s.setEncoding("utf8"); // Otherwise a letter that arrives in two halves is lost.
@@ -36,7 +36,7 @@ export const run = (command, args, { cwd, env, timeout, bare: strip, input } = {
   // A program that stops early closes its end. Its own answer says why.
   if (input !== undefined) { p.stdin.on("error", () => {}); p.stdin.end(input); }
   p.on("error", (e) => done({ ok: false, out: e.message, said: "" }));
-  p.on("close", (code) => done({ ok: code === 0, code, out: out.trim(), said: said.trim() }));
+  p.on("close", (code) => done({ ok: code === 0, code, out: out.trim(), said: whole ? said : said.trim() }));
 });
 /** How long the speed test of one place may take. It usually takes under a minute, and a few minutes without a graphics card. */
 export const SPEED = 10 * 60_000;

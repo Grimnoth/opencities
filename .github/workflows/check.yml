@@ -18,10 +18,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2 # Main and the pull request, to see what it changes
+          sparse-checkout: ${{ github.event_name == 'pull_request' && fromJSON('"site/scripts\npackages/opencities/src"') || '' }} # The next step downloads the places that it needs. All of them together are over 4 GB
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+      - name: Download the places that it changes
+        if: github.event_name == 'pull_request'
+        run: node site/scripts/lean.mjs places HEAD^1 HEAD
       - run: npm ci
       - run: npm run check
         env:
@@ -59,16 +63,22 @@ jobs:
         run: node site/scripts/only-text.mjs HEAD^1 HEAD
       - uses: actions/checkout@v4
         if: steps.only.outputs.text != 'true'
+        with:
+          fetch-depth: 2
+          sparse-checkout: ${{ github.event_name == 'pull_request' && fromJSON('"site/scripts\npackages/opencities/src"') || '' }}
       - uses: actions/setup-node@v4
         if: steps.only.outputs.text != 'true'
         with:
           node-version: 26 # The same as on Vercel, so the places that it made can be used here
           cache: npm
+      - name: Download the places that it changes, and one of each kind
+        if: github.event_name == 'pull_request' && steps.only.outputs.text != 'true'
+        run: node site/scripts/lean.mjs build HEAD^1 HEAD
       - run: npm ci
         if: steps.only.outputs.text != 'true'
       - run: npm run build
         if: steps.only.outputs.text != 'true'
-        env: # A pull request makes only the places that it changes, and reads the others as Vercel made them. Main makes every place, so nothing hides behind a saved one
+        env: # A pull request makes only the places that it changes and a few of each kind, and reads those that Vercel made already. The merge train makes every place before it merges, and so does main
           MAPS_URL: ${{ github.event_name == 'pull_request' && 'https://maps.opencities.dev' || '' }}
       - run: npm run typecheck -w site
         if: steps.only.outputs.text != 'true'

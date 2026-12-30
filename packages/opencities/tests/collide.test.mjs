@@ -5,18 +5,21 @@ import { streetNear } from "../src/engine/explore/street-near.ts";
 import { pavedOn, worldOf } from "../src/engine/explore/collide.ts";
 import { driveOf } from "../src/engine/explore/drive.ts";
 import { solidsOf } from "../src/engine/pick.ts";
+import { siteModel } from "../src/builder/site-model.mjs";
 
 /** A 20 meter square building with its middle at 0, 0. Outlines are east and north. */
 const box = (low, high, r = 10) => ({ id: "w1", low, high, ring: [[-r, -r], [r, -r], [r, r], [-r, r]].map(([x, y]) => ({ x, y })), box: { min: { x: -r, y: low, z: -r }, max: { x: r, y: high, z: r } } });
 
-const yard = (ground, site = [[-45, 0], [45, 0], [45, -40], [-45, -40]]) => {
-  const walls = solidsOf({ buildings: [], models: [{ id: "w1", open: true, site }] }, ground, true);
+/** Only the fence of a building site, or with `whole` its dirt too. */
+const yard = (ground, site = [[-45, 0], [45, 0], [45, -40], [-45, -40]], whole = false) => {
+  const model = whole ? siteModel("w1", site, ground) : { id: "w1", open: true, site, corners: [], faces: [] };
+  const walls = solidsOf({ buildings: [], models: [model] }, ground, true);
   return worldOf(walls, ground, [], (_, x, z) => ground(x, z));
 };
 
 test("walkers, runners, bikes and cars cross the fence only at the gate, from either side", () => {
-  for (const ground of [() => 0, (x, z) => 10 + x * 0.15 + z * 0.1]) {
-    const world = yard(ground);
+  for (const ground of [() => 0, (x, z) => 10 + x * 0.15 + z * 0.1]) for (const whole of [false, true]) {
+    const world = yard(ground, undefined, whole);
     for (const dir of [-1, 1]) for (const mode of ["walk", "run", "bike", "car"]) {
       const go = (x, angle) => {
         const p = { x, z: -4 * dir, y: ground(x, -4 * dir) }, heading = (dir < 0 ? Math.PI : 0) + angle;

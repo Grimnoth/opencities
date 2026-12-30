@@ -4,6 +4,7 @@ import { KINDS, type Kind } from "../fleet-kinds.ts";
 import type { VehicleSpot } from "../lanes.ts";
 import type { buildLight } from "../light.ts";
 import { fog } from "../shaders.ts";
+import { darkens, tunneled } from "../tunnel-light.ts";
 
 type Light = ReturnType<typeof buildLight>["uniforms"];
 type Piece = [start: number, count: number];
@@ -48,11 +49,18 @@ const colors = /* glsl */ `
   const vec3 HEADLIGHT = vec3(1.0, 0.94, 0.80), TAILLIGHT = vec3(1.0, 0.036, 0.012);`;
 
 const fragment = /* glsl */ `
+  #define OWN_LIGHT
   ${fog} ${colors}
   uniform vec3 uSky; uniform float uHalf, uStorm; uniform vec4 uLamps;
   varying vec3 vColor, vOut, vRay, vAt; varying float vPart, vBrake, vDist, vOpen;
   void main() {
-    vec3 n = normalize(vOut);
+    vec3 n = normalize(vOut), at = cameraPosition + vRay;
+    // In a tunnel the lamps are on at any hour, and what is around is dark.
+    float night = uNight, within = 1.0;
+    #ifdef TUNNELED
+    vec4 inside = tunnelAt(at, n);
+    within = inside.a; night = max(night, 1.0 - within);
+    #endif
     float sun = max(dot(n, uSun), 0.0) * (1.0 - uStorm * 0.75), part = floor(vPart + 0.5);
     // Creases and wheel arches are darker, as measured when the shapes were made.
     vec3 light = (uShade * (0.68 + 0.12 * n.y) + uBeam * 0.45 * sun) * vOpen;
@@ -65,35 +73,41 @@ const fragment = /* glsl */ `
     else if (part == 3.0) { c = vec3(0.52, 0.53, 0.55); gloss = 0.16; rise = 0.35; spark = 0.4; }
     else if (part == 4.0) { c = vec3(0.80, 0.81, 0.77); gloss = 0.0; }
     else if (part == 6.0) { c = vec3(0.34, 0.35, 0.37); gloss = 0.45; rise = 0.4; spark = 0.6; }
-    else if (part == 7.0) { c = vec3(0.78, 0.80, 0.83); gloss = 0.10; rise = 0.5; spark = 1.0; lit = HEADLIGHT * front * (0.08 + uNight * (0.75 + 0.75 * facing)); }
-    else if (part == 8.0) { c = vec3(0.30, 0.007, 0.009); gloss = 0.06; rise = 0.5; spark = 1.0; lit = TAILLIGHT * (0.03 + (0.43 * uNight + 0.85 * vBrake) * (0.65 + 0.35 * facing)); }
+    else if (part == 7.0) { c = vec3(0.78, 0.80, 0.83); gloss = 0.10; rise = 0.5; spark = 1.0; lit = HEADLIGHT * front * (0.08 + night * (0.75 + 0.75 * facing)); }
+    else if (part == 8.0) { c = vec3(0.30, 0.007, 0.009); gloss = 0.06; rise = 0.5; spark = 1.0; lit = TAILLIGHT * (0.03 + (0.43 * night + 0.85 * vBrake) * (0.65 + 0.35 * facing)); }
     else if (part == 9.0) { c = vec3(0.62, 0.19, 0.02); gloss = 0.06; rise = 0.5; spark = 1.0; }
     else if (part == 10.0) { c = vec3(0.045, 0.048, 0.054); gloss = 0.08; rise = 0.5; spark = 1.0; }
     // Door lines fade into the paint before they are too thin to draw.
     else if (part == 11.0) { float thin = smoothstep(5.0, 17.0, away); c = mix(vec3(0.006), vColor, thin); gloss = 0.075 * thin; rise = 0.5 * thin; spark = thin; }
-    c *= light;
+    #ifdef TUNNELED
+    vec3 lamps = inside.rgb;
+    light = light * within + lamps;
+    #else
+    vec3 lamps = vec3(0.0);
+    #endif
+    c *= light + spilledOn(at, n, vAt.y) * within;
     vec3 ray = vRay / max(away, 0.001), r = reflect(ray, n);
     // The same gray as the sky itself in rain.
     vec3 sky = mix(uHorizon, mix(uMid, uHorizon * 0.88, uStorm), smoothstep(0.0, 0.34, r.y));
     sky = mix(sky, mix(uSky, uHorizon * 0.68, uStorm), smoothstep(0.34, 0.94, r.y));
     vec3 street = vec3(0.20, 0.19, 0.18) * uGround;
-    vec3 reflection = mix(street, sky, smoothstep(-0.12, 0.16, r.y)) * mix(0.35, 1.0, vOpen);
+    vec3 reflection = (mix(street, sky, smoothstep(-0.12, 0.16, r.y)) * within + lamps * 0.35) * mix(0.35, 1.0, vOpen);
     c = mix(c, reflection, gloss + rise * pow(1.0 - clamp(-dot(ray, n), 0.0, 1.0), 4.0));
-    c += uBeam * spark * vOpen * 0.55 * pow(max(dot(r, uSun), 0.0), 250.0) * (1.0 - uStorm);
+    c += uBeam * spark * vOpen * 0.55 * pow(max(dot(r, uSun), 0.0), 250.0) * (1.0 - uStorm) * within;
     // From far away a lamp is smaller than a pixel, so let it spread.
     vec2 aside = vec2(abs(vAt.x), vAt.y) - mix(uLamps.zw, uLamps.xy, front), offset = aside / vec2(0.20, 0.13);
     float end = step(uHalf - 0.85, abs(vAt.z)), spot = (1.0 - smoothstep(0.18, 1.0, dot(offset, offset))) * end;
-    vec3 glow = front > 0.5 ? HEADLIGHT * (0.08 + 1.3 * uNight) : TAILLIGHT * (0.05 + 0.43 * uNight + 0.85 * vBrake);
+    vec3 glow = front > 0.5 ? HEADLIGHT * (0.08 + 1.3 * night) : TAILLIGHT * (0.05 + 0.43 * night + 0.85 * vBrake);
     // After dark a lamp also lights the glass and the paint around it.
-    c += (front > 0.5 ? HEADLIGHT * 0.20 : TAILLIGHT * (0.10 + 0.14 * vBrake)) * uNight * exp(-dot(aside, aside) / 0.035) * end;
+    c += (front > 0.5 ? HEADLIGHT * 0.20 : TAILLIGHT * (0.10 + 0.14 * vBrake)) * night * exp(-dot(aside, aside) / 0.035) * end;
     c += mix(lit, glow * spot, smoothstep(42.0, 78.0, away));
-    gl_FragColor = vec4(haze(c, vDist, cameraPosition + vRay), 1.0);
+    gl_FragColor = vec4(haze(c, vDist, at), 1.0);
   }`;
 
 function shadowOf(light: Light, far: THREE.IUniform<number>, count: number) {
   const plane = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
   const material = new THREE.ShaderMaterial({
-    uniforms: { ...light, uFar: far }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20,
+    defines: darkens(light), uniforms: { ...light, uFar: far }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20,
     vertexShader: /* glsl */ `
       varying vec2 vAt; varying float vDist;
       void main() {
@@ -127,15 +141,19 @@ function glowOf(light: Light, far: THREE.IUniform<number>, storm: THREE.IUniform
   g.setAttribute("corner", new THREE.Float32BufferAttribute(corners, 4));
   for (const name of ["head", "tail"]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(THREE.DynamicDrawUsage));
   const material = new THREE.ShaderMaterial({
-    uniforms: { ...light, uFar: far, uStorm: storm, uEnd: { value: end } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    defines: darkens(light), uniforms: { ...light, uFar: far, uStorm: storm, uEnd: { value: end } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
-      ${colors}
+      ${colors} ${tunneled}
       attribute vec4 corner, head, tail;
       uniform float uNight, uEnd, uFar, uStorm;
       varying vec2 vAt; varying vec3 vGlow; varying float vMist;
       void main() {
         vec4 lamp = mix(head, tail, corner.w);
         vec4 world = modelMatrix * instanceMatrix * vec4(lamp.x * corner.z, lamp.yz, 1.0);
+        float night = uNight;
+        #ifdef TUNNELED
+        night = max(night, 1.0 - daylight(world.xyz));
+        #endif
         vec3 ahead = normalize((modelMatrix * instanceMatrix * vec4(0.0, 0.0, 1.0 - 2.0 * corner.w, 0.0)).xyz), ray = cameraPosition - world.xyz;
         float away = max(length(ray), 0.001), facing = dot(ahead, ray / away), beam = pow(max(facing, 0.0), 6.0);
         float size = corner.w < 0.5 ? 0.34 + 0.56 * beam : 0.34 + 0.14 * lamp.w;
@@ -144,7 +162,7 @@ function glowOf(light: Light, far: THREE.IUniform<number>, storm: THREE.IUniform
         // Scatter only headlights, more through longer and less clear air.
         vMist = corner.w < 0.5 ? clamp(uStorm, 0.0, 1.0) * smoothstep(0.0, 120.0, away) * (0.4 + 0.6 * clamp(1200.0 / max(uFar, 1.0), 0.0, 1.0)) : 0.0;
         size *= 1.0 + 0.8 * vMist;
-        float much = smoothstep(-0.05, 0.45, facing) * uNight * (1.0 - smoothstep(uEnd * 0.8, uEnd, away)) * (1.0 - smoothstep(uFar * 0.32, uFar * 1.25, away));
+        float much = smoothstep(-0.05, 0.45, facing) * night * (1.0 - smoothstep(uEnd * 0.8, uEnd, away)) * (1.0 - smoothstep(uFar * 0.32, uFar * 1.25, away));
         vGlow = much * (corner.w < 0.5 ? HEADLIGHT * (0.42 + 0.58 * beam) : TAILLIGHT * (0.34 + 0.4 * lamp.w));
         // In front of the bodywork that the lamp sits in.
         world.xyz += ray / away * min(0.35, away * 0.3);
@@ -168,21 +186,27 @@ function glowOf(light: Light, far: THREE.IUniform<number>, storm: THREE.IUniform
 function beamOf(light: Light, far: THREE.IUniform<number>, count: number) {
   const plane = new THREE.PlaneGeometry(9, 17).rotateX(-Math.PI / 2).translate(0, 0, 8.7);
   const material = new THREE.ShaderMaterial({
-    uniforms: { ...light, uFar: far }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -40, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
+    defines: darkens(light), uniforms: { ...light, uFar: far }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -40, blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
     vertexShader: /* glsl */ `
-      varying vec2 vAt; varying float vDist;
+      varying vec2 vAt; varying float vDist, vNight;
+      uniform float uNight;
+      ${tunneled}
       void main() {
         vec4 mv = modelViewMatrix * instanceMatrix * vec4(position, 1.0);
+        vNight = uNight;
+        #ifdef TUNNELED
+        vNight = max(uNight, 1.0 - daylight((modelMatrix * instanceMatrix * vec4(position, 1.0)).xyz));
+        #endif
         vAt = position.xz; vDist = -mv.z; gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */ `
       ${fog} ${colors}
-      varying vec2 vAt; varying float vDist;
+      varying vec2 vAt; varying float vDist, vNight;
       float beam(float x) { float w = 0.4 + vAt.y * 0.16, dx = (vAt.x - x) / w; return exp(-dx * dx) / (0.7 + w); }
       void main() {
         float much = smoothstep(0.1, 2.2, vAt.y) * exp(-vAt.y / 6.5) * (1.0 - smoothstep(11.0, 17.0, vAt.y)) * (1.0 - smoothstep(3.4, 4.5, abs(vAt.x)));
         much *= (1.0 - smoothstep(95.0, 120.0, vDist)) * (1.0 - smoothstep(uFar * 0.32, uFar * 1.25, vDist));
-        gl_FragColor = vec4(HEADLIGHT, uNight * 0.35 * much * (beam(-0.62) + beam(0.62)));
+        gl_FragColor = vec4(HEADLIGHT, vNight * 0.35 * much * (beam(-0.62) + beam(0.62)));
       }`,
   });
   return batch(plane, material, count, 7);
@@ -274,7 +298,7 @@ async function borrow(url: string) {
 const FINE = 8;
 
 /** Trade the plain cars for models only while someone roams. */
-export async function vehiclesOf(scene: THREE.Scene, traffic: THREE.InstancedMesh, cars: readonly VehicleSpot[], light: Light, far: THREE.IUniform<number>, storm: THREE.IUniform<number>, small: boolean, url: string) {
+export async function vehiclesOf(scene: THREE.Scene, traffic: THREE.InstancedMesh, cars: readonly VehicleSpot[], light: Light, far: THREE.IUniform<number>, storm: THREE.IUniform<number>, small: boolean, url: string, /** How much daylight reaches a spot. */ covered: (x: number, y: number, z: number) => number = () => 1) {
   const count = cars.length;
   if (!count) return { show() {}, dispose() {} };
   const file = await borrow(url);
@@ -312,7 +336,7 @@ export async function vehiclesOf(scene: THREE.Scene, traffic: THREE.InstancedMes
       const { half, lamps, shapes } = file.models.get(body)!;
       const uniforms = { ...light, uFar: far, uStorm: storm, uLamps: { value: lamps }, uHalf: { value: half }, uSize: { value: new THREE.Vector3(across, along, along) } };
       // The mark keeps the shadows of trees and buildings off the cars. On hills those shadows hang half a meter above the road.
-      const material = new THREE.ShaderMaterial({ uniforms, vertexShader: vertex, fragmentShader: fragment, stencilWrite: true, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp });
+      const material = new THREE.ShaderMaterial({ defines: darkens(light), uniforms, vertexShader: vertex, fragmentShader: fragment, stencilWrite: true, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp });
       materials.push(material);
       for (let level = 0; level < 3; level++) {
         const base = shapes[level], g = new THREE.BufferGeometry().setIndex(base.index);
@@ -348,7 +372,7 @@ export async function vehiclesOf(scene: THREE.Scene, traffic: THREE.InstancedMes
     }
     for (let i = 0; i < meshes.length; i++) meshes[i].count = 0;
     if (around === undefined) frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-    const eye = camera.position, night = light.uNight.value > 0.01;
+    const eye = camera.position, night = light.uNight.value > 0.01, tunneled = light.uTubes.value > 0;
     let fine = 0;
     shown = 0;
     for (let i = 0; i < traffic.count; i++) {
@@ -384,7 +408,7 @@ export async function vehiclesOf(scene: THREE.Scene, traffic: THREE.InstancedMes
       const m = meshes[kind * 3 + levels[i]], slot = m.count++;
       m.setMatrixAt(slot, matrix); m.setColorAt(slot, paintOf(kind, car.seed));
       m.geometry.attributes.drive.setXYZ(slot, Math.cos(spin), Math.sin(spin), car.brake);
-      if (night) {
+      if (night || (tunneled && covered(x, y, z) < 0.98)) {
         const [hx, hy, hz, tx, ty, tz] = lamps[kind], k = glow.count++;
         glow.setMatrixAt(k, matrix);
         glow.geometry.attributes.head.setXYZW(k, hx, hy, hz, 0); glow.geometry.attributes.tail.setXYZW(k, tx, ty, tz, car.brake);

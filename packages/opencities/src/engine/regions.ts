@@ -188,5 +188,5 @@ export function neighborsOf(areas: Region[], id: string) {
   const here = areas.find((a) => a.id === id);
   if (!here) return [];
   const near = areas.filter((a) => a !== here && touch(here, a)), joined = near.filter((a) => a.link).flatMap((l) => areas.filter((a) => a !== here && touch(l, a)));
-  return [...new Set([...near, ...joined])].filter((a) => !a.link);
+  return [...new Set([...near, ...joined])].filter((a) => !a.link && a.id !== here.part);
 }

@@ -4,6 +4,7 @@
 //   DESKTOP=1 node site/scripts/speed.mjs fr/paris      as this computer
 //   FIRST=1 node site/scripts/speed.mjs fr/paris        as someone's first visit, when the graphics chip knows none of the shaders yet
 //   TOUR=1 node site/scripts/speed.mjs fr/paris        with a pin on each landmark, as the site itself has them
+//   WALK=1 node site/scripts/speed.mjs fr/paris        only how long the page freezes when someone starts to walk 1.5 seconds after it opened. Goes together with FIRST=1 and DESKTOP=1, and needs avatars/a.glb and avatars/clips/{idle,run,jump}.glb from the site in site/public
 //   SIZES=out.json node site/scripts/speed.mjs fr/paris  writes only the numbers to a file, on a computer without a graphics card. sizes.mjs uses it
 // One page at a time, so the numbers are fair. Compare two versions on the same computer, never two computers.
 import { existsSync, readdirSync, statSync, writeFileSync } from "node:fs";
@@ -63,6 +64,23 @@ for (const place of process.argv.slice(2)) {
     await new Promise((done, fail) => mountCity("#city", { place, base: "/places", onReady: (c) => { m.city = c; done(); if (tour) c.tour(c.place.landmarks ?? []); }, onError: fail }));
     m.ready = performance.now() - m.from;
   }, [place, Boolean(process.env.TOUR)]);
+  if (process.env.WALK) {
+    const r = await page.evaluate(async () => {
+      const m = window.measured, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      await wait(1500);
+      const from = performance.now(), walker = await m.city.explore("/avatars", "a"), until = performance.now();
+      if (!walker) throw new Error("Nobody started to walk");
+      // The first picture on foot may still freeze the page, so the walk is only there after it.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r))));
+      const seen = performance.now() - from;
+      await wait(4000);
+      const stops = m.tasks.filter(([at, long]) => at + long > from).map(([, long]) => long);
+      return { seen, until: until - from, longest: Math.max(0, ...stops), over: stops.reduce((sum, long) => sum + Math.max(0, long - 50), 0) };
+    });
+    rows.push({ place, "walking after ms": Math.round(r.until), "first picture on foot after ms": Math.round(r.seen), "longest freeze ms": Math.round(r.longest), "all freezes over 50 ms": Math.round(r.over) });
+    await context.close();
+    continue;
+  }
   const opening = bytes;
   const r = await page.evaluate(async () => {
     const chipOf = (gl) => gl?.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) ?? "unknown";
@@ -90,7 +108,7 @@ console.table(rows);
 // A time means nothing without the computer it was measured on. site/src/data/timings.json keeps this in `machines`.
 console.log(`Measured on ${about}`);
 if (process.env.SIZES) { writeFileSync(process.env.SIZES, JSON.stringify(rows)); process.exit(); }
-if (!desktop && !process.env.SLOW) for (const r of rows) {
+if (!desktop && !process.env.SLOW && !process.env.WALK) for (const r of rows) {
   const over = Object.entries(MOST).filter(([k, most]) => r[k] > most);
   console.log(over.length ? `✗ ${r.place} is over the limit: ${over.map(([k, most]) => `${k} ${r[k]}, at most ${most}`).join("; ")}` : `✓ ${r.place} is within every limit`);
   if (over.length) process.exitCode = 1;

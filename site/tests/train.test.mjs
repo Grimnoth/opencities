@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { everChanged, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink, stillRead } from "../scripts/train.mjs";
+import { bothAdded, everChanged, joinOf, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink, stillRead } from "../scripts/train.mjs";
 import { joinMain } from "../scripts/auto-merge.mjs";
 import { byMain, land, mainSays, ours, stands, whileRed } from "../scripts/run-train.mjs";
 import { bodyOf, standing, undo } from "../scripts/take-back.mjs";
@@ -23,7 +23,7 @@ async function repo(work) {
     git(root, "init", "-q", "--bare", "-b", "main", far); git(root, "init", "-q", "-b", "main", make); git(make, "remote", "add", "origin", far);
     const commit = (files) => { for (const [f, text] of Object.entries(files)) { mkdirSync(dirname(join(make, f)), { recursive: true }); writeFileSync(join(make, f), text); } git(make, "add", "."); git(make, "commit", "-qm", "x"); return git(make, "rev-parse", "HEAD"); };
     const base = commit({ a: "1\n" }); git(make, "push", "-q", "origin", "main"); git(root, "clone", "-q", far, here);
-    const pull = (number, files) => { git(make, "checkout", "-q", "--detach", base); const sha = commit(files); git(make, "push", "-qf", "origin", `${sha}:refs/pull/${number}/head`); return { number, sha, title: `Add ${number}`, from: `ann/b${number}` }; };
+    const pull = (number, files, on = base) => { git(make, "checkout", "-q", "--detach", on); const sha = commit(files); git(make, "push", "-qf", "origin", `${sha}:refs/pull/${number}/head`); return { number, sha, title: `Add ${number}`, from: `ann/b${number}` }; };
     const onMain = (files) => { git(make, "checkout", "-q", "main"); const sha = commit(files); git(make, "push", "-q", "origin", "main"); git(here, "fetch", "-q", "origin", "main"); return sha; };
     await work({ far, here, make, base, pull, onMain });
   } finally { rmSync(root, { recursive: true, force: true }); }
@@ -81,7 +81,7 @@ test("what a person read still counts when main changed nothing in it, or only o
   // Two cleared ones with lines of their own in a guide share a train, and two that change the same code don't.
   const car = (number, files) => { const sha = put(start, files); return { number, sha, title: "x", from: "ann/b", cleared: true }; };
   const { train, out } = await joinCars(here, { base: start, at, cars: [car(1, { "BUILDING.md": lines("one"), "code.mjs": lines("one") }), car(2, { "BUILDING.md": tail(lines(), "two") }), car(3, { "BUILDING.md": tail(lines(), "three") }), car(4, { "code.mjs": tail(lines(), "four") })] });
-  assert.deepEqual(train.cars.map((c) => c.number), [1, 2]); assert.match(out.get(3), /cleanly/); assert.match(out.get(4), /#1 in this train also changes code\.mjs/);
+  assert.deepEqual(train.cars.map((c) => c.number), [1, 2]); assert.match(out.get(3), /#1 in this train also changes BUILDING\.md/); assert.match(out.get(4), /#1 in this train also changes code\.mjs/);
 }));
 test("a cleared pull request may link our own skill where Claude Code looks for it, and nothing else", () => repo(async ({ here, make, base }) => {
   const link = (number, path, to, cleared = true) => { git(make, "checkout", "-q", "--detach", base); mkdirSync(dirname(join(make, path)), { recursive: true }); symlinkSync(to, join(make, path)); git(make, "add", "-A"); git(make, "commit", "-qm", "x"); const sha = git(make, "rev-parse", "HEAD"); git(make, "push", "-qf", "origin", `${sha}:refs/pull/${number}/head`); return { number, sha, title: "x", from: "ann/b", ...(cleared ? { cleared } : { files: [path] }) }; };
@@ -677,4 +677,36 @@ test("a take-back goes only while the failed run that it mends stands as it was,
   assert.match(await byMain(".", [plain, back], "success"), /pass now.*, and #10 would take/);
   assert.equal(await byMain(".", [plain], "success"), null);
   assert.match(await byMain(".", [plain], undefined), /no answer yet/);
+});
+
+test("two lists that each gained their own lines are joined with both, only for one that a person cleared", () => repo(async ({ here, make, pull, onMain }) => {
+  const list = (...more) => `import { A } from "./a.mjs";\n${more.map((m) => `import { ${m} } from "./${m.toLowerCase()}.mjs";\n`).join("")}\nexport const ALL = {\n  a: A,\n${more.map((m) => `  // Only around ${m}.\n  ${m.toLowerCase()}: ${m},\n`).join("")}};\n`;
+  const start = onMain({ "list.mjs": list(), "data.json": "[\n  1\n]\n" }), from = (number, files) => pull(number, files, start);
+  const cars = [from(1, { "list.mjs": list("Brussels") }), from(2, { "list.mjs": list("Florence") }), from(3, { "list.mjs": list().replace("a: A", "a: B") }), from(4, { "list.mjs": Buffer.from(list("Málaga"), "latin1") })].map((c) => ({ ...c, cleared: true }));
+  const main = onMain({ "list.mjs": list("Berlin") }), join1 = async (car) => joinCars(here, { base: main, cars: [car], at });
+  assert.equal((await fetchCars(here, cars)).size, 0);
+  const { train, changed } = await join1(cars[0]), joined = git(here, "show", `${train.tip}:list.mjs`);
+  assert.equal(`${joined}\n`, list("Berlin", "Brussels"));
+  assert.deepEqual([changed.get(1).map((c) => c.path), train.cars[0].both, (await joinsAs(here, main, 1)).changed.map((c) => c.path)], [["list.mjs"], true, ["list.mjs"]]);
+  // The next job builds the very same train from what this one wrote down.
+  await confirm(here, readTrain(JSON.stringify(train)));
+  assert.match((await join1({ ...cars[0], cleared: undefined })).out.get(1), /cleanly/, "nobody cleared it");
+  assert.match((await join1(cars[2])).out.get(3), /cleanly/, "an edited line is left to a person");
+  assert.match((await join1(cars[3])).out.get(4), /cleanly/, "letters that aren't UTF-8 would be lost");
+  assert.equal((await land(here, train, { go: true, why: async () => null, stops: async () => null, last: async () => null })).size, 1);
+}));
+test("a join whose program failed or was stopped halfway never counts, and never empties a file", () => {
+  assert.equal(joinOf({ code: 0, said: "a\nb\n" }), "a\nb\n");
+  assert.equal(joinOf({ code: 2, said: "a\n" }), "a\n");
+  for (const m of [{ code: 255, said: "" }, { code: 255, said: "a\n" }, { code: 128, said: "a\n" }, { code: null, said: "a\n" }, { said: "" }, { code: 0, said: "" }, { code: 1, said: "a\nhal" }]) assert.equal(joinOf(m), null, JSON.stringify(m));
+});
+test("both sides are kept only where both added something of their own", () => {
+  const m = (c) => c.repeat(60), said = (ours, base, theirs) => [`top`, `${m("<")} a`, ...ours, `${m("|")} b`, ...base, m("="), ...theirs, `${m(">")} c`, "end", ""].join("\n");
+  assert.equal(bothAdded(said(["  be: B,"], [], ["  // Florence.", "  it: F,"])), "top\n  be: B,\n  // Florence.\n  it: F,\nend\n");
+  assert.equal(bothAdded(said(["  be: B,"], ["  be: A,"], ["  it: F,"])), null, "a line was edited");
+  assert.equal(bothAdded(said([], [], ["  it: F,"])), null);
+  assert.equal(bothAdded(said(["  be: B,"], [], ["  // Mine.", "  be: C,"])), null, "both add the same name");
+  assert.equal(bothAdded(said(["  a: {", "    source: S,", "  },"], [], ["  b: {", "    source: S,", "  },"])).split("\n").length, 9);
+  assert.equal(bothAdded(said(['import { X } from "./x.mjs";'], [], ['import { X } from "./x.mjs";', "import y;"])), null);
+  assert.equal(bothAdded(said(["export function dayFrom(a) {", "  return a;", "}"], [], ["export function dayFrom(b) {", "}"])), null);
 });

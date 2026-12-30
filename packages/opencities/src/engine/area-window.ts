@@ -1,5 +1,5 @@
 type Position = [lat: number, lon: number];
-export type Area = { id: string; center: Position; reach: number; /** The city's real border. A hole is a ring inside another. */ border?: Position[][]; /** Joins two places, and isn't one itself. */ link?: boolean; /** The stretch where a joining road agrees with its approaches. */ preferred?: Position[] };
+export type Area = { id: string; center: Position; reach: number; /** The city's real border. A hole is a ring inside another. */ border?: Position[][]; /** Joins two places, and isn't one itself. */ link?: boolean; /** The city that a joining map belongs to, when it is the rest of a city and not a road between two. */ part?: string; /** The stretch where a joining road agrees with its approaches. */ preferred?: Position[] };
 type Resident<T> = { id: string; value: T };
 type Pending = { id: string; controller: AbortController };
 

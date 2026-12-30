@@ -7,7 +7,7 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { claudeCardOf, clean, newestCard, trustedOf } from "../src/lib/decisions.ts";
-import { MARK, ask, clearWords, mayClear, mergersOf, pullUrl, ranOn, readPull, still } from "./auto-merge.mjs";
+import { MARK, ask, clearWords, mayClear, mergersOf, placesAt, pullUrl, ranOn, readPull, still } from "./auto-merge.mjs";
 import { UNSURE } from "./clearing.mjs";
 import { REPO, handedOver, mainRemote, must, run } from "./pull-request.mjs";
 import { changes, sinceRead } from "./train.mjs";
@@ -106,7 +106,7 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   const real = await train(asks);
   if (marked && real.why) return leave(real.why);
   if (!marked && !real.why) return as("done", real.cleared ? "it is cleared already, and the next train takes it" : "it needs no clearing: the next train takes it by itself");
-  if (!mayClear(people, me, pr.author?.login, changed.map((c) => c.path))) return leave(`${me} can't clear it: see "Who can merge" in docs/reviewing.md`);
+  if (!mayClear(people, me, pr.author?.login, changed.map((c) => c.path), await placesAt(main, cwd))) return leave(`${me} can't clear it: see "Who can merge" in docs/reviewing.md`);
   const others = pr.assignees.nodes.map((a) => a.login);
   if (others.length && !others.some((o) => same(o, me))) return leave(`it is assigned to ${others.join(" and ")}. Ask them first`);
   // The card can have changed after the board was read, and the copied text doesn't hold what the card says has to happen first.

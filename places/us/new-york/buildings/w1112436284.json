@@ -1,0 +1,12 @@
+{
+  "id": "w1112436284",
+  "name": "Flat Iron Plate",
+  "by": "andyszy",
+  "facts": {},
+  "shapeSources": ["https://commons.wikimedia.org/wiki/File:Flatiron_District_td_07_-_Flatiron_Green_Cafe.jpg"],
+  "notes": "A kiosk of one floor in a shipping container, on the plaza beside the Flatiron Building. The map gives no height, so it stood as a tower of 16 m. Its height is estimated from an openly licensed photo of 2017, when the kiosk on this plaza was the Flatiron Green Cafe. The colors are from that photo.",
+  "sections": [
+    { "outline": [[40.7411421, -73.9893263], [40.7411001, -73.9893391], [40.7410956, -73.989299], [40.7411376, -73.9892908]], "top": 2.9, "wall": "#dedcd4", "windows": "none" },
+    { "outline": [[40.7411001, -73.9893391], [40.7410837, -73.9893441], [40.7410792, -73.9893026], [40.7410956, -73.989299]], "top": 3.3, "wall": "#5d7a3a", "roofColor": "#5d7a3a", "windows": "none" }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "south-tenth-street-bridge",
+  "name": "South Tenth Street Bridge",
+  "by": "andyszy",
+  "type": "suspension",
+  "deck": 18.2,
+  "lowest": 2,
+  "width": 15,
+  "color": "#d9a92f",
+  "legs": 2,
+  "legThickness": 1.2,
+  "towerWidth": 16,
+  "crossbars": [
+    14,
+    48.5
+  ],
+  "towers": [
+    {
+      "at": [
+        40.43357,
+        -79.98954
+      ],
+      "top": 50.5
+    },
+    {
+      "at": [
+        40.43162,
+        -79.98896
+      ],
+      "top": 50.5
+    }
+  ],
+  "ends": [
+    [
+      40.43431,
+      -79.98976
+    ],
+    [
+      40.43089,
+      -79.98874
+    ]
+  ],
+  "shapeSources": [
+    "https://en.wikipedia.org/wiki/South_Tenth_Street_Bridge",
+    "https://www.openstreetmap.org/way/406222783"
+  ],
+  "notes": "Wikipedia gives towers of 160 ft, a middle span of 725 ft, a length of 1,275 ft and the gold that the other bridges have. OpenStreetMap has the piers. Heights count from the map's lowest ground, about 1.6 m under the river. The width between the cables, the ropes, the bars and the thickness of the steel are estimated."
+}

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { advice, ahead, behind, decide, farEnough, issue, minutes, minutesLeft, move, pages, still, timing } from "../scripts/release.mjs";
+import { advice, ahead, behind, decide, farEnough, issue, minutes, minutesLeft, move, pages, soon, still, timing } from "../scripts/release.mjs";
 
 const HOUR = 3_600_000;
 const r = (sha, state, ago) => ({ sha, passed: state === "pass", failed: state === "fail", at: 10 * HOUR - ago * HOUR });
@@ -98,4 +98,8 @@ test("it can wait between two moves, also when GitHub doesn't say when it moved 
   assert.deepEqual([minutesLeft(moves, "b", 60, at("09:13:05")), minutesLeft(moves, "b", 60, at("10:12:30")), minutesLeft(moves, "b", 60, at("10:13:05")), minutesLeft(moves, "b", 0, at("09:13:05"))], [60, 1, 0, 0]);
   assert.deepEqual([minutesLeft([], "b", 60), minutesLeft([{}], "b", 60), minutesLeft(moves, "c", 60, at("12:00:00"))], [60, 60, 60]);
   assert.deepEqual([undefined, "", "soon", "-5", "1.5", "0", "30"].map(minutes), [0, 0, 60, 60, 60, 0, 30]);
+});
+test("the job waits by itself only when that fits in its 10 minutes", () => {
+  assert.deepEqual([0, 1, 8, 9, 60].map(soon), [false, true, true, false, false]);
+  assert.match(readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8"), /timeout-minutes: 10\n/);
 });

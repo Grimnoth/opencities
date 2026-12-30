@@ -1,0 +1,49 @@
+{
+  "id": "benjamin-franklin-bridge",
+  "name": "Benjamin Franklin Bridge",
+  "by": "andyszy",
+  "type": "suspension",
+  "facts": {
+    "height": {
+      "value": 116.4,
+      "source": "https://drpa.org/bridges/ben-franklin-bridge.asp",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 46,
+  "lowest": 3,
+  "width": 27,
+  "color": "#55778e",
+  "legs": 0,
+  "towers": [
+    {
+      "at": [
+        39.95349,
+        -75.13767
+      ],
+      "top": 116.4
+    },
+    {
+      "at": [
+        39.95245,
+        -75.13169
+      ],
+      "top": 116.4
+    }
+  ],
+  "ends": [
+    [
+      39.95393,
+      -75.14017
+    ],
+    [
+      39.95201,
+      -75.12919
+    ]
+  ],
+  "shapeSources": [
+    "https://drpa.org/bridges/ben-franklin-bridge.asp",
+    "https://www.openstreetmap.org/way/575987106"
+  ],
+  "notes": "The bridge's owner gives towers of 382 ft, a middle span of 1,750 ft, side spans of 717 ft and 135 ft of room for ships. OpenStreetMap has the towers. The towers are in buildings/, and the cables have their color. The distance between the cables and between the ropes is estimated."
+}

@@ -1,0 +1,268 @@
+{
+  "w253152629": {
+    "name": "Janakpur Zonal Hospital",
+    "use": "hospital"
+  },
+  "w340429063": {
+    "name": "Janakpur",
+    "use": "airport_terminal"
+  },
+  "w353703066": {
+    "name": "Rakhi Meat Machli House",
+    "use": "restaurant"
+  },
+  "w353703444": {
+    "name": "Zero Mile Petrol Pump",
+    "use": "fuel"
+  },
+  "w353703446": {
+    "name": "Zero Mile Petrol Pump",
+    "use": "fuel"
+  },
+  "w353719115": {
+    "name": "Hanuman Temple",
+    "use": "place_of_worship"
+  },
+  "w353721488": {
+    "name": "Hotel SitaSaran",
+    "use": "hotel"
+  },
+  "w353722825": {
+    "name": "Hotel RajKamal",
+    "use": "hotel"
+  },
+  "w353906477": {
+    "name": "Rastriya Banijya Bank+ Photo Studios",
+    "use": "bank"
+  },
+  "w353908275": {
+    "name": "Nepal Telecom Office",
+    "use": "telecommunication"
+  },
+  "w353908844": {
+    "name": "Ghar Sansar"
+  },
+  "w353909056": {
+    "name": "Clothes + Cosmetics Shops"
+  },
+  "w353909810": {
+    "name": "Hanuman Temple",
+    "use": "place_of_worship"
+  },
+  "w353910105": {
+    "name": "Nilam Cinema Hall",
+    "use": "cinema"
+  },
+  "w353910330": {
+    "name": "Girija Chalchitra Mandir",
+    "use": "cinema"
+  },
+  "w353912488": {
+    "name": "Asha Hall (Talkies)",
+    "use": "cinema"
+  },
+  "w401727332": {
+    "name": "bk bakery"
+  },
+  "w415014511": {
+    "name": "Ram Sita Bibah Mandapa",
+    "use": "temple"
+  },
+  "w415085050": {
+    "name": "Mahabir Yuwa Commitee"
+  },
+  "w439466082": {
+    "name": "Annapurna Hotel and Lodge",
+    "height": 14.2
+  },
+  "w439466094": {
+    "height": 4,
+    "use": "house"
+  },
+  "w514198078": {
+    "name": "सरस्वती मन्दिर कटरैत-७",
+    "use": "place_of_worship"
+  },
+  "w514199549": {
+    "use": "house"
+  },
+  "w514199962": {
+    "name": "गा.वि.स.भवन कटरैत",
+    "use": "government"
+  },
+  "w514210009": {
+    "name": "डिहबार थान",
+    "use": "place_of_worship"
+  },
+  "w514224652": {
+    "name": "Ncell Tower"
+  },
+  "w514226775": {
+    "name": "mukhiya barghara",
+    "use": "public_bath"
+  },
+  "w645019932": {
+    "name": "Survey Office Dhanusa",
+    "height": 10.8,
+    "use": "government"
+  },
+  "w645046421": {
+    "name": "nepal rastra bank"
+  },
+  "w705792882": {
+    "height": 18
+  },
+  "w705920497": {
+    "name": "universal college",
+    "use": "college"
+  },
+  "w705920654": {
+    "name": "einstein public school",
+    "use": "school"
+  },
+  "w706102525": {
+    "name": "gramin bank",
+    "use": "commercial"
+  },
+  "w706115483": {
+    "name": "nepal police station",
+    "use": "residential"
+  },
+  "w706118093": {
+    "name": "petrol pump",
+    "use": "retail"
+  },
+  "w814048980": {
+    "name": "Janakpur"
+  },
+  "w835952071": {
+    "height": 30
+  },
+  "w842052262": {
+    "name": "Moon Light Secondary English Boarding School",
+    "use": "school"
+  },
+  "w919821389": {
+    "name": "Kurtha",
+    "use": "train_station"
+  },
+  "w951943137": {
+    "use": "house"
+  },
+  "w953623617": {
+    "name": "Durga Mandir Rajaul",
+    "use": "place_of_worship"
+  },
+  "w965599814": {
+    "name": "Rajdevi Temple",
+    "use": "temple"
+  },
+  "w967437745": {
+    "height": 3
+  },
+  "w970018010": {
+    "name": "Baba chiya pasal"
+  },
+  "w970552190": {
+    "name": "Yatri Niwas"
+  },
+  "w976370555": {
+    "name": "Shree Baba Kapileshwor Nath Mahadev Math",
+    "use": "temple"
+  },
+  "w1016732079": {
+    "name": "Janakpur Train Station Terminal",
+    "use": "train_station"
+  },
+  "w1044721204": {
+    "use": "house"
+  },
+  "w1081144337": {
+    "name": "Idgah Mahadaiya",
+    "use": "outbuilding"
+  },
+  "w1085266390": {
+    "name": "Noori Jama Mosque",
+    "use": "place_of_worship"
+  },
+  "w1123397817": {
+    "name": "SAUJI KUTI DHARMSALLA"
+  },
+  "w1123397818": {
+    "name": "Ward-09 office BELHI"
+  },
+  "w1123879486": {
+    "name": "Nepal chautari"
+  },
+  "w1123879487": {
+    "name": "Electron house"
+  },
+  "w1123879488": {
+    "name": "hotel supa",
+    "use": "hotel"
+  },
+  "w1123879489": {
+    "use": "house"
+  },
+  "w1144411056": {
+    "name": "rajarsi janak university",
+    "use": "university"
+  },
+  "w1144412652": {
+    "name": "Dhanuk Dharamsala",
+    "use": "guest_house"
+  },
+  "w1145205870": {
+    "name": "janaki memorial school",
+    "use": "school"
+  },
+  "w1349783668": {
+    "name": "Kalwar kutti",
+    "use": "place_of_worship"
+  },
+  "w1349787721": {
+    "use": "house"
+  },
+  "w1349787722": {
+    "use": "house"
+  },
+  "w1349787723": {
+    "use": "house"
+  },
+  "w1349787724": {
+    "use": "house"
+  },
+  "w1349787725": {
+    "use": "house"
+  },
+  "w1349787726": {
+    "use": "house"
+  },
+  "w1349787727": {
+    "use": "house"
+  },
+  "w1349787728": {
+    "use": "house"
+  },
+  "w1349888780": {
+    "name": "citizen Bank",
+    "use": "bank"
+  },
+  "w1351193870": {
+    "use": "house"
+  },
+  "w1567302442": {
+    "height": 12.2,
+    "use": "house"
+  },
+  "n3595105449": {
+    "name": "Janaki Mandir",
+    "wikidata": "Q3161830"
+  },
+  "n6972975189": {
+    "name": "Ram Mandir"
+  },
+  "w89406697": {
+    "name": "Ganga Sagar"
+  }
+}

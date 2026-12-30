@@ -64,7 +64,7 @@ writeFileSync(file, withPictures(glb(near), [picture])); writeFileSync(plain, gl
 try {
   await addLandmark(folder, file, {
     // The paving follows the ground by itself. Without `terrainFit` the builder would bury the light version, as the foot of a building.
-    plain, open: true, terrainFit: true, building: "w215843535", id: "supyo-ro-paving", name: "Supyo-ro", at: spot, by,
+    plain, open: true, terrainFit: true, paving: true, building: "w215843535", id: "supyo-ro-paving", name: "Supyo-ro", at: spot, by,
     source: "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-supyo-paving.mjs", credit: "andyszy", license: "MIT",
     notes: "The red block paving of the street that runs south from Jongno, and the yellow line along each side. Color and pattern are from the author's own photos, taken there on 2026-12-30. The line and width of the street are the map's. The blocks, about 30 cm, are estimated from the photos. The photos show the first 60 m or so, and the author says that the red goes on to the stream. The white lettering, arrows and speed limit on the paving are left out.",
   }, console.log);

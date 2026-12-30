@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { createAreaWindow, mapFor } from "../src/engine/area-window.ts";
+import { neighborsOf } from "../src/engine/regions.ts";
 
 const at = (x, y = 0) => [y / 111320, x / 111320];
 const map = (id, x, reach = 1200) => ({ id, center: at(x), reach });
@@ -248,4 +249,13 @@ test("a spot can be asked about before anyone goes there, and gets the same answ
   window.update(at(2100));
   await finish("large");
   assert.equal(window.current().id, "large");
+});
+
+test("the rest of a city is no neighbor of its own city, and leads to the same places as before", () => {
+  const areas = [map("city", 0), { ...map("shore", 2000), link: true, part: "city" }, map("town", 4000)];
+  assert.deepEqual(neighborsOf(areas, "city").map((a) => a.id), ["town"]);
+  assert.deepEqual(neighborsOf(areas, "shore").map((a) => a.id), ["town"]);
+  // Its own map takes over where the city's ends.
+  assert.equal(mapFor(areas, areas[0], at(1500)), "shore");
+  assert.equal(mapFor(areas, areas[1], at(0)), "city");
 });

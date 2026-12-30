@@ -26,6 +26,8 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
     return (order[used++] = corners++);
   };
   return {
+    /** How many corners the triangles have so far. */
+    used: () => used,
     start() {
       room();
       to = corners * wide;
@@ -141,6 +143,15 @@ export function bounds(g: THREE.BufferGeometry) {
   const { x: cx, y: cy, z: cz } = box.getCenter(ball.center);
   for (let i = 0; i < p.length; i += 3) { const dx = cx - p[i], dy = cy - p[i + 1], dz = cz - p[i + 2], d = dx * dx + dy * dy + dz * dz; if (d > far) far = d; }
   ball.radius = Math.sqrt(far);
+  return g;
+}
+
+/** The same shape for another group of copies, which can add numbers of its own. The graphics chip keeps the corners only once. */
+export function sameShape(shape: THREE.BufferGeometry) {
+  const g = new THREE.BufferGeometry().setIndex(shape.index);
+  for (const [name, a] of Object.entries(shape.attributes)) g.setAttribute(name, a);
+  if (!shape.boundingSphere) shape.computeBoundingSphere();
+  g.boundingSphere = shape.boundingSphere!.clone();
   return g;
 }
 
