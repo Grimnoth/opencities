@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { stack } from "../src/lib/window.ts";
+import { binsOf, binWidth } from "../src/lib/window.ts";
 import { change, coverageOf, gainHighlights, joinedAt, placeHighlights, realismOf, timedOf, windowOf, wider } from "../src/lib/dashboard.ts";
 
 const NOW = new Date("2026-12-30T12:00:00Z");
@@ -175,11 +175,13 @@ test("the ground of all time counts from the project's first day", () => {
   assert.equal(change(c.now.km2, "1d", now, true, true).diff, 0);
 });
 
-test("equal and close visits stack up, so each one is visible", () => {
-  assert.deepEqual(stack([22.2, 22.2, 22.2, 22.2, 22.2, 22.2], 1), [0, 1, 2, 3, 4, 5]);
-  assert.deepEqual(stack([10, 10.5, 11, 11.4, 20], 1), [0, 1, 0, 2, 0], "a dot goes back down as soon as there is room");
+test("a histogram counts every visit once, in steps that are easy to read", () => {
+  assert.deepEqual(binsOf([25, 20, 22.2, 24.9, 70.3], 5), [{ from: 20, to: 25, values: [20, 22.2, 24.9] }, { from: 25, to: 30, values: [25] }, { from: 70, to: 75, values: [70.3] }], "a value on an edge goes in the bar that starts there");
+  assert.deepEqual(binsOf([99, 100], 5, 100), [{ from: 95, to: 100, values: [99, 100] }], "a full score has no bar beyond the scale");
+  assert.deepEqual([128, 1993, 30, 31, 0].map(binWidth), [5, 100, 1, 2, 1]);
   for (const t of JSON.parse(readFileSync(new URL("../src/data/timings.json", import.meta.url), "utf8")).timings.filter((x) => x.each)) {
-    const each = [...t.each].sort((a, b) => a - b), apart = each.at(-1) * 0.035, levels = stack(each, apart);
-    for (const [i, a] of each.entries()) for (const [j, b] of each.entries()) assert.ok(i >= j || levels[i] !== levels[j] || b - a >= apart, `${t.place} ${t.metric}: two visits share a spot`);
+    const bins = binsOf(t.each, binWidth(Math.max(...t.each)));
+    assert.equal(bins.reduce((n, b) => n + b.values.length, 0), t.each.length, `${t.place} ${t.metric}: a visit is missing`);
+    for (const b of bins) assert.ok(b.values.every((v) => v >= b.from && v < b.to), `${t.place} ${t.metric}: a visit is in the wrong bar`);
   }
 });

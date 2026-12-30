@@ -1,0 +1,36 @@
+{
+  "id": "w1563757597",
+  "name": "Aras Omran Azerbaijan Co.",
+  "by": "amardan",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1563757597"
+  ],
+  "notes": "OpenStreetMap tags height=1305 on this 3-level warehouse, which matches Karaj's elevation above sea level (~1,305 m) rather than building height. Replaced with an estimated 3-story warehouse height (10.5 m) matching building:levels=3.",
+  "sections": [
+    {
+      "outline": [
+        [
+          35.7858064,
+          51.0093209
+        ],
+        [
+          35.7863767,
+          51.0092723
+        ],
+        [
+          35.7863559,
+          51.0081942
+        ],
+        [
+          35.7862794,
+          51.0081495
+        ]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "wall": "#cfc6b6",
+      "roofColor": "#a8a39a",
+      "windows": "separate"
+    }
+  ]
+}

@@ -15,11 +15,13 @@ import { japan } from './japan.js';
 import { neighbourhoods } from './neighbourhoods.js';
 import { dimensions, needed, paint, svg } from './drawing.js';
 import { load } from './fonts.js';
-import { bandung, oakland, redwoodCity } from './cityPlates.js';
+import { bandung, kualaLumpur, oakland, redwoodCity } from './cityPlates.js';
+import { poland } from './poland.js';
+import { istanbul } from './turkiye.js';
 export { abbreviate, styleFor } from './names.js';
 export { transitFont, loadTransitFonts } from './transit.js';
 const styles = {
-    bandung, oakland, 'redwood-city': redwoodCity,
+    bandung, oakland, 'redwood-city': redwoodCity, 'kuala-lumpur': kualaLumpur, ...poland, istanbul,
     'san-francisco': sanFrancisco, 'new-york': newYork, 'new-york-historic': newYorkHistoric, 'los-angeles': losAngeles,
     london, 'new-orleans': newOrleans, korea, paris, berlin, tokyo, 'hong-kong': hongKong,
     'north-andover': northAndover, melrose, 'massachusetts-red': massachusettsRed,

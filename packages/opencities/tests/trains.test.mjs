@@ -39,6 +39,13 @@ test("a bridge clears the road it crosses, and the tracks climb to it no faster 
   assert.ok(over.length && over.every((p) => p.y > 5.5 && p.y < 8), `${over.map((p) => p.y)}`);
   for (const t of rails.tracks) { const l = lineOf(t, 1); for (let i = 1; i < l.length; i++) assert.ok(Math.abs(l[i].y - l[i - 1].y) <= Math.hypot(l[i].x - l[i - 1].x, l[i].z - l[i - 1].z) * 0.05 + 0.11); }
 });
+test("a rack railway follows its mountain, where other tracks need a bank", () => {
+  // The ground climbs 1 in 6 toward the east.
+  const across = 101, up = Array.from({ length: across * across }, (_, k) => Math.round((((k % across) * 32) / 6) * 10)), hills = { half: 1600, across, low: 0, steps: up.map((v, i) => v - (up[i - 1] ?? 0)) };
+  const above = (tags) => Math.max(...lay([way(1, { railway: "narrow_gauge", ...tags }, [[-900, 0, 1], [900, 0, 2]])], [], [], { hills }).tracks.flatMap((l) => lineOf(l, 1).map((p) => p.y - (p.x + 1600) / 6)));
+  assert.ok(above({ rack: "abt" }) < 1, `${above({ rack: "abt" })}`);
+  assert.ok(above({ rack: "no" }) > 5);
+});
 test("a track under a road bridge stays on the ground", () => assert.ok(highest(lay([way(1, rail, [[-900, 0], [900, 0]])], [], [], { decks: [[10, 0, -400, 14, 0, 400, 14]] })) < 0.5));
 test("tracks lie on their own bridge where the map has its height, even under a road bridge beside them", () => {
   const over = { ...rail, bridge: "yes", layer: "1" }, own = [3.5, -600, 0, 4, 600, 0, 4], road = way(9, { highway: "primary", bridge: "yes", layer: "2" }, [[-300, 6], [300, 6]]);

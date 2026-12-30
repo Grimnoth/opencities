@@ -203,12 +203,12 @@ export const drawnWell = (sections, size) => sections.reduce((s, q) => s + q.siz
 
 /**
  * Gives every building its measured roof, for `roofs` in a city's file. The survey and the map have no number in common, so buildings are matched by the ground they cover.
- * One that is mostly a single house of the survey takes its roof. One that the map draws around several shows each of them as a section. Churches and buildings with parts of different heights are drawn from their roof planes. `plain` lists buildings that a mapper drew better.
+ * One that is mostly a single house of the survey takes its roof. One that the map draws around several shows each of them as a section. Churches and buildings with parts of different heights are drawn from their roof planes. `plain` lists buildings that a mapper drew better. Another city brings its own `houses`, on UTM coordinates around the meridian `zone`.
  */
-export async function munichRoofs(buildings, box, { center, drawn = [], say = () => {}, focus = [], near = 0, wall, plain = [] } = {}) {
-  const { to, from } = project(center), local = ([e, n]) => { const [lon, lat] = fromMercator(e - 500_000, n, 9, 0.9996); return to({ lat, lon }); };
+export async function munichRoofs(buildings, box, { center, drawn = [], say = () => {}, focus = [], near = 0, wall, plain = [], houses = munichHouses, zone = 9 } = {}) {
+  const { to, from } = project(center), local = ([e, n]) => { const [lon, lat] = fromMercator(e - 500_000, n, zone, 0.9996); return to({ lat, lon }); };
   const CELL = 100, grid = new Map(), cells = ([a, b, c, d], on) => { for (let i = Math.floor(a / CELL); i <= Math.floor(c / CELL); i++) for (let j = Math.floor(b / CELL); j <= Math.floor(d / CELL); j++) on(`${i},${j}`); };
-  for (const h of await munichHouses(box, say)) { const ring = tidy(h.ring.map(local)); if (!ring) continue; const q = { ...h, at: ring, box: boxOf(ring), size: area(ring) }; cells(q.box, (k) => (grid.get(k) ?? grid.set(k, []).get(k)).push(q)); }
+  for (const h of await houses(box, say)) { const ring = tidy(h.ring.map(local)); if (!ring) continue; const q = { ...h, at: ring, box: boxOf(ring), size: area(ring) }; cells(q.box, (k) => (grid.get(k) ?? grid.set(k, []).get(k)).push(q)); }
   const parts = new Map();
   for (const p of drawn) for (const line of linesOf(p)) { const at = line.filter(Boolean).map(to); if (at.length && !/^(no|roof)$/.test(p.tags?.["building:part"] ?? "")) { const q = middle(at); cells([...q, ...q], (k) => (parts.get(k) ?? parts.set(k, []).get(k)).push({ at: q, size: area(at) })); } }
   const sectioned = (ring) => { const mine = []; cells(boxOf(ring), (k) => mine.push(...(parts.get(k) ?? []))); return drawnWell(mine.filter((q) => inside(q.at, ring)), area(ring)); };

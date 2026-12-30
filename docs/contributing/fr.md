@@ -14,8 +14,6 @@ Le plus simple est de laisser votre IA tout préparer. Copiez un prompt sur [ope
 5. **Simplicité.** Le changement ne surcharge pas l'écran.
 6. **Plaisir.** Une fois les cinq premiers respectés, offrez autant de plaisir que les sources disponibles le permettent : aux développeurs, et aux joueurs qui veulent simplement profiter du lieu, surtout en l'explorant avec un avatar.
 
-**N'ajoutez pas de musique, s'il vous plaît.** Le site n'en a pas.
-
 ## Ce que devient votre pull request
 
 1. **Des contrôles automatiques** vérifient le format, la position, la taille et les sources.

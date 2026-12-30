@@ -1,0 +1,29 @@
+{
+  "about": "Tan and cream stucco under brown shingle and clay tile roofs, with pale concrete and tan stone for the public buildings, over dry golden hills and dark oaks. Roof and ground colors follow the public domain aerial photo, less its yellow cast. Walls follow openly licensed photos, so they are typical and not measured.",
+  "walls": [
+    "#e6dcc8",
+    "#dccdb2",
+    "#ece6d9",
+    "#d2bd9c",
+    "#c9b496",
+    "#dcd9d1"
+  ],
+  "roofs": [
+    "#cbc6b8",
+    "#b3ad9f",
+    "#e0dbcf"
+  ],
+  "ground": "#ab9f82",
+  "road": "#6a6967",
+  "green": "#6d7a4a",
+  "tiles": [
+    "#857b6a",
+    "#968b78",
+    "#736c5e",
+    "#a87f63",
+    "#a5654a",
+    "#a89d89"
+  ],
+  "glass": 0.35,
+  "clear": 30000
+}

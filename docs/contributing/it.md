@@ -14,8 +14,6 @@ Il modo più semplice è lasciare che la tua IA prepari tutto. Copia un prompt d
 5. **Semplicità.** La modifica non sovraccarica lo schermo.
 6. **Meraviglia.** Quando i primi cinque sono rispettati, rendi il luogo piacevole quanto le fonti disponibili permettono: per chi sviluppa e per chi gioca e vuole solo godersi il posto, soprattutto esplorandolo con un avatar.
 
-**Non aggiungere musica, per favore.** Il sito non ne ha.
-
 ## Cosa succede alla tua pull request
 
 1. **I controlli automatici** verificano formato, posizione, dimensioni e fonti.

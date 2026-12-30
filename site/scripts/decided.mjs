@@ -1,8 +1,8 @@
-// Takes what a maintainer copied on /dev/decisions, and clears exactly the commits they said Go to for the next merge train.
+// Takes what a maintainer copied on /dev/queue, and clears exactly the commits they said Go to for the next merge train.
 //   npm run decided -- decisions.json        only says what it would do
 //   npm run decided -- decisions.json --go NUMBER@COMMIT   clears exactly that one, and --go can come more than once: it comments whose Go it was, looks again, and runs npm run finish -- NUMBER --train --at COMMIT
 // It decides nothing about what may land: it asks the rules in auto-merge.mjs, and finish.mjs asks them again. docs/decision-cards.md says what it leaves to a person.
-import { readFileSync, statSync } from "node:fs";
+import { readFileSync, realpathSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -17,7 +17,7 @@ const FORMAT = "opencities-decisions/1", isSha = (v) => typeof v === "string" &&
 /** The decisions in the copied text, and when the board was read. The board always copies them whole, so one odd entry refuses them all.
  *  Nothing under `shown` is given on, and neither is `by`: anybody can write both. How many questions it has only ever stops a Go. `now` is GitHub's time, because GitHub also dates what people say. */
 export function decisionsIn(text, now) {
-  const no = (why) => { throw new Error(`This isn't what the board copies: ${why}. Nothing was done.`); }, plain = (o) => o && typeof o === "object" && !Array.isArray(o);
+  const no = (why) => { throw new Error(`This isn't what the page copies: ${why}. Nothing was done.`); }, plain = (o) => o && typeof o === "object" && !Array.isArray(o);
   if (!Number.isFinite(now)) throw new Error("GitHub didn't say what time it is, so nothing was done. Try again in a moment.");
   let all;
   try { all = JSON.parse(text); } catch { no("it isn't JSON"); }
@@ -59,7 +59,7 @@ export function notGo({ sha, head, stale, choice, note, open }) {
   if (note?.trim()) return "it has a note, which can change what the choice means. Read it, then do this one by hand";
   if (choice === "Not yet" || choice === "No") return `the choice is ${choice}`;
   if (choice !== "Go") return "the choice isn't a plain Go. Read it on its card, then do this one by hand";
-  if (open) return `${open === 1 ? "a question on its card is" : `${open} questions on its card are`} still open. Settle that first, then tick it on the board and copy again`;
+  if (open) return `${open === 1 ? "a question on its card is" : `${open} questions on its card are`} still open. Settle that first, then tick it on the page and copy again`;
   return stale || sha !== head ? "its card was about an older commit. It needs a new card and a new decision" : null;
 }
 
@@ -75,7 +75,7 @@ const ABOUT = `number state headRefOid author { login } assignees(first: 20) { n
   commits(last: 1) { nodes { commit { oid status { claude: context(name: "claude-review") { state description targetUrl creator { __typename login } } } } } }`;
 
 /** The comment that says on the pull request whose Go it was, before the mark, as the `land` skill asks. Everything in it was checked right before. */
-export const wordsOf = ({ number, sha }, { me, read, unsure }) => `${me} said Go to commit ${sha} on the decision board, /dev/decisions, as it was at ${new Date(read).toISOString()}. So this commit is being cleared for the next merge train.
+export const wordsOf = ({ number, sha }, { me, read, unsure }) => `${me} said Go to commit ${sha} in the review queue, /dev/queue, as it was at ${new Date(read).toISOString()}. So this commit is being cleared for the next merge train.
 
 - It is the newest commit, it joins \`main\` without conflicts, and it isn't on hold
 - The change was read, joined with \`main\`, after \`npm run review -- ${number} --train\`
@@ -114,7 +114,7 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   const comments = pr.comments.nodes, card = newestCard(comments, trustedOf(page), number);
   // A card by Claude is nobody's word, so a Go on it isn't a Go on a maintainer's card. GitHub says whose it is, not the file.
   if (!card && decided && claudeCardOf({ ...pr, commits: { nodes: pr.commits.nodes.map((n) => ({ commit: { ...n.commit, status: { context: claude ?? null } } })) } })?.url === decided) return leave("Claude wrote its card, and no maintainer has checked that. Read the change, then clear it by hand, or post a card of your own and decide again");
-  if ((card?.url ?? null) !== decided || (card && !(Date.parse(card.at) < read))) return leave("its card isn't the one you decided on any more. Look at the board again");
+  if ((card?.url ?? null) !== decided || (card && !(Date.parse(card.at) < read))) return leave("its card isn't the one you decided on any more. Look at the page again");
   // The file says so too, but only GitHub can be believed.
   if (card && card.sha !== sha) return leave("its card is about another commit. It needs a new card and a new decision");
   if (card && !card.options.includes("Go")) return leave("its card has no plain Go. Read its choices, then do this one by hand");
@@ -167,13 +167,13 @@ async function main() {
   const stop = (m) => { console.error(m); process.exit(1); };
   if (process.argv.at(-1) === "--go") stop("Name each one that you mean: --go NUMBER@COMMIT. A run without --go shows them.");
   const { values: { go }, positionals: [file, ...more] } = parseArgs({ allowPositionals: true, options: { go: { type: "string", multiple: true } } });
-  if (!file || more.length) stop("Name the file with what you copied on /dev/decisions: npm run decided -- decisions.json");
-  if (statSync(file).size > BYTES) stop(`${file} is too large for what the board copies.`);
+  if (!file || more.length) stop("Name the file with what you copied on /dev/queue: npm run decided -- decisions.json");
+  if (statSync(file).size > BYTES) stop(`${file} is too large for what the page copies.`);
   const cwd = dirname(await must("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { cwd: import.meta.dirname })), git = (...a) => must("git", a, { cwd });
   const remote = await mainRemote(cwd), me = await must("gh", ["api", "user", "-q", ".login"], { cwd });
   const { read, decisions: all } = decisionsIn(readFileSync(file, "utf8"), Date.parse(/^date: *(.+?)\r?$/im.exec(await must("gh", ["api", "--include", "rate_limit"], { cwd }))?.[1] ?? "")), decisions = go ? chosen(all, go) : all;
   const fetch = (...what) => git("fetch", "-q", "--no-tags", remote, `+refs/heads/main:refs/remotes/${remote}/main`, ...what), newest = () => git("rev-parse", `refs/remotes/${remote}/main`);
-  console.log(`${go ? `${decisions.length} of the ` : ""}${all.length} decisions from the board as it was at ${new Date(read).toISOString()}. You are ${me} on GitHub, and that decides what you can clear.\n`);
+  console.log(`${go ? `${decisions.length} of the ` : ""}${all.length} decisions from the page as it was at ${new Date(read).toISOString()}. You are ${me} on GitHub, and that decides what you can clear.\n`);
   const ready = [], count = { clear: 0, cleared: 0, read: 0, leave: 0, done: 0, failed: 0 };
   for (const d of decisions) {
     const script = (...a) => run(process.execPath, ["--experimental-strip-types", "--no-warnings", join(import.meta.dirname, "finish.mjs"), String(d.number), ...a], { cwd });
@@ -201,4 +201,5 @@ async function main() {
   }
   console.log(`\n${go ? `${count.cleared} cleared` : `${count.clear} would be cleared`}, ${count.read} to read first, ${count.leave} left alone, ${count.done} with nothing to do${count.failed ? `, ${count.failed} that went wrong: look at those with a ✗` : ""}.${go ? "" : " Nothing was changed."}${ready.length ? ` To clear exactly those with a ✓, run it again with:\n${ready.join(" ")}` : ""}`);
 }
-if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) await main().catch((e) => { console.error(e.message); process.exit(1); });
+// The real path: macOS keeps its temporary folder behind a link, and Node names this file without it.
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) await main().catch((e) => { console.error(e.message); process.exit(1); });

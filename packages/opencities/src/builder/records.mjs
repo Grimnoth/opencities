@@ -55,6 +55,8 @@ export const leavesOldBlocks = (center) => Boolean(cityAt(center)?.oldBlocks);
 export const readsAcrossEdge = (center) => Boolean(cityAt(center)?.acrossEdge);
 /** Whether the map already holds most of this city's street trees, so a treetop in the scan beside one is the same tree. */
 export const matchesTrees = (center) => Boolean(cityAt(center)?.trees?.matched);
+/** Buildings that a scan only sees as branches, by map id, where the map's own height is better. Only `npm run measure` uses it. */
+export const underTreesIn = (center) => new Set(cityAt(center)?.underTrees);
 
 /** How many of the trees at a spot are palms, from 0 to 1, for trees whose species nobody recorded. */
 export const palmsIn = (center) => cityAt(center)?.palms ?? null;
@@ -63,6 +65,9 @@ export const palmsIn = (center) => cityAt(center)?.palms ?? null;
 export const arcadesIn = (center) => cityAt(center)?.arcades ?? [];
 /** A city's own list of its litter bins, in place of the map's. */
 export const binsIn = (center) => cityAt(center)?.bins ?? null;
+
+/** Optional rules for seats already in models and missing bench bearings. */
+export const furnitureIn = ({ center, id }, folder) => cityAt(center)?.furniture?.(folder, id);
 /** Whether lawns that the map draws as a relation, with gaps for roads and buildings, are read too. */
 export const lawnsIn = (center) => Boolean(cityAt(center)?.lawns);
 
@@ -90,9 +95,10 @@ export const serviceStreetsIn = (center) => cityAt(center)?.serviceStreets ?? nu
 /** The sizes of a sharper photo of the middle of this city, for computers and phones, in pixels. */
 export const closerPhotoIn = (center) => cityAt(center)?.closerPhoto ?? null;
 
-/** Footbridges whose line somebody measured, as [lat, lon, height], in place of the map's. They are 3 m wide, unless the line has a `width`. */
+/** Footbridges whose line somebody measured, as [lat, lon, height], in place of the map's. They are 3 m wide, unless the line has a `width`. Only bridges with a name are read from the map, so a line with a `name` of its own adds the path that the map leaves nameless. */
 export function measuredPaths(center, ways) {
   const lines = cityAt(center)?.footbridges;
+  for (const [id, { name }] of Object.entries(lines ?? {})) if (name && !ways.some((w) => w.type === "way" && w.id === +id)) ways.push({ type: "way", id: +id, tags: { highway: "footway", bridge: "yes", name } });
   if (lines) for (const way of ways) if (lines[way.id] && way.type === "way") {
     way.geometry = lines[way.id].map(([lat, lon]) => ({ lat, lon }));
     way.tags = { ...way.tags, across: lines[way.id].width ?? 3 };

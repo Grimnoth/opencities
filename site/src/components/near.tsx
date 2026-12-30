@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "reac
 import type { Listed } from "@/lib/brand";
 import { closest, NEAR, readSpot, rounded, type Spot } from "@/lib/near";
 import { useText } from "./text";
+import { HEAD } from "./bar";
 
 const listeners = new Set<() => void>();
 const listen = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
@@ -34,7 +35,7 @@ export function NearButton({ places, onFound, className = "", short = false }: {
     navigator.geolocation.getCurrentPosition(({ coords: c }) => { const spot: Spot = [c.latitude, c.longitude]; end(closest(places, spot) ?? null, spot); }, () => end(null), { timeout: 15_000, maximumAge: 3_600_000 });
   };
   return (
-    <button type="button" onClick={ask} disabled={busy} aria-busy={busy} aria-label={t("near")} title={t("near")} className={`flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-line bg-page px-3 font-medium whitespace-nowrap hover:bg-surface ${className}`}>
+    <button type="button" onClick={ask} disabled={busy} aria-busy={busy} aria-label={t("near")} title={t("near")} className={`${HEAD} ${className}`}>
       <svg className={busy ? "motion-safe:animate-spin" : ""} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="6.5" /><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3" /><circle cx="12" cy="12" r="1.500" fill="currentColor" /></svg>
       <span className={short === "phone" ? "max-lg:hidden" : short ? "max-xl:hidden" : ""}>{t("near")}</span>
     </button>

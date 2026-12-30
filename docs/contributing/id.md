@@ -14,8 +14,6 @@ Cara termudah adalah membiarkan AI-mu menangani persiapannya. Salin prompt dari 
 5. **Kesederhanaan.** Perubahannya tidak membuat layar terlalu penuh.
 6. **Kegembiraan.** Setelah lima prinsip pertama terpenuhi, buat semenyenangkan yang dimungkinkan sumber yang ada: untuk pengembang, dan untuk pemain yang hanya ingin menikmati tempatnya, terutama saat menjelajah sebagai avatar.
 
-**Tolong jangan tambahkan musik.** Situs ini tidak memakai musik.
-
 ## Apa yang terjadi pada pull request-mu
 
 1. **Pemeriksaan otomatis** meninjau format, posisi, ukuran, dan sumber.

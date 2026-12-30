@@ -14,8 +14,6 @@ Najłatwiej pozwolić, aby Twoja AI zajęła się przygotowaniem. Skopiuj polece
 5. **Prostota.** Zmiana nie przytłacza ekranu.
 6. **Radość.** Gdy pierwsze pięć jest spełnionych, daj tyle radości, na ile pozwalają dostępne źródła: twórcom oraz graczom, którzy chcą po prostu cieszyć się miejscem, zwłaszcza gdy zwiedzają je jako awatar.
 
-**Prosimy, nie dodawaj muzyki.** Na stronie nie ma muzyki.
-
 ## Co dzieje się z pull requestem
 
 1. **Automatyczna kontrola** sprawdza format, położenie, rozmiar i źródła.

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { fromTheSky } from "./mirror.ts";
 import { aside } from "./aside.ts";
 import type { Blossoms } from "./data.ts";
-import { caughtUp } from "./prepare.ts";
+import { caughtUp, handed } from "./prepare.ts";
 import { sender } from "./send.ts";
 import type { Ground } from "./hills.ts";
 import { sceneryStream, type Scenery } from "./scenery.ts";
@@ -366,6 +366,7 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, c
       if (!tiny) sharp.add(name);
       const before = uniforms[own].value;
       renderer.initTexture(t);
+      handed(renderer.getContext() as WebGL2RenderingContext);
       // The graphics chip has it now, and the unpacked picture is large.
       if (typeof ImageBitmap === "function" && t.image instanceof ImageBitmap) t.image.close();
       if (before !== blank) before.dispose();
@@ -457,7 +458,8 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, c
     uniforms,
     defines,
     /** Trees and their shadows as a shape that shows nothing, so the graphics chip can prepare them before the first one is planted. */
-    sample(nothing: THREE.BufferGeometry) { const shadow = shadowOf(treeStyle + treeShadowVertex, nothing, trees); shadow.removeFromParent(); return [new THREE.Mesh(nothing, barkOf()[0]), shadow]; },
+    /** `leaf` has a normal at each corner and `wall` has none. Shadows are drawn from both, with a program for each. */
+    sample(leaf: THREE.BufferGeometry, wall: THREE.BufferGeometry) { const shadow = shadowOf(treeStyle + treeShadowVertex, leaf, trees); shadow.removeFromParent(); return [new THREE.Mesh(leaf, barkOf()[0]), shadow, new THREE.Mesh(leaf, plain), new THREE.Mesh(wall, plain)]; },
     small,
     grove,
     trees: () => streaming ? streaming.trees() : planted,

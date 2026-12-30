@@ -14,16 +14,16 @@ import { readQueue } from "./queue.ts";
 // Visitors who come while a server is already asking wait for that answer instead of asking again.
 
 /** One question at a time from this server: everyone who asks while it runs shares its answer. */
-function once<T>(read: () => Promise<T>): () => Promise<T> {
+export function once<T>(read: () => Promise<T>): () => Promise<T> {
   let running: Promise<T> | null = null;
   return () => (running ??= read().finally(() => { running = null; }));
 }
 
-/** The queue, kept for 5 minutes. About 8 questions to GitHub's GraphQL, at most 21. Needs GITHUB_TOKEN, as GraphQL does. */
+/** The queue, kept for 5 minutes. Change its key whenever its shape changes: a kept answer outlives a release. About 9 questions to GitHub's GraphQL, at most 21. Needs GITHUB_TOKEN, as GraphQL does. */
 export const queue = unstable_cache(once(async () => {
   const places = await allPlaces(), ids = new Set(places.map((p) => p.id));
   return readQueue(graph, (id) => ids.has(id), new Date(), places);
-}), ["dev-queue"], { revalidate: 300 });
+}), ["review-queue"], { revalidate: 300 });
 
 /** The pulse, kept for an hour. About 10 questions to GitHub's REST answers, at most 36, and it works without a token. */
 export const pulse = unstable_cache(once(() => readPulse(<T,>(path: string) => github<T>(path, { cache: "no-store" })).then((p) => ({ at: new Date().toISOString(), ...p }))), ["dev-pulse"], { revalidate: 3600 });

@@ -1,0 +1,127 @@
+{
+  "id": "th/yala",
+  "name": "Yala",
+  "region": "Yala Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "也拉",
+      "region": "也拉府"
+    },
+    "fr": {
+      "name": "Yala",
+      "region": "Yala"
+    },
+    "ja": {
+      "name": "ヤラー",
+      "region": "ヤラー県"
+    },
+    "ru": {
+      "name": "Яла",
+      "region": "Яла"
+    },
+    "th": {
+      "name": "ยะลา",
+      "region": "จังหวัดยะลา"
+    },
+    "de": {
+      "name": "Yala",
+      "region": "Provinz Yala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    6.546,
+    101.264
+  ],
+  "reach": 5000,
+  "population": 60617,
+  "populationSource": "https://www.openstreetmap.org/relation/21149040",
+  "qualifies": "Yala has about 60,617 people.",
+  "osm": "relation/21149040",
+  "wikidata": "Q1207083",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 26,
+    "drawn": 26,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 26,
+    "sections": 0,
+    "bridges": 30,
+    "trees": 60013,
+    "mappedTrees": 13,
+    "joined": 39001,
+    "blocks": 22699,
+    "canopy": 1077423
+  },
+  "relief": 89,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      6.54062,
+      101.2804
+    ],
+    "facing": 0,
+    "distance": 62,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      6.54078,
+      101.2804
+    ],
+    "facing": 0,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"n2814747825","name":"Yala City Pillar Shrine","wikidata":"Q16139112","names":{"th":"ศาลหลักเมืองยะลา"}},
+    {"id":"w1564662719","name":"Yala Central Mosque","names":{"th":"มัสยิดกลางยะลา"}},
+    {"id":"n8200156417","name":"Wat Khuha Phimuk","wikidata":"Q2552287","names":{"de":"Wat Khuha Phimuk","th":"วัดคูหาภิมุข"}},
+    {"id":"n14425635048","name":"Yala Clock Tower","names":{"th":"หอนาฬิกายะลา"}},
+    {"id":"w952956311","name":"Yala Railway Station","wikidata":"Q6633389","names":{"fr":"Yala","ja":"ヤラー駅","hi":"यला रेलवे स्टेशन","th":"สถานีรถไฟยะลา"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2026"
+    }
+  ]
+}

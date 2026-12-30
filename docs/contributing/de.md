@@ -14,8 +14,6 @@ Am einfachsten überlässt du die Einrichtung deiner KI. Kopiere einen Prompt vo
 5. **Einfachheit.** Die Änderung überlädt den Bildschirm nicht.
 6. **Freude.** Wenn die ersten fünf erfüllt sind, mach es so schön, wie die verfügbaren Quellen es erlauben: für Entwickler und für Spieler, die den Ort einfach genießen wollen, vor allem beim Erkunden als Avatar.
 
-**Bitte füge keine Musik hinzu.** Die Website hat keine.
-
 ## Was mit deinem Pull Request passiert
 
 1. **Automatische Prüfungen** kontrollieren Format, Position, Größe und Quellen.

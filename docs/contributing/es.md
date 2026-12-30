@@ -14,8 +14,6 @@ Lo más fácil es dejar que tu IA lo prepare todo. Copia un prompt de [opencitie
 5. **Sencillez.** El cambio no sobrecarga la pantalla.
 6. **Encanto.** Cuando se cumplan los cinco primeros, haz que se disfrute tanto como permitan las fuentes disponibles: para quienes desarrollan y para quienes juegan y solo quieren disfrutar del lugar, sobre todo al explorarlo con un avatar.
 
-**No añadas música, por favor.** El sitio no tiene ninguna.
-
 ## Qué pasa con tu pull request
 
 1. **Los controles automáticos** revisan el formato, la posición, el tamaño y las fuentes.

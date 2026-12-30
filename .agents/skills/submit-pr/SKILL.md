@@ -52,7 +52,7 @@ Tell them in a few plain sentences:
 - **Checks** run on GitHub. On a fork, a maintainer may have to start them.
 - **Claude reads it,** usually within the hour, and leaves a comment.
 - **Then it merges by itself, or waits for a person.** "Small changes merge by themselves" in `docs/reviewing.md` says which. Say which one you expect, and why.
-- **It goes in with a merge train,** together with others that are ready, or a maintainer merges it. The contributor has to do nothing for that. No train takes one that changes `.github/` or adds a symbolic link, so a maintainer merges those by hand. A branch from before the file for each city in `packages/opencities/src/builder/cities/` goes by train only after its contributor brings in the newest `main` with `npm run split -- .` and pushes.
+- **It goes in with a merge train,** together with others that are ready, or a maintainer merges it. The contributor has to do nothing for that. No train takes one that changes `.github/` or adds a symbolic link, except from `.claude/skills/NAME` to our own skill of that name, so a maintainer merges those by hand. A branch from before the file for each city in `packages/opencities/src/builder/cities/` goes by train only after its contributor brings in the newest `main` with `npm run split -- .` and pushes.
 - **After that** it goes live, and they get a thank-you with a certificate.
 
 Say "opened", "waiting" or "merged", whichever is true. Never say it is live before it is.

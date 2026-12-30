@@ -1,0 +1,147 @@
+{
+  "id": "ir/karaj",
+  "name": "Karaj",
+  "region": "Alborz Province",
+  "country": "Iran",
+  "names": {
+    "zh": {
+      "name": "卡拉季",
+      "region": "厄尔布尔士省"
+    },
+    "es": {
+      "name": "Karaj",
+      "region": "Elburz"
+    },
+    "fr": {
+      "name": "Karaj",
+      "region": "Alborz"
+    },
+    "ja": {
+      "name": "キャラジ",
+      "region": "アルボルズ"
+    },
+    "de": {
+      "name": "Karadsch",
+      "region": "Alborz"
+    },
+    "pt": {
+      "name": "Karaj",
+      "region": "Alborz"
+    },
+    "it": {
+      "name": "Karaj",
+      "region": "Provincia di Alborz"
+    },
+    "ko": {
+      "name": "카라지",
+      "region": "알보르즈주"
+    },
+    "hi": {
+      "name": "करज",
+      "region": "अल्बुर्ज़ प्रांत"
+    },
+    "pl": {
+      "name": "Karadż",
+      "region": "Alborz"
+    },
+    "ru": {
+      "name": "Кередж",
+      "region": "Альборз"
+    },
+    "he": {
+      "name": "כרג'",
+      "region": "אלבורז (פרובינציה)"
+    },
+    "fi": {
+      "name": "Karaj",
+      "region": "Ālborz"
+    },
+    "ar": {
+      "name": "مدينة كرج",
+      "region": "محافظة ألبرز"
+    },
+    "id": {
+      "name": "Karaj"
+    },
+    "tr": {
+      "name": "Kerec",
+      "region": "Elburz Eyaleti"
+    },
+    "vi": {
+      "name": "Karaj"
+    },
+    "th": {
+      "name": "แคแรจ",
+      "region": "จังหวัดแอลโบร์ซ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    35.815,
+    50.996
+  ],
+  "reach": 3500,
+  "population": 1712000,
+  "populationSource": "https://www.openstreetmap.org/relation/8200747",
+  "qualifies": "Karaj has about 1,712,000 people.",
+  "osm": "relation/8200747",
+  "wikidata": "Q36529",
+  "style": "karaj",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1874,
+    "drawn": 1874,
+    "recorded": 69,
+    "floors": 183,
+    "guessed": 1622,
+    "sections": 7,
+    "bridges": 244,
+    "trees": 49120,
+    "mappedTrees": 6
+  },
+  "relief": 325,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      35.8094,
+      51.0008
+    ],
+    "facing": 25,
+    "distance": 780,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      35.809,
+      51.00075
+    ],
+    "facing": 12,
+    "rise": 0
+  },
+  "landmarks": [
+    {"id":"r11171320","name":"Shah Abbasi Caravanserai","wikidata":"Q5956008","names":{"de":"Schah-Abbasi-Karawanserei von Karadsch","ar":"خان شاه عباسي","tr":"Şah Abbas Kervansarayı, Kerec"}},
+    {"id":"w797702295","name":"Soleymanieh Palace","wikidata":"Q5949802","names":{"it":"Palazzo di Soleimaniye","ar":"قصر سليمانية"}},
+    {"id":"w681750812","name":"Imamzadeh Hassan","wikidata":"Q16044951","names":{}},
+    {"id":"w496423957","name":"Samsam Historic Castle"},
+    {"id":"w491114616","name":"Nika Mall"}
+  ],
+  "private": ["w498557058"]
+}

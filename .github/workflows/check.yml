@@ -28,7 +28,7 @@ jobs:
           BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           ONLY: ${{ github.event_name == 'pull_request' && 'changed' || '' }} # The rest passed when it reached main
           AUTHOR: ${{ github.event.pull_request.user.login }}
-          STYLE_CHECK: ${{ vars.STYLE_CHECK }} # "on" fails a pull request that leaves another place alone on a shared style. Otherwise it only warns
+          STYLE_CHECK: ${{ vars.STYLE_CHECK }} # A pull request that leaves another place alone on a shared style fails, and with "off" it only gets a warning
       - run: npm run neighbors
   tests:
     runs-on: ubuntu-latest

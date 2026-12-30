@@ -177,7 +177,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     sorted &&= next.sorted || plants;
   }
   // Loaded here, because the list of cities itself needs this file.
-  const { isWooded } = await import("./records.mjs"), wooded = !sorted && isWooded(center);
+  const { isWooded, underTreesIn } = await import("./records.mjs"), wooded = !sorted && isWooded(center), underTrees = underTreesIn(center);
   const evenAt = (k) => [1, n].every((d) => scan.roof[k - d] !== EMPTY && scan.roof[k + d] !== EMPTY && Math.abs(scan.roof[k - d] + scan.roof[k + d] - 2 * scan.roof[k]) <= 3);
   const years = [...new Set(used.map((s) => s.year))].sort((a, b) => b - a).join(" and "), laser = used.length > 1 ? `${years} laser scans` : `${years} laser scan`;
   if (!sorted) say("Where roofs are unmarked, the highest points inside each outline are used.");
@@ -249,6 +249,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
       } else set((mid?.up ?? b.was + b.ground) - b.ground);
       continue;
     }
+    if (underTrees.has(b.id)) { counts.kept++; set(b.was); continue; }
     const s = fromScan(b.ring, b.got, b.cells), tall = known[b.id]?.height ?? 0;
     // Unnamed buildings can lack facts, but guesses stay below 28 m. A recorded height far above the scan means it was built since, unless the map says it is older.
     const since = s && b.was > 28 && (!known[b.id] || tall > 28) && s.peak - b.ground < b.was * 0.6 && !stoodBefore(known[b.id], ...used.map((s) => s.year));

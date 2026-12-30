@@ -18,7 +18,7 @@ Prices are from both companies' pages in December 2026. Check them again before 
 
 ## What the site sends today
 
-`site/src/lib/analytics.ts` sends PostHog page views, presses on links and buttons, and named events for buildings, tours, ways of getting around and new explorers. It uses no cookies, keeps no profile of a person, and turns PostHog's own speed measuring off (`capture_performance: false`). So neither load time nor smoothness is sent now, and the `privacy.count` lines don't mention them. PostHog does learn how long a page stayed open, and how long music played.
+`site/src/lib/analytics.ts` sends PostHog page views, presses on links and buttons, and named events for buildings, tours, ways of getting around and new explorers. It uses no cookies, keeps no profile of a person, and turns PostHog's own speed measuring off (`capture_performance: false`). So neither load time nor smoothness is sent now, and the `privacy.count` lines don't mention them. PostHog does learn how long a page stayed open.
 
 ## Recommendation
 

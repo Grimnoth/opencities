@@ -14,8 +14,6 @@ Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câ
 5. **Sự đơn giản.** Thay đổi không làm màn hình bị quá tải.
 6. **Niềm vui.** Khi năm nguyên tắc đầu đã đạt, hãy mang lại nhiều niềm vui nhất mà các nguồn hiện có cho phép: cho nhà phát triển, và cho người chơi chỉ muốn tận hưởng địa điểm, nhất là khi khám phá bằng nhân vật đại diện.
 
-**Vui lòng không thêm nhạc.** Trang web không có nhạc.
-
 ## Điều gì xảy ra với pull request của bạn
 
 1. **Kiểm tra tự động** xem xét định dạng, vị trí, kích thước và nguồn.

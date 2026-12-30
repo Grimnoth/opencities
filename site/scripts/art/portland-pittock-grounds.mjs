@@ -5,6 +5,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
+import { isDeepStrictEqual } from 'node:util';
 import sharp from 'sharp';
 import { checkModel, outlinesOf } from '../../../packages/opencities/src/check.mjs';
 import { groundFrom } from '../../../packages/opencities/src/builder/bridges.mjs';
@@ -255,27 +256,45 @@ fence([[-10.3,15.1],[-6.6,19.4],[-1.5,22.45],[4,23.45],[11,23.3],[19,22.42],[25,
 // tread across grade, including both edges on the steep cross-slope.
 // The engine follows smooth floor strips through the actual treads.
 // Use the house generator's 19.68 degree frame and its 0.65 m correction.
-const floors=[];
-function floorStrip(points,width=2.04) {
-  floors.push([width,...points.flatMap(([x,y,h])=>[(east+x)*2,(north+y)*2,h*2].map(v=>round(v*1000)/1000))]);
-}
+const strip=(points,width=2.04)=>[width,...points.flatMap(([x,y,h])=>[(east+x)*2,(north+y)*2,h*2].map(v=>round(v*1000)/1000))];
 const axis=(45-19.68)*PI/180;
 const veranda=(u,d,h)=>[.275*(cos(19.68*PI/180)-sin(19.68*PI/180))+d*cos(axis)-u*sin(axis),
   -.275*(sin(19.68*PI/180)+cos(19.68*PI/180))+d*sin(axis)+u*cos(axis),h];
-floorStrip([veranda(-3.6,13.91,284.19),veranda(3.6,13.91,284.19)],2.13);
-for(const side of [-1,1]){
+// Follow the terrace rim around both turrets in the mansion's unrotated plan.
+// The walking surface extends 0.8 m past each side of a strip. Keep the
+// 1.8 m radius inside the first riser at d=15.35, including the round bends.
+const bearing=19.68*PI/180;
+const wing=points=>points.map(([x,y])=>[x*cos(bearing)+y*sin(bearing),y*cos(bearing)-x*sin(bearing),284.19]);
+// Follow the middle pier between the curved flights. Leave a millimetre at
+// the thresholds for rounding when the coordinates are packed.
+const threshold=15.35-1.8-.001;
+const landing=(u,d=threshold)=>veranda(u,d,284.19);
+const terrace=strip([
+  ...wing([[11.66,-8.54],[13.01,-8.73],[12.47,-7.64],[12.47,-1.51],[13.67,-.88],
+    [14.54,.16],[14.57,.83],[14.36,1.22],[14.56,1.62],[13.93,2.73],[12.42,3.67],
+    [10.55,4.25],[12.42,4.7],[12.42,6.15]]),
+  landing(-3.68,13.72),landing(-2.84,13.52),landing(-2.4),landing(-1.16),landing(-.86,13.46),
+  landing(0,13.84),
+  landing(.86,13.46),landing(1.16),landing(2.4),landing(2.84,13.52),landing(3.68,13.68),
+  ...wing([[6.95,12.08],[5.65,12.08],[4.85,10.14],[4.15,12.12],[3.3,13.37],[1.91,14.14],
+    [1.58,13.93],[1.04,14.14],[0,13.78],[-1.01,12.04],[-6.96,12.08],[-7.01,11.48]])
+],2);
+function flight(side,original=false){
   const turn=[veranda(side*1.87,13.94,284.19),veranda(side*1.87,15.02,284.19)];
   for(let j=0;j<=4;j++){
     const t=PI/2-.2*j;
-    turn.push(veranda(side*1.87*sin(t),15.35+1.87*cos(t),284.13-.15*j));
+    // Descend from the actual threshold to the landing in four equal rises.
+    const h=original ? 284.13-.15*j : 284.19-(284.19-283.56)*j/4;
+    turn.push(veranda(side*1.87*sin(t),15.35+1.87*cos(t),h));
   }
-  // Carry the path down past the fan. A strip ending on the landing has
-  // a round cap that would project the high floor over the last risers.
-  turn.push(veranda(side*.82,17.31,283.56),veranda(side*.48,17.55,283.56),
+  // Fan the two runs out to the shoulders. Continue past the toe so a
+  // rounded end cannot hold the walker above the last risers.
+  if(original)turn.push(veranda(side*.82,17.31,283.56),veranda(side*.48,17.55,283.56),
     veranda(side*.48,17.99,283.56),veranda(side*.48,19.46,282.80),veranda(side*.48,20.03,282.73));
-  floorStrip(turn);
+  else turn.push(veranda(side*1.32,17.65,283.56),veranda(side*1.56,19.10,282.80),veranda(side*1.56,19.9,282.67));
+  return strip(turn);
 }
-floorStrip([veranda(0,17.53,283.56),veranda(0,17.99,283.56),veranda(0,19.46,282.80),veranda(0,20.03,282.73)],3.5);
+const fan=width=>strip([veranda(0,17.53,283.56),veranda(0,17.99,283.56),veranda(0,19.46,282.80),veranda(0,20.03,282.73)],width);
 const lower=[];
 const steps=paths.w233466330;
 for(let i=1;i<steps.length;i++){
@@ -296,13 +315,16 @@ for(let i=1;i<steps.length;i++){
     beam(0xaca699,lift(sub(q,edge),h-.38),lift(add(q,edge),h-.38),hypot(...v)/n+.015,.76,1);
   }
 }
-floorStrip(lower);
-// Preserve unrelated floor records and their order, including the three
-// approach strips at Powell's. Refuse to duplicate a prior Pittock layout.
+const floors=[terrace,flight(-1),flight(1),fan(2),strip(lower)];
+// Upgrade only the exact five strips from #1292, in place. Preserve all
+// other floors and reject conflicting edits on subsequent runs.
 const own=f=>f[1]/2-east>-35&&f[1]/2-east<27&&Math.abs(f[2]/2-north)<50;
 const previous=scene.floors.filter(own);
-if(previous.length)assert.deepEqual(previous,floors,'Reconcile other floor strips at Pittock.');
-else scene.floors.push(...floors);
+const oldVeranda=strip([veranda(-3.6,13.91,284.19),veranda(3.6,13.91,284.19)],2.13);
+if(!previous.length)scene.floors.push(...floors);
+else if(isDeepStrictEqual(previous,[oldVeranda,flight(-1,true),flight(1,true),fan(3.5),strip(lower)]))
+  previous.forEach((f,i)=>{scene.floors[scene.floors.indexOf(f)]=floors[i]});
+else assert.deepEqual(previous,floors,'Reconcile other floor strips at Pittock.');
 // The distant model is only the information panel. It can't cover the
 // mansion or turn its paths into a solid collision box.
 dest=far;
@@ -353,5 +375,7 @@ save('near/'+id+'.bin',full);save('near/'+id+'-small.bin',small);
 save('scene.json',JSON.stringify(data));
 save('trees.bin',Buffer.concat([Buffer.from(trees.buffer),Buffer.from(Int16Array.from(added).buffer)]));
 save('facts.json','{\n'+Object.entries(facts).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)).join(',\n')+'\n}\n');
-save('place.json',withLandmarks(JSON.stringify(place,null,2)+'\n',place.landmarks));
+// Preserve the compact Pioneer Square floor coordinates on a Pittock rebuild.
+if(!isDeepStrictEqual(place,read('place.json')))
+  save('place.json',withLandmarks(JSON.stringify(place,null,2)+'\n',place.landmarks));
 console.log({faces,smallFaces,desktop:full.length,phone:small.length,foot,viewpoint:height([95.55,35.87]),areas:plan.areas,shrubs:plan.shrubs.length,reused,added:added.length/3});

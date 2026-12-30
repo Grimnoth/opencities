@@ -164,7 +164,8 @@ For now, the site also keeps its own copy of every map file, in case something g
 - **To switch it on,** set `SLIM_RELEASE` to `on`, then start "Release" on GitHub. Its last step names the version it copied, and a few minutes later `/api/version` does too.
 - **The live site never goes back.** While `slim` has a newer version than `release`, as on the first day, it waits until `release` has caught up.
 - **While `main` fails, nothing new goes live,** and what is live stays. After an hour an issue says that `release` is stuck. Fix or revert the change on `main`, or start the checks again if the machine failed.
-- **To publish an urgent fix without waiting,** or to go back to how it was, set `SLIM_RELEASE` to `off` and start "Slim copy". The newest `main` then goes live, passed or not. Switching `RELEASE` off does the same.
+- **To publish an urgent fix without waiting,** a maintainer uses the `publish-now` skill, in `.agents/skills/publish-now/SKILL.md`. It skips the wait once and turns it back on.
+- **To go back to how it was,** set `SLIM_RELEASE` to `off` and start "Slim copy". The newest `main` then goes live, passed or not. Switching `RELEASE` off does the same.
 - **`npm run finish` waits 8 minutes for the live site,** which is too short then. It says that the change isn't live yet, and posts and cleans up nothing. Run it again later.
 
 ### How it was set up

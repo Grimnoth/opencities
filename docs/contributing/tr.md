@@ -14,8 +14,6 @@ En kolay yol, hazırlığı yapay zekâna bırakmaktır. [opencities.dev](https:
 5. **Sadelik.** Değişiklik ekranı boğmaz.
 6. **Keyif.** İlk beşi sağlandığında, eldeki kaynakların izin verdiği kadar keyifli yap: hem geliştiriciler için hem de sadece yerin tadını çıkarmak isteyen oyuncular için, özellikle avatarla gezerken.
 
-**Lütfen müzik ekleme.** Sitede müzik yok.
-
 ## Pull request'ine ne olur
 
 1. **Otomatik kontroller** biçimi, konumu, boyutu ve kaynakları inceler.

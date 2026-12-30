@@ -1,4 +1,6 @@
 export const FENCE_HEIGHT = 2.3;
+/** What lies on the ground of a building site. The viewer knows it by these colors, see `YARD` in models.ts. */
+export const DIRT = "#b39a79", STEEL = "#92583e", RUBBLE = ["#988875", "#c3baaa", "#90745b", "#787777", "#aba395"];
 
 /** The posts in meters, with one panel left out for trucks on the longest side.
  * @param {number[][]} ring */

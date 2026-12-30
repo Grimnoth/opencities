@@ -2,6 +2,8 @@ export function outerRight(sign) {
     return (sign.outer ?? sign.arrow) === 'right';
 }
 const cities = {
+    krakow: ['cracow'], gdansk: ['danzig'],
+    santiago: ['santiago de chile', 'nunoa'], 'kuala-lumpur': ['kl', '吉隆坡'],
     bandung: ['kota bandung', 'bandoeng'], oakland: ['oakland ca'], 'redwood-city': ['redwood city ca'],
     'san-francisco-chinatown': ['sf chinatown'], 'new-york-chinatown': ['manhattan chinatown'],
     'los-angeles-chinatown': ['la chinatown'], 'honolulu-chinatown': [],
@@ -54,6 +56,7 @@ const cities = {
     'buenos-aires': [], 'rio-de-janeiro': ['rio'], sydney: ['city of sydney', 'city of sydney council'], wellington: [], 'cape-town': ['kaapstad'],
 };
 const countries = {
+    krakow: 'pl', gdansk: 'pl', santiago: 'cl', 'kuala-lumpur': 'my',
     melbourne: 'au', brisbane: 'au', perth: 'au', adelaide: 'au',
     auckland: 'nz', christchurch: 'nz', 'hamilton-nz': 'nz', tauranga: 'nz',
     houston: 'us', phoenix: 'us', calgary: 'ca', ottawa: 'ca', edmonton: 'ca',
@@ -197,7 +200,7 @@ export function abbreviate(style, input) {
     if (style === 'new-york')
         name = name.replace(/ \(.*\)$/, '');
     let prefix = '', suffix = '';
-    if (['san-francisco', 'new-york', 'los-angeles', 'los-angeles-historic', 'chicago', 'waikiki', 'honolulu', 'new-orleans', 'beverly-hills', 'boston', 'santa-fe'].includes(style)) {
+    if (['san-francisco', 'new-york', 'los-angeles', 'los-angeles-historic', 'chicago', 'waikiki', 'honolulu', 'new-orleans', 'beverly-hills', 'boston', 'santa-fe', 'philadelphia'].includes(style)) {
         const words = name.split(' ');
         const last = words[words.length - 1].toUpperCase().replace(/\.$/, '');
         const type = Object.entries(endings).find(([, list]) => list.includes(last))?.[0];
@@ -248,6 +251,9 @@ export function abbreviate(style, input) {
                 suffix = 'TL';
             }
             name = name.toUpperCase();
+            break;
+        case 'philadelphia':
+            name = name.toUpperCase().replace(/^(NORTH|SOUTH|EAST|WEST)(?= )/, d => directions[d]);
             break;
         case 'beverly-hills':
         case 'boston':

@@ -13,6 +13,7 @@ import { closes, picked } from "@/lib/roaming";
 import type { Step } from "./guide";
 import { Hours, useOpen } from "./hours";
 import { CAMERA, PhotoTools } from "./photo";
+import { BAR, Down, ICON, Named } from "./bar";
 import { Back, useText } from "./text";
 
 const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin";
@@ -70,33 +71,25 @@ function findRegions(signal: AbortSignal, found: (areas: Region[]) => void) {
   void load();
 }
 
-/** The way in: the largest button on the page, with the people you can be standing on it. */
-export const WalkButton = ({ id, place, onClick }: { id: string; place: string; onClick: () => void }) => {
-  const { t, count } = useText(), people = useHere().places[id] ?? 0, words = t("walk.in", { place });
+/** The first button in the row goes in and out of the city, so both look alike and stand in the same spot. */
+const SWITCH = `${BAR} w-full justify-center rounded-lg bg-white text-black shadow-lg select-none hover:bg-[#fff3d9]`;
+/** The way back to the map. */
+export const MapButton = ({ onClick }: { onClick: () => void }) => {
+  const { t } = useText();
   return (
-    <button onClick={onClick} className="group relative flex h-30 lg:h-[clamp(7.5rem,min(28cqi,18dvh),9rem)] items-center overflow-hidden rounded-lg bg-linear-to-b from-[#7fb2dc] to-[#f6dcc0] ps-5 text-start text-black hover:brightness-105 max-sm:h-27 max-sm:ps-4">
-      <span className={`relative z-10 min-w-0 flex-1 ${words.length > 30 ? "text-[clamp(1.05rem,5.2cqi,1.35rem)]" : "text-[clamp(1.25rem,6.6cqi,1.7rem)]"} leading-[1.12] font-bold tracking-tight text-balance`}>{words}{people > 0 && <span className="mt-1 block text-[0.72em] leading-tight font-semibold tracking-normal">{count("walk.with", people)}</span>}</span>
-      <img src={`${FOLDER}/looks/crew-carpet-duck.webp`} alt="" className="h-full max-[22.5rem]:h-[78%] w-auto shrink-0 self-end transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none origin-bottom" />
+    <button onClick={onClick} onMouseDown={(e) => e.preventDefault()} className={SWITCH}>
+      <Named icon={<svg className={`${ICON} rtl:-scale-x-100`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500" /></svg>}><span className="truncate">{t("walk.leave")}</span></Named>
     </button>
   );
 };
 
-/** The way back, in the same place and as large: a map of the city with a pin on it. */
-export const MapButton = ({ onClick }: { onClick: () => void }) => {
-  const { t } = useText();
+/** The way in, on the map itself, so it shows whatever the panel does. It is as tall as the buttons beside it. A phone gets a shorter name for it. */
+export const WalkButton = ({ id, place, onClick }: { id: string; place: string; onClick: () => void }) => {
+  const { t, count } = useText(), people = useHere().places[id] ?? 0, others = people > 0 ? count("walk.with", people) : "";
   return (
-    <button onClick={onClick} className="group relative flex h-30 lg:h-[clamp(7.5rem,min(28cqi,18dvh),9rem)] items-center overflow-hidden rounded-lg bg-linear-to-b from-[#7fb2dc] to-[#f6dcc0] ps-5 text-start text-black hover:brightness-105 max-sm:h-27 max-sm:ps-4">
-      <span className="relative z-10 min-w-0 flex-1 text-[clamp(1.25rem,6.6cqi,1.7rem)] leading-[1.12] font-bold tracking-tight text-balance">{t("walk.leave")}</span>
-      <svg viewBox="0 0 200 150" className="h-full max-[22.5rem]:h-[78%] w-auto shrink-0 self-end transition-transform duration-300 group-hover:scale-105 motion-reduce:transition-none origin-bottom" aria-hidden>
-        <path d="M100 52 190 97 100 142 10 97Z" fill="#8a6a4c" transform="translate(0 6)" /><path d="M100 52 190 97 100 142 10 97Z" fill="#f4ead6" />
-        <path d="M145 74.500 190 97 160 112 115 89.500Z" fill="#7dbb78" /><path d="M10 97 40 82 130 127 100 142Z" fill="#5aa5dc" />
-        <path d="M70 67 160 112M115 59.500 49 92.500M151 77.500 79 113.500" stroke="#fff" strokeWidth="5" fill="none" /><path d="M31 86.500 121 131.500" stroke="#dcc9a4" strokeWidth="3" />
-        <path d="M44 80 58 73 72 80 58 87Z" fill="#ffd98a" /><path d="M44 80V56l14 7v24Z" fill="#e08a4f" /><path d="M72 80V56l-14 7v24Z" fill="#c26d38" /><path d="M44 56 58 49 72 56 58 63Z" fill="#ffc48f" />
-        <path d="M82 72V28l13 6.500v44Z" fill="#4d7fb8" /><path d="M108 72V28l-13 6.500v44Z" fill="#35618f" /><path d="M82 28 95 21.500 108 28 95 34.500Z" fill="#9cc6ec" />
-        <path d="M82 106V88l12 6v18Z" fill="#c95f6b" /><path d="M106 106V88l-12 6v18Z" fill="#a4444f" /><path d="M82 88 94 82 106 88 94 94Z" fill="#f0a0a6" />
-        <circle cx="150" cy="88" r="7" fill="#4c9152" /><circle cx="164" cy="97" r="6" fill="#5aa35f" /><circle cx="140" cy="97" r="5" fill="#3f8046" />
-        <ellipse cx="128" cy="100" rx="9" ry="4" fill="#000" opacity=".25" /><path d="M128 100c-4-13-19-22-19-37a19 19 0 0 1 38 0c0 15-15 24-19 37Z" fill="#f3b32f" /><circle cx="128" cy="63" r="7.500" fill="#fff" />
-      </svg>
+    <button onClick={onClick} onMouseDown={(e) => e.preventDefault()} aria-label={`${t("walk.in", { place })}${others && `, ${others}`}`} className={SWITCH}>
+      <Named icon={<svg className={ICON} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={DRAWN.walk} /></svg>}><span className="truncate lg:hidden">{t("walk.short")}</span><span className="truncate max-lg:hidden">{t("walk")}</span></Named>
+      {others && <span className="truncate text-[13px] font-medium text-black/65 max-xl:hidden">{others}</span>}
     </button>
   );
 };
@@ -107,7 +100,7 @@ export type Ridden = { way: Way; coat: PaintName };
 export type Voyage = { ready: () => boolean; go: (id: string) => Promise<boolean>; stay: () => void };
 
 /** Choosing a person and an outfit, then walking around the city as them. */
-export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, intoVr, mingles, ridden, voyage, paused, starred, full: filled, onFull, onCities, snowy }: { /** The weather is set to snow. */ snowy: boolean; /** The camera circles them to take a picture, so the page puts everything else away. */ onPhoto: (on: boolean) => void; /** A shop someone searched for, whose page opens when they get there. */ found: ShopCard | null; /** The tour here is finished, so on a phone its button is only a star. */ starred: boolean; /** What they rode in the last city. */ ridden: RefObject<Ridden | null>; /** How the page takes them to another city. */ voyage: RefObject<Voyage | null>; /** The list of cities or the globe covers the city. */ paused: boolean; /** Whether the city fills the screen, and how to end that. */ full: boolean; onFull: () => void; /** Opens the list of cities. */ onCities: () => void; /** They pressed the headset button on the map: no avatar to choose, and VR as soon as the city is ready. */ intoVr: boolean; /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the view and VR buttons go among the small buttons. */ vrSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
+export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, barSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, intoVr, mingles, ridden, voyage, paused, full: filled, onFull, snowy }: { /** The weather is set to snow. */ snowy: boolean; /** The camera circles them to take a picture, so the page puts everything else away. */ onPhoto: (on: boolean) => void; /** A shop someone searched for, whose page opens when they get there. */ found: ShopCard | null; /** What they rode in the last city. */ ridden: RefObject<Ridden | null>; /** How the page takes them to another city. */ voyage: RefObject<Voyage | null>; /** The list of cities or the globe covers the city. */ paused: boolean; /** Whether the city fills the screen, and how to end that. */ full: boolean; onFull: () => void; /** They pressed the headset button on the map: no avatar to choose, and VR as soon as the city is ready. */ intoVr: boolean; /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the view and VR buttons go among the small buttons. */ vrSlot: HTMLElement | null; /** The end of the row over the map. */ barSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
   /** The city they are in. Between two cities there is none. */
   const at = places.find((p) => p.id === areaId);
   const { t, count } = useText(), [person, setPerson] = useState("a"), [outfit, setOutfit] = useState<Outfit>("hoodie"), [state, setState] = useState<"idle" | "loading" | "failed">("idle"), [help, setHelp] = useState(true), [known, setKnown] = useState(false);
@@ -520,6 +513,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       <p role="status" className="pointer-events-none absolute bottom-12 left-3 glass rounded-lg px-4 py-3 text-[15px] whitespace-pre-line">{vrHelp}</p>
     </>
   );
+  const riding = t(skiing ? "walk.way.ski" : `walk.way.${way}`);
   const round = "flex min-h-12 touch-manipulation items-center gap-2 glass rounded-lg px-4 text-[15px] font-medium disabled:opacity-60";
   if (photo || indoors) return (
     <>
@@ -555,34 +549,23 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
         onPointerDown={(e) => { if (from.current) return; from.current = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0 }; e.currentTarget.setPointerCapture(e.pointerId); }}
         onPointerMove={(e) => { const f = from.current; if (!f && e.pointerType === "mouse") e.currentTarget.style.cursor = shopAt(e) ? "pointer" : ""; if (f?.id !== e.pointerId) return; f.far += Math.hypot(e.clientX - f.x, e.clientY - f.y); me.current?.look(e.clientX - f.x, e.clientY - f.y); f.x = e.clientX; f.y = e.clientY; }}
         onPointerUp={(e) => { const f = from.current; if (f?.id !== e.pointerId) return; from.current = null; if (f.far < 8 && !e.button) tap(e); }} onPointerCancel={() => { from.current = null; }} />
-      <div className="absolute top-3 left-3 z-10 flex gap-2 max-lg:max-w-[calc(100%-4.75rem)] max-lg:gap-1.5">
-      {/* The list of cities opens over this one, also in full screen. */}
-      <button onClick={onCities} onMouseDown={(e) => e.preventDefault()} aria-label={at ? t("map.choose", { place: fullName(at) }) : t("explore")} title={t("explore")} className={TOP}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="shrink-0" aria-hidden><circle cx="12" cy="12" r="9.500" /><path d="M2.500 12h19M12 2.500c3 2.800 4.200 6 4.200 9.500S15 18.700 12 21.500c-3-2.800-4.200-6-4.200-9.500S9 5.300 12 2.500Z" /></svg>
-        <span className={`${LABEL} lg:max-w-60 lg:truncate lg:font-semibold`}>{at?.name ?? t("explore")}</span>
-        <svg className="shrink-0 max-lg:hidden" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 9l7 7 7-7" /></svg>
-      </button>
-      {/* On a computer, the panel beside the city has a large button for this. */}
-      <button onClick={() => onStep(null)} title={t("walk.leave")} className={`${TOP} max-lg:-order-1 lg:hidden`}><span className="text-[18px] leading-5"><Back /></span><span className={LABEL}>{t("walk.leave")}</span></button>
-        {LIVE && <button onClick={() => { setShared(null); setCrowd(!crowd); }} onMouseDown={(e) => e.preventDefault()} aria-expanded={crowd} aria-label={`${t(social ? "live.public" : "live.private")}${here && here > 1 ? `, ${count("live.here", here)}` : ""}${social && full ? `, ${t("live.full")}` : ""}`} title={t("live.who")} className={TOP}>
-          <Seen on={social} />
-          <span className={`${LABEL} ${social && full ? "max-lg:hidden" : ""}`}>{t(social ? "live.public" : "live.private")}{here !== null && here > 1 && <span className="lg:hidden"> · {here}</span>}</span>
-          {social && full && <span role="status" className={`${LABEL} lg:border-s lg:border-white/40 lg:ps-2`}>{t("live.full")}</span>}
-          {here !== null && here > 1 && <span className="border-s border-white/40 ps-2 max-lg:hidden">{count("live.here", here)}</span>}
-          <svg className={`shrink-0 max-lg:hidden ${crowd ? "rotate-180" : ""}`} width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 9l7 7 7-7" /></svg>
-        </button>}
-        {LIVE && here !== null && <button onClick={invite} onMouseDown={(e) => e.preventDefault()} aria-label={t("invite")} title={t("invite.note")} className={TOP}>
+      {/* The end of the row over the map, which is the same one while someone roams. On a phone they stand beside the small map, where there is room. */}
+      {LIVE && barSlot && createPortal(<div className="z-10 flex shrink-0 gap-2 max-sm:absolute max-sm:top-14 max-sm:left-30 max-sm:max-w-[calc(100vw-9.5rem)]">
+        <button onClick={() => { setShared(null); setCrowd(!crowd); }} onMouseDown={(e) => e.preventDefault()} aria-expanded={crowd} aria-label={`${t(social ? "live.public" : "live.private")}${here && here > 1 ? `, ${count("live.here", here)}` : ""}${social && full ? `, ${t("live.full")}` : ""}`} title={t("live.who")} className={TOP}>
+          <Named icon={<Seen on={social} />}><span className="truncate">{social && full ? <span role="status">{t("live.full")}</span> : t(social ? "live.public" : "live.private")}{here !== null && here > 1 && <> · {here}</>}</span></Named>
+          <Down open={crowd} />
+        </button>
+        {here !== null && <button onClick={invite} onMouseDown={(e) => e.preventDefault()} aria-label={t("invite")} title={t("invite.note")} className={TOP}>
           {/* A person and a plus. */}
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d="M10 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM3.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M19 7.500v6M16 10.500h6" /></svg>
-          <span className={LABEL}>{t("invite")}</span>
+          <Named icon={<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ICON} lg:max-2xl:hidden`} aria-hidden><path d="M10 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM3.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M19 7.500v6M16 10.500h6" /></svg>}><span className="truncate 2xl:hidden">{t("invite.short")}</span><span className="truncate max-2xl:hidden">{t("invite")}</span></Named>
         </button>}
-      </div>
+      </div>, barSlot)}
       {dressing && chooser}
       {door && !crowd && !big && !driving && !hovering && !high && !ride.aboard && <button onClick={() => void goIn()} disabled={entering === "loading"} title="Enter" className="absolute inset-x-0 top-[28%] z-30 mx-auto min-h-12 w-fit max-w-[calc(100%-2rem)] rounded-lg bg-[#f3c56b] px-6 text-lg font-semibold text-black shadow-2xl hover:brightness-105 disabled:opacity-60">{entering === "loading" ? t("walk.loading") : t("walk.enter", { name: door.name })}</button>}
       {door && entering === "failed" && <p role="alert" className="absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.failed")}</p>}
       {LIVE && crowd && <Crowd live={live} social={social} connected={here !== null} still={ride.aboard !== null} named={named} onNamed={showNames} onSocial={(on) => { if (on !== social) mingle(); }} onGo={join} onClose={() => { setCrowd(false); area.current?.focus({ preventScroll: true }); }} />}
       {/* The key starts the animation again on every press. */}
-      {shared && <div key={shared.at} role="status" className="shared absolute top-16 left-3 max-lg:top-17 z-40 flex w-[min(17rem,calc(100%-1.5rem))] items-start gap-2.5 rounded-xl bg-white py-2.5 px-3 text-start text-black shadow-2xl">
+      {shared && <div key={shared.at} role="status" className="shared absolute top-17 left-4 max-sm:top-42 sm:left-5 lg:max-xl:top-31 z-40 flex w-[min(17rem,calc(100%-1.5rem))] items-start gap-2.5 rounded-xl bg-white py-2.5 px-3 text-start text-black shadow-2xl">
         {shared.copied && <svg width="30" height="30" viewBox="0 0 30 30" fill="none" className="shrink-0" aria-hidden><circle className="shared-ring" cx="15" cy="15" r="13" fill="#1d8a4e" /><path className="shared-tick" d="m9 15.500 4.200 4.200L21.500 11" pathLength="1" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /></svg>}
         <div className="min-w-0 flex-1">
           <p className={`pe-7 text-[17px] leading-tight font-bold ${shared.copied ? "text-[#14693a]" : ""}`}>{t(shared.copied ? "invite.copied" : "invite.blocked")}</p>
@@ -591,7 +574,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
         </div>
         <button onClick={() => { setShared(null); area.current?.focus({ preventScroll: true }); }} aria-label={t("walk.close")} className="absolute top-0 right-0 grid size-9 place-items-center rounded-lg hover:bg-black/6 pointer-coarse:size-11"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button>
       </div>}
-      {card && !big && <div role="group" aria-label={t("ride")} className="absolute inset-x-3 top-17 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 glass rounded-lg px-3 py-2 text-[15px] max-lg:top-44 landscape:max-lg:top-3 landscape:max-lg:left-92">
+      {card && !big && <div role="group" aria-label={t("ride")} className="absolute inset-x-3 top-17 lg:max-xl:top-31 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 glass rounded-lg px-3 py-2 text-[15px] max-lg:top-44 landscape:max-lg:top-17 landscape:max-lg:left-76">
         {card.text && <p role="status" className="px-1 font-medium">{card.text}</p>}
         {card.buttons.map(([label, press, main]) => <button key={label} onClick={() => { press(); area.current?.focus({ preventScroll: true }); }} onMouseDown={(e) => e.preventDefault()} className={`min-h-11 rounded-lg px-3 font-semibold ${main ? "bg-[#f3c56b] text-black hover:brightness-105" : "bg-white/20 hover:bg-white/30"}`}>{label}</button>)}
       </div>}
@@ -610,30 +593,30 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       {vr === "failed" && <p role="alert" className="absolute inset-x-6 top-1/3 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.failed")}</p>}
       {skiing && !big && <p className="pointer-events-none absolute bottom-10 left-1/2 z-20 -translate-x-1/2 glass rounded-lg px-4 py-2 text-center text-xl font-semibold whitespace-nowrap tabular-nums max-lg:top-43 max-lg:bottom-auto max-lg:text-base landscape:max-lg:top-32" dir="ltr">{run.kmh} km/h · {run.meters} m</p>}
       {skiing && run.out && !big && <p role="status" className="pointer-events-none absolute bottom-24 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-[#f3c56b] px-4 py-2 text-center text-[15px] font-semibold whitespace-nowrap text-black max-lg:top-55 max-lg:bottom-auto landscape:max-lg:top-44"><span className="pointer-coarse:hidden">{t("walk.ski.break")}</span><span className="hidden pointer-coarse:inline">{t("walk.ski.break.tap")}</span></p>}
-      {help && !guided && !shop && !card && <p role="note" className={`pointer-events-none absolute inset-x-3 mx-auto w-fit ${LIVE ? "top-32 max-w-[max(17rem,calc(100%-24rem))] max-lg:top-48 max-lg:max-w-full" : "top-3 max-w-[calc(100%-30rem)]"} glass rounded-lg px-4 py-2 text-center text-[15px] pointer-coarse:hidden`}>{t(skiing ? "walk.keys.ski" : driving ? (way === "coupe" ? "walk.keys.drive" : "walk.keys.ride") : "walk.keys")}</p>}
-      {help && !skiing && !guided && !big && !shop && !card && <p role="note" className={`pointer-events-none absolute inset-x-6 top-48 mx-auto hidden w-fit landscape:max-lg:top-17 landscape:max-lg:right-3 ${starred ? "landscape:max-lg:left-94" : "landscape:max-lg:left-76"} lg:landscape:top-32 lg:landscape:max-w-[calc(100%-25rem)] glass rounded-lg px-4 py-2 text-center text-[15px] pointer-coarse:block`}>{t(driving ? (way === "coupe" ? "walk.touch.drive" : "walk.touch.ride") : "walk.touch")}</p>}
+      {help && !guided && !shop && !card && <p role="note" className="pointer-events-none absolute inset-x-3 top-32 mx-auto w-fit max-w-[max(17rem,calc(100%-24rem))] glass rounded-lg px-4 py-2 text-center text-[15px] max-lg:top-48 max-lg:max-w-full pointer-coarse:hidden">{t(skiing ? "walk.keys.ski" : driving ? (way === "coupe" ? "walk.keys.drive" : "walk.keys.ride") : "walk.keys")}</p>}
+      {help && !skiing && !guided && !big && !shop && !card && <p role="note" className={`pointer-events-none absolute inset-x-6 top-48 mx-auto hidden w-fit landscape:max-lg:top-17 landscape:max-lg:right-3 landscape:max-lg:left-76 lg:landscape:top-32 lg:landscape:max-w-[calc(100%-25rem)] glass rounded-lg px-4 py-2 text-center text-[15px] pointer-coarse:block`}>{t(driving ? (way === "coupe" ? "walk.touch.drive" : "walk.touch.ride") : "walk.touch")}</p>}
       <SmallMap key={`${areaId} ${areas.length}`} next={neighborsOf(areas, areaId).map((a) => ({ id: a.id, name: places.find((p) => p.id === a.id)?.name ?? a.name, center: a.center }))} onLeave={leave} onPerson={join} city={city} big={big} onBig={(to) => { setBig(to); if (!to) area.current?.focus({ preventScroll: true }); }} />
       {shop && !big && <Shop key={shop.id} shop={shop} onClose={() => { setShop(null); area.current?.focus({ preventScroll: true }); }} />}
       {!big && <Stick onMove={(x, y) => me.current?.push(x, y)} />}
-      {!big && <div role="group" aria-label={t("walk.moves")} className="absolute right-3 bottom-12 z-30 flex gap-2 pointer-coarse:right-4 pointer-coarse:bottom-14 pointer-coarse:grid pointer-coarse:auto-rows-fr pointer-coarse:grid-cols-2">
-        {/* All the same size. On a phone, Down and Emoji are above Hover and Jump. */}
-        {high && <Move name={t("walk.down")} hint={t("walk.shift")} side={1} on={diving} onPress={() => me.current?.dive(true)} onRelease={() => me.current?.dive(false)} icon="M12 5v14M5.500 12.500 12 19l6.500-6.500" />}
-        {here !== null && <Move name={t("live.emoji")} hint="E" side={2} on={emoji} onPress={() => { setTray(false); setEmoji(!emoji); }} icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.500 14.500c.800 1.300 2 2 3.500 2s2.700-.700 3.500-2M9 9.500h.01M15 9.500h.01" />}
-        {!ride.aboard && !skiing && <Move name={t("walk.hover")} hint="H" side={1} on={hovering} onPress={() => me.current?.hover()} icon={isGear(way) ? DRAWN[way] : HOVER} />}
-        {!ride.aboard && <Move name={t("walk.jump")} hint={t("walk.space")} side={2} onPress={jump} icon="M12 19V5M5.500 11.500 12 5l6.500 6.500" />}
+      {/* One cluster of two columns, and each button keeps its spot when another comes or goes. Jump goes up and stands right over Down, which works only in the air. */}
+      {!big && <div role="group" aria-label={t("walk.moves")} className="pointer-events-none absolute right-3 bottom-12 z-30 grid grid-cols-2 gap-2 *:pointer-events-auto pointer-coarse:right-4 pointer-coarse:bottom-14">
+        {here !== null && <Move name={t("live.emoji")} hint="E" spot="col-start-1 row-start-1" on={emoji} onPress={() => { setTray(false); setEmoji(!emoji); }} icon="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM8.500 14.500c.800 1.300 2 2 3.500 2s2.700-.700 3.500-2M9 9.500h.01M15 9.500h.01" />}
+        {!ride.aboard && !skiing && <Move name={t("walk.hover")} hint="H" spot="col-start-1 row-start-2" on={hovering} onPress={() => me.current?.hover()} icon={isGear(way) ? DRAWN[way] : HOVER} />}
+        {!ride.aboard && <Move name={t("walk.jump")} hint={t("walk.space")} spot="col-start-2 row-start-2" onPress={jump} icon="M12 19V5M5.500 11.500 12 5l6.500 6.500" />}
+        {!ride.aboard && <button onClick={() => { setEmoji(false); setTray(!tray); }} onMouseDown={(e) => e.preventDefault()} aria-expanded={tray} aria-label={`${t("walk.ways")}: ${riding}`} title={t("walk.ways")} className={`${MOVE} relative col-start-1 row-start-3 ${tray ? "bg-[#f3c56b] text-black" : "glass"}`}>
+          <Drawn icon={skiing ? SKI : DRAWN[way]} busy={car === "loading"} />
+          <span className="max-w-full min-w-0 truncate">{riding}</span>
+          <span className="pointer-coarse:absolute pointer-coarse:top-3 pointer-coarse:right-2"><Down open={!tray} /></span>
+          <Press hint="F" on={tray} />
+        </button>}
+        {(high || (!ride.aboard && !skiing)) && <Move name={t("walk.down")} hint={t("walk.shift")} spot="col-start-2 row-start-3" off={!high} on={high && diving} onPress={() => me.current?.dive(true)} onRelease={() => me.current?.dive(false)} icon="M12 5v14M5.500 12.500 12 19l6.500-6.500" />}
       </div>}
-      {!big && !ride.aboard && <button onClick={() => { setEmoji(false); setTray(!tray); }} onMouseDown={(e) => e.preventDefault()} aria-expanded={tray} className={`absolute ${starred ? "top-17 left-47 max-w-[calc(100%-12.5rem)]" : "top-29 left-34 max-w-[calc(100%-9.25rem)] landscape:max-lg:top-17"} flex min-h-11 touch-manipulation items-center gap-2 rounded-lg px-3 text-start text-black shadow-lg select-none lg:top-auto lg:right-3 lg:bottom-28 lg:left-auto lg:min-h-18 lg:w-72 lg:max-w-none lg:gap-3 lg:rounded-xl lg:px-4 ${tray ? "bg-[#f3c56b]" : "bg-white hover:bg-[#fff3d9]"}`}>
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 max-lg:size-6 ${car === "loading" ? "animate-pulse" : ""}`} aria-hidden><path d={skiing ? SKI : DRAWN[way]} /></svg>
-        <span className="min-w-0 flex-1"><span className="block truncate text-[15px] leading-tight max-lg:sr-only">{t("walk.ways")}</span><span className="block truncate text-[15px] leading-tight font-semibold lg:text-xl">{skiing ? t("walk.way.ski") : t(`walk.way.${way}`)}</span></span>
-        <kbd className="rounded border border-black/40 px-1.5 text-[12px] leading-5 max-lg:hidden pointer-coarse:hidden" aria-hidden>F</kbd>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 max-lg:size-3.5 ${tray ? "rotate-180" : ""} lg:-scale-y-100`} aria-hidden><path d="M5 9l7 7 7-7" /></svg>
-      </button>}
-      {!big && emoji && here !== null && <section aria-label={t("live.say")} className="ph-no-capture absolute right-3 bottom-28 z-40 w-[min(23rem,calc(100%-1.5rem))] lg:right-17 max-h-[calc(100%-11rem)] overflow-y-auto rounded-xl bg-white p-2 text-black shadow-2xl pointer-coarse:bottom-50 pointer-coarse:max-h-[calc(100%-17rem)] landscape:pointer-coarse:bottom-3 landscape:pointer-coarse:max-h-[calc(100%-1.5rem)]">
+      {!big && emoji && here !== null && <section aria-label={t("live.say")} className="ph-no-capture absolute right-3 bottom-54 z-40 w-[min(23rem,calc(100%-1.5rem))] max-h-[calc(100%-17.5rem)] overflow-y-auto rounded-xl bg-white p-2 text-black shadow-2xl pointer-coarse:bottom-65 pointer-coarse:max-h-[calc(100%-21rem)] landscape:pointer-coarse:bottom-3 landscape:pointer-coarse:max-h-[calc(100%-1.5rem)]">
         <div className="grid grid-cols-8">
           {EMOJI.map((x, n) => <button key={x} onMouseDown={(e) => e.preventDefault()} onClick={() => say(n)} title={n < 8 ? String(n + 1) : undefined} className="grid aspect-square touch-manipulation place-items-center rounded-lg text-[26px] leading-none hover:bg-black/10">{x}</button>)}
         </div>
       </section>}
-      {!big && tray && !ride.aboard && <section aria-label={t("walk.ways")} className="absolute inset-x-3 bottom-12 z-31 ml-auto max-w-lg rounded-xl bg-white p-3 text-black shadow-2xl lg:bottom-49 lg:left-auto lg:w-2xl lg:max-w-none">
+      {!big && tray && !ride.aboard && <section aria-label={t("walk.ways")} className="absolute inset-x-3 bottom-12 z-31 ml-auto max-w-lg rounded-xl bg-white p-3 text-black shadow-2xl lg:bottom-54 lg:left-auto lg:pointer-coarse:bottom-65 lg:w-2xl lg:max-w-none">
         <div role="group" aria-label={t("walk.ways")} className={`grid gap-2 ${canSki ? "grid-cols-5" : "grid-cols-4 landscape:grid-cols-8 lg:grid-cols-8"}`}>
           {canSki && <Tile name={t("walk.way.ski")} drawn={SKI} on={skiing} onPick={() => { void ski(); setTray(false); }} />}
           {WAYS.map((w) => <Tile key={w} name={t(`walk.way.${w}`)} drawn={DRAWN[w]} on={w === way && !skiing} onPick={() => { void use(w); if (w !== "coupe") { setTray(false); area.current?.focus({ preventScroll: true }); } }} />)}
@@ -651,11 +634,11 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   );
 }
 
-/** The buttons over the city's top corner. On phones each has its words below its icon, in up to two short lines, and ends where the small map begins. */
-const TOP = "flex min-h-11 items-center justify-center gap-2 glass rounded-lg px-3 text-[15px] font-medium max-lg:h-13 max-lg:min-w-13 max-lg:max-w-22 max-lg:flex-col max-lg:gap-0.5 max-lg:px-1.5 max-lg:text-[11px] max-lg:leading-[1.1]", LABEL = "max-lg:line-clamp-2 max-lg:text-center max-lg:text-balance";
+/** What the buttons at the end of the row share. */
+const TOP = `${BAR} glass rounded-lg`;
 /** Two people when others can see you, and a lock when they can't. */
 const Seen = ({ on }: { on: boolean }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d={on ? "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.800 3.500 2.800 3.500 5.500" : "M5 11h14v9.500H5ZM8 11V7.500a4 4 0 0 1 8 0V11M12 15v2"} /></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`${ICON} lg:max-2xl:hidden`} aria-hidden><path d={on ? "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7ZM2.500 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M16 4.300a3.500 3.500 0 0 1 0 6.400M18 14.500c2.100.800 3.500 2.800 3.500 5.500" : "M5 11h14v9.500H5ZM8 11V7.500a4 4 0 0 1 8 0V11M12 15v2"} /></svg>
 );
 
 const Icon = ({ path }: { path: string }) => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="shrink-0" aria-hidden><path d={path} /></svg>;
@@ -668,14 +651,17 @@ const Tile = ({ name, drawn, on, onPick }: { name: string; drawn: string; on: bo
   </button>
 );
 
+/** What the buttons in the cluster for moving share. */
+const MOVE = "flex min-h-12 min-w-0 touch-manipulation items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-medium select-none pointer-coarse:min-h-15 pointer-coarse:w-19 pointer-coarse:flex-col pointer-coarse:gap-0.5 pointer-coarse:px-1.5 pointer-coarse:text-[13px]";
+const Drawn = ({ icon, busy }: { icon: string; busy?: boolean }) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${busy ? "animate-pulse" : ""}`} aria-hidden><path d={icon} /></svg>;
+/** The key that does the same. */
+const Press = ({ hint, on }: { hint: string; on?: boolean }) => <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-white/40"}`} aria-hidden>{hint}</kbd>;
 /** One way to move. It acts as soon as it is pressed, or for as long as it is held if it has `onRelease`, and keeps the keyboard with the city, so Space still jumps after a click. */
-function Move({ name, hint, icon, on, side, busy, onPress, onRelease }: { name: string; hint: string; icon: string; on?: boolean; /** Its column on a phone, so no button moves when another comes or goes. */ side?: 1 | 2; busy?: boolean; onPress: () => void; onRelease?: () => void }) {
+function Move({ name, hint, icon, on, spot, off, onPress, onRelease }: { name: string; hint: string; icon: string; on?: boolean; /** Its column and row. */ spot: string; /** It does nothing now, but keeps its place. */ off?: boolean; onPress: () => void; onRelease?: () => void }) {
   return (
-    <button aria-pressed={on} disabled={busy} onMouseDown={(e) => e.preventDefault()} onPointerDown={(e) => { if (e.button !== 0) return; if (onRelease) e.currentTarget.setPointerCapture(e.pointerId); onPress(); }} onPointerUp={onRelease} onPointerCancel={onRelease} onKeyUp={onRelease} onBlur={onRelease} onKeyDown={(e) => { if (!e.repeat && (e.code === "Enter" || e.code === "Space")) { e.preventDefault(); onPress(); } }} onContextMenu={(e) => e.preventDefault()}
-      className={`flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-medium select-none disabled:opacity-60 pointer-coarse:min-h-15 pointer-coarse:min-w-19 pointer-coarse:flex-col pointer-coarse:gap-0.5 pointer-coarse:px-2 pointer-coarse:text-[13px] ${side === 1 ? "pointer-coarse:col-start-1" : side === 2 ? "pointer-coarse:col-start-2" : ""} ${on ? "bg-[#f3c56b] text-black" : "glass"}`}>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={busy ? "animate-pulse" : ""} aria-hidden><path d={icon} /></svg>
-      {name}
-      <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-white/40"}`} aria-hidden>{hint}</kbd>
+    <button aria-pressed={on} aria-disabled={off} onMouseDown={(e) => e.preventDefault()} onPointerDown={(e) => { if (off || e.button !== 0) return; if (onRelease) e.currentTarget.setPointerCapture(e.pointerId); onPress(); }} onPointerUp={onRelease} onPointerCancel={onRelease} onKeyUp={onRelease} onBlur={onRelease} onKeyDown={(e) => { if (!off && !e.repeat && (e.code === "Enter" || e.code === "Space")) { e.preventDefault(); onPress(); } }} onContextMenu={(e) => e.preventDefault()}
+      className={`${MOVE} ${spot} ${on ? "bg-[#f3c56b] text-black" : "glass"}`}>
+      <span className={`contents ${off ? "*:opacity-45" : ""}`}><Drawn icon={icon} /><span className="max-w-full truncate">{name}</span><Press hint={hint} on={on} /></span>
     </button>
   );
 }
@@ -687,7 +673,7 @@ export function Shop({ shop, over = false, onClose }: { shop: ShopCard; /** Over
   const state = now && open(now, shop.day);
   const link = "font-medium text-[#9cc9ee] underline", place = shop.address ?? shop.at.join(",");
   return (
-    <section aria-label={shop.name} className={`absolute top-3 right-17 z-30 max-h-[calc(100%-8rem)] w-80 max-w-[calc(100%-5rem)] max-lg:top-17 ${over ? "max-sm:max-h-[40%]" : "max-sm:max-h-[calc(100%-20rem)]"} overflow-y-auto glass rounded-lg p-4 text-[15px]`}>
+    <section aria-label={shop.name} className={`absolute top-3 right-18.5 z-30 max-h-[calc(100%-8rem)] w-80 max-w-[calc(100%-5rem)] max-lg:top-17 ${over ? "max-sm:max-h-[40%]" : "max-sm:max-h-[calc(100%-20rem)]"} overflow-y-auto glass rounded-lg p-4 text-[15px]`}>
       <div className="flex items-start justify-between gap-2"><h2 className="text-xl leading-tight font-semibold wrap-anywhere">{shop.name}</h2>
         <button onClick={onClose} aria-label={t("walk.close")} className="-mt-2.5 -me-2.5 grid size-11 shrink-0 place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
       <p>{t(KINDS.includes(shop.kind) ? (`shop.kind.${shop.kind}` as Key) : "shop.kind.other")}</p>
@@ -716,7 +702,7 @@ function Crowd({ live, social, connected, still, named, onNamed, onSocial, onGo,
   const number = new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: 1 }), seconds = new Intl.NumberFormat(localeOf(language), { style: "unit", unit: "second" }), [m, km] = unitsOf(language);
   const far = (n: number) => (n < 1000 ? `${number.format(Math.max(5, Math.round(n / 5) * 5))} ${m}` : `${number.format(n / 1000)} ${km}`);
   return (
-    <section aria-label={t("live.who")} className="ph-no-capture absolute top-16 left-3 z-50 flex max-h-[calc(100%-5rem)] w-[min(20rem,calc(100%-1.5rem))] flex-col rounded-xl bg-white p-3 text-start text-black shadow-2xl max-lg:top-17">
+    <section aria-label={t("live.who")} className="ph-no-capture absolute top-17 left-4 z-50 flex max-h-[calc(100%-5.25rem)] lg:max-xl:top-31 lg:max-xl:max-h-[calc(100%-8.75rem)] max-sm:top-42 max-sm:max-h-[calc(100%-11.25rem)] sm:left-5 w-[min(20rem,calc(100%-1.5rem))] flex-col rounded-xl bg-white p-3 text-start text-black shadow-2xl">
       <div className="flex items-center justify-between gap-2"><h2 className="text-lg font-semibold">{t("live.who")}</h2>
         <button onClick={onClose} aria-label={t("walk.close")} className="-my-2 -me-2 grid size-11 place-items-center rounded-lg hover:bg-black/6"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
       <div role="group" aria-label={t("privacy.live")} className="mt-2 grid shrink-0 grid-cols-2 gap-2">
@@ -754,7 +740,7 @@ function SmallMap({ next, onLeave, onPerson, city, big, onBig }: { /** Goes to s
   useEffect(() => { if (size.current === big) return; size.current = big; map.current?.big(big); }, [big]);
   const tool = "grid size-11 place-items-center", icon = (d: string) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={d} /></svg>;
   return (
-    <section aria-label={t("walk.map")} className={`absolute overflow-hidden rounded-lg border-2 border-white shadow-lg ${big ? /* Over the other buttons on phones, and beside them on larger screens. */ "inset-3 z-40 lg:top-30 lg:right-17 lg:bottom-10 lg:left-10 lg:z-20" : "top-17 left-3 z-20 h-24 w-28 lg:top-auto lg:bottom-10 lg:h-36 lg:w-48"}`}>
+    <section aria-label={t("walk.map")} className={`absolute overflow-hidden rounded-lg border-2 border-white shadow-lg ${big ? /* Over the other buttons on phones, and beside them on larger screens. */ "inset-3 z-40 lg:top-17 lg:right-18.5 lg:bottom-10 lg:left-10 lg:z-20" : "top-17 left-4 z-20 h-24 w-28 sm:left-5 lg:top-auto lg:bottom-10 lg:h-36 lg:w-48"}`}>
       <canvas ref={canvas} className="block size-full cursor-pointer" />
       {big && <p className="pointer-events-none absolute top-2 left-2 glass rounded-lg px-3.5 py-2 text-[15px]">{t("walk.map")}</p>}
       <div className={`absolute grid ${big ? "top-2 right-2 glass rounded-lg" : "top-0 right-0"}`}>

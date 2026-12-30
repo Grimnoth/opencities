@@ -1,0 +1,154 @@
+{
+  "id": "ir/mashhad",
+  "name": "Mashhad",
+  "region": "Razavi Khorasan",
+  "country": "Iran",
+  "names": {
+    "zh": {
+      "name": "马什哈德",
+      "region": "礼萨呼罗珊省"
+    },
+    "es": {
+      "name": "Mashhad",
+      "region": "Jorasán Razaví"
+    },
+    "fr": {
+      "name": "Mashhad",
+      "region": "Khorassan Ravazi"
+    },
+    "ja": {
+      "name": "マシュハド",
+      "region": "ラザヴィー・ホラーサーン"
+    },
+    "de": {
+      "name": "Maschhad",
+      "region": "Razavi-Chorasan"
+    },
+    "pt": {
+      "name": "Mashhad",
+      "region": "Coração Razavi"
+    },
+    "it": {
+      "name": "Mashhad",
+      "region": "Razavi Khorasan"
+    },
+    "ko": {
+      "name": "마슈하드",
+      "region": "호라산에라자비주"
+    },
+    "hi": {
+      "name": "मशहद",
+      "region": "रज़वी ख़ोरासान"
+    },
+    "pl": {
+      "name": "Meszhed",
+      "region": "Chorasan-e Rezawi"
+    },
+    "ru": {
+      "name": "Мешхед",
+      "region": "Хорасан-Резави"
+    },
+    "he": {
+      "name": "משהד",
+      "region": "ח'וראסאן רזאווי"
+    },
+    "fi": {
+      "name": "Mašhad",
+      "region": "Khorāsān-e Razavi"
+    },
+    "ar": {
+      "name": "مشهد",
+      "region": "محافظة خراسان رضوي"
+    },
+    "id": {
+      "name": "Masyhad",
+      "region": "Provinsi Razavi Khorasan"
+    },
+    "tr": {
+      "name": "Meşhed",
+      "region": "Razavi Horasan Eyaleti"
+    },
+    "vi": {
+      "name": "Mashhad",
+      "region": "Razavi Khorasan"
+    },
+    "th": {
+      "name": "แมชแฮด",
+      "region": "จังหวัดโฆรอซอเนแรแซวี"
+    }
+  },
+  "kind": "city",
+  "center": [
+    36.288,
+    59.616
+  ],
+  "reach": 3500,
+  "population": 3001184,
+  "populationSource": "https://www.openstreetmap.org/relation/5725142",
+  "qualifies": "Mashhad has about 3,001,184 people.",
+  "osm": "relation/5725142",
+  "wikidata": "Q121157",
+  "style": "mashhad",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1988,
+    "drawn": 1988,
+    "recorded": 1160,
+    "floors": 98,
+    "guessed": 730,
+    "sections": 221,
+    "bridges": 191,
+    "trees": 7593,
+    "mappedTrees": 432
+  },
+  "relief": 61,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "amardan",
+      "license": "MIT",
+      "url": "https://github.com/amardan/opencities",
+      "used": "Shapes of Imam Reza Shrine, Goharshad Mosque, and Tomb of Nader Shah"
+    }
+  ],
+  "view": {
+    "at": [
+      36.2877,
+      59.6151
+    ],
+    "facing": 320,
+    "distance": 560,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      36.28639,
+      59.61333
+    ],
+    "facing": 50,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {"id":"w385252758","name":"Imam Reza Shrine","wikidata":"Q1791841","names":{"zh":"伊玛目礼萨圣陵","es":"Santuario del Imán Reza","fr":"Mausolée de l'imam Reza","ja":"イマーム・レザー廟","de":"Imam-Reza-Schrein","pt":"Santuário do Imã Reza","it":"Santuario dell'Imam Reza","hi":"इमाम रज़ा दरगाह","pl":"Sanktuarium Imama Rezy","ru":"Мавзолей Имама Резы","he":"מקדש האימאם א-רידא","ar":"العتبة الرضوية المقدسة","id":"Makam Imam Reza","tr":"İmam Rıza Türbesi","th":"แฮแรเมเอมอมเรซอ"}},
+    {"id":"w1466432697","name":"Goharshad Mosque","wikidata":"Q2393680","names":{"zh":"哥哈十得清真寺","es":"Mezquita de Goharshad","fr":"Mosquée Goharshad","ja":"ゴハルシャード・モスク","de":"Goharschad-Moschee","it":"Moschea Goharshad","ru":"Мечеть Гохаршад","he":"מסגד גוהרשאד","ar":"مسجد كوهرشاد","id":"Masjid Goharshad","tr":"Gevherşad Camii"}},
+    {"id":"w217783287","name":"Tomb of Nader Shah","wikidata":"Q5957084","names":{"es":"Mausoleo de Nader Sah","fr":"Mausolée de Nader Chah","it":"Mausoleo di Nader Shah","hi":"नादिर शाह का मकबरा","ru":"Мавзолей Надир-шаха","he":"קבר נאדר שאה","ar":"ضريح نادر شاه","tr":"Nadir Şah Afşar'ın Türbesi"}},
+    {"id":"w50772503","name":"Mashhad Railway Station","wikidata":"Q5941905","names":{"zh":"馬什哈德站","fr":"Mashhad","ja":"マシュハド駅","de":"Bahnhof Meschhed","pl":"Stacja kolejowa Meszhed","ru":"Железнодорожная станция Мешхэд","ar":"محطة قطار مشهد"}},
+    {"id":"w98439464","name":"Green Dome","wikidata":"Q6557626","names":{"it":"Gonbad-e Sabz"}}
+  ]
+}

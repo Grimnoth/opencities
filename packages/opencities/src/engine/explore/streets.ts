@@ -1,12 +1,15 @@
 import * as THREE from "three";
 import { pairs } from "../facades.ts";
+import type { Place } from "../data.ts";
 import type { Ground } from "../hills.ts";
 import { inPit, type Pit } from "../pit.ts";
 import type { Solid } from "../pick.ts";
 import type { RoadFacts, Sides } from "../road-facts.ts";
 import { type Piece, roadsOf } from "./roads.ts";
 import { nearRoad, sidewalkEnds, sidewalkWidth } from "./sidewalk-width.ts";
-import { lieOf, mirrorOf } from "./puddles.ts";
+import { lieOf, mirrorOf, nearbyLights, nightSources, type NightSource } from "./puddles.ts";
+import type { Lights } from "../neon.ts";
+import type { VehicleSpot } from "../lanes.ts";
 import { streetFragment, streetVertex } from "../shaders.ts";
 
 type Road = [width: number, ...line: number[]];
@@ -15,6 +18,9 @@ export type Paths = { walk: Road[]; plazas: number[][]; cycles: Road[]; blue: Ro
 export type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> };
 /** How far streets are drawn in detail, how far someone walks before they are drawn again, and how long each piece is. */
 const REACH = 280, AGAIN = 70, STEP = 3;
+
+/** Added to how far a crossing is, which is at most 99 m, so that one number also says that the street is cobbled. `streetFragment` in `shaders.ts` tells the two apart. */
+const COBBLED = 150;
 
 type Sidewalk = Sides & { quay?: boolean };
 // The older, coarse grid blends both levels into one slope. Clipping the
@@ -36,12 +42,14 @@ export function armsOf(roads: Road[]) {
 }
 
 /** Real streets around a person: asphalt, sidewalks, lines and crossings. The map alone has only a picture of the ground. The widths come from the map, and the markings are typical. */
-export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = [], arms = armsOf(roads)) {
-  const cut = inPit(pits), mirror = mirrorOf();
+export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = [], arms = armsOf(roads), small = false) {
+  const cut = inPit(pits), mirror = mirrorOf(small);
   const parks = green.map((g) => { const ring = pairs(g); return { ring, box: new THREE.Box2().setFromPoints(ring) }; });
   const inPark = (p: THREE.Vector2) => parks.some(({ ring, box }) => { if (!box.containsPoint(p)) return false; let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) is = !is; } return is; });
+  // One look for every cobbled street of a place, walking streets included. Without a look of its own, a stone is 14 cm and gray.
+  const stones = { uSett: { value: new THREE.Vector2(0.14, 0.14) }, uSettDark: { value: new THREE.Vector3(0.40, 0.40, 0.405) }, uSettLight: { value: new THREE.Vector3(0.62, 0.60, 0.57) } };
   const mesh = (order: number, walk: number) => {
-    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...skin.defines }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8 }));
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: small ? { ...skin.defines, SMALL: 1 } : { ...skin.defines }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, ...stones, uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8 }));
     m.renderOrder = order; m.frustumCulled = false;
     scene.add(m);
     return m;
@@ -50,7 +58,9 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
   const layers = [sides, asphalt];
   let paths: Paths | undefined;
   let sidewalks: Map<Road, Sidewalk> | undefined;
+  let cobbled: Set<Road> | undefined;
   let cx = Infinity, cz = Infinity, mirrored: Solid[] | undefined;
+  let sourceFile: Lights | null = null, sources: NightSource[] = [], fixed: NightSource[] = [], lastLights = -Infinity;
 
   // Index the actual sidewalk triangles, including the lowered crossings and rounded corners.
   // Store just their index offsets. Heights come from the same packed vertices we draw.
@@ -303,7 +313,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
               into.position.push(x, y + 0.03 + curbRise, z);
               into.lie.push(east, south, sunken);
               into.way.push(side.y / turn, side.x / turn, long);
-              if(layer<=2)into.road.push(at,u*half,w/2,stone??free)
+              if(layer<=2)into.road.push(at,u*half,w/2,stone??(curb||!cobbled?.has(id)?free:free+COBBLED))
               else into.road.push(at,u*half,w/2)
              }
             // A street isn't draped down the walls of a pit, whose own floor is drawn.
@@ -437,6 +447,13 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       }
       cx = Infinity;
     },
+    /** Draws these streets in cobbles instead of asphalt, all with the same look. */
+    cobbles(is: (i: number) => boolean, { size, colors }: NonNullable<Place["cobbles"]>) {
+      cobbled = new Set(roads.filter((_, i) => is(i)));
+      if (size) stones.uSett.value.fromArray(size);
+      if (colors) [stones.uSettDark, stones.uSettLight].forEach(({ value }, i) => { const n = parseInt(colors[i].slice(1), 16); value.set(n >> 16, (n >> 8) & 255, n & 255).divideScalar(255); });
+      cx = Infinity;
+    },
     paths(data: Paths) {
       if (!paths) layers.push(mesh(5.15, data.setts ? 5 : 2), mesh(5.25, 3), mesh(5.3, 4));
       paths = data;
@@ -446,6 +463,19 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       const moved = Math.hypot(x - cx, z - cz) >= AGAIN;
       if (moved) { cx = x; cz = z; build(); indexSides(); }
       if (moved || solids !== mirrored) { mirrored = solids; mirror.draw(solids, cx, cz); }
+    },
+    /** Whether the streets mirror lights now: only after dark in the rain, and never on a phone. */
+    shiny() {
+      const is = !small && skin.uniforms.uNight.value >= 0.05 && skin.uniforms.uStorm.value * (1 - skin.uniforms.uSnow.value) >= 0.01;
+      if (!is) mirror.dark();
+      return is;
+    },
+    /** Chooses the lights to mirror around a spot. Cars move, so this runs every frame, but shop windows change rarely. */
+    lights(file: Lights | null, cars: readonly VehicleSpot[], shops: () => NightSource[], spot: (at: [number, number]) => readonly [number, number], x: number, z: number) {
+      if (file !== sourceFile) { sourceFile = file; sources = file ? nightSources(file, spot, ground) : []; lastLights = -Infinity; }
+      const now = performance.now();
+      if (now - lastLights >= 250) { lastLights = now; fixed = [...sources, ...shops()]; }
+      mirror.lights(nearbyLights(fixed, cars, x, z));
     },
     dispose() { cells.clear(); mirror.dispose(); for (const m of layers) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); } },
   };

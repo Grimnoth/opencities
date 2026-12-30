@@ -305,7 +305,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     arrival?: { show: { value: number }; settled: THREE.ShaderMaterial };
     bytes: number;
   };
-  const standing = new Set<Standing>(), mounted = new Set<() => void>();
+  /** `held` is what was built but isn't drawn yet, because the graphics chip doesn't have it. */
+  const standing = new Set<Standing>(), held = new Set<Standing>(), mounted = new Set<() => void>();
   /** The landmarks whose light shape stands on the map, by their place in the list. */
   const landmarks = new Map<number, Standing["solid"]>(), hidden = new Set<number>();
   let roofRevision=-2;
@@ -313,7 +314,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   let dressing:THREE.Mesh|undefined, lastX=Infinity,lastZ=Infinity, lastWalking=false;
   let closed = false, rails: Awaited<ReturnType<typeof buildRails>> | null = null;
   const ground = groundOf(data.hills), decks = data.decks ?? [];
-  const detail = buildDetail({ ...extras, town: look.photo, open: look.open, conifers: look.conifers }, scene, () => Array.from(standing, (s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
+  const detail = buildDetail({ ...extras, town: look.photo, open: look.open, conifers: look.conifers }, scene, () => Array.from(standing).filter((s) => !held.has(s)).map((s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
   const extra = { defines: detail.defines, uniforms: detail.uniforms };
 
   // Flat layers are painted in order without depth, so they never flicker against each other.
@@ -402,7 +403,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   if (!hills) early.add(makeShadow(shadowVertex, nothing));
   // Trees have a normal at each corner, which makes a program of its own.
   const leaf = nothing.clone().setAttribute("normal", new THREE.BufferAttribute(new Float32Array(3), 3));
-  early.add(...detail.sample(leaf));
+  early.add(...detail.sample(leaf, nothing));
   /** Squares that just arrived, on their way to fully visible. */
   const arriving = new Set<Standing>();
   const compactOf = (g: THREE.BufferGeometry) => compact(bounds(g));
@@ -429,14 +430,18 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       throw error;
     }
   };
-  const putUp = (pieces: Standing[]) => {
+  const show = (pieces: Iterable<Standing>) => {
     for (const { solid, shadow } of pieces) {
       scene.add(solid);
       if (shadow) scene.add(shadow);
     }
+    for (const own of pieces) if (own.arrival) arriving.add(own);
+  };
+  const putUp = (pieces: Standing[], hold = false) => {
+    if (hold) for (const own of pieces) held.add(own);
+    else show(pieces);
     for (const own of pieces) {
       standing.add(own);
-      if (own.arrival) arriving.add(own);
       if (own.model !== undefined) {
         landmarks.set(own.model, own.solid);
         own.solid.visible = !hidden.has(own.model);
@@ -445,6 +450,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   };
   const takeDown = (own: Standing) => {
     standing.delete(own);
+    held.delete(own);
     arriving.delete(own);
     if (own.model !== undefined && landmarks.get(own.model) === own.solid) landmarks.delete(own.model);
     own.solid.removeFromParent();
@@ -453,10 +459,10 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     own.shadow?.material.dispose();
     if (own.arrival) own.solid.material.dispose();
   };
-  const stand = (make: Standing["make"], defines: Defines, fresh = false, model?: number) => {
-    const own = makeStanding(make, defines, fresh, false, model);
+  const stand = (make: Standing["make"], defines: Defines, fresh = false, model?: number, hold = false) => {
+    const own = makeStanding(make, defines, fresh, hold, model);
     try {
-      putUp([own]);
+      putUp([own], hold);
       return own;
     } catch (error) {
       takeDown(own);
@@ -569,6 +575,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
 
   // Famous lights, such as those of the Las Vegas Strip. They come once the city itself is up, because names and round screens show by day too.
   let famous: ReturnType<typeof import("./neon.ts").neon> | null = null, called = 0, since = 0, upstairs: ReadonlySet<string> | null = null;
+  let nightLights: import("./neon.ts").Lights | null = null;
   const again = () => { if (!closed) extras.again?.(); };
   const lightStreet = async () => {
     const [{ neon }, r] = await Promise.all([import("./neon.ts"), fetch(`${extras.base}/lights.json`)]);
@@ -576,7 +583,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     const lights = await r.json();
     const hung = lights.boards || lights.fronts ? (await import("./boards.ts")).hung : undefined;
     if (closed) return;
-    famous = neon(lights, extras.lights!, ground, { uNight: light.uniforms.uNight, uFar, uTime: time, uScale: scale }, detail.small, extras.base, { roads: data.roads, hung, sun: { uSun: light.uniforms.uSun, uBeam: light.uniforms.uBeam, uShade: light.uniforms.uShade } }, true, again);
+    nightLights = lights;
+    famous = neon(lights, extras.lights!, ground, { uNight: light.uniforms.uNight, uFar, uTime: time, uScale: scale }, detail.small, extras.base, { roads: data.roads, hung, storm, sun: { uSun: light.uniforms.uSun, uBeam: light.uniforms.uBeam, uShade: light.uniforms.uShade } }, true, again);
     famous.close(real);
     scene.add(famous.group);
     upstairs = new Set((lights.boards ?? []).flatMap((b: { id?: string }) => b.id ?? []));
@@ -809,6 +817,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     terrain: data.hills?.level ? undefined : hills?.material,
     /** The businesses whose names hang on an upper floor. */
     upstairs: () => upstairs,
+    nightLights: () => nightLights,
     /** What a landmark's detailed version needs from the city. */
     closeUp: {
       scene, small: detail.small, skin: { defines: extra.defines, uniforms: { ...lit, ...extra.uniforms } },
@@ -905,16 +914,16 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
         ...(data.tapers || data.beams ? [() => void stand(() => landmarkGeometry(data.tapers ?? [], data.beams ?? [], ground), { PAINT: 1 })] : []),
       ];
     },
-    /** Steps that build one square. Each is short, so the page can answer in between. */
-    square(spot: Spot, rows: Rows, fresh: boolean) {
+    /** Steps that build one square. Each is short, so the page can answer in between. With `hold`, it shows once `release` gives it to the graphics chip. */
+    square(spot: Spot, rows: Rows, fresh: boolean, hold = false) {
       return squareSteps(spot, rows, (make, defines, model) => {
-        const own = stand(make, defines, fresh, model);
+        const own = stand(make, defines, fresh, model, hold);
         if (castTo.y) spread(own);
       });
     },
     /** Steps that add a square's small pieces to what `square` built. */
-    small(rows: Rows, small: Rows, fresh: boolean) {
-      return inTurn(small.p).map((some) => { const own = new Set(some.map((p) => p[8])), beside = rows.p.filter((p) => own.has(p[8])); return () => { const added = stand(() => partGeometry(some, (id) => rows.k?.[id] ?? 0, ground, look, beside), { PAINT: 1, SURFACES: 1 }, fresh); if (castTo.y) spread(added); }; });
+    small(rows: Rows, small: Rows, fresh: boolean, hold = false) {
+      return inTurn(small.p).map((some) => { const own = new Set(some.map((p) => p[8])), beside = rows.p.filter((p) => own.has(p[8])); return () => { const added = stand(() => partGeometry(some, (id) => rows.k?.[id] ?? 0, ground, look, beside), { PAINT: 1, SURFACES: 1 }, fresh, undefined, hold); if (castTo.y) spread(added); }; });
     },
     /** Mounts all of one square together and lets the caller release it again. */
     mountSquare(spot: Spot, rows: Rows, fresh: boolean) {
@@ -937,8 +946,21 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     /** Draws the shadows that buildings cast on each other again, after more of them have arrived. */
     shade: detail.shade,
-    /** Loads what was just built, so the next shadows don't have to load everything out of view at once. */
-    send: detail.send,
+    /** Whether something that was built still waits for `release`. */
+    holding: () => held.size > 0,
+    /** Gives the graphics chip about this many bytes of what waits, at least one piece, and shows them. Everything goes over, also what is out of view, so the next shadows don't have to load it all at once. */
+    release(most: number) {
+      const some: Standing[] = [];
+      let bytes = 0;
+      for (const own of held) {
+        if (some.length && bytes + own.bytes > most) break;
+        bytes += own.bytes;
+        some.push(own);
+      }
+      for (const own of some) held.delete(own);
+      show(some);
+      detail.send();
+    },
     /** Makes everything again that the graphics chip lost, as when a phone took its memory back. */
     restore(renderer: THREE.WebGLRenderer, done: () => void) {
       for (const s of standing) {

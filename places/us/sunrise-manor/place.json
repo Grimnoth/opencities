@@ -1,0 +1,204 @@
+{
+  "id": "us/sunrise-manor",
+  "name": "Sunrise Manor",
+  "region": "Nevada",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Sunrise Manor",
+      "region": "内华达州"
+    },
+    "es": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "fr": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "ja": {
+      "name": "Sunrise Manor",
+      "region": "ネバダ州"
+    },
+    "de": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "pt": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "it": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "ko": {
+      "name": "Sunrise Manor",
+      "region": "네바다"
+    },
+    "hi": {
+      "name": "Sunrise Manor",
+      "region": "नेवाडा"
+    },
+    "pl": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "ru": {
+      "name": "Санрайз-Мэнер",
+      "region": "Невада"
+    },
+    "he": {
+      "name": "Sunrise Manor",
+      "region": "נבדה"
+    },
+    "fi": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "ar": {
+      "name": "Sunrise Manor",
+      "region": "نيفادا"
+    },
+    "id": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "tr": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "vi": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "ne": {
+      "name": "Sunrise Manor",
+      "region": "Nevada"
+    },
+    "th": {
+      "name": "Sunrise Manor",
+      "region": "มลรัฐเนวาดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    36.1455,
+    -115.05
+  ],
+  "reach": 5600,
+  "population": 205618,
+  "populationSource": "https://www.openstreetmap.org/node/2715787233",
+  "qualifies": "Sunrise Manor has about 205,618 people.",
+  "osm": "node/2715787233",
+  "wikidata": "Q993749",
+  "style": "sunrise-manor",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1120,
+    2576,
+    5880
+  ],
+  "photoSpots": {
+    "near": [
+      36.1746,
+      -115.02
+    ],
+    "mid": [
+      36.1746,
+      -115.02
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 36418,
+    "drawn": 36418,
+    "recorded": 57,
+    "floors": 293,
+    "guessed": 36068,
+    "sections": 420,
+    "bridges": 107,
+    "trees": 89513,
+    "mappedTrees": 644,
+    "joined": 41549,
+    "blocks": 27607,
+    "canopy": 12624,
+    "measured": 63256,
+    "notMeasured": 767
+  },
+  "relief": 452,
+  "built": "2026-12-29",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      36.17432,
+      -115.0206
+    ],
+    "facing": 52,
+    "distance": 135,
+    "rise": 0.11
+  },
+  "walk": {
+    "at": [
+      36.173872,
+      -115.019956
+    ],
+    "facing": 357,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"r10174573","name":"Las Vegas Nevada Temple","wikidata":"Q6492606","names":{"zh":"內華達拉斯維加斯聖殿","es":"Templo de Las Vegas","fr":"Temple mormon de Las Vegas","ja":"ネバダ州ラスベガス神殿","pt":"Templo de Las Vegas"}},
+    {"id":"w1165210719","name":"Sam's Town","wikidata":"Q3545225","names":{"es":"Sam's Town Hotel and Gambling Hall, Las Vegas","fr":"Sam's Town Hotel and Gambling Hall, Las Vegas","ja":"サムズ・タウン・ホテル・アンド・ガムブリング・ホール","de":"Sam's Town Hotel and Gambling Hall, Las Vegas","pl":"Sam's Town Hotel and Gambling Hall","id":"Sam's Town Hotel and Gambling Hall, Las Vegas"}},
+    {"id":"w88930441","name":"Boulder Station","wikidata":"Q4949600","names":{"pl":"Boulder Station"}},
+    {"id":"w311332698","name":"Arizona Charlie's Boulder","wikidata":"Q4791273","names":{"fr":"Arizona Charlie's Boulder","pl":"Arizona Charlie's Boulder"}},
+    {"id":"r7018020","name":"Wetlands Park Nature Center"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2022 and 2018 laser scans"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/las-vegas-temple.mjs",
+      "used": "Shape of Las Vegas Nevada Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/las-vegas-temple-grounds.mjs",
+      "used": "Shape of Las Vegas Nevada Temple grounds"
+    }
+  ],
+  "measured": "2026-12-29",
+  "heights": "Measured by the 2022 and 2018 laser scans where possible, otherwise from OpenStreetMap or estimated"
+}

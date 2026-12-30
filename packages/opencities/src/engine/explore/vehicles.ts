@@ -114,7 +114,7 @@ function shadowOf(light: Light, far: THREE.IUniform<number>, count: number) {
 }
 
 /** The glow around the lamps after dark: a soft disc for each of the four, which grows when the lamp points at whoever looks. */
-function glowOf(light: Light, far: THREE.IUniform<number>, count: number, end: number) {
+function glowOf(light: Light, far: THREE.IUniform<number>, storm: THREE.IUniform<number>, count: number, end: number) {
   // Each corner knows its place on the disc, its side of the car, and front or back.
   const corners: number[] = [], index: number[] = [];
   for (const back of [0, 1]) for (const side of [-1, 1]) {
@@ -127,12 +127,12 @@ function glowOf(light: Light, far: THREE.IUniform<number>, count: number, end: n
   g.setAttribute("corner", new THREE.Float32BufferAttribute(corners, 4));
   for (const name of ["head", "tail"]) g.setAttribute(name, new THREE.InstancedBufferAttribute(new Float32Array(count * 4), 4).setUsage(THREE.DynamicDrawUsage));
   const material = new THREE.ShaderMaterial({
-    uniforms: { ...light, uFar: far, uEnd: { value: end } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    uniforms: { ...light, uFar: far, uStorm: storm, uEnd: { value: end } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
       ${colors}
       attribute vec4 corner, head, tail;
-      uniform float uNight, uEnd, uFar;
-      varying vec2 vAt; varying vec3 vGlow;
+      uniform float uNight, uEnd, uFar, uStorm;
+      varying vec2 vAt; varying vec3 vGlow; varying float vMist;
       void main() {
         vec4 lamp = mix(head, tail, corner.w);
         vec4 world = modelMatrix * instanceMatrix * vec4(lamp.x * corner.z, lamp.yz, 1.0);
@@ -141,6 +141,9 @@ function glowOf(light: Light, far: THREE.IUniform<number>, count: number, end: n
         float size = corner.w < 0.5 ? 0.34 + 0.56 * beam : 0.34 + 0.14 * lamp.w;
         // Never so small that it flickers.
         size = max(size, away * 0.0035);
+        // Scatter only headlights, more through longer and less clear air.
+        vMist = corner.w < 0.5 ? clamp(uStorm, 0.0, 1.0) * smoothstep(0.0, 120.0, away) * (0.4 + 0.6 * clamp(1200.0 / max(uFar, 1.0), 0.0, 1.0)) : 0.0;
+        size *= 1.0 + 0.8 * vMist;
         float much = smoothstep(-0.05, 0.45, facing) * uNight * (1.0 - smoothstep(uEnd * 0.8, uEnd, away)) * (1.0 - smoothstep(uFar * 0.32, uFar * 1.25, away));
         vGlow = much * (corner.w < 0.5 ? HEADLIGHT * (0.42 + 0.58 * beam) : TAILLIGHT * (0.34 + 0.4 * lamp.w));
         // In front of the bodywork that the lamp sits in.
@@ -150,10 +153,12 @@ function glowOf(light: Light, far: THREE.IUniform<number>, count: number, end: n
         vAt = corner.xy; gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */ `
-      varying vec2 vAt; varying vec3 vGlow;
+      varying vec2 vAt; varying vec3 vGlow; varying float vMist;
       void main() {
         float d = length(vAt);
-        gl_FragColor = vec4(vGlow, pow(max(0.0, 1.0 - d), 2.6));
+        float core = pow(max(0.0, 1.0 - d * (1.0 + 0.8 * vMist)), 2.6);
+        float halo = max(0.0, 1.0 - d);
+        gl_FragColor = vec4(vGlow, core + 0.12 * vMist * halo * halo);
       }`,
   });
   return batch(g, material, count, 21);
@@ -321,7 +326,7 @@ export async function vehiclesOf(scene: THREE.Scene, traffic: THREE.InstancedMes
     }
   } catch (error) { dispose(); throw error; }
   const shadow = shadowOf(light, far, count);
-  const end = small ? 186 : 266, glow = glowOf(light, far, count, end), beam = beamOf(light, far, count), flat = [shadow, glow, beam];
+  const end = small ? 186 : 266, glow = glowOf(light, far, storm, count, end), beam = beamOf(light, far, count), flat = [shadow, glow, beam];
   for (const m of flat) { meshes.push(m); own.push(m.geometry); materials.push(m.material); }
   // Where the lamps are on each kind, in meters: head, then tail.
   const lamps = KINDS.map(({ body, across, along, long }) => { const { x, y, z, w } = file.models.get(body)!.lamps; return [x * across, y * along, long - 0.14, z * across, w * along, 0.06 - long]; });

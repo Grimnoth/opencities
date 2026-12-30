@@ -14,8 +14,6 @@ Helpointa on antaa tekoälysi hoitaa valmistelut. Kopioi kehote osoitteesta [ope
 5. **Yksinkertaisuus.** Muutos ei kuormita näyttöä.
 6. **Ilo.** Kun viisi ensimmäistä täyttyvät, tee kokemuksesta niin ilahduttava kuin saatavilla olevat lähteet sallivat: kehittäjille ja pelaajille, jotka haluavat vain nauttia paikasta, etenkin avatarina liikkuessaan.
 
-**Älä lisää musiikkia.** Sivustolla ei ole musiikkia.
-
 ## Mitä pull requestillesi tapahtuu
 
 1. **Automaattiset tarkistukset** käyvät läpi muodon, sijainnin, koon ja lähteet.

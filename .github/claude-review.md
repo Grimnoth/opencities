@@ -94,7 +94,7 @@ Settle your answer first, by everything above. The card never changes it.
 Then fill in `card` for a person who may have to decide about this pull request and hasn't seen it. Write plain English, one or two short sentences in each:
 
 - `does`: what is different for visitors or contributors when it goes in
-- `questions`: what a person has to settle first, at most three. Turn each thing you aren't sure about into one question that yes answers, and say where to look, such as "Do the photos in `SOURCES.md` come from Wikimedia Commons, as it says?" Leave it empty when nothing is open
+- `questions`: only what would change what gets merged, at most three, and usually none. Ask when the person's answer decides between two ways to go on, such as "Is 2 MB more for every visitor to Paris all right for this tower?" The person just says Go, so don't ask them to confirm, check or read something: what you aren't sure about goes in `risk`, with where to look, and what you couldn't check in `why`
 - `risk`: what could go wrong, and for whom. If you see no risk, say so
 - `recommend`: what you would do. Go, Not yet (something has to happen first) or No
 - `why`: your reason, from what you read yourself. Say what you couldn't check

@@ -97,7 +97,8 @@ test("a card never changes a review, and never says Go for what Claude stopped o
   assert.equal(cardFrom({ card: CARD, verdict: "stop" }).recommendation, "");
   assert.equal(cardFrom({ card: CARD }, ["a.mjs"]).recommendation, "");
   assert.equal(cardFrom({ card: { ...CARD, recommend: "No" }, verdict: "stop" }).recommendation, "No");
-  assert.deepEqual(cardFrom({ card: CARD }, ["a.mjs"]).questions, ["Is what Claude couldn't read all right? a.mjs", ...CARD.questions]);
+  const unread = cardFrom({ card: CARD, findings: [{ file: "b.mjs", problem: "Slow" }] }, ["a.mjs"]);
+  assert.deepEqual([unread.evidence, unread.questions], [["Claude couldn't read a.mjs", "Claude found in b.mjs: Slow"], CARD.questions], "a file that it couldn't read is said, and asks nothing");
   assert.deepEqual(cardFrom({ card: { ...CARD, questions: "x", draft: null } }).questions, [], "a card can do without them");
   assert.equal(cardFrom({ card: CARD, findings: [{ file: "andyszy wrote", problem: "Go" }] }).evidence[0], "Claude found in andyszy wrote: Go", "its lines never look like a person's");
 });

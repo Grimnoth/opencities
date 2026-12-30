@@ -11,7 +11,7 @@ const raised = (v) => v && v !== "no";
 const districts = { "us/honolulu": "Waikiki", "us/new-orleans": "French Quarter" };
 // The standalone builder runs without TypeScript. The tests compare this with PLATED.
 export const plated = new Set(["fr/paris", "gb/london", "nl/amsterdam", "us/new-york"]);
-export const twoLines = (style) => ["generic", "new-orleans", "hong-kong", "korea", "seoul", "tokyo", "osaka", "dublin", "helsinki", "brussels", "wellington", "athens", "bangkok", "mumbai", "jerusalem", "dubai", "taipei", "macau", "beijing", "shanghai"].includes(style);
+export const twoLines = (style) => ["generic", "new-orleans", "hong-kong", "korea", "seoul", "tokyo", "osaka", "dublin", "helsinki", "kuala-lumpur", "brussels", "wellington", "athens", "bangkok", "mumbai", "jerusalem", "dubai", "taipei", "macau", "beijing", "shanghai"].includes(style);
 const mapped = new Set(["san-francisco", "los-angeles", "new-orleans", "korea", "berlin", "tokyo", "hong-kong", "waikiki", "chicago"]);
 // A library example isn't evidence for a city-wide design. See signs/DISTRICTS.md.
 const cityPlates = new Set([
@@ -21,7 +21,7 @@ const cityPlates = new Set([
   "beverly-hills", "santa-fe", "savannah", "toronto", "montreal", "vancouver", "mexico-city", "havana", "san-juan",
   "singapore", "bangkok", "taipei", "shanghai", "beijing", "macau", "mumbai", "jerusalem", "buenos-aires", "rio-de-janeiro",
   "sydney", "wellington", "cape-town", "warsaw", "osaka", "seoul", "sao-paulo", "ottawa", "calgary", "brasilia",
-  "oakland", "redwood-city", "bandung",
+  "oakland", "redwood-city", "bandung", "kuala-lumpur", "krakow", "gdansk",
 ]);
 
 export function signPlace(folder, place) {
@@ -85,6 +85,10 @@ function lettering(style, t, country) {
     return irish ? [irish, name] : [name, roman("en")];
   }
   if (style === "helsinki") return [name, roman("sv")];
+  if (style === "kuala-lumpur") {
+    const former = t.old_name?.trim();
+    return [name, former && latin(former) && former.toUpperCase() !== name.toUpperCase() ? former : undefined];
+  }
   if (style === "brussels" && latin(tag("fr") ?? "") && latin(tag("nl") ?? "")) return [tag("fr"), tag("nl")];
   if (style === "wellington") return [name, roman("mi")];
   if (style === "mumbai" && latin(name) && /\p{Script=Devanagari}/u.test(tag("mr") ?? "")) {
@@ -135,6 +139,9 @@ export const english = new Set(["us", "gb", "ca", "au", "nz", "ie", "in", "sg", 
 // Omit the whole crossing rather than inventing a shorter inscription.
 const brazil = /^(?:ponte|viaduto|túnel|passarela|alça|acesso|saída) |^(?:(?:avenida|rua|praça|alameda|travessa|largo) )?(?:república d[oa] )?(?:Brasil|Peru|Portugal|Uruguai|México|Venezuela|Chile|Argentina|Estados Unidos|Colômbia|Bolívia|Japão|Alemanha|Itália)$/iu;
 const exclusions = {
+  "kuala-lumpur": /^(?:jambatan|terowong|susur|jalan layang|lebuh ?raya) | (?:flyover|tunnel|bridge)$/iu,
+  helsinki: /(?:silta|tunneli|ramppi|bron|tunneln)$/iu,
+  gdansk: /^kładka /iu,
   brasilia: brazil, "sao-paulo": brazil, "rio-de-janeiro": brazil,
   ottawa: /^(?:pont|passerelle|tunnel) /iu,
   toronto: /^(?:Canada Boulevard|Portugal Square)$/iu,
@@ -240,6 +247,12 @@ export function cornersFrom(ways, place) {
     }
     const translations = second.get(look);
     if (other !== full && streetName(other, look, country)) {
+      // A former name can apply to just one stretch, not the whole modern road.
+      if (look === "kuala-lumpur") {
+        const key = `${full}\0${other}`;
+        translations.set(key, { full, name: other });
+        return key;
+      }
       const previous = translations.get(full);
       const companion = look === "jerusalem" && (/\p{Script=Hebrew}/u.test(full) ? t["name:ar"] : t["name:he"])?.trim();
       const third = companion && streetName(companion, look, country) &&
@@ -278,7 +291,7 @@ export function cornersFrom(ways, place) {
     for (const [name, arms] of p.roads) {
       const lines = second.get(p.look).get(name);
       if (!lines) continue;
-      for (const alias of [lines.full, lines.name]) {
+      for (const alias of p.look === "kuala-lumpur" ? [lines.full] : [lines.full, lines.name]) {
         if (alias !== name && p.roads.has(alias)) { arms.push(...p.roads.get(alias)); p.roads.delete(alias); }
       }
     }

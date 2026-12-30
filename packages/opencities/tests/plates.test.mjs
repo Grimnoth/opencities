@@ -13,6 +13,14 @@ import { project } from "../src/builder/geo.mjs";
 import { projectedDistricts } from "../src/engine/explore/signs/districts.js";
 import * as lettering from "../src/engine/explore/signs/index.js";
 
+test("the corrected blades keep directions from the street name in their local positions", () => {
+  const name = "North Broad Street";
+  assert.deepEqual(lettering.abbreviate("philadelphia", name), { name: "N BROAD", prefix: "", suffix: "ST" });
+  assert.deepEqual(lettering.letteringFor("philadelphia", { name }), ["Drawn lettering"]);
+  assert.match(lettering.toSVG("calgary", { name: "17 Avenue SW" }), />17 AVE SW</);
+  assert.match(lettering.toSVG("montreal", { name: "Rue Sainte-Catherine Est" }), />Rue<.*>est<.*>Sainte-Catherine</);
+});
+
 test("wall plates use the same lettering and proportions as street posts", () => {
   for (const [style, blade, name] of [[PARIS, "paris", "Rue des Écouffes"], [LONDON, "london", "Albert Street"], [AMSTERDAM, "amsterdam", "Bellamydwarsstraat"]]) {
     const size = lettering.measure(blade, { name });

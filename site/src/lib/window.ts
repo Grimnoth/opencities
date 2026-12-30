@@ -47,8 +47,17 @@ export const NOISE = 15;
 /** The limits in "Speed" in BUILDING.md that a timing is held to, in milliseconds. */
 export const OPENS_WITHIN = 2000, FREEZES_UNDER = 200;
 
-/** Puts each value, smallest first, on the lowest level where it doesn't cover another one. `apart` is how far apart two dots are at least, in the values' unit. */
-export function stack(values: number[], apart: number): number[] {
-  const last: number[] = [];
-  return values.map((v) => { let level = last.findIndex((l) => v - l >= apart); if (level < 0) level = last.length; last[level] = v; return level; });
+/** One bar of a histogram: the values from `from` up to, but not including, `to`. */
+export type Bin = { from: number; to: number; values: number[] };
+/** How wide the bars are on a scale from 0 to `most`: 1, 2 or 5 times a power of ten, so that at most 30 fit. */
+export function binWidth(most: number): number {
+  // When nothing took any time, such as places that never froze, any width will do.
+  if (!(most > 0)) return 1;
+  const ten = 10 ** Math.floor(Math.log10(most / 30));
+  return [1, 2, 5, 10].map((n) => n * ten).find((w) => most / w <= 30)!;
+}
+/** Sorts values into bars of one width from zero, without the empty ones. The last bar takes `max` itself, where the scale ends there. */
+export function binsOf(values: number[], width: number, max = Infinity): Bin[] {
+  const by = Map.groupBy([...values].sort((a, b) => a - b), (v) => Math.floor((v === max ? v - width : v) / width));
+  return [...by].map(([i, vs]) => ({ from: i * width, to: (i + 1) * width, values: vs }));
 }

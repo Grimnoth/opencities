@@ -1,0 +1,13 @@
+{
+  "id": "w1307354187",
+  "name": "Unnamed building",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1307354187",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Built since the 2018 laser scan, which shows open ground here, so it came out 2.5 m tall. The height is estimated for a parking structure of three levels.",
+  "sections": [
+    {"outline":[[34.1898781,-118.9191658],[34.1895202,-118.9191622],[34.1895267,-118.9181877],[34.1895578,-118.918188],[34.1895583,-118.9181123],[34.1898298,-118.9181151],[34.1898292,-118.9181965],[34.1898847,-118.918197]],"top":9,"windows":"bands"}
+  ]
+}

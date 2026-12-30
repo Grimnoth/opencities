@@ -11,7 +11,7 @@ import { readPull, reviewBuildings } from "./buildings-lane.mjs";
 import { changesOf, privateIn, sharedOf } from "./findings.mjs";
 import { NO_HOOKS, backToPull, cell, diffCommand, gently, checks, isCode, contributed, mainRemote, missing, must, readForTrain, pictures, placeAt, REPO, REVIEW, run, sheet, speedOf, tour, withSite } from "./pull-request.mjs";
 import { split } from "./split.mjs";
-import { readAs, readWord } from "./train.mjs";
+import { readAs, readRaw, readWord, skillLink } from "./train.mjs";
 
 const train = process.argv.includes("--train"), asked = process.argv.slice(2).filter((a) => a !== "--train"), flag = asked.indexOf("--read"), read = flag < 0 ? null : asked[flag + 1], numbers = [...new Set(flag < 0 ? asked : asked.slice(0, flag))], number = numbers[0], all = asked.join() === "buildings", stop = (m) => { console.error(m); process.exit(1); };
 if (!all && (!numbers.length || !numbers.every((n) => /^\d+$/.test(n)) || ((read || train) && numbers.length > 1))) stop("Name a pull request, such as: npm run review -- 31");
@@ -38,9 +38,9 @@ const tree = resolve(root, `../opencities-pr-${number}`), out = join(root, ".cac
 const pr = JSON.parse(await must("gh", ["pr", "view", number, "-R", REPO, "--json", "title,author,state,createdAt,headRefOid,headRefName,url"], { cwd: root })), sha = pr.headRefOid;
 console.log(`#${number} ${pr.title}, by ${pr.author.login} (${pr.state.toLowerCase()})`);
 await must("git", [...fetchMain, `refs/pull/${number}/head`], { cwd: root });
-/** Whether git's changes in `range` add a symbolic link, which no place needs. */
-const linksIn = async (range) => (await must("git", ["diff", "--raw", "-z", ...range], at)).split("\0").some((l) => /^:\d+ 120000 /.test(l));
-const LINK = "This pull request adds a symbolic link, which no place needs. Look at it by hand.";
+/** Whether git's changes in `range` add a symbolic link. Only one to our own skill of the same name may come in. */
+const linksIn = async (range) => readRaw(await must("git", ["diff", "--raw", "--no-abbrev", "--no-renames", "-z", ...range], at)).some((c) => c.mode === "120000" && !skillLink(c));
+const LINK = "This pull request adds a symbolic link that isn't .claude/skills/NAME leading to ../../.agents/skills/NAME. Look at it by hand.";
 let readTree = null, r;
 if (train) {
   // What a person reads for a train is the pull request's own commit joined with main by git, and nothing that a review or anybody added on this computer.

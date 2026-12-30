@@ -58,7 +58,7 @@ Map: OpenCities (opencities.dev), © OpenStreetMap contributors (openstreetmap.o
 
 - Don't remove, cover or hide the credit on the map.
 - Don't suggest that OpenCities or its contributors made or endorse your project.
-- Don't reuse the music or the avatars from opencities.dev. They aren't in this repository or covered by its licenses.
-- Don't reuse the portraits of the core builders in `site/public/brand/builders`. They belong to the people in them and aren't covered by this repository's licenses.
+- Don't reuse the avatars from opencities.dev. They aren't in this repository or covered by its licenses.
+- Don't reuse the portraits of the core builders and reviewers in `site/public/brand/builders`. They belong to the people in them and aren't covered by this repository's licenses.
 
 Not sure how to credit something? [Open an issue](https://github.com/william-wei-zhu/opencities/issues) and ask.

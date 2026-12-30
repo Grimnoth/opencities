@@ -1,0 +1,254 @@
+{
+  "id": "ir/shiraz",
+  "name": "Shiraz",
+  "region": "Fars Province",
+  "country": "Iran",
+  "names": {
+    "zh": {
+      "name": "设拉子",
+      "region": "法尔斯省"
+    },
+    "es": {
+      "name": "Shiraz",
+      "region": "Fars"
+    },
+    "fr": {
+      "name": "Chiraz",
+      "region": "Fars"
+    },
+    "ja": {
+      "name": "シーラーズ",
+      "region": "ファールス"
+    },
+    "de": {
+      "name": "Schiras",
+      "region": "Fars"
+    },
+    "pt": {
+      "name": "Xiraz",
+      "region": "Fars (província)"
+    },
+    "it": {
+      "name": "Shiraz",
+      "region": "Provincia di Fars"
+    },
+    "ko": {
+      "name": "시라즈",
+      "region": "파르스주"
+    },
+    "hi": {
+      "name": "शीराज़",
+      "region": "फ़ार्स"
+    },
+    "pl": {
+      "name": "Sziraz",
+      "region": "Fars"
+    },
+    "ru": {
+      "name": "Шираз",
+      "region": "Фарс"
+    },
+    "he": {
+      "name": "שיראז",
+      "region": "פארס (פרובינציה)"
+    },
+    "fi": {
+      "name": "Šīrāz",
+      "region": "Fārs"
+    },
+    "ar": {
+      "name": "شيراز",
+      "region": "محافظة فارس"
+    },
+    "id": {
+      "name": "Syiraz",
+      "region": "Provinsi Fars"
+    },
+    "tr": {
+      "name": "Şiraz",
+      "region": "Fars Eyaleti"
+    },
+    "vi": {
+      "name": "Shiraz",
+      "region": "Fars (tỉnh)"
+    },
+    "th": {
+      "name": "ชีรอซ",
+      "region": "จังหวัดฟอร์ส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.615,
+    52.545
+  ],
+  "reach": 3500,
+  "population": 1565572,
+  "populationSource": "https://www.openstreetmap.org/relation/8167754",
+  "qualifies": "Shiraz has about 1,565,572 people.",
+  "osm": "relation/8167754",
+  "wikidata": "Q6397066",
+  "style": "shiraz",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 23828,
+    "drawn": 23828,
+    "recorded": 122,
+    "floors": 580,
+    "guessed": 23126,
+    "sections": 160,
+    "bridges": 502,
+    "trees": 48258,
+    "mappedTrees": 497
+  },
+  "relief": 276,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      29.61759,
+      52.54469
+    ],
+    "facing": 315,
+    "distance": 520,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      29.61695,
+      52.54555
+    ],
+    "facing": 310,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {
+      "id": "r1082541",
+      "name": "Arg of Karim Khan",
+      "wikidata": "Q206220",
+      "names": {
+        "zh": "卡里姆汗堡",
+        "fr": "Citadelle de Karim Khan",
+        "ja": "カリームハーン城塞",
+        "de": "Zitadelle des Karim Khan",
+        "it": "Cittadella di Karim Khan",
+        "hi": "करीम खान गढ़",
+        "ru": "Крепость Керим-хан",
+        "he": "ארג-י כרים ח'אן",
+        "ar": "قلعة كريم خان زند",
+        "id": "Benteng Karim Khan",
+        "tr": "Kerim Han Kalesi"
+      }
+    },
+    {
+      "id": "r2982490",
+      "name": "Nasir-ol-Molk Mosque",
+      "wikidata": "Q1962312",
+      "names": {
+        "zh": "莫克清真寺",
+        "es": "Mezquita de Nasir-al-Mulk",
+        "fr": "Mosquée Nasir-ol-Molk",
+        "ja": "ナスィーロル・モルク・モスク",
+        "de": "Nasir al-Mulk-Moschee",
+        "it": "Moschea di Nasir ol Molk",
+        "hi": "नासीर-ओएल-मोल्क मस्जिद",
+        "pl": "Różowy Meczet",
+        "ru": "Мечеть Насир-ол Молк",
+        "he": "מסגד נסיר אל-מולכ",
+        "fi": "Nasir-ol-Molkin moskeija",
+        "ar": "مسجد نصير الملك",
+        "id": "Masjid Nasir al-Mulk",
+        "tr": "Nasır el-Mülk Camii",
+        "th": "มัสยิดแนซีโรลโมลก์"
+      }
+    },
+    {
+      "id": "w380807926",
+      "name": "Tomb of Hafez",
+      "wikidata": "Q129479",
+      "names": {
+        "zh": "哈菲兹墓",
+        "es": "Tumba de Hafez",
+        "fr": "Mausolée de Hafez",
+        "ja": "ファーフェズ廟",
+        "de": "Tomb von hafiz",
+        "pt": "Túmulo de Hafez",
+        "it": "Tomba di Hafez",
+        "ko": "하페즈의 무덤",
+        "pl": "Mauzoleum Hafeza",
+        "he": "קבר חאפז",
+        "ar": "ضريح حافظ الشيرازي",
+        "tr": "Hâfıziye"
+      }
+    },
+    {
+      "id": "w741730189",
+      "name": "Shah Cheragh",
+      "wikidata": "Q1957722",
+      "names": {
+        "zh": "灯王之墓",
+        "fr": "Shah Cheragh",
+        "ja": "シャー・チェラーグ廟",
+        "de": "Schah Tscheragh",
+        "pt": "Shah Cheragh",
+        "it": "Shah Ceragh",
+        "hi": "शाह चेरघ",
+        "ru": "Мавзолей Шах-Черах",
+        "he": "שאה צ'ראע'",
+        "ar": "العتبة الأحمدیة",
+        "id": "Shah Cheragh",
+        "tr": "Şah Çerağ",
+        "th": "ชอฮ์แชรอฆ"
+      }
+    },
+    {
+      "id": "w380807927",
+      "name": "Eram Garden",
+      "wikidata": "Q127963",
+      "names": {
+        "zh": "天堂花园",
+        "es": "Jardín Eram",
+        "fr": "Jardin d'Eram",
+        "ja": "エラム庭園",
+        "de": "Bāgh-e Eram",
+        "it": "Giardino Eram",
+        "ko": "에람 정원",
+        "hi": "बाग़ ए इरम",
+        "ru": "Эрам",
+        "he": "גן אראם",
+        "ar": "حديقة أرم",
+        "id": "Taman Eram",
+        "tr": "Eram Bahçesi",
+        "vi": "Vườn Eram"
+      }
+    }
+  ],
+  "private": [
+    "w303589963",
+    "w727308797",
+    "w739539952"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    }
+  ]
+}

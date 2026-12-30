@@ -142,6 +142,20 @@
     {"id":"w832411386","name":"Bishop Museum","wikidata":"Q826520","names":{"zh":"毕夏普博物馆","fr":"Musée Bishop","ja":"バーニス・P・ビショップ博物館","de":"Bishop Museum","it":"Museo Berenice Pauhai Bishop","ko":"비숍 박물관","ru":"Музей имени Бернис П. Бишоп","he":"מוזיאון בישוף","fi":"Bishop Museum"}}
   ],
   "private": ["w488795906", "w490412605", "w798999566", "w1356512613"],
+  "unfinished": [
+    {"id":"w1358433717","why":"Not a house. A flat roof of about 7 by 5 m on Diamond Head's rim, by the 2020 laser scan. The map says only that it is a building, so it was drawn with windows and a tiled roof.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w1358433718","why":"Not a house. A flat roof of about 7 by 5 m on Diamond Head's rim, by the 2020 laser scan. The map says only that it is a building, so it was drawn with windows and a tiled roof.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w310146324","why":"An underground garage, drawn as a building 11 m tall. The 2020 laser scan shows open ground here.","source":"https://www.openstreetmap.org/way/310146324","checked":"2026-12-30"},
+    {"id":"w441381362","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w310570209","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w489210252","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w488795888","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w542864152","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w669344457","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w295171179","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w230065479","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"},
+    {"id":"w450416631","why":"The map drew this before the 2020 laser scan, which shows open ground here.","source":"https://www.usgs.gov/3d-elevation-program","checked":"2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

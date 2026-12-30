@@ -19,10 +19,6 @@ Archivo Narrow, Barlow, Barlow Condensed, Cabin, Cinzel, Daikonic Transit Sans, 
 
 The plain sign, the low signs on two legs and the 110 m viewing distance are adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city) (MIT, © 2026 dannomayernotabot). See [JETPACK-CITY-LICENSE](packages/opencities/src/engine/explore/signs/JETPACK-CITY-LICENSE). No colors were taken from its table by country, which gives no sources.
 
-## Not included: the music
-
-The background music that opencities.dev had until December 2026 is not in this repository and is not covered by the MIT License or the ODbL. It was made with ElevenLabs Music through Higgsfield for the site only. Please don't copy or reuse it.
-
 ## Sources under other terms
 
 A place with sources of its own lists them in `SOURCES.md` in its folder, such as [Vancouver's](places/ca/vancouver/SOURCES.md). They are part of this license. Sources that many places share are here.

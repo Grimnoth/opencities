@@ -1,9 +1,9 @@
 import * as THREE from "three";
 import { aside } from "./aside.ts";
-import { prepare } from "./prepare.ts";
+import { caughtUp, handed, prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
-import { lawn, patchFor } from "./lawn.ts";
+import { lawn, patches, patchFor } from "./lawn.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
@@ -12,7 +12,7 @@ export type Spot = { index: number; name: string; /** Its own spot in the scene.
 export type Cost = { triangles: number; bytes: number };
 type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** Where each picture is on the sheet. */ spots?: number[][] };
 type Shown = { spot: Spot; cost: Cost; away: () => void; own?: Own };
-type Patch = { rank: (feet: THREE.Vector3) => number; follow: (feet: THREE.Vector3 | undefined, dt: number, left: Cost, first: boolean, overlap: boolean) => void };
+type Patch = { /** Whether someone walks on this lawn or near it. */ wanted: (feet: THREE.Vector3) => boolean; rank: (feet: THREE.Vector3) => number; follow: (feet: THREE.Vector3 | undefined, dt: number, left: Cost, first: boolean, overlap: boolean) => void };
 type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3; grass?: Patch };
 
 /** Meters from a landmark where its detail starts to load, and where it is let go. */
@@ -66,6 +66,14 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
   const shown = new Map<number, Shown>(), failed = new Set<number>(), eye = new THREE.Vector3(), device = host.small ? "small" : "large", costs = new Map<number, Cost>(), view = new THREE.Frustum();
   const lawns: Patch[] = [];
   const resting: ((left: Cost) => void)[] = [];
+  /** Room kept for the grass while someone walks near a lawn. */
+  let turf: Cost | undefined;
+  /** Landmarks that gave their room to the grass, and how large each looked then. They stay out while people turn around, because loading one again stops the picture. */
+  const spared = new Map<Spot, number>();
+  /** Where a landmark's lawns lie. Its own box is only the plain shape's, such as one flagpole for a whole park. */
+  const parks = new Map<Spot, THREE.Box3>();
+  /** How large a landmark looks from someone's feet, whichever way they face. Its lawns count as 40 m, because from farther away they look much like the plain ground. */
+  const looks = (s: Spot, feet: THREE.Vector3) => Math.max(s.box.getSize(size).length() / Math.max(1, s.box.distanceToPoint(feet)), 40 / Math.max(1, parks.get(s)?.distanceToPoint(feet) ?? Infinity));
   let loading: { spot: Spot; stop: AbortController } | null = null, gone = false;
   const away = (s: Spot) => s.box.distanceToPoint(eye);
   const size = new THREE.Vector3(), projection = new THREE.Matrix4(), ranks = new Map<Spot, number>();
@@ -143,6 +151,8 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
   const residents = () => [...shown.values()].map((s) => ({ s, cost: s.cost, far: order(s.spot) }));
   const roomFor = (spot: Spot, open = residents()) => {
     const out = makeRoom(open, { cost: costOf(spot), far: order(spot) }, ROOM[device]);
+    // Near a lawn, only `makeTurf` takes detail away, because what is in view changes with every turn.
+    if (turf && out?.length) return null;
     const wait = cooling.get(spot);
     if (!out?.length || !wait) return out;
     // A real turn or move back can reclaim detail from off-screen landmarks.
@@ -152,12 +162,13 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
     return order(spot) < NEAR && out.every(({ s }) => !view.intersectsBox(s.spot.box)) ? out : null;
   };
   const choose = (camera: THREE.Camera) => {
-    const candidates = spots.filter((s) => !shown.has(s.index) && !failed.has(s.index) && away(s) < reach(s)).sort((a, b) => order(a) - order(b));
+    const candidates = spots.filter((s) => !shown.has(s.index) && !spared.has(s) && !failed.has(s.index) && away(s) < reach(s)).sort((a, b) => order(a) - order(b));
     const open = candidates.length ? residents() : [];
-    let replacement: Spot | undefined, spare: Spot | undefined, evictions: typeof open | undefined;
+    let replacement: Spot | undefined, spare: Spot | undefined, unknown: Spot | undefined, evictions: typeof open | undefined;
     for (const spot of candidates) {
       const out = roomFor(spot, open);
-      if (!out) continue;
+      // Its size and its lawns are only known after a download, and can then earn it a place.
+      if (!out) { if (turf && !spot.sections && !costs.has(spot.index)) unknown ??= spot; continue; }
       if (!out.length) { spare = spot; break; }
       if (!replacement) { replacement = spot; evictions = out; }
     }
@@ -178,6 +189,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       clearTimeout(settling);
       settling = replacement && now < deadline ? setTimeout(() => { settling = undefined; wake(); }, Math.min(350, deadline - now)) : undefined;
     }
+    spare ??= unknown;
     if (deferred && deferred.spot !== replacement && deferred.spot !== spare) deferred = undefined;
     return replacement && settling === undefined ? replacement : spare;
   };
@@ -216,6 +228,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         if (!r.ok) throw new Error(`${spot.name}: ${r.status}`);
         data = readNear(await unpack(r));
       }
+      if (!data.grass.isEmpty()) parks.set(spot, new THREE.Box3(...[data.grass.min, data.grass.max].map((v) => v.clone().multiplyScalar(data.head.step).add(spot.at).add(new THREE.Vector3(...data.head.low))) as [THREE.Vector3, THREE.Vector3]).union(spot.box));
       const { head, index, place, normal, color, picture, image, grass } = data, g = new THREE.BufferGeometry(), blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
       let sheet: THREE.Texture = blank, bitmap: ImageBitmap | undefined;
       blank.needsUpdate = true;
@@ -255,6 +268,14 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         teach?.(mesh);
         await prepare(renderer, mesh, camera, host.scene, cancelled);
         if (cancelled() || !fits()) return;
+        // Its picture goes to the graphics chip on its own, not in the middle of drawing the map.
+        if (sheet !== blank) {
+          const chip = renderer.getContext() as WebGL2RenderingContext;
+          await caughtUp(chip);
+          if (cancelled() || !fits()) return;
+          renderer.initTexture(sheet);
+          handed(chip);
+        }
         host.scene.add(mesh);
         let blades: ReturnType<typeof lawn>;
         const own: Own = { mesh, shadow, sun: new THREE.Vector3() };
@@ -276,7 +297,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
             const size = patchFor(host.small, left, first);
             if (!size) return clear();
             if (blades && blades.size !== size) clear();
-            const close = distance <= 6;
+            const close = distance <= size.radius + 1;
             if (!close && !admitted) return clear();
             if (!blades) {
               blades = lawn(index, place, normal, color, mesh.position, head.step, size, material.uniforms, host.skin.defines);
@@ -309,7 +330,8 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
               });
             }
           };
-          own.grass = { follow, rank(feet) {
+          const wanted: Patch["wanted"] = (feet) => material.uniforms.uSnow.value < 0.8 && grass.distanceToPoint(feet) <= (turf ? 120 : 80);
+          own.grass = { follow, wanted, rank(feet) {
             const distance = grass.distanceToPoint(feet);
             // Small steps along a seam shouldn't rebuild the patch on every crossing.
             return blades?.mesh.visible && distance < blades.size.radius ? distance - 2 : distance;
@@ -332,9 +354,39 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
     }
   };
 
+  /** Keeps room for the grass. Detail goes to the landmarks that look largest from someone's feet, whichever way they face. Those within 50 m may use the grass's room too. */
+  const makeTurf = (feet?: THREE.Vector3) => {
+    // Whether a lawn is near can't depend on what is shown, or a park would come and go: it brings the lawn that then takes its room.
+    turf = feet && [...parks.values()].some((lawn) => lawn.distanceToPoint(feet) <= (turf ? 120 : 80)) ? patches.small.cost : undefined;
+    if (!turf || !feet) return spared.clear();
+    for (const [s, was] of spared) if (looks(s, feet) > was * 1.5) spared.delete(s);
+    const all = spots.filter((s) => shown.has(s.index) || ((s.sections || costs.has(s.index)) && !spared.has(s) && !failed.has(s.index) && away(s) < reach(s)));
+    const left = { ...ROOM[device] };
+    const fits = (s: Spot, box = parks.get(s) ?? s.box) => {
+      const { triangles, bytes } = costOf(s), kept = box.distanceToPoint(feet) > 50 ? turf! : { triangles: 0, bytes: 0 };
+      if (triangles + kept.triangles > left.triangles || bytes + kept.bytes > left.bytes) return false;
+      left.triangles -= triangles; left.bytes -= bytes;
+      return true;
+    };
+    if (all.every((s) => fits(s))) return;
+    Object.assign(left, ROOM[device]);
+    // A small difference keeps the current detail.
+    const rank = (s: Spot) => looks(s, feet) * (shown.has(s.index) ? 1.5 : 1);
+    for (const s of all.sort((a, b) => rank(b) - rank(a))) {
+      if (fits(s)) continue;
+      spared.set(s, looks(s, feet));
+      if (loading?.spot === s) { loading.stop.abort(); loading = null; }
+      const open = shown.get(s.index);
+      if (open) drop(open);
+    }
+  };
+
+  // Every landmark's shadow shares this. Made anew for each one, its shader is built again in the middle of a walk, a pause of about 0.1 s.
+  const plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+
   /** A sharp shadow of the landmark on itself. It is drawn again only when the sun moves. */
   const cast = (renderer: THREE.WebGLRenderer, spot: Spot, s: Own, sun: THREE.Vector3) => {
-    const ball = spot.box.getBoundingSphere(new THREE.Sphere()), r = ball.radius * 1.03, camera = new THREE.OrthographicCamera(-r, r, r, -r, 1, r * 2 + 2), only = new THREE.Scene(), plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
+    const ball = spot.box.getBoundingSphere(new THREE.Sphere()), r = ball.radius * 1.03, camera = new THREE.OrthographicCamera(-r, r, r, -r, 1, r * 2 + 2), only = new THREE.Scene();
     camera.position.copy(ball.center).addScaledVector(sun, r + 1);
     camera.lookAt(ball.center);
     camera.updateMatrixWorld();
@@ -346,7 +398,6 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
     renderer.clear();
     aside(renderer, () => renderer.render(only, camera));
     renderer.setRenderTarget(before);
-    plain.dispose();
     s.mesh.material.uniforms.uOwnView.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
     s.mesh.material.uniforms.uOwnCell.value = (2 * r) / s.shadow.width;
     s.sun.copy(sun);
@@ -375,6 +426,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       view.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
       ranks.clear();
       for (const s of [...shown.values()]) if (away(s.spot) > GONE) drop(s);
+      makeTurf(feet);
       if (loading && away(loading.spot) > GONE) { loading.stop.abort(); loading = null; }
       // A pending replacement must keep its lead even during another download.
       if (!loading || challenger || deferred) {
@@ -382,7 +434,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         if (!loading && next) void load(next, renderer, camera);
       }
       const sun = host.skin.uniforms.uSun.value as THREE.Vector3;
-      // Landmarks always come first. A patch can use spare room but never evict a neighbor.
+      // A patch uses the room that landmarks leave.
       const left = { ...ROOM[device] };
       lawns.length = 0;
       for (const { spot, own, cost } of shown.values()) {
@@ -394,13 +446,13 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       }
       // The jump margin can overlap the next lawn. Rank the original surfaces instead.
       if (feet && lawns.length > 1) lawns.sort((a, b) => a.rank(feet) - b.rank(feet));
-      // A jumping walker can still own a resting patch beyond the 6 m start range.
+      // A jumping walker can still own a resting patch beyond the range where one starts.
       const available = left.triangles, overlap = lawns.length > 1;
       for (const patch of lawns) patch.follow(feet, dt, left, left.triangles === available, overlap);
       for (const reserve of resting) reserve(left);
       resting.length = 0;
       lawns.length = 0;
     },
-    dispose() { gone = true; park(); for (const s of [...shown.values()]) drop(s); },
+    dispose() { gone = true; park(); for (const s of [...shown.values()]) drop(s); plain.dispose(); },
   };
 }

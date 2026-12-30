@@ -1,0 +1,12 @@
+{
+  "about": "Pale plaster and gray stone from the years after the war, red Main sandstone at the old churches and halls, cool gray glass in the banking towers, dark slate toward the Taunus and red tiles in the villages.",
+  "walls": ["#e3ddcf", "#d8d0c0", "#ece8de", "#c9bfae", "#b98d78", "#cfcac0", "#ddcfae"],
+  "roofs": ["#a3a29d", "#8b8b89", "#bdbab2"],
+  "ground": "#8f9878",
+  "road": "#5f6165",
+  "green": "#5c7b43",
+  "tiles": ["#54575c", "#65676b", "#8f5140", "#7a4a3c", "#4b4f54", "#9c5a46"],
+  "wild": "#66794a",
+  "glass": 0.45,
+  "photo": 0.75
+}

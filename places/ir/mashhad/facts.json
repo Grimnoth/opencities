@@ -1,0 +1,1309 @@
+{
+  "w49362567": {
+    "name": "Bank Melli Iran",
+    "use": "bank"
+  },
+  "w50692048": {
+    "name": "سوق الرضا",
+    "use": "attraction"
+  },
+  "w50772503": {
+    "name": "Mashhad Shahid Raeisi Railway Station",
+    "use": "train_station"
+  },
+  "w50772649": {
+    "name": "سازمان امور اقتصادی و دارایی خراسان رضوی",
+    "use": "government"
+  },
+  "w51339634": {
+    "name": "مسجد امام خمینی",
+    "use": "mosque"
+  },
+  "w51857531": {
+    "name": "Alton Trade center",
+    "height": 65.2,
+    "use": "commercial"
+  },
+  "w52156045": {
+    "name": "22th Bahman Pharmacy",
+    "use": "pharmacy"
+  },
+  "w52156071": {
+    "name": "Ebne Sina Hall",
+    "height": 30,
+    "use": "conference_centre"
+  },
+  "w53264840": {
+    "name": "پایانه مسافر بری امام رضا",
+    "height": 14,
+    "use": "bus_station"
+  },
+  "w55905710": {
+    "name": "اداره اوقاف و امور خیریه",
+    "height": 7.4,
+    "use": "government"
+  },
+  "w55905717": {
+    "name": "شرکت برق منطقه ای خراسان",
+    "use": "government"
+  },
+  "w55905719": {
+    "name": "Khorasan Central Post Office",
+    "use": "post_office"
+  },
+  "w55905733": {
+    "name": "Post",
+    "use": "post_office",
+    "website": "http://www.post.ir"
+  },
+  "w55905734": {
+    "name": "نهضت سواد آموزی خراسان رضوی",
+    "use": "government"
+  },
+  "w55905735": {
+    "name": "بنیاد شهید انقلاب اسلامی",
+    "use": "government"
+  },
+  "w55905736": {
+    "name": "سازمان تبلیغات اسلامی",
+    "use": "government"
+  },
+  "w55905743": {
+    "name": "مدیریت حج و زیارت خراسان رضوی",
+    "use": "government"
+  },
+  "w55955753": {
+    "name": "Ghadir Bazaar"
+  },
+  "w55955756": {
+    "name": "Museums of Astan-e Quds-e Razavi",
+    "use": "museum"
+  },
+  "w55956141": {
+    "name": "بازار كوثر"
+  },
+  "w60176758": {
+    "name": "شرکت مخابرات استان خراسان رضوی",
+    "use": "government"
+  },
+  "w60463348": {
+    "name": "مرکز همایش‌های صداوسیما",
+    "height": 30,
+    "use": "conference_centre"
+  },
+  "w62226798": {
+    "name": "Ferdowsi Public Library",
+    "use": "library"
+  },
+  "w71269723": {
+    "name": "Municipality District No. 7",
+    "use": "townhall"
+  },
+  "w89156126": {
+    "name": "Narjes Building",
+    "height": 17.6
+  },
+  "w90701506": {
+    "name": "هلال احمر",
+    "use": "ngo"
+  },
+  "w93321105": {
+    "name": "Shahid Mofateh Library",
+    "use": "library"
+  },
+  "w93734849": {
+    "name": "Surgery and Orthopedics",
+    "use": "hospital"
+  },
+  "w93734950": {
+    "name": "Computer Center"
+  },
+  "w93741632": {
+    "name": "هتل گلستان",
+    "use": "hotel"
+  },
+  "w98439393": {
+    "name": "Reza multistory parking",
+    "use": "parking"
+  },
+  "w98439450": {
+    "name": "اداره کل ثبت اسناد و املاک خراسان رضوی",
+    "use": "government"
+  },
+  "w98439464": {
+    "name": "Green Dome",
+    "use": "viewpoint"
+  },
+  "w98439477": {
+    "name": "Mashhad central manucipality",
+    "height": 40,
+    "use": "townhall",
+    "wikidata": "Q5952953"
+  },
+  "w102473022": {
+    "name": "Javad-ol-aemeh mosque",
+    "use": "place_of_worship"
+  },
+  "w105920067": {
+    "name": "حسینیه هراتی‌ها",
+    "use": "place_of_worship"
+  },
+  "w108487631": {
+    "name": "هتل بین‌المللی گلدن پالاس",
+    "height": 50,
+    "use": "residential",
+    "website": "https://www.ghasrtalaee.com"
+  },
+  "w163269395": {
+    "name": "ساختمان توسعه شهرداری مشهد",
+    "height": 17.6,
+    "use": "townhall"
+  },
+  "w173968888": {
+    "name": "MUSRIC",
+    "height": 21,
+    "use": "government"
+  },
+  "w181740001": {
+    "name": "Dr. Beheshti Technical School",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w182059229": {
+    "name": "بازرگانی مسعودی مقدم",
+    "height": 4,
+    "use": "office"
+  },
+  "w210096719": {
+    "name": "Ferdowsi Bazaar"
+  },
+  "w210096864": {
+    "name": "29th Farvardin clinic",
+    "use": "clinic"
+  },
+  "w217783266": {
+    "name": "Alghadir Hotel",
+    "use": "hotel"
+  },
+  "w217783280": {
+    "name": "بازار مركزي"
+  },
+  "w217783287": {
+    "name": "Tomb of Nadershah Afshar",
+    "height": 5,
+    "use": "viewpoint",
+    "wikidata": "Q5957084"
+  },
+  "w217783361": {
+    "name": "هتل آپارتمان معین",
+    "use": "hotel"
+  },
+  "w222916047": {
+    "name": "Department of Internal Medicine",
+    "height": 17.6,
+    "use": "hospital"
+  },
+  "w222916048": {
+    "name": "Gynaecology Department",
+    "use": "hospital"
+  },
+  "w235510639": {
+    "name": "هتل شایستگان (کیمیا)",
+    "use": "hotel"
+  },
+  "w236996110": {
+    "name": "مهدیه",
+    "use": "mosque"
+  },
+  "w238377971": {
+    "name": "Aseman Bazaar",
+    "height": 51.6
+  },
+  "w241724389": {
+    "name": "هتل فرهنگ و هنر",
+    "use": "hotel"
+  },
+  "w249806698": {
+    "name": "مسجد امام رضا",
+    "use": "mosque"
+  },
+  "w255451884": {
+    "name": "هتل خانه سبز",
+    "use": "hotel",
+    "website": "https://www.khaneyesabz.ir/"
+  },
+  "w255451887": {
+    "name": "jaffari mosque",
+    "use": "place_of_worship"
+  },
+  "w255784413": {
+    "name": "سازه پایدار قرن",
+    "height": 26,
+    "use": "company"
+  },
+  "w258285533": {
+    "name": "Iran hotel",
+    "use": "hotel"
+  },
+  "w258285534": {
+    "name": "بازار طلا ارگ"
+  },
+  "w275634256": {
+    "name": "استادیوم ورزشی مخابرات",
+    "use": "office"
+  },
+  "w295385053": {
+    "name": "بنیاد پانزده خرداد",
+    "use": "government"
+  },
+  "w295387238": {
+    "name": "دبیرستان شهید اسدالله زاده",
+    "use": "school"
+  },
+  "w295387241": {
+    "name": "دبیرستان محمودیه ۶",
+    "use": "school"
+  },
+  "w295387378": {
+    "name": "دبیرستان و پیش دانشگاهی فردوسی",
+    "use": "school"
+  },
+  "w295387540": {
+    "name": "کانون و آمفی تاتر فارابی",
+    "use": "arts_centre"
+  },
+  "w295388243": {
+    "name": "اداره آموزش و پرورش ناحیه ۲ مشهد ساختمان شماره ۲",
+    "use": "office"
+  },
+  "w295388284": {
+    "name": "اداره آموزش و پرورش ناحیه ۲ مشهد ساختمان شماره ۱",
+    "use": "office"
+  },
+  "w303614589": {
+    "name": "کلانتری ۱۸ شهید فیاض بخش",
+    "use": "police"
+  },
+  "w303615220": {
+    "name": "مجتمع فرهنگی دانشگاه علوم پزشکی بقیه الله اعظم",
+    "use": "hotel"
+  },
+  "w303615226": {
+    "name": "مرکز اقامتی دانشگاه پیام نور",
+    "use": "hotel"
+  },
+  "w310794797": {
+    "name": "آتش نشانی شماره ۱",
+    "use": "fire_station"
+  },
+  "w310794799": {
+    "name": "ایستگاه شماره ۳۲",
+    "use": "fire_station"
+  },
+  "w310799881": {
+    "name": "ساختمان دبیرستان شریعتی",
+    "height": 10.8,
+    "use": "school"
+  },
+  "w310800173": {
+    "name": "مسجد حوض لقمان",
+    "height": 10.8,
+    "use": "mosque"
+  },
+  "w310800547": {
+    "name": "Diplomat",
+    "use": "hotel"
+  },
+  "w310802557": {
+    "name": "استانداری خراسان رضوی",
+    "use": "government"
+  },
+  "w311216460": {
+    "name": "بیمارستان سینا",
+    "use": "hospital"
+  },
+  "w311216994": {
+    "name": "اداره کل آموزش و پرورش خراسان رضوی",
+    "height": 14.2,
+    "use": "educational_institution"
+  },
+  "w311218871": {
+    "name": "Howeizeh cinema",
+    "height": 14.2,
+    "use": "cinema"
+  },
+  "w312127721": {
+    "name": "پوشاک فراتن-تولید کننده فرم خدام حرم",
+    "use": "retail"
+  },
+  "w312178881": {
+    "name": "ساختمان پزشکان رازی( مرکز تصویربرداری شبانه روزی پارسیان)",
+    "use": "clinic"
+  },
+  "w313528133": {
+    "name": "Azerbayejan Hotel",
+    "use": "hotel"
+  },
+  "w316727502": {
+    "name": "Apadana hotel",
+    "use": "hotel"
+  },
+  "w316727503": {
+    "name": "موزه مردم شناسی حمام مهدی قلی بیگ",
+    "use": "museum"
+  },
+  "w316727504": {
+    "name": "مسجد امام",
+    "use": "attraction"
+  },
+  "w321420993": {
+    "name": "روزنامه شهرآرا",
+    "height": 14,
+    "use": "apartments"
+  },
+  "w321624994": {
+    "name": "Bank",
+    "use": "bank"
+  },
+  "w325020173": {
+    "name": "دبیرستان مصلی نژاد",
+    "use": "school"
+  },
+  "w338053038": {
+    "name": "Imam Reza Hospital (No. 2)",
+    "height": 52,
+    "use": "hospital"
+  },
+  "w338053046": {
+    "name": "حسینیه و مسجد حجتی الندشت",
+    "use": "mosque"
+  },
+  "w338053076": {
+    "name": "Burn Center",
+    "use": "hospital"
+  },
+  "w338053077": {
+    "name": "Radiology and MRI",
+    "use": "hospital"
+  },
+  "w338053080": {
+    "name": "گلفروشی شهرداری"
+  },
+  "w349592287": {
+    "name": "خانه ملک"
+  },
+  "w353243229": {
+    "name": "Bank Mellat",
+    "use": "bank"
+  },
+  "w354098441": {
+    "name": "درمانگاه تامین اجتماعی",
+    "use": "clinic"
+  },
+  "w355153391": {
+    "name": "هتل موسسه مالی ثامن",
+    "use": "hotel"
+  },
+  "w355154532": {
+    "name": "Darvishi Royal Hotel",
+    "use": "hotel",
+    "website": "https://darvishihotel.com/"
+  },
+  "w369687851": {
+    "name": "برج نصرت",
+    "height": 34.6,
+    "use": "commercial"
+  },
+  "w371493201": {
+    "name": "رواق امام خمینی",
+    "use": "mosque"
+  },
+  "w371620571": {
+    "name": "ساختمان پزشکان نیکان",
+    "use": "doctors"
+  },
+  "w375078372": {
+    "name": "مدیریت امور گردشگری و زیارتی معاونت فرهنگی شهرداری مشهد",
+    "use": "yes"
+  },
+  "w377578190": {
+    "name": "Hakim Bazar",
+    "height": 10.8
+  },
+  "w380574995": {
+    "name": "آموزش و پرورش ناحیه ۵ مشهد",
+    "use": "government"
+  },
+  "w384702613": {
+    "name": "مجتمع عدالت"
+  },
+  "w384702614": {
+    "name": "فرماندهی انتظامی مشهد بزرگ",
+    "use": "police"
+  },
+  "w384702625": {
+    "name": "حسینیه سربازان حسینی",
+    "use": "mosque"
+  },
+  "w384833728": {
+    "name": "Shahid Raisi Building",
+    "use": "hospital"
+  },
+  "w384833771": {
+    "name": "بخش آموزش اطفال",
+    "use": "hospital"
+  },
+  "w384833856": {
+    "name": "Golestan Building (Gastroenterology and Hematology)",
+    "use": "hospital"
+  },
+  "w385252758": {
+    "name": "اماکن متبرکه حرم مطهر امام رضا ع",
+    "height": 9,
+    "use": "mosque"
+  },
+  "w385252770": {
+    "name": "مهمانسرای امام رضا (ع)"
+  },
+  "w385252774": {
+    "name": "ایوان نقاره خانه"
+  },
+  "w385252777": {
+    "name": "ایوان ساعت"
+  },
+  "w385252783": {
+    "name": "ایوان شمالی"
+  },
+  "w387009979": {
+    "name": "مجتمع تجاری زائر الرضا ع",
+    "use": "commercial"
+  },
+  "w387009980": {
+    "name": "دانشگاه علوم اسلامی رضوی",
+    "use": "college"
+  },
+  "w387009981": {
+    "name": "کتابخانه مرکزی آستان قدس رضوی",
+    "use": "library"
+  },
+  "w387009982": {
+    "name": "مسجد موقت صاحب الزمان (عج)",
+    "use": "place_of_worship"
+  },
+  "w387027157": {
+    "name": "پاساژ عباسقلی خان",
+    "use": "commercial"
+  },
+  "w387027158": {
+    "name": "بازار ارم",
+    "use": "commercial"
+  },
+  "w387929808": {
+    "name": "بازار بزرگ امین",
+    "use": "commercial"
+  },
+  "w390310440": {
+    "name": "تالار شهر",
+    "height": 18,
+    "use": "townhall"
+  },
+  "w390467876": {
+    "name": "بازار اسباب بازی و عروسک جم"
+  },
+  "w390467877": {
+    "name": "بازار اسباب بازی و عروسک جم"
+  },
+  "w390481075": {
+    "name": "سرای امین"
+  },
+  "w390481076": {
+    "name": "سرای بهشت"
+  },
+  "w390481078": {
+    "name": "کلانتری ۱۷ مصلی",
+    "use": "police"
+  },
+  "w390481080": {
+    "name": "متجمع قضایی شهید بهشتی",
+    "use": "courthouse"
+  },
+  "w390482711": {
+    "name": "دارالشفاء امام رضا (ع)",
+    "use": "hospital"
+  },
+  "w391291240": {
+    "name": "مجتمع مجلل",
+    "use": "commercial"
+  },
+  "w391291242": {
+    "name": "هتل میلاد",
+    "use": "hotel"
+  },
+  "w391291244": {
+    "name": "مجتمع رفاهی محمدرسول الله (ص)",
+    "use": "hotel"
+  },
+  "w391291251": {
+    "name": "مجتمع تجاری اقامتی ضامن"
+  },
+  "w391300858": {
+    "name": "بازار سرپوشیده حضرتی"
+  },
+  "w391300860": {
+    "name": "مسجد فیل",
+    "use": "mosque"
+  },
+  "w391300861": {
+    "name": "مهمانپذیر سعادت",
+    "use": "guest_house"
+  },
+  "w391300867": {
+    "name": "گرمابه اسلام"
+  },
+  "w391919811": {
+    "name": "بست شهید نواب صفوی"
+  },
+  "w391919813": {
+    "name": "سر در ورودی بست شیخ طبرسی"
+  },
+  "w392605918": {
+    "name": "ایوان شرقی صحن آزادی"
+  },
+  "w396608306": {
+    "name": "گروه مشاوران جوان شهرداری مشهد",
+    "use": "yes",
+    "website": "Javan.mashhad.ir"
+  },
+  "w397759522": {
+    "name": "2nd Aseman Bazaar"
+  },
+  "w397759523": {
+    "name": "Axon tower"
+  },
+  "w397763168": {
+    "name": "Sinoor Hotel",
+    "use": "hotel"
+  },
+  "w397763170": {
+    "name": "مجمع افشار للبيع القوط"
+  },
+  "w398210396": {
+    "name": "دبیرستان دخترانه",
+    "use": "school"
+  },
+  "w405102693": {
+    "name": "کافه حوالی مشهد - خانه تاریخی پیشه وران",
+    "use": "house",
+    "website": "www.havalicafe.ir"
+  },
+  "w407536013": {
+    "name": "مسجد امام علی علیه السلام",
+    "use": "place_of_worship"
+  },
+  "w413625651": {
+    "name": "Soroush Software Company",
+    "height": 12,
+    "use": "commercial"
+  },
+  "w415761007": {
+    "name": "موسسه آموزش عالی حکیم طوسی",
+    "use": "educational_institution"
+  },
+  "w416927729": {
+    "name": "Mehr Hospital",
+    "height": 14.2,
+    "use": "hospital"
+  },
+  "w417145637": {
+    "name": "بازار شرق زیست",
+    "height": 21
+  },
+  "w418520281": {
+    "name": "مجتمع آموزشی علمی کاربردی رازی",
+    "use": "university"
+  },
+  "w436880437": {
+    "name": "Shahid Rajaie Clinic",
+    "use": "clinic"
+  },
+  "w436880452": {
+    "name": "8th Bazaar"
+  },
+  "w436880453": {
+    "name": "Ghamare Bani Hashem Mosque",
+    "use": "place_of_worship"
+  },
+  "w436880455": {
+    "name": "Sun Palace Hotel",
+    "use": "hotel"
+  },
+  "w436889172": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w437122081": {
+    "name": "Hoseinie Kheibery Gonabad",
+    "use": "place_of_worship"
+  },
+  "w444311217": {
+    "name": "بخش ساختمان",
+    "use": "industrial"
+  },
+  "w444311218": {
+    "name": "بخش صنایع چوب",
+    "use": "industrial"
+  },
+  "w444311219": {
+    "name": "بخش صنایع فلز",
+    "use": "industrial"
+  },
+  "w444311220": {
+    "name": "بخش مکانیک خودرو",
+    "use": "industrial"
+  },
+  "w444311221": {
+    "name": "ساختمان آموزشی ۱",
+    "use": "school"
+  },
+  "w444311222": {
+    "name": "بخش ساخت و تولید",
+    "use": "industrial"
+  },
+  "w444311223": {
+    "name": "بخش برق الکتروتکنیک",
+    "use": "industrial"
+  },
+  "w444311224": {
+    "name": "مدرسه از راه دور آراد",
+    "use": "school"
+  },
+  "w444314358": {
+    "name": "بخش متالورژی",
+    "use": "industrial"
+  },
+  "w445305114": {
+    "name": "سرایداری"
+  },
+  "w445305121": {
+    "name": "بوفه"
+  },
+  "w445305125": {
+    "name": "سرویس بهداشتی",
+    "use": "toilets"
+  },
+  "w445305126": {
+    "name": "سرویس بهداشتی",
+    "use": "toilets"
+  },
+  "w445338080": {
+    "name": "هتل کوثرناب",
+    "use": "hotel"
+  },
+  "w449170281": {
+    "name": "دفتر شهرآرامحله منطقه ۶",
+    "use": "apartments"
+  },
+  "w449171293": {
+    "name": "Shahrara Mahale 3",
+    "use": "apartments"
+  },
+  "w449171679": {
+    "name": "دفتر شهرآرامحله منطقه ۱",
+    "use": "apartments"
+  },
+  "w449172519": {
+    "name": "دفتر شهرآرامحله منطقه ۵",
+    "use": "apartments"
+  },
+  "w449173177": {
+    "name": "دفتر شهرآرامحله منطقه ۷",
+    "use": "government"
+  },
+  "w450071204": {
+    "name": "کاروانسرای قدیمی"
+  },
+  "w450816796": {
+    "name": "تالار تربیت",
+    "use": "townhall"
+  },
+  "w453215372": {
+    "name": "ساختمان شهرآرا محله ثامن",
+    "use": "apartments"
+  },
+  "w460144749": {
+    "name": "هتل بهارستان",
+    "use": "hotel"
+  },
+  "w460144949": {
+    "name": "سوپر مارکت ۶۸",
+    "use": "marketplace"
+  },
+  "w480706846": {
+    "name": "ساختمان شهرداری منطقه پنج"
+  },
+  "w480706849": {
+    "name": "سوله چند منظوره بحران شهید علیمردانی"
+  },
+  "w480712400": {
+    "name": "تالار زمرد"
+  },
+  "w486427698": {
+    "name": "مرکز رفاهی دانشگاه امام رضا(ع)",
+    "use": "restaurant"
+  },
+  "w489087355": {
+    "name": "Shiraz hotel",
+    "use": "hotel"
+  },
+  "w505590064": {
+    "name": "پاساژ برق و الکترونیک سرمد"
+  },
+  "w513223651": {
+    "name": "بورس صنایع ساختمانی",
+    "use": "commercial"
+  },
+  "w513224104": {
+    "name": "مجتمع تجاری اداری ساینا",
+    "use": "commercial"
+  },
+  "w530202151": {
+    "name": "Cesco security systems company",
+    "use": "commercial"
+  },
+  "w539816274": {
+    "name": "حسینه سادات رضوی",
+    "use": "hotel"
+  },
+  "w539816276": {
+    "name": "حسینیه نجف آبادی ها",
+    "use": "place_of_worship"
+  },
+  "w543489870": {
+    "name": "انبار عمومی کالای تجاری سلیم"
+  },
+  "w543994203": {
+    "name": "شرکت تعاونی بازرگانی سبز",
+    "use": "office"
+  },
+  "w549193758": {
+    "name": "Barbershop"
+  },
+  "w549361842": {
+    "name": "درمانگاه امام حسن مجتبی",
+    "use": "clinic"
+  },
+  "w549897975": {
+    "name": "Pastor hospital",
+    "use": "hospital"
+  },
+  "w550170860": {
+    "name": "درمانگاه چند تخصصی ژنتیک نسل امید",
+    "use": "clinic"
+  },
+  "w550170898": {
+    "name": "درمانگاه شبانه‌روزی شهرداری",
+    "use": "clinic"
+  },
+  "w551193982": {
+    "name": "Park Bazaar",
+    "use": "retail"
+  },
+  "w551194922": {
+    "name": "ورزشگاه"
+  },
+  "w551198121": {
+    "name": "مسجد حضرت ابوالفضل",
+    "use": "place_of_worship"
+  },
+  "w551306757": {
+    "name": "کارگاه پرس کارتن"
+  },
+  "w551306760": {
+    "name": "موسسه خیریه",
+    "use": "social_facility"
+  },
+  "w551654723": {
+    "name": "سالن ورزشی یزدان"
+  },
+  "w552419190": {
+    "name": "Abolfazli mosque",
+    "use": "mosque"
+  },
+  "w554324000": {
+    "name": "Forooshgahe Bozorg Iran"
+  },
+  "w554602368": {
+    "name": "apateman",
+    "use": "apartments"
+  },
+  "w582520509": {
+    "name": "Kashani High school",
+    "use": "school"
+  },
+  "w632828823": {
+    "name": "Katayoon Residential Building",
+    "use": "residential"
+  },
+  "w646698265": {
+    "name": "شرکت کامپیوتری هونامیک",
+    "website": "www.ihonamic.ir"
+  },
+  "w653866864": {
+    "name": "پاساژ مهتاب",
+    "use": "commercial"
+  },
+  "w673830151": {
+    "name": "Emergency",
+    "use": "hospital"
+  },
+  "w679694376": {
+    "name": "مسجد امام موسی ابن جعفر",
+    "use": "place_of_worship"
+  },
+  "w679700680": {
+    "name": "emam sadeq mosque",
+    "use": "place_of_worship"
+  },
+  "w679712454": {
+    "name": "معاونت اجتماعی نیروی انتظامی"
+  },
+  "w679712456": {
+    "name": "نمایندگی ایران خودرو"
+  },
+  "w682137325": {
+    "name": "Ghanbari Company"
+  },
+  "w683608447": {
+    "name": "سالن شهید مغینه"
+  },
+  "w688373619": {
+    "name": "Central Lab",
+    "height": 4
+  },
+  "w690616758": {
+    "name": "ساختمان پزشکان فراز",
+    "use": "doctors"
+  },
+  "w692691266": {
+    "name": "Shahr Bank",
+    "use": "bank"
+  },
+  "w702593799": {
+    "name": "تالار ارکیده",
+    "use": "events_venue"
+  },
+  "w759360421": {
+    "name": "Jam hotel",
+    "height": 30,
+    "use": "hotel",
+    "website": "www.jam-hotel.com"
+  },
+  "w766778714": {
+    "name": "فروشگاه زنجیره‌ای رفاه شهید کشوری"
+  },
+  "w773726585": {
+    "name": "مکتوس",
+    "website": "WWW.MACTOOS.COM"
+  },
+  "w850048976": {
+    "name": "پردیس مدیریت",
+    "use": "research",
+    "website": "https://sam.pardismgt.ir/"
+  },
+  "w862487558": {
+    "name": "مسجد و حسینیه نقویه",
+    "use": "place_of_worship"
+  },
+  "w865745183": {
+    "name": "آرمیتاژ طبرسی"
+  },
+  "w865745184": {
+    "name": "مجتمع تجاری شارستان",
+    "height": 7.4
+  },
+  "w865875830": {
+    "name": "آموزشگاه فنی و حرفه ای آزاد حرفه ای شو",
+    "use": "educational_institution",
+    "website": "https://www.herfeisho.net"
+  },
+  "w865987634": {
+    "name": "تشک زست"
+  },
+  "w866860238": {
+    "name": "کلانتری ۱۳ هاشمی نژاد",
+    "use": "police"
+  },
+  "w866860946": {
+    "name": "آموزش و پرورش ناحیه یک مشهد",
+    "use": "government"
+  },
+  "w869759730": {
+    "name": "دبیرستان هاشمی نژاد یک",
+    "use": "school"
+  },
+  "w869759733": {
+    "name": "مرکز خرید وزیری"
+  },
+  "w869763391": {
+    "name": "هتل صبا",
+    "use": "hotel"
+  },
+  "w869976613": {
+    "name": "فرمانداری مشهد",
+    "height": 20,
+    "use": "government"
+  },
+  "w870873865": {
+    "name": "Elizeh 2 Tower",
+    "height": 60
+  },
+  "w871501912": {
+    "name": "مهمانپذیر هاشمی",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w871501916": {
+    "name": "Khosravino Parking",
+    "use": "parking"
+  },
+  "w871970558": {
+    "name": "فروشگاه شهر ما"
+  },
+  "w871970575": {
+    "name": "کلانتری میرزا کوچک خان",
+    "use": "police"
+  },
+  "w872830251": {
+    "name": "کتابخانه آیت الله قزوینی",
+    "use": "library"
+  },
+  "w872926075": {
+    "name": "فروشگاه هایپر استار",
+    "height": 20
+  },
+  "w876232425": {
+    "name": "Bank Maskan",
+    "use": "bank"
+  },
+  "w886395860": {
+    "name": "پروتئینی صادق خان"
+  },
+  "w897227848": {
+    "name": "مسجد امام زین العابدین",
+    "use": "place_of_worship"
+  },
+  "w897227852": {
+    "name": "دبستان دخترانه انقلاب اسلامی",
+    "height": 8,
+    "use": "school"
+  },
+  "w900300307": {
+    "name": "سازمان فرهنگی اجتماعی شهرداری مشهد"
+  },
+  "w908318541": {
+    "name": "مجتمع آموزشی فدک آل محمد",
+    "use": "educational_institution"
+  },
+  "w916589098": {
+    "name": "املاک کارما",
+    "use": "estate_agent"
+  },
+  "w920722522": {
+    "name": "مجتمع مسکونی شایسته"
+  },
+  "w935388198": {
+    "name": "کلینیک های تخصصی بیمارستان قائم",
+    "use": "clinic"
+  },
+  "w935388216": {
+    "name": "برج زیست خاور"
+  },
+  "w948340995": {
+    "name": "Javad hotel",
+    "height": 40,
+    "use": "hotel"
+  },
+  "w950393266": {
+    "name": "فروشگاه رفاه",
+    "use": "commercial"
+  },
+  "w959151719": {
+    "name": "مسجد بازار مصلی",
+    "use": "mosque"
+  },
+  "w961992875": {
+    "name": "لوازم تحریر ماه مهر"
+  },
+  "w961992876": {
+    "name": "گوشت آقا"
+  },
+  "w970419749": {
+    "name": "Parastar multi-story parking",
+    "height": 34.6,
+    "use": "parking"
+  },
+  "w983582986": {
+    "name": "Giome Creative Agency",
+    "height": 80,
+    "use": "apartments",
+    "website": "https://www.giome.agency/"
+  },
+  "w999066584": {
+    "name": "خبرگزاری هیئت یار",
+    "year": "1399/12/24",
+    "use": "company",
+    "website": "https://heyatyarnews.ir"
+  },
+  "w1011827071": {
+    "name": "Belal Mosque",
+    "height": 7.4,
+    "use": "mosque"
+  },
+  "w1034550400": {
+    "name": "گنبد خشتی (امام زاده سید محمد)",
+    "use": "place_of_worship"
+  },
+  "w1050515201": {
+    "name": "کتابخانه آستان قدس رضوی",
+    "use": "library"
+  },
+  "w1052232409": {
+    "name": "نعیم رضوان",
+    "use": "place_of_worship"
+  },
+  "w1052232410": {
+    "name": "مهمانسرا غدیر",
+    "use": "restaurant"
+  },
+  "w1056634893": {
+    "name": "چرم درخشان",
+    "website": "https://www.instagram.com/aftableather.ir/"
+  },
+  "w1102929562": {
+    "name": "Warehouse",
+    "use": "warehouse"
+  },
+  "w1102929563": {
+    "name": "Warehouse",
+    "use": "warehouse"
+  },
+  "w1102929564": {
+    "name": "Complementary Medicine Department",
+    "use": "hospital"
+  },
+  "w1102929567": {
+    "name": "Imam Reza Central pharmacy",
+    "use": "pharmacy"
+  },
+  "w1102929568": {
+    "name": "Imam Reza Hospital Mosque",
+    "use": "mosque"
+  },
+  "w1102929569": {
+    "name": "Edalatian Emergency Department",
+    "use": "clinic"
+  },
+  "w1102929571": {
+    "name": "Food Warehouse",
+    "height": 4
+  },
+  "w1102929572": {
+    "name": "Dialysis",
+    "height": 4,
+    "use": "hospital"
+  },
+  "w1102929573": {
+    "name": "Students' Restaurant",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w1102929575": {
+    "name": "Milad Infertility Department",
+    "height": 7.4,
+    "use": "hospital"
+  },
+  "w1102929576": {
+    "name": "Bank Melli Iran",
+    "height": 4,
+    "use": "bank"
+  },
+  "w1102929577": {
+    "name": "Ferasat Kindergarten",
+    "height": 4,
+    "use": "kindergarten"
+  },
+  "w1102929578": {
+    "name": "Kidney Transplant and Urology",
+    "use": "hospital"
+  },
+  "w1102929579": {
+    "name": "Nursing Service",
+    "height": 4
+  },
+  "w1102929580": {
+    "name": "Administrative and Financial Affairs",
+    "height": 4,
+    "use": "yes"
+  },
+  "w1102929581": {
+    "name": "Hospital Management",
+    "height": 4,
+    "use": "yes"
+  },
+  "w1103081519": {
+    "name": "Hormone Laboratory"
+  },
+  "w1103081521": {
+    "name": "مددکاری"
+  },
+  "w1136412904": {
+    "name": "هتل تهران",
+    "use": "residential",
+    "website": "https://tehranmhdhotel.com/"
+  },
+  "w1201622060": {
+    "name": "Isatis Trading Co",
+    "use": "retail"
+  },
+  "w1201623787": {
+    "name": "BaMaHamrah",
+    "height": 4,
+    "use": "commercial",
+    "website": "https://bamahamrah.ir/"
+  },
+  "w1201624582": {
+    "name": "cafe 99",
+    "use": "cafe"
+  },
+  "w1209965997": {
+    "name": "Soroush Software"
+  },
+  "w1261392818": {
+    "name": "پاساژ برق و الکترونیک صبحان"
+  },
+  "w1264505118": {
+    "name": "فروشگاه لوازم خانگی صدف",
+    "use": "store",
+    "website": "https://zil.ink/shop_sadaf"
+  },
+  "w1268190043": {
+    "name": "معاونت بهداری فرماندهی انتظامی",
+    "use": "service"
+  },
+  "w1268190045": {
+    "name": "Imam Sajjad Policlinic",
+    "use": "clinic"
+  },
+  "w1280523235": {
+    "name": "کلینیک تخخصی درد دکتر موسوی",
+    "use": "clinic"
+  },
+  "w1295140698": {
+    "name": "برق و الکترونیک خودرو تعمیرات ECU دیاگ رمپ تعریف کلید و..."
+  },
+  "w1302813147": {
+    "name": "هتل آپارتمان آینه چی",
+    "height": 16,
+    "use": "hotel"
+  },
+  "w1314059351": {
+    "name": "Fadak Pilgrims House",
+    "height": 24.4,
+    "use": "hotel"
+  },
+  "w1315772814": {
+    "name": "house"
+  },
+  "w1315772815": {
+    "name": "house"
+  },
+  "w1315772816": {
+    "name": "house"
+  },
+  "w1315772817": {
+    "name": "house"
+  },
+  "w1315772818": {
+    "name": "house"
+  },
+  "w1315772819": {
+    "name": "house"
+  },
+  "w1315772820": {
+    "name": "house"
+  },
+  "w1315772821": {
+    "name": "house"
+  },
+  "w1315772822": {
+    "name": "house"
+  },
+  "w1342042156": {
+    "name": "HOTELEX هتلکس",
+    "use": "store"
+  },
+  "w1346664173": {
+    "name": "Nan Razavi",
+    "height": 4
+  },
+  "w1346664174": {
+    "name": "Medical Equipment Repair",
+    "height": 4
+  },
+  "w1346664176": {
+    "name": "سردخانه"
+  },
+  "w1347590937": {
+    "name": "تخت و تشک حاجی پور",
+    "height": 33,
+    "use": "retail",
+    "website": "https://hajipur.ir/"
+  },
+  "w1351570833": {
+    "name": "لابراتوار چاپ عکس افتاب",
+    "website": "https://instagram.com/aftab.chap"
+  },
+  "w1352329823": {
+    "name": "مطب دکتر سارا رجایی",
+    "use": "dentist"
+  },
+  "w1353928955": {
+    "name": "هتل جهان",
+    "use": "hotel"
+  },
+  "w1451957866": {
+    "name": "پایگاه خبری خبر آرتیست"
+  },
+  "w1533831402": {
+    "name": "مجتمع تجاری فروغ"
+  },
+  "w1539725616": {
+    "name": "Mehr Haqi Mercedes-Benz Service Center"
+  },
+  "w1546625924": {
+    "name": "زاءر سرای امام رضا",
+    "use": "residential"
+  },
+  "r569696": {
+    "name": "زائرسرای قصرالضیافه ویژه زائران غیرایرانی",
+    "use": "hotel"
+  },
+  "r569697": {
+    "name": "دفتر امور مساجد و مدیریت حوزه",
+    "use": "yes"
+  },
+  "r569699": {
+    "name": "Tomb of Pir Palandouz",
+    "wikidata": "Q5939318"
+  },
+  "r4136416": {
+    "name": "بنیاد پژوهشهای اسلامی"
+  },
+  "r6527426": {
+    "name": "Baba Ghodrat Entertainment Complex",
+    "use": "restaurant"
+  },
+  "w1466432697": {
+    "name": "Goharshad Mosque"
+  }
+}

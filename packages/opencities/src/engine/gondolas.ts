@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import type { Ground } from "./hills.ts";
+import type { Mover } from "./explore/carry.ts";
 import type { Rails } from "./rails.ts";
 
 const PLATFORM = 8;
@@ -24,8 +25,10 @@ export function gondolas(lines: NonNullable<Rails["gondolas"]>, ground: Ground, 
     mesh.setMatrixAt(i, part.matrix);
     if (!painted) mesh.setColorAt(i, color.setHex(tint));
   }
-  const paths: { path: THREE.Vector3[]; distances: number[]; length: number; cars: number; side: number }[] = [];
+  const paths: { path: THREE.Vector3[]; distances: number[]; length: number; cars: number; side: number; movers: Mover[] }[] = [];
   let count = 0;
+  /** The flat roof of a cabin, below the cable. */
+  const roof = (ahead: number, side: number) => (Math.abs(ahead) > 1.225 || Math.abs(side) > 1.075 ? null : -1.43);
   for (const { points } of lines) {
     if (points.length < 2) continue;
     const stops = points.map(([x, north, station]) => {
@@ -104,7 +107,7 @@ export function gondolas(lines: NonNullable<Rails["gondolas"]>, ground: Ground, 
       }
       const cars = Math.max(1, Math.round(length / 85));
       count += cars;
-      paths.push({ path, distances, length, cars, side });
+      paths.push({ path, distances, length, cars, side, movers: Array.from({ length: cars }, () => ({ x: 0, y: -1e4, z: 0, sin: 0, cos: 1, pitch: 0, long: 1.225, wide: 1.075, top: roof })) });
     }
   }
   towers.count = fixed;
@@ -124,14 +127,17 @@ export function gondolas(lines: NonNullable<Rails["gondolas"]>, ground: Ground, 
     paint.color.set(1, 1, 1).lerp(dusk, uNight?.value ?? 0);
     dark.color.copy(wires).multiply(paint.color);
     let n = 0;
-    for (const { path, distances, length, cars, side } of paths) {
-      const gap = length / cars, offset = ((side * clock * 5) % gap + gap) % gap;
+    for (const { path, distances, length, cars, side, movers } of paths) {
+      const gap = length / cars, gone = Math.floor((side * clock * 5) / gap), offset = side * clock * 5 - gone * gap;
       let j = 1;
       for (let k = 0; k < cars; k++) {
         const d = k * gap + offset;
         while (j < path.length - 1 && distances[j] < d) j++;
         const a = path[j - 1], b = path[j], yaw = Math.atan2(b.x - a.x, b.z - a.z);
         p.lerpVectors(a, b, (d - distances[j - 1]) / (distances[j] - distances[j - 1]));
+        // A cabin that has gone one gap farther is drawn as the next one, and people stay on theirs.
+        const m = movers[(((k - gone) % cars) + cars) % cars];
+        m.x = p.x; m.y = p.y; m.z = p.z; m.sin = Math.sin(yaw); m.cos = Math.cos(yaw);
         block(cabins, n++, p.x, p.y - 0.75, p.z, 0.13, 1.5, 0.13, yaw, 0x343940);
         block(cabins, n++, p.x, p.y - 1.55, p.z, 2.15, 0.24, 2.45, yaw, 0xe5e4da);
         block(cabins, n++, p.x, p.y - 2.3, p.z, 2, 1.3, 2.3, yaw, 0x294957);
@@ -142,5 +148,5 @@ export function gondolas(lines: NonNullable<Rails["gondolas"]>, ground: Ground, 
     cabins.instanceMatrix.needsUpdate = true;
   }
   move(0);
-  return { group, move, dispose() { for (const item of [cabins, towers, box, paint, cables, dark]) item.dispose(); } };
+  return { group, move, movers: paths.flatMap((p) => p.movers), dispose() { for (const item of [cabins, towers, box, paint, cables, dark]) item.dispose(); } };
 }

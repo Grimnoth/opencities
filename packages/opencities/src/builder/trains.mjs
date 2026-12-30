@@ -32,6 +32,8 @@ const STEEPEST = 0.045, BANK = 12;
 const ROOM = 1.7;
 /** Light rail climbs like a tram. */
 const TRAM = 0.09;
+/** A rack railway climbs a mountain on a toothed rail, so it lies on slopes that others need a bank for. The Snowdon Mountain Railway climbs 1 in 5.5, and the map's coarser ground is a little steeper here and there. */
+const RACK = 0.25;
 /** How a track is drawn, as in `engine/rails.ts`: with wires or without, on a bridge, and on a bridge that needs no posts of its own. */
 const WIRED = 0, PLAIN = 1, BRIDGE = 2, BARE = 3, SPAN = 4, BARE_SPAN = 5;
 /** Seconds after which the timetable repeats, if a place has lines, and between two looks at where every train is. */
@@ -90,7 +92,7 @@ export function netOf(ways, flat, reach) {
   for (const w of ways) {
     const t = w.tags, layer = Number.parseInt(t.layer ?? "", 10) || 0, line = (w.geometry ?? []).map((p) => p && flat(p));
     const tunnel = (yes(t.tunnel) && t.tunnel !== "building_passage") || t.location === "underground" || (layer < 0 && yes(t.covered)), bridge = !tunnel && yes(t.bridge);
-    const about = { way: w.id, kind: t.railway, tunnel, bridge, layer: bridge ? max(1, layer) : layer, big: !t.service, wired: /contact_line|^yes$/.test(t.electrified ?? ""), known: Boolean(t.electrified), dir: t["railway:preferred_direction"], speed: speedOf(t.maxspeed) ?? (t.usage === "tourism" ? 9 : null), usage: t.usage };
+    const about = { way: w.id, kind: t.railway, tunnel, bridge, layer: bridge ? max(1, layer) : layer, big: !t.service, wired: /contact_line|^yes$/.test(t.electrified ?? ""), known: Boolean(t.electrified), dir: t["railway:preferred_direction"], speed: speedOf(t.maxspeed) ?? (t.usage === "tourism" ? 9 : null), usage: t.usage, rack: yes(t.rack) };
     let part = null;
     for (let i = 0; i + 1 < line.length; i++) {
       const a = line[i], b = line[i + 1];
@@ -197,7 +199,7 @@ export function raise({ nodes, links }, { ground, roads, bridges, wet, measured,
       const next = new Set();
       for (const i of edge) for (const l of nodes[i].links) {
         const o = other(i, l), p = nodes[i], q = nodes[o]; if (p.tunnel || q.tunnel || most.has(o)) continue;
-        const steepest = links[l].kind === "light_rail" ? TRAM : STEEPEST, v = max(p.up - max((steepest === TRAM ? 0.05 : CLIMB) * links[l].long, p.low - q.low + 0.01 * links[l].long), min(p.up - steepest * links[l].long, q.low + BANK));
+        const steepest = links[l].rack ? RACK : links[l].kind === "light_rail" ? TRAM : STEEPEST, v = max(p.up - max((steepest === TRAM ? 0.05 : CLIMB) * links[l].long, p.low - q.low + 0.01 * links[l].long), min(p.up - steepest * links[l].long, q.low + BANK));
         if (v > q.up + 0.02 && q.up < cap[o]) { q.up = min(v, cap[o]); next.add(o); }
       }
       edge = next;

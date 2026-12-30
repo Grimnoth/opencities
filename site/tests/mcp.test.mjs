@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { GUIDES } from "../src/lib/guides.ts";
 import { answer, TOOLS } from "../src/lib/mcp.ts";
-import { counted } from "../src/lib/mcp-count.ts";
+import { counted, developer } from "../src/lib/mcp-count.ts";
 
 const repo = new URL("../../", import.meta.url);
 const PLACES = [
@@ -58,4 +58,15 @@ test("only connecting and tool calls are counted, with names from our own lists 
   for (const [name, app] of [["claude-code", "Claude Code"], ["claude-ai", "Claude"], ["codex-mcp-client", "Codex"], ["cursor-vscode", "Cursor"], ["Visual Studio Code", "VS Code"], ["Claude of ana@example.org", "Claude"], ["Ana's agent", "other"], ["", "unnamed"], [3, "unnamed"]]) assert.deepEqual(hello({ name, version: "1", title: "Ana" }), ["connector connected", { app }]);
   assert.deepEqual(hello(undefined), ["connector connected", { app: "unnamed" }]);
   for (const m of [{ id: 1, method: "tools/list" }, { id: 1, method: "ping" }, { method: "notifications/initialized" }, { method: "tools/call", params: { name: "find_work" } }, { id: 1 }, { id: 1, method: "initialize", params: null }]) assert.equal(counted(m)?.[1].app ?? null, m.method === "initialize" ? "unnamed" : null);
+});
+test("a developer is a code made from the connection, the same for connecting and for calls, and never the address", () => {
+  const hello = (name) => ({ id: 1, method: "initialize", params: { clientInfo: { name } } }), call = { id: 2, method: "tools/call", params: { name: "find_work" } }, ip = "203.0.113.7";
+  const who = developer("s", hello("claude-code"), ip, "claude-code/2.1");
+  assert.match(who, /^developer-[0-9a-f]{32}$/); assert.ok(!who.includes(ip));
+  for (const [m, agent] of [[call, "claude-code/2.2"], [call, null], [hello("codex-mcp-client"), null]]) assert.equal(developer("s", m, ip, agent), who);
+  assert.notEqual(developer("s", call, "203.0.113.8", null), who);
+  assert.notEqual(developer("another", call, ip, null), who);
+  // Claude and ChatGPT connect from their own servers, so an address there is nobody's.
+  for (const [m, agent] of [[hello("claude-ai"), null], [hello("Anthropic/ClaudeAI"), null], [call, "Claude-User"], [call, "openai-mcp/1.0.0"]]) assert.equal(developer("s", m, ip, agent), null);
+  for (const none of [null, "", " "]) assert.equal(developer("s", call, none, null), null);
 });

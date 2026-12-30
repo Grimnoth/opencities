@@ -16,15 +16,13 @@ They help you decide what to add, and help us decide what to merge. The most imp
 5. **Simplicity.** The change doesn't overwhelm the screen.
 6. **Delight.** Once the first five are met, make it as delightful as the available sources allow: for developers, and for players who just want to enjoy the place, above all when they explore it as an avatar.
 
-**Please don't add any music.** The site has none.
-
 ## What happens to your pull request
 
 **When your work is ready, tell your agent `/submit-pr`,** or just "submit this as a pull request". It runs the checks, writes the description, opens the pull request and tells you what happens next. If somebody asks for a change, tell it to have a look, and it fixes and answers it.
 
 1. **Automatic checks** look at the format, position, size and sources.
 2. **A person** looks at the result in 3D. Small mistakes don't hold it up, because anyone can fix them later.
-   - **Small changes to one place merge by themselves,** such as a building, a bridge or a shop, once the checks and Claude's review pass. They go in together, usually within an hour. Yours stays open until then, and is live a few minutes after it shows as merged. That goes for your first contribution too. [The exact rules](docs/reviewing.md#small-changes-merge-by-themselves)
+   - **Small changes to one place merge by themselves,** such as a building, a bridge or a shop, once the checks and Claude's review pass. They go in together, usually within an hour. Yours stays open until then, and is live about 20 minutes after it shows as merged, once the checks on `main` pass too. That goes for your first contribution too. [The exact rules](docs/reviewing.md#small-changes-merge-by-themselves)
    - **Claude, an AI, reads every new version** and leaves one comment with what it found, also when everything is fine. If something has to change, fix it, and it reads the new version by itself. If it is wrong, say so in a comment, and a person decides
 3. Once it is merged, it goes live on opencities.dev, and your GitHub username goes on the contributors page.
 

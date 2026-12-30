@@ -110,9 +110,9 @@ export function turnOf({ box }: Spot, { x, z, angle, half }: Eye) {
   return seen ? away - 1e6 : away;
 }
 
-type Loading = { openingReach?: number; firstDraw?: Promise<void>; onCovered?: () => void; focusFirst?: [number, number]; spots: Spot[]; load: (key: string) => Promise<Rows>; /** What to do with a square, in short steps. */ steps: (spot: Spot, rows: Rows) => (() => void)[]; /** What to do with its small pieces. */ small?: (rows: Rows, small: Rows) => (() => void)[]; /** What to build before any square. */ first?: (() => void)[]; eye: () => Eye; /** Whether the map was closed. */ gone?: () => boolean };
+type Loading = { openingReach?: number; firstDraw?: Promise<void>; onCovered?: () => void; focusFirst?: [number, number]; spots: Spot[]; load: (key: string) => Promise<Rows>; /** What to do with a square, in short steps. */ steps: (spot: Spot, rows: Rows) => (() => void)[]; /** What to do with its small pieces. */ small?: (rows: Rows, small: Rows) => (() => void)[]; /** What to build before any square. */ first?: (() => void)[]; eye: () => Eye; /** Settles when everything built so far can be drawn. */ settled?: () => Promise<void> | undefined; /** Whether the map was closed. */ gone?: () => boolean };
 /** Brings in the squares, those in view first. `opening` settles when the first view is whole, and `whole` when the map is. */
-export function bringIn({ openingReach = Infinity, firstDraw, onCovered, focusFirst, spots, load, steps, small, first = [], eye, gone: closed = () => false }: Loading) {
+export function bringIn({ openingReach = Infinity, firstDraw, onCovered, focusFirst, spots, load, steps, small, first = [], eye, settled = () => undefined, gone: closed = () => false }: Loading) {
   const waiting = new Set(spots), coming = new Map<Spot, Promise<Rows | null>>();
   let stopped = false, running = true, opened = false;
   const over = () => stopped || closed();
@@ -182,6 +182,7 @@ export function bringIn({ openingReach = Infinity, firstDraw, onCovered, focusFi
     opened = true;
     // Finish initial visible blocks before fetching window panes.
     await asTheyArrive(pending);
+    await settled();
     if (over()) return missed;
     covered = !over() && !missed.length;
     if (covered) onCovered?.();
@@ -189,6 +190,7 @@ export function bringIn({ openingReach = Infinity, firstDraw, onCovered, focusFi
       if (late.length) { await finish(late.shift()!); continue; }
       const list = next(); fetchAhead(list, 6); await one(list[0]);
     }
+    await settled();
     return missed;
   }).finally(() => {
     running = false;
