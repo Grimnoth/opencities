@@ -10,6 +10,8 @@ export const APART = 2.3;
 /** Tracks in a cutting this near to each other have no walls or ground between them. */
 export const BASIN = 12;
 export const SLAB = 0.6;
+/** How far a tunnel's wall goes on past its end, in meters, where the track beside it is drawn a little farther. */
+const PAST = 8;
 const HEADROOM = 4.8, LEAST = 4, THICK = 0.3, PARAPET = 0.9, WALL = 18, EARTH = 19;
 /** How far the light of day reaches into a tunnel, in meters. */
 export const LIGHT = 32;
@@ -92,7 +94,13 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
       for (const [k, last] of [[0, false], [n - 1, true]] as const) {
         const c = solid(line[k]), a = last ? 1 : -1, out: [number, number, number] = [sides[k][1] * a, 0, -sides[k][0] * a], across = (y: number, way: number, more: number, off = 0): Point => { const p = beside(k, way * (wide(k, way) + more), y); return { x: p.x - out[0] * off, y, z: p.z - out[2] * off }; };
         const four: [number, number, number, number] = [0, 0, 0, 0];
-        if (!mouths[last ? 1 : 0]) { if (dark[k] >= 1) c.quad(across(bed[k] - 0.1, -1, 0), across(bed[k] - 0.1, 1, 0), across(roof[k], 1, 0), across(roof[k], -1, 0), out.map((v) => -v) as [number, number, number], four, four, dim(WALL, 1)); continue; }
+        if (!mouths[last ? 1 : 0]) {
+          if (dark[k] < 1) continue;
+          c.quad(across(bed[k] - 0.1, -1, 0), across(bed[k] - 0.1, 1, 0), across(roof[k], 1, 0), across(roof[k], -1, 0), out.map((v) => -v) as [number, number, number], four, four, dim(WALL, 1));
+          // The track beside it may go on for a few meters more. Its tunnel has a wall there too, so nobody looks out between the two ends.
+          for (const way of [-1, 1]) if (shared(k, way)) c.quad(across(bed[k] - 0.3, way, 0), across(bed[k] - 0.3, way, 0, -PAST), across(roof[k], way, 0, -PAST), across(roof[k], way, 0), [sides[k][0] * way, 0, sides[k][1] * way], four, four, dim(WALL, 1));
+          continue;
+        }
         const more = [-1, 1].map((way) => (shared(k, way) ? 0 : THICK)), top = Math.max(roof[k] + SLAB, land(k, 0), land(k, -wide(k, -1)), land(k, wide(k, 1))) + PARAPET;
         const [l, r] = more; c.quad(across(roof[k], -1, l), across(roof[k], 1, r), across(top, 1, r), across(top, -1, l), out, four, [roof[k], roof[k], top, top], WALL);
         c.quad(across(roof[k], -1, l, 0.5), across(roof[k], 1, r, 0.5), across(top, 1, r, 0.5), across(top, -1, l, 0.5), out.map((v) => -v) as [number, number, number], four, [roof[k], roof[k], top, top], WALL);
