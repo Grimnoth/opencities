@@ -1558,10 +1558,25 @@ export const treeLight = /* glsl */ `
     float bloom = blooms() ? uBloom : 0.0;
     #endif
     float spray = bloom > 0.0 ? noise(vPos * 2.1 + 3.0) * 0.55 + noise(vPos * 5.3) * 0.45 : 0.0;
+    #ifndef TWIGS
+    // Close enough to tell one bunch of leaves from the next, a crown is rough: light catches the bunches and shade fills the gaps. Each size of bunch fades out before it is smaller than a pixel, so nothing flickers.
+    vec3 bumpy = n;
+    float px = max(length(dFdx(vPos)), length(dFdy(vPos)));
+    if (vLeaf > 0.5 && !needles && !is(3.0) && px < 1.1) {
+      vec3 size = 1.0 - smoothstep(vec3(0.55, 0.22, 0.09), vec3(1.1, 0.45, 0.18), vec3(px));
+      float rough = 0.55 * (noise(vPos * 0.95 + 5.0) - 0.5) * size.x;
+      if (size.y > 0.0) rough += 0.34 * (noise(vPos * 2.7) - 0.5) * size.y;
+      if (size.z > 0.0) rough += 0.17 * (noise(vPos * 6.8 + 9.0) - 0.5) * size.z;
+      vec3 east = dFdx(vPos), north = dFdy(vPos), a = cross(north, n), b = cross(n, east);
+      float det = dot(east, a);
+      bumpy = normalize((abs(det) + 1e-7) * n - 2.6 * sign(det) * (dFdx(rough) * a + dFdy(rough) * b));
+      clump = mix(clump, clamp(0.47 + rough * 2.2, 0.0, 1.0), size.x);
+    }
+    #endif
     // Leaves end raggedly, so the outline never looks like a ball.
     #ifndef TWIGS
     if (vLeaf > 0.5 && !is(3.0) && close > 0.0) {
-      float edge = abs(dot(n, eye)), cut = 0.42 + 1.5 * edge;
+      float edge = abs(dot(n, eye)), cut = needles ? 0.0 : 0.30 + 1.05 * edge;
       if (needles) {
         // The normal points up at the spire. Measure the edge across the
         // trunk instead, so the sky breaks through the sides, not the centre.
@@ -1572,11 +1587,14 @@ export const treeLight = /* glsl */ `
       }
       cut += 1.0 - close;
       // Noise never passes 1, so most of a crown needs no look at it.
-      if (cut < 1.0 && noise(vPos * (needles ? vec3(4.6, 8.4, 4.6) : vec3(2.6)) + 7.0) > cut) discard;
+      if (cut < 1.0 && (needles ? noise(vPos * vec3(4.6, 8.4, 4.6) + 7.0) : noise(vPos * 1.1 + 3.0) * 0.55 + noise(vPos * 3.1 + 7.0) * 0.45) > cut) discard;
     }
     // For someone standing beside it, each spray breaks up into single flowers.
     float foot = bloom > 0.0 ? bloom * (1.0 - smoothstep(18.0, 70.0, vDist)) : 0.0;
     if (vLeaf > 0.5 && (spray < 0.43 * close * bloom || (foot > 0.0 && noise(vPos * 17.0) + spray * 0.5 < 0.72 * foot))) discard;
+    #endif
+    #ifndef TWIGS
+    n = bumpy;
     #endif
     vec3 green = mix(vec3(0.22, 0.28, 0.15), vec3(0.34, 0.37, 0.21), vSeed);
     vec3 bark = vec3(0.34, 0.29, 0.24);
@@ -1649,7 +1667,7 @@ export const treeLight = /* glsl */ `
     sun *= mix(1.0, vScrub.y * vScrub.y, open);
     #endif
     c *= uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.72 + spilled(vPos.xz + n.xz * 1.5) * mix(0.8, 0.2, clamp(vUp, 0.0, 1.0));
-    c *= mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp));
+    c *= vLeaf > 0.5 ? mix(0.62, 1.05, smoothstep(0.25, 0.85, vUp)) : 0.95;
     #ifdef FESTIVE
     // Christmas lights: every tree around the middle of town is wrapped, and most others. A tree has one color, and some have all of them.
     if (uFestive > 0.01 && vLeaf > 0.5) {
