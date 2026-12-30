@@ -75,6 +75,8 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
           if (roofed) {
             const wide4 = [i, j, j, i].map((k) => way * wide(k, way)) as Four, over4 = [line[i].y, line[j].y, line[j].y, line[i].y];
             if (lone) c.quad(beside(i, wide4[0], low[0]), beside(j, wide4[1], low[1]), beside(j, wide4[1], roof[j]), beside(i, wide4[0], roof[i]), back, wide4, v, kinds, [low[0], low[1], roof[j], roof[i]].map((y, k) => y - over4[k]));
+            // Where a wall begins between two tunnels, the one beside it sees the wall's other side, in the same dark.
+            if (shared(i, way) !== shared(j, way)) { const off = way * 0.1; c.quad(beside(i, wide4[0] + off, low[0]), beside(j, wide4[1] + off, low[1]), beside(j, wide4[1] + off, roof[j]), beside(i, wide4[0] + off, roof[i]), out, wide4, v, kinds, [low[0], low[1], roof[j], roof[i]].map((y, k) => y - over4[k])); }
             c.quad(beside(i, 0, roof[i]), beside(j, 0, roof[j]), beside(j, way * wide(j, way), roof[j]), beside(i, way * wide(i, way), roof[i]), [0, -1, 0], [0, 0, wide4[1], wide4[0]], v, kinds, [roof[i], roof[j], roof[j], roof[i]].map((y, k) => y - over4[k]));
             const top = [roof[i] + SLAB, roof[j] + SLAB]; if ([i, j].every((k, m) => top[m] < Math.min(edge[m], land(k, 0)) + 0.35)) continue;
             const high = [i, j].map((k, m) => Math.max(0, top[m] - Math.min(edge[m], top[m]))), kind = earth ? EARTH : WALL, over = lone ? THICK : 0;
