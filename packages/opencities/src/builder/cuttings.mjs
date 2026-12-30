@@ -73,6 +73,22 @@ export function dig({ nodes, links }, ground, streets) {
     if (!lower.length) break;
     lay(lower);
   }
+  // A bridge or a bank that ends at a tunnel comes down to its mouth, no steeper than a track can, so there is no step. Under a hill it goes in with room for a train.
+  const down = new Map();
+  nodes.forEach((n, i) => {
+    if (n.up === undefined || !n.links.some((k) => links[k].tunnel) || n.links.every((k) => links[k].tunnel)) return;
+    const land = n.low ?? n.over, inside = spread([[i, 0]], () => 1, (v, had) => v < (had ?? 30), (l) => l.tunnel), v = max(land, max(...[...inside.keys()].map((k) => nodes[k].over)) - DEEP);
+    n.mouth = min(v, n.cap, n.up); if (n.up - n.mouth > 0.05) down.set(i, v);
+  });
+  for (let edge = [...down.keys()]; edge.length; ) {
+    const next = [];
+    for (const i of edge) for (const k of nodes[i].links) {
+      const l = links[k], o = other(i, l), p = nodes[o], v = down.get(i) + steep(l) * l.long;
+      if (!l.tunnel && v < min(down.get(o) ?? Infinity, (p.up ?? p.over) + 0.3)) { down.set(o, v); next.push(o); }
+    }
+    edge = next;
+  }
+  for (const [i, v] of down) nodes[i].cap = min(nodes[i].cap, max(v, nodes[i].low ?? nodes[i].over));
   return { groups, kept };
 }
 /** Undoes `sink`: tracks, trains and platforms go back up to the ground, and the first meters of the tunnels are left out. `linkAt` gives the link outside a tunnel that a piece of track was drawn from. */
@@ -101,11 +117,12 @@ export function sink(rails, net, ground, linkAt) {
   const note = (p, by) => { const k = key(p.x, p.y), list = moved.get(k), v = { x: p.x, y: p.y, by, up: p.up }; if (list) list.push(v); else moved.set(k, [v]); };
   rails.tracks.forEach((track, index) => {
     const [kind, ...flat] = track, street = kind === 7, whole = unpacked(flat);
-    if (kind > 1 && !street) { tracks.push(track); of.push(rails.of?.[index]); return; }
+    const over = kind > 1 && !street;
     const line = dense(whole), on = line.slice(1).map((p, i) => linkAt({ x: (line[i].x + p.x) / 2, y: (line[i].y + p.y) / 2 }, line[i], p));
     let any = false;
     line.forEach((p, i) => { const l = on[i] ?? on[i - 1]; p.was = street ? ground(p.x, p.y) + 0.07 : p.up; p.now = l ? min(p.was, capAt(l, p)) : p.was; if (p.was - p.now > 0.05) any = true; });
-    if (!any && !on.some((l) => l?.roofed)) { tracks.push(track); of.push(rails.of?.[index]); return; }
+    if (over && any) { for (const p of line) if (p.was - p.now > 0.05) note({ ...p, up: p.was }, p.was - p.now); tracks.push([kind, ...packed(thin(line.map((p) => ({ x: p.x, y: p.y, up: p.now })), 0.07))]); of.push(rails.of?.[index]); return; }
+    if (over || !any && !on.some((l) => l?.roofed)) { tracks.push(track); of.push(rails.of?.[index]); return; }
     // Pieces: in the street, on the ground or in a cutting, and under a street.
     const covered = (l, i) => l?.roofed || l?.streets?.some((r) => { const x = (line[i].x + line[i + 1].x) / 2, y = (line[i].y + line[i + 1].y) / 2, u = r.c - r.a, v = r.d - r.b, t = max(0, min(1, ((x - r.a) * u + (y - r.b) * v) / (u * u + v * v || 1))); return hypot(x - r.a - u * t, y - r.b - v * t) < r.width / 2 + 1.5; });
     const sort = on.map((l, i) => (covered(l, i) ? 8 + (kind === 0 || (street && l.wired) ? 0 : 1) : street ? (max(line[i].was - line[i].now, line[i + 1].was - line[i + 1].now) > 0.1 ? (l?.wired ? 0 : 1) : 7) : kind));
@@ -139,7 +156,7 @@ function leadsOf({ nodes, links }, ground) {
   const out = [], used = new Set(), other = (i, l) => (l.a === i ? l.b : l.a);
   nodes.forEach((n, from) => {
     if (!n.links.some((i) => links[i].tunnel) || n.links.every((i) => links[i].tunnel)) return;
-    n.lead = min(n.low ?? n.over, n.cap);
+    n.lead = n.mouth ?? min(n.low ?? n.over, n.cap);
     for (const first of n.links) {
       if (!links[first].tunnel || used.has(first)) continue;
       const line = [{ x: n.x, y: n.y, up: n.lead }]; let at = from, by = first, gone = 0;

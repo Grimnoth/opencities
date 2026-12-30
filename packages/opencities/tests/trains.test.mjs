@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { Vector2 } from "three";
 import { chainsOf, colorOf, cutFree, intervalOf, layRails, netOf, raise, refit } from "../src/builder/trains.mjs";
-import { checkRails } from "../src/check.mjs";
+import { checkRailGround, checkRails } from "../src/check.mjs";
 import { gatesOf } from "../src/engine/gates.ts";
 import { buildRails, lineOf } from "../src/engine/rails.ts";
 import { timeline } from "../src/engine/timetable.ts";
@@ -226,4 +226,12 @@ test("tunnels that part and meet again give one mouth, whichever the map lists f
   const ways = [way(1, { ...rail, bridge: "yes", layer: "1" }, [[-300, 0], [0, 0, 7]]), way(2, tunnel, [[0, 0, 7], [10, 1], [20, 0, 8]]), way(3, tunnel, [[0, 0, 7], [10, -1], [20, 0, 8]]), way(4, tunnel, [[20, 0, 8], [300, 0]])];
   const mouth = (w) => raised(w, ground).nodes.find((n) => Math.hypot(n.x, n.y) < 0.1).up;
   assert.ok(Math.abs(mouth(ways) - mouth([ways[0], ways[2], ways[1], ways[3]])) < 0.01, `${mouth(ways)} ${mouth([ways[0], ways[2], ways[1], ways[3]])}`);
+});
+
+test("the check finds tracks that were left behind when the ground was read again", () => {
+  const on = (up) => ({ tracks: [[1, -10000, 0, up * 10 + 3, 20000, 0, 0]] }), hills = (h) => ({ half: 1500, across: 2, low: 0, steps: [h * 10, 0, 0, 0] });
+  assert.deepEqual(checkRailGround(on(20), hills(20)), []);
+  assert.match(checkRailGround(on(20), hills(120))[0], /100 m under the ground.*npm run trains/);
+  assert.match(checkRailGround(on(20), hills(0))[0], /20 m over the ground/);
+  assert.deepEqual(checkRailGround({ tracks: [[1, 0, 0, 0, 500, 0, 0]] }, hills(120)), []);
 });

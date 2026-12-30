@@ -254,6 +254,8 @@ try {
     save();
     // Bridges now have measured heights, so the roads that join and cross them are worked out again.
     await refresh(target.replace(/\/$/, "")).catch((e) => say(`Roads kept their shape: ${e.message}`));
+    // The tracks lay on the ground as it was before.
+    if (existsSync(join(target, "rails.json"))) await (await import("../src/builder/trains.mjs")).addTrains(target.replace(/\/$/, ""), say, { extract: values.extract }).catch((e) => say(`Its tracks still lie on the old ground (${e.message}). To try again: npm run trains -- ${target}`));
     say(`Measured ${counts.city + counts.scan + counts.sections} buildings (${counts.city} from city records and the scan, ${counts.scan} from the scan alone, ${counts.sections} that the map already drew in sections). ${counts.kept} kept their old height, and ${counts.split} are newly split into sections.`);
     if (newer.length) say(`Probably built since the scan, so check these by hand: ${newer.map(([id, was, now]) => `${id} (map ${Math.round(was)} m, scan ${Math.round(now)} m)`).join(", ")}`);
     if (empty.length) say(`The scan shows open ground at these. Each was built since, torn down or is below the street, so look at its history on OpenStreetMap. If it isn't there, list it under "unfinished" in place.json: ${empty.join(", ")}`);

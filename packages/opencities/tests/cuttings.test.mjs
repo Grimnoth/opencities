@@ -22,6 +22,14 @@ test("tracks go down into their tunnel, and are level again farther away", () =>
   assert.ok(Math.abs(upAt(out.tracks, 500, 0) - 0.3) < 0.1);
   assert.ok(out.tracks.some((t) => t[0] >= 8), "a few meters of the tunnel are drawn");
 });
+test("a bridge that ends at a tunnel comes down to its mouth without a step", () => {
+  const over = { ...way(2, 0, 0, 600, { bridge: "yes", layer: "1" }), nodes: [11, 21] }, bridge = [3, ...packed([{ x: 0, y: 0, up: 7 }, { x: 600, y: 0, up: 7 }])];
+  const { tracks } = dug(rails(bridge), map(way(1, 0, -400, 0, { tunnel: "yes", layer: "-1" }), over), place, scene), [deck, lead] = [tracks.find((t) => t[0] === 3), tracks.find((t) => t[0] >= 8)].map((t) => unpacked(t.slice(1)));
+  const at = (l) => l.reduce((p, q) => (Math.abs(p.x) < Math.abs(q.x) ? p : q)).up;
+  assert.ok(Math.abs(at(deck) - at(lead)) < 0.15, `${at(deck)} ${at(lead)}`);
+  for (let i = 1; i < deck.length; i++) assert.ok(Math.abs(deck[i].up - deck[i - 1].up) / Math.abs(deck[i].x - deck[i - 1].x) < 0.07);
+  assert.ok(Math.abs(deck.at(-1).up - 7) < 0.1, "far away it stays up");
+});
 test("trees on the tracks and in a cutting go, and those beside it stay", () => {
   const out = dug(rails(track(0, 0, 600)), mapped, place, scene), trees = Buffer.from(new Int16Array([20, 0, 100, 1000, 0, 100, 20, 20, 100]).buffer), left = new Int16Array(new Uint8Array(treesBeside(trees, out, flat)).buffer);
   assert.deepEqual([...left], [20, 20, 100]);
