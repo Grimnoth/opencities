@@ -72,9 +72,9 @@ for (const [k, b] of blocks.entries()) await place.model({
   const [x, y] = middle;
   fill(to, Array.from({ length: 48 }, (_, i) => [x + R * Math.cos((i * Math.PI) / 24), y + R * Math.sin((i * Math.PI) / 24)]), [], circle, along([[x - R, y + R], [x + R, y + R]]), { up: ROAD, plain: "stone #7c5650" });
 });
-for (const b of blocks) for (const [[from, to], side] of [[b.right, 1], [b.left, -1]]) for (const u of [2, 3.6]) place.hold(line, from + 1.8, to - 1.8, side * (CURB + u), 1.8, UP - 0.01);
+for (const b of blocks) for (const [[from, to], side] of [[b.right, 1], [b.left, -1]]) place.tread(line, ...[CURB, CURB + WIDE].map((u) => side * u).sort((p, q) => p - q), () => [[from, to]], UP);
 const down = along([[1069.6, 52], [1068.7, 21]]);
-for (let u = -12; u <= 12; u += 2.4) for (const [a, b] of inside(corner, [], down, u)) if (b - a > 2.5) place.hold(down, a + 0.8, b - 0.8, u, 1.8, UP - 0.01);
+place.tread(down, -12, 12, (u) => inside(corner, [], down, u), UP);
 // The round brick in the middle of the square: strips from edge to edge, side by side.
 for (let y = -9.6; y <= 9.6; y += 2.4) { const reach = Math.sqrt(R * R - y * y), across = along([[middle[0] - reach, middle[1] + y], [middle[0] + reach, middle[1] + y]]); place.hold(across, 1, across.long - 1, 0, 1.8, ROAD); }
 place.finish("Brick sidewalks, posts and chains of Water Street, and the brick of Maple Tree Square");
