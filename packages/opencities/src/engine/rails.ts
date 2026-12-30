@@ -121,7 +121,7 @@ const STREET = 7, PROUD = 0.07, STRIDE = 6;
 const TRACK = 20;
 /** Added to that number: only the rails, or only the ties. */
 const RAILS = 0.2, TIES = 0.4;
-const SLOPE = 1, STEEL = 2, STONE = 3, EDGE = 4, LINE = 5, ROOF = 6, PAINTED = 7, COVER = 16, CONTACT = 17;
+const SLOPE = 1, STEEL = 2, STONE = 3, EDGE = 4, LINE = 5, ROOF = 6, PAINTED = 7, COVER = 16, CONTACT = 17, WALL = 18;
 
 /** The outline of a car from below one side, over the roof, to below the other: half its width, and meters above the rails. */
 const SHELL: [number, number][] = [[1.28, 0.35], [1.38, 0.7], [1.43, 1.3], [1.43, 2.7], [1.36, 3.15], [1.17, 3.53], [0.85, 3.78], [0.4, 3.9]];
@@ -246,12 +246,12 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     // A track that ends beside one that goes on is a branch. Where all of them end, the two that go on straightest are the main track.
     let best = 1, own2 = false; const all = [first, ...ways]; all.forEach((a, i) => all.forEach((b, j) => { if (j <= i) return; const k = a[0] * b[0] + a[1] * b[1]; if (k < best) { best = k; own2 = i === 0; } }));
     if (own2 && new Set(met).size === met.length) return [];
-    const out: { gone: number; p: Point; look: number; along: number; dir: number[]; off: number }[] = [], tie = looks[lookOf(own)].tie; let gone = 0;
+    const out: { gone: number; p: Point; look: number; along: number; dir: number[]; off: number; on: number }[] = [], tie = looks[lookOf(own)].tie; let gone = 0;
     for (let i = 0; i + 1 < path.length; i++) {
       const a = path[i], b = path[i + 1], l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(l / 2.5));
       for (let k = i ? 1 : 0; k <= n; k++) {
         const t = k / n, at: Point = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; let near = 9, on = -1, found: (typeof out)[number] | null = null;
-        others(own, at.x, at.z, 2.7, (dx, dz, y, _, u, w, piece, s) => { const long = Math.hypot(u, w) || 1, off = (-dx * -w + -dz * u) / long, far = Math.abs(off); if (Math.abs(y - at.y) > 0.15 || Math.abs((b.x - a.x) * u + (b.z - a.z) * w) < 0.9 * l * long || Math.hypot(dx, dz) > far + 0.4 || far >= near || !met.includes(piece.track) || rests.get(piece.track)?.has(own)) return; const look = lookOf(piece.track); if (far > tie + looks[look].tie) return; near = far; on = piece.track; found = { gone: gone + l * t, p: at, look, along: piece.from + s * long, dir: [u / long, w / long], off }; });
+        others(own, at.x, at.z, 2.7, (dx, dz, y, _, u, w, piece, s) => { const long = Math.hypot(u, w) || 1, off = (-dx * -w + -dz * u) / long, far = Math.abs(off); if (Math.abs(y - at.y) > 0.15 || Math.abs((b.x - a.x) * u + (b.z - a.z) * w) < 0.9 * l * long || Math.hypot(dx, dz) > far + 0.4 || far >= near || !met.includes(piece.track) || rests.get(piece.track)?.has(own)) return; const look = lookOf(piece.track); if (far > tie + looks[look].tie) return; near = far; on = piece.track; found = { gone: gone + l * t, p: at, look, along: piece.from + s * long, dir: [u / long, w / long], off, on: piece.track }; });
         if (!found) return out;
         out.push(found); rests.set(own, (rests.get(own) ?? new Set()).add(on));
       }
@@ -279,6 +279,52 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     }
     return { line: out, edges };
   };
+  /** The ends of every track, where it lies on the ties of another, and how long it is. Found first, because where two tracks cross each has to know where the other has ties. */
+  type Span = [from: number, to: number];
+  const laidOut: { ends: ReturnType<typeof joined>[]; whole: number; first: number; clear: number; carries: Span[]; under: Span[]; near: Span[] }[] = [];
+  for (const [i, track] of data.tracks.entries()) {
+    if (i % 60 === 59) await rest();
+    const line = track[0] === STREET ? [] : lineOf(track, 1), whole = line.reduce((l, p, i) => (i ? l + Math.hypot(p.x - line[i - 1].x, p.z - line[i - 1].z) : 0), 0), ends = line.length ? [joined(i, line, 0), joined(i, line, 1)] : [[], []], [first, last] = ends.map((e) => e.at(-1)?.gone ?? 0);
+    laidOut.push({ ends, whole, first, clear: Math.max(first, whole - last), carries: [], under: [], near: [] });
+  }
+  for (const { ends } of laidOut) for (const list of ends) for (let i = 0; i + 1 < list.length; i++) { const [a, b] = [list[i], list[i + 1]]; if (a.on === b.on) laidOut[a.on].carries.push([Math.min(a.along, b.along), Math.max(a.along, b.along)]); }
+  const inside = (list: Span[], at: number) => list.some(([from, to]) => at >= from && at <= to);
+  /** Where other tracks cross a piece of this one, which starts so many meters along: `under` is where the ties of the other one carry both, and `near` is where the ties of one reach the rails of the other. The longer track keeps its ties. */
+  const cross = (own: number, a: Point, b: Point, gone: number) => {
+    const me = laidOut[own], long = Math.hypot(b.x - a.x, b.z - a.z) || 1, dx = (b.x - a.x) / long, dz = (b.z - a.z) / long, seen = new Set<Piece>(), n = Math.ceil(long / 8);
+    let last = "";
+    for (let k = 0; k <= n; k++) {
+      const i = Math.floor((a.x + ((b.x - a.x) * k) / n) / ROOM), j = Math.floor((a.z + ((b.z - a.z) * k) / n) / ROOM), key = `${i} ${j}`; if (key === last) continue; last = key;
+      for (const piece of crossing.get(key) ?? []) {
+        if (piece.track === own || seen.has(piece)) continue; seen.add(piece);
+        const { a: c, b: d } = piece, l = Math.hypot(d.x - c.x, d.z - c.z) || 1, u = (d.x - c.x) / l, w = (d.z - c.z) / l, off = (a.x - c.x) * -w + (a.z - c.z) * u, turn = dx * -w + dz * u, end = off + turn * long;
+        // Tracks beside each other never come this close, so most are left out here.
+        if (Math.min(Math.abs(off), Math.abs(end)) > 2.7 && off * end > 0) continue;
+        const s = (a.x - c.x) * u + (a.z - c.z) * w, go = dx * u + dz * w, within = (reach: number): [number, number] => {
+          let from = 0, to = long;
+          for (const [at, by, low, high] of [[off, turn, -reach, reach], [s, go, 0, l]]) { if (Math.abs(by) < 1e-6) { if (at < low || at > high) return [0, 0]; continue; } const p = (low - at) / by, q = (high - at) / by; from = Math.max(from, Math.min(p, q)); to = Math.min(to, Math.max(p, q)); }
+          return [from, to];
+        }, wide = within(2.7);
+        if (wide[1] - wide[0] < 0.05) continue;
+        /** Whether the other track has ties beside a spot of this one, at the same height. */
+        const it = laidOut[piece.track], whole = (at: number) => { const there = piece.from + s + go * at; return Math.abs(a.y + ((b.y - a.y) * at) / long - c.y - ((d.y - c.y) * (s + go * at)) / l) < 0.15 && there >= it.first && there <= it.clear && !inside(it.under, there); };
+        if (whole((wide[0] + wide[1]) / 2)) me.near.push([gone + wide[0], gone + wide[1]]);
+        if (it.whole < me.whole || (it.whole === me.whole && piece.track > own) ) continue;
+        // Only where the other one still has ties, and no third track lies on the ones of this.
+        const on = within(1.2), steps = Math.ceil((on[1] - on[0]) / 0.5), step = (on[1] - on[0]) / steps; let from = -1;
+        for (let m = 0; m <= steps; m++) { const at = on[0] + (m + 0.5) * step, free = m < steps && whole(at) && !inside(me.carries, gone + at); if (free && from < 0) from = on[0] + m * step; if (!free && from >= 0) { me.under.push([gone + from, gone + on[0] + m * step]); from = -1; } }
+      }
+    }
+  };
+  // The longest track comes first, so each knows where the ones before it have given up their ties.
+  let sorted = 0;
+  for (const i of [...laidOut.keys()].sort((a, b) => laidOut[b].whole - laidOut[a].whole || a - b)) {
+    if (++sorted % 100 === 0) await rest();
+    if (data.tracks[i][0] === STREET) continue;
+    const line = lineOf(data.tracks[i], 1); let gone = 0;
+    for (let k = 0; k + 1 < line.length; k++) { cross(i, line[k], line[k + 1], gone); gone += Math.hypot(line[k + 1].x - line[k].x, line[k + 1].z - line[k].z); }
+    for (const list of [laidOut[i].under, laidOut[i].near]) list.sort((p, q) => p[0] - q[0]);
+  }
   /** Whether a track on a bridge goes on from the end of another one. */
   const bridged = (own: number, p: Point) => others(own, p.x, p.z, 0.3, (_, __, y, low) => !low && Math.abs(y - p.y) < 1);
   /** The rails at switches, which go over all the ties. */
@@ -290,7 +336,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     if (track[0] === STREET) { pave(lineOf(track, 1), BED); continue; }
     const carried = track[0] === 6, bridge = track[0] > 1 && !carried, posted = track[0] < 4, laid = track[0] < 2 ? beds(index, lineOf(track, 1)) : null, line = laid?.line ?? lineOf(track, 1);
     let gone = 0, post = 9;
-    const whole = line.reduce((l, p, i) => (i ? l + Math.hypot(p.x - line[i - 1].x, p.z - line[i - 1].z) : 0), 0), ends = [joined(index, line, 0), joined(index, line, 1)], joint = ends.map((e) => e.at(-1)?.gone ?? 0), clear = Math.max(joint[0], whole - joint[1]);
+    const { ends, whole, under, near } = laidOut[index], joint = ends.map((e) => e.at(-1)?.gone ?? 0), clear = Math.max(joint[0], whole - joint[1]);
     // At a switch the ties of the main track are long enough to carry both.
     // A short crossover lies on ties all the way, so each end has its part of them.
     if (joint[0] + joint[1] > whole) ends.forEach((list, k) => { const to = Math.max(whole / 2, whole - joint[1 - k]), last = list.findIndex((e) => e.gone >= to); if (last < 1) return; const a = list[last - 1], b = list[last], t = (to - a.gone) / (b.gone - a.gone || 1), mix = (u: number, v: number) => u + (v - u) * t; list.length = last; list.push({ ...a, gone: to, p: { x: mix(a.p.x, b.p.x), y: mix(a.p.y, b.p.y), z: mix(a.p.z, b.p.z) }, along: mix(a.along, b.along), off: mix(a.off, b.off) }); });
@@ -320,7 +366,11 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
         const at = (off: number, d: number): Point => { const a = beside(i, off, 0), b = beside(i + 1, off, 0), t = (d - v[0]) / (long || 1); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };
         over.quad(at(-1.35, from), at(1.35, from), at(1.35, to), at(-1.35, to), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], [from, from, to, to], look);
       };
-      lay(Math.max(gone, joint[0]), Math.min(gone + long, clear), BED);
+      const start = Math.max(gone, joint[0]), stop = Math.min(gone + long, clear); let done = start;
+      for (const [from, to] of under) if (to > start && from < stop) { lay(done, Math.min(stop, from), BED); done = Math.max(done, to); }
+      lay(done, stop, BED);
+      // The rails of both go over the ties of both.
+      let bare = start; for (const [from, to] of near) if (to > start && from < stop) { const p = Math.max(bare, from), q = Math.min(stop, to); later.push(() => lay(p, q, BED + RAILS)); bare = Math.max(bare, q); }
       if (gone < joint[0]) { const to = Math.min(gone + long, joint[0]); later.push(() => lay(v[0], to, BED + RAILS)); }
       if (gone + long > clear) { const from = Math.max(gone, clear); later.push(() => lay(from, v[2], BED + RAILS)); }
       /** A bar along the track: how far from its middle, how wide, and its height over the rails. */
@@ -338,16 +388,22 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       if (!carried) for (const way of [-1, 1]) {
         const out: [number, number, number] = [sides[i][0] * way, 0, sides[i][1] * way];
         if (bridge) {
-          const a = beside(i, way * 2.3, -0.1), b = beside(i + 1, way * 2.3, -0.1), c = beside(i + 1, way * 2.3, 1.5), d = beside(i, way * 2.3, 1.5);
-          bed.quad(a, b, c, d, out, [0, 0, 1, 1], v, STEEL);
-          bed.quad(beside(i, way * HALF, -0.1), beside(i + 1, way * HALF, -0.1), b, a, [0, 1, 0], [0, 0, 0, 0], v, STEEL);
+          // Several tracks can share one bridge. No girder stands where another track runs, only at the bridge's own sides.
+          const n = Math.ceil(long / 3), at = (off: number, down: number, t: number): Point => { const p = beside(i, off, down), q = beside(i + 1, off, down); return { x: p.x + (q.x - p.x) * t, y: p.y + (q.y - p.y) * t, z: p.z + (q.z - p.z) * t }; };
+          const free = Array.from({ length: n }, (_, k) => { const p = at(way * 2.3, 0, (k + 0.5) / n); return !others(index, p.x, p.z, 2.4, (_, __, up) => Math.abs(up - p.y) < 0.6); });
+          for (let k = 0; k < n; k++) if (free[k]) {
+            const from = k / n; while (free[k + 1]) k++; const to = (k + 1) / n; if ((to - from) * long < Math.min(long, 7) - 0.01) continue; const a = at(way * 2.3, -0.1, from), b = at(way * 2.3, -0.1, to), w: typeof v = [gone + long * from, gone + long * from, gone + long * to, gone + long * to];
+            bed.quad(a, b, at(way * 2.3, 1.5, to), at(way * 2.3, 1.5, from), out, [0, 0, 1, 1], w, STEEL);
+            bed.quad(at(way * HALF, -0.1, from), at(way * HALF, -0.1, to), b, a, [0, 1, 0], [0, 0, 0, 0], w, STEEL);
+          }
         } else {
           const s = way < 0 ? 0 : 1; if (laid!.edges[i][s].shared && laid!.edges[i + 1][s].shared) continue;
           const h = [i, i + 1].map((j) => (laid!.edges[j][s].shared ? 0 : line[j].y - feet[j][s].y - 0.2)), end = h.map((d) => (d ? 1 : 0));
           // Where a bridge begins, a wall holds the bank.
           for (const [j, a] of [[i, -1], [i + 1, 1]] as const) if (h[j - i] > 0.6 && (a < 0 ? !i : j === line.length - 1) && bridged(index, line[j])) {
-            const face: [number, number, number] = [-sides[j][1] * -a, 0, sides[j][0] * -a], top = beside(j, way * (HALF + 0.5), -0.1), none: [number, number, number, number] = [0, 0, 0, 0], low = { ...top, y: feet[j][s].y - 0.3 }, mid = beside(j, 0, -0.1), far = { ...feet[j][s], y: low.y };
-            bed.quad({ ...mid, y: low.y }, low, top, mid, face, none, none, STONE); bed.quad(low, far, feet[j][s], top, face, none, none, STONE);
+            const face: [number, number, number] = [-sides[j][1] * -a, 0, sides[j][0] * -a], top = beside(j, way * (HALF + 0.5), 0.25), low = { ...top, y: feet[j][s].y - 0.3 }, mid = beside(j, 0, 0.25), far = { ...feet[j][s], y: low.y };
+            const most = HALF + 0.5, wide = Math.hypot(far.x - mid.x, far.z - mid.z), deep = (p: Point) => mid.y - p.y;
+            bed.quad({ ...mid, y: low.y }, low, top, mid, face, [0, most, most, 0], [deep(low), deep(low), 0, 0], WALL); bed.quad(low, far, feet[j][s], top, face, [most, wide, wide, most], [deep(low), deep(low), deep(feet[j][s]), 0], WALL);
           }
           const up = (j: number): [number, number, number] => [sides[j][0] * way * 0.55, 0.83, sides[j][1] * way * 0.55], a = up(i), b = up(i + 1);
           bed.round([edge(i, way), edge(i + 1, way), feet[i + 1][s], feet[i][s]], [a, b, b, a], [0, 0, h[1], h[0]], [0, 0, end[1], end[0]], SLOPE);

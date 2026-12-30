@@ -97,10 +97,16 @@ export const railFragment = /* glsl */ `
       if (bed > 1.5 && bed < 2.5) { float w = fwidth(vAbout.y) / 5.0; c = vec3(0.66, 0.65, 0.62) * (1.0 + (grain(vPos.xz * 3.0) - 0.5) * 0.08 * close) * (1.0 - 0.10 * (1.0 - smoothstep(0.2, 0.7, abs(vAbout.x)))) * (1.0 - 0.45 * clamp((upTo(vAbout.y / 5.0 + w * 0.5, 0.012) - upTo(vAbout.y / 5.0 - w * 0.5, 0.012)) / max(w, 0.0001), 0.0, 1.0)); }
       else if (bed > 3.5) c = vec3(0.17, 0.17, 0.17);
     }
+    else if (kind > 17.5) {
+      // The wall that holds a bank beside a bridge: rows of pale stone under a coping, lit by the sky where the sun doesn't reach it.
+      float w = fwidth(vAbout.y) / 0.45, row = vAbout.y / 0.45, joint = (upTo(row + w * 0.5, 0.08) - upTo(row - w * 0.5, 0.08)) / max(w, 0.0001);
+      c = vec3(0.61, 0.575, 0.515) * (0.93 + 0.14 * mix(0.5, grain(vec2(floor(row) * 3.0, floor(vAbout.x / 0.9 + 0.5 * mod(floor(row), 2.0)))), close)) * (1.0 - 0.25 * clamp(joint, 0.0, 1.0));
+      c = mix(c, vec3(0.68, 0.65, 0.59), 1.0 - smoothstep(0.28, 0.32, vAbout.y)); n = normalize(n + vec3(0.0, 0.45, 0.0));
+    }
     else if (kind > 15.5) c = kind < 16.5 ? vec3(0.79, 0.76, 0.66) : vec3(0.37, 0.31, 0.27);
     else if (kind < 1.5) {
       // Stones slide down over the top of the bank, and thin out before they reach its foot.
-      float loose = 0.7 * soft(vPos.xz / 1.3) + 0.3 * soft(vPos.xz * mat2(0.8, -0.6, 0.6, 0.8) / 0.25) - 0.5, down = vAbout.x + 0.5 * loose, bare = max(smoothstep(0.4, 1.0, down), smoothstep(0.5, 0.95, vAbout.y + 0.3 * loose));
+      float loose = 0.35 * soft(vPos.xz / 1.3) + 0.65 * soft(vPos.xz * mat2(0.8, -0.6, 0.6, 0.8) / 0.25) - 0.5, down = vAbout.x + 0.35 * loose, bare = max(smoothstep(0.25, 1.05, down), smoothstep(0.45, 1.0, vAbout.y + 0.2 * loose));
       c = bare > 0.99 ? land() : mix(gravel(vPos.xz), land(), bare); sloped = 0.6 * smoothstep(0.2, 2.5, vAbout.x);
     }
     else if (kind < 2.5) c = vec3(0.42, 0.45, 0.44);
