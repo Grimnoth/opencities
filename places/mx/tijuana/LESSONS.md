@@ -1,0 +1,3 @@
+# Tijuana
+
+All 29,840 ordinary building rows from the dense candidate are present in their original order. Removing detailed models also returns 12 previously covered outlines. The resulting 29,852 ordinary rows and 18 existing part buildings represent 29,870 structures. The four stadium sections add one mapped venue, bringing the drawn total to 29,871. The base classification gives 513 recorded heights, 28,069 floor-based estimates and 1,289 other estimates including the venue. The 89.9 m architectural height replaces both towers’ 110 m map tags when displayed. The separate Torre de Agua Caliente is a different stop.

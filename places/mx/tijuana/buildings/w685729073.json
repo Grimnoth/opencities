@@ -1,0 +1,33 @@
+{
+  "id": "w685729073",
+  "name": "El Cubo",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json"
+  ],
+  "notes": "Single block on the mapped outline. The height is an estimate.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.5295702,
+          -117.0234219
+        ],
+        [
+          32.5293518,
+          -117.0233956
+        ],
+        [
+          32.5293728,
+          -117.0231501
+        ],
+        [
+          32.5295912,
+          -117.0231764
+        ]
+      ],
+      "top": 16,
+      "windows": "none"
+    }
+  ]
+}

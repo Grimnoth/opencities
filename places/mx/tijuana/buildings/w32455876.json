@@ -1,0 +1,102 @@
+{
+  "id": "w32455876",
+  "name": "La Bola del CECUT",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json",
+    "https://www.cecut.gob.mx/oit/pdf/manual_organizacion_.pdf"
+  ],
+  "notes": "Round cinema on the mapped site. The CECUT manual describes its spherical form. The diameter, rise, top and sand tone are illustrative. No facade, stair or image is reproduced.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.5302155,
+          -117.0239872
+        ],
+        [
+          32.5301615,
+          -117.0240392
+        ],
+        [
+          32.5301206,
+          -117.0240559
+        ],
+        [
+          32.5300774,
+          -117.0240592
+        ],
+        [
+          32.530035,
+          -117.0240487
+        ],
+        [
+          32.5299964,
+          -117.0240254
+        ],
+        [
+          32.5299644,
+          -117.0239908
+        ],
+        [
+          32.5299451,
+          -117.0239567
+        ],
+        [
+          32.5299284,
+          -117.0238958
+        ],
+        [
+          32.5299294,
+          -117.0238319
+        ],
+        [
+          32.529948,
+          -117.0237718
+        ],
+        [
+          32.5299823,
+          -117.0237223
+        ],
+        [
+          32.5300283,
+          -117.0236888
+        ],
+        [
+          32.530081,
+          -117.0236752
+        ],
+        [
+          32.5301335,
+          -117.0236825
+        ],
+        [
+          32.5301812,
+          -117.0237094
+        ],
+        [
+          32.5302192,
+          -117.0237531
+        ],
+        [
+          32.5302432,
+          -117.0238088
+        ],
+        [
+          32.5302508,
+          -117.0238709
+        ],
+        [
+          32.5302413,
+          -117.0239326
+        ]
+      ],
+      "top": 29,
+      "roof": "dome",
+      "roofHeight": 18,
+      "wall": "#c5a272",
+      "roofColor": "#c5a272",
+      "windows": "none"
+    }
+  ]
+}

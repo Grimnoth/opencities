@@ -1,0 +1,107 @@
+{
+  "id": "mx/tijuana",
+  "name": "Tijuana",
+  "region": "Baja California",
+  "country": "Mexico",
+  "kind": "city",
+  "center": [
+    32.5216,
+    -117.0229
+  ],
+  "reach": 3200,
+  "population": 1810645,
+  "populationSource": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/tijuana.json",
+  "qualifies": "Tijuana has 1810645 residents according to the 2020 population tag.",
+  "osm": "node/4145201092",
+  "wikidata": "Q124739",
+  "style": "city",
+  "maintainers": [
+    "chekos"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 29871,
+    "drawn": 29871,
+    "recorded": 513,
+    "floors": 28069,
+    "guessed": 1289,
+    "sections": 22,
+    "bridges": 464,
+    "trees": 5497,
+    "mappedTrees": 2938
+  },
+  "relief": 232,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      32.5299728,
+      -117.0235263
+    ],
+    "facing": 57,
+    "distance": 266,
+    "rise": 0.53,
+    "lookUp": 10
+  },
+  "landmarks": [
+    {
+      "id": "w32455876",
+      "name": "La Bola del CECUT",
+      "facing": 57,
+      "also": [
+        "w511176426",
+        "w685729073",
+        "w685729074"
+      ]
+    },
+    {
+      "id": "w743075883",
+      "name": "Casa de la Cultura",
+      "facing": 208
+    },
+    {
+      "id": "w972113425",
+      "name": "Torre de Agua Caliente",
+      "facing": 331
+    },
+    {
+      "id": "w484667407",
+      "name": "Las Torres de Agua Caliente",
+      "facing": 13,
+      "also": [
+        "w413771906",
+        "w60788236"
+      ]
+    },
+    {
+      "id": "w415386530",
+      "name": "Estadio Caliente",
+      "facing": 33,
+      "also": [
+        "w685700132",
+        "w1067732003",
+        "w1067732004"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Streets, buildings, land, water, shops and building information"
+    },
+    {
+      "name": "Mapzen Terrain Tiles via AWS",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Resampled Skadi terrain"
+    },
+    {
+      "name": "INEGI, Relieve continental, 2016",
+      "license": "Libre uso de la información",
+      "url": "https://www.inegi.org.mx/inegi/terminos.html",
+      "used": "Terrain via Mapzen"
+    }
+  ]
+}
