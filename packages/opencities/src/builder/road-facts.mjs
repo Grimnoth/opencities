@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { fingerprint } from "../engine/road-facts.ts";
 import { drivesLeft } from "../engine/traffic.ts";
 import { project } from "./geo.mjs";
+import { SETTS } from "./paved.mjs";
 import { drawnOf, readStreets, roadsIn } from "./streets.mjs";
 
 /** Tags about cars, the most exact first. They win over the ones for everybody. */
@@ -74,6 +75,8 @@ const RULES = {
   lanes: lanesIn,
   sidewalk: (t) => sidesIn(t, "sidewalk", /^(yes|separate)$/, /^(no|none)$/),
   bikeLane: (t) => sidesIn(t, "cycleway", /^(lane|track|separate|opposite_lane|opposite_track)$/, /^(no|none|opposite|shared|shared_lane|share_busway|opposite_share_busway)$/),
+  // A surface of its own for some lanes or a part of the street makes the plain one uncertain.
+  surface: (t) => (SETTS.test(t.surface ?? "") && !/[;]/.test(t.surface) && plain(t, "surface", /^(note|colour|color|grade)(:|$)/) ? "setts" : undefined),
   drives: (t) => (/^(left|right)$/.test(t.driving_side) ? t.driving_side : undefined),
 };
 export const factsIn = (t, miles = false) => ({ ...Object.fromEntries(Object.entries(RULES).map(([k, rule]) => [k, rule(t)]).filter(([, v]) => v !== undefined)), ...speedIn(t, miles) });

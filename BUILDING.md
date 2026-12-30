@@ -392,7 +392,7 @@ What we have learned so far about building cities, towns and national parks, and
 
 ### What the map says about a street
 
-`road-facts.json` holds what OpenStreetMap says about each street in `scene.json`: its name, which way traffic goes, lanes, the speed limit, and the sidewalk and bike lane on each side. Raised roads have the same facts. `npm run new` and `npm run roads` write it, and `npm run road-facts` reads it again without touching the map.
+`road-facts.json` holds what OpenStreetMap says about each street in `scene.json`: its name, which way traffic goes, lanes, the speed limit, the sidewalk and bike lane on each side, and whether it is cobbled. Raised roads have the same facts. `npm run new` and `npm run roads` write it, and `npm run road-facts` reads it again without touching the map.
 
 - **Nothing loads it by itself.** `await city.roadFacts()` downloads it the first time something asks. A place without the file gives `null`, and so does one whose roads have changed since.
 - **The cars don't read this file.** They follow `oneWay` in `scene.json`, which is there when a place opens and lists only the main roads. `npm run roads` writes both from the same answer of the map, and in London they never disagree. This file also knows the small streets, and streets such as Charing Cross Road, where only buses may come the other way.
@@ -404,6 +404,9 @@ What we have learned so far about building cities, towns and national parks, and
 - **How a street is found again:** the scene has no map ids, so each line is looked up by where it lies, every 2 m. A fact is kept only when every street that the map has along the line agrees, also a short one in the middle. One that only leaves from it, such as a slip road, doesn't count. We drew three cities again while remembering which street each line came from. Of 79,897 lines, none had a wrong fact, and 1 in 700 had too few.
 - **A sidewalk or bike lane counts only when the map says which side.** `sidewalk=separate` alone can mean one side or both.
 - **To follow mapped sidewalks**, add `"mappedSidewalks": {}` to `place.json`. Unknown sides keep the usual sidewalk. Where a quay has roads at two levels on fine terrain, list their exact names from `road-facts.json` in `mappedSidewalks.quays`, as in Rouen.
+- **To show cobbled streets**, add `"cobbles": {}` to `place.json`, then run `npm run road-facts`. When someone roams, every street with cars that OpenStreetMap gives the `surface` `sett`, `cobblestone` or `unhewn_cobblestone` is drawn in stones from curb to curb, without painted lines. `paving_stones` and `bricks` stay asphalt.
+  - **Every city shares one drawing,** `setts` in `engine/shaders.ts`, also with the walking streets of `paved: true`. Never make a texture for one city. What differs goes in `cobbles`: `size` is the length and width of a stone in meters, and `colors` its darkest and lightest color, such as `{ "size": [0.2, 0.1], "colors": ["#666667", "#9e9991"] }`. Without them a stone is 14 cm and gray.
+  - A place without `cobbles` stays as it is and downloads nothing more.
 - **A speed without a unit is in km/h,** except where signs show miles. There it may be a mistake, so it is left out.
 
 ### Trains

@@ -14,12 +14,14 @@ export type RoadFacts = {
   lanes?: number; along?: number; against?: number; shared?: number;
   speed?: { limit: number; unit: "mph" | "km/h" };
   sidewalk?: Sides; bikeLane?: Sides;
+  /** Small stones laid in rows, from curb to curb. Any other surface is left out. */
+  surface?: "setts";
   /** The side of the street that people drive on. */
   drives: "left" | "right";
 };
 type Side = 1 | 0 | null;
 /** One set of facts, as the file writes it. */
-export type Kind = { way?: RoadFacts["way"]; lanes?: number | [along: number, against: number, shared?: number]; mph?: number; kmh?: number; sidewalk?: [left: Side, right: Side]; bikeLane?: [left: Side, right: Side]; drives?: RoadFacts["drives"] };
+export type Kind = { way?: RoadFacts["way"]; lanes?: number | [along: number, against: number, shared?: number]; mph?: number; kmh?: number; sidewalk?: [left: Side, right: Side]; bikeLane?: [left: Side, right: Side]; surface?: RoadFacts["surface"]; drives?: RoadFacts["drives"] };
 /** For each street, in the scene's order, its place in the lists of names and kinds. */
 type Column = { name: number[]; kind: number[] };
 /** `road-facts.json`. The first name and the first kind are empty, for streets the map says nothing about. */
@@ -45,11 +47,11 @@ export function roadFactsOf(file: RoadFile | null | undefined, scene: Scene) {
   if (!file || ![file.names, file.kinds, file.roads?.name, file.roads?.kind, file.decks?.name, file.decks?.kind].every(Array.isArray) || file.fits !== fingerprint(scene)) return null;
   const at = (streets: Line[], column: Column) => (i: number): RoadFacts | undefined => {
     if (!streets[i]) return undefined;
-    const name = file.names[column.name[i]], { way, lanes, mph, kmh, sidewalk, bikeLane, drives = file.drives } = file.kinds[column.kind[i]] ?? {}, limit = mph ?? kmh;
+    const name = file.names[column.name[i]], { way, lanes, mph, kmh, sidewalk, bikeLane, surface, drives = file.drives } = file.kinds[column.kind[i]] ?? {}, limit = mph ?? kmh;
     return {
       ...(name && { name }), ...(way !== undefined && { way }),
       ...(typeof lanes === "number" ? { lanes } : lanes && { lanes: lanes[0] + lanes[1] + (lanes[2] ?? 0), along: lanes[0], against: lanes[1], ...(lanes[2] && { shared: lanes[2] }) }),
-      ...(limit && { speed: { limit, unit: mph ? "mph" : "km/h" } }), ...(sidewalk && { sidewalk: sides(sidewalk) }), ...(bikeLane && { bikeLane: sides(bikeLane) }), drives,
+      ...(limit && { speed: { limit, unit: mph ? "mph" : "km/h" } }), ...(sidewalk && { sidewalk: sides(sidewalk) }), ...(bikeLane && { bikeLane: sides(bikeLane) }), ...(surface && { surface }), drives,
     };
   };
   const { roads, decks = [] } = scene;

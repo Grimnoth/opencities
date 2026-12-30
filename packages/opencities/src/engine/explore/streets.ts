@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { pairs } from "../facades.ts";
+import type { Place } from "../data.ts";
 import type { Ground } from "../hills.ts";
 import { inPit, type Pit } from "../pit.ts";
 import type { Solid } from "../pick.ts";
@@ -17,6 +18,9 @@ export type Paths = { walk: Road[]; plazas: number[][]; cycles: Road[]; blue: Ro
 export type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> };
 /** How far streets are drawn in detail, how far someone walks before they are drawn again, and how long each piece is. */
 const REACH = 280, AGAIN = 70, STEP = 3;
+
+/** Added to how far a crossing is, which is at most 99 m, so that one number also says that the street is cobbled. `streetFragment` in `shaders.ts` tells the two apart. */
+const COBBLED = 150;
 
 type Sidewalk = Sides & { quay?: boolean };
 // The older, coarse grid blends both levels into one slope. Clipping the
@@ -42,8 +46,10 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
   const cut = inPit(pits), mirror = mirrorOf(small);
   const parks = green.map((g) => { const ring = pairs(g); return { ring, box: new THREE.Box2().setFromPoints(ring) }; });
   const inPark = (p: THREE.Vector2) => parks.some(({ ring, box }) => { if (!box.containsPoint(p)) return false; let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) is = !is; } return is; });
+  // One look for every cobbled street of a place, walking streets included. Without a look of its own, a stone is 14 cm and gray.
+  const stones = { uSett: { value: new THREE.Vector2(0.14, 0.14) }, uSettDark: { value: new THREE.Vector3(0.40, 0.40, 0.405) }, uSettLight: { value: new THREE.Vector3(0.62, 0.60, 0.57) } };
   const mesh = (order: number, walk: number) => {
-    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: small ? { ...skin.defines, SMALL: 1 } : { ...skin.defines }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8 }));
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: small ? { ...skin.defines, SMALL: 1 } : { ...skin.defines }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, ...stones, uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8 }));
     m.renderOrder = order; m.frustumCulled = false;
     scene.add(m);
     return m;
@@ -52,6 +58,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
   const layers = [sides, asphalt];
   let paths: Paths | undefined;
   let sidewalks: Map<Road, Sidewalk> | undefined;
+  let cobbled: Set<Road> | undefined;
   let cx = Infinity, cz = Infinity, mirrored: Solid[] | undefined;
   let sourceFile: Lights | null = null, sources: NightSource[] = [], fixed: NightSource[] = [], lastLights = -Infinity;
 
@@ -306,7 +313,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
               into.position.push(x, y + 0.03 + curbRise, z);
               into.lie.push(east, south, sunken);
               into.way.push(side.y / turn, side.x / turn, long);
-              if(layer<=2)into.road.push(at,u*half,w/2,stone??free)
+              if(layer<=2)into.road.push(at,u*half,w/2,stone??(curb||!cobbled?.has(id)?free:free+COBBLED))
               else into.road.push(at,u*half,w/2)
              }
             // A street isn't draped down the walls of a pit, whose own floor is drawn.
@@ -438,6 +445,13 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
         const sides = read(i);
         if (sides) sidewalks.set(road, sides);
       }
+      cx = Infinity;
+    },
+    /** Draws these streets in cobbles instead of asphalt, all with the same look. */
+    cobbles(is: (i: number) => boolean, { size, colors }: NonNullable<Place["cobbles"]>) {
+      cobbled = new Set(roads.filter((_, i) => is(i)));
+      if (size) stones.uSett.value.fromArray(size);
+      if (colors) [stones.uSettDark, stones.uSettLight].forEach(({ value }, i) => { const n = parseInt(colors[i].slice(1), 16); value.set(n >> 16, (n >> 8) & 255, n & 255).divideScalar(255); });
       cx = Infinity;
     },
     paths(data: Paths) {
