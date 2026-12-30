@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { shapeOf, speciesShape } from "../src/builder/plants.mjs";
 import { BANYAN, CHERRY, KANZAN, LAYERED, SLENDER, COLUMN, CONE, LIVEOAK, OPEN, shapeIn, PALM, PARASOL, SPREADING, RED, ROUND, tallOf, SHAPES, UMBRELLA, USUAL, withShape } from "../src/engine/tree-shapes.mjs";
 import { shapeTrees } from "../src/builder/tree-shapes.mjs";
-import { treeGeometry, treeShapes } from "../src/engine/detail.ts";
+import { leavesOf as leafCorners, manyOf, treeGeometry, treeShapes } from "../src/engine/detail.ts";
 import { middle } from "../src/engine/explore/grow.ts";
 import { closest, DESKTOP, leafy, leavesOf, MOST, PHONE, stand, vertexShader } from "../src/engine/explore/leaves.ts";
 import { levelsOf } from "../src/engine/explore/twigs.ts";
@@ -415,4 +415,26 @@ test("no tree shader declares more inputs than WebGL has room for", () => {
   };
   assert.equal(inputs(treeVertex), 6);
   for (const kind of [["TWIGS"], ["TWIGS", "MIDDLE"]]) assert.ok(inputs(vertexShader, kind) <= 16, `${kind.join(" and ")}: ${inputs(vertexShader, kind)}`);
+});
+
+test("every shape keeps its triangles, with each repeated corner only once", () => {
+  const names = ["position", "normal", "aLeaf"], corner = (g, i) => names.flatMap((n) => { const { array, itemSize } = g.attributes[n]; return [...array.subarray(i * itemSize, (i + 1) * itemSize)]; }).join();
+  for (const conifers of [false, true]) for (let shape = 1; shape < SHAPES.length; shape++) {
+    const usual = conifers ? CONE : ROUND, groups = treeShapes(conifers).sort(Float32Array.of(1, 2, shape * 100 + 9, 0.5), new Float32Array(3));
+    for (const [far, [{ model }]] of groups.entries()) {
+      const loose = treeGeometry(!far, far ? (shape === usual ? usual : ROUND) : shape), count = loose.attributes.position.count, own = model.attributes.position.count;
+      assert.equal(model.index.count, count);
+      for (let i = 0; i < count; i++) assert.equal(corner(model, model.index.getX(i)), corner(loose, i), `shape ${shape}, corner ${i}`);
+      assert.equal(new Set(Array.from({ length: own }, (_, i) => corner(model, i))).size, own, `shape ${shape} repeats a corner`);
+      // From far away only the leaves are drawn, as the first so many corners.
+      assert.equal(model.userData.leaves, leafCorners(loose));
+    }
+  }
+});
+test("trees share their corners, and those that can be taken away have all of their own", () => {
+  const [[{ model }]] = treeShapes().sort(Float32Array.of(1, 2, 9, 0.5), new Float32Array(3)), all = (g) => [g.index, ...Object.values(g.attributes)];
+  assert.deepEqual(new Set(all(manyOf(model, false))), new Set(all(model)));
+  const own = manyOf(model, true);
+  assert.ok(all(own).every((a) => !all(model).includes(a)));
+  assert.deepEqual(all(own).map((a) => [...a.array]), all(model).map((a) => [...a.array]));
 });

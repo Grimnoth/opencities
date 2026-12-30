@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { fromTheSky } from "./mirror.ts";
 import { aside } from "./aside.ts";
+import { cornersOf } from "./corners.ts";
 import type { Blossoms } from "./data.ts";
 import { caughtUp, handed } from "./prepare.ts";
 import { sender } from "./send.ts";
@@ -251,14 +252,34 @@ export function treeGeometry(fine: boolean, shape: number = ROUND) {
 /** How many corners of a tree are leaves. */
 export const leavesOf = (g: THREE.BufferGeometry) => (g.attributes.aLeaf.array as Float32Array).reduce((n, leaf) => n + leaf, 0);
 
+/** The same triangles in the same order, with each repeated corner kept once. The graphics chip then works out about 260 corners for a usual tree instead of 1,470, and there are tens of thousands of trees in a picture. */
+function joined(loose: THREE.BufferGeometry) {
+  const { position: p, normal: n, aLeaf: leaf } = loose.attributes, all = cornersOf({ position: 3, normal: 3, aLeaf: 1 }, Infinity);
+  for (let i = 0; i < p.count; i++) {
+    all.start();
+    all.add(p.getX(i), p.getY(i), p.getZ(i));
+    all.add(n.getX(i), n.getY(i), n.getZ(i), leaf.getX(i));
+    all.end();
+  }
+  const g = all.done();
+  return g.setIndex(new THREE.BufferAttribute(new Uint16Array(g.index!.array), 1));
+}
+
+/** One of the shapes from `treeShapes`, to draw many times. They all use the same corners, unless `own` asks for a copy. A shape that is taken away while others stay needs one, because its corners leave the graphics chip with it. */
+export function manyOf(model: THREE.BufferGeometry, own: boolean) {
+  const g = new THREE.InstancedBufferGeometry();
+  for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, own ? model.attributes[name].clone() : model.attributes[name]);
+  return g.setIndex(own ? model.index!.clone() : model.index);
+}
+
 /** The shapes trees are drawn with, each made when a tree first needs it. */
 export function treeShapes(conifers = false) {
   const made = new Map<string, THREE.BufferGeometry>(), usual = conifers ? CONE : ROUND;
   const model = (fine: boolean, shape: number) => {
     const key = `${fine},${shape}`, known = made.get(key);
     if (known) return known;
-    const g = treeGeometry(fine, shape);
-    g.userData.leaves = leavesOf(g);
+    const loose = treeGeometry(fine, shape), g = joined(loose);
+    g.userData.leaves = leavesOf(loose);
     made.set(key, g);
     return g;
   };
@@ -408,8 +429,7 @@ export function buildDetail({ base, photos, spots, focus = [[0, 0]], conifers, c
         if (hilly) under.set([ground(x, z), (ground(x + 8, z) - ground(x - 8, z)) / 16, (ground(x, z + 8) - ground(x, z - 8)) / 16], i * 3);
       }
       const [near, far] = shapes.sort(spots, under).map((groups, simple) => groups.map(({ model, count, spots, feet }) => {
-        const g = new THREE.InstancedBufferGeometry();
-        for (const name of ["position", "normal", "aLeaf"]) g.setAttribute(name, scenery ? model.attributes[name].clone() : model.attributes[name]);
+        const g = manyOf(model, !!scenery);
         g.setAttribute("aTree", spots);
         g.setAttribute("aGround", feet);
         g.instanceCount = count;
