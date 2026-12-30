@@ -1,0 +1,29 @@
+{
+  "about": "Buff brick and cream plaster under gray and rust-red sheet roofs, low courtyard houses and pale panel blocks on dry loess hills with many street trees.",
+  "walls": [
+    "#dccdb0",
+    "#cdb68f",
+    "#e4dccb",
+    "#c7a981",
+    "#c2bcb0",
+    "#d5bf9b",
+    "#b9a88e"
+  ],
+  "roofs": [
+    "#a7a39a",
+    "#93908b",
+    "#c0b7a5"
+  ],
+  "ground": "#b3a488",
+  "road": "#6a696b",
+  "green": "#66794a",
+  "tiles": [
+    "#8f8f8b",
+    "#a39d93",
+    "#8a5746",
+    "#9b6a52",
+    "#7f8a90"
+  ],
+  "wild": "#93875f",
+  "glass": 0.25
+}

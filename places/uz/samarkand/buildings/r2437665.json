@@ -1,0 +1,17 @@
+{
+  "id": "r2437665",
+  "name": "Ulugh Beg Madrasa",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 33,
+      "source": "https://en.wikipedia.org/wiki/Ulugh_Beg_Madrasa",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/2437665",
+    "https://commons.wikimedia.org/wiki/File:Ulug'bek_madrasasi_01.jpg"
+  ],
+  "notes": "The 3D model is in models/ulugh-beg-madrasa.json. The height is that of the four minarets, and OpenStreetMap has the same."
+}
