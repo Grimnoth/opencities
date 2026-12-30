@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { letGo } from "./corners.ts";
 import { APART, BASIN, cuttings, darkness, dim, type Edge, openGround, sunken } from "./cuttings.ts";
 import type { Ground } from "./hills.ts";
 import { type Look, type System, trackLook } from "./rail-kinds.mjs";
@@ -59,26 +60,44 @@ export function lineOf(line: number[], from = 0): Point[] {
 const THICK = 1.4;
 /** Whether a track lies on the ground or in it, not on a bridge. */
 export const onGround = (kind: number) => kind < 2 || kind >= ROOFED;
-/** Triangles collected for one square of the map. */
+/** Triangles collected for one square of the map, in lists of plain numbers that double when they are full. London has over a million corners. */
 export class Corners {
-  position: number[] = []; normal: number[] = []; about: number[] = []; index: number[] = [];
-  private corner(p: Point, n: [number, number, number], u: number, v: number, kind: number) { this.position.push(p.x, p.y, p.z); this.normal.push(Math.round(n[0] * 127), Math.round(n[1] * 127), Math.round(n[2] * 127), 0); return this.about.push(u, v, kind) / 3 - 1; }
-  add(p: Point, n: [number, number, number], u: number, v: number, kind: number) { this.index.push(this.corner(p, n, u, v, kind)); }
-  quad(a: Point, b: Point, c: Point, d: Point, n: [number, number, number], u: [number, number, number, number], v: [number, number, number, number], kind: number | [number, number, number, number]) {
-    const [i, j, k, l] = [a, b, c, d].map((p, q) => this.corner(p, n, u[q], v[q], typeof kind === "number" ? kind : kind[q]));
-    this.index.push(i, j, k, i, k, l);
+  private corners = 0; private many = 0; private place = new Float32Array(192); private facing = new Int8Array(256); private about = new Float32Array(192); private rises: Float32Array | null = null; private index = new Uint32Array(384);
+  get empty() { return !this.many; }
+  private corner(p: Point, n: [number, number, number], u: number, v: number, kind: number) {
+    const i = this.corners++, a = i * 3, b = i * 4;
+    if (a === this.place.length) { const place = new Float32Array(a * 2), about = new Float32Array(a * 2), facing = new Int8Array(b * 2); place.set(this.place); about.set(this.about); facing.set(this.facing); this.place = place; this.about = about; this.facing = facing; }
+    const { place, about, facing } = this;
+    place[a] = p.x; place[a + 1] = p.y; place[a + 2] = p.z; about[a] = u; about[a + 1] = v; about[a + 2] = kind;
+    facing[b] = Math.round(n[0] * 127); facing[b + 1] = Math.round(n[1] * 127); facing[b + 2] = Math.round(n[2] * 127);
+    return i;
+  }
+  private side(i: number, j: number, k: number) {
+    if (this.many + 3 > this.index.length) { const more = new Uint32Array(this.index.length * 2); more.set(this.index); this.index = more; }
+    this.index[this.many++] = i; this.index[this.many++] = j; this.index[this.many++] = k;
+  }
+  private loose = 0;
+  /** One corner of a triangle. Every third one closes it. */
+  add(p: Point, n: [number, number, number], u: number, v: number, kind: number) { const i = this.corner(p, n, u, v, kind); if (++this.loose === 3) { this.side(i - 2, i - 1, i); this.loose = 0; } }
+  /** `rise` is how high the corners of a tunnel's walls are over its rails. Nothing else has any. */
+  quad(a: Point, b: Point, c: Point, d: Point, n: [number, number, number], u: [number, number, number, number], v: [number, number, number, number], kind: number | [number, number, number, number], rise?: number[]) {
+    const same = typeof kind === "number", i = this.corner(a, n, u[0], v[0], same ? kind : kind[0]);
+    this.corner(b, n, u[1], v[1], same ? kind : kind[1]); this.corner(c, n, u[2], v[2], same ? kind : kind[2]); this.corner(d, n, u[3], v[3], same ? kind : kind[3]);
+    if (rise) { const room = this.place.length / 3; if (!this.rises || this.rises.length < room) { const more = new Float32Array(room); if (this.rises) more.set(this.rises); this.rises = more; } this.rises.set(rise, i); }
+    this.side(i, i + 1, i + 2); this.side(i, i + 2, i + 3);
   }
   /** Four corners of a round face, each with its own direction. */
   round(p: Point[], n: [number, number, number][], u: number[], v: number[], kind: number) {
-    const [i, j, k, l] = p.map((q, m) => this.corner(q, n[m], u[m], v[m], kind));
-    this.index.push(i, j, k, i, k, l);
+    const i = this.corner(p[0], n[0], u[0], v[0], kind); for (let m = 1; m < 4; m++) this.corner(p[m], n[m], u[m], v[m], kind);
+    this.side(i, i + 1, i + 2); this.side(i, i + 2, i + 3);
   }
   done() {
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(this.position, 3));
-    g.setAttribute("normal", new THREE.BufferAttribute(new Int8Array(this.normal), 4, true));
-    g.setAttribute("aAbout", new THREE.Float32BufferAttribute(this.about, 3));
-    g.setIndex(this.index);
+    const g = new THREE.BufferGeometry(), n = this.corners, index = this.index.subarray(0, this.many);
+    g.setAttribute("position", new THREE.BufferAttribute(this.place.slice(0, n * 3), 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(this.facing.slice(0, n * 4), 4, true));
+    g.setAttribute("aAbout", new THREE.BufferAttribute(this.about.slice(0, n * 3), 3));
+    if (this.rises) { const rise = new Float32Array(n); rise.set(this.rises.subarray(0, n)); g.setAttribute("aRise", new THREE.BufferAttribute(rise, 1)); }
+    g.setIndex(new THREE.BufferAttribute(n < 65536 ? new Uint16Array(index) : index.slice(), 1));
     g.computeBoundingSphere();
     return g;
   }
@@ -412,13 +431,12 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   // Rails and sleepers are painted over the stones. Where tracks cross, neither hides the other.
   const overPaint = new THREE.ShaderMaterial({ defines: { ...skin.defines, OVER: 1 }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   disposable.push(bedPaint, wallPaint, overPaint);
-  for (const { bed, over, walls } of squares.values()) {
-    for (const [c, paint, order] of [[bed, bedPaint, 7], [walls, wallPaint, 7], [over, overPaint, 8]] as const) { if (c === walls && !c.index.length) continue; const g = c.done(), mesh = new THREE.Mesh(g, paint); mesh.renderOrder = order; disposable.push(g); group.add(mesh); }
-    // The numbers are on the graphics card now, so the lists can go.
-    for (const c of [bed, over, walls]) c.position = c.normal = c.about = c.index = [];
+  for (const [key, { bed, over, walls }] of squares) {
+    for (const [c, paint, order] of [[bed, bedPaint, 7], [walls, wallPaint, 7], [over, overPaint, 8]] as const) { if (c.empty) continue; const g = letGo(c.done()), mesh = new THREE.Mesh(g, paint); mesh.renderOrder = order; disposable.push(g); group.add(mesh); }
+    // The page keeps no copy: the lists go now, and the shapes once the graphics chip has them.
+    squares.delete(key);
     await rest();
   }
-  squares.clear();
   if (dug.lids.length) for (const m of openGround(dug.lids, Boolean(land.flat))) { group.add(m); disposable.push(m.geometry, m.material as THREE.Material); }
 
   // Posts and wires, for people who come close.

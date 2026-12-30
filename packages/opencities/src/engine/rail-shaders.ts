@@ -100,7 +100,8 @@ export const railFragment = /* glsl */ `
     else if (kind > 18.5) c = land();
     else if (kind > 17.5) {
       // Concrete in tall panels, stained below its edge.
-      c = vec3(0.60, 0.59, 0.56) * (0.92 + 0.16 * soft(n.y > 0.5 ? vPos.xz / 2.3 : vec2(vPos.x + vPos.z, vPos.y * 0.35) / 1.7)) * (1.0 + (grain(vPos.xz * 3.0 + vPos.y) - 0.5) * 0.06 * close);
+      vec2 on = abs(n.y) > 0.5 ? vPos.xz : vec2(dot(vPos.xz, normalize(vec2(n.z + 0.0001, -n.x))), vPos.y * 0.35);
+      c = vec3(0.60, 0.59, 0.56) * (0.90 + 0.14 * soft(on / 1.9) + 0.06 * soft(on * 2.3)) * (1.0 + (soft(on * 19.0) - 0.5) * 0.10 * (1.0 - smoothstep(12.0, 60.0, vDist)));
     }
     else if (kind > 15.5) c = kind < 16.5 ? vec3(0.79, 0.76, 0.66) : vec3(0.37, 0.31, 0.27);
     else if (kind < 1.5) {

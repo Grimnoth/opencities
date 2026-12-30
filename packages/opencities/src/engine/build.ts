@@ -312,6 +312,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   let roofRevision=-2;
   let pendingRoof:ReturnType<typeof dressRoofs>|undefined;
   let dressing:THREE.Mesh|undefined, lastX=Infinity,lastZ=Infinity, lastWalking=false;
+  let railClock = 0;
   let closed = false, rails: Awaited<ReturnType<typeof buildRails>> | null = null;
   const ground = groundOf(data.hills), decks = data.decks ?? [];
   const detail = buildDetail({ ...extras, town: look.photo, open: look.open, conifers: look.conifers }, scene, () => Array.from(standing).filter((s) => !held.has(s)).map((s) => s.solid.geometry), sun, ground, Boolean(data.hills), shadowOf);
@@ -321,7 +322,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const flat = (geometry: THREE.BufferGeometry, color: string, order: number, water = 0, lamp = 0, edge?: string) => {
     const mesh = new THREE.Mesh(
       geometry,
-      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }), ...(data.hills?.level && { LEVEL: 1 }), ...(data.hills?.pits?.length && { SUNKEN: 1 }), ...(detail.small && { FEW_WAVES: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...(data.hills?.level && sun), ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
+      new THREE.ShaderMaterial({ defines: { ...extra.defines, ...(edge && { EDGE: edge }), ...(color === LIGHT.sand && { SAND: 1 }), ...(data.hills?.level && { LEVEL: 1 }), ...(detail.small && { FEW_WAVES: 1 }) }, vertexShader: flatVertex, fragmentShader: flatFragment, uniforms: { ...(data.hills?.level && sun), ...extra.uniforms, ...light.uniforms, uFar, uSnow: snow, uStorm: storm, uLamp: { value: lamp }, uColor: { value: new THREE.Color(color) }, uWater: { value: water }, uTime: time }, depthWrite: false, side: THREE.DoubleSide }),
     );
     mesh.renderOrder = order;
     mesh.frustumCulled = false;
@@ -780,6 +781,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       if (!closed) await ready(made.group);
       if (closed || rails) return made.dispose();
       rails = made;
+      if (railClock) made.clock(railClock);
       scene.add(made.group);
       // Cars wait where a street crosses the tracks.
       const streets: { points: THREE.Vector2[]; heights?: number[] }[] = [];
@@ -963,6 +965,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     /** Makes everything again that the graphics chip lost, as when a phone took its memory back. */
     restore(renderer: THREE.WebGLRenderer, done: () => void) {
+      // The page kept no copy of the tracks, so they are read and laid again.
+      if (rails) { railClock = rails.clock(); rails.dispose(); rails = null; }
       for (const s of standing) {
         const geometry = letGo(compactOf(s.make()));
         s.solid.geometry.dispose();

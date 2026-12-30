@@ -147,6 +147,6 @@ export function bounds(g: THREE.BufferGeometry) {
 /** Lets go of the page's copy of a shape once the graphics chip has its own. Whoever needs the corners later makes the shape again. */
 export function letGo(g: THREE.BufferGeometry) {
   if (!g.boundingSphere) bounds(g);
-  for (const a of [...Object.values(g.attributes), g.index!] as THREE.BufferAttribute[]) a.onUpload(function (this: THREE.BufferAttribute) { (this as { array: unknown }).array = null; });
+  for (const a of [...Object.values(g.attributes), g.index] as (THREE.BufferAttribute | null)[]) a?.onUpload(function (this: THREE.BufferAttribute) { (this as { array: unknown }).array = null; });
   return g;
 }

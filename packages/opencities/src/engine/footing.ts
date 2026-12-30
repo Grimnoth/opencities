@@ -51,11 +51,17 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
     found.past = over > ON && (along < 0 ? (all[i + 7] & 1) > 0 : all[i + 7] > 1);
     return found;
   };
+  /** The pieces of track by wide squares, so a small one doesn't have to go through those of the whole city. */
+  const WIDE = 256, wide = new Map<number, number[]>(), wideAt = (i: number, j: number) => (i + 32768) * 65536 + j + 32768;
+  for (let k = 0, off = CELL / 2 + REACH; k < all.length; k += 8) {
+    const [x, z] = [k, k + 2].map((q) => [Math.floor((Math.min(all[q], all[q + 3]) - off) / WIDE), Math.floor((Math.max(all[q], all[q + 3]) + off) / WIDE)]);
+    for (let i = x[0]; i <= x[1]; i++) for (let j = z[0]; j <= z[1]; j++) { const key = wideAt(i, j), list = wide.get(key); if (list) list.push(k); else wide.set(key, [k]); }
+  }
   const near = (x: number, z: number) => {
     const i = Math.floor(x / CELL), j = Math.floor(z / CELL), key = `${i},${j}`, known = squares.get(key);
     if (known) return known;
     const mx = (i + 0.5) * CELL, mz = (j + 0.5) * CELL, off = CELL / 2 + REACH, made = { rails: [] as number[], stands: stands.filter(({ box }) => box[0] <= mx + off && box[2] >= mx - off && box[1] <= mz + off && box[3] >= mz - off) };
-    for (let k = 0; k < all.length; k += 8) {
+    for (const k of wide.get(wideAt(Math.floor(mx / WIDE), Math.floor(mz / WIDE))) ?? []) {
       if (Math.min(all[k], all[k + 3]) > mx + off || Math.max(all[k], all[k + 3]) < mx - off || Math.min(all[k + 2], all[k + 5]) > mz + off || Math.max(all[k + 2], all[k + 5]) < mz - off) continue;
       if (from(k, mx, mz).far < CELL * 0.71 + REACH) made.rails.push(k);
     }
