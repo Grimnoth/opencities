@@ -184,10 +184,11 @@ test("a station too short to draw is refused, and a map that a viaduct doesn't r
 
 test("corners keep their numbers while their lists grow", () => {
   const c = new Corners(); assert.ok(c.empty);
-  for (let i = 0; i < 20_000; i++) { const q = (x) => ({ x: i * 10 + x, y: 1, z: 2 }); c.quad(q(0), q(1), q(2), q(3), [0, 1, 0], [-1.35, 0, 0, 0], [i, 0, 0, 0], 22.4); }
+  for (let i = 0; i < 20_000; i++) { const q = (x) => ({ x: i * 10 + x, y: 1, z: 2 }); c.quad(q(0), q(1), q(2), q(3), [0, 1, 0], [-1.35, 0, 0, 0], [i, 0, 0, 0], 22.4, i === 19_999 ? [1, 2, 3, 4] : undefined); }
   const g = c.done(), at = g.attributes; assert.equal(at.position.count, 80_000); assert.equal(g.index.count, 120_000);
   assert.equal(at.position.getX(79_999), 199_993); assert.equal(at.aAlong.getX(79_996), 19_999); assert.equal(at.normal.getY(40_000), 1);
   assert.ok(Math.abs(at.aAbout.getX(79_996) / FINE.across + 1.35) < 0.002); assert.equal(at.aAbout.getY(79_996) / FINE.what, 22.4);
+  assert.deepEqual([0, 79_996, 79_999].map((i) => at.aRise.getX(i)), [0, 1, 4]);
   assert.deepEqual([...g.index.array.slice(-6)], [79_996, 79_997, 79_998, 79_996, 79_998, 79_999]);
 });
 

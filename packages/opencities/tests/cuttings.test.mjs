@@ -45,10 +45,3 @@ test("the openings in the ground face up, so from a cutting people see the sky",
   assert.ok(dig.lids.length > 0);
   for (let i = 0; i < dig.lids.length; i += 9) { const [ax, , az, bx, , bz, cx, , cz] = dig.lids.slice(i, i + 9); assert.ok((bz - az) * (cx - ax) - (bx - ax) * (cz - az) > 0); }
 });
-test("corners keep their numbers while their lists grow", () => {
-  const c = new Corners(); assert.ok(c.empty);
-  for (let i = 0; i < 20_000; i++) { const q = (x) => ({ x: i + x, y: 1, z: 2 }); c.quad(q(0), q(1), q(2), q(3), [0, 1, 0], [i, 0, 0, 0], [0, 0, 0, 0], 5, i === 19_999 ? [1, 2, 3, 4] : undefined); }
-  const g = c.done(), at = g.attributes; assert.equal(at.position.count, 80_000); assert.equal(g.index.count, 120_000);
-  assert.equal(at.position.getX(79_999), 20_002); assert.equal(at.aAbout.getX(79_996), 19_999); assert.equal(at.normal.getY(40_000), 1);
-  assert.deepEqual([0, 79_996, 79_999].map((i) => at.aRise.getX(i)), [0, 1, 4]); assert.deepEqual([...g.index.array.slice(-6)], [79_996, 79_997, 79_998, 79_996, 79_998, 79_999]);
-});
