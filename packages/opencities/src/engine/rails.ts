@@ -152,8 +152,8 @@ export function carTop({ long, nose = 0, look }: Coach, ahead: number, side: num
 
 /** Builds the tracks, platforms and trains of a place. `rest` lets the page answer between the steps. */
 export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: () => Promise<void>, country = "", land: { color: string; paint?: Record<string, THREE.IUniform>; flat?: boolean } = { color: "#b8ad9c" }) {
-  const group = new THREE.Group(), squares = new Map<string, { bed: Corners; over: Corners }>(), disposable: { dispose(): void }[] = [];
-  const squareAt = (p: Point) => { const key = `${Math.floor(p.x / SQUARE)},${Math.floor(p.z / SQUARE)}`; let s = squares.get(key); if (!s) squares.set(key, (s = { bed: new Corners(), over: new Corners() })); return s; };
+  const group = new THREE.Group(), squares = new Map<string, { bed: Corners; over: Corners; walls: Corners }>(), disposable: { dispose(): void }[] = [];
+  const squareAt = (p: Point) => { const key = `${Math.floor(p.x / SQUARE)},${Math.floor(p.z / SQUARE)}`; let s = squares.get(key); if (!s) squares.set(key, (s = { bed: new Corners(), over: new Corners(), walls: new Corners() })); return s; };
   const box = (c: Corners, p: Point, dx: number, dz: number, along: number, over: number, low: number, high: number, kind: number) => {
     const at = (i: number, j: number, y: number): Point => ({ x: p.x + dx * i * along - dz * j * over, y, z: p.z + dz * i * along + dx * j * over }), round = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
     round.forEach(([i, j], k) => { const [m, n] = round[(k + 1) % 4], out: [number, number, number] = [(dx * (i + m) - dz * (j + n)) / 2, 0, (dz * (i + m) + dx * (j + n)) / 2]; c.quad(at(i, j, low), at(m, n, low), at(m, n, high), at(i, j, high), out, [0, 0, 0, 0], [0, 0, 0, 0], kind); });
@@ -269,7 +269,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   for (const t of data.tracks) { const line = lineOf(t, 1); for (const p of [line[0], line[line.length - 1]]) { const m = met.get(spotOf(p)) ?? { open: false, roofed: 0 }; if (t[0] >= ROOFED) m.roofed++; else m.open = true; met.set(spotOf(p), m); } }
   /** Whether each end of a track under a roof is a way in. */
   const mouthsOf = (line: Point[]): [boolean, boolean] => { const [a, b] = [line[0], line[line.length - 1]].map((p) => met.get(spotOf(p))!); return [a.open || a.roofed < 2, b.open]; };
-  const dug = cuttings(ground, (p) => squareAt(p).bed);
+  const dug = cuttings(ground, (p) => squareAt(p).walls);
   /** Whether a track on a bridge goes on from the end of another one. */
   const bridged = (own: number, p: Point) => others(own, p.x, p.z, 0.3, (_, __, y, low) => !low && Math.abs(y - p.y) < 1);
   /** The rails at switches, which go over all the ties. */
@@ -407,13 +407,15 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   const table = looks.length ? looks.flatMap((l) => [new THREE.Vector4(l.half, l.inner, l.tie, l.every), new THREE.Vector4(l.bed, l.middle, l.tires, 0)]) : [new THREE.Vector4(), new THREE.Vector4()];
   skin = { ...skin, defines: { ...skin.defines, LOOKS: table.length } };
   const uniforms = { ...skin.uniforms, uLooks: { value: table }, uLand: { value: new THREE.Color(land.color) }, ...land.paint }, bedPaint = new THREE.ShaderMaterial({ defines: { ...skin.defines, ...(land.paint && { PAINTED: 1 }) }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
+  // The walls of cuttings and tunnels are drawn exactly where they are. Moved forward like the beds, a wall seen from its edge would show through the ground.
+  const wallPaint = bedPaint.clone(); wallPaint.uniforms = uniforms; wallPaint.polygonOffset = false;
   // Rails and sleepers are painted over the stones. Where tracks cross, neither hides the other.
   const overPaint = new THREE.ShaderMaterial({ defines: { ...skin.defines, OVER: 1 }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  disposable.push(bedPaint, overPaint);
-  for (const { bed, over } of squares.values()) {
-    for (const [c, paint, order] of [[bed, bedPaint, 7], [over, overPaint, 8]] as const) { const g = c.done(), mesh = new THREE.Mesh(g, paint); mesh.renderOrder = order; disposable.push(g); group.add(mesh); }
+  disposable.push(bedPaint, wallPaint, overPaint);
+  for (const { bed, over, walls } of squares.values()) {
+    for (const [c, paint, order] of [[bed, bedPaint, 7], [walls, wallPaint, 7], [over, overPaint, 8]] as const) { if (c === walls && !c.index.length) continue; const g = c.done(), mesh = new THREE.Mesh(g, paint); mesh.renderOrder = order; disposable.push(g); group.add(mesh); }
     // The numbers are on the graphics card now, so the lists can go.
-    for (const c of [bed, over]) c.position = c.normal = c.about = c.index = [];
+    for (const c of [bed, over, walls]) c.position = c.normal = c.about = c.index = [];
     await rest();
   }
   squares.clear();
@@ -490,8 +492,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       if (!away) { const last = r.cars[r.cars.length - 1]; busy[r.index].push([(front - last.behind - last.long / 2 - 4) * r.way.scale, (front + 90) * r.way.scale]); }
       r.cars.forEach((car, i) => {
         const mesh = meshes[car.kind], n = (next[car.kind] = (next[car.kind] ?? -1) + 1), s = front - car.behind, reach = car.long * 0.34;
-        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s - car.long / 2 > a + INSIDE && s + car.long / 2 < b - INSIDE)) { mesh.setMatrixAt(n, none); return; }
-        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s - car.long / 2 > a + 4 && s + car.long / 2 < b - 4)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
+        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s - car.long / 2 > a + INSIDE && s + car.long / 2 < b - INSIDE)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
         spot(r.way, s + reach, fore); spot(r.way, s - reach, aft);
         z.subVectors(fore, aft).normalize();
         if (car.back) z.negate();

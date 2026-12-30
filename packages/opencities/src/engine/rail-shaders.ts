@@ -97,9 +97,10 @@ export const railFragment = /* glsl */ `
       if (bed > 1.5 && bed < 2.5) { float w = fwidth(vAbout.y) / 5.0; c = vec3(0.66, 0.65, 0.62) * (1.0 + (grain(vPos.xz * 3.0) - 0.5) * 0.08 * close) * (1.0 - 0.10 * (1.0 - smoothstep(0.2, 0.7, abs(vAbout.x)))) * (1.0 - 0.45 * clamp((upTo(vAbout.y / 5.0 + w * 0.5, 0.012) - upTo(vAbout.y / 5.0 - w * 0.5, 0.012)) / max(w, 0.0001), 0.0, 1.0)); }
       else if (bed > 3.5) c = vec3(0.17, 0.17, 0.17);
     }
+    else if (kind > 18.5) c = land();
     else if (kind > 17.5) {
       // Concrete in tall panels, stained below its edge.
-      c = vec3(0.60, 0.59, 0.56) * (0.92 + 0.16 * soft(vec2(vPos.x + vPos.z, vPos.y * 0.35) / 1.7)) * (1.0 + (grain(vPos.xz * 3.0 + vPos.y) - 0.5) * 0.06 * close);
+      c = vec3(0.60, 0.59, 0.56) * (0.92 + 0.16 * soft(n.y > 0.5 ? vPos.xz / 2.3 : vec2(vPos.x + vPos.z, vPos.y * 0.35) / 1.7)) * (1.0 + (grain(vPos.xz * 3.0 + vPos.y) - 0.5) * 0.06 * close);
     }
     else if (kind > 15.5) c = kind < 16.5 ? vec3(0.79, 0.76, 0.66) : vec3(0.37, 0.31, 0.27);
     else if (kind < 1.5) {

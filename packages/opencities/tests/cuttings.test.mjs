@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { treesBeside } from "../src/builder/cuttings.mjs";
+import { dug, packed, unpacked } from "../src/builder/trains.mjs";
+import { footingOf } from "../src/engine/footing.ts";
+
+const place = { center: [41, -87], reach: 1000 }, scene = { roads: [], decks: [] }, METERS = 111_320, flat = () => 0;
+const spot = (x, y) => ({ lat: 41 + y / METERS, lon: -87 + x / (METERS * Math.cos((41 * Math.PI) / 180)) });
+const way = (id, y, from, to, tags = {}) => ({ type: "way", id, tags: { railway: "subway", ...tags }, nodes: [id * 10, id * 10 + 1], geometry: [spot(from, y), spot(to, y)] });
+/** A track that comes out of a tunnel at x = 0, and another one beside it. */
+const map = (...ways) => [ways, [], [], [], []];
+const track = (y, from, to) => [1, ...packed([{ x: from, y, up: 0.3 }, { x: to, y, up: 0.3 }])];
+const rails = (...tracks) => ({ made: "npm run trains", tracks, platforms: [], routes: [], trips: [], systems: [{ kind: "subway" }], of: tracks.map(() => 0) });
+const upAt = (tracks, x, y) => { for (const t of tracks) { const l = unpacked(t.slice(1)); for (let i = 1; i < l.length; i++) { const [a, b] = l[i - 1].x < l[i].x ? [l[i - 1], l[i]] : [l[i], l[i - 1]]; if (Math.abs(a.y - y) < 0.5 && a.x <= x && b.x >= x && t[0] < 8) return a.up + (b.up - a.up) * ((x - a.x) / (b.x - a.x || 1)); } } };
+const mapped = map(way(1, 0, -400, 0, { tunnel: "yes", layer: "-1" }), { ...way(2, 0, 0, 600), nodes: [11, 21] });
+
+test("tracks go down into their tunnel, and are level again farther away", () => {
+  const out = dug(rails(track(0, 0, 600)), mapped, place, scene);
+  assert.ok(upAt(out.tracks, 1, 0) < -4.5, "deep enough for a train at the mouth");
+  assert.ok(Math.abs(upAt(out.tracks, 500, 0) - 0.3) < 0.1);
+  assert.ok(out.tracks.some((t) => t[0] >= 8), "a few meters of the tunnel are drawn");
+});
+test("trees on the tracks and in a cutting go, and those beside it stay", () => {
+  const out = dug(rails(track(0, 0, 600)), mapped, place, scene), trees = Buffer.from(new Int16Array([20, 0, 100, 1000, 0, 100, 20, 20, 100]).buffer), left = new Int16Array(new Uint8Array(treesBeside(trees, out, flat)).buffer);
+  assert.deepEqual([...left], [20, 20, 100]);
+});
+test("people walk on the floor of a cutting, and past a wall on the ground", () => {
+  const feet = footingOf(dug(rails(track(0, 0, 600)), mapped, place, scene), flat);
+  assert.ok(feet.cut(10, 0).deep > 3);
+  assert.equal(feet.cut(10, 8), null);
+});

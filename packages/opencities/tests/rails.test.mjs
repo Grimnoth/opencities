@@ -107,10 +107,10 @@ test("a car has its length, and its nose is in front", () => {
   for (let i = 0; i < p.length; i += 3) { front = Math.max(front, p[i + 2]); back = Math.min(back, p[i + 2]); if (p[i + 2] > 12.99) wide = Math.max(wide, p[i]); }
   near(front, 13); near(back, -13); assert.ok(wide < 1);
 });
-test("trains move with the clock, and nothing shows inside a tunnel", async () => {
+test("trains move with the clock, and nothing shows deep in a tunnel", async () => {
   const rails = await build(small()), where = (t) => { rails.clock(t); return rails.trains.map((q) => q.x); }, { at } = timeline(small().routes[0], 41.2, 20);
   near(where(30)[0], at(30) - 30.6);
-  for (let t = 0; t < 120; t += 1) for (const x of where(t)) assert.ok(x < 514 || x > 686, `a car shows at ${x} m`);
+  for (let t = 0; t < 120; t += 1) for (const x of where(t)) assert.ok(x < 546.5 || x > 653.5, `a car shows at ${x} m`);
   assert.deepEqual(where(10), where(10 + 120));
   rails.clock(0); rails.update(5); near(rails.clock(), 5);
   rails.dispose();
