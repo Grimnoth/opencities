@@ -423,7 +423,8 @@ Every street gets the generic lamp, a pole with an arm over the road. A street k
 
 - **Which streets** is in `LAMPED` in `engine/lamp-kinds.mjs`, by place and the whole name the map gives the street, with the source that says what stands there. A place or street that isn't there keeps the generic lamp, because we never make a local design up.
 - **What they look like** is in `LAMP_LOOKS` in `engine/explore/posts.ts`, drawn from openly licensed photos of the real lamps (Wikimedia Commons) and the description in the source named in `lamp-kinds.mjs`, and kept low-poly, because every lamp of a kind is drawn at once.
-- **The registry says what a lamp looks like, never where lamps stand or how many there are.** Spots still come from the street layout, so an entry cannot invent a position or a count. Where sources disagree on a count, record neither.
+- **The street registry says what a lamp looks like, never where lamps stand or how many there are.** Spots still come from the street layout, so an entry cannot invent a position or a count. Where sources disagree on a count, record neither.
+- **A lamp that is itself a monument** — Gaudí's candelabra in Plaça Reial, a mapped pair flanking a fountain, where no street layout would ever put a lamp — goes in `PLACED` in the same file instead: one entry per real lamp, with its OpenStreetMap node id, its mapped spot, the way its shield faces, and the source. It is never filled in, moved, or copied to another street. Correct its spot on OpenStreetMap first.
 
 ## Stairs
 
