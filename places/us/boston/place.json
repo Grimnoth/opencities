@@ -117,5 +117,8 @@
     }
   ],
   "measured": "2026-12-24",
-  "heights": "Measured by the 2021 laser scan and the city's own roof records where possible, otherwise from OpenStreetMap or estimated"
+  "heights": "Measured by the 2021 laser scan and the city's own roof records where possible, otherwise from OpenStreetMap or estimated",
+  "famousTrees": [
+    {"species": "Ulmus americana", "walks": [{"line": [[42.353292, -71.072447], [42.349408, -71.086957]], "wide": 20}], "share": 0.5, "source": "https://www.nps.gov/places/commonwealth-avenue.htm", "checked": "2026-12-30"}
+  ]
 }

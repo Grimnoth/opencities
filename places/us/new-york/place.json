@@ -128,5 +128,9 @@
       "used": "Original geometry and materials for the Empire State Building and four buildings near Prince and Mercer Streets"
     },
     {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/new-york-broadway.mjs","used":"Paving, stone blocks, planters and tables of Broadway's plazas"}
+  ],
+  "famousTrees": [
+    {"species": "Ulmus americana", "walks": [{"line": [[40.769832, -73.973986], [40.773304, -73.971908]], "wide": 30}], "source": "https://www.centralparknyc.org/plants/american-elm", "checked": "2026-12-30"},
+    {"species": "Ulmus americana", "streets": ["5th Avenue"], "between": [[40.7646, -73.9732], [40.7968, -73.9494]], "source": "https://www.centralparknyc.org/plants/american-elm", "checked": "2026-12-30"}
   ]
 }

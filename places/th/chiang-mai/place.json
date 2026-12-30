@@ -149,5 +149,8 @@
       98.99375
     ],
     "facing": 270
-  }
+  },
+  "famousTrees": [
+    {"species": "Dipterocarpus alatus", "streets": ["Chiangmai-Lamphun Road"], "rows": true, "apart": 19, "tall": 32, "source": "https://www.bangkokpost.com/thailand/general/2277963/famous-trees-get-protection", "checked": "2026-12-30"}
+  ]
 }

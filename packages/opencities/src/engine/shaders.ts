@@ -1538,7 +1538,7 @@ export const treeLight = /* glsl */ `
   flat varying vec2 vScrub;
   #endif
   bool is(float shape) { return abs(vShape - shape) < 0.5; }
-  bool blooms() { return (vShape > 14.5 && vShape < 16.5) || is(22.0); } // cherries and jacarandas
+  bool blooms() { return (vShape > 14.5 && vShape < 16.5) || is(22.0) || is(23.0); } // cherries, jacarandas and ipês
   float hash(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
   float noise(vec3 p) {
     vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -1613,7 +1613,7 @@ export const treeLight = /* glsl */ `
     else if (is(5.0)) { green *= vec3(1.22, 1.20, 1.02); bark = mix(vec3(0.80, 0.79, 0.75), vec3(0.20, 0.19, 0.18), close * step(0.70, noise(vPos * vec3(2.0, 9.0, 2.0)))); }
     else if (is(6.0)) { green *= vec3(1.20, 1.16, 0.96); bark = mix(vec3(0.66, 0.64, 0.52), vec3(0.42, 0.40, 0.31), close * smoothstep(0.45, 0.6, noise(vPos * vec3(5.0, 3.0, 5.0)))); }
     else if (is(7.0)) green *= vec3(0.74, 0.92, 0.72);
-    else if (is(8.0) || is(22.0)) green *= vec3(1.20, 1.28, 0.88);
+    else if (is(8.0) || is(22.0) || is(23.0)) green *= vec3(1.20, 1.28, 0.88);
     else if (is(9.0)) { green = mix(green, vec3(0.37, 0.42, 0.34), 0.75); bark = vec3(0.70, 0.64, 0.56); }
     else if (is(10.0)) green = mix(vec3(0.27, 0.12, 0.14), vec3(0.36, 0.16, 0.18), vSeed);
     else if (is(11.0)) green *= vec3(1.09, 1.23, 0.89);
@@ -1645,12 +1645,13 @@ export const treeLight = /* glsl */ `
     #endif
     vec3 c = (vLeaf > 0.5 ? green * leafShade(clump, close) : bark) * tint;
     if (bloom > 0.0 && vLeaf > 0.5) {
-      // Kanzan is pink, a jacaranda violet, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
-      bool pink = is(16.0), violet = is(22.0);
+      // Kanzan is pink, a jacaranda violet, an ipê yellow, and the others are nearly white. Buds and shade between the flowers are deeper than the petals.
+      bool pink = is(16.0), violet = is(22.0), yellow = is(23.0);
       vec3 petal = pink ? mix(vec3(0.95, 0.36, 0.55), vec3(0.98, 0.47, 0.64), vSeed) : mix(vec3(0.95, 0.84, 0.88), vec3(1.02, 0.95, 0.96), vSeed);
       if (violet) petal = mix(vec3(0.51, 0.42, 0.72), vec3(0.64, 0.54, 0.84), vSeed);
+      if (yellow) petal = mix(vec3(0.95, 0.70, 0.06), vec3(1.02, 0.82, 0.14), vSeed);
       petal *= 1.0 + close * (clump - 0.5) * 0.3;
-      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
+      petal = mix(petal * (pink ? vec3(0.66, 0.50, 0.54) : yellow ? vec3(0.80, 0.68, 0.40) : vec3(0.78, 0.69, 0.73)), petal, smoothstep(0.40, 0.66, spray));
       #ifdef TWIGS
       petal *= tint;
       #else

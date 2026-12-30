@@ -4,7 +4,7 @@ import test from "node:test";
 import sharp from "sharp";
 import * as THREE from "three";
 import { shapeOf, speciesShape } from "../src/builder/plants.mjs";
-import { BANYAN, CHERRY, JACARANDA, KANZAN, LAYERED, SLENDER, COLUMN, CONE, LIVEOAK, OPEN, shapeIn, OVAL, PALM, PARASOL, SPREADING, RED, ROUND, tallOf, SHAPES, UMBRELLA, USUAL, withShape } from "../src/engine/tree-shapes.mjs";
+import { BANYAN, CHERRY, IPE, JACARANDA, KANZAN, LAYERED, SLENDER, COLUMN, CONE, LIVEOAK, OPEN, shapeIn, OVAL, PALM, PARASOL, SPREADING, RED, ROUND, tallOf, SHAPES, UMBRELLA, USUAL, withShape } from "../src/engine/tree-shapes.mjs";
 import { shapeTrees } from "../src/builder/tree-shapes.mjs";
 import { treeGeometry, treeShapes } from "../src/engine/detail.ts";
 import { middle } from "../src/engine/explore/grow.ts";
@@ -315,7 +315,7 @@ for (const suffix of ["", "-small"]) test(`the ${suffix ? "phone " : ""}twig pic
 test("from 15 m at eye height the crown is full but lets sky through, without changing its color", async () => {
   const levels = await sheet();
   for (const [shape, name] of SHAPES.entries()) {
-    const [low, high] = shape === OPEN ? [60, 70] : [UMBRELLA, PARASOL, LAYERED, JACARANDA, SLENDER, CHERRY, KANZAN].includes(shape) ? [72, 82]
+    const [low, high] = shape === OPEN ? [60, 70] : [UMBRELLA, PARASOL, LAYERED, IPE, JACARANDA, SLENDER, CHERRY, KANZAN].includes(shape) ? [72, 82]
       : shape === PALM ? [60, 80] : shape === COLUMN ? [85, 98] : shape === CONE ? [80, 92] : [80, 88];
     const { share, gain, lit } = compare(shape, levels, 0.137, 12, 420);
     assert.ok(share * 100 >= low && share * 100 <= high, `${name}: ${(100 * share).toFixed(1)}% leaves`);

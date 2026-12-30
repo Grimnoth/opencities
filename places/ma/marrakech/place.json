@@ -157,5 +157,10 @@
       "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
       "used": "Aerial photos"
     }
+  ],
+  "famousTrees": [
+    {"species": "Citrus aurantium", "streets": ["Boulevard Mohammed V شارع محمد الخامس"], "rows": true, "apart": 9, "tall": 5, "source": "https://fr.le360.ma/societe/marrakech-mobilisation-contre-larrachage-des-orangers-patrimoine-naturel-de-la-ville_YVTKPHSDHZBTTFUW3UYVIPOEUQ/", "checked": "2026-12-30"},
+    {"species": "Olea europaea", "walks": [{"line": [[31.6165, -8.0225], [31.6095, -8.0225]], "wide": 500}], "source": "https://www.barcelo.com/guia-turismo/en/morocco/marrakech/things-to-do/the-menara-gardens/", "checked": "2026-12-30"},
+    {"species": "Phoenix dactylifera", "streets": ["Route des Jardins de la Palmeraie"], "rows": true, "apart": 12, "tall": 13, "source": "https://en.wikipedia.org/wiki/Palmeraie_(Marrakesh)", "checked": "2026-12-30"}
   ]
 }

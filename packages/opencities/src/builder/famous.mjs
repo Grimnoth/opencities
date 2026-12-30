@@ -36,17 +36,21 @@ function beside([x, y], [dx, dy], lines) {
   return best;
 }
 
-/** The lines of an entry's streets. `between` holds two spots, and keeps only the stretch from one to the other. */
+/**
+ * The lines of an entry's streets and walks. `between` holds two spots, and keeps only the stretch from one to the other.
+ * A walk is a path that the map has no name for, such as an avenue inside a park, with its spots and its width in meters.
+ */
 export function linesOf(entry, map) {
-  const lines = (entry.streets ?? []).flatMap((name) => streetLines(name, map));
+  const lines = (entry.streets ?? []).flatMap((name) => streetLines(name, map)), p = project(map.center);
+  for (const { line, wide = 6 } of entry.walks ?? []) lines.push({ wide, walk: true, line: line.map(([lat, lon]) => p.to({ lat, lon })) });
   if (!entry.between) return lines;
   const [a, b] = entry.between.map(([lat, lon]) => project(map.center).to({ lat, lon })), dx = b[0] - a[0], dy = b[1] - a[1], at = ([x, y]) => ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy);
-  return lines.flatMap(({ wide, line }) => {
+  return lines.flatMap(({ wide, walk, line }) => {
     const parts = [];
     for (let i = 1; i < line.length; i++) {
       const s = at(line[i - 1]), t = at(line[i]), on = (k) => [0, 1].map((n) => Math.round(line[i - 1][n] + (line[i][n] - line[i - 1][n]) * k)), cut = (edge) => (s === t ? -1 : (edge - s) / (t - s));
       const ends = [s >= 0 && s <= 1 ? 0 : null, t >= 0 && t <= 1 ? 1 : null, cut(0), cut(1)].filter((k) => k !== null && k >= 0 && k <= 1);
-      if (Math.max(...ends) > Math.min(...ends)) parts.push({ wide, line: [on(Math.min(...ends)), on(Math.max(...ends))] });
+      if (Math.max(...ends) > Math.min(...ends)) parts.push({ wide, walk, line: [on(Math.min(...ends)), on(Math.max(...ends))] });
     }
     return parts;
   });
@@ -89,9 +93,21 @@ function between(lines, apart) {
   return spots;
 }
 
+/** Spots on a line, `apart` half meters from one another. */
+function along(line, apart) {
+  const spots = [];
+  let left = apart / 2;
+  for (let i = 1; i < line.length; i++) {
+    const [ax, ay] = line[i - 1], dx = line[i][0] - ax, dy = line[i][1] - ay, long = Math.hypot(dx, dy);
+    for (; left < long; left += apart) spots.push([ax + (dx * left) / long, ay + (dy * left) / long]);
+    left -= long;
+  }
+  return spots;
+}
+
 /** Spots along a street for a row on each side, or one down its middle, `apart` half meters from one another. */
 export function rowsAlong(lines, apart, middle = false) {
-  if (middle) return between(lines, apart);
+  if (middle) return [...between(lines.filter((l) => !l.walk), apart), ...lines.filter((l) => l.walk).flatMap(({ line }) => along(line, apart))];
   const spots = [];
   for (const { wide, line } of lines) for (const side of [-1, 1]) {
     let left = apart / 2;
@@ -212,6 +228,6 @@ export async function addFamousTrees(folder, say = () => {}, list) {
   const edge = place.reach * 2, known = list.filter((t) => t.shape && t.tall).map((t) => [...p.exact(t), t.shape, t.tall]).filter(([x, y]) => Math.max(Math.abs(x), Math.abs(y)) <= edge);
   const { rows: named, said } = nameFamous(rows, place.famousTrees, { center: place.center, scene: json("scene.json"), roadFacts: json("road-facts.json"), signs: json("signs.json") }, known);
   writeFileSync(join(folder, "trees.bin"), Buffer.from(named.buffer));
-  for (const { entry, missing, named: n, planted, all } of said) say(`${entry.species ?? "All listed trees"} ${entry.streets?.join(", ") ?? entry.parks.map((q) => q.join(", ")).join("; ")}: ${missing ? "the map has no such street or park." : `${all} in all, ${n} named and ${planted} planted.`}`);
+  for (const { entry, missing, named: n, planted, all } of said) say(`${entry.species ?? "All listed trees"} ${entry.streets?.join(", ") ?? [...(entry.parks ?? []), ...(entry.walks ?? []).map((w) => w.line[0])].map((q) => q.join(", ")).join("; ")}: ${missing ? "the map has no such street or park." : `${all} in all, ${n} named and ${planted} planted.`}`);
   return said;
 }
