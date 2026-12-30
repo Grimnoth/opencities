@@ -296,6 +296,7 @@ A place with a `rails.json` has tracks with their beds, slopes, bridges, wires a
 
 - **`npm run trains` makes the file** from OpenStreetMap: tracks, platforms, lines with their colors, directions and stops. `npm run new` runs it too. To correct a line or a track, fix it on OpenStreetMap and run the command again. "Trains" in `BUILDING.md` says how it works.
 - **People can walk on it.** Platforms, banks and railway bridges hold whoever roams, in every place with a `rails.json`, also one that a script made (`engine/footing.ts`).
+- **People can ride on top.** Trains, aerial lift cabins and street traffic hold and carry whoever lands on them (`engine/explore/carry.ts`). Something new that moves needs a list of `Mover`s to do the same.
 - **What it estimates:** how high bridges and viaducts are, what the trains look like, and how often they run, unless the map gives a line's `interval`. So never call it a timetable that people can travel by.
 - **Tracks look like their own system,** such as BART's wide gauge or a Shinkansen's slab. The map says most of it, and `engine/rail-kinds.mjs` has the rest for every place. Never set a track's look in one city's files.
 - **Trams aren't drawn,** because their tracks lie in the street with the cars.

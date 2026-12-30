@@ -18,6 +18,24 @@ export const KINDS: Kind[] = [
   kind("bus", 1, 1, 11.8, 2.55, 3.2, 3.1, 2.75, 0.48),
 ];
 
+/** How high each shape is along its middle, from back to front: meters ahead of its middle, then meters up. Measured from the models in `traffic.bin`. */
+const TOPS: Record<Kind["body"], [ahead: number, high: number][]> = {
+  saloon: [[-2.2, 1.01], [-1.8, 1.1], [-1.2, 1.35], [-0.6, 1.44], [0, 1.45], [0.4, 1.35], [1, 0.98], [1.6, 0.89], [2.2, 0.7]],
+  hatchback: [[-2.1, 0.73], [-1.7, 1.4], [-0.7, 1.5], [0.1, 1.48], [0.5, 1.35], [1.1, 0.99], [1.7, 0.87], [2.1, 0.5]],
+  pickup: [[-2.6, 0.9], [-1.2, 0.9], [-0.8, 1.67], [0, 1.85], [0.6, 1.8], [1.4, 1.23], [2.2, 1.16], [2.8, 0.89]],
+  offroad: [[-2.2, 1.39], [-2, 1.67], [-0.6, 1.76], [0.2, 1.68], [1, 1.16], [1.8, 1.08], [2.2, 0.96]],
+  bus: [[-5.8, 3.08], [5.6, 3.08], [5.8, 2.9]],
+};
+/** How high the top of a vehicle is over the road, by the meters ahead of its middle and to its side. Null beside it. */
+export function topOf(kind: Kind, ahead: number, side: number) {
+  if (Math.abs(ahead) > kind.long || Math.abs(side) > kind.wide) return null;
+  const tops = TOPS[kind.body], z = ahead / kind.along;
+  let i = 1;
+  while (i < tops.length - 1 && z > tops[i][0]) i++;
+  const [a, from] = tops[i - 1], [b, to] = tops[i];
+  return (from + (to - from) * Math.max(0, Math.min(1, (z - a) / (b - a)))) * kind.along;
+}
+
 /** Jetpack City's typical mix, leaving out trucks and emergency vehicles. */
 const STREETS: Record<string, number[]> = {
   us: [270, 370, 100, 170, 35, 14], ca: [260, 370, 140, 150, 25, 14], au: [240, 330, 210, 130, 30, 14],

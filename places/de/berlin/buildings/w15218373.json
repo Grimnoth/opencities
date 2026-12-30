@@ -1,0 +1,13 @@
+{
+  "id": "w15218373",
+  "name": "Kaiser Wilhelm Memorial Church, Old Tower",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 70.4,
+      "source": "https://gdi.berlin.de/data/dom/atom/",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "Measured in Berlin's laser scan of 2025, up to the highest point that is left of the broken roof."
+}

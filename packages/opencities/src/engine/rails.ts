@@ -4,6 +4,7 @@ import type { Ground } from "./hills.ts";
 import { type Look, type System, trackLook } from "./rail-kinds.mjs";
 import { railFragment, railVertex, trainFragment, trainVertex, wireFragment, wireVertex } from "./rail-shaders.ts";
 import { footingOf, platformOf } from "./footing.ts";
+import type { Mover } from "./explore/carry.ts";
 import { type Crossing, gatesOf } from "./gates.ts";
 import { timeline, type Way } from "./timetable.ts";
 import { drawViaducts, type Viaduct } from "./viaducts.ts";
@@ -16,6 +17,8 @@ export type Rails = {
   gondolas?: { id: number; points: [number, number, 0 | 1][] }[];
   /** The command that made the file, which may write it again. One that a script of its own made has none. */
   made?: string;
+  /** Tracks side by side already share their heights, so the commands don't raise them a second time. */
+  leveled?: true;
   /** Seconds after which the timetable repeats. */
   period: number;
   cars: Record<string, Coach>;
@@ -88,6 +91,8 @@ const TRACK = 20;
 /** Tracks under a street or in a tunnel. How far trains stay in sight in there, from the way in. */
 export const ROOFED = 8;
 const INSIDE = 36;
+/** Added to that number: only the rails, or only the ties. */
+const RAILS = 0.2, TIES = 0.4;
 const SLOPE = 1, STEEL = 2, STONE = 3, EDGE = 4, LINE = 5, ROOF = 6, PAINTED = 7, COVER = 16, CONTACT = 17;
 
 /** The outline of a car from below one side, over the roof, to below the other: half its width, and meters above the rails. */
@@ -105,13 +110,17 @@ function soften(g: THREE.BufferGeometry) {
   }
   g.setAttribute("normal", new THREE.BufferAttribute(out, 3));
 }
+/** How much narrower and lower a car is so many meters behind its front. The nose gets smaller toward its tip, slowly at first. */
+function narrowed(nose: number, behind: number) {
+  const left = Math.max(0, Math.min(1, behind / (nose || 1))), t = nose ? 1 - (1 - left) ** 2.2 : 1, deep = nose > 3 ? 0.34 : 0.72, wide = nose > 3 ? 0.42 : 0.86;
+  return { wide: wide + (1 - wide) * t, deep: deep + (1 - deep) * t };
+}
 /** A car that faces +z, with its middle at 0 and the top of the rails at height 0. */
 export function carShape({ long, nose = 0, look }: Coach) {
   const half = long / 2, position: number[] = [];
   const cut = (z: number): [number, number, number][] => {
-    // The nose gets lower and narrower toward its tip, slowly at first.
-    const left = Math.max(0, Math.min(1, (half - z) / (nose || 1))), t = nose ? 1 - (1 - left) ** 2.2 : 1, deep = nose > 3 ? 0.34 : 0.72, wide = nose > 3 ? 0.42 : 0.86;
-    const side = SHELL.map(([w, y]): [number, number, number] => [w * (wide + (1 - wide) * t), look === "wagon" ? Math.min(y, 3.3) : 0.35 + (y - 0.35) * (deep + (1 - deep) * t), z]);
+    const { wide, deep } = narrowed(nose, half - z);
+    const side = SHELL.map(([w, y]): [number, number, number] => [w * wide, look === "wagon" ? Math.min(y, 3.3) : 0.35 + (y - 0.35) * deep, z]);
     return [...side, ...side.map(([x, y, q]): [number, number, number] => [-x, y, q]).reverse()];
   };
   const at = [-half, ...(nose ? [0, 0.16, 0.32, 0.5, 0.68, 0.84, 0.94, 1].map((t) => half - nose * (1 - t)) : [half])], rings = at.map(cut), n = rings[0].length;
@@ -125,6 +134,20 @@ export function carShape({ long, nose = 0, look }: Coach) {
   const g = new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
   soften(g);
   return g;
+}
+
+/** How high the roof of a car is over the rails, by the meters ahead of its middle and to its side. Null beside the roof. It is the top of `carShape`, and goes halfway over the gap to the next car. */
+export function carTop({ long, nose = 0, look }: Coach, ahead: number, side: number) {
+  const half = long / 2, off = Math.abs(side);
+  if (Math.abs(ahead) > half + GAP / 2 + 0.05) return null;
+  const { wide, deep } = narrowed(nose, half - ahead), up = (y: number) => (look === "wagon" ? Math.min(y, 3.3) : 0.35 + (y - 0.35) * deep);
+  if (off > SHELL[3][0] * wide) return null;
+  for (let i = SHELL.length - 1; i > 3; i--) {
+    const [w, y] = SHELL[i], [v, low] = SHELL[i - 1];
+    if (off <= w * wide) return up(y);
+    if (off <= v * wide) { const t = (off / wide - w) / (v - w); return up(y) + (up(low) - up(y)) * t; }
+  }
+  return up(SHELL[3][1]);
 }
 
 /** Builds the tracks, platforms and trains of a place. `rest` lets the page answer between the steps. */
@@ -163,26 +186,48 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     return at;
   };
   /** All tracks but those in streets, by the squares they pass, and the most room that two beside each other share. */
-  const crossing = new Map<string, { track: number; low: boolean; a: Point; b: Point }[]>(), ROOM = 16, WIDE = 1.25, SHARED = 6.4;
+  type Piece = { track: number; low: boolean; a: Point; b: Point; from: number };
+  const crossing = new Map<string, Piece[]>(), ROOM = 16, WIDE = 1.25, SHARED = 6.4;
   for (const [track, t] of data.tracks.entries()) {
     if (track % 200 === 199) await rest();
-    const line = t[0] === STREET ? [] : lineOf(t, 1), low = onGround(t[0]);
+    const line = t[0] === STREET ? [] : lineOf(t, 1), low = onGround(t[0]); let from = 0;
     for (let i = 0; i + 1 < line.length; i++) {
-      const [a, b] = [line[i], line[i + 1]], n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 8), piece = { track, low, a, b }; let last = "";
+      const [a, b] = [line[i], line[i + 1]], n = Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 8), piece = { track, low, a, b, from }; let last = ""; from += Math.hypot(b.x - a.x, b.z - a.z);
       for (let k = 0; k <= n; k++) { const key = `${Math.floor((a.x + ((b.x - a.x) * k) / n) / ROOM)} ${Math.floor((a.z + ((b.z - a.z) * k) / n) / ROOM)}`; if (key === last) continue; last = key; const list = crossing.get(key); if (list) { if (list.at(-1) !== piece) list.push(piece); } else crossing.set(key, [piece]); }
     }
   }
   /** Calls `use` with every other track's nearest spot around one, until it answers true. */
-  const others = (own: number, x: number, z: number, off: number, use: (dx: number, dz: number, y: number, low: boolean, u: number, w: number) => boolean | void) => {
-    for (let i = Math.floor((x - off) / ROOM); i <= Math.floor((x + off) / ROOM); i++) for (let j = Math.floor((z - off) / ROOM); j <= Math.floor((z + off) / ROOM); j++) for (const { track, low, a, b } of crossing.get(`${i} ${j}`) ?? []) {
-      if (track === own) continue;
+  const others = (own: number, x: number, z: number, off: number, use: (dx: number, dz: number, y: number, low: boolean, u: number, w: number, piece: Piece, t: number) => boolean | void) => {
+    for (let i = Math.floor((x - off) / ROOM); i <= Math.floor((x + off) / ROOM); i++) for (let j = Math.floor((z - off) / ROOM); j <= Math.floor((z + off) / ROOM); j++) for (const piece of crossing.get(`${i} ${j}`) ?? []) {
+      const { track, low, a, b } = piece; if (track === own) continue;
       const u = b.x - a.x, w = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * u + (z - a.z) * w) / (u * u + w * w || 1))), dx = a.x + u * t - x, dz = a.z + w * t - z;
-      if (dx * dx + dz * dz < off * off && use(dx, dz, a.y + (b.y - a.y) * t, low, u, w)) return true;
+      if (dx * dx + dz * dz < off * off && use(dx, dz, a.y + (b.y - a.y) * t, low, u, w, piece, t)) return true;
     }
     return false;
   };
   /** Whether another track passes over a spot beside one with a rail that feeds its trains. */
   const crossed = (own: number, x: number, y: number, z: number) => others(own, x, z, WIDE, (_, __, up) => Math.abs(up - y) < 2);
+  /** How far a track that branches off lies on the ties of the one it leaves, from its `end`: the points along it, each with the other track, how far along that one it is, which way that one goes, and how far to its side. */
+  const joined = (own: number, line: Point[], end: 0 | 1) => {
+    const path = end ? [...line].reverse() : line, [p, q] = path, long = Math.hypot(q.x - p.x, q.z - p.z) || 1, first = [(q.x - p.x) / long, (q.z - p.z) / long], ways: number[][] = [], met: number[] = [];
+    others(own, p.x, p.z, 0.3, (_, __, y, ___, u, w, piece, t) => { if (Math.abs(y - p.y) > 0.6) return; const l = Math.hypot(u, w) || 1, at = t * l; if (at < l - 0.3) { ways.push([u / l, w / l]); met.push(piece.track); } if (at > 0.3) { ways.push([-u / l, -w / l]); met.push(piece.track); } });
+    if (ways.length < 2) return [];
+    // A track that ends beside one that goes on is a branch. Where all of them end, the two that go on straightest are the main track.
+    let best = 1, own2 = false; const all = [first, ...ways]; all.forEach((a, i) => all.forEach((b, j) => { if (j <= i) return; const k = a[0] * b[0] + a[1] * b[1]; if (k < best) { best = k; own2 = i === 0; } }));
+    if (own2 && new Set(met).size === met.length) return [];
+    const out: { gone: number; p: Point; look: number; along: number; dir: number[]; off: number }[] = [], tie = looks[lookOf(own)].tie; let gone = 0;
+    for (let i = 0; i + 1 < path.length; i++) {
+      const a = path[i], b = path[i + 1], l = Math.hypot(b.x - a.x, b.z - a.z), n = Math.max(1, Math.ceil(l / 2.5));
+      for (let k = i ? 1 : 0; k <= n; k++) {
+        const t = k / n, at: Point = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; let near = 9, found: (typeof out)[number] | null = null;
+        others(own, at.x, at.z, 2.7, (dx, dz, y, _, u, w, piece, s) => { const long = Math.hypot(u, w) || 1, off = (-dx * -w + -dz * u) / long, far = Math.abs(off); if (Math.abs(y - at.y) > 0.6 || Math.abs((b.x - a.x) * u + (b.z - a.z) * w) < 0.9 * l * long || Math.hypot(dx, dz) > far + 0.4 || far >= near || !met.includes(piece.track)) return; const look = lookOf(piece.track); if (far > tie + looks[look].tie) return; near = far; found = { gone: gone + l * t, p: at, look, along: piece.from + s * long, dir: [u / long, w / long], off }; });
+        if (!found) return out;
+        out.push(found);
+      }
+      gone += l;
+    }
+    return out;
+  };
   /** How far the bed reaches on both sides of a track on the ground, and how much higher its edge is there. Beside another track the two share one bed, and each has its half of it. */
   const edgesAt = (own: number, p: Point, side: number[]): [Edge, Edge] => {
     const near = [SHARED, SHARED], by = [0, 0], beside = [SHARED, SHARED], sunk = sunken(ground, p, side) > 0;
@@ -208,6 +253,10 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   /** Whether each end of a track under a roof is a way in. */
   const mouthsOf = (line: Point[]): [boolean, boolean] => { const [a, b] = [line[0], line[line.length - 1]].map((p) => met.get(spotOf(p))!); return [a.open || a.roofed < 2, b.open]; };
   const dug = cuttings(ground, (p) => squareAt(p).bed);
+  /** Whether a track on a bridge goes on from the end of another one. */
+  const bridged = (own: number, p: Point) => others(own, p.x, p.z, 0.3, (_, __, y, low) => !low && Math.abs(y - p.y) < 1);
+  /** The rails at switches, which go over all the ties. */
+  const later: (() => void)[] = [];
   let count = 0;
   for (const [index, track] of data.tracks.entries()) {
     if (++count % 60 === 0) await rest();
@@ -215,8 +264,20 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     if (track[0] === STREET) { pave(lineOf(track, 1), BED); continue; }
     const carried = track[0] === 6, roofed = track[0] >= ROOFED, bridge = track[0] > 1 && !carried && !roofed, posted = track[0] < 4, laid = onGround(track[0]) ? beds(index, lineOf(track, 1), roofed) : null, line = laid?.line ?? lineOf(track, 1);
     let gone = 0, post = 9;
+    const whole = line.reduce((l, p, i) => (i ? l + Math.hypot(p.x - line[i - 1].x, p.z - line[i - 1].z) : 0), 0), ends = [joined(index, line, 0), joined(index, line, 1)], joint = ends.map((e) => e.at(-1)?.gone ?? 0), clear = Math.max(joint[0], whole - joint[1]);
+    // At a switch the ties of the main track are long enough to carry both.
+    // A short crossover lies on ties all the way, so each end has its part of them.
+    if (joint[0] + joint[1] > whole) ends.forEach((list, k) => { const to = Math.max(whole / 2, whole - joint[1 - k]), last = list.findIndex((e) => e.gone >= to); if (last < 1) return; const a = list[last - 1], b = list[last], t = (to - a.gone) / (b.gone - a.gone || 1), mix = (u: number, v: number) => u + (v - u) * t; list.length = last; list.push({ ...a, gone: to, p: { x: mix(a.p.x, b.p.x), y: mix(a.p.y, b.p.y), z: mix(a.p.z, b.p.z) }, along: mix(a.along, b.along), off: mix(a.off, b.off) }); });
+    for (const list of ends) for (let i = 0; i + 1 < list.length; i++) {
+      const a = list[i]; let b = list[i + 1];
+      // Where the main track is in two pieces, the ties go on from the first one.
+      if (a.look !== b.look || Math.abs(b.along - a.along) > 4 || a.dir[0] * b.dir[0] + a.dir[1] * b.dir[1] < 0.9 || a.off * b.off < 0) { const dx = b.p.x - a.p.x, dz = b.p.z - a.p.z; b = { ...b, dir: a.dir, along: a.along + dx * a.dir[0] + dz * a.dir[1], off: a.off - dx * a.dir[1] + dz * a.dir[0] }; }
+      const way = Math.sign(b.off || a.off) || 1, own2 = looks[a.look].tie - 0.02;
+      const at = (e: typeof a, off: number): Point => ({ x: e.p.x + e.dir[1] * (e.off - off), y: e.p.y, z: e.p.z - e.dir[0] * (e.off - off) }), out = [a, b].map((e) => way * Math.max(own2, way * e.off + looks[own].tie));
+      squareAt(a.p).over.quad(at(a, way * own2), at(a, out[0]), at(b, out[1]), at(b, way * own2), [0, 1, 0], [way * own2, out[0], out[1], way * own2], [a.along, a.along, b.along, b.along], TRACK + a.look + TIES);
+    }
     // Wires come down to pass under a roof.
-    const whole = line.reduce((n, p, i) => (i ? n + Math.hypot(p.x - line[i - 1].x, p.z - line[i - 1].z) : 0), 0), [low, high] = [line[0], line[line.length - 1]].map((p) => (met.get(spotOf(p))?.roofed ?? 0) > 0);
+    const [low, high] = [line[0], line[line.length - 1]].map((p) => (met.get(spotOf(p))?.roofed ?? 0) > 0);
     const hung = (at: number) => (roofed ? 4.4 : 5.7 - 1.3 * Math.max(0, 1 - Math.min(low ? at : Infinity, high ? whole - at : Infinity) / 40));
     const sides = line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return [-(b.z - a.z) / l, (b.x - a.x) / l]; });
     const beside = (i: number, off: number, down: number): Point => ({ x: line[i].x + sides[i][0] * off, y: line[i].y - down, z: line[i].z + sides[i][1] * off });
@@ -234,16 +295,26 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       bed.quad(beside(i, -reach(0, 0), 0.2), beside(i, reach(1, 0), 0.2), beside(i + 1, reach(1, 1), 0.2), beside(i + 1, -reach(0, 1), 0.2), [0, 1, 0], [-reach(0, 0), reach(1, 0), reach(1, 1), -reach(0, 1)], v, shade(BED));
       for (const s of [0, 1]) if (bent[s]) { const way = s ? 1 : -1; bed.quad(beside(i, way * 1.2, 0.2), edge(i, way), edge(i + 1, way), beside(i + 1, way * 1.2, 0.2), [0, 1, 0], [1.2, rim[s][0].wide, rim[s][1].wide, 1.2], v, shade(BED)); }
       over.quad(beside(i, -1.35, 0), beside(i, 1.35, 0), beside(i + 1, 1.35, 0), beside(i + 1, -1.35, 0), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], v, shade(BED));
+      bed.quad(beside(i, -reach(0, 0), 0.2), beside(i, reach(1, 0), 0.2), beside(i + 1, reach(1, 1), 0.2), beside(i + 1, -reach(0, 1), 0.2), [0, 1, 0], [-reach(0, 0), reach(1, 0), reach(1, 1), -reach(0, 1)], v, BED);
+      for (const s of [0, 1]) if (bent[s]) { const way = s ? 1 : -1; bed.quad(beside(i, way * 1.2, 0.2), edge(i, way), edge(i + 1, way), beside(i + 1, way * 1.2, 0.2), [0, 1, 0], [1.2, rim[s][0].wide, rim[s][1].wide, 1.2], v, BED); }
+      const lay = (from: number, to: number, look: number) => {
+        if (to - from < 0.01) return;
+        const at = (off: number, d: number): Point => { const a = beside(i, off, 0), b = beside(i + 1, off, 0), t = (d - v[0]) / (long || 1); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };
+        over.quad(at(-1.35, from), at(1.35, from), at(1.35, to), at(-1.35, to), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], [from, from, to, to], look);
+      };
+      lay(Math.max(gone, joint[0]), Math.min(gone + long, clear), BED);
+      if (gone < joint[0]) { const to = Math.min(gone + long, joint[0]); later.push(() => lay(v[0], to, BED + RAILS)); }
+      if (gone + long > clear) { const from = Math.max(gone, clear); later.push(() => lay(from, v[2], BED + RAILS)); }
       /** A bar along the track: how far from its middle, how wide, and its height over the rails. */
       const bar = (off: number, wide: number, low: number, high: number, kind: number, from = 0, to = 1) => {
         const at = (k: number, t: number, up: number): Point => { const a = beside(i, off + k * wide / 2, -up), b = beside(i + 1, off + k * wide / 2, -up); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };
         bed.quad(at(-1, from, high), at(1, from, high), at(1, to, high), at(-1, to, high), [0, 1, 0], [0, 0, 0, 0], v, shade(kind));
         for (const k of [-1, 1]) bed.quad(at(k, from, low), at(k, to, low), at(k, to, high), at(k, from, high), [sides[i][0] * k, 0, sides[i][1] * k], [0, 0, 0, 0], v, shade(kind));
       };
-      // The rail that feeds the trains stops where another track crosses it, as at switches.
-      if (third) {
+      // The rail that feeds the trains stops where another track crosses it, as at switches. A short crossover has none.
+      if (third && !(joint[0] && joint[1] && whole < 250)) {
         const n = Math.ceil(long / 4), off = half + 0.52, free = Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n, a = beside(i, off, 0), b = beside(i + 1, off, 0); return !crossed(index, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t); });
-        for (let k = 0; k < n; k++) if (free[k]) { const from = k; while (free[k + 1]) k++; bar(off, third === 1 ? 0.24 : 0.09, -0.12, third === 1 ? 0.2 : 0.08, third === 1 ? COVER : CONTACT, from / n, (k + 1) / n); }
+        for (let k = 0; k < n; k++) if (free[k]) { const from = k; while (free[k + 1]) k++; if ((k + 1 - from) * (long / n) < Math.min(long, 10) - 0.01) continue; bar(off, third === 1 ? 0.24 : 0.09, -0.12, third === 1 ? 0.2 : 0.08, third === 1 ? COVER : CONTACT, from / n, (k + 1) / n); }
       }
       if (tires === 1) for (const k of [-1, 1]) bar(k * 1.4, 0.1, 0.02, 0.24, CONTACT);
       if (!carried) for (const way of [-1, 1]) {
@@ -255,6 +326,11 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
         } else {
           const s = way < 0 ? 0 : 1; if (roofed || under[i] > 0 || under[i + 1] > 0 || (laid!.edges[i][s].shared && laid!.edges[i + 1][s].shared)) continue;
           const h = [i, i + 1].map((j) => (laid!.edges[j][s].shared ? 0 : line[j].y - feet[j][s].y - 0.2)), end = h.map((d) => (d ? 1 : 0));
+          // Where a bridge begins, a wall holds the bank.
+          for (const [j, a] of [[i, -1], [i + 1, 1]] as const) if (h[j - i] > 0.6 && (a < 0 ? !i : j === line.length - 1) && bridged(index, line[j])) {
+            const face: [number, number, number] = [-sides[j][1] * -a, 0, sides[j][0] * -a], top = beside(j, way * (HALF + 0.5), -0.1), none: [number, number, number, number] = [0, 0, 0, 0], low = { ...top, y: feet[j][s].y - 0.3 }, mid = beside(j, 0, -0.1), far = { ...feet[j][s], y: low.y };
+            bed.quad({ ...mid, y: low.y }, low, top, mid, face, none, none, STONE); bed.quad(low, far, feet[j][s], top, face, none, none, STONE);
+          }
           bed.quad(edge(i, way), edge(i + 1, way), feet[i + 1][s], feet[i][s], [out[0] * 0.55, 0.83, out[2] * 0.55], [0, 0, h[1], h[0]], [0, 0, end[1], end[0]], SLOPE);
         }
       }
@@ -266,6 +342,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       gone += long;
     }
   }
+  for (const lay of later) lay();
   await rest();
   const viaducts = data.viaducts?.length ? drawViaducts(data.viaducts.map((v) => ({ ...v, path: lineOf(v.line) })), ground, squareAt) : null;
   await rest();
@@ -355,13 +432,15 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
 
   // Trains. All cars of one kind are drawn together.
   const ways = data.routes.map((r) => { const line = lineOf(r.line), at = [0]; for (let i = 1; i < line.length; i++) at.push(at[i - 1] + Math.hypot(line[i].x - line[i - 1].x, line[i].z - line[i - 1].z)); return { ...r, line, at, scale: at[at.length - 1] / r.long }; });
-  type Running = { index: number; way: (typeof ways)[number]; cars: { kind: string; behind: number; long: number; back: boolean }[]; time: ReturnType<typeof timeline>; start: number; round: number };
+  type Running = { index: number; way: (typeof ways)[number]; cars: { kind: string; behind: number; long: number; back: boolean; mover: Mover }[]; time: ReturnType<typeof timeline>; start: number; round: number };
+  /** Every car, for people who stand on it. One that is out of sight lies far below the map. */
+  const movers: Mover[] = [], moverOf = (car: Coach) => { const m: Mover = { x: 0, y: -1e4, z: 0, sin: 0, cos: 1, pitch: 0, long: car.long / 2, wide: SHELL[3][0], top: (ahead, side) => carTop(car, ahead, side) }; movers.push(m); return m; };
   const running: Running[] = [], many: Record<string, number> = {};
   for (const [route, name, start] of data.trips) {
     let behind = 0;
     const cars = data.trains[name].cars.map((c) => { const back = c.startsWith("-"), kind = back ? c.slice(1) : c, long = data.cars[kind].long, middle = behind + long / 2; behind += long + GAP; return { kind, behind: middle, long, back }; });
     const time = timeline(data.routes[route], behind, data.trains[name].speed), rounds = Math.ceil(time.total / data.period);
-    for (let k = 0; k < rounds; k++) { running.push({ index: route, way: ways[route], cars, time, start: start + k * data.period, round: rounds * data.period }); for (const c of cars) many[c.kind] = (many[c.kind] ?? 0) + 1; }
+    for (let k = 0; k < rounds; k++) { running.push({ index: route, way: ways[route], cars: cars.map((c) => ({ ...c, mover: moverOf(data.cars[c.kind]) })), time, start: start + k * data.period, round: rounds * data.period }); for (const c of cars) many[c.kind] = (many[c.kind] ?? 0) + 1; }
   }
   const meshes: Record<string, THREE.InstancedMesh> = {}, LOOKS = { coach: 0, loco: 1, wagon: 2 };
   for (const [kind, n] of Object.entries(many)) {
@@ -398,6 +477,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       r.cars.forEach((car, i) => {
         const mesh = meshes[car.kind], n = (next[car.kind] = (next[car.kind] ?? -1) + 1), s = front - car.behind, reach = car.long * 0.34;
         if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s - car.long / 2 > a + INSIDE && s + car.long / 2 < b - INSIDE)) { mesh.setMatrixAt(n, none); return; }
+        if (away || s - car.long / 2 < -0.7 || s + car.long / 2 > r.way.long + 0.7 || r.way.hidden.some(([a, b]) => s - car.long / 2 > a + 4 && s + car.long / 2 < b - 4)) { mesh.setMatrixAt(n, none); car.mover.y = -1e4; return; }
         spot(r.way, s + reach, fore); spot(r.way, s - reach, aft);
         z.subVectors(fore, aft).normalize();
         if (car.back) z.negate();
@@ -405,6 +485,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
         fore.add(aft).multiplyScalar(0.5);
         fore.y += 0.12;
         mesh.setMatrixAt(n, matrix.makeBasis(x, y, z).setPosition(fore));
+        const { mover } = car, flat = Math.hypot(z.x, z.z) || 1;
+        mover.x = fore.x; mover.y = fore.y; mover.z = fore.z; mover.sin = z.x / flat; mover.cos = z.z / flat; mover.pitch = Math.atan2(z.y, flat);
         if (i === r.cars.length >> 1) seen.push({ name: r.way.name, x: fore.x, y: fore.y, z: fore.z, heading: Math.atan2(z.x, -z.z) });
       });
     }
@@ -417,6 +499,8 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     trains: seen,
     /** What people can stand on. */
     footing,
+    /** What moves under people who stand on it: the cars of trains, and the cabins of aerial lifts. */
+    movers: lifts ? [...movers, ...lifts.movers] : movers,
     /** Finds where streets cross the tracks. The answer says for each street where its cars wait, and changes as trains pass. Null when none does. */
     cross(streets: { points: THREE.Vector2[]; heights?: number[] }[]) { const found = gatesOf(streets, ways, ground); crossings = found.crossings; place(); return crossings.length ? found.gates : null; },
     /** Moves every train on. */

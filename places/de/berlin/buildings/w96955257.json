@@ -1,0 +1,153 @@
+{
+  "id": "w96955257",
+  "name": "Berlin Zoologischer Garten Station",
+  "by": "trxphxle",
+  "shapeSources": [
+    "https://gdi.berlin.de/data/a_lod2/atom/",
+    "https://gdi.berlin.de/data/dom/atom/",
+    "https://www.openstreetmap.org/way/96955257"
+  ],
+  "notes": "The two halls over the long-distance tracks. Their outlines, eaves and tops are from the 3D building models of the survey office, and the laser scan of 2025 agrees. The survey also has the platforms as a roof, 9 m up, which hid the tracks, so only the floor under them is drawn. The colors are estimated from the aerial photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          52.506658,
+          13.33221
+        ],
+        [
+          52.506574,
+          13.332081
+        ],
+        [
+          52.506866,
+          13.331445
+        ],
+        [
+          52.506969,
+          13.33157
+        ],
+        [
+          52.507424,
+          13.331955
+        ],
+        [
+          52.507344,
+          13.332188
+        ],
+        [
+          52.508,
+          13.332693
+        ],
+        [
+          52.507982,
+          13.332753
+        ],
+        [
+          52.508148,
+          13.33288
+        ],
+        [
+          52.508228,
+          13.332629
+        ],
+        [
+          52.508831,
+          13.333114
+        ],
+        [
+          52.508623,
+          13.333785
+        ],
+        [
+          52.507857,
+          13.333193
+        ],
+        [
+          52.507562,
+          13.332997
+        ],
+        [
+          52.507512,
+          13.333089
+        ],
+        [
+          52.507043,
+          13.332726
+        ],
+        [
+          52.50666,
+          13.332351
+        ]
+      ],
+      "top": 5.8,
+      "wall": "#a39c90",
+      "windows": "none",
+      "roofColor": "#8a8880"
+    },
+    {
+      "outline": [
+        [
+          52.506878,
+          13.331829
+        ],
+        [
+          52.507637,
+          13.332413
+        ],
+        [
+          52.507486,
+          13.33293
+        ],
+        [
+          52.50709,
+          13.332615
+        ],
+        [
+          52.506694,
+          13.332229
+        ],
+        [
+          52.506784,
+          13.332033
+        ]
+      ],
+      "base": 5.8,
+      "top": 24.9,
+      "roof": "gable",
+      "roofHeight": 3.5,
+      "wall": "#8fa3ab",
+      "roofColor": "#6c6c62"
+    },
+    {
+      "outline": [
+        [
+          52.507717,
+          13.332475
+        ],
+        [
+          52.507997,
+          13.332691
+        ],
+        [
+          52.507845,
+          13.333215
+        ],
+        [
+          52.507484,
+          13.332937
+        ],
+        [
+          52.507637,
+          13.332413
+        ]
+      ],
+      "base": 5.8,
+      "top": 25.1,
+      "roof": "gable",
+      "roofHeight": 3.5,
+      "wall": "#8fa3ab",
+      "roofColor": "#6c6c62"
+    }
+  ]
+}

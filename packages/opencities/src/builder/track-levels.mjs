@@ -52,15 +52,15 @@ export function level(rails, ground) {
     const need = max(ground(p.x, p.y), ground(p.x + u, p.y + v), ground(p.x - u, p.y - v)) + CLEAR; if (need > p.up && need - p.up < MOST) p.up = need;
   });
   even();
-  // Only once, from where the tracks lie now. Otherwise one that climbs to a bridge would pull all the others up after it.
-  const next = lines.map((line, own) => line?.map((p) => { let up = p.up; pieces.near(p.x, p.y, BESIDE, (q, d, t) => { if (q.own === own) return; const other = q.a.up + (q.b.up - q.a.up) * t; if (other - p.up > 0.04 && other - p.up < APART) up = max(up, p.up + (other - p.up) * min(1, (BESIDE - d) / (BESIDE - NEAR))); }); return up; }));
-  lines.forEach((line, i) => line?.forEach((p, j) => { p.up = next[i][j]; }));
-  even();
+  // Only once in a file's life, from where the tracks lay at first. Otherwise one that climbs to a bridge would pull all the others up after it, a little more each time.
+  const next = rails.leveled ? null : lines.map((line, own) => line?.map((p) => { let up = p.up; pieces.near(p.x, p.y, BESIDE, (q, d, t) => { if (q.own === own) return; const other = q.a.up + (q.b.up - q.a.up) * t; if (other - p.up > 0.04 && other - p.up < APART) up = max(up, p.up + (other - p.up) * min(1, (BESIDE - d) / (BESIDE - NEAR))); }); return up; }));
+  if (next) { lines.forEach((line, i) => line?.forEach((p, j) => { p.up = next[i][j]; })); even(); }
   /** How much the track at a spot has gone up. */
   const raised = (x, y, up, off) => { let best = off, by = 0; pieces.near(x, y, off, ({ a, b }, d, t) => { if (d < best && abs(a.was + (b.was - a.was) * t - up) < 1.2) { best = d; by = a.up - a.was + (b.up - b.was - a.up + a.was) * t; } }); return by; };
   const lift = (line, off, over = 0) => { let any = false; for (const p of line) { const by = raised(p.x, p.y, p.up - over, off); if (by > 0.04) { p.up += by; any = true; } } return any; };
   return {
     ...rails,
+    leveled: true,
     tracks: rails.tracks.map((t, i) => (lines[i]?.some((p) => p.up - p.was > 0.04) ? [t[0], ...packed(thin(lines[i], 0.07))] : t)),
     platforms: rails.platforms.map((flat) => { const ring = unpacked(flat); return lift(ring, 5, 0.76) ? packed(ring) : flat; }),
     ...(rails.routes && { routes: rails.routes.map((r) => { const line = dense(unpacked(r.line)); return lift(line, 2) ? { ...r, line: packed(thin(line, 0.07)) } : r; }) }),

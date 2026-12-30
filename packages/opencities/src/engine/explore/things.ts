@@ -1,4 +1,5 @@
 import type { Ground } from "../hills.ts";
+import type { Mover } from "./carry.ts";
 import { treeVariation } from "../scenery-format.mjs";
 import { OPEN, shapeIn, PALM, SPREADING, tallOf } from "../tree-shapes.mjs";
 import type { Roads } from "./roads.ts";
@@ -8,7 +9,7 @@ export type Post = { x: number; z: number; r: number; tall: number; to?: { x: nu
 /** A hydrant, bin, bench or planter. Before it turns, its front faces -z. */
 export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter"; x: number; y: number; z: number; turn: number; posts: Post[] };
 /** A car in traffic. `sin` and `cos` point where it goes. */
-export type Block = { x: number; y: number; z: number; sin: number; cos: number; long?: number; wide?: number; tall?: number };
+export type Block = { x: number; y: number; z: number; sin: number; cos: number; long?: number; wide?: number; tall?: number; pitch?: number; /** How high its top is, by the meters ahead of its middle and to its side. */ top?: Mover["top"] };
 type Spot = { x: number; y: number; z: number };
 const CELL = 16;
 /** Half of a traffic car's width and length, and its height, in meters. */
@@ -109,6 +110,9 @@ export function thingsOf(ground: Ground, roads: Roads) {
         const dx = p.x - c.x, dz = p.z - c.z, along = dx * c.sin + dz * c.cos, side = dx * c.cos - dz * c.sin;
         const a = Math.max(-long, Math.min(long, along)), s = Math.max(-wide, Math.min(wide, side)), off = Math.hypot(along - a, side - s);
         if (off >= radius) continue;
+        // Over the hood or the bed of a pickup, people are above the car and not in it.
+        const top = c.top?.(a, s);
+        if (top !== undefined && top !== null && p.y >= c.y + Math.tan(c.pitch ?? 0) * a + top - 0.1) continue;
         let toA = along, toS = side;
         // Inside a car, the way out is over the nearest side.
         if (off < 1e-6) { if (wide - Math.abs(side) < long - Math.abs(along)) toS = (side < 0 ? -1 : 1) * (wide + radius); else toA = (along < 0 ? -1 : 1) * (long + radius); }

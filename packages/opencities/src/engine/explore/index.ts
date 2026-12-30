@@ -9,6 +9,7 @@ import type { Deck, DeckPaths } from "../hills.ts";
 import { pick, type Solid } from "../pick.ts";
 import { type Body, stopsOf } from "../traffic.ts";
 import { loadAvatar } from "./avatar.ts";
+import { carryOf } from "./carry.ts";
 import { besideOf } from "./beside.ts";
 import { aboveHead, bubbleOf, fits, labelOf } from "./bubble.ts";
 import { lampOf } from "./lamp.ts";
@@ -85,14 +86,19 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
   };
   if (await pauseEntry()) return null;
   const streetsNow = city.streets(), net = roadsOf(streetsNow), things = thingsOf(ground, net);
+  /** The trains and vehicles that people stand on. */
+  const atop = carryOf();
   /** Buildings, and also trees, posts and cars. */
   let paving: ReturnType<typeof streetsOf> | undefined;
   const world = { ...walls,
     floor(x: number, y: number, z: number) {
       const base = walls.floor(x, y, z);
-      return paving ? paving.floor(x, base, z) : base;
+      const paved = paving ? paving.floor(x, base, z) : base;
+      // A headset and skis have a floor of their own, which stands still.
+      return roam || skis ? paved : atop.floor(x, y, z, paved);
     },
-    push(p: { x: number; y: number; z: number }, radius: number, tall: number) { const a = things.push(p, radius, tall), b = walls.push(p, radius, tall); return a || b; } };
+    /** On top of a train or a car, people pass through whatever it passes through. */
+    push(p: { x: number; y: number; z: number }, radius: number, tall: number) { if (atop.riding) return false; const a = things.push(p, radius, tall), b = walls.push(p, radius, tall); return a || b; } };
   if (await pauseEntry()) return null;
   // Prepare traffic and sidewalk crossings before adding anything to the scene.
   const met = net.crossings(net.pieces), long = new Map(net.pieces.map((p) => [p.road, p.from + p.long]));
@@ -660,7 +666,12 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
     },
     /** Moves the person one step, and puts the camera behind them. */
     step(dt: number, camera: THREE.PerspectiveCamera) {
-      const safe = ready(), before = at.y, { x: wasX, z: wasZ } = at;
+      const { x: wasX, z: wasZ } = at;
+      atop.look(at, city.rails()?.movers, city.cars);
+      // A train or a car takes whoever stands on it along, and around its curves.
+      const bend = atop.along(at, dt), drift = atop.pace;
+      if (bend) { if (driving) drive.set(drive.along(turn), turn + bend); turn += bend; yaw += bend; }
+      const safe = ready(), before = at.y;
       if (safe) refresh(at.x, at.z);
       streets.follow(at.x, at.z, contact);
       if (streets.shiny()) {
@@ -699,9 +710,10 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
         else if (air) avatar.fly(0, at.y - floor);
         else avatar.play("idle");
         poseAvatar(dt);
+        atop.stand(at, air, driving);
         // Cars still see them, and stop.
         who.length = 0;
-        for (const o of driving ? drive.ends : [0]) who.push({ x: at.x + Math.sin(turn) * o, y: at.y, z: at.z + Math.cos(turn) * o, r: driving ? drive.radius : RADIUS });
+        if (!atop.riding) for (const o of driving ? drive.ends : [0]) who.push({ x: at.x + Math.sin(turn) * o, y: at.y, z: at.z + Math.cos(turn) * o, r: driving ? drive.radius : RADIUS });
       }
       else if (trip && dt > 0) {
         glide(dt);
@@ -784,13 +796,20 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
         }
         // A car can leave the edge of the map only as far as people can.
         if (driving) { at.x = Math.max(-reach, Math.min(reach, at.x)); at.z = Math.max(-reach, Math.min(reach, at.z)); }
+        // Whoever leaves a moving roof keeps its speed until they land, or glides to a stop once they hover.
+        if (air && !atop.riding && (drift.x || drift.z)) {
+          const n = Math.ceil((Math.hypot(drift.x, drift.z) * dt) / 0.25), slow = hovering ? Math.exp(-2.5 * dt) : 1;
+          for (let i = 0; i < n; i++) { at.x += (drift.x * dt) / n; at.z += (drift.z * dt) / n; if (driving) drive.settle(at, turn); else world.push(at, RADIUS, TALL); }
+          at.x = Math.max(-reach, Math.min(reach, at.x)); at.z = Math.max(-reach, Math.min(reach, at.z));
+          drift.x *= slow; drift.z *= slow;
+        }
         // Rising takes the most power, and coming down fast almost none.
         avatar.hover(hovering && !driving, (carry || (pack && air)) && !driving, side, Math.min(1, pace / 85), !pack ? 0 : diving ? 0.2 : rising > 3 ? 1.2 : 0.7 + 0.3 * Math.min(1, Math.abs(pace) / 85));
         floor = driving ? drive.floor(at, turn) : world.floor(at.x, at.y, at.z);
         // Small drops, such as a slope, are walked down instead of fallen.
         if (!air && at.y > floor + 0.5) { air = true; from = at.y; jumps = 0; speed = 1; }
         if (air) { if (diving) rising = diveOf(rising, dt, ceilingOf(highest, from)); else if (!hovering) rising -= FALL * dt; at.y = liftOf(at.y, rising, floor, dt); if (rising <= 0 && at.y <= floor) { at.y = floor; air = false; if (driving) car!.land(-rising); else if (!pressed) avatar.land(); if (pack) { pack = false; say(); } } } else at.y = floor;
-        if (!air) rising = 0;
+        if (!air) { rising = 0; drift.x = drift.z = 0; }
         // Under a hill, the roof of the tunnel stops them.
         const bore = tunnels.length ? tunnelLevel(tunnels, at.x, before, at.z, 0) : null;
         if (bore !== null && at.y > bore + CLEARANCE - TALL) { at.y = bore + CLEARANCE - TALL; rising = Math.min(0, rising); }
@@ -805,9 +824,10 @@ export async function explorer({ mappedSidewalks, fineGround, furniture, fonts, 
         else if (going) avatar.play("run", (fast === RUN ? 1.8 : 1.1) + 0.7 * rush, (fast === RUN ? 0.16 : -0.1) + 0.12 * rush);
         else avatar.play("idle");
         poseAvatar(dt);
-        // Cars see the person, or the whole length of the car.
+        atop.stand(at, air, driving);
+        // Cars see the person, or the whole length of the car. The one under them doesn't stop for them.
         who.length = 0;
-        for (const o of driving ? drive.ends : [0]) who.push({ x: at.x + Math.sin(turn) * o, y: at.y, z: at.z + Math.cos(turn) * o, r: driving ? drive.radius : RADIUS });
+        if (!atop.riding) for (const o of driving ? drive.ends : [0]) who.push({ x: at.x + Math.sin(turn) * o, y: at.y, z: at.z + Math.cos(turn) * o, r: driving ? drive.radius : RADIUS });
         // A car that comes too close pushes, and nobody stands inside one.
         if (!going && !driving) world.push(at, RADIUS, TALL);
         else if (driving && Math.abs(drive.along(turn)) < 0.5) drive.settle(at, turn);

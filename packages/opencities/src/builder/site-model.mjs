@@ -1,5 +1,5 @@
 import { ShapeUtils, Vector2, Vector3 } from "three";
-import { fenceOf, FENCE_HEIGHT } from "../engine/fence.mjs";
+import { DIRT, fenceOf, FENCE_HEIGHT, RUBBLE, STEEL } from "../engine/fence.mjs";
 import { boxOf, inside } from "./geo.mjs";
 
 const beacon = "#ef4232";
@@ -81,7 +81,7 @@ export function siteModel(id, outline, level) {
   };
   const fill = (a, b, c) => {
     const ab = split(a, b), bc = split(b, c), ca = split(c, a);
-    if (!ab.length && !bc.length && !ca.length) return face("#b39a79", onGround(a), onGround(b), onGround(c));
+    if (!ab.length && !bc.length && !ca.length) return face(DIRT, onGround(a), onGround(b), onGround(c));
     if (bc.length > ab.length && bc.length >= ca.length) return fill(b, c, a);
     if (ca.length > ab.length) return fill(c, a, b);
     const mid = ab.mid;
@@ -116,7 +116,7 @@ export function siteModel(id, outline, level) {
       const t = angle + i * 2.4, spread = Math.sqrt(i / pieces);
       const x = r * (0.37 + 0.24 * spread * Math.cos(t)), y = r * ((i % 2 ? 0.32 : -0.4) + 0.14 * spread * Math.sin(t));
       const [a, b] = at(x, y, 0), size = Math.min(r, 30) * (0.18 - 0.13 * spread);
-      const color = ["#988875", "#c3baaa", "#90745b", "#787777", "#aba395"][i % 5];
+      const color = RUBBLE[i % 5];
       const base = [], top = [];
       for (let k = 0; k < 4; k++) {
         const u = size * Math.cos(t + 1.57 * k), v = size * Math.sin(t + 1.57 * k) * 0.79;
@@ -129,7 +129,7 @@ export function siteModel(id, outline, level) {
     for (let i = 0; i < 4; i++) {
       const y = r * (0.2 + i * 0.09);
       const end = (x) => { const [a, b] = at(x, y, 0); return [a, b, ground(a, b) + 0.5]; };
-      beam(end(-r * 0.7), end(-r * 0.14), Math.min(1, r * 0.08), 0.9, "#92583e");
+      beam(end(-r * 0.7), end(-r * 0.14), Math.min(1, r * 0.08), 0.9, STEEL);
     }
   }
   if (r >= 14) {

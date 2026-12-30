@@ -851,6 +851,8 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     if (framed && goal.distance > framed.distance * 1.4) framed = null;
     aloft += ((framed?.aloft ?? up) - aloft) * follow * 0.3;
     edgeOf();
+    // Trains and cars move first, so whoever stands on one is drawn where it is now.
+    city.update(still ? 0 : dt);
     if (person) {
       headset?.sense(dt, elapsed);
       look.copy(person.step(dt, camera));
@@ -881,7 +883,6 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
       roofVersion=heldVersion
     }
     if((streaming || (coming && !coming.busy())) && city.dress(roofTiles,look.x,look.z,person?60:cam.distance,roofVersion,!!person) && still)wake();
-    city.update(still ? 0 : dt);
     if (vehicle?.frame) clearVehicle(vehicle.frame);
     city.showTraffic(camera, trafficUrl, headset?.far);
     // The highlight fades to an outline, so the building's own colors show.

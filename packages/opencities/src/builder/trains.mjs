@@ -734,7 +734,7 @@ function surfaced(routes, linkAt) {
 export async function addTracks(folder, say, { extract, read } = {}) {
   const json = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), file = join(folder, "rails.json");
   if (!existsSync(file)) return say(`${folder} has no rails.json. Run npm run trains first.`);
-  const place = json("place.json"), scene = json("scene.json"), elements = await mapOf(place, { extract, read }), fresh = refit(json("rails.json"), elements, place, scene), rails = fresh.made ? dug(leveled(fresh, scene), elements, place, scene) : fresh;
+  const place = json("place.json"), scene = json("scene.json"), elements = await mapOf(place, { extract, read }), rails = dug(leveled(refit(json("rails.json"), elements, place, scene), scene), elements, place, scene);
   writeFileSync(file, `${JSON.stringify(rails)}\n`);
   say(`${folder}: ${rails.tracks.length} tracks of ${rails.systems.length} kinds.`);
 }

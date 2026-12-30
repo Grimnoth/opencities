@@ -1,15 +1,18 @@
 import type { Ground } from "./hills.ts";
-import { KINDS } from "./fleet-kinds.ts";
+import { KINDS, topOf } from "./fleet-kinds.ts";
+import type { Mover } from "./explore/carry.ts";
 import { type Body, type Car, clearAhead } from "./traffic.ts";
 
-export type VehicleSpot = {
-  x: number; y: number; z: number; sin: number; cos: number; pitch: number;
-  long: number; wide: number; tall: number; kind: number; seed: number; rolled: number; brake: number;
+export type VehicleSpot = Mover & {
+  tall: number; kind: number; seed: number; rolled: number; brake: number;
 };
+
+/** One for each kind, shared by all of its vehicles. */
+const TOPS = KINDS.map((kind): Mover["top"] => (ahead, side) => topOf(kind, ahead, side));
 
 export function spotOf(c: Car): VehicleSpot {
   const { long, wide, tall } = KINDS[c.kind];
-  return { x: 0, y: -999, z: 0, sin: 0, cos: 1, pitch: 0, long, wide, tall, kind: c.kind, seed: c.seed, rolled: 0, brake: 0 };
+  return { x: 0, y: -999, z: 0, sin: 0, cos: 1, pitch: 0, long, wide, tall, kind: c.kind, seed: c.seed, rolled: 0, brake: 0, top: TOPS[c.kind] };
 }
 
 type Point = { at: number; x: number; y: number; z: number; turn: number; tx: number; tz: number };

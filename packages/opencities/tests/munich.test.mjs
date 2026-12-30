@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { toGrid } from "../src/builder/bavaria.mjs";
-import { drawnWell, inPlanes, MUNICH, planeOf, readHouses, squaresIn } from "../src/builder/munich.mjs";
+import { fromMercator } from "../src/builder/geo.mjs";
+import { drawnWell, inPlanes, MUNICH, munichRoofs, planeOf, readHouses, squaresIn } from "../src/builder/munich.mjs";
 
 const list = (ring) => `<gml:exterior><gml:LinearRing><gml:posList srsDimension="3">${[...ring, ring[0]].flat().join(" ")}</gml:posList></gml:LinearRing></gml:exterior>`;
 const house = (id, { ground = 500, source = "1000", floor, roofs }) => `<bldg:Building gml:id="${id}"><gml:name>Haus</gml:name><gen:stringAttribute name="DatenquelleDachhoehe"> <gen:value>${source}</gen:value></gen:stringAttribute><gen:stringAttribute name="HoeheGrund"> <gen:value>${ground}</gen:value></gen:stringAttribute><bldg:boundedBy><bldg:GroundSurface gml:id="g">${list(floor)}</bldg:GroundSurface></bldg:boundedBy>${roofs.map((r) => `<bldg:boundedBy><bldg:RoofSurface gml:id="r"><gml:Polygon gml:id="p">${list(r)}</gml:Polygon></bldg:RoofSurface></bldg:boundedBy>`).join("")}</bldg:Building>`;
@@ -45,4 +46,13 @@ test("one mapped turret doesn't hide the survey's roof of a whole palace", () =>
   assert.equal(drawnWell([{ size: 90 }], 20_000), false);
   assert.equal(drawnWell([{ size: 300 }, { size: 250 }], 1000), true);
   assert.equal(drawnWell([], 1000), false);
+});
+
+test("the houses of another city, on another grid, are drawn the same way", async () => {
+  // A square of 20 m in Berlin, on UTM zone 33, whose middle is 15 degrees east.
+  const ring = [[0, 0], [20, 0], [20, 20], [0, 20]].map(([x, y]) => [391_430 + x, 5_820_080 + y]), geometry = [...ring, ring[0]].map(([e, n]) => { const [lon, lat] = fromMercator(e - 500_000, n, 15, 0.9996); return { lat, lon }; });
+  const buildings = [{ type: "way", id: 1, tags: { building: "yes" }, geometry }], houses = async () => [{ id: "a", m: 22, ring, planes: [{ ring, size: 400, lo: 22, hi: 22, tilt: 0, faces: 0 }] }];
+  const found = await munichRoofs(buildings, [52.4, 13.3, 52.6, 13.5], { center: [52.514, 13.39], houses, zone: 15 });
+  assert.equal(found.added, 1);
+  assert.equal(buildings[0].tags.height, "22.0");
 });

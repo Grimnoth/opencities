@@ -32,3 +32,26 @@ test("two tracks beside each other share one bed without a gap or a bank between
   assert.equal(await widest(4.5), 0);
   assert.ok(await widest(12) > 0);
 });
+test("tracks don't climb a little more each time a command runs", () => {
+  const rails = place([[0, ...line([0, 0, 0.4], [200, 0, 0.4])], [0, ...line([0, 4.5, 1], [200, 4.5, 1])], [0, ...line([0, 9, 1.6], [200, 9, 1.6])]]), once = level(rails, flat);
+  assert.deepEqual(level(once, flat).tracks, once.tracks);
+});
+/** The corners that are drawn, each with its number: 20.x is a track of the first kind, with .2 for only its rails and .4 for only ties. */
+const drawn = async (tracks, more = {}) => {
+  const { group } = await buildRails({ period: 60, cars: {}, trains: {}, routes: [], trips: [], platforms: [], tracks, ...more }, flat, { defines: {}, uniforms: {} }, async () => {}), out = [];
+  group.traverse((m) => { const g = m.geometry; if (g?.attributes.aAbout && g.index) for (const i of g.index.array) out.push({ what: +g.attributes.aAbout.getZ(i).toFixed(1), x: g.attributes.position.getX(i), y: g.attributes.position.getY(i), n: -g.attributes.position.getZ(i), over: m.renderOrder === 8 }); });
+  return out;
+};
+test("a track that branches off shares the ties of the one it leaves, and gets its own once it is clear", async () => {
+  const all = await drawn([[1, ...line([0, 0, 0], [100, 0, 0], [200, 0, 0])], [1, ...line([100, 0, 0], [200, 10, 0])]]), rails = all.filter((p) => p.what === 20.2), ties = all.filter((p) => p.what === 20.4), whole = all.filter((p) => p.what === 20 && p.over);
+  assert.ok(rails.length && ties.length);
+  assert.ok(Math.max(...rails.map((p) => p.x)) < 135);
+  // The main track keeps its own ties, and the long ones start at their ends.
+  assert.ok(whole.some((p) => p.x > 199 && Math.abs(p.n) < 1.5));
+  assert.ok(Math.min(...ties.map((p) => p.n)) > 1);
+  assert.equal(whole.filter((p) => p.x > 101 && p.x < 120 && p.n > 1.6).length, 0);
+});
+test("a wall closes the bank where a railway bridge begins, and only there", async () => {
+  const walls = (all) => all.filter((p) => Math.abs(p.x - 100) < 0.2 && p.y < 0.5 && p.y > -1).length, bank = [1, ...line([0, 0, 6], [100, 0, 6])], over = line([100, 0, 6], [130, 0, 6]);
+  assert.ok(walls(await drawn([bank, [3, ...over]])) > walls(await drawn([bank, [1, ...over]])));
+});

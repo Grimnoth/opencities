@@ -52,6 +52,9 @@ export const palmsIn = (center) => cityAt(center)?.palms ?? null;
 export const arcadesIn = (center) => cityAt(center)?.arcades ?? [];
 /** A city's own list of its litter bins, in place of the map's. */
 export const binsIn = (center) => cityAt(center)?.bins ?? null;
+
+/** Optional rules for seats already in models and missing bench bearings. */
+export const furnitureIn = ({ center, id }, folder) => cityAt(center)?.furniture?.(folder, id);
 /** Whether lawns that the map draws as a relation, with gaps for roads and buildings, are read too. */
 export const lawnsIn = (center) => Boolean(cityAt(center)?.lawns);
 
