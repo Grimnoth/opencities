@@ -10,6 +10,8 @@ const CELL = 32;
 const STEP = 0.6;
 /** On a roof, people also get over its low edge and up its slope, even when running. */
 const CLIMB = 1.6;
+/** How high the wall around a railway's cutting stands over the street. */
+const RAIL = 0.9;
 type Piece = { ax: number; ay: number; az: number; bx: number; by: number; bz: number; half: number; prevX: number; prevZ: number; nextX: number; nextZ: number };
 export type World = ReturnType<typeof worldOf>;
 
@@ -58,6 +60,16 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s:
       nextX: i + 8 < l.length ? l[i + 6] - l[i + 3] : 0, nextZ: i + 8 < l.length ? l[i + 4] - l[i + 7] : 0 };
     put(roads, p, Math.min(p.ax, p.bx) - p.half, Math.min(p.az, p.bz) - p.half, Math.max(p.ax, p.bx) + p.half, Math.max(p.az, p.bz) + p.half);
   }
+  /** What someone at this height walks on beside or in a railway's cutting: its floor, or the top of the roof over it. Anywhere else it is the ground. */
+  const below = (x: number, y: number, z: number) => {
+    const cut = railway()?.cut(x, z), up = walking(x, z);
+    return !cut ? up : cut.roofed && y > cut.y + 3 ? Math.max(up, cut.roof) : cut.y;
+  };
+  /** Someone on the street stops at the wall around a cutting, and slides along it. */
+  const stop = (p: { x: number; y: number; z: number }, radius: number) => {
+    const open = (x: number, z: number) => { const cut = railway()?.cut(x, z); return cut && !cut.roofed && cut.deep > RAIL && p.y > cut.y + cut.deep - STEP && p.y < cut.y + cut.deep + RAIL ? p.y + 1 : -Infinity; };
+    return pushIn(open, p, radius, 0);
+  };
   const at = <T>(from: Map<string, T[]>, x: number, z: number): T[] => from.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? [];
 
   /** The height of the raised road or railway bridge under someone's feet, if they are on one. */
@@ -99,7 +111,7 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s:
         // Some road decks leave a gap between the paving and the tunnel wall.
         if (bore.along >= 0 && bore.along <= bore.length) return bore.floor;
       }
-      let up = Math.max(walking(x, z), railway()?.ground(x, z) ?? -Infinity);
+      let up = Math.max(below(x, y, z), railway()?.ground(x, z) ?? -Infinity);
       for (const s of at(walls, x, z)) {
         // Far below or above this roof.
         if (s.low > y + CLIMB || !inside(s, x, z)) continue;
@@ -163,8 +175,9 @@ export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s:
         if (!moved) break;
       }
       // A tunnel that begins in a pit is a way through its wall.
-      const y = p.y, free: Ground = tunnels.length ? (x, z) => (tunnelAt(tunnels, x, y, z) ? -Infinity : walking(x, z)) : walking;
-      if (sunken(p.x, p.z) && pushIn(free, p, radius, STEP)) touched = true;
+      const y = p.y, free: Ground = tunnels.length ? (x, z) => (tunnelAt(tunnels, x, y, z) ? -Infinity : below(x, y, z)) : (x, z) => below(x, y, z);
+      if ((sunken(p.x, p.z) || railway()?.cut(p.x, p.z)) && pushIn(free, p, radius, STEP)) touched = true;
+      if (railway()?.cuts && stop(p, radius)) touched = true;
       const padding = radius + WALL_HALF;
       const bore = tunnels.length ? tunnelAt(tunnels, p.x, p.y, p.z, 0, padding) : null;
       if (!bore) return touched;

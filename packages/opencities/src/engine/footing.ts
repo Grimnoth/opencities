@@ -1,5 +1,7 @@
 import { ShapeUtils, Vector2 } from "three";
-import { HALF, lineOf, type Point, type Rails } from "./rails.ts";
+import { HALF, lineOf, onGround, ROOFED, type Point, type Rails } from "./rails.ts";
+import { APART, roofAt, SLAB } from "./cuttings.ts";
+import type { Ground } from "./hills.ts";
 import { platformsOn } from "./viaducts.ts";
 
 const CELL = 48;
@@ -33,11 +35,13 @@ function topOf({ ring, faces, box }: Platform, x: number, z: number) {
 }
 
 /** What the railways of a place put under someone's feet: banks, bridges and platforms, just as they are drawn. A square of the map is sorted when someone first comes near it, so a big city costs nothing until then. */
-export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tracks" | "platforms" | "viaducts">) {
+export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tracks" | "platforms" | "viaducts">, land?: Ground) {
   // Each piece of track is eight numbers: both ends, what kind it is, and whether its line begins (1) or ends (2) here.
   const pieces: number[] = [], stands = [...platforms.map(platformOf), ...viaducts.flatMap((v) => platformsOn(v, lineOf(v.line))).map(topped)], squares = new Map<string, { rails: number[]; stands: Platform[] }>();
   // Rails in a street are part of the street.
   for (const t of tracks) { if (t[0] === 7) continue; const line = lineOf(t, 1); for (let i = 0; i + 1 < line.length; i++) pieces.push(line[i].x, line[i].y, line[i].z, line[i + 1].x, line[i + 1].y, line[i + 1].z, t[0], (i ? 0 : 1) + (i + 2 < line.length ? 0 : 2)); }
+  /** Whether any track of this place lies below its ground, so that the others needn't look. */
+  const cuts = Boolean(land) && tracks.some((t) => t[0] >= ROOFED);
   const all = new Float32Array(pieces), found = { far: 0, y: 0, past: false };
   /** How far a spot is from a piece of track, how high the rails are there, and whether it lies past the end of the line. */
   const from = (i: number, x: number, z: number) => {
@@ -67,14 +71,30 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
   /** How high the bank of a track is. It ends where its line does, so none reaches out under a bridge. */
   const bank = (x: number, z: number) => {
     let up = -Infinity;
-    for (const k of near(x, z).rails) if (all[k + 6] < 2) { const { far, y, past } = from(k, x, z); if (far < REACH && !past) up = Math.max(up, y - 0.2 - Math.max(0, far - HALF) * FALL); }
+    for (const k of near(x, z).rails) if (onGround(all[k + 6])) { const { far, y, past } = from(k, x, z); if (far < REACH && !past) up = Math.max(up, y - 0.2 - Math.max(0, far - HALF) * FALL); }
     return up;
   };
   /** A platform stands on the ground, unless the track beside it is on a bridge. */
-  const solid = (x: number, y: number, z: number) => (beside(x, y, z) ?? 0) < 2;
+  const solid = (x: number, y: number, z: number) => onGround(beside(x, y, z) ?? 0);
 
+  /** Where a cutting or a tunnel is at a spot: the height of its floor, how far below the ground that lies, and whether a street or a hill is over it, with the top of its roof. Two tracks beside each other share the room between them. */
+  const cut = (x: number, z: number) => {
+    if (!land || !cuts) return null;
+    let far = Infinity, y = 0, k = -1, one = false, other = false;
+    for (const i of near(x, z).rails) {
+      if (!onGround(all[i + 6])) continue;
+      const at = from(i, x, z); if (at.past || at.far > APART * 1.45) continue;
+      // Which side of the track this is, whichever way its line runs.
+      const dx = all[i + 3] - all[i], dz = all[i + 5] - all[i + 2], side = ((x - all[i]) * dz - (z - all[i + 2]) * dx) * (dx + dz * 1e-3);
+      if (side < 0) one = true; else other = true;
+      if (at.far < far) { far = at.far; y = at.y; k = i; }
+    }
+    if (k < 0 || (far > APART && !(one && other))) return null;
+    const up = land(x, z), deep = up - y + 0.2;
+    return deep > 0.3 ? { y: y - 0.2, deep, roofed: all[k + 6] >= ROOFED, roof: roofAt(y, up) + SLAB } : null;
+  };
   return {
-    beside, bank,
+    beside, bank, cut, cuts,
     /** The top of the banks and of the platforms that stand on the ground, or -Infinity. */
     ground(x: number, z: number) {
       let up = bank(x, z);
@@ -84,7 +104,7 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
     /** The highest bridge, or platform on a bridge, that someone at this height stands on. */
     deck(x: number, y: number, z: number) {
       let up = -Infinity;
-      for (const k of near(x, z).rails) if (all[k + 6] > 1) { const at = from(k, x, z), high = at.y + (at.far < HALF ? -0.2 : 0.1); if (at.far <= HALF + 0.4 && high <= y + 0.6 && high > up) up = high; }
+      for (const k of near(x, z).rails) if (!onGround(all[k + 6])) { const at = from(k, x, z), high = at.y + (at.far < HALF ? -0.2 : 0.1); if (at.far <= HALF + 0.4 && high <= y + 0.6 && high > up) up = high; }
       for (const s of near(x, z).stands) { const top = topOf(s, x, z); if (top !== null && top > up && top <= y + UP && !solid(x, top, z)) up = top; }
       return up;
     },
@@ -93,7 +113,7 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
       let out = false;
       // The sides of a bank can be climbed, so only its end stops people, and only right behind it.
       if (bank(p.x, p.z) > p.y + CURB) for (const k of near(p.x, p.z).rails) {
-        if (all[k + 6] > 1 || !all[k + 7]) continue;
+        if (!onGround(all[k + 6]) || !all[k + 7]) continue;
         const { far, y, past } = from(k, p.x, p.z);
         if (past || far >= REACH || y - 0.2 - Math.max(0, far - HALF) * FALL <= p.y + CURB) continue;
         for (const [flag, i, j] of [[1, k, k + 3], [2, k + 3, k]]) {
