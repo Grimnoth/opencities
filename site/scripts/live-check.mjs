@@ -18,8 +18,8 @@ export const PATHS = ["/", "/chicago", "/san-francisco", "/boston"];
 const LIMITS = { open: 90_000, draw: 180_000, still: 30_000, quiet: 120_000, blank: 30_000 };
 /** How often it looks again when no new version went live. */
 export const EVERY = 4 * 3600_000;
-/** How long it waits for the version on "release" to go live. Vercel builds it in a few minutes, or later when other builds come first. */
-export const ARRIVES = 20 * 60_000;
+/** How long it waits for the version on "release" to go live. Vercel builds it in 3 to 5 minutes, but a change to shared code makes every place again: that took 25 on December 30, 2026. Vercel stops a build after 45, so one that isn't here by then failed. The whole job may take 80. */
+export const ARRIVES = 46 * 60_000;
 /** After this many runs in a row that couldn't judge the site, the run fails, so somebody hears that nothing is watching. */
 export const UNSURE = 3;
 /** The files that a map can't do without: the places' own, wherever they are kept, and the site's code. */
@@ -256,7 +256,11 @@ async function main() {
   const out = (name, value) => process.env.GITHUB_OUTPUT && appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
   let state = {};
   if (o.state) try { state = JSON.parse(readFileSync(o.state, "utf8")); } catch { /* the first run */ }
-  if (o.wait && !await arrive(() => liveVersion(o.site), nextVersion)) say('The version on "release" isn\'t live yet, so this looks at the one that is.');
+  if (o.wait && !await arrive(() => liveVersion(o.site), nextVersion)) {
+    const late = 'The version on "release" isn\'t live yet, so this looks at the one that is.';
+    say(late);
+    if (process.env.GITHUB_ACTIONS) console.log(`::warning title=A new version didn't go live::${late} Look at Vercel's last build of the branch slim.`);
+  }
   let live = await liveVersion(o.site);
   if (o.due) {
     const yes = o.force || due(state, live);

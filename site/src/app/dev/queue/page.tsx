@@ -5,8 +5,8 @@ import { T } from "@/components/text";
 import { recorded, review } from "@/lib/decided";
 import { devMeta } from "@/lib/meta";
 
-// Every open pull request in one list: what needs a person, as cards with one button that copies the choices as JSON for the reader's own agent, what goes on by itself, and what landed in the last day.
-// Only the project's own pages link here, and search engines are asked to leave it alone. It shows only what GitHub shows anyone, and sends nothing.
+// Every open pull request in one list: what needs a person, as cards that a maintainer who signs in can answer here and everybody can copy as JSON for their own agent, what goes on by itself, and what landed in the last day.
+// Only the project's own pages link here, and search engines are asked to leave it alone. It shows only what GitHub shows anyone.
 export const generateMetadata = () => devMeta("en", "queue");
 export const dynamic = "force-dynamic";
 

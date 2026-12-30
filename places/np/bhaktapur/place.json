@@ -1,0 +1,225 @@
+{
+  "id": "np/bhaktapur",
+  "name": "Bhaktapur",
+  "region": "Bagamati Province",
+  "country": "Nepal",
+  "names": {
+    "fr": {
+      "name": "Bhatgaon",
+      "region": "Bagmati"
+    },
+    "ja": {
+      "name": "バクタプル",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "भक्तपुर",
+      "region": "बागमती प्रदेश"
+    },
+    "ru": {
+      "name": "Бхактапур",
+      "region": "Багмати-Прадеш"
+    },
+    "ar": {
+      "name": "بهاكتابور"
+    },
+    "ne": {
+      "name": "भक्तपुर",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.67111,
+    85.42617
+  ],
+  "reach": 4000,
+  "population": 81748,
+  "populationSource": "https://www.wikidata.org/wiki/Q843138",
+  "qualifies": "Bhaktapur has about 81,748 people.",
+  "osm": "node/2035862217",
+  "wikidata": "Q843138",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "private": [
+    "w214788055",
+    "w214788590",
+    "w216737932",
+    "w238547333",
+    "w238547406",
+    "w238547472",
+    "w239859568",
+    "w240117057",
+    "w277984032",
+    "w277988540",
+    "w302985285",
+    "w310341987",
+    "w322255343",
+    "w340774659",
+    "w341652312",
+    "w341801996",
+    "w341843984",
+    "w342724478",
+    "w343050735",
+    "w343737368",
+    "w838588089",
+    "w899435999",
+    "w1036214148",
+    "w1036214369",
+    "w1036215047",
+    "w1036215247",
+    "w1036215344",
+    "w1036215389",
+    "w1036215406",
+    "w1036217463",
+    "w1036217465",
+    "w1036217466",
+    "w1167936824",
+    "w1175017138",
+    "w1226920354",
+    "w1279552992",
+    "w1374035792",
+    "w1380908450",
+    "w1380908451",
+    "w1380908452",
+    "w1554688791",
+    "w238547457",
+    "w342351796",
+    "w343050399",
+    "w569601958",
+    "w576639368",
+    "w669472471",
+    "w669472472",
+    "w705789871",
+    "w899436275",
+    "w1120950487",
+    "w1138732396",
+    "w1164503375",
+    "w1165388239",
+    "w1171213943",
+    "w1286943301"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 41655,
+    "drawn": 41655,
+    "recorded": 26,
+    "floors": 527,
+    "guessed": 41102,
+    "sections": 383,
+    "bridges": 5,
+    "trees": 42368,
+    "mappedTrees": 61
+  },
+  "relief": 404,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.67141,
+      85.42937
+    ],
+    "facing": 0,
+    "distance": 300,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.6712,
+      85.42937
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w85470341",
+      "name": "Nyatapola Temple",
+      "wikidata": "Q1513892"
+    },
+    {
+      "id": "w1192827651",
+      "name": "Bhaktapur Durbar Square",
+      "wikidata": "Q4900869",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.6721,
+              85.4277
+            ],
+            [
+              27.67225,
+              85.4281
+            ]
+          ],
+          "width": 30,
+          "low": 44,
+          "high": 63
+        }
+      ]
+    },
+    {
+      "id": "n6751556585",
+      "name": "Siddha Pokhari",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67203,
+              85.4199
+            ],
+            [
+              27.67203,
+              85.4209
+            ]
+          ],
+          "width": 60,
+          "low": 40,
+          "high": 51
+        }
+      ]
+    },
+    {
+      "id": "w342122945",
+      "name": "Radhe Radhe Temple"
+    },
+    {
+      "id": "n11365112169",
+      "name": "Dattatraya Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67347,
+              85.43536
+            ],
+            [
+              27.67361,
+              85.43536
+            ]
+          ],
+          "width": 16,
+          "low": 45,
+          "high": 60
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
+import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
 import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
@@ -44,8 +45,11 @@ export async function makePlace({ id, folder, near, spans, touches, preview, sha
     files.set("scene.json", raw);
   }
   // Draw and drive on the same road in both the squares and the whole-map fallback.
+  const shared = shareDecks(id, data, flatten(place.center), spans, zeroOf(data.hills, place));
+  // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
+  const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans });
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shareDecks(id, data, flatten(place.center), spans, zeroOf(data.hills, place)) || sites || buried.length ? JSON.stringify(data) : raw;
+  const scene = shared || smoothed || sites || buried.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);

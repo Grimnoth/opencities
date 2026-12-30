@@ -1,0 +1,20 @@
+{
+  "id": "water-street-3",
+  "name": "Water Street",
+  "building": "w183489019",
+  "by": "andyszy",
+  "at": [
+    49.2845,
+    -123.109779
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/vancouver-water-street.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "Part 3 of 3 of Water Street's brick sidewalks, with their circles, curb stones, posts and chains. The look is from openly licensed photos. The size of the bricks and circles and the distances between them and between the posts are estimated. Left out: the lamps with their globes, benches, and the asphalt patches.",
+  "terrainFit": true,
+  "corners": [672,-21,-136,-95,1,83,102,-2,-57,-117,4,5,124,-5,21,-219,7,62,-233,10,11,14,-2,52,-117,4,5,-116,5,6,124,-6,20,-226,8,37,116,-5,-5,-124,7,-21,-204,3,115,95,1,-83,-110,3,31,-94,1,84,-15,3,-52,-95,2,83,-15,2,-52,-95,5,82,-15,1,-52,1246,-41,-524,-93,2,82,108,-4,-30,-215,7,61,92,-1,-83,-215,7,62,-200,6,114,-108,3,31,-337,14,41,122,-5,21,-229,9,10,7,0,26,7,-1,26,-115,5,4,-7,1,-26,14,-3,52],
+  "faces": [["#8f5a50","plain",0,1,2,0,3,1,2,1,4,1,3,5,3,6,5,6,7,5,6,8,7,6,9,8,7,8,10,9,11,8,8,12,10,8,11,12,9,13,11,11,14,12,13,15,11,11,15,14,15,16,14,16,17,14,16,18,17,18,19,17,18,20,19,20,21,19,20,22,21,23,24,25,23,26,24,23,27,26,27,28,26,28,29,26,28,30,29,28,31,30,31,32,30,31,33,34,31,35,32,31,34,35,33,36,34,33,37,36,34,38,35,34,36,38]]
+}

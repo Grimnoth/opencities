@@ -108,6 +108,12 @@
       "license": "Public domain",
       "url": "https://irma.nps.gov/DataStore/Reference/Profile/2308309",
       "used": "Positions, heights and kinds of the cherry trees in the parks"
+    },
+    {
+      "name": "USGS 3D Elevation Program",
+      "license": "Public domain",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015/ept.json",
+      "used": "Sizes and heights of the White House and the West Wing, from the laser scan of 2014"
     }
   ]
 }

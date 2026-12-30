@@ -97,6 +97,13 @@ export default function Privacy() {
               <Point icon="license"><T k="privacy.github.shown" /></Point>
             </ul>
           </Part>
+          <Part wide icon="shield" tone="gold" title="privacy.sign">
+            <ul className="grid gap-x-12 gap-y-3.5 md:grid-cols-2">
+              <Point icon="people"><T k="privacy.sign.get" /></Point>
+              <Point icon="memory"><T k="privacy.sign.cookie" /></Point>
+              <Point icon="open"><T k="privacy.sign.post" /></Point>
+            </ul>
+          </Part>
           <Part wide icon="fix" tone="green" title="privacy.fix">
             <p><T k="privacy.fix.text" links={{ a: `${REPO}/issues` }} /></p>
             <p><T k="privacy.fix.people" {...PEOPLE} /></p>

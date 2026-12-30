@@ -1,0 +1,34 @@
+{
+  "id": "w40235142",
+  "name": "Thousand Oaks Civic Arts Plaza",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 32.0,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json",
+    "https://www.openstreetmap.org/way/40235142"
+  ],
+  "notes": "Plain blocks on purpose, because the design is recent. The sculptures and wall art are left out. The outline is OpenStreetMap's, and each block's height follows the 2018 USGS laser scan. The ground drops by about 10 m from south to north, so the stage tower stands taller above the lowest plaza than the height given here. No open photo was found, so windows and all colors are estimated.",
+  "sections": [
+    {"outline":[[34.1744068,-118.8493251],[34.1743126,-118.8492552],[34.1743707,-118.8491429],[34.1741726,-118.8489933],[34.1743721,-118.8486075],[34.1746631,-118.8488273]],"top":25.16,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1746084,-118.8487693],[34.1746864,-118.8486182],[34.1747344,-118.8486545],[34.1746563,-118.8488055]],"top":30.46,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1743721,-118.8486075],[34.1744307,-118.8484942],[34.1746607,-118.848668],[34.1746022,-118.8487812]],"top":19.86,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1744307,-118.8484942],[34.1744564,-118.8484445],[34.1746864,-118.8486182],[34.1746607,-118.848668]],"top":11.36,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.174235,-118.8485039],[34.1743192,-118.8483409],[34.1744564,-118.8484445],[34.1743721,-118.8486075]],"top":22.06,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1740241,-118.8488811],[34.1742235,-118.8484953],[34.1743721,-118.8486075],[34.1741726,-118.8489933]],"top":31.96,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1740022,-118.8487083],[34.1740879,-118.8485426],[34.1741678,-118.848603],[34.1740822,-118.8487687]],"top":13.46,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1739422,-118.8487014],[34.1740945,-118.8484068],[34.1741402,-118.8484413],[34.1739879,-118.8487359]],"top":5.86,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1743268,-118.8483467],[34.1745939,-118.8478301],[34.1747249,-118.847929],[34.1744579,-118.8484456]],"top":6.06,"windows":"bands","wall":"#d6c3a5","roofColor":"#b7a58f"},
+    {"outline":[[34.1744579,-118.8484456],[34.1746735,-118.8480285],[34.1749066,-118.8482046],[34.1749077,-118.8483296],[34.1747382,-118.8486574]],"top":2.86,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"},
+    {"outline":[[34.1750971,-118.8489689],[34.1749156,-118.8490623],[34.1748392,-118.8489222],[34.1750369,-118.8488462]],"top":15.96,"windows":"bands","wall":"#d6c3a5","roofColor":"#b7a58f"},
+    {"outline":[[34.1750369,-118.8488462],[34.1748392,-118.8489222],[34.174735,-118.8487279],[34.1749327,-118.8486421]],"top":9.86,"windows":"bands","wall":"#d6c3a5","roofColor":"#b7a58f"},
+    {"outline":[[34.1749327,-118.8486421],[34.174735,-118.8487279],[34.1747135,-118.8486616],[34.1748572,-118.8485585],[34.1749426,-118.8485965]],"top":7.26,"windows":"bands","wall":"#d6c3a5","roofColor":"#b7a58f"},
+    {"outline":[[34.1753171,-118.848654],[34.1750854,-118.8488158],[34.1749848,-118.8486063],[34.1749381,-118.8486236],[34.1749336,-118.8485965],[34.1749785,-118.8485151],[34.1750593,-118.8484369],[34.1752004,-118.8483381],[34.1753396,-118.8486095]],"top":5.96,"windows":"bands","wall":"#d6c3a5","roofColor":"#b7a58f"},
+    {"outline":[[34.1753962,-118.8486345],[34.1753297,-118.8486758],[34.1752929,-118.848615],[34.1753657,-118.8485856]],"top":9.26,"windows":"none","wall":"#c9ab86","roofColor":"#b7a58f"}
+  ]
+}

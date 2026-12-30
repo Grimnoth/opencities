@@ -199,7 +199,8 @@
       "license": "Public domain",
       "url": "https://www.usgs.gov/3d-elevation-program",
       "used": "Building heights and ground heights from the 2024 laser scan"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/miami-beach-lincoln-road.mjs","used":"Paving of Lincoln Road"}
   ],
   "measured": "2026-12-27",
   "heights": "Measured by the 2024 laser scan where possible, otherwise from OpenStreetMap or estimated",

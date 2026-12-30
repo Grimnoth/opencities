@@ -4,12 +4,12 @@ import type { Scenery } from "./scenery.ts";
 import type { Model } from "./models.ts";
 import type { TilePalette } from "./house-roofs.ts";
 import type { Part } from "./parts.ts";
-import { pitched } from "./parts.ts";
+import { hutsIn, roofed } from "./huts.ts";
 import { tileOf } from "./grid.ts";
 import { type Heavy, lighten } from "./heavy.ts";
 
 /** What one square of the map holds. A building's number decides its colors and windows, so it stays the same whichever square it is in. */
-export type Rows = { b: [number: number, id: string | 0, height: number, ...ring: number[]][]; p: Part[]; /** Buildings that were given a pitched roof. */ t: Part[]; /** Light landmarks, each with its place in the whole list. */ m?: [number: number, model: Model][]; /** Contributed buildings that are here in their simple version. All of their detail is in a file of its own. */ x?: Heavy[]; /** Its smallest pieces are in a file of their own, `<key>-small`, which loads after the first view. */ s?: true; /** How much is known about each building, where that is more than nothing. */ k?: Record<string, number> };
+export type Rows = { b: [number: number, id: string | 0, height: number, ...ring: number[]][]; p: Part[]; /** Buildings that were given a pitched roof, and lone huts with plain walls. */ t: Part[]; /** Light landmarks, each with its place in the whole list. */ m?: [number: number, model: Model][]; /** Contributed buildings that are here in their simple version. All of their detail is in a file of its own. */ x?: Heavy[]; /** Its smallest pieces are in a file of their own, `<key>-small`, which loads after the first view. */ s?: true; /** How much is known about each building, where that is more than nothing. */ k?: Record<string, number> };
 /** Where a square is: its name, which is its tile on the web map grid as `zoom_x_y`, then west, south, east and north in half meters, then how high it reaches in meters. `d` and `o` list its raised roads and their posts. */
 export type Spot = { key: string; box: [number, number, number, number]; high: number; d?: number[]; o?: number[]; integrity?: string; bytes?: number; /** `<key>-packed.json` holds the same square in a smaller file. See pack.ts. */ packed?: true };
 export type Squares = { /** Changes whenever the map does, so an old and a new file are never mixed. */ made: string; spots: Spot[]; /** `base-packed.json` holds the same map in a smaller file. See pack.ts. */ packed?: boolean; stream?: boolean; scenery?: Scenery; baseIntegrity?: string; sceneIntegrity?: string };
@@ -32,7 +32,7 @@ export function numbersOf(count: number, gone: number[] = []) {
 export function cut(data: SceneData, center: [lat: number, lon: number], tiles?: TilePalette, known: (id: string | 0) => number = () => 0, stream = false): { base: SceneData; spots: Spot[]; rows: Map<string, Rows>; /** The detailed buildings, by map id. */ details: Map<string, Part[]> } {
   const light = lighten(data.parts ?? []);
   // Numbered before any get a pitched roof, because `gone` counts them all.
-  const all = numbersOf(data.buildings.length, data.gone), { flat, tiled, numbers } = tiles ? pitched(data.buildings, tiles, all) : { flat: data.buildings, tiled: [] as Part[], numbers: all };
+  const { flat, tiled, numbers } = roofed(data.buildings, tiles, numbersOf(data.buildings.length, data.gone), hutsIn(data, known));
   type Thing = { /** Its tile at the narrowest zoom. */ x: number; y: number; size: number; box: [number, number, number, number]; high: number; put: (rows: Rows, spot: Spot) => void };
   const things: Thing[] = [], finest = stream ? STREAM_NARROWEST : NARROWEST, wide = 111320 * 2 * Math.cos((center[0] * Math.PI) / 180);
   const add = (list: number[], step: number, high: number, size: number, put: Thing["put"]) => {

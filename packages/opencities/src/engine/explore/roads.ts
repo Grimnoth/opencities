@@ -23,7 +23,9 @@ export function onMedian(net: Roads, x: number, z: number) {
 }
 /** Where a road meets another: how far along, how wide the other is, and which of the two gets the green light first. */
 export type Crossing = { at: number; half: number; first: boolean };
-const CELL = 40, MOTORWAY = 16;
+const CELL = 40;
+/** Only freeways and their ramps are this wide. */
+export const MOTORWAY = 16;
 
 /** Finds the streets near a spot quickly. */
 export function roadsOf(roads: [width: number, ...line: number[]][]) {

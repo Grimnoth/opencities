@@ -45,11 +45,16 @@ export const finerIn = (center) => cityAt(center)?.finer ?? null;
 /** Whether tall trees lean over this city's homes, and its scan doesn't tell them from roofs. */
 export const isWooded = (center) => Boolean(cityAt(center)?.wooded);
 
+/** Buildings that a scan only sees as branches, by map id, where the map's own height is better. Only `npm run measure` uses it. */
+export const underTreesIn = (center) => new Set(cityAt(center)?.underTrees);
+
 /** How many of the trees at a spot are palms, from 0 to 1, for trees whose species nobody recorded. */
 export const palmsIn = (center) => cityAt(center)?.palms ?? null;
 
 /** The streets whose shops stand back under the floors above them. */
 export const arcadesIn = (center) => cityAt(center)?.arcades ?? [];
+/** Squares whose 3D model has its own benches and bins, as outlines of [latitude, longitude], so roaming doesn't add them again. */
+export const furnishedIn = (center) => cityAt(center)?.furnished ?? [];
 /** A city's own list of its litter bins, in place of the map's. */
 export const binsIn = (center) => cityAt(center)?.bins ?? null;
 

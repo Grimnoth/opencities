@@ -1,0 +1,145 @@
+{
+  "id": "np/dolakha",
+  "name": "Dolakha",
+  "region": "Bagamati Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ドラカ",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "दोलखा जिल्ला",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "दोलखा जिल्ला",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.67,
+    86.06
+  ],
+  "reach": 5000,
+  "population": 186557,
+  "populationSource": "https://www.openstreetmap.org/relation/4589411",
+  "qualifies": "Dolakha has about 186,557 people.",
+  "osm": "relation/4589411",
+  "wikidata": "Q28621",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 15338,
+    "drawn": 15338,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 15335,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 44497,
+    "mappedTrees": 2
+  },
+  "relief": 1615,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      27.67789,
+      86.07633
+    ],
+    "facing": 45,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.67765,
+      86.0762
+    ],
+    "facing": 25
+  },
+  "landmarks": [
+    {
+      "id": "n2901364741",
+      "name": "Bhimsen Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67782,
+              86.07633
+            ],
+            [
+              27.67796,
+              86.07633
+            ]
+          ],
+          "width": 16,
+          "low": 858,
+          "high": 879
+        }
+      ]
+    },
+    {
+      "id": "n2901365407",
+      "name": "Tripura Sundari Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.67799,
+              86.07828
+            ],
+            [
+              27.67813,
+              86.07828
+            ]
+          ],
+          "width": 14,
+          "low": 823,
+          "high": 837
+        }
+      ]
+    },
+    {
+      "id": "w343114678",
+      "name": "Kalinag Temple"
+    },
+    {
+      "id": "w203557310",
+      "name": "District Court"
+    },
+    {
+      "id": "w286867321",
+      "name": "KYC Community Building"
+    }
+  ],
+  "private": [
+    "w341823158",
+    "w342450042",
+    "w409727488",
+    "w910337796",
+    "w910771030",
+    "w1010267297",
+    "w1228442697"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

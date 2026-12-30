@@ -1,0 +1,180 @@
+{
+  "id": "us/thousand-oaks",
+  "name": "Thousand Oaks",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Thousand Oaks",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Thousand Oaks",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Thousand Oaks",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "Thousand Oaks",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Thousand Oaks",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Thousand Oaks",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Thousand Oaks",
+      "region": "California"
+    },
+    "ko": {
+      "name": "사우전드오크스",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Thousand Oaks",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Thousand Oaks",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Thousand Oaks",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "Thousand Oaks",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Thousand Oaks",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "Thousand Oaks",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Thousand Oaks",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Thousand Oaks",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Thousand Oaks",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Thousand Oaks",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "Thousand Oaks",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.18,
+    -118.862
+  ],
+  "reach": 6000,
+  "population": 124207,
+  "populationSource": "https://www.openstreetmap.org/relation/112603",
+  "qualifies": "Thousand Oaks has about 124,207 people.",
+  "osm": "relation/112603",
+  "wikidata": "Q208447",
+  "style": "thousand-oaks",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 21196,
+    "drawn": 36266,
+    "recorded": 16384,
+    "floors": 277,
+    "guessed": 19605,
+    "sections": 276,
+    "bridges": 229,
+    "trees": 86355,
+    "mappedTrees": 1134,
+    "canopy": 46642,
+    "measured": 35171,
+    "notMeasured": 1095
+  },
+  "relief": 462,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      34.1746,
+      -118.8486
+    ],
+    "facing": 190,
+    "distance": 800,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w40235142","name":"Thousand Oaks Civic Arts Plaza"},
+    {"id":"w101676322","name":"Stagecoach Inn Museum","wikidata":"Q7596851","names":{"fr":"Stagecoach Inn"}},
+    {"id":"r18617808","name":"Chumash Indian Museum"},
+    {"id":"w461410577","name":"Samuelson Chapel"},
+    {"id":"w28913899","name":"Grant R. Brimhall Library","wikidata":"Q5596411","names":{}}
+  ],
+  "private": ["w1340673835", "w1362762211", "w621329211"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the laser scans of 2018 and 2023"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the laser scans of 2018 and 2023 where possible, otherwise from OpenStreetMap or estimated",
+  "walk": {
+    "at": [
+      34.17565,
+      -118.84835
+    ],
+    "facing": 190
+  }
+}

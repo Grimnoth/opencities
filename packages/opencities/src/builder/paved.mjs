@@ -1,7 +1,7 @@
 // Walking streets and squares that the map says are paved with stones, for a city that draws only those.
 
 /** Small stones laid in rows, and larger slabs or bricks. Asphalt, concrete and a surface that the map doesn't give are neither. */
-const SETTS = /^(sett|cobblestone|unhewn_cobblestone)([:;]|$)/, SLABS = /^(paving_stones|bricks?)([:;]|$)/;
+export const SETTS = /^(sett|cobblestone|unhewn_cobblestone)([:;]|$)/, SLABS = /^(paving_stones|bricks?)([:;]|$)/;
 
 /** What the map says a walking street or square is paved with: `setts`, `slabs` or nothing. */
 export const pavingOf = (tags) => (tags?.highway !== "pedestrian" ? null : SETTS.test(tags.surface ?? "") ? "setts" : SLABS.test(tags.surface ?? "") ? "slabs" : null);

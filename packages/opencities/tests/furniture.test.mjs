@@ -52,6 +52,15 @@ test("keep outdoor public furniture at street level, including a covered seat", 
   assert.deepEqual(file.spots.planter, [["n6", 0, 0], ["n7", 0, 0]]);
 });
 
+test("a square whose model has its own benches gets no second set", () => {
+  const valdivia = { center: [-39.813994, -73.245798], reach: 3000 };
+  const at = (id, lat, lon, tags) => ({ ...node(id, tags), lat, lon });
+  const list = [at(1, -39.8141, -73.2458), at(2, -39.8155, -73.2458), at(3, -39.8142, -73.2459, { amenity: "waste_basket" })];
+  const { file } = furnitureFrom(list, valdivia);
+  assert.deepEqual(file.spots.bench.map(([id]) => id), ["n2"]);
+  assert.deepEqual(file.spots.bin, []);
+});
+
 test("a pillar is visible even in Paris. Filling in and assuming an untyped hydrant stands up take different shares", () => {
   function hydrants(pillars, others) {
     const tags = (type) => ({ emergency: "fire_hydrant", "fire_hydrant:type": type });

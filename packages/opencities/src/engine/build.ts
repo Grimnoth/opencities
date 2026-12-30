@@ -13,6 +13,8 @@ import { buildDetail, type Extras } from "./detail.ts";
 import { buildingSurfaces } from "./surfaces.ts";
 import type { Piece } from "./explore/roofs.ts";
 import { numbersOf, type Rows, type Spot } from "./squares.ts";
+import { furnishRoofs, holds, plantOf } from "./rooftops.ts";
+import { roofTones } from "./styles.ts";
 import { type Model, modelGeometry } from "./models.ts";
 import { type Beam3, landmarkGeometry, type Taper } from "./landmarks.ts";
 import { buildFalls, type Fall } from "./falls.ts";
@@ -90,11 +92,6 @@ const fieldOf = (ring: THREE.Vector2[]) => {
   return ring.map((p) => p.clone().lerp(middle, 0.4));
 };
 
-const holds = (ring: THREE.Vector2[], x: number, y: number) => {
-  let inside = false;
-  for(let i=0;i<ring.length;i++){ const a=ring[i], b = ring[(i + 1) % ring.length]; if (a.y > y !== b.y > y && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) inside = !inside; }
-  return inside;
-};
 /** Small rooftop units are drawn only this close to the center, in meters. */
 const UNITS_WITHIN = 1600;
 
@@ -152,25 +149,9 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
     // Lift housings and air handlers, sized to the roof and kept inside its edge.
     const area = Math.abs(THREE.ShapeUtils.area(ring));
     if (h <= 7 || area < 260 || index >= (data.joinedFrom ?? Infinity)) return;
-    let along = new THREE.Vector2(1,0), longest=0, left=Infinity,low=Infinity,right=-Infinity,top=-Infinity,sx=0,sy=0;
-    for(let i=0;i<ring.length;i++){
-      const p=ring[i],q=ring[(i+1)%ring.length], dx=q.x-p.x,dy=q.y-p.y,len=Math.sqrt(dx*dx+dy*dy);
-      if(len>longest){longest=len;along.set(dx,dy).normalize()}
-      left=Math.min(left,p.x);right=Math.max(right,p.x);low=Math.min(low,p.y);top=Math.max(top,p.y);sx+=p.x;sy+=p.y;
-    }
-    const wide=right-left,deep=top-low;
-    const fits = (x: number, y: number, a: number, b: number) => [[-1, -1], [1, -1], [1, 1], [-1, 1], [0, 0], [0, 1], [0, -1], [1, 0], [-1, 0]].every(([i, j]) => holds(ring, x + (along.x * i * a - along.y * j * b) / 2, y + (along.y * i * a + along.x * j * b) / 2));
-    const plant = [s, k, FACADE.plant, h] as const;
-    const size = Math.sqrt(area), cx = sx / ring.length, cy = sy / ring.length;
-    const main = [Math.min(34, size * (0.34 + 0.2 * rollOf(index, 2))), Math.min(20, size * (0.2 + 0.14 * rollOf(index, 3)))];
-    const housed = fits(cx, cy, main[0] + 3, main[1] + 3);
-    if (housed) box(cx, cy, along, main[0], main[1], deck, h > 60 ? 5.5 : 3.6, plant);
-    if (!localRoofs && Math.hypot(cx, cy) > UNITS_WITHIN) return;
-    const units = Math.min(9, Math.round(area / 260));
-    for (let i = 0; i < units; i++) {
-      const x = left + wide * rollOf(index, 10 + i), y = low + deep * rollOf(index, 30 + i), a = 2.4 + 3 * rollOf(index, 50 + i), b = 2 + 1.6 * rollOf(index, 70 + i);
-      if (fits(x, y, a + 2.4, b + 2.4) && !(housed && Math.hypot(x - cx, y - cy) < (main[0] + a) / 2 + 1)) box(x, y, along, a, b, deck, 1.3 + rollOf(index, 90 + i), plant);
-    }
+    const middle = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length), plant = [s, k, FACADE.plant, h] as const;
+    const { along, boxes } = plantOf(index, ring, area, h, localRoofs || middle.length() <= UNITS_WITHIN);
+    for (const [x, y, long, wide, high] of boxes) box(x, y, along, long, wide, deck, high, plant);
   });
   // Stands: an outside wall, then seating that slopes down to the field.
   for (const [tall, ...flat] of data.stadiums.filter(isBowl)) {
@@ -379,7 +360,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const colors = (list: string[]) => ({ value: list.map((c) => new THREE.Color(c)) });
   // A place may supply its own palette without changing the architectural style.
   const district = ["new-york", "washington", "paris", "london"].indexOf(extras.style ?? "");
-  const hoursHere = { value: 0 }, lit = { ...light.uniforms, uHours: hoursHere, uFar, uSnow: snow, uStorm: storm, uTone: tones, uHelp: helping, uFront: frontOf(look), uDistrict: { value: district }, uWalls: colors(look.walls), uRoofs: colors(look.roofs) };
+  const hoursHere = { value: 0 }, lit = { ...light.uniforms, uHours: hoursHere, uFar, uSnow: snow, uStorm: storm, uTone: tones, uHelp: helping, uFront: frontOf(look), uDistrict: { value: district }, uWalls: colors(look.walls), uRoofs: colors(roofTones(look.roofs)) };
   const surfaces = buildingSurfaces();
   type Defines = { PAINT?: number; MODEL?: number; SURFACES?: number };
   // Decks and landmarks share the building programs but not the surface texture.
@@ -842,7 +823,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     district,
 
     dress(roofTiles:{box:Spot["box"],rows:Rows}[],x:number,z:number,distance:number,revision:number,walking:boolean){
-      if(closed||district<0)return
+      if(closed)return
       if(distance>800){
         pendingRoof=undefined;
         lastX=lastZ=Infinity
@@ -1076,6 +1057,11 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
 }
 // Local camera study. Decorative pieces do not become walking surfaces.
 function* dressRoofs(rows: Rows[], ground:Ground, x:number,z:number, district:number, look:Look, walking:boolean) {
+ const mesh=cornersOf({position:3,normal:3,aWall:2,aBuild:4,aPaint:3})
+ const dressed=district>=0 && (yield* dressDistrict(mesh,rows,ground,x,z,district,look,walking))
+ return (yield* furnishRoofs(mesh,rows,ground,x,z,look)) || dressed ? mesh.done() : null
+}
+function* dressDistrict(mesh:ReturnType<typeof cornersOf>, rows: Rows[], ground:Ground, x:number,z:number, district:number, look:Look, walking:boolean) {
  const near:{p:Part,d:number,all:Part[]}[]=[]
  for(const row of rows){
    yield;
@@ -1096,8 +1082,7 @@ function* dressRoofs(rows: Rows[], ground:Ground, x:number,z:number, district:nu
    }
  }
  near.sort((a,b)=>a.d-b.d)
- if(!near.length)return null
- const mesh=cornersOf({position:3,normal:3,aWall:2,aBuild:4,aPaint:3})
+ if(!near.length)return false
  const lead=[.13,.17,.22], rim=[.56,.59,.60],glass=[.095,.19,.26],stone=[.54,.48,.39]
  let budget=1180
  for(const {p,all} of near.slice(0,65)){
@@ -1295,5 +1280,5 @@ function* dressRoofs(rows: Rows[], ground:Ground, x:number,z:number, district:nu
      }
    }
  }
- return budget===1180?null:mesh.done()
+ return budget<1180
 }

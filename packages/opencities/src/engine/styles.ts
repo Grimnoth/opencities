@@ -55,5 +55,27 @@ export const STYLES: Record<string, Look> = {
   park: { walls: ["#8a6b50", "#7a5f49", "#a08a70", "#93765a", "#b3a48e", "#6d5a48"], roofs: ["#6b6d70", "#5c6b58", "#7a6a5a"], ground: "#a39f92", road: "#77756f", green: "#6d7f4d", tiles: ["#5c6b58", "#6b5d50", "#565b5e"], wild: "#6d7857", conifers: true, country: true },
 };
 
-/** How a place looks: its own colors, or the shared style it names. */
-export const lookOf = ({ look, style }: { look?: Look; style: string }): Look => look ?? STYLES[style] ?? STYLES.city;
+/** The usual roofs of a country, on top of the shared style that a place names. A place's own `style.json` always wins, and so does the color someone recorded for a building. `roofs` are flat roofs, `tiles` are pitched ones, `pitched` is how many low houses have one, and `tanks` are the water tanks on flat roofs.
+ * Add a country only where one answer fits nearly all of it: French roofs are slate in the north and clay in the south, so there each place says it. */
+export const COUNTRY_ROOFS: Record<string, Pick<Look, "roofs" | "tiles" | "pitched" | "tanks">> = {
+  // Green urethane that keeps the rain out, the usual paint on flat roofs since the 1970s, with an occasional gray one. Yellow and blue water tanks were on nearly every house, and Seoul has them taken away. https://news.seoul.go.kr/env/archives/31860 Few houses have pitched roofs: gray cement tile, blue or brown sheet metal. https://www.wikitree.co.kr/articles/1138944
+  kr: { roofs: ["#53806a", "#65907a", "#456f5a", "#76988a", "#5a7f68", "#a5a59f"], tiles: ["#5b5f62", "#6b6f70", "#5b7890", "#7d5a4e"], pitched: 0.2, tanks: { colors: ["#c9a93f", "#4b7fa3"], share: 0.15 } },
+  // Mostly black water tanks line the roofs. https://expansion.mx/expansion/2011/09/14/rotoplas-inund-las-azoteas Flat concrete under a red or white acrylic coat, or bare. https://www.posta.com.mx/share/impermeabilizante-rojo-o-blanco-cual-es-mejor-segun-la-ia/vl2042555
+  mx: { roofs: ["#97655a", "#c9c6be", "#9b9994", "#a27a6c", "#d6d3cb", "#a89f95"], tanks: { colors: ["#2c2d2e", "#2c2d2e", "#b9a78c"], share: 0.7 } },
+  // Water tanks for outdoors are black. https://kathmandupost.com/money/2026/07/02/nepal-updates-water-tank-standards-to-keep-up-with-new-manufacturing-technology Half sheet metal and half flat concrete in Itahari's census. https://www.nepalarchives.com/?p=6562
+  np: { roofs: ["#a9a59c", "#928e87", "#bcb7ad"], tiles: ["#9aa0a1", "#8a8f90", "#6d8799", "#8a6052", "#6f8a78"], pitched: 0.5, tanks: { colors: ["#2c2d2e"], share: 0.5 } },
+};
+
+type Styled = { look?: Look; style: string; id?: string };
+const sharedStyle = (style: string) => STYLES[style] ?? STYLES.city;
+/** The look that belongs to this place alone: its own colors, or a shared style under its country's usual roofs. The first part of a place's id is its country. Without either, it looks just like its shared style. */
+export const ownLook = ({ look, style, id }: Styled): Look | undefined => {
+  const shared = sharedStyle(style), local = shared.country ? undefined : COUNTRY_ROOFS[id?.split("/")[0] ?? ""];
+  // A country without `tiles` here has only flat roofs.
+  const { tiles, clay, ...rest } = shared;
+  return look ?? (local && { ...rest, ...local });
+};
+/** How a place looks. */
+export const lookOf = (place: Styled): Look => ownLook(place) ?? sharedStyle(place.style);
+/** The six shades that the shader picks from, whatever the length of the list, each as often as in the list. */
+export const roofTones = (roofs: string[]) => Array.from({ length: 6 }, (_, i) => roofs[Math.floor((i * roofs.length) / 6)]);

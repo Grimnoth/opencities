@@ -9,7 +9,7 @@ import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { ask, CHECKS, ownReview, ownRuns } from "./auto-merge.mjs";
 import { closed } from "./buildings-lane.mjs";
-import { UNSURE } from "./claude-review.mjs";
+import { UNSURE } from "./clearing.mjs";
 import { privateIn } from "./findings.mjs";
 import { REPO } from "./pull-request.mjs";
 

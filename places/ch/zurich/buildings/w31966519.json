@@ -1,0 +1,308 @@
+{
+  "id": "w31966519",
+  "name": "Zurich Opera House",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 33,
+      "source": "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster",
+    "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+    "https://commons.wikimedia.org/wiki/File:CH_Z%C3%BCrich,_Opernhaus_001.jpg"
+  ],
+  "notes": "The plan, the heights and the roofs were read from swisstopo's laser scan and aerial photo. The height is the highest point of the roof over the stage in the scan. Wall colors are estimated from a photo. The columns and the statues on the roof are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          47.3646337,
+          8.5468168
+        ],
+        [
+          47.3647741,
+          8.5472315
+        ],
+        [
+          47.365026,
+          8.5470467
+        ],
+        [
+          47.3648856,
+          8.546632
+        ]
+      ],
+      "top": 17,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.3649037,
+          8.5466853
+        ],
+        [
+          47.365008,
+          8.5469934
+        ],
+        [
+          47.3651585,
+          8.546883
+        ],
+        [
+          47.3650542,
+          8.5465749
+        ]
+      ],
+      "top": 16,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.3648864,
+          8.5466344
+        ],
+        [
+          47.3649037,
+          8.5466853
+        ],
+        [
+          47.3650542,
+          8.5465749
+        ],
+        [
+          47.365037,
+          8.546524
+        ]
+      ],
+      "top": 12.5,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.365008,
+          8.5469934
+        ],
+        [
+          47.3650252,
+          8.5470443
+        ],
+        [
+          47.3651758,
+          8.5469339
+        ],
+        [
+          47.3651585,
+          8.546883
+        ]
+      ],
+      "top": 12.5,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.365037,
+          8.546524
+        ],
+        [
+          47.3651766,
+          8.5469363
+        ],
+        [
+          47.365237,
+          8.546892
+        ],
+        [
+          47.3650973,
+          8.5464797
+        ]
+      ],
+      "top": 17,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.3651206,
+          8.5465484
+        ],
+        [
+          47.3652141,
+          8.5468245
+        ],
+        [
+          47.3652624,
+          8.546789
+        ],
+        [
+          47.3651689,
+          8.546513
+        ]
+      ],
+      "top": 17.4,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.365189,
+          8.5465722
+        ],
+        [
+          47.3652411,
+          8.5467262
+        ],
+        [
+          47.3652733,
+          8.5467026
+        ],
+        [
+          47.3652212,
+          8.5465486
+        ]
+      ],
+      "top": 7.6,
+      "wall": "#d8ccb2",
+      "windows": "glass",
+      "roofColor": "#a59c8d",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          47.365092,
+          8.5469327
+        ],
+        [
+          47.3651217,
+          8.5468021
+        ],
+        [
+          47.36508,
+          8.5466787
+        ],
+        [
+          47.3649912,
+          8.546635
+        ],
+        [
+          47.3649074,
+          8.5466964
+        ],
+        [
+          47.3648777,
+          8.5468271
+        ],
+        [
+          47.3649194,
+          8.5469504
+        ],
+        [
+          47.3650082,
+          8.5469942
+        ]
+      ],
+      "base": 16,
+      "top": 21.6,
+      "wall": "#d8ccb2",
+      "windows": "none",
+      "roofColor": "#6d6762",
+      "roof": "pointed",
+      "roofHeight": 5.3
+    },
+    {
+      "outline": [
+        [
+          47.3650099,
+          8.5468276
+        ],
+        [
+          47.3650132,
+          8.5468132
+        ],
+        [
+          47.3650086,
+          8.5467996
+        ],
+        [
+          47.3649988,
+          8.5467948
+        ],
+        [
+          47.3649895,
+          8.5468016
+        ],
+        [
+          47.3649862,
+          8.546816
+        ],
+        [
+          47.3649908,
+          8.5468296
+        ],
+        [
+          47.3650006,
+          8.5468344
+        ]
+      ],
+      "base": 20.5,
+      "top": 24.3,
+      "wall": "#d8ccb2",
+      "windows": "none",
+      "roofColor": "#8b9291",
+      "roof": "pointed",
+      "roofHeight": 1
+    },
+    {
+      "outline": [
+        [
+          47.3647145,
+          8.5468419
+        ],
+        [
+          47.3648108,
+          8.5471262
+        ],
+        [
+          47.3649581,
+          8.5470182
+        ],
+        [
+          47.3648618,
+          8.5467338
+        ]
+      ],
+      "base": 17,
+      "top": 33,
+      "wall": "#d8ccb2",
+      "windows": "separate",
+      "roofColor": "#565a60",
+      "roof": "dome",
+      "roofHeight": 8.4
+    }
+  ]
+}

@@ -26,7 +26,9 @@ import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
 import { DUTCH_PHOTO } from "./netherlands.mjs";
 import { PRAGUE_PHOTO } from "./prague.mjs";
 import { VIENNA_PHOTO } from "./austria.mjs";
+import { PHOTO as SWISS_PHOTO, swissPhotos } from "./switzerland.mjs";
 import { HESSEN_PHOTO } from "./hessen.mjs";
+import { FRANKFURT_PHOTO } from "./frankfurt.mjs";
 import { HOLSTEIN_PHOTO } from "./schleswigholstein.mjs";
 import { TURKU_PHOTO } from "./turku.mjs";
 import { YOKOHAMA, YOKOHAMA_PHOTO, yokohamaPhoto } from "./yokohama.mjs";
@@ -248,6 +250,7 @@ export const PHOTOS = {
   // Only around Cologne, whose own photos were taken in summer.
   cologne: COLOGNE_PHOTO,
   // Only around Herborn and Dillenburg. It comes before North Rhine-Westphalia, because that state's box reaches across the border.
+  frankfurt: FRANKFURT_PHOTO,
   hessen: HESSEN_PHOTO,
   // North Rhine-Westphalia. Its server refuses connections from many data centers, so read the photos from a computer at home. The widest one gets more pixels, because villages and castles lie far from the middle of a country town.
   nrw: {
@@ -277,6 +280,12 @@ export const PHOTOS = {
   berlin: BERLIN_PHOTO,
   // Only Vienna's own.
   at: VIENNA_PHOTO,
+  // Only around Zurich so far. The survey shares its photos for the whole country, but each region was flown in another month, and the ones of May 2022 have leaves here. May 30, 2025 had no clouds over the hills around it.
+  ch: {
+    area: [47.3, 8.43, 47.45, 8.65],
+    read: swissPhotos(satellite(["S2B_MSIL2A_20250530T101559_R065_T32TMT_20250530T130924"], { range: "1000,5000", gamma: 1.6 }), { before: 2022 }),
+    source: { ...SWISS_PHOTO, name: `${SWISS_PHOTO.name}. Beyond the map, contains modified Copernicus Sentinel data 2025`, license: `${SWISS_PHOTO.license}; Copernicus Sentinel data terms (free, full and open)` },
+  },
   // Only Prague's own.
   cz: PRAGUE_PHOTO,
   // Only around Wedel, near Hamburg.

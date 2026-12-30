@@ -4,8 +4,9 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { createServer } from "node:net";
 import { totalmem } from "node:os";
 import { join } from "node:path";
+import { REPO } from "./clearing.mjs";
 
-export const REPO = "william-wei-zhu/opencities";
+export { REPO };
 const json = (f) => JSON.parse(readFileSync(f, "utf8")), wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** What `npm run review` left in `folder` for `npm run finish`, or `why` there is nothing for commit `sha`. A merge takes only a review whose checks all passed, in passed.json.

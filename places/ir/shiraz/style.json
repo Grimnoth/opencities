@@ -1,0 +1,11 @@
+{
+  "about": "Warm Shiraz baked buff brick, cream travertine and lime plaster under flat dusty-sand roofs, set against dry Zagros foothills with cypress and citrus garden greens.",
+  "walls": ["#d9c6a5", "#cbb18a", "#e4d9c4", "#bda07a", "#d3bc98", "#e8dfd0"],
+  "roofs": ["#cbbda7", "#b9aa95", "#d8cebc"],
+  "ground": "#b9a98e",
+  "road": "#6a6662",
+  "green": "#527442",
+  "wild": "#9a8f72",
+  "glass": 0.16,
+  "clear": 30000
+}

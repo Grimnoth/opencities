@@ -150,7 +150,7 @@ declare const cities: {
     'cape-town': string[];
 };
 type LocalStyle = keyof typeof cities;
-export type StyleId = LocalStyle | 'generic' | 'new-york-historic';
+export type StyleId = LocalStyle | 'generic' | 'presidio' | 'seattle-olmsted' | 'new-york-historic' | 'new-york-downtown' | 'portland-historic' | 'portland-chinatown';
 export type Location = {
     city?: string;
     country?: string;

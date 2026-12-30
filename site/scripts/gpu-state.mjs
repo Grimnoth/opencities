@@ -5,7 +5,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 const STATS = "/sys/devices/platform/soc/206400000.gpu/agx_stats";
 const EVERY = 1000, ENOUGH = 6;
 
-/** Reads "util1 99" and "pstate 3". Throws unless each is there exactly once. */
+/** Reads lines such as "util1 99". Throws unless each is there exactly once. `busy` and `jobs` are running totals. */
 export function parseStats(text) {
   const read = (name) => {
     const found = [...text.matchAll(new RegExp(`^[ \\t]*${name}[ \\t]+(\\d+)[ \\t]*$`, "gm"))];
@@ -14,12 +14,17 @@ export function parseStats(text) {
   };
   const util = read("util1"), pstate = read("pstate");
   if (util > 100) throw Error(`Impossible util1 in agx_stats: ${util}`);
-  return { util, pstate };
+  return { util, pstate, busy: read("busy_ns"), jobs: read("jobs") };
 }
 
-/** Return early on a sustained low state. The caller closes the whole browser before another attempt. */
+/**
+ * Return early on a sustained low state. The caller closes the whole browser before another attempt.
+ * At rest agx_stats keeps its last values, which can look busy and low, so a sample counts only if the chip worked since the one before.
+ * A discarded visit logs its samples, so a low state can be told from a false alarm.
+ */
 export async function watchGpu(visit, { read = () => readFileSync(STATS, "utf8"), now = () => performance.now() } = {}) {
-  let low = 0, last = now(), problem;
+  const began = now(), samples = [];
+  let low = 0, last = began, before, problem;
   const stop = Promise.withResolvers();
   const onTime = () => {
     const at = now();
@@ -29,8 +34,10 @@ export async function watchGpu(visit, { read = () => readFileSync(STATS, "utf8")
   const sample = () => {
     onTime();
     try {
-      const { util, pstate } = parseStats(read());
-      if (util >= 95 && pstate <= 3 && ++low === ENOUGH) stop.resolve({ lowState: true });
+      const is = parseStats(read()), busy = before ? is.busy - before.busy : 0, jobs = before ? is.jobs - before.jobs : 0;
+      before = is;
+      samples.push([Math.round(last - began), is.util, is.pstate, Math.round(busy / 1e6), jobs].join(" "));
+      if ((busy > 0 || jobs > 0) && is.util >= 95 && is.pstate <= 3 && ++low === ENOUGH) stop.resolve({ lowState: true });
     } catch (e) { problem ??= e; }
     if (problem) stop.resolve();
   };
@@ -40,6 +47,7 @@ export async function watchGpu(visit, { read = () => readFileSync(STATS, "utf8")
   try { result = await Promise.race([stop.promise, visit()]); } finally { clearInterval(timer); }
   onTime();
   if (problem) throw Error("Incomplete GPU sampling", { cause: problem });
+  if (low >= ENOUGH) console.error("GPU samples (ms, util1, pstate, new busy ms, new jobs):", samples.join(", "));
   return { ...result, lowState: low >= ENOUGH };
 }
 

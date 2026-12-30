@@ -96,6 +96,7 @@
       "license": "Open Government License – British Columbia",
       "url": "https://pub.data.gov.bc.ca/license/OGL-vbc2.0.pdf",
       "used": "Contains information licensed under the Open Government License – British Columbia. Terrain, bridge profiles and roof estimates from the 2025 LidarBC grids at https://lidar.gov.bc.ca/."
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/vancouver-water-street.mjs","used":"Brick sidewalks, posts and chains of Water Street, and the brick of Maple Tree Square"}
   ]
 }

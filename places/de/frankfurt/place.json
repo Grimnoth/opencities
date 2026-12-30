@@ -1,0 +1,212 @@
+{
+  "id": "de/frankfurt",
+  "name": "Frankfurt",
+  "region": "Hesse",
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "美因河畔法兰克福",
+      "region": "黑森州"
+    },
+    "es": {
+      "name": "Fráncfort del Meno",
+      "region": "Hesse"
+    },
+    "fr": {
+      "name": "Francfort-sur-le-Main",
+      "region": "Hesse"
+    },
+    "ja": {
+      "name": "フランクフルト・アム・マイン",
+      "region": "Hessen"
+    },
+    "de": {
+      "name": "Frankfurt am Main",
+      "region": "Hessen"
+    },
+    "pt": {
+      "name": "Frankfurt sobre o Meno",
+      "region": "Hesse"
+    },
+    "it": {
+      "name": "Francoforte sul Meno",
+      "region": "Assia"
+    },
+    "ko": {
+      "name": "프랑크푸르트암마인",
+      "region": "헤센"
+    },
+    "hi": {
+      "name": "फ्रैंकफर्ट ऐम माइन",
+      "region": "Hessen"
+    },
+    "pl": {
+      "name": "Frankfurt nad Menem",
+      "region": "Hesja"
+    },
+    "ru": {
+      "name": "Франкфурт-на-Майне",
+      "region": "Гессен"
+    },
+    "he": {
+      "name": "פרנקפורט על המיין",
+      "region": "Hessen"
+    },
+    "fi": {
+      "name": "Frankfurt am Main",
+      "region": "Hessen"
+    },
+    "ar": {
+      "name": "فرانكفورت أم ماين",
+      "region": "هسن"
+    },
+    "id": {
+      "name": "Frankfurt am Main",
+      "region": "Hessen"
+    },
+    "tr": {
+      "name": "Main üzerindeki Frankfurt",
+      "region": "Hessen"
+    },
+    "vi": {
+      "name": "Frankfurt am Main",
+      "region": "Hessen"
+    },
+    "ne": {
+      "name": "Frankfurt am Main",
+      "region": "Hessen"
+    },
+    "th": {
+      "name": "ฟรังค์ฟวร์ทอัมไมน์",
+      "region": "รัฐเฮ็สเซิน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.1845,
+    8.662
+  ],
+  "reach": 9700,
+  "population": 756021,
+  "populationSource": "https://www.openstreetmap.org/relation/62400",
+  "qualifies": "Frankfurt has about 756,021 people.",
+  "osm": "relation/62400",
+  "wikidata": "Q1794",
+  "style": "frankfurt",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    800,
+    1840,
+    10185
+  ],
+  "photoSpots": {
+    "near": [
+      50.25826,
+      8.64128
+    ],
+    "mid": [
+      50.1115,
+      8.6765
+    ]
+  },
+  "most": 39000,
+  "counts": {
+    "mapped": 206748,
+    "drawn": 39000,
+    "recorded": 38122,
+    "floors": 230,
+    "guessed": 648,
+    "sections": 37140,
+    "bridges": 1549,
+    "trees": 90000,
+    "mappedTrees": 102704,
+    "joined": 167748,
+    "blocks": 82919
+  },
+  "relief": 355,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      50.1109,
+      8.6806
+    ],
+    "facing": 292,
+    "distance": 560,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      50.11045,
+      8.68222
+    ],
+    "facing": 275,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w72449466","name":"Römer","wikidata":"Q1590951","names":{"de":"Haus zum Römer"}},
+    {"id":"w24156417","name":"Frankfurt Temple","wikidata":"Q685591","names":{"zh":"法兰克福圣殿","es":"Templo de Fráncfort","fr":"Temple mormon de Francfort-sur-le-Main","de":"Frankfurt-Tempel","pt":"Templo de Frankfurt am Main"}},
+    {"id":"w11018815","name":"Frankfurt Cathedral","wikidata":"Q57341","names":{"zh":"法兰克福主教座堂","es":"Catedral de Fráncfort del Meno","fr":"Cathédrale Saint-Barthélemy de Francfort","ja":"聖バルトロメウス大聖堂","de":"Kaiserdom St. Bartholomäus","pt":"Catedral de Frankfurt","it":"Duomo di Francoforte sul Meno","ko":"프랑크푸르트 대성당","hi":"फ्रैंकफर्ट गिरजाघर","pl":"Katedra Cesarska","ru":"Франкфуртский собор","he":"קתדרלת פרנקפורט","id":"Katedral Frankfurt"}},
+    {"id":"w183060777","name":"Commerzbank Tower","wikidata":"Q151765","names":{"zh":"商业银行大厦","es":"Torre Commerzbank","fr":"Commerzbank Tower","ja":"コメルツ銀行タワー","de":"Commerzbank Tower","pt":"Commerzbank Tower","it":"Commerzbank Tower","ko":"코메르츠방크 타워","pl":"Commerzbank Tower","ru":"Коммерцбанк-Тауэр","he":"מגדל קומרצבנק","fi":"Commerzbank Tower","ar":"برج التجاري","id":"Commerzbank Tower","tr":"Commerzbank Kulesi","vi":"Commerzbank Tower","th":"คอมเมิร์ซแบงค์ทาวเวอร์"}},
+    {"id":"r3690311","name":"Bad Homburg Castle","wikidata":"Q880310","names":{"es":"Castillo de Bad Homburg","fr":"Château de Bad Homburg","ja":"バート・ホンブルク城","de":"Schloss Bad Homburg","it":"Castello di Bad Homburg","pl":"Pałac Bad Homburg","ru":"Гомбургский дворец","he":"טירת באד הומבורג"}}
+  ],
+  "private": ["w94102655", "w43407677", "w34212685", "w137018646", "w58555244", "w89965248", "w1009835232", "w94102808", "w241334943", "w1378146103", "w84944617", "w93808796", "w249902679", "w44149209", "w156831083", "w289448702"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), terrain model DGM1, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), 3D building models LoD2, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Heights of buildings that the map has no height for, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), surface model DOM1, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Positions and heights of trees, and heights of bridges"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/frankfurt-temple.mjs",
+      "used": "Shape of Frankfurt Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/frankfurt-temple-grounds.mjs",
+      "used": "Shape of Frankfurt Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/frankfurt-landmarks.mjs",
+      "used": "Shape of Römer"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/frankfurt-temple-annex.mjs",
+      "used": "Shape of Frankfurt Temple annex"
+    },
+    {
+      "name": "Hessische Verwaltung für Bodenmanagement und Geoinformation (HVBG), aerial photo DOP20, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Zero 2.0",
+      "url": "https://hvbg.hessen.de/geoinformation/open-data",
+      "used": "Aerial photos"
+    }
+  ]
+}

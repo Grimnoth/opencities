@@ -36,6 +36,7 @@
   "osm": "relation/175342",
   "wikidata": "Q84",
   "style": "london",
+  "cobbles": {},
   "maintainers": [
     "altanapps",
     "william-wei-zhu"

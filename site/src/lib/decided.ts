@@ -49,6 +49,6 @@ export const live = once(async () => {
 export async function recorded(): Promise<Review | null> {
   const file = process.env.DECISIONS_FIXTURE;
   if (!file) return null;
-  const { queue: q, raw, trusted: people, at = new Date().toISOString(), ...more } = JSON.parse(await readFile(file, "utf8")), none: Omit<Queue, "pulls"> = { at, merged: [], mergedCount: 0, more: false, main: null, running: false, behind: null };
+  const { queue: q, raw, trusted: people, at = new Date().toISOString(), ...more } = JSON.parse(await readFile(file, "utf8")), none: Omit<Queue, "pulls"> = { at, merged: [], mergedCount: 0, more: false, main: null, tip: null, running: false, behind: null };
   return { ...boardOf(raw, q, people ?? await trusted(), at), queue: { ...none, ...more } };
 }

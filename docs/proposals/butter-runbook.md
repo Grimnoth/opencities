@@ -223,7 +223,9 @@ writes a commit status. Offline or stale means no new comment.
 Butter rests ten seconds before each timing visit, including warm-ups. Each visit opens
 one place on one side in a fresh sandboxed browser. The two static servers keep their
 compressed files. Six one-second samples with `util1 >= 95` and `pstate <= 3` stop that
-visit. Close the browser, rest and repeat the same side in the same pair, at most twice.
+visit. A sample counts only if `busy_ns` or `jobs` rose since the one before, because at rest
+`agx_stats` keeps its last values. The journal gets the samples of a stopped visit.
+Close the browser, rest and repeat the same side in the same pair, at most twice.
 Persistent low state or missing readings stop the measurement without a report. Never
 retry for a slow time: a visit over twice its seven-visit median on any measure still
 invalidates the comparison. See `journalctl -u oc-timing -u oc-publish`; after a bad build,

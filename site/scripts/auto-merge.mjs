@@ -8,7 +8,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { closed } from "./buildings-lane.mjs";
-import { READING, UNSURE } from "./claude-review.mjs";
+import { READING } from "./claude-review.mjs";
+import { clearedBy, MAINTAINER, MARK, mergersOf, objection, openHeads as headsOf, twinsOf, UNLISTED, UNSURE } from "./clearing.mjs";
 import { privateIn } from "./findings.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 import { after, apartOf, buildsOn, changed, noteOf } from "./take-back.mjs";
@@ -20,66 +21,15 @@ export const SMALL = /^places\/([a-z]{2}\/[a-z0-9-]+)\/(?:(?:buildings|bridges|b
 export const OWNER = REPO.split("/")[0], MOST = 40, EVERY = 60, BYTES = 2_000_000, CHECKS = ["places", "tests", "build"];
 const HOME = /\bprivate(ly owned)? (home|house|residence)\b|\bresidence of\b|\bhome of the [\w' -]+ family\b|\blives (here|in this)\b/i;
 
-/** The status that clears one exact commit for a merge train. `npm run finish -- 31 --train` sets it. */
-export const MARK = "train";
-const MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/, same = (a, b) => a?.toLowerCase() === b?.toLowerCase();
-/** What the words of "Who can merge" let a person clear: "Everything" is all of it, and "Cities and parks" only files of places. Other words give nothing, so a new kind of row clears nothing until this learns it. */
-/** @type {[RegExp, string][]} */
-const SCOPES = [[/^Everything\b/, "all"], [/^Cities and parks\b/, "places"]];
-/** The people in "Who can merge" in docs/reviewing.md, in small letters, and what they may clear. A page that can't be read names nobody. */
-export function mergersOf(page) {
-  const people = new Map(), part = page.split(/^## /m).find((p) => /^Who can merge\s*\n/.test(p)) ?? "";
-  for (const [, who, what] of part.matchAll(/^\| (\*\*.+?) \| (.+) \|$/gm)) { const scope = SCOPES.find(([words]) => words.test(what))?.[1]; if (scope) for (const [, login] of who.matchAll(/\(`([a-z\d-]+)`\)/gi)) people.set(login.toLowerCase(), scope); }
-  return people;
-}
+export { clearedBy, clearWords, MARK, mayClear, mergersOf, objection, pullUrl, twinsOf } from "./clearing.mjs";
+/** `openHeads` of clearing.mjs, which asks with `gh` unless told otherwise. */
+export const openHeads = (asks = ask) => headsOf(asks);
 /** Those people as main says at the commit `main`, which has to be the exact one that a train goes onto. Without one it names nobody. */
 export async function mergers(main, cwd) { const page = main && await run("git", ["show", `${main}:docs/reviewing.md`], { cwd }); return mergersOf(page?.ok ? page.said : ""); }
-/** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything outside a place. Files that aren't all known count as outside. */
-export const mayClear = (people, login, author, files) => {
-  const scope = people.get(login?.toLowerCase());
-  return scope === "all" || (scope === "places" && !same(login, author) && Array.isArray(files) && files.length > 0 && files.every((f) => /^places\/[a-z]{2}\/[a-z0-9-]+\/./.test(f) && !f.split("/").some((part) => part === ".." || part === ".")));
-};
-/** Where a mark points and what it says. Both name the pull request, so a mark for one never counts for another with the same commit. */
-export const pullUrl = (number) => `https://github.com/${REPO}/pull/${number}`;
-/** `main` is the first 12 characters of the main that the person read, so that a train can tell whether main has changed its files since. */
-export const clearWords = (number, login, main) => `#${number} cleared by ${login} for the next merge train, read on main ${main}`;
-/** Who cleared pull request `number`, when, and on which main they `read` it, or null. GitHub gives only the newest mark of a commit, so a later one takes an earlier one back. Whatever is missing or odd doesn't count. */
-export function clearedBy(mark, { number, author, files }, people) {
-  const at = Date.parse(mark?.createdAt), by = mark?.creator, read = /, read on main ([0-9a-f]{12,40})$/.exec(mark?.description ?? "")?.[1];
-  return mark?.context === MARK && mark.state === "SUCCESS" && by?.__typename === "User" && mark.targetUrl === pullUrl(number) && read && mark.description === clearWords(number, by.login, read) && mayClear(people, by.login, author, files) && Number.isFinite(at) ? { login: by.login, at, read } : null;
-}
-/** Every open pull request with its newest commit, from one complete list. GitHub doesn't name a pull request from another copy of the repository as one of its commit's, so only this list tells. */
-export async function openHeads(asks = ask) {
-  const nodes = [], totals = new Set();
-  for (let after = "null"; after;) {
-    const { pullRequests: p } = await asks(`pullRequests(first: 100, after: ${after}, states: OPEN) { totalCount nodes { number headRefOid } pageInfo { hasNextPage endCursor } }`);
-    if (!p?.nodes) return null;
-    nodes.push(...p.nodes); totals.add(p.totalCount);
-    after = p.pageInfo?.hasNextPage && p.pageInfo.endCursor ? JSON.stringify(p.pageInfo.endCursor) : null;
-  }
-  return { totalCount: totals.size === 1 ? [...totals][0] : -1, nodes };
-}
-const UNLISTED = "GitHub didn't list every open pull request";
-/** Why a mark can't count when another open pull request has the same newest commit, or null. `open` is that list. One that is incomplete, lists a pull request twice, or changed while it was read, counts as no answer. So does one where this pull request isn't at `sha`. */
-export function twinsOf(open, number, sha) {
-  const nodes = open?.nodes;
-  if (!nodes || nodes.length !== open.totalCount || new Set(nodes.map((p) => p.number)).size !== nodes.length) return UNLISTED;
-  const own = nodes.find((p) => p.number === number), other = nodes.find((p) => p.number !== number && p.headRefOid === sha);
-  return !own ? UNLISTED : own.headRefOid !== sha ? "it has just changed" : other ? `#${other.number} has the same commit` : null;
-}
 /** `twinsOf` with the list read again once when it was incomplete, because pull requests open and close while it is read. */
 export async function twinsFor(number, sha, asks = ask, heads = openHeads) {
   const why = twinsOf(await heads(asks), number, sha);
   return why === UNLISTED ? twinsOf(await heads(asks), number, sha) : why;
-}
-/** Who spoke up or changed their words after it was cleared, or asked for changes that still stand. Whoever cleared it can overrule only their own. */
-export function objection({ author, comments, reviews }, cleared) {
-  const after = (t) => !(Date.parse(t) < cleared.at), later = (at, edited) => after(at) || (edited != null && after(edited)), name = (x) => x.author?.login ?? "somebody", last = new Map();
-  const word = comments.find((c) => MAINTAINER.test(c.authorAssociation) && name(c) !== "github-actions" && later(c.createdAt, c.lastEditedAt)) ?? reviews.find((r) => (MAINTAINER.test(r.authorAssociation) || !same(name(r), author)) && later(r.submittedAt, r.lastEditedAt));
-  if (word) return `${name(word)} said something after it was cleared`;
-  for (const r of reviews) if (MAINTAINER.test(r.authorAssociation) && /^(APPROVED|CHANGES_REQUESTED|DISMISSED)$/.test(r.state)) last.set(name(r), r.state);
-  const no = [...last].find(([who, state]) => state === "CHANGES_REQUESTED" && !same(who, cleared.login));
-  return no ? `${no[0]} asked for changes` : null;
 }
 
 /** Why a person has to look at this pull request first, or null when it can go in by itself. `files` have a path, change, mode and text.
@@ -185,7 +135,7 @@ export async function smallOnes({ trains = false, asks = ask } = {}) {
   return open.filter((p) => (trains && p.commits?.nodes[0]?.commit?.status?.context?.state === "SUCCESS") || (p.files?.totalCount && p.files.totalCount <= MOST && p.files.nodes.every((f) => SMALL.test(f.path)))).map((p) => p.number);
 }
 /** Everything about one pull request as it is now. `why` is the reason that a person has to look first, or null. With `quick` it only reads the files ahead, and doesn't ask whose checks and review those are.
- *  Only `trains` look at the mark, so nothing else ever merges a pull request because of it. `table` gives the people in "Who can merge" on the main that a train goes onto. Without it nobody has cleared anything. A mark never counts for one that takes a change back, which has rules of its own.
+ *  Only `trains` count a mark, so nothing else ever merges a pull request because of it. One that a person took off, or said Not yet to, stays off for everybody. `table` gives the people in "Who can merge" on the main that a train goes onto. Without it nobody has cleared anything. A mark never counts for one that takes a change back, which has rules of its own.
  *  `changed` is what joining it changes on main, from git without renames. GitHub's list leaves out where a renamed file was, so without `changed` a rename makes its files unknown.
  *  @returns {Promise<any>} */
 export async function readPull(number, { quick = false, trains = false, table = async () => new Map(), changed = null, main = null, cwd = ".", since = sinceRead, asks = ask, heads = openHeads } = {}) {
@@ -195,8 +145,8 @@ export async function readPull(number, { quick = false, trains = false, table = 
   if (commit?.oid !== pr.headRefOid) return { ...found, why: "it has just changed" };
   // What isn't shown could be the label hold, or a person who said no.
   if ([pr.labels, pr.comments, pr.reviews, commit.statusCheckRollup?.contexts].some((l) => l && l.nodes.length !== l.totalCount) || !pr.labels) return { ...found, why: "it has too many labels, comments, reviews or checks to read" };
-  const said = commit.statusCheckRollup?.contexts.nodes ?? [], claude = said.find((c) => c.context === "claude-review" && c.creator?.login === "github-actions"), mark = trains ? commit.status?.context : null;
-  if (mark && mark.state !== "SUCCESS") return { ...found, why: `${mark.creator?.login ?? "somebody"} took it off the train` };
+  const said = commit.statusCheckRollup?.contexts.nodes ?? [], claude = said.find((c) => c.context === "claude-review" && c.creator?.login === "github-actions"), given = commit.status?.context, mark = trains ? given : null;
+  if (given && (trains ? given.state !== "SUCCESS" : /^(PENDING|FAILURE)$/.test(given.state))) return { ...found, why: `${given.creator?.login ?? "somebody"} ${given.state === "PENDING" ? "said not yet" : "took it off the train"}` };
   const twins = mark && await twinsFor(pr.number, pr.headRefOid, asks, heads);
   if (twins) return { ...found, why: `${twins}, so the mark can't count` };
   const paths = changed ? changed.map((c) => c.path) : list.length === pr.files?.totalCount ? found.files : null;

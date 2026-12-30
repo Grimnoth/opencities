@@ -258,6 +258,13 @@ test("a scan with roofs but no plant labels keeps the old trees without a photo"
   assert.deepEqual(readFileSync(join(folder, "trees.bin")), trees);
 });
 
+test("a building where the scan sees open ground is listed, and one with a roof isn't", async (t) => {
+  const { folder, survey, scan } = block(t);
+  // The tower stands in the west half.
+  for (let k = 0; k < scan.roof.length; k++) if (k % scan.n < 64) scan.roof[k] = EMPTY;
+  assert.deepEqual((await measure(folder, () => {}, survey)).empty, ["tower"]);
+});
+
 test("only a recorded tower can keep its height above a lower scan", async (t) => {
   const { folder, survey } = block(t);
   const { scene, newer } = await measure(folder, () => {}, survey);

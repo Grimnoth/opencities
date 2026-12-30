@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync 
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { everChanged, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink } from "../scripts/train.mjs";
+import { everChanged, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink, stillRead } from "../scripts/train.mjs";
 import { joinMain } from "../scripts/auto-merge.mjs";
 import { byMain, land, mainSays, ours, stands, whileRed } from "../scripts/run-train.mjs";
 import { bodyOf, standing, undo } from "../scripts/take-back.mjs";
@@ -53,6 +53,35 @@ test("what a person cleared is read from git in full, and may only become ordina
   await fetchCars(here, [link, program]);
   const { train, out } = await joinCars(here, { base, cars: [link, program], at });
   assert.deepEqual(train.cars.map((c) => c.number), [4]); assert.match(out.get(3), /also change l,/);
+}));
+test("what a person read still counts when main changed nothing in it, or only other lines of a guide", () => repo(async ({ here, make }) => {
+  const lines = (...own) => [...own, ...Array.from({ length: 30 }, (_, i) => `line ${i}`)].join("\n") + "\n", tail = (text, more) => `${text}${more}\n`;
+  const put = (from, files) => { git(make, "checkout", "-q", "--detach", from); for (const [f, text] of Object.entries(files)) { mkdirSync(dirname(join(make, f)), { recursive: true }); if (text === null) rmSync(join(make, f)); else writeFileSync(join(make, f), text); } git(make, "add", "-A"); git(make, "commit", "-qm", "x"); const sha = git(make, "rev-parse", "HEAD"); git(here, "fetch", "-q", make, sha); return sha; };
+  const all = ["AGENTS.md", "BUILDING.md", "STYLE.md", "docs/reviewing.md", "code.mjs"], start = put("main", Object.fromEntries(all.map((f) => [f, lines()])));
+  const says = (main, sha) => sinceRead(here, start.slice(0, 12), main, sha), told = (f) => `main has changed ${f} since someone read it`;
+  for (const f of all) {
+    const guide = !/[/]|mjs/.test(f), mine = put(start, { [f]: tail(lines(), "mine") }), top = put(start, { [f]: lines("theirs") });
+    assert.equal(await says(top, mine), guide ? null : told(f), f);
+    assert.equal(await says(put(top, { [f]: lines() }), mine), guide ? null : told(f), `${f}, taken back`);
+    // The same place is a conflict, and a line that main already took over is no longer what was read.
+    assert.equal(await says(put(start, { [f]: tail(lines(), "theirs") }), mine), told(f), `${f}, same place`);
+    const two = put(start, { [f]: tail(lines("first"), "mine") });
+    assert.equal(await says(put(start, { [f]: lines("first") }), two), told(f), `${f}, half of it is there`);
+    // The very same file on main.
+    assert.equal(await says(put(start, { [f]: tail(lines(), "mine"), other: "1\n" }), put(mine, { more: "1\n" })), null, `${f}, the same content`);
+    assert.equal(await says(put(start, { [f]: null }), mine), told(f), `${f}, gone`);
+  }
+  // Git can be told that a guide is binary. It is still compared line by line.
+  const hidden = put(start, { ".gitattributes": "*.md binary\n", "AGENTS.md": tail(lines("first"), "mine") });
+  assert.notEqual(await says(put(start, { "AGENTS.md": lines("first") }), hidden), null);
+  // One file that is fine doesn't hide another, and a program isn't a guide.
+  const wide = put(start, { "AGENTS.md": tail(lines(), "mine"), "code.mjs": tail(lines(), "mine") });
+  assert.equal(await says(put(start, { "AGENTS.md": lines("theirs"), "code.mjs": lines("theirs") }), wide), told("code.mjs"));
+  assert.deepEqual([...await stillRead(here, start, start, wide, ["AGENTS.md"])], []);
+  // Two cleared ones with lines of their own in a guide share a train, and two that change the same code don't.
+  const car = (number, files) => { const sha = put(start, files); return { number, sha, title: "x", from: "ann/b", cleared: true }; };
+  const { train, out } = await joinCars(here, { base: start, at, cars: [car(1, { "BUILDING.md": lines("one"), "code.mjs": lines("one") }), car(2, { "BUILDING.md": tail(lines(), "two") }), car(3, { "BUILDING.md": tail(lines(), "three") }), car(4, { "code.mjs": tail(lines(), "four") })] });
+  assert.deepEqual(train.cars.map((c) => c.number), [1, 2]); assert.match(out.get(3), /cleanly/); assert.match(out.get(4), /#1 in this train also changes code\.mjs/);
 }));
 test("a cleared pull request may link our own skill where Claude Code looks for it, and nothing else", () => repo(async ({ here, make, base }) => {
   const link = (number, path, to, cleared = true) => { git(make, "checkout", "-q", "--detach", base); mkdirSync(dirname(join(make, path)), { recursive: true }); symlinkSync(to, join(make, path)); git(make, "add", "-A"); git(make, "commit", "-qm", "x"); const sha = git(make, "rev-parse", "HEAD"); git(make, "push", "-qf", "origin", `${sha}:refs/pull/${number}/head`); return { number, sha, title: "x", from: "ann/b", ...(cleared ? { cleared } : { files: [path] }) }; };
@@ -189,9 +218,14 @@ test("what a person acknowledged is the head and the main they were shown, and m
   assert.equal(await as(shown, onMain({ c: "3\n" })), null);
   assert.equal(await as(shown, onMain({ b: "9\n" })), "main has changed b since someone read it");
 }));
-test("one that a person read waits when an earlier one in the train changes the same file", () => repo(async ({ here, base, pull }) => {
-  const one = pull(1, { c: "x\n" }), two = pull(2, { b: "2\n", c: "x\n" });
+test("one that a person read waits when an earlier one in the train changes the same file", () => repo(async ({ here, make, pull, onMain }) => {
+  const lines = Array.from({ length: 20 }, (_, i) => `${i}\n`).join(""), base = onMain({ c: lines });
+  const edit = (number, files) => { git(make, "checkout", "-q", "--detach", base); for (const [f, text] of Object.entries(files)) writeFileSync(join(make, f), text); git(make, "add", "."); git(make, "commit", "-qm", "x"); const sha = git(make, "rev-parse", "HEAD"); git(make, "push", "-qf", "origin", `${sha}:refs/pull/${number}/head`); return { number, sha, title: "x", from: `ann/b${number}` }; };
+  const one = edit(1, { c: `first\n${lines}` }), two = edit(2, { b: "2\n", c: `${lines}last\n` });
   await fetchCars(here, [one, two]);
+  // Two that hold the very same file don't wait for each other, because nobody would read anything new.
+  const same = [pull(3, { d: "x\n" }), pull(4, { b: "2\n", d: "x\n" })]; await fetchCars(here, same);
+  assert.deepEqual((await joinCars(here, { base, cars: [same[0], { ...same[1], cleared: true }], at })).train.cars.map((c) => c.number), [3, 4]);
   const read = await joinCars(here, { base, cars: [one, { ...two, cleared: true }], at });
   assert.deepEqual(read.train.cars.map((c) => c.number), [1]); assert.match(read.out.get(2), /#1 in this train also changes c/);
   assert.deepEqual((await joinCars(here, { base, cars: [one, two], at })).train.cars.map((c) => c.number), [1, 2]);

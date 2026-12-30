@@ -55,7 +55,7 @@ export function trimsAttic(part: Part, height: number, tall: number, style: Look
 
 /** Gives small, simple, low buildings a pitched tile roof. Typical of the place, not recorded for each building. `numbers` holds each building's number, which picks its roof, and comes back for the buildings that stay flat. */
 export function pitched(buildings: [id: string | 0, height: number, ...ring: number[]][], palette: TilePalette, numbers = buildings.map((_, i) => i)) {
-  const tiles = Array.isArray(palette) ? palette : palette.colors;
+  const { colors: tiles, clay, share = 0.85 } = Array.isArray(palette) ? { colors: palette } : palette;
   const flat: typeof buildings = [], kept: number[] = [], tiled: Part[] = [];
   buildings.forEach((b, nth) => {
     const index = numbers[nth], [id, height, ...outline] = b, ring = pairs(outline), area = Math.abs(THREE.ShapeUtils.area(ring));
@@ -64,9 +64,9 @@ export function pitched(buildings: [id: string | 0, height: number, ...ring: num
     const span = (axis: THREE.Vector2) => { const at = ring.map((p) => p.dot(axis)); return Math.max(...at) - Math.min(...at); };
     const [l, w] = [span(along), span(new THREE.Vector2(-along.y, along.x))], narrow = Math.min(l, w);
     // A ridge only fits an outline close to a rectangle.
-    if (height > 20 || area > 1100 || narrow > 26 || area < l * w * 0.78 || rollOf(index, 7) > 0.85) return void (flat.push(b), kept.push(index));
+    if (height > 20 || area > 1100 || narrow > 26 || area < l * w * 0.78 || rollOf(index, 7) > share) return void (flat.push(b), kept.push(index));
     const rise = Math.round(Math.min(3.4, narrow * 0.2) * 2);
-    const own = !Array.isArray(palette) && houseRoof(id, index, height, area, l, w, along.angle(), palette.clay);
+    const own = clay && houseRoof(id, index, height, area, l, w, along.angle(), clay);
     if (own) {
       // Never higher than the usual roof would make the same house.
       const low = Math.min(own.rise, rise);

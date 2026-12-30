@@ -27,3 +27,10 @@ export async function graph(query: string): Promise<unknown> {
   if (errors?.length || !data) throw new Error(`GitHub answered: ${errors?.[0]?.message ?? "nothing"}`);
   return data;
 }
+
+/** docs/reviewing.md as it is on main now, with "Who can merge", which can be newer than this version of the site. */
+export async function guide(): Promise<string> {
+  const said = await graph(`{ repository(owner: "${REPO.split("/")[3]}", name: "${REPO.split("/")[4]}") { object(expression: "main:docs/reviewing.md") { ... on Blob { text } } } }`) as { repository: { object: { text: string | null } | null } };
+  if (!said.repository.object?.text) throw new Error("GitHub didn't give docs/reviewing.md");
+  return said.repository.object.text;
+}

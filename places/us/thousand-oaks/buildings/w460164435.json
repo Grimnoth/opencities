@@ -1,0 +1,20 @@
+{
+  "id": "w460164435",
+  "name": "Unnamed building",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 4.7,
+      "source": "https://www.openstreetmap.org/way/460164435",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/460164435",
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_CA_SoCal_Wildfires_B3_2018_LAS_2019/ept.json"
+  ],
+  "notes": "Trees cover this low building, and the 2018 laser scan doesn't mark trees, so the highest points came out as a roof of 10 m. The height is the one OpenStreetMap has from Los Angeles County. The roof's shape is estimated.",
+  "sections": [
+    {"outline":[[34.1320913,-118.8117516],[34.1321217,-118.8118713],[34.1321526,-118.8118598],[34.1321609,-118.8118923],[34.1321933,-118.8118803],[34.1321847,-118.8118469],[34.1322739,-118.8118137],[34.1322529,-118.8117323],[34.1322015,-118.8117515],[34.1321919,-118.8117142]],"top":4.7,"windows":"separate","roof":"pointed","roofHeight":1.4}
+  ]
+}

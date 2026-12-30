@@ -7,7 +7,10 @@ import { fileURLToPath } from "node:url";
 import { places } from "../scripts/butter-result.mjs";
 import { pacedVisit, parseStats, watchGpu } from "../scripts/gpu-state.mjs";
 
-const stats = (util, pstate) => `util0 12\nutil1 ${util}\npstate ${pstate}\n`;
+const text = (util, pstate, busy, jobs) => `busy_ns ${busy}\njobs ${jobs}\npstate ${pstate}\nutil1 ${util}\nutil2 12\n`;
+let work = 0;
+/** A reading after some work, so both totals are higher than in the one before. */
+const stats = (util, pstate) => text(util, pstate, ++work * 1e6, work);
 
 /** A visit with one sample at its start and one each second after that. `skip` leaves the timer waiting before the end. */
 async function watched(t, texts, { skip = 0, visit = { opens: 5 } } = {}) {
@@ -22,10 +25,25 @@ async function watched(t, texts, { skip = 0, visit = { opens: 5 } } = {}) {
   } finally { t.mock.timers.reset(); }
 }
 
-test("six busy samples stop a visit without waiting for the page", async (t) => {
-  const low = stats(95, 3), fine = [stats(94, 3), stats(100, 4)];
-  assert.deepEqual(await watched(t, [low, low, low, ...fine, low, low, low], { visit: new Promise(() => {}) }), { lowState: true });
-  assert.deepEqual(await watched(t, [low, low, low, ...fine, low, low]), { opens: 5, lowState: false });
+test("six busy samples stop a visit without waiting for the page, and are logged", async (t) => {
+  const log = t.mock.method(console, "error", () => {});
+  const row = (...pairs) => pairs.map(([util, pstate]) => stats(util, pstate)), low = [95, 3], fine = [[94, 3], [100, 4]];
+  // The first sample has none before it, so it never counts.
+  assert.deepEqual(await watched(t, row(low, low, low, low, ...fine, low, low)), { opens: 5, lowState: false });
+  assert.equal(log.mock.callCount(), 0);
+  assert.deepEqual(await watched(t, row(low, low, low, low, ...fine, low, low, low), { visit: new Promise(() => {}) }), { lowState: true });
+  assert.equal(log.mock.callCount(), 1);
+  assert.match(log.mock.calls[0].arguments[1], /^0 95 3 0 0, 1000 95 3 1 1, .*8000 95 3 1 1$/);
+});
+
+test("frozen readings from a resting chip never count", async (t) => {
+  t.mock.method(console, "error", () => {});
+  const at = (busy, jobs) => text(100, 1, busy, jobs), rest = Array(20).fill(at(5e9, 7));
+  assert.equal((await watched(t, rest)).lowState, false);
+  // Either total going up is work, and rests in between don't count.
+  const some = [at(6e9, 7), at(6e9, 8), at(7e9, 9), at(8e9, 9), at(9e9, 10)];
+  assert.equal((await watched(t, [...rest, ...some, ...Array(20).fill(some.at(-1))])).lowState, false);
+  assert.equal((await watched(t, [...rest, ...some, some.at(-1), at(9e9, 11)])).lowState, true);
 });
 
 test("only GPU interruptions get a bounded retry, with a rest before every attempt", async () => {
@@ -46,7 +64,11 @@ test("only GPU interruptions get a bounded retry, with a rest before every attem
 
 test("missing or incomplete samples stop the measurement", async (t) => {
   const good = stats(50, 8);
-  for (const bad of ["", "util1 99\n", "pstate 3\n", "util1 x\npstate 3\n", "util1 101\npstate 3\n", "util1 9\nutil1 99\npstate 3\n"]) assert.throws(() => parseStats(bad), /agx_stats/, bad);
+  for (const [from, to] of [[/^.*$/s, ""], [/busy_ns .*\n/, ""], [/jobs .*\n/, ""], [/pstate .*\n/, ""], [/util1 .*\n/, ""], ["util1 50", "util1 x"], ["util1 50", "util1 101"], ["util1 50", "util1 9\nutil1 50"]]) {
+    const bad = good.replace(from, to);
+    assert.notEqual(bad, good);
+    assert.throws(() => parseStats(bad), /agx_stats/, bad);
+  }
   await assert.rejects(watched(t, [good, Error("ENOENT"), good]), /Incomplete GPU sampling/);
   await assert.rejects(watched(t, [good, good], { skip: 2000 }), /Incomplete GPU sampling/);
   assert.equal((await watched(t, [good, good], { skip: 999 })).lowState, false);

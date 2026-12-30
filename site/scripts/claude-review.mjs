@@ -8,6 +8,7 @@ import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { UNSURE } from "./clearing.mjs";
 import { couldBe, headlineMark, headlineOf, nameOk } from "./headline.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 
@@ -180,7 +181,8 @@ export function cardIn(answer, { unread, sha, review, number }) {
   return `${CARD}${JSON.stringify(card).replace(/[<>&@#`]/g, (x) => `\\u00${x.charCodeAt(0).toString(16)}`)}\n-->`;
 }
 /** A pending check is either still being read, which this says, or waits for a person. */
-export const READING = "Claude is reading it", UNSURE = "Claude isn't sure, so a person decides";
+export const READING = "Claude is reading it";
+export { UNSURE };
 /** What GitHub shows. Only a clear pass counts as one: a doubt, or a file that Claude couldn't read, goes to a person. A doubt shows as waiting, because nothing has failed. */
 export function resultOf(answer, unread) {
   if (answer.verdict === "stop") return { state: "failure", says: "Claude found something to change" };
