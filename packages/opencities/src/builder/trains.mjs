@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { groundOf } from "../engine/hills.ts";
 import { systemOf } from "../engine/rail-kinds.mjs";
 import { timeline } from "../engine/timetable.ts";
-import { afloat, dig, sink } from "./cuttings.mjs";
+import { afloat, dig, sink, treesBeside } from "./cuttings.mjs";
 import { readExtract } from "./extract.mjs";
 import { inside, insideOf, METERS, project } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
@@ -656,6 +656,12 @@ export function dug(rails, elements, place, scene) {
   dig(net, ground, (A, B) => { for (const r of roads.near(A.x, A.y, B.x, B.y)) if (r.up === undefined && r.width >= 5 && !along(B.x - A.x, B.y - A.y, r.c - r.a, r.d - r.b) && cross(A.x, A.y, B.x, B.y, r.a, r.b, r.c, r.d)) return r; return null; });
   return sink(rails, net, ground, linkAt);
 }
+/** Takes the trees off a place's tracks and out of their cuttings, in its `trees.bin`. */
+export function clearTrees(folder, rails, scene) {
+  const file = join(folder, "trees.bin"); if (!existsSync(file)) return 0;
+  const bytes = readFileSync(file), left = treesBeside(bytes, rails, groundOf(scene.hills)); if (left !== bytes) writeFileSync(file, left);
+  return (bytes.length - left.length) / 6;
+}
 /** Reads the railways around a place and writes its `rails.json`. `extract` is a downloaded map, which saves asking at all. */
 export async function addTrains(folder, say, { extract, read } = {}) {
   const [place, scene] = ["place.json", "scene.json"].map((f) => JSON.parse(readFileSync(join(folder, f), "utf8"))), file = join(folder, "rails.json");
@@ -670,7 +676,9 @@ export async function addTrains(folder, say, { extract, read } = {}) {
   if (existsSync(join(folder, "bridges"))) for (const f of readdirSync(join(folder, "bridges")).filter((f) => f.endsWith(".json"))) { const { ends } = JSON.parse(readFileSync(join(folder, "bridges", f), "utf8")); models.push({ road: { along: ends } }); }
   const rails = layRails(elements, place, scene, (m) => say(`${folder}: ${m}`), { measured, models });
   if (!rails) return say(`${folder} has no railway above the ground.`);
-  writeFileSync(file, `${JSON.stringify({ made: "npm run trains", ...dug(leveled(rails, scene), elements, place, scene) })}\n`);
+  const made = { made: "npm run trains", ...dug(leveled(rails, scene), elements, place, scene) };
+  writeFileSync(file, `${JSON.stringify(made)}\n`);
+  clearTrees(folder, made, scene);
   addViaducts(folder, say);
 }
 
@@ -682,7 +690,7 @@ export function refit(rails, elements, place, scene) {
   /** The link that a piece of a track was drawn from. */
   const linkAt = (a, b) => { const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2; let best = 2, found = null; for (const i of near.near(x, y, x, y, 2)) { const l = links[i], A = nodes[l.a], B = nodes[l.b]; if (!along(b.x - a.x, b.y - a.y, B.x - A.x, B.y - A.y)) continue; const [d] = toLine(x, y, A.x, A.y, B.x, B.y); if (d < best) { best = d; found = l; } } return found; };
   // What an earlier run brought down into the ground goes back up first, so that a second run gives the same.
-  if (rails.made) { const under = groundOf(scene.hills); rails = afloat(rails, (x, y) => under(x, -y), linkAt); }
+  if (rails.made || rails.tracks.some((t) => t[0] > 7)) { const under = groundOf(scene.hills); rails = afloat(rails, (x, y) => under(x, -y), linkAt); }
   for (const [kind, ...line] of rails.tracks) {
     if (kind === PAVED) continue;
     // Long straight pieces are taken apart, because the map can change along them.
@@ -736,6 +744,7 @@ export async function addTracks(folder, say, { extract, read } = {}) {
   if (!existsSync(file)) return say(`${folder} has no rails.json. Run npm run trains first.`);
   const place = json("place.json"), scene = json("scene.json"), elements = await mapOf(place, { extract, read }), rails = dug(leveled(refit(json("rails.json"), elements, place, scene), scene), elements, place, scene);
   writeFileSync(file, `${JSON.stringify(rails)}\n`);
+  clearTrees(folder, rails, scene);
   say(`${folder}: ${rails.tracks.length} tracks of ${rails.systems.length} kinds.`);
 }
 /** The points of a packed line, in meters. */

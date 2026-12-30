@@ -6,8 +6,10 @@ import type { Corners, Point } from "./rails.ts";
 
 /** The room beside a track, over its rails in a tunnel, and what a train needs at least. The thickness of a roof and of a wall, and how high a wall stands over the street. */
 export const APART = 2.3;
+/** Tracks in a cutting this near to each other have no walls or ground between them. */
+export const BASIN = 12;
 export const SLAB = 0.6;
-const HEADROOM = 4.8, LEAST = 4.2, THICK = 0.3, PARAPET = 0.9, WALL = 18;
+const HEADROOM = 4.8, LEAST = 4, THICK = 0.3, PARAPET = 0.9, WALL = 18;
 /** How far the light of day reaches into a tunnel, in meters. */
 const LIGHT = 32;
 /** What a corner belongs to, and in its fraction how dark it is there, from 0 to 1. */
@@ -46,7 +48,7 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
         const at = (t: number, k: number): Point => { const p = beside(i, way * wide(i, way) * k, 0), q = beside(i + 1, way * wide(i + 1, way) * k, 0), x = p.x + (q.x - p.x) * t, z = p.z + (q.z - p.z) * t; return { x, y: ground(x, z) + 0.18, z }; };
         const mid = (from + to) / 2;
         if (to - from > 0.1 && [0, 0.5, 1].some((k) => [0.25, 0.5, 0.75].some((t) => { const a = at(from, k).y, b = at(to, k).y; return at(from + (to - from) * t, k).y - a - (b - a) * t > 0.12; }))) { lid(i, way, from, mid); lid(i, way, mid, to); return; }
-        if (roofed && at(mid, 0.5).y > roof[i] + (roof[i + 1] - roof[i]) * mid + SLAB) return;
+        if (roofed && at(mid, 0.5).y + 0.17 > roof[i] + (roof[i + 1] - roof[i]) * mid + SLAB) return;
         const four = [at(from, 0), at(from, 1), at(to, 1), at(to, 0)]; for (const k of [0, 1, 2, 0, 2, 3]) lids.push(four[k].x, four[k].y, four[k].z);
       };
       for (let i = 0; i + 1 < n; i++) {

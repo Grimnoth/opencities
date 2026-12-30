@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { APART, cuttings, darkness, dim, type Edge, openGround, sunken } from "./cuttings.ts";
+import { APART, BASIN, cuttings, darkness, dim, type Edge, openGround, sunken } from "./cuttings.ts";
 import type { Ground } from "./hills.ts";
 import { type Look, type System, trackLook } from "./rail-kinds.mjs";
 import { railFragment, railVertex, trainFragment, trainVertex, wireFragment, wireVertex } from "./rail-shaders.ts";
@@ -92,7 +92,7 @@ const TRACK = 20;
 export const ROOFED = 8;
 const INSIDE = 36;
 /** Added to that number: only the rails, or only the ties. */
-const RAILS = 0.2, TIES = 0.4;
+const RAILS = 100, TIES = 200;
 const SLOPE = 1, STEEL = 2, STONE = 3, EDGE = 4, LINE = 5, ROOF = 6, PAINTED = 7, COVER = 16, CONTACT = 17;
 
 /** The outline of a car from below one side, over the roof, to below the other: half its width, and meters above the rails. */
@@ -228,11 +228,28 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     }
     return out;
   };
-  /** How far the bed reaches on both sides of a track on the ground, and how much higher its edge is there. Beside another track the two share one bed, and each has its half of it. */
-  const edgesAt = (own: number, p: Point, side: number[]): [Edge, Edge] => {
-    const near = [SHARED, SHARED], by = [0, 0], beside = [SHARED, SHARED], sunk = sunken(ground, p, side) > 0;
-    others(own, p.x, p.z, SHARED, (dx, dz, y, low, u, w) => { const off = dx * side[0] + dz * side[1], k = off < 0 ? 0 : 1, far = Math.abs(off); if (low && far > 0.25) beside[k] = Math.min(beside[k], far); if (low && far > 0.25 && far < near[k] && Math.abs(dz * side[0] - dx * side[1]) < 1 && Math.abs(y - p.y) < 1 && Math.abs(u * side[0] + w * side[1]) < 0.35 * Math.hypot(u, w)) { near[k] = far; by[k] = y - p.y; } });
-    return [0, 1].map((k): Edge => near[k] < SHARED ? { wide: Math.max(1.2, near[k] / 2) + 0.15, up: Math.abs(by[k]) < 0.25 ? 0 : by[k] / 2, shared: true } : { wide: sunk ? Math.max(1.5, Math.min(APART, beside[k] / 2)) : HALF, up: 0, shared: false }) as [Edge, Edge];
+  /** How far the bed reaches on both sides of a track on the ground, and how much higher its edge is there. Beside another track the two share one bed, and each has its half of it. In a cutting nothing stands between them. */
+  const edgesAt = (mine: number, p: Point, side: number[]): [Edge, Edge] => {
+    const roofed = data.tracks[mine][0] >= ROOFED, sunk = sunken(ground, p, side) > 0, most = sunk ? BASIN : SHARED, beside = [most, most];
+    /** The nearest track on each side of a spot that can share its bed: how far away it is, how much higher, which one, and where. */
+    type Next = { far: number; by: number; track: number; at: Point };
+    const next = (own: number, p: Point) => {
+      const found: (Next | null)[] = [null, null];
+      others(own, p.x, p.z, most, (dx, dz, y, low, u, w, piece) => {
+        const off = dx * side[0] + dz * side[1], k = off < 0 ? 0 : 1, far = Math.abs(off);
+        if (!low || far <= 0.25) return;
+        if (own === mine) beside[k] = Math.min(beside[k], far);
+        if (far >= (found[k]?.far ?? most) || Math.abs(dz * side[0] - dx * side[1]) >= 1 || Math.abs(y - p.y) >= 1 || Math.abs(u * side[0] + w * side[1]) >= 0.35 * Math.hypot(u, w)) return;
+        if (sunk && roofed !== data.tracks[piece.track][0] >= ROOFED || far >= SHARED && ground(p.x + dx, p.z + dz) <= y - 0.2) return;
+        found[k] = { far, by: y - p.y, track: piece.track, at: { x: p.x + dx, y, z: p.z + dz } };
+      });
+      return found;
+    };
+    return next(mine, p).map((n, k): Edge => {
+      // In a cutting the other track has to reach as far as this one, or there would be a hole between them.
+      const back = n && sunk ? next(n.track, n.at)[1 - k] : n;
+      return n && back && Math.abs(back.far - n.far) < 0.7 ? { wide: Math.max(1.2, n.far / 2) + 0.15, up: Math.abs(n.by) < 0.25 ? 0 : n.by / 2, shared: true } : { wide: sunk ? Math.max(1.5, Math.min(APART, beside[k] / 2)) : HALF, up: 0, shared: false };
+    }) as [Edge, Edge];
   };
   /** A line with points where the room beside it changes. */
   const beds = (own: number, line: Point[], roofed: boolean) => {
@@ -294,17 +311,14 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
       const rim = [0, 1].map((s) => [i, i + 1].map((j) => { const e = laid?.edges[j][s]; return { wide: e?.wide ?? HALF, up: e?.up ?? 0 }; })), bent = rim.map((r) => r.some((e) => Math.abs(e.up) > 0.04)), reach = (s: number, j: number) => (bent[s] ? 1.2 : rim[s][j].wide);
       bed.quad(beside(i, -reach(0, 0), 0.2), beside(i, reach(1, 0), 0.2), beside(i + 1, reach(1, 1), 0.2), beside(i + 1, -reach(0, 1), 0.2), [0, 1, 0], [-reach(0, 0), reach(1, 0), reach(1, 1), -reach(0, 1)], v, shade(BED));
       for (const s of [0, 1]) if (bent[s]) { const way = s ? 1 : -1; bed.quad(beside(i, way * 1.2, 0.2), edge(i, way), edge(i + 1, way), beside(i + 1, way * 1.2, 0.2), [0, 1, 0], [1.2, rim[s][0].wide, rim[s][1].wide, 1.2], v, shade(BED)); }
-      over.quad(beside(i, -1.35, 0), beside(i, 1.35, 0), beside(i + 1, 1.35, 0), beside(i + 1, -1.35, 0), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], v, shade(BED));
-      bed.quad(beside(i, -reach(0, 0), 0.2), beside(i, reach(1, 0), 0.2), beside(i + 1, reach(1, 1), 0.2), beside(i + 1, -reach(0, 1), 0.2), [0, 1, 0], [-reach(0, 0), reach(1, 0), reach(1, 1), -reach(0, 1)], v, BED);
-      for (const s of [0, 1]) if (bent[s]) { const way = s ? 1 : -1; bed.quad(beside(i, way * 1.2, 0.2), edge(i, way), edge(i + 1, way), beside(i + 1, way * 1.2, 0.2), [0, 1, 0], [1.2, rim[s][0].wide, rim[s][1].wide, 1.2], v, BED); }
-      const lay = (from: number, to: number, look: number) => {
+      const lay = (from: number, to: number, only: number) => {
         if (to - from < 0.01) return;
         const at = (off: number, d: number): Point => { const a = beside(i, off, 0), b = beside(i + 1, off, 0), t = (d - v[0]) / (long || 1); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };
-        over.quad(at(-1.35, from), at(1.35, from), at(1.35, to), at(-1.35, to), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], [from, from, to, to], look);
+        over.quad(at(-1.35, from), at(1.35, from), at(1.35, to), at(-1.35, to), [0, 1, 0], [-1.35, 1.35, 1.35, -1.35], [from, from, to, to], shade(BED + only));
       };
-      lay(Math.max(gone, joint[0]), Math.min(gone + long, clear), BED);
-      if (gone < joint[0]) { const to = Math.min(gone + long, joint[0]); later.push(() => lay(v[0], to, BED + RAILS)); }
-      if (gone + long > clear) { const from = Math.max(gone, clear); later.push(() => lay(from, v[2], BED + RAILS)); }
+      lay(Math.max(gone, joint[0]), Math.min(gone + long, clear), 0);
+      if (gone < joint[0]) { const to = Math.min(gone + long, joint[0]); later.push(() => lay(v[0], to, RAILS)); }
+      if (gone + long > clear) { const from = Math.max(gone, clear); later.push(() => lay(from, v[2], RAILS)); }
       /** A bar along the track: how far from its middle, how wide, and its height over the rails. */
       const bar = (off: number, wide: number, low: number, high: number, kind: number, from = 0, to = 1) => {
         const at = (k: number, t: number, up: number): Point => { const a = beside(i, off + k * wide / 2, -up), b = beside(i + 1, off + k * wide / 2, -up); return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t }; };

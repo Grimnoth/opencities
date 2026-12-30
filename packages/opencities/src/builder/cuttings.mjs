@@ -1,4 +1,5 @@
 // Where tracks go down into the ground: under a street, or into a tunnel. The map says where a tunnel begins, and how steep the way down is follows from how much room a train needs under what lies over it.
+import { footingOf } from "../engine/footing.ts";
 import { packed, thin, unpacked } from "./trains.mjs";
 
 const { max, min, abs, hypot, ceil, floor } = Math;
@@ -12,6 +13,8 @@ export const INSIDE = 40;
 export const SUNK = 0.5;
 /** How high rails on the ground lie over it. */
 const FREE = 0.3;
+/** Tracks this near to each other share a cutting. */
+const BESIDE = 12;
 const CELL = 24;
 const easy = (l) => EASY[l.kind] ?? EASY.other, steep = (l) => STEEP[l.kind] ?? STEEP.other;
 
@@ -50,7 +53,26 @@ export function dig({ nodes, links }, ground, streets) {
     for (const n of spread(ends.map((k) => [k, 0]), () => 1, (v, had) => v < (had ?? 30), (o) => !under(o)).keys()) for (const i of nodes[n].links) if (!under(links[i])) (links[i].streets ??= []).push(street);
   }
   const caps = new Map(); for (const g of kept) for (const [n, v] of g.caps) caps.set(n, min(v, caps.get(n) ?? Infinity));
-  for (const [n, v] of spread([...caps], easy, (v, had) => v < (had ?? Infinity) && v < 9e3)) { const p = nodes[n]; p.cap = max(v, floorOf.get(n) ?? -Infinity); }
+  const lay = (from) => { for (const [n, v] of spread(from, easy, (v, had) => v < (had ?? Infinity) && v < 9e3)) { const p = nodes[n]; p.cap = min(p.cap, max(v, floorOf.get(n) ?? -Infinity)); } };
+  lay([...caps]);
+  // Tracks side by side in one cutting share its floor. One that stays up on the ground beside a ramp doesn't go down with it.
+  const cut = (n) => n.over - n.cap > 0.3 && n.cap < Infinity, squares = new Map(), sq = (v) => floor(v / CELL);
+  for (const l of links) { const A = nodes[l.a], B = nodes[l.b]; if (under(l) || l.bridge || !cut(A) || !cut(B)) continue; for (let i = sq(min(A.x, B.x) - BESIDE); i <= sq(max(A.x, B.x) + BESIDE); i++) for (let j = sq(min(A.y, B.y) - BESIDE); j <= sq(max(A.y, B.y) + BESIDE); j++) { const k = i * 1e5 + j, list = squares.get(k); if (list) list.push([A, B]); else squares.set(k, [[A, B]]); } }
+  for (let round = 0; round < 4; round++) {
+    const lower = [];
+    nodes.forEach((n, index) => {
+      if (!cut(n) || !n.links.length) return;
+      const o = nodes[other(index, links[n.links[0]])], u = o.x - n.x, v = o.y - n.y; let least = n.cap;
+      for (const [A, B] of squares.get(sq(n.x) * 1e5 + sq(n.y)) ?? []) {
+        if (A === n || B === n) continue;
+        const p = B.x - A.x, q = B.y - A.y, long = p * p + q * q || 1, t = ((n.x - A.x) * p + (n.y - A.y) * q) / long; if (t < 0 || t > 1 || abs(p * u + q * v) < 0.95 * Math.sqrt(long * (u * u + v * v)) || hypot(n.x - A.x - p * t, n.y - A.y - q * t) > BESIDE) continue;
+        const cap = A.cap + (B.cap - A.cap) * t; if (n.cap - cap < 3) least = min(least, cap);
+      }
+      if (n.cap - least > 0.05) lower.push([index, least]);
+    });
+    if (!lower.length) break;
+    lay(lower);
+  }
   return { groups, kept };
 }
 /** Undoes `sink`: tracks, trains and platforms go back up to the ground, and the first meters of the tunnels are left out. `linkAt` gives the link outside a tunnel that a piece of track was drawn from. */
@@ -136,4 +158,14 @@ function leadsOf({ nodes, links }, ground) {
     }
   });
   return out;
+}
+
+/** The trees of a place without those on its tracks and in their cuttings. `bytes` is its `trees.bin`: east and north in half meters, then the height and shape. */
+export function treesBeside(bytes, rails, ground) {
+  const list = new Int16Array(new Uint8Array(bytes).buffer), feet = footingOf(rails, ground), kept = [];
+  for (let i = 0; i + 2 < list.length; i += 3) {
+    const x = list[i] / 2, z = -list[i + 1] / 2, cut = feet.cut(x, z);
+    if (!(cut && !cut.roofed) && !feet.on(x, z)) kept.push(list[i], list[i + 1], list[i + 2]);
+  }
+  return kept.length === list.length ? bytes : Buffer.from(new Int16Array(kept).buffer);
 }

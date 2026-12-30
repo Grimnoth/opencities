@@ -1,6 +1,6 @@
 import { ShapeUtils, Vector2 } from "three";
 import { HALF, lineOf, onGround, ROOFED, type Point, type Rails } from "./rails.ts";
-import { APART, roofAt, SLAB } from "./cuttings.ts";
+import { APART, BASIN, roofAt, SLAB } from "./cuttings.ts";
 import type { Ground } from "./hills.ts";
 import { platformsOn } from "./viaducts.ts";
 
@@ -83,7 +83,7 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
     let far = Infinity, y = 0, k = -1, one = false, other = false;
     for (const i of near(x, z).rails) {
       if (!onGround(all[i + 6])) continue;
-      const at = from(i, x, z); if (at.past || at.far > APART * 1.45) continue;
+      const at = from(i, x, z); if (at.past || at.far > BASIN / 2 + 0.3) continue;
       // Which side of the track this is, whichever way its line runs.
       const dx = all[i + 3] - all[i], dz = all[i + 5] - all[i + 2], side = ((x - all[i]) * dz - (z - all[i + 2]) * dx) * (dx + dz * 1e-3);
       if (side < 0) one = true; else other = true;
@@ -93,8 +93,10 @@ export function footingOf({ tracks, platforms, viaducts = [] }: Pick<Rails, "tra
     const up = land(x, z), deep = up - y + 0.2;
     return deep > 0.3 ? { y: y - 0.2, deep, roofed: all[k + 6] >= ROOFED, roof: roofAt(y, up) + SLAB } : null;
   };
+  /** Whether a spot lies between the ends of the ties of a track on the ground in the open. */
+  const on = (x: number, z: number) => near(x, z).rails.some((k) => { if (all[k + 6] > 1) return false; const { far, past } = from(k, x, z); return far < 1.5 && !past; });
   return {
-    beside, bank, cut, cuts,
+    beside, bank, cut, cuts, on,
     /** The top of the banks and of the platforms that stand on the ground, or -Infinity. */
     ground(x: number, z: number) {
       let up = bank(x, z);
