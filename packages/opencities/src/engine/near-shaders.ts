@@ -147,6 +147,7 @@ export const nearFragment = /* glsl */ `
           paint *= mix(1.0, high, close * (1.0 - smoothstep(0.006, 0.03, px)));
         }
       }
+    #ifndef SOLID
     } else if (vKind == 10 || vKind == 11) {
       // A picture can repeat. From far away it stays inside its own spot on the sheet.
       vec4 spot = uSpots[vSpot]; vec2 dx = dFdx(vPicture), dy = dFdy(vPicture); float wide = max(1.0, 8.0 * max(length(dx), length(dy)));
@@ -162,6 +163,7 @@ export const nearFragment = /* glsl */ `
       cover = mix(clamp((c.a - 0.5) / max(fwidth(c.a), 0.001) + 0.5, 0.0, 1.0), c.a, max(blur, smoothstep(0.02, 0.1, max(length(dx), length(dy)))));
       if (cover < 0.05) discard;
       paint *= c.rgb; rough = 0.5; lamp = 0.9;
+    #endif
     } else if (weathered) {
       float grain = 1.0 - smoothstep(0.03, 0.12, px);
       // Limestone is warmer than the open sky makes it look.

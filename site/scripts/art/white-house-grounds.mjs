@@ -9,7 +9,7 @@ import { join } from "node:path";
 import sharp from "sharp";
 import { grounds } from "../../../packages/opencities/src/builder/cities/us-washington.mjs";
 import { project } from "../../../packages/opencities/src/builder/geo.mjs";
-import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
+import { addLandmark, saveModel } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { withShape } from "../../../packages/opencities/src/engine/tree-shapes.mjs";
 import { withPictures } from "./masonry.mjs";
 import { gon, inside, kit, rect, roll, smooth } from "./temple-kit.mjs";
@@ -88,7 +88,8 @@ function flat(k, far) {
   const f = floor(k, far ? 0.5 : 0.05), n = far ? 28 : 72, step = far ? 9 : 2.5;
   // What stands on the ground already: the buildings, and the slope up to the north door.
   for (const r of [[[-40, -2], [33, -2], [33, 44], [-40, 44]], rect(0, -5, 51, 17), [[-110, -37.8], [-79.4, -37.8], [-79.4, -7.3], [-110, -7.3]], [[-79.4, -31.6], [-63.6, -31.6], [-63.6, -7], [-79.4, -7]], [[-77, -9], [-26, -9], [-26, 1.5], [-77, 1.5]]]) f.shape(null, r);
-  f.band(null, northDrive, WIDE, step);
+  // The drive's own paving goes a little under both ends of the ramp, so no gap shows where they meet.
+  const under = ([ax, ay], [bx, by]) => [ax + (bx - ax) * 0.2, ay + (by - ay) * 0.2]; f.band(null, [under(northDrive[0], northDrive[1]), ...northDrive.slice(1, -1), under(northDrive.at(-1), northDrive.at(-2))], WIDE, step);
   // The helipad: the seal of the president in black and white granite, 100 feet across, with its path to the house.
   if (far) { f.ring("stone #63656a", PAD[0], PAD[1], 0, PAD[2] * 0.36, n); f.ring("stone #3b3d43", PAD[0], PAD[1], PAD[2] * 0.36, PAD[2] * 0.68, n); f.ring("stone #a5a4a4", PAD[0], PAD[1], PAD[2] * 0.68, PAD[2] * 0.73, n); f.ring("stone #55575c", PAD[0], PAD[1], PAD[2] * 0.73, PAD[2] * 0.93, n); f.ring("stone #cbc9c8", PAD[0], PAD[1], PAD[2] * 0.93, PAD[2], n); } else f.shape(null, gon(PAD[0], PAD[1], PAD[2], n));
   f.shape(GRANITE, [[-2.2, -47.4], [2.2, -47.4], [2.9, -34], [-2.9, -34]]); f.band(GRANITE, FRONT, 5.6, step); f.shape(GRANITE, [[-6.5, -30.5], [6.5, -30.5], [3.4, -19], [-3.4, -19]]);
@@ -181,7 +182,9 @@ async function build() {
 const [file, plain] = await build();
 if (process.argv.includes("--place")) {
   const folder = "places/us/washington", read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), { center } = read("place.json");
-  await addLandmark(folder, file, { building: "w990977037", id: "white-house-grounds", name: "White House South Lawn", by: "andyszy", at: grounds.center, plain, open: true, hollow: true, source: "https://www.openstreetmap.org/way/990977037", license: "ODbL-1.0", notes: "Outlines are from OpenStreetMap. The helipad, the granite drive and the colors are drawn by eye from openly licensed photos of October 2026, and the seal on the helipad is the public domain drawing, without its words, because the map never names a country. The site of the new East Wing is bare earth. The lamps, the shrubs in the beds, the vegetables and the tables are estimates. The real lawn falls about 11 m toward the south. The map is flat here, so it is left out." }, console.log);
+  const model = await addLandmark(folder, file, { building: "w990977037", id: "white-house-grounds", name: "White House South Lawn", by: "andyszy", at: grounds.center, plain, open: true, hollow: true, source: "https://www.openstreetmap.org/way/990977037", license: "ODbL-1.0", notes: "Outlines are from OpenStreetMap. The helipad, the granite drive and the colors are drawn by eye from openly licensed photos of October 2026, and the seal on the helipad is the public domain drawing, without its words, because the map never names a country. The site of the new East Wing is bare earth. The lamps, the shrubs in the beds, the vegetables and the tables are estimates. The real lawn falls about 11 m toward the south. The map is flat here, so it is left out." }, console.log);
+  // The map has these too: the fence around the grounds, and the low walls that the house's own slope covers. `npm run fences` leaves them out.
+  saveModel(folder, { ...model, fences: ["w238385551", "w238456704", "w238458067", "w244112777", "w330832670", "w824377827", "w1444732734", "w1444732735", "w1444732736", "w1444732737", "w1445434534", "w1445437605", "w1445437606", "w1445437612", "w1445437613"] });
   // The trees go straight into trees.bin. The ones already within the fence make room for them, so this can run again.
   const to = project(center).to, trees = new Int16Array(new Uint8Array(readFileSync(join(folder, "trees.bin"))).buffer), kept = [], [lat, lon] = grounds.center, mid = to({ lat, lon });
   for (let i = 0; i + 2 < trees.length; i += 3) if (!inside([(trees[i] - mid[0]) / 2, (trees[i + 1] - mid[1]) / 2], FENCE)) kept.push(trees[i], trees[i + 1], trees[i + 2]);

@@ -1,0 +1,68 @@
+{
+  "id": "w54869293",
+  "name": "Artrix",
+  "by": "dirk1978",
+  "facts": {
+    "height": {
+      "value": 16,
+      "source": "https://environment.data.gov.uk/survey",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://environment.data.gov.uk/survey",
+    "https://commons.wikimedia.org/wiki/File:Artrix_Bromsgrove_02.JPG"
+  ],
+  "notes": "A plain shape without its sign. Both boxes, their places and their heights are measured from the points of the Environment Agency's laser scan, which stands 3 meters northeast of the outline on the map. Colors are estimated from an open photo and the contributor's own drone video.",
+  "sections": [
+    {
+      "outline": [
+        [
+          52.338735,
+          -2.051826
+        ],
+        [
+          52.338549,
+          -2.051582
+        ],
+        [
+          52.338718,
+          -2.051235
+        ],
+        [
+          52.338905,
+          -2.051479
+        ]
+      ],
+      "top": 8.9,
+      "wall": "#4d5058",
+      "roofColor": "#8d9194",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          52.338816,
+          -2.051652
+        ],
+        [
+          52.338635,
+          -2.051415
+        ],
+        [
+          52.33872,
+          -2.051241
+        ],
+        [
+          52.338901,
+          -2.051478
+        ]
+      ],
+      "base": 8.9,
+      "top": 16,
+      "wall": "#dfe4e6",
+      "roofColor": "#83796c",
+      "windows": "none"
+    }
+  ]
+}

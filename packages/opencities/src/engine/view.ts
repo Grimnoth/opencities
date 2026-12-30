@@ -1,5 +1,6 @@
 import { meaning } from "./gesture.ts";
 import { sunFlare } from "./flare.ts";
+import { solid } from "./solid.ts";
 import { carVertex } from "./shaders.ts";
 import { vehicleFrame, type VehiclePose } from "./vehicle.ts";
 import * as THREE from "three";
@@ -931,6 +932,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     } else renderer.render(city.scene, camera);
     city.finish(renderer);
     flare.draw(camera, city.sun(), dt, still, wake);
+    solid(renderer);
     if (!revealed && coming?.covered()) reveal();
     if(releaseDraw){setTimeout(releaseDraw,0);releaseDraw=undefined}
     if (shot && revealed) { const done = shot; shot = null; keep(done); }

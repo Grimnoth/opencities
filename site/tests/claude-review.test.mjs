@@ -229,7 +229,9 @@ test("Claude reads a pull request's code as it was written, on every page", asyn
 });
 
 test("Claude's card has one short line for a phone, and a card without it still counts", () => {
-  assert.equal(cardFrom({ card: { ...CARD, glance: `A tram on\nMain Street. ${"x".repeat(200)}` } }).glance.length, 90);
+  assert.equal(cardFrom({ card: { ...CARD, glance: `A tram on\nMain Street. ${"x".repeat(200)}` } }).glance, "A tram on Main Street.…");
+  assert.equal(cardFrom({ card: { ...CARD, glance: "Back closes the phone swipe view in the review queue; small conflicting changes go under Needs a person" } }).glance, "Back closes the phone swipe view in the review queue; small conflicting changes go under…", "never half a word");
+  assert.equal(cardFrom({ card: { ...CARD, glance: "x".repeat(200) } }).glance.length, 90);
   assert.ok(cardFrom({ card: { ...CARD, glance: "A tram on\nMain Street." } }).glance === "A tram on Main Street.");
   assert.ok(cardFrom({ card: CARD }) && !("glance" in cardFrom({ card: CARD })));
   assert.ok(WITH_CARD.properties.card.required.includes("glance"));
