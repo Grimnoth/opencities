@@ -4,13 +4,14 @@ import { caughtUp, handed, prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
 import { lawn, patches, patchFor } from "./lawn.ts";
+import { PAVED } from "./paved.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
 export type Spot = { index: number; name: string; /** Its own spot in the scene. */ at: THREE.Vector3; box: THREE.Box3; /** A building made of sections, which are drawn like the rest of the city. */ sections?: { get: (signal: AbortSignal) => Promise<Part[]>; triangles: number; known: number } };
 /** What detail takes on the graphics chip. */
 export type Cost = { triangles: number; bytes: number };
-type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** Where each picture is on the sheet. */ spots?: number[][] };
+type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** It lies on the street, over the asphalt. */ paving?: boolean; /** Where each picture is on the sheet. */ spots?: number[][] };
 type Shown = { spot: Spot; cost: Cost; away: () => void; own?: Own };
 type Patch = { /** Whether someone walks on this lawn or near it. */ wanted: (feet: THREE.Vector3) => boolean; rank: (feet: THREE.Vector3) => number; follow: (feet: THREE.Vector3 | undefined, dt: number, left: Cost, first: boolean, overlap: boolean) => void };
 type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3; grass?: Patch };
@@ -256,6 +257,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(32768, 32768, 32768), 57000);
       const shadow = new THREE.WebGLRenderTarget(side, side, { format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(side, side, THREE.UnsignedIntType) });
       const material = new THREE.ShaderMaterial({ defines: host.skin.defines, vertexShader: nearVertex, fragmentShader: nearFragment, side: THREE.DoubleSide, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { ...host.skin.uniforms, uSheet: { value: sheet }, uSpots: { value: Array.from({ length: 16 }, (_, i) => new THREE.Vector4(...(head.spots?.[i] ?? [0, 0, 1, 1]))) }, uOwnMap: { value: shadow.depthTexture }, uOwnView: { value: new THREE.Matrix4() }, uOwnCell: { value: 1 }, uFoot: { value: spot.at.y } } });
+      if (head.paving) material.setValues(PAVED);
       const mesh = new THREE.Mesh(g, material);
       mesh.position.set(spot.at.x + head.low[0], spot.at.y + head.low[1], spot.at.z + head.low[2]);
       mesh.scale.setScalar(head.step);

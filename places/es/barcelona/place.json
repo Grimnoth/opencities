@@ -323,6 +323,7 @@
       "license": "CC BY 4.0",
       "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
       "used": "Aerial photos"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/barcelona-passeig-de-gracia.mjs","used":"Hexagonal tiles of the Passeig de Gràcia"}
   ]
 }

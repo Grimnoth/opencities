@@ -1,0 +1,212 @@
+{
+  "id": "ch/zurich",
+  "name": "Zurich",
+  "region": "Canton of Zurich",
+  "country": "Switzerland",
+  "names": {
+    "zh": {
+      "name": "苏黎世",
+      "region": "苏黎世州"
+    },
+    "es": {
+      "name": "Zúrich",
+      "region": "Zúrich"
+    },
+    "fr": {
+      "name": "Zurich",
+      "region": "Canton de Zurich"
+    },
+    "ja": {
+      "name": "チューリッヒ",
+      "region": "チューリッヒ州"
+    },
+    "de": {
+      "name": "Zürich",
+      "region": "Kanton Zürich"
+    },
+    "pt": {
+      "name": "Zurique",
+      "region": "Zurique"
+    },
+    "it": {
+      "name": "Zurigo",
+      "region": "Canton Zurigo"
+    },
+    "ko": {
+      "name": "취리히",
+      "region": "취리히주"
+    },
+    "hi": {
+      "name": "ज़्यूरिख़",
+      "region": "ज़्यूरिख़ कैन्टन"
+    },
+    "pl": {
+      "name": "Zurych",
+      "region": "Zurych"
+    },
+    "ru": {
+      "name": "Цюрих",
+      "region": "Цюрих"
+    },
+    "he": {
+      "name": "ציריך",
+      "region": "קנטון ציריך"
+    },
+    "fi": {
+      "name": "Zürich",
+      "region": "Zürich"
+    },
+    "ar": {
+      "name": "زيورخ",
+      "region": "كانتون زيورخ"
+    },
+    "id": {
+      "name": "Zürich",
+      "region": "Kanton Zürich"
+    },
+    "tr": {
+      "name": "Zürih",
+      "region": "Zürih"
+    },
+    "vi": {
+      "name": "Zürich",
+      "region": "Zürich"
+    },
+    "ne": {
+      "name": "Zürich",
+      "region": "Zürich"
+    },
+    "th": {
+      "name": "ซูริก",
+      "region": "ซูริก"
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.374,
+    8.54
+  ],
+  "reach": 5000,
+  "population": 443037,
+  "populationSource": "https://www.openstreetmap.org/relation/1682248",
+  "qualifies": "Zurich has about 443,037 people.",
+  "osm": "relation/1682248",
+  "wikidata": "Q72",
+  "style": "zurich",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 52903,
+    "drawn": 44200,
+    "recorded": 43554,
+    "floors": 196,
+    "guessed": 450,
+    "sections": 30383,
+    "bridges": 582,
+    "trees": 110000,
+    "mappedTrees": 117943
+  },
+  "relief": 310,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      47.3702,
+      8.5436
+    ],
+    "facing": 8,
+    "distance": 420,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      47.3697,
+      8.54195
+    ],
+    "facing": 74
+  },
+  "landmarks": [
+    {"id":"w36916418","name":"Grossmünster","names":{"zh":"苏黎世大教堂","es":"Grossmünster","fr":"Grossmünster","ja":"グロスミュンスター","de":"Grossmünster","it":"Grossmünster","ko":"그로스뮌스터","pl":"Grossmünster","ru":"Гроссмюнстер","he":"גרוסמינסטר","fi":"Grossmünster","id":"Grossmünster","tr":"Grossmünster","th":"โกรสมึนส์เทอร์"}},
+    {"id":"r4281153","name":"Swiss National Museum","names":{"zh":"瑞士国家博物馆","es":"Museo Nacional de Zúrich","fr":"Musée national de Zurich","ja":"スイス国立博物館","de":"Landesmuseum Zürich","pt":"Museu Nacional Suíço","it":"Museo nazionale Zurigo","ko":"스위스 국립박물관","ru":"Швейцарский национальный музей Цюрих","he":"המוזיאון הלאומי של שוויצריה","id":"Museum Nasional Swiss","th":"พิพิธภัณฑ์แห่งชาติสวิส"}},
+    {"id":"w31966519","name":"Zurich Opera House","names":{"zh":"蘇黎世歌劇院","es":"Teatro de ópera de Zúrich","fr":"Opéra de Zurich","ja":"チューリッヒ歌劇場","de":"Opernhaus Zürich","pt":"Ópera de Zurique","it":"Opernhaus Zürich","ko":"취리히 오페라 하우스","ru":"Цюрихский оперный театр","he":"בית האופרה של ציריך","fi":"Zürichin ooppera","ar":"دار أوبرا زيورخ","tr":"Opernhaus Zürich"}},
+    {"id":"w192151232","name":"ETH Zurich Main Building","wikidata":"Q14565994","names":{"de":"Hauptgebäude der ETH Zürich"}},
+    {"id":"w334161815","name":"Uetliberg Lookout Tower","wikidata":"Q780436","names":{"de":"Aussichtsturm Uetliberg"}}
+  ],
+  "private": [
+    "w1115794973",
+    "n12367751136"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "license": "Free for any use, with the source named",
+      "notice": "©swisstopo",
+      "name": "Federal Office of Topography swisstopo, swissALTI3D, edited by OpenCities",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swissalti3d",
+      "used": "Bare ground"
+    },
+    {
+      "license": "Free for any use, with the source named",
+      "notice": "©swisstopo",
+      "name": "Federal Office of Topography swisstopo, swissSURFACE3D Raster, edited by OpenCities",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster",
+      "used": "Heights and shapes of roofs, towers that the map has no sections for, and how high bridges stand"
+    },
+    {
+      "license": "Free for any use, with the source named",
+      "notice": "©swisstopo",
+      "name": "Federal Office of Topography swisstopo, swissSURFACE3D Raster, edited by OpenCities",
+      "url": "https://www.swisstopo.admin.ch/en/height-model-swisssurface3d-raster",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/36916418",
+      "used": "Shape of Grossmünster"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/89967877",
+      "used": "Shape of Fraumünster"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/24701951",
+      "used": "Shape of St. Peter"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/33854803",
+      "used": "Shape of Predigerkirche"
+    },
+    {
+      "license": "Free for any use, with the source named; Copernicus Sentinel data terms (free, full and open)",
+      "notice": "©swisstopo",
+      "name": "Federal Office of Topography swisstopo, SWISSIMAGE 10 cm, edited by OpenCities. Beyond the map, contains modified Copernicus Sentinel data 2025",
+      "url": "https://www.swisstopo.admin.ch/en/orthoimage-swissimage-10",
+      "used": "Aerial photos"
+    }
+  ]
+}

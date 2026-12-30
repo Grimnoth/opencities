@@ -36,7 +36,7 @@ export function DevHeader({ page }: { page: DevPage }) {
   }, [language]);
   return (
     <>
-      <Header github={false} />
+      <Header github={false} account />
       <nav ref={row} aria-label={t("dev.all")} className="flex overflow-x-auto border-b border-line bg-page px-2 text-base whitespace-nowrap sm:px-3">
         {ALL.map((d) => <a key={d.page} href={addressIn(language, d.path)} aria-current={d.page === page ? "page" : undefined} className="-mb-px flex min-h-11 items-center border-b-2 border-transparent px-2 text-muted hover:text-ink sm:px-3 aria-[current=page]:border-ink aria-[current=page]:font-medium aria-[current=page]:text-ink">{t(`dev.${d.page}`)}</a>)}
       </nav>

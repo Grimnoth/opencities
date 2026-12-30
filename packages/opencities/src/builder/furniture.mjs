@@ -1,8 +1,8 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { METERS } from "./geo.mjs";
+import { inside, METERS } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
-import { binsIn, furnitureIn } from "./records.mjs";
+import { binsIn, furnishedIn, furnitureIn } from "./records.mjs";
 
 export const KINDS = ["hydrant", "bin", "bench", "planter"];
 const compass = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split(" ");
@@ -88,6 +88,9 @@ export function furnitureFrom(elements, { center: [lat, lon], reach }, { builtIn
   for (const list of Object.values(spots)) list.sort(([a], [b]) => a.charCodeAt(0) - b.charCodeAt(0) || +a.slice(1) - +b.slice(1));
   const fill = KINDS.filter((k) => mayFill(k, spots[k].length, reach, typed, pillars));
   const paint = paintOf(spots.hydrant.map(([id]) => tags.get(id)));
+  // These still count above, because the city does have them.
+  const furnished = furnishedIn([lat, lon]);
+  if (furnished.length) for (const k of KINDS) spots[k] = spots[k].filter(([, a, b]) => !furnished.some((ring) => inside([a, b], ring)));
   return { counts, file: { source: "OpenStreetMap contributors", license: "ODbL", read: new Date().toISOString().slice(0, 10), fill, typed, pillars, paint, spots } };
 }
 

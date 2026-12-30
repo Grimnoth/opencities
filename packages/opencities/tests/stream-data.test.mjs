@@ -7,6 +7,7 @@ import { buildingGeometry } from "../src/engine/build.ts";
 import { compact } from "../src/engine/corners.ts";
 import { applyEdits, howKnown } from "../src/engine/data.ts";
 import { decksOf, groundOf } from "../src/engine/hills.ts";
+import { hutsIn } from "../src/engine/huts.ts";
 import { modelGeometry } from "../src/engine/models.ts";
 import { partGeometry } from "../src/engine/parts.ts";
 import { cut } from "../src/engine/squares.ts";
@@ -25,7 +26,7 @@ const scene = applyEdits(originals, edits, place.center), facts = read("facts.js
 const known = (id) => howKnown(id, facts, edits);
 
 test("Philadelphia streams small squares without changing building numbers, sections, or raised roads", () => {
-  const { base, spots, rows, details } = cut(scene, place.center, look.tiles, known, true);
+  const { base, spots, rows, details } = cut(scene, place.center, look.tiles, known, true), huts = new Set([...hutsIn(scene, known)].map((i) => scene.buildings[i][0]));
   const ordinary = cut(scene, place.center, look.tiles, known);
   // Three requests per round. Leave room for up to 22 round trips when someone asks for the whole city.
   assert.ok(spots.length <= 66, `Philadelphia needs ${spots.length} square requests`);
@@ -36,10 +37,10 @@ test("Philadelphia streams small squares without changing building numbers, sect
   assert.deepEqual(knownIn(rows), knownIn(ordinary.rows));
   assert.ok(Object.keys(knownIn(rows)).length, "preserve building facts in the squares");
   assert.deepEqual([...rows.values()].flatMap(({ b }) => b).sort(([a], [b]) => a - b),
-    originals.buildings.map((row, index) => [index, ...row]).filter(([, id]) => !edits.buildings[id]?.sections?.length));
+    originals.buildings.map((row, index) => [index, ...row]).filter(([, id]) => !edits.buildings[id]?.sections?.length && !huts.has(id)));
   const groups = new Set(), parts = [];
   for (const { p, t, x = [] } of rows.values()) {
-    assert.equal(t.length, 0, "Philadelphia keeps its flat roofs");
+    assert.ok(t.every((part) => huts.has(part[9]) && !part[2]), "Philadelphia keeps its flat roofs");
     for (const group of new Set(p.map((part) => part[8]))) {
       assert.ok(!groups.has(group), `sections in group ${group} share one square`);
       groups.add(group);

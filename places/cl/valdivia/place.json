@@ -224,6 +224,12 @@
       "used": "Shape of Museo de la Cerveza"
     },
     {
+      "name": "luisns",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/valdivia-plaza.mjs",
+      "used": "Shape of Plaza de la República and its bandstand"
+    },
+    {
       "name": "Contains modified Copernicus Sentinel data 2026",
       "license": "Copernicus Sentinel data terms (free, full and open)",
       "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",

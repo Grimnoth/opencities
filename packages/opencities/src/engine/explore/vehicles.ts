@@ -71,7 +71,7 @@ const fragment = /* glsl */ `
     else if (part == 10.0) { c = vec3(0.045, 0.048, 0.054); gloss = 0.08; rise = 0.5; spark = 1.0; }
     // Door lines fade into the paint before they are too thin to draw.
     else if (part == 11.0) { float thin = smoothstep(5.0, 17.0, away); c = mix(vec3(0.006), vColor, thin); gloss = 0.075 * thin; rise = 0.5 * thin; spark = thin; }
-    c *= light;
+    c *= light + spilledOn(cameraPosition + vRay, n, vAt.y);
     vec3 ray = vRay / max(away, 0.001), r = reflect(ray, n);
     // The same gray as the sky itself in rain.
     vec3 sky = mix(uHorizon, mix(uMid, uHorizon * 0.88, uStorm), smoothstep(0.0, 0.34, r.y));

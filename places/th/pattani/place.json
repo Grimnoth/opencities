@@ -1,0 +1,114 @@
+{
+  "id": "th/pattani",
+  "name": "Pattani",
+  "region": "Pattani Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "北大年",
+      "region": "北大年府"
+    },
+    "fr": {
+      "name": "Pattani",
+      "region": "Pattani"
+    },
+    "th": {
+      "name": "ปัตตานี",
+      "region": "จังหวัดปัตตานี"
+    },
+    "de": {
+      "name": "Pattani",
+      "region": "Provinz Pattani"
+    }
+  },
+  "kind": "city",
+  "center": [
+    6.872,
+    101.272
+  ],
+  "reach": 4000,
+  "elevation": 0,
+  "population": 43631,
+  "populationSource": "https://www.openstreetmap.org/node/2160837232",
+  "qualifies": "Pattani has about 43,631 people.",
+  "osm": "node/2160837232",
+  "wikidata": "Q236781",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 329,
+    "drawn": 329,
+    "recorded": 0,
+    "floors": 4,
+    "guessed": 325,
+    "sections": 12,
+    "bridges": 53,
+    "trees": 60098,
+    "mappedTrees": 98,
+    "joined": 33961,
+    "blocks": 18213,
+    "canopy": 303322
+  },
+  "relief": 6,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      6.86186,
+      101.25597
+    ],
+    "facing": 287,
+    "distance": 80,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      6.86195,
+      101.2556
+    ],
+    "facing": 287,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w1337106151","name":"Pattani Central Mosque","wikidata":"Q4844625","names":{"ar":"مسجد فطاني المركزي","th":"มัสยิดกลางปัตตานี"}},
+    {"id":"w1563525127","name":"Krue Se Mosque","wikidata":"Q1136335","names":{"zh":"库塞清真寺","ja":"マスジド・クルーセ","de":"Krue-Se-Moschee","ar":"مسجد كرو سي","id":"Masjid Krue Se","tr":"Krue Se Camii","th":"มัสยิดกรือเซะ"}},
+    {"id":"w1337111627","name":"Lim Ko Niao Shrine","wikidata":"Q40980487","names":{"zh":"北大年靈慈宮","th":"ศาลเจ้าแม่ลิ้มกอเหนี่ยว"}},
+    {"id":"w1337146202","name":"Pattani City Pillar Shrine","names":{"th":"ศาลหลักเมืองปัตตานี"}},
+    {"id":"w1337277037","name":"Pattani Skywalk","names":{"th":"สกายวอล์คปัตตานี"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    }
+  ]
+}

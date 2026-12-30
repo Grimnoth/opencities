@@ -285,6 +285,12 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-supyo-paving.mjs",
       "used": "Shape of Supyo-ro"
+    },
+    {
+      "name": "andyszy",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-mmca.mjs",
+      "used": "Shape of National Museum of Modern and Contemporary Art, Seoul"
     }
   ]
 }

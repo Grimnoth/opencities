@@ -1,9 +1,10 @@
 // What every street with paving of its own needs: a line to lay it along, the map's ground under it, and strips that hold people up. seoul-supyo-paving.mjs and rio-copacabana-promenade.mjs are older and do it by themselves.
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
-import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
+import { addLandmark, addToScene, saveModel } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { groundOf } from "../../../packages/opencities/src/engine/hills.ts";
 import { withPictures } from "./masonry.mjs";
+import { faceDown, wrongWith } from "./stops.mjs";
 import { glb, shape } from "./tools.mjs";
 
 const mix = (a, b, t) => a + (b - a) * t, dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -30,17 +31,25 @@ export function paver(folder, script) {
     /**
      * Makes one model around `[x, y]`. Detail loads near a model's middle, so a street longer than about 500 m takes several.
      * It follows the ground by itself. Without `terrainFit` the builder would bury the light version, as the foot of a building.
-     * `draw` gets the detailed shape, the light one, a list for pictures, and `put(x, y, h)`: a spot `h` meters over the ground.
+     * `draw` gets the detailed shape, the light one, a list for pictures, `put(x, y, h)`: a spot `h` meters over the ground, and `stop(outline)`.
+     * Give `stop` the outline of everything that people bump into, about 10 cm inside its edge, and draw it at least 85 cm over the ground in the light version. The rest of the paving stays free.
      */
     async model({ at: [ox, oy], ...o }, draw) {
       named[o.building] = o.name;
-      const near = shape(), far = shape(), pictures = [], 
+      const near = shape(), far = shape(), pictures = [], stops = [],
         // The map stands a model on the builder's ground, in whole decimeters, which can differ from the ground it draws by a few of them.
         foot = Math.round(10 * builder([ox * 2, oy * 2])) / 10, file = `.cache/${o.id}.glb`, plain = `.cache/${o.id}-far.glb`;
-      draw({ near, far, pictures, put: (x, y, h) => [x - ox, up(x, y) - foot + h, oy - y] });
+      draw({ near, far, pictures, put: (x, y, h) => [x - ox, up(x, y) - foot + h, oy - y], stop: (outline) => stops.push(outline) });
+      const corners = (s) => [...s.sets.values()].flatMap((p) => Array.from({ length: p.length / 3 }, (_, i) => { const [x, y] = [ox + p[3 * i], oy - p[3 * i + 2]]; return [x, y, p[3 * i + 1] + foot - up(x, y)]; })), wrong = faceDown([...corners(near), ...pictures.flatMap((p) => corners({ sets: new Map([[p, p.position]]) }))]) ?? wrongWith(corners(near), corners(far), stops);
+      if (wrong) throw new Error(`${o.id}: ${wrong}`);
       mkdirSync(".cache", { recursive: true });
       writeFileSync(file, pictures.length ? withPictures(glb(near), pictures) : glb(near)); writeFileSync(plain, glb(far));
-      try { await addLandmark(folder, file, { plain, open: true, partly: true, terrainFit: true, at: [center[0] + oy / KY, center[1] + ox / KX], by, source: url, credit: by, license: "MIT", ...o }, console.log); } finally { for (const f of [file, plain]) unlinkSync(f); }
+      try { await addLandmark(folder, file, { plain, open: !stops.length, partly: true, terrainFit: true, paving: true, at: [center[0] + oy / KY, center[1] + ox / KX], by, source: url, credit: by, license: "MIT", ...o }, console.log); } finally { for (const f of [file, plain]) unlinkSync(f); }
+      if (!stops.length) return;
+      const model = JSON.parse(readFileSync(`${folder}/models/${o.id}.json`, "utf8")), whole = (n) => Math.round(n * 1e6) / 1e6;
+      model.houses = stops.map((P) => ({ building: o.building, outline: P.map(([x, y]) => [whole(center[0] + y / KY), whole(center[1] + x / KX)]) }));
+      saveModel(folder, model);
+      writeFileSync(`${folder}/scene.json`, JSON.stringify(addToScene(scene(), model, center)));
     },
     /** Holds people up between two distances along a line, `h` meters over the ground. It reaches `half` meters to both sides of `u`, and also past its two ends. */
     hold({ at }, from, to, u, half, h) {

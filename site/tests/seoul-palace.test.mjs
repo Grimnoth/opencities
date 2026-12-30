@@ -5,7 +5,7 @@ import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { area, inside, middle, project } from "../../packages/opencities/src/builder/geo.mjs";
 import { grounds } from "../scripts/art/seoul-grounds.mjs";
-import { courts } from "../scripts/art/seoul-palace.mjs";
+import { courts, tile } from "../scripts/art/seoul-palace.mjs";
 
 const center = [37.579, 126.977];
 const hall = [0, 0, 40, 0, 40, 30, 0, 30];
@@ -122,4 +122,17 @@ test("Seoul has no other unrecorded buildings over 11 m in the palace grounds", 
   for (const [id, top, ...flat] of scene.buildings) check(id, top, flat);
   for (const p of scene.parts) check(p[9], p[0], p.slice(10));
   assert.deepEqual(unexpected, []);
+});
+
+test("on the old grounds a gallery gets its own tiled roofs, and no roof is left to the paint of the city", () => {
+  const l = [0, 0, 60, 0, 60, 60, 50, 60, 50, 10, 0, 10], away = hall.map((v) => v + 5000);
+  const kept = [[12, 0, 0, 0, 0, 0, "", "", 4, "w4", ...away], [12, 0, 1, 4, 0, 3, "#aa6250", "#123456", 5, "w5", ...hall]];
+  const scene = { parts: [[12, 4, 0, 0, 0, 0, "#c68080", "", 1, "w1", ...l], [14, 0, 0, 0, 0, 0, "", "", 2, "w2", ...hall], [30, 14, 1, 6, 0, 0, "", "", 2, "w2", ...hall], ...structuredClone(kept)] };
+  assert.equal(tile(scene, center), 3);
+  const gallery = scene.parts.filter((p) => p[9] === "w1");
+  assert.ok(gallery.length > 1 && gallery.every((p) => p[0] === 12 && p[1] === 4 && p[2] === 3 && p[7] === "#545454"));
+  assert.ok(Math.abs(gallery.reduce((sum, p) => sum + area(ring(p.slice(10))), 0) / area(ring(l)) - 1) < 0.01);
+  assert.deepEqual(scene.parts.filter((p) => p[9] === "w2").map((p) => p[7]), ["#bab7ae", "#545454"]);
+  assert.deepEqual(scene.parts.slice(-2), kept);
+  assert.equal(tile(scene, center), 0);
 });

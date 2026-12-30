@@ -9,8 +9,10 @@ import { cornersOf } from "../src/builder/models.mjs";
 import { siteModel } from "../src/builder/site-model.mjs";
 import { Color } from "three";
 import { DIRT, RUBBLE, STEEL } from "../src/engine/fence.mjs";
+import { worldOf } from "../src/engine/explore/collide.ts";
 import { groundOf } from "../src/engine/hills.ts";
 import { modelGeometry } from "../src/engine/models.ts";
+import { solidsOf } from "../src/engine/pick.ts";
 
 // Both sites and scene load net, which chooses its cache folder just once.
 const temp = mkdtempSync(join(tmpdir(), "sites-")), cache = process.env.OPENCITIES_CACHE;
@@ -150,6 +152,22 @@ test("dirt, rubble and steel take snow as ground does, and the crane and other m
   assert.ok(roof.size > 0 && !lying.some((c) => roof.has(c)));
   // Another model may use the same color on a real roof.
   assert.equal(count({ ...model, site: undefined }).yard.size, 0);
+});
+
+test("people and cars stand on a site's dirt as it is drawn, not on the ground below it", () => {
+  // A ridge, and a hollow that the dirt spans.
+  for (const earth of [() => 0, (x) => 6 - 0.45 * Math.abs(x - 3.2), (x, z) => -0.6 * Math.exp(-((x - 9) ** 2 + (z + 7) ** 2) / 9)]) {
+    const model = siteModel("w2", square(60), earth), points = cornersOf(model), world = worldOf(solidsOf({ buildings: [], models: [model] }, earth, true), earth, []);
+    const dirt = model.faces.find(([color]) => color === DIRT).slice(2);
+    for (let i = 0; i < dirt.length; i += 3) {
+      const [x, y, north] = [0, 1, 2].map((j) => (points[dirt[i]][j] + points[dirt[i + 1]][j] + points[dirt[i + 2]][j]) / 30), z = -north, up = Math.max(y, earth(x, z));
+      assert.ok(Math.abs(world.ground(x, z) - up) < 1e-6);
+      assert.ok(Math.abs(world.floor(x, earth(x, z) + 0.05, z) - up) < 1e-6);
+    }
+    assert.equal(world.ground(40, 0), earth(40, 0));
+    world.setSolids([], () => 0);
+    assert.equal(world.ground(5, 5), earth(5, 5));
+  }
 });
 
 test("an empty construction lot supersedes its nested tower, not at the planned height", () => {

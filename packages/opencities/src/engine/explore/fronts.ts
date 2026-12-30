@@ -182,7 +182,7 @@ const vertex = /* glsl */ `
 
 const fragment = /* glsl */ `
   uniform vec3 uSun, uBeam, uShade, uHorizon, uSky, uMid, uGlare, uDisc;
-  uniform float uNight, uStorm, uSnow, uFar;
+  uniform float uNight, uStorm, uSnow, uRain, uFar;
   varying vec3 vWorld; varying vec4 vLocal; varying float vAway, vDist;
   flat varying vec4 vShop; flat varying vec3 vN, vPaint; varying float vOpen;
 
@@ -514,7 +514,7 @@ const fragment = /* glsl */ `
         cloth = mix(cloth,vec3(.91,.89,.84),smoothstep(.25 - aa,.25 + aa,stripe));
       }
       if (face == 2. && gl_FrontFacing) cloth = mix(cloth,vec3(.94,.96,1.),uSnow * .65);
-      c = cloth * light * (gl_FrontFacing ? 1. : .68) * (1. - .14 * uStorm * (1. - uSnow));
+      c = cloth * light * (gl_FrontFacing ? 1. : .68) * (1. - .14 * uRain * (1. - uSnow));
     }
     gl_FragColor = vec4(mix(c,uHorizon,smoothstep(uFar * .32,uFar * 1.25,vDist)),1.);
   }

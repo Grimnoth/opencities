@@ -79,7 +79,9 @@ if (unread) {
 }
 console.log(code.length ? "Code lane: you have read its code." : "Data lane: it changes no code.");
 if (train) console.log("For a train: none of it runs here. GitHub's checks and the train run it.");
-const found = places.flatMap((p) => ["facts.json", "street.json", "about.json"].filter((f) => changed.includes(`places/${p}/${f}`) && existsSync(join(tree, "places", p, f))).flatMap((f) => privateIn(JSON.parse(readFileSync(join(tree, "places", p, f), "utf8"))).map(([where, what]) => `${p}/${f}, ${where}: ${what}`)));
+// Also a map that belongs to a city, in examples/<name>/map.
+const listed = changed.filter((f) => /^(places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/(facts|street|about)\.json$/.test(f) && existsSync(join(tree, f)));
+const found = listed.flatMap((f) => privateIn(JSON.parse(readFileSync(join(tree, f), "utf8"))).map(([where, what]) => `${f.replace(/^places\//, "")}, ${where}: ${what}`));
 for (const f of found) console.log(`! Maybe a private detail: ${f}`);
 if (!train) { console.log("Installing..."); await must("npm", ["ci", "--no-audit", "--no-fund"], { ...at, bare: true }); }
 const results = train ? [] : await checks(tree, places, { BASE: main, AUTHOR: pr.author.login }), rows = [], shots = {}, speeds = {}, tours = {}, lacks = (p) => missing(shots[p], placeAt(tree, p).landmarks ?? []);

@@ -4,7 +4,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { lookOf, STYLES } from "../src/engine/styles.ts";
+import { COUNTRY_ROOFS, lookOf, ownLook, roofTones, STYLES } from "../src/engine/styles.ts";
+import { tilesOf } from "../src/engine/house-roofs.ts";
+import { pitched } from "../src/engine/parts.ts";
 import { checkOtherStyles, checkStyle, checkStyleName, withLook } from "../src/look.mjs";
 
 const root = fileURLToPath(new URL("../../../places/", import.meta.url)), json = (f) => JSON.parse(readFileSync(f, "utf8"));
@@ -84,4 +86,24 @@ test("a place that leaves a shared style names the place left alone on it", () =
     put(b, "xx/b", "city");
     assert.deepEqual(other([a, b], ["city"]), [], "one place may use city alone");
   } finally { rmSync(root, { recursive: true }); }
+});
+test("a country's usual roofs go on any shared style, but never over a place's own colors or a park's", () => {
+  const seoul = lookOf({ id: "kr/seoul", style: "tokyo" });
+  assert.deepEqual({ ...seoul, ...STYLES.tokyo, clay: undefined }, { ...STYLES.tokyo, pitched: seoul.pitched, tanks: seoul.tanks, clay: undefined }, "only the roofs differ");
+  assert.equal(seoul.roofs, COUNTRY_ROOFS.kr.roofs);
+  assert.equal(lookOf({ id: "jp/tokyo", style: "tokyo" }), STYLES.tokyo);
+  assert.equal(ownLook({ id: "jp/tokyo", style: "tokyo" }), undefined);
+  assert.equal(lookOf({ id: "kr/seoul", style: "seoul", look: STYLES.city }), STYLES.city);
+  assert.equal(lookOf({ id: "kr/seoraksan", style: "park" }), STYLES.park);
+  assert.equal(lookOf({ id: "mx/leon", style: "tokyo" }).tiles, undefined, "flat roofs only");
+  for (const [country, roofs] of Object.entries(COUNTRY_ROOFS)) assert.deepEqual(checkStyle(JSON.parse(JSON.stringify(lookOf({ id: `${country}/any`, style: "city" })))), [], country);
+});
+test("the shader gets six roof colors, and three keep the shares they always had", () => {
+  assert.deepEqual(roofTones(["a", "b", "c"]), ["a", "a", "b", "b", "c", "c"]);
+  assert.deepEqual(new Set(roofTones(["a", "b", "c", "d", "e"])).size, 5);
+});
+test("a style says how many low houses have a pitched roof", () => {
+  const rows = Array.from({ length: 2000 }, (_, i) => [`w${i + 1}`, 12, 0, 0, 24, 0, 24, 16, 0, 16]), share = (look) => pitched(rows, tilesOf(look)).tiled.length / rows.length;
+  assert.ok(Math.abs(share({ tiles: ["#5b5f62"] }) - 0.85) < 0.04);
+  assert.ok(Math.abs(share({ tiles: ["#5b5f62"], pitched: 0.2 }) - 0.2) < 0.04);
 });

@@ -16,6 +16,7 @@ Where the parts of the temple's yard stand was measured with these photos and th
 - the round shrine in the inner court, which no open photo shows
 - the depth of the open pavilion east of the flagstaff, because the photo shows only its west side
 - the walls of the long north hall, because the photos show little more than its roof
+- how long and how high the red steps to the north gate are. The photo of the gate shows them, with about 60 steps, and the road at their foot. The height is the drop of the ground on the map, about 15 m.
 
 How the east gate looks isn't known, so there is only the opening that the map has.
 

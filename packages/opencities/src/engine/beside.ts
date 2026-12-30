@@ -102,7 +102,9 @@ const UNCUT = /* glsl */ `
 `;
 
 /** Draws the cities next to this one in the same picture, so a map has no end where another one begins. Each spot is drawn by one city only. */
-export function besides({ place, low, renderer, base, get, rest, gone, eye, wake, credit, sky }: {
+export function besides({ place, low, renderer, base, get, rest, gone, eye, wake, credit, sky, clock }: {
+  /** The open map's own, so lights that cross from one map to the next move as one. */
+  clock: City["clock"];
   sky: City["pictures"]["uniforms"];
   place: Place & { beside: Neighbor[]; shapes?: number };
   /** How high the lowest ground is above the sea. */
@@ -145,7 +147,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       material.needsUpdate = true;
     }
   });
-  let street = false, closed = false, ready = false, help = false, time: Parameters<City["setTime"]>[0] | null = null, weather: Parameters<City["setWeather"]>[0] = null, bloom: boolean | null = null;
+  let street = false, closed = false, ready = false, help = false, time: Parameters<City["setTime"]>[0] | null = null, weather: Parameters<City["setWeather"]> = [null], bloom: boolean | null = null;
   let calm = { key: "", since: 0 }, again: ReturnType<typeof setTimeout> | undefined;
   const over = () => closed || gone();
   const sizes = near.map((a) => a.shapes ?? 0), room = ROOM - (place.shapes ?? 0);
@@ -189,7 +191,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     if (quit()) return;
     const from = (a: [number, number]): [number, number] => { const [e, n] = flatten(theirPlace.center)(a); return [e / 2, n / 2]; }, { near: close, mid } = theirPlace.photoSpots ?? {};
     const looked = [close, mid, theirPlace.view?.at, theirPlace.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([e, n]): [number, number] => [e, -n]);
-    const city = await buildCity(data, lookOf(theirPlace), { base: large, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), style: theirPlace.style, country: theirPlace.id.split("/")[0], left: drivesLeft(theirPlace.id), ...(theirPlace.merry && { christmas: theirPlace.center }), ...(theirPlace.clock && { hours: `${folder}/hours.json` }), blossoms: theirPlace.blossoms, first: true, stream: plan.stream === true }, rest);
+    const city = await buildCity(data, lookOf(theirPlace), { base: large, photos: theirPlace.photos, spots: { ...(close && { near: from(close) }), ...(mid && { mid: from(mid) }) }, ...(theirPlace.photoSpots && looked.length && { focus: looked }), style: theirPlace.style, country: theirPlace.id.split("/")[0], left: drivesLeft(theirPlace.id), ...(theirPlace.lit && { lights: theirPlace.center, again: wake }), ...(theirPlace.merry && { christmas: theirPlace.center }), ...(theirPlace.clock && { hours: `${folder}/hours.json` }), blossoms: theirPlace.blossoms, first: true, stream: plan.stream === true }, rest);
     if (quit()) return city.dispose();
     let shown = false;
     const coming = bringIn({
@@ -201,7 +203,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     });
     await coming.opening;
     if (quit()) { coming.stop(); return city.dispose(); }
-    city.setHelp(help); if (time) city.setTime(time); city.setWeather(weather); city.setBloom(bloom);
+    city.setHelp(help); if (time) city.setTime(time); city.setWeather(...weather); city.setBloom(bloom);
     for (let n = 0; n < 3; n++) city.settle(1);
     await city.load(renderer, wake, rest);
     if (quit()) { coming.stop(); return city.dispose(); }
@@ -212,6 +214,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     // The programs are ready before the first picture that needs them.
     await prepare(renderer, city.scene, new THREE.PerspectiveCamera(), null, quit);
     if (quit()) { coming.stop(); return city.dispose(); }
+    city.clock.value = clock.value;
     open[i] = { slot, own, city, x, z, y: zeroOf(data.hills, theirPlace) - low, stop: coming.stop };
     credit(theirPlace.sources);
     void coming.whole.then(() => { if (!over() && open[i]?.city === city) { city.shade(); wake(); } });
@@ -299,11 +302,12 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       });
       renderer.autoClear = true;
       shared.uCutOn.value = 0;
+      each(({ city }) => city.play(renderer));
     },
     setHelp(on: boolean) { help = on; each(({ city }) => city.setHelp(on)); },
     setTime(t: Parameters<City["setTime"]>[0]) { time = t; each(({ city }) => city.setTime(t)); },
     setBloom(on: boolean | null) { bloom = on; each(({ city }) => city.setBloom(on)); },
-    setWeather(w: Parameters<City["setWeather"]>[0]) { weather = w; each(({ city }) => city.setWeather(w)); },
+    setWeather(...w: Parameters<City["setWeather"]>) { weather = w; each(({ city }) => city.setWeather(...w)); },
     restore() { each(({ city }) => city.restore(renderer, wake)); },
     /** Keep just the other side of the crossing warm, including the view looking back. */
     park(keep?: string) {

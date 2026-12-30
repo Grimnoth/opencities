@@ -24,6 +24,8 @@ export const ASKED = [
 const STEP = 12, CELL = 24;
 /** From a road up to the rails on a bridge over it, from rails to a road over them, and from a street to the rails of a viaduct. */
 const OVER = 6, UNDER = 5.6, VIADUCT = 7;
+/** From the ground over a tunnel's mouth down to its tracks, where a bridge goes into a hillside. */
+const INTO = 5;
 /** Meters of climb for each meter of track. */
 const CLIMB = 0.03;
 /** Where the map's ground is steeper than any railway, a bank up to this high evens it out. */
@@ -189,6 +191,46 @@ export function raise({ nodes, links }, { ground, roads, bridges, wet, measured,
     if (long >= 160) for (const k of group) need[k] = max(need[k], nodes[k].under + VIADUCT);
     else if (river.length) for (const k of group) need[k] = max(need[k], nodes[k].under + min(VIADUCT, 2 + long * 0.05));
   });
+  // A bridge that ends in a hillside goes in with room for a train under the ground there, and comes down to it no steeper than a track can. A road that it crosses keeps its `OVER` meters wherever that slope leaves room. Closer to the hill the hill wins, and the road gets what is left, because a train that drives through a hillside looks worse than a low bridge.
+  const low = [], ceiling = cap.slice();
+  nodes.forEach((n, i) => {
+    if (n.tunnel || most.has(i) || !n.links.some((l) => links[l].tunnel) || !n.links.some((l) => links[l].bridge)) return;
+    // The ground can still be low right behind the mouth, where a model draws a hall. The first ground that covers the tunnel counts.
+    // Where two tunnels start at one mouth, the lower ground counts.
+    let roof = null;
+    const near = new Map([[i, 0]]), ways = [i];
+    for (const at of ways) for (const k of nodes[at].links) {
+      const l = links[k], o = l.a === at ? l.b : l.a, a = nodes[at], b = nodes[o], far = near.get(at) + l.long;
+      if (!l.tunnel) continue;
+      const v = [0.5, 1].map((s) => ground(a.x + (b.x - a.x) * s, a.y + (b.y - a.y) * s)).find((h) => h > n.under + INTO);
+      if (v !== undefined) roof = min(roof ?? Infinity, v); else if (far < 30 && far < (near.get(o) ?? Infinity) - 0.01) { near.set(o, far); ways.push(o); }
+    }
+    if (roof !== null) { cap[i] = min(cap[i], max(n.low, roof - INTO)); low.push(i); }
+  });
+  const hills = [...low];
+  while (low.length) { const i = low.pop(); for (const l of nodes[i].links) { const o = links[l].a === i ? links[l].b : links[l].a, v = max(cap[i] + STEEPEST * links[l].long, nodes[o].low, most.get(o) ?? -Infinity); if (links[l].bridge && v < cap[o] - 0.01) { cap[o] = v; low.push(o); } } }
+  // Where the height of a bridge is already known and too close to a hill for that slope, the tracks go down from there in one even slope, not in a step. Every hill has its own, because a short bridge can have one at both ends.
+  // The slope follows how far a spot is from the hill and from the known height, so tracks side by side get the same. It leaves the mouths of other tunnels alone.
+  const hill = new Set(hills);
+  const walk = (start) => {
+    const far = new Map([[start, 0]]), todo = [start];
+    while (todo.length) {
+      const i = todo.shift(); if (i !== start && (most.has(i) || hill.has(i))) continue;
+      for (const l of nodes[i].links) { const o = links[l].a === i ? links[l].b : links[l].a, d = far.get(i) + links[l].long; if (links[l].bridge && d < (far.get(o) ?? Infinity) - 0.01) { far.set(o, d); todo.push(o); } }
+    }
+    return far;
+  };
+  // Where a spot leads to several hills, the lowest of their slopes counts, so a branch to one hill isn't lifted for another.
+  const gentle = new Map();
+  for (const m of hills) {
+    const down = walk(m), known = [...down.keys()].filter((i) => most.has(i)).map((i) => [most.get(i), walk(i)]);
+    for (const [n, d] of down) {
+      let v = cap[m] + STEEPEST * d;
+      for (const [top, up] of known) if (up.has(n)) v = max(v, cap[m] + ((top - cap[m]) * d) / (d + up.get(n)));
+      gentle.set(n, min(gentle.get(n) ?? Infinity, v));
+    }
+  }
+  for (const [n, v] of gentle) if (!most.has(n) && !hill.has(n)) cap[n] = min(ceiling[n], max(cap[n], v));
   nodes.forEach((_, i) => { need[i] = min(need[i], cap[i]); });
   const other = (n, l) => (links[l].a === n ? links[l].b : links[l].a);
   for (let k = 0; k < 300; k++) for (let i = 0; i < nodes.length; i++) { const n = nodes[k % 2 ? nodes.length - 1 - i : i]; if (!n.inner) continue; let sum = 0, all = 0; for (const l of n.links) { const w = 1 / max(1, links[l].long), o = nodes[links[l].a] === n ? nodes[links[l].b] : nodes[links[l].a]; sum += o.up * w; all += w; } n.up = max(n.low - (n.bridge ? 0 : 99), sum / all); }
@@ -211,10 +253,30 @@ export function raise({ nodes, links }, { ground, roads, bridges, wet, measured,
   const floorOf = nodes.map((n, i) => (n.tunnel ? -Infinity : most.has(i) ? n.up : max(n.low, need[i])));
   for (let k = 0; k < 24; k++) for (let i = 0; i < nodes.length; i++) { const j = k % 2 ? nodes.length - 1 - i : i, n = nodes[j]; if (n.tunnel || most.has(j) || n.links.length < 2) continue; let sum = 0, all = 0; for (const l of n.links) { const o = nodes[other(j, l)]; if (o.tunnel) continue; const w = 1 / max(1, links[l].long); sum += o.up * w; all += w; } if (all) n.up = min(cap[j], max(floorOf[j], n.up * 0.4 + (sum / all) * 0.6)); }
   // A tunnel goes down from its mouth, so trains sink into the ground instead of vanishing.
-  const deep = new Map(); let edge = nodes.flatMap((n, i) => (!n.tunnel && n.links.some((l) => links[l].tunnel) ? [i] : []));
-  for (const i of edge) deep.set(i, 0);
-  while (edge.length) { const next = []; for (const i of edge) for (const l of nodes[i].links) { const o = other(i, l), d = deep.get(i) + links[l].long; if (nodes[o].tunnel && d < (deep.get(o) ?? 160)) { deep.set(o, d); next.push(o); } } edge = next; }
-  nodes.forEach((n, i) => { if (n.tunnel) n.up = n.under - min(8, (deep.get(i) ?? 160) * 0.05); });
+  // The two nearest mouths of every spot in a tunnel, as [mouth, meters]. Of mouths equally far away the lowest counts first, so the order of the map's tracks doesn't matter.
+  const first = ([m, d], [k, e]) => (abs(d - e) > 0.01 ? d - e : nodes[m].up - nodes[k].up || nodes[m].x - nodes[k].x || nodes[m].y - nodes[k].y);
+  const near = new Map(); let edge = nodes.flatMap((n, i) => (!n.tunnel && n.links.some((l) => links[l].tunnel) ? [i] : []));
+  for (const i of edge) near.set(i, [[i, 0]]);
+  while (edge.length) {
+    const next = new Set();
+    for (const i of edge) for (const l of nodes[i].links) {
+      const o = other(i, l); if (!links[l].tunnel || !nodes[o].tunnel) continue;
+      for (const [m, d] of near.get(i)) { const had = near.get(o) ?? [], far = d + links[l].long, same = had.find((v) => v[0] === m); if (same ? far >= same[1] - 0.01 : had.length > 1 && first([m, far], had[1]) >= 0) continue; near.set(o, [...had.filter((v) => v !== same), [m, far]].sort(first).slice(0, 2)); next.add(o); }
+    }
+    edge = [...next];
+  }
+  // It never climbs with the hill above it: a train goes on at the height of the mouth, and from one mouth to the other in one even slope.
+  const slope = nodes.map(() => 0.05);
+  nodes.forEach((n, i) => {
+    if (!n.tunnel) return;
+    const [[p, d] = [], [q, e] = []] = near.get(i) ?? []; if (p === undefined) { n.up = n.under - 8; return; }
+    const level = q === undefined ? nodes[p].up : (nodes[p].up * e + nodes[q].up * d) / (d + e); if (q !== undefined) slope[i] += abs(nodes[p].up - nodes[q].up) / (d + e);
+    n.up = min(level, d < 40 ? max(level, n.under) : n.under) - min(8, d * 0.05);
+  });
+  // Where the ground over it dips, it comes down to the dip and up again no steeper than that. The slope counts from the mouth too: where the ground falls faster than a track can, the slope wins over the depth.
+  const mouths = [...near.keys()].filter((i) => !nodes[i].tunnel), even = (start, way) => { while (start.length) { const next = new Set(); for (const i of start) for (const l of nodes[i].links) { const o = other(i, l), v = nodes[i].up + way * max(slope[i], slope[o]) * links[l].long; if (nodes[o].tunnel && links[l].tunnel && (nodes[o].up - v) * way > 0.01) { nodes[o].up = v; next.add(o); } } start = [...next]; } };
+  even([...mouths, ...nodes.flatMap((n, i) => (n.tunnel ? [i] : []))], 1);
+  even(mouths, -1);
   return tracks;
 }
 /** How high the bridges are, where a laser scan of the place says so: [point, height]. The map can end a bridge a little before the ground is as high as the tracks, so it goes on along them until it is. */

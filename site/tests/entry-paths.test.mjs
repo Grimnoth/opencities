@@ -61,7 +61,7 @@ function project(t) {
   const git = (...a) => { const r = spawnSync(GIT, a, { cwd: root, env, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
   const write = (file, text) => { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), text); };
   const save = (file, text) => { write(file, text); git("add", "-A"); git("commit", "-qm", file); return git("rev-parse", "HEAD"); };
-  for (const f of ["site/scripts", "site/src/lib", "site/src/i18n", "docs/reviewing.md", ...["tour", "languages", "wikidata", "net"].map((n) => `packages/opencities/src/builder/${n}.mjs`)]) cpSync(join(import.meta.dirname, "../..", f), join(root, f), { recursive: true });
+  for (const f of ["site/scripts", "site/src/lib", "site/src/i18n", "docs/reviewing.md", ...["tour", "languages", "wikidata", "net"].map((n) => `packages/opencities/src/builder/${n}.mjs`), "packages/opencities/src/private.mjs"]) cpSync(join(import.meta.dirname, "../..", f), join(root, f), { recursive: true });
   mkdirSync(far); mkdirSync(bin);
   git("init", "-q", "--bare", "-b", "main", far); git("init", "-q", "-b", "main");
   for (const [key, value] of [["user.name", "Test"], ["user.email", "test@example.com"], ["commit.gpgsign", "false"]]) git("config", key, value);

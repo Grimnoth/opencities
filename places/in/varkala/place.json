@@ -106,7 +106,7 @@
     "guessed": 44160,
     "sections": 82,
     "bridges": 4,
-    "trees": 60073,
+    "trees": 60050,
     "mappedTrees": 73,
     "canopy": 429008
   },
@@ -204,13 +204,13 @@
     {
       "name": "OpenStreetMap contributors; OpenGeoHub, GEDTM30 v1.2 (CC BY 4.0)",
       "license": "ODbL-1.0",
-      "url": "https://www.openstreetmap.org/way/104721494",
+      "url": "https://www.openstreetmap.org/way/104721492",
       "used": "Shape of Varkala Cliff"
     },
     {
       "name": "OpenStreetMap contributors; OpenGeoHub, GEDTM30 v1.2 (CC BY 4.0)",
       "license": "ODbL-1.0",
-      "url": "https://www.openstreetmap.org/way/104721492",
+      "url": "https://www.openstreetmap.org/way/104721494",
       "used": "Shape of Varkala Cliff"
     },
     {
@@ -224,6 +224,78 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/relation/5641402",
       "used": "Shape of South Cliff"
+    },
+    {
+      "name": "Tuzanna / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardanaswamitemple-Entrance.jpg",
+      "used": "Photos that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Shajinss / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardhana_Swami_temple.jpg",
+      "used": "Photo that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Dev / Wikimedia Commons",
+      "license": "CC0 1.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardhana_swamy_temple.jpg",
+      "used": "Photo that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Alexey Komarov / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Janardanaswamy_Temple_-_panoramio_(1).jpg",
+      "used": "Photos that Janardhana Temple is drawn after"
+    },
+    {
+      "name": "Pratheepps / Wikimedia Commons",
+      "license": "public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Sivagiri_(1).jpg",
+      "used": "Photo that Sivagiri Mutt is drawn after"
+    },
+    {
+      "name": "Akhilan / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Sivagiri_Mandapam.jpg",
+      "used": "Photo that Sivagiri Mutt is drawn after"
+    },
+    {
+      "name": "Shajinss / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Beach_cliff.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Shantham11 / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Papanasam_beach,_Varkala.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Tuderna / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:South_Cliff_Varkala_-_panoramio.jpg",
+      "used": "Photos that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Alexey Komarov / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_Beach-2016-01-25.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Alexey Komarov / Wikimedia Commons",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Varkala_beach_-_panoramio.jpg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
+    },
+    {
+      "name": "Navaneeth Krishnan S / Wikimedia Commons",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Cliff_at_Varkala_beach.jpeg",
+      "used": "Photo that Varkala Cliff and South Cliff are drawn after"
     }
   ]
 }

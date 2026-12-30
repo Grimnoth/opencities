@@ -1,24 +1,26 @@
 import * as THREE from "three";
-import { unpack, USUAL } from "../garden-kinds.mjs";
+import { TALL, unpack, USUAL } from "../garden-kinds.mjs";
 import type { World } from "./collide.ts";
 import type { Piece, Roads } from "./roads.ts";
 import type { Solid } from "../pick.ts";
 import type { Post } from "./things.ts";
+import { nearby } from "./nearby.ts";
 
-type Kind = "hedge" | "block" | "bed" | "shrub";
+type Kind = "hedge" | "block" | "bed" | "shrub" | "meadow" | "prairie" | "wild";
 /** `gardens.json`, which the builder writes. A height or width of 0 isn't on the map. */
-export type GardenFile = { plants: [id: string, kind: Kind, line: number[], high?: number, wide?: number][] };
+export type GardenFile = { /** Millimeters in an average year, for the color of wild grass. */ rain?: number; plants: [id: string, kind: Kind, line: number[], high?: number, wide?: number][] };
 /** East and south, in meters. */
-type Spot = [x: number, z: number];
+export type Spot = [x: number, z: number];
 export type Plant = { kind: Kind; line: Spot[]; high: number; wide: number; seed: number; box: [x0: number, z0: number, x1: number, z1: number] };
 /** `cards` and `corners` are the most that are ever drawn. `leaves` is how far plants have leaves, and `reach` how far they are drawn at all. */
 export type Limits = { cards: number; corners: number; leaves: number; reach: number; thick: number };
 export const DESKTOP: Limits = { cards: 60_000, corners: 60_000, leaves: 110, reach: 240, thick: 1 };
 export const PHONE: Limits = { cards: 18_000, corners: 24_000, leaves: 60, reach: 120, thick: 0.5 };
-/** Everything is drawn again after this many meters, a little in each frame. People bump into what stands within `SOLID` meters. */
-const AGAIN = 10, SOLID = 45, FULL = 16, SPAN = 3;
+/** People bump into what stands within `SOLID` meters. */
+export const SOLID = 45;
+const FULL = 16, SPAN = 3;
 /** Shorter than this, people step over it. */
-const LOW = 0.45;
+export const LOW = 0.45;
 
 const rgb = (c: string) => new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace).toArray() as Rgb;
 type Rgb = [number, number, number];
@@ -33,7 +35,8 @@ const turned = (r: Spot[]) => r.reduce((s, [x, z], i) => { const [a, b] = r[(i +
 
 /** Reads the file into meters. */
 export function plantsOf(file: GardenFile, spot: (at: [number, number]) => readonly [x: number, z: number]): Plant[] {
-  return file.plants.map(([id, kind, steps, high, wide]) => {
+  // Tall grass is drawn by `meadow.ts`.
+  return file.plants.filter(([, kind]) => !TALL.includes(kind)).map(([id, kind, steps, high, wide]) => {
     let line = unpack(steps).map((p) => [...spot(p)] as Spot);
     // Outlines run so that the way out is always on the same side.
     if ((kind === "block" || kind === "bed") && turned(line) > 0) line = line.reverse();
@@ -41,10 +44,10 @@ export function plantsOf(file: GardenFile, spot: (at: [number, number]) => reado
     return { kind, line, high: high || (kind === "shrub" ? 1.2 : USUAL.high), wide: thick, seed: Number(id.slice(1)), box: [Math.min(...xs) - pad, Math.min(...zs) - pad, Math.max(...xs) + pad, Math.max(...zs) + pad] };
   });
 }
-const awayFrom = ({ box: [a, b, c, d] }: Plant, x: number, z: number) => Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - z, 0, z - d));
-const between = (a: Spot, b: Spot, t: number): Spot => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+export const awayFrom = ({ box: [a, b, c, d] }: Pick<Plant, "box">, x: number, z: number) => Math.hypot(Math.max(a - x, 0, x - c), Math.max(b - z, 0, z - d));
+export const between = (a: Spot, b: Spot, t: number): Spot => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 /** The parts of a straight line that are near a person, each at most `SPAN` meters long, so it follows the ground. Nothing far away takes any time, however long the line is. */
-function* parts(a: Spot, b: Spot, x: number, z: number, reach: number): Generator<[from: number, to: number, k: number]> {
+export function* parts(a: Spot, b: Spot, x: number, z: number, reach: number): Generator<[from: number, to: number, k: number]> {
   const long = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (long < 0.02) return;
   const n = Math.ceil(long / SPAN), along = ((x - a[0]) * (b[0] - a[0]) + (z - a[1]) * (b[1] - a[1])) / long, off = Math.abs((x - a[0]) * (b[1] - a[1]) - (z - a[1]) * (b[0] - a[0])) / long;
@@ -310,7 +313,8 @@ export function roomOf(roads: Pick<Roads, "near" | "away">, world: Pick<World, "
   };
 }
 
-const lit = /* glsl */ `
+/** Daylight, snow and haze on what stands at street level: plants, stairs and fences. */
+export const lit = /* glsl */ `
   uniform vec3 uSun, uBeam, uShade, uHorizon; uniform float uStorm, uFar, uSnow;
   vec3 lit(vec3 c, vec3 n, float open) {
     c = mix(c, vec3(0.93, 0.95, 0.98), uSnow * smoothstep(-0.1, 0.6, n.y) * open * 0.85);
@@ -387,14 +391,16 @@ async function spraysOf(small: boolean) {
   return t;
 }
 
+/** Shadows on the ground. Only the first one on a spot is drawn, so two never add up to a darker one. */
+export const shadeOf = (uniforms: Record<string, THREE.IUniform>) => new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
+
 /** The hedges, shrubs and flower beds near a person. `solid` hears what people can bump into. */
 export function gardenOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, file: GardenFile, spot: (at: [number, number]) => readonly [x: number, z: number], small: boolean, solid: (list: Post[]) => void) {
   const plants = plantsOf(file, spot), limits = small ? PHONE : DESKTOP, leafy = { value: limits.leaves }, picture: THREE.IUniform<THREE.Texture | null> = { value: null }, pictured = { value: 0 };
   const leaves = new THREE.ShaderMaterial({ vertexShader: cardVertex, fragmentShader: cardFragment, side: THREE.DoubleSide, uniforms: { ...uniforms, uLeaves: picture } });
   const body = new THREE.ShaderMaterial({ vertexShader: bodyVertex, fragmentShader: bodyFragment, side: THREE.DoubleSide, uniforms: { ...uniforms, uLeafy: leafy, uLeaves: picture, uPictured: pictured } });
-  // Only the first shadow on a spot is drawn, so two never add up to a darker one.
-  const shade = new THREE.ShaderMaterial({ vertexShader: castVertex, fragmentShader: castFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp, uniforms });
-  let gone = false, cx = Infinity, cz = Infinity, walls: unknown, steps: ReturnType<typeof planting> | null = null, shown = 0;
+  const shade = shadeOf(uniforms);
+  let gone = false;
   const make = () => {
     const sheet = sheetOf(limits), card = new THREE.InstancedBufferGeometry(), hull = new THREE.BufferGeometry(), dark = new THREE.BufferGeometry();
     card.setAttribute("position", new THREE.Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); card.setIndex([0, 1, 2, 0, 2, 3]);
@@ -410,29 +416,11 @@ export function gardenOf(scene: THREE.Scene, roads: Roads, world: World, uniform
       meshes[0].visible = sheet.casts > 0; meshes[1].visible = sheet.corners > 0; meshes[2].visible = sheet.cards > 0 && !!picture.value;
     }, hide() { for (const m of meshes) m.visible = false; } };
   };
-  let pages: ReturnType<typeof make>[] | null = null;
-  void spraysOf(small).then((t) => { if (gone) t.dispose(); else { picture.value = t; pictured.value = 1; if (pages && !steps) pages[shown].show(); } }, (e) => console.warn("Hedges keep their plain sides:", e));
+  // Buildings come and go while someone walks, so the room is measured again each time.
+  const drawing = nearby({ make, any: (x, z) => plants.some((p) => awayFrom(p, x, z) < limits.reach), draw: ({ sheet }, x, z) => planting(plants, x, z, sheet, limits, world.ground, roomOf(roads, world)), done: ({ sheet }) => solid(sheet.solid) });
+  void spraysOf(small).then((t) => { if (gone) t.dispose(); else { picture.value = t; pictured.value = 1; drawing.again(); } }, (e) => console.warn("Hedges keep their plain sides:", e));
   return {
-    /** `contact` changes when walls around the person arrive or change. */
-    follow(x: number, z: number, contact?: unknown) {
-      if (Math.hypot(x - cx, z - cz) >= AGAIN || contact !== walls) {
-        // While a drawing is on its way, it is finished first, or someone fast would never see one.
-        if (!steps) {
-          cx = x; cz = z; walls = contact;
-          if (!pages) { if (!plants.some((p) => awayFrom(p, x, z) < limits.reach)) return; pages = [make(), make()]; }
-          // Buildings come and go while someone walks, so the room is measured again each time.
-          steps = planting(plants, x, z, pages[1 - shown].sheet, limits, world.ground, roomOf(roads, world));
-        }
-      }
-      if (!steps || !pages) return;
-      const end = performance.now() + 1;
-      let step;
-      do { step = steps.next(); } while (!step.done && performance.now() < end);
-      if (!step.done) return;
-      steps = null;
-      pages[shown].hide(); shown = 1 - shown; pages[shown].show();
-      solid(pages[shown].sheet.solid);
-    },
-    dispose() { gone = true; steps = null; solid([]); for (const { meshes } of pages ?? []) for (const m of meshes) { m.removeFromParent(); m.geometry.dispose(); } leaves.dispose(); body.dispose(); shade.dispose(); picture.value?.dispose(); },
+    follow: drawing.follow,
+    dispose() { gone = true; solid([]); for (const { meshes } of drawing.stop()) for (const m of meshes) { m.removeFromParent(); m.geometry.dispose(); } leaves.dispose(); body.dispose(); shade.dispose(); picture.value?.dispose(); },
   };
 }

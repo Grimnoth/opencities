@@ -1,11 +1,11 @@
 import { rollOf } from "./facades.ts";
 
 /** The usual local colors, optionally with a second palette for ceramic
- * house roofs. */
-export type TilePalette = string[] | { colors: string[]; clay: string[] };
+ * house roofs, and with the share of low houses that have a pitched roof. */
+export type TilePalette = string[] | { colors: string[]; clay?: string[]; share?: number };
 /** `clay` stands beside `tiles` in a style, because apps made with an older
  * version of the package read `tiles` as a list. */
-export const tilesOf = ({ tiles, clay }: { tiles?: string[]; clay?: string[] }): TilePalette | undefined => tiles && clay ? { colors: tiles, clay } : tiles;
+export const tilesOf = ({ tiles, clay, pitched }: { tiles?: string[]; clay?: string[]; pitched?: number }): TilePalette | undefined => tiles && (clay || pitched !== undefined) ? { colors: tiles, ...(clay && { clay }), ...(pitched !== undefined && { share: pitched }) } : tiles;
 
 /** Proportions adapted from the low houses of sampa.world. The outline,
  * wall height and eligibility for a roof still come from the same survey.

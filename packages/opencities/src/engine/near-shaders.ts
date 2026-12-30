@@ -234,7 +234,7 @@ export const nearFragment = /* glsl */ `
       else if (vKind == 13) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (0.64 + 0.36 * abs(n.x * 0.8 + n.z * 0.6)) * mix(0.38, 1.0, open) * (1.0 - 0.45 * max(n.y, 0.0)) * (0.9 + 0.22 * exp(-max(over, 0.0) / 16.0)), uNight);
       else if (vKind == 12) lit = mix(lit, paint * (0.80 + 0.22 * abs(n.x * 0.8 + n.z * 0.6) + 0.16 * n.y + 0.22 * exp(-max(over, 0.0) / 5.0)), uNight);
       else if (vKind == 8) lit += warm * lamp * uNight * 0.7;
-      else lit += paint * vec3(1.0, 0.72, 0.42) * uNight * (0.22 + 0.5 * exp(-max(over, 0.0) / 22.0)) * mix(0.35, 1.0, open) * (0.65 - 0.35 * n.y);
+      else lit += paint * vec3(1.0, 0.72, 0.42) * uNight * (0.22 + 0.5 * exp(-max(over, 0.0) / 22.0)) * mix(0.35, 1.0, open) * (0.65 - 0.35 * n.y) + paint * spilledOn(vPos, n, over);
     }
     gl_FragColor = vec4(haze(lit, vDist, vPos), cover);
   }

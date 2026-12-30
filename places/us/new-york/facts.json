@@ -7281,5 +7281,7 @@
 "r21151099":{"name":"550 Madison Avenue","year":"1984","wikidata":"Q1477826","height":197},
 "r21400014":{"name":"East River Plaza Garage","height":35.9,"use":"parking","website":"https://parking.com/nyc/lot/manhattan-east-river-plaza-garage-520-east-117th-street"},
 "r21950119":{"name":"Hearthstone","height":42.7},
-"w375157262":{"name":"Brooklyn Bridge","wikidata":"Q125006"}
+"w375157262":{"name":"Brooklyn Bridge","wikidata":"Q125006"},
+"w264645706": {"name":"Flatiron Public Plazas"},
+"w265301722": {"name":"Herald Square and Greeley Square plazas"}
 }

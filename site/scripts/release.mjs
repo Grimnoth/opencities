@@ -21,6 +21,8 @@ export function minutesLeft(moves, tip, every, now = Date.now()) {
   const last = Math.max(...moves.filter((m) => m.after === tip).map((m) => Date.parse(m.timestamp)));
   return Number.isFinite(last) ? Math.max(0, Math.ceil(every - (now - last) / 60_000)) : every;
 }
+/** The job waits for the last minutes itself, because the next one can be hours away. It may take 10 minutes in all, and its own work takes about one. */
+export const soon = (left) => left > 0 && left <= 8;
 /** How long it waits between two moves: not at all, unless a maintainer sets it. A setting that isn't a whole number counts as an hour. */
 export const minutes = (said) => !said ? 0 : /^\d{1,4}$/.test(said) ? Number(said) : 60;
 /** What the benchmark machine said about a version. It is only advice for now, so this never holds anything back, but it says when it would have. */
@@ -100,7 +102,7 @@ export async function look(cwd) {
   return { from, tip, list, whole: !from || farEnough(from)(runs) };
 }
 
-async function main(go) {
+async function main(go, waited = false) {
   const cwd = process.cwd(), say = (t) => { console.log(t); if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${t}\n\n`); };
   const { from, tip, list, whole } = await look(cwd);
   // Its own pass is all that a version needs. Without the older checks, the first failure can be missing here.
@@ -108,6 +110,11 @@ async function main(go) {
   const since = from && list.length && !list.some((r) => r.passed) ? behind(await api("activity?ref=refs/heads/main&per_page=100"), from) : undefined;
   const found = decide(list, Date.now(), since), { to, blocked } = found;
   const every = minutes(process.env.RELEASE_MINUTES), left = to && from && every ? minutesLeft(await api("activity?ref=refs/heads/release&per_page=100"), from, every) : 0;
+  if (go && !waited && soon(left)) {
+    say(`${link(to.sha)} is ready, and \`release\` may move again in ${left} minutes. This job waits for that and then looks again.`);
+    await new Promise((done) => setTimeout(done, left * 60_000));
+    return main(go, true);
+  }
   if (left) say(`\`release\` stays at ${link(from)} for ${left} more minutes, because it moves only so often. ${link(to.sha)} is ready, and [its checks](${to.url}) passed.`);
   else if (to) {
     say(`${go ? "Moves" : "Would move"} \`release\` from ${from ? link(from) : "nothing"} to ${link(to.sha)}. [Its checks](${to.url}) passed.`);

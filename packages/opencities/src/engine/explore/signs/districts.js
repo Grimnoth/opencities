@@ -47,25 +47,70 @@ const corridors = new Map([
   ]],
 ]);
 
+const box = (south, north, west, east) => [[south, west], [north, west], [north, east], [south, east]];
+const portland = (name, area) => ["portland-historic", area, () => name];
+
+// Parks and historic districts: every street inside the area, or only those that `names` answers for with a string.
+// Its answer is the second line, and an empty one leaves that out.
+const areas = new Map([
+  ["us/san-francisco", [
+    // OpenStreetMap relation 8346137, about 22 m inside its edge so that Lyon Street and the city's other streets keep theirs.
+    ["presidio", [[37.78751, -122.48392], [37.78914, -122.4835], [37.78953, -122.48376], [37.78992, -122.48472], [37.79055, -122.48514], [37.79084, -122.48554], [37.79137, -122.485], [37.7933, -122.48371], [37.79826, -122.48169], [37.80038, -122.48039], [37.80225, -122.47961], [37.80304, -122.47947], [37.80338, -122.47911], [37.80513, -122.47848], [37.80783, -122.47811], [37.80843, -122.4776], [37.8102, -122.47739], [37.81076, -122.4775], [37.81066, -122.4767], [37.80956, -122.47632], [37.80926, -122.47581], [37.80838, -122.47077], [37.80758, -122.46968], [37.80664, -122.46881], [37.80635, -122.4677], [37.80567, -122.46649], [37.80487, -122.46322], [37.80547, -122.45821], [37.80615, -122.45441], [37.80507, -122.45476], [37.80585, -122.45339], [37.8059, -122.45235], [37.80617, -122.45178], [37.80647, -122.45003], [37.80652, -122.44894], [37.80483, -122.44873], [37.80399, -122.44977], [37.80279, -122.4501], [37.80167, -122.44922], [37.8013, -122.44816], [37.79522, -122.44722], [37.79523, -122.44737], [37.79404, -122.44738], [37.79404, -122.44702], [37.79229, -122.44676], [37.78751, -122.47076], [37.78792, -122.47079], [37.78713, -122.47479], [37.78701, -122.47478], [37.78728, -122.48102], [37.78752, -122.48162], [37.78729, -122.48219]], () => ""],
+  ]],
+  ["us/seattle", [
+    ["seattle-olmsted", box(47.55, 47.67, -122.36, -122.26), (name) => /^Lake Washington Boulevard( East| South)?$|^Bigelow Avenue North$/.test(name) ? "" : undefined],
+  ]],
+  ["us/new-york", [
+    // South of Fulton Street and east of West Street, but not the South Street Seaport Historic District, which has brown signs.
+    ["new-york-downtown", [[40.7098, -74.0128], [40.7102, -74.0093], [40.7072, -74.0045], [40.7062, -74.0054], [40.7056, -74.0046], [40.7051, -74.0053], [40.7034, -74.0036], [40.7005, -74.0105], [40.7008, -74.0135], [40.704, -74.0149], [40.7075, -74.0145]], (name) => name === "Broadway" ? "Canyon of Heroes" : ""],
+  ]],
+  ["us/portland", [
+    ["portland-chinatown", box(45.5234, 45.5268, -122.6748, -122.6742), (name) => name === "Northwest 4th Avenue" ? "西北第四街" : undefined],
+    portland("Alphabet District", box(45.5242, 45.5308, -122.701, -122.688)),
+    portland("Irvington", box(45.5349, 45.5484, -122.6588, -122.6379)),
+    portland("East Portland", box(45.5135, 45.5223, -122.6619, -122.6585)),
+    portland("Skidmore-Old Town", box(45.52, 45.5254, -122.6738, -122.67)),
+    portland("Yamhill", box(45.516, 45.5184, -122.6756, -122.6728)),
+    portland("Mississippi", box(45.5477, 45.5547, -122.6761, -122.6754)),
+    portland("Multnomah Village", box(45.4676, 45.4698, -122.7143, -122.7075)),
+    portland("Sullivan’s Gulch", box(45.5316, 45.5346, -122.6506, -122.6365)),
+  ]],
+]);
+function within(ring, y, x) {
+  let odd = false;
+  ring.forEach(([ay, ax], i) => {
+    const [by, bx] = ring.at(i - 1);
+    if (ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax) odd = !odd;
+  });
+  return odd;
+}
+function inArea(list, y, x, name) {
+  for (const [style, ring, names] of list ?? []) {
+    const name2 = names(name);
+    if (name2 !== undefined && within(ring, y, x)) return name2 ? { style, name2 } : { style };
+  }
+}
+
 // Road-fact plates use scene metres (positive z points south).
 export function projectedDistricts(id, spot) {
-  const areas = (corridors.get(id) ?? []).map(([style, south, north, west, east, names]) => {
+  const corridor = (corridors.get(id) ?? []).map(([style, south, north, west, east, names]) => {
     const [left, top] = spot([north, west]), [right, bottom] = spot([south, east]);
     return [style, top, bottom, left, right, names];
   });
-  return ({ x, z }, name) => match(areas, z, x, name);
+  const parks = (areas.get(id) ?? []).map(([style, ring, names]) => [style, ring.map((at) => [...spot(at)].reverse()), names]);
+  return ({ x, z }, name) => match(corridor, z, x, name) ?? inArea(parks, z, x, name);
 }
 
 export function districtSign(id, lat, lon, name) {
   // Only the Zaa'beel 1 crossing of these two roads, allowing for map refinements.
   if (id === "ae/dubai" && Math.abs(lat - 25.220382) < .0001 && Math.abs(lon - 55.300058) < .0001 &&
       (name === "شارع 49" || name === "شارع المجلس")) return { style: "dubai-zaabeel" };
-  return match(corridors.get(id), lat, lon, name);
+  return match(corridors.get(id), lat, lon, name) ?? inArea(areas.get(id), lat, lon, name);
 }
 
-function match(areas, lat, lon, name) {
-  if (!areas) return;
-  for (const [style, south, north, west, east, names] of areas) {
+function match(list, lat, lon, name) {
+  if (!list) return;
+  for (const [style, south, north, west, east, names] of list) {
     if (lat >= south && lat <= north && lon >= west && lon <= east && Object.hasOwn(names, name)) {
       return { style, name2: names[name] };
     }

@@ -1,0 +1,12 @@
+{
+  "about": "Mar del Plata, a seaside city on low hills over the Atlantic: chalets of local stone with red tile roofs, white and brick apartment towers along the beaches, the brick and slate pair of the casino and the Hotel Provincial, a harbor, and wide sandy bays between rocky points.",
+  "walls": ["#e6e1d6", "#d8d2c5", "#b9a88f", "#efece5", "#c9bca5", "#b57a60", "#dcd8cf"],
+  "roofs": ["#b0aca4", "#9d9a93", "#bfbab0"],
+  "ground": "#a6a48b",
+  "road": "#626367",
+  "green": "#5b8347",
+  "tiles": ["#b35c40", "#a9543a", "#c06a4a", "#94908a"],
+  "wild": "#7d9558",
+  "clear": 26000,
+  "glass": 0.26
+}

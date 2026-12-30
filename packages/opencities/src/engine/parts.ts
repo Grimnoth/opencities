@@ -55,7 +55,7 @@ export function trimsAttic(part: Part, height: number, tall: number, style: Look
 
 /** Gives small, simple, low buildings a pitched tile roof. Typical of the place, not recorded for each building. `numbers` holds each building's number, which picks its roof, and comes back for the buildings that stay flat. */
 export function pitched(buildings: [id: string | 0, height: number, ...ring: number[]][], palette: TilePalette, numbers = buildings.map((_, i) => i)) {
-  const tiles = Array.isArray(palette) ? palette : palette.colors;
+  const { colors: tiles, clay, share = 0.85 } = Array.isArray(palette) ? { colors: palette } : palette;
   const flat: typeof buildings = [], kept: number[] = [], tiled: Part[] = [];
   buildings.forEach((b, nth) => {
     const index = numbers[nth], [id, height, ...outline] = b, ring = pairs(outline), area = Math.abs(THREE.ShapeUtils.area(ring));
@@ -64,9 +64,9 @@ export function pitched(buildings: [id: string | 0, height: number, ...ring: num
     const span = (axis: THREE.Vector2) => { const at = ring.map((p) => p.dot(axis)); return Math.max(...at) - Math.min(...at); };
     const [l, w] = [span(along), span(new THREE.Vector2(-along.y, along.x))], narrow = Math.min(l, w);
     // A ridge only fits an outline close to a rectangle.
-    if (height > 20 || area > 1100 || narrow > 26 || area < l * w * 0.78 || rollOf(index, 7) > 0.85) return void (flat.push(b), kept.push(index));
+    if (height > 20 || area > 1100 || narrow > 26 || area < l * w * 0.78 || rollOf(index, 7) > share) return void (flat.push(b), kept.push(index));
     const rise = Math.round(Math.min(3.4, narrow * 0.2) * 2);
-    const own = !Array.isArray(palette) && houseRoof(id, index, height, area, l, w, along.angle(), palette.clay);
+    const own = clay && houseRoof(id, index, height, area, l, w, along.angle(), clay);
     if (own) {
       // Never higher than the usual roof would make the same house.
       const low = Math.min(own.rise, rise);
@@ -144,7 +144,9 @@ function partWriter(parts: Part[], known: (id: string | 0) => number, ground: Gr
     // Floors are counted up to the gutter, because no window fits where a roof cuts through it.
     const pitch = roof === ROOF.point || roof === ROOF.gable || roof === ROOF.slope, seed = (group * 7.31) % 97, drawn = [seed, kind, facade, single ? top + (top > 5.8 ? 1.2 : 0.3) : pitch && rise <= 12 ? Math.max(eaves, 2) : top];
     const bay = bayOf(facade, kind, tops.get(group)!, seed, style?.front);
-    const wallPaint = rgb(wallColor), roofPaint = roofColor ? rgb(roofColor) : roof ? wallPaint : rgb("");
+    const wallPaint = rgb(wallColor), local = pitch && !wallColor && style?.pitched !== undefined ? style.tiles : undefined;
+    // Where flat roofs have a paint of their own, such as Seoul's green, a sloped one without a recorded color gets the local tiles instead. Only an ordinary low house gets any of them. A temple or a tower gets the first, the plainest.
+    const roofPaint = roofColor ? rgb(roofColor) : local ? rgb(local[tops.get(group)! <= 13 ? Math.floor(rollOf(group, 8) * local.length) : 0]) : roof ? wallPaint : rgb("");
     const put = ([x, y, up]: Spot, n: number[], u: number, v: number, color: number[], back?: number, about = drawn) => all.put(x, up + foot, -y, n[0], n[1], n[2], u, v, about, color, back);
     const c = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length);
 

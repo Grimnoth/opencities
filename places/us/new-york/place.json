@@ -83,6 +83,7 @@
     {"id":"w42500770","name":"Chrysler Building","names":{"zh":"克莱斯勒大厦","es":"Edificio Chrysler","fr":"Chrysler Building","ja":"クライスラー・ビルディング","de":"Chrysler Building","pt":"Chrysler Building","it":"Chrysler Building","ko":"크라이슬러 빌딩","pl":"Chrysler Building","ru":"Крайслер-билдинг","he":"בניין קרייזלר","fi":"Chrysler Building","ar":"مبنى كرايسلر","id":"Chrysler Building","tr":"Chrysler Binası","vi":"Tòa nhà Chrysler","th":"ตึกไครสเลอร์"}},
     {"id":"w713565776","name":"One World Trade Center","names":{"zh":"世界贸易中心一号大楼","es":"One World Trade Center","fr":"One World Trade Center","ja":"ワン・ワールド・トレード・センター","de":"One World Trade Center","pt":"One World Trade Center","it":"One World Trade Center","ko":"원 월드 트레이드 센터","hi":"वन वर्ल्ड ट्रेड सेंटर","pl":"One World Trade Center","ru":"Всемирный торговый центр 1","he":"מרכז הסחר העולמי החדש","fi":"One World Trade Center","ar":"مركز التجارة العالمي 1","id":"One World Trade Center","tr":"Özgürlük Kulesi","vi":"Trung tâm Thương mại 1 Thế giới","th":"วันเวิลด์เทรดเซ็นเตอร์"}}
   ],
+  "cobbles": { "size": [0.2, 0.1] },
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -125,6 +126,7 @@
       "license": "CC-BY-4.0",
       "url": "https://github.com/sqcgl",
       "used": "Original geometry and materials for the Empire State Building and four buildings near Prince and Mercer Streets"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/new-york-broadway.mjs","used":"Paving, stone blocks, planters and tables of Broadway's plazas"}
   ]
 }

@@ -1,0 +1,925 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "r12274725": {
+      "address": "50 Devithan Galli, Kimdole Marg"
+    },
+    "r12314440": {
+      "hours": "Mo-Su 09:00-16:00"
+    },
+    "w1018703261": {
+      "hours": "Su-Fr 09:00-17:00"
+    },
+    "w1052989306": {
+      "address": "111 Shanti Niketan Marg"
+    },
+    "w1056381422": {
+      "entry": "free"
+    },
+    "w1081143907": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w1092109931": {
+      "address": "Pimbahal Nakabahil Road"
+    },
+    "w1093177315": {
+      "hours": "Mo-Su 07:00-22:00"
+    },
+    "w1108276897": {
+      "hours": "Su-Mo 08:00-21:00"
+    },
+    "w1117543940": {
+      "address": "06 Dibya Marg"
+    },
+    "w1117545999": {
+      "hours": "24/7"
+    },
+    "w111965827": {
+      "website": "http://www.supremecourt.gov.np/"
+    },
+    "w112664308": {
+      "address": "gaurighat Guru Marga"
+    },
+    "w1150350977": {
+      "address": "44/1 Kobahal"
+    },
+    "w1163768099": {
+      "address": "2 Basanta Colony Road"
+    },
+    "w1164097976": {
+      "hours": "Su-Fr 09:00-17:00"
+    },
+    "w1164101667": {
+      "hours": "Su-Fr 09:00-05:00"
+    },
+    "w1187721756": {
+      "hours": "Mo-Th 10:00-17:00; Fr 10:00-15:00"
+    },
+    "w1188797967": {
+      "hours": "Su-Fr 10:00-17.00"
+    },
+    "w1190972492": {
+      "address": "M8Q3+729 Sanchal Marg West"
+    },
+    "w1221253228": {
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    "w1221262082": {
+      "hours": "Mo-Su 10:00-22:00"
+    },
+    "w1235135987": {
+      "hours": "sunrise-sunset"
+    },
+    "w124480166": {
+      "hours": "24/7"
+    },
+    "w1335297382": {
+      "hours": "Mo-Su 09:00-20:00"
+    },
+    "w1366200521": {
+      "address": "32 Koteshwor"
+    },
+    "w146201933": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w1497595316": {
+      "hours": "su-Fr 10:00-21:30"
+    },
+    "w1501681810": {
+      "address": "107 Hospital Marga-1"
+    },
+    "w1501684799": {
+      "address": "104 Hospital Marg-1",
+      "hours": "Mo-Su 17:00-19:00"
+    },
+    "w1510430452": {
+      "address": "112 Shri Marg"
+    },
+    "w1525452658": {
+      "address": "06 महानकल मार्ग"
+    },
+    "w1562450590": {
+      "address": "32 koteshwor 32",
+      "hours": "9:00 - 5:00"
+    },
+    "w179085958": {
+      "hours": "09:00-20:00"
+    },
+    "w180233271": {
+      "entry": "ticket"
+    },
+    "w180527172": {
+      "hours": "10:00-19:00"
+    },
+    "w180767854": {
+      "hours": "10:00-05:00"
+    },
+    "w182973562": {
+      "hours": "week 01-53/2 Fr 09:00-12:00; week 02-52/2 We 09:00-12:00"
+    },
+    "w182973563": {
+      "hours": "week 01-53/2 Fr 09:00-12:00; week 02-52/2 We 09:00-12:00"
+    },
+    "w182973564": {
+      "hours": "week 01-53/2 Fr 09:00-12:00; week 02-52/2 We 09:00-12:00"
+    },
+    "w182973565": {
+      "hours": "week 01-53/2 Fr 09:00-12:00; week 02-52/2 We 09:00-12:00"
+    },
+    "w184109155": {
+      "hours": "24/7"
+    },
+    "w189649052": {
+      "address": "95 Thirbam Sadak"
+    },
+    "w190883503": {
+      "hours": "06:00-18:00"
+    },
+    "w190893695": {
+      "hours": "00:00-24:00"
+    },
+    "w190954740": {
+      "address": "180 Thirbam Sadak"
+    },
+    "w191896691": {
+      "hours": "Mo-Fr 08:30-20:00; Sa,Su 08:00-15:00; PH off"
+    },
+    "w193443633": {
+      "address": "Shubha Shree Business Link Pvt. Ltd. Siddhicharan Marga"
+    },
+    "w193631164": {
+      "hours": "09:30-17:00"
+    },
+    "w194254874": {
+      "hours": "08:00-20:00"
+    },
+    "w194286930": {
+      "hours": "06:00-21:00"
+    },
+    "w196278849": {
+      "address": "145/22 अनुराग मार्ग"
+    },
+    "w197128942": {
+      "address": "03 Basundhara"
+    },
+    "w197144795": {
+      "hours": "sunrise-sunset"
+    },
+    "w197144890": {
+      "address": "1671 Samakhushi Marg"
+    },
+    "w197148641": {
+      "address": "Dongol 123 Triveni Marg"
+    },
+    "w197753617": {
+      "hours": "24/7"
+    },
+    "w197772195": {
+      "address": "Basundhara Samanantar Marg"
+    },
+    "w197904000": {
+      "address": "63/48 Pahikwo Sadak"
+    },
+    "w198110242": {
+      "address": "1431 Lamtangin Marg"
+    },
+    "w198118189": {
+      "address": "126 Sardha Marg"
+    },
+    "w198118238": {
+      "address": "25 bishalnagar"
+    },
+    "w198118638": {
+      "address": "81 Sardha Marg"
+    },
+    "w198121520": {
+      "address": "105 Byayam Marga"
+    },
+    "w198121807": {
+      "address": "60/48 Byayam Marga"
+    },
+    "w198407525": {
+      "address": "195/77 Thatu Marg"
+    },
+    "w198635893": {
+      "address": "173/53 Bhimsen Marga"
+    },
+    "w200393692": {
+      "address": "37 kalopul"
+    },
+    "w200563523": {
+      "address": "690 Gyaneshwor Marga"
+    },
+    "w201380494": {
+      "hours": "Su-Mo 10:00-17:00"
+    },
+    "w201564675": {
+      "hours": "07:00-21:00"
+    },
+    "w203446483": {
+      "address": "3 Do-Cha Marga",
+      "hours": "Mo-Fr 09:00-18:00"
+    },
+    "w203561450": {
+      "address": "334/77 Shreenagar Marg"
+    },
+    "w203572737": {
+      "hours": "Mo-Su 10:00 - 18:00"
+    },
+    "w204669547": {
+      "address": "193 Pradesh Marg Chundevi"
+    },
+    "w204918120": {
+      "hours": "Mo-Sat 06:00-21:00"
+    },
+    "w206054065": {
+      "hours": "10:00-17:00"
+    },
+    "w206076923": {
+      "address": "15 satdobato to lagenkhel"
+    },
+    "w206479992": {
+      "address": "51 Lokpath Marg"
+    },
+    "w206617817": {
+      "address": "153 Paknajol, Kathmandu, Nepal"
+    },
+    "w206839736": {
+      "hours": "10:00-17:00"
+    },
+    "w206845158": {
+      "address": "31 Sri Ekata Marg"
+    },
+    "w206868352": {
+      "entry": "ticket"
+    },
+    "w206872798": {
+      "hours": "Su-Sa 07:00-10:00"
+    },
+    "w206887557": {
+      "hours": "24 hrs"
+    },
+    "w206894675": {
+      "address": "2 Nursery Galli, Lazimpat"
+    },
+    "w206906112": {
+      "hours": "7:00-23:00"
+    },
+    "w206906113": {
+      "hours": "Mo-Fr 09:00-15:00"
+    },
+    "w206946865": {
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    "w207105910": {
+      "hours": "09:00-17:00"
+    },
+    "w207105979": {
+      "hours": "09:00-17:00"
+    },
+    "w208004185": {
+      "address": "105/42 Gyan Jyoti Marga-2, Banasthali"
+    },
+    "w208509600": {
+      "hours": "6:30 - 20:30"
+    },
+    "w208653520": {
+      "address": "14268 Bashusasi Galli"
+    },
+    "w208812198": {
+      "hours": "09:00-19:00"
+    },
+    "w208938409": {
+      "address": "1221 Dhapasi Marg"
+    },
+    "w209312007": {
+      "address": "16 Mhephi, Naya Bazar"
+    },
+    "w209320719": {
+      "address": "249/15 BASANTANAGAR MARGA."
+    },
+    "w210206513": {
+      "address": "3 Tyanglaphat Road",
+      "hours": "08:00-21:00"
+    },
+    "w210324558": {
+      "address": "117 Hospital Marg-1"
+    },
+    "w210565968": {
+      "address": "09 Bhajangal Road",
+      "hours": "Su-Fr 06:00-20:00"
+    },
+    "w210579938": {
+      "hours": "10:00-17:00"
+    },
+    "w210693039": {
+      "hours": "PH,Mo-Su 06:00-08:30"
+    },
+    "w210706863": {
+      "hours": "Su-Fr 09:00-15:00"
+    },
+    "w211222413": {
+      "hours": "morning and evening"
+    },
+    "w211240732": {
+      "address": "29 Jyatha Thamel"
+    },
+    "w211749777": {
+      "website": "http://www.dftqc.gov.np/"
+    },
+    "w211899037": {
+      "hours": "10:00-15:00"
+    },
+    "w211905357": {
+      "hours": "10:00 - 6:00"
+    },
+    "w211905458": {
+      "hours": "09:00 - 5:00"
+    },
+    "w213036314": {
+      "hours": "Mo-Fr 08:00-20:00"
+    },
+    "w213485532": {
+      "address": "21 Paneku Marga"
+    },
+    "w213485638": {
+      "hours": "Mo-Fr 09:00-17:30"
+    },
+    "w213771562": {
+      "address": "10 Himalaya galli"
+    },
+    "w217629712": {
+      "address": "200 Khursanitaar Marga",
+      "hours": "Mo-Sun 9:00-6:00"
+    },
+    "w218352743": {
+      "hours": "Mo-Su 10:00-21:00"
+    },
+    "w222340119": {
+      "hours": "10:00-17:00"
+    },
+    "w222788241": {
+      "hours": "Mo-Sa 08:00-20:00"
+    },
+    "w222839956": {
+      "address": "8 Kandaghari"
+    },
+    "w224277442": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w224282901": {
+      "hours": "10:00-18:00"
+    },
+    "w224987059": {
+      "hours": "10:00-17:00"
+    },
+    "w224994283": {
+      "hours": "Su-Sa 10:00-17:00"
+    },
+    "w226336904": {
+      "hours": "Mo-Fr 08:30-20:00; Sa,Su 08:00-15:00; PH off"
+    },
+    "w226353112": {
+      "hours": "10:00-17:00"
+    },
+    "w226353137": {
+      "hours": "07:00-19:00"
+    },
+    "w226353215": {
+      "address": "65/20 Tri Ratna Marg",
+      "hours": "10:00-17:00"
+    },
+    "w226353236": {
+      "hours": "05:30-9:30"
+    },
+    "w226511220": {
+      "address": "009 Guna Kamdev Marg"
+    },
+    "w226672278": {
+      "hours": "10:00-17:00"
+    },
+    "w226935933": {
+      "hours": "su-fr 10:00-18:00"
+    },
+    "w233361373": {
+      "hours": "08:00-16:00"
+    },
+    "w233475933": {
+      "hours": "9:00 - 16:00"
+    },
+    "w233938205": {
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w236513027": {
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    "w237179693": {
+      "address": "91 Byayam Marga"
+    },
+    "w237325453": {
+      "address": "4 Chun Devi Marga"
+    },
+    "w237477712": {
+      "address": "124/18 Ring Road"
+    },
+    "w237507299": {
+      "hours": "Mo-Su 10:00-17:00"
+    },
+    "w237656510": {
+      "hours": "Mo-Th 10:00-16:00; Fr 10:00-13:00"
+    },
+    "w238036119": {
+      "address": "50 Sardha Marg"
+    },
+    "w238276488": {
+      "hours": "10:00-17:00"
+    },
+    "w238276504": {
+      "hours": "08:00-19:00"
+    },
+    "w238281813": {
+      "hours": "10:00-18:00"
+    },
+    "w238283703": {
+      "hours": "08:00-20:00"
+    },
+    "w238401248": {
+      "website": "http://www.grandhotelnepal.com/"
+    },
+    "w238401781": {
+      "hours": "10:00-17:00"
+    },
+    "w238401786": {
+      "hours": "10:00-17:00"
+    },
+    "w238427977": {
+      "hours": "Mo-Fr 10:00-20:00; Su 10:00-20:00"
+    },
+    "w238428414": {
+      "hours": "10:00-17:00"
+    },
+    "w238432978": {
+      "address": "Kamaladi Kamaladi Marg"
+    },
+    "w238434975": {
+      "address": "90 Athak Marga"
+    },
+    "w238535268": {
+      "address": "278 putalisadak",
+      "hours": "10:00-18:00"
+    },
+    "w238712441": {
+      "hours": "10:00-17:00"
+    },
+    "w238956382": {
+      "address": "140 Chitra Marga"
+    },
+    "w239038339": {
+      "address": "Lazimpat - 2 Nursery Marga"
+    },
+    "w239049979": {
+      "hours": "24/7"
+    },
+    "w239050595": {
+      "hours": "10:00-19:00"
+    },
+    "w239542881": {
+      "address": "699 Nil Sarsaswati Marga"
+    },
+    "w239701892": {
+      "hours": "09:00-17:00"
+    },
+    "w239965030": {
+      "address": "141 Bhagwati marg"
+    },
+    "w239980977": {
+      "address": "111 Charu Mati Marg"
+    },
+    "w239982264": {
+      "address": "100 Chandra Binayak Marg"
+    },
+    "w240237968": {
+      "hours": "11:00-17:00"
+    },
+    "w240237988": {
+      "hours": "Su-Fr 09:00-18:00"
+    },
+    "w241110470": {
+      "address": "103/26 Byayam Marga"
+    },
+    "w244357472": {
+      "address": "1 Golfutar Main Road"
+    },
+    "w244364509": {
+      "address": "32 Mitra Marga"
+    },
+    "w259176241": {
+      "address": "Ward 10 Kupondol"
+    },
+    "w278983297": {
+      "hours": "24/7"
+    },
+    "w286385275": {
+      "hours": "11:00-22:00"
+    },
+    "w297807446": {
+      "address": "Chaarkhaal 33 Thirbam Sadak 3"
+    },
+    "w302546450": {
+      "hours": "7:00-19:00"
+    },
+    "w303716529": {
+      "hours": "07:30-20:30"
+    },
+    "w315648533": {
+      "address": "51 Dadha Galli"
+    },
+    "w316004501": {
+      "hours": "8:00 -18:00"
+    },
+    "w324004503": {
+      "hours": "10:00-19:00"
+    },
+    "w324004505": {
+      "hours": "8:00-20:00"
+    },
+    "w324012353": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w325880950": {
+      "hours": "24/7"
+    },
+    "w329762122": {
+      "website": "http://www.kistmcth.edu.np/"
+    },
+    "w334654566": {
+      "hours": "Mo-Fr 11:00-18:00"
+    },
+    "w339714940": {
+      "address": "Ka 9/657 Kobahal tole"
+    },
+    "w341062679": {
+      "address": "Swotha 11 Patan Durbar Square"
+    },
+    "w341098380": {
+      "hours": "24/7"
+    },
+    "w341146330": {
+      "address": "10 jwagal road"
+    },
+    "w341150370": {
+      "hours": "08:00-21:00"
+    },
+    "w341150373": {
+      "hours": "08:00-19:00"
+    },
+    "w341150379": {
+      "hours": "08:00-19:00"
+    },
+    "w341151727": {
+      "hours": "07:00-20:00"
+    },
+    "w341365032": {
+      "hours": "24/7"
+    },
+    "w341429511": {
+      "website": "https://nhrc.gov.np/"
+    },
+    "w341439322": {
+      "address": "06 down to the north"
+    },
+    "w341532571": {
+      "hours": "24/7"
+    },
+    "w341554162": {
+      "address": "56B Grande Villa"
+    },
+    "w341709496": {
+      "address": "17 J.P. Road",
+      "hours": "Mo-Sa 10:00-22:00"
+    },
+    "w341732332": {
+      "address": "2 Pragati Marg"
+    },
+    "w341792876": {
+      "address": "1 Seto Gompa Marg"
+    },
+    "w341939731": {
+      "hours": "10:00-17:00"
+    },
+    "w342016542": {
+      "address": "Bijaya Nagar Sanepa"
+    },
+    "w342631656": {
+      "hours": "10:00-19:00"
+    },
+    "w342750622": {
+      "hours": "10:00-17:00"
+    },
+    "w343263763": {
+      "address": "8 Tokha-08"
+    },
+    "w343334077": {
+      "hours": "06:00-21:00"
+    },
+    "w343523193": {
+      "hours": "09:00-16:00"
+    },
+    "w343955347": {
+      "address": "Rata Makai Chowk Gwarko-Lamatar"
+    },
+    "w344048576": {
+      "address": "woda no 2 trisuli haiyaw"
+    },
+    "w344541561": {
+      "hours": "8:00 - 17:00"
+    },
+    "w344542385": {
+      "hours": "Su-Fr 10:00-04:00"
+    },
+    "w344730976": {
+      "address": "Bafal Gwarko-Hattiban Road"
+    },
+    "w349703477": {
+      "hours": "09:30-17:00"
+    },
+    "w353623810": {
+      "hours": "Mo-Su 06:00-20:00"
+    },
+    "w356914309": {
+      "hours": "12:00-22:00"
+    },
+    "w368382780": {
+      "address": "GPO Box 3064 Baudha"
+    },
+    "w369071988": {
+      "address": "Ward 4 Dhalko Bato"
+    },
+    "w382885856": {
+      "address": "667/15 ANFA street 2"
+    },
+    "w411547965": {
+      "address": "Jwagal Lane 2"
+    },
+    "w429703772": {
+      "hours": "Mo-Su 09:00-21:00"
+    },
+    "w435283897": {
+      "hours": "10:00-15:00"
+    },
+    "w444376845": {
+      "address": "19 Way to Nagdhunga",
+      "hours": "07:00-20:00"
+    },
+    "w454985303": {
+      "hours": "07:00-20:00"
+    },
+    "w473998159": {
+      "address": "10 jwagal road",
+      "hours": "10:00-05:00"
+    },
+    "w477860116": {
+      "hours": "8:00-20:00"
+    },
+    "w477860307": {
+      "hours": "10:00-19:00"
+    },
+    "w485789987": {
+      "address": "Narayantar Jorpati Main Road"
+    },
+    "w492295613": {
+      "address": "33 Dilli Bazaar Road"
+    },
+    "w494349782": {
+      "hours": "9:00 - 16:00"
+    },
+    "w494349889": {
+      "hours": "9:00- 17:00"
+    },
+    "w495418055": {
+      "hours": "10:00-17:00"
+    },
+    "w495430468": {
+      "address": "117 Lal Darbar Marg"
+    },
+    "w495598913": {
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    "w495814593": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w496569944": {
+      "hours": "24/7"
+    },
+    "w496826698": {
+      "address": "130 Kumari marg 1"
+    },
+    "w497113931": {
+      "hours": "Mo-Fr 10:00-18:00"
+    },
+    "w497363165": {
+      "hours": "Mo-Su 09:00-20:00"
+    },
+    "w498725241": {
+      "address": "M8C5+76X, Bhanimandal Marg, Lalitpur, Bagmati Province 44600, Nepal Bhanimandal Sadak"
+    },
+    "w498751320": {
+      "address": "123 Ekata Tol"
+    },
+    "w498751321": {
+      "address": "Jawalakhel Damodar Marga"
+    },
+    "w500042710": {
+      "address": "105/21 Shantikuna Marga 04"
+    },
+    "w500898793": {
+      "hours": "Su-Fr 10:00-18:00 Sat closed"
+    },
+    "w500907151": {
+      "address": "2009 याला सडक",
+      "hours": "24/7"
+    },
+    "w501327712": {
+      "hours": "10:00-17:00"
+    },
+    "w501328689": {
+      "hours": "7:00-23:00"
+    },
+    "w501331514": {
+      "hours": "10:00-05:00"
+    },
+    "w501374432": {
+      "hours": "Mo-Fr 09:00-14:00"
+    },
+    "w501570189": {
+      "hours": "Mo-Su 09:30-18:00"
+    },
+    "w501584670": {
+      "hours": "Mo-Su 10:00-17:00"
+    },
+    "w501600947": {
+      "hours": "9:00-20:00"
+    },
+    "w501637860": {
+      "hours": "Su-Fr 6:30-15:30"
+    },
+    "w501640947": {
+      "hours": "8:30 - 17:00"
+    },
+    "w501767408": {
+      "hours": "06:00-18:00"
+    },
+    "w501873471": {
+      "hours": "24/7"
+    },
+    "w501949305": {
+      "hours": "6:00-19:00"
+    },
+    "w502037353": {
+      "hours": "10:00-17:00"
+    },
+    "w502282832": {
+      "hours": "10:00-17:00"
+    },
+    "w502283777": {
+      "hours": "10:00-17:00"
+    },
+    "w502349300": {
+      "hours": "05:00-21:00"
+    },
+    "w508114683": {
+      "address": "756 Ring Road"
+    },
+    "w509784363": {
+      "hours": "06:00-09:00"
+    },
+    "w509791247": {
+      "hours": "09:00-17:00"
+    },
+    "w545807010": {
+      "address": "Gaahiti Road Amrit Marg"
+    },
+    "w577658893": {
+      "hours": "Mo-Sa 07:00-20:00"
+    },
+    "w644234984": {
+      "hours": "Mo-Fr 08:30-20:00; Sa,Su 10:00-15:00; PH off"
+    },
+    "w647133041": {
+      "address": "154 Sleshmantak Marga"
+    },
+    "w648643548": {
+      "hours": "Su-Fr 10:00 - 16:30"
+    },
+    "w649386767": {
+      "address": "2 Kathmandu Ringroad"
+    },
+    "w649816951": {
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    "w650007489": {
+      "address": "104 बागदुरबार मार्ग"
+    },
+    "w650010279": {
+      "address": "175723 Baburam Acharya Marg"
+    },
+    "w650902378": {
+      "address": "16 Paknajol"
+    },
+    "w650918597": {
+      "address": "nayabazar Balaju-Sourkhutte Sadak"
+    },
+    "w653328549": {
+      "hours": "Su-Fr 09:00-19:00"
+    },
+    "w668429504": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w673546437": {
+      "hours": "Mo-Su 11:00-19:00"
+    },
+    "w769897735": {
+      "hours": "sunrise-sunset"
+    },
+    "w819427693": {
+      "address": "5 Gokarneshwor Municipality"
+    },
+    "w819431215": {
+      "address": "6 Gokarneshwor"
+    },
+    "w819450587": {
+      "hours": "sunrise-sunset"
+    },
+    "w819450588": {
+      "address": "5 Gokarneshwor"
+    },
+    "w819450589": {
+      "address": "5 Gokarneshwor"
+    },
+    "w819450590": {
+      "address": "5 Gokarneshwor"
+    },
+    "w849628437": {
+      "hours": "sunrise-sunset"
+    },
+    "w877388979": {
+      "address": "sitapaila track road"
+    },
+    "w891224428": {
+      "hours": "Su-Fr 11:00-19:00"
+    },
+    "w903077959": {
+      "hours": "Su-Fr 09:00-17:00"
+    },
+    "w903272836": {
+      "hours": "6:30-9:00"
+    },
+    "w903401706": {
+      "address": "Public Toilet Building Ashok Galli",
+      "hours": "Mo-Su 09:00-02:00"
+    },
+    "w903647154": {
+      "address": "Easy Rental Station Easy Rental Station, Kavi Marg, Banasthali"
+    },
+    "w904353525": {
+      "address": "16 Mhepi Jana Marg"
+    },
+    "w907015100": {
+      "hours": "sunrise-sunset"
+    },
+    "w915426493": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w916935778": {
+      "hours": "Su-Mo 08:30-20:30"
+    },
+    "w917077972": {
+      "address": "10 Devkota Sadak"
+    },
+    "w917638898": {
+      "address": "484 Ganesh Marg- Subsidiary Road"
+    },
+    "w920937501": {
+      "hours": "Sun-Sat 11:00-19:00"
+    },
+    "w924161851": {
+      "address": "03 Basundhara",
+      "hours": "Su-Fr 08:00-17:00"
+    },
+    "w924405051": {
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w928825956": {
+      "address": "272/32, Kalika Marg Kalika Marg"
+    },
+    "w966189053": {
+      "address": "Anamnagar Bhaktithapa Road",
+      "hours": "sunrise-sunset"
+    },
+    "w980076217": {
+      "address": "Suryadarshan Height Tokha"
+    }
+  }
+}

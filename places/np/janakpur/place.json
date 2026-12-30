@@ -1,0 +1,207 @@
+{
+  "id": "np/janakpur",
+  "name": "Janakpur",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "贾纳克布尔",
+      "region": "摩提舍省"
+    },
+    "fr": {
+      "name": "Janakpur",
+      "region": "Madhesh"
+    },
+    "ja": {
+      "name": "ジャナクプル",
+      "region": "マデシ州"
+    },
+    "hi": {
+      "name": "जनकपुर",
+      "region": "मधेश प्रदेश"
+    },
+    "pl": {
+      "name": "Janakpur"
+    },
+    "ru": {
+      "name": "Джанакпур",
+      "region": "Мадхеш"
+    },
+    "ar": {
+      "name": "جاناكبور"
+    },
+    "ne": {
+      "name": "जनकपुर",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.72845,
+    85.9249
+  ],
+  "reach": 5000,
+  "elevation": 78.8,
+  "population": 95000,
+  "populationSource": "https://www.openstreetmap.org/node/806482934",
+  "qualifies": "Janakpur has about 95,000 people.",
+  "osm": "node/806482934",
+  "wikidata": "Q378649",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 45279,
+    "drawn": 26000,
+    "recorded": 4,
+    "floors": 7,
+    "guessed": 25989,
+    "sections": 17,
+    "bridges": 0,
+    "trees": 45479,
+    "mappedTrees": 4
+  },
+  "relief": 19,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w439466094",
+    "w514199549",
+    "w645042988",
+    "w705792882",
+    "w835952071",
+    "w951943137",
+    "w953642962",
+    "w953694535",
+    "w953780148",
+    "w967437745",
+    "w1044721204",
+    "w1123397820",
+    "w1123397821",
+    "w1123879483",
+    "w1123879484",
+    "w1123879485",
+    "w1123879489",
+    "w1123879490",
+    "w1123879491",
+    "w1123879492",
+    "w1123879493",
+    "w1123879494",
+    "w1567302442"
+  ],
+  "view": {
+    "at": [
+      26.73041,
+      85.92566
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      26.73015,
+      85.92566
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "n3595105449",
+      "name": "Janaki Mandir",
+      "wikidata": "Q3161830",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.73025,
+              85.9255
+            ],
+            [
+              26.73057,
+              85.92582
+            ]
+          ],
+          "width": 35,
+          "low": 0,
+          "high": 22
+        }
+      ],
+      "names": {
+        "zh": "賈納金廟",
+        "fr": "Janaki Mandir",
+        "de": "Janaki Mandir",
+        "hi": "जानकी मन्दिर",
+        "he": "ג'נקי מנדיר",
+        "ne": "जानकी मन्दिर",
+        "th": "ชานกีมนเทียร"
+      }
+    },
+    {
+      "id": "w415014511",
+      "name": "Ram Sita Bibah Mandapa"
+    },
+    {
+      "id": "n6972975189",
+      "name": "Ram Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.72803,
+              85.9276
+            ],
+            [
+              26.72819,
+              85.92774
+            ]
+          ],
+          "width": 18,
+          "low": 0,
+          "high": 15
+        }
+      ]
+    },
+    {
+      "id": "w89406697",
+      "name": "Ganga Sagar",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.7279,
+              85.9302
+            ],
+            [
+              26.7288,
+              85.9302
+            ]
+          ],
+          "width": 80,
+          "low": 0,
+          "high": 5
+        }
+      ]
+    },
+    {
+      "id": "w1016732079",
+      "name": "Janakpur Train Station Terminal"
+    }
+  ]
+}

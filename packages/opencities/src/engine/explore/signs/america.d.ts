@@ -69,7 +69,8 @@ export declare function newYork(sign: Sign): {
         centered?: boolean;
     }))[];
 };
-export declare function newYorkHistoric(sign: Sign): ReturnType<typeof newYork>;
+/** `strip` leaves room above the blade, at least `least` wide. */
+export declare function newYorkBlade(sign: Sign, background: string, strip?: number, least?: number): ReturnType<typeof newYork>;
 export declare function losAngeles(sign: Sign): {
     width: number;
     height: number;

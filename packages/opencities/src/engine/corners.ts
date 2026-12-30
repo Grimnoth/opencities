@@ -26,6 +26,8 @@ export function cornersOf(layout: Record<string, number>, back = 4) {
     return (order[used++] = corners++);
   };
   return {
+    /** How many corners the triangles have so far. */
+    used: () => used,
     start() {
       room();
       to = corners * wide;

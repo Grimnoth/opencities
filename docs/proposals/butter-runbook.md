@@ -222,11 +222,73 @@ writes a commit status. Offline or stale means no new comment.
 
 Butter rests ten seconds before each timing visit, including warm-ups. Each visit opens
 one place on one side in a fresh sandboxed browser. The two static servers keep their
-compressed files. Six one-second samples with `util1 >= 95` and `pstate <= 3` stop that
-visit. Close the browser, rest and repeat the same side in the same pair, at most twice.
-Persistent low state or missing readings stop the measurement without a report. Never
-retry for a slow time: a visit over twice its seven-visit median on any measure still
-invalidates the comparison. See `journalctl -u oc-timing -u oc-publish`; after a bad build,
+compressed files.
+
+The graphics chip is low when it is busy but slow: `util1 >= 95` and `pstate <= 3`. A
+reading counts only if `busy_ns` or `jobs` rose since the one before, because at rest
+`agx_stats` keeps its last values, which can look busy and slow. Flights are stricter, as
+described below.
+
+A low chip only spoils a visit while something is being timed, so only the timed parts
+count: the opening, and each flight of the route. The chip is read about every 10 ms through
+the whole visit. The page says when each clock started and stopped, by its own clock, so it
+matters little when that message arrives. Its clock is compared with ours five times at the
+start of the visit, and the quickest answer counts. A part is taken as that much longer, half
+a millisecond on a test machine, so a low reading that close to a flight can spoil it too. If
+no answer takes less than 20 ms, the measurement stops.
+
+- **One low reading spoils a flight.** One slower frame can move its p50 or p95, and one
+  visit can turn a verdict that needs every pair to agree.
+- **The opening is spoiled when it was low for about 100 ms.** The chip wakes from its rest
+  there, so a healthy one may be low for a moment. Less than 100 ms is kept and logged.
+  Nobody has measured yet how long a healthy chip takes, so compare both sides in the log.
+- **A warm-up is never spoiled,** because nobody keeps its numbers.
+
+The time between two readings counts as low when either of them was low during that part. It
+also counts as low when 25 ms or more of it, about one frame, falls in that part, because
+nobody saw the chip then. So a visit can be spoiled without a low reading. The log then says
+`0 of` its readings were low and how far apart they were: look at what kept the processor
+busy, not at the graphics chip. A dip shorter than that can be missed.
+
+The chip may rest in the opening, but in a flight it draws every frame. So there a reading
+that looks low without new work counts as well, until a new `util1` arrives. The
+[driver](https://github.com/omacom/linux-aurora/blob/bed544bdf93a496ebf70ba180923bab12b6e01cf/drivers/gpu/drm/asahi/channel.rs#L650-L702)
+sets `util1` and then adds to `busy_ns`, or adds nothing when no queue was busy. Both are
+about the time since it last did, not about one moment. If that `util1` is 95 or more, we
+count every reading in between with `pstate <= 3` as low. If it is less, we don't count the
+ones without new work. It can also arrive after the flight, so every flight is judged again
+at each later start and stop, and at the end of the visit. If none arrives, the readings
+count as they look, and the log says how many slow ones that left open. This is from the
+source of a kernel for these chips. Nobody has checked yet that Butter runs the same one.
+
+The totals must also keep rising in a flight. If both stand still for a second, or for a
+whole shorter flight, nobody can tell work from rest, and the measurement stops. From 100 ms
+on, the log says so.
+
+"Without new work" means that no total rose, not that the chip surely rested. So an opening
+can have been low for longer than was counted. The log says how many readings only looked low.
+
+A spoiled visit stops at the end of that part, or at the next start or stop that shows it.
+Close the browser, rest and repeat the same side in the same pair, at most twice. Persistent
+low state or missing readings stop the measurement without a report. Readings are missing
+after 100 ms of a timed part without one, or 2 seconds elsewhere and in warm-ups. A problem
+on the page, or a start or stop that is missing, out of order or at an impossible time, stops
+the measurement too, also when the chip was low. Only a visit that was already discarded
+isn't checked any further. Never retry for a slow time: a visit over twice its seven-visit
+median on any measure still invalidates the comparison.
+
+The log says what was seen in every visit with a low reading, with time that counts as low,
+or with a reading in a timed part that only looked low or was left open, kept or not. It
+lists every low time in a timed part, and the first eight elsewhere. The numbers in this
+example are made up, and `low` is also the name of the second flight:
+
+```
+GPU in fr/paris a 7: discarded, low or unseen for about 641.2 of the 3310.4 ms of turn
+  loading: 812 of 5790 readings low, util1 96 to 99, pstate 2 to 3; 1204 looked low without new work, util1 100, pstate 1; the others util1 0 to 88, pstate 1 to 9; new work in 3310, 38211 ms and 9120 jobs; low at 12.004 to 19.96, 31.27 to 31.42 s
+  turn: 63 of 330 readings low (2 without new work yet), util1 97 to 100, pstate 3; the others util1 97 to 100, pstate 4 to 7; new work in 324, 3240 ms and 780 jobs; low at 61.203 to 61.834 s
+```
+
+See `journalctl -u oc-timing -u oc-publish`; after a bad build,
 rerun **all** Frames jobs for a new attempt. After an uncertain PUT compare the remote and
 queued bytes before removing the matching local file. Stop with
 `sudo systemctl disable --now oc-timing.timer oc-publish.timer` and

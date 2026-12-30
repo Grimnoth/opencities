@@ -198,7 +198,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
   // A block with a recorded color but no roof shape is measured like any other block.
   const blocks = [...groups.values()].filter((g) => g.length === 1 && !g[0][1] && !g[0][2]).map(([p]) => ({ row: p, id: p[9], was: p[0], f: p.slice(10) }));
   const single = new Set(blocks.map((b) => b.row));
-  const homes = [...scene.buildings.map((b) => ({ from: b, id: b[0], was: b[1], f: b.slice(2) })), ...blocks].map(({ f, was, ...b }, i) => { const ring = pairs(f); return { ...b, i, ring, was: was / 2, size: area(ring), ground: under(ring), cells: 0, got: [], roofs: [], covered: 0 }; });
+  const homes = [...scene.buildings.map((b) => ({ from: b, id: b[0], was: b[1], f: b.slice(2) })), ...blocks].map(({ f, was, ...b }, i) => { const ring = pairs(f); return { ...b, i, ring, was: was / 2, size: area(ring), ground: under(ring), cells: 0, open: 0, got: [], roofs: [], covered: 0 }; });
   const label = new Int32Array(n * n);
   for (const b of [...homes].sort((a, b) => b.size - a.size)) cells(b.ring, half, n, (k) => { label[k] = b.i + 1; });
   // A tower that the map draws in sections often stands on a base with its own outline. Its roof isn't the base's.
@@ -209,6 +209,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
     const k = r * n + c, b = homes[label[k] - 1];
     if (!b) continue;
     b.cells++;
+    if (scan.ground[k] !== EMPTY && (scan.roof[k] === EMPTY || scan.roof[k] - scan.ground[k] < 10)) b.open++;
     if (scan.roof[k] !== EMPTY && !edge(k)) b.got.push([(c + 0.5 - half) * 2, (half - r - 0.5) * 2, scan.roof[k] / 10, sorted || [1, -1, n, -n].filter((d) => Math.abs(scan.roof[k + d] - scan.roof[k]) <= 4).length >= 3, wooded && evenAt(k)]);
   }
 
@@ -233,7 +234,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
   const rows = [], keep = [], counts = { city: 0, scan: 0, kept: 0, split: 0, sections: 0 };
   let group = Math.max(0, ...groups.keys());
   const parts = (b, tops) => { group++; const [look, wall, roof] = b.row?.slice(5, 8) ?? [0, "", ""]; for (const [ring, top] of tops) rows.push([Math.max(5, Math.round(top * 2)), 0, 0, 0, 0, look, wall, roof, group, b.id, ...ring.flat()]); counts.split++; };
-  const newer = [];
+  const newer = [], empty = homes.filter((b) => b.id && b.cells > 11 && b.open >= b.cells * 0.75).map((b) => b.id);
   for (const b of homes) {
     const from = b.from ?? b.row, set = (h) => { from[b.from ? 1 : 0] = Math.max(5, Math.round(h * 2)); (b.from ? keep : rows).push(from); };
     if (b.cells && b.covered >= b.cells * 0.6) {
@@ -337,7 +338,7 @@ export async function measure(folder, say = console.log, { scansFor = survey.sca
   }
   // A map that may draw more buildings may draw more trees too.
   const trees = planted ? treesOf(scan, label, drawn, at, scene, spans, place.most > 26000 ? 90000 : 45000) : readFileSync(join(folder, "trees.bin"));
-  return { place, scene, trees, counts, newer, scanned: found, city, homes, pairsSeen, save: () => {
+  return { place, scene, trees, counts, newer, empty, scanned: found, city, homes, pairsSeen, save: () => {
     place.measured = new Date().toISOString().slice(0, 10);
     place.heights = `Measured by the ${laser}${city ? " and the city's own roof records" : ""} where possible, otherwise from OpenStreetMap or estimated`;
     Object.assign(place.counts, { measured: counts.city + counts.scan + counts.sections, sections: scene.parts.length, trees: trees.length / 6, notMeasured: counts.kept });
