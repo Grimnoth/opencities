@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildRails } from "../src/engine/rails.ts";
+import { FINE, buildRails } from "../src/engine/rails.ts";
 import { BEDS, systemOf, trackLook } from "../src/engine/rail-kinds.mjs";
 
 const look = (country, tags, where) => trackLook(systemOf({ railway: "rail", ...tags }, country), country, where);
@@ -45,7 +45,7 @@ test("two branches that leave a track together never lie on each other's ties, w
     const p = o.geometry?.attributes.position, a = o.geometry?.attributes.aAbout;
     if (o.renderOrder !== 8 || !a) return;
     const at = o.geometry.index.array;
-    for (let i = 0; i < at.length; i += 6) if (a.getY(at[i]) > 195) (a.getY(at[i]) > 1000 && a.getY(at[i]) < 2000 ? rails : ties).push([0, 1, 2, 5].map((k) => [p.getX(at[i + k]), p.getZ(at[i + k])]));
+    for (let i = 0; i < at.length; i += 6) if ((a.getY(at[i]) / FINE.what) >= 20) ((a.getY(at[i]) / FINE.what) > 100 && (a.getY(at[i]) / FINE.what) < 200 ? rails : ties).push([0, 1, 2, 5].map((k) => [p.getX(at[i + k]), p.getZ(at[i + k])]));
   });
   const inside = (c, [x, y]) => { const s = c.map((q, i) => { const r = c[(i + 1) % 4]; return (r[0] - q[0]) * (y - q[1]) - (r[1] - q[1]) * (x - q[0]); }); return s.every((v) => v > -1e-4) || s.every((v) => v < 1e-4); };
   assert.ok(rails.length > 1);
@@ -60,7 +60,7 @@ const layers = async (tracks) => {
   made.group.traverse((o) => {
     const p = o.geometry?.attributes.position, a = o.geometry?.attributes.aAbout; if (!a || !o.geometry.index) return;
     const at = o.geometry.index.array, c = (i) => [0, 1, 2, 5].map((k) => [p.getX(at[i + k]), p.getZ(at[i + k])]);
-    for (let i = 0; i + 5 < at.length; i += 6) if (o.renderOrder === 8 && a.getY(at[i]) > 195) out.push({ what: 2 * Math.floor(a.getY(at[i]) / 1000), c: c(i) }); else if (o.renderOrder === 7 && a.getY(at[i]) === 20 && Math.abs(o.geometry.attributes.normal.getY(at[i])) < 0.1) steel.push(c(i));
+    for (let i = 0; i + 5 < at.length; i += 6) if (o.renderOrder === 8 && (a.getY(at[i]) / FINE.what) >= 20) out.push({ what: 2 * Math.floor((a.getY(at[i]) / FINE.what) / 100), c: c(i) }); else if (o.renderOrder === 7 && (a.getY(at[i]) / FINE.what) === 2 && Math.abs(o.geometry.attributes.normal.getY(at[i])) < 0.1) steel.push(c(i));
   });
   made.dispose(); return { out, steel };
 };

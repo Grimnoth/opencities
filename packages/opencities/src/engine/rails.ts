@@ -70,8 +70,8 @@ const THICK = 1.4;
 export const onGround = (kind: number) => kind < 2 || kind >= ROOFED;
 /** How many of the last corners a new one is compared with. */
 const RECENT = 20;
-/** How far across a corner is, in 256ths of a meter, and what it belongs to, in tenths, are kept in two bytes each. `rail-shaders.ts` turns them back. */
-export const FINE = { across: 256, what: 10 };
+/** How far across a corner is, in 256ths of a meter, and what it belongs to, in hundredths, are kept in two bytes each. `rail-shaders.ts` turns them back. */
+export const FINE = { across: 256, what: 100 };
 const whole = (v: number) => Math.max(-32767, Math.min(32767, Math.round(v)));
 /** Triangles collected for one square of the map, in lists of plain numbers that double when they are full. London has over a million corners. */
 export class Corners {
