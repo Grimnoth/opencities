@@ -45,8 +45,11 @@ export function linesOf(entry, map) {
   for (const { line, wide = 6 } of entry.walks ?? []) lines.push({ wide, walk: true, line: line.map(([lat, lon]) => p.to({ lat, lon })) });
   if (!entry.between) return lines;
   const [a, b] = entry.between.map(([lat, lon]) => project(map.center).to({ lat, lon })), dx = b[0] - a[0], dy = b[1] - a[1], at = ([x, y]) => ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy);
+  // Another town on the map can have a street of the same name, so only what is within 1 km of the line between the two spots counts.
+  const beyond = ([x, y]) => Math.abs((x - a[0]) * dy - (y - a[1]) * dx) > 2000 * Math.hypot(dx, dy);
   return lines.flatMap(({ wide, walk, line }) => {
     const parts = [];
+    if (line.every(beyond)) return parts;
     for (let i = 1; i < line.length; i++) {
       const s = at(line[i - 1]), t = at(line[i]), on = (k) => [0, 1].map((n) => Math.round(line[i - 1][n] + (line[i][n] - line[i - 1][n]) * k)), cut = (edge) => (s === t ? -1 : (edge - s) / (t - s));
       const ends = [s >= 0 && s <= 1 ? 0 : null, t >= 0 && t <= 1 ? 1 : null, cut(0), cut(1)].filter((k) => k !== null && k >= 0 && k <= 1);

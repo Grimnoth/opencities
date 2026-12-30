@@ -22849,7 +22849,7 @@
     "w860906108"
   ],
   "famousTrees": [
-    {"species": "Ficus benghalensis", "streets": ["Southwest 22nd Street"], "rows": "middle", "apart": 12, "tall": 12, "source": "https://communitynewspapers.com/biscayne-bay/coral-ways-banyans-celebrating-90-years/", "checked": "2026-12-30"},
-    {"species": "Quercus virginiana", "streets": ["Southwest 24th Street"], "rows": true, "apart": 14, "tall": 13, "source": "https://communitynewspapers.com/pinecrest-tribune/miamis-most-beautiful-streets/", "checked": "2026-12-30"}
+    {"species": "Ficus benghalensis", "streets": ["Southwest 22nd Street"], "between": [[25.7497, -80.2555], [25.7505, -80.2]], "rows": "middle", "apart": 12, "tall": 12, "source": "https://communitynewspapers.com/biscayne-bay/coral-ways-banyans-celebrating-90-years/", "checked": "2026-12-30"},
+    {"species": "Quercus virginiana", "streets": ["Southwest 24th Street"], "between": [[25.748, -80.264], [25.748, -80.288]], "rows": true, "apart": 14, "tall": 13, "source": "https://communitynewspapers.com/pinecrest-tribune/miamis-most-beautiful-streets/", "checked": "2026-12-30"}
   ]
 }
