@@ -1,0 +1,215 @@
+{
+ "id": "w1352259781",
+ "name": "Cemm Building",
+ "by": "andyszy",
+ "facts": {
+  "height": {
+   "value": 8.9,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/1352259781",
+  "https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf"
+ ],
+ "notes": "Mapped footprint and 2020 USGS roof heights. The painted piers, display glazing and cornice are estimates based on the Waiʻalae field survey (pp. 18–19), not individual shop fittings.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.2843533,
+     -157.802944
+    ],
+    [
+     21.2842947,
+     -157.8028257
+    ],
+    [
+     21.284516,
+     -157.8026994
+    ],
+    [
+     21.2845746,
+     -157.8028177
+    ]
+   ],
+   "top": 4.4,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2843533,
+     -157.802944
+    ],
+    [
+     21.2842947,
+     -157.8028257
+    ],
+    [
+     21.284516,
+     -157.8026994
+    ],
+    [
+     21.2845746,
+     -157.8028177
+    ]
+   ],
+   "base": 4.4,
+   "top": 8.9,
+   "wall": "#d6cdc1",
+   "windows": "separate",
+   "roofColor": "#a9a69e"
+  },
+  {
+   "outline": [
+    [
+     21.2845746,
+     -157.8028177
+    ],
+    [
+     21.284516,
+     -157.8026994
+    ],
+    [
+     21.2845204,
+     -157.8026969
+    ],
+    [
+     21.284579,
+     -157.8028152
+    ]
+   ],
+   "base": 4.4,
+   "top": 4.8,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2845746,
+     -157.8028177
+    ],
+    [
+     21.284516,
+     -157.8026994
+    ],
+    [
+     21.2845184,
+     -157.802698
+    ],
+    [
+     21.284577,
+     -157.8028163
+    ]
+   ],
+   "base": 8.7,
+   "top": 8.9,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2845746,
+     -157.8028177
+    ],
+    [
+     21.284573,
+     -157.8028145
+    ],
+    [
+     21.2845748,
+     -157.8028135
+    ],
+    [
+     21.2845764,
+     -157.8028167
+    ]
+   ],
+   "top": 4.4,
+   "wall": "#d6cdc1",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2845556,
+     -157.8027793
+    ],
+    [
+     21.284554,
+     -157.8027761
+    ],
+    [
+     21.2845558,
+     -157.8027751
+    ],
+    [
+     21.2845574,
+     -157.8027783
+    ]
+   ],
+   "top": 4.4,
+   "wall": "#d6cdc1",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2845366,
+     -157.802741
+    ],
+    [
+     21.284535,
+     -157.8027377
+    ],
+    [
+     21.2845368,
+     -157.8027367
+    ],
+    [
+     21.2845384,
+     -157.80274
+    ]
+   ],
+   "top": 4.4,
+   "wall": "#d6cdc1",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2845176,
+     -157.8027026
+    ],
+    [
+     21.284516,
+     -157.8026994
+    ],
+    [
+     21.2845178,
+     -157.8026984
+    ],
+    [
+     21.2845194,
+     -157.8027016
+    ]
+   ],
+   "top": 4.4,
+   "wall": "#d6cdc1",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}
