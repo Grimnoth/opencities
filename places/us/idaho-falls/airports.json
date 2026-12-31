@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"KIDA","record":244842,"ends":[[43.502499,-112.084999],[43.521999,-112.064003]],"width":45.72,"labels":["03","21"],"offsets":[0,0]},
+{"airport":"KIDA","record":244843,"ends":[[43.522357,-112.061603],[43.511501,-112.061997]],"width":22.86,"labels":["17","35"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

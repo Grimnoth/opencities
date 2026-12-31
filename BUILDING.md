@@ -448,6 +448,17 @@ What we have learned so far about building cities, towns and national parks, and
   - A place without `cobbles` stays as it is and downloads nothing more.
 - **A speed without a unit is in km/h,** except where signs show miles. There it may be a mistake, so it is left out.
 
+### Airports
+
+`npm run new` reads a city's paved runways, taxiways and aprons. To refresh one, run `npm run airports -- places/us/san-mateo`, with `--extract city.osm.pbf` if you have the map. The command changes only `airports.json`. São Paulo and Toronto keep their own drawings of Campo de Marte and Billy Bishop.
+
+- **Run the layer on its own:** `airports(folder, say, { extract })` reads `place.json` and uses the extract or OpenStreetMap. It doesn't need `map.ground`. A build can pass the aeroways it already read as `ways` to avoid a second request. A refresh replaces rather than appends, and a failed lookup throws without removing the last good file.
+- **Draw between the two real ends.** [OurAirports](https://ourairports.com/data/) publishes the [airports](https://davidmegginson.github.io/ourairports-data/airports.csv) and [runways](https://davidmegginson.github.io/ourairports-data/runways.csv) in the public domain. The numbers painted on the ends are magnetic, not compass directions to draw by. Some coordinates mark the displaced thresholds. Extend the strip only when the published length tells us which end or ends need it. If the distances disagree, leave the record out.
+- **OpenStreetMap** supplies taxiway lines, aprons and additional straight paved runways with a recorded width. Join split ways before matching the runway. Keep the way ids and the OurAirports record number where available. Taxiways without a width are drawn 15 m wide. Colors, lettering, stripes and spacing are estimates, not navigation data.
+- **Cut the pavement, not the runway data.** Keep both endpoints even where the edge of a map cuts a strip. `builder/pavement.mjs` draws the markings before clipping, cuts each patch at the ground's triangles and clears generated trees on the pavement. The site sends the resulting `airfield` layers, not the source file. Full shared-map tiles paint them in the same order.
+- **To refresh all cities**, run `npm run airports -- all`. It reads the catalog once and asks OpenStreetMap in batches, sharing ways between neighboring maps. If the free service is busy, missing maps still get catalog runways and previous files keep their detail. The command reports incomplete batches and exits with an error. Rerun it later. Both downloads and map queries are cached for 12 hours.
+- **To plan more maps**, `npm run --silent airports -- coverage > airports.tsv` lists 500 airports with scheduled service by total recorded paved runway length, not passenger count. It compares both ends of every supported strip to each city square. The extra reach is in meters from the same center, up to the 15 km limit. It flags incomplete runway data separately. The report never limits which airports get drawn.
+
 ### Trains
 
 `npm run trains` writes `rails.json` (`builder/trains.mjs`). It reads a place's tracks, platforms and route relations from OpenStreetMap, and the ground and roads from `scene.json`, which it never changes. The map gives where everything is. It doesn't give heights, and rarely how often a train comes, so those are estimates.

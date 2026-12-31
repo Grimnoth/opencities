@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"EYVI","record":237430,"ends":[[54.623699,25.2785],[54.6446,25.2931]],"width":49.99,"labels":["01","19"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

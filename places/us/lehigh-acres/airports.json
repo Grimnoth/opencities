@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"FL59","record":241068,"ends":[[26.632400512695312,-81.7157974243164],[26.63610076904297,-81.70860290527344]],"width":121.92,"labels":["06","24"],"offsets":[30.78,141.12]},
+{"airport":"FL59","record":241069,"ends":[[26.652356,-81.713969],[26.642989,-81.705358]],"width":22.86,"labels":["14","32"],"offsets":[114,36.27]}
+],
+"taxiways":[],
+"aprons":[]}

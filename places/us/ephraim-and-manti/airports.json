@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"K41U","record":240557,"ends":[[39.326596,-111.618917],[39.336265,-111.606278]],"width":22.86,"labels":["03","21"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

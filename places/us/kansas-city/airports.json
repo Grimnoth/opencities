@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"KMKC","record":245228,"ends":[[39.114689,-94.595347],[39.132971,-94.590064]],"width":45.72,"labels":["01","19"],"offsets":[91.14,91.74]},
+{"airport":"KMKC","record":245229,"ends":[[39.116299,-94.598503],[39.127201,-94.587402]],"width":30.48,"labels":["04","22"],"offsets":[152.4,213.06]}
+],
+"taxiways":[],
+"aprons":[]}

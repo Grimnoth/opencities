@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"LEZL","record":238939,"ends":[[37.41790008544922,-5.912079811096191],[37.417999267578125,-5.874100208282471]],"width":45.11,"labels":["09","27"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

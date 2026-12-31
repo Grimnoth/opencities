@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"GMMX","record":237602,"ends":[[31.608400344848633,-8.052539825439453],[31.605499267578125,-8.019989967346191]],"width":45.11,"labels":["10","28"],"offsets":[279.81,0]}
+],
+"taxiways":[],
+"aprons":[]}

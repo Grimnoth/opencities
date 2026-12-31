@@ -23,7 +23,7 @@ import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "./world-f
 
 /** The name of a tile's file, the name of its photo, and about how much memory it takes. */
 type Entry = [name: string, photo: string, bytes: number];
-type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][] };
+type Flat = { land: number[][]; green: number[][]; water: number[][]; islands: number[][]; piers: number[][]; /** Left out where there is no beach. */ sand?: number[][]; roads: number[][]; stadiums: number[][]; airfield?: { color: string; rings: number[][] }[] };
 type Town = { style: string; b: [number, string | 0, number, ...number[]][]; p: Part[]; t: Part[]; s: number[][]; sites?: [string, ...number[]][]; k: Record<string, number> };
 type Tile = Flat & { h: number[]; look: string; towns?: Town[]; decks?: [number, string, number, ...number[]][]; around?: [number, string, number, ...number[]][]; posts?: number[][]; trees?: string; blocks?: Record<string, Record<string, Town["b"]>>; kids?: Record<string, Entry> };
 export type Node = { key: string; zoom: number; x: number; y: number; entry: Entry; /** In the scene's meters. */ box: THREE.Box3 };
@@ -137,7 +137,8 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
 
     const layer = (rings: number[][], color: string) => ({ geometry: flatGeometry(rings.map((r) => pairs(row(r, 0)))), color }), shores = (rings: number[][] = []) => (rings.length ? [{ ...layer(rings, LIGHT.sand), over: true }] : []);
     const edge = [x0 - wide * PAD, z0 - deep * PAD, x0 + wide * (1 + PAD), z0 + deep * (1 + PAD)] as [number, number, number, number];
-    const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, ...shores(tile.sand), layer(tile.water, LIGHT.water), layer(tile.islands, look.green), ...shores(sandOnIslands(tile.sand, tile.islands)), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }], edge, full && !small ? 768 : 512);
+    const pavement = tile.airfield?.map(({ rings, color }) => ({ ...layer(rings, color), over: true })) ?? [];
+    const paint = paintFlat(renderer, [layer(tile.land, look.ground), { ...layer(tile.green, look.green), over: true }, ...shores(tile.sand), layer(tile.water, LIGHT.water), layer(tile.islands, look.green), ...shores(sandOnIslands(tile.sand, tile.islands)), layer(tile.piers, look.ground), { geometry: roadGeometry(tile.roads.map((r) => row(r, 1)) as SceneData["roads"]), color: look.road, over: true }, { ...layer(tile.stadiums, "#5f8746"), over: true }, ...pavement], edge, full && !small ? 768 : 512);
     photo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     const own = { ...shared, uPhotoTile: { value: photo }, uTile: { value: new THREE.Vector4(edge[0], edge[1], edge[2] - edge[0], edge[3] - edge[1]) }, uPhoto: { value: 1 }, uTown: { value: look.photo ?? 1 }, uOpen: { value: look.open ?? 1e5 } };
     const land = new THREE.ShaderMaterial({ defines: { ...defines, ...(tile.sand?.length && { SAND: 1 }), ...(small && { FEW_WAVES: 1 }) }, vertexShader: terrainVertex, fragmentShader: terrainFragment, uniforms: { ...own, uPaint: { value: paint.texture }, uRoadColor: { value: new THREE.Color(look.road) }, uGroundColor: { value: new THREE.Color(look.ground) }, uHalf: { value: 1 } }, side: THREE.DoubleSide });

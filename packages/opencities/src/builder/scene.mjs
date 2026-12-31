@@ -4,6 +4,7 @@ import { mergeHouses } from "./blocks.mjs";
 import { area, boxOf, inside, insideOf, middle, project, simplify, tidy } from "./geo.mjs";
 import { groundFrom, knownBridges, roadHeights, roadWidths, shapeBridge } from "./bridges.mjs";
 import { readExtract, wholeWater } from "./extract.mjs";
+import { AEROWAYS } from "./airports.mjs";
 // What only some cities ask for is looked up here, so a new option never touches the long lines below.
 import { arcadesIn, drawsPaths, everyTreeIn, joinsHouses, lawnsIn, mostTreesIn, raisesRails, serviceStreetsIn, squareBlocks, stonesIn, stonyGraves, treePlacementIn } from "./records.mjs";
 import { lighterBlocks } from "./records.mjs";
@@ -97,6 +98,7 @@ export async function readMap(center, reach, kind, { trees = true, extract, lush
   // Harbor docks are often mapped without being called water.
   questions[3].push('way["waterway"="dock"]', 'relation["waterway"="dock"]');
   questions[3].push(...HUNG);
+  if (kind === "city") questions[3].push(AEROWAYS);
   if (inLagoon(center)) questions[3].push(...FIELDS);
   if (lawnsIn(center)) questions[3].push('relation["landuse"~"^(grass|recreation_ground|meadow)$"]');
   // Where the laser scan's trees are all there are, the wires over a railway must not be taken for trees.

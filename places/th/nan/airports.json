@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTCN","record":239181,"ends":[[18.79949951171875,100.77999877929688],[18.816299438476562,100.78700256347656]],"width":45.11,"labels":["02","20"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

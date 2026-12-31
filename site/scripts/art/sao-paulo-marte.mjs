@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { ShapeUtils, Vector2 } from "three";
 import { readExtract } from "../../../packages/opencities/src/builder/extract.mjs";
+import { axis, corners, path, paving } from "../../../packages/opencities/src/builder/pavement.mjs";
 import { boxOf, inside, insideOf, middle, METERS, simplify } from "../../../packages/opencities/src/builder/geo.mjs";
 
 const folder = new URL("../../../places/br/sao-paulo/", import.meta.url);
@@ -20,15 +21,9 @@ const field = way(1421149166), strip = way(1420794198);
 
 // Use the midpoints of the two short sides of the runway polygon for the
 // axis. Center the published 1,600 m on it. The mapped centerline is shorter.
-function axis([x, z], [u, v]) {
-  const length = Math.hypot(u - x, v - z), dx = (u - x) / length, dz = (v - z) / length;
-  return { length, dx, dz, along: (a, b) => (a - x) * dx + (b - z) * dz,
-    at: (d, w = 0) => [x + d * dx - w * dz, z + d * dz + w * dx] };
-}
 const end = (which) => middle(strip.slice(1).sort((a, b) => which * (a[0] - b[0])).slice(0, 2));
 const mapped = axis(end(1), end(-1)), start = (mapped.length - 1600) / 2;
 const runway = axis(mapped.at(start), mapped.at(start + 1600));
-const corners = (a, d, e, l, r) => [a.at(d, l), a.at(e, l), a.at(e, r), a.at(d, r)];
 const sides = [-1, 1], white = 0xe2e3de, yellow = 0xe4be51;
 const aprons = [], taxis = [], stands = [], pads = [];
 for (const w of ways.sort((a, b) => a.id - b.id)) {
@@ -56,19 +51,6 @@ for (const points of [
   [[271,288],[384,290],[386,407],[298,409]], [[-320,470],[-219,460],[-214,553],[-313,558]],
   [[-211,495],[310,404],[307,475],[-197,565]], [[-176,426],[181,362],[192,434],[-167,497]],
 ]) aprons.push(points.map(([x, z]) => [x + u, z + v]));
-
-// Bisect each turn so adjacent pieces meet without a gap.
-function path(line, width, emit) {
-  let before = axis(line[0], line[1]), left, right;
-  line.forEach((p, i) => {
-    const after = line[i + 1] ? axis(p, line[i + 1]) : before;
-    const k = width * 0.5 / Math.max(0.5, 1 + before.dx * after.dx + before.dz * after.dz);
-    const point = (side) => [p[0] - side * k * (before.dz + after.dz), p[1] + side * k * (before.dx + after.dx)];
-    const a = point(-1), b = point(1);
-    if (i) emit([left, a, b, right]);
-    left = a; right = b; before = after;
-  });
-}
 
 // Give the pavement the estimated runway slope, blending into nearby ground.
 if (process.argv.includes("--grade")) {
@@ -112,40 +94,7 @@ if (process.argv.includes("--grade")) {
   scene.hills.steps = heights.map((h, i) => h - (heights[i - 1] ?? 0));
 }
 
-// Cut each convex patch at grid lines and cell diagonals, using the same
-// split as the terrain mesh. A long stripe cannot bridge a dip in the ground.
-const layers = [];
-let east, north;
-function paint(points, ink, side = 0) {
-  const coordinate = ([x, z]) => side === 0 ? x + half : side === 1 ? z + half : x + z + 2 * half;
-  for (; side < 3; side++) {
-    const values = points.map(coordinate), lo = Math.min(...values), hi = Math.max(...values);
-    const at = Math.round((lo + hi) / (cell * 2)) * cell;
-    if (at <= lo + 1e-6 || at >= hi - 1e-6) continue;
-    const a = [], b = [];
-    let p = points.at(-1), r = coordinate(p) - at;
-    for (const q of points) {
-      const s = coordinate(q) - at;
-      if (s * r < 0) {
-        const t = r / (r - s), cross = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
-        a.push(cross); b.push(cross);
-      }
-      if (s <= 0) a.push(q);
-      if (s >= 0) b.push(q);
-      p = q; r = s;
-    }
-    if (a.length >= 3) paint(a, ink, side);
-    if (b.length >= 3) paint(b, ink, side);
-    return;
-  }
-  const ring = points.map(([x, z]) => [Math.round(x * 100), Math.round(-z * 100)]);
-  const unique = ring.filter(([x, y], i) => x !== ring.at(i - 1)[0] || y !== ring.at(i - 1)[1]);
-  if (unique.length < 3) return;
-  if (layers.at(-1)?.[0] !== ink) { layers.push([ink]); east = north = 0; }
-  const layer = layers.at(-1);
-  layer.push(unique.length);
-  for (const [x, y] of unique) { layer.push(x - east, y - north); east = x; north = y; }
-}
+const { layers, paint } = paving({ half, cell });
 const line = (p, width, ink) => path(p, width, (q) => paint(q, ink));
 function polygon(ring, ink) {
   for (const t of ShapeUtils.triangulateShape(ring.map(([x, z]) => new Vector2(x, z)), [])) paint(t.map((i) => ring[i]), ink);

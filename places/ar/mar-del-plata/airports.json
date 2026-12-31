@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"SAZM","record":232970,"ends":[[-37.92890167236328,-57.583900451660156],[-37.93949890136719,-57.56290054321289]],"width":45.11,"labels":["13","31"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

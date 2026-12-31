@@ -14,6 +14,8 @@ import { housesOf } from "./houses.mjs";
 import { withLook } from "./look.mjs";
 import { STREAMED } from "./streamed.mjs";
 import { addSites } from "./builder/sites.mjs";
+import { airportPaving } from "./builder/pavement.mjs";
+import { airfieldGeometry } from "./engine/airfield.ts";
 
 /** The most a place's shapes may take. Phones have little to spare, and Safari reloads a page that takes too much. */
 export const MOST = 250e6;
@@ -53,5 +55,11 @@ export function weightOfPlace(folder) {
   const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = withLook(folder, read("place.json")), own = existsSync(join(folder, "buildings")) ? readdirSync(join(folder, "buildings")).filter((f) => f.endsWith(".json")).map((f) => read(`buildings/${f}`)) : [];
   const scene = read("scene.json");
   addSites(folder, place, scene, groundOf);
-  return weightOf(applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id), housesOf(folder, place));
+  let bytes = weightOf(applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id), housesOf(folder, place));
+  if (existsSync(join(folder, "airports.json"))) {
+    const ground = groundOf(scene.hills), { layers } = airportPaving(read("airports.json"), place, ground.folds);
+    const g = airfieldGeometry(layers, ground);
+    for (const a of [g.index, ...Object.values(g.attributes)]) bytes += a.array.byteLength;
+  }
+  return bytes;
 }

@@ -47,6 +47,10 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities one-way places/us/portland  Find which of its main roads are one-way, without drawing them again ("new" and "roads" already do this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities trains places/us/portland   Lay its railways again, with their platforms, lines and trains ("new" already does this)
+  opencities airports places/us/boise    Read paved runways, taxiways and aprons again ("new" already does this)
+      --extract city.osm.pbf              Read the pavement from a downloaded map file instead of asking the free service
+  opencities airports all                Refresh every city, in batches
+  opencities airports coverage           List 500 scheduled airports by total paved runway length and the maps they need
   opencities tracks places/us/portland   Read only what kind each track is again, such as its gauge ("trains" already does this)
   opencities woods places/kr/seoul       Give its mountain woods the plants that "woods" in place.json names
   opencities backdrop places/kr/seoul    Draw the mountains behind a city again, as its file in builder/cities/ describes them
@@ -240,6 +244,8 @@ async function create(query) {
   for (const l of old?.landmarks ?? []) if (facts[l.id] && !facts[l.id].name && before[l.id]?.name) facts[l.id] = { ...facts[l.id], name: before[l.id].name, ...(before[l.id].wikidata && { wikidata: before[l.id].wikidata }) };
   save("facts.json", `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`);
   save("trees.bin", trees);
+  if (place.kind === "city") await (await import("../src/builder/airports.mjs")).airports(folder, say, { ways: map.ground.filter((w) => w.type === "way" && w.tags?.aeroway) })
+    .catch((e) => say(`Airport pavement couldn't be refreshed (${e.message}). To try again: npm run airports -- ${folder}`));
   (await import("../src/builder/windowless.mjs")).saveWindowless(folder, windowless);
   say(`Built ${folder}: ${counts.drawn} buildings (${counts.recorded} with a recorded height, ${counts.floors} from their floors, ${counts.guessed} estimated)${counts.blocks ? `, ${counts.joined} small houses joined into ${counts.blocks} blocks` : ""}, ${counts.trees} trees, ${Math.round(relief)} m from low to high ground.`);
   await addBorder(folder).catch((e) => say(`Its border couldn't be read (${e.message}). To try again: npm run border -- ${folder}`));
@@ -301,6 +307,11 @@ try {
   else if (command === "road-facts" && target) await (await import("../src/builder/road-facts.mjs")).addRoadFacts(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "one-way" && target) await (await import("../src/builder/one-way.mjs")).addOneWay(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "trains" && target) await (await import("../src/builder/trains.mjs")).addTrains(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "airports" && target) {
+    const { airports, allAirports } = await import("../src/builder/airports.mjs");
+    if (target === "all" || target === "coverage") await allAirports((await import("../src/check.mjs")).placeFolders(), say, target === "coverage");
+    else await airports(target, say, { extract: values.extract });
+  }
   else if (command === "tracks" && target) await (await import("../src/builder/trains.mjs")).addTracks(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "backdrop" && target) {
     const folder = target.replace(/\/$/, ""), { center } = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), options = (await import("../src/builder/records.mjs")).backdropIn(center);

@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"SA16","record":232932,"ends":[[-32.96620178222656,-68.87850189208984],[-32.95940017700195,-68.868896484375]],"width":19.81,"labels":["05","23"],"offsets":[0,0]},
+{"airport":"SAME","record":232947,"ends":[[-32.81919860839844,-68.7927017211914],[-32.84429931640625,-68.79309844970703]],"width":53.95,"labels":["18","36"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

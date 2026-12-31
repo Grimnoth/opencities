@@ -20,7 +20,7 @@ const FLAT = ["land", "green", "water", "islands", "piers", "sand"];
 /** What the simple tiles still show: buildings this tall or this wide, in meters, and roads this wide. */
 const KEEP = { 13: { tall: 14, wide: 1500, road: 9, green: 3000 }, 11: { tall: 60, wide: 1e9, road: 1e9, green: 60_000 } };
 /** These belong to a place and can't be cut yet, so a place with one is refused instead of losing it quietly. */
-const LATER = ["tapers", "beams", "falls", "beyond", "airfield"];
+const LATER = ["tapers", "beams", "falls", "beyond"];
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
 const short = (...all) => { const h = createHash("sha256"); for (const a of all) h.update(a); return h.digest("hex").slice(0, 12); };
 const turn = (d) => ((d + 180) % 360 + 360) % 360 - 180;
@@ -81,9 +81,20 @@ async function open(head, folder, place) {
   }
   for (const s of base.stadiums) add("s", 0, [s], two(s.slice(1)), s[0]);
   const flat = Object.fromEntries(FLAT.map((k) => [k, (base[k] ?? []).map((r) => two(r)).map((ring) => ({ ring, box: spanOf(ring), size: areaOf(ring) / 4 }))]));
+  // Unpack centimeters into the same half meters as the other ground layers.
+  const airfield = (base.airfield ?? []).map(([rgb, ...patches]) => {
+    let x = 0, y = 0;
+    const shapes = [];
+    for (let i = 0; i < patches.length;) {
+      const count = patches[i++], ring = [];
+      for (let k = 0; k < count; k++) ring.push([(x += patches[i++]) / 50, (y += patches[i++]) / 50]);
+      shapes.push({ ring, box: spanOf(ring) });
+    }
+    return { color: `#${rgb.toString(16).padStart(6, "0")}`, shapes };
+  });
   const trees = existsSync(join(folder, "trees.bin")) ? readFileSync(join(folder, "trees.bin")) : Buffer.alloc(0);
   return {
-    ...head, zero, things, known, flat, trees: new Int16Array(trees.buffer.slice(trees.byteOffset, trees.byteOffset + trees.length)),
+    ...head, zero, things, known, flat, airfield, trees: new Int16Array(trees.buffer.slice(trees.byteOffset, trees.byteOffset + trees.length)),
     height: (lon, lat) => { const [x, y] = head.meters([lon, lat, lon, lat]); return level(x, -y) + zero; },
     roads: base.roads.map(([wide, ...r]) => ({ wide, line: two(r), box: spanOf(two(r)) })),
     decks: (base.decks ?? []).map(([wide, ...r], i) => ({ wide, line: two(r, 3).map(([x, y, up]) => [x, y, up + zero * 2]), box: spanOf(two(r, 3)), color: base.deckColors?.[i] ?? "", bank: base.banks?.includes(i) ?? false })),
@@ -129,6 +140,11 @@ function painted(box, places, keep) {
   for (const { place, box: own } of shares(wide, places)) {
     const near = place.meters(own).map((v) => v * 2), to = stepsIn(box, place), ring = (r) => { const c = clipBox(r, near)?.map(to).filter((p, i, all) => { const q = all.at(i - 1); return p[0] !== q[0] || p[1] !== q[1]; }); return c && c.length > 2 ? c.flat() : null; };
     for (const k of FLAT) for (const f of place.flat[k]) if (cross(f.box, near) && !(keep && k !== "land" && f.size < keep.green / (k === "green" ? 1 : 3))) { const r = ring(f.ring); if (r) out[k].push(r); }
+    if (!keep) for (const { color, shapes } of place.airfield) {
+      const rings = [];
+      for (const f of shapes) if (cross(f.box, near)) { const r = ring(f.ring); if (r) rings.push(r); }
+      if (rings.length) (out.airfield ??= []).push({ color, rings });
+    }
     for (const r of place.roads) if (cross([r.box[0] - 1, r.box[1] - 1, r.box[2] + 1, r.box[3] + 1], near) && !(keep && r.wide < keep.road)) for (const c of clipPath(r.line, near)) out.roads.push([r.wide, ...c.flatMap(to)]);
     if (!keep) for (const t of place.things) if (t.kind === "s") { const r = ring(t.ring); if (r) out.stadiums.push(r); }
   }

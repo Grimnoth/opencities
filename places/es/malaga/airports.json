@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"LEMG","record":260340,"ends":[[36.691001892089844,-4.507800102233887],[36.67959976196289,-4.48052978515625]],"width":45.11,"labels":["12","30"],"offsets":[0,0]},
+{"airport":"LEMG","record":238901,"ends":[[36.68450164794922,-4.512589931488037],[36.665401458740234,-4.4858198165893555]],"width":45.11,"labels":["13","31"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

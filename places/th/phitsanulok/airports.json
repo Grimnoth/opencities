@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTPP","record":239170,"ends":[[16.793899536132812,100.27100372314453],[16.77199935913086,100.28700256347656]],"width":45.11,"labels":["14","32"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

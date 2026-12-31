@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"KLAS","record":245934,"ends":[[36.075327,-115.170364],[36.099663,-115.156434]],"width":45.72,"labels":["01L","19R"],"offsets":[178.92,238.66]},
+{"airport":"KLAS","record":245933,"ends":[[36.074167,-115.1675],[36.0985,-115.1535]],"width":45.72,"labels":["01R","19L"],"offsets":[149.66,0]}
+],
+"taxiways":[],
+"aprons":[]}

@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VNJP","record":237992,"ends":[[26.708900451660156,85.91739654541016],[26.70870018005371,85.92739868164062]],"width":30.48,"labels":["09","27"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

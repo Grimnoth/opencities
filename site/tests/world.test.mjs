@@ -8,7 +8,7 @@ import * as THREE from "three";
 import { tileOf } from "../../packages/opencities/src/engine/grid.ts";
 import { siteModel } from "../../packages/opencities/src/builder/site-model.mjs";
 import { groundIn, wanted } from "../../packages/opencities/src/engine/world.ts";
-import { ACROSS, boxOf, CELLS, FULL, keyOf, SIMPLE, UNITS } from "../../packages/opencities/src/engine/world-format.mjs";
+import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "../../packages/opencities/src/engine/world-format.mjs";
 import { headOf, heights, makeTiles, shares } from "../scripts/tiles.mjs";
 
 const work = mkdtempSync(join(tmpdir(), "opencities-world-")), M = 111320;
@@ -41,6 +41,20 @@ function read(to) {
   return all;
 }
 const buildings = (all) => [...all].filter(([k]) => k.startsWith(`${FULL}_`)).flatMap(([, { tile }]) => tile.towns.flatMap((t) => t.b.map((r) => r[1])));
+
+test("a runway crosses a tile edge with its paint on top on both sides", async () => {
+  const airfield = [[0x525257, 4, -40000, -2000, 80000, 0, 0, 4000, -80000, 0],
+    [0xffffff, 4, -40000, -50, 80000, 0, 0, 100, -80000, 0]];
+  await make([await place("runway", [0.005, 0], { extra: { airfield } })], "airport");
+  const tiles = [...read("airport").values()].map(({ tile }) => tile.airfield).filter(Boolean);
+  assert.equal(tiles.length, 2);
+  for (const layers of tiles) {
+    assert.deepEqual(layers.map((l) => l.color), ["#525257", "#ffffff"]);
+    const xs = (l) => l.rings[0].filter((_, i) => i % 2 === 0);
+    assert.deepEqual(xs(layers[0]), xs(layers[1]));
+    assert.ok(xs(layers[0]).some((x) => x === -PAD * UNITS || x === (1 + PAD) * UNITS));
+  }
+});
 
 const PAIR = [[39.95, -75.16], [39.95, -75.149]];
 await place("a", PAIR[0], { tone: 110 });

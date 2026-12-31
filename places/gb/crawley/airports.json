@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"EGKK","record":239574,"ends":[[51.146893,-0.212599],[51.151825,-0.176795]],"width":45.11,"labels":["08L","26R"],"offsets":[320.95,416.36]},
+{"airport":"EGKK","record":239573,"ends":[[51.145103,-0.212345],[51.151493,-0.165992]],"width":45.11,"labels":["08R","26L"],"offsets":[392.58,426.72]}
+],
+"taxiways":[],
+"aprons":[]}

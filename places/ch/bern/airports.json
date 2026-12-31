@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"LSZB","record":239123,"ends":[[46.91931,7.490825],[46.907389,7.505365]],"width":29.87,"labels":["14","32"],"offsets":[199.95,0]}
+],
+"taxiways":[],
+"aprons":[]}

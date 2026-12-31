@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"GB-1280","record":323381,"ends":[[50.799198150634766,-0.6617782711982727],[50.80354309082031,-0.6565096974372864]],"width":17.98,"labels":["02","20"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

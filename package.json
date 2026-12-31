@@ -16,6 +16,7 @@
     "road-facts": "node packages/opencities/bin/opencities.mjs road-facts",
     "one-way": "node packages/opencities/bin/opencities.mjs one-way",
     "trains": "node packages/opencities/bin/opencities.mjs trains",
+    "airports": "node packages/opencities/bin/opencities.mjs airports",
     "tracks": "node packages/opencities/bin/opencities.mjs tracks",
     "viaducts": "node packages/opencities/bin/opencities.mjs viaducts",
     "bridges": "node packages/opencities/bin/opencities.mjs bridges",

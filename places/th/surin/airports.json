@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTUJ","record":239188,"ends":[[14.86139965057373,103.49700164794922],[14.875200271606445,103.4990005493164]],"width":35.05,"labels":["01","19"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

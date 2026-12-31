@@ -1,0 +1,7 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"SACA","record":232968,"ends":[[-31.436500549316406,-64.26069641113281],[-31.44729995727539,-64.25579833984375]],"width":29.87,"labels":["16","34"],"offsets":[0,252.98]},
+{"airport":"SACO","record":232955,"ends":[[-31.324399948120117,-64.20800018310547],[-31.295799255371094,-64.20809936523438]],"width":45.11,"labels":["01","19"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { piecesOf } from "../../packages/opencities/src/builder/about.mjs";
 import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
+import { airportPaving } from "../../packages/opencities/src/builder/pavement.mjs";
 import { seamOf } from "../../packages/opencities/src/builder/meet.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
@@ -76,7 +77,14 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const seam = beside.length && data.hills ? seamOf({ ...area, zero: zeroOf(data.hills, place) }, beside.map((o) => ({ ...o.area, ...(o.scene && groundBeside(json(scenes[o.area.id]), o)) }))) : undefined;
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans, seam });
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
+  if (!data.airfield && existsSync(join(folder, "airports.json"))) {
+    const airports = json(join(folder, "airports.json")), forest = join(folder, "trees.bin");
+    const { layers, trees } = airportPaving(airports, place, groundOf(data.hills).folds, existsSync(forest) ? readFileSync(forest) : undefined);
+    data.airfield = layers;
+    if (trees) { files.set("trees.bin", trees); place.counts.trees = trees.length / 6; }
+    if (airports.runways.some((r) => r.record)) place.sources.push({ name: "OurAirports", license: "Public domain", url: "https://ourairports.com/data/", used: "Runway ends, dimensions, designators and displaced thresholds" });
+  }
+  const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length || data.airfield ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);
@@ -135,7 +143,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const street = existsSync(join(folder, "street.json")) ? json(join(folder, "street.json")) : null, lights = street && planLights(drawn, street, place.center);
   if (lights) files.set("hours.json", JSON.stringify(lights));
   // On the site, trees and photos still load whole. By tiles, Philadelphia lost its distant woods and sharp ground.
-  const scenery = await makeScenery?.();
+  const scenery = await makeScenery?.(files.get("trees.bin"));
   // The viewer draws as much of its neighbors as fits into its memory limit, so it has to know how large they and their squares are before it loads them.
   const mb = new Map(), size = touches && await sizeOf(drawn, place.center, lookOf(place), stream, housesOf(folder, place), (key, bytes) => mb.set(key, Math.round(bytes / 1e5) / 10));
   for (const spot of spots) if (mb.has(spot.key)) spot.mb = mb.get(spot.key);

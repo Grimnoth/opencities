@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"VTUU","record":239156,"ends":[[15.242799758911133,104.85900115966797],[15.259699821472168,104.88099670410156]],"width":45.11,"labels":["05","23"],"offsets":[0,0]}
+],
+"taxiways":[],
+"aprons":[]}

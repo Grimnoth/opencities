@@ -1,0 +1,9 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"AE-0003","record":611347,"ends":[[25.088855,55.129601],[25.091544,55.135695]],"width":19.81,"labels":["06","24"],"offsets":[0,0]},
+{"airport":"AE-0088","record":611348,"ends":[[25.11728,55.293831],[25.109746,55.295448]],"width":32.92,"labels":["17","35"],"offsets":[0,0]},
+{"airport":"OMDB","record":232769,"ends":[[25.2667398,55.3466126],[25.2463011,55.3834714]],"width":60.05,"labels":["12L","30R"],"offsets":[449.88,299.92]},
+{"airport":"OMDB","record":232768,"ends":[[25.2561923,55.3583239],[25.2353003,55.3959997]],"width":60.05,"labels":["12R","30L"],"offsets":[714.76,131.98]}
+],
+"taxiways":[],
+"aprons":[]}

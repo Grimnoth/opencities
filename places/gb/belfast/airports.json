@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"EGAC","record":239537,"ends":[[54.61140060424805,-5.880720138549805],[54.624900817871094,-5.864429950714111]],"width":45.11,"labels":["04","22"],"offsets":[92.35,0]}
+],
+"taxiways":[],
+"aprons":[]}

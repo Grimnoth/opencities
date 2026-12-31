@@ -1,0 +1,6 @@
+{"sources":["https://davidmegginson.github.io/ourairports-data/runways.csv"],"read":"2026-12-31",
+"runways":[
+{"airport":"LFCI","record":235855,"ends":[[43.91310119628906,2.100939989089966],[43.913299560546875,2.12037992477417]],"width":29.87,"labels":["09","27"],"offsets":[74.98,170.69]}
+],
+"taxiways":[],
+"aprons":[]}
