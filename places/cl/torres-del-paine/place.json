@@ -167,7 +167,7 @@
       "name": "Terrain Tiles (Mapzen, hosted by AWS)",
       "license": "Various open licenses",
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "The mountains beyond the map"
+      "used": "The mountains beyond the map, and the ground beside Cerro Paine Grande where Copernicus has a gap"
     },
     {
       "name": "Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Edited by OpenCities",
