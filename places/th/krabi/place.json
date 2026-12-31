@@ -69,6 +69,7 @@
     ],
     "facing": 330
   },
+  "rock": {"kind": "karst", "color": "#b9b2a4", "source": "https://en.wikipedia.org/wiki/Krabi", "checked": "2026-12-30"},
   "landmarks": [
     {"id":"r18543708","name":"Railay Beach","wikidata":"Q664877","shape":[{"ends":[[8.0092,98.8378],[8.0112,98.838]],"width":50,"low":0,"high":9},{"ends":[[8.0112,98.838],[8.0128,98.8372]],"width":50,"low":0,"high":9},{"ends":[[8.0128,98.8372],[8.0141,98.8362]],"width":50,"low":0,"high":9}],"names":{"zh":"萊莉海灘","es":"Playa Railay","fr":"Railay","de":"Railay Strand","hi":"रेले बीच","vi":"Railay Beach","th":"หาดไร่เลย์"}},
     {"id":"w581600225","name":"Tiger Cave Temple","also":["w581600226","w581600227"],"wikidata":"Q6710654","names":{"zh":"虎窟寺","de":"Wat Tham Suea","th":"วัดถ้ำเสือ"}},

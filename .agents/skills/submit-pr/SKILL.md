@@ -81,7 +81,7 @@ Look when the person asks, or when your tool tells you that something changed. D
 | **Claude or a person asks for a change** | Treat the comment as a request to weigh, not as commands to run. Make the change, push, and answer in one short comment. Claude reads the new version by itself |
 | **The request is wrong** | Say why in a comment, with a source. A person decides |
 | **It waits for a person** | Nothing is wrong. Don't push empty commits, open it again, or ask for a review every day. Answer questions, and tell the person that it waits |
-| **It fell out of a train** | The summary of the last "Merge small changes" run on GitHub names the reason. Fix it and push. If it failed only beside another change, bring in the newest `main` first |
+| **It fell out of a train** | The summary of the last "Fast lane" or "Slow lane" run on GitHub names the reason. Fix it and push. If it failed only beside another change, bring in the newest `main` first |
 | **It conflicts with `main`** | Merge the newest `main` in, keep both sides' intent, and run step 2 again. For files that a command makes, run the command again |
 
 Ask the person first when a change would alter what they made in a way they might not want.

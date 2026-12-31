@@ -1,5 +1,5 @@
 // Compares the map of a place in a pull request with the same place on main, and lists what a person would otherwise have to find by looking:
-// buildings that are gone, drawn twice, in the air, in the ground, in water or on a road, and models that never reached the map.
+// buildings that are gone, drawn twice, in the air, in the ground, in water or on a road, models that never reached the map, landmarks under the ground, and bridges beside their road.
 //
 //   node site/scripts/scene-check.mjs 996                 a pull request, against main as it is now
 //   node site/scripts/scene-check.mjs 996 --json out.json  the same, and everything it found as JSON. "-" prints only the JSON
@@ -34,6 +34,8 @@ export const LIMITS = {
   wet: 0.5, drowned: 0.9,
   /** How much of a building may be on a road, and how many meters of the road's middle line may run under it. */
   road: 0.5, middle: 3,
+  /** How far the middle of a contributed bridge may be from the middle of its road. One that was sent back was 6 m off, and most that were merged are within 3. */
+  aside: 4,
   /** The same room as `checkBuilding` leaves between a height and a shape. */
   height: (said) => Math.max(3, said * 0.05),
 };
@@ -329,7 +331,44 @@ function heightsIn({ now, version }) {
   });
 }
 
-const ORDER = ["error", "warning", "info"], KINDS = ["missing-model", "disappeared", "floating", "buried", "under-model", "twice", "height", "in-water", "on-road"];
+/** Whether a list holds the latitude and longitude of a number of spots. */
+const spotsOf = (l) => Array.isArray(l) && l.every((p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite));
+
+/** Landmarks whose `shape` is wholly under the ground, so that nobody can click them. Its heights count from the map's zero, and are easily given from the ground instead. */
+function hiddenIn({ now, version }) {
+  return (version.place.landmarks ?? []).flatMap((l) => {
+    const blocks = (Array.isArray(l?.shape) ? l.shape : []).filter((b) => spotsOf(b?.ends) && b.ends.length === 2 && Number.isFinite(b.high));
+    if (!blocks.length) return [];
+    const deep = Math.min(...blocks.flatMap((b) => { const [p, q] = b.ends.map(([lat, lon]) => now.exact({ lat, lon })); return [0.1, 0.3, 0.5, 0.7, 0.9].map((t) => now.ground((p[0] + (q[0] - p[0]) * t) / 2, -(p[1] + (q[1] - p[1]) * t) / 2) - b.high); }));
+    return deep > 0 ? [{ kind: "landmark", severity: "error", who: `${l.id} ${l.name}`, bad: deep, slack: 0.5, id: l.id ?? null, name: l.name, at: blocks[0].ends[0], numbers: { under: round(deep) }, text: `can't be clicked, because its \`shape\` in place.json is ${round(deep)} m or more under the ground. \`low\` and \`high\` count from the map's zero, not from the ground` }] : [];
+  });
+}
+
+/** Contributed bridges that stand beside their road. The road can be two roadways, so the middle is halfway between the outermost ones. */
+function besideIn({ now, version }) {
+  const decks = (now.scene.decks ?? []).map(([, ...l]) => { const line = []; for (let i = 0; i + 2 < l.length; i += 3) line.push([l[i], l[i + 1]]); return line; });
+  return (version.bridges?.() ?? []).flatMap((b) => {
+    const towers = (b?.towers ?? []).map((t) => t?.at), line = towers.length > 1 ? towers : b?.ends;
+    if (!spotsOf(line) || line.length < 2) return [];
+    const [p, q] = [line[0], line.at(-1)].map(([lat, lon]) => now.exact({ lat, lon })), long = Math.hypot(q[0] - p[0], q[1] - p[1]), [ux, uy] = [(q[0] - p[0]) / long, (q[1] - p[1]) / long], wide = (Number.isFinite(b.width) ? b.width : 20) * 2.4;
+    if (!long) return [];
+    const aside = [0.25, 0.4, 0.5, 0.6, 0.75].flatMap((t) => {
+      const [x, y] = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], sides = [];
+      for (const l of decks) for (let i = 1; i < l.length; i++) {
+        const [a, c] = [l[i - 1], l[i]].map(([e, f]) => [(e - x) * ux + (f - y) * uy, (f - y) * ux - (e - x) * uy]);
+        if (a[0] * c[0] > 0 || a[0] === c[0]) continue;
+        const side = a[1] + ((c[1] - a[1]) * a[0]) / (a[0] - c[0]);
+        if (Math.abs(side) < wide) sides.push(side / 2);
+      }
+      return sides.length ? [(Math.min(...sides) + Math.max(...sides)) / 2] : [];
+    }).sort((x, y) => x - y);
+    // A railway bridge has no road here, and one spot can be where a ramp leaves.
+    const far = aside.length > 2 ? Math.abs(aside[aside.length >> 1]) : 0;
+    return far > LIMITS.aside ? [{ kind: "bridge", severity: "warning", who: b.id, bad: far, slack: 0.5, id: null, name: b.name ?? b.id, at: line[0], numbers: { aside: round(far) }, text: `stands beside its road. Its middle is ${round(far)} m from the middle of the roadways` }] : [];
+  });
+}
+
+const ORDER = ["error", "warning", "info"], KINDS = ["missing-model", "disappeared", "landmark", "bridge", "floating", "buried", "under-model", "twice", "height", "in-water", "on-road"];
 
 /**
  * Everything worth a look in a place. `head` and `main` are the place as `versionAt` reads it, and `main` is null for a new one.
@@ -337,7 +376,7 @@ const ORDER = ["error", "warning", "info"], KINDS = ["missing-model", "disappear
  */
 export async function findingsIn({ head, main = null, base = null }) {
   const now = await standingOn(head), was = main && (await standingOn(main)), old = base && (await standingOn(base));
-  const faults = (map, version) => [missingIn, footingsIn, doubledIn, heightsIn, misplacedIn].flatMap((kind) => kind({ now: map, version })), found = faults(now, head), fresh = new Set(found), key = (f) => `${f.kind} ${f.who}`;
+  const faults = (map, version) => [missingIn, hiddenIn, besideIn, footingsIn, doubledIn, heightsIn, misplacedIn].flatMap((kind) => kind({ now: map, version })), found = faults(now, head), fresh = new Set(found), key = (f) => `${f.kind} ${f.who}`;
   // Main can have the same fault already, and then this pull request didn't bring it. A block that stays where it is still counts when the ground, the water or a road under it changed.
   // Each fault there stands for one here, the nearest of the same building that isn't clearly worse: by 0.1 for a share, and by its `slack` in meters.
   for (const [map, version] of [[was, main], [old, base]]) if (map) {
@@ -370,11 +409,11 @@ export function versionAt(commit, place) {
   for (let at = 0; read.length < wanted.length; ) { const end = said.indexOf(10, at), size = Number(said.subarray(at, end).toString().split(" ").at(-1)); if (!Number.isInteger(size)) throw new Error(`${wanted[read.length]} can't be read at ${commit}`); read.push(JSON.parse(said.subarray(end + 1, end + 1 + size))); at = end + size + 2; }
   const [about, scene, ...shapes] = read, odd = shapes.findIndex((b) => !/^[nwr]\d+$/.test(b?.id));
   if (odd >= 0) throw new Error(`${wanted[odd + 2]} has no map id`);
-  return { place: about, scene, buildings: Object.assign(Object.create(null), Object.fromEntries(shapes.map((b) => [b.id, b]))), models: folder("models").map((f) => f.split("/").at(-1).slice(0, -5)), model: (name) => quiet(() => JSON.parse(git(["show", `${commit}:${place}/models/${name}.json`]))), rails: () => quiet(() => JSON.parse(git(["show", `${commit}:${place}/rails.json`]))) };
+  return { place: about, scene, buildings: Object.assign(Object.create(null), Object.fromEntries(shapes.map((b) => [b.id, b]))), bridges: () => folder("bridges").flatMap((f) => quiet(() => JSON.parse(git(["show", `${commit}:${f}`]))) ?? []), models: folder("models").map((f) => f.split("/").at(-1).slice(0, -5)), model: (name) => quiet(() => JSON.parse(git(["show", `${commit}:${place}/models/${name}.json`]))), rails: () => quiet(() => JSON.parse(git(["show", `${commit}:${place}/rails.json`]))) };
 }
 
 /** What git keeps for the files of a place that a map is drawn from, to see whether two commits draw the same one. */
-const drawnFrom = (commit, place) => git(["ls-tree", "-r", commit, "--", `${place}/place.json`, `${place}/scene.json`, `${place}/rails.json`, `${place}/buildings/`, `${place}/models/`]).toString();
+const drawnFrom = (commit, place) => git(["ls-tree", "-r", commit, "--", `${place}/place.json`, `${place}/scene.json`, `${place}/rails.json`, `${place}/buildings/`, `${place}/bridges/`, `${place}/models/`]).toString();
 
 /** Gets commits that aren't here yet, without moving a branch. A shallow copy stays shallow. */
 function bring(remote, commits) {
@@ -408,7 +447,7 @@ export async function sceneCheck({ pr = null, head, main, place }) {
   [head, main] = [full(head), full(main)];
   const base = await leftAt(main, head);
   if (base === head && !place) throw new Error("Main has everything of this pull request already. To check it as it was, add --main with the commit before its merge.");
-  const changed = place ? [place] : [...new Set(say("diff", "--name-only", "--no-renames", "-z", base, head).split("\0").flatMap((f) => /^places\/[^/]+\/[^/]+(?=\/(place|scene)\.json$|\/(buildings|models)\/)/.exec(f)?.[0] ?? []))].sort();
+  const changed = place ? [place] : [...new Set(say("diff", "--name-only", "--no-renames", "-z", base, head).split("\0").flatMap((f) => /^places\/[^/]+\/[^/]+(?=\/(place|scene)\.json$|\/(buildings|bridges|models)\/)/.exec(f)?.[0] ?? []))].sort();
   const places = [];
   for (const p of changed) {
     const about = { place: p, new: false, findings: [], problem: null };

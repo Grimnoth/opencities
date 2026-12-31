@@ -1,0 +1,175 @@
+{
+  "id": "fr/longwy",
+  "name": "Longwy",
+  "region": "Grand Est",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "隆格维",
+      "region": "大东部大区"
+    },
+    "es": {
+      "name": "Longwy",
+      "region": "Gran Este"
+    },
+    "fr": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "ja": {
+      "name": "ロンウィ",
+      "region": "グラン・テスト"
+    },
+    "de": {
+      "name": "Langich",
+      "region": "Groß-Osten"
+    },
+    "pt": {
+      "name": "Longwy",
+      "region": "Grande Leste"
+    },
+    "it": {
+      "name": "Longwy",
+      "region": "Grande Est"
+    },
+    "ko": {
+      "name": "롱위",
+      "region": "Grand Est"
+    },
+    "hi": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "pl": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "ru": {
+      "name": "Лонгви",
+      "region": "Гранд-Эст"
+    },
+    "he": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "fi": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "ar": {
+      "name": "Longwy",
+      "region": "الشرق العظيم"
+    },
+    "id": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "tr": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "vi": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "ne": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    },
+    "th": {
+      "name": "Longwy",
+      "region": "Grand Est"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.521,
+    5.768
+  ],
+  "reach": 2500,
+  "population": 15191,
+  "populationSource": "https://www.openstreetmap.org/relation/113134",
+  "qualifies": "Longwy has about 15,191 people.",
+  "osm": "relation/113134",
+  "wikidata": "Q318535",
+  "style": "longwy",
+  "maintainers": [
+    "HackTechDev"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 13536,
+    "drawn": 13536,
+    "recorded": 11182,
+    "floors": 0,
+    "guessed": 2354,
+    "sections": 5745,
+    "bridges": 124,
+    "trees": 60159,
+    "mappedTrees": 159,
+    "canopy": 149641
+  },
+  "relief": 140,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Roofs and shapes of the landmarks"
+    }
+  ],
+  "landmarks": [
+    {"id":"r7744951","name":"Porte de France"},
+    {"id":"w81536030","name":"Église Saint-Dagobert","names":{"fr":"Église Saint-Dagobert de Longwy-Haut"}},
+    {"id":"w81539677","name":"Hôtel de Ville"},
+    {"id":"w709154233","name":"Gare de Longwy","wikidata":"Q2847945","names":{"zh":"龙韦站","fr":"Gare de Longwy","hi":"लोंगवी रेलवे स्टेशन"}},
+    {"id":"w240763891","name":"Église Saint-Martin","names":{"fr":"Église Saint-Martin de Mont-Saint-Martin","tr":"Saint-Martin de Mont-Saint-Martin Kilisesi"}}
+  ],
+  "view": {
+    "at": [
+      49.5226,
+      5.7631
+    ],
+    "facing": 6,
+    "distance": 360,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      49.52178,
+      5.76289
+    ],
+    "facing": 4,
+    "rise": -0.02
+  }
+}

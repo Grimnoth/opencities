@@ -1,0 +1,13 @@
+{
+ "id": "w119985329",
+ "name": "San Sebastian Church",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 48,
+   "source": "https://repositorium.uminho.pt/server/api/core/bitstreams/487345c6-7d56-4f60-9eaa-9b16c34fc30f/content",
+   "checked": "2026-12-29"
+  }
+ },
+ "notes": "The 48 m is for the two bell towers, from an engineering study by Vlachakis, O'Hearne, Mendes and Lourenço (Structures, 2022). It doesn't say whether the crosses count, and we count them. OpenStreetMap and Wikipedia, which cites a 2007 book, say 32 m. A photo measured against the width of the mapped front gives about 44 m with the crosses, give or take 2 m, so 48 m fits far better than 32 m. The shape is our own model, in site/scripts/art/manila-san-sebastian.mjs."
+}

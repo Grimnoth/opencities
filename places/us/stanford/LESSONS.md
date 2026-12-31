@@ -7,3 +7,4 @@
 - **What is estimated:** the arches' width and the windows, from photos. The rounds of the mosaic and the carving are simplified.
 - **The arcades' floor and the church's steps lie over the map's ground,** the floor by up to 1 m at the east end. `stanford-quad.mjs` also writes `floors` in `scene.json`, which hold people up. Without them shoes sink in, so run it after `npm run roads` too.
 - **The eight planters in the court** are raised 18 inches, and their surrounds double as benches. `andyszy` gave the height. The outlines are from OpenStreetMap and match the aerial photo, while the width and color of the surrounds are estimates.
+- **The map's paths cross the Main Quad's court as plain lines,** only to show the way over it. In `footpaths.json` they have the court's own stone paving. If pale strips cross the court after `npm run footpaths`, the tool painted them as concrete again.

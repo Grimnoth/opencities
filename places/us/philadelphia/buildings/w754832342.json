@@ -6,7 +6,7 @@
     "https://www.openstreetmap.org/way/754832342",
     "https://www.fisheries.noaa.gov/inport/item/60138"
   ],
-  "notes": "The mapped footprint and height form a solid block across the bridge. The two legs leave the surveyed roadway clear. Leg widths, crossbars and color are approximate.",
+  "notes": "The mapped footprint and height form a solid block across the bridge. The two legs leave the surveyed roadway clear. Leg widths, crossbars and color are approximate. The southern leg has an opening for the walkway.",
   "sections": [
     {
       "outline": [
@@ -28,6 +28,30 @@
         ]
       ],
       "base": 0,
+      "top": 40,
+      "wall": "#55778e",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.9533584,
+          -75.137738
+        ],
+        [
+          39.9533934,
+          -75.1377276
+        ],
+        [
+          39.9533829,
+          -75.137667
+        ],
+        [
+          39.9533478,
+          -75.1376774
+        ]
+      ],
+      "base": 44,
       "top": 117,
       "wall": "#55778e",
       "windows": "none"

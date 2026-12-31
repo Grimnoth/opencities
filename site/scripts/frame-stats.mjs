@@ -14,17 +14,11 @@ export function paired(base, head) {
   return head.map((n, i) => n / base[i] - 1);
 }
 
-export const PAIRS = 7, BELIEVED = 0.2;
 /**
- * What seven pairs, and seven more to confirm them, say about one part of the route. Each list holds one time for each run,
- * such as `visits.map((v) => v.parts.turn.middle)` from the file that frames.mjs writes.
- * "faster": the middle pair of the first test took at least 20% less time, or every pair was faster in both tests.
- * "hold": every pair was slower in both tests, however little. "noise": anything else.
+ * Whether the second list is really slower: the middle pair took at least a tenth and `least` milliseconds longer, and four of five pairs agree.
+ * Two copies of one version stayed far below that on the Mac mini.
  */
-export function verdict(base, head, repeatBase, repeatHead) {
-  if (![base, head, repeatBase, repeatHead].every((list) => Array.isArray(list) && list.length === PAIRS)) throw Error(`Each list needs ${PAIRS} runs.`);
-  const first = paired(base, head), both = [...first, ...paired(repeatBase, repeatHead)];
-  // The tiny allowance is for rounding: exactly 20% less must count.
-  if (middle(first) <= -BELIEVED + 1e-9 || both.every((n) => n < 0)) return "faster";
-  return both.every((n) => n > 0) ? "hold" : "noise";
+export function slower(base, head, least = 1) {
+  const pairs = paired(base, head);
+  return middle(pairs) >= 0.1 && middle(head.map((n, i) => n - base[i])) >= least && pairs.filter((n) => n > 0).length >= pairs.length * 0.8;
 }

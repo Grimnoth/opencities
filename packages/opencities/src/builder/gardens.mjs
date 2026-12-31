@@ -96,13 +96,13 @@ export async function wildFrom(elements, { center, reach, tallGrass = [], wildGr
   return [...known, ...seen.map((r) => { const ring = r.map((q) => to(q)), kept = clip(ring.map((q) => q.map(Math.round)), reach * 2); return kept && pack(kept.map((q) => { const s = p.from(q); return [s.lat, s.lon]; })); }).filter(Boolean).map((line, i) => [`s${i + 1}`, "wild", line, wildGrass.high])];
 }
 
-/** Paints the ground under the tall grass in the color it has from afar, because its stems are only drawn close by. Dry hills keep the color of their photo. It stands in `fields` in `scene.json`, with the shade 3. */
-export function paintTall(scene, plants, center) {
-  const { exact: to } = project(center), kept = (scene.fields ?? []).filter(([shade]) => shade !== 3);
-  const { fields: _, ...rest } = scene, same = (p, q) => p[0] === q[0] && p[1] === q[1];
+/** Paints the ground under the tall grass in the color it has from afar, because its stems are only drawn close by. It stands in `fields` in `scene.json`, with the shade 3, and wild grass with the shade 4. Its color comes from `rain`, in millimeters a year. */
+export function paintTall(scene, plants, center, rain) {
+  const { exact: to } = project(center), kept = (scene.fields ?? []).filter(([shade]) => shade < 3);
+  const { fields: _, rain: __, ...rest } = scene, same = (p, q) => p[0] === q[0] && p[1] === q[1];
   const turning = (r) => Math.sign(r.reduce((n, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return n + x * b - a * y; }, 0));
   const holds = (r, [x, y]) => r.reduce((is, [ax, ay], i) => { const [bx, by] = r[(i + 1) % r.length]; return ay > y !== by > y && x < ((bx - ax) * (y - ay)) / (by - ay) + ax ? !is : is; }, false);
-  const tall = plants.filter(([, kind]) => TALL.includes(kind) && kind !== "wild").flatMap(([, , steps]) => {
+  const tall = plants.filter(([, kind]) => TALL.includes(kind)).flatMap(([, kind, steps]) => {
     // The one line is cut into its rings again. A part and its holes make one outline, where each hole runs the other way around, or it is painted too.
     const line = unpack(steps).map(([lat, lon]) => to({ lat, lon }).map(Math.round)), rings = [];
     for (let i = 0; i < line.length;) {
@@ -121,10 +121,10 @@ export function paintTall(scene, plants, center) {
         out = [...out.slice(0, n + 1), ...h.slice(k), ...h.slice(0, k + 1), ...out.slice(n)];
         left = left.filter((o) => o !== h);
       }
-      return [[3, ...out.flat()]];
+      return [[kind === "wild" ? 4 : 3, ...out.flat()]];
     });
   });
-  return kept.length + tall.length ? { ...rest, fields: [...kept, ...tall] } : rest;
+  return kept.length + tall.length ? { ...rest, fields: [...kept, ...tall], ...(tall.some(([shade]) => shade === 4) && { rain }) } : rest;
 }
 
 /** Writes `gardens.json`. `extract` is a downloaded map, which saves asking at all. */
@@ -139,7 +139,7 @@ export async function addGardens(folder, say, { extract, read, cover } = {}) {
   if (!plants.length) { if (existsSync(file)) rmSync(file); return say(`Gardens: the map has no hedges, shrubs, flower beds or tall grass in ${place.name}.`); }
   writeFileSync(file, `{"source":"OpenStreetMap contributors${plants.some(([id]) => id[0] === "s") ? "; ESA WorldCover 2021" : ""}","license":"ODbL","read":"${new Date().toISOString().slice(0, 10)}",${place.wildGrass ? `"rain":${place.wildGrass.rain.reduce((s, n) => s + n, 0)},` : ""}"plants":[\n${plants.map((p) => JSON.stringify(p)).join(",\n")}\n]}\n`);
   if (existsSync(join(folder, "scene.json"))) {
-    const before = readFileSync(join(folder, "scene.json"), "utf8"), after = JSON.stringify(paintTall(JSON.parse(before), plants, place.center));
+    const before = readFileSync(join(folder, "scene.json"), "utf8"), after = JSON.stringify(paintTall(JSON.parse(before), plants, place.center, place.wildGrass?.rain.reduce((s, n) => s + n, 0)));
     if (after !== before) writeFileSync(join(folder, "scene.json"), after);
   }
   const n = (k) => plants.filter((p) => p[1] === k).length;

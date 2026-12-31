@@ -386,6 +386,9 @@
     "w441286203",
     "w441314490"
   ],
+  "famousTrees": [
+    {"species": "Washingtonia robusta", "streets": ["East Ocean Boulevard"], "between": [[33.765, -118.1655], [33.7612, -118.148]], "rows": true, "apart": 16, "tall": 18, "source": "https://www.longbeach.gov/globalassets/park/media-library/documents/marine/annual-and-emergency-tree-trimming/2020-nesting-survey/nesting-bird-survey-memo_bluff-park", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

@@ -1,6 +1,6 @@
 # Decision cards
 
-`/dev/queue` on the site lists every open pull request. Those that need a person come first, each as a short row that opens to its card. Whoever may merge can [sign in and submit their answers](#submit-on-the-page), and anyone can copy theirs as JSON for their own agent. This is how an agent writes a card, so any maintainer's agent can add one. Where nobody has, the page can show [a card that Claude wrote](#cards-by-claude) while it reviewed the pull request.
+`/dev/approvals-queue` on the site lists every open pull request (its old address `/dev/queue` leads there too). Those that need a person come first, each as a short row that opens to its card. Whoever may merge can [sign in and submit their answers](#submit-on-the-page), and anyone can copy theirs as JSON for their own agent. This is how an agent writes a card, so any maintainer's agent can add one. Where nobody has, the page can show [a card that Claude wrote](#cards-by-claude) while it reviewed the pull request.
 
 ## Where a card lives
 
@@ -62,9 +62,9 @@ The job "Claude review" reads every new version of a pull request anyway ([revie
 - **It is never a person's word.** The page says above it that no maintainer has checked it, and shows "Claude suggests" instead of a recommendation. "Take every recommendation" leaves it out, and the copied JSON says `"cardBy": "Claude (AI)"`, which nobody can have as a username.
 - **A maintainer's card always wins,** also one about an older commit.
 - **It changes nothing else.** The verdict comes first in Claude's answer, and the check `claude-review` is worked out from that alone. No script that merges reads the card. It comes last, so when it is cut off or broken, the review before it still counts, and there is no card. That holds only when Claude finished or ran out of room. If it stopped for any other reason, such as a refusal, nothing it wrote counts.
-- **Claude asks only when the answer changes what gets merged** (Andy, December 30, 2026). What it isn't sure about is under "Risk", and files that it couldn't read are in the list above it.
+- **Claude asks only when the answer changes what gets merged** (Andy, December 30, 2026). What it isn't sure about is under "Risk", and files that it couldn't read are in the list above it. `cardIn` leaves out what is true of every card, such as that Claude can't open links or see pictures.
 - **Nobody sends the draft.** The page only shows it, and it isn't in the copied JSON, so that no agent posts it by mistake.
-- **Code writes what doesn't need Claude:** the commit, what Claude found and couldn't read, the time that the job "Butter" measured, where it left a comment for that commit, the pictures in the description and the state of the checks. It also adds the newest words of someone in "Who can merge", which Claude never reads and which often answer its question. A new job that measures something, such as one that compares a place with main, needs one line in `MEASURED` in `site/src/lib/decisions.ts`. The choices are always Go / Not yet / No, so that a pull request can't talk Claude into a choice that says more. Claude's Go is left out when it stopped the pull request or couldn't read all of it.
+- **Code writes what doesn't need Claude:** the commit, what Claude found and couldn't read, what a speed test measured, once a job leaves a comment with it for that commit, the pictures in the description and the state of the checks. It also adds the newest words of someone in "Who can merge", which Claude never reads and which often answer its question. A new job that measures something, such as one that compares a place with main, needs one line in `MEASURED` in `site/src/lib/decisions.ts`. The choices are always Go / Not yet / No, so that a pull request can't talk Claude into a choice that says more. Claude's Go is left out when it stopped the pull request or couldn't read all of it.
 - **It is about one commit and one review.** It sits at the end of the comment that Claude leaves anyway, where GitHub doesn't show it. The page takes it only when that comment is by GitHub's own `github-actions` and nobody else edited it, and when it names the newest commit and the same review as the check `claude-review` on that commit. So a card is never older than its commit, and it goes away while Claude reads again, or when a person sets that check. The page reads the queue and the cards at different moments, so it also leaves the card out when the two name different commits, reviews or answers.
 - **Who could fake one?** Not a contributor: a job that a fork starts can't write comments or checks here. Someone who may push branches to this repository could, with a job on their branch, just as they could fake the check itself. Even then it only looks like Claude's, never like a maintainer's.
 
@@ -76,7 +76,7 @@ The job "Claude review" reads every new version of a pull request anyway ([revie
 
 ## Where a pull request is listed
 
-Each one is under exactly one of these, and the address remembers which, as in `/dev/queue#landed`. `/dev/queue#pr-1053` opens a single one.
+Each one is under exactly one of these, and the address remembers which, as in `/dev/approvals-queue#author`. `/dev/approvals-queue#pr-1053` opens a single one. "Automatic" and "Landed" are on the page under "All", and [the merge queue](#the-merge-queue) shows more about them.
 
 | Under | What is there |
 | --- | --- |
@@ -91,14 +91,15 @@ Each one is under exactly one of these, and the address remembers which, as in `
 
 One without a card gets a plain one, from GitHub alone: its title, checks, Claude's answer, the pictures in its description, and Go / Not yet / No.
 
-Under "Needs a person" the rows come in four parts, in this order. `sectionOf` in `site/src/lib/decisions.ts` decides, and whoever wrote last about the newest commit counts:
+Under "Needs a person" the rows come in five parts, in this order. `sectionOf` in `site/src/lib/decisions.ts` decides, and whoever wrote last about the newest commit counts:
 
 | Part | What is there |
 | --- | --- |
+| **Approve again** | Somebody approved it, and then `main` changed one of its files, so no train takes it. The row names the file. Approving it again is enough |
 | **Reviewed and ready** | A maintainer read the newest commit and says that it may go in: a card that recommends Go, an approval, or a comment that starts with `@name`, says "ready for one of you" and gives the whole commit |
 | **Claude says approve** | Claude's review found nothing, and Claude's own card, if there is one, recommends Go |
 | **Needs a decision** | Everything else |
-| **Already answered** | A maintainer wrote about the newest commit, and the author has done nothing since |
+| **Already answered** | A maintainer wrote about the newest commit, and the author has done nothing since. Hidden until somebody ticks the box beside "Show", which the browser remembers (Andy, December 31, 2026) |
 
 - **A row says early why a Go can't be sent yet:** `hold`, a failed check, a change to `.github/`, someone else it is assigned to, or a person who may not clear it. Those come last in their part. Submit still asks GitHub again.
 - **A conflict with `main` stops no Go** (Andy, December 30, 2026). The row says that there is one, and the [merge train](reviewing.md#when-a-cleared-one-conflicts) solves it or leaves it for a person. One that hasn't landed 2 hours after its Go is back under "Needs a person".
@@ -106,7 +107,7 @@ Under "Needs a person" the rows come in four parts, in this order. `sectionOf` i
 - **The question comes first.** When something is in question, the front of the card has the question in full, with the `fact` under it and what the card suggests. The picture gets smaller for it (Andy, December 31, 2026). Nobody should have to open a card to learn what they are deciding. `frontOf` in `site/src/lib/decisions.ts` chooses the words.
 - **One press sends it back.** When the card suggests "Not yet" and has a `draft`, its front has a button that does so, with that note on it. A phone shows the first lines without the thanks, and the question before Submit shows all of it. "More" is the way to change the words first. On a computer the N key presses the same button.
 - **On a computer the same ones lie in a stack above the list.** Approve and Skip are in the same spot on every card, so the next one lands under the pointer. The keys are → for Approve, ← for Skip, N to send one back, X to close it, Z for Undo and the space bar to read everything. Closing opens the note first, and so does sending back without a note on the card, and Escape there takes the choice back. The keys rest while somebody writes or has scrolled down to the list. A press only marks, as a swipe does.
-- **On a phone you can swipe.** The page opens with them one at a time, the easy ones first, while there is one to answer. The × shows the list, where "Swipe through" brings them back. `/dev/queue#person` opens the list at once, and `/dev/queue#swipe` the swiping. To the right marks a Go. To the left leaves one untouched in the queue. A tap shows everything, and "More" sends one back or closes it. A swipe only marks, so nothing goes to GitHub before Submit, and Undo takes the last one back. One that can't take a Go springs back and says why. When somebody pushes while you look, you have to read it again first.
+- **On a phone you can swipe.** The page opens with them one at a time, the easy ones first, while there is one to answer. The × shows the list, where "Swipe through" brings them back. `/dev/approvals-queue#person` opens the list at once, and `/dev/approvals-queue#swipe` the swiping. To the right marks a Go. To the left leaves one untouched in the queue. A tap shows everything, and "More" sends one back or closes it. A swipe only marks, so nothing goes to GitHub before Submit, and Undo takes the last one back. One that can't take a Go springs back and says why. When somebody pushes while you look, you have to read it again first.
 - **After Go or Close the next row opens.** "Send back to author" stays open, with Claude's draft in the note, and one tap adds each thing that a card found or asks.
 - **The page says "Send back to author" and "Close" for Not yet and No.** A card's `options` and the copied JSON keep the old words.
 
@@ -114,11 +115,21 @@ Under "Needs a person" the rows come in four parts, in this order. `sectionOf` i
 
 GitHub is read on the server, never from a reader's browser, and every reader shares the answers.
 
-- **The whole list** is kept for 5 minutes, and so are the cards. A refresh asks GitHub's GraphQL once for each 100 open pull requests, with their last 30 comments and the last answer of Claude's review, and at most 3 times, besides the queue itself. A card with more than 30 comments after it isn't seen, so post it again. The same goes for Claude's, which stays in its first comment. GitHub's search of comments would ask less, but found a new card only after many minutes.
+- **The whole list** is kept for 5 minutes, and so are the cards. After a quiet spell the page opens with the old one while GitHub is asked again. Until the new one is there, usually within half a minute, the page says how old it is instead of "Live". A refresh asks GitHub's GraphQL once for each 100 open pull requests, with their last 30 comments and the last answer of Claude's review, and at most 3 times, besides the queue itself. A card with more than 30 comments after it isn't seen, so post it again. The same goes for Claude's, which stays in its first comment. GitHub's search of comments would ask less, but found a new card only after many minutes.
 - **Where each one stands** is read again every 30 seconds while the page is open and on screen, through `/api/queue`: checks, labels, conflicts, the train and what landed. That is one question for each 25 open pull requests, and two points each of the 5,000 that GitHub allows in an hour. New pull requests and new cards come with the next whole list.
 - **"Live on the site"** means that the version of the site you are looking at has the commit in its history.
 
 Without a `GITHUB_TOKEN` the page says it can't show anything.
+
+## The merge queue
+
+`/dev/merge-queue` shows what happens after an approval, one column for each lane of the [merge trains](reviewing.md#merge-trains) and tabs on a phone:
+
+- **Current train:** what it carries, and how far its three checks are beside what they usually take.
+- **Next up,** and then what is stuck, with the reason and who has to do something. "Approve again" leads to its card, and an approval can be taken back here.
+- **Recent trains and what was merged by hand,** also a push to `main` without a pull request. Eight trains, and what came by hand in the last day.
+
+`readTrains` in `site/src/lib/trains.ts` reads all of it from the runs of the workflows on GitHub, about 6 questions, kept for 20 seconds. A train says why it left a pull request behind in a notice called "Merge train", one line of JSON: `{"v":1,"job":"compose","lane":"slow","notes":[],"out":[{"number":31,"why":"…"}],"later":[]}`. Without one the page gives no reason.
 
 ## Submit on the page
 
@@ -138,11 +149,12 @@ The button says Approve. In a card, in the copied JSON and in the commands the s
 - **A conflict doesn't refuse it.** GitHub works out the conflicts anew each time `main` moves, and the train asks git itself before it lands anything.
 - **Each one stands alone.** One that is refused doesn't stop the others. Sending again writes only what is missing, so nothing is posted twice.
 - **After the mark it looks once more,** as `npm run decided` does, and takes its own mark back if something changed meanwhile. If GitHub doesn't let it, or the connection breaks before the answer comes, the page says that it may still go live, with a button to take it back.
+- **A lost connection isn't a failure.** The server writes one decision after another and goes on when nobody listens, as when a phone shows another app. The page counts them while it waits, and stops waiting after a minute of silence. Then it asks GitHub what is there, for up to two minutes, with a dry run that writes nothing. "Not sent" stands only over what GitHub doesn't have, and "Not confirmed" over a Go that nobody can say anything about.
 - **Take back** shows once a Go waits for the train, or when no answer came for it, and works until a train lands it. It also wins over a Submit that began before it, as when the connection broke and GitHub is still being written to. The Go is then no longer chosen on the page, and its note stays. After it has landed, only undoing the merge does.
 - **A choice in a card's own words** is for an agent. Copy it as JSON.
 - It never merges, pushes, or changes a label or `hold`.
 
-**"Don't ask me again"** is a box beside the Go, while the variable `RULES` is `on`. It is there for people who can merge everything. Ticking it lets every pull request of that kind land by itself from then on, or, where Claude isn't sure, gives Claude one sentence to remember. The question before Submit says which open ones that lets in right away. Each choice is saved after its Go went through, and "Undo" beside it takes it back. [When to ask a person](https://opencities.dev/dev/queue/rules) lists all of them, with who chose what and when, and which open pull requests each kind would let in now. While `RULES` is off, it only shows them, to people who are signed in, and changes nothing. Anybody who can write to the repository on GitHub can make more of them ask. [reviewing.md](reviewing.md#when-to-ask-a-person) has the rules. Who may give a Go stays the same.
+**"Don't ask me again"** is a box beside the Go, while the variable `RULES` is `on`. It is there for people who can merge everything. Ticking it lets every pull request of that kind land by itself from then on, or, where Claude isn't sure, gives Claude one sentence to remember. The question before Submit says which open ones that lets in right away. Each choice is saved after its Go went through, and "Undo" beside it takes it back. [When to ask a person](https://opencities.dev/dev/approvals-queue/rules) lists all of them, with who chose what and when, and which open pull requests each kind would let in now. While `RULES` is off, it only shows them, to people who are signed in, and changes nothing. Anybody who can write to the repository on GitHub can make more of them ask. [reviewing.md](reviewing.md#when-to-ask-a-person) has the rules. Who may give a Go stays the same.
 
 **Signing in** uses the GitHub App [OpenCities Decisions](https://github.com/apps/opencities-decisions), which William owns and which is installed on this repository only. It may write commit statuses and pull requests here, and nothing else. `site/src/lib/sign-in.ts` keeps the sign-in in one encrypted cookie for up to 7 days, and the site stores nothing. Signing out always ends it in this browser, and asks GitHub to end it on every device. When GitHub doesn't confirm that, the page says so, with a link to [GitHub's settings](https://github.com/settings/apps/authorizations), where the person can end it. It needs `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET`. Without them the button isn't there and the rest of the page works, so forks and local copies need nothing. `site/src/lib/decide.ts` has the rules, and shares those about marks with the merge trains through `site/scripts/clearing.mjs`.
 

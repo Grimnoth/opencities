@@ -1,0 +1,66 @@
+{
+ "id": "w408803142",
+ "name": "Knox United Church",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/408803142",
+  "https://tourismfernie.com/blog/heritage-walk"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The windows and colors are estimated, from a description of it as a stone church.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.500797,
+     -115.0640452
+    ],
+    [
+     49.5006906,
+     -115.0641586
+    ],
+    [
+     49.5008308,
+     -115.0644698
+    ],
+    [
+     49.5009371,
+     -115.0643563
+    ]
+   ],
+   "top": 13.3,
+   "roof": "gable",
+   "roofHeight": 5.2,
+   "wall": "#9c9486",
+   "windows": "separate",
+   "roofColor": "#55595d"
+  },
+  {
+   "outline": [
+    [
+     49.5009585,
+     -115.0643342
+    ],
+    [
+     49.5009127,
+     -115.0642319
+    ],
+    [
+     49.5008696,
+     -115.0642775
+    ],
+    [
+     49.5009154,
+     -115.0643799
+    ]
+   ],
+   "top": 10.6,
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "ridge": "short",
+   "wall": "#9c9486",
+   "windows": "separate",
+   "roofColor": "#55595d"
+  }
+ ]
+}

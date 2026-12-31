@@ -235,3 +235,11 @@ test("the check finds tracks that were left behind when the ground was read agai
   assert.match(checkRailGround(on(20), hills(0))[0], /20 m over the ground/);
   assert.deepEqual(checkRailGround({ tracks: [[1, 0, 0, 0, 500, 0, 0]] }, hills(120)), []);
 });
+test("the check lets tracks cross deep valleys on banks, as long as they touch the hills between them", () => {
+  // Ridges at 20 m every 400 m, with the ground at 0 between them. The tracks run level from ridge to ridge.
+  const across = 31, row = Array.from({ length: across }, (_, i) => (i % 4 < 2 ? 200 : 0)), up = Array.from({ length: across }, () => row).flat();
+  const hills = { half: 1500, across, low: 0, steps: up.map((h, i) => h - (i ? up[i - 1] : 0)) }, level = (h) => ({ tracks: [[1, -10000, 0, h * 10 + 3, 20000, 0, 0]] });
+  assert.deepEqual(checkRailGround(level(20), hills), []);
+  assert.match(checkRailGround(level(24), hills)[0], /at least 4 m over the ground.*npm run trains/);
+  assert.match(checkRailGround(level(-5), hills)[0], /under the ground/);
+});

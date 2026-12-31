@@ -1,0 +1,11 @@
+{
+  "about": "Cream and pale pastel plaster, bare red-brown brick and gray concrete under flat gray roofs, with a little red Agra sandstone, on a dusty river plain among dark neem and mango trees. Estimated, not measured.",
+  "walls": ["#ddd2bd", "#cbbfae", "#b57f66", "#e6dfd0", "#a8a59e", "#d6bf9f", "#c9b3a2"],
+  "roofs": ["#aba69c", "#96918a", "#beb7ab"],
+  "ground": "#a89d85",
+  "road": "#66656a",
+  "green": "#637a45",
+  "tiles": ["#a9a398", "#98938a", "#b7ae9f", "#a0705c"],
+  "wild": "#74804f",
+  "glass": 0.2
+}
