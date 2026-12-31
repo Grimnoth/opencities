@@ -21,6 +21,7 @@ import { EDGES } from "./engine/pit.ts";
 import { onFloor } from "./engine/room.ts";
 import { fingerprint } from "./engine/road-facts.ts";
 import { checkFences } from "./builder/fences.mjs";
+import { checkLayers, dueLayers, NOTED } from "./builder/layers.mjs";
 import { drySummer, KINDS as PLANTS, LIMITS as SIZES, TALL, unpack } from "./engine/garden-kinds.mjs";
 import { FLOORS, MOST as WATER, SIZES as POOL } from "./engine/pool-kinds.mjs";
 import { isArea, KINDS as PIERS, WIDE as PIER_WIDE } from "./engine/pier-kinds.mjs";
@@ -991,13 +992,13 @@ export function checkInterior(x, file, known, { use, homes = [] } = {}) {
 }
 
 /** Credits under other terms, and what was learned while building the place. */
-const NOTES = /^(SOURCES|LESSONS)\.md$/;
+const NOTES = /^((SOURCES|LESSONS)\.md|layers\.json)$/;
 export function checkPlace(folder) {
   const bad = [], over = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
   for (const f of readdirSync(folder)) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === "interiors" || f === ".DS_Store") continue;
-    // Written for people, and never downloaded by the site.
+    // Written for people or for our commands, and never downloaded by the site.
     if (NOTES.test(f)) { if (statSync(join(folder, f)).size > 40_000) say(f, "is over 40 KB. Keep only what the next person needs"); continue; }
     if (f === "sites.json") continue; // downloadOfPlace reads it.
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
@@ -1008,6 +1009,7 @@ export function checkPlace(folder) {
   if (size > DOWNLOAD) over.push(`size: opening this place downloads ${(size / MB).toFixed(1)} MB, over the goal of ${DOWNLOAD / MB} MB. It can go in as it is, and anyone can make it lighter later`);
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);
+  if (existsSync(join(folder, NOTED))) try { for (const m of checkLayers(read(NOTED))) say(NOTED, m); } catch (e) { say(NOTED, e.message); }
   if (place.id !== relative("places", folder).replaceAll("\\", "/") && !folder.endsWith(place.id)) say("place.json", "\"id\" must match its folder");
   for (const m of checkAddress(place, placeFolders().map((f) => relative("places", f).replaceAll("\\", "/")))) say("place.json", m);
   if (Array.isArray(place.center)) for (const m of checkWithin(place, placesIn(placeFolders()), { day, link })) say("place.json", m);
@@ -1144,7 +1146,10 @@ export async function checkOne(folder, { base, files, touched }) {
   for (const m of [...over, ...look]) { say(null, `    ! ${m}`); say("warning", `${folder}: ${m}`); }
   if (size) { say(null, `    ${size}`); say("notice", `${folder}: ${size}`); }
   if (ideas.length) say(null, `    An idea for later, never required: give ${ideas.join(", ")} a shape of their own`);
-  return { said, ok: !bad.length };
+  // Never an error: a layer that lands in main while a city waits would stop that city. Only a new place gets the line on GitHub, because older ones are filled together.
+  const due = bad.length ? [] : dueLayers(folder).map((l) => l.id);
+  if (due.length && touched && !before(base, `${folder.replaceAll("\\", "/")}/place.json`)) say("notice", `${folder}: lacks ${due.join(", ")}. "npm run layers -- ${folder}" adds them`);
+  return { said, due, ok: !bad.length };
 }
 
 export async function check(target) {
@@ -1160,10 +1165,13 @@ export async function check(target) {
     for (const m of checkOtherStyles(left.size ? placeFolders() : [], touched, left, Object.keys(STYLES))) { console.log(`${strict ? "✗" : "!"} ${m}`); note(strict ? "error" : "warning", m); if (strict) ok = false; }
   }
   for (const m of checkPlants()) { console.log(`✗ ${m}`); note("error", m); ok = false; }
-  await inOrder(folders, { base, files, touched: !!touched }, checkOne, ({ said, ok: fine }) => {
+  const lacking = new Map();
+  await inOrder(folders, { base, files, touched: !!touched }, checkOne, ({ said, due, ok: fine }) => {
+    for (const id of due) lacking.set(id, (lacking.get(id) ?? 0) + 1);
     for (const [kind, m] of said) if (kind) note(kind, m); else console.log(m);
     if (!fine) ok = false;
   });
+  if (lacking.size) console.log(folders.length === 1 ? `    Lacks ${[...lacking.keys()].join(", ")}. To add them: npm run layers -- ${folders[0]}` : `\nPlaces without these layers, or without a note that they have none: ${[...lacking].map(([id, n]) => `${id} in ${n}`).join(", ")}. "npm run layers -- ${folders.length > 20 ? "PLACE" : folders.join(" ")} --list" says more.`);
   console.log(ok ? "\nEverything passes. Next, look at it on the running site and run npm test." : "\nFix the lines above, then run it again.");
   return ok;
 }

@@ -615,6 +615,15 @@ If the player jumps up or down where two maps meet, compare the road heights on 
 
 For a larger region, keep the cities independently usable. The [Bay crossing example](examples/bay/EXPANDING.md) uses overlapping areas, one geographic camera and at most one neighbor beside the active place. Run `node site/scripts/prepare.mjs --bay` for an isolated preview. A missing detail square retries individually there. A missing area leaves the last usable map on screen. Test the return trip and a dropped connection before extending the route. Check bridge supports for duplicate building outlines and keep aerial coverage consistent across both seams. For a drive, keep one car simulation outside both maps and convert road heights to the same reference. Test a missing destination while the network is otherwise healthy. The connector map may extend beyond its road, so check both edges before advancing.
 
+#### Add a layer to every place
+
+A layer is what a command adds to a finished map from open data: stairs, fences, solar panels, street signs, the plants of its woods. All of them are in one list, `LAYERS` in `builder/layers.mjs`. `npm run new` makes them in that order, `npm run layers` makes what a place lacks, and `npm run check` names it. Until December 31, 2026 each layer had its own line in `npm run new`, so nobody could tell a town without stairs from a town that nobody had looked at.
+
+- **Write one function** in a module of its own, `addStairs(folder, say, options)`. It reads only the files of that place, and running it twice gives the same result. When the map has none of it, it removes its file and says so. When a service fails, it throws, or the place is noted as done.
+- **Add one entry** to `LAYERS`, and a command and a script in `package.json` with the same name as its `id`. A test fails if one is missing. Put it after the layers it needs. One that names or plants trees goes last, with `trees: true`.
+- **Raise `version`** when every place should be made again, because the layer now does more. Never raise it for one place: run its command there.
+- **Older places** are then due, and `npm run check` says how many. Fill them in pull requests of their own, never in one that changes the code. The check never fails for it, so nobody's city has to wait.
+
 #### Keep every place ready for the shared map
 
 One day all places will be one map, as planned in [docs/shared-map.md](docs/shared-map.md). Philadelphia and Camden already work that way on a test page. Two things have to be true of each place now, or it can't join later. `npm run new` takes care of both, and `npm run check` tests them.
