@@ -4,19 +4,19 @@ import { signOut } from "@/components/account";
 import { LINK } from "@/components/dev";
 import { distinctRules, kindsText, type RulePlan } from "@/components/rules";
 import { T, useText } from "@/components/text";
-import { ask, decide as sendAll } from "@/lib/ask";
+import { decide as sendAll, undo } from "@/lib/ask";
 import { REPO } from "@/lib/brand";
 import { doesOf, wordsOf, type Answer, type No, type Said, type Undo } from "@/lib/decide";
 import type { Item } from "@/lib/decisions";
 import type { Key } from "@/lib/language";
 import { letsIn, type RulesNow } from "@/lib/rules";
 
-// Submit on /dev/queue: the question before it, what became of each decision, and how to take one back. /api/decide does the work, and lib/decide.ts has the rules.
+// Submit on /dev/approvals-queue: the question before it, what became of each decision, and how to take one back. /api/decide does the work, and lib/decide.ts has the rules.
 
 /** A decision with the pull request that it is about. */
 export type One = { said: Said; i: Item; rules: RulePlan[] };
 /** One that was submitted, and answered at `at`, which was `heard` by the server's clock. Without an answer it is still being sent. */
-export type Sent = One & { answer: Answer | null; at: number; heard: number };
+export type Sent = One & { answer: Answer | null; /** It is on GitHub, and only the last look at it is missing. */ wrote?: true; /** Why Undo couldn't take it back. What was sent still stands. */ stuck?: No; at: number; heard: number };
 export const MAIN = "rounded-lg bg-ink px-4 py-2 font-semibold text-page disabled:opacity-50", SECOND = "rounded-lg border border-line px-4 py-2 font-semibold text-link disabled:opacity-50";
 
 /** Sends decisions, and forgets who is signed in when GitHub has ended it, so that the page doesn't say that somebody is. */
@@ -37,7 +37,7 @@ export function UndoIt({ u, done }: { u: Undo; done?: (a: Answer) => void }) {
   const { t } = useText(), [busy, setBusy] = useState(false), [answer, setAnswer] = useState<Answer | null>(null);
   const run = async () => {
     setBusy(true); setAnswer(null);
-    const r = await ask({ undo: u }), a: Answer = await r?.json().catch(() => null) ?? { number: u.number, why: r?.status === 401 ? "signin" : u.what === "back" ? "still" : "down" };
+    const a = await undo(u);
     if ("why" in a && a.why === "signin") await signOut();
     setBusy(false); setAnswer(a); done?.(a);
   };

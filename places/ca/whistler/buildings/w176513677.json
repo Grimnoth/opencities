@@ -1,0 +1,199 @@
+{
+ "id": "w176513677",
+ "name": "Squamish Lil'wat Cultural Centre",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/176513677",
+  "https://www.naturallywood.com/project/squamish-lilwat-cultural-centre/"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The long curved hall is drawn in five parts, and the round hall stands beside it. The glass and colors are estimated, from a page that describes its cedar and window wall. No artwork is shown.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.1188169,
+     -122.9476179
+    ],
+    [
+     50.118781,
+     -122.9478685
+    ],
+    [
+     50.1186103,
+     -122.9477901
+    ],
+    [
+     50.1186373,
+     -122.9475898
+    ]
+   ],
+   "top": 14.3,
+   "roof": "slope",
+   "roofHeight": 9.7,
+   "slopeToward": 161,
+   "wall": "#a4794f",
+   "windows": "glass",
+   "roofColor": "#6c7270"
+  },
+  {
+   "outline": [
+    [
+     50.1186373,
+     -122.9475898
+    ],
+    [
+     50.1186414,
+     -122.9473812
+    ],
+    [
+     50.1188193,
+     -122.9473881
+    ],
+    [
+     50.1188169,
+     -122.9476179
+    ]
+   ],
+   "top": 11.7,
+   "roof": "slope",
+   "roofHeight": 7.0,
+   "slopeToward": 174,
+   "wall": "#a4794f",
+   "windows": "glass",
+   "roofColor": "#6c7270"
+  },
+  {
+   "outline": [
+    [
+     50.1186414,
+     -122.9473812
+    ],
+    [
+     50.1186418,
+     -122.9473658
+    ],
+    [
+     50.1186229,
+     -122.9471781
+    ],
+    [
+     50.1188057,
+     -122.9471712
+    ],
+    [
+     50.1188151,
+     -122.9472621
+    ],
+    [
+     50.1188196,
+     -122.9473546
+    ],
+    [
+     50.1188193,
+     -122.9473881
+    ]
+   ],
+   "top": 11.6,
+   "roof": "slope",
+   "roofHeight": 7.0,
+   "slopeToward": 187,
+   "wall": "#a4794f",
+   "windows": "glass",
+   "roofColor": "#6c7270"
+  },
+  {
+   "outline": [
+    [
+     50.1186229,
+     -122.9471781
+    ],
+    [
+     50.1185798,
+     -122.9469765
+    ],
+    [
+     50.1187451,
+     -122.9468672
+    ],
+    [
+     50.118772,
+     -122.9469751
+    ],
+    [
+     50.118799,
+     -122.9471053
+    ],
+    [
+     50.1188057,
+     -122.9471712
+    ]
+   ],
+   "top": 11.5,
+   "roof": "slope",
+   "roofHeight": 6.6,
+   "slopeToward": 199,
+   "wall": "#a4794f",
+   "windows": "glass",
+   "roofColor": "#6c7270"
+  },
+  {
+   "outline": [
+    [
+     50.1188223,
+     -122.9473952
+    ],
+    [
+     50.1188466,
+     -122.9473434
+    ],
+    [
+     50.1188681,
+     -122.9473252
+    ],
+    [
+     50.1189202,
+     -122.9473224
+    ],
+    [
+     50.1189553,
+     -122.947356
+    ],
+    [
+     50.1189777,
+     -122.9474162
+    ],
+    [
+     50.1189759,
+     -122.9474918
+    ],
+    [
+     50.1189508,
+     -122.9475478
+    ],
+    [
+     50.1189238,
+     -122.9475716
+    ],
+    [
+     50.1188879,
+     -122.9475786
+    ],
+    [
+     50.1188493,
+     -122.9475562
+    ],
+    [
+     50.1188205,
+     -122.9475156
+    ]
+   ],
+   "top": 6.2,
+   "roof": "pointed",
+   "roofHeight": 1.8,
+   "windows": "none",
+   "wall": "#a4794f",
+   "roofColor": "#6c7270"
+  }
+ ]
+}

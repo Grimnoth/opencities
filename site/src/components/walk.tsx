@@ -73,13 +73,13 @@ function findRegions(signal: AbortSignal, found: (areas: Region[]) => void) {
 }
 
 /** The first button in the row goes in and out of the city, so both look alike and stand in the same spot. */
-const SWITCH = `${BAR} w-full justify-center rounded-lg bg-white text-black shadow-lg select-none hover:bg-[#fff3d9]`;
+const SWITCH = `${BAR} w-full justify-center glass rounded-lg select-none`;
 /** The way back to the map. */
 export const MapButton = ({ onClick }: { onClick: () => void }) => {
   const { t } = useText();
   return (
     <button onClick={onClick} onMouseDown={(e) => e.preventDefault()} className={SWITCH}>
-      <Named icon={<svg className={`${ICON} rtl:-scale-x-100`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500" /></svg>}><span className="truncate">{t("walk.leave")}</span></Named>
+      <Named icon={<svg className={`${ICON} rtl:-scale-x-100`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500" /></svg>}><span className="truncate max-sm:sr-only">{t("walk.leave")}</span></Named>
     </button>
   );
 };
@@ -548,9 +548,9 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       <div className={`pointer-events-none absolute right-3 bottom-12 z-30 flex gap-2 *:pointer-events-auto max-lg:bottom-16 ${indoors && !photo ? "max-lg:flex-col max-lg:*:justify-center" : ""}`}>
         {indoors && !photo && <button onClick={goOut} title="Esc" className={round}><Back /><span className="max-lg:sr-only">{t("walk.exit")}</span></button>}
         {!photo && <>
-          <button onClick={() => setFloating(room.current!.hover())} onMouseDown={(e) => e.preventDefault()} aria-pressed={floating} title="H" className={`${round} ${floating ? "text-[#f3c56b]" : ""}`}><Icon path={HOVER} /><span className="max-lg:sr-only">{t("walk.hover")}</span></button>
+          <button onClick={() => setFloating(room.current!.hover())} onMouseDown={(e) => e.preventDefault()} aria-pressed={floating} title="H" className={`${round} ${floating ? "bg-[#f3c56b]!" : ""}`}><Icon path={HOVER} /><span className="max-lg:sr-only">{t("walk.hover")}</span></button>
           <button onClick={() => setFloating(room.current!.jump())} onMouseDown={(e) => e.preventDefault()} title={t("walk.space")} className={round}><Icon path="M12 19V5M5.500 11.500 12 5l6.500 6.500" /><span className="max-lg:sr-only">{t("walk.jump")}</span></button>
-          <button onClick={turnView} aria-pressed={view === "first"} title="V" className={`${round} ${view === "first" ? "text-[#f3c56b]" : ""}`}><Icon path={EYE} /><span className="max-lg:sr-only">{t("walk.view.first")}</span></button>
+          <button onClick={turnView} aria-pressed={view === "first"} title="V" className={`${round} ${view === "first" ? "bg-[#f3c56b]!" : ""}`}><Icon path={EYE} /><span className="max-lg:sr-only">{t("walk.view.first")}</span></button>
           <button onClick={takePhoto} title="P" className={round}><Icon path={CAMERA} /><span className="max-lg:sr-only">{t("walk.view.photo")}</span></button>
         </>}
       </div>
@@ -590,11 +590,11 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       </div>}
       {card && !big && <div role="group" aria-label={t("ride")} className="absolute inset-x-3 top-17 lg:max-xl:top-31 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 glass rounded-lg px-3 py-2 text-[15px] max-lg:top-44 landscape:max-lg:top-17 landscape:max-lg:left-76">
         {card.text && <p role="status" className="px-1 font-medium">{card.text}</p>}
-        {card.buttons.map(([label, press, main]) => <button key={label} onClick={() => { press(); area.current?.focus({ preventScroll: true }); }} onMouseDown={(e) => e.preventDefault()} className={`min-h-11 rounded-lg px-3 font-semibold ${main ? "bg-[#f3c56b] text-black hover:brightness-105" : "bg-white/20 hover:bg-white/30"}`}>{label}</button>)}
+        {card.buttons.map(([label, press, main]) => <button key={label} onClick={() => { press(); area.current?.focus({ preventScroll: true }); }} onMouseDown={(e) => e.preventDefault()} className={`min-h-11 rounded-lg px-3 font-semibold ${main ? "bg-[#f3c56b]! hover:brightness-105" : "bg-black/6! hover:bg-black/12!"}`}>{label}</button>)}
       </div>}
       {/* Among the small buttons with the weather, so the buttons for moving stay few. */}
       {vrSlot && createPortal(<>
-        <button onClick={turnView} onMouseDown={(e) => e.preventDefault()} aria-pressed={view === "first"} aria-label={t("walk.view.first")} data-tip={`${t("walk.view.first")} (V)`} className={`grid size-11 touch-manipulation place-items-center ${view === "first" ? "text-[#f3c56b]" : ""}`}><Icon path={EYE} /></button>
+        <button onClick={turnView} onMouseDown={(e) => e.preventDefault()} aria-pressed={view === "first"} aria-label={t("walk.view.first")} data-tip={`${t("walk.view.first")} (V)`} className={`grid size-11 touch-manipulation place-items-center ${view === "first" ? "bg-[#f3c56b]!" : ""}`}><Icon path={EYE} /></button>
         <button onClick={takePhoto} onMouseDown={(e) => e.preventDefault()} aria-label={t("walk.view.photo")} data-tip={`${t("walk.view.photo")} (P)`} className="grid size-11 touch-manipulation place-items-center"><Icon path={CAMERA} /></button>
       </>, vrSlot)}
       {vr !== "none" && vrSlot && createPortal(<button onClick={() => void wear()} disabled={vr === "loading"} aria-label={t(vr === "loading" ? "walk.vr.loading" : "walk.vr")} data-tip={t("walk.vr")} className="grid size-11 place-items-center">
@@ -671,7 +671,7 @@ const Tile = ({ name, drawn, on, onPick }: { name: string; drawn: string; on: bo
 const MOVE = "flex min-h-12 min-w-0 touch-manipulation items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-medium select-none pointer-coarse:min-h-15 pointer-coarse:w-19 pointer-coarse:flex-col pointer-coarse:gap-0.5 pointer-coarse:px-1.5 pointer-coarse:text-[13px]";
 const Drawn = ({ icon, busy }: { icon: string; busy?: boolean }) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${busy ? "animate-pulse" : ""}`} aria-hidden><path d={icon} /></svg>;
 /** The key that does the same. */
-const Press = ({ hint, on }: { hint: string; on?: boolean }) => <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-white/40"}`} aria-hidden>{hint}</kbd>;
+const Press = ({ hint, on }: { hint: string; on?: boolean }) => <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-black/25"}`} aria-hidden>{hint}</kbd>;
 /** One way to move. It acts as soon as it is pressed, or for as long as it is held if it has `onRelease`, and keeps the keyboard with the city, so Space still jumps after a click. */
 function Move({ name, hint, icon, on, spot, off, onPress, onRelease }: { name: string; hint: string; icon: string; on?: boolean; /** Its column and row. */ spot: string; /** It does nothing now, but keeps its place. */ off?: boolean; onPress: () => void; onRelease?: () => void }) {
   return (
@@ -686,13 +686,13 @@ function Move({ name, hint, icon, on, spot, off, onPress, onRelease }: { name: s
 export function Shop({ shop, over = false, onClose }: { shop: ShopCard; /** Over the map view, which is low on a phone: the card stays short, so the shop shows below it. */ over?: boolean; onClose: () => void }) {
   const { t } = useText(), open = useOpen(), { week, now } = shop;
   const state = now && open(now, shop.day);
-  const link = "font-medium text-[#9cc9ee] underline", place = shop.address ?? shop.at.join(",");
+  const link = "font-medium text-link underline", place = shop.address ?? shop.at.join(",");
   return (
     <section aria-label={shop.name} className={`absolute top-3 right-18.5 z-30 max-h-[calc(100%-8rem)] w-80 max-w-[calc(100%-5rem)] max-lg:top-17 ${over ? "max-sm:max-h-[40%]" : "max-sm:max-h-[calc(100%-20rem)]"} overflow-y-auto glass rounded-lg p-4 text-[15px]`}>
       <div className="flex items-start justify-between gap-2"><h2 className="text-xl leading-tight font-semibold wrap-anywhere">{shop.name}</h2>
         <button onClick={onClose} aria-label={t("walk.close")} className="-mt-2.5 -me-2.5 grid size-11 shrink-0 place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
       <p>{t(KINDS.includes(shop.kind) ? (`shop.kind.${shop.kind}` as Key) : "shop.kind.other")}</p>
-      {state && <p className={`mt-2 font-semibold ${now.open ? "text-[#8fe0a4]" : "text-[#ffb4a3]"}`}>{state}</p>}
+      {state && <p className={`mt-2 font-semibold ${now.open ? "text-[#1d6b4c]" : "text-[#b42318]"}`}>{state}</p>}
       {shop.address && <p className="mt-2">{shop.address}</p>}
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         <a className={link} href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: `${shop.name}, ${place}` })}`} target="_blank" rel="noopener noreferrer">Google Maps</a>
@@ -780,7 +780,7 @@ function Stick({ onMove }: { onMove: (x: number, y: number) => void }) {
   };
   const stop = () => { setAt([0, 0]); onMove(0, 0); };
   return (
-    <div aria-hidden onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }} onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e); }} onPointerUp={stop} onPointerCancel={stop} className="absolute bottom-16 left-5 hidden size-32 touch-none place-items-center glass rounded-full pointer-coarse:grid">
+    <div aria-hidden onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }} onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e); }} onPointerUp={stop} onPointerCancel={stop} className="absolute bottom-16 left-5 hidden size-32 touch-none place-items-center rounded-full border-2 border-white/60 bg-black/45 pointer-coarse:grid">
       <span className="size-14 rounded-full bg-white/85" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }} />
     </div>
   );

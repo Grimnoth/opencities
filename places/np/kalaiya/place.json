@@ -1,0 +1,150 @@
+{
+  "id": "np/kalaiya",
+  "name": "Kalaiya",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "カライヤ",
+      "region": "マデシ州"
+    },
+    "hi": {
+      "name": "कलैया उपमहानगरपालिका",
+      "region": "मधेश प्रदेश"
+    },
+    "ne": {
+      "name": "कलैया उपमहानगरपालिका",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.03272,
+    85.00219
+  ],
+  "reach": 3800,
+  "elevation": 98.2,
+  "population": 42826,
+  "populationSource": "https://www.openstreetmap.org/relation/10529075",
+  "qualifies": "Kalaiya has about 42,826 people.",
+  "osm": "relation/10529075",
+  "wikidata": "Q2506989",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 25419,
+    "drawn": 25419,
+    "recorded": 1,
+    "floors": 3,
+    "guessed": 25415,
+    "sections": 2,
+    "bridges": 1,
+    "trees": 4398,
+    "mappedTrees": 1
+  },
+  "relief": 19,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w948634324"
+  ],
+  "view": {
+    "at": [
+      27.03272,
+      85.00219
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w905805312",
+      "name": "Kalaiya Sub-Metropolitan City"
+    },
+    {
+      "id": "w233027504",
+      "name": "Veterinary Hospital"
+    },
+    {
+      "id": "n3506270628",
+      "name": "Nepal Bank Limited",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.03234,
+              85.00288
+            ],
+            [
+              27.03248,
+              85.00288
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    },
+    {
+      "id": "n3509540572",
+      "name": "Janaki Cinema Hall",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.03345,
+              85.00933
+            ],
+            [
+              27.03359,
+              85.00933
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    },
+    {
+      "id": "n3509544890",
+      "name": "Gupta Cinema Hall",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.03363,
+              85.00674
+            ],
+            [
+              27.03377,
+              85.00674
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    }
+  ]
+}

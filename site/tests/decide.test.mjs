@@ -154,7 +154,7 @@ test("when Claude isn't sure, a Go says so in a comment first, as a train asks f
   const h = hub([{ number: 1, claude: ["PENDING", "Claude isn't sure, so a person decides"] }, { number: 2, claude: ["PENDING", "Claude isn't sure, so a person decides"] }]);
   const got = await send(h, [said(1), said(2, "Go", { note: "The sizes are fine." })]);
   assert.deepEqual([got[1].ok, got[2].ok], ["train", "train"]);
-  assert.equal(h.wrote[0], `POST issues/1/comments Clearing ${headOf(1)}: andyszy decided it on the review queue, https://opencities.dev/dev/queue.`);
+  assert.equal(h.wrote[0], `POST issues/1/comments Clearing ${headOf(1)}: andyszy decided it on the approvals queue, https://opencities.dev/dev/approvals-queue.`);
   assert.equal(h.wrote[1], `POST issues/2/comments Clearing ${headOf(2)}: The sizes are fine.`);
   assert.equal(h.train(1), "takes it");
 });
@@ -407,7 +407,7 @@ test("ten Goes get their marks in one Submit, at the pace that GitHub had on Dec
 
 test("a Go that no answer came for can be taken back, and nothing else says that it may land", async () => {
   const all = [said(1), said(2), said(3, "Not yet", { note: "Later." })], locks = { request: (_, work) => work() };
-  const told = async (dry, post) => { const got = {}, ended = await decide(dry ? null : START, all, ({ number, ...a }) => { got[number] = a.why ?? a.ok; }, { post, locks }); return [got[1], got[2], got[3], ended]; };
+  const told = async (dry, post) => { const got = {}, ended = await decide(dry ? null : START, all, ({ number, ...a }) => { got[number] = a.why ?? a.ok; }, { post, locks, looks: [0] }); return [got[1], got[2], got[3], ended]; };
   const broken = () => new Response(new ReadableStream({ pull(to) { if (this.n) return to.error(new Error("connection lost")); this.n = 1; to.enqueue(new TextEncoder().encode('\n{"number":1,"ok":"train"}\n{"numb')); } }), { headers: { date: new Date(START).toUTCString() } });
   assert.deepEqual(await told(false, async () => broken()), ["train", "still", "down", false]);
   assert.deepEqual(await told(true, async () => broken()), ["train", "down", "down", false], "a dry run writes nothing");
@@ -415,6 +415,42 @@ test("a Go that no answer came for can be taken back, and nothing else says that
   assert.deepEqual(await told(false, async () => new Response(null, { status: 504 })), ["still", "still", "down", false]);
   for (const status of [400, 403, 413, 503]) assert.deepEqual(await told(false, async () => new Response(null, { status })), ["down", "down", "down", false], `with ${status} our server did nothing`);
   assert.deepEqual(await told(false, async () => new Response(null, { status: 401 })), ["signin", "signin", "signin", true]);
+});
+
+/** The server of a hub, which goes on when the page hears nothing after `most` lines: the connection ends, or stays open and silent. */
+function server(h, { most = Infinity, silent = false } = {}) {
+  let n = 0;
+  const bodies = [], post = async (_, { body }) => {
+    const batch = JSON.parse(body), cut = n++ === 0 ? most : Infinity, lines = [];
+    bodies.push(batch);
+    const line = (a) => lines.push(`${JSON.stringify(a)}\n`);
+    await submit(batch, h.tools, line, (wrote) => line({ wrote }));
+    return new Response(new ReadableStream({ start(to) { for (const l of lines.slice(0, cut)) to.enqueue(new TextEncoder().encode(l)); if (lines.length <= cut) to.close(); else if (!silent) setTimeout(() => to.error(new Error("connection lost")), 5); } }), { headers: { date: new Date(h.at.now).toUTCString() } });
+  };
+  return { post, bodies, locks: { request: (_, work) => work() } };
+}
+
+test("a phone that loses the connection asks GitHub what became of the rest, and nothing is written twice", async () => {
+  for (const silent of [false, true]) {
+    const h = hub([{ number: 1 }, { number: 2 }, { number: 3 }, { number: 4 }, { number: 5, claude: ["PENDING", "Claude isn't sure, so a person decides"] }, { number: 6, author: "andyszy" }]), got = {}, wrote = [];
+    const all = [said(1), said(2, "Not yet", { note: "Measure it." }), said(3, "Not yet", { note: "Later." }), said(4, "Go", { note: "Lovely." }), said(5), said(6, "Not yet")], { post, locks, bodies } = server(h, { most: 1, silent });
+    await decide(h.at.now, all, ({ number, ...a }) => { assert.ok(!got[number], "one answer for each"); got[number] = a.why ?? a.ok; }, { post, locks, quiet: 40, looks: [0, 0], wrote: (n) => wrote.push(n) });
+    assert.deepEqual(got, { 1: "train", 2: "author", 3: "author", 4: "train", 5: "train", 6: "author" });
+    assert.deepEqual(bodies.map((b) => b.dry), [false, true], "it only looks, and sends nothing again"); assert.equal(new Set(h.wrote).size, h.wrote.length);
+  }
+});
+
+test("what isn't on GitHub after a lost connection is never told as sent, and the page stops waiting", async () => {
+  const h = hub([{ number: 1 }, { number: 2 }]), all = [said(1), said(2, "Not yet", { note: "Later." })], got = {}, locks = { request: (_, work) => work() };
+  const tell = ({ number, ...a }) => { got[number] = a.why ?? a.ok; };
+  let n = 0;
+  const lost = async (_, { body }) => { if (n++ === 0) throw new Error("offline"); const lines = []; await submit(JSON.parse(body), h.tools, (a) => lines.push(`${JSON.stringify(a)}\n`)); return new Response(lines.join(""), { headers: { date: new Date(h.at.now).toUTCString() } }); };
+  await decide(h.at.now, all, tell, { post: lost, locks, looks: [0, 0] });
+  assert.deepEqual([got, h.wrote], [{ 1: "still", 2: "down" }, []]);
+  const many = Array.from({ length: 12 }, (_, i) => said(i + 1)), sent = [];
+  await decide(START, many, tell, { post: (_, { body }) => { sent.push(JSON.parse(body)); return new Promise(() => {}); }, locks, quiet: 10, looks: [0] });
+  assert.deepEqual([got[1], got[11], got[12], sent.filter((b) => !b.dry).length], ["still", "down", "down", 1], "when nothing answers, the next few are never sent");
+  const wrote = []; await decide(h.at.now, [said(1)], tell, { ...server(h), wrote: (k) => wrote.push(k) }); assert.deepEqual([wrote, got[1]], [[1], "train"]);
 });
 
 test("what goes wrong with one is told, leaves the others alone, and never skips the last look", async () => {
@@ -600,7 +636,7 @@ test("what another device posts while this one waits to write isn't posted twice
 });
 
 test("one Submit at a time in all tabs, and Take back never waits for it", async () => {
-  const last = {}, locks = { request: (name, work) => (last[name] = (last[name] ?? Promise.resolve()).then(work, work)) }, did = [];
+  const last = {}, locks = { request: (name, ...more) => (last[name] = (last[name] ?? Promise.resolve()).then(more.at(-1), more.at(-1))) }, did = [];
   let end;
   const first = alone(async () => { did.push("first"); await new Promise((r) => { end = r; }); did.push("first ends"); }, locks), second = alone(async () => { did.push("second"); }, locks);
   await ask({ undo: 1 }, async () => { did.push("back"); return new Response(""); }, locks);

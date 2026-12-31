@@ -41,6 +41,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install --prefix "$RUNNER_TEMP/claude" --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.25.0
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund three@0.188.0 # For map-read.mjs, which looks at the ground of a new place
       - run: node site/scripts/claude-review.mjs "${NUMBER:---new}"
         env:
           NUMBER: ${{ inputs.number }}

@@ -1,0 +1,292 @@
+{
+  "w236967124": {
+    "name": "Gautam Buddha Airport"
+  },
+  "w566149444": {
+    "name": "Nepal Rastra Bank Bhairahawa Branch",
+    "use": "bank"
+  },
+  "w566613673": {
+    "name": "Gautamabuddha International Airport",
+    "use": "airport_terminal"
+  },
+  "w567800332": {
+    "name": "Goat Farm"
+  },
+  "w567800333": {
+    "name": "Swine shed"
+  },
+  "w567800334": {
+    "name": "Swine shed"
+  },
+  "w567800335": {
+    "name": "Poultry farm"
+  },
+  "w567800336": {
+    "name": "Farm staff resident"
+  },
+  "w567800337": {
+    "name": "Cattle and Buffalo shed"
+  },
+  "w567809847": {
+    "name": "Professor resident 02",
+    "use": "guest_house"
+  },
+  "w567809849": {
+    "name": "Professor resident"
+  },
+  "w567809850": {
+    "name": "staff house",
+    "use": "alpine_hut"
+  },
+  "w567809851": {
+    "name": "professor resident 01",
+    "use": "guest_house"
+  },
+  "w567809852": {
+    "name": "staff house",
+    "use": "alpine_hut"
+  },
+  "w567809855": {
+    "name": "Labs"
+  },
+  "w567809862": {
+    "name": "professor resident 03",
+    "use": "guest_house"
+  },
+  "w567809864": {
+    "name": "Campus Cheif Resident"
+  },
+  "w567809869": {
+    "name": "Girls hostel",
+    "use": "hostel"
+  },
+  "w567809870": {
+    "name": "Mayadevi Girls hostel"
+  },
+  "w567809871": {
+    "name": "Central Laboratory"
+  },
+  "w567809873": {
+    "name": "Class rooms"
+  },
+  "w567809877": {
+    "name": "Soil and Biochemistry Lab"
+  },
+  "w567809878": {
+    "name": "Seminar Hall"
+  },
+  "w567809879": {
+    "name": "Staff quarter"
+  },
+  "w567809880": {
+    "name": "Uncle's canteen"
+  },
+  "w567809882": {
+    "name": "Ecology Lab"
+  },
+  "w567809884": {
+    "name": "Staff residents"
+  },
+  "w567809885": {
+    "name": "Staff residents"
+  },
+  "w567809887": {
+    "name": "BP ismirti park"
+  },
+  "w567809888": {
+    "name": "Staff residents"
+  },
+  "w567809889": {
+    "name": "Staff residents"
+  },
+  "w567809890": {
+    "name": "Staff residents"
+  },
+  "w567809891": {
+    "name": "Staff residents"
+  },
+  "w567809894": {
+    "name": "Library"
+  },
+  "w567809896": {
+    "name": "Guest house"
+  },
+  "w567809959": {
+    "name": "Red House Agronomy farm"
+  },
+  "w567846962": {
+    "name": "Green Park Cottage and Restaurant",
+    "use": "restaurant"
+  },
+  "w570879474": {
+    "name": "Sagarmath boys hostel",
+    "use": "hostel"
+  },
+  "w570879476": {
+    "name": "Lumbini girls hostel"
+  },
+  "w570879482": {
+    "name": "Lumbini girls hostel",
+    "use": "hostel"
+  },
+  "w570879484": {
+    "name": "Lumbini girls hostel",
+    "use": "hostel"
+  },
+  "w570879549": {
+    "name": "Paklihawa Secondary School"
+  },
+  "w571337137": {
+    "name": "Bank Building (NCB)"
+  },
+  "w571660434": {
+    "name": "Warden house"
+  },
+  "w571660435": {
+    "name": "Narayani boys hostel",
+    "use": "hostel"
+  },
+  "w572072801": {
+    "name": "Old Duke",
+    "use": "restaurant"
+  },
+  "w588428765": {
+    "name": "Marie Stops Centre",
+    "use": "clinic"
+  },
+  "w588428774": {
+    "name": "Kalika Nursery"
+  },
+  "w588840599": {
+    "name": "Royal Lumbini Cottage and Family Restaurant",
+    "use": "restaurant"
+  },
+  "w588840627": {
+    "name": "Bajaj Showroom"
+  },
+  "w588840647": {
+    "name": "New Udaya Restaurant",
+    "use": "restaurant"
+  },
+  "w588840652": {
+    "name": "Siddharthanagar City Hospital Pvt. Ltd.",
+    "use": "hospital"
+  },
+  "w588840718": {
+    "name": "Kapilvastu Engineering Services"
+  },
+  "w588840733": {
+    "name": "Siddharthanagar Municipality Ward No. 08 Office",
+    "height": 7.4
+  },
+  "w588925528": {
+    "name": "2BHK Apartment-Hotel with High-Speed Internet",
+    "height": 10.8,
+    "website": "https://www.booking.com/hotel/np/2bhk-b-amp-b-apartment-with-fast-internet.html"
+  },
+  "w588925746": {
+    "name": "fulki tikiya store"
+  },
+  "w618509632": {
+    "name": "Khushi Kirana Stores",
+    "height": 7.4
+  },
+  "w634173516": {
+    "name": "Durga Temple",
+    "use": "place_of_worship"
+  },
+  "w634173518": {
+    "name": "Neco Insurance"
+  },
+  "w938627438": {
+    "name": "Nepal Immigration Office",
+    "use": "government"
+  },
+  "w962351564": {
+    "name": "Sheep house"
+  },
+  "w962351565": {
+    "name": "Horse shed"
+  },
+  "w962358140": {
+    "name": "Saraswati Temple area",
+    "use": "place_of_worship"
+  },
+  "w962358144": {
+    "name": "OPD",
+    "use": "hospital"
+  },
+  "w1052229696": {
+    "name": "Paklihawa parking",
+    "use": "parking"
+  },
+  "w1052229895": {
+    "name": "Narayani boys hostel",
+    "use": "hostel"
+  },
+  "w1052229898": {
+    "name": "Paklihawa Campus Canteen",
+    "use": "fast_food"
+  },
+  "w1052229899": {
+    "name": "staff house",
+    "use": "alpine_hut"
+  },
+  "w1052229900": {
+    "name": "devkota girls hostel"
+  },
+  "w1052229902": {
+    "name": "Pharmacology lab",
+    "use": "service"
+  },
+  "w1073868106": {
+    "name": "Pashupati Complex"
+  },
+  "w1076350536": {
+    "name": "Sagarmath boys hostel"
+  },
+  "w1076350537": {
+    "name": "Sagarmath boys hostel"
+  },
+  "w1076350538": {
+    "name": "Sagarmath boys hostel"
+  },
+  "w1076350540": {
+    "name": "Staff quarter"
+  },
+  "w1076350542": {
+    "name": "Labs"
+  },
+  "w1076350543": {
+    "name": "Staff quarter"
+  },
+  "w1076350545": {
+    "name": "Aquacukture lab"
+  },
+  "w1076359648": {
+    "name": "Staff quarter"
+  },
+  "w1076367097": {
+    "name": "APF Check post"
+  },
+  "w1137986696": {
+    "name": "professor resident 01"
+  },
+  "w1137989292": {
+    "name": "Emergency Ward"
+  },
+  "w1221954293": {
+    "use": "house"
+  },
+  "w1273979477": {
+    "name": "Bhattari guest house'",
+    "use": "house"
+  },
+  "w1273979481": {
+    "name": "Chalise suppliers"
+  },
+  "r15434184": {
+    "name": "Dental Ward"
+  }
+}

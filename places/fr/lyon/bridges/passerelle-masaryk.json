@@ -1,0 +1,58 @@
+{
+  "id": "passerelle-masaryk",
+  "name": "Passerelle Masaryk",
+  "by": "trxphxle",
+  "type": "suspension",
+  "deck": 9,
+  "width": 5.4,
+  "ropes": 4,
+  "towers": [
+    {
+      "at": [
+        45.778499,
+        4.808205
+      ],
+      "top": 15.5
+    },
+    {
+      "at": [
+        45.778317,
+        4.809289
+      ],
+      "top": 25
+    },
+    {
+      "at": [
+        45.778132,
+        4.810341
+      ],
+      "top": 15.5
+    }
+  ],
+  "ends": [
+    [
+      45.778526,
+      4.808049
+    ],
+    [
+      45.778105,
+      4.810497
+    ]
+  ],
+  "towerWidth": 6.4,
+  "crossbars": [
+    23.8,
+    22
+  ],
+  "color": "#4c4a4a",
+  "towerColor": "#b5ab97",
+  "legThickness": 1,
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/242804911",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Lyon_4e_-_Passerelle_Masaryk,_depuis_le_quai_Joseph_Gillet.jpg",
+    "https://commons.wikimedia.org/wiki/File:Lyon_4e_-_Passerelle_Masaryk,_pile_centrale.jpg"
+  ],
+  "notes": "The road and the spots of the towers are measured from IGN's laser scan. The scan leaves out the towers and the cables, so the towers' tops are estimated from the photos, about 13 m above the road in the river and 4 m on the banks. The towers and cables count from the map's lowest ground, which is about 3 m under the river here, so \"lowest\" is 2.5 m more than the 1.5 m between the cable and the road. Colors and thickness are estimated by eye. The real tower is a stone arch, drawn here as two legs and a top.",
+  "lowest": 4
+}

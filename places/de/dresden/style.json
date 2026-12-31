@@ -1,0 +1,11 @@
+{
+  "about": "Honey-brown and soot-dark sandstone with cream, ocher and pale gray plaster, under red clay tiles, gray metal roofs and some green copper.",
+  "walls": ["#d8c9a8", "#cdbb98", "#d6bf8e", "#c4b9a6", "#e0d6c2", "#b8a27c", "#cfc6b8", "#c9a98a", "#b5aea1", "#dccdb0"],
+  "roofs": ["#8f9190", "#7e8283", "#a5a39c", "#6e7274"],
+  "ground": "#a39c8c",
+  "road": "#66686a",
+  "green": "#64823f",
+  "tiles": ["#9c5641", "#ab644b", "#87493a", "#6d625c", "#8f5241"],
+  "glass": 0.35,
+  "photo": 0.4
+}

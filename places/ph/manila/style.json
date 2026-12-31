@@ -1,0 +1,29 @@
+{
+  "about": "Cream and pale concrete towers, painted plaster houses and weathered gray and rust-red iron roofs, on flat green ground beside the bay. Estimated, not measured.",
+  "walls": [
+    "#ddd6c6",
+    "#cfc9bd",
+    "#e6e0d2",
+    "#c4c2bc",
+    "#d8c7ae",
+    "#b9b7b0",
+    "#cdbca6"
+  ],
+  "roofs": [
+    "#a3a19c",
+    "#8f8d89",
+    "#a27464",
+    "#b8b4aa"
+  ],
+  "ground": "#a8a292",
+  "road": "#5f6064",
+  "green": "#5f8048",
+  "tiles": [
+    "#9a7060",
+    "#8c8a86",
+    "#a5a39d",
+    "#7f8c84"
+  ],
+  "wild": "#6a854e",
+  "glass": 0.35
+}

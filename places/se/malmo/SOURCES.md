@@ -1,0 +1,27 @@
+# Sources for Malmö
+
+- **Buildings, streets, water and piers** from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Ground heights on land** from [Markhöjdmodell](https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/) by Lantmäteriet, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), read through [Mapterhorn](https://mapterhorn.com/).
+- **Ground heights along the water** from [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md) (Mapzen, hosted by AWS), various open licenses.
+- **Trees** from [Canopy Height Maps v2](https://registry.opendata.aws/dataforgood-fb-forestsv2/) by Meta and World Resources Institute (2026), source imagery © 2016 Vantor, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each treetop became a tree. Their kinds are estimated.
+- **Height of Turning Torso,** 190 m, from [the Skyscraper Center](https://www.skyscrapercenter.com/building/turning-torso/1979).
+- **Landmarks, ships, boats and piers** are drawings for OpenCities by jgerell, under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/), made by `site/scripts/art/malmo.mjs` and `malmo-boats.mjs` from OpenStreetMap's outlines. Their proportions and colors are estimated from photos on Wikimedia Commons:
+  - [The City Hall from the square](https://commons.wikimedia.org/wiki/File:Malm%C3%B6,_the_town_hall.JPG) (Dguendel, CC BY 4.0)
+  - [its front](https://commons.wikimedia.org/wiki/File:Malm%C3%B6_City_Hall.jpg) (Jan Swinnen, CC BY-SA 3.0)
+  - [its middle](https://commons.wikimedia.org/wiki/File:Malm%C3%B6_r%C3%A5dhus.jpg) (LeJC, CC BY-SA 3.0)
+  - [the City Hall at Stortorget](https://commons.wikimedia.org/wiki/File:Malm%C3%B6-Town-Hall-at-Stortorget.jpg) (bynyalcin, CC BY 3.0)
+  - [St. Peter's Church](https://commons.wikimedia.org/wiki/File:2002-08-03-malmoe-2.jpg) (Petra, GFDL)
+  - [the church in 2019](https://commons.wikimedia.org/wiki/File:2019-06-14_Malm%C3%B6_07.jpg) (Nemo bis, CC BY-SA 4.0)
+  - [the church in 2024](https://commons.wikimedia.org/wiki/File:20240625_173740_St._Petri,_Malm%C3%B6.JPG) (Angela Monika Arnold, CC BY 3.0)
+  - [Malmöhus Castle from the air](https://commons.wikimedia.org/wiki/File:Malm%C3%B6hus_slott_fr%C3%A5n_luften.jpg) (L.G.foto, CC BY-SA 4.0)
+  - [the castle in 2022](https://commons.wikimedia.org/wiki/File:Malm%C3%B6hus_slott_2022.jpg) (Kateryna Baiduzha, CC BY-SA 4.0)
+  - [its gun tower](https://commons.wikimedia.org/wiki/File:Malm%C3%B6_castle_(17287929289).jpg) (mattias hill, CC BY-SA 2.0)
+  - [the castle and its moat](https://commons.wikimedia.org/wiki/File:Malm%C3%B6_Castle,_1.JPG) (Jin Zan, CC BY-SA 3.0)
+  - [the castle's front](https://commons.wikimedia.org/wiki/File:Malm%C3%B6,_the_castle_Malm%C3%B6hus.JPG) (Dguendel, CC BY 4.0)
+  - [its courtyard](https://commons.wikimedia.org/wiki/File:Malm%C3%B6hus_slott,_borgg%C3%A5rden_2013.jpg) (Fredrik Tersmeden, CC BY-SA 4.0)
+  - [the castle](https://commons.wikimedia.org/wiki/File:The_castle_of_Malm%C3%B6_Sweden.jpg) (Sven Rosborn, CC BY-SA 3.0)
+  - [The bath from the air](https://commons.wikimedia.org/wiki/File:Ribersborgs_kallbadhus_fr%C3%A5n_luften.jpg) (L.G.foto, CC BY-SA 4.0)
+  - [the bath from above](https://commons.wikimedia.org/wiki/File:Ribersborgs_kallbadhus_fr%C3%A5n_ovan.jpg) (Susanne Nilsson, CC BY-SA 3.0)
+  - [the bath in 2017](https://commons.wikimedia.org/wiki/File:Ribersborgs_kallbadhus_October_2017_01.jpg) (Arild Vågen, CC BY-SA 4.0)
+  - [Roofs and walls of the center](https://commons.wikimedia.org/wiki/File:Central_Malm%C3%B6.JPG) (My another account, CC0)
+  - [the city from the air](https://commons.wikimedia.org/wiki/File:Malm%C3%B6%E2%80%93flygbild_06_september_2014.jpg) (David Castor, CC0)

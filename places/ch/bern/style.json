@@ -1,0 +1,11 @@
+{
+  "about": "Gray-green sandstone and pale plaster, under steep brown-red clay tiles, with gray flat roofs in the suburbs.",
+  "walls": ["#b9b6a1", "#c6c1ac", "#aeac98", "#d9d3c4", "#e3ded2", "#cfc6b3", "#c9c7bf"],
+  "roofs": ["#8f8e8b", "#7d7f82", "#a5a39d"],
+  "ground": "#a09c92",
+  "road": "#66676a",
+  "green": "#5c7b45",
+  "tiles": ["#7f4f3d", "#8f5a44", "#6f4a3c", "#9b6549", "#6b5a52"],
+  "glass": 0.35,
+  "photo": 0.45
+}

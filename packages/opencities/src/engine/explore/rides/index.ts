@@ -1,5 +1,6 @@
-import type * as THREE from "three";
+import * as THREE from "three";
 import type { buildLight } from "../../light.ts";
+import { prepare } from "../../prepare.ts";
 import type { Seat } from "../avatar.ts";
 import type { Going } from "./base.ts";
 
@@ -16,8 +17,17 @@ export type Ride = {
   seats?: THREE.Object3D[];
 };
 
-/** Loads one ride. Each comes in its own file, so nobody downloads the ones they didn't choose. `url` is the coupe's model. */
-export async function loadRide(name: RideName, paint: PaintName, url: string, renderer: THREE.WebGLRenderer, light: ReturnType<typeof buildLight>["uniforms"], lit = false): Promise<Ride> {
+type Light = ReturnType<typeof buildLight>["uniforms"];
+
+/** Loads one ride, and lets the graphics chip get ready for it, so the page doesn't freeze when it appears in `scene`. Once `gone` says that nobody wants it anymore, the rest of that is skipped. */
+export async function loadRide(name: RideName, paint: PaintName, url: string, renderer: THREE.WebGLRenderer, light: Light, scene: THREE.Scene, gone: () => boolean, lit = false): Promise<Ride> {
+  const ride = await makeRide(name, paint, url, renderer, light, lit);
+  if (!gone()) await Promise.all([ride.group, ride.jets].map((part) => prepare(renderer, part, new THREE.PerspectiveCamera(), scene, gone)));
+  return ride;
+}
+
+/** Each ride comes in its own file, so nobody downloads the ones they didn't choose. `url` is the coupe's model. */
+async function makeRide(name: RideName, paint: PaintName, url: string, renderer: THREE.WebGLRenderer, light: Light, lit: boolean): Promise<Ride> {
   if (name === "coupe") return (await import("../car.ts")).loadCar(url, renderer, light, PAINTS[paint], lit);
   const { rideOf } = await import("./base.ts");
   const design = name === "bike" ? (await import("./bike.ts")).bike() : name === "carpet" ? (await import("./carpet.ts")).carpet() : name === "duck" ? (await import("./duck.ts")).duck() : (await import("./tub.ts")).tub();

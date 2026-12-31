@@ -11,6 +11,14 @@ const UNITS: Partial<Record<Language, [m: string, km: string]>> = { ru: ["м", "
 /** What to ask the browser for when writing numbers and dates. Chrome knows no Nepali, so it borrows Hindi, with the digits both share. */
 export const localeOf = (language: string) => (language === "ne" ? ["ne", "hi-u-nu-deva"] : [language]);
 export const unitsOf = (language: Language) => UNITS[language] ?? ["m", "km"];
+/** Whether people there measure roads in miles. Other languages keep kilometers. */
+export const inMiles = (place: string, language: Language) => language === "en" && /^(us|gb)\//.test(place);
+/** "350 m" or "3.2 km", and "0.2 mi" with `miles`. */
+export const distance = (meters: number, language: Language, miles = false) => {
+  const [m, km] = unitsOf(language), tens = (v: number) => Math.max(10, Math.round(v / 10) * 10), long = (v: number) => new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: 1 }).format(v);
+  if (miles) return meters < 160 ? `${tens(meters * 3.28084)} ft` : `${long(meters / 1609.344)} mi`;
+  return meters < 1000 ? `${tens(meters)} ${m}` : `${long(meters / 1000)} ${km}`;
+};
 export type Key = keyof typeof en;
 export type Words = Record<Key, string>;
 type Counted<K> = K extends `${infer Base}_one` ? Base : never;
@@ -26,10 +34,10 @@ export const choose = (reads: readonly (string | null | undefined)[]): Language 
 export const MAPS = ["contribute", "use", "explore"] as const;
 /** Pages with an address in every language. So do the home page and each place. */
 export const PAGES = [...MAPS, "passport"] as const;
-/** The project's own pages, which only link to each other. The first lists the rest. They have an address in every language too, as in /zh/dev/queue. */
-export const DEV = ["dev", "dev/metrics", "dev/queue"] as const;
+/** The project's own pages, which only link to each other. The first lists the rest. They have an address in every language too, as in /zh/dev/approvals-queue. */
+export const DEV = ["dev", "dev/merge-queue", "dev/approvals-queue", "dev/metrics"] as const;
 /** Project pages with language addresses that don't belong in the row of tabs or the list on /dev. */
-const DEV_MORE = ["dev/queue/rules"] as const, DEV_ADDRESSES = [...DEV, ...DEV_MORE] as const;
+const DEV_MORE = ["dev/approvals-queue/rules"] as const, DEV_ADDRESSES = [...DEV, ...DEV_MORE] as const;
 export const OTHERS = (Object.keys(LANGUAGES) as Language[]).filter((l) => l !== "en");
 /** The site's other pages and folders. No place may be called one of these. `npm run check` has the same list, and the tests compare them. */
 export const TAKEN = ["about", "api", "avatars", "badges", "brand", "certificates", "contributors", "dev", "drive", "music", "places", "privacy", "share", "shared-map", "tours", "viewer", "wish"] as const;

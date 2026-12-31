@@ -1,0 +1,73 @@
+{
+  "id": "w876622709",
+  "name": "The Elevation",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 63,
+      "source": "https://cdn.halifax.ca/media/65546",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/876622709",
+    "https://cdn.halifax.ca/media/65546"
+  ],
+  "notes": "Newer than the laser scan. The City's report gives 19 storeys, at most 63 m with the machines, a tower plate of about 611 square meters toward the corner of Robie and Macara Streets, and a base of four storeys. The base is drawn 14 m high, an estimate. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.658313,
+          -63.600126
+        ],
+        [
+          44.657924,
+          -63.599533
+        ],
+        [
+          44.658096,
+          -63.599296
+        ],
+        [
+          44.658309,
+          -63.599602
+        ],
+        [
+          44.658346,
+          -63.599559
+        ],
+        [
+          44.65853,
+          -63.599824
+        ]
+      ],
+      "top": 14,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.658308,
+          -63.600081
+        ],
+        [
+          44.658158,
+          -63.599851
+        ],
+        [
+          44.658322,
+          -63.59964
+        ],
+        [
+          44.658472,
+          -63.59987
+        ]
+      ],
+      "top": 63,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

@@ -1,17 +1,18 @@
 "use client";
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { type Listed, plain } from "@/lib/brand";
+import type { Listed } from "@/lib/brand";
 import { addressIn } from "@/lib/language";
 import { LanguagePicker } from "./language";
-import { Back, useText } from "./text";
+import { useText } from "./text";
 import { PlaceCard } from "./card";
-import { destinations, partsOf, whole } from "@/lib/find";
-import { claimed, Claims, taken, useClaims } from "./claims";
-import { type Here, type Target, useFinds } from "./finds";
+import { partsOf, whole } from "@/lib/find";
+import { Claims, useClaims } from "./claims";
+import type { Here, Target } from "./finds";
 import { Globe } from "./globe";
-import { AddCity } from "./wish";
-import { NearButton, type OnNear } from "./near";
+import type { OnNear } from "./near";
+import { Search } from "./search";
+import { BAR, ICON } from "./bar";
 import { Handle, type Height, heights } from "./sheet";
 
 const KINDS = ["all", "city", "park"] as const;
@@ -21,7 +22,7 @@ const STEP = 24;
 const EARLY = 800;
 /** How many parts of a city show before the rest is folded away. */
 const FEW = 3;
-/** A little taller than on the map, so a whole row of places shows under the search. */
+/** A little taller than on the map, so a whole row of places shows under the filters. */
 const MIDDLE: [number, number] = [26, 0.6], HEIGHTS = heights(MIDDLE);
 const PassportIcon = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f3c56b" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="4.500" y="2.500" width="15" height="19" rx="2.200" /><circle cx="12" cy="10" r="4" /><path d="M8 10h8M12 6c-2 2.400-2 5.600 0 8M12 6c2 2.400 2 5.600 0 8M9 18h6" /></svg>;
 
@@ -42,33 +43,30 @@ function Parts({ parts, current, onPick, onHover }: { parts: Listed[]; current: 
 /** Every place, on a globe and as pictures. On a phone the pictures are in a panel that pulls up over the globe. */
 export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, onClose }: { places: Listed[]; current: Listed; /** The city behind this list. */ here: Here; onPick: (p: Listed) => void; /** Goes to a landmark, building, street or shop. */ onFind: (to: Target) => void; onNear: OnNear; onAdd: (name: string) => void; onClose: () => void }) {
   const { t, count, language } = useText();
-  const [query, setQuery] = useState(""), [kind, setKind] = useState<(typeof KINDS)[number]>("all"), [hover, setHover] = useState<string | null>(null), [dive, setDive] = useState<Listed | null>(null), [lost, setLost] = useState(false), [height, setHeight] = useState<Height>("open");
-  const typed = useDeferredValue(query), box = useRef<HTMLDivElement>(null), claims = useClaims(places);
-  const { cards, exact } = useMemo(() => destinations(places, typed), [places, typed]), shown = useMemo(() => cards.filter((p) => kind === "all" || p.kind === kind), [cards, kind]);
+  const [kind, setKind] = useState<(typeof KINDS)[number]>("all"), [hover, setHover] = useState<string | null>(null), [dive, setDive] = useState<Listed | null>(null), [height, setHeight] = useState<Height>("open");
+  const box = useRef<HTMLDivElement>(null), claims = useClaims(places), cards = useMemo(() => whole(places), [places]), shown = useMemo(() => cards.filter((p) => kind === "all" || p.kind === kind), [cards, kind]), total = cards.length;
   // A part of a city keeps its pin, though it is listed under the city.
-  const searched = Boolean(plain(typed)), parts = useMemo(() => partsOf(places), [places]), total = useMemo(() => whole(places).length, [places]), pins = useMemo(() => (searched ? shown : places.filter((p) => kind === "all" || p.kind === kind)), [searched, shown, places, kind]);
-  // People come here for a destination. Buildings, streets and shops are looked up only when none fits, and beside a guessed one only those that fit as typed.
-  const finds = useFinds(exact ? "" : typed, places, current, here), spots = cards.length ? finds.sure : [...finds.sure, ...finds.maybe];
-  // The list grows as someone scrolls. A new search or filter starts at the top again.
-  const looked = `${typed}|${kind}`, [grown, setGrown] = useState({ looked, to: STEP }), to = grown.looked === looked ? grown.to : STEP, list = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), more = to < shown.length;
-  useEffect(() => { list.current?.scrollTo(0, 0); }, [looked]);
+  const parts = useMemo(() => partsOf(places), [places]), pins = useMemo(() => places.filter((p) => kind === "all" || p.kind === kind), [places, kind]);
+  // The list grows as someone scrolls. Another filter starts at the top again.
+  const [grown, setGrown] = useState({ kind, to: STEP }), to = grown.kind === kind ? grown.to : STEP, list = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), more = to < shown.length;
+  useEffect(() => { list.current?.scrollTo(0, 0); }, [kind]);
   useEffect(() => {
     if (!more) return;
     // It starts anew after each step, so a tall screen that still shows the end gets the next step too.
-    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) setGrown({ looked, to: to + STEP }); }, { root: list.current, rootMargin: `0px 0px ${EARLY}px` });
+    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) setGrown({ kind, to: to + STEP }); }, { root: list.current, rootMargin: `0px 0px ${EARLY}px` });
     watch.observe(end.current!);
     return () => watch.disconnect();
-  }, [looked, to, more]);
+  }, [kind, to, more]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", key);
-    if (matchMedia("(pointer: fine)").matches) box.current?.querySelector("input")?.focus();
+    if (matchMedia("(pointer: fine)").matches) box.current?.querySelector("button")?.focus();
     return () => removeEventListener("keydown", key);
   }, [onClose]);
-  const missing = Boolean(typed.trim()) && !taken(claims, typed) && !shown.some((p) => [p.name, p.english ?? ""].some((n) => plain(n) === plain(typed))) && !spots.some((f) => plain(f.name) === plain(typed));
-  const pick = (p: Listed) => { if (p.id === current.id) return onClose(); setHeight("closed"); /* so a phone shows the dive */ setDive(p); };
+  const pick = useCallback((p: Listed) => { if (p.id === current.id) return onClose(); setHeight("closed"); /* so a phone shows the dive */ setDive(p); }, [current.id, onClose]);
   const hidden = height === "closed" ? "max-lg:invisible" : "";
-  const back = <><Back /> {t("back", { place: current.name })}</>, title = count("explore.title", total);
+  const title = count("explore.title", total);
+  const passport = <Link href={addressIn(language, "/passport")} aria-label={t("passport")} title={t("passport")} className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#1d6b4c] font-semibold text-white hover:brightness-110 lg:px-4"><PassportIcon /><span className="max-lg:hidden">{t("passport")}</span></Link>;
   const add = <><p className="text-lg leading-tight font-semibold">{t("missing")}</p><button onClick={() => onAdd("")} className="min-h-12 shrink-0 rounded-lg bg-[#0b5cad] px-5 text-lg font-semibold text-white hover:brightness-110">{t("missing.add")}</button></>;
 
   return (
@@ -76,45 +74,36 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
       <div className="bg-[radial-gradient(circle_at_50%_45%,#101418,#000_70%)] max-lg:absolute max-lg:inset-x-0 max-lg:top-0 max-lg:h-[calc(100%-var(--under))] max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:relative lg:flex-1">
         <Globe places={places} shown={pins} start={current.center} hover={hover} onHover={setHover} onPick={pick} dive={dive} onArrive={() => dive && onPick(dive)} />
         <div className={`pointer-events-none absolute inset-0 bg-black transition-opacity duration-500 ${dive ? "opacity-70 delay-500" : "opacity-0"}`} />
-      </div>
-      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-start gap-2 *:pointer-events-auto lg:hidden">
-        <button onClick={onClose} className="min-h-11 min-w-0 truncate glass rounded-lg px-4 font-medium">{back}</button>
-        <Link href={addressIn(language, "/passport")} aria-label={t("passport")} title={t("passport")} className="ms-auto grid size-11 shrink-0 place-items-center rounded-lg bg-[#1d6b4c] hover:brightness-110"><PassportIcon /></Link>
-        <LanguagePicker className="bg-page text-ink" />
+        {/* The same row as on the map, so the way back and the search stay in their spots. */}
+        <div className="pointer-events-none absolute inset-x-4 top-3 z-20 flex gap-2 *:pointer-events-auto sm:inset-x-5 rtl:flex-row-reverse">
+          <button onClick={onClose} aria-label={t("back", { place: current.name })} className={`${BAR} glass max-w-1/2 shrink-0 rounded-lg`}><svg className={`${ICON} rtl:-scale-x-100`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500" /></svg><span className="truncate max-sm:hidden">{current.name}</span></button>
+          <Search places={places} place={current} here={here} onPlace={pick} onFind={onFind} onAdd={onAdd} onNear={onNear} />
+        </div>
       </div>
       <section className="flex min-h-0 flex-col bg-page max-lg:absolute max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-10 max-lg:h-(--panel) max-lg:rounded-t-2xl max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:w-[560px]">
         <Handle title={title} height={height} onHeight={setHeight} middle={MIDDLE} />
-        <div className={`grid gap-2.5 border-b border-line px-4 pt-1 pb-3 lg:gap-3 lg:p-5 landscape:max-lg:grid-cols-2 ${hidden}`}>
-          <div className="flex items-center justify-between gap-3 max-lg:hidden"><button onClick={onClose} className="-ms-2 min-h-11 rounded-lg px-2 text-start font-medium text-link">{back}</button><LanguagePicker /></div>
-          <div className="flex items-center justify-between gap-3 max-lg:hidden">
-            <h2 className="text-[1.625rem] leading-none whitespace-nowrap">{title}</h2>
-            <Link href={addressIn(language, "/passport")} className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-[#1d6b4c] px-4 font-semibold text-white hover:brightness-110"><PassportIcon />{t("passport")}</Link>
+        <div className={`grid gap-2.5 border-b border-line px-4 pt-1 pb-3 lg:gap-3 lg:p-5 ${hidden}`}>
+          <div className="flex items-center gap-3 max-lg:hidden">
+            <h2 className="min-w-0 flex-1 text-[1.625rem] leading-tight">{title}</h2>
+            <LanguagePicker />
+            {passport}
           </div>
-          <div className="flex gap-2">
-          <input type="search" value={query} onChange={(e) => { setQuery(e.target.value); setHeight("tall"); }} onClick={() => setHeight("tall")} placeholder={t("search.hint")} aria-label={t("search")} className="min-h-12 w-full min-w-0 rounded-lg border border-line bg-surface px-4 placeholder:text-muted" />
-          <NearButton short="phone" className="border border-line bg-page" places={places} onFound={(p, spot) => { setLost(!p); onNear(p, spot); if (p) pick(p); }} />
-          </div>
-          {lost && <p role="alert" className="text-base landscape:max-lg:col-span-2">{t("near.failed")}</p>}
-          <div className="flex items-center gap-2 max-lg:gap-1.5 max-lg:-mx-4 max-lg:overflow-x-auto max-lg:px-4 max-lg:[scrollbar-width:none] lg:flex-wrap">
+          <div className="flex items-center gap-2 max-lg:gap-1.5 lg:flex-wrap">
             {KINDS.map((id) => <button key={id} aria-pressed={kind === id} onClick={() => setKind(id)} className={`min-h-10 shrink-0 rounded-lg border px-3 font-medium max-lg:px-2.5 ${kind === id ? "border-ink bg-ink text-page" : "border-line hover:border-ink"}`}>{t(`kind.${id}`)}</button>)}
+            {/* The list of languages needs the whole panel. */}
+            <span onClick={() => setHeight("tall")} style={{ "--below": "7rem" } as React.CSSProperties} className="ms-auto flex shrink-0 gap-1 lg:hidden"><LanguagePicker />{passport}</span>
           </div>
         </div>
         <div ref={list} onScroll={(e) => { if (height === "open" && e.currentTarget.scrollTop > 8) setHeight("tall"); }} className={`min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin] sm:p-5 ${hidden}`}>
-          {kind === "all" && <div className="mb-4 empty:hidden"><Claims claims={typed.trim() ? claimed(claims, typed) : claims} /></div>}
-          {kind === "all" && spots.length > 0 && <ul className="mb-4 divide-y divide-line rounded-lg border border-line">{spots.map((f) => (
-            <li key={f.key}><button onClick={() => onFind(f.target)} className="ph-no-capture flex min-h-12 w-full items-center justify-between gap-4 px-4 py-1.5 text-start hover:bg-surface"><span className="min-w-0 truncate font-semibold">{f.name}</span><span className="label max-w-[55%] shrink-0 truncate text-muted">{f.note}</span></button></li>
-          ))}</ul>}
-          {missing && <AddCity name={typed} onBuild={onAdd} className="mb-3 rounded-lg border border-line" />}
+          {kind === "all" && <div className="mb-4 empty:hidden"><Claims claims={claims} /></div>}
           <p className={shown.length === total || !shown.length ? "sr-only" : "label mb-3 text-muted"} role="status">{count("places", shown.length)}</p>
-          <div className="grid grid-cols-2 gap-3 sm:max-lg:grid-cols-3">{shown.slice(0, to).map((p) => { const inside = searched ? undefined : parts.get(p.id); return (
+          <div className="grid grid-cols-2 gap-3 sm:max-lg:grid-cols-3">{shown.slice(0, to).map((p) => { const inside = parts.get(p.id); return (
             <div key={p.id}><PlaceCard place={p} current={p.id === current.id} lit={p.id === hover || Boolean(inside?.some((x) => x.id === hover))} onPick={pick} onHover={setHover} />{inside && <Parts parts={inside} current={current.id} onPick={pick} onHover={setHover} />}</div>
           ); })}</div>
           <div ref={end} />
         </div>
-        {/* It stays below the list, which is too long to scroll to its end. A half-open panel and a phone on its side have no room for it. A search with no match offers the same thing at the top, with the name filled in. */}
-        {!missing && (
-          <div className={`flex shrink-0 items-center justify-between gap-3 border-t border-line p-4 max-lg:py-2.5 sm:px-5 ${height === "tall" ? "[@media(max-height:500px)]:max-lg:hidden" : "max-lg:hidden"}`}>{add}</div>
-        )}
+        {/* It stays below the list, which is too long to scroll to its end. A half-open panel and a phone on its side have no room for it. */}
+        <div className={`flex shrink-0 items-center justify-between gap-3 border-t border-line p-4 max-lg:py-2.5 sm:px-5 ${height === "tall" ? "[@media(max-height:500px)]:max-lg:hidden" : "max-lg:hidden"}`}>{add}</div>
       </section>
     </div>
   );

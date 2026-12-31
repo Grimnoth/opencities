@@ -31,7 +31,7 @@ const nameOf = ({ names, green, id }: SignFile, i: number): Sign => {
 export function street(file: SignFile, corner: Corner, index: number, bearing: number): Street {
   const sign = nameOf(file, index), [lat, lon] = corner;
   const ordinary = corner[6] ? file.style === "waikiki" ? "honolulu" : "generic" : file.style;
-  const local = file.id && (ordinary !== "generic" || file.id === "ae/dubai") ? districtSign(file.id, lat, lon, sign.name) : undefined;
+  const local = file.id && (ordinary !== "generic" || file.id === "ae/dubai" || file.id === "cl/santiago") ? districtSign(file.id, lat, lon, sign.name) : undefined;
   let style = local?.style ?? ordinary;
   let size = measure(style, local?.name2 ? { ...sign, name2: local.name2 } : sign);
   // Fit long names proportionally, but don't shrink lettering below 75% of its usual height.
