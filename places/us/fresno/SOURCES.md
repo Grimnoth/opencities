@@ -41,3 +41,5 @@ Photos were references for color and shape. None is used as a texture. Looked up
 ## Courtyard
 
 - [Fresno Business Daily, November 20, 2026](https://fresnobusinessdaily.com/new-courtyard-by-marriott-hotel-opens-in-downtown-fresno-after-decades-of-planning) says the five-story hotel at 808 M Street opened that day.
+
+**Preview pictures:** `preview.jpg` and `preview-small.webp` are not photos. They are pictures of this 3D map, taken with `site/scripts/pictures.mjs`.
