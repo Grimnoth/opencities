@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { againTab, checksFor, historyFor, missed, noticeOf, placeOf, readTrains, runsFor, shapeTrains, trainOf, usual, usually } from "../src/lib/trains.ts";
+import { againTab, GROUP, checksFor, historyFor, missed, noticeOf, placeOf, readTrains, runsFor, shapeTrains, trainOf, usual, usually } from "../src/lib/trains.ts";
 
 // Runs as GitHub gives them, cut down to what the page reads.
 const A = "a".repeat(12), at = (minute) => new Date(Date.parse("2026-12-31T05:00:00Z") + minute * 60_000).toISOString();
@@ -59,10 +59,18 @@ test("only the newest word about a pull request counts, and riding again ends it
 
 test("what came into main without a train is listed by the minute, also a push without a pull request", () => {
   const merged = (number, m) => ({ number, title: `Pull ${number}`, author: "bo", at: at(m) }), commit = (oid, parent, m, messageHeadline, totalCount = 0) => ({ oid, committedDate: at(m), messageHeadline, parents: { nodes: parent ? [{ oid: parent }] : [] }, associatedPullRequests: { totalCount } });
-  const history = [commit("d", "c", 40, "Raise the tracks"), commit("side", "x", 39, "A commit of a branch"), commit("c", "b", 30, "Merge pull request #5 from a/b"), commit("b", "a", 20, "Fix a road", 1), commit("a", null, -500, "Old")];
+  const history = [commit("d", "c", 40, "Raise the tracks"), commit("side", "x", 39, "A commit of a branch"), commit("c", "b", 30, "Merge pull request #5 from a/b"), commit("b", "a", 20, "Fix a road", 1), commit("a", null, -2000, "Old")];
   const t = shapeTrains([went("t", [3], 0)], [car(3, at(12))], [merged(5, 30), merged(6, 30), merged(3, 12), merged(2, -90)], history, at(60));
   assert.deepEqual(t.hand.map((h) => [h.pulls, h.pushed.map((p) => p.title)]), [[[], ["Raise the tracks"]], [[5, 6], []]]);
   assert.deepEqual(Object.keys(t.pulls), ["3", "5", "6"]);
+});
+
+test("what somebody merged by hand stays for a day, also when eight trains have come since", () => {
+  const merged = (number, m, how) => ({ number, title: `Pull ${number}`, author: "bo", at: at(m), how }), all = Array.from({ length: 9 }, (_, i) => i + 1), end = 9 * 15;
+  const t = shapeTrains(all.map((n) => went(`t${n}`, [n], n * 15)), all.map((n) => car(n, at(n * 15 + 12))), [...all.map((n) => merged(n, n * 15 + 12, "go")), merged(20, 5, "hand"), merged(21, 4, "go"), merged(22, 3, "itself"), merged(23, end - 25 * 60, "hand")], [], at(end));
+  assert.equal(t.recent.length, 8);
+  assert.deepEqual(t.hand.map((h) => h.pulls), [[20]], "the others rode on trains that are no longer read, or came earlier");
+  assert.equal(t.pulls[20].title, "Pull 20");
 });
 
 test("where an approved one stands: riding, next, or stuck and why", () => {
@@ -84,6 +92,11 @@ test("where an approved one stands: riding, next, or stuck and why", () => {
   assert.equal(againTab(item, t({ 1: changed }), at(20)), item, "not before the page knows that newer main, or approving again would count for nothing");
   assert.equal(againTab(item, t(), at(25)), item);
   assert.equal(againTab(item, null, at(25)), item);
+  const slow = { ...item, tab: "person", ask: { k: "slow" } };
+  assert.equal(againTab(slow, t({}, [{ cars: [1] }]), at(25)).tab, "auto", "one that rides needs nobody, however long ago it was approved");
+  assert.equal(againTab(slow, t({ 1: word("the train is full", true) }), at(25)).tab, "auto", "nor does one that a train said comes later");
+  assert.equal(againTab(slow, t(), at(25)).tab, "person", "one that no train mentions asks again");
+  for (const why of ["it goes in a train of its own group, because one of them failed", "a train that failed is tried again in parts first"]) assert.ok(GROUP.test(why));
 });
 
 test("a finished train says why one stayed behind only when it wrote that down", () => {

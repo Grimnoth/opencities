@@ -129,6 +129,10 @@
   "relief": 313,
   "built": "2026-12-26",
   "added": "2026-12-26",
+  "famousTrees": [
+    {"species": "Washingtonia robusta", "streets": ["North Highland Avenue", "South Highland Avenue"], "between": [[34.0837, -118.3386], [34.0622, -118.3386]], "rows": "middle", "apart": 10, "tall": 24, "source": "https://hphae1.wildapricot.org/Highland-Median", "checked": "2026-12-30"},
+    {"species": "Phoenix canariensis", "streets": ["North Windsor Boulevard", "South Windsor Boulevard"], "rows": true, "apart": 14, "tall": 14, "source": "https://losangelesexplorersguild.com/2022/03/02/palm-trees-of-los-angeles/", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

@@ -75,14 +75,16 @@ export function trainOf(r: Read, cars: Map<number, Car>): Train | null {
 
 /** How many finished trains are shown. */
 const RECENT = 8;
-/** What happened to main without a train, by the minute, from the merges and from what was pushed straight to it. */
-function handOf(since: string, trains: Train[], merged: Merged[], history: Commit[], places: Listed[]): Trains["hand"] {
+/** What came by hand is shown for a day, because eight trains can be over within an hour. */
+const DAY = 24 * 3_600_000;
+/** What happened to main without a train, by the minute, from the merges and from what was pushed straight to it. Of the trains before `since` nobody knows here who rode on them, so then only what nobody had cleared for a train counts. */
+function handOf(since: string, day: string, trains: Train[], merged: Merged[], history: Commit[], places: Listed[]): Trains["hand"] {
   const rode = new Set(trains.flatMap((t) => t.landed)), minutes = new Map<string, Trains["hand"][number]>(), at = (time: string) => { const key = new Date(time).toISOString().slice(0, 16); return minutes.get(key) ?? minutes.set(key, { at: `${key}:00Z`, pulls: [], pushed: [] }).get(key)!; };
-  for (const m of merged) if (m.at >= since && !rode.has(m.number)) at(m.at).pulls.push(m.number);
+  for (const m of merged) if (m.at >= day && (m.at >= since ? !rode.has(m.number) : m.how === "hand")) at(m.at).pulls.push(m.number);
   // Only the first parents were ever main itself. The others came in with a merge.
   const known = new Map(history.map((c) => [c.oid, c]));
-  for (let c = history[0] as Commit | undefined; c; c = known.get(c.parents.nodes[0]?.oid)) if (Date.parse(c.committedDate) >= Date.parse(since) && !c.associatedPullRequests?.totalCount && !/^Merge pull request #/.test(c.messageHeadline)) at(c.committedDate).pushed.push({ title: titled(c.messageHeadline, [], places), sha: c.oid });
-  return [...minutes.values()].sort((a, b) => b.at.localeCompare(a.at));
+  for (let c = history[0] as Commit | undefined; c; c = known.get(c.parents.nodes[0]?.oid)) if (Date.parse(c.committedDate) >= Date.parse(day) && !c.associatedPullRequests?.totalCount && !/^Merge pull request #/.test(c.messageHeadline)) at(c.committedDate).pushed.push({ title: titled(c.messageHeadline, [], places), sha: c.oid });
+  return [...minutes.values()].sort((a, b) => b.at.localeCompare(a.at)).slice(0, RECENT);
 }
 /** Everything the page shows, from GitHub's answers. */
 export function shapeTrains(reads: Read[], cars: Car[], merged: Merged[], history: Commit[], at: string, places: Listed[] = []): Trains {
@@ -99,7 +101,7 @@ export function shapeTrains(reads: Read[], cars: Car[], merged: Merged[], histor
   for (const t of trains) for (const n of t.cars) if (words[n] && words[n].said < t.from) delete words[n];
   const pulls: Trains["pulls"] = Object.fromEntries(merged.map((m) => [m.number, { title: m.title, author: m.author }]));
   for (const c of cars) { const paths = (c.files?.nodes ?? []).map((f) => f.path), ids = [...new Set(paths.flatMap((p) => /^places\/([a-z]{2}\/[a-z0-9-]+)\//.exec(p)?.[1] ?? []))]; pulls[c.number] = { title: titled(c.title, ids, places, (c.files?.totalCount ?? 0) <= paths.length), author: c.author?.login ?? null }; }
-  const oldest = recent.at(-1)?.from ?? now.at(-1)?.from ?? at, hand = handOf(oldest, trains, merged, history, places), shown = new Set([...now, ...recent].flatMap((t) => t.cars).concat(hand.flatMap((h) => h.pulls)));
+  const oldest = recent.at(-1)?.from ?? now.at(-1)?.from ?? at, hand = handOf(oldest, new Date(Date.parse(at) - DAY).toISOString(), trains, merged, history, places), shown = new Set([...now, ...recent].flatMap((t) => t.cars).concat(hand.flatMap((h) => h.pulls)));
   return { at, now, recent, lanes: reads.some((r) => FILES[r.file]), words, pulls: Object.fromEntries(Object.entries(pulls).filter(([n]) => shown.has(+n))), hand, says: [...says].map(([lane, s]) => ({ lane, note: s.note })) };
 }
 
@@ -160,8 +162,12 @@ export function placeOf(p: Pick<QueuePull, "number" | "state" | "why" | "reach" 
 /** One whose approval no longer counts, because main has changed one of its files, asks a person again at once. A new approval answers that, and says that its reader saw main as the page has it. So it asks only once the page's own list, read at `listed`, is newer than what the train said: with an older main the new approval would count for nothing. */
 export function againTab<I extends Item>(i: I, trains: Trains | null, listed: string): I {
   const place = i.state === "train" ? placeOf(i, trains) : null;
+  // One that rides now, or that a train said comes later, needs nobody, however long ago it was approved.
+  if (i.tab === "person" && i.ask?.k === "slow" && (place?.part === "rides" || (place?.part === "next" && place.word?.later))) return { ...i, tab: "auto", ask: null };
   return place?.part === "again" && listed >= place.word!.said ? { ...i, tab: "person", section: "again", ask: { k: "changed", file: place.file! } } : i;
 }
+/** What trains say about every one that they had no turn for, also those that were in no failed train. So the page says it only for one that was. */
+export const GROUP = /^(?:it goes in a train of its own group, because one of them failed|a train that failed is tried again in parts first)$/;
 export const CLASH = /^it doesn't join main and the others cleanly$/;
 /** What a finished train says about one of its own that didn't land, or null. */
 export const missed = (t: Train, n: number) => t.out.find((s) => s.number === n)?.why ?? t.later.find((s) => s.number === n)?.why ?? null;

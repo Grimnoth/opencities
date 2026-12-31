@@ -1,0 +1,20 @@
+{
+  "id": "w420931965",
+  "name": "Ginásio do Pacaembu",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/420931965",
+    "https://pacaembu.com.br/site/pagina/index/ref/centro-esportivo",
+    "https://prefeitura.sp.gov.br/web/esportes/w/estadio_pacaembu/161958"
+  ],
+  "notes": "Mapped gable and height. Side wings, entrances and colors are estimates.",
+  "sections": [
+    {"outline":[[-23.5498787,-46.6654654],[-23.5504895,-46.6654563],[-23.5504833,-46.6649566],[-23.5498725,-46.6649657]],"top":14,"wall":"#dec7a9","roofColor":"#f0eeea","windows":"none","roof":"gable","roofHeight":5.5},
+    {"outline":[[-23.5500632,-46.6654872],[-23.5503327,-46.6654832],[-23.5503322,-46.665444],[-23.5500627,-46.665448]],"top":7.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"bands"},
+    {"outline":[[-23.5498677,-46.665299],[-23.5498856,-46.6652987],[-23.5498835,-46.6651321],[-23.5498656,-46.6651324]],"top":8,"wall":"#d5b389","roofColor":"#d5b389","windows":"none"},
+    {"outline":[[-23.5498525,-46.6653041],[-23.5498794,-46.6653037],[-23.5498772,-46.6651273],[-23.5498502,-46.6651277]],"top":5.1,"wall":"#edece2","roofColor":"#edece2","windows":"none","base":4.7},
+    {"outline":[[-23.5500568,-46.6649776],[-23.5503263,-46.6649736],[-23.5503258,-46.6649344],[-23.5500563,-46.6649384]],"top":7.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"bands"},
+    {"outline":[[-23.5504785,-46.6652899],[-23.5504964,-46.6652896],[-23.5504943,-46.665123],[-23.5504764,-46.6651233]],"top":8,"wall":"#d5b389","roofColor":"#d5b389","windows":"none"},
+    {"outline":[[-23.5504848,-46.6652947],[-23.5505118,-46.6652943],[-23.5505095,-46.6651179],[-23.5504826,-46.6651183]],"top":5.1,"wall":"#edece2","roofColor":"#edece2","windows":"none","base":4.7}
+  ]
+}

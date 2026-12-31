@@ -1,0 +1,127 @@
+{
+  "id": "cn/chongqing",
+  "name": "Chongqing",
+  "region": "Chongqing",
+  "country": "China",
+  "names": {
+    "zh": {
+      "name": "重庆市",
+      "region": "重庆市"
+    },
+    "fr": {
+      "name": "Chongqing",
+      "region": "Chongqing"
+    },
+    "ja": {
+      "name": "重慶市",
+      "region": "重慶市"
+    },
+    "de": {
+      "name": "Chongqing",
+      "region": "Chongqing"
+    },
+    "it": {
+      "name": "Chongqing",
+      "region": "Chongqing"
+    },
+    "ko": {
+      "name": "충칭시",
+      "region": "충칭시"
+    },
+    "hi": {
+      "name": "चॊंग्किंग",
+      "region": "चॊंग्किंग"
+    },
+    "pl": {
+      "name": "Chongqing",
+      "region": "Chongqing"
+    },
+    "ru": {
+      "name": "Чунцин",
+      "region": "Чунцин"
+    },
+    "he": {
+      "name": "צ'ונגצ'ינג",
+      "region": "צ'ונגצ'ינג"
+    },
+    "fi": {
+      "name": "Chongqing",
+      "region": "Chongqing"
+    },
+    "ar": {
+      "name": "تشونغتشينغ",
+      "region": "تشونغتشينغ"
+    },
+    "vi": {
+      "name": "Trùng Khánh",
+      "region": "Trùng Khánh"
+    },
+    "ne": {
+      "name": "चोङकिङ"
+    },
+    "th": {
+      "name": "ฉงชิ่ง",
+      "region": "ฉงชิ่ง"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.56567,
+    106.54792
+  ],
+  "reach": 6000,
+  "population": 10343462,
+  "populationSource": "https://www.openstreetmap.org/node/734098547",
+  "qualifies": "Chongqing has about 10,343,462 people.",
+  "osm": "node/734098547",
+  "wikidata": "Q11725",
+  "style": "city",
+  "maintainers": [
+    "AttackOnMorty"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5387,
+    "drawn": 5387,
+    "recorded": 70,
+    "floors": 889,
+    "guessed": 4428,
+    "sections": 88,
+    "bridges": 2209,
+    "trees": 49744,
+    "mappedTrees": 76
+  },
+  "relief": 353,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.56507,
+      106.57534
+    ],
+    "facing": 200,
+    "distance": 1400,
+    "rise": 0.28
+  },
+  "landmarks": [
+    {"id":"w939578294","name":"Hongya Cave","wikidata":"Q32171478","names":{"zh":"洪崖洞","es":"Cueva Hongya","fr":"Grotte Hongya","id":"Gua Hongya","th":"หงหยาต้ง"}},
+    {"id":"w589752618","name":"People's Liberation Monument","wikidata":"Q6683399","names":{"zh":"抗战胜利纪功碑暨人民解放纪念碑","fr":"Monument de la libération de Chongqing","ja":"抗戦勝利紀功碑暨人民解放記念碑"}},
+    {"id":"w481835399","name":"Liziba Station","wikidata":"Q11095941","names":{"zh":"李子坝站","es":"Liziba","fr":"Liziba","ja":"李子壩駅","de":"Station Liziba","ko":"리쯔바 역","ru":"Лизиба","id":"Stasiun Liziba","vi":"Ga Lý Tử Bá","th":"สถานีหลีจื่อป้า"}},
+    {"id":"w486221629","name":"Chongqing Grand Theatre","wikidata":"Q5104654","names":{"zh":"重庆大剧院","es":"Gran Teatro de Chongqing","ja":"重慶大劇院","de":"Chongqing Grand Theater"}},
+    {"id":"w1307164454","name":"Raffles City Chongqing","wikidata":"Q55908607","names":{"zh":"重庆来福士广场","es":"Raffles City Chongqing","fr":"Raffles City Chongqing","ja":"重慶来福士広場","de":"Raffles City Chongqing","pt":"Raffles City Chongqing","ko":"래플스 시티 충칭","ru":"Раффлз-Сити","he":"ראפלס סיטי צ'ונגצ'ינג"}}
+  ]
+}

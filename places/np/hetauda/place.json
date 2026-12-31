@@ -1,0 +1,126 @@
+{
+  "id": "np/hetauda",
+  "name": "Hetauda",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "黑道达",
+      "region": "巴格马蒂省"
+    },
+    "fr": {
+      "name": "Hetauda",
+      "region": "Bagmati"
+    },
+    "ja": {
+      "name": "ヘトウラ",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "हेटौडा",
+      "region": "बागमती प्रदेश"
+    },
+    "pl": {
+      "name": "Hetauda"
+    },
+    "ru": {
+      "name": "Хетауде",
+      "region": "Багмати-Прадеш"
+    },
+    "ar": {
+      "name": "هيتودا"
+    },
+    "ne": {
+      "name": "हेटौँडा",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.42959,
+    85.03266
+  ],
+  "reach": 5300,
+  "population": 84671,
+  "populationSource": "https://www.wikidata.org/wiki/Q11285",
+  "qualifies": "Hetauda has about 84,671 people.",
+  "osm": "node/296306218",
+  "wikidata": "Q11285",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 27661,
+    "drawn": 26000,
+    "recorded": 3,
+    "floors": 18,
+    "guessed": 25979,
+    "sections": 5,
+    "bridges": 8,
+    "trees": 44410,
+    "mappedTrees": 8
+  },
+  "relief": 568,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w305149386",
+    "w342645990",
+    "w345358998",
+    "w387946172",
+    "w389634305",
+    "w953284660",
+    "w1135737678",
+    "w1370284537",
+    "w1536712641",
+    "w1536712642",
+    "w386577645"
+  ],
+  "view": {
+    "at": [
+      27.42959,
+      85.03266
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w1377036168",
+      "name": "Siddhasthali Rural Community Hospital"
+    },
+    {
+      "id": "w302373268",
+      "name": "Ward 11 Police Office"
+    },
+    {
+      "id": "w698031327",
+      "name": "Narayani College"
+    },
+    {
+      "id": "w948027082",
+      "name": "Hetauda Party Palace"
+    },
+    {
+      "id": "w342659061",
+      "name": "Bal Jagriti English Secondary School"
+    }
+  ]
+}

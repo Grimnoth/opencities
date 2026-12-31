@@ -1,0 +1,241 @@
+{
+  "id": "ca/halifax",
+  "name": "Halifax",
+  "region": "Nova Scotia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "哈利法克斯",
+      "region": "新斯科舍省"
+    },
+    "es": {
+      "name": "Halifax",
+      "region": "Nueva Escocia"
+    },
+    "fr": {
+      "name": "Halifax",
+      "region": "Nouvelle-Écosse"
+    },
+    "ja": {
+      "name": "ハリファックス",
+      "region": "ノバスコシア州"
+    },
+    "de": {
+      "name": "Halifax",
+      "region": "Neuschottland"
+    },
+    "pt": {
+      "name": "Halifax",
+      "region": "Nova Escócia"
+    },
+    "it": {
+      "name": "Halifax",
+      "region": "Nuova Scozia"
+    },
+    "ko": {
+      "name": "핼리팩스",
+      "region": "노바스코샤주"
+    },
+    "hi": {
+      "name": "हालीफैक्स",
+      "region": "नोवा स्कॉटिया"
+    },
+    "pl": {
+      "name": "Halifax",
+      "region": "Nowa Szkocja"
+    },
+    "ru": {
+      "name": "Галифакс",
+      "region": "Новая Шотландия"
+    },
+    "he": {
+      "name": "הליפקס",
+      "region": "נובה סקוטיה"
+    },
+    "fi": {
+      "name": "Halifax",
+      "region": "Nova Scotia"
+    },
+    "ar": {
+      "name": "هاليفاكس",
+      "region": "نوفا سكوشا"
+    },
+    "id": {
+      "name": "Halifax",
+      "region": "Nova Scotia"
+    },
+    "tr": {
+      "name": "Halifax",
+      "region": "Yeni İskoçya"
+    },
+    "vi": {
+      "name": "Halifax",
+      "region": "Nova Scotia"
+    },
+    "ne": {
+      "name": "Halifax",
+      "region": "Nova Scotia"
+    },
+    "th": {
+      "name": "แฮลิแฟกซ์",
+      "region": "รัฐโนวาสโกเชีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    44.65,
+    -63.585
+  ],
+  "reach": 5000,
+  "population": 403131,
+  "populationSource": "https://www.openstreetmap.org/relation/9092218",
+  "qualifies": "The regional municipality of Halifax, which is much larger than this map, has about 403,131 people.",
+  "osm": "relation/9092218",
+  "wikidata": "Q3246744",
+  "style": "halifax",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 39194,
+    "drawn": 39395,
+    "recorded": 38735,
+    "floors": 28,
+    "guessed": 632,
+    "sections": 14578,
+    "bridges": 398,
+    "trees": 56045,
+    "mappedTrees": 56045
+  },
+  "relief": 93,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      44.6474,
+      -63.5795
+    ],
+    "facing": 75,
+    "distance": 620,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      44.64815,
+      -63.5749
+    ],
+    "facing": 335
+  },
+  "landmarks": [
+    {
+      "id": "r1241665",
+      "name": "Halifax Citadel",
+      "wikidata": "Q321867",
+      "names": {
+        "zh": "城堡山",
+        "fr": "Citadelle d'Halifax",
+        "ja": "シタデル・ヒル",
+        "de": "Halifax Citadel",
+        "pt": "Citadel Hill"
+      }
+    },
+    {
+      "id": "w553592157",
+      "name": "St. Mary's Cathedral Basilica",
+      "wikidata": "Q908976",
+      "names": {
+        "zh": "圣母圣殿主教座堂",
+        "es": "Catedral Basílica de Santa María",
+        "fr": "Basilique-cathédrale Sainte-Marie de Halifax",
+        "de": "St. Mary’s Basilica",
+        "it": "Basilica cattedrale di Sainte-Marie de Halifax",
+        "ru": "Собор Пресвятой Девы Марии",
+        "id": "Katedral Halifax"
+      }
+    },
+    {
+      "id": "w553574574",
+      "name": "Province House",
+      "wikidata": "Q3408310",
+      "names": {
+        "zh": "议会大楼",
+        "es": "Province House",
+        "fr": "Province House",
+        "id": "Province House"
+      }
+    },
+    {
+      "id": "w71444162",
+      "name": "Georges Island",
+      "wikidata": "Q3559232",
+      "names": {
+        "zh": "乔治岛",
+        "fr": "Île Georges",
+        "ja": "ジョージ島",
+        "de": "Georges Island",
+        "it": "Isola di Giorgio",
+        "tr": "Georges Adası"
+      }
+    },
+    {
+      "id": "w284932364",
+      "name": "Prince of Wales Tower",
+      "wikidata": "Q7244404",
+      "names": {
+        "zh": "威尔士王子塔",
+        "fr": "Tour Prince-de-Galles",
+        "de": "Prince of Wales Tower",
+        "pl": "Prince of Wales Tower"
+      }
+    }
+  ],
+  "private": [
+    "w138666156",
+    "w138666158",
+    "w138666159",
+    "w447011661",
+    "w450470430",
+    "w460121382",
+    "w461176595",
+    "w461376226",
+    "w461566241",
+    "w461571562",
+    "w463106170",
+    "w463454730",
+    "w463558472",
+    "w467504464",
+    "w509278553",
+    "w524951496",
+    "w590300662"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, bridges, and heights and shapes of roofs"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

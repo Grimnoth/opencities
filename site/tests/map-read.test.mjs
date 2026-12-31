@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { mapRead, mayAddPlace, withMap } from "../scripts/map-read.mjs";
+import { inTurn, mapRead, mayAddPlace, withMap } from "../scripts/map-read.mjs";
 
 const ADDS = [{ filename: "places/us/boise/place.json", status: "added" }], ANSWER = { verdict: "pass", summary: "Fine", findings: [{ file: "a", problem: "b", change: "c" }] };
 const fault = (severity, i = 0) => ({ kind: "landmark", severity, id: `w${i}`, name: `Tower ${i}`, at: [43.6, -116.2], text: "is wholly under the ground" });
@@ -42,4 +42,11 @@ test("a check that breaks leaves the look to a person and never stops anybody", 
 test("the job installs the same three as the project, which the map's ground needs", () => {
   const { version } = JSON.parse(readFileSync(new URL("../../package-lock.json", import.meta.url), "utf8")).packages["node_modules/three"];
   assert.ok(readFileSync(new URL("../../.github/workflows/claude-review.yml", import.meta.url), "utf8").includes(` three@${version} `));
+});
+
+test("maps are looked at one after the other, and one that fails doesn't stop the next", async () => {
+  let now = 0, most = 0;
+  const look = inTurn(async (n) => { most = Math.max(most, ++now); await new Promise((r) => setTimeout(r, 2)); now--; if (n === 2) throw new Error("no"); return n; });
+  assert.deepEqual((await Promise.allSettled([1, 2, 3].map((n) => look(n)))).map((r) => r.value ?? r.reason.message), [1, "no", 3]);
+  assert.equal(most, 1);
 });

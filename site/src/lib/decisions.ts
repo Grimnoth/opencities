@@ -1,6 +1,6 @@
 import { REPO } from "./brand.ts";
 import type { No } from "./decide.ts";
-import { REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
+import { isGone, REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
 
 // The cards of the review queue at /dev/approvals-queue: what a person decides about each open pull request.
 // A card comes from one marked comment that a maintainer's agent posts on the pull request (docs/decision-cards.md), or, without one, from GitHub's own data.
@@ -265,8 +265,8 @@ export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): 
 }
 /** The pull requests as they stand this minute, so that the question before a choice names the right ones. Without an answer, as the page has them. */
 export async function itemsNow(b: Review | null, get: typeof fetch = fetch): Promise<Item[]> {
-  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), pulls = b && said && said.at > b.queue.at ? said.pulls : {};
-  return (b?.items ?? []).filter((i) => !pulls[i.number]?.landing && !pulls[i.number]?.closed).map((i) => refreshed(i, pulls[i.number]));
+  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), now = b && said && said.at > b.queue.at ? said : null;
+  return (b?.items ?? []).filter((i) => !isGone(now, i.number, b!.queue.at)).map((i) => refreshed(i, now?.pulls[i.number]));
 }
 
 /** A reader's choice and note for one pull request, kept in their browser for the commit and the exact card they saw. `head` was the newest commit then, which can be newer than the card's, `read` is when that page was read from GitHub, and `main` its newest commit of main. */
@@ -280,9 +280,13 @@ export const cardKeyOf = (i: Item) => (i.card ? `${i.card.url}@${i.card.at}` : "
 /** Whether a kept choice still answers this card, and nothing was pushed since. */
 export const answers = (c: Choice | undefined, i: Item): c is Choice => !!c && c.sha === shaOf(i) && c.card === cardKeyOf(i) && (!c.head || c.head === i.head);
 export const optionsOf = (i: Item): string[] => i.card?.options ?? [...PLAIN];
+/** The commit that somebody approved here before the author pushed again, or null. */
+export const approvedBefore = (c: Choice | undefined, i: Pick<Item, "head">): string | null => (c && /^go(?=:|$)/i.test(c.choice) && c.head && SHA.test(c.head) && c.head !== i.head ? c.head : null);
 /** At most `most` characters. What is too long ends at a word. */
 const cutAt = (s: string, most: number) => (s.length <= most ? s : `${s.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
 const firstOf = (text: string, most: number) => cutAt(text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim(), most);
+/** The same words without the sentences about what Claude couldn't open or run. They help nobody to decide, and "More" still has them. */
+const found = (text: string) => text.split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter((s) => !/^I (?:could|can|did|have)(?:not| not|n['’]t)\b/.test(s)).join(" ");
 /** What the front of a card says when somebody has to answer something first. `asks` is empty when Claude isn't sure but its card has no question, and then `fact` says what it is about. */
 export type Front = { asks: string; /** How many questions there are. */ of: number; fact: string };
 /**
@@ -292,7 +296,7 @@ export type Front = { asks: string; /** How many questions there are. */ of: num
 export function frontOf(i: Pick<Item, "card" | "claude">): Front | null {
   const c = i.card, asks = c?.questions[0] ?? "";
   if (!c || !(asks || (c.claude && i.claude === "unsure"))) return null;
-  const fact = c.fact || firstOf(c.risk, 200);
+  const fact = c.fact || (c.risk && firstOf(found(c.risk) || c.glance || c.summary, 200));
   return asks || fact ? { asks, of: c.questions.length, fact } : null;
 }
 /**
@@ -303,6 +307,8 @@ export function backOf(i: Pick<Item, "card">): { note: string; short: string } |
   const c = i.card, note = c?.draft ?? "", said = (c?.recommendation ?? "").toLowerCase(), [first, ...rest] = note.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
   return said === "not yet" ? { note, short: rest.length && !first.includes("?") ? `… ${rest.join(" ")}` : note } : null;
 }
+/** The map ids in what a card says, such as w123456, and the words between them, in order. An id inside a path isn't one. */
+export const idsIn = (text: string) => text.split(/(?<![\w/.-])([wrn]\d{5,12})(?![\w/-]|\.\w)/).map((words, n) => ({ words, id: n % 2 === 1 }));
 /**
  * One line that says what it changes or what is in question, for a row or a swipe. A question always comes before a summary, so that nobody says Go past one.
  * What is too long ends at a word.

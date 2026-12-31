@@ -252,3 +252,31 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Birds and squirrels
+
+The birds and squirrels that people meet while roaming use these:
+
+- **The birds' shape** in `bird-mesh.ts` is the bird of [3D Bird Reconstruction](https://github.com/marcbadger/avian-mesh) (Badger, Wang, Modh, Perkes, Kolotouros, Pfrommer, Schmidt and Daniilidis, ECCV 2020), made lighter and stretched into other kinds. Copyright (c) 2020 Marc Badger and Yufu Wang, under the MIT license below.
+- **Their sizes** in `bird-sizes.json` are averages from [AVONET](https://doi.org/10.6084/m9.figshare.16586228) (Tobias et al. 2022, *Ecology Letters* 25, 581 to 597), from its table `AVONET1_BirdLife`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed to meters. Their colors are our own estimates.
+- **Which of them live in each place** in `wildlife-places.json` comes from counts of sightings between 2016 and 2026 in [GBIF](https://www.gbif.org/occurrence/search), read on 2026-12-30. We used only records under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [docs/wildlife-datasets.md](docs/wildlife-datasets.md) lists all 1,044 datasets by publisher and DOI, with their licenses, as counted on 2026-12-31. These five hold almost 98% of the 65 million records: [eBird Observation Dataset](https://doi.org/10.15468/aomfnb) (Cornell Lab of Ornithology, CC BY 4.0), [Artportalen](https://doi.org/10.15468/kllkyl) (SLU Artdatabanken, CC0), [Birda](https://doi.org/10.15468/6kud7x) (Birda, CC BY 4.0), [iNaturalist Research-grade Observations](https://doi.org/10.15468/ab3s5x) (iNaturalist.org, CC0 and CC BY 4.0) and [NABU|naturgucker](https://doi.org/10.15468/uc1apo) (naturgucker.de, CC BY 4.0). Thank you to everybody who recorded them. We changed the records into counts of each species per place, and copy none of them. How often a kind turns up is our estimate from those counts. A place with too few records has the birds of the nearest place that has enough, within 100 km.
+- **The way squirrels are sewn from sheets and move** is adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/tree/39b530f), revision `39b530f`. Copyright (c) 2026 dannomayernotabot, under the MIT license below.
+- **How a flock keeps together** follows Craig Reynolds, [Flocks, Herds, and Schools](https://www.red3d.com/cwr/boids/), 1987. The code is ours.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

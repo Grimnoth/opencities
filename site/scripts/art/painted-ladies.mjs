@@ -4,12 +4,11 @@
 // Plans, roofs, gables and stairs: the 2023 laser scan of the US Geological Survey (CA_SanFrancisco_1_B23), about 100 points to a square meter. Outlines and map ids: OpenStreetMap.
 // Fronts and colors: openly licensed photos on Wikimedia Commons, named in places/us/san-francisco/SOURCES.md.
 // A plan counts meters from `AT`: u runs back from the street and v north along it. Heights are meters above the sea, as in the scan.
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
 import { inside, project } from "../../../packages/opencities/src/builder/geo.mjs";
-import { around, box, landmark, london, moved, side } from "./london-kit.mjs";
+import { around, box, landmark, moved, side } from "./london-kit.mjs";
+import { GLASS, orient, ramp, simplest, tools } from "./victorian-kit.mjs";
 
 const { PI, cos, sin, max, min, abs, round, hypot } = Math;
 const AT = [37.7762, -122.4328], TURN = 9, places = new URL("../../../places/us/san-francisco/", import.meta.url), json = (f) => JSON.parse(readFileSync(new URL(f, places), "utf8"));
@@ -18,7 +17,6 @@ const LIFT = 0.25, ground = () => groundFrom(json("scene.json").hills)(project(j
 
 // ---------- Colors ----------
 const WHITE = "paint #d9d7cc", CREAM = "paint #ddd0ae", GRAY = "slate #59565a", RUST = "slate #75534a", STEP = "concrete #b5aea0", DARK = "paint #2d3038", GOLD = "paint #c39a45", BRICK = "brick #7c4638", FLUE = "metal #6a6d70", RED = "paint #983228";
-const GLASS = "glass #38424a";
 
 /** The six houses from south to north. `v` holds their sides, `base` the foot of the gable, `street` the sidewalk in front, and `ridge` the ridges of the front and back roofs as [v, height]. */
 const HOUSES = [
@@ -31,35 +29,6 @@ const HOUSES = [
 ];
 /** The street side of every house: the gable and balcony stand at FRONT, the wall behind the balcony at WALL and the front door at DOOR. The slot between two houses ends at SLOT, and the back wall is at BACK. */
 const FRONT = -2.4, WALL = -1.35, DOOR = -0.5, SLOT = 3.8, BACK = 13.45, STAIRS = -5.7;
-
-const tools = (d) => {
-  const { k } = d, t = {
-    /** Boards on a wall, around its openings. */
-    boards: (m, f, a, b, y0, y1, holes = [], from = 0) => { k.wall(m, f, a, b, y0, y1, from, holes); d.courses(m, f, a, b, y0, y1, { pitch: 0.21, out: 0.022, joint: 0.012, from, holes: holes.map((h) => ({ ...h, u0: h.u0 - 0.1, u1: h.u1 + 0.1, y1: h.y1 + 0.1 })) }); },
-    window: (f, c, w, y0, y1, sash, more = {}) => d.hole(f, c, w, y0, y1, { deep: 0.12, fill: (g) => d.sash(g, 1, 2, { bar: 0.07, edge: 0.08, m: sash, glass: GLASS }), ...more }),
-    /** A wooden frame with a small cap and a sill. */
-    frame: (f, h, m, w = 0.11, from = 0) => { for (const [a, b] of [[h.u0 - w, h.u0], [h.u1, h.u1 + w]]) k.block(m, f, a, b, h.y0, h.y1, from, from + 0.06); k.block(m, f, h.u0 - w - 0.04, h.u1 + w + 0.04, h.y1, h.y1 + 0.13, from, from + 0.1); k.block(m, f, h.u0 - w - 0.04, h.u1 + w + 0.04, h.y0 - 0.1, h.y0, from, from + 0.11); },
-    /** A bar in the plane of a front, between two spots. */
-    beam: (m, f, [a, y], [b, z], w, d0, d1) => { const l = hypot(b - a, z - y), n = [-(z - y) / l * w / 2, (b - a) / l * w / 2], q = [[a - n[0], y - n[1]], [b - n[0], z - n[1]], [b + n[0], z + n[1]], [a + n[0], y + n[1]]]; k.slab(m, f, q, d0, d1); },
-    /** Crossing bars with open squares between them. */
-    fret: (m, f, a, b, y0, y1, step, d0, d1, w = 0.045) => { const n = max(1, round((b - a) / step)), r = max(1, round((y1 - y0) / step)); for (let i = 0; i <= n; i++) { const u = min(b - w, max(a, a + ((b - a) * i) / n - w / 2)); k.block(m, f, u, u + w, y0, y1, d0, d1); } for (let i = 0; i <= r; i++) { const y = min(y1 - w, max(y0, y0 + ((y1 - y0) * i) / r - w / 2)); k.block(m, f, a, b, y, y + w, d0, d1); } },
-    /** The quarter of a fan that fills a corner under a ledge. `way` is 1 when it grows to the right. */
-    fan: (m, inner, f, u, y, r, way, d0, d1) => { const arc = Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * (PI / 2); return [u + way * r * (1 - sin(a)), y - r * (1 - cos(a))]; }), p = [[u, y], ...arc.reverse()]; k.slab(m, f, way > 0 ? orient(p) : orient(p), d0, d1); k.slab(inner, f, orient(p.map(([a, b]) => [u + (a - u) * 0.72 + way * 0.03, y + (b - y) * 0.72 - 0.03])), d1 - 0.005, d1 + 0.012); },
-    finial: (m, [u, v], y, h) => k.turned(m, u, v, [[0.06, 0], [0.06, 0.2], [0.11, 0.24], [0.05, 0.34], [0.05, 0.5], [0.12, 0.66], [0.12, 0.85], [0.02, 1]].map(([r, z]) => [r, y + z * h]), 8),
-    /** An arch cut out of a flat board. */
-    arch: (m, f, a, b, y0, y1, d0, d1) => { const c = (a + b) / 2, r = (b - a) / 2 - 0.02, n = 14, at = (i) => { const w = PI * (i / n); return [c - r * cos(w), y0 + r * sin(w)]; }; for (let i = 0; i < n; i++) { const p = at(i), q = at(i + 1); k.slab(m, f, [p, q, [q[0], y1], [p[0], y1]], d0, d1); } k.block(m, f, a, a + 0.02, y0, y1, d0, d1); k.block(m, f, b - 0.02, b, y0, y1, d0, d1); },
-  };
-  return t;
-};
-const orient = (p) => (p.reduce((s, [x, y], i) => { const [a, b] = p[(i + 1) % p.length]; return s + x * b - a * y; }, 0) < 0 ? [...p].reverse() : p);
-
-/** People walk on the light version of a landmark, also up close. Made simpler, its steps became walls and holes, so there the stairs are one smooth slope from `[distance, height]` to `[distance, height]`, and on below the sidewalk, which lies a little lower than the last step in places. */
-function ramp(d, f, m, a, b, [d0, y0], [d1, y1]) {
-  const { s } = d.k, low = y1 - 2, on = 1.2; y1 -= ((y0 - y1) / (d1 - d0)) * on; d1 += on;
-  s.quad(m, f.at(a, y1, d1), f.at(b, y1, d1), f.at(b, y0, d0), f.at(a, y0, d0));
-  s.quad(m, f.at(b, low, d1), f.at(b, low, d0), f.at(b, y0, d0), f.at(b, y1, d1)); s.quad(m, f.at(a, low, d0), f.at(a, low, d1), f.at(a, y1, d1), f.at(a, y0, d0));
-  s.quad(m, f.at(a, low, d1), f.at(b, low, d1), f.at(b, y1, d1), f.at(a, y1, d1));
-}
 
 function lady(d, h) {
   const { k } = d, t = tools(d), [south, north] = h.v, W = north - south, E = h.base, G = h.street, { body, trim, accent, soft, sash } = h, FLOOR = E - 6.6, BELT = E - 3.4;
@@ -212,10 +181,7 @@ const zero = process.argv[2] === "--save" ? 0 : ground() - LIFT, row = (d) => {
   for (const [u0, u1, v0, v1, foot, top, wall, roof] of DORMERS) { d.box(wall, u0, u1, v0, v1, foot, top - 0.1); d.box(roof, u0 - 0.1, u1 + 0.1, v0 - 0.1, v1 + 0.1, top - 0.1, top); }
   for (const [u, v, w, foot, top, kind] of STACKS) if (kind === "flue") d.k.turned(FLUE, u, v, [[w / 2, foot], [w / 2, top - 0.25], [w * 0.75, top - 0.22], [w * 0.75, top], [0.02, top + 0.05]], 10); else { d.box(kind === "brick" ? BRICK : "stone #6b625c", u - w / 2, u + w / 2, v - w / 2, v + w / 2, foot, top - 0.15); d.box(FLUE, u - w / 2 - 0.06, u + w / 2 + 0.06, v - w / 2 - 0.06, v + w / 2 + 0.06, top - 0.15, top); }
 };
-const simple = london(), folder = mkdtempSync(join(tmpdir(), "ladies-")), plain = join(folder, "plain.glb");
-simple.simple = true; row(simple); simple.lower(zero); simple.turn(TURN); writeFileSync(plain, simple.save());
-await landmark(row, { id: ID, name: "Painted Ladies", at: AT, turn: TURN, zero, plain, building: main, replaces: Object.keys(IDS).filter((i) => i !== main), terrainFit: true, by: "andyszy", source: "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/painted-ladies.mjs", license: "MIT", credit: "3D drawing of the Painted Ladies, from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons", notes: NOTES });
-rmSync(folder, { recursive: true });
+await landmark(row, { id: ID, name: "Painted Ladies", at: AT, turn: TURN, zero, plain: simplest(row, { zero, turn: TURN }), building: main, replaces: Object.keys(IDS).filter((i) => i !== main), terrainFit: true, by: "andyszy", source: "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/painted-ladies.mjs", license: "MIT", credit: "3D drawings from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons", notes: NOTES });
 
 if (process.argv[2] && process.argv[2] !== "--save") {
   // The map took a few roofs here for treetops. One of these trees stood 26 meters tall in the apartment block south of the row.

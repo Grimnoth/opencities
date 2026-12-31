@@ -1,0 +1,209 @@
+{
+  "id": "nl/hoorn",
+  "name": "Hoorn",
+  "region": "North Holland",
+  "country": "Netherlands",
+  "names": {
+    "zh": {
+      "name": "Hoorn",
+      "region": "北荷兰"
+    },
+    "es": {
+      "name": "Hoorn",
+      "region": "Holanda Septentrional"
+    },
+    "fr": {
+      "name": "Horn",
+      "region": "Hollande-Septentrionale"
+    },
+    "ja": {
+      "name": "Hoorn",
+      "region": "北ホラント州"
+    },
+    "de": {
+      "name": "Hoorn",
+      "region": "Nordholland"
+    },
+    "pt": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "it": {
+      "name": "Hoorn",
+      "region": "Olanda Settentrionale"
+    },
+    "ko": {
+      "name": "Hoorn",
+      "region": "노르트홀란트"
+    },
+    "hi": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "pl": {
+      "name": "Hoorn",
+      "region": "Holandia Północna"
+    },
+    "ru": {
+      "name": "Hoorn",
+      "region": "Северная Голландия"
+    },
+    "he": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "fi": {
+      "name": "Hoorn",
+      "region": "Pohjois-Holland"
+    },
+    "ar": {
+      "name": "Hoorn",
+      "region": "شمال هولندا"
+    },
+    "id": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "tr": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "vi": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "ne": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    },
+    "th": {
+      "name": "Hoorn",
+      "region": "Noord-Holland"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.63147,
+    5.05504
+  ],
+  "reach": 5000,
+  "elevation": 0,
+  "population": 73619,
+  "populationSource": "https://www.openstreetmap.org/relation/291667",
+  "qualifies": "Hoorn has about 73,619 people.",
+  "osm": "relation/291667",
+  "wikidata": "Q9938",
+  "style": "hoorn",
+  "maintainers": [
+    "tjaadvd"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 38167,
+    "drawn": 38167,
+    "recorded": 36380,
+    "floors": 37,
+    "guessed": 1750,
+    "sections": 28113,
+    "bridges": 121,
+    "trees": 33626,
+    "mappedTrees": 33626
+  },
+  "relief": 6,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      52.642,
+      5.06
+    ],
+    "facing": 20,
+    "distance": 700,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      52.63653,
+      5.06294
+    ],
+    "facing": 13,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {
+      "id": "w274859396",
+      "name": "Hoofdtoren",
+      "wikidata": "Q2197183",
+      "names": {
+        "de": "Hoofdtoren"
+      }
+    },
+    {
+      "id": "w274347934",
+      "name": "Grote Kerk",
+      "wikidata": "Q2054097",
+      "names": {
+        "de": "Grote Kerk",
+        "hi": "ग्रोते केर्क, हूर्न"
+      }
+    },
+    {
+      "id": "w274347820",
+      "name": "Oosterpoort",
+      "wikidata": "Q2657800",
+      "names": {}
+    },
+    {
+      "id": "w271438840",
+      "name": "De Grote Molen",
+      "wikidata": "Q2721081",
+      "names": {}
+    },
+    {
+      "id": "w274859409",
+      "name": "Oosterkerk",
+      "wikidata": "Q2024858",
+      "names": {
+        "de": "Oosterkerk",
+        "hi": "ओस्टरकर्क"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "3DBAG by tudelft3d and 3DGI, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://docs.3dbag.nl/en/copyright/",
+      "used": "Heights, levels and shapes of roofs"
+    },
+    {
+      "name": "Actueel Hoogtebestand Nederland (AHN4), Rijkswaterstaat, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://www.ahn.nl/",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Beeldmateriaal Nederland, Luchtfoto 2025, 25 cm, through PDOK",
+      "license": "CC BY 4.0",
+      "url": "https://data.overheid.nl/dataset/80585-luchtfoto-beeldmateriaal-2025-25cm-rgb-open-data",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

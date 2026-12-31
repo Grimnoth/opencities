@@ -1,0 +1,111 @@
+{
+  "id": "mx/ensenada",
+  "name": "Ensenada",
+  "region": "Baja California",
+  "country": "Mexico",
+  "kind": "city",
+  "center": [
+    31.861,
+    -116.615
+  ],
+  "reach": 3400,
+  "population": 330652,
+  "populationSource": "https://www.openstreetmap.org/node/122136160",
+  "qualifies": "Ensenada has 330652 residents according to the 2020 population tag.",
+  "osm": "node/122136160",
+  "wikidata": "Q656189",
+  "style": "city",
+  "maintainers": [
+    "chekos"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1010,
+    "drawn": 26513,
+    "recorded": 5,
+    "floors": 18,
+    "guessed": 26490,
+    "sections": 6,
+    "bridges": 73,
+    "trees": 1084,
+    "mappedTrees": 236
+  },
+  "relief": 242,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      31.8584917,
+      -116.6193387
+    ],
+    "facing": 52,
+    "distance": 159,
+    "rise": 0.42,
+    "lookUp": 7
+  },
+  "landmarks": [
+    {
+      "id": "w706510983",
+      "name": "Riviera de Ensenada",
+      "facing": 25
+    },
+    {
+      "id": "w1072389353",
+      "name": "Caracol Museo de Ciencias",
+      "facing": 31
+    },
+    {
+      "id": "n122124940",
+      "name": "Asta de Ventana al Mar",
+      "facing": 254
+    },
+    {
+      "id": "w393302887",
+      "name": "Mercado Negro",
+      "facing": 40
+    },
+    {
+      "id": "w662505609",
+      "name": "Antigua Aduana Marítima",
+      "facing": 312
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Streets, buildings, land and water"
+    },
+    {
+      "name": "Mapzen Terrain Tiles via AWS",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Resampled Skadi terrain"
+    },
+    {
+      "name": "INEGI, Relieve continental, 2016",
+      "license": "Libre uso de la información",
+      "url": "https://www.inegi.org.mx/inegi/terminos.html",
+      "used": "Terrain via Mapzen"
+    },
+    {
+      "name": "Microsoft Global ML Building Footprints",
+      "license": "CDLA-Permissive-2.0",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "used": "Supplemental building outlines. License in SOURCES.md."
+    },
+    {
+      "name": "Baja California 3D",
+      "license": "MIT",
+      "url": "https://github.com/chekos/baja-california-3d/blob/efea52ec9ca7231a046d5fc42a7fad7d4e87b6e5/models/ensenada.mjs",
+      "used": "Models of Asta de Ventana al Mar, Mercado Negro and Antigua Aduana Marítima. Height estimates and colors for the two plain models."
+    },
+    {
+      "name": "OpenStreetMap contributors via Baja California 3D",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/chekos/baja-california-3d/tree/e4b6c0eab4f25e8c8608bc1c13ac9b9bcd94b3b5/sources/ensenada",
+      "used": "Footprints for the plain Riviera and Caracol models"
+    }
+  ]
+}

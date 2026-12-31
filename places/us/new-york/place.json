@@ -101,7 +101,7 @@
       "name": "NYC Office of Technology and Innovation, Building Footprints",
       "license": "No restrictions (NYC Administrative Code 23-502)",
       "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
-      "used": "Heights of buildings that the map has no height for"
+      "used": "Heights of buildings that the map has no height for, and when buildings were built"
     },
     {
       "name": "NYC Parks, Forestry Tree Points",
@@ -114,6 +114,12 @@
       "license": "No restrictions (NYC Administrative Code 23-502)",
       "url": "https://data.cityofnewyork.us/d/skyk-mpzq",
       "used": "Where street signs are brown"
+    },
+    {
+      "name": "NYC Landmarks Preservation Commission, Individual Landmark and Historic District Building Database",
+      "license": "No restrictions (NYC Administrative Code 23-502)",
+      "url": "https://data.cityofnewyork.us/d/gpmc-yuvp",
+      "used": "When listed buildings were built, and which are row houses of brownstone, brick or limestone"
     },
     {
       "name": "USDA NAIP through USGS",

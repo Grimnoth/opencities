@@ -2,8 +2,6 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { Listed } from "@/lib/brand";
 import { closest, NEAR, readSpot, rounded, type Spot } from "@/lib/near";
-import { useText } from "./text";
-import { HEAD } from "./bar";
 
 const listeners = new Set<() => void>();
 const listen = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
@@ -23,21 +21,17 @@ export function useNear(places: Listed[]) {
 }
 
 export type OnNear = (place: Listed | null, spot?: Spot) => void;
-/** Asks the browser where the visitor is, only when they press it, and finds the closest city. */
-export function NearButton({ places, onFound, className = "", short = false }: { places: Listed[]; onFound: OnNear; className?: string; /** Only the icon, where there is little room, or only on a phone. */ short?: boolean | "phone" }) {
-  const { t } = useText(), [busy, setBusy] = useState(false), here = useRef(true), found = useRef(onFound);
+/** Asks the browser where the visitor is, only when they choose it, and finds the closest city. */
+export function useAsk(places: Listed[], onFound: OnNear) {
+  const [busy, setBusy] = useState(false), here = useRef(true), found = useRef(onFound);
   found.current = onFound;
   useEffect(() => { here.current = true; return () => { here.current = false; }; }, []);
   const ask = () => {
+    if (busy) return;
     const end = (place: Listed | null, spot?: Spot) => { if (!here.current) return; setBusy(false); found.current(place, spot); };
     if (!navigator.geolocation) return end(null);
     setBusy(true);
     navigator.geolocation.getCurrentPosition(({ coords: c }) => { const spot: Spot = [c.latitude, c.longitude]; end(closest(places, spot) ?? null, spot); }, () => end(null), { timeout: 15_000, maximumAge: 3_600_000 });
   };
-  return (
-    <button type="button" onClick={ask} disabled={busy} aria-busy={busy} aria-label={t("near")} title={t("near")} className={`${HEAD} ${className}`}>
-      <svg className={busy ? "motion-safe:animate-spin" : ""} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="6.5" /><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3" /><circle cx="12" cy="12" r="1.500" fill="currentColor" /></svg>
-      <span className={short === "phone" ? "max-lg:hidden" : short ? "max-xl:hidden" : ""}>{t("near")}</span>
-    </button>
-  );
+  return { busy, ask };
 }

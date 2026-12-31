@@ -1,0 +1,262 @@
+{
+  "id": "us/south-jordan",
+  "name": "South Jordan",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "South Jordan",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "South Jordan",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "South Jordan",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "South Jordan",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "South Jordan",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "South Jordan",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "South Jordan",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "South Jordan",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "South Jordan",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.5565,
+    -111.97282
+  ],
+  "reach": 4850,
+  "population": 77487,
+  "populationSource": "https://www.openstreetmap.org/relation/198768",
+  "qualifies": "South Jordan has about 77,487 people.",
+  "osm": "relation/198768",
+  "wikidata": "Q52467",
+  "style": "south-jordan",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    970,
+    2231,
+    5093
+  ],
+  "photoSpots": {
+    "near": [
+      40.56617,
+      -111.931427
+    ],
+    "mid": [
+      40.5513,
+      -111.9865
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 46690,
+    "drawn": 44200,
+    "recorded": 3,
+    "floors": 771,
+    "guessed": 43426,
+    "sections": 334,
+    "bridges": 126,
+    "trees": 87600,
+    "mappedTrees": 6264,
+    "canopy": 17393,
+    "measured": 35311,
+    "notMeasured": 8861
+  },
+  "relief": 187,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      40.56605,
+      -111.93195
+    ],
+    "facing": 78,
+    "distance": 290,
+    "rise": 0.17
+  },
+  "walk": {
+    "at": [
+      40.56617,
+      -111.93042
+    ],
+    "facing": 270,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {
+      "id": "w202900811",
+      "name": "Jordan River Utah Temple",
+      "names": {
+        "zh": "猶他喬丹河聖殿",
+        "es": "Templo de Jordan River",
+        "fr": "Temple mormon de Jordan River",
+        "de": "Jordan-River-Utah-Tempel",
+        "pt": "Templo de Jordan River"
+      }
+    },
+    {
+      "id": "w202774759",
+      "name": "Oquirrh Mountain Utah Temple",
+      "names": {
+        "zh": "猶他奧克爾山聖殿",
+        "es": "Templo del Monte Oquirrh",
+        "fr": "Temple mormon d'Oquirrh Mountain",
+        "pt": "Templo de Oquirrh Mountain"
+      }
+    },
+    {
+      "id": "w1380975150",
+      "name": "The Ballpark at America First Square"
+    },
+    {
+      "id": "w38598627",
+      "name": "Megaplex at The District",
+      "names": {
+        "es": "Megaplex 20 at The District",
+        "fr": "Megaplex 20 at The District",
+        "de": "Megaplex 20 at The District"
+      }
+    },
+    {
+      "id": "w643043961",
+      "name": "Gale Center"
+    }
+  ],
+  "private": [
+    "w1081850208"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/jordan-river-temple.mjs",
+      "used": "Shape of Jordan River Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/jordan-river-temple-grounds.mjs",
+      "used": "Shape of Jordan River Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/oquirrh-temple.mjs",
+      "used": "Shape of Oquirrh Mountain Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/oquirrh-temple-grounds.mjs",
+      "used": "Shape of Oquirrh Mountain Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/south-jordan-ballpark.mjs",
+      "used": "Shape of The Ballpark at America First Square"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2013 laser scan"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/south-jordan/SOURCES.md",
+      "used": "Photos that the landmarks and gardens are drawn after"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/south-jordan-name-stones.mjs",
+      "used": "Shape of Jordan River Utah Temple name stone"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2013 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

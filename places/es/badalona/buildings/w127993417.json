@@ -1,0 +1,481 @@
+{
+ "id": "w127993417",
+ "name": "Monestir de Sant Jeroni de la Murtra",
+ "by": "xaviviro",
+ "facts": {
+  "height": {
+   "value": 22.5,
+   "source": "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.icgc.cat/ca/Geoinformacio-i-mapes/Dades-i-productes/Elevacions/Elevacions-territorial/LiDAR-Territorial",
+  "https://commons.wikimedia.org/wiki/Category:Monestir_de_Sant_Jeroni_de_la_Murtra"
+ ],
+ "notes": "Every wing, both towers and the galleries are measured in the laser scan. The height is that of the bell tower. Colors, windows and the wall on top of the prior's tower are estimated from openly licensed photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     41.4696493,
+     2.2205573
+    ],
+    [
+     41.4696938,
+     2.2206614
+    ],
+    [
+     41.4700528,
+     2.2203882
+    ],
+    [
+     41.4700083,
+     2.2202841
+    ]
+   ],
+   "top": 11.8,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.8
+  },
+  {
+   "outline": [
+    [
+     41.4699786,
+     2.2204446
+    ],
+    [
+     41.4700988,
+     2.2207257
+    ],
+    [
+     41.4701729,
+     2.2206693
+    ],
+    [
+     41.4700528,
+     2.2203882
+    ]
+   ],
+   "top": 12.1,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2
+  },
+  {
+   "outline": [
+    [
+     41.4700871,
+     2.2207346
+    ],
+    [
+     41.4702073,
+     2.2210157
+    ],
+    [
+     41.4702931,
+     2.2209504
+    ],
+    [
+     41.4701729,
+     2.2206693
+    ]
+   ],
+   "top": 9.9,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.4
+  },
+  {
+   "outline": [
+    [
+     41.4697016,
+     2.2206554
+    ],
+    [
+     41.469804,
+     2.2208949
+    ],
+    [
+     41.4698781,
+     2.2208385
+    ],
+    [
+     41.4697758,
+     2.220599
+    ]
+   ],
+   "top": 11.6,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.6
+  },
+  {
+   "outline": [
+    [
+     41.469804,
+     2.2208949
+    ],
+    [
+     41.4698173,
+     2.2209261
+    ],
+    [
+     41.4698954,
+     2.2208667
+    ],
+    [
+     41.469882,
+     2.2208355
+    ]
+   ],
+   "top": 13.7,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     41.4697953,
+     2.2205842
+    ],
+    [
+     41.4698175,
+     2.2206362
+    ],
+    [
+     41.4699814,
+     2.2205115
+    ],
+    [
+     41.4699591,
+     2.2204595
+    ]
+   ],
+   "top": 8.7,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 1.8,
+   "slopeToward": 60.3
+  },
+  {
+   "outline": [
+    [
+     41.4699552,
+     2.2204625
+    ],
+    [
+     41.4700754,
+     2.2207435
+    ],
+    [
+     41.4700988,
+     2.2207257
+    ],
+    [
+     41.4699786,
+     2.2204446
+    ]
+   ],
+   "top": 7.9,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 1,
+   "slopeToward": 150.3
+  },
+  {
+   "outline": [
+    [
+     41.4697758,
+     2.220599
+    ],
+    [
+     41.4698915,
+     2.2208697
+    ],
+    [
+     41.4699188,
+     2.2208489
+    ],
+    [
+     41.4698031,
+     2.2205782
+    ]
+   ],
+   "top": 7.9,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 1,
+   "slopeToward": 330.3
+  },
+  {
+   "outline": [
+    [
+     41.4700637,
+     2.2207524
+    ],
+    [
+     41.4700993,
+     2.2208357
+    ],
+    [
+     41.4701227,
+     2.2208179
+    ],
+    [
+     41.4700871,
+     2.2207346
+    ]
+   ],
+   "top": 4.5,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     41.4697705,
+     2.2209617
+    ],
+    [
+     41.4698595,
+     2.2211699
+    ],
+    [
+     41.4699181,
+     2.2211254
+    ],
+    [
+     41.4698291,
+     2.2209172
+    ]
+   ],
+   "top": 15.7,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate",
+   "roof": "slope",
+   "roofHeight": 3.2,
+   "slopeToward": 150.3
+  },
+  {
+   "outline": [
+    [
+     41.4698291,
+     2.2209172
+    ],
+    [
+     41.4699181,
+     2.2211254
+    ],
+    [
+     41.469961,
+     2.2210927
+    ],
+    [
+     41.469872,
+     2.2208845
+    ]
+   ],
+   "top": 13.1,
+   "wall": "#cdb48c",
+   "roofColor": "#a58767",
+   "windows": "separate",
+   "roof": "slope",
+   "roofHeight": 0.8,
+   "slopeToward": 330.3
+  },
+  {
+   "outline": [
+    [
+     41.4698463,
+     2.2208971
+    ],
+    [
+     41.4698641,
+     2.2209388
+    ],
+    [
+     41.4699032,
+     2.2209091
+    ],
+    [
+     41.4698854,
+     2.2208675
+    ]
+   ],
+   "top": 22.5,
+   "wall": "#a99879",
+   "roofColor": "#a58767",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 0.8
+  },
+  {
+   "outline": [
+    [
+     41.4695668,
+     2.2206062
+    ],
+    [
+     41.4696069,
+     2.2206999
+    ],
+    [
+     41.4696771,
+     2.2206465
+    ],
+    [
+     41.4696371,
+     2.2205528
+    ]
+   ],
+   "top": 18.3,
+   "wall": "#a99879",
+   "roofColor": "#a58767",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     41.4695644,
+     2.2206053
+    ],
+    [
+     41.4696062,
+     2.2207032
+    ],
+    [
+     41.4696796,
+     2.2206474
+    ],
+    [
+     41.4696377,
+     2.2205495
+    ]
+   ],
+   "top": 15.6,
+   "wall": "#8e8068",
+   "roofColor": "#a58767",
+   "windows": "none",
+   "base": 15.3
+  },
+  {
+   "outline": [
+    [
+     41.4695668,
+     2.2206062
+    ],
+    [
+     41.4696069,
+     2.2206999
+    ],
+    [
+     41.46961,
+     2.2206976
+    ],
+    [
+     41.46957,
+     2.2206039
+    ]
+   ],
+   "top": 19.5,
+   "wall": "#b07a5c",
+   "roofColor": "#b07a5c",
+   "windows": "none",
+   "base": 18.3
+  },
+  {
+   "outline": [
+    [
+     41.4696339,
+     2.2205552
+    ],
+    [
+     41.469674,
+     2.2206489
+    ],
+    [
+     41.4696771,
+     2.2206465
+    ],
+    [
+     41.4696371,
+     2.2205528
+    ]
+   ],
+   "top": 19.5,
+   "wall": "#b07a5c",
+   "roofColor": "#b07a5c",
+   "windows": "none",
+   "base": 18.3
+  },
+  {
+   "outline": [
+    [
+     41.4695668,
+     2.2206062
+    ],
+    [
+     41.4695686,
+     2.2206104
+    ],
+    [
+     41.4696388,
+     2.220557
+    ],
+    [
+     41.4696371,
+     2.2205528
+    ]
+   ],
+   "top": 19.5,
+   "wall": "#b07a5c",
+   "roofColor": "#b07a5c",
+   "windows": "none",
+   "base": 18.3
+  },
+  {
+   "outline": [
+    [
+     41.4696051,
+     2.2206958
+    ],
+    [
+     41.4696069,
+     2.2206999
+    ],
+    [
+     41.4696771,
+     2.2206465
+    ],
+    [
+     41.4696753,
+     2.2206423
+    ]
+   ],
+   "top": 19.5,
+   "wall": "#b07a5c",
+   "roofColor": "#b07a5c",
+   "windows": "none",
+   "base": 18.3
+  }
+ ]
+}

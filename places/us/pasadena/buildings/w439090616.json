@@ -1,0 +1,49 @@
+{
+ "id": "w439090616",
+ "name": "Building near Cordova Street",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/439090616",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height is the middle of the flat roof in the 2023 USGS laser scan. Walls and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     34.142708,
+     -118.142677
+    ],
+    [
+     34.142592,
+     -118.142672
+    ],
+    [
+     34.142596,
+     -118.142525
+    ],
+    [
+     34.142632,
+     -118.142531
+    ],
+    [
+     34.142632,
+     -118.142466
+    ],
+    [
+     34.142663,
+     -118.142466
+    ],
+    [
+     34.142663,
+     -118.142428
+    ],
+    [
+     34.142717,
+     -118.142433
+    ]
+   ],
+   "top": 17.5
+  }
+ ]
+}
