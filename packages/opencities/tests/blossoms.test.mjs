@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkBlossoms } from "../src/check.mjs";
 import { shapeOf } from "../src/builder/plants.mjs";
-import { dayOf, grovesOf, inSeason, middleOf, momentsOf, noticed, thickest } from "../src/engine/season.ts";
+import { dayOf, grovesOf, inSeason, middleOf, momentsOf, NONE, noticed, thickest } from "../src/engine/season.ts";
 import { CHERRY, KANZAN, RED, ROUND } from "../src/engine/tree-shapes.mjs";
 
 const spring = { from: "03-22", to: "04-14" }, winter = { from: "11-20", to: "01-24" };
@@ -13,6 +13,10 @@ test("a season lasts from its first day through its last one, also over New Year
   assert.deepEqual(["12-31", "01-05", "06-01"].map((day) => inSeason(winter, day)), [true, true, false]);
   assert.equal(inSeason(undefined, "04-01"), false);
   assert.equal(dayOf(new Date(2027, 2, 5)), "03-05");
+});
+
+test("with no time of the year picked nothing seasonal is out, also in a season over New Year", () => {
+  assert.deepEqual([spring, winter, { from: "01-01", to: "12-31" }].map((s) => inSeason(s, NONE)), [false, false, false]);
 });
 
 test("picking a season goes to a day in the middle of it", () => {

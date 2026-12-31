@@ -10,9 +10,11 @@ type Has = { blossoms?: Pick<Blossoms, "from" | "to" | "tree">; merry?: Season }
 
 /** A day as "03-22", by the visitor's own calendar. */
 export const dayOf = (d = new Date()) => `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** What stands for no time of the year: nothing seasonal is out, whatever the date is. */
+export const NONE = "";
 /** Whether a day falls in a season. */
 export const inSeason = (season: Season | undefined, day = dayOf()) => {
-  if (!season) return false;
+  if (!season || day === NONE) return false;
   const { from, to } = season;
   return from <= to ? day >= from && day <= to : day >= from || day <= to;
 };
