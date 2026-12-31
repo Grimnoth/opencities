@@ -45,8 +45,8 @@ The order matters: when two of them pull against each other, the higher one wins
 **Does everything work, here and in every other place?** If not, it isn't merged until it does.
 
 - [ ] You read every changed line of code before it ran, scripts too, because they are someone else's code
-- [ ] `npm run check`, `npm run neighbors`, `npm test` and `npm run typecheck -w site` pass. They don't depend on each other
-- [ ] The checks on GitHub pass. For someone's first pull request they wait for an approval, so the same checks passing in your worktree are enough. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code; there is no Vercel check on a pull request, because Vercel builds only `slim`. To see a change live, run it locally with `npm run dev`
+- [ ] `npm run check`, `npm run neighbors`, `npm test` and `npm run typecheck -w site` pass. They don't depend on each other. For a city or a building, GitHub runs them, and nothing has to run on your computer
+- [ ] The checks on GitHub pass. For someone's first pull request they wait for an approval: read the change, then approve the run on GitHub. The Vercel check on a fork fails until someone authorizes it, and that says nothing about the code; there is no Vercel check on a pull request, because Vercel builds only `slim`. To see a change live, run it locally with `npm run dev`
 - [ ] The tour works up to the badge. For a city, the contributor's own tour before the pull request is enough
 - [ ] A shared change leaves the other cities unchanged, and a test covers it. "What you can decide yourself" below says when a small improvement that other cities feel is fine too
 
@@ -190,8 +190,8 @@ Decide which kind it is before you start, because each has its own review.
 
 | Kind | What it changes | How it is reviewed |
 | --- | --- | --- |
-| **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | Most [merge by themselves](#small-changes-merge-by-themselves), and nobody has to do anything. The others take the fast lane below: no speed test, no live check and two pictures, several together. A cloud session can do it |
-| **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then [the review of a city](#the-review-of-a-city), which is short. A cloud session can do it |
+| **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | Most [merge by themselves](#small-changes-merge-by-themselves), and nobody has to do anything. The others get [a short review](#the-fast-lane-for-buildings): read the change and clear it. Nothing runs on your computer. A cloud session can do it |
+| **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then [the review of a city](#the-review-of-a-city), which is short. Nothing runs on your computer. A cloud session can do it |
 | **The whole site** | Code, or anything else that other places can feel | Claude reads it too. Every check under the six principles, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says. Never review or merge it in a cloud session |
 
 When in doubt, take the slower kind.
@@ -261,7 +261,7 @@ This is for a branch whose older commits hold something that may not be in the p
 
 ## Start with one command
 
-A city needs this only with `--train`, or not at all: see [the review of a city](#the-review-of-a-city). For the rest, `npm run review -- 31` does most of the checks: it makes a worktree in `../opencities-pr-31`, merges the newest main, runs every check, measures the speed if something shared changes, takes a picture of each landmark, flies the tour up to the badge, and writes one report in `.cache/review/31/`. It never pushes, merges or comments.
+A city or a building needs this only with `--train`, or not at all: see [the review of a city](#the-review-of-a-city) and [of a building](#the-fast-lane-for-buildings). For the rest, `npm run review -- 31` does most of the checks: it makes a worktree in `../opencities-pr-31`, merges the newest main, runs every check, measures the speed if something shared changes, takes a picture of each landmark, flies the tour up to the badge, and writes one report in `.cache/review/31/`. It never pushes, merges or comments.
 
 The report starts with what needs a person:
 
@@ -293,26 +293,23 @@ When it is good, `npm run finish -- 31` does the rest. It merges the newest `mai
 
 It uses the address that git knows for the main repository, whatever you call it, so it also works beside your own fork.
 
-It works for one full review at a time. Groups of places, and several pull requests that only change buildings, are merged by hand, as below.
+It works for one full review at a time. Cities and buildings go [by train](#clear-one-for-a-train) instead.
 
 ## Several places together
 
-Review several places from one contributor together, and put them live at once. Take only as many as you can check carefully in one go. A change to a function that other places use goes alone.
+Review several places from one contributor together. Take only as many as you can read carefully in one go. A change to a function that other places use goes alone.
 
 Commands by hand on this page use `upstream` for the main repository, `https://github.com/william-wei-zhu/opencities`, because `origin` can be your fork. `git remote -v` shows its name. If it has none, add it once: `git remote add upstream https://github.com/william-wei-zhu/opencities.git`.
 
 1. **Read every one first:** its description, comments, code, licenses, and anything private. If one has a problem, [fix it](#fix-it-and-merge-it). If it has to go back, leave it out and go on with the rest
-2. **Make one worktree from the newest `main`.** Merge the newest commit of each pull request into it, one merge each, as in the fast lane below: `git merge --no-ff COMMIT -m "Merge pull request #56 from USERNAME/BRANCH" -m "TITLE"`
-3. **Check them all at once:** `npm ci`, `npm run check -- places/us/portland` for each place, then `npm run neighbors`, `npm test` and `npm run typecheck -w site` once. Look for phone numbers and email addresses, because only `npm run review` finds them by itself
-4. **If one fails,** make the group again without it
-5. **Push them together,** so the site deploys once: `git fetch upstream main`, merge `upstream/main` in if it moved and repeat the checks it touches, then `git push upstream HEAD:main`, never with force
-6. **Afterwards,** see that the checks on `main` pass and that each place opens on the live site. Then thank everyone with `npm run thank -- 56 59 63`, and remove the worktree
+2. **Clear each one** [for a train](#clear-one-for-a-train), or approve it on `/dev/approvals-queue`. The train joins them on the newest `main`, checks them together and leaves out one that fails, so nothing has to run on your computer
+3. **After they landed,** see that the checks on `main` pass
 
 ## Small changes merge by themselves
 
 William decided this on December 27, 2026: single buildings, and small features that touch only one place, go in by themselves once GitHub's checks and Claude's review pass. Nobody looks at them afterwards, and a shape that looks odd is no reason to. A job on GitHub does it while the repository variable `AUTO_MERGE` is `on`.
 
-**They go in together, by [merge train](#merge-trains),** at least 2 minutes after the last one landed (William, December 28, 2026). Every push to `main` builds the site, and builds cost money, so all that are ready share one push. The same goes by hand: collect approved pull requests that only add or change a single building, and push them together. The job looks every 20 minutes, whenever `main` changes and whenever checks or a review finish, but no train leaves before the wait is over. While trains don't land, small changes go in without one, at most once an hour.
+**They go in together, by [merge train](#merge-trains),** at least 2 minutes after the last one landed (William, December 28, 2026). Every push to `main` builds the site, and builds cost money, so all that are ready share one push. The job looks every 20 minutes, whenever `main` changes and whenever checks or a review finish, but no train leaves before the wait is over. While trains don't land, small changes go in without one, at most once an hour.
 
 **It goes in by itself** when all of this is true:
 
@@ -536,37 +533,18 @@ This is for cities and buildings, by reviewers who may merge them under [Who can
 
 **This is only for buildings that didn't [merge by themselves](#small-changes-merge-by-themselves):** one that Claude isn't sure about, one with a detailed 3D model, or one that a person has started on. If Claude found something to change, wait for the contributor instead.
 
-A pull request that only adds or changes files in `buildings/` can't break the site, so it skips most of the checks. Do all the waiting ones together, in a minute or two:
+**Nothing runs on your computer** (William, December 31, 2026: "I just don't want any local run"). GitHub's checks and Claude's review have to pass, or leave it to a person. Then you read the change and clear it, and the [merge train](#merge-trains) checks everything on board once more.
 
-```sh
-npm run review -- buildings      # every open one
-npm run review -- 56 59 63       # only these
-```
+- [ ] Read the description, and the names, notes and sources. "Always stop for" above still counts
+- [ ] Look once at the pictures in the description, if it has any
+- [ ] When something is wrong, [fix it yourself](#fix-it-and-merge-it)
+- [ ] Approve it on `/dev/approvals-queue`, or [clear it for a train](#clear-one-for-a-train): `npm run review -- 31 --train`, then `npm run finish -- 31 --train --at COMMIT`
 
-It puts them on top of the newest main in one folder that is kept, `../opencities-review`, and checks each one. One that fails is taken out, so the others can go on. Then it takes three pictures of every changed building, and writes one report in `.cache/review/buildings/`. The rest of the list is named as needing a full review.
+Leave out the speed test, the tests on your own computer, pictures of your own, opening the site, and a look at the live page. A shape that looks odd is no reason to wait.
 
-| Skipped | Why |
-| --- | --- |
-| Speed test | `npm run check` already limits a building's triangles and the place's graphics memory |
-| Tests, typecheck and neighbors | No code, ground, road or bridge changes. The check on `main` runs them after the merge |
-| The tour, and opening the site in Chrome | The report has pictures of what changed. Open the site only when they leave a doubt |
-| The live check after the merge | A building can't break the page. `npm run thank` sends the contributor the link to the building and to their certificate |
+**One landmark's 3D model counts as a building** when the pull request changes only that landmark: its files in `models/` and `near/`, its own lines in `scene.json`, `facts.json` and `place.json`, and its license notice in `SOURCES.md`. Compare `scene.json` with `main` too, to see that only that landmark's blocks left. `node site/scripts/scene-check.mjs 31` does that and runs nothing from the pull request.
 
-What is left for you:
-
-- [ ] Read each description, and the names, notes and sources in the report. "Always stop for" above still counts
-- [ ] Look at two pictures of each building: one from the side and the one from above. In a dense city a neighbor can hide it from the side, and then the one from above is enough
-- [ ] Merge the good ones, one `--no-ff` merge for each pull request, and push them together, so the site deploys once:
-
-```sh
-cd ../opencities-review && git fetch upstream main && git checkout --detach upstream/main
-git merge --no-ff COMMIT -m "Merge pull request #56 from USERNAME/BRANCH" -m "TITLE"
-git push upstream HEAD:main
-```
-
-Use the commit that the report names, and run the review again if the pull request has a newer one. These don't go through `npm run finish -- 31 --train --at COMMIT`, because the fast lane keeps no record of each review that it needs. If `main` moved, check again only when the command that the review printed lists a file. Then thank everyone at once with `npm run thank -- 56 59 63`. It waits until each certificate works, and never thanks anyone twice. Keep the folder for next time.
-
-**One landmark's 3D model counts as a building** when the pull request changes only that landmark: its files in `models/` and `near/`, its own lines in `scene.json`, `facts.json` and `place.json`, and its license notice in `SOURCES.md`. `npm run review -- buildings` doesn't take these yet, so do the same by hand: merge the newest `main` in a worktree, run `npm run check -- places/sg/singapore` and `npm test`, compare `scene.json` with `main` to see that only that landmark's blocks left, and take the two pictures. Lau Pa Sat (#86) was the first.
+`npm run review -- buildings` still checks all the waiting ones together on your own computer, with pictures. Nobody has to use it.
 
 ## The inside of a building
 
@@ -656,7 +634,7 @@ The checks themselves are under "Our six principles".
 1. **Pick one.** First-time contributors first, then [Claude's order](#the-order-of-app-level-pull-requests) for app-level ones, then the oldest open pull request: `gh pr list --state open --json number,title,createdAt --jq 'sort_by(.createdAt)'`
 2. **Read before you run.** Read the description, and every change outside `places/`. See what changed in the rules since the branch started: `git fetch upstream main && git diff $(git merge-base upstream/main <branch>) upstream/main -- AGENTS.md BUILDING.md`
 3. **Merge `main` into it, in a separate worktree.** Fix conflicts by keeping both sides' intent. Run `npm ci` in the worktree, because a link to another folder's `node_modules` tests that folder's code instead
-4. **Run the checks and look at the pictures.** For a city, do only [its own review](#the-review-of-a-city), also instead of step 3. Bring it up to today's rules where `npm run check` fails. Its warnings and ideas can wait
+4. **Run the checks and look at the pictures.** For a city or a building, do only [its own review](#the-review-of-a-city), also instead of step 3. Bring it up to today's rules where `npm run check` fails. Its warnings and ideas can wait
    - If the pull request improves a place that is already live, look only at what it changed
    - The contributor's before and after pictures show that a shared change leaves other places as they were. Open another city yourself only when they are missing or look wrong
    - Don't write extra tests for something the pull request's own tests cover. If something odd happens, try it once more first
