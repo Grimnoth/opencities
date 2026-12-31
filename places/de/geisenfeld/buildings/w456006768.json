@@ -1,0 +1,115 @@
+{
+ "id": "w456006768",
+ "name": "Mühlstraße 30 1/2",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5396.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.690926,
+     11.6151911
+    ],
+    [
+     48.6909718,
+     11.6151962
+    ],
+    [
+     48.6909815,
+     11.615005
+    ],
+    [
+     48.6909352,
+     11.6149999
+    ]
+   ],
+   "top": 8.95,
+   "roofColor": "#8b6e56",
+   "roof": "slope",
+   "roofHeight": 2.59,
+   "slopeToward": 184,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6909718,
+     11.6151962
+    ],
+    [
+     48.691018,
+     11.6152012
+    ],
+    [
+     48.6910277,
+     11.6150095
+    ],
+    [
+     48.6909815,
+     11.615005
+    ]
+   ],
+   "top": 8.95,
+   "roofColor": "#8b6e56",
+   "roof": "slope",
+   "roofHeight": 2.57,
+   "slopeToward": 4,
+   "wall": "#ece6d8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.690974,
+     11.615095
+    ],
+    [
+     48.690974,
+     11.6151059
+    ],
+    [
+     48.6909794,
+     11.6151059
+    ],
+    [
+     48.6909794,
+     11.615095
+    ]
+   ],
+   "base": 8.15,
+   "top": 9.85,
+   "wall": "#9a5f45",
+   "roofColor": "#9a5f45",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     48.6909734,
+     11.615094
+    ],
+    [
+     48.6909734,
+     11.6151069
+    ],
+    [
+     48.6909801,
+     11.6151069
+    ],
+    [
+     48.6909801,
+     11.615094
+    ]
+   ],
+   "base": 9.85,
+   "top": 9.95,
+   "wall": "#4a4440",
+   "roofColor": "#4a4440",
+   "windows": "none"
+  }
+ ]
+}

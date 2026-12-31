@@ -206,6 +206,12 @@
       "license": "CC BY 4.0",
       "url": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop40",
       "used": "Aerial photos"
+    },
+    {
+      "name": "Bridge over the Ilm: measured on Mapillary photos by Crotaro",
+      "license": "ODbL-1.0",
+      "url": "https://www.mapillary.com/app/?pKey=1141935051205841",
+      "used": "Shape of Ilmbrücke"
     }
   ]
 }
