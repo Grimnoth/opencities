@@ -103,18 +103,18 @@
   ],
   "most": 44200,
   "counts": {
-    "mapped": 14235,
-    "drawn": 31413,
-    "recorded": 30970,
+    "mapped": 14234,
+    "drawn": 31376,
+    "recorded": 30931,
     "floors": 27,
-    "guessed": 416,
-    "sections": 10557,
+    "guessed": 418,
+    "sections": 10509,
     "bridges": 439,
-    "trees": 57683,
-    "mappedTrees": 57683
+    "trees": 57702,
+    "mappedTrees": 57702
   },
   "relief": 303,
-  "built": "2026-12-29",
+  "built": "2026-12-31",
   "added": "2026-12-29",
   "view": {
     "at": [
@@ -126,11 +126,66 @@
     "rise": 0.55
   },
   "landmarks": [
-    {"id":"w143246097","name":"Seu d'Ègara","wikidata":"Q3054904","also":["w143245455","w143245871"],"names":{"es":"Conjunto monumental de las iglesias de San Pedro de Tarrasa","fr":"Ensemble monumental des églises de Sant Pere de Terrassa","de":"Kirchenfamilie von Terrassa","hi":"सांत पेरे दे तेरासा का स्मारकीय चर्च परिसर","tr":"Terrassa anıtsal kilise kompleksi"}},
-    {"id":"w168743667","name":"Masia Freixa","names":{"es":"Masía Freixa","fr":"Masia Freixa","de":"Masia Freixa","pt":"Masia Freixa","it":"Masia Freixa","tr":"Masia Freixa"}},
-    {"id":"w143358490","name":"Vapor Aymerich, Amat i Jover","names":{"es":"Vapor Aymerich, Amat y Jover"}},
-    {"id":"w100770949","name":"Castell Cartoixa de Vallparadís","names":{"es":"Castillo cartuja de Vallparadís","fr":"Château-chartreuse de Vallparadís","de":"Castell cartoixa de Vallparadís","tr":"Cartuja de Vallparadís Kalesi"}},
-    {"id":"w143361299","name":"Catedral del Sant Esperit","names":{"zh":"塔拉薩主教座堂","es":"Catedral del Espíritu Santo de Terrassa","fr":"Cathédrale du Saint-Esprit de Terrassa","de":"Kathedrale von Terrassa","pt":"Catedral do Espírito Santo de Terrassa","it":"Cattedrale dello Spirito Santo","hi":"त्रासा गिरजाघर","id":"Katedral Terrassa","vi":"Nhà thờ chính tòa Terrassa"}}
+    {
+      "id": "w143246097",
+      "name": "Seu d'Ègara",
+      "wikidata": "Q3054904",
+      "also": [
+        "w143245455",
+        "w143245871"
+      ],
+      "names": {
+        "es": "Conjunto monumental de las iglesias de San Pedro de Tarrasa",
+        "fr": "Ensemble monumental des églises de Sant Pere de Terrassa",
+        "de": "Kirchenfamilie von Terrassa",
+        "hi": "सांत पेरे दे तेरासा का स्मारकीय चर्च परिसर",
+        "tr": "Terrassa anıtsal kilise kompleksi"
+      }
+    },
+    {
+      "id": "w168743667",
+      "name": "Masia Freixa",
+      "names": {
+        "es": "Masía Freixa",
+        "fr": "Masia Freixa",
+        "de": "Masia Freixa",
+        "pt": "Masia Freixa",
+        "it": "Masia Freixa",
+        "tr": "Masia Freixa"
+      }
+    },
+    {
+      "id": "w143358490",
+      "name": "Vapor Aymerich, Amat i Jover",
+      "names": {
+        "es": "Vapor Aymerich, Amat y Jover"
+      }
+    },
+    {
+      "id": "w100770949",
+      "name": "Castell Cartoixa de Vallparadís",
+      "names": {
+        "es": "Castillo cartuja de Vallparadís",
+        "fr": "Château-chartreuse de Vallparadís",
+        "de": "Castell cartoixa de Vallparadís",
+        "tr": "Cartuja de Vallparadís Kalesi"
+      }
+    },
+    {
+      "id": "w143361299",
+      "name": "Catedral del Sant Esperit",
+      "names": {
+        "zh": "塔拉薩主教座堂",
+        "es": "Catedral del Espíritu Santo de Terrassa",
+        "fr": "Cathédrale du Saint-Esprit de Terrassa",
+        "de": "Kathedrale von Terrassa",
+        "pt": "Catedral do Espírito Santo de Terrassa",
+        "it": "Cattedrale dello Spirito Santo",
+        "hi": "त्रासा गिरजाघर",
+        "id": "Katedral Terrassa",
+        "vi": "Nhà thờ chính tòa Terrassa"
+      }
+    }
   ],
   "unfinished": [
     {
@@ -290,6 +345,9 @@
       "checked": "2026-12-29"
     }
   ],
+  "private": [
+    "w1509707478"
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -447,6 +505,5 @@
       "url": "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto",
       "used": "Aerial photos"
     }
-  ],
-  "private": ["w1509707478"]
+  ]
 }
