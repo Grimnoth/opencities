@@ -104,10 +104,10 @@
   ],
   "counts": {
     "mapped": 3267,
-    "drawn": 15873,
+    "drawn": 15857,
     "recorded": 5,
     "floors": 17,
-    "guessed": 15851,
+    "guessed": 15835,
     "sections": 79,
     "bridges": 6,
     "trees": 408,
@@ -126,7 +126,7 @@
     "rise": 0.3
   },
   "rock": {
-    "kind": "beds",
+    "kind": "caldera",
     "color": "#6d5549",
     "source": "https://en.wikipedia.org/wiki/Santorini",
     "checked": "2026-12-30"

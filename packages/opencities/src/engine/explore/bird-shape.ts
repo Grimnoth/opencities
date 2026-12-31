@@ -51,14 +51,17 @@ function ringed(m: Mesh, times: number): Mesh {
 
 export type Measures = { /** Meters from the middle to the shoulder, the wrist and the tip of a wing, and how high the shoulder is in the air. */ shoulder: number; wrist: number; tip: number; high: number; /** Its height at rest, and how high its belly is over its feet. */ tall: number; belly: number; long: number; /** How high the base of its neck and its hips are at rest, and how far forward, below 0. */ neck: [number, number]; hip: [number, number]; /** How far its neck and its body turn down to eat, in radians. */ bend: [number, number] };
 
+/** Small birds are drawn half again as large as they are, or an avatar's camera would hardly show them. By the length of a wing in millimeters: a myna's is 140, and from 235 on, as for egrets and gulls, birds keep their real size. So do hens and their chicks. */
+export const larger = (look: Look, wing: number) => (look.way === "chicken" ? 1 : 1 + 0.5 * Math.min(1, Math.max(0, (235 - wing) / 75)));
 /** A bird's shape, standing in `position` and with open wings in `aOpen`, with their normals, a color for each corner, its limb (0 body, 1 wings, 2 tail, 3 head, 4 legs) and where it is on the model in `aAt`, for its markings. */
 export function birdShape(id: string, look: Look, plain: boolean): { geometry: THREE.BufferGeometry; measures: Measures } {
   const size = (SIZES as Record<string, number[]>)[look.like ?? id], base = SIZES.cowbird;
   if (!size) throw new Error(`No measurements for ${id}`);
-  const [beak, beakWide, beakDeep, shin, wing, , arm, tails, mass] = size.map((n, i) => (n / base[i]) * (look.scale ?? 1) ** (i === 8 ? 3 : 1));
+  const grown = larger(look, size[4]);
+  const [beak, beakWide, beakDeep, shin, wing, , arm, tails, mass] = size.map((n, i) => (n / base[i]) * ((look.scale ?? 1) * grown) ** (i === 8 ? 3 : 1));
   const tail = tails * (look.tail ?? 1);
   // Weight grows with the cube of length. Heads grow more slowly than bodies.
-  const b = Math.cbrt(mass), h = b ** 0.8 * (look.head ?? 1), neck = (look.neck ?? 0) * b, pointed = (size[5] / size[4] - base[5] / base[4]) * 1.6;
+  const b = Math.cbrt(mass), h = (b / grown) ** 0.8 * grown * (look.head ?? 1), neck = (look.neck ?? 0) * b, pointed = (size[5] / size[4] - base[5] / base[4]) * 1.6;
   let mesh = plain ? (far ??= read(FAR)) : (near ??= read(NEAR));
   if (neck > 1.2 * b) mesh = ringed(mesh, plain ? 2 : 3);
   const { part, faces } = mesh, n = part.length, lean = ((look.lean ?? 0) * Math.PI) / 180, tilt = [Math.cos(lean), Math.sin(lean)];

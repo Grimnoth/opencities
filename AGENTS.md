@@ -110,6 +110,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run review -- 31` | For maintainers: prepare the review of a pull request, or of every one that only changes buildings with `npm run review -- buildings`. See [docs/reviewing.md](docs/reviewing.md) |
 | `npm run finish -- 31` | For whoever may merge it: merge a reviewed pull request, push, check the live pages and clean up. With `--train` it pushes nothing and clears the reviewed commit for the next merge train, and `--not` takes that back. See "Who can merge" in [docs/reviewing.md](docs/reviewing.md) |
 | `npm run decided -- decisions.json` | For maintainers: take the choices copied on `/dev/approvals-queue`, where they can also be submitted without an agent, and say which commits with a Go may be cleared for the next merge train, which have to be read first and which are left alone. `--go 31@COMMIT` says so on that pull request and clears it. See "Land what got a Go" in [docs/decision-cards.md](docs/decision-cards.md) |
+| `npm run back -- 31 note.md` | For maintainers and their agents: send a pull request back to its author with that note. It asks for changes and adds the label `waiting-on-contributor`, so it leaves the approvals queue until they push or answer. Never only write a comment |
 | `npm run thank -- 31 32` | For whoever merged by hand: thank the contributors, with links to their work and their certificates. `npm run finish` does it by itself. `--show` only prints the words |
 | `npm run reports` | For maintainers: read what visitors reported as wrong, building by building. See [docs/reports.md](docs/reports.md) |
 | `npm run check` | Check every place. Add `-- places/us/chicago` for one |
@@ -147,7 +148,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `places/<country>/<place>/rails.json` | Tracks, platforms and trains with their timetable. Made by a command, or in Warsaw, São Paulo and Durham by a script of their own. See "Tracks and trains" |
 | `places/<country>/<place>/airports.json` | Runway endpoints and dimensions from OurAirports and pavement from OpenStreetMap. Generated, not drawn by hand. The site fits it to the ground |
 | `places/<country>/<place>/lifts.json` | Aerial cable cars and gondolas, from OpenStreetMap: their supports, and what is known about their cabins. Made by a command, so never edit it by hand. What the map doesn't say is in `KNOWN` in `builder/lifts.mjs`, with its source |
-| `places/<country>/<place>/christmas.json` | Turns on Christmas lights when someone chooses Snowy and Night together. Homes, trees and streets light up by themselves, and the file can add strings and tall trees that someone hung by hand. Loads only then. The fields are explained in `engine/festive.ts`, and `site/scripts/art/christmas.mjs` puts strings from landmark scripts into it |
+| `places/<country>/<place>/christmas.json` | Christmas lights, at night from its `from` day to its `to` day, when Live is on, or when someone picks them in the panel for the view. Homes, trees and streets light up by themselves, and the file can add strings and tall trees that someone hung by hand. Loads only then. The fields are explained in `engine/festive.ts`, and `site/scripts/art/christmas.mjs` puts strings from landmark scripts into it |
 | `packages/opencities/src/engine` | The 3D viewer (three.js) |
 | `packages/opencities/src/engine/stage.ts` | Keeps new things on the street out of sight until the graphics chip can draw them, so the page doesn't freeze. See "Speed" in `BUILDING.md` |
 | `packages/opencities/src/engine/explore` | Walking, driving and hovering around a city: the avatar, the car, collisions, streets up close, shop signs and the small map. Loaded only when someone walks |
@@ -163,6 +164,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `site/scripts/place.mjs`, `site/scripts/kept.mjs` | Make the files of one place, and keep them, so a new version of opencities.dev makes only the places that changed. `place.mjs` may read only its own place's folder and what `prepare.mjs` hands it. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/scripts/maps.mjs` | Sends each place's large files to file storage when opencities.dev is built, and only those that changed. It does nothing unless `MAPS_URL` is set, so forks, local copies and pull requests need no keys. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/scripts/slim.mjs`, `site/scripts/bring.mjs` | Make the branch `slim`, a copy of `main` without its largest map files, which Vercel builds opencities.dev from, and get those files back from GitHub for a place that changed. `.github/workflows/slim.yml` moves it after every push to `main`. Never push to it by hand. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
+| `site/src/lib/address.ts`, `site/src/app/api/address` | Finds addresses with [Geoapify](https://www.geoapify.com/) while someone types, and says which of our maps shows each one. It is off unless `GEOAPIFY_API_KEY` is set when the site is built, so forks and local copies need nothing and their search box finds only what is in our lists. The key stays on the server. Its free plan allows 3,000 questions a day, so we stop at 2,900 (`GEOAPIFY_DAILY`), and it asks for the line “Powered by Geoapify” under the results. Never remove that. If you change what it receives, change `privacy.services.address` in every language too |
 | `site/src/lib/github.ts` | Asks GitHub about claims and merged pull requests, for the site. It works without a token. opencities.dev sets `GITHUB_TOKEN`, which only reads public repositories, because GitHub answers few requests without one |
 | `site/src/lib/sign-in.ts`, `site/src/lib/decide.ts` | Sign-in with GitHub, for those who may merge, and what Submit on `/dev/approvals-queue` writes in their name. Off unless `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET` are set, so forks and local copies need nothing. If you change what a cookie holds or what is written, change the `privacy.sign` lines in every language too. See "Submit on the page" in [docs/decision-cards.md](docs/decision-cards.md) |
 | `site/src/lib/trains.ts` | Reads the merge trains from GitHub for `/dev/merge-queue`: what each lane checks now, what comes next and why something is stuck. See "The merge queue" in [docs/decision-cards.md](docs/decision-cards.md) |
@@ -171,7 +173,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `site/src/lib/merged.ts`, `site/scripts/merged.mjs` | Saves the list of merged pull requests and the files that their certificates need each time the site is built, so the contributors pages and the certificates never wait for GitHub. Only a pull request that merged after the last build is asked for, and its certificate says "ready soon" if GitHub refuses. An empty or broken list is never saved |
 | `site/src/lib/claims.ts` | Reads which places people are building now from the open issues and pull requests, for the search and the list of places |
 | `site/src/lib/daily.ts` | The cities that the home page opens on, a different one each day and the same one for everybody, from midnight UTC. No deploy is needed for it: the page knows all of them and chooses by the date. Links to a place and "Closest to me" come first. Only add a city that is well within the limits for speed on a first visit, and whose first view people know |
-| `site/src/lib/find.ts`, `site/src/lib/results.ts`, `site/src/components/finds.ts`, `site/src/components/search.tsx` | The one search box. It stands in the map's top row in every view, also over the globe, and always says and finds the same, so never add a second one. It finds cities, the five landmarks of every place, and the buildings, streets and shops of the city on the screen, also with a typing mistake. Street names come from `road-facts.json`, or from `signs.json` where a place has only that. It all happens in the browser. **Never send what someone types anywhere**, because the privacy page promises that. `site/scripts/prepare.mjs` makes the lists: `shops.json` for each place and one `landmarks/<language>.json` for all of them. They load only once someone opens the search |
+| `site/src/lib/find.ts`, `site/src/lib/results.ts`, `site/src/components/finds.ts`, `site/src/components/search.tsx` | The one search box. It stands in the map's top row in every view, also over the globe, and always says and finds the same, so never add a second one. It finds cities, the five landmarks of every place, and the buildings, streets and shops of the city on the screen, also with a typing mistake. Street names come from `road-facts.json`, or from `signs.json` where a place has only that. All of that happens in the browser. **Only an address, or what none of our lists has, goes out:** our server then asks Geoapify, where the site has a key for it. Never send what someone types anywhere else, because the privacy page promises that. `site/scripts/prepare.mjs` makes the lists: `shops.json` for each place and one `landmarks/<language>.json` for all of them. They load only once someone opens the search |
 | `site/src/i18n/` | Every word on the site, one file per language |
 | `live/` | The small Cloudflare server that lets people who roam the same map see each other. `live/src/rules.ts` holds the message format, the limits and the list of emoji. See [live/README.md](live/README.md) |
 | `site/src/lib/live.ts` | Connects a roaming visitor to that server. It is off unless `NEXT_PUBLIC_LIVE_URL` is set, so forks and local copies connect to nothing. **Never send anything a visitor types**: only the avatar, its place on the map, the numbers of a name and an emoji from fixed lists, and whom they ask for a ride. It also holds private rooms and invitations: Public is the room that everybody on a map shares, and Private is a room of one's own for whoever has its link. With the address goes a random id that the browser keeps, so the server can allow each device two avatars. Never use it for anything else. The names are `walk.names` in `site/src/i18n/`, 100 in every language and in the same order. Never move or remove one, and keep them kind in every language. If you change what others can see or what the server keeps, change the `privacy.live` lines in every language too |
@@ -213,13 +215,14 @@ When someone opens a building, Exa finds its history, facts and what to see insi
 
 | What | Where it comes from |
 | --- | --- |
-| Year, architect, style, history, stories, what is inside | **Exa only.** Never add them to a place, by hand or with a script |
+| Architect, style, history, stories, what is inside | **Exa only.** Never add them to a place, by hand or with a script |
+| Year | A city's own open records, where `npm run years` knows them, or else OpenStreetMap, shown with a link to the source. Everywhere else, Exa only. Never add a year by hand |
 | Name, kind of building, address, opening hours, website, shops inside | OpenStreetMap, read by `npm run new`. Exa needs the name and address to find the right building. To fix one, fix it on OpenStreetMap |
 | The shape and its height | You, with sources. See "Add a building, or improve one" |
 | Names in other languages | Only the place itself and its five landmarks, fetched by a command |
 
 - **Never save Exa's answers in this repository,** and never write introductions or translations for buildings.
-- **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them.
+- **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them. The one exception is the year in `years.json`, which `npm run years` reads from a city's own records.
 - **If Exa gets something wrong,** correct that one fact in `facts` in `buildings/<map id>.json`, with its source and `"corrects": "the site said 1913"`. Without `corrects`, `npm run check` refuses it. It is shown on the page with a link to the source. Do this only for a mistake you saw, not to fill in a page.
 - Checked facts that people added before this rule stay.
 
@@ -440,7 +443,7 @@ People who roam see the real postboxes of a city, in their country's own shape a
 
 ## Street lamps
 
-Every street gets the generic lamp, a pole with an arm over the road. A street known for a lamp of its own can have that design instead, as Passeig de Lluís Companys in Barcelona has Pere Falqués' bench-lamps.
+Every street gets the generic lamp, a pole with an arm over the road. A street known for a lamp of its own can have that design instead, as Passeig de Lluís Companys and Passeig de Gràcia in Barcelona have Pere Falqués' bench-lamps, two different designs of his from 1906.
 
 - **Which streets** is in `LAMPED` in `engine/lamp-kinds.mjs`, by place and the whole name the map gives the street, with the source that says what stands there. A place or street that isn't there keeps the generic lamp, because we never make a local design up.
 - **What they look like** is in `LAMP_LOOKS` in `engine/explore/posts.ts`, drawn from openly licensed photos of the real lamps (Wikimedia Commons) and the description in the source named in `lamp-kinds.mjs`, and kept low-poly, because every lamp of a kind is drawn at once.
@@ -507,7 +510,7 @@ A place whose trees include `cherry` or `kanzan` can say when they flower. Add t
 ```
 
 - `from` and `to` are the first and the last day of an ordinary spring, as month and day, from a page that says so. A season can run over New Year, for places in the south.
-- On those days the trees flower by themselves. The weather menu also gets a line for them, so people can see them at any time of the year. Without `blossoms` there is no such line.
+- On those days the trees flower for whoever turned on Live. The panel for the view, behind the button that says "Daytime", also lists them with their dates, so people can see them at any time of the year, and that button gets a badge when enough of these trees are in view. Without `blossoms` there is neither. Christmas lights in `christmas.json` work the same way.
 - Look at it from the air, on foot and at night. `places/us/washington` is the example.
 
 ## Add a place
@@ -518,7 +521,7 @@ Every city and park follows the same rules, so they all stay fast and can join i
 
 | Rule | Who checks it |
 | --- | --- |
-| **It qualifies:** 5,000 people or more, a college town, a national or major protected park, or a maintainer's approval | `npm run check` |
+| **It qualifies:** any city, town or village, however small, a national or major protected park, or a maintainer's approval | `npm run check` |
 | **It has a real position on Earth:** it sits on the world grid, and says how high above the sea its zero is | `npm run check` |
 | **It is light:** within the graphics memory limit. The goal is at most 10 MB to open | `npm run check` |
 | **It lists its five landmarks,** and a click opens each one | `npm run check` for the list. You, for the clicks |
@@ -538,7 +541,8 @@ npm run new -- "Yosemite National Park" --at "Yosemite Village"
 npm run new -- "Kyoto, Japan" --reach 3000
 ```
 
-- **What qualifies:** towns of 5,000 people or more, college towns, and national or major protected parks, anywhere in the world. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
+- **What qualifies:** every city, town and village, however small, and national or major protected parks, anywhere in the world. For anything else, open an issue first. If a maintainer agrees, add `--approved "issue link"`.
+- **Build the town, not its district.** In some countries, such as Nepal, both have the same name. If the command says that it found a whole district, search for the town or municipality itself, such as `"Siraha Municipality"`. Otherwise the site shows the district's people and names.
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
 - **Name a camp or an icefall in a park** with `"named": [{ "id": "n5225912921", "kind": "camp", "name": "Everest Base Camp" }]` in `place.json`, the most important first. `kind` is `camp` or `icefall`, and `id` is its OpenStreetMap node. Then run `npm run sights`, which reads where it is and how high. `places/np/sagarmatha-everest` has six.
