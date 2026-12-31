@@ -359,6 +359,7 @@
   "fact.elevation": "समुद्री सतहबाट उचाइ",
   "fact.floors": "तला",
   "fact.year": "निर्माण",
+  "fact.around": "करिब {year}",
   "fact.use": "प्रयोग",
   "fact.material": "सामग्री",
   "fact.renovated": "पुनर्निर्माण",

@@ -359,6 +359,7 @@
   "fact.elevation": "समुद्र तल से ऊँचाई",
   "fact.floors": "मंज़िलें",
   "fact.year": "निर्माण",
+  "fact.around": "लगभग {year}",
   "fact.use": "उपयोग",
   "fact.material": "सामग्री",
   "fact.renovated": "मरम्मत",

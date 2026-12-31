@@ -359,6 +359,7 @@
   "fact.elevation": "Elevation",
   "fact.floors": "Floors",
   "fact.year": "Built",
+  "fact.around": "about {year}",
   "fact.use": "Use",
   "fact.material": "Material",
   "fact.renovated": "Renovated",

@@ -359,6 +359,7 @@
   "fact.elevation": "標高",
   "fact.floors": "階数",
   "fact.year": "建設",
+  "fact.around": "{year}年ごろ",
   "fact.use": "用途",
   "fact.material": "素材",
   "fact.renovated": "改修",

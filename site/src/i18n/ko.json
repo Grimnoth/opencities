@@ -359,6 +359,7 @@
   "fact.elevation": "해발",
   "fact.floors": "층수",
   "fact.year": "준공",
+  "fact.around": "{year}년경",
   "fact.use": "용도",
   "fact.material": "재료",
   "fact.renovated": "보수",

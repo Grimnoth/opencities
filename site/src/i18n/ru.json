@@ -367,6 +367,7 @@
   "fact.elevation": "Высота над уровнем моря",
   "fact.floors": "Этажи",
   "fact.year": "Год постройки",
+  "fact.around": "Около {year}",
   "fact.use": "Назначение",
   "fact.material": "Материал",
   "fact.renovated": "Реконструкция",

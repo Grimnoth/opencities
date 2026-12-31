@@ -359,6 +359,7 @@
   "fact.elevation": "Rakım",
   "fact.floors": "Kat sayısı",
   "fact.year": "Yapım yılı",
+  "fact.around": "{year} civarı",
   "fact.use": "Kullanım",
   "fact.material": "Malzeme",
   "fact.renovated": "Yenilendi",

@@ -367,6 +367,7 @@
   "fact.elevation": "Wysokość n.p.m.",
   "fact.floors": "Kondygnacje",
   "fact.year": "Rok budowy",
+  "fact.around": "Około {year}",
   "fact.use": "Funkcja",
   "fact.material": "Materiał",
   "fact.renovated": "Remont",

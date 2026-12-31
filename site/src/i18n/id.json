@@ -359,6 +359,7 @@
   "fact.elevation": "Ketinggian",
   "fact.floors": "Lantai",
   "fact.year": "Dibangun",
+  "fact.around": "Sekitar {year}",
   "fact.use": "Fungsi",
   "fact.material": "Bahan",
   "fact.renovated": "Direnovasi",

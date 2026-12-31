@@ -363,6 +363,7 @@
   "fact.elevation": "גובה מעל פני הים",
   "fact.floors": "קומות",
   "fact.year": "נבנה",
+  "fact.around": "בסביבות {year}",
   "fact.use": "שימוש",
   "fact.material": "חומר",
   "fact.renovated": "שופץ",

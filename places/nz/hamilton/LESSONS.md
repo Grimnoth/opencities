@@ -1,0 +1,9 @@
+# Hamilton
+
+- **New Zealand's surveys cover most of its towns.** `builder/newzealand.mjs` reads any of them once its folder is in `SURVEYS`: laser scans from the [elevation](https://github.com/linz/elevation) list and photos from the [imagery](https://github.com/linz/imagery) list. A town's photos are often cut at a scale of 1:1000, with pixels of 5 cm.
+- **A grid of 1 m over the whole map has 133 million spots.** Fill typed arrays with a loop: `Float32Array.from` with a function makes an ordinary list first, which is too long.
+- **Models that draw their own ground** need the map's ground a little lower there, or it shows through steps and beside walls. `hamiltonFine` takes the lowest height nearby inside those outlines.
+- **The copyright law has no exception for models.** Section 73 of the [Copyright Act](https://commons.wikimedia.org/wiki/Commons:Copyright_rules_by_territory/New_Zealand) names graphic works, photos and films of buildings, and a design is protected for 50 years after its maker's death. The temple's architect [died in 1977](https://en.wikipedia.org/wiki/Edward_O._Anderson), so it is a simple shape, and so are the newer pavilions of Hamilton Gardens. The bridge and the cathedral are from before 1920. This is our careful reading, not legal advice.
+- **Sculptures are left out,** in the temple's forecourt and in the fountain of the Italian garden.
+- **Run the landmark scripts again after every build,** because `npm run new` puts the map's own trees back into the gardens.
+- **A strip in `floors` reaches farther than its numbers.** People can stand 0.8 m beside it and in a half circle past each end, so a strip 2 m wide goes on for 1.8 m. Strips that ended at a staircase lifted people 2 m over its steps. End each one that much earlier where the ground drops, and lay a terrace along the stairs, not toward them. `hamilton.test.mjs` compares the steps with what people stand on.

@@ -375,6 +375,7 @@
   "fact.elevation": "الارتفاع عن سطح البحر",
   "fact.floors": "الطوابق",
   "fact.year": "سنة البناء",
+  "fact.around": "نحو {year}",
   "fact.use": "الاستخدام",
   "fact.material": "المادة",
   "fact.renovated": "التجديد",

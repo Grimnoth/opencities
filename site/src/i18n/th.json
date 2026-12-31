@@ -359,6 +359,7 @@
   "fact.elevation": "ความสูงจากระดับน้ำทะเล",
   "fact.floors": "จำนวนชั้น",
   "fact.year": "สร้างเมื่อ",
+  "fact.around": "ราว {year}",
   "fact.use": "การใช้งาน",
   "fact.material": "วัสดุ",
   "fact.renovated": "ปรับปรุงเมื่อ",

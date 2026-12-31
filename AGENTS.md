@@ -212,13 +212,14 @@ When someone opens a building, Exa finds its history, facts and what to see insi
 
 | What | Where it comes from |
 | --- | --- |
-| Year, architect, style, history, stories, what is inside | **Exa only.** Never add them to a place, by hand or with a script |
+| Architect, style, history, stories, what is inside | **Exa only.** Never add them to a place, by hand or with a script |
+| Year | A city's own open records, where `npm run years` knows them, or else OpenStreetMap, shown with a link to the source. Everywhere else, Exa only. Never add a year by hand |
 | Name, kind of building, address, opening hours, website, shops inside | OpenStreetMap, read by `npm run new`. Exa needs the name and address to find the right building. To fix one, fix it on OpenStreetMap |
 | The shape and its height | You, with sources. See "Add a building, or improve one" |
 | Names in other languages | Only the place itself and its five landmarks, fetched by a command |
 
 - **Never save Exa's answers in this repository,** and never write introductions or translations for buildings.
-- **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them.
+- **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them. The one exception is the year in `years.json`, which `npm run years` reads from a city's own records.
 - **If Exa gets something wrong,** correct that one fact in `facts` in `buildings/<map id>.json`, with its source and `"corrects": "the site said 1913"`. Without `corrects`, `npm run check` refuses it. It is shown on the page with a link to the source. Do this only for a mistake you saw, not to fill in a page.
 - Checked facts that people added before this rule stay.
 

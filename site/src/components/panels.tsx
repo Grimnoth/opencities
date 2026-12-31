@@ -92,7 +92,7 @@ export function PickedPanel({ picked, place, onMakers, children }: { picked: Pic
   return <Fragment key={picked.id}>{children}<Building picked={picked} place={place} onMakers={onMakers} /></Fragment>;
 }
 
-type Row = { k: string; v: string; from?: { source: string; checked: string } };
+type Row = { k: string; v: string; from?: { source: string; checked?: string; /** Who recorded it, where that has to be said. */ by?: string } };
 const Known = ({ rows }: { rows: Row[] }) => {
   const { t } = useText();
   return (
@@ -101,7 +101,7 @@ const Known = ({ rows }: { rows: Row[] }) => {
         <div key={k} className="flex items-baseline gap-3 py-2">
           <dt className="label w-24 shrink-0 text-muted capitalize">{FACTS.has(k) ? t(`fact.${k}` as Key) : k}</dt>
           <dd className="min-w-0 flex-1 leading-snug font-semibold wrap-anywhere first-letter:uppercase">{v}</dd>
-          {from && <dd className="shrink-0 text-base" title={t("fact.when", { date: from.checked })}><Out href={from.source}>{t("fact.source")}</Out></dd>}
+          {from && <dd className={from.by ? "max-w-[55%] text-end text-[15px] leading-snug" : "shrink-0 text-base"} title={from.checked && t("fact.when", { date: from.checked })}><Out href={from.source}>{from.by ?? t("fact.source")}</Out></dd>}
         </div>
       ))}
     </dl>
@@ -164,8 +164,9 @@ function Building({ picked: { facts: f, edit, id, at }, place, onMakers }: { pic
   useEffect(() => { let here = true; void aboutBuilding(place.id, id).then((a) => { if (here) setAbout(a); }); return () => { here = false; }; }, [place.id, id]);
   const a = about ?? {}, given = edit?.facts ?? {}, named = edit?.name ?? f.name, name = named ?? a.address ?? t("unnamed");
   const use = kindOf(f.use, text);
-  // Only what a contributor checked, with its source. Everything else about a building comes from Exa when someone opens it, in their language.
-  const rows = [...new Set([...ORDER, ...Object.keys(given)])].filter((k) => k in given && !HIDDEN.includes(k)).map((k): Row => ({ k, v: `${given[k].value}${k === "height" ? ` ${unitsOf(language)[0]}` : ""}`, from: given[k] }));
+  // Only what a contributor checked and the year in the city's own records or on the map, each with its source. Everything else about a building comes from Exa when someone opens it, in their language.
+  const { built } = a, recorded: Row[] = built && !given.year ? [{ k: "year", v: built.about ? t("fact.around", { year: built.year }) : `${built.year}`, from: { source: built.url ?? mapPage(id), checked: built.read, by: built.by ?? "OpenStreetMap" } }] : [];
+  const rows = [...recorded, ...[...new Set([...ORDER, ...Object.keys(given)])].filter((k) => k in given && !HIDDEN.includes(k)).map((k): Row => ({ k, v: `${given[k].value}${k === "height" ? ` ${unitsOf(language)[0]}` : ""}`, from: given[k] }))];
   const said = found && found !== "busy" && (found.about || found.surprise || found.story || found.inside.length), week = readHours(a.hours), [today, minute] = a.zone ? nowIn(a.zone) : [0, 0], now = week && a.zone ? openNow(week, [today, minute]) : null, inside = a.inside ?? [], address = given.address ? undefined : a.address;
   const highlights = found && found !== "busy" && found.inside.length > 0, list = (shops: NonNullable<About["inside"]>) => (
     <ul className="grid gap-1">

@@ -359,6 +359,7 @@
   "fact.elevation": "Độ cao so với mực nước biển",
   "fact.floors": "Số tầng",
   "fact.year": "Năm xây dựng",
+  "fact.around": "Khoảng {year}",
   "fact.use": "Công năng",
   "fact.material": "Vật liệu",
   "fact.renovated": "Cải tạo",

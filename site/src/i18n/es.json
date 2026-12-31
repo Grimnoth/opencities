@@ -359,6 +359,7 @@
   "fact.elevation": "Altitud",
   "fact.floors": "Plantas",
   "fact.year": "Construido",
+  "fact.around": "hacia {year}",
   "fact.use": "Uso",
   "fact.material": "Material",
   "fact.renovated": "Renovado",

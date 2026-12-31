@@ -359,6 +359,7 @@
   "fact.elevation": "Altitudine",
   "fact.floors": "Piani",
   "fact.year": "Costruzione",
+  "fact.around": "Circa {year}",
   "fact.use": "Uso",
   "fact.material": "Materiale",
   "fact.renovated": "Ristrutturazione",

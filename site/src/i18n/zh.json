@@ -359,6 +359,7 @@
   "fact.elevation": "海拔",
   "fact.floors": "楼层",
   "fact.year": "建成",
+  "fact.around": "约{year}年",
   "fact.use": "用途",
   "fact.material": "材料",
   "fact.renovated": "翻新",

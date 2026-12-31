@@ -359,6 +359,7 @@
   "fact.elevation": "Korkeus merenpinnasta",
   "fact.floors": "Kerrokset",
   "fact.year": "Rakennusvuosi",
+  "fact.around": "Noin {year}",
   "fact.use": "Käyttö",
   "fact.material": "Materiaali",
   "fact.renovated": "Peruskorjattu",
