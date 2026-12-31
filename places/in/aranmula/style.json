@@ -1,0 +1,30 @@
+{
+  "about": "White, cream and pastel plaster and bare laterite, under red clay tiles, metal sheets and gray flat roofs, among coconut palms, rubber trees and jackfruit on red earth beside the Pamba.",
+  "walls": [
+    "#ece7dc",
+    "#e4d8bd",
+    "#d9c5a4",
+    "#e8e3d9",
+    "#cfb9a0",
+    "#c9cbc6",
+    "#e3cfb8"
+  ],
+  "roofs": [
+    "#a8a39a",
+    "#8d8983",
+    "#bfb9ae"
+  ],
+  "ground": "#968a69",
+  "road": "#626467",
+  "green": "#55793f",
+  "tiles": [
+    "#a5523b",
+    "#904735",
+    "#b2644b",
+    "#8c8983",
+    "#a7a299",
+    "#7c5e50"
+  ],
+  "wild": "#4b713b",
+  "glass": 0.2
+}

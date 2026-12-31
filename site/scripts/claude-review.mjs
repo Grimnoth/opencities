@@ -3,13 +3,16 @@
 //   node site/scripts/claude-review.mjs --new --look  lists the versions that no review has read yet
 //   node site/scripts/claude-review.mjs 663 --card   asks Claude, prints its answer with the card for /dev/queue, and writes nothing on GitHub
 //   node site/scripts/claude-review.mjs 663          does it, and --new does it for all of those. Only the job in .github/workflows/claude-review.yml runs this
-// Claude gets no tools and nothing from a pull request ever runs here, so a trick in a pull request can at most change this one answer.
+// While the repository variable SECOND_READ is `on`, a stronger Claude then reads some site and map code again. See `secondRead`.
+// While RULES is `on`, both also get what always asks a person, and what was saved on /dev/queue as fine.
+// Claude gets no tools and nothing from a pull request ever runs here, so a trick in a pull request can at most change these answers.
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { UNSURE } from "./clearing.mjs";
+import { mergersOf, UNSURE } from "./clearing.mjs";
 import { couldBe, headlineMark, headlineOf, nameOk } from "./headline.mjs";
+import { CHOICES, kindsOf, readRules } from "./kinds.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 
 /** Which Claude reads which kind, and how hard it thinks. This decides the cost, so it is Haiku for all of them (William, December 27, 2026). Changes to the whole site also get a full review on William's Mac or by Andy. */
@@ -18,7 +21,11 @@ export const MODELS = {
   city: { model: "claude-haiku-5-5", effort: "medium", rules: "Cities" },
   app: { model: "claude-haiku-5-5", effort: "medium", rules: "The whole site" },
 };
+/** Which Claude gives the second read. At $2 a million tokens in and $10 out (Sonnet 5.6, December 2026), one of about the largest size, 200,000 tokens in and 32,000 out, costs about $0.72, and smaller ones less. */
+export const SECOND = { model: "claude-sonnet-5-6", effort: "high" };
 const CONTEXT = "claude-review", MARK = "<!-- claude-review -->";
+export const SECOND_CONTEXT = "claude-second-read";
+const SECOND_MARK = "<!-- claude-second-read -->";
 /** About 200,000 tokens. What doesn't fit is named, and then a person has to look. */
 const MOST = 600_000;
 
@@ -28,11 +35,38 @@ const APP = [/^packages\/opencities\/src\/engine\/(?!styles\.ts$)/, /^packages\/
 const MADE = /^(?:places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/((scene|facts|street|about|road-facts|rails|lifts|sights|postboxes|gardens|christmas|signs|furniture|piers|solar|fences|stairs)\.json|(models|near|interiors)\/.*)$|\.(bin|webp|jpe?g|png|glb|gif|ico|woff2?|pbf)$|(^|\/)package-lock\.json$/;
 
 export const kindOf = (paths) => (paths.some((f) => APP.some((r) => r.test(f))) ? "app" : paths.length && paths.every((f) => SMALL.test(f)) && new Set(paths.map((f) => f.split("/").slice(0, 3).join("/"))).size === 1 ? "small" : "city");
-/** The part for everyone and the part for this kind, and with `card` also the one about the card. */
-export function rulesFor(kind, page, card = false) {
-  const parts = Object.fromEntries(page.split(/^## /m).slice(1).map((p) => [p.slice(0, p.indexOf("\n")).trim(), p.slice(p.indexOf("\n")).trim()]));
-  if (!parts.Everyone || !parts[MODELS[kind].rules] || (card && !parts["The card"])) throw new Error("A part of .github/claude-review.md is missing");
-  return `${parts.Everyone}\n\n## This pull request: ${MODELS[kind].rules}\n\n${parts[MODELS[kind].rules]}${card ? `\n\n## The card\n\n${parts["The card"]}` : ""}`;
+const partsOf = (page) => Object.fromEntries(page.split(/^## /m).slice(1).map((p) => [p.slice(0, p.indexOf("\n")).trim(), p.slice(p.indexOf("\n")).trim()]));
+const MISSING = "A part of .github/claude-review.md is missing", ALWAYS = "What always asks a person", SAID = "Answers that people gave";
+/** The answers that people gave, when there are any, and after them what always asks a person, so that the rules have the last word. */
+function asksPart(parts, said) {
+  if (!parts[ALWAYS] || (said.length && !parts[SAID])) throw new Error(MISSING);
+  return `${said.length ? `\n\n## ${SAID}\n\n${parts[SAID]}\n\n${said.join("\n")}` : ""}\n\n## ${ALWAYS}\n\n${parts[ALWAYS]}`;
+}
+/** The part for everyone and the part for this kind, and with `card` also the one about the card. `said` is what `peopleSaid` gives: null while RULES is off, and then nothing else goes along. */
+export function rulesFor(kind, page, card = false, said = null) {
+  const parts = partsOf(page);
+  if (!parts.Everyone || !parts[MODELS[kind].rules] || (card && !parts["The card"])) throw new Error(MISSING);
+  return `${parts.Everyone}\n\n## This pull request: ${MODELS[kind].rules}\n\n${parts[MODELS[kind].rules]}${said ? asksPart(parts, said) : ""}${card ? `\n\n## The card\n\n${parts["The card"]}` : ""}`;
+}
+/** The second read gets the same rules as the first, a part of its own after them, and always what asks a person. */
+export function secondRules(page, said = null) {
+  const parts = partsOf(page);
+  if (!parts["The second read"]) throw new Error(MISSING);
+  return `${rulesFor("app", page)}\n\n## The second read\n\n${parts["The second read"]}${asksPart(parts, said ?? [])}`;
+}
+const rulesPage = () => readFileSync(join(fileURLToPath(import.meta.url), "../../../.github/claude-review.md"), "utf8");
+/** Asks GitHub about the repository with its GraphQL, and gives the repository back. */
+async function asks(inside) {
+  const [owner, name] = REPO.split("/");
+  return JSON.parse(await must("gh", ["api", "graphql", "-f", `query={ repository(owner: "${owner}", name: "${name}") { ${inside} } }`])).data.repository;
+}
+/** While the repository variable RULES is `on`, what people who can merge everything saved as fine, newest first. Each is a JSON string, so that none looks like a heading or ends the list. None when it can't be read, and null while RULES is off. */
+export async function peopleSaid({ asks, reviewing }, on = process.env.RULES) {
+  if (on !== "on") return null;
+  try {
+    const shown = async (inside) => { const repository = await asks(inside); if (!repository?.object) throw new Error("GitHub doesn't show the rules"); return repository; };
+    return (await readRules(shown, mergersOf(await reviewing()))).known.slice(0, 50).map((k) => JSON.stringify(k.words));
+  } catch (e) { console.log(`Without the answers that people gave: ${e.message}`); return []; }
 }
 /** Marks every line from a pull request with "| ", so that nothing in it can pass for a heading or a note of this script, or for the end of the pull request. */
 const theirs = (s) => s.split(/\r\n|[\n\r\v\f\x1c-\x1e\u0085\u2028\u2029]/).map((line) => `| ${line.replace(/<(?=\W*pull_request)/gi, "&lt;")}`).join("\n");
@@ -217,10 +251,47 @@ export function waiting(pulls, now = Date.now()) {
     return !p.isDraft && (!seen || (seen.state === "PENDING" && (seen.description === TWICE || (seen.description === READING && now - Date.parse(seen.createdAt) > 30 * 60_000))));
   }).sort((a, b) => since(a).localeCompare(since(b))).map((p) => p.number);
 }
-async function allOpen() {
-  const [owner, name] = REPO.split("/"), pulls = [];
+
+const pathsOf = (files) => files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean));
+/** Whether a second read is for a pull request with these `files`, which are all of them, or null: site or map code by somebody who can merge everything, and nothing that goes to a person anyway. A new place does, and here its new place.json says that it is one. */
+export function secondFor(files, author, people) {
+  const live = (id) => !files.some((f) => f.filename === `places/${id}/place.json` && /^(added|renamed|copied)$/i.test(f.status));
+  const kinds = kindsOf(files && pathsOf(files), { author, people, live });
+  return kinds.includes("code") && kinds.every((k) => /** @type {readonly string[]} */ (CHOICES).includes(k));
+}
+/** Whether a commit still needs its second read for the first review at `link`. `seen` is the newest `claude-second-read` on it: none, one for an older first review, or one that was cut off. */
+const due = (seen, link, now = Date.now()) => !seen || seen.targetUrl !== link || (/^pending$/i.test(seen.state) && seen.description === READING && now - Date.parse(seen.createdAt) > 30 * 60_000);
+/** The open pull requests that still need a second read, the longest since their first review passed first. `people` are those of "Who can merge". `secondRead` looks at each of them again. */
+export function secondWaiting(pulls, people, now = Date.now()) {
+  return pulls.flatMap((p) => {
+    const contexts = p.commits.nodes[0]?.commit.status?.contexts ?? [], byJob = (context) => contexts.find((c) => c.context === context && c.creator?.login === "github-actions");
+    const first = byJob(CONTEXT), listed = p.files?.nodes ?? [];
+    const files = listed.length === p.files?.totalCount ? listed.map((f) => ({ filename: f.path, status: f.changeType })) : null;
+    const needs = !p.isDraft && p.baseRefName === "main" && first?.state === "SUCCESS" && first.targetUrl?.startsWith(reviewUrl(p.number, "")) && due(byJob(SECOND_CONTEXT), first.targetUrl, now) && secondFor(files, p.author?.login, people);
+    return needs ? [{ number: p.number, since: first.createdAt }] : [];
+  }).sort((a, b) => a.since.localeCompare(b.since)).map((p) => p.number);
+}
+/** At most this many second reads in a round. */
+const SECONDS = 10;
+/** The job has 30 minutes, so no second read starts after 20. The next round does it. */
+const tooLate = () => process.uptime() > 20 * 60;
+/** Gives second reads in order, a few at once, until enough were given or it is too late. One that `read` passes over doesn't count. */
+export async function inTurns(numbers, read, late = tooLate) {
+  for (let i = 0, done = 0; i < numbers.length && done < SECONDS && !late();) {
+    const some = numbers.slice(i, i + Math.min(TOGETHER, SECONDS - done));
+    i += some.length;
+    done += (await Promise.all(some.map(read))).filter(Boolean).length;
+  }
+}
+
+/** The question about the open pull requests. With `second`, also what a second read is chosen by. */
+export function openQuery(second = false) {
+  const [owner, name] = REPO.split("/");
+  return `query($after:String){repository(owner:"${owner}",name:"${name}"){pullRequests(first:50,after:$after,states:OPEN){pageInfo{hasNextPage endCursor} nodes{number isDraft createdAt ${second ? "baseRefName author{login} files(first:100){totalCount nodes{path changeType}} " : ""}timelineItems(last:1,itemTypes:READY_FOR_REVIEW_EVENT){nodes{... on ReadyForReviewEvent{createdAt}}} commits(last:1){nodes{commit{status{contexts{context state description createdAt${second ? " targetUrl creator{login}" : ""}}} checkSuites(first:1){nodes{createdAt}}}}}}}}}`;
+}
+async function allOpen(second = false) {
+  const query = openQuery(second), pulls = [];
   for (let after = null; ;) {
-    const query = `query($after:String){repository(owner:"${owner}",name:"${name}"){pullRequests(first:50,after:$after,states:OPEN){pageInfo{hasNextPage endCursor} nodes{number isDraft createdAt timelineItems(last:1,itemTypes:READY_FOR_REVIEW_EVENT){nodes{... on ReadyForReviewEvent{createdAt}}} commits(last:1){nodes{commit{status{contexts{context state description createdAt}} checkSuites(first:1){nodes{createdAt}}}}}}}}}`;
     const { nodes, pageInfo } = JSON.parse(await must("gh", ["api", "graphql", "-f", `query=${query}`, ...(after ? ["-f", `after=${after}`] : [])])).data.repository.pullRequests;
     pulls.push(...nodes);
     if (!pageInfo.hasNextPage) return pulls;
@@ -231,27 +302,47 @@ async function everyNew(look) {
   const numbers = waiting(await allOpen());
   console.log(numbers.length ? `To read: ${numbers.map((n) => `#${n}`).join(" ")}` : "Every new version has been read");
   if (look) return;
+  const tools = await github();
   // One that fails doesn't stop the others.
-  const read = async (n) => { try { await main(String(n), false); } catch (e) { console.error(`#${n}: ${e.message}`); process.exitCode = 1; } };
+  const each = async (n, does) => { try { return await does(); } catch (e) { console.error(`#${n}: ${e.message}`); process.exitCode = 1; return true; } };
+  const read = (n) => each(n, () => main(String(n), false, false, tools, false));
   for (let i = 0; i < Math.min(numbers.length, ROUND); i += TOGETHER) await Promise.all(numbers.slice(i, Math.min(i + TOGETHER, ROUND)).map(read));
+  if (process.env.SECOND_READ !== "on") return;
+  // Asked anew, so that this round's passes are among them, and also those from before the switch or from a second read that was cut off.
+  const again = secondWaiting(await allOpen(true), mergersOf(await tools.reviewing()));
+  console.log(again.length ? `To read again: ${again.map((n) => `#${n}`).join(" ")}` : "No second read is waiting");
+  await inTurns(again, (n) => each(n, () => secondRead(n, tools)));
 }
 
-export async function askClaude(kind, rules, text, card = false) {
+/** One question about a pull request: what Claude replied, and the words in it. */
+async function question({ model, effort }, schema, rules, text, end) {
   const { default: Anthropic } = await import(process.env.ANTHROPIC_SDK ? pathToFileURL(process.env.ANTHROPIC_SDK).href : "@anthropic-ai/sdk");
-  const { model, effort } = MODELS[kind];
   const stream = new Anthropic().beta.messages.stream({
-    model, max_tokens: 32_000, thinking: { type: "adaptive" }, output_config: { effort, format: { type: "json_schema", schema: schemaFor(kind, card) } },
+    model, max_tokens: 32_000, thinking: { type: "adaptive" }, output_config: { effort, format: { type: "json_schema", schema } },
     system: [{ type: "text", text: rules, cache_control: { type: "ephemeral" } }],
-    messages: [{ role: "user", content: `<pull_request>\n${text}\n</pull_request>\n\nReview the pull request above by your rules, and suggest a headline for its certificate as the answer's format says.` }],
+    messages: [{ role: "user", content: `<pull_request>\n${text}\n</pull_request>\n\nReview the pull request above by your rules${end}` }],
   });
   const reply = await stream.finalMessage();
   console.log(`${reply.model}: ${reply.stop_reason}, ${JSON.stringify(reply.usage)}`);
-  const said = reply.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  return { reply, said: reply.content.filter((b) => b.type === "text").map((b) => b.text).join("") };
+}
+
+export async function askClaude(kind, rules, text, card = false) {
+  const { reply, said } = await question(MODELS[kind], schemaFor(kind, card), rules, text, ", and suggest a headline for its certificate as the answer's format says.");
   // Only for these two: with any other reason, such as a refusal, nothing that Claude wrote counts, as without cards.
   const answer = card && ["end_turn", "max_tokens"].includes(reply.stop_reason) ? answerIn(said) : null;
   if (answer) { if (!answer.card) console.log("The review is whole, but its card isn't, so there is no card"); return answer; }
   if (reply.stop_reason !== "end_turn") throw new Error(`Claude gave no usable answer: ${reply.stop_reason}`);
   return JSON.parse(said);
+}
+
+/** The second read asks for the review alone, without a headline, a turn or a card. Only a finished, whole answer counts. */
+export async function askSecond(rules, text) {
+  const { headline: _, ...properties } = SCHEMA.properties;
+  const { reply, said } = await question(SECOND, { ...SCHEMA, properties }, rules, text, ".");
+  const answer = reply.stop_reason === "end_turn" ? answerIn(said) : null;
+  if (!answer) throw new Error(`Claude gave no usable answer: ${reply.stop_reason}`);
+  return answer;
 }
 
 /** The files a pull request changes, compared with the newest main. GitHub's list of a pull request can be old: after a join with main it still had main's own changes in it, and Claude took them for the contributor's. The comparison names 300 files at most, so a larger pull request still gets that list. `all` says whether any are missing. */
@@ -284,24 +375,98 @@ export async function readGitHub(path, { pages = false, raw = false, token = "",
   return pages ? got : got[0];
 }
 
-async function main(number, look, dry = false) {
-  if (!/^[1-9]\d{0,6}$/.test(number ?? "")) throw new Error(`${dry ? "A card is printed for one pull request only. " : ""}Say which pull request, such as 663`);
+/** Both answers of one review have the same link, so that auto-merge.mjs can tell them from another review's. */
+const reviewUrl = (number, id) => `https://github.com/${REPO}/pull/${number}#review-${id}`;
+/** The first review's pass of this very pull request, written by GitHub's own job. */
+const passed = (s, number) => s?.state === "success" && s.creator?.login === "github-actions[bot]" && s.creator.id === 41898282 && !!s.target_url?.startsWith(reviewUrl(number, ""));
+/** The pull request as `textOf` writes it, from what `filesOf` listed. */
+async function textFor(pull, { files, all }, blob) {
+  // As data only: the text is never run. A file that was deleted has nothing to read.
+  for (const f of files) if (f.patch === undefined && f.changes && f.status !== "removed" && !MADE.test(f.filename)) f.whole = await blob(f.sha).catch(() => undefined);
+  const { text, unread } = textOf({ title: pull.title, body: pull.body, files });
+  if (!all) unread.push("more files than GitHub lists");
+  return { text, unread };
+}
+/** How this script reads and writes GitHub. A round shares one, so that what people said is asked once. */
+async function github() {
   const api = async (path, ...more) => JSON.parse(await must("gh", ["api", `repos/${REPO}/${path}`, ...more]));
   const token = process.env.GH_TOKEN || (await must("gh", ["auth", "token"])).trim(), read = (path, ...more) => readGitHub(path, { token, pages: more.includes("--paginate") });
+  const reviewing = () => readGitHub("contents/docs/reviewing.md?ref=refs/heads/main", { raw: true, token });
+  let said;
+  return { api, read, reviewing, blob: (sha) => readGitHub(`git/blobs/${sha}`, { raw: true, token }), said: () => (said ??= peopleSaid({ asks, reviewing })) };
+}
+const statusOn = (api, sha, context, url) => (state, description) => api(`statuses/${sha}`, "-X", "POST", "-f", `state=${state}`, "-f", `context=${context}`, "-f", `description=${description.slice(0, 140)}`, "-f", `target_url=${url}`);
+const statusesOf = async (api, sha, context) => (await api(`commits/${sha}/statuses?per_page=100`)).filter((s) => s.context === context);
+const findingsOf = (answer) => answer.findings.slice(0, 5).map((f) => `- **${plain(f.file)}:** ${plain(f.problem)} ${plain(f.change)}`).join("\n");
+/** Changes the job's own comment that starts with `mark`, or writes it. */
+async function comment(api, number, mark, body) {
+  const old = (await api(`issues/${number}/comments?per_page=100`, "--paginate", "--slurp")).flat().find((c) => c.user?.login === "github-actions[bot]" && c.body?.startsWith(mark));
+  if (old) await api(`issues/comments/${old.id}`, "-X", "PATCH", "-f", `body=${body}`);
+  else await api(`issues/${number}/comments`, "-X", "POST", "-f", `body=${body}`);
+}
+
+/**
+ * A stronger Claude reads site and map code again, when the first review passed this very commit. `secondFor` says for which pull requests.
+ * Only while the repository variable SECOND_READ is `on`. It reads everything itself, so that a later round can do it too, and anything missing, odd or unreadable
+ * means no second read. `reviewing` reads "Who can merge" from main. Its answer is a check of its own, with the first one's link, so that a second read can't
+ * pass for that of another review. Says whether it gave one.
+ */
+export async function secondRead(number, { api, read, blob, reviewing, said, ask = askSecond, late = tooLate, on = process.env.SECOND_READ }) {
+  if (on !== "on" || late()) return false;
+  const pull = await read(`pulls/${number}`), sha = pull.head.sha;
+  if (pull.state !== "open" || pull.draft || pull.base?.ref !== "main") return false;
+  const statuses = await api(`commits/${sha}/statuses?per_page=100`), first = statuses.find((s) => s.context === CONTEXT);
+  if (!passed(first, number)) return false;
+  const url = first.target_url, seen = statuses.find((s) => s.context === SECOND_CONTEXT && s.creator?.login === "github-actions[bot]");
+  if (!due(seen && { targetUrl: seen.target_url, state: seen.state, description: seen.description, createdAt: seen.created_at }, url)) return false;
+  let people;
+  try { people = mergersOf(await reviewing()); } catch (e) { console.log(`#${number}: no second read, because "Who can merge" couldn't be read: ${e.message}`); return false; }
+  const listed = await filesOf(pull, read);
+  if (!secondFor(listed.all ? listed.files : null, pull.user?.login, people)) return false;
+  const { text, unread } = await textFor(pull, listed, blob);
+  const rules = secondRules(rulesPage(), await said()), status = statusOn(api, sha, SECOND_CONTEXT, url);
+  // As with the first: an older answer stops counting before anything else.
+  const mine = (await status("pending", READING)).id, last = async (id, nth = 0) => (await statusesOf(api, sha, SECOND_CONTEXT))[nth]?.id === id;
+  const say = (state, says) => answerOnce({ status, last }, mine, state, says);
+  const moved = async () => (await api(`pulls/${number}`)).head.sha !== sha;
+  try {
+    // What it couldn't read goes to a person without a question, which costs nothing, and isn't tried again.
+    if (unread.length) { const { state, says } = resultOf({}, unread); await say(state, says); return true; }
+    const answer = await ask(rules, text);
+    if (await moved()) { await say("error", "There is a newer version"); return true; }
+    if (!await last(mine)) return true;
+    // A pass that still names something isn't "nothing found".
+    const { state, says } = resultOf(answer.verdict === "pass" && answer.findings.length ? { verdict: "unsure" } : answer, []);
+    await comment(api, number, SECOND_MARK, [SECOND_MARK, `**Second read: ${says}.** ${plain(answer.summary)}`, findingsOf(answer), `_A stronger AI read ${sha.slice(0, 7)} again. It can be wrong. If it is, say so here, and a person decides._`].filter(Boolean).join("\n\n"));
+    // Asked right before a success: the first review still has to say yes, and nobody may have pushed.
+    if (state === "success") {
+      const [now] = await statusesOf(api, sha, CONTEXT);
+      if (!passed(now, number) || now.target_url !== url) { await say("error", "The first review changed, so a person decides"); return true; }
+      if (await moved()) { await say("error", "There is a newer version"); return true; }
+    }
+    await say(state, says);
+    console.log(`#${number} second read: ${says}`);
+    return true;
+  } catch (e) {
+    await say("error", "Claude couldn't review it, so a person decides");
+    throw e;
+  }
+}
+
+async function main(number, look, dry = false, tools, again = true) {
+  if (!/^[1-9]\d{0,6}$/.test(number ?? "")) throw new Error(`${dry ? "A card is printed for one pull request only. " : ""}Say which pull request, such as 663`);
+  tools ??= await github();
+  const { api, read, blob, said } = tools;
   const pull = await read(`pulls/${number}`), sha = pull.head.sha;
   if (pull.state !== "open" || pull.draft) return console.log(`#${number} is ${pull.draft ? "a draft" : pull.state}, so there is nothing to review`);
-  // Both answers of one review have the same link, so that auto-merge.mjs can tell them from another review's.
-  const id = randomUUID(), status = (state, description) => api(`statuses/${sha}`, "-X", "POST", "-f", `state=${state}`, "-f", `context=${CONTEXT}`, "-f", `description=${description.slice(0, 140)}`, "-f", `target_url=https://github.com/${REPO}/pull/${number}#review-${id}`);
+  const id = randomUUID(), status = statusOn(api, sha, CONTEXT, reviewUrl(number, id));
   // An older answer stops counting before anything else, so nothing merges on it while Claude reads this version again.
   const mine = look || dry ? null : (await status("pending", READING)).id;
   /** Whether any other review of this version has said something since this one's `id`. */
-  const last = async (id, nth = 0) => (await api(`commits/${sha}/statuses?per_page=100`)).filter((s) => s.context === CONTEXT)[nth]?.id === id;
+  const last = async (id, nth = 0) => (await statusesOf(api, sha, CONTEXT))[nth]?.id === id;
   const say = (state, says) => answerOnce({ status, last }, mine, state, says);
-  const { files, all } = await filesOf(pull, read);
-  // As data only: the text is never run. A file that was deleted has nothing to read.
-  for (const f of files) if (f.patch === undefined && f.changes && f.status !== "removed" && !MADE.test(f.filename)) f.whole = await readGitHub(`git/blobs/${f.sha}`, { raw: true, token }).catch(() => undefined);
-  const kind = kindOf(files.flatMap((f) => [f.filename, f.previous_filename].filter(Boolean))), card = dry || process.env.DECISION_CARDS === "on", rules = rulesFor(kind, readFileSync(join(fileURLToPath(import.meta.url), "../../../.github/claude-review.md"), "utf8"), card), { text, unread } = textOf({ title: pull.title, body: pull.body, files });
-  if (!all) unread.push("more files than GitHub lists");
+  const listed = await filesOf(pull, read), { files } = listed, { text, unread } = await textFor(pull, listed, blob);
+  const kind = kindOf(pathsOf(files)), card = dry || process.env.DECISION_CARDS === "on", rules = rulesFor(kind, rulesPage(), card, await said());
   if (look) return console.log(JSON.stringify({ number: pull.number, kind, model: MODELS[kind].model, files: files.length, characters: rules.length + text.length, unread }));
   let answer;
   try { answer = await askClaude(kind, rules, text, card); } catch (e) {
@@ -330,16 +495,15 @@ async function main(number, look, dry = false) {
   // A review of the same version that started later has the last word.
   if (!await last(mine)) return console.log("Another review of this version started later, so this answer doesn't count");
   const { state, says } = resultOf(answer, unread);
-  const findings = answer.findings.slice(0, 5).map((f) => `- **${plain(f.file)}:** ${plain(f.problem)} ${plain(f.change)}`);
   // The headline is hidden, for the certificate, which checks it again with what the merged pull request shows. Claude's card stays last.
-  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findings.join("\n"), order.line, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
-  const old = (await api(`issues/${number}/comments?per_page=100`, "--paginate", "--slurp")).flat().find((c) => c.user?.login === "github-actions[bot]" && c.body?.startsWith(MARK));
+  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findingsOf(answer), order.line, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
   // Also when all is well, so everybody sees that Claude was here (William, December 27, 2026). A newer version changes the same comment, which sends no new email.
-  if (old) await api(`issues/comments/${old.id}`, "-X", "PATCH", "-f", `body=${body}`);
-  else await api(`issues/${number}/comments`, "-X", "POST", "-f", `body=${body}`);
+  await comment(api, number, MARK, body);
   if (!await say(state, says)) return console.log("Another review of this version started later, so this answer doesn't count");
   await setLabel(order.label, pull.labels.map((l) => l.name), api, number);
   console.log(`#${number} ${kind}: ${says}${order.label ? `, ${order.label}` : ""}`);
+  // A round gives the second reads after all of its first reviews. See `everyNew`.
+  if (again) await secondRead(number, tools);
 }
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   const look = process.argv.includes("--look"), dry = process.argv.includes("--card") || process.env.ONLY_CARD === "true";

@@ -1,0 +1,48 @@
+{
+  "id": "w103489908",
+  "name": "Historic Rock Gym",
+  "by": "groundscoreapp2",
+  "facts": {
+    "height": {
+      "value": 11.7,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/103489908"
+  ],
+  "notes": "Footprint split along the OpenStreetMap outline into the lower west annex (5.5 m) and the main 1936 granite gymnasium hall (11.7 m ridge with 3.0 m gable), measured above the 321.2 m average ground from the 2018 USGS 3DEP laser scan (GA_Statewide_B3_2018). Stone Mountain granite wall and dark roof colors are estimated from local granite construction.",
+  "sections": [
+    {
+      "outline": [
+        [33.8055419, -84.1732846],
+        [33.8055419, -84.1731776],
+        [33.8052939, -84.1731776],
+        [33.8052939, -84.1732846]
+      ],
+      "base": 0,
+      "top": 5.5,
+      "roof": "flat",
+      "wall": "#b5ac9a",
+      "roofColor": "#585a5e",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [33.805629, -84.1731776],
+        [33.805629, -84.1729548],
+        [33.8052939, -84.1729548],
+        [33.8052939, -84.1731776]
+      ],
+      "base": 0,
+      "top": 11.7,
+      "roof": "gable",
+      "roofHeight": 3.0,
+      "wall": "#b5ac9a",
+      "roofColor": "#4b4e52",
+      "windows": "separate"
+    }
+  ]
+}

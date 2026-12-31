@@ -133,6 +133,14 @@ test("a page that is open puts what GitHub says now on its list, and never keeps
   assert.equal(now(claudes, { head: OLD, claude: "reading", review: null }).group, "stale", "or hasn't yet");
 });
 
+test("what the files say doesn't count for a newer commit, which can bring other files", () => {
+  const words = queued(1, { claude: "pass", small: true, kinds: ["words"] }), of = (i) => [i.head, i.small, i.kinds], live = (head) => ({ head, review: null, state: "reviewer", why: [], checks: [], claude: "pass", labels: [], assigned: [], draft: false, small: false, slow: false, landing: null, closed: false });
+  const [i] = boardOf([raw(1)], [words], TRUSTED, "").items;
+  assert.deepEqual([of(i), of(refreshed(i, live(HEAD)))], [[HEAD, true, ["words"]], [HEAD, false, ["words"]]]);
+  assert.deepEqual(of(refreshed(i, live(OLD))), [OLD, false, undefined], "pushed while the page was open");
+  assert.deepEqual(of(boardOf([raw(1, [], { headRefOid: OLD })], [words], TRUSTED, "").items[0]), [OLD, false, undefined], "pushed after the list was read");
+});
+
 test("the board asks GitHub once for each 100 open pull requests, at most 3 times", async () => {
   const asked = [], page = (nodes, next) => ({ repository: { pullRequests: { pageInfo: { hasNextPage: !!next, endCursor: next ?? null }, nodes } } });
   const b = await readPulls(async (q) => { asked.push(q); return asked.length === 1 ? page([raw(1, [comment(card()), comment("plain words", { author: { login: "mallory" }, authorAssociation: "NONE" })], { body: `long words ![](${ATTACHED})` }), null], "c1") : page([raw(2)]); }, new Date("2026-12-29T02:00:00Z"));

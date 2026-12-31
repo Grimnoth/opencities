@@ -72,3 +72,5 @@ input, select { font: inherit; }
 .shared-tick { stroke-dasharray: 1; animation: shared-tick .3s .42s ease-out backwards; }
 @media (prefers-reduced-motion: reduce) { .shared, .shared-ring, .shared-tick { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .flap-top { display: none; } .flap-bottom { animation: none; } }
+/* The arrows under a card of the review queue, which point where to swipe. */
+@keyframes way { 50% { transform: translateX(9px); } }

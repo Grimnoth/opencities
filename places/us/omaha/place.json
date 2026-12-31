@@ -1,0 +1,227 @@
+{
+  "id": "us/omaha",
+  "name": "Omaha",
+  "region": "Nebraska",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Omaha",
+      "region": "內布拉斯加州"
+    },
+    "es": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "fr": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "ja": {
+      "name": "Omaha",
+      "region": "ネブラスカ州"
+    },
+    "de": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "pt": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "it": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "ko": {
+      "name": "Omaha",
+      "region": "네브래스카"
+    },
+    "hi": {
+      "name": "ओमहा",
+      "region": "नेब्रास्का"
+    },
+    "pl": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "ru": {
+      "name": "Омаха",
+      "region": "Небраска"
+    },
+    "he": {
+      "name": "Omaha",
+      "region": "נברסקה"
+    },
+    "fi": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "ar": {
+      "name": "Omaha",
+      "region": "نبراسكا"
+    },
+    "id": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "tr": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "vi": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "ne": {
+      "name": "Omaha",
+      "region": "Nebraska"
+    },
+    "th": {
+      "name": "Omaha",
+      "region": "รัฐเนแบรสกา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.256,
+    -95.934
+  ],
+  "reach": 6000,
+  "population": 486051,
+  "populationSource": "https://www.openstreetmap.org/relation/169759",
+  "qualifies": "Omaha has about 486,051 people.",
+  "osm": "relation/169759",
+  "wikidata": "Q43199",
+  "style": "city",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 59286,
+    "drawn": 26000,
+    "recorded": 42,
+    "floors": 636,
+    "guessed": 25322,
+    "sections": 910,
+    "bridges": 620,
+    "trees": 43405,
+    "mappedTrees": 3253,
+    "joined": 33286,
+    "blocks": 23515,
+    "canopy": 93498,
+    "measured": 48931,
+    "notMeasured": 580
+  },
+  "relief": 83,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "private": [
+    "w1301238919",
+    "w1469879537",
+    "w805819190"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 and 2016 laser scans"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/omaha-landmarks.mjs",
+      "used": "Shapes of the Desert Dome, the Bob Kerrey Pedestrian Bridge and the Mutual of Omaha tower"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2020 and 2016 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      41.2628,
+      -95.9292
+    ],
+    "facing": 242,
+    "distance": 1750,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      41.26608,
+      -95.92444
+    ],
+    "facing": 122,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {
+      "id": "w454976793",
+      "name": "Bob Kerrey Pedestrian Bridge",
+      "wikidata": "Q4933016",
+      "names": {
+        "zh": "鮑勃·克里步行橋",
+        "fr": "Passerelle Bob Kerrey",
+        "ja": "ボブ・ケリー歩道橋"
+      }
+    },
+    {
+      "id": "w188284570",
+      "name": "Desert Dome"
+    },
+    {
+      "id": "w107367985",
+      "name": "Durham Museum",
+      "names": {}
+    },
+    {
+      "id": "w256985023",
+      "name": "Joslyn Art Museum",
+      "names": {
+        "zh": "乔斯林美术馆",
+        "es": "Museo de Arte Joslyn",
+        "fr": "Joslyn Art Museum",
+        "ja": "ジョスリン美術館",
+        "de": "Joslyn Art Museum",
+        "pt": "Joslyn Art Museum",
+        "it": "Joslyn Art Museum",
+        "ko": "조슬린 미술관",
+        "pl": "Joslyn Art Museum",
+        "ru": "Художественный музей Джослин",
+        "ar": "متحف جوسلين للفنون"
+      }
+    },
+    {
+      "id": "w1366272332",
+      "name": "First National Bank Tower",
+      "names": {
+        "es": "First National Bank Tower",
+        "fr": "First National Bank Tower",
+        "pl": "First National Bank Tower",
+        "id": "First National Bank Tower"
+      }
+    }
+  ]
+}

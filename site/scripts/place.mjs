@@ -9,6 +9,7 @@ import { boatsOf } from "../../packages/opencities/src/builder/boats.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
 import { settleWater } from "../../packages/opencities/src/builder/water.mjs";
+import { withoutWindows } from "../../packages/opencities/src/builder/windowless.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
 import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
 import { walksOf } from "../../packages/opencities/src/engine/freeways.ts";
@@ -42,7 +43,9 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const facts = existsSync(join(folder, "facts.json")) ? json(join(folder, "facts.json")) : {};
   // The older Market Street map drew underground station halls across the sidewalks.
   const buried = id === "us/san-francisco" ? json(join(folder, "street.json")).buried.filter((key) => facts[key]?.use === "train_station") : [];
-  const original = JSON.parse(raw.toString("utf8")), data = buried.length ? withoutBuildings(original, new Set(buried)) : original;
+  const original = JSON.parse(raw.toString("utf8")), above = buried.length ? withoutBuildings(original, new Set(buried)) : original;
+  // Tanks, bridge piers and the like get plain walls.
+  const blank = existsSync(join(folder, "windowless.json")) ? json(join(folder, "windowless.json")) : [], data = blank.length ? withoutWindows(above, blank) : above;
   // A park can have distant terrain without aerial imagery. Keep the relief
   // but skip the missing texture in both the squares and the full scene.
   if (data.beyond && !data.beyond.bare && !existsSync(join(folder, "beyond.webp"))) {
@@ -60,7 +63,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans });
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shared || smoothed || sites || calm || walks.length || buried.length ? JSON.stringify(data) : raw;
+  const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);

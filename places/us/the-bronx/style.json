@@ -1,0 +1,10 @@
+{
+  "about": "Tan, buff and red brick apartment houses along the Grand Concourse, limestone and pale stone civic buildings, and brick and light-sided houses farther east and north.",
+  "walls": ["#b99a78", "#9c5f49", "#c9b08d", "#8b5342", "#d8cfbf", "#ac7d5f", "#e2ddd2"],
+  "roofs": ["#a3a19d", "#84827f", "#c2bfb9"],
+  "ground": "#9e9b93",
+  "road": "#606064",
+  "green": "#5f7a48",
+  "tiles": ["#5b5f63", "#6e6863", "#4f5357", "#74594c", "#66705f"],
+  "glass": 0.08
+}

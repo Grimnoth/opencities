@@ -28,11 +28,13 @@ export const MAPS = ["contribute", "use", "explore"] as const;
 export const PAGES = [...MAPS, "passport"] as const;
 /** The project's own pages, which only link to each other. The first lists the rest. They have an address in every language too, as in /zh/dev/queue. */
 export const DEV = ["dev", "dev/metrics", "dev/queue"] as const;
+/** Project pages with language addresses that don't belong in the row of tabs or the list on /dev. */
+const DEV_MORE = ["dev/queue/rules"] as const, DEV_ADDRESSES = [...DEV, ...DEV_MORE] as const;
 export const OTHERS = (Object.keys(LANGUAGES) as Language[]).filter((l) => l !== "en");
 /** The site's other pages and folders. No place may be called one of these. `npm run check` has the same list, and the tests compare them. */
 export const TAKEN = ["about", "api", "avatars", "badges", "brand", "certificates", "contributors", "dev", "drive", "music", "places", "privacy", "share", "shared-map", "tours", "viewer", "wish"] as const;
 // A language comes before a page, as in /zh/use, and after a place, as in /boston/zh. Before a place it would look like a country: old links such as /fr/paris mean Paris in English.
-const ADDRESS = `^(?:(?:/(${OTHERS.join("|")}))?(/|/(?:${[...PAGES, ...DEV].join("|")}))?|(/(?!(?:${[...PAGES, ...TAKEN].join("|")})(?:/|$))[a-z][a-z0-9-]{2,})(?:/(${OTHERS.join("|")}))?)/?$`;
+const ADDRESS = `^(?:(?:/(${OTHERS.join("|")}))?(/|/(?:${[...PAGES, ...DEV_ADDRESSES].join("|")}))?|(/(?!(?:${[...PAGES, ...TAKEN].join("|")})(?:/|$))[a-z][a-z0-9-]{2,})(?:/(${OTHERS.join("|")}))?)/?$`;
 /** Where a place is on the site: `us/boston` is at /boston. Its country stays out of the address. */
 export const pathOf = (id: string) => `/${id.split("/").at(-1)}`;
 /** Splits an address such as /zh/use or /boston/zh into its language and the rest. Pages without an address in each language give nothing. */
@@ -43,7 +45,7 @@ export const readAddress = (path: string): { language: Language | null; rest: st
 /** The address of a page in a language. English has the short one. */
 export const addressIn = (language: Language, rest: string) => {
   const [, path, more] = rest.match(/^([^?]*)(.*)$/)!;
-  return language === "en" ? rest : path === "/" ? `/${language}${more}` : ([...PAGES, ...DEV] as string[]).includes(path.slice(1)) ? `/${language}${path}${more}` : `${path}/${language}${more}`;
+  return language === "en" ? rest : path === "/" ? `/${language}${more}` : ([...PAGES, ...DEV_ADDRESSES] as string[]).includes(path.slice(1)) ? `/${language}${path}${more}` : `${path}/${language}${more}`;
 };
 /** What a page asks for first: the address, then what someone chose, then their browser. A page without its own address keeps the language of the last one. */
 export const EARLY = `(function(){var d=document.documentElement,g=function(s,k){try{return self[s].getItem(k)}catch(e){return null}},m=location.pathname.match(new RegExp(${JSON.stringify(ADDRESS)})),r=[m?m[1]||m[4]:g("sessionStorage","${KEY}"),g("localStorage","${KEY}")].concat(navigator.languages||[]),l="en";for(var i=0;i<r.length;i++){var c=(r[i]||"").toLowerCase().split("-")[0];if(${JSON.stringify(Object.keys(LANGUAGES))}.indexOf(c)>=0){l=c;break}}if(l!="en"){d.lang=l;d.dir=${JSON.stringify(RTL)}.indexOf(l)<0?"ltr":"rtl";d.setAttribute("data-wait","");setTimeout(function(){d.removeAttribute("data-wait")},2500)}})()`;

@@ -23,7 +23,7 @@ export function once<T>(read: () => Promise<T>): () => Promise<T> {
 export const queue = unstable_cache(once(async () => {
   const places = await allPlaces(), ids = new Set(places.map((p) => p.id));
   return readQueue(graph, (id) => ids.has(id), new Date(), places);
-}), ["review-queue-words"], { revalidate: 300 });
+}), ["review-queue-swipe-kinds"], { revalidate: 300 });
 
 /** The pulse, kept for an hour. About 10 questions to GitHub's REST answers, at most 36, and it works without a token. */
 export const pulse = unstable_cache(once(() => readPulse(<T,>(path: string) => github<T>(path, { cache: "no-store" })).then((p) => ({ at: new Date().toISOString(), ...p }))), ["dev-pulse"], { revalidate: 3600 });

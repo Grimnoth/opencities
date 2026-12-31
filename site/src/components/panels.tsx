@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useState } from "react";
 import type { Picked } from "opencities/engine";
 import { nowIn, openNow, readHours } from "opencities/hours";
-import { type About, aboutBuilding, web } from "@/lib/about";
+import { type About, aboutBuilding, mapPage, web } from "@/lib/about";
 import { type Listed, SITE } from "@/lib/brand";
 import { T, useText } from "./text";
 import { type Key, localeOf, pathOf, unitsOf } from "@/lib/language";
@@ -125,7 +125,7 @@ function Wild({ picked: { id, sight: s }, place }: { picked: Extract<Picked, { t
       <ReportWrong key={id} place={place.id} on={id} onSent={reported.add} />
       <Copy fold color="bg-[#f3c56b] text-black hover:brightness-110" label={t(reported.known.length ? "improve.sight.fix" : "improve.sight")} text={contributePrompt(text, { place, building: { id, name: s.name, at: s.at }, reported: reported.known.map((tag) => t(`report.${tag}`)) })} />
       <p className="-mt-2 text-[15px] text-muted">{t("paste.building")}</p>
-      <p className="text-[15px]"><Out href={`https://www.openstreetmap.org/node/${id.slice(1)}`}>OpenStreetMap</Out></p>
+      <p className="text-[15px]"><Out href={mapPage(id)}>OpenStreetMap</Out></p>
     </>
   );
 }
@@ -142,7 +142,7 @@ function Site({ picked: { facts, edit, id, at }, place }: { picked: Extract<Pick
       <p className="flex flex-wrap gap-2">
         <Go href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: named ? `${named}, ${place.name}` : at.join(",") })}`}>{t("link.google")}</Go>
       </p>
-      <p className="text-[15px]"><Out href={`https://www.openstreetmap.org/${id[0] === "w" ? "way" : "relation"}/${id.slice(1)}`}>OpenStreetMap</Out></p>
+      <p className="text-[15px]"><Out href={mapPage(id)}>OpenStreetMap</Out></p>
     </>
   );
 }
@@ -214,7 +214,7 @@ function Building({ picked: { facts: f, edit, id, at }, place, onMakers }: { pic
       <p className="-mt-2 text-[15px] text-muted">{t("paste.building")}</p>
       {edit?.notes && <p>{edit.notes}</p>}
       <p className="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
-        <Out href={`https://www.openstreetmap.org/${id[0] === "w" ? "way" : "relation"}/${id.slice(1)}`}>OpenStreetMap</Out>
+        <Out href={mapPage(id)}>OpenStreetMap</Out>
         {edit?.shapeSources?.map((u) => <Out key={u} href={u}>{t("fact.shape", { site: new URL(u).hostname.replace("www.", "") })}</Out>)}
       </p>
     </>

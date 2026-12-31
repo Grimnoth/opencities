@@ -1,0 +1,149 @@
+{
+  "id": "th/narathiwat",
+  "name": "Narathiwat",
+  "region": "Narathiwat Province",
+  "country": "Thailand",
+  "names": {
+    "zh": {
+      "name": "那拉提瓦",
+      "region": "那拉提瓦府"
+    },
+    "fr": {
+      "name": "Narathiwat",
+      "region": "Narathiwat"
+    },
+    "th": {
+      "name": "นราธิวาส",
+      "region": "จังหวัดนราธิวาส"
+    },
+    "de": {
+      "name": "Narathiwat",
+      "region": "Provinz Narathiwat"
+    }
+  },
+  "kind": "city",
+  "center": [
+    6.432,
+    101.8255
+  ],
+  "reach": 5000,
+  "population": 40521,
+  "populationSource": "https://www.openstreetmap.org/node/1597696141",
+  "qualifies": "Narathiwat has about 40,521 people.",
+  "osm": "node/1597696141",
+  "wikidata": "Q271442",
+  "style": "chiang-mai",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 256,
+    "drawn": 256,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 253,
+    "sections": 5,
+    "bridges": 10,
+    "trees": 60011,
+    "mappedTrees": 11,
+    "joined": 34562,
+    "blocks": 18201,
+    "canopy": 680712
+  },
+  "relief": 68,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      6.443521,
+      101.822339
+    ],
+    "facing": 295,
+    "distance": 100,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      6.4435,
+      101.82225
+    ],
+    "facing": 305,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {
+      "id": "w173564010",
+      "name": "Narathiwat Provincial Mosque",
+      "names": {
+        "th": "มัสยิดประจำจังหวัดนราธิวาส"
+      }
+    },
+    {
+      "id": "n1843468592",
+      "name": "Narathiwat Clock Tower",
+      "names": {
+        "th": "หอนาฬิกานราธิวาส"
+      }
+    },
+    {
+      "id": "w585527219",
+      "name": "Narathiwat City Museum",
+      "names": {
+        "th": "พิพิธภัณฑ์เมืองนราธิวาส"
+      }
+    },
+    {
+      "id": "n14423198022",
+      "name": "Kow Leng Jee Shrine",
+      "names": {
+        "th": "ศาลเจ้าโก้วเล้งจี่"
+      }
+    },
+    {
+      "id": "w1594754375",
+      "name": "Jatukam Ramathep Hall",
+      "names": {
+        "th": "วิหารองค์พ่อจตุคามรามเทพ"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2025"
+    }
+  ]
+}
