@@ -16,3 +16,4 @@ To rebuild, run
 - **The photo is from December 18, 2021,** a day without clouds over the map and with short shadows. Sentinel-2 pictures from before 2022 start at 0, not at 1000, so `range` does too.
 - **The lakes can't get more turquoise from here.** The engine mixes the photo of a lake with one water color that all places share.
 - **Estimated:** the share of the two southern beeches (80% lenga, 20% ñire) and the walls of most buildings.
+- **The card needs a view of its own,** because the opening one cuts off the summits there: `ZOOM=1 VIEW="-51.0195,-73.004,352,4100,0.09" node site/scripts/pictures.mjs cl/torres-del-paine`.
