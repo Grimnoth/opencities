@@ -129,7 +129,7 @@ Without a `GITHUB_TOKEN` the page says it can't show anything.
 - **Next up,** and then what is stuck, with the reason and who has to do something. "Approve again" leads to its card, and an approval can be taken back here.
 - **Recent trains and what was merged by hand,** also a push to `main` without a pull request.
 
-`readTrains` in `site/src/lib/trains.ts` reads all of it from the runs of the workflows on GitHub, about 6 questions, kept for 20 seconds. A train says why it left a pull request behind in a notice called "Merge train", one line of JSON: `{"v":1,"job":"compose","lane":"slow","notes":[],"out":[{"number":31,"why":"…"}],"later":[]}`. Without one the page says that the reason wasn't recorded.
+`readTrains` in `site/src/lib/trains.ts` reads all of it from the runs of the workflows on GitHub, about 6 questions, kept for 20 seconds. A train says why it left a pull request behind in a notice called "Merge train", one line of JSON: `{"v":1,"job":"compose","lane":"slow","notes":[],"out":[{"number":31,"why":"…"}],"later":[]}`. Without one the page gives no reason.
 
 ## Submit on the page
 
@@ -149,6 +149,7 @@ The button says Approve. In a card, in the copied JSON and in the commands the s
 - **A conflict doesn't refuse it.** GitHub works out the conflicts anew each time `main` moves, and the train asks git itself before it lands anything.
 - **Each one stands alone.** One that is refused doesn't stop the others. Sending again writes only what is missing, so nothing is posted twice.
 - **After the mark it looks once more,** as `npm run decided` does, and takes its own mark back if something changed meanwhile. If GitHub doesn't let it, or the connection breaks before the answer comes, the page says that it may still go live, with a button to take it back.
+- **A lost connection isn't a failure.** The server writes one decision after another and goes on when nobody listens, as when a phone shows another app. The page counts them while it waits, and stops waiting after a minute of silence. Then it asks GitHub what is there, for up to two minutes, with a dry run that writes nothing. "Not sent" stands only over what GitHub doesn't have, and "Not confirmed" over a Go that nobody can say anything about.
 - **Take back** shows once a Go waits for the train, or when no answer came for it, and works until a train lands it. It also wins over a Submit that began before it, as when the connection broke and GitHub is still being written to. The Go is then no longer chosen on the page, and its note stays. After it has landed, only undoing the merge does.
 - **A choice in a card's own words** is for an agent. Copy it as JSON.
 - It never merges, pushes, or changes a label or `hold`.

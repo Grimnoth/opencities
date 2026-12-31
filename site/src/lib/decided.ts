@@ -45,8 +45,17 @@ export const live = once(async () => {
   return { at: new Date(kept.at).toISOString(), ...kept.answer };
 });
 
+/** The merged pull requests that the queue knew last. Next.js doesn't read one cache inside another, so `trainsKept` can't ask for them itself. */
+let mergedLast: Queue["merged"] = [];
+const keptForPages = unstable_cache(once(async () => readTrains(graph, mergedLast, await allPlaces())), ["dev-trains"], { revalidate: 20 });
+/**
+ * The merge trains as somebody last saw them, for a page that opens. It gets the old answer at once, and GitHub is asked again behind it, because its answer takes several seconds. The open page then asks /api/trains by itself.
+ * Only when nobody ever asked does it wait.
+ */
+export async function trainsKept(): Promise<Trains> { mergedLast = (await queue()).merged; return keptForPages(); }
+
 let keptTrains: { at: number; answer: Trains | null } | null = null;
-/** The merge trains as they are now, for /dev/merge-queue, kept for 20 seconds in the same way. About 6 questions, and at most 10. */
+/** The merge trains as they are now, for pages that stay open, kept for 20 seconds in this server's memory, as `live` is. About 6 questions, and at most 10. */
 export const trains = once(async (): Promise<Trains> => {
   if (!keptTrains || Date.now() - keptTrains.at > 20_000) {
     const now = new Date();

@@ -31,6 +31,16 @@ test("two maps have the same ground on both sides of the line between them", () 
   for (let z = -900; z <= 900; z += 50) for (let x = -590; x < -400; x += 5) assert.ok(Math.abs((now(x + 5, z) - was(x + 5, z)) - (now(x, z) - was(x, z))) < 0.8);
 });
 
+test("the other map follows the ground past the edge of the one it takes over from", () => {
+  // The first one owns everything as far as it goes, and its ground goes on for 200 m. People see the line up to half a square of 45 m from the true one.
+  const box = [[[-0.1, -0.1], [-0.1, 0.1], [0.1, 0.1], [0.1, -0.1]]], a = { ...map("aa/a", 0, 51, hill), reach: 800, border: box }, b = map("aa/b", 1200, 81, (x, y) => hill(x, y) + 3), after = met(b, a);
+  const [f, was, now] = [a, b, after].map((m) => groundOf(m.hills));
+  for (let z = -500; z <= 500; z += 7) for (const x of [780, 795, 805, 822]) {
+    assert.ok(Math.abs(f(x, z) - was(x - 1200, z)) > 1.5);
+    assert.ok(Math.abs(f(x, z) - now(x - 1200, z)) < 0.35, `${x}, ${z}`);
+  }
+});
+
 test("of two maps with the same grid, exactly one changes", () => {
   const a = map("aa/a", 0, 51, hill), b = map("aa/b", 1200, 51, (x, y) => hill(x, y) + 1), [p, q] = [met(a, b), met(b, a)];
   assert.equal(p, a); assert.notEqual(q, b);

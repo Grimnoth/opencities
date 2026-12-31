@@ -1,0 +1,13 @@
+{
+ "id": "w89571506",
+ "name": "San Agustin Church",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 28,
+   "source": "https://api.openstreetmap.org/api/0.6/way/89571506/full.json",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "The 28 m is OpenStreetMap's, for the top of the bell tower without the cross. The shape is our own model, in site/scripts/art/manila-san-agustin.mjs."
+}

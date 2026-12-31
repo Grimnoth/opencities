@@ -367,6 +367,8 @@ test("The front of a card has its whole question, with what the answer hangs on"
   const front = (more, claude = "unsure") => frontOf({ claude, card: more && { questions: [], fact: "", risk: "", by: CLAUDE, claude: true, ...more } }), long = `Is ${"a very long question ".repeat(9)}fine?`;
   assert.deepEqual(front({ questions: [long, "Is the photo free?"], fact: "It dates from 1954.", risk: "Slower phones." }), { asks: long, of: 2, fact: "It dates from 1954." });
   assert.equal(front({ questions: ["Is it fine?"], risk: "Slower phones. And more." }).fact, "Slower phones.", "an older card has no fact");
+  assert.equal(front({ risk: "I could not open the photos, links or the running site. Slower phones." }).fact, "Slower phones.", "what Claude couldn't open is no reason");
+  assert.equal(front({ risk: "I couldn't run it.", glance: "Lyon joins the map" }).fact, "Lyon joins the map");
   assert.deepEqual(front({ risk: "Slower phones." }), { asks: "", of: 0, fact: "Slower phones." }, "unsure without a question");
   assert.equal(front({ questions: ["Is it fine?"], claude: false }, "pass").asks, "Is it fine?", "a maintainer's card");
   for (const none of [front(null), front({}), front({ risk: "Slower phones." }, "pass"), front({ risk: "Slower phones.", claude: false })]) assert.equal(none, null);

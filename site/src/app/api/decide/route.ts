@@ -49,8 +49,8 @@ export async function POST(request: Request) {
     start(to) {
       // An empty line sends the headers now, with the renewed cookie, so that the page's next request needn't wait for this one to end.
       to.enqueue(new TextEncoder().encode("\n"));
-      const tell = (a: Answer) => { try { to.enqueue(new TextEncoder().encode(`${JSON.stringify(a)}\n`)); } catch { /* Nobody reads it any more. */ } };
-      work = (back ? undo(back, tools).then(tell) : submit(batch!, tools, tell)).then(() => { try { to.close(); } catch { /* The same. */ } });
+      const tell = (a: Answer | { wrote: number }) => { try { to.enqueue(new TextEncoder().encode(`${JSON.stringify(a)}\n`)); } catch { /* Nobody reads it any more. */ } };
+      work = (back ? undo(back, tools).then(tell) : submit(batch!, tools, tell, (n) => tell({ wrote: n }))).then(() => { try { to.close(); } catch { /* The same. */ } });
     },
   });
   after(() => work);

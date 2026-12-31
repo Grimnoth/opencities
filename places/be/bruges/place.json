@@ -1,0 +1,227 @@
+{
+  "id": "be/bruges",
+  "name": "Bruges",
+  "region": "West Flanders",
+  "country": "Belgium",
+  "names": {
+    "zh": {
+      "name": "布鲁日",
+      "region": "West-Vlaanderen"
+    },
+    "es": {
+      "name": "Brujas",
+      "region": "Flandes Occidental"
+    },
+    "fr": {
+      "name": "Bruges",
+      "region": "Flandre-Occidentale"
+    },
+    "ja": {
+      "name": "ブルッヘ",
+      "region": "West-Vlaanderen"
+    },
+    "de": {
+      "name": "Brügge",
+      "region": "Westflandern"
+    },
+    "pt": {
+      "name": "Bruges",
+      "region": "West-Vlaanderen"
+    },
+    "it": {
+      "name": "Bruges",
+      "region": "Fiandre Occidentali"
+    },
+    "ko": {
+      "name": "브뤼허",
+      "region": "West-Vlaanderen"
+    },
+    "hi": {
+      "name": "ब्रूज",
+      "region": "West-Vlaanderen"
+    },
+    "pl": {
+      "name": "Brugia",
+      "region": "Flandria Zachodnia"
+    },
+    "ru": {
+      "name": "Брюгге",
+      "region": "Западная Фландрия"
+    },
+    "he": {
+      "name": "ברוז'",
+      "region": "West-Vlaanderen"
+    },
+    "fi": {
+      "name": "Brygge",
+      "region": "West-Vlaanderen"
+    },
+    "ar": {
+      "name": "بروج",
+      "region": "فلاندر الغربية"
+    },
+    "id": {
+      "name": "Brugge",
+      "region": "West-Vlaanderen"
+    },
+    "tr": {
+      "name": "Brüj",
+      "region": "West-Vlaanderen"
+    },
+    "vi": {
+      "name": "Brugge",
+      "region": "West-Vlaanderen"
+    },
+    "ne": {
+      "name": "Brugge",
+      "region": "West-Vlaanderen"
+    },
+    "th": {
+      "name": "Brugge",
+      "region": "West-Vlaanderen"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.2087,
+    3.2243
+  ],
+  "reach": 2300,
+  "population": 117639,
+  "populationSource": "https://www.openstreetmap.org/relation/562654",
+  "qualifies": "Bruges has about 117,639 people.",
+  "osm": "relation/562654",
+  "wikidata": "Q12994",
+  "style": "bruges",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    460,
+    1058,
+    2415
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 41350,
+    "drawn": 41350,
+    "recorded": 40535,
+    "floors": 56,
+    "guessed": 759,
+    "sections": 53146,
+    "bridges": 34,
+    "trees": 43687,
+    "mappedTrees": 43687
+  },
+  "relief": 5,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      51.2082,
+      3.2248
+    ],
+    "facing": 35,
+    "distance": 300,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      51.20915,
+      3.22415
+    ],
+    "facing": 158,
+    "rise": 0.12
+  },
+  "landmarks": [
+    {"id":"r206668","name":"Belfry of Bruges","wikidata":"Q2441211","names":{"zh":"布鲁日钟楼","es":"Campanario de Brujas","fr":"Beffroi de Bruges","ja":"ブルッヘの鐘楼","de":"Belfried von Brügge","it":"Belfort di Bruges","ko":"브뤼허의 종탑","ru":"Белфорт","he":"מגדל הפעמונים","ar":"برج جرس بروج","id":"Menara Lonceng Brugge","tr":"Brugge Çan Kulesi"}},
+    {"id":"w92235134","name":"Church of Our Lady","names":{"zh":"圣母教堂","es":"Iglesia de Nuestra Señora","fr":"Église Notre-Dame de Bruges","ja":"聖母教会","de":"Liebfrauenkirche","pt":"Igreja de Nossa Senhora","it":"Chiesa di Nostra Signora","ko":"성모교회","hi":"अवर लेडी गिरजाघर","pl":"Kościół Najświętszej Marii Panny w Brugii","ru":"Церковь Богоматери","he":"כנסיית גבירתנו","ar":"كنيسة السيدة العذراء","tr":"Meryem Ana Kilisesi"}},
+    {"id":"r13261411","name":"St. Salvator's Cathedral","names":{"zh":"圣救主主教座堂","es":"Catedral de Brujas","fr":"Cathédrale Saint-Sauveur de Bruges","ja":"救世主大聖堂","de":"Sint-Salvatorskathedraal","pt":"Catedral de São Salvador","it":"Cattedrale di San Salvatore","hi":"सिंट-साल्वाटोरस्कातेड्राल","pl":"Katedra Świętego Zbawiciela w Brugii","ru":"Собор Христа-Спасителя","id":"Katedral Bruges"}},
+    {"id":"w100857109","name":"Kruispoort","names":{"zh":"十字门","fr":"Kruispoort","de":"Kruispoort","it":"Kruispoort","tr":"Haç Kapısı"}},
+    {"id":"w218084313","name":"Sint-Janshuismolen","names":{"fr":"Sint-Janshuismolen","de":"Sint-Janshuismolen"}}
+  ],
+  "private": [
+    "w101508025",
+    "w102857577",
+    "w147039906",
+    "w151777127",
+    "w156306374",
+    "w162445542",
+    "w169445631",
+    "w238152047",
+    "w303636219",
+    "w370190107",
+    "w508194540",
+    "w508807349",
+    "w511359853",
+    "w749356985"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Digitaal Hoogtemodel Vlaanderen II, terrain model 1 m (2013 to 2015). Bron: Digitaal Vlaanderen, edited by OpenCities",
+      "license": "Modellicentie Gratis Hergebruik Vlaanderen 1.0",
+      "url": "https://metadata.vlaanderen.be/srv/dut/catalog.search#/metadata/f52b1a13-86bc-4b64-8256-88cc0d1a8735",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Digitaal Hoogtemodel Vlaanderen II, surface model 1 m (2013 to 2015). Bron: Digitaal Vlaanderen, edited by OpenCities",
+      "license": "Modellicentie Gratis Hergebruik Vlaanderen 1.0",
+      "url": "https://metadata.vlaanderen.be/srv/dut/catalog.search#/metadata/0da2e5e4-6886-426b-bb82-c0ffe6faeff6",
+      "used": "Heights and shapes of roofs, trees, and heights of the landmark models"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights of Digitaal Hoogtemodel Vlaanderen II (Bron: Digitaal Vlaanderen)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/206668",
+      "used": "Shape of Belfry of Bruges"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights of Digitaal Hoogtemodel Vlaanderen II (Bron: Digitaal Vlaanderen)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/92235134",
+      "used": "Shape of Church of Our Lady"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights of Digitaal Hoogtemodel Vlaanderen II (Bron: Digitaal Vlaanderen)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/13261411",
+      "used": "Shape of St. Salvator's Cathedral"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights of Digitaal Hoogtemodel Vlaanderen II (Bron: Digitaal Vlaanderen)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/100857109",
+      "used": "Shape of Kruispoort"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights of Digitaal Hoogtemodel Vlaanderen II (Bron: Digitaal Vlaanderen)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/218084313",
+      "used": "Shape of Sint-Janshuismolen"
+    },
+    {
+      "name": "OpenStreetMap contributors, with heights of Digitaal Hoogtemodel Vlaanderen II (Bron: Digitaal Vlaanderen)",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/221397599",
+      "used": "Shape of Provincial Court"
+    },
+    {
+      "name": "Luchtopnamen Digitaal Vlaanderen, summer photos of 2021, edited by OpenCities",
+      "license": "Modellicentie Gratis Hergebruik Vlaanderen 1.0",
+      "url": "https://metadata.vlaanderen.be/srv/dut/catalog.search#/metadata/1e4541ad-b2b1-46e9-b641-1b02238b91c5",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "Inventaris Onroerend Erfgoed, agentschap Onroerend Erfgoed, edited by OpenCities",
+      "license": "Modellicentie Gratis Hergebruik Vlaanderen 1.0",
+      "url": "https://inventaris.onroerenderfgoed.be/hergebruik",
+      "used": "Which old houses have a stepped gable, which way their ridge runs and what their front is painted"
+    }
+  ]
+}

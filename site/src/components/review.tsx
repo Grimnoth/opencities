@@ -7,7 +7,7 @@ import { distinctRules, kindsText, undoRule, useRules, type RulePlan, type RuleR
 import { Because, Confirm, decide, First, MAIN, Name, SECOND, UndoIt, type One as Decided, type Sent } from "@/components/submit";
 import { Swipe } from "@/components/swipe";
 import { T, useText } from "@/components/text";
-import { NotSent, NotUndone, Toast } from "@/components/toast";
+import { Count, NotSent, NotUndone, Toast } from "@/components/toast";
 import { alone, undo } from "@/lib/ask";
 import { REPO } from "@/lib/brand";
 import { aged, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No } from "@/lib/decide";
@@ -346,7 +346,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
           setStay((all) => forgetOne(all, a.number));
           setRulePicks((all) => { const next = { ...all }; delete next[rulePickKey(list.find((o) => o.said.number === a.number)!.i)]; return next; });
         }
-      });
+      }, { wrote: (n) => { if (alive.current) setSent((old) => old.map((s) => (s.said.number === n ? { ...s, wrote: true } : s))); } });
       const works = distinctRules(list.flatMap((o) => o.rules)).filter((rule) => rule.sources.some((n) => { const answer = answersNow.get(n); return !!answer && "ok" in answer && answer.ok === "train"; }));
       for (const rule of works) {
         if (!alive.current) return;
@@ -358,7 +358,8 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
     setSent((old) => [...list.map((o) => ({ ...o, answer: null, at: 0, heard: 0 })), ...old.filter((s) => !numbers.has(s.said.number))]);
     setSaid(""); setText("");
     setToast({ pulls: [...numbers], rules: distinctRules(list.flatMap((o) => o.rules)).map((r) => r.key) });
-    await alone(work);
+    // Another tab that never ends its own Submit would keep this one waiting for good. Nothing was sent then.
+    await alone(work).catch(() => { if (alive.current) setSent((old) => old.map((s) => (numbers.has(s.said.number) && !s.answer ? { ...s, answer: { number: s.said.number, why: "down" }, at: Date.now() } : s))); });
     again();
   };
   const shown = items.filter((i) => !filter || theirs(i)), decided = (i: Item) => answers(choices[i.number], i) && !!choices[i.number].choice;
@@ -395,7 +396,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
   const copy = async () => {
     const json = JSON.stringify(copied(b, mine, choices, filter || null, new Date()), null, 2);
     setText(json);
-    try { await navigator.clipboard.writeText(json); setSaid("copied"); } catch { setSaid("manual"); }
+    try { await navigator.clipboard.writeText(json); setSaid("copied"); setTimeout(() => setSaid((now) => (now === "copied" ? "" : now)), 6000); } catch { setSaid("manual"); }
   };
   const forget = () => { try { localStorage.removeItem(KEY); } catch { /* storage is blocked */ } setChoices({}); setRulePicks({}); setText(""); setSaid(""); };
   const main = may ? "submit" : account?.on && !account.who && b.queue.tip ? "signin" : "copy";
@@ -438,6 +439,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
   // Those that GitHub or our own server refused stay on the page until somebody does something about them or closes the box. One that has landed since has nothing left to say.
   const refused = sent.filter((s) => !!s.answer && "why" in s.answer && !landed.some((m) => m.number === s.said.number)), badRules = ruleSent.filter((r) => !!r.answer && !rulesChanged(r.answer));
   const unmade = sent.filter((s) => s.stuck && !landed.some((m) => m.number === s.said.number)), stuckRules = ruleSent.filter((r) => r.error && !r.undone);
+  const unsure = (s: Sent) => !!s.answer && "why" in s.answer && s.answer.why === "still";
   const retry = (s: Sent) => { const i = all.find((x) => x.number === s.said.number); if (i && answers(choices[i.number], i)) setAsking([sentOf(i)]); };
   const laneOf = (s: Sent) => { const i = b.items.find((x) => x.number === s.said.number); return i ? placeOf({ ...i, cleared: { who: "", at: "~" } }, null)?.lane ?? null : null; };
   const writes = mayChoose(account?.who, rulesNow, false), rulesAllowed = mayChoose(account?.who, rulesNow) && !!account?.who?.may;
@@ -453,9 +455,10 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
   };
   return (
     <div className="ph-no-capture grid grid-cols-1 gap-5">
-      {(refused.length > 0 || badRules.length > 0) && <NotSent sent={refused} rules={badRules} head={(n) => all.find((x) => x.number === n)?.head} saw={(s) => saw(s.said.number, s.heard)} retry={retry} undone={(s, a) => { undoneOne(s, a); again(); }} close={() => { setSent((old) => old.filter((s) => !refused.includes(s))); setRuleSent((old) => old.filter((r) => !badRules.includes(r))); }} />}
+      {/* Those that GitHub may have, although nobody can say, never stand under "Not sent". */}
+      {[{ some: refused.filter((s) => !unsure(s)), rules: badRules }, { some: refused.filter(unsure), rules: [] }].map(({ some, rules }, n) => (some.length > 0 || rules.length > 0) && <NotSent key={n} sent={some} rules={rules} head={(n) => all.find((x) => x.number === n)?.head} saw={(s) => saw(s.said.number, s.heard)} retry={retry} undone={(s, a) => { undoneOne(s, a); again(); }} close={() => { setSent((old) => old.filter((s) => !some.includes(s))); setRuleSent((old) => old.filter((r) => !rules.includes(r))); }} />)}
       {(unmade.length > 0 || stuckRules.length > 0) && <NotUndone sent={unmade} rules={stuckRules} undone={(s, a) => { undoneOne(s, a); again(); }} undoRule={(r) => void undoRuleResult(r)} close={() => { setSent((old) => old.map((s) => (s.stuck ? { ...s, stuck: undefined } : s))); setRuleSent((old) => old.map((r) => (r.error ? { ...r, error: "" } : r))); }} />}
-      {toast && <Toast key={toast.pulls.join()} sent={sent.filter((s) => toast.pulls.includes(s.said.number))} rules={ruleSent.filter((r) => toast.rules.includes(r.key))} busy={sending || !!toast.undoing} lane={laneOf} can={undos(toast).pulls.length + undos(toast).rules.length > 0} undo={() => void undoAll(toast)} close={() => setToast(null)} />}
+      {toast && <Toast key={toast.pulls.join()} sent={sent.filter((s) => toast.pulls.includes(s.said.number))} rules={ruleSent.filter((r) => toast.rules.includes(r.key))} busy={sending || !!toast.undoing} high={more} lane={laneOf} can={undos(toast).pulls.length + undos(toast).rules.length > 0} undo={() => void undoAll(toast)} close={() => setToast(null)} />}
       {asking && account?.who && <Confirm list={asking} me={account.who.login} now={rulesNow} needs={inTab("person")} close={() => setAsking(null)} saw={(d, at) => saw(d.number, at)} told={(a) => told(a, asking)} undone={undone} send={(list, asked) => void send(list, asked)} />}
       {tab === "person" && !wide && left > 0 && <a href="#swipe" onClick={swipe} className={`flex min-h-14 items-center justify-center text-lg no-underline ${MAIN}`}>{t("dev.swipe", { n: number(language, left) })}</a>}
       <nav aria-label={t("dev.approvals-queue")} className="flex flex-wrap gap-2">
@@ -511,7 +514,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
           </div>
           {stuck.length > 0 && <button type="button" className="min-h-11 px-2 text-ink underline max-sm:px-0" onClick={() => { const [first] = stuck; hold(first); setPicked("person"); setOpen(first.number); setTimeout(() => (document.querySelector(`#pr-${first.number} textarea`) ?? document.getElementById(`pr-${first.number}`))?.scrollIntoView({ block: "center" }), 50); }}>{t("dev.submit.stuck", { n: number(language, stuck.length) })}</button>}
           <div className="flex items-center gap-1">
-            {main === "submit" ? <button type="button" className={`min-h-11 ${MAIN}`} disabled={!ready || sending || undoing} onClick={ask}>{count("dev.submit", ready)}</button>
+            {main === "submit" ? <button type="button" className={`min-h-11 ${MAIN}`} disabled={!ready || sending || undoing} onClick={ask}>{sending && toast ? <>{t("dev.submit.sending")} <Count sent={sent.filter((s) => toast.pulls.includes(s.said.number))} /></> : count("dev.submit", ready)}</button>
               : main === "signin" ? <SignIn className={`flex min-h-11 items-center gap-2 no-underline ${MAIN}`}><svg className="max-sm:hidden" width="20" height="20" viewBox="0 0 16 16" fill="currentColor" aria-hidden><path d={GITHUB} /></svg>{t("dev.submit.signin")}</SignIn>
               : <button type="button" className={`min-h-11 ${MAIN}`} onClick={copy}><T k="dev.decisions.copy" /></button>}
             <button type="button" aria-expanded={more} aria-label={t("dev.decisions.more")} title={t("dev.decisions.more")} className="flex size-11 items-center justify-center text-xl text-muted sm:hidden" onClick={() => setMore(!more)}>⋯</button>

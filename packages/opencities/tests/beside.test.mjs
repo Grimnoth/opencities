@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf, standing } from "../src/engine/beside.ts";
+import { apart, closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf, standing, WIDER } from "../src/engine/beside.ts";
 
 const west = { id: "west", center: [0, 0], reach: 3000, border: [[[-1, -1], [1, -1], [1, 0.02], [-1, 0.02]]] };
 const east = { id: "east", center: [0, 0.04], reach: 3000, border: [[[-1, 0.02], [1, 0.02], [1, 1], [-1, 1]]] };
@@ -244,4 +244,18 @@ test("people near a border stand on the ground they see, whichever map they are 
   }
   // Where three maps meet and none has half of a spot, this one's ground is there.
   assert.equal(standing(10, [[0.3, () => 20], [0.3, () => 30]]), 10);
+});
+
+test("where two grounds don't meet, both maps draw further, so nobody looks between them", () => {
+  const flat = () => 10, bank = (x) => (x > 100 ? 13 : 10);
+  assert.equal(apart(flat, () => 10.2, 100, 0, [0, 40]), false);
+  assert.equal(apart(flat, bank, 60, 0, [0, 40]), false);
+  // Only one end of the side lies under the bank, or only the strip beyond it.
+  assert.equal(apart(flat, bank, 90, 0, [40, 0]), true);
+  assert.equal(apart(flat, bank, 96, 0, [0, 40]), true);
+  // There people stand on the higher ground in the same wide strip that they see.
+  assert.equal(standing(10, [[0.4, () => 13]]), 10);
+  assert.equal(standing(10, [[0.4, () => 13]], WIDER), 13);
+  assert.equal(standing(13, [[0.6, () => 10]], WIDER), 13);
+  assert.equal(standing(13, [[0.7, () => 10]], WIDER), 10);
 });
