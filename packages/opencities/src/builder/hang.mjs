@@ -20,6 +20,8 @@ const SLOPE = 0.04;
 const DIP = 250;
 /** How far beyond that a hill can be on which the bridge begins, in half meters. */
 const HILL = 120;
+/** How far up that hill the bridge road meets the street, beyond the spot as high as the bridge, and how often the piece between bends, in half meters. */
+const CLIMB = 10, BEND = 16;
 /** Lifts the roads of a bridge that a map without heights drew too low, as over a deep valley or a wide river. They come down again beyond both ends. */
 export function liftRoads(scene, b, center) {
   const { to } = project(center), at = beside(b, to), [, , long] = at([0, 0]), mid = b.ends.map(([lat, lon]) => to({ lat, lon })).reduce((p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
@@ -95,11 +97,16 @@ function fromHill(scene, way, ground, streets) {
     // Where the bridge's own road leaves it.
     const start = line.slice(1).findIndex((q, i) => { const p = line[i], l = apart(p, q) || 1, t = Math.max(0, Math.min(1, ((outer.p[0] - p[0]) * (q[0] - p[0]) + (outer.p[1] - p[1]) * (q[1] - p[1])) / l ** 2)); return t < 1 && apart([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], outer.p) <= 2; });
     if (start < 0 || !line.slice(0, start + 1).every((q) => way.some(({ p }) => apart(p, q) <= 4))) continue;
-    let from = outer.p, spots = [], gone = 0, meet = null;
+    // Along the street, up to the spot that is as high as the bridge and then a little up the hill, so the road can turn into its slope without a dip or a kink.
+    let from = outer.p, spots = [], gone = 0, high = Infinity, meet = null, turn = 0;
     for (let i = start + 1; i < line.length && !meet && gone < HILL; i++) {
       const l = apart(from, line[i]);
-      for (let k = 2; k <= l && !meet && gone + k < HILL; k += 2) { const q = [0, 1].map((j) => Math.round(from[j] + ((line[i][j] - from[j]) * k) / l)); if (ground(q) * 2 >= first[2] - 1) meet = { q, i }; }
-      if (!meet) spots.push(line[i]);
+      for (let k = 2; k <= l && !meet && gone + k < HILL + CLIMB; k += 2) {
+        const q = [0, 1].map((j) => Math.round(from[j] + ((line[i][j] - from[j]) * k) / l)), far = gone + k;
+        if (ground(q) * 2 >= first[2] - 1) high = Math.min(high, far);
+        if (far >= high + CLIMB) { meet = { q, i }; if (turn && far - turn < BEND / 2) spots.pop(); } else if (far - turn >= BEND && l - k > 4) { spots.push(q); turn = far; }
+      }
+      if (!meet) { spots.push(line[i]); turn = gone + l; }
       gone += l; from = line[i];
     }
     if (!meet) continue;
@@ -111,13 +118,18 @@ function fromHill(scene, way, ground, streets) {
     // The new piece runs the way the street does, because one-way traffic follows it.
     const points = [outer, ...[...spots, meet.q].map((q) => ({ p: [...q, 0], set: [] }))], n = scene.decks.length, last = points.length - 1;
     points.forEach((s, i) => { if (i) s.far = points[i - 1].far + apart(s.p, points[i - 1].p) / 2; s.set.push([n, turned ? last - i : i]); });
-    const top = Math.round(ground(meet.q) * 2); points.at(-1).p[2] = top;
+    const tenth = (v) => Math.round(v * 10) / 10, half = scene.decks[way[0].set[0][0]][0] / 2, before = points.at(-2);
+    // The highest ground from one edge of the road to the other, so none of it shows through the road.
+    const [a, b] = [before.p, meet.q], l = apart(a, b);
+    const over = (q) => Math.max(...[-1, 0, 1].map((k) => ground([q[0] - ((b[1] - a[1]) / l) * k * half * 2, q[1] + ((b[0] - a[0]) / l) * k * half * 2]))) * 2 + 0.3;
+    const top = tenth(over(b)), rise = top - first[2];
     scene.decks.push([scene.decks[way[0].set[0][0]][0], ...(turned ? points.toReversed() : points).flatMap((s) => s.p)]);
     scene.deckColors?.push(""); (scene.banks ??= []).push(n); streets.set(n, scene.roads.indexOf(road));
     if (scene.oneWay?.roads.includes(streets.get(n))) scene.oneWay.decks.push(n);
     way.push(...points.slice(1));
-    // All of it runs evenly from the hill to the bridge.
-    for (const s of way) { const z = Math.round(first[2] + ((top - first[2]) * s.far) / way.at(-1).far); s.p[2] = z; for (const [r, k] of s.set) scene.decks[r][3 + k * 3] = z; }
+    // It leaves the bridge level and is as steep as the hill where the two meet.
+    const long = way.at(-1).far, slope = (top - over(a)) / 2 / (long - before.far), curve = Math.min(long, slope > 0 && rise > 0 ? rise / slope : long);
+    for (const s of way) { const z = tenth(Math.max(first[2] + rise * (Math.max(0, s.far - long + curve) / curve) ** 2, s.far > outer.far ? over(s.p) : 0)); s.p[2] = z; for (const [r, k] of s.set) scene.decks[r][3 + k * 3] = z; }
     return;
   }
 }
