@@ -1,0 +1,126 @@
+{
+  "id": "w558315991",
+  "name": "Catedral de Guadalupe",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/mexicali.json",
+    "https://commons.wikimedia.org/wiki/File:Catedral_de_Mexicali_01.jpg"
+  ],
+  "notes": "One mapped envelope with a plain gabled nave and a single northern tower. The March 2026 view by ProtoplasmaKid shows the ochre tone and upper silhouette. Placement within the outline and all heights are estimates. No clock, arches, sign or religious art.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.6629686,
+          -115.4897308
+        ],
+        [
+          32.6629696,
+          -115.4892794
+        ],
+        [
+          32.6631695,
+          -115.4892801
+        ],
+        [
+          32.6631698,
+          -115.4893031
+        ],
+        [
+          32.6633434,
+          -115.4893031
+        ],
+        [
+          32.6633439,
+          -115.4892746
+        ],
+        [
+          32.6634849,
+          -115.4892777
+        ],
+        [
+          32.6634858,
+          -115.489737
+        ],
+        [
+          32.6634386,
+          -115.4897372
+        ],
+        [
+          32.6633968,
+          -115.4897374
+        ],
+        [
+          32.6633978,
+          -115.4897245
+        ],
+        [
+          32.6631571,
+          -115.4897297
+        ],
+        [
+          32.6631202,
+          -115.4897294
+        ]
+      ],
+      "top": 7.5,
+      "windows": "none",
+      "wall": "#ad5736",
+      "roofColor": "#d3b69d"
+    },
+    {
+      "outline": [
+        [
+          32.6631473,
+          -115.4893108
+        ],
+        [
+          32.6632443,
+          -115.4893108
+        ],
+        [
+          32.6632443,
+          -115.4897076
+        ],
+        [
+          32.6631473,
+          -115.4897076
+        ]
+      ],
+      "top": 14.5,
+      "base": 7.5,
+      "roof": "gable",
+      "roofHeight": 2,
+      "windows": "none",
+      "wall": "#b45d3a",
+      "roofColor": "#cfb59b"
+    },
+    {
+      "outline": [
+        [
+          32.6632515,
+          -115.4893054
+        ],
+        [
+          32.6633009,
+          -115.4893054
+        ],
+        [
+          32.6633009,
+          -115.489363
+        ],
+        [
+          32.6632515,
+          -115.489363
+        ]
+      ],
+      "top": 24.5,
+      "base": 7.5,
+      "roof": "dome",
+      "roofHeight": 2,
+      "windows": "none",
+      "wall": "#b45d3a",
+      "roofColor": "#d3c4a8"
+    }
+  ]
+}

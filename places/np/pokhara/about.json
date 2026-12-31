@@ -1,0 +1,2676 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "w1002897697": {
+      "address": "4 4th Street, Ambot"
+    },
+    "w1093481047": {
+      "hours": "Su- Fr !0:00 - 16:00"
+    },
+    "w120498056": {
+      "hours": "07:00-10:00"
+    },
+    "w120511724": {
+      "hours": "24/7"
+    },
+    "w120724249": {
+      "entry": "free"
+    },
+    "w120747249": {
+      "hours": "10:00 -17:00",
+      "website": "http://pncampus.edu.np/"
+    },
+    "w1298817368": {
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w1350677277": {
+      "hours": "Mo-Sa 10:00-02:00"
+    },
+    "w203969646": {
+      "hours": "10:00-17:00"
+    },
+    "w203969647": {
+      "hours": "10:00-17:00"
+    },
+    "w203972433": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w203993209": {
+      "hours": "10:00-17:00"
+    },
+    "w220704654": {
+      "hours": "00:00-24:00"
+    },
+    "w274294909": {
+      "hours": "00:00-24:00"
+    },
+    "w341300913": {
+      "hours": "09:00-17:00"
+    },
+    "w363736374": {
+      "hours": "10:00-17:00"
+    },
+    "w369214197": {
+      "address": "72 Peaceful Road"
+    },
+    "w369214248": {
+      "hours": "24/7"
+    },
+    "w369214252": {
+      "hours": "24/7"
+    },
+    "w387996603": {
+      "hours": "10:00 -17:00"
+    },
+    "w390776816": {
+      "address": "90.6 Yekal Dhara Marga"
+    },
+    "w390776819": {
+      "address": "90.8 Yekal Dhara Marga"
+    },
+    "w391599751": {
+      "address": "11 Tulsi Marga"
+    },
+    "w399363575": {
+      "hours": "8:00-19:00"
+    },
+    "w399363581": {
+      "hours": "8:00-19:00"
+    },
+    "w399380323": {
+      "address": "172 Tallo Simal Bote"
+    },
+    "w399380333": {
+      "address": "195 Prativa marga-15, Pokhara"
+    },
+    "w399380340": {
+      "address": "176 Tallo Simal Bote"
+    },
+    "w399380409": {
+      "address": "6 Ashrit Marga"
+    },
+    "w399380450": {
+      "address": "26.1 Syanipatan"
+    },
+    "w399380479": {
+      "address": "20 Ashrit Marga"
+    },
+    "w399380516": {
+      "address": "174 Tallo Simal Bote"
+    },
+    "w399380520": {
+      "hours": "07:00-10:00,16:00-18:00"
+    },
+    "w399380522": {
+      "address": "237 Syanipatan"
+    },
+    "w400139174": {
+      "address": "49 BuddhaShanti Marga"
+    },
+    "w400139178": {
+      "address": "31 Buddha Shanti Marga"
+    },
+    "w400139181": {
+      "address": "21 Pragati Marga"
+    },
+    "w400139187": {
+      "address": "47 BuddhaShanti Marga"
+    },
+    "w400139190": {
+      "address": "120 Gautam Buddha Marga"
+    },
+    "w400139193": {
+      "address": "37 BuddhaShanti Marga"
+    },
+    "w400139196": {
+      "address": "3 Gautam Buddha Marga"
+    },
+    "w400139205": {
+      "address": "3 BuddhaShanti Marga"
+    },
+    "w400139211": {
+      "address": "29 Pragati Marga"
+    },
+    "w400139221": {
+      "address": "1 BuddhaShanti Marga"
+    },
+    "w400139227": {
+      "address": "43 BuddhaShanti Marga"
+    },
+    "w400139237": {
+      "address": "33 BuddhaShanti Marga"
+    },
+    "w400139255": {
+      "hours": "Su-Fr 07:00-20:00"
+    },
+    "w400139258": {
+      "address": "7 Pragati Marga"
+    },
+    "w400139261": {
+      "address": "68 Gautam Buddha Marga"
+    },
+    "w400698224": {
+      "address": "23 Milan Marga"
+    },
+    "w400936771": {
+      "address": "42 Rakshya Marga"
+    },
+    "w400936772": {
+      "address": "47.1 Ram Marga"
+    },
+    "w400936773": {
+      "address": "25.17 Ram Marga"
+    },
+    "w400936775": {
+      "address": "27.9 Ram Marga"
+    },
+    "w400936777": {
+      "address": "55 ram marg"
+    },
+    "w400936778": {
+      "address": "44 Rakshya Marga"
+    },
+    "w400936780": {
+      "address": "27.8 Ram Marga"
+    },
+    "w401623165": {
+      "hours": "6:00-19:00"
+    },
+    "w404671128": {
+      "hours": "10 am to 4 pm Sunday To Friday"
+    },
+    "w405415268": {
+      "hours": "24/7"
+    },
+    "w406803657": {
+      "address": "60.1 Peaceful Road"
+    },
+    "w406832973": {
+      "hours": "06:00-19:00"
+    },
+    "w406836178": {
+      "hours": "24/7"
+    },
+    "w406837205": {
+      "address": "35 Duchi Marga"
+    },
+    "w406837207": {
+      "address": "37 Duchi Marga"
+    },
+    "w406837210": {
+      "address": "33 Gauri Marga"
+    },
+    "w406837211": {
+      "address": "41 Indra Marga"
+    },
+    "w406837212": {
+      "address": "43 Gauri Marga"
+    },
+    "w406837215": {
+      "address": "25 Gauri Marga"
+    },
+    "w406837216": {
+      "address": "29 Gauri Marga"
+    },
+    "w407040822": {
+      "address": "25 BuddhaShanti Marga"
+    },
+    "w407040823": {
+      "address": "146 Gautam Buddha Marga"
+    },
+    "w407040825": {
+      "address": "140 Gautam Buddha Marga"
+    },
+    "w407040826": {
+      "address": "138 Gautam Buddha Marga"
+    },
+    "w407040828": {
+      "address": "19 BuddhaShanti Marga"
+    },
+    "w407040829": {
+      "address": "53 Gautam Buddha Marga"
+    },
+    "w407040830": {
+      "address": "25.8 Ram Marga"
+    },
+    "w407040831": {
+      "address": "17 ram marg"
+    },
+    "w407040832": {
+      "address": "25.7 Ram Marga"
+    },
+    "w407040833": {
+      "address": "23 ram marg"
+    },
+    "w407042778": {
+      "address": "25.2 Ram Marga"
+    },
+    "w407042779": {
+      "address": "103.3 Gautam Buddha Marga"
+    },
+    "w407042780": {
+      "address": "119 Gautam Buddha Marga"
+    },
+    "w407042847": {
+      "address": "103.5 Gautam Buddha Marga"
+    },
+    "w407042963": {
+      "address": "54 Buddha Marga"
+    },
+    "w407043035": {
+      "address": "55 Gautam Buddha Marga"
+    },
+    "w407043036": {
+      "address": "94 Gautam Buddha Marga"
+    },
+    "w407043553": {
+      "address": "134 Gautam Buddha Marga"
+    },
+    "w407043558": {
+      "address": "24 BuddhaShanti Marga"
+    },
+    "w407043559": {
+      "address": "26 BuddhaShanti Marga"
+    },
+    "w407043560": {
+      "address": "28 BuddhaShanti Marga"
+    },
+    "w407043567": {
+      "hours": "6:00-23:00"
+    },
+    "w407052778": {
+      "address": "85 Gautam Buddha Marga"
+    },
+    "w407052779": {
+      "address": "13 ram marg"
+    },
+    "w407052780": {
+      "address": "11 Ram marga"
+    },
+    "w407052781": {
+      "address": "19 ram marg"
+    },
+    "w407052782": {
+      "address": "16 ram marg"
+    },
+    "w407052786": {
+      "address": "8 ram marg"
+    },
+    "w407057495": {
+      "hours": "sunrise-sunset"
+    },
+    "w407058100": {
+      "address": "87 Gautam Buddha Marga"
+    },
+    "w407058101": {
+      "address": "1 Ram marga"
+    },
+    "w407060677": {
+      "address": "56 ram marg"
+    },
+    "w407060678": {
+      "address": "54 ram marg"
+    },
+    "w407060679": {
+      "address": "50 ram marg"
+    },
+    "w407060680": {
+      "address": "58 ram marg"
+    },
+    "w407060681": {
+      "address": "60 ram marg"
+    },
+    "w407060683": {
+      "address": "23.3 Bouddha Marga"
+    },
+    "w407060684": {
+      "address": "19 Buddha Tole"
+    },
+    "w407060689": {
+      "address": "24 Buddha Marga"
+    },
+    "w407060692": {
+      "address": "95.8 Buddha Marga"
+    },
+    "w407060738": {
+      "hours": "sunrise-sunset"
+    },
+    "w407063234": {
+      "address": "27 Sugam Marga"
+    },
+    "w407063236": {
+      "address": "108 Ram Marga"
+    },
+    "w407063240": {
+      "address": "15 Shiva Marga"
+    },
+    "w407063242": {
+      "address": "18 sugam marga"
+    },
+    "w407063243": {
+      "address": "14 sugam marga"
+    },
+    "w407063247": {
+      "address": "65 Gautam Buddha Marga"
+    },
+    "w407063550": {
+      "address": "9 Bhanu Marga"
+    },
+    "w407063551": {
+      "address": "7 Bhanu Marga"
+    },
+    "w407063552": {
+      "address": "3 Bhanu Marga"
+    },
+    "w407064658": {
+      "address": "4 Bhanu Marga"
+    },
+    "w407064659": {
+      "address": "45 ram marg"
+    },
+    "w407064663": {
+      "address": "35 ram marg"
+    },
+    "w407064664": {
+      "address": "38 Rakshya Marga"
+    },
+    "w407064665": {
+      "address": "36 Rakshya Marga"
+    },
+    "w407064667": {
+      "address": "53 Rakshya Marga"
+    },
+    "w407064677": {
+      "address": "59 Rakshya Marga"
+    },
+    "w407064712": {
+      "hours": "10:00-16:00"
+    },
+    "w407064819": {
+      "address": "27 ram marg"
+    },
+    "w407073997": {
+      "address": "27.1 Ram Marga"
+    },
+    "w407073998": {
+      "address": "25 ram marg"
+    },
+    "w407073999": {
+      "address": "44 Ram Marga"
+    },
+    "w407074003": {
+      "address": "16 Bhanu Marga"
+    },
+    "w407074005": {
+      "address": "14 Bhanu Marga"
+    },
+    "w407074231": {
+      "address": "76 Shiva Marga"
+    },
+    "w407074235": {
+      "address": "63 Gautam Buddha Marga"
+    },
+    "w407074237": {
+      "address": "61 Buddha Marga"
+    },
+    "w407074238": {
+      "address": "73 Gautam Buddha Marga"
+    },
+    "w407074241": {
+      "address": "31 Gautam Buddha Marga"
+    },
+    "w407074369": {
+      "address": "33 Gautam Buddha Marga"
+    },
+    "w407074371": {
+      "address": "8 sugam marga"
+    },
+    "w407074582": {
+      "address": "7 sugam marga"
+    },
+    "w407074583": {
+      "address": "11 sugam marga"
+    },
+    "w407074586": {
+      "address": "15 sugam marga"
+    },
+    "w407074588": {
+      "address": "110 Amar Shing Marga"
+    },
+    "w407074589": {
+      "address": "122 Amar Shing Marga"
+    },
+    "w407074832": {
+      "address": "126 Amar Shing Marga"
+    },
+    "w407074836": {
+      "address": "23 Amar Shing Marga"
+    },
+    "w407074837": {
+      "address": "106 Amar Shing Marga"
+    },
+    "w407075175": {
+      "address": "28 Sugam Marga"
+    },
+    "w407075176": {
+      "address": "104 Sugam Marga"
+    },
+    "w407075179": {
+      "address": "112 Ram Marga"
+    },
+    "w407075180": {
+      "address": "118 Ram Marga"
+    },
+    "w407075238": {
+      "address": "42 Amar Shing Marg"
+    },
+    "w407075239": {
+      "address": "114 Ram Marga"
+    },
+    "w407075240": {
+      "address": "56 Amar Shing Marga"
+    },
+    "w407075437": {
+      "address": "72 Amar Shing Marga"
+    },
+    "w407075443": {
+      "address": "94 Amar Shing Marga"
+    },
+    "w407075449": {
+      "address": "45 Rakshya Marga"
+    },
+    "w407075698": {
+      "address": "8 Santhi Path Lane 1"
+    },
+    "w407075700": {
+      "address": "46 Gorkha Line"
+    },
+    "w407075701": {
+      "address": "50 Santhi Path"
+    },
+    "w407076103": {
+      "address": "148 Santhi Path Lane 1"
+    },
+    "w407076134": {
+      "hours": "10:00-17:00"
+    },
+    "w407076135": {
+      "address": "182 Prithvi Rajmarg"
+    },
+    "w407076182": {
+      "address": "27 Santhi Path"
+    },
+    "w407076350": {
+      "address": "19 Santhi Path"
+    },
+    "w407076351": {
+      "address": "13 Santhi Path"
+    },
+    "w407076352": {
+      "address": "200 Prithvi Rajmarg"
+    },
+    "w407076442": {
+      "address": "204 Prithvi Rajmarg"
+    },
+    "w407076443": {
+      "address": "6 Amar Singh Marga"
+    },
+    "w407076611": {
+      "address": "10 Amar Singh Marga"
+    },
+    "w407076614": {
+      "address": "58 Gorkha Line"
+    },
+    "w407076615": {
+      "address": "56 Gorkha Line"
+    },
+    "w407076616": {
+      "address": "89 Santhi Path"
+    },
+    "w407076787": {
+      "address": "6 Santhi Path Lane 1"
+    },
+    "w407076788": {
+      "address": "42 Santhi Path"
+    },
+    "w407076790": {
+      "address": "28 Santhi Path Lane 1"
+    },
+    "w407076791": {
+      "address": "74 Santhi Path Lane 3"
+    },
+    "w407076792": {
+      "address": "76 Santhi Path Lane 3"
+    },
+    "w407076793": {
+      "address": "49 Rakshya Marga"
+    },
+    "w407076845": {
+      "address": "144 Santhi Path Lane 2"
+    },
+    "w407076846": {
+      "address": "140 Santhi Path Lane 1"
+    },
+    "w407076847": {
+      "address": "142 Santhi Path Lane 1"
+    },
+    "w407077227": {
+      "address": "160 Prithivi Ragmarga"
+    },
+    "w407077229": {
+      "address": "160 Prithivi Ragmarga",
+      "hours": "10:00-17:00"
+    },
+    "w407077231": {
+      "address": "154 Rakshya Marga",
+      "hours": "10:00-17:00"
+    },
+    "w407077236": {
+      "address": "148 Prithvi Highway"
+    },
+    "w407077367": {
+      "hours": "10:00-17:00"
+    },
+    "w407077369": {
+      "address": "158 Prithvi Highway"
+    },
+    "w407077372": {
+      "address": "20 Santhi Path"
+    },
+    "w407077373": {
+      "address": "48 Santhi Path"
+    },
+    "w407077496": {
+      "address": "49 Santhi Path"
+    },
+    "w407077498": {
+      "address": "1 Santhi Path Lane 1"
+    },
+    "w407077499": {
+      "address": "22 Santhi Path"
+    },
+    "w407077517": {
+      "address": "21 Santhi Path Lane 1"
+    },
+    "w407077521": {
+      "address": "138 Prithvi Rajmarga"
+    },
+    "w407077889": {
+      "address": "144.2 Prithvi Highway",
+      "hours": "sunrise-sunset"
+    },
+    "w407077890": {
+      "address": "120 Prithvi Rajmarga"
+    },
+    "w407077891": {
+      "address": "112 Prithvi Rajmarga"
+    },
+    "w407077892": {
+      "address": "114 Prithvi Rajmarga"
+    },
+    "w407077899": {
+      "address": "26 Rakshya Marga"
+    },
+    "w407077900": {
+      "address": "28 Rakshya Marga"
+    },
+    "w407077903": {
+      "address": "10 Rakshya Marga"
+    },
+    "w407077904": {
+      "address": "102 Prithvi Rajmarga"
+    },
+    "w407077931": {
+      "address": "176 Indra Marga"
+    },
+    "w407077935": {
+      "address": "54 Indra Marga"
+    },
+    "w407078267": {
+      "address": "72 Indra Marga"
+    },
+    "w407078268": {
+      "address": "42 Indra Marga"
+    },
+    "w407078269": {
+      "address": "14 Krishna Marga"
+    },
+    "w407078270": {
+      "address": "32 Krishna Marga"
+    },
+    "w407078272": {
+      "address": "16 Krishna Marga"
+    },
+    "w407078394": {
+      "address": "24 Indra Marga"
+    },
+    "w407078938": {
+      "address": "37 Indra Marga"
+    },
+    "w407078975": {
+      "address": "34 Prithivi Ragmarga",
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w407081048": {
+      "address": "121 Ram Marga"
+    },
+    "w407081050": {
+      "address": "125 Ram Marga"
+    },
+    "w407082559": {
+      "address": "88 Laligurash Marg"
+    },
+    "w407082560": {
+      "address": "103 Laligurash Marg"
+    },
+    "w407082561": {
+      "address": "105 Laligurash Marg"
+    },
+    "w407082562": {
+      "address": "101 Laligurash Marg"
+    },
+    "w407082701": {
+      "address": "51 Kudahar Annapurna Marga"
+    },
+    "w407082930": {
+      "address": "80 Ram Marga"
+    },
+    "w407082934": {
+      "address": "16 Shiva Marga"
+    },
+    "w407082935": {
+      "address": "22 Shiva Marga"
+    },
+    "w407082936": {
+      "address": "48 Shiva Marga"
+    },
+    "w407084816": {
+      "address": "13 Gita Shanti Marga"
+    },
+    "w407084820": {
+      "address": "1 Sugam Marga"
+    },
+    "w407750938": {
+      "hours": "8:00-17:00"
+    },
+    "w407753424": {
+      "hours": "10:00-17:00"
+    },
+    "w407753461": {
+      "hours": "6:00 - 19:00"
+    },
+    "w407753471": {
+      "hours": "6:30-20:00"
+    },
+    "w407753478": {
+      "hours": "24/7"
+    },
+    "w407763560": {
+      "hours": "Mo-Su 07:30-20:00"
+    },
+    "w407776533": {
+      "hours": "06:00-19:00"
+    },
+    "w407794430": {
+      "hours": "7:00-20:00"
+    },
+    "w407794472": {
+      "hours": "7:00-19:00"
+    },
+    "w407794503": {
+      "hours": "8:00-18:00"
+    },
+    "w407794509": {
+      "hours": "6:oo-7:00"
+    },
+    "w407794512": {
+      "hours": "8:00-18:00"
+    },
+    "w407794520": {
+      "hours": "8:00-18:00"
+    },
+    "w407794573": {
+      "hours": "6:oo-7:00"
+    },
+    "w407846469": {
+      "hours": "10:00-17:00"
+    },
+    "w407900248": {
+      "address": "219 Annapurna Marga"
+    },
+    "w407990278": {
+      "hours": "7:00-21:00"
+    },
+    "w407990350": {
+      "hours": "6:00-20:00"
+    },
+    "w408029480": {
+      "hours": "Su-Fr 08:00-20:00"
+    },
+    "w408029512": {
+      "hours": "6:oo-7:00"
+    },
+    "w408036169": {
+      "hours": "11:00-03:00"
+    },
+    "w408045828": {
+      "hours": "7:00-19:00"
+    },
+    "w409190542": {
+      "address": "73 Indra Marga"
+    },
+    "w409190545": {
+      "address": "28 Ram Marga"
+    },
+    "w409190547": {
+      "address": "114 Gautam Buddha Marga"
+    },
+    "w409227725": {
+      "hours": "10:00-17:00"
+    },
+    "w409505902": {
+      "address": "3 Krishna Marga"
+    },
+    "w409505906": {
+      "address": "7 Krishna Marga"
+    },
+    "w409505912": {
+      "address": "1 Krishna Marga"
+    },
+    "w410504980": {
+      "hours": "10:00-16:00"
+    },
+    "w410888296": {
+      "address": "32 BuddhaShanti Marga"
+    },
+    "w410888301": {
+      "address": "11 BuddhaShanti Marga"
+    },
+    "w410888324": {
+      "address": "92 Gautam Buddha Marga"
+    },
+    "w410888329": {
+      "address": "51 Gautam Buddha Marga"
+    },
+    "w410888359": {
+      "address": "95 Gautam Buddha Marga"
+    },
+    "w410888373": {
+      "address": "97 Gautam Buddha Marga"
+    },
+    "w410888378": {
+      "address": "25.16 Ram Marga"
+    },
+    "w410888400": {
+      "address": "93 Gautam Buddha Marga"
+    },
+    "w410914550": {
+      "address": "39 ram marg"
+    },
+    "w410914556": {
+      "address": "63 Ram Marga"
+    },
+    "w410914557": {
+      "address": "55 Rakshya Marga"
+    },
+    "w410914563": {
+      "address": "41 ram marg"
+    },
+    "w410914581": {
+      "address": "58 Santhi Path Lane 3"
+    },
+    "w410914587": {
+      "address": "40 Rakshya Marga"
+    },
+    "w410914593": {
+      "address": "97 Ram Marga"
+    },
+    "w410914595": {
+      "address": "37 ram marg"
+    },
+    "w410919866": {
+      "address": "42 Santhi Path Lane 3"
+    },
+    "w410919878": {
+      "address": "32 Sugam Marga"
+    },
+    "w410919886": {
+      "address": "102 Amar Shing Marga"
+    },
+    "w410919887": {
+      "address": "107 Ram Marga"
+    },
+    "w410919889": {
+      "address": "50 Santhi Path Lane 3"
+    },
+    "w410919893": {
+      "address": "66 Santhi Path"
+    },
+    "w410919894": {
+      "address": "106 Ram Marga"
+    },
+    "w410919896": {
+      "address": "50 Santhi Path"
+    },
+    "w410972771": {
+      "address": "8 Hospital Marg"
+    },
+    "w410972774": {
+      "address": "136 Amar Shing Marga"
+    },
+    "w410975377": {
+      "address": "52 Santhi Path"
+    },
+    "w410975389": {
+      "address": "17 gautan buddha marga",
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w410975396": {
+      "address": "3 Gita Shanti Marga"
+    },
+    "w410975399": {
+      "address": "54.2 Santhi Path"
+    },
+    "w410975406": {
+      "address": "11 gautan buddha marga"
+    },
+    "w410975408": {
+      "address": "56 Santhi Path"
+    },
+    "w410975409": {
+      "address": "29 Gautam Buddha Marga"
+    },
+    "w410975410": {
+      "address": "27 Gautam Buddha Marga"
+    },
+    "w411574597": {
+      "hours": "sunrise-sunset"
+    },
+    "w411643255": {
+      "address": "20 Kalika Marga"
+    },
+    "w411643264": {
+      "address": "48 Ram Bazaar"
+    },
+    "w412118389": {
+      "address": "138 Amar Shing Marga"
+    },
+    "w412118393": {
+      "address": "12 Bhanu Marga"
+    },
+    "w412118400": {
+      "address": "53 ram marg"
+    },
+    "w412118402": {
+      "address": "1 Bhanu Marga"
+    },
+    "w412118404": {
+      "address": "45 gautan buddha marga"
+    },
+    "w412118406": {
+      "address": "64 ram marg"
+    },
+    "w412118408": {
+      "address": "51 gautan buddha marga"
+    },
+    "w412118410": {
+      "address": "35 Gautam Buddha Marga"
+    },
+    "w412118412": {
+      "address": "57.2 Gautam Buddha Marga"
+    },
+    "w412298216": {
+      "address": "19.1 Pragati Marga"
+    },
+    "w413091377": {
+      "address": "211 Upakar Marg"
+    },
+    "w413091386": {
+      "address": "215 Upakar Marg"
+    },
+    "w413091390": {
+      "address": "217 Upakar Marg"
+    },
+    "w413541318": {
+      "address": "24 Simalchaur"
+    },
+    "w413563126": {
+      "hours": "8:00-17:00"
+    },
+    "w413836911": {
+      "address": "45 Pragati Marg"
+    },
+    "w414313994": {
+      "hours": "24/7"
+    },
+    "w414375440": {
+      "address": "34 Nayabazar"
+    },
+    "w414757206": {
+      "address": "28 Santhi Path"
+    },
+    "w414757211": {
+      "address": "21.2 Rakshya Marga"
+    },
+    "w414757213": {
+      "address": "84 Santhi Path Lane 1"
+    },
+    "w414757214": {
+      "address": "33 Rakshya Marga"
+    },
+    "w414757216": {
+      "address": "29.1 Santhi Path"
+    },
+    "w414757223": {
+      "address": "90 Santhi Path Lane 1"
+    },
+    "w414757229": {
+      "address": "100.2 Santhi Path Lane1"
+    },
+    "w414757233": {
+      "address": "18 Duchi Marga"
+    },
+    "w414757235": {
+      "address": "88 Santhi Path Lane 1"
+    },
+    "w414757236": {
+      "address": "174 Uttam Marga"
+    },
+    "w414757238": {
+      "address": "86 Santhi Path Lane 1"
+    },
+    "w414757248": {
+      "address": "172 Uttam Marga"
+    },
+    "w414757251": {
+      "hours": "24/7"
+    },
+    "w414757697": {
+      "address": "172.1 Uttam Marga"
+    },
+    "w414757702": {
+      "address": "176 Uttam Marga"
+    },
+    "w414757703": {
+      "address": "114 kamana marga"
+    },
+    "w414762915": {
+      "address": "62 Santhi Path"
+    },
+    "w414762930": {
+      "address": "1 Duchi Marga"
+    },
+    "w414762933": {
+      "address": "113 Gauri Marga"
+    },
+    "w414762935": {
+      "address": "5 Duchi Marga"
+    },
+    "w414762944": {
+      "address": "58 Gauri Marga"
+    },
+    "w414762945": {
+      "address": "36 Gauri Marga"
+    },
+    "w414764266": {
+      "address": "23 Gauri Marga"
+    },
+    "w414764271": {
+      "address": "50 Gauri Marga"
+    },
+    "w414764275": {
+      "address": "94 Indra Marga"
+    },
+    "w414764289": {
+      "address": "47 Gauri Marga"
+    },
+    "w414764569": {
+      "address": "43 Indra Marga"
+    },
+    "w414764570": {
+      "address": "134 Indra Marga"
+    },
+    "w414764573": {
+      "address": "71 Indra Marga"
+    },
+    "w414764575": {
+      "address": "45 Indra Marga"
+    },
+    "w414770792": {
+      "address": "191 Gauri Marga"
+    },
+    "w414770794": {
+      "address": "97 Prithivi Ragmarga"
+    },
+    "w414770796": {
+      "address": "116 Gauri Marga"
+    },
+    "w414770811": {
+      "address": "46 Gauri Marga"
+    },
+    "w414770820": {
+      "address": "40 Gauri Marga"
+    },
+    "w414770824": {
+      "address": "16 Gautam Buddha Marga"
+    },
+    "w414770826": {
+      "address": "175 Gauri Marga"
+    },
+    "w414770827": {
+      "address": "78 Prithvi Highway"
+    },
+    "w414770829": {
+      "address": "46 Gauri Marga"
+    },
+    "w414770832": {
+      "address": "35 Indra Marga"
+    },
+    "w414770833": {
+      "address": "25 Gauri Marga"
+    },
+    "w414770858": {
+      "address": "132 Indra Marga"
+    },
+    "w414770861": {
+      "address": "64 Indra Marga"
+    },
+    "w414770873": {
+      "address": "25 Gauri Marga"
+    },
+    "w414770877": {
+      "address": "163.1 Gauri Marga"
+    },
+    "w414770884": {
+      "address": "10 Gautam Buddha Marga",
+      "hours": "07:00-19:00"
+    },
+    "w414770896": {
+      "address": "33 Indra Marga"
+    },
+    "w414770899": {
+      "address": "74 Prithvi Highway"
+    },
+    "w414773776": {
+      "address": "80 Gauri Marga"
+    },
+    "w414773779": {
+      "address": "19 Gautam Buddha Marga"
+    },
+    "w414773781": {
+      "address": "27 Gautam Buddha Marga"
+    },
+    "w414773804": {
+      "address": "154 Indra Marga"
+    },
+    "w414773808": {
+      "address": "41 Gautam Buddha Marga"
+    },
+    "w414773813": {
+      "address": "37 Gautam Buddha Marga"
+    },
+    "w414773819": {
+      "address": "39 Gautam Buddha Marga"
+    },
+    "w414773822": {
+      "address": "34 Gautam Buddha Marga"
+    },
+    "w414773831": {
+      "address": "31 Gautam Buddha Marga"
+    },
+    "w414773833": {
+      "address": "48 Gautam Buddha Marga"
+    },
+    "w414773841": {
+      "address": "45 Gautam Buddha Marga"
+    },
+    "w414773847": {
+      "address": "33 Gautam Buddha Marga"
+    },
+    "w414773852": {
+      "address": "70 Prithvi Highway"
+    },
+    "w414773853": {
+      "address": "90 Prithvi Highway"
+    },
+    "w414774955": {
+      "address": "76 Gauri Marga"
+    },
+    "w414774985": {
+      "address": "81 Indra Marga"
+    },
+    "w414774992": {
+      "address": "161 Gauri Marga"
+    },
+    "w414774997": {
+      "address": "107 Gauri Marga"
+    },
+    "w414775894": {
+      "address": "6 Gautam Buddha Marga"
+    },
+    "w414776803": {
+      "address": "141 Gauri Marga"
+    },
+    "w414776812": {
+      "address": "43.1 Gautam Buddha Marga"
+    },
+    "w414777201": {
+      "address": "64 Gautam Buddha Marga"
+    },
+    "w414777204": {
+      "address": "43 Gauri Marga"
+    },
+    "w414777310": {
+      "address": "127 Prithvi Highway"
+    },
+    "w414777543": {
+      "address": "10 Shalom Marg"
+    },
+    "w414782043": {
+      "address": "110 Prithvi Rajmarga"
+    },
+    "w414782054": {
+      "address": "25 Indra Marga"
+    },
+    "w414782056": {
+      "address": "32 Gauri Marga"
+    },
+    "w414782068": {
+      "address": "111 Gauri Marga"
+    },
+    "w414782075": {
+      "address": "75 Prithivi Ragmarga"
+    },
+    "w414782078": {
+      "address": "43.3 Gautam Buddha Marga"
+    },
+    "w414788573": {
+      "address": "146 Ram Path"
+    },
+    "w414788580": {
+      "address": "3 Kamana Marga"
+    },
+    "w414788590": {
+      "address": "116 Ram Path"
+    },
+    "w414788595": {
+      "address": "40 Ram Path Lane 2"
+    },
+    "w414788596": {
+      "address": "134 Ram Path"
+    },
+    "w414788600": {
+      "address": "37 Uttam Marga"
+    },
+    "w414788601": {
+      "address": "7 Kamana Marga"
+    },
+    "w414788605": {
+      "address": "25 Kamana Marga"
+    },
+    "w414788634": {
+      "address": "80.1 Machapuchhre Tole"
+    },
+    "w414788654": {
+      "address": "136 Ram Path"
+    },
+    "w414788691": {
+      "address": "9 Kamana Marga"
+    },
+    "w414788717": {
+      "address": "243 Prithivi Ragmarga"
+    },
+    "w414788718": {
+      "address": "235 Prithivi Ragmarga"
+    },
+    "w414788727": {
+      "address": "130 Kamana Marga"
+    },
+    "w414788728": {
+      "address": "233 Prithivi Ragmarga"
+    },
+    "w414788729": {
+      "address": "120 Kamana Marga"
+    },
+    "w414789368": {
+      "address": "22 Ram Path Lane 2"
+    },
+    "w414789369": {
+      "address": "41 kamana marga"
+    },
+    "w414789370": {
+      "address": "64 Gorkha Line"
+    },
+    "w414789374": {
+      "address": "208 Prithvi Rajmarg"
+    },
+    "w414789385": {
+      "address": "18 Amar Singh Marga"
+    },
+    "w414789393": {
+      "address": "20 Amar Singh Marga"
+    },
+    "w414789395": {
+      "address": "28 Amar Singh Marga",
+      "hours": "sunrise-sunset"
+    },
+    "w414789396": {
+      "address": "24 Amar Singh Marga"
+    },
+    "w414789402": {
+      "address": "37 kamana marga"
+    },
+    "w414790731": {
+      "address": "55 kamana marga"
+    },
+    "w414790732": {
+      "address": "47 kamana marga"
+    },
+    "w414790747": {
+      "address": "51 Rakshya Marga"
+    },
+    "w414790752": {
+      "address": "180 Prithivi Ragmarga"
+    },
+    "w414790757": {
+      "address": "25 Santhi Path Lane 1"
+    },
+    "w414790767": {
+      "address": "140 kamana marga"
+    },
+    "w414790781": {
+      "address": "122 kamana marga"
+    },
+    "w414790789": {
+      "address": "16 Rakshya Marga"
+    },
+    "w414790792": {
+      "address": "110 Kamana Marga"
+    },
+    "w414791914": {
+      "address": "54 Duchi Marga"
+    },
+    "w414791924": {
+      "address": "44.1 Duchi Marga"
+    },
+    "w414791934": {
+      "address": "36 Duchi Marga"
+    },
+    "w414793899": {
+      "address": "194.3 Santhi Path",
+      "hours": "6:00-20:00"
+    },
+    "w414793917": {
+      "address": "15.2 Santhi Path"
+    },
+    "w414794399": {
+      "address": "160.8 Santhi Path Lane 1"
+    },
+    "w414794403": {
+      "address": "16 Santhi Path"
+    },
+    "w414795193": {
+      "address": "12 Santhi Path"
+    },
+    "w414799431": {
+      "address": "166 Uttam Marga"
+    },
+    "w414799437": {
+      "address": "24 Duchi Marga"
+    },
+    "w414799456": {
+      "address": "9.4 Santhi Path Lane 1"
+    },
+    "w414799460": {
+      "address": "63 Duchi Marga"
+    },
+    "w414799485": {
+      "address": "4 Rakshya Marga"
+    },
+    "w414799494": {
+      "address": "30 Santhi Path Lane 1"
+    },
+    "w414799502": {
+      "address": "128 Prithvi Rajmarga"
+    },
+    "w414800457": {
+      "address": "40 Kamana Marga"
+    },
+    "w414800459": {
+      "address": "44 kamana marga"
+    },
+    "w414800473": {
+      "address": "34 Ram Path Lane 2"
+    },
+    "w414821073": {
+      "address": "29 Bhakti Marga"
+    },
+    "w414830224": {
+      "address": "38 Adhikari Marg"
+    },
+    "w414903926": {
+      "address": "51 Indra Marga"
+    },
+    "w414903931": {
+      "address": "48 Indra Marga"
+    },
+    "w414903934": {
+      "address": "3 Saurav Marga"
+    },
+    "w414903944": {
+      "address": "36 Indra Marga"
+    },
+    "w414933144": {
+      "address": "248 Ram Bazaar"
+    },
+    "w414933158": {
+      "address": "29 Saurav Marga"
+    },
+    "w414933160": {
+      "address": "266 Ram Bazaar"
+    },
+    "w414933161": {
+      "address": "13 Saurav Marga"
+    },
+    "w414933164": {
+      "address": "264 Ram Bazaar"
+    },
+    "w414933170": {
+      "address": "256 Ram Bazaar"
+    },
+    "w414933179": {
+      "address": "4 Indra Marga"
+    },
+    "w414933199": {
+      "address": "14 Gauri Marga"
+    },
+    "w414933215": {
+      "address": "246 Ram Bazaar"
+    },
+    "w414933254": {
+      "address": "8 Gauri Marga"
+    },
+    "w414933259": {
+      "address": "8 Indra Marga"
+    },
+    "w414934402": {
+      "address": "199 Ram Bazaar"
+    },
+    "w414937599": {
+      "address": "8 Saurav Marga"
+    },
+    "w414937609": {
+      "address": "2 Indra Marga"
+    },
+    "w414945864": {
+      "address": "83 Gauri Marga"
+    },
+    "w414945878": {
+      "address": "40 Saurav Marga"
+    },
+    "w414945884": {
+      "address": "93 Duchi Marga"
+    },
+    "w414945904": {
+      "address": "26 Gauri Marga"
+    },
+    "w414945926": {
+      "address": "39 Gauri Marga"
+    },
+    "w414945955": {
+      "address": "37 Gauri Marga"
+    },
+    "w414945958": {
+      "address": "11 Krishna Marga"
+    },
+    "w414945959": {
+      "address": "99 Gauri Marga"
+    },
+    "w414945997": {
+      "address": "28 Gauri Marga"
+    },
+    "w414946003": {
+      "address": "91 Gauri Marga"
+    },
+    "w414946005": {
+      "address": "87 Gauri Marga"
+    },
+    "w414956114": {
+      "address": "190 Gyan Marga, Nadipur"
+    },
+    "w414965836": {
+      "hours": "09:00-17:00"
+    },
+    "w414965848": {
+      "hours": "sunrise-sunset"
+    },
+    "w414965977": {
+      "address": "210 Ram Bazaar"
+    },
+    "w414994750": {
+      "hours": "Su,Th 10:00-16:00, Fr 10:00-15:00"
+    },
+    "w414994751": {
+      "address": "162 Ram Bazaar"
+    },
+    "w414994753": {
+      "address": "164 Ram Bazaar"
+    },
+    "w415002229": {
+      "address": "87 Duchi Marga"
+    },
+    "w415002268": {
+      "address": "99 Duchi Marga"
+    },
+    "w415002271": {
+      "address": "70 Duchi Marga"
+    },
+    "w415029362": {
+      "address": "38 Bhimsen Marga",
+      "hours": "10:00-7:00"
+    },
+    "w415029376": {
+      "address": "4 Machapuchhre Tole"
+    },
+    "w415029394": {
+      "address": "4 Bhimsen Marga"
+    },
+    "w415029400": {
+      "address": "170 Ram Bazaar"
+    },
+    "w415029418": {
+      "hours": "07:00-20:00"
+    },
+    "w415029419": {
+      "hours": "6:00-7:00"
+    },
+    "w415068586": {
+      "address": "20.2 Kalika Marga"
+    },
+    "w415068590": {
+      "address": "87 Kalika Marga"
+    },
+    "w415068606": {
+      "address": "72 Duchi Marga"
+    },
+    "w415068615": {
+      "address": "33 Uttam Marga"
+    },
+    "w415068625": {
+      "address": "17 Uttam Marga"
+    },
+    "w415068668": {
+      "address": "77 Kalika Marga"
+    },
+    "w415068702": {
+      "address": "15 Uttam Marga"
+    },
+    "w415068715": {
+      "address": "91 Kalika Marga"
+    },
+    "w415068723": {
+      "address": "37 Ram Path"
+    },
+    "w415068727": {
+      "address": "79 Kalika Marga"
+    },
+    "w415074810": {
+      "hours": "8:00-21:00"
+    },
+    "w415081359": {
+      "address": "21 Kalika Marga"
+    },
+    "w415081363": {
+      "address": "35 Kalika Marga"
+    },
+    "w415081368": {
+      "address": "53 Kalika Marga"
+    },
+    "w415081377": {
+      "address": "25 Kalika Marga"
+    },
+    "w415081391": {
+      "address": "47 Kalika Marga"
+    },
+    "w415111234": {
+      "address": "Sedibagar Panchasemarga,Sedipool"
+    },
+    "w415112911": {
+      "hours": "sunrise-sunset"
+    },
+    "w415116403": {
+      "address": "555 Pame Road"
+    },
+    "w415118396": {
+      "address": "23 Street"
+    },
+    "w415181407": {
+      "address": "20 Ram Bazaar"
+    },
+    "w415181501": {
+      "address": "156 Ram Bazaar"
+    },
+    "w415191516": {
+      "address": "4 Uttam Marga"
+    },
+    "w415191527": {
+      "hours": "8:00-19:00"
+    },
+    "w415191614": {
+      "address": "63 Kalika Marga"
+    },
+    "w415195413": {
+      "address": "16 Ram Bazaar"
+    },
+    "w415214075": {
+      "address": "64 Thapa Marga"
+    },
+    "w415214084": {
+      "address": "100 Laligurash Marg"
+    },
+    "w415214093": {
+      "address": "49 Thapa Marga"
+    },
+    "w415214099": {
+      "address": "9 Upakar Marg"
+    },
+    "w415214118": {
+      "address": "57 Thapa Marga"
+    },
+    "w415214119": {
+      "address": "35 Thapa Marga"
+    },
+    "w415214121": {
+      "address": "251.9 Upakar Marg"
+    },
+    "w415214125": {
+      "address": "253.3 Upakar Marg"
+    },
+    "w415214163": {
+      "address": "42 Thapa Marga"
+    },
+    "w415214223": {
+      "address": "93 Laligurash Marg"
+    },
+    "w415214226": {
+      "address": "46 Thapa Marga"
+    },
+    "w415214256": {
+      "address": "26.1 Upakar Marg"
+    },
+    "w415214271": {
+      "address": "89 Laligurash Marg"
+    },
+    "w415232668": {
+      "address": "267 Prithvi Rajmarg"
+    },
+    "w415232669": {
+      "address": "23 Thapa Marga"
+    },
+    "w415232681": {
+      "address": "271 Prithvi Rajmarg"
+    },
+    "w415232684": {
+      "address": "4 Upakar Marg"
+    },
+    "w415232687": {
+      "address": "82 Upakar Marg"
+    },
+    "w415232690": {
+      "address": "19 Thapa Marga"
+    },
+    "w415232703": {
+      "address": "275 Prithvi Rajmarg"
+    },
+    "w415232708": {
+      "address": "271.1 Prithvi Rajmarg"
+    },
+    "w415232710": {
+      "address": "10 Thapa Marga"
+    },
+    "w415232711": {
+      "address": "269 Prithvi Rajmarg"
+    },
+    "w415232713": {
+      "address": "259 Prithvi Rajmarg"
+    },
+    "w415232716": {
+      "address": "29.5 Upakar Marg"
+    },
+    "w415232723": {
+      "address": "95 Ram Path"
+    },
+    "w415281330": {
+      "address": "299 Prithivi Rajmarga"
+    },
+    "w415281347": {
+      "address": "11.6 Shiva Tol"
+    },
+    "w415281351": {
+      "address": "59 Subarajya Marga"
+    },
+    "w415281354": {
+      "address": "121 Subarajya Marga"
+    },
+    "w415281361": {
+      "address": "63 Subarajya Marga"
+    },
+    "w415281364": {
+      "address": "4 Thapa Marga"
+    },
+    "w415281368": {
+      "address": "287.1 Prithvi Rajmarg"
+    },
+    "w415281376": {
+      "address": "17.1 Shiva Tol"
+    },
+    "w415281383": {
+      "address": "35 Shiva Tol"
+    },
+    "w415281400": {
+      "address": "16 Thapa Marga"
+    },
+    "w415281402": {
+      "address": "71 Subarajya Marga"
+    },
+    "w415281405": {
+      "address": "281 Prithvi Rajmarg"
+    },
+    "w415281408": {
+      "address": "29 Shiva Tol"
+    },
+    "w415281410": {
+      "address": "37 Shiva Tol"
+    },
+    "w415281432": {
+      "address": "94 Laligurash Marg"
+    },
+    "w415281444": {
+      "address": "251 Prithvi Rajmarg"
+    },
+    "w415281452": {
+      "address": "33 Shiva Tol"
+    },
+    "w415281459": {
+      "address": "5 Thapa Marga"
+    },
+    "w415281469": {
+      "address": "18 Shiva Tol"
+    },
+    "w415281471": {
+      "address": "111 Ram Path"
+    },
+    "w415281473": {
+      "address": "73 Subarajya Marga"
+    },
+    "w415281477": {
+      "address": "67 Subarajya Marga"
+    },
+    "w415281500": {
+      "address": "65 Subarajya Marga"
+    },
+    "w415281514": {
+      "address": "31 Shiva Tol"
+    },
+    "w415281515": {
+      "address": "16 Thapa Marga"
+    },
+    "w415281518": {
+      "address": "33 Kamana Marga"
+    },
+    "w415281525": {
+      "address": "KUDHAR PRITHVI HIGHWAY"
+    },
+    "w415281533": {
+      "address": "125 Subarajya Marga"
+    },
+    "w415281536": {
+      "address": "59 Kudahar Annapurna Marga"
+    },
+    "w415281538": {
+      "address": "55 Subarajya Marga"
+    },
+    "w415282055": {
+      "address": "1 Shiva Tol"
+    },
+    "w415289031": {
+      "address": "53 Janapriya Marga"
+    },
+    "w415289032": {
+      "address": "141 Himali Marga"
+    },
+    "w415289035": {
+      "address": "149.1 Himali Marga"
+    },
+    "w415289039": {
+      "address": "39 Subarajya Marga"
+    },
+    "w415289043": {
+      "address": "37.2 Janapriya Marga"
+    },
+    "w415289046": {
+      "address": "35 Subarajya Marga"
+    },
+    "w415289055": {
+      "address": "61 Himali Marga"
+    },
+    "w415289056": {
+      "address": "149.3 Himali Marga"
+    },
+    "w415289058": {
+      "address": "30 Himali Marga"
+    },
+    "w415289060": {
+      "address": "99 Subarajya Marga"
+    },
+    "w415289063": {
+      "address": "55 Himali Marga"
+    },
+    "w415289067": {
+      "address": "111 Subarajya Marga"
+    },
+    "w415289071": {
+      "address": "103 Subarajya Marga"
+    },
+    "w415292170": {
+      "address": "7 Janapriya Marga"
+    },
+    "w415292204": {
+      "address": "10 Janapriya Marga"
+    },
+    "w415292208": {
+      "address": "62 Janapriya Marga"
+    },
+    "w415292214": {
+      "address": "10 Janapriya Marga"
+    },
+    "w415292224": {
+      "address": "184 Ram Bazaar"
+    },
+    "w415292227": {
+      "address": "58 Himali Marga"
+    },
+    "w415292243": {
+      "address": "4 Janapriya Marga"
+    },
+    "w415306885": {
+      "address": "74 Milan Marga"
+    },
+    "w415306889": {
+      "address": "24 Milan Marga"
+    },
+    "w415306891": {
+      "address": "8 Milan Marga"
+    },
+    "w415306896": {
+      "address": "129 Milan Marga"
+    },
+    "w415306908": {
+      "address": "44 Milan Marga"
+    },
+    "w415306913": {
+      "address": "18 Milan Marga"
+    },
+    "w415306914": {
+      "address": "13 Milan Marga"
+    },
+    "w415306919": {
+      "address": "6 Milan Marga"
+    },
+    "w415725848": {
+      "hours": "10:00-04:00"
+    },
+    "w415758388": {
+      "address": "120 Milan Marga"
+    },
+    "w415758412": {
+      "address": "170 Milan Marga"
+    },
+    "w415758431": {
+      "address": "40 Janapriya Marga"
+    },
+    "w415758432": {
+      "address": "26 Himali Marga"
+    },
+    "w415758438": {
+      "address": "143 Himali Marga"
+    },
+    "w415758440": {
+      "address": "127 Himali Marga"
+    },
+    "w415758443": {
+      "address": "93 Himali Marga"
+    },
+    "w415758469": {
+      "address": "10 Janapriya Marga Lane 1"
+    },
+    "w415758493": {
+      "address": "18 Janapriya Marga Lane 1"
+    },
+    "w415758500": {
+      "address": "113 Himali Marga"
+    },
+    "w415758512": {
+      "address": "135 Himali Marga"
+    },
+    "w415758521": {
+      "address": "5 Ram Path"
+    },
+    "w415758529": {
+      "address": "27 Janapriya Marga"
+    },
+    "w415758544": {
+      "address": "110 Milan Marga"
+    },
+    "w415758549": {
+      "address": "60 Milan Marga"
+    },
+    "w415758553": {
+      "address": "116.3 Milan Marga"
+    },
+    "w415758556": {
+      "address": "166 Milan Marga"
+    },
+    "w415758564": {
+      "address": "142 Milan Marga"
+    },
+    "w415758565": {
+      "address": "4 Milan Marga"
+    },
+    "w415758574": {
+      "address": "2 Milan Marga"
+    },
+    "w415758577": {
+      "address": "118 Milan Marga"
+    },
+    "w415758580": {
+      "address": "174 Ram Bazaar"
+    },
+    "w416066711": {
+      "address": "420 Naya Bazar"
+    },
+    "w416118853": {
+      "address": "2 Ram marga"
+    },
+    "w416298498": {
+      "address": "43 Gautam Buddha Marga"
+    },
+    "w416529635": {
+      "address": "126 Ram Path",
+      "hours": "10:00-08:00"
+    },
+    "w416530384": {
+      "address": "3 Prithvi Rajmarga"
+    },
+    "w416530386": {
+      "address": "1 Prithvi Rajmarga"
+    },
+    "w416866419": {
+      "hours": "sunrise-sunset"
+    },
+    "w416890829": {
+      "hours": "sunrise-sunset"
+    },
+    "w416891078": {
+      "hours": "sunrise-sunset"
+    },
+    "w416900472": {
+      "address": "55 Yekal Dhara Marga"
+    },
+    "w416900484": {
+      "address": "71 Yekaldhara Marga",
+      "hours": "07:00-10:00"
+    },
+    "w416900935": {
+      "hours": "10:00 -18:00"
+    },
+    "w416901263": {
+      "address": "40 Bagbazar",
+      "hours": "Mo-Su 07:00-19:00"
+    },
+    "w417137701": {
+      "hours": "8:00-18:00"
+    },
+    "w417140352": {
+      "hours": "07:00-20:00"
+    },
+    "w417146465": {
+      "hours": "10:00-06:00"
+    },
+    "w417146468": {
+      "address": "132 Pokhara Baglung Rajmarg",
+      "hours": "Mo-Su 06:00-22:00"
+    },
+    "w417201387": {
+      "hours": "sunrise-sunset"
+    },
+    "w417201438": {
+      "hours": "7:00-10:00, 16:00-20:00"
+    },
+    "w417472219": {
+      "address": "25 sugam marg"
+    },
+    "w417517619": {
+      "hours": "10:00-17:00"
+    },
+    "w417765896": {
+      "hours": "00:00-24:00"
+    },
+    "w417767054": {
+      "address": "28 Janashakti marga, Nayagaun-15, Pokhara"
+    },
+    "w417799593": {
+      "hours": "10:00-05:00"
+    },
+    "w417891043": {
+      "address": "14 Firke Marga"
+    },
+    "w417891113": {
+      "address": "16 Firke Marga"
+    },
+    "w417891215": {
+      "address": "12 Firke Marga"
+    },
+    "w417912488": {
+      "hours": "10:00-17:00"
+    },
+    "w418029147": {
+      "hours": "24/7"
+    },
+    "w418032584": {
+      "hours": "6:00-20:00"
+    },
+    "w418517895": {
+      "hours": "8:00-17:00"
+    },
+    "w418524062": {
+      "address": "37 Fulbari Marga",
+      "hours": "10:00-17:00"
+    },
+    "w418537264": {
+      "hours": "Su-Fr 08:00-19:00"
+    },
+    "w418537297": {
+      "address": "50 Sabhagriha Chowk"
+    },
+    "w418585951": {
+      "hours": "10:00-16:00"
+    },
+    "w418585963": {
+      "hours": "7:00-20:30"
+    },
+    "w418587497": {
+      "hours": "6:00-20:00"
+    },
+    "w418939831": {
+      "hours": "8:00-22:00"
+    },
+    "w418939856": {
+      "hours": "Su-Sa 10:00-14:00"
+    },
+    "w418939886": {
+      "hours": "sunrise-sunset"
+    },
+    "w419141030": {
+      "address": "151 Kudahar Annapurna Marga"
+    },
+    "w419141044": {
+      "address": "157 Kudahar Annapurna Marga"
+    },
+    "w419141051": {
+      "address": "211 Kudahar Annapurna Marga"
+    },
+    "w419141056": {
+      "address": "129.1 Kudahar Annapurna Marga"
+    },
+    "w419141060": {
+      "address": "123 Kudahar Annapurna Marga"
+    },
+    "w419141074": {
+      "address": "149 Kudahar Annapurna Marga"
+    },
+    "w419141086": {
+      "address": "201 Kudahar Annapurna Marga"
+    },
+    "w419141091": {
+      "address": "51.13 Kudahar Annapurna Marga"
+    },
+    "w419141106": {
+      "address": "19 Kudahar Annapurna Marga"
+    },
+    "w419141111": {
+      "address": "153 Kudahar Annapurna Marga"
+    },
+    "w419141118": {
+      "address": "161 Kudahar Annapurna Marga"
+    },
+    "w419146551": {
+      "address": "251 Kudahar Annapurna Marga"
+    },
+    "w419146553": {
+      "address": "249 Kudahar Annapurna Marga"
+    },
+    "w419146554": {
+      "address": "162 Kudahar Annapurna Marga"
+    },
+    "w419146555": {
+      "address": "225 Kudahar Annapurna Marga"
+    },
+    "w419146560": {
+      "address": "231 Kudahar Annapurna Marga"
+    },
+    "w419146561": {
+      "address": "221 Kudahar Annapurna Marga"
+    },
+    "w419146566": {
+      "address": "215 Kudahar Annapurna Marga"
+    },
+    "w419146570": {
+      "address": "293 Kudahar Annapurna Marga"
+    },
+    "w419146571": {
+      "address": "233 Kudahar Annapurna Marga"
+    },
+    "w419146573": {
+      "address": "287 Kudahar Annapurna Marga"
+    },
+    "w419146579": {
+      "address": "313 Kudahar Annapurna Marga"
+    },
+    "w419156144": {
+      "address": "135 Kudahar Annapurna Marga"
+    },
+    "w419169752": {
+      "address": "129 Kudahar Annapurna Marga"
+    },
+    "w419209394": {
+      "address": "9.2 Annapurna Marg, Lane A"
+    },
+    "w419627491": {
+      "address": "87 Tersapatti Road"
+    },
+    "w419645367": {
+      "address": "14 Lakeside Marg",
+      "hours": "Su-Sa 07:00-23:00"
+    },
+    "w419647104": {
+      "hours": "10:00-17:00"
+    },
+    "w419647110": {
+      "hours": "10:00-17:00"
+    },
+    "w419647112": {
+      "hours": "10:00-17:00"
+    },
+    "w419647131": {
+      "hours": "10:00-17:00"
+    },
+    "w419647179": {
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w419647180": {
+      "hours": "06:00-18:00"
+    },
+    "w419647210": {
+      "hours": "06:00-18:00"
+    },
+    "w419647216": {
+      "hours": "10:00-17:00"
+    },
+    "w419647243": {
+      "hours": "sunrise-sunset"
+    },
+    "w419647254": {
+      "hours": "10:00-17:00"
+    },
+    "w419647267": {
+      "hours": "10:00-17:00"
+    },
+    "w419656833": {
+      "hours": "10:00-17:00"
+    },
+    "w419668416": {
+      "address": "17 Shiva Marga"
+    },
+    "w419899596": {
+      "hours": "08:00-20:00"
+    },
+    "w419902244": {
+      "hours": "10:00-17:00"
+    },
+    "w420181630": {
+      "hours": "10:00-16:00"
+    },
+    "w420199363": {
+      "hours": "06:00-10:00"
+    },
+    "w420232812": {
+      "hours": "Su-Fr 10:00-18:00"
+    },
+    "w420233130": {
+      "hours": "08:00-20:00"
+    },
+    "w420243438": {
+      "address": "lakeside 22"
+    },
+    "w420244780": {
+      "address": "257 Lake Side Marga"
+    },
+    "w420464299": {
+      "hours": "24/7"
+    },
+    "w420464320": {
+      "address": "140 Tulasi Marga"
+    },
+    "w420469587": {
+      "address": "Chiple Dhunga Road Chipledhunga"
+    },
+    "w420486481": {
+      "hours": "Mo-Fr 07:00-18:00"
+    },
+    "w420495828": {
+      "hours": "Mo-Su 07:00-20:00"
+    },
+    "w420505465": {
+      "hours": "Su-Fr 10:00-17:00 Sa & PH closed"
+    },
+    "w420505537": {
+      "hours": "24/7"
+    },
+    "w420509986": {
+      "hours": "24/7"
+    },
+    "w420754419": {
+      "hours": "10:00-17:00"
+    },
+    "w420761331": {
+      "hours": "Su-Th 10:00-15:00; Fr 10:00-13:00"
+    },
+    "w421003697": {
+      "address": "23 Gyan Marga, Nadipur"
+    },
+    "w421003704": {
+      "hours": "10:00-17:00"
+    },
+    "w421048498": {
+      "address": "549 Bhimkalipatan Marg"
+    },
+    "w421051167": {
+      "hours": "24/7"
+    },
+    "w421051183": {
+      "address": "1 Gaighat"
+    },
+    "w421122811": {
+      "hours": "10:00-17:00"
+    },
+    "w421130267": {
+      "hours": "10:00-17:00"
+    },
+    "w421281591": {
+      "hours": "7:00-18:30"
+    },
+    "w421281644": {
+      "hours": "7:00-19:30"
+    },
+    "w421286864": {
+      "address": "22 Kudahar Annapurna Marga"
+    },
+    "w421286947": {
+      "address": "333 Kudahar Annapurna Marga"
+    },
+    "w421287028": {
+      "address": "331 Kudahar Annapurna Marga"
+    },
+    "w421287071": {
+      "address": "8 Kudahar Annapurna Marga"
+    },
+    "w421301245": {
+      "address": "973 Siddheshwor Marga"
+    },
+    "w421303557": {
+      "address": "11 Khanal chowk"
+    },
+    "w421304724": {
+      "hours": "24/7"
+    },
+    "w421305649": {
+      "hours": "Su-Sa 07:00-20:00"
+    },
+    "w421305664": {
+      "address": "Street 7 Pardi Marg",
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    "w421305666": {
+      "hours": "Mo-Su 07:00-23:00"
+    },
+    "w421450682": {
+      "address": "8 Ambot Marga"
+    },
+    "w421450688": {
+      "address": "17.3 Shanti Path"
+    },
+    "w421498319": {
+      "address": "43 Fewa Marga Sector-1"
+    },
+    "w421500440": {
+      "hours": "7:00-20:00"
+    },
+    "w421584420": {
+      "hours": "Su-Fr 10:00-17:00 Sa,PH closed"
+    },
+    "w421589324": {
+      "hours": "08:00-19:00"
+    },
+    "w421590116": {
+      "address": "22 Street no 22"
+    },
+    "w421596999": {
+      "hours": "7:30-17:00"
+    },
+    "w421759946": {
+      "hours": "Su-Th 10:00-16:00, Fr 10:00-13:00"
+    },
+    "w422034665": {
+      "hours": "10:00-17:00"
+    },
+    "w422034742": {
+      "hours": "10:00-17:00"
+    },
+    "w422036371": {
+      "hours": "Su-Fr 10:00-14:00"
+    },
+    "w422040089": {
+      "hours": "10:00-05:00"
+    },
+    "w422047998": {
+      "hours": "10:00 - 16:00"
+    },
+    "w422136593": {
+      "address": "361 Tallo Simal Bote"
+    },
+    "w422140508": {
+      "address": "89 Shishuniketan Marg"
+    },
+    "w422140564": {
+      "hours": "05:00-11:00,14:00-19:00"
+    },
+    "w422158390": {
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w422163910": {
+      "hours": "00:00-24:00"
+    },
+    "w422165771": {
+      "address": "25 khahare Marga"
+    },
+    "w422183621": {
+      "hours": "Su-Fr 07:00-09:30,14:30-19:30"
+    },
+    "w422183714": {
+      "hours": "10:00-17:00"
+    },
+    "w422346260": {
+      "hours": "3:00-8:00"
+    },
+    "w422379944": {
+      "address": "156 Tallo Simal Bote"
+    },
+    "w422379954": {
+      "address": "211 Syanipatan"
+    },
+    "w422379971": {
+      "address": "82 Syanipatan"
+    },
+    "w422394351": {
+      "address": "71 taxichowk street"
+    },
+    "w422409195": {
+      "hours": "Su-Sa 10:00-17:00"
+    },
+    "w422570892": {
+      "address": "63 Tutunga-15, Pokhara",
+      "hours": "Su-Sa 06:00-17:00"
+    },
+    "w422570940": {
+      "address": "89 Fulbari Marga"
+    },
+    "w422570950": {
+      "hours": "24/7"
+    },
+    "w422570954": {
+      "address": "56 Syanipatan"
+    },
+    "w422570966": {
+      "address": "122 Syanipatan"
+    },
+    "w422570967": {
+      "address": "228.2 Syanipatan"
+    },
+    "w422573158": {
+      "address": "147.6 Kirat Sewa Samaj Jane Bato"
+    },
+    "w422575191": {
+      "hours": "Mo-Su 05:00-20:00"
+    },
+    "w422575198": {
+      "hours": "05:00-21:00"
+    },
+    "w422575206": {
+      "hours": "5:00-7:00"
+    },
+    "w422575209": {
+      "hours": "05:00-19:00"
+    },
+    "w422590187": {
+      "hours": "Su-Sa 06:00-22:00"
+    },
+    "w422590206": {
+      "hours": "Su-Sa 06:00-22:00"
+    },
+    "w422594163": {
+      "hours": "8:00-17:00"
+    },
+    "w422611232": {
+      "address": "26 Sarangkot"
+    },
+    "w422641733": {
+      "address": "349 Tallo Simal Bote"
+    },
+    "w422787931": {
+      "hours": "24/7"
+    },
+    "w422789242": {
+      "hours": "10:00-17:00"
+    },
+    "w422789243": {
+      "address": "154.1 Prithivi Ragmarga"
+    },
+    "w422789244": {
+      "address": "146 Prithvi Highway",
+      "hours": "sunrise-sunset"
+    },
+    "w422790845": {
+      "address": "78 Gauri Marga"
+    },
+    "w422791791": {
+      "address": "172 Prithivi Ragmarga",
+      "hours": "08:00-20:00"
+    },
+    "w422946273": {
+      "hours": "10:00-17:00"
+    },
+    "w423056490": {
+      "hours": "8:00-18:00"
+    },
+    "w423056499": {
+      "hours": "8:00-18:00"
+    },
+    "w424025367": {
+      "address": "57 Ram Marga"
+    },
+    "w424054266": {
+      "address": "85 Gautam Buddha Marga"
+    },
+    "w424699570": {
+      "address": "20 Bhanu Marga"
+    },
+    "w424703136": {
+      "address": "30 Shiva Marga"
+    },
+    "w424715285": {
+      "address": "42 Buddha Marga"
+    },
+    "w424715286": {
+      "address": "44 Buddha Marga"
+    },
+    "w424877636": {
+      "address": "52 Amar Shing Marga"
+    },
+    "w424878815": {
+      "address": "70 Ram Marga"
+    },
+    "w424914055": {
+      "address": "204.1 Prithvi Rajmarg"
+    },
+    "w424914057": {
+      "address": "8 Amar Singh Marga"
+    },
+    "w424940237": {
+      "address": "144 Prithvi Highway"
+    },
+    "w424940238": {
+      "address": "150 Prithvi Highway"
+    },
+    "w425035310": {
+      "address": "59.7 Gautam Buddha Marga"
+    },
+    "w425035311": {
+      "address": "57.4 Gautam Buddha Marga"
+    },
+    "w425060677": {
+      "address": "54 Amar Shing Marga"
+    },
+    "w425061429": {
+      "hours": "10:00-17:00"
+    },
+    "w425064084": {
+      "address": "96 Indra Marga"
+    },
+    "w425064085": {
+      "address": "136 Indra Marga"
+    },
+    "w425069221": {
+      "address": "128.1 Amar Shing Marga"
+    },
+    "w425069222": {
+      "address": "80 Amar Shing Marga"
+    },
+    "w425069876": {
+      "address": "105 Gauri Marga"
+    },
+    "w425069879": {
+      "address": "169 Gauri Marga"
+    },
+    "w425294975": {
+      "address": "House No. 10 Rastra bank RD lane -1"
+    },
+    "w425294994": {
+      "hours": "10:00-17:00"
+    },
+    "w425303276": {
+      "address": "152 Gautam Buddha Marga"
+    },
+    "w425306428": {
+      "hours": "10:00"
+    },
+    "w425492649": {
+      "address": "76 Prithvi Highway"
+    },
+    "w425506873": {
+      "address": "9 Gita Shanti Marga"
+    },
+    "w425928840": {
+      "address": "268 Ram Bazaar"
+    },
+    "w425936303": {
+      "address": "62 Indra Marga"
+    },
+    "w426062265": {
+      "hours": "10:00-05:00"
+    },
+    "w426085933": {
+      "address": "173 Prithvi Highway"
+    },
+    "w426096028": {
+      "address": "154 Uttam Marga"
+    },
+    "w426103834": {
+      "address": "74 Bhimsen Marga"
+    },
+    "w426104973": {
+      "address": "41 Duchi Marga"
+    },
+    "w426104974": {
+      "address": "52 Duchi Marga"
+    },
+    "w426556360": {
+      "address": "21 Shiva Marga"
+    },
+    "w426560730": {
+      "address": "53 Indra Marga"
+    },
+    "w426754747": {
+      "address": "119 Rambazar",
+      "hours": "10:00-17:00"
+    },
+    "w426956235": {
+      "address": "45 kamana marga"
+    },
+    "w426956236": {
+      "address": "69 kamana marga"
+    },
+    "w427141968": {
+      "address": "273 Prithvi Rajmarg"
+    },
+    "w427146021": {
+      "hours": "24/7"
+    },
+    "w427319507": {
+      "address": "60 Janapriya Marga"
+    },
+    "w427334514": {
+      "address": "39 Himali Marga"
+    },
+    "w427335928": {
+      "address": "51.9 Kudahar Annapurna Marga"
+    },
+    "w427349488": {
+      "address": "18 Kudahar Annapurna Marga"
+    },
+    "w427349496": {
+      "address": "6 Kudahar Annapurna Marga"
+    },
+    "w427361358": {
+      "address": "1 Kamana Marga"
+    },
+    "w429418598": {
+      "hours": "5:00-7:00"
+    },
+    "w429433981": {
+      "address": "16.2 Ram Marga"
+    },
+    "w429595785": {
+      "hours": "10:00-17:00"
+    },
+    "w430153073": {
+      "hours": "Mo-Su 06:00-19:00"
+    },
+    "w432522080": {
+      "hours": "24/7"
+    },
+    "w436340468": {
+      "hours": "10:00-17:00"
+    },
+    "w436668967": {
+      "hours": "Mo-Su 07:00-21:00"
+    },
+    "w436852097": {
+      "hours": "7:00-7:00"
+    },
+    "w437140448": {
+      "address": "97 Majjuwa Marga"
+    },
+    "w437284677": {
+      "hours": "10:00-17:00"
+    },
+    "w437331666": {
+      "address": "129 New Road"
+    },
+    "w438939818": {
+      "hours": "Su-Th 10:00-16:00; Fr10:00-13:00"
+    },
+    "w438939828": {
+      "hours": "Su-Sa 06:00-18:00"
+    },
+    "w443017485": {
+      "address": "325 Tulasi Marga"
+    },
+    "w443584035": {
+      "address": "25 Janapriya Marga"
+    },
+    "w451814633": {
+      "hours": "Su-Fr 10:00-17:00 Sa & PH Closed"
+    },
+    "w456530594": {
+      "address": "31 Annapurna Marg",
+      "hours": "Su-Fr 10:00-17:00"
+    },
+    "w456554010": {
+      "hours": "8:00-17:00"
+    },
+    "w456554011": {
+      "hours": "10:00-16:00"
+    },
+    "w457876154": {
+      "address": "6 Dihikopatan, Lakeside"
+    },
+    "w458426290": {
+      "hours": "Mo-Fr 08:00-17:00"
+    },
+    "w458471243": {
+      "hours": "24/7"
+    },
+    "w469023301": {
+      "hours": "9:00-16:00"
+    },
+    "w486538115": {
+      "hours": "Mo-Su 12:00-22:00"
+    },
+    "w486730525": {
+      "hours": "12:00-23:00"
+    },
+    "w502542245": {
+      "address": "24.6 Shiva Marg"
+    },
+    "w514412244": {
+      "hours": "07:00-20:00"
+    },
+    "w514670782": {
+      "hours": "05:00-20:00"
+    },
+    "w515160821": {
+      "hours": "Su-Fr 09:30-15:00"
+    },
+    "w545413358": {
+      "address": "79 barahi path",
+      "hours": "24/7"
+    },
+    "w566749805": {
+      "hours": "sunrise-sunset"
+    },
+    "w566858350": {
+      "hours": "sunrise-sunset"
+    },
+    "w566944560": {
+      "hours": "8:00-17:00"
+    },
+    "w567624280": {
+      "hours": "24/7"
+    },
+    "w570886578": {
+      "hours": "Su-Th 10:00-16:00 ; Fr 10:00-15:00"
+    },
+    "w596313958": {
+      "address": "176 Fewa Marga seter 2"
+    },
+    "w707546912": {
+      "address": "7 kiwi 5th Street,Ammat"
+    },
+    "w770105819": {
+      "hours": "10:00"
+    }
+  }
+}

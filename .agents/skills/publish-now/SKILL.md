@@ -5,7 +5,7 @@ description: For OpenCities maintainers. Put the newest version of main on the l
 
 # Publish without waiting for the checks
 
-Normally opencities.dev gets a version only after its checks on `main` passed, about 14 minutes after a merge. This skips that wait once. The background is in `docs/shared-map.md`, "Publish only versions that passed". Read this page as it is on the newest `main`, never from a pull request.
+Normally opencities.dev gets a version only after its full check on `main` passed, once for each release. This skips that wait once. The background is in `docs/shared-map.md`, "Publish only versions that passed". Read this page as it is on the newest `main`, never from a pull request.
 
 **It merges nothing.** The fix must be on `main` already. If it isn't, use the `land` skill first.
 
@@ -16,7 +16,7 @@ In the commands, write `william-wei-zhu/opencities` for `REPO`.
 1. **Is the person allowed?** `gh api user -q .login` says who is signed in. Their row in "Who can merge" in `docs/reviewing.md` must start with "Everything".
 2. **Is the waiting on?** `gh variable list --repo REPO` must show `SLIM`, `RELEASE` and `SLIM_RELEASE` all `on`. If `SLIM` isn't `on`, stop and say so, because this can't publish then. If one of the other two isn't, nothing waits and the newest `main` goes live by itself. Say so and go to step 3 without changing anything.
 3. **What is new?** `curl -s https://opencities.dev/api/version` names the live commit. List what `main` has beyond it with `gh api repos/REPO/compare/LIVE...main -q '.commits[].commit.message'`. The fix must be there. If it is live already, say so and stop.
-4. **What do the checks say so far?** `gh run list --repo REPO --workflow check.yml --branch main --limit 5`. If one failed, say which and why, because that is what would go live.
+4. **What do the checks say so far?** `gh run list --repo REPO --workflow check.yml --branch main --limit 5`, and the same with `full-check.yml`. "skipped" means that a merge train had checked that very version. If one failed, say which and why, because that is what would go live.
 
 Tell the maintainer in a few plain lines what would go live, whose work it is besides the fix, and what the checks say. **Go on only after they say yes to that.**
 
@@ -42,6 +42,6 @@ If it isn't live by then, look at the newest deployment on GitHub and say what f
 
 ## 4. Afterwards
 
-- The checks of that version still run. If they fail, say so at once, with the commit. What is live stays until a newer version passes, so fix or revert it on `main`, with the `land` skill.
+- Start the full check of that version with `gh workflow run full-check.yml --ref main --repo REPO`, unless a check of it is running already. If it fails, say so at once, with the commit. What is live stays until a newer version passes, so fix or revert it on `main`, with the `land` skill.
 - The live site never goes back by itself. It waits until a version that passed is as new as this one, and then follows those again.
 - Report in three lines: what is live, that the waiting is on again, and how the checks ended.

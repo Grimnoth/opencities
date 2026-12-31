@@ -34,6 +34,7 @@
   "population": 873965,
   "populationSource": "2020 US Census",
   "osm": "relation/111968",
+  "wikidata": "Q62",
   "style": "san-francisco",
   "maintainers": [
     "william-wei-zhu"

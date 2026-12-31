@@ -163,11 +163,13 @@ export const tunneled = /* glsl */ `
     sum += there.x * (lampAt(left - on, facing) + lampAt(right - on, facing));
     sum += there.y * (lampAt(left, facing) + lampAt(right, facing));
     sum += there.z * (lampAt(left + on, facing) + lampAt(right + on, facing));
-    // What the road and walls throw back keeps the ceiling from going black.
-    vec3 light = tint.rgb * (sum * 2.8 * lamps.x + 0.075 * (1.2 - 0.6 * n.y)) * smoothstep(${OUT.toFixed(1)}, 0.0, here.w);
+    // Light thrown back by the road and walls, and headlights, begin behind the mouth. The wall around the arch would show them as a pale square, as wide as the road.
+    float behind = smoothstep(0.8, ${HALF.toFixed(1)}, min(here.x + tint.w, way.w - here.x + lamps.w));
+    // The first keeps the ceiling from going black.
+    vec3 light = tint.rgb * (sum * 2.8 * lamps.x + 0.075 * (1.2 - 0.6 * n.y) * behind) * smoothstep(${OUT.toFixed(1)}, 0.0, here.w);
     float beams = 0.0;
     ${each(BEAMS, (i) => `beams += beamAt(at, n, uBeams[${i}], uBeamWays[${i}]);`)}
-    return vec4(light + vec3(1.0, 0.94, 0.80) * beams, dayIn(here, way.w, tint.w, lamps.w));
+    return vec4(light + vec3(1.0, 0.94, 0.80) * beams * behind, dayIn(here, way.w, tint.w, lamps.w));
   }
   #endif
 `;

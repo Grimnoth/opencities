@@ -58,6 +58,9 @@ const british = (base: string): Partial<Record<Kind, Look>> => ({ usual: pillar(
 /** The blue box of the US: a rounded top and four short legs. */
 const collection: Look = { wide: 0.52, deep: 0.55, tall: 1.27, make: (paint) => [[arched(0.52, 1.07, 0.55, 0.24, 0.2), paint], ...[-1, 1].flatMap((x) => [-1, 1].map((z): Part => [block(0.07, 0.22, 0.07, x * 0.215, 0, z * 0.23), paint])), [block(0.42, 0.24, 0.03, 0, 0.87, 0.28), "#1d3a6b"], [block(0.34, 0.03, 0.05, 0, 1.08, 0.29), "#c9cdd0"], [block(0.2, 0.13, 0.02, 0, 0.62, 0.28), PLATE]] };
 
+/** The yellow pillar of Correos: a fat cylinder on a wider plinth, under a domed cap that overhangs it. Its door is plain, with the collection plate beside the seam. */
+const correos: Look = { wide: 0.74, deep: 0.74, tall: 1.49, make: (paint) => [[drum(0.34, 0.4, 0, 0.325), paint], [drum(0.3, 0.68, 0.4), paint], [drum(0.305, 0.16, 1.08), paint], [drum(0.37, 0.07, 1.24, 0.36), paint], [new THREE.SphereGeometry(0.36, 18, 5, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.5, 1).translate(0, 1.31, 0), paint], [block(0.32, 0.045, 0.03, 0, 1.16, 0.305), DARK], [block(0.11, 0.15, 0.02, 0, 0.64, 0).rotateY(0.66).translate(0.185, 0, 0.238), PLATE], [block(0.012, 0.62, 0.015, 0, 0.44, 0).rotateY(0.9).translate(0.235, 0, 0.19), "#c78f00"]] };
+
 /** What postboxes look like in each country, drawn from openly licensed photos on Wikimedia Commons. The sizes are estimates. A kind that isn't listed looks like the usual one. */
 export const LOOKS: Record<string, Partial<Record<Kind, Look>> & { usual: Look }> = {
   gb: { ...british(DARK), usual: pillar(DARK) },
@@ -84,6 +87,7 @@ export const LOOKS: Record<string, Partial<Record<Kind, Look>> & { usual: Look }
   pl: { usual: letters(0.5, 0.42, 0.28, { top: 1.4, post: "", thick: 0.08 }), pillar: cabinet(0.42, 1.25, 0.38, "#7d1a18") },
   hu: { usual: letters(0.42, 0.5, 0.26, { top: 1.4, post: "#4a4d4f" }), pillar: cabinet(0.42, 1.2, 0.38, DARK) },
   it: { usual: letters(0.46, 0.68, 0.24, { rise: 0.04, top: 1.45, legs: 2, thick: 0.05 }) },
+  es: { usual: correos },
 };
 const lookOf = (country: string, kind: Kind = "usual") => LOOKS[country][kind] ?? LOOKS[country].usual;
 

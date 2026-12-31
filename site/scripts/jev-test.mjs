@@ -1,5 +1,7 @@
 // A test, started by hand: can Jev, a model that only answers with chances, tell which pull requests need a deep review? docs/jev-test.md explains it.
-//   node site/scripts/jev-test.mjs FOLDER         asks Jev about every pull request below, and writes answers.json and result.md to FOLDER
+//   node site/scripts/jev-test.mjs FOLDER         the third round, in jev-whole.mjs: asks the checklist about whole pull requests, and writes answers.json and result.md to FOLDER
+//   node site/scripts/jev-test.mjs --second FOLDER the second round, in jev-round-two.mjs: narrow questions about small pieces
+//   node site/scripts/jev-test.mjs --first FOLDER the first round: asks about every pull request below
 //   node site/scripts/jev-test.mjs --try          asks about one line of code, to see that the key and the model work
 //   node site/scripts/jev-test.mjs --show 1212    prints what Jev would get about one of them, without a key
 // It reads code from git as text and never runs it. It asks GitHub nothing but the commits, and writes nothing there.
@@ -58,7 +60,7 @@ export const QUESTIONS = {
   late: "Can something this code has checked change before the code uses it?",
 };
 
-const CODE = /\.(mjs|js|ts|tsx|yml)$/, TEST = /(^|\/)tests?\/|\.test\./;
+export const CODE = /\.(mjs|js|ts|tsx|yml)$/, TEST = /(^|\/)tests?\/|\.test\./;
 /** Characters of code in one question. Jev gets less exact with long texts, and holds 32,000 tokens. */
 export const PART = 24_000;
 /** Cuts a file's changes between two hunks, or inside one that is too long. */
@@ -79,7 +81,7 @@ export function newOptions(diff) {
   return [...at("+")].flatMap(([name, now]) => (old.has(name) ? [...now].filter((o) => o.length > 1 && !old.get(name).has(o)).map((option) => ({ name, option })) : []));
 }
 
-const git = (cwd, ...a) => must("git", ["-C", cwd, ...NO_HOOKS, ...a]);
+export const git = (cwd, ...a) => must("git", ["-C", cwd, ...NO_HOOKS, ...a]);
 /** What Jev gets about one pull request: the changed code with the code around it, a part at a time, and what a script can say for sure. No title, description or author, because those could sway it. */
 export async function statesOf([, sha, base], tree) {
   const range = [base, sha], files = (await git(tree, "diff", "--no-renames", "--name-only", ...range)).trim().split("\n");
@@ -106,17 +108,18 @@ export async function statesOf([, sha, base], tree) {
 }
 
 const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+const FIRST = Object.fromEntries(Object.entries(QUESTIONS).map(([k, instructions]) => [k, { type: "noul", instructions }]));
 /** Asks Jev all questions about one part. */
-export async function ask(state, key, { get = fetch, sleep = wait } = {}) {
+export async function ask(state, key, { get = fetch, sleep = wait, questions = FIRST } = {}) {
   for (let turn = 0; ; turn++) {
     const reply = await get("https://api.typesafe.ai/v1/systemone", {
       method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" }, signal: AbortSignal.timeout(60_000),
-      body: JSON.stringify({ model: MODEL, state, questions: Object.fromEntries(Object.entries(QUESTIONS).map(([k, instructions]) => [k, { type: "noul", instructions }])) }),
+      body: JSON.stringify({ model: MODEL, state, questions }),
     });
     if ([429, 529].includes(reply.status) && turn < 5) { await sleep(1000 * 2 ** turn); continue; }
     // Only the number: the words of an error could hold a part of what we sent.
     if (!reply.ok) throw new Error(`Jev answered ${reply.status}`);
-    const { answers, usage } = await reply.json(), chances = Object.fromEntries(Object.keys(QUESTIONS).map((q) => [q, answers?.[q]?.noul]));
+    const { answers, usage } = await reply.json(), chances = Object.fromEntries(Object.keys(questions).map((q) => [q, answers?.[q]?.noul]));
     if (Object.values(chances).some((n) => typeof n !== "number" || !(n >= 0 && n <= 1))) throw new Error("Jev's answer wasn't whole");
     return { chances, cost: ((usage?.input_tokens ?? 0) * PRICE) / 1e6 };
   }
@@ -168,6 +171,26 @@ async function copy(folder, commits) {
   await git(tree, "sparse-checkout", "set", "--no-cone", "/packages/", "/site/scripts/", "/site/src/", "/live/", "/.github/");
   return tree;
 }
+function save(folder, answers, result) {
+  writeFileSync(join(folder, "answers.json"), JSON.stringify(answers, null, 2));
+  writeFileSync(join(folder, "result.md"), result);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, result);
+  console.log(result);
+}
+async function roundTwo(folder) {
+  const { NEW_PAIRS, second, secondPage } = await import("./jev-round-two.mjs"), old = PAIRS.flatMap((p) => [p.fault, p.sound]), key = process.env.TYPESAFE_API_KEY;
+  if (!key) throw new Error("There is no TYPESAFE_API_KEY");
+  mkdirSync(folder, { recursive: true });
+  const tree = await copy(folder, [...old, ...NEW_PAIRS.flatMap((p) => [p.fault, p.sound])].flatMap(([, sha, base]) => [sha, base]));
+  try { const got = await second({ tree, key, old, pool, most: MOST }); save(folder, { model: MODEL, ...got }, secondPage(got)); } finally { await must("git", ["worktree", "remove", "--force", tree]); }
+}
+async function roundThree(folder) {
+  const { DRAWN, KNOWN, third, thirdPage } = await import("./jev-whole.mjs"), key = process.env.TYPESAFE_API_KEY;
+  if (!key) throw new Error("There is no TYPESAFE_API_KEY");
+  mkdirSync(folder, { recursive: true });
+  const tree = await copy(folder, [...DRAWN, ...KNOWN].flatMap(([, sha, base]) => [sha, base]));
+  try { const got = await third({ tree, key, pool, most: MOST }); save(folder, { model: MODEL, ...got }, thirdPage(got)); } finally { await must("git", ["worktree", "remove", "--force", tree]); }
+}
 async function main(folder, only) {
   const cases = PAIRS.flatMap((p) => [p.fault, p.sound]).filter(([n]) => !only || n === only), key = process.env.TYPESAFE_API_KEY;
   if (!cases.length) throw new Error("It isn't in the list");
@@ -186,11 +209,7 @@ async function main(folder, only) {
     cost += a.cost; parts.get(number).push({ file: state.file, ...a.chances });
   }, 4);
   const one = ([number]) => ({ number, lines: read.get(number).lines, parts: parts.get(number) }), pairs = PAIRS.map((p) => ({ fault: one(p.fault), sound: one(p.sound) }));
-  writeFileSync(join(folder, "answers.json"), JSON.stringify({ model: MODEL, cost, questions: QUESTIONS, pairs }, null, 2));
-  const result = page(pairs, cost);
-  writeFileSync(join(folder, "result.md"), result);
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, result);
-  console.log(result);
+  save(folder, { model: MODEL, cost, questions: QUESTIONS, pairs }, page(pairs, cost));
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [what, number] = process.argv.slice(2);
@@ -198,6 +217,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   else if (what === "--try") {
     const { chances, cost } = await ask({ about: "A change to a program.", change: "+const meters = halfMeters;" }, process.env.TYPESAFE_API_KEY);
     console.log(`${MODEL} answers. Different units: ${chances.units}, water: ${chances.spot}, $${cost}`);
-  } else if (what) await main(what);
+  } else if (what === "--first" && number) await main(number);
+  // Not awaited: the other rounds import this file, which has to finish loading first. An error still ends the run with a failure.
+  else if (what === "--second" && number) roundTwo(number);
+  else if (what && !what.startsWith("--")) roundThree(what);
   else throw new Error("Give a folder for the answers, or --show and a number");
 }

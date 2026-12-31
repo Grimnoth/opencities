@@ -14,6 +14,23 @@
 - `island-houses.mjs` draws a house from a list of roof parts, for other neighborhoods with low houses and deep eaves.
 - Colors, doors, windows and the kinds of plants are typical ones. No openly licensed photo of the lane was found.
 
+## Tradewinds School
+
+- `node --experimental-strip-types site/scripts/art/tradewinds.mjs places/us/honolulu` makes the ground around the school finer, draws the school as one model, clears the first map's trees from its yard, puts its banyan there and names the school. Run it again after `npm run new`, `npm run measure` or a change of the ground. It is safe to repeat, and it keeps the fine ground of other drawings.
+- **After a conflict in `scene.json`, `facts.json` or `trees.bin`,** take main's files and run it again.
+- **A wall beside a road cut needs finer ground.** The map's 20 m grid drew the freeway's bank as a slope across the campus, 6 m too high at the wall. With `hills.fine` the ground follows the scan every 2.5 m. The drop itself lies behind the drawn wall, under a slab, so its steps don't show.
+- **Draw a raised floor as part of the model, over level ground.** The lanai, its ramp and the slab at the door stand 0.4 to 0.7 m over the parking lot in the scan. Laid on the ground they came out as a wavy slope. Pulses that slip in under the eaves show such a floor and its rail.
+- **Rails and fences stop people only if the light version has them too.** An outline in `houses` alone does nothing. `addRails` puts a plain strip there for each, 0.8 m thick, over an outline of 0.5 m.
+- **Steps that people climb are a floor with flat stretches,** and each rise between them needs 0.1 m, or rounding joins its two ends.
+- **Average the ground under thin paving.** The scan's noise of a few centimeters came through asphalt that lies 5 cm over it.
+- **OpenStreetMap's outlines lie 3.5 m west of the scan here.** The model is measured in the scan and moved to the outlines, so it fits its neighbors and the streets.
+- OpenStreetMap calls the hall next door The Cole Academy, a school that has left. The script takes that name out.
+- `slate` draws the seams of a metal roof. For shingles, use `dull` with thin lines.
+- The tree over the yard is a banyan, as a person who knows the school told us. The captions on the school's site call it a monkeypod.
+- **One famous tree can be a model of its own.** The banyan comes from the [Tree Maker](https://github.com/andyszy/treemaker): `ficus-microcarpa` with `height: 14.8, width: 27, lean: [-3, 3.1], roots: 0, seed: 5`, fitted to the laser scan. To change it, save `tradewinds-banyan.glb` and a plain `tradewinds-banyan-light.glb` in a folder and add that folder to the end of the command above. Without it, the script keeps the tree that is there.
+- **Split the leaves of such a tree over several materials,** each on fewer than 2,500 triangles, or phones drop their picture. From far away no picture shows at all, so the light version is a closed green crown.
+- **Keep the outline of its `houses` to the trunk,** so people can walk under the crown.
+
 ## The streets around Kaalawai Place
 
 - **Two commands draw a whole neighborhood from the laser scan,** and they work for any place in the US whose scan has about ten points to a square meter:

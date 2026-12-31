@@ -192,6 +192,12 @@
       "license": "CC0-1.0",
       "url": "https://zenodo.org/records/6726506",
       "used": "Species of surveyed trees matched to treetops"
+    },
+    {
+      "name": "Tree Maker",
+      "license": "MIT",
+      "url": "https://github.com/andyszy/treemaker",
+      "used": "Shape of Tradewinds School's banyan"
     }
   ],
   "measured": "2026-12-25",

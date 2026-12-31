@@ -42,7 +42,7 @@ cd ../opencities-land && git status --short                   # must print nothi
    gh api "repos/william-wei-zhu/opencities/contents/docs/reviewing.md?ref=main" -H "Accept: application/vnd.github.raw"
    ```
 
-3. Check three things there: the person is in the table, the table lets them merge this kind, and it isn't their own, unless the table allows that. For a train, a row that starts with "Cities and parks" clears only pull requests that change nothing but places, with the build script and drawing scripts of a place that they change.
+3. Check three things there: the person is in the table, the table lets them merge this kind, and it isn't their own, unless the table allows that. For a train, a row that starts with "Cities and parks" clears only pull requests that change nothing but places, with the build script, its data and the drawing scripts of a place that they change.
 4. Check that it isn't assigned to somebody else. Assign it to this person if nobody has it.
 
 The commands below find the main repository by its address, also when `origin` is a fork. If they say that git doesn't know it, add it as they say.
@@ -117,7 +117,7 @@ To take it back, run `npm run finish -- 31 --not`.
 ## 5. After the merge
 
 1. From the worktree of step 0, after a new fetch, run `npm run finish -- 31`, without `--train`. On a merged pull request it skips the merge, waits for the deploy, checks the live pages, the certificate and the checks on `main`, thanks the contributor if nobody has, and cleans up.
-2. If it says that the change isn't live yet, the site may still be waiting for the checks on `main`, about 14 minutes. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
+2. If it says that the change isn't live yet, the site may still be waiting for its next release: see "The release branch" in `docs/reviewing.md`. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
 3. Check that the contributor is on https://opencities.dev/contributors.
 4. Report in three lines: what is live, with the link, whether the thank-you is posted, and what is left.
 

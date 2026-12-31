@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { answerIn, answerOnce, askClaude, askSecond, cardIn, filesOf, inTurns, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, TWICE, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
+import { answerIn, answerOnce, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, together, TWICE, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
 import { REPO } from "../scripts/clearing.mjs";
 import { RULES_AT, RULES_URL } from "../scripts/kinds.mjs";
 
@@ -22,6 +22,33 @@ test("files that Claude can't read are named, never left out quietly", () => {
   const { text, unread } = textOf({ title: "T", body: null, files: [{ filename: "places/a/b/scene.json", status: "added", changes: 9 }, { filename: "a.mjs", status: "added", changes: 9 }, { filename: "b.mjs", status: "added", changes: 1, patch: "+x" }, { filename: "c.mjs", status: "added", changes: 1, patch: "y".repeat(700_000) }] });
   assert.deepEqual(unread, ["a.mjs", "c.mjs"]);
   assert.match(text, /\+x[\s\S]*scene\.json[\s\S]*too large\n\| "a\.mjs"\n\| "c\.mjs"/);
+});
+test("a long pull request is read in parts, with every line in one of them", () => {
+  const short = textOf({ title: "T", files: [{ filename: "a.mjs", status: "added", changes: 1, patch: "+x" }] }).text;
+  assert.deepEqual(inParts(short), [short]);
+  const patch = (n, name) => Array.from({ length: n }, (_, i) => `+${name} line ${i}`).join("\n");
+  const { text, unread } = textOf({ title: "Title", files: [{ filename: "a.mjs", status: "added", changes: 1, patch: patch(200, "a") }, { filename: "b.mjs", status: "added", changes: 1, patch: patch(400, "b") }, { filename: "c.mjs", status: "added", changes: 1, patch: `+${"😀".repeat(3000)}` }] });
+  const parts = inParts(text, 4000), all = parts.join("\n");
+  assert.deepEqual(unread, []);
+  for (let i = 0; i < 200; i++) assert.equal(all.split(`| +a line ${i}\n`).length, 2);
+  for (let i = 0; i < 400; i++) assert.equal(all.split(`| +b line ${i}\n`).length, 2);
+  assert.equal(all.match(/😀/gu).length, 3000);
+  parts.forEach((part, i) => {
+    assert.ok(part.length < 4000 + 200 && part.startsWith(`=== Part ${i + 1} of ${parts.length} `) && part.includes('{"title":"Title"'));
+    // Nothing from the pull request may stand without its mark, because it could then pass for a note of ours.
+    for (const line of part.split("\n")) assert.match(line, /^(\| .*|=== .*|)$/u);
+    assert.ok(!/[\ud800-\udbff](?![\udc00-\udfff])/.test(part));
+  });
+  assert.match(parts[2], /The rest of a file[^\n]*\n\| "b\.mjs"\n/);
+  assert.ok(PART < 300_000);
+});
+test("a pull request passes only when each of its parts does", () => {
+  const a = (verdict, file, does) => ({ verdict, summary: verdict, findings: file ? [{ file, problem: "p", change: "c" }] : [], headline: `h ${verdict}`, card: { does, recommend: "Go" } });
+  assert.deepEqual(together([a("pass", null, "One.")]), a("pass", null, "One."));
+  const all = together([a("pass", null, "One."), a("unsure", "u", "Two."), a("stop", "s", "Three.")]);
+  assert.deepEqual([all.verdict, all.summary, all.findings.map((f) => f.file), all.headline, all.card.does], ["stop", "stop", ["s", "u"], "h pass", "One. Two. Three."]);
+  assert.equal(together([a("pass"), a("unsure")]).verdict, "unsure");
+  assert.equal(together([a("pass"), a("pass")]).verdict, "pass");
 });
 test("docks, solar panels, fences and stairs count as made by a command, but only as a place's own file", () => {
   const file = (filename) => ({ filename, status: "added", changes: 9 });
@@ -82,6 +109,9 @@ test("only a clear pass counts", () => {
   assert.equal(resultOf({ verdict: "pass" }, ["a.mjs"]).state, "error");
   assert.equal(resultOf({ verdict: "unsure" }, []).state, "pending");
   assert.equal(resultOf({ verdict: "stop" }, []).state, "failure");
+});
+test("every kind is told which questions a person answers, and that nothing else is one", () => {
+  for (const kind of Object.keys(MODELS)) assert.match(rulesFor(kind, read(".github/claude-review.md")), /`unsure` only when[\s\S]*Questions for a person[\s\S]*license[\s\S]*private person[\s\S]*likely mistake[\s\S]*`main`[\s\S]*Nothing else is a reason to be `unsure`[\s\S]*asks for no change[\s\S]*## This pull request/);
 });
 test("its comment can't call people, link or hide anything", () => assert.equal(plain("@bob <b> [x](https://evil.example) <!-- y"), "@\u200bbob &lt;b&gt; \\[x\\](evil.example)  y"));
 const CARD = { does: "Adds a tram.", questions: ["Is the tram worth 2 MB?", "Is its photo free to use?"], draft: "Thank you! Where is the photo from?", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." };

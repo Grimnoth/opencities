@@ -3,7 +3,7 @@ name: Take back
 # It runs only the code on main. The workflow "Check one version" tests older versions, without any key or cache. The repository variable TAKE_BACK turns it on: with anything but "on" it only says what it would do.
 on:
   workflow_run:
-    workflows: [Check, Check one version]
+    workflows: [Check, Full check, Check one version]
     types: [completed]
     branches: [main]
   schedule: # When GitHub loses one of those, and to tell people once a change is out again

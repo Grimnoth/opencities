@@ -1,0 +1,63 @@
+{
+  "w207269847": {
+    "name": "NEW CAPITAL HIGHER SECONDARY SCHOOL/ COLLEGE",
+    "use": "school"
+  },
+  "w222906123": {
+    "name": "Dinning hall"
+  },
+  "w223928403": {
+    "name": "Nepal Children Welfare Home"
+  },
+  "w342960884": {
+    "name": "Chautari Garden Resort",
+    "use": "hotel"
+  },
+  "w343643539": {
+    "name": "Nikunj Safari Guest House Sauraha",
+    "use": "hotel"
+  },
+  "w345094329": {
+    "name": "Tower for Guards and locals",
+    "use": "tower"
+  },
+  "w345094331": {
+    "name": "Gharial Tower at Khoresor",
+    "use": "tower"
+  },
+  "w1014622926": {
+    "name": "New Deep Electronics",
+    "height": 7.4
+  },
+  "w1096508795": {
+    "name": "Chitwan National Park Safari Hub",
+    "use": "attraction"
+  },
+  "w1343672494": {
+    "name": "Chitwan National Park Sauraha Safari Tour Booking",
+    "use": "guide"
+  },
+  "w1384654823": {
+    "name": "Green Park Ressort",
+    "use": "hotel"
+  },
+  "w1384928927": {
+    "name": "Royal Bar"
+  },
+  "w345309235": {
+    "name": "Tharu Cultural Museum",
+    "use": "museum"
+  },
+  "w1011992806": {
+    "name": "Chitwan National Park Visitor Center",
+    "use": "visitor_centre"
+  },
+  "w44696492": {
+    "name": "Elephant Breeding Centre",
+    "use": "attraction"
+  },
+  "n11208871337": {
+    "name": "Wildlife Museum",
+    "use": "museum"
+  }
+}
