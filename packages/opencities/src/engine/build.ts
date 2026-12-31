@@ -865,7 +865,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     },
     /** Adds the tracks, trains and aerial lifts of a place that has them. They come after the first view, in a file of their own. */
     async addRails(tracks: Rails | null, lifts: Lifts | null, center: [lat: number, lon: number], rest: () => Promise<void>, ready: (what: THREE.Object3D) => Promise<void>, id?: string) {
-      const { buildRails, withLifts } = await import("./rails.ts"), made = await buildRails(withLifts(tracks, lifts, center), ground, this.skin, rest, extras.country, { color: look.ground, paint: hills?.paint }, { id, center, roads: data.roads });
+      const { buildRails, withLifts } = await import("./rails.ts"), made = await buildRails(withLifts(tracks, lifts, center), ground, this.skin, rest, extras.country, { color: look.ground, paint: hills?.paint }, { id, center, roads: data.roads, decks: data.decks });
       // Prepare the barriers and lights along with the rest of the railway.
       const streets: { points: THREE.Vector2[]; heights?: number[] }[] = [];
       for (const c of cars) streets[c.route] ??= c;

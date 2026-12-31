@@ -1,0 +1,137 @@
+{
+  "id": "np/mangalsen",
+  "name": "Mangalsen",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "मंगलसेन",
+      "region": "सुदूरपश्चिम प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    29.1409,
+    81.2565
+  ],
+  "reach": 6000,
+  "population": 26557,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/achham/6905__mangalsen/",
+  "qualifies": "Mangalsen has about 26,557 people.",
+  "osm": "relation/10483159",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3827,
+    "drawn": 3827,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 3827,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44543,
+    "mappedTrees": 7
+  },
+  "relief": 1389,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.1409,
+      81.2565
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w562237483",
+      "name": "Mangalsen Municipality Office"
+    },
+    {
+      "id": "r10953016",
+      "name": "Achham District Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              29.13497,
+              81.25761
+            ],
+            [
+              29.13511,
+              81.25761
+            ]
+          ],
+          "width": 22,
+          "low": 917,
+          "high": 930
+        }
+      ]
+    },
+    {
+      "id": "w541652008",
+      "name": "Sunshine Hotel and Lodge"
+    },
+    {
+      "id": "w328673823",
+      "name": "Kailash Khola",
+      "shape": [
+        {
+          "ends": [
+            [
+              29.162419,
+              81.258146
+            ],
+            [
+              29.161667,
+              81.257538
+            ]
+          ],
+          "width": 20,
+          "low": 120,
+          "high": 125
+        }
+      ]
+    },
+    {
+      "id": "n990365928",
+      "name": "Mangalsen Bazaar",
+      "shape": [
+        {
+          "ends": [
+            [
+              29.14085,
+              81.25645
+            ],
+            [
+              29.14099,
+              81.25645
+            ]
+          ],
+          "width": 20,
+          "low": 811,
+          "high": 836
+        }
+      ]
+    }
+  ]
+}

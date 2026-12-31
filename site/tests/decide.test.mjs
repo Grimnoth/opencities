@@ -105,6 +105,17 @@ test("a dry run says what can't be sent, and writes nothing", async () => {
   for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "old", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
 });
 
+test("a city or a building that is assigned to somebody else can be approved, unless they are keeping it", async () => {
+  const files = ["places/us/bath/scene.json"], assigned = ["andyszy"], keeping = (login) => [{ id: "k", author: { __typename: "User", login }, editor: null, authorAssociation: "MEMBER", lastEditedAt: null, body: "Keeping this", url: `${PR}/1#issuecomment-1`, createdAt: iso(START - 1e6), updatedAt: iso(START - 1e6) }];
+  const mia = async (more) => { const got = (await send(hub([{ number: 1, files, assigned, ...more }], { me: "mia" }), [said(1)], { dry: true }))[1]; return got.why ?? got.ok; };
+  assert.equal(await mia({}), "ready");
+  assert.equal(await mia({ comments: keeping("andyszy") }), "assigned");
+  assert.equal(await mia({ comments: keeping("william-wei-zhu") }), "ready", "only for whom it is assigned to");
+  assert.equal(await mia({ files: [...files, "site/src/lib/a.ts"] }), "role", "app-level");
+  assert.equal(await mia({ author: "mia" }), "role", "their own");
+  assert.equal(await mia({ reviews: [{ author: { __typename: "User", login: "andyszy" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", body: "", submittedAt: iso(START - 1e6), lastEditedAt: null, commit: { oid: headOf(1) } }] }), "changes");
+});
+
 test("a choice counts only for the card that was on the page", async () => {
   const h = () => hub([{ number: 1, comments: [card(1)] }]), key = { card: cardKey(1) };
   assert.equal((await send(h(), [said(1)], { dry: true }))[1].why, "card");

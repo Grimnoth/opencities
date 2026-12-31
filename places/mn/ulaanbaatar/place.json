@@ -1,0 +1,214 @@
+{
+  "id": "mn/ulaanbaatar",
+  "name": "Ulaanbaatar",
+  "region": null,
+  "country": "Mongolia",
+  "names": {
+    "zh": {
+      "name": "乌兰巴托",
+      "region": null
+    },
+    "es": {
+      "name": "Ulán Bator",
+      "region": null
+    },
+    "fr": {
+      "name": "Oulan-Bator",
+      "region": null
+    },
+    "ja": {
+      "name": "ウランバートル",
+      "region": null
+    },
+    "de": {
+      "name": "Ulaanbaatar",
+      "region": null
+    },
+    "pt": {
+      "name": "Ulã Bator",
+      "region": null
+    },
+    "it": {
+      "name": "Ulan Bator",
+      "region": null
+    },
+    "ko": {
+      "name": "울란바토르",
+      "region": null
+    },
+    "hi": {
+      "name": "उलान बतोर",
+      "region": null
+    },
+    "pl": {
+      "name": "Ułan Bator",
+      "region": null
+    },
+    "ru": {
+      "name": "Улан-Батор",
+      "region": null
+    },
+    "he": {
+      "name": "אולן בטור",
+      "region": null
+    },
+    "fi": {
+      "name": "Ulan Bator",
+      "region": null
+    },
+    "ar": {
+      "name": "أولان باتور",
+      "region": null
+    },
+    "id": {
+      "name": "Ulan Bator",
+      "region": null
+    },
+    "tr": {
+      "name": "Ulan Batur",
+      "region": null
+    },
+    "vi": {
+      "name": "Ulaanbaatar",
+      "region": null
+    },
+    "ne": {
+      "name": "उलानबटोर",
+      "region": null
+    },
+    "th": {
+      "name": "อูลานบาตาร์",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    47.917,
+    106.917
+  ],
+  "reach": 5000,
+  "population": 1672627,
+  "populationSource": "https://www.openstreetmap.org/relation/270090",
+  "qualifies": "Ulaanbaatar has about 1,672,627 people.",
+  "osm": "relation/270090",
+  "wikidata": "Q23430",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/270090",
+    "checked": "2026-12-31"
+  },
+  "style": "ulaanbaatar",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 80670,
+    "drawn": 26000,
+    "recorded": 67,
+    "floors": 2527,
+    "guessed": 23406,
+    "sections": 76,
+    "bridges": 80,
+    "trees": 55576,
+    "mappedTrees": 3259,
+    "joined": 54670,
+    "blocks": 26352
+  },
+  "relief": 254,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "r4432623",
+      "name": "Government Palace",
+      "wikidata": "Q2370147",
+      "names": {
+        "zh": "国家宫",
+        "ja": "政府宮殿",
+        "de": "Dsasgiin gadsryn ordon",
+        "pt": "Palácio do Governo",
+        "pl": "Pałac Rządowy",
+        "ru": "Дворец правительства",
+        "id": "Istana Pemerintahan",
+        "vi": "Cung điện Chính phủ"
+      }
+    },
+    {
+      "id": "w611007134",
+      "name": "Gandan Monastery"
+    },
+    {
+      "id": "w1546672936",
+      "name": "Zaisan Memorial",
+      "wikidata": "Q144444",
+      "names": {
+        "zh": "宰桑纪念碑",
+        "es": "Monumento de Zaisan",
+        "ja": "ザイサン・トルゴイ",
+        "de": "Dsaisan-Gedenkstätte",
+        "ru": "Зайсан",
+        "th": "อนุสรณ์ไซซัง"
+      }
+    },
+    {
+      "id": "w906834907",
+      "name": "Chinggis Khaan National Museum",
+      "wikidata": "Q120021719",
+      "names": {
+        "ja": "チンギスハン国立博物館"
+      }
+    },
+    {
+      "id": "w242033144",
+      "name": "Blue Sky Tower",
+      "wikidata": "Q15107804",
+      "names": {
+        "zh": "蓝天塔",
+        "es": "Torre Cielo Azul",
+        "fr": "Blue Sky Tower",
+        "de": "Blue Sky Tower",
+        "it": "Blue Sky Tower",
+        "ko": "블루 스카이 타워",
+        "ru": "Блю Скай Тауэр"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      47.9197,
+      106.9175
+    ],
+    "facing": 0,
+    "distance": 290,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      47.918,
+      106.9176
+    ],
+    "facing": 0,
+    "rise": 0.1
+  },
+  "private": [
+    "w220741201",
+    "w261322036",
+    "w309516730",
+    "w309517073"
+  ]
+}

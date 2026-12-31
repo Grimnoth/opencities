@@ -1,0 +1,10 @@
+{
+  "about": "White, cream and pale yellow plaster with terracotta and dark red tile roofs and gray metal, among green trees on warm, light ground.",
+  "walls": ["#ece6d8", "#e2cf9f", "#f2efe8", "#cfc4ae", "#d9b98c", "#b9a78e", "#c7cbc6"],
+  "roofs": ["#a5a39c", "#8d8b85", "#b9b3a6"],
+  "ground": "#b8a784",
+  "road": "#68686a",
+  "green": "#5f8044",
+  "tiles": ["#9a5238", "#7d3f30", "#b0683f", "#6f6a63"],
+  "glass": 0.25
+}

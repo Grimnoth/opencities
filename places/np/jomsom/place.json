@@ -1,0 +1,138 @@
+{
+  "id": "np/jomsom",
+  "name": "Jomsom",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "जोमसोम",
+      "region": "गण्डकी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.78381,
+    83.7305
+  ],
+  "reach": 2200,
+  "population": 3712,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/mustang/4203__gharapjhong/",
+  "qualifies": "Gharapjhong Rural Municipality, with Jomsom, has about 3,712 people.",
+  "osm": "relation/10497175",
+  "wikidata": "Q97176214",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1265,
+    "drawn": 1265,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 1262,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 2201,
+    "mappedTrees": 0
+  },
+  "relief": 956,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.78381,
+      83.7305
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w203087170",
+      "name": "Jomsom Airport",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.7798,
+              83.7218
+            ],
+            [
+              28.781,
+              83.7242
+            ]
+          ],
+          "width": 40,
+          "low": 30,
+          "high": 55
+        }
+      ]
+    },
+    {
+      "id": "w301638446",
+      "name": "Mustang Water Resources Office"
+    },
+    {
+      "id": "w345084342",
+      "name": "Shanti Homestay"
+    },
+    {
+      "id": "n13110166169",
+      "name": "Global IME Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.78107,
+              83.72176
+            ],
+            [
+              28.78121,
+              83.72176
+            ]
+          ],
+          "width": 16,
+          "low": 55,
+          "high": 75
+        }
+      ]
+    },
+    {
+      "id": "n1548806747",
+      "name": "Machhapuchchre Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.78262,
+              83.72487
+            ],
+            [
+              28.78276,
+              83.72487
+            ]
+          ],
+          "width": 16,
+          "low": 48,
+          "high": 66
+        }
+      ]
+    }
+  ]
+}
