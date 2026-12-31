@@ -194,6 +194,8 @@ Decide which kind it is before you start, because each has its own review.
 | **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then [the review of a city](#the-review-of-a-city), which is short. Nothing runs on your computer. A cloud session can do it |
 | **The whole site** | Code, or anything else that other places can feel | Claude reads it too. Every check under the six principles, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says. Never review or merge it in a cloud session |
 
+**Only a city or a building needs nothing run on your computer** (William, December 31, 2026). A change to the whole site keeps every check in the table, and so does the part of a city that other places use.
+
 When in doubt, take the slower kind.
 
 ### The review of a city
