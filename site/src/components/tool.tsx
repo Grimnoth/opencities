@@ -29,14 +29,14 @@ export function TrainSpeed({ below, trainSpeed }: { below: boolean; trainSpeed: 
   const close = () => { setOpen(false); button.current?.focus({ preventScroll: true }); };
   const rate = (n: number) => t("train.rate", { rate: n });
   const label = t("train.speed"), current = speed === 0 ? t("train.paused") : rate(speed);
-  const icon = <span className={`grid justify-items-center gap-0.5 ${speed !== 1 ? "text-[#f3c56b]" : ""}`}>
+  const icon = <span className={`grid justify-items-center gap-0.5 ${speed !== 1 ? "text-[#8a5a00]" : ""}`}>
     <Icon d={TRAIN} />
     {speed !== 1 && <span dir="ltr" className="text-[11px] leading-none font-semibold">{speed === 0 ? PAUSE : rate(speed)}</span>}
   </span>;
   return (
     <div ref={box} className="relative short:static" onKeyDown={(e) => { if (open && e.key === "Escape") { e.stopPropagation(); close(); } }}>
       <button ref={button} onClick={() => setOpen(!open)} aria-expanded={open} aria-label={`${label}: ${current}`} data-tip={open ? undefined : label} className="grid size-11 place-items-center">{icon}</button>
-      {open && <div role="group" aria-label={label} className={`absolute ${below ? "top-0" : "bottom-0 short:-top-13 short:bottom-auto"} right-[calc(100%+.5rem)] grid w-max rounded-lg border border-white/15 bg-[#0a0a0a]/90 text-[15px]`}>
+      {open && <div role="group" aria-label={label} className={`absolute ${below ? "top-0" : "bottom-0 short:-top-13 short:bottom-auto"} right-[calc(100%+.5rem)] grid w-max rounded-lg glass text-[15px]`}>
         <span className="w-46 px-2 pt-2 text-center font-medium">{label}</span>
         <div className="grid grid-cols-4 p-1">
           {[0, 0.5, 1, 2].map((n) => (

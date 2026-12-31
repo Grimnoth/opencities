@@ -282,7 +282,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const lamp = lampOf(light.uniforms);
   lamp.off();
   scene.add(lamp.group);
-  const storm = { value: 0 }, falling = { value: 0 }, snow = { value: 0 }, bloom = { value: Number(inSeason(extras.blossoms)) }, merry = { value: 0 };
+  const storm = { value: 0 }, falling = { value: 0 }, snow = { value: 0 }, bloom = { value: Number(inSeason(extras.blossoms, extras.day ?? undefined)) }, merry = { value: 0 };
   /** What stands on each square, kept so that Christmas lights can be hung on it. */
   const homes: Rows[] = [];
   const tones = { value: ["#ff7a3d", "#ffc93c", "#5aa9ff", "#2fbf71"].map((c) => new THREE.Color(c)) }, helping = { value: 0 };
@@ -353,7 +353,9 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     return mesh.material;
   };
   const coastal = !data.inland && data.land.length > 0, faded = look.fades && data.beyond ? data.beyond.half.toFixed(1) : undefined;
-  const sea = flat(new THREE.PlaneGeometry(120_000, 120_000).rotateX(-Math.PI / 2), coastal ? LIGHT.water : (data.inland && look.wild) || look.ground, 1, coastal ? 1 : 0, 0, faded);
+  // Only corners, like every other flat layer. three.js makes a second program for a shape that also has normals.
+  const sheet = new THREE.PlaneGeometry(120_000, 120_000).rotateX(-Math.PI / 2).deleteAttribute("normal").deleteAttribute("uv");
+  const sea = flat(sheet, coastal ? LIGHT.water : (data.inland && look.wild) || look.ground, 1, coastal ? 1 : 0, 0, faded);
   const shore = coastal ? flat(flatGeometry(data.land.map(pairs)), look.ground, 0) : null;
   // The land comes first and marks its place, so the waves are never worked out under it. Shadows and cars count with 1.
   if (shore) {
@@ -380,7 +382,8 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     hills = buildHills(data.hills, paint, { ...sun, ...extra.uniforms, uTime: time, uRoadColor: { value: new THREE.Color(look.road) }, uGroundColor: { value: new THREE.Color(look.ground) } }, Boolean(data.beyond || look.stone), Boolean(look.country), extras.stream, look.rock, close, detail.small, look.stone, bare);
     scene.add(hills.mesh);
     // From low down, a rim of the flat land shows between the hills and the water. On a beach it is sand too.
-    if (shore && hills.beaches) { shore.defines.SHORE = 1; Object.assign(shore.uniforms, hills.beaches); }
+    // The sea never looks at it, but with the same settings the graphics chip needs only one program for both.
+    if (shore && hills.beaches) for (const m of [shore, sea]) { m.defines.SHORE = 1; Object.assign(m.uniforms, hills.beaches); }
     if (data.hills?.tunnels) scene.add(liningOf(data.hills.tunnels.filter((t) => !t.bare), { ...light.uniforms, uFar, uSnow: snow }));
   }
   if (!data.hills || data.hills.level) {
@@ -399,7 +402,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
 
   const past = data.beyond && data.hills ? buildBeyond(data.beyond, data.hills, ground, look.wild ?? look.green, sun, coastal, faded, { rock: look.rock, stone: look.stone, small: detail.small }) : null;
   if (past) scene.add(past.mesh);
-  if (past && hills && look.stone && !extras.photos) past.lend(hills.material);
+  if (past && hills && look.stone && !extras.photos) past.lend(hills.mesh);
   if (data.falls?.length) scene.add(buildFalls(data.falls, ground, sun, time, scale));
 
   const colors = (list: string[]) => ({ value: list.map((c) => new THREE.Color(c)) });
@@ -734,7 +737,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     return { o, level, box };
   };
   const rain = fall(5000, true), flakes = fall(6000, false);
-  let weather: "rain" | "snow" | null = null, gray = 0, flowering = bloom.value, festal = Number(inSeason(extras.merry)), hung = festal;
+  let weather: "rain" | "snow" | null = null, gray = 0, flowering = bloom.value, festal = Number(inSeason(extras.merry, extras.day ?? undefined)), hung = festal;
 
   let rules: Rules | null = null, lanes: Car[][] = [], gates: Gate[][] | null = null;
   /** Where each car is, for people who bump into it. */
@@ -1158,7 +1161,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       gray = w ? 1 : overcast(clouds);
       pictures.cover(clouds);
     },
-    /** The time of the year, as "03-22", which blossoms and Christmas lights follow. Null is today. */
+    /** The time of the year, as "03-22", which blossoms and Christmas lights follow. Null is today, and `NONE` is no season. */
     setDay(day: string | null) {
       flowering = Number(inSeason(extras.blossoms, day ?? undefined));
       festal = Number(inSeason(extras.merry, day ?? undefined));

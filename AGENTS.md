@@ -148,7 +148,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `places/<country>/<place>/lights-<name>.webp` | Pictures that `lights.json` shows, such as names in lights. Each needs a smaller one for phones, `lights-<name>-small.webp` |
 | `places/<country>/<place>/rails.json` | Tracks, platforms and trains with their timetable. Made by a command, or in Warsaw, São Paulo and Durham by a script of their own. See "Tracks and trains" |
 | `places/<country>/<place>/lifts.json` | Aerial cable cars and gondolas, from OpenStreetMap: their supports, and what is known about their cabins. Made by a command, so never edit it by hand. What the map doesn't say is in `KNOWN` in `builder/lifts.mjs`, with its source |
-| `places/<country>/<place>/christmas.json` | Christmas lights, at night from its `from` day to its `to` day, or when someone picks them in the time menu. Homes, trees and streets light up by themselves, and the file can add strings and tall trees that someone hung by hand. Loads only then. The fields are explained in `engine/festive.ts`, and `site/scripts/art/christmas.mjs` puts strings from landmark scripts into it |
+| `places/<country>/<place>/christmas.json` | Christmas lights, at night from its `from` day to its `to` day, when Live is on, or when someone picks them in the panel for the view. Homes, trees and streets light up by themselves, and the file can add strings and tall trees that someone hung by hand. Loads only then. The fields are explained in `engine/festive.ts`, and `site/scripts/art/christmas.mjs` puts strings from landmark scripts into it |
 | `packages/opencities/src/engine` | The 3D viewer (three.js) |
 | `packages/opencities/src/engine/stage.ts` | Keeps new things on the street out of sight until the graphics chip can draw them, so the page doesn't freeze. See "Speed" in `BUILDING.md` |
 | `packages/opencities/src/engine/explore` | Walking, driving and hovering around a city: the avatar, the car, collisions, streets up close, shop signs and the small map. Loaded only when someone walks |
@@ -214,13 +214,14 @@ When someone opens a building, Exa finds its history, facts and what to see insi
 
 | What | Where it comes from |
 | --- | --- |
-| Year, architect, style, history, stories, what is inside | **Exa only.** Never add them to a place, by hand or with a script |
+| Architect, style, history, stories, what is inside | **Exa only.** Never add them to a place, by hand or with a script |
+| Year | A city's own open records, where `npm run years` knows them, or else OpenStreetMap, shown with a link to the source. Everywhere else, Exa only. Never add a year by hand |
 | Name, kind of building, address, opening hours, website, shops inside | OpenStreetMap, read by `npm run new`. Exa needs the name and address to find the right building. To fix one, fix it on OpenStreetMap |
 | The shape and its height | You, with sources. See "Add a building, or improve one" |
 | Names in other languages | Only the place itself and its five landmarks, fetched by a command |
 
 - **Never save Exa's answers in this repository,** and never write introductions or translations for buildings.
-- **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them.
+- **Don't add a new kind of building fact** to `facts.json`, `about.json` or the commands that make them. The one exception is the year in `years.json`, which `npm run years` reads from a city's own records.
 - **If Exa gets something wrong,** correct that one fact in `facts` in `buildings/<map id>.json`, with its source and `"corrects": "the site said 1913"`. Without `corrects`, `npm run check` refuses it. It is shown on the page with a link to the source. Do this only for a mistake you saw, not to fill in a page.
 - Checked facts that people added before this rule stay.
 
@@ -508,7 +509,7 @@ A place whose trees include `cherry` or `kanzan` can say when they flower. Add t
 ```
 
 - `from` and `to` are the first and the last day of an ordinary spring, as month and day, from a page that says so. A season can run over New Year, for places in the south.
-- On those days the trees flower by themselves. The time menu also lists them with their dates, so people can see them at any time of the year, and its button gets a badge when enough of these trees are in view. Without `blossoms` there is neither. Christmas lights in `christmas.json` work the same way.
+- On those days the trees flower for whoever turned on Live. The panel for the view, behind the button that says "Daytime", also lists them with their dates, so people can see them at any time of the year, and that button gets a badge when enough of these trees are in view. Without `blossoms` there is neither. Christmas lights in `christmas.json` work the same way.
 - Look at it from the air, on foot and at night. `places/us/washington` is the example.
 
 ## Add a place

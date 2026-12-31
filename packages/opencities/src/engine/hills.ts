@@ -222,7 +222,7 @@ export function buildBeyond(beyond: Beyond, hills: Hills, ground: Ground, wild: 
   return {
     mesh,
     /** Lets hills without a photo of their own take their color from this one. */
-    lend(material: THREE.ShaderMaterial) { Object.assign(material.uniforms, { uBeyond: photo, uSeen: seen, uBeyondHalf: { value: half } }); },
+    lend(hills: THREE.Object3D) { const colors = { uBeyond: photo, uSeen: seen, uBeyondHalf: { value: half } }; hills.traverse((o) => { if (o instanceof THREE.Mesh) Object.assign(o.material.uniforms, colors); }); },
     load(url: string, done: () => void) { picture(url).then((t) => { if (gone) return t.dispose(); photo.value?.dispose(); photo.value = t; done(); }, () => {}); },
     settle(step: number) { if (photo.value) seen.value += (1 - seen.value) * step; },
     dispose() { gone = true; photo.value?.dispose(); },
@@ -372,8 +372,10 @@ export function cutPits(material: THREE.ShaderMaterial, pits: Pit[], spare = 0) 
 
 /** Cuts the ground open over the pits, and draws their floors and walls in the same colors and light. */
 function pitsOf(hills: Hills, pits: Pit[], material: THREE.ShaderMaterial) {
-  const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: material.uniforms, side: THREE.DoubleSide });
   cutPits(material, pits);
+  // Nothing is cut out of the floors and walls themselves. They say so with empty boxes, so the graphics chip draws them with the ground's own program and needn't prepare a second one.
+  const none = { value: material.uniforms.uPitBox.value.map(() => new THREE.Vector4(1, 1, -1, -1)) };
+  const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: { ...material.uniforms, uPitBox: none }, side: THREE.DoubleSide });
   const { position, normal } = pitWalls(pits, plainGround(hills), (ring) => THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), []));
   const mesh = new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)), under);
   return mesh;

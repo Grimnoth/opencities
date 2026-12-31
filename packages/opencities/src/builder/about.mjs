@@ -7,6 +7,7 @@ import { areasFor } from "./areas.mjs";
 import { LANGUAGES } from "./languages.mjs";
 import { linkedTo, standing } from "./wikidata.mjs";
 import { overpass, RECENT } from "./net.mjs";
+import { recordsOf } from "./years-file.mjs";
 import { namesOf as namesIn } from "./places.mjs";
 
 /** The site downloads one small piece at a time, and finds a building's piece by its number. */
@@ -132,6 +133,8 @@ export function piecesOf(folder) {
     const shops = (inside.get(id) ?? []).filter((s) => s.name.toLowerCase() !== own).sort((x, y) => x.name.localeCompare(y.name)).map(({ name, kind, website }) => tidy({ name, kind, website }));
     pieces[pieceOf(id)][id] = tidy({ ...b, inside: shops, near: near[id], area: area.get(id), zone: b.hours ? street.timeZone : undefined });
   }
+  // When it was built, from the city's records with where that comes from, or else from the map. The same few words in every line shrink to nothing on their way.
+  for (const [id, built] of recordsOf(folder, facts)?.years ?? []) { const own = pieces[pieceOf(id)]; own[id] = { ...own[id], built }; }
   // A park's peaks and waterfalls have a page too.
   for (const [id, { website }] of Object.entries(json("sights.json", { sights: {} }).sights)) pieces[pieceOf(id)][id] = tidy({ website });
   return pieces;

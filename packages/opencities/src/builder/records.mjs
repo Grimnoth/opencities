@@ -329,3 +329,5 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
 /** Whether trees that stand in a lane move to the curb, for a city whose trees are the tops of crowns that a laser scan found. */
 export const curbsTreesIn = (center) => Boolean(cityAt(center)?.trees?.curb);
 
+/** A city's own records of when its buildings were built, the best first. Before the year `rough`, a list is only right to about a decade. */
+export const yearsIn = (center) => cityAt(center)?.years ?? null;

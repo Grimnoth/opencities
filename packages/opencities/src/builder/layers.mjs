@@ -5,6 +5,7 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { postOf } from "../engine/postbox-kinds.mjs";
+import { yearsIn } from "./records.mjs";
 import { signPlace, signStyle } from "./signs.mjs";
 import { systemsIn } from "./stations.mjs";
 
@@ -35,6 +36,7 @@ export const LAYERS = [
   { id: "trains", file: "rails.json", run: async (folder, say, o) => (await import("./trains.mjs")).addTrains(folder, say, o) },
   { id: "furniture", file: "furniture.json", fits: city, run: async (folder, say, { quick }) => (await import("./furniture.mjs")).addFurniture(folder, say, quick) },
   { id: "signs", file: "signs.json", fits: (place, folder) => signStyle(signPlace(folder, place)) || systemsIn(place.id).length, run: async (folder, say, { quick }) => (await import("./signs.mjs")).addSigns(folder, say, quick) },
+  { id: "years", file: "years.json", fits: (place) => yearsIn(place.center), run: async (folder, say) => (await import("./years.mjs")).addYears(folder, say) },
   { id: "about", file: "about.json", run: async (folder, say, o) => (await import("./about.mjs")).addAbout(folder, say, o) },
   { id: "sights", file: "sights.json", fits: (place) => place.kind === "park", run: async (folder, say) => (await import("./sights.mjs")).addSights(folder, say) },
   // Trees last. What a survey, the city or the map says comes first, then the trees that a page says a place is known for, and then the plants of its woods.

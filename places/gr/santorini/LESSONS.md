@@ -17,7 +17,7 @@
 - **Not all of the island is volcanic.** Profitis Ilias, just past the map's southern edge, is [crystalline limestone](https://ejournals.epublishing.ekt.gr/index.php/geosociety/article/download/11944/11974), so `caldera` draws no layers beyond the edge. The cliffs near Athinios are older rock too, and still get the volcano's layers.
 - **A sharper model exists only for the volcano's islands.** [A laser scan from 2012](https://figshare.com/articles/dataset/2012_Santorini_LiDAR_data/1138718) covers Nea Kameni and Palea Kameni. It isn't used yet.
 - **The photo's black sea reaches over the shore,** so `caldera` never gets darker than 0.4 of its color.
-- **Still plainer than real:** the stairs between the houses and the stone walls on the slopes. OpenStreetMap has them, about 180 stairways and 70 walls and fences in Oia and Fira, so `npm run stairs` and `npm run fences` can add them once those commands exist.
+- **Stairs and walls come from OpenStreetMap,** 251 flights and 164 walls and fences. Most walls don't say what they are made of. Walls that hold up a slope are drawn as dark dry stone, and the others as plaster. After `npm run stairs`, run `npm run woods` again: it takes the bushes off the stairs.
 - **Ancient sites and castle ruins stay plain.** Greek law has rules of its own for pictures of ancient monuments that the state owns, so nobody should model Akrotiri, Ancient Thera or the castles in detail before that is clear.
 - **The cable car is left out.** `engine/gondolas.ts` allows a rope to climb about 1 meter in 2, and Fira's climbs nearly 1 in 1.
 - **After `npm run new`,** put `populationSource` back to Wikipedia, which gives the number, then run `node site/scripts/art/santorini-churches.mjs FOLDER`, `npm run woods` and `npm run check`.

@@ -419,7 +419,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     const p = street?.paths, paths = p && { net: roadsOf([...p.walk, ...p.cycles, ...p.blue]), walks: p.walk.length };
     if (!closed()) items = streetFurniture(stage, walls, net, things, f, spot, surface, city.closeUp.small, furniture, city.country, street?.shops ?? [], paths);
   }).catch((e) => { if (!closed()) console.warn("Street furniture:", e); });
-  let animals: ReturnType<typeof wildlifeOf> | undefined;
+  let animals: ReturnType<typeof wildlifeOf> | undefined, wild = true;
   if (wildlife) void import("./wildlife.ts").then(({ animalsOf, wildlifeOf }) => { const here = animalsOf(id); if (here && !closed()) animals = wildlifeOf(stage, world, net, things, surface, wildlife, city.closeUp.small, here, { tall: (x, z) => meadow?.tall(x, z) ?? 0, stem: (x, z, far) => meadow?.stem(x, z, far) ?? null }, (x, z) => { let up = 0; for (const tall of city.closeUp.turf) up = Math.max(up, tall(x, z)); return up; }); }).catch((e) => { if (!closed()) console.warn("Wildlife:", e); });
   let names: ReturnType<typeof streetSigns> | undefined;
   if (signs) void Promise.all([import("./street-signs.ts"), signs(), paths]).then(([{ streetSigns }, f, paths]) => {
@@ -678,6 +678,8 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     names(show: boolean) { named = show; },
     /** Puts simulated people on the streets, from the file at this address, or takes them away with null. They are scenery, and nobody else sees them. */
     people,
+    /** Shows the birds and squirrels, as from the start, or takes them away. */
+    animals(on: boolean) { wild = on; if (!on) animals?.clear(); },
     get named() { return named; },
     /** An emoji over someone's head, or over this person's own. */
     say(emoji: string, id?: string) { if (id === undefined) bubble.say(emoji); else others?.say(id, emoji); },
@@ -943,7 +945,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
       fenced?.follow(at.x, at.z, contact);
       names?.follow(renderer, at.x, at.z, contact);
       items?.follow(at.x, at.z, contact);
-      if (ready()) animals?.follow(dt, at, swift, camera, others?.around(130));
+      if (wild && ready()) animals?.follow(dt, at, swift, camera, others?.around(130));
       lens = camera;
       const coupe = driving && !car!.seat;
       if (!driving) city.tunnels.own = null;
