@@ -56,13 +56,23 @@ test("ground that may not move stays, and a map without a neighbor's ground chan
   assert.equal(seamOf(b, [{ ...a, zero: undefined }]).meet(b.hills), null);
 });
 
-test("a railway beside the line keeps its ground, and a ramp follows the ground at its foot", () => {
+test("the ground under a railway beside the line may sink but not bury it, and a ramp follows the ground at its foot", () => {
   const a = map("aa/a", 0, 51, () => 10), b = map("aa/b", 1200, 81, () => 12), scene = () => ({ hills: b.hills, roads: [], decks: [[10, -1200, 400, 24, -1100, 400, 34, -1000, 400, 44]] });
   const place = { center: b.center }, seam = () => seamOf(b, [a]), plain = scene(), railed = scene();
   smoothPlace(plain, place, { groundOf, seam: seam() });
   assert.ok(Math.abs(groundOf(plain.hills)(-600, 0) - 10) < 0.1);
   assert.ok(Math.abs(plain.decks[0][3] / 2 - 10) < 0.2, "the foot of the ramp");
-  // A track along the line, in tenths of a meter.
-  smoothPlace(railed, place, { groundOf, seam: seam(), rails: { tracks: [[0, -6000, -9000, 120, 0, 18000, 0]] } });
-  assert.ok(Math.abs(groundOf(railed.hills)(-600, 0) - 12) < 0.1);
+  // A track along the line, in tenths of a meter. The viewer lays its bank down to the ground, so the two maps still meet.
+  const rails = { tracks: [[0, -6000, -9000, 125, 0, 18000, 0]] };
+  smoothPlace(railed, place, { groundOf, seam: seam(), rails });
+  assert.ok(Math.abs(groundOf(railed.hills)(-600, 0) - 10) < 0.1);
+  // Beside a higher map the ground rises, but stays under the rails.
+  const higher = scene(), top = map("aa/a", 0, 51, () => 16);
+  smoothPlace(higher, place, { groundOf, seam: seamOf(b, [top]), rails });
+  const up = groundOf(higher.hills);
+  assert.ok(Math.abs(up(-600, 0) - 12) < 0.1, `${up(-600, 0)}`); assert.ok(up(-570, 0) > 15);
+  // Under a railway on a bridge it rises all the way.
+  const under = scene();
+  smoothPlace(under, place, { groundOf, seam: seamOf(b, [top]), rails: { tracks: [[3, -6000, -9000, 200, 0, 18000, 0]] } });
+  assert.ok(Math.abs(groundOf(under.hills)(-600, 0) - 16) < 0.1);
 });

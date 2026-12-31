@@ -1,0 +1,13 @@
+{
+  "id": "w1238611295",
+  "name": "Richmond Yards, Building B",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 32,
+      "source": "https://cdn.halifax.ca/media/72666",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The map has no letters for these buildings. The City puts Buildings A and B together in the middle of the site, so this is taken to be B. The height counts the machines on the roof."
+}

@@ -29,7 +29,7 @@ const keeps = (a, b) => {
 
 /**
  * Where the maps in `others` take over from this one. Each map is { id, center, reach, hills, zero } with what `drawerOf` needs to know. `zero` is how high the map's 0 is above the sea. One without a `zero` only counts for who draws what.
- * `near` says whether a spot, in meters east and north, is that close to such a line. `meet` gives this map's heights with the ground of the others beside those lines, or null where nothing changes. `free` says from 0 to 1 how much the ground may move at a spot.
+ * `near` says whether a spot, in meters east and north, is that close to such a line. `meet` gives this map's heights with the ground of the others beside those lines, or null where nothing changes. `free` says from 0 to 1 how much the ground may move at a spot, and `roof` how high it may rise there, in meters.
  */
 export function seamOf(own, others) {
   const [lat, lon] = own.center, wide = METERS * Math.cos((lat * Math.PI) / 180), areas = [own, ...others];
@@ -59,7 +59,7 @@ export function seamOf(own, others) {
   };
   return {
     near: (x, y, most) => away(x, -y, FULL + most).size > 0,
-    meet(hills, free = () => 1) {
+    meet(hills, free = () => 1, roof = () => Infinity) {
       const mine = { ...own, hills }, ground = others.map((o, k) => (o.zero !== undefined && !keeps(mine, o) ? { at: groundOf(o.hills), ...boxes[k], lat: o.center[0], up: o.zero - own.zero, ends: o.hills?.half ?? Infinity } : null));
       if (!lines.size || !ground.some(Boolean)) return null;
       /** The new height at a spot, from its own. */
@@ -76,7 +76,8 @@ export function seamOf(own, others) {
           const w = t * t * (3 - 2 * t) * still, by = w / (d + 1);
           to += by * (o.at(u, v) + o.up); all += by; most = Math.max(most, w);
         }
-        return all ? h + (to / all - h) * most * free(x, -z) : h;
+        const up = all ? h + (to / all - h) * most * free(x, -z) : h;
+        return up > h ? Math.max(h, Math.min(up, roof(x, -z))) : up;
       };
       const { half, across } = hills, cell = cellOf(hills), n = hills.fine?.across ?? Math.max(2, Math.ceil(cell / FINE)), w = n + 1, up = new Float64Array(across * across);
       let sum = 0;
