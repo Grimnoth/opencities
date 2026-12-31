@@ -15,6 +15,8 @@ export const SUNK = 0.5;
 const FREE = 0.3;
 /** Tracks this near to each other share a cutting. */
 const BESIDE = 12;
+/** From the middle of a street at a level crossing to where its tracks may start to go down, in meters. */
+const WIDE = 14;
 const CELL = 24;
 const easy = (l) => EASY[l.kind] ?? EASY.other, steep = (l) => STEEP[l.kind] ?? STEEP.other;
 
@@ -40,7 +42,9 @@ export function dig({ nodes, links }, ground, streets) {
   const spread = (from, slope, better, go = () => true) => { const best = new Map(from); let edge = [...best.keys()]; while (edge.length) { const next = []; for (const i of edge) for (const k of nodes[i].links) { const l = links[k]; if (!go(l)) continue; const o = other(i, l), v = best.get(i) + slope(l) * l.long; if (better(v, best.get(o))) { best.set(o, v); next.push(o); } } edge = next; } return best; };
   // Beside a tunnel, a street that leaves no room to get down goes over the tracks. Trams and light rail do climb right up to a crossing.
   const near = spread(groups.flatMap((g) => [...g.mouths].map((n) => [n, 0])), () => 1, (v, had) => v < (had ?? 200), (l) => !under(l)), over = [];
-  for (const [l, street] of crossed) if (l.kind !== "light_rail" && min(near.get(l.a) ?? Infinity, near.get(l.b) ?? Infinity) * steep(l) < LEAST) over.push([l, street]); else { fixed.add(l.a); fixed.add(l.b); }
+  // Where the map has a crossing with the street at its own height, the tracks stay up over the width of that street.
+  const level = spread(nodes.flatMap((n, i) => (n.crossing && !n.links.some((k) => under(links[k])) ? [[i, 0]] : [])), () => 1, (v, had) => v < (had ?? WIDE), (l) => !under(l)); for (const n of level.keys()) fixed.add(n);
+  for (const [l, street] of crossed) if (!level.has(l.a) && !level.has(l.b) && l.kind !== "light_rail" && min(near.get(l.a) ?? Infinity, near.get(l.b) ?? Infinity) * steep(l) < LEAST) over.push([l, street]); else { fixed.add(l.a); fixed.add(l.b); }
   // The other tracks of a yard stay up where the way down to the tunnel is long enough without them.
   for (const l of links) if (side(l) && !under(l) && !l.bridge) for (const n of [l.a, l.b]) if ((near.get(n) ?? Infinity) * steep(l) >= DEEP) fixed.add(n);
   const floorOf = spread([...fixed].map((n) => [n, nodes[n].links.some((i) => links[i].bridge) ? max(nodes[n].over, nodes[n].up ?? -Infinity) : nodes[n].over]), (l) => -steep(l), (v, had) => v > (had ?? -Infinity) && v > -1e4, () => true);

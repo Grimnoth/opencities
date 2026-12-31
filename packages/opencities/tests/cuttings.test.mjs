@@ -30,6 +30,14 @@ test("a bridge that ends at a tunnel comes down to its mouth without a step", ()
   for (let i = 1; i < deck.length; i++) assert.ok(Math.abs(deck[i].up - deck[i - 1].up) / Math.abs(deck[i].x - deck[i - 1].x) < 0.07);
   assert.ok(Math.abs(deck.at(-1).up - 7) < 0.1, "far away it stays up");
 });
+test("a street that the map has at the height of the tracks keeps them up, also right before a tunnel", () => {
+  const street = { ...scene, roads: [[10, 120, -400, 120, 400]] }, line = [{ ...way(1, 0, -400, 0, { tunnel: "yes", layer: "-1" }) }, { type: "way", id: 2, tags: { railway: "subway" }, nodes: [11, 7, 21], geometry: [spot(0, 0), spot(60, 0), spot(600, 0)] }];
+  const lay = (crossings) => dug(rails(track(0, 0, 600)), [line, [], [], [], [], crossings], place, street).tracks;
+  assert.equal(upAt(lay([]), 60, 0), undefined, "without a crossing on the map, the street goes over them");
+  const tracks = lay([{ type: "node", id: 7, tags: { railway: "level_crossing" }, ...spot(60, 0) }]);
+  for (const x of [50, 60, 70, 300]) assert.ok(Math.abs(upAt(tracks, x, 0)) < 0.35, `at ${x} m they lie at ${upAt(tracks, x, 0)}`);
+  assert.ok(upAt(tracks, 2, 0) < -2, "and they go down from there");
+});
 test("trees on the tracks and in a cutting go, and those beside it stay", () => {
   const out = dug(rails(track(0, 0, 600)), mapped, place, scene), trees = Buffer.from(new Int16Array([20, 0, 100, 1000, 0, 100, 20, 20, 100]).buffer), left = new Int16Array(new Uint8Array(treesBeside(trees, out, flat)).buffer);
   assert.deepEqual([...left], [20, 20, 100]);

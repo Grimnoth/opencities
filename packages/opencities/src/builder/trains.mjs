@@ -15,13 +15,14 @@ import { level } from "./track-levels.mjs";
 import { clearBlocks, layViaducts, onMap } from "./viaducts.mjs";
 
 const { max, min, abs, round, hypot, floor, ceil } = Math;
-/** What is read from the map: tracks, lines, where trains stop, platforms, and the bridges of roads, to know which of two bridges is the upper one. */
+/** What is read from the map: tracks, lines, where trains stop, platforms, the bridges of roads, to know which of two bridges is the upper one, and where a street crosses the tracks at their height. */
 export const ASKED = [
   ['way["railway"~"^(rail|light_rail|subway|narrow_gauge)$"]'],
   ['relation["route"~"^(train|subway|light_rail)$"]'],
   ['node["railway"~"^(stop|station|halt)$"]', 'node["public_transport"="stop_position"]'],
   ['way["railway"="platform"]', 'relation["railway"="platform"]', 'way["public_transport"="platform"]["train"="yes"]', 'way["public_transport"="platform"]["subway"="yes"]'],
   ['way["highway"]["bridge"]'],
+  ['node["railway"="level_crossing"]'],
 ];
 /** Meters between two points of the net of tracks, and the side of a square in the lists of what is near. */
 const STEP = 12, CELL = 24;
@@ -97,7 +98,7 @@ export const packed = (line) => { let last = [0, 0, 0]; return line.flatMap((p) 
 /** The tracks as a net of points at most 12 m apart. Tracks meet at the points they share on the map, and end a little past the edge. */
 export function netOf(ways, flat, reach) {
   const nodes = [], links = [], byId = new Map(), parts = new Map();
-  const nodeAt = ([x, y], id) => { if (id !== undefined && byId.has(id)) return byId.get(id); const n = nodes.push({ x, y, links: [], edge: max(abs(x), abs(y)) > reach }) - 1; if (id !== undefined) byId.set(id, n); return n; };
+  const nodeAt = ([x, y], id) => { if (id !== undefined && byId.has(id)) return byId.get(id); const n = nodes.push({ x, y, links: [], edge: max(abs(x), abs(y)) > reach, id }) - 1; if (id !== undefined) byId.set(id, n); return n; };
   for (const w of ways) {
     const t = w.tags, layer = Number.parseInt(t.layer ?? "", 10) || 0, line = (w.geometry ?? []).map((p) => p && flat(p));
     const tunnel = (yes(t.tunnel) && t.tunnel !== "building_passage") || t.location === "underground" || (layer < 0 && yes(t.covered)), bridge = !tunnel && yes(t.bridge);
@@ -354,9 +355,10 @@ const kindOf = (t, wired) => (t.route === "subway" ? "metro" : t.route === "ligh
 
 /** The net of a place's tracks, with how high everything is. */
 function groundwork(elements, { center, reach, id = "" }, scene, { measured, models = [] } = {}) {
-  const [ways, , , , roadBridges] = elements, half = min(scene.hills?.half ?? Infinity, reach * 1.03), KX = METERS * Math.cos((center[0] * Math.PI) / 180), flat = ({ lat, lon }) => [(lon - center[1]) * KX, (lat - center[0]) * METERS];
+  const [ways, , , , roadBridges, crossings = []] = elements, half = min(scene.hills?.half ?? Infinity, reach * 1.03), KX = METERS * Math.cos((center[0] * Math.PI) / 180), flat = ({ lat, lon }) => [(lon - center[1]) * KX, (lat - center[0]) * METERS];
   const net = netOf(ways.filter((w) => !/^(tourism|test|military)$/.test(w.tags.usage ?? "") || w.tags.usage === "tourism"), flat, half);
   systems(net, id.split("/")[0]);
+  const level = new Set(crossings.map((c) => c.id)); for (const n of net.nodes) n.crossing = level.has(n.id);
   const under = groundOf(scene.hills), ground = (x, y) => under(x, -y), roads = roadsOf(scene), bridges = new Squares();
   for (const w of roadBridges) { const layer = max(1, Number.parseInt(w.tags.layer ?? "", 10) || 0), line = (w.geometry ?? []).filter(Boolean).map(flat); for (let i = 0; i + 1 < line.length; i++) bridges.add(...line[i], ...line[i + 1], { a: line[i][0], b: line[i][1], c: line[i + 1][0], d: line[i + 1][1], layer }); }
   const ringsOf = (list) => (list ?? []).map((r) => { const ring = Array.from({ length: r.length / 2 }, (_, i) => [r[i * 2] / 2, r[i * 2 + 1] / 2]), xs = ring.map((q) => q[0]), ys = ring.map((q) => q[1]), low = (v) => v.reduce((a, b) => min(a, b)), top = (v) => v.reduce((a, b) => max(a, b)); return { box: [low(xs), low(ys), top(xs), top(ys)], in: insideOf(ring) }; });
