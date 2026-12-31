@@ -1,0 +1,106 @@
+{
+  "id": "np/gulariya",
+  "name": "Gulariya",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "गुलरिया-०१",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ne": {
+      "name": "गुलरिया",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.21,
+    81.36071
+  ],
+  "reach": 4000,
+  "elevation": 144.2,
+  "population": 74505,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/bardiya/58002__gulariya/",
+  "qualifies": "Gulariya has about 74,505 people.",
+  "osm": "relation/10488184",
+  "wikidata": null,
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 14922,
+    "drawn": 14922,
+    "recorded": 1,
+    "floors": 4,
+    "guessed": 14917,
+    "sections": 1,
+    "bridges": 1,
+    "trees": 46931,
+    "mappedTrees": 1
+  },
+  "relief": 16,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w480344984",
+    "w481327525",
+    "w481328973",
+    "w566958741",
+    "w851388746"
+  ],
+  "view": {
+    "at": [
+      28.2028,
+      81.34746
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.2026,
+      81.34746
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w481003121",
+      "name": "Bardiya District Hospital"
+    },
+    {
+      "id": "w481716287",
+      "name": "Tharu Museum"
+    },
+    {
+      "id": "w480348738",
+      "name": "Radhakrisna Tharu Jansewa Kendra"
+    },
+    {
+      "id": "w942030256",
+      "name": "NRCS Bardiya DC Office"
+    },
+    {
+      "id": "w481157230",
+      "name": "Gulariya Bus Ticket Counter"
+    }
+  ]
+}

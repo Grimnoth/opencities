@@ -1,0 +1,110 @@
+{
+  "id": "np/ghorahi",
+  "name": "Ghorahi",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "fr": {
+      "name": "Ghorahi",
+      "region": "Lumbini"
+    },
+    "hi": {
+      "name": "घोराही",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ar": {
+      "name": "غوراهي"
+    },
+    "ne": {
+      "name": "घोराही",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.03936,
+    82.48669
+  ],
+  "reach": 5000,
+  "population": 156164,
+  "populationSource": "https://www.wikidata.org/wiki/Q1447290",
+  "qualifies": "Ghorahi has about 156,164 people.",
+  "osm": "node/5809166582",
+  "wikidata": "Q1447290",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 29415,
+    "drawn": 26000,
+    "recorded": 2,
+    "floors": 6,
+    "guessed": 25992,
+    "sections": 9,
+    "bridges": 0,
+    "trees": 45191,
+    "mappedTrees": 80
+  },
+  "relief": 615,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w364722733",
+    "w761722838",
+    "w655983749"
+  ],
+  "view": {
+    "at": [
+      28.03775,
+      82.49206
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.03755,
+      82.49206
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w616107212",
+      "name": "Rapti Sub-Regional Hospital"
+    },
+    {
+      "id": "w621868837",
+      "name": "City Garden"
+    },
+    {
+      "id": "w443066566",
+      "name": "Ganesh Cinema Hall"
+    },
+    {
+      "id": "w1084550435",
+      "name": "Technical Block, Rajhena MaVi"
+    },
+    {
+      "id": "w443065354",
+      "name": "Three Star Hotel"
+    }
+  ]
+}

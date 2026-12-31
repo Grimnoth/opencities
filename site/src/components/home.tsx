@@ -20,13 +20,14 @@ import { addressIn, localeOf, pathOf, readAddress } from "@/lib/language";
 import { Back, usePlaces, useText } from "./text";
 import { CAMERA, PhotoTools } from "./photo";
 import { REPORTS } from "@/lib/report";
-import { Tool } from "./tool";
+import { Tool, TrainSpeed } from "./tool";
 import { Handle, type Height, HEIGHTS } from "./sheet";
 import { badgeOf, landmarkIn, nextOf, seenOf } from "@/lib/tour";
 import { type Burst, Confetti } from "./confetti";
 import { Cheer, progress, TourButton, TourNext, useProgress } from "./tour";
 import { type Ridden, Shop, type Voyage, MapButton, Walk, WalkButton, VR } from "./walk";
 import { ClickHint, FreeHint, JumpHint, Spot, useGuide } from "./guide";
+import { Badge, useSeason } from "./season";
 import { useSky } from "./sky";
 import { type Hour, TimeOfDay, Weather } from "./weather";
 import { useHeadset } from "@/lib/headset";
@@ -65,9 +66,6 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   const box = useRef<HTMLDivElement>(null), side = useRef<HTMLDivElement>(null), city = useRef<CityView | null>(null), wanted = useRef(building), changed = useRef(onGo), /** The id of the page that is open, empty for a business. */ had = useRef<string | null>(null);
   const [full, setFull] = useState(false), [height, setHeight] = useState<Height>("open"), [rising, setRising] = useState(false), [width, setWidth] = useState(WIDTH), [open, setOpen] = useState(true);
   // The weather and time of day stay the same from one city to the next.
-  // Null until someone presses the flower, so the trees bloom by themselves in spring.
-  const [bloom, setBloom] = useState<boolean | null>(null), bloomNow = useRef<boolean | null>(null);
-  const flower = (to: boolean) => { bloomNow.current = to; setBloom(to); city.current?.bloom(to); };
   // Shown once, the first time someone touches the map.
   const [hint, setHint] = useState<"new" | "shown" | "done">("new");
   useEffect(() => { if (hint !== "shown") return; const t = setTimeout(() => setHint("done"), 5000); return () => clearTimeout(t); }, [hint]);
@@ -110,6 +108,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   const under = (walk === "walk" && places.find((p) => p.id === area?.id)) || place;
   areaNow.current = area;
   const heavens = useSky(city, under.id, () => setNote({ dull: true })), { sky, time } = heavens, dressSky = heavens.dress;
+  const season = useSeason(city, under, under.id === place.id && load.state === "ready", { ...heavens, dark: heavens.hour === "night" }), dressSeason = season.dress;
   const pass = (to: Hour) => {
     heavens.pass(to);
     const zone = city.current?.place.clock;
@@ -315,7 +314,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
       if (p) reveal(same);
     },
   }), [reveal, enter]);
-  const dress = useCallback((c: CityView) => { dressSky(c); c.bloom(bloomNow.current); pinNow.current(c, null); }, [dressSky]);
+  const dress = useCallback((c: CityView) => { dressSky(c); dressSeason(c); pinNow.current(c, null); }, [dressSky, dressSeason]);
 
   useEffect(() => {
     if (!seen) return;
@@ -543,8 +542,10 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           </div>
           <div hidden={photo} onMouseDown={(e) => e.preventDefault()} className="absolute top-3 right-4 z-30 glass grid rounded-lg sm:right-5 [&[hidden]]:hidden">
             {/* It stays in the corner, so folding and opening happen in the same spot. */}
-            <button onClick={() => setFolded(!folded)} aria-expanded={!folded} aria-controls="map-tools" aria-label={t(folded ? "tool.show" : "tool.hide")} data-tip={t(folded ? "tool.show" : "tool.hide")} className="grid size-11 place-items-center">
+            <button onClick={() => setFolded(!folded)} aria-expanded={!folded} aria-controls="map-tools" aria-label={t(folded ? "tool.show" : "tool.hide")} data-tip={t(folded ? "tool.show" : "tool.hide")} className="relative grid size-11 place-items-center">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{folded !== false && <path className={folded === null ? "lg:hidden" : ""} d="M4 7h9M19 7h1M4 17h1M11 17h9M13 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M5 17a3 3 0 1 0 6 0 3 3 0 1 0-6 0" />}{!folded && <path className={folded === null ? "max-lg:hidden" : ""} d="M5 15l7-7 7 7" />}</svg>
+              {/* While the time button is folded away, its badge shows here. */}
+              {season.special && folded !== false && <span className={folded === null ? "contents lg:hidden" : "contents"}><Badge {...season.special} /></span>}
             </button>
             {/* Hidden rather than removed, so the place for the VR button stays. On a phone they open under the button, so the row beside it keeps its room. */}
             <div id="map-tools" className={folded === null ? "contents max-lg:hidden" : folded ? "hidden" : "lg:contents max-lg:absolute max-lg:top-[calc(100%+.375rem)] max-lg:-right-px max-lg:grid max-lg:w-max max-lg:rounded-lg max-lg:glass short:grid-cols-2 landscape:max-lg:grid-flow-col landscape:max-lg:grid-cols-none"}>
@@ -553,9 +554,10 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
             <Tool name={t("tool.in")} d="M12 5v14M5 12h14" onClick={() => city.current?.zoom(0.7)} />
             <Tool name={t("tool.out")} d="M5 12h14" onClick={() => city.current?.zoom(1.4)} />
             </>}
+            {state === "ready" && under.id === "us/chicago" && <TrainSpeed below={walk === "walk"} trainSpeed={(rate) => city.current?.trainSpeed(rate)} />}
             {!walk && !world && state === "ready" && <Tool name={t("walk.view.photo")} d={CAMERA} onClick={() => { setFound(null); city.current?.select(null); setPhoto(true); }} />}
-            <TimeOfDay time={time} hour={heavens.hour} onChange={pass} below={walk === "walk"} />
-            <Weather sky={sky} real={heavens.real} dark={heavens.hour === "night"} onChange={heavens.change} below={walk === "walk"} blossoms={place.blossoms && { days: place.blossoms, on: bloom, onChange: flower }} />
+            <TimeOfDay time={time} hour={heavens.hour} onChange={pass} below={walk === "walk"} place={under} day={season.day} special={season.special} onPick={season.pick} />
+            <Weather sky={sky} real={heavens.real} dark={heavens.hour === "night"} onChange={heavens.change} below={walk === "walk"} />
             {headset.ready && !walk && !world && state === "ready" && <Tool name={t("walk.vr")} d={VR} onClick={() => { setIntoVr(true); setWalk("pick"); }} />}
             <span ref={setVrSlot} className="contents" />
             </div>

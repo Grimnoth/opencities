@@ -1,0 +1,31 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w1044491116": {
+      "hours": "Su-Fr 09:00-16:00"
+    },
+    "w1044492469": {
+      "hours": "Su-fr 08:00-16:00"
+    },
+    "w1050237585": {
+      "address": "5 tripura"
+    },
+    "w256762765": {
+      "hours": "24/7"
+    },
+    "w502990254": {
+      "hours": "Su-Fr 7:00- 13:00"
+    },
+    "w503685540": {
+      "address": "5 tripura"
+    },
+    "w503975872": {
+      "hours": "09:00-17:00"
+    },
+    "w504138403": {
+      "hours": "10:00-17:00"
+    }
+  }
+}

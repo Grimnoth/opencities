@@ -1,0 +1,581 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {
+    "w353963279": "bridge"
+  },
+  "buried": [],
+  "shops": [
+    {
+      "id": "n13289609482",
+      "name": "Saurav Kirana Pasal",
+      "kind": "grocery",
+      "at": [
+        27.22796,
+        85.91547
+      ],
+      "address": "BP Highway",
+      "hours": "Mo-Su 06:00-20:00"
+    },
+    {
+      "id": "n3662709900",
+      "name": "rampur meat house",
+      "kind": "restaurant",
+      "at": [
+        27.19649,
+        85.9646
+      ]
+    },
+    {
+      "id": "n5938896152",
+      "name": "A-One to Sindhuli Surya Art",
+      "kind": "enery",
+      "at": [
+        27.21371,
+        85.91101
+      ]
+    },
+    {
+      "id": "n5938902989",
+      "name": "Madhuganga Furniture",
+      "kind": "furniture",
+      "at": [
+        27.21381,
+        85.91102
+      ]
+    },
+    {
+      "id": "n6665216140",
+      "name": "Siddharth Bank",
+      "kind": "bank",
+      "at": [
+        27.20788,
+        85.91142
+      ]
+    },
+    {
+      "id": "n6665216148",
+      "name": "Shahakary Savings & Credit co-op",
+      "kind": "bank",
+      "at": [
+        27.20823,
+        85.91166
+      ]
+    },
+    {
+      "id": "n6665216149",
+      "name": "National Cooperative Bank",
+      "kind": "bank",
+      "at": [
+        27.20833,
+        85.91171
+      ]
+    },
+    {
+      "id": "n6665216150",
+      "name": "Khushi fast food centre",
+      "kind": "cafe",
+      "at": [
+        27.20843,
+        85.91145
+      ]
+    },
+    {
+      "id": "n6665216151",
+      "name": "Om Savings& Credit Co-op",
+      "kind": "bank",
+      "at": [
+        27.20843,
+        85.91168
+      ]
+    },
+    {
+      "id": "n6665216152",
+      "name": "Jyoti Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.20846,
+        85.91178
+      ]
+    },
+    {
+      "id": "n6665216164",
+      "name": "New moon Lassi & Coffee",
+      "kind": "cafe",
+      "at": [
+        27.20951,
+        85.91246
+      ]
+    },
+    {
+      "id": "n6665216166",
+      "name": "Hungry Eye Cafe",
+      "kind": "cafe",
+      "at": [
+        27.21022,
+        85.91271
+      ]
+    },
+    {
+      "id": "n6669602104",
+      "name": "quality food cafe & lounge",
+      "kind": "cafe",
+      "at": [
+        27.20348,
+        85.91239
+      ]
+    },
+    {
+      "id": "n6669602111",
+      "name": "Smile Cafe",
+      "kind": "cafe",
+      "at": [
+        27.20462,
+        85.91183
+      ]
+    },
+    {
+      "id": "n6669602112",
+      "name": "Netrajyoti savings and credit co-op",
+      "kind": "bank",
+      "at": [
+        27.20451,
+        85.91178
+      ]
+    },
+    {
+      "id": "n6669602157",
+      "name": "Savings & credit Co-op",
+      "kind": "bank",
+      "at": [
+        27.20618,
+        85.91141
+      ]
+    },
+    {
+      "id": "n6669602158",
+      "name": "Siddha baba bakery",
+      "kind": "pastry",
+      "at": [
+        27.20606,
+        85.91138
+      ]
+    },
+    {
+      "id": "n6669602159",
+      "name": "New fashon Zone",
+      "kind": "clothes",
+      "at": [
+        27.20588,
+        85.9115
+      ]
+    },
+    {
+      "id": "n6669602160",
+      "name": "Kshitiz Electronics, Sindhuli",
+      "kind": "electronics",
+      "at": [
+        27.20585,
+        85.9115
+      ]
+    },
+    {
+      "id": "n6669602161",
+      "name": "AS electronics",
+      "kind": "electronics",
+      "at": [
+        27.20571,
+        85.91143
+      ]
+    },
+    {
+      "id": "n6669602162",
+      "name": "Dharahare Savings & Credit Co-op",
+      "kind": "bank",
+      "at": [
+        27.20662,
+        85.91131
+      ]
+    },
+    {
+      "id": "n6669602165",
+      "name": "Civil Bank",
+      "kind": "bank",
+      "at": [
+        27.20667,
+        85.9112
+      ]
+    },
+    {
+      "id": "n6669602167",
+      "name": "IME money transfer",
+      "kind": "bank",
+      "at": [
+        27.20513,
+        85.91156
+      ]
+    },
+    {
+      "id": "n6669602169",
+      "name": "Prime Bank",
+      "kind": "bank",
+      "at": [
+        27.20511,
+        85.9115
+      ]
+    },
+    {
+      "id": "n6669602170",
+      "name": "Global IME Bank",
+      "kind": "bank",
+      "at": [
+        27.20491,
+        85.91157
+      ]
+    },
+    {
+      "id": "n6669602171",
+      "name": "Vikas Bank",
+      "kind": "bank",
+      "at": [
+        27.20495,
+        85.91154
+      ]
+    },
+    {
+      "id": "n6669602173",
+      "name": "Siddha baba bakery & coffee house",
+      "kind": "pastry",
+      "at": [
+        27.2046,
+        85.91172
+      ]
+    },
+    {
+      "id": "n6680820196",
+      "name": "Rastriya banijya bank",
+      "kind": "bank",
+      "at": [
+        27.20528,
+        85.91156
+      ]
+    },
+    {
+      "id": "n9802548144",
+      "name": "LaxmiMF BRANCH Bhiman",
+      "kind": "bank",
+      "at": [
+        27.23677,
+        85.88728
+      ]
+    },
+    {
+      "id": "n9802548145",
+      "name": "Ganapati BRANCH Kamalamai Branch",
+      "kind": "bank",
+      "at": [
+        27.23162,
+        85.91343
+      ]
+    },
+    {
+      "id": "n9802548146",
+      "name": "Shrijanshil BRANCH Sindhuli Branch",
+      "kind": "bank",
+      "at": [
+        27.23036,
+        85.91453
+      ]
+    },
+    {
+      "id": "n9802548147",
+      "name": "Mega BRANCH Bhiman Branch",
+      "kind": "bank",
+      "at": [
+        27.22953,
+        85.91455
+      ]
+    },
+    {
+      "id": "n9802548148",
+      "name": "Mega BRANCH Dhungrebash Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.22898,
+        85.91527
+      ]
+    },
+    {
+      "id": "n9802548149",
+      "name": "NERUDE BRANCH Sinduli",
+      "kind": "bank",
+      "at": [
+        27.21966,
+        85.90113
+      ]
+    },
+    {
+      "id": "n9802548150",
+      "name": "DIPROSC BRANCH Sindhulimadhi - Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.21738,
+        85.91813
+      ]
+    },
+    {
+      "id": "n9802548151",
+      "name": "ADBNL BRANCH Branch Office, Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.21599,
+        85.91653
+      ]
+    },
+    {
+      "id": "n9802548152",
+      "name": "Jeevan BRANCH Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.21412,
+        85.91645
+      ]
+    },
+    {
+      "id": "n9802548153",
+      "name": "Chhimek BRANCH Sindhuli Branch Office",
+      "kind": "bank",
+      "at": [
+        27.21297,
+        85.91586
+      ]
+    },
+    {
+      "id": "n9802548154",
+      "name": "Swalamban BRANCH Sindhuli Branch",
+      "kind": "bank",
+      "at": [
+        27.21259,
+        85.91574
+      ]
+    },
+    {
+      "id": "n9802548155",
+      "name": "SamataMF BRANCH Branch Office Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20882,
+        85.909
+      ]
+    },
+    {
+      "id": "n9802548156",
+      "name": "Laxmi BRANCH Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20855,
+        85.91187
+      ]
+    },
+    {
+      "id": "n9802548157",
+      "name": "AChautari BRANCH Sindhuli Branch",
+      "kind": "bank",
+      "at": [
+        27.20834,
+        85.91156
+      ]
+    },
+    {
+      "id": "n9802548158",
+      "name": "MeroMF BRANCH kamalamai",
+      "kind": "bank",
+      "at": [
+        27.20804,
+        85.91032
+      ]
+    },
+    {
+      "id": "n9802548159",
+      "name": "NCC BRANCH SINDHULI BRANCH SP",
+      "kind": "bank",
+      "at": [
+        27.20797,
+        85.91131
+      ]
+    },
+    {
+      "id": "n9802548160",
+      "name": "Prabhu BRANCH Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20772,
+        85.91153
+      ]
+    },
+    {
+      "id": "n9802548161",
+      "name": "VijayMF BRANCH Kamalamai",
+      "kind": "bank",
+      "at": [
+        27.20618,
+        85.91176
+      ]
+    },
+    {
+      "id": "n9802548162",
+      "name": "Mega BRANCH Sindhuli Branch",
+      "kind": "bank",
+      "at": [
+        27.20583,
+        85.91112
+      ]
+    },
+    {
+      "id": "n9802548163",
+      "name": "RBB BRANCH Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20522,
+        85.91166
+      ]
+    },
+    {
+      "id": "n9802548164",
+      "name": "Prime BRANCH SINDHULI BRANCH",
+      "kind": "bank",
+      "at": [
+        27.20507,
+        85.91127
+      ]
+    },
+    {
+      "id": "n9802548165",
+      "name": "Prabhu BRANCH LRO Extension Counter, Sindhulimadi",
+      "kind": "bank",
+      "at": [
+        27.20502,
+        85.89689
+      ]
+    },
+    {
+      "id": "n9802548166",
+      "name": "Century BRANCH Kamlamai",
+      "kind": "bank",
+      "at": [
+        27.20497,
+        85.91154
+      ]
+    },
+    {
+      "id": "n9802548167",
+      "name": "Citizen BRANCH Sindhuli Btanch",
+      "kind": "bank",
+      "at": [
+        27.20478,
+        85.91156
+      ]
+    },
+    {
+      "id": "n9802548168",
+      "name": "Rastra BRANCH Sindhulimadi Branch (SDM)",
+      "kind": "bank",
+      "at": [
+        27.2046,
+        85.91206
+      ]
+    },
+    {
+      "id": "n9802548169",
+      "name": "NIBL BRANCH SINDHULI MADHI BRANCH",
+      "kind": "bank",
+      "at": [
+        27.20456,
+        85.9116
+      ]
+    },
+    {
+      "id": "n9802548170",
+      "name": "NIC BRANCH Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20454,
+        85.91193
+      ]
+    },
+    {
+      "id": "n9802548171",
+      "name": "Sarathi BRANCH Sinduli",
+      "kind": "bank",
+      "at": [
+        27.20438,
+        85.91779
+      ]
+    },
+    {
+      "id": "n9802548172",
+      "name": "NMBMF BRANCH Bhiman",
+      "kind": "bank",
+      "at": [
+        27.19981,
+        85.90422
+      ]
+    },
+    {
+      "id": "n9802548173",
+      "name": "Sabaiko BRANCH Buddhanagar Branch",
+      "kind": "bank",
+      "at": [
+        27.18838,
+        85.9101
+      ]
+    },
+    {
+      "id": "n9802548174",
+      "name": "Kisan(NRN) BRANCH Ratmata",
+      "kind": "bank",
+      "at": [
+        27.18303,
+        85.90376
+      ]
+    },
+    {
+      "id": "n9802548181",
+      "name": "SBL BLB Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20493,
+        85.92802
+      ]
+    },
+    {
+      "id": "n9802548182",
+      "name": "SBL BLB Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.20258,
+        85.90513
+      ]
+    },
+    {
+      "id": "n9802548183",
+      "name": "SBL BLB Sindhuli",
+      "kind": "bank",
+      "at": [
+        27.19525,
+        85.91612
+      ]
+    },
+    {
+      "id": "w705357477",
+      "name": "Canteen",
+      "kind": "cafe",
+      "at": [
+        27.21229,
+        85.91381
+      ]
+    }
+  ]
+}

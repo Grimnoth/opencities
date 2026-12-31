@@ -184,7 +184,7 @@ let routes = 0;
 /** A new copy of the route, with these settings and the stand-in where it finds GitHub. */
 async function site(t, h, env = {}) {
   const was = { ...process.env };
-  for (const [name, value] of Object.entries({ RULES: "on", GITHUB_TOKEN: "made-up", GITHUB_APP_CLIENT_ID: APP.id, GITHUB_APP_SECRET: APP.secret, SECOND_READ: undefined, ...env })) if (value === undefined) delete process.env[name]; else process.env[name] = value;
+  for (const [name, value] of Object.entries({ GITHUB_TOKEN: "made-up", GITHUB_APP_CLIENT_ID: APP.id, GITHUB_APP_SECRET: APP.secret, SECOND_READ: undefined, ...env })) if (value === undefined) delete process.env[name]; else process.env[name] = value;
   t.after(() => { process.env = was; });
   Object.assign(h, { sent: [], warned: [], renewal: () => Response.json({ access_token: "ghu_new", expires_in: 28800, refresh_token: "ghr_new" }), gate: null, who: "Noor", mine: null });
   t.mock.method(console, "warn", (words) => h.warned.push(words));
@@ -210,28 +210,20 @@ async function site(t, h, env = {}) {
   return import(`../src/app/api/rules/route.ts?${++routes}`);
 }
 
-/** What a page that only reads sends. */
-const reading = (cookie = "") => new Request("https://opencities.dev/api/rules", { headers: cookie ? { cookie } : {} });
-test("with RULES off somebody who is signed in sees them, marked as off, and still changes nothing", async (t) => {
-  const h = hub(), { GET, POST } = await site(t, h, { RULES: "off" });
-  // A sign-in without a token is somebody who isn't in Who can merge.
-  for (const cookie of [signedIn(), signedIn({ token: undefined, may: false, writes: false })]) {
-    const r = await GET(reading(cookie)), said = await r.json();
-    assert.deepEqual([r.status, r.headers.get("cache-control"), said.off, said.rules.kinds.map.on, said.everything], [200, "no-store", true, false, ["noor", "sam"]]);
+test("anybody reads the rules, whatever RULES says here, and nobody has to set it", async (t) => {
+  for (const RULES of [undefined, "off"]) {
+    const h = hub(), { GET, POST } = await site(t, h, { RULES });
+    const r = await GET(), said = await r.json();
+    assert.deepEqual([r.status, r.headers.get("cache-control"), "off" in said, said.rules.kinds.map.on, said.everything], [200, "no-store", false, false, ["noor", "sam"]]);
+    assert.equal((await POST(request({ kind: "map", on: true }))).status, 200);
+    assert.equal((await (await GET()).json()).rules.kinds.map.on, true);
   }
-  assert.equal((await POST(request({ kind: "map", on: true }))).status, 404);
-  assert.deepEqual(h.wrote, []);
-  assert.equal((await (await site(t, hub(), { RULES: "off", GITHUB_APP_SECRET: undefined })).GET(reading(signedIn()))).status, 404, "and without a sign-in there is nobody");
-  const on = await site(t, hub());
-  assert.equal("off" in await (await on.GET(reading(signedIn()))).json(), false);
 });
 
-test("with RULES off there is nothing here for anybody else, and GitHub isn't asked", async (t) => {
-  for (const RULES of [undefined, "", "off", "true"]) {
-    const h = hub(), { GET, POST } = await site(t, h, { RULES });
-    for (const r of [await GET(reading()), await GET(reading("__Host-opencities-user=made-up")), await GET(reading(signedIn({ since: Date.now() - 8 * 24 * 3600_000 }))), await POST(request({ kind: "map", on: true }, { cookie: ending() }))]) assert.deepEqual([r.status, await r.text()], [404, ""], String(RULES));
-    assert.deepEqual(h.sent, []);
-  }
+test("without a sign-in, as on a fork, there is nothing here, and GitHub isn't asked", async (t) => {
+  const h = hub(), { GET, POST } = await site(t, h, { GITHUB_APP_SECRET: undefined });
+  for (const r of [await GET(), await POST(request({ kind: "map", on: true }, { cookie: ending() }))]) assert.deepEqual([r.status, await r.text()], [404, ""]);
+  assert.deepEqual(h.sent, []);
   const bare = await site(t, hub(), { GITHUB_TOKEN: undefined });
   assert.deepEqual([(await bare.GET()).status, (await bare.POST(request({ kind: "map", on: true }))).status], [503, 503]);
 });
@@ -251,8 +243,6 @@ test("only our own page, for somebody signed in, can send a change", async (t) =
   const second = hub(), allowed = await site(t, second, { SECOND_READ: "on" }), r = await allowed.POST(request({ kind: "code", on: true })), said = await r.json();
   assert.deepEqual([said.secondRead, said.rules.kinds.code.on, r.headers.get("cache-control")], [true, true, "no-store"]);
   assert.deepEqual(second.paths(), ["statuses/rules"]);
-  const none = await site(t, hub(), { GITHUB_APP_SECRET: undefined });
-  assert.equal((await none.POST(request(map))).status, 503);
 });
 
 test("the renewed cookie goes with every answer, also a refusal", async (t) => {

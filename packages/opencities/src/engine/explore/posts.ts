@@ -72,26 +72,142 @@ export function streetOf(roads: Roads, [x, , z, wide]: LampSpot) {
   return best;
 }
 
-/** Street lamps with an arm over the road, and traffic lights that change. The shapes are by zhou-boxuan. Lights that would hang over a crossing go out through `dim`. */
-export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false) {
-  const box = (w: number, h: number, d: number, x: number, y: number, z: number) => new THREE.BoxGeometry(w, h, d).translate(x, y, z), pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
+type Part = [g: THREE.BufferGeometry, color: string, lens?: number];
+const IRON = "#93aca8", STONE = "#cfc0aa", STONE_DARK = "#b3a189", GLASS = "#e8e2d2";
+const boxAt = (w: number, h: number, d: number, x: number, y: number, z: number) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+/** A straight iron bar between two points. Open-ended: its ends are buried in what it joins. */
+const bar = (ax: number, ay: number, az: number, bx: number, by: number, bz: number, r: number) => {
+  const a = new THREE.Vector3(ax, ay, az), b = new THREE.Vector3(bx, by, bz), mid = a.clone().add(b).multiplyScalar(0.5);
+  return new THREE.CylinderGeometry(r, r, a.distanceTo(b), 5, 1, true)
+    .applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.sub(a).normalize()))
+    .translate(mid.x, mid.y, mid.z);
+};
+/** Pere Falqués' bench-lamp for Passeig de Lluís Companys (1906), low-poly, from photos of the
+ * real lamps: a stone pedestal whose faces carry big scroll volutes with a seat under each, a
+ * fluted stone column with a bulbous capital, and pale blue-grey painted iron above — two lattice
+ * arms spanning across the promenade (+z is toward the street, so the arms run along z), each
+ * ending in a scroll with a tiered lantern and opal globe hanging below it, and a central mast
+ * ending in a pinecone finial. There are two lanterns, not three: the mast carries no lamp.
+ * Not the Passeig de Gràcia design: no trencadís, the bench is plain stone. Sizes are estimates
+ * from photos (no surveyed dimensions found). */
+const falques = (): Part[] => {
+  const parts: Part[] = [
+    // Stone pedestal: plinth, body and cap slab, with a seat slab on every face so sitters can
+    // face the promenade, the street or along it, as on the real lamps.
+    [boxAt(3.0, 0.18, 2.4, 0, 0.09, 0), STONE_DARK],
+    [boxAt(2.5, 0.78, 1.66, 0, 0.57, 0), STONE],
+    [boxAt(2.56, 0.16, 1.86, 0, 1.02, 0), STONE_DARK],
+    [boxAt(2.2, 0.12, 0.52, 0, 0.48, 1.06), STONE],
+    [boxAt(2.2, 0.12, 0.52, 0, 0.48, -1.06), STONE],
+    [boxAt(0.42, 0.12, 1.4, 1.3, 0.48, 0), STONE],
+    [boxAt(0.42, 0.12, 1.4, -1.3, 0.48, 0), STONE],
+    // The big stone scroll volutes on the promenade and street faces, above the seats.
+    ...[-1, 1].flatMap((f): Part[] => [-1, 1].map((s): Part =>
+      [new THREE.TorusGeometry(0.34, 0.14, 3, 7, 4.8).rotateZ(2.2).translate(s * 0.8, 0.66, f * 0.88), STONE])),
+    ...[-1, 1].map((f): Part =>
+      [new THREE.TorusGeometry(0.3, 0.13, 3, 7, 4.8).rotateY(Math.PI / 2).rotateX(2.2).translate(f * 1.28, 0.66, 0), STONE]),
+    // Fluted stone column: base drum, shaft with ribs standing proud, leaf collar, bulb capital.
+    [new THREE.CylinderGeometry(0.46, 0.56, 0.2, 8).translate(0, 1.2, 0), STONE_DARK],
+    [new THREE.CylinderGeometry(0.3, 0.37, 1.5, 12, 1, true).translate(0, 2.02, 0), STONE],
+    ...Array.from({ length: 6 }, (_, i): Part => {
+      const a = (i / 6) * Math.PI * 2;
+      return [boxAt(0.035, 1.42, 0.035, Math.cos(a) * 0.345, 2.02, Math.sin(a) * 0.345), STONE_DARK];
+    }),
+    [new THREE.CylinderGeometry(0.42, 0.34, 0.24, 10, 1, true).translate(0, 2.86, 0), IRON],
+    [new THREE.SphereGeometry(0.43, 7, 4).scale(1, 0.78, 1).translate(0, 3.2, 0), STONE_DARK],
+    ...Array.from({ length: 4 }, (_, i): Part => {
+      const a = (i / 4) * Math.PI * 2 + 0.4;
+      return [new THREE.CylinderGeometry(0.01, 0.07, 0.3, 4, 1, true).rotateX(Math.sin(a) * 0.7).rotateZ(-Math.cos(a) * 0.7).translate(Math.cos(a) * 0.36, 3.42, Math.sin(a) * 0.36), IRON];
+    }),
+    // Central mast with collars, a leaf crown and the pinecone finial. It carries no lantern.
+    [bar(0, 3.35, 0, 0, 6.55, 0, 0.045), IRON],
+    [new THREE.CylinderGeometry(0.13, 0.09, 0.22, 8, 1, true).translate(0, 4.35, 0), IRON],
+    [new THREE.CylinderGeometry(0.16, 0.07, 0.26, 8, 1, true).translate(0, 5.95, 0), IRON],
+    [new THREE.SphereGeometry(0.17, 6, 4).scale(1, 1.55, 1).translate(0, 6.82, 0), IRON],
+    [bar(0, 7.02, 0, 0, 7.18, 0, 0.018), IRON],
+  ];
+  // Two lattice arms across the promenade. Each is two chords with diagonal ties, ending in a
+  // scroll; the lantern hangs from the scroll on a short rod: stacked tiers, a disc, opal globe.
+  for (const s of [-1, 1]) {
+    parts.push(
+      [bar(0, 3.5, s * 0.2, 0, 5.95, s * 2.4, 0.04), IRON],
+      [bar(0, 3.1, s * 0.5, 0, 5.6, s * 2.45, 0.032), IRON],
+    );
+    for (let i = 1; i <= 4; i++) {
+      const t = i / 5;
+      parts.push([bar(0, 3.5 + 2.45 * t, s * (0.2 + 2.2 * t), 0, 3.1 + 2.5 * ((i - 1) / 5), s * (0.5 + 1.95 * ((i - 1) / 5)), 0.018), IRON]);
+    }
+    parts.push(
+      [new THREE.TorusGeometry(0.36, 0.035, 3, 7, 4.4).rotateY(Math.PI / 2).rotateX(s > 0 ? 1.2 : 4.3).translate(0, 5.92, s * 2.62), IRON],
+      [bar(0, 5.95, s * 2.78, 0, 5.5, s * 2.78, 0.02), IRON],
+      [new THREE.CylinderGeometry(0.07, 0.1, 0.16, 7, 1, true).translate(0, 5.44, s * 2.78), IRON],
+      [new THREE.CylinderGeometry(0.12, 0.14, 0.18, 7, 1, true).translate(0, 5.28, s * 2.78), IRON],
+      [new THREE.CylinderGeometry(0.24, 0.24, 0.05, 9).translate(0, 5.12, s * 2.78), IRON],
+      [new THREE.SphereGeometry(0.21, 7, 4).translate(0, 4.9, s * 2.78), GLASS, 3],
+    );
+  }
+  return parts;
+};
+
+/** What each kind of street lamp looks like. It stands on 0, 0 and faces +z, toward its street.
+ * `wide` runs along the street, `deep` across it. A kind that isn't here looks generic. */
+export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: number; make: () => Part[] }> = {
+  // The ordinary lamp: a pole with an arm over the road. The shape is by zhou-boxuan.
+  generic: { wide: 0.4, deep: 2.1, tall: 8.2, make: () => {
+    const pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
+    return [[pole(8.1, 0.09), "#3d4346"], [new THREE.CylinderGeometry(0.17, 0.2, 1.2, 8).translate(0, 0.1, 0), "#33383b"], [boxAt(0.08, 0.08, 1.5, 0, 8.08, 0.7), "#3d4346"], [boxAt(0.28, 0.12, 0.7, 0, 8.06, 1.5), "#4b5256"], [boxAt(0.2, 0.03, 0.55, 0, 7.98, 1.5), GLASS, 3]];
+  } },
+  "falques-lluis-companys": { wide: 3.05, deep: 6.0, tall: 7.2, make: falques },
+};
+/** One lamp of a kind as a single shape, ready to instance. An unknown kind is generic. */
+export const lampGeometry = (kind: string) => join((LAMP_LOOKS[kind] ?? LAMP_LOOKS.generic).make());
+/** What people bump into: a bench-lamp is three low posts along its bench and one at its column. */
+export function lampBody(kind: string, x: number, z: number, turn: number): Post[] {
+  if (kind !== "falques-lluis-companys") return [{ x, z, r: 0.18, tall: 8 }];
+  const at = (lx: number, lz: number) => ({ x: x + Math.cos(turn) * lx + Math.sin(turn) * lz, z: z - Math.sin(turn) * lx + Math.cos(turn) * lz });
+  // The pedestal corners and the column: seats on every face are solid, arms overhead are not.
+  return [...[-1.05, 1.05].flatMap((lx) => [-0.8, 0.8].map((lz) => ({ ...at(lx, lz), r: 0.42, tall: 1.05 }))), { x, z, r: 0.3, tall: 7.2 }];
+}
+
+/** Street lamps, each of the kind its street is known for (see lamp-kinds.mjs), and traffic lights
+ * that change. Lights that would hang over a crossing go out through `dim`.
+ * `namedRoads` is the same streets as `roads` but in the order street names are listed in, which
+ * `roads` is not: it is main streets first. Kinds are looked up by that order, so a lamp is never
+ * given the design of a different street that happens to share its place in the other list. */
+export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, twins = false, namedRoads?: Roads) {
+  const box = boxAt, pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
   const lens = (y: number, c: string, n: number): [THREE.BufferGeometry, string, number] => [new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12).rotateX(Math.PI / 2).translate(0, y, 0.19), c, n];
-  const lamp = join([[pole(8.1, 0.09), "#3d4346"], [new THREE.CylinderGeometry(0.17, 0.2, 1.2, 8).translate(0, 0.1, 0), "#33383b"], [box(0.08, 0.08, 1.5, 0, 8.08, 0.7), "#3d4346"], [box(0.28, 0.12, 0.7, 0, 8.06, 1.5), "#4b5256"], [box(0.2, 0.03, 0.55, 0, 7.98, 1.5), "#d9d4c4", 3]]);
-  // On a median, one steel post lights both roadways.
-  const twin = twins ? join([[pole(9, 0.1), "#8d9496"], [new THREE.CylinderGeometry(0.2, 0.24, 0.5, 8).translate(0, 0.2, 0), "#a9a79f"], ...[-1, 1].flatMap((k): [THREE.BufferGeometry, string, number?][] => [[new THREE.BoxGeometry(0.07, 0.07, 1.9).rotateX(-0.32 * k).translate(0, 9.2, 0.9 * k), "#8d9496"], [box(0.26, 0.13, 0.72, 0, 9.52, 2.05 * k), "#7b8285"], [box(0.19, 0.03, 0.56, 0, 9.44, 2.05 * k), "#d9d4c4", 3]])]) : null;
   const signal = join([[pole(4.4, 0.08), "#3a3f42"], [box(0.36, 1.08, 0.28, 0, 3.8, 0.02), "#24282a"], lens(4.14, "#8a2d26", 0), lens(3.8, "#8a6c24", 1), lens(3.46, "#1f7a4c", 2)]);
   const name = join([[pole(3.2, 0.045), "#7d8486"]]);
   const round = { value: 0 }, material = paintOf(uniforms, round);
-  const kinds = [lamp, signal, name, ...(twin ? [twin] : [])].map((g) => {
+  // On a median, one steel post lights both roadways (a place's street style can ask for these).
+  const twinGeometry = twins ? join([[pole(9, 0.1), "#8d9496"], [new THREE.CylinderGeometry(0.2, 0.24, 0.5, 8).translate(0, 0.2, 0), "#a9a79f"], ...[-1, 1].flatMap((k): [THREE.BufferGeometry, string, number?][] => [[new THREE.BoxGeometry(0.07, 0.07, 1.9).rotateX(-0.32 * k).translate(0, 9.2, 0.9 * k), "#8d9496"], [box(0.26, 0.13, 0.72, 0, 9.52, 2.05 * k), "#7b8285"], [box(0.19, 0.03, 0.56, 0, 9.44, 2.05 * k), GLASS, 3]])]) : null;
+  type Mesh = { m: THREE.InstancedMesh; first: THREE.InstancedBufferAttribute };
+  const mesh = (g: THREE.BufferGeometry): Mesh => {
     const first = new THREE.InstancedBufferAttribute(new Float32Array(MOST), 1), m = new THREE.InstancedMesh(g.setAttribute("aFirst", first), material, MOST);
     m.frustumCulled = false; m.renderOrder = 10; m.count = 0;
     scene.add(m);
     return { m, first };
-  });
+  };
+  // One instanced mesh per lamp kind. The generic one is made first, as the single lamp mesh
+  // was before kinds, so the scene keeps its order (lamp, signal, name, twin); a kind of a
+  // place's own is made when its first lamp comes near, so other places never pay for it.
+  const lamps = new Map<string, Mesh & { kind: string }>();
+  const lampMesh = (kind: string) => {
+    const own = LAMP_LOOKS[kind] ? kind : "generic";
+    let found = lamps.get(own);
+    if (!found) { found = { ...mesh(lampGeometry(own)), kind: own }; lamps.set(own, found); }
+    return found;
+  };
+  lampMesh("generic");
+  const fixed = [signal, name].map(mesh), twinMesh = twinGeometry ? mesh(twinGeometry) : null;
+  const all = () => [...lamps.values(), ...(twinMesh ? [twinMesh] : []), ...fixed];
   const seat = new THREE.Object3D(), indoors = (x: number, z: number) => world.floor(x, world.ground(x, z) + 0.5, z) > world.ground(x, z) + 0.45 || world.push({ x, y: world.ground(x, z), z }, 0.1, 2);
   let paths: Roads | undefined, names: ((x: number, z: number, far: number) => { x: number; z: number }[]) | undefined;
+  let kindOfRoad: (road: number) => string = () => "generic";
   let cx = Infinity, cz = Infinity;
-  const put = ({ m, first }: (typeof kinds)[number], x: number, z: number, turn: number, one: boolean) => {
+  const lit: LampSpot[] = [];
+  const put = ({ m, first }: Mesh, x: number, z: number, turn: number, one: boolean) => {
     if (m.count >= MOST) return;
     seat.position.set(x, world.ground(x, z), z); seat.rotation.y = turn; seat.updateMatrix();
     first.setX(m.count, Number(one)); m.setMatrixAt(m.count++, seat.matrix);
@@ -100,14 +216,13 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
   const strip = (p: Piece, x: number, z: number, ox: number, oz: number) => {
     if (p.width < 9) return null;
     let gap = 24, other = -1;
-    for (const q of roads.near(x, z, 24, true)) {
+    for (const q of (namedRoads ?? roads).near(x, z, 24, true)) {
       if (q.road === p.road || Math.abs(p.dx * q.dx + p.dz * q.dz) < 0.97) continue;
       const along = (x - q.ax) * q.dx + (z - q.az) * q.dz, off = (q.ax + q.dx * along - x) * ox + (q.az + q.dz * along - z) * oz - q.width / 2;
       if (along >= 0 && along <= q.long && off > 0.7 && off < gap) { gap = off; other = q.road; }
     }
     return other < 0 ? null : { gap, theirs: other < p.road };
   };
-  const lit: LampSpot[] = [];
   return {
     round,
     /** The lamps that stand nearby and are lit after dark. */
@@ -115,27 +230,35 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     keepClear(net: Roads) { paths = net; cx = Infinity; },
     /** Posts with the names of streets, where a city has them. */
     named(near: NonNullable<typeof names>) { names = near; cx = Infinity; },
+    /** Which kind of lamp stands on each road, by its place in `namedRoads`. Until this is called,
+     * and wherever it says nothing, lamps are generic. */
+    lampKinds(kind: (road: number) => string) { kindOfRoad = kind; cx = Infinity; },
     follow(x: number, z: number, dt: number) {
       round.value = (round.value + dt) % ROUND;
       if (Math.hypot(x - cx, z - cz) < AGAIN) return;
       cx = x; cz = z;
-      const out = new Set<number>(), solid: Post[] = [];
-      for (const k of kinds) k.m.count = 0;
+      const out = new Set<number>(), solid: Post[] = [], own = namedRoads ?? roads;
+      for (const k of all()) k.m.count = 0;
       lit.length = 0;
       spots.forEach((s, i) => {
         if (Math.hypot(s[0] - x, s[2] - z) > REACH) return;
-        const p = streetOf(roads, s);
+        const p = streetOf(own, s);
         // From the lamp toward the middle of its street.
-        const t = p ? (s[0] - p.ax) * p.dx + (s[2] - p.az) * p.dz : 0, ix = p ? p.ax + p.dx * t - s[0] : 0, iz = p ? p.az + p.dz * t - s[2] : 0, d = Math.hypot(ix, iz) || 1, middle = twin && p ? strip(p, s[0], s[2], -ix / d, -iz / d) : null, back = middle ? Math.min(middle.gap / 2, 4) : 1.5, px = s[0] - (ix / d) * back, pz = s[2] - (iz / d) * back;
-        if (!p || middle?.theirs || (paths && paths.edge(px, pz) < 0.3) || roads.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
-        else { put(kinds[middle ? 3 : 0], px, pz, Math.atan2(ix, iz), false); solid.push({ x: px, z: pz, r: 0.18, tall: 8 }); lit.push(s); }
+        const t = p ? (s[0] - p.ax) * p.dx + (s[2] - p.az) * p.dz : 0, ix = p ? p.ax + p.dx * t - s[0] : 0, iz = p ? p.az + p.dz * t - s[2] : 0, d = Math.hypot(ix, iz) || 1, kind = p ? kindOfRoad(p.road) : "generic", middle = twinMesh && p && kind === "generic" ? strip(p, s[0], s[2], -ix / d, -iz / d) : null, back = middle ? Math.min(middle.gap / 2, 4) : 1.5, px = s[0] - (ix / d) * back, pz = s[2] - (iz / d) * back;
+        if (!p || middle?.theirs || (paths && paths.edge(px, pz) < 0.3) || own.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
+        else {
+          const turn = Math.atan2(ix, iz);
+          if (middle && twinMesh) { put(twinMesh, px, pz, turn, false); solid.push({ x: px, z: pz, r: 0.18, tall: 8 }); }
+          else { const lamp = lampMesh(kind); put(lamp, px, pz, turn, false); solid.push(...lampBody(lamp.kind, px, pz, turn)); }
+          lit.push(s);
+        }
       });
-      for (const s of country ? [] : signalsNear(roads, x, z, REACH, left, junctions && insideOf(junctions(x, z).boxes))) if ((!paths || paths.edge(s.x, s.z) >= 0.3) && !indoors(s.x, s.z)) { put(kinds[1], s.x, s.z, s.turn, s.first); solid.push({ x: s.x, z: s.z, r: 0.1, tall: 4.4 }); }
-      for (const p of names?.(x, z, NAMED) ?? []) { put(kinds[2], p.x, p.z, 0, false); solid.push({ x: p.x, z: p.z, r: 0.06, tall: 3.2 }); }
-      for (const { m, first } of kinds) { m.instanceMatrix.needsUpdate = true; first.needsUpdate = true; }
+      for (const s of country ? [] : signalsNear(roads, x, z, REACH, left, junctions && insideOf(junctions(x, z).boxes))) if ((!paths || paths.edge(s.x, s.z) >= 0.3) && !indoors(s.x, s.z)) { put(fixed[0], s.x, s.z, s.turn, s.first); solid.push({ x: s.x, z: s.z, r: 0.1, tall: 4.4 }); }
+      for (const p of names?.(x, z, NAMED) ?? []) { put(fixed[1], p.x, p.z, 0, false); solid.push({ x: p.x, z: p.z, r: 0.06, tall: 3.2 }); }
+      for (const { m, first } of all()) { m.instanceMatrix.needsUpdate = true; first.needsUpdate = true; }
       dim(out);
       stand(solid);
     },
-    dispose() { for (const { m } of kinds) { m.removeFromParent(); m.dispose(); m.geometry.dispose(); } material.dispose(); dim(new Set()); },
+    dispose() { for (const { m } of all()) { m.removeFromParent(); m.dispose(); m.geometry.dispose(); } lamps.clear(); material.dispose(); dim(new Set()); },
   };
 }

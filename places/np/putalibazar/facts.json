@@ -1,0 +1,37 @@
+{
+  "w138058863": {
+    "name": "ASK Syangja"
+  },
+  "w138059620": {
+    "name": "City Hall Syangja",
+    "use": "townhall"
+  },
+  "w277981045": {
+    "name": "District Health Office Syangja",
+    "height": 10.8,
+    "website": "http://www.dhosyangja.gov.np"
+  },
+  "w277983981": {
+    "name": "District Health Office Syangja Store",
+    "height": 4
+  },
+  "w277988017": {
+    "name": "District Development Committee Syangja",
+    "height": 10.8
+  },
+  "w277988575": {
+    "name": "Putalibazar Municipality Syangja",
+    "height": 10.8
+  },
+  "w426308622": {
+    "name": "Jyoti English Secondary Boarding School"
+  },
+  "w453675034": {
+    "name": "Hotel Mercury",
+    "use": "hotel"
+  },
+  "w453678934": {
+    "name": "Survey Office Syangja, Putalibazar",
+    "use": "office"
+  }
+}

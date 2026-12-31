@@ -1,0 +1,239 @@
+{
+  "id": "es/montcada",
+  "name": "Montcada",
+  "region": "Valencian Community",
+  "country": "Spain",
+  "kind": "city",
+  "center": [
+    39.56152,
+    -0.40926
+  ],
+  "reach": 4350,
+  "population": 22252,
+  "populationSource": "https://www.openstreetmap.org/relation/347872",
+  "qualifies": "Montcada has about 22,252 people.",
+  "osm": "relation/347872",
+  "wikidata": "Q1010291",
+  "style": "montcada",
+  "maintainers": [
+    "arielelkin"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 3703,
+    "drawn": 19024,
+    "recorded": 1711,
+    "floors": 15291,
+    "guessed": 2022,
+    "sections": 2085,
+    "bridges": 185,
+    "trees": 61373,
+    "mappedTrees": 1373,
+    "canopy": 189396
+  },
+  "relief": 107,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "Obra derivada de PNOA-LiDAR MDSn Edificaciones 2009, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://pnoa.ign.es/pnoa-lidar/modelo-digital-de-superficie-normalizado",
+      "used": "Median interior building heights from the 2.5 m grid where newer measurements were unavailable"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks. Mapped field and orchard outlines"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, CC BY 4.0 ign.es, through the Overture Maps Foundation",
+      "license": "CC BY 4.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have, and their floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland. Existing satellite-based field shades used to check mapped farmland"
+    },
+    {
+      "name": "Obra derivada de MDS05 IGN, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://wcs-mds.idee.es/mds?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=mds05&CRS=EPSG:25830&BBOX=725850,4385930,726350,4386230&WIDTH=100&HEIGHT=60&FORMAT=application/asc",
+      "used": "CV-32 road deck over the A-7"
+    },
+    {
+      "name": "Dirección General del Catastro, INSPIRE Buildings",
+      "license": "CC BY 4.0",
+      "url": "https://ovc.catastro.meh.es/INSPIRE/wfsBU.aspx?service=WFS&request=GetCapabilities",
+      "used": "Sample checks of proposed survey heights using above-ground floor counts. Checks of survey heights and additional above-ground floor counts"
+    },
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob3 2022-2025 CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA3",
+      "used": "2023 roof heights above local ground and checks of earlier measurements. Local canopy height estimates from 2023 vegetation and ground returns. 2023 vegetation, ground and building checks on mapped fields and orchards. Local ground corrections beneath industrial roofs"
+    },
+    {
+      "name": "Obra derivada de LiDAR-PNOA-cob2 2015-2021, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA2",
+      "used": "2015 roof cross-checks only from CNIG and the Flai Open LiDAR Hub mirror"
+    },
+    {
+      "name": "Ajuntament de València, Arbratge",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/arbratge-arbolado",
+      "used": "One crown shape from a municipal tree match in the València overlap. No municipal heights used"
+    },
+    {
+      "name": "Ajuntament de València, Barris",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/barris-barrios",
+      "used": "Excluded municipal tree records outside València neighborhoods. Filtered the municipal bin inventory to mapped neighborhoods"
+    },
+    {
+      "name": "Ajuntament de València, Papereres",
+      "license": "CC BY 4.0",
+      "url": "https://opendata.vlci.valencia.es/es/dataset/papereres-papeleras",
+      "used": "Street bin locations merged with existing OpenStreetMap bins"
+    },
+    {
+      "name": "Obra derivada de PNOA 2015, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://www.ign.es/wms/pnoa-historico?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of the intermittent bed of the Barranc del Carraixet"
+    },
+    {
+      "name": "Obra derivada de PNOA Máxima Actualidad, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of vegetation in the Barranc del Carraixet"
+    },
+    {
+      "name": "Generalitat Valenciana, Institut Cartogràfic Valencià, Serie ODCV05, 2025",
+      "license": "CC BY 4.0",
+      "url": "https://terramapas.icv.gva.es/0202_2025PVAL0015?SERVICE=WMS&REQUEST=GetCapabilities",
+      "used": "Check of vegetation in the Barranc del Carraixet"
+    }
+  ],
+  "names": {
+    "zh": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "es": {
+      "name": "Moncada",
+      "region": "Comunidad Valenciana"
+    },
+    "fr": {
+      "name": "Montcada",
+      "region": "Communauté Valencienne"
+    },
+    "ja": {
+      "name": "Montcada",
+      "region": "バレンシア州"
+    },
+    "de": {
+      "name": "Montcada",
+      "region": "Valencianische Gemeinschaft"
+    },
+    "pt": {
+      "name": "Montcada",
+      "region": "Comunidade Valenciana"
+    },
+    "it": {
+      "name": "Montcada",
+      "region": "Comunità Valenzana"
+    },
+    "ko": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "hi": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "pl": {
+      "name": "Montcada",
+      "region": "Wspólnota Walencka"
+    },
+    "ru": {
+      "name": "Montcada",
+      "region": "Валенсия"
+    },
+    "he": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "fi": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "ar": {
+      "name": "Montcada",
+      "region": "منطقة بلنسية"
+    },
+    "id": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "tr": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "vi": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "ne": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    },
+    "th": {
+      "name": "Montcada",
+      "region": "Comunitat Valenciana"
+    }
+  },
+  "landmarks": [
+    {"id":"w24304797","name":"Església de Sant Jaume","wikidata":"Q21857816","names":{"es":"Iglesia de San Jaime"}},
+    {"id":"w24304528","name":"Ajuntament de Montcada"},
+    {"id":"w24305083","name":"Ermita de Santa Bàrbera","wikidata":"Q21857814","names":{"es":"Ermita de Santa Bárbara"}},
+    {"id":"w910928891","name":"Castell de la Senyoria - Palau dels Cruïlles","wikidata":"Q5645133","names":{"es":"Castillo de la Señoría"}},
+    {"id":"w886559905","name":"Església de Sant Honorat","wikidata":"Q5407491","names":{"es":"Iglesia de San Honorato","fr":"Sant Honorat","hi":"सैन ओनोराटो चर्च"}}
+  ],
+  "view": {
+    "at": [
+      39.543402,
+      -0.393486
+    ],
+    "facing": 325,
+    "distance": 650,
+    "rise": 0.5
+  },
+  "walk": {
+    "at": [
+      39.543684,
+      -0.393267
+    ],
+    "facing": 211
+  },
+  "heights": "PNOA laser surveys provide heights for 1702 buildings (1310 from 2023, 392 from 2009). Catastro supplies 35 additional floor counts. Other heights use mapped values, floors or estimates. Older surveys may predate construction.",
+  "private": ["r10974154","r19853994","r19870871","w1039915114","w1194707814","w1194707815","w1194707816","w1283631324","w1286932097","w1348956471","w1353726395","w1373155597","w1451758313","w1451824539","w1451824550","w1451824551","w1452857552","w1452857555","w169251296","w169310444","w169310445","w169316523","w173019834","w173019836","w182237452","w240447509","w24304795","w279564533","w351727815","w351965254","w545829763","w552648493","w552655134","w554529205","w624125967","w784765039","w784765040","w784765046","w784765052","w789274283","w789274284","w789274287","w789274293","w884907333","w884907336","w886525306","w886650242","w972567827","w972567832","w996696161","w997215817"]
+}

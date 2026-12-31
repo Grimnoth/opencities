@@ -1,0 +1,192 @@
+{
+  "id": "de/dresden",
+  "name": "Dresden",
+  "region": "Saxony",
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "德累斯顿",
+      "region": "萨克森"
+    },
+    "es": {
+      "name": "Dresde",
+      "region": "Sajonia"
+    },
+    "fr": {
+      "name": "Dresde",
+      "region": "Saxe"
+    },
+    "ja": {
+      "name": "ドレスデン",
+      "region": "ザクセン州"
+    },
+    "de": {
+      "name": "Dresden",
+      "region": "Sachsen"
+    },
+    "pt": {
+      "name": "Dresden",
+      "region": "Saxônia"
+    },
+    "it": {
+      "name": "Dresda",
+      "region": "Sassonia"
+    },
+    "ko": {
+      "name": "드레스덴",
+      "region": "작센"
+    },
+    "hi": {
+      "name": "ड्रेसडेन",
+      "region": "Sachsen"
+    },
+    "pl": {
+      "name": "Drezno",
+      "region": "Saksonia"
+    },
+    "ru": {
+      "name": "Дрезден",
+      "region": "Саксония"
+    },
+    "he": {
+      "name": "דרזדן",
+      "region": "סקסוניה"
+    },
+    "fi": {
+      "name": "Dresden",
+      "region": "Saksi"
+    },
+    "ar": {
+      "name": "دريسدن",
+      "region": "سكسونيا"
+    },
+    "id": {
+      "name": "Dresden",
+      "region": "Sachsen"
+    },
+    "tr": {
+      "name": "Dresden",
+      "region": "Saksonya"
+    },
+    "vi": {
+      "name": "Dresden",
+      "region": "Sachsen"
+    },
+    "ne": {
+      "name": "ड्रेसडेन",
+      "region": "Sachsen"
+    },
+    "th": {
+      "name": "เดรสเดิน",
+      "region": "รัฐซัคเซิน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.05,
+    13.755
+  ],
+  "reach": 4500,
+  "population": 556780,
+  "populationSource": "https://www.openstreetmap.org/relation/191645",
+  "qualifies": "Dresden has about 556,780 people.",
+  "osm": "relation/191645",
+  "wikidata": "Q1731",
+  "style": "dresden",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 36159,
+    "drawn": 36159,
+    "recorded": 35660,
+    "floors": 426,
+    "guessed": 73,
+    "sections": 42096,
+    "bridges": 187,
+    "trees": 92280,
+    "mappedTrees": 92280
+  },
+  "relief": 138,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      51.0532,
+      13.74
+    ],
+    "facing": 150,
+    "distance": 520,
+    "rise": 0.18
+  },
+  "walk": {
+    "at": [
+      51.05154,
+      13.74084
+    ],
+    "facing": 45,
+    "rise": 0
+  },
+  "landmarks": [
+    {"id":"w23040893","name":"Frauenkirche","wikidata":"Q157229","names":{"zh":"圣母教堂","es":"Frauenkirche","fr":"Frauenkirche","ja":"聖母教会","de":"Frauenkirche","pt":"Frauenkirche Dresden","it":"Frauenkirche","ko":"드레스덴 성모교회","hi":"अवर लेडी गिरजाघर","pl":"Kościół Marii Panny w Dreźnie","ru":"Фрауэнкирхе","he":"פראואנקירכה","fi":"Frauenkirche","ar":"كنيسة السيدة العذراء","id":"Frauenkirche","tr":"Frauenkirche","th":"โบสถ์แม่พระเดรสเดิน"}},
+    {"id":"r4283218","name":"Zwinger","wikidata":"Q155107","names":{"zh":"茨温格宫","es":"Zwinger","fr":"Zwinger","ja":"ツヴィンガー宮殿","de":"Zwinger","pt":"Zwinger","it":"Zwinger","ko":"츠빙거","pl":"Zwinger","ru":"Цвингер","he":"צווינגר","fi":"Zwinger","ar":"تسفينغر","id":"Zwinger","th":"ซวิงเงอร์"}},
+    {"id":"w14879154","name":"Dresden Cathedral","wikidata":"Q666935","names":{"zh":"宫廷教堂","es":"Hofkirche","fr":"Cathédrale de la Sainte-Trinité de Dresde","ja":"カトリック宮廷教会","de":"Katholische Hofkirche","pt":"Catedral da Santíssima Trindade","it":"Cattedrale della Santissima Trinità","ko":"드레스덴 대성당","hi":"ड्रेसडेन कैथेड्रल","pl":"Katedra Świętej Trójcy w Dreźnie","ru":"Хофкирхе","he":"הופקירכה","fi":"Hofkirche","ar":"كاتدرائية درسدن","id":"Katedral Dresden"}},
+    {"id":"w33719917","name":"Yenidze","wikidata":"Q512953","names":{"zh":"耶尼则","es":"Yenidze","fr":"Yenidze","de":"Yenidze","it":"Yenidze","pl":"Yenidze","ru":"Йенидце","ar":"ينيدزا"}},
+    {"id":"w376265021","name":"Blue Wonder","wikidata":"Q567518","names":{"zh":"蓝色惊奇","fr":"Blaues Wunder","ja":"ブラウエス・ヴンダー橋","de":"Blaues Wunder","pt":"Blaues Wunder","it":"Loschwitzer Brücke","ko":"로슈비츠교","pl":"Blaues Wunder","ru":"Голубое чудо"}}
+  ],
+  "private": [
+    "w125936129",
+    "w155055815",
+    "w178035118",
+    "w224796935",
+    "w279476404",
+    "w28006130",
+    "w28062468",
+    "w29339985",
+    "w98695127"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "license": "Datenlizenz Deutschland Namensnennung 2.0",
+      "name": "GeoSN, dl-de/by-2-0, terrain model DGM1, edited by OpenCities",
+      "url": "https://www.geodaten.sachsen.de/digitale-hoehenmodelle-3994.html",
+      "used": "Ground heights"
+    },
+    {
+      "license": "Datenlizenz Deutschland Namensnennung 2.0",
+      "name": "GeoSN, dl-de/by-2-0, 3D building models LoD2, edited by OpenCities",
+      "url": "https://www.geodaten.sachsen.de/downloadbereich-digitale-3d-stadtmodelle-4875.html",
+      "used": "Heights of buildings, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "license": "Datenlizenz Deutschland Namensnennung 2.0",
+      "name": "GeoSN, dl-de/by-2-0, surface model DOM1, edited by OpenCities",
+      "url": "https://www.geodaten.sachsen.de/digitale-hoehenmodelle-3994.html",
+      "used": "Positions and heights of trees, heights of bridges, and corrections to the heights of buildings"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021 and 2026) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Gardens that the map doesn't have"
+    },
+    {
+      "license": "Datenlizenz Deutschland Namensnennung 2.0",
+      "name": "GeoSN, dl-de/by-2-0, orthophotos of May 2026, edited by OpenCities",
+      "url": "https://www.geodaten.sachsen.de/downloadbereich-quick-dop-5149.html",
+      "used": "Aerial photos"
+    }
+  ]
+}

@@ -115,6 +115,8 @@ async function visit(browser, site, place) {
     const cancel = cancelAnimationFrame.bind(window);
     window.requestAnimationFrame = (fn) => queue ? (queue.set(--next, fn), next) : request(raf ? fn : () => fn(clock));
     window.cancelAnimationFrame = (id) => id < 0 ? queue?.delete(id) : cancel(id);
+    // About a second after a page loads, Chrome cleans up after the empty one before it, and that would count as a freeze.
+    await new Promise((r) => setTimeout(r, 2000));
     const from = performance.now();
     const city = await new Promise((done, fail) => mountCity("#city", { place, base: "/places", trafficUrl: "/drive/traffic", onReady: done, onError: fail }));
     const opens = performance.now() - from;

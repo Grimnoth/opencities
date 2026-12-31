@@ -61,10 +61,12 @@ const link = (v, what) => {
   return CLOSED.test(u.hostname) ? `${what} can't be ${u.hostname}. Use the official website or an open source instead` : null;
 };
 const day = (v) => (DAY.test(v ?? "") && !Number.isNaN(Date.parse(v)) && Date.parse(v) <= Date.now() + 864e5 ? null : "needs a \"checked\" date such as 2026-12-23, not in the future");
+/** Which end of a season isn't a real day such as "03-22". */
+const noDay = (s) => ["from", "to"].filter((k) => !/^\d\d-\d\d$/.test(s?.[k] ?? "") || Number.isNaN(Date.parse(`2024-${s[k]}`)) || new Date(`2024-${s[k]}`).getUTCDate() !== Number(s[k].slice(3)));
 /** What is wrong with the days a place's cherry trees flower. */
 export const checkBlossoms = (b) => [
   ...(b?.tree === undefined || ["cherry", "jacaranda"].includes(b.tree) ? [] : ['"blossoms" needs a "tree" that flowers on the map: "cherry" or "jacaranda"']),
-  ...["from", "to"].filter((k) => !/^\d\d-\d\d$/.test(b?.[k] ?? "") || Number.isNaN(Date.parse(`2024-${b[k]}`)) || new Date(`2024-${b[k]}`).getUTCDate() !== Number(b[k].slice(3))).map((k) => `"blossoms" needs "${k}", a day such as "03-22"`),
+  ...noDay(b).map((k) => `"blossoms" needs "${k}", a day such as "03-22"`),
   ...[link(b?.source, "the source of \"blossoms\""), day(b?.checked) && `"blossoms" ${day(b?.checked)}`].filter(Boolean),
 ];
 const ROCKS = ["granite", "domes", "tuff", "beds", "karst"];
@@ -157,7 +159,7 @@ export function checkBusiness(b, file, { center, reach, outlines }) {
   return bad;
 }
 
-const BRIDGE = ["id", "name", "by", "type", "facts", "deck", "width", "color", "towerColor", "legs", "legThickness", "towerWidth", "crossbars", "braced", "cables", "lowest", "ropes", "gathered", "clear", "stays", "backStays", "meet", "attach", "cableThickness", "arch", "mast", "towers", "ends", "shapeSources", "notes"];
+const BRIDGE = ["id", "name", "by", "type", "facts", "deck", "rails", "width", "color", "towerColor", "legs", "legThickness", "towerWidth", "crossbars", "braced", "cables", "lowest", "ropes", "gathered", "clear", "stays", "backStays", "meet", "attach", "cableThickness", "arch", "mast", "towers", "ends", "shapeSources", "notes"];
 export function checkBridge(b, file) {
   const bad = [], say = (m) => m && bad.push(m), size = (v, most) => typeof v === "number" && v > 0 && v <= most;
   if (!NAME.test(b.id ?? "") || file !== `${b.id}.json`) say("\"id\" must be simple, such as brooklyn-bridge, and match the file name");
@@ -168,6 +170,7 @@ export function checkBridge(b, file) {
   if (b.type === "arch" && !(size(a?.top, 400) && size(a.thick, 100) && size(a.endThick, 150) && size(a.apart, 100) && a.foot >= 0 && a.top > b.deck && a.top - a.thick > a.foot && a.foot + a.endThick < a.top && (a.panels === undefined || (Number.isInteger(a.panels) && a.panels >= 4 && a.panels <= 60)))) say("needs \"arch\", with its \"top\", \"foot\", \"thick\", \"endThick\" and \"apart\" in meters");
   if (b.type !== "arch" && a !== undefined) say("\"arch\" is only for bridges of that type");
   if (!size(b.deck, 200)) say("needs \"deck\", the road's height over the water in meters");
+  if (b.rails !== undefined && b.rails !== "road" && b.rails !== "below" && !(size(b.rails, 200) && b.rails <= b.deck + 2)) say("\"rails\" says how the tracks on the bridge lie: \"road\", \"below\", or their height over the water");
   if (!size(b.width, 100)) say("needs \"width\" in meters");
   if (b.legs !== undefined && !(Number.isInteger(b.legs) && (b.legs === 0 || b.legs >= 2) && b.legs <= 6)) say("\"legs\" must be from 2 to 6, or 0 when buildings/ draws the towers");
   if (b.stays !== undefined && !(Number.isInteger(b.stays) && b.stays >= 2 && b.stays <= 40)) say("\"stays\" must be from 2 to 40");
@@ -401,7 +404,7 @@ const SPOTS = ["camp", "icefall"];
 export const checkNamed = (named) => (Array.isArray(named) ? named : [{}]).filter((n) => !/^n\d+$/.test(n.id ?? "") || !SPOTS.includes(n.kind) || !text(n.name, 60)).map((n) => `"named" ${n.id ?? ""} needs an OpenStreetMap node as "id", a "name", and a "kind": ${SPOTS.join(" or ")}`);
 const LANDMARK = ["id", "name", "names", "also", "wikidata", "shape", "facing"], BLOCK = ["ends", "width", "low", "high"];
 /** The blocks that make a landmark clickable when the map has no building for it, such as a bridge. */
-const checkBlocks = (shape) => (Array.isArray(shape) && shape.length > 0 && shape.length <= 20 && shape.every((b) => b && Object.keys(b).every((k) => BLOCK.includes(k)) && Array.isArray(b.ends) && b.ends.length === 2 && b.ends.every(spot) && String(b.ends[0]) !== String(b.ends[1]) && b.width > 0 && b.width <= 300 && b.low >= -20 && b.high > b.low && b.high <= 900) ? null : "needs a \"shape\" of 1 to 20 blocks, each with two \"ends\", a \"width\", and \"low\" and \"high\" in meters above the map's zero");
+const checkBlocks = (shape) => (Array.isArray(shape) && shape.length > 0 && shape.length <= 20 && shape.every((b) => b && Object.keys(b).every((k) => BLOCK.includes(k)) && Array.isArray(b.ends) && b.ends.length === 2 && b.ends.every(spot) && String(b.ends[0]) !== String(b.ends[1]) && b.width > 0 && b.width <= 300 && b.low >= -20 && b.high > b.low && b.high - b.low <= 900 && b.high <= 9000) ? null : "needs a \"shape\" of 1 to 20 blocks, each with two \"ends\", a \"width\", and \"low\" and \"high\" in meters above the map's zero");
 /** Neighborhoods where every house keeps its own outline, though the rest of a crowded map is joined into blocks. */
 export function checkOwnHouses(spots) {
   const right = Array.isArray(spots) && spots.length && spots.every((s) => Array.isArray(s?.at) && s.at.length === 2 && s.at.every(Number.isFinite) && Math.abs(s.at[0]) <= 90 && Math.abs(s.at[1]) <= 180 && s.reach > 0 && s.reach <= 3000);
@@ -443,6 +446,14 @@ export function checkLandmarks(landmarks, known) {
   });
   return bad;
 }
+/** Landmarks whose `shape` lies wholly under the ground, so that nobody can click them or see their pin. Its heights count from the map's zero, and are easily given from the street instead. */
+export function checkBuried(shapes, center, hills) {
+  const ground = groundOf(hills), { to } = project(center), spots = ({ ends: [a, b] }) => [0.1, 0.3, 0.5, 0.7, 0.9].map((t) => to({ lat: a[0] + (b[0] - a[0]) * t, lon: a[1] + (b[1] - a[1]) * t }));
+  return shapes.flatMap((l) => {
+    const over = l.shape.flatMap((b) => spots(b).map(([x, y]) => { const up = ground(x / 2, -y / 2); return { up, clear: b.high - up }; })), best = over.reduce((a, b) => (b.clear > a.clear ? b : a));
+    return best.clear < 0 ? [`landmark ${l.name} (${l.id}) is ${Math.ceil(-best.clear)} m under the ground, so nobody can click it. "low" and "high" count from the map's zero, and the street there is ${best.up.toFixed(1)} m above it. Add that to both`] : [];
+  });
+}
 /** `sights.json` holds the pages of a park's peaks, waterfalls and other named spots. */
 export function checkSights({ license, read, sights }) {
   if (license !== "ODbL" || !DAY.test(read ?? "") || !sights || Object.values(sights).some((s) => s.story)) return ["must be made with npm run sights"];
@@ -480,7 +491,7 @@ export function checkWild({ hills, beyond, falls, reach }) {
   return bad;
 }
 
-/** The most a visitor downloads to open a place. */
+/** What a visitor should download at most to open a place. A goal: over it, the check warns and still passes. */
 const DOWNLOAD = 10 * MB;
 /** How much of a file a visitor downloads. Data travels compressed, a phone gets the small photos instead of the full ones, and preview pictures aren't part of the map. */
 export const downloadOf = (name, bytes) => (/-small\.webp$|^preview\./.test(name) ? 0 : /\.webp$/.test(name) ? bytes.length : gzipSync(bytes).length);
@@ -893,12 +904,13 @@ export function checkPits(pits, { center, reach }) {
 }
 
 const STRINGS = ["warm", "gold", "white", "blue", "red", "green", "purple", "ice", "candy", "holly", "multi"];
-/** `christmas.json` holds the lights that someone hung by hand for snowy nights. The rest of the city is lit without it knowing which home has which. */
+/** `christmas.json` holds the lights that someone hung by hand for the nights around Christmas. The rest of the city is lit without it knowing which home has which. */
 export function checkChristmas(plan, { center, reach }) {
   const bad = [], { to } = project(center), here = (p) => spot(p?.slice(0, 2)) && to({ lat: p[0], lon: p[1] }).every((v) => Math.abs(v) / 2 < reach * 1.05);
   if (!text(plan.by, 40)) bad.push("needs \"by\", the GitHub username of whoever made it");
   if (!plan.sources?.length || !plan.sources.every((s) => /^https:\/\//.test(s))) bad.push("needs \"sources\", the pages its lights came from");
   if (!text(plan.notes, 2000)) bad.push("needs \"notes\" that say what is made up");
+  for (const k of noDay(plan)) bad.push(`needs "${k}", the ${k === "from" ? "first" : "last"} day the lights are on, such as "11-20"`);
   if (plan.center && !(here(plan.center.at) && plan.center.within > 0 && plan.center.within <= 2000)) bad.push("center needs a spot on this map, and \"within\" up to 2,000 meters");
   (plan.trees ?? []).forEach((t, i) => { if (!(here(t.at) && t.high >= 2 && t.high <= 60 && STRINGS.includes(t.kind))) bad.push(`tree ${i + 1} needs its spot, a height from 2 to 60 meters and a kind of light`); });
   (plan.strings ?? []).forEach((s, i) => { if (!(s.line?.length > 1 && s.line.every((p) => here(p) && Number.isFinite(p[2]) && p[2] >= 0 && p[2] < 150) && STRINGS.includes(s.kind) && (s.every === undefined || (s.every >= 0.1 && s.every <= 5)))) bad.push(`string ${i + 1} is missing something, or isn't on this map`); });
@@ -981,7 +993,7 @@ export function checkInterior(x, file, known, { use, homes = [] } = {}) {
 /** Credits under other terms, and what was learned while building the place. */
 const NOTES = /^(SOURCES|LESSONS)\.md$/;
 export function checkPlace(folder) {
-  const bad = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
+  const bad = [], over = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
   for (const f of readdirSync(folder)) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === "interiors" || f === ".DS_Store") continue;
@@ -991,9 +1003,9 @@ export function checkPlace(folder) {
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
     else if (LATER.test(f)) { const { size: big } = statSync(join(folder, f)); if (big > 6 * MB) say("size", `${f} is ${(big / MB).toFixed(1)} MB, over its 6 MB limit`); }
   }
-  try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], edits: 0 }; }
+  try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], over, edits: 0 }; }
   try { size = downloadOfPlace(folder); } catch (e) { say("sites.json", e.message); }
-  if (size > DOWNLOAD) say("size", `opening this place downloads ${(size / MB).toFixed(1)} MB, over the ${DOWNLOAD / MB} MB limit`);
+  if (size > DOWNLOAD) over.push(`size: opening this place downloads ${(size / MB).toFixed(1)} MB, over the goal of ${DOWNLOAD / MB} MB. It can go in as it is, and anyone can make it lighter later`);
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);
   if (place.id !== relative("places", folder).replaceAll("\\", "/") && !folder.endsWith(place.id)) say("place.json", "\"id\" must match its folder");
@@ -1043,6 +1055,7 @@ export function checkPlace(folder) {
   try { sights = Object.keys(read("sights.json").sights); } catch { /* a city has none */ }
   const known = new Set([...(scene.buildings ?? []).map((b) => b[0]), ...(scene.parts ?? []).map((p) => p[9]), ...(scene.models ?? []).flatMap((m) => [m.id, ...(m.houses ?? []).map((h) => h[0])]), ...shaped, ...sights, ...shapes.map((l) => l.id)].filter(Boolean));
   for (const m of checkLandmarks(place.landmarks, known)) say("place.json", m);
+  for (const m of checkBuried(shapes, place.center, scene.hills)) say("place.json", m);
   const names = existsSync(join(folder, "facts.json")) ? read("facts.json") : {};
   if (place.ownHouses !== undefined) for (const m of checkOwnHouses(place.ownHouses)) say("place.json", m);
   if (place.private !== undefined) {
@@ -1079,7 +1092,7 @@ export function checkPlace(folder) {
       } catch (e) { say(`${kind}/${f}`, `can't be read: ${e.message}`); }
     }
   }
-  return { bad, edits };
+  return { bad, over, edits };
 }
 
 /** The stricter checks for the files a pull request changes in one place, and what is worth a look. */
@@ -1105,9 +1118,9 @@ export function checkChanges(folder, base, files, author) {
 export function sizeLine({ download, shapes }, old, limits) {
   const part = (what, now, was, most) => {
     const by = old ? now - was : 0, how = !old ? "" : Math.abs(by) < 0.05 ? ", as before" : `, ${Math.abs(by).toFixed(1)} MB ${by > 0 ? "more" : "less"} than before`;
-    return `${what} ${now.toFixed(1)} MB${how} (at most ${most})`;
+    return `${what} ${now.toFixed(1)} MB${how} (${most})`;
   };
-  return `${part("To open it, a visitor downloads", download, old?.download, limits.download)}. ${part("Its shapes take", shapes, old?.shapes, limits.shapes)} of graphics memory.`;
+  return `${part("To open it, a visitor downloads", download, old?.download, `goal: at most ${limits.download}`)}. ${part("Its shapes take", shapes, old?.shapes, `at most ${limits.shapes}`)} of graphics memory.`;
 }
 
 /** On GitHub, each line also shows on the pull request. */
@@ -1117,10 +1130,10 @@ const note = (kind, m) => { if (process.env.GITHUB_ACTIONS) console.log(`::${kin
 export async function checkOne(folder, { base, files, touched }) {
   const { MOST, weightOfPlace } = await import("./weight.mjs"), limits = { download: DOWNLOAD / MB, shapes: MOST / 1e6 }, said = [], say = (kind, m) => said.push([kind, m]);
   let size;
-  const { bad, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };
+  const { bad, over, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };
   if (!bad.length) {
     const shapes = weightOfPlace(folder) / 1e6;
-    if (shapes > limits.shapes) bad.push(`size: its shapes take ${Math.round(shapes)} MB of graphics memory, over the ${limits.shapes} MB limit. Draw fewer buildings, or simplify the heaviest. See "Speed" in BUILDING.md`);
+    if (shapes > limits.shapes) bad.push(`size: its shapes take ${Math.round(shapes)} MB of graphics memory, over the ${limits.shapes} MB limit, and a phone's browser can reload the page then. Draw fewer buildings, or simplify the heaviest. See "Speed" in BUILDING.md`);
     // Only on a pull request, and for a place that it changes itself, so a check of every place stays as quick as it was.
     const download = (at) => downloadOfPlace(at) / MB;
     if (touched) try { size = sizeLine({ download: download(folder), shapes }, asBefore(base, folder, (was) => ({ download: download(was), shapes: weightOfPlace(was) / 1e6 })), limits); } catch (e) { size = `How much larger it got can't be said: ${e.message.split("\n")[0]}`; }
@@ -1128,7 +1141,7 @@ export async function checkOne(folder, { base, files, touched }) {
   bad.push(...newer);
   say(null, `${bad.length ? "✗" : "✓"} ${folder}${edits ? ` (${edits} contributed)` : ""}`);
   for (const m of bad) { say(null, `    ${m}`); say("error", `${folder}: ${m}`); }
-  for (const m of look) { say(null, `    ! ${m}`); say("warning", `${folder}: ${m}`); }
+  for (const m of [...over, ...look]) { say(null, `    ! ${m}`); say("warning", `${folder}: ${m}`); }
   if (size) { say(null, `    ${size}`); say("notice", `${folder}: ${size}`); }
   if (ideas.length) say(null, `    An idea for later, never required: give ${ideas.join(", ")} a shape of their own`);
   return { said, ok: !bad.length };
