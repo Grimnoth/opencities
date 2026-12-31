@@ -80,17 +80,22 @@ visudo -cqf "$rule"
 install -m 0440 -o root -g wheel "$rule" /etc/sudoers.d/opencities-speed
 rm "$rule"
 
+# The sign-in is in a keychain that is only open in the account's own session. `UserName` starts a program outside of it, and `asuser` inside.
+# An administrator opens the log that way, so it isn't in a folder that the account can change.
 timer() { # The argument for fetch.mjs or nothing, whether it starts at once, and the seconds between two starts
   cat > "$PLIST" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
   <key>Label</key><string>$LABEL</string>
-  <key>UserName</key><string>$AGENT</string>
-  <key>ProgramArguments</key><array><string>$NODE</string><string>$BOX/fetch/mini/fetch.mjs</string>${1:+<string>$1</string>}</array>
-  <key>EnvironmentVariables</key><dict><key>HOME</key><string>$AGENT_HOME</string><key>PATH</key><string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string></dict>
-  <key>StandardOutPath</key><string>$BOX/state/log.txt</string>
-  <key>StandardErrorPath</key><string>$BOX/state/log.txt</string>
+  <key>ProgramArguments</key><array>
+    <string>/bin/launchctl</string><string>asuser</string><string>$(id -u "$AGENT")</string>
+    <string>/usr/bin/sudo</string><string>-H</string><string>-u</string><string>$AGENT</string>
+    <string>/usr/bin/env</string><string>PATH=/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    <string>$NODE</string><string>$BOX/fetch/mini/fetch.mjs</string>${1:+<string>$1</string>}
+  </array>
+  <key>StandardOutPath</key><string>$BOX/log.txt</string>
+  <key>StandardErrorPath</key><string>$BOX/log.txt</string>
   <key>RunAtLoad</key><$2/>
   <key>StartInterval</key><integer>$3</integer>
 </dict></plist>
@@ -102,11 +107,11 @@ chmod 0644 "$PLIST"
 launchctl bootstrap system "$PLIST"
 for _ in $(seq 60); do
   sleep 2
-  grep -q "lock and quiet check" "$BOX/state/log.txt" 2>/dev/null && break
+  grep -q "lock and quiet check" "$BOX/log.txt" 2>/dev/null && break
 done
 launchctl bootout "system/$LABEL" 2>/dev/null || true
-cat "$BOX/state/log.txt" 2>/dev/null || true
-if grep -q FAIL "$BOX/state/log.txt" || ! grep -q "ok   the other tests' lock and quiet check" "$BOX/state/log.txt"; then
+cat "$BOX/log.txt" 2>/dev/null || true
+if grep -q FAIL "$BOX/log.txt" || ! grep -q "ok   the other tests' lock and quiet check" "$BOX/log.txt"; then
   rm "$PLIST"
   echo; echo "Something above failed, so the timer stays off. Nothing will run by itself."
   exit 1
@@ -114,5 +119,6 @@ fi
 
 echo "5. The timer"
 timer "" false 600
+for _ in $(seq 20); do launchctl print "system/$LABEL" >/dev/null 2>&1 || break; sleep 0.5; done # It refuses a second one until the first is gone
 launchctl bootstrap system "$PLIST"
-echo; echo "Done. It looks every ten minutes. Its log is $BOX/state/log.txt, and remove.sh takes everything away again."
+echo; echo "Done. It looks every ten minutes. Its log is $BOX/log.txt, and remove.sh takes everything away again."

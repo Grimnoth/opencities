@@ -61,10 +61,12 @@ const link = (v, what) => {
   return CLOSED.test(u.hostname) ? `${what} can't be ${u.hostname}. Use the official website or an open source instead` : null;
 };
 const day = (v) => (DAY.test(v ?? "") && !Number.isNaN(Date.parse(v)) && Date.parse(v) <= Date.now() + 864e5 ? null : "needs a \"checked\" date such as 2026-12-23, not in the future");
+/** Which end of a season isn't a real day such as "03-22". */
+const noDay = (s) => ["from", "to"].filter((k) => !/^\d\d-\d\d$/.test(s?.[k] ?? "") || Number.isNaN(Date.parse(`2024-${s[k]}`)) || new Date(`2024-${s[k]}`).getUTCDate() !== Number(s[k].slice(3)));
 /** What is wrong with the days a place's cherry trees flower. */
 export const checkBlossoms = (b) => [
   ...(b?.tree === undefined || ["cherry", "jacaranda"].includes(b.tree) ? [] : ['"blossoms" needs a "tree" that flowers on the map: "cherry" or "jacaranda"']),
-  ...["from", "to"].filter((k) => !/^\d\d-\d\d$/.test(b?.[k] ?? "") || Number.isNaN(Date.parse(`2024-${b[k]}`)) || new Date(`2024-${b[k]}`).getUTCDate() !== Number(b[k].slice(3))).map((k) => `"blossoms" needs "${k}", a day such as "03-22"`),
+  ...noDay(b).map((k) => `"blossoms" needs "${k}", a day such as "03-22"`),
   ...[link(b?.source, "the source of \"blossoms\""), day(b?.checked) && `"blossoms" ${day(b?.checked)}`].filter(Boolean),
 ];
 const ROCKS = ["granite", "domes", "tuff", "beds", "karst"];
@@ -902,12 +904,13 @@ export function checkPits(pits, { center, reach }) {
 }
 
 const STRINGS = ["warm", "gold", "white", "blue", "red", "green", "purple", "ice", "candy", "holly", "multi"];
-/** `christmas.json` holds the lights that someone hung by hand for snowy nights. The rest of the city is lit without it knowing which home has which. */
+/** `christmas.json` holds the lights that someone hung by hand for the nights around Christmas. The rest of the city is lit without it knowing which home has which. */
 export function checkChristmas(plan, { center, reach }) {
   const bad = [], { to } = project(center), here = (p) => spot(p?.slice(0, 2)) && to({ lat: p[0], lon: p[1] }).every((v) => Math.abs(v) / 2 < reach * 1.05);
   if (!text(plan.by, 40)) bad.push("needs \"by\", the GitHub username of whoever made it");
   if (!plan.sources?.length || !plan.sources.every((s) => /^https:\/\//.test(s))) bad.push("needs \"sources\", the pages its lights came from");
   if (!text(plan.notes, 2000)) bad.push("needs \"notes\" that say what is made up");
+  for (const k of noDay(plan)) bad.push(`needs "${k}", the ${k === "from" ? "first" : "last"} day the lights are on, such as "11-20"`);
   if (plan.center && !(here(plan.center.at) && plan.center.within > 0 && plan.center.within <= 2000)) bad.push("center needs a spot on this map, and \"within\" up to 2,000 meters");
   (plan.trees ?? []).forEach((t, i) => { if (!(here(t.at) && t.high >= 2 && t.high <= 60 && STRINGS.includes(t.kind))) bad.push(`tree ${i + 1} needs its spot, a height from 2 to 60 meters and a kind of light`); });
   (plan.strings ?? []).forEach((s, i) => { if (!(s.line?.length > 1 && s.line.every((p) => here(p) && Number.isFinite(p[2]) && p[2] >= 0 && p[2] < 150) && STRINGS.includes(s.kind) && (s.every === undefined || (s.every >= 0.1 && s.every <= 5)))) bad.push(`string ${i + 1} is missing something, or isn't on this map`); });
