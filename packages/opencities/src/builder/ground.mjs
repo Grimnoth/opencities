@@ -339,6 +339,12 @@ export const PHOTOS = {
   cz: PRAGUE_PHOTO,
   // Only around Wedel, near Hamburg.
   wedel: HOLSTEIN_PHOTO,
+  // Only around Squamish, for the forests, the granite and the green water of Howe Sound. August 12, 2025 had no clouds.
+  squamish: {
+    country: "ca", area: [49.6, -123.32, 49.83, -122.97], snowy: true,
+    at: satellite(["S2C_MSIL2A_20250812T190931_R056_T10UDA_20250813T002416", "S2C_MSIL2A_20250812T190931_R056_T10UEA_20250813T002416"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // Only around Freiberg so far. Saxony shares its photos for the whole state.
   sachsen: SACHSEN_PHOTO,
   // Only around Everest. A pixel is 10 m, which is enough for mountains and far too coarse for a city. March 18, 2022 had no clouds, short shadows and little fresh snow.

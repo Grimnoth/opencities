@@ -72,7 +72,21 @@ test("a flight is as narrow as the space it has, and none is drawn through a hou
   const cut = stretchesOf(f, hill(0.5), (x) => (x > 5 && x < 7 ? 0 : 9), none);
   assert.equal(cut.length, 2);
 });
-test("stairs on flat ground are only paving", () => assert.equal(stretchesOf(flight([[0, 0], [12, 0]]), () => 0, everywhere, none)[0].up, 0));
+test("stairs with nothing to climb are left out, and three real steps stay", () => {
+  const drawn = (points, ground) => stretchesOf(flight(points), ground, everywhere, none);
+  assert.deepEqual(drawn([[0, 0], [12, 0]], () => 0), [], "on flat ground");
+  assert.deepEqual(drawn([[0, 0], [19, 0]], hill(0.02)), [], "a long one no steeper than a path");
+  assert.equal(drawn([[0, 0], [1.5, 0]], hill(0.33))[0].up, 1, "three steps");
+  assert.equal(drawn([[0, 0], [19, 0]], hill(0.05))[0].up, 1);
+});
+test("level stairs stay between two flights that climb, and a landing beside one", () => {
+  const p = (a, b) => stairsFrom([row("w1", [a, b])], place).flights[0][2], ground = (x) => Math.min(x, 6) * 0.4 + Math.max(0, x - 16) * 0.4;
+  const list = (kind, slope) => { const all = flightsOf({ flights: [["w1", "steps", p([0, 0], [6, 0])], ["w2", kind, p([6, 0], [16, 0])], ["w3", "steps", p([16, 0], [22, 0])]] }, spot); return all.map((f) => stretchesOf(f, slope, everywhere, none).length > 0); };
+  assert.deepEqual(list("steps", ground), [true, true, true]);
+  assert.deepEqual(list("steps", (x) => Math.min(x, 6) * 0.4), [true, false, false]);
+  assert.deepEqual(list("landing", (x) => Math.min(x, 6) * 0.4), [true, true, false]);
+  assert.deepEqual(list("landing", () => 0), [false, false, false]);
+});
 test("the city draws what is near, leaves a landmark's own floor alone, and cleans up", () => {
   const scene = new THREE.Scene(), world = { ground: hill(0.5), near: () => [], decksBy: () => [], push: () => false }, file = { flights: [[...["w1", "steps"], stairsFrom([row("w1", [[0, 0], [12, 0]])], place).flights[0][2]]] };
   const make = (laid) => { const s = stairsOf(scene, { near: () => [], away: () => 99 }, world, {}, file, spot, false, [{ name: "Tiles", flights: ["w1"], colors: ["#112233", "#445566"] }], laid); for (let i = 0; i < 5; i++) s.follow(0, 0); return s; };

@@ -1,5 +1,5 @@
-// Three Dallas landmarks: Reunion Tower, Dallas City Hall and Fountain Place. All drawn in code.
-// Their outlines, slopes and heights are measured from the 2018 USGS laser scan (3D Elevation Program). Window rows, small parts and colors are estimated.
+// Four Dallas landmarks: Reunion Tower, Dallas City Hall, Fountain Place and the Texas School Book Depository. All drawn in code.
+// Their outlines, slopes and heights are measured from the 2018 USGS laser scan (3D Elevation Program). Window rows, small parts and colors are estimated, from openly licensed photos where there are any.
 // Run with: node site/scripts/art/dallas.mjs places/us/dallas [name ...]
 // Or save one as a file: node site/scripts/art/dallas.mjs --save reunion-tower out.glb
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -8,26 +8,10 @@ import { join } from "node:path";
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
 import { project } from "../../../packages/opencities/src/builder/geo.mjs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
-import { cross, dot, glb, round, shape, sub, unit } from "./tools.mjs";
+import { onPlan, side, STROKES } from "./dallas-plan.mjs";
+import { cross, dot, glb, round, sub, unit } from "./tools.mjs";
 
 const { PI, cos, sin, hypot, sqrt, tan, abs } = Math, rad = (d) => (d * PI) / 180;
-
-/** Solids in a plan turned `turn` degrees counterclockwise from east. Heights are meters above the sea, and `zero` is the ground at the model's spot. */
-function onPlan(turn, zero) {
-  const g = shape(), c = cos(rad(turn)), s = sin(rad(turn)), p = (u, v, h) => [u * c - v * s, h - zero, -(u * s + v * c)];
-  const fan = (mat, list) => { for (let i = 1; i + 1 < list.length; i++) g.tri(mat, list[0], list[i], list[i + 1]); };
-  return {
-    g, p, fan,
-    /** A profile of [v, height] corners, counterclockwise and without dents, drawn out from u0 to u1. */
-    run(mat, profile, u0, u1) {
-      profile.forEach((a, i) => { const b = profile[(i + 1) % profile.length]; g.quad(mat, p(u0, ...a), p(u0, ...b), p(u1, ...b), p(u1, ...a)); });
-      fan(mat, profile.map((q) => p(u1, ...q))); fan(mat, profile.map((q) => p(u0, ...q)).reverse());
-    },
-    /** Upright walls around a counterclockwise plan, up to a height that can change from corner to corner. */
-    walls(mat, plan, base, top) { plan.forEach((a, i) => { const b = plan[(i + 1) % plan.length]; g.quad(mat, p(...a, base), p(...b, base), p(...b, top(...b)), p(...a, top(...a))); }); },
-    block(mat, u0, u1, v0, v1, h0, h1) { this.run(mat, [[v0, h0], [v1, h0], [v1, h1], [v0, h1]], u0, u1); },
-  };
-}
 
 const CONCRETE = "concrete #c8b397", SHADE = "concrete #a8957c", DARK = "metal #3b3a37", TINT = "glass #4b4a44";
 
@@ -142,10 +126,133 @@ function reunionTower(zero) {
   return g;
 }
 
+const BRICK = "brick #a9613f", STONE = "stone #c4beb0", GREEN = "paint #435a52", GLASS = "glass #3d4a50", TAN = "paint #cda582";
+
+/** A brick warehouse of seven floors. Its south and east sides are alike, the west side is nearly plain, and a tower with elevators stands behind it. */
+function bookDepository(zero) {
+  const b = onPlan(14.5, zero), { g } = b, G = 130.9, L = 31.2, H = L / 2, BAY = 4.33, TOWER = [-3, 2.8, 2.5, 24.5], IN = -0.35, DEEP = -0.62;
+  const sides = { south: (x, h, d) => b.p(x - H, -H - d, G + h), east: (x, h, d) => b.p(H + d, x - H, G + h), north: (x, h, d) => b.p(H - x, H + d, G + h), west: (x, h, d) => b.p(-H - d, H - x, G + h) };
+  const floors = [[6, 7.6, 7.95], [9.25, 10.8, 11.1], [12.35, 13.9, 14.2], [15.45, 17, 17.3]];
+  /** The lines that run around the whole building: the stone course over the street floor, the toothed course, the stone cornice, the top bands. */
+  const courses = (s) => {
+    s.block(STONE, -0.12, L + 0.12, 5.62, 5.76, -0.4, 0.14); s.block(STONE, -0.25, L + 0.25, 5.76, 5.95, -0.4, 0.27);
+    s.flat(BRICK, 0, L, 21.65, 22, 0);
+    for (let i = 0; i < 94; i++) { const x = 0.05 + ((L - 0.3) * i) / 93; s.block(BRICK, x, x + 0.2, 21.65, 22, 0, 0.13); }
+    s.block(BRICK, -0.15, L + 0.15, 22, 22.35, -0.4, 0.15); s.block(STONE, -0.26, L + 0.26, 22.35, 22.5, -0.4, 0.26); s.block(STONE, -0.4, L + 0.4, 22.5, 22.7, -0.4, 0.4);
+    s.block(BRICK, -0.03, L + 0.03, 25.75, 26.2, -0.4, 0.03); s.block(BRICK, -0.16, L + 0.16, 26.2, 26.35, -0.4, 0.16);
+    s.flat(TAN, 0, L, 26.35, 27.7, 0); s.block(BRICK, -0.08, L + 0.08, 27.7, 28.1, -0.45, 0.08);
+  };
+  const foot = (s, x0, x1, d) => { s.block("concrete #a1967f", x0, x1, -3, 1.15, -0.6, d); s.block("concrete #bcb29d", x0, x1, 1.15, 1.36, -0.6, d + 0.04); };
+  /** A window between two piers, with its stone sill. */
+  const window = (s, x, half, [low, spring, top], x0, x1, h0, h1, d, deep, look) => { const hole = s.arch(x, half, low, spring, top); s.pierced(BRICK, x0, x1, h0, h1, d, hole, deep); s.sash(hole, deep, spring, look); if (!look?.bare) s.block(STONE, x - half - 0.13, x + half + 0.13, low - 0.17, low, deep, d + 0.1); };
+  const middle = (k) => H + BAY * (k - 3), PIER = 0.57, OPEN = BAY / 2 - PIER;
+  for (const name of ["south", "east"]) {
+    const s = side(g, sides[name]), south = name === "south", door = south ? 5 : -1, corner = south ? 6 : 0;
+    courses(s);
+    for (let k = 0; k < 7; k++) {
+      const x = middle(k), x0 = x - OPEN, x1 = x + OPEN;
+      // The street floor, with a row of small brick brackets over each window.
+      if (k !== door) {
+        const tall = k === corner;
+        window(s, x, 1.2, [tall ? 1.36 : 1.95, 4.2, 4.5], x0, x1, 1.36, 4.85, IN, DEEP, tall ? { bare: true, bars: 1, rows: 1 } : { bars: 1, rows: 2 });
+        for (let i = 0; i < 9; i++) { const at = x0 + 0.1 + ((OPEN * 2 - 0.36) * i) / 8; s.block(BRICK, at, at + 0.16, 4.85, 5.1, IN, IN + 0.2); }
+        s.flat(BRICK, x0, x1, 4.85, 5.1, IN); s.block(BRICK, x0, x1, 5.1, 5.3, IN, IN + 0.24); foot(s, x0, x1, -0.2);
+      }
+      floors.forEach((f, i) => window(s, x, 1.2, f, x0, x1, i ? f[0] - 0.6 : 5.9, i < 3 ? floors[i + 1][0] - 0.6 : 17.9, IN, DEEP));
+      if (k > 0 && k < 6) {
+        // Round arches in three steps, resting on stone blocks.
+        s.flat(BRICK, x0, x1, 17.9, 18.52, IN);
+        const steps = [[1.85, 0, -0.2], [1.6, -0.2, -0.4], [1.32, -0.4, DEEP]], ring = (r) => s.arch(x, r, 18.52, 19.15, 19.15 + r, 24);
+        steps.forEach(([r, d, deep], i) => { const wide = i ? steps[i - 1][0] : BAY / 2; if (i) s.ring(BRICK, ring(r), ring(wide), d, deep); else s.pierced(BRICK, x - wide, x + wide, 18.52, 21.65, d, ring(r), deep); });
+        s.ring(BRICK, ring(2), ring(2.14), 0.07, 0, 0);
+        s.sash(ring(1.32), DEEP, null, { rows: 4 }); s.block(STONE, x - 1.45, x + 1.45, 18.35, 18.52, DEEP, IN + 0.1);
+      } else {
+        window(s, x, 1.2, [18.52, 20.4, 20.4], x0, x1, 17.9, 20.5, IN, DEEP);
+        for (let i = 0; i < 6; i++) s.block(BRICK, x0, x1, 20.5 + i * 0.145, 20.5 + (i + 1) * 0.145, IN, IN + 0.058 * (i + 1));
+        s.flat(BRICK, x0, x1, 21.37, 21.65, 0);
+      }
+      // The top floor: two narrow windows between pairs of slim pilasters, under a stepped brick panel.
+      for (const w of [-1, 1]) window(s, x + w * 0.75, 0.47, [22.7, 25, 25.12], w < 0 ? x - BAY / 2 : x, w < 0 ? x : x + BAY / 2, 22.7, 25.3, IN, DEEP, { bare: true, post: 0, bars: 1, rows: 2, frame: 0.07 });
+      for (let i = 0; i < 3; i++) s.block(BRICK, x - BAY / 2, x + BAY / 2, 25.3 + i * 0.15, 25.45 + i * 0.15, IN - 0.05, IN + 0.11 * (i + 1));
+    }
+    for (let k = 0; k <= 7; k++) {
+      // The piers climb from the street to the arches. The two at the corners are wider and go on to the cornice.
+      const end = k === 0 || k === 7, x0 = k === 0 ? 0 : middle(k) - BAY / 2 - PIER, x1 = k === 7 ? L : k === 0 ? middle(0) - OPEN : x0 + PIER * 2, x = (x0 + x1) / 2;
+      const beside = k === door || k === door + 1;
+      foot(s, x0, x1, 0.05); s.block(BRICK, x0, x1, 1.36, end ? 21.65 : 18.2, IN, 0);
+      if (!end) { s.block(BRICK, x0 - 0.06, x1 + 0.06, 17.5, 17.6, IN, 0.06); s.block(STONE, x0 - 0.1, x1 + 0.1, 18.2, 18.36, IN, 0.12); s.block(STONE, x0 - 0.2, x1 + 0.2, 18.36, 18.62, IN, 0.22); }
+      // Beside a corner window the wall between the pier and the first arch is flush with the pier.
+      if (k === 1) s.block(BRICK, x0, middle(1) - BAY / 2, 18.52, 21.65, DEEP, 0); if (k === 6) s.block(BRICK, middle(5) + BAY / 2, x1, 18.52, 21.65, DEEP, 0);
+      if (!beside || !south) s.block(BRICK, x0 - 0.04, x1 + 0.04, 5.15, 5.25, IN, 0.05);
+      const axis = end ? (k ? L - 0.55 : 0.55) : x, pair = end ? [axis - 0.3, axis + 0.3] : [axis - 0.27, axis + 0.27];
+      s.flat(BRICK, end && k === 0 ? 0 : axis - 0.5, end && k ? L : axis + 0.5, 22.7, 25.75, IN + 0.06);
+      for (const at of pair) { s.block(BRICK, at - 0.2, at + 0.2, 22.7, 25.3, IN, 0); s.block(BRICK, at - 0.24, at + 0.24, 22.7, 22.95, IN, 0.04); s.block("stone #a9805b", at - 0.27, at + 0.27, 25.3, 25.42, IN, 0.08); s.block("stone #a9805b", at - 0.24, at + 0.24, 25.42, 25.75, IN, 0.05); }
+    }
+    s.flat(BRICK, 0, middle(0) - BAY / 2, 22.7, 25.75, IN); s.flat(BRICK, middle(6) + BAY / 2, L, 22.7, 25.75, IN);
+    s.block(BRICK, 0, L, 5.3, 5.62, -0.4, 0);
+    for (const x of [2.28, 12.5, 26]) s.vent(x, 27.03, 0);
+    if (south) porch(s, middle(5), OPEN);
+  }
+  westSide(side(g, sides.west));
+  // The north side stays plain, because no open photo shows it. Only its tower appears in one.
+  const north = side(g, sides.north);
+  courses(north); foot(north, 0, L, 0.05); north.flat(BRICK, 0, L, 1.36, 21.65, 0); north.flat(BRICK, 0, L, 22.7, 25.75, 0);
+  const [T0, T1, LINK, FAR] = TOWER, block = (mat, u0, u1, v0, v1, h0, h1) => b.block(mat, u0, u1, v0, v1, G + h0, G + h1);
+  block("glass #48565a", T0 + 0.3, T1 - 0.3, H, H + LINK, -3, 26.6); block("metal #5d625f", T0 + 0.2, T1 - 0.2, H, H + LINK, 26.6, 26.8);
+  for (let i = 0; i < 8; i++) block("metal #5d625f", T0 + 0.2, T1 - 0.2, H, H + LINK, 2.7 + i * 3.12, 3 + i * 3.12);
+  block(BRICK, T0, T1, H + LINK, FAR, -3, 28); block("concrete #bcb29d", T0 - 0.05, T1 + 0.05, H + LINK, FAR + 0.05, 28, 28.2);
+  // The roof lies below its edge, with two skylights and a few pipes.
+  const e = H - 0.45, ring = [[-e, -e], [e, -e], [e, e], [-e, e]];
+  b.fan("concrete #988a77", ring.map((q) => b.p(...q, G + 27.05)));
+  ring.forEach((p, i) => { const q = ring[(i + 1) % 4]; g.quad("concrete #b9a68c", b.p(...q, G + 27), b.p(...p, G + 27), b.p(...p, G + 28.1), b.p(...q, G + 28.1)); });
+  for (const v of [13.2, 11.2]) block("glass #8fa3ab", -13.6, -11, v - 0.5, v + 0.5, 27, 27.7);
+  block("metal #7a6f63", -10.4, -10.1, 10, 10.3, 27, 29.1); block("metal #8d8a83", 1, 1.9, 12.6, 13.5, 27, 28.2); block("metal #a49a8a", 9.8, 11, 3, 4, 27, 27.6);
+  return g;
+  /** The stone porch with its double posts, its name and its steps. */
+  function porch(s, x, half) {
+    const wide = 2.9, out = 0.75, dark = "paint #1f2523";
+    // The way in: brick sides and a dark door at the back.
+    s.block(BRICK, x - half, x - 1.35, 1.36, 4.4, -2.4, IN); s.block(BRICK, x + 1.35, x + half, 1.36, 4.4, -2.4, IN); s.flat(dark, x - 1.4, x + 1.4, 1.36, 4.4, -2.4); s.sash(s.arch(x, 1.2, 1.36, 3.9, 3.9), -2.38, 3.9, { bars: 1, rows: 1 });
+    s.block("concrete #a1967f", x - 1.4, x + 1.4, 1.2, 1.36, -2.4, 0.1); s.block(BRICK, x - half, x + half, 4.2, 5.62, -2.4, IN);
+    for (const w of [-1, 1]) {
+      const post = (a, c, m, h0, h1, d) => s.block(m, Math.min(x + w * a, x + w * c), Math.max(x + w * a, x + w * c), h0, h1, -0.4, d);
+      post(1.35, wide, "concrete #a1967f", -3, 1.2, out + 0.1); post(1.3, wide + 0.05, STONE, 1.2, 1.4, out + 0.15);
+      for (const [a, c] of [[1.42, 2.02], [2.16, 2.78]]) { post(a, c, STONE, 1.4, 4.02, out - 0.05); post(a - 0.06, c + 0.06, STONE, 1.4, 1.62, out); post(a - 0.06, c + 0.06, STONE, 4.02, 4.2, out); }
+      post(1.36, 2.8, "stone #b3ad9f", 1.4, 4.2, 0.05);
+      // Black handrails follow the steps up.
+      const r = x + w * 1.25; s.line(dark, [r, 1, out + 1.6], [r, 2.3, -0.1], 0.06); s.line(dark, [r, 0.55, out + 1.6], [r, 1.85, -0.1], 0.04); for (const t of [0, 0.5, 1]) s.line(dark, [r, 1.3 * t, out + 1.6 - 2.45 * t], [r, 1 + 1.3 * t, out + 1.6 - 2.45 * t], 0.05);
+    }
+    s.block(STONE, x - wide, x + wide, 4.2, 4.45, -0.4, out); s.block(STONE, x - wide + 0.05, x + wide - 0.05, 4.45, 5.4, -0.4, out - 0.05); s.block(STONE, x - wide - 0.1, x + wide + 0.1, 5.4, 5.55, -0.4, out + 0.1); s.block(STONE, x - wide - 0.18, x + wide + 0.18, 5.55, 5.72, -0.4, out + 0.18);
+    for (let i = 0; i < 7; i++) s.block("concrete #a79d8a", x - 1.35, x + 1.35, -0.6, 1.36 - (i * 1.36) / 7, 0.1 + i * 0.3 - 0.3, 0.1 + i * 0.3);
+    for (const [words, h, size] of [["DALLAS COUNTY", 5, 0.27], ["ADMINISTRATION BUILDING", 4.6, 0.27]]) {
+      const w = size * 0.5, step = w * 1.45; let at = x - ((words.length - 1) * step + w) / 2;
+      for (const c of words) { if (c !== " ") for (const q of STROKES[c].split(" ")) { const [a, y, z, k] = [...q].map(Number); s.line("stone #57524a", [at + (a * w) / 2, h + (y * size) / 4, out - 0.04], [at + (z * w) / 2, h + (k * size) / 4, out - 0.04], 0.05); } at += step; }
+    }
+  }
+  /** Three columns of windows in shallow panels, and two pale drainpipes. */
+  function westSide(s) {
+    courses(s); foot(s, 0, L, 0.05); s.block(BRICK, 0, L, 5.3, 5.62, -0.4, 0);
+    const cols = [6.65, 15.2, 24.05], P = -0.12; let from = 0;
+    for (const [k, x] of cols.entries()) {
+      const x0 = x - 1.55, x1 = x + 1.55;
+      s.flat(BRICK, from, x0, 1.36, 21.65, 0); s.flat(BRICK, from, x0, 22.7, 25.75, 0); from = x1;
+      if (k === 1) { window(s, x, 1.05, [1.95, 4.2, 4.5], x0, x1, 1.36, 5.3, 0, -0.35, { bars: 1, rows: 2 }); } else s.flat(BRICK, x0, x1, 1.36, 5.3, 0);
+      for (const [a, w] of [[x0, 1], [x1, -1]]) s.block(BRICK, a - 0.001 * w, a, 5.9, 21.3, P, 0);
+      [...floors, [18.52, 20.1, 20.4]].forEach((f, i) => window(s, x, 1.05, f, x0, x1, i ? f[0] - 0.6 : 5.9, i < 4 ? [...floors, [18.52]][i + 1][0] - 0.6 : 21.3, P, -0.4));
+      s.block(BRICK, x0, x1, 21.3, 21.65, P, 0);
+      window(s, x, 0.95, [22.7, 25, 25.2], x0, x1, 22.7, 25.75, 0, -0.35, { bare: true, bars: 1, rows: 2 });
+      for (const a of [x - 1.35, x + 1.35]) { s.block(BRICK, a - 0.18, a + 0.18, 22.7, 25.3, 0, 0.14); s.block("stone #a9805b", a - 0.24, a + 0.24, 25.3, 25.75, 0, 0.2); }
+    }
+    s.flat(BRICK, from, L, 1.36, 21.65, 0); s.flat(BRICK, from, L, 22.7, 25.75, 0);
+    for (const x of [8.65, 21.75]) { for (const [h0, h1, d] of [[0.5, 21.9, 0.12], [21.9, 22.9, 0.5], [22.9, 26.6, 0.24]]) s.line("paint #dcc6ae", [x, h0, d], [x, h1, d], 0.18); s.block("paint #dcc6ae", x - 0.2, x + 0.2, 26.5, 26.85, 0, 0.35); }
+  }
+}
+
 const MODELS = {
   "reunion-tower": { name: "Reunion Tower", building: "w1428779225", at: [32.775344, -96.808944], draw: reunionTower, notes: "The ball, its round floors and roofs are measured from the 2018 USGS laser scan. The scan shows only the tops, so the shafts stand where OpenStreetMap has them, and the floors' undersides, the struts' thickness and all colors are estimated. The ball has 256 lights here, and 259 as published." },
   "dallas-city-hall": { name: "Dallas City Hall", building: "w27129838", at: [32.77626, -96.79695], draw: cityHall, notes: "The outline, the roofs and the three stair towers are measured from the 2018 USGS laser scan. The front leans by the published 34 degrees. The window rows, the balcony and the colors are estimated from an openly licensed photo, and the back is simplified." },
   "fountain-place": { name: "Fountain Place", building: "w73213058", at: [32.78479, -96.802529], draw: fountainPlace, notes: "Every slope and edge is measured from the 2018 USGS laser scan. The open foot with its two corners follows OpenStreetMap, and the lobby and the colors are estimated." },
+  "texas-school-book-depository": { name: "Texas School Book Depository", building: "w727595366", replaces: ["w727595367"], at: [32.779746, -96.808413], draw: bookDepository, notes: "The outline, the heights of the roof and its edge, and the elevator tower are measured from the 2018 USGS laser scan, which puts the building about 4 meters southeast of its outline on the map. Floors, windows, arches, piers and colors on the south, east and west sides are measured or estimated from openly licensed photos. No such photo shows the north side, so it is left plain. Photo that shows them: https://commons.wikimedia.org/wiki/File:Dallas_July_2015_09_(Texas_School_Book_Depository).jpg (Michael Barera, CC BY-SA 4.0)." },
 };
 
 /** A model and its spot, standing on the ground of the finished map. */
@@ -165,9 +272,9 @@ else if (folder) {
   const out = mkdtempSync(join(tmpdir(), "dallas-"));
   try {
     for (const id of names.length ? names : Object.keys(MODELS)) {
-      const { name, building, at, shape: g, notes } = drawn(id, groundOf(folder)), file = join(out, `${id}.glb`);
+      const { name, building, replaces, at, shape: g, notes } = drawn(id, groundOf(folder)), file = join(out, `${id}.glb`);
       writeFileSync(file, glb(g));
-      await addLandmark(folder, file, { id, name, building, at, by: "ttaegel", source: "https://www.usgs.gov/3d-elevation-program", license: "ODbL-1.0", credit: "US Geological Survey 3D Elevation Program", notes: `Drawn in code by site/scripts/art/dallas.mjs. ${notes}` }, console.log);
+      await addLandmark(folder, file, { id, name, building, replaces, at, by: "ttaegel", source: "https://www.usgs.gov/3d-elevation-program", license: "ODbL-1.0", credit: "US Geological Survey 3D Elevation Program", notes: `Drawn in code by site/scripts/art/dallas.mjs. ${notes}` }, console.log);
     }
   } finally { rmSync(out, { recursive: true }); }
 }

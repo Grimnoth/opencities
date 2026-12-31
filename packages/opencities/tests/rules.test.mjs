@@ -20,15 +20,16 @@ test("a protected area that isn't a national park becomes a park only when a mai
   assert.equal(kindOf({ extratags: { boundary: "national_park" } }, false, false), "park");
 });
 
-test("the size rule", () => {
+test("every city, town and village belongs on the map, however small", () => {
   assert.ok(qualifies({ name: "A", kind: "city", population: 5000 }).ok);
-  assert.ok(!qualifies({ name: "A", kind: "city", population: 4999 }).ok);
-  assert.ok(qualifies({ name: "A", kind: "city", population: 900, colleges: 1 }).ok);
-  assert.ok(!qualifies({ name: "A", kind: "city" }).ok);
+  assert.ok(qualifies({ name: "A", kind: "city", population: 40 }).ok);
+  assert.ok(qualifies({ name: "A", kind: "city" }).ok);
   assert.ok(qualifies({ name: "A", kind: "park" }).ok);
   assert.ok(!qualifies({ name: "A", kind: "other", population: 1e6 }).ok);
   assert.equal(reachOf({ kind: "city", population: 3e6 }), 6000);
   assert.equal(reachOf({ kind: "city", population: 5000 }), 1500);
+  assert.equal(reachOf({ kind: "city", population: 40 }), 1500);
+  assert.equal(reachOf({ kind: "city" }), 1500);
   assert.equal(slug("São Paulo"), "sao-paulo");
 });
 

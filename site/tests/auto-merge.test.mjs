@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -189,15 +189,9 @@ test("they also clear a place's own test, by its whole name", () => {
   assert.ok(ok([map("fr/albi"), own("albi")]), "a new place");
   assert.equal(ok([map("us/krakow"), own("krakow")]), false, "a new place never takes the test of one on main");
 });
-test("a test with a place's name tests that place's own file, or is on the list of those that don't", () => {
-  const root = new URL("../../", import.meta.url), tests = new URL("packages/opencities/tests/", root), dirs = (path) => readdirSync(new URL(path, root), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-  const ids = dirs("places/").flatMap((c) => dirs(`places/${c}/`).map((n) => `${c}/${n}`)).filter((id) => existsSync(new URL(`places/${id}/place.json`, root)));
-  const whose = (f) => ids.find((id) => [id.slice(3), id.replace("/", "-")].includes(f.slice(0, -9)) && onlyPlaces([`places/${id}/place.json`, `packages/opencities/tests/${f}`], ids));
-  const found = readdirSync(tests).filter((f) => f.endsWith(".test.mjs")).map((f) => [f, whose(f)]).filter(([, id]) => id);
-  assert.ok(found.length > 30);
-  const odd = found.filter(([f, id]) => !readFileSync(new URL(f, tests), "utf8").includes(`/builder/cities/${id.replace("/", "-")}.mjs"`)).map(([f]) => f);
-  assert.deepEqual(odd, [], "These test other code. Name each after what it tests, or add its name to NOT_ITS_OWN in site/scripts/clearing.mjs");
-  for (const name of NOT_ITS_OWN) assert.ok(!found.some(([f]) => f === `${name}.test.mjs`), name);
+test("a test on the list of those that test other code never counts as a place's own", () => {
+  for (const name of NOT_ITS_OWN) for (const id of [`xx/${name}`, name.replace("-", "/")]) assert.equal(onlyPlaces([`places/${id}/place.json`, `packages/opencities/tests/${name}.test.mjs`], [id]), false, `${name} for ${id}`);
+  assert.ok(onlyPlaces(["places/xx/lyon/place.json", "packages/opencities/tests/lyon.test.mjs"], ["xx/lyon"]), "one that isn't on it counts");
 });
 test("a train reads the places from the main that it goes onto, and counts a mark on a place with its own scripts", async () => {
   const at = mkdtempSync(join(tmpdir(), "places-")), git = (...a) => execFileSync("git", a, { cwd: at, encoding: "utf8" }).trim();

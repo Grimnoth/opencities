@@ -1,0 +1,126 @@
+{
+  "id": "np/inaruwa",
+  "name": "Inaruwa",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "इनरुवा नगरपालिका",
+      "region": "कोशी प्रदेश"
+    },
+    "ne": {
+      "name": "इनरुवा नगरपालिका",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.59993,
+    87.16806
+  ],
+  "reach": 3100,
+  "elevation": 88.6,
+  "population": 28454,
+  "populationSource": "https://www.wikidata.org/wiki/Q2465447",
+  "qualifies": "Inaruwa has about 28,454 people.",
+  "osm": "relation/12380012",
+  "wikidata": "Q2465447",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11154,
+    "drawn": 11154,
+    "recorded": 0,
+    "floors": 6,
+    "guessed": 11148,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 9118,
+    "mappedTrees": 8
+  },
+  "relief": 14,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.59993,
+      87.16806
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w516448398",
+      "name": "survey office inaruwa"
+    },
+    {
+      "id": "n4574630392",
+      "name": "Ramjanki Mandir",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.60548,
+              87.13953
+            ],
+            [
+              26.60562,
+              87.13953
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "w515930850",
+      "name": "Inaruwa Municipal Office"
+    },
+    {
+      "id": "w955570757",
+      "name": "Nitesh Bengali Hotel"
+    },
+    {
+      "id": "n3261546865",
+      "name": "Inaruwa Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.6006,
+              87.15084
+            ],
+            [
+              26.60074,
+              87.15084
+            ]
+          ],
+          "width": 20,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    }
+  ]
+}

@@ -32,7 +32,7 @@ const HELP = `OpenCities: build our cities in 3D, together.
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
       --most 40000                        Draw up to this many buildings, for a dense city (at most 44200)
       --photo-year 2021                   Use an older aerial photo (France only)
-      --approved "issue link"             Skip the size rule once a maintainer has agreed
+      --approved "issue link"             Add something else than a city, a town, a village or a major park, once a maintainer has agreed
   opencities measure places/us/portland  Measure its heights, ground and trees with a public laser scan (US and Turku)
       --extract city.osm.pbf              Read its roads from a downloaded map file instead of asking the free service
   opencities houses places/us/portland   Add the houses that a finished map left out, joined into blocks ("new" already does this)
@@ -104,7 +104,7 @@ const say = (...m) => console.log(...m);
 async function create(query) {
   const { fameOf, FURTHEST, lookUp, namesOf, qualifies, reachOf, slug, spot } = await import("../src/builder/places.mjs");
   const { styleFor } = await import("../src/builder/starting-style.mjs");
-  const { buildScene, collegesIn, halfOf, hidePrivate, includeCompleted, leaveOut, mostFor, parksIn, readMap } = await import("../src/builder/scene.mjs");
+  const { buildScene, halfOf, hidePrivate, includeCompleted, leaveOut, mostFor, parksIn, readMap } = await import("../src/builder/scene.mjs");
   const { beyondFor, endsAtBorder, hillsFor, photoKey, photosAt, photosFor, stepFor } = await import("../src/builder/ground.mjs");
   const { elevationOf } = await import("../src/builder/elevation.mjs");
   const { islandsOf, tallSpots, wideWater } = await import("../src/builder/bare.mjs");
@@ -133,10 +133,8 @@ async function create(query) {
   const spots = { ...old?.photoSpots };
   for (const k of ["near", "mid"]) if (values[k]) spots[k] = await spot(values[k]);
   const looked = Object.keys(spots).length ? [...Object.values(spots), ...[old?.view?.at, old?.walk?.at].filter(Boolean)] : [];
-  let rule = qualifies(place);
-  // A small town may still be a college town, which only the map can say.
-  const maybe = place.kind === "city" && !rule.ok;
-  if (!rule.ok && !maybe && !values.approved) throw new Error(rule.why);
+  const rule = qualifies(place);
+  if (!rule.ok && !values.approved) throw new Error(rule.why);
   say(`${place.name}, ${place.country}. Reading the map, which can take a few minutes for a big city...`);
   const near = halfOf(reach), dLat = near / 111320, dLon = dLat / Math.cos((center[0] * Math.PI) / 180);
   const box = [center[0] - dLat, center[1] - dLon, center[0] + dLat, center[1] + dLon], own = await cityTrees(center, box, false, say).catch((e) => (say(`The city's list of trees couldn't be read: ${e.message}`), null));
@@ -145,8 +143,6 @@ async function create(query) {
   if (old?.completed?.length) includeCompleted(map, old.completed.map((c) => c.id));
   // Towers the map draws before they are finished, listed by hand in place.json.
   if (old?.unfinished) leaveOut(map, old.unfinished.map((u) => u.id));
-  if (maybe) rule = qualifies({ ...place, colleges: collegesIn(map.ground) });
-  if (!rule.ok && !values.approved) throw new Error(rule.why);
   say(rule.ok ? rule.why : `Approved in ${values.approved}.`);
 
   mkdirSync(folder, { recursive: true });

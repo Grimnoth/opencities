@@ -17,8 +17,8 @@ export function mergersOf(page) {
   return people;
 }
 const PLACE = /^places\/([a-z]{2}\/[a-z0-9-]+)\/./, BUILDER = /^packages\/opencities\/src\/builder\/cities\/([a-z]{2})-([a-z0-9-]+)\.mjs$/, ART = /^site\/scripts\/art\/([a-z0-9-]+)\.(?:mjs|json|py)$/, DATA = /^packages\/opencities\/src\/builder\/cities\/data\/([a-z]{2})-([a-z0-9-]+)\.json$/, TEST = /^packages\/opencities\/tests\/([a-z0-9-]+)\.test\.mjs$/;
-/** Tests that carry a place's name but test code outside its own file for the builder, some of it shared. So they never count as the place's own. auto-merge.test.mjs keeps this list complete. */
-export const NOT_ITS_OWN = new Set("addis-ababa belfast berlin bordeaux brussels budapest buenos-aires ca-fernie calabasas cape-town cologne copenhagen dublin florence frankfurt giza hong-kong jerusalem kigali kyoto mar-del-plata melbourne munich phuket prague taipei trivandrum turku".split(" "));
+/** Tests that carry a place's name but test code outside its own file for the builder, some of it shared. So they never count as the place's own. The list needn't be complete: a missing one only lets a city reviewer clear that test along with its place, and every train still runs all tests. So a new place never stops a train over it. */
+export const NOT_ITS_OWN = new Set("addis-ababa belfast berlin bordeaux brussels budapest buenos-aires ca-fernie calabasas cape-town cologne copenhagen dublin florence frankfurt giza hong-kong jerusalem kigali kyoto mar-del-plata melbourne munich phuket prague taipei tr-ankara trivandrum turku".split(" "));
 /** Whether these `files` belong only to places: what is in their folders, and for a place that they change there, its own file for the builder, that file's data, its own test, and the drawing scripts that start with its name.
  *  `places` are all places on main, such as "us/boston". The name of a drawing script has no country and can begin like another place's, so it has to fit exactly one place, and a new place never takes one that fits a place on main. Without that list no script counts, and files that aren't all known never do.
  *  @param {string[] | null | undefined} files @param {string[]} [places] */
