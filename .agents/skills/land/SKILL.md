@@ -53,6 +53,8 @@ If the person may not merge it, stop and say so plainly: "You can't land #31, be
 
 ## 2. Is it cleared?
 
+Never add a routine `hold` for a draft, checks, review or speed. Keep unfinished work in draft. An exceptional stop needs a [public reason, owner and release condition](../../../docs/decision-cards.md#on-hold). A Go never releases a hold. Confirm the condition and take back any earlier train approval before a separately authorized release, then check the commit again.
+
 Write down the newest commit of the pull request. Everything below must be true for **that commit**.
 
 1. **Kind.** Use "Three kinds of pull request". When in doubt, take the slower kind. If it merges by itself, leave it alone and say so.

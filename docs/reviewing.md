@@ -324,7 +324,7 @@ William decided this on December 27, 2026: single buildings, and small features 
 - Nothing in it links to a closed map or site, has a phone number or an email address, or says that it is a private home
 - No reviewer has commented on it, and it has at most 100 comments, so that the job can read them all
 
-**Everything else waits for a person:** new places, detailed 3D models, a place's map and facts, and all code, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). To hold one back, comment on it or add the label `hold`.
+**Everything else waits for a person:** new places, detailed 3D models, a place's map and facts, and all code, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). Keep unfinished work in draft until its evidence is ready. Don't add `hold` for drafts, CI, review or speed. Reserve it for an exceptional stop with a [public reason, owner and release condition](decision-cards.md#on-hold). Take back any earlier train approval before releasing it.
 
 **Afterwards:**
 

@@ -9,6 +9,8 @@ You take the person's finished work to an open pull request on `william-wei-zhu/
 
 **Never push to `main`, and never merge.** If a maintainer asks you to merge, use the `land` skill.
 
+Keep unfinished work in draft until its evidence is ready. Don't add `hold` for drafts, CI, review or speed measurements. Only use it for a deliberate exception, and post the public reason, owner and release condition in the [hold format](../../../docs/decision-cards.md#on-hold).
+
 ## 1. See what you have
 
 1. Run `git status` and look at the whole difference from the newest `main` of `william-wei-zhu/opencities`. Leave out scratch files, secrets and anything that isn't part of this work.
