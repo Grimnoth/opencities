@@ -72,7 +72,7 @@ await place.model({
   }
   for (const [s, u, v] of lines.filter((l) => l.length > 6).flat()) {
     const at = (a, b) => to.put(...ways.at(a, b), UP + 0.03), slant = Math.hypot(1, v - u) * LINE, [p, q, r, t] = [at(s, u - slant), at(s, u + slant), at(s + step, v + slant), at(s + step, v - slant)];
-    to.near.tri("paint #dfdfda", p, r, q); to.near.tri("paint #dfdfda", p, t, r);
+    to.near.tri("paint #dfdfda", p, q, r); to.near.tri("paint #dfdfda", p, r, t);
   }
 });
 function rim({ near, put }, ring, edge) { ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 3)), at = (k, h) => put(p[0] + ((q[0] - p[0]) * k) / n, p[1] + ((q[1] - p[1]) * k) / n, h); for (let k = 0; k < n; k++) { const [a, b, c, d] = [at(k, UP), at(k + 1, UP), at(k + 1, -0.05), at(k, -0.05)]; near.tri(edge, a, c, b); near.tri(edge, a, d, c); } }); }

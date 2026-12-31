@@ -2,6 +2,7 @@ import * as THREE from "three";
 import type { Ground } from "./hills.ts";
 import { railFragment, railVertex, trainFragment, trainVertex, wireFragment, wireVertex } from "./rail-shaders.ts";
 import { footingOf, platformOf } from "./footing.ts";
+import type { Lifts } from "./gondolas.ts";
 import type { Mover } from "./explore/carry.ts";
 import { type Crossing, gatesOf } from "./gates.ts";
 import { timeline, type Way } from "./timetable.ts";
@@ -11,8 +12,8 @@ import { drawViaducts, type Viaduct } from "./viaducts.ts";
 export type Coach = { long: number; paint: [string, string, string, string]; low?: string; doors?: string; front?: string; nose?: number; look?: "loco" | "wagon" };
 /** The railways of a place, in `rails.json`. Lines are [east, north, up] for each point, in decimeters from the place's center and its zero height, each written as the change from the point before. */
 export type Rails = {
-  /** OpenStreetMap way and [east, north, station flag] in meters. */
-  gondolas?: { id: number; points: [number, number, 0 | 1][] }[];
+  /** Aerial lifts: the OpenStreetMap way, and its supports as [east, north, 1 for a station] in meters. A fourth number is how high the rope is over the ground there. A station with one is inside a building that the map has, and gets no hall of its own. On a `shuttle`, so many cabins on each rope go back and forth. On the others, cabins go around, `group` of them in a row. `holds` is how many people fit in a cabin, and `speed` is in meters a second. */
+  gondolas?: { id: number; points: [east: number, north: number, station: 0 | 1, up?: number][]; shuttle?: number; group?: number; holds?: number; speed?: number; paint?: string }[];
   /** The command that made the file, which may write it again. One that a script of its own made has none. */
   made?: string;
   /** Seconds after which the timetable repeats. */
@@ -34,6 +35,13 @@ export type Rails = {
   /** A train on a route, and when it sets out. */
   trips: [route: number, train: string, start: number][];
 };
+/** What a place has without tracks of its own. */
+const NONE: Rails = { period: 600, cars: {}, trains: {}, tracks: [], platforms: [], routes: [], trips: [] };
+/** Puts the aerial lifts of `lifts.json` beside the tracks. Either can be missing, and `lifts.json` wins where both have a line, as in Santiago. */
+export function withLifts(rails: Rails | null, file: Lifts | null, [lat, lon]: [lat: number, lon: number]): Rails {
+  const own = new Set(file?.lifts.map((l) => l.id)), wide = 111320 * Math.cos((lat * Math.PI) / 180);
+  return { ...(rails ?? NONE), gondolas: [...(rails?.gondolas ?? []).filter((l) => !own.has(l.id)), ...(file?.lifts ?? []).map((l) => ({ ...l, points: l.points.map(([a, o, station, up]): [number, number, 0 | 1, number?] => [(o - lon) * wide, (a - lat) * 111320, station, up]) }))] };
+}
 type Skin = { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> };
 export type Point = { x: number; y: number; z: number };
 
@@ -287,7 +295,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     return out.set(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, a.z + (b.z - a.z) * t);
   };
   const fore = new THREE.Vector3(), aft = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), z = new THREE.Vector3(), x = new THREE.Vector3(), y = new THREE.Vector3(), matrix = new THREE.Matrix4(), none = new THREE.Matrix4().makeScale(0, 0, 0);
-  const lifts = data.gondolas?.length ? (await import("./gondolas.ts")).gondolas(data.gondolas, ground, skin.uniforms.uNight) : null;
+  const lifts = data.gondolas?.length ? (await import("./gondolas.ts")).gondolas(data.gondolas, ground, skin) : null;
   if (lifts) { group.add(lifts.group); disposable.push(lifts); }
   let clock = 0, crossings: Crossing[] = [];
   /** The stretch of each way that trains take up now, with the 90 m in front of them, in meters along its line. */

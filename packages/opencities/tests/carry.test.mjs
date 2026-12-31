@@ -9,10 +9,10 @@ import { roadsOf } from "../src/engine/explore/roads.ts";
 
 const near = (a, b, by = 0.01) => assert.ok(Math.abs(a - b) < by, `${a} isn't ${b}`);
 const paint = ["#ffffff", "#2b8fd0", "#1f4f9e", "#c9ced2"];
-const rails = (more = {}) => buildRails({
+const rails = (more = {}, ground = () => 0) => buildRails({
   period: 120, cars: { end: { long: 20, paint, nose: 2 } }, trains: { short: { cars: ["end", "-end"], speed: 20 } },
   tracks: [], platforms: [], routes: [{ name: "a", line: [0, 0, 0, 10000, 0, 100], long: 1000, speed: 20, stops: [], hidden: [[500, 700]] }], trips: [[0, "short", 0]], ...more,
-}, () => 0, { defines: {}, uniforms: {} }, async () => {});
+}, ground, { defines: {}, uniforms: {} }, async () => {});
 /** Drops someone at a spot and lets them land, as the walk does. */
 const land = (atop, p, movers) => { atop.look(p, movers); p.y = atop.floor(p.x, p.y, p.z, 0); atop.stand(p, false); };
 
@@ -87,14 +87,16 @@ test("people stand on every kind of vehicle, and its sides still stop them", () 
   }
 });
 
-test("someone on the cabin of an aerial lift stays on the same one", async () => {
-  const made = await rails({ gondolas: [{ id: 1, points: [[0, 0, 1], [400, 0, 0], [800, 0, 1]] }] }), atop = carryOf();
-  made.clock(3);
-  const cabin = made.movers.filter((m) => m.long < 2 && m.x > 200 && m.x < 300)[0], p = { x: cabin.x, y: cabin.y + 5, z: cabin.z };
-  land(atop, p, made.movers);
-  assert.ok(atop.riding);
-  // One gap between cabins is about 85 m, which takes 17 seconds.
-  for (let i = 0; i < 500; i++) { made.update(0.05); atop.look(p, made.movers); atop.along(p, 0.05); assert.ok(atop.riding, `lost after ${i} steps`); }
-  near(p.x, cabin.x); near(p.y, cabin.y - 1.43);
-  made.dispose();
+test("someone on the cabin of an aerial lift stays on the same one, also up a cliff and back", async () => {
+  const slope = (x) => Math.max(0, Math.min(1, x / 330)) * 220;
+  for (const [lift, ground, seconds] of [[{ points: [[0, 0, 1], [400, 0, 0], [800, 0, 1]] }, () => 0, 400], [{ points: [[-20, 0, 1], [350, 0, 1]] }, slope, 200], [{ points: [[-20, 0, 1], [350, 0, 1]], shuttle: 6, holds: 6 }, slope, 200], [{ points: [[-20, 0, 1], [350, 0, 1]], shuttle: 1, holds: 60 }, slope, 200]]) {
+    const made = await rails({ gondolas: [{ id: 1, ...lift }] }, ground), atop = carryOf();
+    made.clock(3);
+    const cabin = made.movers.filter((m) => m.long < 4 && m.y > -100).at(-1), roof = cabin.top(0, 0), p = { x: cabin.x, y: cabin.y + 5, z: cabin.z };
+    land(atop, p, made.movers);
+    assert.ok(atop.riding);
+    for (let i = 0; i < seconds * 20; i++) { made.update(0.05); atop.look(p, made.movers); atop.along(p, 0.05); assert.ok(atop.riding, `lost after ${i} steps`); }
+    near(p.x, cabin.x); near(p.y, cabin.y + roof);
+    made.dispose();
+  }
 });

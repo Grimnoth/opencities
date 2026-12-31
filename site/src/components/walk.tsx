@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { isGear, isRide, type Landmark, type PaintName, PAINTS, type View, type Way, WAYS } from "opencities/engine";
 import { type CityView, type Options, neighborsOf, type Region, regions, type ShopCard, type Shown } from "opencities/engine";
 import { fullName, type Listed } from "@/lib/brand";
+import { KINDS } from "@/lib/kind";
 import { type Key, localeOf, unitsOf } from "@/lib/language";
 import { track } from "@/lib/analytics";
 import { type Close, goLive, type Invited, inviteLink, leaveRoom, LIVE, type Live, type Person, rememberLive, type Rides, roomNow, wantsLive } from "@/lib/live";
@@ -97,7 +98,7 @@ export const WalkButton = ({ id, place, onClick }: { id: string; place: string; 
 /** What someone rides, kept for the next city. */
 export type Ridden = { way: Way; coat: PaintName };
 /** Goes to another city from the map on the screen, with the ride and everybody on it. `go` says whether they got there, and `stay` calls it off. */
-export type Voyage = { ready: () => boolean; go: (id: string) => Promise<boolean>; stay: () => void };
+export type Voyage = { ready: () => boolean; go: (id: string) => Promise<boolean>; /** To a spot on another map. */ to: (at: [lat: number, lon: number]) => Promise<boolean>; stay: () => void };
 
 /** Choosing a person and an outfit, then walking around the city as them. */
 export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen, dress, onCross, city, ready, step, reading, guided, stop, headset, vrSlot, barSlot, onAir, onWorn, onJump, onClose, onStep, onSwap, arrive, again, intoVr, mingles, ridden, voyage, paused, full: filled, onFull, snowy }: { /** The weather is set to snow. */ snowy: boolean; /** The camera circles them to take a picture, so the page puts everything else away. */ onPhoto: (on: boolean) => void; /** A shop someone searched for, whose page opens when they get there. */ found: ShopCard | null; /** What they rode in the last city. */ ridden: RefObject<Ridden | null>; /** How the page takes them to another city. */ voyage: RefObject<Voyage | null>; /** The list of cities or the globe covers the city. */ paused: boolean; /** Whether the city fills the screen, and how to end that. */ full: boolean; onFull: () => void; /** They pressed the headset button on the map: no avatar to choose, and VR as soon as the city is ready. */ intoVr: boolean; /** They were roaming already, and go on in another city as they are. */ again: boolean; /** Whether they are in Public, for the next city. */ mingles: RefObject<boolean | null>; /** Someone opened an invitation, and starts where it leads, right away. */ arrive?: Invited | null; /** Which of the first hints is showing, so the usual one stays away. */ guided?: Step | null; /** Someone jumped. */ onJump?: () => void; /** Whether a headset can show the city, and the keys of the pretend one. */ headset: { ready: boolean; keys: string | null }; /** Where the view and VR buttons go among the small buttons. */ vrSlot: HTMLElement | null; /** The end of the row over the map. */ barSlot: HTMLElement | null; /** Whether someone wears a headset. */ onWorn: (on: boolean) => void; /** The tour starts here, right away, with the avatar someone had last. */ stop?: Landmark | null; /** Goes back to choose another avatar. */ onSwap: () => void; /** Whether someone is in the air: hovering, flying or high up. */ onAir: (up: boolean) => void; places: Listed[]; /** The map someone is in now. */ area: string; /** What the maps are stacked in, and the one on the screen. */ box: RefObject<HTMLDivElement | null>; layer: RefObject<{ node: HTMLElement; remove: () => void } | null>; listen: (node: HTMLElement) => Partial<Options>; dress: (view: CityView) => void; onCross: (to: Region, shown: Shown) => void; city: RefObject<CityView | null>; ready: boolean; step: "pick" | "walk"; /** A building is chosen, so Escape closes it first. */ reading: boolean; onClose: () => void; onStep: (to: "walk" | null) => void }) {
@@ -324,6 +325,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
     voyage.current = {
       ready: () => next.current !== null && vrNow.current !== "on",
       go: async (id) => { setCar((c) => (c === "failed" ? "idle" : c)); const to = areas.find((a) => a.id === id); return to ? Boolean(await leave(to.center, id)) : false; },
+      to: async (at) => Boolean(await leave(at)),
       stay: () => { trip.current++; setGoing(false); next.current?.stay(); },
     };
   });
@@ -666,7 +668,6 @@ function Move({ name, hint, icon, on, spot, off, onPress, onRelease }: { name: s
   );
 }
 
-export const KINDS = ["restaurant", "cafe", "fast_food", "clothes", "convenience", "hairdresser", "bar", "beauty", "pub", "bank", "supermarket", "pharmacy", "bakery"];
 /** What the map records about a shop. Google Maps opens only when someone follows the link. */
 export function Shop({ shop, over = false, onClose }: { shop: ShopCard; /** Over the map view, which is low on a phone: the card stays short, so the shop shows below it. */ over?: boolean; onClose: () => void }) {
   const { t } = useText(), open = useOpen(), { week, now } = shop;

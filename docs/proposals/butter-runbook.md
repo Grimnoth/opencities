@@ -160,7 +160,7 @@ EnvironmentFile=/etc/oc-$envfile.env
 Environment=HTTPS_PROXY=http://127.0.0.1:3129
 ExecStartPre=+/usr/bin/nft list table inet oc_timing
 ExecStart=/usr/bin/python3 -I /opt/oc/site/scripts/$script.py
-TimeoutStartSec=130min
+TimeoutStartSec=260min
 MemoryMax=5G
 MemorySwapMax=0
 TasksMax=512
@@ -205,7 +205,7 @@ sudo systemd-run --wait --pipe -p User=oc-timing -p EnvironmentFile=/etc/oc-read
 ```
 
 With the timers off, validate an open pull request end to end in a dry run. Check an
-identical pair, a planted slowdown, a stall, low GPU state and an interrupted upload.
+identical pair, a planted slowdown, a stall, low GPU state in a flight and an interrupted upload.
 Quarantine old outbox entries without GPU samples before switching versions. Only after
 all checks pass:
 
@@ -229,19 +229,24 @@ reading counts only if `busy_ns` or `jobs` rose since the one before, because at
 `agx_stats` keeps its last values, which can look busy and slow. Flights are stricter, as
 described below.
 
-A low chip only spoils a visit while something is being timed, so only the timed parts
-count: the opening, and each flight of the route. The chip is read about every 10 ms through
-the whole visit. The page says when each clock started and stopped, by its own clock, so it
-matters little when that message arrives. Its clock is compared with ours five times at the
-start of the visit, and the quickest answer counts. A part is taken as that much longer, half
-a millisecond on a test machine, so a low reading that close to a flight can spoil it too. If
-no answer takes less than 20 ms, the measurement stops.
+A low chip only spoils a visit in a flight of the route. The opening is timed too, but there
+low time is only logged. The chip is read about every 10 ms through the whole visit. The page
+says when each clock started and stopped, by its own clock, so it matters little when that
+message arrives. Its clock is compared with ours five times at the start of the visit, and the
+quickest answer counts. A part is taken as that much longer, half a millisecond on a test
+machine, so a low reading that close to a flight can spoil it too. If no answer takes less
+than 20 ms, the measurement stops.
 
 - **One low reading spoils a flight.** One slower frame can move its p50 or p95, and one
   visit can turn a verdict that needs every pair to agree.
-- **The opening is spoiled when it was low for about 100 ms.** The chip wakes from its rest
-  there, so a healthy one may be low for a moment. Less than 100 ms is kept and logged.
-  Nobody has measured yet how long a healthy chip takes, so compare both sides in the log.
+- **A low chip never spoils the opening.** The chip wakes from its rest there and takes longer
+  than a third of a second to speed up. This rule is provisional. It rests on one run on
+  Butter, on December 30, 2026, which stopped after 4 min 52 s, with two warm-ups and three
+  tries of one side. The chip was low for about half of every opening or more, such as 197 of
+  343 ms.
+- **Verdicts on `opens` are provisional until an identical pair has been compared.** Compare
+  how long the openings of both sides took, and how long they were low. The log says how long
+  each opening was low or unseen, and how many of its readings were low.
 - **A warm-up is never spoiled,** because nobody keeps its numbers.
 
 The time between two readings counts as low when either of them was low during that part. It
@@ -269,13 +274,13 @@ on, the log says so.
 can have been low for longer than was counted. The log says how many readings only looked low.
 
 A spoiled visit stops at the end of that part, or at the next start or stop that shows it.
-Close the browser, rest and repeat the same side in the same pair, at most twice. Persistent
-low state or missing readings stop the measurement without a report. Readings are missing
-after 100 ms of a timed part without one, or 2 seconds elsewhere and in warm-ups. A problem
-on the page, or a start or stop that is missing, out of order or at an impossible time, stops
-the measurement too, also when the chip was low. Only a visit that was already discarded
-isn't checked any further. Never retry for a slow time: a visit over twice its seven-visit
-median on any measure still invalidates the comparison.
+Close the browser, rest and repeat the same side in the same pair, at most twice. A third
+spoiled visit in a row, or missing readings, stop the measurement without a report. Readings
+are missing after 100 ms of a timed part without one, also in the opening, or 2 seconds
+elsewhere and in warm-ups. A problem on the page, or a start or stop that is missing, out of
+order or at an impossible time, stops the measurement too, also when the chip was low. Only a
+visit that was already discarded isn't checked any further. Never retry for a slow time: a
+visit over twice its seven-visit median on any measure still invalidates the comparison.
 
 The log says what was seen in every visit with a low reading, with time that counts as low,
 or with a reading in a timed part that only looked low or was left open, kept or not. It

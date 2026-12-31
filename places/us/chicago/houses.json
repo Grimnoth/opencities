@@ -1,0 +1,8 @@
+{
+  "about": "Two-flats and three-flats of 1890 to 1920 in Lincoln Park, Bucktown, Pilsen and Bridgeport. Which house is one isn't recorded here, so the style goes by size and height, and the bays, steps, cornices and the mix of brick and gray limestone are typical.",
+  "rules": [
+    {"style": "two-flat", "height": [6, 14], "size": [60, 420], "area": [[41.905, -87.692], [41.905, -87.632], [41.941, -87.632], [41.941, -87.692]], "source": "https://architecture.org/online-resources/buildings-of-chicago/two-and-three-flats", "checked": "2026-12-30"},
+    {"style": "two-flat", "height": [6, 14], "size": [60, 420], "area": [[41.85, -87.692], [41.85, -87.644], [41.8625, -87.644], [41.8625, -87.692]], "source": "https://architecture.org/online-resources/buildings-of-chicago/two-and-three-flats", "checked": "2026-12-30"},
+    {"style": "two-flat", "height": [6, 14], "size": [60, 420], "area": [[41.832, -87.692], [41.832, -87.62], [41.85, -87.62], [41.85, -87.692]], "source": "https://architecture.org/online-resources/buildings-of-chicago/two-and-three-flats", "checked": "2026-12-30"}
+  ]
+}

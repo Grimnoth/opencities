@@ -333,3 +333,11 @@ with the same scale as `scene.json`. Checked 2026-12-29.
 | 94 | n11865556183 | w1278066413 | -890.6 | -3538.6 |
 | 95 | n11964905176 | w1276474509 | -876.4 | -3567.8 |
 | 96 | n11865556041 | w1278066417 | -894.7 | -3553.8 |
+
+## The tiles of the Passeig de Gràcia
+
+`site/scripts/art/barcelona-passeig-de-gracia.mjs` draws them.
+
+- **The tile:** Antoni Gaudí designed it in 1904, and the city paved the street with a new edition in 1997, says [its maker, Escofet](https://www.escofet.com/en/blog/true-story-gaudis-panot). It is [25 cm wide](https://hardscapeproducts.co.uk/product/urban-paving-gaudi/).
+- **The pattern and the gray** are from photos on Wikimedia Commons: [Panot Gaudí, 2015](https://commons.wikimedia.org/wiki/File:Panot_Gaud%C3%AD.JPG) (CC BY-SA 4.0) and [Fale - Spain - Barcelona - 46](https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_46.jpg) (CC BY-SA 3.0). Nothing is copied from them. The shell, the starfish and the sea plant are drawn in a simpler form.
+- **Estimated:** that the tiles reach from curb to wall on every block, and the granite curbs.

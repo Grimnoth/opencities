@@ -1,0 +1,150 @@
+{
+  "id": "mx/playas-de-rosarito",
+  "name": "Playas de Rosarito",
+  "region": "Baja California",
+  "country": "Mexico",
+  "kind": "city",
+  "center": [
+    32.3555,
+    -117.053
+  ],
+  "reach": 3450,
+  "population": 100660,
+  "populationSource": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json",
+  "qualifies": "Playas de Rosarito has 100660 residents according to the 2020 population tag.",
+  "osm": "node/3602376339",
+  "wikidata": "Q1020753",
+  "style": "city",
+  "maintainers": [
+    "chekos"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1869,
+    "drawn": 11477,
+    "recorded": 3,
+    "floors": 380,
+    "guessed": 11094,
+    "sections": 6,
+    "bridges": 118,
+    "trees": 1353,
+    "mappedTrees": 0
+  },
+  "relief": 190,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      32.3353358,
+      -117.0553244
+    ],
+    "facing": 46,
+    "distance": 327,
+    "rise": 0.46,
+    "lookUp": 21
+  },
+  "landmarks": [
+    {
+      "id": "w892985276",
+      "name": "Hotel Rosarito",
+      "facing": 47,
+      "also": [
+        "w561630241",
+        "w563942702",
+        "w563942704",
+        "w563942707"
+      ],
+      "shape": [
+        {
+          "ends": [
+            [
+              32.3360246,
+              -117.0544781
+            ],
+            [
+              32.3355305,
+              -117.0542336
+            ]
+          ],
+          "width": 10,
+          "low": 11.5,
+          "high": 21.5
+        }
+      ]
+    },
+    {
+      "id": "w561628755",
+      "name": "Mercado de Artesanías",
+      "facing": 243
+    },
+    {
+      "id": "w285604273",
+      "name": "Parque Abelardo L. Rodríguez",
+      "facing": 312,
+      "also": [
+        "w561626201",
+        "w561390089",
+        "w561390091"
+      ],
+      "shape": [
+        {
+          "ends": [
+            [
+              32.3413978,
+              -117.058491
+            ],
+            [
+              32.3415276,
+              -117.0589029
+            ]
+          ],
+          "width": 4,
+          "low": 8.5,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "w558301231",
+      "name": "Palacio Municipal",
+      "facing": 143
+    },
+    {
+      "id": "w559596428",
+      "name": "Centro Acuático Rosarito",
+      "facing": 37
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Streets, buildings, land, water, shops and building information"
+    },
+    {
+      "name": "Mapzen Terrain Tiles via AWS",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Resampled Skadi terrain"
+    },
+    {
+      "name": "INEGI, Relieve continental, 2016",
+      "license": "Libre uso de la información",
+      "url": "https://www.inegi.org.mx/inegi/terminos.html",
+      "used": "Terrain via Mapzen"
+    },
+    {
+      "name": "Microsoft Global ML Building Footprints",
+      "license": "CDLA-Permissive-2.0",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "used": "Supplemental building outlines. License in SOURCES.md."
+    },
+    {
+      "name": "Baja California 3D",
+      "license": "MIT",
+      "url": "https://github.com/chekos/baja-california-3d/blob/3b47d6b9585772e1a0bbe9cb7c372253eeac8386/models/playas-de-rosarito.mjs",
+      "used": "Original procedural stalls in Mercado de Artesanías only"
+    }
+  ]
+}

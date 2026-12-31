@@ -1,4 +1,7 @@
-export const FENCE_HEIGHT = 2.3;
+import { KINDS } from "./fence-kinds.mjs";
+
+/** The fence of a building site is a hoarding like any other in the catalog. */
+export const FENCE_HEIGHT = KINDS.hoarding.high;
 /** What lies on the ground of a building site. The viewer knows it by these colors, see `YARD` in models.ts. */
 export const DIRT = "#b39a79", STEEL = "#92583e", RUBBLE = ["#988875", "#c3baaa", "#90745b", "#787777", "#aba395"];
 

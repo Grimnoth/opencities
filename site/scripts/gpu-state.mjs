@@ -11,9 +11,11 @@ const UNSEEN = 25;
 const STILL = 1000;
 /**
  * How much low time spoils a timed part. In a flight it is any at all: one slower frame can move its p50 or p95, wherever it falls, and one visit can
- * turn a verdict that needs every pair to agree. The opening starts on a chip that wakes from its rest, so there it takes 100 ms, and less is only logged.
+ * turn a verdict that needs every pair to agree. In the opening it is only measured and logged, because the chip wakes from its rest there.
+ * The rule for the opening is provisional. It rests on one run on Butter, on December 30, 2026, which stopped after 4 min 52 s: two warm-ups and three
+ * tries of one side, all five low for about half of the opening or more. Look at it again once an identical pair has been compared.
  */
-const spoils = ({ name, low }) => name === "opens" ? low >= 100 : low > 0;
+const spoils = ({ name, low }) => name !== "opens" && low > 0;
 
 /** Low or unseen time, readings that only looked low or that nothing explained, or totals that told little: each may explain a number later, also when the visit is kept. */
 const worthLogging = ({ low, doubt, still }) => low > 0 || doubt || still >= MOST_TIMED;
@@ -49,7 +51,7 @@ function describe(readings, parts, began) {
     if (!low.length && !(part && worthLogging(part))) return [];
     const times = [];
     all.forEach((r, i) => { if (isLow(r, part)) i && isLow(all[i - 1], part) ? times.at(-1).push(r) : times.push([r]); });
-    // Every time in a timed part, because those decide. The others may come by the hundred.
+    // Every time in a timed part, because those can change a number. The others may come by the hundred.
     const shown = part ? times : times.slice(0, 8), states = (list) => `util1 ${span(list, (r) => r.util)}, pstate ${span(list, (r) => r.pstate)}`;
     return `\n  ${where}: ${low.length} of ${all.length} readings low${late ? ` (${late} without new work yet)` : ""}${low.length ? `, ${states(low)}` : ""}`
       + (looked.length ? `; ${looked.length} looked low without new work, ${states(looked)}` : "")
@@ -61,7 +63,7 @@ function describe(readings, parts, began) {
 }
 
 /**
- * Reads the chip's state during a visit and says whether it was low in a timed part, where that can change its numbers.
+ * Reads the chip's state during a visit and says whether it was low in a flight, which spoils the visit. In the opening that is normal, so it is only logged.
  * At rest agx_stats keeps its last values, which can look busy and low, so a reading is only low if the chip worked since the one before.
  * In a flight it draws every frame, and there the next util1 says whether a reading without new work was low, also when that comes after the flight.
  * The visit gets a function to call with a part's name when its clock starts, and with "" when it stops. It can hear about them late, so it also takes

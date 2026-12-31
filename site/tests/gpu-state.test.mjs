@@ -61,34 +61,51 @@ test("a low chip outside the timed parts never costs a visit, and the log says w
   assert.equal((await watched(t, route())).log, "", "nothing to say about a visit without low readings");
 });
 
-test("a low chip in a timed part stops the visit as that part ends, also when it is short", { timeout: 10_000 }, async (t) => {
+test("a low chip in a flight stops the visit as that flight ends, also when it is short", { timeout: 10_000 }, async (t) => {
   const parts = ["opens", "turn", "low", "across"];
-  for (const part of parts) {
+  for (const part of parts.slice(1)) {
     const { log, seen, ...result } = await watched(t, route({ [part]: { ms: 1000, gpu: low } }));
     assert.deepEqual(result, { lowState: true }, part);
-    assert.deepEqual(seen, parts.slice(0, parts.indexOf(part) + 1).flatMap((p) => [p, ""]), "nothing after the spoiled part");
+    assert.deepEqual(seen, parts.slice(0, parts.indexOf(part) + 1).flatMap((p) => [p, ""]), "nothing after the spoiled flight");
     assert.match(log, new RegExp(`discarded, low or unseen for about 1000 of the 1000 ms of ${part}\\n  ${part}: 101 of 10\\d readings low, util1 97, pstate 3; .*; low at [\\d.]+ to [\\d.]+ s$`));
   }
   // One slower frame can move a p50 or a p95, so one reading is enough in a flight.
   const blip = [{ ms: 990 }, { ms: 10, gpu: low }, { ms: 500 }];
   for (const part of parts.slice(1)) assert.equal((await watched(t, route({ [part]: blip }))).lowState, true, part);
   assert.match((await watched(t, route({ turn: [...blip, ...blip] }))).log, /low or unseen for about 40 of the 3000 ms of turn\n  turn: 2 of 303 readings low, .*; low at 6\.4, 7\.9 s$/);
-  // The chip wakes from its rest while a place opens.
-  assert.equal((await watched(t, route({ opens: [{ ms: 200 }, { ms: 90, gpu: low }, { ms: 200 }] }))).lowState, true);
-  const climb = await watched(t, route({ opens: [{ ms: 200 }, { ms: 80, gpu: low }, { ms: 200 }] }));
-  assert.equal(climb.lowState, false);
-  assert.match(climb.log, /kept, low or unseen for about 90 of the 480 ms of opens\n  opens: 8 of 51 readings low/);
-  // The time that a reading takes counts once, not with the time before it and again with the time after it.
-  const slowly = await watched(t, route({ opens: [{ ms: 200 }, { slow: 30, ms: 10, gpu: low }, { slow: 30, ms: 10, gpu: low }, { ms: 200 }] }));
-  assert.match(slowly.log, /kept, low or unseen for about 90 of the 480 ms of opens with up to 70 ms between readings, at 0.21 s\n/);
-  // The log never says 100 ms of an opening that was kept.
-  assert.match((await watched(t, route({ opens: [{ ms: 200 }, { ms: 80, gpu: low }, { skip: 9.97, ms: 200 }] }))).log, /kept, low or unseen for about 99\.9 of/);
   // Every short time is in the log, because each could be the one that counts.
   const often = await watched(t, route({ turn: Array(10).fill([{ ms: 90 }, { ms: 10, gpu: low }]).flat() }));
   assert.equal(often.log.match(/low at (.*) s$/)[1].split(", ").length, 10);
   // Busy is 95% and low is 3, as before.
   assert.equal((await watched(t, route({ turn: { ms: 3000, gpu: stats(95, 3) } }))).lowState, true);
   assert.equal((await watched(t, route({ turn: { ms: 3000, gpu: stats(94, 0) } }))).lowState, false);
+});
+
+test("a low chip in the opening is kept and logged, because it always wakes from its rest there", async (t) => {
+  const parts = ["opens", "turn", "low", "across"], amount = "low or unseen for about 300 of the 400 ms of";
+  const mostly = (part) => watched(t, route({ [part]: [{ ms: 290, gpu: low }, { ms: 110 }] }));
+  const { log, seen, ...result } = await mostly("opens");
+  assert.deepEqual(result, { opens: 5, lowState: false });
+  assert.deepEqual(seen, parts.flatMap((part) => [part, ""]), "the visit goes on to its end");
+  assert.match(log, new RegExp(`: kept, ${amount} opens\\n  opens: 30 of 43 readings low, util1 97, pstate 3; the others util1 97, pstate 4; .*; low at 0 to 0\\.29 s$`));
+  for (const part of parts.slice(1)) {
+    const flight = await mostly(part);
+    assert.equal(flight.lowState, true, part);
+    assert.ok(flight.log.includes(`: discarded, ${amount} ${part}\n`), part);
+  }
+  // An opening that was low can't hide a low flight after it.
+  const both = await watched(t, route({ opens: { ms: 400, gpu: low }, across: [{ ms: 1000 }, { ms: 10, gpu: low }, { ms: 1000 }] }));
+  assert.equal(both.lowState, true);
+  assert.match(both.log, /: discarded, low or unseen for about 400 of the 400 ms of opens, low or unseen for about 20 of the 2010 ms of across\n/);
+  // The time that a reading takes counts once, not with the time before it and again with the time after it.
+  const slowly = await watched(t, route({ opens: [{ ms: 200 }, { slow: 30, ms: 10, gpu: low }, { slow: 30, ms: 10, gpu: low }, { ms: 200 }] }));
+  assert.match(slowly.log, /: kept, low or unseen for about 90 of the 480 ms of opens with up to 70 ms between readings, at 0\.21 s\n/);
+  // 100 ms without a reading still stops the measurement, and the log of a kept opening never says 100 ms between readings.
+  const gap = (skip, gpu) => watched(t, route({ opens: [{ ms: 200, gpu }, { skip, ms: 200, gpu }] }));
+  for (const gpu of [fine, low]) {
+    await assert.rejects(gap(90, gpu), (e) => e.message === "Incomplete GPU sampling" && /for 100 ms \(opens\)/.test(e.cause.message));
+    assert.match((await gap(89.97, gpu)).log, /: kept, low or unseen for .* of opens with up to 99\.9 ms between readings, at 0\.2 s\n/);
+  }
 });
 
 test("a start or an end that is heard late still counts from when it was", async (t) => {
@@ -103,7 +120,7 @@ test("a start or an end that is heard late still counts from when it was", async
     if (late) assert.equal((await end(late, -5)).lowState, true, `low 5 ms before its end, heard after ${late}`);
   }
   const opening = await watched(t, [{ ms: 100 }, { ms: 60, gpu: low }, { part: "opens", ago: 60, ms: 60, gpu: low }, { ms: 280 }, ...route().slice(1)]);
-  assert.match(opening.log, /discarded, low or unseen for about 130 of the 400 ms of opens\n/);
+  assert.match(opening.log, /: kept, low or unseen for about 130 of the 400 ms of opens\n/);
   // However late, as long as the chip was read all along.
   assert.equal((await watched(t, [{ ms: 1000 }, { part: "opens", ago: 500, ms: 400 }, ...route().slice(1)])).lowState, false);
 });
@@ -123,10 +140,10 @@ test("a moment without readings counts as low, because it could hide one", async
   // At the very start or end of a flight too, where the readings around it are outside.
   assert.equal((await watched(t, route({ turn: { skip: 90, ago: 90, ms: 3000 } }))).lowState, true);
   assert.equal((await watched(t, [...route().slice(0, 3), { skip: 90, part: "", ms: 500 }, ...route().slice(4)])).lowState, true);
-  // The opening allows less than 100 ms of both together.
+  // In the opening both are only added up for the log.
   const both = (skip) => watched(t, route({ opens: [{ ms: 100 }, { ms: 40, gpu: low }, { ms: 100 }, { skip, ms: 100 }] }));
   assert.match((await both(30)).log, /: kept, low or unseen for about 90 of the 370 ms of opens with up to 40 ms between readings, at 0\.24 s\n  opens: 4 of/);
-  assert.equal((await both(40)).lowState, true);
+  assert.match((await both(80)).log, /: kept, low or unseen for about 140 of the 420 ms of opens with up to 90 ms between readings, at 0\.24 s\n  opens: 4 of/);
   assert.match((await gap(20, "opens")).log, /: kept, low or unseen for about 30 of the 420 ms of opens with up to 30 ms between readings, at 0\.2 s\n  opens: 0 of/);
 });
 
@@ -136,8 +153,8 @@ test("frozen readings from a resting chip never count, however busy and slow the
   assert.match(log, /: kept\n  opens: 0 of 43 readings low; 32 looked low without new work, util1 100, pstate 1; the others util1 97, pstate 4; new work in 11, 110 ms and 11 jobs$/);
   // The chip wakes in the opening. Only the time that it worked counts, also when it rests in between.
   const wakes = (...steps) => watched(t, route({ opens: [{ ms: 200, gpu: rest }, ...steps, { ms: 100, gpu: rest }] }));
-  assert.equal((await wakes({ ms: 80, gpu: low })).lowState, false);
-  for (const some of [low, stats(97, 3, { busy: 0 }), stats(97, 3, { jobs: 0 })]) assert.equal((await wakes({ ms: 90, gpu: some })).lowState, true);
+  for (const some of [low, stats(97, 3, { busy: 0 }), stats(97, 3, { jobs: 0 })])
+    assert.match((await wakes({ ms: 90, gpu: some })).log, /: kept, low or unseen for about 100 of the 390 ms of opens\n  opens: 9 of 42 readings low, /);
   assert.match((await wakes(...Array(4).fill([{ ms: 10, gpu: low }, { ms: 90, gpu: rest }]).flat())).log, /: kept, low or unseen for about 80 of the 700 ms of opens\n/);
   // After a rest the driver adds all of it to busy_ns. That is no work.
   assert.match((await wakes({ ms: 10, gpu: stats(100, 3, { busy: 10_000 }) }, { ms: 90 })).log, /: kept, low or unseen for about 20 of the 400 ms of opens\n.* new work in 11, 10100 ms and 11 jobs; low at 0\.21 s$/);
@@ -194,7 +211,7 @@ test("in a flight the next util1 says whether readings without new work were low
   // One that only began after the end is about something else.
   assert.equal((await ends([{ part: "turn", ms: 500 }], { part: "", skip: 10, ago: 5, gpu: frozen(97, 1) })).log, "");
   // Only a flight always draws.
-  assert.equal((await watched(t, route({ opens: [{ ms: 100 }, { ms: 200, gpu: rest }, { ms: 100 }] }))).lowState, false);
+  assert.match((await watched(t, route({ opens: [{ ms: 100 }, { ms: 200, gpu: rest }, { ms: 100 }] }))).log, /: kept\n  opens: 0 of 43 readings low; 20 looked low without new work, /);
 });
 
 test("totals that stand still in a flight can't tell work from rest, so they stop the measurement", async (t) => {

@@ -9,7 +9,7 @@ The easiest way is to let your AI do the setup. Copy a prompt from [opencities.d
 They help you decide what to add, and help us decide what to merge. The most important comes first.
 
 1. **Openness.** Add nothing illegal and nothing private. Use only what everyone may use: your own work, or openly licensed sources with their credit. Never copy from Google, Apple or other closed maps. If you aren't sure about the rights, leave it out. A street address from OpenStreetMap or other open data is fine, homes included, as long as no person's name is on it. Never name the people who live in a house.
-   - **[Never show a country](AGENTS.md#name-places-without-a-country)** on the site: not its name, code, flag or border, only the city and its state or province.
+   - **[Never show a country](AGENTS.md#name-places-without-a-country)** on the site: not its name, code, flag or border, only the city and its state or province, or [the city that it is part of](AGENTS.md#is-it-part-of-a-city).
 2. **It works and breaks nothing.** Every check passes, the tour works, and the other places stay as they are.
 3. **Speed.** Every place stays within our [speed limits](README.md#keep-every-place-fast), also on a phone. It doesn't have to be as fast as possible. GitHub checks the sizes of your place too, but it can't measure how fast it opens, so please still run `npm run speed` yourself. For a very big city or a change to the whole site, run it once more with `FIRST=1` in front, which measures someone's first visit.
 4. **True to the real place.** Show nothing that is obviously false, and never mislead on purpose. Small mistakes are fine, because anyone can correct them later.

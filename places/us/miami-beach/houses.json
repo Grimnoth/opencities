@@ -1,0 +1,6 @@
+{
+  "about": "Hotels and apartments of the 1930s and 1940s in the Miami Beach Architectural District. Which building is Art Deco isn't recorded here, so the style goes by size and height, and the colors, windows and ornament are typical.",
+  "rules": [
+    {"style": "art-deco", "height": [5.5, 17], "size": [110, 2200], "area": [[25.7735, -80.1425], [25.7735, -80.1285], [25.7945, -80.1255], [25.7965, -80.13], [25.7925, -80.1425]], "source": "https://www.pbs.org/wgbh/americanexperience/features/miami-beach-deco/", "checked": "2026-12-30"}
+  ]
+}

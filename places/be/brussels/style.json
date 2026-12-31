@@ -1,0 +1,11 @@
+{
+  "about": "Off-white and cream plaster, red and yellow-brown brick, pale French limestone and gray bluestone, under orange-red clay pantiles, gray slate and flat tar. Estimated from openly licensed photos; roof colors of single houses come from the aerial photo.",
+  "front": { "bay": 2.5, "inset": 0.27, "sill": 0.2, "frame": 0.42, "brick": 1.4 },
+  "walls": ["#ddd5c5", "#93695a", "#d3c8b2", "#b7a68c", "#e4dfd3", "#c5bba8", "#86655a", "#cfcac0", "#b39a80", "#d8cdb9"],
+  "roofs": ["#8b8a88", "#76777a", "#a19e98"],
+  "ground": "#a09b91",
+  "road": "#646567",
+  "green": "#5c7a43",
+  "tiles": ["#a05f48", "#8f523f", "#5f6367", "#aa6a50", "#6d6a68"],
+  "glass": 0.4
+}

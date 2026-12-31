@@ -1,0 +1,13 @@
+{
+  "id": "w335780932",
+  "name": "Château du Fraysse",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 15.9,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The point of the tower in the court, above the court, in IGN's laser scan: 137.1 m above the sea, with the court at 121.2 m. The ground falls away to the east, so the towers there stand about 19 m over the garden."
+}

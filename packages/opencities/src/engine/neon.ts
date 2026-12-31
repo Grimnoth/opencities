@@ -33,10 +33,12 @@ export type Lights = {
   lakes?: { outline: At[]; colors: string[]; lit?: boolean }[];
   /** The glitter of a whole city: small lights along every street of the map. */
   glitter?: { colors: string[]; most: number };
-  /** Screens of any shape that play moving pictures: a grid of spots, row by row, each with its height over the ground. `wide` and `high` are the screen's own size. `foot` measures every height from one spot. An `add` screen only adds light to what is behind it, after dark. */
-  panels?: { points: [lat: number, lon: number, up: number][]; cols: number; wide: number; high: number; shows: ShowName[]; hold?: number; power?: number; add?: boolean; foot?: At; words?: [x: number, y: number, w: number, h: number] }[];
-  /** Strings of small bulbs that chase each other. */
-  strings?: { line: [lat: number, lon: number, up: number][]; step: number; size: number; colors: string[] }[];
+  /** Screens of any shape that play moving pictures: a grid of spots, row by row, each with its height over the ground. `wide` and `high` are the screen's own size. `foot` measures every height from one spot. An `add` screen only adds light to what is behind it, after dark. With `night` too it covers what is behind it, and is gone by day. */
+  panels?: { points: [lat: number, lon: number, up: number][]; cols: number; wide: number; high: number; shows: ShowName[]; hold?: number; power?: number; add?: boolean; night?: boolean; foot?: At; words?: [x: number, y: number, w: number, h: number] }[];
+  /** Strings of small lights, `step` apart, each `size` wide. They chase each other in their `colors`, or show the film with the number `film` together. */
+  strings?: { line: [lat: number, lon: number, up: number][]; step: number; size: number; colors: string[]; film?: number }[];
+  /** Moving pictures for strings of lights, such as those on a bridge's cables. Each hangs upright over the line from `from` to `to`, between the heights `low` and `high`, and every light shows the spot where it is. */
+  films?: { from: At; to: At; low: number; high: number; shows: ShowName[]; hold?: number; power?: number }[];
   /** A street under a screen: a polished floor that mirrors it. `half` is how far the floor reaches to each side, `high` the screen's height over it, `panel` the number of the screen in `panels`, and the sides are the colors of the buildings along it. */
   mall?: { from: At; to: At; half: number; high: number; panel: number; left: string[]; right: string[]; };
   /** Fountains, lit from below. */
@@ -62,12 +64,44 @@ const panelVertex = /* glsl */ `
 `;
 const panelFragment = /* glsl */ `
   ${head}
-  uniform sampler2D uPicture; uniform vec2 uSize; uniform float uPower; uniform float uAdd; varying vec2 vAt;
+  uniform sampler2D uPicture; uniform vec2 uSize; uniform float uPower; uniform float uAdd; uniform float uOnly; varying vec2 vAt;
   void main() {
     vec3 c = texture2D(uPicture, vAt / uSize + 0.5).rgb; float px = max(fwidth(vAt.x), fwidth(vAt.y));
     // Up close it is made of rows of tiny lights.
     vec2 dot2 = abs(fract(vAt / 0.16) - 0.5); c *= mix(1.0, 1.35 * smoothstep(0.55, 0.15, length(dot2)), 1.0 - smoothstep(0.03, 0.10, px));
-    float much = uPower * mix(0.72, 1.0, uNight); gl_FragColor = uAdd > 0.5 ? vec4(c * much * uNight * reach(), 1.0) : vec4(c * much, reach());
+    float much = uPower * mix(0.72, 1.0, uNight); gl_FragColor = uAdd > 0.5 ? vec4(c * much * uNight * reach(), 1.0) : vec4(c * much, reach() * mix(1.0, uNight, uOnly));
+  }
+`;
+/** A string of lights turns its flat side to whoever looks, and never gets thinner than `uSmallest` pixels. `aOn` counts its lights, and says which edge this is. */
+const stringVertex = /* glsl */ `
+  attribute vec3 aWay; attribute vec4 aAt; attribute vec2 aOn;
+  uniform float uScale; uniform float uSize; uniform float uSmallest; varying vec2 vAt; varying vec2 vWay; varying vec2 vOn; varying float vWide; varying float vDist;
+  void main() {
+    vAt = aAt.xy; vWay = aAt.zw; vOn = aOn; vec4 mv = modelViewMatrix * vec4(position, 1.0); vDist = -mv.z; vWide = max(uSize, uSmallest * max(vDist, 1.0) / uScale);
+    vec3 side = cross((modelViewMatrix * vec4(aWay, 0.0)).xyz, mv.xyz); mv.xyz += side / max(length(side), 0.0001) * aOn.y * vWide; gl_Position = projectionMatrix * mv;
+  }
+`;
+const stringFragment = /* glsl */ `
+  uniform float uNight; uniform float uFar; uniform float uTime; uniform float uStep; uniform float uSize; uniform float uPower;
+  varying vec2 vAt; varying vec2 vWay; varying vec2 vOn; varying float vWide; varying float vDist;
+  #ifdef FILM
+    uniform sampler2D uPicture; uniform vec2 uPictureSize;
+    /** What the film shows where this light is. From afar, where its lights run together. */
+    vec3 lit(float n, float near) { return texture2D(uPicture, (vAt + vWay * (n + 0.5 - vOn.x) * uStep * near) / uPictureSize + 0.5).rgb * pow(uSize / vWide, 0.18) * (1.0 - smoothstep(uFar * 0.75, uFar, vDist)); }
+  #else
+    uniform vec3 uColors[MANY];
+    /** Every third light dims, and then the one after it. From afar they run together. */
+    vec3 lit(float n, float near) {
+      vec3 c = vec3(0.0), all = vec3(0.0); int k = int(mod(n, float(MANY)) + 0.5);
+      for (int i = 0; i < MANY; i++) { all += uColors[i] / float(MANY); if (i == k) c = uColors[i]; }
+      return mix(all * 0.64, c * (0.64 - 0.36 * sin(uTime * 7.0 - mod(n, 3.0) * 2.0944)), near) * (1.0 - smoothstep(uFar * 0.3, uFar * 0.95, vDist));
+    }
+  #endif
+  void main() {
+    // How far apart its lights look, in half widths. Up close each is a round dot.
+    float n = floor(vOn.x), px = length(vec2(dFdx(vOn.x), dFdy(vOn.x))), apart = length(vec2(dFdx(vOn.y), dFdy(vOn.y))) / max(px, 0.00001), near = 1.0 - smoothstep(0.25, 0.6, px), across = 1.0 - abs(vOn.y);
+    float light = max(0.0, 1.0 - length(vec2((vOn.x - n - 0.5) * max(2.0, apart), vOn.y)));
+    gl_FragColor = vec4(lit(n, near) * mix(across * across * min(2.0, 2.0 / apart), pow(light, 1.3) * 1.25, near) * uPower * uNight, 1.0);
   }
 `;
 /** A polished floor at night. It follows each look down to the floor and back up, to find the bit of screen or wall that it mirrors. */
@@ -467,9 +501,9 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
     shownOn.push(play);
     const rows = p.points.length / p.cols, foot = p.foot && under(to(p.foot)), spots = p.points.map(([lat, lon, up]) => { const q = to([lat, lon]); return [q.x, (foot ?? under(q)) + up, -q.y]; }), g = { position: [[], 3], aAt: [[], 2] } as Record<string, [number[], number]>;
     for (let j = 0; j + 1 < rows; j++) for (let i = 0; i + 1 < p.cols; i++) for (const [k, l] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { g.position[0].push(...spots[(j + l) * p.cols + i + k]); g.aAt[0].push(((i + k) / (p.cols - 1) - 0.5) * p.wide, ((j + l) / (rows - 1) - 0.5) * p.high); }
-    const made = layer(panelVertex, panelFragment, g, { side: THREE.DoubleSide, ...(p.add ? {} : { blending: THREE.NormalBlending, depthWrite: true }), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, uniforms: { uPicture: { value: play.texture }, uSize: { value: new THREE.Vector2(p.wide, p.high) }, uPower: { value: p.power ?? 1 }, uAdd: { value: p.add ? 1 : 0 } } });
+    const made = layer(panelVertex, panelFragment, g, { side: THREE.DoubleSide, ...(p.add && !p.night ? {} : { blending: THREE.NormalBlending, depthWrite: true }), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, uniforms: { uPicture: { value: play.texture }, uSize: { value: new THREE.Vector2(p.wide, p.high) }, uPower: { value: p.power ?? 1 }, uAdd: { value: p.add && !p.night ? 1 : 0 }, uOnly: { value: p.night ? 1 : 0 } } });
     made.frustumCulled = true; made.onBeforeRender = play.saw;
-    made.renderOrder = p.add ? 22 : 18; if (!p.add) always.add(made);
+    made.renderOrder = p.add && !p.night ? 22 : 18; if (!p.add) always.add(made);
   }
   yield;
   if (lights.mall && lights.panels?.[lights.mall.panel]) {
@@ -653,12 +687,26 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
   }
   yield;
 
-  const run = structuredClone(bulb); for (const k of Object.keys(run)) run[k][0].length = 0;
-  for (const { line, step, size, colors } of lights.strings ?? []) {
-    const path = line.map(([lat, lon, up]) => { const q = to([lat, lon]); return new THREE.Vector3(q.x, under(q) + up, -q.y); }), tints = colors.map(rgb), every = small ? step * 2 : step; let n = 0;
-    for (let i = 0; i + 1 < path.length; i++) { const long = path[i].distanceTo(path[i + 1]), many = Math.max(1, Math.round(long / every)); for (let k = 0; k < many; k++) { const q = path[i].clone().lerp(path[i + 1], k / many), c = tints[n % tints.length]; shine(run, q.x, q.y, q.z, c, c.map((v) => v * 0.28), size, (n % 3) / 3); n++; } }
+  // Strings that show the same film, or chase in the same colors, are one layer.
+  const strings = new Map<string, NonNullable<Lights["strings"]>>();
+  for (const l of lights.strings ?? []) { const same = JSON.stringify([l.film ?? l.colors, l.step, l.size]); strings.set(same, [...(strings.get(same) ?? []), l]); }
+  for (const list of strings.values()) {
+    yield;
+    const { step, size, colors, film } = list[0], f = film === undefined ? undefined : lights.films?.[film], a = f && to(f.from), way = f && to(f.to).sub(a!), long = way?.length() ?? 1, high = f ? f.high - f.low : 1, g = { position: [[], 3], aWay: [[], 3], aAt: [[], 4], aOn: [[], 2] } as Record<string, [number[], number]>;
+    way?.divideScalar(long);
+    for (const { line } of list) {
+      let n = 0;
+      const spots = line.map(([lat, lon, up]) => { const p = to([lat, lon]); return { on: new THREE.Vector3(p.x, under(p) + up, -p.y), at: f ? [p.clone().sub(a!).dot(way!) - long / 2, up - f.low - high / 2] : [0, 0] }; });
+      for (let i = 0; i + 1 < spots.length; i++) {
+        const [p, q] = [spots[i], spots[i + 1]], d = q.on.clone().sub(p.on), far = d.length() || 1, many = Math.max(1, Math.round(far / step));
+        for (const [k, side] of [[0, -1], [1, -1], [1, 1], [0, -1], [1, 1], [0, 1]]) { const m = k ? q : p; g.position[0].push(...m.on.toArray()); g.aWay[0].push(d.x / far, d.y / far, d.z / far); g.aAt[0].push(m.at[0], m.at[1], (q.at[0] - p.at[0]) / far, (q.at[1] - p.at[1]) / far); g.aOn[0].push(n + k * many, side); }
+        n += many;
+      }
+    }
+    const play = f && screenings.add({ shows: f.shows, wide: long, high, hold: f.hold ?? 14 }, small), look: Record<string, THREE.IUniform> = play ? { uPicture: { value: play.texture }, uPictureSize: { value: new THREE.Vector2(long, high) }, uSmallest: { value: 2.4 }, uPower: { value: f.power ?? 1 } } : { uColors: { value: colors.map((c) => new THREE.Vector3(...rgb(c))) }, uSmallest: { value: 0.7 }, uPower: { value: 1 } };
+    const made = layer(stringVertex, stringFragment, g, { side: THREE.DoubleSide, defines: play ? { FILM: 1 } : { MANY: colors.length }, uniforms: { uStep: { value: step }, uSize: { value: size / 2 }, ...look } });
+    made.frustumCulled = true; if (play) made.onBeforeRender = play.saw;
   }
-  if (run.position[0].length) layer(pointVertex.replaceAll("uTime * 0.6", "uTime * 7.0"), pointFragment, run, { uniforms: { uLevel: { value: 1.25 }, uSoft: { value: 1.3 }, uSmallest: { value: 1 }, uCarry: { value: 0.5 } } }, true);
   const jet = { position: [[], 3], aAt: [[], 2], aJet: [[], 2] } as Record<string, [number[], number]>, all = lights.jets ?? [];
   all.forEach(({ at, high }, i) => {
     const p = to(at), y = under(p) + 0.5;

@@ -2,6 +2,7 @@
   "id": "queen-mary",
   "name": "Queen Mary",
   "building": "w438331516",
+  "afloat": true,
   "by": "gdilla",
   "at": [
     33.752886,

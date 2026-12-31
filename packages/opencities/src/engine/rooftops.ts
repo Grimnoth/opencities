@@ -1,8 +1,10 @@
 import * as THREE from "three";
 import type { cornersOf } from "./corners.ts";
+import { CONTRIBUTED } from "./data.ts";
 import { pairs, rollOf } from "./facades.ts";
 import { footing, type Ground } from "./hills.ts";
-import type { Look } from "./shaders.ts";
+import { type Part, partFacade, sunkBy } from "./parts.ts";
+import { FACADE, type Look } from "./shaders.ts";
 import type { Rows } from "./squares.ts";
 
 // What stands on flat roofs. The map doesn't say, so all of it is an estimate, chosen by the building's number and the same on every visit.
@@ -53,24 +55,64 @@ const SAME = [-1, -1, -1];
 /** The share of roofs with something green on them. */
 const PLANTED = 0.14;
 
-/** Edges, stair huts, water tanks, air conditioners and plants on the ordinary flat roofs near the camera. It stops often, so it never holds up a picture. Says whether it drew any. */
-export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], ground: Ground, x: number, z: number, look: Look) {
-  const near: { row: Rows["b"][number]; d: number }[] = [];
-  for (const { b } of rows) {
+/** Uses whose roofs nobody would furnish like a house. */
+const SPECIAL = new Set(["attraction", "basilica", "castle", "cathedral", "chapel", "church", "fort", "memorial", "monastery", "monument", "mosque", "pagoda", "palace", "place_of_worship", "religious", "ruins", "ship", "shrine", "stupa", "synagogue", "temple", "tower"]);
+/** Whether a building with this use can get estimated things on its roof. */
+export const furnishes = (use?: string) => !SPECIAL.has(use ?? "");
+
+/** What already stands on a section's roof: whether its edge is drawn, whether there is a lift housing, and circles that are taken. */
+export type Stood = Map<Part, { housed: boolean; taken: [x: number, y: number, r: number][] }>;
+type Roof = { index: number; ring: THREE.Vector2[]; foot: number; h: number; deck: number; /** Only for a section of a detailed building. */ part?: Part; own?: Part[] };
+
+/** The bare flat sections of the detailed buildings in one square, near the camera. */
+function sectionsIn(p: Part[], x: number, z: number, usual: (id: string | 0) => boolean) {
+  const found: { part: Part; own: Part[]; d: number }[] = [];
+  for (const part of p) {
+    // Sections with plain walls are mostly lift housings and monuments, and a contributor describes the whole roof.
+    if (part[2] || part[0] < 6 || part[0] - part[1] < 6 || part[5] === 3 || part[5] === 5 || part[8] >= CONTRIBUTED) continue;
+    const d = Math.hypot(part[10] / 2 - x, part[11] / 2 + z);
+    if (d < WITHIN && usual(part[9])) found.push({ part, own: [], d });
+  }
+  if (!found.length) return found;
+  const groups = new Map<number, Part[]>(found.map(({ part }) => [part[8], []]));
+  for (const part of p) groups.get(part[8])?.push(part);
+  for (const f of found) f.own = groups.get(f.part[8])!;
+  return found;
+}
+
+/** Edges, stair huts, water tanks, air conditioners and plants on the flat roofs near the camera, of plain and of detailed buildings. `usual` says which buildings may get them, and `stood` what is there already. It stops often, so it never holds up a picture. Says whether it drew any. */
+export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], ground: Ground, x: number, z: number, look: Look, usual: (id: string | 0) => boolean = () => true, stood: Stood = new Map()) {
+  const near: { row?: Rows["b"][number]; part?: Part; own?: Part[]; d: number }[] = [];
+  for (const { b, p } of rows) {
     yield;
-    for (const row of b) { const d = Math.hypot(row[3] / 2 - x, row[4] / 2 + z); if (d < WITHIN && row[2] >= 6) near.push({ row, d }); }
+    for (const row of b) { const d = Math.hypot(row[3] / 2 - x, row[4] / 2 + z); if (d < WITHIN && row[2] >= 6 && usual(row[1])) near.push({ row, d }); }
+    yield;
+    near.push(...sectionsIn(p, x, z, usual));
   }
   near.sort((a, b) => a.d - b.d);
   const { coping, huts, door: doors, unit, grille, soil: soils, leaves } = (known ??= paints());
   const tanks = look.tanks ?? TANKS, tankColors = tanks.colors.map(rgb);
   let left = MOST;
-  for (const { row: [index, , height, ...flat] } of near) {
+  for (const { row, part, own } of near) {
     yield;
     if (left < 200) break;
-    const ring = pairs(flat), signed = THREE.ShapeUtils.area(ring), area = Math.abs(signed);
-    if (area < 40 || ring.length > 60) continue;
-    const under = footing(ground, ring), h = height / 2 + under.rise, walled = h > 7, deck = under.foot + (walled ? h - 1 : h), about = [(index * 7.31) % 97, 0, 5, h];
+    const ring = pairs((row ? row.slice(3) : part!.slice(10)) as number[]), signed = THREE.ShapeUtils.area(ring), area = Math.abs(signed);
+    // A small section on top of another is a lift housing itself.
+    if (area < (part?.[1] ? 120 : 40) || ring.length > 60) continue;
+    const before = part && stood.get(part), group = row ? row[0] : part![8];
+    // Sections of one building differ, but share its colors.
+    const index = part ? group + own!.indexOf(part) * 0.37 : group;
+    const under = footing(ground, own ? own.flatMap((p) => pairs(p.slice(10) as number[])) : ring), h = (row ? row[2] : part![0]) / 2 + under.rise;
     const { along, boxes } = plantOf(index, ring, area, h), roll = (salt: number) => rollOf(index, salt), one = <T>(list: T[], salt: number) => list[Math.floor(roll(salt) * list.length)];
+    const sunk = row ? (h > 7 ? 1 : 0) : sunkBy(part!, ring.reduce((most, a, i) => Math.max(most, a.distanceTo(ring[(i + 1) % ring.length])), 0), partFacade(part!, Math.max(...own!.map((p) => p[0])) / 2, look));
+    const walled = sunk > 0, deck = under.foot + h - sunk, about = [(group * 7.31) % 97, 0, FACADE.plain, h];
+    // Whatever rises higher on the same building, or as high and listed earlier, leaves no room for anything else.
+    const higher = own?.filter((p) => p !== part && p[0] > part![0]).map((p) => pairs(p.slice(10) as number[])) ?? [];
+    const over = [...higher, ...(own?.slice(0, own.indexOf(part!)).filter((p) => p[0] === part![0]).map((p) => pairs(p.slice(10) as number[])) ?? [])];
+    const free = (cx: number, cy: number, long: number, wide: number) => over.every((o) => {
+      const r = Math.hypot(long, wide) / 2;
+      return !o.some((p) => Math.hypot(p.x - cx, p.y - cy) < r) && AROUND.every(([i, j]) => !holds(o, cx + (along.x * i * long - along.y * j * wide) / 2, cy + (along.y * i * long + along.x * j * wide) / 2));
+    });
     const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], paint: number[]) => { left--; for (const p of [a, b, c, a, c, d]) mesh.put(p[0], p[1], p[2], n[0], n[1], n[2], 0, -1, about, paint); };
     /** A spot beside a middle, `u` along the building and `v` across it. */
     const spot = (cx: number, cy: number, u: number, v: number, y: number) => [cx + along.x * u - along.y * v, y, -(cy + along.y * u + along.x * v)];
@@ -95,14 +137,33 @@ export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], 
     };
     // The top of the wall around the roof.
     const paint = one(coping, 101);
-    if (walled) ring.forEach((a, i) => {
+    if (walled && !before) ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length], len = a.distanceTo(b), y = under.foot + h + 0.03, turn = signed > 0 ? 0.32 : -0.32;
       if (len < 0.6) return;
-      const ix = (-(b.y - a.y) / len) * turn, iy = ((b.x - a.x) / len) * turn;
-      quad([a.x, y, -a.y], [b.x, y, -b.y], [b.x + ix, y, -(b.y + iy)], [a.x + ix, y, -(a.y + iy)], [0, 1, 0], paint);
+      const dx = (b.x - a.x) / len, dy = (b.y - a.y) / len, ix = -dy * turn, iy = dx * turn, cuts = [0, len];
+      // Where the building goes on higher up, the edge stops.
+      for (const o of higher) o.forEach((p, k) => {
+        const q = o[(k + 1) % o.length], side = (p.y - a.y) * dx - (p.x - a.x) * dy, next = (q.y - a.y) * dx - (q.x - a.x) * dy, t = (p.x - a.x) * dx + (p.y - a.y) * dy;
+        if (Math.abs(side) < 0.4) cuts.push(t);
+        else if (side * next < 0) cuts.push(t + (((q.x - a.x) * dx + (q.y - a.y) * dy - t) * side) / (side - next));
+      });
+      const at = cuts.filter((t) => t >= 0 && t <= len).sort((p, q) => p - q);
+      for (let k = 1; k < at.length; k++) {
+        const s = at[k - 1], t = at[k], mx = a.x + (dx * (s + t)) / 2, my = a.y + (dy * (s + t)) / 2;
+        if (t - s < 0.05 || higher.some((o) => holds(o, mx + ix, my + iy) || holds(o, mx - ix, my - iy))) continue;
+        const [px, py, qx, qy] = [a.x + dx * s, a.y + dy * s, a.x + dx * t, a.y + dy * t];
+        quad([px, y, -py], [qx, y, -qy], [qx + ix, y, -(qy + iy)], [px + ix, y, -(py + iy)], [0, 1, 0], paint);
+      }
     });
     // Everything else stands along the walls, where it leaves the middle free.
-    const taken = boxes.map(([bx, by, long, wide]) => [bx, by, Math.hypot(long, wide) / 2]);
+    const taken = part ? [...before?.taken ?? []] : boxes.map(([bx, by, long, wide]) => [bx, by, Math.hypot(long, wide) / 2]);
+    // The map draws the lift housing of a detailed building, so only the air handlers are missing.
+    if (part && walled) for (const [bx, by, long, wide, high] of boxes) {
+      const r = Math.hypot(long, wide) / 2;
+      if (high >= 3 || !free(bx, by, long, wide) || taken.some(([ox, oy, far]) => Math.hypot(ox - bx, oy - by) < far + r)) continue;
+      taken.push([bx, by, r]);
+      box(bx, by, long, wide, deck + 0.15, deck + high, unit, grille);
+    }
     const seat = (long: number, wide: number, salt: number, gap = 0.5): [number, number] | undefined => {
       for (let tries = 0; tries < 6; tries++) {
         const edge = Math.floor(roll(salt + tries) * ring.length), a = ring[edge], b = ring[(edge + 1) % ring.length], len = a.distanceTo(b);
@@ -111,14 +172,14 @@ export function* furnishRoofs(mesh: ReturnType<typeof cornersOf>, rows: Rows[], 
         // How deep the box reaches from this wall, whichever way the wall runs.
         const lean = Math.abs(dx * along.x + dy * along.y), deep = (wide * lean + long * Math.sqrt(1 - lean * lean)) / 2 + gap;
         const cx = a.x + dx * t - dy * side * deep, cy = a.y + dy * t + dx * side * deep, r = Math.hypot(long, wide) / 2;
-        if (!fits(ring, along, cx, cy, long + 0.6, wide + 0.6) || taken.some(([ox, oy, far]) => Math.hypot(ox - cx, oy - cy) < far + r)) continue;
+        if (!fits(ring, along, cx, cy, long + 0.6, wide + 0.6) || !free(cx, cy, long, wide) || taken.some(([ox, oy, far]) => Math.hypot(ox - cx, oy - cy) < far + r)) continue;
         taken.push([cx, cy, r]);
         return [cx, cy];
       }
     };
     const watered = roll(110) < tanks.share && h < 40, color = one(tankColors, 111);
     let hut: [number, number] | undefined;
-    if (walled && !(boxes[0]?.[4] >= 3) && roll(120) < 0.8) {
+    if (walled && !(part ? before?.housed : boxes[0]?.[4] >= 3) && roll(120) < 0.8) {
       const long = 2.8 + 1.4 * roll(121), wide = 2.2 + 0.6 * roll(122);
       hut = seat(long, wide, 123, 0.4);
       if (hut) {

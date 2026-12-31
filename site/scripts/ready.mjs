@@ -1,8 +1,9 @@
 // Gets a place ready for a pull request: compares with the newest rules, fills in names, runs every check, measures the speed, takes pictures and writes the description.
 //   npm run ready -- us/portland
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { nameInFacts } from "../../packages/opencities/src/builder/tour.mjs";
+import { namesToRead } from "../../packages/opencities/src/private.mjs";
 import { cell, checks, clear, contributed, missing, must, pictures, placeAt, REPO, run, speedOf, tooSlow, withSite } from "./pull-request.mjs";
 
 const root = resolve(import.meta.dirname, "../.."), id = process.argv[2]?.replace(/^places\/|\/$/g, "");
@@ -38,6 +39,12 @@ if (results[0].ok) try {
 
 const works = contributed(folder), c = place.counts ?? {};
 mkdirSync(out, { recursive: true });
+/** The names that are new since main and could say who lives in a home. Only somebody who reads them can tell. */
+const now = (f) => (existsSync(join(folder, f)) ? JSON.parse(readFileSync(join(folder, f), "utf8")) : {});
+const before = async (f) => { const r = await run("git", ["show", `${main}:places/${id}/${f}`], at); return r.ok ? JSON.parse(r.said) : {}; };
+const read = namesToRead({ facts: now("facts.json"), shops: now("street.json").shops }, { facts: await before("facts.json"), shops: (await before("street.json")).shops });
+const toRead = read.homes.length + read.shops.length, list = join(out, "names.txt"), lines = (l) => l.map((n) => `${n.id}\t${n.kind}\t${n.name}`).join("\n");
+writeFileSync(list, `Buildings that can be a home:\n${lines(read.homes)}\n\nShops:\n${lines(read.shops)}\n`);
 const file = join(out, "pull-request.md");
 writeFileSync(file, `## What this adds
 
@@ -73,10 +80,11 @@ ${speed?.out ?? "Not measured"}
 
 ${results.map((r) => `- [${r.ok ? "x" : " "}] ${r.name}`).join("\n")}
 - [${speed?.ok ? "x" : " "}] speed
-- [ ] I took the whole tour on the running site, and looked from far away and up close
+${toRead ? `- [ ] I read all ${toRead} new names of homes and shops, and none says who lives in a home\n` : ""}- [ ] I took the whole tour on the running site, and looked from far away and up close
 - [ ] I opened every source and found the number there
 - [ ] Nothing was copied or traced from Google, Apple, Bing, Yelp or Tripadvisor
 `);
+if (toRead) console.log(`\nRead every name in ${list} yourself, ${read.homes.length} on buildings that can be a home and ${read.shops.length} on shops. A script can't tell a family's name. "Keep private homes out" in AGENTS.md says what to do with one.`);
 const failed = results.filter((r) => !r.ok), lacks = missing(shots, landmarks, true, out), hint = tooSlow(lacks);
 for (const r of failed) console.log(`\n✗ ${r.name}\n${r.out.split("\n").slice(-25).join("\n")}`);
 if (speed && !speed.ok) console.log(`\n✗ speed\n${speed.out}`);

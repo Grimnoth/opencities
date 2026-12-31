@@ -1,0 +1,148 @@
+{
+  "id": "ir/isfahan",
+  "name": "Isfahan",
+  "region": "Isfahan Province",
+  "country": "Iran",
+  "names": {
+    "zh": {
+      "name": "伊斯法罕",
+      "region": "伊斯法罕省"
+    },
+    "es": {
+      "name": "Ispahán",
+      "region": "Isfahán"
+    },
+    "fr": {
+      "name": "Ispahan",
+      "region": "Ispahan"
+    },
+    "ja": {
+      "name": "エスファハーン",
+      "region": "エスファハーン"
+    },
+    "de": {
+      "name": "Isfahan",
+      "region": "Esfahan"
+    },
+    "pt": {
+      "name": "Isfahan",
+      "region": "Ispaão (província)"
+    },
+    "it": {
+      "name": "Esfahan",
+      "region": "Provincia di Esfahan"
+    },
+    "ko": {
+      "name": "이스파한",
+      "region": "이스파한주"
+    },
+    "hi": {
+      "name": "इस्फ़हान",
+      "region": "इस्फ़हान प्रांत"
+    },
+    "pl": {
+      "name": "Isfahan",
+      "region": "Isfahan"
+    },
+    "ru": {
+      "name": "Исфахан",
+      "region": "Исфахан"
+    },
+    "he": {
+      "name": "אספהאן",
+      "region": "אספהאן (פרובינציה)"
+    },
+    "fi": {
+      "name": "Esfahan",
+      "region": "Esfahan (provinssi)"
+    },
+    "ar": {
+      "name": "أصفهان",
+      "region": "محافظة أصفهان"
+    },
+    "id": {
+      "name": "Isfahan",
+      "region": "Provinsi Isfahan"
+    },
+    "tr": {
+      "name": "İsfahan",
+      "region": "İsfahan Eyaleti"
+    },
+    "vi": {
+      "name": "Isfahan",
+      "region": "Isfahan (tỉnh)"
+    },
+    "th": {
+      "name": "เอสแฟฮอน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    32.657,
+    51.677
+  ],
+  "reach": 3500,
+  "elevation": 1575.1,
+  "population": 1961260,
+  "populationSource": "https://www.openstreetmap.org/relation/6566419",
+  "qualifies": "Isfahan has about 1,961,260 people.",
+  "osm": "relation/6566419",
+  "wikidata": "Q42053",
+  "style": "isfahan",
+  "maintainers": [
+    "amardan"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 759,
+    "drawn": 759,
+    "recorded": 41,
+    "floors": 99,
+    "guessed": 619,
+    "sections": 198,
+    "bridges": 710,
+    "trees": 7865,
+    "mappedTrees": 7
+  },
+  "relief": 20,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": ["w948957605","w1535627477"],
+  "view": {
+    "at": [
+      32.6556,
+      51.6776
+    ],
+    "facing": 185,
+    "distance": 540,
+    "rise": 0.34
+  },
+  "walk": {
+    "at": [
+      32.65785,
+      51.67755
+    ],
+    "facing": 180
+  },
+  "landmarks": [
+    {"id":"r1627974","name":"Shah Mosque","wikidata":"Q643098","names":{"zh":"伊玛目清真寺","es":"Mezquita del Imam Jomeini","fr":"Mosquée du Shah","ja":"シャー・モスク","pt":"Mesquita do Imã Khomeini","it":"Moschea dello Scià","ko":"샤 모스크","pl":"Meczet Imama","ru":"Мечеть Имама","he":"מסגד האמאם באספהאן","ar":"مسجد الشاه","id":"Masjid Shah","tr":"Mescid-i Şah","th":"มัสยิดชาห์"}},
+    {"id":"w244271852","name":"Sheikh Lotfollah Mosque","wikidata":"Q856356","names":{"zh":"希克斯罗图福拉清真寺","es":"Mezquita del jeque Lotf Allah","fr":"Mosquée du Cheikh Lutfallah","ja":"シャイフ・ルトゥフッラー・モスク","de":"Scheich-Lotfollah-Moschee","it":"Moschea dello sceicco Lotfollah","ko":"셰이크로트폴라 모스크","ru":"Мечеть Шейха Лютфаллы","he":"מסגד שייח' לוטפאללה","fi":"Sheikki Lotfallahin moskeija","ar":"مسجد الشيخ لطف الله","id":"Masjid Sheikh Lotfollah","tr":"Şeyh Lütfullah Camii"}},
+    {"id":"w807478006","name":"Ali Qapu Palace","wikidata":"Q2429287","names":{"zh":"阿里卡普宫","es":"Palacio de Ali Qapu","fr":"Ali Qapu","ja":"アリ・カプ宮殿","it":"Palazzo Ali Qapu","ko":"알리 카푸","ru":"Али-Капу","he":"עאלי קאפו","ar":"عالي قابو","id":"Ali Qapu","tr":"Âli Kapı"}},
+    {"id":"w244274794","name":"Chehel Sotoun Palace","wikidata":"Q16566","names":{"zh":"四十柱宮","es":"Palacio de Chehel Sotún","fr":"Tchehel-Sotoun","ja":"チェヘル・ソトゥーン宮殿","de":"Tschehel Sotun","it":"Chehel Sotoun","ko":"체헬 소툰","pl":"Pałac Czterdziestu Kolumn","ru":"Чехель Сотун","he":"צ'הל סותון","ar":"الأربعون عمودا","id":"Chehel Sotoun","tr":"Çehel Sütun Sarayı","vi":"Vườn Chehel Sotun"}},
+    {"id":"r5730508","name":"Jameh Mosque","wikidata":"Q1256501","names":{"zh":"伊斯法罕聚礼清真寺","es":"Gran Mezquita de Isfahán","fr":"Grande mosquée d'Ispahan","ja":"エスファハーンのジャーメ・モスク","de":"Freitagsmoschee von Isfahan","pt":"Grande Mesquita de Isfahan","it":"Moschea del Venerdì di Isfahan","ko":"이스파한 자메 모스크","pl":"Wielki Meczet w Isfahanie","ru":"Мечеть Джами в Исфахане","he":"מסג'ד-י ג'אמע","fi":"Perjantaimoskeija","ar":"مسجد أصفهان الجامع","id":"Masjid Jami Isfahan","tr":"İsfahan Ulu Camii","vi":"Thánh đường Jameh của Isfahan","ne":"इसफहानको जामे मस्जिद"}}
+  ]
+}

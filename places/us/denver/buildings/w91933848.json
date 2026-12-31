@@ -1,0 +1,9 @@
+{
+  "id": "w91933848",
+  "name": "Cathedral Basilica of the Immaculate Conception",
+  "by": "andyszy",
+  "facts": {
+    "height": { "value": 64, "source": "https://npgallery.nps.gov/GetAsset/6cbb7d20-84f1-4975-8d7c-5bf675120c6a", "checked": "2026-12-30" }
+  },
+  "notes": "The two spires are 210 feet tall. The shape is in models/cathedral-basilica.json, measured from the 2020 laser scan of the U.S. Geological Survey, whose highest points on the spires are at 61.7 m."
+}

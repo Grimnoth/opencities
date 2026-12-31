@@ -45,6 +45,9 @@ export function partFacade(part: Part, height: number, style?: Look) {
   return LOOKS[look] ?? likely;
 }
 
+/** How far a flat roof sits below the top of its walls, in meters. Only a wide section with windows has such an edge. */
+export const sunkBy = (part: Part, longest: number, facade: number) => ((part[0] - part[1]) / 2 > 6 && longest > 9 && facade !== FACADE.plain ? 1 : 0);
+
 /** Whether someone on the street sees a cornice, attic windows and maybe a balcony on this mansard house, which `trim.ts` adds. `height` is its tallest part and `tall` its top above the ground. */
 export function trimsAttic(part: Part, height: number, tall: number, style: Look) {
   const rise = part[3] / 2;
@@ -239,8 +242,7 @@ function partWriter(parts: Part[], known: (id: string | 0) => number, ground: Gr
       const at = (p: THREE.Vector2, k: number): Spot => { const t = (k / 7) * (Math.PI / 2), q = c.clone().lerp(p, Math.cos(t)); return [q.x, q.y, eaves + rise * Math.sin(t)]; };
       for (let k = 0; k < 7; k++) ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length]; face(at(a, k), at(b, k), at(b, k + 1)); face(at(a, k), at(b, k + 1), at(a, k + 1)); });
     } else {
-      // A flat roof sits a little below the top of a wide wall.
-      const deck = top - base > 6 && longest > 9 && facade !== FACADE.plain ? top - 1 : top;
+      const deck = top - sunkBy(p, longest, facade);
       all.cover(THREE.ShapeUtils.triangulateShape(ring, []), (i) => all.put(ring[i].x, deck + foot, -ring[i].y, 0, 1, 0, 0, -1, drawn, roofPaint, ring.length));
     }
 

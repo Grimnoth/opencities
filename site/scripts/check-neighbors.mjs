@@ -1,6 +1,7 @@
 // Compares every two maps that overlap: the ground, the bridges and the wide roads should line up, so roaming from one to the other is smooth.
 // npm run neighbors                 every pair
 // npm run neighbors -- us/camden    only the pairs with this place
+// On GitHub, NEIGHBORS_OF lists the places that a pull request changes, and lean.mjs downloads only those and the maps they overlap.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -87,7 +88,7 @@ export function crowd({ center: [lat, lon], reach }, others) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const root = join(dirname(fileURLToPath(import.meta.url)), "../.."), only = process.argv[2]?.replace(/^places\/|\/$/g, ""), json = (f) => JSON.parse(readFileSync(f, "utf8"));
+  const root = join(dirname(fileURLToPath(import.meta.url)), "../.."), asked = process.argv[2] ?? process.env.NEIGHBORS_OF, only = asked === undefined ? null : new Set(asked.split(" ").map((id) => id.replace(/^places\/|\/$/g, ""))), json = (f) => JSON.parse(readFileSync(f, "utf8"));
   const dirs = (p) => readdirSync(p, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
   const maps = [...dirs(join(root, "places")).flatMap((c) => dirs(join(root, "places", c)).map((n) => [`${c}/${n}`, join(root, "places", c, n)])), ...Object.entries(json(join(root, "examples/links.json"))).map(([id, f]) => [id, join(root, f)])]
     .filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => ({ id, folder, place: json(join(folder, "place.json")) }));
@@ -97,7 +98,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   let pairs = 0;
   maps.sort((a, b) => a.id.localeCompare(b.id));
   for (const [i, a] of maps.entries()) for (const b of maps.slice(i + 1)) {
-    if (!touch(a.place, b.place) || (only && a.id !== only && b.id !== only)) continue;
+    if (!touch(a.place, b.place) || (only && !only.has(a.id) && !only.has(b.id))) continue;
     pairs++;
     const { ground, bridges, roads } = compare(read(a), read(b)), name = `${a.id} + ${b.id}`, bad = [];
     if (ground > LIMITS.ground) bad.push("the ground is at different heights");
@@ -108,7 +109,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     if (bad.length && !known) process.exitCode = 1;
   }
   for (const m of maps) {
-    if (only && m.id !== only) continue;
+    if (only && !only.has(m.id)) continue;
     const { near, at } = crowd(m.place, maps.filter((o) => o !== m && touch(m.place, o.place)).map((o) => ({ id: o.id, center: o.place.center, reach: o.place.reach })));
     if (near.length > DRAWN) console.log(`! ${m.id}: ${near.length} neighbors are close to ${at.map((n) => n.toFixed(4)).join(", ")}, and the map draws ${DRAWN} at once. ${near.slice(DRAWN).join(" and ")} may be left out there until someone comes closer.`);
   }

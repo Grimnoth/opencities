@@ -1,0 +1,73 @@
+name: Deep reader (trial)
+# Once an hour, when it is on, a second Claude reads one finished pull request in depth and may run its code. It writes down what it would have approved, and changes nothing on GitHub.
+# Off unless a maintainer sets the variable DEEP_READER to "trial" and gives it a key of its own, DEEP_READER_KEY. See docs/deep-reader.md.
+# A job on GitHub that holds a key must never run code from a pull request. So that code only runs in a container without network and keys, made by site/scripts/sandbox.mjs, while the key stays outside. Keep it that way.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Pull request number, or nothing for the next one
+      commit:
+        description: The whole commit to read, with a number. An older one tests the reader on a mistake that we know
+permissions: # Nothing to write
+  contents: read
+  pull-requests: read
+  checks: read
+  statuses: read
+  actions: read # Which versions it has read
+concurrency: deep-reader # One at a time, so the cost has a limit
+jobs:
+  read:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.DEEP_READER == 'trial'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/places/
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: pick
+        if: ${{ !inputs.number }}
+        run: node site/scripts/deep-reader.mjs --pick
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEEP_READER_KEY: ${{ secrets.DEEP_READER_KEY }}
+          DEEP_READER_SHARE: ${{ vars.DEEP_READER_SHARE }}
+      - if: ${{ inputs.number || steps.pick.outputs.number }}
+        id: trees
+        run: |
+          mkdir -p "$RUNNER_TEMP/deep"
+          echo "$NUMBER $COMMIT" > "$RUNNER_TEMP/deep/chosen.txt"
+          docker pull --quiet node:22-bookworm
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm install --prefix "$RUNNER_TEMP/claude" --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.25.0
+          node site/scripts/deep-reader.mjs --trees "$NUMBER" "$COMMIT" "$RUNNER_TEMP/deep"
+        env:
+          NUMBER: ${{ inputs.number || steps.pick.outputs.number }}
+          COMMIT: ${{ inputs.number && inputs.commit || steps.pick.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+      - if: ${{ steps.trees.outcome == 'success' }}
+        run: node site/scripts/deep-reader.mjs --read "$RUNNER_TEMP/deep"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.DEEP_READER_KEY }}
+          ANTHROPIC_SDK: ${{ runner.temp }}/claude/node_modules/@anthropic-ai/sdk/index.mjs
+          DEEP_READER_MODEL: ${{ vars.DEEP_READER_MODEL }}
+      # Also after a failure, so one that can't be read isn't tried every hour
+      - if: ${{ always() && !inputs.number && steps.pick.outputs.number }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deep-reader-${{ steps.pick.outputs.number }}-${{ steps.pick.outputs.sha }}
+          path: |
+            ${{ runner.temp }}/deep/chosen.txt
+            ${{ runner.temp }}/deep/answer.json
+          retention-days: 90

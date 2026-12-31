@@ -94,8 +94,11 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     seat.position.set(x, world.ground(x, z), z); seat.rotation.y = turn; seat.updateMatrix();
     first.setX(m.count, Number(one)); m.setMatrixAt(m.count++, seat.matrix);
   };
+  const lit: LampSpot[] = [];
   return {
     round,
+    /** The lamps that stand nearby and are lit after dark. */
+    lit: lit as readonly LampSpot[],
     keepClear(net: Roads) { paths = net; cx = Infinity; },
     /** Posts with the names of streets, where a city has them. */
     named(near: NonNullable<typeof names>) { names = near; cx = Infinity; },
@@ -105,13 +108,14 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
       cx = x; cz = z;
       const out = new Set<number>(), solid: Post[] = [];
       for (const k of kinds) k.m.count = 0;
+      lit.length = 0;
       spots.forEach((s, i) => {
         if (Math.hypot(s[0] - x, s[2] - z) > REACH) return;
         const p = streetOf(roads, s);
         // From the lamp toward the middle of its street.
         const t = p ? (s[0] - p.ax) * p.dx + (s[2] - p.az) * p.dz : 0, ix = p ? p.ax + p.dx * t - s[0] : 0, iz = p ? p.az + p.dz * t - s[2] : 0, d = Math.hypot(ix, iz) || 1, px = s[0] - (ix / d) * 1.5, pz = s[2] - (iz / d) * 1.5;
         if (!p || (paths && paths.edge(px, pz) < 0.3) || roads.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
-        else { put(kinds[0], px, pz, Math.atan2(ix, iz), false); solid.push({ x: px, z: pz, r: 0.18, tall: 8 }); }
+        else { put(kinds[0], px, pz, Math.atan2(ix, iz), false); solid.push({ x: px, z: pz, r: 0.18, tall: 8 }); lit.push(s); }
       });
       for (const s of country ? [] : signalsNear(roads, x, z, REACH, left, junctions && insideOf(junctions(x, z).boxes))) if ((!paths || paths.edge(s.x, s.z) >= 0.3) && !indoors(s.x, s.z)) { put(kinds[1], s.x, s.z, s.turn, s.first); solid.push({ x: s.x, z: s.z, r: 0.1, tall: 4.4 }); }
       for (const p of names?.(x, z, NAMED) ?? []) { put(kinds[2], p.x, p.z, 0, false); solid.push({ x: p.x, z: p.z, r: 0.06, tall: 3.2 }); }

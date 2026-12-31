@@ -1,1 +1,4 @@
-{ "connector/bay-bridge": "examples/bay/bridge" }
+{
+  "connector/bay-bridge": "examples/bay/bridge",
+  "us/san-francisco-ocean-beach": "examples/ocean-beach/map"
+}

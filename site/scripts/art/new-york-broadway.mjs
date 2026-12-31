@@ -2,13 +2,12 @@
 //   BY=your-github-username node --experimental-strip-types site/scripts/art/new-york-broadway.mjs
 // new-york-broadway.json has the outlines, the stone blocks and the trees from OpenStreetMap, in meters east and north of the place's center.
 // The look is from openly licensed photos, listed in places/us/new-york/SOURCES.md. The map doesn't say where the planters, tables and umbrellas stand, so their spots are made up.
-import { readFileSync, writeFileSync } from "node:fs";
-import { addToScene, saveModel } from "../../../packages/opencities/src/builder/landmark.mjs";
+import { readFileSync } from "node:fs";
 import { along, paver } from "./paving.mjs";
 import { picture, roll, wrap } from "./ribbon.mjs";
 import { fill, inside } from "./square.mjs";
 
-const folder = "places/us/new-york", place = paver(folder, "new-york-broadway.mjs"), data = JSON.parse(readFileSync(new URL("./new-york-broadway.json", import.meta.url), "utf8")), UP = 0.24;
+const place = paver("places/us/new-york", "new-york-broadway.mjs"), data = JSON.parse(readFileSync(new URL("./new-york-broadway.json", import.meta.url), "utf8")), UP = 0.24;
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]), holds = ([x, y], P) => P.reduce((is, [a, b], i) => { const [c, d] = P[(i + 1) % P.length]; return (b > y) !== (d > y) && x < ((c - a) * (y - b)) / (d - b) + a ? !is : is; }, false);
 const sides = (P) => P.map((p, i) => [p, P[(i + 1) % P.length]]);
 /** How far a spot is from a side, and which way that side runs. */
@@ -23,7 +22,7 @@ const looks = {
 
 /** Everything that stands on a plaza. `turn` is an angle from east toward north, and lengths are in meters. `stop` hears the outline of each thing that people bump into, a little inside its edge. They bump into the light version, and step onto anything lower than 60 cm, so there each stands at least `TALL` over the paving. */
 const TALL = 0.75;
-function kit({ near, far, put }, stop) {
+function kit({ near, far, put, stop }) {
   const spot = ([x, y], turn) => (a, b, h) => put(x + a * Math.cos(turn) - b * Math.sin(turn), y + a * Math.sin(turn) + b * Math.cos(turn), h);
   const ring = (at, r, h, n = 10) => Array.from({ length: n }, (_, k) => at(r * Math.cos((2 * k * Math.PI) / n), r * Math.sin((2 * k * Math.PI) / n), h));
   return {
@@ -69,14 +68,6 @@ function kit({ near, far, put }, stop) {
 
 const moved = ([x, y], turn, a, b) => [x + a * Math.cos(turn) - b * Math.sin(turn), y + a * Math.sin(turn) + b * Math.cos(turn)], round = (p, r) => Array.from({ length: 8 }, (_, k) => moved(p, (k * Math.PI) / 4, r, 0));
 
-/** Lets only these outlines stop people, and leaves the paving between them free. `open` would let people through everything. */
-function stopAt(id, building, rings) {
-  const read = (f) => JSON.parse(readFileSync(`${folder}/${f}`, "utf8")), { center } = read("place.json"), model = read(`models/${id}.json`), KY = 111320, KX = KY * Math.cos((center[0] * Math.PI) / 180), whole = (n) => Math.round(n * 1e6) / 1e6;
-  model.houses = rings.map((r) => ({ building, outline: r.map(([x, y]) => [whole(center[0] + y / KY), whole(center[1] + x / KX)]) }));
-  saveModel(folder, model);
-  writeFileSync(`${folder}/scene.json`, JSON.stringify(addToScene(read("scene.json"), model, center)));
-}
-
 const parts = [
   { key: "flatiron", id: "flatiron-plazas", name: "Flatiron Public Plazas", building: "w264645706", at: [-335, -2000], shade: "#e8b53a", rooms: { w474864229: 5.2, r14877917: 6, w530038747: 6 },
     line: [[-372, -2125], [-308, -1868]], notes: "The plazas of Broadway from 22nd to 25th Street, beside the Flatiron Building. Their outlines and each block of granite are from OpenStreetMap. The tan paving, planters, tables and yellow umbrellas are as in openly licensed photos of 2017 to 2025, but the map doesn't say where the planters and tables stand, so their spots are made up. Sizes are estimated. Left out: the lawn, kiosks, clock, signs and the posts along the bike lanes." },
@@ -87,9 +78,8 @@ const parts = [
 const pairs = (v) => Array.from({ length: Math.floor(v.length / 2) }, (_, i) => [v[2 * i] / 2, v[2 * i + 1] / 2]), houses = [...place.scene.buildings.map((b) => pairs(b.slice(2))), ...place.scene.parts.map((b) => pairs(b.slice(typeof b[9] === "string" || b[9] === 0 ? 10 : 11)))];
 for (const part of parts) {
   const { squares, blocks, trees } = data[part.key], line = along(part.line);
-  const stops = [];
-  await place.model({ at: part.at, id: part.id, name: part.name, building: part.building, notes: part.notes, open: false }, (to) => {
-    const { block, planter, table } = kit(to, (ring) => stops.push(ring)), taken = [...blocks, ...trees], close = houses.filter((h) => h.some((p) => dist(p, part.at) < 200)), walled = (p, room) => close.some((h) => holds(p, h) || sides(h).some((s) => from(p, s)[0] < room));
+  await place.model({ at: part.at, id: part.id, name: part.name, building: part.building, notes: part.notes }, (to) => {
+    const { block, planter, table } = kit(to), taken = [...blocks, ...trees], close = houses.filter((h) => h.some((p) => dist(p, part.at) < 200)), walled = (p, room) => close.some((h) => holds(p, h) || sides(h).some((s) => from(p, s)[0] < room));
     let i = part.key.length;
     for (const { outline, holes, look } of squares) { const [image, edge, plain] = looks[look]; fill(to, outline, holes, image, line, { up: UP, edge, plain }); }
     for (const p of blocks) block(p, nearest(p, squares)[1], i++);
@@ -112,7 +102,6 @@ for (const part of parts) {
       }
     }
   });
-  stopAt(part.id, part.building, stops);
   for (const { outline, holes } of squares) for (let u = -60; u <= 60; u += 2.4) for (const [a, b] of inside(outline, holes, line, u, 0.25)) if (b - a > 2.2) place.hold(line, a + 0.8, b - 0.8, u, 1.8, UP - 0.01);
 }
 place.finish("Paving, stone blocks, planters and tables of Broadway's plazas");

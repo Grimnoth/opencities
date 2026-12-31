@@ -3,6 +3,7 @@
 //   B=../other-checkout node site/scripts/frames.mjs fr/paris         this checkout against another one, taking turns
 //   RUNS=7 PHONE=1 OUT=frames.json node site/scripts/frames.mjs fr/paris
 //   WALK=1 also walks. Each checkout needs avatars/a.glb and avatars/clips/{idle,run,jump}.glb from the site in its own site/public.
+//   NIGHT=1 takes the same route after dark.
 //   ANGLE=swiftshader COUNTS=1 RUNS=1 STEPS=12 to count without painting. RAF=1 for the browser's own frame intervals.
 //   ANGLE=vulkan CHROMIUM=/usr/bin/chromium on Asahi Linux. It stops unless Chrome's sandbox and the M2's graphics chip are in use.
 //   VISIT_SECONDS=300 is how long one visit may take.
@@ -121,7 +122,7 @@ async function visit(browser, site, place, part) {
     if (took < trip) { trip = took; ahead = asked - there; }
   }
   if (part && !(trip < 20)) throw Error(`The page's clock can't be compared: an answer took ${trip} ms`);
-  const result = await page.evaluate(async ({ place, STEPS, WARM, raf, walk }) => {
+  const result = await page.evaluate(async ({ place, STEPS, WARM, raf, walk, night }) => {
     document.body.innerHTML = '<div id="city" style="position:fixed;inset:0"></div>';
     const tell = window.timedPart, mark = (name) => tell?.(`${name} ${performance.now()}`);
     delete window.timedPart;
@@ -138,6 +139,7 @@ async function visit(browser, site, place, part) {
     const opens = performance.now() - from;
     mark("");
     await city.complete?.();
+    if (night) city.time("night");
     await new Promise((r) => setTimeout(r, 4000));
     const gl = document.querySelector("#city canvas").getContext("webgl2"), names = gl.getExtension("WEBGL_debug_renderer_info");
     const chip = names ? gl.getParameter(names.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
@@ -192,7 +194,7 @@ async function visit(browser, site, place, part) {
     }
     const assets = performance.getEntriesByType("resource").filter((r) => /\/(street|signs|road-facts)\.json$/.test(r.name) && r.decodedBodySize && r.responseStatus === 200).map((r) => r.name.split("/").pop());
     return { opens, chip, parts, buffer: [gl.drawingBufferWidth, gl.drawingBufferHeight], assets, plate: m.plate };
-  }, { place, STEPS, WARM, raf, walk });
+  }, { place, STEPS, WARM, raf, walk, night: Boolean(process.env.NIGHT) });
   if (part) {
     // An answer on the same wire comes after every mark sent before it.
     await wire.send("Runtime.evaluate", { expression: "0" });

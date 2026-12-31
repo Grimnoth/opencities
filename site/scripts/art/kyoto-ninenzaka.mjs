@@ -30,14 +30,14 @@ await place.model({
   ribbon({ ...to, put: (x, y, h) => to.put(x, y, h + lift(y)) }, line, look, { from: 0, to: line.long, u0: -HALF, u1: HALF, up: UP, across: 2, edge: "stone #8d8b86", plain: "stone #8f8d88" });
   const deep = stairs.long / STEPS, { near, far, put } = to, ground = (s, u) => place.up(...stairs.at(s, u)), tread = (i) => Math.max(...[-1, 0, 1].map((k) => ground((i + 1) * deep, k * HALF))) + 0.04 + RISE, at = (s, u, top) => put(...stairs.at(s, u), top - ground(s, u));
   for (let i = 0; i < STEPS; i++) {
-    const [a, b] = [i * deep, (i + 1) * deep], top = tread(i), below = i ? tread(i - 1) : ground(0, 0) + UP + RISE - 0.02, face = (stone, p, q, r, t) => { near.tri(stone, p, r, q); near.tri(stone, p, t, r); };
+    const [a, b] = [i * deep, (i + 1) * deep], top = tread(i), below = i ? tread(i - 1) : ground(0, 0) + UP + RISE - 0.02, face = (stone, p, q, r, t) => { near.tri(stone, p, q, r); near.tri(stone, p, r, t); };
     for (let k = 0; k < 4; k++) {
       const [u, v] = [k, k + 1].map((n) => -HALF + (n * HALF) / 2), stone = ["stone #9a9892", "stone #918f8a", "stone #a19f98"][Math.floor(3 * roll(i, k))];
       face(stone, at(a, u, top), at(a, v, top), at(b, v, top), at(b, u, top));
       face("stone #7c7a75", at(a, u, below), at(a, v, below), at(a, v, top), at(a, u, top));
     }
     for (const [u, turn] of [[-HALF, 1], [HALF, 0]]) { const [p, q, r, t] = [at(a, u, top), at(b, u, top), at(b, u, ground(b, u) - 0.05), at(a, u, ground(a, u) - 0.05)]; if (turn) face("stone #7c7a75", p, q, r, t); else face("stone #7c7a75", q, p, t, r); }
-    far.tri("stone #8f8d88", at(a, -HALF, top + 0.06), at(b, HALF, top + 0.06), at(a, HALF, top + 0.06)); far.tri("stone #8f8d88", at(a, -HALF, top + 0.06), at(b, -HALF, top + 0.06), at(b, HALF, top + 0.06));
+    far.tri("stone #8f8d88", at(a, -HALF, top + 0.06), at(a, HALF, top + 0.06), at(b, HALF, top + 0.06)); far.tri("stone #8f8d88", at(a, -HALF, top + 0.06), at(b, HALF, top + 0.06), at(b, -HALF, top + 0.06));
   }
 });
 // The lane tilts sideways, up to 28 cm from its middle to its edge. Strips that run across it, one behind the other, follow that. One along it would let shoes sink on the high side.

@@ -4,16 +4,15 @@
   "by": "dark13b",
   "facts": {
     "height": {
-      "value": 10.5,
+      "value": 10,
       "source": "https://www.openstreetmap.org/way/1161247065",
-      "checked": "2026-12-25"
+      "checked": "2026-12-29"
     }
   },
   "shapeSources": [
-    "https://www.openstreetmap.org/way/1161247065",
-    "https://commons.wikimedia.org/wiki/File:Imam_Hussein_Camp_7.jpg"
+    "https://www.openstreetmap.org/way/1161247065"
   ],
-  "notes": "Northern kashi-tiled entrance portal block of Al-Mukhayyam al-Husayni rising to 10.5 m.",
+  "notes": "Plain entrance block on the north side of Al-Mukhayyam.",
   "sections": [
     {
       "outline": [
@@ -34,9 +33,9 @@
           44.030712
         ]
       ],
-      "top": 10.5,
-      "wall": "#2c638e",
-      "roofColor": "#2d7e96",
+      "top": 10,
+      "wall": "#c8ab83",
+      "roofColor": "#b89c74",
       "windows": "none"
     }
   ]

@@ -1,5 +1,5 @@
 /** The moving pictures that a big screen can show, by name. Each is drawn in code, so none is anybody's film, and they need no download. */
-export const SHOWS = ["chevrons", "nebula", "sky", "bubbles", "petals", "suits", "ribbons", "words", "stands", "shards", "glow"] as const;
+export const SHOWS = ["chevrons", "nebula", "sky", "bubbles", "petals", "suits", "ribbons", "words", "stands", "shards", "glow", "tides", "surf", "flock"] as const;
 export type ShowName = (typeof SHOWS)[number];
 
 /** `show(m, size, t)`: `m` is a spot in meters from the screen's middle, along it and across it. `SHOW` picks which one, so the graphics chip only ever gets one at a time. */
@@ -96,6 +96,27 @@ export const showsShader = /* glsl */ `
     // A clear roof with the lights on under it.
     float r = length(s) * 2.0, net = smoothstep(0.42, 0.5, abs(fract(m.x / 8.0) - 0.5)) + smoothstep(0.42, 0.5, abs(fract(m.y / 8.0) - 0.5));
     return mix(vec3(0.62, 0.74, 1.0), vec3(0.42, 0.36, 0.95), 0.5 + 0.5 * sin(t * 0.25 + r * 2.0)) * (0.50 - 0.30 * r * r) * (1.0 - 0.35 * min(net, 1.0)) * (0.88 + 0.12 * soft2(m * 0.12 + t * 0.1));
+    #endif
+    #if SHOW == 11
+      // White light that swells, climbs and crosses, slow like the water under a bridge. It never repeats.
+      float a = clouds(vec2(m.x * 0.010 - t * 0.16, m.y * 0.022 + t * 0.10)), swell = smoothstep(0.42, 0.72, a);
+      float cross = pow(0.5 + 0.5 * sin(m.x * 0.017 + t * 0.55 + 1.4 * sin(m.y * 0.04 + t * 0.21)), 5.0) * smoothstep(0.35, 0.6, soft2(vec2(m.x * 0.004 + t * 0.05, 4.0)));
+      float rise = fract(s.y * 0.8 - t * 0.11 + soft2(vec2(m.x * 0.013, 9.0)) * 1.7), climb = smoothstep(0.0, 0.10, rise) * smoothstep(0.55, 0.10, rise), turn = 0.5 + 0.5 * sin(t * 0.07);
+      return vec3(0.94, 0.97, 1.0) * (0.07 + 0.95 * swell * mix(0.5, 1.0, turn) + 0.8 * cross + 0.85 * climb * (1.0 - 0.75 * turn));
+    #endif
+    #if SHOW == 12
+      // Waves that roll in under an evening sky, soft and out of focus, all the way around a tower.
+      vec2 ring = vec2(cos(s.x * 6.2832), sin(s.x * 6.2832)); float y = s.y + 0.5, shore = 0.42 + 0.05 * (soft2(ring * 2.0 + t * 0.10) - 0.5), deep = 1.0 / (1.25 - min(y, shore) * 2.0);
+      float sky = clouds(ring * 1.6 + vec2(t * 0.05, y * 1.2)), swell = sin(deep * 9.0 + t * 0.8 + 5.0 * soft2(ring * 2.2 + t * 0.06)), foam = smoothstep(0.35, 1.0, swell) * smoothstep(0.25, 0.65, soft2(ring * 4.0 + vec2(t * 0.12, deep * 1.5)));
+      vec3 air = mix(mix(vec3(0.95, 0.44, 0.26), vec3(0.62, 0.32, 0.55), smoothstep(0.40, 0.72, y)), vec3(0.18, 0.24, 0.58), smoothstep(0.60, 1.0, y)) * (0.45 + 0.75 * sky), sea = mix(mix(vec3(0.03, 0.12, 0.28), vec3(0.10, 0.28, 0.44), 0.5 + 0.5 * swell), vec3(0.70, 0.84, 0.90), foam);
+      return mix(sea, air, smoothstep(shore - 0.10, shore + 0.10, y));
+    #endif
+    #if SHOW == 13
+      // Birds that cross a pale sky, as large soft shapes.
+      vec2 ring = vec2(cos(s.x * 6.2832), sin(s.x * 6.2832)); float y = s.y + 0.5, bird = 0.0, cells = max(4.0, floor(size.x / 20.0));
+      vec3 c = mix(vec3(0.82, 0.58, 0.44), vec3(0.24, 0.42, 0.70), y) * (0.50 + 0.6 * clouds(ring * 1.8 + vec2(t * 0.06, y)));
+      for (float k = 0.0; k < 2.0; k++) { float x = fract(s.x + 0.5 - t * (0.012 + 0.006 * k) + k * 0.37) * cells, i = floor(x), r = h21(vec2(i, k + 3.0)); vec2 f = vec2((fract(x) - 0.5) * size.x / cells, m.y - (r - 0.5) * size.y * 0.6 - sin(t * 0.5 + r * 9.0) * 2.0); float flap = sin(t * (2.6 + r) + r * 20.0) * 0.55, wing = abs(f.y - abs(f.x) * flap) - 2.3 * (1.0 - abs(f.x) / 8.0); bird = max(bird, smoothstep(1.3, -1.3, wing) * smoothstep(8.5, 6.5, abs(f.x)) * step(0.25, r)); }
+      return mix(c, vec3(0.03, 0.04, 0.10), bird * 0.9);
     #endif
   }
 `;

@@ -1,0 +1,159 @@
+{
+  "id": "uz/khiva",
+  "name": "Khiva",
+  "region": "Xorazm Region",
+  "country": "Uzbekistan",
+  "names": {
+    "zh": {
+      "name": "希瓦",
+      "region": "花拉子模州"
+    },
+    "es": {
+      "name": "Xiva",
+      "region": "Provincia de Corasmia"
+    },
+    "fr": {
+      "name": "Khiva",
+      "region": "Province de Khorezm"
+    },
+    "ja": {
+      "name": "ヒヴァ",
+      "region": "ホラズム州"
+    },
+    "de": {
+      "name": "Chiwa",
+      "region": "Provinz Xorazm"
+    },
+    "pt": {
+      "name": "Xiva",
+      "region": "Corásmia (província)"
+    },
+    "it": {
+      "name": "Xiva",
+      "region": "Regione di Khorezm"
+    },
+    "ko": {
+      "name": "히바",
+      "region": "호레즘주"
+    },
+    "hi": {
+      "name": "Xiva",
+      "region": "ख़ोरज़्म प्रान्त"
+    },
+    "pl": {
+      "name": "Xiva",
+      "region": "Wilajet chorezmijski"
+    },
+    "ru": {
+      "name": "Хива",
+      "region": "Хорезмская область"
+    },
+    "he": {
+      "name": "Xiva",
+      "region": "Xorazm Viloyati"
+    },
+    "fi": {
+      "name": "Xiva",
+      "region": "Xorazmin alue"
+    },
+    "ar": {
+      "name": "خيوة",
+      "region": "ولاية خوارزم"
+    },
+    "id": {
+      "name": "Xiva",
+      "region": "Provinsi Xorazm"
+    },
+    "tr": {
+      "name": "Hive",
+      "region": "Harezm ili"
+    },
+    "vi": {
+      "name": "Xiva",
+      "region": "Xorazm (tỉnh)"
+    },
+    "ne": {
+      "name": "Xiva",
+      "region": "Xorazm Viloyati"
+    },
+    "th": {
+      "name": "Xiva",
+      "region": "Xorazm Viloyati"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.3783,
+    60.361
+  ],
+  "reach": 2500,
+  "elevation": 95.4,
+  "population": 95246,
+  "populationSource": "https://www.openstreetmap.org/way/110260748",
+  "qualifies": "Khiva has about 95,246 people.",
+  "osm": "way/110260748",
+  "wikidata": "Q486195",
+  "style": "khiva",
+  "maintainers": [
+    "Nuruddinjr"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 3879,
+    "drawn": 12183,
+    "recorded": 8,
+    "floors": 3231,
+    "guessed": 8944,
+    "sections": 36,
+    "bridges": 6,
+    "trees": 1016,
+    "mappedTrees": 0
+  },
+  "relief": 9,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      41.3783,
+      60.3578
+    ],
+    "facing": 235,
+    "distance": 230,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      41.37858,
+      60.35752
+    ],
+    "facing": 120
+  },
+  "landmarks": [
+    {"id":"w178606424","name":"Kalta Minor","wikidata":"Q4294004","names":{"es":"Kalta Minor","fr":"Kalta Minor","de":"Kalta Minor","it":"Minareto Kalta Minor","ko":"칼타 미노르","ru":"Минарет Кальта-Минар","ar":"كالتا مينار","tr":"Kalta Minar"}},
+    {"id":"w185036985","name":"Islam Khodja Minaret","wikidata":"Q28122558","names":{"de":"Minarett Islam Khodja","ru":"Минарет Ислам-ходжа","ar":"مئذنة إسلام خوجة"}},
+    {"id":"w979663515","name":"Juma Mosque","wikidata":"Q4160568","also":["w185051424"],"names":{"de":"Freitagsmoschee von Xiva","it":"Moschea Juma","ru":"Джума мечеть","ar":"مسجد الجمعة","tr":"Hive Cuma Camii"}},
+    {"id":"r2469174","name":"Pahlavan Mahmud Mausoleum","wikidata":"Q4273777","names":{"zh":"帕拉翁·马哈穆德陵墓","es":"Mausoleo de Pahlavon Mahmud","fr":"Mausolée Pakhlavan Mahmoud","de":"Pahlawan-Mahmud-Mausoleum","it":"Mausoleo di Pahlavon Mahmud","ru":"Мавзолей Пахлаван-Махмуда"}},
+    {"id":"r2469418","name":"Tash Hauli Palace"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Building footprints missing from OpenStreetMap"
+    }
+  ]
+}

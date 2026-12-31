@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { buildRails, carShape, lineOf } from "../src/engine/rails.ts";
+import { supportsOf } from "../src/engine/gondolas.ts";
 import { timeline } from "../src/engine/timetable.ts";
 import { checkRails } from "../src/check.mjs";
 import { clearBlocks, layViaducts, onMap } from "../src/builder/viaducts.mjs";
@@ -15,78 +16,88 @@ const small = () => ({
 });
 const build = (data) => buildRails(data, () => 0, { defines: {}, uniforms: {} }, async () => {});
 
+// The parts of the aerial lifts in what was built: towers and stations, ropes, then the cabins of each lift.
+const liftOf = (rails) => rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
+const spotsOf = (cabins) => Array.from({ length: cabins.count }, (_, i) => cabins.instanceMatrix.array.slice(i * 16 + 12, i * 16 + 15));
+const lift = (points, more) => ({ ...small(), gondolas: [{ id: 1, points, ...more }] });
+const far = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
+
 test("aerial lifts use mapped supports and move upright cabins in opposite directions", async () => {
-  const data = small();
-  data.gondolas = [{ id: 1, points: [[0, 0, 1], [100, 0, 0], [200, 0, 1]] }];
+  const data = lift([[0, 0, 1], [100, 0, 0], [200, 0, 1]]);
   assert.deepEqual(checkRails(data), []);
-  const rails = await build(data);
-  const [towers, cables, cabins] = rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
-  assert.equal(towers.count, 6);
+  assert.equal(supportsOf(data.gondolas[0], () => 0, () => 3.7).stops.length, 3);
+  const rails = await build(data), [towers, cables, cabins] = liftOf(rails);
   assert.ok(cables.geometry.attributes.position.count > 8);
-  const position = (i) => cabins.instanceMatrix.array.slice(i * 16 + 12, i * 16 + 15);
   rails.clock(1);
-  const left = position(0), right = position(cabins.count / 2);
+  const before = spotsOf(cabins), going = (sign) => before.findIndex(([x, , z]) => x > 40 && x < 160 && Math.sign(z) === sign), [a, b] = [going(1), going(-1)];
   rails.clock(2);
-  const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]));
-  assert.ok(position(0)[0] < left[0] && position(cabins.count / 2)[0] > right[0]);
-  near(distance(right, position(cabins.count / 2)), 5);
+  const after = spotsOf(cabins);
+  assert.ok((after[a][0] - before[a][0]) * (after[b][0] - before[b][0]) < 0);
+  near(far(before[a], after[a]), 5);
   assert.ok(cabins.instanceMatrix.array.every(Number.isFinite));
-  const version = cabins.instanceMatrix.version;
-  rails.follow(3000);
-  rails.clock(3);
+  // Upright: the up axis of every cabin stays straight up.
+  for (let i = 0; i < cabins.count; i++) near(cabins.instanceMatrix.array[i * 16 + 5], 1);
+  const { version } = cabins.instanceMatrix;
+  rails.follow(3000); rails.clock(3);
   assert.equal(cabins.instanceMatrix.version, version);
-  rails.follow(500);
-  rails.clock(4);
+  rails.follow(500); rails.clock(4);
   assert.ok(cabins.instanceMatrix.version > version);
   let disposed = 0;
-  for (const resource of [cabins, towers, cables.geometry, cabins.geometry, cabins.material, cables.material]) {
-    resource.addEventListener("dispose", () => disposed++);
-  }
+  const parts = [cabins, towers.geometry, cables.geometry, cabins.geometry, cabins.material, cables.material];
+  for (const part of parts) part.addEventListener("dispose", () => disposed++);
   rails.dispose();
-  assert.equal(disposed, 6);
+  assert.equal(disposed, parts.length);
 });
 
-test("aerial lifts get dark at night", async () => {
-  const data = small(), uNight = { value: 0 };
-  data.gondolas = [{ id: 1, points: [[0, 0, 1], [100, 0, 1]] }];
-  const rails = await buildRails(data, () => 0, { defines: {}, uniforms: { uNight } }, async () => {});
-  const [towers, cables, cabins] = rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
-  const bright = () => [towers, cables, cabins].map((m) => m.material.color.g);
-  rails.clock(1);
-  const day = bright();
-  near(day[0], 1);
-  uNight.value = 1;
-  rails.clock(2);
-  bright().forEach((v, i) => assert.ok(v < day[i] * 0.3));
+test("an aerial lift climbs a cliff, and its lower station stays on the ground", () => {
+  // 220 m up over 330 m, and the ground bulges toward the cabins.
+  const cliff = (x) => 220 * Math.max(0, Math.min(1, x / 330)) ** 0.6, data = lift([[-20, 0, 1], [350, 0, 1]]).gondolas[0], seen = [];
+  const { stops, steepest, down } = supportsOf(data, cliff, (s) => { seen.push(s); return 3.5 + s; });
+  assert.ok(steepest > 0.6 && steepest < 1.6, `${steepest}`);
+  near(stops[0].y, 11, 1.5); near(stops.at(-1).y - 220, 11, 1.5);
+  assert.ok(stops.length > 2, "a tower stands where the cliff would touch the cabins");
+  for (const s of stops) assert.ok(s.y - s.base < 46, `${s.y - s.base} m high`);
+  assert.ok(down > 4 && Math.max(...seen) > 0.6);
 });
 
-test("aerial lifts reject empty spans and invalid station flags", () => {
-  for (const points of [[], [[0, 0, 1], [0, 0, 0]], [[0, 0, 1], [10, 0, 2]]]) {
-    assert.ok(checkRails({ ...small(), gondolas: [{ id: 1, points }] }).some((m) => m.includes("gondolas")));
+test("cabins never touch the ground, whatever its shape", async () => {
+  const shapes = { cliff: (x) => (x > 200 ? 180 : 0), ridge: (x) => 90 * Math.exp(-(((x - 200) / 60) ** 2)), valley: (x) => 80 * Math.cos((x / 400) * Math.PI * 2), down: (x) => -0.9 * x };
+  for (const [name, ground] of Object.entries(shapes)) for (const shuttle of [undefined, 1, 6]) {
+    const data = lift([[0, 0, 1], [400, 0, 1]], { shuttle }), rails = await buildRails(data, ground, { defines: {}, uniforms: {} }, async () => {}), [, , cabins] = liftOf(rails);
+    cabins.geometry.computeBoundingBox();
+    const { min } = cabins.geometry.boundingBox;
+    for (let t = 0; t < 300; t += 0.5) { rails.clock(t); for (const [x, y] of spotsOf(cabins)) assert.ok(y + min.y > ground(x) + 0.2, `${name} ${shuttle}: ${(y + min.y - ground(x)).toFixed(1)} m at ${x.toFixed(0)}`); }
+    rails.dispose();
   }
+});
+
+test("a cable car's two cabins go back and forth, wait at the ends, and pass in the middle", async () => {
+  const rails = await build(lift([[0, 0, 1], [500, 0, 1]], { shuttle: 1, holds: 60 })), [, , cabins] = liftOf(rails);
+  assert.equal(cabins.count, 2);
+  rails.clock(0);
+  assert.deepEqual(spotsOf(cabins).map(([x]) => Math.round(x)), [500, 0]);
+  let still = 0, last = null, top = 0;
+  for (let t = 0; t < 400; t += 1) { rails.clock(t); const [a, b] = spotsOf(cabins); near(a[0] + b[0], 500, 0.5); if (last) { const d = far(a, last); top = Math.max(top, d); if (d < 1e-6) still++; } last = a; }
+  assert.ok(still > 60 && top > 6 && top < 7.3, `${still} ${top}`);
+  rails.dispose();
+});
+
+test("aerial lifts follow the light of the city", async () => {
+  const uNight = { value: 0 }, rails = await buildRails(lift([[0, 0, 1], [100, 0, 1]]), () => 0, { defines: {}, uniforms: { uNight } }, async () => {});
+  for (const part of liftOf(rails)) assert.equal(part.material.uniforms.uNight, uNight);
+});
+
+test("aerial lifts reject empty spans, invalid station flags and odd cabins", () => {
+  for (const points of [[], [[0, 0, 1], [0, 0, 0]], [[0, 0, 1], [10, 0, 2]]]) assert.ok(checkRails(lift(points)).some((m) => m.includes("gondolas")));
+  for (const more of [{ shuttle: 0 }, { shuttle: 1.5 }, { holds: 900 }, { speed: 40 }, { paint: "red" }]) assert.ok(checkRails(lift([[0, 0, 1], [90, 0, 1]], more)).some((m) => m.includes("gondolas")), JSON.stringify(more));
 });
 
 test("close approach pylons keep the cable and cabin level through a station", async () => {
-  const data = small();
-  data.gondolas = [{ id: 1, points: [[-95, 0, 1], [-17, 0, 0], [-12, 0, 0], [0, 0, 1], [12, 0, 0], [95, 0, 1]] }];
-  const rails = await build(data);
-  const [, cables, cabins] = rails.group.children.find((child) => child.isGroup && child.children[1]?.isLineSegments).children;
-  const vertices = cables.geometry.attributes.position.array, original = vertices.slice();
+  const rails = await build(lift([[-95, 0, 1], [-17, 0, 0], [-12, 0, 0], [0, 0, 1], [12, 0, 0], [95, 0, 1]])), [, cables, cabins] = liftOf(rails), vertices = cables.geometry.attributes.position.array;
   let passes = 0;
-  for (let i = 0; i < vertices.length; i += 3) {
-    if (Math.abs(vertices[i]) <= 12) near(vertices[i + 1], 11);
-  }
-  for (let frame = 0; frame < 400; frame++) {
-    rails.clock(frame / 20);
-    const m = cabins.instanceMatrix.array;
-    for (let i = 0; i < cabins.count; i += 4) {
-      if (Math.abs(m[16 * i + 12]) > 8) continue;
-      passes++;
-      near(m[16 * i + 13], 11 - 0.75);
-    }
-  }
+  for (let i = 0; i < vertices.length; i += 3) if (Math.abs(vertices[i]) <= 12) near(vertices[i + 1], 11);
+  for (let frame = 0; frame < 400; frame++) { rails.clock(frame / 20); for (const [x, y] of spotsOf(cabins)) if (Math.abs(x) <= 8) { passes++; near(y, 11); } }
   assert.ok(passes > 20);
-  assert.deepEqual(vertices, original);
   rails.dispose();
 });
 

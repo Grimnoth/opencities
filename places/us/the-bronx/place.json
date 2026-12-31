@@ -1,0 +1,211 @@
+{
+  "id": "us/the-bronx",
+  "name": "The Bronx",
+  "region": "New York",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "布朗克斯",
+      "region": "纽约州"
+    },
+    "es": {
+      "name": "The Bronx",
+      "region": "Nueva York"
+    },
+    "fr": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "ja": {
+      "name": "The Bronx",
+      "region": "ニューヨーク"
+    },
+    "de": {
+      "name": "Bronx",
+      "region": "New York"
+    },
+    "pt": {
+      "name": "The Bronx",
+      "region": "Nova Iorque"
+    },
+    "it": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "ko": {
+      "name": "The Bronx",
+      "region": "뉴욕"
+    },
+    "hi": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "pl": {
+      "name": "The Bronx",
+      "region": "Nowy Jork"
+    },
+    "ru": {
+      "name": "Бронкс",
+      "region": "Нью-Йорк"
+    },
+    "he": {
+      "name": "The Bronx",
+      "region": "ניו יורק"
+    },
+    "fi": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "ar": {
+      "name": "The Bronx",
+      "region": "نيو يورك"
+    },
+    "id": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "tr": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "vi": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "ne": {
+      "name": "The Bronx",
+      "region": "New York"
+    },
+    "th": {
+      "name": "The Bronx",
+      "region": "New York"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.852,
+    -73.853
+  ],
+  "reach": 7300,
+  "population": 1472654,
+  "populationSource": "https://www.openstreetmap.org/relation/9691916",
+  "qualifies": "The Bronx has about 1,472,654 people.",
+  "osm": "relation/9691916",
+  "wikidata": "Q18426",
+  "within": { "city": "New York", "wikidata": "Q60", "source": "https://en.wikipedia.org/wiki/The_Bronx", "checked": "2026-12-30" },
+  "style": "the-bronx",
+  "maintainers": [
+    "william-wei-zhu"
+  ],
+  "photos": [
+    1460,
+    3358,
+    7665
+  ],
+  "photoSpots": {
+    "near": [
+      40.8285,
+      -73.9245
+    ],
+    "mid": [
+      40.8585,
+      -73.8815
+    ]
+  },
+  "most": 34000,
+  "counts": {
+    "mapped": 141630,
+    "drawn": 34000,
+    "recorded": 31747,
+    "floors": 96,
+    "guessed": 2157,
+    "sections": 578,
+    "bridges": 2620,
+    "trees": 100000,
+    "mappedTrees": 178978,
+    "joined": 107630,
+    "blocks": 50505,
+    "canopy": 266000
+  },
+  "relief": 73,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      40.8297,
+      -73.9263
+    ],
+    "facing": 72,
+    "distance": 430,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      40.82765,
+      -73.92725
+    ],
+    "facing": 18,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"r2435389","name":"Yankee Stadium","wikidata":"Q753529","names":{"zh":"洋基体育场","es":"Yankee Stadium","fr":"Yankee Stadium","ja":"ヤンキー・スタジアム","de":"Yankee Stadium","pt":"New Yankee Stadium","it":"Yankee Stadium","ko":"양키 스타디움","hi":"यांकी स्टेडियम","pl":"Yankee Stadium","ru":"Янки-стэдиум","he":"יאנקי סטדיום","fi":"Yankee Stadium","ar":"ملعب يانكي","id":"Stadion Yankee","tr":"Yankee Stadium","vi":"Sân vận động Yankee"}},
+    {"id":"w284841204","name":"Bronx Zoo","wikidata":"Q739792","names":{"zh":"布朗克斯动物园","es":"Zoológico del Bronx","fr":"Zoo du Bronx","ja":"ブロンクス動物園","de":"Bronx Zoo","pt":"Zoológico do Bronx","it":"Zoo del Bronx","ko":"브롱크스 동물원","pl":"Bronx Zoo","ru":"Бронксский зоопарк","he":"גן החיות ברונקס","fi":"Bronxin eläintarha","ar":"حديقة حيوانات برونكس","id":"Bronx Zoo","tr":"Bronx Hayvanat Bahçesi","vi":"Sở thú Bronx"}},
+    {"id":"w284835739","name":"New York Botanical Garden","wikidata":"Q636275","names":{"zh":"纽约植物园","es":"Jardín Botánico de Nueva York","fr":"Jardin botanique de New York","ja":"ニューヨーク植物園","de":"New York Botanical Garden","pt":"Jardim Botânico de Nova Iorque","it":"Giardino botanico di New York","ko":"뉴욕 식물원","ru":"Нью-Йоркский ботанический сад","he":"הגנים הבוטניים של ניו יורק","fi":"New Yorkin kasvitieteellinen puutarha","ar":"الحديقة النباتية في نيويورك","id":"New York Botanical Garden","tr":"New York Botanik Bahçesi"}},
+    {"id":"w392614465","name":"Bronx-Whitestone Bridge","wikidata":"Q125543","shape":[{"ends":[[40.8067,-73.83273],[40.7974,-73.82677]],"width":24,"low":38,"high":50},{"ends":[[40.804955,-73.83142],[40.804829,-73.831733]],"width":6,"low":0,"high":115},{"ends":[[40.799272,-73.827767],[40.799155,-73.828087]],"width":6,"low":0,"high":115}],"names":{"zh":"布朗克斯白石大橋","es":"Puente Bronx-Whitestone","fr":"Pont de Bronx–Whitestone","ja":"ブロンクス・ホワイトストーン橋","de":"Bronx-Whitestone Bridge","ko":"브롱크스-화이트스톤교","ru":"Мост Бронкс — Уайтстоун","he":"גשר ברונקס וייטסטון","ar":"جسر برونكس - وايتستون"}},
+    {"id":"w276273847","name":"Hall of Fame for Great Americans","wikidata":"Q1508557","also":["w276273858"],"names":{"zh":"美国伟人名人堂","es":"Salón de la Fama para Americanos Ilustres","fr":"Hall of Fame for Great Americans","ja":"偉大なアメリカ人の殿堂","de":"Hall of Fame for Great Americans","it":"Hall of Fame for Great Americans","ko":"위대한 미국인 명예의 전당","ru":"Зал славы великих американцев","he":"היכל התהילה לאמריקאים הגדולים","ar":"قاعة المشاهير الأمريكيين العظماء"}}
+  ],
+  "private": [
+    "w282138109",
+    "n5161822854"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "NYC Office of Technology and Innovation, Building Footprints",
+      "license": "No restrictions (NYC Administrative Code 23-502)",
+      "url": "https://data.cityofnewyork.us/d/5zhs-2jue",
+      "used": "Heights of buildings that the map has no height for"
+    },
+    {
+      "name": "NYC Parks, Forestry Tree Points",
+      "license": "No restrictions (NYC Administrative Code 23-502)",
+      "url": "https://data.cityofnewyork.us/d/hn5i-inap",
+      "used": "Positions and species of trees. Their heights are estimated from the trunk size"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bronx-stadium.mjs",
+      "used": "Shape of Yankee Stadium"
+    },
+    {
+      "name": "william-wei-zhu",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/bronx-conservatory.mjs",
+      "used": "Shape of Enid A. Haupt Conservatory"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "USGS 3D Elevation Program, laser scan NY_NewYorkCity",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Heights and shapes of the landmarks we modeled"
+    }
+  ]
+}

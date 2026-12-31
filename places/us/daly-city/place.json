@@ -109,17 +109,20 @@
   },
   "counts": {
     "mapped": 159179,
-    "drawn": 40625,
+    "drawn": 46718,
     "recorded": 26864,
     "floors": 305,
     "guessed": 13456,
     "sections": 1906,
     "bridges": 1101,
-    "trees": 66106,
-    "mappedTrees": 6106,
+    "trees": 66079,
+    "mappedTrees": 6088,
     "canopy": 169093,
     "measured": 40351,
-    "notMeasured": 278
+    "notMeasured": 278,
+    "joined": 109944,
+    "blocks": 53835,
+    "ownHouses": 6093
   },
   "relief": 235,
   "built": "2026-12-26",
@@ -148,6 +151,7 @@
     {"id":"w886832530","name":"Daly City History Museum"}
   ],
   "private": ["w258791045", "w390056865"],
+  "ownHouses": [{"at":[37.6925,-122.4865],"reach":1500}],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

@@ -66,6 +66,11 @@ test("a landmark without its own shape is only an idea", () => {
   assert.match(look[0], /w1 and w2 are 50 m apart/);
 });
 
+test("a map that left out many of its houses says so, and one that joined them into blocks doesn't", () => {
+  const advice = (counts, scene) => adviseOn({ kind: "city", center: [40, -75], counts }, scene, { outlines: new Map(), shaped: new Set() }).look.length;
+  assert.deepEqual([advice({ mapped: 159179, drawn: 40625 }, {}), advice({ mapped: 159179, drawn: 40625 }, { joinedFrom: 40000 }), advice({ mapped: 45000, drawn: 40625 }, {}), advice(undefined, {})], [1, 0, 0, 0]);
+});
+
 test("a pull request checks its own places, and every place once shared code changes", () => {
   assert.deepEqual(placesTouched(["places/th/nan/scene.json", "places/th/nan/models/w1.json", "places/it/rome/place.json", "packages/opencities/src/builder/cities/th-nan.mjs", "BUILDING.md", "site/src/app/page.tsx"]), ["places/it/rome", "places/th/nan"]);
   assert.deepEqual(placesTouched(["AGENTS.md"]), []);

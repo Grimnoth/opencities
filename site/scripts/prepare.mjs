@@ -14,6 +14,7 @@ import { bring, slimOf } from "./bring.mjs";
 import { isLarge, sendMaps } from "./maps.mjs";
 import { fingerprintOf, keeperOf, keptOrMade } from "./kept.mjs";
 import { joined } from "./joined.mjs";
+import { factsText, wholeSquare, withOther } from "./parts.mjs";
 import { sendCities } from "./cities.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), ".."), root = join(site, ".."), from = join(root, "places");
@@ -63,8 +64,8 @@ const list = [], credits = {}, works = {}, slim = slimOf(root), came = slim ? sl
 const credit = (user, place, kind) => { const u = (credits[user.toLowerCase()] ??= { user, places: {} }), p = (u.places[place] ??= {}); p[kind] = (p[kind] ?? 0) + 1; return p; };
 /** Every contributed building and where its map is. A building on two maps, such as a bridge tower, looks the same on both. */
 const shaped = source.filter(([, folder]) => existsSync(join(folder, "place.json"))).map(([id, folder]) => {
-  const { center, reach } = json(join(folder, "place.json")), dir = join(folder, "buildings");
-  return { id, center, reach, buildings: existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => json(join(dir, f))) : [] };
+  const { center, reach, part } = json(join(folder, "place.json")), dir = join(folder, "buildings");
+  return { id, center, reach, part, buildings: existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => json(join(dir, f))) : [] };
 });
 const spans = json(join(root, "examples/shared-decks.json"));
 for (const { places } of spans) {
@@ -81,7 +82,7 @@ for (const [id, folder] of source) {
 /** Everything that a place is made from besides its own folder. */
 const given = (id) => {
   const own = shaped.find((s) => s.id === id), beside = shaped.filter((s) => s.id !== id && touch(s, own));
-  return { id, preview, touches: beside.length > 0, near: beside.flatMap((s) => s.buildings), spans: spans.filter((s) => s.places.includes(id)) };
+  return { id, preview, ...(shaped.some((s) => s.part && [s.id, s.part].includes(id)) && { shared: true }), touches: beside.length > 0, near: beside.flatMap((s) => s.buildings), spans: spans.filter((s) => s.places.includes(id)) };
 };
 const folders = new Map(here), facts = {};
 const make = (id) => {
@@ -113,28 +114,35 @@ await keptOrMade(places, make, async (id, made) => {
 for (const [id, folder] of here) {
   const place = withLook(folder, json(join(folder, "place.json")));
   if (place.preferred !== undefined && (!isLink(id) || !validOutline(place.preferred, place.center))) throw new Error(`${id} can only use preferred on a link with a simple outline of [latitude, longitude] points`);
+  if (place.part !== undefined && (!isLink(id) || !shaped.some((s) => s.id === place.part && !isLink(s.id)))) throw new Error(`${id} can only be part of a place that is here`);
+  /** The place that its buildings belong to. */
+  const city = place.part ?? place.id;
   if (preview && place.id !== id) throw new Error(`Expected Bay preview place ${id}, found ${place.id}`);
   const read = (kind) => (existsSync(join(folder, kind)) ? readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json")).map((f) => json(join(folder, kind, f))) : []);
   // What each contributed file is called, so a pull request's certificate can name what it changed.
-  for (const kind of ["buildings", "bridges", "businesses", "models"]) if (existsSync(join(folder, kind))) for (const f of readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json"))) { const x = json(join(folder, kind, f)); works[`${place.id}/${kind}/${f.slice(0, -5)}`] = { name: x.name, id: kind === "models" ? x.building : x.id ?? f, size: x.faces?.reduce((n, q) => n + q.length, 0) ?? x.sections?.length ?? 0, by: x.by }; }
-  const areaInfo = { id, name: place.name, center: place.center, reach: place.reach, ...(isLink(id) && { link: true, preferred: place.preferred }) };
+  for (const kind of ["buildings", "bridges", "businesses", "models"]) if (existsSync(join(folder, kind))) for (const f of readdirSync(join(folder, kind)).filter((f) => f.endsWith(".json"))) { const x = json(join(folder, kind, f)); works[`${city}/${kind}/${f.slice(0, -5)}`] = { name: x.name, id: kind === "models" ? x.building : x.id ?? f, size: x.faces?.reduce((n, q) => n + q.length, 0) ?? x.sections?.length ?? 0, by: x.by }; }
+  const areaInfo = { id, name: place.name, center: place.center, reach: place.reach, ...(isLink(id) && { link: true, preferred: place.preferred ?? (place.part && wholeSquare(place)), part: place.part }) };
   if (preview) { areas.push({ ...areaInfo, spots: facts[id].spots }); continue; }
   // A border is sent only where another map is close enough to matter.
   const border = join(folder, "border.json"), met = shaped.some((s) => s.id !== id && !isLink(s.id) && touch(s, place));
   areas.push({ ...areaInfo, names: place.names, ...(place.walk && { start: place.walk.at }), ...(met && existsSync(border) && { border: json(border).rings }) });
-  if (isLink(id)) continue;
-  for (const who of place.maintainers ?? []) credit(who, place.id, "added");
+  if (isLink(id) && !place.part) continue;
+  if (!place.part) for (const who of place.maintainers ?? []) credit(who, place.id, "added");
   for (const kind of ["buildings", "bridges", "businesses"]) for (const x of read(kind)) {
-    const p = credit(x.by, place.id, kind), sections = x.sections?.length ?? 0;
+    const p = credit(x.by, city, kind), sections = x.sections?.length ?? 0;
     // The building they shaped in the most detail is named on their certificate.
     if (kind === "buildings" && sections > (p.best?.sections ?? 0)) p.best = { id: x.id, name: x.name, sections };
   }
-  for (const x of read("interiors")) credit(x.by, place.id, "buildings");
+  for (const x of read("interiors")) credit(x.by, city, "buildings");
   // A landmark's 3D model counts as a building someone shaped. The most detailed one is named on their certificate.
-  for (const m of read("models")) { const p = credit(m.by, place.id, "buildings"), sections = m.faces.reduce((n, f) => n + f.length, 0); if (sections > (p.best?.sections ?? 0)) p.best = { id: m.building, name: m.name, sections }; }
+  for (const m of read("models")) { const p = credit(m.by, city, "buildings"), sections = m.faces.reduce((n, f) => n + f.length, 0); if (sections > (p.best?.sections ?? 0)) p.best = { id: m.building, name: m.name, sections }; }
+  if (isLink(id)) continue;
   known.push({ id: place.id, name: place.name, center: place.center, wikidata: place.wikidata, walk: place.walk });
-  list.push({ id: place.id, name: place.name, population: place.population, region: place.region, country: place.country, names: place.names, kind: place.kind, picture: existsSync(join(folder, "preview-small.webp")), center: place.center, added: place.added, joined: came[place.id], blossoms: place.blossoms, buildings: place.counts?.drawn ?? null, edits: new Set(read("buildings").map((b) => b.id)).size + read("businesses").length, ...(existsSync(join(folder, "interiors")) && { insides: read("interiors").map((x) => x.id) }) });
+  list.push({ id: place.id, name: place.name, population: place.population, region: place.region, country: place.country, names: place.names, within: place.within ?? undefined, kind: place.kind, picture: existsSync(join(folder, "preview-small.webp")), center: place.center, added: place.added, joined: came[place.id], blossoms: place.blossoms, buildings: place.counts?.drawn ?? null, edits: new Set(read("buildings").map((b) => b.id)).size + read("businesses").length, ...(existsSync(join(folder, "interiors")) && { insides: read("interiors").map((x) => x.id) }) });
 }
+// A part of a city finds it by its Wikidata item, so a city that comes later adopts the parts that are here already.
+const cityOf = new Map(known.filter((p) => p.wikidata).map((p) => [p.wikidata, p.id])), listed = new Map(list.map((p) => [p.id, p]));
+for (const p of list) if (p.within) { const city = listed.get(cityOf.get(p.within.wikidata)); p.within = { city: city?.name ?? p.within.city, ...(city && city !== p && { id: city.id, names: Object.fromEntries(Object.entries(city.names ?? {}).map(([l, n]) => [l, n.name])) }) }; }
 const first = ["us/new-york", "us/chicago", "us/san-francisco", "us/washington", "us/scottsdale"], rank = (p) => { const i = first.indexOf(p.id); return i < 0 ? 99 : i; };
 if (!preview) {
   list.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));
@@ -146,8 +154,15 @@ if (!preview) {
   for (const own of areas) {
     const beside = areas.filter((a) => a !== own && touch(a, own));
     if (!beside.length) continue;
-    const file = join(to, own.id, "place.json"), small = ({ id, name, center, reach, border, link, preferred }) => ({ id, name, center, reach, border, link, preferred, shapes: facts[id].size });
-    writeFileSync(file, JSON.stringify({ ...json(file), beside: beside.map(small), shapes: facts[own.id].size, border: own.border, link: own.link }));
+    const file = join(to, own.id, "place.json"), small = ({ id, name, center, reach, border, link, preferred, part }) => ({ id, name, center, reach, border, link, preferred, part, shapes: facts[id].size });
+    writeFileSync(file, JSON.stringify({ ...json(file), beside: beside.map(small), shapes: facts[own.id].size, border: own.border, link: own.link, preferred: own.preferred }));
+  }
+  // A city on two maps is one place, so each map knows the buildings of the other, and a building's page finds what it needs under the city.
+  for (const { id, part } of areas) if (part && folders.has(part)) {
+    const [a, b] = [part, id].map((one) => { return { file: join(to, one, "facts.json"), facts: json(join(folders.get(one), "facts.json")), spots: facts[one].where }; });
+    writeFileSync(a.file, factsText(withOther(a.facts, b.facts, b.spots)));
+    writeFileSync(b.file, factsText(withOther(b.facts, a.facts, a.spots)));
+    for (const piece of readdirSync(join(to, id, "about"))) { const file = join(to, part, "about", piece); writeFileSync(file, JSON.stringify({ ...json(join(to, id, "about", piece)), ...(existsSync(file) && json(file)) })); }
   }
   // Every landmark, so a search finds it from any other place. One small file for each language, with the English name where there is another.
   mkdirSync(join(to, "landmarks"), { recursive: true });

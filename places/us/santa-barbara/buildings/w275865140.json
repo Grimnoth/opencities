@@ -1,0 +1,213 @@
+{
+  "id": "w275865140",
+  "name": "Santa Barbara Maritime Museum",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/275865140",
+    "https://registry.opendata.aws/usgs-lidar/",
+    "https://commons.wikimedia.org/wiki/File:Santa_Barbara_Maritime_Museum.JPG"
+  ],
+  "notes": "The outline follows OpenStreetMap, and each roof's height is from the USGS laser scan of 2018 (USGS_LPC_CA_SoCal_Wildfires_B4_2018_LAS_2019). The highest point is the roof structure at the northeast end, about 13.8 m above the ground. Colors are estimated from one photo of the front, and the windows are simplified.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.4037591,
+          -119.6938668
+        ],
+        [
+          34.4039825,
+          -119.6936273
+        ],
+        [
+          34.4041027,
+          -119.693792
+        ],
+        [
+          34.4038794,
+          -119.6940315
+        ]
+      ],
+      "top": 9.9,
+      "wall": "#dccfb6",
+      "roof": "gable",
+      "roofHeight": 3.4,
+      "roofColor": "#a5644a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          34.4037305,
+          -119.6938276
+        ],
+        [
+          34.4039539,
+          -119.6935881
+        ],
+        [
+          34.4039825,
+          -119.6936273
+        ],
+        [
+          34.4037591,
+          -119.6938668
+        ]
+      ],
+      "top": 4.7,
+      "wall": "#dccfb6",
+      "roofColor": "#cfc8ba",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          34.4038794,
+          -119.6940315
+        ],
+        [
+          34.4041027,
+          -119.693792
+        ],
+        [
+          34.4041408,
+          -119.6938442
+        ],
+        [
+          34.4039174,
+          -119.6940837
+        ]
+      ],
+      "top": 4.7,
+      "wall": "#dccfb6",
+      "roofColor": "#cfc8ba",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          34.4039533,
+          -119.6935873
+        ],
+        [
+          34.4040388,
+          -119.6934957
+        ],
+        [
+          34.404231,
+          -119.6937591
+        ],
+        [
+          34.4041456,
+          -119.6938507
+        ]
+      ],
+      "top": 7.3,
+      "wall": "#dccfb6",
+      "roofColor": "#a5644a",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          34.4039813,
+          -119.6936256
+        ],
+        [
+          34.4040667,
+          -119.693534
+        ],
+        [
+          34.4041965,
+          -119.6937118
+        ],
+        [
+          34.4041111,
+          -119.6938034
+        ]
+      ],
+      "base": 7.3,
+      "top": 10.6,
+      "wall": "#dccfb6",
+      "roof": "pointed",
+      "roofHeight": 3.1,
+      "roofColor": "#a5644a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          34.404007,
+          -119.6936576
+        ],
+        [
+          34.4040393,
+          -119.693623
+        ],
+        [
+          34.4041125,
+          -119.6937233
+        ],
+        [
+          34.4040803,
+          -119.6937579
+        ]
+      ],
+      "base": 7.3,
+      "top": 12.6,
+      "wall": "#dccfb6",
+      "roofColor": "#cfc8ba",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          34.404007,
+          -119.6936576
+        ],
+        [
+          34.4040313,
+          -119.6936316
+        ],
+        [
+          34.4040551,
+          -119.6936643
+        ],
+        [
+          34.4040309,
+          -119.6936902
+        ]
+      ],
+      "base": 12.6,
+      "top": 13.8,
+      "wall": "#dccfb6",
+      "roofColor": "#cfc8ba",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          34.403675,
+          -119.6938436
+        ],
+        [
+          34.4037127,
+          -119.6938032
+        ],
+        [
+          34.403946,
+          -119.6941228
+        ],
+        [
+          34.4039083,
+          -119.6941632
+        ]
+      ],
+      "top": 1.3,
+      "wall": "#cfc3ab",
+      "roofColor": "#a49a86",
+      "windows": "none"
+    }
+  ]
+}

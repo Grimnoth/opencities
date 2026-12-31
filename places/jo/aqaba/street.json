@@ -40,7 +40,7 @@
 {"id":"n4492236935","name":"Bank of Jordan","kind":"bank","at":[29.53308,35.00354]},
 {"id":"n4578950192","name":"Lena Beauty Salon","kind":"cosmetics","at":[29.53304,35.00715],"address":"Princess Haya Circle","hours":"Mo-Sa 09:00-21:00"},
 {"id":"n4617638891","name":"كفتيريا ابو مينا","kind":"restaurant","at":[29.53232,34.99885],"cuisine":"sandwich"},
-{"id":"n4617640790","name":"Dwakom pharmace","kind":"pharmacy","at":[29.52475,35.01076],"address":"00962780633333 almanarah street","website":"https://www.edawacom.com/","hours":"Mo-Su 09:00-23:00"},
+{"id":"n4617640790","name":"Dwakom pharmace","kind":"pharmacy","at":[29.52475,35.01076],"address":"almanarah street","website":"https://www.edawacom.com/","hours":"Mo-Su 09:00-23:00"},
 {"id":"n4617643191","name":"Al-Aqaba House","kind":"cafe","at":[29.51819,35.00126],"cuisine":"seafood;tea;breakfast;beef_bowl;grill;pizza;coffee_shop;ice_cream;friture;hot_dog"},
 {"id":"n4617734591","name":"marhaba market - شويخ مول","kind":"supermarket","at":[29.544,35.01501]},
 {"id":"n4617734593","name":"alsbaah","kind":"cafe","at":[29.53258,35.00309],"cuisine":"tea;ice_cream;coffee_shop"},

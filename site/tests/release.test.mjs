@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { advice, ahead, behind, decide, farEnough, issue, minutes, minutesLeft, move, pages, still, timing } from "../scripts/release.mjs";
+import { advice, ahead, behind, checkOf, decide, dueAt, farEnough, FULL, issue, LEAD, mainChecks, minutes, minutesLeft, move, pages, plan, soon, still, timing } from "../scripts/release.mjs";
 
 const HOUR = 3_600_000;
 const r = (sha, state, ago) => ({ sha, passed: state === "pass", failed: state === "fail", at: 10 * HOUR - ago * HOUR });
@@ -95,7 +95,49 @@ test("release only ever goes forward on main", async () => {
 
 test("it can wait between two moves, also when GitHub doesn't say when it moved to where it is", () => {
   const moves = [{ after: "b", timestamp: "2026-12-28T09:13:05Z" }, { after: "a", timestamp: "2026-12-28T09:08:36Z" }], at = (t) => Date.parse(`2026-12-28T${t}Z`);
-  assert.deepEqual([minutesLeft(moves, "b", 60, at("09:13:05")), minutesLeft(moves, "b", 60, at("10:12:30")), minutesLeft(moves, "b", 60, at("10:13:05")), minutesLeft(moves, "b", 0, at("09:13:05"))], [60, 1, 0, 0]);
-  assert.deepEqual([minutesLeft([], "b", 60), minutesLeft([{}], "b", 60), minutesLeft(moves, "c", 60, at("12:00:00"))], [60, 60, 60]);
+  const left = (from, tip, every, now) => minutesLeft(dueAt(from, tip, every, now), now);
+  assert.deepEqual([left(moves, "b", 60, at("09:13:05")), left(moves, "b", 60, at("10:12:30")), left(moves, "b", 60, at("10:13:05")), left(moves, "b", 0, at("09:13:05"))], [60, 1, 0, 0]);
+  assert.deepEqual([left([], "b", 60), left([{}], "b", 60), left(moves, "c", 60, at("12:00:00"))], [60, 60, 60]);
   assert.deepEqual([undefined, "", "soon", "-5", "1.5", "0", "30"].map(minutes), [0, 0, 60, 60, 60, 0, 30]);
+});
+test("the job waits by itself only when that fits in its 10 minutes", () => {
+  assert.deepEqual([0, 1, 8, 9, 60].map(soon), [false, true, true, false, false]);
+  assert.match(readFileSync(new URL("../../.github/workflows/release.yml", import.meta.url), "utf8"), /timeout-minutes: 10\n/);
+});
+
+test("one full check of the newest version runs before each move, and not after every merge", () => {
+  const now = 10 * HOUR, due = (left) => now + left * 60_000, light = (sha, ago) => ({ ...r(sha, "skipped", ago), skipped: true }), runs = (sha, ago) => ({ ...r(sha, "wait", ago), running: true });
+  const step = (list, left, more) => plan({ from: "a", tip: list[0]?.sha ?? "a", list, due: due(left), ...more }, now);
+  assert.equal(step([], 0), "stay");
+  // Too soon even for the check, then time for it, then it runs, then it passed a little early.
+  assert.deepEqual([600, LEAD + 1, LEAD, 0, -90].map((left) => step([light("c", 1), light("b", 2)], left)), ["early", "early", "ask", "ask", "ask"]);
+  assert.equal(step([runs("c", 0.1), light("b", 2)], 10), "running");
+  assert.equal(step([r("c", "pass", 0.3)], 5), "later"); assert.equal(step([r("c", "pass", 0.3)], 0), "move");
+  // Main moved on during the check. What passed in this round goes, or it would never end, however late the job starts.
+  assert.equal(step([light("d", 0.1), r("c", "pass", 0.3)], 0), "move"); assert.equal(step([light("d", 0.1), r("c", "pass", 3)], -180), "move");
+  // An older pass waits for the newest version, and goes when that fails, or gives no answer twice.
+  const old = r("b", "pass", 5);
+  assert.equal(step([light("d", 0.1), old], 0), "ask"); assert.equal(step([runs("d", 0.1), old], 0), "running");
+  assert.equal(step([r("d", "fail", 0.1), old], 0), "move"); assert.equal(step([light("d", 0.1), old], 0, { tries: 2 }), "move");
+  assert.equal(step([light("d", 0.1)], 0, { tries: 2 }), "stay"); assert.equal(step([r("d", "fail", 0.1)], 0), "stay");
+  // Trains wait while main fails, so whether a later one mended it is asked at once, and only then.
+  assert.equal(step([light("d", 0.1), r("c", "fail", 0.5)], 600), "ask"); assert.equal(step([light("d", 0.1), { ...r("c", "fail", 0.5), running: true }], 600), "running");
+  assert.equal(step([light("d", 0.1), r("c", "fail", 0.5)], 600, { tries: 2 }), "stay"); assert.equal(step([r("d", "pass", 0.1), r("c", "fail", 0.5)], 600), "later");
+  // Without a time between moves, it asks as soon as something newer landed.
+  assert.equal(plan({ from: "a", tip: "b", list: [light("b", 0)] }, now), "ask"); assert.equal(plan({ from: "a", tip: "b", list: [r("b", "pass", 0.3)] }, now), "move");
+});
+test("a skipped check is no answer, and only main's own checks count", async () => {
+  const run = (sha, minute, more) => ({ head_sha: sha, head_branch: "main", event: "push", path: ".github/workflows/check.yml", status: "completed", conclusion: "skipped", created_at: `2026-12-31T02:${minute}:00Z`, ...more }), full = { event: "workflow_dispatch", path: `.github/workflows/${FULL}`, conclusion: "success" };
+  const get = async (path) => ({ workflow_runs: path.includes(FULL) ? [run("b", 20, full), run("x", 21, { ...full, head_branch: "side" })] : [run("c", 25), run("b", 10), run("y", 30, { event: "pull_request", conclusion: "success" })] });
+  const runs = (await mainChecks(undefined, get)).map(checkOf);
+  assert.deepEqual(runs.map((c) => [c.sha, c.passed, c.failed, c.skipped]), [["c", false, false, true], ["b", true, false, false], ["b", false, false, true]]);
+  assert.equal(decide(runs).to.sha, "b");
+});
+test("the full check does what the checks on main do, under names that let no pull request in", () => {
+  const read = (f) => readFileSync(new URL(`../../.github/workflows/${f}`, import.meta.url), "utf8"), check = read("check.yml"), full = read(FULL), jobs = (y) => [...y.slice(y.indexOf("\njobs:")).matchAll(/^  ([\w-]+):$/gm)].map((m) => m[1]), runs = (y) => [...y.matchAll(/^\s+- run: (.+)$/gm)].map((m) => m[1]), limits = (y) => [...y.matchAll(/^    timeout-minutes: (\d+)/gm)].map((m) => m[1]);
+  assert.deepEqual(runs(full), runs(check)); assert.deepEqual(limits(full), limits(check));
+  assert.deepEqual(jobs(full), jobs(check).map((j) => `full-${j}`));
+  assert.doesNotMatch(full, /secrets\.|cache:|: write|MAPS_URL|ONLY/);
+  for (const f of ["release.yml", "take-back.yml", "auto-merge.yml"]) assert.match(read(f), /workflows: \[Check, Full check/, f);
+  assert.match(read("release.yml"), /^  actions: write/m);
 });

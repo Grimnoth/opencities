@@ -74,7 +74,7 @@ export const railFragment = /* glsl */ `
     else if (kind > 5.5) c = n.y < -0.5 ? vec3(0.40, 0.40, 0.41) : vec3(0.72, 0.73, 0.74);
     else c = vec3(0.70, 0.69, 0.66) * (1.0 + (grain(vPos.xz * 2.0) - 0.5) * 0.08 * close);
     #endif
-    c = mix(c, vec3(0.90, 0.92, 0.95), uSnow * 0.75 * max(n.y, 0.0));
+    c = mix(c, vec3(0.90, 0.92, 0.95), frostAt(vPos.y) * 0.75 * max(n.y, 0.0));
     float sun = 1.0;
     #ifdef PHOTO
     sun = reached(vPos + vec3(0.0, 0.6, 0.0), n);
@@ -152,7 +152,7 @@ export const trainFragment = /* glsl */ `
     #ifdef PHOTO
     if (sun > 0.0) sun *= reached(vPos, n);
     #endif
-    c = mix(c, vec3(1.0), uSnow * 0.7 * smoothstep(0.5, 0.9, n.y));
+    c = mix(c, vec3(1.0), frostAt(vPos.y) * 0.7 * smoothstep(0.5, 0.9, n.y));
     vec3 lit = mix(c * (uShade * mix(vec3(0.50, 0.54, 0.62), vec3(0.64, 0.68, 0.75), 0.5 + 0.5 * n.y) + uBeam * sun * 0.66), dark * (0.35 + 0.65 * uShade), glass);
     lit += uGlare * pow(max(dot(reflect(-eye, n), normalize(uDisc)), 0.0), 40.0) * 0.35 * (1.0 - uStorm) * step(0.5, y);
     if (uCar.z < 0.5) lit = mix(lit, vec3(1.0, 0.84, 0.58), glass * uNight * 0.9 * step(nose, 0.05));

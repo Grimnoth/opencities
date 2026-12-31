@@ -1,0 +1,39 @@
+{
+  "id": "w54513622",
+  "name": "Nailer's Yard Pavilion",
+  "by": "dirk1978",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/54513622",
+    "https://www.bromsgrove.gov.uk/news/posts/nailers-yard-progress-celebrated"
+  ],
+  "notes": "A plain shape. The plan is from OpenStreetMap. The building is newer than the laser scan, so its height of 10 meters, its sloping roof and its colors are estimated from the contributor's own drone video.",
+  "sections": [
+    {
+      "outline": [
+        [
+          52.333498,
+          -2.062755
+        ],
+        [
+          52.33362,
+          -2.062676
+        ],
+        [
+          52.333557,
+          -2.062416
+        ],
+        [
+          52.333435,
+          -2.062495
+        ]
+      ],
+      "top": 10,
+      "roof": "gable",
+      "roofHeight": 3,
+      "wall": "#a33a34",
+      "roofColor": "#b04340",
+      "windows": "none"
+    }
+  ]
+}

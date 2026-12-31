@@ -1,0 +1,180 @@
+{
+  "id": "np/lumbini",
+  "name": "Lumbini",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "Lumbini Sanskritik",
+      "region": "蓝毗尼省"
+    },
+    "es": {
+      "name": "Lumbini Sanskritik",
+      "region": "Provincia de Lumbini"
+    },
+    "fr": {
+      "name": "Lumbini Sanskritik",
+      "region": "Lumbini"
+    },
+    "ja": {
+      "name": "Lumbini Sanskritik",
+      "region": "ルンビニ州"
+    },
+    "de": {
+      "name": "Lumbini Sanskritik",
+      "region": "Provinz Lumbini"
+    },
+    "pt": {
+      "name": "Lumbini Sanskritik",
+      "region": "Província de Lumbini"
+    },
+    "it": {
+      "name": "Lumbini Sanskritik",
+      "region": "Provincia No. 5"
+    },
+    "ko": {
+      "name": "Lumbini Sanskritik",
+      "region": "룸비니주"
+    },
+    "hi": {
+      "name": "Lumbini Sanskritik",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "pl": {
+      "name": "Lumbini Sanskritik"
+    },
+    "ru": {
+      "name": "Lumbini Sanskritik",
+      "region": "Лумбини-Прадеш"
+    },
+    "he": {
+      "name": "Lumbini Sanskritik"
+    },
+    "fi": {
+      "name": "Lumbini Sanskritik"
+    },
+    "ar": {
+      "name": "Lumbini Sanskritik"
+    },
+    "id": {
+      "name": "Lumbini Sanskritik",
+      "region": "Provinsi Nomor 5"
+    },
+    "tr": {
+      "name": "Lumbini Sanskritik",
+      "region": "Lumbini"
+    },
+    "vi": {
+      "name": "Lumbini Sanskritik"
+    },
+    "ne": {
+      "name": "Lumbini Sanskritik",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "th": {
+      "name": "Lumbini Sanskritik"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.479,
+    83.276
+  ],
+  "reach": 4000,
+  "elevation": 98.3,
+  "population": 87383,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/rupandehi/51009__lumbini_sanskritik/",
+  "qualifies": "Lumbini has about 87,383 people.",
+  "osm": "relation/12409344",
+  "wikidata": "Q16954882",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 11089,
+    "drawn": 11089,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 11086,
+    "sections": 22,
+    "bridges": 1,
+    "trees": 52348,
+    "mappedTrees": 6
+  },
+  "relief": 12,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.46961,
+      83.27583
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.4693,
+      83.27583
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w343151593",
+      "name": "Mayadevi Temple",
+      "wikidata": "Q15238480",
+      "names": {
+        "zh": "藍毗尼摩耶夫人寺",
+        "es": "Templo Maya Devi",
+        "fr": "Temple Maya Devi",
+        "ja": "マヤ・デヴィ寺院",
+        "de": "Maya-Devi-Tempel",
+        "hi": "माया देवी मंदिर",
+        "id": "Kuil Maya Dewi",
+        "vi": "Chùa Maya Devi",
+        "ne": "मायादेवी मन्दिर",
+        "th": "วิหารมายาเทวี"
+      }
+    },
+    {
+      "id": "w844764523",
+      "name": "World Peace Pagoda",
+      "wikidata": "Q100989576",
+      "names": {}
+    },
+    {
+      "id": "w343236860",
+      "name": "Royal Thai Monastery",
+      "wikidata": "Q13020937",
+      "names": {
+        "th": "วัดไทยลุมพินี"
+      }
+    },
+    {
+      "id": "w549494385",
+      "name": "Pal Thubten Shedrub Ling Monastery"
+    },
+    {
+      "id": "r4871742",
+      "name": "Lumbini International Research Institute"
+    }
+  ]
+}

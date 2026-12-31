@@ -2,17 +2,19 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { signOut } from "@/components/account";
 import { LINK } from "@/components/dev";
+import { distinctRules, kindsText, type RulePlan } from "@/components/rules";
 import { T, useText } from "@/components/text";
 import { ask, decide as sendAll } from "@/lib/ask";
 import { REPO } from "@/lib/brand";
 import { doesOf, wordsOf, type Answer, type No, type Said, type Undo } from "@/lib/decide";
 import type { Item } from "@/lib/decisions";
 import type { Key } from "@/lib/language";
+import { letsIn, type RulesNow } from "@/lib/rules";
 
 // Submit on /dev/queue: the question before it, what became of each decision, and how to take one back. /api/decide does the work, and lib/decide.ts has the rules.
 
 /** A decision with the pull request that it is about. */
-export type One = { said: Said; i: Pick<Item, "title" | "author" | "card"> };
+export type One = { said: Said; i: Item; rules: RulePlan[] };
 /** One that was submitted, and answered at `at`, which was `heard` by the server's clock. Without an answer it is still being sent. */
 export type Sent = One & { answer: Answer | null; at: number; heard: number };
 export const MAIN = "rounded-lg bg-ink px-4 py-2 font-semibold text-page disabled:opacity-50", SECOND = "rounded-lg border border-line px-4 py-2 font-semibold text-link disabled:opacity-50";
@@ -20,7 +22,7 @@ export const MAIN = "rounded-lg bg-ink px-4 py-2 font-semibold text-page disable
 /** Sends decisions, and forgets who is signed in when GitHub has ended it, so that the page doesn't say that somebody is. */
 export async function decide(...what: Parameters<typeof sendAll>) { if (await sendAll(...what)) await signOut(); }
 
-const WORDS: Partial<Record<No["why"], Key>> = { moved: "dev.decisions.moved", card: "dev.decisions.moved", draft: "dev.why.draft", hold: "dev.state.hold", conflicts: "dev.why.conflicts", claude: "dev.why.claude", waiting: "dev.status.claude", changes: "dev.why.changes" };
+const WORDS: Partial<Record<No["why"], Key>> = { moved: "dev.decisions.moved", card: "dev.decisions.moved", draft: "dev.why.draft", hold: "dev.state.hold", claude: "dev.why.claude", waiting: "dev.status.claude", changes: "dev.why.changes" };
 /** Why one can't be sent. */
 export function Because({ no }: { no: No }) {
   const { t } = useText();
@@ -53,15 +55,17 @@ export const First = ({ says }: { says: string }) => <p className="text-base"><b
 
 const PARTS = [["go", "text-good", "dev.submit.live"], ["not yet", "text-unsure", "dev.submit.notyet"], ["no", "text-bad", "dev.submit.no"]] as const;
 /** The question before anything is sent. It asks GitHub first which of them can be. */
-export function Confirm({ list, me, close, saw, told, undone, send }: { list: One[]; me: string; close: () => void; saw: (d: Said, at: number) => void; told: (a: Answer) => void; undone: (a: Answer) => void; send: (list: One[], asked: number) => void }) {
-  const { t, count } = useText(), box = useRef<HTMLDialogElement>(null), [answers, setAnswers] = useState<Record<number, Answer & { at: number }>>({}), [asked, setAsked] = useState(false);
+export function Confirm({ list, me, now, needs, close, saw, told, undone, send }: { list: One[]; me: string; now: RulesNow | null; needs: Item[]; close: () => void; saw: (d: Said, at: number) => void; told: (a: Answer) => void; undone: (a: Answer) => void; send: (list: One[], asked: number) => void }) {
+  const text = useText(), { t, count } = text, box = useRef<HTMLDialogElement>(null), [answers, setAnswers] = useState<Record<number, Answer & { at: number }>>({}), [asked, setAsked] = useState(false);
   useEffect(() => {
     let gone = false;
     if (!box.current?.open) box.current?.showModal();
     void decide(null, list.map((o) => o.said), (a, at) => { if (!gone) { setAnswers((all) => ({ ...all, [a.number]: { ...a, at } })); told(a); } }).then(() => { if (!gone) setAsked(true); });
     return () => { gone = true; };
   }, [list]);
-  const no = (o: One) => { const a = answers[o.said.number]; return a && "why" in a ? a : null; }, good = list.filter((o) => !no(o)), bad = list.filter(no), leave = () => box.current?.close();
+  const no = (o: One) => { const a = answers[o.said.number]; return a && "why" in a ? a : null; }, good = list.filter((o) => !no(o)), bad = list.filter(no), leave = () => box.current?.close(), rules = distinctRules(good.flatMap((o) => o.rules));
+  const kinds = rules.flatMap((r) => "kind" in r.change ? [r.change.kind] : []), submitted = new Set(good.filter((o) => doesOf(o.said.choice) === "go").map((o) => o.said.number));
+  const more = now && kinds.length ? letsIn(needs.filter((i) => !submitted.has(i.number)), now, kinds) : [];
   const part = (key: string, tone: string, title: string, some: One[], line: (o: One) => ReactNode, more?: ReactNode) => some.length > 0 && (
     <section key={key} className="grid gap-1.5 border-t border-line pt-3">
       <h3 className={`font-semibold ${tone}`}>{title}: {some.length}</h3>
@@ -76,9 +80,16 @@ export function Confirm({ list, me, close, saw, told, undone, send }: { list: On
         <h2 id="submit" className="text-2xl font-semibold">{count("dev.submit", good.length)}</h2>
         {PARTS.map(([does, tone, k]) => {
           const some = good.filter((o) => doesOf(o.said.choice) === does);
-          return part(does, tone, t(k), some, (o) => <>{does === "go" && o.i.card?.first && <First says={o.i.card.first} />}{note(o)}</>, does === "go" && <p className="text-muted">{t("dev.submit.soon")}{some.some((o) => wordsOf(o.said)) && <> {t("dev.submit.gonote")}</>}</p>);
+          return part(does, tone, t(k), some, (o) => <>{(answers[o.said.number] as { conflicts?: true } | undefined)?.conflicts && <p className="text-muted">{t("dev.conflicts.go")}</p>}{does === "go" && o.i.card?.first && <First says={o.i.card.first} />}{note(o)}</>, does === "go" && <p className="text-muted">{t("dev.submit.soon")}{some.some((o) => wordsOf(o.said)) && <> {t("dev.submit.gonote")}</>}</p>);
         })}
         {part("cannot", "text-muted", t("dev.submit.cannot"), bad, (o) => <><p className="text-muted"><Because no={no(o)!} />{no(o)!.why !== "down" && no(o)!.why !== "signin" && <> · <a className={`whitespace-nowrap ${LINK}`} href={whereTo(o.said, no(o)!)} target="_blank" rel="noopener noreferrer" onClick={() => saw(o.said, answers[o.said.number].at)}>{t("dev.submit.see")}</a></>}</p>{no(o)!.why === "still" && <div className="mt-1.5"><UndoIt u={{ number: o.said.number, sha: o.said.sha, what: "back" }} done={undone} /></div>}</>)}
+        {rules.length > 0 && (
+          <section className="grid gap-2 border-t border-line pt-3">
+            <h3 className="font-semibold">{count("dev.rules.confirm", rules.length)}</h3>
+            <ul className="grid gap-2">{rules.map((rule) => <li key={rule.key} className="flex flex-wrap justify-between gap-x-4">{"kind" in rule.change ? <><span>{kindsText([rule.change.kind], text)}</span><span className="text-muted">{t("dev.rules.itself")}</span></> : "known" in rule.change ? t("dev.rules.learns", { words: rule.change.words ?? "" }) : null}</li>)}</ul>
+            {more.length > 0 && <p className="font-semibold">{count("dev.rules.more", more.length, { pulls: more.map((x) => `#${x}`).join(", ") })}</p>}
+          </section>
+        )}
         <p className="border-t border-line pt-3 text-muted"><T k="dev.submit.public" values={{ who: `\u2068@${me}\u2069` }} /></p>
         <div className="sticky bottom-0 -mx-5 flex flex-wrap items-center gap-3 border-t border-line bg-page px-5 py-3">
           <button type="button" className={MAIN} disabled={!asked || !good.length} onClick={() => { leave(); send(good, Math.min(...good.map((o) => answers[o.said.number].at))); }}>{t("dev.submit.yes")}</button>

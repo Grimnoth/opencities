@@ -3,6 +3,9 @@
 // It handles commits as data: `merge-tree` and `commit-tree` write no files, so nothing from a pull request runs here.
 // The ideas come from Andy's own Merge Marshal: a train is bound to exact versions, an unclear answer is never a pass, and a pull request stays out only after failing alone.
 import { createHash } from "node:crypto";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { must, run } from "./pull-request.mjs";
 
 /** The most pull requests in one train. Their numbers and versions have to fit in the name of a check. */
@@ -50,11 +53,12 @@ export async function changes(cwd, from, to) {
   return readRaw(await git(cwd, "diff-tree", "-r", "-z", "--no-renames", "--no-abbrev", from, to));
 }
 
-/** The newest commit of pull request `number`, and what joining only it to `base` would change, from git without renames. `changed` is null when it doesn't join cleanly. */
+/** The newest commit of pull request `number`, and what joining only it to `base` would change, from git without renames. `changed` is null when it doesn't join, cleanly or as `solved` joins it. */
 export async function joinsAs(cwd, base, number) {
   await git(cwd, "fetch", "-q", "--no-tags", "--no-recurse-submodules", "origin", `refs/pull/${number}/head`);
   const sha = await git(cwd, "rev-parse", "FETCH_HEAD"), r = await run("git", args(["merge-tree", "--write-tree", base, sha]), { cwd, env: PLAIN }), tree = r.said.split("\n")[0];
-  return { sha, changed: r.ok && SHA.test(tree) ? await changes(cwd, base, tree) : null };
+  const fits = r.ok ? tree : await solved(cwd, base, sha);
+  return { sha, changed: SHA.test(fits ?? "") ? await changes(cwd, base, fits) : null };
 }
 
 /** Why what a pull request really changes isn't what the rules looked at, or null: only ordinary files that GitHub lists for it. One that a person `cleared` may also delete files, make them programs, or link one of our skills, because they looked. A pull request that takes a change `back` may only delete one, because taking back a merge that added a file deletes it.
@@ -151,17 +155,76 @@ export async function strays(cwd, base, tip, tree, sha) {
   return (await changes(cwd, tip, tree)).map((c) => c.path).filter((p) => !own.has(p));
 }
 
-/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. */
-export async function joinCars(cwd, { base, cars, at }) {
+/** Long enough that no file holds it by chance, and a file that does is left to a person. */
+const LINE = 60, JOINED = /\.(mjs|js|ts|tsx|css|md)$/;
+/** What the lines of one side name: each import or list entry as a whole, and otherwise what stands before the first `:`, `=`, `(` or `{` of the outermost lines. Two sides that name the same thing changed one thing, even when git sees only new lines. */
+function named(lines) {
+  const real = lines.filter((l) => l.trim() && !/^\s*(\/\/|\/?\*|[)\]}])/.test(l)), edge = Math.min(...real.map((l) => l.search(/\S/)));
+  return real.filter((l) => l.search(/\S/) === edge).map((l) => (/^\s*(import\b|[-|>#]|\d+\.)/.test(l) ? l : /^[^:=({]*/.exec(l)[0]).trim());
+}
+/** A file in which two sides only added lines at the same spot, with both of them, main's first. Null for every other conflict: an edited line, a removed one, or two that name the same thing.
+ *  @param {string} said what `git merge-file --diff3` wrote, with marks that are LINE long */
+export function bothAdded(said) {
+  const mark = (c) => c.repeat(LINE), out = [];
+  let part = "", ours = [], base = [], theirs = [];
+  for (const l of said.split("\n")) {
+    if (l.startsWith(mark("<"))) { if (part) return null; part = "ours"; ours = []; base = []; theirs = []; }
+    else if (l.startsWith(mark("|"))) { if (part !== "ours") return null; part = "base"; }
+    else if (l.startsWith(mark("="))) { if (part !== "base") return null; part = "theirs"; }
+    else if (l.startsWith(mark(">"))) {
+      if (part !== "theirs" || base.length || !ours.length || !theirs.length) return null;
+      const taken = new Set(named(ours));
+      if (named(theirs).some((n) => taken.has(n))) return null;
+      out.push(...ours, ...theirs); part = "";
+    } else (part === "ours" ? ours : part === "base" ? base : part === "theirs" ? theirs : out).push(l);
+  }
+  return part ? null : out.join("\n");
+}
+/** The same for what the program answered. Its code is the number of conflicts, up to 127. After any other end the text can be empty or cut short, so it never counts. */
+export const joinOf = ({ code, said }) => (Number.isInteger(code) && code >= 0 && code <= 127 && said.endsWith("\n") ? bothAdded(said) : null);
+/** The joined files of a pull request that a person cleared, where every conflict is one that `bothAdded` solves, or null. As when two cities each add their own line to one list. Data is never joined this way, because a map or a list in JSON can stay readable and still be wrong. The checks of the train run on what comes out. */
+export async function solved(cwd, tip, sha) {
+  const r = await run("git", args(["merge-tree", "--write-tree", "-z", "--no-messages", tip, sha]), { cwd, env: PLAIN }), [tree, ...rows] = r.said.split("\0").filter(Boolean), files = new Map();
+  if (r.code !== 1 || !SHA.test(tree)) return null;
+  for (const row of rows) {
+    const [, mode, blob, stage, path] = /^(\d{6}) ([0-9a-f]{40}) ([123])\t([^]+)$/.exec(row) ?? [];
+    if (mode !== "100644" || !JOINED.test(path)) return null;
+    files.set(path, { ...files.get(path), [stage]: blob });
+  }
+  if (!files.size || [...files.values()].some((f) => !f[1] || !f[2] || !f[3])) return null;
+  const dir = await mkdtemp(join(tmpdir(), "join-")), env = { ...PLAIN, GIT_INDEX_FILE: join(dir, "index") };
+  try {
+    await must("git", args(["read-tree", tree]), { cwd, env });
+    for (const [path, f] of files) {
+      const texts = await Promise.all([f[2], f[1], f[3]].map(async (blob, i) => { const at = join(dir, String(i)); const text = (await must("git", args(["cat-file", "blob", blob]), { cwd, env: PLAIN, whole: true })); await writeFile(at, text); return text; }));
+      if (texts.some((t) => !t.endsWith("\n") || t.includes("\r") || t.includes("\0") || t.includes("\uFFFD") || /^([<|=>])\1{59}/m.test(t))) return null;
+      const m = await run("git", args(["merge-file", "-p", "--diff3", `--marker-size=${LINE}`, ...[0, 1, 2].map((i) => join(dir, String(i)))]), { cwd, env: PLAIN, whole: true }), text = joinOf(m);
+      if (text === null) return null;
+      await writeFile(join(dir, "joined"), text);
+      const blob = await must("git", args(["hash-object", "-w", "--no-filters", join(dir, "joined")]), { cwd, env: PLAIN });
+      await must("git", args(["update-index", "--cacheinfo", `100644,${blob},${path}`]), { cwd, env });
+    }
+    return await must("git", args(["write-tree"]), { cwd, env });
+  } finally { await rm(dir, { recursive: true, force: true }); }
+}
+
+/** The last line of what a train puts on main. Check.yml reads it from the newest commit of a push: with CHECKED, those checks ran on this very version already, so they don't run again. A train joined to a newer main has another version, and one that takes a change back has to make main pass again, so both say LATER. */
+export const CHECKED = "Checked: by its merge train", LATER = "Checked: on main, after it landed";
+/** Whether it takes a change back, by the name of its branch. */
+export const isBack = (c) => /\/take-back\/\d+$/.test(c.from);
+/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. Where a cleared one conflicts and `solved` can join it, it goes in that way, and the train says so with `both`, so that the next job builds the same again. `moved` says that main is newer than the one that the train was checked on. */
+export async function joinCars(cwd, { base, cars, at, moved = false }) {
   const joined = [], out = new Map(), changed = new Map();
-  let tip = base;
+  let tip = base, later = moved;
   for (const car of cars) {
-    const { number, sha, title, from, files, cleared } = car;
+    const { number, sha, title, from, files, cleared, both: added } = car;
     const r = await run("git", args(["merge-tree", "--write-tree", tip, sha]), { cwd, env: PLAIN });
-    const tree = r.said.split("\n")[0];
+    let tree = r.said.split("\n")[0];
     // Git also ends with 1 when a commit is missing. Only a real conflict comes with a tree.
-    if (r.code === 1 && SHA.test(tree)) { out.set(number, "it doesn't join main and the others cleanly"); continue; }
-    if (!r.ok || !SHA.test(tree)) throw new Error(`#${number} couldn't be joined: ${r.out.split("\n").at(-1)}`);
+    const mended = r.code === 1 && SHA.test(tree) && (cleared || added) ? await solved(cwd, tip, sha) : null;
+    if (mended) tree = mended;
+    else if (r.code === 1 && SHA.test(tree)) { out.set(number, "it doesn't join main and the others cleanly"); continue; }
+    if (!(r.ok || mended) || !SHA.test(tree)) throw new Error(`#${number} couldn't be joined: ${r.out.split("\n").at(-1)}`);
     const now = await changes(cwd, tip, tree);
     if (!now.length) { out.set(number, "it changes nothing on main"); continue; }
     if (now.some((c) => c.path.startsWith(".github/"))) { out.set(number, "it changes .github, so a person has to merge it"); continue; }
@@ -177,8 +240,9 @@ export async function joinCars(cwd, { base, cars, at }) {
     const both = mine.length && await everChanged(cwd, base, tip, mine.filter((c) => !held.has(c.path)));
     if (both) { const [n] = (await Promise.all(joined.map(async (c) => [c.number, await git(cwd, "--literal-pathspecs", "rev-list", "--full-history", "-n", "1", c.sha, `^${base}`, "--", both)]))).find(([, r]) => r) ?? []; out.set(number, `${n ? `#${n}` : "an earlier one"} in this train also changes ${both}, which someone read without it`); continue; }
     const date = `${at} +0000`, env = { ...PLAIN, GIT_AUTHOR_NAME: BOT, GIT_AUTHOR_EMAIL: EMAIL, GIT_AUTHOR_DATE: date, GIT_COMMITTER_NAME: BOT, GIT_COMMITTER_EMAIL: EMAIL, GIT_COMMITTER_DATE: date };
-    tip = await must("git", args(["commit-tree", tree, "-p", tip, "-p", sha, "-m", `Merge pull request #${number} from ${from}`, "-m", title]), { cwd, env });
-    joined.push({ number, sha, title, from });
+    later ||= isBack(car);
+    tip = await must("git", args(["commit-tree", tree, "-p", tip, "-p", sha, "-m", `Merge pull request #${number} from ${from}`, "-m", title, "-m", later ? LATER : CHECKED]), { cwd, env });
+    joined.push({ number, sha, title, from, ...(mended ? { both: true } : {}) });
     changed.set(number, now);
   }
   return { train: joined.length ? { base, tip, at, cars: joined } : null, out, changed };

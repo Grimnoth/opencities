@@ -1,0 +1,8 @@
+{
+  "about": "Craftsman bungalows of 1905 to 1930 in Echo Park, Hollywood and West Adams. Which house is a bungalow isn't recorded here, so the style goes by size and height, and the porches, siding and colors are typical.",
+  "rules": [
+    {"style": "craftsman", "height": [3.4, 7.5], "size": [70, 360], "share": 0.75, "area": [[34.063, -118.273], [34.063, -118.243], [34.09, -118.243], [34.09, -118.273]], "source": "https://planning.lacity.gov/odocument/18037253-197d-483a-8b13-c85fcd553fe8/ArtsandCraftsMovement_1895-1930.pdf", "checked": "2026-12-30"},
+    {"style": "craftsman", "height": [3.4, 7.5], "size": [70, 420], "share": 0.75, "area": [[34.02, -118.35], [34.02, -118.28], [34.05, -118.28], [34.05, -118.35]], "source": "https://planning.lacity.gov/odocument/18037253-197d-483a-8b13-c85fcd553fe8/ArtsandCraftsMovement_1895-1930.pdf", "checked": "2026-12-30"},
+    {"style": "craftsman", "height": [3.4, 7.5], "size": [70, 360], "share": 0.6, "area": [[34.09, -118.355], [34.09, -118.285], [34.108, -118.285], [34.108, -118.355]], "source": "https://planning.lacity.gov/odocument/18037253-197d-483a-8b13-c85fcd553fe8/ArtsandCraftsMovement_1895-1930.pdf", "checked": "2026-12-30"}
+  ]
+}

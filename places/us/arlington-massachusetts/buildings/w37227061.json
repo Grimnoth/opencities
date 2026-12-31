@@ -1,0 +1,271 @@
+{
+ "id": "w37227061",
+ "name": "Jason Russell House",
+ "by": "davemitchell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/37227061",
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://commons.wikimedia.org/wiki/File:Jason_Russell_House_-_Arlington,_Massachusetts.JPG"
+ ],
+ "notes": "The outline is from OpenStreetMap, and the heights of the roofs and the chimney come from the 2021 USGS laser scan. The porch, the door and the colors are estimated from the photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.4162118,
+     -71.1586213
+    ],
+    [
+     42.4161703,
+     -71.1585161
+    ],
+    [
+     42.4160816,
+     -71.1585803
+    ],
+    [
+     42.416123,
+     -71.1586855
+    ]
+   ],
+   "top": 3.9,
+   "wall": "#e2cf8d",
+   "windows": "separate",
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.41618,
+     -71.1585408
+    ],
+    [
+     42.4161703,
+     -71.1585161
+    ],
+    [
+     42.4160816,
+     -71.1585803
+    ],
+    [
+     42.4160913,
+     -71.158605
+    ]
+   ],
+   "base": 3.9,
+   "top": 5.4,
+   "wall": "#e2cf8d",
+   "windows": "separate",
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.41618,
+     -71.1585408
+    ],
+    [
+     42.4161703,
+     -71.1585161
+    ],
+    [
+     42.4160816,
+     -71.1585803
+    ],
+    [
+     42.4160913,
+     -71.158605
+    ]
+   ],
+   "base": 5.4,
+   "top": 7.5,
+   "wall": "#e2cf8d",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 2.09,
+   "slopeToward": 118.1,
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.4162118,
+     -71.1586213
+    ],
+    [
+     42.41618,
+     -71.1585408
+    ],
+    [
+     42.4160913,
+     -71.158605
+    ],
+    [
+     42.416123,
+     -71.1586855
+    ]
+   ],
+   "base": 3.9,
+   "top": 7.5,
+   "wall": "#e2cf8d",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 3.6,
+   "slopeToward": 298.1,
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.4162219,
+     -71.1586471
+    ],
+    [
+     42.41618,
+     -71.1585408
+    ],
+    [
+     42.4161373,
+     -71.1585718
+    ],
+    [
+     42.4161791,
+     -71.158678
+    ]
+   ],
+   "top": 5.3,
+   "wall": "#e2cf8d",
+   "windows": "separate",
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.4162219,
+     -71.1586471
+    ],
+    [
+     42.41618,
+     -71.1585408
+    ],
+    [
+     42.4161373,
+     -71.1585718
+    ],
+    [
+     42.4161791,
+     -71.158678
+    ]
+   ],
+   "base": 5.3,
+   "top": 7.2,
+   "wall": "#e2cf8d",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.9,
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.4161426,
+     -71.1585803
+    ],
+    [
+     42.4161355,
+     -71.158562
+    ],
+    [
+     42.4161148,
+     -71.1585769
+    ],
+    [
+     42.416122,
+     -71.1585952
+    ]
+   ],
+   "base": 5,
+   "top": 9.2,
+   "wall": "#8b5145",
+   "windows": "none",
+   "roofColor": "#5b4640"
+  },
+  {
+   "outline": [
+    [
+     42.4161378,
+     -71.1585396
+    ],
+    [
+     42.4161315,
+     -71.1585235
+    ],
+    [
+     42.4161077,
+     -71.1585407
+    ],
+    [
+     42.4161141,
+     -71.1585568
+    ]
+   ],
+   "top": 2.5,
+   "wall": "#e2cf8d",
+   "windows": "none",
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.4161394,
+     -71.1585385
+    ],
+    [
+     42.4161322,
+     -71.1585202
+    ],
+    [
+     42.4161053,
+     -71.1585397
+    ],
+    [
+     42.4161125,
+     -71.158558
+    ]
+   ],
+   "base": 2.5,
+   "top": 3.5,
+   "wall": "#e2cf8d",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1,
+   "ridge": "short",
+   "roofColor": "#6c6a6e"
+  },
+  {
+   "outline": [
+    [
+     42.4161236,
+     -71.1585295
+    ],
+    [
+     42.4161232,
+     -71.1585284
+    ],
+    [
+     42.4161153,
+     -71.1585341
+    ],
+    [
+     42.4161157,
+     -71.1585352
+    ]
+   ],
+   "base": 0.2,
+   "top": 2.15,
+   "wall": "#6b4330",
+   "windows": "none",
+   "roofColor": "#e2cf8d"
+  }
+ ]
+}

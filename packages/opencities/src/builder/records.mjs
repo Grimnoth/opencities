@@ -69,13 +69,33 @@ export const floodedIn = (center) => cityAt(center)?.flooded ?? [];
 /** The metro viaducts of a city that describes them, for `viaducts.mjs`. */
 export const viaductsIn = (center) => cityAt(center)?.viaducts;
 
+/** The usual heights of a small, a middle and a large building without a recorded one, in meters, where a place's homes are lower than most. They also win over the few known ones, because mappers count the floors of taller buildings first. */
+export const usualHeightsIn = (center) => cityAt(center)?.usual;
+
+/** More spots, as [lat, lon], around which a wide map keeps its woods full, besides its opening view. */
+export const fullerIn = (center) => cityAt(center)?.fuller ?? [];
+
+/** The widest any road is drawn at a place, in meters, or no limit. Without lanes on the map, a main road is drawn 11 to 13 m wide, with room for four lanes. */
+export const widestIn = (center) => cityAt(center)?.widest ?? Infinity;
+
 /** Local roof estimates for buildings without detailed sections. */
 export const typicalRoofIn = (center) => cityAt(center)?.typicalRoof;
 
-/** Mapped as tunnels, but actually at street level under a raised building. */
+/** The longest tunnel that counts as a passage under a bridge, in meters. */
+const PASSAGE = 40;
+/** Short tunnels that a street with a bridge crosses. The street runs on at its own level below, as Rua Nova do Carvalho in Lisbon does under Rua do Alecrim. Left out, its two ends would look like side streets of the bridge and climb up to it. */
+function underBridges([lat], ways) {
+  const wide = METERS * Math.cos((lat * Math.PI) / 180), flat = (w) => w.geometry.map((q) => [q.lon * wide, q.lat * METERS]), legs = (l) => l.slice(1).map((q, i) => [l[i], q]), side = ([a, b], [c, d], [x, y]) => Math.sign((c - a) * (y - b) - (d - b) * (x - a));
+  const whole = (w) => w.geometry?.length > 1 && w.geometry.every(Boolean), short = ways.filter((w) => w.tags?.tunnel === "yes" && whole(w) && legs(flat(w)).reduce((sum, [a, b]) => sum + Math.hypot(b[0] - a[0], b[1] - a[1]), 0) <= PASSAGE);
+  if (!short.length) return new Set();
+  const spans = ways.filter((w) => w.tags?.highway && !w.tags.loose && !w.tags.tunnel && w.tags.bridge && w.tags.bridge !== "no" && whole(w)).flatMap((w) => legs(flat(w)));
+  return new Set(short.filter((w) => legs(flat(w)).some(([a, b]) => spans.some(([c, d]) => side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0))));
+}
+
+/** Mapped as tunnels, but actually at street level: under a raised building that a city lists, or under a bridge. */
 export function surfacePassages(center, ways) {
-  const passages = cityAt(center)?.passages;
-  if (passages) for (const way of ways) if (passages.has(way.id) && way.tags?.tunnel === "yes") {
+  const passages = cityAt(center)?.passages, under = underBridges(center, ways);
+  for (const way of ways) if ((passages?.has(way.id) && way.tags?.tunnel === "yes") || under.has(way)) {
     delete way.tags.tunnel;
     delete way.tags.layer;
   }
@@ -138,6 +158,9 @@ export const treePlacementIn = (center) => cityAt(center)?.trees?.place;
 
 /** How many floors a building has, by map id, where the map's own height is plainly a mistake. Null means that nobody knows, so it gets the usual height for its size. */
 export const trueFloorsIn = (center) => cityAt(center)?.trueFloors ?? {};
+
+/** The map ids of bridges that only people cross, where OpenStreetMap calls them roads. */
+export const walkedBridgesIn = (center) => cityAt(center)?.walkedBridges ?? [];
 
 /** Whether a building without a height is compared only with its own kind, as `towers` in `LOCAL` does for a whole country. */
 export const comparesKinds = (center) => Boolean(cityAt(center)?.towers);
@@ -255,7 +278,7 @@ export async function addRecords(buildings, center, box, country, say, drawn = [
   if (!city) return null;
   if (city.clay) for (const b of buildings) b.clay = city.clay(b.tags ?? {}, lineOf(b), b.id);
   // Heights measured inside each outline on the map.
-  if (city.roofs) { const got = await city.roofs(buildings, box, { center, drawn, say }); if (!got) return null; return { ...(typeof got === "number" ? { added: got } : got), source: city.source }; }
+  if (city.roofs) { const got = await city.roofs(buildings, box, { center, drawn, ground, say }); if (!got) return null; return { ...(typeof got === "number" ? { added: got } : got), source: city.source }; }
   if (city.outlines) {
     const pieces = await city.outlines(box, say), heightAt = heightsFrom(pieces.filter((q) => q.m)), differ = [];
     const roofAt = roofsFrom(pieces);

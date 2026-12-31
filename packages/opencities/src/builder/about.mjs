@@ -1,6 +1,7 @@
 // Everything the building panel says beyond facts.json: the address, opening hours, official record and website, and what is inside. Exa tells the rest live, in the visitor's language, so nothing here needs translating.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { houseNumber } from "../private.mjs";
 import { CLOSED } from "../sources.mjs";
 import { areasFor } from "./areas.mjs";
 import { LANGUAGES } from "./languages.mjs";
@@ -22,7 +23,7 @@ export function fromMap(t) {
   const street = t["addr:street"], listed = t["ref:GB:nhle"] ?? t.HE_ref, us = t["ref:nrhp"];
   return tidy({
     // A range of numbers for a whole terrace reads badly, but it is what the map says.
-    address: street && t["addr:housenumber"] && !(HOME.test(t.building ?? "") && !t.name) ? `${t["addr:housenumber"].replaceAll(";", ", ")} ${street}` : undefined,
+    address: street && houseNumber(t["addr:housenumber"]) && !(HOME.test(t.building ?? "") && !t.name) ? `${t["addr:housenumber"].replaceAll(";", ", ")} ${street}` : undefined,
     hours: t.opening_hours, entry: t.fee === "no" ? "free" : t.fee === "yes" ? "ticket" : undefined,
     record: /^\d{7}$/.test(listed ?? "") ? `https://historicengland.org.uk/listing/the-list/list-entry/${listed}` : /^\d{8}$/.test(us ?? "") ? `https://npgallery.nps.gov/AssetDetail/NRIS/${us}` : undefined,
   });

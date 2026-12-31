@@ -4,15 +4,15 @@ import * as THREE from "three";
 import { cornersOf } from "../src/engine/corners.ts";
 import { groundOf } from "../src/engine/hills.ts";
 import { partGeometry } from "../src/engine/parts.ts";
-import { furnishRoofs, holds, plantOf } from "../src/engine/rooftops.ts";
+import { furnishes, furnishRoofs, holds, plantOf } from "../src/engine/rooftops.ts";
 import { lookOf } from "../src/engine/styles.ts";
 
 const ground = groundOf(undefined), look = lookOf({ style: "city", id: "kr/seoul" });
 const outline = (x, y, wide, deep) => [x, y, x + wide, y, x + wide, y + deep, x, y + deep].map((v) => v * 2);
 /** Forty rows of forty houses, 12 by 10 m and about 12 m high. */
 const town = { b: Array.from({ length: 1600 }, (_, i) => [i, 0, 20 + (i % 9), ...outline((i % 40) * 14 - 280, Math.floor(i / 40) * 12 - 240, 12, 10)]), p: [], t: [] };
-const run = (rows, x = 0, z = 0) => {
-  const mesh = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4, aPaint: 3 }), steps = furnishRoofs(mesh, rows, ground, x, z, look);
+const run = (rows, x = 0, z = 0, usual, stood) => {
+  const mesh = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4, aPaint: 3 }), steps = furnishRoofs(mesh, rows, ground, x, z, look, usual, stood);
   let step, longest = 0;
   do { const at = performance.now(); step = steps.next(); longest = Math.max(longest, performance.now() - at); } while (!step.done);
   return { drew: step.value, g: step.value ? mesh.done() : null, longest };
@@ -63,4 +63,41 @@ test("a sloped roof without a recorded color gets the local tiles, never the pai
   assert.deepEqual(paints(3, "", "", lookOf({ id: "us/boston", style: "city" })), ["-1.000,-1.000,-1.000"]);
   // A recorded color always wins.
   assert.ok(!tiles.includes(paints(3, "", "#ff0000", look)[0]));
+});
+
+/** A detailed house: its height and base in meters, its roof kind and its look, then its outline. */
+const section = (top, base, ring, { group = 7, roof = 0, look: own = 0, id = "w1" } = {}) => [top * 2, base * 2, roof, 0, 0, own, "", "", group, id, ...ring];
+const spots = ({ g }) => { const p = g.attributes.position; return Array.from({ length: p.count }, (_, i) => [p.getX(i), p.getY(i), -p.getZ(i)]); };
+
+test("detailed buildings get things on every bare flat section, and none inside a higher one", () => {
+  let low = 0, high = 0;
+  for (let group = 1; group < 60; group++) {
+    const drawn = run([{ b: [], p: [section(12, 0, outline(0, 0, 40, 30), { group }), section(30, 12, outline(0, 0, 20, 30), { group })], t: [] }]);
+    for (const [x, y, z] of spots(drawn)) {
+      assert.ok(x > -0.01 && x < 40.01 && z > -0.01 && z < 30.01, `${x}, ${z} is off the roof`);
+      if (y < 28.9) { low++; assert.ok(x > 19.6, `${x}, ${y}, ${z} is inside the higher part`); } else { high++; assert.ok(x < 20.01); }
+    }
+  }
+  assert.ok(low > 1000 && high > 1000);
+});
+test("a contributor's roof, a plain wall, a lift housing and a church stay as they are", () => {
+  const ring = outline(0, 0, 20, 20), one = (p, usual) => run([{ b: [], p: [p], t: [] }], 0, 0, usual).drew;
+  assert.equal(one(section(20, 0, ring)), true);
+  assert.equal(one(section(20, 0, ring, { group: 1_000_123 })), false);
+  assert.equal(one(section(20, 0, ring, { look: 3 })), false);
+  assert.equal(one(section(20, 0, ring, { roof: 3 })), false);
+  assert.equal(one(section(24, 20, outline(0, 0, 9, 9))), false);
+  assert.equal(one(section(20, 0, ring), (id) => id !== "w1"), false);
+  assert.equal(run([{ b: [[1, "w1", 40, ...ring]], p: [], t: [] }], 0, 0, () => false).drew, false);
+  assert.deepEqual(["church", "tower", "apartments", undefined].map(furnishes), [false, false, true, true]);
+});
+test("nothing stands in what a famous city's roofs have already", () => {
+  for (let group = 1; group < 60; group++) {
+    const part = section(20, 0, outline(0, 0, 24, 24), { group }), { g, drew } = run([{ b: [], p: [part], t: [] }], 0, 0, undefined, new Map([[part, { housed: true, taken: [[12, 12, 7]] }]]));
+    if (drew) for (const [x, , z] of spots({ g })) assert.ok(Math.hypot(x - 12, z - 12) > 6.5, `${x}, ${z} is in the housing`);
+  }
+});
+test("many detailed buildings stay within the same limit, in short steps", () => {
+  const p = Array.from({ length: 1600 }, (_, i) => section(10 + (i % 9), 0, outline((i % 40) * 14 - 280, Math.floor(i / 40) * 12 - 240, 12, 10), { group: i + 1 }));
+  assert.ok(run([{ ...town, p }]).g.index.count / 6 <= 9200);
 });

@@ -66,7 +66,12 @@ const W = 25.8, D = 13.2, NORTH = 18.9, SOUTH = 16.1, STATE = 20.6, HEAD = 31.4,
 /** The land climbs 2.8 m from the south lawn to the north drive. The map is flat here, so the model brings the slope up to the north door. */
 const MOUND = NORTH - SOUTH, ramp = (t) => { const v = max(0, min(1, t)); return v * v * (3 - 2 * v); };
 const land = (x, y) => SOUTH + MOUND * min(ramp(x > 0 ? (39 - x) / 13 : (50 + x) / 24), ramp((50 - y) / 22), ramp((y + 6) / 15));
-/** `far` is the drawing for the light shape. It leaves out the two curved stairs, which `flights` puts back as clean slopes, because people walk on the light shape. */
+// Under the drive the grass lies lower, so none of it pokes through the paving.
+const fromDrive = (x, y) => min(...northDrive.slice(1).map(([bx, by], i) => { const [ax, ay] = northDrive[i], dx = bx - ax, dy = by - ay, t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))); return hypot(ax + dx * t - x, ay + dy * t - y); }));
+const dip = (x, y) => -0.15 * max(0, min(1, WIDE / 2 + 0.1 - fromDrive(x, y)));
+/** The squares of grass on that slope, `size` meters wide. */
+const slope = (size) => { const all = []; for (let x = -52; x < 52; x += size) for (let y = -8; y < 52; y += size) if (land(x + size / 2, y + size / 2) > SOUTH + 0.04 && !(Math.abs(x + size / 2) < W - 1 && y + size / 2 < D - 1)) all.push([[x, y], [x + size, y], [x + size, y + size], [x, y + size]]); return all; };
+/** `far` is the drawing for the light shape. It leaves out the two curved stairs, and the grass and the drive on the slope, which `flights` puts back, because people walk on the light shape. */
 function residence(far = false) {
   const h = parts({ ground: land }), { k, block } = h, body = ringOf(-W, W, -D, D), bay = 4.55;
   // The walls: rough stone below on the south side, then two tall floors.
@@ -142,11 +147,8 @@ function residence(far = false) {
     h.rail(Array.from({ length: 10 }, (_, i) => [...P2(r1 - 0.06, 270 + q * (a0 + ((a1 - a0) * i) / 9)), SOUTH + ((STATE - SOUTH) * (i + 0.6)) / 9.6]), 0.95, 0.3); }
 
   // The land up to the north door, with the drive that curves through the portico. On the east it stops at the visitor screening building.
-  // Under the drive the grass lies lower, so none of it pokes through the paving.
-  const fromDrive = (x, y) => min(...northDrive.slice(1).map(([bx, by], i) => { const [ax, ay] = northDrive[i], dx = bx - ax, dy = by - ay, t = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy))); return hypot(ax + dx * t - x, ay + dy * t - y); }));
-  const turf = (x, y) => k.on(x, y, -0.15 * max(0, min(1, WIDE / 2 + 0.1 - fromDrive(x, y))));
-  for (let x = -52; x < 52; x += 2) for (let y = -8; y < 52; y += 2) if (land(x + 1, y + 1) > SOUTH + 0.04 && !(Math.abs(x + 1) < W - 1 && y + 1 < D - 1)) k.quad(GRASS, turf(x, y), turf(x + 2, y), turf(x + 2, y + 2), turf(x, y + 2));
-  k.path(DRIVE, northDrive, WIDE, 0.06, { curb: "stone #c4c0b7", curbHigh: 0.05 });
+  if (!far) for (const quad of slope(2)) k.quad(GRASS, ...quad.map(([x, y]) => k.on(x, y, dip(x, y))));
+  if (!far) k.path(DRIVE, northDrive, WIDE, 0.06, { curb: "stone #c4c0b7", curbHigh: 0.05 });
   eastWing(h);
   return h.save(far ? "white-house-far" : "white-house", SOUTH);
 }
@@ -205,7 +207,7 @@ function eastWing({ k, block }) {
 
 const at = [38.897682706, -77.036559331], files = [residence(), westWing(), residence(true)];
 
-/** The curved stairs of the light shape: slopes over the steps with straight sides, so people walk on the steps and can't get in from the side. */
+/** The slope, its drive and the curved stairs of the light shape: slopes over the steps with straight sides, so people walk on the steps and can't get in from the side. */
 function flights(model) {
   const n = 27, a0 = 30, a1 = 83, r0 = 9.35, r1 = 11.3, rise = STATE - SOUTH, up = (a) => Math.min(rise, (rise / n) * (((a - a0) * n) / 50 + 0.7)), last = [0, 0, 0], corners = [...model.corners], add = [];
   for (let i = 0; i < corners.length; i += 3) for (let j = 0; j < 3; j++) last[j] += corners[i + j];
@@ -217,7 +219,13 @@ function flights(model) {
     for (let i = 0; i + 1 < rows.length; i++) { const [a, b] = [rows[i], rows[i + 1]]; quad(a[1], a[2], b[2], b[1]); quad(a[2], a[3], b[3], b[2]); quad(a[0], a[1], b[1], b[0]); }
     quad(rows[0][0], rows[0][3], rows[0][2], rows[0][1]);
   }
-  return { ...model, corners, faces: [...model.faces, ["#d9d5cc", "plain", ...add]] };
+  // The same slope as up close, so shoes rest on the grass.
+  const known = new Map(), at = ([x, y]) => { const key = `${x} ${y}`; if (!known.has(key)) known.set(key, put(x, land(x, y) + dip(x, y) - SOUTH, y)); return known.get(key); };
+  const turf = slope(4).flatMap((quad) => { const [a, b, c, d] = quad.map(at); return [a, b, c, a, c, d]; });
+  // The drive, as wide and as high as up close.
+  const paving = northDrive.map(([x, y], i) => { const [a, b] = [northDrive[max(0, i - 1)], northDrive[min(northDrive.length - 1, i + 1)]], d = hypot(b[0] - a[0], b[1] - a[1]), [nx, ny] = [(a[1] - b[1]) / d, (b[0] - a[0]) / d]; return [-1, 1].map((q) => { const p = [x + (nx * q * WIDE) / 2, y + (ny * q * WIDE) / 2]; return put(p[0], land(...p) - SOUTH + 0.06, p[1]); }); });
+  const drive = paving.slice(1).flatMap(([a, b], i) => { const [c, d] = paving[i]; return [c, a, b, c, b, d]; });
+  return { ...model, corners, faces: [...model.faces, ["#d9d5cc", "plain", ...add], [GRASS.split(" ")[1], "plain", ...turf], [DRIVE.split(" ")[1], "plain", ...drive]] };
 }
 /** A spot on the map from meters east and north of the middle of the house. */
 const spot = ([east, north]) => [at[0] + north / 111320, at[1] + east / (111320 * cos(rad(at[0])))].map((v) => Math.round(v * 1e7) / 1e7);
@@ -228,12 +236,13 @@ const drive = northDrive.map(([x, y]) => [x, y, land(x, y) - SOUTH + 0.06]);
 const floors = [[4.8, drive], [4.6, [[-9, 22.6, 2.86], [9, 22.6, 2.86]]], [11.7, [[0, 19.6, 2.86], [0, 16.3, 4.48], [0, 13.6, 4.48]]]];
 if (process.argv.includes("--place")) {
   const folder = "places/us/washington", scan = "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015/ept.json", keep = readFileSync(join(folder, "facts.json")), say = console.log;
-  const house = await addLandmark(folder, files[0], { plain: files[2], gates, building: "r19761182", name: "White House", by: "andyszy", at, source: scan, license: "MIT", replaces: ["w1445440137"], notes: "Sizes and heights are from the USGS laser scan of 2014. Windows, columns and trim are drawn by eye from openly licensed photos, so their sizes are estimates. The land climbs 2.8 m from the south lawn to the north drive. The map is flat here, so the model brings the slope up to the north door. The flagpole is bare. The new East Wing is plain blocks that show it as it stood in late November 2026: concrete corners, a steel frame and a roof. They are measured from one photo, so they can be a meter off, and the cranes are left out. Replace it when the building is finished." }, say);
+  // Without `terrainFit` the builder would bury the foot of the slope, and shoes would sink into the grass there.
+  const house = await addLandmark(folder, files[0], { plain: files[2], gates, building: "r19761182", name: "White House", by: "andyszy", at, source: scan, license: "MIT", replaces: ["w1445440137"], terrainFit: true, notes: "Sizes and heights are from the USGS laser scan of 2014. Windows, columns and trim are drawn by eye from openly licensed photos, so their sizes are estimates. The land climbs 2.8 m from the south lawn to the north drive. The map is flat here, so the model brings the slope up to the north door. The flagpole is bare. The new East Wing is plain blocks that show it as it stood in late November 2026: concrete corners, a steel frame and a roof. They are measured from one photo, so they can be a meter off, and the cranes are left out. Replace it when the building is finished." }, say);
   await addLandmark(folder, files[1], { building: "r19761232", name: "The West Wing", by: "andyszy", at, source: scan, license: "MIT", replaces: ["w1445440857"], notes: "Sizes and heights are from the USGS laser scan of 2014, with the west colonnade. Windows and columns are drawn by eye from openly licensed photos. The land falls 3 m to the west, where a lower floor shows. The map is flat here, so that floor is left out." }, say);
   // `npm run new` leaves the floors out, so run this again after it.
   const { center } = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), file = join(folder, "scene.json"), model = flights(house), up = 111320, east = (at[1] - center[1]) * up * cos(rad(center[0])), north = (at[0] - center[0]) * up, round = (v) => Math.round(v * 100) / 100;
   saveModel(folder, model);
-  const scene = addToScene(JSON.parse(readFileSync(file, "utf8")), model, center), others = (scene.floors ?? []).filter(([, x, y]) => Math.hypot(x / 2 - east, y / 2 - north) > 70);
+  const scene = addToScene(JSON.parse(readFileSync(file, "utf8")), model, center), others = (scene.floors ?? []).filter(([, x, y]) => Math.hypot(x / 2 - east, y / 2 - north) > 90);
   writeFileSync(file, JSON.stringify({ ...scene, floors: [...others, ...floors.map(([wide, line]) => [wide, ...line.flatMap(([x, y, z]) => [(east + x) * 2, (north + y) * 2, z * 2].map(round))])] }));
   // Both keep the heights that OpenStreetMap gives, without the flagpole.
   writeFileSync(join(folder, "facts.json"), keep);

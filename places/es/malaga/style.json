@@ -1,0 +1,32 @@
+{
+  "about": "Cream, sand and salmon fronts with white trim in the old town, and tall blocks of flats in cream, brick and white around it. Clay tiles on churches and old houses, flat terraces of red-brown tile on the rest, and stone the color of dry earth on the hill of the castles.",
+  "walls": [
+    "#eae2d2",
+    "#e6d6bd",
+    "#efe9de",
+    "#dfc3a0",
+    "#d9b196",
+    "#cfa58a",
+    "#e3d9c6",
+    "#b98a6e",
+    "#d8c8b0"
+  ],
+  "roofs": [
+    "#b88b73",
+    "#b07f69",
+    "#c6b09a",
+    "#bab0a2",
+    "#cdc3b4"
+  ],
+  "ground": "#b9ad9b",
+  "road": "#67666a",
+  "green": "#66794a",
+  "tiles": [
+    "#b26a49",
+    "#a8624a",
+    "#bc7b58",
+    "#9c5f44"
+  ],
+  "wild": "#8a8656",
+  "glass": 0.2
+}

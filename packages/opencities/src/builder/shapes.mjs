@@ -62,6 +62,16 @@ export function clipLine(line, h) {
   return pieces.filter((p) => p.length > 1);
 }
 
+/** How far out the coast can be drawn, from the map's edge `h` to `far`. A map file may stop between the two. A coast cut there never closes, and all the land behind it would be drawn as sea. A coast that ends inside the map closes nowhere, and a scrap such as half an islet isn't worth it, so neither counts. */
+export function coastReach(coasts, h, far) {
+  const wide = ([x, y]) => Math.max(Math.abs(x), Math.abs(y)), long = (c) => c.reduce((sum, p, i) => sum + (i && Math.hypot(p[0] - c[i - 1][0], p[1] - c[i - 1][1])), 0);
+  for (const c of join(coasts, false)) {
+    const ends = [wide(c[0]), wide(c.at(-1))];
+    if (!same(c[0], c.at(-1)) && Math.min(...ends) > h && long(c) > h / 4) far = Math.max(h, Math.min(far, ...ends.map((e) => e - 1)));
+  }
+  return far;
+}
+
 /** Land from coastlines. OpenStreetMap keeps land on the left of every coastline, so open ends are joined counterclockwise around the edge. Null means no coast, so everything is land. */
 export function landFrom(coasts, h) {
   if (!coasts.length) return null;

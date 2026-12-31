@@ -145,7 +145,8 @@ For now, the site also keeps its own copy of every map file, in case something g
 - **When in doubt, a place is made again,** as when a result is damaged or R2 doesn't answer. Without `MAPS_URL`, as on your computer, every place is always made.
 - **Every version for the live site also makes three unchanged places again** and compares them. If one comes out differently, no saved result is used for that version.
 - **`site/scripts/place.mjs` makes a place,** and may read only that place's folder and what it is handed. Anything else would be missing from the fingerprint, and the site could show an old map.
-- **GitHub's checks of a pull request and of a merge train read the saved results too,** and never write any. They build with the same version of Node as Vercel, because another one makes another fingerprint. The checks of `main` make every place, so a change that breaks an untouched place still shows.
+- **GitHub's checks of a pull request download and make only the places that it changes, and a few of each kind.** `site/scripts/lean.mjs` picks them. All places together are over 4 GB, and saved results fit only until the code that makes a place changes, so every check used to make every city again. The merge train still makes them all before it merges.
+- **GitHub's checks of a pull request and of a merge train read the saved results too,** and never write any. They build with the same version of Node as Vercel, because another one makes another fingerprint. The full check before each release makes every place, so a change that breaks an untouched place still shows before it is live.
 - **To make everything again,** set `FRESH=1` in Vercel for one version.
 
 **Vercel builds the live site from a slim copy.** Downloading the project took more than half of a build in December 2026, and `scene.json`, the photos and `trees.bin` are 70% of it. GitHub keeps every file on `main`, so contributors notice nothing. While the repository variable `SLIM` is `on`, a job moves the branch `slim` after every push to `main`, beside the checks (or [after them](#publish-only-versions-that-passed)): the same version without those files, and with `slim.json`, which lists them by git's own code for what is in each.
@@ -159,7 +160,7 @@ For now, the site also keeps its own copy of every map file, in case something g
 
 ### Publish only versions that passed
 
-`slim` normally gets the newest `main` right after each push, usually about 14 minutes before its checks end. On December 28 and 29, 2026, three versions were deployed like that and failed their checks. With the repository variables `SLIM`, `RELEASE` and `SLIM_RELEASE` all `on`, the job "Release" makes `slim` from [`release`](reviewing.md#the-release-branch) instead, and "Slim copy" rests. Nothing changes in Vercel. With any other value, everything works as before.
+`slim` normally gets the newest `main` right after each push, before the [full check](reviewing.md#the-release-branch). On December 28 and 29, 2026, three versions were deployed like that and failed their checks. With the repository variables `SLIM`, `RELEASE` and `SLIM_RELEASE` all `on`, the job "Release" makes `slim` from [`release`](reviewing.md#the-release-branch) instead, and "Slim copy" rests. Nothing changes in Vercel. With any other value, everything works as before.
 
 - **To switch it on,** set `SLIM_RELEASE` to `on`, then start "Release" on GitHub. Its last step names the version it copied, and a few minutes later `/api/version` does too.
 - **The live site never goes back.** While `slim` has a newer version than `release`, as on the first day, it waits until `release` has caught up.

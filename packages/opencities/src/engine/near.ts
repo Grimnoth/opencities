@@ -4,16 +4,17 @@ import { caughtUp, handed, prepare } from "./prepare.ts";
 import type { Part } from "./parts.ts";
 import { nearFragment, nearVertex } from "./near-shaders.ts";
 import { lawn, patches, patchFor } from "./lawn.ts";
+import { PAVED } from "./paved.ts";
 
 /** What the city offers a detailed landmark: its light, and a way to put the plain shape away while the detailed one shows. */
 export type Host = { scene: THREE.Scene; small: boolean; skin: { defines: Record<string, number>; uniforms: Record<string, THREE.IUniform> }; swap: (index: number, detailed: boolean) => void; /** Shows a building's sections in place of its simple version, and returns how to put that back. */ sections: (index: number, parts: Part[], known: number) => () => void };
 export type Spot = { index: number; name: string; /** Its own spot in the scene. */ at: THREE.Vector3; box: THREE.Box3; /** A building made of sections, which are drawn like the rest of the city. */ sections?: { get: (signal: AbortSignal) => Promise<Part[]>; triangles: number; known: number } };
 /** What detail takes on the graphics chip. */
 export type Cost = { triangles: number; bytes: number };
-type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** Where each picture is on the sheet. */ spots?: number[][] };
+type Head = { corners: number; faces: number; low: number[]; step: number; palette: string; drawn: number; picture: number; /** It lies on the street, over the asphalt. */ paving?: boolean; /** Where each picture is on the sheet. */ spots?: number[][] };
 type Shown = { spot: Spot; cost: Cost; away: () => void; own?: Own };
 type Patch = { /** Whether someone walks on this lawn or near it. */ wanted: (feet: THREE.Vector3) => boolean; rank: (feet: THREE.Vector3) => number; follow: (feet: THREE.Vector3 | undefined, dt: number, left: Cost, first: boolean, overlap: boolean) => void };
-type Own = { mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3; grass?: Patch };
+type Own = { mesh: THREE.Mesh; uniforms: Record<string, THREE.IUniform>; shadow: THREE.WebGLRenderTarget; sun: THREE.Vector3; grass?: Patch };
 
 /** Meters from a landmark where its detail starts to load, and where it is let go. */
 const NEAR = 560, GONE = 1000;
@@ -59,6 +60,23 @@ export function readNear(file: ArrayBuffer) {
     if ((kind[i] & 15) === 10 || (kind[i] & 15) === 11) { picture[i * 2] = spots[d] | (spots[d + 1] << 8); picture[i * 2 + 1] = spots[d + 2] | (spots[d + 3] << 8); d += 4; }
   }
   return { head, index, place, normal, color, picture, grass, image: head.picture ? all.slice(at) : null };
+}
+
+/** The same triangles in two parts: the solid ones, and those that show a picture. The part that the file starts with stays first, because the later of two surfaces in the same spot is the one people see. */
+export function apart(index: Uint32Array, place: Uint16Array) {
+  const pictured = (i: number) => [index[i], index[i + 1], index[i + 2]].some((v) => { const kind = place[v * 4 + 3] & 15; return kind === 10 || kind === 11; });
+  const first = pictured(0), later: number[] = [];
+  for (let i = 3; i < index.length; i += 3) if (pictured(i) !== first) later.push(i);
+  const split = index.length - later.length * 3, parts = [{ solid: !first, start: 0, count: split }];
+  if (!later.length) return { sorted: index, parts };
+  parts.push({ solid: first, start: split, count: later.length * 3 });
+  if (later[0] === split) return { sorted: index, parts };
+  const sorted = new Uint32Array(index.length);
+  let next = 0, from = 0;
+  for (const i of later) { sorted.set(index.subarray(from, i), next); next += i - from; from = i + 3; }
+  sorted.set(index.subarray(from), next);
+  later.forEach((i, n) => sorted.set(index.subarray(i, i + 3), split + n * 3));
+  return { sorted, parts };
 }
 
 /** Swaps a landmark's plain shape for its detailed one while the view is close, one download at a time. `spots` may grow as more of the map arrives. */
@@ -246,7 +264,8 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         if (!gone && !stop.signal.aborted && !deferred) deferred = { spot, data };
         sheet.dispose(); blank.dispose(); bitmap?.close(); return;
       }
-      g.setIndex(new THREE.BufferAttribute(index, 1));
+      const { sorted, parts } = apart(index, place);
+      g.setIndex(new THREE.BufferAttribute(sorted, 1));
       const packed = new THREE.InterleavedBuffer(place, 4);
       g.setAttribute("position", new THREE.InterleavedBufferAttribute(packed, 3, 0));
       g.setAttribute("aKind", new THREE.InterleavedBufferAttribute(packed, 1, 3));
@@ -255,15 +274,23 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
       g.setAttribute("aPicture", new THREE.BufferAttribute(picture, 2, true));
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(32768, 32768, 32768), 57000);
       const shadow = new THREE.WebGLRenderTarget(side, side, { format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthTexture: new THREE.DepthTexture(side, side, THREE.UnsignedIntType) });
-      const material = new THREE.ShaderMaterial({ defines: host.skin.defines, vertexShader: nearVertex, fragmentShader: nearFragment, side: THREE.DoubleSide, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor, uniforms: { ...host.skin.uniforms, uSheet: { value: sheet }, uSpots: { value: Array.from({ length: 16 }, (_, i) => new THREE.Vector4(...(head.spots?.[i] ?? [0, 0, 1, 1]))) }, uOwnMap: { value: shadow.depthTexture }, uOwnView: { value: new THREE.Matrix4() }, uOwnCell: { value: 1 }, uFoot: { value: spot.at.y } } });
-      const mesh = new THREE.Mesh(g, material);
+      const uniforms: Record<string, THREE.IUniform> = { ...host.skin.uniforms, uSheet: { value: sheet }, uSpots: { value: Array.from({ length: 16 }, (_, i) => new THREE.Vector4(...(head.spots?.[i] ?? [0, 0, 1, 1]))) }, uOwnMap: { value: shadow.depthTexture }, uOwnView: { value: new THREE.Matrix4() }, uOwnCell: { value: 1 }, uFoot: { value: spot.at.y } };
+      const look = { vertexShader: nearVertex, fragmentShader: nearFragment, side: THREE.DoubleSide, uniforms };
+      // Only pictures have holes. A surface that may have some makes the graphics chip color everything hidden behind it too, so the rest gets a material without. Of the two, three.js draws the one that was made first.
+      const materials = parts.map(({ solid, start, count }, i) => {
+        g.addGroup(start, count, i);
+        if (solid) return new THREE.ShaderMaterial({ ...look, defines: { ...host.skin.defines, SOLID: 1 } });
+        return new THREE.ShaderMaterial({ ...look, defines: host.skin.defines, alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor });
+      });
+      if (head.paving) for (const m of materials) m.setValues(PAVED);
+      const mesh = new THREE.Mesh(g, materials);
       mesh.position.set(spot.at.x + head.low[0], spot.at.y + head.low[1], spot.at.z + head.low[2]);
       mesh.scale.setScalar(head.step);
       mesh.renderOrder = 10;
       mesh.updateMatrixWorld();
       // Keep the plain shape visible while the detailed shader compiles.
       const cancelled = () => gone || stop.signal.aborted;
-      const release = () => { for (const o of new Set([g, material, sheet, blank, shadow])) o.dispose(); bitmap?.close(); };
+      const release = () => { for (const o of new Set([g, ...materials, sheet, blank, shadow])) o.dispose(); bitmap?.close(); };
       try {
         teach?.(mesh);
         await prepare(renderer, mesh, camera, host.scene, cancelled);
@@ -278,7 +305,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
         }
         host.scene.add(mesh);
         let blades: ReturnType<typeof lawn>;
-        const own: Own = { mesh, shadow, sun: new THREE.Vector3() };
+        const own: Own = { mesh, uniforms, shadow, sun: new THREE.Vector3() };
         let admitted = false;
         const clear = () => { blades?.dispose(); blades = undefined; admitted = false; };
         if (!grass.isEmpty()) {
@@ -293,14 +320,14 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
           };
           const follow: Patch["follow"] = (feet, dt, left, first, overlap) => {
             const distance = feet ? grass.distanceToPoint(feet) : Infinity;
-            if (distance > 24 || material.uniforms.uSnow.value >= 0.8) return clear();
+            if (distance > 24 || uniforms.uSnow.value >= 0.8) return clear();
             const size = patchFor(host.small, left, first);
             if (!size) return clear();
             if (blades && blades.size !== size) clear();
             const close = distance <= size.radius + 1;
             if (!close && !admitted) return clear();
             if (!blades) {
-              blades = lawn(index, place, normal, color, mesh.position, head.step, size, material.uniforms, host.skin.defines);
+              blades = lawn(index, place, normal, color, mesh.position, head.step, size, uniforms, host.skin.defines);
               if (!blades) { own.grass = undefined; return; }
             }
             if (overlap && close && feet) {
@@ -330,7 +357,7 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
               });
             }
           };
-          const wanted: Patch["wanted"] = (feet) => material.uniforms.uSnow.value < 0.8 && grass.distanceToPoint(feet) <= (turf ? 120 : 80);
+          const wanted: Patch["wanted"] = (feet) => uniforms.uSnow.value < 0.8 && grass.distanceToPoint(feet) <= (turf ? 120 : 80);
           own.grass = { follow, wanted, rank(feet) {
             const distance = grass.distanceToPoint(feet);
             // Small steps along a seam shouldn't rebuild the patch on every crossing.
@@ -398,8 +425,8 @@ export function nearby(spots: Spot[], folder: string, host: Host, wake: () => vo
     renderer.clear();
     aside(renderer, () => renderer.render(only, camera));
     renderer.setRenderTarget(before);
-    s.mesh.material.uniforms.uOwnView.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
-    s.mesh.material.uniforms.uOwnCell.value = (2 * r) / s.shadow.width;
+    s.uniforms.uOwnView.value.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+    s.uniforms.uOwnCell.value = (2 * r) / s.shadow.width;
     s.sun.copy(sun);
   };
 

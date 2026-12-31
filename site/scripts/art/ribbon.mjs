@@ -25,6 +25,7 @@ export async function picture({ long, wide, pixels: [W, H], color, surface = "st
 
 /**
  * Lays that picture along a line from `along`, between two distances and from `u0` meters across it to `u1`. It follows the ground every 2 m along the street, and at every step across.
+ * Every triangle faces out: up on top, and away from the middle at the sides. The builder works out from that how much sky a spot sees, and paving that faced down got dark patches.
  * `edge` paints its two sides and ends down to the ground, and `plain` is its color from far away.
  */
 export function ribbon({ near, far, pictures, put }, line, look, { from, to, u0, u1, up, across = 6, edge, plain, start = 0 }) {
@@ -32,7 +33,7 @@ export function ribbon({ near, far, pictures, put }, line, look, { from, to, u0,
     const n = Math.max(1, Math.ceil((to - from) / step));
     for (let i = 0; i < n; i++) for (let j = 0; j < parts; j++) {
       const s = [mix(from, to, i / n), mix(from, to, (i + 1) / n)], v = [j / parts, (j + 1) / parts], c = [[s[0], v[0]], [s[0], v[1]], [s[1], v[1]], [s[1], v[0]]];
-      for (const t of [[0, 2, 1], [0, 3, 2]]) add(t.map((q) => at(c[q][0], mix(v0, v1, c[q][1]), h)), t.map((q) => c[q]));
+      for (const t of [[0, 1, 2], [0, 2, 3]]) add(t.map((q) => at(c[q][0], mix(v0, v1, c[q][1]), h)), t.map((q) => c[q]));
     }
   };
   look.bands.forEach((band, k, { length: n }) => {
@@ -42,7 +43,7 @@ export function ribbon({ near, far, pictures, put }, line, look, { from, to, u0,
   });
   lay(12, 2, up + 0.08, [u0, u1], (p) => far.tri(plain, ...p));
   if (!edge) return;
-  const wall = (a, b) => { const [p, q, r, t] = [at(...a, up), at(...b, up), at(...b, -0.05), at(...a, -0.05)]; near.tri(edge, p, r, q); near.tri(edge, p, t, r); }, n = Math.ceil((to - from) / 4), s = (i) => mix(from, to, i / n);
+  const wall = (a, b) => { const [p, q, r, t] = [at(...a, up), at(...b, up), at(...b, -0.05), at(...a, -0.05)]; near.tri(edge, p, q, r); near.tri(edge, p, r, t); }, n = Math.ceil((to - from) / 4), s = (i) => mix(from, to, i / n);
   for (let i = 0; i < n; i++) { wall([s(i + 1), u1], [s(i), u1]); wall([s(i), u0], [s(i + 1), u0]); }
   for (let j = 0; j < across; j++) { const u = (k) => mix(u0, u1, k / across); wall([from, u(j + 1)], [from, u(j)]); wall([to, u(j)], [to, u(j + 1)]); }
 }

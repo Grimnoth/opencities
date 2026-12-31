@@ -37,17 +37,29 @@ export function pavedOn(ground: Ground, floors: Deck[] = []): Ground {
   return (x, z) => Math.max(ground(x, z), bridge(x, 1e5, z));
 }
 
+/** The nearest spot on a dock for someone who arrived beside or under it, or null. A link's address is rounded to about a meter, and many docks are hardly wider. */
+export function ontoDock(p: { x: number; z: number }, dock: Ground, ground: Ground): { x: number; z: number } | null {
+  const on = (x: number, z: number) => dock(x, z) > ground(x, z) + 0.05;
+  if (on(p.x, p.z)) return null;
+  for (let r = 0.25; r <= 2; r += 0.25) for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 8, x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r;
+    // Only from the water, so nobody is moved off a shore. A little farther in, they don't stand on its edge.
+    if (on(x, z) && dock(x, z) > ground(p.x, p.z) + 0.3) { const far = r + 0.4, bx = p.x + Math.cos(a) * far, bz = p.z + Math.sin(a) * far; return on(bx, bz) ? { x: bx, z: bz } : { x, z }; }
+  }
+  return null;
+}
+
 /** What a person can stand on and bump into: the ground, buildings, raised roads and railways. Sorted into squares, so only the nearest are ever looked at. The railways come after the city, so `railway` answers null until they are there. */
-export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s: Solid, x: number, z: number) => number = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null) {
+export function worldOf(solids: Solid[], earth: Ground, decks: Deck[], roof: (s: Solid, x: number, z: number) => number = (s) => s.high, tunnels: Tunnel[] = [], pits: Pit[] = [], paths?: DeckPaths, railway: () => Footing | null = () => null, pier: () => ((x: number, z: number) => number) | null = () => null) {
   let sunken = nearPit(pits), walking = earth;
   const yards = new Map<string, Yard[]>(), walls = new Map<string, Solid[]>(), roads = new Map<string, Piece[]>();
   const put = <T>(into: Map<string, T[]>, thing: T, x0: number, z0: number, x1: number, z1: number) => {
     for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) { const k = `${i},${j}`, l = into.get(k); if (l) l.push(thing); else into.set(k, [thing]); }
   };
   const at = <T>(from: Map<string, T[]>, x: number, z: number): T[] => from.get(`${Math.floor(x / CELL)},${Math.floor(z / CELL)}`) ?? [];
-  /** What lies on the ground: the banks and platforms of the railways, and the dirt of building sites. */
+  /** What lies on the ground: the banks and platforms of the railways, the decks of piers, and the dirt of building sites. */
   const laid = (x: number, z: number) => {
-    let up = railway()?.ground(x, z) ?? -Infinity;
+    let up = Math.max(railway()?.ground(x, z) ?? -Infinity, pier()?.(x, z) ?? -Infinity);
     if (yards.size) for (const yard of at(yards, x, z)) up = Math.max(up, yard.up(x, z));
     return up;
   };

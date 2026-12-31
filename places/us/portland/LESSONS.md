@@ -67,3 +67,7 @@ A correct plan area alone missed a gap at the foot of the lectern. Split the lon
 Inspect repeated patterns on the small model at walking height. Simplifying the individual chess squares bent their rows on the angled boards. A generated grid on one flat surface kept all eight rows straight and needed fewer triangles.
 
 Keep the full survey rim for the floor. The ground cut can skip points along a straight street if the new line stays inside that rim after rounding to map millimetres. Check the narrow strip against the actual MAX platforms. The floor search takes the first matching piece in each 8 m cell. Keep its fallback first and try pieces covering more of each cell before thin slivers. Compare heights on the joints before accepting a new order.
+
+### Convention Center approaches
+
+See [the sources and rebuild command](../../../site/scripts/art/portland-occ-plaza.mjs). The plaza has to agree with both the model and the walk. In `scene.floors` a width of 2 metres also picks up 0.8 m on each side and rounded ends. Test sideways as well as along a strip, especially at the turn toward the MLK doors. Keep the six garden IDs single-sourced. When another Portland project lands, start from its newest scene, regenerate the plaza and compare the other floor and model records. Preserve the compact lines in the Square's pit data.

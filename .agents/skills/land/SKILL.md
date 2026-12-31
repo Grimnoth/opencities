@@ -42,7 +42,7 @@ cd ../opencities-land && git status --short                   # must print nothi
    gh api "repos/william-wei-zhu/opencities/contents/docs/reviewing.md?ref=main" -H "Accept: application/vnd.github.raw"
    ```
 
-3. Check three things there: the person is in the table, the table lets them merge this kind, and it isn't their own, unless the table allows that. For a train, a row that starts with "Cities and parks" clears only pull requests that change nothing outside `places/`.
+3. Check three things there: the person is in the table, the table lets them merge this kind, and it isn't their own, unless the table allows that. For a train, a row that starts with "Cities and parks" clears only pull requests that change nothing but places, with the build script, its data and the drawing scripts of a place that they change.
 4. Check that it isn't assigned to somebody else. Assign it to this person if nobody has it.
 
 The commands below find the main repository by its address, also when `origin` is a fork. If they say that git doesn't know it, add it as they say.
@@ -54,7 +54,7 @@ If the person may not merge it, stop and say so plainly: "You can't land #31, be
 Write down the newest commit of the pull request. Everything below must be true for **that commit**.
 
 1. **Kind.** Use "Three kinds of pull request". When in doubt, take the slower kind. If it merges by itself, leave it alone and say so.
-2. **State.** It is open, not a draft, without conflicts, and has no `hold` label. Every question in the comments has an answer.
+2. **State.** It is open, not a draft, and has no `hold` label. A conflict stops nothing by itself: see ["When a cleared one conflicts"](../../../docs/reviewing.md#when-a-cleared-one-conflicts). Every question in the comments has an answer.
 3. **Checks.** `places`, `tests` and `build` passed. One that is still running hasn't passed.
 4. **Claude's verdict.** Read the comment, not only the color. Only "Claude isn't sure, so a person decides" leaves it to the maintainer: write why in a comment **before** you clear it. If Claude couldn't read or review it, gave no answer, or found something to change, clearing doesn't overrule that. Get a new answer from Claude, have it fixed, or tell the maintainer.
 5. **The review.** From the worktree of step 0, run `npm run review -- 31 --train` when it goes by train, and `npm run review -- 31` when you merge it yourself. Read the report. With `--train` none of the pull request's code runs on this computer: no install, checks, site or pictures. GitHub's checks and the train's own check run it in a container. **If it changes code that can run,** the review lists those files and stops. Read their diff, then run `npm run review -- 31 --train --read COMMIT:MAIN`, as it prints it, which still runs none of it. When `main` changed one of those files since, it shows them again with a new value to pass: read them again. With `--train` you read the pull request's own commit joined with `main` by git, nothing else: it refuses a worktree with changes or commits of its own, so remove an old one first, and a branch from before the file for each city, which the contributor brings up to date with `npm run split` and pushes. Run it here yourself only after you have read all of it, and only if you still need to. Follow the part for its kind. Never do a change to the whole site in a cloud session. Buildings from the fast lane (`npm run review -- buildings`) are merged as "The fast lane for buildings" says, not cleared with `--train`, so skip step 3 for them.
@@ -117,7 +117,7 @@ To take it back, run `npm run finish -- 31 --not`.
 ## 5. After the merge
 
 1. From the worktree of step 0, after a new fetch, run `npm run finish -- 31`, without `--train`. On a merged pull request it skips the merge, waits for the deploy, checks the live pages, the certificate and the checks on `main`, thanks the contributor if nobody has, and cleans up.
-2. If it says that the change isn't live yet, the site may still be waiting for the checks on `main`, about 14 minutes. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
+2. If it says that the change isn't live yet, the site may still be waiting for its next release: see "The release branch" in `docs/reviewing.md`. Run it again after that. If it stops for another reason, solve what it says and run it again. Never delete a folder with work in it to make it pass.
 3. Check that the contributor is on https://opencities.dev/contributors.
 4. Report in three lines: what is live, with the link, whether the thank-you is posted, and what is left.
 

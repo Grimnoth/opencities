@@ -21,13 +21,16 @@ const VIEWER = [
 ];
 const TYPES = new Set([".bin", ".jpg", ".js", ".json", ".webp", ".woff2"]);
 
-/** `count` is every changed place, in groups of one job each. GitHub starts at most 256 jobs from one list. */
+/** At most this many places are counted. A change to every city once started 97 jobs, and every merge waited behind them. */
+const MOST = 12;
+/** `count` is the changed places, or some from all over the list when there are many, in groups of one job each. */
 export function plan(changed, root) {
   const build = changed.some((file) => VIEWER.some((path) => path.test(file)));
   // Names come from the pull request and reach a shell, so only plain ones pass.
   const places = changed.map((file) => /^places\/([a-z0-9-]+\/[a-z0-9-]+)\//.exec(file)?.[1])
     .filter((id) => id && existsSync(join(root, "places", id, "place.json")));
-  const all = [...new Set([...places, ...(build ? BENCHMARKS : [])])], size = Math.max(3, Math.ceil(all.length / 256)), count = [];
+  const always = build ? BENCHMARKS : [], every = [...new Set(places)].filter((id) => !always.includes(id)), room = Math.min(MOST - always.length, every.length), size = 3, count = [];
+  const all = [...Array.from({ length: room }, (_, i) => every[Math.floor((i * every.length) / room)]), ...always];
   for (let i = 0; i < all.length; i += size) count.push(all.slice(i, i + size).join(" "));
   return { build, count };
 }
