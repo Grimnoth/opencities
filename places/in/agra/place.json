@@ -1,0 +1,265 @@
+{
+  "id": "in/agra",
+  "name": "Agra",
+  "region": "Uttar Pradesh",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "阿格拉",
+      "region": "北方邦"
+    },
+    "es": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "fr": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "ja": {
+      "name": "アーグラ",
+      "region": "ウッタル・プラデーシュ州"
+    },
+    "de": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "pt": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "it": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "ko": {
+      "name": "아그라",
+      "region": "우타르프라데시"
+    },
+    "hi": {
+      "name": "आगरा",
+      "region": "उत्तर प्रदेश"
+    },
+    "pl": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "ru": {
+      "name": "Агра",
+      "region": "Уттар-Прадеш"
+    },
+    "he": {
+      "name": "אגרה",
+      "region": "אוטר פרדש"
+    },
+    "fi": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "ar": {
+      "name": "أغرة",
+      "region": "أتر برديش"
+    },
+    "id": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "tr": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "vi": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    },
+    "ne": {
+      "name": "आगरा",
+      "region": "Uttar Pradesh"
+    },
+    "th": {
+      "name": "Agra",
+      "region": "Uttar Pradesh"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.193,
+    78.003
+  ],
+  "reach": 6000,
+  "population": 1500000,
+  "populationSource": "https://www.openstreetmap.org/node/567267943",
+  "qualifies": "Agra has about 1,500,000 people.",
+  "osm": "node/567267943",
+  "wikidata": "Q42941",
+  "style": "agra",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 2358,
+    "drawn": 2358,
+    "recorded": 2109,
+    "floors": 12,
+    "guessed": 237,
+    "sections": 33,
+    "bridges": 193,
+    "trees": 60181,
+    "mappedTrees": 280,
+    "joined": 207418,
+    "blocks": 91139,
+    "canopy": 439676
+  },
+  "relief": 27,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      27.1746,
+      78.0422
+    ],
+    "facing": 0,
+    "distance": 600,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      27.17326,
+      78.04234
+    ],
+    "facing": 356
+  },
+  "landmarks": [
+    {"id":"w375257537","name":"Taj Mahal","wikidata":"Q9141","names":{"zh":"泰姬陵","es":"Taj Mahal","fr":"Taj Mahal","ja":"タージ・マハル","de":"Taj Mahal","pt":"Taj Mahal","it":"Taj Mahal","ko":"타지마할","hi":"ताजमहल","pl":"Tadź Mahal","ru":"Тадж-Махал","he":"טאג' מהאל","fi":"Taj Mahal","ar":"تاج محل","id":"Taj Mahal","tr":"Tac Mahal","vi":"Taj Mahal","ne":"ताजमहल","th":"ทัชมาฮาล"}},
+    {"id":"w310318567","name":"Agra Fort","wikidata":"Q171857","names":{"zh":"阿格拉堡","es":"Fuerte de Agra","fr":"Fort d'Agra","ja":"アーグラ城塞","de":"Rotes Fort","pt":"Forte de Agra","it":"Forte rosso di Agra","ko":"아그라성","hi":"आगरा का किला","pl":"Czerwony Fort w Agrze","ru":"Агра-форт","he":"מצודת אגרה","fi":"Agran linnoitus","ar":"قلعة أغرا","id":"Benteng Agra","tr":"Agra Kalesi","vi":"Pháo đài Agra","ne":"आगराको किल्ला","th":"ป้อมอาครา"}},
+    {"id":"w378105192","name":"Tomb of Itimad-ud-Daulah","wikidata":"Q1318766","names":{"zh":"国柱陵","es":"Mausoleo de Itimad-Ud-Daulah","fr":"Mausolée d'Itimâd-ud-Daulâ","ja":"イティマード・ウッダウラ廟","de":"Itimad-ud-Daula-Mausoleum","it":"Mausoleo di I'timād-ud-Daulah","hi":"एतमादुद्दौला का मकबरा","pl":"Itimad-ud-Daulah","ru":"Итимад-Уд-Даула","ar":"ضريح اعتماد الدولة","tr":"Mirza Gıyas Bey Türbesi","vi":"Lăng mộ I'timād-ud-Daulah","th":"เอตมาดุดดาวลา กา มักบะรา"}},
+    {"id":"w175509938","name":"Akbar's Tomb","wikidata":"Q416646","names":{"zh":"锡坎德拉","es":"Tumba de Akbar","fr":"Mausolée d'Akbar","ja":"アクバル廟","de":"Akbar-Mausoleum","it":"Tomba di Akbar","hi":"अकबर महान का मकबरा","pl":"Mauzoleum Akbara","ru":"Гробница Акбара Великого","he":"מתחם הקבר של אכבר","ar":"ضريح جلال الدين أكبر","id":"Makam Akbar","tr":"Ekber Şah Türbesi","th":"อักบัร กา มักบะรา"}},
+    {"id":"w256911883","name":"Chini Ka Rauza","names":{}}
+  ],
+  "private": ["n3103969905", "n3770158954", "w1275938224", "w372935784", "w472894039", "w776209658"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/311885062",
+      "used": "Shape of Amar Singh Gate"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/310318567",
+      "used": "Shape of Agra Fort"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/803411492",
+      "used": "Shape of Jahangiri Mahal"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/803411489",
+      "used": "Shape of Musamman Burj"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/803411491",
+      "used": "Shape of Diwan-i-Khas"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/490103297",
+      "used": "Shape of Diwan-i-Am"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/803411508",
+      "used": "Shape of Moti Masjid"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/490103298",
+      "used": "Shape of Nagina Masjid"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/378105192",
+      "used": "Shape of Tomb of Itimad-ud-Daulah"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/175509938",
+      "used": "Shape of Akbar's Tomb"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/175509939",
+      "used": "Shape of South Gate of Akbar's Tomb"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/175509940",
+      "used": "Shape of West Gate of Akbar's Tomb"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/175511258",
+      "used": "Shape of East Gate of Akbar's Tomb"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/59281879",
+      "used": "Shape of Jama Masjid"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/256911883",
+      "used": "Shape of Chini Ka Rauza"
+    }
+  ],
+  "heights": "Satellite estimates from 2023 for nearly every building. The monuments follow published sizes where there are any, and photos or estimates otherwise"
+}

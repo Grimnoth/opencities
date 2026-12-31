@@ -7,7 +7,7 @@ Cách dễ nhất là để AI của bạn lo phần chuẩn bị. Sao chép câ
 ## Sáu nguyên tắc của chúng tôi
 
 1. **Tính mở.** Không thêm bất cứ điều gì bất hợp pháp hoặc riêng tư. Chỉ thêm những gì mọi người đều được dùng: sản phẩm của chính bạn, hoặc nguồn có giấy phép mở kèm ghi công. Không bao giờ sao chép từ Google, Apple hay các bản đồ đóng khác. Nếu không chắc về quyền sử dụng, hãy bỏ qua.
-   - **[Không bao giờ hiển thị quốc gia](../../AGENTS.md#name-places-without-a-country)** trên trang web: không tên, mã, cờ hay biên giới, chỉ thành phố và bang hoặc tỉnh của nó.
+   - **[Không bao giờ hiển thị quốc gia](../../AGENTS.md#name-places-without-a-country)** trên trang web: không tên, mã, cờ hay biên giới, chỉ thành phố và bang hoặc tỉnh của nó, hoặc [thành phố mà nơi đó thuộc về](../../AGENTS.md#is-it-part-of-a-city).
 2. **Hoạt động tốt và không làm hỏng gì.** Mọi bước kiểm tra đều đạt, chuyến tham quan hoạt động, và các địa điểm khác vẫn giữ nguyên.
 3. **Tốc độ.** Mọi địa điểm đều nằm trong [giới hạn tốc độ](../../README.md#keep-every-place-fast) của chúng tôi, cả trên điện thoại. Không cần phải nhanh nhất có thể.
 4. **Trung thực với địa điểm thật.** Không hiển thị điều gì sai rõ ràng và không cố ý gây hiểu lầm. Lỗi nhỏ không sao, vì có thể sửa sau.

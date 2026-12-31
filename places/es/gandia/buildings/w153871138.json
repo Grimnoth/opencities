@@ -1,0 +1,48 @@
+{
+ "id": "w153871138",
+ "name": "Tinglado Nº 1: Pescadores",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/153871138",
+  "https://www.laval.fr/fileadmin/Galeries_photos_et_videos/Associations___Jumelages/Gandia_pura_historia.pdf"
+ ],
+ "notes": "A plain shed. The city's brochure describes vaulted sheds in a row with the clock tower in the middle. Three flat strips stand in for the vault, and every shed gets the same shape. Heights are estimated, and it was not compared with photos.",
+ "sections": [
+  {
+   "outline": [
+    [38.9933943,-0.1581573],
+    [38.9932308,-0.158059],
+    [38.9932487,-0.1580097],
+    [38.9934125,-0.1581071]
+   ],
+   "top": 7,
+   "roof": "slope",
+   "roofHeight": 2,
+   "slopeToward": 245,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9932487,-0.1580097],
+    [38.993273,-0.1579428],
+    [38.9934368,-0.1580402],
+    [38.9934125,-0.1581071]
+   ],
+   "top": 7,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.993273,-0.1579428],
+    [38.9932912,-0.1578926],
+    [38.9934547,-0.1579909],
+    [38.9934368,-0.1580402]
+   ],
+   "top": 7,
+   "roof": "slope",
+   "roofHeight": 2,
+   "slopeToward": 65,
+   "windows": "none"
+  }
+ ]
+}

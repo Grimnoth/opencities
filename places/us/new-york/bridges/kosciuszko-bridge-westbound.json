@@ -1,0 +1,51 @@
+{
+  "id": "kosciuszko-bridge-westbound",
+  "name": "Kosciuszko Bridge, westbound",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 87.5,
+      "source": "https://roadsbridges.com/no-1-bridge-kosciuszko-bridge-phase-2",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 30,
+  "color": "#d9dcde",
+  "towerColor": "#c3bfb5",
+  "stays": 14,
+  "crossbars": [
+    27
+  ],
+  "legThickness": 1.7,
+  "attach": [
+    52,
+    85
+  ],
+  "width": 18,
+  "towerWidth": 21,
+  "towers": [
+    {
+      "at": [
+        40.72815,
+        -73.92865
+      ],
+      "top": 87.5
+    }
+  ],
+  "ends": [
+    [
+      40.72689,
+      -73.93009
+    ],
+    [
+      40.72886,
+      -73.92784
+    ]
+  ],
+  "shapeSources": [
+    "https://roadsbridges.com/no-1-bridge-kosciuszko-bridge-phase-2",
+    "https://www.openstreetmap.org/way/658193988"
+  ],
+  "notes": "Roads & Bridges gives one tower of two upright legs, 287 ft high, on the Queens side of the creek, spans of 609 and 343 ft and 56 stay cables. The straight part of the road on OpenStreetMap is as long as both spans together, so the tower stands 343 ft from its Queens end. The road's height follows from the 90 ft of room for ships on Wikipedia. The bar between the legs, where the cables are fixed, the thickness of the steel and the colors are estimated."
+}

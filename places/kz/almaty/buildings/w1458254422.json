@@ -1,0 +1,148 @@
+{
+ "id": "w1458254422",
+ "name": "Almaty Central Mosque",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 47,
+   "source": "https://welcome.kz/en/info-cities/almaty/central-mosque",
+   "checked": "2026-12-25"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1458254422",
+  "https://www.openstreetmap.org/way/26990209",
+  "https://www.openstreetmap.org/way/1348168867",
+  "https://www.openstreetmap.org/way/1368462452",
+  "https://www.openstreetmap.org/way/1348168871",
+  "https://welcome.kz/en/info-cities/almaty/central-mosque"
+ ],
+ "notes": "A plain shape on purpose: one block, one dome and one minaret, because Kazakhstan’s copyright exception for buildings in public places leaves out commercial use. The height is the main minaret’s, and the dome is 36 m high, both from the same page. How the walls, the dome and the minaret divide the height is estimated. The lower minarets, the porch and the windows are left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.2684645,
+     76.9526707
+    ],
+    [
+     43.2685047,
+     76.9533939
+    ],
+    [
+     43.2681584,
+     76.9534301
+    ],
+    [
+     43.2681183,
+     76.952707
+    ]
+   ],
+   "top": 17,
+   "wall": "#eeebe4",
+   "windows": "none",
+   "roofColor": "#d9d7d0"
+  },
+  {
+   "outline": [
+    [
+     43.2683001,
+     76.9528293
+    ],
+    [
+     43.2682499,
+     76.9528609
+    ],
+    [
+     43.2682317,
+     76.9528936
+    ],
+    [
+     43.2682236,
+     76.9529739
+    ],
+    [
+     43.2682345,
+     76.9530122
+    ],
+    [
+     43.2682801,
+     76.9530635
+    ],
+    [
+     43.2683391,
+     76.9530637
+    ],
+    [
+     43.2683653,
+     76.9530437
+    ],
+    [
+     43.2683957,
+     76.9529773
+    ],
+    [
+     43.2683977,
+     76.9529389
+    ],
+    [
+     43.2683758,
+     76.9528692
+    ],
+    [
+     43.2683542,
+     76.9528449
+    ]
+   ],
+   "base": 17,
+   "top": 36,
+   "wall": "#eeebe4",
+   "windows": "none",
+   "roof": "dome",
+   "roofHeight": 11,
+   "roofColor": "#d8b04c"
+  },
+  {
+   "outline": [
+    [
+     43.268075,
+     76.9535195
+    ],
+    [
+     43.2680601,
+     76.9535259
+    ],
+    [
+     43.2680499,
+     76.9535538
+    ],
+    [
+     43.2680557,
+     76.9535752
+    ],
+    [
+     43.2680785,
+     76.9535869
+    ],
+    [
+     43.2680931,
+     76.953576
+    ],
+    [
+     43.2680993,
+     76.9535548
+    ],
+    [
+     43.2680896,
+     76.9535264
+    ]
+   ],
+   "top": 47,
+   "wall": "#eeebe4",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 4,
+   "roofColor": "#d8b04c"
+  }
+ ]
+}

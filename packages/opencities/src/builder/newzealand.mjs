@@ -56,7 +56,7 @@ export async function levelsOf(b, more) {
 
 let lerc = null;
 /** Opens one tile. Heights become one number for each pixel, and photos four. What was never surveyed is NaN, or see-through. */
-async function unpackTile(b, packing) {
+export async function unpackTile(b, packing) {
   if (packing === 50001) return sharp(b).ensureAlpha().raw().toBuffer();
   if (packing !== 34887) throw new Error(`A survey file is packed in a way that can't be read here (${packing}).`);
   const L = Lerc.default ?? Lerc;
@@ -65,11 +65,11 @@ async function unpackTile(b, packing) {
   return Float32Array.from(up, (v, i) => ((mask && !mask[i]) || v < -100 || v > 4000 ? NaN : v));
 }
 
-/** Everything of a survey inside a box of [south, west, north, east], at pixels of about `cell` meters. Answers with a pixel's values at a spot on the grid, or null where there is none. */
+/** Everything of a survey inside a box of [south, west, north, east], at pixels of about `cell` meters. `name` is one of `SURVEYS`, or another survey written the same way. Answers with a pixel's values at a spot on the grid, or null where there is none. */
 export async function openSurvey(name, [s, w, n, e], cell) {
-  const { from, scale, cell: finest } = SURVEYS[name], corners = [[s, w], [s, e], [n, w], [n, e], [s, (w + e) / 2], [n, (w + e) / 2]].map(([a, b]) => nztm(a, b)), PAD = cell * 2 + 1;
+  const { from, scale, cell: finest, photo } = SURVEYS[name] ?? name, corners = [[s, w], [s, e], [n, w], [n, e], [s, (w + e) / 2], [n, (w + e) / 2]].map(([a, b]) => nztm(a, b)), PAD = cell * 2 + 1;
   const [x0, x1] = [Math.min(...corners.map((c) => c[0])) - PAD, Math.max(...corners.map((c) => c[0])) + PAD], [y0, y1] = [Math.min(...corners.map((c) => c[1])) - PAD, Math.max(...corners.map((c) => c[1])) + PAD];
-  const parts = scale ? 50000 / scale : 1, wide = 24000 / parts, tall = 36000 / parts, bands = finest && /photo|satellite/.test(name) ? 4 : 1, files = new Map(), jobs = [];
+  const parts = scale ? 50000 / scale : 1, wide = 24000 / parts, tall = 36000 / parts, bands = photo || (finest && /photo|satellite/.test(name)) ? 4 : 1, files = new Map(), jobs = [];
   for (let x = Math.floor((x0 - 988000) / wide); 988000 + x * wide < x1; x++) for (let y = Math.floor((6234000 - y1) / tall); 6234000 - y * tall > y0; y++) {
     const sheet = sheetAt(988000 + (x + 0.5) * wide, 6234000 - (y + 0.5) * tall, scale), url = `${from}/${sheet}.tiff`;
     jobs.push(async () => {
@@ -79,7 +79,7 @@ export async function openSurvey(name, [s, w, n, e], cell) {
       files.set(`${x},${y}`, { ...l, row, tiles });
       for (let i = 0; i < l.starts.length; i++) {
         const a = l.west + (i % row) * size, b = l.north - Math.floor(i / row) * size;
-        if (l.sizes[i] && a < x1 && a + size > x0 && b > y0 && b - size < y1) jobs.push(async () => { tiles.set(i, await unpackTile(await piece(l.starts[i], l.sizes[i]), l.packing)); });
+        if (l.sizes[i] && a < x1 && a + size > x0 && b > y0 && b - size < y1) jobs.push(async () => { tiles.set(i, await unpackTile(await getBytes(url, { range: [l.starts[i], l.sizes[i]], timeout: 60_000, whole: (b) => b.length === l.sizes[i] }), l.packing)); });
       }
     });
   }

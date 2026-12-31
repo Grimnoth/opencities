@@ -3,11 +3,11 @@
 // The rides are recent, so they are drawn simply. Jetline closed in 2023 and isn't drawn.
 // Run with: node site/scripts/art/stockholm-grona-lund.mjs. Run it after npm run new.
 import { kit, more } from "./stockholm-kit.mjs";
-import { shape } from "./tools.mjs";
+import { rides } from "./rides.mjs";
 
 const { PI, cos, sin, hypot, max, round } = Math, SELF = "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-grona-lund.mjs";
 const WHITE = "paint #e9e8e2", GREYS = "metal #a9adb0", IRON = "metal #2f3133", GOLD = "gold #c79b45", BULB = "lamp #ffe2a0", RED = "paint #b23a30", CREAM = "paint #efe3c6", TURQ = "paint #2f9fab", BROWN = "wood #6a4636", DECK = "wood #7d6a58";
-const k = kit({ o: [1390, -330], u: [1, 0], trim: WHITE, pane: "glass #6c808a", bars: WHITE }), { s, P, front, local, land } = k, x = more(k);
+const k = kit({ o: [1390, -330], u: [1, 0], trim: WHITE, pane: "glass #6c808a", bars: WHITE }), { s, P, front, local, land } = k, x = more(k), { path, afar, steel, train, level, mast, seats, tent, wooden } = rides(k, x);
 
 // The middle of each track as [meters east, meters north, level]. A level of -1 is below the others, and 4 is the highest.
 const TRACKS = {
@@ -54,45 +54,13 @@ const TRACKS = {
 };
 
 // ---- Roller coasters
-/** The track every `step` meters, with smooth heights made from the levels. */
-function path(list, level, { step = 2.5, soft = 4, wave = () => 0 } = {}) {
-  const p = list.map(([a, b, l]) => [...local([a, b]), level[l]]), out = []; let left = 0;
-  for (let i = 0; i + 1 < p.length; i++) { const [a, b] = [p[i], p[i + 1]], d = hypot(b[0] - a[0], b[1] - a[1]); let t = left; for (; t < d; t += step) out.push([a[0] + ((b[0] - a[0]) * t) / d, a[1] + ((b[1] - a[1]) * t) / d, b[2]]); left = t - d; }
-  const n = out.length; let z = out.map((q) => q[2]); for (let r = 0; r < 3; r++) z = z.map((_, i) => { let sum = 0; for (let j = -soft; j <= soft; j++) sum += z[(i + j + n) % n]; return sum / (2 * soft + 1); });
-  const flat = out.map((_, i) => [0, 1].map((c) => (out[(i + n - 1) % n][c] + 2 * out[i][c] + out[(i + 1) % n][c]) / 4)); return flat.map(([u, v], i) => [u, v, z[i] + wave((i / n) * 2 * PI)]);
-}
-/** A square pipe along a closed line of [u, v, z] spots, `aside` meters to the right and `down` meters below. */
-function pipe(m, p, w, aside = 0, down = 0) {
-  const n = p.length, rings = p.map((q, i) => { const a = p[(i + n - 1) % n], b = p[(i + 1) % n], d = hypot(b[0] - a[0], b[1] - a[1]) || 1, r = [(b[1] - a[1]) / d, -(b[0] - a[0]) / d]; return [[1, -1], [-1, -1], [-1, 1], [1, 1]].map(([e, f]) => P(q[0] + r[0] * (aside + e * w), q[1] + r[1] * (aside + e * w), q[2] - down + f * w)); });
-  s.skin(m, [...rings, rings[0]], { cap: false });
-}
-const across = (p, i) => { const n = p.length, a = p[(i + n - 1) % n], b = p[(i + 1) % n], d = hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[1] - a[1]) / d, -(b[0] - a[0]) / d]; };
-/** What shows from far away: one plain ribbon for the track with a few legs, because rails and posts are too thin to load with the city. */
-const afar = shape(), sheet = (m, a, b, c, d) => { const l = hypot(b[0] - a[0], b[2] - a[2]) || 1, n = [((b[2] - a[2]) / l) * 0.3, 0, (-(b[0] - a[0]) / l) * 0.3], back = (p) => p.map((v, i) => v + n[i]); afar.quad(m, a, b, c, d); afar.quad(m, back(d), back(c), back(b), back(a)); };
-const ribbon = (p, m, leg) => { const q = p.filter((_, i) => i % 4 === 0); q.forEach(([u, v, z], i) => { const [a, b, c] = q[(i + 1) % q.length], g = land(u, v); sheet(m, P(u, v, z - 0.8), P(a, b, c - 0.8), P(a, b, c + 0.3), P(u, v, z + 0.3)); if (i % 2 === 0 && z > g + 4) { const d = hypot(a - u, b - v) || 1, e = [((a - u) / d) * 0.35, ((b - v) / d) * 0.35]; sheet(leg, P(u - e[0], v - e[1], g), P(u + e[0], v + e[1], g), P(u + e[0], v + e[1], z), P(u - e[0], v - e[1], z)); } }); };
-/** Rails with a spine under them, ties between, and posts down to the ground. */
-function steel(p, { rail, spine, post, every, thick = 0.22, gauge = 0.55, pipes = 0.09, back = 0.2 }) {
-  ribbon(p, rail, post); for (const e of [-gauge, gauge]) pipe(rail, p, pipes, e); pipe(spine, p, back, 0, 0.55);
-  p.forEach((q, i) => { const r = across(p, i); if (i % 2 === 0) s.bar(spine, P(q[0] - r[0] * gauge, q[1] - r[1] * gauge, q[2] - 0.12), P(q[0] + r[0] * gauge, q[1] + r[1] * gauge, q[2] - 0.12), 0.1);
-    if (i % every || q[2] < 2.5) return; const g = land(q[0], q[1]) - 0.3; if (p.some((w) => w[2] < q[2] - 2 && hypot(w[0] - q[0], w[1] - q[1]) < 1.7)) return;
-    s.bar(post, P(q[0], q[1], g), P(q[0], q[1], q[2] - 0.7), thick * 2); if (q[2] > 14) { const o = 3.2; s.bar(post, P(q[0] + r[0] * o, q[1] + r[1] * o, g), P(q[0], q[1], q[2] - 1), thick * 1.6); } });
-}
-/** Cars on the track, as small boxes in a row. */
-const train = (p, from, cars, m, w = 1.3) => { for (let c = 0; c < cars; c++) { const i = (from + c) % p.length, a = p[i], b = p[(i + 1) % p.length], q = (t, h) => P(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + h); s.bar(m, q(0.08, 0.5), q(0.88, 0.5), w, 0.7); for (const t of [0.3, 0.68]) s.bar("paint #2b2f38", q(t, 0.8), q(t, 1.45), w * 0.75, 0.22); } };
-
-/** Where on the track a train of `cars` stands most level, above the ground's own tracks. */
-const level = (p, cars) => { const bump = (i) => { let most = 0; for (let j = 0; j < cars; j++) most = max(most, Math.abs(p[(i + j + 1) % p.length][2] - p[(i + j) % p.length][2])); return most; }; return p.map((q, i) => [bump(i) - q[2] / 1000, i]).sort((a, b) => a[0] - b[0])[0][1]; };
-
+// The tracks, towers and tents are made with the tools in rides.mjs.
 const monster = path(TRACKS.Monster, { "-1": 3, 2: 9, 3: 19, 4: 33 }), VIOLET = "paint #4a4760"; steel(monster, { rail: VIOLET, spine: VIOLET, post: "paint #6f7285", every: 5, thick: 0.4, gauge: 0.7, pipes: 0.14, back: 0.36 }); train(monster, 40, 7, "paint #7a2f6d", 2.4);
 const mouse = path(TRACKS["Vilda Musen"], { "-1": 9, 0: 11.5, 1: 14.5, 2: 18.5 }, { step: 2, soft: 3 }); steel(mouse, { rail: TURQ, spine: TURQ, post: TURQ, every: 4, thick: 0.13 }); for (const i of [10, 60, 105]) train(mouse, i, 1, "paint #d9b13b", 1.2);
 const broom = path(TRACKS.Kvasten, { 0: 5.5, 1: 10.5, 2: 17 }), DARK = "paint #a33a2f"; steel(broom, { rail: DARK, spine: DARK, post: WHITE, every: 3, thick: 0.17 }); train(broom, level(broom, 7), 7, "paint #4c6b45", 1.3);
 steel(path(TRACKS.Nyckelpigan, { 2: 2.6 }), { rail: RED, spine: RED, post: WHITE, every: 3, thick: 0.1 });
 { // Twister, the wooden one: brown rails on a white forest of posts and braces.
-  const p = path(TRACKS.Twister, { 0: 5, 1: 9, 2: 14 }, { step: 3.4, soft: 2, wave: (a) => 2 * sin(a * 9) }); ribbon(p, WHITE, WHITE); for (const e of [-0.65, 0.65]) pipe(BROWN, p, 0.16, e); for (const e of [-1.35, 1.35]) pipe(WHITE, p, 0.06, e, -0.7); train(p, level(p, 6), 6, "paint #b23a30", 1.4);
-  const foot = (q, r, e) => { const u = q[0] + r[0] * e * 1.5, v = q[1] + r[1] * e * 1.5; return [u, v, land(u, v) - 0.3]; };
-  p.forEach((q, i) => { const r = across(p, i); s.bar(BROWN, P(q[0] - r[0] * 1.4, q[1] - r[1] * 1.4, q[2] - 0.25), P(q[0] + r[0] * 1.4, q[1] + r[1] * 1.4, q[2] - 0.25), 0.14); const a = foot(q, r, -1), b = foot(q, r, 1), h = q[2] - 0.3; for (const c of [a, b]) s.bar(WHITE, P(...c), P(c[0], c[1], h), 0.2);
-    for (let z = a[2] + 2.8, j = i; z < h - 0.6; z += 3.4, j++) { s.bar(WHITE, P(a[0], a[1], z), P(b[0], b[1], z), 0.11); s.bar(WHITE, ...(j % 2 ? [P(a[0], a[1], z), P(b[0], b[1], z - 3.2)] : [P(b[0], b[1], z), P(a[0], a[1], z - 3.2)]), 0.09); }
-    const n = p[(i + 1) % p.length], w = foot(n, across(p, (i + 1) % p.length), 1); if (hypot(w[0] - b[0], w[1] - b[1]) < 5) for (let z = b[2] + 3.4; z < h - 0.4 && z < n[2] - 0.7; z += 3.4) s.bar(WHITE, P(b[0], b[1], z), P(w[0], w[1], i % 2 ? z : z - 3.2), 0.09); });
+  const p = path(TRACKS.Twister, { 0: 5, 1: 9, 2: 14 }, { step: 3.4, soft: 2, wave: (a) => 2 * sin(a * 9) }); wooden(p, { rail: BROWN, post: WHITE }); train(p, level(p, 6), 6, "paint #b23a30", 1.4);
 }
 { // Insane, where the seats spin along a track that folds down between tall violet legs.
   const f = front(local([1335.1, -287.7]), local([1366.2, -277]) ), L = f.long, g = land(...local([1351, -282])), LEG = "paint #6a5aa8", RAIL = "paint #e6e4ee", line = [], arc = (t, z, r, a0, a1, n = 9) => { for (let i = 0; i <= n; i++) { const a = ((a0 + ((a1 - a0) * i) / n) * PI) / 180; line.push([t + r * cos(a), z + r * sin(a)]); } };
@@ -103,12 +71,7 @@ steel(path(TRACKS.Nyckelpigan, { 2: 2.6 }), { rail: RED, spine: RED, post: WHITE
 }
 
 // ---- The towers
-/** A square mast of open steel, `w` meters wide. */
-function mast(u, v, z0, z1, w, m, brace = m, step = w * 1.5) {
-  afar.bar(m, P(u, v, z0), P(u, v, z1), w * 0.6); const h = w / 2, c = [[-h, -h], [h, -h], [h, h], [-h, h]].map(([a, b]) => [u + a, v + b]); for (const p of c) s.bar(m, P(...p, z0), P(...p, z1), w * 0.17);
-  const n = max(2, round((z1 - z0) / step)), d = (z1 - z0) / n; for (let i = 0; i < n; i++) for (let j = 0; j < 4; j++) { const a = c[j], b = c[(j + 1) % 4], z = z0 + i * d; s.bar(brace, P(...a, z + d), P(...b, z + d), w * 0.08); s.bar(brace, P(...((i + j) % 2 ? a : b), z), P(...((i + j) % 2 ? b : a), z + d), w * 0.07); }
-}
-const spot = (a, b) => { const p = local([a, b]); return [...p, land(...p)]; }, seats = (u, v, z, r, n, m) => { for (let i = 0; i < n; i++) { const a = (i / n) * 2 * PI; s.bar(m, P(u + r * cos(a), v + r * sin(a), z), P(u + r * cos(a), v + r * sin(a), z + 1.3), 0.55, 0.45); } };
+const spot = (a, b) => { const p = local([a, b]); return [...p, land(...p)]; };
 { // Eclipse, 121 meters: chairs on long lines round a white mast, with a golden globe and a pennant on top.
   const [u, v, g] = spot(1400.1, -358.5), t = 66; x.turned("stone #b9b4a8", u, v, [[g - 1, 11.2], [g + 0.5, 11.2]], 20); x.turned(WHITE, u, v, [[g + 0.5, 4], [g + 3.6, 4]], 12); x.turned("paint #44525c", u, v, [[g + 3.6, 5.2], [g + 3.9, 5.2], [g + 5.2, 2.2]], 12); mast(u, v, g + 0.4, g + 103, 2.6, WHITE, "metal #8b8a7e"); 
   x.turned(WHITE, u, v, [[t - 0.8, 2.3], [t + 0.8, 2.3]], 12); for (let i = 0; i < 12; i++) { const a = (i / 12) * 2 * PI, p = (r, z, b = a) => P(u + r * cos(b), v + r * sin(b), z), b = ((i + 1) / 12) * 2 * PI; s.bar(WHITE, p(2, t + 1), p(8, t + 0.4), 0.22); s.bar(WHITE, p(2, t - 0.6), p(8, t + 0.2), 0.16); s.bar(BULB, p(8, t + 0.3), p(8, t + 0.3, b), 0.18); for (const e of [0, 0.12]) { s.bar(GREYS, p(8, t + 0.2, a + e), p(12.4, t - 8.6, a + e), 0.05); } s.bar(IRON, p(12.4, t - 9.2, a + 0.02), p(12.4, t - 9.2, a + 0.11), 0.5, 0.7); }
@@ -128,8 +91,6 @@ const spot = (a, b) => { const p = local([a, b]); return [...p, land(...p)]; }, 
 }
 
 // ---- Carousels
-/** A striped tent from [height, radius] pairs, with a row of lamps along its edge. */
-function tent(u, v, g, r, z, rise, a, b, n = 20) { const q = (i, d) => [u + d * cos((i / n) * 2 * PI), v + d * sin((i / n) * 2 * PI)]; for (let i = 0; i < n; i++) { const m = i % 2 ? a : b; s.tri(m, P(...q(i, r), g + z), P(...q(i + 1, r), g + z), P(u, v, g + z + rise)); s.quad(m, P(...q(i, r), g + z - 0.7), P(...q(i + 1, r), g + z - 0.7), P(...q(i + 1, r), g + z), P(...q(i, r), g + z)); s.bar(BULB, P(...q(i + 0.5, r + 0.02), g + z - 0.45), P(...q(i + 0.5, r + 0.02), g + z - 0.2), 0.2); } x.turned(CREAM, u, v, [[g + z - 0.68, 0.5], [g + z - 0.66, r - 0.05]], n, 0); x.turned(GOLD, u, v, [[g + z + rise - 0.1, 0.12], [g + z + rise + 0.3, 0.4], [g + z + rise + 0.7, 0.05]], 8); }
 { // Kättingflygaren, the chain carousel on its own pier.
   const [u, v, g] = spot(1297.2, -331.4); x.turned(DECK, u, v, [[g - 1.5, 5.6], [g + 0.7, 5.6]], 20); x.turned(CREAM, u, v, [[g + 0.7, 1.5], [g + 2, 1.5], [g + 2.3, 1.1], [g + 7, 1.1], [g + 8, 2.4], [g + 9, 5.8]], 16); tent(u, v, g, 6.1, 9.9, 1.7, CREAM, "paint #e2c67a", 24); x.turned(RED, u, v, [[g + 11.6, 0.9], [g + 12.5, 1.1], [g + 13, 0.2]], 8);
   for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * PI, o = i % 2 ? 5.6 : 4.6; s.bar(GREYS, P(u + o * cos(a), v + o * sin(a), g + 9.2), P(u + (o + 2.4) * cos(a), v + (o + 2.4) * sin(a), g + 4.7), 0.05); s.bar(i % 3 ? RED : "paint #2f5f9c", P(u + (o + 2.4) * cos(a), v + (o + 2.4) * sin(a), g + 3.9), P(u + (o + 2.4) * cos(a), v + (o + 2.4) * sin(a), g + 4.7), 0.5); }

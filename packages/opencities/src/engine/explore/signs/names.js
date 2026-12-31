@@ -2,7 +2,9 @@ export function outerRight(sign) {
     return (sign.outer ?? sign.arrow) === 'right';
 }
 const cities = {
-    krakow: ['cracow'], gdansk: ['danzig'],
+    krakow: ['cracow'], gdansk: ['danzig'], kielce: [], izmir: [],
+    'santiago-centro': [], talca: [], temuco: [],
+    'las-condes-el-golf': ['barrio el golf', 'el golf', 'el golf las condes'],
     santiago: ['santiago de chile', 'nunoa'], 'kuala-lumpur': ['kl', '吉隆坡'],
     bandung: ['kota bandung', 'bandoeng'], oakland: ['oakland ca'], 'redwood-city': ['redwood city ca'],
     'san-francisco-chinatown': ['sf chinatown'], 'new-york-chinatown': ['manhattan chinatown'],
@@ -56,7 +58,8 @@ const cities = {
     'buenos-aires': [], 'rio-de-janeiro': ['rio'], sydney: ['city of sydney', 'city of sydney council'], wellington: [], 'cape-town': ['kaapstad'],
 };
 const countries = {
-    krakow: 'pl', gdansk: 'pl', santiago: 'cl', 'kuala-lumpur': 'my',
+    krakow: 'pl', gdansk: 'pl', kielce: 'pl', izmir: 'tr', santiago: 'cl', 'kuala-lumpur': 'my',
+    'santiago-centro': 'cl', talca: 'cl', temuco: 'cl', 'las-condes-el-golf': 'cl',
     melbourne: 'au', brisbane: 'au', perth: 'au', adelaide: 'au',
     auckland: 'nz', christchurch: 'nz', 'hamilton-nz': 'nz', tauranga: 'nz',
     houston: 'us', phoenix: 'us', calgary: 'ca', ottawa: 'ca', edmonton: 'ca',

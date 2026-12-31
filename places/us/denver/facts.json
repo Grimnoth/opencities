@@ -178,7 +178,7 @@
 "w91327643":{"name":"Pencol Apartments","height":10.8,"use":"apartments"},
 "w91327646":{"name":"Pearl Apartments","use":"apartments"},
 "w91929147":{"name":"Alpine Apartments","height":10.8,"use":"apartments"},
-"w91933848":{"name":"Cathedral of the Immaculate Conception","height":46,"use":"cathedral","website":"https://www.denvercathedral.org/","wikidata":"Q2942873"},
+"w91933848":{"name":"Cathedral Basilica of the Immaculate Conception","use":"cathedral","website":"https://www.denvercathedral.org/","wikidata":"Q2942873"},
 "w91935422":{"name":"Logan Court Apartments","height":10.8,"use":"apartments"},
 "w91935469":{"name":"Colorado Catholic Conference","height":7.4,"use":"commercial"},
 "w91936849":{"name":"Hawthorn Apartments","height":17.6,"use":"apartments"},
@@ -2524,5 +2524,5 @@
 "r18818267":{"name":"Gables Cherry Creek","use":"apartments"},
 "r19367502":{"name":"AT&T","use":"telecommunication"},
 "r19447751":{"name":"Good Shepherd Catholic Church","height":16,"use":"church","website":"https://www.goodshepherdchurchdenver.org/"},
-"w907240286": {"name":"16th Street"}
+"w907240286":{"name":"16th Street"}
 }

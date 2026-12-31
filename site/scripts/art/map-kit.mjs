@@ -28,9 +28,9 @@ const LETTERS = {
   P: "00 06 36 45 44 33 03", R: "00 06 36 45 44 33 03|23 40", S: "01 10 30 41 42 33 13 04 05 16 36 45", T: "20 26|06 46", U: "06 01 10 30 41 46", W: "06 10 24 30 46", Y: "06 23 46|23 20", Z: "06 46 00 40", Ż: "06 46 00 40|17 37",
 };
 
-/** A model on its own spot, drawn in meters from the map's center, with heights above the ground at the spot. */
+/** A model on its own spot, drawn in meters from the map's center, with heights above the ground at the spot. The map rounds the spot to 10 cm, so this does too, and two models that meet leave no gap. */
 export function model(spot) {
-  const at = spotted(spot).map((v) => Math.round(v * 1e6) / 1e6), x0 = (at[1] - CENTER[1]) * KX, y0 = (at[0] - CENTER[0]) * KY, foot = Math.round(10 * smooth([x0 * 2, y0 * 2])) / 10, k = masonry(), { s } = k;
+  const at = spotted(spot).map((v) => Math.round(v * 1e6) / 1e6), east = (at[1] - CENTER[1]) * KX, north = (at[0] - CENTER[0]) * KY, [x0, y0] = [east, north].map((v) => Math.round(v * 10) / 10), foot = Math.round(10 * smooth([east * 2, north * 2])) / 10, k = masonry(), { s } = k;
   const m = {
     at, k, s, foot,
     low: (x, y) => ground(x, y) - foot,

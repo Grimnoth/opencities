@@ -6,9 +6,12 @@ import { unmapped } from "../rio.mjs";
 
 const lineOf = (b) => (b.geometry ?? b.members?.filter((m) => m.role === "outer").flatMap((m) => m.geometry ?? []) ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
 
+/** The north pier of Puente Cau Cau. The computers that find houses in satellite pictures took its raised deck and its control tower for a dozen houses up to 40 m tall. */
+const DRAWBRIDGE = [-39.800619, -73.251913];
+
 /** Houses that the map lacks, and Google's satellite heights of 2023 for every building without a height or floors on the map. */
 async function roofs(buildings, box, { say }) {
-  const pieces = unmapped(await overturePieces(box, say), buildings.map(lineOf).filter((l) => l.length > 3));
+  const pieces = unmapped(await overturePieces(box, say), buildings.map(lineOf).filter((l) => l.length > 3)).filter(({ ring: [[lon, lat]] }) => Math.hypot((lat - DRAWBRIDGE[0]) * METERS, (lon - DRAWBRIDGE[1]) * METERS * Math.cos((lat * Math.PI) / 180)) > 50);
   say("Reading building heights from Google's Open Buildings 2.5D Temporal...");
   // The files count meters from the south, so the zone says so too.
   const at = await openTops({ manifest: "97_EPSG_32718_2023_06_30.json", zone: "18 +south" }, box);

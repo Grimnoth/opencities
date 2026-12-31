@@ -6,7 +6,8 @@ import { clipLine } from "../src/builder/shapes.mjs";
 import { signalsNear } from "../src/engine/explore/posts.ts";
 import { roadsOf } from "../src/engine/explore/roads.ts";
 import { KINDS } from "../src/engine/fleet-kinds.ts";
-import { copyTraffic, drivesLeft, fitBuses, joined, lanesOf, lightAt, moveCars, ROUND, stopsOf } from "../src/engine/traffic.ts";
+import { driveOf, copyTraffic, drivesLeft, fitBuses, joined, lanesOf, lightAt, moveCars, ROUND, stopsOf } from "../src/engine/traffic.ts";
+import { checkDrives } from "../src/check.mjs";
 
 const car = (at, speed, total = 400) => ({ points: [], lengths: [total], total, at, speed, now: Math.abs(speed), route: 0 });
 test("pieces of a street become one, and side streets stay apart", () => {
@@ -138,4 +139,17 @@ test("a handoff keeps the wheels and brake lights but never turns a car into a b
   next.kind = 5;
   assert.ok(copyTraffic([next], [old]));
   assert.deepEqual(next, old);
+});
+
+test("a drive follows bridges and the ground between them as one line, and keeps to the bridge where they overlap", () => {
+  const decks = [[8.5, 0, 0, 20, 0, 200, 20], [8.5, 0, 560, 24, 0, 800, 30]], roads = [[8.5, 0, 180, 0, 600]], drive = [["decks", 0], ["roads", 0], ["decks", 1]];
+  const { width, line } = driveOf(drive, roads, decks, () => 11), spots = Array.from({ length: line.length / 3 }, (_, i) => line.slice(i * 3, i * 3 + 3));
+  assert.equal(width, 8.5);
+  assert.deepEqual([spots[0], spots.at(-1)], [[0, 0, 10], [0, 400, 15]]);
+  assert.ok(spots.every((s, i) => !i || s[1] > spots[i - 1][1]), "it never goes back");
+  assert.ok(spots.every(([, y, up]) => (y <= 100 || y >= 280 ? up !== 11 : up === 11)));
+  assert.ok(spots.every((s, i) => !i || i === 1 || i === spots.length - 1 || s[1] - spots[i - 1][1] < 12), "close enough together to follow the ground");
+  assert.deepEqual(checkDrives({ roads, decks }), []);
+  assert.deepEqual(checkDrives({ roads, decks, drives: [drive] }), []);
+  for (const wrong of [[["decks", 0], ["decks", 1]], [["decks", 9]], [["toString", 0]], []]) assert.equal(checkDrives({ roads, decks, drives: [wrong] }).length, 1);
 });

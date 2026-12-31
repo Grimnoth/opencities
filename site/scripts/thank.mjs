@@ -86,7 +86,7 @@ async function certified(user, number) {
 export async function mergeOnMain(number, head, cwd, fetch = (a) => must("git", a, { cwd })) {
   const remote = await mainRemote(cwd), main = `refs/remotes/${remote}/main`;
   await fetch(["fetch", "-q", "--no-tags", remote, `+refs/heads/main:${main}`, `pull/${number}/head`]);
-  return mergeOf(head, main, cwd);
+  return mergeOf(head, main, cwd, number);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

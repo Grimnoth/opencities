@@ -1,0 +1,103 @@
+{
+  "id": "w1539233293",
+  "name": "Cebu Taoist Temple",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1539233293",
+    "https://en.wikipedia.org/wiki/Cebu_Taoist_Temple",
+    "https://suroy.ph/cebu-taoist-temple/"
+  ],
+  "notes": "A plain shape on purpose, because its designer may hold rights. The outline is OpenStreetMap's. Wikipedia calls it multi-tiered, and Suroy.ph describes green tiled roofs over red and green halls. The two tiers, the 14 m, which Google's Open Buildings heights of 2023 support, and the exact colors are estimated. OpenStreetMap doesn't name this outline: it is a temple about 30 m from Wikipedia's coordinates.",
+  "sections": [
+    {
+      "outline": [
+        [
+          10.3341963,
+          123.8877478
+        ],
+        [
+          10.3343835,
+          123.8875478
+        ],
+        [
+          10.3342271,
+          123.8874309
+        ],
+        [
+          10.3339458,
+          123.8877441
+        ],
+        [
+          10.3340661,
+          123.8878865
+        ],
+        [
+          10.3341773,
+          123.8880226
+        ],
+        [
+          10.3343274,
+          123.8879048
+        ]
+      ],
+      "top": 7,
+      "wall": "#b5574a",
+      "roofColor": "#b3aa99",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          10.3340988,
+          123.8878876
+        ],
+        [
+          10.3341811,
+          123.8879882
+        ],
+        [
+          10.3342922,
+          123.8879011
+        ],
+        [
+          10.3341951,
+          123.8877848
+        ]
+      ],
+      "base": 7,
+      "top": 14,
+      "roof": "pointed",
+      "roofHeight": 3,
+      "wall": "#b5574a",
+      "roofColor": "#4f7a5a",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          10.3340088,
+          123.8877112
+        ],
+        [
+          10.3342169,
+          123.8874794
+        ],
+        [
+          10.3343327,
+          123.8875659
+        ],
+        [
+          10.3341942,
+          123.8877139
+        ]
+      ],
+      "base": 7,
+      "top": 14,
+      "roof": "pointed",
+      "roofHeight": 3,
+      "wall": "#b5574a",
+      "roofColor": "#4f7a5a",
+      "windows": "separate"
+    }
+  ]
+}

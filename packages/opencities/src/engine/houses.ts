@@ -4,8 +4,8 @@ import { CONTRIBUTED, flatten } from "./data.ts";
 import { pairs, rollOf } from "./facades.ts";
 import { ROOF, type Part, setBack } from "./parts.ts";
 
-/** A rule in a place's houses.json. The first one that fits a building wins. `area` is a ring of [latitude, longitude], `height` in meters, `size` the footprint in square meters, and `share` how many of the buildings that fit get the style. `skip` leaves them as they are. `streets` are the names of the streets that the houses stand on, as road-facts.json has them. `walls` and `roofs` are local colors in place of the style's own. */
-export type HouseRule = { style?: string; skip?: true; area?: [lat: number, lon: number][]; streets?: string[]; walls?: string[]; roofs?: string[]; height?: [number, number]; size?: [number, number]; share?: number; source?: string; checked?: string };
+/** A rule in a place's houses.json. The first one that fits a building wins. `area` is a ring of [latitude, longitude], `height` in meters, `size` the footprint in square meters, and `share` how many of the buildings that fit get the style. `skip` leaves them as they are. `streets` are the names of the streets that the houses stand on, as road-facts.json has them. `buildings` are the map ids of single houses that a source describes, so they get the style even where Wikidata knows them. `facing` says for some of those which way the front looks, as a compass bearing. `walls` and `roofs` are local colors in place of the style's own. */
+export type HouseRule = { style?: string; skip?: true; area?: [lat: number, lon: number][]; streets?: string[]; buildings?: string[]; facing?: { [id: string]: number }; walls?: string[]; roofs?: string[]; height?: [number, number]; size?: [number, number]; share?: number; source?: string; checked?: string };
 export type Houses = { about?: string; rules: HouseRule[] };
 /** One dressed section: its group, which of the group's sections it is, the side with the front door, the sides that no neighbor touches (one bit each), how far the road is from the door in decimeters, whether a shop is on the street, and how deep the covered walkway is in decimeters. */
 export type Mark = [group: number, nth: number, front: number, free: number, gap: number, shop: 0 | 1, walk: number];
@@ -24,6 +24,8 @@ type HouseStyle = {
   walk?: number;
   /** Whether it shows on every free side, or only toward the street. */
   around?: true;
+  /** The front goes on along walls that stand back from it, such as the door beside a garage. */
+  wings?: true;
   /** The walls between the beams are plaster, so a house keeps its look where the map records brick, stone or concrete. */
   plaster?: true;
   /** The usual width of one house in meters, for a style whose houses stand in rows. A longer outline is several houses in one, with a front on every street. */
@@ -35,6 +37,14 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   brownstone: { walls: ["#80604f", "#77594a", "#8c6c5a", "#94765f", "#7b5e50", "#93594a", "#86513f", "#a8937b"], roofs: ["#5b5753", "#6b6762", "#4f4c4a"], roof: "flat", pitch: 0, most: 0 },
   "half-timbered": { walls: ["#efe6d2", "#f3ecdd", "#e9d9b8", "#e5cda3", "#ecd9c6", "#dfc3a0", "#e2dcc8", "#d9b48c"], roofs: ["#8d4f38", "#7f4631", "#95583f", "#74452f"], roof: "street", pitch: 1.05, most: 6, around: true, plaster: true },
   shophouse: { walls: ["#e9dfc9", "#a9c8c4", "#e7c9a0", "#d9a9a0", "#b9cda8", "#efe9da", "#c5d3df", "#e3bb7e", "#d7c1d1", "#8fb5b0"], roofs: ["#a5654c", "#9a5a43", "#b0725a", "#8d5540"], roof: "along", pitch: 0.5, most: 2.6, walk: 2.2 },
+  italianate: { walls: ["#d8cfb8", "#c9d2d4", "#e6dcc3", "#b7c4b1", "#cbb8a4", "#8fa3ad", "#efe9dc", "#c7a98e", "#a9b7a0", "#d9c08f"], roofs: ["#6b6863", "#77736c", "#5d5b58"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
+  stick: { walls: ["#cfd8d6", "#e2d3b2", "#a8b9a4", "#7f97a6", "#d9b9a0", "#efe6d0", "#b5a0a8", "#c4b27e", "#93a89a", "#d6dadb"], roofs: ["#6b6863", "#77736c", "#5d5b58"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
+  "queen-anne": { walls: ["#e9dfc6", "#b9c8c9", "#d6b7a3", "#a7b79d", "#c9b3bd", "#e3cd94", "#8ea2b0", "#f0eadc", "#b98f7d", "#cdd3bd"], roofs: ["#5f5b57", "#6d6761", "#544f4c"], roof: "street", pitch: 0.95, most: 3.4, row: 7.6 },
+  "sunset-row": { walls: ["#f0e6d2", "#e8d3b0", "#dfe3dc", "#e9c9b4", "#d5dfe2", "#efe3a8", "#d9d2c4", "#c9d6c4", "#f3efe6", "#e3c1b4"], roofs: ["#8a8680", "#97938c", "#7b7772"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
+  "little-box": { walls: ["#efd9a7", "#bcd3d6", "#e8b9a0", "#c9d8b4", "#f2ead6", "#d9c4d6", "#e6c98a", "#a9c4c0", "#f0d7cf", "#dcd6c6"], roofs: ["#827e78", "#918c85", "#767169"], roof: "flat", pitch: 0, most: 0, row: 9.8, wings: true },
+  "french-quarter": { walls: ["#e3cfa3", "#d9a98a", "#c98f72", "#efe6d0", "#a8614a", "#93513f", "#d8c3b0", "#b9c4b4", "#e7bf8d", "#cdb79a"], roofs: ["#5b5d60", "#66686a", "#6f5f57", "#53565a"], roof: "along", pitch: 0.6, most: 3.2, within: 4, row: 8.6 },
+  "creole-cottage": { walls: ["#e9d9a9", "#c7d6c9", "#e5b99b", "#b6cdd8", "#efe9da", "#d7a7a0", "#dcc588", "#c5b9d0", "#f0d3b8", "#a9c0a4"], roofs: ["#66625f", "#75706b", "#6e4f43", "#5b5a5a"], roof: "along", pitch: 0.8, most: 3.6, within: 3.4, row: 8.6 },
+  shotgun: { walls: ["#f1ecdf", "#bcd4dc", "#f0d58f", "#d8a3a6", "#b9d2b0", "#e8b98d", "#cbbbd8", "#dfe3e4", "#9dbcc0", "#ecd9c4"], roofs: ["#6a6663", "#7a746f", "#5c5a59"], roof: "street", pitch: 0.6, most: 2.4, within: 3.6, row: 8 },
   "art-deco": { walls: ["#f6ede0", "#f7d9cf", "#d6ebe4", "#f6e7b8", "#d9e6f2", "#f3f1ec", "#f4cfae", "#e3dcf0", "#fbe3d9"], roofs: ["#d9d5cc", "#cbc7bf", "#e2dfd8"], roof: "flat", pitch: 0, most: 0 },
   craftsman: { walls: ["#8d9a7c", "#a58b6a", "#d8c9a6", "#7f8f94", "#b7a68a", "#6f7f6a", "#c9b48c", "#9a7a60", "#dfd6c2", "#8a9aa0"], roofs: ["#5f5a55", "#6d6259", "#54524f", "#74665a"], roof: "street", pitch: 0.4, most: 2.2, within: 2.9 },
   plantation: { walls: ["#8fa58c", "#d9cfae", "#a9bfc0", "#e6ddc6", "#6f8f7c", "#c9b083", "#b7c6a9", "#efe8d8", "#a4695a"], roofs: ["#7d4238", "#5d6f63", "#77726c", "#8a8f90"], roof: "along", pitch: 0.55, most: 2.4, within: 2.7 },
@@ -42,6 +52,7 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   "two-flat": { walls: ["#8f4d3b", "#a4614a", "#7a4335", "#b98a63", "#9c5a44", "#6b4033", "#c2a077", "#87594a"], roofs: ["#6b6863", "#77736c", "#5d5b58"], roof: "flat", pitch: 0, most: 0, row: 7.4 },
   georgian: { walls: ["#8f5a48", "#9a6450", "#85503f", "#a06e58", "#7b4a3c", "#94664f"], roofs: ["#5d6167", "#686c71", "#53575c"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
   "canal-house": { walls: ["#7a4637", "#5c4038", "#8b5442", "#4d3d38", "#94614c", "#6b4a3f", "#3f3b3a", "#a5735a", "#d9cfb8"], roofs: ["#9a5644", "#7f4a3d", "#55575a", "#8a5041"], roof: "flat", pitch: 0, most: 0, row: 6.2 },
+  "stepped-gable": { walls: ["#9a6a52", "#a87a5e", "#8d5f4b", "#b08a68", "#e9e6dd", "#a8604e"], roofs: ["#a05a43", "#8f523f", "#b0664c", "#7d4a3b"], roof: "street", pitch: 1.2, most: 7, within: 3.4 },
   machiya: { walls: ["#d9cfb9", "#c9b48f", "#e4dfd2", "#b89a72", "#cdbfa4", "#a68a66"], roofs: ["#55595d", "#5f6367", "#4c5054"], roof: "along", pitch: 0.45, most: 2.6, within: 4.9 },
   "spanish-revival": { walls: ["#f3ead8", "#efe0c4", "#f6f1e6", "#ead2b0", "#f0d9c4", "#e8dcc6", "#f4e6cf"], roofs: ["#a8573d", "#b5654a", "#98503a", "#b0735a"], roof: "along", pitch: 0.36, most: 1.9, within: 3 },
   whitewashed: { walls: ["#f6f4ee", "#f3efe5", "#faf8f3", "#f1e9da", "#f7f2e8"], roofs: ["#a9765a", "#b58466", "#9a6a52", "#bb8f70"], roof: "along", pitch: 0.35, most: 1.8, within: 3 },
@@ -90,7 +101,7 @@ function lie(ring: THREE.Vector2[]) {
 /** Gives the buildings of a place its local house styles. It runs when the site makes the place's files, so the map itself never changes. `numbers` are the buildings' own numbers, which pick their colors. */
 export function styleHouses(data: SceneData, center: [number, number], { rules }: Houses, numbers: number[], known: Known = {}) {
   const flat = flatten(center), marks = new Map<number, [string, Mark[]]>(), whole: Part[] = [], split: Part[] = [], repaint = new Map<Part, Part>(), taken = new Set<number>(), gone = new Set<Part>();
-  const plans = rules.map((r) => ({ ...r, ring: r.area?.map((p) => { const [x, y] = flat(p); return new THREE.Vector2(x / 2, y / 2); }) }));
+  const plans = rules.map((r) => ({ ...r, ring: r.area?.map((p) => { const [x, y] = flat(p); return new THREE.Vector2(x / 2, y / 2); }), named: r.buildings && new Set<string | 0>(r.buildings) }));
   const shapes = new Nearby<Shape>(24), ways = new Nearby<Way>(40), shops = new Nearby<{ x: number; y: number }>(24);
   const place = (own: Shape) => { let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity]; for (const { x, y } of own.ring) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); } shapes.add(x0, y0, x1, y1, own); };
   const houses = data.buildings.map(([, height, ...ring], i) => ({ ring: pairs(ring), top: height / 2, group: -1 - i }));
@@ -116,16 +127,17 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
   });
   const styleFor = (id: string | 0, number: number, ring: THREE.Vector2[], height: number) => {
     const fact = id ? known.facts?.[id] : undefined;
-    if (id && known.keep?.has(id) || fact?.wikidata || (fact?.use && !ORDINARY.has(fact.use))) return;
+    if (id && known.keep?.has(id) || (fact?.use && !ORDINARY.has(fact.use)) || (fact?.wikidata && !plans.some((r) => r.named?.has(id)))) return;
     const size = Math.abs(THREE.ShapeUtils.area(ring)), mid = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length);
-    const rule = plans.find((r, i) => (!r.height || (height >= r.height[0] && height <= r.height[1])) && (!r.size || (size >= r.size[0] && size <= r.size[1])) && (!r.ring || inside(mid.x, mid.y, r.ring)) && (!r.streets || stands(ring, r.streets)) && (r.share === undefined || rollOf(number, 211 + i) < r.share));
+    const rule = plans.find((r, i) => (!r.named || r.named.has(id)) && (!fact?.wikidata || r.named || r.skip) && (!r.height || (height >= r.height[0] && height <= r.height[1])) && (!r.size || (size >= r.size[0] && size <= r.size[1])) && (!r.ring || inside(mid.x, mid.y, r.ring)) && (!r.streets || stands(ring, r.streets)) && (r.share === undefined || rollOf(number, 211 + i) < r.share));
     if (!rule?.style || rule.skip || !HOUSES[rule.style]) return;
     const style = HOUSES[rule.style];
-    return { name: rule.style, style: { ...style, walls: rule.walls ?? style.walls, roofs: rule.roofs ?? style.roofs } };
+    return { name: rule.style, style: { ...style, walls: rule.walls ?? style.walls, roofs: rule.roofs ?? style.roofs }, facing: id ? rule.facing?.[id] : undefined };
   };
-  /** The front door's side, the free sides and what is in front of them. */
-  const look = (ring: THREE.Vector2[], eaves: number, group: number, around = false, row = 0) => {
-    const facing: { i: number; gap: number; len: number }[] = [];
+  /** The front door's side, the free sides and what is in front of them. With `facing`, only a side within 45° of that bearing can have the door. */
+  const look = (ring: THREE.Vector2[], eaves: number, group: number, around = false, row = 0, facing?: number) => {
+    const turn = facing === undefined ? 0 : (facing * Math.PI) / 180;
+    const fronts: { i: number; gap: number; len: number }[] = [];
     let front = -1, free = 0, gap = 0, best = Infinity;
     const n = ring.length;
     if (n > SIDES) return;
@@ -136,7 +148,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
       const shut = [0.2, 0.5, 0.8].filter((t) => { const [x, y] = at(t, 0.8); return shapes.at(x, y).some((s) => s.ring !== ring && (s.group !== group || s.top > eaves - 1) && s.top > 3 && inside(x, y, s.ring)); }).length;
       if (shut > 1) continue;
       free += 2 ** i;
-      if (len < 2.8) continue;
+      if (len < 2.8 || (facing !== undefined && nx * Math.sin(turn) + ny * Math.cos(turn) < Math.SQRT1_2)) continue;
       const [x, y] = at(0.5, 0);
       let nearest = Infinity;
       for (const w of ways.at(x, y)) {
@@ -147,7 +159,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
         const score = away - w.half + len * 0.25;
         if (away - w.half < 28 && score < best) { best = score; front = i; gap = away - w.half; }
       }
-      if (row && len > row * 1.5 && nearest < 14) facing.push({ i, gap: nearest, len });
+      if (row && len > row * 1.5 && nearest < 14) fronts.push({ i, gap: nearest, len });
     }
     // A back wing has no door side, but the timber goes on around it.
     if (front < 0) return around && free ? { front, free, gap: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined;
@@ -159,11 +171,11 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
       for (const out of [1.5, 3]) { const x = (a.x + b.x) / 2 + nx * out, y = (a.y + b.y) / 2 + ny * out; if (shapes.at(x, y).some((s) => s.group !== group && inside(x, y, s.ring))) gap = Math.min(gap, out - 1.5); }
       return { front, free, gap: Math.max(0, Math.min(250, Math.round(gap * 10))), shop: (shop ? 1 : 0) as 0 | 1, len };
     };
-    return { ...doorOn(front, gap), more: facing.filter((f) => f.i !== front).map((f) => doorOn(f.i, f.gap)) };
+    return { ...doorOn(front, gap), more: fronts.filter((f) => f.i !== front).map((f) => doorOn(f.i, f.gap)) };
   };
 
   const plain = (id: string | 0, height: number, outline: number[], number: number, own: Shape, group = 100_000 + number, painted = "", tiled = "") => {
-    const { ring } = own, { name, style } = styleFor(id, number, ring, height) ?? {}, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && look(ring, height, own.group, false, style.row);
+    const { ring } = own, { name, style, facing } = styleFor(id, number, ring, height) ?? {}, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && look(ring, height, own.group, false, style.row, facing);
     if (!name || !style || !seen) return;
     const pick = (list: string[], salt: number) => list[Math.floor(rollOf(number, salt) * list.length)], wall = painted || pick(style.walls, 31), tile = tiled || pick(style.roofs, 37), mark = [seen.front, seen.free, seen.gap, seen.shop] as const;
     // A ridge only fits an outline close to a rectangle.
@@ -191,7 +203,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
   for (const [group, list] of groups) {
     if (group >= CONTRIBUTED) continue;
     const id = list[0][9], tall = Math.max(...list.map((p) => p[0])) / 2, biggest = list.reduce((a, b) => (Math.abs(THREE.ShapeUtils.area(sections.get(b)!.ring)) > Math.abs(THREE.ShapeUtils.area(sections.get(a)!.ring)) ? b : a));
-    const { name, style } = styleFor(id, group, sections.get(biggest)!.ring, tall) ?? {};
+    const { name, style, facing } = styleFor(id, group, sections.get(biggest)!.ring, tall) ?? {};
     if (!name || !style) continue;
     // A single block with a flat top was never measured either, so it gets the style's own roof.
     const [only] = list;
@@ -203,7 +215,7 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
     // Measured sections keep their shape and roof, and only get the walls and the front.
     const own: Mark[] = [];
     list.forEach((p, nth) => {
-      const s = sections.get(p)!, seen = p[1] < 2 && s.top > 3 && look(s.ring, s.top, group, style.around, style.row);
+      const s = sections.get(p)!, seen = p[1] < 2 && s.top > 3 && look(s.ring, s.top, group, style.around, style.row, facing);
       if (!p[6] || p[5] !== 4) repaint.set(p, [p[0], p[1], p[2], p[3], p[4], 4, p[6] || style.walls[Math.floor(rollOf(group, 31) * style.walls.length)], ...p.slice(7)] as Part);
       if (seen) for (const m of [seen, ...seen.more]) own.push([group, nth, m.front, m.free, m.gap, m.shop, 0]);
     });

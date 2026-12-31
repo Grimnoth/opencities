@@ -54,3 +54,21 @@ test("a part that is gone again asks for nothing, and a slow chip isn't waited f
   await soon();
   assert.ok(seen(b));
 });
+test("one more piece of what is there already shows at once", async () => {
+  const { asked, ready } = chip(), stage = new Stage(ready), a = mesh();
+  stage.add(a);
+  await soon();
+  asked[0].done();
+  await stage.settled();
+  assert.equal(a.parent, stage, "nothing is left around it");
+  const next = new THREE.Mesh(a.geometry.clone(), a.material), pale = new THREE.Mesh(new THREE.PlaneGeometry(), a.material);
+  stage.add(next);
+  assert.ok(seen(next));
+  stage.add(pale);
+  assert.ok(!seen(pale), "another kind of shape needs a program of its own");
+  await soon();
+  assert.equal(asked.length, 2);
+  asked[1].done();
+  await stage.settled();
+  assert.deepEqual(stage.children, [a, next, pale]);
+});

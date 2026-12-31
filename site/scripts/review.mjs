@@ -91,8 +91,9 @@ if (places.length && !train) try {
     // One place at a time, and never while something else is measured. What the pictures don't take is left for the next place.
     let left = REVIEW;
     for (const p of places) {
-      speeds[p] = await speedOf(tree, p, site, { bare: true });
-      console.log(`${speeds[p].ok ? "✓" : "✗"} speed ${p}${speeds[p].problem ? `: ${speeds[p].problem}` : ""}`);
+      // A city that changes nothing shared keeps its contributor's numbers. See "Speed" in docs/reviewing.md.
+      if (shared.length) speeds[p] = await speedOf(tree, p, site, { bare: true });
+      if (speeds[p]) console.log(`${speeds[p].ok ? "✓" : "✗"} speed ${p}${speeds[p].problem ? `: ${speeds[p].problem}` : ""}`);
       const stops = placeAt(tree, p).landmarks ?? [], folder = join(out, p.replace("/", "-"));
       const began = Date.now();
       shots[p] = await pictures(site, p, stops, folder, { until: began + left });
@@ -110,7 +111,7 @@ for (const p of places) {
   const dir = `places/${p}/`, works = contributed(join(tree, "places", p), (f) => changed.includes(dir + f));
   rows.push(`## ${p}`, "", ...(train ? [] : [`**Everything on one sheet:** [sheet.jpg](${p.replace("/", "-")}/sheet.jpg)`, ""]), tours[p] ? (tours[p].ok ? "The tour works, up to the badge." : `**The tour stopped after ${tours[p].seen} stops:** ${cell(tours[p].problem)}`) : "The tour wasn't flown.", "", ...(shots[p] ?? []).filter((s) => s.file).flatMap((s) => [`**${cell(s.name)}**`, "", `![](${p.replace("/", "-")}/${s.file})`, ""]), ...(train ? [] : lacks(p)).flatMap((s) => [`**${cell(s.name)}**: no picture (${cell(s.problem)})`, ""]),
     "### Heights to compare with their sources", "", "| Shape | Height | Height from | Shape from | Notes |", "| --- | --- | --- | --- | --- |",
-    ...works.map((w) => `| ${cell(w.name)} | ${w.height === undefined ? "none given" : `${cell(w.height)} m`} | ${cell(w.source)} | ${w.shape.map(cell).join(" ")} | ${cell(w.notes)} |`), "", "```", speeds[p]?.out ?? "Speed not measured", "```", "");
+    ...works.map((w) => `| ${cell(w.name)} | ${w.height === undefined ? "none given" : `${cell(w.height)} m`} | ${cell(w.source)} | ${w.shape.map(cell).join(" ")} | ${cell(w.notes)} |`), "", "```", speeds[p]?.out ?? (shared.length ? "Speed not measured" : "Speed not measured: nothing shared changes, so the contributor's own numbers count"), "```", "");
 }
 const file = join(out, "report.md");
 writeFileSync(file, `# Review of #${number}: ${cell(pr.title)}
@@ -146,7 +147,7 @@ When it is good: npm run finish -- ${number} --train --at ${sha}` : `- [ ] The l
 
 When it is good: npm run finish -- ${number}`}
 `);
-const bad = train ? 0 : results.filter((r) => !r.ok).length + places.filter((p) => !speeds[p]?.ok).length + places.flatMap(lacks).length + places.filter((p) => !tours[p]?.ok && placeAt(tree, p).landmarks?.length).length;
+const bad = train ? 0 : results.filter((r) => !r.ok).length + (shared.length ? places.filter((p) => !speeds[p]?.ok).length : 0) + places.flatMap(lacks).length + places.filter((p) => !tours[p]?.ok && placeAt(tree, p).landmarks?.length).length;
 // What passed, so that npm run finish merges exactly this. For a train, only which commit a person read, joined with which main into which files: nothing passed here.
 const head = await must("git", ["rev-parse", "HEAD"], at);
 writeFileSync(join(out, train ? "read.json" : "passed.json"), JSON.stringify(train ? { train, sha, main, tree: readTree, head, at: Date.now() } : { ok: !bad, sha, head, main, code: code.length > 0, changed, at: Date.now() }));

@@ -34,6 +34,7 @@
   "population": 873965,
   "populationSource": "2020 US Census",
   "osm": "relation/111968",
+  "wikidata": "Q62",
   "style": "san-francisco",
   "maintainers": [
     "william-wei-zhu"
@@ -81,7 +82,9 @@
     {"id":"w288371295","name":"Palace of Fine Arts","names":{"zh":"旧金山艺术宫","es":"Palacio de Bellas Artes","fr":"Palace of Fine Arts","de":"Palace of Fine Arts","it":"Palace of Fine Arts","ru":"Дворец изящных искусств","he":"היכל האמנויות היפות","ar":"قصر_الفنون_الجميلة_(سان_فرانسيسكو)"}}
   ],
   "tunnels": [
-    {"from":[37.79257,-122.469615,65.67],"to":[37.79615,-122.469546,74.33],"levels":[0],"width":17,"approach":5}
+    {"from":[37.79257,-122.469615,65.67],"to":[37.79615,-122.469546,74.33],"levels":[0],"width":17,"approach":5},
+    {"from":[37.84319,-122.48593,145.16],"to":[37.8459,-122.48663,160.47],"levels":[0],"width":14.4,"approach":5,"bare":true,"lamps":{"every":3.2,"across":0.36,"up":4.7,"color":"#ffae58"}},
+    {"from":[37.84325,-122.48556,144.63],"to":[37.84596,-122.48626,155.54],"levels":[0],"width":14.4,"approach":5,"bare":true,"lamps":{"every":3.2,"across":0.36,"up":4.7,"color":"#ffae58"}}
   ],
   "sources": [
     {
@@ -127,5 +130,8 @@
       "used": "Shape of Painted Ladies"
     },
     {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/castro-rainbow-crosswalks.mjs","used":"Rainbow crosswalks at Castro and 18th Street"}
+  ],
+  "mosaics": [
+    {"name": "16th Avenue Tiled Steps", "flights": ["w39333460", "w1526166844", "w1526166855", "w1526166852", "w1526166859", "w1526166856", "w1526166853", "w1526166860", "w1526166857", "w1526166862", "w1526166863", "w1526166861"], "colors": ["#484a72", "#4b5278", "#4f6f76", "#555b80", "#717892", "#87797e", "#9c7a58"], "ribbons": ["#bdb8a8", "#b8baad", "#c0b9a6", "#b5b7b5", "#c6bba0", "#c8a772"], "garden": 7, "source": "https://commons.wikimedia.org/wiki/File:Inner_Sunset,_San_Francisco,_CA,_USA_-_panoramio_(cropped).jpg"}
   ]
 }

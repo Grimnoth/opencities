@@ -1,0 +1,59 @@
+{
+  "id": "w845378341",
+  "name": "Gorsebrook Park",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/845378341",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+  ],
+  "notes": "Cranes stood over it when the laser scan was made. These are the heights of its two roofs beside the cranes' arms. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.634733,
+          -63.580021
+        ],
+        [
+          44.634815,
+          -63.579716
+        ],
+        [
+          44.634488,
+          -63.579574
+        ],
+        [
+          44.634415,
+          -63.579877
+        ]
+      ],
+      "top": 31.1,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.634415,
+          -63.579877
+        ],
+        [
+          44.634488,
+          -63.579574
+        ],
+        [
+          44.634222,
+          -63.579446
+        ],
+        [
+          44.634151,
+          -63.579762
+        ]
+      ],
+      "top": 26.3,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    }
+  ]
+}

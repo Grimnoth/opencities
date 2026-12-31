@@ -194,6 +194,7 @@ if (process.argv[1]?.endsWith("golden-gate-bridge.mjs")) {
   scene.decks = scene.decks.filter((_, i) => !old.has(i));
   const again = (list) => list.filter((i) => moved.has(i)).map((i) => moved.get(i));
   scene.banks = again(scene.banks); scene.oneWay.decks = again(scene.oneWay.decks);
+  if (scene.drives) scene.drives = scene.drives.map((d) => d.flatMap(([list, i]) => (list !== "decks" ? [[list, i]] : moved.has(i) ? [[list, moved.get(i)]] : [])));
   for (const d of scene.decks) if (d[0] >= 4) for (let i = 1; i < d.length; i += 3) if (on(d[i], d[i + 1])) d[i + 2] = round(road(back(d[i], d[i + 1])[0]) * 200) / 100;
   scene.posts = scene.posts.filter(([x, y]) => !on(x, y, 14, -3));
   scene.deckPaths = Object.fromEntries(Object.entries(scene.deckPaths ?? {}).flatMap(([i, kind]) => (moved.has(+i) ? [[moved.get(+i), kind]] : [])));

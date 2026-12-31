@@ -160,3 +160,36 @@ test("a front leaves the shop on its wall and the shop's sign free", () => {
     assert.equal(spots(draw([{ ...window, z: -15, nz: -1 }]), behind(0.1)).length, spots(draw([]), behind(0.1)).length);
   }
 });
+
+test("a rule can name single houses, also ones that Wikidata knows", () => {
+  const known = { facts: { w101: { wikidata: "Q1" }, w102: { wikidata: "Q2" }, w103: { use: "church" } }, keep: new Set(["w104"]) };
+  const styled = dress("stepped-gable", row(), known, { buildings: ["w100", "w101", "w103", "w104"] });
+  assert.deepEqual([...styled.taken], [0, 1]);
+  // Beside such a rule, an ordinary one still leaves the houses that Wikidata knows alone.
+  const both = styleHouses(row(), CENTER, { rules: [{ style: "stepped-gable", ...SOURCE, buildings: ["w101"] }, { style: "brownstone", ...SOURCE }] }, row().buildings.map((_, i) => i), known);
+  assert.deepEqual([...both.taken].sort(), [0, 1, 5, 6, 7]);
+  assert.ok(checkHouses({ rules: [{ style: "stepped-gable", ...SOURCE, buildings: ["Main Street 1"] }] }, CENTER).some((m) => m.includes("buildings")));
+  assert.deepEqual(checkHouses({ rules: [{ style: "stepped-gable", ...SOURCE, buildings: ["w101", "r7"] }] }, CENTER), []);
+});
+
+test("an earlier skip also protects a house that Wikidata knows from a rule that names it", () => {
+  const known = { facts: { w101: { wikidata: "Q1" } } }, gable = { style: "stepped-gable", ...SOURCE, buildings: ["w100", "w101"] }, taken = (rules) => [...styleHouses(row(), CENTER, { rules }, row().buildings.map((_, i) => i), known).taken];
+  assert.deepEqual(taken([{ skip: true, height: [0, 50] }, gable]), []);
+  assert.deepEqual(taken([{ skip: true, buildings: ["w101"] }, gable]), [0]);
+  // One that doesn't fit, or comes later, changes nothing.
+  assert.deepEqual(taken([{ skip: true, height: [0, 5] }, gable]), [0, 1]);
+  assert.deepEqual(taken([gable, { skip: true, height: [0, 50] }]), [0, 1]);
+});
+
+test("a rule can say which street the front of a corner house looks at", () => {
+  // The first house of the row has a street on its west side too, along its longer wall.
+  const corner = () => ({ ...row(), roads: [...row().roads, [8, -20, -100, -20, 200]] }), first = (facing) => marksOf(dress("stepped-gable", corner(), {}, { buildings: ["w100"], ...(facing !== undefined && { facing: { w100: facing } }) }), "stepped-gable").map((m) => m[2]);
+  assert.equal(first()[0], 0);
+  assert.deepEqual(first(170), [0]);
+  assert.deepEqual(first(280), [3]);
+  // Nothing but a garden lies that way, so there is no front to draw.
+  assert.deepEqual(first(0), []);
+  const rule = (facing) => checkHouses({ rules: [{ style: "stepped-gable", ...SOURCE, buildings: ["w100"], facing }] }, CENTER);
+  assert.deepEqual(rule({ w100: 280 }), []);
+  for (const wrong of [{ w101: 280 }, { w100: 400 }, { w100: "west" }, [280]]) assert.ok(rule(wrong).some((m) => m.includes("facing")));
+});

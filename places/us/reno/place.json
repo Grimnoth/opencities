@@ -1,0 +1,256 @@
+{
+  "id": "us/reno",
+  "name": "Reno",
+  "region": "Nevada",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Reno",
+      "region": "内华达州"
+    },
+    "es": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "fr": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "ja": {
+      "name": "リノ",
+      "region": "ネバダ州"
+    },
+    "de": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "pt": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "it": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "ko": {
+      "name": "Reno",
+      "region": "네바다"
+    },
+    "hi": {
+      "name": "Reno",
+      "region": "नेवाडा"
+    },
+    "pl": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "ru": {
+      "name": "Рино",
+      "region": "Невада"
+    },
+    "he": {
+      "name": "Reno",
+      "region": "נבדה"
+    },
+    "fi": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "ar": {
+      "name": "Reno",
+      "region": "نيفادا"
+    },
+    "id": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "tr": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "vi": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "ne": {
+      "name": "Reno",
+      "region": "Nevada"
+    },
+    "th": {
+      "name": "Reno",
+      "region": "มลรัฐเนวาดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.534,
+    -119.856
+  ],
+  "reach": 5400,
+  "population": 271953,
+  "populationSource": "https://www.openstreetmap.org/relation/170120",
+  "qualifies": "Reno has about 271,953 people.",
+  "osm": "relation/170120",
+  "wikidata": "Q49225",
+  "style": "reno",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1080,
+    2484,
+    5670
+  ],
+  "photoSpots": {
+    "near": [
+      39.53471,
+      -119.89888
+    ],
+    "mid": [
+      39.52814,
+      -119.81364
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 44758,
+    "drawn": 44200,
+    "recorded": 2,
+    "floors": 2222,
+    "guessed": 41976,
+    "sections": 401,
+    "bridges": 251,
+    "trees": 89456,
+    "mappedTrees": 1134,
+    "canopy": 19610,
+    "measured": 43159,
+    "notMeasured": 1041
+  },
+  "relief": 691,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2017 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/reno-temple.mjs",
+      "used": "Shape of Reno Nevada Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/reno-temple-grounds.mjs",
+      "used": "Shape of Reno Nevada Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/reno-temple-sign.mjs",
+      "used": "Shape of Reno Nevada Temple name stone"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/reno-landmarks.mjs",
+      "used": "Shape of Reno Arch"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "Public domain, CC BY and CC BY-SA, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/reno/SOURCES.md",
+      "used": "Photos that the landmarks and gardens are drawn after"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2017 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      39.5277,
+      -119.81326
+    ],
+    "facing": 325,
+    "distance": 30,
+    "rise": 0.31
+  },
+  "walk": {
+    "at": [
+      39.527788,
+      -119.813537
+    ],
+    "facing": 345,
+    "rise": -0.12
+  },
+  "private": ["w337226869", "w337226848", "w1001789124", "w462403355", "w760707008"],
+  "landmarks": [
+    {
+      "id": "w1323925035",
+      "name": "Reno Arch",
+      "facing": 345,
+      "wikidata": "Q7313381",
+      "names": {
+        "zh": "雷諾拱門"
+      }
+    },
+    {
+      "id": "w1274561369",
+      "name": "Reno Nevada Temple",
+      "facing": 60,
+      "names": {
+        "zh": "內華達雷諾聖殿",
+        "es": "Templo de Reno",
+        "fr": "Temple de Reno",
+        "pt": "Templo de Reno"
+      }
+    },
+    {
+      "id": "w466972100",
+      "name": "Pioneer Center",
+      "facing": 75,
+      "names": {
+        "es": "Centro para las Artes Escénicas Pioneer"
+      }
+    },
+    {
+      "id": "w1350127617",
+      "name": "National Automobile Museum",
+      "facing": 20,
+      "names": {
+        "es": "Museo Nacional del Automóvil",
+        "fr": "Musée national de l'automobile de Reno",
+        "ja": "国立自動車博物館",
+        "de": "National Automobile Museum",
+        "pt": "Museu Nacional do Automóvel"
+      }
+    },
+    {
+      "id": "w354410066",
+      "name": "Fleischmann Planetarium",
+      "facing": 290,
+      "names": {}
+    }
+  ]
+}

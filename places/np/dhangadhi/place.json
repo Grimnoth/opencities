@@ -1,0 +1,145 @@
+{
+  "id": "np/dhangadhi",
+  "name": "Dhangadhi",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "丹加地",
+      "region": "远西省"
+    },
+    "es": {
+      "name": "Dhangadhi",
+      "region": "Provincia de Sudurpashchim"
+    },
+    "fr": {
+      "name": "Dhangadhi",
+      "region": "Sudurpashchim"
+    },
+    "ja": {
+      "name": "ダンガディ",
+      "region": "スドゥパシュチム州"
+    },
+    "de": {
+      "name": "Dhangadhi",
+      "region": "Provinz Sudurpashchim"
+    },
+    "hi": {
+      "name": "धनगढी",
+      "region": "सुदूरपश्चिम प्रदेश"
+    },
+    "ru": {
+      "name": "Дхангадхи",
+      "region": "Судурпаштин-Прадеш"
+    },
+    "ar": {
+      "name": "دانغارهي"
+    },
+    "ne": {
+      "name": "धनगढी",
+      "region": "सुदूरपश्चिम प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.7033,
+    80.56702
+  ],
+  "reach": 5000,
+  "population": 102000,
+  "populationSource": "https://www.openstreetmap.org/node/1492980542",
+  "qualifies": "Dhangadhi has about 102,000 people.",
+  "osm": "node/1492980542",
+  "wikidata": "Q1446993",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 38592,
+    "drawn": 26000,
+    "recorded": 2,
+    "floors": 15,
+    "guessed": 25983,
+    "sections": 4,
+    "bridges": 1,
+    "trees": 45855,
+    "mappedTrees": 50
+  },
+  "relief": 35,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w503745659",
+    "w504748715",
+    "w532002014",
+    "w572184581",
+    "w935337632",
+    "w991090966",
+    "w525120217",
+    "w531894009",
+    "w505273167",
+    "w531464615",
+    "w531464616",
+    "w531464617",
+    "w531464842",
+    "w531464843",
+    "w531468237",
+    "w531468241",
+    "w854143260",
+    "n4250264812"
+  ],
+  "view": {
+    "at": [
+      28.70467,
+      80.57389
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.70447,
+      80.57389
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w1110696909",
+      "name": "Dhangadhi Supermarket"
+    },
+    {
+      "id": "w1059320280",
+      "name": "Sahid Dashrath Chanda Gate"
+    },
+    {
+      "id": "w440697524",
+      "name": "Seti Zonal Hospital"
+    },
+    {
+      "id": "w532266924",
+      "name": "Saraswati Temple"
+    },
+    {
+      "id": "w1111847884",
+      "name": "Bal Mandhir"
+    }
+  ]
+}

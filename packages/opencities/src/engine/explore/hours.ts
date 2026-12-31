@@ -11,18 +11,20 @@ const DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"], DAY = 1440;
 const D = "(?:Mo|Tu|We|Th|Fr|Sa|Su)", LIST = `${D}(?:\\s*-\\s*${D})?(?:\\s*,\\s*${D}(?:\\s*-\\s*${D})?)*`, T = "\\d{1,2}:\\d{2}", TIMES = `${T}\\s*-\\s*${T}(?:\\s*,\\s*${T}\\s*-\\s*${T})*`;
 const RULE = new RegExp(`^(${LIST})?\\s*:?\\s*(${TIMES}|off|closed|24/7)$`, "i");
 
-/** A comma can also start a new rule, as in "Mo-Fr 08:00-17:00, Sa 09:00-12:00". */
-const NEXT = new RegExp(`(${T})\\s*,\\s*(?=${D})`, "g");
+/** A comma can also start a new rule, as in "Mo-Fr 08:00-17:00, Sa 09:00-12:00". It adds to the hours before it, where one after a semicolon replaces them. */
+const NEXT = new RegExp(`(${T})\\s*,\\s*(?=${D}|PH|SH)`, "g");
 
 const minutes = (t: string) => { const [h, m] = t.split(":").map(Number); return h <= 28 && m < 60 ? h * 60 + m : NaN; };
+/** More hours for a day. They take the place of any they overlap. */
+const added = (day: Span[], more: Span[]) => [...day.filter(([a, b]) => !more.some(([c, d]) => a < d && c < b)), ...more].sort((x, y) => x[0] - y[0]);
 export function readHours(text?: string): Week | null {
   if (!text) return null;
   const week: Week = DAYS.map(() => []);
-  for (const raw of text.replace(/[–—]/g, "-").replace(NEXT, "$1;").split(";")) {
-    const rule = raw.trim();
+  for (const raw of text.replace(/[–—]/g, "-").replace(NEXT, "$1;+").split(";")) {
+    const more = raw[0] === "+", rule = raw.slice(more ? 1 : 0).trim();
     // Holidays are left out, because this can't know which days they are.
     if (!rule || /^(PH|SH)(,\s*(PH|SH))?\s+\S+$/i.test(rule)) continue;
-    const m = rule.replace(/\s*,?\s*PH\b\s*,?/, (s) => (/,/.test(s) ? " " : s)).replace(/\s+/g, " ").match(RULE);
+    const m = rule.replace(/\s*,?\s*PH\b\s*,?/, (s) => (/,/.test(s) ? " " : s)).replace(/\s+/g, " ").trim().match(RULE);
     if (!m) return null;
     const on = new Set<number>();
     if (!m[1]) DAYS.forEach((_, i) => on.add(i));
@@ -37,8 +39,7 @@ export function readHours(text?: string): Week | null {
       if (Number.isNaN(open) || Number.isNaN(shut)) return null;
       spans.push([open, shut <= open ? shut + DAY : shut]);
     }
-    // A later rule replaces an earlier one for the same day.
-    for (const d of on) week[d] = spans;
+    for (const d of on) week[d] = more && spans.length ? added(week[d], spans) : spans;
   }
   return week.some((d) => d.length) ? week : null;
 }

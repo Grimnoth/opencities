@@ -1,0 +1,220 @@
+{
+  "id": "ar/ciudad-evita",
+  "name": "Ciudad Evita",
+  "region": "Buenos Aires",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "Ciudad Evita",
+      "region": "布宜诺斯艾利斯省"
+    },
+    "es": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Aires"
+    },
+    "fr": {
+      "name": "Ciudad Evita",
+      "region": "Province de Buenos Aires"
+    },
+    "ja": {
+      "name": "Ciudad Evita",
+      "region": "ブエノスアイレス州"
+    },
+    "de": {
+      "name": "Ciudad Evita",
+      "region": "Provinz Buenos Aires"
+    },
+    "pt": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Aires"
+    },
+    "it": {
+      "name": "Ciudad Evita",
+      "region": "Provincia di Buenos Aires"
+    },
+    "ko": {
+      "name": "Ciudad Evita",
+      "region": "부에노스아이레스주"
+    },
+    "hi": {
+      "name": "Ciudad Evita",
+      "region": "ब्यूनर्स आयर्स"
+    },
+    "pl": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Aires"
+    },
+    "ru": {
+      "name": "Ciudad Evita",
+      "region": "Буэнос-Айрес"
+    },
+    "he": {
+      "name": "Ciudad Evita",
+      "region": "בואנוס איירס"
+    },
+    "fi": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Airesin maakunta"
+    },
+    "ar": {
+      "name": "Ciudad Evita",
+      "region": "بوينس آيرس"
+    },
+    "id": {
+      "name": "Ciudad Evita",
+      "region": "Provinsi Buenos Aires"
+    },
+    "tr": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Aires"
+    },
+    "vi": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Aires"
+    },
+    "ne": {
+      "name": "Ciudad Evita",
+      "region": "Buenos Aires"
+    },
+    "th": {
+      "name": "Ciudad Evita",
+      "region": "รัฐบัวโนสไอเรส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -34.718,
+    -58.522
+  ],
+  "reach": 5000,
+  "population": 68650,
+  "populationSource": "https://www.openstreetmap.org/relation/1748246",
+  "qualifies": "Ciudad Evita has about 68,650 people.",
+  "osm": "relation/1748246",
+  "wikidata": "Q3315989",
+  "style": "ciudad-evita",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 4697,
+    "drawn": 4697,
+    "recorded": 4003,
+    "floors": 547,
+    "guessed": 147,
+    "sections": 75,
+    "bridges": 293,
+    "trees": 60165,
+    "mappedTrees": 165,
+    "joined": 171517,
+    "blocks": 63645,
+    "canopy": 325622
+  },
+  "relief": 26,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      -34.7287,
+      -58.53105
+    ],
+    "facing": 92,
+    "distance": 240,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      -34.72828,
+      -58.53112
+    ],
+    "facing": 135,
+    "rise": -0.16
+  },
+  "landmarks": [
+    {"id":"w773674794","name":"Ciudad Evita Water Tower"},
+    {"id":"w781176938","name":"Buenos Aires Argentina Temple","wikidata":"Q2843678","names":{"es":"Templo de Buenos Aires","fr":"Temple mormon de Buenos Aires","pt":"Templo de Buenos Aires"}},
+    {"id":"w184786094","name":"Chacra de los Tapiales"},
+    {"id":"r2143975","name":"Mercado Central de Buenos Aires"},
+    {"id":"w363537276","name":"Hospital Alberto Balestrini","wikidata":"Q87729502","names":{"es":"Hospital Zonal General De Agudos Dr. Alberto Edgardo Balestrini"}}
+  ],
+  "private": [
+    "w1494127095",
+    "w1494127101",
+    "w477593342",
+    "w473856941",
+    "w304290117",
+    "w469230525",
+    "w469235436",
+    "w1395795574"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights, smoothed on the flat plain to take out false hills under trees and wide roofs"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ciudad-evita-water-tower.mjs",
+      "used": "Shape of Ciudad Evita Water Tower"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ciudad-evita-chacra.mjs",
+      "used": "Shape of Chacra de los Tapiales"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ciudad-evita-temple.mjs",
+      "used": "Shape of Buenos Aires Argentina Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ciudad-evita-temple-grounds.mjs",
+      "used": "Shape of Buenos Aires Argentina Temple grounds"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY-SA 4.0, CC BY-SA 3.0, CC BY 3.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/ar/ciudad-evita/SOURCES.md",
+      "used": "Shapes of landmarks"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, aerial photo of 2013",
+      "license": "Free to copy, reuse and redistribute (Ley 27.275, article 2)",
+      "url": "https://imagenes.ign.gob.ar/geoserver/ortomosaicos_fotogrametria/ows?service=wms&version=1.3.0&request=GetCapabilities",
+      "used": "Outlines in the temple grounds and at two landmarks"
+    }
+  ]
+}

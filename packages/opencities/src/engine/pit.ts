@@ -30,8 +30,12 @@ function levelOf(piece: [number, number, number][]): Ground {
 
 /** Whether a spot is within some meters of a pit. */
 export function nearPit(pits: Pit[], room = 2) {
-  const spans = pits.map((p) => spanOf(p.edge));
-  return (x: number, z: number) => spans.some(([a, b, c, d]) => x > a - room && z > b - room && x < c + room && z < d + room);
+  // Plain numbers in one list, because every car asks this several times a picture.
+  const spans = pits.flatMap((p) => { const [a, b, c, d] = spanOf(p.edge); return [a - room, b - room, c + room, d + room]; });
+  return (x: number, z: number) => {
+    for (let i = 0; i < spans.length; i += 4) if (x > spans[i] && z > spans[i + 1] && x < spans[i + 2] && z < spans[i + 3]) return true;
+    return false;
+  };
 }
 
 /** Whether a spot is in a pit. */
@@ -51,7 +55,10 @@ export function sunk(ground: Ground, pits: Pit[]): Ground {
     }
     return { edge: pit.edge, near: nearPit([pit], 0), first: floor[0], at: (x: number, z: number) => squares.get(Math.floor(x / SQUARE) * 1e5 + Math.floor(z / SQUARE)) };
   });
+  // Most of a city is far from every pit, so one look at the box around them all answers there.
+  const [west, north, east, south] = spanOf(pits.flatMap((p) => p.edge));
   return (x, z) => {
+    if (x < west || z < north || x > east || z > south) return ground(x, z);
     for (const p of all) if (p.near(x, z) && holds(p.edge, x, z)) return (p.at(x, z)?.find((f) => holds(f.ring, x, z)) ?? p.first).level(x, z);
     return ground(x, z);
   };

@@ -1,0 +1,11 @@
+{
+  "about": "Painted plaster and concrete in cream, sand, terracotta, ocher and gray, with some dark red tezontle and gray quarry stone in the center, under flat roofs in red and white coats or bare concrete. Typical and not measured.",
+  "walls": ["#dcd3c3", "#c9977d", "#c2bdb2", "#d8bb8d", "#e6dfd0", "#9c6656"],
+  "roofs": ["#97655a", "#c9c6be", "#9b9994", "#a27a6c", "#d6d3cb", "#a89f95"],
+  "tanks": { "colors": ["#2c2d2e", "#2c2d2e", "#b9a78c"], "share": 0.7 },
+  "ground": "#a59e90",
+  "road": "#626367",
+  "green": "#637c49",
+  "wild": "#7a7d55",
+  "glass": 0.5
+}

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { letGo } from "./corners.ts";
 import type { Ground } from "./hills.ts";
 import { floats, isArea, topOf, unpack, wideOf } from "./pier-kinds.mjs";
 import { railVertex } from "./rail-shaders.ts";
@@ -139,17 +140,17 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
     }
     for (const [i, k] of [[0, -1], [points.length - 1, 1]]) { const a = beside(i, -1), b = beside(i, 1), [sx, sz] = sides[i]; deck.quad(a, b, down(b), down(a), [sz * k, 0, -sx * k], [0, 0, 1, 1], [0, half * 2, half * 2, 0], side); }
   }
-  const paint = new THREE.ShaderMaterial({ defines: skin.defines, vertexShader: railVertex, fragmentShader: pierFragment, uniforms: skin.uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), fine: THREE.Mesh[] = [];
+  const paint = new THREE.ShaderMaterial({ defines: skin.defines, vertexShader: railVertex, fragmentShader: pierFragment, uniforms: skin.uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), fine: THREE.Mesh[] = [], waiting: THREE.Mesh[] = [];
   disposable.push(paint);
-  for (const { deck, piles } of squares.values()) {
+  for (const [key, { deck, piles }] of squares) {
     for (const c of [deck, piles]) {
-      if (!c.index.length) continue;
-      const g = c.done(), mesh = new THREE.Mesh(g, paint);
-      mesh.renderOrder = 7; disposable.push(g); group.add(mesh);
+      if (c.empty) continue;
+      const g = letGo(c.done()), mesh = new THREE.Mesh(g, paint);
+      mesh.renderOrder = 7; disposable.push(g); group.add(mesh); waiting.push(mesh);
       if (c === piles) fine.push(mesh);
-      // The numbers are on the graphics card now, so the lists can go.
-      c.position = c.normal = c.about = c.index = [];
     }
+    // The shapes have the numbers now, so the lists can go.
+    squares.delete(key);
     await rest();
   }
   return {
@@ -157,7 +158,12 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
     /** The top of the deck under someone, or -Infinity. */
     top: pierFooting(piers),
     /** Leaves out what is too small to see from far away. */
-    follow(distance: number) { for (const m of fine) m.visible = distance < 1200; },
+    follow(distance: number) {
+      // One group a frame is drawn wherever it is, so the graphics chip has them all soon and the page can let go of its copies.
+      const now = waiting.pop();
+      for (const m of fine) m.visible = distance < 1200 || m === now;
+      if (now) { now.frustumCulled = false; now.onAfterRender = () => { now.frustumCulled = true; now.onAfterRender = () => {}; }; }
+    },
     dispose() { group.removeFromParent(); for (const d of disposable) d.dispose(); },
   };
 }

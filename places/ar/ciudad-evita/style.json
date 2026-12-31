@@ -1,0 +1,13 @@
+{
+  "about": "Ciudad Evita: white and cream plaster under roofs of red clay tile, on wide green lots with big street trees. Brick and pale concrete stand in the denser towns around it. The colors under clay give the low houses gables and peaks at their own pitch.",
+  "walls": ["#f0ece2", "#e8e0d0", "#f3f0e9", "#dccfb8", "#c79a7c", "#e3dccd", "#cfc9bc"],
+  "roofs": ["#b1aca2", "#9b978e", "#bfb9ad"],
+  "ground": "#a49d86",
+  "road": "#67676a",
+  "green": "#587f42",
+  "tiles": ["#b0603f", "#a5573b", "#bb6d48", "#9c5a43"],
+  "clay": ["#b5633f", "#a85a3c", "#bf7049", "#9d553d", "#b86a47", "#a9603f"],
+  "wild": "#50693f",
+  "clear": 30000,
+  "glass": 0.2
+}

@@ -107,11 +107,11 @@ export function layViaducts(rails, list, scene, center) {
   };
   const thin = (line, off) => { const keep = new Set([0, line.length - 1]), stack = [[0, line.length - 1]]; while (stack.length) { const [i, j] = stack.pop(), a = line[i], b = line[j], u = b.x - a.x, v = b.y - a.y, l = u * u + v * v || 1; let most = off, at = 0; for (let k = i + 1; k < j; k++) { const p = line[k], t = max(0, min(1, ((p.x - a.x) * u + (p.y - a.y) * v) / l)), d = max(hypot(p.x - a.x - u * t, p.y - a.y - v * t), abs(p.up - a.up - (b.up - a.up) * t)); if (d > most) { most = d; at = k; } } if (at) { keep.add(at); stack.push([i, at], [at, j]); } } return line.filter((_, i) => keep.has(i)); };
 
-  const before = rails.tracks.map((t) => unpack(t, 1)), { done: fitted, beside } = fit(before), tracks = rails.tracks.flatMap((t, i) => {
-    const done = fitted[i]; if (!done) return [t];
+  const before = rails.tracks.map((t) => unpack(t, 1)), { done: fitted, beside } = fit(before), of = [], tracks = rails.tracks.flatMap((t, i) => {
+    const done = fitted[i]; if (!done) { of.push(rails.of?.[i]); return [t]; }
     // A track is cut where it comes onto the viaduct, because it has a bed of its own beyond.
     const parts = []; done.line.forEach((p, i) => { const on = Boolean(done.on[i]), part = parts.at(-1); if (part && part.on === on) part.line.push(p); else { if (part) part.line.push(p); parts.push({ on, line: [p] }); } });
-    return parts.filter((p) => p.line.length > 1).map((p) => [p.on ? CARRIED : t[0] === CARRIED ? 1 : t[0], ...pack(thin(p.line, 0.08))]);
+    return parts.filter((p) => p.line.length > 1).map((p) => (of.push(rails.of?.[i]), [p.on ? CARRIED : t[0] === CARRIED ? 1 : t[0], ...pack(thin(p.line, 0.08))]));
   });
   const names = new Set(list.map((v) => v.name)), routes = rails.routes.map((r) => { const done = names.has(r.name) && fit([unpack(r.line)]).done[0]; return done ? { ...r, line: pack(thin(done.line, 0.08)) } : r; });
   // The stations are drawn with platforms and roofs of their own.
@@ -121,7 +121,7 @@ export function layViaducts(rails, list, scene, center) {
   const its = (x, y, up) => Boolean(over(x, y)) && carried.some((p) => { const [off, t] = nearest(p, x, y); return off < 0.5 && abs(p.up + (p.to - p.up) * t - up) < 0.5; });
   let at = [0, 0, 0]; const masts = []; for (let i = 0; i < (rails.masts ?? []).length; i += 4) { at = at.map((v, k) => v + rails.masts[i + k]); const [x, y, up] = at.map((v) => v / 10); if (!its(x, y, up)) masts.push([at[0], at[1], round(beside({ x, y, up }).up * 10), rails.masts[i + 3]]); }
   return {
-    ...rails, tracks, platforms, roofs, routes, masts: masts.flatMap((m, i) => [...m.slice(0, 3).map((v, k) => v - (masts[i - 1]?.[k] ?? 0)), m[3]]),
+    ...rails, tracks, ...(rails.of && { of }), platforms, roofs, routes, masts: masts.flatMap((m, i) => [...m.slice(0, 3).map((v, k) => v - (masts[i - 1]?.[k] ?? 0)), m[3]]),
     viaducts: viaducts.map(({ path, halls, raised, posts, open }) => {
       const line = thin(path.points, 0.06), short = pathOf(line), k = short.long / path.long, dm = (s) => round(s * k * 10);
       return { line: pack(line), raised: raised.map(dm), posts: posts.flatMap(([s, low, kind]) => [dm(s), round(low * 10), kind]), halls: halls.map((h) => h.map(dm)), ...(open && { open }) };

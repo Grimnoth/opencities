@@ -1,0 +1,212 @@
+{
+  "id": "es/malaga",
+  "name": "Málaga",
+  "region": "Andalusia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "马拉加",
+      "region": "安达卢西亚"
+    },
+    "es": {
+      "name": "Málaga",
+      "region": "Andalucía"
+    },
+    "fr": {
+      "name": "Malaga",
+      "region": "Andalousie"
+    },
+    "ja": {
+      "name": "マラガ",
+      "region": "アンダルシア州"
+    },
+    "de": {
+      "name": "Málaga",
+      "region": "Andalusien"
+    },
+    "pt": {
+      "name": "Málaga",
+      "region": "Andaluzia"
+    },
+    "it": {
+      "name": "Málaga",
+      "region": "Andalusia"
+    },
+    "ko": {
+      "name": "말라가",
+      "region": "안달루시아"
+    },
+    "hi": {
+      "name": "मालागा",
+      "region": "Andalucía"
+    },
+    "pl": {
+      "name": "Malaga",
+      "region": "Andaluzja"
+    },
+    "ru": {
+      "name": "Малага",
+      "region": "Андалусия"
+    },
+    "he": {
+      "name": "מלגה",
+      "region": "אנדלוסיה"
+    },
+    "fi": {
+      "name": "Málaga",
+      "region": "Andalusia"
+    },
+    "ar": {
+      "name": "مالقة",
+      "region": "أندلوسيا"
+    },
+    "id": {
+      "name": "Málaga",
+      "region": "Andalusia"
+    },
+    "tr": {
+      "name": "Málaga",
+      "region": "Endülüs"
+    },
+    "vi": {
+      "name": "Málaga",
+      "region": "Andalusia"
+    },
+    "ne": {
+      "name": "मालागा",
+      "region": "Andalucía"
+    },
+    "th": {
+      "name": "มาลากา",
+      "region": "Andalucía"
+    }
+  },
+  "kind": "city",
+  "center": [
+    36.722,
+    -4.425
+  ],
+  "reach": 6500,
+  "population": 597173,
+  "populationSource": "https://www.openstreetmap.org/relation/340746",
+  "qualifies": "Málaga has about 597,173 people.",
+  "osm": "relation/340746",
+  "wikidata": "Q8851",
+  "style": "malaga",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 40000,
+  "counts": {
+    "mapped": 46220,
+    "drawn": 40000,
+    "recorded": 32749,
+    "floors": 6821,
+    "guessed": 430,
+    "sections": 72778,
+    "bridges": 713,
+    "trees": 96243,
+    "mappedTrees": 36243,
+    "canopy": 444972
+  },
+  "relief": 479,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      36.7208,
+      -4.4168
+    ],
+    "facing": 35,
+    "distance": 620,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w436786724","name":"Alcazaba of Málaga","wikidata":"Q3127243","names":{"zh":"马拉加城堡","es":"Alcazaba de Málaga","fr":"Alcazaba","ja":"アルカサバ","de":"Alcazaba","it":"Alcazaba di Málaga","hi":"अलकसबा","pl":"Alcazaba w Maladze","ru":"Крепость Малага","ar":"قصبة مالقة","id":"Alcazaba Málaga","tr":"Alkazaba"}},
+    {"id":"r9932909","name":"Roman Theatre of Málaga","wikidata":"Q3849447","names":{"es":"Teatro romano de Málaga","fr":"Théâtre romain de Malaga","de":"Römisches Theater von Málaga","it":"Teatro romano di Málaga","pl":"Teatr rzymski w Maladze","he":"התאטרון הרומי במאלאגה","tr":"Roma Tiyatrosu, Malaca"}},
+    {"id":"w1015333951","name":"Málaga Cathedral","wikidata":"Q1582758","names":{"zh":"马拉加主教座堂","es":"Catedral de Málaga","fr":"Cathédrale de Malaga","ja":"マラガ大聖堂","de":"Kathedrale von Málaga","it":"Cattedrale di Málaga","hi":"मलागा गिरजाघर","pl":"Katedra w Maladze","ru":"Малагский собор","id":"Katedral Málaga","tr":"Málaga Katedrali","vi":"Nhà thờ chính tòa Málaga"}},
+    {"id":"w153212848","name":"La Farola","wikidata":"Q5669119","names":{"es":"La Farola de Málaga","fr":"Phare de Malaga","de":"La Farola"}},
+    {"id":"w403541689","name":"Castle of Gibralfaro","wikidata":"Q1049197","names":{"es":"Castillo de Gibralfaro","fr":"Château du Gibralfaro","ja":"ヒブラルファロ城","de":"Burg von Gibralpharo","it":"Castello di Gibralfaro","pl":"Zamek Gibralfaro","ru":"Хибральфаро","ar":"قلعة جبل فاره","tr":"Gibralfaro Kalesi"}}
+  ],
+  "private": [
+    "w340256327",
+    "w372308409",
+    "w422486610",
+    "w422486611",
+    "w425927839",
+    "w427966524",
+    "w435492431",
+    "w435492433",
+    "w457235700",
+    "w485824578",
+    "w489020604",
+    "w495451833",
+    "w495451859",
+    "w495458904",
+    "w584888596",
+    "w585782549",
+    "w658430593",
+    "w675298220",
+    "w675298222",
+    "w675313012",
+    "w675313013",
+    "w675313021",
+    "w675569855",
+    "w675569856",
+    "w675569858",
+    "w675569859",
+    "w675569860",
+    "w943846519",
+    "w1193595088",
+    "w1193595089",
+    "w1193595091",
+    "w1193595096",
+    "w1193595115",
+    "w1193595121",
+    "w1193595122",
+    "w1193604173",
+    "w1193604177",
+    "w1193604178",
+    "w1193604180",
+    "w1193604185",
+    "w1193604190",
+    "w1193709638",
+    "w1304681849",
+    "w1308101717",
+    "r8425393",
+    "r17945921"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR through Mapterhorn, and MDT05, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, MDSn Edificación (PNOA-LiDAR, first coverage), CC BY 4.0 scne.es, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://wcs-mds.idee.es/mds?service=WCS&request=GetCapabilities",
+      "used": "Heights of buildings that the map has no height for, and rough outlines of buildings that it lacks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/malaga.mjs",
+      "used": "Shape of Alcazaba of Málaga"
+    }
+  ]
+}

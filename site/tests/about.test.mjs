@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { pieceOf as built } from "../../packages/opencities/src/builder/about.mjs";
-import { addressAs, pieceOf, web } from "../src/lib/about.ts";
+import { addressAs, mapPage, pieceOf, web } from "../src/lib/about.ts";
 
 test("the site looks for a building in the piece the builder put it in", () => {
   for (const id of ["w5", "w123456", "r7833034", "w1415647781"]) assert.equal(pieceOf(id), built(id));
@@ -12,6 +12,12 @@ test("a website without http:// is still a link, and other text never is", () =>
   assert.equal(web("http://example.org;https://example.com/b"), "http://example.org");
   for (const same of ["https://example.org", "http://example.org:8080/a?b=c", "Http://www.example.org", "https://пример.рф/"]) assert.equal(web(same), same);
   for (const wrong of [undefined, "", "Baptist Church", "portico", "@name", "https://16", "htttp://example.org", "javascript:alert(1)", "www.example,.com/a"]) assert.equal(web(wrong), undefined);
+});
+
+test("a building's link opens the right kind of page on OpenStreetMap", () => {
+  assert.equal(mapPage("n2179932702"), "https://www.openstreetmap.org/node/2179932702");
+  assert.equal(mapPage("w67187268"), "https://www.openstreetmap.org/way/67187268");
+  assert.equal(mapPage("r542980"), "https://www.openstreetmap.org/relation/542980");
 });
 
 test("an address is written the way people there do", () => {

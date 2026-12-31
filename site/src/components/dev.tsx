@@ -6,7 +6,7 @@ import { addressIn, DEV, localeOf, type Language } from "@/lib/language";
 import type { DevPage } from "@/lib/meta";
 import type { Result } from "@/lib/queue";
 
-// The row that leads from one project page to the next, and what /dev, /dev/queue and /dev/metrics share. The pages read GitHub on the server and hand over plain data, so nothing here asks GitHub.
+// The row that leads from one project page to the next, and what /dev, /dev/approvals-queue and /dev/metrics share. The pages read GitHub on the server and hand over plain data, so nothing here asks GitHub.
 
 export const LINK = "font-medium text-link underline";
 const CARD = "grid gap-3 rounded-xl border border-line bg-surface p-5";
@@ -22,7 +22,7 @@ export function ago(language: Language, from: string, at: string) {
 const when = (language: Language, at: string) => new Intl.DateTimeFormat(localeOf(language), { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }).format(new Date(at)) + " UTC";
 export const user = (login: string) => <a className={LINK} href={`https://github.com/${login}`} target="_blank" rel="noopener noreferrer">{login}</a>;
 
-/** Every project page, by the last part of its path. The links are ordinary ones, because /dev/queue has its own rule for pictures, and a browser keeps the rule of the page it loaded. */
+/** Every project page, by the last part of its path. The links are ordinary ones, because /dev/approvals-queue has its own rule for pictures, and a browser keeps the rule of the page it loaded. */
 const ALL = DEV.map((path) => ({ path: `/${path}`, page: (path === "dev" ? "all" : path.slice(4)) as DevPage }));
 /** The site's header, with a row that leads to every project page. */
 export function DevHeader({ page }: { page: DevPage }) {
@@ -50,6 +50,9 @@ export function DevPages() {
 }
 
 export function Down({ k }: { k: "dev.down" | "dev.token" }) { return <p className="rounded-xl border border-line bg-surface p-5"><T k={k} /></p>; }
+
+/** While the server asks GitHub. */
+export function Asking() { return <p role="status" className="rounded-xl border border-line bg-surface p-5 text-muted"><T k="walk.loading" /></p>; }
 
 /** When GitHub was asked. */
 export function Read({ at }: { at: string }) { const { t, language } = useText(); return <p className="text-base text-muted">{t("dev.read", { when: `\u2068${when(language, at)}\u2069` })}</p>; }

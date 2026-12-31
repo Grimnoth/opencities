@@ -1,0 +1,39 @@
+{
+ "id": "w186841960",
+ "name": "Center for Nursing Science",
+ "by": "william-wei-zhu",
+ "facts": {
+  "height": {
+   "value": 14.2,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-30"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "OpenStreetMap gives this building 32 floors, which is a mistake. The 2016 US Geological Survey laser scan has its roof about 14 m over the street. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [41.2555039, -95.9747353],
+    [41.2555039, -95.9744246],
+    [41.2555129, -95.9744246],
+    [41.2555129, -95.974341],
+    [41.2555488, -95.974341],
+    [41.2555488, -95.9743171],
+    [41.2555847, -95.9743171],
+    [41.2555847, -95.9743649],
+    [41.2558722, -95.9743649],
+    [41.2558722, -95.9744366],
+    [41.2558542, -95.9744366],
+    [41.2558542, -95.9747353]
+   ],
+   "top": 14.2,
+   "wall": "#b98d74",
+   "windows": "bands",
+   "roof": "flat",
+   "roofColor": "#b5b2ab"
+  }
+ ]
+}
