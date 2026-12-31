@@ -37,8 +37,10 @@ class Shape {
     const at = (p: P, i: number, j: number): P => [p[0] + (s.x * i + t.x * j) * h, p[1] + (s.y * i + t.y * j) * h, p[2] + (s.z * i + t.z * j) * h], round: [number, number][] = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
     round.forEach(([i, j], k) => { const [m, n] = round[(k + 1) % 4]; this.quad(what, at(a, i, j), at(b, i, j), at(b, m, n), at(a, m, n)); });
   }
-  geometry() {
-    const g = new THREE.BufferGeometry();
+  /** `feet` is how high the feet are, and between which two sides their middle lies: front or back, left or right. They reach down to the ground, each to its own. */
+  geometry(feet?: { below: number; x: number; z: number }) {
+    const g = new THREE.BufferGeometry(), p = this.position;
+    g.setAttribute("aFoot", new THREE.Float32BufferAttribute(Array.from({ length: p.length / 3 }, (_, i) => (feet && p[i * 3 + 1] < feet.below ? (p[i * 3] > feet.x ? 0 : 2) + (p[i * 3 + 2] > feet.z ? 1 : 0) : -1)), 1));
     g.setAttribute("position", new THREE.Float32BufferAttribute(this.position, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(this.normal, 3)); g.setAttribute("aPart", new THREE.Float32BufferAttribute(this.part, 1));
     return g;
   }
@@ -50,11 +52,11 @@ export function craneShape(kind: number) {
   if (kind === YARD) {
     // A crane on rubber tires, over a block and the lane beside it.
     const half = 12.4, wide = 4.2, up = 20;
-    for (const x of [-half, half]) { for (const z of [-wide, wide]) { s.beam(PAINT, [x, 1.6, z], [x, up, z], 0.95); s.block(DARK, x - 0.7, x + 0.7, 0, 1.7, z - 1.6, z + 1.6); } s.block(PAINT, x - 0.6, x + 0.6, 1.6, 2.8, -wide, wide); }
+    for (const x of [-half, half]) { for (const z of [-wide, wide]) { s.beam(PAINT, [x, 1.6, z], [x, up, z], 0.95); s.block(DARK, x - 0.7, x + 0.7, 0, 1.7, z - 1.6, z + 1.6); } s.block(PAINT, x - 0.6, x + 0.6, 2.4, 3.6, -wide, wide); }
     for (const z of [-wide, wide]) s.block(PAINT, -half - 0.6, half + 0.6, up, up + 1.7, z - 0.55, z + 0.55);
     s.block(SHED, 2, 6.5, up + 0.6, up + 3.4, -3, 3); s.block(PAINT, 3, 5, 14.6, 15.1, -5.6, 5.6);
     for (const x of [-half, 0, half]) s.block(LAMP, x - 0.5, x + 0.5, up - 0.4, up, wide + 0.4, wide + 0.9);
-    return s.geometry();
+    return s.geometry({ below: 2.35, x: 0, z: 0 });
   }
   const { gauge, wide, boom, tip, reach, edge } = CRANE, w = wide / 2 - 1, far = reach + edge;
   for (const z of [-w, w]) {
@@ -79,7 +81,7 @@ export function craneShape(kind: number) {
     for (const z of [-2.6, 2.6]) s.beam(DARK, [x, boom, z], [x, 31, z], 0.16);
     s.block(PAINT, x - 1.2, x + 1.2, 30.4, 31, -6.1, 6.1);
   }
-  return s.geometry();
+  return s.geometry({ below: 2.35, x: -gauge / 2, z: 0 });
 }
 
 /** A tall light with a ring of lamps, 32 m high. */
@@ -118,11 +120,13 @@ export function shipShape(size: number) {
 }
 
 const vertex = /* glsl */ `
-  attribute float aPart; attribute vec4 aOwn;
+  attribute float aPart; attribute vec4 aOwn; attribute float aFoot; attribute vec4 aFeet;
   varying vec3 vPos; varying vec3 vN; varying vec3 vAt; varying vec3 vSide; flat varying float vPart; flat varying vec2 vOwn; varying float vDist;
   void main() {
     // Stacks share one box, which is as high as its containers. aOwn: seed, paint, height, and where its bay is in the block.
     vec3 p = position; p.y *= aOwn.z;
+    // A quay slopes to the water on our map, so every foot reaches down to its own ground.
+    if (aFoot > -0.5) p.y -= aFeet[int(aFoot + 0.5)];
     vec4 at = instanceMatrix * vec4(p, 1.0);
     vPos = at.xyz; vN = mat3(instanceMatrix) * normal; vSide = normal; vAt = p + vec3(aOwn.w, 0.0, 0.0); vPart = aPart; vOwn = aOwn.xy;
     vec4 mv = modelViewMatrix * at; vDist = -mv.z; gl_Position = projectionMatrix * mv;
@@ -252,13 +256,14 @@ export function portFooting(solids: Solid[]) {
 export function buildPorts(file: YardFile, ground: Ground, skin: Skin) {
   const group = new THREE.Group(), disposable: { dispose(): void }[] = [], solids: Solid[] = [], seat = new THREE.Object3D();
   const paintOf = (deck: number) => { const m = new THREE.ShaderMaterial({ defines: skin.defines, uniforms: { ...skin.uniforms, uShip: { value: deck } }, vertexShader: vertex, fragmentShader: fragment, side: THREE.DoubleSide }); disposable.push(m); return m; };
-  type Lot = { at: [x: number, y: number, z: number, turn: number]; own: [number, number, number, number] };
+  type Lot = { at: [x: number, y: number, z: number, turn: number]; own: [number, number, number, number]; feet?: number[] };
   const lots = new Map<string, Lot[]>(), add = (what: string, lot: Lot) => { const k = `${what},${Math.floor(lot.at[0] / SQUARE)},${Math.floor(lot.at[2] / SQUARE)}`, l = lots.get(k); if (l) l.push(lot); else lots.set(k, [lot]); };
   const facing = (turn: number) => { const a = (turn * Math.PI) / 1800; return { a, ux: Math.cos(a), uz: -Math.sin(a) }; };
   for (const [e, n, turn, kind, paint] of file.cranes) {
-    const x = e / 10, z = -n / 10, { a, ux, uz } = facing(turn), y = Math.max(...(kind === YARD ? [0] : [0, 15, CRANE.gauge]).map((d) => ground(x - ux * d, z - uz * d)));
-    add(`crane${kind}`, { at: [x, y, z, a], own: [paint / 100, paint / 100, 1, 0] });
-    const [xs, w, r] = kind === YARD ? [[-12.4, 12.4], 4.2, 0.8] : [[0, -CRANE.gauge], CRANE.wide / 2 - 1, 1.2];
+    const x = e / 10, z = -n / 10, { a, ux, uz } = facing(turn), [xs, w, r, foot] = kind === YARD ? [[12.4, -12.4], 4.2, 0.8, 1.6] : [[0, -CRANE.gauge], CRANE.wide / 2 - 1, 1.2, 3.4];
+    // It stands level on the highest ground under it.
+    const under = xs.flatMap((d) => [-w, w].map((s) => [-foot, 0, foot].map((f) => ground(x + ux * d - uz * (s + f), z + uz * d + ux * (s + f))))), y = Math.max(ground(x, z), ground(x - ux * 15, z - uz * 15), ...under.map((l) => l[1]));
+    add(`crane${kind}`, { at: [x, y, z, a], own: [paint / 100, paint / 100, 1, 0], feet: under.map((l) => Math.max(0, y - Math.min(...l))) });
     for (const d of xs) for (const s of [-w, w]) solids.push({ x: x + ux * d - uz * s, z: z + uz * d + ux * s, ux, uz, long: r, wide: r, top: y + (kind === YARD ? 20 : CRANE.boom) });
   }
   const half = (ROWS * BOX.wide) / 4;
@@ -268,7 +273,7 @@ export function buildPorts(file: YardFile, ground: Ground, skin: Skin) {
       const high = stackOf(0.55 * seedOf(seed, b, s + 2) + 0.45 * seedOf(seed, Math.floor(b / 4), 9));
       if (!high) continue;
       const x = e / 10 + ux * b * BOX.long - uz * s * half, z = -n / 10 + uz * b * BOX.long + ux * s * half, y = ground(x, z);
-      add("stack", { at: [x, y, z, a], own: [((seed + s * 77) % 997) / 997, 0, high * BOX.high, b * BOX.long] });
+      add("stack", { at: [x, y, z, a], own: [((seed + s * 77) % 997) / 997, 0, high * BOX.high, b * BOX.long], feet: [0.5, -0.5].flatMap((d) => [-half, half].map((w) => Math.max(0, y - ground(x + ux * BOX.long * d - uz * w, z + uz * BOX.long * d + ux * w)))) });
       solids.push({ x, z, ux, uz, long: BOX.long / 2, wide: half, top: y + high * BOX.high });
     }
   }
@@ -281,7 +286,7 @@ export function buildPorts(file: YardFile, ground: Ground, skin: Skin) {
   }
   for (const [e, n] of file.masts) { const x = e / 10, z = -n / 10, y = ground(x, z); add("mast", { at: [x, y, z, 0], own: [0, 0.6, 1, 0] }); solids.push({ x, z, ux: 1, uz: 0, long: 0.5, wide: 0.5, top: y + 32 }); }
   const box = new Shape(); box.block(BOXES, 0, BOX.long, 0, 1, 0, half * 2);
-  const boxShape = box.geometry(), shapes = new Map<string, [THREE.BufferGeometry, THREE.Material]>(), steel = paintOf(0);
+  const boxShape = box.geometry({ below: 0.01, x: BOX.long / 2, z: half }), shapes = new Map<string, [THREE.BufferGeometry, THREE.Material]>(), steel = paintOf(0);
   const pools = new THREE.CircleGeometry(POOL, 28).rotateX(-Math.PI / 2), glow = new THREE.ShaderMaterial({ defines: skin.defines, uniforms: skin.uniforms, vertexShader: poolVertex, fragmentShader: poolFragment, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
   disposable.push(pools, glow);
   disposable.push(boxShape);
@@ -289,15 +294,15 @@ export function buildPorts(file: YardFile, ground: Ground, skin: Skin) {
     const what = key.split(",")[0];
     let made = shapes.get(what);
     if (!made) { made = what === "stack" ? [boxShape, steel] : what.startsWith("ship") ? [shipShape(Number(what.slice(4))), paintOf(SHIPS[Number(what.slice(4))].deck + 0.4)] : what === "mast" ? [mastShape(), steel] : [craneShape(Number(what.slice(5))), steel]; shapes.set(what, made); disposable.push(made[0]); }
-    const g = sameShape(made[0]).setAttribute("aOwn", new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap((l) => l.own)), 4)), mesh = new THREE.InstancedMesh(g, made[1], list.length);
+    const g = sameShape(made[0]).setAttribute("aOwn", new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap((l) => l.own)), 4)).setAttribute("aFeet", new THREE.InstancedBufferAttribute(new Float32Array(list.flatMap((l) => l.feet ?? [0, 0, 0, 0])), 4)), mesh = new THREE.InstancedMesh(g, made[1], list.length);
     list.forEach(({ at: [x, y, z, a] }, i) => {
       seat.position.set(x, y, z); seat.rotation.set(0, a, 0);
       // A stack is placed by its middle, and its box starts at a corner.
       if (what === "stack") { const c = Math.cos(a), s = -Math.sin(a); seat.position.set(x - (c * BOX.long) / 2 + s * half, y, z - (s * BOX.long) / 2 - c * half); }
       seat.updateMatrix(); mesh.setMatrixAt(i, seat.matrix);
     });
-    // The height of a stack is in the shader, so its bounds need room.
-    mesh.computeBoundingSphere(); if (what === "stack" && mesh.boundingSphere) mesh.boundingSphere.radius += 16;
+    // The height of a stack and how far feet reach down are in the shader, so the bounds need room.
+    mesh.computeBoundingSphere(); if (mesh.boundingSphere) mesh.boundingSphere.radius += (what === "stack" ? 16 : 0) + list.reduce((m, l) => Math.max(m, ...(l.feet ?? [])), 0);
     mesh.renderOrder = 11; disposable.push(g, mesh); group.add(mesh);
     if (what === "mast") { const pool = new THREE.InstancedMesh(pools, glow, list.length); list.forEach(({ at: [x, y, z] }, i) => { seat.position.set(x, y + 0.7, z); seat.rotation.set(0, 0, 0); seat.updateMatrix(); pool.setMatrixAt(i, seat.matrix); }); pool.computeBoundingSphere(); pool.renderOrder = 10; disposable.push(pool); group.add(pool); }
   }

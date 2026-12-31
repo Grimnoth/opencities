@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import * as THREE from "three";
 import { checkPorts } from "../src/check.mjs";
 import { isTerminal, portsFrom } from "../src/builder/ports.mjs";
 import { yardsOf } from "../src/builder/yards.mjs";
@@ -106,5 +107,28 @@ test("the legs of a crane, light masts and ships are walls too", () => {
     world.push(p, 0.35, 1.8);
     for (let k = 0; k < 150; k++) { p.x -= Math.cos(a) * 0.4; p.z -= Math.sin(a) * 0.4; world.push(p, 0.35, 1.8); p.y = world.floor(p.x, p.y, p.z); assert.equal(p.y, 0); }
   }
+  made.dispose();
+});
+test("every foot of a crane and every corner of a stack reaches its own ground on a sloping quay", () => {
+  const file = lay([yard, ...cranes]), slope = (x, z) => 6 - z * 0.08 + x * 0.004, made = buildPorts(file, slope, { defines: {}, uniforms: {} }), m = new THREE.Matrix4(), v = new THREE.Vector3();
+  let feet = 0, long = 0;
+  for (const mesh of made.group.children) {
+    const { aFoot, aFeet, aOwn, position } = mesh.geometry.attributes;
+    if (!aFoot) continue;
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, m);
+      const low = [Infinity, Infinity, Infinity, Infinity], spots = [[], [], [], []];
+      for (let k = 0; k < position.count; k++) if (aFoot.getX(k) >= 0) {
+        const f = aFoot.getX(k), down = aFeet.array[i * 4 + f];
+        v.fromBufferAttribute(position, k); v.y = v.y * aOwn.getZ(i) - down; v.applyMatrix4(m);
+        low[f] = Math.min(low[f], v.y); spots[f].push([v.x, v.z]); long = Math.max(long, down);
+      }
+      low.forEach((y, f) => { if (y === Infinity) return; feet++; const x = spots[f].reduce((n, p) => n + p[0], 0) / spots[f].length, z = spots[f].reduce((n, p) => n + p[1], 0) / spots[f].length; assert.ok(y <= slope(x, z) + 0.01 && y > slope(x, z) - 0.7, `${y} over ${slope(x, z)}`); });
+    }
+  }
+  assert.ok(feet > 100 && long > 2);
+  // Ships and light masts have no feet.
+  assert.equal(shipShape(0).attributes.aFoot.array.some((f) => f >= 0), false);
+  for (const kind of [DOWN, UP, YARD]) assert.deepEqual([...new Set(craneShape(kind).attributes.aFoot.array)].sort((a, b) => a - b), [-1, 0, 1, 2, 3]);
   made.dispose();
 });
