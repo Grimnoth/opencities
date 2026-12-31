@@ -1,0 +1,11 @@
+{
+  "about": "Ochre, salmon, cream and faded red fronts along the river and in the old town, beside churches and lanes of pale gray-gold limestone. Brown clay tiles on the old roofs, and blocks of flats in cream and brick with red-brown terraces in the newer quarters.",
+  "walls": ["#e6d3b0", "#dfb98c", "#e8dcc6", "#d9a583", "#cf9a6e", "#ebe3d3", "#c98d74", "#b5846a", "#d8c9ae"],
+  "roofs": ["#b18470", "#a87a66", "#bfae9a", "#b5aca0", "#c9beae"],
+  "ground": "#b3aa98",
+  "road": "#66666a",
+  "green": "#5f7a48",
+  "tiles": ["#a8694a", "#9f6248", "#b27a5a", "#946045"],
+  "wild": "#6f7d4c",
+  "glass": 0.2
+}

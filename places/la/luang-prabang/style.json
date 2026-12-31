@@ -1,0 +1,10 @@
+{
+  "about": "White plaster and dark timber with terracotta and dark brown tile roofs, among dense green trees on warm, light ground.",
+  "walls": ["#f0ebdf", "#e6dcc4", "#8a6a4c", "#d8c7a4", "#f4f1ea", "#b59b79"],
+  "roofs": ["#a5a39c", "#8d8b85", "#b9b3a6"],
+  "ground": "#b8a784",
+  "road": "#68686a",
+  "green": "#567a40",
+  "tiles": ["#8e4a33", "#6e4132", "#a35d3c", "#5e5750"],
+  "glass": 0.15
+}

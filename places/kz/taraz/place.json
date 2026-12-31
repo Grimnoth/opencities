@@ -1,0 +1,126 @@
+{
+  "id": "kz/taraz",
+  "name": "Taraz",
+  "region": "Jambyl Region",
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "塔拉兹",
+      "region": "江布尔州"
+    },
+    "fr": {
+      "name": "Taraz",
+      "region": "Oblys de Djamboul"
+    },
+    "ja": {
+      "name": "タラズ",
+      "region": "ジャンブール州"
+    },
+    "de": {
+      "name": "Taras",
+      "region": "Gebiet Schambyl"
+    },
+    "ru": {
+      "name": "Тараз",
+      "region": "Жамбылская область"
+    },
+    "fi": {
+      "name": "Taraz",
+      "region": "Jambılin alue"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.898,
+    71.38
+  ],
+  "reach": 5000,
+  "population": 380200,
+  "populationSource": "https://www.openstreetmap.org/relation/3388835",
+  "qualifies": "Taraz has about 380,200 people.",
+  "osm": "relation/3388835",
+  "wikidata": "Q486545",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/3388835",
+    "checked": "2026-12-31"
+  },
+  "style": "taraz",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 45253,
+    "drawn": 26000,
+    "recorded": 3,
+    "floors": 1677,
+    "guessed": 24320,
+    "sections": 22,
+    "bridges": 16,
+    "trees": 9957,
+    "mappedTrees": 14,
+    "joined": 19253,
+    "blocks": 17762
+  },
+  "relief": 73,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w230562372",
+      "name": "Karakhan Mausoleum"
+    },
+    {
+      "id": "w211869629",
+      "name": "Tekturmas Mausoleum"
+    },
+    {
+      "id": "w204515268",
+      "name": "Hibatulla at-Tarazi Mosque"
+    },
+    {
+      "id": "w211869638",
+      "name": "Assumption Cathedral",
+      "wikidata": "Q116245718",
+      "names": {
+        "ru": "Собор Успения Божией Матери"
+      }
+    },
+    {
+      "id": "w230562371",
+      "name": "Dauitbek Mausoleum"
+    }
+  ],
+  "view": {
+    "at": [
+      42.8981,
+      71.3853
+    ],
+    "facing": 345,
+    "distance": 150,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      42.8984,
+      71.3849
+    ],
+    "facing": 15,
+    "rise": 0.08
+  }
+}

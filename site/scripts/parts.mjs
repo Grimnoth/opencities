@@ -1,3 +1,6 @@
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 /** Where each building with facts stands, as [lat, lon], from the corners in `scene.json`. A 3D model stands in for its building, which is then in no other list. */
 export function spotsOf(scene, [lat, lon], facts) {
   const spots = {}, wide = 111320 * Math.cos((lat * Math.PI) / 180), round = (n) => Math.round(n * 1e5) / 1e5;
@@ -30,4 +33,15 @@ export const factsText = (facts) => `{\n${Object.entries(facts).map(([id, f]) =>
 export function wholeSquare({ center: [lat, lon], reach }) {
   const up = (reach - 60) / 111320, over = up / Math.cos((lat * Math.PI) / 180), round = (n) => Math.round(n * 1e6) / 1e6;
   return [[1, -1], [1, 1], [-1, 1], [-1, -1]].map(([a, b]) => [round(lat + a * up), round(lon + b * over)]);
+}
+
+/** When a place's Christmas lights are on, and around which spots, from its `christmas.json`. */
+export function merryOf(folder) {
+  const f = join(folder, "christmas.json");
+  if (!existsSync(f)) return undefined;
+  const { from, to, center, trees = [], strings = [] } = JSON.parse(readFileSync(f, "utf8"));
+  // Strings that hang close together count as one spot.
+  const hung = new Map(strings.map(({ line: [[lat, lon]] }) => [`${lat.toFixed(3)},${lon.toFixed(3)}`, [lat, lon, 60]]));
+  const spots = [...(center ? [[...center.at, center.within]] : []), ...trees.map((t) => [...t.at, 60]), ...hung.values()];
+  return { from, to, ...(spots.length && { spots }) };
 }

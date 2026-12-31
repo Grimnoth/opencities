@@ -1,0 +1,186 @@
+{
+  "id": "ar/buenos-aires",
+  "name": "Buenos Aires",
+  "region": "Autonomous City of Buenos Aires",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "布宜诺斯艾利斯",
+      "region": "布宜诺斯艾利斯自治市"
+    },
+    "es": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "fr": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "ja": {
+      "name": "ブエノスアイレス",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "de": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "pt": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "it": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "ko": {
+      "name": "부에노스아이레스",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "hi": {
+      "name": "ब्यूनस आयर्स",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "pl": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "ru": {
+      "name": "Буэнос-Айрес",
+      "region": "Буэнос-Айрес"
+    },
+    "he": {
+      "name": "בואנוס איירס",
+      "region": "בואנוס אירס"
+    },
+    "fi": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "ar": {
+      "name": "بوينس آيرس",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "id": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "tr": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "vi": {
+      "name": "Buenos Aires",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "ne": {
+      "name": "बुएनोस आइरेस",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    },
+    "th": {
+      "name": "บัวโนสไอเรส",
+      "region": "Ciudad Autónoma de Buenos Aires"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -34.615,
+    -58.433
+  ],
+  "reach": 9500,
+  "population": 2891082,
+  "populationSource": "https://www.openstreetmap.org/relation/1224652",
+  "qualifies": "Buenos Aires has about 2,891,082 people.",
+  "osm": "relation/1224652",
+  "wikidata": "Q1486",
+  "style": "buenos-aires",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "photoSpots": {
+    "near": [
+      -34.607,
+      -58.376
+    ]
+  },
+  "most": 34000,
+  "counts": {
+    "mapped": 49785,
+    "drawn": 34000,
+    "recorded": 25777,
+    "floors": 1810,
+    "guessed": 6413,
+    "sections": 8445,
+    "bridges": 2024,
+    "trees": 89369,
+    "mappedTrees": 11814,
+    "joined": 617961,
+    "blocks": 67016,
+    "surveyed": 406340
+  },
+  "relief": 30,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -34.6037,
+      -58.3816
+    ],
+    "facing": 5,
+    "distance": 620,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      -34.60455,
+      -58.3816
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {"id":"w1332861812","name":"Obelisco","wikidata":"Q831389","names":{"zh":"布宜诺斯艾利斯方尖碑","es":"Obelisco de Buenos Aires","fr":"Obélisque de Buenos Aires","ja":"ブエノスアイレスのオベリスク","de":"Obelisk von Buenos Aires","pt":"Obelisco de Buenos Aires","it":"Obelisco di Buenos Aires","pl":"El Obelisco","ru":"Обелиск в Буэнос-Айресе","he":"האובליסק של בואנוס איירס","ar":"مسلة بوينس آيرس","tr":"Buenos Aires Dikilitaşı"}},
+    {"id":"w23633911","name":"Teatro Colón","wikidata":"Q827401","names":{"zh":"哥伦布剧院","es":"Teatro Colón","fr":"Théâtre Colón","ja":"テアトロ・コロン","de":"Teatro Colón","pt":"Teatro Colón","it":"Teatro Colón","ko":"테아트로 콜론","pl":"Teatro Colón","ru":"Театр Колон","he":"תיאטרו קולון","fi":"Teatro Colón","ar":"مسرح كولون","tr":"Teatro Colón","vi":"Teatro Colón"}},
+    {"id":"r2337969","name":"Casa Rosada","wikidata":"Q478926","names":{"zh":"玫瑰宫","es":"Casa Rosada","fr":"Maison rose","ja":"カサ・ロサダ","de":"Casa Rosada","pt":"Casa Rosada","it":"Casa Rosada","ko":"카사 로사다","pl":"Casa Rosada","ru":"Каса Росада","he":"קאסה רוסאדה","fi":"Casa Rosada","ar":"البيت الوردي","id":"Casa Rosada","tr":"Casa Rosada"}},
+    {"id":"w307155462","name":"Puente de la Mujer","wikidata":"Q2336867","names":{"zh":"女人桥","es":"Puente de la Mujer","fr":"Puente de la Mujer","de":"Puente de la Mujer","pt":"Puente de la Mujer","it":"Puente de la Mujer","pl":"Puente de la Mujer","ru":"Мост Женщины","he":"פואנטה דה לה מוחר","ar":"جسر النساء","id":"Puente de la Mujer","tr":"Puente de la Mujer"}},
+    {"id":"w1386044833","name":"Palacio Barolo","wikidata":"Q571763","names":{"zh":"巴罗洛宫","es":"Palacio Barolo","fr":"Palacio Barolo","ja":"バローロ宮殿","de":"Palacio Barolo","pt":"Palacio Barolo","it":"Palazzo Barolo","ru":"Паласио Бароло","he":"ארמון ברולו","ar":"بالاسيو بارولو","tr":"Palacio Barolo"}}
+  ],
+  "private": ["w512689968", "w466453085"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Gobierno de la Ciudad de Buenos Aires, Tejido Urbano (2021), edited by OpenCities",
+      "license": "CC BY 2.5 AR",
+      "url": "https://data.buenosaires.gob.ar/dataset/tejido-urbano",
+      "used": "Heights of buildings that the map has no height for, most from their floors at 3.05 m each, the tiers of tall ones, and houses that the map doesn't have"
+    },
+    {
+      "name": "Gobierno de la Ciudad de Buenos Aires, Arbolado público lineal (2017-2018) and Arbolado en espacios verdes, edited by OpenCities",
+      "license": "CC BY 2.5 AR",
+      "url": "https://data.buenosaires.gob.ar/dataset/arbolado-publico-lineal",
+      "used": "Positions, heights and species of trees along streets and in parks"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities",
+      "used": "Shape of Puente de la Mujer"
+    }
+  ]
+}

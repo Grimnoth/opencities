@@ -1,0 +1,212 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w707140354",
+    "w707143753"
+  ],
+  "shops": [
+    {
+      "id": "n2860114320",
+      "name": "Jyoti Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.21848,
+        86.79175
+      ],
+      "hours": "10:00-16:00"
+    },
+    {
+      "id": "n2860114322",
+      "name": "krishi Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.21931,
+        86.79112
+      ]
+    },
+    {
+      "id": "n2865875438",
+      "name": "Bank of Kathmandu",
+      "kind": "bank",
+      "at": [
+        27.21627,
+        86.7928
+      ]
+    },
+    {
+      "id": "n2865875439",
+      "name": "Century Bank",
+      "kind": "bank",
+      "at": [
+        27.21305,
+        86.79227
+      ]
+    },
+    {
+      "id": "n2865875450",
+      "name": "Rastiye Badijya Bank",
+      "kind": "bank",
+      "at": [
+        27.21193,
+        86.79315
+      ]
+    },
+    {
+      "id": "n2865875451",
+      "name": "Salpa Bikash Bank",
+      "kind": "bank",
+      "at": [
+        27.21307,
+        86.79227
+      ]
+    },
+    {
+      "id": "n7674144384",
+      "name": "Prakash Mobile Center",
+      "kind": "mobile_phone",
+      "at": [
+        27.21534,
+        86.79229
+      ]
+    },
+    {
+      "id": "n9801286417",
+      "name": "CYC, Diktel Branch",
+      "kind": "bank",
+      "at": [
+        27.22156,
+        86.78995
+      ]
+    },
+    {
+      "id": "n9801286418",
+      "name": "MahuliMF, Diktel Branch",
+      "kind": "bank",
+      "at": [
+        27.21944,
+        86.79153
+      ]
+    },
+    {
+      "id": "n9801286419",
+      "name": "ADBNL, Branch Office, Diktel",
+      "kind": "bank",
+      "at": [
+        27.21885,
+        86.79142
+      ]
+    },
+    {
+      "id": "n9801286420",
+      "name": "DIPROSC, Diktel-Khotang",
+      "kind": "bank",
+      "at": [
+        27.21846,
+        86.79182
+      ]
+    },
+    {
+      "id": "n9801286421",
+      "name": "Nirdhan, Diktel",
+      "kind": "bank",
+      "at": [
+        27.21832,
+        86.79191
+      ]
+    },
+    {
+      "id": "n9801286422",
+      "name": "NADEP, Diktel Branch",
+      "kind": "bank",
+      "at": [
+        27.21802,
+        86.79276
+      ]
+    },
+    {
+      "id": "n9801286423",
+      "name": "SamudayikMF, Diktel Branch",
+      "kind": "bank",
+      "at": [
+        27.2168,
+        86.79298
+      ]
+    },
+    {
+      "id": "n9801286424",
+      "name": "NBL, Diktel Branch",
+      "kind": "bank",
+      "at": [
+        27.21646,
+        86.79282
+      ]
+    },
+    {
+      "id": "n9801286425",
+      "name": "BOK, Diktel Branch",
+      "kind": "bank",
+      "at": [
+        27.21634,
+        86.79282
+      ]
+    },
+    {
+      "id": "n9801286426",
+      "name": "Chhimek, Diktel Branch Office",
+      "kind": "bank",
+      "at": [
+        27.21508,
+        86.79249
+      ]
+    },
+    {
+      "id": "n9801286427",
+      "name": "Salapa, Head office Diktel",
+      "kind": "bank",
+      "at": [
+        27.21301,
+        86.79232
+      ]
+    },
+    {
+      "id": "n9801286428",
+      "name": "RBB, Diktel",
+      "kind": "bank",
+      "at": [
+        27.21188,
+        86.79288
+      ]
+    },
+    {
+      "id": "n9801286429",
+      "name": "NERUDE, Diktel",
+      "kind": "bank",
+      "at": [
+        27.21105,
+        86.79313
+      ]
+    },
+    {
+      "id": "n9801286430",
+      "name": "NICMF, Diktel",
+      "kind": "bank",
+      "at": [
+        27.2101,
+        86.79361
+      ]
+    },
+    {
+      "id": "n9801286431",
+      "name": "ForwardMF, Diktel",
+      "kind": "bank",
+      "at": [
+        27.20908,
+        86.79368
+      ]
+    }
+  ]
+}
