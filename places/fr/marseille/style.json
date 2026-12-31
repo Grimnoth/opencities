@@ -1,0 +1,12 @@
+{
+  "about": "Pale limestone and plaster in cream, ocher, sand and faded pink, with white concrete from after the war, under low roofs of clay canal tile, between bare white limestone hills. Typical and not measured.",
+  "walls": ["#dfd2b6", "#d8bd8f", "#e6dfd0", "#d3aa86", "#cdc6b8", "#dcc1a8"],
+  "roofs": ["#aaa598", "#918d84", "#c4c0b3"],
+  "ground": "#b0a792",
+  "road": "#676768",
+  "green": "#697c4a",
+  "tiles": ["#b27d5f", "#a5694d", "#bd8d6e", "#a08672"],
+  "wild": "#77805a",
+  "rock": "#cbc5b6",
+  "glass": 0.3
+}

@@ -1,0 +1,15 @@
+{
+"w312966039":{"name":"Phaplu Terminal"},
+"w312966050":{"name":"Phaplu Hospital","use":"hospital"},
+"w314882351":{"name":"Shangri La Guest House","use":"guest_house"},
+"w342139484":{"name":"Land Revenue Office, Solukhumbu"},
+"w342868665":{"name":"Monastry Chiwang"},
+"w344431576":{"name":"Dorpu Primary School","use":"school"},
+"w344431578":{"name":"Dorpu Primary School","use":"school"},
+"w349910855":{"name":"Dorpu Primary School","use":"school"},
+"w349911198":{"name":"Dorpu Primary School","use":"school"},
+"w828385179":{"name":"Upper Solu Hydro Electric COmpany limited,Site office","use":"company"},
+"w907661028":{"name":"Solu Dhudhakunda Municipal Office","use":"government","website":"https://www.solududhkundamun.gov.np/"},
+"w961218227":{"name":"Pragatisil Trout Farm loadging and Fooding","use":"restaurant"},
+"w1251985628":{"name":"Pikey","use":"cafe"}
+}

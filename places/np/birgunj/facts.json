@@ -1,0 +1,116 @@
+{
+  "w222653103": {
+    "name": "Sundar Furniture Industries Pvt. Ltd.",
+    "use": "industrial"
+  },
+  "w242269085": {
+    "name": "Hari-Khetan Multiple Campus",
+    "height": 7.4,
+    "use": "college"
+  },
+  "w242336152": {
+    "name": "Satya Movie theater",
+    "use": "theatre"
+  },
+  "w345738932": {
+    "name": "Hiranya Arcade",
+    "use": "commercial"
+  },
+  "w345741311": {
+    "name": "Hotel Makalu",
+    "use": "hotel"
+  },
+  "w358318252": {
+    "name": "Shiv Parbati Mandir, Nautan",
+    "use": "place_of_worship"
+  },
+  "w440168950": {
+    "name": "Radhe mai temple",
+    "use": "place_of_worship"
+  },
+  "w442009379": {
+    "name": "Annapurna Hotel",
+    "use": "hotel"
+  },
+  "w577761367": {
+    "name": "Prasauni Municipal Office",
+    "use": "government",
+    "website": "https://www.prasaunimun.gov.np/"
+  },
+  "w588510066": {
+    "name": "Shashi Steel Furniture"
+  },
+  "w588817942": {
+    "name": "Birta Mai Temple",
+    "use": "place_of_worship"
+  },
+  "w589009339": {
+    "name": "Survey Office Parsa",
+    "use": "government"
+  },
+  "w591844210": {
+    "name": "Bishrampur Municipal Office",
+    "use": "government",
+    "website": "https://www.bishrampurmun.gov.np/"
+  },
+  "w697506524": {
+    "name": "Birgunj Metropolitian City",
+    "use": "government",
+    "website": "https://www.birgunjmun.gov.np/"
+  },
+  "w778693367": {
+    "name": "Narayani Stadium",
+    "use": "stadium"
+  },
+  "w787387280": {
+    "name": "National Medical College"
+  },
+  "w840491365": {
+    "name": "NMC Auditorium"
+  },
+  "w841612812": {
+    "name": "SP Office"
+  },
+  "w841612820": {
+    "name": "Durga Temple",
+    "use": "place_of_worship"
+  },
+  "w845015728": {
+    "name": "Designer Sanyam Singhi"
+  },
+  "w846001520": {
+    "name": "Graphity Digital Media Pvt. Ltd.",
+    "use": "commercial"
+  },
+  "w848260345": {
+    "name": "punam auto parts and reparing center"
+  },
+  "w848421502": {
+    "name": "Malt and malt restaurant bar",
+    "use": "apartments"
+  },
+  "w848445487": {
+    "name": "Shyama Pharmacy"
+  },
+  "w848824477": {
+    "name": "Narayani Central Hospital",
+    "use": "hospital"
+  },
+  "w850026708": {
+    "name": "Birgunj Aankha Tatha Daant Aspatal Pvt. Ltd",
+    "use": "dentist"
+  },
+  "w954013034": {
+    "name": "Marigold Secondary School",
+    "height": 34.6,
+    "use": "school"
+  },
+  "w966488399": {
+    "name": "Brahmah Baba ( ब्रहम्म बाबा )",
+    "use": "place_of_worship"
+  },
+  "w1340072953": {
+    "name": "Terai Polyclinic",
+    "use": "clinic"
+  }
+}

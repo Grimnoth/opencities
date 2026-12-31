@@ -1,0 +1,111 @@
+{
+  "id": "np/sandhikharka",
+  "name": "Sandhikharka",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "サンディカルカ",
+      "region": "ルンビニ州"
+    },
+    "hi": {
+      "name": "सन्धिखर्क",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ru": {
+      "name": "Сандихарка",
+      "region": "Лумбини-Прадеш"
+    },
+    "ne": {
+      "name": "सन्धिखर्क",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.9757,
+    83.12711
+  ],
+  "reach": 4000,
+  "population": 13825,
+  "populationSource": "https://www.wikidata.org/wiki/Q3091584",
+  "qualifies": "Sandhikharka has about 13,825 people.",
+  "osm": "node/3385949681",
+  "wikidata": "Q3091584",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7935,
+    "drawn": 7935,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 7934,
+    "sections": 0,
+    "bridges": 7,
+    "trees": 37075,
+    "mappedTrees": 1
+  },
+  "relief": 467,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w758151245",
+    "w1276728596",
+    "w1277357323"
+  ],
+  "view": {
+    "at": [
+      27.96976,
+      83.12554
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.96956,
+      83.12554
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w913457515",
+      "name": "Sandhikharka Municipal Office"
+    },
+    {
+      "id": "w776706622",
+      "name": "District Administrative Office"
+    },
+    {
+      "id": "w776706620",
+      "name": "Rastriya Banijya Bank"
+    },
+    {
+      "id": "w784172772",
+      "name": "Chhaya Polyclinic"
+    },
+    {
+      "id": "w1276725348",
+      "name": "Samata School"
+    }
+  ]
+}

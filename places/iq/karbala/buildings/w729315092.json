@@ -1,0 +1,51 @@
+{
+  "id": "w729315092",
+  "name": "University of Warith Al-Anbiyaa",
+  "by": "dark13b",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/729315092"
+  ],
+  "notes": "Simple volume following the OpenStreetMap outline (18 m main block, height estimated, replacing the 60 m OSM tag). Kept to plain sections with one wall color because Iraq has no freedom of panorama for modern architecture.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.676437,
+          44.073465
+        ],
+        [
+          32.676059,
+          44.073326
+        ],
+        [
+          32.676023,
+          44.073454
+        ],
+        [
+          32.676122,
+          44.073491
+        ],
+        [
+          32.676086,
+          44.073635
+        ],
+        [
+          32.675987,
+          44.073598
+        ],
+        [
+          32.675938,
+          44.073795
+        ],
+        [
+          32.676315,
+          44.073934
+        ]
+      ],
+      "top": 18,
+      "wall": "#d9cbb8",
+      "roofColor": "#c9bba8",
+      "windows": "separate"
+    }
+  ]
+}

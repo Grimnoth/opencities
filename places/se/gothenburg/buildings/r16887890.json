@@ -1,0 +1,15 @@
+{
+  "id": "r16887890",
+  "name": "Gothenburg Museum of Art",
+  "by": "jgerell",
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/16887890",
+    "https://commons.wikimedia.org/wiki/File:Goteborg_Muzeum_Sztuki.jpg"
+  ],
+  "notes": "Kept to plain volumes in one wall color on purpose, because the architect may still be protected by copyright until the end of 2028. See LESSONS.md. The heights are estimated from the photos.",
+  "sections": [
+    {"outline":[[57.696159,11.980209],[57.69659,11.98126],[57.69673,11.981059],[57.696299,11.980008]],"top":21,"wall":"#c9a86c","windows":"none","roof":"flat","roofColor":"#9aa19f"},
+    {"outline":[[57.696402,11.980815],[57.696348,11.980899],[57.696366,11.98095],[57.6962,11.981185],[57.696361,11.98158],[57.69659,11.981261]],"top":11,"wall":"#c9a86c","windows":"none","roof":"flat","roofColor":"#9aa19f"},
+    {"outline":[[57.696277,11.979955],[57.696751,11.981113],[57.696844,11.98098],[57.696369,11.979822]],"top":4,"wall":"#c9a86c","windows":"none","roof":"flat","roofColor":"#9aa19f"}
+  ]
+}

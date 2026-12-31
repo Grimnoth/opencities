@@ -92,6 +92,7 @@
   "qualifies": "Flatbush has about 105,804 people.",
   "osm": "node/158875397",
   "wikidata": "Q840381",
+  "within": { "city": "New York", "wikidata": "Q60", "source": "https://en.wikipedia.org/wiki/Flatbush", "checked": "2026-12-30" },
   "style": "flatbush",
   "maintainers": [
     "hehbveh"
@@ -116,9 +117,11 @@
     "guessed": 91,
     "sections": 493,
     "bridges": 62,
-    "trees": 50294,
-    "mappedTrees": 62517,
-    "canopy": 10294
+    "trees": 50260,
+    "mappedTrees": 50260,
+    "canopy": 10294,
+    "joined": 58664,
+    "blocks": 23890
   },
   "relief": 28,
   "built": "2026-12-28",

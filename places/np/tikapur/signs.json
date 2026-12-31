@@ -1,0 +1,20 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Municipality Road"],
+["Tikapur Hospital Road"],
+["Dudejhari road"],
+["Tikapur Campus Road"],
+["Khakraula"]
+],
+"nodes":[
+4407736699,
+4721267925,
+9755020297,
+9860169301
+],
+"corners":[
+[28.533469,81.120612,0,0.7,1,89.7],
+[28.538929,81.121914,2,0.4,3,90.1],
+[28.533467,81.118438,4,16.6,1,92.1],
+[28.533465,81.118503,0,147.2,1,90.9]
+]}

@@ -1,0 +1,18 @@
+{
+  "id": "w23040893",
+  "name": "Frauenkirche",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 91.23,
+      "source": "https://www.frauenkirche-dresden.de/statistical-data",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.geodaten.sachsen.de/digitale-hoehenmodelle-3994.html",
+    "https://commons.wikimedia.org/wiki/File:Dresden._Frauenkirche_mit_Neumarkt_LOC_ppmsca.52545.jpg",
+    "https://commons.wikimedia.org/wiki/File:Frauenkirche_Dresden_Edit.jpg"
+  ],
+  "notes": "The church gives 91.23 m with the cross on its top. The model is described in models/frauenkirche.json."
+}

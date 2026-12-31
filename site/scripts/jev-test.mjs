@@ -1,5 +1,6 @@
 // A test, started by hand: can Jev, a model that only answers with chances, tell which pull requests need a deep review? docs/jev-test.md explains it.
-//   node site/scripts/jev-test.mjs FOLDER         the second round, in jev-round-two.mjs: asks Jev narrow questions, and writes answers.json and result.md to FOLDER
+//   node site/scripts/jev-test.mjs FOLDER         the third round, in jev-whole.mjs: asks the checklist about whole pull requests, and writes answers.json and result.md to FOLDER
+//   node site/scripts/jev-test.mjs --second FOLDER the second round, in jev-round-two.mjs: narrow questions about small pieces
 //   node site/scripts/jev-test.mjs --first FOLDER the first round: asks about every pull request below
 //   node site/scripts/jev-test.mjs --try          asks about one line of code, to see that the key and the model work
 //   node site/scripts/jev-test.mjs --show 1212    prints what Jev would get about one of them, without a key
@@ -183,6 +184,13 @@ async function roundTwo(folder) {
   const tree = await copy(folder, [...old, ...NEW_PAIRS.flatMap((p) => [p.fault, p.sound])].flatMap(([, sha, base]) => [sha, base]));
   try { const got = await second({ tree, key, old, pool, most: MOST }); save(folder, { model: MODEL, ...got }, secondPage(got)); } finally { await must("git", ["worktree", "remove", "--force", tree]); }
 }
+async function roundThree(folder) {
+  const { DRAWN, KNOWN, third, thirdPage } = await import("./jev-whole.mjs"), key = process.env.TYPESAFE_API_KEY;
+  if (!key) throw new Error("There is no TYPESAFE_API_KEY");
+  mkdirSync(folder, { recursive: true });
+  const tree = await copy(folder, [...DRAWN, ...KNOWN].flatMap(([, sha, base]) => [sha, base]));
+  try { const got = await third({ tree, key, pool, most: MOST }); save(folder, { model: MODEL, ...got }, thirdPage(got)); } finally { await must("git", ["worktree", "remove", "--force", tree]); }
+}
 async function main(folder, only) {
   const cases = PAIRS.flatMap((p) => [p.fault, p.sound]).filter(([n]) => !only || n === only), key = process.env.TYPESAFE_API_KEY;
   if (!cases.length) throw new Error("It isn't in the list");
@@ -210,7 +218,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const { chances, cost } = await ask({ about: "A change to a program.", change: "+const meters = halfMeters;" }, process.env.TYPESAFE_API_KEY);
     console.log(`${MODEL} answers. Different units: ${chances.units}, water: ${chances.spot}, $${cost}`);
   } else if (what === "--first" && number) await main(number);
-  // Not awaited: the second round imports this file, which has to finish loading first. An error still ends the run with a failure.
-  else if (what && !what.startsWith("--")) roundTwo(what);
+  // Not awaited: the other rounds import this file, which has to finish loading first. An error still ends the run with a failure.
+  else if (what === "--second" && number) roundTwo(number);
+  else if (what && !what.startsWith("--")) roundThree(what);
   else throw new Error("Give a folder for the answers, or --show and a number");
 }

@@ -23,51 +23,60 @@ test("a claim lapses after a week, and a pull request takes its place", () => {
   assert.match(list[1].full, /Norway/);
 });
 
+/** Stands in for GitHub's GraphQL. `files` holds the pages of names of each pull request, and `asked` collects which ones each question names. */
+const files = (pages, asked = []) => async (query) => {
+  const named = [...query.matchAll(/p(\d+): pullRequest\(number: \1\) \{ files\(first: 100, after: (null|"(\d+)")\)/g)];
+  asked.push(named.map((m) => `${m[1]}:${m[3] ?? 0}`));
+  return { repository: Object.fromEntries(named.map(([, number, , after]) => {
+    const page = Number(after ?? 0), all = pages[number] ?? [[]];
+    return [`p${number}`, { files: { nodes: all[page], pageInfo: { hasNextPage: page + 1 < all.length, endCursor: String(page + 1) } } }];
+  })) };
+};
+const adds = (id, changeType = "ADDED") => ({ path: `places/${id}/place.json`, changeType });
+
 test("a claim on the second page of open issues counts", async () => {
-  const first = Array.from({ length: 100 }, (_, i) => open(i + 1, null));
+  const first = Array.from({ length: 100 }, (_, i) => open(i + 1, null)), asked = [];
   const list = await readClaims(async (path) => {
     if (path === "issues?state=open&per_page=100&page=1") return first;
     assert.equal(path, "issues?state=open&per_page=100&page=2");
     return [open(101, form("Oslo, Norway"))];
-  }, now);
+  }, files({}, asked), now);
   assert.deepEqual(list.map((c) => [c.name, c.user]), [["Oslo", "user101"]]);
+  assert.deepEqual(asked, []);
 });
 
-test("a place added on the second page of a pull request's files counts", async () => {
-  const pull = open(3, null, { pull_request: {} });
-  const list = await readClaims(async (path) => {
-    if (path === "issues?state=open&per_page=100&page=1") return [pull];
-    if (path === `pulls/3/files?per_page=100&page=1&v=${pull.updated_at}`) return Array.from({ length: 100 }, (_, i) => ({ filename: `places/us/fort-myers/buildings/w${i}.json`, status: "added" }));
-    assert.equal(path, `pulls/3/files?per_page=100&page=2&v=${pull.updated_at}`);
-    return [{ filename: "places/us/fort-myers/place.json", status: "added" }];
-  }, now);
-  assert.deepEqual(list.map((c) => [c.name, c.user]), [["Fort Myers", "user3"]]);
+test("a place added on the second page of a pull request's files counts, and only that one is asked again", async () => {
+  const asked = [], buildings = Array.from({ length: 100 }, (_, i) => ({ path: `places/us/fort-myers/buildings/w${i}.json`, changeType: "ADDED" }));
+  const list = await readClaims(async () => [open(3, null, { pull_request: {} }), open(4, null, { pull_request: {} })], files({ 3: [buildings, [adds("us/fort-myers")]], 4: [[adds("no/oslo")]] }, asked), now);
+  assert.deepEqual(list.map((c) => [c.name, c.user]), [["Fort Myers", "user3"], ["Oslo", "user4"]]);
+  assert.deepEqual(asked, [["3:0", "4:0"], ["3:1"]]);
 });
 
-test("a short page ends the list of issues and the list of files", async () => {
-  const pull = open(3, null, { pull_request: {} }), calls = [];
-  await readClaims(async (path) => {
-    calls.push(path);
-    return path.startsWith("issues?") ? [pull] : [];
-  }, now);
-  assert.deepEqual(calls, ["issues?state=open&per_page=100&page=1", `pulls/3/files?per_page=100&page=1&v=${pull.updated_at}`]);
+test("changing a place that is already there isn't building it", async () => {
+  assert.deepEqual(await readClaims(async () => [open(3, null, { pull_request: {} })], files({ 3: [[adds("us/fort-myers", "MODIFIED")]] }), now), []);
+});
+
+test("many pull requests take one question for every 50", async () => {
+  const asked = [], pulls = Array.from({ length: 99 }, (_, i) => open(i + 1, null, { pull_request: {} }));
+  const list = await readClaims(async () => pulls, files({ 1: [[adds("no/oslo")]], 51: [[adds("us/fort-myers")]] }, asked), now);
+  assert.deepEqual(asked.map((a) => a.length), [50, 49]);
+  assert.deepEqual(list.map((c) => [c.name, c.user]), [["Oslo", "user1"], ["Fort Myers", "user51"]]);
+});
+
+test("when GitHub refuses a question the whole list fails, so the last good one stays", async () => {
+  await assert.rejects(readClaims(async () => [open(3, null, { pull_request: {} })], async () => { throw new Error("GitHub answered 403"); }, now), /403/);
 });
 
 test("a pull request shifted onto a second page is read once and never duplicated", async () => {
-  const pull = open(100, null, { pull_request: {} }), fileCalls = [];
+  const pull = open(100, null, { pull_request: {} }), asked = [];
   const first = [...Array.from({ length: 99 }, (_, i) => open(i + 1, null)), pull];
-  const list = await readClaims(async (path) => {
-    if (path === "issues?state=open&per_page=100&page=1") return first;
-    if (path === "issues?state=open&per_page=100&page=2") return [pull];
-    fileCalls.push(path);
-    return [{ filename: "places/us/fort-myers/place.json", status: "added" }];
-  }, now);
-  assert.deepEqual(fileCalls, [`pulls/100/files?per_page=100&page=1&v=${pull.updated_at}`]);
+  const list = await readClaims(async (path) => path.endsWith("page=1") ? first : [pull], files({ 100: [[adds("us/fort-myers")]] }, asked), now);
+  assert.deepEqual(asked, [["100:0"]]);
   assert.deepEqual(list.map((c) => [c.name, c.user]), [["Fort Myers", "user100"]]);
 });
 
-test("bot and missing-user pull requests skip file fetches, and an exact page of 100 stops on an empty next page", async () => {
-  const calls = [];
+test("the files of bots and missing users aren't read, and an exact page of 100 stops on an empty next page", async () => {
+  const calls = [], asked = [];
   const first = [
     open(1, null, { pull_request: {}, user: { login: "dependabot[bot]", type: "Bot" } }),
     open(2, null, { pull_request: {}, user: null }),
@@ -76,7 +85,8 @@ test("bot and missing-user pull requests skip file fetches, and an exact page of
   const list = await readClaims(async (path) => {
     calls.push(path);
     return path.endsWith("page=1") ? first : [];
-  }, now);
+  }, files({}, asked), now);
   assert.deepEqual(list, []);
+  assert.deepEqual(asked, []);
   assert.deepEqual(calls, ["issues?state=open&per_page=100&page=1", "issues?state=open&per_page=100&page=2"]);
 });

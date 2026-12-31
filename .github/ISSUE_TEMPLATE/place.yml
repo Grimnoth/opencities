@@ -1,9 +1,9 @@
 name: Suggest or claim a place
-description: A city or park to add, one you are building now, or a small place that needs approval
+description: A city or park to add, one you are building now, or something else that needs approval
 body:
   - type: input
     id: name
-    attributes: { label: "Place, with its state or province", description: "Such as Portland, Maine. Leave out the country" }
+    attributes: { label: "Place, with its state or province", description: "Such as Portland, Maine. For a part of a city, name the city, such as Flatbush, New York. Leave out the country" }
     validations: { required: true }
   - type: dropdown
     id: who
@@ -14,4 +14,4 @@ body:
     validations: { required: true }
   - type: textarea
     id: why
-    attributes: { label: Why does it belong on the map?, description: Only needed for a place with fewer than 5,000 people }
+    attributes: { label: Why does it belong on the map?, description: "Only needed when it is not a city, a town, a village or a major park" }

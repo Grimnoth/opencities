@@ -1,0 +1,276 @@
+{
+  "w256760132": {
+    "name": "Janaki Kanya secondary School",
+    "use": "school"
+  },
+  "w256762765": {
+    "name": "Traffic Police Station",
+    "use": "police"
+  },
+  "w256762781": {
+    "name": "Nepal Telecom",
+    "use": "telecommunication"
+  },
+  "w256949691": {
+    "name": "Nepal Bank Limited (FWU Branch)",
+    "use": "bank"
+  },
+  "w256949737": {
+    "name": "School of Education"
+  },
+  "w256949764": {
+    "name": "Central Library",
+    "use": "library"
+  },
+  "w256950171": {
+    "name": "BSC CSIT Office",
+    "height": 7.4
+  },
+  "w256950180": {
+    "name": "Girls' Hostel",
+    "use": "hostel"
+  },
+  "w256952116": {
+    "name": "Smriti Pratisthan pustakalaya bhawan"
+  },
+  "w256952122": {
+    "name": "Jilla Kabaddi sang"
+  },
+  "w257477158": {
+    "name": "Mahakali Irrigartion Management Office",
+    "height": 20
+  },
+  "w313958630": {
+    "name": "Rice, Oil seed and flour mill",
+    "use": "industrial"
+  },
+  "w316796683": {
+    "name": "Shree Diamond Public Academy",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w435500518": {
+    "name": "Rose Public School",
+    "height": 4,
+    "use": "school"
+  },
+  "w435582549": {
+    "name": "Shop"
+  },
+  "w492495634": {
+    "name": "Hunainath Temple",
+    "use": "temple"
+  },
+  "w502990231": {
+    "name": "Seti Mahakali Nurshing College",
+    "use": "college"
+  },
+  "w502990254": {
+    "name": "S.K. Institute of Technology",
+    "use": "college"
+  },
+  "w503685477": {
+    "name": "Bhanu goat farm",
+    "height": 4,
+    "use": "commercial"
+  },
+  "w503693465": {
+    "name": "The Horizan Cafe"
+  },
+  "w503693486": {
+    "name": "Ilam prasikshyan kendra"
+  },
+  "w503696022": {
+    "name": "canaan church"
+  },
+  "w503710329": {
+    "name": "District police office",
+    "use": "police"
+  },
+  "w503897008": {
+    "name": "तिवारी मेडिकल हल"
+  },
+  "w503898503": {
+    "name": "Mantra Hospital",
+    "use": "hospital"
+  },
+  "w503961428": {
+    "name": "Janjyoti Montessori"
+  },
+  "w503965655": {
+    "name": "Pariwar Niyojan Kendra (FPN)",
+    "use": "service"
+  },
+  "w503975872": {
+    "name": "Eye Hospital",
+    "use": "hospital"
+  },
+  "w504138403": {
+    "name": "Sunrise Public Higher Secondary School",
+    "use": "school"
+  },
+  "w504138420": {
+    "name": "Radiant Higher Secondary School",
+    "use": "school"
+  },
+  "w504138669": {
+    "name": "CSIT Lab"
+  },
+  "w504138670": {
+    "name": "CSIT Block"
+  },
+  "w504138674": {
+    "name": "Boys Hostel"
+  },
+  "w504411892": {
+    "name": "temple",
+    "use": "place_of_worship"
+  },
+  "w506728343": {
+    "name": "Hunainath Bal Vidyalaya",
+    "use": "school"
+  },
+  "w508950311": {
+    "name": "Sunrise Boarding School"
+  },
+  "w808001516": {
+    "name": "Old Age Home",
+    "use": "social_facility"
+  },
+  "w808001517": {
+    "name": "Old Age Home",
+    "use": "social_facility"
+  },
+  "w840970187": {
+    "name": "International Public School",
+    "use": "school"
+  },
+  "w840970564": {
+    "name": "Bhanu Party Palace",
+    "use": "events_venue"
+  },
+  "w848021830": {
+    "name": "Shree Amar Jyoti Secondary School",
+    "use": "school"
+  },
+  "w848035513": {
+    "name": "Pathak Dairy",
+    "use": "industrial"
+  },
+  "w848035520": {
+    "name": "Adarsh Vidya Niketan, Higher Secondary School"
+  },
+  "w848035522": {
+    "name": "school canteen"
+  },
+  "w852333883": {
+    "name": "Makalu Mart",
+    "use": "commercial"
+  },
+  "w852333884": {
+    "name": "Seti mahakali suppliers"
+  },
+  "w852338318": {
+    "name": "Boxing Parikshyad Kendra"
+  },
+  "w852338319": {
+    "name": "Mohit Driving Center"
+  },
+  "w865014683": {
+    "name": "Mill"
+  },
+  "w940891678": {
+    "name": "शिखर एकेडेमी विल्डिङ २",
+    "use": "school"
+  },
+  "w985783455": {
+    "name": "Soorai Cottage",
+    "use": "commercial"
+  },
+  "w1021361360": {
+    "name": "Farwest School Of Medicine",
+    "use": "college"
+  },
+  "w1021364109": {
+    "name": "International Public School",
+    "use": "school"
+  },
+  "w1021646083": {
+    "name": "Little Buddha Academy Secondary School",
+    "use": "school"
+  },
+  "w1023329117": {
+    "name": "Sunrise Kids Campus"
+  },
+  "w1044491116": {
+    "name": "SARC EDUCATION FOUNDATION",
+    "use": "school"
+  },
+  "w1044491840": {
+    "name": "Sauvagya Pharmacy",
+    "use": "pharmacy"
+  },
+  "w1044492469": {
+    "name": "Bal jagritee college",
+    "use": "college"
+  },
+  "w1044493448": {
+    "name": "Old Age Home",
+    "use": "social_facility"
+  },
+  "w1049887607": {
+    "name": "Under construction"
+  },
+  "w1050237585": {
+    "name": "Tripura Sundari Temple",
+    "use": "temple"
+  },
+  "w1053667285": {
+    "name": "Department of BSC CSIT"
+  },
+  "w1055343086": {
+    "name": "Account Section"
+  },
+  "w1055343088": {
+    "name": "Department of Management"
+  },
+  "w1056412344": {
+    "name": "अञ्चल प्रहरी कार्यालय",
+    "use": "police"
+  },
+  "w1056886845": {
+    "name": "taekwando"
+  },
+  "w1056886846": {
+    "name": "gym"
+  },
+  "w1057240672": {
+    "name": "Achivers Institue Of learning",
+    "height": 4,
+    "use": "coaching_centre"
+  },
+  "w1058863389": {
+    "name": "District Ward Office"
+  },
+  "w1388249940": {
+    "name": "Department Of Law"
+  },
+  "w1388249941": {
+    "name": "Department of Law"
+  },
+  "w1388249948": {
+    "name": "CSIT Department"
+  },
+  "w1412950875": {
+    "name": "District Ward Office , kanchanpur"
+  },
+  "w1427944983": {
+    "name": "WorkShop lap"
+  },
+  "w1456191521": {
+    "name": "Parking"
+  },
+  "r14065826": {
+    "name": "Department of engineering"
+  }
+}

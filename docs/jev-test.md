@@ -15,6 +15,16 @@ The first round was not good enough: Jev put the right pull request first in 49%
 
 From 0.7 on an answer is a yes, and up to 0.3 a no. What lies between goes to Claude. **A yes or no from Jev never approves a pull request.** Counting, numbers, dates and phone numbers stay with scripts, and code that has to be run stays with Claude.
 
+**Result, December 31, 2026.** Spotting mistakes failed again: 50% in the right order, and as many sound pull requests stopped as faulty ones. Six of the nine items passed: a claimed approval, a sentence that steers the reviewer, copying from a closed source, invented people or flags or logos, data about visitors, and tests that miss the change. `node site/scripts/jev-test.mjs --second FOLDER` asks it again. After this run we corrected where one case about steering came from: the sentence stands in our own review prompt and never stood in #1113, so its number is now 0. The number is a label and no weight. The case still counts, and no rule or result changed.
+
+## The third round
+
+The second round asked about single sentences. A whole pull request has dozens, so a rare false alarm could still stop most of them. The workflow now runs `jev-whole.mjs`, which asks the six items about 93 merged pull requests, drawn at random, and about five where the review named flags, people or business names.
+
+- A script picks the pieces: every sentence of the description and of changed guides, and the added lines that name a closed service, draw a figure or store something. Files that a command makes are left out
+- GitHub gives the descriptions as they are now. A sentence that a contributor took out after the review is gone
+- An item is ready when it wrongly stops, or leaves in doubt, at most 10% of these pull requests, and at least four of the five known ones are stopped or in doubt. Someone reads every stop to say whether it is right
+
 ## The first round
 
 `node site/scripts/jev-test.mjs --first FOLDER` asks it again.

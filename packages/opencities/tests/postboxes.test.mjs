@@ -27,8 +27,13 @@ test("a color is kept only when it isn't the usual one", () => {
   assert.deepEqual(only({ colour: "#005EB8", operator: "Royal Mail" }), ["usual", "#005eb8"]);
   assert.deepEqual(only({ operator: "Poste Vaticane" }, "it/rome"), ["usual", "#e6b422"]);
 });
+test("the yellow pillar of Correos is in, and its blue and green sack boxes stay out", () => {
+  assert.deepEqual(only({ operator: "Correos", colour: "yellow" }, "es/barcelona"), []);
+  assert.deepEqual(only({ operator: "Sociedad Estatal de Correos y Telégrafos", "post_box:type": "pillar" }, "es/granada"), ["pillar"]);
+  for (const colour of ["blue", "green"]) assert.equal(only({ operator: "Correos", colour }, "es/barcelona"), undefined, colour);
+});
 test("other carriers, private boxes and boxes indoors stay out", () => {
-  for (const tags of [{ operator: "UPS" }, { colour: "white" }, { access: "private" }, { indoor: "yes" }, { operator: "USPS-removed" }, { "post_box:type": "community" }]) assert.equal(only(tags, "us/chicago"), undefined, JSON.stringify(tags));
+  for (const tags of [{ operator: "UPS" }, { colour: "white" }, { access: "private" }, { indoor: "yes" }, { operator: "USPS-removed" }, { "post_box:type": "community" }, { name: "Amazon locker - example" }]) assert.equal(only(tags, "us/chicago"), undefined, JSON.stringify(tags));
   assert.deepEqual(only({ operator: "United States Postal Service" }, "us/chicago"), []);
   assert.deepEqual(postboxesFrom([box(1)], "br/recife"), []);
 });

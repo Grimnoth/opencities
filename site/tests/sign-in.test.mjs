@@ -20,7 +20,7 @@ function hub(answers = {}) {
   return { ask, asked };
 }
 /** Goes to GitHub and comes back, as a browser does. `rules` is the variable RULES. */
-async function visit(h, { to = "/dev/queue", query, cookies, rules = false, now = NOW } = {}) {
+async function visit(h, { to = "/dev/approvals-queue", query, cookies, rules = false, now = NOW } = {}) {
   const out = leave(request(`/api/auth/sign-in?to=${encodeURIComponent(to)}`), APP), url = new URL(out.headers.get("location"));
   return { url, out, back: await arrive(request(`/api/auth/callback?${query ?? `code=abc&state=${url.searchParams.get("state")}`}`, cookies ?? jar(out)), APP, async () => GUIDE, rules, h.ask, now) };
 }
@@ -30,7 +30,7 @@ test("somebody who may merge comes back signed in, with a token that only the co
   assert.equal(url.origin + url.pathname, "https://github.com/login/oauth/authorize");
   assert.deepEqual([url.searchParams.get("client_id"), url.searchParams.get("redirect_uri"), url.searchParams.get("code_challenge_method")], [APP.id, CALLBACK, "S256"]);
   assert.ok(!out.headers.get("location").includes(APP.secret));
-  assert.equal(back.headers.get("location"), "/dev/queue");
+  assert.equal(back.headers.get("location"), "/dev/approvals-queue");
   const s = sessionOf(request("/", jar(back)), APP, NOW);
   assert.deepEqual([s.login, s.id, s.token, s.refresh, s.until], ["andyszy", 3219015, "ghu_one", "ghr_one", NOW + 28800_000]);
   for (const c of back.headers.getSetCookie()) { assert.match(c, /; HttpOnly; Secure; SameSite=(Strict|Lax)$/); assert.ok(!c.includes("ghu_one") && !c.includes("andyszy")); }
@@ -44,14 +44,14 @@ test("anybody else is signed in without a token, and theirs is ended at once", a
   assert.equal(h.asked.at(-1).what, `DELETE /applications/${APP.id}/grant`);
   assert.equal(whoIs(request("/", jar(back)), APP, false, NOW).who.may, false);
   const stuck = await visit(hub({ "GET /user": { id: 5, login: "ana" }, DELETE: 500 }));
-  assert.equal(stuck.back.headers.get("location"), "/dev/queue?sign-in=failed", "nobody keeps a token that couldn't be ended");
+  assert.equal(stuck.back.headers.get("location"), "/dev/approvals-queue?sign-in=failed", "nobody keeps a token that couldn't be ended");
 });
 
 const REPO = "GET /repos/william-wei-zhu/opencities", ANA = { id: 5, login: "ana" };
 /** Somebody signs in with the rules on: what the cookie keeps, what a page learns, and what GitHub was asked. */
 async function signs(answers, rules = true) {
   const h = hub(answers), { back } = await visit(h, { rules }), cookies = jar(back);
-  assert.equal(back.headers.get("location"), "/dev/queue");
+  assert.equal(back.headers.get("location"), "/dev/approvals-queue");
   const { who } = whoIs(request("/", cookies), APP, rules, NOW);
   return { s: sessionOf(request("/", cookies), APP, NOW), who: [who.may, who.writes], asked: h.asked.map((a) => a.what), h };
 }
@@ -96,19 +96,19 @@ test("a sign-in from before counts as before: a token meant Who can merge, whose
 test("an answer that this browser didn't ask for signs nobody in", async () => {
   for (const how of [{ query: "code=abc&state=wrong" }, { query: "code=abc" }, { cookies: "" }, { cookies: "__Host-opencities-sign-in=AAAA" }]) {
     const h = hub(), { back } = await visit(h, how);
-    assert.match(back.headers.get("location"), /^\/dev\/queue\?sign-in=failed$/);
+    assert.match(back.headers.get("location"), /^\/dev\/approvals-queue\?sign-in=failed$/);
     assert.equal(jar(back), ""); assert.equal(h.asked.length, 0, "and GitHub isn't asked");
   }
   const down = await visit(hub({ "POST /login": new Error("timeout") }));
-  assert.equal(down.back.headers.get("location"), "/dev/queue?sign-in=failed");
+  assert.equal(down.back.headers.get("location"), "/dev/approvals-queue?sign-in=failed");
   const out = leave(request("/api/auth/sign-in"), APP), state = new URL(out.headers.get("location")).searchParams.get("state");
   const no = await arrive(request(`/api/auth/callback?error=access_denied&state=${state}`, jar(out)), APP, async () => GUIDE, false, hub().ask, NOW);
-  assert.equal(no.headers.get("location"), "/dev/queue", "somebody who said no needs no error");
+  assert.equal(no.headers.get("location"), "/dev/approvals-queue", "somebody who said no needs no error");
 });
 
 test("signing in leads only to a page of ours", () => {
   assert.equal(pageOf("/boston/zh?x=1"), "/boston/zh");
-  for (const to of [null, "", "https://evil.example", "//evil.example", "/\\evil.example", "/.//evil.example", "/x/..//evil.example", "/api/auth/sign-out", "javascript:alert(1)"]) assert.equal(pageOf(to), "/dev/queue", String(to));
+  for (const to of [null, "", "https://evil.example", "//evil.example", "/\\evil.example", "/.//evil.example", "/x/..//evil.example", "/api/auth/sign-out", "javascript:alert(1)"]) assert.equal(pageOf(to), "/dev/approvals-queue", String(to));
 });
 
 test("a sign-in lasts seven days, and a changed cookie or another secret ends it", () => {

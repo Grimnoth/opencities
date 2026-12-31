@@ -1,0 +1,11 @@
+{
+  "about": "White and cream render, pale tuffeau and gray-brown granite and schist, with pale concrete and some brick, under blue-gray slate. Typical and not measured.",
+  "walls": ["#e2dac9", "#d2c8b5", "#ebe6da", "#a99f92", "#c6bba6", "#bdbab2"],
+  "roofs": ["#8f8b82", "#a8a397", "#6f7276"],
+  "ground": "#a7a294",
+  "road": "#66676a",
+  "green": "#617d48",
+  "tiles": ["#555b63", "#656a71", "#4c525a", "#75736f"],
+  "wild": "#657b4b",
+  "glass": 0.35
+}

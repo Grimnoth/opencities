@@ -1,4 +1,4 @@
-import { type Listed, plain, search } from "./brand.ts";
+import { type Listed, plain } from "./brand.ts";
 
 export { type ShopList, shopList, type ShopRow, shopRows } from "./shops.ts";
 
@@ -59,25 +59,26 @@ function nearly(words: string[], text: string, typed: string[], q: string): numb
 }
 const bestOf = <T>(e: Entry<T>, score: (n: Entry<T>["names"][number]) => number | null) => e.names.reduce<number | null>((best, n) => { const s = score(n); return s !== null && (best === null || s < best) ? s : best; }, null);
 
-/** What fits, best first and otherwise in the order given. Typing mistakes count only when nothing fits as typed. */
-export function find<T>(list: Entry<T>[], query: string, forgive = true): { found: T[]; exact: boolean } {
+/** What fits, best first, then the closest where `far` says how far it is, and otherwise in the order given. Typing mistakes count only when nothing fits as typed. */
+export function find<T>(list: Entry<T>[], query: string, forgive = true, far: (it: T) => number = () => 0): { found: T[]; exact: boolean } {
   const q = plain(query);
   if (!q) return { found: [], exact: true };
-  const pick = (score: (n: Entry<T>["names"][number]) => number | null) => list.flatMap((e) => { const s = bestOf(e, score); return s === null ? [] : [{ it: e.it, s }]; }).sort((a, b) => a.s - b.s).map((x) => x.it);
+  const pick = (score: (n: Entry<T>["names"][number]) => number | null) => list.flatMap((e) => { const s = bestOf(e, score); return s === null ? [] : [{ it: e.it, s, far: far(e.it) }]; }).sort((a, b) => a.s - b.s || a.far - b.far).map((x) => x.it);
   const found = pick((n) => fits(n.text, q));
   if (found.length || !forgive) return { found, exact: true };
   const typed = q.split(" ");
   return { found: pick((n) => nearly(n.words, n.text, typed, q)), exact: false };
 }
 
+/** Meters between two spots of one city. */
+export const metersTo = (a: [number, number], b: [number, number]) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * Math.cos((b[0] * Math.PI) / 180)) * 111320;
 /** The spot closest to another one. */
-export function closest(spots: [number, number][], [lat, lon]: [number, number]) {
-  const wide = Math.cos((lat * Math.PI) / 180), far = (s: [number, number]) => Math.hypot(s[0] - lat, (s[1] - lon) * wide);
-  return spots.reduce((a, b) => (far(b) < far(a) ? b : a));
-}
+export const closest = (spots: [number, number][], to: [number, number]) => spots.reduce((a, b) => (metersTo(b, to) < metersTo(a, to) ? b : a));
 
 const cities = new WeakMap<Listed[], Entry<Listed>[]>();
 /** Places whose name is almost what was typed, for when no place fits. Only their own names count, because "main" is one letter from a country somewhere. */
 export const nearPlaces = (places: Listed[], query: string) => { let list = cities.get(places); if (!list) cities.set(places, (list = places.map((p) => entry(p, [p.name, p.english])))); return find(list, query).found; };
-/** The places to show for a search: those that fit as typed, or else the ones that almost do. */
-export const destinations = (places: Listed[], query: string): { cards: Listed[]; exact: boolean } => { const fit = search(places, query); return fit.length ? { cards: fit, exact: true } : { cards: nearPlaces(places, query), exact: false }; };
+/** The parts of each city that have a map of their own, by the city's id. A part whose city isn't on the map is in none, and neither is a park, which has a filter of its own. */
+export const partsOf = (places: Listed[]) => { const here = new Set(places.map((p) => p.id)), parts = new Map<string, Listed[]>(); for (const p of places) { const city = p.within?.id; if (city && city !== p.id && p.kind !== "park" && here.has(city)) parts.set(city, [...(parts.get(city) ?? []), p]); } return parts; };
+/** Every destination once: a city with all its parts is one. */
+export const whole = (places: Listed[]) => { const inside = new Set([...partsOf(places).values()].flat()); return inside.size ? places.filter((p) => !inside.has(p)) : places; };

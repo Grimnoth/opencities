@@ -1,0 +1,244 @@
+{
+  "id": "kh/phnom-penh",
+  "name": "Phnom Penh",
+  "region": "Phnom Penh",
+  "country": "Cambodia",
+  "names": {
+    "zh": {
+      "name": "金边",
+      "region": "金边"
+    },
+    "es": {
+      "name": "Nom Pen"
+    },
+    "fr": {
+      "name": "Phnom Penh",
+      "region": "Phnom Penh"
+    },
+    "ja": {
+      "name": "プノンペン",
+      "region": "プノンペン"
+    },
+    "de": {
+      "name": "Phnom Penh"
+    },
+    "pt": {
+      "name": "Phnom Penh"
+    },
+    "it": {
+      "name": "Phnom Penh"
+    },
+    "ko": {
+      "name": "프놈펜",
+      "region": "프놈펜"
+    },
+    "hi": {
+      "name": "नामपेन्ह"
+    },
+    "pl": {
+      "name": "Phnom Penh"
+    },
+    "ru": {
+      "name": "Пномпень",
+      "region": "Пномпень"
+    },
+    "he": {
+      "name": "פנום פן"
+    },
+    "fi": {
+      "name": "Phnom Penh"
+    },
+    "ar": {
+      "name": "بنوم بنه"
+    },
+    "id": {
+      "name": "Phnom Penh"
+    },
+    "tr": {
+      "name": "Punom Pen"
+    },
+    "vi": {
+      "name": "Phnôm Pênh",
+      "region": "Phnôm Pênh"
+    },
+    "ne": {
+      "name": "पेनोम पेन्ह"
+    },
+    "th": {
+      "name": "พนมเปญ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    11.562,
+    104.923
+  ],
+  "reach": 5000,
+  "elevation": 12,
+  "population": 2009264,
+  "populationSource": "https://www.openstreetmap.org/node/560229438",
+  "qualifies": "Phnom Penh has about 2,009,264 people.",
+  "osm": "node/560229438",
+  "wikidata": "Q1850",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/node/560229438",
+    "checked": "2026-12-31"
+  },
+  "style": "phnom-penh",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 26339,
+    "drawn": 26000,
+    "recorded": 50,
+    "floors": 859,
+    "guessed": 25091,
+    "sections": 35,
+    "bridges": 180,
+    "trees": 9051,
+    "mappedTrees": 1085
+  },
+  "relief": 15,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "CC0-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Independence Monument"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w172268276",
+      "name": "Royal Palace",
+      "wikidata": "Q420618",
+      "names": {
+        "zh": "金邊王宮",
+        "es": "Palacio Real de Nom Pen",
+        "fr": "Palais royal de Phnom Penh",
+        "ja": "王宮",
+        "de": "Königlicher Palast",
+        "pt": "Palácio Real de Phnom Penh",
+        "ko": "프놈펜 왕궁",
+        "ru": "Королевский дворец в Пномпене",
+        "ar": "القصر الملكي",
+        "id": "Istana Kerajaan Phnom Penh",
+        "tr": "Kraliyet Sarayı, Phnom Penh",
+        "vi": "Cung điện Hoàng gia",
+        "th": "พระบรมราชวังจตุมุขสิริมงคล"
+      }
+    },
+    {
+      "id": "w311065501",
+      "name": "Independence Monument",
+      "wikidata": "Q1108673",
+      "names": {
+        "zh": "独立纪念碑",
+        "fr": "Monument de l'indépendance, Phnom Penh",
+        "ja": "独立記念塔",
+        "it": "Monumento dell'indipendenza",
+        "hi": "स्वतंत्रता स्मारक",
+        "pl": "Pomnik Niepodległości w Phnom Penh",
+        "ru": "Монумент независимости в Пномпене",
+        "id": "Monumen Kemerdekaan",
+        "vi": "Tượng đài Độc lập Phnôm Pênh",
+        "th": "วิมานเอกราช"
+      }
+    },
+    {
+      "id": "w859466535",
+      "name": "Central Market",
+      "wikidata": "Q190668",
+      "names": {
+        "zh": "中央市場",
+        "es": "Mercado central de Nom Pen",
+        "fr": "Marché central de Phnom Penh",
+        "de": "Zentralmarkt",
+        "ko": "중앙시장",
+        "vi": "Phsar Thom Thmei",
+        "th": "ตลาดกลาง"
+      }
+    },
+    {
+      "id": "w446075047",
+      "name": "National Museum",
+      "wikidata": "Q1929750",
+      "names": {
+        "zh": "国家博物馆",
+        "es": "Museo Nacional",
+        "fr": "Musée national",
+        "ja": "プノンペン国立博物館",
+        "it": "Museo Nazionale",
+        "ko": "국립박물관",
+        "pl": "Muzeum Narodowe",
+        "ru": "Национальный музей",
+        "ar": "المتحف الوطني",
+        "id": "Museum Nasional",
+        "tr": "Ulusal Müze",
+        "vi": "Bảo tàng Quốc gia",
+        "th": "พิพิธภัณฑสถานแห่งชาติ"
+      }
+    },
+    {
+      "id": "w222340979",
+      "name": "Vattanac Capital",
+      "wikidata": "Q7917190",
+      "names": {
+        "zh": "安達大都匯大廈",
+        "es": "Vattanac Capital",
+        "de": "Vattanac Capital",
+        "th": "วัฑฒนะแคปปิตอล"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      11.5639,
+      104.9311
+    ],
+    "facing": 262,
+    "distance": 330,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      11.5641,
+      104.9318
+    ],
+    "facing": 245,
+    "rise": 0.05
+  },
+  "private": [
+    "w1297473095",
+    "w1338775862",
+    "w184249647",
+    "w220309843",
+    "w252226568",
+    "w257974101",
+    "w269741654",
+    "w322641738",
+    "w324478910",
+    "w325666535",
+    "w375513351",
+    "w492912530",
+    "w639859088",
+    "w647479431"
+  ]
+}

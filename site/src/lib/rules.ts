@@ -2,8 +2,8 @@ import { asks, brakeOf, byAuthor, CHOICES, FIXED, sentenceOf, type Choice, type 
 import type { Item } from "./decisions.ts";
 import { conflicts, REQUIRED, TRAINS, type QueuePull } from "./queue.ts";
 
-// "Don't ask me again" on /dev/queue: which kinds of pull requests land by themselves. scripts/kinds.mjs has the rules, and the merge trains use the same ones. /api/rules reads and changes them.
-// All of it is off until opencities.dev has the variable RULES set to "on". Until then the page only shows, to people who are signed in, what each choice would let in. The trains have a variable of their own on GitHub.
+// "Don't ask me again" on /dev/approvals-queue: which kinds of pull requests land by themselves. scripts/kinds.mjs has the rules, and the merge trains use the same ones. /api/rules reads and changes them.
+// The choices count for the trains while the repository variable RULES is "on" at GitHub. This site can't read that one.
 
 export { CHOICES, FIXED, type Choice, type Kind, type Rules, type TakenBack };
 /** What /api/rules says to anybody. `everything` are the lowercase names of those who can merge everything, whose own code may land by itself. Without `secondRead` code always asks, because nothing gives it the second read that it needs. `off` says that nothing of it is in effect. */
@@ -67,11 +67,11 @@ export const offersRule = (p: Parameters<typeof offers>[0] & Pick<QueuePull, "cl
 
 /** `ruleAsk` says why the rules bring one to a person. */
 export type RuleItem = Item & { ruleAsk?: "first" | "kinds" | "second" };
-/** Moves one between the tabs of /dev/queue as the rules say. `at` is when GitHub was asked. */
+/** Moves one between the tabs of /dev/approvals-queue as the rules say. `at` is when GitHub was asked. */
 export function rulesTab(i: Item, now: RulesNow | null, at: number): RuleItem {
   if (!now || i.state === "hold" || i.state === "author" || i.state === "train") return i;
   if (now.rules.first.includes(i.number)) return i.tab === "auto" ? { ...i, tab: "person", ask: { k: "kind" }, ruleAsk: "first" } : i;
-  if (conflicts(i) || i.claude !== "pass" || i.checks.some((c) => c.name !== "sizes" && c.result !== "pass")) return i;
+  if (conflicts(i) || i.claude !== "pass" || i.checks.some((c) => c.result !== "pass")) return i;
   if (byItself(i, now)) {
     const stop = i.small ? null : stopped(i, now, at);
     // What the second read found stands against the first read's yes, so it doesn't belong under "Claude says go".

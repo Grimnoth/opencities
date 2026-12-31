@@ -3,15 +3,15 @@ import { allowed, change, readNow, type Desk } from "@/lib/rule-desk";
 import { changeOf, type Changed, type RulesNow } from "@/lib/rules";
 import { appOf, fresh, keep, ownPage, sessionOf } from "@/lib/sign-in";
 
-// "Don't ask me again" on /dev/queue: reads and changes which pull requests land by themselves. See lib/rule-desk.ts.
-// Anybody may read that, because it is all public on GitHub. While RULES is off, only people who are signed in get it, marked as off, and nobody can change it. Only our own pages may change it, and only for somebody who is signed in and can write to the repository on GitHub. Letting more land takes somebody who can merge everything.
+// "Don't ask me again" on /dev/approvals-queue: reads and changes which pull requests land by themselves. See lib/rule-desk.ts.
+// Anybody may read that, because it is all public on GitHub. Without a sign-in here, as on a fork, there is nothing. Only our own pages may change it, and only for somebody who is signed in and can write to the repository on GitHub. Letting more land takes somebody who can merge everything.
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 const QUIET = { "Cache-Control": "no-store" }, no = (status: number) => new Response(null, { status, headers: QUIET });
 const REPO = "https://api.github.com/repos/william-wei-zhu/opencities";
 /** One change with its sentence stays far under this. */
 const MOST = 2_000;
-const off = () => process.env.RULES !== "on", second = () => process.env.SECOND_READ === "on";
+const second = () => process.env.SECOND_READ === "on";
 
 /** The last good answer is kept a while, and requests that come together share one question, so that visitors can't use up what GitHub answers in an hour. A question that failed rests a moment too. */
 const KEPT = 30_000, RESTS = 5_000;
@@ -27,18 +27,17 @@ function current(): Promise<RulesNow> {
 /** Replaces what was kept after a change, or forgets it when GitHub may have taken the change without saying so. */
 const remember = (now: RulesNow | null) => { kept = now && { at: Date.now(), now }; asking = null; };
 
-export async function GET(request: Request) {
-  const isOff = off();
-  if (isOff && !sessionOf(request, appOf())) return no(404);
+export async function GET() {
+  if (!appOf()) return no(404);
   if (!process.env.GITHUB_TOKEN) return no(503);
-  try { const now = await current(); return Response.json(isOff ? { ...now, off: true } : now, { headers: QUIET }); }
+  try { return Response.json(await current(), { headers: QUIET }); }
   catch (e) { console.warn(`/api/rules: ${(e as Error).message}`); return no(503); }
 }
 
 export async function POST(request: Request) {
-  if (off()) return no(404);
   const app = appOf();
-  if (!app || !process.env.GITHUB_TOKEN) return no(503);
+  if (!app) return no(404);
+  if (!process.env.GITHUB_TOKEN) return no(503);
   if (!ownPage(request) || !request.headers.get("content-type")?.startsWith("application/json")) return no(403);
   const session = sessionOf(request, app);
   if (!session?.token) return no(401);

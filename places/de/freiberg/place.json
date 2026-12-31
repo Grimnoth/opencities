@@ -1,0 +1,226 @@
+{
+  "id": "de/freiberg",
+  "name": "Freiberg",
+  "region": "Saxony",
+  "country": "Germany",
+  "names": {
+    "zh": {
+      "name": "弗莱贝格",
+      "region": "萨克森"
+    },
+    "es": {
+      "name": "Freiberg",
+      "region": "Sajonia"
+    },
+    "fr": {
+      "name": "Freiberg",
+      "region": "Saxe"
+    },
+    "ja": {
+      "name": "フライベルク",
+      "region": "ザクセン州"
+    },
+    "de": {
+      "name": "Freiberg",
+      "region": "Sachsen"
+    },
+    "pt": {
+      "name": "Freiberga",
+      "region": "Saxônia"
+    },
+    "it": {
+      "name": "Freiberg",
+      "region": "Sassonia"
+    },
+    "ko": {
+      "name": "Freiberg",
+      "region": "작센"
+    },
+    "hi": {
+      "name": "Freiberg",
+      "region": "Sachsen"
+    },
+    "pl": {
+      "name": "Freiberg",
+      "region": "Saksonia"
+    },
+    "ru": {
+      "name": "Фрайберг",
+      "region": "Саксония"
+    },
+    "he": {
+      "name": "Freiberg",
+      "region": "סקסוניה"
+    },
+    "fi": {
+      "name": "Freiberg",
+      "region": "Saksi"
+    },
+    "ar": {
+      "name": "فرايبرغ",
+      "region": "سكسونيا"
+    },
+    "id": {
+      "name": "Freiberg",
+      "region": "Sachsen"
+    },
+    "tr": {
+      "name": "Freiberg",
+      "region": "Saksonya"
+    },
+    "vi": {
+      "name": "Freiberg",
+      "region": "Sachsen"
+    },
+    "ne": {
+      "name": "Freiberg",
+      "region": "Sachsen"
+    },
+    "th": {
+      "name": "Freiberg",
+      "region": "รัฐซัคเซิน"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.9193,
+    13.3345
+  ],
+  "reach": 4000,
+  "population": 41031,
+  "populationSource": "https://www.openstreetmap.org/relation/416561",
+  "qualifies": "Freiberg has about 41,031 people.",
+  "osm": "relation/416561",
+  "wikidata": "Q14819",
+  "style": "freiberg",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "photoSpots": {
+    "near": [
+      50.92245,
+      13.3232
+    ],
+    "mid": [
+      50.9195,
+      13.34
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 10597,
+    "drawn": 10597,
+    "recorded": 10006,
+    "floors": 25,
+    "guessed": 566,
+    "sections": 21725,
+    "bridges": 110,
+    "trees": 60000,
+    "mappedTrees": 188284
+  },
+  "relief": 146,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Landesamt für Geobasisinformation Sachsen (GeoSN), terrain model DGM1, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Attribution 2.0",
+      "url": "https://www.landesvermessung.sachsen.de/allgemeine-nutzungsbedingungen-8954.html",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Landesamt für Geobasisinformation Sachsen (GeoSN), 3D building models LoD2, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Attribution 2.0",
+      "url": "https://www.landesvermessung.sachsen.de/allgemeine-nutzungsbedingungen-8954.html",
+      "used": "Heights of buildings that the map has no height for, and the shapes of roofs, with their colors from the aerial photo"
+    },
+    {
+      "name": "Landesamt für Geobasisinformation Sachsen (GeoSN), surface model DOM1, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Attribution 2.0",
+      "url": "https://www.landesvermessung.sachsen.de/allgemeine-nutzungsbedingungen-8954.html",
+      "used": "Positions and heights of trees, and heights of bridges"
+    },
+    {
+      "name": "Landesamt für Geobasisinformation Sachsen (GeoSN), aerial photo DOP20, edited by OpenCities",
+      "license": "Datenlizenz Deutschland Attribution 2.0",
+      "url": "https://www.landesvermessung.sachsen.de/allgemeine-nutzungsbedingungen-8954.html",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/freiberg-temple.mjs",
+      "used": "Shape of Freiberg Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/freiberg-temple-grounds.mjs",
+      "used": "Shape of Freiberg Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/freiberg-temple-annex.mjs",
+      "used": "Shape of Freiberg Temple guest house"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/freiberg-cathedral.mjs",
+      "used": "Shape of Freiberg Cathedral"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY-SA 4.0, CC BY-SA 3.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/de/freiberg/SOURCES.md",
+      "used": "Details of the cathedral, the temple and its grounds"
+    }
+  ],
+  "view": {
+    "at": [
+      50.91985,
+      13.3438
+    ],
+    "facing": 20,
+    "distance": 195,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      50.91938,
+      13.34425
+    ],
+    "facing": 337,
+    "rise": -0.12
+  },
+  "private": [
+    "w103017710",
+    "w411939872",
+    "w151632039",
+    "w140100202",
+    "w89603111",
+    "w141308716",
+    "w141202739",
+    "w292741877",
+    "w357111155"
+  ],
+  "landmarks": [
+    {"id":"w730962863","name":"Freiberg Cathedral","wikidata":"Q592392","names":{"es":"Catedral de Freiberg","fr":"Cathédrale de Freiberg","de":"Freiberger Dom","pt":"Catedral de Freiberg","it":"Duomo di Freiberg","hi":"फ़्राइबर्ग कैथेड्रल","pl":"Katedra we Freibergu","ru":"Фрайбергский собор","he":"קתדרלת פרייברג"}},
+    {"id":"w116847400","name":"Freiberg Temple","wikidata":"Q572857","names":{"zh":"弗莱贝格圣殿","es":"Templo de Freiberg","fr":"Temple de Freiberg","de":"Freiberg-Tempel","pt":"Templo de Freiberga","ru":"Храм Церкви Иисуса Христа Святых последних дней во Фрайберге"}},
+    {"id":"r394429","name":"Freudenstein Castle","wikidata":"Q835458","names":{"de":"Schloss Freudenstein"}},
+    {"id":"w113473161","name":"Reiche Zeche","wikidata":"Q1619091","names":{"de":"Reiche Zeche"}},
+    {"id":"w247662437","name":"Petrikirche","wikidata":"Q2327461","names":{"de":"Stadtkirche St. Petri","hi":"सेंट पेट्री"}}
+  ]
+}

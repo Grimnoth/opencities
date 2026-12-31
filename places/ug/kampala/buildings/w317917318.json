@@ -1,0 +1,67 @@
+{
+ "id": "w317917318",
+ "name": "Church House Building",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/317917318"
+ ],
+ "notes": "An office tower with 15 floors. OpenStreetMap tags it as a place of worship, so it was drawn like a church, without windows. The outline and the floors are OpenStreetMap's, and the height is estimated from the floors. No photo was found, so the color and the windows are guesses.",
+ "sections": [
+  {
+   "outline": [
+    [
+     0.3133289,
+     32.5792064
+    ],
+    [
+     0.3132798,
+     32.5795739
+    ],
+    [
+     0.3135399,
+     32.5796012
+    ],
+    [
+     0.3135691,
+     32.5795903
+    ],
+    [
+     0.3135927,
+     32.5795684
+    ],
+    [
+     0.31362,
+     32.5795393
+    ],
+    [
+     0.3136364,
+     32.5795138
+    ],
+    [
+     0.3136573,
+     32.5793502
+    ],
+    [
+     0.313604,
+     32.5793432
+    ],
+    [
+     0.3136077,
+     32.5793043
+    ],
+    [
+     0.3135299,
+     32.5792935
+    ],
+    [
+     0.3135353,
+     32.5792453
+    ]
+   ],
+   "top": 51.5,
+   "wall": "#cfc3ac",
+   "roofColor": "#a8a49c",
+   "windows": "separate"
+  }
+ ]
+}

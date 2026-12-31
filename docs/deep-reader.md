@@ -26,6 +26,19 @@ Each share is multiplied by `DEEP_READER_SHARE`. Nobody can work out beforehand 
 
 To test it on a mistake that we know, start the workflow by hand with the number of the pull request and the commit before the fix. It then sees only the title, because the description may give the mistake away.
 
+## The test before the trial
+
+Before anybody paid for a key of its own, the reader showed what it can do on 20 old pull requests: ten at a commit with a mistake that a review found later, and ten of the same kind and size without a known one. It used the key of Claude's review for this one test, and saw no descriptions, because one could give a mistake away. It was good enough if it named at least 6 of the 10 mistakes and stopped at most 1 of the others. The workflow and its script are gone since.
+
+**The result: not good enough** (December 31, 2026, run 52888868181). It named 3 of the 10 mistakes, and 6 were asked for. The 20 readings cost $6.93, about $0.35 each, and the first try $0.45.
+
+- **Named:** #988 (a square on a bridge paved on the ground), #1085 (a houseboat on land) and #1058 (a missing credit). In all three a review had listed other faults that it didn't see
+- **Not named:** trains through stone (#1049), a bridge 5 m too low (#1302), cranes in the air (#1102), a blocked road (#950), steps in a track (#857), a file name that the script misread (#1071) and one city's name in shared code (#968). Five of these seven are shapes or heights on the map. `site/scripts/scene-check.mjs`, which costs nothing, names the cranes and the steps in the track, and warns about the low bridge for standing beside its road. For the trains and the blocked road we found no measure that leaves good places alone. It would have let #968 in by itself
+- **Stopped among the others:** #1128 and #1398, and it was right both times. #1128 had an old block around a tower, which its author took out the next day. #1398 names three buildings after their street. So a pull request "without a known mistake" isn't always free of one
+- **For good:** one reading of each merged pull request that changes shared code would cost about $600 to $1,300 a month at the pace of December 29 to 31 (59 and 125 a day)
+
+It stays off. One run on 20 pull requests is a small sample.
+
 ## Read the results
 
 Each run has a summary under Actions, "Deep reader (trial)", and saves `answer.json` for 90 days. Compare them with what happened to the pull request:

@@ -47,7 +47,7 @@
   "qualifies": "Janakpur has about 95,000 people.",
   "osm": "node/806482934",
   "wikidata": "Q378649",
-  "style": "city",
+  "style": "nepal",
   "maintainers": [
     "meravi"
   ],
@@ -60,8 +60,10 @@
     "guessed": 25989,
     "sections": 17,
     "bridges": 0,
-    "trees": 45479,
-    "mappedTrees": 4
+    "trees": 45477,
+    "mappedTrees": 4,
+    "joined": 16389,
+    "blocks": 8926
   },
   "relief": 19,
   "built": "2026-12-30",

@@ -5,9 +5,9 @@ import { OPEN, shapeIn, PALM, SPREADING, tallOf } from "../tree-shapes.mjs";
 import type { Roads } from "./roads.ts";
 
 /** An upright post: a trunk, a lamp, a traffic light, a postbox or a street sign. */
-export type Post = { x: number; z: number; r: number; tall: number; to?: { x: number; z: number } };
-/** A hydrant, bin, bench or planter. Before it turns, its front faces -z. */
-export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter"; x: number; y: number; z: number; turn: number; posts: Post[] };
+export type Post = { x: number; z: number; r: number; tall: number; to?: { x: number; z: number }; /** A tree's whole height, the shape of its crown, and which way it is turned. */ high?: number; shape?: number; turn?: number };
+/** A hydrant, bin, bench, planter or Wallace fountain. Before it turns, its front faces -z. */
+export type Furnishing = { kind: "hydrant" | "bin" | "bench" | "planter" | "wallace"; x: number; y: number; z: number; turn: number; posts: Post[] };
 /** A car in traffic. `sin` and `cos` point where it goes. */
 export type Block = { x: number; y: number; z: number; sin: number; cos: number; long?: number; wide?: number; tall?: number; pitch?: number; /** How high its top is, by the meters ahead of its middle and to its side. */ top?: Mover["top"] };
 type Spot = { x: number; y: number; z: number };
@@ -27,10 +27,10 @@ export function thingsOf(ground: Ground, roads: Roads) {
   /** A few recorded trees stand in the drawn road, where they would only be in the way. */
   const skip = (p: Post) => { let is = onRoad.get(p); if (is === undefined) onRoad.set(p, (is = roads.edge(p.x, p.z) < 0)); return is; };
   return {
-    treesNear(x:number,z:number){
+    treesNear(x:number,z:number,far=32){
       const result:Post[]=[]
-      for(let i=Math.floor((x-32)/CELL);i<=Math.floor((x+32)/CELL);i++)for(let j=Math.floor((z-32)/CELL);j<=Math.floor((z+32)/CELL);j++)
-        for(const t of trees.get(square(i,j))??[])if(Math.hypot(t.x-x,t.z-z)<32)result.push(t)
+      for(let i=Math.floor((x-far)/CELL);i<=Math.floor((x+far)/CELL);i++)for(let j=Math.floor((z-far)/CELL);j<=Math.floor((z+far)/CELL);j++)
+        for(const t of trees.get(square(i,j))??[])if(Math.hypot(t.x-x,t.z-z)<far)result.push(t)
       return result
     },
     /** The place's trees, three numbers each: east and north in half meters, and height in tenths of a meter with the shape of the crown. The numbers match how trees are drawn. */
@@ -45,7 +45,7 @@ export function thingsOf(ground: Ground, roads: Roads) {
         // Match the tree vertex shader's fract after multiplying the stored float.
         const grain = streamed ? Math.fround(treeVariation(east, north) * Math.fround(17.3)) : ((i * 0.137) % 1) * 17.3;
         const radius = height * (shape === PALM ? 0.019 : 0.028) * (0.85 + 0.4 * (grain % 1));
-        put(trees, { x: east / 2, z: -north / 2, r: radius, tall: height * (shape === PALM ? 0.87 : shape === SPREADING || shape === OPEN ? 0.56 : 0.45) });
+        put(trees, { x: east / 2, z: -north / 2, r: radius, tall: height * (shape === PALM ? 0.87 : shape === SPREADING || shape === OPEN ? 0.56 : 0.45), high: height, shape, turn: (grain / 17.3) * 43 });
       }
     },
     /** The lamps, traffic lights and street plate posts that stand now, or with `names` the street signs. Those change more often, and neither replaces the other. */

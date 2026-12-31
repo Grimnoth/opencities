@@ -1,8 +1,8 @@
-import { fog, sunlight } from "./shaders.ts";
+import { fog, photo, sunlight } from "./shaders.ts";
 
-/** Tracks, their beds and slopes, platforms, bridges and posts. aAbout: meters across, meters along, and what it is, as in rails.ts. */
+/** Tracks, their beds and slopes, platforms, bridges and posts. aAbout: 256ths of a meter across, and ten times what it is, as in rails.ts. aAlong: meters along. */
 export const railVertex = /* glsl */ `
-  attribute vec3 aAbout;
+  attribute vec2 aAbout; attribute float aAlong;
   varying vec3 vPos; varying vec3 vN; varying vec3 vAbout; varying float vDist;
   void main() {
     #ifdef MANY
@@ -10,7 +10,7 @@ export const railVertex = /* glsl */ `
     #else
     vec4 at = vec4(position, 1.0); vN = normal;
     #endif
-    vPos = at.xyz; vAbout = aAbout;
+    vPos = at.xyz; vAbout = vec3(aAbout.x / 256.0, aAlong, aAbout.y / 10.0);
     vec4 mv = modelViewMatrix * at;
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -19,29 +19,90 @@ export const railVertex = /* glsl */ `
 export const railFragment = /* glsl */ `
   ${fog}
   ${sunlight}
-  uniform float uStorm;
+  ${photo}
+  uniform float uStorm; uniform vec4 uLooks[LOOKS]; uniform vec3 uLand;
+  #ifdef PAINTED
+  uniform sampler2D uPaint; uniform float uHalf;
+  #endif
   varying vec3 vPos; varying vec3 vN; varying vec3 vAbout; varying float vDist;
   float grain(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }
   // How much of a pixel this wide lies between a and b, so thin things fade instead of flickering.
   float cover(float x, float a, float b, float w) { w = max(w, 0.0001); return clamp((min(x + w * 0.5, b) - max(x - w * 0.5, a)) / w, 0.0, 1.0); }
   float upTo(float x, float a) { return floor(x) * a + min(fract(x), a); }
+  #ifndef OVER
+  vec3 lots(vec2 p) { p = mod(p, 289.0); vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xxy + q.yzz) * q.zyx); }
+  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(lots(i).x, lots(i + vec2(1.0, 0.0)).x, f.x), mix(lots(i + vec2(0.0, 1.0)).x, lots(i + vec2(1.0, 1.0)).x, f.x), f.y); }
+  // Crushed stone: each piece has its own shade and catches the light on one side, with dark gaps between them. Where a pixel covers several pieces, only their mean is left.
+  vec3 gravel(vec2 p) {
+    const float SIZE = 0.09; vec2 at = p / SIZE; float seen = 1.0 - smoothstep(0.4, 1.3, sqrt(length(dFdx(at)) * length(dFdy(at))));
+    vec3 c = vec3(0.50, 0.468, 0.435) * (1.0 + 0.10 * (soft(p / 2.6) - 0.5) + 0.16 * (soft(p / 0.45) - 0.5) * (1.0 - smoothstep(40.0, 160.0, vDist)));
+    if (seen <= 0.0) return c;
+    vec2 cell = floor(at), side = vec2(0.0); float first = 9.0, second = 9.0; vec3 own = vec3(0.5);
+    for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+      vec3 r = lots(cell + vec2(float(i), float(j))); vec2 d = cell + vec2(float(i), float(j)) + 0.1 + 0.8 * r.xy - at; float far = dot(d, d);
+      if (far < first) { second = first; first = far; own = r; side = d; } else if (far < second) second = far;
+    }
+    float gap = smoothstep(0.02, 0.22, sqrt(second) - sqrt(first)), tone = (0.74 + 0.56 * own.z) * mix(0.48, 1.06, gap) * (1.0 - 0.32 * dot(side, normalize(uSun.xz + 0.001)));
+    return c * mix(vec3(1.0), tone * mix(vec3(1.05, 1.0, 0.93), vec3(0.97, 1.0, 1.04), fract(own.z * 7.0)), seen);
+  }
+  // The ground as it is drawn beside the track, so a bank belongs to it.
+  vec3 land() {
+    vec3 c = uLand;
+    #ifdef PAINTED
+    vec4 plain = texture2D(uPaint, vec2(vPos.x, -vPos.z) / (2.0 * uHalf) + 0.5); if (plain.a > 0.5) c = plain.rgb / plain.a;
+    #endif
+    #ifdef PHOTO
+    c = mix(c, fromAbove(vPos.xz), uPhoto * mix(uTown, 0.4 + 0.6 * uTown, smoothstep(1.02, 1.12, c.g / max(c.r, 0.001))));
+    #endif
+    return c * (1.0 + 0.10 * (soft(vPos.xz / 0.7) - 0.5) * (1.0 - smoothstep(60.0, 200.0, vDist)));
+  }
+  #endif
   void main() {
     vec3 n = normalize(vN), c; float alpha = 1.0, close = 1.0 - smoothstep(60.0, 260.0, vDist);
     #ifdef OVER
-    float w = fwidth(vAbout.x), l = fwidth(vAbout.y) / 0.6, side = abs(vAbout.x), rail = cover(side, 0.70, 0.79, w), tie = (upTo(vAbout.y / 0.6 + l * 0.5, 0.42) - upTo(vAbout.y / 0.6 - l * 0.5, 0.42)) / max(l, 0.0001);
-    tie *= cover(side, 0.0, 1.28, w);
-    if (vAbout.z > 14.5) { c = vec3(0.10, 0.11, 0.14); alpha = 0.42 * (1.0 - smoothstep(0.45, 1.0, side)) * smoothstep(70.0, 180.0, vDist); } else if (vAbout.z > 4.5) { c = vec3(0.93, 0.74, 0.16); alpha = 1.0 - smoothstep(150.0, 500.0, vDist); } else {
-    c = mix(vec3(0.53, 0.51, 0.48), vec3(0.42, 0.33, 0.27), rail);
-    // Worn steel shines along the top.
-    float shiny = cover(side, 0.725, 0.765, w); c = mix(c, vec3(0.74, 0.75, 0.76), shiny * 0.8);
-    alpha = max(rail, tie * 0.85);
-    // From high above, two rails become one dark line.
-    float far = smoothstep(0.35, 1.4, w); c = mix(c, vec3(0.33, 0.28, 0.25), far); alpha = mix(alpha, 0.62, far); }
+    float w = fwidth(vAbout.x), side = abs(vAbout.x);
+    if (vAbout.z > 19.5) {
+      int own = int(vAbout.z - 19.5) * 2; vec4 size = uLooks[own], sort = uLooks[own + 1];
+      float every = size.w, l = fwidth(vAbout.y) / every, share = sort.x < 0.5 || sort.x > 3.5 ? 0.43 : 0.40, a = size.x - 0.01, b = size.x + 0.075;
+      float part = fract(vAbout.z + 0.02) - 0.02; bool ties = part < 0.1 || part > 0.3; float railed = (1.0 - step(1.5, sort.z)) * (part > 0.3 ? 0.0 : 1.0), rail = max(cover(side, a, b, w), size.y > 0.0 ? cover(vAbout.x, size.y - 0.01, size.y + 0.075, w) : 0.0) * railed;
+      float tie = (upTo(vAbout.y / every + l * 0.5, share) - upTo(vAbout.y / every - l * 0.5, share)) / max(l, 0.0001), far = smoothstep(0.35, 1.4, w);
+      if (sort.x > 2.5 && sort.x < 3.5) {
+        // In a street only the tops of the rails show, each with a groove for the wheels on its inner side.
+        float groove = cover(side, a - 0.045, a + 0.015, w); c = mix(vec3(0.16, 0.16, 0.17), vec3(0.66, 0.67, 0.68), rail / max(rail + groove, 0.001));
+        alpha = min(1.0, groove + rail) * 0.9 * (1.0 - smoothstep(500.0, 1400.0, vDist));
+      } else {
+        // Wood is dark and concrete pale. On a slab the rails are only held by a row of clamps.
+        bool slab = sort.x > 1.5 && sort.x < 2.5; vec3 under = slab ? vec3(0.36, 0.36, 0.36) : sort.x < 0.5 || sort.x > 3.5 ? vec3(0.37, 0.31, 0.26) * (0.9 + 0.2 * grain(vec2(floor(vAbout.y / every), 7.0))) : vec3(0.63, 0.615, 0.58);
+        // The stones lie a little over the ends of the ties.
+        float loose = (grain(vPos.xz / 0.07) - 0.5) * 0.12 * (1.0 - smoothstep(15.0, 60.0, vDist));
+        tie *= !ties ? 0.0 : slab ? cover(side, a - 0.11, b + 0.11, w) * railed : part > 0.3 ? 1.0 : cover(side, 0.0, size.z - 0.03 + loose, w);
+        // The foot of a rail is wide and rusty, and its top is worn bright.
+        float foot = max(cover(side, a - 0.045, b + 0.045, w), size.y > 0.0 ? cover(vAbout.x, size.y - 0.055, size.y + 0.12, w) : 0.0) * railed;
+        c = mix(under, vec3(0.27, 0.20, 0.17), foot); c = mix(c, vec3(0.80, 0.81, 0.82), rail); alpha = max(foot, tie * 0.94);
+        // Ways for tires, then what lies between the rails: a rack, the plate of a linear motor, or a rail that takes the current back.
+        float way = sort.z > 0.5 ? cover(side, sort.z > 1.5 ? 0.68 : 0.90, sort.z > 1.5 ? 0.96 : 1.18, w) : 0.0; c = mix(c, sort.z > 1.5 ? vec3(0.72, 0.71, 0.69) : vec3(0.50, 0.49, 0.48), way);
+        float between = sort.y < 0.5 ? 0.0 : sort.y < 1.5 ? cover(side, 0.0, 0.07, w) : sort.y < 2.5 ? cover(side, 0.0, 0.18, w) : cover(side, 0.0, 0.055, w); c = mix(c, sort.y < 1.5 ? vec3(0.24, 0.22, 0.21) : sort.y < 2.5 ? vec3(0.70, 0.71, 0.72) : vec3(0.40, 0.33, 0.29), between);
+        if (part > 0.3) { way = 0.0; between = 0.0; } alpha = max(alpha, max(way, between));
+        // From high above, two rails become one dark line.
+        c = mix(c, slab ? vec3(0.42, 0.41, 0.40) : vec3(0.33, 0.28, 0.25), far); alpha = mix(alpha, slab ? 0.5 : 0.62, far) * (part > 0.3 ? 1.0 - far : 1.0);
+      }
+    } else if (vAbout.z > 14.5) { c = vec3(0.10, 0.11, 0.14); alpha = 0.42 * (1.0 - smoothstep(0.45, 1.0, side)) * smoothstep(70.0, 180.0, vDist); } else { c = vec3(0.93, 0.74, 0.16); alpha = 1.0 - smoothstep(150.0, 500.0, vDist); }
     #else
     float kind = vAbout.z;
-    vec3 stones = vec3(0.50, 0.465, 0.43) * (1.0 + (grain(vPos.xz * 9.0) - 0.5) * 0.42 * close + (grain(vPos.xz * 0.6) - 0.5) * 0.06);
-    if (kind < 0.5) c = stones * mix(vec3(1.0), vec3(0.86, 0.80, 0.75), 1.0 - smoothstep(0.4, 1.5, abs(vAbout.x)));
-    else if (kind < 1.5) c = mix(stones, vec3(0.36, 0.45, 0.22) * (0.93 + 0.14 * grain(vPos.xz * 1.7)), smoothstep(0.7, 1.3, vAbout.x));
+    float sloped = 1.0;
+    if (kind > 19.5) {
+      float bed = uLooks[int(kind - 19.5) * 2 + 1].x;
+      c = vec3(1.0); if (bed < 1.5) c = gravel(vPos.xz) * mix(vec3(1.0), vec3(0.86, 0.80, 0.75), 1.0 - smoothstep(0.4, 1.5, abs(vAbout.x)));
+      // Slabs of concrete 5 m long, a little darker where trains drip on them. Under an open bridge it is dark between the ties.
+      if (bed > 1.5 && bed < 2.5) { float w = fwidth(vAbout.y) / 5.0; c = vec3(0.66, 0.65, 0.62) * (1.0 + (grain(vPos.xz * 3.0) - 0.5) * 0.08 * close) * (1.0 - 0.10 * (1.0 - smoothstep(0.2, 0.7, abs(vAbout.x)))) * (1.0 - 0.45 * clamp((upTo(vAbout.y / 5.0 + w * 0.5, 0.012) - upTo(vAbout.y / 5.0 - w * 0.5, 0.012)) / max(w, 0.0001), 0.0, 1.0)); }
+      else if (bed > 3.5) c = vec3(0.17, 0.17, 0.17);
+    }
+    else if (kind > 15.5) c = kind < 16.5 ? vec3(0.79, 0.76, 0.66) : vec3(0.37, 0.31, 0.27);
+    else if (kind < 1.5) {
+      // Stones slide down over the top of the bank, and thin out before they reach its foot.
+      float loose = 0.7 * soft(vPos.xz / 1.3) + 0.3 * soft(vPos.xz * mat2(0.8, -0.6, 0.6, 0.8) / 0.25) - 0.5, down = vAbout.x + 0.5 * loose, bare = max(smoothstep(0.4, 1.0, down), smoothstep(0.5, 0.95, vAbout.y + 0.3 * loose));
+      c = bare > 0.99 ? land() : mix(gravel(vPos.xz), land(), bare); sloped = 0.6 * smoothstep(0.2, 2.5, vAbout.x);
+    }
     else if (kind < 2.5) c = vec3(0.42, 0.45, 0.44);
     else if (kind < 3.5) c = vec3(0.62, 0.60, 0.56);
     else if (kind > 6.5) {
@@ -80,7 +141,10 @@ export const railFragment = /* glsl */ `
     sun = reached(vPos + vec3(0.0, 0.6, 0.0), n);
     #endif
     // Lit like the ground around it.
-    c *= mix(1.0, clamp(dot(n, uSun) / uSun.y, 0.35, 1.4), 0.7 * (1.0 - uStorm * 0.6));
+    #ifdef OVER
+    float sloped = 1.0;
+    #endif
+    c *= mix(1.0, clamp(dot(n, uSun) / uSun.y, 0.35, 1.4), 0.7 * sloped * (1.0 - uStorm * 0.6));
     c = mix(c, vec3(0.13, 0.16, 0.24), uDark * (1.0 - uStorm * 0.8) * (1.0 - sun)) * uGround;
     #ifndef OVER
     if (vAbout.z > 3.5 && vAbout.z < 4.5) c += uNight * vec3(0.34, 0.27, 0.17);
@@ -104,9 +168,15 @@ export const wireFragment = /* glsl */ `
 /** One car of a train. uCar: half its length, the length of its nose, and 0 for a coach, 1 for a locomotive, 2 for an open wagon. */
 export const trainVertex = /* glsl */ `
   varying vec3 vAt; varying vec3 vOwn; varying vec3 vN; varying vec3 vPos; varying float vDist;
+  #ifdef TRAIN_DOORS
+  attribute vec2 aDoors; varying vec2 vDoors;
+  #endif
   void main() {
     vec4 at = instanceMatrix * vec4(position, 1.0);
     vAt = position; vOwn = normal; vN = mat3(instanceMatrix) * normal; vPos = at.xyz;
+    #ifdef TRAIN_DOORS
+    vDoors = aDoors;
+    #endif
     vec4 mv = modelViewMatrix * at;
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -116,7 +186,13 @@ export const trainFragment = /* glsl */ `
   ${fog}
   ${sunlight}
   uniform vec3 uPaints[7]; uniform vec4 uCar; uniform float uStorm; uniform vec3 uSky;
+  #ifdef CTA
+  uniform vec3 uRoute;
+  #endif
   varying vec3 vAt; varying vec3 vOwn; varying vec3 vN; varying vec3 vPos; varying float vDist;
+  #ifdef TRAIN_DOORS
+  varying vec2 vDoors;
+  #endif
   float upTo(float x, float a) { return floor(x) * a + min(fract(x), a); }
   float part(float x, float a) { float w = max(fwidth(x), 0.0001); return (upTo(x + w * 0.5, a) - upTo(x - w * 0.5, a)) / w; }
   float between(float x, float a, float b) { float w = max(fwidth(x), 0.0001); return smoothstep(a - w, a + w, x) * (1.0 - smoothstep(b - w, b + w, x)); }
@@ -126,6 +202,10 @@ export const trainFragment = /* glsl */ `
     float tip = uCar.x - vAt.z, nose = uCar.y > 0.0 ? clamp(1.0 - tip / uCar.y, 0.0, 1.0) : 0.0, y = vAt.y, glass = 0.0, lamp = 0.0;
     bool wall = abs(own.x) > 0.6, long2 = uCar.y > 3.0;
     vec3 c = uPaints[0];
+    #ifdef TRAIN_DOORS
+    float opening = 0.0;
+    vec3 cabin = vec3(0.0);
+    #endif
     if (uCar.z < 1.5) {
       bool lined = mod(uCar.w, 2.0) > 0.5;
       float hem = (lined ? 1.62 : 1.02) + (long2 ? 0.35 * nose : 0.0);
@@ -136,11 +216,30 @@ export const trainFragment = /* glsl */ `
       // The hood of a long nose, and its dark windscreen.
       if (long2 && nose > 0.0) { c = mix(c, uPaints[1], smoothstep(0.12, 0.3, nose) * step(1.0 + 0.5 * nose, y)); if (own.y > 0.2 || abs(vAt.x) < 0.7) glass = between(nose, 0.32, 0.66) * step(1.7, y) * (1.0 - smoothstep(0.95, 1.05, abs(vAt.x))); }
       else if (nose > 0.0) { if (uCar.w > 1.5) c = uPaints[5]; if (own.z > 0.35) { c = uCar.w > 1.5 ? uPaints[5] : mix(uPaints[1], mod(uCar.w, 2.0) > 0.5 ? uPaints[2] : uPaints[0], step(y, 1.5)); glass = between(y, 1.75, 2.75) * (1.0 - smoothstep(1.0, 1.1, abs(vAt.x))); } }
+      #ifdef TRAIN_DOORS
+      if (wall && y > 0.55) {
+      #else
       if (wall && y > 1.0) {
+      #endif
         if (uCar.z < 0.5) {
           float inside = step(1.2, uCar.x - abs(vAt.z)) * step(nose, 0.05), row = between(y, 1.72, 2.62), panes = part((vAt.z + uCar.x) / 2.2 + 0.15, 0.76), door = between(abs(abs(vAt.z) - uCar.x * 0.52), -1.0, 0.72);
           glass = max(glass, row * inside * max(panes, 0.0) * (1.0 - door));
+          #ifdef TRAIN_DOORS
+          // Two leaves slide into pockets. Their panes and rubber seals move with them.
+          float slide = 0.69 * max(0.0, sign(vAt.x) * (vAt.z < 0.0 ? vDoors.x : vDoors.y));
+          float edge = abs(abs(vAt.z) - uCar.x * 0.52), leaf = edge - slide, frame = door * inside * between(y, 0.66, 2.90);
+          float seal = max(between(leaf, -0.025, 0.025), between(edge, 0.67, 0.73));
+          c = mix(c, mix(uPaints[6] * 0.9, vec3(0.09, 0.10, 0.12), seal), frame);
+          glass = max(glass, frame * between(leaf, 0.10, 0.60) * between(y, 1.65, 2.60) * 0.9);
+          // Inside the recess, the opposite windows, handrails and the threshold stay still.
+          opening = frame * between(leaf, -1.0, -0.02) * smoothstep(0.0, 0.04, slide);
+          cabin = mix(vec3(0.28, 0.27, 0.24), vec3(0.82, 0.74, 0.57), uNight);
+          cabin *= 1.0 - 0.72 * between(y, 1.55, 2.55) - 0.48 * between(y, 0.7, 1.04);
+          cabin = mix(cabin, vec3(0.63, 0.60, 0.52), between(edge, 0.37, 0.41) * between(y, 1.04, 2.80));
+          cabin *= 1.0 - 0.56 * smoothstep(0.48, 0.67, edge);
+          #else
           c = mix(c, uPaints[6] * 0.9, door * inside * between(y, 1.05, 2.9) * 0.9); glass = max(glass, door * inside * between(y, 1.7, 2.6) * 0.8);
+          #endif
         } else glass = max(glass, between(y, 1.9, 2.7) * step(uCar.x - 2.4, abs(vAt.z)) * step(abs(vAt.z), uCar.x - 1.3));
       }
       // Two lamps in front.
@@ -157,6 +256,15 @@ export const trainFragment = /* glsl */ `
     lit += uGlare * pow(max(dot(reflect(-eye, n), normalize(uDisc)), 0.0), 40.0) * 0.35 * (1.0 - uStorm) * step(0.5, y);
     if (uCar.z < 0.5) lit = mix(lit, vec3(1.0, 0.84, 0.58), glass * uNight * 0.9 * step(nose, 0.05));
     lit = mix(lit, vec3(1.0, 0.96, 0.84), lamp * (0.45 + 0.55 * uNight));
+    #ifdef CTA
+    if (own.z > 0.6 && nose > 0.8) {
+      float display = between(abs(vAt.x), -1.0, 0.66) * between(y, 2.49, 2.8);
+      lit = mix(lit, uRoute * (1.1 + uNight * 0.4), display);
+    }
+    #endif
+    #ifdef TRAIN_DOORS
+    lit = mix(lit, cabin, opening);
+    #endif
     gl_FragColor = vec4(haze(lit, vDist, vPos), 1.0);
   }
 `;

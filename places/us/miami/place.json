@@ -92,7 +92,7 @@
   "qualifies": "Miami has about 442,241 people.",
   "osm": "relation/1216769",
   "wikidata": "Q8652",
-  "style": "city",
+  "style": "florida",
   "maintainers": [
     "unbowedgod"
   ],
@@ -13574,6 +13574,9 @@
     "w838300202",
     "w947769474",
     "w947769475"
+  ],
+  "famousTrees": [
+    {"species": "Ficus benghalensis", "streets": ["Southwest 22nd Street", "Southwest 3rd Avenue", "Southwest 13th Street"], "rows": "middle", "apart": 16, "tall": 14, "source": "https://communitynewspapers.com/biscayne-bay/coral-ways-banyans-celebrating-90-years/", "checked": "2026-12-30"}
   ],
   "sources": [
     {

@@ -110,7 +110,7 @@
     "guessed": 25236,
     "sections": 3115,
     "bridges": 667,
-    "trees": 53522,
+    "trees": 65803,
     "mappedTrees": 3743,
     "measured": 32624,
     "notMeasured": 5530
@@ -134,6 +134,8 @@
     ],
     "facing": 138
   },
+  "woods": [{"mix": {"Prosopis pallida": 1}, "area": [[21.2612, -157.7961], [21.2659, -157.7974], [21.2694, -157.8011], [21.2706, -157.8062], [21.2694, -157.8113], [21.2659, -157.815], [21.2612, -157.8163], [21.2565, -157.815], [21.253, -157.8113], [21.2518, -157.8062], [21.253, -157.8011], [21.2565, -157.7974]], "above": 32, "scrub": {"apart": 9, "tall": [2.5, 7]}, "source": "https://dlnr.hawaii.gov/dsp/files/2025/08/Diamond-Head-Brochure_5MB.pdf", "checked": "2026-12-30"}],
+  "rock": {"kind": "tuff", "open": 45, "color": "#a58c6b", "source": "https://dlnr.hawaii.gov/dsp/files/2025/08/Diamond-Head-Brochure_5MB.pdf", "checked": "2026-12-30"},
   "landmarks": [
     {"id":"w38547440","name":"Diamond Head","wikidata":"Q944686","shape":[{"ends":[[21.2594,-157.8113],[21.2602,-157.8121]],"width":90,"low":60,"high":234},{"ends":[[21.25974,-157.81171],[21.26181,-157.81161]],"width":160,"low":20,"high":183},{"ends":[[21.26181,-157.81161],[21.26346,-157.81085]],"width":160,"low":20,"high":183},{"ends":[[21.26346,-157.81085],[21.26481,-157.81012]],"width":160,"low":20,"high":152},{"ends":[[21.26481,-157.81012],[21.26667,-157.80775]],"width":160,"low":20,"high":142},{"ends":[[21.26667,-157.80775],[21.26743,-157.80435]],"width":160,"low":20,"high":139},{"ends":[[21.26743,-157.80435],[21.26531,-157.80136]],"width":160,"low":20,"high":139},{"ends":[[21.26531,-157.80136],[21.26173,-157.80031]],"width":160,"low":20,"high":131},{"ends":[[21.26173,-157.80031],[21.25864,-157.80254]],"width":160,"low":20,"high":99},{"ends":[[21.25864,-157.80254],[21.25772,-157.80425]],"width":160,"low":20,"high":99},{"ends":[[21.25772,-157.80425],[21.25772,-157.80815]],"width":160,"low":20,"high":109},{"ends":[[21.25772,-157.80815],[21.25857,-157.80992]],"width":160,"low":20,"high":148},{"ends":[[21.25857,-157.80992],[21.25974,-157.81171]],"width":160,"low":20,"high":169}],"names":{"zh":"钻石头山","es":"Diamond Head","fr":"Diamond Head","ja":"ダイヤモンドヘッド","de":"Diamond Head","pt":"Diamond Head","it":"Diamond Head, Hawaii","ko":"다이아몬드헤드산","pl":"Diamond Head","ru":"Даймонд-Хед","he":"דאימונד הד","id":"Diamond Head, Hawaii"}},
     {"id":"w67136074","name":"ʻIolani Palace","names":{"zh":"伊奧拉尼宮","es":"Palacio 'Iolani","fr":"Palais ʻIolani","ja":"イオラニ宮殿","de":"ʻIolani-Palast","pt":"Palácio 'Iolani","it":"Iolani Palace","ko":"이올라니궁","pl":"Pałac Iolani","ru":"Дворец Иолани","he":"ארמון איולאני","fi":"ʻIolanin palatsi","id":"Istana ʻIolani","th":"พระราชวังอิโอลานี"}},
@@ -185,7 +187,7 @@
       "name": "US Geological Survey 3DEP",
       "license": "Public domain",
       "url": "https://www.usgs.gov/3d-elevation-program",
-      "used": "Building heights and ground heights from the 2020 laser scan"
+      "used": "Building shapes, ground heights and treetops from the 2020 laser scan"
     },
     {
       "name": "McCoy et al., Honolulu tree inventory (2022)",
@@ -198,7 +200,9 @@
       "license": "MIT",
       "url": "https://github.com/andyszy/treemaker",
       "used": "Shape of Tradewinds School's banyan"
-    }
+    },
+    {"name":"ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities","license":"CC BY 4.0","url":"https://esa-worldcover.org/en/data-access","used":"Where wild grass grows on the hills"},
+    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"}
   ],
   "measured": "2026-12-25",
   "heights": "Measured by the 2020 laser scan where possible, otherwise from OpenStreetMap or estimated"

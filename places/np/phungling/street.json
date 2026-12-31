@@ -1,0 +1,46 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n14426471101",
+      "name": "Well stocked",
+      "kind": "convenience",
+      "at": [
+        27.35687,
+        87.6715
+      ]
+    },
+    {
+      "id": "n2559586974",
+      "name": "Bipana Hotel",
+      "kind": "tea",
+      "at": [
+        27.35228,
+        87.69653
+      ]
+    },
+    {
+      "id": "n2559587006",
+      "name": "Papung Hotel and Lodge",
+      "kind": "tea",
+      "at": [
+        27.36364,
+        87.725
+      ]
+    },
+    {
+      "id": "w498912768",
+      "name": "Cafe Coffee Day",
+      "kind": "cafe",
+      "at": [
+        27.35226,
+        87.66596
+      ]
+    }
+  ]
+}

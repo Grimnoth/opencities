@@ -1,0 +1,48 @@
+{
+ "id": "w1110091984",
+ "name": "Tinglado Nº 15: La flota del Polit",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1110091984",
+  "https://www.laval.fr/fileadmin/Galeries_photos_et_videos/Associations___Jumelages/Gandia_pura_historia.pdf"
+ ],
+ "notes": "A plain shed. The city's brochure describes vaulted sheds in a row with the clock tower in the middle. Three flat strips stand in for the vault, and every shed gets the same shape. Heights are estimated, and it was not compared with photos.",
+ "sections": [
+  {
+   "outline": [
+    [38.9941948,-0.1559495],
+    [38.9942122,-0.1559018],
+    [38.9940474,-0.1558037],
+    [38.9940301,-0.1558519]
+   ],
+   "top": 7,
+   "roof": "slope",
+   "roofHeight": 2,
+   "slopeToward": 245,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9942122,-0.1559018],
+    [38.9942356,-0.1558378],
+    [38.9940704,-0.1557394],
+    [38.9940474,-0.1558037]
+   ],
+   "top": 7,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9942356,-0.1558378],
+    [38.9942524,-0.1557918],
+    [38.9940876,-0.1556912],
+    [38.9940704,-0.1557394]
+   ],
+   "top": 7,
+   "roof": "slope",
+   "roofHeight": 2,
+   "slopeToward": 65,
+   "windows": "none"
+  }
+ ]
+}

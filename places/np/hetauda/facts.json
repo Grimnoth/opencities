@@ -1,0 +1,139 @@
+{
+  "w301764886": {
+    "name": "Nepal Red Cross Society, Makawanpur District Chapter"
+  },
+  "w302373267": {
+    "name": "Nepal Red Cross District Sub-Chapter"
+  },
+  "w302373268": {
+    "name": "Ward 11 Police Office",
+    "use": "police"
+  },
+  "w302374040": {
+    "name": "Rotary Primary School",
+    "use": "school"
+  },
+  "w302379733": {
+    "name": "Mt. Everest Boarding School",
+    "use": "school"
+  },
+  "w302379734": {
+    "name": "Sanakishan Cooperative",
+    "use": "bank"
+  },
+  "w302379791": {
+    "name": "Hetauda Ward 8 Office & Clinic",
+    "height": 10.8,
+    "use": "administrative"
+  },
+  "w302991371": {
+    "name": "Place of Worship",
+    "use": "church"
+  },
+  "w303258627": {
+    "name": "eat & drink restaurant",
+    "use": "restaurant"
+  },
+  "w303261531": {
+    "name": "Hetauda Sub-Metropolitian City office",
+    "website": "https://www.hetaudamun.gov.np/"
+  },
+  "w303287923": {
+    "name": "Gumba",
+    "use": "Manestari"
+  },
+  "w305043592": {
+    "name": "Chruch",
+    "use": "place_of_worship"
+  },
+  "w305045017": {
+    "name": "Beer Factory"
+  },
+  "w305288899": {
+    "name": "Yunik Club",
+    "use": "club"
+  },
+  "w305288902": {
+    "name": "Mothers group"
+  },
+  "w305288904": {
+    "name": "Female Sachetan Kendra",
+    "use": "club"
+  },
+  "w307830423": {
+    "name": "Milk Production",
+    "use": "commercial"
+  },
+  "w341843129": {
+    "name": "Siddhartha Sishu Sadan",
+    "use": "school"
+  },
+  "w342151367": {
+    "name": "IOF administration building"
+  },
+  "w342634121": {
+    "name": "hotel avacado",
+    "use": "hotel"
+  },
+  "w342639626": {
+    "name": "Easy-Tech Travels and Tours",
+    "height": 4,
+    "use": "commercial"
+  },
+  "w342659061": {
+    "name": "Bal Jagriti English Secondary School",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w344059323": {
+    "name": "white hostel"
+  },
+  "w344059344": {
+    "name": "IOF girls hostel"
+  },
+  "w345390717": {
+    "name": "hetauda bakery"
+  },
+  "w350243435": {
+    "name": "Makawanpurgadhi Gaunpalika office",
+    "website": "https://www.makawanpurgadhimun.gov.np/"
+  },
+  "w387632338": {
+    "name": "Omax Cinemas"
+  },
+  "w389634359": {
+    "name": "Hetauda School of Management"
+  },
+  "w698031327": {
+    "name": "Narayani College",
+    "use": "school"
+  },
+  "w948027082": {
+    "name": "Hetauda Party Palace",
+    "use": "restaurant"
+  },
+  "w965939765": {
+    "name": "Asian Paints",
+    "use": "industrial"
+  },
+  "w970341959": {
+    "name": "Chitra Bhawan"
+  },
+  "w1093588295": {
+    "name": "IOF Musuem"
+  },
+  "w1117545059": {
+    "name": "Avocado hall",
+    "use": "house"
+  },
+  "w1135737679": {
+    "name": "Lakhey Mo:Mo"
+  },
+  "w1135737680": {
+    "name": "Kapur Complex"
+  },
+  "w1377036168": {
+    "name": "Siddhasthali Rural Community Hospital",
+    "use": "hospital"
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "id": "fr/lyon",
+  "name": "Lyon",
+  "region": "Auvergne-Rhône-Alpes",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "里昂",
+      "region": "奥弗涅-罗讷-阿尔卑斯"
+    },
+    "es": {
+      "name": "Lion",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "fr": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "ja": {
+      "name": "リヨン",
+      "region": "オーヴェルニュ＝ローヌ＝アルプ地域圏"
+    },
+    "de": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhone-Alpen"
+    },
+    "pt": {
+      "name": "Lião",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "it": {
+      "name": "Lione",
+      "region": "Alvernia-Rodano-Alpi"
+    },
+    "ko": {
+      "name": "리옹",
+      "region": "오베르뉴론알프"
+    },
+    "hi": {
+      "name": "ल्यों",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "pl": {
+      "name": "Lyon",
+      "region": "Owernia-Rodan-Alpy"
+    },
+    "ru": {
+      "name": "Лион",
+      "region": "Овернь — Рона — Альпы"
+    },
+    "he": {
+      "name": "ליון",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "fi": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "ar": {
+      "name": "ليون",
+      "region": "أوفيرن-رون ألب"
+    },
+    "id": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "tr": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "vi": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "ne": {
+      "name": "Lyon",
+      "region": "Auvergne-Rhône-Alpes"
+    },
+    "th": {
+      "name": "ลียง",
+      "region": "Auvergne-Rhône-Alpes"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.7545,
+    4.835
+  ],
+  "reach": 3300,
+  "population": 522250,
+  "populationSource": "https://www.openstreetmap.org/relation/120965",
+  "qualifies": "Lyon has about 522,250 people.",
+  "osm": "relation/120965",
+  "wikidata": "Q456",
+  "style": "lyon",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    660,
+    1518,
+    3465
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 40412,
+    "drawn": 40412,
+    "recorded": 38147,
+    "floors": 152,
+    "guessed": 2113,
+    "sections": 24475,
+    "bridges": 871,
+    "trees": 140975,
+    "mappedTrees": 140975
+  },
+  "relief": 135,
+  "built": "2026-12-31",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      45.7612,
+      4.8261
+    ],
+    "facing": 292,
+    "rise": 0.2,
+    "distance": 620
+  },
+  "walk": {
+    "at": [
+      45.75735,
+      4.83245
+    ],
+    "facing": 300
+  },
+  "landmarks": [
+    {"id":"w29179429","name":"Notre-Dame de Fourvière","names":{"zh":"富维耶圣母院","es":"Basílica Notre-Dame de Fourvière","fr":"Basilique Notre-Dame de Fourvière","ja":"ノートルダム大聖堂","de":"Notre-Dame de Fourvière","pt":"Basílica de Notre-Dame de Fourvière","it":"Basilica di Notre-Dame de Fourvière","hi":"फोरविएर की नोट्रे-डेम बेसिलिका","pl":"Bazylika Notre-Dame de Fourvière","ru":"Базилика Нотр-Дам-де-Фурвьер","fi":"Basilica Notre Dame de Fourvière","id":"Basilika Notre-Dame de Fourvière","tr":"Notre-Dame de Fourvière Bazilikası"}},
+    {"id":"w136200148","name":"Lyon Cathedral","names":{"zh":"里昂主教座堂","es":"Catedral de Lyon","fr":"Primatiale Saint-Jean de Lyon","ja":"サン・ジャン大聖堂","de":"Kathedrale von Lyon","pt":"Catedral de Lyon","it":"Cattedrale di Saint-Jean","ko":"리옹 대성당","pl":"Katedra św. Jana Chrzciciela w Lyonie","ru":"Лионский собор","he":"קתדרלת ליון","id":"Katedral Lyon","tr":"Lyon Katedrali","th":"มหาวิหารลียง"}},
+    {"id":"n236376643","name":"Place Bellecour","wikidata":"Q614","names":{"zh":"贝勒库尔广场","es":"Plaza de Bellecour","fr":"Place Bellecour","de":"Place Bellecour","it":"Place Bellecour","pl":"Place Bellecour","ru":"Белькур","he":"פלאס בלקור","id":"Place Bellecour"}},
+    {"id":"w10063012","name":"Hôtel de Ville","facing":80,"wikidata":"Q516","names":{"zh":"里昂市政厅","es":"Hôtel de ville de Lyon","fr":"Hôtel de ville de Lyon","de":"Hôtel de Ville","it":"Hôtel de Ville","ru":"Ратуша Лиона","ne":"लियोनको होटल दे भिल्ले"}},
+    {"id":"w62337459","name":"Tour Part-Dieu","wikidata":"Q5270","names":{"zh":"里昂信贷银行大厦","es":"Torre Crédit Lyonnais","fr":"Tour Part-Dieu","de":"Tour du Crédit Lyonnais","pt":"Tour Part-Dieu","it":"Tour du Crédit Lyonnais","pl":"Tour du Crédit Lyonnais","he":"Tour Part-Dieu","id":"Tour Part-Dieu","ne":"Tour Part-Dieu"}}
+  ],
+  "private": [
+    "n6329734322",
+    "n8245582323",
+    "w125104167",
+    "w1256661530",
+    "w125782965",
+    "w1456851898",
+    "w255537571",
+    "w62338003",
+    "w64930552",
+    "w762032443",
+    "w90337976"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "Métropole de Lyon, Arbres d'alignement",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://data.grandlyon.com/portail/fr/jeux-de-donnees/arbres-alignement-metropole-lyon/info",
+      "used": "Positions, heights and species of the city's own trees. Trees in parks, private gardens and on the slopes come from IGN's LiDAR HD (Licence Ouverte 2.0)"
+    },
+    {
+      "name": "IGN, LiDAR HD surface model",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Shapes and heights of landmarks"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}
