@@ -31,7 +31,7 @@ import { TALL as TALL_GRASS } from "../garden-kinds.mjs";
 import { type Mosaic, type StairFile, stairsOf } from "./stairs.ts";
 import { type FenceFile, fenceline, readFences, yardOf } from "./fences.ts";
 import { type BoxFile, postboxesOf } from "./postboxes.ts";
-import { LAMPED, kindOf as lampKindOf } from "../lamp-kinds.mjs";
+import { LAMPED, kindOf as lampKindOf, placedOf } from "../lamp-kinds.mjs";
 import { junctionsNear } from "./boxes.ts";
 import { postsOf } from "./posts.ts";
 import { FLYING, heldFor, ON_FOOT, rushOf, gearOf } from "./rush.ts";
