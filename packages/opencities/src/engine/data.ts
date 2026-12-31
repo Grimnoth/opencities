@@ -66,3 +66,15 @@ export function howKnown(id: string | 0, facts: Record<string, Facts>, edits: Ed
   return [f.name, f.year, f.architect, f.wikidata, f.website].filter(Boolean).length > 1 ? 2 : 1;
 }
 export const KNOWN = ["Nothing known yet", "A name or one fact", "Several facts", "Checked by a contributor"] as const;
+
+/** What the rooms behind a building's windows look like. 0 is a guess from its height and facade, and `none` keeps plain glass. `buildingFragment` in `shaders.ts` draws them. */
+export const USE = { guess: 0, office: 1, home: 2, hotel: 3, none: 4 } as const;
+const USES: Record<string, number> = {};
+for (const [use, kinds] of [
+  [USE.office, "office commercial company government public civic bank university college school hospital clinic courthouse townhall kindergarten library police fire_station"],
+  [USE.home, "apartments residential house detached semidetached_house terrace dormitory bungalow flats"],
+  [USE.hotel, "hotel love_hotel hostel guest_house motel"],
+  [USE.none, "church place_of_worship cathedral chapel mosque temple synagogue shrine monastery industrial warehouse factory manufacture parking garage garages hangar train_station transportation stadium sports_hall power transformer_tower barn shed ruins museum theatre cinema"],
+] as const) for (const kind of kinds.split(" ")) USES[kind] = use;
+/** What the map says a building is used for, as one of `USE`. */
+export const useOf = (facts?: Facts) => (facts?.use && USES[facts.use]) || USE.guess;

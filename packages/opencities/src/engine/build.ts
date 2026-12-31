@@ -123,7 +123,8 @@ const UNITS_WITHIN = 1600;
 
 export type Known = (id: string | 0) => number;
 
-export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" | "gone" | "joinedFrom">, ground: Ground, known: Known, look?: Look, numbers = numbersOf(data.buildings.length, data.gone), localRoofs = false, packed = false) {
+/** `use` is what each building is used for, as one of `USE` in data.ts. It shares a number with how much is known, four apart, so the shader can tell both. */
+export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" | "gone" | "joinedFrom">, ground: Ground, known: Known, look?: Look, numbers = numbersOf(data.buildings.length, data.gone), localRoofs = false, packed = false, use: Known = () => 0) {
   let foot = 0;
   const all = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4 });
   type About = readonly [seed: number, kind: number, facade: number, height: number];
@@ -156,7 +157,7 @@ export function buildingGeometry(data: Pick<SceneData, "buildings" | "stadiums" 
     foot = under.foot;
     const k = known(id);
     const s = (index * 7.31) % 97;
-    const facade = facadeOf(height / 2, rollOf(index, 1), look?.glass), about = [s, k, facade, h] as const;
+    const facade = facadeOf(height / 2, rollOf(index, 1), look?.glass), about = [s, k + 4 * use(id), facade, h] as const;
     const bay = bayOf(facade, k, height / 2, s, look?.front);
     // Each long wall holds a whole number of windows. Short pieces of a curve share them.
     let bays = 0;
@@ -413,7 +414,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   // Buildings that stand and buildings that fade in share one program. three.js would make a second one for NormalBlending, and here NoBlending looks the same.
   const paintOf = ({ PAINT, MODEL, SURFACES, INSIDE }: Defines, show = { value: 1 }) => {
     const material = new THREE.ShaderMaterial({
-      defines: { PAINT: 1, ...(MODEL ? { MODEL: 1 } : { SURFACES: 1 }), ...((MODEL || INSIDE) && dark), ...extra.defines },
+      defines: { PAINT: 1, ...(MODEL ? { MODEL: 1 } : { SURFACES: 1 }), ...(!MODEL && !detail.small && { ROOMS: 1 }), ...((MODEL || INSIDE) && dark), ...extra.defines },
       vertexShader: buildingVertex, fragmentShader: buildingFragment,
       uniforms: { ...lit, ...extra.uniforms, ...(SURFACES ? surfaces.uniforms : plain), uPainted: { value: Boolean(PAINT) }, uShow: show },
       side: THREE.DoubleSide, transparent: show.value < 1, blending: show.value < 1 ? THREE.NormalBlending : THREE.NoBlending,
@@ -528,12 +529,12 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
     return out;
   };
   const squareSteps = (spot: Spot, rows: Rows, put: (make: Standing["make"], defines: Defines, model?: number) => void) => {
-    const { b, p, t, m = [], x = [], k = {} } = rows;
+    const { b, p, t, m = [], x = [], k = {}, u = {} } = rows;
     if (extras.christmas && !homes.includes(rows)) homes.push(rows);
     const known = (id: string | 0) => k[id] ?? 0;
     const steps: (() => void)[] = [], step = (make: Standing["make"], defines: Defines, model?: number) => steps.push(() => put(make, defines, model));
     const own = { ...data, stadiums: [], buildings: b.map(([, ...rest]) => rest as SceneData["buildings"][number]) }, numbers = b.map(([n]) => n), heavy = new Set(x.map(([group]) => group)), sections = [...p.filter((r) => !heavy.has(r[8])), ...t];
-    if (b.length) step(() => buildingGeometry(own, ground, known, look, numbers, extras.stream, true), { SURFACES: 1 });
+    if (b.length) step(() => buildingGeometry(own, ground, known, look, numbers, extras.stream, true, (id) => u[id] ?? 0), { SURFACES: 1 });
     for (const some of inTurn(sections)) {
       const { prepare, make } = partSteps(some, known, ground, look, true);
       steps.push(...prepare);
