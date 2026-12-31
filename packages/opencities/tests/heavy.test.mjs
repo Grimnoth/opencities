@@ -77,3 +77,11 @@ test("a building with far too many triangles is told to become a 3D model", () =
   const b = { id: "w1", name: "A", by: "someone", shapeSources: ["https://example.com/a"], sections: Array.from({ length: 20 }, () => ({ outline, top: 20, roof: "dome", roofHeight: 5 })) };
   assert.match(checkBuilding(b, "w1.json", scene).join("\n"), /over the limit of 45,000/);
 });
+test("a map that is cut again gets the simple versions it had, and a changed building gets a new one", () => {
+  const parts = partsOf("us/seattle", "w12903132"), first = lighten(parts).parts;
+  assert.ok(lighten([...parts]).parts.every((p, i) => p === first[i]));
+  const taller = parts.map((p, i) => (i === parts.length - 1 ? [p[0] + 400, ...p.slice(1)] : p)), again = lighten(taller).parts;
+  assert.equal(taller[0], parts[0]);
+  assert.equal(Math.max(...again.map((p) => p[0])), taller.at(-1)[0]);
+  assert.deepEqual(lighten(parts).parts, first);
+});

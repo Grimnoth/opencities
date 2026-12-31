@@ -1,0 +1,112 @@
+{
+    "id":  "w919686821",
+    "name":  "Palestine Hotel",
+    "by":  "dark13b",
+    "facts":  {
+                  "height":  {
+                                 "value":  47,
+                                 "source":  "https://en.wikipedia.org/wiki/Palestine_Hotel,_Baghdad",
+                                 "checked":  "2026-12-31"
+                             }
+              },
+    "shapeSources":  [
+                         "https://www.openstreetmap.org/way/919686821",
+                         "https://en.wikipedia.org/wiki/Palestine_Hotel,_Baghdad",
+                         "https://commons.wikimedia.org/wiki/File:Palestine_Meridian_hotel_and_Ishtar_Sheraton_hotel.jpg",
+                         "https://commons.wikimedia.org/wiki/File:The_Baghdad_Meridien_Hotel_-_Flickr_-_Al_Jazeera_English.jpg"
+                     ],
+    "notes":  "1982 16-story hotel on Firdos Square (~47 m per OpenStreetMap and Wikipedia). Modeled as copyright-safe simple podium, slab tower, and rooftop mechanical penthouse per Iraq copyright rules.",
+    "sections":  [
+                     {
+                         "outline":  [
+                                         [
+                                             33.315447,
+                                             44.418796
+                                         ],
+                                         [
+                                             33.315421,
+                                             44.418898
+                                         ],
+                                         [
+                                             33.315371,
+                                             44.418932
+                                         ],
+                                         [
+                                             33.315285,
+                                             44.418903
+                                         ],
+                                         [
+                                             33.314989,
+                                             44.418265
+                                         ],
+                                         [
+                                             33.315011,
+                                             44.418172
+                                         ],
+                                         [
+                                             33.315061,
+                                             44.418138
+                                         ],
+                                         [
+                                             33.31515,
+                                             44.418158
+                                         ]
+                                     ],
+                         "base":  0,
+                         "top":  8.0,
+                         "wall":  "#d6ccb8",
+                         "roofColor":  "#c4baaa",
+                         "windows":  "bands"
+                     },
+                     {
+                         "outline":  [
+                                         [
+                                             33.31543,
+                                             44.418809
+                                         ],
+                                         [
+                                             33.315133,
+                                             44.41817
+                                         ],
+                                         [
+                                             33.315004,
+                                             44.418257
+                                         ],
+                                         [
+                                             33.315301,
+                                             44.418896
+                                         ]
+                                     ],
+                         "base":  8.0,
+                         "top":  43.5,
+                         "wall":  "#dfd7c7",
+                         "roofColor":  "#ccc3b4",
+                         "windows":  "bands"
+                     },
+                     {
+                         "outline":  [
+                                         [
+                                             33.315321,
+                                             44.418636
+                                         ],
+                                         [
+                                             33.315199,
+                                             44.418373
+                                         ],
+                                         [
+                                             33.315113,
+                                             44.41843
+                                         ],
+                                         [
+                                             33.315235,
+                                             44.418693
+                                         ]
+                                     ],
+                         "base":  43.5,
+                         "top":  47.0,
+                         "wall":  "#cfc6b5",
+                         "roofColor":  "#bfb7a7",
+                         "windows":  "none"
+                     }
+                 ]
+}

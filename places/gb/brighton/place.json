@@ -102,13 +102,15 @@
     "drawn": 41997,
     "sections": 78369,
     "bridges": 103,
-    "trees": 90000,
-    "mappedTrees": 36227,
+    "trees": 89871,
+    "mappedTrees": 36201,
     "measured": 41810,
     "notMeasured": 189,
     "scanned": 15991,
     "chimneys": 16396,
-    "guessed": 189
+    "guessed": 189,
+    "joined": 10238,
+    "blocks": 5359
   },
   "relief": 151,
   "built": "2026-12-26",
@@ -143,6 +145,12 @@
       "license": "Copernicus Sentinel data terms",
       "url": "https://dataspace.copernicus.eu",
       "used": "Colors of the ground. Contains modified Copernicus Sentinel data 2022 and 2023"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ],
   "landmarks": [

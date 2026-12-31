@@ -9,7 +9,7 @@ import { treeGeometry } from "../src/engine/detail.ts";
 import { leafy, variantOf } from "../src/engine/explore/leaves.ts";
 import { levelsOf } from "../src/engine/explore/twigs.ts";
 import { HOURS } from "../src/engine/light.ts";
-import { BANYAN, CHERRY, CONE, KANZAN, LIVEOAK, OPEN, PALM, PARASOL, RED, ROUND, SHAPES, SLENDER, SPREADING, UMBRELLA } from "../src/engine/tree-shapes.mjs";
+import { BANYAN, BOTTLEBRUSH, CHERRY, CONE, EVERGREEN, KANZAN, LIVEOAK, OLIVE, OPEN, PALM, PARASOL, RED, ROUND, SHAPES, SLENDER, SPREADING, STRAWBERRY, UMBRELLA } from "../src/engine/tree-shapes.mjs";
 
 const { sun, beam } = HOURS.afternoon, light = new THREE.Vector3(...sun).normalize();
 const sky = [166, 206, 238], mix = (a, b, t) => a + (b - a) * t;
@@ -56,7 +56,9 @@ function green(shape, seed) {
   const c = [0.22 + 0.12 * seed, 0.28 + 0.09 * seed, 0.15 + 0.06 * seed];
   if (shape === RED) return [0.27 + 0.09 * seed, 0.12 + 0.04 * seed, 0.14 + 0.04 * seed];
   if (shape === OPEN) return c.map((v, i) => mix(v, [0.37, 0.42, 0.34][i], 0.75));
-  const tint = [null, null, [0.72, 0.84, 0.92], [1.02, 1.08, 0.88], [0.70, 0.82, 0.80], [1.22, 1.20, 1.02], [1.20, 1.16, 0.96], [0.74, 0.92, 0.72], [1.20, 1.28, 0.88], null, null, [1.09, 1.23, 0.89], [0.56, 0.72, 0.69], [0.78, 0.99, 0.78], [0.76, 0.85, 0.73]][shape];
+  if (shape === OLIVE) return c.map((v, i) => mix(v, [0.43, 0.46, 0.38][i], 0.75));
+  if (shape === BOTTLEBRUSH) return c.map((v, i) => mix(v * [0.86, 0.93, 0.92][i], [0.62, 0.10, 0.11][i], 0.06));
+  const tint = [null, null, [0.72, 0.84, 0.92], [1.02, 1.08, 0.88], [0.70, 0.82, 0.80], [1.22, 1.20, 1.02], [1.20, 1.16, 0.96], [0.74, 0.92, 0.72], [1.20, 1.28, 0.88], null, null, [1.09, 1.23, 0.89], [0.56, 0.72, 0.69], [0.78, 0.99, 0.78], [0.76, 0.85, 0.73], null, null, [0.62, 0.75, 0.66], null, null, [1.10, 1.20, 0.92], [0.74, 0.88, 0.66], [1.20, 1.28, 0.88]][shape];
   return tint ? c.map((v, i) => v * tint[i]) : c;
 }
 
@@ -68,6 +70,9 @@ function wood(shape) {
   if (shape === PARASOL) return [0.42, 0.29, 0.22];
   if (shape === BANYAN) return [0.49, 0.44, 0.38];
   if (shape === CHERRY || shape === KANZAN) return [0.20, 0.16, 0.15];
+  if (shape === EVERGREEN) return [0.45, 0.42, 0.38];
+  if (shape === OLIVE) return [0.45, 0.42, 0.37];
+  if (shape === STRAWBERRY) return [0.60, 0.27, 0.17];
   return [0.34, 0.29, 0.24];
 }
 
@@ -113,6 +118,7 @@ function whorl(p, n, twig, form, seed, root, cards, leaf) {
 export function compare(shape, levels, seed = 0.137, tall = 12, size = 320, distance = 15, level = 0, view) {
   const angle = seed * 43, wide = 0.85 + 0.4 * (seed * 17.3 % 1), color = green(view?.usual ? 0 : shape, seed * 91.7 % 1);
   if (shape === CONE) for (let k = 0; k < 3; k++) color[k] *= mix([0.89, 0.94, 1.02][k], [1.12, 1.06, 0.97][k], fract(seed * 91.7));
+  if (shape <= ROUND) for (let k = 0; k < 3; k++) color[k] *= mix([0.70, 0.87, 0.92][k], [1.30, 1.17, 0.84][k], fract(fract(seed * 91.7) * 7.3));
   const form = shape === CONE ? coniferForm(seed) : -1;
   const camera = new THREE.PerspectiveCamera(), bark = form === 0 ? [0.52, 0.31, 0.18] : form === 1 ? [0.45, 0.265, 0.17] : wood(shape);
   camera.position.set(-(view?.x ?? 0), 1.65, distance);
@@ -141,7 +147,8 @@ export function compare(shape, levels, seed = 0.137, tall = 12, size = 320, dist
         whorl(p, n, twig, form, seed, root, cards, leaf);
       }
       const up = p.y;
-      p.multiply(new THREE.Vector3(wide, 1, wide)).multiplyScalar(tall);
+      const own = shape <= ROUND ? mix(1, mix(0.74, 1.26, fract(seed * 23.7)) * (1 + mix(-1, 1, fract(seed * 57.1)) * (p.y - 0.62)), THREE.MathUtils.smoothstep(p.y, 0.1, 0.3)) : 1;
+      p.multiply(new THREE.Vector3(wide * own, 1, wide * own)).multiplyScalar(tall);
       p.applyAxisAngle(THREE.Object3D.DEFAULT_UP, -angle);
       n.applyAxisAngle(THREE.Object3D.DEFAULT_UP, -angle);
       const q = p.clone().applyMatrix4(camera.matrixWorldInverse);

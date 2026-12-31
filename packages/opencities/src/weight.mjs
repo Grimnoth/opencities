@@ -36,12 +36,13 @@ export function weightOf(data, center, look, stream = false, houses = undefined,
 }
 
 /** All shapes of one map in megabytes, with its ground, water and streets. The viewer needs it before it loads a neighbor. */
-export async function sizeOf(data, center, look, stream = false, houses = undefined, each = undefined) {
+export async function sizeOf(data, center, look, stream = false, houses = undefined, each = undefined, rails = undefined) {
   // The viewer asks for the screen, and here there is none.
   const screen = { matchMedia: () => ({ matches: false }), innerWidth: 390, innerHeight: 844, devicePixelRatio: 2 }, missing = Object.keys(screen).filter((k) => !(k in globalThis));
   for (const k of missing) globalThis[k] = screen[k];
   try {
     const city = await buildCity(cut(data, center, tilesOf(look), () => 0, stream).base, look, { base: "", photos: null, first: true }, async () => {}), counted = new Set();
+    if (rails) await city.addRails(...rails, center, async () => {}, async () => {});
     let bytes = weightOf(data, center, look, stream, houses, each);
     city.scene.traverse(({ geometry: g }) => { for (const a of g ? [g.index, ...Object.values(g.attributes)] : []) { const array = a?.array ?? a?.data?.array; if (array && !counted.has(array)) { counted.add(array); bytes += array.byteLength; } } });
     city.dispose();
@@ -49,9 +50,17 @@ export async function sizeOf(data, center, look, stream = false, houses = undefi
   } finally { for (const k of missing) delete globalThis[k]; }
 }
 
-export function weightOfPlace(folder) {
+/** What `weightOf` and `sizeOf` ask for, from the files of a place, or as it would be with this `scene`. */
+function drawnOf(folder, scene) {
   const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = withLook(folder, read("place.json")), own = existsSync(join(folder, "buildings")) ? readdirSync(join(folder, "buildings")).filter((f) => f.endsWith(".json")).map((f) => read(`buildings/${f}`)) : [];
-  const scene = read("scene.json");
+  scene = scene ? { ...scene, models: [...(scene.models ?? [])] } : read("scene.json");
   addSites(folder, place, scene, groundOf);
-  return weightOf(applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id), housesOf(folder, place));
+  return [applyEdits(scene, { buildings: Object.fromEntries(own.map((b) => [b.id, b])), businesses: [] }, place.center), place.center, lookOf(place), STREAMED.has(place.id), housesOf(folder, place)];
 }
+/** The bytes that a place's buildings, landmarks and raised roads take. */
+export const weightOfPlace = (folder) => weightOf(...drawnOf(folder));
+/** All shapes of a place in megabytes with its tracks and trains, or what they would take with this `scene`. */
+export const sizeOfPlace = (folder, scene) => {
+  const read = (f) => (existsSync(join(folder, f)) ? JSON.parse(readFileSync(join(folder, f), "utf8")) : null), rails = [read("rails.json"), read("lifts.json")];
+  return sizeOf(...drawnOf(folder, scene), undefined, rails.some(Boolean) ? rails : undefined);
+};

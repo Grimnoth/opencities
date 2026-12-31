@@ -35,6 +35,7 @@
   "population": 662248,
   "populationSource": "City of Vancouver, 2021 Census, https://vancouver.ca/news-calendar/our-city.aspx (checked 2026-12-24)",
   "osm": "relation/1852574",
+  "wikidata": "Q24639",
   "style": "vancouver",
   "maintainers": [
     "gdilla"
@@ -47,10 +48,12 @@
     "floors": 1800,
     "guessed": 6038,
     "sections": 4566,
-    "trees": 90980,
-    "mappedTrees": 39929,
+    "trees": 90913,
+    "mappedTrees": 39903,
     "lidar": 15818,
-    "models": 4
+    "models": 4,
+    "joined": 61763,
+    "blocks": 37699
   },
   "relief": 187,
   "view": {

@@ -55,8 +55,8 @@ export function copenhagenWays(ways) {
     const named = spans.flat().find((pair) => pair.includes(w.id));
     // An unnamed pavement alongside a road is part of that road's bridge.
     if (!named && !t.name && (t.highway === "footway" || t.highway === "path" && t.bicycle !== "designated")) continue;
-    const kind = named ? (named[0] === w.id ? "walk" : "cycle") : (t.name === "Cykelslangen" ? "orange" : t.name === "Lille Langebro" ? "shared" : t.name === "Cirkelbroen" ? "circle" : t.highway === "cycleway" || t.bicycle === "designated" ? "cycle" : "walk");
-    const width = kind === "shared" ? 7 : kind === "circle" ? 4 : Number(t.width) || (kind === "walk" ? 3 : 4);
+    const kind = t.surfaceKind === "model" ? "model" : named ? (named[0] === w.id ? "walk" : "cycle") : (t.name === "Cykelslangen" ? "orange" : t.name === "Lille Langebro" ? "shared" : t.name === "Cirkelbroen" ? "circle" : t.highway === "cycleway" || t.bicycle === "designated" ? "cycle" : "walk");
+    const width = kind === "shared" ? 7 : kind === "circle" ? 4 : t.across || Number(t.width) || (kind === "walk" ? 3 : 4);
     // decksOf adds 80 cm at each edge to motor roads only.
     out.push({ ...w, tags: { ...t, highway: "pedestrian", loose: true, piers: true, across: Math.max(2, Math.min(12, width)), surfaceKind: kind } });
   }

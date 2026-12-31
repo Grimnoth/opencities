@@ -1,0 +1,214 @@
+{
+  "id": "es/gandia",
+  "name": "Gandia",
+  "region": "Valencian Community",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "甘迪亚",
+      "region": "巴伦西亚自治区"
+    },
+    "es": {
+      "name": "Gandía",
+      "region": "Comunidad Valenciana"
+    },
+    "fr": {
+      "name": "Gandia",
+      "region": "Communauté Valencienne"
+    },
+    "ja": {
+      "name": "ガンディア",
+      "region": "バレンシア州"
+    },
+    "de": {
+      "name": "Gandia",
+      "region": "Valencianische Gemeinschaft"
+    },
+    "pt": {
+      "name": "Gandia",
+      "region": "Comunidade Valenciana"
+    },
+    "it": {
+      "name": "Gandia",
+      "region": "Comunità Valenzana"
+    },
+    "ko": {
+      "name": "간디아",
+      "region": "발렌시아주"
+    },
+    "hi": {
+      "name": "Gandia",
+      "region": "वैलेंसियाई समुदाय"
+    },
+    "pl": {
+      "name": "Gandia",
+      "region": "Wspólnota Walencka"
+    },
+    "ru": {
+      "name": "Гандия",
+      "region": "Валенсия"
+    },
+    "he": {
+      "name": "גנדיה",
+      "region": "ולנסיה"
+    },
+    "fi": {
+      "name": "Gandia",
+      "region": "Comunitat Valenciana"
+    },
+    "ar": {
+      "name": "غانديا",
+      "region": "منطقة بلنسية"
+    },
+    "id": {
+      "name": "Gandia",
+      "region": "Comunitat Valenciana"
+    },
+    "tr": {
+      "name": "Gandia",
+      "region": "Valensiya Topluluğu"
+    },
+    "vi": {
+      "name": "Gandia",
+      "region": "Comunitat Valenciana"
+    },
+    "ne": {
+      "name": "Gandia",
+      "region": "Comunitat Valenciana"
+    },
+    "th": {
+      "name": "กันดิอา",
+      "region": "แคว้นบาเลนเซีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.986,
+    -0.17
+  ],
+  "reach": 4000,
+  "population": 82909,
+  "populationSource": "https://www.openstreetmap.org/relation/339514",
+  "qualifies": "Gandia has about 82,909 people.",
+  "osm": "relation/339514",
+  "wikidata": "Q33532",
+  "style": "gandia",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 7065,
+    "drawn": 14323,
+    "recorded": 9,
+    "floors": 1088,
+    "guessed": 13226,
+    "sections": 133,
+    "bridges": 50,
+    "trees": 63165,
+    "mappedTrees": 3165,
+    "canopy": 239965
+  },
+  "relief": 212,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      38.9655,
+      -0.1806
+    ],
+    "facing": 45,
+    "distance": 280,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      39.0072,
+      -0.1639
+    ],
+    "facing": 318
+  },
+  "landmarks": [
+    {
+      "id": "r5940326",
+      "name": "Palau Ducal dels Borja",
+      "wikidata": "Q549063",
+      "names": {
+        "es": "Palacio Ducal de Gandía",
+        "fr": "Palais ducal de Gandie",
+        "de": "Palast des Herzogs von Gandia"
+      }
+    },
+    {
+      "id": "w742264691",
+      "name": "Església de les Escoles Pies",
+      "names": {
+        "es": "Iglesia de las Escuelas Pías"
+      }
+    },
+    {
+      "id": "w1110091987",
+      "name": "Torre del Reloj",
+      "names": {
+        "es": "Torre del Reloj"
+      }
+    },
+    {
+      "id": "r11650235",
+      "name": "Sant Nicolau",
+      "wikidata": "Q11682860",
+      "names": {
+        "es": "Iglesia de San Nicolás",
+        "de": "Sant Nicolau",
+        "hi": "सेंट निकोलस गिरजाघर"
+      }
+    },
+    {
+      "id": "r16380282",
+      "name": "Alqueria del Duc",
+      "wikidata": "Q5803923",
+      "names": {
+        "es": "Alquería del Duc",
+        "fr": "Alqueria del Duc",
+        "de": "Alqueria del Duc",
+        "pt": "Alqueria del Duc",
+        "it": "Alqueria del Duc",
+        "id": "Alqueria del Duc"
+      }
+    }
+  ],
+  "private": ["w1298612234", "w783282985", "w783282991", "w783283002", "w783283011", "w783283022", "w799175574", "w799175577", "w849508817", "w850190226"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, CC BY 4.0 ign.es, through the Overture Maps Foundation",
+      "license": "CC BY 4.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have, and their floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    }
+  ],
+  "heights": "Estimates, and nothing was measured. OpenStreetMap's mappers gave nine buildings a height. About half of the buildings follow a count of floors by OpenStreetMap's mappers or Spain's survey agency. The rest, most of the old town among them, get a likely number of floors"
+}

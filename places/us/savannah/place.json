@@ -129,6 +129,10 @@
   "relief": 22,
   "built": "2026-12-27",
   "added": "2026-12-27",
+  "famousTrees": [
+    {"species": "Quercus virginiana", "streets": ["East Jones Street", "West Jones Street"], "rows": true, "apart": 15, "tall": 13, "source": "https://gosouthsavannah.com/historic-district-and-city/squares-and-parks/trees-and-plants.html", "checked": "2026-12-30"},
+    {"species": "Quercus virginiana", "parks": [[32.069, -81.0955]], "share": 0.6, "source": "https://gosouthsavannah.com/historic-district-and-city/squares-and-parks/trees-and-plants.html", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

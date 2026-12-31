@@ -83,8 +83,8 @@
     33.3415,
     44.391
   ],
-  "reach": 5600,
-  "elevation": 38.9,
+  "reach": 8000,
+  "elevation": 38.3,
   "population": 7216040,
   "populationSource": "https://www.openstreetmap.org/relation/5638803",
   "qualifies": "Baghdad has about 7,216,040 people.",
@@ -96,18 +96,18 @@
   ],
   "photos": null,
   "counts": {
-    "mapped": 23447,
-    "drawn": 23447,
-    "recorded": 193,
-    "floors": 571,
-    "guessed": 22683,
-    "sections": 1893,
-    "bridges": 685,
-    "trees": 13661,
-    "mappedTrees": 6458
+    "mapped": 32087,
+    "drawn": 32087,
+    "recorded": 473,
+    "floors": 768,
+    "guessed": 30846,
+    "sections": 2747,
+    "bridges": 1020,
+    "trees": 14377,
+    "mappedTrees": 7078
   },
-  "relief": 16,
-  "built": "2026-12-25",
+  "relief": 15,
+  "built": "2026-12-31",
   "added": "2026-12-25",
   "view": {
     "at": [
@@ -127,11 +127,92 @@
     "rise": -0.1
   },
   "landmarks": [
-    {"id":"w1058585283","name":"Al-Kadhimiya Mosque","wikidata":"Q154116","names":{"zh":"卡济米耶清真寺","es":"Mezquita Al-Kadhimiya","fr":"Mausolée d'Al-Kadhimiya","ja":"カージマイン・モスク","de":"Al-Kazimiyya-Moschee","ko":"알 카디미야 사원","hi":"अल काज़िमिया मस्जिद","pl":"Meczet Al-Kazimijja","ru":"Аль-Казимия","he":"מסגד כאט'מיה","ar":"العتبة الكاظمية المقدسة","id":"Masjid Al-Kadhimiya","tr":"Musa Kazım Camii"}},
-    {"id":"r1244584","name":"Al-Mustansiriya Madrasa","wikidata":"Q15260416","names":{"es":"Madrasa Mustansiriya","ja":"ムスタンスィリーヤ学院","hi":"मुस्तंसिरिया मदरसा","ru":"Медресе аль-Мустансира","he":"אוניברסיטת אל-מוסתנסריה","ar":"المدرسة المستنصرية","tr":"Müstansıriyye Medresesi"}},
-    {"id":"w1089342601","name":"Al-Shaheed Monument","wikidata":"Q310023","also":["w1089342602"],"names":{"zh":"巴格达殉教者纪念碑","es":"Monumento Al Shaheed","fr":"Monument Al-Shaheed","ja":"アルシャヒード・モニュメント","de":"Al-Schahid-Monument","pt":"Monumento Al-Shaheed","hi":"अल-शहीद स्मारक","ru":"Нусб Аш-Шахид","he":"אנדרטת השהידים","ar":"نصب الشهيد","tr":"Irak Şehitleri Anıtı"}},
-    {"id":"w1091808365","name":"Baghdad Tower","wikidata":"Q1407266","names":{"zh":"巴格达塔","es":"Torre de Bagdad","fr":"Tour de Bagdad","de":"Fernsehturm Bagdad","ko":"바그다드 타워","ru":"Багдадская башня","he":"מגדל בגדאד","ar":"برج بغداد","tr":"Bağdat Kulesi"}},
-    {"id":"r16327620","name":"Baghdad Central Station","wikidata":"Q3544831","names":{"zh":"巴格达中央车站","es":"Estación Central de Bagdad","fr":"Gare centrale de Bagdad","ja":"バグダード・セントラル駅","hi":"बगदाद रेलवे स्टेशन","pl":"Bagdad Centralny","ar":"محطة بغداد المركزية","tr":"Bağdat Garı"}}
+    {
+      "id": "w1058585283",
+      "name": "Al-Kadhimiya Mosque",
+      "wikidata": "Q154116",
+      "names": {
+        "zh": "卡济米耶清真寺",
+        "es": "Mezquita Al-Kadhimiya",
+        "fr": "Mausolée d'Al-Kadhimiya",
+        "ja": "カージマイン・モスク",
+        "de": "Al-Kazimiyya-Moschee",
+        "ko": "알 카디미야 사원",
+        "hi": "अल काज़िमिया मस्जिद",
+        "pl": "Meczet Al-Kazimijja",
+        "ru": "Аль-Казимия",
+        "he": "מסגד כאט'מיה",
+        "ar": "العتبة الكاظمية المقدسة",
+        "id": "Masjid Al-Kadhimiya",
+        "tr": "Musa Kazım Camii"
+      }
+    },
+    {
+      "id": "r1244584",
+      "name": "Al-Mustansiriya Madrasa",
+      "wikidata": "Q15260416",
+      "names": {
+        "es": "Madrasa Mustansiriya",
+        "ja": "ムスタンスィリーヤ学院",
+        "hi": "मुस्तंसिरिया मदरसा",
+        "ru": "Медресе аль-Мустансира",
+        "he": "אוניברסיטת אל-מוסתנסריה",
+        "ar": "المدرسة المستنصرية",
+        "tr": "Müstansıriyye Medresesi"
+      }
+    },
+    {
+      "id": "w1089342601",
+      "name": "Al-Shaheed Monument",
+      "wikidata": "Q310023",
+      "also": [
+        "w1089342602"
+      ],
+      "names": {
+        "zh": "巴格达殉教者纪念碑",
+        "es": "Monumento Al Shaheed",
+        "fr": "Monument Al-Shaheed",
+        "ja": "アルシャヒード・モニュメント",
+        "de": "Al-Schahid-Monument",
+        "pt": "Monumento Al-Shaheed",
+        "hi": "अल-शहीद स्मारक",
+        "ru": "Нусб Аш-Шахид",
+        "he": "אנדרטת השהידים",
+        "ar": "نصب الشهيد",
+        "tr": "Irak Şehitleri Anıtı"
+      }
+    },
+    {
+      "id": "w1091808365",
+      "name": "Baghdad Tower",
+      "wikidata": "Q1407266",
+      "names": {
+        "zh": "巴格达塔",
+        "es": "Torre de Bagdad",
+        "fr": "Tour de Bagdad",
+        "de": "Fernsehturm Bagdad",
+        "ko": "바그다드 타워",
+        "ru": "Багдадская башня",
+        "he": "מגדל בגדאד",
+        "ar": "برج بغداد",
+        "tr": "Bağdat Kulesi"
+      }
+    },
+    {
+      "id": "r16327620",
+      "name": "Baghdad Central Station",
+      "wikidata": "Q3544831",
+      "names": {
+        "zh": "巴格达中央车站",
+        "es": "Estación Central de Bagdad",
+        "fr": "Gare centrale de Bagdad",
+        "ja": "バグダード・セントラル駅",
+        "hi": "बगदाद रेलवे स्टेशन",
+        "pl": "Bagdad Centralny",
+        "ar": "محطة بغداد المركزية",
+        "tr": "Bağdat Garı"
+      }
+    }
   ],
   "unfinished": [
     {
@@ -321,7 +402,19 @@
       "checked": "2026-12-25"
     }
   ],
-  "private": ["w1178446955"],
+  "private": [
+    "w1178446955",
+    "w464059569",
+    "w988816839",
+    "n11290391069",
+    "n12409439102",
+    "n12648277102",
+    "n12893869601",
+    "n13123034003",
+    "n12648277201",
+    "n13313023802",
+    "w445890187"
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -339,7 +432,7 @@
       "name": "dark13b",
       "license": "MIT",
       "url": "https://github.com/dark13b/opencities",
-      "used": "3D models of 13 public-domain historic Baghdad landmarks (Al-Kadhimiya Mosque, Al-Mustansiriya Madrasa, Baghdad Central Station, Al-Qishla, Qishla Clock Tower, Al-Wazeer Mosque, Al-Asifiya Mosque, Suq al-Ghazl Minaret, Abbasid Palace, Zumurrud Khatun Mausoleum, Al-Shaab International Stadium, Shabandar Cafe, and Baghdad Cultural Center)"
+      "used": "3D models of public-domain historic Baghdad landmarks (Al-Kadhimiya Mosque, Al-Mustansiriya Madrasa, Baghdad Central Station, Al-Qishla, Qishla Clock Tower, Al-Wazeer Mosque, Al-Asifiya Mosque, Suq al-Ghazl Minaret, Abbasid Palace, Zumurrud Khatun Mausoleum, Al-Shaab International Stadium, Shabandar Cafe, Baghdad Cultural Center, Abu Hanifa Mosque, Al-Qadiriyya Mosque, Mirjan Mosque, Al-Ahmadiya Mosque, Haydar-Khana Mosque, St. Joseph's Latin Cathedral, Khan Murjan, Bayt al-Hikma Complex & Library Wing, Al-Zahawi Cafe, Khan Shamash, Suq al-Saray Arcade, and seven public plazas with geometric plinths and fountains)"
     }
   ]
 }

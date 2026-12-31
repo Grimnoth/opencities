@@ -1,0 +1,13 @@
+{
+  "about": "Tan, cream and gray stucco with red and brown brick, under gray and brown shingles, between sagebrush hills and the pine slopes of the Carson Range.",
+  "walls": ["#d8c9b0", "#c7b08f", "#a9765c", "#dcd6ca", "#b9b0a2", "#94644f", "#e6ddcd", "#a3a6a6"],
+  "roofs": ["#b5b2ab", "#928f8b", "#cdc9c0"],
+  "ground": "#a89e88",
+  "road": "#626366",
+  "green": "#66804a",
+  "tiles": ["#6a676a", "#7b6858", "#58595c", "#8a7763", "#807a72"],
+  "clear": 30000,
+  "photo": 0.4,
+  "wild": "#9a8f70",
+  "rock": "#94897b"
+}

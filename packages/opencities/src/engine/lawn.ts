@@ -231,6 +231,13 @@ export function lawn(index: Uint32Array, place: Uint16Array, normal: Int8Array, 
       if (x !== lastX || z !== lastZ) { fill(x, z); lastX = x; lastZ = z; }
       mesh.visible = geometry.instanceCount > 0;
     },
+    /** How high the blades stand over a spot, in meters. They thin out and end around whoever walks here. */
+    tall(x: number, z: number) {
+      const k = Math.floor(x * density) - (lastX * density - pad), j = Math.floor(z * density) - (lastZ * density - pad);
+      if (!mesh.visible || k < 0 || j < 0 || k >= width || j >= width || owner[j * width + k] < 0) return 0;
+      const share = (Math.hypot(x - feet.x, z - feet.z) / radius - 0.55) / 0.4, thin = Math.min(1, Math.max(0, share)), white = Math.min(1, Math.max(0, (uniforms.uSnow.value - 0.1) / 0.7));
+      return 0.085 * (1 - thin) * (1 - white);
+    },
     dispose() { mesh.removeFromParent(); geometry.dispose(); material.dispose(); },
   };
 }

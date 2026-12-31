@@ -1,0 +1,52 @@
+{
+  "id": "kosciuszko-bridge-eastbound",
+  "name": "Kosciuszko Bridge, eastbound",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 87.5,
+      "source": "https://en.wikipedia.org/wiki/Kosciuszko_Bridge",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 30,
+  "color": "#d9dcde",
+  "towerColor": "#c3bfb5",
+  "stays": 14,
+  "crossbars": [
+    27
+  ],
+  "legThickness": 1.7,
+  "attach": [
+    52,
+    85
+  ],
+  "width": 26,
+  "towerWidth": 29,
+  "towers": [
+    {
+      "at": [
+        40.72794,
+        -73.92843
+      ],
+      "top": 87.5
+    }
+  ],
+  "ends": [
+    [
+      40.72666,
+      -73.92992
+    ],
+    [
+      40.72872,
+      -73.92753
+    ]
+  ],
+  "shapeSources": [
+    "https://www.roadsbridges.com/bridges/bridge-construction/article/10651393/a-new-bridge-crossing-in-nyc",
+    "https://en.wikipedia.org/wiki/Kosciuszko_Bridge",
+    "https://www.openstreetmap.org/relation/14974754"
+  ],
+  "notes": "Wikipedia gives a tower of 287 ft, 90 ft of room for ships and 56 stay cables, and Roads & Bridges the spans of 624 and 377 ft. Roads & Bridges gives 303 ft for the tower as it was planned. The tower is drawn beside the one of the westbound bridge. The bar between the legs, where the cables are fixed, the thickness of the steel and the colors are estimated."
+}

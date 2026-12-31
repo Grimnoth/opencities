@@ -92,7 +92,7 @@
   "qualifies": "Portland has about 652,503 people.",
   "osm": "relation/186579",
   "wikidata": "Q6106",
-  "style": "city",
+  "style": "portland",
   "maintainers": [
     "zhou-boxuan"
   ],
@@ -109,7 +109,7 @@
     "guessed": 10349,
     "sections": 3100,
     "bridges": 1232,
-    "trees": 67753,
+    "trees": 75637,
     "mappedTrees": 7708,
     "canopy": 276390,
     "measured": 25841,
@@ -655,6 +655,12 @@
     }
   ],
   "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1490064580",
+      "used": "Holladay sidewalk, Oregon Convention Center plaza paths and planted areas"
+    },
     {
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",

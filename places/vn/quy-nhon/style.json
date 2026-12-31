@@ -1,0 +1,12 @@
+{
+  "about": "Narrow painted houses in cream, yellow, white and pale blue-green, and white hotels by the bay, under rust-red and gray metal roofs and flat concrete ones, beside pale sand and green granite hills. Typical and not measured.",
+  "walls": ["#e9e2d1", "#dfcfa6", "#eeebe2", "#c4d2cc", "#d9bfa3", "#bfbbb0"],
+  "roofs": ["#aba79d", "#93908a", "#c2beb3"],
+  "ground": "#aca390",
+  "road": "#646567",
+  "green": "#557d40",
+  "tiles": ["#a1553f", "#8f5645", "#8d9091", "#b3694b", "#6f8796"],
+  "pitched": 0.5,
+  "wild": "#56743f",
+  "glass": 0.3
+}

@@ -1,0 +1,12 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":[],"shops":[
+{"id":"n10745181706","name":"Bagaicha Cafe and Wheels","kind":"cafe","at":[28.78556,83.73237]},
+{"id":"n13110166169","name":"Global IME Bank","kind":"bank","at":[28.78114,83.72176]},
+{"id":"n13111301263","name":"Garden restaurant","kind":"cafe","at":[28.76482,83.71928],"cuisine":"tea"},
+{"id":"n1548806688","name":"Fruit / Vegetable Market","kind":"greengrocer","at":[28.78235,83.7237]},
+{"id":"n1548806715","name":"Repair","kind":"car_repair","at":[28.78056,83.7213]},
+{"id":"n1548806737","name":"Modern Bakery","kind":"bakery","at":[28.785,83.73062]},
+{"id":"n1548806747","name":"Machhapuchchre Bank","kind":"bank","at":[28.78269,83.72487],"checked":"2025-08-31"},
+{"id":"n2004575811","name":"Dhumba Taal Tea and coffee shop","kind":"cafe","at":[28.76474,83.71894],"cuisine":"teahouse","checked":"2025-09-01"},
+{"id":"n6407682068","name":"German Bakery","kind":"bakery","at":[28.78249,83.72425],"cuisine":"coffee_shop"},
+{"id":"n9184337407","name":"Himalayan Java Coffee","kind":"cafe","at":[28.78291,83.72498]}
+]}

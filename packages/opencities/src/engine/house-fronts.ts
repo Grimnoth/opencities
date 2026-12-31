@@ -1,6 +1,7 @@
 // Draws the fronts of styled houses near the camera. Each style has its own file in fronts/.
 import * as THREE from "three";
 import { cornersOf } from "./corners.ts";
+import { ARCH } from "./cubes.ts";
 import { pairs, rollOf } from "./facades.ts";
 import { footing, type Ground } from "./hills.ts";
 import { HOUSES, type Mark } from "./houses.ts";
@@ -11,11 +12,16 @@ import { craftsman, plantation } from "./fronts/bungalow.ts";
 import { halfTimbered } from "./fronts/half-timbered.ts";
 import { canalHouse } from "./fronts/canal-house.ts";
 import { flats } from "./fronts/chicago.ts";
+import { cycladic } from "./fronts/cycladic.ts";
 import { georgian } from "./fronts/georgian.ts";
 import { machiya } from "./fronts/machiya.ts";
 import { spanishRevival, whitewashed } from "./fronts/spanish.ts";
+import { steppedGable } from "./fronts/stepped-gable.ts";
 import type { ShopSpace } from "./explore/shops.ts";
 import { type House, kit, rgb, type Space } from "./fronts/kit.ts";
+import { littleBox } from "./fronts/little-box.ts";
+import { cottage, quarter, shotgun } from "./fronts/new-orleans.ts";
+import { italianate, queenAnne, stick, sunset } from "./fronts/san-francisco.ts";
 import { shophouse } from "./fronts/shophouse.ts";
 import { tokyoConcrete } from "./fronts/tokyo.ts";
 import type { Rows, Spot as Square } from "./squares.ts";
@@ -27,7 +33,7 @@ const FINE = 90;
 /** One mesh holds about this many triangles, so none takes long to finish. */
 const BATCH = 12_000;
 
-const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, machiya, "spanish-revival": spanishRevival, whitewashed };
+const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, italianate, stick, "queen-anne": queenAnne, "sunset-row": sunset, "little-box": littleBox, "french-quarter": quarter, "creole-cottage": cottage, shotgun, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, "stepped-gable": steppedGable, machiya, "spanish-revival": spanishRevival, whitewashed, cycladic };
 /** The styles whose fronts exist, for the tests. */
 export const DRAWN = Object.keys(FRONTS);
 
@@ -39,13 +45,14 @@ function gableOn(ring: THREE.Vector2[], part: Part, i: number, eaves: number): [
   if (part[2] === ROOF.slope) {
     const way = (part[4] * Math.PI) / 180, [dx, dy] = [Math.sin(way), Math.cos(way)], [low, high] = reach(dx, dy), up = (p: THREE.Vector2) => eaves + (rise * (high - p.x * dx - p.y * dy)) / (high - low || 1);
     line = [[0, up(a)], [len, up(b)]];
-  } else if (part[2] === ROOF.gable) {
+  } else if (part[2] === ROOF.gable || part[2] === ROOF.vault) {
     let x = 1, y = 0, longest = 0;
     ring.forEach((c, n) => { const d = ring[(n + 1) % ring.length], l = c.distanceTo(d); if (l > longest) { longest = l; x = (d.x - c.x) / l; y = (d.y - c.y) / l; } });
     let [ax, ay] = [-y, x];
     const [l0, l1] = reach(x, y), [w0, w1] = reach(ax, ay);
     if ((w1 - w0 > l1 - l0) !== (part[4] === 1)) [ax, ay] = [x, y];
     const [low, high] = reach(ax, ay), ridge = (low + high) / 2, half = (high - low) / 2 || 1, p = a.x * ax + a.y * ay - ridge, q = b.x * ax + b.y * ay - ridge, up = (off: number) => eaves + rise * (1 - Math.abs(off) / half);
+    if (part[2] === ROOF.vault) return Math.abs(p - q) < half ? undefined : ARCH.map(([s, h]) => [s * len, eaves + rise * h]);
     line = [[0, up(p)], ...(p * q < 0 ? [[(len * p) / (p - q), eaves + rise] as [number, number]] : []), [len, up(q)]];
   } else return;
   return line.some(([, h]) => h > eaves + 0.3) ? line : undefined;
@@ -66,8 +73,8 @@ export function spacesOn(a: THREE.Vector2, b: THREE.Vector2, foot: number, shops
 const side = (ring: THREE.Vector2[], i: number) => (i < 0 ? undefined : ring[(i + 1) % ring.length].clone().sub(ring[i]).normalize());
 
 type Wall = [a: THREE.Vector2, b: THREE.Vector2];
-/** Draws the fronts of the houses near a spot, nearest first. Give it the squares around the view. It yields each finished batch, and nothing after a step without one. */
-export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: number, walking: boolean, small: boolean, shops: readonly ShopSpace[] = [], /** Collects the walls that got a front. */ walls: Wall[] = []): Generator<THREE.BufferGeometry | undefined, void> {
+/** Draws the fronts of the houses near a spot, nearest first. Give it the squares around the view. It yields each finished batch, and nothing after a step without one. In the end it returns how far away the last house with a front is. */
+export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: number, walking: boolean, small: boolean, shops: readonly ShopSpace[] = [], /** Collects the walls that got a front. */ walls: Wall[] = []): Generator<THREE.BufferGeometry | undefined, number> {
   const near: { away: number; style: string; mark: Mark; part: Part; all: Part[] }[] = [], reach = walking ? REACH.walking : REACH.above;
   for (const rows of squares) {
     yield;
@@ -88,31 +95,38 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
     yield;
     const [group, , front, free, gap, shop, walk] = mark, ring = pairs(part.slice(10) as number[]), { foot, rise } = footing(ground, all.flatMap((p) => pairs(p.slice(10) as number[]))), eaves = (part[0] - part[3]) / 2 + rise, seed = (group * 7.31) % 97;
     const draw = FRONTS[style], way = side(ring, front);
+    const sides = ring.map((a, i) => {
+      const b = ring[(i + 1) % ring.length], len = a.distanceTo(b), street = !!way && (b.x - a.x) * way.x + (b.y - a.y) * way.y > len * 0.9;
+      return { a, b, len, street, free: Math.floor(free / 2 ** i) % 2 === 1 };
+    });
+    // Where the front steps back, only its widest other wall can have the door.
+    const beside = sides.reduce((best, w, i) => (i !== front && w.street && w.free && w.len > (sides[best]?.len ?? 0) ? i : best), -1);
     for (let i = 0; i < ring.length; i++) {
-      const a = ring[i], b = ring[(i + 1) % ring.length], len = a.distanceTo(b), street = !!way && (b.x - a.x) * way.x + (b.y - a.y) * way.y > len * 0.9;
-      if (len < 0.4 || (i !== front && (!HOUSES[style].around || Math.floor(free / 2 ** i) % 2 === 0))) continue;
+      const { a, b, len, street, free: open } = sides[i];
+      if (len < 0.4 || (i !== front && (!(HOUSES[style].around || (HOUSES[style].wings && street)) || !open))) continue;
       const spaces = spacesOn(a, b, foot, shops);
       walls.push([a, b]);
-      const k = kit(mesh, { a, dx: (b.x - a.x) / len, dy: (b.y - a.y) / len, len, foot }, seed, spaces);
-      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
+      const dx = (b.x - a.x) / len, dy = (b.y - a.y) / len, k = kit(mesh, { a, dx, dy, len, foot }, seed, spaces);
+      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, base: part[1] ? part[1] / 2 + rise : 0, lift: rise, under: (u, v) => ground(a.x + dx * u + dy * v, -(a.y + dy * u - dx * v)) - foot, round: part[2] === ROOF.vault, nth: mark[1] * 9 + i, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
     }
     if (mesh.used() < Math.min(left, BATCH * 3)) continue;
     left -= mesh.used();
     yield mesh.done(true);
     mesh = fresh();
-    if (left <= 0) return;
+    if (left <= 0) return away;
   }
   if (mesh.used()) yield mesh.done(true);
+  return reach;
 }
 
 /** Keeps the fronts around the view on the map. `near` works for about a millisecond each time and says whether there is more to do. */
-export function frontsOf(scene: THREE.Scene, ground: Ground, paint: () => THREE.Material, small: boolean) {
+export function frontsOf(scene: THREE.Scene, ground: Ground, paint: () => THREE.Material, small: boolean, /** The middle and the reach of the finished fronts, for walls that have painted openings further out. */ faced = new THREE.Vector3()) {
   // While new fronts are made, the old ones stay. Where both stand they are the same.
   let drawn: THREE.Mesh[] = [], old: THREE.Mesh[] = [], making: ReturnType<typeof houseFronts> | undefined, at = { x: Infinity, z: Infinity, made: -1, walking: false };
   let minded: readonly ShopSpace[] = [], walls: Wall[] = [], started = 0;
   const drop = (list: THREE.Mesh[]) => { for (const m of list.splice(0)) { m.removeFromParent(); m.geometry.dispose(); } };
   return {
-    clear() { making = undefined; at.x = Infinity; drop(old); drop(drawn); },
+    clear() { making = undefined; faced.z = 0; at.x = Infinity; drop(old); drop(drawn); },
     near(squares: { box: Square["box"]; rows: Rows }[], x: number, z: number, made: number, walking: boolean, /** The wall that shops take, while someone walks there. */ shops: readonly ShopSpace[] = []) {
       // Shops go up one after another, so their houses are drawn again at most once a second.
       if (shops !== minded && !making && performance.now() - started > 1000) {
@@ -132,9 +146,10 @@ export function frontsOf(scene: THREE.Scene, ground: Ground, paint: () => THREE.
       const start = performance.now();
       while (performance.now() - start < 1.2) {
         const { done, value } = making.next();
-        if (value) { const own = new THREE.Mesh(value, paint()); own.renderOrder = 10; scene.add(own); drawn.push(own); return true; }
+        if (value instanceof THREE.BufferGeometry) { const own = new THREE.Mesh(value, paint()); own.renderOrder = 10; scene.add(own); drawn.push(own); return true; }
         if (!done) continue;
         making = undefined;
+        faced.set(at.x, at.z, value ?? 0);
         drop(old);
         return false;
       }

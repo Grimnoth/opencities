@@ -1,0 +1,108 @@
+{
+  "id": "w96366447",
+  "name": "Top of the Mountain Building",
+  "by": "groundscoreapp2",
+  "facts": {
+    "height": {
+      "value": 16.6,
+      "source": "https://www.usgs.gov/3d-elevation-program",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/96366447",
+    "https://commons.wikimedia.org/wiki/File:Stone_Mountain_SkyRide_Platform.jpg"
+  ],
+  "notes": "Wing outlines from OpenStreetMap; roof heights above the 504.6 m average ground measured from the 2018 USGS 3DEP laser scan (GA_Statewide_B3_2018). The curved teal standing-seam metal roof, white steel/glass upper Skyride pavilion, and granite observation base are estimated from the Wikimedia Commons photo; the open truss frame of the cable-car bay is drawn as a glass-and-white upper volume.",
+  "sections": [
+    {
+      "outline": [
+        [33.8055383, -84.145681],
+        [33.8055383, -84.1454907],
+        [33.8054071, -84.1454907],
+        [33.8054071, -84.145681]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "roof": "gable",
+      "roofHeight": 2.5,
+      "wall": "#c2bcb0",
+      "roofColor": "#459386",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [33.8055508, -84.1454907],
+        [33.8055508, -84.1452334],
+        [33.8053847, -84.1452334],
+        [33.8053847, -84.1454907]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "roof": "flat",
+      "wall": "#b8b2a6",
+      "roofColor": "#8b8f91",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [33.8055508, -84.1454907],
+        [33.8055508, -84.1452334],
+        [33.8053847, -84.1452334],
+        [33.8053847, -84.1454907]
+      ],
+      "base": 10.5,
+      "top": 14.5,
+      "roof": "gable",
+      "roofHeight": 2.5,
+      "wall": "#e2dfd6",
+      "roofColor": "#459386",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [33.8055374, -84.1452334],
+        [33.8055374, -84.1450518],
+        [33.8054071, -84.1450518],
+        [33.8054071, -84.1452334]
+      ],
+      "base": 0,
+      "top": 10.5,
+      "roof": "gable",
+      "roofHeight": 2.5,
+      "wall": "#c2bcb0",
+      "roofColor": "#459386",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [33.8055515, -84.1450726],
+        [33.805684, -84.1450037],
+        [33.8056003, -84.1447704],
+        [33.8054659, -84.1448402]
+      ],
+      "base": 0,
+      "top": 8.5,
+      "roof": "flat",
+      "wall": "#b8b2a6",
+      "roofColor": "#8b8f91",
+      "windows": "glass"
+    },
+    {
+      "outline": [
+        [33.8055515, -84.1450726],
+        [33.805684, -84.1450037],
+        [33.8056003, -84.1447704],
+        [33.8054659, -84.1448402]
+      ],
+      "base": 8.5,
+      "top": 16.6,
+      "roof": "gable",
+      "roofHeight": 3.4,
+      "wall": "#e2dfd6",
+      "roofColor": "#459386",
+      "windows": "glass"
+    }
+  ]
+}

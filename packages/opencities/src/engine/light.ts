@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { LIGHT, SUN } from "./shaders.ts";
 import type { skyUniforms } from "./sky.ts";
+import { tunnelLight } from "./tunnel-light.ts";
 import { spillUniforms } from "./spill.ts";
 
 export type Time = "sunrise" | "noon" | "afternoon" | "sunset" | "night";
@@ -45,13 +46,13 @@ export const close = (from: THREE.Vector3, to: Spot) => from.angleTo(at(to)) < 0
 
 /** One city's light. Every material shares these uniforms, so a new time of day reaches all of them at once. */
 export function buildLight() {
-  const start = HOURS.afternoon;
+  const start = HOURS.afternoon, tunnels = tunnelLight();
   const uniforms = {
     uSky: { value: color(start.sky) }, uMid: { value: color(start.mid) }, uHorizon: { value: color(start.horizon) },
     uSun: { value: at(start.sun).normalize() }, uDisc: { value: at(start.disc).normalize() }, uLamp: { value: at(start.disc).normalize().negate() },
     uBeam: { value: at(start.beam) }, uShade: { value: at(start.shade) }, uGround: { value: at(start.ground) }, uGlare: { value: at(start.glare) },
     uDark: { value: start.dark }, uNight: { value: start.night },
-    uDome: { value: null as THREE.Texture | null }, uAir: { value: 0 }, ...spillUniforms(),
+    uDome: { value: null as THREE.Texture | null }, uAir: { value: 0 }, ...tunnels.uniforms, ...spillUniforms(),
     /** Rain and snow by height, see frostAt in shaders.ts. */
     uFrost: { value: new THREE.Vector3() },
   };
@@ -61,7 +62,7 @@ export function buildLight() {
   let crept = false;
   const place = () => { u.uSun.value.set(...hour.sun).normalize(); u.uDisc.value.set(...hour.disc).normalize(); if (hour.lamp) u.uLamp.value.set(...hour.lamp).normalize(); else u.uLamp.value.copy(u.uDisc.value).negate(); beam.set(...hour.beam); glare.set(...hour.glare); dark = hour.dark; crept = false; };
   return {
-    uniforms,
+    uniforms, tunnels,
     /** Takes the color of the air from the drawn sky, so what is far away fades into the sky behind it. */
     breathe(sky: ReturnType<typeof skyUniforms>, storm: number) { uniforms.uDome.value = sky.uDome.value; uniforms.uAir.value = sky.uDome.value ? sky.uDrawn.value * (1 - storm) : 0; },
     /** Takes the light of another moment. A sun that moved only a little, as it does while someone watches, moves without fading out first. */

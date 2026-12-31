@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import { endsAtBorder, PHOTOS, photosAt } from "../src/builder/ground.mjs";
-import { leafy, levelsOf, lightUp, nztm, roofOf, sheetAt, trust } from "../src/builder/newzealand.mjs";
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { after, test } from "node:test";
+import sharp from "sharp";
+
+const folder = mkdtempSync(join(tmpdir(), "newzealand-")), before = process.env.OPENCITIES_CACHE, real = globalThis.fetch;
+process.env.OPENCITIES_CACHE = folder;
+const { endsAtBorder, PHOTOS, photosAt } = await import("../src/builder/ground.mjs");
+const { leafy, levelsOf, lightUp, nztm, openSurvey, roofOf, sheetAt, trust } = await import("../src/builder/newzealand.mjs");
+if (before === undefined) delete process.env.OPENCITIES_CACHE; else process.env.OPENCITIES_CACHE = before;
+after(() => { globalThis.fetch = real; rmSync(folder, { recursive: true }); });
 
 test("a spot lands where New Zealand's own grid puts it", () => {
   // The grid's origin is 173 degrees east, 1,600 km from its false edge, and it shrinks by 0.9996 along that line.
@@ -65,6 +74,33 @@ test("deep shade turns green where the satellite saw forest, sunlight stays as i
 
 test("Milford's photos reach past the map, and are used nowhere else in New Zealand", () => {
   assert.equal(photosAt("nz", [-44.655, 167.905]), PHOTOS.nz);
-  assert.equal(photosAt("nz", [-36.85, 174.76]), null);
+  assert.equal(photosAt("nz", [-41.29, 174.78]), null);
+  assert.notEqual(photosAt("nz", [-36.85, 174.76]), PHOTOS.nz);
   assert.deepEqual([PHOTOS.nz, PHOTOS.br, PHOTOS.us, null].map(endsAtBorder), [false, true, false, false]);
+});
+
+/** A photo file of one tile, 512 pixels of 1 m, whose corner is at a spot on the grid. */
+function photoFile(west, north, tile) {
+  const head = Buffer.alloc(1024), tags = [[256, 4, 1, 512], [257, 4, 1, 512], [259, 3, 1, 50001], [322, 3, 1, 512], [324, 4, 1, 40000], [325, 4, 1, tile.length], [33550, 12, 3, 400], [33922, 12, 6, 440]];
+  head.write("II", 0, "latin1"); head.writeUInt16LE(42, 2); head.writeUInt32LE(8, 4); head.writeUInt16LE(tags.length, 8);
+  tags.forEach(([tag, kind, count, v], i) => { const p = 10 + i * 12; head.writeUInt16LE(tag, p); head.writeUInt16LE(kind, p + 2); head.writeUInt32LE(count, p + 4); if (kind === 3) head.writeUInt16LE(v, p + 8); else head.writeUInt32LE(v, p + 8); });
+  head.writeDoubleLE(1, 400); head.writeDoubleLE(west, 440 + 24); head.writeDoubleLE(north, 440 + 32);
+  return Buffer.concat([head, Buffer.alloc(40000 - head.length), tile]);
+}
+
+test("another survey is read by its description, and a tile that was cut off is asked for again", async () => {
+  const spot = [-41.29, 174.78], [east, north] = nztm(...spot), tile = await sharp({ create: { width: 512, height: 512, channels: 3, background: { r: 200, g: 90, b: 40 } } }).webp({ lossless: true }).toBuffer();
+  const file = photoFile(Math.floor(east) - 256, Math.floor(north) + 256, tile), asked = [];
+  let cut = 1;
+  globalThis.fetch = async (url, { headers }) => {
+    const [from, to] = headers.Range.match(/\d+/g).map(Number), whole = file.subarray(from, to + 1);
+    asked.push([String(url), from]);
+    return new Response(from === 40000 && cut-- > 0 ? whole.subarray(0, whole.length >> 1) : whole, { status: 206 });
+  };
+  const at = await openSurvey({ from: "https://example.org/wellington", scale: 1000, cell: 1, photo: true }, [spot[0] - 0.0002, spot[1] - 0.0002, spot[0] + 0.0002, spot[1] + 0.0002], 1);
+  globalThis.fetch = real;
+  assert.deepEqual(at(east, north).map(Math.round), [200, 90, 40]);
+  assert.equal(at(east + 5000, north), null);
+  assert.ok(asked.every(([url]) => url === `https://example.org/wellington/${sheetAt(east, north, 1000)}.tiff`), asked.join(" "));
+  assert.equal(asked.filter(([, from]) => from === 40000).length, 2);
 });

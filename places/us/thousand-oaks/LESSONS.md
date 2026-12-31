@@ -12,7 +12,7 @@ npm run roads -- places/us/thousand-oaks --extract .cache/ThousandOaks-inland.os
 ```
 
 - **Take the coastline out of the extract first.** The city is inland, but a wide extract holds a piece of Malibu's coast that ends in the middle. The builder then found no land at all, took everything for sea, and left out every lake and pool, with no warning. If `water` in `scene.json` is empty, this is why. With the coastline gone, Westlake Lake and 126 others came back.
-- **Then repair what comes back from OpenStreetMap.** Its website for the Stagecoach Inn Museum was reported to lead to an unrelated site, and its opening hours are out of date, so both are left out of `facts.json` and `about.json`. Civic Arts Plaza has no name or address there, so both are added by hand.
+- **Then repair what comes back from OpenStreetMap.** Its website for the Stagecoach Inn Museum was reported to lead to an unrelated site, and its opening hours are out of date, so both are left out of `facts.json` and `about.json`. Civic Arts Plaza has no name or address there, so both are added by hand. Teledyne's headquarters, `w1379407391`, has an old name there. Its file in `buildings/` corrects the page, but the search reads `facts.json`, so change the name there too.
 
 ## Heights
 

@@ -96,7 +96,7 @@
   "qualifies": "Austin has about 974,447 people.",
   "osm": "relation/113314",
   "wikidata": "Q16559",
-  "style": "city",
+  "style": "texas",
   "maintainers": [
     "zhou-boxuan"
   ],
@@ -113,11 +113,13 @@
     "guessed": 3397,
     "sections": 2332,
     "bridges": 1194,
-    "trees": 85590,
-    "mappedTrees": 7431,
+    "trees": 82277,
+    "mappedTrees": 7419,
     "canopy": 289284,
     "measured": 21740,
-    "notMeasured": 4271
+    "notMeasured": 4271,
+    "joined": 52322,
+    "blocks": 36236
   },
   "relief": 101,
   "built": "2026-12-26",

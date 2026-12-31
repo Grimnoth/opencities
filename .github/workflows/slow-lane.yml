@@ -1,0 +1,64 @@
+name: Slow lane
+# Everything that isn't only places. A train leaves when three are ready, or one has waited an hour, and never waits for the fast lane. site/scripts/train.mjs sorts them by their files. docs/reviewing.md explains it under "Two lanes".
+on:
+  schedule:
+    - cron: "7,27,47 * * * *"
+  push: # GitHub often starts a schedule late or not at all, and main changes many times an hour
+    branches: [main]
+  workflow_run: # A pull request may just have become ready. Nothing from the event is used, because a pull request can start one
+    workflows: [Check, Full check, Claude review]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: slow-lane
+jobs:
+  train: # run-train.mjs looks for this name
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS != 'off'
+    uses: ./.github/workflows/train.yml
+    with:
+      lane: slow
+    permissions: # It only reads
+      contents: read
+      actions: read
+      checks: read
+      statuses: read
+      pull-requests: read
+      issues: read
+  land: # Puts it on main with one push. The same in both lanes, and not in train.yml, because GitHub gives a shared workflow no secret by itself
+    needs: train
+    if: "!cancelled() && needs.train.result == 'success' && needs.train.outputs.cars != '' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS == 'land'"
+    environment: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+      actions: read # Whether main itself works
+      pull-requests: write # The labels and the thank-you
+      issues: write # The labels
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.MERGE_KEY }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            site/scripts
+            site/src/lib
+            site/src/i18n
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/scripts/run-train.mjs land --go
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRAINS: ${{ vars.TRAINS }}
+          LANE: slow
+          TRAIN_MINUTES: ${{ vars.TRAIN_MINUTES }}
+          TRAIN: ${{ needs.train.outputs.train }}
+          TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }}
+          TAKE_BACK: ${{ vars.TAKE_BACK }}
+          RULES: ${{ vars.RULES }}
+          SECOND_READ: ${{ vars.SECOND_READ }}

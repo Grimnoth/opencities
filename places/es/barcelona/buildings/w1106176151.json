@@ -1,0 +1,14 @@
+{
+  "id": "w1106176151",
+  "name": "Edifici de restauració al costat del Pavelló 1",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The open floor data give two levels beside Hall 1. A low block replaces the generated 24.5 m estimate. Height, glazing and colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3743383,2.1520023],[41.3741272,2.152146],[41.3742215,2.1523915],[41.3744326,2.1522478]],"top":8.7,"wall":"#d1c1aa","windows":"bands","roofColor":"#afa79b"}
+  ]
+}

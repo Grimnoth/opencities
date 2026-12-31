@@ -1,9 +1,9 @@
 import { speciesShape } from "../plants.mjs";
-import { BANYAN, ROUND } from "../../engine/tree-shapes.mjs";
+import { BANYAN, EVERGREEN } from "../../engine/tree-shapes.mjs";
 import { getJson } from "../net.mjs";
 
-/** Street figs here are mostly clipped Indian laurels. Draw them all round, without the hanging roots of a banyan in Hawaiʻi. */
-const shapeHere = (name) => { const shape = speciesShape(name); return shape === BANYAN ? ROUND : shape; };
+/** Street figs here are mostly clipped Indian laurels. Draw them all with dense dark crowns, without the hanging roots of a banyan in Hawaiʻi. */
+const shapeHere = (name) => { const shape = speciesShape(name); return shape === BANYAN ? EVERGREEN : shape; };
 
 export default {
   box: [37.7, -122.53, 37.87, -122.35],

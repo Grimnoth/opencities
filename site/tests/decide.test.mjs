@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { alone, ask, decide } from "../src/lib/ask.ts";
-import { BATCH, batchOf, closedSince, doesOf, isSent, saidOf, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
+import { aged, BATCH, batchOf, closedSince, doesOf, isSent, LATEST, saidOf, SPARE, submit, undo, undoOf, withoutGo } from "../src/lib/decide.ts";
 import { leave } from "../src/lib/one.ts";
 import { clearedBy, mergersOf, objection } from "../scripts/auto-merge.mjs";
 import { answers, keptOf, MARKER, restore } from "../src/lib/decisions.ts";
@@ -102,7 +102,18 @@ test("a dry run says what can't be sent, and writes nothing", async () => {
   assert.deepEqual([1, 2, 3, 4, 5].map((n) => got[n].why ?? got[n].ok), ["look", "look", "look", "look", "ready"]);
   const twins = hub([{ number: 1 }, { number: 2, head: headOf(1) }]);
   assert.deepEqual((await send(twins, [said(1)], { dry: true }))[1], { why: "twin", who: "#2" });
-  for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "card", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
+  for (const main of ["e".repeat(40), ""]) assert.equal((await send(hub([{ number: 1 }]), [said(1, "Go", { main })], { dry: true }))[1].why, "old", "a choice beside a main of long ago, or of nobody knows when, has to be made again");
+});
+
+test("a city or a building that is assigned to somebody else can be approved, unless they are keeping it", async () => {
+  const files = ["places/us/bath/scene.json"], assigned = ["andyszy"], keeping = (login) => [{ id: "k", author: { __typename: "User", login }, editor: null, authorAssociation: "MEMBER", lastEditedAt: null, body: "Keeping this", url: `${PR}/1#issuecomment-1`, createdAt: iso(START - 1e6), updatedAt: iso(START - 1e6) }];
+  const mia = async (more) => { const got = (await send(hub([{ number: 1, files, assigned, ...more }], { me: "mia" }), [said(1)], { dry: true }))[1]; return got.why ?? got.ok; };
+  assert.equal(await mia({}), "ready");
+  assert.equal(await mia({ comments: keeping("andyszy") }), "assigned");
+  assert.equal(await mia({ comments: keeping("william-wei-zhu") }), "ready", "only for whom it is assigned to");
+  assert.equal(await mia({ files: [...files, "site/src/lib/a.ts"] }), "role", "app-level");
+  assert.equal(await mia({ author: "mia" }), "role", "their own");
+  assert.equal(await mia({ reviews: [{ author: { __typename: "User", login: "andyszy" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", body: "", submittedAt: iso(START - 1e6), lastEditedAt: null, commit: { oid: headOf(1) } }] }), "changes");
 });
 
 test("a choice counts only for the card that was on the page", async () => {
@@ -154,7 +165,7 @@ test("when Claude isn't sure, a Go says so in a comment first, as a train asks f
   const h = hub([{ number: 1, claude: ["PENDING", "Claude isn't sure, so a person decides"] }, { number: 2, claude: ["PENDING", "Claude isn't sure, so a person decides"] }]);
   const got = await send(h, [said(1), said(2, "Go", { note: "The sizes are fine." })]);
   assert.deepEqual([got[1].ok, got[2].ok], ["train", "train"]);
-  assert.equal(h.wrote[0], `POST issues/1/comments Clearing ${headOf(1)}: andyszy decided it on the review queue, https://opencities.dev/dev/queue.`);
+  assert.equal(h.wrote[0], `POST issues/1/comments Clearing ${headOf(1)}: andyszy decided it on the approvals queue, https://opencities.dev/dev/approvals-queue.`);
   assert.equal(h.wrote[1], `POST issues/2/comments Clearing ${headOf(2)}: The sizes are fine.`);
   assert.equal(h.train(1), "takes it");
 });
@@ -272,6 +283,15 @@ test("a choice keeps the main that was on the page when it was made, whatever th
   assert.deepEqual([1, 2].map((n) => clearedBy(h.state.get(n).mark, { number: n, author: "ana", files: h.state.get(n).files }, PEOPLE).read), [OLD.slice(0, 12), MAIN.slice(0, 12)]);
 });
 
+test("a Go that nobody sent for a long time has to be chosen again", () => {
+  const item = { number: 1, head: headOf(1), card: null }, now = iso(START), hours = (n) => iso(START - n * 3_600_000);
+  const kept = (choice, read) => aged(restore([item], { 1: { sha: headOf(1), card: "", head: headOf(1), choice, note: "Lovely.", ...(read && { read }), main: MAIN } }), now)[1];
+  assert.ok(answers(kept("Go", hours(5)), item));
+  // One that an older page kept doesn't say when.
+  for (const read of [hours(7), undefined]) { const old = kept("Go", read); assert.equal(answers(old, item), false); assert.deepEqual([old.choice, old.note], ["Go", "Lovely."]); }
+  for (const choice of ["Not yet", "No", ""]) assert.ok(answers(kept(choice, hours(70)), item), "what lands nothing stays");
+});
+
 test("one that somebody closed later doesn't go on waiting", () => {
   for (const ok of ["train", "author"]) { assert.equal(closedSince({ number: 7, ok }, { closed: true }), true); assert.equal(closedSince({ number: 7, ok }, { closed: false }), false); assert.equal(closedSince({ number: 7, ok }), false); }
   // What this person closed can be opened again, and a refusal keeps its reason.
@@ -355,26 +375,50 @@ test("a newer Go doesn't hide that somebody else took it off since the page was 
 });
 
 test("a slow GitHub leaves time to check every mark again", async () => {
-  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], h = hub(numbers.map((number) => ({ number })), { refuse: (_, __, ___, { at }) => { at.now += 9000; return 0; } }), start = h.at.now, got = await send(h, numbers.map((n) => said(n)));
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], h = hub(numbers.map((number) => ({ number })), { refuse: (_, __, ___, { at }) => { at.now += 27_000; return 0; } }), start = h.at.now, got = await send(h, numbers.map((n) => said(n)));
   const landed = numbers.filter((n) => got[n].ok === "train");
-  assert.ok(landed.length > 3 && landed.length < 10, `${landed.length}`); assert.ok(h.at.now - start < 80_000, "the server is stopped after 120 seconds");
+  assert.ok(landed.length > 3 && landed.length < 10, `${landed.length}`); assert.ok(h.at.now - start < 240_000, "the server is stopped after 300 seconds");
   for (const n of numbers) assert.equal(h.train(n), landed.includes(n) ? "takes it" : "no mark");
   assert.ok(numbers.filter((n) => !landed.includes(n)).every((n) => got[n].why === "down"));
   assert.ok(Object.values(await send(h, numbers.map((n) => said(n)))).every((a) => a.ok === "train" || a.why === "down")); assert.equal(h.wrote.length, 10, "the second time does the rest, and nothing twice");
 });
 
-test("no mark comes later than a minute after its request, however long the wait right before it was", async () => {
+test("no mark comes too late to be taken off again, however long the wait right before it was", async () => {
   for (const slow of ["marks", "wait"]) {
     const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], at = [], h = hub(numbers.map((number) => ({ number })), { refuse: (_, __, body, { at: { now } }) => { if (body.state === "success") at.push(now - start); return 0; } }), start = h.at.now, was = h.tools[slow];
-    h.tools[slow] = async (x) => { if (x) h.at.now += 7000; return was(x); };
+    h.tools[slow] = async (x) => { if (x) h.at.now += 17_500; return was(x); };
     await send(h, numbers.map((n) => said(n)));
-    assert.ok(at.length > 3 && at.length < 10 && Math.max(...at) <= 60_000, `${slow}: ${at}`);
+    assert.ok(at.length > 3 && at.length < 10 && at.every((t, n) => t <= LATEST - n * SPARE), `${slow}: ${at}`);
   }
+});
+
+test("when the last look fails on a slow GitHub, every mark still comes off in time", async () => {
+  // Each write needs 9.5 seconds, the first two looks 24, and the last one fails after 40. The mark on #1 can't be taken off at all.
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], tried = [], h = hub(numbers.map((number) => ({ number })), { refuse: (_, path, body, { at }) => { at.now += 9500; if (body.state !== "failure") return 0; tried.push(numbers.find((n) => path.endsWith(headOf(n)))); return tried.at(-1) === 1 ? 502 : 0; } }), start = h.at.now, { ask } = h.tools;
+  h.tools.ask = async (query) => {
+    if ((query.match(/p\d+: pullRequest/g) ?? []).length < 2) return ask(query);
+    h.at.now += h.wrote.length ? 40_000 : 24_000;
+    if (h.wrote.length) throw new Error("GitHub answered 502");
+    return ask(query);
+  };
+  const got = await send(h, numbers.map((n) => said(n))), marked = h.wrote.filter((w) => w.endsWith("success")).length;
+  assert.ok(marked > 4 && marked < 10, `${marked}`); assert.ok(h.at.now - start < 285_000, `${h.at.now - start}`);
+  assert.deepEqual(tried, [...numbers.slice(0, marked), 1, 1], "each is tried once before any is tried again");
+  assert.deepEqual(numbers.map((n) => got[n].why), ["still", ...Array(9).fill("down")]);
+  assert.ok(numbers.slice(1).every((n) => h.train(n) === "no mark"));
+});
+
+test("ten Goes get their marks in one Submit, at the pace that GitHub had on December 31", async () => {
+  // Comments and marks came 3 to 4 seconds apart then, and with a limit of a minute, most of the eight that were sent got no mark.
+  const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], h = hub(numbers.map((number) => ({ number, claude: ["PENDING", "Claude isn't sure, so a person decides"] }))), { ask } = h.tools;
+  h.tools.ask = async (query) => { h.at.now += 2200; return ask(query); };
+  const got = await send(h, numbers.map((n) => said(n)));
+  assert.deepEqual(numbers.map((n) => got[n].ok), numbers.map(() => "train"));
 });
 
 test("a Go that no answer came for can be taken back, and nothing else says that it may land", async () => {
   const all = [said(1), said(2), said(3, "Not yet", { note: "Later." })], locks = { request: (_, work) => work() };
-  const told = async (dry, post) => { const got = {}, ended = await decide(dry ? null : START, all, ({ number, ...a }) => { got[number] = a.why ?? a.ok; }, { post, locks }); return [got[1], got[2], got[3], ended]; };
+  const told = async (dry, post) => { const got = {}, ended = await decide(dry ? null : START, all, ({ number, ...a }) => { got[number] = a.why ?? a.ok; }, { post, locks, looks: [0] }); return [got[1], got[2], got[3], ended]; };
   const broken = () => new Response(new ReadableStream({ pull(to) { if (this.n) return to.error(new Error("connection lost")); this.n = 1; to.enqueue(new TextEncoder().encode('\n{"number":1,"ok":"train"}\n{"numb')); } }), { headers: { date: new Date(START).toUTCString() } });
   assert.deepEqual(await told(false, async () => broken()), ["train", "still", "down", false]);
   assert.deepEqual(await told(true, async () => broken()), ["train", "down", "down", false], "a dry run writes nothing");
@@ -384,6 +428,42 @@ test("a Go that no answer came for can be taken back, and nothing else says that
   assert.deepEqual(await told(false, async () => new Response(null, { status: 401 })), ["signin", "signin", "signin", true]);
 });
 
+/** The server of a hub, which goes on when the page hears nothing after `most` lines: the connection ends, or stays open and silent. */
+function server(h, { most = Infinity, silent = false } = {}) {
+  let n = 0;
+  const bodies = [], post = async (_, { body }) => {
+    const batch = JSON.parse(body), cut = n++ === 0 ? most : Infinity, lines = [];
+    bodies.push(batch);
+    const line = (a) => lines.push(`${JSON.stringify(a)}\n`);
+    await submit(batch, h.tools, line, (wrote) => line({ wrote }));
+    return new Response(new ReadableStream({ start(to) { for (const l of lines.slice(0, cut)) to.enqueue(new TextEncoder().encode(l)); if (lines.length <= cut) to.close(); else if (!silent) setTimeout(() => to.error(new Error("connection lost")), 5); } }), { headers: { date: new Date(h.at.now).toUTCString() } });
+  };
+  return { post, bodies, locks: { request: (_, work) => work() } };
+}
+
+test("a phone that loses the connection asks GitHub what became of the rest, and nothing is written twice", async () => {
+  for (const silent of [false, true]) {
+    const h = hub([{ number: 1 }, { number: 2 }, { number: 3 }, { number: 4 }, { number: 5, claude: ["PENDING", "Claude isn't sure, so a person decides"] }, { number: 6, author: "andyszy" }]), got = {}, wrote = [];
+    const all = [said(1), said(2, "Not yet", { note: "Measure it." }), said(3, "Not yet", { note: "Later." }), said(4, "Go", { note: "Lovely." }), said(5), said(6, "Not yet")], { post, locks, bodies } = server(h, { most: 1, silent });
+    await decide(h.at.now, all, ({ number, ...a }) => { assert.ok(!got[number], "one answer for each"); got[number] = a.why ?? a.ok; }, { post, locks, quiet: 40, looks: [0, 0], wrote: (n) => wrote.push(n) });
+    assert.deepEqual(got, { 1: "train", 2: "author", 3: "author", 4: "train", 5: "train", 6: "author" });
+    assert.deepEqual(bodies.map((b) => b.dry), [false, true], "it only looks, and sends nothing again"); assert.equal(new Set(h.wrote).size, h.wrote.length);
+  }
+});
+
+test("what isn't on GitHub after a lost connection is never told as sent, and the page stops waiting", async () => {
+  const h = hub([{ number: 1 }, { number: 2 }]), all = [said(1), said(2, "Not yet", { note: "Later." })], got = {}, locks = { request: (_, work) => work() };
+  const tell = ({ number, ...a }) => { got[number] = a.why ?? a.ok; };
+  let n = 0;
+  const lost = async (_, { body }) => { if (n++ === 0) throw new Error("offline"); const lines = []; await submit(JSON.parse(body), h.tools, (a) => lines.push(`${JSON.stringify(a)}\n`)); return new Response(lines.join(""), { headers: { date: new Date(h.at.now).toUTCString() } }); };
+  await decide(h.at.now, all, tell, { post: lost, locks, looks: [0, 0] });
+  assert.deepEqual([got, h.wrote], [{ 1: "still", 2: "down" }, []]);
+  const many = Array.from({ length: 12 }, (_, i) => said(i + 1)), sent = [];
+  await decide(START, many, tell, { post: (_, { body }) => { sent.push(JSON.parse(body)); return new Promise(() => {}); }, locks, quiet: 10, looks: [0] });
+  assert.deepEqual([got[1], got[11], got[12], sent.filter((b) => !b.dry).length], ["still", "down", "down", 1], "when nothing answers, the next few are never sent");
+  const wrote = []; await decide(h.at.now, [said(1)], tell, { ...server(h), wrote: (k) => wrote.push(k) }); assert.deepEqual([wrote, got[1]], [[1], "train"]);
+});
+
 test("what goes wrong with one is told, leaves the others alone, and never skips the last look", async () => {
   // Looking again right before a note fails for the first of them.
   const h = hub([{ number: 1 }, { number: 2 }, { number: 3 }], { before: (look) => { if (look === 2) throw new Error("GitHub answered 502"); } });
@@ -391,9 +471,9 @@ test("what goes wrong with one is told, leaves the others alone, and never skips
   assert.equal(h.state.get(1).state, "OPEN");
   // Somebody speaks right after the first mark, and from then on GitHub needs ten seconds to say that it can't list the marks.
   const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], slow = hub(numbers.map((number) => ({ number }))), { marks } = slow.tools, start = slow.at.now; let asked = 0;
-  slow.tools.marks = async (sha) => { if (!asked++) return marks(sha); if (asked === 2) slow.state.get(1).comments.push({ ...card(1), body: "Wait.", createdAt: iso(slow.at.now), updatedAt: iso(slow.at.now) }); slow.at.now += 10_000; throw new Error("timeout"); };
+  slow.tools.marks = async (sha) => { if (++asked < 3) return marks(sha); if (asked === 3) slow.state.get(1).comments.push({ ...card(1), body: "Wait.", createdAt: iso(slow.at.now), updatedAt: iso(slow.at.now) }); slow.at.now += 10_000; throw new Error("timeout"); };
   const got = await send(slow, numbers.map((n) => said(n)));
-  assert.ok(numbers.every((n) => got[n].why === "down")); assert.equal(slow.train(1), "no mark"); assert.ok(slow.at.now - start < 90_000, `${slow.at.now - start}`);
+  assert.deepEqual(slow.wrote.map((w) => w.split(" ").at(-1)), ["success", "failure"], "the first got its mark and lost it again"); assert.ok(numbers.every((n) => got[n].why === "down")); assert.equal(slow.train(1), "no mark"); assert.ok(slow.at.now - start < 210_000, `${slow.at.now - start}`);
 });
 
 test("every mark counts, also behind a hundred newer ones", async () => {
@@ -448,22 +528,22 @@ test("a Go is looked at right before its own mark, however long the ones before 
 
 test("reading many marks never uses up the time for the last look", async () => {
   const numbers = [1, 2, 3, 4, 5], h = hub(numbers.map((number) => ({ number }))), start = h.at.now, times = [], full = Array.from({ length: 100 }, () => ({ context: "lint", state: "success", created_at: iso(START), creator: null }));
-  h.tools.marks = async (_, page) => { times.push(h.at.now - start); h.at.now += 9500; return page < 4 ? full : []; };
+  h.tools.marks = async (_, page) => { times.push(h.at.now - start); h.at.now += 28_500; return page < 4 ? full : []; };
   const got = await send(h, numbers.map((n) => said(n)));
-  assert.equal(got[1].ok, "train"); assert.equal(got[5].why, "down"); assert.ok(times.filter((t) => t > 60_000).length <= 5, "only the last look reads after a minute"); assert.ok(times.find((t) => t > 60_000) < 75_000, `${times}`);
+  assert.equal(got[1].ok, "train"); assert.equal(got[5].why, "down"); assert.ok(times.filter((t) => t > LATEST).length <= 5, "only the last look reads after that"); assert.ok(times.find((t) => t > LATEST) < LATEST + 45_000, `${times}`);
   // The last look needs only the newest marks, so a long list never keeps it from taking ours off again.
   const long = hub([{ number: 1 }, { number: 2 }]), read = long.tools.marks, began = long.at.now; for (let n = 0; n < 310; n++) long.put(headOf(1), { state: "success", context: "lint" }, "ana", START - 1000); for (let n = 0; n < 110; n++) long.put(headOf(2), { state: "success", context: "lint" }, "ana", START - 1000);
   for (const s of long.state.values()) s.mark = null;
-  long.tools.marks = async (sha, page) => { long.at.now += 9500; return read(sha, page); };
+  long.tools.marks = async (sha, page) => { long.at.now += 28_500; return read(sha, page); };
   const { write } = long.tools; long.tools.write = async (...a) => { const r = await write(...a); if (long.wrote.length === 1) long.say(1, "mia", "Stop."); return r; };
-  assert.deepEqual((await send(long, [said(1), said(2)]))[1], { why: "spoke", who: "mia" }); assert.equal(long.train(1), "no mark"); assert.ok(long.at.now - began < 100_000, `${long.at.now - began}`);
+  assert.deepEqual((await send(long, [said(1), said(2)]))[1], { why: "spoke", who: "mia" }); assert.equal(long.train(1), "no mark"); assert.ok(long.at.now - began < 300_000, `${long.at.now - began}`);
   // Nor does one with a long list that comes after others are marked.
   const third = hub([{ number: 1 }, { number: 2 }, { number: 3 }]), { marks } = third.tools, open = third.at.now; for (let n = 0; n < 480; n++) third.put(headOf(3), { state: "success", context: "lint" }, "ana", START - 1000); third.state.get(3).mark = null;
-  third.tools.marks = async (...a) => { third.at.now += 9000; return marks(...a); };
-  const three = await send(third, [said(1), said(2), said(3)]); assert.deepEqual([three[1].ok, three[2].ok, three[3].why], ["train", "train", "down"]); assert.ok(third.at.now - open < 95_000, `${third.at.now - open}`);
-  // The same when every look is slow: once the minute is over, only the last one is left.
+  third.tools.marks = async (...a) => { third.at.now += 27_000; return marks(...a); };
+  const three = await send(third, [said(1), said(2), said(3)]); assert.deepEqual([three[1].ok, three[2].ok, three[3].why], ["train", "train", "down"]); assert.ok(third.at.now - open < 285_000, `${third.at.now - open}`);
+  // The same when every look is slow: once that time is over, only the last one is left.
   const slow = hub(numbers.map((number) => ({ number }))), { ask } = slow.tools, from = slow.at.now; let after = 0;
-  slow.tools.ask = async (query) => { if (slow.at.now - from > 60_000 && !query.includes("pageInfo")) after++; slow.at.now += 9000; return ask(query); };
+  slow.tools.ask = async (query) => { if (slow.at.now - from > LATEST && !query.includes("pageInfo")) after++; slow.at.now += 27_000; return ask(query); };
   assert.equal((await send(slow, numbers.map((n) => said(n))))[1].ok, "train"); assert.equal(after, 1);
 });
 
@@ -567,7 +647,7 @@ test("what another device posts while this one waits to write isn't posted twice
 });
 
 test("one Submit at a time in all tabs, and Take back never waits for it", async () => {
-  const last = {}, locks = { request: (name, work) => (last[name] = (last[name] ?? Promise.resolve()).then(work, work)) }, did = [];
+  const last = {}, locks = { request: (name, ...more) => (last[name] = (last[name] ?? Promise.resolve()).then(more.at(-1), more.at(-1))) }, did = [];
   let end;
   const first = alone(async () => { did.push("first"); await new Promise((r) => { end = r; }); did.push("first ends"); }, locks), second = alone(async () => { did.push("second"); }, locks);
   await ask({ undo: 1 }, async () => { did.push("back"); return new Response(""); }, locks);

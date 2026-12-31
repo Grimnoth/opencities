@@ -11,7 +11,8 @@ const hangers = (first: number) => Array.from({ length: 20 }, (_, i) => first + 
 // The small icons under each name, in this order. Everybody shows only the pages they have.
 const PAGES = [["linkedin", "LinkedIn"], ["github", "GitHub"], ["x", "X"], ["youtube", "YouTube"], ["website", <T key="website" k="fact.website" />]] as const;
 
-const ROW = "grid grid-cols-2 gap-x-4 gap-y-7 px-6 sm:grid-cols-4 sm:gap-x-6 sm:px-7";
+// Two across on a phone, then three, then five. A row that isn't full stands in the middle.
+const ROW = "flex flex-wrap justify-center gap-x-4 gap-y-7 px-6 *:w-[calc((100%-1rem)/2)] sm:gap-x-6 sm:px-7 sm:*:w-[calc((100%-3rem)/3)] lg:*:w-[calc((100%-6rem)/5)]";
 const initials = (name: string) => name.split(" ").map((word) => word[0]).join("");
 
 /** One person. The portrait leads to their LinkedIn page, or GitHub without one, and the icons to their other pages too. */
@@ -55,7 +56,6 @@ export const Builders = () => (
       <path d={`M0 ${DECK - 0.5}H1000`} stroke="#e3a77c" strokeWidth="3" />
     </svg>
     <ul className={ROW}>{BUILDERS.map((person) => <Portrait key={person.name} person={person} hangs />)}</ul>
-    {/* The two of them stand in the middle of the four columns above. */}
-    <ul className={`mt-7 ${ROW} ${REVIEWERS.length === 2 ? "sm:[&>:first-child]:col-start-2" : ""}`}>{REVIEWERS.map((person) => <Portrait key={person.name} person={person} />)}</ul>
+    <ul className={`mt-7 ${ROW}`}>{REVIEWERS.map((person) => <Portrait key={person.name} person={person} />)}</ul>
   </section>
 );

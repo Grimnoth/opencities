@@ -1,0 +1,694 @@
+{
+  "w92426614": {
+    "name": "Red Roof Inn Hendersonville",
+    "use": "hotel"
+  },
+  "w92426615": {
+    "name": "Outback Steakhouse",
+    "use": "restaurant"
+  },
+  "w92429812": {
+    "name": "Hampton Inn",
+    "use": "hotel",
+    "website": "https://www.hilton.com/en/hotels/avlhnhx-hampton-hendersonville/"
+  },
+  "w92429816": {
+    "name": "Ramada Hendersonville",
+    "use": "hotel",
+    "website": "https://www.wyndhamhotels.com/ramada/hendersonville-north-carolina/ramada-hendersonville/overview"
+  },
+  "w92433245": {
+    "name": "CVS Pharmacy"
+  },
+  "w198926443": {
+    "name": "Days Inn Hendersonville",
+    "use": "hotel",
+    "website": "https://www.wyndhamhotels.com/days-inn/hendersonville-north-carolina/days-inn-hendersonville/overview"
+  },
+  "w241212038": {
+    "name": "Shine",
+    "use": "restaurant"
+  },
+  "w241305221": {
+    "name": "First Citizens Bank",
+    "use": "bank",
+    "website": "https://www.firstcitizens.com/"
+  },
+  "w241305226": {
+    "name": "Mast General Store Hendersonville",
+    "website": "https://www.mastgeneralstore.com/"
+  },
+  "w241327957": {
+    "name": "Narnia Studios"
+  },
+  "w241327972": {
+    "name": "Team ECCO Aquarium & Shark Lab"
+  },
+  "w241425495": {
+    "name": "Bear Falls Wine Company",
+    "use": "bar"
+  },
+  "w241446962": {
+    "name": "Hannah Flanagan’s Irish Pub",
+    "use": "pub",
+    "website": "https://theoriginalhannahflanagans.com/"
+  },
+  "w305929240": {
+    "name": "Hendersonville Depot",
+    "use": "train_station"
+  },
+  "w305929241": {
+    "name": "Southern X793",
+    "use": "attraction"
+  },
+  "w326241117": {
+    "name": "Carl Sandburg Home",
+    "use": "house",
+    "website": "https://www.nps.gov/carl/index.htm",
+    "wikidata": "Q5040758"
+  },
+  "w326452457": {
+    "name": "Swedish House"
+  },
+  "w326452458": {
+    "name": "Chicken House"
+  },
+  "w326452782": {
+    "name": "Goat Barn"
+  },
+  "w326452783": {
+    "name": "Milk House"
+  },
+  "w326452784": {
+    "name": "Storage Shed",
+    "use": "shed"
+  },
+  "w326452785": {
+    "name": "Barn Garage",
+    "use": "garage"
+  },
+  "w326452786": {
+    "name": "Greenhouse",
+    "use": "greenhouse"
+  },
+  "w326452787": {
+    "name": "Garage"
+  },
+  "w326452788": {
+    "name": "Tenant House"
+  },
+  "w326452793": {
+    "name": "Buck Kid House"
+  },
+  "w326452794": {
+    "name": "Farm Manager's House"
+  },
+  "w326452795": {
+    "name": "Woodshed"
+  },
+  "w410100943": {
+    "name": "Henderson County Public Schools District Office",
+    "year": "1911",
+    "use": "school"
+  },
+  "w527867662": {
+    "name": "Echo Mountain Inn",
+    "use": "hotel"
+  },
+  "w532457738": {
+    "name": "Valley Hill Baptist Church",
+    "use": "church"
+  },
+  "w532988472": {
+    "name": "Poplar Lodge"
+  },
+  "w533007001": {
+    "name": "Laurel Park Town Office",
+    "use": "townhall"
+  },
+  "w666572071": {
+    "name": "The Home Depot"
+  },
+  "w738055126": {
+    "name": "Epic Theatres of Hendersonville",
+    "use": "cinema",
+    "website": "https://www.epictheatres.com/location/hendersonville",
+    "wikidata": "Q43094511"
+  },
+  "w742366019": {
+    "name": "ALDI",
+    "website": "https://info.aldi.us/stores/l/nc/hendersonville/110-duncan-hill-road/l945"
+  },
+  "w742368303": {
+    "name": "Lowe's",
+    "year": "1965-02-08",
+    "website": "https://www.lowes.com/store/nc-hendersonville/0031"
+  },
+  "w742369550": {
+    "name": "Pardee Urgent Care",
+    "use": "clinic"
+  },
+  "w746048546": {
+    "name": "Binion's Roadhouse",
+    "use": "restaurant"
+  },
+  "w746152445": {
+    "name": "Hendersonville Community Co-op and Deli",
+    "website": "https://www.hendersonville.coop/"
+  },
+  "w785422114": {
+    "name": "Brian Center Health & Rehabilitation",
+    "use": "social_facility"
+  },
+  "w863436231": {
+    "name": "Belk"
+  },
+  "w863436232": {
+    "name": "Blue Ridge Mall",
+    "website": "https://www.shopblueridgemall.com/"
+  },
+  "w863436233": {
+    "name": "Pizza Hut",
+    "use": "restaurant",
+    "website": "https://locations.pizzahut.com/nc/hendersonville/1800-four-seasons-blvd"
+  },
+  "w863436251": {
+    "name": "U.S. Cellular"
+  },
+  "w863436252": {
+    "name": "KFC",
+    "use": "fast_food",
+    "website": "https://locations.kfc.com/nc/hendersonville/1903-four-seasons-boulevard"
+  },
+  "w863436256": {
+    "name": "Starbucks",
+    "use": "cafe",
+    "website": "https://www.starbucks.com/store-locator/store/1014681/four-seasons-boulevard-i-26-103-mitchelle-drive-hendersonville-nc-287922967-us"
+  },
+  "w863436257": {
+    "name": "Bojangles'",
+    "use": "fast_food",
+    "website": "https://locations.bojangles.com/nc/hendersonville/1901-four-seasons-blvd.html"
+  },
+  "w863436258": {
+    "name": "McDonald's",
+    "use": "fast_food",
+    "website": "https://www.mcdonalds.com/us/en-us/location/nc/hendersonville/1909-four-seasons-blvd/5805.html"
+  },
+  "w863436264": {
+    "name": "Metro by T-Mobile",
+    "website": "https://www.metrobyt-mobile.com/stores/bd/metro-by-t-mobile-hendersonville-nc-10216492/"
+  },
+  "w863436265": {
+    "name": "Energy Mart Stores"
+  },
+  "w863436267": {
+    "name": "United Federal Credit Union",
+    "use": "bank"
+  },
+  "w863436268": {
+    "name": "Tequilas Bar & Grill",
+    "use": "restaurant"
+  },
+  "w863436269": {
+    "name": "Interfaith Assistance Ministry",
+    "height": 7.4,
+    "use": "social_facility",
+    "website": "https://www.iam-hc.org/"
+  },
+  "w863436270": {
+    "name": "Freeman Farm Insurance",
+    "use": "insurance"
+  },
+  "w863436275": {
+    "name": "Taco Bell",
+    "use": "fast_food",
+    "website": "https://locations.tacobell.com/nc/hendersonville/1819-four-seasons.html"
+  },
+  "w863436276": {
+    "name": "Burger King",
+    "use": "fast_food",
+    "website": "https://www.bk.com/store-locator/store/restaurant_1243"
+  },
+  "w863436277": {
+    "name": "Arby's",
+    "use": "fast_food",
+    "website": "https://www.arbys.com/locations/us/nc/hendersonville/1809-four-seasons-blvd/store-1628/"
+  },
+  "w863436278": {
+    "name": "Hardee's",
+    "use": "fast_food",
+    "website": "https://locations.hardees.com/nc/hendersonville/1807-four-seasons-blvd"
+  },
+  "w863436279": {
+    "name": "TD Bank",
+    "use": "bank",
+    "website": "https://locations.td.com/us/201-wren-drive-four-seasons"
+  },
+  "w863436280": {
+    "name": "Goodwill"
+  },
+  "w863436281": {
+    "name": "Verizon"
+  },
+  "w863436282": {
+    "name": "First Citizens Bank",
+    "use": "bank"
+  },
+  "w863443617": {
+    "name": "Hendersonville Fire Department",
+    "use": "fire_station"
+  },
+  "w863443620": {
+    "name": "Jim Pardue Gymnasium"
+  },
+  "w936595939": {
+    "name": "1898 Waverly Inn",
+    "use": "motel"
+  },
+  "w936617514": {
+    "name": "Cascades Mountain Resort, Ascend Hotel Collection",
+    "use": "hotel"
+  },
+  "w936653355": {
+    "name": "Bonaire Motel",
+    "use": "motel"
+  },
+  "w937029892": {
+    "name": "Econo Lodge",
+    "use": "motel",
+    "website": "https://www.choicehotels.com/north-carolina/hendersonville/econo-lodge-hotels"
+  },
+  "w937300055": {
+    "name": "Season's at Highland Lake",
+    "use": "restaurant"
+  },
+  "w938326897": {
+    "name": "Mill House Lodge",
+    "use": "hotel"
+  },
+  "w939138372": {
+    "name": "The Henderson",
+    "use": "hotel",
+    "website": "https://thehendersonnc.com/"
+  },
+  "w952409720": {
+    "name": "Flat Rock Playhouse"
+  },
+  "w957702909": {
+    "name": "Hope United",
+    "use": "church"
+  },
+  "w957842810": {
+    "name": "Dry Falls Brewing",
+    "website": "https://dryfallsbrewing.com/"
+  },
+  "w973009804": {
+    "name": "Hendersonville Church of Christ",
+    "use": "place_of_worship",
+    "website": "https://hvlcoc.org"
+  },
+  "w977918994": {
+    "name": "Blue Ridge Community College/Wingate University Health Science Center",
+    "use": "college"
+  },
+  "w977919031": {
+    "name": "Margaret R. Pardee Memorial Hospital",
+    "use": "hospital"
+  },
+  "w979063524": {
+    "name": "Flat Rock Middle School",
+    "use": "school"
+  },
+  "w1009008940": {
+    "name": "Pinecrest Presbyterian Church",
+    "use": "church",
+    "website": "https://pinecrestchurch.com/"
+  },
+  "w1009008941": {
+    "name": "St. John in the Wilderness",
+    "use": "church",
+    "website": "https://www.stjohnflatrock.org/"
+  },
+  "w1016425976": {
+    "name": "Walgreens",
+    "use": "retail",
+    "website": "https://www.walgreens.com/locator/walgreens-601+spartanburg+hwy-hendersonville-nc-28792/id=9930"
+  },
+  "w1016425977": {
+    "name": "CVS Pharmacy",
+    "use": "retail",
+    "website": "https://www.cvs.com/store-locator/hendersonville-nc-pharmacies/522-s-main-st-hendersonville-nc-28792/storeid=5537"
+  },
+  "w1064393063": {
+    "name": "Blue Ridge Fire & Rescue",
+    "use": "fire_station"
+  },
+  "w1077004474": {
+    "name": "HomeTrust Bank",
+    "use": "bank"
+  },
+  "w1077004480": {
+    "name": "First Bank",
+    "use": "bank"
+  },
+  "w1077004481": {
+    "name": "Reformation Presbyterian Church",
+    "use": "place_of_worship"
+  },
+  "w1077004483": {
+    "name": "Umi",
+    "use": "restaurant"
+  },
+  "w1077004486": {
+    "name": "Downtown Hendersonville - Main Street Program",
+    "use": "ngo"
+  },
+  "w1077004487": {
+    "name": "First United Methodist Church",
+    "use": "place_of_worship"
+  },
+  "w1077004491": {
+    "name": "First Baptist Church of Hendersonville NC",
+    "use": "place_of_worship"
+  },
+  "w1077004495": {
+    "name": "Henderson County Public Library",
+    "use": "library",
+    "website": "https://www.hendersoncountync.gov/library"
+  },
+  "w1077006908": {
+    "name": "White Duck Taco Shop",
+    "use": "restaurant"
+  },
+  "w1077006923": {
+    "name": "Celtic Creamery WNC",
+    "use": "ice_cream"
+  },
+  "w1077007629": {
+    "name": "Henderson County Sheriff's Office",
+    "use": "police"
+  },
+  "w1077007630": {
+    "name": "Henderson County Courthouse",
+    "use": "courthouse",
+    "wikidata": "Q5713264"
+  },
+  "w1077007631": {
+    "name": "Henderson County Jail"
+  },
+  "w1081297039": {
+    "name": "CedarWood Inn",
+    "use": "hotel",
+    "website": "https://www.cedarwood-inn.com/"
+  },
+  "w1081297379": {
+    "name": "Rainbow Motel",
+    "use": "motel"
+  },
+  "w1081297939": {
+    "name": "The Charleston Inn",
+    "use": "hotel",
+    "website": "https://www.thecharleston.net/"
+  },
+  "w1081298185": {
+    "name": "Elizabeth Leigh Inn",
+    "use": "hotel",
+    "website": "https://elizabethleighinn.com/"
+  },
+  "w1081298320": {
+    "name": "The Melange Inn",
+    "use": "hotel",
+    "website": "http://www.themelangeinn.com/"
+  },
+  "w1081298429": {
+    "name": "Pinebrook Manor Bed & Breakfast Inn",
+    "use": "hotel",
+    "website": "https://www.pinebrookmanor.com/"
+  },
+  "w1081299893": {
+    "name": "Braeburn Bungalow",
+    "use": "apartment",
+    "website": "https://www.braeburnbungalow.com/"
+  },
+  "w1081300272": {
+    "name": "Carolina Cottages",
+    "use": "estate_agent",
+    "website": "https://www.carolinacottages.net/"
+  },
+  "w1081302636": {
+    "name": "StoneCrest Sanctuary",
+    "use": "guest_house"
+  },
+  "w1081302903": {
+    "name": "Stonehill at Flat Rock",
+    "use": "chalet"
+  },
+  "w1081303184": {
+    "name": "The Retreat on Willow",
+    "use": "chalet"
+  },
+  "w1081305242": {
+    "name": "Timberlake Cabin",
+    "use": "cabin"
+  },
+  "w1081305873": {
+    "name": "Guidon Brewing Company"
+  },
+  "w1081308015": {
+    "name": "Trinity Presbyterian Church",
+    "use": "church"
+  },
+  "w1085441746": {
+    "name": "Covenant Presbyterian Church",
+    "use": "church",
+    "website": "https://www.covpca.org/"
+  },
+  "w1085446091": {
+    "name": "National Guard"
+  },
+  "w1093067782": {
+    "name": "PMA/TOOLS Inc.",
+    "use": "commercial",
+    "website": "https://pmatools.com/"
+  },
+  "w1094089865": {
+    "name": "Dovetails",
+    "use": "vacation rental"
+  },
+  "w1094100269": {
+    "name": "Cottages of Flatrock",
+    "use": "house"
+  },
+  "w1094112755": {
+    "name": "Willow Road Market"
+  },
+  "w1094117066": {
+    "name": "Curb Market"
+  },
+  "w1094120646": {
+    "name": "Hendersonville Welcome Center",
+    "use": "information"
+  },
+  "w1094121637": {
+    "name": "Bonclarken Conference Center",
+    "use": "conference_centre"
+  },
+  "w1094122982": {
+    "name": "A Southern Cup Fine Teas"
+  },
+  "w1094127015": {
+    "name": "Campfire Grill",
+    "use": "restaurant"
+  },
+  "w1094129287": {
+    "name": "Flat Rock Bakery/The Wrinkled Egg"
+  },
+  "w1094131254": {
+    "name": "Piggy's Ice Cream-Harry's Grille",
+    "use": "restaurant"
+  },
+  "w1094131996": {
+    "name": "HenDough Chicken & Donuts",
+    "use": "fast_food"
+  },
+  "w1094132426": {
+    "name": "Hot Dog World",
+    "use": "fast_food"
+  },
+  "w1094132985": {
+    "name": "Hubba Hubba Smokehouse",
+    "use": "restaurant",
+    "website": "https://hubbahubbasmokehouse.squarespace.com/location"
+  },
+  "w1094153490": {
+    "name": "Papas & Beer",
+    "use": "restaurant"
+  },
+  "w1094205614": {
+    "name": "Pop's Diner",
+    "use": "restaurant"
+  },
+  "w1094210774": {
+    "name": "Whit's Frozen Custard",
+    "use": "ice_cream"
+  },
+  "w1094391690": {
+    "name": "Elijah Mountain Gem Mine And Crystal Store",
+    "use": "attraction"
+  },
+  "w1094393132": {
+    "name": "Van's Chocolates Inc"
+  },
+  "w1150326258": {
+    "name": "Unitarian Universalist Fellowship",
+    "use": "place_of_worship"
+  },
+  "w1190350562": {
+    "name": "Cantina Phoenix",
+    "use": "bar"
+  },
+  "w1234914344": {
+    "name": "Dollar General",
+    "website": "https://www.dollargeneral.com/store-directory/nc/hendersonville/2782"
+  },
+  "w1235479149": {
+    "name": "Little Caesars",
+    "use": "fast_food",
+    "website": "https://littlecaesars.com/en-us/store/5317/"
+  },
+  "w1285741122": {
+    "name": "East Flat Rock First Baptist",
+    "use": "church",
+    "website": "https://www.eastflatrockfbc.com/"
+  },
+  "w1298639197": {
+    "name": "Eddie Reneau Gym"
+  },
+  "w1306408247": {
+    "name": "The Lodge",
+    "use": "hotel"
+  },
+  "w1306408250": {
+    "name": "The Woodward House",
+    "use": "guest_house"
+  },
+  "w1306408251": {
+    "name": "Highland Lake Inn & Resort Office",
+    "use": "yes"
+  },
+  "w1306414192": {
+    "name": "Primrose",
+    "use": "cabin"
+  },
+  "w1307144669": {
+    "name": "Kudzu Cottage",
+    "use": "chalet"
+  },
+  "w1314709293": {
+    "name": "Historic Flat Rock",
+    "height": 7.4
+  },
+  "w1314862783": {
+    "name": "Rex's Guns & Ammo"
+  },
+  "w1314862784": {
+    "name": "Rex's Indoor Range"
+  },
+  "w1319840900": {
+    "name": "Elkamet Inc.",
+    "use": "commercial",
+    "website": "https://www.elkamet.com/en/"
+  },
+  "w1319840901": {
+    "name": "Demmel Inc.",
+    "use": "commercial"
+  },
+  "w1319840908": {
+    "name": "Cason Builders Supply",
+    "use": "retail"
+  },
+  "w1319840909": {
+    "name": "Minute Man Anchors",
+    "use": "commercial"
+  },
+  "w1319862819": {
+    "name": "Maranatha Baptist Church",
+    "use": "church",
+    "website": "https://www.maranathaofefr.com/"
+  },
+  "w1319862827": {
+    "name": "Ingles",
+    "use": "supermarket"
+  },
+  "w1319862828": {
+    "name": "United States Post Office",
+    "use": "post_office"
+  },
+  "w1319901396": {
+    "name": "Grace Baptist Church",
+    "use": "place_of_worship",
+    "website": "https://www.grace-baptist-church.org/"
+  },
+  "w1321729011": {
+    "name": "Ecusta Trailhead Pavilion",
+    "use": "pavilion"
+  },
+  "w1321843968": {
+    "name": "Grace Blue Ridge",
+    "use": "place_of_worship"
+  },
+  "w1321924522": {
+    "name": "State Employees Credit Union",
+    "use": "bank"
+  },
+  "w1391579668": {
+    "name": "Blossman",
+    "use": "retail"
+  },
+  "w1391609174": {
+    "name": "The Dixie Gun House"
+  },
+  "w1391649555": {
+    "name": "Hillandale Elementary",
+    "use": "school"
+  },
+  "w1413601135": {
+    "name": "Trailside Brewing",
+    "height": 4,
+    "use": "bar",
+    "website": "https://trailsidebrews.com/"
+  },
+  "w1413601136": {
+    "name": "Ecusta Market And Cafe",
+    "use": "restaurant",
+    "website": "https://www.ecustamarketandcafe.com"
+  },
+  "w1597820956": {
+    "name": "Springhouse"
+  },
+  "w1598063186": {
+    "name": "Corncrib",
+    "use": "shed"
+  },
+  "w1598063188": {
+    "name": "Stable",
+    "use": "barn"
+  },
+  "w1598063189": {
+    "name": "Cow Shed",
+    "use": "shed"
+  },
+  "w1598063190": {
+    "name": "Isolation Quarters"
+  },
+  "r14335768": {
+    "name": "Hendersonville Presbyterian Church",
+    "use": "place_of_worship"
+  },
+  "w241216142": {
+    "name": "Historic Henderson County Courthouse",
+    "use": "courthouse",
+    "wikidata": "Q5713264"
+  }
+}

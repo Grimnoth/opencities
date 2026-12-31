@@ -1,8 +1,9 @@
 import { REPO } from "./brand.ts";
+import { heldBy, keepersOf } from "../../scripts/clearing.mjs";
 import type { No } from "./decide.ts";
-import { REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
+import { isGone, REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
 
-// The cards of the review queue at /dev/queue: what a person decides about each open pull request.
+// The cards of the review queue at /dev/approvals-queue: what a person decides about each open pull request.
 // A card comes from one marked comment that a maintainer's agent posts on the pull request (docs/decision-cards.md), or, without one, from GitHub's own data.
 // Without a maintainer's card, the one that Claude wrote in its review shows, always marked as Claude's.
 // Everything a comment says is untrusted text: only comments of people in "Who can merge" and of the review job count, and their words are shown as plain text, never as Markdown or HTML.
@@ -14,10 +15,10 @@ export const FIND = "OpenCities decision card";
 /** The choices of a pull request without a card. Their values are what the copied JSON says, in English, for an agent. */
 export const PLAIN = ["Go", "Not yet", "No"] as const;
 /** At most this much of each part of a card is kept, so one comment can't fill the page. */
-export const MOST = { kind: 24, summary: 600, line: 300, lines: 8, risk: 400, first: 300, questions: 5, why: 400, glance: 90, draft: 800, option: 80, options: 6, pictures: 6, caption: 200 } as const;
+export const MOST = { kind: 24, summary: 600, line: 300, lines: 8, risk: 400, first: 300, questions: 5, why: 400, glance: 90, fact: 160, draft: 800, option: 80, options: 6, pictures: 6, caption: 200 } as const;
 
 export type Picture = { url: string; caption: string };
-export type Card = { sha: string; kind: string; summary: string; evidence: string[]; risk: string; first: string; /** What changes, or the one question, in a line. */ glance: string; questions: string[]; recommendation: string | null; why: string; draft: string; options: string[]; pictures: Picture[] };
+export type Card = { sha: string; kind: string; summary: string; evidence: string[]; risk: string; first: string; /** What changes, or the one question, in a line. */ glance: string; /** What the answer to the first question hangs on, in a line. */ fact: string; questions: string[]; recommendation: string | null; why: string; draft: string; options: string[]; pictures: Picture[] };
 type Who = { login: string; __typename?: string };
 export type Comment = { body: string; url: string; updatedAt: string; authorAssociation: string; author: Who | null; editor?: Who | null };
 /** The newest commit with the last answer of Claude's review. */
@@ -28,17 +29,17 @@ export type RawPull = { number: number; title?: string; isDraft: boolean; state?
 export type Shown = Card & { by: string; url: string; at: string; claude: boolean; review?: string; says?: Claude };
 export type Group = "decide" | "stale" | "claude" | "plain";
 /**
- * The parts of "Needs a person", in their order: a maintainer has read the newest commit and it is ready, Claude's review passed and says Go,
+ * The parts of "Needs a person", in their order: somebody approved it and main has changed one of its files since, a maintainer has read the newest commit and it is ready, Claude's review passed and says Go,
  * somebody has to decide something, and a maintainer wrote last, so its author is next.
  */
-export const SECTIONS = ["ready", "go", "decide", "answered"] as const;
+export const SECTIONS = ["again", "ready", "go", "decide", "answered"] as const;
 export type Section = (typeof SECTIONS)[number];
 /** A maintainer's newest words, when they speak to another maintainer. `sha` is the commit that they call ready, or null when they only ask something. */
 export type Over = { who: string; at: string; sha: string | null } | null;
 /** Why a person is asked: a maintainer wrote a card or handed it over, a maintainer wrote last, somebody approved it and nobody has said Go, Claude isn't sure, nothing has moved for an hour, or what it changes. */
-export type Ask = { k: "card" | "approved" | "started" | "ready" | "answered"; who: string } | { k: "unsure" | "slow" | "kind" };
-/** An open pull request as /dev/queue shows it, with its card. */
-export type Item = QueuePull & { tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[] };
+export type Ask = { k: "card" | "approved" | "started" | "ready" | "answered"; who: string } | { k: "unsure" | "slow" | "kind" } | { k: "changed"; file: string };
+/** An open pull request as /dev/approvals-queue shows it, with its card. */
+export type Item = QueuePull & { tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[]; /** Reviewers who said that they are keeping it. */ keepers?: string[] };
 export type Board = { at: string; revision: string; items: Item[]; trusted: string[]; cut: boolean };
 
 const SHA = /^[0-9a-f]{40}$/, MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/;
@@ -103,7 +104,7 @@ function read(json: string | undefined): Card | null {
   const pictures = (Array.isArray(c.pictures) ? c.pictures : []).flatMap((p) => { const url = pictureOf(p?.url); return url ? [{ url, caption: clean(p.caption, MOST.caption) }] : []; }).slice(0, MOST.pictures);
   return {
     sha: c.sha, kind: clean(c.kind, MOST.kind), summary, evidence: strings(c.evidence, MOST.line, MOST.lines), risk: clean(c.risk, MOST.risk), first: clean(c.first, MOST.first), questions: [...new Set(strings(c.questions, MOST.line, MOST.questions))],
-    recommendation: recommended(all, recommendation), why: clean(c.why, MOST.why), glance: clean(c.glance, MOST.glance), draft: clean(c.draft, MOST.draft), options: all, pictures,
+    recommendation: recommended(all, recommendation), why: clean(c.why, MOST.why), glance: clean(c.glance, MOST.glance), fact: clean(c.fact, MOST.fact), draft: clean(c.draft, MOST.draft), options: all, pictures,
   };
 }
 /**
@@ -130,9 +131,9 @@ const linkOf = (c: Comment, number: number) => (c.url.startsWith(`${REPO}/pull/$
 const REVIEW = "<!-- claude-review -->", CLAUDE_CARD = "\n<!-- opencities:claude-card v1\n";
 /**
  * What other jobs measured about a commit: how their comment starts, and what a card calls it. The card shows the first bold words of the newest one that has "head `<commit>`" in it.
- * site/scripts/butter-result.mjs writes the first. A new job, such as one that compares pictures with main, needs only a line here.
+ * Nothing writes one yet. A new job, such as one that times a commit or compares pictures with main, needs only a line here if it isn't in it.
  */
-const MEASURED: [start: string, name: string][] = [["<!-- butter-timing -->", "Timing"]];
+const MEASURED: [start: string, name: string][] = [["<!-- speed-test -->", "Speed test"]];
 /** Who the copied JSON names for Claude's cards. No login can look like this, and there is a person with the login "claude". */
 export const CLAUDE = "Claude (AI)";
 /** GitHub's own account for this repository's jobs. A person with that name isn't a Bot. A job that a fork starts can't write comments or checks. */
@@ -200,6 +201,8 @@ function sectionOf(p: QueuePull, own: Shown | null, card: Shown | null, over: Ov
   if (own) return GO.test(own.recommendation ?? "") ? "ready" : "decide";
   return p.claude === "pass" && (!card?.claude || card.recommendation === "Go") ? "go" : "decide";
 }
+/** What the files of a pull request say about it. New commits can bring other files, so none of it counts for them until the whole list has been read again. */
+const filesOf = (p: QueuePull, head: string): Pick<QueuePull, "small" | "kinds"> => (p.head === head ? { small: p.small, kinds: p.kinds } : { small: false, kinds: undefined });
 /**
  * What stands in the way of a Go already, as far as the page knows, in the order of `whyNot` in decide.ts, which asks GitHub again at every Submit.
  * `me` is who is signed in and may submit, if anybody, and `full` are the people who may merge everything.
@@ -216,11 +219,11 @@ export function barred(i: Item, me: string | null, full: string[]): No | null {
   if (i.claude === "reading" || i.claude === "none") return { why: "waiting" };
   const asked = i.why.find((w) => w.k === "changes" && !is(w.who));
   if (asked && "who" in asked) return { why: "changes", who: asked.who };
-  const owners = i.owners ?? [];
-  return small && owners.length && !owners.some(is) ? { why: "assigned", who: owners.join(", ") } : null;
+  const held = small ? heldBy(i.owners ?? [], me, i.reach === "places", i.keepers ?? []) : [];
+  return held.length ? { why: "assigned", who: held.join(", ") } : null;
 }
 /** Whether it conflicts with main. A Go counts all the same. */
-export const clashes = (i: Pick<Item, "why">) => i.why.some((w) => w.k === "conflicts");
+export { conflicts as clashes } from "./queue.ts";
 /** What can go into a note to the author with a tap: what was found, and what the card asks. What Claude couldn't read and what the page adds from GitHub are no news to an author. */
 export const pointsOf = (i: Item): string[] => (i.card ? [...new Set([...i.card.evidence.filter((e) => !i.card!.claude || e.startsWith("Claude found ")), ...i.card.questions])] : []);
 /** The note with that line, or without it when it is there already. A line that no longer fits stays out. */
@@ -246,20 +249,25 @@ export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], a
     if (r && (r.baseRefName !== "main" || (r.state && r.state !== "OPEN") || !SHA.test(r.headRefOid))) continue;
     // The two are read at different moments. Claude's card shows only beside its own commit and the answer of the very review that wrote it, never beside another's.
     const last = r && asked <= at ? r : null, head = last?.headRefOid ?? q.head, comments = r?.comments?.nodes ?? [], own = newestCard(comments, trusted, q.number), written = r && (r.claude !== undefined ? r.claude : claudeCardOf(r)), claude = !own && q.head === head && written?.review === q.review && written?.says === q.claude ? written : null, card = own ?? (claude && { ...claude, evidence: [...claude.evidence, ...wordsOf(comments, trusted)] }) ?? null;
-    const p = { ...q, head, draft: last?.isDraft ?? q.draft }, over = overOf(comments, trusted, q.author);
-    items.push({ ...p, ...placed(p, card, over), over, card, pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
+    const p = { ...q, ...filesOf(q, head), head, draft: last?.isDraft ?? q.draft }, over = overOf(comments, trusted, q.author);
+    items.push({ ...p, ...placed(p, card, over), over, card, keepers: keepersOf(comments), pictures: [card?.pictures ?? [], r?.pictures ?? picturesIn(r?.body ?? null)].map((l) => l.filter((x) => ours(x.url, q.author))).find((l) => l.length) ?? [] });
   }
   const at0 = new Map(queue.map((q, n) => [q.number, n])), rank = (i: Item) => TABS.indexOf(i.tab) * 10 + (i.tab === "person" ? SECTIONS.indexOf(i.section) + ORDER.indexOf(i.group) / 10 : 0);
   items.sort((a, b) => rank(a) - rank(b) || at0.get(a.number)! - at0.get(b.number)!);
   return { at, revision: revisionOf(items), items, trusted, cut };
 }
-/** What /dev/queue shows: the board, and what the queue knows besides the open pull requests. */
+/** What /dev/approvals-queue shows: the board, and what the queue knows besides the open pull requests. */
 export type Review = Board & { queue: Omit<Queue, "pulls">; /** Who may merge everything. */ full: string[] };
 /** An item as GitHub says it is now. Its card stays, with a word that it is older when new commits came, but Claude's goes once Claude answered again. */
 export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): Item {
   if (!l) return i;
-  const { landing: _, closed: __, ...now } = l, p = { ...i, ...now }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
+  const { landing: _, closed: __, ...now } = l, p = { ...i, ...now, kinds: filesOf(i, l.head).kinds }, card = i.card?.claude && l.head === i.card.sha && (l.review !== i.card.review || l.claude !== i.card.says) ? null : i.card;
   return { ...p, card, ...placed(p, card, i.over) };
+}
+/** The pull requests as they stand this minute, so that the question before a choice names the right ones. Without an answer, as the page has them. */
+export async function itemsNow(b: Review | null, get: typeof fetch = fetch): Promise<Item[]> {
+  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), now = b && said && said.at > b.queue.at ? said : null;
+  return (b?.items ?? []).filter((i) => !isGone(now, i.number, b!.queue.at)).map((i) => refreshed(i, now?.pulls[i.number]));
 }
 
 /** A reader's choice and note for one pull request, kept in their browser for the commit and the exact card they saw. `head` was the newest commit then, which can be newer than the card's, `read` is when that page was read from GitHub, and `main` its newest commit of main. */
@@ -273,13 +281,42 @@ export const cardKeyOf = (i: Item) => (i.card ? `${i.card.url}@${i.card.at}` : "
 /** Whether a kept choice still answers this card, and nothing was pushed since. */
 export const answers = (c: Choice | undefined, i: Item): c is Choice => !!c && c.sha === shaOf(i) && c.card === cardKeyOf(i) && (!c.head || c.head === i.head);
 export const optionsOf = (i: Item): string[] => i.card?.options ?? [...PLAIN];
+/** The commit that somebody approved here before the author pushed again, or null. */
+export const approvedBefore = (c: Choice | undefined, i: Pick<Item, "head">): string | null => (c && /^go(?=:|$)/i.test(c.choice) && c.head && SHA.test(c.head) && c.head !== i.head ? c.head : null);
+/** At most `most` characters. What is too long ends at a word. */
+const cutAt = (s: string, most: number) => (s.length <= most ? s : `${s.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
+const firstOf = (text: string, most: number) => cutAt(text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim(), most);
+/** The same words without the sentences about what Claude couldn't open or run. They help nobody to decide, and "More" still has them. */
+const found = (text: string) => text.split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter((s) => !/^I (?:could|can|did|have)(?:not| not|n['’]t)\b/.test(s)).join(" ");
+/** What the front of a card says when somebody has to answer something first. `asks` is empty when Claude isn't sure but its card has no question, and then `fact` says what it is about. */
+export type Front = { asks: string; /** How many questions there are. */ of: number; fact: string };
+/**
+ * The question of a card and what the answer hangs on, so that nobody has to open it to find them. Null when nothing is in question.
+ * Cards from before December 31, 2026 have no `fact`. The start of the risk says it best there, because what Claude found is often cut in the middle of a quote.
+ */
+export function frontOf(i: Pick<Item, "card" | "claude">): Front | null {
+  const c = i.card, asks = c?.questions[0] ?? "";
+  if (!c || !(asks || (c.claude && i.claude === "unsure"))) return null;
+  const fact = c.fact || (c.risk && firstOf(found(c.risk) || c.glance || c.summary, 200));
+  return asks || fact ? { asks, of: c.questions.length, fact } : null;
+}
+/**
+ * What the author would read when the card suggests sending it back, for the button on its front that does so. Null when it suggests something else, and an empty note when it has no words for the author.
+ * `short` leaves out a first sentence that only says thanks, so that the few lines on a phone say what is asked. The whole note goes out.
+ */
+export function backOf(i: Pick<Item, "card">): { note: string; short: string } | null {
+  const c = i.card, note = c?.draft ?? "", said = (c?.recommendation ?? "").toLowerCase(), [first, ...rest] = note.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+  return said === "not yet" ? { note, short: rest.length && !first.includes("?") ? `… ${rest.join(" ")}` : note } : null;
+}
+/** The map ids in what a card says, such as w123456, and the words between them, in order. An id inside a path isn't one. */
+export const idsIn = (text: string) => text.split(/(?<![\w/.-])([wrn]\d{5,12})(?![\w/-]|\.\w)/).map((words, n) => ({ words, id: n % 2 === 1 }));
 /**
  * One line that says what it changes or what is in question, for a row or a swipe. A question always comes before a summary, so that nobody says Go past one.
  * What is too long ends at a word.
  */
 export function glanceOf(i: Item): string {
-  const c = i.card, s = c?.questions[0] || c?.glance || (c?.summary ?? "").split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim();
-  return s.length <= MOST.glance ? s : `${s.slice(0, MOST.glance - 1).replace(/\s+\S*$/u, "")}…`;
+  const c = i.card, s = c?.questions[0] || c?.glance;
+  return s ? cutAt(s, MOST.glance) : firstOf(c?.summary ?? "", MOST.glance);
 }
 /**
  * What this browser kept for the pull requests that are still open. A choice for an older commit or card stays with its note, so that nobody's words are lost, but `answers` says that it doesn't count.

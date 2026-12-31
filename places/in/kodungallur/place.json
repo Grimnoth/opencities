@@ -1,0 +1,267 @@
+{
+  "id": "in/kodungallur",
+  "name": "Kodungallur",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Kodungallur",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Kodungallur",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Kodungallur",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Kodungallur",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Kodungallur",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "कोडुंगलूर",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Kodungallur",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "קודונגאלור",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "كودونجالور",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Kodungallur",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.2,
+    76.19
+  ],
+  "reach": 5000,
+  "elevation": 0,
+  "population": 70868,
+  "populationSource": "https://www.wikidata.org/wiki/Q1006282",
+  "qualifies": "Kodungallur has about 70,868 people.",
+  "osm": "node/3677952160",
+  "wikidata": "Q1006282",
+  "style": "kodungallur",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 13927,
+    "drawn": 13927,
+    "recorded": 8,
+    "floors": 412,
+    "guessed": 13507,
+    "sections": 145,
+    "bridges": 78,
+    "trees": 64710,
+    "mappedTrees": 65150,
+    "joined": 77334,
+    "blocks": 52715
+  },
+  "relief": 8,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.2275,
+      76.19838
+    ],
+    "facing": 197,
+    "distance": 110,
+    "rise": 0.56
+  },
+  "walk": {
+    "at": [
+      10.227345,
+      76.198575
+    ],
+    "facing": 227
+  },
+  "landmarks": [
+    {
+      "id": "r12297830",
+      "facing": 197,
+      "name": "Bhagavathy Temple",
+      "wikidata": "Q13111344",
+      "names": {
+        "hi": "कोटुंगलूर भगवति मंदिर"
+      }
+    },
+    {
+      "id": "r12289857",
+      "facing": 250,
+      "name": "Thiruvanchikulam Temple",
+      "wikidata": "Q3530967",
+      "names": {}
+    },
+    {
+      "id": "w649442464",
+      "facing": 265,
+      "name": "Cheraman Juma Masjid",
+      "wikidata": "Q1070201",
+      "names": {
+        "zh": "切拉曼主麻清真寺",
+        "es": "Cheraman Juma Masjid",
+        "de": "Cheraman-Freitagsmoschee",
+        "hi": "चेरामन जुमा मस्जिद",
+        "he": "מסגד צ'יר-אמאן ג'ומעה",
+        "ar": "مسجد شيرامان جمعة"
+      }
+    },
+    {
+      "id": "w475691395",
+      "facing": 165,
+      "name": "Pallippuram Fort",
+      "wikidata": "Q3595357",
+      "names": {
+        "pt": "Torre de Paliporão",
+        "hi": "पल्लिपुरम् किला",
+        "pl": "Pallippuram Fort"
+      }
+    },
+    {
+      "id": "w475691350",
+      "facing": 250,
+      "name": "Basilica of Our Lady of Snow",
+      "wikidata": "Q4867363",
+      "names": {
+        "zh": "雪地圣母圣殿",
+        "de": "Basilika Maria Schnee",
+        "hi": "आवर लेडी ऑफ़ स्नो बेसिलिका, पल्लिप्पुरम",
+        "id": "Basilika Bunda dari Salju, Pallippuram"
+      }
+    }
+  ],
+  "private": [
+    "w663206831",
+    "w649526509",
+    "w795887131",
+    "w795887136",
+    "w795887137",
+    "w795895055",
+    "w797575041",
+    "w801450144",
+    "w954148263",
+    "w954149018",
+    "w955309179",
+    "w955327320",
+    "w956058511",
+    "w956082296",
+    "w960095446",
+    "w961495781",
+    "w961857544",
+    "w981541469",
+    "w981541470",
+    "w1010162310",
+    "w1547397866",
+    "w1335883999",
+    "w944101002",
+    "w911829825",
+    "w901970920",
+    "w954150128"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted along the OpenStreetMap shoreline"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons, listed in SOURCES.md",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/in/kodungallur/SOURCES.md",
+      "used": "Photos that the temples, the mosque, the fort, the old church and the basilica are drawn after"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kodungallur.mjs",
+      "used": "Shape of Kodungallur Bhagavathy Temple"
+    }
+  ]
+}

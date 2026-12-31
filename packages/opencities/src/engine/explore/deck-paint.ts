@@ -4,6 +4,7 @@ import type { Box } from "../own-lines.ts";
 import { type Marks, markUniforms } from "../road-marks.ts";
 import { streetFragment, streetVertex } from "../shaders.ts";
 import { FOUR_LANES } from "../traffic.ts";
+import { darkens } from "../tunnel-light.ts";
 import { mirrorOf } from "./puddles.ts";
 import type { Skin } from "./streets.ts";
 
@@ -11,8 +12,14 @@ import type { Skin } from "./streets.ts";
 const REACH = 280, AGAIN = 70, OPEN = 3;
 /** Narrower ones are paths. From LINED on they get lines: most between the two are ramps, and the place's list of one-way roads leaves those out. */
 const LEAST = 5, LINED = 9;
-/** How far the drawn road reaches past its width on each side. The same as in `decksOf` in hills.ts, so both lie in one plane. */
+/** How far the drawn road reaches past its width on each side. The same as in `decksOf` in hills.ts. */
 const EDGE = 0.8;
+/** How much sooner the paint ends, inside the walls, or it shows as a thin dark line on their outer side. Beside another raised road it doesn't, or the bare road shows between the two. */
+const INSET = 0.05;
+/** How far apart the spots are where that is looked up, along a road with another one near its edge, and how much higher or lower the other may be. */
+const STEP = 2, LEVEL = 0.3;
+/** The size of the squares in which roads side by side are looked up. */
+const CELL = 30;
 /** How far the paint of a road reaches under the next one, so no gap shows where two meet at an angle. */
 const LAP = 0.5;
 /** Which part of a straight piece of road lies in a box, from 0 to 1. */
@@ -63,35 +70,68 @@ export function stripsOf(decks: Deck[], single?: ReadonlySet<number>, paths?: De
   });
 }
 
+type Piece = { n: number; i: number; a: THREE.Vector3; b: THREE.Vector3; half: number };
+
+/** Finds the pieces of other raised roads that reach the edges of a piece, and says whether one of them lies at a spot. */
+function besides(pieces: Piece[]) {
+  const squares = new Map<string, Piece[]>();
+  const around = (a: THREE.Vector3, b: THREE.Vector3, half: number) => {
+    const keys: string[] = [], [x0, x1, z0, z1] = [Math.min(a.x, b.x) - half, Math.max(a.x, b.x) + half, Math.min(a.z, b.z) - half, Math.max(a.z, b.z) + half].map((v) => Math.floor(v / CELL));
+    for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) keys.push(`${x},${z}`);
+    return keys;
+  };
+  for (const p of pieces) for (const k of around(p.a, p.b, p.half)) {
+    const l = squares.get(k);
+    if (l) l.push(p); else squares.set(k, [p]);
+  }
+  const reaches = (p: Piece, x: number, y: number, z: number) => {
+    const dx = p.b.x - p.a.x, dz = p.b.z - p.a.z, t = Math.max(0, Math.min(1, ((x - p.a.x) * dx + (z - p.a.z) * dz) / (dx * dx + dz * dz || 1)));
+    return Math.hypot(p.a.x + dx * t - x, p.a.z + dz * t - z) < p.half && Math.abs(p.a.y + (p.b.y - p.a.y) * t - y) < LEVEL;
+  };
+  return ({ n, a, b, half }: Piece) => {
+    const near = [...new Set(around(a, b, half).flatMap((k) => squares.get(k) ?? []))].filter((p) => p.n !== n);
+    return near.length ? (at: THREE.Vector3) => near.some((p) => reaches(p, at.x, at.y, at.z)) : null;
+  };
+}
+
 /** Asphalt and lane lines on the raised roads around a person, in the style of the place. No crosswalks: nobody crosses there. */
 export function deckPaint(scene: THREE.Scene, decks: Deck[], skin: Skin, marks: Marks, { single, paths, ownLines = [] }: { single?: ReadonlySet<number>; paths?: DeckPaths; ownLines?: Box[] } = {}) {
   const strips = stripsOf(decks, single, paths), mirror = mirrorOf(true);
+  // The offset has no slope factor: that would pull the paint through the walls beside it, by two pixels at any distance.
   // Openings in the ground are far below, so they cut nothing here. Puddles up here mirror no lamps, as on a phone.
   const { PITS: _, PIT_BOXES: __, TUNNELS: ___, ...defines } = skin.defines as Record<string, unknown>;
-  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...defines, SMALL: 1 }, vertexShader: streetVertex, fragmentShader: streetFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -8,
+  const mesh = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...defines, ...darkens(skin.uniforms), SMALL: 1, RAISED: 1 }, vertexShader: streetVertex, fragmentShader: streetFragment, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: -8,
     uniforms: { ...skin.uniforms, ...mirror.uniforms, ...markUniforms(marks), uWalk: { value: 0 }, uSett: { value: new THREE.Vector2(1, 1) }, uSettDark: { value: new THREE.Vector3() }, uSettLight: { value: new THREE.Vector3() } } }));
   mesh.renderOrder = 5.2; mesh.frustumCulled = false; mesh.visible = false;
   scene.add(mesh);
   let cx = Infinity, cz = Infinity;
   const build = () => {
     const position: number[] = [], along: number[] = [], road: number[] = [], lie: number[] = [], mark: number[] = [], index: number[] = [], near = new THREE.Line3(), here = new THREE.Vector3(), spot = new THREE.Vector3();
-    for (const { width, lined, line, side, at, meets, oneWay } of strips) for (let i = 0; i + 1 < line.length; i++) {
-      const [a, b] = [line[i], line[i + 1]], long = at[i + 1] - at[i];
+    const pieces = strips.flatMap(({ width, line, at }, n) => line.slice(1).flatMap((b, i): Piece[] => {
+      const a = line[i];
       near.set(a, b).closestPointToPoint(here.set(cx, (a.y + b.y) / 2, cz), true, spot);
-      if (!long || Math.hypot(spot.x - cx, spot.z - cz) > REACH) continue;
+      return at[i + 1] === at[i] || Math.hypot(spot.x - cx, spot.z - cz) > REACH ? [] : [{ n, i, a, b, half: width / 2 + EDGE }];
+    })), beside = besides(pieces);
+    for (const piece of pieces) {
+      const { n, i, a, b, half } = piece, { width, lined, side, at, meets, oneWay } = strips[n], long = at[i + 1] - at[i];
       // Lines stop where others join, so the piece is cut there. In between it is flat, as the road below it is.
       const cuts = [0, long];
       for (const [m, half] of meets) for (const s of [m - half - OPEN, m - half - OPEN + 0.1, m + half + OPEN - 0.1, m + half + OPEN]) if (s > at[i] && s < at[i + 1]) cuts.push(s - at[i]);
       const bare = lined ? ownLines.flatMap((box) => { const part = within(a, b, box); return part ? [[part[0] * long, part[1] * long]] : []; }) : [];
       for (const [from, to] of bare) for (const s of [from - 0.1, from, to, to + 0.1]) if (s > 0 && s < long) cuts.push(s);
+      const other = beside(piece);
+      if (other) for (let s = STEP; s < long; s += STEP) cuts.push(s);
       cuts.sort((p, q) => p - q);
-      const flat = Math.hypot(b.x - a.x, b.z - a.z) || 1, grade = (b.y - a.y) / flat, east = (grade * (b.x - a.x)) / flat, south = (grade * (b.z - a.z)) / flat, first = position.length / 3, half = width / 2 + EDGE;
+      const flat = Math.hypot(b.x - a.x, b.z - a.z) || 1, grade = (b.y - a.y) / flat, east = (grade * (b.x - a.x)) / flat, south = (grade * (b.z - a.z)) / flat, first = position.length / 3;
       cuts.forEach((s, k) => {
         const u = s / long, open = !lined || bare.some(([from, to]) => s > from - 0.05 && s < to + 0.05) || meets.some(([m, h]) => Math.abs(at[i] + s - m) < h + OPEN - 0.05);
         for (const way of [-1, 1]) {
-          position.push(...[0, 1, 2].map((c) => { const [p, q] = [a, b].map((v, e) => v.getComponent(c) + way * half * side[i + e].getComponent(c)); return p + (q - p) * u + (c === 1 ? 0.03 : 0); }));
+          const middle = spot.lerpVectors(a, b, u), out = here.lerpVectors(side[i], side[i + 1], u).multiplyScalar(way), past = out.clone().multiplyScalar(half + INSET).add(middle);
+          // Just past the edge, so a road that only carries on in another piece doesn't count.
+          const reach = other?.(past) ? half : half - INSET;
+          position.push(middle.x + reach * out.x, middle.y + 0.03, middle.z + reach * out.z);
           along.push(at[i] + s);
-          road.push(way * half * 512, (width / 2) * 512, (open ? 6 : 99) * 128);
+          road.push(way * reach * 512, (width / 2) * 512, (open ? 6 : 99) * 128);
           lie.push(east, south, 0);
           mark.push(0, 1, oneWay);
         }

@@ -1,0 +1,47 @@
+{
+  "w626335721": {
+    "name": "Shree Ninglashainee Bhagwati Mandir",
+    "use": "place_of_worship"
+  },
+  "w914295100": {
+    "name": "Dasharathchand Municipality office",
+    "website": "https://www.dasharathchandmun.gov.np/"
+  },
+  "w1154684199": {
+    "name": "Dehimandau Ward Office (DCM-2)",
+    "use": "government"
+  },
+  "w1311180751": {
+    "name": "Khane pani office"
+  },
+  "w1311404832": {
+    "name": "Tripura Sundari Temple",
+    "use": "place_of_worship"
+  },
+  "w1311405919": {
+    "name": "Gaura Ghar(Chaura,Malli Aayet)",
+    "use": "place_of_worship"
+  },
+  "w1311411879": {
+    "name": "Global IME Bank",
+    "use": "commercial"
+  },
+  "w1311411891": {
+    "name": "Rastriya Banijya Bank",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w1311411905": {
+    "name": "Kumari Bank",
+    "use": "bank"
+  },
+  "w1312607148": {
+    "name": "Nepal Electricity Authority",
+    "height": 10.8
+  },
+  "w1313030282": {
+    "name": "Krishi Bikash Bank (ADBL)",
+    "height": 14.2,
+    "use": "bank"
+  }
+}

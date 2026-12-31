@@ -1,0 +1,34 @@
+{
+ "id": "w1067767715",
+ "name": "Skye on 6th",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.skyscrapercenter.com/building/id/41223",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1067767715"
+ ],
+ "notes": "A plain block on the map's outline. Its 89 m is the Skyscraper Center's estimate from 26 floors, not a measured height. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4575063,
+     -112.0661275
+    ],
+    [
+     33.4575066,
+     -112.0657583
+    ],
+    [
+     33.4570921,
+     -112.0657579
+    ],
+    [
+     33.4570919,
+     -112.0661272
+    ]
+   ],
+   "top": 89
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "rheinkniebruecke",
+  "name": "Rheinkniebrücke",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 114,
+      "source": "https://www.kuladig.de/Objektansicht/Drucken/O-101000-20140825-3",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 11,
+  "width": 27,
+  "towerWidth": 31,
+  "color": "#d5d8d6",
+  "stays": 4,
+  "cableThickness": 0.35,
+  "crossbars": [],
+  "legThickness": 1.7,
+  "attach": [
+    45,
+    112
+  ],
+  "towers": [
+    {
+      "at": [
+        51.22211,
+        6.7624
+      ],
+      "top": 114
+    }
+  ],
+  "ends": [
+    [
+      51.2198,
+      6.76519
+    ],
+    [
+      51.22387,
+      6.76029
+    ]
+  ],
+  "shapeSources": [
+    "https://www.kuladig.de/Objektansicht/Drucken/O-101000-20140825-3",
+    "https://de.wikipedia.org/wiki/Rheinkniebr%C3%BCcke",
+    "https://www.openstreetmap.org/relation/5494015"
+  ],
+  "notes": "KuLaDig gives two stems 114 m high on the left bank and a cable-stayed part of 561 m. Wikipedia gives a main span of 319 m and four parallel cables from each stem. The thickness of the steel and the colors are estimated."
+}

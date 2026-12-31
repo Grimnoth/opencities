@@ -172,10 +172,43 @@ test("inside the outline of a palace with a courtyard, a wall stops people inste
   assert.ok(p.x > 28 && p.x < 30.5, `stopped at ${p.x}`);
 });
 
+test("a model stops the camera where it draws a wall or a ceiling, and not at its outline over a lawn or under an arch", () => {
+  const quad = (a, b, c, d) => [...a, ...b, ...c, ...a, ...c, ...d], level = (x0, x1, y) => quad([x0, y, -9], [x1, y, -9], [x1, y, 9], [x0, y, 9]), upright = (x, high) => quad([x, 0, -9], [x, high, -9], [x, high, 9], [x, 0, 9]);
+  // From the west: a wall 12 m high at -48 m, a lawn 1 m high, a vault 9 m high from 10 to 30 m with a roof at 12 m, and a porch 3 m high from 35 m.
+  const drawn = [...upright(-48, 12), ...level(-48, 50, 1), ...level(10, 30, 9), ...level(10, 30, 12), ...level(35, 50, 3)];
+  const world = worldOf([{ ...box(0, 12, 50), rough: true }], () => 0, [], roofsOf([drawn])), way = (x, y) => { const l = Math.hypot(x, y); return { x: x / l, y: y / l, z: 0 }; };
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} instead of ${b}`), at = (x) => ({ x, y: 2.5, z: 0.3 });
+  assert.equal(world.reach(at(0), way(1, 0.1), 5), Infinity, "over the lawn");
+  assert.equal(world.reach(at(0), way(1, -0.5), 5), Infinity, "down to the lawn, which the ground's own check handles");
+  assert.equal(world.reach(at(20), way(-1, 0.1), 5), Infinity, "under the arch");
+  near(world.reach(at(-46), way(-1, 0), 5), 2);
+  near(world.reach(at(-46), way(-1, -0.2), 5), 2 * Math.hypot(1, 0.2));
+  near(world.reach(at(40), way(1, 1), 5), 0.5 * Math.SQRT2);
+  assert.equal(world.reach(at(-42), way(-1, 0), 5), Infinity, "too far from the wall");
+  // Only the pieces around the camera are made, and the answer is the same.
+  let made = 0;
+  const pieces = [0, 200].map((x) => ({ x0: x - 50, z0: -9, x1: x + 50, z1: 9, corners: () => { made++; return drawn; } }));
+  near(roofsNear(pieces).reach(at(-46), way(-1, 0), 5), 2);
+  assert.equal(made, 1);
+});
+
 test("someone walks on the paving that a landmark's model draws over the ground", () => {
   const slope = (x) => Math.min(0, -x), paved = pavedOn(slope, [[4, 0, -40, 1, 0, 40, 1], [4, 9, -40, 1, 9, 40, 1]]), world = worldOf([], paved, []);
   assert.equal(paved(0, 0), 0.5);
   assert.equal(world.floor(5, paved(5, 0), 0), 0.5, "where the ground under it is far lower");
   assert.equal(paved(20, 0), -20, "beside it");
   assert.equal(pavedOn(slope), slope);
+});
+
+test("whether someone fits beside a wall never asks for its roof, which takes long to work out", () => {
+  const world = worldOf([{ ...box(0, 20), rough: true }], () => 0, [], () => assert.fail("asked for a roof"));
+  assert.ok(world.fits(11.5, 0, 0, 1.4, 1.8));
+  assert.ok(!world.fits(11.3, 0, 0, 1.4, 1.8));
+  assert.ok(!world.fits(0, 0, 0, 0.35, 1.8));
+  // Under a building that starts higher up, and through a gate.
+  assert.ok(worldOf([box(5, 20)], () => 0, []).fits(0, 0, 0, 0.35, 1.8));
+  const gate = { ax: -11, az: 0, bx: 11, bz: 0, half: 2, top: 4 };
+  const wall = worldOf([{ ...box(0, 20), gates: [gate] }], () => 0, []);
+  assert.ok(wall.fits(0, 0, 1, 0.35, 1.8));
+  assert.ok(!wall.fits(0, 0, 1.8, 0.35, 1.8));
 });

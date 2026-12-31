@@ -11,7 +11,7 @@ import { DISCORD_PAGE, LINKEDIN_PAGE, NAME, REPO, X_NAME, X_PAGE } from "@/lib/b
 import { DISCORD, GITHUB, LINKEDIN, X } from "@/lib/logos";
 
 /** The bar at the top of every page. `github={false}` leaves out the link to GitHub, as on the project pages, which are full of links there. `account` shows who is signed in, or "Sign in". */
-export const Header = ({ middle, github = true, account = false }: { middle?: React.ReactNode; github?: boolean; account?: boolean }) => {
+export const Header = ({ github = true, account = false }: { github?: boolean; account?: boolean }) => {
   const { t, language } = useText();
   return (
   <header className="flex h-16 shrink-0 items-center gap-4 max-md:gap-0 border-b border-line bg-page px-4 sm:px-5">
@@ -19,8 +19,7 @@ export const Header = ({ middle, github = true, account = false }: { middle?: Re
       <Image src="/brand/logo.png" alt="" width={36} height={36} priority unoptimized className="shrink-0" />
       <span className="text-xl font-semibold tracking-tight break-keep max-sm:leading-tight max-[360px]:text-base">{t("name").split(/(?<=オープン)/).map((part) => <Fragment key={part}>{part}<wbr /></Fragment>)}</span>
     </Link>
-    {middle}
-    <div className="-me-2.5 flex shrink-0 items-center md:ms-auto max-md:[a+&]:ms-auto">
+    <div className="-me-2.5 flex shrink-0 items-center ms-auto">
       <LanguagePicker />
       {account && <AccountMenu />}
       {github && <a href={REPO} target="_blank" rel="noopener noreferrer" aria-label={t("header.github")} className={HEAD}>

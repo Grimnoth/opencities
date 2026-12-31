@@ -5,15 +5,17 @@ on:
     branches: [main]
 permissions:
   contents: read
-# A newer version of a pull request stops the checks of the older one, so nobody waits for those. Every version of main is checked.
+# A newer version of a pull request stops the checks of the older one, so nobody waits for those. Main never cancels one.
 concurrency:
   group: check-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 # Three jobs side by side, so adding places never makes one of them wait for the others.
+# A merge train checks exactly what it puts on main, and says so in the last line of its newest commit (CHECKED in site/scripts/train.mjs). Those pushes skip all three. Any other push runs them, also a train's when main had moved. "Full check" checks everything before a release.
 jobs:
   places:
+    if: "github.event_name != 'push' || github.event.head_commit.committer.email != '41898282+github-actions[bot]@users.noreply.github.com' || !endsWith(github.event.head_commit.message, 'Checked: by its merge train')"
     runs-on: ubuntu-latest
-    timeout-minutes: 20 # Main checks every place, about a second each
+    timeout-minutes: 30 # Main checks every place, in 10 to 15 minutes on December 31, 2026
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,6 +37,7 @@ jobs:
           STYLE_CHECK: ${{ vars.STYLE_CHECK }} # A pull request that leaves another place alone on a shared style fails, and with "off" it only gets a warning
       - run: npm run neighbors
   tests:
+    if: "github.event_name != 'push' || github.event.head_commit.committer.email != '41898282+github-actions[bot]@users.noreply.github.com' || !endsWith(github.event.head_commit.message, 'Checked: by its merge train')"
     runs-on: ubuntu-latest
     timeout-minutes: 15 # Tests took 7 to 9.4 minutes on December 29, 2026, and two runs were stopped at 10
     steps:
@@ -46,8 +49,9 @@ jobs:
       - run: npm ci
       - run: npm test
   build:
+    if: "github.event_name != 'push' || github.event.head_commit.committer.email != '41898282+github-actions[bot]@users.noreply.github.com' || !endsWith(github.event.head_commit.message, 'Checked: by its merge train')"
     runs-on: ubuntu-latest
-    timeout-minutes: 25 # Builds took 10 to 15 minutes on December 27, 2026, and grow with every place
+    timeout-minutes: 45 # Builds of every place took 15 to 24 minutes on December 31, 2026, and grow with every place
     steps:
       # A pull request that changes only text, such as a page in docs, has nothing to build. The job still runs and passes, because merging asks for its answer.
       - uses: actions/checkout@v4
@@ -78,7 +82,7 @@ jobs:
         if: steps.only.outputs.text != 'true'
       - run: npm run build
         if: steps.only.outputs.text != 'true'
-        env: # A pull request makes only the places that it changes and a few of each kind, and reads those that Vercel made already. The merge train makes every place before it merges, and so does main
+        env: # A pull request makes only the places that it changes and a few of each kind, and reads those that Vercel made already. The merge train makes every place before it merges, and "Full check" does before a release
           MAPS_URL: ${{ github.event_name == 'pull_request' && 'https://maps.opencities.dev' || '' }}
       - run: npm run typecheck -w site
         if: steps.only.outputs.text != 'true'

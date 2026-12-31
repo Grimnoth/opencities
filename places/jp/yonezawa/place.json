@@ -1,0 +1,111 @@
+{
+  "id": "jp/yonezawa",
+  "name": "Yonezawa",
+  "region": "Yamagata Prefecture",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "米泽市",
+      "region": "山形县"
+    },
+    "es": {
+      "name": "Yonezawa",
+      "region": "Prefectura de Yamagata"
+    },
+    "fr": {
+      "name": "Yonezawa",
+      "region": "Préfecture de Yamagata"
+    },
+    "ja": {
+      "name": "米沢市",
+      "region": "山形県"
+    },
+    "de": {
+      "name": "Yonezawa",
+      "region": "Präfektur Yamagata"
+    },
+    "ko": {
+      "name": "요네자와시",
+      "region": "야마가타현"
+    },
+    "pl": {
+      "name": "Yonezawa",
+      "region": "Prefektura Yamagata"
+    },
+    "ru": {
+      "name": "Йонэдзава",
+      "region": "Ямагата"
+    },
+    "ar": {
+      "name": "يونيزاوا، ياماغاتا"
+    },
+    "id": {
+      "name": "Yonezawa",
+      "region": "Prefektur Yamagata"
+    },
+    "th": {
+      "name": "โยเนซาวะ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.9065,
+    140.1055
+  ],
+  "reach": 3000,
+  "population": 81252,
+  "populationSource": "https://www.openstreetmap.org/relation/4137156",
+  "qualifies": "Yonezawa has about 81,252 people.",
+  "osm": "relation/4137156",
+  "wikidata": "Q734378",
+  "style": "city",
+  "maintainers": [
+    "pnch0023-lab"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8476,
+    "drawn": 8476,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 8473,
+    "sections": 57,
+    "bridges": 58,
+    "trees": 45708,
+    "mappedTrees": 436
+  },
+  "relief": 301,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      37.9093,
+      140.1041
+    ],
+    "facing": 270,
+    "distance": 700,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {"id":"w185622350","name":"Uesugi Shrine","wikidata":"Q10867478","also":["w185622352"],"names":{"zh":"上杉神社","fr":"Sanctuaire d'Uesugi","ja":"上杉神社","de":"Uesugi Schrein","id":"Kuil Uesugi"}},
+    {"id":"w179243819","name":"Yonezawa City Uesugi Museum","wikidata":"Q11604262","names":{"zh":"米泽市上杉博物馆","ja":"米沢市上杉博物館"}},
+    {"id":"w1432184717","name":"Rinsen-ji","names":{"ja":"春日山林泉寺"}},
+    {"id":"w1435078869","name":"Uesugi Clan Mausoleum","also":["w1435078862","w1435078863","w1435078864","w1435078865","w1435078866","w1435078867","w1435078868","w1435078870","w1435078871"],"names":{"ja":"上杉家廟所"},"wikidata":"Q11359155"},
+    {"id":"w1427290135","name":"Yonezawa Station","names":{"zh":"米泽车站","fr":"Yonezawa","ja":"米沢駅","it":"Stazione di Yonezawa","ko":"요네자와역","hi":"योनेज़ावा स्टेशन","id":"Stasiun Yonezawa"},"wikidata":"Q1137040"}
+  ],
+  "private": ["w185596820", "w1094660215", "w1112864423"]
+}

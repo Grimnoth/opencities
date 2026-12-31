@@ -1,0 +1,13 @@
+# Sources for Buenos Aires
+
+These parts of the map are under other terms than the rest of the city data. See [DATA-LICENSE.md](../../../DATA-LICENSE.md).
+
+- **Building volumes.** [Tejido Urbano](https://data.buenosaires.gob.ar/dataset/tejido-urbano) (January 2021) by the Gobierno de la Ciudad de Buenos Aires, [CC BY 2.5 AR](https://creativecommons.org/licenses/by/2.5/ar/). Changed by OpenCities: heights that are a number of floors times 2.8 m were counted again at 3.05 m a floor, heights below 2 m and above 240 m were left out, outlines were simplified, and houses that OpenStreetMap lacks were joined into blocks.
+- **Trees.** [Arbolado público lineal](https://data.buenosaires.gob.ar/dataset/arbolado-publico-lineal) (2017-2018) and [Arbolado en espacios verdes](https://data.buenosaires.gob.ar/dataset/arbolado-espacios-verdes) by the Gobierno de la Ciudad de Buenos Aires, [CC BY 2.5 AR](https://creativecommons.org/licenses/by/2.5/ar/). Changed by OpenCities: a share of the trees was chosen, species became simple shapes, and heights that can't be right became 8 m.
+- **Ground.** [GEDTM30 v1.2](https://zenodo.org/records/18887460) by OpenGeoHub, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). OpenCities resampled the heights and smoothed false hills. [buenos-aires-fixes.mjs](../../../site/scripts/art/buenos-aires-fixes.mjs) lowers 197 corners of the ground that came through low, wide roofs.
+- **Landmarks.** Drawn by gonzalolebron in [buenos-aires.mjs](../../../site/scripts/art/buenos-aires.mjs), [MIT](../../../LICENSE). The files in [buildings](buildings) and [models](models) name the source of each height.
+- **Puente de la Mujer.** Santiago Calatrava designed the bridge. The model is only a plain deck and one straight mast. Where the mast stands is measured in [this photo](https://commons.wikimedia.org/wiki/File:2011.10.17.151426_Puente_de_la_Mujer_Puerto_Madero_Buenos_Aires.jpg) by Hermann Luyken, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- **Palacio Barolo.** The proportions of the tower are estimated from [this photo](https://commons.wikimedia.org/wiki/File:Buenos_Aires_-_Monserrat_-_Palacio_Barolo.JPG) by Leandro Kibisz, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The photo itself isn't part of the map.
+- **Football grounds.** [buenos-aires-grounds.json](../../../site/scripts/art/buenos-aires-grounds.json) holds the outlines, pitches and stands from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL, and the volumes and measured heights of some stands from Tejido Urbano, as above. OpenCities cut the stands into steps, and estimated the heights that nobody measured.
+
+The city government doesn't endorse this map.

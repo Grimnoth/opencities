@@ -1,0 +1,194 @@
+{
+  "id": "w1154123513",
+  "name": "Freedom Monument (Nasb al-Hurriyah)",
+  "by": "dark13b",
+  "facts": {
+    "height": {
+      "value": 15,
+      "source": "https://www.openstreetmap.org/way/1154123513",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1154123513",
+    "https://en.wikipedia.org/wiki/Monument_of_Freedom,_Baghdad"
+  ],
+  "notes": "15 m travertine slab monument in Tahrir Square designed by Rifat Chadirji (d. 2020) with bronze frieze by Jawad Saleem (d. 1961). Modeled as copyright-safe simple geometric podium, colonnade piers, and elevated travertine banner slab per Iraq copyright rules.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.328079,
+          44.409411
+        ],
+        [
+          33.328453,
+          44.409077
+        ],
+        [
+          33.328407,
+          44.409003
+        ],
+        [
+          33.328033,
+          44.409337
+        ]
+      ],
+      "base": 0,
+      "top": 1.6,
+      "wall": "#d6cbb7",
+      "roofColor": "#cfc3ae",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.328112,
+          44.409341
+        ],
+        [
+          33.328128,
+          44.409327
+        ],
+        [
+          33.328114,
+          44.409304
+        ],
+        [
+          33.328098,
+          44.409319
+        ]
+      ],
+      "base": 1.6,
+      "top": 6,
+      "wall": "#cfc3ae",
+      "roofColor": "#c5b9a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.328199,
+          44.409264
+        ],
+        [
+          33.328215,
+          44.40925
+        ],
+        [
+          33.328201,
+          44.409227
+        ],
+        [
+          33.328185,
+          44.409241
+        ]
+      ],
+      "base": 1.6,
+      "top": 6,
+      "wall": "#cfc3ae",
+      "roofColor": "#c5b9a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.328285,
+          44.409187
+        ],
+        [
+          33.328301,
+          44.409173
+        ],
+        [
+          33.328287,
+          44.40915
+        ],
+        [
+          33.328271,
+          44.409164
+        ]
+      ],
+      "base": 1.6,
+      "top": 6,
+      "wall": "#cfc3ae",
+      "roofColor": "#c5b9a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.328372,
+          44.40911
+        ],
+        [
+          33.328388,
+          44.409095
+        ],
+        [
+          33.328374,
+          44.409073
+        ],
+        [
+          33.328358,
+          44.409087
+        ]
+      ],
+      "base": 1.6,
+      "top": 6,
+      "wall": "#cfc3ae",
+      "roofColor": "#c5b9a3",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.328069,
+          44.409378
+        ],
+        [
+          33.328429,
+          44.409057
+        ],
+        [
+          33.328417,
+          44.409036
+        ],
+        [
+          33.328057,
+          44.409357
+        ]
+      ],
+      "base": 6,
+      "top": 15,
+      "wall": "#e2d9c8",
+      "roofColor": "#d6ccb8",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          33.328092,
+          44.409361
+        ],
+        [
+          33.328409,
+          44.409078
+        ],
+        [
+          33.328407,
+          44.409075
+        ],
+        [
+          33.32809,
+          44.409357
+        ]
+      ],
+      "base": 7.5,
+      "top": 13.5,
+      "wall": "#4b4136",
+      "roofColor": "#4b4136",
+      "windows": "none"
+    }
+  ]
+}

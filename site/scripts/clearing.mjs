@@ -16,8 +16,10 @@ export function mergersOf(page) {
   for (const [, who, what] of part.matchAll(/^\| (\*\*.+?) \| (.+) \|$/gm)) { const scope = SCOPES.find(([words]) => words.test(what))?.[1]; if (scope) for (const [, login] of who.matchAll(/\(`([a-z\d-]+)`\)/gi)) people.set(login.toLowerCase(), scope); }
   return people;
 }
-const PLACE = /^places\/([a-z]{2}\/[a-z0-9-]+)\/./, BUILDER = /^packages\/opencities\/src\/builder\/cities\/([a-z]{2})-([a-z0-9-]+)\.mjs$/, ART = /^site\/scripts\/art\/([a-z0-9-]+)\.(?:mjs|json)$/;
-/** Whether these `files` belong only to places: what is in their folders, and for a place that they change there, its own file for the builder and the drawing scripts that start with its name (William, December 30, 2026).
+const PLACE = /^places\/([a-z]{2}\/[a-z0-9-]+)\/./, BUILDER = /^packages\/opencities\/src\/builder\/cities\/([a-z]{2})-([a-z0-9-]+)\.mjs$/, ART = /^site\/scripts\/art\/([a-z0-9-]+)\.(?:mjs|json|py)$/, DATA = /^packages\/opencities\/src\/builder\/cities\/data\/([a-z]{2})-([a-z0-9-]+)\.json$/, TEST = /^packages\/opencities\/tests\/([a-z0-9-]+)\.test\.mjs$/;
+/** Tests that carry a place's name but test code outside its own file for the builder, some of it shared. So they never count as the place's own. The list needn't be complete: a missing one only lets a city reviewer clear that test along with its place, and every train still runs all tests. So a new place never stops a train over it. */
+export const NOT_ITS_OWN = new Set("addis-ababa belfast berlin bordeaux brussels budapest buenos-aires ca-fernie calabasas cape-town cologne copenhagen dublin florence frankfurt giza hong-kong jerusalem kigali kyoto mar-del-plata melbourne munich phuket prague taipei tr-ankara trivandrum turku".split(" "));
+/** Whether these `files` belong only to places: what is in their folders, and for a place that they change there, its own file for the builder, that file's data, its own test, and the drawing scripts that start with its name.
  *  `places` are all places on main, such as "us/boston". The name of a drawing script has no country and can begin like another place's, so it has to fit exactly one place, and a new place never takes one that fits a place on main. Without that list no script counts, and files that aren't all known never do.
  *  @param {string[] | null | undefined} files @param {string[]} [places] */
 export function onlyPlaces(files, places = []) {
@@ -26,13 +28,23 @@ export function onlyPlaces(files, places = []) {
   // A new place counts once it has its place.json. A lone file in a folder that isn't a place can't claim a script.
   for (const id of changed) if (places.length && files.includes(`places/${id}/place.json`)) known.add(id);
   const builder = (f) => { const m = BUILDER.exec(f), id = m && `${m[1]}/${m[2]}`; return !!id && known.has(id) && changed.has(id); };
+  // Data names its country, so the longest name that fits decides. A new place never takes data that fits a place on main.
+  const data = (f) => {
+    const [, country, name] = DATA.exec(f) ?? [], fit = (ids) => (name ? ids.filter((id) => name === id.slice(3) || name.startsWith(`${id.slice(3)}-`)).filter((id) => id.startsWith(`${country}/`)) : []), old = fit(places), [id] = (old.length ? old : fit([...known])).sort((a, b) => b.length - a.length);
+    return !!id && changed.has(id);
+  };
   const art = (f) => {
     const name = ART.exec(f)?.[1], fit = (ids) => (name ? ids.filter((id) => name === id.slice(3) || name.startsWith(`${id.slice(3)}-`)) : []), all = fit([...known]), old = fit(places);
     // A new place with the same name as one on main leaves it unclear whose it is.
     const fits = old.length ? all.filter((id) => old.includes(id) || old.some((o) => o.slice(3) === id.slice(3))) : all, longest = Math.max(...fits.map((id) => id.length)), [id, ...more] = fits.filter((i) => i.length === longest);
     return !!id && !more.length && changed.has(id);
   };
-  return files.every((f) => PLACE.test(f) || builder(f) || art(f));
+  // A test has the place's whole name, with or without its country, because many that only begin with one test shared code, such as chicago-trains.
+  const own = (f) => {
+    const name = TEST.exec(f)?.[1], [id, ...more] = name && !NOT_ITS_OWN.has(name) ? [...known].filter((i) => name === i.slice(3) || name === i.replace("/", "-")) : [];
+    return !!id && !more.length && changed.has(id);
+  };
+  return files.every((f) => PLACE.test(f) || builder(f) || data(f) || art(f) || own(f));
 }
 /** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything that isn't only places. */
 export const mayClear = (people, login, author, files, places = []) => {
@@ -76,3 +88,8 @@ export function objection({ author, comments, reviews }, cleared) {
   const no = [...last].find(([who, state]) => state === "CHANGES_REQUESTED" && !same(who, cleared.login));
   return no ? `${no[0]} asked for changes` : null;
 }
+/** The reviewers who said "keeping this" in a comment, in small letters. @param {({ body: string, authorAssociation: string, author: { login: string } | null } | null)[]} comments */
+export const keepersOf = (comments) => [...new Set(comments.flatMap((c) => (c?.author && MAINTAINER.test(c.authorAssociation) && /^\W*keeping this\b/i.test(c.body) ? [c.author.login.toLowerCase()] : [])))];
+/** Whose assignment stops a Go by `me`: none when it is theirs too. For cities and buildings, which are `places`, only somebody who is keeping it.
+ *  @param {string[]} owners @param {string | null | undefined} me @param {boolean} places @param {string[]} keepers @returns {string[]} */
+export const heldBy = (owners, me, places, keepers) => (owners.some((o) => same(o, me)) ? [] : places ? owners.filter((o) => keepers.includes(o.toLowerCase())) : owners);

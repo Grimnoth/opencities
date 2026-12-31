@@ -10,7 +10,7 @@ import { dirname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { MARK, clearWords, forTrain, mayClear, mergers, placesAt, pullUrl, ranOn, still, twinsNow } from "./auto-merge.mjs";
 import { changesOf } from "./findings.mjs";
-import { askGitHub, checks, cleanUp, gently, mustGently, handedOver, isLive, mainRemote, mergeOf, must, newCode, REPO, run, stillRead, watch } from "./pull-request.mjs";
+import { askMerge, checks, cleanUp, gently, mustGently, handedOver, isLive, mainRemote, mergeOf, must, newCode, REPO, run, stillRead, watch } from "./pull-request.mjs";
 import { thank } from "./thank.mjs";
 import { changes, sinceRead } from "./train.mjs";
 
@@ -64,7 +64,7 @@ if (pr.state === "OPEN" && values.train) {
   const me = await must("gh", ["api", "user", "-q", ".login"], top), people = await mergers(base, root);
   // What joining it changes on main, from git, so that a renamed file counts where it came from as well as where it goes. Trains ask the same.
   const joined = await changes(root, main, now);
-  if (!mayClear(people, me, user, joined.map((c) => c.path), await placesAt(main, root))) stop(`${me} can't clear #${number}, so trains wouldn't count it. "Who can merge" in docs/reviewing.md says who can: only those who merge everything clear their own, or anything but places with their own build script and drawing scripts.`);
+  if (!mayClear(people, me, user, joined.map((c) => c.path), await placesAt(main, root))) stop(`${me} can't clear #${number}, so trains wouldn't count it. "Who can merge" in docs/reviewing.md says who can: only those who merge everything clear their own, or anything but places with their own build script, its test and drawing scripts.`);
   // The mark names the main that was read. Trains wait once main changes one of its files after that, and so does this.
   const seen = passed.main.slice(0, 12), since = await sinceRead(root, seen, main, passed.sha, joined);
   if (since) stop(`Nothing was cleared: ${since}. Review it again: npm run review -- ${number} --train`);
@@ -123,16 +123,19 @@ if (pr.state === "OPEN") {
 
 await must("git", [...fetchMain, `refs/pull/${number}/head`], top);
 // A squashed pull request has no such commit, and then GitHub's answer is right.
-const commit = (await mergeOf(pr.headRefOid, base, root)) ?? pr.mergeCommit?.oid;
+const commit = (await mergeOf(pr.headRefOid, base, root, number)) ?? pr.mergeCommit?.oid;
 if (!commit) stop("GitHub doesn't name the merge yet. Run this again in a minute.");
 const files = (await must("git", ["diff", "--name-only", "-z", `${commit}^1`, commit], top)).split("\0"), places = [...new Set(files.map((f) => /^places\/([^/]+\/[^/]+)\//.exec(f)?.[1]).filter(Boolean))];
 /** Asks our own site again until there is an answer, or the time is up. Never use it for GitHub: `watch` asks that far less often. */
 const until = async (minutes, ask) => { for (const end = Date.now() + minutes * 60_000; ;) { const a = await ask(); if (a || Date.now() > end) return a; await wait(6); } };
 // GitHub repeats the checks on main while the site deploys. The live site can be built from a later commit than the merge, so the site itself says when the merge is there.
 let state, known = false;
+/** The later commit whose checks speak for the merge, when it has none of its own.
+ * @type {string | undefined} */
+let from;
 /** Every question about the live site goes through this, so one answer that names a commit is never forgotten. */
 const askLive = async () => { const now = await isLive(commit, root); known ||= now !== "unknown"; return now; };
-const github = watch(async () => { const a = await askGitHub(commit, root); return a && state === "live" ? { ...a, deploy: a.deploy ?? "live" } : a; });
+const github = watch(async () => { const a = await askMerge(commit, base, root); from = a?.from; return a && state === "live" ? { ...a, deploy: a.deploy ?? "live" } : a; });
 await until(8, async () => { state = await askLive(); return state === "live"; });
 if (known && state !== "live") stop("It is merged, but not live yet, so nothing was posted or cleaned up. The live site only moves on when the checks on main pass. Run this again later.");
 // A site that never said anything, as before its first deploy with this address, is judged by the merge's own deploy and its pages.
@@ -151,8 +154,8 @@ const stillLive = async (what) => { const now = await askLive(); if (known && no
 console.log(await thank({ number, user, commit, head: pr.headRefOid, cwd: root, own: thanks }, { live: askLive, before: () => stillLive("posted or cleaned up") }));
 
 const main = await github.checks, red = main?.filter((c) => !/^(success|skipped|neutral)$/.test(c.result));
-if (!main || red.length) stop(main ? `✗ A check on main failed: ${red.map((c) => `${c.name} (${c.result || "no result"})`).join(", ")}. Nothing was cleaned up.` : "The checks on main haven't finished. Run this again later to clean up.");
-console.log("✓ checks on main");
+if (!main || red.length) stop(main ? `✗ A check on main failed${from ? `, on the later commit ${from.slice(0, 9)}` : ""}: ${red.map((c) => `${c.name} (${c.result || "no result"})`).join(", ")}. Nothing was cleaned up.` : "The checks on main haven't finished. Run this again later to clean up.");
+console.log(`✓ checks on main${from ? `, from the later commit ${from.slice(0, 9)}, because the merge has none of its own` : ""}`);
 await stillLive("cleaned up");
 if (existsSync(tree)) {
   await must("git", fetchMain, top);

@@ -1,0 +1,202 @@
+{
+ "id": "w223981023",
+ "name": "Fernie Court House",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/223981023",
+  "https://tourismfernie.com/attractions/fernie-court-house"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The survey sees the tip of the lantern at 22.2 m. The cross gables, windows and colors are estimated, from a page that describes its red brick and slate.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.5039361,
+     -115.0648797
+    ],
+    [
+     49.5039072,
+     -115.0648088
+    ],
+    [
+     49.5037944,
+     -115.0649178
+    ],
+    [
+     49.5038233,
+     -115.0649887
+    ],
+    [
+     49.5038094,
+     -115.0650021
+    ],
+    [
+     49.5038606,
+     -115.0651279
+    ],
+    [
+     49.5038746,
+     -115.0651145
+    ],
+    [
+     49.5038988,
+     -115.0651739
+    ],
+    [
+     49.5040116,
+     -115.065065
+    ],
+    [
+     49.5039873,
+     -115.0650055
+    ],
+    [
+     49.5040036,
+     -115.0649898
+    ],
+    [
+     49.5039523,
+     -115.064864
+    ]
+   ],
+   "top": 10,
+   "roof": "flat",
+   "wall": "#9a5140",
+   "windows": "separate",
+   "roofColor": "#5d6468"
+  },
+  {
+   "outline": [
+    [
+     49.5039191,
+     -115.0648323
+    ],
+    [
+     49.5037973,
+     -115.0649497
+    ],
+    [
+     49.5038855,
+     -115.0651665
+    ],
+    [
+     49.5040073,
+     -115.0650491
+    ]
+   ],
+   "base": 9.5,
+   "top": 17.7,
+   "roof": "pointed",
+   "roofHeight": 7.7,
+   "wall": "#9a5140",
+   "windows": "separate",
+   "roofColor": "#5d6468"
+  },
+  {
+   "outline": [
+    [
+     49.5038788,
+     -115.0648506
+    ],
+    [
+     49.5038255,
+     -115.064902
+    ],
+    [
+     49.5039257,
+     -115.0651482
+    ],
+    [
+     49.503979,
+     -115.0650968
+    ]
+   ],
+   "base": 8,
+   "top": 15.5,
+   "roof": "gable",
+   "roofHeight": 5.5,
+   "wall": "#9a5140",
+   "windows": "separate",
+   "roofColor": "#5d6468"
+  },
+  {
+   "outline": [
+    [
+     49.5038056,
+     -115.0650355
+    ],
+    [
+     49.503839,
+     -115.0651175
+    ],
+    [
+     49.5039989,
+     -115.0649633
+    ],
+    [
+     49.5039655,
+     -115.0648813
+    ]
+   ],
+   "base": 8,
+   "top": 15.5,
+   "roof": "gable",
+   "roofHeight": 5.5,
+   "wall": "#9a5140",
+   "windows": "separate",
+   "roofColor": "#5d6468"
+  },
+  {
+   "outline": [
+    [
+     49.5038985,
+     -115.0649793
+    ],
+    [
+     49.5038802,
+     -115.0649969
+    ],
+    [
+     49.5038917,
+     -115.065025
+    ],
+    [
+     49.5039099,
+     -115.0650074
+    ]
+   ],
+   "base": 16.5,
+   "top": 22.2,
+   "roof": "pointed",
+   "roofHeight": 3.2,
+   "wall": "#cfc7b4",
+   "windows": "none",
+   "roofColor": "#6f8f7c"
+  },
+  {
+   "outline": [
+    [
+     49.5038667,
+     -115.064848
+    ],
+    [
+     49.5038432,
+     -115.0647905
+    ],
+    [
+     49.5037999,
+     -115.0648324
+    ],
+    [
+     49.5038233,
+     -115.0648899
+    ]
+   ],
+   "top": 6.5,
+   "wall": "#9a5140",
+   "windows": "separate",
+   "roofColor": "#5d6468"
+  }
+ ]
+}

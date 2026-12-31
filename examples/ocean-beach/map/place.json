@@ -66,6 +66,12 @@
       "license": "Public domain",
       "url": "https://www.usgs.gov/3d-elevation-program",
       "used": "Building heights, ground heights and trees from the 2023 and 2018 and 2017 laser scans"
+    },
+    {
+      "name": "3D drawings of both windmills, from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/golden-gate-windmills.mjs",
+      "used": "Shapes of the Dutch Windmill and the Murphy Windmill"
     }
   ],
   "counts": {

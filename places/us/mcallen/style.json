@@ -1,0 +1,10 @@
+{
+  "about": "Cream, sand and tan stucco with buff and brown brick, under light gray flat roofs and brown shingles, with clay tiles here and there, on dry lawns.",
+  "walls": ["#d8c8ae", "#c4a98a", "#e6dccb", "#b08a6c", "#cbbba4", "#9c7258", "#efe8dc"],
+  "roofs": ["#cfcbc2", "#b3aea4", "#dedad1"],
+  "ground": "#a9a288",
+  "road": "#6d6c6a",
+  "green": "#6f8448",
+  "tiles": ["#8a7866", "#7b6d60", "#a3654b", "#96836d", "#6f655c", "#b0745a"],
+  "photo": 0.92
+}

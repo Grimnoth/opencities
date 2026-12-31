@@ -1,0 +1,10 @@
+{
+  "about": "Cream, ochre and pale yellow plaster, gray panels and red brick, with gray and rust metal roofs on dry steppe ground.",
+  "walls": ["#e0d3b4", "#d6bf93", "#cfc8bb", "#b8b5ae", "#a8674f", "#e8e2d3", "#b9a084"],
+  "roofs": ["#9b9a96", "#84868a", "#b9b6af"],
+  "ground": "#a89f88",
+  "road": "#626467",
+  "green": "#6b7d4b",
+  "tiles": ["#8a4f42", "#64707a", "#6f756f", "#96604f"],
+  "glass": 0.35
+}

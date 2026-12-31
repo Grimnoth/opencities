@@ -1,0 +1,107 @@
+{
+  "id": "np/damak",
+  "name": "Damak",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ダマク",
+      "region": "コシ州"
+    },
+    "hi": {
+      "name": "दमक",
+      "region": "कोशी प्रदेश"
+    },
+    "ar": {
+      "name": "دمك"
+    },
+    "ne": {
+      "name": "दमक",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.66501,
+    87.70115
+  ],
+  "reach": 6000,
+  "population": 107500,
+  "populationSource": "https://www.openstreetmap.org/node/575591611",
+  "qualifies": "Damak has about 107,500 people.",
+  "osm": "node/575591611",
+  "wikidata": "Q1458001",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 44002,
+    "drawn": 26000,
+    "recorded": 1,
+    "floors": 19,
+    "guessed": 25980,
+    "sections": 6,
+    "bridges": 7,
+    "trees": 46270,
+    "mappedTrees": 152
+  },
+  "relief": 88,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.66501,
+      87.70115
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w954329319",
+      "name": "Kanchanjunga hall Siddhartha Boarding SS"
+    },
+    {
+      "id": "w909246809",
+      "name": "Revenue Office of Damak"
+    },
+    {
+      "id": "w1060177309",
+      "name": "Survey Office Damak"
+    },
+    {
+      "id": "w905914453",
+      "name": "NIC Asia Bank - CampusMode Branch"
+    },
+    {
+      "id": "w518927130",
+      "name": "Madarasatul Taswid & Noorani Masjid"
+    }
+  ],
+  "private": [
+    "w233827897",
+    "w388020687",
+    "w518404034",
+    "w543001400",
+    "w616557220",
+    "w719706784",
+    "w1309523008"
+  ]
+}

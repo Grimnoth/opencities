@@ -1,0 +1,62 @@
+{
+  "id": "w355472608",
+  "name": "Brick building at the north end of Georges Island",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/355472608",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://commons.wikimedia.org/wiki/File:Georges_island.jpg"
+  ],
+  "notes": "The laser scan gives the heights. Colors and the shape of the roof are from a photo taken across the harbor. Windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.6419916,
+          -63.5593858
+        ],
+        [
+          44.6419511,
+          -63.5593227
+        ],
+        [
+          44.6420185,
+          -63.5592406
+        ],
+        [
+          44.6420589,
+          -63.5592975
+        ]
+      ],
+      "top": 3.9,
+      "wall": "#7d5942",
+      "roofColor": "#8a867d",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          44.6419691,
+          -63.5592975
+        ],
+        [
+          44.6418927,
+          -63.5591838
+        ],
+        [
+          44.6419511,
+          -63.559108
+        ],
+        [
+          44.6420275,
+          -63.559228
+        ]
+      ],
+      "top": 2.9,
+      "wall": "#7d5942",
+      "roofColor": "#8a867d",
+      "windows": "none"
+    }
+  ]
+}

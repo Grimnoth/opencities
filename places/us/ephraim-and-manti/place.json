@@ -1,0 +1,260 @@
+{
+  "id": "us/ephraim-and-manti",
+  "name": "Ephraim and Manti",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "伊弗雷姆和曼泰",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Ephraim y Manti",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Ephraim et Manti",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "エフレイムとマンタイ",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Ephraim und Manti",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Ephraim e Manti",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Ephraim e Manti",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "이프리엄과 맨타이",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "एफ़्रैम और मैनटाई",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Ephraim i Manti",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Эфраим и Мантай",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "אפרים ומנטאי",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Ephraim ja Manti",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "إفرايم ومانتاي",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Ephraim dan Manti",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Ephraim ve Manti",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Ephraim và Manti",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "एफ्रैम र मान्टाई",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "อีเฟรมและแมนไท",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.3185,
+    -111.6045
+  ],
+  "reach": 7200,
+  "population": 9040,
+  "populationSource": "2020 census: Ephraim 5,611 (https://en.wikipedia.org/wiki/Ephraim,_Utah) and Manti 3,429 (https://en.wikipedia.org/wiki/Manti,_Utah), checked 2026-12-30",
+  "qualifies": "Ephraim had 5,611 people and Manti 3,429 at the 2020 census, and Ephraim is a college town.",
+  "osm": "relation/198853",
+  "wikidata": "Q482749",
+  "style": "ephraim-and-manti",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1440,
+    3312,
+    7560
+  ],
+  "photoSpots": {
+    "near": [
+      39.2729,
+      -111.6339
+    ],
+    "mid": [
+      39.3631,
+      -111.576
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 3331,
+    "drawn": 3331,
+    "recorded": 0,
+    "floors": 49,
+    "guessed": 3282,
+    "sections": 43,
+    "bridges": 0,
+    "trees": 26055,
+    "mappedTrees": 39,
+    "canopy": 2255,
+    "measured": 3245,
+    "notMeasured": 86
+  },
+  "relief": 1039,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP",
+      "license": "Public domain",
+      "url": "https://planetarycomputer.microsoft.com/dataset/naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "Public domain, CC BY 4.0 and CC BY-SA 4.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/ephraim-and-manti/SOURCES.md",
+      "used": "Shape of the Manti Utah Temple and its grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ephraim-and-manti-temple-manti.mjs",
+      "used": "Shape of Manti Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ephraim-and-manti-temple-manti-grounds.mjs",
+      "used": "Shape of Manti Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ephraim-and-manti-temple-ephraim.mjs",
+      "used": "Shape of Ephraim Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ephraim-and-manti-temple-ephraim-grounds.mjs",
+      "used": "Shape of Ephraim Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ephraim-and-manti-wheelchair.mjs",
+      "used": "Shape of Wheelchair with a tea cup"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "private": [
+    "w480230551",
+    "r7076183",
+    "w1109780398"
+  ],
+  "landmarks": [
+    {
+      "id": "w224426404",
+      "name": "Manti Utah Temple",
+      "wikidata": "Q1549220",
+      "names": {
+        "zh": "猶他曼泰聖殿",
+        "es": "Templo de Manti",
+        "fr": "Temple mormon de Manti",
+        "de": "Manti-Utah-Tempel",
+        "pt": "Templo de Manti"
+      }
+    },
+    {
+      "id": "n14051690801",
+      "name": "Ephraim Utah Temple",
+      "wikidata": "Q141272499",
+      "names": {},
+      "facing": 75
+    },
+    {
+      "id": "w224422628",
+      "name": "Noyes Building",
+      "wikidata": "Q7067366",
+      "names": {},
+      "facing": 60
+    },
+    {
+      "id": "w977981493",
+      "name": "Granary Arts",
+      "facing": 75
+    },
+    {
+      "id": "w495071973",
+      "name": "Sanpete County Court House",
+      "wikidata": "Q66491066",
+      "names": {
+        "fr": "Palais de justice du comté de Sanpete"
+      },
+      "facing": 60
+    }
+  ],
+  "view": {
+    "at": [
+      39.27283,
+      -111.63398
+    ],
+    "facing": 52,
+    "distance": 235,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      39.27215,
+      -111.63435
+    ],
+    "facing": 25,
+    "rise": -0.2
+  }
+}

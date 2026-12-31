@@ -1,0 +1,119 @@
+{
+  "id": "np/birgunj",
+  "name": "Birgunj",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "比尔甘杰",
+      "region": "摩提舍省"
+    },
+    "ja": {
+      "name": "ビールガンジ",
+      "region": "マデシ州"
+    },
+    "de": {
+      "name": "Birganj",
+      "region": "Provinz Madhesh"
+    },
+    "hi": {
+      "name": "बिरगंज",
+      "region": "मधेश प्रदेश"
+    },
+    "pl": {
+      "name": "Birgunj"
+    },
+    "ru": {
+      "name": "Биргандж",
+      "region": "Мадхеш"
+    },
+    "ar": {
+      "name": "برغنج"
+    },
+    "ne": {
+      "name": "वीरगञ्ज",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.01352,
+    84.87638
+  ],
+  "reach": 6000,
+  "elevation": 86.4,
+  "population": 135904,
+  "populationSource": "https://www.openstreetmap.org/node/575866576",
+  "qualifies": "Birgunj has about 135,904 people.",
+  "osm": "node/575866576",
+  "wikidata": "Q8252",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 65618,
+    "drawn": 30675,
+    "recorded": 1,
+    "floors": 6,
+    "guessed": 30668,
+    "sections": 7,
+    "bridges": 3,
+    "trees": 34145,
+    "mappedTrees": 103
+  },
+  "relief": 15,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1086881698",
+    "w358317424",
+    "w847911906"
+  ],
+  "view": {
+    "at": [
+      27.01352,
+      84.87638
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w778693367",
+      "name": "Narayani Stadium"
+    },
+    {
+      "id": "w697506524",
+      "name": "Birgunj Metropolitan City"
+    },
+    {
+      "id": "w591844210",
+      "name": "Bishrampur Municipal Office"
+    },
+    {
+      "id": "w577761367",
+      "name": "Prasauni Municipal Office"
+    },
+    {
+      "id": "w242269085",
+      "name": "Hari-Khetan Multiple Campus"
+    }
+  ]
+}
