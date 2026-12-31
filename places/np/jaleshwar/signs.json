@@ -1,0 +1,18 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Jaleshwar-gausala road"],
+["Janakpur- Jaleshwar road"],
+["Twon Planning Road"],
+["Twon Planning Road 2"],
+["Twon Planning Road 3"]
+],
+"nodes":[
+3049652720,
+3667954891,
+3668375557
+],
+"corners":[
+[26.646325,85.802677,0,136.6,1,36.6],
+[26.645693,85.805948,2,52.1,3,3.8],
+[26.647276,85.803499,1,37,4,130.4]
+]}

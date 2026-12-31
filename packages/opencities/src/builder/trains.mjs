@@ -10,6 +10,7 @@ import { afloat, dig, sink, treesBeside } from "./cuttings.mjs";
 import { readExtract } from "./extract.mjs";
 import { inside, insideOf, METERS, project } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
+import { ON_ROAD, seatRails, UNDER } from "./seat.mjs";
 import { viaductsIn } from "./records.mjs";
 import { level } from "./track-levels.mjs";
 import { clearBlocks, layViaducts, onMap } from "./viaducts.mjs";
@@ -27,7 +28,7 @@ export const ASKED = [
 /** Meters between two points of the net of tracks, and the side of a square in the lists of what is near. */
 const STEP = 12, CELL = 24;
 /** From a road up to the rails on a bridge over it, from rails to a road over them, and from a street to the rails of a viaduct. */
-const OVER = 6, UNDER = 5.6, VIADUCT = 7;
+const OVER = 6, VIADUCT = 7;
 /** From the ground over a tunnel's mouth down to its tracks, where a bridge goes into a hillside. */
 const INTO = 5;
 /** Meters of climb for each meter of track. */
@@ -171,7 +172,7 @@ export function raise({ nodes, links }, { ground, roads, bridges, wet, measured,
       if (up !== null && t[0] < r.width / 2 + 1 && along(B.x - A.x, B.y - A.y, r.c - r.a, r.d - r.b) && (own(r, A, B) || here > max(A.under, B.under) + 3)) {
         // One bridge for both. The map says when the tracks are on the lower deck.
         const layer = layerOf(bridges, mx, my, B.x - A.x, B.y - A.y);
-        if (own(r, A, B) || layer === null || layer <= l.layer) { l.shared = true; for (const n of [l.a, l.b]) { most.set(n, here + 0.35); if (own(r, A, B)) placed.add(n); } } else for (const n of [l.a, l.b]) most.set(n, max(nodes[n].low, here - UNDER));
+        if (own(r, A, B) || layer === null || layer <= l.layer) { l.shared = true; for (const n of [l.a, l.b]) { most.set(n, here + ON_ROAD); if (own(r, A, B)) placed.add(n); } } else for (const n of [l.a, l.b]) most.set(n, max(nodes[n].low, here - UNDER));
         continue;
       }
       const c = own(r, A, B) ? null : cross(A.x, A.y, B.x, B.y, r.a, r.b, r.c, r.d); if (!c) continue;
@@ -741,7 +742,10 @@ export async function addTrains(folder, say, { extract, read } = {}) {
   if (existsSync(join(folder, "bridges"))) for (const f of readdirSync(join(folder, "bridges")).filter((f) => f.endsWith(".json"))) { const { ends } = JSON.parse(readFileSync(join(folder, "bridges", f), "utf8")); models.push({ road: { along: ends } }); }
   const rails = layRails(elements, place, scene, (m) => say(`${folder}: ${m}`), { measured, models });
   if (!rails) return say(`${folder} has no railway above the ground.`);
-  const made = { made: "npm run trains", ...dug(leveled(rails, scene), elements, place, scene) };
+  writeFileSync(file, `${JSON.stringify({ made: "npm run trains", ...leveled(rails, scene) })}\n`);
+  // Tracks lie on their bridges first, and then go down from there where a bridge ends at a tunnel.
+  seatRails(folder);
+  const made = dug(JSON.parse(readFileSync(file, "utf8")), elements, place, scene);
   writeFileSync(file, `${JSON.stringify(made)}\n`);
   clearTrees(folder, made, scene);
   addViaducts(folder, say);

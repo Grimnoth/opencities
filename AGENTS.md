@@ -617,7 +617,7 @@ This shows two of Tokyo's five.
 - `name` is its usual short name, in Latin letters.
 - `also` is optional. It lists other map ids that count as the same landmark, such as the other towers of Marina Bay Sands.
 - `names` holds its name in other languages. `npm run languages -- places/us/portland` fills it in from Wikidata. A name in the wrong alphabet is left out by itself. You don't have to check the rest, but fix one that you know is wrong. A name you correct stays when the command runs again. If the map doesn't know a landmark's Wikidata entry, add its number as `wikidata` first. A language without a name shows `name`.
-- `shape` makes a bridge clickable. It is a list of straight blocks that nobody sees, each with its two `ends`, its `width`, and its `low` and `high` points in meters above the map's zero:
+- `shape` makes a bridge clickable. It is a list of straight blocks that nobody sees, each with its two `ends`, its `width`, and its `low` and `high` points in meters above the map's zero, not above the street. In a hilly place the street can be hundreds of meters over that zero, and `npm run check` says how much to add:
 
 ```json
 { "id": "w375157262", "name": "Brooklyn Bridge", "wikidata": "Q125006", "shape": [
