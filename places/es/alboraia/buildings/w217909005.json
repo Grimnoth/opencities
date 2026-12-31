@@ -1,0 +1,140 @@
+{
+  "id": "w217909005",
+  "name": "Ermita dels Peixets",
+  "by": "arielelkin",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/217909005",
+    "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA3",
+    "https://www.turismoalboraya.es/en/discover/active/places/ermita-dels-peixets",
+    "https://commons.wikimedia.org/wiki/File:Ermita_Els_Peixets.jpg"
+  ],
+  "notes": "OpenStreetMap outline split at the lower rear roof visible in the 2023 PNOA survey (729-4376 and 730-4376). The survey suggests a 9.7 m ridge and a lower roof near 6 m. The sizes of the entrance, buttresses, pinnacles and openings, and the colors are estimates.",
+  "sections": [
+    {
+      "outline": [[39.5015042,-0.3250255],[39.501516,-0.3249404],[39.501657,-0.324973],[39.5016452,-0.3250581]],
+      "base": 0,
+      "top": 9.7,
+      "wall": "#eeeae0",
+      "roofColor": "#c27f60",
+      "roof": "gable",
+      "roofHeight": 1.9,
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5014856,-0.3250212],[39.5014974,-0.3249361],[39.501516,-0.3249404],[39.5015042,-0.3250255]],
+      "base": 0,
+      "top": 5.9,
+      "wall": "#eeeae0",
+      "roofColor": "#b16e53",
+      "roof": "slope",
+      "roofHeight": 0.65,
+      "slopeToward": 170,
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016433,-0.3250581],[39.5016552,-0.3249721],[39.5016581,-0.3249727],[39.5016461,-0.3250588]],
+      "base": 0,
+      "top": 9.95,
+      "wall": "#eeeae0",
+      "roofColor": "#eeeae0",
+      "roof": "gable",
+      "roofHeight": 1.95,
+      "ridge": "short",
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016425,-0.3250577],[39.501643,-0.3250538],[39.5016488,-0.3250551],[39.5016482,-0.325059]],
+      "base": 0,
+      "top": 8.9,
+      "wall": "#eeeae0",
+      "roofColor": "#eeeae0",
+      "roof": "pointed",
+      "roofHeight": 0.75,
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016453,-0.3250371],[39.5016459,-0.3250332],[39.5016516,-0.3250345],[39.5016511,-0.3250384]],
+      "base": 0,
+      "top": 9.95,
+      "wall": "#eeeae0",
+      "roofColor": "#eeeae0",
+      "roof": "pointed",
+      "roofHeight": 0.75,
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016509,-0.3249966],[39.5016515,-0.3249927],[39.5016572,-0.324994],[39.5016567,-0.3249979]],
+      "base": 0,
+      "top": 9.95,
+      "wall": "#eeeae0",
+      "roofColor": "#eeeae0",
+      "roof": "pointed",
+      "roofHeight": 0.75,
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016538,-0.324976],[39.5016543,-0.3249721],[39.5016601,-0.3249734],[39.5016595,-0.3249773]],
+      "base": 0,
+      "top": 8.9,
+      "wall": "#eeeae0",
+      "roofColor": "#eeeae0",
+      "roof": "pointed",
+      "roofHeight": 0.75,
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016501,-0.3250271],[39.5016533,-0.3250042],[39.5016542,-0.3250044],[39.5016511,-0.3250273]],
+      "base": 0,
+      "top": 4.7,
+      "wall": "#93897e",
+      "roofColor": "#93897e",
+      "roof": "gable",
+      "roofHeight": 1.3,
+      "ridge": "short",
+      "windows": "none"
+    },
+    {
+      "outline": [[39.501647,-0.3250498],[39.501648,-0.3250431],[39.5016491,-0.3250434],[39.5016482,-0.32505]],
+      "base": 2.95,
+      "top": 5.2,
+      "wall": "#575a57",
+      "roofColor": "#575a57",
+      "roof": "gable",
+      "roofHeight": 0.63,
+      "ridge": "short",
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016509,-0.325022],[39.5016526,-0.3250094],[39.5016538,-0.3250096],[39.501652,-0.3250222]],
+      "base": 6.05,
+      "top": 8.3,
+      "wall": "#575a57",
+      "roofColor": "#575a57",
+      "roof": "gable",
+      "roofHeight": 0.63,
+      "ridge": "short",
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016556,-0.3249882],[39.5016565,-0.3249816],[39.5016576,-0.3249818],[39.5016567,-0.3249885]],
+      "base": 2.95,
+      "top": 5.2,
+      "wall": "#575a57",
+      "roofColor": "#575a57",
+      "roof": "gable",
+      "roofHeight": 0.63,
+      "ridge": "short",
+      "windows": "none"
+    },
+    {
+      "outline": [[39.5016488,-0.3250184],[39.5016497,-0.3250118],[39.5016528,-0.3250125],[39.5016519,-0.3250191]],
+      "base": 9.65,
+      "top": 10.8,
+      "wall": "#eeeae0",
+      "roofColor": "#eeeae0",
+      "roof": "pointed",
+      "roofHeight": 0.5,
+      "windows": "none"
+    }
+  ]
+}
