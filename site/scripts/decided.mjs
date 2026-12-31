@@ -127,7 +127,7 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   // Dated when the board was read: whatever anybody said after that stops it, as it does after a real clearing.
   const mark = { context: MARK, state: "SUCCESS", createdAt: new Date(read).toISOString(), creator: { __typename: "User", login: me }, targetUrl: pullUrl(number), description: clearWords(number, me, main.slice(0, 12)) };
   const { why } = await train(asIf(asks, mark, known));
-  if (why) return leave(`${why.replace("after it was cleared", "after the board was read")}${/label hold$/.test(why) ? ". If your Go means that it may go now, take the label off yourself, then run this again" : ""}`);
+  if (why) return leave(`${why.replace("after it was cleared", "after the board was read")}${/label hold$/.test(why) ? ". If your Go means that it may go now, take the label off yourself, then choose Go again in the queue" : ""}`);
   if (unsure && !whys.length) return leave(`Claude isn't sure. Say why it may go in, in a comment of your own that starts with "Clearing ${sha}: ", then run this again`);
   const failed = await ran(number, sha);
   if (failed) return leave(failed);

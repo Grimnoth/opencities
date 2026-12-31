@@ -72,11 +72,16 @@ export function twinsOf(open, number, sha) {
   const own = nodes.find((p) => p.number === number), other = nodes.find((p) => p.number !== number && p.headRefOid === sha);
   return !own ? UNLISTED : own.headRefOid !== sha ? "it has just changed" : other ? `#${other.number} has the same commit` : null;
 }
-/** Who spoke up or changed their words after it was cleared, or asked for changes that still stand. Whoever cleared it can overrule only their own. */
-export function objection({ author, comments, reviews }, cleared) {
+/** The part of a question to GitHub that says when labels came off a pull request, for `objection`. */
+export const RELEASED = "released: timelineItems(last: 100, itemTypes: [UNLABELED_EVENT]) { nodes { ... on UnlabeledEvent { createdAt label { name } } } }";
+/** Who spoke up or changed their words after it was cleared, or asked for changes that still stand. Whoever cleared it can overrule only their own.
+ *  Taking the label "hold" off, also by whoever cleared it, ends what was cleared before: somebody stopped it for a reason, so a person says again that it may go. `released` is GitHub's answer to `RELEASED`, and without it nothing counts. */
+export function objection({ author, comments, reviews, released }, cleared) {
   const after = (t) => !(Date.parse(t) < cleared.at), later = (at, edited) => after(at) || (edited != null && after(edited)), name = (x) => x.author?.login ?? "somebody", last = new Map();
   const word = comments.find((c) => MAINTAINER.test(c.authorAssociation) && name(c) !== "github-actions" && later(c.createdAt, c.lastEditedAt)) ?? reviews.find((r) => (MAINTAINER.test(r.authorAssociation) || !same(name(r), author)) && later(r.submittedAt, r.lastEditedAt));
   if (word) return `${name(word)} said something after it was cleared`;
+  if (!Array.isArray(released?.nodes)) return "GitHub didn't say whether it was on hold";
+  if (released.nodes.some((e) => e?.label?.name === "hold" && after(e.createdAt))) return "its label hold came off after it was cleared";
   for (const r of reviews) if (MAINTAINER.test(r.authorAssociation) && /^(APPROVED|CHANGES_REQUESTED|DISMISSED)$/.test(r.state)) last.set(name(r), r.state);
   const no = [...last].find(([who, state]) => state === "CHANGES_REQUESTED" && !same(who, cleared.login));
   return no ? `${no[0]} asked for changes` : null;

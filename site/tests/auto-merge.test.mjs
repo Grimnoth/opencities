@@ -79,7 +79,7 @@ const pages = (twins, other) => async (q) => q.startsWith("pullRequests(") ? { p
 const claude = (state, description, createdAt = day(19)) => ({ context: "claude-review", state, description, createdAt, creator: { login: "github-actions" } });
 const checkRuns = good.checks.map((c) => ({ name: c.name, conclusion: "SUCCESS", checkSuite: { app: { slug: c.app }, workflowRun: { event: "pull_request", workflow: { resourcePath: c.from.slice(13) } } } }));
 const reads = async (mark, { says: answer = claude("SUCCESS", "Claude passed it"), oid = "a", trains = true, table = async () => people, checks = checkRuns, twins = pair(), changed = null, since = async () => null, main = null, cwd = ".", ...more } = {}) => (await readPull(7, { quick: true, trains, changed, since, main, cwd, table: table ?? undefined, asks: pages(twins, { pullRequest: {
-  number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), comments: list(), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
+  number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), released: list(), comments: list(), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
   commits: { nodes: [{ commit: { oid, status: mark && { context: mark }, statusCheckRollup: { contexts: list(...checks, answer) } } }] }, ...more,
 } }) }));
 const says = async (...a) => (await reads(...a)).why;
@@ -247,6 +247,15 @@ test("a cleared one still needs everything else", async () => {
   assert.match(await says(cleared(), { checks: checkRuns.slice(1) }), /hasn't passed/);
   assert.match(await says(cleared(), { comments: { totalCount: 101, nodes: [] } }), /too many/);
 });
+test("taking the label hold off ends what was cleared before, and a new clearing counts", async () => {
+  const off = (at, name = "hold") => list({ createdAt: day(at), label: { name } });
+  for (const at of [20, 21]) assert.equal(await says(cleared(), { released: off(at) }), "its label hold came off after it was cleared", "also in the same second, and whoever took it off");
+  assert.equal(await says(cleared({ createdAt: day(22) }), { released: off(21) }), null);
+  assert.equal(await says(cleared(), { released: off(21, "waiting-on-contributor") }), null, "another label says nothing about landing");
+  // Someone put it on and took it off twice, and the later time decides.
+  assert.match(await says(cleared(), { released: list(...off(18).nodes, ...off(21).nodes) }), /came off/);
+  for (const released of [undefined, null, {}]) assert.match(await says(cleared(), { released }), /didn't say whether it was on hold/);
+});
 test("whoever speaks up after the clearing stops it", async () => {
   const comment = (login, authorAssociation, createdAt) => ({ comments: list({ author: { login }, authorAssociation, createdAt }) }), review = (login, authorAssociation, state, submittedAt) => ({ reviews: list({ author: { login }, authorAssociation, state, submittedAt }) });
   assert.match(await says(cleared(), comment("ben", "COLLABORATOR", day(21))), /ben said something/);
@@ -408,7 +417,7 @@ const cardOf = (at, more) => word("bo", `${MARKER}\n\`\`\`json\n${JSON.stringify
 const decided = async ({ me = "bo", mark = null, answer = claude("SUCCESS", "Claude passed it"), checks = checkRuns, said = [cardOf(18)], card = said[0]?.url ?? null, assigned = [], joins = [{ path: "site/x.mjs", mode: "100644" }], reviewed = { sha: COMMIT, main: "0123456789ab" }, since = async () => null, ran = async () => null, now = {}, later = said, ...more } = {}) => {
   let n = 0;
   const asks = pages(list({ number: 7, headRefOid: COMMIT }), { pullRequest: {
-    number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: COMMIT, author: { login: "cat" }, labels: list(), assignees: list(...assigned.map((login) => ({ login }))), comments: list(...said), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
+    number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: COMMIT, author: { login: "cat" }, labels: list(), released: list(), assignees: list(...assigned.map((login) => ({ login }))), comments: list(...said), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
     commits: { nodes: [{ commit: { oid: COMMIT, status: { context: mark, claude: answer }, statusCheckRollup: { contexts: list(...checks, answer) } } }] }, ...more,
   } });
   const r = await look({ number: 7, sha: COMMIT, card }, { read: READ, me, main: "0123456789abcdef", page: PAGE, cwd: "/", joined: async () => joins, asks: async (...q) => { const a = await asks(...q); return a.pullRequest && n++ ? { ...a, pullRequest: { ...a.pullRequest, comments: list(...later) } } : a; }, quick: true, ran, since, reviewed: () => reviewed, ...now });
@@ -427,7 +436,7 @@ test("a Go on the board clears a commit that was read, and only by somebody who 
 test("a Go doesn't overrule what stops a train", async () => {
   for (const [more, why] of [
     [{ headRefOid: "d".repeat(40) }, /newer commit/], [{ state: "CLOSED" }, /isn't open/], [{ joins: null }, /doesn't join/], [{ joins: [{ path: ".github/workflows/x.yml", mode: "100644" }] }, /changes \.github/],
-    [{ labels: list({ name: "hold" }) }, /label hold.*take the label off yourself/], [{ isDraft: true }, /draft/], [{ checks: checkRuns.slice(1) }, /check "places" hasn't passed/], [{ ran: async () => "its checks ran on something else" }, /ran on something else/],
+    [{ labels: list({ name: "hold" }) }, /label hold.*take the label off yourself, then choose Go again/], [{ released: list({ createdAt: day(23), label: { name: "hold" } }) }, /hold came off after the board was read/], [{ isDraft: true }, /draft/], [{ checks: checkRuns.slice(1) }, /check "places" hasn't passed/], [{ ran: async () => "its checks ran on something else" }, /ran on something else/],
     [{ answer: claude("FAILURE", "Claude found something") }, /Claude/], [{ answer: claude("SUCCESS", "x"), reviews: list({ author: { login: "ann" }, authorAssociation: "MEMBER", state: "CHANGES_REQUESTED", submittedAt: day(19) }) }, /ann asked for changes/],
     [{ mark: cleared({ state: "FAILURE", creator: { login: "ann", __typename: "User" }, description: "ann took it off the train" }) }, /off the train/],
     [{ said: [cardOf(18), word("ann", "Wait", 23)] }, /ann said something after the board was read/], [{ said: [cardOf(18), word("bo", "Wait", 23)] }, /bo said something after/], [{ said: [cardOf(18), word("ann", "Wait", 17, { lastEditedAt: day(23) })] }, /ann said/],

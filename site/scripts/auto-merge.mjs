@@ -10,7 +10,7 @@ import { pathToFileURL } from "node:url";
 import { closed } from "./buildings-lane.mjs";
 import { byRule, rulesOnce, worthReading } from "./by-rule.mjs";
 import { READING, SECOND_CONTEXT } from "./claude-review.mjs";
-import { clearedBy, MAINTAINER, MARK, mergersOf, objection, openHeads as headsOf, twinsOf, UNLISTED, UNSURE } from "./clearing.mjs";
+import { clearedBy, MAINTAINER, MARK, mergersOf, objection, openHeads as headsOf, RELEASED, twinsOf, UNLISTED, UNSURE } from "./clearing.mjs";
 import { privateIn } from "./findings.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 import { after, apartOf, buildsOn, changed, noteOf } from "./take-back.mjs";
@@ -81,7 +81,7 @@ const names = (list) => (list?.nodes ?? []).map((l) => l.name);
 const FROM = `pull_request /${REPO}/actions/workflows/check.yml`;
 const FIELDS = `number title body lastEditedAt createdAt state isDraft mergeable baseRefName headRefName headRefOid headRepository { nameWithOwner } headRepositoryOwner { login } author { __typename login } labels(first: 100) { totalCount nodes { name } }
   comments(last: 100) { totalCount nodes { id author { login } authorAssociation createdAt lastEditedAt } } reviews(last: 100) { totalCount nodes { author { login } authorAssociation state submittedAt lastEditedAt } }
-  files(first: 60) { totalCount nodes { path changeType } } timelineItems(itemTypes: [BASE_REF_CHANGED_EVENT, AUTOMATIC_BASE_CHANGE_SUCCEEDED_EVENT]) { filteredCount }
+  files(first: 60) { totalCount nodes { path changeType } } timelineItems(itemTypes: [BASE_REF_CHANGED_EVENT, AUTOMATIC_BASE_CHANGE_SUCCEEDED_EVENT]) { filteredCount } ${RELEASED}
   commits(last: 1) { totalCount nodes { commit { oid status { context(name: "${MARK}") { context state description targetUrl createdAt creator { login __typename } } } statusCheckRollup { contexts(first: 100) { totalCount nodes { ... on CheckRun { name conclusion checkSuite { app { slug } workflowRun { event workflow { resourcePath } } } } ... on StatusContext { context state description createdAt creator { login } } } } } } } }`;
 /** The answer in which every error is that something doesn't exist, or null. */
 export function onlyMissing(said) {
@@ -169,7 +169,7 @@ export async function readPull(number, { quick = false, trains = false, table = 
     review: claude?.state, answer: claude && { text: claude.description, at: claude.createdAt }, back: found.back, ...more,
   });
   // What a person read stops counting once main changes one of its files, because nobody read the two together.
-  if (cleared) return { ...found, cleared: true, clearedAt: cleared.at, files: paths, why: await since(cwd, cleared.read, main, pr.headRefOid, changed ?? []) ?? await own(objection({ author: login, comments: pr.comments.nodes, reviews: pr.reviews.nodes }, cleared) ?? judge({ files: [] })) };
+  if (cleared) return { ...found, cleared: true, clearedAt: cleared.at, files: paths, why: await since(cwd, cleared.read, main, pr.headRefOid, changed ?? []) ?? await own(objection({ author: login, comments: pr.comments.nodes, reviews: pr.reviews.nodes, released: pr.released }, cleared) ?? judge({ files: [] })) };
   const helper = pr.comments.nodes.find((c) => MAINTAINER.test(c.authorAssociation) && c.author?.login !== login && c.author?.login !== "github-actions") ?? pr.reviews.nodes.find((r) => r.author?.login !== login), touched = helper && (helper.author?.login ?? "somebody");
   const chosen = rules ? await by(pr, { rules, changed, main, cwd, quick, back: found.back, read: readFiles, second: ownSecondRead }) : null;
   if (chosen) return { ...found, kinds: chosen.kinds, why: chosen.why ?? await own(judge({ touched, files: [], ruled: true })) };
