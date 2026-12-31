@@ -118,6 +118,29 @@ test("a car has its length, and its nose is in front", () => {
   for (let i = 0; i < p.length; i += 3) { front = Math.max(front, p[i + 2]); back = Math.min(back, p[i + 2]); if (p[i + 2] > 12.99) wide = Math.max(wide, p[i]); }
   near(front, 13); near(back, -13); assert.ok(wide < 1);
 });
+test("matching CTA bodies share their vertices but open their doors at different times", async () => {
+  const data = small();
+  for (const [name, color, start] of [["Green", "#009b3a", 0], ["Pink", "#e27ea6", 25]]) {
+    const kind = `metro ${color} cab`;
+    data.cars[kind] = { ...data.cars.end };
+    data.trains[name] = { cars: [kind], speed: 20 };
+    data.trips.push([0, name, start]);
+  }
+  const rails = await buildRails(data, () => 0, { defines: {}, uniforms: {} }, async () => {}, "us", undefined, { id: "us/chicago", center: [41.88, -87.62], roads: [] });
+  try {
+    const [green, pink] = rails.group.children.filter((m) => m.material?.defines?.CTA).map((m) => m.geometry.attributes);
+    assert.equal(green.position, pink.position);
+    assert.equal(green.normal, pink.normal);
+    rails.clock(35);
+    assert.equal(Math.abs(green.aDoors.getX(0)), 1);
+    assert.equal(pink.aDoors.getX(0), 0);
+    rails.clock(60);
+    assert.equal(green.aDoors.getX(0), 0);
+    assert.equal(Math.abs(pink.aDoors.getX(0)), 1);
+  } finally {
+    rails.dispose();
+  }
+});
 test("trains move with the clock, and nothing shows inside a tunnel", async () => {
   const rails = await build(small()), where = (t) => { rails.clock(t); return rails.trains.map((q) => q.x); }, { at } = timeline(small().routes[0], 41.2, 20);
   near(where(30)[0], at(30) - 30.6);

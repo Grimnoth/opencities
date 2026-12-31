@@ -1,0 +1,19 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "w1453811545": {
+      "hours": "Mo-Fr 09:00-17:00"
+    },
+    "w1458970877": {
+      "entry": "ticket"
+    },
+    "w983648336": {
+      "address": "575 B.P Path"
+    },
+    "w984257878": {
+      "hours": "Su-Fr 08:00-17:00"
+    }
+  }
+}
