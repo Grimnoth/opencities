@@ -145,7 +145,6 @@ export function bridgesIn(ways, kind, p) {
   });
   return [...roads, ...decks, ...railsIn(ways)];
 }
-export const collegesIn = (ground) => new Set(ground.filter((e) => /^(university|college)$/.test(e.tags?.amenity ?? "") && e.tags.name).map((e) => e.tags.name)).size;
 
 /** A river's center line as a strip of water. */
 const ribbon = ([w, ...l]) => {

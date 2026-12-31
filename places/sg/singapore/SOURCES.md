@@ -101,3 +101,15 @@ The sizes and colors of these landmarks were taken from openly licensed photos o
 - [2016 Singapur, Chinatown, Meczet Jamae (04)](https://commons.wikimedia.org/wiki/File:2016_Singapur,_Chinatown,_Meczet_Jamae_%2804%29.jpg) by Marcin Konsek, CC BY-SA 4.0
 - [Masjid Jamae](https://commons.wikimedia.org/wiki/File:Masjid_Jamae.JPG) by Terence Ong, GFDL or CC BY-SA 3.0
 - [South Bridge Road](https://commons.wikimedia.org/wiki/File:South_Bridge_Road.JPG) by Terence Ong, GFDL or CC BY-SA 3.0
+
+## Cavenagh Bridge
+
+- [2016 Singapur, Downtown Core, Most Cavenagha (04)](https://commons.wikimedia.org/wiki/File:2016_Singapur,_Downtown_Core,_Most_Cavenagha_%2804%29.jpg) by Marcin Konsek, CC BY-SA 4.0
+- [Cavenagh Bridge 2](https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge_2.JPG) by Terence Ong, GFDL, CC BY-SA 3.0 or CC BY 2.5
+- [Singapore Cavenagh Bridge 1](https://commons.wikimedia.org/wiki/File:Singapore_Cavenagh_Bridge_1.jpg) by Zairon, CC BY-SA 4.0
+- [Cavenagh Bridge (Singapore)](https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge_%28Singapore%29.JPG) by Dudva, CC BY-SA 3.0
+- [Cavenagh Bridge, Singapore - 20070324](https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge,_Singapore_-_20070324.jpg) by William Cho, CC BY-SA 2.0
+- [2016 Singapur, Downtown Core, Most Cavenagha (06)](https://commons.wikimedia.org/wiki/File:2016_Singapur,_Downtown_Core,_Most_Cavenagha_%2806%29.jpg) by Marcin Konsek, CC BY-SA 4.0
+- [Cavenagh Bridge 03](https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge_03.jpg) by Dan arndt, CC BY-SA 4.0
+- [Cavenagh Bridge 04](https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge_04.jpg) by Dan arndt, CC BY-SA 4.0
+- [Cavenagh Bridge 4](https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge_4.JPG) by Terence Ong, GFDL, CC BY-SA 3.0 or CC BY 2.5

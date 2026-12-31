@@ -1,0 +1,29 @@
+{
+  "about": "Cream, sand and pale gray panel concrete and beige brick with some blue-gray glass, over low plastered courtyard houses with gray sheet roofs and some red-brown ones, on dry loess ground under many street trees.",
+  "walls": [
+    "#d9cfbb",
+    "#cbbfa8",
+    "#e3dccd",
+    "#c9b190",
+    "#bdb9b0",
+    "#d3c3a4",
+    "#a9b3b8"
+  ],
+  "roofs": [
+    "#a5a29b",
+    "#8d8e8e",
+    "#bfbab0"
+  ],
+  "ground": "#aca088",
+  "road": "#646569",
+  "green": "#617c46",
+  "tiles": [
+    "#94938e",
+    "#a6a39b",
+    "#85807a",
+    "#8d5a48",
+    "#7c8a93"
+  ],
+  "wild": "#7a7f55",
+  "glass": 0.4
+}
