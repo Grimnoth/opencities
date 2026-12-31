@@ -1,0 +1,11 @@
+{
+  "about": "Culiacán, a hot, low city on a river plain: white, cream and sand render with some ocher, pink, terracotta and pale blue fronts, over flat concrete roofs that are often painted white against the sun, among palms and green river banks.",
+  "front": { "bay": 3.4, "inset": 0.3, "sill": 0.32, "frame": 0.1, "brick": 2.6 },
+  "walls": ["#eee8da", "#e3d6bc", "#d9c3a0", "#f3efe6", "#cf9f7c", "#d6b36f", "#c4917f", "#d8c9b6", "#dcb6a4", "#b9c7c8", "#c9b8a4"],
+  "roofs": ["#c9c4b8", "#b4aea2", "#dcd8ce", "#ebe8e0"],
+  "ground": "#a8a196",
+  "road": "#68676a",
+  "green": "#5f8145",
+  "wild": "#6b7f4a",
+  "glass": 0.25
+}

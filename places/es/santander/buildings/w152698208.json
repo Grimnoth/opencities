@@ -1,0 +1,13 @@
+{
+  "id": "w152698208",
+  "name": "Mouro Island Lighthouse",
+  "by": "minijbs07",
+  "facts": {
+    "height": {
+      "value": 18.4,
+      "source": "https://es.wikipedia.org/wiki/Faro_de_la_Isla_de_Mouro",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "Tower height above ground (18.39 m; focal plane 38.7 m above sea level)."
+}

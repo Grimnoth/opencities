@@ -492,18 +492,18 @@ export function checkWild({ hills, beyond, falls, reach }) {
 }
 
 /** What a visitor should download at most to open a place. A goal: over it, the check warns and still passes. */
-const DOWNLOAD = 10 * MB;
+export const DOWNLOAD = 10 * MB;
 /** How much of a file a visitor downloads. Data travels compressed, a phone gets the small photos instead of the full ones, and preview pictures aren't part of the map. */
 export const downloadOf = (name, bytes) => (/-small\.webp$|^preview\./.test(name) ? 0 : /\.webp$/.test(name) ? bytes.length : gzipSync(bytes).length);
 
 /** Files that load after the place opened: the shops when someone walks the streets, what the map says about a street when something asks for it, and the rest in small pieces, one building at a time. */
 const LATER = /^(years|street|furniture|signs|road-facts|about|sights|border|christmas|rails|lifts|postboxes|gardens|pools|windowless|stairs|footpaths|fences|solar|piers|lights)\.json$|^lights-/;
 /** All that a visitor downloads to open a place, in bytes. */
-export function downloadOfPlace(folder) {
+export function downloadOfPlace(folder, map) {
   const read = (f) => readFileSync(join(folder, f)), own = readdirSync(folder, { withFileTypes: true }).filter((f) => f.isFile() && f.name !== ".DS_Store" && f.name !== "sites.json" && !NOTES.test(f.name) && !LATER.test(f.name)).map((f) => f.name);
-  let size = own.reduce((sum, f) => sum + downloadOf(f, read(f)), 0);
+  let size = own.reduce((sum, f) => sum + downloadOf(f, map && f === "scene.json" ? JSON.stringify(map) : read(f)), 0);
   if (existsSync(join(folder, "sites.json"))) { // The buildings under construction that it draws, and not the outlines in the file.
-    const scene = JSON.parse(read("scene.json")), drawn = { ...scene, models: [...(scene.models ?? [])] }, count = addSites(folder, JSON.parse(read("place.json")), drawn, groundOf);
+    const scene = map ?? JSON.parse(read("scene.json")), drawn = { ...scene, models: [...(scene.models ?? [])] }, count = addSites(folder, JSON.parse(read("place.json")), drawn, groundOf);
     if (count) size += downloadOf("sites.json", JSON.stringify(drawn.models.slice(-count)));
   }
   return size;
@@ -562,9 +562,9 @@ export function checkLights(lights, { center, reach }) {
   const kinds = {
     // The neighborhoods that are known for signs stacked on many floors, each with a photo that shows it. Names hang only there.
     verticals: (v) => text(v.name, 60) && v.box?.length === 4 && here(v.box.slice(0, 2)) && here(v.box.slice(2)) && far(v.box.slice(0, 2), v.box.slice(2)).every((m) => m > 0 && m <= VERTICAL) && typeof v.source === "string" && /^https:\/\//.test(v.source),
-    washes: (w) => w.outline?.length > 2 && w.outline.every(here) && up(w.top) && (w.base === undefined || (up(w.base) && w.base < w.top)) && HEX.test(w.color) && (!w.crown || HEX.test(w.crown)) && (!w.look || ["wall", "lines", "floors", "glass"].includes(w.look)),
+    washes: (w) => w.outline?.length > 2 && w.outline.every(here) && up(w.top) && (w.base === undefined || (up(w.base) && w.base < w.top)) && HEX.test(w.color) && (!w.crown || HEX.test(w.crown)) && (!w.look || ["wall", "lines", "floors", "glass", "light"].includes(w.look)),
     screens: (s) => here(s.from) && here(s.to) && up(s.low) && up(s.high) && s.low < s.high && hues(s.colors),
-    bulbs: (b) => b.at?.length > 0 && b.at.every((p) => here(p) && up(p[2])) && hues(b.colors) && size(b.size),
+    bulbs: (b) => b.at?.length > 0 && b.at.every((p) => here(p) && up(p[2])) && hues(b.colors) && size(b.size) && (b.flash === undefined || between(b.flash, 1, 60)),
     streets: (s) => s.line?.length > 1 && s.line.every(here) && size(s.wide) && hues(s.colors),
     beams: (b) => here(b.at) && up(b.base) && size(b.high) && size(b.wide) && HEX.test(b.color),
     balls: (b) => here(b.at) && up(b.middle) && size(b.radius) && hues(b.colors) && (b.faces ?? []).length <= 12 && (b.faces ?? []).every((f) => FACES.includes(f)),

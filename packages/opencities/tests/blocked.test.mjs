@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blockedRoads, clearRaised, clearRoads } from "../src/builder/blocked.mjs";
+import { blockedRoads, clearRaised, clearRoads, offDecks } from "../src/builder/blocked.mjs";
 import { project } from "../src/builder/geo.mjs";
 
 // A bridge of 600 m from west to east, with a road 40 m up and another right under it, 30 m up.
@@ -50,4 +50,11 @@ test("a house that stands up through any raised road ends below it, without a de
   assert.equal(clearRaised(scene), 1, "without a drawing of its own the fourth is a plain house too");
   assert.equal(clearRaised(scene), 0);
   assert.equal(clearRaised({ decks: [road], banks: [0], buildings: [["house", 28, ...ring(0)]] }), 0, "a road on a bank has nothing under it");
+});
+
+test("a bridge tower among added houses goes, and a house under the road ends below it", () => {
+  const rows = [["w1", 82, ...ring(0)], ["w2", 200, ...ring(-200)], ["w3", 40, ...ring(100)], ["w4", 82, ...ring(900)]];
+  assert.deepEqual(offDecks(rows, { decks: decks() }).map((r) => [r[0], r[1]]), [["w1", 56], ["w3", 40], ["w4", 82]]);
+  assert.deepEqual(offDecks([["w5", 30, ...ring(0)]], { decks: [[12, -600, 0, 8, 600, 0, 8]] }), [], "nothing fits under a road 4 m up");
+  assert.deepEqual(offDecks(rows, {}), rows, "without raised roads nothing changes");
 });
