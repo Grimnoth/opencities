@@ -77,6 +77,11 @@ export function refit(all: Spot[], drawn: Spot[], here: Spot[], size: number, ro
   const { now, used } = fitting(all, drawn, size, room, (s) => far(s) - (here.includes(s) ? STAY : 0));
   return { add: now.filter((s) => !here.includes(s)), drop: here.filter((s) => !now.includes(s)), used };
 }
+/** How far each map draws past the line, as a share of a square of the mask, which is one to three meters. `builder/meet.mjs` gives both maps the same ground there, so this only covers hairline cracks. Any wider, and the two grounds would show through each other in patches. */
+export const OVERLAP = 0.03;
+/** The same where the two grounds are more than APART meters from each other, as beside a railway, which keeps the ground it lies on. Between them people would see a hole. */
+export const WIDER = 0.175;
+const APART = 0.25;
 /** Whether another map draws a spot, in meters from the middle of the open map. `strip` is how far each map draws past the line.
  * The mask's own part says which map a spot belongs to. Where its fourth number isn't zero, a house may stand on the line that only one map has, and that map draws it whole: a second part under the mask says which tile shows how far each spot is from such houses, and the tiles come under that. See whole.ts. */
 const LINE = /* glsl */ `
@@ -84,9 +89,9 @@ const LINE = /* glsl */ `
   bool pastLine(vec2 spot, float strip) {
     vec2 at = (spot - uCutBox.xy) / uCutBox.zw * uCutTiles.xy;
     vec4 who = vec4(0.0);
+    vec2 all = vec2(textureSize(uCutMap, 0)), on = clamp(at, vec2(0.5), uCutTiles.xy - 0.5);
     if (at.x >= 0.0 && at.y >= 0.0 && at.x <= uCutTiles.x && at.y <= uCutTiles.y) {
-      vec2 all = vec2(textureSize(uCutMap, 0));
-      who = texture2D(uCutMap, clamp(at, vec2(0.5), uCutTiles.xy - 0.5) / all);
+      who = texture2D(uCutMap, on / all);
       if (who.a > 0.2) {
         vec2 square = min(floor(at), uCutTiles.xy - 1.0);
         vec4 tile = floor(texelFetch(uCutMap, ivec2(square) + ivec2(0, int(uCutTiles.y)), 0) * 255.0 + 0.5);
@@ -98,7 +103,10 @@ const LINE = /* glsl */ `
         }
       }
     }
-    return uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > 0.5 + strip : dot(who.rgb, uCutMine.rgb) <= 0.5 - strip;
+    float past = uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) - 0.5 : 0.5 - dot(who.rgb, uCutMine.rgb);
+    // Where the two grounds don't meet, the strip is wider.
+    if (strip > 0.0 && past >= strip && past <= ${WIDER}) strip = mix(strip, ${WIDER}, texture2D(uCutMap, (on + vec2(0.0, uCutTiles.y)) / all).a);
+    return uCutMine.a > 0.5 ? past > strip : past >= strip;
   }
 `;
 /** A tree stands on one map, the one that draws the ground at its foot, and that map draws all of it. Cut at the border like the ground, half of it would be missing, because the other map often doesn't have the same tree. */
@@ -113,13 +121,16 @@ export function leaveOut(shader: { vertexShader: string; fragmentShader: string 
   if (/attribute\s+vec4\s+aTree\b/.test(shader.vertexShader)) shader.vertexShader = `${shader.vertexShader.replace(MAIN, "void wholeTree() {")}\n${WHOLE}\nvoid main() { if (elsewhere(aTree.xy)) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); else wholeTree(); }`;
   else shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${UNCUT}\nvoid main() { cutOut();`);
 }
-/** How far each map draws past the line, as a share of a square of the mask, which is one to three meters. `builder/meet.mjs` gives both maps the same ground there, so this only covers hairline cracks. Any wider, and the two grounds would show through each other in patches. */
-export const OVERLAP = 0.03;
 /** In that strip people see the higher ground, so they stand on it. `shares` says how much of a spot belongs to each neighbor, as the mask blends it, and has to match `cutOut`. */
-export function standing(own: number, shares: [share: number, height: () => number][]) {
-  let up = Math.max(0, ...shares.map(([share]) => share)) <= 0.5 + OVERLAP ? own : -Infinity;
-  for (const [share, height] of shares) if (share > 0.5 - OVERLAP) up = Math.max(up, height());
+export function standing(own: number, shares: [share: number, height: () => number][], overlap = OVERLAP) {
+  let up = Math.max(0, ...shares.map(([share]) => share)) <= 0.5 + overlap ? own : -Infinity;
+  for (const [share, height] of shares) if (share > 0.5 - overlap) up = Math.max(up, height());
   return Number.isFinite(up) ? up : own;
+}
+type Height = (x: number, z: number) => number;
+/** Whether two grounds are too far from each other along one side of a square of the mask, given by its middle and how far it runs east and south, and in the strip that both of them draw there. */
+export function apart(one: Height, other: Height, x: number, z: number, [east, south]: [number, number]) {
+  return [-0.4, 0, 0.4].some((t) => [-WIDER, 0, WIDER].some((s) => { const u = x + t * east + s * south, v = z + t * south + s * east; return Math.abs(one(u, v) - other(u, v)) > APART; }));
 }
 const UNCUT = /* glsl */ `
   ${LINE}
@@ -134,13 +145,15 @@ const UNCUT = /* glsl */ `
 /** What `city.square` and `city.small` built, to take it away again. */
 type Parts = Parameters<City["takeAway"]>[0];
 /** Draws the cities next to this one in the same picture, so a map has no end where another one begins. Each spot is drawn by one city only. */
-export function besides({ place, low, renderer, base, get, rest, gone, eye, wake, credit, sky, clock }: {
+export function besides({ place, low, ground, renderer, base, get, rest, gone, eye, wake, credit, sky, clock }: {
   /** The open map's own, so lights that cross from one map to the next move as one. */
   clock: City["clock"];
   sky: City["pictures"]["uniforms"];
   place: Place & { beside: Neighbor[]; shapes?: number };
   /** How high the lowest ground is above the sea. */
   low: number;
+  /** The open map's own ground. */
+  ground: (x: number, z: number) => number;
   renderer: THREE.WebGLRenderer;
   base: string;
   get: <T>(url: string, fallback?: T) => Promise<T>;
@@ -155,7 +168,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
   const latLon = (x: number, z: number): [number, number] => [place.center[0] - z / 111320, place.center[1] + x / wide];
   const boxes = near.map((a) => { const [x, y] = flat(a.center); return { x: x / 2, z: -y / 2, reach: a.reach }; });
   const { x0, z0, dx, dz, cols, rows } = maskGrid(place.center, boxes);
-  const whose = new Uint8Array(cols * rows);
+  const whose = new Uint8Array(cols * rows), /** Squares on a line where the two grounds don't meet. */ loose = new Uint8Array(cols * rows);
   /** The houses on the line that one map draws whole, once they are here. */
   let tiles: Tiles | null = null;
   const owned = near.map(() => new THREE.Box3());
@@ -331,11 +344,13 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     under(x: number, z: number, own: number) {
       if (!ready || !open.some(Boolean)) return own;
       const u = (x - x0) / dx - 0.5, v = (z - z0) / dz - 0.5, i = Math.floor(u), j = Math.floor(v), share = near.map(() => 0);
+      let wide = 0;
       for (const [a, b, part] of [[i, j, (1 - u + i) * (1 - v + j)], [i + 1, j, (u - i) * (1 - v + j)], [i, j + 1, (1 - u + i) * (v - j)], [i + 1, j + 1, (u - i) * (v - j)]]) {
-        const who = whose[Math.max(0, Math.min(rows - 1, b)) * cols + Math.max(0, Math.min(cols - 1, a))];
+        const at = Math.max(0, Math.min(rows - 1, b)) * cols + Math.max(0, Math.min(cols - 1, a)), who = whose[at];
+        wide += loose[at] * part;
         if (who && open[who - 1]) share[who - 1] += part;
       }
-      return share.some(Boolean) ? standing(own, share.map((s, k) => [s, () => { const o = open[k]!; return o.city.ground(neighborX(x, o.x, place.center[0], near[k].center[0]), z - o.z) + o.y; }])) : own;
+      return share.some(Boolean) ? standing(own, share.map((s, k) => [s, () => heightOn(k + 1, x, z)]), OVERLAP + (WIDER - OVERLAP) * wide) : own;
     },
     /** Loads the closest neighbors in view, and lets go of others when their place is needed. */
     look(camera: THREE.PerspectiveCamera, at: THREE.Vector3, far: number) {
@@ -412,13 +427,18 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     dispose() { closed = true; clearTimeout(again); drop(); shared.uCutMap.value?.dispose(); },
   };
 
-  /** Leaves out only the neighbors that are here, each in its own color. */
+  /** How high a spot of this map is on the map of a neighbor, counted from 1, or on this one, which is 0. */
+  function heightOn(who: number, x: number, z: number) {
+    const o = who ? open[who - 1] : null;
+    return o ? o.city.ground(neighborX(x, o.x, place.center[0], near[who - 1].center[0]), z - o.z) + o.y : ground(x, z);
+  }
+  /** Leaves out only the neighbors that are here, each in its own color, and marks where their ground doesn't meet the next one's. */
   function cutFor() {
     const slots = open.map((o) => o?.slot ?? -1), key = `${slots.join()} ${!!tiles}`, old = shared.uCutMap.value as THREE.DataTexture | null;
     if (old?.userData.key === key) return;
-    // The mask is on top, then which tile each square has, then the tiles in rows.
+    // The mask is on top, then which tile each square has and whether the two grounds meet there, then the tiles in rows.
     const side = tiles ? tiles.dots + 1 : 1, count = tiles?.at.size ?? 0, line = Math.max(1, Math.floor(cols / side), Math.ceil(count / Math.floor((4096 - 2 * rows) / side)));
-    const wide = tiles ? Math.max(cols, line * side) : cols, high = tiles ? 2 * rows + Math.ceil(count / line) * side : rows;
+    const wide = tiles ? Math.max(cols, line * side) : cols, high = 2 * rows + Math.ceil(count / line) * side;
     let t = old;
     if (!t || t.image.width !== wide || t.image.height !== high) {
       old?.dispose();
@@ -440,6 +460,17 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
         for (let q = 0; q < side; q++) d.set(of.subarray((n * side + q) * side * 4, (n * side + q + 1) * side * 4), ((2 * rows + y * side + q) * wide + x * side) * 4);
       }
     }
+    const drawn = (i: number) => (open[whose[i] - 1] ? whose[i] : 0), check = (a: number, b: number, x: number, z: number, side: [number, number]) => {
+      const p = drawn(a), q = drawn(b);
+      if (p !== q && apart((u, v) => heightOn(p, u, v), (u, v) => heightOn(q, u, v), x, z, side)) loose[a] = loose[b] = 1;
+    };
+    loose.fill(0);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+      const at = j * cols + i, x = x0 + i * dx, z = z0 + j * dz;
+      if (i + 1 < cols && whose[at] !== whose[at + 1]) check(at, at + 1, x + dx, z + dz / 2, [0, dz]);
+      if (j + 1 < rows && whose[at] !== whose[at + cols]) check(at, at + cols, x + dx / 2, z + dz, [dx, 0]);
+    }
+    loose.forEach((l, i) => { if (l) d[((Math.floor(i / cols) + rows) * wide + (i % cols)) * 4 + 3] = 255; });
     t.needsUpdate = true;
   }
 }

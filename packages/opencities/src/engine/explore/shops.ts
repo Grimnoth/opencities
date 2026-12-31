@@ -151,7 +151,7 @@ export async function sortShops(file: ShopFile, spot: (at: [number, number]) => 
 }
 
 /** Signs over the shop doors. They go up as someone comes near, and share one picture. */
-export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], uniforms: Record<string, THREE.IUniform>, small: boolean, plates?: (x: number, z: number) => Plate[], /** The businesses whose names already hang on an upper floor, from lights.json, which can arrive later. They get no sign on the street. */ upstairs: () => ReadonlySet<string> | null = () => null, /** The shops from `sortShops`, when there was time to sort them ahead. */ sorted?: Map<string, Shop[]>) {
+export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: ShopFile, spot: (at: [number, number]) => readonly [x: number, z: number], uniforms: Record<string, THREE.IUniform>, small: boolean, plates?: (x: number, z: number) => Plate[], /** The businesses whose names already hang on an upper floor, from lights.json, which can arrive later. They get no sign on the street. */ upstairs: () => ReadonlySet<string> | null = () => null, /** The shops from `sortShops`, when there was time to sort them ahead. */ sorted?: Map<string, Shop[]>, /** The place's own colors for awnings. */ cloths?: string[]) {
   const slots = small ? 48 : 96, rows = slots / COLS, taken = new Map<string, Sign[]>(), up = new Map<string, Sign[]>();
   const waiting = sorted ?? new Map<string, Shop[]>(), waitForWall = (shop: Shop) => put(waiting, cellOf(...spot(shop.at)), shop);
   if (!sorted) for (const s of file.shops) if (onStreet(s)) waitForWall(s);
@@ -194,7 +194,7 @@ export function shopsOf(scene: THREE.Scene, world: World, roads: Roads, file: Sh
     if (was && Math.abs(was.left - next.left) + Math.abs(was.right - next.right) < 0.05 && was.low === next.low) return;
     spaces.set(s, next); known = undefined;
   };
-  const fronts = frontsOf(scene, world, roads, uniforms, small, shown, taken, colorOf, plates, (k) => open[k * stride], (k, front) => { plain(k, !front); if (shown[k]) take(shown[k], front); });
+  const fronts = frontsOf(scene, world, roads, uniforms, small, shown, taken, colorOf, plates, (k) => open[k * stride], (k, front) => { plain(k, !front); if (shown[k]) take(shown[k], front); }, cloths);
   let lastX = Infinity, lastZ = 0, wanted: Sign[] = [], todo: Shop[] = [], fresh = false;
   let lastWalls: Solid[] | undefined, mounted = new Set<Solid>(), above: ReadonlySet<string> | null = null;
 

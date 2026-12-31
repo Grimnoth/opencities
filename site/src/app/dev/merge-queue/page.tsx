@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { Footer } from "@/components/header";
-import { DevHeader, Down } from "@/components/dev";
+import { Asking, DevHeader, Down } from "@/components/dev";
 import { MergeQueue } from "@/components/merge-queue";
 import { T } from "@/components/text";
-import { recorded, recordedTrains, trains } from "@/lib/decided";
+import { recorded, recordedTrains, trainsKept } from "@/lib/decided";
 import { queue } from "@/lib/dev";
 import { devMeta } from "@/lib/meta";
 
@@ -11,16 +12,21 @@ import { devMeta } from "@/lib/meta";
 export const generateMetadata = () => devMeta("en", "merge-queue");
 export const dynamic = "force-dynamic";
 
-export default async function Merges() {
+/** What needs GitHub. The rest of the page never waits for it. */
+async function Lanes() {
   const warn = (e: Error) => (console.warn(`/dev/merge-queue: ${e.message}`), null), kept = await recorded().catch(warn), token = !!process.env.GITHUB_TOKEN;
   // The lists still help while the trains can't be read, so each fails on its own.
-  const [q, now] = kept ? [{ ...kept.queue, pulls: kept.items }, await recordedTrains().catch(warn)] : token ? await Promise.all([queue().catch(warn), trains().catch(warn)]) : [null, null];
+  const [q, now] = kept ? [{ ...kept.queue, pulls: kept.items }, await recordedTrains().catch(warn)] : token ? await Promise.all([queue().catch(warn), trainsKept().catch(warn)]) : [null, null];
+  return q ? <MergeQueue q={q} first={now} /> : <Down k={token ? "dev.down" : "dev.token"} />;
+}
+
+export default function Merges() {
   return (
     <>
       <DevHeader page="merge-queue" />
       <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-5 py-5 pb-16 text-lg wrap-anywhere">
         <h1 className="sr-only"><T k="dev.merge-queue" /></h1>
-        {q ? <MergeQueue q={q} first={now} /> : <Down k={token ? "dev.down" : "dev.token"} />}
+        <Suspense fallback={<Asking />}><Lanes /></Suspense>
         <Footer />
       </main>
     </>

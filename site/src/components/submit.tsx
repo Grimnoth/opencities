@@ -16,7 +16,7 @@ import { letsIn, type RulesNow } from "@/lib/rules";
 /** A decision with the pull request that it is about. */
 export type One = { said: Said; i: Item; rules: RulePlan[] };
 /** One that was submitted, and answered at `at`, which was `heard` by the server's clock. Without an answer it is still being sent. */
-export type Sent = One & { answer: Answer | null; /** Why Undo couldn't take it back. What was sent still stands. */ stuck?: No; at: number; heard: number };
+export type Sent = One & { answer: Answer | null; /** It is on GitHub, and only the last look at it is missing. */ wrote?: true; /** Why Undo couldn't take it back. What was sent still stands. */ stuck?: No; at: number; heard: number };
 export const MAIN = "rounded-lg bg-ink px-4 py-2 font-semibold text-page disabled:opacity-50", SECOND = "rounded-lg border border-line px-4 py-2 font-semibold text-link disabled:opacity-50";
 
 /** Sends decisions, and forgets who is signed in when GitHub has ended it, so that the page doesn't say that somebody is. */

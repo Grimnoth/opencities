@@ -160,8 +160,12 @@ export function placeOf(p: Pick<QueuePull, "number" | "state" | "why" | "reach" 
 /** One whose approval no longer counts, because main has changed one of its files, asks a person again at once. A new approval answers that, and says that its reader saw main as the page has it. So it asks only once the page's own list, read at `listed`, is newer than what the train said: with an older main the new approval would count for nothing. */
 export function againTab<I extends Item>(i: I, trains: Trains | null, listed: string): I {
   const place = i.state === "train" ? placeOf(i, trains) : null;
+  // One that rides now, or that a train said comes later, needs nobody, however long ago it was approved.
+  if (i.tab === "person" && i.ask?.k === "slow" && (place?.part === "rides" || (place?.part === "next" && place.word?.later))) return { ...i, tab: "auto", ask: null };
   return place?.part === "again" && listed >= place.word!.said ? { ...i, tab: "person", section: "again", ask: { k: "changed", file: place.file! } } : i;
 }
+/** What trains say about every one that they had no turn for, also those that were in no failed train. So the page says it only for one that was. */
+export const GROUP = /^(?:it goes in a train of its own group, because one of them failed|a train that failed is tried again in parts first)$/;
 export const CLASH = /^it doesn't join main and the others cleanly$/;
 /** What a finished train says about one of its own that didn't land, or null. */
 export const missed = (t: Train, n: number) => t.out.find((s) => s.number === n)?.why ?? t.later.find((s) => s.number === n)?.why ?? null;

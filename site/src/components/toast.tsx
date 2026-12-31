@@ -13,19 +13,23 @@ import { type Lane, LANES } from "@/lib/trains";
 
 /** How long it stays once everything is done. It waits while somebody's pointer or keyboard is on it. */
 const STAYS = 12_000;
+/** With several it lists them, which takes longer to read. */
+const LONG = 30_000;
+/** How many of them are on GitHub, or answered, as in 7/20. */
+export function Count({ sent }: { sent: Sent[] }) { const { language } = useText(); return <bdi className="tabular-nums">{number(language, sent.filter((s) => s.answer || s.wrote).length)}/{number(language, sent.length)}</bdi>; }
 /** What one Submit did, in a few words. Those that weren't sent are in the other box. */
-export function Toast({ sent, rules, busy, lane, can, undo, close }: { sent: Sent[]; rules: RuleResult[]; busy: boolean; lane: (s: Sent) => Lane | null; can: boolean; undo: () => void; close: () => void }) {
+export function Toast({ sent, rules, busy, high, lane, can, undo, close }: { sent: Sent[]; rules: RuleResult[]; busy: boolean; /** The bar at the bottom shows its second line. */ high: boolean; lane: (s: Sent) => Lane | null; can: boolean; undo: () => void; close: () => void }) {
   const { t, language } = useText(), [held, setHeld] = useState(false), some = (ok: string) => sent.filter((s) => s.answer && "ok" in s.answer && s.answer.ok === ok), train = some("train"), n = (k: number) => number(language, k);
   const saved = rules.some((r) => r.answer && "rules" in r.answer && !r.undone), ended = sent.some((s) => s.answer && "why" in s.answer && s.answer.why === "signin"), back = some("back").length + some("open").length;
   const parts: [string, string][] = [["train", t("dev.toast.approved")], ["author", t("dev.tab.author")], ["closed", t("dev.submit.closed")], ["back", t("dev.submit.taken")], ["open", t("dev.submit.reopened")]], done = parts.filter(([ok]) => some(ok).length);
   const lanes = LANES.filter((l) => train.some((s) => lane(s) === l)), one = sent.length === 1, nothing = !busy && !done.length && !saved;
-  useEffect(() => { if (busy || held) return; const timer = setTimeout(close, nothing ? 0 : STAYS); return () => clearTimeout(timer); }, [busy, held, nothing, back]);
+  useEffect(() => { if (busy || held) return; const timer = setTimeout(close, nothing ? 0 : one ? STAYS : LONG); return () => clearTimeout(timer); }, [busy, held, nothing, back]);
   useEffect(() => { if (ended) void signOut(); }, [ended]);
   const words = [...done.map(([ok, name]) => (one ? name : `${name}: ${n(some(ok).length)}`)), ...lanes.map((l) => (one || lanes.length === 1 ? t(`dev.lane.${l}`) : `${t(`dev.lane.${l}`)}: ${n(train.filter((s) => lane(s) === l).length)}`)), ...(saved ? [t("dev.rules.saved")] : [])];
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-24 z-20 flex justify-center px-3" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
+    <div className={`pointer-events-none fixed inset-x-0 ${high ? "bottom-24 max-sm:bottom-44" : "bottom-24"} z-20 flex justify-center px-3`} onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)} onFocus={() => setHeld(true)} onBlur={() => setHeld(false)}>
       <div className="pointer-events-auto flex max-w-full flex-wrap items-center gap-x-4 gap-y-2 rounded-xl bg-ink py-2.5 ps-4 pe-2.5 text-base text-page shadow-2xl">
-        <p role="status">{busy ? t("dev.submit.sending") : <>{one && <><bdi>#{sent[0].said.number}</bdi> </>}{words.join(" · ")}</>}</p>
+        <div className="grid gap-0.5"><p role="status">{busy ? <>{t("dev.submit.sending")} {sent.length > 1 && <Count sent={sent} />}</> : <>{one && <><bdi>#{sent[0].said.number}</bdi> </>}{words.join(" · ")}</>}</p>{!busy && !one && done.map(([ok, name]) => <p key={ok} className="text-sm opacity-75">{done.length > 1 && `${name}: `}<bdi>{some(ok).map((s) => `#${s.said.number}`).join(" ")}</bdi></p>)}</div>
         {!busy && (train.length > 0 || can) && (
           <span className="flex flex-wrap items-center gap-2">
             {train.length > 0 && <a className="flex min-h-11 items-center rounded-lg bg-page px-3.5 font-medium text-ink no-underline" href={`${addressIn(language, "/dev/merge-queue")}${train.length === 1 ? `#pr-${train[0].said.number}` : ""}`}>{t("dev.toast.view")}</a>}
@@ -59,7 +63,7 @@ export function NotUndone({ sent, rules, undone, undoRule, close }: { sent: Sent
 export function NotSent({ sent, rules, head, saw, retry, undone, close }: { sent: Sent[]; rules: RuleResult[]; head: (n: number) => string | undefined; saw: (s: Sent) => void; retry: (s: Sent) => void; undone: (s: Sent, a: Answer) => void; close: () => void }) {
   const text = useText(), { t } = text, SMALL = `inline-flex min-h-11 items-center text-base ${SECOND}`;
   return (
-    <Box title={t("dev.submit.failed")} n={sent.length + rules.length} close={close}>
+    <Box title={t(sent.length && sent.every((s) => s.answer && "why" in s.answer && s.answer.why === "still") ? "dev.submit.unsure" : "dev.submit.failed")} n={sent.length + rules.length} close={close}>
         {sent.map((s) => {
           const a = s.answer;
           if (!a || !("why" in a)) return null;

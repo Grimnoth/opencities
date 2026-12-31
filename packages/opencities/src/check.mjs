@@ -676,7 +676,10 @@ export function checkRails(rails) {
   return out;
 }
 
-/** Whether the tracks still lie on the ground, or were left where the ground was before it was read again. Only a map with over a kilometer of track on the ground can say. */
+/**
+ * Whether the tracks still lie on the ground, or were left where the ground was before it was read again. Only a map with over a kilometer of track on the ground can say.
+ * Tracks are too gentle for steep ground, so on a hilly map most of them may lie on banks. But they always touch the hilltops, unless the ground has gone down under all of them. So the lowest tenth says whether they are too high.
+ */
 export function checkRailGround({ tracks }, hills) {
   const ground = groundOf(hills), off = [];
   for (const [kind, ...line] of tracks) {
@@ -684,8 +687,9 @@ export function checkRailGround({ tracks }, hills) {
     let x = 0, y = 0, up = 0;
     for (let i = 0; i < line.length; i += 3) { const n = i ? Math.max(1, Math.ceil(Math.hypot(line[i], line[i + 1]) / 250)) : 1; for (let k = 1; k <= n; k++) off.push((up + (line[i + 2] * k) / n) / 10 - ground((x + (line[i] * k) / n) / 10, -(y + (line[i + 1] * k) / n) / 10)); x += line[i]; y += line[i + 1]; up += line[i + 2]; }
   }
-  const middle = off.sort((a, b) => a - b)[off.length >> 1];
-  return off.length >= 40 && (middle < -1.5 || middle > 4) ? [`most tracks lie ${Math.abs(middle).toFixed(0)} m ${middle < 0 ? "under" : "over"} the ground, because the ground has changed since. Run "npm run trains" for this place`] : [];
+  off.sort((a, b) => a - b);
+  const middle = off[off.length >> 1], low = off[Math.floor(off.length / 10)];
+  return off.length >= 40 && (middle < -1.5 || low > 2) ? [`${low > 2 ? `nearly all tracks lie at least ${low.toFixed(0)} m over` : `most tracks lie ${-middle.toFixed(0)} m under`} the ground, because the ground has changed since. Run "npm run trains" for this place`] : [];
 }
 
 /** `postboxes.json` is made by a command: [map id, latitude, longitude, kind, paint], with the last two only where the map says something. */
