@@ -88,11 +88,50 @@
     "rise": -0.1
   },
   "landmarks": [
-    {"id":"w301651245","name":"Wat Chumphon Khiri","wikidata":"Q1713333","names":{"de":"Wat Chumphon Khiri","th":"วัดชุมพลคีรี"}},
-    {"id":"w548042728","name":"Wat Mani Phraison","wikidata":"Q66619449","names":{"de":"Wat Mani Phraison","th":"วัดมณีไพรสณฑ์"}},
-    {"id":"w1475018093","name":"Wat Thai Watthanaram","wikidata":"Q1493423","also":["w1475018094","w1475018095"],"names":{"de":"Wat Thai Watthanaram","th":"วัดไทยวัฒนาราม"}},
-    {"id":"w376356988","name":"Rim Moei Market"},
-    {"id":"w1560879036","name":"Friendship Bridge","wikidata":"Q60658309","names":{"zh":"泰緬友誼大橋","th":"สะพานมิตรภาพ"}}
+    {
+      "id": "w301651245",
+      "name": "Wat Chumphon Khiri",
+      "wikidata": "Q1713333",
+      "names": {
+        "de": "Wat Chumphon Khiri",
+        "th": "วัดชุมพลคีรี"
+      }
+    },
+    {
+      "id": "w548042728",
+      "name": "Wat Mani Phraison",
+      "wikidata": "Q66619449",
+      "names": {
+        "de": "Wat Mani Phraison",
+        "th": "วัดมณีไพรสณฑ์"
+      }
+    },
+    {
+      "id": "w1475018093",
+      "name": "Wat Thai Watthanaram",
+      "wikidata": "Q1493423",
+      "also": [
+        "w1475018094",
+        "w1475018095"
+      ],
+      "names": {
+        "de": "Wat Thai Watthanaram",
+        "th": "วัดไทยวัฒนาราม"
+      }
+    },
+    {
+      "id": "w376356988",
+      "name": "Rim Moei Market"
+    },
+    {
+      "id": "w1560879036",
+      "name": "Friendship Bridge",
+      "wikidata": "Q60658309",
+      "names": {
+        "zh": "泰緬友誼大橋",
+        "th": "สะพานมิตรภาพ"
+      }
+    }
   ],
   "sources": [
     {
@@ -132,11 +171,19 @@
       "used": "Buildings, streets, water, parks"
     },
     {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
+    },
+    {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
       "license": "CC BY 4.0, also offered under ODbL-1.0",
       "url": "https://sites.research.google/gr/open-buildings/temporal/",
       "used": "Heights that nobody recorded"
     }
   ],
-  "private": ["w733165545"]
+  "private": [
+    "w733165545"
+  ]
 }

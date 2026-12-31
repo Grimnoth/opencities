@@ -1,0 +1,7 @@
+{
+  "about": "The boxy houses that Henry Doelger built in Westlake after 1945, and the stucco rows of San Francisco's Sunset at the north edge of the map. Which house has which roof line and color isn't recorded here, so the mix is typical.",
+  "rules": [
+    {"style": "little-box", "height": [3.5, 9.5], "size": [60, 2600], "area": [[37.7085, -122.503], [37.7085, -122.4735], [37.694, -122.4715], [37.6835, -122.4845], [37.6795, -122.4965]], "source": "https://www.smdailyjournal.com/news/local/little-boxes-discovering-doelger/article_fcd21445-8886-5595-b0ca-78678b9d1415.html", "checked": "2026-12-30"},
+    {"style": "sunset-row", "height": [5, 14.5], "size": [45, 3200], "area": [[37.765, -122.4745], [37.764, -122.5095], [37.735, -122.5075], [37.735, -122.4745]], "source": "https://default.sfplanning.org/Preservation/sunset_survey/Adopted_SunsetHCS.pdf", "checked": "2026-12-30"}
+  ]
+}

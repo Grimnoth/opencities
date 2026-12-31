@@ -1,0 +1,12 @@
+{
+  "about": "Cream limestone, red and buff brick and pale siding under gray and brown shingles, with green fields in the valley and dry sage and juniper on the foothills of the Wasatch Plateau.",
+  "walls": ["#d9d0c0", "#a2644c", "#c9b498", "#e4ded2", "#b98d6c", "#d8cba9", "#b9b7b0"],
+  "roofs": ["#a9a7a1", "#8d8c89", "#c6c3bb"],
+  "ground": "#a7a088",
+  "road": "#646568",
+  "green": "#66824a",
+  "tiles": ["#6b6c6f", "#7d6a5c", "#585b60", "#8b7665", "#8f8b86"],
+  "clear": 30000,
+  "wild": "#8d8763",
+  "rock": "#98907e"
+}

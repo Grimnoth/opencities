@@ -1,0 +1,11 @@
+{
+  "about": "Whitewash, cream and pale ocher plaster under orange clay tiles in the old town, and white and beige blocks with flat roofs along the beach, on a green plain of orange groves. The roofs follow a satellite picture. The walls are estimated.",
+  "walls": ["#e3d8c4", "#d8c5a3", "#ebe5d8", "#d2b58f", "#dccab0", "#cdb39a", "#e6dccb"],
+  "roofs": ["#bdb3a4", "#aa9f92", "#b3957f"],
+  "ground": "#aba28e",
+  "road": "#67676a",
+  "green": "#617a46",
+  "tiles": ["#b26c4e", "#a8674e", "#bb7d5d", "#99634b"],
+  "wild": "#6c7550",
+  "glass": 0.2
+}

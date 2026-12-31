@@ -17,7 +17,7 @@ import { CAMERA, PhotoTools } from "./photo";
 import { BAR, Down, ICON, Named } from "./bar";
 import { Back, useText } from "./text";
 
-const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin";
+const KEY = "opencities-avatar", NAME = "opencities-name-number", NAMELESS = "none", HIDDEN = "opencities-show-names", FOLDER = "/avatars", CAR = "/drive/car.bin", STREET_LIFE = "opencities-street-life", PEDESTRIANS = "/drive/people.bin";
 type Outfit = (typeof OUTFITS)[number];
 /** People come in the hoodie, so only the other outfits are named. */
 const nameOf = (person: string, outfit: Outfit) => (outfit === "hoodie" ? person : `${person}+${outfit}`);
@@ -73,13 +73,13 @@ function findRegions(signal: AbortSignal, found: (areas: Region[]) => void) {
 }
 
 /** The first button in the row goes in and out of the city, so both look alike and stand in the same spot. */
-const SWITCH = `${BAR} w-full justify-center rounded-lg bg-white text-black shadow-lg select-none hover:bg-[#fff3d9]`;
+const SWITCH = `${BAR} w-full justify-center glass rounded-lg select-none`;
 /** The way back to the map. */
 export const MapButton = ({ onClick }: { onClick: () => void }) => {
   const { t } = useText();
   return (
     <button onClick={onClick} onMouseDown={(e) => e.preventDefault()} className={SWITCH}>
-      <Named icon={<svg className={`${ICON} rtl:-scale-x-100`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500" /></svg>}><span className="truncate">{t("walk.leave")}</span></Named>
+      <Named icon={<svg className={`${ICON} rtl:-scale-x-100`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 12H4M10.500 5.500 4 12l6.500 6.500" /></svg>}><span className="truncate max-sm:sr-only">{t("walk.leave")}</span></Named>
     </button>
   );
 };
@@ -147,6 +147,16 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
   const [named, setNamed] = useState(true), naming = useRef(true);
   naming.current = named;
   const showNames = (on: boolean) => { setNamed(on); me.current?.names(on); try { if (on) localStorage.removeItem(HIDDEN); else localStorage.setItem(HIDDEN, "off"); } catch { /* storage is blocked */ } };
+  /** Simulated people on the streets. Nobody gets them, or loads them, without turning them on. */
+  const [bustling, setBustling] = useState(false), [arriving, setArriving] = useState<"idle" | "loading" | "failed">("idle"), bustle = useRef(false);
+  const populate = async (walker: Walker) => {
+    if (!walker) return;
+    setArriving(bustle.current ? "loading" : "idle");
+    let now: "idle" | "failed" = "idle";
+    try { await walker.people(bustle.current ? PEDESTRIANS : null); } catch (error) { console.error(error); now = "failed"; }
+    if (me.current === walker) setArriving(now);
+  };
+  const showLife = (on: boolean) => { bustle.current = on; setBustling(on); void populate(me.current); try { if (on) localStorage.setItem(STREET_LIFE, "on"); else localStorage.removeItem(STREET_LIFE); } catch { /* storage is blocked */ } };
   /** Other people here: the connection, whether someone wants it, how many are here, and the list of emoji. */
   const live = useRef<Live | null>(null), [social, setSocial] = useState(true), [here, setHere] = useState<number | null>(null), [full, setFull] = useState(false), [emoji, setEmoji] = useState(false), [crowd, setCrowd] = useState(false), standing = useRef(areaId);
   if (step === "walk") { mingles.current = social; ridden.current = { way, coat }; }
@@ -247,6 +257,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
     try { const n = localStorage.getItem(NAME); if (n === NAMELESS) given = null; else if (n !== null && names[Number(n)]) given = Number(n); /* Names were typed at first. */ localStorage.removeItem("opencities-name"); } catch { /* storage is blocked */ }
     setTitle(given);
     try { setNamed(localStorage.getItem(HIDDEN) !== "off"); } catch { /* storage is blocked */ }
+    try { bustle.current = localStorage.getItem(STREET_LIFE) === "on"; setBustling(bustle.current); } catch { /* storage is blocked */ }
     // An invitation says which room, for this visit only.
     setSocial(again && mingles.current !== null ? mingles.current : arrive ? !arrive.room : wantsLive());
     setKnown(true);
@@ -278,6 +289,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       const watch = (w: NonNullable<Walker>) => w.watch((now) => { setDriving(now.driving); setSkiing(now.skiing); setHovering(now.hovering); setHigh(now.high); setDiving(now.diving); air.current(now.hovering || now.high); });
       watch(walker);
       walker.name(called.current); walker.names(naming.current);
+      if (bustle.current) void populate(walker);
       standing.current = areaId;
       void meet();
       findRegions(request.signal, (areas) => {
@@ -288,7 +300,7 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
         next.current = regions({
           areas, first: { id: areaId, node: here.node, view, walker, remove: here.remove }, holder: box.current!, base: "/places", folder: FOLDER, avatar: a, car: CAR,
           options: (_, node) => listen(node), prepare: dress,
-          onCross: (to, shown) => { left.current(shown.view); me.current = shown.walker; watch(shown.walker); setShop(null); onCross(to, shown);
+          onCross: (to, shown) => { left.current(shown.view); const before = me.current; me.current = shown.walker; if (before !== shown.walker) void before?.people(null); if (bustle.current) void populate(shown.walker); watch(shown.walker); setShop(null); onCross(to, shown);
             shown.walker.setView(viewNow.current);
             shown.walker.name(called.current); shown.walker.names(naming.current);
             standing.current = to.id;
@@ -536,9 +548,9 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       <div className={`pointer-events-none absolute right-3 bottom-12 z-30 flex gap-2 *:pointer-events-auto max-lg:bottom-16 ${indoors && !photo ? "max-lg:flex-col max-lg:*:justify-center" : ""}`}>
         {indoors && !photo && <button onClick={goOut} title="Esc" className={round}><Back /><span className="max-lg:sr-only">{t("walk.exit")}</span></button>}
         {!photo && <>
-          <button onClick={() => setFloating(room.current!.hover())} onMouseDown={(e) => e.preventDefault()} aria-pressed={floating} title="H" className={`${round} ${floating ? "text-[#f3c56b]" : ""}`}><Icon path={HOVER} /><span className="max-lg:sr-only">{t("walk.hover")}</span></button>
+          <button onClick={() => setFloating(room.current!.hover())} onMouseDown={(e) => e.preventDefault()} aria-pressed={floating} title="H" className={`${round} ${floating ? "bg-[#f3c56b]!" : ""}`}><Icon path={HOVER} /><span className="max-lg:sr-only">{t("walk.hover")}</span></button>
           <button onClick={() => setFloating(room.current!.jump())} onMouseDown={(e) => e.preventDefault()} title={t("walk.space")} className={round}><Icon path="M12 19V5M5.500 11.500 12 5l6.500 6.500" /><span className="max-lg:sr-only">{t("walk.jump")}</span></button>
-          <button onClick={turnView} aria-pressed={view === "first"} title="V" className={`${round} ${view === "first" ? "text-[#f3c56b]" : ""}`}><Icon path={EYE} /><span className="max-lg:sr-only">{t("walk.view.first")}</span></button>
+          <button onClick={turnView} aria-pressed={view === "first"} title="V" className={`${round} ${view === "first" ? "bg-[#f3c56b]!" : ""}`}><Icon path={EYE} /><span className="max-lg:sr-only">{t("walk.view.first")}</span></button>
           <button onClick={takePhoto} title="P" className={round}><Icon path={CAMERA} /><span className="max-lg:sr-only">{t("walk.view.photo")}</span></button>
         </>}
       </div>
@@ -578,11 +590,11 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
       </div>}
       {card && !big && <div role="group" aria-label={t("ride")} className="absolute inset-x-3 top-17 lg:max-xl:top-31 z-30 mx-auto flex w-fit max-w-[calc(100%-1.5rem)] flex-wrap items-center justify-center gap-2 glass rounded-lg px-3 py-2 text-[15px] max-lg:top-44 landscape:max-lg:top-17 landscape:max-lg:left-76">
         {card.text && <p role="status" className="px-1 font-medium">{card.text}</p>}
-        {card.buttons.map(([label, press, main]) => <button key={label} onClick={() => { press(); area.current?.focus({ preventScroll: true }); }} onMouseDown={(e) => e.preventDefault()} className={`min-h-11 rounded-lg px-3 font-semibold ${main ? "bg-[#f3c56b] text-black hover:brightness-105" : "bg-white/20 hover:bg-white/30"}`}>{label}</button>)}
+        {card.buttons.map(([label, press, main]) => <button key={label} onClick={() => { press(); area.current?.focus({ preventScroll: true }); }} onMouseDown={(e) => e.preventDefault()} className={`min-h-11 rounded-lg px-3 font-semibold ${main ? "bg-[#f3c56b]! hover:brightness-105" : "bg-black/6! hover:bg-black/12!"}`}>{label}</button>)}
       </div>}
       {/* Among the small buttons with the weather, so the buttons for moving stay few. */}
       {vrSlot && createPortal(<>
-        <button onClick={turnView} onMouseDown={(e) => e.preventDefault()} aria-pressed={view === "first"} aria-label={t("walk.view.first")} data-tip={`${t("walk.view.first")} (V)`} className={`grid size-11 touch-manipulation place-items-center ${view === "first" ? "text-[#f3c56b]" : ""}`}><Icon path={EYE} /></button>
+        <button onClick={turnView} onMouseDown={(e) => e.preventDefault()} aria-pressed={view === "first"} aria-label={t("walk.view.first")} data-tip={`${t("walk.view.first")} (V)`} className={`grid size-11 touch-manipulation place-items-center ${view === "first" ? "bg-[#f3c56b]!" : ""}`}><Icon path={EYE} /></button>
         <button onClick={takePhoto} onMouseDown={(e) => e.preventDefault()} aria-label={t("walk.view.photo")} data-tip={`${t("walk.view.photo")} (P)`} className="grid size-11 touch-manipulation place-items-center"><Icon path={CAMERA} /></button>
       </>, vrSlot)}
       {vr !== "none" && vrSlot && createPortal(<button onClick={() => void wear()} disabled={vr === "loading"} aria-label={t(vr === "loading" ? "walk.vr.loading" : "walk.vr")} data-tip={t("walk.vr")} className="grid size-11 place-items-center">
@@ -628,6 +640,8 @@ export function Walk({ onPhoto, places, found, area: areaId, box, layer, listen,
           {(Object.keys(PAINTS) as PaintName[]).map((c) => <button key={c} onMouseDown={(e) => e.preventDefault()} onClick={() => void use("coupe", c)} aria-pressed={c === coat} aria-label={t(`walk.paint.${c}`)} title={t(`walk.paint.${c}`)} className={`h-11 flex-1 rounded-lg border border-black/25 ${c === coat ? "outline-3 outline-offset-2 outline-black" : "hover:outline-2 hover:outline-offset-2 hover:outline-black/40"}`} style={{ background: PAINTS[c] }} />)}
         </div>}
         <button onClick={() => { setTray(false); setDressing({ person, outfit, title }); }} className="mt-3 min-h-11 w-full rounded-lg bg-black/6 font-semibold hover:bg-black/12">{t("walk.pick")}</button>
+        <Switch on={bustling} onChange={showLife} name={t("walk.life")} />
+        <p role={arriving === "failed" ? "alert" : undefined} className="mt-1.5 text-[13px] leading-snug">{t(arriving === "failed" ? "walk.failed" : arriving === "loading" ? "walk.loading" : "walk.life.note")}</p>
       </section>}
       {lapsed && <p role="status" className="pointer-events-none absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-center text-[15px]">{t("invite.ended")}</p>}
       {going && <p role="status" className="pointer-events-none absolute inset-x-6 top-1/3 z-30 mx-auto w-fit glass rounded-lg px-4 py-2 text-[15px]">{t("walk.loading")}</p>}
@@ -657,7 +671,7 @@ const Tile = ({ name, drawn, on, onPick }: { name: string; drawn: string; on: bo
 const MOVE = "flex min-h-12 min-w-0 touch-manipulation items-center justify-center gap-2 rounded-lg px-3.5 text-[15px] font-medium select-none pointer-coarse:min-h-15 pointer-coarse:w-19 pointer-coarse:flex-col pointer-coarse:gap-0.5 pointer-coarse:px-1.5 pointer-coarse:text-[13px]";
 const Drawn = ({ icon, busy }: { icon: string; busy?: boolean }) => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className={`shrink-0 ${busy ? "animate-pulse" : ""}`} aria-hidden><path d={icon} /></svg>;
 /** The key that does the same. */
-const Press = ({ hint, on }: { hint: string; on?: boolean }) => <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-white/40"}`} aria-hidden>{hint}</kbd>;
+const Press = ({ hint, on }: { hint: string; on?: boolean }) => <kbd className={`rounded border px-1.5 text-[12px] leading-5 pointer-coarse:hidden ${on ? "border-black/40" : "border-black/25"}`} aria-hidden>{hint}</kbd>;
 /** One way to move. It acts as soon as it is pressed, or for as long as it is held if it has `onRelease`, and keeps the keyboard with the city, so Space still jumps after a click. */
 function Move({ name, hint, icon, on, spot, off, onPress, onRelease }: { name: string; hint: string; icon: string; on?: boolean; /** Its column and row. */ spot: string; /** It does nothing now, but keeps its place. */ off?: boolean; onPress: () => void; onRelease?: () => void }) {
   return (
@@ -672,13 +686,13 @@ function Move({ name, hint, icon, on, spot, off, onPress, onRelease }: { name: s
 export function Shop({ shop, over = false, onClose }: { shop: ShopCard; /** Over the map view, which is low on a phone: the card stays short, so the shop shows below it. */ over?: boolean; onClose: () => void }) {
   const { t } = useText(), open = useOpen(), { week, now } = shop;
   const state = now && open(now, shop.day);
-  const link = "font-medium text-[#9cc9ee] underline", place = shop.address ?? shop.at.join(",");
+  const link = "font-medium text-link underline", place = shop.address ?? shop.at.join(",");
   return (
     <section aria-label={shop.name} className={`absolute top-3 right-18.5 z-30 max-h-[calc(100%-8rem)] w-80 max-w-[calc(100%-5rem)] max-lg:top-17 ${over ? "max-sm:max-h-[40%]" : "max-sm:max-h-[calc(100%-20rem)]"} overflow-y-auto glass rounded-lg p-4 text-[15px]`}>
       <div className="flex items-start justify-between gap-2"><h2 className="text-xl leading-tight font-semibold wrap-anywhere">{shop.name}</h2>
         <button onClick={onClose} aria-label={t("walk.close")} className="-mt-2.5 -me-2.5 grid size-11 shrink-0 place-items-center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6 6 18" /></svg></button></div>
       <p>{t(KINDS.includes(shop.kind) ? (`shop.kind.${shop.kind}` as Key) : "shop.kind.other")}</p>
-      {state && <p className={`mt-2 font-semibold ${now.open ? "text-[#8fe0a4]" : "text-[#ffb4a3]"}`}>{state}</p>}
+      {state && <p className={`mt-2 font-semibold ${now.open ? "text-[#1d6b4c]" : "text-[#b42318]"}`}>{state}</p>}
       {shop.address && <p className="mt-2">{shop.address}</p>}
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         <a className={link} href={`https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: `${shop.name}, ${place}` })}`} target="_blank" rel="noopener noreferrer">Google Maps</a>
@@ -689,6 +703,13 @@ export function Shop({ shop, over = false, onClose }: { shop: ShopCard; /** Over
     </section>
   );
 }
+
+/** Something to turn on or off. */
+const Switch = ({ on, onChange, name }: { on: boolean; onChange: (on: boolean) => void; name: string }) => (
+  <button role="switch" aria-checked={on} onClick={() => onChange(!on)} onMouseDown={(e) => e.preventDefault()} className="mt-2 flex min-h-11 w-full shrink-0 touch-manipulation items-center justify-between gap-3 rounded-lg bg-black/6 px-3 text-start text-[15px] font-medium hover:bg-black/12">{name}
+    <span className={`flex h-6 w-10 shrink-0 rounded-full p-0.5 ${on ? "justify-end bg-[#1d8a4e]" : "bg-black/45"}`} aria-hidden><span className="size-5 rounded-full bg-white" /></span>
+  </button>
+);
 
 /** Who else is here, nearest first when it opens, and whether others can see you. Choosing someone goes to them. */
 function Crowd({ live, social, connected, still, named, onNamed, onSocial, onGo, onClose }: { live: RefObject<Live | null>; social: boolean; connected: boolean; /** On someone's ride, who decides where it goes. */ still: boolean; /** Whether names show on this screen. */ named: boolean; onNamed: (on: boolean) => void; onSocial: (on: boolean) => void; onGo: (id: string) => Promise<void>; onClose: () => void }) {
@@ -710,9 +731,7 @@ function Crowd({ live, social, connected, still, named, onNamed, onSocial, onGo,
         {[true, false].map((on) => <button key={String(on)} onClick={() => onSocial(on)} aria-pressed={social === on} className={`flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 text-[15px] font-medium ${social === on ? "bg-[#f3c56b]" : "bg-black/6 hover:bg-black/12"}`}><Seen on={on} />{t(on ? "live.public" : "live.private")}</button>)}
       </div>
       <p className="mt-1.5 text-[13px] leading-snug">{t(social ? "live.public.note" : "live.private.note")}</p>
-      <button role="switch" aria-checked={named} onClick={() => onNamed(!named)} onMouseDown={(e) => e.preventDefault()} className="mt-2 flex min-h-11 w-full shrink-0 touch-manipulation items-center justify-between gap-3 rounded-lg bg-black/6 px-3 text-start text-[15px] font-medium hover:bg-black/12">{t("live.names")}
-        <span className={`flex h-6 w-10 shrink-0 rounded-full p-0.5 ${named ? "justify-end bg-[#1d8a4e]" : "bg-black/45"}`} aria-hidden><span className="size-5 rounded-full bg-white" /></span>
-      </button>
+      <Switch on={named} onChange={onNamed} name={t("live.names")} />
       {!named && <p role="status" className="mt-1.5 text-[13px] leading-snug">{t("live.names.note", { none: t("walk.name.none"), pick: t("walk.pick") })}</p>}
       {connected && !people.length && <p role="status" className="mt-3 text-[15px]">{t("live.alone")}</p>}
       {people.length > 0 && <ul className="-mx-1 mt-2 min-h-0 overflow-y-auto">
@@ -761,7 +780,7 @@ function Stick({ onMove }: { onMove: (x: number, y: number) => void }) {
   };
   const stop = () => { setAt([0, 0]); onMove(0, 0); };
   return (
-    <div aria-hidden onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }} onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e); }} onPointerUp={stop} onPointerCancel={stop} className="absolute bottom-16 left-5 hidden size-32 touch-none place-items-center glass rounded-full pointer-coarse:grid">
+    <div aria-hidden onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }} onPointerMove={(e) => { if (e.currentTarget.hasPointerCapture(e.pointerId)) move(e); }} onPointerUp={stop} onPointerCancel={stop} className="absolute bottom-16 left-5 hidden size-32 touch-none place-items-center rounded-full border-2 border-white/60 bg-black/45 pointer-coarse:grid">
       <span className="size-14 rounded-full bg-white/85" style={{ transform: `translate(${at[0]}px, ${at[1]}px)` }} />
     </div>
   );

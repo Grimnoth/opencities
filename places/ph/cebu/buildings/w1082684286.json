@@ -1,0 +1,13 @@
+{
+  "id": "w1082684286",
+  "name": "38 Park Avenue",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 135,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Cebu",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is from a list on Wikipedia. OpenStreetMap says 120 m."
+}

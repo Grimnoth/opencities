@@ -1,0 +1,13 @@
+{
+  "about": "Ocher, yellow, salmon and pink plaster beside pale and golden limestone, under low roofs of red-brown hollow tile.",
+  "walls": ["#d9b88a", "#d8a98c", "#e2cfad", "#cf9f7e", "#dcc4a0", "#e0b9a0", "#d3c7b2", "#cbb08a"],
+  "roofs": ["#a8a49b", "#8f8e8a", "#b3a99b"],
+  "ground": "#a69d8e",
+  "road": "#666669",
+  "green": "#5f7b46",
+  "tiles": ["#a9684c", "#9c5f46", "#b5775a", "#8f5843"],
+  "wild": "#5c7447",
+  "glass": 0.3,
+  "photo": 0.7,
+  "close": 1000
+}

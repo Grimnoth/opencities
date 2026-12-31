@@ -69,11 +69,55 @@
     "rise": -0.2
   },
   "landmarks": [
-    {"id":"w204923654","name":"Wat Phra That Hariphunchai","wikidata":"Q2552374","names":{"ja":"ワット・プラタートハリプンチャイ","de":"Wat Phra That Hariphunchai","th":"วัดพระธาตุหริภุญชัยวรมหาวิหาร"}},
-    {"id":"w205183273","name":"Wat Chammathewi","wikidata":"Q1799983","names":{"ja":"ワット・チャーマテーウィー","de":"Wat Chamadevi","th":"วัดจามเทวี"}},
-    {"id":"w1474138959","name":"Chedi Ku Chang","wikidata":"Q136696280","names":{"th":"เจดีย์กู่ช้าง"}},
-    {"id":"w82746581","name":"Lamphun Railway Station","wikidata":"Q11347448","names":{"fr":"Lamphun","ja":"ラムプーン駅","hi":"लाम फुन","th":"สถานีรถไฟลำพูน"}},
-    {"id":"n1628628252","name":"Wat Phra Yuen","wikidata":"Q2552369","names":{"ja":"ワット・プラユーン","de":"Wat Phra Yuen","th":"วัดพระยืน"}}
+    {
+      "id": "w204923654",
+      "name": "Wat Phra That Hariphunchai",
+      "wikidata": "Q2552374",
+      "names": {
+        "ja": "ワット・プラタートハリプンチャイ",
+        "de": "Wat Phra That Hariphunchai",
+        "th": "วัดพระธาตุหริภุญชัยวรมหาวิหาร"
+      }
+    },
+    {
+      "id": "w205183273",
+      "name": "Wat Chammathewi",
+      "wikidata": "Q1799983",
+      "names": {
+        "ja": "ワット・チャーマテーウィー",
+        "de": "Wat Chamadevi",
+        "th": "วัดจามเทวี"
+      }
+    },
+    {
+      "id": "w1474138959",
+      "name": "Chedi Ku Chang",
+      "wikidata": "Q136696280",
+      "names": {
+        "th": "เจดีย์กู่ช้าง"
+      }
+    },
+    {
+      "id": "w82746581",
+      "name": "Lamphun Railway Station",
+      "wikidata": "Q11347448",
+      "names": {
+        "fr": "Lamphun",
+        "ja": "ラムプーン駅",
+        "hi": "लाम फुन",
+        "th": "สถานีรถไฟลำพูน"
+      }
+    },
+    {
+      "id": "n1628628252",
+      "name": "Wat Phra Yuen",
+      "wikidata": "Q2552369",
+      "names": {
+        "ja": "ワット・プラユーン",
+        "de": "Wat Phra Yuen",
+        "th": "วัดพระยืน"
+      }
+    }
   ],
   "sources": [
     {
@@ -101,11 +145,19 @@
       "used": "Buildings, streets, water, parks"
     },
     {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
+    },
+    {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
       "license": "CC BY 4.0, also offered under ODbL-1.0",
       "url": "https://sites.research.google/gr/open-buildings/temporal/",
       "used": "Heights that nobody recorded"
     }
   ],
-  "private": ["w736403132"]
+  "private": [
+    "w736403132"
+  ]
 }

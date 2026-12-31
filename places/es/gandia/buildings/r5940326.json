@@ -1,0 +1,280 @@
+{
+ "id": "r5940326",
+ "name": "Palau Ducal dels Borja",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/5940326",
+  "https://www.palauducal.com/wp-content/uploads/2025/06/Informacion-Palau-Lectura-Facil-ES.pdf",
+  "https://commons.wikimedia.org/wiki/File:Gandia.Palacio_ducal.JPG"
+ ],
+ "notes": "The photo shows two wings from the main courtyard: ocher walls, three floors and low tiled roofs with one line of eaves. All four wings follow them. The eaves at 13 m are estimated from the steps of the grand staircase in the photo. No source says on which side of the courtyard the staircase, its arches and its gallery stand, so they are not drawn. The street fronts were not compared. The smaller cistern courtyard is not on the map, so it is not drawn either.",
+ "sections": [
+  {
+   "outline": [
+    [38.9656537,-0.1798799],
+    [38.9655685,-0.1799311],
+    [38.9655123,-0.1799648],
+    [38.9655859,-0.180218],
+    [38.9655511,-0.1802319],
+    [38.9655709,-0.1803116],
+    [38.965593,-0.1804003],
+    [38.9657714,-0.1803448]
+   ],
+   "top": 13,
+   "windows": "separate",
+   "wall": "#ddb37c",
+   "roofColor": "#a8785a"
+  },
+  {
+   "outline": [
+    [38.9660497,-0.1802573],
+    [38.9659358,-0.1797106],
+    [38.9658312,-0.1797734],
+    [38.9659367,-0.1802933],
+    [38.9659742,-0.1802816]
+   ],
+   "top": 13,
+   "windows": "separate",
+   "wall": "#ddb37c",
+   "roofColor": "#a8785a"
+  },
+  {
+   "outline": [
+    [38.9658312,-0.1797734],
+    [38.9656537,-0.1798799],
+    [38.9656957,-0.1800458],
+    [38.9658676,-0.1799526]
+   ],
+   "top": 13,
+   "windows": "separate",
+   "wall": "#ddb37c",
+   "roofColor": "#a8785a"
+  },
+  {
+   "outline": [
+    [38.9657474,-0.1802501],
+    [38.9657714,-0.1803448],
+    [38.9658246,-0.1803283],
+    [38.9659367,-0.1802933],
+    [38.9659157,-0.1801896]
+   ],
+   "top": 13,
+   "windows": "separate",
+   "wall": "#ddb37c",
+   "roofColor": "#a8785a"
+  },
+  {
+   "outline": [
+    [38.965593,-0.1804003],
+    [38.9655511,-0.1802319],
+    [38.9656078,-0.1802698],
+    [38.9656262,-0.1803435]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 198,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9655511,-0.1802319],
+    [38.9655859,-0.180218],
+    [38.9656447,-0.180255],
+    [38.9656078,-0.1802698]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 107,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9655859,-0.180218],
+    [38.9655123,-0.1799648],
+    [38.965569,-0.1799945],
+    [38.9656447,-0.180255]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 200,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9655123,-0.1799648],
+    [38.9659358,-0.1797106],
+    [38.9659062,-0.1797922],
+    [38.965569,-0.1799945]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 115,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9659358,-0.1797106],
+    [38.9660497,-0.1802573],
+    [38.9659968,-0.1802275],
+    [38.9659062,-0.1797922]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 15,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9660497,-0.1802573],
+    [38.965593,-0.1804003],
+    [38.9656262,-0.1803435],
+    [38.9659968,-0.1802275]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 284,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9657474,-0.1802501],
+    [38.9656957,-0.1800458],
+    [38.9656401,-0.1800132],
+    [38.9657179,-0.1803207]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 18,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9656957,-0.1800458],
+    [38.9658676,-0.1799526],
+    [38.9658981,-0.1798734],
+    [38.9656401,-0.1800132]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 293,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9658676,-0.1799526],
+    [38.9659157,-0.1801896],
+    [38.9659704,-0.1802299],
+    [38.9658981,-0.1798734]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 195,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9659157,-0.1801896],
+    [38.9657474,-0.1802501],
+    [38.9657179,-0.1803207],
+    [38.9659704,-0.1802299]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roof": "slope",
+   "roofHeight": 1.39,
+   "slopeToward": 106,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9656262,-0.1803435],
+    [38.9656078,-0.1802698],
+    [38.9656447,-0.180255],
+    [38.965569,-0.1799945],
+    [38.9656266,-0.17996],
+    [38.9657165,-0.1803152]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9658843,-0.1798053],
+    [38.9659062,-0.1797922],
+    [38.9659968,-0.1802275],
+    [38.9659716,-0.1802354]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9656266,-0.17996],
+    [38.9658843,-0.1798053],
+    [38.9658981,-0.1798734],
+    [38.9656401,-0.1800132]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9659704,-0.1802299],
+    [38.9659716,-0.1802354],
+    [38.965845,-0.180275]
+   ],
+   "base": 13,
+   "top": 14.4,
+   "roofColor": "#a8785a",
+   "wall": "#ddb37c",
+   "windows": "none"
+  }
+ ]
+}

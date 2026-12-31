@@ -3,7 +3,7 @@ import { batchOf, submit, undo, undoOf, type Answer, type Tools } from "@/lib/de
 import { github, graph } from "@/lib/github";
 import { appOf, fresh, keep, ownPage, sessionOf } from "@/lib/sign-in";
 
-// Submit on /dev/queue: writes somebody's decisions on GitHub in their own name. See lib/decide.ts.
+// Submit on /dev/approvals-queue: writes somebody's decisions on GitHub in their own name. See lib/decide.ts.
 // Only our own pages may ask, and only for somebody who is signed in and in "Who can merge". Each answer is one line of JSON, sent as soon as it is known.
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
@@ -49,8 +49,8 @@ export async function POST(request: Request) {
     start(to) {
       // An empty line sends the headers now, with the renewed cookie, so that the page's next request needn't wait for this one to end.
       to.enqueue(new TextEncoder().encode("\n"));
-      const tell = (a: Answer) => { try { to.enqueue(new TextEncoder().encode(`${JSON.stringify(a)}\n`)); } catch { /* Nobody reads it any more. */ } };
-      work = (back ? undo(back, tools).then(tell) : submit(batch!, tools, tell)).then(() => { try { to.close(); } catch { /* The same. */ } });
+      const tell = (a: Answer | { wrote: number }) => { try { to.enqueue(new TextEncoder().encode(`${JSON.stringify(a)}\n`)); } catch { /* Nobody reads it any more. */ } };
+      work = (back ? undo(back, tools).then(tell) : submit(batch!, tools, tell, (n) => tell({ wrote: n }))).then(() => { try { to.close(); } catch { /* The same. */ } });
     },
   });
   after(() => work);

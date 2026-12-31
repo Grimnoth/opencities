@@ -52,12 +52,20 @@ export const ContributePanel = ({ subject, places, onPick, still, tab, onTab, on
   </>;
 };
 export const UsePanel = ({ place }: { place: Listed }) => { const text = useText(); return <><Prompt title={text.t("use")} text={usePrompt(text, place)} /><Connect /></>; };
-/** One line for each app, so that people can add our MCP server to it. */
-const SERVER = `${SITE}/api/mcp`, Connect = () => {
+/** A button to our page in Claude's directory, and one line for each other app, so that people can add our MCP server to it. No logo of Claude: Anthropic has to approve that first. */
+const SERVER = `${SITE}/api/mcp`, LISTED = "https://claude.ai/directory/opencities-3d", Connect = () => {
   const { t } = useText();
   return (
     <section className="grid gap-4 border-t border-line pt-5">
       <div className="grid gap-2"><h2 className="text-3xl leading-none">{t("connect")}</h2><p className="text-lg">{t("connect.how")}</p></div>
+      <div className="grid gap-1.5">
+        <h3 className="font-semibold">Claude</h3>
+        <p>{t("connect.claude")}</p>
+        <a href={LISTED} target="_blank" rel="noopener noreferrer" className="flex min-h-14 items-center justify-center gap-2.5 rounded-lg bg-ink px-5 text-[19px] font-semibold tracking-tight text-page hover:opacity-85">
+          {t("connect.add")}
+          <svg className="shrink-0 rtl:-scale-x-100" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M7 17 17 7M8 7h9v9" /></svg>
+        </a>
+      </div>
       <CopyLine name="Claude Code" text={`claude mcp add --transport http opencities ${SERVER}`} />
       <CopyLine name="Codex" text={`codex mcp add opencities --url ${SERVER}`} />
       <CopyLine name={t("connect.other")} text={SERVER}>{t("connect.where")}</CopyLine>

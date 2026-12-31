@@ -29,6 +29,9 @@ export const treeSurveyIn = (center) => cityAt(center)?.survey;
 /** Whether mountains stand inside this city, so it needs finer ground and the country around it. */
 export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 
+/** The mountains behind a city whose own map has none, as `backdropFor` in `backdrop.mjs` takes them. */
+export const backdropIn = (center) => cityAt(center)?.backdrop;
+
 /** Whether this city's summits are raised to the heights on the map, as a park's are. */
 export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks);
 
@@ -115,7 +118,7 @@ export function measuredPaths(center, ways) {
   for (const [id, { name }] of Object.entries(lines ?? {})) if (name && !ways.some((w) => w.type === "way" && w.id === +id)) ways.push({ type: "way", id: +id, tags: { highway: "footway", bridge: "yes", name } });
   if (lines) for (const way of ways) if (lines[way.id] && way.type === "way") {
     way.geometry = lines[way.id].map(([lat, lon]) => ({ lat, lon }));
-    way.tags = { ...way.tags, across: lines[way.id].width ?? 3 };
+    way.tags = { ...way.tags, across: lines[way.id].width ?? 3, ...(lines[way.id].model && { surfaceKind: "model" }) };
     delete way.nodes;
   }
 }
@@ -125,11 +128,12 @@ export const pavesWalks = (center) => Boolean(cityAt(center)?.paved);
 
 /** Tells which ways are no streets for cars there, because `street.json` paves them. It only tells, and the ways stay in the map, so the houses on the two sides of such a street stay apart.
  * They also stay among the roads, marked with `asWalked`, so a bridge over one is worked out as before.
+ * `paved` may also be a list of map ids: walks that the map doesn't call paved with stones, but that would be asphalt inside a square it paves or through the arches of a model.
  * One that the roads raise as a bridge is still a street, also where only a contributed bridge says so. `known` are those bridges, and `p` is the map's projection. */
 export function pavedWalkIn(center, known = [], p) {
   if (!pavesWalks(center)) return () => false;
-  const bridged = overBridge(known, p);
-  return (way) => leavesStreets(way.tags) && !bridged(way);
+  const bridged = overBridge(known, p), { paved } = cityAt(center), inside = new Set(Array.isArray(paved) ? paved : []);
+  return (way) => (leavesStreets(way.tags) || inside.has(way.id)) && !bridged(way);
 }
 
 /** The same footbridges for `heightsAlong`, as if each were a model with a measured road. `low` is the map's zero above the sea. */
@@ -221,6 +225,8 @@ export const wholeGround = (center) => Boolean(cityAt(center)?.whole);
 export const needsCalm = (center) => Boolean(cityAt(center)?.calm);
 /** Whether a city's low ground is one even level, which is then drawn as sharply as a flat map. */
 export const isLevel = (center) => Boolean(cityAt(center)?.level);
+/** Whether a city stands in a lagoon, on islands with canals of their own. */
+export const inLagoon = (center) => Boolean(cityAt(center)?.lagoon);
 /** Whether streets for walking and cycling, and the bridges that carry them, are drawn. */
 export const drawsPaths = (center) => Boolean(cityAt(center)?.paths);
 /** Whether a coastal plain should stay flat so streets stay sharp instead of blurring across a wide terrain grid. */
@@ -332,3 +338,4 @@ async function cityRecords(buildings, center, box, country, say, drawn = [], gro
 
 /** Whether trees that stand in a lane move to the curb, for a city whose trees are the tops of crowns that a laser scan found. */
 export const curbsTreesIn = (center) => Boolean(cityAt(center)?.trees?.curb);
+

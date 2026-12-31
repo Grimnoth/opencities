@@ -1,0 +1,9 @@
+{
+ "id": "w89826767",
+ "name": "Catedral de Santiago",
+ "by": "gonzaloovi",
+ "facts": {
+  "height": { "value": 81, "source": "https://ru.historicas.unam.mx/handle/20.500.12525/574", "checked": "2026-12-28" }
+ },
+ "notes": "The height of the bell tower with its iron cross. INAH gives 77 m without the cross (https://inah.gob.mx/images/boletines/2025/309/Boletin%20309.pdf). A local newspaper says 71.25 m (https://vanguardia.com.mx/coahuila/saltillo/hace-125-anos-se-termino-de-construir-la-torre-mayor-de-la-catedral-de-saltillo-AN1870460). An openly licensed photo with a known lens (https://commons.wikimedia.org/?curid=64012721), scaled by the width of the front on OpenStreetMap, comes closer to 81 m."
+}

@@ -317,6 +317,9 @@ test("a thank-you says soon until the site has the merge", async () => {
   assert.equal(await posted("live", false, [{ name: "taken-back" }]), undefined);
   for (const words of [await posted("not yet"), await posted("unknown"), await posted("live", true)]) { assert.match(words, /is on its way to the map:[\s\S]*Soon anyone can[\s\S]*as soon as your change is live/); assert.doesNotMatch(words, /is live now|can now/); }
   assert.match(thanksOf({ user: "ann", number: "7", places: [], soon: true }), /on its way to the live site/);
+  const imported = (user) => thanksOf({ user, number: "7", places: [{ slug: "austin", name: "Austin", full: "Austin, Texas", added: false, landmarks: [], works: [{ name: "Frost Tower", building: "w12", maker: "Some-Studio" }] }] });
+  assert.equal(imported("ann"), "Thank you, @ann! You imported 1 building by Some-Studio, who is credited on the map and among our contributors.");
+  assert.match(imported("some-studio"), /certificate for this work/, "its own maker brought it");
 });
 const check = (name, status, conclusion = null) => ({ __typename: "CheckRun", name, status, conclusion }), status = (state, context = "Vercel") => ({ __typename: "StatusContext", context, state });
 const answer = (...nodes) => ({ data: { repository: { object: { statusCheckRollup: { contexts: { nodes } } } } } });

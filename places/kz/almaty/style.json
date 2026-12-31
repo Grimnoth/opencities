@@ -1,0 +1,10 @@
+{
+  "about": "Cream and ochre plaster, pale Soviet panels and some blue glass, with slate-gray and rust metal roofs under many trees.",
+  "walls": ["#ddd2b8", "#cfc6b4", "#e5dfd2", "#cbb088", "#b9b8b0", "#c79f7a", "#96a9b0"],
+  "roofs": ["#a09e98", "#868785", "#bdbab2"],
+  "ground": "#a39f8c",
+  "road": "#646669",
+  "green": "#5c7a47",
+  "tiles": ["#85503f", "#66757c", "#70747a", "#97624c"],
+  "glass": 0.3
+}

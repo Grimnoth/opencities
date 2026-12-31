@@ -145,7 +145,7 @@ export function mountWorld(el: HTMLElement, { base = "/world", camera: start, on
     const floor = (cells: number[], into: THREE.Object3D) => { const m = new THREE.Mesh(groundGeometry(up, span, cells, full ? 6 : 25), land); m.renderOrder = 5; into.add(m); };
     const skins = new Map<string, THREE.ShaderMaterial>();
     const skin = (style: string, painted: boolean) => {
-      const name = `${style} ${painted}`, l = tileLook(style), m = skins.get(name) ?? new THREE.ShaderMaterial({ defines: { ...defines, ...(painted && { PAINT: 1 }) }, vertexShader: buildingVertex, fragmentShader: buildingFragment, uniforms: { ...own, uTown: { value: l.photo ?? 1 }, uShow: tile3.shown, uFront: frontOf(l), uWalls: colors(l.walls), uRoofs: colors(roofTones(l.roofs)) }, side: THREE.DoubleSide });
+      const name = `${style} ${painted}`, l = tileLook(style), m = skins.get(name) ?? new THREE.ShaderMaterial({ defines: { ...defines, ...(painted && { PAINT: 1 }) }, vertexShader: buildingVertex, fragmentShader: buildingFragment, uniforms: { ...own, uTown: { value: l.photo ?? 1 }, uShow: tile3.shown, uFront: frontOf(l), uBrick: { value: l.brickTo ?? 40 }, uWalls: colors(l.walls), uRoofs: colors(roofTones(l.roofs)) }, side: THREE.DoubleSide });
       if (!skins.has(name)) { skins.set(name, m); materials.push(m); }
       return m;
     };

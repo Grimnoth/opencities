@@ -1,0 +1,13 @@
+{
+ "id": "w166874818",
+ "name": "Independence Monument",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 34,
+   "source": "https://welcome.kz/en/info-cities/shymkent/ordabasy-square",
+   "checked": "2026-12-25"
+  }
+ },
+ "notes": "The page gives 34 m with an 8 m figure on top. The shape is a plain column and figure in models/independence-monument.json."
+}

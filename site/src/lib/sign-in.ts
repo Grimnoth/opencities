@@ -46,10 +46,10 @@ export function sessionOf(request: Request, app: App | null, now = Date.now()): 
 }
 /** Whether one of our own pages asked. Every browser says so, and no page can change it. */
 export const ownPage = (request: Request) => request.headers.get("sec-fetch-site") === "same-origin";
-/** A page of ours to go back to, or the review queue. An address that starts with two slashes would lead to another site. */
+/** A page of ours to go back to, or the approvals queue. An address that starts with two slashes would lead to another site. */
 export function pageOf(to: string | null): string {
   const url = to?.startsWith("/") ? URL.parse(to, SITE) : null;
-  return url?.origin === SITE && !/^\/(?:\/|api\/)/.test(url.pathname) ? url.pathname : "/dev/queue";
+  return url?.origin === SITE && !/^\/(?:\/|api\/)/.test(url.pathname) ? url.pathname : "/dev/approvals-queue";
 }
 const go = (to: string, ...cookies: string[]) => { const headers = new Headers({ ...QUIET, Location: to, "Referrer-Policy": "no-referrer" }); for (const c of cookies) headers.append("Set-Cookie", c); return new Response(null, { status: 302, headers }); };
 const none = (status: number) => new Response(null, { status, headers: QUIET });

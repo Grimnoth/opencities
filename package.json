@@ -2,7 +2,11 @@
   "name": "opencities-repo",
   "private": true,
   "type": "module",
-  "workspaces": ["packages/*", "live", "site"],
+  "workspaces": [
+    "packages/*",
+    "live",
+    "site"
+  ],
   "scripts": {
     "new": "node packages/opencities/bin/opencities.mjs new",
     "measure": "node packages/opencities/bin/opencities.mjs measure",
@@ -12,6 +16,7 @@
     "road-facts": "node packages/opencities/bin/opencities.mjs road-facts",
     "one-way": "node packages/opencities/bin/opencities.mjs one-way",
     "trains": "node packages/opencities/bin/opencities.mjs trains",
+    "tracks": "node packages/opencities/bin/opencities.mjs tracks",
     "viaducts": "node packages/opencities/bin/opencities.mjs viaducts",
     "bridges": "node packages/opencities/bin/opencities.mjs bridges",
     "beaches": "node packages/opencities/bin/opencities.mjs beaches",
@@ -20,13 +25,16 @@
     "areas": "node packages/opencities/bin/opencities.mjs areas",
     "sights": "node packages/opencities/bin/opencities.mjs sights",
     "tree-shapes": "node packages/opencities/bin/opencities.mjs tree-shapes",
+    "famous-trees": "node packages/opencities/bin/opencities.mjs famous-trees",
     "languages": "node packages/opencities/bin/opencities.mjs languages",
     "street": "node packages/opencities/bin/opencities.mjs street",
     "postboxes": "node packages/opencities/bin/opencities.mjs postboxes",
     "fences": "node packages/opencities/bin/opencities.mjs fences",
     "lifts": "node packages/opencities/bin/opencities.mjs lifts",
     "gardens": "node packages/opencities/bin/opencities.mjs gardens",
+    "pools": "node packages/opencities/bin/opencities.mjs pools",
     "stairs": "node packages/opencities/bin/opencities.mjs stairs",
+    "footpaths": "node packages/opencities/bin/opencities.mjs footpaths",
     "piers": "node packages/opencities/bin/opencities.mjs piers",
     "furniture": "node packages/opencities/bin/opencities.mjs furniture",
     "signs": "node packages/opencities/bin/opencities.mjs signs",
@@ -48,6 +56,9 @@
     "dev": "npm run dev -w site",
     "live": "npm run dev -w opencities-live",
     "build": "npm run build -w site",
-    "test": "npm test -w opencities && npm test -w opencities-live && npm test -w site"
+    "test": "npm test -w opencities && npm test -w opencities-live && npm test -w site",
+    "solar": "node packages/opencities/bin/opencities.mjs solar",
+    "backdrop": "node packages/opencities/bin/opencities.mjs backdrop",
+    "woods": "node packages/opencities/bin/opencities.mjs woods"
   }
 }

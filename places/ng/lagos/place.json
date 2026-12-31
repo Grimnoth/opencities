@@ -137,11 +137,82 @@
     "facing": 20
   },
   "landmarks": [
-    {"names":{"zh":"國家藝術劇院","es":"Teatro nacional de Nigeria","fr":"National Arts Theatre","tr":"Ulusal Sanatlar Tiyatrosu"},"id":"w217574079","name":"National Arts Theatre","wikidata":"Q6970499"},
-    {"names":{"zh":"萊基-伊科伊鏈橋","fr":"Pont de liaison Lekki-Ikoyi"},"id":"w499678924","name":"Lekki-Ikoyi Link Bridge","wikidata":"Q17109144"},
-    {"names":{"es":"Iglesia Catedral de Cristo de Lagos","fr":"Cathédrale du Christ de Lagos","ru":"Соборная церковь Христа"},"id":"w669975482","name":"Cathedral Church of Christ","wikidata":"Q17003559"},
-    {"names":{"zh":"NECOM公寓大樓","es":"NECOM House","fr":"NECOM House","th":"ตึกไนเทล"},"id":"w482032592","name":"NECOM House","also":["w10561268"],"wikidata":"Q16733944"},
-    {"names":{"fr":"Tafawa Balewa Square","hi":"तफ़ावा बलेवा चौक"},"id":"w671991288","name":"Tafawa Balewa Square","also":["w104844649","w407949770","w671991271","w671991281"],"wikidata":"Q25042466","shape":[{"ends":[[6.447226,3.401302],[6.446054,3.402479]],"width":170,"low":0,"high":3}]}
+    {
+      "names": {
+        "zh": "國家藝術劇院",
+        "es": "Teatro nacional de Nigeria",
+        "fr": "National Arts Theatre",
+        "tr": "Ulusal Sanatlar Tiyatrosu"
+      },
+      "id": "w217574079",
+      "name": "National Arts Theatre",
+      "wikidata": "Q6970499"
+    },
+    {
+      "names": {
+        "zh": "萊基-伊科伊鏈橋",
+        "fr": "Pont de liaison Lekki-Ikoyi"
+      },
+      "id": "w499678924",
+      "name": "Lekki-Ikoyi Link Bridge",
+      "wikidata": "Q17109144"
+    },
+    {
+      "names": {
+        "es": "Iglesia Catedral de Cristo de Lagos",
+        "fr": "Cathédrale du Christ de Lagos",
+        "ru": "Соборная церковь Христа"
+      },
+      "id": "w669975482",
+      "name": "Cathedral Church of Christ",
+      "wikidata": "Q17003559"
+    },
+    {
+      "names": {
+        "zh": "NECOM公寓大樓",
+        "es": "NECOM House",
+        "fr": "NECOM House",
+        "th": "ตึกไนเทล"
+      },
+      "id": "w482032592",
+      "name": "NECOM House",
+      "also": [
+        "w10561268"
+      ],
+      "wikidata": "Q16733944"
+    },
+    {
+      "names": {
+        "fr": "Tafawa Balewa Square",
+        "hi": "तफ़ावा बलेवा चौक"
+      },
+      "id": "w671991288",
+      "name": "Tafawa Balewa Square",
+      "also": [
+        "w104844649",
+        "w407949770",
+        "w671991271",
+        "w671991281"
+      ],
+      "wikidata": "Q25042466",
+      "shape": [
+        {
+          "ends": [
+            [
+              6.447226,
+              3.401302
+            ],
+            [
+              6.446054,
+              3.402479
+            ]
+          ],
+          "width": 170,
+          "low": 0,
+          "high": 3
+        }
+      ]
+    }
   ],
   "unfinished": [
     {
@@ -253,6 +324,12 @@
       "license": "Copernicus Sentinel data terms (free, full and open)",
       "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
       "used": "Aerial photos"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     },
     {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",

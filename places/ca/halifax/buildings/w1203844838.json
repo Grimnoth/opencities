@@ -1,0 +1,133 @@
+{
+  "id": "w1203844838",
+  "name": "Parkland at the Common",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 78,
+      "source": "https://cdn.halifax.ca/media/67191",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1203844838",
+    "https://cdn.halifax.ca/media/67191"
+  ],
+  "notes": "Newer than the laser scan. The City's report gives 25 storeys, at most 78 m, and a tower of 39.6 by 17.7 to 22.6 m in the southeast corner of the site. It stands on a base of four to seven storeys, drawn here with five, 17.5 m, an estimate. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.647542,
+          -63.591645
+        ],
+        [
+          44.647166,
+          -63.591444
+        ],
+        [
+          44.647295,
+          -63.590969
+        ],
+        [
+          44.647301,
+          -63.590973
+        ],
+        [
+          44.64731,
+          -63.590941
+        ],
+        [
+          44.647353,
+          -63.590898
+        ],
+        [
+          44.647372,
+          -63.590908
+        ],
+        [
+          44.647411,
+          -63.590765
+        ],
+        [
+          44.647574,
+          -63.590852
+        ],
+        [
+          44.647566,
+          -63.590877
+        ],
+        [
+          44.647591,
+          -63.590891
+        ],
+        [
+          44.64758,
+          -63.590933
+        ],
+        [
+          44.647613,
+          -63.590952
+        ],
+        [
+          44.647624,
+          -63.590909
+        ],
+        [
+          44.647622,
+          -63.590908
+        ],
+        [
+          44.647624,
+          -63.590901
+        ],
+        [
+          44.647626,
+          -63.590902
+        ],
+        [
+          44.647634,
+          -63.590872
+        ],
+        [
+          44.647636,
+          -63.590874
+        ],
+        [
+          44.647542,
+          -63.591236
+        ],
+        [
+          44.647638,
+          -63.591287
+        ]
+      ],
+      "top": 17.5,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.647267,
+          -63.591233
+        ],
+        [
+          44.647388,
+          -63.590763
+        ],
+        [
+          44.647565,
+          -63.590854
+        ],
+        [
+          44.647443,
+          -63.591323
+        ]
+      ],
+      "top": 78,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

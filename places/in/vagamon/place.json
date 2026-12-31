@@ -292,6 +292,12 @@
       "used": "Aerial photos"
     },
     {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
+    },
+    {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
       "license": "CC BY 4.0, also offered under ODbL-1.0",
       "url": "https://sites.research.google/gr/open-buildings/temporal/",

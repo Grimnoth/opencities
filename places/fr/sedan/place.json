@@ -1,0 +1,175 @@
+{
+  "id": "fr/sedan",
+  "name": "Sedan",
+  "region": "Grand Est",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "色当",
+      "region": "大东部大区"
+    },
+    "es": {
+      "name": "Sedan",
+      "region": "Gran Este"
+    },
+    "fr": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "ja": {
+      "name": "スダン",
+      "region": "グラン・テスト"
+    },
+    "de": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "pt": {
+      "name": "Sedan",
+      "region": "Grande Leste"
+    },
+    "it": {
+      "name": "Sedan",
+      "region": "Grande Est"
+    },
+    "ko": {
+      "name": "스당",
+      "region": "Grand Est"
+    },
+    "hi": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "pl": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "ru": {
+      "name": "Седан",
+      "region": "Гранд-Эст"
+    },
+    "he": {
+      "name": "סדאן",
+      "region": "Grand Est"
+    },
+    "fi": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "ar": {
+      "name": "Sedan",
+      "region": "الشرق العظيم"
+    },
+    "id": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "tr": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "vi": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "ne": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    },
+    "th": {
+      "name": "Sedan",
+      "region": "Grand Est"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.7005,
+    4.942
+  ],
+  "reach": 2500,
+  "population": 16608,
+  "populationSource": "https://www.openstreetmap.org/relation/153920",
+  "qualifies": "Sedan has about 16,608 people.",
+  "osm": "relation/153920",
+  "wikidata": "Q184371",
+  "style": "sedan",
+  "maintainers": [
+    "HackTechDev"
+  ],
+  "photos": [
+    500,
+    1150,
+    2625
+  ],
+  "counts": {
+    "mapped": 11038,
+    "drawn": 11038,
+    "recorded": 10420,
+    "floors": 0,
+    "guessed": 618,
+    "sections": 7483,
+    "bridges": 89,
+    "trees": 60286,
+    "mappedTrees": 286,
+    "canopy": 63331
+  },
+  "relief": 125,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      49.7017,
+      4.9489
+    ],
+    "facing": 38,
+    "distance": 330,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      49.70095,
+      4.94835
+    ],
+    "facing": 40,
+    "rise": 0.12
+  },
+  "landmarks": [
+    {"id":"w91317950","name":"Château fort de Sedan","wikidata":"Q1013993","names":{"zh":"色当城堡","es":"Castillo de Sedan","fr":"Château de Sedan","ja":"スダン城","de":"Burg Sedan","it":"Castello di Sedan","ru":"Седанский замок","ar":"شاتو سيدان","tr":"Sedan Kalesi"}},
+    {"id":"w91308071","name":"Église Saint-Charles-Borromée","names":{"zh":"色当圣夏尔博罗梅教堂","es":"Iglesia de San Carlos Borromeo","fr":"Église Saint-Charles-Borromée de Sedan","de":"St-Charles-Borromée","tr":"Saint-Charles-Borromée de Sedan Kilisesi"}},
+    {"id":"w91320005","name":"Le Dijonval","wikidata":"Q3287068","names":{"zh":"勒迪容瓦勒皇家被褥手工厂","fr":"Manufacture royale de draps Le Dijonval"}},
+    {"id":"w91316938","name":"Hôtel de Ville"},
+    {"id":"w531733184","name":"Gare de Sedan","wikidata":"Q2275121","names":{"zh":"色当站","fr":"Gare de Sedan","it":"Stazione di Sedan","hi":"गार द सेदान","pl":"Gare de Sedan"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Shapes of roofs, and the landmarks"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

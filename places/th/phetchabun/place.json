@@ -68,11 +68,40 @@
     "rise": 0.1
   },
   "landmarks": [
-    {"id":"w1340993941","name":"Phra Phuttha Maha Thammaracha"},
-    {"id":"n2322827369","name":"Phetchabun City Pillar Shrine","wikidata":"Q102185169","names":{}},
-    {"id":"w1456688283","name":"Wat Mahathat","wikidata":"Q60658802","names":{"zh":"瑪哈泰寺","th":"วัดมหาธาตุ"}},
-    {"id":"w570565038","name":"Wat Tung Sadiang"},
-    {"id":"w1464335062","name":"Phetchabun Rajabhat University","wikidata":"Q2128658","names":{"zh":"碧差汶皇家大学","de":"Rajabhat-Universität Phetchabun","hi":"फेतचाबुन राजभट विश्वविद्यालय","th":"มหาวิทยาลัยราชภัฏเพชรบูรณ์"}}
+    {
+      "id": "w1340993941",
+      "name": "Phra Phuttha Maha Thammaracha"
+    },
+    {
+      "id": "n2322827369",
+      "name": "Phetchabun City Pillar Shrine",
+      "wikidata": "Q102185169",
+      "names": {}
+    },
+    {
+      "id": "w1456688283",
+      "name": "Wat Mahathat",
+      "wikidata": "Q60658802",
+      "names": {
+        "zh": "瑪哈泰寺",
+        "th": "วัดมหาธาตุ"
+      }
+    },
+    {
+      "id": "w570565038",
+      "name": "Wat Tung Sadiang"
+    },
+    {
+      "id": "w1464335062",
+      "name": "Phetchabun Rajabhat University",
+      "wikidata": "Q2128658",
+      "names": {
+        "zh": "碧差汶皇家大学",
+        "de": "Rajabhat-Universität Phetchabun",
+        "hi": "फेतचाबुन राजभट विश्वविद्यालय",
+        "th": "มหาวิทยาลัยราชภัฏเพชรบูรณ์"
+      }
+    }
   ],
   "sources": [
     {
@@ -110,6 +139,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/copyright",
       "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     },
     {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",

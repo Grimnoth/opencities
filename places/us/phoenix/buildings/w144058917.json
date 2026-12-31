@@ -1,0 +1,83 @@
+{
+ "id": "w144058917",
+ "name": "Regency House",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/144058917"
+ ],
+ "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan AZ_MaricopaPinal_1_2020, whose highest point here, masts and equipment included, is 66.0 m above the ground around it. Windows and colors are typical, not counted.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4739095,
+     -112.0734264
+    ],
+    [
+     33.4739095,
+     -112.0728127
+    ],
+    [
+     33.4736939,
+     -112.0728127
+    ],
+    [
+     33.4736939,
+     -112.0734264
+    ]
+   ],
+   "top": 61.0
+  },
+  {
+   "outline": [
+    [
+     33.4738466,
+     -112.0730604
+    ],
+    [
+     33.4738196,
+     -112.0728989
+    ],
+    [
+     33.4737747,
+     -112.0728989
+    ],
+    [
+     33.4737747,
+     -112.0729419
+    ],
+    [
+     33.4737567,
+     -112.0729419
+    ],
+    [
+     33.4737567,
+     -112.0732865
+    ],
+    [
+     33.4737747,
+     -112.0732972
+    ],
+    [
+     33.4737747,
+     -112.0733295
+    ],
+    [
+     33.4738196,
+     -112.0733295
+    ],
+    [
+     33.4738196,
+     -112.0732865
+    ],
+    [
+     33.4738376,
+     -112.0732865
+    ]
+   ],
+   "base": 61.0,
+   "top": 65.7
+  }
+ ]
+}

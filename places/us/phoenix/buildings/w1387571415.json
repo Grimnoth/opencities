@@ -1,0 +1,65 @@
+{
+ "id": "w1387571415",
+ "name": "Sol Modern",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Phoenix",
+  "https://bklarchitecture.com/projects/sol-modern-phoenix/",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1387571415"
+ ],
+ "notes": "The height, 101 m, is from Wikipedia's list, which gives no source for it. The architect's page puts one amenity deck on the 8th floor and one on the 28th. The public aerial photo of 2023 shows the building site, highest along the east side, so the tower is drawn there. Its place, its width and the height of the base are estimated. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4546216,
+     -112.0736455
+    ],
+    [
+     33.454623,
+     -112.073199
+    ],
+    [
+     33.4546245,
+     -112.0727395
+    ],
+    [
+     33.4554002,
+     -112.0727431
+    ],
+    [
+     33.4553987,
+     -112.073203
+    ],
+    [
+     33.4553972,
+     -112.0736491
+    ]
+   ],
+   "top": 27
+  },
+  {
+   "outline": [
+    [
+     33.4546216,
+     -112.073041
+    ],
+    [
+     33.4546216,
+     -112.0727395
+    ],
+    [
+     33.4554002,
+     -112.0727395
+    ],
+    [
+     33.4554002,
+     -112.073041
+    ]
+   ],
+   "base": 27,
+   "top": 101
+  }
+ ]
+}

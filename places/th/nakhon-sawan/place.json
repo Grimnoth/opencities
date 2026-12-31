@@ -44,7 +44,7 @@
   "qualifies": "Nakhon Sawan has about 82,305 people.",
   "osm": "relation/19985406",
   "wikidata": "Q1012434",
-  "style": "chiang-mai",
+  "style": "central-thailand",
   "maintainers": [
     "MrBigleg"
   ],
@@ -84,11 +84,36 @@
     "rise": 0.12
   },
   "landmarks": [
-    {"id":"w1477779826","name":"Wat Khiri Wong","wikidata":"Q56479335","names":{"de":"Wat Khiri Wong","th":"วัดคีรีวงศ์"}},
-    {"id":"n3549062434","name":"Wat Woranat Banphot","wikidata":"Q13020819","names":{"de":"Wat Woranat Banphot","th":"วัดวรนาถบรรพต"}},
-    {"id":"n11212239866","name":"Phasan"},
-    {"id":"w1477368477","name":"Chao Pho Thepharak Shrine"},
-    {"id":"n4935897321","name":"Sawan Park"}
+    {
+      "id": "w1477779826",
+      "name": "Wat Khiri Wong",
+      "wikidata": "Q56479335",
+      "names": {
+        "de": "Wat Khiri Wong",
+        "th": "วัดคีรีวงศ์"
+      }
+    },
+    {
+      "id": "n3549062434",
+      "name": "Wat Woranat Banphot",
+      "wikidata": "Q13020819",
+      "names": {
+        "de": "Wat Woranat Banphot",
+        "th": "วัดวรนาถบรรพต"
+      }
+    },
+    {
+      "id": "n11212239866",
+      "name": "Phasan"
+    },
+    {
+      "id": "w1477368477",
+      "name": "Chao Pho Thepharak Shrine"
+    },
+    {
+      "id": "n4935897321",
+      "name": "Sawan Park"
+    }
   ],
   "sources": [
     {
@@ -108,6 +133,12 @@
       "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     },
     {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",

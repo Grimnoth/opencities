@@ -1,0 +1,11 @@
+{
+  "about": "Painted boards in white, cream, yellow, sage, blue and pink, with some soft red brick and stucco, under gray and brown shingles, on damp green ground. Typical and not measured.",
+  "walls": ["#e8e2d3", "#ddd3b6", "#b9c6b2", "#a2705b", "#b4c4cb", "#d3bcae"],
+  "roofs": ["#99978c", "#b1aea2", "#c9c5b8"],
+  "ground": "#a19d8a",
+  "road": "#66666a",
+  "green": "#5c7d46",
+  "tiles": ["#656762", "#7c7c74", "#8f8d83", "#6f635b"],
+  "wild": "#5f7848",
+  "glass": 0.6
+}

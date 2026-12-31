@@ -45,7 +45,7 @@
   "qualifies": "Phitsanulok has about 66,106 people.",
   "osm": "relation/20321957",
   "wikidata": "Q867579",
-  "style": "chiang-mai",
+  "style": "central-thailand",
   "maintainers": [
     "MrBigleg"
   ],
@@ -83,13 +83,61 @@
     ],
     "facing": 270
   },
-  "private": ["w252703654"],
+  "private": [
+    "w252703654"
+  ],
   "landmarks": [
-    {"id":"w390676925","name":"Wat Phra Si Rattana Mahathat","wikidata":"Q1481294","names":{"zh":"帕西雷达纳玛哈泰寺","es":"Wat Phra Sri Rattana Mahathat","fr":"Wat Phra Si Rattana Mahathat","ja":"ワット・プラシーラッタナーマハータート","de":"Wat Phra Si Rattana Mahathat","pl":"Wat Phra Si Rattana Mahathat","id":"Wat Phra Si Rattana Mahathat","th":"วัดพระศรีรัตนมหาธาตุ"}},
-    {"id":"w438328123","name":"Wat Ratchaburana","wikidata":"Q1364089","names":{"de":"Wat Ratchaburana","th":"วัดราชบูรณะ"}},
-    {"id":"w474202408","name":"King Naresuan Shrine","also":["w254010790"]},
-    {"id":"w1420166845","name":"Wat Chedi Yot Thong","wikidata":"Q2552275","names":{"zh":"契迪尤通寺","de":"Wat Chedi Yot Thong","th":"วัดเจดีย์ยอดทอง"}},
-    {"id":"w1257258421","name":"Wat Aranyik","wikidata":"Q2552257","names":{"fr":"Wat Aranyik","de":"Wat Aranyik","th":"วัดอรัญญิก"}}
+    {
+      "id": "w390676925",
+      "name": "Wat Phra Si Rattana Mahathat",
+      "wikidata": "Q1481294",
+      "names": {
+        "zh": "帕西雷达纳玛哈泰寺",
+        "es": "Wat Phra Sri Rattana Mahathat",
+        "fr": "Wat Phra Si Rattana Mahathat",
+        "ja": "ワット・プラシーラッタナーマハータート",
+        "de": "Wat Phra Si Rattana Mahathat",
+        "pl": "Wat Phra Si Rattana Mahathat",
+        "id": "Wat Phra Si Rattana Mahathat",
+        "th": "วัดพระศรีรัตนมหาธาตุ"
+      }
+    },
+    {
+      "id": "w438328123",
+      "name": "Wat Ratchaburana",
+      "wikidata": "Q1364089",
+      "names": {
+        "de": "Wat Ratchaburana",
+        "th": "วัดราชบูรณะ"
+      }
+    },
+    {
+      "id": "w474202408",
+      "name": "King Naresuan Shrine",
+      "also": [
+        "w254010790"
+      ]
+    },
+    {
+      "id": "w1420166845",
+      "name": "Wat Chedi Yot Thong",
+      "wikidata": "Q2552275",
+      "names": {
+        "zh": "契迪尤通寺",
+        "de": "Wat Chedi Yot Thong",
+        "th": "วัดเจดีย์ยอดทอง"
+      }
+    },
+    {
+      "id": "w1257258421",
+      "name": "Wat Aranyik",
+      "wikidata": "Q2552257",
+      "names": {
+        "fr": "Wat Aranyik",
+        "de": "Wat Aranyik",
+        "th": "วัดอรัญญิก"
+      }
+    }
   ],
   "sources": [
     {
@@ -127,6 +175,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/copyright",
       "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     },
     {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",

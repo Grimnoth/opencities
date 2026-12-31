@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
-import { closest, destinations, entry, find, nearPlaces, shopList, shopRows, slips } from "../src/lib/find.ts";
+import { closest, entry, find, metersTo, nearPlaces, shopList, shopRows, slips } from "../src/lib/find.ts";
+import { distance, inMiles } from "../src/lib/language.ts";
+import { grouped, titled } from "../src/lib/results.ts";
+import { onSigns } from "../../packages/opencities/src/engine/named-streets.ts";
 
 const root = new URL("../../places/", import.meta.url), names = (dir) => readdirSync(dir).filter((f) => !f.startsWith("."));
 const places = names(root).flatMap((c) => names(new URL(`${c}/`, root)).map((p) => new URL(`${c}/${p}/`, root))).filter((d) => existsSync(new URL("place.json", d))).map((d) => JSON.parse(readFileSync(new URL("place.json", d), "utf8")));
@@ -29,14 +32,35 @@ test("places are found with a mistake, by their own names only", () => {
   for (const [q, id] of [["bostn", "us/boston"], ["Chigaco", "us/chicago"], ["Reykjavk", "is/reykjavik"], ["san fransisco", "us/san-francisco"], ["newyork", "us/new-york"]]) if (places.some((p) => p.id === id)) assert.equal(ids(q)[0], id, q);
   assert.deepEqual(ids("germny"), []);
 });
-test("a destination that fits comes alone, and a landmark or shop leaves room for its list", () => {
-  const listed = [["fr/paris", "Paris", "France"], ["us/brookline", "Brookline", "United States"]].map(([id, name, country]) => ({ id, name, country, region: null, kind: "city" }));
-  const look = (q) => { const { cards, exact } = destinations(listed, q); return [cards.map((p) => p.name), exact]; };
-  for (const q of ["Paris", "par", "France"]) assert.deepEqual(look(q), [["Paris"], true], q);
-  // Only a guess, so what fits as typed, such as Brooklyn Bridge, is still listed.
-  assert.deepEqual(look("Brooklyn"), [["Brookline"], false]);
-  for (const q of ["coffee", "Eiffel Tower", "Atlantis"]) assert.deepEqual(look(q), [[], false], q);
-  assert.equal(look("")[1], true);
+test("the city on the screen comes first, unless a name elsewhere is typed in full", () => {
+  const rows = (...names) => names.map((name) => ({ name })), add = rows("add"), order = (local, others, extra, q) => grouped({ title: "here", rows: rows(...local) }, { title: "others", rows: rows(...others) }, extra, q).map((g) => [g.title, ...g.rows.map((r) => r.name)]);
+  assert.deepEqual(order(["Valencia Street", "The Valencia Room"], [], add, "valencia"), [["here", "Valencia Street", "The Valencia Room"], ["others", "add"]]);
+  assert.deepEqual(order(["Paris Baguette"], ["Paris"], [], "paris"), [["others", "Paris"], ["here", "Paris Baguette"]]);
+  assert.deepEqual(order(["Paris Baguette"], ["Paris"], [], "par"), [["here", "Paris Baguette"], ["others", "Paris"]]);
+  // The same name here wins, and a long list here leaves the rest in sight.
+  assert.deepEqual(order(["Lincoln"], ["Lincoln"], [], "lincoln")[0][0], "here");
+  assert.equal(order(Array.from({ length: 12 }, (_, i) => `Cafe ${i}`), ["Cafe City"], [], "cafe")[0].length, 9);
+  // A city beats a shop with its name, but not a landmark.
+  const first = (here, there) => grouped({ title: "here", rows: [{ name: "Barcelona", look: here }] }, { title: "others", rows: [{ name: "Barcelona", look: there }] }, [], "barcelona")[0].title;
+  assert.equal(first("shop", "city"), "others"); assert.equal(first("landmark", "city"), "here"); assert.equal(first("city", "landmark"), "here"); assert.equal(first("shop", "landmark"), "here");
+  // Shops come last, and a long list keeps some of them.
+  const mixed = grouped({ rows: [["landmark", 1], ["street", 3], ["building", 4], ["shop", 4]].flatMap(([look, n]) => Array.from({ length: n }, (_, i) => ({ name: `Union ${look} ${i}`, look }))) }, { rows: [{ name: "Union City", look: "city" }] }, [], "union")[0].rows;
+  assert.deepEqual([mixed.length, mixed.filter((r) => r.look === "shop").length, mixed[0].look], [8, 2, "landmark"]);
+  assert.deepEqual(order([], [], add, "atlantis"), [["others", "add"]]);
+  assert.equal(titled("new york"), "New York");
+});
+test("of shops that fit equally well the closest comes first", () => {
+  const at = [37.79, -122.4], list = [["Blue Bottle", [37.7, -122.4]], ["Blue Bird", [37.791, -122.4]], ["Old Blue", [37.79, -122.4]]].map(([name, spot]) => entry({ name, spot }, [name])), names = find(list, "blue", true, (s) => metersTo(s.spot, at)).found.map((s) => s.name);
+  assert.deepEqual(names, ["Blue Bird", "Blue Bottle", "Old Blue"]);
+});
+test("distances are in miles only where roads are, and only in English", () => {
+  assert.equal(distance(3218.7, "en", inMiles("us/boston", "en")), "2 mi"); assert.equal(distance(61, "en", true), "200 ft");
+  assert.equal(distance(3218.7, "de", inMiles("us/boston", "de")), "3,2 km"); assert.equal(distance(344, "en", inMiles("fr/paris", "en")), "340 m");
+});
+test("streets come from the street signs where nothing else names them", () => {
+  const streets = onSigns({ names: [["Valencia Street"], ["16th Street"], ["동소문로", "Dongsomun-ro"]], corners: [[37.7649, -122.4216, 0, 0, 1, 90], [37.7633, -122.4215, 0, 0, 2, 90], [1, 2, 0, 0, 0, 0]] });
+  assert.deepEqual(streets.map((s) => [s.name, s.spots.length]), [["Valencia Street", 3], ["16th Street", 1], ["동소문로", 1]]);
+  assert.equal(streets[2].also, "Dongsomun-ro");
 });
 test("scripts without spaces fit in the middle of a name", () => {
   const list = [entry("tower", ["東京タワー"])];
@@ -47,10 +71,10 @@ test("counts mistakes in the beginning of a word", () => {
   assert.equal(slips("starbcuks", "starbucks", 2), 1);
   assert.equal(slips("harrods", "harrisons", 1), null);
 });
-test("shops keep their names, kinds and spots in the small file", () => {
-  const shops = [{ name: "B", kind: "cafe", at: [40.77403, -73.95976] }, { name: "A", kind: "bar", at: [40.7, -74] }, { name: "B", kind: "cafe", at: [40.75125, -73.97321] }];
+test("shops keep their names, kinds, spots and addresses in the small file", () => {
+  const shops = [{ name: "B", kind: "cafe", at: [40.77403, -73.95976] }, { name: "A", kind: "bar", at: [40.7, -74], address: "1 Main Street" }, { name: "B", kind: "cafe", at: [40.75125, -73.97321] }];
   const rows = shopRows(JSON.parse(JSON.stringify(shopList(shops))));
-  assert.deepEqual(rows, [{ name: "A", kind: "bar", spots: [[40.7, -74]] }, { name: "B", kind: "cafe", spots: [[40.77403, -73.95976], [40.75125, -73.97321]] }]);
+  assert.deepEqual(rows, [{ name: "A", kind: "bar", spots: [[40.7, -74]], addresses: ["1 Main Street"] }, { name: "B", kind: "cafe", spots: [[40.77403, -73.95976], [40.75125, -73.97321]], addresses: [] }]);
   assert.deepEqual(closest(rows[1].spots, [40.7512, -73.973]), [40.75125, -73.97321]);
 });
 test("a large city's shops are searched within a few frames", () => {

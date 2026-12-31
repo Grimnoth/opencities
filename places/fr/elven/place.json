@@ -169,6 +169,12 @@
       "license": "Licence Ouverte 2.0",
       "url": "https://cartes.gouv.fr/rechercher-une-donnee/dataset/IGNF_MNS-CORREL",
       "used": "Heights and shapes of the Tours d'Elven, the church, the Château de Kerfily, the chapels and Le Rouic"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ]
 }

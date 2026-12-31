@@ -36,7 +36,7 @@
   "qualifies": "Chanthaburi has about 27,602 people.",
   "osm": "node/369493469",
   "wikidata": "Q1015899",
-  "style": "chiang-mai",
+  "style": "southern-thailand",
   "maintainers": [
     "MrBigleg"
   ],
@@ -77,11 +77,32 @@
     "rise": -0.18
   },
   "landmarks": [
-    {"id":"w303429077","name":"Cathedral of the Immaculate Conception","names":{"es":"Catedral de la Inmaculada Concepción","id":"Katedral Chanthaburi","vi":"Nhà thờ chính tòa Đức Mẹ Vô nhiễm Nguyên tội, Chanthaburi","th":"อาสนวิหารพระนางมารีอาปฏิสนธินิรมล"}},
-    {"id":"n1674619997","name":"King Taksin Monument"},
-    {"id":"w554612054","name":"King Taksin the Great Shrine"},
-    {"id":"w1565160730","name":"Wat Phlap"},
-    {"id":"n1674589528","name":"Wat Khao Phloi Waen"}
+    {
+      "id": "w303429077",
+      "name": "Cathedral of the Immaculate Conception",
+      "names": {
+        "es": "Catedral de la Inmaculada Concepción",
+        "id": "Katedral Chanthaburi",
+        "vi": "Nhà thờ chính tòa Đức Mẹ Vô nhiễm Nguyên tội, Chanthaburi",
+        "th": "อาสนวิหารพระนางมารีอาปฏิสนธินิรมล"
+      }
+    },
+    {
+      "id": "n1674619997",
+      "name": "King Taksin Monument"
+    },
+    {
+      "id": "w554612054",
+      "name": "King Taksin the Great Shrine"
+    },
+    {
+      "id": "w1565160730",
+      "name": "Wat Phlap"
+    },
+    {
+      "id": "n1674589528",
+      "name": "Wat Khao Phloi Waen"
+    }
   ],
   "sources": [
     {
@@ -103,11 +124,20 @@
       "used": "Houses that OpenStreetMap doesn't have"
     },
     {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
+    },
+    {
       "name": "Google Research, Open Buildings 2.5D Temporal (2023)",
       "license": "CC BY 4.0, also offered under ODbL-1.0",
       "url": "https://sites.research.google/gr/open-buildings/temporal/",
       "used": "Heights that nobody recorded"
     }
   ],
-  "private": ["w554787053", "w554787071"]
+  "private": [
+    "w554787053",
+    "w554787071"
+  ]
 }

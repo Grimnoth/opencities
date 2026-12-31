@@ -1,9 +1,9 @@
 import * as THREE from "three";
-import { MEADOW, TALL, unpack } from "../garden-kinds.mjs";
+import { golden, MEADOW, TALL, unpack, wildColor } from "../garden-kinds.mjs";
 import type { World } from "./collide.ts";
 import { type GardenFile, lit, type Room, roomOf } from "./garden.ts";
 import type { Roads } from "./roads.ts";
-import { photo } from "../shaders.ts";
+import { photo, strawy } from "../shaders.ts";
 
 type Spot = [x: number, z: number];
 /** Tall grass in one outline. `high` is its usual height in meters. */
@@ -74,8 +74,6 @@ function waves(x: number, z: number, wide: number, salt: number) {
 /** The most tufts that are ever drawn at once. */
 export const roomFor = (size: Size) => { let n = 0; const pad = Math.ceil((size.reach + AGAIN) * size.density); for (let j = -pad; j < pad; j++) for (let k = -pad; k < pad; k++) if (share(Math.max(0, Math.hypot(k, j) / size.density - AGAIN - 0.5), size) > turn(k, j)) n++; return Math.ceil(n * 1.03); };
 
-/** How golden wild grass is, from 0 to 1, by the rain of an average year in millimeters. */
-export const golden = (rain = 600) => { const t = Math.min(1, Math.max(0, (rain - 400) / 800)); return 1 - t * t * (3 - 2 * t); };
 /** How the shader knows wild grass. A meadow is 0 there, and a prairie 255. */
 const WILD = 128;
 
@@ -119,11 +117,12 @@ export function* choosing(meadows: Meadow[], x: number, z: number, size: Size, o
 /** A tuft stands on two crossed cards, and the fragment shader cuts each into stems with a head of seeds on top. A flat one below them is the dry grass between the stems. */
 const vertex = /* glsl */ `
   attribute vec4 aRoot; attribute vec4 aLook; attribute vec4 aSlope;
-  uniform vec3 uFeet, uTrail; uniform float uTime, uClose, uReach, uWide, uSnow; uniform vec3 uGround, uMeadow;
+  uniform vec3 uFeet, uTrail; uniform float uTime, uClose, uReach, uWide, uSnow; uniform vec3 uGround, uMeadow, uWildColor;
   #ifndef PHOTO
   uniform float uPhoto;
   #endif
   ${photo}
+  ${strawy}
   varying vec3 vBeyond; varying vec4 vStem; varying vec3 vOut; varying float vTone, vPrairie, vWild, vOpen, vDist, vFull, vRatio;
   void main() {
     float wild = step(0.25, aLook.w) * step(aLook.w, 0.75), prairie = aLook.w * (1.0 - wild);
@@ -155,9 +154,10 @@ const vertex = /* glsl */ `
     vOut = normalize(vec3(bend.x * 0.5, 1.0, bend.y * 0.5)); vOpen = mix(0.24 + 0.76 * smoothstep(0.0, 0.85, t), 0.62 + 0.3 * t, smoothstep(0.5, 1.0, ratio));
     if (flat2) { vOpen = mix(0.42, 0.78, smoothstep(0.2, 0.9, ratio)); vOut = vec3(0.0, 1.0, 0.0); }
     // The ground beyond the last tufts, as the map shows it there.
-    vec3 ground = uMeadow;
+    vec3 ground = mix(uMeadow, uWildColor, wild);
     #ifdef PHOTO
-    ground = mix(ground, fromAbove(aRoot.xz), uPhoto);
+    vec3 real = fromAbove(aRoot.xz);
+    ground = mix(ground, mix(real, strawy(uWildColor, real), wild), uPhoto);
     #endif
     vBeyond = mix(ground, vec3(0.90, 0.92, 0.95), uSnow * 0.9) * uGround;
     gl_Position = projectionMatrix * mv;
@@ -237,7 +237,7 @@ export function meadowOf(scene: THREE.Scene, roads: Roads, world: World, { defin
   const material = new THREE.ShaderMaterial({ defines: { ...(defines.PHOTO && { PHOTO: 1 }), ...(defines.STREAMED_SCENERY && { STREAMED_SCENERY: 1 }) }, vertexShader: vertex, fragmentShader: fragment, side: THREE.DoubleSide,
     // Soft edges without sorting, as for the grass on a lawn.
     alphaToCoverage: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.ZeroFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
-    uniforms: { ...uniforms, uGold: { value: golden(file.rain) }, uFeet, uTrail, uTime, uClose: { value: size.close }, uReach: { value: size.reach }, uWide: { value: 1.55 / size.density }, uMeadow: { value: new THREE.Color().setStyle(MEADOW, THREE.LinearSRGBColorSpace) } } });
+    uniforms: { ...uniforms, uGold: { value: golden(file.rain) }, uFeet, uTrail, uTime, uClose: { value: size.close }, uReach: { value: size.reach }, uWide: { value: 1.55 / size.density }, uWildColor: { value: new THREE.Color().setStyle(wildColor(file.rain), THREE.LinearSRGBColorSpace) }, uMeadow: { value: new THREE.Color().setStyle(MEADOW, THREE.LinearSRGBColorSpace) } } });
   const points: number[] = [], faces: number[] = [];
   for (let i = 0; i < size.cards; i++) for (const t of [0, 1, 2]) {
     const n = points.length / 3;
@@ -285,6 +285,19 @@ export function meadowOf(scene: THREE.Scene, roads: Roads, world: World, { defin
       if (!step.done) return;
       steps = null;
       pages[shown].mesh.visible = false; shown = 1 - shown; pages[shown].show();
+    },
+    /** How high the grass stands over a spot, in meters. */
+    tall(x: number, z: number) { const m = meadows.find((m) => within(m, x, z)); return m ? m.high * Math.min(1, 0.45 + 0.55 * fromEdge(m, x, z)) : 0; },
+    /** The top of the nearest tuft that is drawn, no more than `far` meters away, for a small bird to sit on. */
+    stem(x: number, z: number, far: number) {
+      const out = pages?.[shown].mesh.visible ? pages[shown].out : null;
+      let best = -1, least = far * far;
+      // Only tufts that stay when someone walks away.
+      if (out) for (let i = 0; i < out.count * 4; i += 4) { const d = (out.root[i] - x) ** 2 + (out.root[i + 2] - z) ** 2; if (d < least && out.root[i + 3] > 0.3 && out.look[i + 2] < 40) { least = d; best = i; } }
+      if (!out || best < 0) return null;
+      // The wind bends it over.
+      const [px, y, pz, high] = out.root.subarray(best, best + 4), up = high * 0.9 * (1 - 0.55 * uniforms.uSnow.value);
+      return { x: px + up * 0.13, y: y + up, z: pz + up * 0.05 };
     },
     dispose() { steps = null; for (const { mesh } of pages ?? []) { mesh.removeFromParent(); mesh.geometry.dispose(); } material.dispose(); },
   };
