@@ -1,0 +1,21 @@
+{
+  "about": "Warm ochre and buff baked brick with pale cream plaster and travertine trim under flat sand-gray roofs, on arid central plateau ground with green riverfront parks.",
+  "walls": [
+    "#d6be96",
+    "#c9ab7f",
+    "#e0d2b8",
+    "#bda07a",
+    "#d9c5a3",
+    "#cbb594"
+  ],
+  "roofs": [
+    "#c9bfa9",
+    "#b5aa95",
+    "#d5ccb9"
+  ],
+  "ground": "#b9a98e",
+  "road": "#666461",
+  "green": "#5d7843",
+  "wild": "#8e8562",
+  "glass": 0.18
+}

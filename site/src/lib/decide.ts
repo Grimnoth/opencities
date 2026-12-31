@@ -60,8 +60,8 @@ export type Tools = {
 };
 /** How long a mark waits after the comment before it, so that GitHub's clock can't put them the other way round. */
 const SETTLED = 10_000;
-/** No Go is marked later than this after its request began, because the server stops each request after two minutes, and what it marked still has to be checked again. */
-const LATEST = 60_000;
+/** No Go is marked later than this after its request began, because the server stops each request after five minutes, and what it marked still has to be checked again. Each mark before it makes that earlier by SPARE, the time to take one off again when GitHub is slow. */
+export const LATEST = 190_000, SPARE = 11_000;
 /** The most pages of statuses that are read for one commit. */
 const PAGES = 5;
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
@@ -253,7 +253,7 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void):
     const second = await see(left(goes));
     /** What took a Go off, or null: the person's own Take back since they were asked, or somebody else's mark since the page was read. A page that lost its connection offers Take back while this goes on, and that has to win, however the two cross. A later mark hides an earlier one, so this needs them all. */
     const asked = since(b.asked ?? "1970-01-01", began);
-    const late = () => now() - began > LATEST;
+    const late = () => now() - began > LATEST - marked.length * SPARE;
     type Marks = Awaited<ReturnType<Tools["marks"]>> | null;
     /** The marks of a commit, the newest first, or null when GitHub doesn't give them. A new one is always on the first page. */
     const marksOn = async (sha: string, pages = 1): Promise<Marks> => {
@@ -306,14 +306,21 @@ export async function submit(b: Batch, tools: Tools, tell: (a: Answer) => void):
         if (why) whys.set(d.number, why);
       }
     } catch (e) { third = null; console.warn(`/api/decide: ${(e as Error).message}`); }
-    for (const d of marked) {
-      const no = third ? whys.get(d.number) : { why: "down" } as const, newest = third?.pulls.get(d.number), m = newest && markOf(newest);
-      if (!no) { say(d.number, { ok: "train" }); continue; }
-      // Somebody else's newer mark is theirs to change. Ours has to go, or a train would still take it. After a push it goes too, because a branch can come back to that commit.
-      let gone = newest?.headRefOid === d.sha && !!m && !same(m.creator?.login, me);
-      for (let n = 0; !gone && n < 3; n++) { if (n) await wait(3000); gone = (await mark(d, "failure", offWords(d.number))).ok; }
-      if (gone) lasting.delete(d.number);
-      say(d.number, gone ? no : { why: "still" });
+    // Each is tried once before any is tried again, so one that GitHub refuses never keeps the others from coming off.
+    let rest = marked;
+    for (let n = 0; n < 3 && rest.length; n++) {
+      if (n) await wait(3000);
+      const kept: Said[] = [];
+      for (const d of rest) {
+        const no = third ? whys.get(d.number) : { why: "down" } as const, newest = third?.pulls.get(d.number), m = newest && markOf(newest);
+        if (!no) { say(d.number, { ok: "train" }); continue; }
+        // Somebody else's newer mark is theirs to change. Ours has to go, or a train would still take it. After a push it goes too, because a branch can come back to that commit.
+        const gone = (newest?.headRefOid === d.sha && !!m && !same(m.creator?.login, me)) || (await mark(d, "failure", offWords(d.number))).ok;
+        if (!gone && n < 2) { kept.push(d); continue; }
+        if (gone) lasting.delete(d.number);
+        say(d.number, gone ? no : { why: "still" });
+      }
+      rest = kept;
     }
   } catch (e) { console.warn(`/api/decide: ${(e as Error).message}`); } finally {
     for (const d of left(marked)) say(d.number, { why: "still" });

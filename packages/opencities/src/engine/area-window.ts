@@ -29,16 +29,46 @@ export function within(border: Position[][], [lat, lon]: Position) {
   return is ? near : -near;
 }
 
+const boxes = new WeakMap<Position[][], number>(), pairs = new WeakMap<Position[][], WeakMap<Position[][], boolean>>();
+/** How much a border holds, in square degrees, to tell which of two is smaller. */
+function sizeOf(border: Position[][]) {
+  let size = boxes.get(border);
+  if (size === undefined) boxes.set(border, (size = Math.max(0, ...border.map((ring) => Math.abs(ring.reduce((t, [lat, lon], i) => { const [y, x] = ring[(i + 1) % ring.length]; return t + lat * x - y * lon; }, 0) / 2)))));
+  return size;
+}
+/** Whether a border lies inside a larger one, as the Bronx does in New York City. The two may share a stretch, which is drawn a little differently on each. A town that a city only wraps around, as Boston does around Brookline, has nothing deep inside it. */
+export function nested(inner: Position[][], outer: Position[][]) {
+  if (inner === outer || sizeOf(inner) >= sizeOf(outer)) return false;
+  let known = pairs.get(inner);
+  if (!known) pairs.set(inner, (known = new WeakMap()));
+  let is = known.get(outer);
+  if (is === undefined) { const deep = inner.flat().map((p) => within(outer, p)); known.set(outer, (is = deep.some((d) => d > HYSTERESIS) && deep.filter((d) => d > -HYSTERESIS).length >= deep.length * 0.9)); }
+  return is;
+}
+
+/** Which of the cities whose borders hold a spot it belongs to, as a place in the list. A borough comes before the city around it, and then the one it lies deepest in. `owners` has the border of each and how deep the spot lies in it. */
+export function innermost(owners: [border: Position[][], deep: number][]) {
+  let best = -1;
+  owners.forEach(([border, deep], i) => {
+    if (owners.length > 1 && owners.some(([other]) => nested(other, border))) return;
+    if (best < 0 || deep > owners[best][1]) best = i;
+  });
+  return best;
+}
+
 /** The map that someone at a spot is on, or null where there is none. `now` is the one they come from, and they keep it a little past its border. */
 export function mapFor(areas: Area[], now: Area | null | undefined, point: Position) {
   // Between cities, the real border decides. Without one, or near the end of a map, it is the map someone is deepest in.
-  let home: Area | null = null, deep = -Infinity;
+  const homes: Area[] = [], owners: [Position[][], number][] = [];
   for (const area of areas) {
     if (area.link || !area.border || inside(area, point) < END) continue;
     const far = within(area.border, point);
-    if (far >= 0 && far > deep) { home = area; deep = far; }
+    if (far >= 0) { homes.push(area); owners.push([area.border, far]); }
   }
-  if (home && now && home !== now && !now.link && deep < PAST && inside(now, point) >= END) home = now;
+  const at = innermost(owners);
+  let home: Area | null = at < 0 ? null : homes[at];
+  // Just past a borough's border someone is already deep in the city around it, so there the distance from the borough counts.
+  if (home && now && home !== now && !now.link && inside(now, point) >= END && (now.border && nested(now.border, home.border!) ? within(now.border, point) > -PAST : owners[at][1] < PAST)) home = now;
   let best: Area | null = null, margin = -Infinity;
   for (const area of areas) {
     if (home && area !== home && !area.link) continue;

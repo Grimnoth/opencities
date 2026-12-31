@@ -691,6 +691,7 @@ test("two lists that each gained their own lines are joined with both, only for 
   // The next job builds the very same train from what this one wrote down.
   await confirm(here, readTrain(JSON.stringify(train)));
   assert.match((await join1({ ...cars[0], cleared: undefined })).out.get(1), /cleanly/, "nobody cleared it");
+  assert.match((await join1({ ...cars[0], cleared: undefined, kinds: ["words"] })).out.get(1), /cleanly/, "a rule lands it, and no person has read it");
   assert.match((await join1(cars[2])).out.get(3), /cleanly/, "an edited line is left to a person");
   assert.match((await join1(cars[3])).out.get(4), /cleanly/, "letters that aren't UTF-8 would be lost");
   assert.equal((await land(here, train, { go: true, why: async () => null, stops: async () => null, last: async () => null })).size, 1);

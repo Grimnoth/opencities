@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
-import { type Area, inside, mapFor, within } from "./area-window.ts";
+import { type Area, innermost, inside, mapFor, within } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
 import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows, type Spot } from "./squares.ts";
@@ -24,14 +24,16 @@ type Eye = { x: number; z: number; angle: number; half: number };
 
 /** Which city a spot belongs to, and usually which map draws it: the real border first, and then the map that reaches furthest past it. The first one gets what nobody covers. */
 export function ownerOf(areas: Area[], at: [lat: number, lon: number]) {
-  let best = 0, score = -Infinity, home = false;
+  let best = 0, score = -Infinity;
+  const homes: number[] = [], owners: [NonNullable<Area["border"]>, number][] = [];
   areas.forEach((a, i) => {
     const deep = inside(a, at);
     if (deep < 0) return;
-    const far = a.border && !a.link ? within(a.border, at) : -1, own = far >= 0;
-    if ((own && !home) || (own === home && (own ? far : deep) > score)) { best = i; score = own ? far : deep; home = own; }
+    const far = a.border && !a.link ? within(a.border, at) : -1;
+    if (far >= 0) { homes.push(i); owners.push([a.border!, far]); }
+    else if (deep > score) { best = i; score = deep; }
   });
-  return best;
+  return homes.length ? homes[innermost(owners)] : best;
 }
 
 /** Which map draws a spot. A joining road draws its own preferred stretch, as it does for whoever crosses it, so nobody travels above or below the road they see. */

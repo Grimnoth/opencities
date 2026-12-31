@@ -95,9 +95,36 @@ export function paris(sign) {
     put(d, street, w / 2, top + (match ? 74 : 61), '#fff', 'center');
     return d;
 }
-function pointed(width, h, right, korea) {
-    const d = drawing(width, h, korea ? .35 : .3);
-    const tip = korea ? 28 : 32;
+/** Round each corner of a convex shape, given clockwise as [x, y, radius]. */
+function rounded(corners) {
+    return corners.flatMap(([x, y, r], i) => {
+        const before = corners.at(i - 1), after = corners[(i + 1) % corners.length];
+        const a = Math.atan2(before[1] - y, before[0] - x), b = Math.atan2(after[1] - y, after[0] - x);
+        const half = Math.acos(Math.cos(a - b)) / 2, reach = r / Math.sin(half);
+        const middle = Math.atan2(Math.sin(a) + Math.sin(b), Math.cos(a) + Math.cos(b));
+        const cx = x + reach * Math.cos(middle), cy = y + reach * Math.sin(middle);
+        const turn = Math.PI / 2 - half;
+        return Array.from({ length: 9 }, (_, j) => {
+            const angle = middle + Math.PI + turn * (j / 4 - 1);
+            return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+        });
+    });
+}
+/** The white edge widens into a rounded cap at the point, around a blunter blue panel. */
+function koreanShape(width, right) {
+    const h = 96, d = drawing(width, h, .35);
+    const edge = (inset, tip, shoulder, point, bend, end) => {
+        const points = rounded([[tip, h / 2, point], [shoulder, inset, bend],
+            [width - inset, inset, end], [width - inset, h - inset, end], [shoulder, h - inset, bend]]);
+        return right ? points.reverse().map(([x, y]) => [width - x, y]) : points;
+    };
+    polygon(d, edge(0, -4, 39, 12, 24, 11), '#e6e9ec', true);
+    polygon(d, edge(6, 22.5, 49, 8, 16, 6), '#10318f');
+    return d;
+}
+function pointed(width, h, right) {
+    const d = drawing(width, h, .3);
+    const tip = 32;
     const edge = (inset) => {
         const points = [];
         function corner(x, y, r, start, end) {
@@ -115,8 +142,8 @@ function pointed(width, h, right, korea) {
         points.push([inset * 1.18, h / 2]);
         return right ? points.reverse().map(([x, y]) => [width - x, y]) : points;
     };
-    polygon(d, edge(0), korea ? '#e6e9ec' : '#eef1f3', true);
-    polygon(d, edge(korea ? 6 : 5), korea ? '#10318f' : '#1558b8');
+    polygon(d, edge(0), '#eef1f3', true);
+    polygon(d, edge(5), '#1558b8');
     return d;
 }
 export function korea(sign) {
@@ -134,18 +161,19 @@ function koreanPlate(sign, local) {
     for (const run of [main, roman, from, to])
         run.family = `${local}, ${run.family}`;
     const range = sign.range ? from.width + to.width + 56 : 0;
-    const w = Math.max(320, main.width + range + 76, roman.width + 81);
-    const d = pointed(w, 96, right, true);
-    const end = w - (right ? 42 : 18);
+    const w = Math.max(320, main.width + range + 86, roman.width + 91);
+    const d = koreanShape(w, right);
     if (sign.range) {
-        const x = right ? 18 : 39;
+        const x = right ? w - 49 - from.width - 28 - to.width : 49;
         put(d, from, x, 41);
         put(d, to, x + from.width + 28, 41);
         const arrow = [[0, 0], [8, -8], [10, -6], [5, -1.6], [17, -1.6], [17, 1.6], [5, 1.6], [10, 6], [8, 8]];
         polygon(d, arrow.map(([a, b]) => [x + from.width + 5 + (sign.arrow === 'right' ? 17 - a : a), 33 + b]), '#fff');
     }
-    put(d, main, end, roman.width ? 47 : 62, '#fff', 'right');
-    put(d, roman, end, 80, '#fff', 'right');
+    // The name sits at the flat end and the house numbers by the point.
+    const side = right ? 'left' : 'right', x = right ? 18 : w - 18;
+    put(d, main, x, roman.width ? 47 : 62, '#fff', side);
+    put(d, roman, x, 80, '#fff', side);
     return d;
 }
 function bilingual(sign) {
@@ -159,7 +187,7 @@ export function tokyo(sign) {
     const lower = label(english, 'Overpass', 17);
     const w = Math.max(310, main.width + 76, lower.width + 76);
     const right = outerRight(sign);
-    const d = pointed(w, 84, right, false);
+    const d = pointed(w, 84, right);
     const x = w / 2 + (right ? -16 : 16);
     put(d, main, x, english ? 41 : 53, '#fff', 'center');
     put(d, lower, x, local ? 68 : 50, '#fff', 'center');

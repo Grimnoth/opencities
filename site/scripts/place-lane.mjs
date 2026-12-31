@@ -8,10 +8,11 @@ import { spawnSync } from "node:child_process";
 import { appendFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { ask, CHECKS, ownReview, ownRuns } from "./auto-merge.mjs";
-import { closed } from "./buildings-lane.mjs";
 import { UNSURE } from "./clearing.mjs";
-import { privateIn } from "./findings.mjs";
+import { countryNames, dataReasons } from "./place-words.mjs";
 import { REPO } from "./pull-request.mjs";
+
+export { countryNames, dataReasons };
 
 const PLACE = /^places\/([a-z]{2})\/([a-z0-9-]+)\/(.+)$/;
 /** The files that `npm run check` knows, as `checkPlace` in packages/opencities/src/check.mjs reads them. Anything else is something no check reads. */
@@ -23,7 +24,6 @@ const RULES = ["packages/opencities/src/check.mjs", "site/scripts/check-neighbor
 /** What the checks read besides code: the workflow, the packages and the data that ships with the code. */
 const ALSO = [".github/workflows/check.yml", "packages/opencities/bin/opencities.mjs", "package.json", "package-lock.json", "packages/opencities/package.json", "examples/links.json", ":(glob)packages/opencities/src/**/*.json"];
 const FROM = `pull_request /${REPO}/actions/workflows/check.yml`;
-const HOME = /\bprivate(ly owned)? (home|house|residence)\b|\bresidence of\b|\bhome of the [\w' -]+ family\b|\blives (here|in this)\b/i;
 /** Generated files with no free text that people type. They are read by `npm run check` already, and are the largest. */
 const UNREAD = /^places\/[^/]+\/[^/]+\/(?:scene|road-facts|border|sites|rails|trees)\.(?:json|bin)$/;
 
@@ -82,49 +82,6 @@ export function boxReason(text, center, boxes, centers) {
   return touched ? `its builder file's box touches the box of ${touched[0]}` : null;
 }
 
-const regionName = (lang, country) => { try { return new Intl.DisplayNames([lang], { type: "region" }).of(country.toUpperCase()); } catch { return null; } };
-/** Translations that are the country's name rather than the place's, such as "Singapore" given as the country of Singapore. A landmark may name its country, as a national congress does, so only the place's name counts, and only when the English one has no country in it. */
-export function countryNames(place, country) {
-  const english = regionName("en", country), names = place?.names;
-  if (!names || typeof names !== "object" || (english && String(place.name ?? "").includes(english))) return [];
-  return Object.entries(names).flatMap(([lang, said]) => {
-    const c = regionName(lang, country);
-    said = typeof said === "object" ? said?.name : said;
-    if (!c || c === country.toUpperCase() || typeof said !== "string") return [];
-    const bare = said.trim().replace(/^(?:the )?(?:country|republic|state) of /i, ""), tail = said.trim().split(/[,，、(（]/).slice(1).map((t) => t.replace(/[)）]/g, "").trim());
-    return bare === c || tail.includes(c) ? [`the place's name in "${lang}" is or ends with the country: ${said}`] : [];
-  });
-}
-
-/** Why the files' contents need a person. `files` have a path and text, the ones that weren't read have none. */
-export function dataReasons(files, { id, fresh, author, country, before }) {
-  const reasons = [], read = new Map(files.filter((f) => typeof f.text === "string").map((f) => [f.path, f.text])), json = (path) => { try { return JSON.parse(read.get(path)); } catch { return undefined; } };
-  const placePath = `places/${id}/place.json`, place = read.has(placePath) ? json(placePath) : undefined;
-  if (read.has(placePath) && !place) reasons.push("place.json can't be read");
-  if (place) {
-    if (fresh && !(Array.isArray(place.maintainers) && place.maintainers.length && place.maintainers.every((m) => m?.toLowerCase() === author?.toLowerCase()))) reasons.push(`"maintainers" isn't only the pull request's author`);
-    if (!Array.isArray(place.landmarks) || place.landmarks.length !== 5) reasons.push("place.json doesn't list five landmarks");
-    reasons.push(...countryNames(place, country));
-    // Another place that shares a style is checked against the places that use it, and "places" only checks the changed ones.
-    if (!fresh && before && before.style !== place.style) reasons.push("it changes the place's style, which other places' checks depend on");
-  }
-  for (const [path, text] of read) {
-    if (!path.startsWith("places/")) continue;
-    // facts, about and street come from OpenStreetMap through a command, where a shop's own website may be a closed map's page. That isn't a source anyone used.
-    const link = !MADE.test(path) && closed(text)[0];
-    if (link) reasons.push(`${path} links to a closed map or site: ${link}`);
-    if (HOME.test(text)) reasons.push(`${path} may be about a private home`);
-    if (!path.endsWith(".json")) continue;
-    const data = json(path);
-    if (data === undefined) { reasons.push(`${path} can't be read`); continue; }
-    const found = privateIn(data);
-    if (found.length) reasons.push(`${path} may have a phone number or an email address, at ${found[0][0]}`);
-    if (/\/(buildings|bridges|businesses|models)\//.test(path) && data?.by !== undefined && String(data.by).toLowerCase() !== author?.toLowerCase()) reasons.push(`"by" in ${path} isn't the pull request's author`);
-  }
-  return reasons;
-}
-
-const MADE = /^places\/[^/]+\/[^/]+\/(facts|about|street|sights|road-facts)\.json$/;
 /** Why GitHub's checks and Claude's review don't let it through, or an empty list. `checks` have a name, result, app and from, `review` is the state of claude-review, and `said` its words. */
 export function statusReasons({ checks, review, said, draft, labels = [], conflicts, mergeable, asked = [], base = "main" }) {
   const reasons = [];

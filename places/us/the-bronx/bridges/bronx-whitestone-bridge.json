@@ -1,0 +1,56 @@
+{
+  "id": "bronx-whitestone-bridge",
+  "name": "Bronx-Whitestone Bridge",
+  "by": "william-wei-zhu",
+  "type": "suspension",
+  "facts": {
+    "height": {
+      "value": 114.9,
+      "source": "https://www.mta.info/press-release/mta-bridges-and-tunnels-celebrates-85th-anniversary-of-bronx-whitestone-bridge",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 45,
+  "width": 22.6,
+  "color": "#8f9ba3",
+  "towerColor": "#98a4ab",
+  "legs": 2,
+  "legThickness": 2.6,
+  "crossbars": [
+    111,
+    38
+  ],
+  "towers": [
+    {
+      "at": [
+        40.80489,
+        -73.83157
+      ],
+      "top": 114.9
+    },
+    {
+      "at": [
+        40.79921,
+        -73.82793
+      ],
+      "top": 114.9
+    }
+  ],
+  "ends": [
+    [
+      40.8067,
+      -73.83273
+    ],
+    [
+      40.7974,
+      -73.82677
+    ]
+  ],
+  "shapeSources": [
+    "https://www.mta.info/press-release/mta-bridges-and-tunnels-celebrates-85th-anniversary-of-bronx-whitestone-bridge",
+    "https://structurae.net/en/structures/bronx-whitestone-bridge",
+    "https://www.openstreetmap.org/way/1016686393",
+    "https://www.openstreetmap.org/way/1016686394"
+  ],
+  "notes": "The towers stand 377 ft above the water, and the cables are 74 ft apart. The cable ends are placed from the published 224 m side spans. The road's height is estimated from the published 41.1 m clearance plus the depth of its girders. Leg sizes, the bars between the legs and colors are estimated."
+}
