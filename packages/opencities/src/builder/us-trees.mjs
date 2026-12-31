@@ -56,10 +56,10 @@ export function readUsTrees(file) {
   const center = [2, 3].map((k) => medianOf(Float64Array.from(rows, (r) => r[k])));
   const { exact } = project(center);
   const points = new Map(), species = new Map(), shapes = new Map(), towns = new Map();
-  let total = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
+  let total = 0, far = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
   for (const [city, value, lat, lon] of rows) {
     const [x, y] = exact({ lat, lon });
-    if (Math.abs(x) > CITY_REACH || Math.abs(y) > CITY_REACH) continue;
+    if (Math.abs(x) > CITY_REACH || Math.abs(y) > CITY_REACH) { far++; continue; }
     const town = city.trim();
     if (town && !/^(?:na|n\/a|none|null|unincorporated)$/i.test(town)) add(towns, town);
     const k = key(lat, lon), plant = taxon(value);
@@ -76,7 +76,7 @@ export function readUsTrees(file) {
     if (!shapes.has(plant)) shapes.set(plant, speciesShape(plant));
   }
   if (!total) throw new Error(`${file}: no rows within 60 km of the median on both axes`);
-  return { name: sorted(towns)[0]?.[0], total, named, shared, duplicateShare: shared / total, points, species, shapes, box: [south, west, north, east] };
+  return { name: sorted(towns)[0]?.[0], total, far, named, shared, duplicateShare: shared / total, points, species, shapes, box: [south, west, north, east] };
 }
 
 function inventoryAt(city) {
@@ -153,7 +153,7 @@ export function matchUsTrees(rows, center, inventory) {
   return { rows: rowsWithShapes, matched, changed, method: rough ? "neighborhood or citywide mix" : "within 3 m" };
 }
 
-const report = (inventory, result) => `${(100 * inventory.duplicateShare).toFixed(1)}% of coordinate rows share a spot (${inventory.shared}/${inventory.total})${result ? `; ${result.matched}/${result.rows.length / 3} ${result.method === "within 3 m" ? "matched within 3 m" : "covered by a neighborhood or citywide mix"}, ${result.changed} without a shape` : ""}`;
+const report = (inventory, result) => `${inventory.far} rows over 60 km from the median left out; ${(100 * inventory.duplicateShare).toFixed(1)}% of coordinate rows share a spot (${inventory.shared}/${inventory.total})${result ? `; ${result.matched}/${result.rows.length / 3} ${result.method === "within 3 m" ? "matched within 3 m" : "covered by a neighborhood or citywide mix"}, ${result.changed} without a shape` : ""}`;
 
 /** Run after direct map/survey shapes and before regional fallbacks. Missing optional cache files leave the map alone. */
 export async function applyUsTreeShapes(place, rows, say = () => {}) {

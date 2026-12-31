@@ -123,7 +123,7 @@ test("the reporting command prints counts and leaves existing city inventories a
   const command = fileURLToPath(new URL("../src/builder/report-us-trees.mjs", import.meta.url));
   const result = spawnSync(process.execPath, [command, "denver", "honolulu"], { cwd, env: { ...process.env, OPENCITIES_CACHE: join(cwd, ".cache") }, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stderr, /denver: .*1\/1 matched within 3 m, 1 without a shape/);
+  assert.match(result.stderr, /denver: 0 rows over 60 km from the median left out; .*1\/1 matched within 3 m, 1 without a shape/);
   assert.match(result.stderr, /honolulu: .*existing city inventory kept/);
   assert.deepEqual(JSON.parse(result.stdout).regions.map(({ id }) => id), ["us-denver", "us-honolulu"]);
   for (const city of ["denver", "honolulu"]) assert.deepEqual(readFileSync(join(cwd, "places", "us", city, "trees.bin")), bytes);
@@ -147,6 +147,7 @@ test("eight percent outliers are excluded using a latitude-scaled 60 km limit on
     ...Array(4).fill("Minneapolis,Picea pungens,45,-92.2"),
   ]);
   assert.equal(trees.total, 92);
+  assert.equal(trees.far, 8);
   assert.equal(trees.duplicateShare, 91 / 92);
   assert.deepEqual(trees.box, [45, -93, 45.5, -92.3]);
   assert.deepEqual(usTreeRegion("minneapolis", trees).region.woods[0].mix, { "Tilia cordata": 1 });
