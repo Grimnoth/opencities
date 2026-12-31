@@ -8,8 +8,8 @@ import { SITE } from "./brand.ts";
 // It is off unless GITHUB_APP_CLIENT_ID and GITHUB_APP_SECRET are set, so forks, local copies and previews have no sign-in and need none. Never log or send a token, a code or a secret.
 
 export type App = { id: string; secret: string };
-/** Who is signed in. Only somebody in "Who can merge" has a `token`, because nobody else can do anything with it here. */
-export type Session = { id: number; login: string; since: number; token?: string; until?: number; refresh?: string };
+/** Who is signed in. Only somebody with something to do here has a `token`. `may` says that they were in "Who can merge", and `writes` that they could write to the repository on GitHub. Both are kept only while the rules of lib/rules.ts are on. */
+export type Session = { id: number; login: string; since: number; token?: string; until?: number; refresh?: string; may?: boolean; writes?: boolean };
 type Ask = typeof fetch;
 
 export const appOf = (env: Record<string, string | undefined> = process.env): App | null => (env.GITHUB_APP_CLIENT_ID && env.GITHUB_APP_SECRET ? { id: env.GITHUB_APP_CLIENT_ID, secret: env.GITHUB_APP_SECRET } : null);
@@ -73,8 +73,16 @@ async function tokens(app: App, more: Record<string, string>, now: number, ask: 
 /** Ends what GitHub let the app do for this person, on every device. */
 const end = (app: App, token: string, ask: Ask) => ask(`${API}/applications/${app.id}/grant`, { method: "DELETE", headers: { Accept: "application/vnd.github+json", Authorization: `Basic ${Buffer.from(`${app.id}:${app.secret}`).toString("base64")}` }, body: JSON.stringify({ access_token: token }), signal: AbortSignal.timeout(10_000) });
 
-/** Somebody comes back from GitHub. `page` reads docs/reviewing.md as it is on main now. */
-export async function arrive(request: Request, app: App | null, page: () => Promise<string>, ask: Ask = fetch, now = Date.now()): Promise<Response> {
+/** Whether GitHub says that this person can write to the repository, or null when it doesn't say. */
+async function canPush(token: string, ask: Ask): Promise<boolean | null> {
+  try {
+    const r = await ask(`${API}/repos/william-wei-zhu/opencities`, { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(10_000) });
+    return r.ok ? (await r.json() as { permissions?: { push?: boolean } }).permissions?.push === true : null;
+  } catch { return null; }
+}
+
+/** Somebody comes back from GitHub. `page` reads docs/reviewing.md as it is on main now. With `rules`, whoever can write to the repository has something to do here too. */
+export async function arrive(request: Request, app: App | null, page: () => Promise<string>, rules = false, ask: Ask = fetch, now = Date.now()): Promise<Response> {
   if (!app) return none(404);
   const q = new URL(request.url).searchParams, trip = unseal(app, TRIP, cookieOf(request, TRIP)) as { state: string; verifier: string; to: string } | null, to = pageOf(trip?.to ?? null), failed = () => go(`${to}?sign-in=failed`, ARRIVED);
   const state = Buffer.from(q.get("state") ?? ""), own = Buffer.from(trip?.state ?? ""), code = q.get("code");
@@ -89,10 +97,13 @@ export async function arrive(request: Request, app: App | null, page: () => Prom
     try {
       const r = await ask(`${API}/user`, { cache: "no-store", headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${got.token}` }, signal: AbortSignal.timeout(10_000) }), who = r.ok ? await r.json() as { id?: number; login?: string } : null;
       if (!Number.isSafeInteger(who?.id) || !/^[a-z\d-]+$/i.test(who?.login ?? "")) throw new Error(`GitHub answered ${r.status}`);
-      const person = { id: who!.id!, login: who!.login!, since: now }, may = mergersOf(await page()).has(person.login.toLowerCase());
+      const person = { id: who!.id!, login: who!.login!, since: now };
+      const [table, push] = await Promise.all([page(), rules ? canPush(got.token, ask) : false]);
+      // Without an answer, only somebody in "Who can merge" counts as able to write, as they all can. /api/rules asks again before it writes.
+      const may = mergersOf(table).has(person.login.toLowerCase()), writes = push ?? may, needed = may || writes;
       // The site has no use for the token of anybody else, so it ends right here.
-      if (!may && !(await drop())) throw new Error("GitHub didn't end a token that isn't needed");
-      return go(to, keep(app, may ? { ...person, ...got } : person, now), ARRIVED);
+      if (!needed && !(await drop())) throw new Error("GitHub didn't end a token that isn't needed");
+      return go(to, keep(app, needed ? { ...person, ...got, ...(rules && { may, writes }) } : person, now), ARRIVED);
     } catch (e) { await drop(); throw e; }
   } catch (e) { console.warn(`/api/auth/callback: ${(e as Error).message}`); return failed(); }
 }
@@ -102,7 +113,7 @@ export async function fresh(app: App, s: Session, ask: Ask = fetch, now = Date.n
   if (!s.token) return null;
   if (!s.until || s.until - now > MINUTES * 1000) return { session: s, renewed: false };
   const got = s.refresh ? await tokens(app, { grant_type: "refresh_token", refresh_token: s.refresh }, now, ask) : null;
-  return got && { session: { id: s.id, login: s.login, since: s.since, ...got }, renewed: true };
+  return got && { session: { ...s, ...got }, renewed: true };
 }
 
 /** Signs somebody out here, and asks GitHub to end the app's access, so that a copy of the cookie stops working too. `ended` says whether GitHub confirmed that. Without it the page has to say so, because the copy may work until GitHub's own time is up. */
@@ -118,8 +129,9 @@ export async function signOut(request: Request, app: App | null, ask: Ask = fetc
   return Response.json({ ended }, { headers: { ...QUIET, "Set-Cookie": FORGET } });
 }
 
-/** What a page may know: whether there is a sign-in here, and who is signed in. `may` says whether they can submit. The server asks "Who can merge" again each time they do. */
-export function whoIs(request: Request, app: App | null, now = Date.now()): { on: boolean; who: { login: string; id: number; may: boolean } | null } {
+/** What a page may know: whether there is a sign-in here, and who is signed in. `may` says whether they can submit, and `writes` whether they can choose what lands by itself, which nobody can while `rules` is off. The server asks GitHub again each time they do either. */
+export function whoIs(request: Request, app: App | null, rules = false, now = Date.now()): { on: boolean; who: { login: string; id: number; may: boolean; writes: boolean } | null } {
   const s = sessionOf(request, app, now);
-  return { on: !!app, who: s && { login: s.login, id: s.id, may: !!s.token } };
+  // A sign-in that says neither has a token only for somebody in "Who can merge", and they can all write.
+  return { on: !!app, who: s && { login: s.login, id: s.id, may: s.may ?? !!s.token, writes: rules && (s.writes ?? !!s.token) } };
 }

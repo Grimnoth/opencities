@@ -1,0 +1,181 @@
+{
+  "id": "fr/terrasson-lavilledieu",
+  "name": "Terrasson-Lavilledieu",
+  "region": "Nouvelle-Aquitaine",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "新阿基坦大区"
+    },
+    "es": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nueva Aquitania"
+    },
+    "fr": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "ja": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "ヌーヴェル＝アキテーヌ地域圏"
+    },
+    "de": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Neu-Aquitanien"
+    },
+    "pt": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "it": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nuova Aquitania"
+    },
+    "ko": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "누벨아키텐"
+    },
+    "hi": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "pl": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nowa Akwitania"
+    },
+    "ru": {
+      "name": "Террассон-Лавильдьё",
+      "region": "Новая Аквитания"
+    },
+    "he": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "fi": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Uusi-Akvitania"
+    },
+    "ar": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "آكيتين الجديدة"
+    },
+    "id": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "tr": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "vi": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "ne": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    },
+    "th": {
+      "name": "Terrasson-Lavilledieu",
+      "region": "Nouvelle-Aquitaine"
+    }
+  },
+  "kind": "city",
+  "center": [
+    45.1285,
+    1.3
+  ],
+  "reach": 3500,
+  "population": 6261,
+  "populationSource": "https://www.openstreetmap.org/relation/1851800",
+  "qualifies": "Terrasson-Lavilledieu has about 6,261 people.",
+  "osm": "relation/1851800",
+  "wikidata": "Q627200",
+  "style": "terrasson-lavilledieu",
+  "maintainers": [
+    "armandParser"
+  ],
+  "photos": [
+    700,
+    1610,
+    3675
+  ],
+  "photoYear": "2012",
+  "counts": {
+    "mapped": 6402,
+    "drawn": 6402,
+    "recorded": 6076,
+    "floors": 1,
+    "guessed": 325,
+    "sections": 8480,
+    "bridges": 18,
+    "trees": 54607,
+    "mappedTrees": 54628
+  },
+  "relief": 202,
+  "built": "2026-12-30",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      45.1279,
+      1.3047
+    ],
+    "facing": 226,
+    "distance": 340,
+    "rise": 0.25,
+    "lookUp": 0
+  },
+  "walk": {
+    "at": [
+      45.128956,
+      1.304846
+    ],
+    "facing": 167
+  },
+  "landmarks": [
+    {"id":"w856427375","name":"Pont Vieux","wikidata":"Q3558093","names":{"fr":"Vieux pont de Terrasson"}},
+    {"id":"w335786954","name":"Église Saint-Sour","wikidata":"Q22988166","names":{"fr":"Église Saint-Sour de Terrasson"}},
+    {"id":"w618211872","name":"Jardins de l'Imaginaire","wikidata":"Q3162668","also":["w335780940"],"shape":[{"ends":[[45.12525,1.2996],[45.12535,1.3003]],"width":45,"low":47,"high":67},{"ends":[[45.12535,1.3003],[45.12545,1.301]],"width":45,"low":48,"high":64},{"ends":[[45.12545,1.301],[45.1255,1.3014]],"width":45,"low":47,"high":63},{"ends":[[45.1255,1.3014],[45.12555,1.3018]],"width":45,"low":45,"high":59},{"ends":[[45.126,1.30275],[45.125525,1.30275]],"width":50,"low":33,"high":43},{"ends":[[45.125525,1.30275],[45.12505,1.30275]],"width":50,"low":39,"high":59},{"ends":[[45.1246,1.3036],[45.1243,1.303917]],"width":50,"low":45,"high":64},{"ends":[[45.1243,1.303917],[45.124,1.304233]],"width":50,"low":48,"high":65},{"ends":[[45.124,1.304233],[45.1237,1.30455]],"width":50,"low":52,"high":66}],"names":{"fr":"Jardins de l'Imaginaire"},"facing":245},
+    {"id":"w335780932","name":"Château du Fraysse","wikidata":"Q22996182","names":{"fr":"Château du Fraysse"}},
+    {"id":"w335780783","name":"Église de La Villedieu","wikidata":"Q38523510","names":{"fr":"Église Notre-Dame-de-l'Assomption de Lavilledieu"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Heights, shapes and colors of roofs"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

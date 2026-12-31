@@ -33,7 +33,7 @@ import { BEACHES, sandIn } from "./sand.mjs";
 import { heightOf, isRuin, number, ROOFS, rowOf, solemn, STONE, underside } from "./sections.mjs";
 import { cut, slits, piecesOf, roofRow, sharedWalls } from "./mansard.mjs";
 import { cornersOf, coverOf, heightsAlong, heldBy, isOpen, overModels, placeModel, replacedBy, roadsOver, toMiddle } from "./models.mjs";
-import { clip, clipLine, join, landFrom } from "./shapes.mjs";
+import { clip, clipLine, coastReach, join, landFrom } from "./shapes.mjs";
 import { measuredPaths, pathsAlong } from "./records.mjs";
 import { pavedWalkIn } from "./records.mjs";
 import { asWalked } from "./paved.mjs";
@@ -309,10 +309,10 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
 
   const coasts = map.ground.filter((e) => e.tags?.natural === "coastline").map((e) => line(e.geometry));
   if (!coasts.length) coasts.push(...(lakeShoreIn(center)?.(map.ground, line) ?? []));
-  const land = landFrom(coasts, map.beyond ? h * BEYOND : h);
+  const wide = map.beyond ? coastReach(coasts, h, h * BEYOND) : h, land = landFrom(coasts, wide);
   // A mountain city by the sea. Past what the download holds of the coast, the heights alone say where the sea is.
   const craggy = Boolean(beyond), shores = beyond && map.beyond && land?.map((r) => [boxOf(r), insideOf(r)]);
-  if (shores?.length) beyond = sinkSea(beyond, hills.low, (q) => (Math.max(...q.map(Math.abs)) > h * BEYOND ? null : shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q))));
+  if (shores?.length) beyond = sinkSea(beyond, hills.low, (q) => (Math.max(...q.map(Math.abs)) > wide ? null : shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q))));
   if (countsFromSea(center) && hills && shores?.length) hills = meetSea(hills, coasts, (q) => shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q)));
 
   // Buildings.

@@ -19,7 +19,7 @@ permissions:
   checks: read # When a version was pushed
   pull-requests: write # One comment
   issues: write
-  statuses: write # The check named "claude-review"
+  statuses: write # The checks named "claude-review" and "claude-second-read"
 concurrency: # A new run takes the place of one that waits in the same group, so one that only prints a card has its own
   group: claude-review-${{ inputs.card && 'card-' || '' }}${{ inputs.number || 'new' }}
 jobs:
@@ -45,6 +45,8 @@ jobs:
           NUMBER: ${{ inputs.number }}
           ONLY_CARD: ${{ inputs.card }}
           DECISION_CARDS: ${{ vars.DECISION_CARDS }} # "on" also writes a card for /dev/decisions. See docs/decision-cards.md
+          SECOND_READ: ${{ vars.SECOND_READ }} # "on" lets a stronger Claude read site and map code again, from those who can merge everything. It costs more, so it is off without it
+          RULES: ${{ vars.RULES }} # "on" tells both reads what always asks a person, and what people on /dev/queue said is fine
           GH_TOKEN: ${{ github.token }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_SDK: ${{ runner.temp }}/claude/node_modules/@anthropic-ai/sdk/index.mjs

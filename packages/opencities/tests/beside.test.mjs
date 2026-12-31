@@ -218,3 +218,19 @@ test("the blocks of a large neighbor change as someone moves along it, and never
   // Tenths of a megabyte don't add up exactly, and the last square must not stay out for that.
   for (let n = 1; n < 60; n++) { const some = all.map((s, i) => ({ ...s, mb: ((i * 7 + n) % 23) / 10 })); assert.equal(refit(some, some, [], 66, 66, far(0)).add.length, 20); }
 });
+
+test("a tree on the border is left out or drawn whole, while the ground is cut along the line", async () => {
+  const { leaveOut } = await import("../src/engine/beside.ts"), { treeVertex, treeFragment, treeShadowVertex } = await import("../src/engine/shaders.ts");
+  for (const vertexShader of [treeVertex, `${treeVertex.split("void main()")[0]}${treeShadowVertex}`]) {
+    const tree = { vertexShader, fragmentShader: treeFragment };
+    leaveOut(tree);
+    // The fragments know nothing about the border, so no tree can be cut.
+    assert.equal(tree.fragmentShader, treeFragment);
+    assert.match(tree.vertexShader, /if \(elsewhere\(aTree\.xy\)\)/);
+    assert.equal(tree.vertexShader.match(/void\s+main\s*\(/g).length, 1);
+  }
+  const ground = { vertexShader: "void main() {}", fragmentShader: "void main() { gl_FragColor = vec4(1.0); }" };
+  leaveOut(ground);
+  assert.equal(ground.vertexShader, "void main() {}");
+  assert.match(ground.fragmentShader, /void main\(\) \{ cutOut\(\);/);
+});

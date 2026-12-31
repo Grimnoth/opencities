@@ -1,0 +1,54 @@
+{
+  "id": "fleher-bruecke",
+  "name": "Fleher Brücke",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 146.47,
+      "source": "https://de.wikipedia.org/wiki/Fleher_Br%C3%BCcke",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 14.7,
+  "width": 40,
+  "cables": [
+    0
+  ],
+  "towerWidth": 60,
+  "color": "#e3e3de",
+  "towerColor": "#b5b1a8",
+  "stays": 12,
+  "cableThickness": 0.3,
+  "meet": 92,
+  "legThickness": 3.2,
+  "attach": [
+    95,
+    140
+  ],
+  "towers": [
+    {
+      "at": [
+        51.18392,
+        6.77473
+      ],
+      "top": 146.5
+    }
+  ],
+  "ends": [
+    [
+      51.18178,
+      6.77423
+    ],
+    [
+      51.1872,
+      6.7755
+    ]
+  ],
+  "shapeSources": [
+    "https://de.wikipedia.org/wiki/Fleher_Br%C3%BCcke",
+    "https://structurae.net/en/structures/flehe-bridge",
+    "https://www.openstreetmap.org/way/369737000"
+  ],
+  "notes": "Wikipedia gives a concrete tower 146.47 m high, like a Y turned upside down, with stems 6.4 m wide, a main span of 368 m, and a part of 240 m on the left bank where the cables are fixed. OpenStreetMap has both feet of the tower. The height where the legs meet, the number of cables drawn, one row of them in the middle, and the colors are estimated."
+}

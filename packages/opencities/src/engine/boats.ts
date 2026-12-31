@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { BOATS, seedOf } from "./boat-kinds.mjs";
+import { sameShape } from "./corners.ts";
 import type { Ground } from "./hills.ts";
 import { boatShape } from "./boat-shapes.ts";
 import { waterAt } from "./piers.ts";
@@ -121,7 +122,7 @@ export function buildBoats(all: BoatFile, ground: Ground, skin: Skin, small = fa
   for (const list of lots.values()) {
     const own = new Float32Array(list.flatMap(ownOf)), { hull, rig } = shapes[list[0][4]];
     for (const shape of rig ? [hull, rig] : [hull]) {
-      const g = shape.clone().setAttribute("aOwn", new THREE.InstancedBufferAttribute(own, 2)), mesh = new THREE.InstancedMesh(g, paint, list.length);
+      const g = sameShape(shape).setAttribute("aOwn", new THREE.InstancedBufferAttribute(own, 2)), mesh = new THREE.InstancedMesh(g, paint, list.length);
       list.forEach((b, i) => mesh.setMatrixAt(i, place(b)));
       mesh.computeBoundingSphere(); mesh.renderOrder = 11;
       if (shape === rig) rigs.push(mesh);

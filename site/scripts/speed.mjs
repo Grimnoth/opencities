@@ -39,11 +39,8 @@ const browser = await chromium.launch({ channel: process.env.CHANNEL, args: [...
 for (const place of process.argv.slice(2)) {
   const context = await browser.newContext(desktop ? { viewport: { width: 1200, height: 750 } } : { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const page = await context.newPage(), wire = await context.newCDPSession(page), names = new Map();
-  let bytes = 0;
+  let bytes = 0, total = 0;
   page.on("pageerror", (e) => console.log(place, e.message));
-  await wire.send("Network.enable");
-  wire.on("Network.responseReceived", (e) => names.set(e.requestId, e.response.url));
-  wire.on("Network.loadingFinished", (e) => { if (/\/places\/.*\.json/.test(names.get(e.requestId) ?? "") && !names.get(e.requestId).endsWith("index.json")) bytes += e.encodedDataLength; });
   if (process.env.FIRST) await page.addInitScript(newShaders, 1000 + Math.floor(Math.random() * 9e6));
   await page.addInitScript(() => {
     const m = (window.measured = { buffers: 0, triangles: 0, draws: 0, tasks: [] }), GL = WebGL2RenderingContext.prototype, sizes = new WeakMap(), bound = {};
@@ -55,6 +52,27 @@ for (const place of process.argv.slice(2)) {
     for (const [name, at, many] of [["drawElements", 1], ["drawArrays", 2], ["drawElementsInstanced", 1, 4], ["drawArraysInstanced", 2, 3]]) over(name, (...a) => { m.draws++; m.triangles += (a[at] * (many ? a[many] : 1)) / 3; });
   });
   await page.goto(`${site}/places/index.json`);
+  // A JSON document has no viewport tag. Without it Chrome lays out a desktop-sized page on mobile.
+  const viewport = await page.evaluate((mobile) => {
+    if (mobile) {
+      const tag = document.createElement("meta");
+      tag.name = "viewport"; tag.content = "width=device-width, initial-scale=1";
+      document.head.append(tag);
+    }
+    return `${innerWidth}×${innerHeight}`;
+  }, !desktop);
+  if (viewport !== (desktop ? "1200×750" : "390×844")) throw new Error(`Unexpected speed test viewport: ${viewport}`);
+  // Count completed startup transfers, not the navigation that created the test page.
+  await wire.send("Network.enable");
+  wire.on("Network.responseReceived", (e) => names.set(e.requestId, new URL(e.response.url).pathname));
+  wire.on("Network.loadingFinished", (e) => {
+    const path = names.get(e.requestId);
+    if (!path) return;
+    names.delete(e.requestId);
+    total += e.encodedDataLength;
+    // The map limit covers local JSON and the CDN's versioned city JSON, not the catalog or JS.
+    if (/^(?:\/places\/|\/[a-z0-9-]+\/[a-z0-9-]+\/[a-f0-9]{16}\/).*\.json$/.test(path) && !path.endsWith("/index.json")) bytes += e.encodedDataLength;
+  });
   if (process.env.SLOW) await wire.send("Network.emulateNetworkConditions", { offline: false, latency: 85, downloadThroughput: 9e6 / 8, uploadThroughput: 1.5e6 / 8 });
   if (!desktop) await wire.send("Emulation.setCPUThrottlingRate", { rate: 4 });
   await page.evaluate(async ([place, tour]) => {
@@ -70,15 +88,18 @@ for (const place of process.argv.slice(2)) {
       await wait(1500);
       const from = performance.now(), walker = await m.city.explore("/avatars", "a"), until = performance.now();
       if (!walker) throw new Error("Nobody started to walk");
+      // The first picture on foot may still freeze the page, so the walk is only there after it.
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r))));
+      const seen = performance.now() - from;
       await wait(4000);
       const stops = m.tasks.filter(([at, long]) => at + long > from).map(([, long]) => long);
-      return { until: until - from, longest: Math.max(0, ...stops), over: stops.reduce((sum, long) => sum + Math.max(0, long - 50), 0) };
+      return { seen, until: until - from, longest: Math.max(0, ...stops), over: stops.reduce((sum, long) => sum + Math.max(0, long - 50), 0) };
     });
-    rows.push({ place, "walking after ms": Math.round(r.until), "longest freeze ms": Math.round(r.longest), "all freezes over 50 ms": Math.round(r.over) });
+    rows.push({ place, "walking after ms": Math.round(r.until), "first picture on foot after ms": Math.round(r.seen), "longest freeze ms": Math.round(r.longest), "all freezes over 50 ms": Math.round(r.over) });
     await context.close();
     continue;
   }
-  const opening = bytes;
+  const opening = bytes, totalOpening = total;
   const r = await page.evaluate(async () => {
     const chipOf = (gl) => gl?.getParameter(gl.getExtension("WEBGL_debug_renderer_info")?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER) ?? "unknown";
     const m = window.measured, wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -96,7 +117,7 @@ for (const place of process.argv.slice(2)) {
   });
   chip = r.chip;
   const mb = (n) => Math.round(n / 1e6);
-  rows.push({ place, "opens ms": Math.round(r.ready), "all in ms": Math.round(r.whole), "longest freeze ms": Math.round(r.longest), "shapes MB": mb(r.buffers), "page MB": mb(r.heap), "data to open MB": +(opening / 1e6).toFixed(2), "M triangles": +(r.triangles / 1e6).toFixed(2), draws: Math.round(r.draws) });
+  rows.push({ place, viewport, "opens ms": Math.round(r.ready), "all in ms": Math.round(r.whole), "longest freeze ms": Math.round(r.longest), "shapes MB": mb(r.buffers), "page MB": mb(r.heap), "data to open MB": +(opening / 1e6).toFixed(2), "total to open MB": +(totalOpening / 1e6).toFixed(2), "M triangles": +(r.triangles / 1e6).toFixed(2), draws: Math.round(r.draws) });
   await context.close();
 }
 const about = `${cpus()[0]?.model.trim()}, ${type()} ${release()} ${arch()}, ${process.env.CHANNEL ?? "chromium"} ${browser.version()}, graphics: ${chip}`;

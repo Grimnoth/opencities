@@ -201,6 +201,15 @@ test("Seoul uses its own local face, with the same bundled fallback as other Kor
   assert.notEqual(toSVG(seoul, { ...sign, outer: "left" }), toSVG(seoul, { ...sign, outer: "right" }));
 });
 
+test("Korean plates end in a rounded white cap, wider than the rest of their edge", () => {
+  const sign = { name: "인사동6길", name2: "Insadong 6-gil", outer: "left" };
+  const shapes = [...toSVG("korea", sign).matchAll(/ d="(M[^"]+)Z"/g)].slice(0, 2)
+    .map(([, d]) => d.slice(1).split(" ").map(p => p.split(",").map(Number)));
+  const [white, blue] = shapes.map(points => ({ points, left: Math.min(...points.map(p => p[0])), top: Math.min(...points.map(p => p[1])) }));
+  assert.ok(blue.left - white.left > 3 * (blue.top - white.top));
+  assert.ok(white.points.filter(([x]) => x - white.left < 3).length > 4, "the tip is round");
+});
+
 test("restyling removes bridge approaches without moving the other names onto different nodes", () => {
   const place = { id: "br/sao-paulo", center: [-23.56, -46.66] };
   const data = { ...file, nodes: [11, 12, 13], names: [["Ponte das Bandeiras"], ["Rua Augusta"], ["Avenida Brasil"], ["Alameda Jaú"]],

@@ -1,4 +1,5 @@
 import { onlyPlaces } from "../../scripts/clearing.mjs";
+import { kindsIf, type FileKind } from "../../scripts/kinds.mjs";
 import { type Listed, REPO } from "./brand.ts";
 import { titled } from "./titled.ts";
 
@@ -19,10 +20,10 @@ export type Spoke = { who: string; at: string; yes: boolean } | null;
 /** What its files need: only places with their own scripts, more than that, or `.github`, which no merge train takes. */
 export type Reach = "places" | "site" | "github";
 /** `review` is the link of Claude's check, which no other review of any version has. */
-export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[] };
+export type QueuePull = { number: number; head: string; review: string | null; title: string; author: string | null; created: string; kind: Kind; /** What its files are, for the rules of lib/rules.ts, which know who can merge. */ kinds?: FileKind[]; state: State; why: Why[]; checks: { name: string; result: Result }[]; claude: Claude; labels: string[]; assigned: string[]; draft: boolean; /** The job for small changes may land it by itself. */ small: boolean; /** Its checks, Claude's review or a merge train haven't come for over an hour, so somebody has to look. */ slow: boolean; /** Somebody else wrote on it or reviewed it, or took it off a train, so the job for small changes leaves it to them. */ helper: string | null; /** When its last check ended. */ since?: number | null; /** The second read left it to a person. */ second?: boolean; spoke?: Spoke; reach?: Reach; /** Those of "assigned" whom it is assigned to, and not only asked for a review. */ owners?: string[] };
 /** How a pull request got into main: by itself, on somebody's Go with a merge train, or merged by hand. `commit` is when its merge commit was made, to tell whether the live site has it. */
 export type Landing = { at: string; how: "itself" | "go" | "hand"; by: string | null; commit: string | null };
-export type Merged = { number: number; title: string; author: string | null } & Landing;
+export type Merged = { number: number; title: string; author: string | null; kinds?: FileKind[] } & Landing;
 export type Queue = { at: string; pulls: QueuePull[]; merged: Merged[]; mergedCount: number; /** There are more open pull requests than were read, so these are only the oldest. */ more: boolean; main: { result: Result; sha: string } | null; /** The newest commit of main when this was read. A Go says that its reader saw the pull request beside it. */ tip: string | null; running: boolean; behind: number | null };
 
 /** The checks that must pass before a merge, from the workflow Check, and the one that only informs, from Sizes. */
@@ -111,9 +112,10 @@ const placesOf = (paths: string[]) => [...new Set(paths.flatMap((p) => PLACE.exe
 
 /** What can change while the files stay the same, so it is all that a page asks for again. */
 export type Moving = Pick<PullNode, "number" | "headRefOid" | "isDraft" | "mergeable" | "author" | "labels" | "assignees" | "reviewRequests" | "reviews" | "comments" | "commits">;
-export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "spoke" | "owners">;
+export type Live = Pick<QueuePull, "head" | "review" | "state" | "why" | "checks" | "claude" | "labels" | "assigned" | "draft" | "small" | "slow" | "helper" | "since" | "second" | "spoke" | "owners">;
 /** Checks and Claude's review usually take under half an hour together. In December 2026 half of the merge trains came within 26 minutes, and the slowest of 60 after 2 hours. */
-const LONG = 3600_000, TRAINS = 2 * LONG;
+const LONG = 3600_000;
+export const TRAINS = 2 * LONG;
 /** Where a pull request stands. `small` says whether its files alone make it a small change. */
 export function standing(pr: Moving, small: boolean, now: Date): Live {
   const commit = list(pr.commits)[0]?.commit, contexts = list(commit?.statusCheckRollup?.contexts), labels = list(pr.labels).map((l) => l.name);
@@ -155,7 +157,9 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   const ends = contexts.flatMap((c) => (c.checkSuite && c.completedAt ? [Date.parse(c.completedAt)] : [])), since = ends.length ? Math.max(...ends) : Date.parse(commit?.committedDate ?? "");
   // A train that leaves a cleared one behind, as when main has changed one of its files, says so only in its own report. So a mark that nothing came of asks a person again.
   const slow = state === "train" ? now.getTime() - Date.parse(mark?.createdAt ?? "") > TRAINS : !checks.some((c) => c.result === "wait") && (!passed(checks) || claude === "none" || claude === "reading") && now.getTime() - since > LONG;
-  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, spoke, owners: list(pr.assignees).map((a) => a.login) };
+  // The second read of site and map code, which is a no as soon as it says anything but yes. A person's Go doesn't need it.
+  const again = contexts.find((c) => c.context === "claude-second-read" && c.creator?.login === "github-actions"), second = !!again && again.state !== "SUCCESS" && (again.state !== "PENDING" || UNSURE.test(again.description ?? ""));
+  return { head: pr.headRefOid, review: claudesCheck(contexts)?.targetUrl ?? null, state, why, checks, claude, labels, assigned, draft: pr.isDraft, small: alone, slow, helper: person ? person.author?.login ?? "?" : null, since: Number.isFinite(since) ? since : null, second, spoke, owners: list(pr.assignees).map((a) => a.login) };
 }
 /** One open pull request as the page shows it. `places` are the ones on the map, for their names. */
 export function pullOf(pr: PullNode, live: (id: string) => boolean, places: Listed[] = [], now = new Date()): QueuePull {
@@ -164,7 +168,7 @@ export function pullOf(pr: PullNode, live: (id: string) => boolean, places: List
   const ids = new Set(files.map((f) => SMALL.exec(f)?.[1]));
   const small = files.length > 0 && files.length === total && files.length <= MOST && ids.size === 1 && !ids.has(undefined) && live([...ids][0]!) && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED");
   const reach = files.some((f) => f.startsWith(".github/")) ? "github" : files.length > 0 && files.length >= total && onlyPlaces(files, places.map((p) => p.id)) ? "places" : "site";
-  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), reach, ...standing(pr, small, now) };
+  return { number: pr.number, title: titled(pr.title, placesOf(files), places, files.length >= total), author: pr.author?.login ?? null, created: pr.createdAt, kind: kindOf(list(pr.files), total, live), kinds: kindsIf(files, files.length === total && list(pr.files).every((f) => f.changeType === "ADDED" || f.changeType === "MODIFIED"), live), reach, ...standing(pr, small, now) };
 }
 /** How one landed. A merge train pushes as whoever runs it, so its mark says whose Go it was, and the label says that nobody had to say anything. */
 export function landingOf(n: Pick<Landed, "mergedAt" | "mergedBy" | "mergeCommit" | "labels" | "commits">): Landing {
@@ -193,7 +197,7 @@ export function shapeQueue(pages: Answer[], live: (id: string) => boolean, at: s
   pulls.sort((a, b) => STATES.indexOf(a.state) - STATES.indexOf(b.state) || a.created.localeCompare(b.created));
   // Another merge between two pages can put one pull request on both.
   const found = [...new Map(pages.flatMap((p) => p.search?.nodes ?? []).map((n) => [n?.number, n])).values()];
-  const merged = found.filter((n): n is Landed & NonNullable<Found["nodes"][number]> => !!n?.number && !!n.mergedAt).map((n) => ({ number: n.number, title: titled(n.title, placesOf(list(n.files).map((f) => f.path)), places, (n.files?.totalCount ?? 0) <= list(n.files).length), author: n.author?.login ?? null, ...landingOf(n) })).sort((a, b) => b.at.localeCompare(a.at)).slice(0, LISTED);
+  const merged = found.filter((n): n is Landed & NonNullable<Found["nodes"][number]> => !!n?.number && !!n.mergedAt).map((n) => ({ number: n.number, title: titled(n.title, placesOf(list(n.files).map((f) => f.path)), places, (n.files?.totalCount ?? 0) <= list(n.files).length), author: n.author?.login ?? null, kinds: kindsIf(list(n.files).map((f) => f.path), (n.files?.totalCount ?? 0) <= list(n.files).length), ...landingOf(n) })).sort((a, b) => b.at.localeCompare(a.at)).slice(0, LISTED);
   return { at, pulls, merged, mergedCount: Math.max(found.length, first.search?.issueCount ?? 0), more, tip: first.repository.defaultBranchRef?.target.history.nodes[0]?.oid ?? null, ...mainOf(first.repository.defaultBranchRef?.target.history.nodes ?? []), behind: first.repository.ref?.compare?.aheadBy ?? null };
 }
 

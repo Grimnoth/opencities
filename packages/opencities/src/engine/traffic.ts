@@ -58,6 +58,32 @@ function join(roads: Road[], least: number, oneWay: boolean): Road[] {
   return out;
 }
 
+/** Pieces of `roads` and `decks` by their place in the list. */
+export type Drive = ["roads" | "decks", number][];
+/** One line of [east, north, height] in meters along all pieces of a drive. On the ground it has a point every 8 m, to follow it. Where a bridge and the ground's road overlap, the bridge counts. */
+export function driveOf(pieces: Drive, roads: number[][], decks: number[][], ground: (x: number, y: number) => number) {
+  type Spot = [number, number, number];
+  const line: Spot[] = [];
+  let raised = false, width = Infinity;
+  for (const [list, i] of pieces) {
+    const up = list === "decks", [wide, ...flat] = up ? decks[i] : roads[i], step = up ? 3 : 2;
+    const own: Spot[] = [];
+    for (let k = 0; k < flat.length; k += step) {
+      const x = flat[k] / 2, y = flat[k + 1] / 2, last = own[own.length - 1];
+      if (up) { own.push([x, y, flat[k + 2] / 2]); continue; }
+      const parts = last ? Math.ceil(Math.hypot(x - last[0], y - last[1]) / 8) : 1;
+      for (let j = 1; j <= parts; j++) { const t = last ? j / parts : 1, px = last ? last[0] + (x - last[0]) * t : x, py = last ? last[1] + (y - last[1]) * t : y; own.push([px, py, ground(px, py)]); }
+    }
+    if (line.length) {
+      const past = (p: Spot, [a, b]: Spot[], from: Spot) => (p[0] - from[0]) * (b[0] - a[0]) + (p[1] - from[1]) * (b[1] - a[1]) > 0.1;
+      if (up || !raised) while (line.length > 1 && !past(own[0], own, line[line.length - 1])) line.pop();
+      else { const ways = line.slice(-2); while (own.length > 1 && !past(own[0], ways, ways[1])) own.shift(); }
+    }
+    line.push(...own); raised = up; width = Math.min(width, wide);
+  }
+  return { width, line: line.flat() };
+}
+
 /** Where cars wait on one route, from its crossings. Crossings close together count as one, so nobody waits in the middle. */
 export function stopsOf(crossings: { at: number; half: number; first: boolean }[], total: number): Stop[] {
   const groups: { from: number; to: number; first: boolean; last: boolean }[] = [];

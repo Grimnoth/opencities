@@ -24,6 +24,11 @@ export type Business = { id: string; name: string; category: string; at: [lat: n
 export type Edits = { buildings: Record<string, BuildingEdit>; businesses: Business[] };
 
 export const flatten = ([lat0, lon0]: [number, number]) => ([lat, lon]: [number, number]) => [(lon - lon0) * 111320 * Math.cos((lat0 * Math.PI) / 180) * 2, (lat - lat0) * 111320 * 2];
+/** The page of a named spot in a park: the nearest with that kind and name, because two peaks can share a name. The spot is in the half meters of `flatten`. */
+export const sightAt = (sights: Record<string, Sight>, center: [number, number], kind: Sight["kind"], name: string, [x, y]: number[]) => {
+  const flat = flatten(center), far = (s: Sight) => { const [e, n] = flat(s.at); return Math.hypot(e - x, n - y); };
+  return Object.entries(sights).filter(([, s]) => s.kind === kind && s.name === name).sort((a, b) => far(a[1]) - far(b[1]))[0]?.[0];
+};
 const ROOF = { flat: 0, pointed: 1, dome: 2, gable: 3, slope: 4 }, WINDOWS = { auto: 0, glass: 1, bands: 2, none: 3, separate: 4, lit: 5 };
 /** Contributed buildings are numbered from their map id, so one never changes when another is added. */
 export const CONTRIBUTED = 1_000_000;
