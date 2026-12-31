@@ -3,7 +3,8 @@ import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { addHouses, clearTrees, missing, roofsFrom, withHeights } from "../src/builder/houses.mjs";
+import { fileURLToPath } from "node:url";
+import { offStreets, addHouses, clearTrees, loadOf, missing, roofsFrom, withHeights } from "../src/builder/houses.mjs";
 import { listed, mappedOf } from "../src/builder/overture.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
 
@@ -53,6 +54,10 @@ test("a scan says how high a roof is, that nothing stands there, or that it neve
   assert.ok(Math.abs(roofsFrom({ roof: flat(170), ground: flat(-32768), half, n }, hills)(b) - 7) < 0.01);
   assert.equal(roofsFrom({ roof: flat(-32768), ground: flat(100), half, n }, hills)(b), null);
   assert.equal(roofsFrom({ roof: flat(-32768), ground: flat(-32768), half, n }, hills)(b), undefined);
+  // A map that was never measured has no ground of its own to count from, so the scan's ground beside the house is used.
+  const ground = flat(120), roof = flat(-32768);
+  for (let r = 15; r < 25; r++) for (let c = 15; c < 25; c++) { ground[r * n + c] = -32768; roof[r * n + c] = 180; }
+  assert.ok(Math.abs(roofsFrom({ roof, ground, half, n })(b) - 6) < 0.01);
 });
 
 test("houses go into a finished map, trees inside them go, and a second run changes nothing", async () => {
@@ -62,7 +67,7 @@ test("houses go into a finished map, trees inside them go, and a second run chan
   const trees = Buffer.alloc(12);
   [[-42 * 2, -795 * 2, 1], [0, 0, 1]].flat().forEach((v, i) => trees.writeInt16LE(v, i * 2));
   writeFileSync(join(folder, "trees.bin"), trees);
-  const run = () => addHouses(folder, () => {}, { read: async () => all }), open = () => readFileSync(join(folder, "scene.json"), "utf8");
+  const run = () => addHouses(folder, () => {}, { read: async () => all, load: () => 0 }), open = () => readFileSync(join(folder, "scene.json"), "utf8");
   const made = await run(), once = open(), scene = JSON.parse(once);
   assert.deepEqual([made.own, made.joined], [10, 49]);
   assert.deepEqual(scene.buildings[0], first[0]);
@@ -93,4 +98,36 @@ test("Overture's copy of OpenStreetMap gives each building its map id, and its b
   assert.deepEqual(from("w123@4", { is_underground: true }), []);
   assert.deepEqual(mappedOf({ sources: [{ dataset: "Google Open Buildings", record_id: "x" }], geometry: { type: "Polygon", coordinates: [ring] } }), []);
   assert.deepEqual(listed("<Key>a/b.parquet</Key><Key>a/c.txt</Key><Prefix>release/2026-12-16.0/</Prefix><NextContinuationToken>q</NextContinuationToken>"), { folders: ["2026-12-16.0"], files: ["a/b.parquet"], next: "q" });
+});
+
+test("a map that would grow too heavy gets plainer blocks, and only the steps that may fit are measured", async () => {
+  const folder = mkdtempSync(join(tmpdir(), "plain-")), all = town(400).map(([i, x, y]) => house(i, x, y, { m: 6 }));
+  writeFileSync(join(folder, "place.json"), JSON.stringify({ name: "Here", country: "Nowhere", center: [0, 0], reach: 1000, most: 300, counts: { mapped: 400, drawn: 1 } }));
+  writeFileSync(join(folder, "scene.json"), JSON.stringify({ buildings: [row("w1", 6, square(-60, -900))], roads: [] }));
+  const corners = (scene) => scene.buildings.reduce((sum, b) => sum + b.length / 2 - 1, 0), told = [];
+  const run = (limit) => addHouses(folder, () => {}, { read: async () => all, load: (_, scene) => { told.push(corners(scene)); return (corners(scene) / limit) * 0.97; } });
+  await run(1e9);
+  const [first] = told.splice(0), limit = Math.round(first * 0.6);
+  await run(limit);
+  assert.equal(told[0], first);
+  assert.equal(told[1], 4, "the map without any block");
+  assert.ok(told.at(-1) <= limit, `${told} for ${limit}`);
+  assert.ok(told.length <= 5, `${told}`);
+  const before = readFileSync(join(folder, "scene.json"), "utf8");
+  assert.equal(await addHouses(folder, () => {}, { read: async () => all, load: (_, scene) => 0.96 + corners(scene) / 1e4 }), null);
+  // Without blocks there is room, but even the plainest ones are too heavy.
+  assert.equal(await addHouses(folder, () => {}, { read: async () => all, load: (_, scene) => (corners(scene) > 4 ? 1.5 : 0.5) }), null);
+  assert.equal(readFileSync(join(folder, "scene.json"), "utf8"), before, "a map without room stays as it is");
+});
+
+test("a house that a street runs through is left out", () => {
+  const rows = [[1, 10, 0, 0, 20, 0, 20, 20, 0, 20], [0, 10, 40, 0, 60, 0, 60, 20, 40, 20], [0, 10, 200, 90, 230, 90, 230, 120, 200, 120]];
+  assert.deepEqual(offStreets(rows, [[8, 50, -100, 50, 100], [2, 10, -100, 10, 100]]), [rows[0], rows[2]], "a path of 2 m may pass");
+  assert.deepEqual(offStreets(rows, [[8, 0, 105, 400, 105]]), rows.slice(0, 2));
+});
+
+test("the share of its limits that a real map takes falls with its buildings", async () => {
+  const folder = fileURLToPath(new URL("../../../places/gb/aldershot/", import.meta.url)), scene = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
+  const all = await loadOf(folder, scene), fewer = await loadOf(folder, { ...scene, buildings: scene.buildings.slice(0, scene.filled) });
+  assert.ok(all < 1 && fewer > 0 && fewer < all, `${fewer} and ${all}`);
 });

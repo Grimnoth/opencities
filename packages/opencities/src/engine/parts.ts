@@ -153,6 +153,8 @@ function partWriter(parts: Part[], known: (id: string | 0) => number, ground: Gr
     // Floors are counted up to the gutter, because no window fits where a roof cuts through it.
     const pitch = roof === ROOF.point || roof === ROOF.gable || roof === ROOF.slope || roof === ROOF.vault || roof === ROOF.terrace, seed = (group * 7.31) % 97, drawn = [seed, kind, facade, single ? top + (top > 5.8 ? 1.2 : 0.3) : pitch && rise <= 12 ? Math.max(eaves, 2) : top];
     const bay = bayOf(facade, kind, tops.get(group)!, seed, style?.front);
+    // The walls of a lime-washed cube tell the shader how high the ground and the gutter are, in decimeters in one number below 0. It paints their small openings from far away.
+    const cube = (roof === ROOF.vault || roof === ROOF.terrace) && facade === FACADE.plain && !base2, about = cube ? [seed, kind, facade, -(Math.round(Math.min(99, lift) * 10) + 1000 * Math.round(Math.min(99, eaves - lift) * 10))] : drawn;
     const wallPaint = rgb(wallColor), local = pitch && !wallColor && style?.pitched !== undefined ? style.tiles : undefined;
     // Where flat roofs have a paint of their own, such as Seoul's green, a sloped one without a recorded color gets the local tiles instead. Only an ordinary low house gets any of them. A temple or a tower gets the first, the plainest.
     const roofPaint = roofColor ? rgb(roofColor) : local ? rgb(local[tops.get(group)! <= 13 ? Math.floor(rollOf(group, 8) * local.length) : 0]) : roof ? wallPaint : rgb("");
@@ -237,9 +239,9 @@ function partWriter(parts: Part[], known: (id: string | 0) => number, ground: Gr
       if (within) ring.forEach((a, i) => {
         const j = (i + 1) % ring.length, b = ring[j], p = within[i], q = within[j], len = p.distanceTo(q);
         if (len < 0.01) return;
-        const n = [-(q.y - p.y) / len, 0, -(q.x - p.x) / len];
+        const n = [-(q.y - p.y) / len, 0, -(q.x - p.x) / len], inside = [seed, kind, FACADE.plain, top];
         for (const [s, up] of [[a, top], [b, top], [q, top], [a, top], [q, top], [p, top]] as const) put([s.x, s.y, up], [0, 1, 0], 0, -1, wallPaint);
-        for (const [s, up] of [[q, eaves], [p, eaves], [p, top], [q, eaves], [p, top], [q, top]] as const) put([s.x, s.y, up], n, 0, 0.01, wallPaint, undefined, [seed, kind, FACADE.plain, top]);
+        for (const [s, up] of [[q, eaves], [p, eaves], [p, top], [q, eaves], [p, top], [q, top]] as const) put([s.x, s.y, up], n, 0, up, wallPaint, undefined, inside);
       });
     } else if (roof === ROOF.point) {
       const [l0, l1] = reach(along), [w0, w1] = reach(across), long = (l1 - l0) / 2, wide = (w1 - w0) / 2, ridge = long > wide * 1.4 ? long - wide : 0;
@@ -289,23 +291,33 @@ function partWriter(parts: Part[], known: (id: string | 0) => number, ground: Gr
     // next one starts, but only on matching edges facing the same way.
     const above = !roof && top2 / 2 < tops.get(group)! ? beside.get(group)?.filter((o) => o.base > base2 / 2 && o.base < top2 / 2 && o.eaves >= top2 / 2) : undefined;
     let bays = single ? Math.floor(Math.abs(x0 * 31 + y0 * 17)) % 97 : 0;
+    let corner = -1, span = 0, count = 0;
     outline.forEach((a, i) => {
       const b = outline[(i + 1) % outline.length], len = a.distanceTo(b);
+      if (cube) {
+        // The end of a vault is cut into strips, but its openings belong to the whole wall. A very short wall has none.
+        const at = ring.indexOf(a);
+        if (at >= 0) { corner = at; bays = Math.ceil(bays); span = a.distanceTo(ring[(at + 1) % ring.length]); count = span < 1.8 ? 0 : Math.max(1, Math.round(span / bay)); }
+      }
       if (len < 0.01) return;
-      const nx = (b.y - a.y) / len, nz = (b.x - a.x) / len, whole = len > bay * 1.5, from = whole ? Math.ceil(bays) : bays;
-      const to = from + (whole ? Math.round(len / bay) : len / bay);
+      const nx = (b.y - a.y) / len, nz = (b.x - a.x) / len, whole = len > bay * 1.5;
+      let from = whole ? Math.ceil(bays) : bays, to = from + (whole ? Math.round(len / bay) : len / bay);
+      if (cube) {
+        const along = (p: THREE.Vector2) => Math.floor(bays) + (count * ring[corner].distanceTo(p)) / span;
+        [from, to] = [along(a), along(b)];
+      }
       let ha = upTo(a), hb = upTo(b);
       if (above) for (const o of above) {
         if (o.ring.some((q, j) => q.equals(a) && o.ring[(j + 1) % o.ring.length].equals(b))) ha = hb = Math.min(ha, o.base + lift);
       }
       const low = base + foot;
-      const first = all.put(a.x, low, -a.y, nx, 0, nz, from, base, drawn, wallPaint);
-      all.put(b.x, low, -b.y, nx, 0, nz, to, base, drawn, wallPaint);
-      const over = all.put(b.x, hb + foot, -b.y, nx, 0, nz, to, hb, drawn, wallPaint);
+      const first = all.put(a.x, low, -a.y, nx, 0, nz, from, base, about, wallPaint);
+      all.put(b.x, low, -b.y, nx, 0, nz, to, base, about, wallPaint);
+      const over = all.put(b.x, hb + foot, -b.y, nx, 0, nz, to, hb, about, wallPaint);
       all.again(first);
       all.again(over);
-      all.put(a.x, ha + foot, -a.y, nx, 0, nz, from, ha, drawn, wallPaint);
-      bays = to;
+      all.put(a.x, ha + foot, -a.y, nx, 0, nz, from, ha, about, wallPaint);
+      if (!cube || ring.includes(b)) bays = to;
       // Windows under the roof, in a gable that is otherwise a bare wall: on each side of the ridge, and further out and up where a large one has room.
       const [crest, side, up, foot2] = ha > hb ? [a, b, ha, hb] : [b, a, hb, ha], fall = (up - foot2) / len;
       if (!attic || up - foot2 < 2.6 || len < 2.4) return;
