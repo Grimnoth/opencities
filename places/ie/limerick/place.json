@@ -1,0 +1,175 @@
+{
+  "id": "ie/limerick",
+  "name": "Limerick",
+  "region": "Munster",
+  "country": "Ireland",
+  "names": {
+    "zh": {
+      "name": "利默里克",
+      "region": "芒斯特省"
+    },
+    "es": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "fr": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "ja": {
+      "name": "リムリック",
+      "region": "Munster"
+    },
+    "de": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "pt": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "it": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "ko": {
+      "name": "리머릭",
+      "region": "Munster"
+    },
+    "hi": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "pl": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "ru": {
+      "name": "Лимерик",
+      "region": "Munster"
+    },
+    "he": {
+      "name": "לימריק",
+      "region": "Munster"
+    },
+    "fi": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "ar": {
+      "name": "ليمريك",
+      "region": "Munster"
+    },
+    "id": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "tr": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "vi": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "ne": {
+      "name": "Limerick",
+      "region": "Munster"
+    },
+    "th": {
+      "name": "ลิเมอริก",
+      "region": "Munster"
+    }
+  },
+  "kind": "city",
+  "center": [
+    52.6645,
+    -8.6245
+  ],
+  "reach": 2800,
+  "population": 94192,
+  "populationSource": "https://www.openstreetmap.org/relation/14043380",
+  "qualifies": "Limerick has about 94,192 people.",
+  "osm": "relation/14043380",
+  "wikidata": "Q133315",
+  "style": "limerick",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 28230,
+    "drawn": 28230,
+    "recorded": 39,
+    "floors": 4875,
+    "guessed": 23316,
+    "sections": 8885,
+    "bridges": 57,
+    "trees": 70390,
+    "mappedTrees": 10390,
+    "canopy": 206193
+  },
+  "relief": 24,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      52.6698,
+      -8.6256
+    ],
+    "facing": 135,
+    "distance": 260,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      52.6697,
+      -8.6283
+    ],
+    "facing": 90,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"r1304392","name":"King John's Castle","wikidata":"Q2533198","names":{"zh":"約翰王城堡","es":"Castillo del Rey Juan","fr":"Château du Roi Jean","ja":"キングジョンズ・カッスル","de":"King John’s Castle","pt":"Castelo do Rei João","it":"King John's Castle","ru":"Замок Короля Иоанна","fi":"Limerickin linna"}},
+    {"id":"w87651393","name":"St Mary's Cathedral","wikidata":"Q2558819","names":{"zh":"聖馬利亞座堂","es":"Catedral de Santa María, Limerick","fr":"Cathédrale Sainte-Marie de Limerick","ja":"聖メアリー聖堂","it":"Cattedrale di Santa Maria","pl":"Katedra Najświętszej Maryi Panny w Limerick","ru":"Собор Святой Девы Марии"}},
+    {"id":"r7374756","name":"St John's Cathedral","wikidata":"Q970068","names":{"zh":"聖約翰大教堂","es":"Catedral de San Juan","fr":"Cathédrale Saint-Jean de Limerick","de":"Cathedral St. John the Baptist","it":"Cattedrale di San Giovanni","pl":"Katedra św. Jana w Limerick","ru":"Собор Святого Иоанна","id":"Katedral Limerick","tr":"St.John Katedrali"}},
+    {"id":"w87651394","name":"Hunt Museum","wikidata":"Q2659085","names":{"zh":"汉特博物馆","fr":"Hunt Museum","ja":"ハント博物館","de":"Hunt Museum","pt":"Museu Hunt","ru":"Музей Хант"}},
+    {"id":"r1605654","name":"Milk Market","wikidata":"Q55046856","names":{}}
+  ],
+  "private": [
+    "w160766660"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2023"
+    }
+  ]
+}

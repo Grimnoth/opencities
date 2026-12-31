@@ -1,0 +1,230 @@
+{
+  "id": "ph/manila",
+  "name": "Manila",
+  "region": "Metro Manila",
+  "country": "Philippines",
+  "names": {
+    "zh": {
+      "name": "马尼拉",
+      "region": "马尼拉大都会"
+    },
+    "es": {
+      "name": "Manila",
+      "region": "Gran Manila"
+    },
+    "fr": {
+      "name": "Manille",
+      "region": "Grand Manille"
+    },
+    "ja": {
+      "name": "マニラ",
+      "region": "マニラ首都圏"
+    },
+    "de": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "pt": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "it": {
+      "name": "Manila",
+      "region": "Regione Capitale Nazionale"
+    },
+    "ko": {
+      "name": "마닐라",
+      "region": "마닐라"
+    },
+    "hi": {
+      "name": "मनीला",
+      "region": "Metro Manila"
+    },
+    "pl": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "ru": {
+      "name": "Манила",
+      "region": "Национальный столичный регион"
+    },
+    "he": {
+      "name": "מנילה",
+      "region": "מטרו מנילה"
+    },
+    "fi": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "ar": {
+      "name": "مانيلا",
+      "region": "Metro Manila"
+    },
+    "id": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "tr": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "vi": {
+      "name": "Manila",
+      "region": "Metro Manila"
+    },
+    "ne": {
+      "name": "मनिला",
+      "region": "Metro Manila"
+    },
+    "th": {
+      "name": "มะนิลา",
+      "region": "Metro Manila"
+    }
+  },
+  "kind": "city",
+  "center": [
+    14.585,
+    120.982
+  ],
+  "reach": 2600,
+  "elevation": 6.1,
+  "completed": [
+    {
+      "id": "w223373145",
+      "why": "The page says that homeowners are beginning to move in",
+      "source": "https://newswav.com/article/anchor-land-delivers-on-its-commitments-across-five-projects-in-2026-A2612_PRvtqe",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w533298894",
+      "why": "The page says that the 47th floor was topped up on April 27, 2017",
+      "source": "https://pep.inquirer.net/8/manila-condo-holds-topping-ceremony-47th-floor",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w1061261885",
+      "why": "The page says that its 40 floors were topped off on May 29, 2023, one year before the units are ready",
+      "source": "https://www.vistaresidences.com.ph/blog/vista-residences-topping-off-ceremony-plumeria-heights",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w1063921925",
+      "why": "The page says that both towers of 45 floors are topped off",
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Manila",
+      "checked": "2026-12-28"
+    },
+    {
+      "id": "w548866883",
+      "why": "The page says that the tower is topped off",
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Manila",
+      "checked": "2026-12-28"
+    }
+  ],
+  "population": 1902590,
+  "populationSource": "https://www.openstreetmap.org/relation/103703",
+  "qualifies": "Manila has about 1,902,590 people.",
+  "osm": "relation/103703",
+  "wikidata": "Q1461",
+  "style": "manila",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 41325,
+    "drawn": 44157,
+    "recorded": 37499,
+    "floors": 5176,
+    "guessed": 1482,
+    "sections": 3981,
+    "bridges": 461,
+    "trees": 17090,
+    "mappedTrees": 4967,
+    "canopy": 12123
+  },
+  "relief": 12,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      14.5869,
+      120.9813
+    ],
+    "facing": 330,
+    "distance": 1500,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      14.58159,
+      120.97666
+    ],
+    "facing": 59
+  },
+  "landmarks": [
+    {"id":"r18787903","name":"Rizal Monument","wikidata":"Q7339077","names":{"zh":"黎刹纪念碑","es":"Monumento a José Rizal","id":"Monumen Rizal"}},
+    {"id":"r61326","name":"National Museum of Fine Arts","wikidata":"Q123815605","names":{"zh":"國家美術博物館","es":"Museo Nacional de Bellas Artes","fr":"Musée national des beaux-arts","ja":"国立美術館","it":"Museo nazionale delle belle arti","ru":"Национальный музей изящных искусств"}},
+    {"id":"w331777144","name":"Manila Cathedral","wikidata":"Q773443","names":{"zh":"马尼拉圣母无原罪圣殿主教座堂","es":"Catedral de Manila","fr":"Cathédrale de Manille","ja":"マニラ大聖堂","de":"Kathedrale von Manila","it":"Cattedrale di Manila","pl":"Katedra w Manili","ru":"Кафедральный собор Манилы","he":"קתדרלת מנילה","id":"Katedral Manila","th":"มหาวิหารมะนิลา"}},
+    {"id":"w89571506","name":"San Agustin Church","wikidata":"Q1306513","names":{"zh":"圣奥斯定堂","es":"Iglesia de San Agustín","fr":"Église San Agustin","ja":"サン・アグスティン教会","de":"San Agustín","it":"Chiesa di San Agustín","ko":"성 어거스틴 성당","ru":"Церковь Святого Августина","he":"כנסיית אגוסטין הקדוש במנילה","id":"Gereja Santo Agustinus","vi":"Nhà thờ San Agustin","ne":"सान अगुस्टिन चर्च"}},
+    {"id":"w119985329","name":"San Sebastian Church","wikidata":"Q174968","names":{"zh":"圣塞巴斯弟盎圣殿","es":"Basílica de San Sebastián","fr":"Basilique Saint-Sébastien de Manille","ja":"サン・セバスチャン教会（マニラ）","de":"Basílica de San Sebastián","pt":"Basílica Menor de San Sebastián","it":"Basilica minore di San Sebastian","ru":"Церковь Святого Себастьяна","he":"כנסיית סן סבסטיאן","id":"Basilika Santo Sebastianus, Manila"}}
+  ],
+  "private": ["n4443296989", "w1457593150", "w161271204", "w179223733", "w179223881", "w179226740", "w182992309", "w182994363", "w183693750", "w183693764", "w184098146", "w184709861", "w184710389", "w223373119", "w264858450", "w264858455", "w267200612", "w267200614", "w288740621", "w308676767", "w309598701", "w37869348", "w390376816", "w437145287", "w542688315", "w762424884", "w762760512", "w827996112", "w992588309"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/119985329",
+      "used": "Shape of San Sebastian Church"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/18787903",
+      "used": "Shape of Rizal Monument"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/331777144",
+      "used": "Shape of Manila Cathedral"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/89571506",
+      "used": "Shape of San Agustin Church"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/61326",
+      "used": "Shape of National Museum of Fine Arts"
+    }
+  ],
+  "heights": "Recorded heights and floors where OpenStreetMap has them, about one building in seven. The rest are satellite estimates from 2023, good to a few meters, and too low above about 90 m"
+}

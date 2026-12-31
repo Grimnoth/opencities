@@ -523,12 +523,12 @@ const fragment = /* glsl */ `
 // Four faces for the shop. Both sides of the cloth share a face.
 const STRIDE = 18, SLOT = (4 * 6 + 2 * 6 + 2 * 3) * STRIDE;
 type Point = [along: number, high: number, out: number];
-function build(data: Float32Array, slot: number, sign: Sign, front: Front, color: string, open: number) {
+function build(data: Float32Array, slot: number, sign: Sign, front: Front, color: string, open: number, cloths?: string[]) {
   const { x, z, nx, nz, shop } = sign, { left, right, sill, floor, top, awning } = front;
   const width = right - left, bottom = sill - 0.05, seed = seedOf(shop.id), kind = waresOf(shop);
   const rgb = (c: string | number) => new THREE.Color(c);
   const tint = seed * 41 % 1, frame = tint < 0.16 ? rgb(0x24262a) : tint < 0.32 ? rgb(0x492f24) : rgb(color).multiplyScalar(0.45);
-  const cloth = rgb(CLOTHS[Math.floor(seed * 103 % 1 * CLOTHS.length)]);
+  const colors = cloths ?? CLOTHS, cloth = rgb(colors[Math.floor(seed * 103 % 1 * colors.length)]);
   let i = slot * SLOT;
   const face = (part: number, normal: THREE.Vector3, a: Point, b: Point, c: Point, d?: Point) => {
     const paint = part >= 2 ? cloth : frame;
@@ -557,7 +557,7 @@ function build(data: Float32Array, slot: number, sign: Sign, front: Front, color
 }
 
 /** Windows use the same slots as the signs, but wait until all nearby signs have a wall. */
-export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniforms: Record<string, THREE.IUniform>, small: boolean, shown: (Sign | null)[], taken: Map<string, Sign[]>, colorOf: (kind: string) => string, plates?: (x: number, z: number) => Plate[], /** 1 while a shop is open, 0 while it is closed, and a half when nobody knows. */ openAt: (i: number) => number = () => 0.5, /** Told which window fits, once that is known. */ fitted: (i: number, front: Front | null) => void = () => {}) {
+export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniforms: Record<string, THREE.IUniform>, small: boolean, shown: (Sign | null)[], taken: Map<string, Sign[]>, colorOf: (kind: string) => string, plates?: (x: number, z: number) => Plate[], /** 1 while a shop is open, 0 while it is closed, and a half when nobody knows. */ openAt: (i: number) => number = () => 0.5, /** Told which window fits, once that is known. */ fitted: (i: number, front: Front | null) => void = () => {}, /** The place's own colors for awnings. */ cloths?: string[]) {
   const data = new Float32Array(shown.length * SLOT), buffer = new THREE.InterleavedBuffer(data, STRIDE).setUsage(THREE.DynamicDrawUsage);
   const geometry = new THREE.BufferGeometry(), pending = new Set<number>();
   for (const [name, size, offset] of [["position", 3, 0], ["normal", 3, 3], ["aLocal", 4, 6], ["aShop", 4, 10], ["aPaint", 3, 14], ["aOpen", 1, 17]] as const) {
@@ -601,7 +601,7 @@ export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniform
           if (list) neighbors.push(...list);
         }
         const front = fitFront(world, roads, s, neighbors, plates?.(s.x, s.z));
-        if (front) { build(data, i, s, front, colorOf(s.shop.kind), openAt(i)); update(i); }
+        if (front) { build(data, i, s, front, colorOf(s.shop.kind), openAt(i), cloths); update(i); }
         fitted(i, front);
       }
     },

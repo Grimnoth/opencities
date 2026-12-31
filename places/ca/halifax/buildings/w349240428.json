@@ -1,0 +1,92 @@
+{
+  "id": "w349240428",
+  "name": "White house on Georges Island",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/349240428",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://commons.wikimedia.org/wiki/File:Georges_island.jpg"
+  ],
+  "notes": "The laser scan gives the heights. Colors and the shape of the roof are from a photo taken across the harbor. Windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.6414885,
+          -63.5608443
+        ],
+        [
+          44.6413987,
+          -63.5607811
+        ],
+        [
+          44.6414301,
+          -63.5606864
+        ],
+        [
+          44.6415199,
+          -63.5607433
+        ]
+      ],
+      "top": 5.4,
+      "roof": "pointed",
+      "roofHeight": 2.6,
+      "wall": "#dedbd2",
+      "roofColor": "#a04a3a",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          44.6414571,
+          -63.560819
+        ],
+        [
+          44.6414481,
+          -63.560838
+        ],
+        [
+          44.6414211,
+          -63.560819
+        ],
+        [
+          44.6414301,
+          -63.5608001
+        ]
+      ],
+      "top": 3.6,
+      "roof": "gable",
+      "roofHeight": 0.8,
+      "wall": "#dedbd2",
+      "roofColor": "#a04a3a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          44.6414481,
+          -63.5606928
+        ],
+        [
+          44.6414571,
+          -63.5606675
+        ],
+        [
+          44.641493,
+          -63.5606928
+        ],
+        [
+          44.641484,
+          -63.560718
+        ]
+      ],
+      "top": 3.6,
+      "roof": "gable",
+      "roofHeight": 0.8,
+      "wall": "#dedbd2",
+      "roofColor": "#a04a3a",
+      "windows": "none"
+    }
+  ]
+}

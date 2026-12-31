@@ -1,0 +1,38 @@
+{
+  "id": "w349240410",
+  "name": "Brick building by the wharf on Georges Island",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/349240410",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://commons.wikimedia.org/wiki/File:Georges_island.jpg"
+  ],
+  "notes": "The laser scan gives the heights. Colors and the shape of the roof are from a photo taken across the harbor. Windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.6421577,
+          -63.5597836
+        ],
+        [
+          44.6420634,
+          -63.5598089
+        ],
+        [
+          44.642041,
+          -63.55967
+        ],
+        [
+          44.6421398,
+          -63.5596447
+        ]
+      ],
+      "top": 3.7,
+      "wall": "#855a44",
+      "roofColor": "#aba79d",
+      "windows": "separate"
+    }
+  ]
+}

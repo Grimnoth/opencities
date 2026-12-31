@@ -169,7 +169,7 @@ export async function readPull(number, { quick = false, trains = false, table = 
     review: claude?.state, answer: claude && { text: claude.description, at: claude.createdAt }, back: found.back, ...more,
   });
   // What a person read stops counting once main changes one of its files, because nobody read the two together.
-  if (cleared) return { ...found, cleared: true, files: paths, why: await since(cwd, cleared.read, main, pr.headRefOid, changed ?? []) ?? await own(objection({ author: login, comments: pr.comments.nodes, reviews: pr.reviews.nodes }, cleared) ?? judge({ files: [] })) };
+  if (cleared) return { ...found, cleared: true, clearedAt: cleared.at, files: paths, why: await since(cwd, cleared.read, main, pr.headRefOid, changed ?? []) ?? await own(objection({ author: login, comments: pr.comments.nodes, reviews: pr.reviews.nodes }, cleared) ?? judge({ files: [] })) };
   const helper = pr.comments.nodes.find((c) => MAINTAINER.test(c.authorAssociation) && c.author?.login !== login && c.author?.login !== "github-actions") ?? pr.reviews.nodes.find((r) => r.author?.login !== login), touched = helper && (helper.author?.login ?? "somebody");
   const chosen = rules ? await by(pr, { rules, changed, main, cwd, quick, back: found.back, read: readFiles, second: ownSecondRead }) : null;
   if (chosen) return { ...found, kinds: chosen.kinds, why: chosen.why ?? await own(judge({ touched, files: [], ruled: true })) };

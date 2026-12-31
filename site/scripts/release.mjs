@@ -10,7 +10,7 @@ export const MARK = "<!-- release-stuck ";
 export const FULL = "full-check.yml";
 /** It asks for the full check this many minutes before it may move, because that takes about 20. */
 export const LEAD = 25;
-const STUCK = 60, TIMING = "OpenCities / butter";
+const STUCK = 60;
 export const link = (sha) => `[${sha.slice(0, 9)}](https://github.com/${REPO}/commit/${sha})`;
 
 /** What to do. `runs` are the checks of versions of main that `release` doesn't have yet, newest first, each with a `sha`, `passed`, `failed`, `at` (when it landed) and `url`. A check that was stopped, or that hasn't finished, is neither.
@@ -42,13 +42,6 @@ export const minutesLeft = (due, now = Date.now()) => Math.max(0, Math.ceil((due
 export const soon = (left) => left > 0 && left <= 8;
 /** How long it waits between two moves: not at all, unless a maintainer sets it. A setting that isn't a whole number counts as an hour. */
 export const minutes = (said) => !said ? 0 : /^\d{1,4}$/.test(said) ? Number(said) : 60;
-/** What the benchmark machine said about a version. It is only advice for now, so this never holds anything back, but it says when it would have. */
-export function timing(statuses) {
-  const s = statuses.find((x) => x.context === TIMING);
-  if (!s) return "The timing says nothing about it yet.";
-  const said = String(s.description ?? "").replace(/[^\w .,:%+-]/g, " ").slice(0, 140);
-  return `The timing says ${s.state}: ${said}. ${s.state === "success" ? "It wouldn't have held this back." : s.state === "failure" ? "**It would have held this back.** For now it is only advice." : "That isn't a clear answer, so it would have waited."}`;
-}
 /** The newest checks of main, newest first, that count for `release`: a version has to be on main and come after what `release` has now. A pull request can't add one, because only a push to main starts these. */
 export async function ahead(cwd, runs, from) {
   const out = [], seen = new Set(), on = async (a, b) => {
@@ -96,13 +89,6 @@ async function tell(found, now) {
   if (what?.close) await must("gh", ["issue", "close", String(what.close), "-R", REPO, "--comment", "It moves again."]);
   if (what?.create) console.log(await must("gh", ["issue", "create", "-R", REPO, "--title", "The release branch is stuck", "--body", what.create]));
 }
-/** The timing is only advice, so no answer from GitHub within 20 seconds holds nothing back. */
-export async function advice(read) {
-  let timer;
-  try { return timing(await Promise.race([read(), new Promise((_, no) => { timer = setTimeout(() => no(new Error("no answer")), 20_000); })])); }
-  catch { return "The timing couldn't be read."; } finally { clearTimeout(timer); }
-}
-
 /** Whether a run says something about main: "Check" for a push, or "Full check" started on main. A pull request from a fork can have a branch of that name, but not such an event. */
 export const isMain = (r) => r.head_branch === "main" && (r.event === "push" || (r.event === "workflow_dispatch" && r.path === `.github/workflows/${FULL}`));
 export const newestFirst = (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at);
@@ -152,7 +138,6 @@ async function main(go, waited = false) {
       if (!still(await api(`actions/runs/${to.id}`), to.sha)) throw new Error("Somebody started its checks again, so it waits for them");
       await move(cwd, to.sha);
     }
-    say(await advice(() => api(`commits/${to.sha}/statuses?per_page=100`)));
   } else if (step === "ask") {
     say(`${go ? "Asks" : "Would ask"} for the full check of ${link(tip)}, the newest version. \`release\` stays at ${from ? link(from) : "nothing yet"} until that passes.`);
     if (go) await must("gh", ["api", "-X", "POST", `repos/${REPO}/actions/workflows/${FULL}/dispatches`, "-f", "ref=main"]);

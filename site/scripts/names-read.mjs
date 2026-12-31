@@ -48,5 +48,12 @@ export function homesFound(said, ids) {
   });
 }
 
-/** Adds what the names said to the review's own answer. A name can only make a pass a doubt: whether somebody lives there is for a person to decide. */
-export const withHomes = (answer, found) => (found.length ? { ...answer, verdict: answer.verdict === "pass" ? "unsure" : answer.verdict, findings: [...found, ...answer.findings] } : answer);
+/** Adds what the names said to the review's own answer. A name can only make a pass a doubt: whether somebody lives there is for a person to decide. `ask` is the question for the card, which never holds a name. */
+export function withHomes(answer, found) {
+  if (!found.length) return answer;
+  const ask = { question: "Are the names that Claude picked out fine to show, because they don't say who lives there?", fact: found[0].problem };
+  return {
+    ...answer, ask, verdict: answer.verdict === "pass" ? "unsure" : answer.verdict, findings: [...found, ...answer.findings],
+    ...(answer.card && { card: { ...answer.card, recommend: "Not yet", why: "Some new names may say who lives in a home. The author reads them first, and takes out those that do." } }),
+  };
+}

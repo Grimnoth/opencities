@@ -1,0 +1,49 @@
+{
+ "id": "w468587627",
+ "name": "286 North Oakland Avenue",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/468587627",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height is the middle of the flat roof in the 2023 USGS laser scan. Walls and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     34.150798,
+     -118.139736
+    ],
+    [
+     34.150798,
+     -118.139573
+    ],
+    [
+     34.150825,
+     -118.139573
+    ],
+    [
+     34.150825,
+     -118.139562
+    ],
+    [
+     34.150865,
+     -118.139562
+    ],
+    [
+     34.150865,
+     -118.13959
+    ],
+    [
+     34.150883,
+     -118.13959
+    ],
+    [
+     34.150883,
+     -118.139736
+    ]
+   ],
+   "top": 20
+  }
+ ]
+}

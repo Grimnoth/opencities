@@ -128,6 +128,8 @@
     "facing": 2,
     "rise": -0.08
   },
+  "woods": [{"mix": {"Quercus mongolica": 0.58, "Pinus densiflora": 0.32, "Robinia pseudoacacia": 0.1}, "ridges": "Pinus densiflora", "above": 70, "bare": true, "source": "https://koreascience.kr/article/CFKO200827642575293.pdf", "checked": "2026-12-30"}],
+  "rock": {"kind": "domes", "color": "#cbc1b2", "source": "https://en.wikipedia.org/wiki/Bukhansan", "checked": "2026-12-30"},
   "landmarks": [
     {"id":"w170199428","name":"Gyeongbokgung","wikidata":"Q482485","also":["w170199440","w279958876","w170199469"],"names":{"zh":"景福宫","ja":"景福宮","ko":"경복궁","ru":"Кёнбоккун","he":"ארמון גיונגבוקגונג","fi":"Gyeongbok","ar":"قصر غيونغبوك","id":"Istana Gyeongbok","th":"พระราชวังคย็องบก"}},
     {"id":"w380863259","name":"Changdeokgung","wikidata":"Q477157","also":["w170199455"],"names":{"zh":"昌德宫","es":"Changdeokgung","fr":"Changdeokgung","ja":"昌徳宮","de":"Changdeokgung","pt":"Complexo de Palácios de Ch'angdokkgung","it":"Changdeokgung","ko":"창덕궁","pl":"Changdeokgung","ru":"Чхандоккун","he":"ארמון צ'אנגדאוקגונג","fi":"Changdokkung","ar":"قصر تشانغدوك","id":"Istana Changdeok","tr":"Changdeokgung","vi":"Xương Đức cung","ne":"चाँगदेओकगुङ","th":"พระราชวังชังด็อก"}},
@@ -136,6 +138,12 @@
     {"id":"w210335697","name":"Myeongdong Cathedral","wikidata":"Q487036","names":{"zh":"明洞圣堂","es":"Catedral de la Inmaculada Concepción de la Virgen María","fr":"Cathédrale de Myeong-Dong","ja":"明洞聖堂","pt":"Catedral de Myeong-dong","it":"Cattedrale di Myeong-dong","ko":"명동성당","ru":"Собор Мёндон","ar":"كاتدرائية ميونغ دونغ","id":"Katedral Myeongdong","tr":"Myeongdong Katedrali"}}
   ],
   "sources": [
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Colors of the country beyond the map"
+    },
     {
       "name": "OpenStreetMap contributors",
       "license": "ODbL-1.0",

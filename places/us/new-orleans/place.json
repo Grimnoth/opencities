@@ -117,6 +117,10 @@
   "relief": 5,
   "built": "2026-12-26",
   "added": "2026-12-26",
+  "famousTrees": [
+    {"species": "Quercus virginiana", "streets": ["Saint Charles Avenue", "Esplanade Avenue"], "rows": true, "apart": 17, "tall": 13, "source": "https://www.neworleans.com/things-to-do/recreation/new-orleans-oak-trees/", "checked": "2026-12-30"},
+    {"species": "Quercus virginiana", "parks": [[29.989, -90.096]], "share": 0.4, "source": "https://www.neworleans.com/things-to-do/recreation/new-orleans-oak-trees/", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

@@ -6,7 +6,8 @@ import { checkGardens, checkTallGrass, checkWildGrass } from "../src/check.mjs";
 import { plantsOf } from "../src/engine/explore/garden.ts";
 import { flatGeometry } from "../src/engine/build.ts";
 import { pairs } from "../src/engine/facades.ts";
-import { choosing, DESKTOP, fromEdge, golden, meadowOf, meadowsOf, PHONE, roomFor, share, sidesOf, within } from "../src/engine/explore/meadow.ts";
+import { golden, wildColor } from "../src/engine/garden-kinds.mjs";
+import { choosing, DESKTOP, fromEdge, meadowOf, meadowsOf, PHONE, roomFor, share, sidesOf, within } from "../src/engine/explore/meadow.ts";
 import { roadsOf } from "../src/engine/explore/roads.ts";
 import { drySummer, unpack } from "../src/engine/garden-kinds.mjs";
 
@@ -74,6 +75,11 @@ test("the ground under tall grass has its color, once, and farmland stays", () =
   for (let i = 0; i < index.length; i += 3) { const [a, b, c] = [0, 1, 2].map((n) => [at.getX(index[i + n]), at.getZ(index[i + n])]); area += Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1])) / 2; }
   assert.ok(Math.abs(area - (120 * 120 - 20 * 20 + 40 * 40)) < 200, area);
   assert.deepEqual(paintTall({ green: [] }, [], place.center), { green: [] });
+  // Wild grass is painted too, in a color of its own that the rain gives it, and it goes again with the grass.
+  const hill = paintTall({ green: [], fields: [farm] }, file.plants.map(([id, , ...r]) => [id, "wild", ...r]), place.center, 583);
+  assert.ok(hill.rain === 583 && hill.fields.length > 1 && hill.fields.slice(1).every(([shade]) => shade === 4));
+  assert.deepEqual(paintTall(hill, [], place.center), { green: [], fields: [farm] });
+  assert.notEqual(wildColor(300), wildColor(1300));
 });
 test("the check compares the list with what was planted", () => {
   assert.deepEqual(checkGardens({ source: "OpenStreetMap contributors", read: "2026-12-30", ...file }, place), []);
@@ -117,4 +123,26 @@ test("less rain makes wild grass more golden, and other tall grass keeps its own
   assert.ok(golden(300) === 1 && golden(583) > 0.8 && golden(900) < golden(583) && golden(1300) === 0);
   const marks = (kind) => new Set(chosen(meadowsOf({ plants: [["w1", kind, file.plants[0][2], 0.6]] }, spot)).look.filter((_, i) => i % 4 === 3).slice(0, 3000));
   for (const [kind, mark] of [["meadow", 0], ["prairie", 255], ["wild", 128]]) assert.deepEqual([...marks(kind)], [mark]);
+});
+
+test("the edge of distant wild grass is 8 to 16 meters soft on a map of any size", async () => {
+  const { softSize } = await import("../src/engine/hills.ts");
+  for (const half of [1000, 3200, 6400, 9000, 15000]) { const wide = (2 * half) / softSize(half); assert.ok(wide > 7.9 && wide <= 16, `${half}: ${wide}`); }
+});
+
+test("a trail that is mixed with wild grass in the painted ground still counts as a street", async () => {
+  // The same steps as pavedOn in shaders.ts, because no shader runs here.
+  const { terrainFragment } = await import("../src/engine/shaders.ts");
+  assert.match(terrainFragment, /#ifdef STRAW[^#]*pavedOn\(uWildColor, plain\.rgb\)/);
+  assert.ok(terrainFragment.indexOf("uniform vec3 uRoadColor") < terrainFragment.indexOf("float pavedOn(vec3 ground, vec3 plain)"), "the shader has its own pavedOn, after the colors");
+  assert.ok(terrainFragment.includes("float pavedOn(vec3 ground, vec3 plain)"));
+  const soft = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255), mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0), less = (a, b) => a.map((v, i) => v - b[i]);
+  const road = rgb("#67676b"), land = rgb("#a19d96"), lawn = rgb("#647b4c");
+  const pavedOn = (ground, plain) => { const across = less(road, ground), part = Math.min(1, Math.max(0, dot(less(plain, ground), across) / dot(across, across))); return soft(0.08, 0.4, part) * (1 - soft(0.04, 0.09, Math.hypot(...less(plain, mix(ground, road, part))) / Math.max(part, 0.08))); };
+  for (const rain of [200, 583, 900, 1500]) {
+    const wild = rgb(wildColor(rain));
+    assert.ok(pavedOn(wild, mix(wild, road, 0.4)) > 0.9, `${rain}: a trail`);
+    for (const beside of [land, lawn]) for (const t of [0, 0.25, 0.5, 0.75, 1]) assert.ok(pavedOn(wild, mix(wild, beside, t)) < 0.05, `${rain}: no trail along the edge`);
+  }
 });

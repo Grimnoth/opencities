@@ -1,0 +1,32 @@
+{
+  "about": "Red brick and yellow sandstone from the rebuilding after the fire of 1908, painted wood houses, and brown timber at the ski hill, under gray and brown roofs, below pale limestone ridges and forests of spruce and fir.",
+  "walls": [
+    "#9a5a48",
+    "#d9d3c4",
+    "#b9a789",
+    "#8a6b52",
+    "#a9b0ae",
+    "#c7b08a",
+    "#7f8d92"
+  ],
+  "roofs": [
+    "#6f7173",
+    "#85827c",
+    "#5b5e61"
+  ],
+  "ground": "#98998a",
+  "green": "#627c48",
+  "tiles": [
+    "#53565a",
+    "#5e5650",
+    "#6b4f44",
+    "#4f5a55"
+  ],
+  "wild": "#5b6e49",
+  "rock": "#a39d92",
+  "glass": 0.2,
+  "road": "#646568",
+  "conifers": true,
+  "clear": 40000,
+  "photo": 0.5
+}

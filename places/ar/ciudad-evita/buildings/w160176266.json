@@ -1,0 +1,116 @@
+{
+ "id": "w160176266",
+ "name": "Nave 5",
+ "by": "tbrecheisen",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/160176266",
+  "https://commons.wikimedia.org/wiki/File:Nave_2_-_mercado_central_-_panoramio.jpg"
+ ],
+ "notes": "A plain shed. The outline is the map's. The heights and the canopies are estimated from the photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -34.710643,
+     -58.495821
+    ],
+    [
+     -34.709462,
+     -58.494481
+    ],
+    [
+     -34.709594,
+     -58.494318
+    ],
+    [
+     -34.710775,
+     -58.495649
+    ]
+   ],
+   "top": 9.4,
+   "wall": "#8b8f82",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "roofColor": "#a4aaa4"
+  },
+  {
+   "outline": [
+    [
+     -34.710775,
+     -58.495649
+    ],
+    [
+     -34.709594,
+     -58.494318
+    ],
+    [
+     -34.709726,
+     -58.494155
+    ],
+    [
+     -34.710908,
+     -58.495477
+    ]
+   ],
+   "top": 9.4,
+   "wall": "#8b8f82",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "roofColor": "#a4aaa4"
+  },
+  {
+   "outline": [
+    [
+     -34.710622,
+     -58.495849
+    ],
+    [
+     -34.709441,
+     -58.494507
+    ],
+    [
+     -34.709462,
+     -58.494481
+    ],
+    [
+     -34.710643,
+     -58.495821
+    ]
+   ],
+   "base": 4.9,
+   "top": 5.9,
+   "wall": "#5f8449",
+   "windows": "none",
+   "roof": "flat",
+   "roofColor": "#6f9457"
+  },
+  {
+   "outline": [
+    [
+     -34.710908,
+     -58.495477
+    ],
+    [
+     -34.709726,
+     -58.494155
+    ],
+    [
+     -34.709746,
+     -58.49413
+    ],
+    [
+     -34.710929,
+     -58.49545
+    ]
+   ],
+   "base": 4.9,
+   "top": 5.9,
+   "wall": "#5f8449",
+   "windows": "none",
+   "roof": "flat",
+   "roofColor": "#6f9457"
+  }
+ ]
+}

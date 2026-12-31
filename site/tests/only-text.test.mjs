@@ -43,6 +43,6 @@ test("the workflows skip only the build, and main is always built", () => {
   const read = (f) => readFileSync(new URL(`../../.github/workflows/${f}`, import.meta.url), "utf8"), check = read("check.yml"), build = check.slice(check.indexOf("\n  build:"));
   assert.ok(!check.slice(0, check.indexOf("\n  build:")).includes("only-text"), "the tests and the places always run");
   assert.match(build, /- id: only\n {8}if: github\.event_name == 'pull_request'\n/);
-  const train = read("auto-merge.yml"), step = train.slice(train.indexOf(`- name: ${STEP}`));
+  const train = read("train.yml"), step = train.slice(train.indexOf(`- name: ${STEP}`));
   assert.match(step, /^.*\n {8}run: \|\n {10}if \[ "\$PART" = build \] && \[ "\$TEXT" = true \]; then/, "the step always runs, because trains read its answer");
 });

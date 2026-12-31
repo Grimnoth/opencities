@@ -1,0 +1,102 @@
+{
+  "id": "w548866883",
+  "name": "T-One Residences",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 196,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Manila",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/548866883",
+    "https://www.openstreetmap.org/way/824733062"
+  ],
+  "notes": "OpenStreetMap gives the tower 207.2 m, and the published height is 196 m. The podium keeps the map's 38.2 m. The page calls the tower topped off, and nobody could check that it is finished. Colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          14.6049725,
+          120.9759135
+        ],
+        [
+          14.6046662,
+          120.9759712
+        ],
+        [
+          14.6044435,
+          120.9760068
+        ],
+        [
+          14.6043537,
+          120.9764402
+        ],
+        [
+          14.6044723,
+          120.9764636
+        ],
+        [
+          14.60452,
+          120.9762815
+        ],
+        [
+          14.6046921,
+          120.9763297
+        ],
+        [
+          14.6047109,
+          120.9762458
+        ],
+        [
+          14.6048425,
+          120.9762859
+        ]
+      ],
+      "top": 38.2,
+      "wall": "#cfc9bd",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          14.6047028,
+          120.9762403
+        ],
+        [
+          14.6046411,
+          120.9762263
+        ],
+        [
+          14.604625,
+          120.976302
+        ],
+        [
+          14.6044108,
+          120.9762533
+        ],
+        [
+          14.60446,
+          120.9760229
+        ],
+        [
+          14.6045791,
+          120.97605
+        ],
+        [
+          14.6045844,
+          120.9760253
+        ],
+        [
+          14.6047411,
+          120.976061
+        ]
+      ],
+      "base": 38.2,
+      "top": 196,
+      "wall": "#cfc9bd",
+      "windows": "auto"
+    }
+  ]
+}

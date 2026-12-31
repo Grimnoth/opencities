@@ -11,8 +11,8 @@ const ground = groundOf(undefined), look = lookOf({ style: "city", id: "kr/seoul
 const outline = (x, y, wide, deep) => [x, y, x + wide, y, x + wide, y + deep, x, y + deep].map((v) => v * 2);
 /** Forty rows of forty houses, 12 by 10 m and about 12 m high. */
 const town = { b: Array.from({ length: 1600 }, (_, i) => [i, 0, 20 + (i % 9), ...outline((i % 40) * 14 - 280, Math.floor(i / 40) * 12 - 240, 12, 10)]), p: [], t: [] };
-const run = (rows, x = 0, z = 0, usual, stood) => {
-  const mesh = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4, aPaint: 3 }), steps = furnishRoofs(mesh, rows, ground, x, z, look, usual, stood);
+const run = (rows, x = 0, z = 0, usual, stood, panels) => {
+  const mesh = cornersOf({ position: 3, normal: 3, aWall: 2, aBuild: 4, aPaint: 3 }), steps = furnishRoofs(mesh, rows, ground, x, z, look, usual, stood, panels);
   let step, longest = 0;
   do { const at = performance.now(); step = steps.next(); longest = Math.max(longest, performance.now() - at); } while (!step.done);
   return { drew: step.value, g: step.value ? mesh.done() : null, longest };
@@ -22,6 +22,14 @@ test("roofs get the same things on every visit", () => {
   const a = run([town]).g, b = run([town]).g;
   assert.deepEqual(a.attributes.position.array, b.attributes.position.array);
   assert.ok(a.attributes.position.array.every(Number.isFinite));
+});
+test("a roof with solar panels keeps only its edge, on plain and on detailed buildings", () => {
+  const ring = outline(0, 0, 60, 40), tops = (g) => { const p = g.attributes.position; let high = 0; for (let i = 0; i < p.count; i++) high = Math.max(high, p.getY(i)); return high; };
+  for (const rows of [{ b: [[7, "w1", 60, ...ring]], p: [], t: [] }, { b: [], p: [[60, 0, 0, 1, 0, 0, "", "", 7, "w1", ...ring]], t: [] }]) {
+    const bare = run([rows]), sunny = run([rows], 0, 0, undefined, undefined, new Set([7]));
+    assert.ok(tops(bare.g) > 30.5, `${tops(bare.g)}`);
+    assert.ok(!sunny.g || tops(sunny.g) < 30.1);
+  }
 });
 test("everything stays on its own roof", () => {
   const ring = outline(0, 0, 12, 10), { g } = run([{ b: Array.from({ length: 300 }, (_, i) => [i, 0, 24, ...ring]), p: [], t: [] }]), p = g.attributes.position;

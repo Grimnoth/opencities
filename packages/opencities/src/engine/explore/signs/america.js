@@ -4,7 +4,9 @@ import { gothic } from './gothic.js';
 import { abbreviate, frenchNames, outerRight } from './names.js';
 const black = '#191a1c', white = '#f3f3ee', green = '#0c593c';
 export function arrow(d, x, y, right, color, scale = 1) {
-    const points = [[0, -3], [19, -3], [19, -7.5], [32, 0], [19, 7.5], [19, 3], [0, 3]];
+    const points = right === 'both'
+        ? [[0, 0], [13, -7.5], [13, -3], [27, -3], [27, -7.5], [40, 0], [27, 7.5], [27, 3], [13, 3], [13, 7.5]]
+        : [[0, -3], [19, -3], [19, -7.5], [32, 0], [19, 7.5], [19, 3], [0, 3]];
     polygon(d, points.map(([a, b]) => [x + (right ? a : 32 - a) * scale, y + b * scale]), color);
 }
 export function sanFrancisco(sign, chinatown = false) {

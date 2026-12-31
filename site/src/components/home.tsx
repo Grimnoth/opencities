@@ -2,10 +2,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { type CityView, type Landmark, mountCity, type Options, type Picked, type Region, type ShopCard, type Shown, type Time } from "opencities/engine";
-import { NearButton, type OnNear, remember } from "./near";
+import { type OnNear, remember } from "./near";
 import { Weekly } from "./weekly";
 import { track, versionOf } from "@/lib/analytics";
-import { fullName, type Listed, where } from "@/lib/brand";
+import { type Listed } from "@/lib/brand";
 import { HERE } from "@/lib/early";
 import { whole } from "@/lib/find";
 import { Divider, WIDTH } from "./divider";
@@ -24,7 +24,6 @@ import { Tool } from "./tool";
 import { Handle, type Height, HEIGHTS } from "./sheet";
 import { badgeOf, landmarkIn, nextOf, seenOf } from "@/lib/tour";
 import { type Burst, Confetti } from "./confetti";
-import { BAR, Down, HEAD } from "./bar";
 import { Cheer, progress, TourButton, TourNext, useProgress } from "./tour";
 import { type Ridden, Shop, type Voyage, MapButton, Walk, WalkButton, VR } from "./walk";
 import { ClickHint, FreeHint, JumpHint, Spot, useGuide } from "./guide";
@@ -417,7 +416,12 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
   }, [id]);
   const add = useCallback((name: string) => { setSubject(name); setTab("prompt"); show("contribute"); }, [show]);
   const close = useCallback(() => onGo(id), [id, onGo]);
-  const here = useMemo<Here>(() => ({ buildings: () => city.current?.facts ?? {}, sights: () => city.current?.sights ?? {}, streets: () => city.current?.namedStreets() ?? null, spot: () => city.current?.pass()?.at ?? city.current?.gaze().goal.at ?? null }), []);
+  const here = useMemo<Here>(() => {
+    // Someone who flies to another city still has the old one around them, and its streets aren't the new one's.
+    const on = () => { const c = city.current; return c && (c.place.id === id || c.place.id === area?.id) ? c : null; };
+    return { buildings: () => on()?.facts ?? {}, sights: () => on()?.sights ?? {}, streets: () => on()?.namedStreets() ?? null, spot: () => { const c = on(); return c?.pass()?.at ?? c?.gaze().goal.at ?? null; }, at: (b) => on()?.spotOf(b) ?? null };
+    // Made again once a map is ready, so a list that is open already fills up.
+  }, [id, area?.id, load]);
   /** Goes to what someone searched for: on the map the view moves there, and whoever roams goes there themselves. */
   const reach = (to: Target) => {
     const c = city.current;
@@ -458,16 +462,12 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
     sought.current = null;
     reachNow.current(to);
   }, [id, away, load, moored]);
-  const find = (className: string) => <Search className={className} places={places} place={place} here={here} onPlace={go} onFind={visit} onAdd={add} />;
+  const browse = useCallback(() => show("explore"), [show]);
 
   return (
     <div className="flex h-dvh flex-col">
       {!full && !tucked && !photo && (
-        <Header middle={<>
-          <div className="mx-auto hidden w-full max-w-2xl gap-2.5 md:flex">{find("min-w-0 flex-1")}<NearButton short places={places} onFound={(p, spot) => { near(p, spot); if (p) go(p); }} /></div>
-          <button onClick={() => show("explore")} aria-label={t("search")} className={`${HEAD} ms-auto md:hidden`}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 21 21" /></svg></button>
-          <NearButton short places={places} onFound={(p, spot) => { near(p, spot); if (p) go(p); }} className="max-[379px]:hidden md:hidden" />
-        </>} />
+        <Header />
       )}
       <div className="relative flex min-h-0 flex-1 flex-row rtl:flex-row-reverse" style={{ "--side": `${width}px`, "--panel": HEIGHTS[height], "--map": full || tucked || photo ? "0px" : HEIGHTS[height === "tall" ? "open" : height] } as React.CSSProperties}>
         <div hidden={!sided} inert={boarding && walk === "walk" && !reading} className={`z-10 flex-col bg-page max-lg:absolute max-lg:z-35 max-lg:overflow-hidden max-lg:inset-x-0 max-lg:bottom-0 max-lg:h-(--panel) max-lg:border-t max-lg:border-line max-lg:transition-[height] max-lg:duration-250 motion-reduce:transition-none lg:w-(--side) lg:flex-none lg:border-r lg:border-line ${!sided ? "" : open || reading ? "flex" : "flex lg:hidden"}`}>
@@ -524,16 +524,16 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
           </div>}
           {/* Hidden rather than removed, so the tour keeps its place. */}
           <div hidden={photo}>
-          {/* One row across the top: the way into the city or back to the map, the city, its tour, and the map's tools in the corner, all as tall as each other. Its ends line up with the header's, and nothing in it moves while the city loads. On a phone the buttons share the room that is left. Where it is tight, the walking figure goes first, and then the end of the city's name. It is the same row while someone roams, so nothing changes places, and what only they need comes at its end. Beside the open panel on a small computer that end goes on a second row. */}
-          <div hidden={worn} className="pointer-events-none absolute top-3 right-17.5 left-4 flex gap-2 max-[379px]:gap-1.5 lg:max-2xl:flex-wrap *:pointer-events-auto rtl:flex-row-reverse sm:right-18.5 sm:left-5 [&[hidden]]:hidden">
-          {(walk === "walk" || !world) && <div ref={roam} className={`z-20 max-sm:grow ${walk === "walk" ? "max-sm:min-w-min max-sm:shrink-[100000] sm:shrink-0" : "max-xl:min-w-min max-xl:shrink-[100000] xl:min-w-0"}`}>{walk === "walk" ? <MapButton onClick={toMap} /> : <WalkButton id={place.id} place={place.name} onClick={() => setWalk("pick")} />}</div>}
-          <button onClick={() => show("explore")} aria-label={t("map.choose", { place: fullName(under) })} className={`z-20 ${BAR} min-w-16! shrink-[100] glass rounded-lg max-sm:grow`}>
-            <span className="max-lg:hidden"><Ball /></span>
-            <span className="flex min-w-0 flex-1 items-baseline gap-2"><b className="shrink truncate font-semibold">{under.name}</b>{where(under) && <span className="label shrink-[1000] truncate max-2xl:hidden">{where(under)}</span>}</span>
-            <Down />
-          </button>
+          {/* One row across the top: the way into the city or back to the map, the search, the tour, and the map's tools in the corner, all as tall as each other, with the city's name under it. Its ends line up with the header's, and nothing in it moves while the city loads. On a phone the search takes the room that is left. It is the same row while someone roams, so nothing changes places, and what only they need comes at its end. Beside the open panel on a small computer that end goes on a second row. */}
+          <div hidden={worn} className="group/top pointer-events-none absolute top-3 right-17.5 left-4 sm:right-18.5 sm:left-5 [&[hidden]]:hidden">
+          <div className="flex gap-2 max-[379px]:gap-1.5 lg:max-2xl:flex-wrap lg:max-2xl:has-data-open:flex-nowrap *:pointer-events-auto rtl:flex-row-reverse">
+          {(walk === "walk" || !world) && <div ref={roam} className={`z-20 shrink-0 ${world ? "hidden" : ""}`}>{walk === "walk" ? <MapButton onClick={toMap} /> : <WalkButton id={place.id} place={place.name} onClick={() => setWalk("pick")} />}</div>}
+          {!exploring && <Search className={world ? "visible" : ""} places={places} place={place} here={here} onPlace={go} onFind={visit} onAdd={add} onNear={near} onBrowse={browse} />}
           {(state === "ready" || (state === "loading" && walk !== "walk")) && !world && !worn && <TourButton key={state === "ready" ? tour.id : id} city={city} roaming={walk === "walk"} place={state === "ready" ? tour.id : id} stops={state === "ready" ? tour.stops : undefined} onEarly={state === "ready" ? undefined : () => { asked.current = id; }} aim={aim} onAim={lead} onAgain={() => { progress.again(tour.id, tour.stops ?? []); city.current?.restart(); settled.current = false; setAim(null); setCheer(null); }} onBadge={() => setParty({ id: tour.id, fresh: false })} />}
-          <span ref={setBarSlot} className="contents" />
+          <span ref={setBarSlot} className="contents group-has-data-open/top:hidden" />
+          </div>
+          {/* On a phone the small map of someone who roams is in its spot, so the name moves beside that. */}
+          <p className={`mt-1.5 w-fit max-w-full truncate text-xl leading-snug font-semibold text-white [text-shadow:0_1px_3px_rgb(0_0_0/.75),0_0_10px_rgb(0_0_0/.55)] rtl:ml-0 rtl:mr-auto group-has-data-open/top:invisible ${walk === "walk" ? "max-lg:ml-30! max-lg:max-w-[calc(100%-7.5rem)] max-sm:mt-15 max-sm:text-lg" : ""}`}>{under.name}</p>
           </div>
           <JumpHint show={guide === "jump" && walk === "walk" && !worn} onSkip={() => setGuide(null)} />
           <ClickHint show={guide === "click" && walk === "walk" && !worn && !reading} city={city} onSkip={() => setGuide(null)} />
@@ -591,4 +591,3 @@ const Half = ({ icon, color, onClick, children }: { icon: string; color: string;
     </button>
   );
 };
-const Ball = () => <svg className="shrink-0" width="22" height="22" viewBox="0 0 24 24" aria-hidden><g fill="none" stroke="currentColor" strokeWidth="1.6"><circle cx="12" cy="12" r="9.5" /><path d="M2.5 12h19M12 2.5c3 2.8 4.2 6 4.2 9.5S15 18.700 12 21.5C9 18.700 7.800 15.500 7.800 12S9 5.300 12 2.500Z" /></g></svg>;

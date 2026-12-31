@@ -5,7 +5,7 @@ export type Sign = {
     name4?: string;
     green?: boolean;
     block?: string | number;
-    arrow?: 'left' | 'right';
+    arrow?: 'left' | 'right' | 'both';
     outer?: 'left' | 'right';
     suffixDirection?: string;
     district?: string | number;
@@ -18,6 +18,12 @@ export declare function outerRight(sign: Sign): boolean;
 declare const cities: {
     krakow: string[];
     gdansk: string[];
+    kielce: never[];
+    izmir: never[];
+    'santiago-centro': never[];
+    talca: never[];
+    temuco: never[];
+    'las-condes-el-golf': string[];
     santiago: string[];
     'kuala-lumpur': string[];
     bandung: string[];
