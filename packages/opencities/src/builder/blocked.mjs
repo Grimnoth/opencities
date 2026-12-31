@@ -91,3 +91,24 @@ export function blockedRoads(scene, bridges, center, built = []) {
   for (const b of built) for (const s of b.sections ?? []) look(b.name ?? b.id, s.base ?? 0, s.top, s.outline.map(([lat, lon]) => p.to({ lat, lon })));
   return [...found];
 }
+
+/** The rows of `buildings` that leave every raised road of the scene open. Bridge towers and piers are on the map as buildings too, and as plain blocks they would close the road that runs through them. A block with room under the road ends below it, and any other goes. */
+export function offDecks(rows, scene) {
+  const CELL = 100, squares = new Map(), over = new Map(), ground = groundOf(scene.hills), rings = rows.map((r) => pairs(r.slice(2))), foot = (i) => rings[i].reduce((s, p) => s + ground(p), 0) / rings[i].length;
+  rings.forEach((ring, i) => {
+    const xs = ring.map(([x]) => x), ys = ring.map(([, y]) => y);
+    for (let x = floor(min(...xs) / CELL); x <= max(...xs) / CELL; x++) for (let y = floor(min(...ys) / CELL); y <= max(...ys) / CELL; y++) { const at = `${x},${y}`; (squares.get(at) ?? squares.set(at, []).get(at)).push(i); }
+  });
+  for (const [width, ...f] of scene.decks ?? []) if (width >= 2.5) for (let i = 0; i + 5 < f.length; i += 3) for (let l = hypot(f[i + 3] - f[i], f[i + 4] - f[i + 1]), k = 0; k < l; k += 4) {
+    const t = k / l, q = [f[i] + (f[i + 3] - f[i]) * t, f[i + 1] + (f[i + 4] - f[i + 1]) * t], up = (f[i + 2] + (f[i + 5] - f[i + 2]) * t) / 2;
+    for (const j of squares.get(`${floor(q[0] / CELL)},${floor(q[1] / CELL)}`) ?? []) if (holds(rings[j], q)) {
+      const z = up - foot(j), was = over.get(j) ?? { low: Infinity, high: -Infinity };
+      if (rows[j][1] / 2 > z + 0.5 && z > -AIR) over.set(j, { low: min(was.low, z), high: max(was.high, z) });
+    }
+  }
+  return rows.flatMap((r, i) => {
+    const hit = over.get(i);
+    if (!hit) return [r];
+    return r[1] / 2 > hit.high + TOWER || hit.low - ROOM < 3 ? [] : [[r[0], round((hit.low - ROOM) * 2), ...r.slice(2)]];
+  });
+}
