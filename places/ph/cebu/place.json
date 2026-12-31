@@ -1,0 +1,199 @@
+{
+  "id": "ph/cebu",
+  "name": "Cebu",
+  "region": "Central Visayas",
+  "country": "Philippines",
+  "names": {
+    "zh": {
+      "name": "宿雾市",
+      "region": "Central Visayas"
+    },
+    "es": {
+      "name": "Cebú",
+      "region": "Bisayas Centrales"
+    },
+    "fr": {
+      "name": "Cebu",
+      "region": "Central Visayas"
+    },
+    "ja": {
+      "name": "セブ",
+      "region": "中部ビサヤ"
+    },
+    "de": {
+      "name": "Cebu-Stadt",
+      "region": "Central Visayas"
+    },
+    "pt": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "it": {
+      "name": "Cebu City",
+      "region": "Visayas Centrale"
+    },
+    "ko": {
+      "name": "세부시",
+      "region": "중앙비사야스 지방"
+    },
+    "hi": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "pl": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "ru": {
+      "name": "Себу",
+      "region": "Центральные Висайи"
+    },
+    "he": {
+      "name": "סבו סיטי",
+      "region": "Central Visayas"
+    },
+    "fi": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "ar": {
+      "name": "مدينة سبو",
+      "region": "Central Visayas"
+    },
+    "id": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "tr": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "vi": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "ne": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    },
+    "th": {
+      "name": "Cebu City",
+      "region": "Central Visayas"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.305,
+    123.9
+  ],
+  "reach": 5000,
+  "population": 965332,
+  "populationSource": "https://www.openstreetmap.org/relation/12455830",
+  "qualifies": "Cebu has about 965,332 people.",
+  "osm": "relation/12455830",
+  "wikidata": "Q1467",
+  "style": "cebu",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 37073,
+    "drawn": 37073,
+    "recorded": 33479,
+    "floors": 869,
+    "guessed": 2725,
+    "sections": 308,
+    "bridges": 201,
+    "trees": 66804,
+    "mappedTrees": 6804,
+    "joined": 124410,
+    "blocks": 62915,
+    "canopy": 337925
+  },
+  "relief": 264,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.29385,
+      123.90245
+    ],
+    "facing": 316,
+    "distance": 230,
+    "rise": 0.36
+  },
+  "walk": { "at": [10.29434, 123.90255], "facing": 264 },
+  "landmarks": [
+    {"id":"r18267945","name":"Basilica Minore del Santo Niño","wikidata":"Q666552","names":{"zh":"圣婴圣殿","es":"Basílica del Santo Niño","fr":"Basilique de l'Enfant-Saint","ja":"サント・ニーニョ教会","de":"Basilica del Santo Niño","it":"Basilica del Santo Niño","ru":"Базилика Санто-Ниньо","id":"Basilika del Santo Niño","th":"บาซิลิกาเดลซันโตนิญโญ"}},
+    {"id":"r4674040","name":"Fort San Pedro","wikidata":"Q1472845","names":{"zh":"圣佩德罗堡","es":"Fuerte de San Pedro","fr":"Fort San Pedro","ja":"サン・ペドロ要塞","de":"Fuerte de San Pedro","it":"Forte San Pedro","ru":"Форт Сан-Педро"}},
+    {"id":"w1229889605","name":"Cebu Provincial Capitol","wikidata":"Q5055817","names":{"es":"Capitolio Provincial de Cebú","ru":"Капитолий провинции Себу"}},
+    {"id":"w1539233293","name":"Cebu Taoist Temple","wikidata":"Q1869800","names":{"de":"Daoistischer Tempel in Cebu","ko":"세부 도교 사원","ru":"Даосский храм Себу"}},
+    {"id":"w420002280","name":"SM Seaside Tower"}
+  ],
+  "private": ["n12835703602", "n13759937101", "w1182140842", "w1230048050", "w123422567", "w1279791561", "w1285054554", "w1288380387", "w1381297272", "w1509811665", "w1535961932", "w1568118647", "w308236820", "w616886200", "w632568714", "w677163698", "w742392918", "w742405052", "w742405053", "w742405055", "w742405057"],
+  "heights": "Satellite estimates from 2023 for most buildings. The tallest towers follow published heights, and the landmarks follow published sizes where there are any",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/18267945",
+      "used": "Shape of Basilica Minore del Santo Niño"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/226499154",
+      "used": "Shape of Cebu Metropolitan Cathedral"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/94081127",
+      "used": "Shape of Magellan's Cross Pavilion"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/relation/4674040",
+      "used": "Shape of Fort San Pedro"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1229889605",
+      "used": "Shape of Cebu Provincial Capitol"
+    }
+  ]
+}

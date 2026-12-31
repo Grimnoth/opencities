@@ -1,0 +1,57 @@
+{
+ "id": "w1387027429",
+ "name": "The Maeve Central Station",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.multi.studio/work/central-station",
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Phoenix",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1387027429"
+ ],
+ "notes": "The apartment tower stands at a right angle to the student tower beside it, on a base with shops and offices. That angle is an estimate. The public aerial photo of 2023 shows its lift shaft at the south end. The tower's width and the height of the base are estimated. Published heights disagree: Wikipedia and the map say 113.6 m, which is drawn, and the Skyscraper Center 129.2 m, so no height is given as a fact. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4515605,
+     -112.0745773
+    ],
+    [
+     33.4515567,
+     -112.0740304
+    ],
+    [
+     33.45226,
+     -112.0740236
+    ],
+    [
+     33.4522636,
+     -112.0745704
+    ]
+   ],
+   "top": 20
+  },
+  {
+   "outline": [
+    [
+     33.4515567,
+     -112.0745773
+    ],
+    [
+     33.4515567,
+     -112.0740236
+    ],
+    [
+     33.4518262,
+     -112.0740236
+    ],
+    [
+     33.4518262,
+     -112.0745773
+    ]
+   ],
+   "base": 20,
+   "top": 113.6
+  }
+ ]
+}

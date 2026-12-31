@@ -150,11 +150,10 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
   // Every post is a copy of one, 1 m high, so a harbor with thousands of them takes little memory.
   const post = postShape(), posts = new THREE.ShaderMaterial({ defines: { ...skin.defines, MANY: 1 }, vertexShader: railVertex, fragmentShader: pierFragment, uniforms: skin.uniforms }), seat = new THREE.Matrix4();
   disposable.push(post, posts);
-  for (const { deck, piles } of squares.values()) {
-    if (deck.index.length) {
+  for (const [key, { deck, piles }] of squares) {
+    if (!deck.empty) {
       const g = letGo(deck.done()), mesh = new THREE.Mesh(g, paint);
       mesh.renderOrder = 7; disposable.push(g); group.add(mesh); waiting.push(mesh);
-      deck.position = deck.normal = deck.about = deck.index = [];
     }
     if (piles.length) {
       const many = new THREE.InstancedMesh(post, posts, piles.length / 5);
@@ -162,6 +161,8 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
       many.computeBoundingSphere();
       many.renderOrder = 7; disposable.push(many); group.add(many); fine.push(many);
     }
+    // The shapes have the numbers now, so the lists can go.
+    squares.delete(key);
     await rest();
   }
   return {

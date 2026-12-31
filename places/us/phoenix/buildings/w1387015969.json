@@ -1,0 +1,123 @@
+{
+ "id": "w1387015969",
+ "name": "Adeline",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 86.9,
+   "source": "https://www.skyscrapercenter.com/building/adeline/51677",
+   "checked": "2026-12-29"
+  }
+ },
+ "shapeSources": [
+  "https://www.skyscrapercenter.com/building/adeline/51677",
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/1387015969"
+ ],
+ "notes": "A plain shape from the USGS laser scan AZ_MaricopaPinal_1_2020, without the building crane that stood there. The scan sees the main roof at 78.5 m and the parts on it up to 83 m, which is drawn, and the published height is 86.9 m.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4468854,
+     -112.0700917
+    ],
+    [
+     33.4471234,
+     -112.0700917
+    ],
+    [
+     33.4471228,
+     -112.0701436
+    ],
+    [
+     33.447138,
+     -112.0701438
+    ],
+    [
+     33.4471364,
+     -112.0702996
+    ],
+    [
+     33.4471035,
+     -112.0702991
+    ],
+    [
+     33.4471008,
+     -112.0705627
+    ],
+    [
+     33.4471405,
+     -112.0705633
+    ],
+    [
+     33.4471403,
+     -112.0707235
+    ],
+    [
+     33.4471228,
+     -112.0707235
+    ],
+    [
+     33.4471213,
+     -112.0707768
+    ],
+    [
+     33.447111,
+     -112.0707772
+    ],
+    [
+     33.4471094,
+     -112.0708811
+    ],
+    [
+     33.4469878,
+     -112.0708873
+    ],
+    [
+     33.4469879,
+     -112.0708004
+    ],
+    [
+     33.4467971,
+     -112.0707986
+    ],
+    [
+     33.4467169,
+     -112.0705443
+    ],
+    [
+     33.4465739,
+     -112.0700905
+    ],
+    [
+     33.4467203,
+     -112.0700911
+    ]
+   ],
+   "top": 6.6
+  },
+  {
+   "outline": [
+    [
+     33.4471518,
+     -112.0707735
+    ],
+    [
+     33.4471416,
+     -112.0700751
+    ],
+    [
+     33.4468499,
+     -112.0700812
+    ],
+    [
+     33.4468601,
+     -112.0707796
+    ]
+   ],
+   "top": 83.1,
+   "base": 6.6
+  }
+ ]
+}

@@ -10,6 +10,7 @@ import { yardsOf } from "../../packages/opencities/src/builder/yards.mjs";
 import { smoothPlace } from "../../packages/opencities/src/builder/smooth.mjs";
 import { addSites } from "../../packages/opencities/src/builder/sites.mjs";
 import { settleWater } from "../../packages/opencities/src/builder/water.mjs";
+import { withoutWindows } from "../../packages/opencities/src/builder/windowless.mjs";
 import { placeLandmarks } from "../../packages/opencities/src/builder/tour.mjs";
 import { applyEdits, flatten, howKnown, withoutBuildings } from "../../packages/opencities/src/engine/data.ts";
 import { walksOf } from "../../packages/opencities/src/engine/freeways.ts";
@@ -43,7 +44,9 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   const facts = existsSync(join(folder, "facts.json")) ? json(join(folder, "facts.json")) : {};
   // The older Market Street map drew underground station halls across the sidewalks.
   const buried = id === "us/san-francisco" ? json(join(folder, "street.json")).buried.filter((key) => facts[key]?.use === "train_station") : [];
-  const original = JSON.parse(raw.toString("utf8")), data = buried.length ? withoutBuildings(original, new Set(buried)) : original;
+  const original = JSON.parse(raw.toString("utf8")), above = buried.length ? withoutBuildings(original, new Set(buried)) : original;
+  // Tanks, bridge piers and the like get plain walls.
+  const blank = existsSync(join(folder, "windowless.json")) ? json(join(folder, "windowless.json")) : [], data = blank.length ? withoutWindows(above, blank) : above;
   // A park can have distant terrain without aerial imagery. Keep the relief
   // but skip the missing texture in both the squares and the full scene.
   if (data.beyond && !data.beyond.bare && !existsSync(join(folder, "beyond.webp"))) {
@@ -61,7 +64,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans });
   const sites = addSites(folder, place, data, groundOf);
-  const scene = shared || smoothed || sites || calm || walks.length || buried.length ? JSON.stringify(data) : raw;
+  const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
   if (scene !== raw) files.set("scene.json", scene);
   if (near.length) {
     const here = new Set([...data.buildings.map((b) => b[0]), ...(data.parts ?? []).map((p) => p[9])]);
@@ -96,8 +99,8 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
     // Pages still open from before a new version read the first file. The second is kept only where it is clearly smaller.
     const less = JSON.stringify(packRows(rows.get(spot.key)));
     if (less.length > text.length - 4000) return [[spot.key, text]];
-    spot.packed = true;
-    return [[spot.key, text], [`${spot.key}-packed`, less]];
+    spot.steps = true;
+    return [[spot.key, text], [`${spot.key}-steps`, less]];
   // Every section of a very detailed building, for people who come close.
   }), ...[...details].map(([id, own]) => [id, JSON.stringify(own)]), ...later];
   for (const [name, text] of parts) hash.update(name).update(text);
@@ -126,7 +129,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The same holds for a container port: its terminals are on the map, and what stands there today is made up.
   const yards = existsSync(join(folder, "ports.json")) ? yardsOf(json(join(folder, "ports.json")), drawn, place) : null, port = Boolean(yards && yards.cranes.length + yards.stacks.length);
   if (port) files.set("yards.json", JSON.stringify(yards));
-  files.set("place.json", JSON.stringify({ ...place, private: undefined, ...(existsSync(join(folder, "lights.json")) && { lit: true }), ...(existsSync(join(folder, "christmas.json")) && { merry: true }), ...(existsSync(join(folder, "interiors")) && { interiors: read("interiors").map(({ id, name, door, reach }) => ({ id, name, door, reach })) }), landmarks, squares, ...(existsSync(join(folder, "rails.json")) && { rails: true }), ...(existsSync(join(folder, "lifts.json")) && { lifts: true }), ...(existsSync(join(folder, "postboxes.json")) && { postboxes: true }), ...(existsSync(join(folder, "gardens.json")) && { gardens: true }), ...(existsSync(join(folder, "stairs.json")) && { stairs: true }), ...(existsSync(join(folder, "fences.json")) && { fences: true }), ...(existsSync(join(folder, "piers.json")) && { piers: true }), ...(boats.length && { boats: true }), ...(port && { ports: true }), ...(existsSync(join(folder, "furniture.json")) && { furniture: true }), ...(existsSync(join(folder, "signs.json")) && { signs: true }), ...(lights && { clock: lights.zone }) }));
+  files.set("place.json", JSON.stringify({ ...place, private: undefined, ...(existsSync(join(folder, "lights.json")) && { lit: true }), ...(existsSync(join(folder, "christmas.json")) && { merry: true }), ...(existsSync(join(folder, "interiors")) && { interiors: read("interiors").map(({ id, name, door, reach }) => ({ id, name, door, reach })) }), landmarks, squares, ...(existsSync(join(folder, "rails.json")) && { rails: true }), ...(existsSync(join(folder, "lifts.json")) && { lifts: true }), ...(existsSync(join(folder, "postboxes.json")) && { postboxes: true }), ...(existsSync(join(folder, "gardens.json")) && { gardens: true }), ...(existsSync(join(folder, "pools.json")) && { pools: true }), ...(existsSync(join(folder, "stairs.json")) && { stairs: true }), ...(existsSync(join(folder, "fences.json")) && { fences: true }), ...(existsSync(join(folder, "footpaths.json")) && { footpaths: true }), ...(existsSync(join(folder, "piers.json")) && { piers: true }), ...(boats.length && { boats: true }), ...(port && { ports: true }), ...(existsSync(join(folder, "furniture.json")) && { furniture: true }), ...(existsSync(join(folder, "signs.json")) && { signs: true }), ...(lights && { clock: lights.zone }) }));
   // The building panel downloads one small piece of what is known, and never the whole file.
   piecesOf(folder).forEach((p, i) => files.set(`about/${i}.json`, JSON.stringify(p)));
   return { files, facts: { landmarks, spots: spots.length, ...(whole && { where: spotsOf(original, place.center, facts) }), ...(touches && { size }) } };

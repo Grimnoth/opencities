@@ -1,0 +1,175 @@
+{
+  "id": "fr/charleville-mezieres",
+  "name": "Charleville-Mézières",
+  "region": "Grand Est",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "沙勒维尔-梅济耶尔",
+      "region": "大东部大区"
+    },
+    "es": {
+      "name": "Charleville-Mézières",
+      "region": "Gran Este"
+    },
+    "fr": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "ja": {
+      "name": "シャルルヴィル＝メジエール",
+      "region": "グラン・テスト"
+    },
+    "de": {
+      "name": "Charleville-Mézières",
+      "region": "Groß-Osten"
+    },
+    "pt": {
+      "name": "Charleville-Mézières",
+      "region": "Grande Leste"
+    },
+    "it": {
+      "name": "Charleville-Mézières",
+      "region": "Grande Est"
+    },
+    "ko": {
+      "name": "샤를르빌메지에르",
+      "region": "Grand Est"
+    },
+    "hi": {
+      "name": "चार्लेविल-मेज़ीर",
+      "region": "Grand Est"
+    },
+    "pl": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "ru": {
+      "name": "Шарлевиль-Мезьер",
+      "region": "Гранд-Эст"
+    },
+    "he": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "fi": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "ar": {
+      "name": "Charleville-Mézières",
+      "region": "الشرق العظيم"
+    },
+    "id": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "tr": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "vi": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "ne": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    },
+    "th": {
+      "name": "Charleville-Mézières",
+      "region": "Grand Est"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.7685,
+    4.7205
+  ],
+  "reach": 2800,
+  "population": 46398,
+  "populationSource": "https://www.openstreetmap.org/relation/153838",
+  "qualifies": "Charleville-Mézières has about 46,398 people.",
+  "osm": "relation/153838",
+  "wikidata": "Q47383",
+  "style": "charleville-mezieres",
+  "maintainers": [
+    "HackTechDev"
+  ],
+  "photos": [
+    560,
+    1288,
+    2940
+  ],
+  "counts": {
+    "mapped": 23784,
+    "drawn": 23784,
+    "recorded": 23079,
+    "floors": 1,
+    "guessed": 704,
+    "sections": 16995,
+    "bridges": 133,
+    "trees": 65234,
+    "mappedTrees": 5234,
+    "canopy": 88181
+  },
+  "relief": 83,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      49.77352,
+      4.720873
+    ],
+    "facing": 292,
+    "distance": 215,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      49.773528,
+      4.721259
+    ],
+    "facing": 262,
+    "rise": -0.03
+  },
+  "landmarks": [
+    {"id":"w158230826","name":"Place Ducale","wikidata":"Q2097842","shape":[{"ends":[[49.773705,4.720091],[49.77334,4.721702]],"width":86,"low":14,"high":15}],"names":{"zh":"公爵广场","fr":"Place Ducale","de":"Place Ducale","ko":"듀깔레 광장","ru":"Герцогская площадь","tr":"Ducale Meydanı"}},
+    {"id":"w91146071","name":"Musée Arthur Rimbaud","names":{"zh":"兰波博物馆","fr":"Musée Rimbaud","id":"Musée Rimbaud"}},
+    {"id":"w91156264","name":"Basilique Notre-Dame d'Espérance","names":{"zh":"梅济耶尔圣母圣殿","fr":"Basilique Notre-Dame d'Espérance de Charleville-Mézières","de":"Basilika Notre-Dame-d’Espérance","it":"Basilica di Nostra Signora della Speranza","hi":"नोत्र-दाम देस्पेरांस","id":"Basilika Bunda dari Mézières, Charleville-Mézières","tr":"Notre-Dame d’Espérance Kilisesi"}},
+    {"id":"w91156849","name":"Hôtel de Ville de Mézières","names":{"zh":"沙勒维尔-梅济耶尔市政厅","fr":"Hôtel de ville de Charleville-Mézières","de":"Rathaus"}},
+    {"id":"w91144090","name":"Gare de Charleville-Mézières","names":{"zh":"沙勒维尔-梅济耶尔站","fr":"Charleville-Mézières","it":"Stazione di Charleville-Mézières","hi":"गारे दे शार्लेविल-मेज़िएर","pl":"Gare de Charleville-Mézières","ru":"Шарлевиль-Мезьер"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Shapes of roofs, and the landmarks"
+    }
+  ]
+}

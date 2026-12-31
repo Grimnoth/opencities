@@ -1,0 +1,218 @@
+{
+  "id": "us/phoenix",
+  "name": "Phoenix",
+  "region": "Arizona",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "菲尼克斯",
+      "region": "亚利桑那州"
+    },
+    "es": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "fr": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "ja": {
+      "name": "フェニックス",
+      "region": "アリゾナ州"
+    },
+    "de": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "pt": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "it": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "ko": {
+      "name": "피닉스",
+      "region": "애리조나"
+    },
+    "hi": {
+      "name": "फ़िनक्स",
+      "region": "एरिज़ौना"
+    },
+    "pl": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "ru": {
+      "name": "Финикс",
+      "region": "Аризона"
+    },
+    "he": {
+      "name": "פיניקס",
+      "region": "אריזונה"
+    },
+    "fi": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "ar": {
+      "name": "فينيكس",
+      "region": "أريزونا"
+    },
+    "id": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "tr": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "vi": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "ne": {
+      "name": "Phoenix",
+      "region": "Arizona"
+    },
+    "th": {
+      "name": "ฟีนิกซ์",
+      "region": "รัฐแอริโซนา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.452,
+    -112.068
+  ],
+  "reach": 5100,
+  "population": 1608139,
+  "populationSource": "https://www.openstreetmap.org/relation/111257",
+  "qualifies": "Phoenix has about 1,608,139 people.",
+  "osm": "relation/111257",
+  "wikidata": "Q16556",
+  "style": "phoenix",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1020,
+    2346,
+    5355
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 49559,
+    "drawn": 44200,
+    "recorded": 44,
+    "floors": 1845,
+    "guessed": 42311,
+    "sections": 981,
+    "bridges": 727,
+    "trees": 88713,
+    "mappedTrees": 12634,
+    "joined": 5359,
+    "blocks": 4336,
+    "canopy": 21645,
+    "measured": 47891,
+    "notMeasured": 624
+  },
+  "relief": 37,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      33.4463,
+      -112.0673
+    ],
+    "facing": 322,
+    "distance": 640,
+    "rise": 0.31
+  },
+  "walk": {
+    "at": [
+      33.4502,
+      -112.0663
+    ],
+    "facing": 90
+  },
+  "landmarks": [
+    {"id":"w30694422","name":"Arizona Capitol Museum","wikidata":"Q670442","names":{"zh":"亞利桑那州議會大廈","es":"Capitolio de Arizona","fr":"Capitole de l'État de l'Arizona","ja":"アリゾナ州会議事堂","de":"Arizona State Capitol","pt":"Capitólio Estadual do Arizona","it":"Campidoglio","ru":"Капитолий штата Аризона","he":"הקפיטול של מדינת אריזונה"}},
+    {"id":"w37057984","name":"St. Mary's Basilica","wikidata":"Q4543167","names":{"zh":"聖瑪利亞大教堂","es":"Basílica de Santa María","fr":"Basilique Sainte-Marie","de":"Marienbasilika","id":"Basilika Santa Maria, Phoenix"}},
+    {"id":"w109818819","name":"Rosson House"},
+    {"id":"w24635438","name":"Chase Field"},
+    {"id":"w109819768","name":"Orpheum Theatre","wikidata":"Q7103970","names":{"es":"Orpheum Theatre","fr":"Orpheum Theatre","de":"Orpheum Theatre"}}
+  ],
+  "private": ["w1058191674", "w109830356", "w109830357"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/30694422",
+      "used": "Shape of Arizona Capitol Museum"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/37057984",
+      "used": "Shape of St. Mary's Basilica"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/109818819",
+      "used": "Shape of Rosson House"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/37057860",
+      "used": "Shape of Historic City Hall and Maricopa County Courthouse"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/37057924",
+      "used": "Shape of Luhrs Tower"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/109819768",
+      "used": "Shape of Orpheum Theatre"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/24635438",
+      "used": "Shape of Chase Field"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 laser scan"
+    }
+  ],
+  "measured": "2026-12-29",
+  "heights": "Measured by the 2020 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

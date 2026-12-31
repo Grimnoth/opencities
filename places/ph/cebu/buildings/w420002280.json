@@ -1,0 +1,58 @@
+{
+  "id": "w420002280",
+  "name": "SM Seaside Tower",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 147,
+      "source": "https://www.sminvestments.com/press_release/sm-seaside-city-cebu-sm-unveils-new-regional-landmark-in-cebu-city/",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/420002280"
+  ],
+  "notes": "A plain shape on purpose, because the design is recent. The height is the owner's own 147 m. OpenStreetMap and a Wikipedia list say 170 m and Wikipedia's page on the mall says 169 m, but the tower's shadow in Sentinel-2 pictures of 2025 and 2026 is too short for that. The color is estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          10.281961,
+          123.8814879
+        ],
+        [
+          10.2817651,
+          123.881488
+        ],
+        [
+          10.2817651,
+          123.8815546
+        ],
+        [
+          10.2817651,
+          123.8816212
+        ],
+        [
+          10.2817652,
+          123.8816877
+        ],
+        [
+          10.2819611,
+          123.8816876
+        ],
+        [
+          10.2819611,
+          123.8816229
+        ],
+        [
+          10.2819611,
+          123.8815549
+        ]
+      ],
+      "top": 147,
+      "wall": "#d5d5d0",
+      "roofColor": "#a9aaa6",
+      "windows": "none"
+    }
+  ]
+}

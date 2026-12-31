@@ -1,0 +1,13 @@
+{
+  "id": "w10153012",
+  "name": "Estació del Nord",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 22,
+      "source": "https://www.valencia.es/documents/20142/629631/3.04++ESTACION+DEL+NORTE_firmado.pdf/7352fe48-7254-7e00-2e8d-ae139ade0794",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The top of the train hall's arches. OpenStreetMap gives the front 15 m."
+}

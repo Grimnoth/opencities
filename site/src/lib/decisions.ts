@@ -14,10 +14,10 @@ export const FIND = "OpenCities decision card";
 /** The choices of a pull request without a card. Their values are what the copied JSON says, in English, for an agent. */
 export const PLAIN = ["Go", "Not yet", "No"] as const;
 /** At most this much of each part of a card is kept, so one comment can't fill the page. */
-export const MOST = { kind: 24, summary: 600, line: 300, lines: 8, risk: 400, first: 300, questions: 5, why: 400, glance: 90, draft: 800, option: 80, options: 6, pictures: 6, caption: 200 } as const;
+export const MOST = { kind: 24, summary: 600, line: 300, lines: 8, risk: 400, first: 300, questions: 5, why: 400, glance: 90, fact: 160, draft: 800, option: 80, options: 6, pictures: 6, caption: 200 } as const;
 
 export type Picture = { url: string; caption: string };
-export type Card = { sha: string; kind: string; summary: string; evidence: string[]; risk: string; first: string; /** What changes, or the one question, in a line. */ glance: string; questions: string[]; recommendation: string | null; why: string; draft: string; options: string[]; pictures: Picture[] };
+export type Card = { sha: string; kind: string; summary: string; evidence: string[]; risk: string; first: string; /** What changes, or the one question, in a line. */ glance: string; /** What the answer to the first question hangs on, in a line. */ fact: string; questions: string[]; recommendation: string | null; why: string; draft: string; options: string[]; pictures: Picture[] };
 type Who = { login: string; __typename?: string };
 export type Comment = { body: string; url: string; updatedAt: string; authorAssociation: string; author: Who | null; editor?: Who | null };
 /** The newest commit with the last answer of Claude's review. */
@@ -103,7 +103,7 @@ function read(json: string | undefined): Card | null {
   const pictures = (Array.isArray(c.pictures) ? c.pictures : []).flatMap((p) => { const url = pictureOf(p?.url); return url ? [{ url, caption: clean(p.caption, MOST.caption) }] : []; }).slice(0, MOST.pictures);
   return {
     sha: c.sha, kind: clean(c.kind, MOST.kind), summary, evidence: strings(c.evidence, MOST.line, MOST.lines), risk: clean(c.risk, MOST.risk), first: clean(c.first, MOST.first), questions: [...new Set(strings(c.questions, MOST.line, MOST.questions))],
-    recommendation: recommended(all, recommendation), why: clean(c.why, MOST.why), glance: clean(c.glance, MOST.glance), draft: clean(c.draft, MOST.draft), options: all, pictures,
+    recommendation: recommended(all, recommendation), why: clean(c.why, MOST.why), glance: clean(c.glance, MOST.glance), fact: clean(c.fact, MOST.fact), draft: clean(c.draft, MOST.draft), options: all, pictures,
   };
 }
 /**
@@ -280,13 +280,36 @@ export const cardKeyOf = (i: Item) => (i.card ? `${i.card.url}@${i.card.at}` : "
 /** Whether a kept choice still answers this card, and nothing was pushed since. */
 export const answers = (c: Choice | undefined, i: Item): c is Choice => !!c && c.sha === shaOf(i) && c.card === cardKeyOf(i) && (!c.head || c.head === i.head);
 export const optionsOf = (i: Item): string[] => i.card?.options ?? [...PLAIN];
+/** At most `most` characters. What is too long ends at a word. */
+const cutAt = (s: string, most: number) => (s.length <= most ? s : `${s.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
+const firstOf = (text: string, most: number) => cutAt(text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim(), most);
+/** What the front of a card says when somebody has to answer something first. `asks` is empty when Claude isn't sure but its card has no question, and then `fact` says what it is about. */
+export type Front = { asks: string; /** How many questions there are. */ of: number; fact: string };
+/**
+ * The question of a card and what the answer hangs on, so that nobody has to open it to find them. Null when nothing is in question.
+ * Cards from before December 31, 2026 have no `fact`. The start of the risk says it best there, because what Claude found is often cut in the middle of a quote.
+ */
+export function frontOf(i: Pick<Item, "card" | "claude">): Front | null {
+  const c = i.card, asks = c?.questions[0] ?? "";
+  if (!c || !(asks || (c.claude && i.claude === "unsure"))) return null;
+  const fact = c.fact || firstOf(c.risk, 200);
+  return asks || fact ? { asks, of: c.questions.length, fact } : null;
+}
+/**
+ * What the author would read when the card suggests sending it back, for the button on its front that does so. Null when it suggests something else, and an empty note when it has no words for the author.
+ * `short` leaves out a first sentence that only says thanks, so that the few lines on a phone say what is asked. The whole note goes out.
+ */
+export function backOf(i: Pick<Item, "card">): { note: string; short: string } | null {
+  const c = i.card, note = c?.draft ?? "", said = (c?.recommendation ?? "").toLowerCase(), [first, ...rest] = note.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+  return said === "not yet" ? { note, short: rest.length && !first.includes("?") ? `… ${rest.join(" ")}` : note } : null;
+}
 /**
  * One line that says what it changes or what is in question, for a row or a swipe. A question always comes before a summary, so that nobody says Go past one.
  * What is too long ends at a word.
  */
 export function glanceOf(i: Item): string {
-  const c = i.card, s = c?.questions[0] || c?.glance || (c?.summary ?? "").split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim();
-  return s.length <= MOST.glance ? s : `${s.slice(0, MOST.glance - 1).replace(/\s+\S*$/u, "")}…`;
+  const c = i.card, s = c?.questions[0] || c?.glance;
+  return s ? cutAt(s, MOST.glance) : firstOf(c?.summary ?? "", MOST.glance);
 }
 /**
  * What this browser kept for the pull requests that are still open. A choice for an older commit or card stays with its note, so that nobody's words are lost, but `answers` says that it doesn't count.
