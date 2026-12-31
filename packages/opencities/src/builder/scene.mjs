@@ -13,6 +13,7 @@ import { curbsTreesIn } from "./records.mjs";
 import { keepOffRoads } from "./curbs.mjs";
 import { comparesKinds, trueFloorsIn } from "./records.mjs";
 import { fullerIn, surfacePassages, typicalRoofIn, usualHeightsIn, widestIn } from "./records.mjs";
+import { walkedBridgesIn } from "./records.mjs";
 import { countsFromSea } from "./records.mjs";
 import { lakeShoreIn } from "./records.mjs";
 import { roadSurveyIn } from "./records.mjs";
@@ -30,10 +31,11 @@ import { isUndrawn } from "./undrawn.mjs";
 import { isDriven } from "./piers.mjs";
 import { layOut, levels, ROADS } from "./roads.mjs";
 import { BEACHES, sandIn } from "./sand.mjs";
+import { isWindowless } from "./windowless.mjs";
 import { heightOf, isRuin, number, ROOFS, rowOf, solemn, STONE, underside } from "./sections.mjs";
 import { cut, slits, piecesOf, roofRow, sharedWalls } from "./mansard.mjs";
 import { cornersOf, coverOf, heightsAlong, heldBy, isOpen, overModels, placeModel, replacedBy, roadsOver, toMiddle } from "./models.mjs";
-import { clip, clipLine, join, landFrom } from "./shapes.mjs";
+import { clip, clipLine, coastReach, join, landFrom } from "./shapes.mjs";
 import { measuredPaths, pathsAlong } from "./records.mjs";
 import { pavedWalkIn } from "./records.mjs";
 import { asWalked } from "./paved.mjs";
@@ -41,6 +43,7 @@ import { spreadsTrees } from "./records.mjs";
 import { raisesPeaks } from "./records.mjs";
 import { onRoads, standing, within } from "./standing.mjs";
 import { asAccess, NAMED, namedStreets } from "./ways.mjs";
+import { lowerUnder } from "./under.mjs";
 import { hangFromMap, HUNG, hungTowers, takeHung } from "./hung.mjs";
 
 /** Most green areas a map can hold before it opens too slowly. London has 9,800, and Warsaw's mappers drew every lawn, 32,000 in all. */
@@ -119,6 +122,8 @@ export async function readMap(center, reach, kind, { trees = true, extract, lush
  * Paths beside a road of the same name belong to that road's bridge.
  */
 export function bridgesIn(ways, kind, p) {
+  const { lat, lon } = p.from([0, 0]), walked = walkedBridgesIn([lat, lon]);
+  if (walked.length) ways = ways.map((w) => (walked.includes(w.id) ? { ...w, tags: { ...w.tags, highway: "footway" } } : w));
   const isRoad = (w) => ROADS[w.tags.highway] || (kind === "park" && PATHS[w.tags.highway]), roads = ways.filter(isRoad);
   const open = new Set(roads.filter((w) => w.tags.bridge).map((w) => w.tags.name)), closed = new Map();
   const line = (w) => w.geometry.filter(Boolean).map((q) => p.to(q).map((v) => v / 2)), far = (l) => Math.hypot(l[0][0] - l.at(-1)[0], l[0][1] - l.at(-1)[1]);
@@ -308,10 +313,10 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
 
   const coasts = map.ground.filter((e) => e.tags?.natural === "coastline").map((e) => line(e.geometry));
   if (!coasts.length) coasts.push(...(lakeShoreIn(center)?.(map.ground, line) ?? []));
-  const land = landFrom(coasts, map.beyond ? h * BEYOND : h);
+  const wide = map.beyond ? coastReach(coasts, h, h * BEYOND) : h, land = landFrom(coasts, wide);
   // A mountain city by the sea. Past what the download holds of the coast, the heights alone say where the sea is.
   const craggy = Boolean(beyond), shores = beyond && map.beyond && land?.map((r) => [boxOf(r), insideOf(r)]);
-  if (shores?.length) beyond = sinkSea(beyond, hills.low, (q) => (Math.max(...q.map(Math.abs)) > h * BEYOND ? null : shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q))));
+  if (shores?.length) beyond = sinkSea(beyond, hills.low, (q) => (Math.max(...q.map(Math.abs)) > wide ? null : shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q))));
   if (countsFromSea(center) && hills && shores?.length) hills = meetSea(hills, coasts, (q) => shores.some(([b, on]) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3] && on(q)));
 
   // Buildings.
@@ -584,6 +589,9 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
   oneWay.roads = oneWay.roads.map((i) => i + roads.length);
   platforms(decks, deckPaths, models);
   roads.push(...paved);
+  // A guessed height never puts a house through the road above it.
+  const plain = { buildings, parts, decks, hills };
+  lowerUnder(plain, new Set(found.filter((b) => !b.how).map((b) => b.id)));
   const heightAt = roadHeights([...decks]);
   const deckColors = decks.map(() => ""), beams = [];
   for (const b of bridges) {
@@ -739,11 +747,12 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
 
   const flat = (rings) => rings.map((r) => r.flat()), sand = sandIn(map.ground, p, h);
   return {
-    scene: { reach, buildings, ...(blocks.length && { joinedFrom }), parts, stadiums, roads, green: flat([...woods, ...slopes, ...fewLawns(green, woods.length + slopes.length), ...(canopy?.fields ?? [])]), ...(canopy?.plots?.length && { fields: canopy.plots }), water: [...flat(water), ...rivers.flatMap(ribbon)], islands: flat(islands), land: land ? flat(land) : [], piers: flat(piers), ...(sand.length && { sand: flat(sand) }), ...(hills && { hills }), ...(beyond && { beyond }), ...(falls.length && { falls }), ...(decks.length && { decks, deckColors, deckPaths }), ...(banks.length && { banks }), ...(posts.length && { posts }), ...(oneWay.roads.length + oneWay.decks.length > 0 && { oneWay }), ...(beams.length && { beams }), ...(unhung.length && { unhung }), ...(shapes.length && { models: shapes }), ...(peaks.length && { peaks: peaks.sort((a, b) => b[4] - a[4] || b[3] - a[3]) }) },
+    scene: { reach, buildings, ...(blocks.length && { joinedFrom }), ...(plain.gone && { gone: plain.gone }), parts, stadiums, roads, green: flat([...woods, ...slopes, ...fewLawns(green, woods.length + slopes.length), ...(canopy?.fields ?? [])]), ...(canopy?.plots?.length && { fields: canopy.plots }), water: [...flat(water), ...rivers.flatMap(ribbon)], islands: flat(islands), land: land ? flat(land) : [], piers: flat(piers), ...(sand.length && { sand: flat(sand) }), ...(hills && { hills }), ...(beyond && { beyond }), ...(falls.length && { falls }), ...(decks.length && { decks, deckColors, deckPaths }), ...(banks.length && { banks }), ...(posts.length && { posts }), ...(oneWay.roads.length + oneWay.decks.length > 0 && { oneWay }), ...(beams.length && { beams }), ...(unhung.length && { unhung }), ...(shapes.length && { models: shapes }), ...(peaks.length && { peaks: peaks.sort((a, b) => b[4] - a[4] || b[3] - a[3]) }) },
     half,
     facts,
     trees: Buffer.from(list.buffer),
     counts: { mapped, drawn: found.length, recorded, floors, guessed: found.length - recorded - floors, sections: parts.length, bridges: decks.length, trees: trees.length, mappedTrees: mappedTrees.length, ...counts },
     hung, unhung,
+    windowless: found.filter((b) => isWindowless(b.t)).map((b) => b.id),
   };
 }

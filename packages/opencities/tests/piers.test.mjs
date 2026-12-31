@@ -1,3 +1,4 @@
+import { ontoDock } from "../src/engine/explore/collide.ts";
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -75,6 +76,14 @@ test("people walk on a deck and not beside it", () => {
   const top = pierFooting(layPiers(file([pier(1, [[0, 0], [60, 0]]), pier(2, [[100, 0], [130, 0], [130, 4], [100, 4], [100, 0]])]), place.center, flat));
   about(top(30, 0), 1.4); about(top(30, 1.3), 1.4); about(top(115, -2), 1.4);
   for (const [x, z] of [[30, 2], [-3, 0], [115, 1], [115, -5], [500, 500]]) assert.equal(top(x, z), -Infinity);
+});
+test("someone who arrives beside a narrow dock stands on it, and nobody is moved off the shore", () => {
+  const dock = pierFooting(layPiers(file([pier(1, [[0, 0], [60, 0]], { floating: "yes" })]), place.center, flat));
+  const spot = ontoDock({ x: 30, z: 1.6 }, dock, flat);
+  assert.ok(dock(spot.x, spot.z) > 0 && Math.hypot(spot.x - 30, spot.z - 1.6) < 2.5);
+  assert.equal(ontoDock({ x: 30, z: 0.2 }, dock, flat), null);
+  assert.equal(ontoDock({ x: 30, z: 6 }, dock, flat), null);
+  assert.equal(ontoDock({ x: 30, z: 1.6 }, dock, (x, z) => (z > 1 ? 0.45 : 0)), null);
 });
 test("every pier is drawn, with its deck facing up", async () => {
   const made = await buildPiers(file([pier(1, [[0, 0], [60, 0], [60, 30]]), pier(2, [[60, 30], [60, 50]], { floating: "yes", width: "2.4" }), pier(3, [[100, 0], [130, 0], [130, 4], [100, 4], [100, 0]])]), place.center, flat, { defines: {}, uniforms: {} }, async () => {});

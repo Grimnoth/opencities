@@ -1,0 +1,49 @@
+{
+  "id": "w153469030",
+  "name": "Iglesia de San Juan Bautista",
+  "by": "jjabenza",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/153469030"
+  ],
+  "notes": "Height estimated for a historic parish church (nave plus gable roof; Cadastre/OSM lacked measured height).",
+  "sections": [
+    {
+      "outline": [
+        [
+          38.113158,
+          -1.298227
+        ],
+        [
+          38.113016,
+          -1.298082
+        ],
+        [
+          38.113003,
+          -1.298083
+        ],
+        [
+          38.112906,
+          -1.298219
+        ],
+        [
+          38.112846,
+          -1.298344
+        ],
+        [
+          38.112843,
+          -1.29838
+        ],
+        [
+          38.112972,
+          -1.298527
+        ]
+      ],
+      "top": 14,
+      "roof": "gable",
+      "roofHeight": 3,
+      "wall": "#e8d5b7",
+      "roofColor": "#a85f42",
+      "windows": "separate"
+    }
+  ]
+}

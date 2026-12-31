@@ -1,0 +1,41 @@
+{
+ "id": "w395657681",
+ "name": "Col·legiata de Santa Maria",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/395657681",
+  "https://www.saforturisme.org/en/?p=2219"
+ ],
+ "notes": "A plain single nave above lower chapels between buttresses. Heights are estimated, and it was not compared with photos. The bell tower is not drawn: no page that we could open gives its height or says on which side it stands.",
+ "sections": [
+  {
+   "outline": [
+    [38.9671438,-0.1805791],
+    [38.9669566,-0.1806308],
+    [38.9669377,-0.1805096],
+    [38.9669177,-0.1803961],
+    [38.9668467,-0.1800483],
+    [38.9671227,-0.1799217],
+    [38.9671466,-0.1800233],
+    [38.9671544,-0.1800553],
+    [38.9671248,-0.1800662],
+    [38.9671438,-0.1801424],
+    [38.9671327,-0.1801468],
+    [38.9670708,-0.180171]
+   ],
+   "top": 10,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [38.9670979,-0.1805861],
+    [38.9670005,-0.1806127],
+    [38.9668965,-0.180055],
+    [38.9670019,-0.180057]
+   ],
+   "base": 10,
+   "top": 15,
+   "windows": "none"
+  }
+ ]
+}

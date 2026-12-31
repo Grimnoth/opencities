@@ -218,6 +218,12 @@ export const PHOTOS = {
     at: ([w, s, e, n], size, { infrared } = {}) => `https://geo.dgterritorio.gov.pt/wms/ortos2025?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.3.0", REQUEST: "GetMap", LAYERS: `Ortos2025-${infrared ? "IRG" : "RGB"}`, STYLES: "", CRS: "EPSG:4326", BBOX: [s, w, n, e].join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/png", TRANSPARENT: "TRUE" })}`,
     source: { name: "Direção-Geral do Território, Ortofotos 25 cm, Portugal Continental, 2025", license: "CC BY 4.0", url: "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/" },
   },
+  // Only around Terrassa, from the summer of 2025.
+  terrassa: {
+    country: "es", area: [41.5, 1.94, 41.63, 2.079],
+    at: (box, size) => `https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms?${new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ortofoto_25cm_color_2025", STYLES: "", SRS: "EPSG:4326", BBOX: box.join(","), WIDTH: size, HEIGHT: size, FORMAT: "image/jpeg" })}`,
+    source: { name: "Institut Cartogràfic i Geològic de Catalunya (ICGC), orthophoto 25 cm, 2025", license: "CC BY 4.0", url: "https://www.icgc.cat/en/Geoinformation-and-Maps/Online-services-Geoservices/WMS-Orthoimages/WMS-Territorial-Orthophoto" },
+  },
   // Only around Mount Fuji.
   jp: { area: FUJI, snowy: true, read: fujiPhoto, source: FUJI_PHOTO },
   // Only around Kyoto.
@@ -353,6 +359,12 @@ export const PHOTOS = {
     at: satellite(["S2C_MSIL2A_20260624T110621_R137_T30UWC_20260624T144908", "S2C_MSIL2A_20260624T110621_R137_T30UWB_20260624T144908"], { range: "1000,4000", gamma: 1.6 }),
     source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
+  // Around Bromsgrove, for the fields and woods between the town and the Lickey Hills. May 13, 2025 had no clouds over it, and the fields were green. The curve is darker than Lincoln's, because the town's pale roofs and car parks turned white.
+  bromsgrove: {
+    country: "gb", area: [52.293, -2.122, 52.3699, -1.996],
+    at: satellite(["S2C_MSIL2A_20250513T112131_R037_T30UWD_20250513T135636"], { range: "1000,5500", gamma: 1.7 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // Around Valdivia, for the wetlands, the meadows and the wooded hills. December 3, 2026 had no clouds over any of it, and it is the day that says how green the city is.
   cl: {
     area: [-39.95, -73.4, -39.7, -73.1], lawns: true,
@@ -371,6 +383,12 @@ export const PHOTOS = {
   wayanad: {
     country: "in", area: [11.49, 76.0, 11.68, 76.19], roads: { strength: 1 },
     at: satellite(["S2B_MSIL2A_20231227T052229_R062_T43PFN_20231227T091447", "S2B_MSIL2A_20231227T052229_R062_T43PFP_20231227T091307", "S2B_MSIL2A_20231227T052229_R062_T43PEN_20231227T091305", "S2B_MSIL2A_20231227T052229_R062_T43PEP_20231227T091449"], { range: "1000,4000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2023", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Athirappilly, for the rainforest along the Chalakudy River. December 24, 2023 had no clouds here, and the hills were green after the monsoon.
+  athirappilly: {
+    country: "in", area: [10.19, 76.43, 10.41, 76.655], roads: { strength: 1 },
+    at: satellite(["S2B_MSIL2A_20231224T051229_R019_T43PFM_20231224T091844"], { range: "1000,3600", gamma: 1.6 }),
     source: { name: "Contains modified Copernicus Sentinel data 2023", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Nilambur, for the teak forests and the sandbanks of the Chaliyar. November 28, 2018 had no clouds, and the forests were green after the monsoon. Read places/in/nilambur/LESSONS.md before choosing a newer day.

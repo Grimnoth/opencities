@@ -1,0 +1,28 @@
+{
+  "about": "Sand-colored brick and mud plaster under flat clay roofs in the old city, with paler plastered houses, gray sheet roofs and a few panel blocks around it, on dry desert ground with few trees.",
+  "walls": [
+    "#d3bb93",
+    "#c8ad84",
+    "#dfcfb0",
+    "#bfa47c",
+    "#d9c6a3",
+    "#cbb898",
+    "#c4beb2"
+  ],
+  "roofs": [
+    "#bda98a",
+    "#ab9b80",
+    "#b5aea2"
+  ],
+  "ground": "#bba888",
+  "road": "#77726c",
+  "green": "#76804f",
+  "tiles": [
+    "#9d9a92",
+    "#aaa292",
+    "#8c8781",
+    "#8f6650"
+  ],
+  "wild": "#a3946c",
+  "glass": 0.15
+}

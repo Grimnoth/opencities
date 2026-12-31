@@ -1,0 +1,28 @@
+{
+  "about": "Charleville-Mézières: ocher limestone and rose brick around Place Ducale, buff and cream render, gray stone in Mézières, under slate. Colors are estimated from openly licensed photos on Wikimedia Commons.",
+  "walls": [
+    "#c2b69f",
+    "#d3cbbc",
+    "#b3988a",
+    "#dad5ca",
+    "#beb29c",
+    "#a3877a",
+    "#cbc3b5"
+  ],
+  "roofs": [
+    "#8b8d91",
+    "#73767c",
+    "#a5a39e"
+  ],
+  "ground": "#a39c8e",
+  "road": "#626467",
+  "green": "#5d7a45",
+  "tiles": [
+    "#555963",
+    "#5f636c",
+    "#4d515a",
+    "#6a5f5c",
+    "#85523f"
+  ],
+  "glass": 0.25
+}

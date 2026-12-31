@@ -1,0 +1,252 @@
+{
+  "id": "in/athirappilly",
+  "name": "Athirappilly",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Athirappilly",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Athirappilly",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Athirappilly",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Athirappilly",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Athirappilly",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "Athirappilly",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Athirappilly",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Athirappilly",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "Athirappilly",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Athirappilly",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.3,
+    76.543
+  ],
+  "reach": 11000,
+  "population": 9153,
+  "populationSource": "https://www.wikidata.org/wiki/Q3595871",
+  "qualifies": "Athirappilly has about 9,153 people.",
+  "osm": "node/9858958076",
+  "wikidata": "Q3595871",
+  "style": "athirappilly",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": [
+    2200,
+    5060,
+    11550
+  ],
+  "photoSpots": {
+    "near": [
+      10.2855,
+      76.57
+    ]
+  },
+  "counts": {
+    "mapped": 7788,
+    "drawn": 19066,
+    "recorded": 7,
+    "floors": 7,
+    "guessed": 19052,
+    "sections": 25,
+    "bridges": 14,
+    "trees": 107992,
+    "mappedTrees": 109935
+  },
+  "relief": 730,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.2853,
+      76.5686
+    ],
+    "facing": 152,
+    "distance": 330,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      10.28562,
+      76.56925
+    ],
+    "facing": 190,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {
+      "id": "n2013145760",
+      "name": "Athirappilly Falls",
+      "wikidata": "Q37563",
+      "names": {
+        "fr": "Chutes d'Athirappilly",
+        "ja": "アティラピリー滝",
+        "pt": "Cachoeira Athirappilly",
+        "hi": "अथिरापिल्ली जलप्रपात"
+      },
+      "facing": 150
+    },
+    {
+      "id": "n582568263",
+      "name": "Vazhachal Falls",
+      "wikidata": "Q7917602",
+      "names": {},
+      "facing": 60
+    },
+    {
+      "id": "n2013145764",
+      "name": "Charpa Falls",
+      "wikidata": "Q5086630",
+      "names": {},
+      "facing": 30
+    },
+    {
+      "id": "w469498708",
+      "name": "Peringalkuthu Dam",
+      "wikidata": "Q15265972",
+      "names": {
+        "id": "Bendungan Peringalkuthu"
+      },
+      "facing": 130
+    },
+    {
+      "id": "w190680078",
+      "name": "Thumboormuzhi Weir",
+      "names": {},
+      "facing": 60
+    }
+  ],
+  "private": [
+    "w617927363",
+    "w617927364",
+    "w617927365",
+    "w617927634",
+    "w617927635",
+    "w799351893",
+    "w799374042",
+    "w799374043",
+    "w799374044",
+    "w799374047",
+    "w799374048",
+    "w958510766",
+    "w958510767",
+    "w958510770",
+    "w958510780",
+    "w958510781",
+    "w958510782",
+    "w958510783",
+    "w958510784",
+    "w958510785",
+    "w958510788"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Where trees stand and how tall they are, estimated from canopy peaks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2023",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/athirappilly.mjs",
+      "used": "Shape of Athirappilly Falls"
+    }
+  ]
+}

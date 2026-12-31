@@ -32,7 +32,7 @@
   "populationSource": "https://www.openstreetmap.org/node/304199925",
   "qualifies": "Samut Prakan has about 50,843 people.",
   "osm": "node/304199925",
-  "wikidata": null,
+  "wikidata": "Q13139252",
   "style": "bangkok",
   "maintainers": [
     "MrBigleg"

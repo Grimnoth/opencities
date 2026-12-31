@@ -2,10 +2,11 @@ import * as THREE from "three";
 import { aside } from "./aside.ts";
 import { type Pit, pitWalls, sunk } from "./pit.ts";
 import { CLEARANCE, openings, WALL_HALF, type Tunnel } from "./tunnel.ts";
+import { lampsOf } from "./tunnel-light.ts";
 import { cornersOf } from "./corners.ts";
 import { picture } from "./detail.ts";
 import { type Fine, finerOf } from "./fine.ts";
-import { beyondFragment, LIGHT, terrainFragment, terrainVertex } from "./shaders.ts";
+import { beyondFragment, fog, LIGHT, terrainFragment, terrainVertex } from "./shaders.ts";
 import { PATCH_CELLS, terrainGrid, terrainPatches } from "./terrain.ts";
 
 /** Real ground heights on a square grid, in decimeters above the sea. Each number is the change from the one before it, row by row from the north, which keeps the file small. */
@@ -15,14 +16,18 @@ export type Beyond = Hills & { ring: number; /** It has no photo of its own. */ 
 /** A raised road, or a bridge cable when it is under 2 meters wide: width, then east, north and up for each point, in half meters. */
 export type Deck = [width: number, ...line: number[]];
 /** The ground's height in meters at a place in the scene. */
-export type Ground = (x: number, z: number) => number;
+export type Ground = ((x: number, z: number) => number) & { folds?: Folds };
+/** Where the flat triangles of the ground meet: along the sides of its squares, `cell` meters wide, and across each from northeast to southwest. In a square that `fine` names, the same `small` meters apart. */
+export type Folds = { /** The ground without its pits, whose walls paving doesn't run down. */ plain: Ground; half: number; cell: number; small: number; fine?: (column: number, row: number) => boolean };
 
 const FLAT: Ground = () => 0;
 
 export function groundOf(hills?: Hills): Ground {
   if (!hills) return FLAT;
   const plain = plainGround(hills);
-  return hills.pits?.length ? sunk(plain, hills.pits) : plain;
+  const { half, across, fine } = hills, cell = (2 * half) / (across - 1), finer = fine && finerFor(hills);
+  const folds: Folds = { plain, half, cell, small: cell / (fine?.across ?? 1), fine: finer && ((column, row) => finer.has(row * across + column)) };
+  return Object.assign(hills.pits?.length ? sunk(plain, hills.pits) : (x: number, z: number) => plain(x, z), { folds });
 }
 
 /** Pit walls meet the uncut surface. Keep the original grid as the cache key for both surfaces. */
@@ -139,6 +144,8 @@ export function buildHills(hills: Hills, paint: Paint, uniforms: Record<string, 
     material,
     /** What the flat land under the shore needs to know where the beaches are, if there are any. */
     beaches: hasSand(paint) ? { uPaint: map, uHalf: material.uniforms.uHalf, uSandColor: material.uniforms.uSandColor } : null,
+    /** The picture of the land, parks and streets, for what lies on the ground beside them. */
+    paint: { uPaint: map, uHalf: material.uniforms.uHalf },
     follow: patches?.follow,
     status: () => patches?.status() ?? null,
     /** Paints the land, parks and streets into one picture, once. Where nothing is painted, the sea shows. */
@@ -247,7 +254,9 @@ export function decksOf(decks: Deck[], road: string, colors?: string[], { ground
     const thick = kind && kind !== "lanes" ? 0.45 : cable ? 2.2 : banks ? 1.4 : width > 10 ? 2.6 : 1.8, down = (p: THREE.Vector3) => { const q = p.clone(); q.y = solid.has(index) ? Math.min(p.y - 0.4, ground(p.x, p.z) - 1.5) : p.y - thick; return q; };
     for (let i = 0; i + 1 < line.length; i++) {
       const [a, b, s, t] = [line[i], line[i + 1], across[i], across[i + 1]], [al, ar, bl, br] = [a.clone().sub(s), a.clone().add(s), b.clone().sub(t), b.clone().add(t)];
-      const up = new THREE.Vector3(0, 1, 0);
+      // It leans with the road. Standing straight up, it would point away from whoever looks uphill, and the road would be drawn as its own underside.
+      const up = s.clone().cross(b.clone().sub(a)).normalize();
+      if (up.y < 0) up.negate();
       if (kind) {
         // Adjacent bands share vertices so the paint follows even a steep bend.
         const band = (left: number, right: number, paint: string | number[]) => {
@@ -354,23 +363,49 @@ function portals(material: THREE.ShaderMaterial, tunnels: Tunnel[]) {
   material.uniforms.uExit = { value: cuts.map(({ to, approach }) => new THREE.Vector4(...to, approach)) };
 }
 
-export function liningOf(tunnels: Tunnel[]) {
+const liningVertex = /* glsl */ `
+  varying vec3 vPos, vN; varying float vDist;
+  void main() {
+    vec4 p = vec4(position, 1.0);
+    #ifdef USE_INSTANCING
+    p = instanceMatrix * p;
+    #endif
+    vec4 world = modelMatrix * p, mv = viewMatrix * world;
+    vPos = world.xyz; vN = normalize(mat3(modelMatrix) * normal); vDist = -mv.z; gl_Position = projectionMatrix * mv;
+  }`, liningFragment = /* glsl */ `
+  #define OWN_LIGHT
+  ${fog}
+  uniform vec3 uColor; uniform float uGlow;
+  varying vec3 vPos, vN; varying float vDist;
+  void main() {
+    vec3 n = normalize(vN), c = uColor;
+    if (uGlow < 0.5) { vec4 inside = tunnelAt(vPos, n); c *= (0.62 * uShade + 0.3 * uBeam * max(dot(n, uSun), 0.0)) * inside.a + inside.rgb; }
+    gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
+  }`;
+
+/** The walls, ceiling and lamps of tunnels that no model of their own draws. */
+export function liningOf(tunnels: Tunnel[], light: Record<string, THREE.IUniform>) {
   const lining = new THREE.Group();
-  for (const { from: [x, z, y], to: [x1, z1, y1], width } of openings(tunnels)) {
-    const tunnel = new THREE.Group(), length = Math.hypot(x1 - x, z1 - z, y1 - y);
+  const paint = (color: string, glow = 0) => new THREE.ShaderMaterial({ defines: { TUNNELED: 1 }, vertexShader: liningVertex, fragmentShader: liningFragment, uniforms: { ...light, uColor: { value: new THREE.Color(color) }, uGlow: { value: glow } } });
+  for (const own of tunnels) for (const { from: [x, z, y], to: [x1, z1, y1], width } of openings([own])) {
+    const tunnel = new THREE.Group(), length = Math.hypot(x1 - x, z1 - z, y1 - y), lamps = lampsOf(own);
     tunnel.position.set((x + x1) / 2, (y + y1) / 2, (z + z1) / 2);
     tunnel.lookAt(x1, y1, z1);
-    const panel = (across: number, up: number, w: number, h: number, color: string) => {
-      const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, length), new THREE.MeshBasicMaterial({ color }));
-      wall.position.set(across, up, 0);
+    const panel = (across: number, up: number, w: number, h: number, color: string, long = length, along = 0) => {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(w, h, long), paint(color));
+      wall.position.set(across, up, along);
       tunnel.add(wall);
     };
-    panel(0, CLEARANCE, width, 0.4, "#414754");
+    panel(0, CLEARANCE, width, 0.4, "#8a8983");
     for (const side of [-1, 1]) {
-      panel(side * width / 2, CLEARANCE / 2, WALL_HALF * 2, CLEARANCE + 1, "#84827c");
+      panel(side * width / 2, CLEARANCE / 2, WALL_HALF * 2, CLEARANCE + 1, "#a5a297");
       panel(side * (width / 2 - 0.3), 1, 0.2, 0.2, "#f5bd53");
-      panel(side * width / 4, CLEARANCE - 0.24, 0.25, 0.1, "#fff2bc");
     }
+    // One lamp over each lane every few meters, each with the light that tunnel-light.ts gives it.
+    const many = Math.max(1, Math.floor(length / lamps.every)), put = new THREE.Matrix4();
+    const bulbs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.34, 0.1, 2.2), paint(lamps.color, 1), many * 2);
+    for (let i = 0; i < many * 2; i++) bulbs.setMatrixAt(i, put.makeTranslation((i % 2 ? 1 : -1) * lamps.across, lamps.up + 0.04, -length / 2 + ((i >> 1) + 0.5) * lamps.every));
+    tunnel.add(bulbs);
     lining.add(tunnel);
   }
   return lining;

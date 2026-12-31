@@ -1,0 +1,27 @@
+{
+  "about": "Clay walls and buff brick with flat earth roofs inside the old walls, and low plastered houses with pale gray sheet roofs outside them, on dry sandy ground among green fields.",
+  "walls": [
+    "#cdb48b",
+    "#c2a77d",
+    "#d8c4a0",
+    "#b99c72",
+    "#d2bd97",
+    "#dccfb6"
+  ],
+  "roofs": [
+    "#b9a17b",
+    "#a99370",
+    "#b7b0a2"
+  ],
+  "ground": "#bda782",
+  "road": "#7b746a",
+  "green": "#74834e",
+  "tiles": [
+    "#a09c93",
+    "#aba395",
+    "#8f8a83",
+    "#8d6a55"
+  ],
+  "wild": "#a59569",
+  "glass": 0.1
+}

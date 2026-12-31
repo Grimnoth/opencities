@@ -36,7 +36,7 @@
   "qualifies": "Uthai Thani has about 16,787 people.",
   "osm": "relation/20582318",
   "wikidata": "Q1332721",
-  "style": "chiang-mai",
+  "style": "central-thailand",
   "maintainers": [
     "MrBigleg"
   ],
@@ -98,6 +98,12 @@
       "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
       "url": "https://docs.overturemaps.org/attribution/",
       "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ],
   "private": ["w1420370777"]

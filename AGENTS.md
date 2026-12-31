@@ -40,7 +40,7 @@ The rest of this file is about adding to OpenCities. If you are building somethi
 
 OpenCities takes no side on which country a place belongs to. The same rule holds for every place, so none is singled out.
 
-- **On the site,** show the city, and its state or province when it has one. Never a country's name, code, flag or border. Use `where` and `fullName` in `site/src/lib/brand.ts`.
+- **On the site,** show the city, and its state or province when it has one. A [part of a city](#is-it-part-of-a-city) shows that city instead, as in "Flatbush, New York", and Explore lists it under that city. Never a country's name, code, flag or border. Use `where` and `fullName` in `site/src/lib/brand.ts`.
 - **In issues and pull request titles,** write "Add Portland, Maine". The contributors page shows those titles.
 - **Behind the scenes** a place still has its country, in its folder and in `country` in `place.json`. Search uses it, so "Japan" finds Tokyo, and so do the builder and the cars, which need the right side of the road.
 - **A page's address is the last part of the folder's name:** `places/us/boston` is at `/boston`, and `/boston/zh` in Chinese. It must be the only one, so a second Portland is `places/us/portland-maine`. `npm run check` says when an address is taken.
@@ -76,13 +76,18 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run one-way -- places/us/boston` | Find which of a place's main roads are one-way, so its cars drive the right way. It changes nothing else. `npm run new` and `npm run roads` already do this |
 | `npm run road-facts -- places/us/boston` | Read what the map says about a place's streets again: names, one-way streets, lanes, speed limits, sidewalks and bike lanes. It changes nothing else. `npm run new` and `npm run roads` already do this |
 | `npm run trains -- places/us/boston` | Lay a place's railways again, with their platforms, lines and trains. It changes only `rails.json`. `npm run new` already does this. Run it again after `npm run roads` or a change of the ground. See "Tracks and trains" |
+| `npm run lifts -- places/us/portland` | Read a place's cable cars and gondolas again. It changes only `lifts.json`. `npm run new` already does this |
 | `npm run viaducts -- places/fr/paris` | Put a place's metro viaducts at the right height again after its ground has changed. `npm run trains` already does this. See "Tracks and trains" |
+| `npm run houses -- places/us/daly-city` | Add the houses that a map built before December 30, 2026 left out, when it had more than it could draw. They are joined into blocks. It changes nothing else, except that trees inside them go. `npm run new` already does this |
 | `npm run bridges -- places/us/pittsburgh` | Draw the bridges in a place's `bridges/` folder on the map it already has. It changes nothing else. Add file names, such as `kosciuszko-bridge-eastbound`, to draw only those. `npm run new` already does this. See "Add a famous bridge" |
 | `npm run beaches -- places/us/honolulu` | Read a place's sandy beaches again. `npm run new` already does this |
+| `npm run guesses -- places/kr/seoul` | Guess again the heights that nobody recorded, from the buildings around each one. It changes only heights that were certainly guesses. For a map made before December 30, 2026 whose plain blocks look too tall. `npm run new` already guesses this way |
 | `npm run landmark -- places/us/boston model.glb` | Put your own 3D model on the map, with full detail up close. See "Add a 3D model of a landmark" |
 | `npm run street -- places/us/boston` | Read a place's shops and introductions again. `npm run new` already does this |
 | `npm run postboxes -- places/us/boston` | Read where its postboxes stand again. `npm run new` already does this. See "Postboxes" |
-| `npm run gardens -- places/us/boston` | Read its hedges, shrubs and flower beds again. `npm run new` already does this. See "Hedges and flower beds" |
+| `npm run stairs -- places/us/boston` | Read its outdoor stairs and the sidewalks that are steps again. `npm run new` already does this. See "Stairs" |
+| `npm run gardens -- places/us/boston` | Read its hedges, shrubs, flower beds and tall grass again. `npm run new` already does this. See "Hedges and flower beds" |
+| `npm run piers -- places/us/boston` | Read its piers, floating docks and marinas again. `npm run new` already does this. See "Piers and boats" |
 | `npm run fences -- places/us/boston` | Read its fences and walls again. `npm run new` already does this. See "Fences and walls" |
 | `npm run furniture -- places/us/boston` | Read a city's fire hydrants, litter bins, benches and planters again. `npm run new` already does this |
 | `npm run signs -- places/us/san-francisco` | Read the street names at corners again. `npm run new` already does this for cities without street plates. Paris, London, Amsterdam and New York use `npm run road-facts` instead |
@@ -93,7 +98,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `node --experimental-strip-types packages/opencities/tests/crowns.mjs` | Compare trees at 6 and 15 m in `.cache/crowns.png` and all versions at 30, 60 and 120 m in `.cache/middle.png`. No browser needed |
 | `npm run languages -- places/us/boston` | Add names in languages the site has learned since the place was built, and name its five landmarks in every language |
 | `npm run areas -- places/jp/tokyo` | Find the neighborhood of each named building again, in countries where streets have no names. `npm run new` already does this |
-| `npm run speed -- fr/paris` | Measure how fast a place opens and how much memory it takes, with the site running. Says when it is over a limit |
+| `npm run speed -- fr/paris` | Measure how fast a place opens and how much memory it takes, with the site running. Says when it is over a limit. With `WALK=1` in front, it measures only the freeze when someone starts to walk 1.5 seconds after a place opened. That needs `avatars/a.glb` and its clips in `site/public` |
 | `npm run border -- places/us/camden` | Read a city's border again. `npm run new` already does this |
 | `npm run elevation -- places/us/chicago` | Work out how high above the sea a map's zero is, when its ground heights don't say. `npm run new` already does this |
 | `npm run neighbors -- us/camden` | Check that a place lines up with the maps it overlaps |
@@ -124,18 +129,23 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `packages/opencities/src/plants/<id>.json` | **Contributed plants**, shared by every place. See "Add a plant" |
 | `places/<country>/<place>/street.json` | Shops and raised buildings for street level. Made by a command, so never edit it by hand |
 | `places/<country>/<place>/postboxes.json` | Where the place's postboxes stand, from OpenStreetMap. Made by a command, so never edit it by hand. See "Postboxes" |
-| `places/<country>/<place>/gardens.json` | Hedges, shrubs and flower beds, from OpenStreetMap. Made by a command, so never edit it by hand. See "Hedges and flower beds" |
+| `places/<country>/<place>/stairs.json` | Outdoor stairs, from OpenStreetMap by way of Overture Maps. Made by a command, so never edit it by hand. See "Stairs" |
+| `places/<country>/<place>/gardens.json` | Hedges, shrubs, flower beds and tall grass, from OpenStreetMap. Made by a command, so never edit it by hand. See "Hedges and flower beds" |
+| `places/<country>/<place>/piers.json` | Piers, floating docks and the outlines of marinas, from OpenStreetMap. Made by a command, so never edit it by hand. See "Piers and boats" |
 | `places/<country>/<place>/fences.json` | Fences, walls and railings, from OpenStreetMap. Made by a command, so never edit it by hand. See "Fences and walls" |
 | `packages/opencities/src/engine/fence-kinds.mjs` | Every kind of fence and wall, and the usual one of each country. See "Fences and walls" |
 | `places/<country>/<place>/furniture.json` | Street furniture from OpenStreetMap and which kinds the viewer may fill in near crossings. Made by `npm run furniture`, so never edit it by hand |
+| `places/<country>/<place>/houses.json` | **Contributed house styles:** which neighborhoods have brownstones, half-timbered houses or shophouses. Written by hand. See "Give a neighborhood its house style" |
 | `places/<country>/<place>/signs.json` | Street names and the directions of the streets at each corner. Made by `npm run signs`, so never edit it by hand |
 | `places/<country>/<place>/about.json` | What the building panel says besides `facts.json`: addresses, opening hours, websites and official records from OpenStreetMap and Wikidata. Made by a command. See "What a building's page says" |
 | `places/<country>/<place>/sights.json` | The pages of a park's named peaks and waterfalls, by OpenStreetMap node such as `n6256710614`. Made by a command. To correct one, fix it on OpenStreetMap or Wikidata and run the command again |
 | `places/<country>/<place>/lights.json` | The lights of a street that is famous after dark, such as the Las Vegas Strip: lit walls, signs, marquees, screens, bulbs, traffic, water and fountains. Loads about 1.5 seconds after the city opens, because the names and the round screens show by day too. Made by a script of its own, such as `site/scripts/art/las-vegas-lights.mjs`. `strings`, `panels` and `films` are lights that move, as on San Francisco's Bay Bridge (`site/scripts/art/san-francisco-lights.mjs`). `boards` and `fronts` in it are the signs on upper floors and the glowing shop windows of a lively street, as in Seoul and Osaka (`site/scripts/art/seoul-lights.mjs` and `osaka-lights.mjs`, which share `signs.mjs`). A board shows a name only in a neighborhood listed under `verticals`, and only if OpenStreetMap has that business on that floor. Otherwise it has no writing. The fields are explained in `engine/neon.ts` and `engine/boards.ts` |
 | `places/<country>/<place>/lights-<name>.webp` | Pictures that `lights.json` shows, such as names in lights. Each needs a smaller one for phones, `lights-<name>-small.webp` |
 | `places/<country>/<place>/rails.json` | Tracks, platforms and trains with their timetable. Made by a command, or in Warsaw, São Paulo and Durham by a script of their own. See "Tracks and trains" |
+| `places/<country>/<place>/lifts.json` | Aerial cable cars and gondolas, from OpenStreetMap: their supports, and what is known about their cabins. Made by a command, so never edit it by hand. What the map doesn't say is in `KNOWN` in `builder/lifts.mjs`, with its source |
 | `places/<country>/<place>/christmas.json` | Turns on Christmas lights when someone chooses Snowy and Night together. Homes, trees and streets light up by themselves, and the file can add strings and tall trees that someone hung by hand. Loads only then. The fields are explained in `engine/festive.ts`, and `site/scripts/art/christmas.mjs` puts strings from landmark scripts into it |
 | `packages/opencities/src/engine` | The 3D viewer (three.js) |
+| `packages/opencities/src/engine/stage.ts` | Keeps new things on the street out of sight until the graphics chip can draw them, so the page doesn't freeze. See "Speed" in `BUILDING.md` |
 | `packages/opencities/src/engine/explore` | Walking, driving and hovering around a city: the avatar, the car, collisions, streets up close, shop signs and the small map. Loaded only when someone walks |
 | `packages/opencities/src/engine/explore/leaves.ts`, `grow.ts`, `twigs.ts` | Branches and leaves on the nearest trees, and the smaller sizes of their shared pictures. Keep their outline in step with `engine/detail.ts` |
 | `packages/opencities/src/engine/explore/rides`, `explore/gear` | What people can ride and fly with while roaming, besides the car and the jetpack. `explore/kit.ts` lists the choices, and how many people fit on each: everything that can be chosen takes someone along |
@@ -143,12 +153,15 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `packages/opencities/src/check.mjs` | The checks |
 | `packages/opencities/npm` | The npm package for people who build their own things on our cities. See [docs/package.md](docs/package.md) before you change it, or the format of a place's files |
 | `examples/three`, `examples/react`, `examples/cesium` | Small projects that use the package, for people to copy |
+| `examples/links.json` | Maps that join two places, by id. One with `"part": "us/san-francisco"` in its `place.json` is the rest of a city that no longer fits on its own map: it keeps the city's name and address, and its buildings have pages and turn up in the search |
+| `examples/ocean-beach` | San Francisco's west end, on a map of its own. Its README says how to build it again |
 | `site/` | opencities.dev (Next.js) |
 | `site/scripts/place.mjs`, `site/scripts/kept.mjs` | Make the files of one place, and keep them, so a new version of opencities.dev makes only the places that changed. `place.mjs` may read only its own place's folder and what `prepare.mjs` hands it. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/scripts/maps.mjs` | Sends each place's large files to file storage when opencities.dev is built, and only those that changed. It does nothing unless `MAPS_URL` is set, so forks, local copies and pull requests need no keys. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/scripts/slim.mjs`, `site/scripts/bring.mjs` | Make the branch `slim`, a copy of `main` without its largest map files, which Vercel builds opencities.dev from, and get those files back from GitHub for a place that changed. `.github/workflows/slim.yml` moves it after every push to `main`. Never push to it by hand. See "Storage and hosting" in [docs/shared-map.md](docs/shared-map.md) |
 | `site/src/lib/github.ts` | Asks GitHub about claims and merged pull requests, for the site. It works without a token. opencities.dev sets `GITHUB_TOKEN`, which only reads public repositories, because GitHub answers few requests without one |
-| `site/src/lib/sign-in.ts`, `site/src/lib/decide.ts` | Sign-in with GitHub, for the few who may merge, and what Submit on `/dev/queue` writes in their name. Off unless `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET` are set, so forks and local copies need nothing. If you change what a cookie holds or what is written, change the `privacy.sign` lines in every language too. See "Submit on the page" in [docs/decision-cards.md](docs/decision-cards.md) |
+| `site/src/lib/sign-in.ts`, `site/src/lib/decide.ts` | Sign-in with GitHub, for those who may merge, and what Submit on `/dev/queue` writes in their name. Off unless `GITHUB_APP_CLIENT_ID` and `GITHUB_APP_SECRET` are set, so forks and local copies need nothing. If you change what a cookie holds or what is written, change the `privacy.sign` lines in every language too. See "Submit on the page" in [docs/decision-cards.md](docs/decision-cards.md) |
+| `site/scripts/kinds.mjs`, `site/scripts/by-rule.mjs`, `site/src/lib/rule-desk.ts` | Which kinds of pull request land by themselves: the kinds and how a choice is kept, what merge trains ask before they land one, and the page `/dev/queue/rules` where anybody who can write to the repository chooses. Off unless the variable `RULES` is `on`. A new file or folder of the site asks a person until `kinds.mjs` knows it. See "When to ask a person" in [docs/reviewing.md](docs/reviewing.md#when-to-ask-a-person) |
 | `site/src/lib/makers.ts` | Who built each place and whose 3D model each building has, for the city's panel and the building's page. It comes from `by` on each file and `maintainers` in `place.json`, so there is no list to edit |
 | `site/src/lib/merged.ts`, `site/scripts/merged.mjs` | Saves the list of merged pull requests and the files that their certificates need each time the site is built, so the contributors pages and the certificates never wait for GitHub. Only a pull request that merged after the last build is asked for, and its certificate says "ready soon" if GitHub refuses. An empty or broken list is never saved |
 | `site/src/lib/claims.ts` | Reads which places people are building now from the open issues and pull requests, for the search and the list of places |
@@ -169,6 +182,8 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 
 1. **Never copy or trace anything** from Google Maps, Google Earth, Street View, Apple Maps, Bing Maps, Yelp or Tripadvisor. This includes looking at them to draw a shape.
 2. Good sources are the building's or business's own website, city open data, planning and landmark records, and openly licensed photos such as Wikimedia Commons. Any search tool works. Wikipedia and Wikidata are allowed when you find nothing better. Their footnotes often lead to the better page.
+   - **Photos** may be in the public domain or under CC0, CC BY or CC BY-SA. Name the author, the license and the link of each in `SOURCES.md`. **Data and 3D models** may be under CC BY too: also say what you changed. For those under CC BY-SA, ask first.
+   - **The outside of a temple, church, mosque or other place of worship** is fine, and you don't have to ask anybody. Its inside follows [docs/interiors.md](docs/interiors.md).
 3. Every fact needs the exact page you found it on and the date you looked.
 4. If two good sources disagree, use the more official one and mention it in the pull request.
 5. Never add private phone numbers, reviews, ads or anything about private people. **An address from OpenStreetMap or other open data is fine without a person's name, homes included,** so leave those addresses in. If a home carries the name of the people who live there, take out both, as "Keep private homes out" below says.
@@ -324,6 +339,24 @@ A place with a `rails.json` has tracks with their beds, slopes, bridges, wires a
 - Cars wait where a street crosses the tracks at their height, in every place with trains (`engine/gates.ts`).
 - `trains()` on the running city lists the trains and where they are. `trains(90)` sets the timetable to its 90th second, so a film can show the same trains in every take.
 
+## Give a neighborhood its house style
+
+Ordinary houses can have the look of their neighborhood, such as `brownstone`, `half-timbered` or `canal-house`. `HOUSES` in `engine/houses.ts` has them all. Write `houses.json` in the place's folder. The map itself doesn't change, and a place without the file loads nothing extra.
+
+```json
+{
+  "about": "Which houses are half-timbered isn't recorded one by one, so the pattern is typical.",
+  "rules": [
+    { "style": "brownstone", "height": [8, 19], "size": [35, 260], "area": [[40.8046, -73.9516], [40.8083, -73.9487], [40.8064, -73.9443]], "source": "https://example.org/the-exact-page", "checked": "2026-12-30" }
+  ]
+}
+```
+
+- **The first rule that fits a house decides.** `area` is a list of [latitude, longitude] corners, `height` is in meters and `size` in square meters. `share` dresses only a part of the houses, such as 0.85. `"skip": true` in place of a style leaves houses as they are. `streets` lists the names of the streets that the houses stand on, as `road-facts.json` writes them, and is more exact than an area. Pedestrian lanes aren't in that file, so draw an `area` for them. `walls` and `roofs` are lists of local colors, such as slate roofs in Rennes.
+- **`source` is a page that says such houses stand there.** It is needed for each style. Say in `about` what is estimated. Never add anything about owners or residents.
+- **Landmarks, contributed buildings, churches, schools and offices keep their own look.** So does a house whose street we can't find. A measured house keeps its shape and roof.
+- **To add a style,** give it colors and a roof in `HOUSES` in `engine/houses.ts`, draw its front in a file of its own in `engine/fronts/`, and list it in `FRONTS` in `engine/house-fronts.ts`. Pieces that several styles share, such as steps, are in `fronts/parts.ts`. Use open photos, and look at it from the air, on foot and at night.
+
 ## Hedges and flower beds
 
 People who roam see the real hedges, shrubs and flower beds of a city. Where they are comes from OpenStreetMap, and `npm run new` writes them into `gardens.json`. A place without any on the map has no file. To add or correct one, change it on OpenStreetMap, then run `npm run gardens -- places/us/boston`.
@@ -331,6 +364,43 @@ People who roam see the real hedges, shrubs and flower beds of a city. Where the
 - **What to put on the map:** `barrier=hedge` along the middle of a hedge, `natural=shrubbery` around a planted area, `landuse=flowerbed` around a flower bed, and `natural=shrub` on a single shrub. `height` and `width` in meters make it look right.
 - **What is estimated:** a hedge without a height is 1 m high, and without a width 0.8 m wide. The map hardly ever says which flowers a bed has, so their colors are made up.
 - **What they look like** is in `engine/explore/garden.ts`. The kinds and the usual sizes are in `engine/garden-kinds.mjs`.
+
+### Tall grass
+
+A few parks are known for grass that is left to grow, such as Hampstead Heath in London and the Lurie Garden in Chicago. People who roam wade through it: it moves in the wind and bends around their legs. The map doesn't say how tall grass is, so list these meadows in `place.json`:
+
+```json
+"tallGrass": [
+  { "id": "w771241208", "kind": "prairie", "high": 0.75, "source": "https://example.org/the-exact-page", "checked": "2026-12-30" }
+]
+```
+
+- `id` is the meadow's own outline on OpenStreetMap, a way or a relation. Holes in it stay empty. `kind` is `meadow` for hay before it is cut, or `prairie` for grass that stands in clumps. `high` is its usual height in meters, from 0.25 to 2.5.
+- **Only list grass that a source describes as long, uncut or a prairie.** Ordinary lawns already have short grass.
+- Then run `npm run gardens`, which reads the outlines, and walk through it. It keeps clear of streets, paths and walls by itself, so a path that the map lacks is overgrown: add it on OpenStreetMap.
+- `engine/explore/meadow.ts` draws it.
+
+### Wild grass on dry hills
+
+In California and around the Mediterranean, nobody mows the hills, and their grass turns golden in the dry summer. A place gets this grass from its rain. Add it to `place.json`, run `npm run gardens`, and walk through it:
+
+```json
+"wildGrass": { "rain": [112, 111, 80, 41, 18, 5, 0, 2, 3, 24, 66, 121], "high": 0.5, "source": "https://example.org/the-exact-page", "checked": "2026-12-30" }
+```
+
+- `rain` is the average rain of each month from January to December, in millimeters. `npm run check` allows only places with a dry summer: the driest summer month has under 40 mm, and under a third of the wettest winter month.
+- **The color comes from a year's rain, never from the aerial photo,** which mixes seasons. Up to 400 mm the grass is golden, and from 1,200 mm it is green.
+- It grows on `natural=grassland` from OpenStreetMap, and where ESA WorldCover sees grass on a slope. It leaves out lawns, golf courses, cemeteries, sports fields, gardens, parks and the surroundings of buildings. `"parks"` is an optional list of the map ids of parks whose hills nobody mows, such as `r8346137` for the Presidio, so they count too. If a lawn grows wild, map it on OpenStreetMap as `landuse=grass`.
+- Credit ESA WorldCover in `sources`, as `places/us/san-francisco` does.
+
+## Piers and boats
+
+The piers and floating docks of a place come from OpenStreetMap, and `npm run new` writes them into `piers.json` with the outlines of its marinas. People who roam can walk on them. A place without any on the map has no file. To add or correct one, change it on OpenStreetMap, then run `npm run piers -- places/us/boston`.
+
+- **What to put on the map:** `man_made=pier` along the middle of a pier or around it, with `floating=yes` for a dock that floats, and `leisure=marina` around the whole harbor. `width` in meters makes it look right.
+- **Broad piers** drawn as an outline, 6 m or more, are part of the ground in `scene.json`, so `npm run piers` leaves them out.
+- **What is estimated:** a pier's width without a `width`, its height over the water, and its posts.
+- **The boats are made up.** The map doesn't say which boats lie in a harbor, so `builder/boats.mjs` puts some at the docks inside each marina when the site is prepared. They are the same for everybody and are never saved in a place. Never call them real. What they look like is in `engine/boat-shapes.ts`, and `engine/boats.ts` draws them.
 
 ## Fences and walls
 
@@ -349,6 +419,14 @@ People who roam see the real postboxes of a city, in their country's own shape a
 - Each line is `["n338403772", 51.498642, -0.117387, "oval", "#005eb8"]`: its map id and spot, and then what kind it is and its color, where the map says something unusual.
 - **What they look like** is in `LOOKS` in `engine/explore/postboxes.ts`, drawn from openly licensed photos. Their post and its paint are in `POSTS` in `engine/postbox-kinds.mjs`.
 - **A country without a drawing has no postboxes,** because we never make them up. To add one, such as Brazil or Denmark, find openly licensed photos of the box that stands in its streets today, add the country to both lists, and run the command for its places.
+
+## Stairs
+
+People who roam can climb the real stairs of a city: long flights up a hill, and sidewalks that are steps. Where they are comes from OpenStreetMap, by way of Overture Maps, and `npm run new` writes them into `stairs.json`. A place without any on the map has no file. To add or correct one, change it on OpenStreetMap. Overture takes it over in its next monthly release, and then `npm run stairs -- places/us/boston` reads it.
+
+- **What to put on the map:** `highway=steps` along the middle of each flight, and a `highway=footway` between two flights for their landing. `width` in meters makes it look right.
+- **What is estimated:** a flight without a width is 2.2 m wide. The number of steps follows the slope of our ground, and rails are always drawn the same.
+- **What they look like** is in `engine/explore/stairs.ts`. A landmark's own model keeps its own steps.
 
 ## Add a business
 
@@ -439,10 +517,12 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - `--at` centers the map on a landmark or on `"lat, lon"`. Parks usually need it. South of the equator, join it with an equals sign, as in `--at="-33.861,151.2153"`.
 - **National parks** also get their mountains beyond the edge, waterfalls and the names of peaks. Tapping a name opens its page, like a building's, and `?building=n6256710614` links to it. `places/us/yosemite` is the example, and `BUILDING.md` has what it taught us.
 - **Name a camp or an icefall in a park** with `"named": [{ "id": "n5225912921", "kind": "camp", "name": "Everest Base Camp" }]` in `place.json`, the most important first. `kind` is `camp` or `icefall`, and `id` is its OpenStreetMap node. Then run `npm run sights`, which reads where it is and how high. `places/np/sagarmatha-everest` has six.
+- `--within "New York"` says which city the place is a part of. See [Is it part of a city?](#is-it-part-of-a-city)
 - `--name` sets a shorter name, such as `--name London` when the map says Greater London.
 - `--reach` is the distance in meters from the center to the edge, from 1000 to 15000. Above 6000, a map may draw more buildings. A wide map still draws at most 44200, so give a dense suburb its own map, or a smaller reach.
 - `--near` and `--mid` are for wide maps. Each takes a spot, like `--at`, and puts one of the two sharper photos there instead of at the center.
 - `--most` draws more buildings in a dense city, up to 44200. `--photo-year` picks an older aerial photo in France, when the newest shows a building site or an event. Both are kept in `place.json`.
+- **When the map has more buildings than it can draw,** the small ones are joined into blocks, which can't be tapped and have no doors or windows of their own. For a neighborhood known for its houses, add `"ownHouses": [{ "at": [37.6925, -122.4865], "reach": 1500 }]` to `place.json`, at most 3,000 m around a spot, and build it again. Its houses then keep their own outlines, as Westlake's do in Daly City.
 - If the map shows a tower that isn't finished, add `"unfinished": [{ "id": "w123456", "why": "...", "source": "...", "checked": "2026-12-23" }]` to `place.json` and run the same command again. It stays out until someone removes the line.
 - **Read the names of homes and shops** before you open the pull request. See "Keep private homes out".
 - If the map still tags a finished building as under construction, add `"completed": [{ "id": "w123456", "why": "...", "source": "...", "checked": "2026-12-23" }]` to `place.json` and run the same command again. The builder draws it as the kind of building named in its `construction` tag. In `why`, say what the page in `source` says about its progress. Remove the line once the map agrees.
@@ -464,7 +544,37 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - **Every place must be ready to join one shared map,** as planned in [docs/shared-map.md](docs/shared-map.md). `npm run new` does all of it, and `npm run check` says if something is missing. You don't need to run `npm run tiles`. If you change the code or add a new kind of data, first read "Keep every place ready for the shared map" in `BUILDING.md`.
 - Improve two or three landmarks before opening the pull request. A simple shape is enough, and a landmark that still has its plain block never holds up a merge.
 - **Every new place must stay within the speed limits** in "Speed" in `BUILDING.md`. With the site running, `npm run speed -- us/portland` measures it. Put the table it prints in the pull request.
-- A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
+- A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
+
+### Is it part of a city?
+
+Boroughs, wards and districts work differently everywhere, so one question decides for every place on Earth. **Read the first sentence of its Wikipedia article. If it says that the place is part of a city, whatever that part is called, it belongs to that city.** Otherwise it stands alone, with its state or province.
+
+| The first sentence says | So |
+| --- | --- |
+| "a neighborhood in the New York City borough of Brooklyn" | Flatbush is part of New York |
+| "a municipal district of Beijing" | Haidian is part of Beijing |
+| "a district of Lima" | Miraflores is part of Lima, also with a mayor of its own |
+| "an unincorporated, census-designated place in southern Montgomery County, Maryland" | Bethesda stands alone |
+| "a city and municipality in the autonomous community of Catalonia" | L'Hospitalet stands alone, though it touches Barcelona |
+
+- **A metro area, a county, a state and a province are not cities,** so a town that is only in one of them stands alone.
+- **"In the city of" counts too,** as for a resort or a quarter that lies in one.
+- **Name the city, never a district in between:** Flatbush is part of New York, not of Brooklyn.
+- **When it is unclear, or sources disagree about which city, it stands alone.** That can change later, and no link breaks.
+- **It still gets a map, an address, a tour, a certificate and a maintainer of its own.** Credit follows whoever built the map, never the city around it.
+
+`npm run new -- "Flatbush, Brooklyn" --within "New York"` writes the answer into `place.json`, and `--within none` says that it stands alone. By hand it is one of these:
+
+```json
+"within": { "city": "New York", "wikidata": "Q60", "source": "https://en.wikipedia.org/wiki/Flatbush", "checked": "2026-12-30" }
+```
+
+```json
+"within": null, "alone": { "source": "https://en.wikipedia.org/wiki/...", "checked": "2026-12-30" }
+```
+
+The city doesn't have to be on the map yet. `npm run check` asks for an answer only when the middle of a place's map lies inside the border of a larger one.
 
 ## List its five landmarks
 
@@ -540,7 +650,7 @@ A change to walls, trees, cars or the ground is also seen from the street. Press
 For a place, `npm run ready -- us/portland` does steps 1, 2 and 5 and tells you what is left.
 
 1. Your branch has the newest `main`, because every pull request follows the newest rules. `npm run check`, `npm run neighbors` and `npm test` all pass.
-2. You measured the load speed. With the site running, run `npm run speed -- us/portland gb/london`, with your place first. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. GitHub measures only the sizes, so it can't replace this.
+2. You measured the load speed. With the site running, run `npm run speed -- us/portland gb/london`, with your place first. Show your person the table it prints, and put it in the pull request. If a place is over a limit, fix that first. GitHub measures only the sizes, so it can't replace this. For a city that changes no shared code, nobody measures it again: we trust your numbers, so give the ones you got.
 3. You looked at the result on the running site and compared it with your sources. You also reviewed the whole change yourself, as "Review it before anybody else does" in `.agents/skills/submit-pr/SKILL.md` says, and each mistake that you fixed in the code has a test.
 4. The person you are helping has seen it and agrees.
 5. The pull request has a picture and lists the sources. An app-level one says [which KPI it moves](CONTRIBUTING.md#what-happens-to-your-pull-request).

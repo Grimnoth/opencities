@@ -1,0 +1,11 @@
+{
+  "about": "White and cream painted concrete hotels and flats with some blue-gray glass, over low houses with orange, red and gray roofs, under evergreen trees and beside pale sand.",
+  "walls": ["#ebe8e0", "#ded9cd", "#e6dcc6", "#f0eeea", "#cbc6bc", "#b1bcc0", "#dcc7ae"],
+  "roofs": ["#b4b0a7", "#97958f", "#c9c4b9"],
+  "ground": "#a3a187",
+  "road": "#646567",
+  "green": "#557f43",
+  "tiles": ["#b5663f", "#a2553d", "#7f7f7e", "#bd7950", "#94604c"],
+  "wild": "#5d7a48",
+  "glass": 0.35
+}

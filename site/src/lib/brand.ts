@@ -31,13 +31,17 @@ export const DISCORD_PAGE = "https://discord.gg/ct9mxYj3J9";
 export const ON_X = { card: "summary_large_image", site: X_NAME } as const;
 /** For people who build their own things on our cities. See docs/package.md. */
 export const PACKAGE = "https://www.npmjs.com/package/opencities";
-export type Listed = { /** The days its cherry trees flower, for the button that brings them out. */ blossoms?: Blossoms; id: string; name: string; region: string | null; /** Only for finding it. Never shown. */ country: string; kind: "city" | "park"; center: [number, number]; population?: number; buildings: number | null; edits: number; /** Buildings someone can already go into. */ insides?: string[]; picture?: boolean; /** The day it was added. Older places have none. */ added?: string; /** The moment it went live, for places of the last two days. */ joined?: string; /** What other languages call it. */ names?: Record<string, { name: string; region?: string | null }>; /** Its usual name, when `name` is in another language. */ english?: string; /** Its region on the map, when `region` is in another language. */ state?: string | null };
+export type Listed = { /** The days its cherry trees flower, for the button that brings them out. */ blossoms?: Blossoms; id: string; name: string; region: string | null; /** Only for finding it. Never shown. */ country: string; kind: "city" | "park"; center: [number, number]; population?: number; buildings: number | null; edits: number; /** Buildings someone can already go into. */ insides?: string[]; picture?: boolean; /** The day it was added. Older places have none. */ added?: string; /** The moment it went live, for places of the last two days. */ joined?: string; /** What other languages call it. */ names?: Record<string, { name: string; region?: string | null }>; /** Its usual name, when `name` is in another language. */ english?: string; /** Its region on the map, when `region` is in another language. */ state?: string | null; /** The city that it is part of, as Flatbush is of New York. With its `id` and what other languages call it once that city is on the map. */ within?: { city: string; id?: string; names?: Record<string, string> } | null; /** Its state or province, also in this language, when `region` says its city. Only for finding it. */ wider?: string | null };
 /** The place with its name and region in a language, or as they are on the map. */
-export const placeIn = (p: Listed, language: string): Listed => { const n = p.names?.[language]; return n ? { ...p, name: n.name, region: n.region ?? p.region, english: p.name, state: p.region } : p; };
+export const placeIn = (p: Listed, language: string): Listed => { const n = p.names?.[language], city = p.within?.names?.[language];
+  if (!n && !city) return p;
+  // A city that isn't on the map yet has no translated name, unless the map files the part under that city as its region. Any other region could be a country.
+  return { ...p, name: n?.name ?? p.name, region: p.within ? city ?? (p.region === p.within.city ? n?.region : null) ?? p.within.city : n?.region ?? p.region, english: p.name, state: p.within?.city ?? p.region, ...(p.within && { wider: [p.region, n?.region].filter(Boolean).join(" ") }) };
+};
 /** Countries of their own to many people, though the map files them as regions. */
 const NATIONS = ["England", "Scotland", "Wales", "Northern Ireland"];
-/** A place's state or province, or nothing when it has none or shares its name. Never its country, so the map takes no side on whose a place is. */
-export const where = (p: Listed) => { const state = p.state ?? p.region; return !p.region || !state || state === p.country || NATIONS.includes(state) || state === (p.english ?? p.name) || p.region === p.name ? "" : p.region; };
+/** The city that a place is part of, or else its state or province. Nothing when it has none or shares its name. Never its country, so the map takes no side on whose a place is. */
+export const where = (p: Listed) => { const said = p.state === undefined ? p.within?.city ?? p.region : p.region, state = p.state ?? said; return !said || !state || state === p.country || NATIONS.includes(state) || state === (p.english ?? p.name) || said === p.name ? "" : said; };
 /** "Boston, Massachusetts", or "Hong Kong" alone. */
 export const fullName = (p: Listed) => [p.name, where(p)].filter(Boolean).join(", ");
 /** Letters only, without accents, so "sao paulo" finds São Paulo. */
@@ -46,7 +50,7 @@ const words = new WeakMap<Listed, string>();
 /** The country behind a place, in every language. Hong Kong and Jerusalem are found by both of their names. */
 const countryOf = (p: Listed) => { const code = p.id.split("/")[0]; return [p.country, ...countryNames(code), ...(code === "gb" ? ["UK"] : []), ...(code === "hk" ? countryNames("cn") : []), ...(p.id === "il/jerusalem" ? [...countryNames("ps"), ...countryNames("ps", "short")] : [])].join(" "); };
 /** Everything that finds a place: its names in every language, its region and its country. */
-export const textOf = (p: Listed) => { let t = words.get(p); if (!t) words.set(p, (t = plain(`${p.name} ${p.english ?? ""} ${p.region ?? ""} ${p.state ?? ""} ${countryOf(p)} ${p.kind === "park" ? "park" : ""} ${Object.values(p.names ?? {}).map((n) => `${n.name} ${n.region ?? ""}`).join(" ")}`))); return t; };
+export const textOf = (p: Listed) => { let t = words.get(p); if (!t) words.set(p, (t = plain(`${p.name} ${p.english ?? ""} ${p.region ?? ""} ${p.state ?? ""} ${p.wider ?? ""} ${p.within ? `${p.within.city} ${Object.values(p.within.names ?? {}).join(" ")}` : ""} ${countryOf(p)} ${p.kind === "park" ? "park" : ""} ${Object.values(p.names ?? {}).map((n) => `${n.name} ${n.region ?? ""}`).join(" ")}`))); return t; };
 /** Prefer a whole name, then a prefix. Population breaks ties, not the order of folders. */
 export const search = (places: Listed[], query: string) => {
   const q = plain(query);

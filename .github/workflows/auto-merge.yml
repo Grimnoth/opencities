@@ -2,6 +2,7 @@ name: Merge small changes
 # Merges small changes to one place once the checks have passed, and thanks people right after. The rules are in docs/reviewing.md, "Small changes merge by themselves".
 # It runs only the code on main, and only reads the files of a pull request, except in the job "check". That one has no secrets and runs them in a closed container.
 # The repository variable AUTO_MERGE turns all of it on and off. TRAINS decides about merge trains: "land" lets them update main, "off" stops them, and anything else only reports what they would do.
+# With RULES set to "on", trains also land the kinds of pull requests that people chose on /dev/queue/rules, and nothing else merges small changes. SECOND_READ, also "on", lets site and map code be among them.
 # Only the owner, the maintainers and a key made for this job may update main. The key is the secret MERGE_KEY of the environment "merge", which only main can use.
 on:
   schedule:
@@ -9,7 +10,7 @@ on:
   push: # GitHub often starts a schedule late or not at all, and main changes many times an hour
     branches: [main]
   workflow_run: # A pull request may just have become ready. Nothing from the event is used, because a pull request can start one
-    workflows: [Check, Claude review]
+    workflows: [Check, Full check, Claude review]
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -42,6 +43,7 @@ jobs:
       - run: node site/scripts/auto-merge.mjs ${{ vars.TRAINS == 'land' && '--thanks' || '--go' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          RULES: ${{ vars.RULES }}
   compose: # Joins whatever is ready. It can only read
     needs: merge
     if: "!cancelled() && github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS != 'off'"
@@ -79,6 +81,8 @@ jobs:
           TRAIN_MINUTES: ${{ vars.TRAIN_MINUTES }}
           TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }} # While main fails, only this app's pull request may mend it
           TAKE_BACK: ${{ vars.TAKE_BACK }} # Only while it is on
+          RULES: ${{ vars.RULES }}
+          SECOND_READ: ${{ vars.SECOND_READ }}
   check: # The only job that runs anything from a pull request, so it must NEVER get a secret, save a cache or give an output
     name: ${{ matrix.part }} of ${{ needs.compose.outputs.cars }} # Later trains read the answer from this name
     needs: compose
@@ -89,7 +93,7 @@ jobs:
       matrix: # The same as in check.yml
         include:
           - part: places
-            minutes: 25
+            minutes: 30
             node: 22
             run: npm run check && npm run neighbors
           - part: tests
@@ -97,7 +101,7 @@ jobs:
             node: 22
             run: npm test
           - part: build
-            minutes: 30
+            minutes: 45 # One that makes every place, after a change of shared code, was stopped at 30 on December 31, 2026
             node: 26
             run: MAPS_URL=https://maps.opencities.dev npm run build && npm run typecheck -w site # That address is public. It only reads the places that Vercel made
     steps:
@@ -168,6 +172,8 @@ jobs:
           TRAIN: ${{ needs.compose.outputs.train }}
           TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }}
           TAKE_BACK: ${{ vars.TAKE_BACK }}
+          RULES: ${{ vars.RULES }}
+          SECOND_READ: ${{ vars.SECOND_READ }}
   land: # Puts it on main with one push
     needs: [compose, check]
     if: "!cancelled() && needs.check.result == 'success' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS == 'land'"
@@ -202,3 +208,5 @@ jobs:
           TRAIN: ${{ needs.compose.outputs.train }}
           TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }}
           TAKE_BACK: ${{ vars.TAKE_BACK }}
+          RULES: ${{ vars.RULES }}
+          SECOND_READ: ${{ vars.SECOND_READ }}

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import { bothAdded, everChanged, joinOf, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink, stillRead } from "../scripts/train.mjs";
+import { bothAdded, CHECKED, everChanged, joinOf, MOST, PARTS, STEP, confirm, fetchCars, historyOf, joinCars, joinsAs, keyOf, LATER, makeTrain, nameOf, nextTrain, readAs, readTrain, readWord, sinceRead, skillLink, stillRead } from "../scripts/train.mjs";
 import { joinMain } from "../scripts/auto-merge.mjs";
 import { byMain, land, mainSays, ours, stands, whileRed } from "../scripts/run-train.mjs";
 import { bodyOf, standing, undo } from "../scripts/take-back.mjs";
@@ -37,11 +37,27 @@ test("they are joined one by one, and one that doesn't fit stays out", () => rep
   assert.match(out.get(3), /cleanly/); assert.match(out.get(5), /\.github/);
   const log = git(here, "log", "--first-parent", "--format=%P|%B|%ct", `${base}..${train.tip}`);
   assert.equal(log.split("\n")[0].split("|")[0].split(" ")[1], cars[5].sha);
-  assert.match(log, /\|Merge pull request #4 from ann\/b4\n\nAdd 4\n+\|1798000000/);
+  assert.match(log, /\|Merge pull request #4 from ann\/b4\n\nAdd 4\n\nChecked: by its merge train\n+\|1798000000/);
   assert.equal(git(here, "status", "--porcelain"), "");
   assert.equal(git(here, "ls-remote", far, "refs/heads/main").split("\t")[0], base);
   assert.deepEqual((await joinCars(here, { base, cars, at })).train, train);
   assert.deepEqual(files(await confirm(here, readTrain(JSON.stringify(train)))), files(changed));
+}));
+test("main skips its checks only for the very version that a train checked", () => repo(async ({ here, base, pull, onMain }) => {
+  const cars = [pull(1, { b: "2\n" }), { ...pull(2, { c: "3\n" }), title: `Add 2\n\n${CHECKED}` }], back = { ...pull(3, { d: "4\n" }), from: "ann/take-back/9" }, clash = { ...pull(4, { b: "5\n" }), from: "ann/take-back/8" };
+  await fetchCars(here, [...cars, back, clash]);
+  const last = async (more) => { const { train } = await joinCars(here, { base, cars, at, ...more }); return git(here, "log", "-1", "--format=%B", train.tip).split("\n").at(-1); };
+  assert.equal(await last(), CHECKED);
+  // Joined to a newer main, nobody checked it. A title can't say otherwise.
+  assert.equal(await last({ base: onMain({ e: "6\n" }), moved: true }), LATER);
+  // While main fails, only a real pass on main lets others land again.
+  assert.equal(await last({ cars: [...cars, back] }), LATER); assert.equal(await last({ cars: [back, ...cars] }), LATER);
+  // One that stays out changes nothing, so the next job builds the same train again.
+  const { train, out } = await joinCars(here, { base, cars: [...cars, clash], at });
+  assert.ok(out.has(4)); await confirm(here, train);
+  const check = readFileSync(new URL("../../.github/workflows/check.yml", import.meta.url), "utf8"), email = git(here, "log", "-1", "--format=%ce", train.tip);
+  const rule = `    if: "github.event_name != 'push' || github.event.head_commit.committer.email != '${email}' || !endsWith(github.event.head_commit.message, '${CHECKED}')"`;
+  assert.equal(check.split("\n").filter((l) => l === rule).length, 3); assert.equal(check.match(/^ {4}if:/gm).length, 3);
 }));
 test("what a person cleared is read from git in full, and may only become ordinary files or programs, or go", () => repo(async ({ here, make, base, pull }) => {
   const many = pull(1, Object.fromEntries(Array.from({ length: 61 }, (_, i) => [`places/x/y/buildings/w${i}.json`, "{}"])));
@@ -400,6 +416,7 @@ test("when main moved, the same ones join the newest main, and nothing is forced
   const moved = onMain({ "package.json": "{}" }), merged = await go();
   assert.equal(git(here, "rev-parse", `${merged.get(1)}^1`), moved);
   assert.equal(main(), merged.get(2));
+  assert.equal(git(here, "log", "-1", "--format=%B", main()).trim().split("\n").at(-1), LATER, "nobody checked this mix, so main does");
   assert.deepEqual(train.cars.map((c) => git(here, "rev-parse", `${merged.get(c.number)}^2`)), train.cars.map((c) => c.sha));
   assert.match(said.at(-1), /checks on main will say/);
 }));
@@ -514,7 +531,7 @@ test("when main moves to something inside the train, the push stops", () => chec
 }));
 test("no answer about main is never a pass", () => {
   let n = 9;
-  const of = (conclusion, event = "push", head_branch = "main") => ({ conclusion, event, head_branch, run_number: n-- });
+  const of = (conclusion, event = "push", head_branch = "main") => ({ conclusion, event, head_branch, created_at: new Date(1000 * n--).toISOString() });
   assert.equal(mainSays([of(null), of("cancelled"), of("failure"), of("success")].reverse()), "failure");
   assert.equal(mainSays([of(null), of("success"), of("failure")]), "success");
   assert.equal(mainSays([of("success", "pull_request"), of("success", "push", "other"), of("skipped")]), undefined);
@@ -534,7 +551,7 @@ test("while main fails, only the pull request that takes back what broke it land
   // What the checks on main blame now, from GitHub's own records. The pull request only says what to compare with it.
   const found = { blocked: { id: 55, attempt: 2, sha: culprit, failed: true }, step: { culprit: { sha: culprit }, before: r.base } }, apps = { 5: "taker", 6: "other" };
   const note = { of: 9, sha: culprit, head: back, first: culprit, run: 55, attempt: 2, why: "tests: npm test", url: "u" }, pr = (more = {}) => ({ ...open, body: bodyOf(note), headRefName: "take-back/9", headRefOid: back, author: { __typename: "Bot", login: "taker" }, ...more });
-  const run = { id: 55, run_attempt: 2, status: "completed", conclusion: "failure" }, ran = (...more) => [{ ...run, head_branch: "main", event: "push", run_number: 5 }, ...more], last = (p = pr(), r = run) => (cars, g) => stands(cars, { ...g, read: async () => p, runOf: async () => r, halt: () => null, cap: () => null, first: async () => byTime, runsOf: async () => ran() });
+  const run = { id: 55, run_attempt: 2, status: "completed", conclusion: "failure" }, ran = (...more) => [{ ...run, head_branch: "main", event: "push", created_at: new Date(5000).toISOString() }, ...more], last = (p = pr(), r = run) => (cars, g) => stands(cars, { ...g, read: async () => p, runOf: async () => r, halt: () => null, cap: () => null, first: async () => byTime, runsOf: async () => ran() });
   const appOf = async (slug) => { const id = Object.keys(apps).find((k) => apps[k] === slug); if (!id) throw new Error("Not Found"); return { id: Number(id), slug }; };
   const car = { number: 10, sha: back, title: "Take back #9", from: "william/take-back/9" }, red = (cars, p = pr(), f = found, more = {}) => whileRed(r.here, cars, { read: async () => p, found: async () => f, app: "5", appOf, ...more });
   assert.equal(await red([car]), null);
@@ -584,7 +601,7 @@ test("while main fails, only the pull request that takes back what broke it land
   for (const r2 of [{ ...run, run_attempt: 3 }, { ...run, status: "in_progress" }, { ...run, conclusion: "success" }, { ...run, id: 56 }]) { assert.equal(await late(r2), null); assert.equal(main(), later); assert.match(said.at(-1), /#10 mends doesn't stand as it was any more/); }
   assert.deepEqual(asked.slice(0, 2), ["why", "last"]);
   // A newer version of main passed while the train was asked about, or GitHub can't say: then the take-back is no longer needed, or nobody knows.
-  for (const runsOf of [async () => ran({ id: 57, run_attempt: 1, status: "completed", conclusion: "success", head_branch: "main", event: "push", run_number: 6 }), async () => { throw new Error("no"); }, async () => undefined]) {
+  for (const runsOf of [async () => ran({ id: 57, run_attempt: 1, status: "completed", conclusion: "success", head_branch: "main", event: "push", created_at: new Date(6000).toISOString() }), async () => { throw new Error("no"); }, async () => undefined]) {
     const { train: t } = await joinCars(r.here, { base: later, cars: [car], at });
     assert.equal(await land(r.here, t, { go: true, why: () => null, stops: (cwd, c, at) => red(c, pr(), found, at), last: (cars, g) => stands(cars, { ...g, read: async () => pr(), runOf: async () => run, halt: () => null, cap: () => null, first: async () => byTime, runsOf }), tell: (l) => said.push(l) }), null);
     assert.equal(main(), later); assert.match(said.at(-1), /(pass now.*|couldn't say whether the checks on main still fail), and #10 would take a change back|#10 mends doesn't stand/);
@@ -608,13 +625,15 @@ test("the failed check a take-back mends has to be the first one after the newes
   assert.deepEqual(await found(run(B, 3, "success")), [4, 1]);
   assert.equal(await found(run(B, 3, null, { status: "in_progress" })), null);
   assert.equal(await found(run(B, 3, "cancelled")), null);
+  // A train had checked B, so main skipped it. That says nothing and never will.
+  assert.deepEqual(await found(run(B, 3, "skipped")), [2, 2]);
   assert.equal(await found(null), null);
   // A train pushes several versions at once, and only its last has a check.
   assert.deepEqual(await found(null, async () => [{ before: base, after: A }, { before: A, after: C }]), [2, 2]);
   assert.equal(await found(run(B, 3, "failure"), async () => [{ before: A, after: B }, { before: B, after: C }]), null);
   // The newest pass is found by main's order, not by when its check ran.
   const back = { number: 10, sha: "b", from: "william/take-back/9" }, note = '<!-- take-back {"of":9,"sha":"a","head":"b","first":"a","run":2,"attempt":2,"why":"w","url":"u"} -->';
-  const gate = (b) => stands([back], { grant: { number: 10, sha: "b", run: 2, attempt: 2, base: "m", branch: "take-back/9", body: note }, base: "m", read: async () => ({ ...open, body: note, headRefName: "take-back/9", headRefOid: "b" }), runOf: async () => run(A, 2, "failure", { run_attempt: 2 }), halt: () => null, cap: () => null, runsOf: async () => first(b).map((r, i) => ({ ...r, run_number: 9 - i })), first: () => standing(here, pushes) });
+  const gate = (b) => stands([back], { grant: { number: 10, sha: "b", run: 2, attempt: 2, base: "m", branch: "take-back/9", body: note }, base: "m", read: async () => ({ ...open, body: note, headRefName: "take-back/9", headRefOid: "b" }), runOf: async () => run(A, 2, "failure", { run_attempt: 2 }), halt: () => null, cap: () => null, runsOf: async () => first(b).map((r, i) => ({ ...r, created_at: new Date(9000).toISOString() - i })), first: () => standing(here, pushes) });
   assert.equal(await gate(run(B, 3, "failure")), null);
   for (const b of [run(B, 3, "success"), run(B, 3, null, { status: "in_progress" })]) assert.match(await gate(b), /#10 mends doesn't stand/);
   assert.equal(await (await standing(here, pushes))([run(C, 4, "failure"), run(B, 3, "failure"), run(A, 2, "failure", { run_attempt: 2, created_at: new Date(9000).toISOString() }), run(base, 1, "success")]).then((c) => c?.id), 2);
@@ -628,7 +647,7 @@ test("only a take-back alone may delete a file, as taking back a merge that adde
 }));
 test("the list of checks on main is read last, a switched off take-back stays, and the daily limit is asked again", async () => {
   const note = '<!-- take-back {"of":9,"sha":"a","head":"b","first":"a","run":55,"attempt":2,"why":"w","url":"u"} -->', run = { id: 55, run_attempt: 2, status: "completed", conclusion: "failure" };
-  const back = { number: 10, sha: "b", from: "william/take-back/9" }, plain = { number: 1, sha: "b", from: "ann/fix" }, A = { ...run, head_branch: "main", event: "push", run_number: 5 };
+  const back = { number: 10, sha: "b", from: "william/take-back/9" }, plain = { number: 1, sha: "b", from: "ann/fix" }, A = { ...run, head_branch: "main", event: "push", created_at: new Date(5000).toISOString() };
   const asked = [], check = (cars, more = {}) => stands(cars, { grant: cars.includes(back) ? { number: 10, sha: "b", run: 55, attempt: 2, base: "m", branch: "take-back/9", body: note } : null, base: "m", read: async () => ({ ...open, body: note, headRefName: "take-back/9", headRefOid: "b" }), runOf: async () => run, halt: () => null, cap: () => null, runsOf: async () => (asked.push("runs"), [A]), first: async () => (asked.push("pushes"), async () => (asked.push("judge"), { id: 55, attempt: 2 })), ...more });
   assert.equal(await check([back]), null);
   assert.deepEqual(asked, ["pushes", "runs", "judge"]);
@@ -642,18 +661,18 @@ test("the list of checks on main is read last, a switched off take-back stays, a
 });
 test("a take-back goes only while the failed run that it mends stands as it was, and only with a train", async () => {
   const note = '<!-- take-back {"of":9,"sha":"a","head":"b","first":"a","run":55,"attempt":2,"why":"w","url":"u"} -->', run = { id: 55, run_attempt: 2, status: "completed", conclusion: "failure" };
-  const back = { number: 10, sha: "b", from: "william/take-back/9" }, plain = { number: 1, sha: "b", from: "ann/fix" }, A = { ...run, head_branch: "main", event: "push", run_number: 5 }, passed = { ...A, id: 57, run_attempt: 1, conclusion: "success", run_number: 6 }, check = (cars, p, r = run, more = {}) => stands(cars, { grant: cars.includes(back) ? { number: 10, sha: "b", run: 55, attempt: 2, base: "m", branch: "take-back/9", body: note } : null, base: "m", read: async () => ({ ...open, headRefName: "take-back/9", headRefOid: "b", ...p }), runOf: async () => { if (r instanceof Error) throw r; return r; }, halt: () => null, cap: () => null, first: async () => byTime, runsOf: async () => (cars.includes(back) ? [A] : [A, passed]), ...more });
+  const back = { number: 10, sha: "b", from: "william/take-back/9" }, plain = { number: 1, sha: "b", from: "ann/fix" }, A = { ...run, head_branch: "main", event: "push", created_at: new Date(5000).toISOString() }, passed = { ...A, id: 57, run_attempt: 1, conclusion: "success", created_at: new Date(6000).toISOString() }, check = (cars, p, r = run, more = {}) => stands(cars, { grant: cars.includes(back) ? { number: 10, sha: "b", run: 55, attempt: 2, base: "m", branch: "take-back/9", body: note } : null, base: "m", read: async () => ({ ...open, headRefName: "take-back/9", headRefOid: "b", ...p }), runOf: async () => { if (r instanceof Error) throw r; return r; }, halt: () => null, cap: () => null, first: async () => byTime, runsOf: async () => (cars.includes(back) ? [A] : [A, passed]), ...more });
   assert.equal(await check([back], { body: note, headRefName: "take-back/9" }), null);
   // Read last: the head, how many were taken back, and the newest answer of the checks on main.
   assert.match(await check([back], { body: note, headRefOid: "c" }), /changed after it was checked/);
   assert.match(await check([back], { body: note }, run, { halt: () => "Too many were taken back." }), /^Too many were taken back$/);
   assert.match(await check([back], { body: note }, run, { runsOf: async () => [A, passed] }), /pass now.*, and #10 would take/);
   // A was read failed, then somebody started attempt 3 while the rest was asked, and a later version B fails too: B's answer alone must not let it through.
-  const rerun = [{ ...A, run_attempt: 3, status: "in_progress", conclusion: null }, { ...A, id: 60, run_attempt: 1, run_number: 6 }];
+  const rerun = [{ ...A, run_attempt: 3, status: "in_progress", conclusion: null }, { ...A, id: 60, run_attempt: 1, created_at: new Date(6000).toISOString() }];
   assert.match(await check([back], { body: note }, run, { runsOf: async () => rerun }), /#10 mends doesn't stand/);
   assert.match(await check([back], { body: note }, run, { runsOf: async () => [rerun[1]] }), /#10 mends doesn't stand/);
   // A failed, B's check still ran and C failed. When B passes meanwhile, A isn't the first failure after the newest pass, though it is in the list and main is red.
-  const later = { ...A, id: 61, run_attempt: 1, run_number: 7, created_at: "2026-01-03" }, B = (more) => ({ ...A, id: 60, run_attempt: 1, run_number: 6, created_at: "2026-01-02", ...more });
+  const later = { ...A, id: 61, run_attempt: 1, created_at: new Date(7000).toISOString(), created_at: "2026-01-03" }, B = (more) => ({ ...A, id: 60, run_attempt: 1, created_at: new Date(6000).toISOString(), created_at: "2026-01-02", ...more });
   assert.match(await check([back], { body: note }, run, { runsOf: async () => [later, B({ conclusion: "success" }), { ...A, created_at: "2026-01-01" }] }), /#10 mends doesn't stand/);
   assert.equal(await check([back], { body: note }, run, { runsOf: async () => [later, B(), { ...A, created_at: "2026-01-01" }] }), null);
   assert.match(await check([back], { body: note }, run, { runsOf: async () => [later, B(), A], first: async () => null }), /#10 mends doesn't stand/);
@@ -673,7 +692,7 @@ test("a take-back goes only while the failed run that it mends stands as it was,
   for (const grant of [{ number: 10, sha: "c", run: 55, attempt: 2, base: "m", branch: "take-back/9", body: note }, { number: 11, sha: "b", run: 55, attempt: 2, base: "m", branch: "take-back/9", body: note }, { number: 10, sha: "b", run: 55, attempt: 2, base: "n", branch: "take-back/9", body: note }]) assert.match(await check([back], { body: note }, run, { grant }), /changed after it was checked/);
   assert.match(await check([back], { body: note }, run, { grant: { number: 10, sha: "b", run: 55, attempt: 3, base: "m", branch: "take-back/9", body: note } }), /mends doesn't stand/);
   assert.match(await check([back, plain], { body: note }, run), /changed after it was checked/);
-  assert.equal(await stands([plain], { read: async () => ({ ...open, body: "", headRefName: "fix", headRefOid: "b" }), runOf: async () => assert.fail("an ordinary one needs no run"), halt: () => null, cap: () => null, first: async () => byTime, runsOf: async () => [{ head_branch: "main", event: "push", run_number: 1, conclusion: "success" }] }), null);
+  assert.equal(await stands([plain], { read: async () => ({ ...open, body: "", headRefName: "fix", headRefOid: "b" }), runOf: async () => assert.fail("an ordinary one needs no run"), halt: () => null, cap: () => null, first: async () => byTime, runsOf: async () => [{ head_branch: "main", event: "push", created_at: new Date(1000).toISOString(), conclusion: "success" }] }), null);
   assert.match(await byMain(".", [plain, back], "success"), /pass now.*, and #10 would take/);
   assert.equal(await byMain(".", [plain], "success"), null);
   assert.match(await byMain(".", [plain], undefined), /no answer yet/);
@@ -691,6 +710,7 @@ test("two lists that each gained their own lines are joined with both, only for 
   // The next job builds the very same train from what this one wrote down.
   await confirm(here, readTrain(JSON.stringify(train)));
   assert.match((await join1({ ...cars[0], cleared: undefined })).out.get(1), /cleanly/, "nobody cleared it");
+  assert.match((await join1({ ...cars[0], cleared: undefined, kinds: ["words"] })).out.get(1), /cleanly/, "a rule lands it, and no person has read it");
   assert.match((await join1(cars[2])).out.get(3), /cleanly/, "an edited line is left to a person");
   assert.match((await join1(cars[3])).out.get(4), /cleanly/, "letters that aren't UTF-8 would be lost");
   assert.equal((await land(here, train, { go: true, why: async () => null, stops: async () => null, last: async () => null })).size, 1);

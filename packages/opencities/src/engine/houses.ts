@@ -24,6 +24,8 @@ type HouseStyle = {
   walk?: number;
   /** Whether it shows on every free side, or only toward the street. */
   around?: true;
+  /** The front goes on along walls that stand back from it, such as the door beside a garage. */
+  wings?: true;
   /** The walls between the beams are plaster, so a house keeps its look where the map records brick, stone or concrete. */
   plaster?: true;
   /** The usual width of one house in meters, for a style whose houses stand in rows. A longer outline is several houses in one, with a front on every street. */
@@ -35,6 +37,14 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   brownstone: { walls: ["#80604f", "#77594a", "#8c6c5a", "#94765f", "#7b5e50", "#93594a", "#86513f", "#a8937b"], roofs: ["#5b5753", "#6b6762", "#4f4c4a"], roof: "flat", pitch: 0, most: 0 },
   "half-timbered": { walls: ["#efe6d2", "#f3ecdd", "#e9d9b8", "#e5cda3", "#ecd9c6", "#dfc3a0", "#e2dcc8", "#d9b48c"], roofs: ["#8d4f38", "#7f4631", "#95583f", "#74452f"], roof: "street", pitch: 1.05, most: 6, around: true, plaster: true },
   shophouse: { walls: ["#e9dfc9", "#a9c8c4", "#e7c9a0", "#d9a9a0", "#b9cda8", "#efe9da", "#c5d3df", "#e3bb7e", "#d7c1d1", "#8fb5b0"], roofs: ["#a5654c", "#9a5a43", "#b0725a", "#8d5540"], roof: "along", pitch: 0.5, most: 2.6, walk: 2.2 },
+  italianate: { walls: ["#d8cfb8", "#c9d2d4", "#e6dcc3", "#b7c4b1", "#cbb8a4", "#8fa3ad", "#efe9dc", "#c7a98e", "#a9b7a0", "#d9c08f"], roofs: ["#6b6863", "#77736c", "#5d5b58"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
+  stick: { walls: ["#cfd8d6", "#e2d3b2", "#a8b9a4", "#7f97a6", "#d9b9a0", "#efe6d0", "#b5a0a8", "#c4b27e", "#93a89a", "#d6dadb"], roofs: ["#6b6863", "#77736c", "#5d5b58"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
+  "queen-anne": { walls: ["#e9dfc6", "#b9c8c9", "#d6b7a3", "#a7b79d", "#c9b3bd", "#e3cd94", "#8ea2b0", "#f0eadc", "#b98f7d", "#cdd3bd"], roofs: ["#5f5b57", "#6d6761", "#544f4c"], roof: "street", pitch: 0.95, most: 3.4, row: 7.6 },
+  "sunset-row": { walls: ["#f0e6d2", "#e8d3b0", "#dfe3dc", "#e9c9b4", "#d5dfe2", "#efe3a8", "#d9d2c4", "#c9d6c4", "#f3efe6", "#e3c1b4"], roofs: ["#8a8680", "#97938c", "#7b7772"], roof: "flat", pitch: 0, most: 0, row: 7.6 },
+  "little-box": { walls: ["#efd9a7", "#bcd3d6", "#e8b9a0", "#c9d8b4", "#f2ead6", "#d9c4d6", "#e6c98a", "#a9c4c0", "#f0d7cf", "#dcd6c6"], roofs: ["#827e78", "#918c85", "#767169"], roof: "flat", pitch: 0, most: 0, row: 9.8, wings: true },
+  "french-quarter": { walls: ["#e3cfa3", "#d9a98a", "#c98f72", "#efe6d0", "#a8614a", "#93513f", "#d8c3b0", "#b9c4b4", "#e7bf8d", "#cdb79a"], roofs: ["#5b5d60", "#66686a", "#6f5f57", "#53565a"], roof: "along", pitch: 0.6, most: 3.2, within: 4, row: 8.6 },
+  "creole-cottage": { walls: ["#e9d9a9", "#c7d6c9", "#e5b99b", "#b6cdd8", "#efe9da", "#d7a7a0", "#dcc588", "#c5b9d0", "#f0d3b8", "#a9c0a4"], roofs: ["#66625f", "#75706b", "#6e4f43", "#5b5a5a"], roof: "along", pitch: 0.8, most: 3.6, within: 3.4, row: 8.6 },
+  shotgun: { walls: ["#f1ecdf", "#bcd4dc", "#f0d58f", "#d8a3a6", "#b9d2b0", "#e8b98d", "#cbbbd8", "#dfe3e4", "#9dbcc0", "#ecd9c4"], roofs: ["#6a6663", "#7a746f", "#5c5a59"], roof: "street", pitch: 0.6, most: 2.4, within: 3.6, row: 8 },
   "art-deco": { walls: ["#f6ede0", "#f7d9cf", "#d6ebe4", "#f6e7b8", "#d9e6f2", "#f3f1ec", "#f4cfae", "#e3dcf0", "#fbe3d9"], roofs: ["#d9d5cc", "#cbc7bf", "#e2dfd8"], roof: "flat", pitch: 0, most: 0 },
   craftsman: { walls: ["#8d9a7c", "#a58b6a", "#d8c9a6", "#7f8f94", "#b7a68a", "#6f7f6a", "#c9b48c", "#9a7a60", "#dfd6c2", "#8a9aa0"], roofs: ["#5f5a55", "#6d6259", "#54524f", "#74665a"], roof: "street", pitch: 0.4, most: 2.2, within: 2.9 },
   plantation: { walls: ["#8fa58c", "#d9cfae", "#a9bfc0", "#e6ddc6", "#6f8f7c", "#c9b083", "#b7c6a9", "#efe8d8", "#a4695a"], roofs: ["#7d4238", "#5d6f63", "#77726c", "#8a8f90"], roof: "along", pitch: 0.55, most: 2.4, within: 2.7 },

@@ -3,6 +3,7 @@ import { mirror } from "./mirror.ts";
 import { PHOTO_ATLAS_GRID, PHOTO_PAD, PHOTO_SIZE } from "./scenery-format.mjs";
 import { dome, horizon } from "./sky.ts";
 import { FOUR_LANES } from "./traffic.ts";
+import { tunneled } from "./tunnel-light.ts";
 import { BOX, MELT, WIND } from "./weather.ts";
 
 /** Late afternoon light, shared by every city. */
@@ -10,7 +11,7 @@ export const LIGHT = { sky: "#4a80b4", mid: "#9dbfd6", horizon: "#ecdcc6", storm
 /** Where the sun is: east, up, south. Shadows on the ground use the same direction. */
 export const SUN = [-0.62, 0.6, 0.5] as const;
 
-export type Look = { front?: { bay: number; inset: number; sill: number; frame: number; brick: number; balconies?: boolean }; walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** How many of those small buildings have one, from 0 to 1. Without it, 0.85. The rest are flat. */ pitched?: number; /** Water tanks on flat roofs, and how many roofs have one, from 0 to 1. */ tanks?: { colors: string[]; share: number }; /** With `tiles`, gives low houses single slopes, gables and peaks at their own pitch, in these colors. */ clay?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** Roads of bare concrete slabs instead of asphalt, with grass right up to them: no sidewalks, crosswalks, lane lines or traffic lights. */ concrete?: boolean; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** On a hilly map, streets and parks within this many meters of the center are painted in a second, sharper picture. It takes 22 MB of graphics memory. */ close?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
+export type Look = { front?: { bay: number; inset: number; sill: number; frame: number; brick: number; balconies?: boolean }; walls: string[]; roofs: string[]; ground: string; road: string; green: string; /** The country beyond an inland map's edge. */ wild?: string; /** Colors of pitched tile roofs, where small buildings usually have them. */ tiles?: string[]; /** How many of those small buildings have one, from 0 to 1. Without it, 0.85. The rest are flat. */ pitched?: number; /** Water tanks on flat roofs, and how many roofs have one, from 0 to 1. */ tanks?: { colors: string[]; share: number }; /** With `tiles`, gives low houses single slopes, gables and peaks at their own pitch, in these colors. */ clay?: string[]; /** Pines and firs instead of trees with round crowns. */ conifers?: boolean; /** Country roads: no sidewalks, crossings, street lamps or traffic lights. */ country?: boolean; /** Roads of bare concrete slabs instead of asphalt, with grass right up to them: no sidewalks, crosswalks, lane lines or traffic lights. */ concrete?: boolean; /** From this height in meters, wall colors fade toward stone and concrete, because towers are rarely brick. Without it, 40. */ brickTo?: number; /** How common glass fronts are, where 1 is typical and 0.5 is half as many. */ glass?: number; /** How much of the aerial photo shows on streets and roofs, where 1 is all of it. In narrow streets a photo mostly shows leaning buildings. Parks always show it. */ photo?: number; /** On a hilly map, streets and parks within this many meters of the center are painted in a second, sharper picture. It takes 22 MB of graphics memory. */ close?: number; /** Above this many meters over the map's zero, the ground shows all of the photo. For a mountain beside a town whose photo is from a satellite, too coarse for its streets. */ open?: number; /** The color of bare cliffs in high mountains, where snow in the photo stays white on them. Without it, cliffs are pale granite. */ rock?: string; /** How far the air is clear in a park, or in a city in the mountains, in meters, where 11,000 is typical. Thin mountain air is clearer. */ clear?: number; /** The far edge of the country around a park fades into the sky, for a map seen from high up in clear air. */ fades?: boolean };
 
 /** The time of day. See light.ts. */
 const day = /* glsl */ `
@@ -27,8 +28,14 @@ export const fog = /* glsl */ `
   /** How much fresh snow lies at a height: everywhere while it snows, and only up in the cold while it rains. */
   float frostAt(float y) { return max(uSnow, uFrost.y * smoothstep(uFrost.x - ${MELT}.0, uFrost.x + ${MELT}.0, y)); }
   ${horizon}
+  ${tunneled}
   /** Puts the air in front of a color. d: how deep it lies in the picture, at: where it is. Everything outdoors ends with this, so it also gives shade a cooler and sunlight a warmer tone. After Jetpack City, see DATA-LICENSE.md. */
   vec3 haze(vec3 c, float d, vec3 at) {
+    // In a tunnel. What works out its own light there says OWN_LIGHT, and the rest is taken to lie flat, like the marks on a road.
+    #if defined(TUNNELED) && !defined(OWN_LIGHT)
+    vec4 inside = tunnelAt(at, vec3(0.0, 1.0, 0.0));
+    if (inside.a < 1.0) c = c * inside.a + c / mix(1.0, 0.35, uNight) * inside.rgb;
+    #endif
     float g = dot(c, vec3(0.3, 0.59, 0.11)), day = 1.0 - uNight;
     c = mix(c, c * c * (3.0 - 2.0 * c), 0.22 * day * step(g, 1.0));
     c *= mix(vec3(1.0), mix(vec3(0.95, 1.0, 1.05), vec3(1.03, 1.0, 0.95), smoothstep(0.08, 0.6, g)), day * (0.3 + 0.7 * uAir));
@@ -150,6 +157,10 @@ export const sunlight = /* glsl */ `
   #endif
 `;
 
+/** How much farther away the back of a wall counts, as a share of its distance: 1 cm at 10 m. Enough for the depth of the picture to tell two walls apart, and less than what hangs on the outside of a wall. */
+export const BEHIND = 0.001;
+/** How much farther away a building can count by its own number, so two that lie in the same place never tie. It stays well below `BEHIND`, and only ever moves a building back, so what hangs on its walls stays in front. */
+export const APART = 0.0004;
 export const buildingVertex = /* glsl */ `
   attribute vec2 aWall; // window bays along the wall, meters up (up is -1 on roofs)
   attribute vec4 aTurn; attribute vec2 aLow; // which way it faces, with what is known (0 to 3) and the facade in one number, then seed and height in meters
@@ -173,6 +184,12 @@ export const buildingVertex = /* glsl */ `
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
+    #ifndef MODEL
+    // Two walls or roofs in exactly the same place would flicker, so each building counts as a little farther away, by its own number. Where two buildings touch, the back of one wall lies on the front of the other. A wall seen from behind counts as farther still, so the front wins.
+    float late = ${APART} * fract(aLow.x * 0.6180339);
+    if (aWall.y >= 0.0 && dot(mat3(modelViewMatrix) * aTurn.xyz, mv.xyz) > 0.0) late += ${BEHIND};
+    gl_Position.z -= late * projectionMatrix[3][2];
+    #endif
   }
 `;
 
@@ -185,6 +202,7 @@ export const buildingFragment = /* glsl */ `
   #else
   #define ROOF 0.9
   #endif
+  #define OWN_LIGHT
   ${fog}
   ${photo}
   ${sunlight}
@@ -198,7 +216,7 @@ export const buildingFragment = /* glsl */ `
   uniform float uDistrict;
   #endif
   varying vec2 vWall; flat varying vec4 vBuild; varying vec3 vNormal2; varying vec3 vPos; varying float vDist;
-  uniform vec4 uFront; // inset, sill, frame contrast, brick threshold
+  uniform float uBrick; uniform vec4 uFront; // inset, sill, frame contrast, brick threshold
   #ifdef SURFACES
   uniform sampler2D uSurfaces;
   uniform bool uSurfacesReady;
@@ -273,7 +291,7 @@ export const buildingFragment = /* glsl */ `
     // Towers and glass fronts have roofs of gravel, concrete and metal, whatever the low roofs around them are painted.
     if (roof) paint = mix(paint, vec3(dot(paint, vec3(0.3, 0.59, 0.11))), (abs(facade - 1.0) < 0.5 ? 1.0 : smoothstep(45.0, 80.0, tall)) * 0.8);
     // Towers are mostly stone, concrete and metal, rarely brick.
-    if (!roof) paint = mix(paint, vec3(1.03, 1.0, 0.95) * (dot(paint, vec3(0.3, 0.59, 0.11)) * 0.7 + 0.2), smoothstep(40.0, 75.0, tall) * 0.8);
+    if (!roof) paint = mix(paint, vec3(1.03, 1.0, 0.95) * (dot(paint, vec3(0.3, 0.59, 0.11)) * 0.7 + 0.2), smoothstep(uBrick, uBrick * 1.875, tall) * 0.8);
     if (facade > 3.5 && facade < 4.5) paint = vec3(0.60, 0.61, 0.62) * (0.85 + 0.3 * pick);
     bool known = false;
     #ifdef PAINT
@@ -586,8 +604,14 @@ export const buildingFragment = /* glsl */ `
     // Floodlights on the crowns of some tall towers.
     if (!roof && tall > 90.0 && pick > 0.5) lit += mix(vec3(1.0, 0.84, 0.62), vec3(0.80, 0.88, 1.0), step(0.8, pick)) * (0.25 + paint) * uNight * 0.55 * smoothstep(tall - 16.0, tall, vWall.y);
     // A landmark whose whole frame is lit after dark, in the same light as its detailed version.
-    if (facade > 6.5) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (roof ? 0.36 : 0.58 + 0.34 * abs(n.x * 0.8 + n.z * 0.6)) * (0.86 + 0.24 * exp(-max(over, 0.0) / 16.0)), uNight);
-    else if (facade > 5.5) lit = mix(lit, mix(paint, vec3(1.0, 0.76, 0.46), 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), uNight);
+    float night = uNight;
+    #ifdef TUNNELED
+    vec4 inside = tunnelAt(vPos, n);
+    lit = lit * inside.a + paint * inside.rgb;
+    night = max(night, 1.0 - inside.a);
+    #endif
+    if (facade > 6.5) lit = mix(lit, paint * vec3(0.98, 1.0, 1.03) * (roof ? 0.36 : 0.58 + 0.34 * abs(n.x * 0.8 + n.z * 0.6)) * (0.86 + 0.24 * exp(-max(over, 0.0) / 16.0)), night);
+    else if (facade > 5.5) lit = mix(lit, mix(paint, vec3(1.0, 0.76, 0.46), 0.42) * (0.78 + 0.37 * abs(n.x * 0.8 + n.z * 0.6)), night);
     gl_FragColor = vec4(haze(lit, vDist, vPos) + lamps * (1.0 - smoothstep(uFar * 0.5, uFar * 1.6, vDist)), uShow);
   }
 `;
@@ -604,7 +628,7 @@ export const flatVertex = /* glsl */ `
 
 // Water, seen from anywhere: ripples up close, the sky on them, and the sun's glints. The sea and the rivers painted on the ground share this, so they match.
 // Comes after `fog`, which has the light, the air and the drawn sky, and needs uSky, uStorm and uTime. FEW_WAVES is for phones.
-const water = /* glsl */ `
+export const water = /* glsl */ `
   /** How far away the last of the waves are gone, in meters. */
   const float STILL = 2600.0;
   float eddy(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); vec4 h = fract(sin(vec4(dot(i, vec2(12.9898, 78.233)), dot(i + vec2(1.0, 0.0), vec2(12.9898, 78.233)), dot(i + vec2(0.0, 1.0), vec2(12.9898, 78.233)), dot(i + 1.0, vec2(12.9898, 78.233)))) * 43758.5453); return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y); }
@@ -671,7 +695,7 @@ const sand = /* glsl */ `
 `;
 
 /** Rain on the ground as seen from farther off: everything a little darker, and streets most, with the sky on them when they are seen from low down. A steep one sheds the water, so it shines less. */
-const rained = /* glsl */ `
+export const rained = /* glsl */ `
   vec3 rained(vec3 c, float street, float up, vec3 at, float far) {
     float rain = uRain * (1.0 - frostAt(at.y));
     if (rain < 0.01) return c;
@@ -1668,6 +1692,8 @@ export const streetFragment = /* glsl */ `
         }
       }
       if (wide) line = max(line, within(abs(off - half_ * 0.5), -1.0, 0.07) * dashes(along, uLane) * open);
+      // No crossings on raised roads, so nothing is worked out for them there.
+      #ifndef RAISED
       if (half_ >= 3.0) {
         vec3 bars = lit ? uBars[0] : uBars[1]; vec3 edges = lit ? uEdges[0] : uEdges[1];
         float painted = 0.0;
@@ -1682,6 +1708,7 @@ export const streetFragment = /* glsl */ `
         float comes = oneWay ? step(0.0, vMark.y) : step(0.0, across * vMark.y * uLeft);
         line = max(line, within(free, 5.2, 5.6) * step(off, half_ - 0.4) * step(0.5, vMark.x) * comes);
       }
+      #endif
       c = mix(c, vec3(0.80, 0.80, 0.77), line * worn);
       c = mix(c, uGold, gold * worn);
     }
@@ -1715,6 +1742,7 @@ export const carVertex = /* glsl */ `
 `;
 
 export const carFragment = /* glsl */ `
+  #define OWN_LIGHT
   ${fog}
   varying vec3 vPos;
   varying vec3 vColor; varying vec3 vN; varying float vUp; varying float vEnd; varying float vDist; varying vec3 vAt;
@@ -1731,8 +1759,14 @@ export const carFragment = /* glsl */ `
     #else
     bool lamp = abs(vEnd) > 0.5 && vUp < 1.8;
     #endif
+    float night = uNight;
+    #ifdef TUNNELED
+    vec4 inside = tunnelAt(vPos, vN);
+    c = c * inside.a + vColor * inside.rgb;
+    night = max(night, 1.0 - inside.a);
+    #endif
     // Headlights in front, tail lights behind.
-    if (lamp) c = mix(c, vEnd > 0.0 ? vec3(1.0, 0.93, 0.78) : vec3(0.85, 0.10, 0.06), uNight);
+    if (lamp) c = mix(c, vEnd > 0.0 ? vec3(1.0, 0.93, 0.78) : vec3(0.85, 0.10, 0.06), night);
     gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
   }
 `;

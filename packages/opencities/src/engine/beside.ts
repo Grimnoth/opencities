@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
-import { type Area, inside, mapFor, within } from "./area-window.ts";
+import { type Area, innermost, inside, mapFor, within } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
 import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows, type Spot } from "./squares.ts";
@@ -24,14 +24,16 @@ type Eye = { x: number; z: number; angle: number; half: number };
 
 /** Which city a spot belongs to, and usually which map draws it: the real border first, and then the map that reaches furthest past it. The first one gets what nobody covers. */
 export function ownerOf(areas: Area[], at: [lat: number, lon: number]) {
-  let best = 0, score = -Infinity, home = false;
+  let best = 0, score = -Infinity;
+  const homes: number[] = [], owners: [NonNullable<Area["border"]>, number][] = [];
   areas.forEach((a, i) => {
     const deep = inside(a, at);
     if (deep < 0) return;
-    const far = a.border && !a.link ? within(a.border, at) : -1, own = far >= 0;
-    if ((own && !home) || (own === home && (own ? far : deep) > score)) { best = i; score = own ? far : deep; home = own; }
+    const far = a.border && !a.link ? within(a.border, at) : -1;
+    if (far >= 0) { homes.push(i); owners.push([a.border!, far]); }
+    else if (deep > score) { best = i; score = deep; }
   });
-  return best;
+  return homes.length ? homes[innermost(owners)] : best;
 }
 
 /** Which map draws a spot. A joining road draws its own preferred stretch, as it does for whoever crosses it, so nobody travels above or below the road they see. */
@@ -114,6 +116,22 @@ export function maskGrid([lat, lon]: [number, number], boxes: { x: number; z: nu
   }
   throw new Error("Invalid neighbor bounds");
 }
+/** A tree stands on one map, the one that draws the ground at its foot, and that map draws all of it. Cut at the border like the ground, half of it would be missing, because the other map often doesn't have the same tree. */
+export const WHOLE = /* glsl */ `
+  uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform vec2 uCutFrom; uniform float uCutOn;
+  bool elsewhere(vec2 foot) {
+    if (uCutOn < 0.5) return false;
+    vec2 at = (foot + uCutFrom - uCutBox.xy) / uCutBox.zw;
+    vec3 who = at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 ? vec3(0.0) : texture2D(uCutMap, at).rgb;
+    return uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > 0.5 : dot(who, uCutMine.rgb) <= 0.5;
+  }
+`;
+const MAIN = /void\s+main\s*\(\s*(void)?\s*\)\s*\{/;
+/** Teaches a shader to leave out what another map draws. */
+export function leaveOut(shader: { vertexShader: string; fragmentShader: string }) {
+  if (/attribute\s+vec4\s+aTree\b/.test(shader.vertexShader)) shader.vertexShader = `${shader.vertexShader.replace(MAIN, "void wholeTree() {")}\n${WHOLE}\nvoid main() { if (elsewhere(aTree.xy)) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); else wholeTree(); }`;
+  else shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${UNCUT}\nvoid main() { cutOut();`);
+}
 const UNCUT = /* glsl */ `
   uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform mat4 uCutView; uniform vec3 uCutEye; uniform vec2 uCutSize; uniform float uCutOn;
   void cutOut() {
@@ -158,19 +176,21 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     uCutMap: { value: null as THREE.Texture | null }, uCutBox: { value: new THREE.Vector4(x0, z0, cols * dx, rows * dz) },
     uCutView: { value: new THREE.Matrix4() }, uCutEye: { value: new THREE.Vector3() }, uCutSize: { value: new THREE.Vector2(1, 1) }, uCutOn: { value: 0 },
   };
-  type Open = { /** Which of the mask's colors is its own. */ slot: number; own: { value: THREE.Vector4 }; city: City; x: number; z: number; y: number; stop: () => void; /** Keeps the nearest squares that fit into `most` megabytes, where not all of them do. False when it still takes more. */ fit: (most: number) => boolean };
-  const open: (Open | null)[] = near.map(() => null), asked = near.map(() => 0), tries = near.map(() => 0), mine = { value: new THREE.Vector4(0, 0, 0, 1) };
+  /** Its color on the mask, and how far its middle is from this map's. */
+  type Own = { mine: { value: THREE.Vector4 }; from: { value: THREE.Vector2 } };
+  type Open = { /** Which of the mask's colors is its own. */ slot: number; own: Own; city: City; x: number; z: number; y: number; stop: () => void; /** Keeps the nearest squares that fit into `most` megabytes, where not all of them do. False when it still takes more. */ fit: (most: number) => boolean };
+  const open: (Open | null)[] = near.map(() => null), asked = near.map(() => 0), tries = near.map(() => 0), mine: Own = { mine: { value: new THREE.Vector4(0, 0, 0, 1) }, from: { value: new THREE.Vector2() } };
   const seen = new WeakSet<THREE.Material>();
   /** Every surface learns to leave out what another city draws. */
-  const teach = (scene: THREE.Object3D, own: typeof mine) => scene.traverse((o) => {
+  const teach = (scene: THREE.Object3D, own: Own) => scene.traverse((o) => {
     const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
     if (!m || traveling.has(o)) return;
     for (const material of [m].flat()) {
       if (seen.has(material)) continue;
       seen.add(material);
       material.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, shared, { uCutMine: own });
-        shader.fragmentShader = shader.fragmentShader.replace(/void\s+main\s*\(\s*(void)?\s*\)\s*\{/, `${UNCUT}\nvoid main() { cutOut();`);
+        Object.assign(shader.uniforms, shared, { uCutMine: own.mine, uCutFrom: own.from });
+        leaveOut(shader);
       };
       material.customProgramCacheKey = () => "cut";
       material.needsUpdate = true;
@@ -259,7 +279,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
     await city.load(renderer, wake, rest);
     if (quit()) { coming.stop(); return city.dispose(); }
     shown = true;
-    const slot = Array.from({ length: MOST }, (_, s) => s).find((s) => !open.some((o) => o?.slot === s)) ?? 0, own = { value: new THREE.Vector4(Number(slot === 0), Number(slot === 1), Number(slot === 2), 0) };
+    const slot = Array.from({ length: MOST }, (_, s) => s).find((s) => !open.some((o) => o?.slot === s)) ?? 0, own: Own = { mine: { value: new THREE.Vector4(Number(slot === 0), Number(slot === 1), Number(slot === 2), 0) }, from: { value: new THREE.Vector2(x, z) } };
     Object.assign(city.sky.material.uniforms, sky);
     teach(city.scene, own);
     // The programs are ready before the first picture that needs them.
@@ -352,7 +372,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       shared.uCutEye.value.copy(camera.position);
       renderer.getDrawingBufferSize(shared.uCutSize.value);
       // A neighbor that is still on its way leaves its part to this city.
-      mine.value.set(0, 0, 0, 1);
+      mine.mine.value.set(0, 0, 0, 1);
       shared.uCutOn.value = street ? 2 : 1;
       cutFor();
       renderer.render(scene, camera);
@@ -365,6 +385,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
         const x = neighborX(look.x, o.x, place.center[0], near[i].center[0]);
         shifted.position.set(camera.position.x - look.x + x, camera.position.y - o.y, camera.position.z - o.z);
         shifted.updateMatrixWorld();
+        o.own.from.value.set(camera.position.x - shifted.position.x, o.z);
         o.city.follow(shifted.position, new THREE.Vector3(x, look.y - o.y, look.z - o.z), distance);
         o.city.showTraffic(shifted, trafficUrl);
         renderer.clearStencil();

@@ -1,0 +1,10 @@
+{
+  "about": "Cream and tan stucco with red clay and brown shingle roofs, over dry golden hills with dark oaks. From openly licensed photos of the temple, the Leonis Adobe and the hills at King Gillette Ranch, and the public aerial photo, so typical and not measured.",
+  "walls": ["#efe6d6", "#e6d9c2", "#dccbaf", "#f0ebdf", "#cdb99a", "#e3d8c8"],
+  "roofs": ["#c6c0b4", "#a8a298", "#a87860"],
+  "ground": "#b0a27f",
+  "road": "#67676a",
+  "green": "#6c774a",
+  "tiles": ["#a65f47", "#b0705a", "#8b6f5e", "#85786a", "#97705a"],
+  "glass": 0.3
+}

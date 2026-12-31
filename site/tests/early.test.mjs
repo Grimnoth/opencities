@@ -8,7 +8,7 @@ import { DAILY, turnOn } from "../src/lib/daily.ts";
 import { early, HERE } from "../src/lib/early.ts";
 
 // A city of 20 by 20 squares of 500 m each.
-const spots = Array.from({ length: 400 }, (_, i) => { const x = (i % 20) * 1000 - 10_000, y = Math.floor(i / 20) * 1000 - 10_000; return { key: `16_${i}_1`, box: [x, y, x + 1000, y + 1000], high: 20, ...(i % 3 && { packed: true }) }; });
+const spots = Array.from({ length: 400 }, (_, i) => { const x = (i % 20) * 1000 - 10_000, y = Math.floor(i / 20) * 1000 - 10_000; return { key: `16_${i}_1`, box: [x, y, x + 1000, y + 1000], high: 20, ...(i % 3 === 1 ? { packed: true } : i % 3 === 2 && { steps: true }) }; });
 const place = { id: "us/test", center: [40, -74], reach: 5000, view: { at: [40.002, -74.003], facing: 30, distance: 1800 }, files: "https://maps.example/us/test/1", squares: { made: "abc", packed: true, spots } };
 
 test("asks only for files that every screen needs, under the names the viewer uses", async () => {

@@ -4,13 +4,14 @@
 export const KINDS = ["usual", "pillar", "oval", "smooth", "hexagon", "parcel", "lamp", "wall"];
 
 /** The post of each country whose postboxes we have seen in openly licensed photos, with the color it paints them. A country that isn't here gets none, because its postboxes would be made up.
- * `others` are different posts in the same city with their own color. */
+ * `others` are different posts in the same city with their own color. `not` is a color that the same post paints on boxes the public can't post in. */
 export const POSTS = {
   ae: { post: /^emirates( post)?$/i, paint: "#c4201f" },
   au: { post: /^australia post$/i, paint: "#c8191e" },
   ca: { post: /^canada post/i, paint: "#cc1f26" },
   cz: { post: /^česká pošta/i, paint: "#e2622a" },
   de: { post: /^(deutsche post|dhl$)/i, paint: "#eeb41c" },
+  es: { post: /^(sociedad estatal de )?(correos|correus)( y telégrafos)?$/i, paint: "#f0b400", not: ["blue", "green"] },
   fi: { post: /^posti\b/i, paint: "#ee8a1d" },
   fr: { post: /^la poste$/i, paint: "#f0c419" },
   gb: { post: /^(royal mail|post office)$/i, paint: "#b9151b" },

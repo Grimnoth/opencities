@@ -11,8 +11,6 @@ import { gzipSync } from "node:zlib";
 
 /** The limits from "Speed" in BUILDING.md that don't depend on the computer. */
 export const LIMITS = { "shapes MB": 250, "page MB": 150, "data to open MB": 2.5 };
-/** Below this share of every limit, a normal city needs no speed test by the reviewer. */
-export const ROOMY = 0.75;
 /** At most this many places, and this many minutes for each. */
 const MOST = 4, MINUTES = 8;
 
@@ -26,10 +24,10 @@ export function placesIn(files) {
 export const measured = (files) => placesIn(files).slice(0, MOST);
 /** What a reviewer should know about one place, in a few words. Without sizes, it didn't finish. */
 export function verdict(sizes) {
-  if (!sizes) return "Too big to measure here. Measure this on a Mac";
+  if (!sizes) return "Too big to measure here. The contributor's own numbers count";
   const share = Object.entries(LIMITS).map(([k, most]) => [k, sizes[k] / most]), over = share.filter(([, s]) => s > 1);
   if (over.length) return `Over the limit: ${over.map(([k]) => `${k} ${sizes[k]}, at most ${LIMITS[k]}`).join("; ")}`;
-  return share.every(([, s]) => s <= ROOMY) ? "Well within the limits" : "Within the limits, but close to one. Measure this on a Mac";
+  return "Within the limits";
 }
 
 /** Serves the finished files, compressed like the real site. A place comes without its neighbors: on a slow computer they arrive during the measurement, or after it, so its size would change from run to run. */

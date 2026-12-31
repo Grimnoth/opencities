@@ -28,6 +28,7 @@
   "qualifies": "Songpa has about 661,515 people.",
   "osm": "relation/2419954",
   "wikidata": "Q50415",
+  "within": { "city": "Seoul", "wikidata": "Q8684", "source": "https://en.wikipedia.org/wiki/Songpa_District", "checked": "2026-12-30" },
   "style": "hong-kong",
   "maintainers": [
     "andyszy"

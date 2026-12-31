@@ -7,7 +7,7 @@ Cara termudah adalah membiarkan AI-mu menangani persiapannya. Salin prompt dari 
 ## Enam prinsip kami
 
 1. **Keterbukaan.** Jangan tambahkan apa pun yang ilegal atau bersifat pribadi. Tambahkan hanya yang boleh dipakai semua orang: karyamu sendiri, atau sumber berlisensi terbuka dengan kreditnya. Jangan pernah menyalin dari Google, Apple, atau peta tertutup lainnya. Kalau kamu ragu soal haknya, jangan dimasukkan.
-   - **[Jangan pernah menampilkan negara](../../AGENTS.md#name-places-without-a-country)** di situs: baik nama, kode, bendera, maupun batasnya, cukup kota dan negara bagian atau provinsinya.
+   - **[Jangan pernah menampilkan negara](../../AGENTS.md#name-places-without-a-country)** di situs: baik nama, kode, bendera, maupun batasnya, cukup kota dan negara bagian atau provinsinya, atau [kota yang mencakup tempat itu](../../AGENTS.md#is-it-part-of-a-city).
 2. **Berfungsi dan tidak merusak apa pun.** Semua pemeriksaan lolos, turnya berjalan, dan tempat lain tetap seperti semula.
 3. **Kecepatan.** Setiap tempat tetap dalam [batas kecepatan](../../README.md#keep-every-place-fast) kami, juga di ponsel. Tidak harus secepat mungkin.
 4. **Setia pada tempat aslinya.** Jangan tampilkan hal yang jelas salah, dan jangan sengaja menyesatkan. Kesalahan kecil tidak apa-apa, karena bisa diperbaiki nanti.

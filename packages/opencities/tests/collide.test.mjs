@@ -172,10 +172,32 @@ test("inside the outline of a palace with a courtyard, a wall stops people inste
   assert.ok(p.x > 28 && p.x < 30.5, `stopped at ${p.x}`);
 });
 
+test("the outline of a model that covers a lawn is no wall for the camera, but a wall that stands on it is", () => {
+  // The outline is 100 m wide, with a slope of 1 m, and a wall of 12 m along its western edge.
+  const lawn = { ...box(0, 12, 50), rough: true }, world = worldOf([lawn], () => 0, [], (_, x) => (x < -48 ? 12 : 1)), at = (x) => ({ x, y: 2.5, z: 0 }), east = { x: 1, y: 0.1, z: 0 }, west = { x: -1, y: 0.1, z: 0 };
+  assert.ok(world.open(lawn, at(49), east, 5), "over the edge of the lawn");
+  assert.ok(!world.open(lawn, at(-46), west, 4), "through the wall");
+  assert.ok(world.open(lawn, at(51), west, 4), "back over the lawn, from outside");
+  assert.ok(!world.open({ ...lawn, rough: undefined }, at(49), east, 5), "in an ordinary building");
+});
+
 test("someone walks on the paving that a landmark's model draws over the ground", () => {
   const slope = (x) => Math.min(0, -x), paved = pavedOn(slope, [[4, 0, -40, 1, 0, 40, 1], [4, 9, -40, 1, 9, 40, 1]]), world = worldOf([], paved, []);
   assert.equal(paved(0, 0), 0.5);
   assert.equal(world.floor(5, paved(5, 0), 0), 0.5, "where the ground under it is far lower");
   assert.equal(paved(20, 0), -20, "beside it");
   assert.equal(pavedOn(slope), slope);
+});
+
+test("whether someone fits beside a wall never asks for its roof, which takes long to work out", () => {
+  const world = worldOf([{ ...box(0, 20), rough: true }], () => 0, [], () => assert.fail("asked for a roof"));
+  assert.ok(world.fits(11.5, 0, 0, 1.4, 1.8));
+  assert.ok(!world.fits(11.3, 0, 0, 1.4, 1.8));
+  assert.ok(!world.fits(0, 0, 0, 0.35, 1.8));
+  // Under a building that starts higher up, and through a gate.
+  assert.ok(worldOf([box(5, 20)], () => 0, []).fits(0, 0, 0, 0.35, 1.8));
+  const gate = { ax: -11, az: 0, bx: 11, bz: 0, half: 2, top: 4 };
+  const wall = worldOf([{ ...box(0, 20), gates: [gate] }], () => 0, []);
+  assert.ok(wall.fits(0, 0, 1, 0.35, 1.8));
+  assert.ok(!wall.fits(0, 0, 1.8, 0.35, 1.8));
 });
