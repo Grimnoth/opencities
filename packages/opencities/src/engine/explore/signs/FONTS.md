@@ -15,7 +15,7 @@ Bandung's mapped names have no Sundanese line; no translation is inferred.
 
 [09b7ddd](https://github.com/andyszy/sheetmetalsigns/tree/09b7ddd763b41df24544b73897f6fb962a305b02/fonts)
 adds Archivo Narrow Regular for Gdańsk and the drawing-only Ñuñoa example
-(Santiago's map uses plain signs), and Arimo for Montréal and Helsinki
+(the two Centro crossings use Barlow Condensed), and Arimo for Montréal and Helsinki
 (Latin covers both maps). Kraków uses the existing Cabin Regular. As with the other
 faces, only the files needed by the lettering on a visible plate load.
 
