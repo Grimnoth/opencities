@@ -178,7 +178,7 @@ export async function undo(cwd, { sha, before, number }, tip) {
   let tree;
   try {
     await must("git", ["read-tree", "-m", "-i", "--aggressive", sha, tip, before], { cwd, env });
-    tree = (await run("git", ["write-tree"], { cwd, env })).said;
+    tree = (await run("git", ["write-tree", "--missing-ok"], { cwd, env })).said; // Without that, git first downloads every file of the project
   } finally { rmSync(dir, { recursive: true, force: true }); }
   if (!/^[0-9a-f]{40}$/.test(tree) || tree === await git(cwd, "rev-parse", `${tip}^{tree}`)) return null;
   return git(cwd, "-c", `user.name=${ME}`, "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com", "commit-tree", tree, "-p", tip, "-m", `Take back #${number}`, "-m", `This reverts commit ${sha}, reversing\nchanges made to ${before}.`);

@@ -1,0 +1,116 @@
+{
+ "id": "w27652301",
+ "name": "Carolina Rediviva",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/27652301/full.json",
+  "https://commons.wikimedia.org/wiki/File:Carolina_Rediviva_January_2025_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:Uppsala_Carolina_Revidiva.jpg"
+ ],
+ "notes": "Plain volumes on purpose, because an architect of its later parts died in 1974. The 26 m of the front is from OpenStreetMap. The heights of the two lower parts, where they meet and the colors are estimated from photos.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.854912,
+     17.632081
+    ],
+    [
+     59.855451,
+     17.631087
+    ],
+    [
+     59.855334,
+     17.630836
+    ],
+    [
+     59.854795,
+     17.631822
+    ]
+   ],
+   "top": 26,
+   "roof": "flat",
+   "wall": "#d9b981",
+   "windows": "separate",
+   "roofColor": "#4a4d50"
+  },
+  {
+   "outline": [
+    [
+     59.854999,
+     17.63145
+    ],
+    [
+     59.85513,
+     17.631208
+    ],
+    [
+     59.854855,
+     17.630621
+    ],
+    [
+     59.854724,
+     17.630865
+    ]
+   ],
+   "top": 20,
+   "roof": "flat",
+   "wall": "#d9b981",
+   "windows": "separate",
+   "roofColor": "#4a4d50"
+  },
+  {
+   "outline": [
+    [
+     59.854836,
+     17.630648
+    ],
+    [
+     59.854809,
+     17.630603
+    ],
+    [
+     59.854773,
+     17.630594
+    ],
+    [
+     59.854746,
+     17.63063
+    ],
+    [
+     59.854723,
+     17.630684
+    ],
+    [
+     59.854728,
+     17.630747
+    ],
+    [
+     59.854741,
+     17.630818
+    ],
+    [
+     59.854535,
+     17.631205
+    ],
+    [
+     59.854809,
+     17.631795
+    ],
+    [
+     59.855325,
+     17.630863
+    ],
+    [
+     59.855047,
+     17.630263
+    ]
+   ],
+   "top": 8,
+   "roof": "flat",
+   "wall": "#d9b981",
+   "windows": "separate",
+   "roofColor": "#6c6d6e"
+  }
+ ]
+}

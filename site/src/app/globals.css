@@ -36,11 +36,20 @@ h1, h2, .serif { font-family: var(--font-geist-serif-regular), serif; font-weigh
   @media (hover: hover) { [data-tip]:hover::after { visibility: visible; } }
   /* While a list is open, no name covers its choices. */
   .glass:has([role=group]) [data-tip]::after { visibility: hidden; }
+  /* At the foot of a panel on a phone the names stand below the icons. */
+  .scene-tools { position: relative; }
+  .scene-tools > div { position: static !important; display: flex; flex: 1 1 0; min-width: 0; }
+  /* What one of them opens stands above them all. */
+  .scene-tools > div > [role="group"] { inset: auto auto calc(100% + .25rem) 50% !important; translate: -50%; }
+  .scene-tools > button, .scene-tools > * > button { display: flex; flex: 1 1 0; flex-direction: column; align-content: start; align-items: center; justify-content: flex-start; gap: .25rem; width: auto; min-width: 0; height: auto !important; min-height: 3rem; padding: .375rem .125rem; border-radius: .5rem; }
+  .scene-tools :is([data-tip], [aria-expanded])::after { content: attr(aria-label); position: static; translate: none; padding: 0; background: none; color: inherit; font-size: 12px; line-height: 1rem; white-space: normal; text-align: center; visibility: visible !important; }
   /* These buttons move to the left edge in Arabic and Hebrew, so the name goes on their other side. */
   .tips-end [data-tip]:dir(rtl)::after { right: auto; left: calc(100% + .5rem); }
 }
 /* The page waits a moment for its language, so it never flashes English first. */
 html[data-wait] body { visibility: hidden; }
+/* On a page where a sideways swipe chooses, one that misses the card must not go back a page. Chrome reads this from the root alone, and Safari ignores it there. */
+html:has([data-sideways]) { overscroll-behavior-x: none; }
 /* Geist has no Chinese, Japanese, Korean, Hindi, Nepali, Thai, Hebrew or Arabic letters, and its serif has no Russian ones. */
 :root:lang(zh) { --cjk: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC"; --cjk-serif: "Songti SC", "Noto Serif SC", "Noto Serif CJK SC", "SimSun"; }
 :root:lang(ja) { --cjk: "Hiragino Sans", "Yu Gothic", "Meiryo", "Noto Sans JP", "Noto Sans CJK JP"; --cjk-serif: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP"; }
@@ -62,6 +71,8 @@ input, select { font: inherit; }
 .flap-top { transform-origin: bottom; backface-visibility: hidden; animation: flap-top 70ms ease-in both; }
 .flap-bottom { transform-origin: top; backface-visibility: hidden; animation: flap-bottom 70ms 70ms ease-out both; }
 /* A hint for first-time visitors moves a little, so it is noticed. */
+/* A badge on the time button pops up once in each city. */
+@keyframes pop { from { scale: 0; } 45% { scale: 1.3; } 70% { scale: .92; } }
 @keyframes nudge { 50% { translate: 0 -5px; } }
 @keyframes flap-top { to { transform: rotateX(-90deg); } }
 @keyframes flap-bottom { from { transform: rotateX(90deg); } }

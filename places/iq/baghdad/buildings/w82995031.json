@@ -1,0 +1,69 @@
+{
+    "id":  "w82995031",
+    "name":  "Iraqi Museum of Modern Art (Gulbenkian Hall)",
+    "by":  "dark13b",
+    "facts":  {
+                  "height":  {
+                                 "value":  12,
+                                 "source":  "https://en.wikipedia.org/wiki/Iraqi_Museum_of_Modern_Art",
+                                 "checked":  "2026-12-31"
+                             }
+              },
+    "shapeSources":  [
+                         "https://www.openstreetmap.org/way/82995031",
+                         "https://en.wikipedia.org/wiki/Iraqi_Museum_of_Modern_Art"
+                     ],
+    "notes":  "1962 Gulbenkian Hall modern art gallery near Tayeran Square. Modeled as copyright-safe simple two-tier modernist exhibition volumes per Iraq copyright rules.",
+    "sections":  [
+                     {
+                         "outline":  [
+                                         [
+                                             33.331005,
+                                             44.410779
+                                         ],
+                                         [
+                                             33.330774,
+                                             44.411552
+                                         ],
+                                         [
+                                             33.330641,
+                                             44.411495
+                                         ],
+                                         [
+                                             33.330871,
+                                             44.410722
+                                         ]
+                                     ],
+                         "base":  0,
+                         "top":  8.5,
+                         "wall":  "#dbd2c1",
+                         "roofColor":  "#cbc2b2",
+                         "windows":  "bands"
+                     },
+                     {
+                         "outline":  [
+                                         [
+                                             33.330844,
+                                             44.410883
+                                         ],
+                                         [
+                                             33.330705,
+                                             44.411349
+                                         ],
+                                         [
+                                             33.330802,
+                                             44.411391
+                                         ],
+                                         [
+                                             33.330941,
+                                             44.410925
+                                         ]
+                                     ],
+                         "base":  8.5,
+                         "top":  12.0,
+                         "wall":  "#d2c7b4",
+                         "roofColor":  "#c4bba9",
+                         "windows":  "none"
+                     }
+                 ]
+}

@@ -1,0 +1,188 @@
+{
+  "id": "ca/whistler",
+  "name": "Whistler",
+  "region": "British Columbia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "威士拿",
+      "region": "不列颠哥伦比亚省"
+    },
+    "es": {
+      "name": "Whistler",
+      "region": "Columbia Británica"
+    },
+    "fr": {
+      "name": "Whistler",
+      "region": "Colombie-Britannique"
+    },
+    "ja": {
+      "name": "ウィスラー",
+      "region": "ブリティッシュコロンビア州"
+    },
+    "de": {
+      "name": "Whistler",
+      "region": "Britisch-Kolumbien"
+    },
+    "pt": {
+      "name": "Whistler",
+      "region": "Colúmbia Britânica"
+    },
+    "it": {
+      "name": "Whistler",
+      "region": "Columbia Britannica"
+    },
+    "ko": {
+      "name": "휘슬러",
+      "region": "브리티시컬럼비아주"
+    },
+    "hi": {
+      "name": "व्हिस्लर",
+      "region": "ब्रिटिश कोलम्बिया"
+    },
+    "pl": {
+      "name": "Whistler",
+      "region": "Kolumbia Brytyjska"
+    },
+    "ru": {
+      "name": "Уистлер",
+      "region": "Британская Колумбия"
+    },
+    "he": {
+      "name": "Whistler",
+      "region": "קולומביה הבריטית"
+    },
+    "fi": {
+      "name": "Whistler",
+      "region": "Brittiläinen Kolumbia"
+    },
+    "ar": {
+      "name": "ويستلر",
+      "region": "كولومبيا البريطانية"
+    },
+    "id": {
+      "name": "Whistler",
+      "region": "British Columbia"
+    },
+    "tr": {
+      "name": "Whistler",
+      "region": "Britanya Kolumbiyası"
+    },
+    "vi": {
+      "name": "Whistler",
+      "region": "British Columbia"
+    },
+    "ne": {
+      "name": "Whistler",
+      "region": "British Columbia"
+    },
+    "th": {
+      "name": "Whistler",
+      "region": "รัฐบริติชโคลัมเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.1,
+    -122.95
+  ],
+  "reach": 7000,
+  "population": 9974,
+  "populationSource": "https://www.openstreetmap.org/relation/7858397",
+  "qualifies": "Whistler has about 9,974 people.",
+  "osm": "relation/7858397",
+  "wikidata": "Q203122",
+  "style": "whistler",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1400,
+    3220,
+    7350
+  ],
+  "counts": {
+    "mapped": 4582,
+    "drawn": 4751,
+    "recorded": 3024,
+    "floors": 19,
+    "guessed": 1708,
+    "sections": 2401,
+    "bridges": 71,
+    "trees": 88324,
+    "mappedTrees": 88515
+  },
+  "relief": 1577,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      50.1165,
+      -122.951
+    ],
+    "facing": 165,
+    "distance": 1300,
+    "rise": 0.25
+  },
+  "walk": { "at": [50.11745, -122.95105], "facing": 176 },
+  "unfinished": [
+    {"id": "w295034159", "why": "OpenStreetMap puts this shop a floor below the ground, with landscaping on top of it.", "source": "https://www.openstreetmap.org/way/295034159", "checked": "2026-12-30"},
+    {"id": "w295034160", "why": "OpenStreetMap puts this shop a floor below the ground, with landscaping on top of it.", "source": "https://www.openstreetmap.org/way/295034160", "checked": "2026-12-30"}
+  ],
+  "landmarks": [
+    {"id":"w50909775","name":"Roundhouse Lodge","also":["w173634036"]},
+    {"id":"n2057448487","name":"Whistler Mountain","wikidata":"Q2063471","shape":[{"ends":[[50.0868,-122.957],[50.0878,-122.953]],"width":200,"low":700,"high":900}],"names":{"zh":"惠斯勒山","es":"Whistler Mountain","fr":"Whistler Mountain","ja":"ウィスラー・マウンテン","de":"Whistler Mountain","pt":"Montanha Whistler","ru":"Уистлер","he":"הר ויסלר","ar":"جبال ويسلر"}},
+    {"id":"w50903854","name":"Fairmont Chateau Whistler","wikidata":"Q111231405","also":["w50903807","w173950357"],"names":{}},
+    {"id":"w499207972","name":"Audain Art Museum","names":{"fr":"Audain Art Museum"}},
+    {"id":"w176513677","name":"Squamish Lil'wat Cultural Centre"}
+  ],
+  "private": [
+    "w177049051"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs, from the survey of 2016"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Where trees stand beyond the laser scan"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

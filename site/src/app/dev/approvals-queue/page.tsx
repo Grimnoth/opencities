@@ -30,7 +30,7 @@ export default async function Queue() {
   return (
     <>
       <DevHeader page="approvals-queue" />
-      <main className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 px-5 py-5 pb-40 lg:gap-4 text-lg wrap-anywhere">
+      <main data-sideways className="mx-auto grid w-full max-w-5xl grid-cols-1 gap-5 px-5 py-5 pb-40 lg:gap-4 text-lg wrap-anywhere">
         <h1 className="sr-only"><T k="dev.approvals-queue" /></h1>
         <Suspense fallback={<Asking />}><Cards asked={asked} /></Suspense>
         <p className="max-w-3xl text-base text-muted"><T k="dev.decisions.private" /></p>

@@ -341,3 +341,27 @@ with the same scale as `scene.json`. Checked 2026-12-29.
 - **The tile:** Antoni Gaudí designed it in 1904, and the city paved the street with a new edition in 1997, says [its maker, Escofet](https://www.escofet.com/en/blog/true-story-gaudis-panot). It is [25 cm wide](https://hardscapeproducts.co.uk/product/urban-paving-gaudi/).
 - **The pattern and the gray** are from photos on Wikimedia Commons: [Panot Gaudí, 2015](https://commons.wikimedia.org/wiki/File:Panot_Gaud%C3%AD.JPG) (CC BY-SA 4.0) and [Fale - Spain - Barcelona - 46](https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_46.jpg) (CC BY-SA 3.0). Nothing is copied from them. The shell, the starfish and the sea plant are drawn in a simpler form.
 - **Estimated:** that the tiles reach from curb to wall on every block, and the granite curbs.
+
+## Camp Nou
+
+Original simple model by miquelt9-bot, MIT, drawn by
+[barcelona.mjs](../../../site/scripts/art/barcelona.mjs). References checked
+2026-12-30. OpenStreetMap contributors, ODbL, provide the stadium outline and
+pitch in `barcelona.json`. FC Barcelona gives the 105 by 68 m playing area,
+the pre-works 49.67 m maximum height, and describes the finished stadium,
+roof included, at almost 105,000 capacity at <https://www.fcbarcelona.com/en/club/facilities>. Its Espai Barça
+page describes the new third tier, double VIP ring, large terraces and
+48,000 m² cable roof at
+<https://espaibarca.fcbarcelona.com/en/spaces/future-spotify-camp-nou>.
+Construction photographs checked for the three terrace slabs and recessed
+structure include Pere López Brosa's July 2025 view
+<https://commons.wikimedia.org/wiki/File:Obres_del_Camp_Nou_-_20250718_193920.jpg>
+(CC BY-SA 4.0) and a December 2025 view
+<https://commons.wikimedia.org/wiki/File:Photograph_of_construction_work_at_Camp_Nou_in_December_2025.jpg>
+(CC0). No photograph or rendering is included or traced. Because Spain's
+public-place exception names pictures rather than 3D models, the model stays
+simple massing with generic stadium parts: no crest, lettering, seat pattern
+or copied facade detail. Tier and terrace heights are estimates. No roof is
+shown: the cable roof was not yet installed in December 2026, so the model
+matches the stadium as it stood then. The roof can be added once it is in
+place.

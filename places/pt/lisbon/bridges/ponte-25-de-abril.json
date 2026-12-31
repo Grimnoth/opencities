@@ -1,0 +1,57 @@
+{
+  "id": "ponte-25-de-abril",
+  "name": "Ponte 25 de Abril",
+  "by": "andyszy",
+  "type": "suspension",
+  "facts": {
+    "height": {
+      "value": 190.5,
+      "source": "https://structurae.net/en/structures/tagus-river-bridge",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 70,
+  "rails": 58,
+  "lowest": 4,
+  "width": 24,
+  "color": "#b4483c",
+  "legs": 2,
+  "legThickness": 2.6,
+  "towerWidth": 26,
+  "crossbars": [],
+  "braced": [
+    2,
+    4
+  ],
+  "towers": [
+    {
+      "at": [
+        38.68501,
+        -9.17609
+      ],
+      "top": 190.5
+    },
+    {
+      "at": [
+        38.694,
+        -9.17808
+      ],
+      "top": 190.5
+    }
+  ],
+  "ends": [
+    [
+      38.68073,
+      -9.17515
+    ],
+    [
+      38.69828,
+      -9.17902
+    ]
+  ],
+  "shapeSources": [
+    "https://structurae.net/en/structures/tagus-river-bridge",
+    "https://www.openstreetmap.org/relation/18334918"
+  ],
+  "notes": "Structurae gives the towers' height, the spans of 483, 1,013 and 483 m and the road 70 m over the river. OpenStreetMap has the towers, and puts the railway on the lower level. The height of the rails, 12 m below the road, is estimated. The number of crosses in the towers, the distance between the ropes, the thickness of the steel and the red are estimated."
+}

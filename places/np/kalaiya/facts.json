@@ -1,0 +1,27 @@
+{
+  "w233027504": {
+    "name": "Veterninary Hosptal",
+    "use": "veterinary"
+  },
+  "w350538236": {
+    "name": "Temple",
+    "use": "place_of_worship"
+  },
+  "w905805312": {
+    "name": "Kalaiya Sub-Metropolitian City",
+    "use": "government",
+    "website": "https://www.kalaiyamun.gov.np/"
+  },
+  "n3506270628": {
+    "name": "Nepal Bank Limited",
+    "use": "bank"
+  },
+  "n3509540572": {
+    "name": "Janaki Cinema Hall",
+    "use": "theatre"
+  },
+  "n3509544890": {
+    "name": "Gupta Cinema Hall",
+    "use": "theatre"
+  }
+}

@@ -9,6 +9,11 @@ Condensed otherwise. Bengali, Chinese and Japanese
 street lettering uses device fonts. Seoul prefers local Seoul Namsan and other
 Korean plates prefer local Hangil, with Gothic A1 for Hangul when unavailable.
 
+Chicago's platform names use `chicago-platform.js` and its declaration from
+SheetMetalSigns revision `348cbdd392f66e3b60c81f877e6f8f304962a17b` (MIT, see
+[LICENSE](LICENSE)). The drawing uses the same local Helvetica/Arial stack as
+the station entrances. Platform placement and service lists stay in OpenCities.
+
 Oakland, Redwood City and Bandung use the [a884461 layouts](https://github.com/andyszy/sheetmetalsigns/tree/a88446177fbd2036d17bba072ed59fdc7e84c9c9/src)
 with the existing Overpass, Barlow Condensed and DINish faces respectively.
 Bandung's mapped names have no Sundanese line; no translation is inferred.
