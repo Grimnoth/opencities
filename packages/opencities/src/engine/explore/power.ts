@@ -2,11 +2,12 @@ import * as THREE from "three";
 import { wireFragment, wireVertex } from "../rail-shaders.ts";
 import type { Spot, Wire } from "./bird-seats.ts";
 import type { World } from "./collide.ts";
-import { grid } from "./furniture.ts";
+import { grid, inWalkway, type Lanes } from "./furniture.ts";
 import { nearby } from "./nearby.ts";
 import { join, paintOf } from "./posts.ts";
 import type { Roads } from "./roads.ts";
 import { rod } from "./shapes.ts";
+import { sidewalkWidth } from "./sidewalk-width.ts";
 import type { Post } from "./things.ts";
 
 type Material = "wood" | "steel" | "concrete" | "";
@@ -16,6 +17,8 @@ export type PowerFile = {
   spans: Span[];
 };
 const REACH = 440, MOST = 640, SEGMENTS = 24_000;
+const RADIUS = 0.16, CURB = 0.35;
+type Sidewalk = (road: number, side: "left" | "right") => boolean;
 const colors = { wood: "#79583e", concrete: "#aba8a0", steel: "#858b8c", "": "#827b70" };
 const iron = "#747a7c";
 
@@ -42,8 +45,26 @@ function cable(a: Spot, b: Spot, sag: number) {
   });
 }
 
+/** Keep the position along the street, but leave the full walking band behind the pole. */
+function curbside(x: number, z: number, roads: Roads, paths: Lanes | undefined, sidewalk: Sidewalk) {
+  let best = Infinity, foot = { x, z };
+  for (const p of roads.near(x, z, 16)) {
+    const u = x - p.ax, v = z - p.az, along = u * p.dx + v * p.dz;
+    if (along < 0 || along > p.long) continue;
+    const across = u * p.dz - v * p.dx, gap = Math.abs(across) - p.width / 2;
+    if (gap < 0) return null;
+    if (gap >= best || gap > sidewalkWidth(p.width) || !sidewalk(p.road, across > 0 ? "left" : "right")) continue;
+    const shift = (CURB - gap) * Math.sign(across);
+    foot = { x: x + shift * p.dz, z: z - shift * p.dx };
+    best = gap;
+  }
+  if (paths && paths.net.edge(foot.x, foot.z) < RADIUS) return null;
+  if (best < Infinity && inWalkway(foot.x, foot.z, RADIUS, roads, paths)) return null;
+  return foot;
+}
+
 /** Only the visible drawing supplies perches and solid posts. Wires never block flight. */
-export function powerOf(scene: THREE.Scene, roads: Pick<Roads, "edge">, world: Pick<World, "ground" | "fits" | "bridge">, uniforms: Record<string, THREE.IUniform>, file: PowerFile, spot: (at: [number, number]) => readonly [number, number], stand: (posts: Post[]) => void) {
+export function powerOf(scene: THREE.Scene, roads: Roads, world: Pick<World, "ground" | "fits" | "bridge">, uniforms: Record<string, THREE.IUniform>, file: PowerFile, spot: (at: [number, number]) => readonly [number, number], stand: (posts: Post[]) => void, paths?: Lanes, sidewalk: Sidewalk = () => true) {
   const counts = { wood: 0, concrete: 0, steel: 0 };
   const poles = file.poles.map(([, lat, lon, kind, height, material, flags]) => {
     const [x, z] = spot([lat, lon]);
@@ -53,6 +74,16 @@ export function powerOf(scene: THREE.Scene, roads: Pick<Roads, "edge">, world: P
   const total = counts.wood + counts.steel + counts.concrete;
   const usual = total >= 30 ? (Object.keys(counts) as (keyof typeof counts)[]).find((k) => counts[k] > total / 2) : undefined;
   type Pole = typeof poles[number];
+  // Resolve only nearby supports, without moving the points in the spatial index.
+  const feet = new Map<Pole, Pole | null>();
+  const placed = (p: Pole) => {
+    const cached = feet.get(p);
+    if (cached !== undefined) return cached;
+    const at = p.kind === "tower" ? p : curbside(p.x, p.z, roads, paths, sidewalk);
+    const pole = at && roads.edge(at.x, at.z) >= RADIUS ? { ...p, x: at.x, z: at.z } : null;
+    feet.set(p, pole);
+    return pole;
+  };
   const supports = grid<Pole>(), routes = grid<{ x: number; z: number; span: Span }>();
   for (const p of poles) supports.add(p);
   const conductors = ([,,, kind, cables]: Span) => cables || (kind === "telecom" ? 1 : 3);
@@ -76,7 +107,7 @@ export function powerOf(scene: THREE.Scene, roads: Pick<Roads, "edge">, world: P
       mesh.frustumCulled = mesh.visible = false; mesh.renderOrder = 10; mesh.count = 0;
       return mesh;
     };
-    const shaft = batch(join([[new THREE.CylinderGeometry(0.105, 0.16, 1, 8).translate(0, 0.5, 0), "#ffffff"]]));
+    const shaft = batch(join([[new THREE.CylinderGeometry(0.105, RADIUS, 1, 8).translate(0, 0.5, 0), "#ffffff"]]));
     shaft.setColorAt(0, tint);
     const mast = batch(tower());
     const arm = batch(join([[new THREE.BoxGeometry(2.3, 0.13, 0.14).translate(0, -0.23, 0), "#65594c"],
@@ -115,7 +146,7 @@ export function powerOf(scene: THREE.Scene, roads: Pick<Roads, "edge">, world: P
       const top = (p: Pole) => {
         if (tops.has(p)) return tops.get(p)!;
         const y = world.ground(p.x, p.z), high = p.height || (p.kind === "tower" ? 30 : p.major ? 16 : p.kind === "telecom" ? 8 : 10);
-        const okay = roads.edge(p.x, p.z) >= 0 && world.fits(p.x, y, p.z, 0.15, high);
+        const okay = world.fits(p.x, y, p.z, RADIUS, high);
         const h = okay ? y + high : null;
         tops.set(p, h);
         return h;
@@ -123,8 +154,10 @@ export function powerOf(scene: THREE.Scene, roads: Pick<Roads, "edge">, world: P
       const radius = (p: Pole) => p.kind === "tower" ? 4 : 1;
       const level = (p: Pole, h: number, tier: number) => h - (0.35 + tier * 0.85) * radius(p);
       const dist = (p: { x: number; z: number }) => (p.x - x) ** 2 + (p.z - z) ** 2;
-      for (const p of [...supports.near(x, z, REACH)].sort((a, b) => dist(a) - dist(b))) {
+      for (const mapped of [...supports.near(x, z, REACH)].sort((a, b) => dist(a) - dist(b))) {
         yield;
+        const p = placed(mapped);
+        if (!p) continue;
         const h = top(p);
         if (h === null) continue;
         if (page.posts.length >= MOST) { tops.set(p, null); continue; }
@@ -137,13 +170,15 @@ export function powerOf(scene: THREE.Scene, roads: Pick<Roads, "edge">, world: P
         for (let i = 0; i < p.tiers; i++) put(page.arm, p, level(p, h, i), radius(p));
         if (p.flags & 1) put(page.transformer, p, h - 2);
         if (p.flags & 2) put(page.lamp, p, Math.min(y + 8, h - 1));
-        page.posts.push({ x: p.x, z: p.z, r: 0.16, tall, utility: true });
+        page.posts.push({ x: p.x, z: p.z, r: RADIUS, tall, utility: true });
       }
       const spans = new Map<Span, number>();
       for (const p of routes.near(x, z, REACH + 50)) spans.set(p.span, Math.min(spans.get(p.span) ?? Infinity, dist(p)));
       for (const [span] of [...spans].sort((a, b) => a[1] - b[1])) {
         yield;
-        const [, i, j, kind] = span, a = poles[i], b = poles[j], ha = top(a), hb = top(b);
+        const [, i, j, kind] = span, a = placed(poles[i]), b = placed(poles[j]);
+        if (!a || !b) continue;
+        const ha = top(a), hb = top(b);
         if (ha === null || hb === null) continue;
         const length = Math.hypot(b.x - a.x, b.z - a.z), sag = Math.min(length * 0.021, kind === "line" ? 8 : 1.8);
         const count = conductors(span), flip = Math.cos(a.turn - b.turn) < 0 ? -1 : 1;

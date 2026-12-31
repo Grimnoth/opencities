@@ -5,8 +5,13 @@ import test from "node:test";
 import * as THREE from "three";
 import { addPower, checkPower, powerFrom } from "../src/builder/power.mjs";
 import { seatsOf } from "../src/engine/explore/bird-seats.ts";
+import { worldOf } from "../src/engine/explore/collide.ts";
+import { driveOf } from "../src/engine/explore/drive.ts";
 import { powerOf } from "../src/engine/explore/power.ts";
+import { roadsOf } from "../src/engine/explore/roads.ts";
+import { streetsOf } from "../src/engine/explore/streets.ts";
 import { thingsOf } from "../src/engine/explore/things.ts";
+import { footpaths } from "../src/engine/explore/walks.ts";
 
 const LAT = 40, KX = 111320 * Math.cos((LAT * Math.PI) / 180), place = { center: [LAT, -80], reach: 1000 };
 const at = (east, north) => ({ lat: LAT + north / 111320, lon: -80 + east / KX });
@@ -92,7 +97,7 @@ test("addPower writes only successful, non-empty results and removes an old empt
 });
 
 test("perches follow the visible sag, while only the two poles stop people", () => {
-  const scene = new THREE.Scene(), roads = { edge: () => 2 }, ground = () => 0, things = thingsOf(ground, roads);
+  const scene = new THREE.Scene(), roads = roadsOf([]), ground = () => 0, things = thingsOf(ground, roads);
   const file = { poles: [["n1", -20, 0, "pole", 10, "wood", 3], ["n2", 20, 0, "telecom", 8, "", 0]], spans: [["w3", 0, 1, "minor_line", 3]] };
   let blocked = false;
   const lines = powerOf(scene, roads, { ground, bridge: () => -Infinity, fits: (x) => !blocked || Math.abs(x) > 1 }, {}, file, (p) => p, things.power);
@@ -122,4 +127,66 @@ test("perches follow the visible sag, while only the two poles stop people", () 
   assert.equal(things.nearPole(-20, 0), false);
   lines.dispose();
   assert.equal(scene.children.length, 0);
+});
+
+function curbside() {
+  const scene = new THREE.Scene(), roads = roadsOf([[6, -120, 0, 120, 0]]), ground = () => 0;
+  const things = thingsOf(ground, roads), world = worldOf([], ground, []);
+  // The reported San Francisco pole is 3.29 m into a 4 m sidewalk, with a span on either side.
+  const file = { poles: [[-40, 6.58], [0, 6.29], [40, 5.82]].map(([x, z], i) => [`n${i + 1}`, x, z, "pole", 10, "", 0]),
+    spans: [["w1", 0, 1, "minor_line", 1], ["w1", 1, 2, "minor_line", 1]] };
+  const lines = powerOf(scene, roads, world, {}, file, (p) => p, things.power);
+  for (let i = 0; i < 20; i++) lines.follow(0, 0);
+  const pole = things.standing.find((p) => p.x === 0);
+  assert.ok(pole && pole.z > 3 + pole.r && pole.z < 3.5);
+  return { scene, roads, ground, things, world, lines, pole };
+}
+
+test("only the side with a sidewalk moves, and a crossing path stays clear", () => {
+  const scene = new THREE.Scene(), ground = () => 0, streets = [[6, -120, 0, 120, 0]], roads = roadsOf(streets);
+  const paving = streetsOf(scene, streets, [], ground, { uniforms: {}, defines: {} });
+  paving.sidewalks(() => ({ left: true, right: false }));
+  const paths = { net: roadsOf([[2, 40, 0, 40, 20]]), walks: 1 };
+  const file = { poles: [[0, -5], [0, 5], [20, -5]].map(([x, z], i) => [`n${i + 1}`, x, z, "pole", 10, "", 0]), spans: [] };
+  const things = thingsOf(ground, roads);
+  const lines = powerOf(scene, roads, worldOf([], ground, []), {}, file, (p) => p, things.power, paths,
+    (i, side) => paving.hasSidewalk(streets[i], side));
+  for (let i = 0; i < 20; i++) lines.follow(0, 0);
+  assert.equal(things.standing.length, 2);
+  assert.ok(things.standing.some((p) => p.x === 0 && p.z < -3 - p.r && p.z > -3.5));
+  assert.ok(things.standing.some((p) => p.x === 0 && p.z === 5));
+  lines.dispose();
+  paving.dispose();
+});
+
+test("both spans meet the curbside shaft and walkers can pass behind it but not through it", () => {
+  const { scene, roads, ground, things, lines, pole } = curbside();
+  const shaft = scene.children.find((m) => m.visible && m.instanceColor), matrix = new THREE.Matrix4();
+  shaft.getMatrixAt(0, matrix);
+  assert.ok(Math.abs(matrix.elements[14] - pole.z) < 1e-5);
+  const wire = scene.children.find((m) => m.visible && m.isLineSegments).geometry;
+  const points = wire.attributes.position;
+  let joined = 0;
+  for (let i = 0; i < wire.drawRange.count; i++) if (points.getX(i) === 0 && Math.abs(points.getZ(i) - pole.z) < 1e-5) joined++;
+  assert.equal(joined, 2);
+  const clear = (x, z, r) => !things.push({ x, y: 0, z }, r, 1.8);
+  assert.ok(clear(0, 6.29, 0.35));
+  const walk = footpaths(roads, undefined, ground, clear)(0, 5);
+  assert.ok(walk.some((p) => p.z === 5 && p.x <= 0 && p.x + p.long >= 0 && p.wide === 1));
+  const person = { x: 0, y: 0, z: 5 };
+  for (let i = 0; i < 40; i++) { person.z -= 0.1; things.push(person, 0.35, 1.8); }
+  assert.ok(person.z >= pole.z + pole.r + 0.35 - 1e-6 && person.z < 4);
+  lines.dispose();
+});
+
+test("a boosted car stops at the relocated pole, not at its mapped position", () => {
+  const { world, things, lines, pole } = curbside();
+  const car = driveOf({ ...world, push: things.push }), at = { x: 0, y: 0, z: -10 };
+  car.set(105, 0);
+  for (let i = 0; i < 6; i++) {
+    car.step(at, 0, 1 / 20, { gas: 1, steer: 0, boost: true, air: false });
+    assert.ok(at.z + car.ends[0] + car.radius <= pole.z - pole.r + 0.002);
+  }
+  assert.ok(at.z > -2);
+  lines.dispose();
 });

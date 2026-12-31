@@ -392,11 +392,14 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   let mail: ReturnType<typeof postboxesOf> | null = null;
   void postboxes?.then((f) => { if (f && !closed()) mail = postboxesOf(stage, net, walls, surface, id, f, spot, things.box); });
   let lines: ReturnType<typeof powerOf> | undefined;
-  if (power) void Promise.all([import("./power.ts"), power()]).then(([{ powerOf }, file]) => {
-    if (!closed()) lines = powerOf(stage, net, walls, surface, file, spot, (list) => {
+  if (power) void Promise.all([import("./power.ts"), power(), paths, sides]).then(([{ powerOf }, file, lanes]) => {
+    if (closed()) return;
+    // Side-specific tags refer to the original roads, not the joined traffic routes.
+    const streetsHere = sidewalk || walks?.length ? roads : streetsNow;
+    lines = powerOf(stage, streetsHere === streetsNow ? net : roadsOf(roads), walls, surface, file, spot, (list) => {
       things.power(list);
       posts.avoidPoles(things.nearPole);
-    });
+    }, lanes, (i, side) => streets.hasSidewalk(streetsHere[i], side));
   }).catch((e) => { if (!closed()) console.warn("Overhead lines:", e); });
   let garden: ReturnType<typeof gardenOf> | null = null;
   // The slopes beside tiled stairs are planted, so the stairs come first.

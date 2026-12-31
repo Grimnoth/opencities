@@ -443,6 +443,7 @@ People who roam see the real postboxes of a city, in their country's own shape a
 People who roam see power and telephone poles, towers and the wires between them. Birds can perch on the lower lines. To correct a line, fix it on OpenStreetMap, then run `npm run power -- places/ca/calgary`. For a big place, add `--extract .cache/Calgary.osm.pbf`.
 
 - **Where they stand:** `power=pole`, `power=tower` and `telecom=pole` mark supports. Draw `power=minor_line` or `power=line` through the supports it connects. Two nearby poles alone never make a wire.
+- **On a sidewalk,** the viewer moves a pole and its wires toward the curb to leave room for walkers. It leaves out a pole that would block the road or a mapped path.
 - **What is estimated:** the height, material and number of cables when the map leaves them out, the fittings and how far the wires sag. A transformer or street lamp appears on a pole only when tagged there.
 - **A place with none has no file.** A successful empty result removes the old file. A failed lookup stops the command and leaves the old file alone.
 
