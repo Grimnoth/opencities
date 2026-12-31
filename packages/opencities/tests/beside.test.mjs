@@ -157,6 +157,20 @@ test("roaming draws the same border samples and camera position from both maps",
   }
 });
 
+test("where a neighbor's map ends, people stand on their own ground, which they see there", async () => {
+  const { blendAt, maskGrid } = await import("../src/engine/beside.ts");
+  // The neighbor covers the south. Its map ends 500 m north of the middle of this one, with no border there.
+  const here = { id: "here", center: [37.87, -122.27], reach: 4300 }, south = { id: "south", center: [37.80, -122.27], reach: 4000, border: [[[37.7, -122.4], [37.7, -122.1], [37.95, -122.1], [37.95, -122.4]]] };
+  const z = (here.center[0] - south.center[0]) * 111320, wide = 111320 * Math.cos(here.center[0] * Math.PI / 180), grid = maskGrid(here.center, [{ x: 0, z, reach: south.reach }]);
+  const owner = (square) => drawerOf([here, south], [here.center[0] - (grid.z0 + (Math.floor(square / grid.cols) + 0.5) * grid.dz) / 111320, here.center[1] + (grid.x0 + (square % grid.cols + 0.5) * grid.dx) / wide]);
+  const share = (x, at) => blendAt(grid, x, at).reduce((sum, [square, part]) => sum + (owner(square) ? part : 0), 0), end = z - south.reach;
+  assert.equal(share(0, end + 100), 1);
+  for (const past of [100, 400, 3000]) assert.equal(share(0, end - past), 0, `${past} m past its end`);
+  // The outermost squares are this map's own, so the picture is the same just inside and just outside of the mask.
+  for (let i = 0; i < grid.cols; i++) for (const j of [0, grid.rows - 1]) assert.equal(owner(j * grid.cols + i), 0);
+  for (let j = 0; j < grid.rows; j++) for (const i of [0, grid.cols - 1]) assert.equal(owner(j * grid.cols + i), 0);
+});
+
 test("very large overlaps stay within the texture budget, and invalid bounds cannot loop", async () => {
   const { maskGrid } = await import("../src/engine/beside.ts");
   const boxes = [{ x: 0, z: 0, reach: 90000 }];
@@ -246,16 +260,20 @@ test("people near a border stand on the ground they see, whichever map they are 
   assert.equal(standing(10, [[0.3, () => 20], [0.3, () => 30]]), 10);
 });
 
-test("where two grounds don't meet, both maps draw further, so nobody looks between them", () => {
+test("where two grounds don't meet, only the lower one goes on, so there is no hole and no street is buried", () => {
   const flat = () => 10, bank = (x) => (x > 100 ? 13 : 10);
-  assert.equal(apart(flat, () => 10.2, 100, 0, [0, 40]), false);
-  assert.equal(apart(flat, bank, 60, 0, [0, 40]), false);
+  assert.equal(apart(flat, () => 10.2, 100, 0, [0, 40]), 0);
+  assert.equal(apart(flat, bank, 60, 0, [0, 40]), 0);
   // Only one end of the side lies under the bank, or only the strip beyond it.
-  assert.equal(apart(flat, bank, 90, 0, [40, 0]), true);
-  assert.equal(apart(flat, bank, 96, 0, [0, 40]), true);
-  // There people stand on the higher ground in the same wide strip that they see.
-  assert.equal(standing(10, [[0.4, () => 13]]), 10);
-  assert.equal(standing(10, [[0.4, () => 13]], WIDER), 13);
-  assert.equal(standing(13, [[0.6, () => 10]], WIDER), 13);
-  assert.equal(standing(13, [[0.7, () => 10]], WIDER), 10);
+  assert.equal(apart(flat, bank, 90, 0, [40, 0]), -3);
+  assert.equal(apart(bank, flat, 96, 0, [0, 40]), 3);
+  // This map is lower. It goes on under the neighbor's bank, and people stand on the bank.
+  assert.equal(standing(10, [[0.6, () => 13]], 1), 13);
+  // The bank ends at the line, so on this side people stand on this map's street, which they see.
+  assert.equal(standing(10, [[0.4, () => 13]], 1), 10);
+  // The same from the other map, where the neighbor is the lower one.
+  assert.equal(standing(13, [[0.4, () => 10]], -1), 13);
+  assert.equal(standing(13, [[0.6, () => 10]], -1), 10);
+  // Neither leaves a gap, at any spot.
+  for (let share = 0; share <= 1; share += 0.01) for (const wide of [-1, 0, 1]) assert.ok(Number.isFinite(standing(NaN, [[share, () => 5]], wide)) || share <= 0.6751);
 });

@@ -7,7 +7,7 @@ import { UndoIt } from "@/components/submit";
 import { T, useText } from "@/components/text";
 import { REPO } from "@/lib/brand";
 import { addressIn, type Key, type Language, localeOf } from "@/lib/language";
-import type { Queue, QueuePull } from "@/lib/queue";
+import { isGone, type Queue, type QueuePull } from "@/lib/queue";
 import { CLASH, GROUP, type Lane, LANES, minutes, missed, type Part, PARTS, type Place, placeOf, type Train, type Trains, usually } from "@/lib/trains";
 
 // The page /dev/merge-queue: the train that runs now in each lane, what comes next, what is stuck and why, and the trains before. A phone shows one lane at a time, behind tabs.
@@ -121,7 +121,7 @@ export function MergeQueue({ q, first }: { q: Queue; first: Trains | null }) {
   const at = [live?.at ?? q.at, trains?.at ?? q.at].sort()[0], clock = useClock(at);
   // The page opens with the last trains that the server knows. Until GitHub's new answer comes, their times stand still, so that one from an hour ago doesn't look like it has been checking since.
   const now = trains && Date.parse(clock) - Date.parse(trains.at) > 120_000 ? trains.at : clock;
-  const all = useMemo(() => q.pulls.filter((p) => !live?.pulls[p.number]?.landing && !live?.pulls[p.number]?.closed).flatMap((p) => { const i = { ...p, ...live?.pulls[p.number] }, place = placeOf(i, trains); return place ? [{ ...i, place }] : []; }), [q, live, trains]);
+  const all = useMemo(() => q.pulls.filter((p) => !isGone(live, p.number, q.at)).flatMap((p) => { const i = { ...p, ...live?.pulls[p.number] }, place = placeOf(i, trains); return place ? [{ ...i, place }] : []; }), [q, live, trains]);
   const names: Names = (n) => { const known = trains?.pulls[n], own = q.pulls.find((p) => p.number === n); return known ? { ...known, kind: own?.kind } : own; }, run = (l: Lane | null) => trains?.now.find((x) => x.lane === l), both = run(null), split = !!trains?.lanes;
   // Those that the last train had no room for go first, in the order it gave them, and then the oldest.
   const some = (l: Lane) => all.filter((i) => i.place.lane === l && i.place.part !== "rides").sort((a, b) => +!a.place.word?.later - +!b.place.word?.later || a.number - b.number), counts = (l: Lane) => some(l).length + (run(l)?.cars.length ?? 0);
@@ -149,7 +149,7 @@ export function MergeQueue({ q, first }: { q: Queue; first: Trains | null }) {
   const keys = (e: KeyboardEvent) => { if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return; e.preventDefault(); const to: Lane = lane === "fast" ? "slow" : "fast"; pick(to); document.getElementById(`tab-${to}`)?.focus(); };
   return (
     <div className="grid grid-cols-1 gap-6">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[15px] text-muted"><Main q={q} /><Fresh at={at} since={clock} on={!!live && !down && !!trains && !late} /></div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 text-[15px] text-muted"><Main q={q} /><Fresh at={at} since={clock} list={q.at} on={!!live && !down && !!trains && !late} /></div>
       {!trains && <p className="rounded-xl border border-line bg-surface p-5 text-base">{t("dev.down")}</p>}
       {trains && (both || !split) && <Current x={both} trains={trains} lane={null} now={now} names={names} />}
       <div>

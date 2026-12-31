@@ -14,7 +14,7 @@ import { aged, doesOf, goOf, isSent, saidOf, withoutGo, type Answer, type No } f
 import { answers, barred, cardKeyOf, clashes, backOf, copied, frontOf, glanceOf, keptOf, optionsOf, PLAIN, pointsOf, refreshed, restore, SECTIONS, shaOf, withPoint, type Choice, type Item, type Review } from "@/lib/decisions";
 import { addressIn, type Key } from "@/lib/language";
 import { GITHUB } from "@/lib/logos";
-import { type Merged, type Tab, TABS } from "@/lib/queue";
+import { isGone, type Merged, type Tab, TABS } from "@/lib/queue";
 import { FIXED, kindsBy, mayChoose, offers, offersRule, rulesTab, standsNow, type Changed, type Choice as RuleChoice, type RuleItem, type RulesNow } from "@/lib/rules";
 import { againTab, placeOf, type Trains } from "@/lib/trains";
 
@@ -278,7 +278,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
     return () => removeEventListener("beforeunload", warn);
   }, [sending, undoing]);
 
-  const all = useMemo(() => b.items.filter((i) => !live?.pulls[i.number]?.landing && !live?.pulls[i.number]?.closed).map((i) => againTab(rulesTab(refreshed(i, live?.pulls[i.number]), rulesNow, Date.parse(live?.at ?? b.queue.at)), trains, b.queue.at)), [b.items, b.queue.at, live, rulesNow, trains]);
+  const all = useMemo(() => b.items.filter((i) => !isGone(live, i.number, b.queue.at)).map((i) => againTab(rulesTab(refreshed(i, live?.pulls[i.number]), rulesNow, Date.parse(live?.at ?? b.queue.at)), trains, b.queue.at)), [b.items, b.queue.at, live, rulesNow, trains]);
   // One that is being sent, or was a moment ago, is in the merge queue and not a question again.
   const items = useMemo(() => all.filter((i) => {
     const s = sent.find((x) => x.said.number === i.number), a = s?.answer;
@@ -472,7 +472,7 @@ export function ReviewQueue({ b, first }: { b: Review; first: Trains | null }) {
           </div>
         )}
       <div className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-[15px] text-muted">
-        <Fresh at={at} since={since} on={!!live && !down} />
+        <Fresh at={at} since={since} list={b.queue.at} on={!!live && !down} />
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
           <label className="flex flex-wrap items-center gap-2">
             <T k="dev.decisions.who" />

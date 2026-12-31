@@ -1,0 +1,50 @@
+{
+  "id": "w338224349",
+  "name": "Whitney Peak Hotel",
+  "by": "tbrecheisen",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/338224349",
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://commons.wikimedia.org/wiki/File:Reno_Arch_1_2024-03-26.jpg"
+  ],
+  "notes": "Outline from OpenStreetMap and height from the public laser scan. The pale gray is estimated from the photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          39.527983,
+          -119.814594
+        ],
+        [
+          39.528056,
+          -119.814198
+        ],
+        [
+          39.528073,
+          -119.814113
+        ],
+        [
+          39.528127,
+          -119.813821
+        ],
+        [
+          39.528103,
+          -119.813814
+        ],
+        [
+          39.527864,
+          -119.813738
+        ],
+        [
+          39.52772,
+          -119.814512
+        ]
+      ],
+      "top": 55,
+      "wall": "#cbc9c3",
+      "windows": "separate",
+      "roofColor": "#a9a8a4"
+    }
+  ]
+}

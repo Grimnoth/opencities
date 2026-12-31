@@ -28,6 +28,8 @@ const STRAIGHT = Math.cos((40 * Math.PI) / 180);
 
 /** Around what stands at a height of its own, the ground keeps its height for STILL meters, and moves toward that of the map beside it over the next EASE meters. */
 const STILL = 10, EASE = 25;
+/** This far beside a railway, in meters, that ground stays under the rails. */
+const BANK = 8;
 
 const push = (map, k, v) => { const l = map.get(k); if (l) l.push(v); else map.set(k, [v]); };
 /** Whether a point is within `far` of any of these boxes: [west, south, east, north]. */
@@ -305,15 +307,17 @@ function smoothRoads(scene, groundOf, { rails, lines = [], seam } = {}) {
   decks.forEach(([w, ...d], n) => { if (w < 2 || scene.deckPaths?.[n]) for (let i = 0; i + 5 < d.length; i += 3) cables.add(d[i] / 2, d[i + 1] / 2, d[i + 3] / 2, d[i + 4] / 2); });
   for (const [, , ax, ay, , bx, by] of scene.beams ?? []) cables.add(ax / 2, ay / 2, bx / 2, by / 2);
   for (const l of lines) for (let i = 0; i + 1 < l.length; i++) set.add(...l[i], ...l[i + 1]);
-  for (const [, ...t] of rails?.tracks ?? []) { let [x, y] = t; for (let i = 3; i + 2 < t.length; i += 3) { const [u, v] = [x + t[i], y + t[i + 1]]; tracks.add(x / 10, y / 10, u / 10, v / 10); [x, y] = [u, v]; } }
+  for (const [, ...t] of rails?.tracks ?? []) { let [x, y, z] = t; for (let i = 3; i + 2 < t.length; i += 3) { const [u, v, up] = [x + t[i], y + t[i + 1], z + t[i + 2]]; tracks.add(x / 10, y / 10, u / 10, v / 10, [z / 10, up / 10]); [x, y, z] = [u, v, up]; } }
   for (const f of [...(scene.water ?? []), ...(scene.islands ?? []), ...(scene.land ?? [])]) pairs(shores, [...f, f[0], f[1]]);
   const close = (lines, x, y, far) => { for (const s of lines.at(x, y, far)) if (toLine(x, y, s.ax, s.ay, s.bx, s.by)[0] < far) return true; return false; };
   const held = (x, y) => near(firm, x, y, 12) || close(cables, x, y, 30) || close(set, x, y, 12);
   const hills = scene.hills && gradeGround(scene.hills, scene.roads, decks, (x, y) => near(firm, x, y, cell + 12) || close(tracks, x, y, cell * 1.5) || close(shores, x, y, cell) || close(cables, x, y, cell) || close(set, x, y, cell * 1.5) || seam?.near(x, y, cell * 1.5));
   if (hills) scene.hills = hills;
   // Beside the line where another map takes over, both have the same ground. What has a height of its own keeps the ground under it.
-  const free = (x, y) => { if (near(firm, x, y, STILL)) return 0; let far = STILL + EASE; for (const l of [tracks, cables, set]) for (const s of l.at(x, y, far)) far = Math.min(far, toLine(x, y, s.ax, s.ay, s.bx, s.by)[0]); return Math.max(0, (far - STILL) / EASE); };
-  const met = seam && scene.hills && seam.meet(scene.hills, free);
+  const free = (x, y) => { if (near(firm, x, y, STILL)) return 0; let far = STILL + EASE; for (const l of [cables, set]) for (const s of l.at(x, y, far)) far = Math.min(far, toLine(x, y, s.ax, s.ay, s.bx, s.by)[0]); return Math.max(0, (far - STILL) / EASE); };
+  // The viewer lays the bank under a track down to whatever ground is there, so beside one the ground may sink, but not rise over the rails.
+  const roof = (x, y) => { let top = Infinity; for (const { ax, ay, bx, by, what: [low, high] } of tracks.at(x, y, BANK * 2)) { const [far, t] = toLine(x, y, ax, ay, bx, by); if (far < BANK * 2) top = Math.min(top, low + (high - low) * t - 0.5 + Math.max(0, far - BANK) / 1.5); } return top; };
+  const met = seam && scene.hills && seam.meet(scene.hills, free, roof);
   if (met) scene.hills = met;
   if (!decks.length) return Boolean(hills || met);
   const now = groundOf(scene.hills), at = (g) => (x, y) => g(x, -y), smooth = smoothDecks(decks, scene.roads, at(now), at(before), held);

@@ -83,7 +83,9 @@ export function neighborX(x: number, offset: number, here: number, there: number
 }
 
 /** Sample the border on lines of longitude and latitude shared by both views,
- * about 40 meters apart. Keep the old texture budget on very large maps. */
+ * about 40 meters apart. Keep the old texture budget on very large maps. One
+ * more square on every side belongs to the open map, so where a neighbor's map
+ * ends is a line like any other, and people beside it stand on what they see. */
 export function maskGrid([lat, lon]: [number, number], boxes: { x: number; z: number; reach: number }[]) {
   const wide = 111320 * Math.cos(lat * Math.PI / 180);
   const left = Math.min(...boxes.map((b) => b.x - b.reach)), right = Math.max(...boxes.map((b) => b.x + b.reach));
@@ -91,9 +93,9 @@ export function maskGrid([lat, lon]: [number, number], boxes: { x: number; z: nu
   if (!(left < right && top < bottom)) throw new Error("Invalid neighbor bounds");
   for (let cells = 2500; cells >= 1; cells /= 2) {
     const dx = wide / cells, dz = 111320 / cells;
-    const x0 = (Math.floor((lon + left / wide) * cells) - lon * cells) * dx;
-    const z0 = (Math.floor((top / 111320 - lat) * cells) + lat * cells) * dz;
-    const cols = Math.ceil((right - x0) / dx), rows = Math.ceil((bottom - z0) / dz);
+    const x0 = (Math.floor((lon + left / wide) * cells) - 1 - lon * cells) * dx;
+    const z0 = (Math.floor((top / 111320 - lat) * cells) - 1 + lat * cells) * dz;
+    const cols = Math.ceil((right - x0) / dx) + 1, rows = Math.ceil((bottom - z0) / dz) + 1;
     if (cols * rows <= 512 * 512 && Math.max(cols, rows) <= 1024) return { x0, z0, dx, dz, cols, rows };
   }
   throw new Error("Invalid neighbor bounds");
@@ -237,4 +239,11 @@ export function createAreaWindow<T>({ areas, first = null, load, release, change
       run();
     },
   };
+}
+
+/** The four squares of the mask around a spot and how much each counts, as the graphics chip blends them. */
+export function blendAt({ x0, z0, dx, dz, cols, rows }: ReturnType<typeof maskGrid>, x: number, z: number): [square: number, part: number][] {
+  const u = (x - x0) / dx - 0.5, v = (z - z0) / dz - 0.5, i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j;
+  const at = (c: number, r: number) => Math.max(0, Math.min(rows - 1, r)) * cols + Math.max(0, Math.min(cols - 1, c));
+  return [[at(i, j), (1 - a) * (1 - b)], [at(i + 1, j), a * (1 - b)], [at(i, j + 1), (1 - a) * b], [at(i + 1, j + 1), a * b]];
 }
