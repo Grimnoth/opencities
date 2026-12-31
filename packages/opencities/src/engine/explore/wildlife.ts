@@ -454,14 +454,17 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     shadows.done();
   };
   let idle = false;
+  const clear = () => { if (idle) return; idle = true; for (const l of flocks) { l.on = false; l.birds = []; } for (const q of squirrels) q.on = false; draw(); };
   return {
+    /** Takes every animal away until the next `follow`. */
+    clear,
     /** The animals now, for tests and pictures. */
     get flocks() { return flocks; }, get squirrels() { return squirrels; },
     /** `at` is who roams, and `others` is anybody or anything else that birds keep away from. */
     follow(dt: number, at: Spot, speed: number, camera: THREE.Camera, others: readonly Scare[] = []) {
       if (!read) { read = seats.read(0.6); return; }
       me = { x: at.x, y: at.y, z: at.z }; scares = [{ ...me, speed }, ...others]; built = false;
-      if (at.y - world.ground(at.x, at.z) > ALOFT || speed > 60) { if (!idle) { idle = true; for (const l of flocks) { l.on = false; l.birds = []; } for (const q of squirrels) q.on = false; draw(); } return; }
+      if (at.y - world.ground(at.x, at.z) > ALOFT || speed > 60) return clear();
       idle = false; tick++;
       const step = Math.min(dt, 0.1), night = uniforms.uNight.value > 0.6;
       time += step; seen += step;

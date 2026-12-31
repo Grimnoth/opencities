@@ -1,0 +1,63 @@
+{
+ "id": "r2597642",
+ "name": "Estadio 12 de Octubre",
+ "by": "gonzalolebron",
+ "shapeSources": [
+  "https://www.openstreetmap.org/relation/2597642"
+ ],
+ "notes": "Plain stands, drawn the same way for every football ground in La Plata. Their height is estimated from how deep a stand is. The steps are estimated too.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -34.862566,
+     -57.917425
+    ],
+    [
+     -34.862518,
+     -57.917456
+    ],
+    [
+     -34.862291,
+     -57.917166
+    ]
+   ],
+   "top": 2.6,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -34.862315,
+     -57.917104
+    ],
+    [
+     -34.862291,
+     -57.917166
+    ],
+    [
+     -34.862518,
+     -57.917456
+    ],
+    [
+     -34.862566,
+     -57.917425
+    ],
+    [
+     -34.862491,
+     -57.917513
+    ],
+    [
+     -34.862239,
+     -57.917192
+    ]
+   ],
+   "top": 5.2,
+   "wall": "#c9c7c0",
+   "roofColor": "#b3b1aa",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 // Which trees grow wild on a mountain. A map says where woods are and hardly ever which trees they are, so `woods` in place.json names them, from a source.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { unpack } from "../engine/garden-kinds.mjs";
 import { shapeIn, SHAPES, tallOf, USUAL, withShape } from "../engine/tree-shapes.mjs";
 import { inside, project } from "./geo.mjs";
 import { plantOf, shapeOf } from "./plants.mjs";
@@ -104,6 +105,22 @@ async function greenAt(file, half) {
   return (x, y) => { const i = Math.floor(((x / 2 + half) / (2 * half)) * n), j = Math.floor(((half - y / 2) / (2 * half)) * n); if (i < 0 || j < 0 || i >= n || j >= n) return null; const k = (j * n + i) * 3, [r, g, b] = [data[k], data[k + 1], data[k + 2]]; return { green: g / Math.max(1, r, b), light: (r + g + b) / 3 }; };
 }
 
+/** Whether a spot, in half meters, is on outdoor stairs or within a meter of them. Without `stairs.json` none is. */
+export function onStairs(file, to) {
+  const cells = new Map(), cell = 40;
+  for (const [, , line, wide = 2.2] of file?.flights ?? []) {
+    const l = unpack(line).map(([lat, lon]) => to({ lat, lon })), far = Math.max(...[wide].flat()) + 2;
+    for (let i = 1; i < l.length; i++) {
+      const [a, b] = [l[i - 1], l[i]], low = [0, 1].map((k) => Math.floor((Math.min(a[k], b[k]) - far) / cell)), high = [0, 1].map((k) => Math.floor((Math.max(a[k], b[k]) + far) / cell));
+      for (let x = low[0]; x <= high[0]; x++) for (let y = low[1]; y <= high[1]; y++) cells.set(`${x},${y}`, [...(cells.get(`${x},${y}`) ?? []), [a, b, far]]);
+    }
+  }
+  return (x, y) => (cells.get(`${Math.floor(x / cell)},${Math.floor(y / cell)}`) ?? []).some(([[ax, ay], [bx, by], far]) => {
+    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1)));
+    return Math.hypot(x - ax - dx * t, y - ay - dy * t) < far;
+  });
+}
+
 /** Gives the woods of a place their own plants: those that `woods` in its place.json names, or else those of its region in regional-trees.json. Trees that already have a shape, from a survey, a list or the map, stay as they are.
  * `npm run new` does this, after the trees that a place is known for. With `needed` false, a place without either is left alone. */
 export async function plantWoods(folder, say = () => {}, { needed = true } = {}) {
@@ -116,6 +133,10 @@ export async function plantWoods(folder, say = () => {}, { needed = true } = {})
   const p = project(place.center), lie = scene.hills ? lieOf(scene.hills) : () => ({ high: 0, slope: 0, ridge: 0 }), counts = {};
   let rows = Array.from({ length: bytes.length / 6 }, (_, i) => [0, 2, 4].map((k) => bytes.readInt16LE(i * 6 + k)));
   const far = existsSync(join(folder, "beyond.webp")) && scene.beyond ? await greenAt(join(folder, "beyond.webp"), scene.beyond.half) : null;
+  // Bushes keep off the stairs. A real tree may lean over them.
+  const steps = onStairs(existsSync(join(folder, "stairs.json")) ? read("stairs.json") : null, p.exact), all = rows.length;
+  rows = rows.filter(([x, y, n]) => tallOf(n) >= 30 || !steps(x, y));
+  if (all > rows.length) say(`Took ${all - rows.length} bushes off the stairs.`);
   for (const { mix, ridges, area, above = 0, slope = 0, scrub, bare } of woods) {
     const ring = area?.map(([lat, lon]) => p.exact({ lat, lon })), here = (x, y) => (!ring || inside([x, y], ring)), before = rows.length;
     // Bare rock in the satellite's picture has no trees, or almost none.
@@ -129,7 +150,7 @@ export async function plantWoods(folder, say = () => {}, { needed = true } = {})
       // On a square grid with every plant moved a little, wherever the photo shows dark leaves. Lawns are brighter.
       for (let y = Math.min(...ys); y < Math.max(...ys); y += step) for (let x = Math.min(...xs); x < Math.max(...xs); x += step) {
         const a = Math.round(x + (lot(x, y, 1) - 0.5) * step * 0.9), b = Math.round(y + (lot(x, y, 2) - 0.5) * step * 0.9), seen = photo(a, b);
-        if (!here(a, b) || lie(a, b).high < above || lie(a, b).slope < slope || !seen || seen.green < (scrub.green ?? 1.01) || seen.light > (scrub.light ?? 105) || patchy(a, b, 90, 9) > (scrub.share ?? 1) || !dry(a, b) || house.has(`${Math.floor(a / cell)},${Math.floor(b / cell)}`) || taken.has(`${Math.round(a / 2 / scrub.apart)},${Math.round(b / 2 / scrub.apart)}`)) continue;
+        if (!here(a, b) || lie(a, b).high < above || lie(a, b).slope < slope || !seen || seen.green < (scrub.green ?? 1.01) || seen.light > (scrub.light ?? 105) || patchy(a, b, 90, 9) > (scrub.share ?? 1) || !dry(a, b) || steps(a, b) || house.has(`${Math.floor(a / cell)},${Math.floor(b / cell)}`) || taken.has(`${Math.round(a / 2 / scrub.apart)},${Math.round(b / 2 / scrub.apart)}`)) continue;
         rows.push([a, b, withShape(Math.round((scrub.tall[0] + (scrub.tall[1] - scrub.tall[0]) * lot(a, b, 3) ** 1.6) * 10), USUAL)]);
       }
       say(`Planted ${rows.length - before} plants of scrub where the photo shows leaves.`);

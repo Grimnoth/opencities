@@ -136,6 +136,11 @@ test("a bird keeps its far shape until its near one is ready", async () => {
   await wait(); run(1 / 30);
   assert.ok(near, "no near shape was made"); assert.equal(waiting(), 0, "birds are drawn with a shape that nobody sees yet");
 });
+test("the animals leave at once when someone turns them off, and come back", () => {
+  const { run, life } = here({ birds: [["pigeon", 5]] }), out = () => life.flocks.filter((l) => l.on).length;
+  run(3); assert.ok(out()); life.clear(); assert.equal(out(), 0); assert.ok(life.squirrels.every((q) => !q.on));
+  run(3); assert.ok(out());
+});
 test("it stays light: under a millisecond a frame", () => {
   const { run, life } = here({ birds: [["pigeon", 5], ["starling", 4], ["great-tit", 4], ["swift", 4]] }); run(10);
   const t = performance.now(); run(20); const each = (performance.now() - t) / 600; life.dispose();
