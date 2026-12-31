@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { speciesAdvice } from "../src/check.mjs";
-import { checkRegions, checkWoods, plantWoods, regionOf, REGIONS, unnamedIn, woodsOf } from "../src/builder/woods.mjs";
+import { checkRegions, checkWoods, pick, plantWoods, regionOf, REGIONS, unnamedIn, woodsOf } from "../src/builder/woods.mjs";
 import { CONE, PALM, shapeIn, USUAL, withShape } from "../src/engine/tree-shapes.mjs";
 
 const seen = { source: "https://example.org/trees", checked: "2026-12-31" };
@@ -76,4 +76,11 @@ test("the check says so when nearly all of a place's trees have no species, and 
   assert.match(speciesAdvice({ country: "Nowhere", kind: "city", center: [0, 0] }, treesOf(Array(1000).fill(USUAL)), "places/xx/y"), /regional-trees\.json/);
   assert.equal(speciesAdvice(thai, treesOf([...Array(900).fill(USUAL), ...Array(100).fill(CONE)]), "places/th/lamphun"), null);
   assert.equal(speciesAdvice(thai, treesOf(Array(100).fill(USUAL)), "places/th/lamphun"), null);
+});
+
+test("each plant gets the share that its mix gives it, the common ones and the rare", () => {
+  const mix = { a: 0.4, b: 0.3, c: 0.2, d: 0.08, e: 0.02 }, counts = { a: 0, b: 0, c: 0, d: 0, e: 0 };
+  for (let x = -10000; x < 10000; x += 67) for (let y = -10000; y < 10000; y += 71) counts[pick(mix, x, y)]++;
+  const all = Object.values(counts).reduce((s, n) => s + n, 0);
+  for (const [name, share] of Object.entries(mix)) assert.ok(Math.abs(counts[name] / all - share) < 0.15 * share + 0.005, `${name}: ${(counts[name] / all).toFixed(3)} instead of ${share}`);
 });

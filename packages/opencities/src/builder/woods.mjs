@@ -33,12 +33,18 @@ export function lieOf({ half, across, low = 0, steps }) {
   return (hx, hy) => { const x = hx / 2, y = hy / 2, d = 15, w = 90, high = at(x, y); return { high, slope: Math.hypot(at(x + d, y) - at(x - d, y), at(x, y + d) - at(x, y - d)) / (2 * d), ridge: high - (at(x + w, y) + at(x - w, y) + at(x, y + w) + at(x, y - w)) / 4 }; };
 }
 
+/** Half chance and half patch, for a spot and the plant's place in its mix. */
+const mixed = (x, y, i) => 0.55 * lot(x, y, i) + 0.45 * Math.min(1, Math.max(0, (patchy(x, y, 260, i) - 0.5) * 1.6 + 0.5));
+/** How often that number is lower than a given one. It is seldom near 0 or 1, so without this a common plant would get twice its share and a rare one almost nothing. */
+const SPREAD = Float64Array.from({ length: 20000 }, (_, i) => mixed(i * 131, i * 977, 0)).sort();
+const rank = (v) => { let a = 0, b = SPREAD.length; while (a < b) { const m = (a + b) >> 1; if (SPREAD[m] < v) a = m + 1; else b = m; } return (a + 0.5) / (SPREAD.length + 1); };
+
 /** Picks a plant for a spot, so each gets its share over the whole mountain, in patches. The one that `ridges` names is likelier on a ridge than in a hollow. */
 export function pick(mix, x, y, ridge = 0, ridges) {
   const all = Object.entries(mix).map(([name, share]) => [name, share * (name === ridges ? Math.min(3, Math.max(0.3, 1 + ridge / 9)) : 1)]), sum = all.reduce((s, [, n]) => s + n, 0);
   let best = null, most = -Infinity;
   // The largest of these numbers falls on each name as often as its share says.
-  all.forEach(([name, n], i) => { const l = 0.55 * lot(x, y, i) + 0.45 * Math.min(1, Math.max(0, (patchy(x, y, 260, i) - 0.5) * 1.6 + 0.5)), k = Math.log(Math.max(1e-6, l)) / (n / sum); if (k > most) [best, most] = [name, k]; });
+  all.forEach(([name, n], i) => { const k = Math.log(rank(mixed(x, y, i))) / (n / sum); if (k > most) [best, most] = [name, k]; });
   return best;
 }
 
