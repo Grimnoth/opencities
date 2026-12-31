@@ -116,6 +116,18 @@
       "license": "PDDL-1.0",
       "url": "https://data.boston.gov/dataset/boston-buildings-with-roof-breaks",
       "used": "Roof outlines and heights in Boston"
+    },
+    {
+      "name": "City of Boston, Property Assessment",
+      "license": "PDDL-1.0",
+      "url": "https://data.boston.gov/dataset/property-assessment",
+      "used": "When buildings were built, and which are brick row houses"
+    },
+    {
+      "name": "City of Boston, Parcels 2025",
+      "license": "PDDL-1.0",
+      "url": "https://data.boston.gov/dataset/parcels-2025",
+      "used": "The land each of those records is about"
     }
   ],
   "measured": "2026-12-24",
