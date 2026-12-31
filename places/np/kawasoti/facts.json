@@ -1,0 +1,25 @@
+{
+  "w272820148": {
+    "name": "Malpot Building",
+    "use": "commercial"
+  },
+  "w344656950": {
+    "name": "Lumbini Adarsha Degree College",
+    "use": "college"
+  },
+  "w345606952": {
+    "name": "Milijuli Dry Cleaners"
+  },
+  "w345607262": {
+    "name": "Nawalpur Hospital",
+    "use": "hospital"
+  },
+  "w345695421": {
+    "name": "Bank",
+    "use": "bank"
+  },
+  "w1215516145": {
+    "name": "Lumbini Boarding School, Kawasoti(LAMV)",
+    "use": "school"
+  }
+}

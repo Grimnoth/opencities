@@ -1,0 +1,49 @@
+{
+  "w238538626": {
+    "name": "नौ तले नुवाकोट दरबार"
+  },
+  "w258135128": {
+    "name": "Female",
+    "use": "toilets"
+  },
+  "w258135169": {
+    "name": "Comman Toilet",
+    "use": "toilets"
+  },
+  "w258139964": {
+    "name": "Nepal Red Cross Society, Nuwakot District Chapter"
+  },
+  "w340529365": {
+    "name": "Jagadamba Film Hall Battar",
+    "height": 10
+  },
+  "w340875461": {
+    "name": "Sub-Tropical Horticulture Development Center",
+    "use": "office"
+  },
+  "w341403625": {
+    "name": "ilam prasisad kendra"
+  },
+  "w341410857": {
+    "name": "Bidur Municipality office",
+    "website": "https://www.bidurmun.gov.np/"
+  },
+  "w341416458": {
+    "name": "Kabard Hall",
+    "height": 4,
+    "use": "public"
+  },
+  "w341482954": {
+    "name": "Narayani Bakery Cafe - Battar",
+    "use": "cafe",
+    "website": "https://narayanibakery.com.np/"
+  },
+  "w1553855857": {
+    "name": "Baghbachhala kirana store"
+  },
+  "r21288273": {
+    "name": "Trishuli Medical Institute",
+    "height": 4,
+    "use": "school"
+  }
+}

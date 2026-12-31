@@ -1,0 +1,150 @@
+{
+  "id": "np/gaur",
+  "name": "Gaur",
+  "region": "Madhesh Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ガウル",
+      "region": "マデシ州"
+    },
+    "hi": {
+      "name": "गौर",
+      "region": "मधेश प्रदेश"
+    },
+    "ne": {
+      "name": "गौर",
+      "region": "मधेश प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.7661,
+    85.27492
+  ],
+  "reach": 3400,
+  "elevation": 76.6,
+  "population": 34937,
+  "populationSource": "https://www.wikidata.org/wiki/Q740050",
+  "qualifies": "Gaur has about 34,937 people.",
+  "osm": "node/3384458233",
+  "wikidata": "Q740050",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 16214,
+    "drawn": 16214,
+    "recorded": 1,
+    "floors": 1,
+    "guessed": 16212,
+    "sections": 0,
+    "bridges": 2,
+    "trees": 41778,
+    "mappedTrees": 23
+  },
+  "relief": 9,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.7661,
+      85.27492
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w701601547",
+      "name": "Gaur Municipality"
+    },
+    {
+      "id": "w436186408",
+      "name": "Gaur Hospital"
+    },
+    {
+      "id": "n13599861801",
+      "name": "Prabhu Bank",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.75608,
+              85.27646
+            ],
+            [
+              26.75622,
+              85.27646
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    },
+    {
+      "id": "n5420140143",
+      "name": "Agricultural Development Bank Limited",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.76224,
+              85.27765
+            ],
+            [
+              26.76238,
+              85.27765
+            ]
+          ],
+          "width": 16,
+          "low": 0,
+          "high": 20
+        }
+      ]
+    },
+    {
+      "id": "n5420159852",
+      "name": "Shanta Cinema Hall",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.75911,
+              85.27687
+            ],
+            [
+              26.75925,
+              85.27687
+            ]
+          ],
+          "width": 18,
+          "low": 0,
+          "high": 16
+        }
+      ]
+    }
+  ],
+  "private": [
+    "w990180394"
+  ]
+}

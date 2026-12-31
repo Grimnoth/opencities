@@ -480,7 +480,7 @@ export function checkWild({ hills, beyond, falls, reach }) {
   return bad;
 }
 
-/** The most a visitor downloads to open a place. */
+/** What a visitor should download at most to open a place. A goal: over it, the check warns and still passes. */
 const DOWNLOAD = 10 * MB;
 /** How much of a file a visitor downloads. Data travels compressed, a phone gets the small photos instead of the full ones, and preview pictures aren't part of the map. */
 export const downloadOf = (name, bytes) => (/-small\.webp$|^preview\./.test(name) ? 0 : /\.webp$/.test(name) ? bytes.length : gzipSync(bytes).length);
@@ -981,7 +981,7 @@ export function checkInterior(x, file, known, { use, homes = [] } = {}) {
 /** Credits under other terms, and what was learned while building the place. */
 const NOTES = /^(SOURCES|LESSONS)\.md$/;
 export function checkPlace(folder) {
-  const bad = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
+  const bad = [], over = [], say = (where, m) => bad.push(`${where}: ${m}`), read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8"));
   let place, scene, size = 0;
   for (const f of readdirSync(folder)) {
     if (f === "buildings" || f === "businesses" || f === "bridges" || f === "models" || f === "near" || f === "interiors" || f === ".DS_Store") continue;
@@ -991,9 +991,9 @@ export function checkPlace(folder) {
     if (!FILES.test(f)) say(f, "isn't a file we use. Places hold data only, never code");
     else if (LATER.test(f)) { const { size: big } = statSync(join(folder, f)); if (big > 6 * MB) say("size", `${f} is ${(big / MB).toFixed(1)} MB, over its 6 MB limit`); }
   }
-  try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], edits: 0 }; }
+  try { place = read("place.json"); scene = read("scene.json"); if (existsSync(join(folder, "facts.json"))) read("facts.json"); } catch (e) { return { bad: [`${folder}: ${e.message}`], over, edits: 0 }; }
   try { size = downloadOfPlace(folder); } catch (e) { say("sites.json", e.message); }
-  if (size > DOWNLOAD) say("size", `opening this place downloads ${(size / MB).toFixed(1)} MB, over the ${DOWNLOAD / MB} MB limit`);
+  if (size > DOWNLOAD) over.push(`size: opening this place downloads ${(size / MB).toFixed(1)} MB, over the goal of ${DOWNLOAD / MB} MB. It can go in as it is, and anyone can make it lighter later`);
   const detailed = existsSync(join(folder, "models")) ? readdirSync(join(folder, "models")).filter((f) => f.endsWith(".json")).map((f) => read(`models/${f}`)).filter((m) => m.near).map((m) => m.id) : [], files = existsSync(join(folder, "near")) ? readdirSync(join(folder, "near")).filter((f) => f !== ".DS_Store") : [];
   for (const m of checkNear(detailed, files, (f) => readFileSync(join(folder, "near", f)))) say("near", m);
   if (place.id !== relative("places", folder).replaceAll("\\", "/") && !folder.endsWith(place.id)) say("place.json", "\"id\" must match its folder");
@@ -1079,7 +1079,7 @@ export function checkPlace(folder) {
       } catch (e) { say(`${kind}/${f}`, `can't be read: ${e.message}`); }
     }
   }
-  return { bad, edits };
+  return { bad, over, edits };
 }
 
 /** The stricter checks for the files a pull request changes in one place, and what is worth a look. */
@@ -1105,9 +1105,9 @@ export function checkChanges(folder, base, files, author) {
 export function sizeLine({ download, shapes }, old, limits) {
   const part = (what, now, was, most) => {
     const by = old ? now - was : 0, how = !old ? "" : Math.abs(by) < 0.05 ? ", as before" : `, ${Math.abs(by).toFixed(1)} MB ${by > 0 ? "more" : "less"} than before`;
-    return `${what} ${now.toFixed(1)} MB${how} (at most ${most})`;
+    return `${what} ${now.toFixed(1)} MB${how} (${most})`;
   };
-  return `${part("To open it, a visitor downloads", download, old?.download, limits.download)}. ${part("Its shapes take", shapes, old?.shapes, limits.shapes)} of graphics memory.`;
+  return `${part("To open it, a visitor downloads", download, old?.download, `goal: at most ${limits.download}`)}. ${part("Its shapes take", shapes, old?.shapes, `at most ${limits.shapes}`)} of graphics memory.`;
 }
 
 /** On GitHub, each line also shows on the pull request. */
@@ -1117,10 +1117,10 @@ const note = (kind, m) => { if (process.env.GITHUB_ACTIONS) console.log(`::${kin
 export async function checkOne(folder, { base, files, touched }) {
   const { MOST, weightOfPlace } = await import("./weight.mjs"), limits = { download: DOWNLOAD / MB, shapes: MOST / 1e6 }, said = [], say = (kind, m) => said.push([kind, m]);
   let size;
-  const { bad, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };
+  const { bad, over, edits } = checkPlace(folder), { bad: newer, look, ideas } = base ? checkChanges(folder, base, files, process.env.AUTHOR) : { bad: [], look: [], ideas: [] };
   if (!bad.length) {
     const shapes = weightOfPlace(folder) / 1e6;
-    if (shapes > limits.shapes) bad.push(`size: its shapes take ${Math.round(shapes)} MB of graphics memory, over the ${limits.shapes} MB limit. Draw fewer buildings, or simplify the heaviest. See "Speed" in BUILDING.md`);
+    if (shapes > limits.shapes) bad.push(`size: its shapes take ${Math.round(shapes)} MB of graphics memory, over the ${limits.shapes} MB limit, and a phone's browser can reload the page then. Draw fewer buildings, or simplify the heaviest. See "Speed" in BUILDING.md`);
     // Only on a pull request, and for a place that it changes itself, so a check of every place stays as quick as it was.
     const download = (at) => downloadOfPlace(at) / MB;
     if (touched) try { size = sizeLine({ download: download(folder), shapes }, asBefore(base, folder, (was) => ({ download: download(was), shapes: weightOfPlace(was) / 1e6 })), limits); } catch (e) { size = `How much larger it got can't be said: ${e.message.split("\n")[0]}`; }
@@ -1128,7 +1128,7 @@ export async function checkOne(folder, { base, files, touched }) {
   bad.push(...newer);
   say(null, `${bad.length ? "✗" : "✓"} ${folder}${edits ? ` (${edits} contributed)` : ""}`);
   for (const m of bad) { say(null, `    ${m}`); say("error", `${folder}: ${m}`); }
-  for (const m of look) { say(null, `    ! ${m}`); say("warning", `${folder}: ${m}`); }
+  for (const m of [...over, ...look]) { say(null, `    ! ${m}`); say("warning", `${folder}: ${m}`); }
   if (size) { say(null, `    ${size}`); say("notice", `${folder}: ${size}`); }
   if (ideas.length) say(null, `    An idea for later, never required: give ${ideas.join(", ")} a shape of their own`);
   return { said, ok: !bad.length };

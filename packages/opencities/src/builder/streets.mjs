@@ -26,9 +26,12 @@ export async function readStreets(folder, { center, reach, access }, read = (q) 
   if (!found) {
     // Read here, because the list of cities itself needs this file.
     const { drawsPaths, measuredPaths, serviceStreetsIn, surfacePassages } = await import("./records.mjs"), paths = drawsPaths(center), filter = `way["highway"~"^(${Object.keys(ROADS).filter((k) => k !== "access").join("|")})$"]`;
-    const { bridgesIn, CLOSED } = await import("./scene.mjs"), answer = await ask([filter, ...(paths ? crossings : CLOSED)]), streets = paths ? copenhagenWays(answer) : bridgesIn(answer, "city", p);
+    const { bridgesIn, CLOSED } = await import("./scene.mjs"), answer = await ask([filter, ...(paths ? crossings : CLOSED)]);
+    // As in a full build, a measured bridge becomes a footpath with a surface of its own. Added afterwards, it would stay out of sight.
+    if (paths) measuredPaths(center, answer);
+    const streets = paths ? copenhagenWays(answer) : bridgesIn(answer, "city", p);
     surfacePassages(center, streets);
-    measuredPaths(center, streets);
+    if (!paths) measuredPaths(center, streets);
     const named = serviceStreetsIn(center);
     if (named && !access) streets.push(...namedStreets(await ask(NAMED), named));
     // The longer private roads of a place that asks for them, such as those of a port or a hospital.

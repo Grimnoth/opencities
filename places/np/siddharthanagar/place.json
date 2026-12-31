@@ -1,0 +1,107 @@
+{
+  "id": "np/siddharthanagar",
+  "name": "Siddharthanagar",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "シッダルタナガル",
+      "region": "ルンビニ州"
+    },
+    "hi": {
+      "name": "सिद्धार्थनगर",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ne": {
+      "name": "सिद्धार्थनगर",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.51164,
+    83.45288
+  ],
+  "reach": 4000,
+  "elevation": 108,
+  "population": 63483,
+  "populationSource": "https://www.wikidata.org/wiki/Q1530936",
+  "qualifies": "Siddharthanagar has about 63,483 people.",
+  "osm": "node/13626439827",
+  "wikidata": "Q1530936",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 19684,
+    "drawn": 19684,
+    "recorded": 0,
+    "floors": 6,
+    "guessed": 19678,
+    "sections": 3,
+    "bridges": 1,
+    "trees": 9274,
+    "mappedTrees": 6
+  },
+  "relief": 13,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w1221954293",
+    "w962351558"
+  ],
+  "view": {
+    "at": [
+      27.50758,
+      83.41831
+    ],
+    "facing": 0,
+    "distance": 450,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.50738,
+      83.41831
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w566613673",
+      "name": "Gautamabuddha International Airport"
+    },
+    {
+      "id": "w566149444",
+      "name": "Nepal Rastra Bank Bhairahawa Branch"
+    },
+    {
+      "id": "w938627438",
+      "name": "Nepal Immigration Office"
+    },
+    {
+      "id": "w567809887",
+      "name": "BP Smriti Park"
+    },
+    {
+      "id": "w588840652",
+      "name": "Siddharthanagar City Hospital"
+    }
+  ]
+}

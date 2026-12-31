@@ -1,0 +1,12 @@
+{
+  "about": "White and cream weatherboard houses under painted metal roofs, brick and pale plaster in the old streets by the harbor, dark volcanic stone, and towers of blue-gray glass.",
+  "walls": ["#e9e6dd", "#dcd6c8", "#f0eee8", "#c9c4b8", "#a8654e", "#b9bfc0", "#d8cdb4", "#8d9aa0", "#6b6a68"],
+  "roofs": ["#a9adad", "#8b9092", "#c6c8c5"],
+  "ground": "#9c9b91",
+  "road": "#5d6063",
+  "green": "#5f8040",
+  "tiles": ["#8f979a", "#7a5f55", "#9c5a46", "#6d7678", "#b2b6b5", "#6f7d6d"],
+  "wild": "#55723f",
+  "rock": "#5a5551",
+  "glass": 0.45
+}

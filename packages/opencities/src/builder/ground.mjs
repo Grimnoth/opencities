@@ -1,6 +1,7 @@
 // Ground heights and aerial photos from free public services.
 import { writeFileSync } from "node:fs";
 import sharp from "sharp";
+import { AUCKLAND, AUCKLAND_PHOTO, aucklandPhoto } from "./auckland.mjs";
 import { bareGround, levelWater } from "./bare.mjs";
 import { BAVARIA_PHOTO } from "./bavaria.mjs";
 import { BERN_PHOTO } from "./bern.mjs";
@@ -31,8 +32,10 @@ import { NRW_PHOTO, nrwPaths } from "./nrw.mjs";
 import { DUTCH_PHOTO } from "./netherlands.mjs";
 import { PRAGUE_PHOTO } from "./prague.mjs";
 import { VIENNA_PHOTO } from "./austria.mjs";
+import { saxonPhotos } from "./saxony.mjs";
 import { PHOTO as SWISS_PHOTO, swissPhotos } from "./switzerland.mjs";
 import { HESSEN_PHOTO } from "./hessen.mjs";
+import { FLORENCE_PHOTO } from "./florence.mjs";
 import { FRANKFURT_PHOTO } from "./frankfurt.mjs";
 import { HOLSTEIN_PHOTO } from "./schleswigholstein.mjs";
 import { TURKU_PHOTO } from "./turku.mjs";
@@ -271,6 +274,8 @@ export const PHOTOS = {
   },
   // Around Milford Sound.
   nz: { box: MILFORD, leaves: true, read: milfordPhoto, source: PHOTO },
+  // Only around Auckland.
+  auckland: { country: "nz", area: AUCKLAND, fine: true, read: aucklandPhoto, source: AUCKLAND_PHOTO },
   // Only around Cologne, whose own photos were taken in summer.
   cologne: COLOGNE_PHOTO,
   // Only around Herborn and Dillenburg. It comes before North Rhine-Westphalia, because that state's box reaches across the border.
@@ -308,8 +313,12 @@ export const PHOTOS = {
   bern: BERN_PHOTO,
   // Only around Berlin, whose own photos were taken in summer.
   berlin: BERLIN_PHOTO,
+  // Only around Dresden so far. Saxony shares its photos for the whole state, and the newest ones here have leaves on the trees.
+  dresden: saxonPhotos([51.0, 13.66, 51.1, 13.85], "May 2026"),
   // Only Vienna's own.
   at: VIENNA_PHOTO,
+  // Only around Florence, from the summer in which the city was scanned.
+  florence: FLORENCE_PHOTO,
   // Only around Zurich so far. The survey shares its photos for the whole country, but each region was flown in another month, and the ones of May 2022 have leaves here. May 30, 2025 had no clouds over the hills around it.
   ch: {
     area: [47.3, 8.43, 47.45, 8.65],
@@ -327,6 +336,12 @@ export const PHOTOS = {
     area: [27.75, 86.6, 28.25, 87.15], snowy: true,
     at: satellite(["S2B_MSIL2A_20220318T044659_R076_T45RVL_20240525T223128", "S2B_MSIL2A_20220318T044659_R076_T45RVM_20240525T223128"]),
     source: { name: "Contains modified Copernicus Sentinel data 2022", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Whistler, for the forests, the ski runs and the bare summits. August 22, 2025 had no clouds and little snow.
+  whistler: {
+    country: "ca", area: [49.98, -123.13, 50.23, -122.77], snowy: true,
+    at: satellite(["S2C_MSIL2A_20250822T190931_R056_T10UDA_20250822T235612", "S2C_MSIL2A_20250822T190931_R056_T10UEA_20250822T235612"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Cape Town, for the mountain and the coast. January 14, 2026 had no clouds, and little of the cliffs was in the shade.
   za: {
@@ -351,6 +366,12 @@ export const PHOTOS = {
     country: "ca", area: [51.0, -115.85, 51.37, -115.24], snowy: true,
     at: satellite(["S2B_MSIL2A_20240823T183919_R070_T11UNS_20240824T000559", "S2B_MSIL2A_20240823T183919_R070_T11UPS_20240824T000559"], { range: "1000,7000", gamma: 1.7 }),
     source: { name: "Contains modified Copernicus Sentinel data 2024", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
+  // Only around Abisko, for the birch woods, the bare fells and the lake. July 27, 2019 had no clouds, a high sun and little snow left. Pictures from before 2022 start at 0, not at 1000. A pixel is as wide as the main road, so the roads are painted in.
+  abisko: {
+    country: "se", area: [68.2, 18.4, 68.5, 19.3], snowy: true, roads: { color: "#47494c", strength: 0.85 },
+    at: satellite(["S2B_MSIL2A_20190727T104029_R008_T33WXS_20201106T033138", "S2B_MSIL2A_20190727T104029_R008_T33WXR_20201106T033134"], { range: "0,2900", gamma: 1.85 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2019", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
   // Only around Lagos, for the color of the ground. May 5, 2023 had almost no clouds here and none of the dust that the dry season brings.
   ng: {

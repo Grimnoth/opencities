@@ -215,7 +215,7 @@ To go back, remove `MAPS_ONLY` and `MAPS_URL` and build the site again. `npm run
 | Building made of sections, in `buildings/` | 2,000 sections and about 45,000 triangles. Above 5,000 it gets a simple version of about 4,000, or up to 5,000 for an open frame such as a Ferris wheel |
 | All detail open at once, on computers | 650,000 triangles and 250 MB of graphics memory |
 | All detail open at once, on phones | 140,000 triangles and 45 MB of graphics memory |
-| Whole place, without the detail up close | A 10 MB download, and 250 MB of graphics memory for shapes |
+| Whole place, without the detail up close | 250 MB of graphics memory for shapes. A 10 MB download is the goal |
 
 ## Rough size
 
