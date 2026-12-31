@@ -11,6 +11,14 @@ const UNITS: Partial<Record<Language, [m: string, km: string]>> = { ru: ["м", "
 /** What to ask the browser for when writing numbers and dates. Chrome knows no Nepali, so it borrows Hindi, with the digits both share. */
 export const localeOf = (language: string) => (language === "ne" ? ["ne", "hi-u-nu-deva"] : [language]);
 export const unitsOf = (language: Language) => UNITS[language] ?? ["m", "km"];
+/** Whether people there measure roads in miles. Other languages keep kilometers. */
+export const inMiles = (place: string, language: Language) => language === "en" && /^(us|gb)\//.test(place);
+/** "350 m" or "3.2 km", and "0.2 mi" with `miles`. */
+export const distance = (meters: number, language: Language, miles = false) => {
+  const [m, km] = unitsOf(language), tens = (v: number) => Math.max(10, Math.round(v / 10) * 10), long = (v: number) => new Intl.NumberFormat(localeOf(language), { maximumFractionDigits: 1 }).format(v);
+  if (miles) return meters < 160 ? `${tens(meters * 3.28084)} ft` : `${long(meters / 1609.344)} mi`;
+  return meters < 1000 ? `${tens(meters)} ${m}` : `${long(meters / 1000)} ${km}`;
+};
 export type Key = keyof typeof en;
 export type Words = Record<Key, string>;
 type Counted<K> = K extends `${infer Base}_one` ? Base : never;

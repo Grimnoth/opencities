@@ -182,11 +182,20 @@ export function smallOnes(parts: Part[], heavy: Set<number>): { big: Part[]; sma
   return out.size < MANY ? { big: parts, small: [] } : { big: parts.filter((p) => !out.has(p)), small: [...out] };
 }
 
+/** The simple versions that were made already, by their building's first section. Preparing a place cuts the same map three times, and a detailed city spent two minutes on that. Nothing is kept once the map itself is gone. */
+const made = new WeakMap<Part, { from: Part[]; simple: Part[] }>();
+function simplerOnce(parts: Part[]): Part[] {
+  const was = made.get(parts[0]);
+  if (was && was.from.length === parts.length && was.from.every((p, i) => p === parts[i])) return was.simple;
+  const simple = simpler(parts); made.set(parts[0], { from: parts, simple });
+  return simple;
+}
+
 /** Splits the contributed buildings that are too heavy to show whole from far away. */
 export function lighten(parts: Part[]): { parts: Part[]; details: Map<number, { id: string; parts: Part[]; triangles: number }> } {
   const groups = new Map<number, Part[]>(), details = new Map<number, { id: string; parts: Part[]; triangles: number }>();
   for (const p of parts) if (p[8] >= CONTRIBUTED && p[9]) { const g = groups.get(p[8]); if (g) g.push(p); else groups.set(p[8], [p]); }
   for (const [group, own] of groups) { const triangles = count(own); if (triangles > HEAVY) details.set(group, { id: String(own[0][9]), parts: own, triangles }); }
   if (!details.size) return { parts, details };
-  return { parts: [...parts.filter((p) => !details.has(p[8])), ...[...details.values()].flatMap((d) => simpler(d.parts))], details };
+  return { parts: [...parts.filter((p) => !details.has(p[8])), ...[...details.values()].flatMap((d) => simplerOnce(d.parts))], details };
 }

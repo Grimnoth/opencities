@@ -153,6 +153,10 @@
     "w681586241",
     "w681586243"
   ],
+  "blossoms": {"tree": "jacaranda", "from": "10-01", "to": "11-30", "source": "https://www.inyourpocket.com/johannesburg/jacarandas-in-joburg_73995f", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Jacaranda mimosifolia", "streets": ["Clovelly Road", "Waterford Avenue", "Galway Road", "Munro Drive", "Highland Road", "Juno Street", "Riviera Road", "Jameson Avenue", "Grant Avenue", "Ivy Road", "Bath Avenue", "Bristol Road", "Wantage Road", "Griswold Road", "Rutland Road", "Tyrwhitt Avenue", "Jellicoe Avenue", "Rockridge Road", "The Valley Road"], "rows": true, "apart": 13, "tall": 12, "source": "https://www.inyourpocket.com/johannesburg/jacarandas-in-joburg_73995f", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

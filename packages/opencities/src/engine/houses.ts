@@ -2,20 +2,27 @@ import * as THREE from "three";
 import type { SceneData } from "./build.ts";
 import { CONTRIBUTED, flatten } from "./data.ts";
 import { pairs, rollOf } from "./facades.ts";
+import { cubesOf } from "./cubes.ts";
 import { ROOF, type Part, setBack } from "./parts.ts";
 
 /** A rule in a place's houses.json. The first one that fits a building wins. `area` is a ring of [latitude, longitude], `height` in meters, `size` the footprint in square meters, and `share` how many of the buildings that fit get the style. `skip` leaves them as they are. `streets` are the names of the streets that the houses stand on, as road-facts.json has them. `walls` and `roofs` are local colors in place of the style's own. */
 export type HouseRule = { style?: string; skip?: true; area?: [lat: number, lon: number][]; streets?: string[]; walls?: string[]; roofs?: string[]; height?: [number, number]; size?: [number, number]; share?: number; source?: string; checked?: string };
 export type Houses = { about?: string; rules: HouseRule[] };
-/** One dressed section: its group, which of the group's sections it is, the side with the front door, the sides that no neighbor touches (one bit each), how far the road is from the door in decimeters, whether a shop is on the street, and how deep the covered walkway is in decimeters. */
+/** One dressed section: its group, which of the group's sections it is, the side with the front door, the sides that no neighbor touches (one bit each), how far the road is from the door in decimeters, whether a shop is on the street, and how deep the covered walkway is in decimeters. In a house of cubes the last number is how high the terrace in front of the door is. */
 export type Mark = [group: number, nth: number, front: number, free: number, gap: number, shop: 0 | 1, walk: number];
 export type Marks = { [style: string]: Mark[] };
 
 type HouseStyle = {
   /** Usual colors of the walls. A color that someone recorded stays. */
   walls: string[]; roofs: string[];
-  /** `street` turns the gable to the street and `along` runs the ridge beside it. */
-  roof: "flat" | "street" | "along";
+  /** `street` turns the gable to the street and `along` runs the ridge beside it. `cubes` cuts the house into small rooms, some vaulted and some with a terrace on top. See cubes.ts. */
+  roof: "flat" | "street" | "along" | "cubes";
+  /** Uses besides ordinary homes and shops that have this look too, such as a hotel in old houses. */
+  also?: string[];
+  /** For `cubes`, how many of the narrow rooms have a barrel vault, from 0 to 1. */
+  vaults?: number;
+  /** How far away its front still shows, in meters. For plain walls, whose windows are only on the front. */
+  reach?: number;
   /** How steep the roof is, as rise over run, and the most it rises in meters. */
   pitch: number; most: number;
   /** The recorded height goes to the ridge, so the roof is part of it. The walls stay at least this high, in meters. */
@@ -32,6 +39,8 @@ type HouseStyle = {
   row?: number;
 };
 
+/** What the map calls a small church. */
+const CHAPELS = ["chapel", "church", "place_of_worship"];
 /** The catalog. A new style needs an entry here and its front in fronts/, listed in house-fronts.ts. Every color and proportion is typical of the style, not recorded for one house. */
 export const HOUSES: { [name: string]: HouseStyle } = {
   brownstone: { walls: ["#80604f", "#77594a", "#8c6c5a", "#94765f", "#7b5e50", "#93594a", "#86513f", "#a8937b"], roofs: ["#5b5753", "#6b6762", "#4f4c4a"], roof: "flat", pitch: 0, most: 0 },
@@ -54,6 +63,7 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   "canal-house": { walls: ["#7a4637", "#5c4038", "#8b5442", "#4d3d38", "#94614c", "#6b4a3f", "#3f3b3a", "#a5735a", "#d9cfb8"], roofs: ["#9a5644", "#7f4a3d", "#55575a", "#8a5041"], roof: "flat", pitch: 0, most: 0, row: 6.2 },
   machiya: { walls: ["#d9cfb9", "#c9b48f", "#e4dfd2", "#b89a72", "#cdbfa4", "#a68a66"], roofs: ["#55595d", "#5f6367", "#4c5054"], roof: "along", pitch: 0.45, most: 2.6, within: 4.9 },
   "spanish-revival": { walls: ["#f3ead8", "#efe0c4", "#f6f1e6", "#ead2b0", "#f0d9c4", "#e8dcc6", "#f4e6cf"], roofs: ["#a8573d", "#b5654a", "#98503a", "#b0735a"], roof: "along", pitch: 0.36, most: 1.9, within: 3 },
+  cycladic: { walls: [...Array(40).fill("#fdfcf8"), "#f4e9d2", "#efdfc0", "#ead5b4", "#f1e6d6", "#e3bfa8", "#dfb868", "#c48f76", "#d3dbe2"], roofs: ["#f6f4ee", "#fbfaf6", "#efece4", "#d9d4c9"], roof: "cubes", vaults: 0.42, also: ["hotel", "hostel", "guest_house", "restaurant", "bar", "cafe", "bank", "pharmacy", "apartment", "apartments", "residential", "car_rental", "left_luggage", "reception_desk", ...CHAPELS], pitch: 0, most: 0, around: true, reach: 700 },
   whitewashed: { walls: ["#f6f4ee", "#f3efe5", "#faf8f3", "#f1e9da", "#f7f2e8"], roofs: ["#a9765a", "#b58466", "#9a6a52", "#bb8f70"], roof: "along", pitch: 0.35, most: 1.8, within: 3 },
 };
 
@@ -74,6 +84,13 @@ const inside = (x: number, y: number, ring: THREE.Vector2[]) => {
   let on = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > y !== b.y > y && x < ((b.x - a.x) * (y - a.y)) / (b.y - a.y) + a.x) on = !on; }
   return on;
+};
+
+/** An outline with few enough sides to be marked, without its smallest corners. */
+const fewer = (ring: THREE.Vector2[]) => {
+  const out = [...ring];
+  while (out.length > SIDES) { const n = out.length, corner = out.map((p, i) => Math.abs(p.clone().sub(out[(i + n - 1) % n]).cross(out[(i + 1) % n].clone().sub(p)))); out.splice(corner.indexOf(Math.min(...corner)), 1); }
+  return out;
 };
 
 /** Finds things near a spot without looking at the whole map. */
@@ -126,12 +143,15 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
   });
   const styleFor = (id: string | 0, number: number, ring: THREE.Vector2[], height: number) => {
     const fact = id ? known.facts?.[id] : undefined;
-    if (id && known.keep?.has(id) || fact?.wikidata || (fact?.use && !ORDINARY.has(fact.use))) return;
+    if (id && known.keep?.has(id)) return;
     const size = Math.abs(THREE.ShapeUtils.area(ring)), mid = ring.reduce((m, p) => m.add(p), new THREE.Vector2()).divideScalar(ring.length);
     const rule = plans.find((r, i) => (!r.height || (height >= r.height[0] && height <= r.height[1])) && (!r.size || (size >= r.size[0] && size <= r.size[1])) && (!r.ring || inside(mid.x, mid.y, r.ring)) && (!r.streets || stands(ring, r.streets)) && (r.share === undefined || rollOf(number, 211 + i) < r.share));
     if (!rule?.style || rule.skip || !HOUSES[rule.style]) return;
     const style = HOUSES[rule.style];
-    return { name: rule.style, style: { ...style, walls: rule.walls ?? style.walls, roofs: rule.roofs ?? style.roofs } };
+    // What has a page of its own is a landmark, except a hotel in old houses.
+    const same = !!fact?.use && !!style.also?.includes(fact.use), chapel = CHAPELS.includes(fact?.use ?? "");
+    if (fact?.wikidata && (!same || chapel) || (fact?.use && !ORDINARY.has(fact.use) && !same)) return;
+    return { name: rule.style, chapel, style: { ...style, walls: rule.walls ?? style.walls, roofs: rule.roofs ?? style.roofs } };
   };
   /** The front door's side, the free sides and what is in front of them. */
   const look = (ring: THREE.Vector2[], eaves: number, group: number, around = false, row = 0) => {
@@ -173,9 +193,35 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
   };
 
   const plain = (id: string | 0, height: number, outline: number[], number: number, own: Shape, group = 100_000 + number, painted = "", tiled = "") => {
-    const { ring } = own, { name, style } = styleFor(id, number, ring, height) ?? {}, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && look(ring, height, own.group, false, style.row);
+    const { group: itself } = own, { name, style, chapel } = styleFor(id, number, own.ring, height) ?? {}, ring = style?.roof === "cubes" ? fewer(own.ring) : own.ring, seen = style && !(style.plaster && painted && bright(painted) < PLASTER) && (look(ring, height, own.group, style.roof === "cubes", style.row) ?? (style.roof === "cubes" ? { front: -1, free: 0, gap: 0, shop: 0 as 0 | 1, len: 0, more: [] } : undefined));
     if (!name || !style || !seen) return;
-    const pick = (list: string[], salt: number) => list[Math.floor(rollOf(number, salt) * list.length)], wall = painted || pick(style.walls, 31), tile = tiled || pick(style.roofs, 37), mark = [seen.front, seen.free, seen.gap, seen.shop] as const;
+    const pick = (list: string[], salt: number) => list[Math.floor(rollOf(number, salt) * list.length)], wall = painted || (style.roof === "cubes" && (chapel || Math.abs(THREE.ShapeUtils.area(ring)) > 400) ? style.walls[0] : pick(style.walls, 31)), tile = tiled || pick(style.roofs, 37), mark = [seen.front, seen.free, seen.gap, seen.shop] as const;
+    if (style.roof === "cubes") {
+      // Without a street in front, the first free wall is the front. The builder starts a house on a slope with the wall that faces down.
+      const front = seen.front >= 0 ? seen.front : Math.max(0, ring.findIndex((a, i) => Math.floor(seen.free / 2 ** i) % 2 === 1 && a.distanceTo(ring[(i + 1) % ring.length]) > 2.2));
+      // Without a street, the open ground in front counts, up to 3 m.
+      const { x: ax, y: ay } = ring[front], { x: bx, y: by } = ring[(front + 1) % ring.length], across = Math.hypot(bx - ax, by - ay) || 1, taken = [1, 2, 3].find((out) => [0.15, 0.5, 0.85].some((t) => { const x = ax + (bx - ax) * t + ((by - ay) / across) * out, y = ay + (by - ay) * t - ((bx - ax) / across) * out; return shapes.at(x, y).some((s) => s.group !== itself && inside(x, y, s.ring)); })) ?? 4;
+      const gap = Math.min(seen.front >= 0 ? seen.gap : 30, taken * 10 - 10);
+      const cubes = cubesOf(ring, height, number, front, style.vaults ?? 0, chapel), own: Mark[] = [], way = ring[(front + 1) % ring.length].clone().sub(ring[front]).normalize();
+      cubes.forEach((c, nth) => {
+        const n = c.ring.length;
+        let free = 0, door = -1, up = 0, best = 0;
+        c.ring.forEach((a, i) => {
+          const b = c.ring[(i + 1) % n], len = a.distanceTo(b);
+          if (len < 1 || n > SIDES) return;
+          const mx = (a.x + b.x) / 2 + (0.4 * (b.y - a.y)) / len, my = (a.y + b.y) / 2 - (0.4 * (b.x - a.x)) / len, under = cubes.find((o) => o !== c && inside(mx, my, o.ring)), deck = under ? under.top - under.rise : 0;
+          if (under && (under.roof !== ROOF.terrace || c.top - c.rise - deck < 2.2)) return;
+          if (!under && shapes.at(mx, my).some((s) => s.group !== itself && s.top > c.top - c.rise - 1 && inside(mx, my, s.ring))) return;
+          free += 2 ** i;
+          const faces = ((b.x - a.x) * way.x + (b.y - a.y) * way.y) / len, score = faces * 2 + len * 0.1 + 2;
+          if (len > 1.8 && score > best) { best = score; door = i; up = deck; }
+        });
+        if (free) own.push([group, nth, door, free, gap, seen.shop, Math.round(up * 10)]);
+        split.push([Math.round(c.top * 20) / 10, 0, c.roof, Math.round(c.rise * 20) / 10, c.turn, 3, wall, c.roof === ROOF.vault || wall !== style.walls[0] ? wall : tile, group, id, ...c.ring.flatMap((p) => [Math.round(p.x * 20) / 10, Math.round(p.y * 20) / 10])] as Part);
+      });
+      marks.set(group, [name, own]);
+      return true;
+    }
     // A ridge only fits an outline close to a rectangle.
     const { x, y, length, width } = lie(ring), area = Math.abs(THREE.ShapeUtils.area(ring)), fits = style.roof !== "flat" && area > length * width * 0.72 && Math.min(length, width) < 26;
     // A half-timbered house or a bungalow with a flat top would look wrong, and an odd outline is seldom one.

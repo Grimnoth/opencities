@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf } from "../src/engine/beside.ts";
+import { closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf, standing } from "../src/engine/beside.ts";
 
 const west = { id: "west", center: [0, 0], reach: 3000, border: [[[-1, -1], [1, -1], [1, 0.02], [-1, 0.02]]] };
 const east = { id: "east", center: [0, 0.04], reach: 3000, border: [[[-1, 0.02], [1, 0.02], [1, 1], [-1, 1]]] };
@@ -230,4 +230,18 @@ test("a tree on the border is left out or drawn whole, while the ground is cut a
   leaveOut(ground);
   assert.equal(ground.vertexShader, "void main() {}");
   assert.match(ground.fragmentShader, /void main\(\) \{ cutOut\(\);/);
+});
+
+test("people near a border stand on the ground they see, whichever map they are on", () => {
+  // Across the border the other map's ground lies 2 m higher, and further on 2 m lower.
+  for (const rise of [2, -2]) for (let share = 0; share <= 1; share += 0.01) {
+    const here = standing(10, [[share, () => 10 + rise]]), there = standing(10 + rise, [[1 - share, () => 10]]);
+    // The same from both maps, so nobody jumps when one hands over to the other.
+    if (Math.abs(share - 0.47) > 0.006 && Math.abs(share - 0.53) > 0.006) assert.equal(here, there, `${share}`);
+    if (share < 0.32) assert.equal(here, 10);
+    else if (share > 0.48 && share < 0.52) assert.equal(here, Math.max(10, 10 + rise));
+    else if (share > 0.54) assert.equal(here, 10 + rise);
+  }
+  // Where three maps meet and none has half of a spot, this one's ground is there.
+  assert.equal(standing(10, [[0.3, () => 20], [0.3, () => 30]]), 10);
 });

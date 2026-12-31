@@ -135,6 +135,11 @@
     {"id":"r2304441","name":"Marine Tower","wikidata":"Q1207989","names":{"zh":"橫濱海洋塔","es":"Torre marina de Yokohama","fr":"Tour marine de Yokohama","ja":"横浜マリンタワー","de":"Marine Tower Yokohama","it":"Torre marittima di Yokohama","ko":"요코하마 마린타워","ru":"Марин-тауэр","ar":"برج يوكوهاما البحري","id":"Yokohama Marin Tawā","tr":"Yokohama Deniz Kulesi"}},
     {"id":"w95639574","name":"Sankeien Pagoda"}
   ],
+  "famousTrees": [
+    {"species": "Ginkgo biloba", "streets": ["日本大通り"], "rows": true, "tall": 16, "source": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/anzenshisetsu/yasashii/gairoju/tree.html", "checked": "2026-12-30"},
+    {"species": "Prunus x yedoensis", "streets": ["関内桜通り"], "rows": true, "tall": 8, "source": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/anzenshisetsu/yasashii/gairoju/tree.html", "checked": "2026-12-30"},
+    {"species": "Cinnamomum camphora", "streets": ["馬車道"], "rows": true, "tall": 10, "source": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/anzenshisetsu/yasashii/gairoju/tree.html", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

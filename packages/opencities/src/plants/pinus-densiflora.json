@@ -1,0 +1,8 @@
+{
+  "id": "pinus-densiflora",
+  "name": "Korean red pine",
+  "scientific": "Pinus densiflora",
+  "parent": "pinus",
+  "alsoCalled": ["Japanese red pine", "Korean red pine"],
+  "shape": "parasol"
+}

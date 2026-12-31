@@ -1,13 +1,15 @@
 import * as THREE from "three";
 import { buildCity, type SceneData } from "./build.ts";
 import { type Edits, flatten, type Place } from "./data.ts";
-import { type Area, innermost, inside, mapFor, within } from "./area-window.ts";
+import { type Area, drawerOf, mapFor, maskGrid, neighborX, ownerOf } from "./area-window.ts";
 import { zeroOf } from "./sea.mjs";
 import { squaresFrom, unpack } from "./pack.ts";
 import { bringIn, type Rows, type Spot } from "./squares.ts";
 import { lookOf } from "./styles.ts";
 import { drivesLeft } from "./traffic.ts";
 import { prepare } from "./prepare.ts";
+
+export { drawerOf, maskGrid, neighborX, ownerOf };
 
 // Only the active map has a traveler. Unlike scenery there is no second
 // copy to draw past the border while the next map is still opening.
@@ -21,26 +23,6 @@ export function addTraveler(scene: THREE.Object3D, ...parts: THREE.Object3D[]) {
 export type Neighbor = Area & { name: string; /** How much graphics memory its shapes take, in megabytes. */ shapes?: number };
 type City = Awaited<ReturnType<typeof buildCity>>;
 type Eye = { x: number; z: number; angle: number; half: number };
-
-/** Which city a spot belongs to, and usually which map draws it: the real border first, and then the map that reaches furthest past it. The first one gets what nobody covers. */
-export function ownerOf(areas: Area[], at: [lat: number, lon: number]) {
-  let best = 0, score = -Infinity;
-  const homes: number[] = [], owners: [NonNullable<Area["border"]>, number][] = [];
-  areas.forEach((a, i) => {
-    const deep = inside(a, at);
-    if (deep < 0) return;
-    const far = a.border && !a.link ? within(a.border, at) : -1;
-    if (far >= 0) { homes.push(i); owners.push([a.border!, far]); }
-    else if (deep > score) { best = i; score = deep; }
-  });
-  return homes.length ? homes[innermost(owners)] : best;
-}
-
-/** Which map draws a spot. A joining road draws its own preferred stretch, as it does for whoever crosses it, so nobody travels above or below the road they see. */
-export function drawerOf(areas: Area[], at: [lat: number, lon: number]) {
-  const link = areas.findIndex((a) => a.link && a.preferred && inside(a, at) >= 0 && within([a.preferred], at) >= 0);
-  return link >= 0 ? link : ownerOf(areas, at);
-}
 
 /** How many neighbors are drawn at once, so a phone never holds more than this one and three more. A place can have any number. */
 export const MOST = 3;
@@ -94,28 +76,6 @@ export function refit(all: Spot[], drawn: Spot[], here: Spot[], size: number, ro
   const { now, used } = fitting(all, drawn, size, room, (s) => far(s) - (here.includes(s) ? STAY : 0));
   return { add: now.filter((s) => !here.includes(s)), drop: here.filter((s) => !now.includes(s)), used };
 }
-/** Each map measures longitude at its own latitude. Line up the camera's
- * target in both maps, preserving its distance and angle to the traveler. */
-export function neighborX(x: number, offset: number, here: number, there: number) {
-  return (x - offset) * Math.cos(there * Math.PI / 180) / Math.cos(here * Math.PI / 180);
-}
-
-/** Sample the border on lines of longitude and latitude shared by both views,
- * about 40 meters apart. Keep the old texture budget on very large maps. */
-export function maskGrid([lat, lon]: [number, number], boxes: { x: number; z: number; reach: number }[]) {
-  const wide = 111320 * Math.cos(lat * Math.PI / 180);
-  const left = Math.min(...boxes.map((b) => b.x - b.reach)), right = Math.max(...boxes.map((b) => b.x + b.reach));
-  const top = Math.min(...boxes.map((b) => b.z - b.reach)), bottom = Math.max(...boxes.map((b) => b.z + b.reach));
-  if (!(left < right && top < bottom)) throw new Error("Invalid neighbor bounds");
-  for (let cells = 2500; cells >= 1; cells /= 2) {
-    const dx = wide / cells, dz = 111320 / cells;
-    const x0 = (Math.floor((lon + left / wide) * cells) - lon * cells) * dx;
-    const z0 = (Math.floor((top / 111320 - lat) * cells) + lat * cells) * dz;
-    const cols = Math.ceil((right - x0) / dx), rows = Math.ceil((bottom - z0) / dz);
-    if (cols * rows <= 512 * 512 && Math.max(cols, rows) <= 1024) return { x0, z0, dx, dz, cols, rows };
-  }
-  throw new Error("Invalid neighbor bounds");
-}
 /** A tree stands on one map, the one that draws the ground at its foot, and that map draws all of it. Cut at the border like the ground, half of it would be missing, because the other map often doesn't have the same tree. */
 export const WHOLE = /* glsl */ `
   uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform vec2 uCutFrom; uniform float uCutOn;
@@ -132,6 +92,14 @@ export function leaveOut(shader: { vertexShader: string; fragmentShader: string 
   if (/attribute\s+vec4\s+aTree\b/.test(shader.vertexShader)) shader.vertexShader = `${shader.vertexShader.replace(MAIN, "void wholeTree() {")}\n${WHOLE}\nvoid main() { if (elsewhere(aTree.xy)) gl_Position = vec4(0.0, 0.0, 2.0, 1.0); else wholeTree(); }`;
   else shader.fragmentShader = shader.fragmentShader.replace(MAIN, `${UNCUT}\nvoid main() { cutOut();`);
 }
+/** How far each map draws past the line, as a share of a square of the mask, which is one to three meters. `builder/meet.mjs` gives both maps the same ground there, so this only covers hairline cracks. Any wider, and the two grounds would show through each other in patches. */
+export const OVERLAP = 0.03;
+/** In that strip people see the higher ground, so they stand on it. `shares` says how much of a spot belongs to each neighbor, as the mask blends it, and has to match `cutOut`. */
+export function standing(own: number, shares: [share: number, height: () => number][]) {
+  let up = Math.max(0, ...shares.map(([share]) => share)) <= 0.5 + OVERLAP ? own : -Infinity;
+  for (const [share, height] of shares) if (share > 0.5 - OVERLAP) up = Math.max(up, height());
+  return Number.isFinite(up) ? up : own;
+}
 const UNCUT = /* glsl */ `
   uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform mat4 uCutView; uniform vec3 uCutEye; uniform vec2 uCutSize; uniform float uCutOn;
   void cutOut() {
@@ -139,10 +107,7 @@ const UNCUT = /* glsl */ `
     vec4 far = uCutView * vec4(gl_FragCoord.xy / uCutSize * 2.0 - 1.0, gl_FragCoord.z * 2.0 - 1.0, 1.0);
     vec2 at = (uCutEye.xz + far.xz / far.w - uCutBox.xy) / uCutBox.zw;
     vec3 who = at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 ? vec3(0.0) : texture2D(uCutMap, at).rgb;
-    // Keep the 0.35-cell overlap that covers cracks. While roaming, give
-    // half to each map so the same roads and towers survive a handoff.
-    float overlap = uCutOn > 1.5 ? 0.175 : 0.0;
-    if (uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > 0.85 - overlap : dot(who, uCutMine.rgb) <= 0.5 - overlap) discard;
+    if (uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > ${0.5 + OVERLAP} : dot(who, uCutMine.rgb) <= ${0.5 - OVERLAP}) discard;
   }
 `;
 
@@ -336,6 +301,16 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       const who = drawerOf(areas, latLon(x, z)), o = who ? open[who - 1] : null;
       return o ? o.city.ground(x - o.x, z - o.z) + o.y : null;
     },
+    /** The ground that someone who roams stands on: the one they see, which near a border can be the other map's. `own` is this map's height there. */
+    under(x: number, z: number, own: number) {
+      if (!ready || !open.some(Boolean)) return own;
+      const u = (x - x0) / dx - 0.5, v = (z - z0) / dz - 0.5, i = Math.floor(u), j = Math.floor(v), share = near.map(() => 0);
+      for (const [a, b, part] of [[i, j, (1 - u + i) * (1 - v + j)], [i + 1, j, (u - i) * (1 - v + j)], [i, j + 1, (1 - u + i) * (v - j)], [i + 1, j + 1, (u - i) * (v - j)]]) {
+        const who = whose[Math.max(0, Math.min(rows - 1, b)) * cols + Math.max(0, Math.min(cols - 1, a))];
+        if (who && open[who - 1]) share[who - 1] += part;
+      }
+      return share.some(Boolean) ? standing(own, share.map((s, k) => [s, () => { const o = open[k]!; return o.city.ground(neighborX(x, o.x, place.center[0], near[k].center[0]), z - o.z) + o.y; }])) : own;
+    },
     /** Loads the closest neighbors in view, and lets go of others when their place is needed. */
     look(camera: THREE.PerspectiveCamera, at: THREE.Vector3, far: number) {
       if (!ready) return;
@@ -373,7 +348,7 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       renderer.getDrawingBufferSize(shared.uCutSize.value);
       // A neighbor that is still on its way leaves its part to this city.
       mine.mine.value.set(0, 0, 0, 1);
-      shared.uCutOn.value = street ? 2 : 1;
+      shared.uCutOn.value = 1;
       cutFor();
       renderer.render(scene, camera);
       renderer.autoClear = false;

@@ -46,7 +46,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
   } else {
     only(lines());
     const maps = folders(join(root, "places")).flatMap((c) => folders(join(root, "places", c)).map((n) => `${c}/${n}`)).filter((id) => existsSync(join(root, "places", id, "place.json"))).map((id) => ({ id, place: JSON.parse(readFileSync(join(root, "places", id, "place.json"), "utf8")) }));
-    only(lines(whole, kind === "places" ? around(whole, maps) : []));
+    // A place is made with the ground of the maps beside it, so the two agree where they meet.
+    only(lines(whole, around(whole, maps)));
     const here = whole.filter((id) => existsSync(join(root, "places", id, "place.json")));
     console.log(`Of ${maps.length} places, ${here.length} are here in full: ${here.join(", ") || "none"}`);
     if (process.env.GITHUB_ENV) appendFileSync(process.env.GITHUB_ENV, kind === "places" ? `NEIGHBORS_OF=${here.join(" ")}\n` : `PREPARE_ONLY=${here.join(" ") || "none"}\n`);

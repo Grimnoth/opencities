@@ -160,7 +160,7 @@ async function compose(cwd) {
   const { train } = made, out = new Map([...alone, ...made.out]);
   for (const [number, why] of out) staysOut(number, why, "stays out of this train");
   if (!train) return say("Nothing is left, so no train leaves.");
-  for (const { number } of ready) if (!out.has(number) && !train.cars.some((c) => c.number === number)) later.push({ number, why: train.cars.length >= MOST ? "the train is full" : "it goes in a train of its own group, because one of them failed" });
+  for (const { number } of ready) if (!out.has(number) && !train.cars.some((c) => c.number === number)) later.push({ number, why: train.cars.length >= MOST ? "the train is full" : "a train that failed is tried again in parts first" });
   if (later.length) say(`Ready too, but they go in a later train: ${later.map((p) => `#${p.number}`).join(", ")}`);
   say(`A train of ${train.cars.length} leaves from ${train.base.slice(0, 12)} as ${train.tip.slice(0, 12)}: ${train.cars.map((c) => `#${c.number}`).join(", ")}`);
   give({ train: JSON.stringify(train), cars: nameOf(train.cars), text: await textBetween(cwd, train.base, train.tip) });
