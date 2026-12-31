@@ -55,7 +55,7 @@ import type { MapData, walkers } from "./walkers.ts";
 import { takesTrim, trimOf } from "./trim.ts";
 import type { homesOf } from "./homes.ts";
 import { PACE, type Roam, strideOf } from "./headset.ts";
-import { backOf, EYES, pulled, type Spin, spinFrom, tilted, turned, type View } from "./views.ts";
+import { backOf, EYES, pulled, roomy, type Spin, spinFrom, tilted, turned, type View } from "./views.ts";
 
 export type StreetLoading = {
   /** Prepare the whole neighborhood at a snapped destination before moving there. */
@@ -174,13 +174,20 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     const list = city.trees();
     if (list !== planted) { things.plant(list, city.streamTrees); planted = list; }
   };
+  /** How far the camera can move back from the person before it meets a wall, up to 4.6 m. */
+  const roomBehind = (facing: number) => {
+    aim.set(at.x, at.y + 1.5, at.z);
+    const back = new THREE.Vector3(...backOf(facing, 0.12)), sight = new THREE.Ray(aim, back);
+    const wall = pick(sight, world.between(at.x, at.z, at.x + back.x * 5, at.z + back.z * 5).filter((s) => !s.site && !world.open(s, aim, back, 5)));
+    return wall ? Math.min(4.6, Math.max(0, distanceTo(sight, wall) - 0.4)) : 4.6;
+  };
   /** Puts the person beside the nearest street or on the nearest bridge, never inside a building. */
   const placeAt = (px: number, pz: number, side: ReturnType<typeof streetNear>) => {
     refresh(side?.x ?? px, side?.z ?? pz);
     const facing = yaw;
     if (side) { at.set(side.x, side.y ?? world.ground(side.x, side.z), side.z); yaw = Math.cos(side.along - facing) < 0 ? side.along + Math.PI : side.along; }
     else at.set(px, world.ground(px, pz), pz);
-    if (!driving) world.push(at, RADIUS, TALL);
+    if (!driving) { world.push(at, RADIUS, TALL); yaw = roomy(yaw, roomBehind, 4.6); }
     if (skis) { skis.run = skis.kit.start(at.x, at.y, at.z, yaw + Math.PI); skis.ball = null; skis.climb = 0; skis.snow.hide(); }
     // Looking down the street, whichever way is closer to where they looked before.
     pitch = 0.12; turn = yaw + Math.PI; away = driving ? 8 : 4.6; rising = 0; above = 0; air = false;
