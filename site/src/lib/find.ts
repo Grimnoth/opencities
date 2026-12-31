@@ -79,5 +79,9 @@ export function closest(spots: [number, number][], [lat, lon]: [number, number])
 const cities = new WeakMap<Listed[], Entry<Listed>[]>();
 /** Places whose name is almost what was typed, for when no place fits. Only their own names count, because "main" is one letter from a country somewhere. */
 export const nearPlaces = (places: Listed[], query: string) => { let list = cities.get(places); if (!list) cities.set(places, (list = places.map((p) => entry(p, [p.name, p.english])))); return find(list, query).found; };
-/** The places to show for a search: those that fit as typed, or else the ones that almost do. */
-export const destinations = (places: Listed[], query: string): { cards: Listed[]; exact: boolean } => { const fit = search(places, query); return fit.length ? { cards: fit, exact: true } : { cards: nearPlaces(places, query), exact: false }; };
+/** The parts of each city that have a map of their own, by the city's id. A part whose city isn't on the map is in none, and neither is a park, which has a filter of its own. */
+export const partsOf = (places: Listed[]) => { const here = new Set(places.map((p) => p.id)), parts = new Map<string, Listed[]>(); for (const p of places) { const city = p.within?.id; if (city && city !== p.id && p.kind !== "park" && here.has(city)) parts.set(city, [...(parts.get(city) ?? []), p]); } return parts; };
+/** Every destination once: a city with all its parts is one. */
+export const whole = (places: Listed[]) => { const inside = new Set([...partsOf(places).values()].flat()); return inside.size ? places.filter((p) => !inside.has(p)) : places; };
+/** The places to show for a search: those that fit as typed, or else the ones that almost do. Without a search, a part of a city is listed under it. */
+export const destinations = (places: Listed[], query: string): { cards: Listed[]; exact: boolean } => { if (!plain(query)) return { cards: whole(places), exact: true }; const fit = search(places, query); return fit.length ? { cards: fit, exact: true } : { cards: nearPlaces(places, query), exact: false }; };

@@ -1,6 +1,6 @@
 {
   "name": "opencities",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "description": "Open 3D cities and national parks, built from open map data.",
   "license": "MIT",

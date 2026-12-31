@@ -1,0 +1,28 @@
+{
+  "about": "White and cream stucco under red clay tile roofs, with a little sandstone and pale concrete, over dry golden ground and dark oaks. From openly licensed photos of the city, so typical and not measured.",
+  "walls": [
+    "#f1ece1",
+    "#eee4d2",
+    "#e6d8bf",
+    "#f4f1ea",
+    "#d8c4a4",
+    "#e9dfd0"
+  ],
+  "roofs": [
+    "#c4bfb4",
+    "#a9a49a",
+    "#b4735a"
+  ],
+  "ground": "#ada288",
+  "road": "#67676a",
+  "green": "#6f7d4b",
+  "tiles": [
+    "#a9583f",
+    "#b56a4e",
+    "#9c5440",
+    "#b9785c",
+    "#8f7767"
+  ],
+  "glass": 0.25,
+  "clear": 30000
+}

@@ -44,7 +44,7 @@ test("the same roads get the same fleet, and the original draws still put every 
     assert.equal(matrix.getMaxScaleOnAxis(), 1);
   }
   const rain = city.scene.children.find((m) => m.isLineSegments && m.geometry.attributes.aEnd);
-  assert.deepEqual(Array.from(rain.geometry.attributes.position.array.slice(0, 3)), [(rand() - 0.5) * 1000, rand() * 320, (rand() - 0.5) * 1000].map(Math.fround));
+  assert.deepEqual(Array.from(rain.geometry.attributes.position.array.slice(0, 3)), [rand(), rand(), rand()].map(Math.fround));
   city.close(true);
   for (const [i, c] of cars.entries()) {
     traffic.getMatrixAt(i, matrix);

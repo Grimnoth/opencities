@@ -7,7 +7,7 @@ import test from "node:test";
 import { UNSURE, resultOf } from "../scripts/claude-review.mjs";
 import { clear, look, wordsOf } from "../scripts/decided.mjs";
 import { MARKER } from "../src/lib/decisions.ts";
-import { backWhy, clearWords, joinMain, openHeads, mayClear, onlyMissing, mergers, mergersOf, ownReview, ownRuns, pullUrl, readOne, twinsFor, twinsNow, twinsOf, minutesLeft, readPull, reasonFor, broken, landed, smallOnes, still, stopped, toThank } from "../scripts/auto-merge.mjs";
+import { backWhy, clearWords, joinMain, openHeads, mayClear, onlyMissing, mergers, mergersOf, ownReview, ownRuns, placesAt, pullUrl, readOne, twinsFor, twinsNow, twinsOf, minutesLeft, readPull, reasonFor, broken, landed, smallOnes, still, stopped, toThank } from "../scripts/auto-merge.mjs";
 
 const file = (path, more) => ({ path, change: "ADDED", mode: "100644", text: "{}", ...more });
 const good = { draft: false, conflicts: false, labels: [], touched: undefined, review: "SUCCESS", checks: ["places", "tests", "build"].map((name) => ({ name, app: "github-actions", from: "pull_request /william-wei-zhu/opencities/actions/workflows/check.yml", result: "SUCCESS" })), files: [file("places/pl/krakow/buildings/w1.json"), file("places/pl/krakow/SOURCES.md", { change: "MODIFIED", text: "Sources" })] };
@@ -78,7 +78,7 @@ const pair = (...more) => list({ number: 7, headRefOid: "a" }, ...more);
 const pages = (twins, other) => async (q) => q.startsWith("pullRequests(") ? { pullRequests: twins && { ...twins, pageInfo: {} } } : other;
 const claude = (state, description, createdAt = day(19)) => ({ context: "claude-review", state, description, createdAt, creator: { login: "github-actions" } });
 const checkRuns = good.checks.map((c) => ({ name: c.name, conclusion: "SUCCESS", checkSuite: { app: { slug: c.app }, workflowRun: { event: "pull_request", workflow: { resourcePath: c.from.slice(13) } } } }));
-const reads = async (mark, { says: answer = claude("SUCCESS", "Claude passed it"), oid = "a", trains = true, table = async () => people, checks = checkRuns, twins = pair(), changed = null, since = async () => null, ...more } = {}) => (await readPull(7, { quick: true, trains, changed, since, table: table ?? undefined, asks: pages(twins, { pullRequest: {
+const reads = async (mark, { says: answer = claude("SUCCESS", "Claude passed it"), oid = "a", trains = true, table = async () => people, checks = checkRuns, twins = pair(), changed = null, since = async () => null, main = null, cwd = ".", ...more } = {}) => (await readPull(7, { quick: true, trains, changed, since, main, cwd, table: table ?? undefined, asks: pages(twins, { pullRequest: {
   number: 7, title: "New code", state: "OPEN", isDraft: false, mergeable: "MERGEABLE", baseRefName: "main", headRefName: "x", headRefOid: "a", author: { login: "cat" }, labels: list(), comments: list(), reviews: list(), files: list({ path: "site/x.mjs", changeType: "ADDED" }),
   commits: { nodes: [{ commit: { oid, status: mark && { context: mark }, statusCheckRollup: { contexts: list(...checks, answer) } } }] }, ...more,
 } }) }));
@@ -96,7 +96,9 @@ test("a maintainer clears one commit for a train, also when it is code", async (
   assert.match(await says(cleared(), { oid: "older" }), /just changed/);
 });
 test("a mark names the main that was read, and stops counting once main changed one of its files", async () => {
-  for (const read of ["", "0123456789a", "0123456789AB", "0123456789ab "]) assert.match(await says(cleared({ description: `#7 cleared by bo for the next merge train${read && `, read on main ${read}`}` })), /it changes site/, read);
+  for (const read of ["", "0123456789a", "0123456789AB", "0123456789ab "]) assert.match(await says(cleared({ description: `#7 cleared by bo for the next merge train${read && `, on main ${read}`}` })), /it changes site/, read);
+  assert.equal(await says(cleared({ description: "#7 cleared by bo for the next merge train, read on main 0123456789ab" })), null, "in the words that marks had before");
+  for (const words of ["seen on main 0123456789ab", "read on main 0123456789ab, on main 0123456789ab", "read on main 0123456789ab, read on main 0123456789ab"]) assert.match(await says(cleared({ description: `#7 cleared by bo for the next merge train, ${words}` })), /it changes site/, words);
   const asked = [], since = async (...a) => { asked.push(a); return "main has changed site/x.mjs since someone read it"; };
   assert.match(await says(cleared(), { since, changed: [{ path: "site/x.mjs", mode: "100644" }] }), /main has changed site\/x\.mjs since someone read it/);
   assert.deepEqual(asked[0].slice(1, 3), ["0123456789ab", null]);
@@ -132,6 +134,51 @@ test("those who merge only cities and parks clear only files of places, all of t
   assert.equal(ok(["places/pl/krakow/x.json"], "cy"), false);
   assert.ok(ok(null, "bo", "bo") && ok(["site/x.mjs"], "BO"));
 });
+test("they also clear a place's own build script and drawing scripts, when the place itself changes and it is clear whose they are", () => {
+  const main = ["pl/krakow", "us/san-jose", "mx/san-jose-del-cabo", "es/granada", "ni/granada", "us/portland", "us/bath"], ok = (files, login = "ann", author = "cat", places = main) => mayClear(people, login, author, files, places);
+  const krakow = "places/pl/krakow/scene.json", builder = (id) => `packages/opencities/src/builder/cities/${id}.mjs`, art = (name) => `site/scripts/art/${name}`, data = (name) => `packages/opencities/src/builder/cities/data/${name}.json`;
+  for (const extra of [builder("pl-krakow"), art("krakow.mjs"), art("krakow.json"), art("krakow-old-town.mjs"), art("krakow-plan.py"), data("pl-krakow"), data("pl-krakow-roofs")]) assert.ok(ok([krakow, extra]), extra);
+  assert.ok(ok([krakow, builder("pl-krakow"), art("krakow-wawel.mjs"), art("krakow-wawel.json")]));
+  assert.equal(ok([builder("pl-krakow"), art("krakow.mjs")]), false, "scripts alone");
+  assert.equal(ok([krakow, art("krakow.mjs")], "ann", "Ann"), false, "their own");
+  assert.equal(ok([data("pl-krakow")]), false, "data alone");
+  assert.equal(ok([krakow, art("krakow.mjs")], "cy"), false, "somebody in another row");
+  assert.equal(ok([krakow, art("krakow.mjs")], "ann", "cat", []), false, "without the places on main nobody knows whose it is");
+  // Another place's, shared code, and everything else.
+  for (const extra of [builder("us-bath"), art("bath.mjs"), builder("us-krakow"), art("krakowska.mjs"), art("car.mjs"), art("deep/krakow.mjs"), art("krakow.sh"), data("us-bath"), data("us-krakow"), data("pl-krakowska"), data("deep/pl-krakow"), "packages/opencities/src/builder/cities/data/pl-krakow.mjs", "packages/opencities/src/builder/cities/pl-krakow.json", "packages/opencities/src/builder/poland.mjs", "packages/opencities/src/engine/x.ts", "packages/opencities/tests/krakow.test.mjs", "site/tests/krakow.test.mjs", "BUILDING.md", "package.json", ".github/workflows/check.yml", "site/scripts/art/../krakow.mjs", "site/scripts/krakow.mjs"]) assert.equal(ok([krakow, builder("pl-krakow"), extra]), false, extra);
+  // Names that begin alike: the longest that fits decides.
+  const jose = "places/us/san-jose/scene.json", cabo = "places/mx/san-jose-del-cabo/scene.json";
+  assert.ok(ok([jose, art("san-jose-cathedral.mjs")])); assert.ok(ok([cabo, art("san-jose-del-cabo-church.mjs")]));
+  assert.equal(ok([jose, art("san-jose-del-cabo.mjs")]), false); assert.equal(ok([cabo, art("san-jose-cathedral.mjs")]), false);
+  assert.equal(ok([jose, builder("mx-san-jose-del-cabo")]), false);
+  // The same name in two countries: a drawing script could be either's, but the builder's file names the country.
+  const granada = "places/es/granada/scene.json";
+  assert.equal(ok([granada, art("granada-alhambra.mjs")]), false); assert.equal(ok([granada, "places/ni/granada/scene.json", art("granada.mjs")]), false); assert.ok(ok([granada, builder("es-granada"), data("es-granada-walls")]));
+  assert.equal(ok(["places/us/portland-maine/place.json", data("us-portland-maine")]), false, "data that could be Portland's");
+  assert.ok(ok(["places/fr/albi/place.json", data("fr-albi-walls")]));
+  // A new place counts with its place.json, and also makes a name unclear.
+  assert.ok(ok(["places/fr/albi/place.json", builder("fr-albi"), art("albi.mjs"), art("albi-cathedral.mjs")]));
+  assert.equal(ok(["places/us/krakow-wawel/place.json", art("krakow-wawel.mjs")]), false, "a new place never takes a script that fits a place on main");
+  assert.ok(ok(["places/us/portland-maine/place.json", builder("us-portland-maine")])); assert.equal(ok(["places/us/portland-maine/place.json", art("portland-maine.mjs")]), false, "also when it could be its own");
+  assert.equal(ok(["places/us/car/x.json", art("car.mjs")]), false, "a lone file makes no place");
+  assert.equal(ok(["places/gb/bath/place.json", art("bath-abbey.mjs")]), false);
+  assert.ok(ok([krakow, "site/x.mjs"], "bo", "bo"), "those with everything still clear everything");
+});
+test("a train reads the places from the main that it goes onto, and counts a mark on a place with its own scripts", async () => {
+  const at = mkdtempSync(join(tmpdir(), "places-")), git = (...a) => execFileSync("git", a, { cwd: at, encoding: "utf8" }).trim();
+  try {
+    git("init", "-q", "-b", "main");
+    for (const d of ["pl/krakow/buildings", "us/bath"]) mkdirSync(join(at, "places", d), { recursive: true });
+    for (const f of ["README.md", "pl/krakow/place.json", "pl/krakow/buildings/w1.json", "us/bath/place.json"]) writeFileSync(join(at, "places", f), "{}");
+    git("add", "."); git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x");
+    const main = git("rev-parse", "HEAD"), ann = { login: "ann", __typename: "User" };
+    assert.deepEqual(await placesAt(main, at), ["pl/krakow", "us/bath"]); assert.deepEqual(await placesAt(null, at), []); assert.deepEqual(await placesAt("0".repeat(40), at), []);
+    const paths = (...all) => list(...all.map((path) => ({ path, changeType: "ADDED" }))), read = (files) => reads(cleared({ creator: ann }), { files, main, cwd: at });
+    assert.ok((await read(paths("places/pl/krakow/x.json", "site/scripts/art/krakow.mjs"))).cleared);
+    assert.equal((await read(paths("places/pl/krakow/x.json", "site/scripts/art/bath.mjs"))).cleared, undefined);
+    assert.equal((await read({ ...paths("places/pl/krakow/x.json", "site/scripts/art/krakow.mjs"), totalCount: 101 })).cleared, undefined, "a list that GitHub cut short");
+  } finally { rmSync(at, { recursive: true }); }
+});
 test("a mark counts only for the pull request that it names, and never on a commit that another open one has", async () => {
   for (const more of [{ targetUrl: pullUrl(8) }, { targetUrl: undefined }, { description: clearWords(8, "bo", "0123456789ab") }, { description: clearWords(7, "ann", "0123456789ab") }, { description: "Cleared by bo for the next merge train" }]) assert.match(await says(cleared(more)), /it changes site/);
   // A pull request from another copy of the repository shows only in the list of open ones, so an incomplete list counts as no answer.
@@ -146,6 +193,11 @@ test("a mark counts only for the pull request that it names, and never on a comm
   const [after, paged] = two({ totalCount: 2, nodes: [{ number: 9, headRefOid: "a" }], pageInfo: {} });
   assert.deepEqual(await openHeads(paged), { totalCount: 2, nodes: [{ number: 7, headRefOid: "a" }, { number: 9, headRefOid: "a" }] }); assert.deepEqual(after, ["null", '"x"']);
   assert.match(twinsOf(await openHeads(two({ totalCount: 3, nodes: [{ number: 9, headRefOid: "b" }], pageInfo: {} })[1]), 7, "a"), /didn't list/);
+  // Without a way to ask, it asks with gh, as it always did.
+  const at = mkdtempSync(join(tmpdir(), "heads-")), path = process.env.PATH;
+  writeFileSync(join(at, "gh"), `#!/bin/sh\necho '${JSON.stringify({ data: { repository: { pullRequests: { totalCount: 1, nodes: [{ number: 7, headRefOid: "a" }], pageInfo: {} } } } })}'\n`, { mode: 0o755 });
+  process.env.PATH = `${at}:${path}`;
+  try { assert.deepEqual(await openHeads(), { totalCount: 1, nodes: [{ number: 7, headRefOid: "a" }] }); } finally { process.env.PATH = path; rmSync(at, { recursive: true }); }
   // The list must name each pull request once, and this one at exactly the commit that lands.
   const heads = (...nodes) => ({ totalCount: nodes.length, nodes: nodes.map(([number, headRefOid]) => ({ number, headRefOid })) });
   assert.equal(twinsOf(heads([7, "a"], [9, "b"]), 7, "a"), null);
@@ -179,7 +231,13 @@ test("a mark never counts for one that takes a change back, and a cleared one ne
   assert.equal(await still(pull, gone, async () => ({ files: ["a.json"], sha: "a", why: null, cleared: true })), null);
 });
 test("a later mark takes it back, also for a small change", async () => {
-  for (const state of ["FAILURE", "ERROR", "PENDING", undefined]) for (const path of ["site/x.mjs", "places/pl/krakow/buildings/w1.json"]) assert.match(await says(cleared({ state }), { files: list({ path, changeType: "ADDED" }) }), /took it off/);
+  for (const state of ["FAILURE", "ERROR", "PENDING", undefined]) for (const path of ["site/x.mjs", "places/pl/krakow/buildings/w1.json"]) assert.match(await says(cleared({ state }), { files: list({ path, changeType: "ADDED" }) }), /took it off|bo said not yet/);
+});
+test("a small change waits when somebody said not yet or took it off, and no other mark matters to it", async () => {
+  const small = { trains: false, files: list({ path: "places/pl/krakow/buildings/w1.json", changeType: "ADDED" }) }, stands = await says(null, small);
+  assert.doesNotMatch(`${stands}`, /bo/);
+  for (const mark of [undefined, cleared(), cleared({ state: "ERROR" }), cleared({ state: "EXPECTED" })]) assert.equal(await says(mark, small), stands, mark?.state);
+  assert.equal(await says(cleared({ state: "PENDING" }), small), "bo said not yet"); assert.equal(await says(cleared({ state: "FAILURE" }), small), "bo took it off the train");
 });
 test("a cleared one still needs everything else", async () => {
   assert.match(await says(cleared(), { labels: list({ name: "hold" }) }), /hold/);

@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { daysTo, flowsOf, groundOf, pulseOf, readPulls } from "../src/lib/metrics.ts";
 import { filesFor, kindOf, landingOf, pullOf, questionFor, readLive, readQueue, shapeQueue, tabOf } from "../src/lib/queue.ts";
+import { kindsOf } from "../scripts/kinds.mjs";
+import { byItself, kindsBy, letsIn, offers } from "../src/lib/rules.ts";
 import { titled } from "../src/lib/titled.ts";
 
 // Answers as GitHub gives them, cut down to what the pages read.
@@ -16,7 +18,7 @@ const node = (more = {}) => ({
   ...more,
   commits: { nodes: [{ commit: { status: more.mark ? { context: more.mark } : null, statusCheckRollup: { contexts: { nodes: more.contexts ?? [...PASSED, claude("SUCCESS", null, "github-actions", `https://github.com/william-wei-zhu/opencities/pull/${more.number ?? 1}#review-1`)] } } } }] },
 });
-const said = (state, login = "will", authorAssociation = "OWNER") => ({ state, authorAssociation, author: { login } });
+const said = (state, login = "will", authorAssociation = "OWNER") => ({ state, authorAssociation, author: { login }, commit: { oid: "a".repeat(40) } });
 const stateOf = (more) => { const p = pullOf(node(more), live); return [p.state, p.why]; };
 
 const kinds = (paths, total = paths.length) => kindOf(paths.map((p) => typeof p === "string" ? { path: p, changeType: "MODIFIED" } : p), total, live);
@@ -57,11 +59,16 @@ test("a new place brings its own code and stays a place, as the guide asks", () 
 test("each pull request waits for whoever has to act next", () => {
   assert.deepEqual(stateOf({ labels: { nodes: [{ name: "hold" }] }, isDraft: true }), ["hold", []], "hold comes first");
   assert.deepEqual(stateOf({ mark: { state: "SUCCESS", creator: { login: "andyszy" } } }), ["train", [{ k: "train", who: "andyszy" }]]);
-  assert.equal(stateOf({ mark: { state: "PENDING", creator: { login: "andyszy" } } })[0], "ready", "a train mark that isn't green is no mark");
+  assert.equal(stateOf({ mark: { state: "ERROR", creator: { login: "andyszy" } } })[0], "ready", "a train mark that isn't green is no mark");
   assert.deepEqual(stateOf({ isDraft: true, mergeable: "CONFLICTING" }), ["author", [{ k: "draft" }, { k: "conflicts" }]]);
+  assert.deepEqual(stateOf({ mergeable: "CONFLICTING" }), ["reviewer", [{ k: "conflicts" }]], "a conflict alone still waits for a person");
   assert.deepEqual(stateOf({ contexts: [run("places", "FAILURE"), run("tests", "SUCCESS"), run("build", "SUCCESS"), claude("SUCCESS")] }), ["author", [{ k: "check", name: "places" }]]);
   assert.deepEqual(stateOf({ contexts: [...PASSED, claude("FAILURE")] }), ["author", [{ k: "claude" }]]);
   assert.deepEqual(stateOf({ reviews: { nodes: [said("APPROVED"), said("CHANGES_REQUESTED", "andyszy", "MEMBER")] } }), ["author", [{ k: "changes", who: "andyszy" }]]);
+  const later = { state: "PENDING", createdAt: "2026-05-02T00:00:00Z", creator: { __typename: "User", login: "will" } }, notYet = { k: "changes", who: "will", at: later.createdAt };
+  assert.deepEqual([stateOf({ mark: later }), stateOf({ mark: later, reviews: { nodes: [said("CHANGES_REQUESTED")] } })], [["author", [notYet]], ["author", [notYet]]], "a Not yet from the review queue");
+  assert.deepEqual([stateOf({ mark: later, labels: { nodes: [{ name: "hold" }] } }), stateOf({ isDraft: true, labels: { nodes: [{ name: "hold" }] } })], [["hold", [notYet]], ["hold", []]], "also on hold, so its card doesn't ask again");
+  assert.equal(stateOf({ reviews: { nodes: [{ ...said("CHANGES_REQUESTED"), commit: { oid: "b".repeat(40) } }] } })[0], "reviewer", "the author has pushed since, so somebody has to look again");
   assert.deepEqual(stateOf({ reviews: { nodes: [said("CHANGES_REQUESTED"), said("APPROVED")] } }), ["ready", [{ k: "approved", who: "will" }]], "the latest say counts");
   assert.deepEqual(stateOf({ reviews: { nodes: [said("CHANGES_REQUESTED"), said("DISMISSED")] } }), ["reviewer", []], "a dismissed review asks nothing, but the job for small changes leaves one that a person started on to that person");
   assert.deepEqual(stateOf({ reviews: { nodes: [said("APPROVED", "ana")] }, files: { totalCount: 1, nodes: [{ path: "site/src/app/page.tsx" }] } }), ["reviewer", []], "nobody approves their own");
@@ -88,18 +95,30 @@ test("a person is asked only about what nothing else will move", () => {
   const done = PASSED.map((c) => ({ ...c, completedAt: "2026-05-01T12:00:00Z" })), tab = (more, hours = 0) => { const p = pullOf(node(more), live, [], at(hours)); return p.slow ? `${tabOf(p)}, slow` : tabOf(p); };
   assert.equal(tab({}), "auto", "a small change that passed lands by itself");
   assert.equal(tab(SITE), "person");
+  assert.equal(tab({ mergeable: "CONFLICTING" }), "person", "a small change with a conflict, which nothing lands by itself");
   assert.equal(tab({ contexts: [...PASSED, claude("PENDING", "Claude isn't sure, so a person decides")] }), "person", "a small change that Claude isn't sure of");
   assert.equal(tab({ contexts: [...PASSED, claude("PENDING", "Two reviews answered at once, so a person decides")] }), "person", "every wait that ends with a person");
   assert.equal(tab({ reviews: { nodes: [said("COMMENTED")] } }), "person", "the job leaves one that somebody reviewed to them");
+  assert.equal(tab({ mark: { state: "FAILURE", creator: { login: "andyszy" } } }), "person", "nor does it land one that somebody took off a train");
+  assert.equal(pullOf(node({ mark: { state: "FAILURE", creator: { login: "andyszy" } } }), live).helper, "andyszy", "so its card names them");
   assert.equal(tab({ ...SITE, labels: { nodes: [{ name: "hold" }] } }), "author");
   assert.equal(tab({ ...SITE, isDraft: true }), "author");
   assert.equal(tab({ ...SITE, mark: { state: "SUCCESS", creator: { login: "andyszy" } } }), "auto");
   assert.equal(tab({ ...SITE, contexts: done }, 0.9), "auto", "Claude still has time");
   assert.equal(tab({ ...SITE, contexts: done }, 1.1), "person, slow", "no word from Claude for an hour");
   assert.equal(tab({ ...SITE, contexts: [...done, claude("PENDING", "Claude is reading it")] }, 1.1), "person, slow");
+  const cleared = (hours) => tab({ ...SITE, contexts: done, mark: { state: "SUCCESS", createdAt: "2026-05-01T12:00:00Z", creator: { login: "andyszy" } } }, hours);
+  assert.deepEqual([cleared(1.9), cleared(2.1)], ["auto", "person, slow"], "a mark that no train has taken for two hours asks a person again");
   assert.equal(tab({ ...SITE, contexts: [done[0], done[1], run("build", null)] }, 9), "auto", "a check that still runs isn't slow: GitHub stops it");
   const none = (hours) => { const n = node({ ...SITE, contexts: [] }); n.commits.nodes[0].commit.committedDate = "2026-05-01T12:00:00Z"; return tabOf(pullOf(n, live, [], at(hours))); };
   assert.deepEqual([none(0.5), none(2)], ["auto", "person"], "checks that never started");
+});
+
+test("a second read leaves one to a person when it says anything but yes", () => {
+  const read = (state, description, login) => pullOf(node({ contexts: [...PASSED, { ...claude(state, description, login), context: "claude-second-read" }] }), live).second;
+  assert.equal(pullOf(node(), live).second, false);
+  assert.deepEqual([read("SUCCESS", "Claude found nothing to stop it"), read("PENDING", "Claude is reading it again"), read("FAILURE", "Claude found something to change", "ana")], [false, false, false], "nor does anybody else's word count");
+  assert.deepEqual([read("FAILURE", "Claude found something to change"), read("ERROR", "Claude couldn't review it, so a person decides"), read("PENDING", "Claude isn't sure, so a person decides")], [true, true, true]);
 });
 
 const mark = (state, login = "andyszy", type = "User") => ({ nodes: [{ commit: { status: { context: { state, creator: { login, __typename: type } } } } }] });
@@ -136,11 +155,11 @@ test("an open page reads its list again by number, 25 at a time", async () => {
 });
 
 test("checks, Claude and who is asked are read as they are", () => {
-  const p = pullOf(node({ contexts: [...PASSED, run("tests", "FAILURE"), run("sizes", "SUCCESS", "Sizes"), run("places", "SUCCESS", "Other"), claude("PENDING")], assignees: { nodes: [{ login: "will" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "andyszy" } }, { requestedReviewer: { login: "will" } }, { requestedReviewer: null }] } }), live);
-  assert.deepEqual(p.checks, [{ name: "places", result: "pass" }, { name: "tests", result: "fail" }, { name: "build", result: "pass" }, { name: "sizes", result: "pass" }], "two runs of one job must both pass");
+  const p = pullOf(node({ contexts: [...PASSED, run("tests", "FAILURE"), run("counts", "FAILURE", "Other"), run("places", "SUCCESS", "Other"), claude("PENDING")], assignees: { nodes: [{ login: "will" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "andyszy" } }, { requestedReviewer: { login: "will" } }, { requestedReviewer: null }] } }), live);
+  assert.deepEqual(p.checks, [{ name: "places", result: "pass" }, { name: "tests", result: "fail" }, { name: "build", result: "pass" }], "two runs of one job must both pass");
   assert.equal(p.claude, "reading");
   assert.deepEqual(p.assigned, ["will", "andyszy"]);
-  assert.deepEqual(pullOf(node({ contexts: [] }), live).checks.map((c) => c.result), ["none", "none", "none"], "sizes is left out when it didn't run");
+  assert.deepEqual(pullOf(node({ contexts: [] }), live).checks.map((c) => c.result), ["none", "none", "none"]);
 });
 
 test("titles are shown without a country, as on the contributors page", () => {
@@ -164,7 +183,7 @@ test("the queue is grouped by state, oldest first, with main, release and what m
   assert.deepEqual(q.merged.map((m) => [m.number, m.title, m.author]), [[8, "Add Turku", "ana"], [7, "Tidy", null]]);
   assert.equal(q.mergedCount, 140, "the count is GitHub's, the list only the newest hundred");
   assert.deepEqual([q.main, q.running, q.behind], [{ result: "fail", sha: "c1" }, true, 4]);
-  assert.deepEqual(shapeQueue([page([])], live, "x"), { at: "x", pulls: [], merged: [], mergedCount: 0, more: false, main: null, running: false, behind: null });
+  assert.deepEqual(shapeQueue([page([])], live, "x"), { at: "x", pulls: [], merged: [], mergedCount: 0, more: false, tip: null, main: null, running: false, behind: null });
 });
 
 test("the queue reads every page, and says when it is only a part", async () => {
@@ -320,4 +339,38 @@ test("a window is compared with the one before it, with or without pull request 
   assert.equal(flowsOf([], closed, null, 30, now, read).now, null);
   assert.equal(flowsOf([], closed, saved.slice(0, 2), 30, now, read).now, null, "a list that ends before GitHub was asked leaves a gap");
   assert.equal(flowsOf([], closed, saved.slice(0, 2), 1, now, read).now.people, null, "someone could have merged first in that gap");
+});
+
+test("the lists show a newcomer's guide as asking a person, and their translation as landing by itself", () => {
+  const now = (on) => ({ everything: ["ann"], back: [], secondRead: false, rules: { kinds: { words: { on, by: null, at: null } }, first: [], known: [] } });
+  const guide = "BUILDING.md", french = "site/src/i18n/fr.json", one = (login, ...paths) => pullOf(node({ author: { login }, files: { totalCount: paths.length, nodes: paths.map((path) => ({ path, changeType: "MODIFIED" })) } }), live);
+  for (const [who, paths, lands] of [["ana", [guide], false], ["Ann", [guide], true], ["ana", [french], true], ["ana", [french, guide], false], ["Ann", [french, guide], true]]) {
+    const p = one(who, ...paths), said = `${who}: ${paths}`;
+    assert.equal(byItself(p, now(true)), lands, said);
+    assert.deepEqual([letsIn([p], now(false), ["words"]), offers(p, now(false))], lands ? [[1], ["words"]] : [[], null], said);
+    // The same as what a merge train says about it.
+    assert.deepEqual(kindsBy(p, now(true)), kindsOf(paths, { author: who, people: new Map([["ann", "all"]]), live }), said);
+  }
+});
+
+test("the queue says when a maintainer spoke last about the newest commit, until its author answers", () => {
+  const says = (login, hour, authorAssociation = "CONTRIBUTOR") => ({ createdAt: `2026-05-02T0${hour}:00:00Z`, authorAssociation, author: { login } });
+  const spoke = (comments, reviews = []) => { const n = node({ comments: { nodes: comments }, reviews: { nodes: reviews } }); n.commits.nodes[0].commit.committedDate = "2026-05-02T02:30:00Z"; return pullOf(n, live).spoke; };
+  const will = (hour) => says("will", hour, "MEMBER");
+  assert.equal(spoke([]) ?? null, null);
+  assert.deepEqual(spoke([will(3)]), { who: "will", at: "2026-05-02T03:00:00Z", yes: false });
+  assert.equal(spoke([will(1)]) ?? null, null, "before the newest commit");
+  assert.equal(spoke([will(3), says("ana", 4)]) ?? null, null, "its author answered");
+  assert.equal(spoke([will(3), says("mallory", 4)])?.who, "will", "somebody else is no answer");
+  assert.equal(spoke([says("mallory", 4)]) ?? null, null);
+  assert.equal(spoke([], [{ ...said("APPROVED"), submittedAt: "2026-05-02T05:00:00Z" }])?.yes, true, "an approval");
+});
+
+test("the queue says how far a change reaches, and who holds it", () => {
+  const p = (paths, more = {}) => pullOf(node({ files: { totalCount: paths.length, nodes: paths.map((path) => ({ path })) }, ...more }), live);
+  assert.deepEqual([p(["places/us/boston/scene.json"]), p(["places/us/boston/scene.json", "BUILDING.md"]), p(["BUILDING.md", ".github/workflows/check.yml"])].map((x) => x.reach), ["places", "site", "github"]);
+  const own = (paths) => pullOf(node({ files: { totalCount: paths.length, nodes: paths.map((path) => ({ path })) } }), live, ["boston", "bath"].map((name) => ({ id: `us/${name}`, name, region: null, country: "US", names: {} }))).reach;
+  assert.equal(own(["places/us/boston/scene.json", "site/scripts/art/boston.mjs", "packages/opencities/src/builder/cities/us-boston.mjs"]), "places", "with its own scripts"); assert.equal(own(["places/us/boston/scene.json", "site/scripts/art/bath.mjs"]), "site");
+  assert.equal(p(["places/us/boston/scene.json"], { files: { totalCount: 200, nodes: [{ path: "places/us/boston/scene.json" }] } }).reach, "site", "a list GitHub cut short");
+  assert.deepEqual(p(["BUILDING.md"], { assignees: { nodes: [{ login: "andyszy" }] }, reviewRequests: { nodes: [{ requestedReviewer: { login: "will" } }] } }).owners, ["andyszy"], "a person who was only asked for a review holds nothing");
 });

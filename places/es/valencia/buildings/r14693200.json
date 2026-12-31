@@ -1,0 +1,44 @@
+{
+  "id": "r14693200",
+  "name": "Museu de les Ciències Príncipe Felipe",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 55,
+      "source": "https://en.wikipedia.org/wiki/City_of_Arts_and_Sciences",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/14693200"
+  ],
+  "notes": "Kept very plain on purpose, because the design is recent. One long block with a pitched roof, from OpenStreetMap's outline. The levels below the top are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          39.454989,
+          -0.350994
+        ],
+        [
+          39.455515,
+          -0.350412
+        ],
+        [
+          39.456693,
+          -0.3522
+        ],
+        [
+          39.456167,
+          -0.352781
+        ]
+      ],
+      "top": 55,
+      "wall": "#eceae3",
+      "roofColor": "#e4e2da",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 27
+    }
+  ]
+}

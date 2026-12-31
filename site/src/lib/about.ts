@@ -18,9 +18,19 @@ export const web = (site?: string) => {
   return link && /^https?:\/\/([\p{L}\p{N}-]+\.)+\p{L}[\p{L}\p{N}-]+\.?(:\d+)?([/?#]\S*)?$/iu.test(link) ? link : undefined;
 };
 
+/** A map id's own page on OpenStreetMap: n is a node, w a way and r a relation. */
+export const mapPage = (id: string) => `https://www.openstreetmap.org/${id[0] === "n" ? "node" : id[0] === "w" ? "way" : "relation"}/${id.slice(1)}`;
+/** Where the number follows the street, and what stands between them. Everywhere else it comes first, as in `about.json`. */
+const AFTER: Record<string, string> = { ...Object.fromEntries("ar at be bg ch cl co cu cz de dk ee fi gr hr hu id il is kr lt lv mx nl no pe pl ro rs se si sk tr".split(" ").map((c) => [c, " "])), ...Object.fromEntries("br by es it kz pt ru ua".split(" ").map((c) => [c, ", "])) };
+/** An address the way people write it there: "Berliner Allee 10" in Germany and "Via Appia, 10" in Italy. One that can't be split for sure, such as "46 1 Sierpnia", stays as it is. */
+export const addressAs = (address: string | undefined, place: Place["id"]) => {
+  const between = AFTER[place.slice(0, 2)], [, number, street] = (between && address?.match(/^(\d[^\s,]*(?:, ?\d[^\s,]*)*) (\p{L}[\p{L}\p{M}.'’"״׳].*)$/u)) || [];
+  return number ? `${street.split(";")[0]}${between}${number}` : address;
+};
+
 const pieces = new Map<string, Promise<Record<string, About>>>();
 export function aboutBuilding(place: Place["id"], id: string): Promise<About> {
   const url = `/places/${place}/about/${pieceOf(id)}.json`;
   if (!pieces.has(url)) pieces.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.json(); }).catch(() => { pieces.delete(url); return {}; }));
-  return pieces.get(url)!.then((all) => all[id] ?? {});
+  return pieces.get(url)!.then((all) => ({ ...all[id], address: addressAs(all[id]?.address, place) }));
 }

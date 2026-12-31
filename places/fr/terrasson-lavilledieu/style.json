@@ -1,0 +1,12 @@
+{
+  "about": "Cream, gray and sand render and blond limestone, with a little pink, under dark steep slate, on a wooded hillside over the river. Newer houses have pale clay tiles.",
+  "walls": ["#e3dac6", "#d9ccb1", "#ebe5d8", "#cbbd9f", "#d2cdc2", "#c4b594", "#dfc9b4"],
+  "roofs": ["#8d9094", "#a5a6a5", "#73787e"],
+  "ground": "#8f966e",
+  "road": "#66676a",
+  "green": "#5f7d42",
+  "tiles": ["#4e535a", "#565b62", "#474c53", "#5e6369"],
+  "wild": "#5d7345",
+  "glass": 0.15,
+  "rock": "#b5a88e"
+}

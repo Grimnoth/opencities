@@ -1,0 +1,40 @@
+{
+  "id": "w517933799",
+  "name": "National Museum of Modern and Contemporary Art, Seoul",
+  "by": "andyszy",
+  "facts": {
+    "height": {
+      "value": 12,
+      "source": "https://m.go.seoul.co.kr/news/2011/01/14/20110114014016",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.archdaily.com/775738/museum-of-modern-and-contemporary-art-mp-art-architects-plus-siaplan-consortium"
+  ],
+  "notes": "The red brick building of the former Defense Security Command, now the museum's entrance. The height is the most that the city allowed the museum here, 12 m or three floors, and the architects' drawing of this side shows about the same. The brick's color is from photos.",
+  "sections": [
+    {
+      "outline": [
+        [37.578376, 126.979865],
+        [37.578354, 126.980035],
+        [37.578771, 126.980154],
+        [37.579117, 126.980228],
+        [37.579149, 126.980029],
+        [37.579144, 126.980007],
+        [37.579122, 126.97999],
+        [37.579113, 126.979995],
+        [37.579104, 126.980029],
+        [37.57883, 126.979973],
+        [37.57883, 126.979956],
+        [37.578614, 126.979905],
+        [37.578596, 126.979916]
+      ],
+      "top": 12,
+      "wall": "#93564a",
+      "windows": "separate",
+      "roof": "flat",
+      "roofColor": "#8d8b86"
+    }
+  ]
+}

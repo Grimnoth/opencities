@@ -1,0 +1,6 @@
+{
+  "about": "Old houses in the center. Which kind of gable a house has isn't recorded here, so the mix of stepped, neck and bell gables and straight cornices is typical, and so are the colors.",
+  "rules": [
+    {"style": "canal-house", "height": [6, 15], "size": [30, 380], "share": 0.7, "area": [[52.006, 4.353], [52.006, 4.365], [52.0165, 4.365], [52.0165, 4.353]], "source": "https://gutenberg.org/files/60658/60658-h/60658-h.htm", "checked": "2026-12-30"}
+  ]
+}

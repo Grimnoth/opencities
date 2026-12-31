@@ -200,6 +200,8 @@ export function festive(plan: Christmas, center: readonly [number, number], grou
       const all = [...homes];
       for (let from = 0; from < all.length; from += 250) steps.push(() => {
         for (const [number, parts] of all.slice(from, from + 250)) {
+          // Nobody hangs lights on a lone hut without windows.
+          if (parts[0][5] === 3) continue;
           const rings = parts.map((p) => pairs(p.slice(10) as number[])), under = footing(ground, rings.flat()), main = parts.length > 1 ? 1 : 0;
           parts.forEach((p, i) => {
             if (i < main) return;

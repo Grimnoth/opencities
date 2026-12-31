@@ -160,7 +160,8 @@
       "license": "MIT",
       "url": "https://github.com/enmarc4/opencities/blob/2f530a244242fbed77a118c6e12262efb129a7aa/site/scripts/art/paral-lel.mjs",
       "used": "Torres Venecianes, Xemeneies de la Fecsa and Teatre Grec"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/barcelona-passeig-de-gracia.mjs","used":"Hexagonal tiles of the Passeig de Gràcia"}
   ],
   "view": {
     "at": [

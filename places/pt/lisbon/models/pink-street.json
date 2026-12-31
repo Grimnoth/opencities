@@ -1,0 +1,20 @@
+{
+  "id": "pink-street",
+  "name": "Pink Street",
+  "building": "w96358448",
+  "by": "andyszy",
+  "at": [
+    38.707142,
+    -9.143541
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/lisbon-pink-street.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "The pink asphalt of Rua Nova do Carvalho. It covers the part without cars on the map, through the arch under Rua do Alecrim. Openly licensed photos show pink on both sides of the arch and under it. The color is from them too. The width of the pink, 3.8 m between two white bands, is estimated from people in them and from the 8 m between the houses. The sidewalks are the map's own. Left out: the white lines across it, which only older photos show, and the umbrellas, terraces, signs and posts.",
+  "terrainFit": true,
+  "corners": [-424,5,234,-24,-5,-49,315,6,-89,-23,-5,-49,97,0,-47,22,5,49,82,-4,-92,11,4,53,102,0,-53,-5,4,55,203,12,60,12,-4,-53,97,7,57,-8,2,26,16,-4,-52],
+  "faces": [["#d6608f","plain",0,1,2,1,3,2,2,3,4,5,2,6,5,6,7,2,4,6,7,6,8,7,8,9,9,8,10,8,11,10,10,12,13,10,11,14,10,14,12]]
+}

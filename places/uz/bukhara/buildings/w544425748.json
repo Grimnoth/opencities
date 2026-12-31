@@ -1,0 +1,19 @@
+{
+  "id": "w544425748",
+  "name": "Kalyan Minaret",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 48,
+      "source": "https://en.wikipedia.org/wiki/Kalyan_Minaret",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/544425748",
+    "https://commons.wikimedia.org/wiki/File:Kalon_Minaret_(8145398812).jpg",
+    "https://commons.wikimedia.org/wiki/File:Kalan_Minaret_01.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kalan_Minaret_02.jpg"
+  ],
+  "notes": "The 3D model is in models/kalyan-minaret.json. 48 m is with the point on top, and 45.6 m without it. OpenStreetMap has 46.5 m."
+}

@@ -31,36 +31,39 @@ export const knownBridges = (bridges, p) => bridges.map((b) => {
   return { height: b.deck, whole: b.whole, near: ([u, v]) => { const x = u * 2, y = v * 2, t = ((x - q[0]) * (r[0] - q[0]) + (y - q[1]) * (r[1] - q[1])) / long ** 2; return t >= 0 && t <= 1 && Math.abs((x - q[0]) * (r[1] - q[1]) - (y - q[1]) * (r[0] - q[0])) / long < b.width + 20; } };
 });
 
-/** A bridge hung from its towers, or from its only one, by straight cables. Each tower's legs lean together and join below its tip, or stand upright with bars between them where `crossbars` says how high those are. */
+/**
+ * A bridge hung from its towers, or from its only one, by straight cables. Each tower's legs lean together and join below its tip, or stand upright with bars between them where `crossbars` says how high those are.
+ * `meet` is how high leaning legs join, and `attach` how high the lowest and the highest cable are fixed to a tower. `cables` says how far each row of cables is from the middle of the road.
+ */
 function shapeStayed(b, center, heightAt) {
-  const { to } = project(center), beams = [], n1 = (v) => Math.round(v * 10) / 10, half = b.width / 2, count = b.stays ?? 12;
+  const { to } = project(center), beams = [], n1 = (v) => Math.round(v * 10) / 10, half = b.width / 2, count = b.stays ?? 12, rows = b.cables ?? [-half, half];
   const beam = (color, thick, [x, y], z, [u, v], w) => beams.push([color, thick, n1(x), n1(y), n1(z * 2), n1(u), n1(v), n1(w * 2)]);
   const stops = [b.ends[0], ...b.towers.map((t) => t.at), b.ends[1]].map(([lat, lon]) => to({ lat, lon })), first = stops[1], last = b.towers.length > 1 ? stops.at(-2) : stops[2], long = Math.hypot(last[0] - first[0], last[1] - first[1]) || 1;
   const go = [(last[0] - first[0]) / long, (last[1] - first[1]) / long], along = (p) => (p[0] - first[0]) * go[0] + (p[1] - first[1]) * go[1];
   // The road may slope, so its height runs straight through the towers' own. With one tower, it is the drawn road's.
   const z0 = b.towers[0].deck ?? b.deck, z1 = b.towers.at(-1).deck ?? b.deck, spot = (s, m) => [first[0] + go[0] * s - go[1] * m * 2, first[1] + go[1] * s + go[0] * m * 2], road = (s) => (b.towers.length > 1 ? z0 + ((z1 - z0) * s) / long : (heightAt(spot(s, 0), 120) ?? z0));
   b.towers.forEach((t, i) => {
-    const s = along(stops[i + 1]), deck = road(s), meet = deck + (t.top - deck) * 0.72, foot = half + 5, tint = b.towerColor ?? b.color;
+    const s = along(stops[i + 1]), deck = road(s), meet = b.meet ?? deck + (t.top - deck) * 0.72, foot = b.towerWidth ? b.towerWidth / 2 : half + 5, thick = b.legThickness, tint = b.towerColor ?? b.color;
     // How far a leg is from the middle at some height.
     const leg = (z) => Math.max(0, (foot * (meet - z)) / (meet - deck));
+    // With no legs, the towers are buildings of the map.
     if (b.mast) {
       // One tapering pole between two roads, in short pieces because each piece has one thickness.
       const { base, tip, metalFrom = t.top, metal = tint } = b.mast, n = 14;
-      for (let k = 0; k < n; k++) { const [low, high] = [k, k + 1].map((v) => (t.top * v) / n), thick = base + (tip - base) * Math.min(1, ((k + 0.5) / n) * 1.15); beam((low + high) / 2 >= metalFrom ? metal : tint, thick, spot(s, 0), k ? low : -2, spot(s, 0), high); }
+      for (let k = 0; k < n; k++) { const [low, high] = [k, k + 1].map((v) => (t.top * v) / n), round = base + (tip - base) * Math.min(1, ((k + 0.5) / n) * 1.15); beam((low + high) / 2 >= metalFrom ? metal : tint, round, spot(s, 0), k ? low : -2, spot(s, 0), high); }
     } else if (b.crossbars) {
-      const thick = b.legThickness ?? 1.9;
-      for (const m of [-1, 1]) beam(tint, thick, spot(s, m * foot), -2, spot(s, m * foot), t.top);
-      for (const z of b.crossbars) beam(tint, thick * 0.8, spot(s, -foot), z, spot(s, foot), z);
-    } else {
-    for (const m of [-1, 1]) { beam(tint, 1.7, spot(s, m * (foot - 3)), -2, spot(s, m * foot), deck); beam(tint, 1.7, spot(s, m * foot), deck, spot(s, 0), meet); }
-    beam(tint, 1.9, spot(s, 0), meet - 2, spot(s, 0), t.top);
-    beam(tint, 1.2, spot(s, -foot), deck - 3, spot(s, foot), deck - 3);
+      for (const m of [-1, 1]) beam(tint, thick ?? 1.9, spot(s, m * foot), -2, spot(s, m * foot), t.top);
+      for (const z of b.crossbars) beam(tint, (thick ?? 1.9) * 0.8, spot(s, -foot), z, spot(s, foot), z);
+    } else if (b.legs !== 0) {
+      for (const m of [-1, 1]) { beam(tint, thick ?? 1.7, spot(s, m * (foot - 3)), -2, spot(s, m * foot), deck); beam(tint, thick ?? 1.7, spot(s, m * foot), deck, spot(s, 0), meet); }
+      beam(tint, thick ?? 1.9, spot(s, 0), meet - 2, spot(s, 0), t.top);
+      beam(tint, 1.2, spot(s, -foot), deck - 3, spot(s, foot), deck - 3);
     }
     for (const side of [i, i + 2]) {
       const end = along(stops[side]), outer = side === 0 || side === stops.length - 1, reach = outer ? end - s : (end - s) * 0.47;
       for (let k = 1; k <= count; k++) {
-        const at = s + reach * (0.12 + (0.88 * k) / count), high = deck + (t.top - deck) * (b.mast ? 0.46 + (0.48 * k) / count : 0.3 + (0.55 * k) / count);
-        for (const m of outer && b.backStays === "middle" ? [0] : [-1, 1]) beam(b.color, 0.16, spot(at, m * half), road(at), spot(s, b.mast ? 0 : m * (b.crossbars ? foot : leg(high))), high);
+        const at = s + reach * (0.12 + (0.88 * k) / count), high = b.attach ? b.attach[0] + ((b.attach[1] - b.attach[0]) * (k - 1)) / Math.max(1, count - 1) : deck + (t.top - deck) * (b.mast ? 0.46 + (0.48 * k) / count : 0.3 + (0.55 * k) / count);
+        for (const m of outer && b.backStays === "middle" ? [0] : rows) beam(b.color, b.cableThickness ?? 0.16, spot(at, m), road(at), spot(s, b.mast ? 0 : Math.sign(m) * (b.legs === 0 ? Math.min(Math.abs(m), foot) : b.crossbars ? foot : leg(high))), high);
       }
     }
   });
@@ -99,7 +102,28 @@ function shapeArch(b, center) {
   return { beams, cables: [] };
 }
 
-/** The towers and cables, or trusses, of a contributed bridge, as beams the viewer draws. */
+/** The height in meters of the raised road under a point in half meters, or null where none is close. Of two roads one above the other, it is the upper one's. */
+export const roadHeights = (decks) => (q, within = 60) => {
+  const found = [];
+  for (const [width, ...f] of decks) if (width >= 2) for (let i = 0; i + 5 < f.length; i += 3) {
+    const [x, y, z, u, v, w] = f.slice(i, i + 6), dx = u - x, dy = v - y, t = Math.max(0, Math.min(1, ((q[0] - x) * dx + (q[1] - y) * dy) / (dx * dx + dy * dy || 1))), d = Math.hypot(x + dx * t - q[0], y + dy * t - q[1]);
+    if (d < within) found.push([d, (z + (w - z) * t) / 2]);
+  }
+  const near = Math.min(...found.map(([d]) => d)) + 16;
+  return found.length ? Math.max(...found.filter(([d]) => d <= near).map(([, z]) => z)) : null;
+};
+
+/** How wide the raised roads beside each other at a point in half meters are together, in meters. */
+export const roadWidths = (decks) => (q) => {
+  const near = decks.flatMap(([width, ...f]) => { if (width < 2) return []; let best = Infinity; for (let i = 0; i + 5 < f.length; i += 3) { const dx = f[i + 3] - f[i], dy = f[i + 4] - f[i + 1], t = Math.max(0, Math.min(1, ((q[0] - f[i]) * dx + (q[1] - f[i + 1]) * dy) / (dx * dx + dy * dy || 1))); best = Math.min(best, Math.hypot(f[i] + dx * t - q[0], f[i + 1] + dy * t - q[1]) / 2); } return best < 30 ? [best + width / 2] : []; });
+  return near.length ? Math.max(...near) * 2 + 2 : 0;
+};
+
+/**
+ * The towers and cables, or trusses, of a contributed bridge, as beams the viewer draws.
+ * `ropes` is how far apart the vertical ropes of a suspension bridge are, in meters. `gathered` is for main cables that meet over the middle of the road at the towers.
+ * `braced` puts crosses between the legs: true for as many as fit above the road, or how many there are below and above it.
+ */
 export function shapeBridge(b, center, heightAt) {
   if (b.type === "stayed") return shapeStayed(b, center, heightAt);
   if (b.type === "arch") return shapeArch(b, center);
@@ -109,22 +133,38 @@ export function shapeBridge(b, center, heightAt) {
   const move = (p, m) => [p[0] + side[0] * m * 2, p[1] + side[1] * m * 2], n1 = (v) => Math.round(v * 10) / 10, deck = (p) => heightAt(p, 120) ?? b.deck;
   const beam = (color, half, p, z, q, w) => beams.push([color, half, n1(p[0]), n1(p[1]), n1(z * 2), n1(q[0]), n1(q[1]), n1(w * 2)]);
   const truss = b.type === "truss", half = b.width / 2, tint = b.towerColor ?? b.color;
-  for (const t of b.towers) {
+  // With no legs, the towers are buildings of the map.
+  for (const t of b.legs === 0 ? [] : b.towers) {
     const p = spot(t.at), legs = b.legs ?? 2, thick = b.legThickness ?? 2, wide = b.towerWidth ?? b.width;
-    const place = Array.from({ length: legs }, (_, i) => move(p, -wide / 2 + (wide * i) / (legs - 1)));
+    const place = Array.from({ length: legs }, (_, i) => move(p, -wide / 2 + (wide * i) / Math.max(1, legs - 1)));
     for (const q of place) beam(tint, thick, q, -2, q, t.top);
-    for (const z of b.crossbars ?? [t.top - thick]) beam(tint, thick, place[0], z, place.at(-1), z);
-    if (b.braced) for (let z = b.deck + 4; z + 14 < t.top; z += 14) { beam(tint, 0.6, place[0], z, place.at(-1), z + 14); beam(tint, 0.6, place.at(-1), z, place[0], z + 14); }
+    for (const z of b.crossbars ?? [t.top - thick]) if (z < t.top) beam(tint, thick, place[0], z, place.at(-1), z);
+    const cross = (low, high, bar = 0.6) => { beam(tint, bar, place[0], low, place.at(-1), high); beam(tint, bar, place.at(-1), low, place[0], high); };
+    if (Array.isArray(b.braced)) {
+      // The crosses above and below the road fill the tower between its foot, the road and its top bar.
+      for (const [count, low, high] of [[b.braced[0], 6, b.deck - 10], [b.braced[1], b.deck + 7, t.top - thick]]) for (let k = 0; k < count; k++) {
+        const [z, w] = [k, k + 1].map((v) => low + ((high - low) * v) / count);
+        cross(z, w, 0.9);
+        beam(tint, 1.2, place[0], z, place.at(-1), z);
+        if (k === count - 1) beam(tint, 1.2, place[0], w, place.at(-1), w);
+      }
+    } else if (b.braced) for (let z = b.deck + 4; z + 14 < t.top; z += 14) cross(z, z + 14);
   }
-  for (let i = 0; i + 1 < stops.length; i++) {
-    const [p, q] = [stops[i], stops[i + 1]], span = Math.hypot(q[0] - p[0], q[1] - p[1]) / 2, n = Math.max(4, Math.round(span / (truss ? 16 : 14)));
-    const z0 = tops[i] ?? deck(p) + 1, z1 = tops[i + 1] ?? deck(q) + 1, dip = tops[i] && tops[i + 1] ? Math.max(0, (z0 + z1) / 2 - b.deck - (b.lowest ?? 3)) : Math.abs(z1 - z0) * 0.12;
+  const spans = stops.slice(1).map((q, i) => { const p = stops[i]; return { p, q, i, long: Math.hypot(q[0] - p[0], q[1] - p[1]) / 2, z0: tops[i] ?? deck(p) + 1, z1: tops[i + 1] ?? deck(q) + 1, main: Boolean(tops[i] && tops[i + 1]) }; });
+  const sag = (s) => Math.max(0, (s.z0 + s.z1) / 2 - b.deck - (b.lowest ?? 3)), widest = spans.filter((s) => s.main).sort((a, c) => c.long - a.long)[0];
+  for (const s of spans) {
+    const { p, q, z0, z1 } = s, n = Math.max(4, Math.round(s.long / (truss ? 16 : (b.ropes ?? 14))));
+    // The same cable pulls on both sides of a tower, so a side span hangs as much less as it is shorter, squared.
+    const dip = s.main ? sag(s) : widest && !truss ? Math.min(sag(widest) * (s.long / widest.long) ** 2, Math.abs(z1 - z0) * 0.24) : Math.abs(z1 - z0) * 0.12;
     for (const m of b.cables ?? [-half, half]) {
-      const points = Array.from({ length: n + 1 }, (_, k) => { const t = k / n, at = move([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], m); return [at, z0 + (z1 - z0) * t - 4 * dip * t * (1 - t)]; });
+      const points = Array.from({ length: n + 1 }, (_, k) => {
+        const t = k / n, on = [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], out = !b.gathered || s.main ? 1 : tops[s.i] ? t : 1 - t;
+        return [move(on, m * out), z0 + (z1 - z0) * t - 4 * dip * t * (1 - t), move(on, m)];
+      });
       if (!truss) cables.push([1, ...points.flatMap(([a, z]) => [Math.round(a[0]), Math.round(a[1]), Math.round(z * 2)])]);
-      points.forEach(([a, z], k) => {
-        const floor = deck(a);
-        if (z - floor > 1 && k && k < n) beam(b.color, truss ? 0.45 : 0.18, a, floor, a, z);
+      points.forEach(([a, z, edge], k) => {
+        const floor = deck(edge);
+        if (z - floor > 1 && k && k < n) beam(b.color, truss ? 0.45 : 0.18, edge, floor, a, z);
         if (truss && k < n) { const [c, w] = points[k + 1]; beam(b.color, 0.8, a, z, c, w); beam(b.color, 0.45, a, k % 2 ? floor : z, c, k % 2 ? w : deck(c)); }
       });
     }

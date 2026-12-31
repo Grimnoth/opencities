@@ -87,6 +87,14 @@ const TREES = 10, FARMED = 40, WATER = 80;
 /** The land cover at each pixel, from one or more squares of the same size, each as its pixels and how many channels they have. WorldCover is cut every 3 degrees, so a city such as Addis Ababa needs two. Outside its own square, each says 0. */
 export const coverFrom = (squares) => (i) => { for (const [land, step] of squares) if (land[i * step]) return land[i * step]; return 0; };
 
+/** One picture from one or more of the satellite's squares of the same day, each as its pixels and how many channels they have. Where a square doesn't reach, its infrared and red are 0, so the next one fills that in. */
+export function dayFrom(squares, pixels) {
+  if (squares.length === 1) return squares[0];
+  const photo = new Uint8Array(pixels * 2);
+  for (let i = 0; i < pixels; i++) for (const [data, step] of squares) if (data[i * step] || data[i * step + 1]) { photo.set(data.subarray(i * step, i * step + 2), i * 2); break; }
+  return [photo, 2];
+}
+
 /** Keeps a guess at trees off some outlines, where the map already has every tree. Without any, the guess stays as it is. */
 export const offPlazas = (outlines, guess) => {
   if (!outlines.length) return guess;
@@ -96,7 +104,7 @@ export const offPlazas = (outlines, guess) => {
 /** The trees outside parks, by the same guess: none on farmland, or on water with `dry`, and few where WorldCover sees no trees. `kind` says what it sees at a spot. */
 export const wildFrom = (tree, kind, dry) => (q) => { const seen = kind(...q); return seen !== FARMED && !(dry && seen === WATER) && tree(q, seen === TREES ? 1 : 0.3); };
 
-/** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. `cover` can be a list, for a city where two squares of WorldCover meet. `mapped` is an outline of [lat, lon] corners where the map already draws every lawn and path, so the satellite adds no green ground there. `lawns` are outlines of [lat, lon] corners of lawns that nobody has drawn yet. `open` are outlines of [lat, lon] corners where the map already has every tree, such as a plaza, so none is guessed there. `dry` keeps wild trees off what WorldCover calls water, for a coast where the shadow of a cloud on the sea looks green. */
+/** Reads one clear day of Sentinel-2 and the land cover, as kept by Microsoft's Planetary Computer. `day` and `cover` are their names there. `day` can be a list too, for a city where two of the satellite's own squares meet: name the same day in both. `cover` can be a list, for a city where two squares of WorldCover meet. `mapped` is an outline of [lat, lon] corners where the map already draws every lawn and path, so the satellite adds no green ground there. `lawns` are outlines of [lat, lon] corners of lawns that nobody has drawn yet. `open` are outlines of [lat, lon] corners where the map already has every tree, such as a plaza, so none is guessed there. `dry` keeps wild trees off what WorldCover calls water, for a coast where the shadow of a cloud on the sea looks green. */
 export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapped, lawns = [], open = [], dry, plot, tile }) {
   const kx = METERS * Math.cos((lat0 * Math.PI) / 180), spot = ([lat, lon]) => [(lon - lon0) * kx * 2, (lat - lat0) * METERS * 2], box = [lon0 - half / kx, lat0 - half / METERS, lon0 + half / kx, lat0 + half / METERS];
   const read = async (ask, channels) => {
@@ -104,11 +112,12 @@ export async function greeneryFor([lat0, lon0], half, { day, cover, groves, mapp
     if (info.width !== SIZE || info.channels < channels) throw new Error("The satellite's picture came back in another form.");
     return [data, info.channels];
   };
-  const [[photo, layers], ...squares] = await Promise.all([
+  const days = [day].flat(), pictures = await Promise.all([
     // Since 2022, a reading of 1000 means no light at all.
-    read([["collection", "sentinel-2-l2a"], ["item", day], ["assets", "B08"], ["assets", "B04"], ["assets", "B03"], ["rescale", "1000,6000"], ["nodata", "0"], ["resampling", "bilinear"]], 3),
+    ...days.map((item) => read([["collection", "sentinel-2-l2a"], ["item", item], ["assets", "B08"], ["assets", "B04"], ["assets", "B03"], ["rescale", "1000,6000"], ["nodata", "0"], ["resampling", "bilinear"]], 3)),
     ...[cover].flat().map((item) => read([["collection", "esa-worldcover"], ["item", item], ["assets", "map"], ["rescale", "0,255"], ["resampling", "nearest"]], 1)),
   ]);
+  const [photo, layers] = dayFrom(pictures.slice(0, days.length), SIZE * SIZE), squares = pictures.slice(days.length);
   const green = greenFrom(photo, SIZE, layers, half), tree = offPlazas(open.map((r) => r.map(spot)), treesFrom(green)), land = coverFrom(squares);
   const kind = (x, y) => { const c = Math.floor(((x / 2 + half) / (2 * half)) * SIZE), r = Math.floor(((half - y / 2) / (2 * half)) * SIZE); return c < 0 || r < 0 || c >= SIZE || r >= SIZE ? 0 : land(r * SIZE + c); };
   const farmed = (x, y) => kind(x, y) === FARMED, holds = mapped && insideOf(mapped.map(spot));

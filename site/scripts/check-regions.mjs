@@ -155,6 +155,19 @@ const BRIDGE = /Bay Bridge/, trips = {
   "drag the map from San Mateo to Daly City": slide("us/san-mateo", "us/daly-city", 332, 30),
   "drag the map from San Mateo to Redwood City": slide("us/san-mateo", "us/redwood-city", 136, 30),
   "drag the map from Redwood City to San Mateo": slide("us/redwood-city", "us/san-mateo", 316, 30),
+  // Both maps are San Francisco, so nothing on the page changes, and a building past the first map's edge has its page.
+  async "open a building on San Francisco's other map"() {
+    const facts = await (await fetch(`${site}/places/us/san-francisco/facts.json`)).json(), [id, fact] = Object.entries(facts).find(([, f]) => f.at && f.name);
+    const context = await browser.newContext({ viewport: { width: 1200, height: 750 } }), page = await context.newPage(), errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto(`${site}/san-francisco?building=${id}`);
+    await page.getByRole("heading", { name: fact.name }).first().waitFor({ timeout: 60_000 });
+    if (out) await page.screenshot({ path: `${out}/other-map.png` });
+    assert.ok(new URL(page.url()).pathname === "/san-francisco");
+    assert.deepEqual(errors, []);
+    await context.close();
+    return fact.name;
+  },
   "pick Camden on Philadelphia's map, and come back": pick("us/philadelphia", "us/camden"),
   "pick Oakland on San Francisco's map on a phone, and come back": pick("us/san-francisco", "us/oakland", true),
   async "pick a spot past the edge of Philadelphia's map"() {

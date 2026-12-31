@@ -32,6 +32,17 @@ const piecesOf = (lines) => lines.flatMap((line, k) => {
   });
 });
 
+/** Lines that go on where another ends, as one. North Cliff is two on the map, and each would sink into the ground at its own end. */
+function joined(lines) {
+  const left = lines.filter((l) => l.length > 1), same = (p, q) => p.lat === q.lat && p.lon === q.lon;
+  for (let i = 0; i < left.length; i++) for (let k; (k = left.findIndex((l, j) => j !== i && same(left[i].at(-1), l[0]))) >= 0; ) {
+    left[i] = [...left[i], ...left[k].slice(1)];
+    left.splice(k, 1);
+    if (k < i) i--;
+  }
+  return left;
+}
+
 /** The nearest spot on some pieces: its distance, the side (above 0 is right of the line, the low side of a cliff), which line it is on, how far along it and how far from its nearer end. */
 function nearestOn(pieces, x, y, far) {
   let best = null, least = far;
@@ -67,7 +78,7 @@ async function cliffGround(box, say) {
   const of = (kind) => lines.filter((way) => way.tags?.natural === kind).map((way) => (way.geometry ?? []).filter(Boolean));
   const projection = project([(s + n) / 2, (w + e) / 2]), edge = Math.round((n - s) * METERS) + 400;
   const land = (landFrom(of("coastline").map((l) => l.map(projection.to)), edge) ?? []).map((ring) => insideOf(ring));
-  const coast = piecesOf(of("coastline").map((l) => l.map(to))), cliffs = piecesOf(of("cliff").map((l) => l.map(to)));
+  const coast = piecesOf(of("coastline").map((l) => l.map(to))), cliffs = piecesOf(joined(of("cliff")).map((l) => l.map(to)));
   const tops = topsOf(cliffs, (x, y) => ground(...back(x, y)));
   const court = metersFrom(COURT.at), level = [-30, -10, 10, 30].flatMap((x) => [-30, -10, 10].map((y) => ground(...court.back(x, y)))).sort((a, b) => a - b)[6];
   return (lat, lon) => {
@@ -76,7 +87,8 @@ async function cliffGround(box, say) {
     return height === null ? null : height + (level - height) * whole;
   };
   function coastal(lat, lon) {
-    if (land.length && !land.some((on) => on(projection.to({ lat, lon })))) return null;
+    // The sea is flat. Not `fromSea`, which lets no ground be higher than its distance from the water: North Cliff stands 10 m from it, and lost its top.
+    if (land.length && !land.some((on) => on(projection.to({ lat, lon })))) return 0;
     const height = ground(lat, lon);
     if (height === null) return null;
     const [x, y] = to({ lat, lon }), shore = nearestOn(coast, x, y, 200)?.distance ?? 200;
@@ -110,7 +122,7 @@ export default {
   groundSource: { ...GEDTM, used: "Bare ground, with the sea cliffs drawn along their lines on OpenStreetMap" },
   mountains: true, step: 10, calm: true,
   // The world's heights have pits of up to 3.5 m in the sea here, and the lowest spot counts as zero, so they lifted all the land. No land on this map lies below the sea.
-  fromSea: true, settle: (up) => up.map((v) => Math.max(v, 0)),
+  settle: (up) => up.map((v) => Math.max(v, 0)),
   outlines: outsideTemple, houses: unmapped, joins: true, square: true,
   // Coconut palms stand in most gardens. The share of the typical trees is a guess, because no open survey counts them here.
   palms: () => 0.5,

@@ -1579,5 +1579,11 @@
 "w256442760":{"name":"Mission Dolores Basilica","year":"1918","use":"church","website":"https://www.missiondolores.org/","wikidata":"Q1000321"},
 "w542375290":{"name":"Salesforce Transit Center","use":"transportation","wikidata":"Q7833806"},
 "w537838948":{"name":"Golden Gate Bridge","wikidata":"Q44440"},
-"r20197830":{"name":"Alcatraz Island","website":"https://www.nps.gov/alca/","wikidata":"Q131354"}
+"r20197830":{"name":"Alcatraz Island","website":"https://www.nps.gov/alca/","wikidata":"Q131354"},
+"w59766608":{"name":"General Douglas MacArthur Tunnel"},
+"w23874453":{"name":"General Douglas MacArthur Tunnel"},
+"w261412900":{"name":"Painted Ladies"},
+"w513534048":{"name":"Robin Williams Tunnel"},
+"w27092098":{"name":"Robin Williams Tunnel"},
+"w222862960": {"name":"Rainbow Crosswalks"}
 }

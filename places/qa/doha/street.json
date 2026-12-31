@@ -444,7 +444,7 @@
 {"id":"n4235272799","name":"ASIANA","kind":"restaurant","at":[25.26367,51.55546],"address":"Al Matar Street"},
 {"id":"n4236518089","name":"Turkish Airlines","kind":"travel_agency","at":[25.2738,51.54107]},
 {"id":"n4236590593","name":"Lulu Hypermarket","kind":"convenience","at":[25.28114,51.51434]},
-{"id":"n4237499689","name":"fadi","kind":"mobile_phone","at":[25.24153,51.53126],"address":"55590063 nakhla"},
+{"id":"n4237499689","name":"fadi","kind":"mobile_phone","at":[25.24153,51.53126],"address":"nakhla"},
 {"id":"n4239745225","name":"My baby home","kind":"cosmetics","at":[25.24152,51.56453],"address":"villa 22 Mohammed bin mazyad st"},
 {"id":"n4245763390","name":"Al Khaima Restaurant","kind":"restaurant","at":[25.28093,51.49581]},
 {"id":"n4245803489","name":"Al bandar Restaurant for Yemani Food","kind":"restaurant","at":[25.28945,51.53288],"hours":"24/7"},

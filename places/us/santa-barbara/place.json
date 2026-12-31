@@ -1,0 +1,204 @@
+{
+  "id": "us/santa-barbara",
+  "name": "Santa Barbara",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "圣巴巴拉",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Santa Bárbara",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Santa Barbara",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "サンタバーバラ",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Santa Barbara",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Santa Bárbara",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Santa Barbara",
+      "region": "California"
+    },
+    "ko": {
+      "name": "샌타바버라",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Santa Barbara",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Santa Barbara",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Санта-Барбара",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "סנטה ברברה",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Santa Barbara",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "سانتا باربارا",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Santa Barbara",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Santa Barbara",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Santa Barbara",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Santa Barbara",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "แซนตาบาร์บารา",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    34.428,
+    -119.698
+  ],
+  "reach": 5000,
+  "population": 91196,
+  "populationSource": "https://www.openstreetmap.org/relation/112224",
+  "qualifies": "Santa Barbara has about 91,196 people.",
+  "osm": "relation/112224",
+  "wikidata": "Q159288",
+  "style": "santa-barbara",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 30701,
+    "drawn": 30701,
+    "recorded": 239,
+    "floors": 1452,
+    "guessed": 29010,
+    "sections": 2066,
+    "bridges": 125,
+    "trees": 87206,
+    "mappedTrees": 9548,
+    "canopy": 92391,
+    "measured": 29822,
+    "notMeasured": 477
+  },
+  "relief": 657,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/54676718",
+      "used": "Shape of Arlington Theatre"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/389994752",
+      "used": "Shape of Old Mission Santa Barbara"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/54676103",
+      "used": "Shape of Santa Barbara County Courthouse"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/37312248",
+      "used": "Shape of Stearns Wharf"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1461659817",
+      "used": "Shape of Santa Barbara Museum of Natural History Sea Center"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/1460947369",
+      "used": "Shape of Stearns Wharf shops and restaurants"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      34.4384,
+      -119.7131
+    ],
+    "facing": 306,
+    "distance": 350,
+    "rise": 0.2
+  },
+  "walk": { "at": [34.43792, -119.71262], "facing": 318 },
+  "landmarks": [
+    {"id":"w389994752","name":"Old Mission Santa Barbara","wikidata":"Q1413807","names":{"fr":"Mission Santa Barbara","de":"Mission Santa Barbara","pt":"Mission Santa Barbara","it":"Missione di Santa Barbara","ru":"Миссия Санта-Барбара","id":"Katedral Both Californias","vi":"Khu truyền giáo Thánh Barbara"}},
+    {"id":"w54676103","name":"Santa Barbara County Courthouse","wikidata":"Q2704990","names":{"zh":"圣芭芭拉法院大楼","fr":"Palais de justice du comté de Santa Barbara"}},
+    {"id":"w37312248","name":"Stearns Wharf","wikidata":"Q7605526","names":{}},
+    {"id":"w54676718","name":"Arlington Theatre","wikidata":"Q4792404","names":{"zh":"阿灵顿剧院","es":"Arlington Theatre","fr":"Arlington Theatre","de":"Arlington Theatre"}},
+    {"id":"w275865140","name":"Santa Barbara Maritime Museum","wikidata":"Q6981907","names":{}}
+  ],
+  "private": ["w1531722973", "w529995617", "w623250441", "w623257078", "w623258733", "w623262286", "w626791875", "w825314661", "w941330575"]
+}

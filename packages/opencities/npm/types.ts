@@ -47,8 +47,8 @@ export type City = {
   setCamera(camera: Camera): void;
   /** Highlights a building by its OpenStreetMap id and flies to it. Null lets go of it. */
   select(building: string | null): void;
-  time(time: "sunrise" | "noon" | "afternoon" | "sunset" | "night"): void;
-  weather(weather: "rain" | "snow" | null): void;
+  time(time: "sunrise" | "noon" | "afternoon" | "sunset" | "night" | Date): void;
+  weather(weather: "rain" | "snow" | null, clouds?: number | null): void;
 };
 export type Options = {
   /** Such as "us/chicago". `listPlaces` has them all. */

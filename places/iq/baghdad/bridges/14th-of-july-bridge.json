@@ -1,0 +1,47 @@
+{
+  "id": "14th-of-july-bridge",
+  "name": "14th of July Bridge",
+  "by": "andyszy",
+  "type": "suspension",
+  "deck": 11,
+  "lowest": 2,
+  "width": 18,
+  "color": "#5f8069",
+  "legs": 2,
+  "legThickness": 1.2,
+  "towerWidth": 20,
+  "crossbars": [
+    28
+  ],
+  "towers": [
+    {
+      "at": [
+        33.29501,
+        44.40007
+      ],
+      "top": 30
+    },
+    {
+      "at": [
+        33.2965,
+        44.39984
+      ],
+      "top": 30
+    }
+  ],
+  "ends": [
+    [
+      33.29426,
+      44.40019
+    ],
+    [
+      33.29725,
+      44.39972
+    ]
+  ],
+  "shapeSources": [
+    "https://en.wikipedia.org/wiki/14th_of_July_Bridge",
+    "https://www.openstreetmap.org/way/863346634"
+  ],
+  "notes": "Wikipedia gives a middle span of 550 ft, side spans of 275 ft and the green. The spans are centered on the river, because the map doesn't say where the towers stand. No source gave their height, so it is estimated from the span, a ninth of it above the road. The ropes and the thickness of the steel are estimated."
+}

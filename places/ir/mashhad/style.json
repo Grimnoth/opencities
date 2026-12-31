@@ -1,0 +1,21 @@
+{
+  "about": "Warm Mashhad cream travertine, pale baked brick and sandstone plaster with flat pale roofs, arid Khorasan ground and muted urban green.",
+  "walls": [
+    "#ddd2be",
+    "#cbbda3",
+    "#e6dfd0",
+    "#c2aa8b",
+    "#d6c4a9",
+    "#b9afa0"
+  ],
+  "roofs": [
+    "#cec6b7",
+    "#bab2a3",
+    "#dcd6c9"
+  ],
+  "ground": "#b9aa8f",
+  "road": "#666564",
+  "green": "#5d7747",
+  "wild": "#9a8f6f",
+  "glass": 0.25
+}

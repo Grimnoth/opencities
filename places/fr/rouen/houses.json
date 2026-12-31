@@ -1,0 +1,8 @@
+{
+  "about": "The timber-framed houses of the old town. Roofs and heights are measured. Which house shows its timbers isn't recorded, so their pattern and colors are typical.",
+  "rules": [
+    {"style": "half-timbered", "height": [5, 20], "size": [20, 350], "share": 0.85, "walls": ["#e9dfc8", "#efe7d6", "#d9c7a2", "#cfd3c4", "#dcb79a", "#c9b7a4", "#e4cf9f", "#c6ced2"], "roofs": ["#4b4f54", "#54585c", "#44484d", "#5d5f60"], "streets": ["Rue Eau de Robec"], "source": "https://en.visiterouen.com/heritage/history/the-most-beautiful-streets-in-rouen", "checked": "2026-12-30"},
+    {"style": "half-timbered", "height": [5, 20], "size": [20, 350], "share": 0.75, "walls": ["#e9dfc8", "#efe7d6", "#d9c7a2", "#cfd3c4", "#dcb79a", "#c9b7a4", "#e4cf9f", "#c6ced2"], "roofs": ["#4b4f54", "#54585c", "#44484d", "#5d5f60"], "area": [[49.4417, 1.0945], [49.4412, 1.1], [49.4394, 1.1], [49.4387, 1.0975], [49.4394, 1.0965], [49.4405, 1.0962]], "source": "https://www.techno-science.net/fr/definitions/vieux-rouen", "checked": "2026-12-30"},
+    {"style": "half-timbered", "height": [5, 20], "size": [20, 350], "share": 0.6, "walls": ["#e9dfc8", "#efe7d6", "#d9c7a2", "#cfd3c4", "#dcb79a", "#c9b7a4", "#e4cf9f", "#c6ced2"], "roofs": ["#4b4f54", "#54585c", "#44484d", "#5d5f60"], "area": [[49.4433, 1.0885], [49.442, 1.0915], [49.441, 1.0941], [49.4404, 1.0936], [49.4414, 1.0905], [49.4426, 1.0878]], "source": "https://en.visiterouen.com/heritage/history/the-most-beautiful-streets-in-rouen", "checked": "2026-12-30"}
+  ]
+}

@@ -2,7 +2,7 @@
 
 Real cities and national parks in 3D, to build your own world on. Free and open source, with no key and no sign-up.
 
-- **178 places and counting,** from New York and Tokyo to Yosemite. See them at [opencities.dev](https://opencities.dev).
+- **More than 360 places and counting,** from New York and Tokyo to Yosemite. See them at [opencities.dev](https://opencities.dev).
 - **Buildings, streets, parks, water, bridges, trees, hills and landmarks,** at their real positions on Earth.
 - **Three ways to use them:** in your own three.js scene, as plain data for any other tool, or as a finished map.
 
@@ -72,6 +72,8 @@ const remove = mountCity("#city", {
   onPick(picked) { if (picked?.type === "building") console.log(picked.facts.name); },
 });
 ```
+
+`city.time(new Date())` shows the sun, or the night, that the place has right now. Call it every minute to follow the sun.
 
 In React, call it in an effect: `useEffect(() => mountCity(box.current, { place }), [place])`.
 

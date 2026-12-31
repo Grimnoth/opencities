@@ -233,6 +233,7 @@
       "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
       "url": "https://maps.gsi.go.jp/development/ichiran.html",
       "used": "Aerial photos"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/kyoto-ninenzaka.mjs","used":"Paving and steps of Ninenzaka"}
   ]
 }

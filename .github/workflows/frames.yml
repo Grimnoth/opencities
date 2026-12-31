@@ -27,11 +27,15 @@ jobs:
           ref: ${{ env.HEAD_SHA }}
           fetch-depth: 0 # To find where the pull request left main
           filter: blob:none
+          sparse-checkout: /places/*/*/place.json
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: tool
-          sparse-checkout: site/scripts
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
           persist-credentials: false
       - id: plan
         shell: bash # Stops when `git diff` fails
@@ -57,14 +61,18 @@ jobs:
         with:
           ref: ${{ matrix.side == 'base' && env.BASE_SHA || env.HEAD_SHA }}
           persist-credentials: false
+          sparse-checkout: site/scripts
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: tool
-          sparse-checkout: site/scripts
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+      - run: node tool/site/scripts/lean.mjs these fr/paris gb/london gb/fareham # All places together are over 4 GB
       - run: npm ci
       # Never every place, which writes several GiB.
       - run: node tool/site/scripts/frames-bundle.mjs scope
@@ -95,14 +103,21 @@ jobs:
         with:
           ref: ${{ env.HEAD_SHA }}
           persist-credentials: false
+          sparse-checkout: site/scripts
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           path: tool
-          sparse-checkout: site/scripts
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
+      - shell: bash
+        run: |
+          read -r -a places <<< "$PLACES"
+          node tool/site/scripts/lean.mjs these "${places[@]}"
       - run: npm ci
       - run: node tool/site/scripts/frames-bundle.mjs scope
       - run: node site/scripts/prepare.mjs

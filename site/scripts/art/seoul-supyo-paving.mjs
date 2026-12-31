@@ -3,6 +3,7 @@
 // Drawn from two photos that andyszy took there on 2026-12-30. The street's line and width are the map's own. The size of the blocks, about 30 cm, is estimated from the photos. They show the first 60 m or so, and andyszy says that the red goes on to the stream.
 import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
+import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { groundOf } from "../../../packages/opencities/src/engine/hills.ts";
 import { withPictures } from "./masonry.mjs";
@@ -26,7 +27,8 @@ function at(s, u) {
     from += long;
   }
 }
-const [ox, oy] = at((START + END) / 2, 0), foot = ground(ox, -oy), spot = [center[0] + oy / KY, center[1] + ox / KX];
+// The map stands a model on the builder's ground, in whole decimeters, which can differ from the ground it draws by a few of them.
+const [ox, oy] = at((START + END) / 2, 0), foot = Math.round(10 * groundFrom(scene.hills)([ox * 2, oy * 2])) / 10, spot = [center[0] + oy / KY, center[1] + ox / KX];
 const put = (s, u, up) => { const [x, y] = at(s, u); return [x - ox, ground(x, -y) - foot + up, oy - y]; };
 
 /** Eight by eight blocks: mottled red concrete with dark joints. */
@@ -61,7 +63,8 @@ mkdirSync(".cache", { recursive: true });
 writeFileSync(file, withPictures(glb(near), [picture])); writeFileSync(plain, glb(far));
 try {
   await addLandmark(folder, file, {
-    plain, open: true, building: "w215843535", id: "supyo-ro-paving", name: "Supyo-ro", at: spot, by,
+    // The paving follows the ground by itself. Without `terrainFit` the builder would bury the light version, as the foot of a building.
+    plain, open: true, terrainFit: true, paving: true, building: "w215843535", id: "supyo-ro-paving", name: "Supyo-ro", at: spot, by,
     source: "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/seoul-supyo-paving.mjs", credit: "andyszy", license: "MIT",
     notes: "The red block paving of the street that runs south from Jongno, and the yellow line along each side. Color and pattern are from the author's own photos, taken there on 2026-12-30. The line and width of the street are the map's. The blocks, about 30 cm, are estimated from the photos. The photos show the first 60 m or so, and the author says that the red goes on to the stream. The white lettering, arrows and speed limit on the paving are left out.",
   }, console.log);

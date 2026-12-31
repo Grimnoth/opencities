@@ -1,0 +1,13 @@
+{
+  "id": "w856427375",
+  "name": "Pont Vieux",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 6.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "This is the height of the road above the Vézère at the bridge's highest point, in IGN's laser scan: 89.2 m above the sea, with the water at 82.5 m. The river rises and falls with the season."
+}

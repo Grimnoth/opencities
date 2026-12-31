@@ -1,0 +1,10 @@
+{
+  "about": "White, cream and gray plaster with red-brown brick and pale stone, and blue-gray glass by the harbor, under dark gray and red-brown tiles and gravel roofs, on the flat banks of the Rhine. Typical and not measured.",
+  "walls": ["#e0dbcf", "#cfc7b7", "#9a6250", "#d6c7a8", "#b7b5af", "#ebe7dd"],
+  "roofs": ["#a3a29d", "#8b8b89", "#bdbab2"],
+  "ground": "#a09c93",
+  "road": "#636569",
+  "green": "#5d7a45",
+  "tiles": ["#54575b", "#64666a", "#8a5a48", "#6f5d55"],
+  "glass": 0.6
+}

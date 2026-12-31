@@ -1,17 +1,18 @@
 import * as THREE from "three";
 import { buildingGeometry, flatGeometry, roadGeometry } from "../src/engine/build.ts";
-import { applyEdits, flatten } from "../src/engine/data.ts";
+import { applyEdits, flatten, howKnown } from "../src/engine/data.ts";
 import { pairs } from "../src/engine/facades.ts";
 import { deckGeometry, type Ground, groundOf, type Hills } from "../src/engine/hills.ts";
+import { hutsIn, roofed } from "../src/engine/huts.ts";
 import { sandOnIslands } from "../src/engine/islets.ts";
 import { type Beam3, landmarkGeometry, type Taper } from "../src/engine/landmarks.ts";
 import { modelGeometry } from "../src/engine/models.ts";
 import { tilesOf } from "../src/engine/house-roofs.ts";
-import { type Part, partGeometry, pitched } from "../src/engine/parts.ts";
+import { type Part, partGeometry } from "../src/engine/parts.ts";
 import { zeroOf } from "../src/engine/sea.mjs";
 import { FACADE, LIGHT, type Look } from "../src/engine/shaders.ts";
 import { numbersOf } from "../src/engine/squares.ts";
-import { lookOf } from "../src/engine/styles.ts";
+import { lookOf, roofTones } from "../src/engine/styles.ts";
 import { CONE, PALM } from "../src/engine/tree-shapes.mjs";
 import { buildingsOf } from "./data.ts";
 import { type Box, clipAll, clipLine, cornersIn, inside, read, treesIn } from "./source.ts";
@@ -81,7 +82,7 @@ export const loadCity: LoadCity = async (id, { windows = true, trees = true, ...
 
   // Buildings keep the number they have in the whole map, so one looks the same however large the square is.
   const numbers = numbersOf(scene.buildings.length, scene.gone), here = scene.buildings.flatMap((b, i) => (inside(b.slice(2) as number[], box) ? [i] : []));
-  const mine = here.map((i) => scene.buildings[i]), own = here.map((i) => numbers[i]), tiles = tilesOf(look), { flat, tiled, numbers: kept } = tiles ? pitched(mine, tiles, own) : { flat: mine, tiled: [] as Part[], numbers: own };
+  const mine = here.map((i) => scene.buildings[i]), own = here.map((i) => numbers[i]), lone = hutsIn(scene, (id) => howKnown(id, all.facts, all.edits)), { flat, tiled, numbers: kept } = roofed(mine, tilesOf(look), own, new Set(here.flatMap((i, k) => (lone.has(i) ? [k] : []))));
   const groups = new Map<number, Part[]>();
   for (const p of scene.parts ?? []) { const g = groups.get(p[8]); if (g) g.push(p); else groups.set(p[8], [p]); }
   const parts = [...groups.values()].filter((g) => inside(g.flatMap((p) => p.slice(10) as number[]), box)).flat();
@@ -189,10 +190,10 @@ const hash = (a: number, b: number, c: number) => { const v = Math.sin(a * 12.98
 function colored(g: THREE.BufferGeometry, look: Look, bare = false) {
   const position = g.getAttribute("position"), wall = g.getAttribute("aWall"), about = g.getAttribute("aBuild"), paint = g.getAttribute("aPaint"), count = position.count;
   const color = new Float32Array(count * 3), uv = new Float32Array(count * 2), made = new Map<string, number[]>(), c = new THREE.Color(), rgb = { r: 0, g: 0, b: 0 };
-  const hex = (own: string) => { c.set(own).getRGB(rgb, THREE.SRGBColorSpace); return [rgb.r, rgb.g, rgb.b]; }, walls = look.walls.map(hex), roofs = look.roofs.map(hex);
+  const hex = (own: string) => { c.set(own).getRGB(rgb, THREE.SRGBColorSpace); return [rgb.r, rgb.g, rgb.b]; }, walls = look.walls.map(hex), roofs = roofTones(look.roofs).map(hex);
   for (let i = 0; i < count; i++) {
     const roof = wall.getY(i) < 0, seed = about.getX(i), facade = about.getZ(i), tall = about.getW(i), own = paint && paint.getX(i) >= 0;
-    const key = `${roof ? 1 : 0} ${seed} ${facade} ${tall > 75 ? 75 : tall < 40 ? 0 : tall} ${own ? `${paint.getX(i)} ${paint.getY(i)} ${paint.getZ(i)}` : ""}`;
+    const key = `${roof ? 1 : 0} ${seed} ${facade} ${tall > 80 ? 80 : tall < 40 ? 0 : tall} ${own ? `${paint.getX(i)} ${paint.getY(i)} ${paint.getZ(i)}` : ""}`;
     let done = made.get(key);
     if (!done) {
       const pick = hash(seed, 1.7, 4.2), shade = 0.93 + 0.14 * hash(seed, 8.1, 2.6), list = roof ? roofs : walls;
@@ -201,6 +202,8 @@ function colored(g: THREE.BufferGeometry, look: Look, bare = false) {
       else if (facade === FACADE.plant) tone = [0.6, 0.61, 0.62].map((v) => v * (0.85 + 0.3 * pick));
       else {
         tone = list[Math.floor(pick * list.length)].map((v) => v * shade);
+        // The same fade to gray as on the roofs of the viewer's own towers.
+        if (roof) { const t = Math.min(1, Math.max(0, (tall - 45) / 35)), k = (facade === FACADE.glass ? 1 : t * t * (3 - 2 * t)) * 0.8, gray = tone[0] * 0.3 + tone[1] * 0.59 + tone[2] * 0.11; tone = tone.map((v) => v + (gray - v) * k); }
         // Towers are mostly stone, concrete and metal, rarely brick.
         if (!roof) { const t = Math.min(1, Math.max(0, (tall - 40) / 35)), k = t * t * (3 - 2 * t) * 0.8, gray = (tone[0] * 0.3 + tone[1] * 0.59 + tone[2] * 0.11) * 0.7 + 0.2; tone = tone.map((v, j) => v + ([1.03, 1, 0.95][j] * gray - v) * k); }
         if (!roof && facade === FACADE.glass) tone = tone.map((v, j) => v * 0.45 + [0.45, 0.55, 0.63][j] * 0.55);

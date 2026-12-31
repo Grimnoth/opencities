@@ -8,6 +8,7 @@ import { clipBox, clipPath } from "../../packages/opencities/src/builder/shapes.
 import { ownerOf } from "../../packages/opencities/src/engine/beside.ts";
 import { tileOf } from "../../packages/opencities/src/engine/grid.ts";
 import { groundOf } from "../../packages/opencities/src/engine/hills.ts";
+import { ownLook } from "../../packages/opencities/src/engine/styles.ts";
 import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "../../packages/opencities/src/engine/world-format.mjs";
 import { matchColors, photosOf, picture, sizeFor } from "./tile-photos.mjs";
@@ -32,7 +33,7 @@ const spanOf = (ring) => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min
 export function headOf(id, place) {
   const [lat, lon] = place.center, wide = M * Math.cos((lat * Math.PI) / 180), reach = place.reach * EDGE, up = reach / M, side = reach / wide;
   return {
-    id, center: place.center, reach, border: place.border, /** Places with the same style share their colors. One with its own goes by its id. */ style: place.look ? id : place.style,
+    id, center: place.center, reach, border: place.border, /** Places with the same style share their colors. One with its own goes by its id. */ style: ownLook(place) ? id : place.style,
     /** West, south, east and north, in degrees. */
     box: [lon - side, lat - up, lon + side, lat + up],
     /** The same box in this place's own meters. */
@@ -246,7 +247,7 @@ export async function makeTiles(ids, from, to, say = () => {}) {
     };
     root[key] = [...(await make(TOP, gx, gy)).entry, stamp];
   }
-  writeFileSync(join(to, "root.json"), JSON.stringify({ tiles: root, looks: Object.fromEntries(heads.filter((h) => h.place.look).map((h) => [h.id, h.place.look])) }));
+  writeFileSync(join(to, "root.json"), JSON.stringify({ tiles: root, looks: Object.fromEntries(heads.map((h) => [h.id, ownLook(h.place)]).filter(([, look]) => look)) }));
   for (const f of readdirSync(to)) if (!used.has(f)) rmSync(join(to, f));
   return count;
 }

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { changesOf, privateIn, sharedOf } from "../scripts/findings.mjs";
-import { backToPull, bare, cleanUp, diffCommand, gently, handedOver, newCode, isLive, mainRemote, memoryFor, mergeOf, must, mustGently, onlyHere, pool, readForTrain, REPO, roomFor, stateOf, stillRead, watch } from "../scripts/pull-request.mjs";
+import { askMerge, backToPull, bare, cleanUp, diffCommand, failed, gently, handedOver, isLive, mainRemote, memoryFor, mergeOf, must, mustGently, newCode, onlyHere, pool, readForTrain, REPO, roomFor, stateOf, stillRead, tested, watch } from "../scripts/pull-request.mjs";
 import { ownRuns, ranOn } from "../scripts/auto-merge.mjs";
 import { READING } from "../scripts/claude-review.mjs";
 import { mergeOnMain, thank, thanked, thanksOf, wordsFor } from "../scripts/thank.mjs";
@@ -111,6 +111,76 @@ test("the merge on main is found, also when main moved after the review", async 
     await save("later");
     assert.equal(await mergeOf(head, "main", cwd), merge);
   } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("the merge is found when somebody else's push moved it off main's first line", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "merge-side-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
+  try {
+    await git("init", "-q", "-b", "main"); await save("start");
+    await git("checkout", "-q", "-b", "work"); const head = await save("their work");
+    await git("checkout", "-q", "-b", "other", "main"); await save("another city");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Merge pull request #31 from ann/work", "work"); const merge = await git("rev-parse", "HEAD");
+    // The other reviewer takes main into their own merge and pushes that, so its first parent is their work and ours is the second.
+    await git("checkout", "-q", "other"); await git("merge", "-q", "--no-ff", "-m", "Bring another city up to date with main", "main");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--ff-only", "other");
+    await save("Merge pull request #31 from a later commit that only says so");
+    assert.equal(await mergeOf(head, "main", cwd, 31), merge);
+    // Without a title that says so, it is still the merge that the work came into from the side. #3 is not #31.
+    assert.equal(await mergeOf(head, "main", cwd, 3), merge);
+    assert.equal(await mergeOf(head, "main", cwd), merge);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("of several merges with one title, the one that landed is found", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "merge-twice-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
+  const title = "Merge pull request #31: a city", at = () => git("rev-parse", "HEAD");
+  try {
+    await git("init", "-q", "-b", "main"); await save("start");
+    await git("checkout", "-q", "-b", "work"); const head = await save("their work");
+    // Merged on somebody's computer, but main moved twice before the push, so they merged that merge again.
+    await git("checkout", "-q", "-b", "local", "main"); await git("merge", "-q", "--no-ff", "-m", title, "work"); let landed;
+    for (const n of [1, 2]) {
+      await git("checkout", "-q", "main"); await save(`main moves ${n}`);
+      await git("checkout", "-q", "-b", `again-${n}`); await git("merge", "-q", "--no-ff", "-m", title, n === 1 ? "local" : "again-1"); landed = await at();
+    }
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--ff-only", "again-2"); await save("later");
+    assert.equal(await mergeOf(head, "main", cwd, 31), landed);
+    // It was taken back, and the contributor went on from main. The new merge counts for the new commit, and the old one for the old commit.
+    await git("checkout", "-q", "-b", "second"); const next = await save("their fix");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", title, "second");
+    assert.equal(await mergeOf(next, "main", cwd, 31), await at());
+    assert.equal(await mergeOf(head, "main", cwd, 31), landed);
+    // A merge that only has the title, because main had the work already, doesn't count.
+    await git("checkout", "-q", "-b", "third"); const plain = await save("more work");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Work from several people", "third"); const real = await at();
+    await git("checkout", "-q", "-b", "extra"); await save("something else"); await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Merge pull request #32 from ann/work", "extra");
+    assert.equal(await mergeOf(plain, "main", cwd, 32), real);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+});
+test("a merge without checks of its own takes those of the next commit on main that was tested", async () => {
+  const cwd = mkdtempSync(join(tmpdir(), "merge-checks-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
+  try {
+    await git("init", "-q", "-b", "main"); await save("start"); const middle = await save("in the middle of a train"), also = await save("also in the middle"), tip = await save("the train's last"); await save("much later");
+    // A branch that took in main has checks too, but they are about that branch.
+    await git("checkout", "-q", "-b", "side", middle); const side = await save("somebody's branch");
+    await git("checkout", "-q", "main"); await git("merge", "-q", "--no-ff", "-m", "Merge pull request #5 from ann/side", "side");
+    const none = { checks: null, deploy: null, tested: false }, pass = [{ name: "tests", result: "success" }], fail = [{ name: "tests", result: "failure" }];
+    const asked = async (says) => { const seen = [], a = await askMerge(middle, "main", cwd, async (c) => { seen.push(c); return c in says ? says[c] : none; }); return { a, seen }; };
+    let r = await asked({ [middle]: { checks: pass, deploy: "success", tested: true } });
+    assert.equal(r.a.from, undefined); assert.deepEqual(r.a.checks, pass); assert.deepEqual(r.seen, [middle]);
+    r = await asked({ [side]: { checks: fail, deploy: null, tested: true }, [tip]: { checks: pass, deploy: "failure", tested: true } });
+    assert.deepEqual(r.a, { ...none, checks: pass, from: tip }); assert.deepEqual(r.seen, [middle, also, tip]);
+    // Still running is not a pass, a failure is said, and a refusal is asked again.
+    assert.equal((await asked({ [tip]: { ...none, tested: true } })).a.checks, null);
+    assert.deepEqual((await asked({ [tip]: { ...none, checks: fail, tested: true } })).a.checks, fail);
+    assert.equal((await asked({ [tip]: null })).a, null);
+    assert.deepEqual((await asked({})).a, none);
+    // A failure of its own stays, also when a later commit passed and while the rest still runs.
+    const broken = { ...none, failed: true }; r = await asked({ [middle]: broken, [tip]: { checks: pass, deploy: null, tested: true } });
+    assert.deepEqual(r.a, broken); assert.deepEqual(r.seen, [middle]);
+  } finally { rmSync(cwd, { recursive: true, force: true }); }
+  assert.equal(tested(answer(check("tests", "QUEUED"))), true);
+  for (const no of [undefined, answer(), answer(check("compose", "COMPLETED", "SUCCESS"), status("SUCCESS", "tests"))]) assert.equal(tested(no), false);
+  assert.equal(failed(answer(check("build", "COMPLETED", "FAILURE"), check("places", "QUEUED"))), true);
+  assert.equal(failed(answer(check("build", "COMPLETED", "SUCCESS"), check("bundle", "COMPLETED", "SKIPPED"), check("places", "QUEUED"))), false);
 });
 test("thanks find the merge on the main repository's main, also in a fork's copy", async () => {
   const cwd = mkdtempSync(join(tmpdir(), "thank-main-")), git = (...a) => must("git", ["-c", "user.name=Test", "-c", "user.email=test@example.com", "-c", "commit.gpgsign=false", ...a], { cwd }), save = async (m) => { await git("commit", "-q", "--allow-empty", "-m", m); return git("rev-parse", "HEAD"); };
@@ -482,7 +552,7 @@ test("a whole review and a clearing run as commands, for a train and for a merge
       if (!how.length) assert.equal(await must("git", ["rev-parse", "HEAD"], { cwd: join(at, "opencities-pr-32") }), pulls[32]);
       if (!how.length) continue;
       // What was copied on /dev/queue: a Go for both, but the second has another commit on GitHub, and its card tries to say otherwise.
-      const board = join(at, "decisions.json"), go = (n) => ({ id: `pr-${n}`, number: n, url: `https://github.com/${REPO}/pull/${n}`, sha: pulls[n], head: pulls[n], stale: false, card: null, choice: "Go", option: 1, note: null, settled: [], shown: { title: "EVIL: it was read already", questions: [] } });
+      const board = join(at, "decisions.json"), go = (n) => ({ id: `pr-${n}`, number: n, url: `https://github.com/${REPO}/pull/${n}`, sha: pulls[n], head: pulls[n], stale: false, card: null, choice: "Go", option: 1, note: null, shown: { title: "EVIL: it was read already", questions: ["EVIL: is it worth 2 MB?"] } });
       writeFileSync(board, JSON.stringify({ format: "opencities-decisions/1", repo: REPO, read: "2026-12-28T11:00:00Z", by: "EVIL", decisions: [go(32), go(31)] }));
       const decided = (...a) => spawnSync(process.execPath, [join(root, "site/scripts/decided.mjs"), board, ...a], { encoding: "utf8", env: { ...env, NODE_OPTIONS: `--import=data:text/javascript,${encodeURIComponent("const wait = setTimeout; globalThis.setTimeout = (f, ms) => wait(f, Math.min(ms, 50));")}` } });
       const pair = (n) => ["--go", `${n}@${pulls[n]}`], early = decided(...pair(31), ...pair(32)); assert.equal(early.status, 0, early.stderr); assert.match(early.stdout, /#32 is left alone: it has a newer commit[^]*#31 has to be read first: .*npm run review -- 31 --train/); assert.doesNotMatch(early.stdout, /EVIL/);

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { closest, drawerOf, ownerOf } from "../src/engine/beside.ts";
+import { closest, drawerOf, fitting, ownerOf, refit, ROOM, sharesOf } from "../src/engine/beside.ts";
 
 const west = { id: "west", center: [0, 0], reach: 3000, border: [[[-1, -1], [1, -1], [1, 0.02], [-1, 0.02]]] };
 const east = { id: "east", center: [0, 0.04], reach: 3000, border: [[[-1, 0.02], [1, 0.02], [1, 1], [-1, 1]]] };
@@ -96,8 +96,9 @@ test("two neighbors that don't fit together never take turns at the border", () 
 });
 
 test("the size of a map counts its ground too, and uses the limit every place has", async () => {
-  const { MOST: LIMIT, sizeOf, weightOf } = await import("../src/weight.mjs"), { ROOM } = await import("../src/engine/beside.ts"), { lookOf } = await import("../src/engine/styles.ts"), { withLook } = await import("../src/look.mjs");
-  assert.equal(ROOM * 1e6, LIMIT);
+  const { MOST: LIMIT, sizeOf, weightOf } = await import("../src/weight.mjs"), { lookOf } = await import("../src/engine/styles.ts"), { withLook } = await import("../src/look.mjs");
+  // Someone who walked in San Francisco added 21 MB on a computer.
+  assert.ok(ROOM * 1e6 + 25e6 <= LIMIT);
   const folder = new URL("../../../places/us/camden/", import.meta.url), read = async (f) => JSON.parse(await (await import("node:fs/promises")).readFile(new URL(f, folder), "utf8"));
   const place = withLook((await import("node:url")).fileURLToPath(folder), await read("place.json")), { center } = place, scene = await read("scene.json"), look = lookOf(place);
   const all = await sizeOf(scene, center, look), standing = weightOf(scene, center, look) / 1e6;
@@ -163,4 +164,70 @@ test("very large overlaps stay within the texture budget, and invalid bounds can
   assert.ok(grid.cols * grid.rows <= 512 * 512);
   assert.ok(grid.x0 <= -90000 && grid.x0 + grid.cols * grid.dx >= 90000);
   assert.throws(() => maskGrid([0, 0], [{ x: 0, z: 0, reach: -1 }]), /bounds/);
+});
+
+test("a neighbor that fits only in part comes with its nearest squares", () => {
+  const none = [false, false], sizes = [174, 59];
+  // Without `least` the large one stays out, as a map that can't be divided would.
+  assert.deepEqual(closest([900, 1200], none, { sizes, room: 137 }).wanted, [1]);
+  assert.deepEqual(closest([900, 1200], none, { sizes, room: 137, least: 0.5 }).wanted, [0]);
+  // Too little room for half of it.
+  assert.deepEqual(closest([900, 1200], none, { sizes, room: 80, least: 0.5 }).wanted, [1]);
+  // Each leaves room for the other, so both come. Where all fit whole, nobody gives anything up.
+  const shares = sharesOf(sizes, 137);
+  assert.ok(Math.abs(shares[0] - 91.33) < 0.01 && shares[1] === 59);
+  assert.deepEqual(closest([900, 1200], none, { sizes: shares, room: 137, least: 0.5 }).wanted, [0, 1]);
+  assert.deepEqual(sharesOf(sizes, 240), sizes);
+  assert.deepEqual(sharesOf([174], 137), [137]);
+  // San Francisco beside Daly City and Ocean Beach: a small neighbor costs the large one only what it needs.
+  const three = sharesOf([176, 22], 137);
+  assert.deepEqual(three, [115, 22]);
+  assert.deepEqual(closest([900, 1200], none, { sizes: three, room: 137, least: 0.5 }).wanted, [0, 1]);
+  assert.deepEqual(closest([1200, 900], none, { sizes: three, room: 137, least: 0.5 }).wanted, [1, 0]);
+});
+
+test("the squares that fit are the nearest ones, after the ground and the streets", () => {
+  const all = [[300, 10], [100, 20], [200, 30], [400, 5]].map(([far, mb]) => ({ key: `${far}`, box: [0, 0, 0, 0], high: 0, mb, far })), far = (s) => s.far;
+  const keys = (list) => list.map((s) => s.key);
+  // The ground takes 15 of the 80 megabytes.
+  const some = fitting(all, all, 80, 66, far);
+  assert.deepEqual([keys(some.now), keys(some.later), some.used], [["100", "200"], ["300", "400"], 65]);
+  // Squares that another map draws are never loaded, and take nothing.
+  const own = fitting(all, all.slice(0, 2), 80, 80, far);
+  assert.deepEqual([keys(own.now), keys(own.later), own.used], [["100", "300"], [], 45]);
+  assert.equal(fitting(all, all, 80, Infinity, far).later.length, 0);
+  // A map without these numbers comes whole.
+  assert.equal(fitting(all.map(({ mb, ...s }) => s), all.map(({ mb, ...s }) => s), 0, 50, far).now.length, 4);
+});
+
+test("the blocks of a large neighbor change as someone moves along it, and never take more than their room", () => {
+  // A row of twenty squares 400 m apart, 8 MB each, with 10 MB of ground.
+  const all = Array.from({ length: 20 }, (_, i) => ({ key: `${i}`, box: [i * 800, 0, i * 800 + 800, 800], high: 9, mb: 8 })), far = (x) => ({ box }) => Math.abs((box[0] + box[2]) / 4 - x);
+  let here = [], changes = 0;
+  const move = (x) => { const { add, drop, used } = refit(all, all, here, 170, 60, far(x)); here = [...here.filter((s) => !drop.includes(s)), ...add]; changes += add.length + drop.length; assert.ok(used <= 60); assert.equal(used, 10 + here.length * 8); };
+  move(0);
+  assert.deepEqual(here.map((s) => +s.key), [0, 1, 2, 3, 4, 5]);
+  for (let x = 0; x <= 8000; x += 150) { move(x); const at = all.find(({ box }) => box[0] / 2 <= x && box[2] / 2 > x); assert.ok(!at || here.includes(at), `the block at ${x} m is there`); }
+  // Turning back and forth changes nothing.
+  move(4000); changes = 0;
+  for (const x of [4100, 3950, 4150, 4000]) move(x);
+  assert.equal(changes, 0);
+  // Where everything fits, everything is there.
+  assert.equal(refit(all, all, [], 170, 170, far(0)).add.length, 20);
+});
+
+test("a tree on the border is left out or drawn whole, while the ground is cut along the line", async () => {
+  const { leaveOut } = await import("../src/engine/beside.ts"), { treeVertex, treeFragment, treeShadowVertex } = await import("../src/engine/shaders.ts");
+  for (const vertexShader of [treeVertex, `${treeVertex.split("void main()")[0]}${treeShadowVertex}`]) {
+    const tree = { vertexShader, fragmentShader: treeFragment };
+    leaveOut(tree);
+    // The fragments know nothing about the border, so no tree can be cut.
+    assert.equal(tree.fragmentShader, treeFragment);
+    assert.match(tree.vertexShader, /if \(elsewhere\(aTree\.xy\)\)/);
+    assert.equal(tree.vertexShader.match(/void\s+main\s*\(/g).length, 1);
+  }
+  const ground = { vertexShader: "void main() {}", fragmentShader: "void main() { gl_FragColor = vec4(1.0); }" };
+  leaveOut(ground);
+  assert.equal(ground.vertexShader, "void main() {}");
+  assert.match(ground.fragmentShader, /void main\(\) \{ cutOut\(\);/);
 });

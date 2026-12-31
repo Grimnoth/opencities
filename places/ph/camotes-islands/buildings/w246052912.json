@@ -1,0 +1,187 @@
+{
+  "id": "w246052912",
+  "name": "Poro Town Hall",
+  "by": "ayokaayo",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/246052912",
+    "https://commons.wikimedia.org/wiki/File:Poro_Town_Hall.jpg"
+  ],
+  "notes": "Two floors with an upper floor that stands out over the entrance on two posts, from OpenStreetMap's outline and one openly licensed photo of the front. All heights, the slope of the roof and the plain sides and back are estimates.",
+  "sections": [
+    {
+      "outline": [
+        [
+          10.628937,
+          124.407608
+        ],
+        [
+          10.6290198,
+          124.4074157
+        ],
+        [
+          10.6291601,
+          124.4074781
+        ],
+        [
+          10.6290773,
+          124.4076704
+        ]
+      ],
+      "top": 7,
+      "windows": "separate",
+      "wall": "#e3d3ad",
+      "roofColor": "#a9adaa"
+    },
+    {
+      "outline": [
+        [
+          10.6289228,
+          124.4076137
+        ],
+        [
+          10.6290142,
+          124.4074013
+        ],
+        [
+          10.6291743,
+          124.4074724
+        ],
+        [
+          10.6290829,
+          124.4076848
+        ]
+      ],
+      "top": 9,
+      "windows": "none",
+      "wall": "#ece9df",
+      "roofColor": "#a9adaa",
+      "base": 7,
+      "roof": "pointed",
+      "roofHeight": 1.7
+    },
+    {
+      "outline": [
+        [
+          10.6289348,
+          124.4075351
+        ],
+        [
+          10.6289713,
+          124.4074502
+        ],
+        [
+          10.629002,
+          124.4074639
+        ],
+        [
+          10.6289655,
+          124.4075487
+        ]
+      ],
+      "top": 7,
+      "windows": "none",
+      "wall": "#e3d3ad",
+      "roofColor": "#a9adaa",
+      "base": 3.4
+    },
+    {
+      "outline": [
+        [
+          10.6289206,
+          124.4075407
+        ],
+        [
+          10.6289658,
+          124.4074358
+        ],
+        [
+          10.6290121,
+          124.4074564
+        ],
+        [
+          10.6289669,
+          124.4075614
+        ]
+      ],
+      "top": 8.4,
+      "windows": "none",
+      "wall": "#ece9df",
+      "roofColor": "#a9adaa",
+      "base": 7,
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          10.628943,
+          124.4075141
+        ],
+        [
+          10.6289617,
+          124.4074706
+        ],
+        [
+          10.6289632,
+          124.4074713
+        ],
+        [
+          10.6289445,
+          124.4075148
+        ]
+      ],
+      "top": 6.4,
+      "windows": "none",
+      "wall": "#4b4642",
+      "roofColor": "#4b4642",
+      "base": 4.7
+    },
+    {
+      "outline": [
+        [
+          10.6289348,
+          124.4075351
+        ],
+        [
+          10.6289366,
+          124.4075309
+        ],
+        [
+          10.6289407,
+          124.4075327
+        ],
+        [
+          10.6289389,
+          124.4075369
+        ]
+      ],
+      "top": 3.4,
+      "windows": "none",
+      "wall": "#ece9df",
+      "roofColor": "#a9adaa"
+    },
+    {
+      "outline": [
+        [
+          10.6289695,
+          124.4074544
+        ],
+        [
+          10.6289713,
+          124.4074502
+        ],
+        [
+          10.6289754,
+          124.407452
+        ],
+        [
+          10.6289736,
+          124.4074562
+        ]
+      ],
+      "top": 3.4,
+      "windows": "none",
+      "wall": "#ece9df",
+      "roofColor": "#a9adaa"
+    }
+  ]
+}

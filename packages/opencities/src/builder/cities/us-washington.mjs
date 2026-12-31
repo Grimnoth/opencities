@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { getJson } from "../net.mjs";
 import { shapeOf } from "../plants.mjs";
 
@@ -36,13 +37,22 @@ export const cherries = {
   },
 };
 
+/** The trees within the White House fence, which are on no open list of the city. `site/scripts/art/white-house-grounds.mjs` puts them on the map without building it again. */
+export const grounds = {
+  center: [38.897682706, -77.036559331],
+  trees() {
+    const { center: [lat, lon], trees } = JSON.parse(readFileSync(new URL("./data/us-washington-white-house-trees.json", import.meta.url), "utf8")), up = 111320, along = up * Math.cos((lat * Math.PI) / 180);
+    return trees.map(([east, north, tall, species]) => ({ lon: lon + east / along, lat: lat + north / up, tall, shape: shapeOf(species) }));
+  },
+};
+
 export default {
   // The city's trees along its streets. The National Park Service looks after the Mall and the Tidal Basin, so their trees aren't on this list.
   box: [38.79, -77.12, 39.0, -76.9], mostTrees: 145000,
   trees: {
     source: { name: "DC Urban Forestry, Street Trees", license: "CC BY 4.0", url: LIST, used: "Positions, heights and species of street trees" },
     async read(box) {
-      const out = [];
+      const [s, w, n, e] = box, out = grounds.trees().filter((t) => t.lat > s && t.lat < n && t.lon > w && t.lon < e);
       for await (const [a, g] of rowsOf(LIST, "SCI_NM IS NOT NULL AND SCI_NM<>'No Tree'", "SCI_NM,DBH,MAX_CROWN_HEIGHT,TBOX_STAT,CONDITION", box)) if (stands(a)) out.push({ lon: g.x, lat: g.y, tall: tall(a), shape: shapeOf(a.SCI_NM) });
       return out;
     },

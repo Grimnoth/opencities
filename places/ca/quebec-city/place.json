@@ -92,7 +92,7 @@
   "qualifies": "Quebec City has about 530,168 people.",
   "osm": "relation/2319206",
   "wikidata": "Q2145",
-  "style": "city",
+  "style": "quebec-city",
   "maintainers": [
     "gdilla"
   ],

@@ -5,7 +5,7 @@ import { fullName, type Listed, plain } from "@/lib/brand";
 import { closest, type Entry, entry, find, type ShopRow, shopRows } from "@/lib/find";
 import type { Key } from "@/lib/language";
 import { useText } from "./text";
-import { KINDS } from "./walk";
+import { KINDS } from "@/lib/kind";
 
 /** Somewhere to go: a page by its map id, or a spot with a name. */
 export type Target = { place: string; name: string } & ({ kind: "page"; id: string } | { kind: "shop" | "street"; at: [lat: number, lon: number] });

@@ -1,0 +1,225 @@
+{
+  "w143753940": {
+    "name": "Museo de Archena",
+    "height": 4,
+    "use": "museum",
+    "wikidata": "Q125904781"
+  },
+  "w143753941": {
+    "name": "Oficina de Turismo",
+    "height": 4,
+    "use": "information",
+    "website": "https://www.archena.es/archena-turismo"
+  },
+  "w152105253": {
+    "name": "ALDI",
+    "height": 4
+  },
+  "w153469030": {
+    "name": "Iglesia de San Juan Bautista",
+    "height": 4,
+    "year": "C18",
+    "use": "church",
+    "website": "https://www.archena.es/ayuntamiento/archivo/blogs/666-la-iglesia-de-san-juan-bautista"
+  },
+  "w154035823": {
+    "name": "Casino",
+    "height": 7.4,
+    "use": "cafe"
+  },
+  "w154035826": {
+    "name": "Ermita de Nuestra Señora de la Salud",
+    "height": 4,
+    "use": "place_of_worship"
+  },
+  "w154035856": {
+    "name": "Hotel Levante",
+    "height": 14.2
+  },
+  "w154153964": {
+    "name": "Centro Cultural",
+    "height": 10.8,
+    "use": "community_centre"
+  },
+  "w154153965": {
+    "name": "Centro de la Mujer y Espacio Joven",
+    "height": 7.4,
+    "use": "community_centre"
+  },
+  "w154153970": {
+    "name": "Repsol",
+    "height": 4,
+    "use": "fuel"
+  },
+  "w154194151": {
+    "name": "Repsol",
+    "use": "fuel"
+  },
+  "w155197737": {
+    "name": "Centro Cívico",
+    "height": 7.4,
+    "use": "community_centre"
+  },
+  "w155572905": {
+    "name": "Castillo de Don Mario",
+    "height": 10.8
+  },
+  "w155587203": {
+    "name": "Tanatorio",
+    "height": 4
+  },
+  "w155660082": {
+    "name": "Iglesia de Nuestra Señora de la Asunción",
+    "year": "C19",
+    "use": "church",
+    "wikidata": "Q5909517"
+  },
+  "w155736446": {
+    "name": "Caserío El Cobi",
+    "use": "chalet"
+  },
+  "w155736447": {
+    "name": "Caserío El Cobi",
+    "use": "chalet"
+  },
+  "w155737659": {
+    "name": "Ermita de San Roque",
+    "use": "church"
+  },
+  "w156064233": {
+    "name": "Ayuntamiento de Villanueva del Río Segura",
+    "use": "townhall",
+    "website": "https://www.villanuevadelsegura.es"
+  },
+  "w309393411": {
+    "name": "Centro Cívico Las Arboledas",
+    "height": 4,
+    "use": "community_centre"
+  },
+  "w310058426": {
+    "name": "Centro Cívico",
+    "use": "community_centre"
+  },
+  "w521323851": {
+    "name": "La Frasquita II",
+    "use": "restaurant"
+  },
+  "w521515113": {
+    "name": "Consultorio Médico",
+    "use": "clinic"
+  },
+  "w521528552": {
+    "name": "Ermita de Santa María Magdalena y San José Obrero",
+    "use": "place_of_worship"
+  },
+  "w532339838": {
+    "name": "Depósito de Agua Potable"
+  },
+  "w532339862": {
+    "name": "Ayuntamiento de Ulea",
+    "use": "townhall"
+  },
+  "w532352641": {
+    "name": "Teatro Municipal de Ulea",
+    "use": "theatre"
+  },
+  "w532352644": {
+    "name": "Centro Cultural de Ulea",
+    "use": "community_centre"
+  },
+  "w532352651": {
+    "name": "Consultorio Médico",
+    "use": "clinic"
+  },
+  "w532352653": {
+    "name": "Iglesia de San Bartolomé",
+    "use": "church",
+    "wikidata": "Q43116182"
+  },
+  "w532352654": {
+    "name": "Casa del Cura"
+  },
+  "w593722547": {
+    "name": "Piscina municipal cubierta",
+    "height": 4
+  },
+  "w593722549": {
+    "name": "Graderío"
+  },
+  "w657879100": {
+    "name": "Restaurante El Cuco",
+    "height": 7.4,
+    "use": "restaurant"
+  },
+  "w657880867": {
+    "name": "Pub Olimpic",
+    "height": 10.8,
+    "use": "cafe"
+  },
+  "w657880869": {
+    "name": "Karaoke Aqua Viva",
+    "height": 4,
+    "use": "cafe"
+  },
+  "w657880870": {
+    "name": "Bankia la Algaida",
+    "height": 4,
+    "use": "bank"
+  },
+  "w657880872": {
+    "name": "Liberia Prensa",
+    "height": 7.4
+  },
+  "w657880873": {
+    "name": "Estanco la algaida",
+    "height": 7.4
+  },
+  "w657880875": {
+    "name": "Farmacia Trinidad Gomez Carrasco",
+    "height": 7.4,
+    "use": "pharmacy"
+  },
+  "w657880879": {
+    "name": "Hijos de Francisco guillen",
+    "height": 10.8,
+    "use": "yes"
+  },
+  "w657880880": {
+    "name": "Autoescuela Esperanza",
+    "height": 7.4,
+    "use": "driving_school"
+  },
+  "w1368053253": {
+    "name": "Museo del Esparto de Archena",
+    "height": 10.8,
+    "use": "museum"
+  },
+  "w1570906693": {
+    "name": "Mafruver, SL",
+    "use": "industrial"
+  },
+  "w1570906694": {
+    "name": "Bosch Car Service",
+    "use": "industrial"
+  },
+  "w1570906697": {
+    "name": "Residencia de Mayores Santa Isabel",
+    "use": "social_facility"
+  },
+  "w1587573445": {
+    "name": "McDonald's",
+    "height": 4,
+    "use": "fast_food"
+  },
+  "r2084525": {
+    "name": "Instituto Doctor Pedro Guillén",
+    "height": 10.8,
+    "use": "college"
+  },
+  "n5663337589": {
+    "name": "Restos romanos del Balneario"
+  },
+  "w154207329": {
+    "name": "Balneario de Archena"
+  }
+}

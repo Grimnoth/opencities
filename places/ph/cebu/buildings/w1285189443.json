@@ -1,0 +1,13 @@
+{
+  "id": "w1285189443",
+  "name": "Taft East Gate",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 131,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Cebu",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is from a list on Wikipedia. It is that of the tower. OpenStreetMap says 124 m."
+}

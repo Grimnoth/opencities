@@ -1,5 +1,8 @@
 // Stricter checks for what a pull request changes. Older files keep what they had, so nobody has to fix someone else's work first.
 import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { LANGUAGES } from "./builder/languages.mjs";
 
 /** Whoever maintains the project may add files to anyone's pull request. */
@@ -26,17 +29,32 @@ export const allChangedSince = (base) => git("diff", "--name-only", "--no-rename
 /** A JSON file as it was at a commit, or null if it is new. */
 export const before = (base, path) => quiet(() => JSON.parse(git("show", `${base}:${path}`)));
 
+/** Puts a folder as it was at a commit into a folder of its own, lets `use` read it there, and removes it. Null when it is new. */
+export function asBefore(base, folder, use) {
+  if (quiet(() => git("cat-file", "-e", `${base}:${folder}/place.json`)) === null) return null;
+  const at = mkdtempSync(join(tmpdir(), "before-"));
+  try {
+    // An index of its own, so neither the real one nor the files on disk change. A checkout on GitHub holds no old files yet, and this fetches them all at once.
+    const to = join(at, folder); mkdirSync(to, { recursive: true });
+    execFileSync("git", ["-c", "core.sparseCheckout=false", `--work-tree=${to}`, "read-tree", "-u", "--reset", `${base}:${folder}`], { env: { ...process.env, GIT_INDEX_FILE: join(at, "index") }, stdio: ["ignore", "ignore", "pipe"] });
+    return use(to);
+  } finally { rmSync(at, { recursive: true, force: true }); }
+}
+
 const isWiki = (url) => WIKI.test(quiet(() => new URL(url).hostname) ?? "");
 
 /** Whether a file newly cites Wikipedia or Wikidata. That is allowed, and a better page is welcome. */
 export const citesWiki = (x, old) => { const had = new Set([old?.source, ...(old?.shapeSources ?? []), ...Object.values(old?.facts ?? {}).map((f) => f?.source)]); return [x.source, ...(x.shapeSources ?? []), ...Object.values(x.facts ?? {}).map((f) => f?.source)].some((s) => isWiki(s) && !had.has(s)); };
+
+/** Whose GitHub repository a 3D model comes from. Someone else may import it, and the maker still gets the credit. */
+const makerOf = (x) => (x.faces && /^https:\/\/github\.com\/([^/]+)\/[^/]+/i.exec(x.source ?? "")?.[1]) || null;
 
 /** What is wrong with one contributed file, compared with how it was. */
 export function checkContribution(x, old, { author, maintainers = [] } = {}) {
   const bad = [], fresh = (get) => get(x) !== undefined && JSON.stringify(get(x)) !== JSON.stringify(old ? get(old) : undefined);
   const added = Object.keys(x.facts ?? {}).filter((k) => fresh((b) => b.facts?.[k])), extra = added.filter((k) => k !== "height" && !(typeof x.facts[k]?.corrects === "string" && x.facts[k].corrects.trim()));
   if (extra.length) bad.push(`please remove ${extra.join(", ")}. The site looks facts up by itself, so you only need to give the height. If the site shows a wrong one, keep yours and add "corrects": "what the site said"`);
-  if (author && !old && ![author, ...maintainers, ...OWNERS].some((n) => n.toLowerCase() === x.by?.toLowerCase())) bad.push(`"by" is ${x.by}, but ${author} opened the pull request. Use your GitHub username, or list both people in "maintainers" in place.json`);
+  if (author && !old && ![author, ...maintainers, ...OWNERS, makerOf(x)].some((n) => n?.toLowerCase() === x.by?.toLowerCase())) bad.push(`"by" is ${x.by}, but ${author} opened the pull request. Use your GitHub username, or list both people in "maintainers" in place.json. For a 3D model that you imported, use the owner of the repository in "source"`);
   return bad;
 }
 
@@ -57,7 +75,7 @@ export function swellAt(hills, at) {
 
 /** Things to look at in a new or changed place. They never fail the check. */
 export function adviseOn(place, scene, { facts = {}, sights = {}, outlines, shaped }) {
-  const look = [], ideas = [], landmarks = Array.isArray(place.landmarks) ? place.landmarks : [], kx = METERS * Math.cos((place.center[0] * Math.PI) / 180);
+  const look = [], ideas = [], { mapped, drawn } = place.counts ?? {}, landmarks = Array.isArray(place.landmarks) ? place.landmarks : [], kx = METERS * Math.cos((place.center[0] * Math.PI) / 180);
   const spots = landmarks.map((l) => {
     if (l.shape?.[0]) { const [a, b] = l.shape[0].ends; return [((a[1] + b[1]) / 2 - place.center[1]) * kx * 2, ((a[0] + b[0]) / 2 - place.center[0]) * METERS * 2]; }
     const ring = outlines.get(l.id)?.[0];
@@ -72,10 +90,23 @@ export function adviseOn(place, scene, { facts = {}, sights = {}, outlines, shap
     }
     if (!l.id?.startsWith("n") && !l.shape && ![l.id, ...(l.also ?? [])].some((id) => shaped.has(id))) ideas.push(l.name);
   });
+  // Maps built before December 30, 2026 dropped what they had no room for.
+  if (mapped > drawn * 1.25 && !scene.joinedFrom) look.push(`the map knows ${mapped} buildings here and only ${drawn} are drawn, so streets far from the center may stand empty. "npm run houses" adds the rest`);
   if (scene.hills && place.kind === "city") {
     const tall = (scene.buildings ?? []).filter((b) => b[1] > 0).toSorted((a, b) => b[1] - a[1]).slice(0, 30).map(([id, , ...f]) => [facts[id]?.name ?? id, [f[0], f[1]]]);
     const swells = [...landmarks.map((l, i) => [l.name, spots[i]]), ...tall].filter(([, at]) => at).map(([name, at]) => [name, swellAt(scene.hills, at)]).filter(([, m]) => m > 8).toSorted((a, b) => b[1] - a[1]);
     if (swells.length) look.push(`the ground rises ${Math.round(swells[0][1])} m under ${swells[0][0]}${swells.length > 1 ? ` and ${swells.length - 1} other tall building${swells.length > 2 ? "s" : ""}` : ""}. If there is no hill in real life, set "bare" in its file in builder/cities/`);
   }
+  look.push(...checkRopes(scene));
   return { look, ideas };
+}
+
+/** Bridges that hang from cables, and that this map draws as a plain road or with cables that nothing hangs from. */
+export function checkRopes(scene) {
+  const look = [], beams = scene.beams ?? [], plain = (scene.unhung ?? []).map(([id, name]) => name || id);
+  if (plain.length) look.push(`${plain.join(", ")} hang${plain.length > 1 ? "" : "s"} from cables, but ${plain.length > 1 ? "are" : "is"} drawn as a plain road. Describe the well-known ones in "bridges/", then run "npm run bridges"`);
+  // Cables are the decks under 2 m wide. Their ropes end on them, at one of their corners.
+  const bald = (scene.decks ?? []).filter(([width, ...f]) => width < 2 && !beams.some((b) => { for (let i = 0; i < f.length; i += 3) if (Math.hypot(b[5] - f[i], b[6] - f[i + 1]) < 4 || Math.hypot(b[2] - f[i], b[3] - f[i + 1]) < 4) return true; return false; }));
+  if (bald.length) look.push(`${bald.length} main cable${bald.length > 1 ? "s have" : " has"} no ropes down to the road. Describe the bridge in "bridges/", then run "npm run bridges"`);
+  return look;
 }

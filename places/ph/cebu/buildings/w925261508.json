@@ -1,0 +1,13 @@
+{
+  "id": "w925261508",
+  "name": "The Alcoves",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 148.4,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Metro_Cebu",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is from a list on Wikipedia. OpenStreetMap has 32 floors, which came to 109 m."
+}

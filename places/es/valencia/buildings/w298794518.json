@@ -1,0 +1,13 @@
+{
+  "id": "w298794518",
+  "name": "Torre de Francia",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 115,
+      "source": "https://www.skyscrapercenter.com/building/torre-de-francia/4857",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height is of the whole tower."
+}

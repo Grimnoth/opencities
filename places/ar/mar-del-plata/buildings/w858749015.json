@@ -1,0 +1,131 @@
+{
+ "id": "w858749015",
+ "name": "Terrace of the Torreón del Monje",
+ "by": "gonzalolebron",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/858749015",
+  "https://www.openstreetmap.org/way/1341430858",
+  "https://commons.wikimedia.org/wiki/File:VistadelTorreondelMonje.jpg",
+  "https://commons.wikimedia.org/wiki/File:TorreondelMonje-MDP-ene2015.jpg"
+ ],
+ "notes": "The outline is the map's. The terrace is about as high as the road in the photos, and the pavilion on it has one floor. Both heights are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -38.00778,
+     -57.533571
+    ],
+    [
+     -38.007844,
+     -57.533428
+    ],
+    [
+     -38.007854,
+     -57.533436
+    ],
+    [
+     -38.00788,
+     -57.533376
+    ],
+    [
+     -38.007903,
+     -57.533392
+    ],
+    [
+     -38.007961,
+     -57.533255
+    ],
+    [
+     -38.007945,
+     -57.533245
+    ],
+    [
+     -38.00804,
+     -57.533021
+    ],
+    [
+     -38.00802,
+     -57.533008
+    ],
+    [
+     -38.008005,
+     -57.533042
+    ],
+    [
+     -38.007754,
+     -57.532871
+    ],
+    [
+     -38.007692,
+     -57.53285
+    ],
+    [
+     -38.007639,
+     -57.532856
+    ],
+    [
+     -38.007589,
+     -57.532896
+    ],
+    [
+     -38.007542,
+     -57.532955
+    ],
+    [
+     -38.007499,
+     -57.533043
+    ],
+    [
+     -38.007468,
+     -57.53312
+    ],
+    [
+     -38.00745,
+     -57.533205
+    ],
+    [
+     -38.007454,
+     -57.533291
+    ],
+    [
+     -38.007474,
+     -57.533344
+    ],
+    [
+     -38.007541,
+     -57.533402
+    ]
+   ],
+   "top": 3.5,
+   "wall": "#d9d4c8",
+   "roofColor": "#b9b4a8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     -38.007597,
+     -57.533204
+    ],
+    [
+     -38.007737,
+     -57.5333
+    ],
+    [
+     -38.007807,
+     -57.533136
+    ],
+    [
+     -38.007667,
+     -57.53304
+    ]
+   ],
+   "base": 3.5,
+   "top": 7,
+   "wall": "#e6e2d6",
+   "roofColor": "#a99c8c",
+   "windows": "separate"
+  }
+ ]
+}

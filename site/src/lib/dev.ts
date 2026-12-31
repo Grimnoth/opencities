@@ -23,7 +23,7 @@ export function once<T>(read: () => Promise<T>): () => Promise<T> {
 export const queue = unstable_cache(once(async () => {
   const places = await allPlaces(), ids = new Set(places.map((p) => p.id));
   return readQueue(graph, (id) => ids.has(id), new Date(), places);
-}), ["review-queue"], { revalidate: 300 });
+}), ["review-queue-swipe-kinds"], { revalidate: 300 });
 
 /** The pulse, kept for an hour. About 10 questions to GitHub's REST answers, at most 36, and it works without a token. */
 export const pulse = unstable_cache(once(() => readPulse(<T,>(path: string) => github<T>(path, { cache: "no-store" })).then((p) => ({ at: new Date().toISOString(), ...p }))), ["dev-pulse"], { revalidate: 3600 });
@@ -39,6 +39,6 @@ export const dashboard = unstable_cache(async () => {
     at: now.toISOString(), coverage: coverageOf(places, regions, cities, merged, now), load: timedOf(timings.timings as Timing[], "open", timings.machines as Record<string, Machine>), frames: timedOf(timings.timings as Timing[], "frame", timings.machines as Record<string, Machine>), freezes: timedOf(timings.timings as Timing[], "freeze", timings.machines as Record<string, Machine>), realism: realismOf(realism.snapshots as Snapshot[]), all: places.length,
     places: Object.fromEntries(WINDOWS.map((w) => [w, placeHighlights(places, regions, cities, merged, w, now)])), gains: Object.fromEntries(WINDOWS.map((w) => [w, gainHighlights(gains, w, now)])),
     // Enough of each place to name it in any language, never with its country.
-    slugs: Object.fromEntries((places as (Place & Pick<Listed, "names">)[]).map((p) => [p.id, { id: p.id, slug: p.id.split("/")[1], name: p.name, region: p.region, country: p.country, kind: p.kind, center: p.center, buildings: p.buildings, edits: 0, names: p.names } as Listed & { slug: string }])),
+    slugs: Object.fromEntries((places as (Place & Pick<Listed, "names" | "within">)[]).map((p) => [p.id, { id: p.id, slug: p.id.split("/")[1], name: p.name, region: p.region, country: p.country, kind: p.kind, center: p.center, buildings: p.buildings, edits: 0, names: p.names, within: p.within } as Listed & { slug: string }])),
   };
 }, ["dev-dashboard"], { revalidate: 3600 });

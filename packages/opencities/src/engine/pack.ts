@@ -39,20 +39,35 @@ export function unpack<T extends Partial<Pick<SceneData, Name>>>(data: Packed<T>
   return out;
 }
 
-/** A square whose outlines, and the corners of its landmarks' triangles, are written as changes from the one before. `packed` says which of its lists are. */
-export type PackedRows = Rows & { packed?: ("b" | "t" | "m")[] };
-/** How many numbers a building and a pitched roof have before their first corner. */
-const OUTLINES = { b: 3, t: 10 } as const;
-type Outlines = Record<"b" | "t", number[][]>;
+/** A square written as changes from the one before: outlines, the corners of its landmarks' triangles, and the numbers and ids of its buildings. `packed` says which of its lists are, and `fine` which of those count in hundredths. */
+export type PackedRows = Rows & { packed?: ("b" | "p" | "t" | "m")[]; fine?: ("p" | "t")[] };
+/** For a building, a section and a pitched roof: how many numbers come before its first corner, where its building's number is and where its id is. */
+const OUTLINES = { b: [3, 0, 1], p: [10, 8, 9], t: [10, 8, 9] } as const;
+type Shape = keyof typeof OUTLINES;
+type Outlines = Record<Shape, (number | string | null)[][]>;
+const WAY = /^w[1-9]\d{0,14}$/;
 
-/** Writes one square in less than two thirds of the space where it holds plain buildings or landmarks. The sections of detailed houses stay, because their windows repeat and already compress well. */
+/** Writes one square in about two thirds of the space. The numbers are the same after unpacking. */
 export function packRows(rows: Rows): PackedRows {
-  const out: PackedRows = { ...rows }, done: NonNullable<PackedRows["packed"]> = [];
-  for (const name of ["b", "t"] as const) {
-    const list = (rows as unknown as Outlines)[name], from = OUTLINES[name];
-    if (!list.length || !list.every((r) => r.slice(from).every(Number.isSafeInteger))) continue;
-    (out as unknown as Outlines)[name] = walk(list, from, false);
+  const out: PackedRows = { ...rows }, done: NonNullable<PackedRows["packed"]> = [], fine: NonNullable<PackedRows["fine"]> = [];
+  for (const name of ["b", "p", "t"] as const) {
+    const list = (rows as unknown as Outlines)[name], [from, nth, id] = OUTLINES[name], corners = (test: (v: number) => boolean) => list.every((r) => r.length % 2 === from % 2 && (r.slice(from) as number[]).every(test));
+    if (!list.length || !list.every((r) => Number.isSafeInteger(r[nth]))) continue;
+    const whole = corners(Number.isSafeInteger), by = whole ? 1 : 100;
+    // Detailed houses are drawn to the centimeter.
+    if (!whole && (name === "b" || !corners((v) => Number.isFinite(v) && Math.abs(v) < 1e9 && Math.round(v * 100) / 100 === v))) continue;
+    let x = 0, y = 0, number = 0, way = 0;
+    (out as unknown as Outlines)[name] = list.map((row) => {
+      const r = row.slice();
+      r[nth] = (row[nth] as number) - number; number = row[nth] as number;
+      // A number is a way, counted from the last one. 0 is that same way again, so a building without an id gets null.
+      if (row[id] === 0) r[id] = null;
+      else if (WAY.test(row[id] as string)) { const own = Number((row[id] as string).slice(1)); r[id] = own - way; way = own; }
+      for (let i = from; i < row.length; i += 2) { const a = Math.round((row[i] as number) * by), b = Math.round((row[i + 1] as number) * by); r[i] = a - x; r[i + 1] = b - y; x = a; y = b; }
+      return r;
+    });
     done.push(name);
+    if (!whole) fine.push(name as "p" | "t");
   }
   if (rows.m?.length && rows.m.every(([, m]) => m.faces.every(([, , ...c]) => c.every(Number.isSafeInteger)))) {
     out.m = rows.m.map(([index, m]) => {
@@ -62,6 +77,7 @@ export function packRows(rows: Rows): PackedRows {
     done.push("m");
   }
   if (done.length) out.packed = done;
+  if (fine.length) out.fine = fine;
   return out;
 }
 
@@ -73,16 +89,26 @@ export function unpackRows(rows: PackedRows): Rows {
       let last = 0;
       for (const face of m.faces as unknown as number[][]) for (let i = 2; i < face.length; i++) last = face[i] += last;
     } else if (name in OUTLINES) {
-      let x = 0, y = 0;
-      for (const row of (rows as unknown as Outlines)[name]) for (let i = OUTLINES[name]; i + 1 < row.length; i += 2) { x = row[i] += x; y = row[i + 1] += y; }
+      const [from, nth, id] = OUTLINES[name], fine = rows.fine?.includes(name as "p" | "t");
+      let x = 0, y = 0, number = 0, way = 0, key = "";
+      for (const row of (rows as unknown as Outlines)[name]) {
+        number = row[nth] = (row[nth] as number) + number;
+        const own = row[id];
+        if (own === null) row[id] = 0; else if (typeof own === "number") { if (own || !key) key = `w${(way += own)}`; row[id] = key; }
+        if (fine) for (let i = from; i < row.length; i += 2) { row[i] = (x += row[i] as number) / 100; row[i + 1] = (y += row[i + 1] as number) / 100; }
+        else for (let i = from; i < row.length; i += 2) { x = row[i] = (row[i] as number) + x; y = row[i + 1] = (row[i + 1] as number) + y; }
+      }
     }
   }
   delete rows.packed;
+  delete rows.fine;
   return rows;
 }
 
-/** Reads squares by name, each from its smaller file where it has one. */
+/** The smallest file of a square, without `.json`. Places made before `-steps` files have `-packed` ones. */
+export const fileOf = (s: Spot) => `${s.key}${s.steps ? "-steps" : s.packed ? "-packed" : ""}`;
+/** Reads squares by name, each from its smallest file. */
 export function squaresFrom(spots: Spot[], get: (name: string) => Promise<PackedRows>) {
-  const small = new Set(spots.flatMap((s) => (s.packed ? [s.key] : [])));
-  return (key: string): Promise<Rows> => get(small.has(key) ? `${key}-packed` : key).then(unpackRows);
+  const names = new Map(spots.map((s) => [s.key, fileOf(s)]));
+  return (key: string): Promise<Rows> => get(names.get(key) ?? key).then(unpackRows);
 }

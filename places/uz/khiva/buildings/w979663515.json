@@ -1,0 +1,17 @@
+{
+  "id": "w979663515",
+  "name": "Juma Mosque Minaret",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 32.5,
+      "source": "https://www.turkestantravel.com/en/sights/minaret-of-the-juma-mosque-in-khiva",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/979663515",
+    "https://commons.wikimedia.org/wiki/File:Minaret_of_Juma_Mosque_(Khiva).jpg"
+  ],
+  "notes": "The 3D model is in models/juma-mosque-minaret.json. Mosqpedia says 33 m in one place and 42 m in another, and Wikipedia says 42 m."
+}

@@ -169,7 +169,7 @@ def sandbox(folder, probe=False):
             "--ro-bind", str(Path(shutil.which("node")).resolve()) if probe else "/usr/bin/node", "/runtime/node",
             "--", "/runtime/node", "site/scripts/butter-probe.mjs" if probe else "site/scripts/butter.mjs"]
     with tempfile.TemporaryFile() as out:
-        subprocess.run(args, check=True, timeout=180 if probe else 7200, stdin=subprocess.DEVNULL,
+        subprocess.run(args, check=True, timeout=180 if probe else 14400, stdin=subprocess.DEVNULL,
                        env={"PATH": "/usr/bin"}, stdout=out)
         require(0 < out.tell() <= 416 * 1024, "invalid report size")
         out.seek(0)

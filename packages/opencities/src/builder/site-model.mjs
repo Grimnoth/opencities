@@ -1,8 +1,9 @@
 import { ShapeUtils, Vector2, Vector3 } from "three";
 import { DIRT, fenceOf, FENCE_HEIGHT, RUBBLE, STEEL } from "../engine/fence.mjs";
+import { KINDS } from "../engine/fence-kinds.mjs";
 import { boxOf, inside } from "./geo.mjs";
 
-const beacon = "#ef4232";
+const beacon = "#ef4232", { colors: PANELS, cap: STRIPE } = KINDS.hoarding;
 
 /** Find space for the whole jib, even in a narrow or concave lot. Coordinates here are meters east, north and up. */
 function clearing(ring) {
@@ -101,8 +102,8 @@ export function siteModel(id, outline, level) {
       left = right;
       if (j === gate) continue;
       // The material is double-sided. A panel and its pale stripe need no hidden end faces.
-      quad(j % 2 ? "#688487" : "#587478", prev[0], right[0], right[1], prev[1]);
-      quad("#dcd7c7", prev[1], right[1], right[2], prev[2]);
+      quad(PANELS[j % 2], prev[0], right[0], right[1], prev[1]);
+      quad(STRIPE, prev[1], right[1], right[2], prev[2]);
     }
   }
 

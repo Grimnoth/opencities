@@ -2,6 +2,7 @@ import * as THREE from "three";
 import type { buildLight } from "../light.ts";
 import { jetsOf } from "./jets.ts";
 import { lampOf } from "./lamp.ts";
+import type { Under } from "../tunnel-light.ts";
 
 const WHEEL = 0.345;
 type Light = ReturnType<typeof buildLight>["uniforms"];
@@ -100,7 +101,7 @@ function coupe(parts: Parts, env: THREE.Texture, color: string) {
 
 /** Two soft beams on the road ahead of the car, seen after dark. */
 function headlights(light: Record<string, THREE.IUniform>) {
-  const m = new THREE.ShaderMaterial({ uniforms: { uNight: light.uNight }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -40, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, vertexShader: "varying vec2 vAt; void main() { vAt = vec2(position.x, position.z - 2.2); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "uniform float uNight; varying vec2 vAt; float beam(float x) { float w = 0.35 + vAt.y * 0.17; return exp(-pow((vAt.x - x) / w, 2.0)) / (0.6 + w); } void main() { float f = smoothstep(0.0, 1.5, vAt.y) * exp(-vAt.y / 15.0) * (1.0 - smoothstep(20.0, 27.0, vAt.y)); gl_FragColor = vec4(1.0, 0.94, 0.8, uNight * 0.95 * f * (beam(-0.62) + beam(0.62))); }" });
+  const m = new THREE.ShaderMaterial({ uniforms: { uNight: { value: light.uNight.value } }, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -40, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, vertexShader: "varying vec2 vAt; void main() { vAt = vec2(position.x, position.z - 2.2); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "uniform float uNight; varying vec2 vAt; float beam(float x) { float w = 0.35 + vAt.y * 0.17; return exp(-pow((vAt.x - x) / w, 2.0)) / (0.6 + w); } void main() { float f = smoothstep(0.0, 1.5, vAt.y) * exp(-vAt.y / 15.0) * (1.0 - smoothstep(20.0, 27.0, vAt.y)); gl_FragColor = vec4(1.0, 0.94, 0.8, uNight * 0.95 * f * (beam(-0.62) + beam(0.62))); }" });
   const o = new THREE.Mesh(new THREE.PlaneGeometry(16, 27).rotateX(-Math.PI / 2).translate(0, 0, 15.7), m);
   o.renderOrder = 7;
   return o;
@@ -123,7 +124,7 @@ export async function loadCar(url: string, renderer: THREE.WebGLRenderer, light:
   const lamp = lit ? lampOf(light) : null;
   const patch = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 5.6).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: "varying vec2 v; void main() { v = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }", fragmentShader: "varying vec2 v; void main() { vec2 e = 1.0 - smoothstep(0.35, 1.0, abs(v)); gl_FragColor = vec4(0.03, 0.04, 0.06, 0.55 * e.x * e.y); }" }));
   patch.renderOrder = 11;
-  const lamps = headlights(light);
+  const lamps = headlights(light), shines = materials.flatMap((m) => ("envMapIntensity" in m ? [{ m, full: m.envMapIntensity as number }] : []));
   group.add(pivot, patch, lamps);
   if (lamp) group.add(lamp.group);
   const from = new THREE.Vector3(), way = new THREE.Vector3(), turned = new THREE.Quaternion();
@@ -137,12 +138,16 @@ export async function loadCar(url: string, renderer: THREE.WebGLRenderer, light:
     jump(roll: number) { burst = 0.4; if (roll) left += Math.PI * 2 * roll; },
     land(speed: number) { dip = Math.min(0.16, speed * 0.004); if (speed > 12) burst = Math.max(burst, 0.12); },
     /** `slope` is how much the road rises toward the front, in radians, and `high` is how far below the road is. */
-    pose(dt: number, { x, y, z, heading, speed, wheel, slope, high, air, hovering, boost, rising }: { x: number; y: number; z: number; heading: number; speed: number; wheel: number; slope: number; high: number; air: boolean; /** Held up by its jets. */ hovering: boolean; boost: boolean; rising: number }) {
+    pose(dt: number, { under, x, y, z, heading, speed, wheel, slope, high, air, hovering, boost, rising }: { /** Where a tunnel is around the car. */ under?: Under; x: number; y: number; z: number; heading: number; speed: number; wheel: number; slope: number; high: number; air: boolean; /** Held up by its jets. */ hovering: boolean; boost: boolean; rising: number }) {
       group.position.set(x, y, z);
       group.rotation.y = heading;
       spin += (speed / WHEEL) * dt;
       wheels.forEach((w, i) => { w.turn.rotation.y = i < 2 ? wheel * 0.9 : 0; w.spin.rotation.x = spin * w.way; });
-      tail.color.set(speed < was - 9 * dt && !air ? "#ff4030" : light.uNight.value > 0.5 ? "#d8281c" : "#8c1712");
+      // In a tunnel the lamps are on at any hour, and there is no sky to mirror.
+      const day = under?.day ?? 1, night = Math.max(light.uNight.value, 1 - day);
+      lamps.material.uniforms.uNight.value = night;
+      for (const { m, full } of shines) m.envMapIntensity = full * (0.06 + 0.94 * day);
+      tail.color.set(speed < was - 9 * dt && !air ? "#ff4030" : night > 0.5 ? "#d8281c" : "#8c1712");
       was = speed;
       left -= Math.sign(left) * Math.min(Math.abs(left), dt * (4.5 + Math.abs(left) * 0.9));
       const ease = Math.min(1, dt * 6);
@@ -165,7 +170,7 @@ export async function loadCar(url: string, renderer: THREE.WebGLRenderer, light:
       // New reflections when the light has changed.
       since += dt;
       if (since > 0.6 && look() !== seen) { since = 0; seen = look(); const old = env; env = surroundings(renderer, light); for (const m of materials) if ("envMap" in m && m.envMap) m.envMap = env; old.dispose(); }
-      if (lamp) { lamp.step(true); lamp.group.rotation.y = -heading; }
+      if (lamp) { lamp.step(true, under); lamp.group.rotation.y = -heading; }
     },
     dispose() {
       group.removeFromParent(); jets.dispose(); lamp?.dispose(); env.dispose();

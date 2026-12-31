@@ -1,0 +1,59 @@
+{
+  "id": "most-milenijny",
+  "name": "Millennium Bridge",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 50,
+      "source": "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2012/3_42_2012/pdf/11_biliszczuk_betonowe_mosty_podwieszane.pdf",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 11,
+  "width": 20,
+  "towerWidth": 24,
+  "color": "#dcdcd8",
+  "towerColor": "#bdb9ae",
+  "stays": 9,
+  "crossbars": [
+    8,
+    40
+  ],
+  "legThickness": 1.3,
+  "attach": [
+    24,
+    47
+  ],
+  "towers": [
+    {
+      "at": [
+        51.13449,
+        16.99487
+      ],
+      "top": 50
+    },
+    {
+      "at": [
+        51.13525,
+        16.99669
+      ],
+      "top": 50
+    }
+  ],
+  "ends": [
+    [
+      51.13414,
+      16.99405
+    ],
+    [
+      51.13559,
+      16.9975
+    ]
+  ],
+  "shapeSources": [
+    "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2012/3_42_2012/pdf/11_biliszczuk_betonowe_mosty_podwieszane.pdf",
+    "https://www.openstreetmap.org/way/370891467"
+  ],
+  "notes": "An article by engineers gives two concrete towers like an H, 50 m above the ground, spans of 68.5, 153 and 68.5 m and two rows of cables. The spans are centered on the river, because the map doesn't say where the towers stand. The number of cables, the bars between the legs, the thickness of the towers and the colors are estimated."
+}

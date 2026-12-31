@@ -7,15 +7,15 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { claudeCardOf, clean, newestCard, trustedOf } from "../src/lib/decisions.ts";
-import { MARK, ask, clearWords, mayClear, mergersOf, pullUrl, ranOn, readPull, still } from "./auto-merge.mjs";
-import { UNSURE } from "./claude-review.mjs";
+import { MARK, ask, clearWords, mayClear, mergersOf, placesAt, pullUrl, ranOn, readPull, still } from "./auto-merge.mjs";
+import { UNSURE } from "./clearing.mjs";
 import { REPO, handedOver, mainRemote, must, run } from "./pull-request.mjs";
 import { changes, sinceRead } from "./train.mjs";
 
 const FORMAT = "opencities-decisions/1", isSha = (v) => typeof v === "string" && /^[0-9a-f]{40}$/.test(v), MOST = 100, BYTES = 1_000_000, same = (a, b) => a?.toLowerCase() === b?.toLowerCase();
 
 /** The decisions in the copied text, and when the board was read. The board always copies them whole, so one odd entry refuses them all.
- *  Nothing under `shown` is given on, and neither is `by`: anybody can write both. How many questions it has only ever stops a Go. `now` is GitHub's time, because GitHub also dates what people say. */
+ *  Nothing under `shown` is given on, and neither is `by`: anybody can write both. `now` is GitHub's time, because GitHub also dates what people say. */
 export function decisionsIn(text, now) {
   const no = (why) => { throw new Error(`This isn't what the page copies: ${why}. Nothing was done.`); }, plain = (o) => o && typeof o === "object" && !Array.isArray(o);
   if (!Number.isFinite(now)) throw new Error("GitHub didn't say what time it is, so nothing was done. Try again in a moment.");
@@ -32,11 +32,11 @@ export function decisionsIn(text, now) {
   const decisions = all.decisions.map((d, i) => {
     const ok = plain(d) && Number.isSafeInteger(d.number) && d.number > 0 && d.id === `pr-${d.number}` && d.url === pullUrl(d.number) && isSha(d.sha) && isSha(d.head)
       && typeof d.stale === "boolean" && (d.card === null || typeof d.card === "string") && typeof d.choice === "string" && (d.note === null || typeof d.note === "string")
-      && Array.isArray(d.shown?.questions) && Array.isArray(d.settled) && d.settled.every((n) => Number.isSafeInteger(n) && n >= 1 && n <= d.shown.questions.length);
+      && plain(d.shown);
     if (!ok) no(`decision ${i + 1} is incomplete or odd`);
     if (seen.has(d.number)) no(`#${d.number} is in it twice`);
     seen.add(d.number);
-    return { number: d.number, sha: d.sha, head: d.head, stale: d.stale, card: d.card, choice: d.choice, note: d.note, open: d.shown.questions.length - new Set(d.settled).size };
+    return { number: d.number, sha: d.sha, head: d.head, stale: d.stale, card: d.card, choice: d.choice, note: d.note };
   });
   // GitHub's times have no part of a second, so whatever was said in the same second counts as later.
   return { read: Math.floor(read / 1000) * 1000, decisions };
@@ -55,11 +55,10 @@ export function chosen(decisions, names) {
 }
 
 /** Why a decision isn't a plain Go to one commit, or null. */
-export function notGo({ sha, head, stale, choice, note, open }) {
+export function notGo({ sha, head, stale, choice, note }) {
   if (note?.trim()) return "it has a note, which can change what the choice means. Read it, then do this one by hand";
   if (choice === "Not yet" || choice === "No") return `the choice is ${choice}`;
   if (choice !== "Go") return "the choice isn't a plain Go. Read it on its card, then do this one by hand";
-  if (open) return `${open === 1 ? "a question on its card is" : `${open} questions on its card are`} still open. Settle that first, then tick it on the page and copy again`;
   return stale || sha !== head ? "its card was about an older commit. It needs a new card and a new decision" : null;
 }
 
@@ -107,7 +106,7 @@ export async function look({ number, sha, card: decided }, { read, me, main, pag
   const real = await train(asks);
   if (marked && real.why) return leave(real.why);
   if (!marked && !real.why) return as("done", real.cleared ? "it is cleared already, and the next train takes it" : "it needs no clearing: the next train takes it by itself");
-  if (!mayClear(people, me, pr.author?.login, changed.map((c) => c.path))) return leave(`${me} can't clear it: see "Who can merge" in docs/reviewing.md`);
+  if (!mayClear(people, me, pr.author?.login, changed.map((c) => c.path), await placesAt(main, cwd))) return leave(`${me} can't clear it: see "Who can merge" in docs/reviewing.md`);
   const others = pr.assignees.nodes.map((a) => a.login);
   if (others.length && !others.some((o) => same(o, me))) return leave(`it is assigned to ${others.join(" and ")}. Ask them first`);
   // The card can have changed after the board was read, and the copied text doesn't hold what the card says has to happen first.

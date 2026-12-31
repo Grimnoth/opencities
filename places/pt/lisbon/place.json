@@ -157,6 +157,8 @@
       "license": "CC BY 4.0",
       "url": "https://dados.gov.pt/pt/datasets/ortofotos-25-cm-portugal-continental-2025/",
       "used": "Aerial photos, and where trees stand in parks"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/lisbon-rossio.mjs","used":"Paving of Rossio"},
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/lisbon-pink-street.mjs","used":"Paving of Pink Street"}
   ]
 }

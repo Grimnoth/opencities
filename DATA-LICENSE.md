@@ -222,6 +222,8 @@ SOFTWARE.
 
 The globe on the site uses NASA's Blue Marble picture, which is public domain.
 
+The sharp squares in `site/public/brand/earth/`, which the contributors globe shows up close, are cut from [Blue Marble: Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) with topography and bathymetry, July 2004. Credit: NASA Earth Observatory. NASA lets everyone use its pictures [with credit](https://www.nasa.gov/nasa-brand-center/images-and-media/) (checked 2026-12-28).
+
 The large cities that are still open, in `site/src/lib/cities.json`, are the populated places of a million people or more from [Natural Earth](https://www.naturalearthdata.com/), also public domain. The page leaves out the countries.
 
 ## The sky

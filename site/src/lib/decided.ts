@@ -3,26 +3,27 @@ import { join } from "node:path";
 import { unstable_cache } from "next/cache";
 import { graph } from "./github.ts";
 import { once, queue } from "./dev.ts";
-import { boardOf, readPulls, trustedOf, type Pulls, type Review } from "./decisions.ts";
+import { boardOf, fullOf, readPulls, trustedOf, type Pulls, type Review } from "./decisions.ts";
 import { type LiveAnswer, readLive, type Queue } from "./queue.ts";
 
 // The cards of /dev/queue, read on the server and shared by every visitor for 5 minutes, like the queue itself.
 // A failed answer isn't kept, so the next visit asks again.
 
-/** "Who can merge" as docs/reviewing.md says it in this version of the site. next.config.ts sends the file along with /dev. */
-export async function trusted(): Promise<string[]> {
-  try { return trustedOf(await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "..", "docs/reviewing.md"), "utf8")); } catch { return []; }
+/** "Who can merge" as docs/reviewing.md says it in this version of the site, and who of them may merge everything. next.config.ts sends the file along with /dev. */
+async function people(): Promise<{ trusted: string[]; full: string[] }> {
+  const page = await readFile(join(/*turbopackIgnore: true*/ process.cwd(), "..", "docs/reviewing.md"), "utf8").catch(() => "");
+  return { trusted: trustedOf(page), full: fullOf(page) };
 }
 
 /** The open pull requests with their cards, kept for 5 minutes: 1 GraphQL question for each 100, at most 3. Needs GITHUB_TOKEN. */
-const pulls = unstable_cache(once((): Promise<Pulls> => readPulls(graph)), ["dev-decisions-pulls"], { revalidate: 300 });
+const pulls = unstable_cache(once((): Promise<Pulls> => readPulls(graph)), ["dev-decisions-words"], { revalidate: 300 });
 /**
  * Every open pull request with its card, from that and the queue's own reading. Each is kept on its own: Next.js doesn't read one cache inside another,
  * so a refresh asks GitHub only for what has run out.
  */
 export async function review(): Promise<Review> {
-  const [{ pulls: open, ...q }, p, people] = await Promise.all([queue(), pulls(), trusted()]);
-  return { ...boardOf(p.raw, open, people, p.at, p.cut || q.more, q.at), queue: q };
+  const [{ pulls: open, ...q }, p, { trusted, full }] = await Promise.all([queue(), pulls(), people()]);
+  return { ...boardOf(p.raw, open, trusted, p.at, p.cut || q.more, q.at), queue: q, full };
 }
 
 let kept: { at: number; answer: LiveAnswer | null } | null = null;
@@ -49,6 +50,6 @@ export const live = once(async () => {
 export async function recorded(): Promise<Review | null> {
   const file = process.env.DECISIONS_FIXTURE;
   if (!file) return null;
-  const { queue: q, raw, trusted: people, at = new Date().toISOString(), ...more } = JSON.parse(await readFile(file, "utf8")), none: Omit<Queue, "pulls"> = { at, merged: [], mergedCount: 0, more: false, main: null, running: false, behind: null };
-  return { ...boardOf(raw, q, people ?? await trusted(), at), queue: { ...none, ...more } };
+  const { queue: q, raw, trusted, at = new Date().toISOString(), ...more } = JSON.parse(await readFile(file, "utf8")), known = await people(), none: Omit<Queue, "pulls"> = { at, merged: [], mergedCount: 0, more: false, main: null, tip: null, running: false, behind: null };
+  return { ...boardOf(raw, q, trusted ?? known.trusted, at), queue: { ...none, ...more }, full: known.full };
 }

@@ -1,0 +1,11 @@
+{
+  "about": "Zurich: white, cream and pale gray plaster with some gray-green sandstone, under brown clay tiles that have darkened, with gravel and gray metal on flat roofs.",
+  "walls": ["#e8e3d7", "#ddd5c3", "#d9cba9", "#cbc5b8", "#efece4", "#d6c0a6", "#bdb9ac"],
+  "roofs": ["#94928d", "#7f807f", "#aba8a0"],
+  "ground": "#a19c91",
+  "road": "#626367",
+  "green": "#5b7b43",
+  "tiles": ["#80604f", "#8d6955", "#725546", "#997460", "#6a5b52"],
+  "glass": 0.35,
+  "photo": 0.4
+}

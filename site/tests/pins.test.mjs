@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { standing, zoomed } from "../src/lib/pins.ts";
+import { squaresNear, standing, zoomed } from "../src/lib/pins.ts";
 
 /** Spots spread evenly over the earth. */
 const earth = (n) => Array.from({ length: n }, (_, i) => { const y = 1 - (2 * i + 1) / n, r = Math.sqrt(1 - y * y), a = i * 2.399963; return { x: r * Math.cos(a), y, z: r * Math.sin(a) }; });
@@ -19,6 +19,13 @@ test("the places that count most stand, and a lesser neighbor stays a light on t
 test("zooming in and out again leads back, and never into the ground or out of sight", () => {
   assert.equal(zoomed(4.5, 0.5), 2.75);
   assert.ok(Math.abs(zoomed(zoomed(4.5, 0.6), 1 / 0.6) - 4.5) < 1e-9);
-  assert.equal(zoomed(1.4, 0.01), 1.35);
+  assert.equal(zoomed(1.4, 0.01), 1.08);
   assert.equal(zoomed(5, 100), 6);
+});
+
+test("up close only the sharp squares in view load, also across the date line", () => {
+  assert.deepEqual(squaresNear(13.75, 100.5, 3), [[12, 3]]);
+  assert.deepEqual(squaresNear(10, 179.5, 3).sort(), [[0, 3], [15, 3]]);
+  assert.equal(squaresNear(10, 180 + 360, 3).length, 2);
+  for (const lat of [-75, 0, 60, 75]) assert.ok(squaresNear(lat, 20, 14).length <= 6);
 });

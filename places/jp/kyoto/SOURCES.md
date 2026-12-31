@@ -7,3 +7,11 @@ These parts of the map are under other terms than the rest of the city data. See
 - **Photo of the ground, fine detail:** the seamless aerial photos of the [Geospatial Information Authority of Japan](https://maps.gsi.go.jp/development/ichiran.html), which anyone may use with this credit. 出典：国土地理院「全国最新写真（シームレス）」を加工して作成。
 - **Farmland and wild trees:** ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Models of landmarks:** drawn in code by [site/scripts/art/kyoto.mjs](../../../site/scripts/art/kyoto.mjs) from OpenStreetMap outlines, PLATEAU sizes and published heights. Openly licensed photos on Wikimedia Commons were only looked at.
+
+## The stones of Ninenzaka
+
+`site/scripts/art/kyoto-ninenzaka.mjs` draws the slabs and the steps.
+
+- **The line of the lane and where the steps are** come from OpenStreetMap.
+- **The pattern of the slabs, the curbs and the colors** are from photos on Wikimedia Commons: [Ninen-zaka, 2018](https://commons.wikimedia.org/wiki/File:Ninen-zaka_2018-04-14.jpg) (CC0), and [two](https://commons.wikimedia.org/wiki/File:Desolation_of_Ninenzaka_by_Covid19_(1).jpg) [of 2020](https://commons.wikimedia.org/wiki/File:Desolation_of_Ninenzaka_by_Covid19_(2).jpg) (CC BY-SA 4.0). Nothing is copied from them.
+- **The size of the slabs, the width of the lane and the number of steps** are estimated.
