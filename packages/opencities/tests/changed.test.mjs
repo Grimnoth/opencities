@@ -49,6 +49,10 @@ test("the author gets the credit", () => {
   assert.match(said(b, null, { author: "other" }), /"by" is someone, but other/);
   assert.equal(said(b, null, { author: "other", maintainers: ["other", "someone"] }), "");
   assert.equal(said({ ...b, by: "william-wei-zhu" }, null, { author: "other" }), "");
+  // A 3D model that someone else imported credits its maker, and only when the repository is theirs.
+  const model = { id: "hall", by: "Some-Studio", source: "https://github.com/some-studio/city-3d", faces: [] };
+  assert.equal(said(model, null, { author: "other" }), "");
+  for (const x of [{ ...model, by: "someone" }, { ...model, source: "https://github.com/some-studio" }, { ...model, source: "https://example.org/?https://github.com/some-studio/city-3d" }, { ...b, by: "some-studio", source: model.source }]) assert.match(said(x, null, { author: "other" }), /"by" is/);
   assert.equal(said(b, b, { author: "other" }), "");
 });
 

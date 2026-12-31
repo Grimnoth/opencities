@@ -201,14 +201,14 @@ export async function mends(cwd, pr, found, { app = process.env.TAKE_BACK_APP, a
     return again && await git(cwd, "rev-parse", `${again}^{tree}`) === await git(cwd, "rev-parse", `${head}^{tree}`) ? null : "it changes more than taking back that merge";
   } catch { return "git can't tell what it takes back"; }
 }
-/** The first failure after the newest pass on main, from one list of its checks, or null when that can't be told for sure. Main's first parents give the order, not the time. Every push since that pass must have a check in the list, and each of them must have failed: one that runs still, was stopped or is missing could pass and move the first failure. Main and GitHub's list of pushes are read first, and what it gives judges the list of checks with git alone, so that list can be read last of all. `pushes` are only for the tests. */
+/** The first failure after the newest pass on main, from one list of its checks, or null when that can't be told for sure. Main's first parents give the order, not the time. Every push since that pass must have a check in the list, and each of them must have failed, or been skipped because a train had checked that version: one that runs still, was stopped or is missing could pass and move the first failure. Main and GitHub's list of pushes are read first, and what it gives judges the list of checks with git alone, so that list can be read last of all. `pushes` are only for the tests. */
 export async function standing(cwd, pushes = () => api("activity?ref=refs/heads/main&per_page=100")) {
   await git(cwd, "fetch", "-q", "--no-tags", "origin", "+refs/heads/main:refs/remotes/origin/main");
   const tip = await git(cwd, "rev-parse", "refs/remotes/origin/main"), all = await pushes();
   return async (runs) => {
     const list = await ahead(cwd, runs.map(checkOf), null), { to, blocked } = decide(list);
     const since = to ? list.slice(0, list.indexOf(to)) : [];
-    if (!to || !blocked || since[0]?.sha !== tip || !since.every((c) => c.failed)) return null;
+    if (!to || !blocked || since[0]?.sha !== tip || !since.every((c) => c.failed || c.skipped)) return null;
     const path = await pathOf(cwd, [to, ...since.reverse()].map((c) => c.sha));
     // Each push since the pass, by GitHub's list of them, has to be one of those checked. The list has to reach back to the pass.
     const mine = all.filter((p) => path?.slice(1).includes(p.after));

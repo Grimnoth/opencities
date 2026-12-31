@@ -1,0 +1,543 @@
+{
+  "w232245392": {
+    "name": "Joshi Talkies",
+    "use": "cinema"
+  },
+  "w302557324": {
+    "name": "Sudurpaschimanchal Chettriya Swastha Ttalim Kendra",
+    "use": "public_office"
+  },
+  "w303716929": {
+    "name": "Peace Win"
+  },
+  "w330068716": {
+    "name": "Western internation business school",
+    "use": "school"
+  },
+  "w428474740": {
+    "name": "Nepal Food Corporation (नेपाल खाद्य संस्थान, Nepal Khadya Sansthan)",
+    "use": "government"
+  },
+  "w428474741": {
+    "name": "Regional Food Technology & Quality Control office, Dhangadhi (क्षेत्रिय खाद्य प्रविधि तथा गुण नियन्त्रण कार्यालय, धनगढि)",
+    "use": "government"
+  },
+  "w428474744": {
+    "name": "Covered Hall"
+  },
+  "w435420437": {
+    "name": "Navajeevan college"
+  },
+  "w435488676": {
+    "name": "MAHABIR BHOJNALAYA",
+    "use": "hotel"
+  },
+  "w440278322": {
+    "name": "Jilla malpot karyalaya",
+    "use": "public_office"
+  },
+  "w440278344": {
+    "name": "Udhyog banijaya sangh"
+  },
+  "w440278356": {
+    "name": "Chettriye medical store"
+  },
+  "w440278367": {
+    "name": "Bhumisudhar",
+    "use": "public_office"
+  },
+  "w440278382": {
+    "name": "Survey Office Kailali",
+    "use": "public_office"
+  },
+  "w440697508": {
+    "name": "Caspian Academy",
+    "use": "school"
+  },
+  "w440697509": {
+    "name": "Fire Nepal"
+  },
+  "w440697524": {
+    "name": "Seti Zonal Hospital",
+    "use": "hospital"
+  },
+  "w440700071": {
+    "name": "Greenland Academy",
+    "use": "school"
+  },
+  "w440702865": {
+    "name": "Saraswati Chalchitra Mandir"
+  },
+  "w440713997": {
+    "name": "Kailali Jilla Adalat"
+  },
+  "w440895365": {
+    "name": "D.K Aayal Store",
+    "use": "petrol pump"
+  },
+  "w449635740": {
+    "name": "Dhoon Academy",
+    "use": "school"
+  },
+  "w449682765": {
+    "name": "Pashupanchi Bikash Karalaya",
+    "use": "public_office"
+  },
+  "w450699391": {
+    "name": "Nabil bank",
+    "use": "bank"
+  },
+  "w450702712": {
+    "name": "Bhumigat Jalshrot Bikash Samiti",
+    "use": "public office"
+  },
+  "w503744992": {
+    "name": "Sharada Rice Mill"
+  },
+  "w503745252": {
+    "name": "shipardi trading pvt",
+    "use": "industry"
+  },
+  "w503745313": {
+    "name": "pathak rice mill"
+  },
+  "w503745315": {
+    "name": "Godawari floor mill",
+    "use": "industry"
+  },
+  "w503745333": {
+    "name": "kailali cocrete Industry",
+    "use": "industry"
+  },
+  "w503745416": {
+    "name": "District Transporatation Office"
+  },
+  "w503745658": {
+    "name": "delashaini bhagpati mandir",
+    "use": "place_of_worship"
+  },
+  "w503745736": {
+    "name": "Tribhuwan H.S>school"
+  },
+  "w504548720": {
+    "name": "little flower boarding school",
+    "use": "school"
+  },
+  "w504548774": {
+    "name": "Nepal Bidhut Prabhidikaran",
+    "use": "public_office"
+  },
+  "w504548834": {
+    "name": "Western Crystal Academy",
+    "use": "school"
+  },
+  "w504563222": {
+    "name": "mohana attariya sadak yojana",
+    "use": "public_office"
+  },
+  "w504565107": {
+    "name": "bank of kathmandu lumbini ltd",
+    "use": "bank"
+  },
+  "w504750568": {
+    "name": "Janata Aadharbhoot Vidyalaye",
+    "use": "school"
+  },
+  "w504753570": {
+    "name": "Priyanka English Boardng school"
+  },
+  "w504753572": {
+    "name": "Hotel Saipal"
+  },
+  "w504756387": {
+    "name": "EMI raid Academy",
+    "use": "school"
+  },
+  "w504760397": {
+    "name": "Prabhu bank"
+  },
+  "w505088267": {
+    "name": "Hotel Gyanu Plaza",
+    "use": "hotel"
+  },
+  "w505088268": {
+    "name": "Sanima Bank"
+  },
+  "w505088274": {
+    "name": "STS television",
+    "use": "TV station"
+  },
+  "w505088296": {
+    "name": "cooperative Training And Division Office"
+  },
+  "w505088298": {
+    "name": "Gudhasthar Naptaul Regional Office"
+  },
+  "w505088299": {
+    "name": "Aantarik Rajaswa Karalaye",
+    "use": "public_office"
+  },
+  "w505088302": {
+    "name": "Farwestern Police Boarding School",
+    "height": 14.2,
+    "use": "school"
+  },
+  "w505088304": {
+    "name": "Chandraayu Health Center",
+    "use": "clinic"
+  },
+  "w505266984": {
+    "name": "Dhangadhi Netralaye Pvt",
+    "use": "hospital"
+  },
+  "w505267925": {
+    "name": "Suoreme Hotel",
+    "use": "hotel"
+  },
+  "w505267936": {
+    "name": "Rhino Restaurant and garden",
+    "use": "restaurant"
+  },
+  "w505267939": {
+    "name": "Sudurshop.com"
+  },
+  "w505269328": {
+    "name": "Hotel Flora",
+    "use": "hotel"
+  },
+  "w505271150": {
+    "name": "Kanchan Auto Engineering pvt ltd"
+  },
+  "w505271151": {
+    "name": "Broad Vision Academy",
+    "use": "school"
+  },
+  "w505271154": {
+    "name": "BB Mart"
+  },
+  "w505475057": {
+    "name": "Shivkedar Pharmacy",
+    "use": "pharmacy"
+  },
+  "w506438913": {
+    "name": "Ward office",
+    "use": "public_office"
+  },
+  "w507696055": {
+    "name": "Shiva Parbati Primary school",
+    "use": "school"
+  },
+  "w510685596": {
+    "name": "gopal dai store",
+    "use": "retail"
+  },
+  "w524412875": {
+    "name": "Education resource Center 8"
+  },
+  "w524412877": {
+    "name": "Nepal Red Cross Subchapter 8"
+  },
+  "w524412878": {
+    "name": "Dhangadhi yuba Club"
+  },
+  "w524434442": {
+    "name": "Delight School",
+    "use": "school"
+  },
+  "w524434452": {
+    "name": "Shivshankar Petrol Pump",
+    "use": "fuel"
+  },
+  "w524534416": {
+    "name": "Discovery English School",
+    "use": "school"
+  },
+  "w524534417": {
+    "name": "Discovery English School",
+    "use": "school"
+  },
+  "w524550192": {
+    "name": "ward office dhangadhi",
+    "use": "public_office"
+  },
+  "w524550195": {
+    "name": "B.P. adharbhut school",
+    "use": "school"
+  },
+  "w525323511": {
+    "name": "Chetriye Pashu Sewa Talim Kendra"
+  },
+  "w525323512": {
+    "name": "Bebasaik sip Bikash Talim Kendra"
+  },
+  "w525323513": {
+    "name": "Yekrikit Samudhayek Bikash Kendra"
+  },
+  "w525323514": {
+    "name": "Manab Adhikar ka lagi yekal Mahila Samuha"
+  },
+  "w525335485": {
+    "name": "Ghondhi Ghondha Lagubitta Sahakari Sanstha Limited"
+  },
+  "w525335486": {
+    "name": "Sworojgar Bikash Kosh"
+  },
+  "w525335491": {
+    "name": "C.C.S"
+  },
+  "w525335492": {
+    "name": "Samudayik Sinchai Aayojana"
+  },
+  "w525337351": {
+    "name": "Nepal telecom",
+    "website": "https://www.ntc.net.np/"
+  },
+  "w525348884": {
+    "name": "Baal Help line Nepal",
+    "use": "private"
+  },
+  "w525352898": {
+    "name": "United National Devolpment Programme,Regional Field Office"
+  },
+  "w525352900": {
+    "name": "Nepal Gramin Bikash Bank"
+  },
+  "w525355371": {
+    "name": "Health Office, Kaliali",
+    "use": "public_office"
+  },
+  "w525363541": {
+    "name": "Calvary Church",
+    "use": "place_of_worship"
+  },
+  "w525514890": {
+    "name": "Nepal Rastriye Dalit Samaj Kalyan Sang"
+  },
+  "w525551252": {
+    "name": "west Sunrise School"
+  },
+  "w525551256": {
+    "name": "Mothersa, Nuran Nabi"
+  },
+  "w525554748": {
+    "name": "shree Ganesh industry",
+    "use": "industry"
+  },
+  "w525596222": {
+    "name": "Raj Shree Food Industries"
+  },
+  "w525814133": {
+    "name": "purwar Petrol pumb",
+    "use": "petrol pump"
+  },
+  "w525814136": {
+    "name": "Dipendra Police English Boarding School",
+    "use": "school"
+  },
+  "w526529965": {
+    "name": "New Nabin mobile Gallery",
+    "use": "apartments"
+  },
+  "w531192239": {
+    "name": "CSSD",
+    "use": "research"
+  },
+  "w531645035": {
+    "name": "Dhangadhi Sub-Metropolitian City office",
+    "website": "https://www.dhangadhimun.gov.np/"
+  },
+  "w531797586": {
+    "name": "Unique Seed",
+    "website": "https://uniqueseedcompany.com/"
+  },
+  "w531889982": {
+    "name": "Badimalika store"
+  },
+  "w531890000": {
+    "name": "गलै नाथ पुस्तक पसल एण्ड स्टसनरी"
+  },
+  "w531894009": {
+    "height": 12
+  },
+  "w531935288": {
+    "name": "Om Party Palace"
+  },
+  "w531936721": {
+    "name": "Om Trade Center"
+  },
+  "w532166656": {
+    "name": "Canteen"
+  },
+  "w532174143": {
+    "name": "Hotel Devotee",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w532191617": {
+    "name": "National Examination Board"
+  },
+  "w532202135": {
+    "name": "Malikarjun Darchula Sewa Samiti"
+  },
+  "w532266924": {
+    "name": "Saraswati Temple"
+  },
+  "w532538348": {
+    "name": "Swabalamban Bikash Bank Ltd.",
+    "use": "bank"
+  },
+  "w556401021": {
+    "name": "stepping stone english school",
+    "use": "school"
+  },
+  "w572184581": {
+    "height": 7.4,
+    "use": "house"
+  },
+  "w615166390": {
+    "name": "Shinlinga Kirana Pasal",
+    "height": 4
+  },
+  "w704810987": {
+    "name": "Nepal Red Cross Society Kailali",
+    "use": "ngo"
+  },
+  "w837553403": {
+    "name": "Internal Taxation Office",
+    "use": "government"
+  },
+  "w851574852": {
+    "name": "Ticket Counter(FULBARI BUSPARK)",
+    "use": "commercial"
+  },
+  "w885048350": {
+    "name": "Caspian Academy",
+    "use": "school"
+  },
+  "w931890183": {
+    "name": "Nation Trading Limited"
+  },
+  "w935337632": {
+    "height": 20
+  },
+  "w991090025": {
+    "name": "yatayet office"
+  },
+  "w996818123": {
+    "name": "Shirazz International Pvt Ltd"
+  },
+  "w1020859090": {
+    "name": "Jyoti English Boarding School",
+    "use": "school"
+  },
+  "w1053821792": {
+    "name": "rana mill"
+  },
+  "w1053821793": {
+    "name": "awasthi shopping side"
+  },
+  "w1053826348": {
+    "name": "gaura ghar"
+  },
+  "w1053826349": {
+    "name": "om shanti ghar"
+  },
+  "w1059320280": {
+    "name": "Sahid Dashrath Chanda Gate",
+    "use": "gate"
+  },
+  "w1059320281": {
+    "name": "Shubharambha Pharmacy",
+    "use": "pharmacy"
+  },
+  "w1059320651": {
+    "name": "S B T Traders Suppliers"
+  },
+  "w1059795255": {
+    "name": "Mahara Liquor Suppliers",
+    "height": 7.4
+  },
+  "w1059795260": {
+    "name": "Communist Party of Nepal"
+  },
+  "w1059988366": {
+    "name": "Hotel Holy Palace",
+    "use": "hotel"
+  },
+  "w1059988368": {
+    "name": "Robotics Association of Nepal-Farwest (RAN-F)"
+  },
+  "w1059988369": {
+    "name": "Nexus",
+    "use": "college"
+  },
+  "w1059988374": {
+    "name": "The Gardner College",
+    "use": "college"
+  },
+  "w1061651550": {
+    "name": "P.B trade concern"
+  },
+  "w1061651559": {
+    "name": "Ashirbad depo pvt ltd",
+    "height": 4
+  },
+  "w1061651560": {
+    "name": "Durga Trade Concern"
+  },
+  "w1085031745": {
+    "name": "Bohara Hotel",
+    "use": "restaurant"
+  },
+  "w1110696909": {
+    "name": "Dhangadhi Supermarket"
+  },
+  "w1111847884": {
+    "name": "Bal Mandhir",
+    "use": "school"
+  },
+  "w1182473475": {
+    "name": "Secondary Level Block",
+    "height": 31.2
+  },
+  "w1182473476": {
+    "name": "Lower Secondary Level Block",
+    "height": 21
+  },
+  "w1182473477": {
+    "name": "Fee Counter"
+  },
+  "w1182473478": {
+    "name": "Kindergarten"
+  },
+  "w1182473479": {
+    "name": "Saraswati Temple",
+    "use": "temple"
+  },
+  "w1182480062": {
+    "name": "Primary level block and science lab",
+    "use": "school"
+  },
+  "w1182480064": {
+    "name": "Football ground of Aishwarya Vidya Niketan"
+  },
+  "w1182480065": {
+    "name": "Volleyball court"
+  },
+  "w1230085658": {
+    "name": "Redcross Nepal",
+    "use": "ngo"
+  },
+  "w1234944701": {
+    "name": "Nisarga Hospital",
+    "use": "hospital"
+  },
+  "w1274589794": {
+    "name": "Axis college +2",
+    "use": "school"
+  },
+  "w1288243040": {
+    "name": "purwar Petrol pumb",
+    "use": "petrol pump"
+  }
+}

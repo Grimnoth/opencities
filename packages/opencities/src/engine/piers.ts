@@ -142,14 +142,15 @@ export async function buildPiers(file: PierFile, center: [number, number], groun
   }
   const paint = new THREE.ShaderMaterial({ defines: skin.defines, vertexShader: railVertex, fragmentShader: pierFragment, uniforms: skin.uniforms, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), fine: THREE.Mesh[] = [], waiting: THREE.Mesh[] = [];
   disposable.push(paint);
-  for (const { deck, piles } of squares.values()) {
+  for (const [key, { deck, piles }] of squares) {
     for (const c of [deck, piles]) {
-      if (!c.index.length) continue;
+      if (c.empty) continue;
       const g = letGo(c.done()), mesh = new THREE.Mesh(g, paint);
       mesh.renderOrder = 7; disposable.push(g); group.add(mesh); waiting.push(mesh);
       if (c === piles) fine.push(mesh);
-      c.position = c.normal = c.about = c.index = [];
     }
+    // The shapes have the numbers now, so the lists can go.
+    squares.delete(key);
     await rest();
   }
   return {

@@ -1,4 +1,4 @@
-// Why what a pull request writes in the files of one place needs a person: a private home, a phone number, a closed map, a country's name, or somebody else's credit. by-rule.mjs and the trial in place-lane.mjs ask it, and only by-rule.mjs asks about new names. It only reads text that it is given.
+// Why what a pull request writes in the files of one place needs a person: a private home, a phone number, a closed map, a country's name, or somebody else's credit. by-rule.mjs asks it. It only reads text that it is given.
 import { closed } from "./buildings-lane.mjs";
 import { privateIn } from "./findings.mjs";
 

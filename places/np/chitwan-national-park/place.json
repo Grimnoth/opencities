@@ -1,0 +1,133 @@
+{
+  "id": "np/chitwan-national-park",
+  "name": "Chitwan National Park",
+  "region": "Bagamati Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "奇特旺国家公园",
+      "region": "巴格马蒂省"
+    },
+    "it": {
+      "name": "Parco nazionale di Chitwan",
+      "region": "Bagamati Pradesh"
+    },
+    "hi": {
+      "name": "चितवन राष्ट्रिय निकुञ्‍ज",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "चितवन राष्ट्रिय निकुञ्‍ज",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "park",
+  "center": [
+    27.576,
+    84.495
+  ],
+  "reach": 5000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Chitwan National Park is a protected national or major park.",
+  "osm": "relation/6083166",
+  "wikidata": "Q1075023",
+  "style": "park",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 15305,
+    "drawn": 15305,
+    "recorded": 0,
+    "floors": 3,
+    "guessed": 15302,
+    "sections": 6,
+    "bridges": 3,
+    "trees": 44196,
+    "mappedTrees": 6
+  },
+  "relief": 41,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.57078,
+      84.44668
+    ],
+    "facing": 25,
+    "distance": 320,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w345094331",
+      "name": "Gharial Tower at Khoresor"
+    },
+    {
+      "id": "w345309235",
+      "name": "Tharu Cultural Museum"
+    },
+    {
+      "id": "w1011992806",
+      "name": "Chitwan National Park Visitor Center"
+    },
+    {
+      "id": "w44696492",
+      "name": "Elephant Breeding Centre",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.58195,
+              84.46304
+            ],
+            [
+              27.58217,
+              84.46304
+            ]
+          ],
+          "width": 16,
+          "low": 19,
+          "high": 27
+        }
+      ]
+    },
+    {
+      "id": "n11208871337",
+      "name": "Wildlife Museum",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.57418,
+              84.49909
+            ],
+            [
+              27.57436,
+              84.49909
+            ]
+          ],
+          "width": 14,
+          "low": 23,
+          "high": 33
+        }
+      ]
+    }
+  ]
+}

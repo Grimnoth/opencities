@@ -62,7 +62,7 @@
     32.6166,
     44.0345
   ],
-  "reach": 6000,
+  "reach": 11000,
   "population": 690100,
   "populationSource": "https://www.wikidata.org/wiki/Q199909",
   "qualifies": "Karbala has about 690,100 people.",
@@ -72,14 +72,31 @@
   "maintainers": [
     "dark13b"
   ],
+  "photos": null,
+  "counts": {
+    "mapped": 5553,
+    "drawn": 5553,
+    "recorded": 3530,
+    "floors": 44,
+    "guessed": 1979,
+    "sections": 472,
+    "bridges": 94,
+    "trees": 49302,
+    "mappedTrees": 760,
+    "joined": 144022,
+    "blocks": 80144
+  },
+  "relief": 40,
+  "built": "2026-12-29",
+  "added": "2026-12-25",
   "view": {
     "at": [
-      32.6162,
-      44.0339
+      32.61665,
+      44.0345
     ],
-    "facing": 58,
-    "distance": 760,
-    "rise": 0.23
+    "facing": 48,
+    "distance": 820,
+    "rise": 0.25
   },
   "walk": {
     "at": [
@@ -90,27 +107,102 @@
     "rise": -0.12
   },
   "landmarks": [
-    {"id":"r14117800","name":"Imam Husayn Shrine","wikidata":"Q773704","names":{"zh":"伊玛目侯赛因圣陵","es":"Mezquita Imam Husayn","fr":"Mosquée de l'Imam Hussein","ja":"イマーム・フサインの墓廟","de":"Imam-Husain-Schrein","pt":"Mesquita Imam Huceine","ko":"이맘 후사인 성전","hi":"इमाम हुसैन का मकबरा","pl":"Sanktuarium Imama Husajna","ru":"Мечеть имама Хусейна","he":"מסגד האימאם חוסיין","ar":"العتبة الحسينية المقدسة","id":"Mausoleum Imam Hussain","tr":"İmam Hüseyin Türbesi"}},
-    {"id":"w1386064528","name":"Al-Abbas Shrine","wikidata":"Q3250647","names":{"es":"Mezquita de Abbás","fr":"Mosquée Al-Abbas","de":"Al-Abbas-Moschee","pl":"Meczet al-Abbasa","ru":"Мечеть аль-Аббас","ar":"العتبة العباسية"}},
-    {"id":"r15705986","name":"Al-Mukhayyam Shrine","wikidata":"Q28936514","also":["w1161247079","w1161247059","w1161247065"],"names":{"ar":"المخيم الحسيني","tr":"Muhayyem El-Hüseyni"}},
-    {"id":"w1158889439","name":"Maqam Imam al-Mahdi"},
-    {"id":"r15441559","name":"Karbala International Stadium","wikidata":"Q18387073","shape":[{"ends":[[32.56425,44.00401],[32.5655,44.00445]],"width":185,"low":0,"high":35}],"names":{"es":"Karbala Sports City","fr":"Stade international de Karbala","ja":"カルバラー・スポーツ・シティ","de":"Karbala International Stadium","ko":"카르발라 스포츠 시티","pl":"Karbala International Stadium","ar":"مدينة كربلاء الرياضية"}}
+    {
+      "id": "r14117800",
+      "name": "Imam Husayn Shrine",
+      "wikidata": "Q773704",
+      "names": {
+        "zh": "伊玛目侯赛因圣陵",
+        "es": "Mezquita Imam Husayn",
+        "fr": "Mosquée de l'Imam Hussein",
+        "ja": "イマーム・フサインの墓廟",
+        "de": "Imam-Husain-Schrein",
+        "pt": "Mesquita Imam Huceine",
+        "ko": "이맘 후사인 성전",
+        "hi": "इमाम हुसैन का मकबरा",
+        "pl": "Sanktuarium Imama Husajna",
+        "ru": "Мечеть имама Хусейна",
+        "he": "מסגד האימאם חוסיין",
+        "ar": "العتبة الحسينية المقدسة",
+        "id": "Mausoleum Imam Hussain",
+        "tr": "İmam Hüseyin Türbesi"
+      }
+    },
+    {
+      "id": "w1386064528",
+      "name": "Al-Abbas Shrine",
+      "wikidata": "Q3250647",
+      "names": {
+        "es": "Mezquita de Abbás",
+        "fr": "Mosquée Al-Abbas",
+        "de": "Al-Abbas-Moschee",
+        "pl": "Meczet al-Abbasa",
+        "ru": "Мечеть аль-Аббас",
+        "ar": "العتبة العباسية"
+      }
+    },
+    {
+      "id": "r15705986",
+      "name": "Al-Mukhayyam Shrine",
+      "wikidata": "Q28936514",
+      "names": {
+        "ar": "المخيم الحسيني",
+        "tr": "Muhayyem El-Hüseyni"
+      },
+      "also": [
+        "w1161247079",
+        "w1161247059",
+        "w1161247065",
+        "w1161247069",
+        "w1161247083",
+        "w1161247085",
+        "w1161247087",
+        "w1161247089"
+      ]
+    },
+    {
+      "id": "r23116984",
+      "name": "Al-Kafeel Super Speciality Hospital",
+      "names": {
+        "ar": "مستشفى الكفيل التخصصي"
+      }
+    },
+    {
+      "id": "r15441559",
+      "name": "Karbala International Stadium",
+      "wikidata": "Q18387073",
+      "shape": [
+        {
+          "ends": [
+            [
+              32.56425,
+              44.00401
+            ],
+            [
+              32.5655,
+              44.00445
+            ]
+          ],
+          "width": 185,
+          "low": 0,
+          "high": 35
+        }
+      ],
+      "names": {
+        "es": "Karbala Sports City",
+        "fr": "Stade international de Karbala",
+        "ja": "カルバラー・スポーツ・シティ",
+        "de": "Karbala International Stadium",
+        "ko": "카르발라 스포츠 시티",
+        "pl": "Karbala International Stadium",
+        "ar": "مدينة كربلاء الرياضية"
+      }
+    }
   ],
-  "photos": null,
-  "counts": {
-    "mapped": 1607,
-    "drawn": 1607,
-    "recorded": 530,
-    "floors": 27,
-    "guessed": 1050,
-    "sections": 187,
-    "bridges": 91,
-    "trees": 20309,
-    "mappedTrees": 366
-  },
-  "relief": 25,
-  "built": "2026-12-25",
-  "added": "2026-12-25",
+  "private": [
+    "w1584548041",
+    "n12648277002"
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -125,10 +217,22 @@
       "used": "Ground heights"
     },
     {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have in Karbala"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "The course of the Al-Husayniya River (Nahr Alqama) canal through Karbala"
+    },
+    {
       "name": "dark13b",
       "license": "MIT",
-      "url": "https://github.com/dark13b/opencities",
-      "used": "Shape of Imam Husayn Shrine and Al-Abbas Shrine"
+      "url": "https://github.com/dark13b",
+      "used": "Five original 3D models and procedural textures for Imam Husayn Shrine, Al-Abbas Shrine, Bayn al-Haramayn, Al-Husayniya River Bridge and Maqam Imam al-Mahdi"
     }
   ]
 }

@@ -10,7 +10,7 @@ on:
   push: # GitHub often starts a schedule late or not at all, and main changes many times an hour
     branches: [main]
   workflow_run: # A pull request may just have become ready. Nothing from the event is used, because a pull request can start one
-    workflows: [Check, Claude review]
+    workflows: [Check, Full check, Claude review]
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -93,7 +93,7 @@ jobs:
       matrix: # The same as in check.yml
         include:
           - part: places
-            minutes: 25
+            minutes: 30
             node: 22
             run: npm run check && npm run neighbors
           - part: tests
@@ -101,7 +101,7 @@ jobs:
             node: 22
             run: npm test
           - part: build
-            minutes: 30
+            minutes: 45 # One that makes every place, after a change of shared code, was stopped at 30 on December 31, 2026
             node: 26
             run: MAPS_URL=https://maps.opencities.dev npm run build && npm run typecheck -w site # That address is public. It only reads the places that Vercel made
     steps:

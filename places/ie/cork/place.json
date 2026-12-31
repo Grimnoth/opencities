@@ -1,0 +1,177 @@
+{
+  "id": "ie/cork",
+  "name": "Cork",
+  "region": "Munster",
+  "country": "Ireland",
+  "names": {
+    "zh": {
+      "name": "科克",
+      "region": "芒斯特省"
+    },
+    "es": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "fr": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "ja": {
+      "name": "コーク",
+      "region": "Munster"
+    },
+    "de": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "pt": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "it": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "ko": {
+      "name": "코크",
+      "region": "Munster"
+    },
+    "hi": {
+      "name": "कॉर्क",
+      "region": "Munster"
+    },
+    "pl": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "ru": {
+      "name": "Корк",
+      "region": "Munster"
+    },
+    "he": {
+      "name": "קורק",
+      "region": "Munster"
+    },
+    "fi": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "ar": {
+      "name": "كورك",
+      "region": "Munster"
+    },
+    "id": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "tr": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "vi": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "ne": {
+      "name": "Cork",
+      "region": "Munster"
+    },
+    "th": {
+      "name": "คอร์ก",
+      "region": "Munster"
+    }
+  },
+  "kind": "city",
+  "center": [
+    51.8985,
+    -8.477
+  ],
+  "reach": 2600,
+  "population": 224004,
+  "populationSource": "https://data.cso.ie/table/FY003A",
+  "qualifies": "Cork has about 224,000 people.",
+  "osm": "relation/11797890",
+  "wikidata": "Q36647",
+  "style": "cork",
+  "maintainers": [
+    "MrBigleg"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 42331,
+    "drawn": 42331,
+    "recorded": 819,
+    "floors": 9304,
+    "guessed": 32208,
+    "sections": 3318,
+    "bridges": 150,
+    "trees": 100000,
+    "mappedTrees": 54530,
+    "canopy": 116051
+  },
+  "relief": 126,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      51.89436,
+      -8.48042
+    ],
+    "facing": 235,
+    "distance": 190,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      51.89477,
+      -8.47922
+    ],
+    "facing": 232,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {"id":"w129462199","name":"Saint Fin Barre's Cathedral","wikidata":"Q2339141","names":{"zh":"圣芬巴尔座堂","es":"Catedral de San Finbar","fr":"Cathédrale Saint-Finbarr de Cork","ja":"セント・フィンバレ大聖堂","pt":"Catedral de São Finbarr","it":"Cattedrale di San Finbar","pl":"Katedra św. Findbara w Cork","ru":"Собор Святого Финбарра","fi":"Pyhän Fin Barren katedraali","ar":"كاتدرائية القديس فين باري"}},
+    {"id":"w104004889","name":"St Anne Shandon","wikidata":"Q3314766","names":{"zh":"聖安妮教堂","de":"Church of St Anne","hi":"सेंट ऐन का चर्च","ru":"Церковь Святой Анны"}},
+    {"id":"w120291202","name":"City Hall","wikidata":"Q22083929","names":{"pl":"Ratusz w Corku"}},
+    {"id":"w87427943","name":"The Quad","names":{}},
+    {"id":"w46791600","name":"English Market","wikidata":"Q3054294","names":{"zh":"英國市場","es":"Mercado Inglés","fr":"English Market"}}
+  ],
+  "private": [
+    "w304495521",
+    "w784595384",
+    "w793391374"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Copernicus Sentinel-2",
+      "license": "Copernicus Sentinel data terms",
+      "url": "https://dataspace.copernicus.eu",
+      "used": "Where there are fields and trees. Contains modified Copernicus Sentinel data 2023"
+    }
+  ]
+}

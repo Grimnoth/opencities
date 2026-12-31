@@ -92,6 +92,7 @@
   "qualifies": "The Bronx has about 1,472,654 people.",
   "osm": "relation/9691916",
   "wikidata": "Q18426",
+  "within": { "city": "New York", "wikidata": "Q60", "source": "https://en.wikipedia.org/wiki/The_Bronx", "checked": "2026-12-30" },
   "style": "the-bronx",
   "maintainers": [
     "william-wei-zhu"

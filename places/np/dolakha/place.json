@@ -28,7 +28,7 @@
   "qualifies": "Dolakha has about 186,557 people.",
   "osm": "relation/4589411",
   "wikidata": "Q28621",
-  "style": "city",
+  "style": "nepal",
   "maintainers": [
     "meravi"
   ],
@@ -140,6 +140,12 @@
       "license": "Various open licenses",
       "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
       "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from OpenStreetMap",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Which main roads are one-way"
     }
   ]
 }

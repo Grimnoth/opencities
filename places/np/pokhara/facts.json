@@ -1,0 +1,5047 @@
+{
+  "w108188565": {
+    "name": "Regional Tuberculosis Centre",
+    "use": "government"
+  },
+  "w108189932": {
+    "name": "Departures"
+  },
+  "w120498056": {
+    "name": "Ghandruk Meshram Suppliers"
+  },
+  "w120510899": {
+    "name": "Manipal College of Medical Sciences Hostel",
+    "use": "hostel"
+  },
+  "w120511589": {
+    "name": "Hong Kong Hotel"
+  },
+  "w120511724": {
+    "name": "Hotel Tilicho",
+    "height": 7.4,
+    "use": "hotel"
+  },
+  "w120633924": {
+    "name": "Dipendra Convention Hall"
+  },
+  "w120639615": {
+    "name": "Hotel Tulsi",
+    "use": "hotel",
+    "website": "https://www.hoteltulsipokhara.com/"
+  },
+  "w120725677": {
+    "name": "Pokhara Lincoln International College",
+    "use": "college"
+  },
+  "w120747245": {
+    "name": "Management Building"
+  },
+  "w120747248": {
+    "name": "Administrative Building"
+  },
+  "w120747249": {
+    "name": "Annapurna Butterfly Museum",
+    "use": "museum",
+    "wikidata": "Q7245949"
+  },
+  "w120747250": {
+    "name": "PN Campus Library"
+  },
+  "w120747251": {
+    "name": "Law Building"
+  },
+  "w120747256": {
+    "name": "Science Building"
+  },
+  "w120748088": {
+    "name": "Kalpana Cinema Hall",
+    "use": "cinema"
+  },
+  "w120777281": {
+    "name": "Automobile Workshop I"
+  },
+  "w152604442": {
+    "name": "Fishtail Hospital & Research Centre",
+    "use": "hospital",
+    "website": "www.fishtailhospital.com.np"
+  },
+  "w203969644": {
+    "name": "Chief of Province Office"
+  },
+  "w203969646": {
+    "name": "Pokhara Valley City Development Committee",
+    "use": "government"
+  },
+  "w203969647": {
+    "name": "Planning Commission (PPPC)",
+    "use": "government"
+  },
+  "w203971967": {
+    "name": "Ward Office"
+  },
+  "w203972433": {
+    "name": "bdrc project",
+    "use": "BDRC"
+  },
+  "w203993208": {
+    "name": "Post Office, Regional Directorate"
+  },
+  "w203993209": {
+    "name": "Office of Standards And Metrology",
+    "use": "public_office"
+  },
+  "w203993210": {
+    "name": "Regional Monitoring Office",
+    "use": "government"
+  },
+  "w204127994": {
+    "use": "house"
+  },
+  "w204620235": {
+    "name": "Public Service Commission (Western Regional Directorate)",
+    "use": "quango"
+  },
+  "w220704649": {
+    "name": "Arrivals"
+  },
+  "w220704654": {
+    "name": "Lake View Resort Reception",
+    "website": "https://www.pokharahotels.com/"
+  },
+  "w220704655": {
+    "name": "Lake View Resort",
+    "use": "restaurant",
+    "website": "https://www.lakeviewpokhara.com/"
+  },
+  "w236742909": {
+    "name": "Free Student Union",
+    "use": "yes"
+  },
+  "w236864847": {
+    "name": "Nepal Telecom",
+    "use": "telecommunication"
+  },
+  "w239083367": {
+    "name": "Bhagwati motor works",
+    "use": "garage"
+  },
+  "w240403136": {
+    "name": "Baudha Bihar",
+    "year": "2060/01/28",
+    "use": "place_of_worship"
+  },
+  "w248821262": {
+    "name": "Kotee Home Hotel",
+    "use": "hotel",
+    "website": "www.koteehomehotel.com"
+  },
+  "w271796685": {
+    "name": "Saleways Tower"
+  },
+  "w274294909": {
+    "name": "Trek-O-Tel Pokhara",
+    "year": "2001",
+    "use": "hotel",
+    "website": "www.nepalshotel.com"
+  },
+  "w281421347": {
+    "name": "The Mountain House",
+    "use": "commercial",
+    "website": "https://pokhara-guesthouse.com/"
+  },
+  "w281421348": {
+    "name": "Octagon Guesthouse",
+    "use": "commercial"
+  },
+  "w281421349": {
+    "name": "Hotel Karuna",
+    "use": "commercial",
+    "website": "https://www.northfaceinn.com/"
+  },
+  "w302528962": {
+    "name": "Pahari Plaza",
+    "use": "commercial"
+  },
+  "w302695877": {
+    "name": "Spa and Healing Center",
+    "use": "residential"
+  },
+  "w306491139": {
+    "name": "Annapurna Super Market"
+  },
+  "w307258496": {
+    "name": "Himalayan Joe Espresso Bar",
+    "use": "cafe"
+  },
+  "w307258502": {
+    "name": "New Kunwar Electronic Centre"
+  },
+  "w312537460": {
+    "name": "Acharya electronics"
+  },
+  "w312870161": {
+    "name": "Puime Fast Food",
+    "use": "restaurant"
+  },
+  "w313035840": {
+    "name": "Bibek's House",
+    "use": "house"
+  },
+  "w338653865": {
+    "name": "Waterfront Resort",
+    "use": "hotel",
+    "website": "https://www.waterfronthotelnepal.com"
+  },
+  "w341300913": {
+    "name": "Janapriya Multiple College(BBA Building)",
+    "use": "college"
+  },
+  "w341361179": {
+    "name": "Hotel Lake Star",
+    "use": "hotel",
+    "website": "https://www.hotellakestar.com/"
+  },
+  "w341399508": {
+    "name": "NILCED:TOP",
+    "height": 17.6
+  },
+  "w341514757": {
+    "name": "Khusi Khaja Ghar",
+    "use": "fast_food"
+  },
+  "w358822876": {
+    "name": "Nanigunj"
+  },
+  "w363731549": {
+    "name": "मोटरसाइकल पार्किङ्",
+    "height": 4,
+    "use": "motorcycle_parking"
+  },
+  "w363732618": {
+    "name": "G Block",
+    "use": "college"
+  },
+  "w363732622": {
+    "name": "Civil Lab",
+    "use": "school"
+  },
+  "w363732623": {
+    "name": "Electrical Lab"
+  },
+  "w363732625": {
+    "name": "सरस्वती मन्दिर",
+    "height": 0.3,
+    "use": "temple"
+  },
+  "w363736374": {
+    "name": "Ward Office - Ward No. 8",
+    "use": "government"
+  },
+  "w364104958": {
+    "name": "Kingdom Hall of Jehovah's Witnesses",
+    "use": "place_of_worship",
+    "website": "https://www.jw.org/"
+  },
+  "w364261112": {
+    "name": "Srijana Mini Market",
+    "use": "marketplace"
+  },
+  "w364313533": {
+    "name": "Pokhara Abroad Inn",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w364313534": {
+    "name": "Pokhara Studio Inn",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w364317511": {
+    "name": "Ratna Himalayan Coffee",
+    "use": "cafe",
+    "website": "https://www.ratnacoffee.com/"
+  },
+  "w364358769": {
+    "name": "Ratna Shree Gym"
+  },
+  "w364363160": {
+    "name": "Hotel Orchid",
+    "height": 21,
+    "use": "hotel",
+    "website": "https://hotelorchidnepal.com/"
+  },
+  "w364363163": {
+    "name": "Hotel Tara",
+    "use": "hotel",
+    "website": "https://www.hoteltaranepal.com/"
+  },
+  "w364363166": {
+    "name": "Glacier Hotel",
+    "use": "hotel",
+    "website": "https://www.glacierboutique.com/"
+  },
+  "w364363168": {
+    "name": "Hotel City Inn",
+    "height": 31.2,
+    "use": "hotel",
+    "website": "https://www.hotelcityinnpokhara.com/"
+  },
+  "w364363171": {
+    "name": "Co-Op"
+  },
+  "w364489709": {
+    "name": "Lakeside Center",
+    "height": 10.8
+  },
+  "w364663458": {
+    "name": "Jalpa Devi Mandir",
+    "use": "place_of_worship"
+  },
+  "w365936666": {
+    "name": "Temple Tree Resort and Spa Reception, Restaurant, and Conference Building"
+  },
+  "w365936670": {
+    "name": "Coffee Shop"
+  },
+  "w367945052": {
+    "use": "house"
+  },
+  "w369206849": {
+    "name": "Hotel Diplomat",
+    "use": "hotel"
+  },
+  "w369212604": {
+    "name": "Azoo Guest House"
+  },
+  "w369212612": {
+    "name": "Hotel Himalayan Inn",
+    "use": "hotel"
+  },
+  "w369212614": {
+    "name": "Hotel Fewa Holi Inn",
+    "use": "hotel"
+  },
+  "w369214224": {
+    "name": "Himalayan Children Care and Environment Conservation",
+    "year": "2063",
+    "use": "social_facility"
+  },
+  "w369214240": {
+    "name": "Hotel Bougainvillea",
+    "use": "hotel",
+    "website": "www.bougainvilleanepal.com"
+  },
+  "w369214244": {
+    "name": "Hotel Fishtail Villa",
+    "use": "hotel",
+    "website": "www.fishtailvilla.com"
+  },
+  "w369214245": {
+    "name": "Hotel Murano",
+    "use": "hotel"
+  },
+  "w369214248": {
+    "name": "CIWEC Hospital",
+    "use": "hospital",
+    "website": "https://ciwec-clinic.com/"
+  },
+  "w369214250": {
+    "name": "Hotel Candle Inn",
+    "use": "hotel",
+    "website": "hotelcandleinn.com"
+  },
+  "w369214252": {
+    "name": "Hotel Sakura",
+    "use": "hotel"
+  },
+  "w369214253": {
+    "name": "Four Seasons",
+    "use": "hotel"
+  },
+  "w387996603": {
+    "name": "PN Campus Library",
+    "use": "library"
+  },
+  "w387996614": {
+    "name": "Automobile Workshop II"
+  },
+  "w387996632": {
+    "name": "A block",
+    "height": 20
+  },
+  "w390589275": {
+    "name": "Karma Complex"
+  },
+  "w390776829": {
+    "name": "None"
+  },
+  "w390781736": {
+    "name": "Shikshya Upakram Nepal",
+    "year": "2067",
+    "use": "social_facility",
+    "website": "https://www.lighton-edventurenepal.org/"
+  },
+  "w391599751": {
+    "name": "Margadarshan Girls Hostel",
+    "use": "hostel"
+  },
+  "w397042080": {
+    "name": "Harihar Bhakti Aama Samuha"
+  },
+  "w397042099": {
+    "name": "Sangam Kirana Stores"
+  },
+  "w397042113": {
+    "name": "Shrinkhala Youth Club"
+  },
+  "w399361646": {
+    "name": "Hamro Suppliers"
+  },
+  "w399363543": {
+    "name": "Samichya Electronics and Mobile Marmat Center",
+    "height": 4
+  },
+  "w399363550": {
+    "height": 7.4
+  },
+  "w399363575": {
+    "name": "Barahi Computer Institution",
+    "use": "educational_institution"
+  },
+  "w399363581": {
+    "name": "Safal Fresh House"
+  },
+  "w399363587": {
+    "name": "Gorkha Khaja Ghar",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w399380333": {
+    "name": "3 Angels Nepal",
+    "height": 10.8,
+    "year": "2065",
+    "use": "social_facility"
+  },
+  "w399380520": {
+    "name": "Thulimajuwa Khani Pani Upovokta Samati",
+    "height": 4,
+    "use": "drinking_water"
+  },
+  "w399566275": {
+    "name": "E-block",
+    "height": 14.2
+  },
+  "w399566282": {
+    "name": "Boys Hostel (C Block)",
+    "height": 14.2
+  },
+  "w399566287": {
+    "height": 7.4
+  },
+  "w399569138": {
+    "name": "Machining Workshop"
+  },
+  "w399569158": {
+    "name": "Power House"
+  },
+  "w399588627": {
+    "name": "Nari Sewa Kendra",
+    "year": "2034",
+    "use": "social_facility"
+  },
+  "w399598434": {
+    "name": "K.C. Catering & Party Palace",
+    "use": "events_venue"
+  },
+  "w399598499": {
+    "name": "Shree Krishna Theatre"
+  },
+  "w400101753": {
+    "height": 55,
+    "use": "house"
+  },
+  "w400124879": {
+    "name": "Boys Hostel (B Block)",
+    "height": 14.2
+  },
+  "w400139178": {
+    "name": "Sahara Cold Store",
+    "height": 7.4
+  },
+  "w400139187": {
+    "name": "Tulsi Clinic",
+    "height": 7.4,
+    "use": "clinic"
+  },
+  "w400139249": {
+    "name": "Shree Muktinath Sewa Kendra",
+    "height": 7.4,
+    "use": "ngo"
+  },
+  "w400139255": {
+    "name": "Ablok Keteshwor Mahabihar Newgya gumba",
+    "use": "place_of_worship"
+  },
+  "w400533875": {
+    "name": "Myagdi Durga Therapi Centre",
+    "use": "therapist"
+  },
+  "w400782667": {
+    "name": "Welcome bakery",
+    "height": 4
+  },
+  "w400936781": {
+    "height": 10.8
+  },
+  "w400936782": {
+    "name": "Himal Ice Udhyog",
+    "use": "industrial"
+  },
+  "w401623165": {
+    "name": "Panthi Dairy Centre",
+    "use": "restaurant"
+  },
+  "w403265472": {
+    "name": "Silver Oaks Inn",
+    "use": "commercial",
+    "website": "https://www.hotelpokhara.com/"
+  },
+  "w403841445": {
+    "name": "Jomsom Treks and Expidition",
+    "website": "www.hotelgurupokhara.com"
+  },
+  "w403842389": {
+    "height": 4
+  },
+  "w403843947": {
+    "height": 7.4
+  },
+  "w403845106": {
+    "name": "Telecommunication House",
+    "use": "telecommunication"
+  },
+  "w403991543": {
+    "name": "Enlightenment Trekking"
+  },
+  "w403996446": {
+    "name": "B M Complex",
+    "use": "commercial"
+  },
+  "w403997858": {
+    "name": "Heelam Handmade craft shop"
+  },
+  "w403998244": {
+    "name": "Hamro Collection"
+  },
+  "w403998434": {
+    "name": "Siddhibox bn office",
+    "use": "house"
+  },
+  "w403998524": {
+    "name": "Officer mess",
+    "use": "house"
+  },
+  "w403998721": {
+    "use": "house"
+  },
+  "w403999429": {
+    "name": "Gurung Auto Decor",
+    "use": "car_decoration"
+  },
+  "w403999430": {
+    "name": "Y5 Restaurant",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w404012483": {
+    "name": "Shree Bishownath Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w404047108": {
+    "name": "Siddhartha Mini Market"
+  },
+  "w404362876": {
+    "name": "Asal Chimeki Nawajiwan"
+  },
+  "w404670218": {
+    "name": "Kids Valley Montessori",
+    "use": "kindergarten"
+  },
+  "w404670944": {
+    "name": "IOF boys hostel"
+  },
+  "w404670945": {
+    "name": "IOF Harvesting, Utilization lab and NTFP Museum",
+    "height": 4,
+    "use": "university"
+  },
+  "w404670946": {
+    "name": "IOF Girls hostel(Annapurna)"
+  },
+  "w404671128": {
+    "name": "Plus 2 building",
+    "use": "college"
+  },
+  "w404671129": {
+    "name": "Samparka adhikrit nibas"
+  },
+  "w404671131": {
+    "name": "School office"
+  },
+  "w404677081": {
+    "height": 4
+  },
+  "w404677082": {
+    "height": 4
+  },
+  "w404677083": {
+    "height": 7.4
+  },
+  "w404677084": {
+    "height": 4
+  },
+  "w404862465": {
+    "name": "Carpentry Workshop"
+  },
+  "w405415268": {
+    "name": "Lake City Hospital and Critical Care",
+    "height": 7.4,
+    "use": "hospital",
+    "website": "http://www.lakecityhospital.org/"
+  },
+  "w405415453": {
+    "name": "Sopal Party Palace",
+    "use": "community_centre"
+  },
+  "w406803597": {
+    "name": "Shree Lamjung Samaj",
+    "use": "community_centre"
+  },
+  "w406803665": {
+    "name": "Paradise Boutique Hotel",
+    "use": "hotel"
+  },
+  "w406803803": {
+    "name": "Nepal Magar Samaj",
+    "use": "community_centre"
+  },
+  "w406806384": {
+    "name": "Incredible Tours and Travels"
+  },
+  "w406806386": {
+    "name": "Pleasant Home",
+    "use": "hotel"
+  },
+  "w406836344": {
+    "name": "Friend's Cafe and Resturant",
+    "use": "restaurant"
+  },
+  "w406836397": {
+    "name": "Barahi Futsal Arena"
+  },
+  "w407042858": {
+    "name": "Community Support Group",
+    "year": "2059",
+    "use": "ngo"
+  },
+  "w407043562": {
+    "name": "Guesthouse",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w407043565": {
+    "name": "Lotus Inn",
+    "use": "commercial"
+  },
+  "w407043567": {
+    "name": "Hotel Raniban Arcade",
+    "use": "hotel"
+  },
+  "w407050995": {
+    "name": "Parbat Restaurant",
+    "height": 10.8,
+    "use": "restaurant"
+  },
+  "w407052297": {
+    "name": "Sabba Mangal Griha"
+  },
+  "w407054595": {
+    "name": "Existing crematorium",
+    "height": 5
+  },
+  "w407054596": {
+    "name": "Waiting hall",
+    "height": 4
+  },
+  "w407054597": {
+    "name": "Wood shop",
+    "height": 4
+  },
+  "w407057494": {
+    "name": "Hotel P-Raj",
+    "use": "hotel"
+  },
+  "w407057495": {
+    "name": "shrada restaurant",
+    "use": "house"
+  },
+  "w407060738": {
+    "name": "Gita Mandir",
+    "use": "place_of_worship"
+  },
+  "w407061378": {
+    "name": "Nepal Red Cross, Blood Bank"
+  },
+  "w407061383": {
+    "name": "Wetern Regional Health Directorate",
+    "use": "government"
+  },
+  "w407061389": {
+    "name": "Regional Veterinary Laboratary",
+    "use": "veterinary"
+  },
+  "w407064712": {
+    "name": "Setiganga Mahila Chetanshil Aama Smuha",
+    "use": "association"
+  },
+  "w407070814": {
+    "name": "Nirvana Cafe & Restaurant",
+    "use": "restaurant"
+  },
+  "w407075175": {
+    "name": "Sita Bhawan",
+    "height": 7.4
+  },
+  "w407075234": {
+    "name": "Buddha Mahila Niwas",
+    "height": 10.8
+  },
+  "w407076134": {
+    "name": "L.I. Motors"
+  },
+  "w407076136": {
+    "name": "Ashirbad Bhawan"
+  },
+  "w407077227": {
+    "name": "Life Automobiles",
+    "height": 10.8
+  },
+  "w407077229": {
+    "name": "Honda Service and Spare Part Station"
+  },
+  "w407077231": {
+    "name": "Pokhara Royal co-operative Society Limited"
+  },
+  "w407077236": {
+    "name": "Diwas Trade House",
+    "height": 10.8
+  },
+  "w407077367": {
+    "name": "Batas Brothers Afni Incorporated"
+  },
+  "w407077369": {
+    "name": "Lucky enterprises",
+    "height": 7.4
+  },
+  "w407077889": {
+    "name": "Nawajyoti Kirana Pasal"
+  },
+  "w407077928": {
+    "name": "Puspa Sita Bhawan",
+    "use": "commercial"
+  },
+  "w407078975": {
+    "name": "Nepal Magar Sangh",
+    "height": 10.8
+  },
+  "w407082816": {
+    "name": "Ramba General Food Private Limited",
+    "use": "industrial"
+  },
+  "w407084816": {
+    "name": "Shree Briddhi Saving & Credit Cooperative",
+    "height": 10.8,
+    "use": "bank"
+  },
+  "w407739368": {
+    "name": "Chamena Griha",
+    "height": 4
+  },
+  "w407750938": {
+    "name": "Shivashankar Metal"
+  },
+  "w407753424": {
+    "name": "3 Angles Children Homes"
+  },
+  "w407753452": {
+    "name": "Khabas Kirana"
+  },
+  "w407753461": {
+    "name": "Bijju and Manisha Jeans Taliors"
+  },
+  "w407753471": {
+    "name": "Rewan Shopping Complex"
+  },
+  "w407759093": {
+    "height": 10.8
+  },
+  "w407763550": {
+    "name": "Independent Living Society Nepal",
+    "height": 4
+  },
+  "w407763551": {
+    "name": "Admin Block"
+  },
+  "w407763560": {
+    "name": "The Ark Cafe",
+    "height": 7.4,
+    "use": "cafe"
+  },
+  "w407776403": {
+    "name": "Kirana"
+  },
+  "w407776465": {
+    "name": "Rana Khaja Ghar",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w407776548": {
+    "name": "Prasansha Store"
+  },
+  "w407794430": {
+    "name": "Jesman Stationery"
+  },
+  "w407794441": {
+    "name": "Nepal Red Cross Society, Pokhara Sub Chapter 15",
+    "use": "ngo"
+  },
+  "w407794468": {
+    "name": "Laxmi Mandir",
+    "use": "place_of_worship"
+  },
+  "w407794472": {
+    "name": "Peacezone Cafe",
+    "use": "cafe"
+  },
+  "w407794503": {
+    "name": "Guddu Motorcycle Workshop"
+  },
+  "w407794512": {
+    "name": "RRK And Sons Traders"
+  },
+  "w407794520": {
+    "name": "Syangjaali Grill Udhyog"
+  },
+  "w407794573": {
+    "name": "GC Hotel",
+    "height": 7.4
+  },
+  "w407796050": {
+    "name": "Shree Dhor Firfire Tammu Samaj",
+    "use": "community_centre"
+  },
+  "w407846469": {
+    "name": "District Government Attorney Office",
+    "height": 10.8,
+    "use": "government"
+  },
+  "w407846471": {
+    "name": "Hamro Coffee",
+    "use": "company"
+  },
+  "w407846483": {
+    "name": "WaYU Fitness & Slimming Centre"
+  },
+  "w407886689": {
+    "name": "Foresty Cafe & Restaurant",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w407886708": {
+    "name": "3 Angels Boring"
+  },
+  "w407886712": {
+    "name": "stationary"
+  },
+  "w407900277": {
+    "name": "ISMT College",
+    "height": 14.2,
+    "use": "college"
+  },
+  "w407918359": {
+    "name": "Gurung Khaja Ghar",
+    "height": 4
+  },
+  "w407973050": {
+    "name": "Sita Khaja ghar",
+    "height": 4
+  },
+  "w407973071": {
+    "name": "BB Kiraana Stores",
+    "height": 7.4
+  },
+  "w407990278": {
+    "name": "Savi Medical Hall",
+    "use": "pharmacy"
+  },
+  "w407990309": {
+    "name": "Smart Pre-Army Recruiting Training Center"
+  },
+  "w407990350": {
+    "name": "Sushmita Shopping Center"
+  },
+  "w408029480": {
+    "name": "Aasish Motor Cycle Workshop"
+  },
+  "w408032455": {
+    "name": "Siddha Public School",
+    "height": 10.8
+  },
+  "w408036161": {
+    "name": "Shyam Shyam Satsung",
+    "use": "townhall"
+  },
+  "w408036169": {
+    "name": "Paropakar Jestha Nagarik Milan kendra",
+    "year": "2074-1-16",
+    "use": "place_of_worship"
+  },
+  "w408036237": {
+    "height": 10.8,
+    "use": "house"
+  },
+  "w408045828": {
+    "name": "Mankaji Fresh House"
+  },
+  "w408189395": {
+    "name": "District Public Health Office",
+    "use": "government"
+  },
+  "w408189411": {
+    "name": "Western Regional Health Training Center",
+    "use": "government"
+  },
+  "w408534803": {
+    "name": "Sworiga Restaurant",
+    "use": "restaurant"
+  },
+  "w409190546": {
+    "name": "Gurkhas United Training and Academic Centre",
+    "height": 10.8
+  },
+  "w409227725": {
+    "name": "District Agriculture Office"
+  },
+  "w409531134": {
+    "name": "Tanglekot Tamu Samaj Ghar"
+  },
+  "w409597139": {
+    "name": "Bikash Nepal",
+    "year": "2062",
+    "use": "ngo"
+  },
+  "w409721169": {
+    "name": "Tamu Di Nepal Central Office",
+    "use": "house"
+  },
+  "w409728900": {
+    "name": "Pokhara Mall",
+    "height": 10.8,
+    "use": "marketplace"
+  },
+  "w410462518": {
+    "name": "Gurung Khaja Ghar",
+    "use": "restaurant"
+  },
+  "w410504980": {
+    "name": "Growing Buds Pre-School",
+    "use": "kindergarten"
+  },
+  "w410888305": {
+    "name": "Communist Party Of Nepal (UML)"
+  },
+  "w410888313": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w410888362": {
+    "name": "Ganga Kirana Stores"
+  },
+  "w410914595": {
+    "name": "KC Kirana Pasal",
+    "height": 7.4
+  },
+  "w410975389": {
+    "name": "Shree Bridhi Saving and Credit Cooperative",
+    "height": 7.4,
+    "use": "financial_cooperative"
+  },
+  "w410975392": {
+    "name": "Kaphle Veterinary",
+    "use": "veterinary"
+  },
+  "w411285268": {
+    "name": "Krishi Samagri Company Limited",
+    "use": "company"
+  },
+  "w411574597": {
+    "name": "Lucky Paints and Hardware"
+  },
+  "w411574622": {
+    "name": "Prakriti Home"
+  },
+  "w411580037": {
+    "name": "Aama Milan Kendra",
+    "use": "social_facility"
+  },
+  "w411580051": {
+    "name": "Happy Home Pokhara",
+    "year": "2053",
+    "use": "ngo"
+  },
+  "w411633694": {
+    "name": "Patan Jali Sewa Kendra"
+  },
+  "w411633695": {
+    "name": "Safal Complex"
+  },
+  "w411633703": {
+    "name": "Pahar Trust",
+    "year": "2070",
+    "use": "social_facility",
+    "website": "https://www.pahar-trust.org/"
+  },
+  "w411897438": {
+    "name": "Naulo Bihani",
+    "use": "social_facility"
+  },
+  "w411898328": {
+    "name": "Laxmi Complex"
+  },
+  "w412118404": {
+    "name": "Paschimanchal Pathalogy Centre",
+    "height": 10.8,
+    "use": "pharmacy"
+  },
+  "w412118410": {
+    "name": "Swostika Referral Laboratory",
+    "height": 10.8,
+    "use": "pharmacy"
+  },
+  "w412357567": {
+    "name": "Bhairab Dalmoth Tatha Khadya Udyog",
+    "use": "industrial"
+  },
+  "w412357587": {
+    "name": "Medicare Pharmacy",
+    "use": "pharmacy"
+  },
+  "w412376737": {
+    "name": "Hotel Goodwill",
+    "use": "hotel"
+  },
+  "w412669212": {
+    "name": "Dayatra Courtyard",
+    "use": "hotel",
+    "website": "https://www.hoteldayatra.com/"
+  },
+  "w413541440": {
+    "name": "Balbatika Montessori Pre School",
+    "use": "kindergarten"
+  },
+  "w413550209": {
+    "name": "Srijana Mahila Bachat Tatha Rin Sahakari Sastha",
+    "year": "2037",
+    "use": "bank"
+  },
+  "w413550231": {
+    "name": "Sparsh Aayurveda Hospital",
+    "use": "hospital"
+  },
+  "w413550244": {
+    "name": "Jalpa Devi Mahila Udhwar Samuha",
+    "year": "2048",
+    "use": "shelter"
+  },
+  "w413550246": {
+    "name": "My Montessori Pre School",
+    "use": "kindergarten"
+  },
+  "w413550332": {
+    "name": "place"
+  },
+  "w413558752": {
+    "name": "Prithivi Raj Marga Bus Sanchalan Samati",
+    "use": "association"
+  },
+  "w413558758": {
+    "name": "Regional Hospital",
+    "use": "hospital"
+  },
+  "w413558874": {
+    "height": 32,
+    "use": "house"
+  },
+  "w413562233": {
+    "name": "Akshyar Montessori",
+    "use": "kindergarten"
+  },
+  "w413562264": {
+    "name": "Phirke Tamu Samaj Ghar",
+    "use": "events_venue"
+  },
+  "w413563126": {
+    "name": "Himchuli Party Palace and Catering Service",
+    "use": "events_venue"
+  },
+  "w413563168": {
+    "name": "SOS Bahini Nepal( Didi Bahini Bachau)",
+    "year": "2071",
+    "use": "shelter"
+  },
+  "w413836862": {
+    "name": "Gaurab Nepal",
+    "use": "social_facility"
+  },
+  "w414297810": {
+    "name": "The United Gold Mart Pvt Ltd"
+  },
+  "w414297818": {
+    "name": "Family Dental Care",
+    "use": "dentist"
+  },
+  "w414297856": {
+    "name": "Pokhara Clinic",
+    "use": "clinic"
+  },
+  "w414310337": {
+    "name": "Pokhara Oxygen Gass Pvt . Ltd.",
+    "height": 7.4
+  },
+  "w414310347": {
+    "name": "Pokhara Art Gallery",
+    "use": "arts_centre"
+  },
+  "w414310349": {
+    "name": "Khadka Medico Pharma",
+    "use": "pharmacy"
+  },
+  "w414310355": {
+    "name": "Sita Bhawan",
+    "height": 17.6
+  },
+  "w414313935": {
+    "name": "Orchid Dental and Orthodontic Centre",
+    "use": "dentist"
+  },
+  "w414313985": {
+    "name": "Deepak Kirana Pasal"
+  },
+  "w414313994": {
+    "name": "Charak Nursing Hostel"
+  },
+  "w414319122": {
+    "name": "Amarsingh House",
+    "use": "hostel"
+  },
+  "w414319123": {
+    "name": "Einstein House",
+    "use": "hostel"
+  },
+  "w414319170": {
+    "name": "Pokhara Medical Hall",
+    "use": "clinic"
+  },
+  "w414319787": {
+    "name": "Top Solutions",
+    "height": 7.4,
+    "website": "http://www.topsolutionsnepal.com"
+  },
+  "w414343914": {
+    "name": "Amar Temple",
+    "use": "place_of_worship"
+  },
+  "w414346004": {
+    "name": "Shakya Medical Concen"
+  },
+  "w414346005": {
+    "name": "Drug Buters"
+  },
+  "w414346016": {
+    "name": "Paschimanchal Aatmanirbhar",
+    "height": 10.8
+  },
+  "w414346025": {
+    "name": "Pokhara Surgical Suppliers",
+    "height": 7.4
+  },
+  "w414346032": {
+    "name": "Rangila Gupta Kirana Pasal",
+    "height": 7.4
+  },
+  "w414346034": {
+    "name": "Om Shanti"
+  },
+  "w414346041": {
+    "name": "Jhali"
+  },
+  "w414346064": {
+    "name": "Press"
+  },
+  "w414358052": {
+    "name": "Rifrijetor Reparing Centre",
+    "height": 7.4
+  },
+  "w414358057": {
+    "name": "Tent House",
+    "height": 7.4
+  },
+  "w414358065": {
+    "name": "Orient Photo Studio",
+    "height": 4
+  },
+  "w414358075": {
+    "name": "Machhapuchhre Guthi Vawan"
+  },
+  "w414358082": {
+    "name": "Machhapuchre Tent And Catrin Service",
+    "height": 4
+  },
+  "w414358090": {
+    "name": "Surgical Suppliers",
+    "height": 4
+  },
+  "w414358095": {
+    "name": "Suhani Upset Press",
+    "height": 4
+  },
+  "w414358102": {
+    "name": "king institute"
+  },
+  "w414358117": {
+    "name": "Mahendra Higher Complex",
+    "height": 10.8
+  },
+  "w414358118": {
+    "name": "Patawa Tent House",
+    "height": 10.8
+  },
+  "w414358125": {
+    "name": "Driving Training Center",
+    "height": 10.8
+  },
+  "w414375440": {
+    "name": "Ward Office - Ward No. 9",
+    "use": "government"
+  },
+  "w414375478": {
+    "name": "Gandaki Mini Market",
+    "use": "marketplace"
+  },
+  "w414746325": {
+    "name": "Chayantel Samaj Ghar"
+  },
+  "w414757214": {
+    "name": "Pokhara Baptist Church",
+    "height": 10.8,
+    "use": "place_of_worship"
+  },
+  "w414757216": {
+    "name": "United Club",
+    "height": 10.8
+  },
+  "w414757218": {
+    "name": "Samudahik Bhawan"
+  },
+  "w414757223": {
+    "name": "Srijan Pustak Tatha Stationary",
+    "height": 4
+  },
+  "w414757251": {
+    "name": "Two Ace Solutions",
+    "use": "yes"
+  },
+  "w414762915": {
+    "name": "Hari Emporium"
+  },
+  "w414762937": {
+    "name": "Gyan Bhawan",
+    "use": "commercial"
+  },
+  "w414766488": {
+    "name": "Rashmi Multi Service Bijuli Pasal"
+  },
+  "w414766505": {
+    "name": "prajit kirana pasal"
+  },
+  "w414766508": {
+    "name": "buddha rice mill",
+    "use": "industrial"
+  },
+  "w414766519": {
+    "name": "Small Heaven Montessori",
+    "use": "kindergarten"
+  },
+  "w414770884": {
+    "name": "Parahang Solar and Metal Gardren",
+    "height": 10.8
+  },
+  "w414773796": {
+    "name": "Budhha Chowk Police Beat",
+    "use": "police"
+  },
+  "w414773804": {
+    "name": "Family Homiopathy Hospital",
+    "height": 10.8,
+    "use": "hospital"
+  },
+  "w414773853": {
+    "name": "Gurkhas Training Center",
+    "height": 17.6
+  },
+  "w414774847": {
+    "name": "Gandaki Hospital",
+    "use": "hospital"
+  },
+  "w414774873": {
+    "name": "Newa Cottage And Family Restaurant",
+    "use": "restaurant"
+  },
+  "w414775206": {
+    "name": "P.B. Travels and Tours Private Limited",
+    "use": "money_transfer"
+  },
+  "w414776142": {
+    "name": "Kaski Sewa Hospital and Research Center",
+    "use": "hospital",
+    "website": "kaskisewahospital.com"
+  },
+  "w414776163": {
+    "name": "Regional Directorate of Livestock Services Training Center",
+    "use": "government"
+  },
+  "w414777543": {
+    "name": "Nepal Christiya Ramghat Church",
+    "height": 4
+  },
+  "w414782043": {
+    "name": "Gautam Buddha Marga",
+    "height": 7.4
+  },
+  "w414789395": {
+    "name": "Arati Feeds Industries",
+    "height": 10.8
+  },
+  "w414790752": {
+    "name": "Earth National Automobiles"
+  },
+  "w414790764": {
+    "name": "Elite Motors (Nissan Pokhara)",
+    "height": 4,
+    "use": "commercial"
+  },
+  "w414791880": {
+    "name": "Pokhareli bhu pu Sainik Ricemill"
+  },
+  "w414791884": {
+    "name": "AMD autoparts"
+  },
+  "w414791920": {
+    "name": "Pokhara Iron Aakriti Udhyog"
+  },
+  "w414791935": {
+    "name": "Tejmadi Recondition House"
+  },
+  "w414793899": {
+    "name": "Pokhrali Bhutpurba Rice Meal"
+  },
+  "w414818125": {
+    "name": "Women Skills Development Organization",
+    "year": "2032",
+    "use": "social_facility"
+  },
+  "w414830171": {
+    "name": "Baba Foundation Nepal",
+    "year": "2065",
+    "use": "social_facility"
+  },
+  "w414830180": {
+    "name": "SS Complex"
+  },
+  "w414831854": {
+    "name": "National Cooperative Bank",
+    "use": "bank",
+    "website": "www.ncbl.com"
+  },
+  "w414831918": {
+    "name": "World Touch International Fabric Garden and custom Tailoring"
+  },
+  "w414832385": {
+    "name": "Selly Nepal",
+    "use": "it",
+    "website": "https://sellynepal.com/"
+  },
+  "w414945864": {
+    "name": "Kiran Homiyo Pharmacy",
+    "use": "pharmacy"
+  },
+  "w414956114": {
+    "name": "pratixa ko ghar",
+    "height": 7.4,
+    "use": "pratichhya"
+  },
+  "w414965836": {
+    "name": "Embassy of India Pension Paaying office",
+    "height": 4,
+    "year": "1955"
+  },
+  "w414965848": {
+    "name": "SB computer service"
+  },
+  "w414965910": {
+    "name": "Orphan and Destitude Children's Development Centre Nepal",
+    "year": "2061",
+    "use": "social_facility"
+  },
+  "w414994750": {
+    "name": "Om Finance ",
+    "height": 7.4,
+    "use": "bank"
+  },
+  "w415029352": {
+    "name": "Shiva Jewelry",
+    "height": 7.4
+  },
+  "w415029360": {
+    "name": "Bishwokarma Temple",
+    "use": "place_of_worship"
+  },
+  "w415029362": {
+    "name": "Gurkha Infotech training and computer center",
+    "height": 10.8,
+    "use": "Training institute"
+  },
+  "w415029418": {
+    "name": "Aausha Emprium"
+  },
+  "w415029419": {
+    "name": "Prominent Acedemic",
+    "height": 10.8,
+    "use": "educational_institution"
+  },
+  "w415074810": {
+    "name": "Cafe Jaspur",
+    "use": "restaurant"
+  },
+  "w415074819": {
+    "name": "Janasewa Rice Mill"
+  },
+  "w415076641": {
+    "name": "All Fashion Collection"
+  },
+  "w415076646": {
+    "name": "Nawo Sadhan Kala Kendra(Dance Centre)",
+    "height": 7.4
+  },
+  "w415111229": {
+    "use": "residential"
+  },
+  "w415111234": {
+    "name": "Bishnu Homestay"
+  },
+  "w415112911": {
+    "name": "Yes Helping Hand | Handicraft - Cashmere and Pashmina Store",
+    "website": "https://yeshelpinghand.com"
+  },
+  "w415115146": {
+    "name": "Alchemy",
+    "use": "restaurant"
+  },
+  "w415115180": {
+    "name": "Club 99 Dance Bar",
+    "use": "nightclub"
+  },
+  "w415116364": {
+    "name": "Silent Park",
+    "use": "guest_house"
+  },
+  "w415116381": {
+    "name": "Cocoon",
+    "use": "hotel"
+  },
+  "w415116388": {
+    "name": "Yuriko",
+    "use": "guest_house"
+  },
+  "w415118396": {
+    "name": "Hotel Buddha Land",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w415118417": {
+    "name": "Hotel Waterside",
+    "use": "restaurant"
+  },
+  "w415181390": {
+    "name": "Gagan Aaurbedhik Ahusadhalaye",
+    "height": 10.8
+  },
+  "w415181491": {
+    "name": "Aashish Shopping Centre"
+  },
+  "w415191527": {
+    "name": "Gurung Beauty Land"
+  },
+  "w415191606": {
+    "name": "Ruchi Center Point",
+    "use": "restaurant"
+  },
+  "w415214148": {
+    "height": 7.4,
+    "use": "house"
+  },
+  "w415232699": {
+    "name": "Rhino Security Service Private Ltd.",
+    "height": 10.8,
+    "use": "foundation"
+  },
+  "w415281475": {
+    "name": "Nepal Christian Grace Gurung Church",
+    "height": 4,
+    "use": "place_of_worship"
+  },
+  "w415281525": {
+    "name": "CONTROL ROOM 132/11KV KUDHAR S/STN.",
+    "height": 4
+  },
+  "w415289043": {
+    "name": "KGH",
+    "height": 7.4
+  },
+  "w415292184": {
+    "name": "Sunrise & Asian Hostel",
+    "height": 7.4,
+    "use": "hostel"
+  },
+  "w415292214": {
+    "name": "Shree Dudhuwa Durchha Lamjung Samaj",
+    "height": 4,
+    "use": "community_centre"
+  },
+  "w415391626": {
+    "name": "Happy Home Nepal"
+  },
+  "w415465604": {
+    "name": "Bodhi Satya Kirana Pasal"
+  },
+  "w415484175": {
+    "name": "Kalika Mandir",
+    "use": "place_of_worship"
+  },
+  "w415725834": {
+    "name": "Skein Software Builders",
+    "height": 14.2
+  },
+  "w415725848": {
+    "name": "Citizens Bank International Limited",
+    "use": "bank"
+  },
+  "w415725851": {
+    "name": "Nawadurga Furniture"
+  },
+  "w415725853": {
+    "name": "Bhatbhateni Super Store",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w415725856": {
+    "name": "Cherisma Emporium"
+  },
+  "w415733542": {
+    "name": "Syangja Tamu Tho Samaj"
+  },
+  "w415733667": {
+    "name": "Thapa hotel",
+    "use": "hotel"
+  },
+  "w415733734": {
+    "name": "Miteri Gaun Boring",
+    "use": "commercial"
+  },
+  "w415733771": {
+    "name": "Ram Block Factory"
+  },
+  "w415758472": {
+    "name": "Marble cutting"
+  },
+  "w415758535": {
+    "name": "Bhamarkot Mini Mart"
+  },
+  "w415772633": {
+    "name": "Indreni Catering Services",
+    "height": 10.8
+  },
+  "w415772653": {
+    "name": "Sri Sankar Rice Mill"
+  },
+  "w416058801": {
+    "name": "Jaya laxmi furniture"
+  },
+  "w416058808": {
+    "name": "Malla Furniture Land"
+  },
+  "w416085544": {
+    "name": "Om Shanti Vawan"
+  },
+  "w416139402": {
+    "name": "Ear Hospital"
+  },
+  "w416517385": {
+    "name": "Hotel Mountain View",
+    "use": "hotel"
+  },
+  "w416518427": {
+    "use": "house"
+  },
+  "w416518587": {
+    "name": "Pashupati Nath Temple",
+    "use": "place_of_worship"
+  },
+  "w416519651": {
+    "name": "LA Grandee International college",
+    "height": 30
+  },
+  "w416671958": {
+    "name": "Bagbazaar Church",
+    "use": "place_of_worship"
+  },
+  "w416676911": {
+    "name": "Nepal Red Cross Society, Pokhara Sub Chapter 7",
+    "use": "ngo"
+  },
+  "w416840922": {
+    "name": "Gorkha Soldiers Educational & Physical Academy Pvt.Ltd",
+    "use": "training_institute"
+  },
+  "w416847262": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w416847866": {
+    "name": "Learning House & Cafe",
+    "use": "cafe",
+    "website": "https://www.learninghousenepal.com/"
+  },
+  "w416860102": {
+    "name": "Soch College of IT",
+    "use": "college"
+  },
+  "w416865073": {
+    "name": "SI Store"
+  },
+  "w416866419": {
+    "name": "Baral Restaurent",
+    "use": "restaurant"
+  },
+  "w416868375": {
+    "name": "Masbar Aama Samuha",
+    "year": "2052",
+    "use": "community_centre"
+  },
+  "w416890981": {
+    "name": "Shree Krishna Temple",
+    "use": "place_of_worship"
+  },
+  "w416890987": {
+    "name": "Here Nepal Pvt Ltd",
+    "height": 4,
+    "use": "office"
+  },
+  "w416891078": {
+    "name": "Shantinagar Pharmacy",
+    "use": "pharmacy"
+  },
+  "w416891082": {
+    "name": "Shree Ram Nursery"
+  },
+  "w416900484": {
+    "name": "Dang Valley Fresh House"
+  },
+  "w416900935": {
+    "name": "Bajracharya Kitchnen"
+  },
+  "w416901263": {
+    "name": "Santosh Bhada Pasal. [Kitchen & iron Items]"
+  },
+  "w416904238": {
+    "name": "Annapurna Association Nepal (AAN Children Home)",
+    "year": "2067",
+    "use": "social_facility",
+    "website": "https://www.annapurna.ch"
+  },
+  "w416907618": {
+    "name": "B-Fit Futsal"
+  },
+  "w416907619": {
+    "name": "Pokhara Futsal"
+  },
+  "w416909842": {
+    "name": "Birauta Ghar",
+    "height": 7.4,
+    "use": "residential"
+  },
+  "w416910734": {
+    "name": "라도가"
+  },
+  "w417137701": {
+    "name": "Charak Memorial Hospital",
+    "year": "08:00-18:00",
+    "use": "hospital"
+  },
+  "w417137720": {
+    "name": "Giri Complex"
+  },
+  "w417138155": {
+    "name": "Durga Restaurant & Lodge",
+    "height": 10.8,
+    "use": "restaurant"
+  },
+  "w417139787": {
+    "name": "Sahara Club Pokhara"
+  },
+  "w417140352": {
+    "name": "S.P. Trading"
+  },
+  "w417140400": {
+    "height": 6
+  },
+  "w417144091": {
+    "name": "Muna Montessori School",
+    "use": "kindergarten"
+  },
+  "w417146465": {
+    "name": "Bajra Bahari Concrete Udhyog"
+  },
+  "w417146468": {
+    "name": "Bishwash Oil Distibuters",
+    "use": "fuel"
+  },
+  "w417146471": {
+    "name": "Car wash",
+    "use": "car_wash"
+  },
+  "w417201349": {
+    "name": "Gandaki Association of the Deaf",
+    "year": "2047",
+    "use": "shelter"
+  },
+  "w417201356": {
+    "name": "Purba Katari Khaja Ghar",
+    "use": "cafe"
+  },
+  "w417201371": {
+    "name": "Syangjali Marbles"
+  },
+  "w417201384": {
+    "name": "Chhunumunu Kinder Homes",
+    "use": "kindergarten"
+  },
+  "w417201387": {
+    "name": "Jeevika Stores"
+  },
+  "w417201401": {
+    "name": "sabbu kirana pasal"
+  },
+  "w417201434": {
+    "name": "Lucky Exterior and Interior"
+  },
+  "w417201438": {
+    "name": "Chicken Point"
+  },
+  "w417201444": {
+    "name": "Soniya Traders"
+  },
+  "w417201445": {
+    "name": "Lions club of Pokhara Fishtail City",
+    "use": "foundation"
+  },
+  "w417212373": {
+    "name": "Gulmeli Tuppi Khaja Ghar",
+    "use": "cafe"
+  },
+  "w417237840": {
+    "name": "GFC",
+    "use": "restaurant"
+  },
+  "w417237842": {
+    "name": "Bindhabasini Shopping Center"
+  },
+  "w417237954": {
+    "name": "Jaya Mahadev Hardware",
+    "height": 15
+  },
+  "w417267277": {
+    "name": "Sahara Club Pokhara",
+    "use": "ngo"
+  },
+  "w417317270": {
+    "name": "sukleshower temple"
+  },
+  "w417317275": {
+    "name": "World Class Film Private Limited",
+    "height": 7.4
+  },
+  "w417446708": {
+    "name": "Nepal Red Cross Society, Sub Chapter pokhara 5"
+  },
+  "w417446765": {
+    "name": "Nagar Swasthya Kendra 5",
+    "use": "health_post"
+  },
+  "w417459784": {
+    "name": "D Villa Restaurant",
+    "use": "restaurant"
+  },
+  "w417496476": {
+    "name": "New Apex info-solution"
+  },
+  "w417496484": {
+    "name": "S And K Store",
+    "height": 10.8
+  },
+  "w417517619": {
+    "name": "Aphanta Saving and Credit"
+  },
+  "w417517877": {
+    "name": "Shahid Smriti Pustakalaya",
+    "year": "2051",
+    "use": "library"
+  },
+  "w417530976": {
+    "name": "Sanna udhyog Karalaya"
+  },
+  "w417627557": {
+    "name": "Om Heraune Thau",
+    "use": "religion"
+  },
+  "w417637250": {
+    "name": "Garud Securities Pvt.Ltd",
+    "website": "https://www.garudsecurities.com.np/"
+  },
+  "w417656388": {
+    "name": "Samannwaya Nepal (Child Care home for Orphan Kids)",
+    "year": "2060",
+    "use": "social_facility"
+  },
+  "w417673795": {
+    "name": "Antardristi Nepal Psychological Care and Support Center",
+    "year": "2048",
+    "use": "social_facility"
+  },
+  "w417759886": {
+    "name": "bishokarma samaj bhawan"
+  },
+  "w417765854": {
+    "name": "Himalayan Life Nepal",
+    "year": "2069",
+    "use": "shelter"
+  },
+  "w417765896": {
+    "name": "Tin Gaaule Thakali Samaj"
+  },
+  "w417767054": {
+    "name": "Demo Children Home",
+    "height": 7.4,
+    "year": "2069",
+    "use": "shelter"
+  },
+  "w417767060": {
+    "name": "Demo Children Homes",
+    "height": 4
+  },
+  "w417791351": {
+    "name": "Siddharth Bank"
+  },
+  "w417791357": {
+    "name": "Shree Radha krishna Mandir"
+  },
+  "w417799593": {
+    "name": "Sanima Bank Limited",
+    "use": "bank"
+  },
+  "w417807429": {
+    "name": "NEST",
+    "use": "social_facility",
+    "website": "https://nest.org.np/"
+  },
+  "w417807471": {
+    "name": "Nagdhunga Tole Bikash Sastha"
+  },
+  "w417811603": {
+    "name": "Batas Brothers"
+  },
+  "w417814686": {
+    "name": "Kissor Automobiles"
+  },
+  "w417818396": {
+    "name": "Aama samuha bhawan"
+  },
+  "w417819071": {
+    "name": "Rupakot Complex"
+  },
+  "w417819383": {
+    "name": "Manakamana Plaza"
+  },
+  "w417820513": {
+    "name": "Tyres International Pvt. Ltd."
+  },
+  "w417824651": {
+    "name": "Unnati Saving & Credit Cooperative",
+    "use": "bank"
+  },
+  "w417834151": {
+    "name": "Dharbendra Dance School",
+    "use": "educational_institution"
+  },
+  "w417834165": {
+    "name": "Annapurna Lion Health Service Center",
+    "use": "clinic"
+  },
+  "w417834418": {
+    "name": "Ujeli Hercha Kendra",
+    "use": "social_facility"
+  },
+  "w417836764": {
+    "name": "Sisu Bikash Kendra",
+    "year": "2036",
+    "use": "shelter"
+  },
+  "w417912441": {
+    "name": "Little Stars Pre-School Academy"
+  },
+  "w417912488": {
+    "name": "Ward Office - Ward No. 4",
+    "use": "government"
+  },
+  "w417912521": {
+    "name": "Squash Racket Association"
+  },
+  "w417912546": {
+    "name": "Ganesh Tole Sudhar Samiti",
+    "use": "community_centre"
+  },
+  "w418029147": {
+    "name": "Sahara Hospital",
+    "use": "hospital",
+    "website": "www.saharahospital.com"
+  },
+  "w418029168": {
+    "name": "Bhimpath Wholeshale Market"
+  },
+  "w418029194": {
+    "name": "Bhimpath Wholeshale Market"
+  },
+  "w418032421": {
+    "name": "Janahit Pharmacy",
+    "use": "pharmacy"
+  },
+  "w418032424": {
+    "name": "Bhimpath Wholeshale Market"
+  },
+  "w418032504": {
+    "name": "Sakya Samaj Ghar"
+  },
+  "w418032511": {
+    "name": "Bhimpath Wholeshale Market"
+  },
+  "w418032524": {
+    "name": "Ruhani Pharmacy",
+    "use": "pharmacy"
+  },
+  "w418032534": {
+    "name": "Bhimpath Wholeshale Market"
+  },
+  "w418032583": {
+    "name": "Bhimpath Wholeshale Market"
+  },
+  "w418032584": {
+    "name": "Sagun Medical HAll",
+    "use": "pharmacy"
+  },
+  "w418085382": {
+    "name": "Sanu Feed Industry"
+  },
+  "w418090756": {
+    "name": "Machapuchre Bikash Sang ( Machapuchre Development Organization)",
+    "year": "2046",
+    "use": "social_facility"
+  },
+  "w418094794": {
+    "name": "Dhikurpokharai Samudahik Bikash Sang",
+    "use": "social_facility"
+  },
+  "w418249573": {
+    "name": "Siddhartha Garden",
+    "use": "hotel"
+  },
+  "w418261030": {
+    "name": "Taal Barahi Mandir",
+    "use": "place_of_worship"
+  },
+  "w418488350": {
+    "name": "Pokhara Bus Bewasahi Samiti",
+    "use": "association"
+  },
+  "w418512880": {
+    "name": "Manabh Adhikar ko lagi yekal mahila samuha",
+    "year": "2061",
+    "use": "shelter"
+  },
+  "w418512888": {
+    "name": "Shree Krishna Rice Mill"
+  },
+  "w418517895": {
+    "name": "Asmita Trade Concerns"
+  },
+  "w418517918": {
+    "name": "Bhandari Khaja Ghar",
+    "use": "restaurant"
+  },
+  "w418517921": {
+    "name": "Bijukchhe Uniforms"
+  },
+  "w418523703": {
+    "name": "Grihashove Kitchen Centre"
+  },
+  "w418523710": {
+    "name": "Pitako Ghar",
+    "year": "2071",
+    "use": "shelter"
+  },
+  "w418523714": {
+    "name": "Alisha Enterprises"
+  },
+  "w418524062": {
+    "name": "Puspa Sadan Acadeny",
+    "use": "kindergarten"
+  },
+  "w418530272": {
+    "name": "Samaajik Swasthya Suraksha Bikas Samiti Kaski",
+    "use": "government"
+  },
+  "w418534261": {
+    "name": "Annapurna Kutikhelo Mill"
+  },
+  "w418537129": {
+    "name": "Chalise Cycle And Sons"
+  },
+  "w418537185": {
+    "name": "Baikuntha Shiva Trading Suppliers"
+  },
+  "w418537220": {
+    "name": "Paropakar Co-Operative LTD"
+  },
+  "w418537264": {
+    "name": "Siddhartha trading"
+  },
+  "w418537285": {
+    "name": "New Tahanau Kasthya Udhyog"
+  },
+  "w418537297": {
+    "name": "RKD Holdings Limited",
+    "height": 14.2
+  },
+  "w418585951": {
+    "name": "Nepal Ksharog Nibaran Sanstha",
+    "use": "government"
+  },
+  "w418585958": {
+    "name": "Ward Office - Ward No. 11",
+    "use": "government"
+  },
+  "w418585963": {
+    "name": "The Food Centre and Restaurant",
+    "use": "restaurant"
+  },
+  "w418587497": {
+    "name": "Lausibot Shopping Centre"
+  },
+  "w418590292": {
+    "name": "Parajuli Complex"
+  },
+  "w418591398": {
+    "name": "Hope And Faith Pvt. Ltd Hotel and Restaurant",
+    "use": "restaurant"
+  },
+  "w418879422": {
+    "name": "Panthi",
+    "use": "fast_food"
+  },
+  "w418939831": {
+    "name": "Annapurna View Sarangkot",
+    "use": "hotel"
+  },
+  "w418939856": {
+    "name": "Zip Flyer Nepal"
+  },
+  "w418939865": {
+    "name": "Saraswati Basic School"
+  },
+  "w418939886": {
+    "name": "The Hills Sarangkot",
+    "use": "commercial",
+    "website": "Thehillssarangkot.com"
+  },
+  "w419040408": {
+    "name": "Agriculture Development Bank Limited",
+    "use": "bank"
+  },
+  "w419141077": {
+    "name": "Chandradaya Engineering And aluminium Pvt.ltd",
+    "use": "industrial"
+  },
+  "w419146580": {
+    "name": "hasina kirana pasal"
+  },
+  "w419153037": {
+    "name": "Kalyan Tatha Surakshya Samiti Diwa Sisu Shayar kendra",
+    "use": "kindergarten"
+  },
+  "w419155029": {
+    "name": "Laxmi Group Guest house",
+    "use": "house"
+  },
+  "w419155040": {
+    "name": "BHT Furniture and Fabrication Industry",
+    "use": "industrial"
+  },
+  "w419163994": {
+    "name": "Gandaki Building materials",
+    "use": "industrial"
+  },
+  "w419163995": {
+    "name": "Fishtail Dairy Private Limited",
+    "use": "industrial"
+  },
+  "w419171754": {
+    "height": 7.4
+  },
+  "w419198110": {
+    "name": "Jibiko Parjan Sikshya Tatha Bikash Samaj",
+    "year": "2006",
+    "use": "social_facility",
+    "website": "https://leadsnp.org/"
+  },
+  "w419206958": {
+    "name": "Tejaswi Pharmacy",
+    "use": "pharmacy"
+  },
+  "w419231719": {
+    "name": "Bhadrakali Books and Stationery",
+    "use": "house"
+  },
+  "w419239130": {
+    "name": "Shree Bhujunh Umpo Tamu Samaj"
+  },
+  "w419239217": {
+    "name": "eat street",
+    "use": "fast_food"
+  },
+  "w419402805": {
+    "name": "Charak Academy"
+  },
+  "w419437791": {
+    "name": "Frienders Traders"
+  },
+  "w419438331": {
+    "name": "WRC Guest House",
+    "use": "guest_house"
+  },
+  "w419439189": {
+    "name": "Muktesor Mahadev Mandir",
+    "use": "place_of_worship"
+  },
+  "w419439607": {
+    "name": "Gatisil Mahila (Aama) Samuha, Golchautari",
+    "use": "foundation"
+  },
+  "w419441445": {
+    "name": "Gaule Chulo Vancha Ghar",
+    "use": "restaurant"
+  },
+  "w419609150": {
+    "name": "Bal Bikash Kendra",
+    "year": "2058",
+    "use": "ngo"
+  },
+  "w419618132": {
+    "name": "Bethesta Language Institute",
+    "use": "educational_institution"
+  },
+  "w419618149": {
+    "name": "Garden Party Palace",
+    "use": "events_venue"
+  },
+  "w419625506": {
+    "name": "Bogati Suppliers",
+    "use": "house"
+  },
+  "w419626368": {
+    "name": "Happy Children Home",
+    "year": "2067",
+    "use": "shelter"
+  },
+  "w419627266": {
+    "name": "Dhanlaxmi Saving & Credit Cooperative",
+    "use": "bank"
+  },
+  "w419627304": {
+    "name": "Kriti Ayurbedic Medi Sales",
+    "use": "pharmacy"
+  },
+  "w419627369": {
+    "name": "Shubham Krishna Ayurvedik Pasal",
+    "use": "pharmacy"
+  },
+  "w419627412": {
+    "name": "Bidhya Ayurbed Centre",
+    "use": "pharmacy"
+  },
+  "w419627450": {
+    "name": "Sumeru Ayurbedic Clinic",
+    "use": "pharmacy"
+  },
+  "w419627487": {
+    "name": "Shraddha Ayurved Pharma",
+    "use": "pharmacy"
+  },
+  "w419627491": {
+    "name": "Shree Sahila Ayurvedic Aushadhalaya.",
+    "use": "pharmacy"
+  },
+  "w419635588": {
+    "name": "Tranquility International Beauty and SPA",
+    "website": "https://www.tranquilityspa.com.np/"
+  },
+  "w419635600": {
+    "name": "Hotel Iceland",
+    "use": "hotel",
+    "website": "hotelicelandinn.com"
+  },
+  "w419639031": {
+    "name": "Pokhara Choice Inn",
+    "website": "https://www.pokharachoiceinn.com/"
+  },
+  "w419639046": {
+    "name": "GN reiki meditation centre, yoga",
+    "website": "https://www.gnreiki.org.np/"
+  },
+  "w419639077": {
+    "name": "Hotel ABC",
+    "use": "hotel",
+    "website": "https://hotelabc.com.np/"
+  },
+  "w419641116": {
+    "name": "Machhapuchhre Jadibuti Pvt. Ltd."
+  },
+  "w419643136": {
+    "name": "Temple Himalaya Hotel",
+    "use": "hotel"
+  },
+  "w419643160": {
+    "name": "Bagaicha Resort & Spa",
+    "use": "hotel",
+    "website": "https://bagaicharesort.com/"
+  },
+  "w419643170": {
+    "name": "Hotel Times",
+    "use": "hotel"
+  },
+  "w419643194": {
+    "name": "hotel holy Heaven",
+    "website": "www.hotelholyheaven.com"
+  },
+  "w419643209": {
+    "name": "Temple Bell Boutique Hotel & Spa"
+  },
+  "w419643228": {
+    "name": "The North Face Inn"
+  },
+  "w419645367": {
+    "name": "Ayurveda Spa & Salon",
+    "website": "https://ayurvedaspa.com.np/"
+  },
+  "w419645376": {
+    "name": "Hotel Hulk",
+    "use": "hotel"
+  },
+  "w419645383": {
+    "name": "Hotel Liberty",
+    "use": "hotel",
+    "website": "https://www.fishtailexperiences.com/"
+  },
+  "w419645398": {
+    "name": "Hotel The Cock",
+    "use": "hotel"
+  },
+  "w419645402": {
+    "name": "Boardwalk Guest House",
+    "website": "www.hotellibertypokhara.com"
+  },
+  "w419645406": {
+    "name": "Sky Sports"
+  },
+  "w419645415": {
+    "name": "Hotel Big Pillow",
+    "use": "hotel",
+    "website": "https://www.bigpillowinn.com/"
+  },
+  "w419645758": {
+    "name": "Li-bird",
+    "use": "social_facility",
+    "website": "https://www.libird.org/"
+  },
+  "w419647104": {
+    "name": "Kosh Tatha Lekha Niyantran Karayala",
+    "use": "public_office"
+  },
+  "w419647110": {
+    "name": "Distribution And Consumer Service Directorate Pokhara Regional Office",
+    "use": "public_office"
+  },
+  "w419647112": {
+    "name": "District Statistics Office,Kaski",
+    "use": "public_office"
+  },
+  "w419647131": {
+    "name": "Water and Weather Science Office",
+    "use": "public_office"
+  },
+  "w419647179": {
+    "name": "Annapurna Basic School",
+    "use": "school"
+  },
+  "w419647180": {
+    "name": "CG Hardware and Supiller"
+  },
+  "w419647182": {
+    "name": "Ministry of Physical Infrastructure Development",
+    "use": "government"
+  },
+  "w419647210": {
+    "name": "CG Hardware and Supiller"
+  },
+  "w419647216": {
+    "name": "Office of Women And Children"
+  },
+  "w419647243": {
+    "name": "Kolbari Kirana Pasal"
+  },
+  "w419647254": {
+    "name": "Inland Revenue Office",
+    "use": "government"
+  },
+  "w419650468": {
+    "name": "Pokhara Threatre"
+  },
+  "w419653603": {
+    "name": "Police Check Post",
+    "use": "police"
+  },
+  "w419655767": {
+    "name": "Dharmasala Buddha Bihar",
+    "use": "place_of_worship"
+  },
+  "w419656785": {
+    "height": 10.8,
+    "use": "house"
+  },
+  "w419656802": {
+    "name": "Dhad Aama Samuha"
+  },
+  "w419656833": {
+    "name": "Sanchar Kendra",
+    "use": "public_office"
+  },
+  "w419657948": {
+    "name": "Child Development Centre",
+    "year": "2056",
+    "use": "social_facility"
+  },
+  "w419668366": {
+    "name": "Angels Montessori Pre-School",
+    "use": "kindergarten"
+  },
+  "w419668419": {
+    "name": "PST Traders",
+    "height": 3,
+    "use": "commercial"
+  },
+  "w419668444": {
+    "name": "Rishi Sofa Udhyog",
+    "use": "industry"
+  },
+  "w419679359": {
+    "name": "Himalaya Montessori English Bording school",
+    "use": "kindergarten"
+  },
+  "w419679379": {
+    "name": "Bal Bikas Kendra",
+    "use": "kindergarten"
+  },
+  "w419899575": {
+    "name": "Aroma Cafe",
+    "use": "cafe"
+  },
+  "w419899596": {
+    "name": "Ghampani Market"
+  },
+  "w419902244": {
+    "name": "Sharon Boutique"
+  },
+  "w420007241": {
+    "name": "Uncle Cold Store"
+  },
+  "w420007269": {
+    "name": "Paudel Samaj Ghar"
+  },
+  "w420007281": {
+    "name": "Manakamana Rice Mill"
+  },
+  "w420007295": {
+    "name": "Kodi Restaurant",
+    "use": "restaurant"
+  },
+  "w420023740": {
+    "name": "Destina Khaja Ghar",
+    "use": "restaurant"
+  },
+  "w420181630": {
+    "name": "Goverment Post Office"
+  },
+  "w420199363": {
+    "name": "Jaya Kalyan Dudha Utpadan Sakari"
+  },
+  "w420199489": {
+    "name": "Jana Kalyan Dugdha upavokta sang"
+  },
+  "w420199503": {
+    "name": "Animal Reproductive Health Center"
+  },
+  "w420207352": {
+    "name": "Dream Hi Restaurent And Bar",
+    "height": 14.2
+  },
+  "w420227305": {
+    "name": "Oiishi Pizza"
+  },
+  "w420231841": {
+    "name": "Deep Joti Tamu Samaj",
+    "use": "community_centre"
+  },
+  "w420232795": {
+    "name": "Pokhara Trade Mall"
+  },
+  "w420232812": {
+    "name": "Makeup Lane by Asmee",
+    "height": 7.4,
+    "use": "apartments"
+  },
+  "w420232888": {
+    "name": "Sramik Balbalikaharu Samparka Kendra"
+  },
+  "w420232988": {
+    "name": "Shri Kumari Complex"
+  },
+  "w420233005": {
+    "name": "Kantipur Tourism Hotel Management Collage Hostel"
+  },
+  "w420233027": {
+    "name": "U.F.O"
+  },
+  "w420233130": {
+    "name": "Dhale Pipal Taja Tarkari Utpadak Krisak Samuha"
+  },
+  "w420237865": {
+    "name": "Deng Feng Lai Restaurant"
+  },
+  "w420237872": {
+    "name": "becon restaurant"
+  },
+  "w420238075": {
+    "name": "Indu Rice Mill"
+  },
+  "w420238919": {
+    "name": "hotel grand holiday",
+    "use": "restaurant",
+    "website": "https://hotelgrandholiday.com/"
+  },
+  "w420239218": {
+    "name": "Hari Korean Restaurant",
+    "use": "restaurant"
+  },
+  "w420239231": {
+    "name": "House 36"
+  },
+  "w420239234": {
+    "name": "House 38"
+  },
+  "w420243421": {
+    "name": "Lake Forest",
+    "use": "guest_house"
+  },
+  "w420243426": {
+    "name": "Mahila Sasaktikaran Nepal",
+    "year": "2051",
+    "use": "social_facility",
+    "website": "www.threesistersadventuretrek.com"
+  },
+  "w420243427": {
+    "name": "Jungle Front",
+    "use": "guest_house"
+  },
+  "w420243431": {
+    "name": "Kangaroo Lodge",
+    "use": "guest_house"
+  },
+  "w420243436": {
+    "name": "Top choice",
+    "use": "guest_house"
+  },
+  "w420243438": {
+    "name": "Forest Way",
+    "height": 30
+  },
+  "w420243439": {
+    "name": "Nature Connection",
+    "use": "guest_house"
+  },
+  "w420243440": {
+    "name": "Placid",
+    "use": "guest_house"
+  },
+  "w420243446": {
+    "name": "Nature Home",
+    "use": "guest_house"
+  },
+  "w420243930": {
+    "name": "Baral Bandhu Kul Deveta Mandir",
+    "use": "place_of_worship"
+  },
+  "w420243961": {
+    "name": "maria montessori"
+  },
+  "w420244797": {
+    "name": "beli guest house",
+    "height": 17.6,
+    "use": "guest_house"
+  },
+  "w420251212": {
+    "name": "Berlin Guest House",
+    "use": "guest_house"
+  },
+  "w420257703": {
+    "name": "Deuali Sweets and Resturant"
+  },
+  "w420257754": {
+    "name": "Goshali Departmental Store"
+  },
+  "w420463108": {
+    "name": "Zip Up",
+    "height": 7.4
+  },
+  "w420463109": {
+    "name": "Mo:Mo House",
+    "use": "restaurant"
+  },
+  "w420463114": {
+    "name": "Prasanna Ladies Trailor",
+    "height": 4
+  },
+  "w420464281": {
+    "name": "Shree Narayan Rice Mill"
+  },
+  "w420464286": {
+    "name": "Shree Purna Rice Mill"
+  },
+  "w420464291": {
+    "height": 4
+  },
+  "w420464299": {
+    "name": "Temporary Police Station, Ramghat",
+    "use": "police"
+  },
+  "w420464312": {
+    "name": "Panchakanya Training Institute",
+    "use": "educational_institution"
+  },
+  "w420464638": {
+    "name": "Dhaulagiri Metal Udhyog"
+  },
+  "w420469549": {
+    "name": "Dwaa Complex"
+  },
+  "w420469570": {
+    "name": "Aana Medical Hall",
+    "use": "pharmacy"
+  },
+  "w420469587": {
+    "name": "Goreto Consultancy - Pokhara",
+    "use": "office",
+    "website": "https://goreto.edu.np/best-consultancy-in-pokhara/"
+  },
+  "w420469610": {
+    "name": "Prakriti Ayurbed Bhawan",
+    "use": "clinic"
+  },
+  "w420476861": {
+    "name": "Pokhara Finance Limited",
+    "use": "bank",
+    "website": "https://www.pokharafinance.com.np/"
+  },
+  "w420476993": {
+    "name": "Restaurant",
+    "use": "restaurant"
+  },
+  "w420478369": {
+    "name": "Farm"
+  },
+  "w420481200": {
+    "name": "Baral Furniture"
+  },
+  "w420481255": {
+    "name": "Kantipur Tourism Hotel Management College",
+    "use": "college"
+  },
+  "w420481258": {
+    "name": "Juju Wears",
+    "height": 7.4
+  },
+  "w420486054": {
+    "name": "Baba Mart"
+  },
+  "w420486479": {
+    "name": "Sisani Khaja Ghar",
+    "height": 4
+  },
+  "w420486481": {
+    "name": "Ausstudies Pokhara",
+    "use": "educational_institution",
+    "website": "https://www.ausstudies.com/"
+  },
+  "w420486495": {
+    "name": "Manju Shree Ladies",
+    "height": 17.6
+  },
+  "w420486499": {
+    "name": "Ritika Traders",
+    "height": 14.2
+  },
+  "w420486507": {
+    "name": "Shanti Sut and Sarwal Taloring",
+    "height": 7.4
+  },
+  "w420486509": {
+    "name": "Sangam Khaja Ghar",
+    "height": 7.4
+  },
+  "w420486517": {
+    "name": "Bindabasini Sun Power Electronic Private Limited",
+    "height": 4
+  },
+  "w420486518": {
+    "name": "Ladies Studio"
+  },
+  "w420486522": {
+    "name": "Pokhara Home Decorater",
+    "height": 17.6
+  },
+  "w420486525": {
+    "name": "Sonu Imporim",
+    "height": 14.2
+  },
+  "w420486543": {
+    "name": "Dharnel Trailor",
+    "height": 7.4
+  },
+  "w420486544": {
+    "name": "Satya Sai Drug Distributors"
+  },
+  "w420486550": {
+    "name": "Khusbu Jhir HOuse",
+    "height": 4
+  },
+  "w420486562": {
+    "name": "Saral Suppliers",
+    "height": 4
+  },
+  "w420486592": {
+    "name": "Protein Center",
+    "height": 10.8
+  },
+  "w420486596": {
+    "name": "Binayak Medico Pharma",
+    "use": "pharmacy"
+  },
+  "w420487322": {
+    "name": "Siahu Kalyan English Boarding School",
+    "height": 4
+  },
+  "w420495828": {
+    "name": "Bro Bakery Pokhara",
+    "website": "https://www.instagram.com/brobakery_pokhara/"
+  },
+  "w420495832": {
+    "name": "Albright Girls Hostel"
+  },
+  "w420495838": {
+    "name": "Birat Medicine Distributers"
+  },
+  "w420495865": {
+    "name": "City Square"
+  },
+  "w420505465": {
+    "name": "Tibetan Medical & Astrology Pvt.Ltd"
+  },
+  "w420505537": {
+    "name": "Police Station, Chorepatan",
+    "use": "police"
+  },
+  "w420505603": {
+    "use": "residential"
+  },
+  "w420505613": {
+    "name": "Jyotis Seba Kendra"
+  },
+  "w420505633": {
+    "name": "Red Cross Society Building"
+  },
+  "w420509986": {
+    "name": "Bhimsen Mandir",
+    "use": "place_of_worship"
+  },
+  "w420511801": {
+    "name": "365 Holidays Inn",
+    "use": "apartments"
+  },
+  "w420520948": {
+    "name": "Eye for Nepal"
+  },
+  "w420522908": {
+    "name": "Lakeside Fitting Centre",
+    "use": "gym, fitness centre, private"
+  },
+  "w420522909": {
+    "name": "Shree Shreeradha Krishna Mandir tatha Baidak Sikchad prasthan",
+    "height": 7.4
+  },
+  "w420522949": {
+    "name": "Namaste Community Foundation",
+    "year": "2060",
+    "use": "ngo",
+    "website": "https://www.ncf-nepal.org/"
+  },
+  "w420576823": {
+    "name": "Apsara Hotel & Lodge",
+    "use": "hotel"
+  },
+  "w420576838": {
+    "name": "Safe Kids Pre School",
+    "use": "kindergarten"
+  },
+  "w420576938": {
+    "name": "Makalu Chiya Packaging Udhog"
+  },
+  "w420576970": {
+    "name": "Munal Saving & Credit Cooperative",
+    "use": "bank"
+  },
+  "w420579437": {
+    "name": "Capplla Education Consultancy",
+    "height": 7.4
+  },
+  "w420579444": {
+    "name": "Bhagwati Pharm",
+    "use": "pharmacy"
+  },
+  "w420579454": {
+    "name": "Pokhara Neuro Spine & ENT Centre"
+  },
+  "w420579460": {
+    "name": "Sainik Art Center",
+    "height": 7.4
+  },
+  "w420579470": {
+    "name": "Health Division, Pokhara Metropolitan City"
+  },
+  "w420579533": {
+    "name": "Printing Solution",
+    "height": 10.8
+  },
+  "w420580166": {
+    "name": "Canteen",
+    "use": "fast_food"
+  },
+  "w420580186": {
+    "name": "Bandana Medicine Distributors",
+    "use": "pharmacy"
+  },
+  "w420580190": {
+    "name": "The Morden Upset Press",
+    "height": 4
+  },
+  "w420716811": {
+    "name": "garden rest house"
+  },
+  "w420716842": {
+    "name": "Bishal Fresh House"
+  },
+  "w420725664": {
+    "name": "sandhya fresh house"
+  },
+  "w420731097": {
+    "name": "pokhara news"
+  },
+  "w420735070": {
+    "name": "Crystal International Montessori Kinder World",
+    "use": "kindergarten"
+  },
+  "w420735154": {
+    "name": "ganesh catering"
+  },
+  "w420754419": {
+    "name": "Office for Judges of Repeal Court",
+    "use": "office"
+  },
+  "w420759667": {
+    "name": "patrakar mahasang kaski"
+  },
+  "w420759673": {
+    "name": "government officer Resident"
+  },
+  "w420761307": {
+    "name": "Meet Up Restaurant & Bar",
+    "use": "restaurant"
+  },
+  "w420761310": {
+    "name": "Fewa Dry Cleaners"
+  },
+  "w420761327": {
+    "name": "The Solid Rock Trekking"
+  },
+  "w420761331": {
+    "name": "Immigration Office",
+    "use": "government"
+  },
+  "w420761336": {
+    "name": "Hugo Boss Shirting & Suiting"
+  },
+  "w420761346": {
+    "name": "Lalitpur SunPower Workshop"
+  },
+  "w420761353": {
+    "name": "Nepal Action Training Center"
+  },
+  "w420761365": {
+    "name": "Sakura Guest House and Restaurant",
+    "use": "guest_house"
+  },
+  "w420761375": {
+    "name": "Monica Photo House"
+  },
+  "w420761384": {
+    "name": "newari khaja",
+    "use": "guest_house"
+  },
+  "w420761390": {
+    "name": "Pokhara Hemp Gallery"
+  },
+  "w420762238": {
+    "name": "Surjam Bhawan"
+  },
+  "w421003704": {
+    "name": "Jal Utpanna Prakop Niyantran Division Office",
+    "use": "government"
+  },
+  "w421043870": {
+    "name": "Ajambari Complex",
+    "height": 14.2
+  },
+  "w421048486": {
+    "name": "New Baby Montessori school",
+    "use": "kindergarten"
+  },
+  "w421051167": {
+    "name": "Hotel Machhapuchhre and Lodge"
+  },
+  "w421051183": {
+    "name": "Thapa Niwas",
+    "use": "residential"
+  },
+  "w421079117": {
+    "name": "Tundikhel Business Complex"
+  },
+  "w421079118": {
+    "name": "Tundikhel Business Complex",
+    "height": 7.4
+  },
+  "w421079127": {
+    "name": "Early Bird Momo House",
+    "use": "restaurant"
+  },
+  "w421079137": {
+    "name": "Indreni Integrated Development Center",
+    "year": "2037",
+    "use": "social_facility"
+  },
+  "w421079143": {
+    "name": "Cummunity Service Centre, Indreni Tergra Ted.Development Centre",
+    "use": "police"
+  },
+  "w421110272": {
+    "name": "Sansu Tea And Coffee House",
+    "use": "fast_food"
+  },
+  "w421117249": {
+    "name": "BTHEL",
+    "use": "hostel"
+  },
+  "w421117318": {
+    "name": "Saw Mill and Store"
+  },
+  "w421122811": {
+    "name": "Ward Office - Ward no 17",
+    "use": "government"
+  },
+  "w421123373": {
+    "name": "Narayan Furniture"
+  },
+  "w421130267": {
+    "name": "Truth and Reconiliation Commission",
+    "use": "public_office"
+  },
+  "w421130302": {
+    "name": "Bahini Educare Foundation"
+  },
+  "w421273065": {
+    "name": "Hotel The Lake",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w421273068": {
+    "name": "Ming Tang Garden Cottage",
+    "use": "hotel"
+  },
+  "w421273089": {
+    "name": "Baba Lodge",
+    "use": "hotel"
+  },
+  "w421275120": {
+    "height": 10.8
+  },
+  "w421275174": {
+    "name": "Ram Medical Hall",
+    "use": "pharmacy"
+  },
+  "w421275241": {
+    "name": "Majheri Restaurant and Party Palace",
+    "use": "restaurant"
+  },
+  "w421275260": {
+    "name": "Shiva Shakti Campus",
+    "use": "college"
+  },
+  "w421281543": {
+    "name": "Jasmine Montessori",
+    "use": "kindergarten"
+  },
+  "w421281544": {
+    "name": "Dikshika Kiraana and Fresh House"
+  },
+  "w421281591": {
+    "name": "Sirses Stores"
+  },
+  "w421281644": {
+    "name": "Aayush Stores"
+  },
+  "w421286959": {
+    "name": "Aranyajyoti Pustakalaya",
+    "use": "library"
+  },
+  "w421287025": {
+    "name": "Womens Skill Development Organization."
+  },
+  "w421290265": {
+    "name": "New Hotel Castle",
+    "use": "hotel"
+  },
+  "w421290270": {
+    "name": "German Bakery"
+  },
+  "w421290320": {
+    "name": "Hotel Rise Inn",
+    "use": "hotel"
+  },
+  "w421290382": {
+    "name": "Geo Guest House",
+    "use": "guest_house"
+  },
+  "w421301245": {
+    "name": "Onair Communication"
+  },
+  "w421301302": {
+    "name": "Lumbini Bikash Bank Limited",
+    "use": "bank",
+    "website": "www.lumbinibikashbank.com"
+  },
+  "w421301390": {
+    "name": "Suryadaya Hardware"
+  },
+  "w421303557": {
+    "name": "Pravin Khanal",
+    "use": "commercial"
+  },
+  "w421303819": {
+    "height": 4,
+    "use": "residential"
+  },
+  "w421304708": {
+    "name": "Gurung Chhaya Beauty Parlour"
+  },
+  "w421304710": {
+    "name": "Ripisha Guest House",
+    "use": "guest_house"
+  },
+  "w421305036": {
+    "name": "Nischal and Nitya Rice Mill"
+  },
+  "w421305638": {
+    "name": "Gandaki Medical College Hostel C",
+    "use": "hostel"
+  },
+  "w421305639": {
+    "name": "Lumbini Resort",
+    "use": "restaurant"
+  },
+  "w421305640": {
+    "name": "Nepal Mountaineering Association- Annapurna Chapter",
+    "use": "association"
+  },
+  "w421305649": {
+    "name": "Bibhuti Health Care",
+    "use": "clinic"
+  },
+  "w421305652": {
+    "name": "Good Neighbours International",
+    "use": "ingo"
+  },
+  "w421305653": {
+    "name": "Ganesh Laxmi Charitable Trust",
+    "year": "2060",
+    "use": "social_facility"
+  },
+  "w421305655": {
+    "name": "Hotel Dragon",
+    "year": "1969",
+    "use": "hotel"
+  },
+  "w421305662": {
+    "name": "Poon Jhir House",
+    "use": "restaurant"
+  },
+  "w421305664": {
+    "name": "Cafe Hyale",
+    "use": "cafe"
+  },
+  "w421305666": {
+    "name": "YHH IT Solutions",
+    "use": "it",
+    "website": "https://yhhits.com/"
+  },
+  "w421305677": {
+    "name": "Hotel Gorkha Haven"
+  },
+  "w421305687": {
+    "name": "Namaste Community Foundation (Onni Balghriha)",
+    "year": "2060",
+    "use": "ngo"
+  },
+  "w421305700": {
+    "name": "Yours Shopping Center"
+  },
+  "w421305707": {
+    "name": "Thakali Bhansa Ghar",
+    "use": "fast_food"
+  },
+  "w421305708": {
+    "name": "Hotel Nascent and Restaurant"
+  },
+  "w421315157": {
+    "name": "Team Organizing Local Institution",
+    "year": "2050",
+    "use": "ngo"
+  },
+  "w421316034": {
+    "name": "Manakamana Restaurant & khaja Ghar",
+    "use": "restaurant"
+  },
+  "w421316044": {
+    "name": "Masala Pisne Thau"
+  },
+  "w421316099": {
+    "name": "Bibek Tailors & Cosmetic"
+  },
+  "w421316122": {
+    "name": "Syangja Hardware"
+  },
+  "w421440069": {
+    "name": "Trends Nepal"
+  },
+  "w421440079": {
+    "name": "Hotel Yeti",
+    "use": "hotel",
+    "website": "www.hotelyeti.com.np"
+  },
+  "w421450695": {
+    "name": "Hotel Marcopolo",
+    "use": "hotel"
+  },
+  "w421489660": {
+    "name": "Safal Saving & Credit Cooperative",
+    "year": "2064",
+    "use": "bank"
+  },
+  "w421498329": {
+    "name": "sdd"
+  },
+  "w421500417": {
+    "name": "Pokhara Linchon College",
+    "use": "college"
+  },
+  "w421500440": {
+    "name": "Milijuli Kirana Store"
+  },
+  "w421500474": {
+    "name": "Gautam Metal Udhyog",
+    "height": 10.8
+  },
+  "w421504155": {
+    "name": "Mama Bhanja Khaja House and Meat Shop"
+  },
+  "w421504163": {
+    "name": "Bridge of Hope",
+    "year": "2070",
+    "use": "social_facility"
+  },
+  "w421584403": {
+    "name": "Laxmi Plaza"
+  },
+  "w421584408": {
+    "use": "house"
+  },
+  "w421584420": {
+    "name": "Pasu Sewa Bibhag",
+    "use": "government"
+  },
+  "w421585132": {
+    "name": "Nepal Red Cross Society, Pokhara Income Generation Building",
+    "use": "ngo"
+  },
+  "w421585162": {
+    "name": "ABC shopping center"
+  },
+  "w421589324": {
+    "name": "Bichita Gurung Metal Udhyog"
+  },
+  "w421590116": {
+    "name": "Baral Feed Industries",
+    "use": "industrial"
+  },
+  "w421590127": {
+    "name": "Machhapuchre Pasu tatha Krisi Farm"
+  },
+  "w421596999": {
+    "name": "Sunrise Optical House",
+    "use": "clinic"
+  },
+  "w421604332": {
+    "name": "Arjun Cold Stores"
+  },
+  "w421604631": {
+    "name": "Ramechedevi Metal & Engineering"
+  },
+  "w421736938": {
+    "name": "Hotel Utsab Himalaya",
+    "use": "guest_house"
+  },
+  "w421736942": {
+    "name": "hotel beizing",
+    "use": "hotel"
+  },
+  "w421736946": {
+    "name": "Hotel Stay Well",
+    "website": "www.hotelstaywell.com"
+  },
+  "w421737508": {
+    "name": "Hotel Swiss Home",
+    "use": "hotel"
+  },
+  "w421745987": {
+    "name": "Hotel Mantra Inn",
+    "use": "hotel"
+  },
+  "w421750478": {
+    "name": "Canteen"
+  },
+  "w421759946": {
+    "name": "Boudha Sikshya Aadhyan Kendra",
+    "use": "school"
+  },
+  "w421777532": {
+    "name": "Oppressed Society Awareness Committe",
+    "use": "ngo"
+  },
+  "w421790479": {
+    "name": "Bhaisi Palan",
+    "use": "farm"
+  },
+  "w421834836": {
+    "name": "Rameshwar Samudayik Bhawan",
+    "use": "community_centre"
+  },
+  "w421945900": {
+    "name": "Tallo Simal Bote Aama Samuha",
+    "height": 4
+  },
+  "w421945901": {
+    "name": "Tallo Simal Bote Tole Bikas Sanstha",
+    "use": "government"
+  },
+  "w421945902": {
+    "name": "Galeshwor Youth Club",
+    "use": "community_centre"
+  },
+  "w422030766": {
+    "name": "Nagmadi Murti Pasal"
+  },
+  "w422030809": {
+    "name": "Hotel Aashika",
+    "use": "hotel"
+  },
+  "w422030814": {
+    "name": "YHH IT Solutions",
+    "use": "business"
+  },
+  "w422030828": {
+    "name": "Timur Kitchen",
+    "use": "restaurant"
+  },
+  "w422030834": {
+    "name": "Yes Helping Hand Exhibition Center",
+    "use": "business"
+  },
+  "w422030845": {
+    "name": "Ronit Wine House"
+  },
+  "w422030849": {
+    "name": "Balance Meat Suppliers"
+  },
+  "w422030897": {
+    "name": "Heralo Foundation",
+    "year": "2055",
+    "use": "social_facility"
+  },
+  "w422030912": {
+    "name": "Hotel Pokhara and Kasturi Pokhara Pvt.Ltd",
+    "use": "restaurant"
+  },
+  "w422030953": {
+    "name": "Pushpa Naan House And Tandoori Food Cafe",
+    "use": "restaurant"
+  },
+  "w422030968": {
+    "name": "Himali Tandoori Kitchen",
+    "use": "restaurant"
+  },
+  "w422034324": {
+    "name": "Phulbari Club"
+  },
+  "w422034327": {
+    "name": "Myagdi Pun Hotel And Restaurant",
+    "use": "restaurant"
+  },
+  "w422034674": {
+    "name": "Hotel Stay Pokhara",
+    "use": "hotel"
+  },
+  "w422034695": {
+    "name": "Paschimanchal Dental",
+    "use": "dentist"
+  },
+  "w422034706": {
+    "name": "NESDO Nepal",
+    "year": "2051",
+    "use": "ngo",
+    "website": "nesdonepal.org.np"
+  },
+  "w422034707": {
+    "name": "Few Guest House and Restaurant",
+    "use": "restaurant"
+  },
+  "w422034710": {
+    "name": "Florida Guest House",
+    "use": "guest_house"
+  },
+  "w422034711": {
+    "name": "Sports Hotel Pokhara",
+    "use": "hotel"
+  },
+  "w422034719": {
+    "name": "Sibanj Stores"
+  },
+  "w422035735": {
+    "name": "Hotel Rita Inn",
+    "use": "hotel"
+  },
+  "w422036371": {
+    "name": "Child Development Pre-primary Health Care Centre",
+    "use": "kindergarten"
+  },
+  "w422037607": {
+    "name": "Trekking Lodge",
+    "use": "hotel"
+  },
+  "w422038207": {
+    "name": "Crony Cottage Lodge",
+    "use": "hotel"
+  },
+  "w422038209": {
+    "name": "Poultry Farm"
+  },
+  "w422038679": {
+    "name": "Safalta Youth Club",
+    "use": "association"
+  },
+  "w422039603": {
+    "name": "Good Neighbours Service Organization",
+    "year": "2056",
+    "use": "social_facility"
+  },
+  "w422040089": {
+    "name": "Ward Office - Ward No. 2",
+    "use": "government"
+  },
+  "w422040090": {
+    "name": "Bindabasini Child Care",
+    "use": "kindergarten"
+  },
+  "w422040803": {
+    "name": "bindwasani party place"
+  },
+  "w422041238": {
+    "name": "Parajuli Niwas",
+    "use": "house"
+  },
+  "w422041239": {
+    "height": 10
+  },
+  "w422041283": {
+    "name": "Parajuli Niwas",
+    "use": "house"
+  },
+  "w422041911": {
+    "name": "Tamu Samaj"
+  },
+  "w422045259": {
+    "name": "Sonima Khaja Ghar and Resturent",
+    "use": "restaurant"
+  },
+  "w422047967": {
+    "name": "Samudaik Ban Upabhokta Mahasangh Nepal"
+  },
+  "w422047998": {
+    "name": "Nepal Association Welfare of the Blind",
+    "year": "2053",
+    "use": "social_facility",
+    "website": "www.nawbnepal.com.np"
+  },
+  "w422048011": {
+    "name": "Aananta Samudayek Bhawan"
+  },
+  "w422130085": {
+    "name": "Aasha Foundation",
+    "use": "shelter",
+    "website": "www.asha.org.np"
+  },
+  "w422134052": {
+    "name": "Buddha Tamang Aama Samuha"
+  },
+  "w422138379": {
+    "name": "Yogada Satsang Meditation Centre"
+  },
+  "w422140564": {
+    "name": "Perfect Birauta Gym"
+  },
+  "w422147582": {
+    "name": "Vim Kumarari Gurung",
+    "height": 4
+  },
+  "w422147583": {
+    "name": "Tutunga Bahu udesiye samaj ghar",
+    "height": 4,
+    "year": "2057"
+  },
+  "w422147585": {
+    "name": "Pramila Khatri Niwas",
+    "height": 7.4
+  },
+  "w422158390": {
+    "name": "Sana Kishan Sahakari Sanstha Ltd"
+  },
+  "w422158747": {
+    "name": "Subedi Samaj Ghar"
+  },
+  "w422158754": {
+    "name": "Gurung Samaj Ghar"
+  },
+  "w422163090": {
+    "name": "Forest Khaja Ghar",
+    "use": "fast_food"
+  },
+  "w422163910": {
+    "name": "Phulbari Resort l"
+  },
+  "w422165771": {
+    "name": "Chautari Boutique Hotel",
+    "height": 21,
+    "year": "2021-01-01",
+    "use": "hotel",
+    "website": "https://www.hotelchautari.com.np/"
+  },
+  "w422175326": {
+    "name": "Hotel Paramount",
+    "use": "restaurant"
+  },
+  "w422175352": {
+    "name": "Fishtail Canteen",
+    "use": "cafe"
+  },
+  "w422175363": {
+    "name": "नन्दी महाराज",
+    "use": "place_of_worship"
+  },
+  "w422175381": {
+    "name": "१०८ ज्योर्तिलिङ्ग",
+    "use": "place_of_worship"
+  },
+  "w422178438": {
+    "height": 7.4
+  },
+  "w422183184": {
+    "name": "Jay Durga Provision Store",
+    "use": "service"
+  },
+  "w422183621": {
+    "name": "The Child Specialist's Clinic",
+    "height": 7.4,
+    "use": "clinic"
+  },
+  "w422183646": {
+    "name": "Dhakal shopping center"
+  },
+  "w422183714": {
+    "name": "Pradhanmantri krishi adhunikarand pariyojan",
+    "use": "public_office"
+  },
+  "w422183731": {
+    "name": "INSEC",
+    "year": "2045",
+    "use": "social_facility",
+    "website": "https://www.inseconline.org/"
+  },
+  "w422346259": {
+    "height": 7.4
+  },
+  "w422346260": {
+    "name": "cow's farm",
+    "height": 4
+  },
+  "w422346289": {
+    "name": "Peace Loving Children Home Nepal",
+    "height": 7.4
+  },
+  "w422346294": {
+    "height": 4
+  },
+  "w422394374": {
+    "name": "Syangja Books and Stationery"
+  },
+  "w422403656": {
+    "name": "Great Wave Computer Institute"
+  },
+  "w422403664": {
+    "name": "K.C. Complex"
+  },
+  "w422405112": {
+    "name": "Free Student Union"
+  },
+  "w422409195": {
+    "name": "Dairy",
+    "height": 4
+  },
+  "w422552727": {
+    "name": "AIDS Biruddha Ekkata Nepal",
+    "use": "social_facility"
+  },
+  "w422556771": {
+    "name": "Mohit Khaja Ghar",
+    "use": "restaurant"
+  },
+  "w422558293": {
+    "name": "Seminar Hall"
+  },
+  "w422559993": {
+    "name": "Science Hostel"
+  },
+  "w422570846": {
+    "height": 7.4
+  },
+  "w422570849": {
+    "height": 10.8
+  },
+  "w422570853": {
+    "name": "3 Angels Child Home",
+    "use": "social_facility"
+  },
+  "w422570854": {
+    "height": 7.4
+  },
+  "w422570892": {
+    "height": 10.8,
+    "year": "2073"
+  },
+  "w422570899": {
+    "height": 4
+  },
+  "w422570904": {
+    "height": 4
+  },
+  "w422570910": {
+    "name": "Radha Fancy Store"
+  },
+  "w422570917": {
+    "name": "Chamena Griha(Khaja Ghar)"
+  },
+  "w422570927": {
+    "height": 7.4
+  },
+  "w422570940": {
+    "name": "Prem Kirana Stores",
+    "height": 4
+  },
+  "w422570948": {
+    "height": 7.4
+  },
+  "w422570950": {
+    "name": "Sideshwor Shiva Panchanga Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w422570952": {
+    "height": 4
+  },
+  "w422570969": {
+    "height": 7.4
+  },
+  "w422573125": {
+    "name": "Gokhi Buda Magar",
+    "height": 4
+  },
+  "w422573134": {
+    "name": "Creative Children Development Programme",
+    "year": "2069",
+    "use": "shelter"
+  },
+  "w422573144": {
+    "height": 4
+  },
+  "w422573146": {
+    "height": 4
+  },
+  "w422573150": {
+    "name": "Dipa Hotel",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w422573152": {
+    "height": 4
+  },
+  "w422573153": {
+    "height": 4
+  },
+  "w422573156": {
+    "height": 4
+  },
+  "w422573165": {
+    "height": 4
+  },
+  "w422575171": {
+    "name": "Tourist House"
+  },
+  "w422575176": {
+    "name": "Durga Niwas",
+    "height": 7.4
+  },
+  "w422575182": {
+    "height": 4
+  },
+  "w422575191": {
+    "name": "Sandhya kirana pasal",
+    "height": 4
+  },
+  "w422575198": {
+    "name": "Raj Kirana Pasal"
+  },
+  "w422575203": {
+    "height": 4
+  },
+  "w422575204": {
+    "height": 7.4
+  },
+  "w422575206": {
+    "name": "maina house",
+    "height": 4
+  },
+  "w422575208": {
+    "name": "Poultry Farm"
+  },
+  "w422575211": {
+    "height": 4
+  },
+  "w422575215": {
+    "height": 10.8
+  },
+  "w422575219": {
+    "name": "Thapa Niwas",
+    "height": 7.4
+  },
+  "w422575222": {
+    "height": 4
+  },
+  "w422575224": {
+    "height": 4
+  },
+  "w422575226": {
+    "name": "Poultry Farm"
+  },
+  "w422575228": {
+    "height": 4
+  },
+  "w422575229": {
+    "height": 4
+  },
+  "w422575237": {
+    "name": "Lawer Residence House",
+    "height": 4
+  },
+  "w422575666": {
+    "name": "Samaj Kalyan Samiti Kaski",
+    "use": "community_centre"
+  },
+  "w422575669": {
+    "name": "Jaleshwor Mahadev Mandir",
+    "use": "place_of_worship"
+  },
+  "w422578200": {
+    "name": "Pokhara Dharahara",
+    "use": "viewpoint"
+  },
+  "w422582378": {
+    "name": "Shri Jaleshwor Aama Samuha",
+    "use": "community_centre"
+  },
+  "w422590187": {
+    "name": "Sky High Restaurent",
+    "use": "restaurant"
+  },
+  "w422590206": {
+    "name": "Tourist Road Bistro",
+    "use": "restaurant"
+  },
+  "w422594163": {
+    "name": "Sovita Metal and Engineering"
+  },
+  "w422594166": {
+    "height": 10.8
+  },
+  "w422594170": {
+    "name": "Nepal Magar Sangh",
+    "use": "association"
+  },
+  "w422597781": {
+    "name": "Nabodaya Yuwa Club"
+  },
+  "w422597795": {
+    "name": "Deurali Organic Agriculture Cooperative",
+    "use": "bank"
+  },
+  "w422611220": {
+    "name": "Apartment and Rooms To Let",
+    "use": "house"
+  },
+  "w422611232": {
+    "name": "NG Rest House",
+    "use": "guest_house"
+  },
+  "w422618105": {
+    "height": 9,
+    "use": "residential"
+  },
+  "w422632890": {
+    "name": "Shri Ponchoko Tamu Pariwar Pokhara",
+    "use": "community_centre"
+  },
+  "w422635423": {
+    "name": "Tashiling Tibetan Photo Gallery"
+  },
+  "w422635570": {
+    "name": "Primary Health Care Clinic",
+    "use": "clinic"
+  },
+  "w422635580": {
+    "name": "Tashling Handicraft Centre & Carpet Showroom Tibetan Refugee Camp"
+  },
+  "w422635600": {
+    "name": "Tashling Community Hall",
+    "use": "community_centre"
+  },
+  "w422635610": {
+    "name": "Tashling Guest House",
+    "use": "guest_house"
+  },
+  "w422638103": {
+    "name": "Tashling Grocery Store"
+  },
+  "w422641727": {
+    "name": "Bhim Furniture Udhyog",
+    "use": "industrial"
+  },
+  "w422641737": {
+    "name": "Tallo Simal Bote Aama Samuha and Galeswor yuba Club"
+  },
+  "w422641752": {
+    "name": "Yati Block Udhyog",
+    "use": "industrial"
+  },
+  "w422744174": {
+    "name": "Pig Farm"
+  },
+  "w422787931": {
+    "name": "Temporary Police Station, Hospital Chowk",
+    "use": "police"
+  },
+  "w422789242": {
+    "name": "Bhajuratna sales and engineering ltd."
+  },
+  "w422789244": {
+    "name": "Naba Jhoti Kirana Store",
+    "height": 10.8
+  },
+  "w422791790": {
+    "name": "Bindabasini Hardware"
+  },
+  "w422791791": {
+    "name": "National Motor"
+  },
+  "w422799627": {
+    "name": "Hotel Residence",
+    "height": 14.2
+  },
+  "w422942003": {
+    "name": "Saru Krishi Farm"
+  },
+  "w422944684": {
+    "name": "Aatighar Gurung Samaj Ghar",
+    "height": 7.4
+  },
+  "w422944731": {
+    "name": "Nepal Communist Party Office",
+    "use": "political_party"
+  },
+  "w422945317": {
+    "name": "Shree kahun deurali bachat tatha rin sahakari sanstha limited",
+    "height": 7.4,
+    "year": "2063"
+  },
+  "w422946269": {
+    "name": "Acharya Poultry"
+  },
+  "w422946273": {
+    "name": "NMB Microfinance Limited",
+    "use": "bank"
+  },
+  "w423056325": {
+    "name": "Laxmi kiraana Pasal"
+  },
+  "w423056411": {
+    "name": "SK Kiraana"
+  },
+  "w423056490": {
+    "name": "Divine Metal Engineering"
+  },
+  "w423056499": {
+    "name": "Om Sivashakti Metal Udhyog"
+  },
+  "w423107511": {
+    "name": "Public Choice Guest House and Restaurant",
+    "use": "restaurant"
+  },
+  "w423382816": {
+    "name": "Yesmi",
+    "use": "guest_house"
+  },
+  "w423382821": {
+    "name": "Bijaya Church",
+    "use": "place_of_worship"
+  },
+  "w423531153": {
+    "name": "Happy Belly",
+    "use": "pub"
+  },
+  "w423596679": {
+    "name": "Kalabhang Samaj Ghar"
+  },
+  "w423605423": {
+    "name": "Marki Bagar Thanti"
+  },
+  "w424703141": {
+    "name": "Metro Playgroup Section",
+    "height": 4,
+    "use": "kindergarten"
+  },
+  "w424867543": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w424904491": {
+    "name": "Lalachan Fish House and Fresh House"
+  },
+  "w424940237": {
+    "name": "Deep Motors Private Limited",
+    "height": 10.8
+  },
+  "w425056336": {
+    "name": "Pawan Cold Store"
+  },
+  "w425061327": {
+    "name": "Emmanuel Montessori",
+    "use": "kindergarten"
+  },
+  "w425061429": {
+    "name": "Emmanual Boarding School"
+  },
+  "w425262724": {
+    "name": "Srijana Children Home",
+    "year": "2064",
+    "use": "social_facility"
+  },
+  "w425262848": {
+    "name": "Brothers Gaming Zone"
+  },
+  "w425289576": {
+    "name": "Pokhara Nagar Stariya Bal Samrakhshan Samiti",
+    "use": "shelter"
+  },
+  "w425294959": {
+    "name": "National Human Right Commision"
+  },
+  "w425294994": {
+    "name": "District Youth Committe Office",
+    "use": "public_office"
+  },
+  "w425296477": {
+    "name": "COCAP",
+    "use": "social_facility",
+    "website": "https://www.cocap.org.np/"
+  },
+  "w425296498": {
+    "use": "house"
+  },
+  "w425296520": {
+    "name": "Right 4 Children"
+  },
+  "w425299972": {
+    "name": "bravo"
+  },
+  "w425306428": {
+    "name": "Anjuli English Boarding School Administrative Building",
+    "use": "educational_institution"
+  },
+  "w425468067": {
+    "name": "Nepal Leprosy Relief Association(Pokhara Branch)"
+  },
+  "w425934401": {
+    "name": "Ganesh and suraj Furniture",
+    "height": 10.8
+  },
+  "w426062265": {
+    "name": "Ward Office - Ward No. 1",
+    "use": "government"
+  },
+  "w426077698": {
+    "name": "Pragma Montessori Home",
+    "use": "kindergarten"
+  },
+  "w426291895": {
+    "name": "open house"
+  },
+  "w426526797": {
+    "name": "Vinduvasini Sanskrit Vidyapeeth (Campus)",
+    "year": "2050 BS",
+    "use": "school"
+  },
+  "w426549361": {
+    "name": "Indreni Guest House",
+    "use": "hotel"
+  },
+  "w426740668": {
+    "name": "Hotel Bedrock",
+    "website": "https://www.hotelbedrock.com/"
+  },
+  "w426740918": {
+    "name": "KAMAL HARDWARE"
+  },
+  "w426742785": {
+    "name": "zhn da shi restaurant"
+  },
+  "w426754747": {
+    "name": "Om Development Bank",
+    "use": "bank"
+  },
+  "w426952672": {
+    "name": "Kush Suppliers",
+    "height": 10.8
+  },
+  "w427146021": {
+    "name": "Parkland Hospital",
+    "height": 10.8,
+    "use": "hospital"
+  },
+  "w427560018": {
+    "use": "house"
+  },
+  "w427940420": {
+    "name": "Annapurna Foods and Beverage ltd.(soaltee)mineral water",
+    "use": "industrial"
+  },
+  "w427940421": {
+    "name": "Arunodaya metal industries"
+  },
+  "w427940422": {
+    "name": "Asal Dairy Pvt.Ltd"
+  },
+  "w427940423": {
+    "name": "Bidheyswori Home Centre and Furniture Pvt.Ltd"
+  },
+  "w427940439": {
+    "name": "Shree krishna dairy udhyog"
+  },
+  "w428164017": {
+    "name": "Laxmi Group Guest house",
+    "use": "house"
+  },
+  "w428407899": {
+    "name": "Singha khani Udhyog Pvt.ltd",
+    "use": "industrial"
+  },
+  "w428407903": {
+    "name": "Pokhara Taste and Flavour Inndustries",
+    "use": "industrial"
+  },
+  "w428407908": {
+    "name": "Singha khani Udhyog Pvt.ltd"
+  },
+  "w428407909": {
+    "name": "Audhogik Majdur Tatha Rin Sahakari",
+    "use": "bank"
+  },
+  "w428457174": {
+    "use": "house"
+  },
+  "w428854166": {
+    "name": "Amarshing Sports Center"
+  },
+  "w429416037": {
+    "name": "JK krishi farm = 350"
+  },
+  "w429416040": {
+    "name": "Gurung Tailor",
+    "height": 4
+  },
+  "w429416042": {
+    "height": 4
+  },
+  "w429417591": {
+    "height": 4
+  },
+  "w429417593": {
+    "height": 10.8
+  },
+  "w429418591": {
+    "height": 4
+  },
+  "w429418595": {
+    "name": "The Kirat Welfare Society",
+    "height": 7.4
+  },
+  "w429418598": {
+    "name": "Radha Kirana Pasal",
+    "height": 4
+  },
+  "w429418600": {
+    "name": "Ganga Beauty Parlour",
+    "height": 4
+  },
+  "w429586619": {
+    "name": "Pokhara Athiti Griha"
+  },
+  "w429592435": {
+    "name": "MIdtown Galleria"
+  },
+  "w429595784": {
+    "name": "Regional Administrative Office",
+    "use": "government"
+  },
+  "w429595785": {
+    "name": "District Technical Assistance Office",
+    "use": "government"
+  },
+  "w429605552": {
+    "height": 4
+  },
+  "w429605553": {
+    "height": 4
+  },
+  "w429605560": {
+    "height": 4
+  },
+  "w429608583": {
+    "name": "Tulasi Thapa",
+    "height": 4
+  },
+  "w429793445": {
+    "height": 4
+  },
+  "w429793642": {
+    "height": 4
+  },
+  "w429793951": {
+    "height": 3.5
+  },
+  "w429794470": {
+    "name": "Tulasi Thapa",
+    "height": 4
+  },
+  "w430145372": {
+    "height": 4
+  },
+  "w430151008": {
+    "name": "cow's Farm"
+  },
+  "w430153069": {
+    "name": "Sanij Kiraana pasal",
+    "height": 4
+  },
+  "w430153072": {
+    "name": "Karki Niwas",
+    "height": 4
+  },
+  "w430153073": {
+    "name": "gurung shop",
+    "height": 4
+  },
+  "w430155954": {
+    "name": "Medical",
+    "height": 10.8,
+    "use": "clinic"
+  },
+  "w430331892": {
+    "name": "Thakali Lodge & Restaurant",
+    "use": "guest_house"
+  },
+  "w430337110": {
+    "name": "Samikshya kastha Udhyog"
+  },
+  "w430493415": {
+    "name": "Cafeteria"
+  },
+  "w432323765": {
+    "name": "Naulo Ghumti",
+    "height": 7.4,
+    "use": "ngo"
+  },
+  "w432327278": {
+    "name": "Bramhakumari Rajyog Pathshaala",
+    "use": "educational_institution"
+  },
+  "w432522080": {
+    "name": "Shree Bisheswor Shiva Panchanga Mandir",
+    "use": "place_of_worship"
+  },
+  "w433210717": {
+    "name": "Kripa Motorcycle Workshop & Recondition"
+  },
+  "w433223126": {
+    "name": "Fewa Driving Institute",
+    "use": "driving_school"
+  },
+  "w433775761": {
+    "name": "Shrestha Khaja Ghar",
+    "height": 4,
+    "use": "house"
+  },
+  "w436337993": {
+    "name": "Vim Kumarari Gurung",
+    "height": 10.8
+  },
+  "w436337994": {
+    "height": 10.8
+  },
+  "w436340468": {
+    "name": "BhediFarm Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w436668967": {
+    "height": 4
+  },
+  "w436852089": {
+    "height": 4
+  },
+  "w436852090": {
+    "height": 4
+  },
+  "w436852093": {
+    "name": "Durga Niwas",
+    "height": 7.4
+  },
+  "w436852097": {
+    "name": "Kantikala Books And Stationery",
+    "height": 10.8
+  },
+  "w436852100": {
+    "height": 4
+  },
+  "w437284677": {
+    "name": "Ward Office - Ward No. 22",
+    "use": "government"
+  },
+  "w437331666": {
+    "name": "Chir Laxmi Wood Carving",
+    "use": "industrial"
+  },
+  "w437410594": {
+    "name": "Nepal Redcross Society, Kahun Chapter"
+  },
+  "w438381716": {
+    "name": "Bindhawashni Stores",
+    "height": 14.2
+  },
+  "w438381717": {
+    "name": "TNS Mobile Repairing"
+  },
+  "w438381759": {
+    "name": "City Centre"
+  },
+  "w438381760": {
+    "name": "Ratna Emporium"
+  },
+  "w438489895": {
+    "name": "Tent House",
+    "height": 7.4
+  },
+  "w438939806": {
+    "name": "Fire and Fishing Hotel",
+    "use": "hotel"
+  },
+  "w438939818": {
+    "name": "Harpan Fewa Matsya Sahakari",
+    "use": "bank"
+  },
+  "w438939828": {
+    "name": "Sweet Spot Restaurant",
+    "use": "restaurant"
+  },
+  "w443584035": {
+    "name": "Malepatan Montessori",
+    "use": "kindergarten"
+  },
+  "w444889446": {
+    "name": "Kopila Nepal",
+    "year": "2057",
+    "use": "social_facility"
+  },
+  "w445003228": {
+    "name": "Little Buddha Guest House",
+    "use": "hotel"
+  },
+  "w445006403": {
+    "name": "B & B Hotel",
+    "use": "hotel"
+  },
+  "w445006436": {
+    "name": "Nepal Guest House",
+    "use": "guest_house"
+  },
+  "w445858081": {
+    "name": "Girls Hostel",
+    "use": "apartments"
+  },
+  "w448278284": {
+    "name": "Sun Star Solar And Grill Workshop"
+  },
+  "w449188284": {
+    "name": "Aayusi Khaja Ghar",
+    "height": 4,
+    "use": "restaurant"
+  },
+  "w449488896": {
+    "name": "Fashion Nepal"
+  },
+  "w449488897": {
+    "name": "Kapada Pasal"
+  },
+  "w449497891": {
+    "name": "Nepal Red Cross Society, Sub Chapter 10/11",
+    "use": "ngo"
+  },
+  "w449678684": {
+    "name": "Mahila Bikash Ka Lagi Aama Samuha",
+    "use": "Social Club"
+  },
+  "w451699586": {
+    "name": "Ever Green Guest House",
+    "use": "hotel"
+  },
+  "w451699588": {
+    "name": "केदारेश्वोर महादेव",
+    "use": "place_of_worship"
+  },
+  "w451814091": {
+    "name": "Grace Church",
+    "year": "2059",
+    "use": "place_of_worship"
+  },
+  "w451814104": {
+    "name": "Nepal Telecom Tower"
+  },
+  "w451814631": {
+    "name": "Sathi Nepal",
+    "year": "2059",
+    "use": "social_facility",
+    "website": "www.sathinepal.org.np"
+  },
+  "w451814633": {
+    "name": "Sathi Nepal",
+    "use": "ngo",
+    "website": "www.sathinepal.org.np"
+  },
+  "w452046196": {
+    "name": "Prabhu Money Transfer",
+    "use": "money_transfer"
+  },
+  "w452385083": {
+    "name": "Samjhauta Aama Samuha"
+  },
+  "w453234637": {
+    "name": "Black and White Cafe",
+    "use": "commercial"
+  },
+  "w453963034": {
+    "name": "Chatamari",
+    "use": "restaurant"
+  },
+  "w454626106": {
+    "name": "7 Days Resturant And Tas Ghar",
+    "use": "restaurant"
+  },
+  "w456305538": {
+    "name": "Nilgiri English Boarding School"
+  },
+  "w456314975": {
+    "name": "Bhanubhakta Acadenic Building",
+    "use": "educational_institution"
+  },
+  "w456314984": {
+    "name": "Sukhawoti Buddha Monastery"
+  },
+  "w456530594": {
+    "name": "GPTA",
+    "use": "government",
+    "website": "https://gpta.gandaki.gov.np/"
+  },
+  "w456554010": {
+    "name": "Jaya Ambe Aluminium Industry",
+    "use": "industrial"
+  },
+  "w456554011": {
+    "name": "Little Buds Monteessori",
+    "use": "kindergarten"
+  },
+  "w456959450": {
+    "name": "Aamaghar Pathsala"
+  },
+  "w456959983": {
+    "height": 10.8
+  },
+  "w457876154": {
+    "name": "Rainbow Children Home",
+    "year": "2064",
+    "use": "shelter"
+  },
+  "w458426290": {
+    "name": "Debyani Tours and Travels"
+  },
+  "w458471243": {
+    "name": "Hotel Fire In the Mountain",
+    "website": "www.hotelfiremountain.com"
+  },
+  "w463217655": {
+    "name": "Nepal Bank Limited",
+    "use": "bank",
+    "website": "https://www.nepalbank.com.np/"
+  },
+  "w463217656": {
+    "name": "Paschimanchal Dental Home"
+  },
+  "w463217658": {
+    "name": "Prabhu Bank Limited",
+    "use": "bank"
+  },
+  "w463219079": {
+    "name": "Bihani Saving and credit Co-operative ltd."
+  },
+  "w463219087": {
+    "name": "Ujyol Saving and Credit Co-operative LTD."
+  },
+  "w469018114": {
+    "name": "Pig Farm"
+  },
+  "w469023301": {
+    "name": "Galeshwor Tole Bikas Sanstha",
+    "use": "administrative"
+  },
+  "w471442223": {
+    "name": "Tiny Hands Nepal",
+    "use": "social_facility"
+  },
+  "w471710628": {
+    "name": "The Love Company Children Home",
+    "use": "shelter",
+    "website": "www.teachnepalikids.org"
+  },
+  "w471715259": {
+    "name": "Community Based Rehailitation Service (CBRS)-Nepal",
+    "year": "2051",
+    "use": "social_facility"
+  },
+  "w478391636": {
+    "name": "Karki Niwas",
+    "height": 10.8
+  },
+  "w486299279": {
+    "name": "Harihar Boarding School"
+  },
+  "w486500345": {
+    "name": "Snow Hill Lodge",
+    "use": "hotel",
+    "website": "http://www.snowhilllodge.com.np"
+  },
+  "w486506621": {
+    "name": "Lavazza",
+    "use": "restaurant"
+  },
+  "w486533753": {
+    "name": "Dear Breakfast",
+    "height": 17.6
+  },
+  "w486538028": {
+    "name": "Silver Sky Hotel",
+    "use": "hotel"
+  },
+  "w486538115": {
+    "name": "med5 Restaurant",
+    "use": "restaurant"
+  },
+  "w486546137": {
+    "name": "Kumari Lodge",
+    "website": "https://kumarilodge.webs.com/"
+  },
+  "w486730525": {
+    "name": "oosterhouts eethuis",
+    "use": "cafe"
+  },
+  "w487615199": {
+    "name": "Rupakot Tours & Travel Private Limited",
+    "website": "www.rupakottravel.com"
+  },
+  "w490881156": {
+    "name": "Temple",
+    "use": "place_of_worship"
+  },
+  "w492260792": {
+    "name": "Bishauna Shulab Traders"
+  },
+  "w500576721": {
+    "name": "Parajuli Complex"
+  },
+  "w500637589": {
+    "name": "Ek Cow Shed"
+  },
+  "w500637595": {
+    "name": "Tutungaa Multiobjective Society"
+  },
+  "w502542244": {
+    "height": 10.8
+  },
+  "w514412244": {
+    "name": "B G Trading House"
+  },
+  "w514413138": {
+    "name": "Warda Government Office 12"
+  },
+  "w514470159": {
+    "name": "Shantitole Amma Samuha"
+  },
+  "w514670782": {
+    "name": "Baral Gai Farm",
+    "use": "farm"
+  },
+  "w515149023": {
+    "name": "Madhav Smiriti Vawan",
+    "use": "community_centre"
+  },
+  "w515160821": {
+    "name": "Euro Kids Pre-School",
+    "use": "kindergarten"
+  },
+  "w515416259": {
+    "name": "Yes Helping Hand | Handicraft - Cashmere and Pashmina Store"
+  },
+  "w517505637": {
+    "name": "Spiral Galaxy Academy",
+    "use": "kindergarten"
+  },
+  "w518970836": {
+    "name": "Holyland Montessori Pre-School",
+    "use": "kindergarten"
+  },
+  "w520811642": {
+    "name": "Nature Human Tours And Travels Private Limited"
+  },
+  "w520811645": {
+    "name": "Shreena Pharmacy",
+    "use": "pharmacy"
+  },
+  "w522014716": {
+    "name": "Rana Furniture Udhyog"
+  },
+  "w522014717": {
+    "name": "Gandaki Furnirure Udhyog"
+  },
+  "w522015890": {
+    "name": "Shree Sailundra Tole Shudar Samiti",
+    "use": "community_centre"
+  },
+  "w523533609": {
+    "name": "Three Angles Boring ko Suddha Khane Pani"
+  },
+  "w523533610": {
+    "name": "Thuli Majuwa Khanepani Upabhokta Samiti"
+  },
+  "w523573415": {
+    "name": "Rambazar Futsal and Play Center"
+  },
+  "w523579662": {
+    "name": "Shrestha Bhet Suppliers"
+  },
+  "w524337673": {
+    "name": "Lucky Guest House",
+    "use": "restaurant"
+  },
+  "w524548472": {
+    "name": "P.G. Food Station and Mo:Mo King",
+    "use": "restaurant"
+  },
+  "w524552629": {
+    "name": "Hotel Lake Tower",
+    "use": "hotel"
+  },
+  "w524552631": {
+    "name": "Maharaja Hotel",
+    "use": "hotel"
+  },
+  "w526150422": {
+    "name": "Paradise Pokhara Apartments N'Hotel",
+    "height": 17.6,
+    "use": "apartment",
+    "website": "http://www.apartments-pokhara.com"
+  },
+  "w528996330": {
+    "name": "Hotel Nirvana",
+    "use": "hotel"
+  },
+  "w532545752": {
+    "use": "house"
+  },
+  "w541308121": {
+    "name": "Poudel Rice Mill",
+    "use": "garage"
+  },
+  "w543028919": {
+    "name": "Pokhara Transformer Private Limited",
+    "use": "industrial"
+  },
+  "w543030106": {
+    "name": "National Cable and Alied Industry Pvt.ltd",
+    "use": "industrial"
+  },
+  "w543431906": {
+    "name": "Jyoti aluminium",
+    "use": "industrial"
+  },
+  "w543438574": {
+    "name": "P.R National Plast Private Limited",
+    "use": "industrial"
+  },
+  "w543816971": {
+    "name": "Ishoriya Marga Bhajan Mandal",
+    "use": "place_of_worship"
+  },
+  "w543826477": {
+    "name": "Fulbari traders"
+  },
+  "w543860200": {
+    "name": "dhansar"
+  },
+  "w544475497": {
+    "name": "Maurice Herzog Climbing Wall",
+    "use": "sports_centre",
+    "website": "https://internationalmountainmuseum.org/?page_id=77"
+  },
+  "w544680852": {
+    "name": "Tutisal Arena"
+  },
+  "w544683743": {
+    "name": "Chadani supermarket",
+    "use": "commercial"
+  },
+  "w545413357": {
+    "name": "Bodhi Suites and Spa",
+    "use": "hotel"
+  },
+  "w545413358": {
+    "name": "Nepalaya Eco Hostel",
+    "use": "hostel",
+    "website": "www.soundhealingnepal.com"
+  },
+  "w545413362": {
+    "name": "Hotel Prime",
+    "use": "hotel",
+    "website": "www.thehotelprime.com"
+  },
+  "w562935083": {
+    "name": "Hotel Darsan",
+    "use": "hotel"
+  },
+  "w564502933": {
+    "name": "Guard House",
+    "use": "house"
+  },
+  "w564502934": {
+    "name": "Generator Shed",
+    "use": "house"
+  },
+  "w566577185": {
+    "name": "Annapurna Rice Mill"
+  },
+  "w566592191": {
+    "name": "Milan Shanti Tole Bikas Sanstha"
+  },
+  "w566749805": {
+    "name": "Sajal Kirana Pasal & Rice Mill",
+    "use": "industrial"
+  },
+  "w566858350": {
+    "name": "Puspanjali Flowering Nursery"
+  },
+  "w566944560": {
+    "name": "Barahai Iron and Aluminium Industry PVT."
+  },
+  "w567070901": {
+    "name": "Pragati Tol Sudhar Samiti"
+  },
+  "w567070904": {
+    "name": "Sagar's Art"
+  },
+  "w567438884": {
+    "name": "Deep Sandhya Complex",
+    "use": "commercial"
+  },
+  "w567624280": {
+    "name": "Hotel Royal Image Pvt Ltd",
+    "website": "www.hotelroyalimage.com"
+  },
+  "w568836806": {
+    "name": "Rato Pahira Pratikshyala",
+    "year": "2057",
+    "use": "shelter"
+  },
+  "w570886577": {
+    "name": "Chief Minister's Office, Ministry of Finance, Ministry of Law Communication and Province Assemblyaw"
+  },
+  "w570886578": {
+    "name": "उद्योग, पर्यटन, वन तथा वातावरण मन्त्रालय",
+    "use": "government"
+  },
+  "w571282204": {
+    "name": "Gandaki Province Parliament House",
+    "use": "government"
+  },
+  "w583910738": {
+    "name": "Kashiwa",
+    "use": "restaurant"
+  },
+  "w584641950": {
+    "name": "Sapana Krishi Sewa Kendra"
+  },
+  "w585881945": {
+    "name": "RadhaKrishna Temple",
+    "height": 4,
+    "use": "place_of_worship"
+  },
+  "w586778595": {
+    "name": "Poultry Farm"
+  },
+  "w588272760": {
+    "name": "Kathmandu Food Products"
+  },
+  "w591829986": {
+    "name": "Manipal Teaching Hospital",
+    "use": "college"
+  },
+  "w593771888": {
+    "name": "Women´s hostel"
+  },
+  "w593771909": {
+    "name": "Teacher and resident staff"
+  },
+  "w593771916": {
+    "name": "Teacher and resident staff"
+  },
+  "w593771922": {
+    "name": "Teacher and resident staff"
+  },
+  "w593772041": {
+    "name": "Boys Hostel"
+  },
+  "w596603713": {
+    "name": "World Peace Pagoda",
+    "use": "pagoda"
+  },
+  "w615518442": {
+    "name": "Store"
+  },
+  "w615518443": {
+    "name": "Welding/Fabrication Workshop"
+  },
+  "w615518444": {
+    "name": "Sheet Metal Workshop"
+  },
+  "w615518445": {
+    "name": "Plumbing Workshop"
+  },
+  "w615518446": {
+    "name": "Department of Mechanical and Automobile Engineering",
+    "use": "college"
+  },
+  "w615518447": {
+    "name": "Fitting and Maintainance Workshop"
+  },
+  "w615769813": {
+    "name": "Department of Geomatics Engineering",
+    "use": "college"
+  },
+  "w620237954": {
+    "height": 17.6
+  },
+  "w626209226": {
+    "use": "house"
+  },
+  "w707546912": {
+    "name": "Kiwi Backpackers Hostel Pokhara",
+    "use": "hostel"
+  },
+  "w729770550": {
+    "name": "Himalayan Children's Care Home",
+    "height": 10.8,
+    "use": "dormitory"
+  },
+  "w730196875": {
+    "name": "Changing Room"
+  },
+  "w753828963": {
+    "name": "C Block",
+    "use": "college"
+  },
+  "w769597937": {
+    "name": "subedi kirana pasal"
+  },
+  "w769598770": {
+    "use": "house"
+  },
+  "w769599258": {
+    "name": "Shree Ram Hair Saloon",
+    "use": "commercial"
+  },
+  "w769609633": {
+    "name": "My Montessori",
+    "use": "educational_institution"
+  },
+  "w769609634": {
+    "name": "Jai Ambe Hardware",
+    "use": "garage"
+  },
+  "w770105819": {
+    "name": "Bhanubhakta Secondary Boarding School",
+    "height": 50,
+    "use": "school"
+  },
+  "w802906410": {
+    "name": "Himalayan Animal Rescue Trust (HART)",
+    "use": "veterinary"
+  },
+  "w803785586": {
+    "name": "Patrakar Mahasangh Building"
+  },
+  "w814114703": {
+    "height": 5,
+    "use": "house"
+  },
+  "w826167312": {
+    "name": "Destination Agraj Khaja Ghar",
+    "use": "restaurant"
+  },
+  "w829513054": {
+    "name": "Research and Innovation Centre (RIC)",
+    "height": 9.3
+  },
+  "w831056700": {
+    "name": "Panas montessori school"
+  },
+  "w833497160": {
+    "name": "Hotel Saisa",
+    "use": "hotel"
+  },
+  "w837303157": {
+    "name": "Military Hospital",
+    "use": "hospital"
+  },
+  "w837553508": {
+    "name": "Narendra Rice Mill",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w838558919": {
+    "name": "Prakriti Home",
+    "use": "house"
+  },
+  "w844672375": {
+    "name": "PST Traders",
+    "height": 4,
+    "use": "retail"
+  },
+  "w919167075": {
+    "name": "Pokhara Multipurpose Hall",
+    "use": "sports_hall"
+  },
+  "w922509018": {
+    "name": "Triple J",
+    "use": "restaurant"
+  },
+  "w940337776": {
+    "height": 7.4,
+    "use": "house"
+  },
+  "w940786171": {
+    "name": "shiva mandir",
+    "use": "place_of_worship"
+  },
+  "w965330946": {
+    "name": "Hotel Kings",
+    "height": 14.2,
+    "use": "hotel"
+  },
+  "w998115267": {
+    "name": "Narayani driving institude",
+    "use": "driving_school"
+  },
+  "w998115289": {
+    "name": "Sulav Departmental Store"
+  },
+  "w1002897697": {
+    "name": "Mahadev Inn Pokhara",
+    "height": 20,
+    "website": "https://www.mahadevhotels.com/"
+  },
+  "w1008024487": {
+    "name": "Prince Parbati Kirana Pasal"
+  },
+  "w1019700313": {
+    "name": "Department of Civil Engineering",
+    "use": "college"
+  },
+  "w1020590290": {
+    "name": "Department of Electronics and Computer Engineering",
+    "use": "college"
+  },
+  "w1021049317": {
+    "name": "Precision Farming Hi-tech setup"
+  },
+  "w1022790493": {
+    "name": "Car Wash Garage"
+  },
+  "w1023894041": {
+    "name": "WRC Library",
+    "use": "library"
+  },
+  "w1029008431": {
+    "name": "stationery",
+    "height": 4
+  },
+  "w1036498475": {
+    "name": "Lakshmi homestay",
+    "use": "guest_house"
+  },
+  "w1041729318": {
+    "name": "Yeti airlines city sales office"
+  },
+  "w1046758096": {
+    "name": "The North Face Inn's Homestay and Sharada Agro Farm",
+    "height": 9,
+    "use": "house"
+  },
+  "w1046758131": {
+    "name": "Sosa Beds & Restaurant",
+    "use": "guest_house"
+  },
+  "w1065790564": {
+    "name": "Bibek's House"
+  },
+  "w1067451510": {
+    "name": "Department of Electrical Engineering"
+  },
+  "w1073727559": {
+    "height": 4,
+    "use": "house"
+  },
+  "w1093481047": {
+    "name": "IOF Library",
+    "use": "library"
+  },
+  "w1093483781": {
+    "name": "IOF Administration Building",
+    "height": 7.4
+  },
+  "w1093484118": {
+    "name": "IOF Departmental Building and Meeting Hall",
+    "height": 7.4
+  },
+  "w1093484385": {
+    "name": "IOF Auditorium Hall",
+    "use": "conference_centre"
+  },
+  "w1093485003": {
+    "name": "iOF Soil lab",
+    "use": "research"
+  },
+  "w1093486109": {
+    "name": "Old danfe Hostel (IOF)",
+    "use": "hostel"
+  },
+  "w1093493382": {
+    "name": "New Danfe Hostel (IOF)",
+    "use": "hostel"
+  },
+  "w1101467535": {
+    "use": "house"
+  },
+  "w1104885974": {
+    "name": "Our Lady Of Pilar Church",
+    "use": "place_of_worship"
+  },
+  "w1122589919": {
+    "use": "house"
+  },
+  "w1140714734": {
+    "name": "Om Shanti Bhawan",
+    "height": 14.2
+  },
+  "w1165593087": {
+    "name": "Shree Rudreshwar Pashupatinath Mandir",
+    "use": "place_of_worship"
+  },
+  "w1165593091": {
+    "name": "Kalika Multiple Campus",
+    "use": "university"
+  },
+  "w1166078464": {
+    "name": "Lighthouse Cafe",
+    "height": 3,
+    "use": "commercial"
+  },
+  "w1166126229": {
+    "name": "Shiva Mandir",
+    "use": "place_of_worship"
+  },
+  "w1170446775": {
+    "name": "Ram Mandir",
+    "use": "place_of_worship"
+  },
+  "w1175518650": {
+    "use": "house"
+  },
+  "w1194295072": {
+    "name": "poultry farm",
+    "use": "farm_auxiliary"
+  },
+  "w1232643454": {
+    "name": "tauwaa"
+  },
+  "w1232643521": {
+    "height": 10
+  },
+  "w1237826953": {
+    "name": "Sarangkot View Tower"
+  },
+  "w1239679599": {
+    "name": "Karma Rekha Metal Workshop",
+    "use": "industrial"
+  },
+  "w1239680784": {
+    "name": "Nikhileshwor Temple",
+    "use": "place_of_worship"
+  },
+  "w1241391776": {
+    "name": "kalabang Ghaderi Samaj",
+    "use": "community_centre"
+  },
+  "w1283877310": {
+    "height": 7,
+    "use": "residential"
+  },
+  "w1287594191": {
+    "name": "Shanti space",
+    "use": "restaurant"
+  },
+  "w1287594193": {
+    "name": "Shanti space",
+    "use": "guest_house"
+  },
+  "w1298817368": {
+    "name": "Public Health Post",
+    "use": "clinic"
+  },
+  "w1313411441": {
+    "name": "Shiva Temple",
+    "use": "place_of_worship"
+  },
+  "w1313411444": {
+    "name": "Krishna Temple",
+    "use": "place_of_worship"
+  },
+  "w1313439214": {
+    "name": "Vindhyaswori Adarsha Boarding School",
+    "use": "school"
+  },
+  "w1313439215": {
+    "name": "Vindhyaswori Adarsha Boarding School",
+    "use": "school"
+  },
+  "w1350677277": {
+    "name": "Annapurna Garden Cafe and Lounge",
+    "use": "restaurant"
+  },
+  "w1363026656": {
+    "name": "सुर्य",
+    "use": "place_of_worship"
+  },
+  "w1363026657": {
+    "name": "हवन कुन्ड",
+    "use": "place_of_worship"
+  },
+  "w1366112383": {
+    "use": "house"
+  },
+  "w1369113488": {
+    "use": "house"
+  },
+  "w1381177448": {
+    "name": "Temple Himalaya Hotel",
+    "use": "hotel"
+  },
+  "w1383916464": {
+    "name": "Gusto Restro & Bar",
+    "use": "restaurant"
+  },
+  "w1442618283": {
+    "name": "Addministrative"
+  },
+  "w1467285903": {
+    "name": "Miteri Tole Community Centre"
+  },
+  "w1467796236": {
+    "name": "naag ko than",
+    "use": "place_of_worship"
+  },
+  "w1478830723": {
+    "name": "Ark Bazaar"
+  },
+  "w1489208263": {
+    "name": "Shree Shanta Secondary School",
+    "use": "school",
+    "website": "https://www.facebook.com/shantasecondaryschool/"
+  },
+  "w1491156785": {
+    "name": "Malla Rice Mill",
+    "use": "industrial"
+  },
+  "w1515455486": {
+    "name": "Ganesh Milan Aama Samuha",
+    "use": "public"
+  },
+  "w1526763624": {
+    "name": "Montana Inn",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1546966331": {
+    "name": "Public hut viewpoint",
+    "height": 3,
+    "use": "hut"
+  },
+  "r6109130": {
+    "name": "Nepal Bharat Maitri Vidyalaya",
+    "use": "school"
+  },
+  "r6343834": {
+    "name": "Rabindra Sports and Stationary"
+  },
+  "r18009450": {
+    "name": "Bindhyabasini Temple",
+    "use": "place_of_worship"
+  },
+  "w108189936": {
+    "name": "International Mountain Museum",
+    "use": "museum",
+    "wikidata": "Q28183979"
+  }
+}

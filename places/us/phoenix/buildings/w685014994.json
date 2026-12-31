@@ -1,0 +1,33 @@
+{
+ "id": "w685014994",
+ "name": "Joy on 4th",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/685014994"
+ ],
+ "notes": "A plain shape from the USGS laser scan AZ_MaricopaPinal_1_2020, which saw the tower with its floors at 74 m and still being built. It is drawn up to the 90 m that OpenStreetMap gives.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4559447,
+     -112.0693141
+    ],
+    [
+     33.455931,
+     -112.0688441
+    ],
+    [
+     33.4556269,
+     -112.0688569
+    ],
+    [
+     33.4556406,
+     -112.0693268
+    ]
+   ],
+   "top": 90
+  }
+ ]
+}

@@ -138,8 +138,11 @@ for (const [id, folder] of here) {
   for (const m of read("models")) { const p = credit(m.by, city, "buildings"), sections = m.faces.reduce((n, f) => n + f.length, 0); if (sections > (p.best?.sections ?? 0)) p.best = { id: m.building, name: m.name, sections }; }
   if (isLink(id)) continue;
   known.push({ id: place.id, name: place.name, center: place.center, wikidata: place.wikidata, walk: place.walk });
-  list.push({ id: place.id, name: place.name, population: place.population, region: place.region, country: place.country, names: place.names, kind: place.kind, picture: existsSync(join(folder, "preview-small.webp")), center: place.center, added: place.added, joined: came[place.id], blossoms: place.blossoms, buildings: place.counts?.drawn ?? null, edits: new Set(read("buildings").map((b) => b.id)).size + read("businesses").length, ...(existsSync(join(folder, "interiors")) && { insides: read("interiors").map((x) => x.id) }) });
+  list.push({ id: place.id, name: place.name, population: place.population, region: place.region, country: place.country, names: place.names, within: place.within ?? undefined, kind: place.kind, picture: existsSync(join(folder, "preview-small.webp")), center: place.center, added: place.added, joined: came[place.id], blossoms: place.blossoms, buildings: place.counts?.drawn ?? null, edits: new Set(read("buildings").map((b) => b.id)).size + read("businesses").length, ...(existsSync(join(folder, "interiors")) && { insides: read("interiors").map((x) => x.id) }) });
 }
+// A part of a city finds it by its Wikidata item, so a city that comes later adopts the parts that are here already.
+const cityOf = new Map(known.filter((p) => p.wikidata).map((p) => [p.wikidata, p.id])), listed = new Map(list.map((p) => [p.id, p]));
+for (const p of list) if (p.within) { const city = listed.get(cityOf.get(p.within.wikidata)); p.within = { city: city?.name ?? p.within.city, ...(city && city !== p && { id: city.id, names: Object.fromEntries(Object.entries(city.names ?? {}).map(([l, n]) => [l, n.name])) }) }; }
 const first = ["us/new-york", "us/chicago", "us/san-francisco", "us/washington", "us/scottsdale"], rank = (p) => { const i = first.indexOf(p.id); return i < 0 ? 99 : i; };
 if (!preview) {
   list.sort((a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name));

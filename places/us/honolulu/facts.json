@@ -1755,7 +1755,6 @@
 "w1353092598":{"name":"Nobu's Park Center","height":7.4,"use":"commercial"},
 "w1353092604":{"name":"7-Eleven"},
 "w1353223350":{"name":"Foodland Corporate Office","use":"office"},
-"w1353247755":{"name":"The Cole Academy","use":"school"},
 "w1353861104":{"name":"Seed","height":10.8,"use":"commercial"},
 "w1353861106":{"name":"Seed","height":7.4,"use":"commercial"},
 "w1353861109":{"name":"Honolulu Board of Realtors Building","use":"commercial"},
@@ -2027,5 +2026,7 @@
 "r21261489":{"name":"Kuilei Gardens","height":10.8,"use":"apartments"},
 "w38547440":{"name":"Diamond Head","wikidata":"Q944686"},
 "w501177795":{"name":"Century Center"},
-"w804829894":{"name":"The Pacific Club"}
+"w804829894":{"name":"The Pacific Club"},
+"w1353247756":{"name":"Tradewinds School","use":"school"},
+"w1353247757":{"name":"Tradewinds School","use":"school"}
 }

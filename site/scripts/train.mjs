@@ -208,10 +208,14 @@ export async function solved(cwd, tip, sha) {
   } finally { await rm(dir, { recursive: true, force: true }); }
 }
 
-/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. Where a cleared one conflicts and `solved` can join it, it goes in that way, and the train says so with `both`, so that the next job builds the same again. */
-export async function joinCars(cwd, { base, cars, at }) {
+/** The last line of what a train puts on main. Check.yml reads it from the newest commit of a push: with CHECKED, those checks ran on this very version already, so they don't run again. A train joined to a newer main has another version, and one that takes a change back has to make main pass again, so both say LATER. */
+export const CHECKED = "Checked: by its merge train", LATER = "Checked: on main, after it landed";
+/** Whether it takes a change back, by the name of its branch. */
+export const isBack = (c) => /\/take-back\/\d+$/.test(c.from);
+/** Joins them to `base` in order, with one merge commit each, so the contributors page and the certificates find every one. One that doesn't fit stays out, and the rest go on. The same base, pull requests and time always give the same commit, so another job can build it again and compare. One with `files`, as GitHub lists them, may change only those. One that a person `cleared` may change any file, but only into an ordinary file, a program or a link to one of our skills, or delete it, and none that an earlier one changes. Where a cleared one conflicts and `solved` can join it, it goes in that way, and the train says so with `both`, so that the next job builds the same again. `moved` says that main is newer than the one that the train was checked on. */
+export async function joinCars(cwd, { base, cars, at, moved = false }) {
   const joined = [], out = new Map(), changed = new Map();
-  let tip = base;
+  let tip = base, later = moved;
   for (const car of cars) {
     const { number, sha, title, from, files, cleared, both: added } = car;
     const r = await run("git", args(["merge-tree", "--write-tree", tip, sha]), { cwd, env: PLAIN });
@@ -236,7 +240,8 @@ export async function joinCars(cwd, { base, cars, at }) {
     const both = mine.length && await everChanged(cwd, base, tip, mine.filter((c) => !held.has(c.path)));
     if (both) { const [n] = (await Promise.all(joined.map(async (c) => [c.number, await git(cwd, "--literal-pathspecs", "rev-list", "--full-history", "-n", "1", c.sha, `^${base}`, "--", both)]))).find(([, r]) => r) ?? []; out.set(number, `${n ? `#${n}` : "an earlier one"} in this train also changes ${both}, which someone read without it`); continue; }
     const date = `${at} +0000`, env = { ...PLAIN, GIT_AUTHOR_NAME: BOT, GIT_AUTHOR_EMAIL: EMAIL, GIT_AUTHOR_DATE: date, GIT_COMMITTER_NAME: BOT, GIT_COMMITTER_EMAIL: EMAIL, GIT_COMMITTER_DATE: date };
-    tip = await must("git", args(["commit-tree", tree, "-p", tip, "-p", sha, "-m", `Merge pull request #${number} from ${from}`, "-m", title]), { cwd, env });
+    later ||= isBack(car);
+    tip = await must("git", args(["commit-tree", tree, "-p", tip, "-p", sha, "-m", `Merge pull request #${number} from ${from}`, "-m", title, "-m", later ? LATER : CHECKED]), { cwd, env });
     joined.push({ number, sha, title, from, ...(mended ? { both: true } : {}) });
     changed.set(number, now);
   }
