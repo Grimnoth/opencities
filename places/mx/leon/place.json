@@ -1,0 +1,243 @@
+{
+  "id": "mx/leon",
+  "name": "León",
+  "region": "Guanajuato",
+  "country": "Mexico",
+  "names": {
+    "zh": {
+      "name": "莱昂",
+      "region": "瓜纳华托州"
+    },
+    "es": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "fr": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "ja": {
+      "name": "León",
+      "region": "グアナファト州"
+    },
+    "de": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "pt": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "it": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "ko": {
+      "name": "레온",
+      "region": "Guanajuato"
+    },
+    "hi": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "pl": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "ru": {
+      "name": "Леон",
+      "region": "Гуанахуато"
+    },
+    "he": {
+      "name": "לאון",
+      "region": "Guanajuato"
+    },
+    "fi": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "ar": {
+      "name": "ليون",
+      "region": "Guanajuato"
+    },
+    "id": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "tr": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "vi": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "ne": {
+      "name": "León",
+      "region": "Guanajuato"
+    },
+    "th": {
+      "name": "León",
+      "region": "Guanajuato"
+    }
+  },
+  "kind": "city",
+  "center": [
+    21.1225,
+    -101.6828
+  ],
+  "reach": 6000,
+  "population": 1579803,
+  "populationSource": "https://www.openstreetmap.org/node/273601416",
+  "qualifies": "León has about 1,579,803 people.",
+  "osm": "node/273601416",
+  "wikidata": "Q189128",
+  "style": "leon",
+  "maintainers": [
+    "VictorMMorG"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 1095,
+    "drawn": 1095,
+    "recorded": 1044,
+    "floors": 22,
+    "guessed": 29,
+    "sections": 24,
+    "bridges": 485,
+    "trees": 60288,
+    "mappedTrees": 288,
+    "joined": 420626,
+    "blocks": 79284,
+    "canopy": 104129
+  },
+  "relief": 227,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      21.120306,
+      -101.674771
+    ],
+    "facing": 300,
+    "distance": 520,
+    "rise": 0.33,
+    "lookUp": 20
+  },
+  "walk": {
+    "at": [
+      21.11845,
+      -101.67148
+    ],
+    "facing": 308
+  },
+  "landmarks": [
+    {
+      "id": "w1279355516",
+      "name": "Arco de la Calzada",
+      "wikidata": "Q57497044",
+      "names": {
+        "es": "Arco de la Calzada",
+        "pt": "Arco de la Calzada"
+      }
+    },
+    {
+      "id": "w494298512",
+      "name": "Templo Expiatorio",
+      "wikidata": "Q6141009",
+      "names": {
+        "es": "Templo Expiatorio",
+        "pt": "Templo Expiatorio",
+        "hi": "येसू के पवित्र हृदय का प्रायश्चित मंदिर"
+      }
+    },
+    {
+      "id": "w1279357886",
+      "name": "Catedral Basílica de León",
+      "wikidata": "Q5758358",
+      "names": {
+        "zh": "光明圣母圣殿主教座堂",
+        "es": "Catedral Basílica de León",
+        "fr": "Cathédrale-basilique de Léon",
+        "de": "Kathedrale von León",
+        "id": "Katedral León"
+      }
+    },
+    {
+      "id": "w1014988419",
+      "name": "Estadio León",
+      "wikidata": "Q1369510",
+      "names": {
+        "zh": "莱昂体育场",
+        "es": "Estadio León",
+        "fr": "Estadio Nou Camp",
+        "ja": "エスタディオ・レオン",
+        "de": "Estadio Nou Camp",
+        "pt": "Estádio León",
+        "it": "Estadio Nou Camp",
+        "ko": "에스타디오 레온",
+        "pl": "Estadio León",
+        "ru": "Леон",
+        "fi": "Estadio León",
+        "ar": "ملعب ليون",
+        "id": "Stadion León",
+        "tr": "Estadio León"
+      }
+    },
+    {
+      "id": "w376152562",
+      "name": "Teatro del Bicentenario",
+      "wikidata": "Q117100645",
+      "names": {
+        "es": "Teatro del Bicentenario"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Google Open Buildings v3, with heights from Google Open Buildings 2.5D Temporal (2023), and Microsoft Global ML Building Footprints from the Overture Maps Foundation",
+      "short": "Google Open Buildings, Microsoft, Overture",
+      "license": "CC BY 4.0, also offered under ODbL-1.0 (Google); ODbL-1.0 (Microsoft)",
+      "url": "https://sites.research.google/gr/open-buildings/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Fuente: INEGI, Modelo Digital de Elevación Tipo Superficie y Tipo Terreno con resolución de 1.5 metros, 2025",
+      "short": "INEGI",
+      "license": "INEGI free use terms",
+      "url": "https://www.inegi.org.mx/inegi/terminos.html",
+      "used": "Heights of the Arco de la Calzada and the Estadio León, main roofs of the Templo Expiatorio and the cathedral, and the outline of the Teatro del Bicentenario. VictorMMorG worked them out from these two models. INEGI didn't publish, check or endorse them"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "VictorMMorG, León 3D",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/VictorMMorG/leon-3d",
+      "used": "Shapes of the five landmarks"
+    }
+  ]
+}

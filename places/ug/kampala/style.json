@@ -1,0 +1,11 @@
+{
+  "about": "Cream, ochre and pale plaster with bare red-brown brick, under rust-red and brown roofs of sheet metal and tile, on red earth between green swamps and wooded hills. Estimated, not measured.",
+  "walls": ["#dccdb0", "#cfb48d", "#e6dcc8", "#b98563", "#a5664c", "#d3c8b6", "#d9b89a"],
+  "roofs": ["#a8a49c", "#96918a", "#b9b5ac", "#955f49"],
+  "ground": "#a38e79",
+  "road": "#666463",
+  "green": "#567c40",
+  "tiles": ["#9a5440", "#86493a", "#ab6448", "#8d6353", "#a08d80"],
+  "wild": "#5f7f43",
+  "glass": 0.25
+}

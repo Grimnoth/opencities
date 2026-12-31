@@ -1,0 +1,48 @@
+{
+  "w240340105": {
+    "name": "Rasuwa Higher Secondary School",
+    "use": "school"
+  },
+  "w246173478": {
+    "name": "Himalayan Natural Spring Water"
+  },
+  "w258861816": {
+    "name": "Rasuwa Higher secondary School"
+  },
+  "w265006466": {
+    "name": "Kitchen"
+  },
+  "w265006469": {
+    "name": "Store"
+  },
+  "w265006472": {
+    "name": "Staff room"
+  },
+  "w265008551": {
+    "name": "NMB Bank",
+    "use": "bank"
+  },
+  "w341225480": {
+    "name": "Staff room"
+  },
+  "w341274193": {
+    "name": "Ghatta Khola",
+    "use": "guest_house"
+  },
+  "w769001945": {
+    "name": "Guest House"
+  },
+  "w787451283": {
+    "name": "Rasuwa District Hospital",
+    "use": "hospital"
+  },
+  "w854123787": {
+    "name": "Guard room"
+  },
+  "w1115985514": {
+    "name": "waiting room"
+  },
+  "w1115988279": {
+    "name": "Laboratory"
+  }
+}

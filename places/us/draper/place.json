@@ -1,0 +1,251 @@
+{
+  "id": "us/draper",
+  "name": "Draper",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Draper",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Draper",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "Draper",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Draper",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Draper",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Draper",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Draper",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Draper",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Draper",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.515,
+    -111.866
+  ],
+  "reach": 5000,
+  "population": 44103,
+  "populationSource": "https://www.openstreetmap.org/relation/198772",
+  "qualifies": "Draper has about 44,103 people.",
+  "osm": "relation/198772",
+  "wikidata": "Q482888",
+  "style": "draper",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      40.4957,
+      -111.84071
+    ],
+    "mid": [
+      40.5305,
+      -111.8942
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 30287,
+    "drawn": 30287,
+    "recorded": 1,
+    "floors": 209,
+    "guessed": 30077,
+    "sections": 57630,
+    "bridges": 94,
+    "trees": 87706,
+    "mappedTrees": 2580,
+    "canopy": 29312,
+    "measured": 26048,
+    "notMeasured": 4232
+  },
+  "relief": 809,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2023 and 2013 laser scans"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-park-school-grounds.mjs",
+      "used": "Shape of Draper Park School grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-park-school.mjs",
+      "used": "Shape of Draper Park School"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-aquarium-plaza.mjs",
+      "used": "Shape of Loveland Living Planet Aquarium plaza"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-claw.mjs",
+      "used": "Shape of Loveland Living Planet Aquarium EECO"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-bridge.mjs",
+      "used": "Shape of Bear Canyon Suspension Bridge"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-temple-name-stone.mjs",
+      "used": "Shape of Draper Utah Temple name stone"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-temple-parking.mjs",
+      "used": "Shape of Draper Utah Temple parking"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-temple.mjs",
+      "used": "Shape of Draper Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/draper-temple-grounds.mjs",
+      "used": "Shape of Draper Utah Temple grounds"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC0, CC BY and CC BY-SA, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/draper/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
+    },
+    {
+      "name": "Noto Serif",
+      "license": "OFL-1.1",
+      "url": "https://github.com/notofonts/latin-greek-cyrillic",
+      "used": "Letters on the name stone of the temple and on the school's tablets"
+    }
+  ],
+  "measured": "2026-12-30",
+  "heights": "Measured by the 2023 and 2013 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      40.53128,
+      -111.89412
+    ],
+    "facing": 131,
+    "distance": 215,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      40.53137,
+      -111.89456
+    ],
+    "facing": 75,
+    "rise": -0.25
+  },
+  "private": ["w705233958", "w1062740425", "w240857658"],
+  "landmarks": [
+    {"id":"w332357986","name":"Loveland Living Planet Aquarium","facing":132,"wikidata":"Q7747873","names":{"es":"Acuario The Living Planet"}},
+    {"id":"w203839867","name":"Draper Utah Temple","facing":290,"names":{"zh":"猶他德雷珀聖殿","es":"Templo de Draper","fr":"Temple mormon de Draper","pt":"Templo de Draper"}},
+    {"id":"w1133445903","name":"Draper Park School","facing":112,"wikidata":"Q14711496","names":{}},
+    {"id":"w512166857","name":"Bear Canyon Suspension Bridge","facing":20},
+    {"id":"w36316225","name":"IKEA Draper","facing":90}
+  ]
+}

@@ -1,0 +1,745 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w943650266"
+  ],
+  "shops": [
+    {
+      "id": "n2802830249",
+      "name": "MachhaPuchre Bank Ltd",
+      "kind": "bank",
+      "at": [
+        26.53694,
+        86.74849
+      ]
+    },
+    {
+      "id": "n2802830250",
+      "name": "Multipurpose Finance Company",
+      "kind": "bank",
+      "at": [
+        26.5364,
+        86.74845
+      ]
+    },
+    {
+      "id": "n2802851913",
+      "name": "yamaha",
+      "kind": "motorcycle",
+      "at": [
+        26.54221,
+        86.74864
+      ]
+    },
+    {
+      "id": "n2802861133",
+      "name": "subekcha medical hall",
+      "kind": "pharmacy",
+      "at": [
+        26.54123,
+        86.74479
+      ]
+    },
+    {
+      "id": "n2802872301",
+      "name": "Laxmi bank money transfer",
+      "kind": "bank",
+      "at": [
+        26.53979,
+        86.7468
+      ]
+    },
+    {
+      "id": "n2802881619",
+      "name": "motor bike work shop",
+      "kind": "motorcycle",
+      "at": [
+        26.53879,
+        86.74228
+      ]
+    },
+    {
+      "id": "n2802902657",
+      "name": "Beauty tailors",
+      "kind": "tailor",
+      "at": [
+        26.54076,
+        86.74889
+      ]
+    },
+    {
+      "id": "n2802902658",
+      "name": "Bhola Time Center",
+      "kind": "watch",
+      "at": [
+        26.53993,
+        86.74867
+      ]
+    },
+    {
+      "id": "n2802902659",
+      "name": "Brother's jents parlour & salon",
+      "kind": "hairdresser",
+      "at": [
+        26.54069,
+        86.74922
+      ]
+    },
+    {
+      "id": "n2802902660",
+      "name": "Dipak Hotel",
+      "kind": "cafe",
+      "at": [
+        26.54075,
+        86.74905
+      ]
+    },
+    {
+      "id": "n2802928890",
+      "name": "Hatiya bazar",
+      "kind": "greengrocer",
+      "at": [
+        26.5384,
+        86.74711
+      ]
+    },
+    {
+      "id": "n2802931884",
+      "name": "Mani Medical Hall",
+      "kind": "pharmacy",
+      "at": [
+        26.54394,
+        86.74975
+      ],
+      "hours": "sunrise-sunset"
+    },
+    {
+      "id": "n2802931886",
+      "name": "R.K. general Store",
+      "kind": "beverages",
+      "at": [
+        26.54484,
+        86.75145
+      ],
+      "hours": "sunrise-sunset"
+    },
+    {
+      "id": "n2802931887",
+      "name": "Sawalamban laghubitta bikas bank ltd.",
+      "kind": "bank",
+      "at": [
+        26.54409,
+        86.75001
+      ],
+      "hours": "10:00-16:00"
+    },
+    {
+      "id": "n2802934953",
+      "name": "Rajbiraj Vyawasthin Masu Bazar",
+      "kind": "butcher",
+      "at": [
+        26.53849,
+        86.74645
+      ]
+    },
+    {
+      "id": "n2802942919",
+      "name": "Jay pharmacy",
+      "kind": "chemist",
+      "at": [
+        26.54437,
+        86.74503
+      ]
+    },
+    {
+      "id": "n2802952732",
+      "name": "Om motorbike service",
+      "kind": "motorcycle",
+      "at": [
+        26.54343,
+        86.74868
+      ]
+    },
+    {
+      "id": "n2802952739",
+      "name": "wellcome hotel",
+      "kind": "restaurant",
+      "at": [
+        26.54345,
+        86.74888
+      ]
+    },
+    {
+      "id": "n2803092672",
+      "name": "Agricuiture Develoment Bank Saptari",
+      "kind": "bank",
+      "at": [
+        26.54273,
+        86.74886
+      ]
+    },
+    {
+      "id": "n2803092674",
+      "name": "Swaraj Tractor Showroom",
+      "kind": "tractor",
+      "at": [
+        26.54243,
+        86.74884
+      ]
+    },
+    {
+      "id": "n2803092675",
+      "name": "Gurudeo Hardware",
+      "kind": "hardware",
+      "at": [
+        26.54295,
+        86.74864
+      ]
+    },
+    {
+      "id": "n2803092680",
+      "name": "Usha Printing Press",
+      "kind": "trade",
+      "at": [
+        26.54288,
+        86.74891
+      ]
+    },
+    {
+      "id": "n2803125655",
+      "name": "Sonu Traders",
+      "kind": "gas",
+      "at": [
+        26.54197,
+        86.74861
+      ]
+    },
+    {
+      "id": "n2803125657",
+      "name": "Mountain Hotel",
+      "kind": "cafe",
+      "at": [
+        26.54134,
+        86.74882
+      ]
+    },
+    {
+      "id": "n2803171701",
+      "name": "Global IME bank",
+      "kind": "bank",
+      "at": [
+        26.53983,
+        86.74885
+      ]
+    },
+    {
+      "id": "n2803171702",
+      "name": "nepal bank li",
+      "kind": "bank",
+      "at": [
+        26.54015,
+        86.74879
+      ]
+    },
+    {
+      "id": "n2803171710",
+      "name": "Prabhu bank",
+      "kind": "bank",
+      "at": [
+        26.53817,
+        86.74856
+      ]
+    },
+    {
+      "id": "n2803171712",
+      "name": "sunrise bank",
+      "kind": "bank",
+      "at": [
+        26.53929,
+        86.74867
+      ]
+    },
+    {
+      "id": "n2803318211",
+      "name": "Tata motorgadi sorum rajbiraj,saptari",
+      "kind": "car",
+      "at": [
+        26.53954,
+        86.74892
+      ]
+    },
+    {
+      "id": "n2818231458",
+      "name": "My shop",
+      "kind": "clothes",
+      "at": [
+        26.53853,
+        86.74859
+      ]
+    },
+    {
+      "id": "n3580052345",
+      "name": "Agriculture Bank",
+      "kind": "bank",
+      "at": [
+        26.54342,
+        86.74633
+      ]
+    },
+    {
+      "id": "n6486191987",
+      "name": "Salman Traders",
+      "kind": "clothes",
+      "at": [
+        26.54093,
+        86.74877
+      ]
+    },
+    {
+      "id": "n6862276985",
+      "name": "Aashish & Apsara Store आशिष एण्ड अप्सरा स्टोर",
+      "kind": "general",
+      "at": [
+        26.53938,
+        86.74074
+      ]
+    },
+    {
+      "id": "n6862277085",
+      "name": "Aashish & Apsara Store आशिष एण्ड अप्सरा स्टोर",
+      "kind": "general",
+      "at": [
+        26.53952,
+        86.74089
+      ]
+    },
+    {
+      "id": "n8074981231",
+      "name": "Bishal General Store",
+      "kind": "variety_store",
+      "at": [
+        26.54193,
+        86.74958
+      ],
+      "hours": "15/7"
+    },
+    {
+      "id": "n9796447320",
+      "name": "Sarwan Pharmacy",
+      "kind": "pharmacy",
+      "at": [
+        26.53638,
+        86.74849
+      ]
+    },
+    {
+      "id": "n9796447321",
+      "name": "Saptari Pharmecy",
+      "kind": "pharmacy",
+      "at": [
+        26.53646,
+        86.74849
+      ]
+    },
+    {
+      "id": "n9802331298",
+      "name": "MahuliMF BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.55084,
+        86.74818
+      ]
+    },
+    {
+      "id": "n9802331299",
+      "name": "Prabhu BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54419,
+        86.74023
+      ]
+    },
+    {
+      "id": "n9802331300",
+      "name": "Swalamban BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.54409,
+        86.75004
+      ]
+    },
+    {
+      "id": "n9802331301",
+      "name": "SBL BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.54373,
+        86.75759
+      ]
+    },
+    {
+      "id": "n9802331302",
+      "name": "NIC BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54356,
+        86.74779
+      ]
+    },
+    {
+      "id": "n9802331303",
+      "name": "ADBNL BRANCH Branch Office, Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54208,
+        86.75575
+      ]
+    },
+    {
+      "id": "n9802331304",
+      "name": "Sanima BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.54193,
+        86.7566
+      ]
+    },
+    {
+      "id": "n9802331305",
+      "name": "NSBI BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54189,
+        86.7569
+      ]
+    },
+    {
+      "id": "n9802331306",
+      "name": "NEPALGBB BRANCH Branch Office Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54121,
+        86.76894
+      ]
+    },
+    {
+      "id": "n9802331307",
+      "name": "Laxmi BRANCH Saptari District Court Ex - Counter, Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54069,
+        86.74596
+      ]
+    },
+    {
+      "id": "n9802331308",
+      "name": "ADBNL BRANCH Bharanc Office, Panitankichowk",
+      "kind": "bank",
+      "at": [
+        26.54029,
+        86.75658
+      ]
+    },
+    {
+      "id": "n9802331309",
+      "name": "EBL BRANCH RAJBIRAJ BRANCH",
+      "kind": "bank",
+      "at": [
+        26.53982,
+        86.74667
+      ]
+    },
+    {
+      "id": "n9802331310",
+      "name": "Citizen BRANCH Rajbiraj branch",
+      "kind": "bank",
+      "at": [
+        26.5398,
+        86.749
+      ]
+    },
+    {
+      "id": "n9802331311",
+      "name": "Century BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53971,
+        86.7494
+      ]
+    },
+    {
+      "id": "n9802331312",
+      "name": "Kumari BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.5396,
+        86.74639
+      ]
+    },
+    {
+      "id": "n9802331313",
+      "name": "Laxmi BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53943,
+        86.74896
+      ]
+    },
+    {
+      "id": "n9802331314",
+      "name": "Sunrise BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.53928,
+        86.74876
+      ]
+    },
+    {
+      "id": "n9802331315",
+      "name": "Kamana BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.53874,
+        86.74833
+      ]
+    },
+    {
+      "id": "n9802331316",
+      "name": "NBBL BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53854,
+        86.76056
+      ]
+    },
+    {
+      "id": "n9802345417",
+      "name": "Mukti BRANCH Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.53817,
+        86.74828
+      ]
+    },
+    {
+      "id": "n9802345418",
+      "name": "Prabhu BRANCH Rajbiraj Malpot",
+      "kind": "bank",
+      "at": [
+        26.53727,
+        86.74795
+      ]
+    },
+    {
+      "id": "n9802345419",
+      "name": "MBL BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.537,
+        86.74862
+      ]
+    },
+    {
+      "id": "n9802345420",
+      "name": "Jeevan BRANCH Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53681,
+        86.74272
+      ]
+    },
+    {
+      "id": "n9802345421",
+      "name": "Jeevan BRANCH Province Office",
+      "kind": "bank",
+      "at": [
+        26.53597,
+        86.74284
+      ]
+    },
+    {
+      "id": "n9802345422",
+      "name": "Multi BRANCH Head Office",
+      "kind": "bank",
+      "at": [
+        26.53537,
+        86.75813
+      ]
+    },
+    {
+      "id": "n9802345423",
+      "name": "Prabhu ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54416,
+        86.7402
+      ]
+    },
+    {
+      "id": "n9802345424",
+      "name": "SBL ATM Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.54364,
+        86.75759
+      ]
+    },
+    {
+      "id": "n9802345425",
+      "name": "NIC ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.5435,
+        86.74763
+      ]
+    },
+    {
+      "id": "n9802345426",
+      "name": "ADBNL ATM Branch Office, Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54204,
+        86.75591
+      ]
+    },
+    {
+      "id": "n9802345427",
+      "name": "Sanima ATM Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.542,
+        86.75662
+      ]
+    },
+    {
+      "id": "n9802345428",
+      "name": "NSBI ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54194,
+        86.75689
+      ]
+    },
+    {
+      "id": "n9802345429",
+      "name": "NBL ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.54013,
+        86.74869
+      ]
+    },
+    {
+      "id": "n9802345430",
+      "name": "Citizen ATM Rajbiraj branch",
+      "kind": "bank",
+      "at": [
+        26.53973,
+        86.74886
+      ]
+    },
+    {
+      "id": "n9802345431",
+      "name": "Century ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.5397,
+        86.74931
+      ]
+    },
+    {
+      "id": "n9802345432",
+      "name": "Global ATM RAJBIRAJ BRANCH",
+      "kind": "bank",
+      "at": [
+        26.53976,
+        86.74832
+      ]
+    },
+    {
+      "id": "n9802345433",
+      "name": "Laxmi ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53955,
+        86.74885
+      ]
+    },
+    {
+      "id": "n9802345434",
+      "name": "RBB ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53941,
+        86.74837
+      ]
+    },
+    {
+      "id": "n9802345435",
+      "name": "Kamana ATM Rajbiraj Branch",
+      "kind": "bank",
+      "at": [
+        26.5387,
+        86.74841
+      ]
+    },
+    {
+      "id": "n9802345436",
+      "name": "NBBL ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53867,
+        86.7606
+      ]
+    },
+    {
+      "id": "n9802345437",
+      "name": "MBL ATM Rajbiraj",
+      "kind": "bank",
+      "at": [
+        26.53702,
+        86.74851
+      ]
+    },
+    {
+      "id": "w275627618",
+      "name": "Madina Shoes Store",
+      "kind": "shoes",
+      "at": [
+        26.53811,
+        86.74779
+      ]
+    },
+    {
+      "id": "w275627619",
+      "name": "Rastriya banijya Bank",
+      "kind": "bank",
+      "at": [
+        26.5393,
+        86.7484
+      ]
+    },
+    {
+      "id": "w515888324",
+      "name": "Om Shanti General Store",
+      "kind": "shopping_centre",
+      "at": [
+        26.54015,
+        86.74845
+      ]
+    },
+    {
+      "id": "w515890318",
+      "name": "Nepal Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.54015,
+        86.74879
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "w535483802": {
+    "name": "Hanuman Temple",
+    "use": "temple"
+  },
+  "w535570254": {
+    "name": "siraha muncipility ward -5 office"
+  },
+  "w535907615": {
+    "name": "Siraha pustakalya",
+    "use": "library"
+  },
+  "w535907634": {
+    "name": "Used forRent shop",
+    "use": "school"
+  },
+  "w535907636": {
+    "name": "Used for Rent Business",
+    "use": "school"
+  },
+  "w535910352": {
+    "name": "District aayurvedic hospital",
+    "use": "hospital"
+  },
+  "w535910369": {
+    "name": "Durga mandir",
+    "use": "place_of_worship"
+  },
+  "w535910371": {
+    "name": "Durga mandir",
+    "use": "place_of_worship"
+  },
+  "w535910387": {
+    "name": "Siraha District Prision"
+  },
+  "w535990964": {
+    "name": "Siraha District Court",
+    "use": "courthouse"
+  },
+  "w712525347": {
+    "name": "shiv mandir",
+    "use": "place_of_worship"
+  },
+  "w712525350": {
+    "name": "sunshine educational palace",
+    "use": "school"
+  },
+  "w712525351": {
+    "name": "sunshine educational palace"
+  },
+  "w712525356": {
+    "name": "sunshine educational palace",
+    "use": "school"
+  },
+  "w712525357": {
+    "name": "sunshine educational palace",
+    "use": "school"
+  },
+  "w755657020": {
+    "name": "shree prathmik school siraha - 5"
+  },
+  "w755657021": {
+    "name": "private school"
+  },
+  "w755663628": {
+    "name": "Ramaul Funerial (kaburgah) home"
+  },
+  "w755839889": {
+    "name": "Shree chandra ma. vi. school",
+    "use": "school"
+  },
+  "w776777849": {
+    "name": "Rajkumar hotel",
+    "use": "hotel"
+  },
+  "w776777860": {
+    "name": "Krish hotel",
+    "use": "hotel"
+  },
+  "w776777863": {
+    "name": "Sunshine Educational Place"
+  },
+  "w776777871": {
+    "name": "Durga dairy",
+    "use": "industrial"
+  },
+  "w778293726": {
+    "name": "Fuel station"
+  },
+  "w916711487": {
+    "name": "Siraha Municipality",
+    "use": "government",
+    "website": "https://www.sirahamun.gov.np/"
+  },
+  "w987311574": {
+    "name": "jame masjid",
+    "use": "mosque"
+  },
+  "w1489299277": {
+    "name": "Madarsa gulshane madina",
+    "use": "school"
+  },
+  "n6368264286": {
+    "name": "RamJanki Temple",
+    "use": "place_of_worship"
+  },
+  "n11969310355": {
+    "name": "Siraha District Hospital",
+    "use": "hospital"
+  },
+  "n6368264585": {
+    "name": "Hanuman Temple Mahisotha",
+    "use": "place_of_worship"
+  }
+}

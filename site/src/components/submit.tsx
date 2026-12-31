@@ -5,9 +5,10 @@ import { LINK } from "@/components/dev";
 import { distinctRules, kindsText, type RulePlan } from "@/components/rules";
 import { T, useText } from "@/components/text";
 import { decide as sendAll, undo } from "@/lib/ask";
+import { mapPage } from "@/lib/about";
 import { REPO } from "@/lib/brand";
 import { doesOf, wordsOf, type Answer, type No, type Said, type Undo } from "@/lib/decide";
-import type { Item } from "@/lib/decisions";
+import { idsIn, type Item } from "@/lib/decisions";
 import type { Key } from "@/lib/language";
 import { letsIn, type RulesNow } from "@/lib/rules";
 
@@ -50,8 +51,10 @@ export function UndoIt({ u, done }: { u: Undo; done?: (a: Answer) => void }) {
   );
 }
 
+/** What a card says, with every map id in it leading to its page on OpenStreetMap. The page never shows the name itself. */
+export const Ids = ({ says }: { says: string }) => idsIn(says).map(({ words, id }, n) => (id ? <a key={n} className={LINK} href={mapPage(words)} target="_blank" rel="noopener noreferrer" draggable={false} dir="ltr">{words}</a> : words));
 /** What a card says has to happen before its Go. */
-export const First = ({ says }: { says: string }) => <p className="text-base"><b><T k="dev.decisions.first" /></b> <span dir="auto">{says}</span></p>;
+export const First = ({ says }: { says: string }) => <p className="text-base"><b><T k="dev.decisions.first" /></b> <span dir="auto"><Ids says={says} /></span></p>;
 
 const PARTS = [["go", "text-good", "dev.submit.live"], ["not yet", "text-unsure", "dev.submit.notyet"], ["no", "text-bad", "dev.submit.no"]] as const;
 /** The question before anything is sent. It asks GitHub first which of them can be. */

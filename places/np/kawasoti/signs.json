@@ -1,0 +1,21 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","style":"generic",
+"names":[
+["Malpot Bhawan Marg"],
+["Napi_Malpot road"],
+["महेन्द्र राज्मार्ग्","Mahendra Highway"],
+["Poudel Road"],
+["Sahid Marg"],
+["Khanal Marg"]
+],
+"nodes":[
+2550518566,
+2550518571,
+2550536403,
+3524036737
+],
+"corners":[
+[27.654539,84.127101,0,8.8,1,122.5],
+[27.645135,84.128778,0,146.8,2,58.1],
+[27.640596,84.114316,3,152.6,4,63.5],
+[27.640779,84.114729,5,151.2,4,61.5]
+]}

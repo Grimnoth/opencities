@@ -1,3 +1,6 @@
+/** Half the length of the plain vehicle drawn before the street models load. */
+export const MAP_CAR_HALF = 4.5;
+
 /** Half the length and width without mirrors, and the full height, in meters. */
 export type Kind = {
   body: "saloon" | "hatchback" | "pickup" | "offroad" | "bus";

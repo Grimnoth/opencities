@@ -222,7 +222,7 @@ export function buildBeyond(beyond: Beyond, hills: Hills, ground: Ground, wild: 
   return {
     mesh,
     /** Lets hills without a photo of their own take their color from this one. */
-    lend(material: THREE.ShaderMaterial) { Object.assign(material.uniforms, { uBeyond: photo, uSeen: seen, uBeyondHalf: { value: half } }); },
+    lend(hills: THREE.Object3D) { const colors = { uBeyond: photo, uSeen: seen, uBeyondHalf: { value: half } }; hills.traverse((o) => { if (o instanceof THREE.Mesh) Object.assign(o.material.uniforms, colors); }); },
     load(url: string, done: () => void) { picture(url).then((t) => { if (gone) return t.dispose(); photo.value?.dispose(); photo.value = t; done(); }, () => {}); },
     settle(step: number) { if (photo.value) seen.value += (1 - seen.value) * step; },
     dispose() { gone = true; photo.value?.dispose(); },
@@ -269,7 +269,15 @@ export function decksOf(decks: Deck[], road: string, colors?: string[], { ground
       const d = line[Math.min(line.length - 1, i + 1)].clone().sub(line[Math.max(0, i - 1)]);
       return new THREE.Vector3(-d.z, 0, d.x).normalize().multiplyScalar(cable ? 1.1 : half);
     });
-    const thick = kind && kind !== "lanes" ? 0.45 : cable ? 2.2 : banks ? 1.4 : width > 10 ? 2.6 : 1.8, down = (p: THREE.Vector3) => { const q = p.clone(); q.y = solid.has(index) ? Math.min(p.y - 0.4, ground(p.x, p.z) - 1.5) : p.y - thick; return q; };
+    const thick = kind && kind !== "lanes" ? 0.45 : cable ? 2.2 : banks ? 1.4 : width > 10 ? 2.6 : 1.8;
+    const down = (p: THREE.Vector3) => {
+      const q = p.clone();
+      // Flat streets don't write depth, so the buried part of a bank would show through them.
+      if (!solid.has(index)) q.y -= thick;
+      else if (ground === FLAT && p.y >= 0) q.y = 0;
+      else q.y = Math.min(p.y - 0.4, ground(p.x, p.z) - 1.5);
+      return q;
+    };
     for (let i = 0; i + 1 < line.length; i++) {
       const [a, b, s, t] = [line[i], line[i + 1], across[i], across[i + 1]], [al, ar, bl, br] = [a.clone().sub(s), a.clone().add(s), b.clone().sub(t), b.clone().add(t)];
       // It leans with the road. Standing straight up, it would point away from whoever looks uphill, and the road would be drawn as its own underside.
@@ -364,8 +372,10 @@ export function cutPits(material: THREE.ShaderMaterial, pits: Pit[], spare = 0) 
 
 /** Cuts the ground open over the pits, and draws their floors and walls in the same colors and light. */
 function pitsOf(hills: Hills, pits: Pit[], material: THREE.ShaderMaterial) {
-  const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: material.uniforms, side: THREE.DoubleSide });
   cutPits(material, pits);
+  // Nothing is cut out of the floors and walls themselves. They say so with empty boxes, so the graphics chip draws them with the ground's own program and needn't prepare a second one.
+  const none = { value: material.uniforms.uPitBox.value.map(() => new THREE.Vector4(1, 1, -1, -1)) };
+  const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: { ...material.uniforms, uPitBox: none }, side: THREE.DoubleSide });
   const { position, normal } = pitWalls(pits, plainGround(hills), (ring) => THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), []));
   const mesh = new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)), under);
   return mesh;

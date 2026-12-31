@@ -1,0 +1,140 @@
+{
+  "id": "np/butwal",
+  "name": "Butwal",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "es": {
+      "name": "Butwal",
+      "region": "Provincia de Lumbini"
+    },
+    "fr": {
+      "name": "Butwal",
+      "region": "Lumbini"
+    },
+    "ja": {
+      "name": "ブトワル",
+      "region": "ルンビニ州"
+    },
+    "de": {
+      "name": "Butwal",
+      "region": "Provinz Lumbini"
+    },
+    "hi": {
+      "name": "बुटवल",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "ne": {
+      "name": "बुटवल नगरपालिका",
+      "region": "लुम्बिनी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.7004,
+    83.46577
+  ],
+  "reach": 5000,
+  "population": 195054,
+  "populationSource": "https://www.openstreetmap.org/node/3172617940",
+  "qualifies": "Butwal has about 195,054 people.",
+  "osm": "node/3172617940",
+  "wikidata": "Q11283",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 46636,
+    "drawn": 26000,
+    "recorded": 0,
+    "floors": 13,
+    "guessed": 25987,
+    "sections": 20,
+    "bridges": 11,
+    "trees": 46180,
+    "mappedTrees": 6
+  },
+  "relief": 805,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w353926332",
+    "w610242583",
+    "w612613582",
+    "w951503460",
+    "w980174448",
+    "w1000926659",
+    "w984417731"
+  ],
+  "view": {
+    "at": [
+      27.684,
+      83.47448
+    ],
+    "facing": 0,
+    "distance": 400,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.6838,
+      83.47448
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w1394902259",
+      "name": "Butwal International Convention Hall"
+    },
+    {
+      "id": "n12811261101",
+      "name": "Hill Park",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.6961,
+              83.4713
+            ],
+            [
+              27.69626,
+              83.47146
+            ]
+          ],
+          "width": 25,
+          "low": 96,
+          "high": 108
+        }
+      ]
+    },
+    {
+      "id": "w1457395726",
+      "name": "Tilottama View Tower"
+    },
+    {
+      "id": "w1119120692",
+      "name": "Nuwakot Picnic Place"
+    },
+    {
+      "id": "w979792053",
+      "name": "Butwal Kalika Campus"
+    }
+  ]
+}

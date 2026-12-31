@@ -168,9 +168,15 @@ export const wireFragment = /* glsl */ `
 /** One car of a train. uCar: half its length, the length of its nose, and 0 for a coach, 1 for a locomotive, 2 for an open wagon. */
 export const trainVertex = /* glsl */ `
   varying vec3 vAt; varying vec3 vOwn; varying vec3 vN; varying vec3 vPos; varying float vDist;
+  #ifdef TRAIN_DOORS
+  attribute vec2 aDoors; varying vec2 vDoors;
+  #endif
   void main() {
     vec4 at = instanceMatrix * vec4(position, 1.0);
     vAt = position; vOwn = normal; vN = mat3(instanceMatrix) * normal; vPos = at.xyz;
+    #ifdef TRAIN_DOORS
+    vDoors = aDoors;
+    #endif
     vec4 mv = modelViewMatrix * at;
     vDist = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -180,7 +186,13 @@ export const trainFragment = /* glsl */ `
   ${fog}
   ${sunlight}
   uniform vec3 uPaints[7]; uniform vec4 uCar; uniform float uStorm; uniform vec3 uSky;
+  #ifdef CTA
+  uniform vec3 uRoute;
+  #endif
   varying vec3 vAt; varying vec3 vOwn; varying vec3 vN; varying vec3 vPos; varying float vDist;
+  #ifdef TRAIN_DOORS
+  varying vec2 vDoors;
+  #endif
   float upTo(float x, float a) { return floor(x) * a + min(fract(x), a); }
   float part(float x, float a) { float w = max(fwidth(x), 0.0001); return (upTo(x + w * 0.5, a) - upTo(x - w * 0.5, a)) / w; }
   float between(float x, float a, float b) { float w = max(fwidth(x), 0.0001); return smoothstep(a - w, a + w, x) * (1.0 - smoothstep(b - w, b + w, x)); }
@@ -190,6 +202,10 @@ export const trainFragment = /* glsl */ `
     float tip = uCar.x - vAt.z, nose = uCar.y > 0.0 ? clamp(1.0 - tip / uCar.y, 0.0, 1.0) : 0.0, y = vAt.y, glass = 0.0, lamp = 0.0;
     bool wall = abs(own.x) > 0.6, long2 = uCar.y > 3.0;
     vec3 c = uPaints[0];
+    #ifdef TRAIN_DOORS
+    float opening = 0.0;
+    vec3 cabin = vec3(0.0);
+    #endif
     if (uCar.z < 1.5) {
       bool lined = mod(uCar.w, 2.0) > 0.5;
       float hem = (lined ? 1.62 : 1.02) + (long2 ? 0.35 * nose : 0.0);
@@ -200,11 +216,30 @@ export const trainFragment = /* glsl */ `
       // The hood of a long nose, and its dark windscreen.
       if (long2 && nose > 0.0) { c = mix(c, uPaints[1], smoothstep(0.12, 0.3, nose) * step(1.0 + 0.5 * nose, y)); if (own.y > 0.2 || abs(vAt.x) < 0.7) glass = between(nose, 0.32, 0.66) * step(1.7, y) * (1.0 - smoothstep(0.95, 1.05, abs(vAt.x))); }
       else if (nose > 0.0) { if (uCar.w > 1.5) c = uPaints[5]; if (own.z > 0.35) { c = uCar.w > 1.5 ? uPaints[5] : mix(uPaints[1], mod(uCar.w, 2.0) > 0.5 ? uPaints[2] : uPaints[0], step(y, 1.5)); glass = between(y, 1.75, 2.75) * (1.0 - smoothstep(1.0, 1.1, abs(vAt.x))); } }
+      #ifdef TRAIN_DOORS
+      if (wall && y > 0.55) {
+      #else
       if (wall && y > 1.0) {
+      #endif
         if (uCar.z < 0.5) {
           float inside = step(1.2, uCar.x - abs(vAt.z)) * step(nose, 0.05), row = between(y, 1.72, 2.62), panes = part((vAt.z + uCar.x) / 2.2 + 0.15, 0.76), door = between(abs(abs(vAt.z) - uCar.x * 0.52), -1.0, 0.72);
           glass = max(glass, row * inside * max(panes, 0.0) * (1.0 - door));
+          #ifdef TRAIN_DOORS
+          // Two leaves slide into pockets. Their panes and rubber seals move with them.
+          float slide = 0.69 * max(0.0, sign(vAt.x) * (vAt.z < 0.0 ? vDoors.x : vDoors.y));
+          float edge = abs(abs(vAt.z) - uCar.x * 0.52), leaf = edge - slide, frame = door * inside * between(y, 0.66, 2.90);
+          float seal = max(between(leaf, -0.025, 0.025), between(edge, 0.67, 0.73));
+          c = mix(c, mix(uPaints[6] * 0.9, vec3(0.09, 0.10, 0.12), seal), frame);
+          glass = max(glass, frame * between(leaf, 0.10, 0.60) * between(y, 1.65, 2.60) * 0.9);
+          // Inside the recess, the opposite windows, handrails and the threshold stay still.
+          opening = frame * between(leaf, -1.0, -0.02) * smoothstep(0.0, 0.04, slide);
+          cabin = mix(vec3(0.28, 0.27, 0.24), vec3(0.82, 0.74, 0.57), uNight);
+          cabin *= 1.0 - 0.72 * between(y, 1.55, 2.55) - 0.48 * between(y, 0.7, 1.04);
+          cabin = mix(cabin, vec3(0.63, 0.60, 0.52), between(edge, 0.37, 0.41) * between(y, 1.04, 2.80));
+          cabin *= 1.0 - 0.56 * smoothstep(0.48, 0.67, edge);
+          #else
           c = mix(c, uPaints[6] * 0.9, door * inside * between(y, 1.05, 2.9) * 0.9); glass = max(glass, door * inside * between(y, 1.7, 2.6) * 0.8);
+          #endif
         } else glass = max(glass, between(y, 1.9, 2.7) * step(uCar.x - 2.4, abs(vAt.z)) * step(abs(vAt.z), uCar.x - 1.3));
       }
       // Two lamps in front.
@@ -221,6 +256,15 @@ export const trainFragment = /* glsl */ `
     lit += uGlare * pow(max(dot(reflect(-eye, n), normalize(uDisc)), 0.0), 40.0) * 0.35 * (1.0 - uStorm) * step(0.5, y);
     if (uCar.z < 0.5) lit = mix(lit, vec3(1.0, 0.84, 0.58), glass * uNight * 0.9 * step(nose, 0.05));
     lit = mix(lit, vec3(1.0, 0.96, 0.84), lamp * (0.45 + 0.55 * uNight));
+    #ifdef CTA
+    if (own.z > 0.6 && nose > 0.8) {
+      float display = between(abs(vAt.x), -1.0, 0.66) * between(y, 2.49, 2.8);
+      lit = mix(lit, uRoute * (1.1 + uNight * 0.4), display);
+    }
+    #endif
+    #ifdef TRAIN_DOORS
+    lit = mix(lit, cabin, opening);
+    #endif
     gl_FragColor = vec4(haze(lit, vDist, vPos), 1.0);
   }
 `;

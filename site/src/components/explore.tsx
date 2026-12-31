@@ -45,8 +45,8 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
   const { t, count, language } = useText();
   const [kind, setKind] = useState<(typeof KINDS)[number]>("all"), [hover, setHover] = useState<string | null>(null), [dive, setDive] = useState<Listed | null>(null), [height, setHeight] = useState<Height>("open");
   const box = useRef<HTMLDivElement>(null), claims = useClaims(places), cards = useMemo(() => whole(places), [places]), shown = useMemo(() => cards.filter((p) => kind === "all" || p.kind === kind), [cards, kind]), total = cards.length;
-  // A part of a city keeps its pin, though it is listed under the city.
-  const parts = useMemo(() => partsOf(places), [places]), pins = useMemo(() => places.filter((p) => kind === "all" || p.kind === kind), [places, kind]);
+  // The globe has one dot for each card. A part of a city shows its own only while someone points at its name under the city.
+  const parts = useMemo(() => partsOf(places), [places]), pins = useMemo(() => { const part = [...parts.values()].flat().find((p) => p.id === hover); return part ? [...shown, part] : shown; }, [parts, shown, hover]);
   // The list grows as someone scrolls. Another filter starts at the top again.
   const [grown, setGrown] = useState({ kind, to: STEP }), to = grown.kind === kind ? grown.to : STEP, list = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), more = to < shown.length;
   useEffect(() => { list.current?.scrollTo(0, 0); }, [kind]);

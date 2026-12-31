@@ -1,0 +1,148 @@
+{
+ "id": "w338659076",
+ "name": "Cathedral of Our Lady of Fatima",
+ "by": "dickinsonre",
+ "facts": {
+  "height": {
+   "value": 40,
+   "source": "https://aboutkazakhstan.com/blog/tag/karaganda-city",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/338659076",
+  "https://commons.wikimedia.org/wiki/File:Cathedral_karaganda.jpg",
+  "https://aboutkazakhstan.com/blog/tag/karaganda-city"
+ ],
+ "notes": "A plain shape on purpose, because the cathedral is from 2012 and the copyright exception for buildings in public places there leaves out commercial use. The two towers are 40 m high. Another page gives the cathedral 22 m, which can’t include the towers. The height of the nave, the length of the spires and the colors are estimated from an open photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.7810621,
+     73.134776
+    ],
+    [
+     49.7813134,
+     73.1351137
+    ],
+    [
+     49.7813901,
+     73.1349772
+    ],
+    [
+     49.7811389,
+     73.1346395
+    ]
+   ],
+   "top": 18,
+   "wall": "#e2d0a6",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 7,
+   "roofColor": "#a24a38"
+  },
+  {
+   "outline": [
+    [
+     49.781148,
+     73.1349836
+    ],
+    [
+     49.781216,
+     73.1350749
+    ],
+    [
+     49.7813576,
+     73.1348229
+    ],
+    [
+     49.7812897,
+     73.1347316
+    ]
+   ],
+   "top": 17,
+   "wall": "#e2d0a6",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 6,
+   "roofColor": "#a24a38"
+  },
+  {
+   "outline": [
+    [
+     49.7810509,
+     73.1346687
+    ],
+    [
+     49.7810916,
+     73.1347235
+    ],
+    [
+     49.7811093,
+     73.134692
+    ],
+    [
+     49.7810686,
+     73.1346372
+    ]
+   ],
+   "top": 17,
+   "wall": "#e2d0a6",
+   "windows": "none",
+   "roofColor": "#a24a38"
+  },
+  {
+   "outline": [
+    [
+     49.7810087,
+     73.1347226
+    ],
+    [
+     49.7810494,
+     73.1347773
+    ],
+    [
+     49.7810848,
+     73.1347143
+    ],
+    [
+     49.7810441,
+     73.1346596
+    ]
+   ],
+   "top": 40,
+   "wall": "#e2d0a6",
+   "windows": "separate",
+   "roof": "pointed",
+   "roofHeight": 12,
+   "roofColor": "#a24a38"
+  },
+  {
+   "outline": [
+    [
+     49.7810618,
+     73.1346281
+    ],
+    [
+     49.7811026,
+     73.1346828
+    ],
+    [
+     49.781138,
+     73.1346198
+    ],
+    [
+     49.7810972,
+     73.1345651
+    ]
+   ],
+   "top": 40,
+   "wall": "#e2d0a6",
+   "windows": "separate",
+   "roof": "pointed",
+   "roofHeight": 12,
+   "roofColor": "#a24a38"
+  }
+ ]
+}

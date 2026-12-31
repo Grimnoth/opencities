@@ -1,0 +1,29 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w302379733": {
+      "entry": "ticket"
+    },
+    "w302379791": {
+      "hours": "Su-Fr 10:00-6:00"
+    },
+    "w303258627": {
+      "address": "kamane बिरेन्द्र मार्ग",
+      "hours": "08:00-20:00"
+    },
+    "w377562247": {
+      "address": "100 चौघडा-हटिया मार्ग"
+    },
+    "w385946257": {
+      "address": "1 युद्ध प्रसाद मार्ग"
+    },
+    "w561819061": {
+      "address": "5 Kanti Rajpath"
+    },
+    "w948027082": {
+      "hours": "\"it is a conference/party hall or space. so the opening hours depends upon appointment/booking\""
+    }
+  }
+}
