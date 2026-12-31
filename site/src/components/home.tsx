@@ -441,7 +441,9 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
       if (stop.at) void fly(stop);
       return;
     }
-    if (strolling.current) void c.visit(to.at, to.kind === "shop"); else c.point(to.name, to.at, to.kind === "shop" ? 260 : 420);
+    // An address can be on another map of this city, where whoever roams has to change maps.
+    const { center, reach: wide } = c.place, off = Math.max(Math.abs(to.at[0] - center[0]), Math.abs(to.at[1] - center[1]) * Math.cos((center[0] * Math.PI) / 180)) * 111320 > wide;
+    if (strolling.current) { if (off && voyage.current?.ready()) void voyage.current.to(to.at); else void c.visit(to.at, to.kind !== "street"); } else c.point(to.name, to.at, to.kind === "street" ? 420 : 260);
     // Moving the map closes what was open, so this counts from here.
     const turn = ++seek.current;
     if (to.kind === "shop") void c.shop(to.name, to.at).then((card) => { if (seek.current === turn) setFound(card); }, () => {});

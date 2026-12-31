@@ -1,0 +1,63 @@
+{
+  "w498904658": {
+    "name": "Phungling Municipality Office",
+    "use": "government",
+    "website": "https://www.phunglingmun.gov.np/"
+  },
+  "w498912768": {
+    "name": "Cafe Coffee Day",
+    "use": "cafe"
+  },
+  "w498922809": {
+    "name": "तारेबुङ होटल"
+  },
+  "w498922815": {
+    "name": "आयुर्बेद औषाधालय"
+  },
+  "w499270638": {
+    "name": "Hotel Pathibhara",
+    "use": "hotel"
+  },
+  "w499276356": {
+    "name": "आरजु होटल"
+  },
+  "w499276357": {
+    "name": "भाडाको घरहरु"
+  },
+  "w499276363": {
+    "name": "पौडेल,न्यौपाने होटल र शंकर होटल"
+  },
+  "w499276365": {
+    "name": "निर्वाचन कार्यालय ताप्लेजुङ",
+    "use": "government"
+  },
+  "w513976968": {
+    "name": "Mewakhola Hill Resort",
+    "use": "hotel"
+  },
+  "w513977300": {
+    "name": "जिल्ला प्रशासन कार्यालय ताप्लेजुङ",
+    "use": "government"
+  },
+  "w525194179": {
+    "name": "लक्ष्मि भाइको ग्यारेज बाइक बनाइने ठाउ",
+    "height": 4
+  },
+  "w534154829": {
+    "name": "Aatharai Tribeni Gaunpalika Office",
+    "use": "government",
+    "website": "https://www.aathraitribenimun.gov.np/"
+  },
+  "w1096078286": {
+    "name": "Survey Office Taplejung",
+    "use": "government"
+  },
+  "w1307926278": {
+    "name": "Land Revenue Office Taplejung",
+    "use": "government"
+  },
+  "w513978056": {
+    "name": "Taplejung District Hospital",
+    "use": "hospital"
+  }
+}

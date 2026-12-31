@@ -1,0 +1,245 @@
+{
+  "id": "np/rukumkot",
+  "name": "Rukumkot",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "Rukumkot",
+      "region": "蓝毗尼省"
+    },
+    "es": {
+      "name": "Rukumkot",
+      "region": "Provincia de Lumbini"
+    },
+    "fr": {
+      "name": "Rukumkot",
+      "region": "Lumbini"
+    },
+    "ja": {
+      "name": "Rukumkot",
+      "region": "ルンビニ州"
+    },
+    "de": {
+      "name": "Rukumkot",
+      "region": "Provinz Lumbini"
+    },
+    "pt": {
+      "name": "Rukumkot",
+      "region": "Província de Lumbini"
+    },
+    "it": {
+      "name": "Rukumkot",
+      "region": "Provincia No. 5"
+    },
+    "ko": {
+      "name": "Rukumkot",
+      "region": "룸비니주"
+    },
+    "hi": {
+      "name": "Rukumkot",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "pl": {
+      "name": "Rukumkot"
+    },
+    "ru": {
+      "name": "Rukumkot",
+      "region": "Лумбини-Прадеш"
+    },
+    "he": {
+      "name": "Rukumkot"
+    },
+    "fi": {
+      "name": "Rukumkot"
+    },
+    "ar": {
+      "name": "Rukumkot"
+    },
+    "id": {
+      "name": "Rukumkot",
+      "region": "Provinsi Nomor 5"
+    },
+    "tr": {
+      "name": "Rukumkot",
+      "region": "Lumbini"
+    },
+    "vi": {
+      "name": "Rukumkot"
+    },
+    "ne": {
+      "name": "Rukumkot",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "th": {
+      "name": "Rukumkot"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.62541,
+    82.60107
+  ],
+  "reach": 4000,
+  "population": 18534,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/east_rukum/7703__sisne/",
+  "qualifies": "Sisne Rural Municipality, with Rukumkot, has about 18,534 people.",
+  "osm": "node/3385204941",
+  "wikidata": "Q7378895",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 4323,
+    "drawn": 4323,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 4323,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44487,
+    "mappedTrees": 0
+  },
+  "relief": 1400,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.6144,
+      82.6247
+    ],
+    "facing": 315,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.6148,
+      82.62504
+    ],
+    "facing": 225
+  },
+  "landmarks": [
+    {
+      "id": "w330473751",
+      "name": "Kamal Taal",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.61427,
+              82.6247
+            ],
+            [
+              28.61453,
+              82.6247
+            ]
+          ],
+          "width": 30,
+          "low": 531,
+          "high": 535
+        }
+      ]
+    },
+    {
+      "id": "w753534963",
+      "name": "Chhipridah",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.61734,
+              82.6176
+            ],
+            [
+              28.61758,
+              82.6176
+            ]
+          ],
+          "width": 24,
+          "low": 445,
+          "high": 449
+        }
+      ]
+    },
+    {
+      "id": "n14437534074",
+      "name": "Sahid Smarak Sthal",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.61436,
+              82.63006
+            ],
+            [
+              28.61452,
+              82.63006
+            ]
+          ],
+          "width": 14,
+          "low": 638,
+          "high": 646
+        }
+      ]
+    },
+    {
+      "id": "w1587527321",
+      "name": "Nag Temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.61204,
+              82.62881
+            ],
+            [
+              28.61216,
+              82.62881
+            ]
+          ],
+          "width": 14,
+          "low": 686,
+          "high": 694
+        }
+      ]
+    },
+    {
+      "id": "w753533026",
+      "name": "Rukumeni Football Stadium",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.61554,
+              82.62706
+            ],
+            [
+              28.6159,
+              82.62706
+            ]
+          ],
+          "width": 26,
+          "low": 551,
+          "high": 557
+        }
+      ]
+    }
+  ]
+}

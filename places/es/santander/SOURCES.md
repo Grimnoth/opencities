@@ -1,0 +1,212 @@
+# Sources for Santander, Cantabria
+
+- **OpenStreetMap contributors** (ODbL-1.0, https://www.openstreetmap.org/copyright): building footprints, floor counts, streets, railways, beaches, parks, trees, shops and street furniture, built from the Geofabrik Cantabria extract.
+- **Instituto Geográfico Nacional (IGN), PNOA-LiDAR** (CC BY 4.0, https://centrodedescargas.cnig.es/CentroDescargas/, via Mapterhorn): bare-earth terrain relief on land.
+- **Terrain Tiles (Mapzen, hosted by AWS)** (https://github.com/tilezen/joerd/blob/master/docs/attribution.md): coastal water-edge ground heights.
+- **Vuela Santander — `diegoctal/vuela-santander-mapas`** (CC BY 4.0, https://github.com/diegoctal/vuela-santander-mapas · https://vuelasantander.es): 35 handcrafted 3D monument models (`models/*_hi.glb` and `models/*.glb`, adapted via `site/scripts/art/santander-vuela-import.mjs`) and PNOA/MDT05 building roof & gallery metadata (`data/buildings.geojson`, ODbL 1.0 / IGN MDT05, MDT25 y PNOA CC-BY 4.0 scne.es). Attribution: «© colaboradores de OpenStreetMap (ODbL) · MDT05, MDT25 y PNOA CC-BY 4.0 scne.es · Modelos 3D: Vuela Santander (CC BY 4.0)».
+- **3D landmark and neighborhood models** (`site/scripts/art/santander.mjs`..`santander-gems-towers-transit.mjs`, `site/scripts/art/santander-sardinero-sector.mjs`, `site/scripts/art/santander-vuela-import.mjs`, `site/scripts/art/santander-city-sectors.mjs` and `site/scripts/art/santander-compact.mjs`, MIT / CC BY 4.0, by `minijbs07` & Vuela Santander): **665 contributed 3D items (landmarks, among them 35 Vuela Santander CC BY 4.0 monuments, and 262 neighborhood blocks)** — enriched with real IGN PNOA/MDT05 `flat`/`pitched` roof types, ridge heights & Cantabrian glazed balconies via `vuela-santander-mapas`, plus museum-grade historic landmarks, all 6 major vehicle & TUS bus road corridors, Valdecilla + all 9 historic 1929 pavilions, and complete Paseo de Pereda & Calle Castelar waterfronts — built from OpenStreetMap footprints and verified visually against openly licensed Wikimedia Commons photographs:
+  - Gran Hotel Sardinero (`File:Santander - Gran Hotel Sardinero 01.jpg`)
+  - Iglesia de San Roque (`File:Santander - Iglesia de San Roque 1.jpg`)
+  - Playas del Sardinero (`File:Playa Sardinero, Santander, Spain (2).jpg`)
+  - Centro Botín (`File:Centro Botín (37578627575).jpg`)
+  - Palacio de la Magdalena (`File:Palacio de la Magdalena.jpg`)
+  - Santander Cathedral (`File:Santander Cathedral 2021 - exterior panoramic.jpg`)
+  - Gran Casino Sardinero (`File:Gran Casino Sardinero, Santander.jpg`)
+  - Cabo Mayor Lighthouse (`File:Faro de Cabo Mayor en Santander.jpg`)
+  - Mouro Island Lighthouse (`File:Isla de Mouro (16 de agosto de 2013, Santander) 04.JPG`)
+  - Estadio El Sardinero & Palacio de los Deportes (`File:El Sardinero - Palacio de Deportes.jpg`, `File:Fachada oeste Campos de Sport de El Sardinero.jpg`, `File:Santander.Palacio.de.Deportes.jpg`)
+  - Palacio de Festivales de Cantabria (`File:Santander - Palacio de Festivales de Cantabria (engendro también conocido como "el perro panza arriba").jpg`)
+  - Edificio Banco de Santander — Paseo de Pereda (`File:Santander - Banco de Santander 1.jpg`)
+  - Ayuntamiento de Santander (`File:Santander.Ayuntamiento edited.jpg`)
+  - Mercado de La Esperanza (`File:Panoramica Mercado de la Esperanza.jpg`)
+  - Plaza de Toros de Santander (`File:Plaza de toros de Santander.jpg`)
+  - Palacete del Embarcadero (`File:Palacete del Embarcadero.jpg`)
+  - Grúa de Piedra (`File:Santander.Monumento.Grua.jpg`)
+  - Delegación de Correos (`File:Santander.Edificio.de.Correos.jpg`)
+  - Eurostars Hotel Real (`File:Fachada Este Hotel Real.jpg`)
+  - Mercado del Este (`File:Mercado del Este,Santander.jpg`)
+  - Parlamento de Cantabria (`File:ParlamentodeCantabria.jpg`)
+  - Estación de Santander (`File:2018-03-24 ,Santander train station, (Feve), Plaza De Las Estaciones, Santander, Spain (6).JPG`)
+  - Museo Marítimo del Cantábrico (`File:Santander - Museo Marítimo del Cantábrico 05.jpg`)
+  - Palacio de Exposiciones y Congresos (`File:Palacio de Exposiciones y Congresos de Santander.jpg`)
+  - Plaza Porticada ensemble — Norte / Antigua Sede Caja Cantabria, Delegación de Hacienda, Delegación del Gobierno & Delegación de Defensa (`File:Santander.Plaza.Porticada.jpg`, `File:Santander - Plaza Porticada o de Pedro Velarde.jpg`, `File:Santander - Plaza Porticada, antigua sede de Caja Cantabria 1.jpg`, `File:Delegación de Hacienda en Cantabria.jpg`, `File:Santander - Delegación de Hacienda.jpg`, `File:Plaza Porticada - Santander.jpg`)
+  - Edificio del Banco de España (`File:Santander - Banco de España 1.jpg`, `File:Santander - Banco de España y Hotel Bahía.jpg`)
+  - Real Club de Regatas de Santander — Palacio del Marqués de Casa Pombo (`File:Real Club de Regatas de Santander.jpg`, `File:Santander - Palacio del Marqués de Casa Pombo.jpg`)
+  - Hotel Bahía (`File:Santander - Hotel Bahía.jpg`, `File:Santander - Banco de España y Hotel Bahía.jpg`)
+  - Estación Marítima de Los Reginas (`File:20261014 Embarcadero Palace, Santander, Spain.jpg`, `File:Regina - Santander.jpg`)
+  - Templete de los Jardines de Pereda (`File:Templete de música en los Jardines de Pereda.jpg`)
+  - Calle del Rubio cultural ensemble — Biblioteca Municipal, MAS, Biblioteca de Menéndez Pelayo & Casa-Museo de Menéndez Pelayo (`File:Edificio de la Biblioteca y Casa-Museo de Menéndez Pelayo (I).JPG`, `File:Casa-Museo de Menéndez Pelayo.jpg`, `File:Museo Municipal de Pinturas.Santander1.jpg`, `File:Museo Municipal de Pinturas.Santander2.jpg`, `File:Biblioteca de Menéndez Pelayo (Santander).jpg`, `File:Biblioteca y Casa - Museo de Menédez Pelayo.Santander..jpg`)
+  - Iglesia del Sagrado Corazón — Jesuitas (`File:Iglesia del Sagrado Corazon - Santander - España - 01.JPG`, `File:Santander - Iglesia del Sagrado Corazon (Jesuitas) 26.jpg`, `File:Iglesia Sagrado Corazon Santander jesuitas, chapitel.jpg`)
+  - Edificio del Banco Mercantil (`File:Santander.Banco.Mercantil.jpg`, `File:Santander - Banco Mercantil 6.JPG`)
+  - Sede Histórica de la Fundación Botín (`File:Santander - Fundación Marcelino Botín.jpg`)
+  - Real Club Marítimo de Santander (`File:Santander - Real Club Marítimo 1.jpg`, `File:Santander - Real Club Marítimo 2.jpg`, `File:Real Club Marítimo de Santander (Puertochico).jpg`)
+  - Edificio Siboney (`File:Edificio Siboney.jpg`, `File:Calle Castelar in Santander.jpg`)
+  - Sede del Gobierno de Cantabria (`File:Santander - Gobierno de Cantabria.jpg`)
+  - Naves de Gamazo & La Caseta de Bombas (`File:Naves de Gamazo.jpg`, `File:Naves de Gamazo 1.jpg`, `File:Dique de Gamazo (Santander).jpg`, `File:Dique de Gamazo (Santander, Cantabria).jpg`)
+  - CEAR de Vela Príncipe Felipe (`File:CEAR de Vela Principe Felipe, Santander.jpg`)
+  - Escuela Técnica Superior de Náutica (`File:Santander - Planetario, Escuela Técnica Superior de Náutica y Palacio de Festivales de Cantabria.jpg`, `File:Santander - Escuela Técnica Superior de Náutica.jpg`)
+  - Centro de Formación Náutico Pesquera (`File:Centro de Formación Náutico Pesquera, Santander.jpg`)
+  - Instituto Español de Oceanografía (`File:Instituto Espanol de Oceanografia - Santander.jpg`)
+  - Balneario de la Magdalena (`File:Playa de La Magdalena. Cantabria. Spain.Europe - panoramio.jpg`, `File:Santander - Playa de la Magdalena 2.jpg`)
+  - Caballerizas Reales & Paraninfo de la Magdalena (`File:Caballerizas Reales de la Magdalena 1.jpg`, `File:Caballerizas Reales de la Magdalena 2.jpg`, `File:Santander - Caballerizas.jpg`, `File:Santander.Isla.Magdalena.jpg`, `File:Santander - Calle Familia Real.jpg`, `File:Peninsula de La Magdalena.jpg`)
+  - Iglesia de la Inmaculada Concepción (`File:Inmaculada-Church-Canalejas-Santander.jpg`)
+  - Casa-Palacio El Promontorio (`File:Chabola en reina victoria - panoramio.jpg`, `File:Playa de la Magdalena. Santander. Cantabria. Spain. Europe - panoramio.jpg`)
+  - Universidad de Cantabria campus — ETSI de Caminos, Edificio Interfacultativo, Derecho y Económicas, Rectorado, Facultad de Ciencias & ETSIIT (`File:Santander.Universidad.Ingenieros.de.Caminos.Canales.y.Puertos.jpg`, `File:Fachada ETSI Caminos, Canales y Puertos.jpg`, `File:University-Cantabria-School-Civil-Engineering.jpg`, `File:Santander.Universidad.Edificio.Interfacultativo.jpg`, `File:Santander.Universidad.Economicas.y.Derecho.jpg`, `File:Santander.Universidad.Pabellon.de.Gobierno.jpg`, `File:Santander.Universidad.Facultad.de.Ciencias.jpg`, `File:Universidad Cantabria Telecomunicaciones.jpg`)
+  - Escenario Santander (`File:Escenario Santander, en el Parque de la Vaguada de Las Llamas. El Sardinero. Santander. Capilla Vallejo Arquitectos..jpg`, `File:20261108 Escenario Santander, Cantabria, Spain.jpg`)
+  - Colegio Salesianos e Iglesia de María Auxiliadora (`File:Iglesia de los Salesianos. Santander. Cantabria. Spain. Europe. - panoramio.jpg`, `File:Our Lady Help of Christians Church, Santander, Cantabria, Spain.jpg`)
+  - Instituto Santa Clara (`File:Instituto-General-y-Tecnico-Santander.jpg`, `File:Santander - Instituto General y Técnico.jpg`)
+  - Centro Cultural Salvador Jado (`File:Centro Cultural Salvador Jado.jpg`)
+  - Palacete de Mataleñas — Escuela Oficial de Tiempo Libre (`File:EscuelaOficialTiempoLibre.jpg`)
+  - Funicular y Mirador del Río de la Pila (`File:Funicular Río de la Pila.jpg`, `File:Mirador Funicular rio de la Pila. Santander. Cantabria.Spain. Europe. - panoramio.jpg`, `File:Calle Rio de la Pila Funicular. Santander.Cantabria. Spain.Europe. - panoramio.jpg`)
+  - Mirador de los Jardines de Piquío (`File:20260809 Jardines de Piquío en Santander, España 1.jpg`, `File:20260809 Jardines de Piquío en Santander, España 2.jpg`, `File:20261006 Jardines de Piquío en Santander, España 1.jpg`, `File:Monumento a la Mesa Zodiacal.jpg`)
+  - Hospital Universitario Marqués de Valdecilla — Edificio Las Torres, Edificio 2 de Noviembre, Urgencias, Valdecilla Sur & Pabellón 21 (`File:Hospital Valdecilla.PNG`, `File:Accident & Emergency of Marqués de Valdecilla Hospital (4182711977).jpg`, `File:Glorieta de Valdecilla. - panoramio.jpg`)
+  - Biblioteca Central de Cantabria — Antigua Tabacalera (`File:FachadaBibliotecaCentralCantabria.jpg`, `File:Biblioteca Central Santander. Cantabria.Spain.Europe - panoramio.jpg`, `File:Archivo Histórico Provincial de Cantabria.jpg`)
+  - Palacio de Riva-Herrera — Pronillo (`File:Palacio de Riva Herrera.JPG`, `File:Palacio de Riva-Herrera (Santander).jpg`, `File:Palacio de Pronillo.JPG`, `File:Tejado de Pronillo.JPG`)
+  - Nave Sotoliva & Iglesia de Nuestra Señora del Carmen — Barrio Pesquero (`File:Santander - port 2.jpg`, `File:Santander - port.jpg`)
+  - Edificio Calle Alta, 46 (`File:PASARELA CALLE CARLOS HAYA. UNION CALLE CASTILLA-CALLE ALTA. SANTANDER. CANTABRIA.SPAIN.EUROPE - panoramio.jpg`)
+  - Lonja de Pescado de Santander (`File:Barrio Pesquero.jpg`, `File:Antigua lonja de Santander2.jpg`, `File:Santander - port.jpg`)
+  - Complejo Judicial de Las Salesas (`File:Entrada juzgados Salesas Santander.jpg`)
+  - Parroquia de Santa María de los Ángeles — Franciscanos (`File:Santander - Parroquia de Santa María de los Ángeles (Franciscanos) 01.jpg`, `File:Santander - Parroquia de Santa María de los Ángeles (Franciscanos) 02.jpg`)
+  - Mercado de México (`File:Santander - Mercado de México 1.jpg`, `File:Santander - Mercado de México 2.jpg`)
+  - Cantabrian urban character landmarks — Edificio La Equitativa, Edificio Simeón, Edificio de Ministerios, Casa de Piedra, Villa Iris, Casa de los Guardeses, Mercado de Puerto Chico, Mercado de Miranda, La Gota de Leche, Palacete de Cortiguera, Convento de las Madres Clarisas de Santa Cruz, Iglesia de San Antonio, Iglesia de Nuestra Señora de Consolación, Edificio Cañadío & Villa Piquío (`File:Paseo Pereda - Santander.jpg`, `File:Ntra Sra Consolacion@Santander.jpg`)
+  - Complete Paseo de Pereda waterfront frontage (26 consecutive historic bayfront buildings from Jardines de Pereda to Puertochico with projecting white galerías and slate/clay roofs) & El Sardinero / Reina Victoria expansion (23 coastal complexes and Belle Époque villas: Edificios Maura, Residencial Primera Playa, Playa del Camello, Parque de Mesones, Los Pinares, Los Chopos, Pandillo, Roma, Las Cadenas, Centro de Negocios Sardinero, Palacete Deluz, Casa Pardo, Los Sauces, La Raula, Villa Aragón, Rhin Garden, Quinta Pilar, Quinta Labat, Villa Margarita, Villa Ignacia, Villa Rafaela, Villa Graciela & Villa Carmen) (`File:Paseo Pereda - Santander.jpg`, `File:Playa Sardinero, Santander, Spain (2).jpg`)
+  - TUS Santander transit infrastructure & Plaza del Ayuntamiento ensemble (37 models from OpenStreetMap bus stops and footprints): Intercambiador del Sardinero (2 bays), Intercambiador de Valdecilla (2 bays), Oficina de Atención al Usuario del TUS (Calle La Paz), Plaza del Ayuntamiento perimeter palaces & glass parking pavilion, central corridor shelters (Plaza del Ayuntamiento, Correos, Jardines de Pereda, Estaciones, Cuatro Caminos, Puertochico), Parada Histórica de San Martín (`w718085986`), Paradas Especiales de La Magdalena & Plaza de Italia Casino, and 14 corridor TUS smart shelters aligned to OSM streets.
+  - 34 major civic, cultural, university, hospital, railway, maritime, religious & coastal hotel landmarks (`santander-icons.mjs`): Iglesia de Nuestra Señora del Carmen y Santa Teresa — Carmelitas (`File:Our Lady of Mount Carmel and Saint Teresa Church, Santander, Cantabria, Spain .jpg`), Marquesina de la Estación de Ferrocarril, Autoridad Portuaria de Santander, CASYC, Paraninfo de la Universidad de Cantabria, Hotel Silken Coliseum, Conservatorios Jesús de Monasterio & Ataulfo Argenta, Hotel Escuela & Restaurante Las Carolinas, Real Cuerpo de Bomberos Voluntarios (`File:Bomberos Voluntarios de Santander.JPG`), Colegios Kostka & La Salle, Pabellón Polideportivo UC, Edificio I+D+i Teleco UC, CDTUC, Filología UC, Facultad de Enfermería, IDIVAL, Hospital Virtual Valdecilla, Jefatura Superior de Policía, Juzgados de Santander & Edificio Salesas, Museo Cántabro del Ferrocarril, Depósito de Aguas de Pronillo, Iglesias de la Bien Aparecida, Santa María de Pronillo & San Pedro de Monte, Hotel Hoyuela, Hotel Silken Río Santander, Edificio Macho, Edificio Alerta, Instituto Social de la Marina & Edificio Castilla.
+  - 11 iconic Santander monuments, ships & coastal landmarks (`santander-monuments.mjs`): Museo El Hombre y la Mar — Carabelas de Vital Alsar (`n1835412842`), Escuela Cántabra de Vela — Isla de la Torre (`File:Isla de la Torre (bahía de Santandé).jpg`), Panteón del Inglés (`File:Panteon del Ingles 1, Santander, Spain.jpg`), Monumento a José María de Pereda (`n6624626125`), Monumento a Pedro Velarde (`n676868960`), Embarcadero Real de la Magdalena (`n1324876901`), Hospital de Santa Clotilde (`w783862579`), Colegio Sagrado Corazón Esclavas (`w788962376`) & Plaza de Pombo (Quiosco, Norte & Este).
+  - Complete Calle Castelar bayfront (18 consecutive buildings including Hotel Vincci Puertochico) & 6 mythic Santander landmarks (`santander-castelar-mythic.mjs`): Ateneo de Santander (`w736989090`), Cámara de Comercio de Cantabria (`w705232928`), Cine Los Ángeles (`w709581169`), Parroquia de San José Obrero (`w786188126`), Gran Nave de Andenes — Estación de Santander (`w66334287`) & Pasarela Peatonal atirantada de Calle Alta — Carlos Haya (`n4252890663`).
+- **Published height references**:
+  - Cabo Mayor Lighthouse (30 m): https://es.wikipedia.org/wiki/Faro_de_Cabo_Mayor (checked 2026-12-28)
+  - Mouro Island Lighthouse (18.4 m): https://es.wikipedia.org/wiki/Faro_de_la_Isla_de_Mouro (checked 2026-12-28)
+  - Edificio Calle Alta, 46 (51.43 m) & Torre Feygón (51.43 m): https://es.wikipedia.org/wiki/Santander_(Espa%C3%B1a) (checked 2026-12-28)
+
+## Photo credits
+
+The photos were looked at for shapes and colors. None of them is part of the map.
+
+- [2018-03-24 ,Santander train station, (Feve), Plaza De Las Estaciones, Santander, Spain (6).JPG](https://commons.wikimedia.org/wiki/File:2018-03-24_,Santander_train_station,_%28Feve%29,_Plaza_De_Las_Estaciones,_Santander,_Spain_%286%29.JPG), Kolforn, CC BY-SA 4.0
+- [20260809 Jardines de Piquío en Santander, España 1.jpg](https://commons.wikimedia.org/wiki/File:20260809_Jardines_de_Piqu%C3%ADo_en_Santander,_Espa%C3%B1a_1.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [20260809 Jardines de Piquío en Santander, España 2.jpg](https://commons.wikimedia.org/wiki/File:20260809_Jardines_de_Piqu%C3%ADo_en_Santander,_Espa%C3%B1a_2.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [20261006 Jardines de Piquío en Santander, España 1.jpg](https://commons.wikimedia.org/wiki/File:20261006_Jardines_de_Piqu%C3%ADo_en_Santander,_Espa%C3%B1a_1.jpg), Emilio Gómez Fernández, CC BY 4.0
+- [20261014 Embarcadero Palace, Santander, Spain.jpg](https://commons.wikimedia.org/wiki/File:20261014_Embarcadero_Palace,_Santander,_Spain.jpg), Emilio Gómez Fernández, CC BY 4.0
+- [20261108 Escenario Santander, Cantabria, Spain.jpg](https://commons.wikimedia.org/wiki/File:20261108_Escenario_Santander,_Cantabria,_Spain.jpg), Emilio Gómez Fernández, CC BY 4.0
+- [Accident & Emergency of Marqués de Valdecilla Hospital (4182711977).jpg](https://commons.wikimedia.org/wiki/File:Accident_%26_Emergency_of_Marqu%C3%A9s_de_Valdecilla_Hospital_%284182711977%29.jpg), Spanish Coches, CC BY 2.0
+- [Antigua lonja de Santander2.jpg](https://commons.wikimedia.org/wiki/File:Antigua_lonja_de_Santander2.jpg), Hyfryd, CC BY-SA 4.0
+- [Archivo Histórico Provincial de Cantabria.jpg](https://commons.wikimedia.org/wiki/File:Archivo_Hist%C3%B3rico_Provincial_de_Cantabria.jpg), Anaruce, CC BY-SA 4.0
+- [Barrio Pesquero.jpg](https://commons.wikimedia.org/wiki/File:Barrio_Pesquero.jpg), Tiia Monto, CC BY-SA 3.0
+- [Biblioteca Central Santander. Cantabria.Spain.Europe - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Biblioteca_Central_Santander._Cantabria.Spain.Europe_-_panoramio.jpg), jmghera, CC BY 3.0
+- [Biblioteca de Menéndez Pelayo (Santander).jpg](https://commons.wikimedia.org/wiki/File:Biblioteca_de_Men%C3%A9ndez_Pelayo_%28Santander%29.jpg), Jl FilpoC, CC BY-SA 4.0
+- [Biblioteca y Casa - Museo de Menédez Pelayo.Santander..jpg](https://commons.wikimedia.org/wiki/File:Biblioteca_y_Casa_-_Museo_de_Men%C3%A9dez_Pelayo.Santander..jpg), AVANTI, CC BY-SA 3.0
+- [Bomberos Voluntarios de Santander.JPG](https://commons.wikimedia.org/wiki/File:Bomberos_Voluntarios_de_Santander.JPG), L'irlandés, CC BY-SA 3.0
+- [Caballerizas Reales de la Magdalena 1.jpg](https://commons.wikimedia.org/wiki/File:Caballerizas_Reales_de_la_Magdalena_1.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Caballerizas Reales de la Magdalena 2.jpg](https://commons.wikimedia.org/wiki/File:Caballerizas_Reales_de_la_Magdalena_2.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Calle Castelar in Santander.jpg](https://commons.wikimedia.org/wiki/File:Calle_Castelar_in_Santander.jpg), Tiia Monto, CC BY-SA 3.0
+- [Calle Rio de la Pila Funicular. Santander.Cantabria. Spain.Europe. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Calle_Rio_de_la_Pila_Funicular._Santander.Cantabria._Spain.Europe._-_panoramio.jpg), jmghera, CC BY 3.0
+- [Casa-Museo de Menéndez Pelayo.jpg](https://commons.wikimedia.org/wiki/File:Casa-Museo_de_Men%C3%A9ndez_Pelayo.jpg), Sergiportero, CC BY-SA 3.0 es
+- [CEAR de Vela Principe Felipe, Santander.jpg](https://commons.wikimedia.org/wiki/File:CEAR_de_Vela_Principe_Felipe,_Santander.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Centro Botín (37578627575).jpg](https://commons.wikimedia.org/wiki/File:Centro_Bot%C3%ADn_%2837578627575%29.jpg), Angel de los Rios from Valladolid, Spain, CC BY-SA 2.0
+- [Centro Cultural Salvador Jado.jpg](https://commons.wikimedia.org/wiki/File:Centro_Cultural_Salvador_Jado.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Centro de Formación Náutico Pesquera, Santander.jpg](https://commons.wikimedia.org/wiki/File:Centro_de_Formaci%C3%B3n_N%C3%A1utico_Pesquera,_Santander.jpg), Jl FilpoC, CC BY-SA 4.0
+- [Chabola en reina victoria - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Chabola_en_reina_victoria_-_panoramio.jpg), 2008dago21, CC BY-SA 3.0
+- [Delegación de Hacienda en Cantabria.jpg](https://commons.wikimedia.org/wiki/File:Delegaci%C3%B3n_de_Hacienda_en_Cantabria.jpg), TheRichic, CC BY-SA 4.0
+- [Dique de Gamazo (Santander).jpg](https://commons.wikimedia.org/wiki/File:Dique_de_Gamazo_%28Santander%29.jpg), Sbp92, CC BY-SA 3.0 es
+- [Dique de Gamazo (Santander, Cantabria).jpg](https://commons.wikimedia.org/wiki/File:Dique_de_Gamazo_%28Santander,_Cantabria%29.jpg), Davroiz, CC BY-SA 3.0 es
+- [Edificio de la Biblioteca y Casa-Museo de Menéndez Pelayo (I).JPG](https://commons.wikimedia.org/wiki/File:Edificio_de_la_Biblioteca_y_Casa-Museo_de_Men%C3%A9ndez_Pelayo_%28I%29.JPG), HumanMistery92, CC BY-SA 3.0 es
+- [Edificio Siboney.jpg](https://commons.wikimedia.org/wiki/File:Edificio_Siboney.jpg), Hyfryd, CC BY-SA 3.0
+- [El Sardinero - Palacio de Deportes.jpg](https://commons.wikimedia.org/wiki/File:El_Sardinero_-_Palacio_de_Deportes.jpg), Maria Victoria Gomez Fernandez, CC BY 2.5
+- [Entrada juzgados Salesas Santander.jpg](https://commons.wikimedia.org/wiki/File:Entrada_juzgados_Salesas_Santander.jpg), Gobierno de Cantabria, CC BY 3.0
+- [Escenario Santander, en el Parque de la Vaguada de Las Llamas. El Sardinero. Santander. Capilla Vallejo Arquitectos..jpg](https://commons.wikimedia.org/wiki/File:Escenario_Santander,_en_el_Parque_de_la_Vaguada_de_Las_Llamas._El_Sardinero._Santander._Capilla_Vallejo_Arquitectos..jpg), Unhighlander, CC BY-SA 3.0
+- [EscuelaOficialTiempoLibre.jpg](https://commons.wikimedia.org/wiki/File:EscuelaOficialTiempoLibre.jpg), Yago Nan Fernández-Ayala, CC BY-SA 4.0
+- [Fachada Este Hotel Real.jpg](https://commons.wikimedia.org/wiki/File:Fachada_Este_Hotel_Real.jpg), HotelReal, CC BY-SA 3.0
+- [Fachada ETSI Caminos, Canales y Puertos.jpg](https://commons.wikimedia.org/wiki/File:Fachada_ETSI_Caminos,_Canales_y_Puertos.jpg), Jardeluco, CC BY-SA 4.0
+- [Fachada oeste Campos de Sport de El Sardinero.jpg](https://commons.wikimedia.org/wiki/File:Fachada_oeste_Campos_de_Sport_de_El_Sardinero.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [FachadaBibliotecaCentralCantabria.jpg](https://commons.wikimedia.org/wiki/File:FachadaBibliotecaCentralCantabria.jpg), Bccantabria, CC BY 2.5 es
+- [Faro de Cabo Mayor en Santander.jpg](https://commons.wikimedia.org/wiki/File:Faro_de_Cabo_Mayor_en_Santander.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Funicular Río de la Pila.jpg](https://commons.wikimedia.org/wiki/File:Funicular_R%C3%ADo_de_la_Pila.jpg), Jsmq, CC BY 3.0
+- [Glorieta de Valdecilla. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Glorieta_de_Valdecilla._-_panoramio.jpg), Allpe, CC BY 3.0
+- [Gran Casino Sardinero, Santander.jpg](https://commons.wikimedia.org/wiki/File:Gran_Casino_Sardinero,_Santander.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Hospital Valdecilla.PNG](https://commons.wikimedia.org/wiki/File:Hospital_Valdecilla.PNG), Desmondrx, Public domain
+- [Iglesia de los Salesianos. Santander. Cantabria. Spain. Europe. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Iglesia_de_los_Salesianos._Santander._Cantabria._Spain._Europe._-_panoramio.jpg), jmghera, CC BY 3.0
+- [Iglesia del Sagrado Corazon - Santander - España - 01.JPG](https://commons.wikimedia.org/wiki/File:Iglesia_del_Sagrado_Corazon_-_Santander_-_Espa%C3%B1a_-_01.JPG), Xosema, CC BY-SA 4.0
+- [Iglesia Sagrado Corazon Santander jesuitas, chapitel.jpg](https://commons.wikimedia.org/wiki/File:Iglesia_Sagrado_Corazon_Santander_jesuitas,_chapitel.jpg), Luis Fermín TURIEL PEREDO, CC BY-SA 4.0
+- [Inmaculada-Church-Canalejas-Santander.jpg](https://commons.wikimedia.org/wiki/File:Inmaculada-Church-Canalejas-Santander.jpg), Acediscovery, CC BY 4.0
+- [Instituto Espanol de Oceanografia - Santander.jpg](https://commons.wikimedia.org/wiki/File:Instituto_Espanol_de_Oceanografia_-_Santander.jpg), Emilio Gómez Fernández, CC BY-SA 3.0
+- [Instituto-General-y-Tecnico-Santander.jpg](https://commons.wikimedia.org/wiki/File:Instituto-General-y-Tecnico-Santander.jpg), Acediscovery, CC BY 4.0
+- [Isla de la Torre (bahía de Santandé).jpg](https://commons.wikimedia.org/wiki/File:Isla_de_la_Torre_%28bah%C3%ADa_de_Santand%C3%A9%29.jpg), L'irlandés, CC BY-SA 3.0
+- [Isla de Mouro (16 de agosto de 2013, Santander) 04.JPG](https://commons.wikimedia.org/wiki/File:Isla_de_Mouro_%2816_de_agosto_de_2013,_Santander%29_04.JPG), Discasto, CC BY-SA 4.0
+- [Mercado del Este,Santander.jpg](https://commons.wikimedia.org/wiki/File:Mercado_del_Este,Santander.jpg), AVANTI, CC BY-SA 3.0
+- [Mirador Funicular rio de la Pila. Santander. Cantabria.Spain. Europe. - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Mirador_Funicular_rio_de_la_Pila._Santander._Cantabria.Spain._Europe._-_panoramio.jpg), jmghera, CC BY 3.0
+- [Monumento a la Mesa Zodiacal.jpg](https://commons.wikimedia.org/wiki/File:Monumento_a_la_Mesa_Zodiacal.jpg), LMLM, CC BY-SA 4.0
+- [Museo Municipal de Pinturas.Santander1.jpg](https://commons.wikimedia.org/wiki/File:Museo_Municipal_de_Pinturas.Santander1.jpg), AVANTI, CC BY-SA 3.0
+- [Museo Municipal de Pinturas.Santander2.jpg](https://commons.wikimedia.org/wiki/File:Museo_Municipal_de_Pinturas.Santander2.jpg), AVANTI, CC BY-SA 3.0
+- [Naves de Gamazo 1.jpg](https://commons.wikimedia.org/wiki/File:Naves_de_Gamazo_1.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Naves de Gamazo.jpg](https://commons.wikimedia.org/wiki/File:Naves_de_Gamazo.jpg), Jesús Gómez Fernández, CC BY 4.0
+- [Ntra Sra Consolacion@Santander.jpg](https://commons.wikimedia.org/wiki/File:Ntra_Sra_Consolacion@Santander.jpg), LMLM, CC BY-SA 3.0
+- [Our Lady Help of Christians Church, Santander, Cantabria, Spain.jpg](https://commons.wikimedia.org/wiki/File:Our_Lady_Help_of_Christians_Church,_Santander,_Cantabria,_Spain.jpg), Enrique López-Tamayo Biosca, CC BY 2.0
+- [Our Lady of Mount Carmel and Saint Teresa Church, Santander, Cantabria, Spain .jpg](https://commons.wikimedia.org/wiki/File:Our_Lady_of_Mount_Carmel_and_Saint_Teresa_Church,_Santander,_Cantabria,_Spain_.jpg), Enrique López-Tamayo Biosca, CC BY 2.0
+- [Palacete del Embarcadero.jpg](https://commons.wikimedia.org/wiki/File:Palacete_del_Embarcadero.jpg), Desmondrx, Public domain
+- [Palacio de Exposiciones y Congresos de Santander.jpg](https://commons.wikimedia.org/wiki/File:Palacio_de_Exposiciones_y_Congresos_de_Santander.jpg), Maria Victoria Gomez Fernandez, CC BY 2.5
+- [Palacio de la Magdalena.jpg](https://commons.wikimedia.org/wiki/File:Palacio_de_la_Magdalena.jpg), Fernandopascullo, CC BY 3.0
+- [Palacio de Pronillo.JPG](https://commons.wikimedia.org/wiki/File:Palacio_de_Pronillo.JPG), Heleperpat, CC BY-SA 3.0 es
+- [Palacio de Riva Herrera.JPG](https://commons.wikimedia.org/wiki/File:Palacio_de_Riva_Herrera.JPG), L'irlandés, CC BY-SA 3.0
+- [Palacio de Riva-Herrera (Santander).jpg](https://commons.wikimedia.org/wiki/File:Palacio_de_Riva-Herrera_%28Santander%29.jpg), Sbp92, CC BY-SA 3.0 es
+- [Panoramica Mercado de la Esperanza.jpg](https://commons.wikimedia.org/wiki/File:Panoramica_Mercado_de_la_Esperanza.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Panteon del Ingles 1, Santander, Spain.jpg](https://commons.wikimedia.org/wiki/File:Panteon_del_Ingles_1,_Santander,_Spain.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [ParlamentodeCantabria.jpg](https://commons.wikimedia.org/wiki/File:ParlamentodeCantabria.jpg), David, CC BY-SA 3.0 es
+- [PASARELA CALLE CARLOS HAYA. UNION CALLE CASTILLA-CALLE ALTA. SANTANDER. CANTABRIA.SPAIN.EUROPE - panoramio.jpg](https://commons.wikimedia.org/wiki/File:PASARELA_CALLE_CARLOS_HAYA._UNION_CALLE_CASTILLA-CALLE_ALTA._SANTANDER._CANTABRIA.SPAIN.EUROPE_-_panoramio.jpg), jmghera, CC BY 3.0
+- [Paseo Pereda - Santander.jpg](https://commons.wikimedia.org/wiki/File:Paseo_Pereda_-_Santander.jpg), Juan__, CC BY-SA 2.0
+- [Peninsula de La Magdalena.jpg](https://commons.wikimedia.org/wiki/File:Peninsula_de_La_Magdalena.jpg), Maria Victoria Gomez Fernandez, CC BY 2.5
+- [Playa de La Magdalena. Cantabria. Spain.Europe - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Playa_de_La_Magdalena._Cantabria._Spain.Europe_-_panoramio.jpg), jmghera, CC BY 3.0
+- [Playa de la Magdalena. Santander. Cantabria. Spain. Europe - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Playa_de_la_Magdalena._Santander._Cantabria._Spain._Europe_-_panoramio.jpg), jmghera, CC BY 3.0
+- [Playa Sardinero, Santander, Spain (2).jpg](https://commons.wikimedia.org/wiki/File:Playa_Sardinero,_Santander,_Spain_%282%29.jpg), Pedro Lopez from Ottawa, Canada, CC BY 2.0
+- [Plaza de toros de Santander.jpg](https://commons.wikimedia.org/wiki/File:Plaza_de_toros_de_Santander.jpg), LMLM, CC BY-SA 4.0
+- [Plaza Porticada - Santander.jpg](https://commons.wikimedia.org/wiki/File:Plaza_Porticada_-_Santander.jpg), www.viajar24h.com, CC BY 2.0
+- [Real Club de Regatas de Santander.jpg](https://commons.wikimedia.org/wiki/File:Real_Club_de_Regatas_de_Santander.jpg), L'irlandés, CC BY-SA 3.0
+- [Real Club Marítimo de Santander (Puertochico).jpg](https://commons.wikimedia.org/wiki/File:Real_Club_Mar%C3%ADtimo_de_Santander_%28Puertochico%29.jpg), Manuel Mohedano Torres, CC BY 3.0 es
+- [Regina - Santander.jpg](https://commons.wikimedia.org/wiki/File:Regina_-_Santander.jpg), Pedro Lopez, CC BY 2.0
+- [Santander - Banco de España 1.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Banco_de_Espa%C3%B1a_1.jpg), Zarateman, CC0
+- [Santander - Banco de España y Hotel Bahía.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Banco_de_Espa%C3%B1a_y_Hotel_Bah%C3%ADa.jpg), Zarateman, CC0
+- [Santander - Banco de Santander 1.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Banco_de_Santander_1.jpg), Zarateman, CC0
+- [Santander - Banco Mercantil 6.JPG](https://commons.wikimedia.org/wiki/File:Santander_-_Banco_Mercantil_6.JPG), Zarateman, CC0
+- [Santander - Caballerizas.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Caballerizas.jpg), Arriano60, Public domain
+- [Santander - Calle Familia Real.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Calle_Familia_Real.jpg), Tiia Monto, CC BY-SA 3.0
+- [Santander - Delegación de Hacienda.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Delegaci%C3%B3n_de_Hacienda.jpg), Zarateman, CC0
+- [Santander - Escuela Técnica Superior de Náutica.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Escuela_T%C3%A9cnica_Superior_de_N%C3%A1utica.jpg), Zarateman, CC0
+- [Santander - Fundación Marcelino Botín.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Fundaci%C3%B3n_Marcelino_Bot%C3%ADn.jpg), Zarateman, CC0
+- [Santander - Gobierno de Cantabria.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Gobierno_de_Cantabria.jpg), Zarateman, CC0
+- [Santander - Gran Hotel Sardinero 01.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Gran_Hotel_Sardinero_01.jpg), Zarateman, CC0
+- [Santander - Hotel Bahía.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Hotel_Bah%C3%ADa.jpg), Zarateman, CC0
+- [Santander - Iglesia de San Roque 1.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Iglesia_de_San_Roque_1.jpg), Zarateman, CC0
+- [Santander - Iglesia del Sagrado Corazon (Jesuitas) 26.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Iglesia_del_Sagrado_Corazon_%28Jesuitas%29_26.jpg), Zarateman, CC0
+- [Santander - Instituto General y Técnico.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Instituto_General_y_T%C3%A9cnico.jpg), Zarateman, CC0
+- [Santander - Mercado de México 1.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Mercado_de_M%C3%A9xico_1.jpg), Zarateman, CC0
+- [Santander - Mercado de México 2.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Mercado_de_M%C3%A9xico_2.jpg), Zarateman, CC0
+- [Santander - Museo Marítimo del Cantábrico 05.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Museo_Mar%C3%ADtimo_del_Cant%C3%A1brico_05.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Santander - Palacio de Festivales de Cantabria (engendro también conocido como "el perro panza arriba").jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Palacio_de_Festivales_de_Cantabria_%28engendro_tambi%C3%A9n_conocido_como_%22el_perro_panza_arriba%22%29.jpg), Zarateman, CC0
+- [Santander - Palacio del Marqués de Casa Pombo.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Palacio_del_Marqu%C3%A9s_de_Casa_Pombo.jpg), Zarateman, CC0
+- [Santander - Parroquia de Santa María de los Ángeles (Franciscanos) 01.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Parroquia_de_Santa_Mar%C3%ADa_de_los_%C3%81ngeles_%28Franciscanos%29_01.jpg), Zarateman, CC0
+- [Santander - Parroquia de Santa María de los Ángeles (Franciscanos) 02.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Parroquia_de_Santa_Mar%C3%ADa_de_los_%C3%81ngeles_%28Franciscanos%29_02.jpg), Zarateman, CC0
+- [Santander - Planetario, Escuela Técnica Superior de Náutica y Palacio de Festivales de Cantabria.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Planetario,_Escuela_T%C3%A9cnica_Superior_de_N%C3%A1utica_y_Palacio_de_Festivales_de_Cantabria.jpg), Zarateman, CC0
+- [Santander - Playa de la Magdalena 2.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Playa_de_la_Magdalena_2.jpg), Zarateman, CC0
+- [Santander - Plaza Porticada o de Pedro Velarde.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Plaza_Porticada_o_de_Pedro_Velarde.jpg), Zarateman, CC0
+- [Santander - Plaza Porticada, antigua sede de Caja Cantabria 1.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Plaza_Porticada,_antigua_sede_de_Caja_Cantabria_1.jpg), Zarateman, CC0
+- [Santander - port 2.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_port_2.jpg), Tiia Monto, CC BY-SA 3.0
+- [Santander - port.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_port.jpg), Tiia Monto, CC BY-SA 3.0
+- [Santander - Real Club Marítimo 1.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Real_Club_Mar%C3%ADtimo_1.jpg), Zarateman, CC0
+- [Santander - Real Club Marítimo 2.jpg](https://commons.wikimedia.org/wiki/File:Santander_-_Real_Club_Mar%C3%ADtimo_2.jpg), Zarateman, CC0
+- [Santander Cathedral 2021 - exterior panoramic.jpg](https://commons.wikimedia.org/wiki/File:Santander_Cathedral_2021_-_exterior_panoramic.jpg), Fernando, CC BY-SA 4.0
+- [Santander.Ayuntamiento edited.jpg](https://commons.wikimedia.org/wiki/File:Santander.Ayuntamiento_edited.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Banco.Mercantil.jpg](https://commons.wikimedia.org/wiki/File:Santander.Banco.Mercantil.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Edificio.de.Correos.jpg](https://commons.wikimedia.org/wiki/File:Santander.Edificio.de.Correos.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Isla.Magdalena.jpg](https://commons.wikimedia.org/wiki/File:Santander.Isla.Magdalena.jpg), Year of the dragon, CC BY-SA 3.0
+- [Santander.Monumento.Grua.jpg](https://commons.wikimedia.org/wiki/File:Santander.Monumento.Grua.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Palacio.de.Deportes.jpg](https://commons.wikimedia.org/wiki/File:Santander.Palacio.de.Deportes.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Plaza.Porticada.jpg](https://commons.wikimedia.org/wiki/File:Santander.Plaza.Porticada.jpg), author not named, CC BY-SA 3.0
+- [Santander.Universidad.Economicas.y.Derecho.jpg](https://commons.wikimedia.org/wiki/File:Santander.Universidad.Economicas.y.Derecho.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Universidad.Edificio.Interfacultativo.jpg](https://commons.wikimedia.org/wiki/File:Santander.Universidad.Edificio.Interfacultativo.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Universidad.Facultad.de.Ciencias.jpg](https://commons.wikimedia.org/wiki/File:Santander.Universidad.Facultad.de.Ciencias.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Universidad.Ingenieros.de.Caminos.Canales.y.Puertos.jpg](https://commons.wikimedia.org/wiki/File:Santander.Universidad.Ingenieros.de.Caminos.Canales.y.Puertos.jpg), Josep Panadero, CC BY-SA 3.0
+- [Santander.Universidad.Pabellon.de.Gobierno.jpg](https://commons.wikimedia.org/wiki/File:Santander.Universidad.Pabellon.de.Gobierno.jpg), Year of the dragon, CC BY-SA 3.0
+- [Tejado de Pronillo.JPG](https://commons.wikimedia.org/wiki/File:Tejado_de_Pronillo.JPG), Heleperpat, CC BY-SA 3.0 es
+- [Templete de música en los Jardines de Pereda.jpg](https://commons.wikimedia.org/wiki/File:Templete_de_m%C3%BAsica_en_los_Jardines_de_Pereda.jpg), Emilio Gómez Fernández, CC BY-SA 4.0
+- [Universidad Cantabria Telecomunicaciones.jpg](https://commons.wikimedia.org/wiki/File:Universidad_Cantabria_Telecomunicaciones.jpg), P. B. Obregón, CC BY-SA 4.0
+- [University-Cantabria-School-Civil-Engineering.jpg](https://commons.wikimedia.org/wiki/File:University-Cantabria-School-Civil-Engineering.jpg), Acediscovery, CC BY 4.0

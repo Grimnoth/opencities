@@ -1,0 +1,62 @@
+{
+  "id": "w61570720",
+  "name": "Pacific Southwest Building",
+  "by": "fredericktommymartinez",
+  "facts": {
+    "height": {
+      "value": 67.36,
+      "source": "https://en.wikipedia.org/wiki/Pacific_Southwest_Building",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/61570720",
+    "https://en.wikipedia.org/wiki/Pacific_Southwest_Building",
+    "https://commons.wikimedia.org/wiki/File:Fresno_Pacific_Towers.jpg",
+    "https://commons.wikimedia.org/wiki/File:Security_Bank_Building,_Pacific_Southwest_Building.jpg",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "Wikipedia gives the roof as 67.36 m and the antenna as 96 m. The height here is the roof; the antenna is left out. The 2021 scan drew 23.5 m. OpenStreetMap's named part sits partly outside this outline, so the whole mapped outline is drawn as the tower. Beige walls are from the Commons photos.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.7350203,
+          -119.790844
+        ],
+        [
+          36.7348631,
+          -119.7906759
+        ],
+        [
+          36.7347149,
+          -119.7908945
+        ],
+        [
+          36.7345038,
+          -119.7906703
+        ],
+        [
+          36.734661,
+          -119.7904405
+        ],
+        [
+          36.7347104,
+          -119.7904909
+        ],
+        [
+          36.7348317,
+          -119.7903172
+        ],
+        [
+          36.7351506,
+          -119.7906591
+        ]
+      ],
+      "top": 67.36,
+      "wall": "#cfc3b0",
+      "roofColor": "#b7aa98",
+      "windows": "separate"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "id": "w59587118",
+  "name": "Old Fresno Water Tower",
+  "by": "fredericktommymartinez",
+  "facts": {
+    "height": {
+      "value": 33.2,
+      "source": "https://historicfresno.org/nrhp/wtrtwr.htm",
+      "checked": "2026-12-31"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/59587118",
+    "https://historicfresno.org/nrhp/wtrtwr.htm",
+    "https://en.wikipedia.org/wiki/Old_Fresno_Water_Tower",
+    "https://commons.wikimedia.org/wiki/File:2009-0725-CA-FresnoWaterTower-F.jpg",
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "Historic Fresno says the tower stands 109 feet high. The 2021 laser scan read 31 m, likely missing the tile roof and weathervane. The shaft is drawn narrower than the tank, with the balcony about halfway up and a pointed roof, estimated from the Commons photo. Cream walls and a dark roof are from that photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.7392394,
+          -119.7871869
+        ],
+        [
+          36.7392491,
+          -119.7872031
+        ],
+        [
+          36.7392491,
+          -119.7872394
+        ],
+        [
+          36.7392394,
+          -119.7872556
+        ],
+        [
+          36.73922,
+          -119.7872758
+        ],
+        [
+          36.7391909,
+          -119.7872758
+        ],
+        [
+          36.739178,
+          -119.7872636
+        ],
+        [
+          36.739165,
+          -119.7872354
+        ],
+        [
+          36.7391618,
+          -119.7872152
+        ],
+        [
+          36.7391747,
+          -119.7871829
+        ],
+        [
+          36.7392038,
+          -119.7871668
+        ],
+        [
+          36.739233,
+          -119.7871789
+        ]
+      ],
+      "top": 18,
+      "wall": "#e6dcc8",
+      "roofColor": "#e6dcc8",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          36.7392514,
+          -119.7871728
+        ],
+        [
+          36.7392648,
+          -119.7871953
+        ],
+        [
+          36.7392648,
+          -119.7872457
+        ],
+        [
+          36.7392514,
+          -119.7872681
+        ],
+        [
+          36.7392244,
+          -119.7872962
+        ],
+        [
+          36.739184,
+          -119.7872962
+        ],
+        [
+          36.739166,
+          -119.7872793
+        ],
+        [
+          36.739148,
+          -119.7872401
+        ],
+        [
+          36.7391436,
+          -119.7872121
+        ],
+        [
+          36.7391615,
+          -119.7871672
+        ],
+        [
+          36.7392019,
+          -119.7871448
+        ],
+        [
+          36.7392424,
+          -119.7871616
+        ]
+      ],
+      "base": 18,
+      "top": 28.4,
+      "wall": "#e6dcc8",
+      "roofColor": "#e6dcc8",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          36.7392514,
+          -119.7871728
+        ],
+        [
+          36.7392648,
+          -119.7871953
+        ],
+        [
+          36.7392648,
+          -119.7872457
+        ],
+        [
+          36.7392514,
+          -119.7872681
+        ],
+        [
+          36.7392244,
+          -119.7872962
+        ],
+        [
+          36.739184,
+          -119.7872962
+        ],
+        [
+          36.739166,
+          -119.7872793
+        ],
+        [
+          36.739148,
+          -119.7872401
+        ],
+        [
+          36.7391436,
+          -119.7872121
+        ],
+        [
+          36.7391615,
+          -119.7871672
+        ],
+        [
+          36.7392019,
+          -119.7871448
+        ],
+        [
+          36.7392424,
+          -119.7871616
+        ]
+      ],
+      "base": 28.4,
+      "top": 33.2,
+      "wall": "#e6dcc8",
+      "roof": "pointed",
+      "roofHeight": 4.8,
+      "roofColor": "#3f3a36",
+      "windows": "none"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "us/fresno",
+  "name": "Fresno",
+  "region": "California",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Fresno",
+      "region": "加利福尼亚州"
+    },
+    "es": {
+      "name": "Fresno",
+      "region": "California"
+    },
+    "fr": {
+      "name": "Fresno",
+      "region": "Californie"
+    },
+    "ja": {
+      "name": "フレズノー",
+      "region": "カリフォルニア州"
+    },
+    "de": {
+      "name": "Fresno",
+      "region": "Kalifornien"
+    },
+    "pt": {
+      "name": "Fresno",
+      "region": "Califórnia"
+    },
+    "it": {
+      "name": "Fresno",
+      "region": "California"
+    },
+    "ko": {
+      "name": "Fresno",
+      "region": "캘리포니아"
+    },
+    "hi": {
+      "name": "Fresno",
+      "region": "कैलिफ़ोर्निया"
+    },
+    "pl": {
+      "name": "Fresno",
+      "region": "Kalifornia"
+    },
+    "ru": {
+      "name": "Фресно",
+      "region": "Калифорния"
+    },
+    "he": {
+      "name": "פרזנו",
+      "region": "קליפורניה"
+    },
+    "fi": {
+      "name": "Fresno",
+      "region": "Kalifornia"
+    },
+    "ar": {
+      "name": "فريسنو",
+      "region": "كاليفورنيا"
+    },
+    "id": {
+      "name": "Fresno",
+      "region": "California"
+    },
+    "tr": {
+      "name": "Fresno",
+      "region": "Kaliforniya"
+    },
+    "vi": {
+      "name": "Fresno",
+      "region": "Ca Li"
+    },
+    "ne": {
+      "name": "Fresno",
+      "region": "क्यालिफोर्निया"
+    },
+    "th": {
+      "name": "Fresno",
+      "region": "รัฐแคลิฟอร์เนีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    36.73944,
+    -119.78483
+  ],
+  "reach": 6000,
+  "population": 520052,
+  "populationSource": "https://www.openstreetmap.org/relation/112443",
+  "qualifies": "Fresno has about 520,052 people.",
+  "osm": "relation/112443",
+  "wikidata": "Q43301",
+  "within": null,
+  "alone": {
+    "source": "https://en.wikipedia.org/wiki/Fresno,_California",
+    "checked": "2026-12-31"
+  },
+  "style": "city",
+  "maintainers": [
+    "fredericktommymartinez"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 28829,
+    "drawn": 26000,
+    "recorded": 30,
+    "floors": 1581,
+    "guessed": 24389,
+    "sections": 326,
+    "bridges": 827,
+    "trees": 44083,
+    "mappedTrees": 445,
+    "canopy": 18071,
+    "measured": 25872,
+    "notMeasured": 126
+  },
+  "relief": 21,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where wild grass grows on the hills"
+    },
+    {
+      "name": "World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)",
+      "license": "CC BY 4.0",
+      "url": "https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree",
+      "used": "Average rain and warmth, for how wild grass looks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2021 laser scan"
+    }
+  ],
+  "measured": "2026-12-31",
+  "heights": "Measured by the 2021 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      36.73921,
+      -119.78722
+    ],
+    "facing": 210,
+    "distance": 380,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      36.73848,
+      -119.78722
+    ],
+    "facing": 0,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w59587118","name":"Old Fresno Water Tower","wikidata":"Q15263783","names":{}},
+    {"id":"w61538958","name":"Tower Theatre","wikidata":"Q7829742","names":{"es":"Tower Theatre","fr":"Tower Theatre","de":"Tower Theatre"}},
+    {"id":"w183655014","name":"Warnors Theatre","wikidata":"Q7969843","names":{"es":"Warnors Theatre","fr":"Warnors Theatre","de":"Warnors Theatre"}},
+    {"id":"w183655030","name":"Santa Fe Passenger Depot","wikidata":"Q3096490","names":{"fr":"Gare de Fresno","hi":"फ़्रेज़्नो स्टेशन","pl":"Fresno"}},
+    {"id":"w436810030","name":"Selland Arena","wikidata":"Q2268406","names":{"zh":"塞兰德体育馆","fr":"Selland Arena","ja":"セランド・アリーナ","de":"Selland Arena","ko":"셀랜드 아레나"}}
+  ]
+}

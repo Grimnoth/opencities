@@ -73,14 +73,28 @@ export function footOf(volumes) {
   });
 }
 
+/** Whether a contour line of the towns' map has a height. Where nobody filled it in, it says exactly 0, also halfway up a mountain. The shore comes from `islandSea` instead. */
+export const isHeight = (z) => z !== 0 && z > -5 && z < 1500;
+
+/** Leaves out the corners of a contour line whose height was mistyped, such as 18 among lines of 176 to 194 m: at least six corners of other lines lie within 40 m, and every one is over 60 m higher or lower. */
+export function withoutTypos(corners) {
+  const CELL = 0.0005, key = (i, j) => i * 1e6 + j, at = (v) => Math.floor(v / CELL), grid = new Map();
+  for (const q of corners) { const k = key(at(q[1]), at(q[0])); (grid.get(k) ?? grid.set(k, []).get(k)).push(q); }
+  return corners.filter(([x, y, z]) => {
+    let others = 0;
+    for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) for (const q of grid.get(key(at(y) + i, at(x) + j)) ?? []) if (q[2] !== z && Math.hypot((q[0] - x) * KY * Math.cos((y * Math.PI) / 180), (q[1] - y) * KY) < 40) { if (Math.abs(q[2] - z) <= 60) return true; others++; }
+    return others < 6;
+  });
+}
+
 /** The corners of a town's contour lines, about every 10 m, as [longitude, latitude, height, true]. */
 export async function townLines(box, turn) {
   const near = within(box, turn, 0.006), out = [];
   for (const [, rings] of readSolids((await layer("SITR2K_CTN_H_Orografia", "H1_L"))("shp"), within(box, turn, 0.03))) for (const line of rings) {
     let last;
-    for (const [x, y, z] of line) if (!last || Math.hypot(x - last[0], y - last[1]) > 10) { last = [x, y]; if (z > -5 && z < 1500 && near([x, y])) out.push([...turn(x, y), z, true]); }
+    for (const [x, y, z] of line) if (!last || Math.hypot(x - last[0], y - last[1]) > 10) { last = [x, y]; if (isHeight(z) && near([x, y])) out.push([...turn(x, y), z, true]); }
   }
-  return out;
+  return withoutTypos(out);
 }
 
 /** The island's spot heights, and the corners of its contour lines about every 20 m, as [longitude, latitude, height, which line]. */
@@ -92,6 +106,43 @@ export async function islandSpots(box) {
     for (const [x, y, z] of line) if (!last || Math.hypot(x - last[0], y - last[1]) > 20) { last = [x, y]; if (z > -5 && z < 1500 && near([x, y])) out.push([...fromUtm33(x, y), z, true]); }
   }
   return out;
+}
+
+/** What `islandSea` makes of the sea's outlines, as rings of [longitude, latitude]. `on` says which spots of the shore to keep. */
+export function shoreOf(list, on = () => true) {
+  const rings = list.map((ring) => ({ ring, box: boxOf(ring) })), line = [];
+  for (const { ring } of rings) for (let i = 1; i < ring.length; i++) {
+    const [[ax, ay], [bx, by]] = [ring[i - 1], ring[i]], l = Math.hypot((bx - ax) * Math.cos((ay * Math.PI) / 180), by - ay) * KY, n = Math.ceil(l / 8);
+    // A longer side is the edge of a sheet of the map, not a shore.
+    if (l < 150) for (let k = 0; k < n; k++) { const p = [ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n]; if (on(p)) line.push([...p, 0, true]); }
+  }
+  return { line, wet: (lat, lon) => rings.some(({ ring, box: q }) => lon >= q[0] && lon <= q[2] && lat >= q[1] && lat <= q[3] && inside([lon, lat], ring)) };
+}
+
+/** Whether a water shape on the island's map is the sea. The same layer holds ponds (C004) and rivers (C006), and the coast (C005) of small islands, which have another name or none. */
+export const isSea = ({ code, name, area }) => code === "C005" && (/^mar/i.test(name) || area > 200_000);
+
+/** The edge of a pond or a salt pan, every 8 m, as [longitude, latitude, height, true]. Its corners carry the height of the water. */
+export function poolEdge(ring) {
+  const out = [];
+  for (let i = 1; i < ring.length; i++) {
+    const [[ax, ay, az], [bx, by, bz]] = [ring[i - 1], ring[i]], n = Math.max(1, Math.ceil(Math.hypot((bx - ax) * Math.cos((ay * Math.PI) / 180), by - ay) * KY / 8));
+    for (let k = 0; k < n; k++) out.push([ax + ((bx - ax) * k) / n, ay + ((by - ay) * k) / n, Math.round((az + ((bz - az) * k) / n) * 10) / 10, true]);
+  }
+  return out;
+}
+
+/** The water on the island's map. `line` is the shore, every 8 m at a height of 0, for `groundFrom`. The survey has no heights at sea, so without it a steep coast goes on rising offshore. The edges of ponds and salt pans follow at their own heights. `wet` says whether a spot lies in the sea. */
+export async function islandSea(box) {
+  const near = ([x, y]) => { const [lon, lat] = fromUtm33(x, y); return lat > box[0] - 0.2 && lat < box[2] + 0.2 && lon > box[1] - 0.2 && lon < box[3] + 0.2; }, on = within(box, (lon, lat) => [lon, lat], 0.006), rings = [], pools = [];
+  const open = await layer("CTR_ATA_2012_2013_C_Acque", "_2_A"), field = readTable(open("dbf")), size = (r) => Math.abs(r.reduce((t, [x, y], i) => { const [a, b] = r[(i + 1) % r.length]; return t + (x - r[0][0]) * (b - r[0][1]) - (a - r[0][0]) * (y - r[0][1]); }, 0) / 2);
+  for (const [row, list] of readSolids(open("shp"), near)) for (const r of list) {
+    const code = field(row, "CODICE"), ring = r.map(([x, y, z]) => [...fromUtm33(x, y), z]);
+    if (isSea({ code, name: (field(row, "TOPONIMO") ?? "").trim(), area: size(r) })) rings.push(ring.map(([lon, lat]) => [lon, lat]));
+    else if (code !== "C005") pools.push(...poolEdge(ring).filter(on));
+  }
+  const sea = shoreOf(rings, on);
+  return { ...sea, line: [...sea.line, ...pools] };
 }
 
 /** The ground between spot heights and contour lines, as a function of latitude and longitude. A contour line has hundreds of corners of one height, so only its nearest corner counts, or every slope would turn into steps. Undefined where nothing is within `far` meters. */
@@ -207,4 +258,10 @@ export const islandRoofs = ({ ground, roof, doubt }) => async (buildings, box, {
     added++;
   }
   return { added, differ: differ.sort((a, b) => b[0] - a[0]).map(([, d]) => d) };
+};
+
+/** How high an outline stands above the ground around it by the island's map, for `byPlots`. Null where the map has no roof there, or one that can't be right. */
+export const islandLevels = (ground) => async (box, say) => {
+  const levelOf = roofLevels(await islandSolids(box)), under = await ground(box, say);
+  return (line) => { const top = levelOf(line), [lon, lat] = middle(line), low = under(lat, lon), m = top === null || low === undefined ? NaN : Math.round((top - low) * 10) / 10; return m >= 3 && m <= 40 ? m : null; };
 };

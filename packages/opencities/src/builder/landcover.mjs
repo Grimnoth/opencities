@@ -5,6 +5,8 @@ import { getBytes } from "./net.mjs";
 const FILES = "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_";
 /** The credit for it. */
 export const WORLDCOVER = { name: "ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities", license: "CC BY 4.0", url: "https://esa-worldcover.org/en/data-access", used: "Forest and mangroves that OpenStreetMap doesn't have" };
+/** The credit for its grass, see `grassFrom`. */
+export const GRASSLAND = { ...WORLDCOVER, used: "Where wild grass grows on the hills" };
 /** Trees and mangroves, in its list of kinds. Plantations of rubber and oil palm count as trees. */
 const WOODED = new Set([10, 95]);
 /** Every file is 3 degrees wide, in squares of 1/12000 of a degree. */
@@ -88,7 +90,8 @@ function plain(ring, off) {
 async function coverIn([s, w, n, e], step) {
   const files = new Map(), wide = Math.ceil((e - w) * PER / step) * step, high = Math.ceil((n - s) * PER / step) * step;
   const spot = (lat, lon) => { const a = Math.floor(lat / DEGREES) * DEGREES, b = Math.floor(lon / DEGREES) * DEGREES; return [`${a}/${b}`, a, b, Math.min(ACROSS - 1, Math.floor((lon - b) * PER)), Math.min(ACROSS - 1, Math.floor((a + DEGREES - lat) * PER))]; };
-  for (let y = 0; y <= high; y += 256) for (let x = 0; x <= wide; x += 256) for (const [dy, dx] of [[0, 0], [255, 0], [0, 255], [255, 255]]) {
+  // The last tiles of a file are only 160 squares wide, so the steps are smaller than that.
+  for (let y = 0; y <= high; y += 128) for (let x = 0; x <= wide; x += 128) for (const [dy, dx] of [[0, 0], [127, 0], [0, 127], [127, 127]]) {
     const [k, a, b, i, j] = spot(n - (y + dy + 0.5) / PER, w + (x + dx + 0.5) / PER);
     if (!files.has(k)) files.set(k, await open(a, b));
     const f = files.get(k);
@@ -111,9 +114,9 @@ export async function woodsFrom([s, w, n, e], say = () => {}, rock = () => false
 
 /** Grassland in its list of kinds. It counts lawns too, so whoever asks leaves those out with `keep`. */
 const GRASS = 30;
-/** Grass inside a box, as rings of { lat, lon }. Patches under about 1,500 square meters are left out, and holes under about 500 are filled. `read` gives the kind of land at a spot, for a test. */
+/** Grass inside a box, as rings of { lat, lon }. Patches under about 3,000 square meters, mostly yards, are left out, and holes under about 500 are filled. `read` gives the kind of land at a spot, for a test. */
 export async function grassFrom([s, w, n, e], keep, read) {
   const kind = read ?? (await coverIn([s, w, n, e], 1)), wide = Math.ceil((e - w) * PER), high = Math.ceil((n - s) * PER), marked = [];
   for (let y = 0; y < high; y++) for (let x = 0; x < wide; x++) { const at = { lat: n - (y + 0.5) / PER, lon: w + (x + 0.5) / PER }; if (kind(at.lat, at.lon) === GRASS && keep(at)) marked.push(y * wide + x); }
-  return outlinesOf(marked, wide, high, { least: 20, clearing: 7 }).map((r) => plain(r, 0.6)).filter((r) => r.length > 2).map((r) => r.map(([x, y]) => ({ lat: n - y / PER, lon: w + x / PER })));
+  return outlinesOf(marked, wide, high, { least: 40, clearing: 7 }).map((r) => plain(r, 0.6)).filter((r) => r.length > 2).map((r) => r.map(([x, y]) => ({ lat: n - y / PER, lon: w + x / PER })));
 }

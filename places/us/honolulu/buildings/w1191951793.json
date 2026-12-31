@@ -1,0 +1,239 @@
+{
+ "id": "w1191951793",
+ "name": "Maguro-ya",
+ "by": "andyszy",
+ "facts": {
+  "height": {
+   "value": 5.4,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-31"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/1191951793",
+  "https://3650waialae.com/wp-content/uploads/sites/13/2024/06/2017-07-16-Waialae-Field-Seminar-REPORT-FINAL.pdf"
+ ],
+ "notes": "Mapped footprint and 2020 USGS roof heights. The painted piers, display glazing and cornice are estimates based on the Waiʻalae field survey (pp. 18–19), not individual shop fittings.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.2828696,
+     -157.7999995
+    ],
+    [
+     21.2828102,
+     -157.7998795
+    ],
+    [
+     21.2830243,
+     -157.7997572
+    ],
+    [
+     21.2830838,
+     -157.7998773
+    ]
+   ],
+   "top": 5.4,
+   "wall": "#c6b7a0",
+   "windows": "none",
+   "roofColor": "#a9a69e"
+  },
+  {
+   "outline": [
+    [
+     21.2830838,
+     -157.7998773
+    ],
+    [
+     21.2830243,
+     -157.7997572
+    ],
+    [
+     21.2830253,
+     -157.7997567
+    ],
+    [
+     21.2830848,
+     -157.7998767
+    ]
+   ],
+   "top": 2,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830838,
+     -157.7998773
+    ],
+    [
+     21.2830243,
+     -157.7997572
+    ],
+    [
+     21.2830253,
+     -157.7997567
+    ],
+    [
+     21.2830848,
+     -157.7998767
+    ]
+   ],
+   "base": 2,
+   "top": 2.9,
+   "wall": "#718386",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830838,
+     -157.7998773
+    ],
+    [
+     21.2830243,
+     -157.7997572
+    ],
+    [
+     21.2830287,
+     -157.7997547
+    ],
+    [
+     21.2830882,
+     -157.7998748
+    ]
+   ],
+   "base": 2.9,
+   "top": 3.2,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830838,
+     -157.7998773
+    ],
+    [
+     21.2830243,
+     -157.7997572
+    ],
+    [
+     21.2830267,
+     -157.7997559
+    ],
+    [
+     21.2830862,
+     -157.7998759
+    ]
+   ],
+   "base": 5.2,
+   "top": 5.4,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830838,
+     -157.7998773
+    ],
+    [
+     21.2830822,
+     -157.799874
+    ],
+    [
+     21.2830846,
+     -157.7998727
+    ],
+    [
+     21.2830862,
+     -157.7998759
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#c6b7a0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830645,
+     -157.7998383
+    ],
+    [
+     21.2830629,
+     -157.7998351
+    ],
+    [
+     21.2830653,
+     -157.7998337
+    ],
+    [
+     21.2830669,
+     -157.799837
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#c6b7a0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830452,
+     -157.7997994
+    ],
+    [
+     21.2830436,
+     -157.7997962
+    ],
+    [
+     21.283046,
+     -157.7997948
+    ],
+    [
+     21.2830476,
+     -157.799798
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#c6b7a0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2830259,
+     -157.7997605
+    ],
+    [
+     21.2830243,
+     -157.7997572
+    ],
+    [
+     21.2830267,
+     -157.7997559
+    ],
+    [
+     21.2830283,
+     -157.7997591
+    ]
+   ],
+   "top": 2.9,
+   "wall": "#c6b7a0",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n10942442280",
+      "name": "Sapkota Bhada Pasal",
+      "kind": "utensils",
+      "at": [
+        28.22062,
+        83.6782
+      ],
+      "address": "Pragati Marga",
+      "hours": "Mo-Su 08:00-22:00"
+    },
+    {
+      "id": "n11434589618",
+      "name": "Manakamana Photo And Stationary",
+      "kind": "photo",
+      "at": [
+        28.2204,
+        83.67777
+      ],
+      "hours": "06:00-22:00"
+    },
+    {
+      "id": "n11982599560",
+      "name": "Sakura Restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.18305,
+        83.62031
+      ]
+    },
+    {
+      "id": "n13226983001",
+      "name": "The Cliff - Bungy jumping",
+      "kind": "travel_agency",
+      "at": [
+        28.22333,
+        83.67467
+      ]
+    },
+    {
+      "id": "n14324964691",
+      "name": "Subedi Tailoring Center",
+      "kind": "tailor",
+      "at": [
+        28.21514,
+        83.67823
+      ],
+      "level": "0",
+      "checked": "2026-10-26"
+    },
+    {
+      "id": "n4325622943",
+      "name": "Gandaki Bikas Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        28.21848,
+        83.67843
+      ]
+    },
+    {
+      "id": "n4763211069",
+      "name": "Dreamland restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.21871,
+        83.67989
+      ]
+    },
+    {
+      "id": "n6055556926",
+      "name": "Patichaur Biu Bisadi Kendra",
+      "kind": "agrarian",
+      "at": [
+        28.27196,
+        83.73672
+      ]
+    },
+    {
+      "id": "n6056501470",
+      "name": "Sharma Kirana and Tarkari",
+      "kind": "convenience",
+      "at": [
+        28.2729,
+        83.73784
+      ]
+    },
+    {
+      "id": "n6056501471",
+      "name": "sangita Silai Katai Tatha Prasicchad Kendra",
+      "kind": "tailor",
+      "at": [
+        28.27279,
+        83.73783
+      ]
+    },
+    {
+      "id": "n6056501483",
+      "name": "Priya Silai Bunai",
+      "kind": "tailor",
+      "at": [
+        28.27239,
+        83.73782
+      ]
+    },
+    {
+      "id": "n6056501484",
+      "name": "Deurali Fresh House",
+      "kind": "butcher",
+      "at": [
+        28.27235,
+        83.73782
+      ]
+    },
+    {
+      "id": "n6056501498",
+      "name": "Pabitra Tailors",
+      "kind": "tailor",
+      "at": [
+        28.27217,
+        83.73789
+      ]
+    },
+    {
+      "id": "n6056501499",
+      "name": "Ram Laxman Restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.27177,
+        83.73789
+      ]
+    },
+    {
+      "id": "n6058237677",
+      "name": "Hotel 2 Star",
+      "kind": "restaurant",
+      "at": [
+        28.26308,
+        83.72385
+      ]
+    },
+    {
+      "id": "n6058237779",
+      "name": "Malla Fancy Store",
+      "kind": "clothes",
+      "at": [
+        28.27196,
+        83.73675
+      ]
+    },
+    {
+      "id": "n6058237781",
+      "name": "Kamana Fresh house",
+      "kind": "butcher",
+      "at": [
+        28.27201,
+        83.73682
+      ]
+    },
+    {
+      "id": "n6058237782",
+      "name": "Didi Bahini Restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.27199,
+        83.73689
+      ]
+    },
+    {
+      "id": "n6059332201",
+      "name": "Patikhola Bahuudhyasiya sahari",
+      "kind": "bank",
+      "at": [
+        28.24678,
+        83.72099
+      ]
+    },
+    {
+      "id": "n6062778852",
+      "name": "Chandika Coffee Sahakari",
+      "kind": "bank",
+      "at": [
+        28.2607,
+        83.73591
+      ]
+    },
+    {
+      "id": "n6063098677",
+      "name": "Jay Durga store",
+      "kind": "convenience",
+      "at": [
+        28.27113,
+        83.73549
+      ]
+    },
+    {
+      "id": "n6063098679",
+      "name": "Dependra Electronics And Kirana pasal",
+      "kind": "electronics",
+      "at": [
+        28.27107,
+        83.73533
+      ]
+    },
+    {
+      "id": "n6063098682",
+      "name": "Kuwar Fancy Store",
+      "kind": "clothes",
+      "at": [
+        28.27155,
+        83.73649
+      ]
+    },
+    {
+      "id": "n6063098683",
+      "name": "Bajung Vada Pasal",
+      "kind": "houseware",
+      "at": [
+        28.27191,
+        83.73662
+      ]
+    },
+    {
+      "id": "n6063098684",
+      "name": "Poon Kirana",
+      "kind": "convenience",
+      "at": [
+        28.27193,
+        83.73668
+      ]
+    },
+    {
+      "id": "n6063863205",
+      "name": "Parbat Bhanchhaa Ghar and Restaurant`",
+      "kind": "restaurant",
+      "at": [
+        28.25671,
+        83.71939
+      ]
+    },
+    {
+      "id": "n6064033624",
+      "name": "Pang Khurkot Sun Chadi Pasal",
+      "kind": "jewelry",
+      "at": [
+        28.2718,
+        83.73777
+      ]
+    },
+    {
+      "id": "n6064033625",
+      "name": "Lila Bhada Pasal",
+      "kind": "houseware",
+      "at": [
+        28.27184,
+        83.73761
+      ]
+    },
+    {
+      "id": "n6064033630",
+      "name": "Hamal Fresh House",
+      "kind": "butcher",
+      "at": [
+        28.27215,
+        83.73776
+      ]
+    },
+    {
+      "id": "n6064033637",
+      "name": "Hamal Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        28.27211,
+        83.73766
+      ]
+    },
+    {
+      "id": "n6064033645",
+      "name": "Sharma Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        28.2721,
+        83.73757
+      ]
+    },
+    {
+      "id": "n6064033710",
+      "name": "Patichaur Dudh Utpadak Samiti",
+      "kind": "dairy",
+      "at": [
+        28.27184,
+        83.73739
+      ]
+    },
+    {
+      "id": "n6064033711",
+      "name": "Modi Khola Krishi sahakari Sanstha",
+      "kind": "bank",
+      "at": [
+        28.27181,
+        83.7374
+      ]
+    },
+    {
+      "id": "n6064033717",
+      "name": "Deependra and Arjun Kapada Pasal",
+      "kind": "clothes",
+      "at": [
+        28.27208,
+        83.73748
+      ]
+    },
+    {
+      "id": "n6064033718",
+      "name": "Mitra Kapada Pasal",
+      "kind": "clothes",
+      "at": [
+        28.27206,
+        83.73741
+      ]
+    },
+    {
+      "id": "n6064033719",
+      "name": "Mama Tailoring Centre",
+      "kind": "tailor",
+      "at": [
+        28.27206,
+        83.73732
+      ]
+    },
+    {
+      "id": "n6064125475",
+      "name": "Deurali Kirana Tatha Falful Pasal",
+      "kind": "convenience",
+      "at": [
+        28.27253,
+        83.73784
+      ]
+    },
+    {
+      "id": "n6064125476",
+      "name": "Saphal Game House",
+      "kind": "video_games",
+      "at": [
+        28.27239,
+        83.73791
+      ]
+    },
+    {
+      "id": "n6064125478",
+      "name": "Ismita Silai Katai",
+      "kind": "tailor",
+      "at": [
+        28.27223,
+        83.73789
+      ]
+    },
+    {
+      "id": "n6064125479",
+      "name": "Darshan Darpan Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        28.2721,
+        83.73788
+      ]
+    },
+    {
+      "id": "n6064125617",
+      "name": "Ram Laxman Electronics",
+      "kind": "mobile_phone",
+      "at": [
+        28.27176,
+        83.73791
+      ]
+    },
+    {
+      "id": "n6064125618",
+      "name": "Sangharsha Khaja Ghar",
+      "kind": "fast_food",
+      "at": [
+        28.27179,
+        83.73783
+      ]
+    },
+    {
+      "id": "n6065290129",
+      "name": "Chapagain Kapada Pasal",
+      "kind": "clothes",
+      "at": [
+        28.27209,
+        83.73795
+      ]
+    },
+    {
+      "id": "n6065290130",
+      "name": "Chapagain Electronics and Mobile Shop",
+      "kind": "electronics",
+      "at": [
+        28.27208,
+        83.73797
+      ]
+    },
+    {
+      "id": "n6065290132",
+      "name": "भरत किराना",
+      "kind": "convenience",
+      "at": [
+        28.27182,
+        83.73769
+      ]
+    },
+    {
+      "id": "n6065816637",
+      "name": "Namuna Fresh House",
+      "kind": "butcher",
+      "at": [
+        28.25818,
+        83.72006
+      ]
+    },
+    {
+      "id": "n6065956939",
+      "name": "Jana Sewa Malla Store",
+      "kind": "convenience",
+      "at": [
+        28.27179,
+        83.73646
+      ]
+    },
+    {
+      "id": "n6065956940",
+      "name": "Ranjana and Sapana Stores",
+      "kind": "convenience",
+      "at": [
+        28.27175,
+        83.73639
+      ]
+    },
+    {
+      "id": "n6065956941",
+      "name": "Abinash Photo Studio",
+      "kind": "photo",
+      "at": [
+        28.27177,
+        83.73642
+      ]
+    },
+    {
+      "id": "n6065956951",
+      "name": "Bajung Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        28.27169,
+        83.73618
+      ]
+    },
+    {
+      "id": "n6065956952",
+      "name": "Adhikari Tarkari Pasal and Fresh House",
+      "kind": "greengrocer",
+      "at": [
+        28.27166,
+        83.7361
+      ]
+    },
+    {
+      "id": "n6065956954",
+      "name": "KC Cosmetic and Fancy Store",
+      "kind": "cosmetics",
+      "at": [
+        28.27118,
+        83.73602
+      ]
+    },
+    {
+      "id": "n6065956955",
+      "name": "Subedi Fancy and Cosmetic",
+      "kind": "cosmetics",
+      "at": [
+        28.27144,
+        83.73619
+      ]
+    },
+    {
+      "id": "n6065956956",
+      "name": "Bhawana Silai katai And training center",
+      "kind": "tailor",
+      "at": [
+        28.27147,
+        83.73625
+      ]
+    },
+    {
+      "id": "n6065956957",
+      "name": "Raj Kirana",
+      "kind": "convenience",
+      "at": [
+        28.27149,
+        83.73626
+      ]
+    },
+    {
+      "id": "n6065956961",
+      "name": "Kc brother and son hardware",
+      "kind": "hardware",
+      "at": [
+        28.27165,
+        83.7368
+      ]
+    },
+    {
+      "id": "n6065956978",
+      "name": "Laxmi",
+      "kind": "hardware",
+      "at": [
+        28.27158,
+        83.73598
+      ]
+    },
+    {
+      "id": "n6065956979",
+      "name": "New Samundra Fancy Store",
+      "kind": "clothes",
+      "at": [
+        28.27177,
+        83.73628
+      ]
+    },
+    {
+      "id": "n6065956982",
+      "name": "Bajung Pustak and kirana",
+      "kind": "stationery",
+      "at": [
+        28.27196,
+        83.73671
+      ]
+    },
+    {
+      "id": "n6069731345",
+      "name": "Biswaas Khaja Ghar",
+      "kind": "restaurant",
+      "at": [
+        28.25691,
+        83.71951
+      ]
+    },
+    {
+      "id": "n6518457500",
+      "name": "Angel Bakery",
+      "kind": "bakery",
+      "at": [
+        28.22107,
+        83.67893
+      ]
+    },
+    {
+      "id": "n6518471223",
+      "name": "Dreamland Cafe",
+      "kind": "cafe",
+      "at": [
+        28.22161,
+        83.67913
+      ]
+    },
+    {
+      "id": "n6518476608",
+      "name": "Shivalaya Mart",
+      "kind": "supermarket",
+      "at": [
+        28.21654,
+        83.67811
+      ]
+    },
+    {
+      "id": "n9619748629",
+      "name": "Paiyunpata Ayurveda",
+      "kind": "pharmacy",
+      "at": [
+        28.21935,
+        83.65023
+      ]
+    },
+    {
+      "id": "w1232643622",
+      "name": "Manakamana Offsetpress",
+      "kind": "stationery",
+      "at": [
+        28.22046,
+        83.67779
+      ],
+      "hours": "24/7"
+    },
+    {
+      "id": "w643483306",
+      "name": "Purna Furniture Udyog",
+      "kind": "furniture",
+      "at": [
+        28.27146,
+        83.73579
+      ]
+    },
+    {
+      "id": "w643483311",
+      "name": "Jana Sewa Furniture",
+      "kind": "furniture",
+      "at": [
+        28.27046,
+        83.73447
+      ]
+    },
+    {
+      "id": "w644698236",
+      "name": "Dameside View Restaurant",
+      "kind": "restaurant",
+      "at": [
+        28.26741,
+        83.73345
+      ]
+    }
+  ]
+}

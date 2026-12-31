@@ -1,0 +1,116 @@
+name: Realism
+# Once a day: pictures of the landmarks that /dev/metrics scores, and new scores for those whose picture changed. Everything runs the code on main.
+# The daily start does nothing until the repository variable REALISM is `on`. Start it by hand with `dry` first, check that run, and then set the variable.
+# The pictures job has no secret and no right to write, the scores job has only the key, and the last job only writes two files on the branch `measurements`.
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: Only take the pictures and count what Claude would read. Costs nothing
+        type: boolean
+        default: true
+permissions: {}
+concurrency: realism
+jobs:
+  plan:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.REALISM == 'on')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: read }
+    outputs: { places: "${{ steps.list.outputs.places }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: site/scripts/realism, persist-credentials: false }
+      - id: list
+        run: echo "places=$(node -p 'JSON.stringify([...new Set(JSON.parse(require("fs").readFileSync("site/scripts/realism/landmarks.json", "utf8")).map((l) => l.place))])')" >> "$GITHUB_OUTPUT"
+  pictures:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: { contents: read }
+    strategy:
+      fail-fast: false # A place without pictures today keeps its scores
+      max-parallel: 5
+      matrix: { place: "${{ fromJSON(needs.plan.outputs.places) }}" }
+    env: { PLACE: "${{ matrix.place }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/places/*/*/*
+            /places/*/*/place.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: node site/scripts/lean.mjs these "$PLACE"
+      - run: npm ci
+      - run: npx playwright-core install --with-deps --only-shell chromium
+      - run: npm run prepare-data -w site
+        env: { PREPARE_ONLY: "${{ matrix.place }}" }
+      - run: node site/scripts/realism/shoot.mjs "$RUNNER_TEMP/pictures" "$PLACE"
+      - run: echo "name=pictures-${PLACE/\//_}" >> "$GITHUB_OUTPUT"
+        id: name
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with: { name: "${{ steps.name.outputs.name }}", path: "${{ runner.temp }}/pictures", retention-days: 7 }
+  scores:
+    needs: pictures
+    if: ${{ !cancelled() && needs.pictures.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330 # Claude's Batch API costs half and usually takes minutes, but may take hours
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.sha }}", sparse-checkout: site/scripts, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --prefix "$RUNNER_TEMP/tools" --ignore-scripts --no-audit --no-fund @anthropic-ai/sdk@1.25.0 && npm install --no-save --no-package-lock --ignore-scripts --no-audit --no-fund --prefix site/scripts sharp@0.35.6
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { pattern: pictures-*, path: "${{ runner.temp }}/pictures", merge-multiple: true }
+      - name: Read the last scores
+        run: |
+          mkdir -p "$RUNNER_TEMP/state"
+          if git ls-remote --exit-code --heads origin measurements; then
+            git fetch -q --depth 1 origin measurements
+            for f in realism.json realism-seen.json; do if git cat-file -e "FETCH_HEAD:$f" 2>/dev/null; then git show "FETCH_HEAD:$f" > "$RUNNER_TEMP/state/$f"; fi; done
+          fi
+      - run: node site/scripts/realism/score.mjs "$RUNNER_TEMP/pictures" "$RUNNER_TEMP/state"
+        env:
+          COMMIT: ${{ github.sha }}
+          DRY: ${{ inputs.dry && '1' || '' }}
+          ANTHROPIC_API_KEY: ${{ !inputs.dry && secrets.ANTHROPIC_API_KEY || '' }}
+          ANTHROPIC_SDK: ${{ runner.temp }}/tools/node_modules/@anthropic-ai/sdk/index.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: ${{ !inputs.dry }}
+        with: { name: state, path: "${{ runner.temp }}/state", retention-days: 7, if-no-files-found: error }
+  save:
+    needs: scores
+    if: ${{ !cancelled() && needs.scores.result == 'success' && !inputs.dry }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write } # Only the branch `measurements`
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with: { name: state, path: state }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for f in realism.json realism-seen.json; do node -e 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"))' "state/$f"; done
+          git init -q out && cd out
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          # The speed rounds write to the same branch, so take the newest and try again when it moved.
+          for try in 1 2 3; do
+            if git ls-remote --exit-code --heads origin measurements; then git fetch -q --depth 1 origin measurements && git checkout -q -B measurements FETCH_HEAD; else git checkout -q --orphan measurements; fi
+            cp ../state/realism.json ../state/realism-seen.json .
+            git add realism.json realism-seen.json
+            git diff --cached --quiet && exit 0
+            git commit -qm "Realism, $(date -u +%F)"
+            git push -q origin measurements && exit 0
+            sleep 5
+          done
+          exit 1
