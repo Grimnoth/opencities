@@ -1214,9 +1214,6 @@
     "height": 10.8,
     "use": "university"
   },
-  "w446477362": {
-    "name": "Hyannis House"
-  },
   "w446516503": {
     "name": "Weizenblatt Hall",
     "height": 7.4,
@@ -2441,10 +2438,6 @@
     "name": "Tempie Avery Montford Community Center",
     "website": "https://www.ashevillenc.gov/locations/tempie-avery-montford-community-center/"
   },
-  "w686880912": {
-    "name": "Hayes Cabin",
-    "use": "cabin"
-  },
   "w687878134": {
     "name": "Riverside Rhapsody Beer Company",
     "height": 4,
@@ -2867,9 +2860,6 @@
   },
   "w947563873": {
     "name": "Adventure Center of Asheville"
-  },
-  "w948020322": {
-    "name": "The Boxwood Cottage"
   },
   "w948022405": {
     "name": "The Salt Spa of Asheville and Himalayan Salt Cave Sanctuary"
@@ -3579,9 +3569,6 @@
   "w1328241110": {
     "name": "The Bywater",
     "use": "abandoned"
-  },
-  "w1329604965": {
-    "name": "me"
   },
   "w1333109161": {
     "name": "Carquest"
