@@ -31,7 +31,10 @@ export const hasMountains = (center) => Boolean(cityAt(center)?.mountains);
 export const backdropIn = (center) => cityAt(center)?.backdrop;
 
 /** Whether this city's summits are raised to the heights on the map, as a park's are. */
-export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks);
+export const raisesPeaks = (center) => Boolean(cityAt(center)?.peaks) && cityAt(center).peaks !== "named";
+
+/** Whether this city's summits are on its map. With `peaks: "named"` the ground stays as it was measured. */
+export const namesPeaks = (center) => Boolean(cityAt(center)?.peaks);
 
 /** Whether this city's waterfalls are drawn, as a park's are. */
 export const drawsFalls = (center) => Boolean(cityAt(center)?.falls);
@@ -68,6 +71,9 @@ export const lawnsIn = (center) => Boolean(cityAt(center)?.lawns);
 
 /** Dry docks that stay full of water, such as one with a museum ship in it, by map id. */
 export const floodedIn = (center) => cityAt(center)?.flooded ?? [];
+
+/** Parks that are really paved squares, by map id. They aren't drawn green, and the map draws each of their lawns by itself. */
+export const bareParksIn = (center) => cityAt(center)?.bareParks ?? [];
 
 /** The metro viaducts of a city that describes them, for `viaducts.mjs`. */
 export const viaductsIn = (center) => cityAt(center)?.viaducts;

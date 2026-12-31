@@ -1,0 +1,30 @@
+{
+  "about": "Ocher, cream and pale yellow plaster with gray and brown sandstone, under low roofs of terracotta tile. The roof colors were measured in the region's own photo.",
+  "walls": [
+    "#dcc594",
+    "#e2d3b0",
+    "#cfae74",
+    "#d9bd8c",
+    "#e6dcc6",
+    "#b9a27c",
+    "#d3b48f",
+    "#c9b999"
+  ],
+  "roofs": [
+    "#b3a390",
+    "#a3978a",
+    "#c3b6a3"
+  ],
+  "ground": "#a89f8f",
+  "road": "#646362",
+  "green": "#5e7541",
+  "tiles": [
+    "#a8674b",
+    "#b5755a",
+    "#9b5f48",
+    "#bd8468",
+    "#8f5d4a"
+  ],
+  "wild": "#66724a",
+  "glass": 0.15
+}

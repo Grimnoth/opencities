@@ -1,0 +1,291 @@
+{
+  "id": "w757412612",
+  "name": "Església de Sant Joan Apòstol i Evangelista",
+  "by": "arielelkin",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/757412612",
+    "https://wcs-mds.idee.es/mds?SERVICE=WCS&VERSION=1.0.0&REQUEST=GetCoverage&COVERAGE=mdsn_e025&CRS=EPSG:25830&BBOX=724000,4380000,730000,4387000&WIDTH=2400&HEIGHT=2800&FORMAT=application/asc",
+    "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA3",
+    "https://centrodedescargas.cnig.es/CentroDescargas/catalogo.do?Serie=LIDA2"
+  ],
+  "notes": "OSM perimeter and IGN 2009 PNOA 2.5 m building grid. Main roofs follow bands of similar heights. Peak cells locate higher sections. Roof profiles, dome dimensions, belfry stages, cornices and colours are estimates. Small finials and openings omitted. Belfry top estimated from IGN PNOA peaks in 2015 and 2023. The cap and upper stage proportions remain approximate.",
+  "sections": [
+    {
+      "outline": [
+        [
+          39.5697831,
+          -0.3304769
+        ],
+        [
+          39.5698452,
+          -0.3307799
+        ],
+        [
+          39.5703163,
+          -0.3306245
+        ],
+        [
+          39.5702996,
+          -0.3305533
+        ],
+        [
+          39.5702816,
+          -0.3304766
+        ],
+        [
+          39.5702401,
+          -0.3302922
+        ],
+        [
+          39.5700798,
+          -0.3303537
+        ],
+        [
+          39.5699926,
+          -0.33039
+        ],
+        [
+          39.5699338,
+          -0.3304143
+        ],
+        [
+          39.5699328,
+          -0.3304041
+        ],
+        [
+          39.5698506,
+          -0.3304314
+        ],
+        [
+          39.569779,
+          -0.3304551
+        ]
+      ],
+      "base": 0,
+      "top": 13,
+      "wall": "#d9bc94",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.5698562,
+          -0.330699
+        ],
+        [
+          39.5698288,
+          -0.330564
+        ],
+        [
+          39.5702468,
+          -0.3304223
+        ],
+        [
+          39.5702742,
+          -0.3305573
+        ]
+      ],
+      "base": 13,
+      "top": 20,
+      "wall": "#d9bc94",
+      "roofColor": "#a75840",
+      "windows": "none",
+      "roof": "gable",
+      "roofHeight": 3
+    },
+    {
+      "outline": [
+        [
+          39.5700319,
+          -0.3304916
+        ],
+        [
+          39.5700596,
+          -0.3304976
+        ],
+        [
+          39.5700834,
+          -0.3305169
+        ],
+        [
+          39.5700997,
+          -0.3305464
+        ],
+        [
+          39.570106,
+          -0.3305818
+        ],
+        [
+          39.5701014,
+          -0.3306176
+        ],
+        [
+          39.5700865,
+          -0.3306484
+        ],
+        [
+          39.5700636,
+          -0.3306695
+        ],
+        [
+          39.5700362,
+          -0.3306776
+        ],
+        [
+          39.5700085,
+          -0.3306716
+        ],
+        [
+          39.5699846,
+          -0.3306523
+        ],
+        [
+          39.5699683,
+          -0.3306228
+        ],
+        [
+          39.569962,
+          -0.3305874
+        ],
+        [
+          39.5699667,
+          -0.3305515
+        ],
+        [
+          39.5699816,
+          -0.3305208
+        ],
+        [
+          39.5700045,
+          -0.3304997
+        ]
+      ],
+      "base": 13,
+      "top": 30.5,
+      "wall": "#e1cbab",
+      "roofColor": "#41617e",
+      "windows": "none",
+      "roof": "dome",
+      "roofHeight": 7
+    },
+    {
+      "outline": [
+        [
+          39.5702403,
+          -0.3306418
+        ],
+        [
+          39.5702266,
+          -0.3305743
+        ],
+        [
+          39.5702789,
+          -0.3305566
+        ],
+        [
+          39.5702926,
+          -0.3306241
+        ]
+      ],
+      "base": 13,
+      "top": 32.5,
+      "wall": "#c7a77e",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.570239,
+          -0.3306447
+        ],
+        [
+          39.5702244,
+          -0.3305727
+        ],
+        [
+          39.5702801,
+          -0.3305538
+        ],
+        [
+          39.5702948,
+          -0.3306258
+        ]
+      ],
+      "base": 32.5,
+      "top": 33.2,
+      "wall": "#eddbbd",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.5702434,
+          -0.330635
+        ],
+        [
+          39.5702319,
+          -0.3305783
+        ],
+        [
+          39.5702758,
+          -0.3305634
+        ],
+        [
+          39.5702873,
+          -0.3306201
+        ]
+      ],
+      "base": 33.2,
+      "top": 35.5,
+      "wall": "#b38969",
+      "roofColor": "#a75840",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          39.570259,
+          -0.3305727
+        ],
+        [
+          39.5702737,
+          -0.3305799
+        ],
+        [
+          39.5702801,
+          -0.3305984
+        ],
+        [
+          39.5702745,
+          -0.3306174
+        ],
+        [
+          39.5702602,
+          -0.3306257
+        ],
+        [
+          39.5702455,
+          -0.3306185
+        ],
+        [
+          39.5702391,
+          -0.3306
+        ],
+        [
+          39.5702446,
+          -0.330581
+        ]
+      ],
+      "base": 35.5,
+      "top": 45.5,
+      "wall": "#e1c8a4",
+      "roofColor": "#a75840",
+      "windows": "none",
+      "roof": "pointed",
+      "roofHeight": 2.4
+    }
+  ]
+}

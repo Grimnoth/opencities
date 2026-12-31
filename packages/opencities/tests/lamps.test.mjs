@@ -6,8 +6,14 @@ import { LAMP_LOOKS, lampGeometry } from "../src/engine/explore/posts.ts";
 
 test("a lamp is the kind its place and street say, and generic otherwise", () => {
   assert.equal(kindOf("es/barcelona", "Passeig de Lluís Companys"), "falques-lluis-companys");
-  // Falqués also made the Passeig de Gràcia bench-lamps, but they are a different design.
-  assert.equal(kindOf("es/barcelona", "Passeig de Gràcia"), "generic");
+  // Falqués also made the Passeig de Gràcia bench-lamps, a different design with its own kind.
+  // The whole-name match is the central roadway only: the lateral service roads stay generic,
+  // and so do other streets with Gràcia in the name.
+  assert.equal(kindOf("es/barcelona", "Passeig de Gràcia"), "falques-passeig-de-gracia");
+  assert.equal(kindOf("es/barcelona", "Passeig de Gràcia (lateral Besòs)"), "generic");
+  assert.equal(kindOf("es/barcelona", "Passeig de Gràcia (lateral Llobregat)"), "generic");
+  assert.equal(kindOf("es/barcelona", "Travessera de Gràcia"), "generic");
+  assert.equal(kindOf("es/barcelona", "Carrer Gran de Gràcia"), "generic");
   assert.equal(kindOf("es/barcelona", "Passeig de Lluís Companys (lateral)"), "generic");
   assert.equal(kindOf("es/barcelona", undefined), "generic");
   assert.equal(kindOf("es/barcelona", ""), "generic");
@@ -63,6 +69,30 @@ test("the Falqués lamp is a bench with a column, not the generic arm", () => {
   for (let i = 0; i < pos.count; i++) if (pos.getY(i) < 0.6) colors.add([col.getX(i), col.getY(i), col.getZ(i)].map((v) => v.toFixed(2)).join(","));
   assert.ok(colors.size >= 2, [...colors].join(" | "));
   assert.ok(new THREE.Box3().setFromBufferAttribute(pos).max.y > 5);
+});
+
+test("the Passeig de Gràcia lamp is a trencadís bench with two lanterns, seat away from the road", () => {
+  const g = lampGeometry("falques-passeig-de-gracia");
+  g.computeBoundingBox();
+  const box = g.boundingBox, pos = g.attributes.position, col = g.attributes.aColor, lens = g.attributes.aLens;
+  // Deeper than wide: the arm reaches over the roadway (+z) and the lower lantern over the
+  // sidewalk (-z), while the bench runs along the street.
+  assert.ok(box.max.z > 1.7 && box.min.z < -2, `z ${box.min.z}..${box.max.z}`);
+  assert.ok(box.max.x - box.min.x > 2.4 && box.max.x - box.min.x < 3);
+  // Two opal globes glow: one high over the roadway, one lower over the sidewalk.
+  const globes = [];
+  for (let i = 0; i < pos.count; i++) if (lens.getX(i) > 2.5) globes.push([pos.getY(i), pos.getZ(i)]);
+  assert.ok(globes.some(([y, z]) => y > 4 && z > 1), "upper globe over the roadway");
+  assert.ok(globes.some(([y, z]) => y > 2.6 && y < 3.6 && z < -1.7), "lower globe over the sidewalk");
+  // Pale trencadís at bench height on the sidewalk side, near-black iron above it.
+  let pale = 0, dark = 0;
+  for (let i = 0; i < pos.count; i++) {
+    const lum = col.getX(i) + col.getY(i) + col.getZ(i);
+    if (pos.getY(i) < 1.2 && pos.getZ(i) < -0.3 && lum > 1.2) pale++;
+    if (pos.getY(i) > 2 && lum < 0.6) dark++;
+  }
+  assert.ok(pale > 50 && dark > 50, `pale ${pale} dark ${dark}`);
+  g.dispose();
 });
 
 import { postsOf } from "../src/engine/explore/posts.ts";

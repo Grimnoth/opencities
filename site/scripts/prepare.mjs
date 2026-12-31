@@ -16,7 +16,7 @@ import { isLarge, sendMaps } from "./maps.mjs";
 import { codeOf, fingerprintOf, keeperOf, keptOrMade } from "./kept.mjs";
 import { makersOf, roomFor } from "./makers.mjs";
 import { joined } from "./joined.mjs";
-import { factsText, wholeSquare, withOther } from "./parts.mjs";
+import { factsText, merryOf, wholeSquare, withOther } from "./parts.mjs";
 import { sendCities } from "./cities.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), ".."), root = join(site, ".."), from = join(root, "places");
@@ -157,7 +157,8 @@ for (const [id, folder] of here) {
   for (const m of read("models")) { const p = credit(m.by, city, "buildings"), sections = m.faces.reduce((n, f) => n + f.length, 0); if (sections > (p.best?.sections ?? 0)) p.best = { id: m.building, name: m.name, sections }; }
   if (isLink(id)) continue;
   known.push({ id: place.id, name: place.name, center: place.center, wikidata: place.wikidata, walk: place.walk });
-  list.push({ id: place.id, name: place.name, population: place.population, region: place.region, country: place.country, names: place.names, within: place.within ?? undefined, kind: place.kind, picture: existsSync(join(folder, "preview-small.webp")), center: place.center, added: place.added, joined: came[place.id], blossoms: place.blossoms, buildings: place.counts?.drawn ?? null, edits: new Set(read("buildings").map((b) => b.id)).size + read("businesses").length, ...(existsSync(join(folder, "interiors")) && { insides: read("interiors").map((x) => x.id) }) });
+  const merry = merryOf(folder);
+  list.push({ id: place.id, name: place.name, population: place.population, region: place.region, country: place.country, names: place.names, within: place.within ?? undefined, kind: place.kind, picture: existsSync(join(folder, "preview-small.webp")), center: place.center, added: place.added, joined: came[place.id], blossoms: place.blossoms, merry: merry && { from: merry.from, to: merry.to }, buildings: place.counts?.drawn ?? null, edits: new Set(read("buildings").map((b) => b.id)).size + read("businesses").length, ...(existsSync(join(folder, "interiors")) && { insides: read("interiors").map((x) => x.id) }) });
 }
 // A part of a city finds it by its Wikidata item, so a city that comes later adopts the parts that are here already.
 const cityOf = new Map(known.filter((p) => p.wikidata).map((p) => [p.wikidata, p.id])), listed = new Map(list.map((p) => [p.id, p]));
