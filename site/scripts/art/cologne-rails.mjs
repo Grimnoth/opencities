@@ -7,6 +7,7 @@ import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs
 import { readExtract } from "../../../packages/opencities/src/builder/extract.mjs";
 import { METERS } from "../../../packages/opencities/src/builder/geo.mjs";
 import { overpass, RECENT } from "../../../packages/opencities/src/builder/net.mjs";
+import { seatRails } from "../../../packages/opencities/src/builder/seat.mjs";
 import { ASKED, layRails } from "../../../packages/opencities/src/builder/trains.mjs";
 
 const { max, min, abs, round, hypot, ceil } = Math;
@@ -57,4 +58,6 @@ rails.platforms = rails.platforms.map((p) => packed(open(p).map((q) => lift(q, 0
 let was = [0, 0, 0], now = [0, 0, 0];
 rails.masts = Array.from({ length: rails.masts.length / 4 }, (_, i) => rails.masts.slice(i * 4, i * 4 + 4)).flatMap(([x, y, up, turn]) => { was = [was[0] + x, was[1] + y, was[2] + up]; const p = lift({ x: was[0] / 10, y: was[1] / 10, up: was[2] / 10 }), v = [was[0], was[1], round(p.up * 10)], step = v.map((q, k) => q - now[k]); now = v; return [...step, turn]; });
 writeFileSync(`${folder}rails.json`, `${JSON.stringify(rails)}\n`);
+// The trams on the Mülheimer Brücke run level with its road.
+seatRails(folder);
 console.log(`places/de/cologne: ${rails.tracks.length} tracks, ${rails.platforms.length} platforms, ${rails.trips.length} trains.`);

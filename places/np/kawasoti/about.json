@@ -1,0 +1,13 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w345681640": {
+      "address": "7 naya bazar"
+    },
+    "w345695421": {
+      "hours": "Su-Fr 08:30-20:00; Sa 08:00-15:00; PH off"
+    }
+  }
+}

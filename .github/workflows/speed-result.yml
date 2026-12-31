@@ -1,0 +1,56 @@
+name: Speed result
+# The Mac mini sends its times here. Those of a pull request become a comment in the name of GitHub's own account. Those of the daily round of main go into
+# timings.json on the branch `measurements`, for /dev/metrics. `site/scripts/mini/` has the rest.
+# The times come from pages that a pull request changed, so `speed-result.mjs` lets nothing but numbers through.
+on:
+  workflow_dispatch:
+    inputs:
+      result:
+        description: What site/scripts/mini/fetch.mjs measured, as JSON
+        required: true
+        type: string
+      kind:
+        description: What was timed
+        default: pull-request
+        type: choice
+        options: [pull-request, round]
+permissions:
+  contents: read
+jobs:
+  comment:
+    permissions:
+      contents: read
+      pull-requests: write # One comment
+    if: inputs.kind == 'pull-request' && github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: site/scripts
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node site/scripts/speed-result.mjs
+        env:
+          RESULT: ${{ inputs.result }}
+          GH_TOKEN: ${{ github.token }}
+  round:
+    permissions:
+      contents: write # One file on the branch `measurements`
+    if: inputs.kind == 'round' && github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+          sparse-checkout: site/scripts
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node site/scripts/round-result.mjs
+        env:
+          RESULT: ${{ inputs.result }}
+          GH_TOKEN: ${{ github.token }}

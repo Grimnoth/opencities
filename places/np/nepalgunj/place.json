@@ -1,0 +1,133 @@
+{
+  "id": "np/nepalgunj",
+  "name": "Nepalgunj",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    28.05,
+    81.617
+  ],
+  "reach": 5000,
+  "elevation": 148.2,
+  "population": 164444,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/banke/57002__nepalgunj/",
+  "qualifies": "Nepalgunj has about 164,444 people.",
+  "osm": "node/4297395097",
+  "wikidata": null,
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 33782,
+    "drawn": 26000,
+    "recorded": 11,
+    "floors": 20,
+    "guessed": 25969,
+    "sections": 17,
+    "bridges": 0,
+    "trees": 38074,
+    "mappedTrees": 28
+  },
+  "relief": 13,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w396280834",
+    "w396282034",
+    "w396392852",
+    "w396398822",
+    "w396399029",
+    "w566299314",
+    "w613987909",
+    "w613987910",
+    "w613988141",
+    "w647995581",
+    "w647995651",
+    "w648015013",
+    "w648036848",
+    "w648038406",
+    "w648038990",
+    "w648039422",
+    "w722467640",
+    "w1052658241",
+    "w1052659561",
+    "w1193527412",
+    "w1193527933",
+    "w1193528304",
+    "w1193530033",
+    "w397576659",
+    "w397600235",
+    "w397601478",
+    "w485087256",
+    "w485247314",
+    "w485247320",
+    "w557903850",
+    "w558533246",
+    "w559655997",
+    "w561226556",
+    "w562679156",
+    "w396417084",
+    "w397600040",
+    "w485247309",
+    "w485247315",
+    "w531913005",
+    "w531914116",
+    "w557062724",
+    "w561310800"
+  ],
+  "view": {
+    "at": [
+      28.06166,
+      81.62358
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.0614,
+      81.62358
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w396337273",
+      "name": "Bageswari Temple"
+    },
+    {
+      "id": "w564355326",
+      "name": "Idgah Mandir"
+    },
+    {
+      "id": "w1080817244",
+      "name": "Nepalganj Road"
+    },
+    {
+      "id": "w307411320",
+      "name": "Nepalgunj Eye Hospital"
+    },
+    {
+      "id": "w648037363",
+      "name": "Children Park"
+    }
+  ]
+}

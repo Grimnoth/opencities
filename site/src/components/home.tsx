@@ -20,7 +20,7 @@ import { addressIn, localeOf, pathOf, readAddress } from "@/lib/language";
 import { Back, usePlaces, useText } from "./text";
 import { CAMERA, PhotoTools } from "./photo";
 import { REPORTS } from "@/lib/report";
-import { Tool } from "./tool";
+import { Tool, TrainSpeed } from "./tool";
 import { Handle, type Height, HEIGHTS } from "./sheet";
 import { badgeOf, landmarkIn, nextOf, seenOf } from "@/lib/tour";
 import { type Burst, Confetti } from "./confetti";
@@ -553,6 +553,7 @@ export function Home({ places: all, id, page, building, touring, onGo }: { place
             <Tool name={t("tool.in")} d="M12 5v14M5 12h14" onClick={() => city.current?.zoom(0.7)} />
             <Tool name={t("tool.out")} d="M5 12h14" onClick={() => city.current?.zoom(1.4)} />
             </>}
+            {state === "ready" && under.id === "us/chicago" && <TrainSpeed below={walk === "walk"} trainSpeed={(rate) => city.current?.trainSpeed(rate)} />}
             {!walk && !world && state === "ready" && <Tool name={t("walk.view.photo")} d={CAMERA} onClick={() => { setFound(null); city.current?.select(null); setPhoto(true); }} />}
             <TimeOfDay time={time} hour={heavens.hour} onChange={pass} below={walk === "walk"} />
             <Weather sky={sky} real={heavens.real} dark={heavens.hour === "night"} onChange={heavens.change} below={walk === "walk"} blossoms={place.blossoms && { days: place.blossoms, on: bloom, onChange: flower }} />

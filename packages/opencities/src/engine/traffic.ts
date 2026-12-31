@@ -1,6 +1,6 @@
 import type { Vector2 } from "three";
 import type { Gate } from "./gates.ts";
-import { kindOf, KINDS } from "./fleet-kinds.ts";
+import { kindOf, KINDS, MAP_CAR_HALF } from "./fleet-kinds.ts";
 
 export type Road = [width: number, ...line: number[]];
 /** The street shader splits each half of a wide road in two. Use the lane nearest the center. */
@@ -124,12 +124,13 @@ export function copyTraffic(cars: Car[], previous: Car[]) {
 }
 
 const FASTER = 3.5, BRAKE = 5, HARD = 9;
+const STOP = 0.3, GATE_ROOM = Math.max(MAP_CAR_HALF, ...KINDS.map((k) => k.long)) - 2.2 + STOP;
 const half = (c: Car) => KINDS[c.kind]?.long ?? 2.2;
 const space = (a: Car, b: Car) => half(a) + half(b) + 2;
 /** The last car looks past the end, even when all start at the same spot. */
-const gapTo = (a: Car, b: Car, way: number, last: boolean) => {
+const gapTo = (a: Car, b: Car, way: number, last: boolean, span = a.total) => {
   const d = (b.at - a.at) * way;
-  return d < 0 || (!d && last) ? d + a.total : d;
+  return d < 0 || (!d && last) ? d + span : d;
 };
 const roomFor = (lane: Car[]) => {
   let need = 0;
@@ -159,11 +160,26 @@ export function fitBuses(cars: Car[], country: string) {
   }
 }
 
+function advance(c: Car, dt: number, span = c.total) {
+  const at = c.at + Math.sign(c.speed) * c.now * dt;
+  if (c.speed > 0 && at >= c.total) c.at = (at - c.total) % span + (c.total - span);
+  else if (c.speed < 0 && at < 0) c.at = (at % span + span) % span;
+  else c.at = at;
+}
+
 /** Moves every car. With rules, they stop at red lights and behind each other. `gates` are where each route crosses tracks, and cars wait there for a train with or without rules. */
 export function moveCars(cars: Car[], dt: number, rules: Rules | null, lanes: Car[][], gates?: Gate[][] | null) {
-  if (!rules && !gates) for (const c of cars) c.now = Math.min(Math.abs(c.speed), c.now + FASTER * dt);
+  if (!rules && !gates) for (const c of cars) {
+    c.now = Math.min(Math.abs(c.speed), c.now + FASTER * dt);
+    advance(c, dt);
+  }
   else for (const lane of lanes) {
     const { total, route } = lane[0], way = Math.sign(lane[0].speed), stops = rules?.stops[route], shut = gates?.[route]?.filter((g) => g.way === way && g.crossing.shut);
+    // If a gate is right at the entry, restart on the approach, not with a bumper through
+    // the arm. Both views extrapolate the end segment. Keep that space when the arm lifts.
+    let span = total;
+    const possible = gates?.[route];
+    if (possible) for (const g of possible) if (g.way === way) span = Math.max(span, total + GATE_ROOM - (way > 0 ? g.at : total - g.at));
     // Too full to keep apart, on a very short street.
     const follow = lane.length > 1 && roomFor(lane);
     for (let i = 0; i < lane.length; i++) {
@@ -172,22 +188,23 @@ export function moveCars(cars: Car[], dt: number, rules: Rules | null, lanes: Ca
       if (stops) for (const s of stops) {
         // Cars start their route again at its end, so they also look past it.
         // The stops mark the middle of a 4.4 m car. Keep every front bumper there.
-        const d = ((((s.at - c.at) * way + 2.2 - half(c)) % total) + total) % total;
+        const d = ((((s.at - c.at) * way + 2.2 - half(c)) % span) + span) % span;
         if (s.way !== way || d > 60 || lightAt(rules!.round.value, s.first) === "green") continue;
         // Too late to stop, so it drives on.
         if ((c.now * c.now) / (2 * HARD) > d) continue;
         most = Math.min(most, d < 0.3 ? 0 : Math.sqrt(2 * BRAKE * d));
       }
       if (shut) for (const g of shut) {
-        const d = ((((g.at - c.at) * way + 2.2 - half(c)) % total) + total) % total;
+        // A lowered arm must clear both the map box and the street model, even if the view changes while waiting.
+        const d = ((((g.at - c.at) * way + 2.2 - Math.max(MAP_CAR_HALF, half(c))) % span) + span) % span;
         if (d > 60 || (c.now * c.now) / (2 * HARD) > d) continue;
-        most = Math.min(most, d < 0.3 ? 0 : Math.sqrt(2 * BRAKE * d));
+        most = Math.min(most, d < STOP ? 0 : Math.sqrt(2 * BRAKE * d));
       }
       if (c.clear !== undefined && c.clear < 45) most = Math.min(most, c.clear < 0.2 ? 0 : Math.sqrt(2 * BRAKE * c.clear));
       let gap = Infinity;
       if (follow) {
         const next = lane[(i + 1) % lane.length];
-        gap = gapTo(c, next, way, i + 1 === lane.length);
+        gap = gapTo(c, next, way, i + 1 === lane.length, span);
         const free = gap - space(c, next);
         // Two cars may already overlap when someone starts walking. Let the one ahead pull away.
         most = Math.min(most, free < 0 ? next.now + 2 * free : Math.sqrt(next.now * next.now + 2 * BRAKE * free));
@@ -197,6 +214,6 @@ export function moveCars(cars: Car[], dt: number, rules: Rules | null, lanes: Ca
       c.brake = brake + (Number(now < 0.2 || c.now - now > dt) - brake) * Math.min(1, 12 * dt);
       c.now = now;
     }
+    for (const c of lane) advance(c, dt, span);
   }
-  for (const c of cars) c.at = (((c.at + Math.sign(c.speed) * c.now * dt) % c.total) + c.total) % c.total;
 }

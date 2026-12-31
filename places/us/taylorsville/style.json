@@ -1,0 +1,14 @@
+{
+  "about": "Red, brown and buff brick with tan and cream siding, under gray and brown shingles, with green yards and dry verges on the flat floor of the Salt Lake valley.",
+  "walls": ["#b98a72", "#d3c4ab", "#a8735c", "#c9b596", "#d9d2c4", "#99705d", "#b7ad9c", "#c2a184"],
+  "roofs": ["#b6b4ae", "#949391", "#cccac3"],
+  "ground": "#a3a088",
+  "road": "#646568",
+  "green": "#5f7d44",
+  "tiles": ["#65625f", "#75665c", "#5a5c60", "#847468", "#7b7874", "#6e5a4e"],
+  "clear": 30000,
+  "wild": "#97906a",
+  "rock": "#8f8a80",
+  "photo": 0.6,
+  "pitched": 1
+}

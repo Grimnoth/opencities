@@ -233,13 +233,13 @@ test("only a plain Go without a note, to the commit that was shown, is a go", ()
 });
 
 // What the review job leaves on a pull request: its comment with the hidden card, and its check on the newest commit.
-const JOB = { __typename: "Bot", login: "github-actions" }, ANSWER = { verdict: "unsure", summary: "Hm.", findings: [{ file: "a.ts", problem: "Slow.", change: "Cache it." }], ask: { question: "Is it worth 2 MB?" }, card: { does: "Adds a tram.", question: "Is the photo free?", draft: "Thank you!", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." } };
+const JOB = { __typename: "Bot", login: "github-actions" }, ANSWER = { verdict: "unsure", summary: "Hm.", findings: [{ file: "a.ts", problem: "Slow.", change: "Cache it." }], card: { does: "Adds a tram.", question: "Is the photo free?", draft: "Thank you!", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." } };
 const review = (answer = {}, { unread = [], sha = HEAD, id = "r1", number = 7, ...more } = {}) => comment(`<!-- claude-review -->\n\n**Words.**\n\n${cardIn({ ...ANSWER, ...answer }, { unread, sha, review: id, number })}`, { author: JOB, authorAssociation: "CONTRIBUTOR", ...more });
 const read = (number, comments, { oid = HEAD, id = "r1", creator = JOB, state = "PENDING", ...more } = {}) => raw(number, comments, { commits: { nodes: [{ commit: { oid, status: { context: { state, targetUrl: `${PR}/${number}#review-${id}`, creator } } } }] }, ...more });
 
 test("Claude's card gets from the review to the page, marked as Claude's", () => {
   const c = claudeCardOf(read(7, [review()]));
-  assert.deepEqual([c.claude, c.by, c.sha, c.summary, c.evidence, c.questions, c.risk, c.recommendation, c.why, c.draft, c.options], [true, CLAUDE, HEAD, "Adds a tram.", ["Claude found in a.ts: Slow."], ["Is it worth 2 MB?", "Is the photo free?"], "Slower phones.", "Go", "The speed is measured.", "Thank you!", ["Go", "Not yet", "No"]]);
+  assert.deepEqual([c.claude, c.by, c.sha, c.summary, c.evidence, c.questions, c.risk, c.recommendation, c.why, c.draft, c.options], [true, CLAUDE, HEAD, "Adds a tram.", ["Claude found in a.ts: Slow."], ["Is the photo free?"], "Slower phones.", "Go", "The speed is measured.", "Thank you!", ["Go", "Not yet", "No"]]);
   assert.doesNotMatch(CLAUDE, /^[a-z\d-]+$/i, "nobody can have it as a login");
   const timing = comment(`<!-- speed-test -->\n\n**Ready 0.2 s sooner.** For head \`${HEAD}\``, { author: JOB });
   assert.equal(claudeCardOf(read(7, [review(), timing])).evidence.at(-1), "Speed test: Ready 0.2 s sooner.");
@@ -282,7 +282,7 @@ test("Claude's card shows beside its own answer, and a maintainer's own always w
   assert.deepEqual(three.assigned, ["andyszy"], "one that somebody holds shows too, with who");
   const kept = restore([three], { 3: { sha: HEAD, card: `${three.card.url}@${three.card.at}`, choice: "Go", note: "" } });
   const json = copied(b, [three], kept, null, new Date()), [d] = json.decisions;
-  assert.deepEqual([d.shown.questions, d.shown.cardBy], [["Is it worth 2 MB?", "Is the photo free?"], CLAUDE], "the agent sees whose card it was and what it asked");
+  assert.deepEqual([d.shown.questions, d.shown.cardBy], [["Is the photo free?"], CLAUDE], "the agent sees whose card it was and what it asked");
   assert.doesNotMatch(JSON.stringify(json), /Thank you!/, "no draft, so no agent sends it by mistake");
 });
 
@@ -356,7 +356,7 @@ test("a card says up front why a Go can't be sent", () => {
 test("what was found goes into the note to the author with a tap, and out with another", () => {
   const items = boardOf([raw(1, [comment(card({ evidence: ["It is 12 m too tall (w1)."], questions: ["Is the photo free?"] }))]), read(2, [review({}, { number: 2 })])], [queued(1), queued(2, { claude: "unsure" })], TRUSTED, "").items, [mine, claudes] = [1, 2].map((n) => items.find((i) => i.number === n));
   assert.deepEqual(pointsOf(mine), ["It is 12 m too tall (w1).", "Is the photo free?"]);
-  assert.ok(pointsOf(claudes).includes("Is it worth 2 MB?") && pointsOf(claudes).every((p) => p.startsWith("Claude found ") || claudes.card.questions.includes(p)), "not what the page adds from GitHub");
+  assert.ok(pointsOf(claudes).includes("Is the photo free?") && pointsOf(claudes).every((p) => p.startsWith("Claude found ") || claudes.card.questions.includes(p)), "not what the page adds from GitHub");
   const [a, b] = pointsOf(mine), one = withPoint("Thank you!", a), both = withPoint(one, b);
   assert.equal(both, "Thank you!\n\n- It is 12 m too tall (w1).\n- Is the photo free?");
   assert.deepEqual([withPoint(both, a), withPoint(one, a), withPoint(withPoint("", a), a)], ["Thank you!\n\n- Is the photo free?", "Thank you!", ""]);

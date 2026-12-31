@@ -288,7 +288,7 @@ export function waitsFor(ready, history, now = Date.now()) {
 }
 
 /** Who goes next. `ready` is in the order they came, and `history` is newest first.
- *  Those that weren't in a failed train go together, first come first served. In between, a failed train is tried again by halves, until one fails alone. Only that one stays out, and only after two tries, because main itself can be broken for a moment. One without a clear answer three times only rests for an hour. */
+ *  Those that weren't in a failed train go together, first come first served. In between, a failed train is tried again by halves, until one fails alone, unless one of it has left since. Only one that fails alone stays out, and only after two tries, because main itself can be broken for a moment. One without a clear answer three times only rests for an hour. */
 export function nextTrain(ready, history, now = Date.now()) {
   const out = new Map(), alone = (key, result) => history.filter((t) => t.result === result && t.cars.length === 1 && t.cars[0] === key);
   const left = ready.filter((p) => {
@@ -298,9 +298,11 @@ export function nextTrain(ready, history, now = Date.now()) {
   });
   // The last train that each was in. A pass clears it.
   const last = new Map(left.map((p) => [keyOf(p), history.find((t) => t.cars.includes(keyOf(p)))]));
-  const suspect = (p) => { const t = last.get(keyOf(p)); return Boolean(t && t.result !== "passed"); };
+  // Once one of a failed train has a new commit or isn't ready any more, and it never passed since, the others may go with everybody again. It was most likely the cause, and by halves each of them would cost a whole train. If not, that next train fails and its halves find out.
+  const here = new Set(ready.map(keyOf)), freed = (t) => t.cars.some((k) => !here.has(k) && history.find((h) => h.cars.includes(k)) === t);
+  const suspect = (p) => { const t = last.get(keyOf(p)); return Boolean(t && t.result !== "passed" && !freed(t)); };
   // Those that passed but didn't land get up to half of the seats, whoever missed it first, so a stream of new ones never leaves them behind, and ten that keep missing it never hold up the rest.
-  const missed = (p) => last.get(keyOf(p)), all = left.filter((p) => !suspect(p)), back = all.filter(missed).sort((a, b) => history.indexOf(missed(b)) - history.indexOf(missed(a))), first = all.filter((p) => !missed(p));
+  const missed = (p) => (last.get(keyOf(p))?.result === "passed" ? last.get(keyOf(p)) : undefined), all = left.filter((p) => !suspect(p)), back = all.filter(missed).sort((a, b) => history.indexOf(missed(b)) - history.indexOf(missed(a))), first = all.filter((p) => !missed(p));
   const half = Math.max(Math.floor(MOST / 2), MOST - first.length), fresh = [...back.slice(0, half), ...first, ...back.slice(half)], suspects = left.filter(suspect);
   // They take turns, so neither waits for the other forever. The last train was a second try when one in it had gone wrong before that.
   const again = history[0]?.cars.some((k) => { const before = history.slice(1).find((t) => t.cars.includes(k)); return before && before.result !== "passed"; });

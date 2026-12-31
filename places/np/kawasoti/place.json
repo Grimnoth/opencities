@@ -1,0 +1,157 @@
+{
+  "id": "np/kawasoti",
+  "name": "Kawasoti",
+  "region": "Gandaki Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "Kawasoti",
+      "region": "甘达基省"
+    },
+    "es": {
+      "name": "Kawasoti",
+      "region": "Provincia de Gandaki"
+    },
+    "fr": {
+      "name": "Kawasoti",
+      "region": "Gandaki"
+    },
+    "ja": {
+      "name": "Kawasoti",
+      "region": "ガンダキ州"
+    },
+    "de": {
+      "name": "Kawasoti",
+      "region": "Provinz Gandaki"
+    },
+    "pt": {
+      "name": "Kawasoti",
+      "region": "Gandaki Pradesh"
+    },
+    "it": {
+      "name": "Kawasoti",
+      "region": "Gandaki Pradesh"
+    },
+    "ko": {
+      "name": "Kawasoti",
+      "region": "간다키주"
+    },
+    "hi": {
+      "name": "Kawasoti",
+      "region": "गण्डकी प्रदेश"
+    },
+    "pl": {
+      "name": "Kawasoti",
+      "region": "Prowincja 4"
+    },
+    "ru": {
+      "name": "Kawasoti",
+      "region": "Гандаки-Прадеш"
+    },
+    "he": {
+      "name": "Kawasoti"
+    },
+    "fi": {
+      "name": "Kawasoti"
+    },
+    "ar": {
+      "name": "Kawasoti"
+    },
+    "id": {
+      "name": "Kawasoti"
+    },
+    "tr": {
+      "name": "Kawasoti",
+      "region": "Gandaki"
+    },
+    "vi": {
+      "name": "Kawasoti"
+    },
+    "ne": {
+      "name": "Kawasoti",
+      "region": "गण्डकी प्रदेश"
+    },
+    "th": {
+      "name": "Kawasoti"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.64153,
+    84.12516
+  ],
+  "reach": 1500,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Kawasoti is a college town.",
+  "osm": "node/2264286090",
+  "wikidata": "Q6379875",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5172,
+    "drawn": 5172,
+    "recorded": 1,
+    "floors": 1,
+    "guessed": 5170,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 38528,
+    "mappedTrees": 1
+  },
+  "relief": 56,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w345590238",
+    "w1215515765"
+  ],
+  "view": {
+    "at": [
+      27.64153,
+      84.12516
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w344656950",
+      "name": "Lumbini Adarsha Degree College"
+    },
+    {
+      "id": "w345607262",
+      "name": "Nawalpur Hospital"
+    },
+    {
+      "id": "w345695421",
+      "name": "Bank"
+    },
+    {
+      "id": "w1215516145",
+      "name": "Lumbini Boarding School, Kawasoti(LAMV)"
+    },
+    {
+      "id": "w272820148",
+      "name": "Malpot Building"
+    }
+  ]
+}
