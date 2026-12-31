@@ -1,0 +1,227 @@
+{
+  "id": "az/baku",
+  "name": "Baku",
+  "region": null,
+  "country": "Azerbaijan",
+  "names": {
+    "zh": {
+      "name": "巴库",
+      "region": null
+    },
+    "es": {
+      "name": "Bakú",
+      "region": null
+    },
+    "fr": {
+      "name": "Bakou",
+      "region": null
+    },
+    "ja": {
+      "name": "バクー",
+      "region": null
+    },
+    "de": {
+      "name": "Baku",
+      "region": null
+    },
+    "pt": {
+      "name": "Baku",
+      "region": null
+    },
+    "it": {
+      "name": "Baku",
+      "region": null
+    },
+    "ko": {
+      "name": "바쿠",
+      "region": null
+    },
+    "hi": {
+      "name": "बाकू",
+      "region": null
+    },
+    "pl": {
+      "name": "Baku",
+      "region": null
+    },
+    "ru": {
+      "name": "Баку",
+      "region": null
+    },
+    "he": {
+      "name": "באקו",
+      "region": null
+    },
+    "fi": {
+      "name": "Baku",
+      "region": null
+    },
+    "ar": {
+      "name": "باكو",
+      "region": null
+    },
+    "id": {
+      "name": "Baku",
+      "region": null
+    },
+    "tr": {
+      "name": "Bakü",
+      "region": null
+    },
+    "vi": {
+      "name": "Baku",
+      "region": null
+    },
+    "ne": {
+      "name": "बाकु",
+      "region": null
+    },
+    "th": {
+      "name": "บากู",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.37,
+    49.84
+  ],
+  "reach": 5000,
+  "population": 2300500,
+  "populationSource": "https://www.openstreetmap.org/relation/2415335",
+  "qualifies": "Baku has about 2,300,500 people.",
+  "osm": "relation/2415335",
+  "wikidata": "Q9248",
+  "within": null,
+  "alone": {
+    "source": "https://www.openstreetmap.org/relation/2415335",
+    "checked": "2026-12-31"
+  },
+  "style": "baku",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9690,
+    "drawn": 9690,
+    "recorded": 256,
+    "floors": 6263,
+    "guessed": 3171,
+    "sections": 66,
+    "bridges": 212,
+    "trees": 46583,
+    "mappedTrees": 1811
+  },
+  "relief": 171,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "w253081850",
+      "name": "Flame Towers",
+      "also": [
+        "w253081914",
+        "w253082095"
+      ]
+    },
+    {
+      "id": "w299418016",
+      "name": "Maiden Tower",
+      "wikidata": "Q842822",
+      "names": {
+        "zh": "巴庫少女塔",
+        "es": "Torre de la Doncella",
+        "fr": "Tour de la Vierge",
+        "ja": "乙女の塔",
+        "de": "Qız Qalası",
+        "pt": "Torre da Donzela",
+        "it": "Torre della Vergine",
+        "ko": "메이든탑",
+        "pl": "Baszta Dziewicza w Baku",
+        "ru": "Девичья башня",
+        "he": "מגדל העלמה",
+        "fi": "Neitsyttorni",
+        "ar": "قلعة الفتاة",
+        "id": "Menara Perawan",
+        "tr": "Kız Kulesi",
+        "vi": "Tháp Maiden",
+        "ne": "मैदेन टावर"
+      }
+    },
+    {
+      "id": "r19380164",
+      "name": "Heydar Aliyev Center",
+      "wikidata": "Q43928",
+      "names": {
+        "zh": "盖达尔阿利耶夫中心",
+        "es": "Centro Heydar Aliyev",
+        "fr": "Centre culturel Heydar-Aliyev",
+        "ja": "ヘイダル・アリエフ・センター",
+        "de": "Heydər Əliyev Merkezi",
+        "it": "Centro Culturale Heydar Aliyev",
+        "pl": "Centrum Heydəra Əliyeva",
+        "ru": "Культурный центр Гейдара Алиева",
+        "he": "מרכז היידר אלייב",
+        "ar": "مركز حيدر علييف",
+        "id": "Pusat Heydar Aliyev",
+        "tr": "Haydar Aliyev Kültür Merkezi"
+      }
+    },
+    {
+      "id": "w1311487140",
+      "name": "Palace of the Shirvanshahs"
+    },
+    {
+      "id": "w152809510",
+      "name": "Government House",
+      "wikidata": "Q2347389",
+      "names": {
+        "zh": "政府宫",
+        "es": "Casa de Gobierno",
+        "fr": "Maison du gouvernement",
+        "ja": "バクー政庁",
+        "de": "Haus der Regierung",
+        "ru": "Дом правительства",
+        "ar": "بيت الحكومة",
+        "tr": "Hükûmet Evi"
+      }
+    }
+  ],
+  "view": {
+    "at": [
+      40.3643,
+      49.8362
+    ],
+    "facing": 250,
+    "distance": 560,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      40.3655,
+      49.8378
+    ],
+    "facing": 310,
+    "rise": 0.1
+  },
+  "private": [
+    "n6425303786",
+    "w179960205",
+    "w371483996"
+  ]
+}
