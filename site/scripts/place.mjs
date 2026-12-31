@@ -24,6 +24,7 @@ import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { planSolar } from "../../packages/opencities/src/engine/solar-plan.ts";
 import { cut } from "../../packages/opencities/src/engine/squares.ts";
 import { lookOf } from "../../packages/opencities/src/engine/styles.ts";
+import { wholeOf } from "../../packages/opencities/src/engine/whole.ts";
 import { housesOf } from "../../packages/opencities/src/houses.mjs";
 import { withLook } from "../../packages/opencities/src/look.mjs";
 import { shareOf } from "../../packages/opencities/src/solar-shares.mjs";
@@ -43,6 +44,13 @@ function groundBeside(data, { center, hillsInWater, elevation, ships }) {
   calmed(data, { center, hillsInWater }, ships);
   return { hills: data.hills, zero: zeroOf(data.hills, { elevation }) };
 }
+
+/** The outlines of a map's buildings, with the sections of one building together. */
+const outlinesOf = ({ buildings, parts = [] }) => {
+  const groups = new Map();
+  for (const p of parts) { const g = groups.get(p[8]); if (g) g.push(p.slice(10)); else groups.set(p[8], [p.slice(10)]); }
+  return [...buildings.map((b) => [b.slice(2)]), ...groups.values()];
+};
 
 /** The files that a place adds to its own folder, by name, and what the other places and lists need to know about it.
  *  `near` are the contributed buildings of the maps it touches, `spans` the decks it shares, and `touches` says whether another map is close, and `shared` whether its city has two maps.
@@ -73,7 +81,11 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // Draw and drive on the same road in both the squares and the whole-map fallback.
   const shared = shareDecks(id, data, flatten(place.center), spans, zeroOf(data.hills, place));
   // The files keep the heights that were measured or worked out. What people see and drive on has no lumps.
-  const seam = beside.length && data.hills ? seamOf({ ...area, zero: zeroOf(data.hills, place) }, beside.map((o) => ({ ...o.area, ...(o.scene && groundBeside(json(scenes[o.area.id]), o)) }))) : undefined;
+  const others = beside.map((o) => (o.scene ? json(scenes[o.area.id]) : null));
+  const seam = beside.length && data.hills ? seamOf({ ...area, zero: zeroOf(data.hills, place) }, beside.map((o, i) => ({ ...o.area, ...(others[i] && groundBeside(others[i], o)) }))) : undefined;
+  // A house on the line between two maps that only one of them has is drawn whole.
+  const onLine = beside.length ? wholeOf([area, ...beside.map((o) => o.area)], [data, ...others].map((s) => (s ? outlinesOf(s) : []))) : {};
+  if (Object.keys(onLine).length) files.set("whole.json", JSON.stringify(onLine));
   const smoothed = smoothPlace(data, place, { groundOf, rails: existsSync(join(folder, "rails.json")) && json(join(folder, "rails.json")), models: read("models"), bridges: read("bridges"), spans, seam });
   const sites = addSites(folder, place, data, groundOf);
   const scene = shared || smoothed || sites || calm || walks.length || buried.length || blank.length ? JSON.stringify(data) : raw;
@@ -146,7 +158,7 @@ export async function makePlace({ id, folder, shared: whole, near, spans, touche
   // The docks are on the map, and which boats lie there is made up here, so a better guess never changes a place.
   const boats = existsSync(join(folder, "piers.json")) ? boatsOf(json(join(folder, "piers.json")), drawn, place) : [];
   if (boats.length) files.set("boats.json", JSON.stringify({ boats }));
-  files.set("place.json", JSON.stringify({ ...place, private: undefined, ...(existsSync(join(folder, "lights.json")) && { lit: true }), ...(existsSync(join(folder, "christmas.json")) && { merry: true }), ...(existsSync(join(folder, "interiors")) && { interiors: read("interiors").map(({ id, name, door, reach }) => ({ id, name, door, reach })) }), landmarks, squares, ...(existsSync(join(folder, "rails.json")) && { rails: true }), ...(existsSync(join(folder, "lifts.json")) && { lifts: true }), ...(existsSync(join(folder, "postboxes.json")) && { postboxes: true }), ...(existsSync(join(folder, "gardens.json")) && { gardens: true }), ...(existsSync(join(folder, "pools.json")) && { pools: true }), ...(existsSync(join(folder, "stairs.json")) && { stairs: true }), ...(solar && { solar: true }), ...(existsSync(join(folder, "fences.json")) && { fences: true }), ...(existsSync(join(folder, "footpaths.json")) && { footpaths: true }), ...(existsSync(join(folder, "piers.json")) && { piers: true }), ...(boats.length && { boats: true }), ...(existsSync(join(folder, "furniture.json")) && { furniture: true }), ...(existsSync(join(folder, "signs.json")) && { signs: true }), ...(lights && { clock: lights.zone }) }));
+  files.set("place.json", JSON.stringify({ ...place, private: undefined, ...(existsSync(join(folder, "lights.json")) && { lit: true }), ...(existsSync(join(folder, "christmas.json")) && { merry: true }), ...(existsSync(join(folder, "interiors")) && { interiors: read("interiors").map(({ id, name, door, reach }) => ({ id, name, door, reach })) }), landmarks, squares, ...(Object.keys(onLine).length && { whole: true }), ...(existsSync(join(folder, "rails.json")) && { rails: true }), ...(existsSync(join(folder, "lifts.json")) && { lifts: true }), ...(existsSync(join(folder, "postboxes.json")) && { postboxes: true }), ...(existsSync(join(folder, "gardens.json")) && { gardens: true }), ...(existsSync(join(folder, "pools.json")) && { pools: true }), ...(existsSync(join(folder, "stairs.json")) && { stairs: true }), ...(solar && { solar: true }), ...(existsSync(join(folder, "fences.json")) && { fences: true }), ...(existsSync(join(folder, "footpaths.json")) && { footpaths: true }), ...(existsSync(join(folder, "piers.json")) && { piers: true }), ...(boats.length && { boats: true }), ...(existsSync(join(folder, "furniture.json")) && { furniture: true }), ...(existsSync(join(folder, "signs.json")) && { signs: true }), ...(lights && { clock: lights.zone }) }));
   // The building panel downloads one small piece of what is known, and never the whole file.
   piecesOf(folder).forEach((p, i) => files.set(`about/${i}.json`, JSON.stringify(p)));
   return { files, facts: { landmarks, spots: spots.length, ...(whole && { where: spotsOf(original, place.center, facts) }), ...(touches && { size }) } };

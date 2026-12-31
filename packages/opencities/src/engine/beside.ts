@@ -8,6 +8,7 @@ import { bringIn, type Rows, type Spot } from "./squares.ts";
 import { lookOf } from "./styles.ts";
 import { drivesLeft } from "./traffic.ts";
 import { prepare } from "./prepare.ts";
+import { type Tiles, tilesFor, type Whole } from "./whole.ts";
 
 export { drawerOf, maskGrid, neighborX, ownerOf };
 
@@ -76,15 +77,35 @@ export function refit(all: Spot[], drawn: Spot[], here: Spot[], size: number, ro
   const { now, used } = fitting(all, drawn, size, room, (s) => far(s) - (here.includes(s) ? STAY : 0));
   return { add: now.filter((s) => !here.includes(s)), drop: here.filter((s) => !now.includes(s)), used };
 }
+/** Whether another map draws a spot, in meters from the middle of the open map. `strip` is how far each map draws past the line.
+ * The mask's own part says which map a spot belongs to. Where its fourth number isn't zero, a house may stand on the line that only one map has, and that map draws it whole: a second part under the mask says which tile shows how far each spot is from such houses, and the tiles come under that. See whole.ts. */
+const LINE = /* glsl */ `
+  uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine, uCutTiles; uniform float uCutOn;
+  bool pastLine(vec2 spot, float strip) {
+    vec2 at = (spot - uCutBox.xy) / uCutBox.zw * uCutTiles.xy;
+    vec4 who = vec4(0.0);
+    if (at.x >= 0.0 && at.y >= 0.0 && at.x <= uCutTiles.x && at.y <= uCutTiles.y) {
+      vec2 all = vec2(textureSize(uCutMap, 0));
+      who = texture2D(uCutMap, clamp(at, vec2(0.5), uCutTiles.xy - 0.5) / all);
+      if (who.a > 0.2) {
+        vec2 square = min(floor(at), uCutTiles.xy - 1.0);
+        vec4 tile = floor(texelFetch(uCutMap, ivec2(square) + ivec2(0, int(uCutTiles.y)), 0) * 255.0 + 0.5);
+        if (tile.b > 0.0) {
+          vec4 deep = texture2D(uCutMap, (tile.rg * (uCutTiles.z + 1.0) + vec2(0.0, 2.0 * uCutTiles.y) + (at - square) * uCutTiles.z + 0.5) / all), others = deep * (1.0 - uCutMine);
+          float own = dot(deep, uCutMine), other = max(max(others.r, others.g), max(others.b, others.a));
+          if (own > 0.49 && own >= other) return false;
+          if (other > 0.51) return true;
+        }
+      }
+    }
+    return uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > 0.5 + strip : dot(who.rgb, uCutMine.rgb) <= 0.5 - strip;
+  }
+`;
 /** A tree stands on one map, the one that draws the ground at its foot, and that map draws all of it. Cut at the border like the ground, half of it would be missing, because the other map often doesn't have the same tree. */
 export const WHOLE = /* glsl */ `
-  uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform vec2 uCutFrom; uniform float uCutOn;
-  bool elsewhere(vec2 foot) {
-    if (uCutOn < 0.5) return false;
-    vec2 at = (foot + uCutFrom - uCutBox.xy) / uCutBox.zw;
-    vec3 who = at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 ? vec3(0.0) : texture2D(uCutMap, at).rgb;
-    return uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > 0.5 : dot(who, uCutMine.rgb) <= 0.5;
-  }
+  ${LINE}
+  uniform vec2 uCutFrom;
+  bool elsewhere(vec2 foot) { return uCutOn > 0.5 && pastLine(foot + uCutFrom, 0.0); }
 `;
 const MAIN = /void\s+main\s*\(\s*(void)?\s*\)\s*\{/;
 /** Teaches a shader to leave out what another map draws. */
@@ -101,13 +122,12 @@ export function standing(own: number, shares: [share: number, height: () => numb
   return Number.isFinite(up) ? up : own;
 }
 const UNCUT = /* glsl */ `
-  uniform sampler2D uCutMap; uniform vec4 uCutBox, uCutMine; uniform mat4 uCutView; uniform vec3 uCutEye; uniform vec2 uCutSize; uniform float uCutOn;
+  ${LINE}
+  uniform mat4 uCutView; uniform vec3 uCutEye; uniform vec2 uCutSize;
   void cutOut() {
     if (uCutOn < 0.5) return;
     vec4 far = uCutView * vec4(gl_FragCoord.xy / uCutSize * 2.0 - 1.0, gl_FragCoord.z * 2.0 - 1.0, 1.0);
-    vec2 at = (uCutEye.xz + far.xz / far.w - uCutBox.xy) / uCutBox.zw;
-    vec3 who = at.x < 0.0 || at.y < 0.0 || at.x > 1.0 || at.y > 1.0 ? vec3(0.0) : texture2D(uCutMap, at).rgb;
-    if (uCutMine.a > 0.5 ? max(who.r, max(who.g, who.b)) > ${0.5 + OVERLAP} : dot(who, uCutMine.rgb) <= ${0.5 - OVERLAP}) discard;
+    if (pastLine(uCutEye.xz + far.xz / far.w, ${OVERLAP})) discard;
   }
 `;
 
@@ -136,9 +156,11 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
   const boxes = near.map((a) => { const [x, y] = flat(a.center); return { x: x / 2, z: -y / 2, reach: a.reach }; });
   const { x0, z0, dx, dz, cols, rows } = maskGrid(place.center, boxes);
   const whose = new Uint8Array(cols * rows);
+  /** The houses on the line that one map draws whole, once they are here. */
+  let tiles: Tiles | null = null;
   const owned = near.map(() => new THREE.Box3());
   const shared = {
-    uCutMap: { value: null as THREE.Texture | null }, uCutBox: { value: new THREE.Vector4(x0, z0, cols * dx, rows * dz) },
+    uCutMap: { value: null as THREE.Texture | null }, uCutBox: { value: new THREE.Vector4(x0, z0, cols * dx, rows * dz) }, uCutTiles: { value: new THREE.Vector4(cols, rows, 1, 1) },
     uCutView: { value: new THREE.Matrix4() }, uCutEye: { value: new THREE.Vector3() }, uCutSize: { value: new THREE.Vector2(1, 1) }, uCutOn: { value: 0 },
   };
   /** Its color on the mask, and how far its middle is from this map's. */
@@ -197,12 +219,16 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
       }
       if (performance.now() - since > 6) { await rest(); if (over()) return; since = performance.now(); }
     }
-    const t = new THREE.DataTexture(new Uint8Array(cols * rows * 4), cols, rows);
-    t.minFilter = t.magFilter = THREE.LinearFilter;
-    t.needsUpdate = true;
-    shared.uCutMap.value = t;
     for (const b of owned) if (!b.isEmpty()) b.max.y = 150;
     ready = true;
+    wake();
+    if (!place.whole) return;
+    // The view goes on without them until they are here.
+    const whole = await get<Whole>(`${base}/${place.id}/whole.json`).catch(() => null);
+    if (!whole || over()) return;
+    const made = await tilesFor(whole, areas.map((a) => a.id), { x0, z0, dx, dz, cols, rows }, rest);
+    if (over() || !made.at.size) return;
+    tiles = made;
     wake();
   });
 
@@ -388,12 +414,32 @@ export function besides({ place, low, renderer, base, get, rest, gone, eye, wake
 
   /** Leaves out only the neighbors that are here, each in its own color. */
   function cutFor() {
-    const t = shared.uCutMap.value as THREE.DataTexture, key = open.map((o) => o?.slot ?? "-").join();
-    if (t.userData.key === key) return;
+    const slots = open.map((o) => o?.slot ?? -1), key = `${slots.join()} ${!!tiles}`, old = shared.uCutMap.value as THREE.DataTexture | null;
+    if (old?.userData.key === key) return;
+    // The mask is on top, then which tile each square has, then the tiles in rows.
+    const side = tiles ? tiles.dots + 1 : 1, count = tiles?.at.size ?? 0, line = Math.max(1, Math.floor(cols / side), Math.ceil(count / Math.floor((4096 - 2 * rows) / side)));
+    const wide = tiles ? Math.max(cols, line * side) : cols, high = tiles ? 2 * rows + Math.ceil(count / line) * side : rows;
+    let t = old;
+    if (!t || t.image.width !== wide || t.image.height !== high) {
+      old?.dispose();
+      t = new THREE.DataTexture(new Uint8Array(wide * high * 4), wide, high);
+      t.minFilter = t.magFilter = THREE.LinearFilter;
+      shared.uCutMap.value = t;
+      shared.uCutTiles.value.set(cols, rows, side - 1, line);
+    }
     t.userData.key = key;
     const d = t.image.data as Uint8Array;
     d.fill(0);
-    whose.forEach((who, i) => { const o = who ? open[who - 1] : null; if (o) d[i * 4 + o.slot] = 255; });
+    whose.forEach((who, i) => { const o = who ? open[who - 1] : null; if (o) d[(Math.floor(i / cols) * wide + (i % cols)) * 4 + o.slot] = 255; });
+    if (tiles) {
+      const of = tiles.of(slots);
+      for (const [square, n] of tiles.at) {
+        const k = Math.floor(square / cols) * wide + (square % cols), x = n % line, y = Math.floor(n / line);
+        d[k * 4 + 3] = 255;
+        d.set([x, y, 1], (k + rows * wide) * 4);
+        for (let q = 0; q < side; q++) d.set(of.subarray((n * side + q) * side * 4, (n * side + q + 1) * side * 4), ((2 * rows + y * side + q) * wide + x * side) * 4);
+      }
+    }
     t.needsUpdate = true;
   }
 }
