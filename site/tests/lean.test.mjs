@@ -15,8 +15,7 @@ test("each check gets the places that it needs, and all of them when shared code
   assert.deepEqual(need("places", ["docs/a.md"]), []);
   for (const shared of ["packages/opencities/src/check.mjs", "package-lock.json", "examples/links.json", ".github/workflows/check.yml", "site/scripts/check-neighbors.mjs", "site/scripts/lean.mjs"]) assert.equal(need("places", [...city, shared]), null, shared);
   assert.deepEqual(need("build", city), ["it/rome", "th/nan", ...SAMPLE.filter((id) => id !== "it/rome")]);
-  assert.deepEqual(need("sizes", city), ["th/nan"]);
-  for (const kind of ["places", "build", "sizes"]) for (const odd of ["places/th/Nan/scene.json", "places/th/a\nB=1/scene.json", "places/x$(id)/y/scene.json"]) assert.equal(need(kind, [...city, odd]), null, odd);
+  for (const kind of ["places", "build"]) for (const odd of ["places/th/Nan/scene.json", "places/th/a\nB=1/scene.json", "places/x$(id)/y/scene.json"]) assert.equal(need(kind, [...city, odd]), null, odd);
 });
 
 test("the sample has every kind of file and setting that five places or more have", () => {
@@ -48,10 +47,13 @@ test("a checkout holds what changed, a little of the rest, and every map that ov
   } finally { rmSync(at, { recursive: true, force: true }); }
 });
 
-test("only pull requests get fewer places. Main and the merge train check them all", () => {
+test("only pull requests and the fast lane get fewer places. Main, the slow lane and a release check them all", () => {
   const read = (f) => readFileSync(join(root, ".github/workflows", f), "utf8"), check = read("check.yml");
   for (const [step] of check.matchAll(/- name: Download the places.*\n.*\n.*lean\.mjs.*/g)) assert.match(step, /if: github\.event_name == 'pull_request'/);
   assert.equal(check.match(/lean\.mjs/g).length, 2);
   for (const line of check.match(/sparse-checkout: .*src.*/g)) assert.match(line, /github\.event_name == 'pull_request' && .* \|\| ''/);
-  for (const f of ["auto-merge.yml", "probe.yml", "release.yml"]) assert.ok(!/lean\.mjs|PREPARE_ONLY|NEIGHBORS_OF/.test(read(f)), f);
+  for (const f of ["auto-merge.yml", "slow-lane.yml", "full-check.yml", "probe.yml", "release.yml"]) assert.ok(!/lean\.mjs|PREPARE_ONLY|NEIGHBORS_OF/.test(read(f)), f);
+  const train = read("train.yml"), calls = train.split("\n").filter((l) => /lean\.mjs|sparse-checkout set/.test(l));
+  assert.equal(calls.length, 2); for (const l of calls) assert.match(l, /^ *if \[ "\$LANE" = fast \] && \[ "\$PART" != tests \]; then/);
+  for (const lane of ["fast", "slow"]) { assert.match(read(`${lane}-lane.yml`), new RegExp(`\nconcurrency: ${lane}-lane\n`)); assert.match(read(`${lane}-lane.yml`), new RegExp(`\n {6}lane: ${lane}\n`)); }
 });

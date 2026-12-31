@@ -15,7 +15,7 @@ function model(name, id, low, high, ...at) {
   const s = square(...at), all = [low, high].flatMap((up) => [0, 2, 4, 6].map((i, n) => [s[i] * 10, (up[n] ?? up) * 10, s[i + 1] * 10])), last = [0, 0, 0];
   return { name, id, foot: 0, corners: all.flatMap((c) => c.map((v, j) => { const d = v - last[j]; last[j] = v; return d; })), faces: [["#cccccc", "plain", 4, 5, 6, 4, 6, 7, 0, 1, 2, 0, 2, 3, 0, 1, 5, 0, 5, 4]] };
 }
-const map = ({ scene, place, buildings = {}, files = {}, rails = null } = {}) => ({ place: { center: CENTER, ...place }, scene: { buildings: [], parts: [], models: [], roads: [], ...scene }, buildings, models: Object.keys(files), model: (name) => files[name], rails: () => rails });
+const map = ({ scene, place, buildings = {}, files = {}, rails = null, bridges = [] } = {}) => ({ bridges: () => bridges, place: { center: CENTER, ...place }, scene: { buildings: [], parts: [], models: [], roads: [], ...scene }, buildings, models: Object.keys(files), model: (name) => files[name], rails: () => rails });
 const found = async (head, main, base) => (await findingsIn({ head: map(head), main: main && map(main), base: base && map(base) })).map(({ kind, severity, id, name, row, numbers }) => ({ kind, severity, what: name ?? id ?? row, numbers }));
 const brief = (list) => list.map((f) => `${f.severity} ${f.kind} ${f.what}`);
 
@@ -274,6 +274,25 @@ test("a model file that can no longer be read is new, though main left the model
 
 test("a corner far off the map stops the check instead of filling the memory", async () => {
   await assert.rejects(found({ scene: { buildings: [["w1", 10, 0, 0, 1e9, 0, 1e9, 1e9]] } }), /buildings row 0 has a corner that isn't on the map/);
+});
+
+const spot = (x, y) => [CENTER[0] + y * M, CENTER[1] + (x * M) / Math.cos((CENTER[0] * Math.PI) / 180)];
+
+test("a landmark that can't be clicked, because its shape is under the ground, is an error", async () => {
+  const shape = (low, high) => [{ ends: [spot(0, 0), spot(20, 0)], width: 10, low, high }], place = (...s) => ({ place: { landmarks: s.map((x, i) => ({ id: `w${i}`, name: `L${i}`, shape: x })) } });
+  assert.deepEqual(brief(await found(place(shape(-30, -9), shape(-2, 12), undefined))), ["error landmark L0"]);
+  assert.deepEqual(brief(await found(place([...shape(-30, -9), ...shape(-1, 5)]))), [], "one block that can be clicked is enough");
+  assert.deepEqual(brief(await found(place([{ ends: "no" }]))), [], "check.mjs refuses a shape that can't be read");
+});
+
+test("a bridge stands over the middle of its roadways", async () => {
+  const deck = (y) => [12, ...[-200, 0, 200].flatMap((x) => [x * 2, -y * 2, 40])], scene = { decks: [deck(8), deck(-8)] };
+  const bridge = (y, more) => ({ scene, bridges: [{ id: "b", name: "Bridge", type: "stayed", width: 30, towers: [{ at: spot(-100, y) }, { at: spot(100, y) }], ...more }] });
+  assert.deepEqual(brief(await found(bridge(0))), []);
+  assert.deepEqual(brief(await found(bridge(6))), ["warning bridge Bridge"]);
+  assert.deepEqual(brief(await found(bridge(-6, { towers: [], ends: [spot(-100, -6), spot(100, -6)] }))), ["warning bridge Bridge"]);
+  assert.deepEqual(brief(await found({ ...bridge(6), scene: {} })), [], "a railway bridge has no road");
+  assert.deepEqual(brief(await found(bridge(6), bridge(6))), [], "main has it already");
 });
 
 test("the report keeps control characters in a name away from the terminal", () => {

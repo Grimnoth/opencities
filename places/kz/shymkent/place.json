@@ -1,0 +1,165 @@
+{
+  "id": "kz/shymkent",
+  "name": "Shymkent",
+  "region": null,
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "希姆肯特",
+      "region": null
+    },
+    "es": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "fr": {
+      "name": "Chimkent",
+      "region": null
+    },
+    "ja": {
+      "name": "シムケント",
+      "region": null
+    },
+    "de": {
+      "name": "Schymkent",
+      "region": null
+    },
+    "pt": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "it": {
+      "name": "Şımkent",
+      "region": null
+    },
+    "ko": {
+      "name": "심켄트",
+      "region": null
+    },
+    "hi": {
+      "name": "शिमकंद",
+      "region": null
+    },
+    "pl": {
+      "name": "Szymkent",
+      "region": null
+    },
+    "ru": {
+      "name": "Шымкент",
+      "region": null
+    },
+    "he": {
+      "name": "שימקנט",
+      "region": null
+    },
+    "fi": {
+      "name": "Šymkent",
+      "region": null
+    },
+    "ar": {
+      "name": "شيمكنت",
+      "region": null
+    },
+    "id": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "tr": {
+      "name": "Çimkent",
+      "region": null
+    },
+    "vi": {
+      "name": "Shymkent",
+      "region": null
+    },
+    "th": {
+      "name": "เชิมเกนต์",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.317,
+    69.596
+  ],
+  "reach": 6000,
+  "population": 1112739,
+  "populationSource": "https://www.openstreetmap.org/relation/3389772",
+  "qualifies": "Shymkent has about 1,112,739 people.",
+  "osm": "relation/3389772",
+  "wikidata": "Q485496",
+  "style": "shymkent",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 82472,
+    "drawn": 26000,
+    "recorded": 27,
+    "floors": 2125,
+    "guessed": 23848,
+    "sections": 58,
+    "bridges": 152,
+    "trees": 8402,
+    "mappedTrees": 583,
+    "joined": 56455,
+    "blocks": 48316
+  },
+  "relief": 143,
+  "built": "2026-12-30",
+  "added": "2026-12-25",
+  "view": {
+    "at": [
+      42.309,
+      69.6
+    ],
+    "facing": 20,
+    "distance": 420,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      42.30935,
+      69.59985
+    ],
+    "facing": 45,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w166874818","name":"Independence Monument","wikidata":"Q16677771","names":{"ru":"Монумент Независимости"}},
+    {"id":"w113102218","name":"Sheikh Khalifa Mosque","names":{"ru":"Мечеть имени шейха Халифы бен Заида ан-Нахайяна"},"wikidata":"Q117303547"},
+    {"id":"w117055781","name":"Museum of Victims of Political Repression","names":{"ru":"Музей жертв политических репрессий"}},
+    {"id":"w166874769","name":"Opera and Ballet Theatre","names":{"de":"Opernhaus Schimkent","ru":"Областной театр оперы и балета"},"wikidata":"Q42531120"},
+    {"id":"r19300127","name":"Russian Drama Theatre","names":{"ru":"Русский драматический театр"},"wikidata":"Q12558041"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "dickinsonre",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/dickinsonre/opencities",
+      "used": "Shape of Independence Monument"
+    }
+  ],
+  "private": [
+    "w111665455",
+    "w256975707",
+    "w325705187",
+    "w559091281",
+    "w503614178",
+    "w174148470",
+    "n4519422450"
+  ]
+}

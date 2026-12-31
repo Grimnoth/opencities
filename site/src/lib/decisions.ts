@@ -1,8 +1,8 @@
 import { REPO } from "./brand.ts";
 import type { No } from "./decide.ts";
-import { REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
+import { isGone, REQUIRED, TABS, tabOf, type Claude, type LiveAnswer, type Queue, type QueuePull, type Tab } from "./queue.ts";
 
-// The cards of the review queue at /dev/queue: what a person decides about each open pull request.
+// The cards of the review queue at /dev/approvals-queue: what a person decides about each open pull request.
 // A card comes from one marked comment that a maintainer's agent posts on the pull request (docs/decision-cards.md), or, without one, from GitHub's own data.
 // Without a maintainer's card, the one that Claude wrote in its review shows, always marked as Claude's.
 // Everything a comment says is untrusted text: only comments of people in "Who can merge" and of the review job count, and their words are shown as plain text, never as Markdown or HTML.
@@ -28,16 +28,16 @@ export type RawPull = { number: number; title?: string; isDraft: boolean; state?
 export type Shown = Card & { by: string; url: string; at: string; claude: boolean; review?: string; says?: Claude };
 export type Group = "decide" | "stale" | "claude" | "plain";
 /**
- * The parts of "Needs a person", in their order: a maintainer has read the newest commit and it is ready, Claude's review passed and says Go,
+ * The parts of "Needs a person", in their order: somebody approved it and main has changed one of its files since, a maintainer has read the newest commit and it is ready, Claude's review passed and says Go,
  * somebody has to decide something, and a maintainer wrote last, so its author is next.
  */
-export const SECTIONS = ["ready", "go", "decide", "answered"] as const;
+export const SECTIONS = ["again", "ready", "go", "decide", "answered"] as const;
 export type Section = (typeof SECTIONS)[number];
 /** A maintainer's newest words, when they speak to another maintainer. `sha` is the commit that they call ready, or null when they only ask something. */
 export type Over = { who: string; at: string; sha: string | null } | null;
 /** Why a person is asked: a maintainer wrote a card or handed it over, a maintainer wrote last, somebody approved it and nobody has said Go, Claude isn't sure, nothing has moved for an hour, or what it changes. */
-export type Ask = { k: "card" | "approved" | "started" | "ready" | "answered"; who: string } | { k: "unsure" | "slow" | "kind" };
-/** An open pull request as /dev/queue shows it, with its card. */
+export type Ask = { k: "card" | "approved" | "started" | "ready" | "answered"; who: string } | { k: "unsure" | "slow" | "kind" } | { k: "changed"; file: string };
+/** An open pull request as /dev/approvals-queue shows it, with its card. */
 export type Item = QueuePull & { tab: Tab; section: Section; over: Over; ask: Ask | null; group: Group; card: Shown | null; pictures: Picture[] };
 export type Board = { at: string; revision: string; items: Item[]; trusted: string[]; cut: boolean };
 
@@ -130,9 +130,9 @@ const linkOf = (c: Comment, number: number) => (c.url.startsWith(`${REPO}/pull/$
 const REVIEW = "<!-- claude-review -->", CLAUDE_CARD = "\n<!-- opencities:claude-card v1\n";
 /**
  * What other jobs measured about a commit: how their comment starts, and what a card calls it. The card shows the first bold words of the newest one that has "head `<commit>`" in it.
- * site/scripts/butter-result.mjs writes the first. A new job, such as one that compares pictures with main, needs only a line here.
+ * Nothing writes one yet. A new job, such as one that times a commit or compares pictures with main, needs only a line here if it isn't in it.
  */
-const MEASURED: [start: string, name: string][] = [["<!-- butter-timing -->", "Timing"]];
+const MEASURED: [start: string, name: string][] = [["<!-- speed-test -->", "Speed test"]];
 /** Who the copied JSON names for Claude's cards. No login can look like this, and there is a person with the login "claude". */
 export const CLAUDE = "Claude (AI)";
 /** GitHub's own account for this repository's jobs. A person with that name isn't a Bot. A job that a fork starts can't write comments or checks. */
@@ -255,7 +255,7 @@ export function boardOf(raw: RawPull[], queue: QueuePull[], trusted: string[], a
   items.sort((a, b) => rank(a) - rank(b) || at0.get(a.number)! - at0.get(b.number)!);
   return { at, revision: revisionOf(items), items, trusted, cut };
 }
-/** What /dev/queue shows: the board, and what the queue knows besides the open pull requests. */
+/** What /dev/approvals-queue shows: the board, and what the queue knows besides the open pull requests. */
 export type Review = Board & { queue: Omit<Queue, "pulls">; /** Who may merge everything. */ full: string[] };
 /** An item as GitHub says it is now. Its card stays, with a word that it is older when new commits came, but Claude's goes once Claude answered again. */
 export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): Item {
@@ -265,8 +265,8 @@ export function refreshed(i: Item, l: LiveAnswer["pulls"][number] | undefined): 
 }
 /** The pull requests as they stand this minute, so that the question before a choice names the right ones. Without an answer, as the page has them. */
 export async function itemsNow(b: Review | null, get: typeof fetch = fetch): Promise<Item[]> {
-  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), pulls = b && said && said.at > b.queue.at ? said.pulls : {};
-  return (b?.items ?? []).filter((i) => !pulls[i.number]?.landing && !pulls[i.number]?.closed).map((i) => refreshed(i, pulls[i.number]));
+  const said = await get("/api/queue").then((r) => (r.ok ? r.json() as Promise<LiveAnswer & { at: string }> : null)).catch(() => null), now = b && said && said.at > b.queue.at ? said : null;
+  return (b?.items ?? []).filter((i) => !isGone(now, i.number, b!.queue.at)).map((i) => refreshed(i, now?.pulls[i.number]));
 }
 
 /** A reader's choice and note for one pull request, kept in their browser for the commit and the exact card they saw. `head` was the newest commit then, which can be newer than the card's, `read` is when that page was read from GitHub, and `main` its newest commit of main. */
@@ -283,6 +283,8 @@ export const optionsOf = (i: Item): string[] => i.card?.options ?? [...PLAIN];
 /** At most `most` characters. What is too long ends at a word. */
 const cutAt = (s: string, most: number) => (s.length <= most ? s : `${s.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
 const firstOf = (text: string, most: number) => cutAt(text.split(/(?<=[.!?])\s+(?=\p{Lu})/u)[0].trim(), most);
+/** The same words without the sentences about what Claude couldn't open or run. They help nobody to decide, and "More" still has them. */
+const found = (text: string) => text.split(/(?<=[.!?])\s+(?=\p{Lu})/u).filter((s) => !/^I (?:could|can|did|have)(?:not| not|n['’]t)\b/.test(s)).join(" ");
 /** What the front of a card says when somebody has to answer something first. `asks` is empty when Claude isn't sure but its card has no question, and then `fact` says what it is about. */
 export type Front = { asks: string; /** How many questions there are. */ of: number; fact: string };
 /**
@@ -292,7 +294,7 @@ export type Front = { asks: string; /** How many questions there are. */ of: num
 export function frontOf(i: Pick<Item, "card" | "claude">): Front | null {
   const c = i.card, asks = c?.questions[0] ?? "";
   if (!c || !(asks || (c.claude && i.claude === "unsure"))) return null;
-  const fact = c.fact || firstOf(c.risk, 200);
+  const fact = c.fact || (c.risk && firstOf(found(c.risk) || c.glance || c.summary, 200));
   return asks || fact ? { asks, of: c.questions.length, fact } : null;
 }
 /**

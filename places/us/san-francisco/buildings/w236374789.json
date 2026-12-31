@@ -6,7 +6,7 @@
     "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/00000525_text",
     "https://www.openstreetmap.org/way/236374789"
   ],
-  "notes": "One block of bare concrete that holds the cables of both suspension bridges. The outline is OpenStreetMap's. The register says that it rises nearly 300 ft over the water. It is drawn 78 m high, so that the upper road runs over it. The color is estimated.",
+  "notes": "One block of bare concrete that holds the cables of both suspension bridges. The outline is OpenStreetMap's. The register says that it rises nearly 300 ft over the water. It is drawn 78 m high, so that the upper road runs over it. The lower road runs through an opening, 22 m wide and 6 m high. Its size and the color are estimated.",
   "sections": [
     {
       "outline": [
@@ -27,6 +27,81 @@
           -122.378285
         ]
       ],
+      "top": 71,
+      "wall": "#a9a59b",
+      "roof": "flat",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.797836,
+          -122.377938
+        ],
+        [
+          37.798312,
+          -122.377432
+        ],
+        [
+          37.798352,
+          -122.377493
+        ],
+        [
+          37.797877,
+          -122.377999
+        ]
+      ],
+      "base": 71,
+      "top": 78,
+      "wall": "#a9a59b",
+      "roof": "flat",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.798006,
+          -122.37819
+        ],
+        [
+          37.798478,
+          -122.377684
+        ],
+        [
+          37.798541,
+          -122.377779
+        ],
+        [
+          37.79807,
+          -122.378285
+        ]
+      ],
+      "base": 71,
+      "top": 78,
+      "wall": "#a9a59b",
+      "roof": "flat",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.797877,
+          -122.377999
+        ],
+        [
+          37.798352,
+          -122.377493
+        ],
+        [
+          37.798478,
+          -122.377684
+        ],
+        [
+          37.798006,
+          -122.37819
+        ]
+      ],
+      "base": 77,
       "top": 78,
       "wall": "#a9a59b",
       "roof": "flat",

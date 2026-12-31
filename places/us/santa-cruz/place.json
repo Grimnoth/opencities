@@ -129,6 +129,9 @@
   "relief": 303,
   "built": "2026-12-27",
   "added": "2026-12-27",
+  "famousTrees": [
+    {"species": "Washingtonia robusta", "streets": ["Morrissey Boulevard"], "rows": true, "apart": 14, "tall": 16, "source": "https://localwiki.org/santacruz/Palm_Trees", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

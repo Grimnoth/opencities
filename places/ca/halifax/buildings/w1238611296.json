@@ -1,0 +1,113 @@
+{
+  "id": "w1238611296",
+  "name": "Richmond Yards, Building A",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 103.3,
+      "source": "https://cdn.halifax.ca/media/72666",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1238611296",
+    "https://cdn.halifax.ca/media/73009"
+  ],
+  "notes": "The City's agreement allows 30 storeys and 103.3 m on Almon Street, and Wikipedia's list has the finished tower with the same height. The City gives a tower plate of about 1,300 square meters, which is the size of the outline's wide end on Almon Street, so the tower stands there. The three storeys behind it are drawn 11 m high, an estimate. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.656347,
+          -63.599786
+        ],
+        [
+          44.656293,
+          -63.599706
+        ],
+        [
+          44.655882,
+          -63.599111
+        ],
+        [
+          44.656023,
+          -63.598921
+        ],
+        [
+          44.656328,
+          -63.599362
+        ],
+        [
+          44.656471,
+          -63.599168
+        ],
+        [
+          44.656508,
+          -63.599224
+        ],
+        [
+          44.656565,
+          -63.599148
+        ],
+        [
+          44.656705,
+          -63.599352
+        ],
+        [
+          44.656601,
+          -63.599493
+        ],
+        [
+          44.656583,
+          -63.599464
+        ]
+      ],
+      "top": 11,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.656347,
+          -63.599786
+        ],
+        [
+          44.656192,
+          -63.599565
+        ],
+        [
+          44.656329,
+          -63.599357
+        ],
+        [
+          44.656473,
+          -63.599167
+        ],
+        [
+          44.656509,
+          -63.59923
+        ],
+        [
+          44.656563,
+          -63.599142
+        ],
+        [
+          44.656706,
+          -63.599357
+        ],
+        [
+          44.656599,
+          -63.599496
+        ],
+        [
+          44.656581,
+          -63.59947
+        ]
+      ],
+      "top": 103.3,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

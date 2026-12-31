@@ -1,15 +1,21 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { checkPlants, entryIn, from, plantOf, PLANTS, shapeFrom, shapeOf } from "../src/builder/plants.mjs";
+import { checkPlants, entryIn, from, plantOf, PLANTS, shapeFrom, shapeOf, STAND_INS } from "../src/builder/plants.mjs";
 import { COLUMN, CONE, OVAL, PALM, RED, ROUND, SHAPES, SPREADING, USUAL } from "../src/engine/tree-shapes.mjs";
 
 const maple = { id: "acer", name: "Maple", scientific: "Acer" };
 const saysOf = (...plants) => checkPlants(plants.map((p) => [`${p.id}.json`, p])).join("\n");
 
-test("the names that Washington, New York, Paris and Sydney use give the shapes those cities had before the catalog, banyans for three figs, and flowering cherries their own", () => {
+test("the names that Washington, New York, Paris and Sydney use give the shapes we expect", () => {
   const names = JSON.parse(readFileSync(new URL("./fixtures/tree-names.json", import.meta.url), "utf8"));
   for (const [shape, list] of Object.entries(names)) for (const name of list) assert.equal(SHAPES[shapeOf(name)], shape, name);
+});
+
+test("a plant without an entry looks like the one most similar to it, and a misspelled genus still counts", () => {
+  for (const [name, like] of [["Koelreuteria paniculata", "gleditsia"], ["Acacia longifolia", "acacia-melanoxylon"], ["Acacia dealbata", "acacia-baileyana"], ["Prunus laurocerasus", "laurus"], ["Patanus acerifolia", "platanus-x-hispanica"], ["Gingko biloba", "ginkgo"], ["Casurina stricta", "agonis"]]) assert.equal(plantOf(name)?.id, like, name);
+  assert.equal(plantOf("Notaplant imaginaria"), null);
+  for (const [like, names] of Object.entries(STAND_INS)) { assert.ok(PLANTS.has(like), like); for (const n of names) assert.equal(plantOf(n)?.id, like, n); }
 });
 
 test("the catalog passes its own check", () => assert.deepEqual(checkPlants(), []));

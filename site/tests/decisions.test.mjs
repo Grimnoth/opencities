@@ -233,7 +233,7 @@ test("only a plain Go without a note, to the commit that was shown, is a go", ()
 });
 
 // What the review job leaves on a pull request: its comment with the hidden card, and its check on the newest commit.
-const JOB = { __typename: "Bot", login: "github-actions" }, ANSWER = { verdict: "unsure", summary: "Hm.", findings: [{ file: "a.ts", problem: "Slow.", change: "Cache it." }], card: { does: "Adds a tram.", questions: ["Is it worth 2 MB?", "Is the photo free?"], draft: "Thank you!", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." } };
+const JOB = { __typename: "Bot", login: "github-actions" }, ANSWER = { verdict: "unsure", summary: "Hm.", findings: [{ file: "a.ts", problem: "Slow.", change: "Cache it." }], ask: { question: "Is it worth 2 MB?" }, card: { does: "Adds a tram.", question: "Is the photo free?", draft: "Thank you!", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." } };
 const review = (answer = {}, { unread = [], sha = HEAD, id = "r1", number = 7, ...more } = {}) => comment(`<!-- claude-review -->\n\n**Words.**\n\n${cardIn({ ...ANSWER, ...answer }, { unread, sha, review: id, number })}`, { author: JOB, authorAssociation: "CONTRIBUTOR", ...more });
 const read = (number, comments, { oid = HEAD, id = "r1", creator = JOB, state = "PENDING", ...more } = {}) => raw(number, comments, { commits: { nodes: [{ commit: { oid, status: { context: { state, targetUrl: `${PR}/${number}#review-${id}`, creator } } } }] }, ...more });
 
@@ -241,8 +241,8 @@ test("Claude's card gets from the review to the page, marked as Claude's", () =>
   const c = claudeCardOf(read(7, [review()]));
   assert.deepEqual([c.claude, c.by, c.sha, c.summary, c.evidence, c.questions, c.risk, c.recommendation, c.why, c.draft, c.options], [true, CLAUDE, HEAD, "Adds a tram.", ["Claude found in a.ts: Slow."], ["Is it worth 2 MB?", "Is the photo free?"], "Slower phones.", "Go", "The speed is measured.", "Thank you!", ["Go", "Not yet", "No"]]);
   assert.doesNotMatch(CLAUDE, /^[a-z\d-]+$/i, "nobody can have it as a login");
-  const timing = comment(`<!-- butter-timing -->\n\n**Ready 0.2 s sooner.** For head \`${HEAD}\``, { author: JOB });
-  assert.equal(claudeCardOf(read(7, [review(), timing])).evidence.at(-1), "Timing: Ready 0.2 s sooner.");
+  const timing = comment(`<!-- speed-test -->\n\n**Ready 0.2 s sooner.** For head \`${HEAD}\``, { author: JOB });
+  assert.equal(claudeCardOf(read(7, [review(), timing])).evidence.at(-1), "Speed test: Ready 0.2 s sooner.");
   assert.equal(claudeCardOf(read(7, [review(), { ...timing, author: { __typename: "User", login: "mallory" } }])).evidence.length, 1, "only from the job");
 });
 
@@ -367,6 +367,8 @@ test("The front of a card has its whole question, with what the answer hangs on"
   const front = (more, claude = "unsure") => frontOf({ claude, card: more && { questions: [], fact: "", risk: "", by: CLAUDE, claude: true, ...more } }), long = `Is ${"a very long question ".repeat(9)}fine?`;
   assert.deepEqual(front({ questions: [long, "Is the photo free?"], fact: "It dates from 1954.", risk: "Slower phones." }), { asks: long, of: 2, fact: "It dates from 1954." });
   assert.equal(front({ questions: ["Is it fine?"], risk: "Slower phones. And more." }).fact, "Slower phones.", "an older card has no fact");
+  assert.equal(front({ risk: "I could not open the photos, links or the running site. Slower phones." }).fact, "Slower phones.", "what Claude couldn't open is no reason");
+  assert.equal(front({ risk: "I couldn't run it.", glance: "Lyon joins the map" }).fact, "Lyon joins the map");
   assert.deepEqual(front({ risk: "Slower phones." }), { asks: "", of: 0, fact: "Slower phones." }, "unsure without a question");
   assert.equal(front({ questions: ["Is it fine?"], claude: false }, "pass").asks, "Is it fine?", "a maintainer's card");
   for (const none of [front(null), front({}), front({ risk: "Slower phones." }, "pass"), front({ risk: "Slower phones.", claude: false })]) assert.equal(none, null);
