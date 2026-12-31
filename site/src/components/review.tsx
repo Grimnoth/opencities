@@ -45,7 +45,8 @@ function Holds({ items, b, me, since, again }: { items: Item[]; b: Review; me: s
       const check = await send();
       if (check.blocked) return setResult({ n, sha, out: check });
       const action = t(approve ? "dev.hold.approve" : "dev.hold.release");
-      if (!window.confirm(`${action} #${n} · ${i.head}\n${i.title}\n${approve ? decision.choice : ""}\n${t("dev.hold.warn")}\n${t("dev.submit.public", { who: `@${me}` })}`)) return;
+      const first = approve && i.card?.first ? `\n${t("dev.decisions.first")} ${i.card.first}` : "";
+      if (!window.confirm(`${action} #${n} · ${i.head}\n${i.title}\n${approve ? decision.choice : ""}${first}\n${t("dev.hold.warn")}\n${t("dev.submit.public", { who: `@${me}` })}`)) return;
       release.confirmed = true;
       setResult({ n, sha, out: await alone(send) });
     } catch {

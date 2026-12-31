@@ -80,6 +80,12 @@ test("a hold belongs to its latest label event and only the applying actor's own
   events.nodes.push({ ...events.nodes[0], __typename: "UnlabeledEvent" });
   assert.equal(lastHold(events), null);
 });
+test("release compares the same 30 comments as the queue, while still checking all assignments", async () => {
+  const note = { author: { login: "ana" }, createdAt: iso(START), body: "Hold: Verify source", url: "url", updatedAt: iso(START) };
+  const comments = [note, ...Array(30).fill({ ...note, body: "Update" })];
+  assert.deepEqual(await lift(hub([{ ...held(), comments }])), { released: true });
+  assert.equal((await lift(hub([{ ...held(), comments: comments.slice(0, 30) }]))).blocked.why, "moved");
+});
 test("only explicit confirmed release removes the one label, with no approval", async () => {
   const h = hub([held()]);
   assert.equal(releaseOf({ release: { decision: said(1), event: "", confirmed: true, approve: false, record: "" } }), null);

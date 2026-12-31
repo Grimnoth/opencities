@@ -138,7 +138,7 @@ export async function release(r: Release, tools: Tools, canWrite: () => Promise<
     const held = heldBy((p.assignees?.nodes ?? []).map((a) => a.login), me, onlyPlaces(files, l.places), keepersOf(p.said.nodes));
     if (held.length) return { released, blocked: { why: "assigned", who: held.join(", ") } };
     const hold = lastHold(p.holds);
-    if (!hold || hold.id !== r.event || (recordOf(hold, p.said.nodes)?.key ?? "") !== r.record || p.tags.totalCount !== p.tags.nodes.length || !p.tags.nodes.some((t) => t.name === "hold")) return stop("moved");
+    if (!hold || hold.id !== r.event || (recordOf(hold, p.said.nodes.slice(-30))?.key ?? "") !== r.record || p.tags.totalCount !== p.tags.nodes.length || !p.tags.nodes.some((t) => t.name === "hold")) return stop("moved");
     const status = commitOf(p)?.status;
     if (status === undefined || (status && status.mark === undefined)) return stop("look");
     const latest = statuses.find((s) => s.context === MARK);
