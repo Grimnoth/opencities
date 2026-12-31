@@ -1,0 +1,189 @@
+{
+  "id": "np/biratnagar",
+  "name": "Biratnagar",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "比拉德讷格尔",
+      "region": "第一省"
+    },
+    "fr": {
+      "name": "Biratnagar",
+      "region": "Province n°1"
+    },
+    "ja": {
+      "name": "ビラートナガル",
+      "region": "コシ州"
+    },
+    "hi": {
+      "name": "बिराटनगर",
+      "region": "कोशी प्रदेश"
+    },
+    "pl": {
+      "name": "Biratnagar"
+    },
+    "ru": {
+      "name": "Биратнагар",
+      "region": "1-я провинция"
+    },
+    "ar": {
+      "name": "بيراتنغر"
+    },
+    "ne": {
+      "name": "बिराटनगर महानगरपालिका",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.4623,
+    87.28162
+  ],
+  "reach": 5000,
+  "elevation": 74,
+  "population": 243927,
+  "populationSource": "https://citypopulation.de/en/nepal/mun/admin/morang/0502__biratnagar/",
+  "qualifies": "Biratnagar has about 243,927 people.",
+  "osm": "relation/10433476",
+  "wikidata": "Q8247",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 60126,
+    "drawn": 26000,
+    "recorded": 12,
+    "floors": 28,
+    "guessed": 25960,
+    "sections": 25,
+    "bridges": 9,
+    "trees": 44089,
+    "mappedTrees": 59
+  },
+  "relief": 15,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w181978642",
+    "w182028378",
+    "w219073191",
+    "w254340987",
+    "w254468115",
+    "w426718613",
+    "w515195399",
+    "w515792166",
+    "w515792410",
+    "w616548968",
+    "w1276727958",
+    "w517643273",
+    "w990104988",
+    "n4403934072",
+    "n4403934075",
+    "n4403936933",
+    "w253737500",
+    "w439840549"
+  ],
+  "view": {
+    "at": [
+      26.45734,
+      87.28015
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      26.4571,
+      87.28015
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w439849295",
+      "name": "Kali Mandir"
+    },
+    {
+      "id": "w171774810",
+      "name": "Sahid Rangasala",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.4621,
+              87.2858
+            ],
+            [
+              26.463,
+              87.2859
+            ]
+          ],
+          "width": 70,
+          "low": 0,
+          "high": 15
+        }
+      ]
+    },
+    {
+      "id": "w166020871",
+      "name": "Biratnagar Airport",
+      "wikidata": "Q598652",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.4825,
+              87.2622
+            ],
+            [
+              26.4832,
+              87.263
+            ]
+          ],
+          "width": 50,
+          "low": 0,
+          "high": 14
+        }
+      ],
+      "names": {
+        "zh": "比拉德訥格爾机场",
+        "es": "Aeropuerto de Biratnagar",
+        "fr": "Aéroport de Biratnagar",
+        "ja": "ビラートナガル空港",
+        "de": "Flughafen Biratnagar",
+        "hi": "बिराटनगर हवाई अड्डा",
+        "pl": "Port lotniczy Biratnagar",
+        "ru": "Биратнагар",
+        "fi": "Biratnagarin lentoasema",
+        "id": "Bandar Udara Biratnagar",
+        "ne": "विराटनगर विमानस्थल"
+      }
+    },
+    {
+      "id": "w1418811470",
+      "name": "Central Mall"
+    },
+    {
+      "id": "w887416020",
+      "name": "Science Block, MMAMC"
+    }
+  ]
+}

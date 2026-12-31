@@ -66,6 +66,9 @@ test("far hills sink where the coastline says there is sea", () => {
   const up = [5, 5, 5, 5, 5, 5, 5, 5, 0], out = sinkSea({ half: 100, across: 3, ring: 1, steps: stepsOf(up, 0) }, 0, ([x]) => (x < 0 ? false : x > 0 ? true : null));
   let sum = 0;
   assert.deepEqual(out.steps.map((s) => (sum += s) / 10), [-6, 5, 5, -6, 5, 5, -6, 5, 1.5]);
+  // Past the reach of the coastline, ground at the height of the sea is the sea too.
+  sum = 0;
+  assert.deepEqual(sinkSea({ half: 100, across: 3, ring: 1, steps: stepsOf([0, 5, -2, 0, 5, -2, 0, 5, -2], -2) }, -2, () => null, true).steps.map((s) => Math.round((sum += s) - 20) / 10), [-6, 5, -2, -6, 5, -2, -6, 5, -2]);
 });
 
 test("blocks on a steep hill stay small", () => {

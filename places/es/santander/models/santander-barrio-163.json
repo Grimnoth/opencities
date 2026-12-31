@@ -1,0 +1,21 @@
+{
+  "id": "santander-barrio-163",
+  "name": "Santander — Manzana 163",
+  "building": "w698210730",
+  "by": "minijbs07",
+  "at": [
+    43.488244,
+    -3.816782
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/santander-compact.mjs",
+  "license": "MIT",
+  "near": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "Consolidated neighborhood block (1 buildings) built from OpenStreetMap footprints and IGN PNOA/MDT05 roof & gallery data via Vuela Santander (ODbL / CC-BY 4.0 scne.es).",
+  "houses": [
+    {"building":"w698210730","outline":[[43.488282,-3.816773],[43.488251,-3.816835],[43.488206,-3.816792],[43.488238,-3.81673]]}
+  ],
+  "corners": [8,-26,42,-50,0,-35,0,52,0,50,0,35,-15,-52,-85,0,52,0,50,-52,35,0,52,0,-85,16,15,50,0,35,-15,0,-85,50,0,35],
+  "faces": [["#a49a89","plain",0,1,2,0,2,3,1,4,5,1,5,2,4,6,7,4,7,5,6,0,3,6,3,7],["#f4f1ea","windows",3,2,8,3,8,9,2,5,10,2,10,8,5,7,11,5,11,10,7,3,9,7,9,11],["#a5583c","plain",10,11,9,9,8,10]]
+}

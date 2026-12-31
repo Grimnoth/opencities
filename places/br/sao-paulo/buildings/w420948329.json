@@ -1,0 +1,33 @@
+{
+  "id": "w420948329",
+  "name": "Arquibancadas do Pacaembu",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/420948329",
+    "https://www.openstreetmap.org/way/420948326",
+    "https://www.openstreetmap.org/way/376316140",
+    "https://www.cassol.ind.br/obras-concluidas/modernizacao-do-estadio-pacaembu",
+    "https://interativos.ge.globo.com/sp/futebol/especial/arena-pacaembu"
+  ],
+  "notes": "The two long stands join the curve at the north end. The sloping surfaces face the pitch. Stand heights and colors are estimates. The south end is outside these mapped stands.",
+  "sections": [
+    {"outline":[[-23.5477013,-46.6653229],[-23.5477221,-46.6654147],[-23.5474673,-46.6655045],[-23.5474349,-46.6653651]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":167,"roofHeight":12.75},
+    {"outline":[[-23.5477221,-46.6654147],[-23.5477576,-46.665501],[-23.5475224,-46.6656354],[-23.5474673,-46.6655045]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":157,"roofHeight":12.75},
+    {"outline":[[-23.5477576,-46.665501],[-23.5478066,-46.665579],[-23.5475986,-46.6657538],[-23.5475224,-46.6656354]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":147,"roofHeight":12.75},
+    {"outline":[[-23.5478066,-46.665579],[-23.5478675,-46.6656462],[-23.5476933,-46.6658559],[-23.5475986,-46.6657538]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":137,"roofHeight":12.75},
+    {"outline":[[-23.5478675,-46.6656462],[-23.5479384,-46.6657006],[-23.5478036,-46.6659384],[-23.5476933,-46.6658559]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":127,"roofHeight":12.75},
+    {"outline":[[-23.5479384,-46.6657006],[-23.548017,-46.6657403],[-23.5479259,-46.6659987],[-23.5478036,-46.6659384]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":116,"roofHeight":12.75},
+    {"outline":[[-23.548017,-46.6657403],[-23.5481009,-46.6657641],[-23.5480563,-46.6660348],[-23.5479259,-46.6659987]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":106,"roofHeight":12.75},
+    {"outline":[[-23.5481009,-46.6657641],[-23.5481873,-46.6657713],[-23.5481908,-46.6660456],[-23.5480563,-46.6660348]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":95,"roofHeight":12.75},
+    {"outline":[[-23.5481873,-46.6657713],[-23.5493101,-46.6657545],[-23.5493135,-46.6660289],[-23.5481908,-46.6660456]],"top":15.7,"wall":"#d5b389","roofColor":"#b77955","windows":"none","roof":"slope","slopeToward":89,"roofHeight":12.75},
+    {"outline":[[-23.5476994,-46.6651756],[-23.5477179,-46.6650833],[-23.547461,-46.6650012],[-23.5474321,-46.6651414]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":191,"roofHeight":12.75},
+    {"outline":[[-23.5477179,-46.6650833],[-23.5477512,-46.664996],[-23.5475128,-46.6648686],[-23.547461,-46.6650012]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":201,"roofHeight":12.75},
+    {"outline":[[-23.5477512,-46.664996],[-23.5477982,-46.6649165],[-23.5475859,-46.6647479],[-23.5475128,-46.6648686]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":211,"roofHeight":12.75},
+    {"outline":[[-23.5477982,-46.6649165],[-23.5478574,-46.6648475],[-23.5476781,-46.6646431],[-23.5475859,-46.6647479]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":221,"roofHeight":12.75},
+    {"outline":[[-23.5478574,-46.6648475],[-23.547927,-46.664791],[-23.5477862,-46.6645573],[-23.5476781,-46.6646431]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":231,"roofHeight":12.75},
+    {"outline":[[-23.547927,-46.664791],[-23.5480046,-46.664749],[-23.547907,-46.6644934],[-23.5477862,-46.6645573]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":242,"roofHeight":12.75},
+    {"outline":[[-23.5480046,-46.664749],[-23.5480878,-46.6647227],[-23.5480365,-46.6644534],[-23.547907,-46.6644934]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":253,"roofHeight":12.75},
+    {"outline":[[-23.5480878,-46.6647227],[-23.548174,-46.6647129],[-23.5481706,-46.6644386],[-23.5480365,-46.6644534]],"top":15.7,"wall":"#d5b389","roofColor":"#dec7a9","windows":"none","roof":"slope","slopeToward":264,"roofHeight":12.75},
+    {"outline":[[-23.548174,-46.6647129],[-23.5492968,-46.6646962],[-23.5492934,-46.6644218],[-23.5481706,-46.6644386]],"top":15.7,"wall":"#d5b389","roofColor":"#b77955","windows":"none","roof":"slope","slopeToward":269,"roofHeight":12.75}
+  ]
+}

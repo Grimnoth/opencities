@@ -1,0 +1,83 @@
+{
+  "id": "np/martadi",
+  "name": "Martadi",
+  "region": "Sudurpashchim Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    29.458,
+    81.4795
+  ],
+  "reach": 6000,
+  "population": 18414,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/bajura/6701__badimalika/",
+  "qualifies": "Martadi is in Badimalika Municipality, which has about 18,414 people.",
+  "osm": "relation/12421493",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5743,
+    "drawn": 5743,
+    "recorded": 7,
+    "floors": 0,
+    "guessed": 5736,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 45057,
+    "mappedTrees": 42
+  },
+  "relief": 2086,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w721796865"
+  ],
+  "view": {
+    "at": [
+      29.458,
+      81.4795
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w721570326",
+      "name": "Badimalika Municipality"
+    },
+    {
+      "id": "w721806365",
+      "name": "Bajura District Hospital"
+    },
+    {
+      "id": "w835509359",
+      "name": "Shree Kailash Primary School"
+    },
+    {
+      "id": "w721533100",
+      "name": "ward 3 office"
+    },
+    {
+      "id": "w835226611",
+      "name": "ward 6 office"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w537895833",
+    "w1020028300",
+    "w1296679650",
+    "w1296680232"
+  ],
+  "shops": [
+    {
+      "id": "n13622279110",
+      "name": "Restaurant Orchid Cafe",
+      "kind": "restaurant",
+      "at": [
+        26.71375,
+        86.47988
+      ]
+    },
+    {
+      "id": "n14265051801",
+      "name": "Rastriya Banijya Bank Ltd",
+      "kind": "bank",
+      "at": [
+        26.71977,
+        86.48211
+      ],
+      "address": "Ganesh Chowk",
+      "website": "https://www.rbb.com.np/",
+      "hours": "Mo-Fr 09:00-15:00"
+    },
+    {
+      "id": "n2326901205",
+      "name": "H&B Bank",
+      "kind": "bank",
+      "at": [
+        26.71261,
+        86.47875
+      ]
+    },
+    {
+      "id": "n2326901212",
+      "name": "NCC Bank",
+      "kind": "bank",
+      "at": [
+        26.71258,
+        86.47894
+      ]
+    },
+    {
+      "id": "n9801332784",
+      "name": "Sisboniya Ayurved Ausadhalaya",
+      "kind": "pharmacy",
+      "at": [
+        26.71034,
+        86.43585
+      ]
+    },
+    {
+      "id": "w223823086",
+      "name": "Agriculture Development Bank",
+      "kind": "bank",
+      "at": [
+        26.71382,
+        86.48009
+      ]
+    },
+    {
+      "id": "w223823087",
+      "name": "Bank of Kathmandu",
+      "kind": "bank",
+      "at": [
+        26.71859,
+        86.4818
+      ]
+    },
+    {
+      "id": "w223823093",
+      "name": "Pashupati Film Hall",
+      "kind": "cinema",
+      "at": [
+        26.71911,
+        86.48237
+      ]
+    }
+  ]
+}

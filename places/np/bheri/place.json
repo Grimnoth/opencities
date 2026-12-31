@@ -1,0 +1,124 @@
+{
+  "id": "np/bheri",
+  "name": "Bheri",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "names": {
+    "ne": {
+      "name": "भेरी",
+      "region": "कर्णाली प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.6982,
+    82.1983
+  ],
+  "reach": 6000,
+  "population": 37892,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/jajarkot/6102__bheri/",
+  "qualifies": "Bheri has about 37,892 people.",
+  "osm": "relation/10491219",
+  "wikidata": "Q21055989",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8240,
+    "drawn": 8240,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 8239,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 44659,
+    "mappedTrees": 5
+  },
+  "relief": 1485,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      28.6982,
+      82.1983
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "n5545090022",
+      "name": "Malika Bhagwati",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.696728,
+              82.1853237
+            ],
+            [
+              28.696849,
+              82.1853237
+            ]
+          ],
+          "width": 12,
+          "low": 728,
+          "high": 738
+        }
+      ]
+    },
+    {
+      "id": "w1239367088",
+      "name": "Durbar Homestay & Hotel Riddhih"
+    },
+    {
+      "id": "w787364821",
+      "name": "Jajarkot Hospital"
+    },
+    {
+      "id": "n6666519639",
+      "name": "Bijeshwori temple",
+      "shape": [
+        {
+          "ends": [
+            [
+              28.651381,
+              82.2109234
+            ],
+            [
+              28.651501,
+              82.2109234
+            ]
+          ],
+          "width": 12,
+          "low": 184,
+          "high": 194
+        }
+      ]
+    },
+    {
+      "id": "w384061559",
+      "name": "Shree janata primary school"
+    }
+  ],
+  "private": [
+    "w1221765667"
+  ]
+}

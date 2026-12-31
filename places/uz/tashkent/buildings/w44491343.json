@@ -1,0 +1,76 @@
+{
+ "id": "w44491343",
+ "name": "Hotel Uzbekistan",
+ "by": "Nuruddinjr",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/44491343"
+ ],
+ "notes": "Plain on purpose: one block. The outline and the height of 71.5 m are from OpenStreetMap, and no other source for the height was found. The colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     41.3116976,
+     69.2824895
+    ],
+    [
+     41.311424,
+     69.2826531
+    ],
+    [
+     41.3113977,
+     69.2826638
+    ],
+    [
+     41.3113683,
+     69.2826721
+    ],
+    [
+     41.3113404,
+     69.2826752
+    ],
+    [
+     41.311298,
+     69.2826739
+    ],
+    [
+     41.3109957,
+     69.282569
+    ],
+    [
+     41.3109528,
+     69.2827884
+    ],
+    [
+     41.3112767,
+     69.2829054
+    ],
+    [
+     41.3112796,
+     69.2829721
+    ],
+    [
+     41.311449,
+     69.2829594
+    ],
+    [
+     41.3114447,
+     69.2828584
+    ],
+    [
+     41.3117109,
+     69.2827044
+    ],
+    [
+     41.3117602,
+     69.2826749
+    ]
+   ],
+   "top": 71.5,
+   "wall": "#dcd5c6",
+   "windows": "bands",
+   "roofColor": "#aaa69d"
+  }
+ ]
+}

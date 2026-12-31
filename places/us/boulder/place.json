@@ -1,0 +1,173 @@
+{
+  "id": "us/boulder",
+  "name": "Boulder",
+  "region": "Colorado",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "博尔德",
+      "region": "科罗拉多州"
+    },
+    "es": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "fr": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "ja": {
+      "name": "ボールダー",
+      "region": "コロラド州"
+    },
+    "de": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "pt": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "it": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "ko": {
+      "name": "Boulder",
+      "region": "콜로라도"
+    },
+    "hi": {
+      "name": "Boulder",
+      "region": "कोलोराडो"
+    },
+    "pl": {
+      "name": "Boulder",
+      "region": "Kolorado"
+    },
+    "ru": {
+      "name": "Boulder",
+      "region": "Колорадо"
+    },
+    "he": {
+      "name": "Boulder",
+      "region": "קולורדו"
+    },
+    "fi": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "ar": {
+      "name": "Boulder",
+      "region": "كولورادو"
+    },
+    "id": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "tr": {
+      "name": "Boulder",
+      "region": "Kolorado"
+    },
+    "vi": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "ne": {
+      "name": "Boulder",
+      "region": "Colorado"
+    },
+    "th": {
+      "name": "Boulder",
+      "region": "Colorado"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.012,
+    -105.273
+  ],
+  "reach": 6000,
+  "population": 107125,
+  "populationSource": "https://www.openstreetmap.org/relation/112298",
+  "qualifies": "Boulder has about 107,125 people.",
+  "osm": "relation/112298",
+  "wikidata": "Q192517",
+  "style": "boulder",
+  "maintainers": [
+    "annettethompson"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 31855,
+    "drawn": 26000,
+    "recorded": 26,
+    "floors": 836,
+    "guessed": 25138,
+    "sections": 833,
+    "bridges": 77,
+    "trees": 79087,
+    "mappedTrees": 3366,
+    "canopy": 922743,
+    "measured": 25749,
+    "notMeasured": 238
+  },
+  "relief": 761,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 laser scans"
+    }
+  ],
+  "measured": "2026-12-29",
+  "heights": "Measured by the 2020 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      40.0155,
+      -105.2768
+    ],
+    "facing": 222,
+    "distance": 1400,
+    "rise": 0.22
+  },
+  "walk": {
+    "at": [
+      40.01835,
+      -105.2783
+    ],
+    "facing": 8,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w207358376","name":"Boulder County Courthouse","wikidata":"Q115805796","names":{"fr":"Palais de justice du comté de Boulder"}},
+    {"id":"w46146360","name":"Macky Auditorium","wikidata":"Q123001438","names":{}},
+    {"id":"w222213230","name":"Chautauqua Auditorium","wikidata":"Q574074","names":{"es":"Auditorio de Chautauqua","fr":"Chautauqua Auditorium","de":"Chautauqua Auditorium"}},
+    {"id":"w39159600","name":"NCAR Mesa Laboratory","wikidata":"Q6821069","names":{"zh":"梅薩实验室","es":"Laboratorio Mesa","fr":"Mesa Laboratory","ja":"メサ研究所","de":"Mesa Laboratory","id":"Mesa Laboratory"}},
+    {"id":"w207394089","name":"Boulder Dushanbe Tea House","wikidata":"Q5316869","names":{}}
+  ]
+}

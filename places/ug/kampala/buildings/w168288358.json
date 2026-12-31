@@ -1,0 +1,117 @@
+{
+ "id": "w168288358",
+ "name": "Makerere University Main Building",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/168288358",
+  "https://en.wikipedia.org/wiki/Ivory_Tower_Building",
+  "https://sites.research.google/gr/open-buildings/temporal/"
+ ],
+ "notes": "A simple shape, because the original architect was not found. The T-shaped outline is OpenStreetMap's and the heights are estimated from Google's satellite heights of June 2023, when the rebuilding after the fire of 2020 was still going on. A source describes a bell in four arches at the top, but not where or how high, so it is not drawn. No photo was compared, so the colors and windows are guesses.",
+ "sections": [
+  {
+   "outline": [
+    [
+     0.3333736,
+     32.5675525
+    ],
+    [
+     0.3334697,
+     32.5676647
+    ],
+    [
+     0.3337314,
+     32.5674434
+    ],
+    [
+     0.3336353,
+     32.5673312
+    ]
+   ],
+   "top": 14.5,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#e6e0cf",
+   "roofColor": "#a1553d",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     0.3336201,
+     32.5673134
+    ],
+    [
+     0.3337314,
+     32.5674434
+    ],
+    [
+     0.3337996,
+     32.5673858
+    ],
+    [
+     0.3336883,
+     32.5672558
+    ]
+   ],
+   "top": 18,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#e6e0cf",
+   "roofColor": "#a1553d",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     0.3332838,
+     32.5676001
+    ],
+    [
+     0.333394,
+     32.5677287
+    ],
+    [
+     0.3334697,
+     32.5676647
+    ],
+    [
+     0.3333595,
+     32.5675361
+    ]
+   ],
+   "top": 19,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#e6e0cf",
+   "roofColor": "#a1553d",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     0.3332594,
+     32.5672515
+    ],
+    [
+     0.3334569,
+     32.567482
+    ],
+    [
+     0.3335644,
+     32.5673912
+    ],
+    [
+     0.3333668,
+     32.5671607
+    ]
+   ],
+   "top": 16,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#e6e0cf",
+   "roofColor": "#a1553d",
+   "windows": "separate"
+  }
+ ]
+}

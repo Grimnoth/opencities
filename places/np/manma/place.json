@@ -1,0 +1,81 @@
+{
+  "id": "np/manma",
+  "name": "Manma",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    29.1495,
+    81.6135
+  ],
+  "reach": 6000,
+  "population": 22274,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/kalikot/6402__khandachakra/",
+  "qualifies": "Manma is in Khandachakra Municipality, which has about 22,274 people.",
+  "osm": "relation/10482041",
+  "wikidata": "Q55887312",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8640,
+    "drawn": 8640,
+    "recorded": 0,
+    "floors": 1,
+    "guessed": 8639,
+    "sections": 4,
+    "bridges": 2,
+    "trees": 49323,
+    "mappedTrees": 7
+  },
+  "relief": 2069,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.1495,
+      81.6135
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w875389745",
+      "name": "shree janata secondary school"
+    },
+    {
+      "id": "w879772177",
+      "name": "Khandachakra Municipal Office"
+    },
+    {
+      "id": "w1006705103",
+      "name": "Basic Health Centre"
+    },
+    {
+      "id": "w875393650",
+      "name": "Janajoti secondary schools"
+    },
+    {
+      "id": "w858389489",
+      "name": "Mini Covered Hall"
+    }
+  ]
+}

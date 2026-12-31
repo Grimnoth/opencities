@@ -31,7 +31,7 @@ import { TALL as TALL_GRASS } from "../garden-kinds.mjs";
 import { type Mosaic, type StairFile, stairsOf } from "./stairs.ts";
 import { type FenceFile, fenceline, readFences, yardOf } from "./fences.ts";
 import { type BoxFile, postboxesOf } from "./postboxes.ts";
-import { LAMPED, kindOf as lampKindOf } from "../lamp-kinds.mjs";
+import { LAMPED, kindOf as lampKindOf, placedOf } from "../lamp-kinds.mjs";
 import { junctionsNear } from "./boxes.ts";
 import { postsOf } from "./posts.ts";
 import { FLYING, heldFor, ON_FOOT, rushOf, gearOf } from "./rush.ts";
@@ -343,7 +343,10 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   const cars = city.readyClose();
   addTraveler(stage, avatar.group, avatar.jets, bubble.sprite, label.sprite);
   const marks = marksOf(id, left), raised = city.country ? undefined : deckPaint(stage, decks, city.skin, marks, { single: oneWayDecks && new Set(oneWayDecks), paths: deckPaths, ownLines });
-  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, city.look.street?.twinLamps, LAMPED[id] ? roadsOf(roads) : undefined);
+  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, city.look.street?.twinLamps, LAMPED[id] ? roadsOf(roads) : undefined,
+    // Placed monument lamps, at their mapped spots. `facing` is degrees clockwise from north;
+    // a lamp's shield faces +z, and scene z runs south, so the turn is pi minus the bearing.
+    placedOf(id).map((lamp) => { const [x, z] = spot(lamp.at); return { kind: lamp.kind, x, z, turn: Math.PI - (lamp.facing * Math.PI) / 180 }; }));
   // A place known for its lamps gets them once the street names arrive; until then, and if they
   // never do, its lamps are generic. Only such a place asks for the names for this.
   if (LAMPED[id]) void roadFacts().then((facts) => { if (facts && !closed()) posts.lampKinds((i) => lampKindOf(id, facts.road(i)?.name)); }).catch(() => {});
@@ -402,7 +405,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   void gardens?.then(async (f) => {
     if (!f?.plants.some(([, kind]) => TALL_GRASS.includes(kind))) return;
     const { meadowOf } = await import("./meadow.ts");
-    if (!closed()) meadow = meadowOf(stage, net, walls, { defines: city.skin.defines, uniforms: surface }, f, spot, city.closeUp.small);
+    if (!closed()) meadow = meadowOf(stage, net, walls, { defines: city.skin.defines, uniforms: surface }, f, spot, city.closeUp.small, (x, z) => streets.paved(x, z, 0.35));
   }).catch((e) => console.warn("The tall grass is missing:", e));
   let fenced: ReturnType<typeof fenceline> | null = null;
   // Building sites have fences also where the map has no others.
@@ -419,7 +422,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     const p = street?.paths, paths = p && { net: roadsOf([...p.walk, ...p.cycles, ...p.blue]), walks: p.walk.length };
     if (!closed()) items = streetFurniture(stage, walls, net, things, f, spot, surface, city.closeUp.small, furniture, city.country, street?.shops ?? [], paths);
   }).catch((e) => { if (!closed()) console.warn("Street furniture:", e); });
-  let animals: ReturnType<typeof wildlifeOf> | undefined;
+  let animals: ReturnType<typeof wildlifeOf> | undefined, wild = true;
   if (wildlife) void import("./wildlife.ts").then(({ animalsOf, wildlifeOf }) => { const here = animalsOf(id); if (here && !closed()) animals = wildlifeOf(stage, world, net, things, surface, wildlife, city.closeUp.small, here, { tall: (x, z) => meadow?.tall(x, z) ?? 0, stem: (x, z, far) => meadow?.stem(x, z, far) ?? null }, (x, z) => { let up = 0; for (const tall of city.closeUp.turf) up = Math.max(up, tall(x, z)); return up; }); }).catch((e) => { if (!closed()) console.warn("Wildlife:", e); });
   let names: ReturnType<typeof streetSigns> | undefined;
   if (signs) void Promise.all([import("./street-signs.ts"), signs(), paths]).then(([{ streetSigns }, f, paths]) => {
@@ -678,6 +681,8 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
     names(show: boolean) { named = show; },
     /** Puts simulated people on the streets, from the file at this address, or takes them away with null. They are scenery, and nobody else sees them. */
     people,
+    /** Shows the birds and squirrels, as from the start, or takes them away. */
+    animals(on: boolean) { wild = on; if (!on) animals?.clear(); },
     get named() { return named; },
     /** An emoji over someone's head, or over this person's own. */
     say(emoji: string, id?: string) { if (id === undefined) bubble.say(emoji); else others?.say(id, emoji); },
@@ -943,7 +948,7 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
       fenced?.follow(at.x, at.z, contact);
       names?.follow(renderer, at.x, at.z, contact);
       items?.follow(at.x, at.z, contact);
-      if (ready()) animals?.follow(dt, at, swift, camera, others?.around(130));
+      if (wild && ready()) animals?.follow(dt, at, swift, camera, others?.around(130));
       lens = camera;
       const coupe = driving && !car!.seat;
       if (!driving) city.tunnels.own = null;

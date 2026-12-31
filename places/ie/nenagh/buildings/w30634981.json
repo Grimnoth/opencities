@@ -1,0 +1,261 @@
+{
+ "id": "w30634981",
+ "name": "Nenagh railway station",
+ "by": "MrBigleg",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/30634981",
+  "https://commons.wikimedia.org/wiki/File:Nenagh_railway_station,_County_Tipperary_(geograph_6348180).jpg",
+  "https://commons.wikimedia.org/wiki/File:Nenagh_Railway_Station_and_car_park,_Thurles_Road,_Nenagh,_Co._Tipperary_(geograph_3474730).jpg"
+ ],
+ "notes": "Written by site/scripts/art/nenagh.mjs. The canopy and the split between two floors and one are read from openly licensed photos. All heights and colors are estimated from them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     52.8604811,
+     -8.195294
+    ],
+    [
+     52.8605961,
+     -8.1950671
+    ],
+    [
+     52.8606594,
+     -8.1951551
+    ],
+    [
+     52.8605445,
+     -8.195382
+    ]
+   ],
+   "top": 9.6,
+   "roof": "pointed",
+   "roofHeight": 2.6,
+   "wall": "#a7a296",
+   "roofColor": "#676a5e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.8602444,
+     -8.1956641
+    ],
+    [
+     52.8604522,
+     -8.1952538
+    ],
+    [
+     52.8605121,
+     -8.195337
+    ],
+    [
+     52.8603042,
+     -8.1957474
+    ]
+   ],
+   "top": 6,
+   "roof": "gable",
+   "roofHeight": 2.4,
+   "wall": "#a7a296",
+   "roofColor": "#676a5e",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.8604633,
+     -8.1952342
+    ],
+    [
+     52.8605447,
+     -8.1950735
+    ],
+    [
+     52.860573,
+     -8.1951127
+    ],
+    [
+     52.8604915,
+     -8.1952735
+    ]
+   ],
+   "base": 3.3,
+   "top": 3.7,
+   "wall": "#a7a296",
+   "roofColor": "#676a5e",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.8604676,
+     -8.1952328
+    ],
+    [
+     52.860469,
+     -8.19523
+    ],
+    [
+     52.8604706,
+     -8.1952323
+    ],
+    [
+     52.8604692,
+     -8.1952351
+    ]
+   ],
+   "top": 3.3,
+   "wall": "#3f5a55",
+   "roofColor": "#3f5a55",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.860493,
+     -8.1951826
+    ],
+    [
+     52.8604944,
+     -8.1951799
+    ],
+    [
+     52.860496,
+     -8.1951822
+    ],
+    [
+     52.8604946,
+     -8.1951849
+    ]
+   ],
+   "top": 3.3,
+   "wall": "#3f5a55",
+   "roofColor": "#3f5a55",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.8605184,
+     -8.1951325
+    ],
+    [
+     52.8605198,
+     -8.1951297
+    ],
+    [
+     52.8605214,
+     -8.195132
+    ],
+    [
+     52.86052,
+     -8.1951348
+    ]
+   ],
+   "top": 3.3,
+   "wall": "#3f5a55",
+   "roofColor": "#3f5a55",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.8605438,
+     -8.1950823
+    ],
+    [
+     52.8605452,
+     -8.1950796
+    ],
+    [
+     52.8605468,
+     -8.1950819
+    ],
+    [
+     52.8605455,
+     -8.1950846
+    ]
+   ],
+   "top": 3.3,
+   "wall": "#3f5a55",
+   "roofColor": "#3f5a55",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.8605348,
+     -8.1952714
+    ],
+    [
+     52.8605406,
+     -8.19526
+    ],
+    [
+     52.8605543,
+     -8.1952791
+    ],
+    [
+     52.8605486,
+     -8.1952905
+    ]
+   ],
+   "base": 8,
+   "top": 11,
+   "wall": "#8a4f42",
+   "roofColor": "#8a4f42",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.8605608,
+     -8.1952201
+    ],
+    [
+     52.8605665,
+     -8.1952087
+    ],
+    [
+     52.8605803,
+     -8.1952278
+    ],
+    [
+     52.8605745,
+     -8.1952392
+    ]
+   ],
+   "base": 8,
+   "top": 11,
+   "wall": "#8a4f42",
+   "roofColor": "#8a4f42",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.8605868,
+     -8.1951688
+    ],
+    [
+     52.8605925,
+     -8.1951574
+    ],
+    [
+     52.8606063,
+     -8.1951766
+    ],
+    [
+     52.8606005,
+     -8.195188
+    ]
+   ],
+   "base": 8,
+   "top": 11,
+   "wall": "#8a4f42",
+   "roofColor": "#8a4f42",
+   "windows": "none"
+  }
+ ]
+}
