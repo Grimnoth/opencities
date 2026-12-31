@@ -105,7 +105,7 @@ The order matters: when two of them pull against each other, the higher one wins
 | **William** (`william-wei-zhu`) | Everything. Obvious screen changes and new gear go to him, Andy or Sze, and so do close calls that the six principles don't settle. Only he, Andy and Sze decide about secrets, costs and who may merge |
 
 - **The scripts know people only by their username.** Trains and `npm run finish` read the usernames in this table, not GitHub's number for each account. If someone renames their account, or a deleted name is taken by somebody else, the table would count the wrong person. Change the table on the day somebody renames their account or leaves. The limit is small, because putting a status on a pull request needs write access to the repository, which GitHub gives to an account, not to a name.
-- **Ben, Boxuan, Rafael, AnushkCoder, szewong and derlewis take cities and parks, and the few changes to a live place that still need a person** (William, December 27, 2026), such as one that Claude isn't sure about. All others [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
+- **Ben, Boxuan, Rafael, AnushkCoder, szewong and derlewis take cities and parks, and the few changes to a live place that still need a person** (William, December 27, 2026), such as one that Claude isn't sure about, or one with a detailed 3D model. All others [merge by themselves](#small-changes-merge-by-themselves), so leave them unassigned.
 - **Claim it first.** Assign the pull request to yourself on GitHub before you start, so nobody reviews the same one twice. Skip one that is assigned to somebody else. **A city or a building doesn't have to wait for that person, though:** anybody whose row lets them clear it may approve it on `/dev/approvals-queue`, which shows whom it is assigned to. An app-level one stays with whom it is assigned to.
 - **Everybody in this table decides about licenses and privacy,** in any pull request that their row lets them merge (William, December 31, 2026). "Licenses and privacy" below says how.
 - **When you may land it, land it yourself** (Andy, December 31, 2026). Clear it for a train or press Go on `/dev/approvals-queue`, and don't ask Andy, Sze or William for a second yes. Hand one over only for what your row leaves out, and say which file or question that is. If it is only a drawing script that doesn't start with the place's name, rename it yourself.
@@ -191,7 +191,7 @@ Decide which kind it is before you start, because each has its own review.
 | Kind | What it changes | How it is reviewed |
 | --- | --- | --- |
 | **A building** | One building, landmark model or business in a place that is already live, with no effect on anything else | Most [merge by themselves](#small-changes-merge-by-themselves), and nobody has to do anything. The others get [a short review](#the-fast-lane-for-buildings): read the change and clear it. Nothing runs on your computer. A cloud session can do it |
-| **A city** | A new place, or a large change to one | [Claude reads it first](#claude-reads-every-pull-request). Then [the review of a city](#the-review-of-a-city), which is short. Nothing runs on your computer. A cloud session can do it |
+| **A city** | A new place, or a large change to a live one that doesn't [merge by itself](#small-changes-merge-by-themselves) | [Claude reads it first](#claude-reads-every-pull-request). Then [the review of a city](#the-review-of-a-city), which is short. Nothing runs on your computer. A cloud session can do it |
 | **The whole site** | Code, or anything else that other places can feel | Claude reads it too. Every check under the six principles, on your own computer. Merge it when the recommendation is very clear, as "What you can decide yourself" says. Never review or merge it in a cloud session |
 
 **Only a city or a building needs nothing run on your computer** (William, December 31, 2026). A change to the whole site keeps every check in the table, and so does the part of a city that other places use.
@@ -323,9 +323,9 @@ William decided this on December 27, 2026: single buildings, and small features 
 - Nothing in it links to a closed map or site, has a phone number or an email address, or says that it is a private home
 - No reviewer has commented on it, and it has at most 100 comments, so that the job can read them all
 
-**A live place's map, facts and detailed 3D models go in by themselves too** (William, December 31, 2026), once GitHub's checks and Claude's review pass. He chose that under [When to ask a person](#when-to-ask-a-person), which has the exact rules, and the page there shows whether it is still so.
+**Changes to a live place's map and facts go in by themselves too,** also large ones (William, December 31, 2026), once GitHub's checks and Claude's review pass. He chose that under [When to ask a person](#when-to-ask-a-person), which has the exact rules, and the page there shows whether it is still so.
 
-**Everything else waits for a person:** new places and all code, also a place's own builder file and drawing scripts, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). To hold one back, comment on it or add the label `hold`.
+**Everything else waits for a person:** new places, detailed 3D models and all code, also a place's own builder file and drawing scripts, unless [somebody chose otherwise for its kind](#when-to-ask-a-person). To hold one back, comment on it or add the label `hold`.
 
 **Afterwards:**
 
@@ -535,7 +535,7 @@ This is for cities and buildings, by reviewers who may merge them under [Who can
 
 ## The fast lane for buildings
 
-**This is only for buildings that didn't [merge by themselves](#small-changes-merge-by-themselves):** one that Claude isn't sure about, or one that a person has started on. If Claude found something to change, wait for the contributor instead.
+**This is only for buildings that didn't [merge by themselves](#small-changes-merge-by-themselves):** one that Claude isn't sure about, one with a detailed 3D model, or one that a person has started on. If Claude found something to change, wait for the contributor instead.
 
 **Nothing runs on your computer** (William, December 31, 2026: "I just don't want any local run"). GitHub's checks and Claude's review have to pass, or leave it to a person. Then you read the change and clear it, and the [merge train](#merge-trains) checks everything on board once more.
 
