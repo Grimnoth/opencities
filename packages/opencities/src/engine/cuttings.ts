@@ -26,8 +26,9 @@ export const roofAt = (y: number, land: number) => { const free = land - 0.35; r
 export type Edge = { wide: number; up: number; shared: boolean };
 type Four = [number, number, number, number];
 /** A piece of the floor of a cutting: the track it belongs to, its corners, and how high it is. */
-type Bed = { of: Point[]; ring: Point[]; y: number };
+type Bed = { of: Point[]; box: number[]; sides: number[]; y: number };
 const ROOM = 16;
+const cell = (x: number, z: number) => Math.floor(x / ROOM) * 1e5 + Math.floor(z / ROOM);
 /** Ground this narrow between two tracks in a cutting goes, in meters. */
 const SLIVER = 6.5;
 type Piece = { line: Point[]; edges: [Edge, Edge][]; sides: number[][]; mouths?: [boolean, boolean]; dark: number[]; gravel: number };
@@ -40,13 +41,13 @@ export function darkness(line: Point[], mouths: [boolean, boolean]) {
 
 export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
   /** The spots where the ground is open, as triangles just over it that face up. From below nothing of the ground is drawn, so there is no need to open it. */
-  const lids: number[] = [], beds = new Map<string, Bed[]>(), walls: (() => void)[] = [];
+  const lids: number[] = [], beds = new Map<number, Bed[]>(), walls: (() => void)[] = [];
   /** The highest bed of another track over a spot, or -Infinity where the ground is. */
   const bedAt = (x: number, z: number, own: Point[]) => {
     let top = -Infinity;
-    for (const { of, ring, y } of beds.get(`${Math.floor(x / ROOM)} ${Math.floor(z / ROOM)}`) ?? []) {
-      if (of === own || y <= top) continue;
-      let left = false, right = false; ring.forEach((a, k) => { const b = ring[(k + 1) % 4], side = (b.x - a.x) * (z - a.z) - (b.z - a.z) * (x - a.x); if (side > 0) left = true; else if (side < 0) right = true; });
+    for (const { of, box, sides, y } of beds.get(cell(x, z)) ?? []) {
+      if (y <= top || x < box[0] || x > box[1] || z < box[2] || z > box[3] || of === own) continue;
+      let left = false, right = false; for (let k = 0; k < 12; k += 3) { const side = sides[k] * x + sides[k + 1] * z + sides[k + 2]; if (side > 0) left = true; else if (side < 0) right = true; }
       if (!(left && right)) top = y;
     }
     return top;
@@ -85,8 +86,9 @@ export function cuttings(ground: Ground, solid: (p: Point) => Corners) {
         if (open || (!roofed && ((under[i - 1] ?? 0) > 0 || (under[j + 1] ?? 0) > 0))) { lid(i, -1); lid(i, 1); }
         if (!roofed && !open) continue;
         if (!roofed) {
-          const ring = [beside(i, -wide(i, -1), 0), beside(j, -wide(j, -1), 0), beside(j, wide(j, 1), 0), beside(i, wide(i, 1), 0)], bed2: Bed = { of: line, ring, y: (bed[i] + bed[j]) / 2 }, [xs, zs] = [ring.map((p) => p.x / ROOM), ring.map((p) => p.z / ROOM)];
-          for (let x = Math.floor(Math.min(...xs)); x <= Math.floor(Math.max(...xs)); x++) for (let z = Math.floor(Math.min(...zs)); z <= Math.floor(Math.max(...zs)); z++) { const key = `${x} ${z}`, list = beds.get(key); if (list) list.push(bed2); else beds.set(key, [bed2]); }
+          const ring = [beside(i, -wide(i, -1), 0), beside(j, -wide(j, -1), 0), beside(j, wide(j, 1), 0), beside(i, wide(i, 1), 0)], xs = ring.map((p) => p.x), zs = ring.map((p) => p.z), box = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+          const floor: Bed = { of: line, box, sides: ring.flatMap((a, k) => { const b = ring[(k + 1) % 4], u = b.x - a.x, w = b.z - a.z; return [-w, u, w * a.x - u * a.z]; }), y: (bed[i] + bed[j]) / 2 };
+          for (let x = Math.floor(box[0] / ROOM); x <= Math.floor(box[1] / ROOM); x++) for (let z = Math.floor(box[2] / ROOM); z <= Math.floor(box[3] / ROOM); z++) { const key = x * 1e5 + z, list = beds.get(key); if (list) list.push(floor); else beds.set(key, [floor]); }
         }
         for (const way of [-1, 1]) {
           const lone = !(shared(i, way) && shared(j, way)), out: [number, number, number] = [sides[i][0] * way, 0, sides[i][1] * way], back = out.map((v) => -v) as [number, number, number];
