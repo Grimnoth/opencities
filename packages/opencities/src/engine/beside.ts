@@ -68,7 +68,7 @@ export function sharesOf(sizes: number[], room: number) {
 export function fitting(all: Spot[], drawn: Spot[], size: number, room: number, far: (s: Spot) => number) {
   const now: Spot[] = [], later: Spot[] = [];
   let used = size - all.reduce((sum, s) => sum + (s.mb ?? 0), 0);
-  for (const s of [...drawn].sort((a, b) => far(a) - far(b))) if (!later.length && used + (s.mb ?? 0) <= room) { now.push(s); used += s.mb ?? 0; } else later.push(s);
+  for (const s of [...drawn].sort((a, b) => far(a) - far(b))) if (!later.length && used + (s.mb ?? 0) <= room + 0.01) { now.push(s); used += s.mb ?? 0; } else later.push(s);
   return { now, later, used };
 }
 /** What `fitting` changes after the view has moved. A square that is `here` stays until others are clearly closer, so moving back and forth changes nothing. */
