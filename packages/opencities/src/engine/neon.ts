@@ -11,12 +11,12 @@ import type { Board, Front, hung } from "./boards.ts";
 type At = [lat: number, lon: number];
 /** The lights of a street that is famous after dark, from a place's `lights.json`. Heights are meters above the ground, and colors are what a camera sees at night. */
 export type Lights = {
-  /** Walls after dark. `look` is a whole wall in floodlight, or dark glass with small lit windows (`glass`), which may also have thin lines of light up the wall (`lines`) or along each floor (`floors`). `crown` puts a string of bulbs around the roof. */
-  washes?: { outline: At[]; base?: number; top: number; color: string; strength?: number; look?: "wall" | "lines" | "floors" | "glass"; crown?: string }[];
+  /** Walls after dark. `look` is a whole wall in floodlight, or dark glass with small lit windows (`glass`), which may also have thin lines of light up the wall (`lines`) or along each floor (`floors`). `light` only adds floodlight to a wall that is already there, such as the top of a 3D model, and keeps its windows. `crown` puts a string of bulbs around the roof. */
+  washes?: { outline: At[]; base?: number; top: number; color: string; strength?: number; look?: "wall" | "lines" | "floors" | "glass" | "light"; crown?: string }[];
   /** Screens and signs, each on a wall that runs from one spot to another. */
   screens?: { from: At; to: At; low: number; high: number; colors: string[]; /** Lights only itself, for a small screen at eye level. */ quiet?: boolean }[];
-  /** Single bulbs. Their color goes around in turn when there is more than one. */
-  bulbs?: { at: [lat: number, lon: number, up: number][]; colors: string[]; size: number }[];
+  /** Single bulbs. Their color goes around in turn when there is more than one. With `flash` they are dark, and sparkle for that many minutes at the start of each hour. */
+  bulbs?: { at: [lat: number, lon: number, up: number][]; colors: string[]; size: number; flash?: number }[];
   /** Streets that glow from everything beside them, with the traffic each way. */
   streets?: { line: At[]; wide: number; /** They take turns along the street. */ colors: string[]; lanes?: number }[];
   beams?: { at: At; base: number; high: number; wide: number; color: string }[];
@@ -170,6 +170,12 @@ const wallFragment = /* glsl */ `
     gl_FragColor = vec4(c, uNight * reach());
   }
 `;
+/** Floodlight on a wall that is already there: brightest at its foot, where the lamps stand. */
+const floodFragment = /* glsl */ `
+  ${head}
+  varying vec2 vAt; varying vec3 vHigh; varying vec3 vColor;
+  void main() { float up = vAt.y / vHigh.x; gl_FragColor = vec4(vColor * vHigh.y * (0.30 + 0.70 * exp(-up * 2.6)) * uNight * reach(), 1.0); }
+`;
 /** The air around a lit building glows, brightest near its walls and foot. */
 const auraVertex = /* glsl */ `
   attribute vec2 aAt; attribute vec2 aSize; attribute vec3 aColor; varying vec2 vAt; varying vec3 vColor; varying float vDist;
@@ -311,6 +317,10 @@ const pointVertex = /* glsl */ `
   void main() {
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vColor = mix(aColor, aNext, 0.5 + 0.5 * sin(uTime * 0.6 - aSize.y * 6.2832)) * (1.0 - smoothstep(uFar * 0.6 * uCarry, uFar * 1.9 * uCarry, -mv.z));
+    #ifdef FLASH
+      // Each goes off by itself, about once a second, and fades at once.
+      float turn = uTime * 2.4 + aSize.y * 57.0, part = fract(turn); vColor *= step(0.6, fract(sin(floor(turn) * 12.9898 + aSize.y * 78.233) * 43758.5453)) * smoothstep(0.0, 0.08, part) * smoothstep(0.7, 0.1, part);
+    #endif
     gl_PointSize = clamp(aSize.x * uScale / -mv.z, uSmallest, 420.0);
     gl_Position = projectionMatrix * mv;
   }
@@ -426,6 +436,8 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
   const group = new THREE.Group(), always = new Set<THREE.Object3D>(), flat = flatten(center), to = (p: At) => { const [x, y] = flat(p); return new THREE.Vector2(x / 2, y / 2); };
   let near = false;
   const own: { dispose(): void }[] = [], level = { value: 1 }, halo = { value: 0.16 }, additive = { transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneFactor } as const;
+  /** What shows only at the start of each hour, and for how many minutes. */
+  const hourly = new Map<THREE.Object3D, number>(), due = (o: THREE.Object3D) => { const minutes = hourly.get(o); return minutes === undefined || (Date.now() / 60_000) % 60 < minutes; };
   /** What still waits for the graphics chip. */
   const waiting = new Set<THREE.Object3D>(), asked = new Set<THREE.Object3D>();
   const add = (o: THREE.Object3D) => { group.add(o); if (slowly) { o.visible = false; waiting.add(o); } };
@@ -517,10 +529,11 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
   function* dark() {
   if (signs) { signs.dark(); yield; }
   const wash = { position: [[], 3], aAt: [[], 2], aHigh: [[], 3], aColor: [[], 3] } as Record<string, [number[], number]>;
+  const flood = structuredClone(wash);
   for (const w of lights.washes ?? []) { yield;
-    let ring = w.outline.map(to);
+    let ring = w.outline.map(to); const wall = w.look === "light" ? flood : wash;
     if (THREE.ShapeUtils.area(ring) < 0) ring = ring.reverse();
-    const { foot, rise } = footing(ground, ring), low = foot + (w.base ? w.base + rise : 0), top = foot + rise + w.top, color = rgb(w.color), about = [top - low, w.strength ?? 1, { wall: 0, lines: 1, floors: 2, glass: 3 }[w.look ?? "wall"]], crown = w.crown && rgb(w.crown);
+    const { foot, rise } = footing(ground, ring), low = foot + (w.base ? w.base + rise : 0), top = foot + rise + w.top, color = rgb(w.color), about = [top - low, w.strength ?? 1, { wall: 0, lines: 1, floors: 2, glass: 3, light: 0 }[w.look ?? "wall"]], crown = w.crown && rgb(w.crown);
     let along = 0, next = 0;
     ring.forEach((a, i) => {
       const b = ring[(i + 1) % ring.length], long = a.distanceTo(b);
@@ -528,13 +541,14 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
       // Just outside the wall, so it never fights with it.
       const out = [((b.y - a.y) / long) * 0.35, (-(b.x - a.x) / long) * 0.35];
       for (const [p, y, u] of [[a, low, along], [b, low, along + long], [b, top, along + long], [a, low, along], [b, top, along + long], [a, top, along]] as const) {
-        wash.position[0].push(p.x + out[0], y, -(p.y + out[1])); wash.aAt[0].push(u, y - low); wash.aHigh[0].push(...about); wash.aColor[0].push(...color);
+        wall.position[0].push(p.x + out[0], y, -(p.y + out[1])); wall.aAt[0].push(u, y - low); wall.aHigh[0].push(...about); wall.aColor[0].push(...color);
       }
       if (crown) for (const step = small ? 4 : 1.2; next < along + long; next += step) { const p = a.clone().lerp(b, Math.max(0, next - along) / long); shine(bulb, p.x + out[0], top + 0.4, -(p.y + out[1]), crown.map((q) => q * 0.5), crown.map((q) => q * 0.5), 0.8); }
       along += long;
     });
   }
   if (wash.position[0].length) layer(washVertex, wallFragment, wash, { blending: THREE.NormalBlending, depthWrite: true }).renderOrder = 17;
+  if (flood.position[0].length) layer(washVertex, floodFragment, flood).renderOrder = 17;
   yield;
 
   // The glow of each lit building: in the air around it, over its roof, and on the ground at its foot.
@@ -625,10 +639,13 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
   if (pool.position[0].length) layer(poolVertex, poolFragment, pool, { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }).renderOrder = 19;
   yield;
 
-  for (const { at, colors, size } of lights.bulbs ?? []) at.forEach(([lat, lon, up], i) => {
+  const sparks = new Map<number, typeof bulb>();
+  for (const { flash } of lights.bulbs ?? []) if (flash && !sparks.has(flash)) { const none = structuredClone(bulb); for (const k of Object.keys(none)) none[k][0].length = 0; sparks.set(flash, none); }
+  for (const { at, colors, size, flash } of lights.bulbs ?? []) at.forEach(([lat, lon, up], i) => {
     const p = to([lat, lon]), n = (i / at.length) * colors.length, k = Math.floor(n);
-    shine(bulb, p.x, under(p) + up, -p.y, rgb(colors[k % colors.length]), rgb(colors[(k + 1) % colors.length]), size, (i / at.length) * 2);
+    shine(flash ? sparks.get(flash)! : bulb, p.x, under(p) + up, -p.y, rgb(colors[k % colors.length]), rgb(colors[(k + 1) % colors.length]), size, flash ? roll(i + 0.5) : (i / at.length) * 2);
   });
+  for (const [minutes, some] of sparks) hourly.set(layer(pointVertex, pointFragment, some, { defines: { FLASH: 1 }, uniforms: { uLevel: { value: 1.6 }, uSoft: { value: 1.2 }, uSmallest: { value: 2.2 }, uCarry: { value: 2 } } }, true), minutes);
   if (bulb.position[0].length) layer(pointVertex, pointFragment, bulb, { uniforms: { uLevel: level, uSoft: { value: 1.2 }, uSmallest: { value: 1.7 }, uCarry: { value: 1 } } }, true);
   if (glow.position[0].length) layer(pointVertex, pointFragment, glow, { uniforms: { uLevel: halo, uSoft: { value: 2.2 }, uSmallest: { value: 1 }, uCarry: { value: 1 } } }, true);
   yield;
@@ -720,7 +737,7 @@ export function neon(lights: Lights, center: At, ground: Ground, shared: Record<
   const jobs = [day(), dark()], eye = new THREE.PerspectiveCamera();
   let lit = shared.uNight.value > 0.02, gone = false;
   if (!slowly) for (const j of jobs) while (!j.next().done);
-  const seen = (o: THREE.Object3D) => !waiting.has(o) && (always.has(o) || lit) && !(near && o.name === "traffic");
+  const seen = (o: THREE.Object3D) => !waiting.has(o) && (always.has(o) || lit) && due(o) && !(near && o.name === "traffic");
   return {
     group,
     /** Finishes a picture that was just drawn, the way a camera would see it, and gets the next part ready. `glow` is false when the Christmas lights already did the first. */

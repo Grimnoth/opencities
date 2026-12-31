@@ -1,0 +1,92 @@
+{
+ "id": "w602658502",
+ "name": "Minaret of Hazrati Imam Mosque",
+ "by": "Nuruddinjr",
+ "facts": {
+  "height": {
+   "value": 52,
+   "source": "https://www.advantour.com/uzbekistan/tashkent/khast-imam.htm",
+   "checked": "2026-12-30"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/602658502"
+ ],
+ "notes": "Plain on purpose. Sources say 50, 52 and 53 m. OpenStreetMap has 25 m, which is too low in photos. The width is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     41.3371489,
+     69.2418942
+    ],
+    [
+     41.3371599,
+     69.2418913
+    ],
+    [
+     41.3371692,
+     69.241883
+    ],
+    [
+     41.3371755,
+     69.2418706
+    ],
+    [
+     41.3371777,
+     69.2418559
+    ],
+    [
+     41.3371755,
+     69.2418413
+    ],
+    [
+     41.3371692,
+     69.2418289
+    ],
+    [
+     41.3371599,
+     69.2418206
+    ],
+    [
+     41.3371489,
+     69.2418176
+    ],
+    [
+     41.3371379,
+     69.2418206
+    ],
+    [
+     41.3371286,
+     69.2418289
+    ],
+    [
+     41.3371224,
+     69.2418413
+    ],
+    [
+     41.3371202,
+     69.2418559
+    ],
+    [
+     41.3371224,
+     69.2418706
+    ],
+    [
+     41.3371286,
+     69.241883
+    ],
+    [
+     41.3371379,
+     69.2418913
+    ]
+   ],
+   "top": 52,
+   "wall": "#cfb58a",
+   "windows": "none",
+   "roofColor": "#cfb58a",
+   "roof": "dome",
+   "roofHeight": 4
+  }
+ ]
+}

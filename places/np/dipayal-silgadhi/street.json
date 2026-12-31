@@ -1,0 +1,10 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":[],"shops":[
+{"id":"n4861710221","name":"Rastriya Banijya Bank","kind":"bank","at":[29.25196,80.94477]},
+{"id":"n5032553056","name":"Chopada Medical Hall","kind":"medical_supply","at":[29.25182,80.94462]},
+{"id":"n5035107740","name":"पाठक टोल","kind":"bicycle","at":[29.25622,80.94341]},
+{"id":"n5050673728","name":"devid service point","kind":"bicycle","at":[29.25215,80.94498]},
+{"id":"n5996893585","name":"Shaileshwori Mobile and Electronics","kind":"mobile_phone","at":[29.26649,80.98582],"address":"Acchaam Bajura Highway"},
+{"id":"n5996893685","name":"Lama Hotel","kind":"restaurant","at":[29.2664,80.98491]},
+{"id":"n9794285017","name":"cereals and tubers","kind":"food_court","at":[29.2608,80.94]},
+{"id":"w480996377","name":"On the way to Khaptad","kind":"restaurant","at":[29.31975,81.02563]}
+]}

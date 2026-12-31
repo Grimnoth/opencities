@@ -1,0 +1,81 @@
+{
+  "id": "np/simikot",
+  "name": "Simikot",
+  "region": "Karnali Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    29.9729,
+    81.8202
+  ],
+  "reach": 4300,
+  "population": 11935,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/humla/6606__simkot/",
+  "qualifies": "Simikot is in Simkot Rural Municipality, which has about 11,935 people.",
+  "osm": "relation/10476384",
+  "wikidata": "Q65410692",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1450,
+    "drawn": 1450,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 1450,
+    "sections": 7,
+    "bridges": 0,
+    "trees": 47609,
+    "mappedTrees": 0
+  },
+  "relief": 2171,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      29.9729,
+      81.8202
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w712260421",
+      "name": "Balabhadra Primary School"
+    },
+    {
+      "id": "w541394095",
+      "name": "Gwalekhor Ghumti Primary School"
+    },
+    {
+      "id": "w606764808",
+      "name": "Himali Danta Hotel"
+    },
+    {
+      "id": "w512111735",
+      "name": "Hotel Bijaya"
+    },
+    {
+      "id": "w737766808",
+      "name": "Kailash Higher Secondary School"
+    }
+  ]
+}
