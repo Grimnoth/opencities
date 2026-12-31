@@ -1,0 +1,23 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-30","style":"generic",
+"names":[
+["Nepalgunj Gulariya road"],
+["hospital road"],
+["Gulariya to Surajpur"],
+["bhansaar road"],
+["GBiSa Road"],
+["new path"]
+],
+"nodes":[
+3386153856,
+3392175236,
+3577407377,
+3577407769,
+7069665126
+],
+"corners":[
+[28.204049,81.342935,0,144.8,1,113],
+[28.203369,81.344556,2,29.8,1,114.8],
+[28.203812,81.343441,3,23.9,1,115.3],
+[28.206648,81.343673,4,23.9,0,156.9],
+[28.215441,81.336337,0,140.6,5,30.1]
+]}

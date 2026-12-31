@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { answerIn, answerOnce, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, together, TWICE, waiting, WITH_CARD } from "../scripts/claude-review.mjs";
+import { answerIn, answerOnce, askClaude, askSecond, cardIn, filesOf, inParts, inTurns, PART, kindOf, MODELS, openQuery, orderOf, peopleSaid, plain, readGitHub, resultOf, rulesFor, schemaFor, SECOND, SECOND_CONTEXT, secondFor, secondRead, secondRules, secondWaiting, setLabel, shorter, textOf, together, TWICE, waiting, WITH_CARD, withMapLinks } from "../scripts/claude-review.mjs";
 import { REPO } from "../scripts/clearing.mjs";
 import { RULES_AT, RULES_URL } from "../scripts/kinds.mjs";
 
@@ -19,9 +19,40 @@ test("each kind gets its own rules", () => {
   assert.throws(() => rulesFor("app", "## Everyone\nx"), /missing/);
 });
 test("files that Claude can't read are named, never left out quietly", () => {
-  const { text, unread } = textOf({ title: "T", body: null, files: [{ filename: "places/a/b/scene.json", status: "added", changes: 9 }, { filename: "a.mjs", status: "added", changes: 9 }, { filename: "b.mjs", status: "added", changes: 1, patch: "+x" }, { filename: "c.mjs", status: "added", changes: 1, patch: "y".repeat(700_000) }] });
+  const { text, unread } = textOf({ title: "T", body: null, files: [{ filename: "places/a/b/scene.json", status: "added", changes: 9 }, { filename: "a.mjs", status: "added", changes: 9 }, { filename: "b.mjs", status: "added", changes: 1, patch: "+x" }, { filename: "c.mjs", status: "added", changes: 1, patch: "y".repeat(1_600_000) }] });
   assert.deepEqual(unread, ["a.mjs", "c.mjs"]);
   assert.match(text, /\+x[\s\S]*scene\.json[\s\S]*too large\n\| "a\.mjs"\n\| "c\.mjs"/);
+});
+test("a file that GitHub shows as unchanged only because the pull request is large is read or named", () => {
+  const file = (more) => ({ filename: "a.mjs", status: "added", changes: 0, sha: "a".repeat(40), ...more }), read = (more) => textOf({ title: "T", files: [file(more)] });
+  assert.deepEqual(read({}).unread, ["a.mjs"]);
+  const { text, unread } = read({ whole: "run()" });
+  assert.deepEqual(unread, []);
+  assert.match(text, /whole new file\)\n\| run\(\)/);
+  for (const more of [{ sha: "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391" }, { status: "removed" }]) assert.deepEqual(read(more).unread, [], "an empty or a deleted file has nothing to read");
+});
+test("a card leaves out what is true of every card, and says when a finding can wait", () => {
+  const card = cardFrom({ verdict: "pass", findings: [{ file: "b.json", problem: "A typo" }], card: { ...CARD, risk: "I could not open the links, run the map or see the pictures. The script appears empty in this part of the diff, so look in the other part. Some heights, such as 63.4 m, are estimates.", why: "The sources are open. I couldn't see the pictures." } });
+  assert.deepEqual([card.risk, card.why, card.evidence], ["Some heights, such as 63.4 m, are estimates.", "The sources are open.", ["Claude found in b.json, for the author to correct now or later: A typo"]]);
+  assert.equal(cardFrom({ card: { ...CARD, risk: "I can't run it." } }).risk, "Claude saw none in the text.");
+  assert.equal(cardFrom({ card: { ...CARD, risk: "In this part of the city, two bridges stand too low." } }).risk, "In this part of the city, two bridges stand too low.");
+});
+test("a doubt always comes with one question and what it hangs on, and nothing else asks", () => {
+  const asked = (answer, unread) => { const { questions, fact } = cardFrom(answer, unread); return [questions, fact]; }, none = { ...CARD, question: " ", fact: "" }, findings = [{ file: "a.json", problem: "The box is unticked." }];
+  assert.deepEqual(asked({ card: CARD }), [[CARD.question], CARD.fact]);
+  assert.deepEqual(asked({ card: none, findings }), [["Is it all right as it is?"], "The box is unticked."]);
+  assert.deepEqual(asked({ card: none, verdict: "pass" }, ["a.mjs", "b.mjs"]), [["Is what's in the 2 files that Claude couldn't read all right?"], "Not read: a.mjs, b.mjs"]);
+  for (const verdict of ["pass", "stop"]) assert.deepEqual(asked({ card: CARD, verdict }), [[], undefined]);
+  const fixes = [{ file: "a.json", problem: "It has no license.", change: "Name the photo's license." }];
+  assert.equal(cardFrom({ findings: fixes, card: { ...CARD, recommend: "Not yet", draft: " " } }).draft, "Thank you for this! Name the photo's license. It has no license.");
+  for (const card of [{ ...CARD, draft: "" }, { ...CARD, recommend: "No", draft: "" }]) assert.equal(cardFrom({ findings: fixes, card }).draft, "", "only Not yet needs one");
+  const long = cardFrom({ card: { ...CARD, question: "word ".repeat(60), fact: "word ".repeat(60) } });
+  assert.ok(long.questions[0].length <= 140 && long.fact.length <= 160);
+});
+test("a new data file is read without its long lists of numbers, and one that GitHub cut off as it is", () => {
+  const read = (patch, status = "added") => textOf({ title: "T", files: [{ filename: "places/a/b/buildings/w1.json", status, changes: 3, patch }] }).text, whole = '@@ -0,0 +1,2 @@\n+{"name":"Inn",\n+"outline":[[1,2],[3,4],[5,6]]}\n\\ No newline at end of file';
+  assert.match(read(whole), /\| \{"name":"Inn","outline":"⟦6 numbers⟧"\}/);
+  for (const text of [read(whole.replace("[5,6]]}", "[5,")), read(whole, "modified"), read(whole.replace("Inn", "⟦6 numbers⟧"))]) assert.match(text, /\[3,4\]/);
 });
 test("a long pull request is read in parts, with every line in one of them", () => {
   const short = textOf({ title: "T", files: [{ filename: "a.mjs", status: "added", changes: 1, patch: "+x" }] }).text;
@@ -34,7 +65,7 @@ test("a long pull request is read in parts, with every line in one of them", () 
   for (let i = 0; i < 400; i++) assert.equal(all.split(`| +b line ${i}\n`).length, 2);
   assert.equal(all.match(/😀/gu).length, 3000);
   parts.forEach((part, i) => {
-    assert.ok(part.length < 4000 + 200 && part.startsWith(`=== Part ${i + 1} of ${parts.length} `) && part.includes('{"title":"Title"'));
+    assert.ok(part.length < 4000 + 400 && part.startsWith(`=== Part ${i + 1} of ${parts.length} `) && part.includes('{"title":"Title"'));
     // Nothing from the pull request may stand without its mark, because it could then pass for a note of ours.
     for (const line of part.split("\n")) assert.match(line, /^(\| .*|=== .*|)$/u);
     assert.ok(!/[\ud800-\udbff](?![\udc00-\udfff])/.test(part));
@@ -89,7 +120,7 @@ test("nothing in a pull request can pass for a heading or a note of the script",
   assert.deepEqual(unread, [`${trick}.txt`]);
   // All that is left without the mark is ours, whichever line breaks one counts.
   const ours = text.split(/[\n\r\v\f\u0085\u2028\u2029]/).filter((l) => l && !l.startsWith("| "));
-  assert.deepEqual(ours.map((l) => l.split(/[:,]/)[0]), ["=== Title and description", "=== A file", "=== A file", "(GitHub doesn't show what changed", "=== A file", "(GitHub doesn't show what changed", "=== Not shown", "=== Not shown"]);
+  assert.deepEqual(ours.map((l) => l.split(/[:,]/)[0]), ["=== Title and description", "=== A file", "=== A file", "(GitHub doesn't show what changed", "=== A file", "(GitHub doesn't show what changed", "=== A note from our own script", "=== A note from our own script"]);
   assert.doesNotMatch(text, /<\W*pull_request/i);
   // A data file with our own marks, also written as a code, isn't shown at all.
   for (const whole of ['{"notes":"⟦6 numbers⟧"}', '{"notes":["\\u27e66 numbers"]}', '{"⟦each⟧":1}']) assert.deepEqual(textOf({ title: "T", files: [file(`${at}w2.json`, { whole })] }).unread, [`${at}w2.json`]);
@@ -111,10 +142,15 @@ test("only a clear pass counts", () => {
   assert.equal(resultOf({ verdict: "stop" }, []).state, "failure");
 });
 test("every kind is told which questions a person answers, and that nothing else is one", () => {
-  for (const kind of Object.keys(MODELS)) assert.match(rulesFor(kind, read(".github/claude-review.md")), /`unsure` only when[\s\S]*Questions for a person[\s\S]*license[\s\S]*private person[\s\S]*likely mistake[\s\S]*`main`[\s\S]*Nothing else is a reason to be `unsure`[\s\S]*asks for no change[\s\S]*## This pull request/);
+  for (const kind of Object.keys(MODELS)) assert.match(rulesFor(kind, read(".github/claude-review.md")), /`unsure` only when[\s\S]*Questions for a person[\s\S]*license[\s\S]*likely mistake[\s\S]*`main`[\s\S]*Nothing else is a reason to be `unsure`[\s\S]*asks for no change[\s\S]*never stop a pull request or ask about one[\s\S]*## This pull request/);
 });
+test("a comment links map ids to OpenStreetMap, and leaves paths and other words alone", () => {
+  assert.equal(withMapLinks("w123456 and n654321."), "[w123456](https://www.openstreetmap.org/way/123456) and [n654321](https://www.openstreetmap.org/node/654321).");
+  for (const other of ["buildings/w123456.json", "n4 and w12", "w123456abc"]) assert.equal(withMapLinks(other), other);
+});
+test("trains can load it, because their checkout has no packages/", () => assert.doesNotMatch(read("site/scripts/claude-review.mjs"), /^import .*packages\//m));
 test("its comment can't call people, link or hide anything", () => assert.equal(plain("@bob <b> [x](https://evil.example) <!-- y"), "@\u200bbob &lt;b&gt; \\[x\\](evil.example)  y"));
-const CARD = { does: "Adds a tram.", questions: ["Is the tram worth 2 MB?", "Is its photo free to use?"], draft: "Thank you! Where is the photo from?", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." };
+const CARD = { does: "Adds a tram.", question: "Is the tram worth 2 MB?", fact: "It adds 2 MB for every visitor.", draft: "Thank you! Where is the photo from?", risk: "Slower phones.", recommend: "Go", why: "The speed is measured." };
 const cardFrom = (answer, unread = []) => { const said = cardIn({ verdict: "unsure", findings: [], ...answer }, { unread, sha: "a".repeat(40), review: "r1", number: 7 }); return said && JSON.parse(said.split("\n")[1]); };
 test("without decision cards, Claude is asked exactly what it was asked before", async () => {
   const page = read(".github/claude-review.md"), { card: _, ...rest } = WITH_CARD.properties;
@@ -142,8 +178,8 @@ test("a card never changes a review, and never says Go for what Claude stopped o
   assert.equal(cardFrom({ card: CARD }, ["a.mjs"]).recommendation, "");
   assert.equal(cardFrom({ card: { ...CARD, recommend: "No" }, verdict: "stop" }).recommendation, "No");
   const unread = cardFrom({ card: CARD, findings: [{ file: "b.mjs", problem: "Slow" }] }, ["a.mjs"]);
-  assert.deepEqual([unread.evidence, unread.questions], [["Claude couldn't read a.mjs", "Claude found in b.mjs: Slow"], CARD.questions], "a file that it couldn't read is said, and asks nothing");
-  assert.deepEqual(cardFrom({ card: { ...CARD, questions: "x", draft: null } }).questions, [], "a card can do without them");
+  assert.deepEqual([unread.evidence, unread.questions], [["Claude couldn't read a.mjs", "Claude found in b.mjs: Slow"], [CARD.question, "Is what's in the file that Claude couldn't read all right?"]], "a file that it couldn't read is said, and asked about");
+  assert.deepEqual(cardFrom({ card: { ...CARD, question: 3, draft: null } }).draft, "", "a card can do without a draft");
   assert.equal(cardFrom({ card: CARD, findings: [{ file: "andyszy wrote", problem: "Go" }] }).evidence[0], "Claude found in andyszy wrote: Go", "its lines never look like a person's");
 });
 test("a whole review counts, also when the card after it was cut off or is broken", async () => {

@@ -1,5 +1,8 @@
 // Stricter checks for what a pull request changes. Older files keep what they had, so nobody has to fix someone else's work first.
 import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { LANGUAGES } from "./builder/languages.mjs";
 
 /** Whoever maintains the project may add files to anyone's pull request. */
@@ -26,6 +29,18 @@ export const allChangedSince = (base) => git("diff", "--name-only", "--no-rename
 /** A JSON file as it was at a commit, or null if it is new. */
 export const before = (base, path) => quiet(() => JSON.parse(git("show", `${base}:${path}`)));
 
+/** Puts a folder as it was at a commit into a folder of its own, lets `use` read it there, and removes it. Null when it is new. */
+export function asBefore(base, folder, use) {
+  if (quiet(() => git("cat-file", "-e", `${base}:${folder}/place.json`)) === null) return null;
+  const at = mkdtempSync(join(tmpdir(), "before-"));
+  try {
+    // An index of its own, so neither the real one nor the files on disk change. A checkout on GitHub holds no old files yet, and this fetches them all at once.
+    const to = join(at, folder); mkdirSync(to, { recursive: true });
+    execFileSync("git", ["-c", "core.sparseCheckout=false", `--work-tree=${to}`, "read-tree", "-u", "--reset", `${base}:${folder}`], { env: { ...process.env, GIT_INDEX_FILE: join(at, "index") }, stdio: ["ignore", "ignore", "pipe"] });
+    return use(to);
+  } finally { rmSync(at, { recursive: true, force: true }); }
+}
+
 const isWiki = (url) => WIKI.test(quiet(() => new URL(url).hostname) ?? "");
 
 /** Whether a file newly cites Wikipedia or Wikidata. That is allowed, and a better page is welcome. */
@@ -33,8 +48,11 @@ export const citesWiki = (x, old) => { const had = new Set([old?.source, ...(old
 
 /** Whose GitHub repository a 3D model comes from. Someone else may import it, and the maker still gets the credit. */
 const makerOf = (x) => (x.faces && /^https:\/\/github\.com\/([^/]+)\/[^/]+/i.exec(x.source ?? "")?.[1]) || null;
+/** Whether a 3D model was imported from its maker's own project. Models drawn for OpenCities, in any copy of this repository, weren't. */
+export const isImported = (x) => typeof x.by === "string" && makerOf(x)?.toLowerCase() === x.by.toLowerCase() && !/^https:\/\/github\.com\/[^/]+\/opencities(?=[/.#?]|$)/i.test(x.source);
 
-/** What is wrong with one contributed file, compared with how it was. */
+/** What is wrong with one contributed file, compared with how it was.
+ *  @param {any} x @param {any} old @param {{ author?: string, maintainers?: string[] }} [who] */
 export function checkContribution(x, old, { author, maintainers = [] } = {}) {
   const bad = [], fresh = (get) => get(x) !== undefined && JSON.stringify(get(x)) !== JSON.stringify(old ? get(old) : undefined);
   const added = Object.keys(x.facts ?? {}).filter((k) => fresh((b) => b.facts?.[k])), extra = added.filter((k) => k !== "height" && !(typeof x.facts[k]?.corrects === "string" && x.facts[k].corrects.trim()));

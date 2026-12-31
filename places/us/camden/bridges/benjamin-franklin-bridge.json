@@ -11,6 +11,7 @@
     }
   },
   "deck": 46,
+  "rails": "below",
   "lowest": 3,
   "width": 27,
   "color": "#55778e",

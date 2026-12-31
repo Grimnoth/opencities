@@ -1,0 +1,213 @@
+{
+ "id": "w87651394",
+ "name": "Hunt Museum",
+ "by": "MrBigleg",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/87651394",
+  "https://commons.wikimedia.org/wiki/File:Hunt_Museum_Limerick.jpg",
+  "https://commons.wikimedia.org/wiki/File:The_Hunt_Museum_-_geograph.org.uk_-_6058957.jpg"
+ ],
+ "notes": "Written by site/scripts/art/limerick.mjs. All heights and colors are estimated from openly licensed photos. The low part in the south is a plain block.",
+ "sections": [
+  {
+   "outline": [
+    [
+     52.6662736,
+     -8.624572
+    ],
+    [
+     52.6662401,
+     -8.6243324
+    ],
+    [
+     52.6664396,
+     -8.6242564
+    ],
+    [
+     52.6664732,
+     -8.624496
+    ]
+   ],
+   "top": 13,
+   "wall": "#aaa69c",
+   "roofColor": "#5b5e60",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.6662716,
+     -8.6245773
+    ],
+    [
+     52.6662368,
+     -8.624329
+    ],
+    [
+     52.6664417,
+     -8.6242511
+    ],
+    [
+     52.6664764,
+     -8.6244993
+    ]
+   ],
+   "base": 12.6,
+   "top": 13.1,
+   "wall": "#c4c0b4",
+   "roofColor": "#c4c0b4",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.666275,
+     -8.6245684
+    ],
+    [
+     52.6662422,
+     -8.6243346
+    ],
+    [
+     52.6664383,
+     -8.62426
+    ],
+    [
+     52.666471,
+     -8.6244938
+    ]
+   ],
+   "base": 13.1,
+   "top": 16.6,
+   "roof": "pointed",
+   "roofHeight": 3.4,
+   "wall": "#aaa69c",
+   "roofColor": "#5b5e60",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.6661242,
+     -8.6246106
+    ],
+    [
+     52.6660738,
+     -8.6242512
+    ],
+    [
+     52.6662209,
+     -8.6241953
+    ],
+    [
+     52.6662712,
+     -8.6245546
+    ]
+   ],
+   "top": 8,
+   "wall": "#aaa69c",
+   "roofColor": "#5b5e60",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     52.6663049,
+     -8.6244461
+    ],
+    [
+     52.6663016,
+     -8.624423
+    ],
+    [
+     52.6663139,
+     -8.6244183
+    ],
+    [
+     52.6663171,
+     -8.6244414
+    ]
+   ],
+   "base": 14,
+   "top": 19.2,
+   "wall": "#a09c91",
+   "roofColor": "#a09c91",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.6663346,
+     -8.6244347
+    ],
+    [
+     52.6663314,
+     -8.6244116
+    ],
+    [
+     52.6663436,
+     -8.624407
+    ],
+    [
+     52.6663469,
+     -8.6244301
+    ]
+   ],
+   "base": 14,
+   "top": 19.2,
+   "wall": "#a09c91",
+   "roofColor": "#a09c91",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.6663714,
+     -8.6244207
+    ],
+    [
+     52.6663681,
+     -8.6243976
+    ],
+    [
+     52.6663804,
+     -8.624393
+    ],
+    [
+     52.6663836,
+     -8.6244161
+    ]
+   ],
+   "base": 14,
+   "top": 19.2,
+   "wall": "#a09c91",
+   "roofColor": "#a09c91",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     52.6664011,
+     -8.6244094
+    ],
+    [
+     52.6663979,
+     -8.6243863
+    ],
+    [
+     52.6664102,
+     -8.6243816
+    ],
+    [
+     52.6664134,
+     -8.6244047
+    ]
+   ],
+   "base": 14,
+   "top": 19.2,
+   "wall": "#a09c91",
+   "roofColor": "#a09c91",
+   "windows": "none"
+  }
+ ]
+}

@@ -8,7 +8,7 @@ import { pathOf } from "./language.ts";
 import { partsOf } from "./find.ts";
 import { type Makers, makersOf, withParts } from "./makers.ts";
 import { allPlaces } from "./places";
-import { type Changed, ownOf, plain, type Shows, tell, type Works } from "./pull";
+import { type Changed, ownOf, plain, type Shows, tell, withoutImports, type Works } from "./pull";
 
 type Kind = "added" | "buildings" | "bridges" | "businesses";
 type Credit = { user: string; places: Record<string, Partial<Record<Kind, number>> & { /** The building they shaped in the most detail. */ best?: { name: string } }> };
@@ -30,6 +30,9 @@ async function merged(): Promise<Pull[]> {
   return (await listToSave({ own: false, say: () => {} })) ?? [];
 }
 
+/** The same, with the credit for imported buildings left to their makers. A pull request that only imports isn't anybody's work here. */
+const credited = async (list?: Pull[]) => { const [pulls, works] = await Promise.all([list ?? merged(), published("works.json") as Promise<Works>]); return pulls.flatMap((p) => { const files = withoutImports(p.user.login, filesOf(p.files), works); return files ? [{ ...p, files: keep(files) }] : []; }); };
+
 /** A pull request that merged after this version of the site was built. Null when there is no such merged one. It fails when GitHub refuses. */
 async function newer(number: number): Promise<Pull | null> {
   const init = { next: { revalidate: 60 } };
@@ -50,7 +53,7 @@ const published = (f: string) => readFile(join(/*turbopackIgnore: true*/ process
 const count = (n: number | undefined, one: string, many: string) => (n ? [`${n} ${n === 1 ? one : many}`] : []);
 
 export async function contributors(known?: Pull[]): Promise<Contributor[]> {
-  const [credits, places, pulls] = await Promise.all([published("credits.json") as Promise<Credit[]>, allPlaces(), known ?? merged()]);
+  const [credits, places, pulls] = await Promise.all([published("credits.json") as Promise<Credit[]>, allPlaces(), known ?? credited()]);
   const people = new Map<string, Contributor>(), pictured = new Set(places.filter((p) => p.picture).map((p) => p.id));
   const person = (user: string) => { const k = user.toLowerCase(); if (!people.has(k)) people.set(k, { user, founder: k === FOUNDER, places: [], pulls: [], certificates: [] }); return people.get(k)!; };
   for (const p of pulls) {
@@ -89,7 +92,7 @@ export async function contributors(known?: Pull[]): Promise<Contributor[]> {
 export async function changes(): Promise<Change[]> {
   const ids = new Set((await allPlaces()).map((p) => p.id)), people = await contributors(), general = await Promise.all(people.map(generalOf));
   return [
-    ...(await merged()).map((p): Change => {
+    ...(await credited()).map((p): Change => {
       const did = new Map<string, Did>();
       for (const f of filesOf(p.files)) {
         const [, id, kind] = f.filename.match(/^places\/([^/]+\/[^/]+)\/(place\.json|buildings|bridges|businesses)/) ?? [], k = kind === "place.json" ? (f.status === "added" ? "added" : null) : (kind as Kind | undefined);
@@ -104,7 +107,7 @@ export async function changes(): Promise<Change[]> {
 
 /** What finds a change besides what its row says: the title of its pull request, and the names of what it built in the place it shows. By the address of its certificate. */
 export async function namesOfChanges(): Promise<Record<string, string>> {
-  const [all, pulls, works] = await Promise.all([changes(), merged(), published("works.json") as Promise<Works>]), byPath = new Map(pulls.map((p) => [`${p.user.login}/${p.number}`, p]));
+  const [all, pulls, works] = await Promise.all([changes(), credited(), published("works.json") as Promise<Works>]), byPath = new Map(pulls.map((p) => [`${p.user.login}/${p.number}`, p]));
   return Object.fromEntries(all.flatMap(({ user, path, place }) => {
     if (!place) return [];
     const pull = byPath.get(path), own = (f: string) => f.startsWith(`${place}/`) && works[f] !== undefined;
@@ -125,17 +128,17 @@ export async function makers(id: string): Promise<Makers | null> {
 export async function generalOf(c: Contributor) {
   if (c.founder || !c.pulls.length) return c.certificates;
   if (!c.places.some((p) => p.did.added)) return [];
-  const numbers = new Set(c.pulls.map((p) => p.number)), own = new Set((await merged()).filter((p) => numbers.has(p.number)).flatMap(addedBy));
+  const numbers = new Set(c.pulls.map((p) => p.number)), own = new Set((await credited()).filter((p) => numbers.has(p.number)).flatMap(addedBy));
   return c.certificates.filter((w) => w.place && !own.has(w.place.id));
 }
 
 /** The certificate at an address such as `gdilla`, `gdilla/3` (a pull request) or `gdilla/vancouver`. It is "soon" for a pull request that this version of the site doesn't know while GitHub refuses to say more. */
 export async function findCertificate(path: string): Promise<Certificate | "soon" | undefined> {
-  const list = await merged(), number = Number(path.match(/^[^/]+\/(\d{1,7})$/)?.[1]);
+  const list = await credited(), number = Number(path.match(/^[^/]+\/(\d{1,7})$/)?.[1]);
   if (!number || list.some((p) => p.number === number)) return certificateIn(list, path);
   let pull: Pull | null;
   try { pull = await newer(number); } catch (e) { console.warn(`Certificate ${number} has to wait:`, (e as Error).message); return "soon"; }
-  return pull ? certificateIn([pull, ...list], path) : undefined;
+  return pull ? certificateIn([...(await credited([pull])), ...list], path) : undefined;
 }
 async function certificateIn(list: Pull[], path: string): Promise<Certificate | undefined> {
   const people = await contributors(list), [user, ...place] = path.toLowerCase().split("/"), person = people.find((c) => c.user.toLowerCase() === user), all = person?.certificates;

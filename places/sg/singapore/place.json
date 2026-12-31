@@ -228,6 +228,9 @@
       }
     }
   ],
+  "famousTrees": [
+    {"species": "Samanea saman", "streets": ["Connaught Drive"], "rows": true, "apart": 18, "tall": 20, "source": "https://www.roots.gov.sg/stories-landing/stories/iconic-trees-in-singapores-civic-district", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -251,7 +254,7 @@
       "name": "Photographers on Wikimedia Commons",
       "license": "Open licenses, listed for each photo",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/sg/singapore/SOURCES.md",
-      "used": "Photos that ten landmarks, such as Lau Pa Sat and Raffles Hotel, are drawn after"
+      "used": "Photos that twelve landmarks, such as Lau Pa Sat and Raffles Hotel, are drawn after"
     },
     {
       "name": "Bob T",

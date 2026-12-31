@@ -1,0 +1,89 @@
+{
+  "id": "w1238611321",
+  "name": "The Trinity",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 64,
+      "source": "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Halifax",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1238611321",
+    "https://bmreng.com/project/the-trinity/"
+  ],
+  "notes": "Newer than the laser scan. The engineers name a residential tower of 21 storeys and a hotel of 9 on one base. The hotel's place on the map gives which is which. Its 30 m is estimated from its floors. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.651213,
+          -63.580433
+        ],
+        [
+          44.651042,
+          -63.58018
+        ],
+        [
+          44.651123,
+          -63.580067
+        ],
+        [
+          44.651159,
+          -63.580117
+        ],
+        [
+          44.651339,
+          -63.579865
+        ],
+        [
+          44.6515,
+          -63.580042
+        ]
+      ],
+      "top": 30,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.651339,
+          -63.579865
+        ],
+        [
+          44.651033,
+          -63.579776
+        ],
+        [
+          44.651069,
+          -63.579562
+        ],
+        [
+          44.651123,
+          -63.579473
+        ],
+        [
+          44.651231,
+          -63.579423
+        ],
+        [
+          44.651545,
+          -63.579852
+        ],
+        [
+          44.651536,
+          -63.579915
+        ],
+        [
+          44.6515,
+          -63.580042
+        ]
+      ],
+      "top": 64,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

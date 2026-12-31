@@ -1,7 +1,8 @@
 name: Frames
-# Counts draws and triangles, and builds the files that are timed on another machine. It only informs: it never blocks a merge.
+# Counts what a pull request draws, before and after, and says whether it needs a speed test on a real graphics chip, and where.
+# It only informs: it never blocks a merge. `site/scripts/speed-plan.mjs` has the rules.
 # It runs code from pull requests, so it gets no secrets and no shared cache, may only read, and uses only GitHub's throwaway machines.
-# Whoever reads its artifacts must treat them as untrusted: a pull request can fake them.
+# Whoever reads its artifacts must treat them as untrusted: a pull request can fake them. The Mac mini opens them only in an account without a sign-in.
 on:
   pull_request:
 permissions:
@@ -12,14 +13,13 @@ concurrency:
 env:
   HEAD_SHA: ${{ github.event.pull_request.head.sha }}
   BASE_SHA: ${{ github.event.pull_request.base.sha }}
-# In every job `tool/` holds this workflow's scripts, and the top folder the exact commit that is measured, never the merge of the two.
+# `tool/` holds this workflow's scripts, and the other folders the exact commits that are compared, `a` main and `b` the pull request, never the merge of the two.
 jobs:
   plan:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     outputs:
       base: ${{ steps.plan.outputs.base }}
-      build: ${{ steps.plan.outputs.build }}
       count: ${{ steps.plan.outputs.count }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -44,49 +44,6 @@ jobs:
           echo "base=$base" >> "$GITHUB_OUTPUT"
           git diff --name-only --no-renames "$base" "$HEAD_SHA" | node tool/site/scripts/frames-bundle.mjs plan >> "$GITHUB_OUTPUT"
 
-  bundle:
-    needs: plan
-    if: needs.plan.outputs.build == 'true'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        side: [base, head]
-    env:
-      SIDE: ${{ matrix.side }}
-      BASE_SHA: ${{ needs.plan.outputs.base }}
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          ref: ${{ matrix.side == 'base' && env.BASE_SHA || env.HEAD_SHA }}
-          persist-credentials: false
-          sparse-checkout: site/scripts
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          path: tool
-          sparse-checkout: |
-            site/scripts
-            packages/opencities/src
-          persist-credentials: false
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        with:
-          node-version: 22
-      - run: node tool/site/scripts/lean.mjs these fr/paris gb/london gb/fareham # All places together are over 4 GB
-      - run: npm ci
-      # Never every place, which writes several GiB.
-      - run: node tool/site/scripts/frames-bundle.mjs scope
-      - run: node site/scripts/prepare.mjs
-        env:
-          PREPARE_ONLY: fr/paris gb/london gb/fareham
-      - run: node tool/site/scripts/frames-bundle.mjs manifest frames-bundle
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: frames-${{ matrix.side }}-${{ github.run_attempt }}
-          path: frames-bundle
-          if-no-files-found: error
-          retention-days: 3
-
   counts:
     needs: plan
     if: needs.plan.outputs.count != '[]'
@@ -101,36 +58,42 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          ref: ${{ env.HEAD_SHA }}
+          path: a
+          ref: ${{ needs.plan.outputs.base }}
           persist-credentials: false
-          sparse-checkout: site/scripts
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          path: tool
           sparse-checkout: |
             site/scripts
             packages/opencities/src
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: b
+          ref: ${{ env.HEAD_SHA }}
           persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: tool
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - shell: bash
-        run: |
-          read -r -a places <<< "$PLACES"
-          node tool/site/scripts/lean.mjs these "${places[@]}"
-      - run: npm ci
-      - run: node tool/site/scripts/frames-bundle.mjs scope
-      - run: node site/scripts/prepare.mjs
-        env:
-          PREPARE_ONLY: ${{ matrix.places }}
+      # Both versions at the same time. A place that is new has no files in `a`.
+      - run: bash tool/site/scripts/prepare-both.sh
       # Run from the checkout, so it finds the packages that `npm ci` installed.
-      - run: cp tool/site/scripts/frame*.mjs site/scripts/
+      - run: cp tool/site/scripts/{frame*,new-shaders}.mjs b/site/scripts/
       # The runner's own Chrome is allowed to use its sandbox, so nothing about the machine has to change.
       - shell: bash
         run: |
           read -r -a places <<< "$PLACES"
-          node site/scripts/frames.mjs "${places[@]}"
+          node b/site/scripts/frames.mjs "${places[@]}"
         env:
+          A: a
+          B: b
           CHROMIUM: /usr/bin/google-chrome
           ANGLE: swiftshader
           COUNTS: "1"
@@ -142,4 +105,94 @@ jobs:
           name: frame-counts-${{ strategy.job-index }}-${{ github.run_attempt }}
           path: counts.json
           if-no-files-found: error
+          retention-days: 3
+
+  answer:
+    name: Speed test needed?
+    needs: [plan, counts]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      time: ${{ steps.decide.outputs.time }}
+    env:
+      BASE: ${{ needs.plan.outputs.base }}
+      COUNT: ${{ needs.plan.outputs.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: /site/scripts/
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: tool
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: frame-counts-*-${{ github.run_attempt }}
+          path: counts
+      - id: decide
+        shell: bash # Stops when `git diff` fails
+        run: git diff --name-only --no-renames "$BASE" "$HEAD_SHA" | node tool/site/scripts/frames-bundle.mjs decide counts
+
+  # Both versions as finished files, for the Mac mini. It fetches them by itself: site/scripts/mini/fetch.mjs.
+  pack:
+    needs: [plan, answer]
+    if: ${{ !cancelled() && needs.answer.outputs.time != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TIME: ${{ needs.answer.outputs.time }}
+      BASE: ${{ needs.plan.outputs.base }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: a
+          ref: ${{ needs.plan.outputs.base }}
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: b
+          ref: ${{ env.HEAD_SHA }}
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          path: tool
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - shell: bash
+        run: |
+          export PLACES=$(jq -r '.places | join(" ")' <<< "$TIME")
+          bash tool/site/scripts/prepare-both.sh
+          mkdir -p pack/a/site pack/b/site
+          for side in a b; do
+            mkdir "pack/$side/site/public"
+            for part in opencities.js viewer drive places; do [ ! -e "$side/site/public/$part" ] || cp -r "$side/site/public/$part" "pack/$side/site/public/"; done
+          done
+          jq --arg base "$BASE" '. + {base: $base}' <<< "$TIME" > pack/plan.json
+          du -sh pack
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: speed-test
+          path: pack
+          if-no-files-found: error
+          overwrite: true
           retention-days: 3

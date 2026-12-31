@@ -137,6 +137,10 @@
     {"id":"w105449733","name":"Fushimi Inari-taisha","wikidata":"Q714828","names":{"zh":"伏见稻荷大社","es":"Fushimi Inari-taisha","fr":"Fushimi Inari-taisha","ja":"伏見稲荷大社","de":"Fushimi Inari-Taisha","pt":"Fushimi Inari-taisha","it":"Santuario di Fushimi Inari-taisha","ko":"후시미 이나리 신사","pl":"Fushimi Inari-taisha","ru":"Фусими Инари","he":"מקדש פושימי אינארי","fi":"Fushimi Inari-taisha","ar":"فوشيمي إناري","id":"Kuil Agung Fushimi Inari","tr":"Fushimi inari tapınağı","vi":"Đại xã Fushimi Inari","th":"ศาลเจ้าฟุชิมิ อินะริ"}},
     {"id":"w102164590","name":"Kiyomizu-dera","wikidata":"Q221716","names":{"zh":"清水寺","fr":"Kiyomizu-dera","ja":"清水寺","ko":"기요미즈데라","hi":"कियोमीजू-डेरा","ru":"Киёмидзу-дэра","he":"מקדש קיומיזו","ar":"معبد كيوميزو","id":"Kiyomizudera","tr":"Kiyomizu Tapınağı","vi":"Chùa Otowasan Kiyomizu","th":"คิโยมิซูเดระ"}}
   ],
+  "blossoms": {"from": "03-26", "to": "04-10", "source": "https://ja.kyoto.travel/flower/sakura/single.php?flower_id=1104", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Prunus x yedoensis", "parks": [[35.0037, 135.7806]], "count": 680, "source": "https://rurubu.jp/andmore/article/5763", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

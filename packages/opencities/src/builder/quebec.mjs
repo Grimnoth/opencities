@@ -50,7 +50,7 @@ export function whole(own, top, n, { small = 12, widest = 320 } = {}) {
     }
   };
   for (let i = 0; i < n; i++) { across(i * n, 1); across(i, n); }
-  return Int16Array.from(own, (v, k) => (v === EMPTY && weight[k] ? Math.round(sum[k] / weight[k]) : v));
+  return own.map((v, k) => (v === EMPTY && weight[k] ? Math.round(sum[k] / weight[k]) : v));
 }
 
 /** Heights in decimeters above the sea on a square grid around a center, a spot every meter, row by row from the northwest: the bare `ground`, and `top`, the highest thing the laser met. The points are gigabytes, so only the grids are kept on disk. `survey` is the folder and the start and end of the files' names. */

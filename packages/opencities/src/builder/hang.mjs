@@ -2,14 +2,11 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { roadHeights, shapeBridge } from "./bridges.mjs";
+import { clearRoads } from "./blocked.mjs";
 import { project } from "./geo.mjs";
+import { beside, floorOf, seatRails } from "./seat.mjs";
 import { fingerprint } from "../engine/road-facts.ts";
 
-/** How far along a bridge, and how far to one side of it, a point in half meters is, both in meters, and how long the bridge is. */
-const beside = (b, to) => {
-  const [p, q] = b.ends.map(([lat, lon]) => to({ lat, lon })), long = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, go = [(q[0] - p[0]) / long, (q[1] - p[1]) / long];
-  return ([x, y]) => [((x - p[0]) * go[0] + (y - p[1]) * go[1]) / 2, ((x - p[0]) * go[1] - (y - p[1]) * go[0]) / 2, long / 2];
-};
 const pairs = (f, step = 2) => Array.from({ length: Math.floor(f.length / step) }, (_, i) => [f[i * step], f[i * step + 1]]);
 
 /** Whether a point lies inside a ring. */
@@ -17,13 +14,6 @@ const holds = (ring, [x, y]) => ring.reduce((inside, [a, b], i) => { const [c, d
 
 /** A road that hangs this much lower than its bridge says, in meters, was only a guess. */
 const LOW = 8;
-/** Bridges count their heights from the map's lowest ground. After `npm run measure`, everything on a map counts from the sea, so this is how high its lowest ground is then, in meters. */
-export function floorOf(hills) {
-  if (hills?.low !== 0) return 0;
-  let up = 0, least = Infinity;
-  for (const step of hills.steps) { up += step; if (up < least) least = up; }
-  return Math.max(0, least / 10);
-}
 /** The steepest that a road comes down from a bridge that was raised. */
 const SLOPE = 0.04;
 /** Lifts the roads of a bridge that a map without heights drew too low, as over a deep valley or a wide river. They come down again beyond both ends. */
@@ -130,22 +120,23 @@ export function hang(scene, bridges, center) {
   return counts;
 }
 
-/** With `only`, the files to draw, every other bridge stays as it is. */
+/** With `only`, the files to draw, every other bridge stays as it is. What stands across a road is cut under all of them. */
 export function hangBridges(folder, say = () => {}, only = []) {
   const from = join(folder, "bridges");
   if (!existsSync(from)) throw new Error(`${folder} has no bridges folder. AGENTS.md says how to write one, under "Add a famous bridge".`);
   const read = (f) => JSON.parse(readFileSync(f, "utf8")), files = readdirSync(from).filter((f) => f.endsWith(".json")).sort(), named = only.map((f) => f.replace(/^.*\//, "").replace(/(\.json)?$/, ".json")), missing = named.find((f) => !files.includes(f));
   if (missing) throw new Error(`${from} has no ${missing}.`);
   const bridges = files.filter((f) => !named.length || named.includes(f)).map((f) => read(join(from, f)));
-  const place = read(join(folder, "place.json")), file = join(folder, "scene.json"), scene = read(file), listed = join(folder, "road-facts.json"), about = existsSync(listed) ? read(listed) : null, fits = about?.fits === fingerprint(scene), counts = hang(scene, bridges, place.center);
+  const place = read(join(folder, "place.json")), file = join(folder, "scene.json"), scene = read(file), listed = join(folder, "road-facts.json"), about = existsSync(listed) ? read(listed) : null, fits = about?.fits === fingerprint(scene), counts = hang(scene, bridges, place.center), cleared = clearRoads(scene, files.map((f) => read(join(from, f))), place.center);
   writeFileSync(file, JSON.stringify(scene));
   // The facts of each street are listed in the order of the roads. The cables have none.
   if (fits) {
     for (const k of ["name", "kind"]) { const old = about.decks[k].filter((_, i) => counts.kept[i]); about.decks[k] = scene.decks.map((_, i) => old[i] ?? 0); }
     writeFileSync(listed, `${JSON.stringify({ ...about, fits: fingerprint(scene) })}\n`);
   }
+  seatRails(folder, bridges);
   // Nothing on the map has these any more, so the search must not find them.
   const known = join(folder, "facts.json");
   if (counts.ids && existsSync(known)) { const facts = read(known); for (const id of counts.ids) delete facts[id]; writeFileSync(known, `{\n${Object.entries(facts).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(",\n")}\n}\n`); }
-  say(`Bridges of ${folder}: ${bridges.length}, with ${counts.ropes} towers, ropes and bars. ${counts.blocks} plain blocks of their towers are gone.`);
+  say(`Bridges of ${folder}: ${bridges.length}, with ${counts.ropes} towers, ropes and bars. ${counts.blocks} plain blocks of their towers are gone.${cleared ? ` ${cleared} blocks no longer stand across a road.` : ""}`);
 }

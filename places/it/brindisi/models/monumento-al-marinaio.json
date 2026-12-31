@@ -1,0 +1,18 @@
+{
+  "id": "monumento-al-marinaio",
+  "name": "Monumento al Marinaio d'Italia",
+  "building": "w267756655",
+  "by": "Razdnut",
+  "at": [
+    40.644504,
+    17.947061
+  ],
+  "source": "https://www.openstreetmap.org/way/267756655",
+  "license": "ODbL-1.0",
+  "near": true,
+  "replaces": [],
+  "notes": "Plain outline drawn by site/scripts/art/brindisi.mjs from the OpenStreetMap footprint and the municipal height of 54 m. The terrace is a separate model. See SOURCES.md.",
+  "terrainFit": true,
+  "corners": [-9,540,98,35,0,-86,0,-556,0,-87,556,63,35,-556,-87,0,556,0,-29,-556,225,0,100,0,-52,0,-23,0,-100,0,58,206,8,30,190,-75,-52,0,-23,-30,-190,74,92,300,-76,-52,0,-23],
+  "faces": [["#cba875","flood",0,1,2,3,4,5,2,6,7,4,8,9,7,10,11,8,12,13,14,0,2,15,4,3,2,7,11,4,12,8,11,14,2,12,4,15,4,9,6,4,6,2,9,8,7,9,7,6,8,13,10,8,10,7,13,12,11,13,11,10,12,15,14,12,14,11,15,3,0,15,0,14,3,5,1,3,1,0,5,4,2,5,2,1]]
+}

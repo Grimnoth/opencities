@@ -18,11 +18,12 @@ import { dimensions, needed, paint, svg } from './drawing.js';
 import { load } from './fonts.js';
 import { bandung, kualaLumpur, oakland, redwoodCity } from './cityPlates.js';
 import { poland } from './poland.js';
-import { istanbul } from './turkiye.js';
+import { istanbul, izmir } from './turkiye.js';
+import { chile } from './chile.js';
 export { abbreviate, styleFor } from './names.js';
 export { transitFont, loadTransitFonts } from './transit.js';
 const styles = {
-    bandung, oakland, 'redwood-city': redwoodCity, 'kuala-lumpur': kualaLumpur, ...poland, istanbul,
+    bandung, oakland, 'redwood-city': redwoodCity, 'kuala-lumpur': kualaLumpur, ...poland, istanbul, izmir, ...chile,
     'san-francisco': sanFrancisco, 'new-york': newYork, 'los-angeles': losAngeles,
     london, 'new-orleans': newOrleans, korea, paris, berlin, tokyo, 'hong-kong': hongKong,
     'north-andover': northAndover, melrose, 'massachusetts-red': massachusettsRed,

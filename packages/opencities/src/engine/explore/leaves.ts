@@ -122,7 +122,7 @@ const fragmentShader = /* glsl */ `
     float all = 1.0 - smoothstep(-0.1, 0.1, away - 0.5 - 0.5 * noise(vec3(at * 4.0, own)));
     float shade = 0.86 + 0.24 * hash(key + 1.0), light = 0.72 + 0.28 * clamp(vBough.x, 0.0, 1.2);
     // A Kanzan's flower is full of petals, so its middle is hardly darker.
-    vec3 flower = mix(is(16.0) ? vec3(0.88, 0.84, 0.88) : vec3(0.78, 0.42, 0.5), vec3(is(16.0) ? 1.12 : 1.0), smoothstep(0.05, 0.2, r)) * shade;
+    vec3 flower = mix(is(16.0) || is(22.0) ? vec3(0.88, 0.84, 0.88) : vec3(0.78, 0.42, 0.5), vec3(is(16.0) ? 1.12 : 1.0), smoothstep(0.05, 0.2, r)) * shade;
     tint = mix(flower, vec3(0.93), small) * light;
     return mix(one, all, small);
   }
@@ -135,7 +135,7 @@ const fragmentShader = /* glsl */ `
     float alpha = 1.0, through = 0.0;
     vec3 tint, slope;
     // A cherry's sprays carry flowers instead of leaves, more of them as it comes out.
-    if (vLeaf > 0.5 && vShape > 14.5 && fract(vBough.z * 57.3) < uBloom) {
+    if (vLeaf > 0.5 && blooms() && fract(vBough.z * 57.3) < uBloom) {
       flowering = 1.0;
       alpha = flowers(max(length(ux), length(uy)), tint);
       #ifdef COVER

@@ -26,6 +26,11 @@ const MEETS = 0.35;
 /** Two pieces that meet at a smaller angle than this carry on as one road. */
 const STRAIGHT = Math.cos((40 * Math.PI) / 180);
 
+/** Around what stands at a height of its own, the ground keeps its height for STILL meters, and moves toward that of the map beside it over the next EASE meters. */
+const STILL = 10, EASE = 25;
+/** This far beside a railway, in meters, that ground stays under the rails. */
+const BANK = 8;
+
 const push = (map, k, v) => { const l = map.get(k); if (l) l.push(v); else map.set(k, [v]); };
 /** Whether a point is within `far` of any of these boxes: [west, south, east, north]. */
 const near = (boxes, x, y, far) => boxes.some(([w, s, e, n]) => x > w - far && x < e + far && y > s - far && y < n + far);
@@ -296,19 +301,25 @@ const standing = (scene) => (scene.models ?? []).map(({ corners }) => { let x = 
  * Smooths the roads of a whole map in place, and says whether anything changed. `groundOf` is the engine's, so a road and the ground under it always agree.
  * What stands at a height of its own holds the ground and the roads around it still: models of landmarks, railways, water, cuts in the ground, tunnels, and bridges with cables. `lines` lists more of it, as [x, y] points in meters.
  */
-function smoothRoads(scene, groundOf, { rails, lines = [] } = {}) {
+function smoothRoads(scene, groundOf, { rails, lines = [], seam } = {}) {
   const decks = scene.decks ?? [], before = groundOf(scene.hills), firm = standing(scene), cell = scene.hills ? (2 * scene.hills.half) / (scene.hills.across - 1) : 0;
   const cables = finder(), tracks = finder(), shores = finder(), set = finder(), pairs = (into, f, k = 0.5) => { for (let i = 0; i + 3 < f.length; i += 2) into.add(f[i] * k, f[i + 1] * k, f[i + 2] * k, f[i + 3] * k); };
   decks.forEach(([w, ...d], n) => { if (w < 2 || scene.deckPaths?.[n]) for (let i = 0; i + 5 < d.length; i += 3) cables.add(d[i] / 2, d[i + 1] / 2, d[i + 3] / 2, d[i + 4] / 2); });
   for (const [, , ax, ay, , bx, by] of scene.beams ?? []) cables.add(ax / 2, ay / 2, bx / 2, by / 2);
   for (const l of lines) for (let i = 0; i + 1 < l.length; i++) set.add(...l[i], ...l[i + 1]);
-  for (const [, ...t] of rails?.tracks ?? []) { let [x, y] = t; for (let i = 3; i + 2 < t.length; i += 3) { const [u, v] = [x + t[i], y + t[i + 1]]; tracks.add(x / 10, y / 10, u / 10, v / 10); [x, y] = [u, v]; } }
+  for (const [, ...t] of rails?.tracks ?? []) { let [x, y, z] = t; for (let i = 3; i + 2 < t.length; i += 3) { const [u, v, up] = [x + t[i], y + t[i + 1], z + t[i + 2]]; tracks.add(x / 10, y / 10, u / 10, v / 10, [z / 10, up / 10]); [x, y, z] = [u, v, up]; } }
   for (const f of [...(scene.water ?? []), ...(scene.islands ?? []), ...(scene.land ?? [])]) pairs(shores, [...f, f[0], f[1]]);
   const close = (lines, x, y, far) => { for (const s of lines.at(x, y, far)) if (toLine(x, y, s.ax, s.ay, s.bx, s.by)[0] < far) return true; return false; };
   const held = (x, y) => near(firm, x, y, 12) || close(cables, x, y, 30) || close(set, x, y, 12);
-  const hills = scene.hills && gradeGround(scene.hills, scene.roads, decks, (x, y) => near(firm, x, y, cell + 12) || close(tracks, x, y, cell * 1.5) || close(shores, x, y, cell) || close(cables, x, y, cell) || close(set, x, y, cell * 1.5));
+  const hills = scene.hills && gradeGround(scene.hills, scene.roads, decks, (x, y) => near(firm, x, y, cell + 12) || close(tracks, x, y, cell * 1.5) || close(shores, x, y, cell) || close(cables, x, y, cell) || close(set, x, y, cell * 1.5) || seam?.near(x, y, cell * 1.5));
   if (hills) scene.hills = hills;
-  if (!decks.length) return Boolean(hills);
+  // Beside the line where another map takes over, both have the same ground. What has a height of its own keeps the ground under it.
+  const free = (x, y) => { if (near(firm, x, y, STILL)) return 0; let far = STILL + EASE; for (const l of [cables, set]) for (const s of l.at(x, y, far)) far = Math.min(far, toLine(x, y, s.ax, s.ay, s.bx, s.by)[0]); return Math.max(0, (far - STILL) / EASE); };
+  // The viewer lays the bank under a track down to whatever ground is there, so beside one the ground may sink, but not rise over the rails.
+  const roof = (x, y) => { let top = Infinity; for (const { ax, ay, bx, by, what: [low, high] } of tracks.at(x, y, BANK * 2)) { const [far, t] = toLine(x, y, ax, ay, bx, by); if (far < BANK * 2) top = Math.min(top, low + (high - low) * t - 0.5 + Math.max(0, far - BANK) / 1.5); } return top; };
+  const met = seam && scene.hills && seam.meet(scene.hills, free, roof);
+  if (met) scene.hills = met;
+  if (!decks.length) return Boolean(hills || met);
   const now = groundOf(scene.hills), at = (g) => (x, y) => g(x, -y), smooth = smoothDecks(decks, scene.roads, at(now), at(before), held);
   // Posts reach up to the road that they hold.
   const tops = finder();
@@ -326,7 +337,7 @@ function smoothRoads(scene, groundOf, { rails, lines = [] } = {}) {
 }
 
 /** The same for a place, with what its own folder says: its models and bridges, its tunnels and cuts, and the `spans` that it shares with a map beside it, where both must keep the same road. */
-export function smoothPlace(scene, { center: [lat0, lon0], tunnels = [], pits = [] }, { groundOf, rails, models = [], bridges = [], spans = [] }) {
+export function smoothPlace(scene, { center: [lat0, lon0], tunnels = [], pits = [] }, { groundOf, rails, models = [], bridges = [], spans = [], /** Where other maps take over, from `seamOf` in meet.mjs. */ seam }) {
   const to = ([lat, lon]) => [(lon - lon0) * METERS * Math.cos((lat0 * Math.PI) / 180), (lat - lat0) * METERS];
   const lines = [
     ...models.filter((m) => m.road).map(({ road }) => road.along ?? road.ends),
@@ -336,5 +347,5 @@ export function smoothPlace(scene, { center: [lat0, lon0], tunnels = [], pits = 
     ...spans.map(({ from, to: end }) => [from, end]),
   ].map((l) => l.map(to));
   for (const [, ...f] of scene.floors ?? []) lines.push(Array.from({ length: Math.floor(f.length / 3) }, (_, i) => [f[i * 3] / 2, f[i * 3 + 1] / 2]));
-  return smoothRoads(scene, groundOf, { rails, lines });
+  return smoothRoads(scene, groundOf, { rails, lines, seam });
 }

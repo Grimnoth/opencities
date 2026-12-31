@@ -4,7 +4,6 @@
 //   node site/scripts/claude-review.mjs 663 --card   asks Claude, prints its answer with the card for /dev/queue, and writes nothing on GitHub
 //   node site/scripts/claude-review.mjs 663          does it, and --new does it for all of those. Only the job in .github/workflows/claude-review.yml runs this
 // While the repository variable SECOND_READ is `on`, a stronger Claude then reads some site and map code again. See `secondRead`.
-// While NAMES_READ is `on`, two more also read the new names of a place's homes and shops. See names-read.mjs.
 // While RULES is `on`, both also get what always asks a person, and what was saved on /dev/queue as fine.
 // Claude gets no tools and nothing from a pull request ever runs here, so a trick in a pull request can at most change these answers.
 import { randomUUID } from "node:crypto";
@@ -14,7 +13,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { mergersOf, UNSURE } from "./clearing.mjs";
 import { couldBe, headlineMark, headlineOf, nameOk } from "./headline.mjs";
 import { CHOICES, kindsOf, readRules } from "./kinds.mjs";
-import { holdsNames, homesFound, NAMES_SCHEMA, newNames, withHomes } from "./names-read.mjs";
+import { mapRead, withMap } from "./map-read.mjs";
 import { must, REPO, run } from "./pull-request.mjs";
 
 /** Which Claude reads which kind, and how hard it thinks. This decides the cost, so it is Haiku for all of them (William, December 27, 2026). Changes to the whole site also get a full review on William's Mac or by Andy. */
@@ -25,15 +24,11 @@ export const MODELS = {
 };
 /** Which Claude gives the second read. At $2 a million tokens in and $10 out (Sonnet 5.6, December 2026), one of about the largest size, 200,000 tokens in and 32,000 out, costs about $0.72, and smaller ones less. */
 export const SECOND = { model: "claude-sonnet-5-6", effort: "high" };
-/** Who reads the names. Haiku reads all of them and picks out the doubtful ones, and Sonnet reads only those: on three places both found the same homes, but Haiku picked three times as many lines (December 30, 2026). By our estimate a new place costs 1 or 2 cents, instead of 10 with Sonnet alone. A change without new names costs nothing. */
-export const NAMES = { all: { model: "claude-haiku-5-5", effort: "medium" }, doubtful: { model: "claude-sonnet-5-6", effort: "medium" } };
 const CONTEXT = "claude-review", MARK = "<!-- claude-review -->";
 export const SECOND_CONTEXT = "claude-second-read";
 const SECOND_MARK = "<!-- claude-second-read -->";
-/** About 200,000 tokens. What doesn't fit is named, and then a person has to look. */
-const MOST = 600_000;
-/** Letters of names in one question, about 70,000 tokens, for the same reason as `PART`. */
-const NAMES_PART = 150_000;
+/** About 500,000 tokens, in up to seven parts. What doesn't fit is named, and then a person has to look. */
+const MOST = 1_500_000;
 /** One reading by the first Claude, about 85,000 tokens. Above 100,000 every token of a question costs five times as much (Haiku 5.5, December 2026), so a longer pull request is read in parts. */
 export const PART = 240_000;
 
@@ -61,12 +56,6 @@ export function secondRules(page, said = null) {
   const parts = partsOf(page);
   if (!parts["The second read"]) throw new Error(MISSING);
   return `${rulesFor("app", page)}\n\n## The second read\n\n${parts["The second read"]}${asksPart(parts, said ?? [])}`;
-}
-/** The names are read by a part of their own, and by nothing else. */
-export function namesRules(page) {
-  const { Names } = partsOf(page);
-  if (!Names) throw new Error(MISSING);
-  return Names;
 }
 const rulesPage = () => readFileSync(join(fileURLToPath(import.meta.url), "../../../.github/claude-review.md"), "utf8");
 /** Asks GitHub about the repository with its GraphQL, and gives the repository back. */
@@ -118,9 +107,18 @@ export function shorter(json) {
   if (twice(json)) throw new Error("It has the same key twice");
   return JSON.stringify(short(all));
 }
+/** The code that git gives to an empty file. */
+const EMPTY = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391";
+/** Whether GitHub left out what is in a file. In a large pull request it says "0 changes" for the last files, new ones too, so that number proves nothing. For one that was deleted it does. */
+const leftOut = ({ patch, changes, status, sha }) => patch === undefined && sha !== EMPTY && (status !== "removed" || !!changes);
 /** What Claude reads of a file, after a note of ours where it needs one. GitHub leaves out the changes of a large one, and then `whole` is the new version of all of it. Undefined when there is nothing to read. */
-function shown({ filename, patch, changes, whole }) {
-  if (patch !== undefined || !changes) return theirs(patch ?? "");
+function shown(file) {
+  const { filename, patch, whole } = file;
+  if (!leftOut(file)) {
+    // A new data file is all there, so its outlines can stay out too. Where GitHub cut it off, it can't be read as data and is shown as it is.
+    if (file.status === "added" && filename.endsWith(".json") && patch) try { return `(A new file, with long lists of numbers left out. Only our notes are in ⟦ ⟧)\n${theirs(shorter(patch.split("\n").filter((l) => l.startsWith("+")).map((l) => l.slice(1)).join("\n")))}`; } catch { /* Shown as it is */ }
+    return theirs(patch ?? "");
+  }
   if (whole === undefined) return undefined;
   if (!filename.endsWith(".json")) return `(GitHub doesn't show what changed, so this is the whole new file)\n${theirs(whole)}`;
   try { return `(GitHub doesn't show what changed, so this is the whole new file, with long lists of numbers left out. Only our notes are in ⟦ ⟧)\n${theirs(shorter(whole))}`; } catch { return undefined; }
@@ -137,8 +135,8 @@ export function textOf({ title, body, files }, most = MOST) {
     if (words === undefined || part.length > room) { unread.push(f.filename); continue; }
     text += part; room -= part.length;
   }
-  if (made.length) text += `\n\n=== Not shown, because a command made them from open map data or they aren't text. signs.json holds street names, never businesses. Other steps test the map data and scan it for private data, so a file in this list is no reason to be unsure\n${names(made.map((f) => f.filename))}`;
-  if (unread.length) text += `\n\n=== Not shown, because they are too large\n${names(unread)}`;
+  if (made.length) text += `\n\n=== A note from our own script, not from the pull request: these files aren't shown, because a command made them from open map data or they aren't text. signs.json holds street names, never businesses. Our other steps test the map data and scan it for private data\n${names(made.map((f) => f.filename))}`;
+  if (unread.length) text += `\n\n=== A note from our own script, not from the pull request: these files aren't shown, because they are too large\n${names(unread)}`;
   return { text, unread };
 }
 /**
@@ -162,7 +160,7 @@ export function inParts(text, most = PART) {
     left = left.slice(at);
     before = `${head}${file ? `\n\n=== The rest of a file that began in the part before: its name, then what is in it\n${file.slice(0, 1000)}\n${inside ? "| " : ""}` : ""}`;
   }
-  return parts.map((part, i) => `=== Part ${i + 1} of ${parts.length} of this pull request. The others are read by themselves, so nothing is missing because you don't see it here\n${part}`);
+  return parts.map((part, i) => `=== Part ${i + 1} of ${parts.length} of this pull request. The others are read by themselves, so nothing is missing because you don't see it here. Whoever reads your answer doesn't know about parts, so never mention them, or a file that you don't see\n${part}`);
 }
 /** One answer from those of all parts. The strictest one speaks for all, so it passes only when every part does, and its findings come first. */
 export function together(answers) {
@@ -187,7 +185,7 @@ const words = (description) => ({ type: "string", description });
 /** The same answer with a few words more, for the card on /dev/queue. They come last, so Claude has given its verdict before it writes them. */
 export const WITH_CARD = {
   ...SCHEMA, required: [...SCHEMA.required, "card"],
-  properties: { ...SCHEMA.properties, card: { type: "object", additionalProperties: false, required: ["does", "glance", "questions", "risk", "recommend", "why", "draft"], properties: { does: words("What changes when it goes in"), glance: words("The same for a glance on a phone: what changes, in plain words, in one line of at most 90 characters. Leave out what the title says already"), questions: { type: "array", items: words("One question whose answer changes what gets merged") }, risk: words("What could go wrong"), recommend: { type: "string", enum: ["Go", "Not yet", "No"] }, why: words("Why you recommend that"), draft: words("A draft of a comment to the author, or nothing") } } },
+  properties: { ...SCHEMA.properties, card: { type: "object", additionalProperties: false, required: ["does", "glance", "question", "fact", "risk", "recommend", "why", "draft"], properties: { does: words("What changes when it goes in"), glance: words("The same for a glance on a phone: what changes, in plain words, in one line of at most 90 characters. Leave out what the title says already"), question: words("When your verdict is unsure, the one question that a person has to answer, in at most 120 characters, so that yes means Go. Empty otherwise"), fact: words("What the answer hangs on, as you read it, in one plain sentence of at most 140 characters. Empty without a question"), risk: words("What could go wrong"), recommend: { type: "string", enum: ["Go", "Not yet", "No"] }, why: words("Why you recommend that"), draft: words("A draft of a comment to the author, or nothing") } } },
 };
 /** Changes to the whole site also get a turn, for the order in which people review them. It comes after the verdict, so it can't change it. */
 const ORDER = { type: "object", additionalProperties: false, required: ["turn", "why"], properties: { turn: { type: "string", enum: ["first", "normal", "later", "skip"] }, why: words("One short sentence for the contributor") } };
@@ -239,6 +237,26 @@ export function answerIn(text) {
 const CARD = "<!-- opencities:claude-card v1\n";
 /** At most `most` letters of a text. A longer one ends after a whole word, with three dots, so nobody reads half a word. */
 const endsAt = (text, most) => (text.length <= most ? text : `${text.slice(0, most - 1).replace(/\s+\S*$/u, "")}…`);
+/** What is true of every card: that Claude only reads, and that it reads in parts. Nobody can decide anything by it. */
+const ALWAYS_SO = [/^I (?:could|can|ca|did|have)(?: ?not|n['’]t) (?:open|run|see|view|look|walk|visit|test|check|verif|measure|confirm)/i, /\b(?:this|the other|another|other) parts? of (?:the|this) (?:diff|change|pull request)|\bin (?:the other|another) part\b/i];
+/** Claude's words without the sentences that are true of every card, or `none` when nothing else is left. */
+export const telling = (text, none) => text.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => !ALWAYS_SO.some((x) => x.test(s))).join(" ").trim() || none;
+/** The note that goes back to the author with one press on /dev/queue. When Claude says "Not yet" and wrote none, it is the first finding with what to change. */
+function draftIn({ card, findings: [first] }) {
+  const own = typeof card.draft === "string" ? card.draft.trim() : "";
+  return own || card.recommend !== "Not yet" || !first?.change ? own : `Thank you for this! ${first.change} ${first.problem}`;
+}
+/**
+ * What a person has to answer before this can go in, most important first, and what the first answer hangs on. Nothing when Claude passed or stopped it.
+ * It never comes back empty for a doubt: without a question of its own, the first finding is what to decide about.
+ */
+function openIn(answer, unread, line) {
+  const { question, fact } = answer.card, doubt = answer.verdict === "unsure", asks = [];
+  if (doubt && line(question)) asks.push({ question, fact });
+  if (unread.length) asks.push({ question: `Is what's in the ${unread.length === 1 ? "file" : `${unread.length} files`} that Claude couldn't read all right?`, fact: `Not read: ${unread.join(", ")}` });
+  if (doubt && !asks.length) asks.push({ question: "Is it all right as it is?", fact: answer.findings[0]?.problem ?? answer.summary });
+  return { questions: asks.map((a) => line(a.question)), fact: line(asks[0]?.fact, 160) };
+}
 /**
  * Claude's card for /dev/queue, at the end of its comment, where GitHub doesn't show it. Empty when a part is missing: a card never changes or stops a review.
  * It names the commit and the review it belongs to. What Claude found and couldn't read comes from the review, not from more questions.
@@ -247,15 +265,16 @@ const endsAt = (text, most) => (text.length <= most ? text : `${text.slice(0, mo
 export function cardIn(answer, { unread, sha, review, number }) {
   const c = answer.card ?? {}, cut = (v, most) => endsAt(String(v).trim(), most);
   if (!["does", "risk", "why"].every((k) => typeof c[k] === "string" && c[k].trim())) return "";
-  const stopped = answer.verdict === "stop";
+  const { questions, fact } = openIn({ ...answer, card: c }, unread, (v, most = 140) => (typeof v === "string" ? cut(v.replace(/\s+/g, " "), most) : ""));
+  const stopped = answer.verdict === "stop", later = answer.verdict === "pass" ? ", for the author to correct now or later" : "";
   const card = {
     sha, review, summary: cut(c.does, 600),
-    evidence: [...(unread.length ? [cut(`Claude couldn't read ${unread.join(", ")}`, 300)] : []), ...answer.findings.slice(0, 5).map((f) => cut(`Claude found in ${f.file}: ${f.problem}`, 300))],
-    questions: (Array.isArray(c.questions) ? c.questions : []).filter((q) => typeof q === "string" && q.trim()).slice(0, 3).map((q) => cut(q, 300)),
-    risk: cut(c.risk, 400), ...(typeof c.glance === "string" && c.glance.trim() && { glance: cut(c.glance.replace(/\s+/g, " "), 90) }),
+    evidence: [...(unread.length ? [cut(`Claude couldn't read ${unread.join(", ")}`, 300)] : []), ...answer.findings.slice(0, 5).map((f) => cut(`Claude found in ${f.file}${later}: ${f.problem}`, 300))],
+    questions, ...(fact && { fact }),
+    risk: cut(telling(c.risk, "Claude saw none in the text."), 400), ...(typeof c.glance === "string" && c.glance.trim() && { glance: cut(c.glance.replace(/\s+/g, " "), 90) }),
     first: [stopped && "Go means that Claude is wrong here, so say why in a comment.", (stopped || unread.length) && `No train takes it, so a person merges it with npm run finish -- ${number}.`].filter(Boolean).join(" "),
     // It can't be for what it stopped or hasn't read in full.
-    recommendation: c.recommend === "Go" && (stopped || unread.length) ? "" : c.recommend, why: cut(c.why, 400), draft: typeof c.draft === "string" ? cut(c.draft, 800) : "",
+    recommendation: c.recommend === "Go" && (stopped || unread.length) ? "" : c.recommend, why: cut(telling(c.why, c.why), 400), draft: cut(draftIn(answer), 800),
   };
   // These letters as codes, so no word of a pull request can end the hidden part, call anyone or name another pull request.
   return `${CARD}${JSON.stringify(card).replace(/[<>&@#`]/g, (x) => `\\u00${x.charCodeAt(0).toString(16)}`)}\n-->`;
@@ -389,38 +408,6 @@ export async function askSecond(rules, text) {
   return answer;
 }
 
-/** Asks one Claude about some of the names, and gives back their ids. Only a finished answer counts. */
-async function askSome(who, rules, text) {
-  const { reply, said } = await question(who, NAMES_SCHEMA, rules, text, ".");
-  if (reply.stop_reason !== "end_turn") throw new Error(`Claude gave no usable answer: ${reply.stop_reason}`);
-  return JSON.parse(said).homes;
-}
-/** Asks about the names alone, a line for each: first about all of them, in parts, and then about those that seemed doubtful. */
-export async function askNames(rules, lines, ask = askSome) {
-  const written = (some) => theirs(some.map(({ line }) => line).join("\n")), parts = [];
-  for (const one of lines) {
-    if (!parts.length || parts.at(-1).room < one.line.length) parts.push({ room: NAMES_PART, lines: [] });
-    parts.at(-1).lines.push(one); parts.at(-1).room -= one.line.length + 3;
-  }
-  const picked = new Set((await Promise.all(parts.map((p) => ask(NAMES.all, rules, written(p.lines))))).flat()), doubtful = lines.filter(({ id }) => picked.has(id));
-  return doubtful.length ? ask(NAMES.doubtful, rules, written(doubtful)) : [];
-}
-/** What the new names of a place's homes and shops add to the review. Nothing unless the repository variable NAMES_READ is `on`. When they can't be read, that is a doubt too, so a person decides. */
-export async function namesRead(files, { all = true, now, main, ask = askNames, rules = () => namesRules(rulesPage()), on = process.env.NAMES_READ }) {
-  if (on !== "on" || !holdsNames(files)) return [];
-  const doubt = (problem) => [{ file: "facts.json and street.json", problem, change: "A person has to read the new names, as \"Keep private homes out\" in AGENTS.md says." }];
-  try {
-    if (!all) return doubt("GitHub doesn't list all files, so Claude didn't read the names.");
-    const { ids, lines, tooMany } = await newNames(files, { now, main });
-    if (tooMany) return doubt("There are too many new names for Claude to read.");
-    return ids.size ? homesFound(await ask(rules(), lines), ids) : [];
-  } catch (e) {
-    // Never the message of a JSON error, because it can quote the file, and so a name.
-    console.error(`The names couldn't be read: ${e instanceof SyntaxError ? "a file isn't valid JSON" : e.message}`);
-    return doubt("Claude couldn't read the new names.");
-  }
-}
-
 /** The files a pull request changes, compared with the newest main. GitHub's list of a pull request can be old: after a join with main it still had main's own changes in it, and Claude took them for the contributor's. The comparison names 300 files at most, so a larger pull request still gets that list. `all` says whether any are missing. */
 export async function filesOf(pull, api) {
   const { files } = await api(`compare/${encodeURIComponent(pull.base.ref)}...${pull.head.sha}`).catch(() => ({}));
@@ -458,7 +445,7 @@ const passed = (s, number) => s?.state === "success" && s.creator?.login === "gi
 /** The pull request as `textOf` writes it, from what `filesOf` listed. */
 async function textFor(pull, { files, all }, blob) {
   // As data only: the text is never run. A file that was deleted has nothing to read.
-  for (const f of files) if (f.patch === undefined && f.changes && f.status !== "removed" && !MADE.test(f.filename)) f.whole = await blob(f.sha).catch(() => undefined);
+  for (const f of files) if (leftOut(f) && f.status !== "removed" && !MADE.test(f.filename)) f.whole = await blob(f.sha).catch(() => undefined);
   const { text, unread } = textOf({ title: pull.title, body: pull.body, files });
   if (!all) unread.push("more files than GitHub lists");
   return { text, unread };
@@ -469,12 +456,13 @@ async function github() {
   const token = process.env.GH_TOKEN || (await must("gh", ["auth", "token"])).trim(), read = (path, ...more) => readGitHub(path, { token, pages: more.includes("--paginate") });
   const reviewing = () => readGitHub("contents/docs/reviewing.md?ref=refs/heads/main", { raw: true, token });
   let said;
-  const readMain = (path) => readGitHub(`contents/${path}?ref=refs/heads/main`, { raw: true, token });
-  return { api, read, readMain, reviewing, blob: (sha) => readGitHub(`git/blobs/${sha}`, { raw: true, token }), said: () => (said ??= peopleSaid({ asks, reviewing })) };
+  return { api, read, reviewing, blob: (sha) => readGitHub(`git/blobs/${sha}`, { raw: true, token }), said: () => (said ??= peopleSaid({ asks, reviewing })) };
 }
 const statusOn = (api, sha, context, url) => (state, description) => api(`statuses/${sha}`, "-X", "POST", "-f", `state=${state}`, "-f", `context=${context}`, "-f", `description=${description.slice(0, 140)}`, "-f", `target_url=${url}`);
 const statusesOf = async (api, sha, context) => (await api(`commits/${sha}/statuses?per_page=100`)).filter((s) => s.context === context);
-const findingsOf = (answer) => answer.findings.slice(0, 5).map((f) => `- **${plain(f.file)}:** ${plain(f.problem)} ${plain(f.change)}`).join("\n");
+/** Map ids as links to OpenStreetMap, so a reader sees at once what stands there. Only an id counts, never an address that the text gives. */
+export const withMapLinks = (text) => text.replace(/(?<![\w/`])([wrn])(\d{5,12})\b/g, (id, kind, n) => `[${id}](https://www.openstreetmap.org/${{ w: "way", r: "relation", n: "node" }[kind]}/${n})`);
+const findingsOf = (answer) => answer.findings.slice(0, 5).map((f) => `- **${plain(f.file)}:** ${withMapLinks(plain(f.problem))} ${plain(f.change)}`).join("\n");
 /** Changes the job's own comment that starts with `mark`, or writes it. */
 async function comment(api, number, mark, body) {
   const old = (await api(`issues/${number}/comments?per_page=100`, "--paginate", "--slurp")).flat().find((c) => c.user?.login === "github-actions[bot]" && c.body?.startsWith(mark));
@@ -533,7 +521,7 @@ export async function secondRead(number, { api, read, blob, reviewing, said, ask
 async function main(number, look, dry = false, tools, again = true) {
   if (!/^[1-9]\d{0,6}$/.test(number ?? "")) throw new Error(`${dry ? "A card is printed for one pull request only. " : ""}Say which pull request, such as 663`);
   tools ??= await github();
-  const { api, read, readMain, blob, said } = tools;
+  const { api, read, blob, said } = tools;
   const pull = await read(`pulls/${number}`), sha = pull.head.sha;
   if (pull.state !== "open" || pull.draft) return console.log(`#${number} is ${pull.draft ? "a draft" : pull.state}, so there is nothing to review`);
   const id = randomUUID(), status = statusOn(api, sha, CONTEXT, reviewUrl(number, id));
@@ -545,11 +533,11 @@ async function main(number, look, dry = false, tools, again = true) {
   const listed = await filesOf(pull, read), { files } = listed, { text, unread } = await textFor(pull, listed, blob);
   const kind = kindOf(pathsOf(files)), card = dry || process.env.DECISION_CARDS === "on", rules = rulesFor(kind, rulesPage(), card, await said());
   if (look) return console.log(JSON.stringify({ number: pull.number, kind, model: MODELS[kind].model, files: files.length, characters: rules.length + text.length, parts: inParts(text).length, unread }));
-  const onMain = (path) => readMain(path).catch((e) => { if (/ answered 404 /.test(e.message)) return null; throw e; });
-  let answer;
+  let answer, seen;
   try {
-    const [reviewed, homes] = await Promise.all([Promise.all(inParts(text).map((part) => askClaude(kind, rules, part, card))).then(together), namesRead(files, { all: listed.all, now: (f) => blob(f.sha), main: onMain })]);
-    answer = withHomes(reviewed, homes);
+    const [reviewed, map] = await Promise.all([Promise.all(inParts(text).map((part) => askClaude(kind, rules, part, card))).then(together), mapRead(number, sha, files, listed.all)]);
+    seen = map;
+    answer = withMap(reviewed, map);
   } catch (e) {
     if (!dry) await say("error", "Claude couldn't review it, so a person decides");
     throw e;
@@ -577,7 +565,7 @@ async function main(number, look, dry = false, tools, again = true) {
   if (!await last(mine)) return console.log("Another review of this version started later, so this answer doesn't count");
   const { state, says } = resultOf(answer, unread);
   // The headline is hidden, for the certificate, which checks it again with what the merged pull request shows. Claude's card stays last.
-  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findingsOf(answer), order.line, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
+  const body = [MARK, headline && headlineMark(headline), `**${says}.** ${plain(answer.summary)}`, findingsOf(answer), seen.notes.length && `**For the reviewer:**\n${seen.notes.map((n) => `- ${plain(n)}`).join("\n")}`, order.line, "_Written by an AI, which can be wrong. If it is, say so here, and a person decides._", hidden].filter(Boolean).join("\n\n");
   // Also when all is well, so everybody sees that Claude was here (William, December 27, 2026). A newer version changes the same comment, which sends no new email.
   await comment(api, number, MARK, body);
   if (!await say(state, says)) return console.log("Another review of this version started later, so this answer doesn't count");

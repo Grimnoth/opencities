@@ -1,0 +1,36 @@
+{
+  "id": "w931819083",
+  "name": "The Camille",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/931819083",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b"
+  ],
+  "notes": "A crane stood over it when the laser scan was made. This is the height of the roof beside the crane's arm. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.659945,
+          -63.597262
+        ],
+        [
+          44.659763,
+          -63.597006
+        ],
+        [
+          44.659946,
+          -63.596751
+        ],
+        [
+          44.660128,
+          -63.597007
+        ]
+      ],
+      "top": 24.3,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    }
+  ]
+}
