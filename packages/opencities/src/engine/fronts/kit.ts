@@ -21,6 +21,7 @@ export type Kit = {
   box(u0: number, u1: number, h0: number, h1: number, v0: number, v1: number, color: Color): void;
   strip(u0: number, h0: number, u1: number, h1: number, wide: number, v: number, color: Color): void;
   triangle(p: Spot, q: Spot, r: Spot, color: Color): void;
+  rubble(u0: number, u1: number, h0: number, h1: number, v0: number, v1: number): void;
   glass(u0: number, u1: number, h0: number, h1: number, v: number): void;
   window(u: number, w: number, h0: number, h1: number, v: number, frame: Color, bar?: "across" | "upright" | "both"): void;
   arch(u: number, w: number, h: number, v: number, color: Color): void;
@@ -84,6 +85,17 @@ export function kit(mesh: Mesh, { a, dx, dy, foot }: Wall, seed: number, spaces:
       quad([u0 - x, h0 - y, v], [u1 - x, h1 - y, v], [u1 + x, h1 + y, v], [u0 + x, h0 + y, v], color);
     },
     triangle(p: Spot, q: Spot, r: Spot, color: Color) { if (spaces.length && taken(p, q, r)) return; const n = [dy, 0, dx]; put(p, n, color); put(q, n, color); put(r, n, color); },
+    /** The front and the sides of a dry stone wall. The shader draws its stones, see `partWriter` in parts.ts. */
+    rubble(u0: number, u1: number, h0: number, h1: number, v0: number, v1: number) {
+      const kind = [seed, 0, FACADE.plain, -990], c = [1, 1, 1];
+      for (const [p, q, n] of [[[u0, v1], [u1, v1], [dy, 0, dx]], [[u0, v0], [u0, v1], [-dx, 0, dy]], [[u1, v1], [u1, v0], [dx, 0, -dy]]] as const) {
+        const far = Math.hypot(q[0] - p[0], q[1] - p[1]) / 3, at = (s: readonly number[], h: number, x: number) => put([s[0], h, s[1]], n, c, x, h + 4, kind), first = at(p, h0, 0);
+        at(q, h0, far);
+        const third = at(q, h1, far);
+        mesh.again(first); mesh.again(third);
+        at(p, h1, 0);
+      }
+    },
     /** A window pane, which mirrors the sky and has its own light after dark. */
     glass(u0: number, u1: number, h0: number, h1: number, v: number) {
       if (spaces.length && taken([u0, h0, v], [u1, h1, v])) {
@@ -122,4 +134,4 @@ export function kit(mesh: Mesh, { a, dx, dy, foot }: Wall, seed: number, spaces:
 }
 
 
-export type House = { k: Kit; /** How long the wall is, and how high its gutter. */ len: number; eaves: number; /** The wall's color, and a number from 0 to 1 for each choice that this house makes. */ wall: Color; /** The color of its roof, for porches that match. */ roof: Color; roll: (salt: number) => number; /** Whether this is the side with the door, and the free space in front of it in meters. */ front: boolean; gap: number; shop: boolean; /** Whether it is near enough to see boards and shingles. */ fine: boolean; walk: number; /** Whether it stands in line with that side, as part of the same front. */ street: boolean; /** The length of that side, on the widest other wall in line with it, and 0 on every other wall. */ beside: number; /** The line of the roof above this wall, from left to right, where it rises above the gutter. */ gable?: [u: number, top: number][]; /** Whether it is too far away to see frames, whether its roof is a vault, and a number of its own for each wall of a house with many. */ far?: boolean; round?: boolean; nth?: number };
+export type House = { k: Kit; /** How long the wall is, and how high its gutter. */ len: number; eaves: number; /** The wall's color, and a number from 0 to 1 for each choice that this house makes. */ wall: Color; /** The color of its roof, for porches that match. */ roof: Color; roll: (salt: number) => number; /** Whether this is the side with the door, and the free space in front of it in meters. */ front: boolean; gap: number; shop: boolean; /** Whether it is near enough to see boards and shingles. */ fine: boolean; walk: number; /** Whether it stands in line with that side, as part of the same front. */ street: boolean; /** The length of that side, on the widest other wall in line with it, and 0 on every other wall. */ beside: number; /** The line of the roof above this wall, from left to right, where it rises above the gutter. */ gable?: [u: number, top: number][]; /** Whether its roof is a vault, a number of its own for each wall of a house with many, and how high a part begins that stands on posts. `lift` is the usual ground over the lowest corner. */ round?: boolean; nth?: number; base?: number; lift?: number };

@@ -2,7 +2,7 @@ import * as THREE from "three";
 import type { SceneData } from "./build.ts";
 import { CONTRIBUTED, flatten } from "./data.ts";
 import { pairs, rollOf } from "./facades.ts";
-import { cubesOf } from "./cubes.ts";
+import { cubesOf, pergolas } from "./cubes.ts";
 import { ROOF, type Part, setBack } from "./parts.ts";
 
 /** A rule in a place's houses.json. The first one that fits a building wins. `area` is a ring of [latitude, longitude], `height` in meters, `size` the footprint in square meters, and `share` how many of the buildings that fit get the style. `skip` leaves them as they are. `streets` are the names of the streets that the houses stand on, as road-facts.json has them. `buildings` are the map ids of single houses that a source describes, so they get the style even where Wikidata knows them. `facing` says for some of those which way the front looks, as a compass bearing. `walls` and `roofs` are local colors in place of the style's own. */
@@ -21,8 +21,8 @@ type HouseStyle = {
   also?: string[];
   /** For `cubes`, how many of the narrow rooms have a barrel vault, from 0 to 1. */
   vaults?: number;
-  /** How far away its front still shows, in meters. For plain walls, whose windows are only on the front. */
-  reach?: number;
+  /** For `cubes`, how many of the larger terraces have a pergola, and its usual colors. */
+  shade?: { share: number; colors: string[] };
   /** How steep the roof is, as rise over run, and the most it rises in meters. */
   pitch: number; most: number;
   /** The recorded height goes to the ridge, so the roof is part of it. The walls stay at least this high, in meters. */
@@ -64,7 +64,7 @@ export const HOUSES: { [name: string]: HouseStyle } = {
   "stepped-gable": { walls: ["#9a6a52", "#a87a5e", "#8d5f4b", "#b08a68", "#e9e6dd", "#a8604e"], roofs: ["#a05a43", "#8f523f", "#b0664c", "#7d4a3b"], roof: "street", pitch: 1.2, most: 7, within: 3.4 },
   machiya: { walls: ["#d9cfb9", "#c9b48f", "#e4dfd2", "#b89a72", "#cdbfa4", "#a68a66"], roofs: ["#55595d", "#5f6367", "#4c5054"], roof: "along", pitch: 0.45, most: 2.6, within: 4.9 },
   "spanish-revival": { walls: ["#f3ead8", "#efe0c4", "#f6f1e6", "#ead2b0", "#f0d9c4", "#e8dcc6", "#f4e6cf"], roofs: ["#a8573d", "#b5654a", "#98503a", "#b0735a"], roof: "along", pitch: 0.36, most: 1.9, within: 3 },
-  cycladic: { walls: [...Array(40).fill("#fdfcf8"), "#f4e9d2", "#efdfc0", "#ead5b4", "#f1e6d6", "#e3bfa8", "#dfb868", "#c48f76", "#d3dbe2"], roofs: ["#f6f4ee", "#fbfaf6", "#efece4", "#d9d4c9"], roof: "cubes", vaults: 0.42, also: ["hotel", "hostel", "guest_house", "restaurant", "bar", "cafe", "bank", "pharmacy", "apartment", "apartments", "residential", "car_rental", "left_luggage", "reception_desk", ...CHAPELS], pitch: 0, most: 0, around: true, reach: 700 },
+  cycladic: { walls: [...Array(40).fill("#fdfcf8"), ...Array(5).fill("#f1ece0"), ...Array(3).fill("#e4dccb"), "#cbbfa9", "#b7a98f", "#f4e9d2", "#efdfc0", "#ead5b4", "#e3bfa8", "#dfb868", "#a5483a", "#c48f76", "#d3dbe2"], roofs: ["#f6f4ee", "#fbfaf6", "#efece4", "#d9d4c9"], roof: "cubes", vaults: 0.42, also: ["hotel", "hostel", "guest_house", "restaurant", "bar", "cafe", "bank", "pharmacy", "apartment", "apartments", "residential", "car_rental", "left_luggage", "reception_desk", ...CHAPELS], pitch: 0, most: 0, around: true, shade: { share: 0.3, colors: ["#efe7d6", "#e6dac0", "#f4f0e6", "#cdb891", "#bfa57c"] } },
   whitewashed: { walls: ["#f6f4ee", "#f3efe5", "#faf8f3", "#f1e9da", "#f7f2e8"], roofs: ["#a9765a", "#b58466", "#9a6a52", "#bb8f70"], roof: "along", pitch: 0.35, most: 1.8, within: 3 },
 };
 
@@ -220,6 +220,11 @@ export function styleHouses(data: SceneData, center: [number, number], { rules }
         });
         if (free) own.push([group, nth, door, free, gap, seen.shop, Math.round(up * 10)]);
         split.push([Math.round(c.top * 20) / 10, 0, c.roof, Math.round(c.rise * 20) / 10, c.turn, 3, wall, c.roof === ROOF.vault || wall !== style.walls[0] ? wall : tile, group, id, ...c.ring.flatMap((p) => [Math.round(p.x * 20) / 10, Math.round(p.y * 20) / 10])] as Part);
+      });
+      if (style.shade) pergolas(cubes, number, style.shade.share).forEach(({ ring: over, deck, base, top }, i) => {
+        // Its posts are drawn up close.
+        own.push([group, cubes.length + i, 0, 15, 0, 0, Math.round(deck * 10)]);
+        split.push([Math.round(top * 20) / 10, Math.round(base * 20) / 10, 0, 0, 0, 3, pick(style.shade!.colors, 33), pick(style.shade!.colors, 33), group, id, ...over.flatMap((p) => [Math.round(p.x * 20) / 10, Math.round(p.y * 20) / 10])] as Part);
       });
       marks.set(group, [name, own]);
       return true;
