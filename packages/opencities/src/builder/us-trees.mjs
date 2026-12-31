@@ -18,6 +18,13 @@ const add = (counts, name, n = 1) => counts.set(name, (counts.get(name) ?? 0) + 
 const sorted = (counts) => [...counts].sort(([a, n], [b, m]) => m - n || (a < b ? -1 : a > b ? 1 : 0));
 const mixOf = (counts) => ({ entries: sorted(counts), total: [...counts.values()].reduce((s, n) => s + n, 0) });
 
+/** The range that holds the bulk of the values: 0.1 to 99.9 percent, widened by a tenth of its span and at least 0.01 degrees. */
+function bulkOf(values) {
+  values.sort();
+  const n = values.length - 1, a = values[Math.floor(0.001 * n)], b = values[Math.ceil(0.999 * n)], pad = Math.max(0.1 * (b - a), 0.01);
+  return [a - pad, b + pad];
+}
+
 function fields(line) {
   const matches = [...`,${line}`.matchAll(csv)];
   if (!matches.length || matches.at(-1).index + matches.at(-1)[0].length !== line.length + 1) return [];
@@ -32,18 +39,26 @@ function taxon(value) {
   return m[3] && !/^(?:sp|spp|species|unknown)$/.test(m[3]) ? `${genus} ${m[2] ? "x " : ""}${m[3]}` : genus;
 }
 
-/** Reads only city, taxon and coordinates. Counts every valid coordinate in the precision estimate, even without a taxon. */
+/** Reads only city, taxon and coordinates. Counts every coordinate near the bulk in the precision estimate, even without a taxon. */
 export function readUsTrees(file) {
   const lines = gunzipSync(readFileSync(file)).toString("utf8").split(/\r?\n/);
   if (fields(lines[0].replace(/^\uFEFF/, "")).join(",") !== "city,species,latitude,longitude") throw new Error(`${file}: expected city,species,latitude,longitude`);
-  const points = new Map(), species = new Map(), shapes = new Map(), towns = new Map();
-  let total = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
+  const rows = [];
   for (let i = 1; i < lines.length; i++) {
     if (!lines[i].trim()) continue;
     const row = fields(lines[i]);
     if (row.length !== 4) throw new Error(`${file}:${i + 1}: expected four inventory fields`);
     const [city, value, latitude, longitude] = row, lat = Number(latitude), lon = Number(longitude);
     if (!latitude.trim() || !longitude.trim() || !Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) continue;
+    rows.push([city, value, lat, lon]);
+  }
+  if (!rows.length) throw new Error(`${file}: no rows with coordinates`);
+  const [lats, lons] = [2, 3].map((k) => bulkOf(Float64Array.from(rows, (r) => r[k])));
+  const points = new Map(), species = new Map(), shapes = new Map(), towns = new Map();
+  let total = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
+  for (const [city, value, lat, lon] of rows) {
+    // A few mistyped coordinates would stretch the region across a state, so rows far from the bulk are left out.
+    if (lat < lats[0] || lat > lats[1] || lon < lons[0] || lon > lons[1]) continue;
     const town = city.trim();
     if (town && !/^(?:na|n\/a|none|null|unincorporated)$/i.test(town)) add(towns, town);
     const k = key(lat, lon), plant = taxon(value);
@@ -59,7 +74,6 @@ export function readUsTrees(file) {
     add(point.plants, plant);
     if (!shapes.has(plant)) shapes.set(plant, speciesShape(plant));
   }
-  if (!total) throw new Error(`${file}: no rows with coordinates`);
   return { name: sorted(towns)[0]?.[0], total, named, shared, duplicateShare: shared / total, points, species, shapes, box: [south, west, north, east] };
 }
 

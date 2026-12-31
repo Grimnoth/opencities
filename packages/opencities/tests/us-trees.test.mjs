@@ -128,3 +128,17 @@ test("the reporting command prints counts and leaves existing city inventories a
   assert.deepEqual(JSON.parse(result.stdout).regions.map(({ id }) => id), ["us-denver", "us-honolulu"]);
   for (const city of ["denver", "honolulu"]) assert.deepEqual(readFileSync(join(cwd, "places", "us", city, "trees.bin")), bytes);
 });
+
+test("one row with wrong coordinates neither stretches the region nor enters the counts", (t) => {
+  const good = Array.from({ length: 2000 }, (_, i) => `Oakland,Tilia cordata,${37.75 + (i % 40) * 0.002},${-122.25 + Math.floor(i / 40) * 0.002}`);
+  const trees = inventory(t, [...good, "Oakland,Picea pungens,3.8,-12.2"]);
+  const { region } = usTreeRegion("oakland", trees);
+  assert.equal(trees.total, 2000);
+  assert.deepEqual(trees.box, [37.75, -122.25, 37.75 + 39 * 0.002, -122.25 + 49 * 0.002]);
+  assert.deepEqual(region.woods[0].mix, { "Tilia cordata": 1 });
+  assert.ok(region.area.every(([lat, lon]) => lat > 37.7 && lat < 37.9 && lon > -122.3 && lon < -122.1));
+});
+
+test("the newer inventory taxa resolve to their own entries", () => {
+  for (const [name, id] of [["Amelanchier arborea", "amelanchier-arborea"], ["Chionanthus retusus", "chionanthus-retusus"], ["Conocarpus erectus", "conocarpus-erectus"], ["Filicium decipiens", "filicium-decipiens"], ["Cordia sebestena", "cordia-sebestena"], ["Plumeria", "plumeria"], ["Plumeria rubra", "plumeria"], ["Cassine orientalis", "elaeodendron-orientale"], ["Cordia subcordata", "cordia-subcordata"], ["Aleurites moluccanus", "aleurites-moluccanus"]]) assert.equal(plantOf(name)?.id, id, name);
+});
