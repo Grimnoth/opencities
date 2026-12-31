@@ -123,14 +123,9 @@ const PLAINER = [[1], [0.8, 0.75, 20], [0.6, 1, 30], [0.6, 1, 30, 2], [0.4, 1.5,
 const FULL = 0.97;
 
 /** How much of its limits a place with this scene takes, for memory or for what opening it downloads, whichever is more. */
-async function loadOf(folder, scene) {
-  const { MOST, sizeOfPlace } = await import("../weight.mjs"), { comesLater, DOWNLOAD, downloadOf } = await import("../check.mjs"), { addSites } = await import("./sites.mjs"), { groundOf } = await import("../engine/hills.ts");
-  const files = readdirSync(folder, { withFileTypes: true }).filter((f) => f.isFile() && !/^(SOURCES|LESSONS)\.md$|^scene\.json$/.test(f.name) && !comesLater(f.name));
-  let bytes = files.reduce((sum, { name }) => sum + downloadOf(name, readFileSync(join(folder, name))), downloadOf("scene.json", JSON.stringify(scene)));
-  // The shapes of building sites load with the city too, and `npm run check` counts them.
-  const drawn = { ...scene, models: [...(scene.models ?? [])] }, sites = addSites(folder, JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), drawn, groundOf);
-  if (sites) bytes += downloadOf("sites.json", JSON.stringify(drawn.models.slice(-sites)));
-  return Math.max(bytes / DOWNLOAD, (await sizeOfPlace(folder, scene)) * 1e6 / MOST);
+export async function loadOf(folder, scene) {
+  const { MOST, sizeOfPlace } = await import("../weight.mjs"), { DOWNLOAD, downloadOfPlace } = await import("../check.mjs");
+  return Math.max(downloadOfPlace(folder, scene) / DOWNLOAD, (await sizeOfPlace(folder, scene)) * 1e6 / MOST);
 }
 
 /** The trees of a place, six bytes each, without those inside one of these rings. */
