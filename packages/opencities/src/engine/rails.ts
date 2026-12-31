@@ -2,7 +2,8 @@ import * as THREE from "three";
 import type { SceneData } from "./build.ts";
 import { letGo } from "./corners.ts";
 import { APART, BASIN, cuttings, darkness, dim, type Edge, openGround, sunken } from "./cuttings.ts";
-import type { Ground } from "./hills.ts";
+import type { Deck, Ground } from "./hills.ts";
+import { overheadOf } from "./overhead.ts";
 import { type Look, type System, trackLook } from "./rail-kinds.mjs";
 import { railFragment, railVertex, trainFragment, trainVertex, wireFragment, wireVertex } from "./rail-shaders.ts";
 import { footingOf, platformOf } from "./footing.ts";
@@ -190,8 +191,25 @@ export function carTop({ long, nose = 0, look }: Coach, ahead: number, side: num
   return up(SHELL[3][1]);
 }
 
+/** How high the wire hangs over the rails, and how high its posts are, with the thickness of a road above them. */
+const WIRE = 5.7, POST = 7.4 + 2.6;
+
+/** The posts of the wires that have room to stand. None goes up through a road over the tracks, however the place was made. */
+export function standing(masts: number[], overhead: ReturnType<typeof overheadOf>) {
+  const list: number[] = [], at = [0, 0, 0], last = [0, 0, 0];
+  for (let i = 0; i + 3 < masts.length; i += 4) {
+    for (let j = 0; j < 3; j++) at[j] += masts[i + j];
+    // Halfway along the arm, which reaches from the post back over the track.
+    const turn = (masts[i + 3] * Math.PI) / 180, x = at[0] / 10 + 2 * Math.sin(turn), z = -at[1] / 10 + 2 * Math.cos(turn);
+    if (overhead(x, at[2] / 10, z, 2) < POST) continue;
+    list.push(at[0] - last[0], at[1] - last[1], at[2] - last[2], masts[i + 3]);
+    last.splice(0, 3, ...at);
+  }
+  return list;
+}
+
 /** Builds the tracks, platforms and trains of a place. `rest` lets the page answer between the steps. */
-export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: () => Promise<void>, country = "", land: { color: string; paint?: Record<string, THREE.IUniform>; flat?: boolean } = { color: "#b8ad9c" }, map?: { id?: string; center: [number, number]; roads: SceneData["roads"] }) {
+export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: () => Promise<void>, country = "", land: { color: string; paint?: Record<string, THREE.IUniform>; flat?: boolean } = { color: "#b8ad9c" }, map?: { id?: string; center: [number, number]; roads: SceneData["roads"]; decks?: SceneData["decks"] }) {
   const group = new THREE.Group(), squares = new Map<string, { bed: Corners; over: Corners; walls: Corners }>(), disposable: { dispose(): void }[] = [];
   const chicago = map?.id === "us/chicago" ? await (await import("./chicago-trains.ts")).chicagoRailway(data, ground, map.center, map.roads, rest) : null;
   let lights: ReturnType<typeof import("./crossing-lights.ts").crossingLights> | undefined;
@@ -207,7 +225,16 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     round.forEach(([i, j], k) => { const [m, n] = round[(k + 1) % 4], out: [number, number, number] = [(dx * (i + m) - dz * (j + n)) / 2, 0, (dz * (i + m) + dx * (j + n)) / 2]; c.quad(at(i, j, low), at(m, n, low), at(m, n, high), at(i, j, high), out, [0, 0, 0, 0], [0, 0, 0, 0], kind); });
     c.quad(at(-1, -1, high), at(1, -1, high), at(1, 1, high), at(-1, 1, high), [0, 1, 0], [0, 0, 0, 0], [0, 0, 0, 0], kind);
   };
-  const wires: number[] = [];
+  const wires: number[] = [], overhead = overheadOf(map?.decks as Deck[] | undefined);
+  /** The wire over a piece of track, as high over its ends as `first` and `last` say. Under a road too low for it, it is left out, so it never lies on the road. */
+  const hang = (a: Point, b: Point, first: number, last: number) => {
+    const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.z - a.z) / 6)), at = (t: number): Point => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t });
+    const high = (t: number) => first + (last - first) * t;
+    let from = 0;
+    const end = (to: number) => { if (to > from) { const [p, q] = [at(from / n), at(to / n)]; wires.push(p.x, p.y + high(from / n), p.z, q.x, q.y + high(to / n), q.z); } };
+    for (let i = 0; i < n; i++) { const p = at((i + 0.5) / n); if (overhead(p.x, p.y, p.z, 3) < high((i + 0.5) / n) + 0.3) { end(i); from = i + 1; } }
+    end(n);
+  };
   /** Rails in a street follow the ground, as the street does. */
   const pave = (line: Point[], look: number) => {
     const path: Point[] = [];
@@ -393,7 +420,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
     }
     // Wires come down to pass under a roof.
     const [low, high] = [line[0], line[line.length - 1]].map((p) => (met.get(spotOf(p))?.roofed ?? 0) > 0);
-    const hung = (at: number) => (roofed ? 4.4 : 5.7 - 1.3 * Math.max(0, 1 - Math.min(low ? at : Infinity, high ? whole - at : Infinity) / 40));
+    const hung = (at: number) => (roofed ? 4.4 : WIRE - 1.3 * Math.max(0, 1 - Math.min(low ? at : Infinity, high ? whole - at : Infinity) / 40));
     const sides = line.map((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(b.x - a.x, b.z - a.z) || 1; return [-(b.z - a.z) / l, (b.x - a.x) / l]; });
     const beside = (i: number, off: number, down: number): Point => ({ x: line[i].x + sides[i][0] * off, y: line[i].y - down, z: line[i].z + sides[i][1] * off });
     /** Where the bed ends beside the track. */
@@ -461,7 +488,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
         bed.quad(beside(i, -2.3, 1.5), beside(i, 2.3, 1.5), beside(i + 1, 2.3, 1.5), beside(i + 1, -2.3, 1.5), [0, -1, 0], [0, 0, 0, 0], v, STEEL);
         if (posted) for (; post < gone + long; post += 18) { const t = (post - gone) / long, p = { x: line[i].x + (line[i + 1].x - line[i].x) * t, y: line[i].y + (line[i + 1].y - line[i].y) * t, z: line[i].z + (line[i + 1].z - line[i].z) * t }, low = ground(p.x, p.z); if (p.y - low > 6.5 || (p.y - low > 3 && line.length > 2)) box(bed, p, sides[i][1], -sides[i][0], 0.8, 2, low - 1, p.y - 1.5, STONE); }
       }
-      if (![1, 3, 5, 6, 9].includes(track[0])) wires.push(line[i].x, line[i].y + hung(gone), line[i].z, line[i + 1].x, line[i + 1].y + hung(gone + long), line[i + 1].z);
+      if (![1, 3, 5, 6, 9].includes(track[0])) hang(line[i], line[i + 1], hung(gone), hung(gone + long));
       gone += long;
     }
   }
@@ -548,7 +575,7 @@ export async function buildRails(data: Rails, ground: Ground, skin: Skin, rest: 
   // Along +x. The post stands to the right of the track, and its arm reaches back over it.
   box(mastShape, { ...origin, z: 3 }, 1, 0, 0.13, 0.13, -1.5, 7.4, STEEL);
   for (const [y, z, w] of [[6.9, 1.4, 1.6], [6.0, 1.7, 1.3]]) box(mastShape, { ...origin, z }, 1, 0, 0.05, w, y, y + 0.1, STEEL);
-  const list = data.masts ?? [], posts = new THREE.InstancedMesh(mastShape.done(), new THREE.ShaderMaterial({ defines: { ...skin.defines, MANY: 1 }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide }), list.length / 4);
+  const list = standing(data.masts ?? [], overhead), posts = new THREE.InstancedMesh(mastShape.done(), new THREE.ShaderMaterial({ defines: { ...skin.defines, MANY: 1 }, vertexShader: railVertex, fragmentShader: railFragment, uniforms, side: THREE.DoubleSide }), list.length / 4);
   const seat = new THREE.Object3D();
   for (let i = 0, x = 0, y = 0, z = 0; i < list.length; i += 4) { seat.position.set((x += list[i]) / 10, (z += list[i + 2]) / 10, -(y += list[i + 1]) / 10); seat.rotation.set(0, (list[i + 3] * Math.PI) / 180, 0); seat.updateMatrix(); posts.setMatrixAt(i / 4, seat.matrix); }
   posts.frustumCulled = false; posts.renderOrder = 11;
