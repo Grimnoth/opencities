@@ -127,6 +127,6 @@
       "url": "https://github.com/sqcgl",
       "used": "Original geometry and materials for the Empire State Building and four buildings near Prince and Mercer Streets"
     },
-    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/new-york-broadway.mjs","used":"Paving, stone blocks, planters and tables of Broadway's plazas"}
+    {"name":"OpenCities contributors","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/new-york-broadway.mjs","used":"Paving, stone blocks, planters and tables of Broadway's plazas"}
   ]
 }
