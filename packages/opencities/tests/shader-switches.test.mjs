@@ -13,6 +13,6 @@ const unset = (text) => {
 
 test("every switch that a shader asks for is set somewhere", () => {
   assert.deepEqual(unset(code), []);
-  // A pit's floor lies under the sea, so the sea has to know that there are pits.
-  assert.deepEqual(unset(code.replaceAll("{ SUNKEN: 1 }", "{}")), ["SUNKEN"]);
+  // A switch that nobody sets any more is found.
+  assert.deepEqual(unset(code.replaceAll("{ SAND: 1 }", "{}")), ["SAND"]);
 });
