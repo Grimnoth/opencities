@@ -202,6 +202,9 @@ const gaudi = (): Part[] => {
       [bar(x, y + 0.68, z, x, y + 0.8, z, 0.016), GOLD],
     );
   }
+  return parts;
+};
+
 /** Pere Falqués' bench-lamp for Passeig de Gràcia (1906), low-poly, from photos of the real
  * lamps: a curved bench clad in white trencadís whose seat faces away from the central roadway
  * (-z, toward the lateral road and the buildings), with dark wrought iron rising from its back —
@@ -319,7 +322,6 @@ export const lampGeometry = (kind: string) => join((LAMP_LOOKS[kind] ?? LAMP_LOO
 /** What people bump into: a bench-lamp is three low posts along its bench and one at its column. */
 export function lampBody(kind: string, x: number, z: number, turn: number): Post[] {
   if (kind === "gaudi-placa-reial") return [{ x, z, r: 0.42, tall: 4.05 }];
-  if (kind !== "falques-lluis-companys") return [{ x, z, r: 0.18, tall: 8 }];
   const at = (lx: number, lz: number) => ({ x: x + Math.cos(turn) * lx + Math.sin(turn) * lz, z: z - Math.sin(turn) * lx + Math.cos(turn) * lz });
   if (kind === "falques-lluis-companys")
     // The pedestal corners and the column: seats on every face are solid, arms overhead are not.
