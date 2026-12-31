@@ -340,15 +340,15 @@ export async function explorer({ mappedSidewalks, cobbles, fineGround, furniture
   city.scene.add(stage);
   const cars = city.readyClose();
   addTraveler(stage, avatar.group, avatar.jets, bubble.sprite, label.sprite);
-  const marks = marksOf(id, left), raised = city.country ? undefined : deckPaint(city.scene, decks, city.skin, marks, { single: oneWayDecks && new Set(oneWayDecks), paths: deckPaths, ownLines });
-  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete)), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, LAMPED[id] ? roadsOf(roads) : undefined,
+  const marks = marksOf(id, left), raised = city.country ? undefined : deckPaint(stage, decks, city.skin, marks, { single: oneWayDecks && new Set(oneWayDecks), paths: deckPaths, ownLines });
+  const streets = streetsOf(stage, roads, green, city.ground, city.skin, city.country, pits, arms, city.closeUp.small, junctions, marks, new Set(oneWay ? oneWay.map((i) => roads[i]) : roads.filter(([w]) => w >= FOUR_LANES)), walks, Boolean(city.look.concrete), city.look.street), surface = { ...city.skin.uniforms, ...city.light }, posts = postsOf(stage, net, walls, surface, city.spots, city.dim, left, things.stand, city.country, junctions, LAMPED[id] ? roadsOf(roads) : undefined, city.look.street?.twinLamps,
     // Placed monument lamps, at their mapped spots. `facing` is degrees clockwise from north;
     // a lamp's shield faces +z, and scene z runs south, so the turn is pi minus the bearing.
     placedOf(id).map((lamp) => { const [x, z] = spot(lamp.at); return { kind: lamp.kind, x, z, turn: Math.PI - (lamp.facing * Math.PI) / 180 }; }));
   // A place known for its lamps gets them once the street names arrive; until then, and if they
   // never do, its lamps are generic. Only such a place asks for the names for this.
   if (LAMPED[id]) void roadFacts().then((facts) => { if (facts && !closed()) posts.lampKinds((i) => lampKindOf(id, facts.road(i)?.name)); }).catch(() => {});
-  const glints = glintsOf(city.scene, city.light, city.skin.uniforms.uSnow, city.scale, city.closeUp.small), signsLit = () => streets.signs(city.nightLights(), () => shops?.lights() ?? [], spot);
+  const glints = glintsOf(stage, city.light, city.skin.uniforms.uSnow, city.scale, city.closeUp.small), signsLit = () => streets.signs(city.nightLights(), () => shops?.lights() ?? [], spot);
   /** The person's own car, as its headlights see it. */
   const own: Headlights = { x: 0, y: 0, z: 0, sin: 0, cos: 1, pitch: 0, long: 2.25 };
   const fronts = frontages(stage, walls, city.district, city.light.uNight, things, net, streets, city.look, (id) => takesShops(id, useOf(id), landmarks));

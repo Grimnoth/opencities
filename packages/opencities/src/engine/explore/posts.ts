@@ -205,6 +205,7 @@ const gaudi = (): Part[] => {
   return parts;
 };
 
+
 /** What each kind of street lamp looks like. It stands on 0, 0 and faces +z, toward its street.
  * `wide` runs along the street, `deep` across it. A kind that isn't here looks generic. */
 export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: number; make: () => Part[] }> = {
@@ -213,8 +214,8 @@ export const LAMP_LOOKS: Record<string, { wide: number; deep: number; tall: numb
     const pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
     return [[pole(8.1, 0.09), "#3d4346"], [new THREE.CylinderGeometry(0.17, 0.2, 1.2, 8).translate(0, 0.1, 0), "#33383b"], [boxAt(0.08, 0.08, 1.5, 0, 8.08, 0.7), "#3d4346"], [boxAt(0.28, 0.12, 0.7, 0, 8.06, 1.5), "#4b5256"], [boxAt(0.2, 0.03, 0.55, 0, 7.98, 1.5), GLASS, 3]];
   } },
-  "falques-lluis-companys": { wide: 3.05, deep: 6.0, tall: 7.2, make: falques },
   "gaudi-placa-reial": { wide: 1.95, deep: 1.95, tall: 4.05, make: gaudi },
+  "falques-lluis-companys": { wide: 3.05, deep: 6.0, tall: 7.2, make: falques },
 };
 /** One lamp of a kind as a single shape, ready to instance. An unknown kind is generic. */
 export const lampGeometry = (kind: string) => join((LAMP_LOOKS[kind] ?? LAMP_LOOKS.generic).make());
@@ -233,12 +234,14 @@ export function lampBody(kind: string, x: number, z: number, turn: number): Post
  * `roads` is not: it is main streets first. Kinds are looked up by that order, so a lamp is never
  * given the design of a different street that happens to share its place in the other list. */
 export type PlacedLamp = { kind: string; x: number; z: number; turn: number };
-export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, namedRoads?: Roads, placed: PlacedLamp[] = []) {
+export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms: Record<string, THREE.IUniform>, spots: LampSpot[], dim: (which: Set<number>) => void, left: boolean, stand: (list: Post[]) => void, country = false, junctions?: (x: number, z: number) => Junctions, namedRoads?: Roads, twins = false, placed: PlacedLamp[] = []) {
   const box = boxAt, pole = (h: number, r: number) => new THREE.CylinderGeometry(r * 0.7, r, h + 0.5, 7).translate(0, h / 2 - 0.25, 0);
   const lens = (y: number, c: string, n: number): [THREE.BufferGeometry, string, number] => [new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12).rotateX(Math.PI / 2).translate(0, y, 0.19), c, n];
   const signal = join([[pole(4.4, 0.08), "#3a3f42"], [box(0.36, 1.08, 0.28, 0, 3.8, 0.02), "#24282a"], lens(4.14, "#8a2d26", 0), lens(3.8, "#8a6c24", 1), lens(3.46, "#1f7a4c", 2)]);
   const name = join([[pole(3.2, 0.045), "#7d8486"]]);
   const round = { value: 0 }, material = paintOf(uniforms, round);
+  // On a median, one steel post lights both roadways (a place's street style can ask for these).
+  const twinGeometry = twins ? join([[pole(9, 0.1), "#8d9496"], [new THREE.CylinderGeometry(0.2, 0.24, 0.5, 8).translate(0, 0.2, 0), "#a9a79f"], ...[-1, 1].flatMap((k): [THREE.BufferGeometry, string, number?][] => [[new THREE.BoxGeometry(0.07, 0.07, 1.9).rotateX(-0.32 * k).translate(0, 9.2, 0.9 * k), "#8d9496"], [box(0.26, 0.13, 0.72, 0, 9.52, 2.05 * k), "#7b8285"], [box(0.19, 0.03, 0.56, 0, 9.44, 2.05 * k), GLASS, 3]])]) : null;
   type Mesh = { m: THREE.InstancedMesh; first: THREE.InstancedBufferAttribute };
   const mesh = (g: THREE.BufferGeometry): Mesh => {
     const first = new THREE.InstancedBufferAttribute(new Float32Array(MOST), 1), m = new THREE.InstancedMesh(g.setAttribute("aFirst", first), material, MOST);
@@ -246,7 +249,7 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     scene.add(m);
     return { m, first };
   };
-  const fixed = [signal, name].map(mesh);
+  const fixed = [signal, name].map(mesh), twinMesh = twinGeometry ? mesh(twinGeometry) : null;
   // One instanced mesh per lamp kind, made when the first lamp of that kind comes near, so a place
   // with no lamp of its own only ever pays for the generic one.
   const lamps = new Map<string, Mesh & { kind: string }>();
@@ -256,7 +259,7 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     if (!found) { found = { ...mesh(lampGeometry(own)), kind: own }; lamps.set(own, found); }
     return found;
   };
-  const all = () => [...lamps.values(), ...fixed];
+  const all = () => [...lamps.values(), ...(twinMesh ? [twinMesh] : []), ...fixed];
   const seat = new THREE.Object3D(), indoors = (x: number, z: number) => world.floor(x, world.ground(x, z) + 0.5, z) > world.ground(x, z) + 0.45 || world.push({ x, y: world.ground(x, z), z }, 0.1, 2);
   let paths: Roads | undefined, names: ((x: number, z: number, far: number) => { x: number; z: number }[]) | undefined;
   let kindOfRoad: (road: number) => string = () => "generic";
@@ -266,6 +269,17 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
     if (m.count >= MOST) return;
     seat.position.set(x, world.ground(x, z), z); seat.rotation.y = turn; seat.updateMatrix();
     first.setX(m.count, Number(one)); m.setMatrixAt(m.count++, seat.matrix);
+  };
+  /** How wide the strip behind a lamp is, when the other roadway of a divided street lies beyond it, and whether that roadway puts up its lamps itself. */
+  const strip = (p: Piece, x: number, z: number, ox: number, oz: number) => {
+    if (p.width < 9) return null;
+    let gap = 24, other = -1;
+    for (const q of (namedRoads ?? roads).near(x, z, 24, true)) {
+      if (q.road === p.road || Math.abs(p.dx * q.dx + p.dz * q.dz) < 0.97) continue;
+      const along = (x - q.ax) * q.dx + (z - q.az) * q.dz, off = (q.ax + q.dx * along - x) * ox + (q.az + q.dz * along - z) * oz - q.width / 2;
+      if (along >= 0 && along <= q.long && off > 0.7 && off < gap) { gap = off; other = q.road; }
+    }
+    return other < 0 ? null : { gap, theirs: other < p.road };
   };
   return {
     round,
@@ -288,11 +302,13 @@ export function postsOf(scene: THREE.Scene, roads: Roads, world: World, uniforms
         if (Math.hypot(s[0] - x, s[2] - z) > REACH) return;
         const p = streetOf(own, s);
         // From the lamp toward the middle of its street.
-        const t = p ? (s[0] - p.ax) * p.dx + (s[2] - p.az) * p.dz : 0, ix = p ? p.ax + p.dx * t - s[0] : 0, iz = p ? p.az + p.dz * t - s[2] : 0, d = Math.hypot(ix, iz) || 1, px = s[0] - (ix / d) * 1.5, pz = s[2] - (iz / d) * 1.5;
-        if (!p || (paths && paths.edge(px, pz) < 0.3) || own.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
+        const t = p ? (s[0] - p.ax) * p.dx + (s[2] - p.az) * p.dz : 0, ix = p ? p.ax + p.dx * t - s[0] : 0, iz = p ? p.az + p.dz * t - s[2] : 0, d = Math.hypot(ix, iz) || 1, kind = p ? kindOfRoad(p.road) : "generic", middle = twinMesh && p && kind === "generic" ? strip(p, s[0], s[2], -ix / d, -iz / d) : null, back = middle ? Math.min(middle.gap / 2, 4) : 1.5, px = s[0] - (ix / d) * back, pz = s[2] - (iz / d) * back;
+        if (!p || middle?.theirs || (paths && paths.edge(px, pz) < 0.3) || own.edge(px, pz, p.road) < 0.3 || indoors(px, pz)) out.add(i);
         else {
-          const turn = Math.atan2(ix, iz), lamp = lampMesh(kindOfRoad(p.road));
-          put(lamp, px, pz, turn, false); solid.push(...lampBody(lamp.kind, px, pz, turn)); lit.push(s);
+          const turn = Math.atan2(ix, iz);
+          if (middle && twinMesh) { put(twinMesh, px, pz, turn, false); solid.push({ x: px, z: pz, r: 0.18, tall: 8 }); }
+          else { const lamp = lampMesh(kind); put(lamp, px, pz, turn, false); solid.push(...lampBody(lamp.kind, px, pz, turn)); }
+          lit.push(s);
         }
       });
       // Placed monument lamps stand exactly where the map has them, never moved or filled in.
