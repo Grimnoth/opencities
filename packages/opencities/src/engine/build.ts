@@ -408,7 +408,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
   const colors = (list: string[]) => ({ value: list.map((c) => new THREE.Color(c)) });
   // A place may supply its own palette without changing the architectural style.
   const district = ["new-york", "washington", "paris", "london"].indexOf(extras.style ?? "");
-  const hoursHere = { value: 0 }, lit = { ...light.uniforms, uHours: hoursHere, uFar, uSnow: snow, uStorm: storm, uRain: falling, uTone: tones, uHelp: helping, uFront: frontOf(look), uBrick: { value: look.brickTo ?? 40 }, uDistrict: { value: district }, uWalls: colors(look.walls), uRoofs: colors(roofTones(look.roofs)) };
+  const hoursHere = { value: 0 }, lit = { ...light.uniforms, uHours: hoursHere, uFaced: { value: new THREE.Vector3() }, uFar, uSnow: snow, uStorm: storm, uRain: falling, uTone: tones, uHelp: helping, uFront: frontOf(look), uBrick: { value: look.brickTo ?? 40 }, uDistrict: { value: district }, uWalls: colors(look.walls), uRoofs: colors(roofTones(look.roofs)) };
   const surfaces = buildingSurfaces();
   type Defines = { PAINT?: number; MODEL?: number; SURFACES?: number; /** Reaches into a tunnel. */ INSIDE?: number };
   // Decks and landmarks share the building programs but not the surface texture.
@@ -1000,7 +1000,7 @@ export async function buildCity(data: SceneData, look: Look, extras: Extras & { 
       if (closed || !squares.length) return false;
       if (distance > 800) { fronts?.clear(); return false; }
       if (distance > 680) return false;
-      if (!fronts && !dressmaker) dressmaker = import("./house-fronts.ts").then(({ frontsOf }) => { fronts = frontsOf(scene, ground, () => paintFor({ PAINT: 1 }), detail.small); nudge(); }, () => {});
+      if (!fronts && !dressmaker) dressmaker = import("./house-fronts.ts").then(({ frontsOf }) => { fronts = frontsOf(scene, ground, () => paintFor({ PAINT: 1 }), detail.small, lit.uFaced.value); nudge(); }, () => {});
       return fronts?.near(squares, x, z, made, walking, shops) ?? false;
     },
 

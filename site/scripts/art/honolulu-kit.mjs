@@ -4,6 +4,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
+import { packNear } from "../../../packages/opencities/src/builder/detail.mjs";
+import { readGlb } from "../../../packages/opencities/src/builder/glb.mjs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { around, grow, london, side } from "./london-kit.mjs";
 
@@ -58,18 +60,24 @@ function strips([[u0, v0], , [u1, v1]], z, spot) {
   return out;
 }
 /** Puts drawings on the map: node script.mjs places/us/honolulu [id ...]. Or saves them as .glb files: node script.mjs --save folder [id ...].
- * Each has a `draw`, its middle `mid` in meters east and north of the map's middle, and what `addLandmark` asks for. */
+ * Each has a `draw`, its middle `mid` in meters east and north of the map's middle, and what `addLandmark` asks for.
+ * With `phone: true`, `draw` gets true as its second argument for a plainer drawing of its own for phones. A large model needs one, because squeezing it to a phone's size bends its windows and arches. */
 export async function build(list) {
   const args = process.argv.slice(2), save = args[0] === "--save" && args[1], folder = save ? "places/us/honolulu" : args[0], only = args.slice(save ? 2 : 1);
   if (!folder) return;
   const ground = groundFrom(JSON.parse(readFileSync(join(folder, "scene.json"), "utf8")).hills), dir = mkdtempSync(join(tmpdir(), "honolulu-"));
-  for (const { draw, mid: [east, north], turn = TURN, ...rest } of list.filter((b) => !only.length || only.includes(b.id))) {
-    const d = london(), zero = ground([east * 2, north * 2]), a = (turn * Math.PI) / 180, spot = (u, v) => [CENTER[0] + (north + u * Math.sin(a) + v * Math.cos(a)) / 111320, CENTER[1] + (east + u * Math.cos(a) - v * Math.sin(a)) / EAST].map((n) => Math.round(n * 1e6) / 1e6);
-    draw(d); d.lower(zero); d.turn(turn);
-    if (save) { mkdirSync(save, { recursive: true }); writeFileSync(join(save, `${rest.id}.glb`), d.save()); continue; }
+  for (const { draw, mid: [east, north], turn = TURN, phone, ...rest } of list.filter((b) => !only.length || only.includes(b.id))) {
+    const zero = ground([east * 2, north * 2]), a = (turn * Math.PI) / 180, spot = (u, v) => [CENTER[0] + (north + u * Math.sin(a) + v * Math.cos(a)) / 111320, CENTER[1] + (east + u * Math.cos(a) - v * Math.sin(a)) / EAST].map((n) => Math.round(n * 1e6) / 1e6);
+    const make = (small) => { const d = london(); draw(d, small); d.lower(zero); d.turn(turn); return d.save(); };
+    if (save) { mkdirSync(save, { recursive: true }); writeFileSync(join(save, `${rest.id}.glb`), make(false)); if (phone) writeFileSync(join(save, `${rest.id}-phone.glb`), make(true)); continue; }
     const file = join(dir, "landmark.glb"), { ways, floors = [], ...o } = rest;
-    writeFileSync(file, d.save());
+    writeFileSync(file, make(false));
     await addLandmark(folder, file, { at: spot(0, 0), by: "andyszy", source: "https://www.usgs.gov/3d-elevation-program", license: "ODbL-1.0", credit: "US Geological Survey 3DEP", ...o, ...(ways && { gates: ways.map(([width, height, p, q]) => ({ width, height, ends: [spot(...p), spot(...q)] })) }) }, console.log);
+    if (phone) {
+      const { soup, ...pictures } = await readGlb(make(true)), { small, smallFaces } = await packNear(soup, pictures);
+      writeFileSync(join(folder, "near", `${rest.id}-small.bin`), small);
+      console.log(`On a phone it has a drawing of its own: ${smallFaces} triangles, ${Math.round(small.length / 1024)} KB.`);
+    }
     if (!floors.length) continue;
     // A second run replaces the strips of the first. No other landmark's floor lies this close.
     const path = join(folder, "scene.json"), scene = JSON.parse(readFileSync(path, "utf8")), half = (u, v) => [2 * (east + u * Math.cos(a) - v * Math.sin(a)), 2 * (north + u * Math.sin(a) + v * Math.cos(a))];
