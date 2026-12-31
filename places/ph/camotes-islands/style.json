@@ -1,0 +1,14 @@
+{
+  "about": "Low houses of painted and bare concrete, wood and woven bamboo under rusty and gray sheet metal, between coconut palms, green hills and gray coral rock.",
+  "walls": ["#d8d3c6", "#c9c3b5", "#e3d3ad", "#b9b5a8", "#a98f6d", "#cfd5cf", "#d9b8a2"],
+  "roofs": ["#a9adaa", "#8e8f8c", "#9a7a66", "#b9b7ae", "#7f6a5d"],
+  "ground": "#94966f",
+  "road": "#9a9389",
+  "green": "#436b32",
+  "tiles": ["#a9adaa", "#8f6a55", "#9b9c98", "#7c5b4b", "#6f8478", "#b5b1a6"],
+  "concrete": true,
+  "wild": "#40652f",
+  "glass": 0.05,
+  "rock": "#8d8779",
+  "clear": 30000
+}

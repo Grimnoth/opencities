@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { districtSign } from "../src/engine/explore/signs/districts.js";
+import { districtSign, projectedDistricts } from "../src/engine/explore/signs/districts.js";
 
 // Both points are on the same street where it extends beyond the district.
 for (const [id, name, style, name2, inside, outside] of [
@@ -26,4 +27,29 @@ test("a signed corner does not confer its style on another street or place", () 
   assert.equal(districtSign("us/los-angeles", 34.1016, -118.305, "Hollywood Boulevard"), undefined);
   assert.equal(districtSign("us/other", 40.716831, -73.997766, "Canal Street"), undefined);
   assert.equal(districtSign("gb/london", 51.519279, -0.071768, "constructor"), undefined);
+});
+
+test("parks and historic districts have their own signs, and the streets outside keep the city's", () => {
+  for (const [id, name, inside, outside, style, name2] of [
+    ["us/san-francisco", "Arguello Boulevard", [37.7985, -122.4595], [37.785, -122.4591], "presidio"],
+    ["us/seattle", "Lake Washington Boulevard South", [47.59, -122.287], [47.7, -122.287], "seattle-olmsted"],
+    ["us/new-york", "Wall Street", [40.7065, -74.009], [40.7203, -74.0], "new-york-downtown"],
+    ["us/new-york", "Broadway", [40.7075, -74.0113], [40.7203, -74.0], "new-york-downtown", "Canyon of Heroes"],
+    ["us/portland", "Northeast Knott Street", [45.5414, -122.65], [45.5414, -122.67], "portland-historic", "Irvington"],
+    ["us/portland", "Northwest 4th Avenue", [45.525, -122.6745], [45.53, -122.6745], "portland-chinatown", "西北第四街"],
+  ]) {
+    const own = name2 ? { style, name2 } : { style };
+    assert.deepEqual(districtSign(id, ...inside, name), own, name);
+    assert.equal(districtSign(id, ...outside, name), undefined, name);
+    assert.deepEqual(projectedDistricts(id, ([lat, lon]) => [lon * 1000, -lat * 1000])({ x: inside[1] * 1000, z: -inside[0] * 1000 }, name), own, name);
+  }
+  assert.equal(districtSign("us/seattle", 47.59, -122.287, "Lakeside Avenue South"), undefined, "cross streets stay green");
+  assert.equal(districtSign("us/new-york", 40.7065, -74.0032, "South Street"), undefined, "the Seaport keeps its brown signs");
+});
+
+test("the Presidio's edge follows its corners, not the streets of the city beside it", () => {
+  const file = JSON.parse(readFileSync(new URL("../../../places/us/san-francisco/signs.json", import.meta.url), "utf8")), signed = new Set();
+  for (const [lat, lon, a, , b] of file.corners) for (const [name] of [file.names[a], file.names[b]]) if (districtSign("us/san-francisco", lat, lon, name)?.style === "presidio") signed.add(name);
+  for (const name of ["Lincoln Boulevard", "Montgomery Street", "Presidio Boulevard", "Moraga Avenue", "Funston Avenue"]) assert.ok(signed.has(name), name);
+  for (const name of ["Lyon Street", "Lake Street", "Broadway", "Pacific Avenue", "Richardson Avenue", "Baker Street"]) assert.ok(!signed.has(name), name);
 });

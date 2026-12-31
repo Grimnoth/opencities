@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { capital, placeLandmarks, withLandmarks } from "../src/builder/tour.mjs";
-import { checkLandmarks } from "../src/check.mjs";
+import { checkBuried, checkLandmarks } from "../src/check.mjs";
 
 const five = ["w1", "w2", "r3", "w4", "n5"].map((id) => ({ id, name: `The ${id}` })), known = new Set(["w1", "w2", "r3", "w4", "n5", "w6"]);
 const check = (l) => checkLandmarks(l, known);
@@ -51,4 +51,14 @@ test("a landmark's name starts with a capital in every language", () => {
   assert.equal(capital("istiklal", "tr"), "İstiklal");
   assert.equal(capital("برج إيفل", "ar"), "برج إيفل");
   assert.equal(capital(undefined, "vi"), undefined);
+});
+test("A landmark whose shape lies under the ground is named, with how much to add", () => {
+  // A hill that is 700 m over the map's zero everywhere.
+  const hills = { half: 1000, across: 2, steps: [7000, 0, 0, 0] }, block = { ends: [[45, 7], [45.0002, 7]], width: 16, low: 0, high: 20 }, stop = (...shape) => [{ id: "n1", name: "Bank", shape }];
+  const [found, ...more] = checkBuried(stop(block), [45, 7], hills);
+  assert.match(found, /Bank \(n1\) is 680 m under the ground.* 700\.0 m above it/); assert.equal(more.length, 0);
+  assert.deepEqual(checkBuried(stop({ ...block, low: 700, high: 720 }), [45, 7], hills), []);
+  assert.deepEqual(checkBuried(stop(block, { ...block, low: 700, high: 720 }), [45, 7], hills), [], "one block that shows is enough");
+  assert.deepEqual(checkBuried(stop(block), [45, 7], undefined), [], "a flat map has its street at zero");
+  assert.deepEqual(check(five.with(0, { id: "w1", name: "High town", shape: [{ ...block, low: 1500, high: 1530 }] })), [], "a town can lie far over the lowest ground of its map");
 });

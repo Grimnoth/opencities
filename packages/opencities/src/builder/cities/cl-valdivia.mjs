@@ -6,9 +6,12 @@ import { unmapped } from "../rio.mjs";
 
 const lineOf = (b) => (b.geometry ?? b.members?.filter((m) => m.role === "outer").flatMap((m) => m.geometry ?? []) ?? []).filter(Boolean).map((q) => [q.lon, q.lat]);
 
+/** The north pier of Puente Cau Cau. The computers that find houses in satellite pictures took its raised deck and its control tower for a dozen houses up to 40 m tall. */
+const DRAWBRIDGE = [-39.800619, -73.251913];
+
 /** Houses that the map lacks, and Google's satellite heights of 2023 for every building without a height or floors on the map. */
 async function roofs(buildings, box, { say }) {
-  const pieces = unmapped(await overturePieces(box, say), buildings.map(lineOf).filter((l) => l.length > 3));
+  const pieces = unmapped(await overturePieces(box, say), buildings.map(lineOf).filter((l) => l.length > 3)).filter(({ ring: [[lon, lat]] }) => Math.hypot((lat - DRAWBRIDGE[0]) * METERS, (lon - DRAWBRIDGE[1]) * METERS * Math.cos((lat * Math.PI) / 180)) > 50);
   say("Reading building heights from Google's Open Buildings 2.5D Temporal...");
   // The files count meters from the south, so the zone says so too.
   const at = await openTops({ manifest: "97_EPSG_32718_2023_06_30.json", zone: "18 +south" }, box);
@@ -52,6 +55,8 @@ export default {
       { up: 4.7, corners: [[-39.811762, -73.248068], [-39.811658, -73.247933], [-39.811636, -73.247816], [-39.811681, -73.247705], [-39.811699, -73.247635], [-39.811789, -73.247635], [-39.811878, -73.247641], [-39.812166, -73.247746], [-39.812166, -73.247898], [-39.812013, -73.247956], [-39.811842, -73.247992]] }] },
   // The poplar avenue at the entrance of the Universidad Austral and the street it leads to. The map calls the whole campus's streets service roads.
   serviceStreets: new Set(["Avenida Rector Eduardo Morales Miranda", "Avenida Presidente Carlos Ibáñez del Campo"]),
+  // The Plaza de la República, whose benches and bins are part of its model (site/scripts/art/valdivia-plaza.mjs).
+  furnished: [[[-39.814591, -73.2462722], [-39.8146029, -73.2462465], [-39.8146166, -73.2461455], [-39.814649, -73.2459543], [-39.8146742, -73.2458052], [-39.8146652, -73.2457672], [-39.8146428, -73.2457378], [-39.814014, -73.2455585], [-39.8138346, -73.2455098], [-39.8137926, -73.2455417], [-39.8137626, -73.2457136], [-39.81373, -73.2459063], [-39.8137155, -73.2459984], [-39.8137434, -73.246048], [-39.8145605, -73.2462854]]],
   // Wetlands, meadows and gardens that nobody has mapped. December 3, 2026 had no clouds over any of it.
   greenery: { day: "S2B_MSIL2A_20261203T143649_R096_T18GXA_20261203T180636", cover: "ESA_WorldCover_10m_2021_v200_S42W075",
     source: { name: "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium", license: "CC BY 4.0", url: "https://esa-worldcover.org/en/data-access", used: "Where the ground is green, how close trees stand, and where there is farmland" } },

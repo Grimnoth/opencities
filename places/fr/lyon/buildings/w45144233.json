@@ -1,0 +1,9 @@
+{
+  "id": "w45144233",
+  "name": "Tour métallique de Fourvière",
+  "by": "trxphxle",
+  "facts": {
+    "height": { "value": 85.9, "source": "https://www.pss-archi.eu/immeubles/FR-69123-568.html", "checked": "2026-12-30" }
+  },
+  "notes": "The shape is a 3D model, in models/metallic-tower.json."
+}

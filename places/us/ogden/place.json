@@ -1,0 +1,254 @@
+{
+  "id": "us/ogden",
+  "name": "Ogden",
+  "region": "Utah",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Ogden",
+      "region": "犹他州"
+    },
+    "es": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "fr": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "ja": {
+      "name": "Ogden",
+      "region": "ユタ州"
+    },
+    "de": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "pt": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "it": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "ko": {
+      "name": "오그던",
+      "region": "유타"
+    },
+    "hi": {
+      "name": "Ogden",
+      "region": "यूटा"
+    },
+    "pl": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "ru": {
+      "name": "Огден",
+      "region": "Юта"
+    },
+    "he": {
+      "name": "Ogden",
+      "region": "יוטה"
+    },
+    "fi": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "ar": {
+      "name": "Ogden",
+      "region": "يوتا"
+    },
+    "id": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "tr": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "vi": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "ne": {
+      "name": "Ogden",
+      "region": "Utah"
+    },
+    "th": {
+      "name": "Ogden",
+      "region": "Utah"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.2165,
+    -111.964
+  ],
+  "reach": 5000,
+  "population": 87321,
+  "populationSource": "https://www.openstreetmap.org/relation/198889",
+  "qualifies": "Ogden has about 87,321 people.",
+  "osm": "relation/198889",
+  "wikidata": "Q52471",
+  "style": "ogden",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "photoSpots": {
+    "near": [
+      41.22759,
+      -111.97153
+    ],
+    "mid": [
+      41.2203,
+      -111.9745
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 26791,
+    "drawn": 26791,
+    "recorded": 6,
+    "floors": 481,
+    "guessed": 26304,
+    "sections": 286,
+    "bridges": 161,
+    "trees": 89068,
+    "mappedTrees": 1415,
+    "canopy": 105988,
+    "measured": 13586,
+    "notMeasured": 13203
+  },
+  "relief": 888,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks, streets and yards"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2019 laser scan"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ogden-temple.mjs",
+      "used": "Shape of Ogden Utah Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ogden-temple-grounds.mjs",
+      "used": "Shape of Ogden Utah Temple grounds"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ogden-tabernacle.mjs",
+      "used": "Shape of Ogden Tabernacle"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ogden-union-station.mjs",
+      "used": "Shape of Union Station"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/ogden-landmarks.mjs",
+      "used": "Shape of Ogden/Weber Municipal Building"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/us/ogden/SOURCES.md",
+      "used": "Photos that the landmarks and gardens are drawn after"
+    }
+  ],
+  "measured": "2026-12-29",
+  "heights": "Measured by the 2019 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "view": {
+    "at": [
+      41.22125,
+      -111.97835
+    ],
+    "facing": 66,
+    "distance": 400,
+    "rise": 0.18
+  },
+  "walk": {
+    "at": [
+      41.220844,
+      -111.979198
+    ],
+    "facing": 255,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {
+      "id": "w40893828",
+      "name": "Union Station",
+      "names": {
+        "zh": "奥格登联合车站",
+        "fr": "Ogden Union Station",
+        "hi": "यूनियन स्टेशन"
+      }
+    },
+    {
+      "id": "w40895882",
+      "name": "Ogden Utah Temple",
+      "names": {
+        "zh": "猶他奧格登聖殿",
+        "es": "Templo de Ogden",
+        "fr": "Temple mormon d'Ogden",
+        "pt": "Templo de Ogden"
+      }
+    },
+    {
+      "id": "w1433946218",
+      "name": "Ogden/Weber Municipal Building",
+      "names": {
+        "es": "Ogden/Weber Municipal Building"
+      }
+    },
+    {
+      "id": "w40941936",
+      "name": "Ogden High School"
+    },
+    {
+      "id": "w27366957",
+      "name": "Dee Events Center",
+      "wikidata": "Q5249906",
+      "names": {
+        "es": "Dee Events Center",
+        "it": "Dee Events Center"
+      }
+    }
+  ]
+}

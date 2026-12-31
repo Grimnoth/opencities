@@ -1,0 +1,13 @@
+{
+  "id": "w1111839500",
+  "name": "Spa Relais",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1111839500",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip"
+  ],
+  "notes": "Built since the 2018 laser scan, which shows open ground here, so it came out 2.5 m tall. The height is estimated.",
+  "sections": [
+    {"outline":[[34.1496449,-118.818029],[34.1495985,-118.8177724],[34.1494594,-118.8178118],[34.1494678,-118.8178529],[34.149414,-118.8178699],[34.1494023,-118.8178266],[34.1492607,-118.8178669],[34.1493163,-118.818126],[34.1494061,-118.8180911],[34.1494186,-118.8181499],[34.1494616,-118.8181332],[34.149461,-118.8181134],[34.1495683,-118.8180808],[34.149563,-118.8180531],[34.149601,-118.8180433]],"top":7,"windows":"separate","roof":"pointed","roofHeight":1.6}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "w37057924",
+ "name": "Luhrs Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 56.4,
+   "source": "https://www.skyscrapercenter.com/building/wd/20651",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "The USGS laser scan of 2020 reads 55.9 m, close to the published 56.4 m. The outline also covers the lower buildings around the tower's foot."
+}

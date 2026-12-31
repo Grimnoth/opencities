@@ -5,10 +5,11 @@ import { footing, type Ground } from "./hills.ts";
 import type { Rows } from "./squares.ts";
 
 /**
- * Christmas lights, for places that have a `christmas.json`. They come out only when it snows at night: along the eaves of homes, on trees, hedges and lamp posts, and wherever the file hangs a string.
+ * Christmas lights, for places that have a `christmas.json`. They come out at night, from the first day to the last one that the file gives: along the eaves of homes, on trees, hedges and lamp posts, and wherever the file hangs a string.
  * Which home is lit, and in which colors, is made up. Trees are lit in their own shader, in shaders.ts.
  */
 export type Christmas = {
+  /** The first and the last day they are on, as "11-20". */ from: string; to: string;
   by: string; sources: string[]; notes: string;
   /** Strings of bulbs that someone hung on purpose: latitude, longitude and meters above the ground at each point. `every` is how far apart the bulbs are. */
   strings?: { line: [lat: number, lon: number, up: number][]; kind: Kind; every?: number }[];
@@ -200,6 +201,8 @@ export function festive(plan: Christmas, center: readonly [number, number], grou
       const all = [...homes];
       for (let from = 0; from < all.length; from += 250) steps.push(() => {
         for (const [number, parts] of all.slice(from, from + 250)) {
+          // Nobody hangs lights on a lone hut without windows.
+          if (parts[0][5] === 3) continue;
           const rings = parts.map((p) => pairs(p.slice(10) as number[])), under = footing(ground, rings.flat()), main = parts.length > 1 ? 1 : 0;
           parts.forEach((p, i) => {
             if (i < main) return;

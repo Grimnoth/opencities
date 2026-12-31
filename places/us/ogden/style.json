@@ -1,0 +1,12 @@
+{
+  "about": "Red, brown and buff brick with cream stucco and pale stone, under gray and brown shingles, with dry oak and grass on the foothills of the Wasatch.",
+  "walls": ["#a2644c", "#c9b498", "#8c5544", "#d9d0c0", "#b98d6c", "#b9b7b0", "#e4ded2"],
+  "roofs": ["#a9a7a1", "#8d8c89", "#c6c3bb"],
+  "ground": "#a3a08c",
+  "road": "#646568",
+  "green": "#5f7d44",
+  "tiles": ["#6b6c6f", "#7d6a5c", "#585b60", "#8b7665", "#8f8b86"],
+  "clear": 30000,
+  "wild": "#8d8763",
+  "rock": "#8f8a80"
+}

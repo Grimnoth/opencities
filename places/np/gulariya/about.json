@@ -1,0 +1,19 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-30",
+  "buildings": {
+    "w480988305": {
+      "hours": "(24:00)"
+    },
+    "w481716287": {
+      "hours": "Su-Fr 10:00-16:00"
+    },
+    "w574388054": {
+      "address": "4 Tulapur Jail Road"
+    },
+    "w942030256": {
+      "address": "6 Back to Gulariya Muni"
+    }
+  }
+}

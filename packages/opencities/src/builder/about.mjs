@@ -1,11 +1,13 @@
 // Everything the building panel says beyond facts.json: the address, opening hours, official record and website, and what is inside. Exa tells the rest live, in the visitor's language, so nothing here needs translating.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { houseNumber } from "../private.mjs";
 import { CLOSED } from "../sources.mjs";
 import { areasFor } from "./areas.mjs";
 import { LANGUAGES } from "./languages.mjs";
 import { linkedTo, standing } from "./wikidata.mjs";
 import { overpass, RECENT } from "./net.mjs";
+import { recordsOf } from "./years-file.mjs";
 import { namesOf as namesIn } from "./places.mjs";
 
 /** The site downloads one small piece at a time, and finds a building's piece by its number. */
@@ -22,7 +24,7 @@ export function fromMap(t) {
   const street = t["addr:street"], listed = t["ref:GB:nhle"] ?? t.HE_ref, us = t["ref:nrhp"];
   return tidy({
     // A range of numbers for a whole terrace reads badly, but it is what the map says.
-    address: street && t["addr:housenumber"] && !(HOME.test(t.building ?? "") && !t.name) ? `${t["addr:housenumber"].replaceAll(";", ", ")} ${street}` : undefined,
+    address: street && houseNumber(t["addr:housenumber"]) && !(HOME.test(t.building ?? "") && !t.name) ? `${t["addr:housenumber"].replaceAll(";", ", ")} ${street}` : undefined,
     hours: t.opening_hours, entry: t.fee === "no" ? "free" : t.fee === "yes" ? "ticket" : undefined,
     record: /^\d{7}$/.test(listed ?? "") ? `https://historicengland.org.uk/listing/the-list/list-entry/${listed}` : /^\d{8}$/.test(us ?? "") ? `https://npgallery.nps.gov/AssetDetail/NRIS/${us}` : undefined,
   });
@@ -131,6 +133,8 @@ export function piecesOf(folder) {
     const shops = (inside.get(id) ?? []).filter((s) => s.name.toLowerCase() !== own).sort((x, y) => x.name.localeCompare(y.name)).map(({ name, kind, website }) => tidy({ name, kind, website }));
     pieces[pieceOf(id)][id] = tidy({ ...b, inside: shops, near: near[id], area: area.get(id), zone: b.hours ? street.timeZone : undefined });
   }
+  // When it was built, from the city's records with where that comes from, or else from the map. The same few words in every line shrink to nothing on their way.
+  for (const [id, built] of recordsOf(folder, facts)?.years ?? []) { const own = pieces[pieceOf(id)]; own[id] = { ...own[id], built }; }
   // A park's peaks and waterfalls have a page too.
   for (const [id, { website }] of Object.entries(json("sights.json", { sights: {} }).sights)) pieces[pieceOf(id)][id] = tidy({ website });
   return pieces;

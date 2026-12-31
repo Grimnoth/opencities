@@ -1,0 +1,264 @@
+{
+  "id": "ph/camotes-islands",
+  "name": "Camotes Islands",
+  "region": "Cebu",
+  "country": "Philippines",
+  "names": {
+    "zh": {
+      "name": "卡莫特斯群岛",
+      "region": "宿务"
+    },
+    "es": {
+      "name": "Islas Camotes",
+      "region": "Cebu"
+    },
+    "fr": {
+      "name": "Îles Camotes",
+      "region": "Cebu"
+    },
+    "ja": {
+      "name": "カモテス諸島",
+      "region": "セブ"
+    },
+    "de": {
+      "name": "Camotes-Inseln",
+      "region": "Cebu"
+    },
+    "pt": {
+      "name": "Ilhas Camotes",
+      "region": "Cebu"
+    },
+    "it": {
+      "name": "Isole Camotes",
+      "region": "Cebu"
+    },
+    "ko": {
+      "name": "카모테스 제도",
+      "region": "세부주"
+    },
+    "hi": {
+      "name": "कामोटेस द्वीपसमूह",
+      "region": "Cebu"
+    },
+    "pl": {
+      "name": "Wyspy Camotes",
+      "region": "Cebu"
+    },
+    "ru": {
+      "name": "Острова Камотес",
+      "region": "Себу"
+    },
+    "he": {
+      "name": "איי קמוטס",
+      "region": "Cebu"
+    },
+    "fi": {
+      "name": "Camotessaaret",
+      "region": "Cebu"
+    },
+    "ar": {
+      "name": "جزر كاموتيس",
+      "region": "سبو"
+    },
+    "id": {
+      "name": "Kepulauan Camotes",
+      "region": "Cebu"
+    },
+    "tr": {
+      "name": "Camotes Adaları",
+      "region": "Cebu"
+    },
+    "vi": {
+      "name": "Quần đảo Camotes",
+      "region": "Cebu"
+    },
+    "ne": {
+      "name": "कामोटेस टापुहरू",
+      "region": "Cebu"
+    },
+    "th": {
+      "name": "หมู่เกาะกาโมเตส",
+      "region": "Cebu"
+    }
+  },
+  "kind": "city",
+  "center": [
+    10.601,
+    124.395
+  ],
+  "reach": 13400,
+  "population": 96772,
+  "populationSource": "https://www.philatlas.com/visayas/r07/cebu.html",
+  "qualifies": "The Camotes Islands on this map have about 96,772 people: 59,236 in San Francisco, 26,232 in Poro and 11,304 in Tudela, by the 2020 census.",
+  "osm": "relation/9762191",
+  "wikidata": "Q1029712",
+  "style": "camotes-islands",
+  "maintainers": [
+    "ayokaayo"
+  ],
+  "photos": null,
+  "photoSpots": {
+    "near": [
+      10.629,
+      124.4068
+    ],
+    "mid": [
+      10.5897,
+      124.3057
+    ]
+  },
+  "counts": {
+    "mapped": 17742,
+    "drawn": 35808,
+    "recorded": 0,
+    "floors": 25,
+    "guessed": 35783,
+    "sections": 18,
+    "bridges": 1,
+    "trees": 90036,
+    "mappedTrees": 36
+  },
+  "relief": 183,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      10.629,
+      124.4068
+    ],
+    "facing": 308,
+    "distance": 125,
+    "rise": 0.24,
+    "lookUp": 4
+  },
+  "walk": {
+    "at": [
+      10.628816,
+      124.407172
+    ],
+    "facing": 295,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"r3331654","name":"Lake Danao","wikidata":"Q1159269","shape":[{"ends":[[10.672,124.3405],[10.679,124.344]],"width":300,"low":3,"high":10},{"ends":[[10.672,124.3435],[10.679,124.347]],"width":300,"low":3,"high":10},{"ends":[[10.67315,124.33815],[10.67645,124.3394]],"width":300,"low":3,"high":10}],"names":{"zh":"达瑙湖","de":"Danao-See"}},
+    {"id":"n678985775","name":"Santiago Bay","shape":[{"ends":[[10.58985,124.3046],[10.58935,124.3076]],"width":90,"low":3,"high":17}]},
+    {"id":"n679159712","name":"Buho Rock","shape":[{"ends":[[10.62841,124.40122],[10.62854,124.40145]],"width":22,"low":3,"high":18}]},
+    {"id":"w246052763","name":"Poro Church"},
+    {"id":"n1287676502","name":"Bukilat Cave","shape":[{"ends":[[10.65958,124.51445],[10.65978,124.51465]],"width":24,"low":12,"high":24}]}
+  ],
+  "private": [
+    "w1223756132",
+    "w245684268",
+    "w245717644",
+    "w245897322",
+    "w245899715",
+    "w245926837",
+    "w245942397",
+    "w245942409",
+    "w245942411",
+    "w245942414",
+    "w245942415",
+    "w245942421",
+    "w245942422",
+    "w245942424",
+    "w245942425",
+    "w245942428",
+    "w245942429",
+    "w245942430",
+    "w245942431",
+    "w245942434",
+    "w245942437",
+    "w245942441",
+    "w245942443",
+    "w245942449",
+    "w245942453",
+    "w245942460",
+    "w245942461",
+    "w245942462",
+    "w245942463",
+    "w245942466",
+    "w245942467",
+    "w245942470",
+    "w245942472",
+    "w245942474",
+    "w245942475",
+    "w245942476",
+    "w245942480",
+    "w245942482",
+    "w245942487",
+    "w245942488",
+    "w245942490",
+    "w245942491",
+    "w245942492",
+    "w245942494",
+    "w245942500",
+    "w245942502",
+    "w245942504",
+    "w245942506",
+    "w245942512",
+    "w245942514",
+    "w245942515",
+    "w245942516",
+    "w245942518",
+    "w245942519",
+    "w245942521",
+    "w245942522",
+    "w245942523",
+    "w245942526",
+    "w245942533",
+    "w245942536",
+    "w245942537",
+    "w245942538",
+    "w245942544",
+    "w245942545",
+    "w245942546",
+    "w245942547",
+    "w245942550",
+    "w245942551",
+    "w245942553",
+    "w245942554",
+    "w245942555",
+    "w245942557",
+    "w245942559",
+    "w245942561",
+    "w245942562",
+    "w245942563",
+    "w245942564",
+    "w245942566",
+    "w245942571",
+    "w245942575",
+    "w245942577",
+    "w245967857",
+    "w245967858",
+    "w246213886",
+    "w246334409",
+    "w246334414",
+    "w385075462"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Forest and mangroves that OpenStreetMap doesn't have"
+    }
+  ]
+}

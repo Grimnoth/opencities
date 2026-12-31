@@ -1,0 +1,13 @@
+{
+  "id": "w288514442",
+  "name": "Oberbaum Bridge",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 33,
+      "source": "https://gdi.berlin.de/data/dom/atom/",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The height of the north tower above the streets at both ends, measured in Berlin's laser scan of 2025. The road over the river is about 3 m above those streets, and the railway about 7 m."
+}

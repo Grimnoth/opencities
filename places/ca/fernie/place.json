@@ -1,0 +1,182 @@
+{
+  "id": "ca/fernie",
+  "name": "Fernie",
+  "region": "British Columbia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Fernie",
+      "region": "不列颠哥伦比亚省"
+    },
+    "es": {
+      "name": "Fernie",
+      "region": "Columbia Británica"
+    },
+    "fr": {
+      "name": "Fernie",
+      "region": "Colombie-Britannique"
+    },
+    "ja": {
+      "name": "Fernie",
+      "region": "ブリティッシュコロンビア州"
+    },
+    "de": {
+      "name": "Fernie",
+      "region": "Britisch-Kolumbien"
+    },
+    "pt": {
+      "name": "Fernie",
+      "region": "Colúmbia Britânica"
+    },
+    "it": {
+      "name": "Fernie",
+      "region": "Columbia Britannica"
+    },
+    "ko": {
+      "name": "Fernie",
+      "region": "브리티시컬럼비아주"
+    },
+    "hi": {
+      "name": "Fernie",
+      "region": "ब्रिटिश कोलम्बिया"
+    },
+    "pl": {
+      "name": "Fernie",
+      "region": "Kolumbia Brytyjska"
+    },
+    "ru": {
+      "name": "Ферни",
+      "region": "Британская Колумбия"
+    },
+    "he": {
+      "name": "Fernie",
+      "region": "קולומביה הבריטית"
+    },
+    "fi": {
+      "name": "Fernie",
+      "region": "Brittiläinen Kolumbia"
+    },
+    "ar": {
+      "name": "Fernie",
+      "region": "كولومبيا البريطانية"
+    },
+    "id": {
+      "name": "Fernie",
+      "region": "British Columbia"
+    },
+    "tr": {
+      "name": "Fernie",
+      "region": "Britanya Kolumbiyası"
+    },
+    "vi": {
+      "name": "Fernie",
+      "region": "British Columbia"
+    },
+    "ne": {
+      "name": "Fernie",
+      "region": "British Columbia"
+    },
+    "th": {
+      "name": "Fernie",
+      "region": "รัฐบริติชโคลัมเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.49,
+    -115.07
+  ],
+  "reach": 6000,
+  "population": 6320,
+  "populationSource": "https://www.openstreetmap.org/relation/2221420",
+  "qualifies": "Fernie has about 6,320 people.",
+  "osm": "relation/2221420",
+  "wikidata": "Q204442",
+  "style": "fernie",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "counts": {
+    "mapped": 1549,
+    "drawn": 2812,
+    "recorded": 2746,
+    "floors": 1,
+    "guessed": 65,
+    "sections": 1319,
+    "bridges": 41,
+    "trees": 85441,
+    "mappedTrees": 86179
+  },
+  "relief": 1085,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      49.5038,
+      -115.0625
+    ],
+    "facing": 300,
+    "distance": 900,
+    "rise": 0.22
+  },
+  "walk": { "at": [49.50352, -115.06445], "facing": 314 },
+  "landmarks": [
+    {"id":"w223981023","name":"Fernie Court House"},
+    {"id":"n1155875193","name":"Mount Fernie","wikidata":"Q6920745","shape":[{"ends":[[49.5212,-115.1145],[49.5197,-115.1114]],"width":200,"low":700,"high":900}],"names":{"de":"Mount Fernie","he":"הר פרני"}},
+    {"id":"w171808650","name":"Fernie Alpine Resort"},
+    {"id":"w223981111","name":"The Arts Station"},
+    {"id":"w408803142","name":"Knox United Church"}
+  ],
+  "private": ["w406876583", "w406876588", "w406881403", "w406881592", "w406881721", "w406882443", "w407092740"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs, from surveys of 2016 to 2023"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Where trees stand beyond the laser scan"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

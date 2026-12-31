@@ -1,0 +1,6 @@
+{
+  "about": "The timber-framed houses that the fire of 1720 spared. Roofs and heights are measured. Which house shows its timbers isn't recorded, so their pattern and colors are typical.",
+  "rules": [
+    {"style": "half-timbered", "height": [5, 20], "size": [20, 350], "share": 0.7, "walls": ["#efe6d2", "#e8d7b4", "#f1ece0", "#d9b9a0", "#c9d2cf", "#e3c48f", "#c79a86", "#dcd6c4"], "roofs": ["#4b4f54", "#54585c", "#44484d", "#5d5f60"], "streets": ["Rue Saint-Sauveur", "Rue Saint-Georges", "Rue Saint-Guillaume", "Rue des Dames", "Rue du Chapitre", "Rue Vasselot", "Rue Saint-Michel", "Rue de la Psalette", "Rue du Champ Jacquet", "Rue Rallier du Baty", "Place Sainte-Anne"], "source": "https://www.techno-science.net/fr/definitions/patrimoine-architectural-de-rennes", "checked": "2026-12-30"}
+  ]
+}

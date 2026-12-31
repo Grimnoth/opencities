@@ -1,0 +1,13 @@
+{
+  "id": "w611915005",
+  "name": "Crown Regency Hotel & Towers",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 140,
+      "source": "https://www.skyscrapercenter.com/city/cebu/buildings",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "OpenStreetMap says 150 m and Wikipedia 167 m. The Skyscraper Center is used instead."
+}

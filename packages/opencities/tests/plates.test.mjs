@@ -13,6 +13,14 @@ import { project } from "../src/builder/geo.mjs";
 import { projectedDistricts } from "../src/engine/explore/signs/districts.js";
 import * as lettering from "../src/engine/explore/signs/index.js";
 
+test("the corrected blades keep directions from the street name in their local positions", () => {
+  const name = "North Broad Street";
+  assert.deepEqual(lettering.abbreviate("philadelphia", name), { name: "N BROAD", prefix: "", suffix: "ST" });
+  assert.deepEqual(lettering.letteringFor("philadelphia", { name }), ["Drawn lettering"]);
+  assert.match(lettering.toSVG("calgary", { name: "17 Avenue SW" }), />17 AVE SW</);
+  assert.match(lettering.toSVG("montreal", { name: "Rue Sainte-Catherine Est" }), />Rue<.*>est<.*>Sainte-Catherine</);
+});
+
 test("wall plates use the same lettering and proportions as street posts", () => {
   for (const [style, blade, name] of [[PARIS, "paris", "Rue des Écouffes"], [LONDON, "london", "Albert Street"], [AMSTERDAM, "amsterdam", "Bellamydwarsstraat"]]) {
     const size = lettering.measure(blade, { name });
@@ -71,7 +79,7 @@ for (const id of Object.keys(PLATED)) test(`plates in ${id} are on outside walls
   }
   assert.ok(plates.length > corners.length * 0.2, `${plates.length} of ${corners.length}`);
   if (id === "gb/london" || id === "us/new-york") {
-    const district = projectedDistricts(id, spot), signed = new Set();
+    const district = projectedDistricts(id, spot), signed = new Set(), downtown = new Set();
     if (id === "gb/london") {
       const name = "Westminster Bridge Road";
       const walls = all.filter((c) => c.name === name).map((c) => mount(world, c, style)).filter(Boolean);
@@ -87,9 +95,12 @@ for (const id of Object.keys(PLATED)) test(`plates in ${id} are on outside walls
       const local = district(c.line[0], c.name);
       if (!local) continue;
       const own = { ...style, blade: local.style, name2: local.name2 };
-      if (c.post ? onPost(world, net, c, own) : mount(world, c, own)) signed.add(c.name);
+      if (local.style === "new-york-downtown") downtown.add(c.name);
+      else if (c.post ? onPost(world, net, c, own) : mount(world, c, own)) signed.add(c.name);
     }
     assert.deepEqual(signed, new Set(id === "gb/london" ? ["Gerrard Street", "Brick Lane"] : ["Canal Street", "Mott Street"]));
+    for (const name of ["Wall Street", "Broad Street", "Pearl Street"]) assert.equal(downtown.has(name), id === "us/new-york", name);
+    for (const name of ["Fulton Street", "West Street", "Canal Street"]) assert.ok(!downtown.has(name), name);
   }
   let astray = 0;
   for (const p of plates) {

@@ -1,0 +1,98 @@
+{
+  "id": "np/bidur",
+  "name": "Bidur",
+  "region": "Bagmati Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ビドゥール",
+      "region": "バグマティ州"
+    },
+    "hi": {
+      "name": "बिदुर",
+      "region": "बागमती प्रदेश"
+    },
+    "ne": {
+      "name": "बिदुर",
+      "region": "बागमती प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.89526,
+    85.14645
+  ],
+  "reach": 3000,
+  "population": 26750,
+  "populationSource": "https://www.openstreetmap.org/node/3499801960",
+  "qualifies": "Bidur has about 26,750 people.",
+  "osm": "node/3499801960",
+  "wikidata": "Q1844478",
+  "style": "nepal",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 9582,
+    "drawn": 9582,
+    "recorded": 2,
+    "floors": 4,
+    "guessed": 9576,
+    "sections": 0,
+    "bridges": 5,
+    "trees": 43659,
+    "mappedTrees": 0
+  },
+  "relief": 558,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w298502866"
+  ],
+  "view": {
+    "at": [
+      27.89526,
+      85.14645
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w341416458",
+      "name": "Kabard Hall"
+    },
+    {
+      "id": "w341410857",
+      "name": "Bidur Municipality office"
+    },
+    {
+      "id": "w340529365",
+      "name": "Jagadamba Film Hall Battar"
+    },
+    {
+      "id": "w258139964",
+      "name": "Nepal Red Cross Society, Nuwakot District Chapter"
+    },
+    {
+      "id": "r21288273",
+      "name": "Trishuli Medical Institute"
+    }
+  ]
+}

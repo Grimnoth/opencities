@@ -1,0 +1,169 @@
+{
+  "id": "se/gothenburg",
+  "name": "Gothenburg",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "哥德堡",
+      "region": null
+    },
+    "es": {
+      "name": "Gotemburgo",
+      "region": null
+    },
+    "fr": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ja": {
+      "name": "イェーテボリ",
+      "region": null
+    },
+    "de": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "pt": {
+      "name": "Gotemburgo",
+      "region": null
+    },
+    "it": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ko": {
+      "name": "예테보리",
+      "region": null
+    },
+    "hi": {
+      "name": "गोथनबर्ग",
+      "region": null
+    },
+    "pl": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ru": {
+      "name": "Гётеборг",
+      "region": null
+    },
+    "he": {
+      "name": "גטבורג",
+      "region": null
+    },
+    "fi": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ar": {
+      "name": "غوتنبرغ",
+      "region": null
+    },
+    "id": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "tr": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "vi": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "ne": {
+      "name": "Göteborg",
+      "region": null
+    },
+    "th": {
+      "name": "กอเทนเบิร์ก",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    57.7045,
+    11.959
+  ],
+  "reach": 6000,
+  "population": 607882,
+  "populationSource": "https://www.openstreetmap.org/node/25930131",
+  "qualifies": "Gothenburg has about 607,882 people.",
+  "osm": "node/25930131",
+  "wikidata": "Q25287",
+  "style": "stockholm",
+  "maintainers": [
+    "jgerell"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 52356,
+    "drawn": 26000,
+    "recorded": 499,
+    "floors": 4506,
+    "guessed": 20995,
+    "sections": 8665,
+    "bridges": 1649,
+    "trees": 174771,
+    "mappedTrees": 162404
+  },
+  "relief": 99,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Lantmäteriet, Markhöjdmodell, through Mapterhorn",
+      "license": "CC0",
+      "url": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Landmark drawings for OpenCities, by jgerell",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/gothenburg.mjs",
+      "used": "Shapes of Skansen Kronan, the Fish Church, the cathedral, the Museum of Art and Masthugg Church"
+    },
+    {
+      "name": "Landmark drawings for OpenCities, by jgerell",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/gothenburg-liseberg.mjs",
+      "used": "Shapes of Liseberg's rides"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Tree positions and heights"
+    }
+  ],
+  "view": {
+    "at": [
+      57.696,
+      11.9553
+    ],
+    "facing": 25,
+    "distance": 270,
+    "rise": 0.2
+  },
+  "landmarks": [
+    {"id":"w32871212","name":"Skansen Kronan","names":{"fr":"Fortin à la couronne","de":"Redoute Krone","pt":"Skansen Kronan","ru":"Редут Корона","fi":"Skansen Kronan"}},
+    {"id":"r5179991","name":"Liseberg","also":["w772903719"],"wikidata":"Q1413270","facing":120,"shape":[{"ends":[[57.6963,11.9915],[57.6939,11.9938]],"width":130,"low":5,"high":50}],"names":{"zh":"利瑟贝里","es":"Liseberg","fr":"Liseberg","ja":"リセベリ","de":"Liseberg","pt":"Liseberg","it":"Liseberg","ko":"리세베리","pl":"Liseberg","ru":"Лисеберг","fi":"Liseberg","ar":"ليزابيرغ"}},
+    {"id":"w41530300","name":"Fish Church","facing":315,"names":{"es":"Feskekôrka","de":"Feskekôrka","pt":"Feskekörka","ko":"페스케셰르카"}},
+    {"id":"r16887890","name":"Gothenburg Museum of Art","facing":142,"names":{"zh":"哥特堡美術館","es":"Museo de Bellas Artes de Gotemburgo","fr":"Musée des Beaux-Arts de Göteborg","ja":"ヨーテボリ美術館","de":"Göteborgs konstmuseum","pt":"Museu de Arte de Gotemburgo","it":"Göteborgs konstmuseum","ko":"예테보리 미술관","pl":"Muzeum Sztuki w Göteborgu","ru":"Гётеборгский художественный музей","he":"מוזיאון האמנות של גטבורג","fi":"Göteborgin taidemuseo"}},
+    {"id":"w28562919","name":"Masthugg Church","names":{"de":"Masthuggskirche","pt":"Igreja de Masthugget","hi":"मास्टहुगेट चर्च","pl":"Kościół Masthugget","ru":"Церковь Мастуггсчуркан","fi":"Masthuggin kirkko"}}
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "w194026755",
+  "name": "Rectoría de la UABC",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/mexicali.json"
+  ],
+  "notes": "One block on the mapped footprint. The height is estimated and the facade is generic.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.6632198,
+          -115.468668
+        ],
+        [
+          32.6636241,
+          -115.4687026
+        ],
+        [
+          32.6635962,
+          -115.469163
+        ],
+        [
+          32.6631918,
+          -115.4691284
+        ]
+      ],
+      "top": 10.5
+    }
+  ]
+}

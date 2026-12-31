@@ -4,7 +4,9 @@ import { gothic } from './gothic.js';
 import { abbreviate, frenchNames, outerRight } from './names.js';
 const black = '#191a1c', white = '#f3f3ee', green = '#0c593c';
 export function arrow(d, x, y, right, color, scale = 1) {
-    const points = [[0, -3], [19, -3], [19, -7.5], [32, 0], [19, 7.5], [19, 3], [0, 3]];
+    const points = right === 'both'
+        ? [[0, 0], [13, -7.5], [13, -3], [27, -3], [27, -7.5], [40, 0], [27, 7.5], [27, 3], [13, 3], [13, 7.5]]
+        : [[0, -3], [19, -3], [19, -7.5], [32, 0], [19, 7.5], [19, 3], [0, 3]];
     polygon(d, points.map(([a, b]) => [x + (right ? a : 32 - a) * scale, y + b * scale]), color);
 }
 export function sanFrancisco(sign, chinatown = false) {
@@ -36,24 +38,24 @@ export function sanFrancisco(sign, chinatown = false) {
     put(d, run, w / 2, top + (92 + cap) / 2, black, 'center');
     return d;
 }
-export function newYork(sign, background = '#006b4d') {
+export function newYork(sign) {
+    return newYorkBlade(sign, '#006b4d');
+}
+/** `strip` leaves room above the blade, at least `least` wide. */
+export function newYorkBlade(sign, background, strip = 0, least = 0) {
     const { name, suffix } = abbreviate('new-york', sign.name);
     const decomposed = name.normalize('NFD');
     const cap = /\p{M}/u.test(decomposed) ? 46 : 54;
     const main = gothic(name, cap, .89, .132 * 54 / cap, .157);
     const small = gothic(suffix, 27, .9, .131, .16);
     const span = main.width + (suffix ? small.width + 10 : 0);
-    const w = Math.max(207, span + 38);
-    const d = drawing(w, 80, .23);
+    const w = Math.max(207, span + 38, least);
+    const d = drawing(w, 80, .23, strip);
     panel(d, '#e9ebe8', 2);
-    rect(d, 0, 6, w, 68, 0, background);
-    put(d, main, (w - span) / 2, decomposed.includes('\u0327') ? 63 : 67);
-    put(d, small, (w + span) / 2, 40, '#fff', 'right');
+    rect(d, 0, strip + 6, w, 68, 0, background);
+    put(d, main, (w - span) / 2, strip + (decomposed.includes('\u0327') ? 63 : 67));
+    put(d, small, (w + span) / 2, strip + 40, '#fff', 'right');
     return d;
-}
-// Reddish brown in historic districts: https://forgotten-ny.com/2014/04/the-perversity-of-street-sign-replacement/
-export function newYorkHistoric(sign) {
-    return newYork(sign, '#6e3226');
 }
 export function losAngeles(sign) {
     const { name, suffix } = abbreviate('los-angeles', sign.name);

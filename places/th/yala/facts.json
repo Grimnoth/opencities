@@ -1,0 +1,13 @@
+{
+"w952956311":{"name":"Yala Railway Station","use":"train_station"},
+"w1544870140":{"name":"Bank for Agriculture and Agricultural Co-operatives","use":"bank"},
+"w1564662719":{"name":"Yala Central Mosque","use":"place_of_worship"},
+"w1571059213":{"name":"Yala Provincial Hall","use":"townhall"},
+"w1571059214":{"name":"ที่ว่าการอำเภอเมืองยะลา","use":"townhall"},
+"w1571059216":{"name":"Mueang Yala provincial police station","use":"police"},
+"w1571059222":{"name":"ศาลจังหวัดยะลา","use":"courthouse"},
+"w1583108825":{"name":"Yala city Municipality office","use":"public","website":"https://www.yalacity.go.th"},
+"n14425635048":{"name":"Yala Clock Tower"},
+"n2814747825":{"name":"Yala City Pillar Shrine"},
+"n8200156417":{"name":"Wat Khuha Phimuk"}
+}

@@ -54,11 +54,15 @@ Map: OpenCities (opencities.dev), © OpenStreetMap contributors (openstreetmap.o
 | A copy or a large part of the code | **Required:** keep the copyright and license text from [LICENSE](LICENSE) |
 | Only the code, with none of our city data | **Please** also say "Built with [OpenCities](https://opencities.dev)" in your app or README. The MIT License doesn't require this, but it helps the people who build the map |
 
+## Live weather
+
+"Live" in the weather menu of opencities.dev shows data from [MET Norway](https://api.met.no/), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The credit stands in that menu. It isn't part of the city data, and the npm package doesn't load it.
+
 ## What to avoid
 
 - Don't remove, cover or hide the credit on the map.
 - Don't suggest that OpenCities or its contributors made or endorse your project.
-- Don't reuse the music or the avatars from opencities.dev. They aren't in this repository or covered by its licenses.
-- Don't reuse the portraits of the core builders in `site/public/brand/builders`. They belong to the people in them and aren't covered by this repository's licenses.
+- Don't reuse the avatars from opencities.dev. They aren't in this repository or covered by its licenses.
+- Don't reuse the portraits of the core builders and reviewers in `site/public/brand/builders`. They belong to the people in them and aren't covered by this repository's licenses.
 
 Not sure how to credit something? [Open an issue](https://github.com/william-wei-zhu/opencities/issues) and ask.

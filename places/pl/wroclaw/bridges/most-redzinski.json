@@ -1,0 +1,59 @@
+{
+  "id": "most-redzinski",
+  "name": "Rędzin Bridge",
+  "by": "andyszy",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 122,
+      "source": "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2012/3_42_2012/pdf/11_biliszczuk_betonowe_mosty_podwieszane.pdf",
+      "checked": "2026-12-30"
+    }
+  },
+  "deck": 34,
+  "width": 32,
+  "cables": [
+    -15,
+    -2,
+    2,
+    15
+  ],
+  "towerWidth": 38,
+  "color": "#e2e2de",
+  "towerColor": "#bdb9ae",
+  "stays": 20,
+  "crossbars": [
+    31,
+    92
+  ],
+  "legThickness": 2.6,
+  "attach": [
+    62,
+    118
+  ],
+  "towers": [
+    {
+      "at": [
+        51.1572,
+        16.96018
+      ],
+      "top": 122
+    }
+  ],
+  "ends": [
+    [
+      51.15883,
+      16.96278
+    ],
+    [
+      51.15558,
+      16.95759
+    ]
+  ],
+  "shapeSources": [
+    "https://nbi.com.pl/content/uploads/assets/NBI-pdf/2012/3_42_2012/pdf/11_biliszczuk_betonowe_mosty_podwieszane.pdf",
+    "https://en.wikipedia.org/wiki/R%C4%99dzin_Bridge",
+    "https://www.openstreetmap.org/way/374261954"
+  ],
+  "notes": "An article by engineers gives one tower like an H, 122 m high, two spans of 256 m, two decks beside each other and 160 stay cables in four rows. OpenStreetMap has the tower. The places of the bars between the legs, where the cables are fixed and the colors are estimated."
+}

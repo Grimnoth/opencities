@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { stack } from "../src/lib/window.ts";
+import { binsOf, binWidth } from "../src/lib/window.ts";
 import { change, coverageOf, gainHighlights, joinedAt, placeHighlights, realismOf, timedOf, windowOf, wider } from "../src/lib/dashboard.ts";
 
 const NOW = new Date("2026-12-30T12:00:00Z");
@@ -30,6 +30,15 @@ test("a change needs an earlier measurement, and says which way is better", () =
   assert.equal(week.better, true);
   assert.equal(change(two, "all", NOW, false).better, false, "a slower opening is worse");
   assert.deepEqual(change([{ day: "2026-12-01", value: 5 }, { day: "2026-12-02", value: 6 }], "7d", NOW, true), { kind: "same", since: "2026-12-02" });
+});
+
+test("a daily round is compared with the day before at any hour, also before today's", () => {
+  const days = [["2026-12-28", 60], ["2026-12-29", 64], ["2026-12-30", 66]].map(([day, value]) => ({ day, value }));
+  for (const now of ["2026-12-30T00:30:00Z", "2026-12-30T23:30:00Z", "2026-12-31T20:00:00Z"]) assert.deepEqual([change(days, "1d", new Date(now), true).since, change(days, "1d", new Date(now), true).diff], ["2026-12-29", 2], now);
+  assert.equal(change([days[0], days[2]], "1d", NOW, true).diff, 6, "one missed day is no gap");
+  assert.equal(change(days, "1d", new Date("2027-01-01T00:00:00Z"), true).kind, "diff");
+  assert.deepEqual(change(days, "1d", new Date("2027-01-01T01:00:00Z"), true), { kind: "same", since: "2026-12-30" }, "two days without a round");
+  assert.deepEqual(change([{ day: "2026-12-26", value: 1 }, days[2]], "1d", NOW, true), { kind: "none" }, "four days ago is not yesterday");
 });
 
 test("a count starts from nothing, and a percentage of nothing isn't shown", () => {
@@ -175,11 +184,13 @@ test("the ground of all time counts from the project's first day", () => {
   assert.equal(change(c.now.km2, "1d", now, true, true).diff, 0);
 });
 
-test("equal and close visits stack up, so each one is visible", () => {
-  assert.deepEqual(stack([22.2, 22.2, 22.2, 22.2, 22.2, 22.2], 1), [0, 1, 2, 3, 4, 5]);
-  assert.deepEqual(stack([10, 10.5, 11, 11.4, 20], 1), [0, 1, 0, 2, 0], "a dot goes back down as soon as there is room");
+test("a histogram counts every visit once, in steps that are easy to read", () => {
+  assert.deepEqual(binsOf([25, 20, 22.2, 24.9, 70.3], 5), [{ from: 20, to: 25, values: [20, 22.2, 24.9] }, { from: 25, to: 30, values: [25] }, { from: 70, to: 75, values: [70.3] }], "a value on an edge goes in the bar that starts there");
+  assert.deepEqual(binsOf([99, 100], 5, 100), [{ from: 95, to: 100, values: [99, 100] }], "a full score has no bar beyond the scale");
+  assert.deepEqual([128, 1993, 30, 31, 0].map(binWidth), [5, 100, 1, 2, 1]);
   for (const t of JSON.parse(readFileSync(new URL("../src/data/timings.json", import.meta.url), "utf8")).timings.filter((x) => x.each)) {
-    const each = [...t.each].sort((a, b) => a - b), apart = each.at(-1) * 0.035, levels = stack(each, apart);
-    for (const [i, a] of each.entries()) for (const [j, b] of each.entries()) assert.ok(i >= j || levels[i] !== levels[j] || b - a >= apart, `${t.place} ${t.metric}: two visits share a spot`);
+    const bins = binsOf(t.each, binWidth(Math.max(...t.each)));
+    assert.equal(bins.reduce((n, b) => n + b.values.length, 0), t.each.length, `${t.place} ${t.metric}: a visit is missing`);
+    for (const b of bins) assert.ok(b.values.every((v) => v >= b.from && v < b.to), `${t.place} ${t.metric}: a visit is in the wrong bar`);
   }
 });

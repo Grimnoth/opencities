@@ -1,0 +1,40 @@
+{
+  "id": "w355472603",
+  "name": "White house beside the lighthouse on Georges Island",
+  "by": "gdilla",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/355472603",
+    "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+    "https://commons.wikimedia.org/wiki/File:Georges_island.jpg"
+  ],
+  "notes": "The laser scan gives the heights. Colors and the shape of the roof are from a photo taken across the harbor. Windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.6405138,
+          -63.5603013
+        ],
+        [
+          44.6405408,
+          -63.5602445
+        ],
+        [
+          44.6405812,
+          -63.5602824
+        ],
+        [
+          44.6405543,
+          -63.5603392
+        ]
+      ],
+      "top": 3.7,
+      "roof": "gable",
+      "roofHeight": 1.3,
+      "wall": "#e4e1d9",
+      "roofColor": "#a04a3a",
+      "windows": "separate"
+    }
+  ]
+}

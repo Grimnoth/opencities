@@ -1,0 +1,49 @@
+{
+  "w367936897": {
+    "name": "District Development Comittee Udayapur",
+    "use": "public_building"
+  },
+  "w367936900": {
+    "name": "District Technology office udayapur",
+    "use": "public_building"
+  },
+  "w367936912": {
+    "name": "Nepal Red Cross Society, Udayapur",
+    "use": "public_building"
+  },
+  "w367936914": {
+    "name": "Rastraya Banijya Bank",
+    "use": "bank"
+  },
+  "w367936920": {
+    "name": "Triyuga Municipal Office",
+    "use": "public_building",
+    "website": "https://www.triyugamun.gov.np/"
+  },
+  "w751458570": {
+    "name": "समता सकुल",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w780096308": {
+    "name": "Madhu Poli Clinic",
+    "use": "pharmacy"
+  },
+  "w785502123": {
+    "name": "Madan Bhandari Memorial International Convention Center",
+    "use": "social_centre"
+  },
+  "w796358754": {
+    "name": "Triyuga Hospital",
+    "use": "hospital"
+  },
+  "w797209828": {
+    "name": "Triyuga Municipality",
+    "use": "residential",
+    "website": "https://www.triyugamun.gov.np/"
+  },
+  "w943237673": {
+    "name": "Survey Office Gaighat",
+    "use": "government"
+  }
+}

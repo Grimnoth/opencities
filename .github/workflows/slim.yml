@@ -1,6 +1,6 @@
 name: Slim copy
 # Moves the branch "slim" to the newest version of main without its largest map files, and Vercel builds the live site from it. The rules are in docs/shared-map.md.
-# It runs only the code on main. The repository variable SLIM turns it on.
+# It runs only the code on main. The repository variable SLIM turns it on. While SLIM_RELEASE and RELEASE are both on, "Release" makes the copy instead, from versions whose checks passed.
 on:
   push:
     branches: [main]
@@ -12,7 +12,7 @@ permissions:
 concurrency: slim
 jobs:
   slim:
-    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.SLIM == 'on'
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.SLIM == 'on' && !(vars.SLIM_RELEASE == 'on' && vars.RELEASE == 'on')
     # The same key as "Release", because GitHub doesn't let a job's own token push versions that change a workflow.
     environment: merge
     runs-on: ubuntu-latest

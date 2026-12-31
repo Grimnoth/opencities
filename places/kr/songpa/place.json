@@ -28,6 +28,7 @@
   "qualifies": "Songpa has about 661,515 people.",
   "osm": "relation/2419954",
   "wikidata": "Q50415",
+  "within": { "city": "Seoul", "wikidata": "Q8684", "source": "https://en.wikipedia.org/wiki/Songpa_District", "checked": "2026-12-30" },
   "style": "hong-kong",
   "maintainers": [
     "andyszy"
@@ -71,6 +72,10 @@
     {"id":"r16563734","name":"Olympic Park World Peace Gate","names":{"zh":"和平之門","ko":"평화의 문"}},
     {"id":"w75956855","name":"KSPO Dome","names":{"zh":"首尔奥林匹克体操竞技场","es":"Olympic Gymnastics Arena","ja":"ソウルオリンピック体操競技場","de":"Olympic Gymnastics Arena","pt":"Olympic Gymnastics Arena","it":"Olympic Gymnastics Arena","ko":"올림픽체조경기장","pl":"Olympic Gymnastics Arena","ar":"ساحة الجمباز الأولمبية","id":"Olympic Gymnastics Arena","vi":"Sân vận động Olympic Gymnastics"}},
     {"id":"w415026027","name":"Seoul Baekje Museum","names":{"zh":"漢城百濟博物館","ja":"漢城百済博物館","ko":"한성백제박물관"}}
+  ],
+  "blossoms": {"from": "04-02", "to": "04-06", "source": "https://mediahub.seoul.go.kr/archives/2013980", "checked": "2026-12-30"},
+  "famousTrees": [
+    {"species": "Prunus x yedoensis", "parks": [[37.5085, 127.1]], "count": 1000, "source": "https://mediahub.seoul.go.kr/archives/2013980", "checked": "2026-12-30"}
   ],
   "sources": [
     {

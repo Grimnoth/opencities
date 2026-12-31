@@ -1,5 +1,5 @@
 /** Each contributed file, by its path without `places/` and `.json`, as prepare.mjs lists them. */
-export type Works = Record<string, { name: string; /** The same thing in two files, such as a building's facts and its 3D model, counts once. */ id: string; /** How much detail it has. */ size: number; /** Who made it. */ by?: string }>;
+export type Works = Record<string, { name: string; /** The same thing in two files, such as a building's facts and its 3D model, counts once. */ id: string; /** How much detail it has. */ size: number; /** Who made it. */ by?: string; /** It came from its maker's own project, so whoever opened the pull request only brought it here. */ imported?: boolean }>;
 export type Changed = { filename: string; status: string };
 type Place = { id: string; name: string };
 /** What a postcard of a pull request should show, so the picture is of the thing its words name: one thing (`work` is its file without `places/` and `.json`), a new place's opening view, or nothing in particular among the places it changed. */
@@ -22,6 +22,14 @@ export function ownOf(user: string, files: Changed[], people: Maker[]): Changed[
     return makers.length && makers.every((c) => c.pulls.length && c.user.toLowerCase() !== user.toLowerCase());
   });
   return files.filter((f) => !foreign.some((folder) => f.filename.startsWith(folder)));
+}
+
+const WORK = /^places\/[^/]+\/[^/]+\/(?:buildings|models|bridges|businesses)\/[^/]+\.json$/;
+/** What a pull request's author did themselves: without the buildings that they imported, whose makers get the credit. Null when nothing else is left. */
+export function withoutImports(user: string, files: Changed[], works: Works): Changed[] | null {
+  const own = files.filter(({ filename: f, status }) => { const w = status === "added" && WORK.test(f) ? works[f.slice(7, -5)] : undefined; return !(w?.imported && w.by?.toLowerCase() !== user.toLowerCase()); });
+  if (own.length === files.length) return files;
+  return own.some((f) => !f.filename.startsWith("places/") || WORK.test(f.filename) || (f.status === "added" && f.filename.endsWith("/place.json"))) ? own : null;
 }
 
 /** Says what one merged pull request did, from the files it changed. */

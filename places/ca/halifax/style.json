@@ -1,0 +1,9 @@
+{
+  "about": "Painted wooden houses in white, grey, blue-green and ochre, brown ironstone and sandstone, a little brick, and grey flat roofs over cool green ground. Chosen from written descriptions in Canada's registers of historic places and not from photos, so typical and not measured.",
+  "walls": ["#e4e1d8", "#c9c5bb", "#b9bfc0", "#d3c6a8", "#a9a196", "#9c6a58", "#93a5a6", "#c2b49c"],
+  "roofs": ["#8b8c8c", "#a3a29d", "#75777a", "#b0aca3"],
+  "ground": "#a3a592",
+  "road": "#64666a",
+  "green": "#66814f",
+  "glass": 0.3
+}

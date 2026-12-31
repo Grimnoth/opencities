@@ -1,0 +1,9 @@
+{
+  "about": "Narrow concrete buildings with shops, offices and homes from the 1950s to the 1980s. How old each one is isn't recorded here, so the style goes by size and height, and the balconies, stairs and colors are typical.",
+  "rules": [
+    {"style": "tokyo-concrete", "height": [8, 34], "size": [30, 420], "share": 0.8, "area": [[35.686, 139.758], [35.686, 139.79], [35.7145, 139.79], [35.7145, 139.758]], "source": "https://www.noahpinion.blog/p/secrets-of-japanese-urbanism-part", "checked": "2026-12-30"},
+    {"style": "tokyo-concrete", "height": [8, 34], "size": [30, 420], "share": 0.8, "area": [[35.7145, 139.775], [35.7145, 139.8], [35.722, 139.8], [35.722, 139.775]], "source": "https://www.noahpinion.blog/p/secrets-of-japanese-urbanism-part", "checked": "2026-12-30"},
+    {"style": "tokyo-concrete", "height": [8, 34], "size": [30, 420], "share": 0.8, "area": [[35.686, 139.692], [35.686, 139.722], [35.703, 139.722], [35.703, 139.692]], "source": "https://www.noahpinion.blog/p/secrets-of-japanese-urbanism-part", "checked": "2026-12-30"},
+    {"style": "tokyo-concrete", "height": [8, 34], "size": [30, 420], "share": 0.8, "area": [[35.654, 139.692], [35.654, 139.708], [35.668, 139.708], [35.668, 139.692]], "source": "https://www.noahpinion.blog/p/secrets-of-japanese-urbanism-part", "checked": "2026-12-30"}
+  ]
+}

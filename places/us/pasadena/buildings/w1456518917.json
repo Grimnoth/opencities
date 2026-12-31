@@ -1,0 +1,40 @@
+{
+ "id": "w1456518917",
+ "name": "Keck Medicine of USC",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 18.9,
+   "source": "https://ww2.cityofpasadena.net/2021%20Agendas/Mar_08_21/AR%209.pdf",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1456518917",
+  "https://ww2.cityofpasadena.net/2021%20Agendas/Mar_08_21/AR%209.pdf"
+ ],
+ "notes": "Newer than the 2023 laser scan. The city's staff report of 2021 gives four stories and a proposed height of 62 feet. The outline is from OpenStreetMap. Walls and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     34.135154,
+     -118.150226
+    ],
+    [
+     34.135158,
+     -118.149716
+    ],
+    [
+     34.135679,
+     -118.149721
+    ],
+    [
+     34.135675,
+     -118.150231
+    ]
+   ],
+   "top": 18.9
+  }
+ ]
+}

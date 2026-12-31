@@ -1,4 +1,4 @@
-// Tools shared by the scripts that draw Stockholm's old town: a building's own axes, and upright fronts with windows, arches, railings and figures.
+// Tools shared by the scripts that draw places in Sweden: a building's own axes, and upright fronts with windows, arches, railings and figures.
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -13,7 +13,7 @@ import { addLandmark, addToScene, saveModel } from "../../../packages/opencities
 import { glb, shape } from "./tools.mjs";
 
 
-const { PI, cos, sin, round } = Math, folder = fileURLToPath(new URL("../../../places/se/stockholm/", import.meta.url));
+const { PI, cos, sin, round } = Math, folder = fileURLToPath(new URL(`../../../places/se/${process.env.PLACE ?? "stockholm"}/`, import.meta.url));
 export const read = (f) => JSON.parse(readFileSync(folder + f, "utf8"));
 const { from } = project(read("place.json").center), ground = groundFrom(read("scene.json").hills);
 

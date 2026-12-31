@@ -1,1 +1,1 @@
-{ "$schema": "https://openapi.vercel.sh/vercel.json", "git": { "deploymentEnabled": { "main": false, "release": false } }, "crons": [{ "path": "/api/wishes/round", "schedule": "20 9 * * *" }] }
+{ "$schema": "https://openapi.vercel.sh/vercel.json", "git": { "deploymentEnabled": { "**": false, "slim": true } }, "crons": [{ "path": "/api/wishes/round", "schedule": "20 9 * * *" }] }

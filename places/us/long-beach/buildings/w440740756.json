@@ -1,0 +1,21 @@
+{
+  "id": "w440740756",
+  "name": "Long Beach Museum of Art",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/440740756",
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+    "https://lbma.org/about/anderson-house"
+  ],
+  "notes": "The house of 1911. The outline is OpenStreetMap's, and the roofs were measured in the USGS laser scan CA_LosAngeles_1_B23, whose highest point is about 12 m above the lawn. The museum's page says the first floor is clinker brick and the second is wood shingles. The roof's color follows the USDA's aerial photo. The wall colors, the windows and where the brick ends are estimated. The low roofs on the ocean side are drawn as one. The exhibition pavilion of 2000 is a separate building.",
+  "sections": [
+    {"outline":[[33.7634605,-118.1649558],[33.7633939,-118.1646484],[33.7634991,-118.1646154],[33.7635657,-118.1649229]],"top":4.2,"wall":"#8a5a48","windows":"separate","roofColor":"#6c5750"},
+    {"outline":[[33.7634738,-118.1649483],[33.7634083,-118.1646461],[33.7634978,-118.1646181],[33.7635633,-118.1649203]],"base":4.2,"top":11.9,"roof":"gable","roofHeight":3.7,"wall":"#6f5a45","windows":"separate","roofColor":"#6c5750"},
+    {"outline":[[33.7635269,-118.164868],[33.7635088,-118.1647844],[33.7635636,-118.1647672],[33.7635817,-118.1648509]],"top":9.6,"roof":"gable","ridge":"short","roofHeight":2.4,"wall":"#8a5a48","windows":"separate","roofColor":"#6c5750"},
+    {"outline":[[33.7635,-118.1647436],[33.7634812,-118.1646568],[33.7635299,-118.1646416],[33.7635486,-118.1647283]],"top":9,"roof":"gable","ridge":"short","roofHeight":2.2,"wall":"#8a5a48","windows":"separate","roofColor":"#6c5750"},
+    {"outline":[[33.763403,-118.1649046],[33.7633854,-118.1648231],[33.7634566,-118.1648007],[33.7634743,-118.1648823]],"top":10.4,"roof":"gable","ridge":"short","roofHeight":2.4,"wall":"#6f5a45","windows":"separate","roofColor":"#6c5750"},
+    {"outline":[[33.7634365,-118.1649477],[33.7634256,-118.1648975],[33.7634656,-118.164885],[33.7634765,-118.1649352]],"top":5.4,"wall":"#8a5a48","windows":"separate","roofColor":"#6c5750"},
+    {"outline":[[33.7634071,-118.1648162],[33.7633668,-118.1646301],[33.7634042,-118.1646184],[33.7634445,-118.1648045]],"top":5.1,"wall":"#8a5a48","windows":"separate","roofColor":"#6c5750"}
+  ]
+}

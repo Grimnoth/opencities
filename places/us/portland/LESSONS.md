@@ -31,3 +31,63 @@ Keep the four map IDs. The shop covers the whole block, but the first tour stop 
 Check the door from both directions in Walk. A solid building section for the steps can block the path under the canopy. Open geometry draws the treads and handrails. Three floor strips carry the walker up to the landing from the low side and along the incline from the high side. The strips have rounded ends, so check the approaches a little off center as well.
 
 After rebuilding Portland’s scene, run `node site/scripts/art/portland-powells.mjs places/us/portland` from the repository root. If either entrance outline moves, refit its local coordinates first. The script checks both rings before writing.
+
+# West Hills canopy
+
+Run `node site/scripts/art/portland-west-hills.mjs` after the Pittock grounds on the matching Portland map. The adjacent survey stores 48 refitted positions near Pittock, 14,900 height and shape changes at existing centres and 7,868 additional positions. It keeps the 55 grounds records intact. The script preserves trees appended outside the survey area. If the original records change or new centres overlap the area, rematch the survey before rebuilding. Keep the order because the viewer varies each crown by its record number.
+
+In the [survey](../../../site/scripts/art/portland-west-hills.json), each move is a zero-based index, x, y and packed height. Each resize is an index and packed height. Additions omit the index. Coordinates are half metres east and north of the city centre. The last value is the crown code times 1,000 plus height in decimetres.
+
+Subtract interpolated local ground from the laser returns before comparing the two sides of a ravine. An isolated high return can be a branch. Check the shoulders of the crown, a later photo and nearby records before adding a centre. We compared 1 m and 2 m grids where they overlap and subtracted the outer grid’s median 0.85 m excess. Tall, locally prominent peaks favoured cones. Broad shoulders favoured spreading crowns. Check park and trail boundaries again after rounding.
+
+From town, look past Pittock to the saddle above Balch Creek. Check the same hill from the other side for roofs and grass openings. Near Leif Erikson Drive the lower broad crowns should leave gaps below the taller conifers. Keep the east lawn and the approach to the overlook open.
+
+## Survey sources
+
+Checked December 28–29, 2026. This survey covers Pittock Acres and wooded slopes to the west and north in the Portland map. Heights, centres and the mix of broad and pointed forms are estimates. The tree records describe visible crowns, without identifying individual species.
+
+- The Oregon Lidar Consortium’s [2019 Portland Metro survey](https://www.fisheries.noaa.gov/inport/item/71982), via [USGS 3DEP](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/OR_OLCMetro_2019/ept.json), supplies public-domain ground and high returns. Subtract the local ground surface from the tops. Compare the surrounding canopy on overlapping 1 m and 2 m grids. Favour existing tree positions. Look for separate high points under continuous cover where the map is sparse.
+- The [Oregon Statewide Imagery Program](https://www.oregon.gov/eis/geo/Pages/statewide-data-initiatives.aspx) makes its imagery available for public use. The [2024 service](https://imagery.oregonexplorer.info/arcgis/rest/services/OSIP_2024/OSIP_2024_WM/ImageServer) credits the Oregon Imagery Framework Implementation Team and Surdex. We used the summer image to exclude openings, roofs and areas where cover had changed. No imagery is included.
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Bound new centres to [Forest Park](https://www.openstreetmap.org/relation/1760140), [Pittock Acres](https://www.openstreetmap.org/way/130708133), [Pittock Bird Sanctuary](https://www.openstreetmap.org/way/130712882), [Collins](https://www.openstreetmap.org/way/130712883), [Uhtoff](https://www.openstreetmap.org/way/450106121) and [Kehoe](https://www.openstreetmap.org/way/1115106621). Mapped woods also guide changes at existing centres. Screen out buildings, developed land, roads, water and clearings.
+- At Pittock check the [lot](https://www.openstreetmap.org/way/5510644), [drive](https://www.openstreetmap.org/way/114741008), [service road](https://www.openstreetmap.org/way/125433417), [trail](https://www.openstreetmap.org/way/149061058), [crossing](https://www.openstreetmap.org/way/149061059) and [lower trail](https://www.openstreetmap.org/way/741577920). Farther north use the [Leif Erikson Drive](https://www.portland.gov/parks/leif-erikson-south) centreline for clearance, ways [997778172](https://www.openstreetmap.org/way/997778172), [997778173](https://www.openstreetmap.org/way/997778173), [105407029](https://www.openstreetmap.org/way/105407029) and [115685915](https://www.openstreetmap.org/way/115685915).
+- Portland Parks & Recreation’s [Forest Park assessment, PDF pages 13–15](https://www.portland.gov/sites/default/files/2020-09/forest-park-dfc-2011.pdf#page=13) describes mixed stands by canopy cover. Those figures do not count stems. [EncMstr’s Wildwood trail photo](https://commons.wikimedia.org/wiki/File:Forest_park_wildwood_trail_in_early_summer_P2860.jpeg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), helped check layering and path clearance.
+
+# Pittock Mansion
+
+Fit each pair of wing planes before estimating the diagonal ridge. Isolate the returns projecting above those planes to find the dormers and stacks. Use the radius at several heights for the conical roofs. Trees near the service end also produce high returns, so check for a cap and a shaft in photographs.
+
+The carriage porch has a room over it. Keep its drive outside the solid house outline and include the supporting piers separately. Check the landing and stair toe against the triangles of the hill, since the ground height used to place a model can differ from the visible surface.
+
+Run `node site/scripts/art/portland-pittock-mansion.mjs places/us/portland modeselektr` from the repository root. An optional last argument writes the GLB for inspection. If the map center or ground changes, refit the local origin and datum first.
+
+Pass a separate plain GLB to the landmark builder. The measured hips, cones, chimneys and porch carry the silhouette across the valley. A generic reduction preserved thousands of triangles of trim that were invisible from there. Check the six pick outlines and their heights again because the builder derives their tops from the light mesh.
+
+The view when arriving from town can put one turret behind the other. The bearing of 234° for this stop looks across the lawn at both towers, a little off the 244.7° centerline to show the carriage wing.
+
+## Pittock grounds
+
+Run `node site/scripts/art/portland-pittock-grounds.mjs` from the repository root after the mansion, with Python 3, NumPy and Shapely 2.1 available. The adjacent survey JSON keeps the fitted elevations and local path lines. Retain the original 282.8 m house anchor. Refit the samples before using a different city center, grid or house datum.
+
+Cut the paving against every terrain triangle it crosses. A wide strip with only its outside edges sampled can disappear in the middle of a bend. Test the walking line through the porch opening and both ways across the fan steps. The rounded end of a high floor strip can project across the final risers. Continue each curved strip down to the toe to remove that drop.
+
+Check the whole veranda rim against the walking floor, including the bends around both turrets. At 9.65 m east and 10 m north of the house origin the floor should be at 284.19 m. A 2 m strip reaches 1.8 m to each side in `pavedOn`. Keep that reach clear of the first riser. Walk both curved flights up and down, including the outer corners of the fan.
+
+Inspect the small file from the lawn bench and at the viewing rail. Reducing a mass of flower heads and the slender steel furniture together can remove the bench legs. Thin the flowers first and retain the painted frame faces. Moving only misplaced trees within their existing slots also keeps the rest of the city's variations stable.
+
+# Pioneer Courthouse Square
+
+Fit the ground to the two actual platform lips in rails.json. The street height alone leaves a drop beside the trains. The renderer and the walking map round their vertices differently. A sliver of exposed terrain on Morrison dropped the walker over a metre in a single step. Tucking the edge 24 mm underneath the platform closed the gap. Check both directions and a little to each side of the route.
+
+Use the same triangles to set out paving and carry a person. The south landing has a different slope and radius from both banks of steps. Let each bank lose steps as it narrows. Keep the small distant click target over the entrance so the open floor leaves the café and courthouse easy to select. Rebuild with `node site/scripts/art/portland-pioneer-square.mjs places/us/portland` after regenerating Portland and check the platform coordinates before accepting a new rail map.
+
+Check the lectern and entrance separately. Some LiDAR cells at the fountain contain both the lower walk and the upper coping. A median across both can put a step in midair. Follow the stair from the west and the dry walk from the east. Keep the transverse brick courses, grate and rail feet on the drawing surface so they do not change the walking grade.
+
+A correct plan area alone missed a gap at the foot of the lectern. Split the long side of a floor triangle where another triangle ends against it before rounding to latitude and longitude. After including the rim, each plan edge should occur twice. Keep the two different elevations along a real drop. Sample the joints themselves as well as the regular grid.
+
+Inspect repeated patterns on the small model at walking height. Simplifying the individual chess squares bent their rows on the angled boards. A generated grid on one flat surface kept all eight rows straight and needed fewer triangles.
+
+Keep the full survey rim for the floor. The ground cut can skip points along a straight street if the new line stays inside that rim after rounding to map millimetres. Check the narrow strip against the actual MAX platforms. The floor search takes the first matching piece in each 8 m cell. Keep its fallback first and try pieces covering more of each cell before thin slivers. Compare heights on the joints before accepting a new order.
+
+### Convention Center approaches
+
+See [the sources and rebuild command](../../../site/scripts/art/portland-occ-plaza.mjs). The plaza has to agree with both the model and the walk. In `scene.floors` a width of 2 metres also picks up 0.8 m on each side and rounded ends. Test sideways as well as along a strip, especially at the turn toward the MLK doors. Keep the six garden IDs single-sourced. When another Portland project lands, start from its newest scene, regenerate the plaza and compare the other floor and model records. Preserve the compact lines in the Square's pit data.

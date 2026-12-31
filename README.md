@@ -118,9 +118,10 @@ Your copy keeps every map file itself, and needs no storage or keys. It works wi
 Every city and park uses the same viewer, so these rules apply to all of them:
 
 - **Show the first view first.** A map is cut into squares. The ones in view load first, the rest follow, and nothing off screen is drawn. This happens by itself for every place.
-- **Stay within the limits.** On a phone, a place should open in about 2 seconds, never freeze for longer than 0.2 seconds, also on someone's first visit, and take at most 250 MB of graphics memory and 150 MB of page memory. `npm run speed -- fr/paris` measures it, with `FIRST=1` in front for a first visit, and `npm run check` refuses a place that takes too much graphics memory.
+- **Aim for these numbers.** On a phone, a place should open in about 2 seconds, never freeze for longer than 0.2 seconds, also on someone's first visit, and take at most 250 MB of graphics memory and 150 MB of page memory. For a city or a building they are goals: nobody has to measure them, and anyone can make a place faster later. For a change to code that every place uses, they are limits. `npm run speed -- fr/paris` measures them, with `FIRST=1` in front for a first visit.
+- **One of them always counts.** `npm run check` refuses a place that takes more than 250 MB of graphics memory, because a phone's browser can reload the page then.
 - **Never trade looks for speed.** Pictures before and after a speed change must match.
-- **Keep the whole place light.** Its map, photos and trees add up to at most 10 MB. `npm run check` measures it.
+- **Keep the whole place light.** The goal for its map, photos and trees is 10 MB together. `npm run check` measures it and tells you when a place is over, but never refuses it for that.
 - **Add as much detail as you like.** People see it up close, and a simple version from far away. Add a landmark with `npm run landmark`, which makes a light shape for the map and a detailed one that waits until someone comes near.
 - **Store each corner once.** Buildings, bridges and landmarks share the corners of their walls and roofs, which takes about a quarter less memory. `npm test` checks this.
 - **Test the biggest places.** After changing the viewer, measure Paris and London and compare them with the version before.
@@ -135,8 +136,14 @@ Every city and park uses the same viewer, so these rules apply to all of them:
 
 [Everyone who has built OpenCities, and what they added](https://opencities.dev/contributors). The newest change comes first, beside a globe that shows the map grow. [Still open](https://opencities.dev/contribute?tab=open) shows the large cities that nobody has built yet. The page updates itself when a pull request is merged, and each pull request gets its own certificate to share.
 
+## Sponsors
+
+![Exa logo](https://exa.imgix.net/site/brand/exa-mark-email.png)
+
+Sponsored by **Exa**, the search engine for AI. [Try Exa Search →](<https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_d8fbcdd75ce5eda7aa084fdfe76f09ee>)
+
 ## Licenses
 
 The code is [MIT](LICENSE). The city data is mostly [ODbL](DATA-LICENSE.md): credit OpenStreetMap and OpenCities, and share improvements to the data under the same license. Keep the credit line that the viewer shows. [ATTRIBUTION.md](ATTRIBUTION.md) explains how to credit OpenCities. **Using it at a company?** [Read what you can do and what you must do](docs/companies.md).
 
-Don't reuse the portraits of the core builders in `site/public/brand/builders`. They belong to the people in them and aren't covered by this repository's licenses.
+Don't reuse the portraits of the core builders and reviewers in `site/public/brand/builders`. They belong to the people in them and aren't covered by this repository's licenses.

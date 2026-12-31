@@ -1,0 +1,38 @@
+{
+ "id": "w223981022",
+ "name": "Fernie City Hall",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/223981022"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. Windows and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.5043111,
+     -115.0628524
+    ],
+    [
+     49.5041067,
+     -115.0630498
+    ],
+    [
+     49.5040382,
+     -115.0628816
+    ],
+    [
+     49.5042426,
+     -115.0626842
+    ]
+   ],
+   "top": 13,
+   "roof": "gable",
+   "roofHeight": 3,
+   "wall": "#8f4f41",
+   "windows": "separate",
+   "roofColor": "#5b5f63"
+  }
+ ]
+}

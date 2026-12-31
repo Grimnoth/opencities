@@ -92,7 +92,7 @@
   "qualifies": "Fort Myers has about 68,190 people.",
   "osm": "relation/118879",
   "wikidata": "Q506451",
-  "style": "pattaya",
+  "style": "florida",
   "maintainers": [
     "unbowedgod"
   ],
@@ -141,6 +141,9 @@
   "relief": 5,
   "built": "2026-12-27",
   "added": "2026-12-27",
+  "famousTrees": [
+    {"species": "Roystonea regia", "streets": ["McGregor Boulevard"], "rows": true, "apart": 13, "tall": 18, "source": "https://www.hmdb.org/m.asp?m=282822", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",

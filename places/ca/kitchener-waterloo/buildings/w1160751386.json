@@ -1,0 +1,13 @@
+{
+ "id": "w1160751386",
+ "name": "Union Towers",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 93.6,
+   "source": "https://urbantoronto.ca/database/projects/station-park-union-towers.51416",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "Height and floors are the taller tower's. The other has 18 floors, and its height is estimated from them. SkyscraperPage gives 303 ft (92.4 m) for the taller roof, from an elevation drawing."
+}

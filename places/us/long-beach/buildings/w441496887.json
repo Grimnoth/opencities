@@ -1,0 +1,49 @@
+{
+  "id": "w441496887",
+  "name": "Carousel",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/441496887"
+  ],
+  "notes": "The USGS laser scan CA_LosAngeles_1_B23 sees a roof that rises from about 4 m at its edge to 10.1 m in the middle. The map says 12.9 m. Colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.7638254,
+          -118.1931517
+        ],
+        [
+          33.7638703,
+          -118.1930976
+        ],
+        [
+          33.7639332,
+          -118.1930976
+        ],
+        [
+          33.7639781,
+          -118.1931517
+        ],
+        [
+          33.7639781,
+          -118.193276
+        ],
+        [
+          33.7638703,
+          -118.1932814
+        ],
+        [
+          33.7638254,
+          -118.1932273
+        ]
+      ],
+      "top": 10.1,
+      "roof": "pointed",
+      "roofHeight": 6,
+      "windows": "none",
+      "wall": "#d9d3c6"
+    }
+  ]
+}

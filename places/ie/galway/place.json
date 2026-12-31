@@ -1,0 +1,152 @@
+{
+  "id": "ie/galway",
+  "name": "Galway",
+  "region": "Connacht",
+  "country": "Ireland",
+  "names": {
+    "zh": {
+      "name": "戈尔韦",
+      "region": "Connacht"
+    },
+    "es": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "fr": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "ja": {
+      "name": "ゴールウェイ",
+      "region": "Connacht"
+    },
+    "de": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "pt": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "it": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "ko": {
+      "name": "골웨이",
+      "region": "Connacht"
+    },
+    "hi": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "pl": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "ru": {
+      "name": "Голуэй",
+      "region": "Connacht"
+    },
+    "he": {
+      "name": "גולוויי",
+      "region": "Connacht"
+    },
+    "fi": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "ar": {
+      "name": "غالواي",
+      "region": "Connacht"
+    },
+    "id": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "tr": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "vi": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "ne": {
+      "name": "Galway",
+      "region": "Connacht"
+    },
+    "th": {
+      "name": "กอลเวย์",
+      "region": "Connacht"
+    }
+  },
+  "kind": "city",
+  "center": [
+    53.27441,
+    -9.04906
+  ],
+  "reach": 5000,
+  "population": 75529,
+  "populationSource": "https://www.openstreetmap.org/relation/1390623",
+  "qualifies": "Galway has about 75,529 people.",
+  "osm": "relation/1390623",
+  "wikidata": "Q129610",
+  "style": "galway",
+  "maintainers": [
+    "6cubed"
+  ],
+  "view": {
+    "at": [
+      53.27515,
+      -9.05758
+    ],
+    "facing": 235,
+    "distance": 340,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      53.27545,
+      -9.0565
+    ],
+    "facing": 245,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w150786580","name":"Galway Cathedral","wikidata":"Q1736186","names":{"zh":"戈爾韋主教座堂","es":"Catedral de Nuestra Señora Asunta al Cielo y San Nicolás","fr":"Cathédrale Notre-Dame de Galway","de":"Kathedrale von Galway","it":"Cattedrale di Nostra Signora Assunta in Cielo e San Nicola","pl":"Katedra Wniebowzięcia Najświętszej Maryi Panny i św. Mikołaja w Galway","ru":"Голуэйский кафедральный собор","id":"Katedral Galway","tr":"Galway Katedrali"}},
+    {"id":"w36783334","name":"Spanish Arch","wikidata":"Q25567","names":{"es":"Arco español de Galway","ja":"スパニッシュ・アーチ","de":"Spanish Arch"}},
+    {"id":"w128910161","name":"St. Nicholas' Collegiate Church","wikidata":"Q1291423","names":{"zh":"聖尼古拉協同教堂","de":"St. Nicholas’ Collegiate Church","it":"Collegiata di San Nicola","hi":"सेंट निकोलस कॉलेजिएट चर्च"}},
+    {"id":"r13170686","name":"The Quadrangle","wikidata":"Q55046197","names":{}},
+    {"id":"w141749934","name":"Galway Atlantaquaria","wikidata":"Q137573655","names":{}}
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 33476,
+    "drawn": 26000,
+    "recorded": 10,
+    "floors": 10735,
+    "guessed": 15255,
+    "sections": 839,
+    "bridges": 16,
+    "trees": 66227,
+    "mappedTrees": 14463
+  },
+  "relief": 70,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

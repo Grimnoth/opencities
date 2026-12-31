@@ -1,0 +1,7 @@
+{
+  "about": "Wooden plantation houses and cottages of the 1910s to 1930s in the older neighborhoods. Which house is one isn't recorded here, so the style goes by size and height, and the porches and colors are typical.",
+  "rules": [
+    {"style": "plantation", "height": [3, 6.2], "size": [60, 330], "share": 0.7, "area": [[21.274, -157.812], [21.274, -157.787], [21.293, -157.787], [21.293, -157.812]], "source": "https://sah-archipedia.org/node/83537", "checked": "2026-12-30"},
+    {"style": "plantation", "height": [3, 6.2], "size": [60, 330], "share": 0.7, "area": [[21.3, -157.835], [21.3, -157.8], [21.322, -157.8], [21.322, -157.835]], "source": "https://sah-archipedia.org/node/83537", "checked": "2026-12-30"}
+  ]
+}

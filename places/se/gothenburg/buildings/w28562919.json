@@ -1,0 +1,16 @@
+{
+  "id": "w28562919",
+  "name": "Masthugg Church",
+  "by": "jgerell",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/28562919",
+    "https://commons.wikimedia.org/wiki/File:Masthuggskyrkan_September_2014_05.jpg"
+  ],
+  "notes": "Kept to plain volumes in one wall color on purpose, because the architect may still be protected by copyright until the end of 2028. See LESSONS.md. The heights are estimated from the photos.",
+  "sections": [
+    {"outline":[[57.696972,11.937045],[57.69694,11.937838],[57.69713,11.937865],[57.697163,11.937072]],"top":21,"roof":"gable","roofColor":"#9a4c36","roofHeight":14.6,"wall":"#95503a","windows":"none"},
+    {"outline":[[57.696883,11.93747],[57.696873,11.937697],[57.696945,11.937707],[57.696954,11.937481]],"top":7,"roof":"flat","roofColor":"#9a4c36","wall":"#95503a","windows":"none"},
+    {"outline":[[57.697259,11.937489],[57.697244,11.937866],[57.697357,11.937883],[57.697372,11.937506]],"top":14,"roof":"gable","roofColor":"#9a4c36","roofHeight":7,"wall":"#95503a","windows":"none"},
+    {"outline":[[57.697145,11.937517],[57.697136,11.937728],[57.697249,11.937744],[57.697258,11.937533]],"top":60,"roof":"pointed","roofHeight":20,"roofColor":"#6f8f7f","wall":"#95503a","windows":"none"}
+  ]
+}

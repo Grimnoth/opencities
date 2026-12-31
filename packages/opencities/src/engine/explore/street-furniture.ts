@@ -38,8 +38,8 @@ export function streetFurniture(scene: THREE.Scene, world: World, roads: Roads, 
   function* begin(x: number, z: number) { yield* plan.index({ x, z }); yield* make(true); }
   function* finish() { yield* plan.index(); whole = true; yield* make(false); }
   function* make(plain: boolean) {
-    for (const shape of ["hydrant", "bin", "bench", "seat", "planter"] as const) {
-      if (!file.spots[shape === "seat" ? "bench" : shape].length && (shape === "seat" || !file.fill.includes(shape))) continue;
+    for (const shape of ["hydrant", "bin", "bench", "seat", "planter", "wallace"] as const) {
+      if (!(file.spots[shape === "seat" ? "bench" : shape] ?? []).length && (shape === "seat" || !file.fill.includes(shape))) continue;
       const g = yield* furnitureShape(shape, plain);
       g.setAttribute("aFirst", new THREE.InstancedBufferAttribute(new Float32Array(most), 1));
       const mesh = new THREE.InstancedMesh(g, material, most);

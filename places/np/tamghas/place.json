@@ -1,0 +1,165 @@
+{
+  "id": "np/tamghas",
+  "name": "Tamghas",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "Tamghas",
+      "region": "蓝毗尼省"
+    },
+    "es": {
+      "name": "Tamghas",
+      "region": "Provincia de Lumbini"
+    },
+    "fr": {
+      "name": "Tamghas",
+      "region": "Lumbini"
+    },
+    "ja": {
+      "name": "タムガス",
+      "region": "ルンビニ州"
+    },
+    "de": {
+      "name": "Tamghas",
+      "region": "Provinz Lumbini"
+    },
+    "pt": {
+      "name": "Tamghas",
+      "region": "Província de Lumbini"
+    },
+    "it": {
+      "name": "Tamghas",
+      "region": "Provincia No. 5"
+    },
+    "ko": {
+      "name": "Tamghas",
+      "region": "룸비니주"
+    },
+    "hi": {
+      "name": "Tamghas",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "pl": {
+      "name": "Tamghas"
+    },
+    "ru": {
+      "name": "Tamghas",
+      "region": "Лумбини-Прадеш"
+    },
+    "he": {
+      "name": "Tamghas"
+    },
+    "fi": {
+      "name": "Tamghas"
+    },
+    "ar": {
+      "name": "Tamghas"
+    },
+    "id": {
+      "name": "Tamghas",
+      "region": "Provinsi Nomor 5"
+    },
+    "tr": {
+      "name": "Tamghas",
+      "region": "Lumbini"
+    },
+    "vi": {
+      "name": "Tamghas"
+    },
+    "ne": {
+      "name": "तम्घास",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "th": {
+      "name": "Tamghas"
+    }
+  },
+  "kind": "city",
+  "center": [
+    28.0687,
+    83.24844
+  ],
+  "reach": 4000,
+  "population": 14845,
+  "populationSource": "https://www.openstreetmap.org/node/2462935816",
+  "qualifies": "Tamghas has about 14,845 people.",
+  "osm": "node/2462935816",
+  "wikidata": "Q3091596",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 5451,
+    "drawn": 5451,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 5451,
+    "sections": 1,
+    "bridges": 0,
+    "trees": 44133,
+    "mappedTrees": 0
+  },
+  "relief": 1204,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w308998814",
+    "w350408917",
+    "w1253185167"
+  ],
+  "view": {
+    "at": [
+      28.06732,
+      83.2465
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      28.06712,
+      83.2465
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w309001921",
+      "name": "Resunga Nagarpalika Office"
+    },
+    {
+      "id": "w327729320",
+      "name": "District Administrative Office"
+    },
+    {
+      "id": "w302698092",
+      "name": "Shiva Shakti Chalachitra Mandir"
+    },
+    {
+      "id": "w314068773",
+      "name": "Gulmi Chamber of Commerce and Industry"
+    },
+    {
+      "id": "w365940075",
+      "name": "Arjun English Boarding High School"
+    }
+  ]
+}

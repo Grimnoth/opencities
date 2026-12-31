@@ -61,7 +61,7 @@ function project(t) {
   const git = (...a) => { const r = spawnSync(GIT, a, { cwd: root, env, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
   const write = (file, text) => { mkdirSync(dirname(join(root, file)), { recursive: true }); writeFileSync(join(root, file), text); };
   const save = (file, text) => { write(file, text); git("add", "-A"); git("commit", "-qm", file); return git("rev-parse", "HEAD"); };
-  for (const f of ["site/scripts", "site/src/lib", "site/src/i18n", "docs/reviewing.md", ...["tour", "languages", "wikidata", "net"].map((n) => `packages/opencities/src/builder/${n}.mjs`)]) cpSync(join(import.meta.dirname, "../..", f), join(root, f), { recursive: true });
+  for (const f of ["site/scripts", "site/src/lib", "site/src/i18n", "docs/reviewing.md", ...["tour", "languages", "wikidata", "net"].map((n) => `packages/opencities/src/builder/${n}.mjs`), "packages/opencities/src/private.mjs"]) cpSync(join(import.meta.dirname, "../..", f), join(root, f), { recursive: true });
   mkdirSync(far); mkdirSync(bin);
   git("init", "-q", "--bare", "-b", "main", far); git("init", "-q", "-b", "main");
   for (const [key, value] of [["user.name", "Test"], ["user.email", "test@example.com"], ["commit.gpgsign", "false"]]) git("config", key, value);
@@ -137,6 +137,11 @@ test("ready stops when main has moved, and otherwise writes the description and 
   // A crash also leaves 1, so look for one.
   assert.equal(ready.status, 1, ready.stderr); assert.doesNotMatch(ready.stderr, /Error/);
   assert.match(ready.stdout, /added the missing name of Head Light[^]*✗ check us\/portland\nsomething is broken[^]*Not ready yet/);
-  assert.match(readFileSync(join(p.root, ".cache/ready/us-portland/pull-request.md"), "utf8"), /Portland, Maine: 2 buildings[^]*1\. Head Light[^]*\| Head Light \| 24 m \| https:\/\/example\.org\/light \|[^]*Not measured[^]*- \[ \] check us\/portland[^]*- \[x\] tests/);
+  const said = () => readFileSync(join(p.root, ".cache/ready/us-portland/pull-request.md"), "utf8");
+  assert.match(said(), /Portland, Maine: 2 buildings[^]*1\. Head Light[^]*\| Head Light \| 24 m \| https:\/\/example\.org\/light \|[^]*- \[ \] check us\/portland[^]*- \[x\] tests/);
+  assert.doesNotMatch(said(), /speed/i, "a place needs no speed test");
   assert.ok(!p.asked().some((a) => /prepare-data|next/.test(a)), "no site is started");
+  p.save("packages/opencities/src/engine/view.ts", "// Every place draws with this.\n");
+  assert.equal(p.command("ready", "us/portland").status, 1);
+  assert.match(said(), /## Load speed[^]*Not measured[^]*- \[ \] speed/, "shared code still needs one");
 });

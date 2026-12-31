@@ -119,6 +119,12 @@
       "license": "ODbL-1.0",
       "url": "https://www.openstreetmap.org/way/26766049",
       "used": "Shape of Tha Phae Gate"
+    },
+    {
+      "name": "aich",
+      "license": "ODbL-1.0",
+      "url": "https://mini-cmu.aich.live",
+      "used": "Shape of Sala Dham"
     }
   ],
   "view": {

@@ -1,0 +1,20 @@
+{
+  "id": "portland-pioneer-square",
+  "name": "Pioneer Courthouse Square",
+  "building": "r11590670",
+  "by": "modeselektr",
+  "at": [
+    45.51893288,
+    -122.67949803
+  ],
+  "source": "https://www.openstreetmap.org/relation/11590670",
+  "license": "ODbL-1.0",
+  "near": true,
+  "open": true,
+  "land": true,
+  "terrainFit": true,
+  "replaces": [],
+  "notes": "Original geometry from the 2019 Metro point cloud and mapped paths, pools and platforms. The entrance lintel locates the square. See SOURCES.md for the survey sections, visual estimates and rebuild command.",
+  "corners": [-26,0,-18,13,0,-5,0,17,0,-13,0,5,32,-17,44,0,17,0,-13,-17,5,0,17,0],
+  "faces": [["#c5bbb0","plain",0,1,2,0,2,3,1,4,5,1,5,2,4,6,7,4,7,5,6,0,3,6,3,7,2,5,7,2,7,3,1,6,4,1,0,6]]
+}

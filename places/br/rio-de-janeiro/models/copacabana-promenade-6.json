@@ -1,0 +1,20 @@
+{
+  "id": "copacabana-promenade-6",
+  "name": "Copacabana Promenade",
+  "building": "w42292908",
+  "by": "andyszy",
+  "at": [
+    -22.966788,
+    -43.176526
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/rio-copacabana-promenade.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "Part 6 of 8 of the seafront promenade, from Copacabana to Leme. The shape of the black and white waves is from openly licensed photos on Wikimedia Commons. Their size, 6 m from crest to crest, is estimated from a cycle lane, palm trees and the width of the promenade in the photos. The promenade follows the map's line of the avenue. Its width is that of the sidewalk that the viewer draws, 7 m, and the city's aerial photo shows about the same. The cycle lane, kiosks and lifeguard posts are left out.",
+  "terrainFit": true,
+  "corners": [-2137,5,-1298,102,-1,62,-40,0,63,-101,1,-62,242,-1,61,101,-1,62,-39,1,64,140,-1,-2,-39,1,64,141,0,-4,-38,0,64,141,0,-4,-38,0,64,142,0,-5,-39,0,65,348,0,115,65,-1,124,38,0,-64,65,0,124,244,1,55,-141,-1,5,103,1,60,103,0,60,103,0,60,244,-1,54,-141,1,6,104,0,59,140,-1,-5,-37,1,65,140,0,-5,-37,0,65,140,0,-5,-37,-1,65,140,0,-7,-37,0,66,141,0,-8,68,0,122,140,1,-8,-36,0,66,105,0,57,104,0,57,139,0,-9,-34,-1,66,247,1,40,-141,-1,13,248,1,41,72,0,120,35,0,-67,319,-1,161,286,1,227,-179,0,-174,285,0,227,141,0,-13,107,0,53,106,0,53,-34,0,67],
+  "faces": [["#a09d96","plain",0,1,2,0,2,3,1,4,2,4,5,6,4,6,2,5,7,8,5,8,6,7,9,10,7,10,8,9,11,12,9,12,10,11,13,14,11,14,12,13,15,14,15,16,14,15,17,16,17,18,16,17,19,20,17,20,18,19,21,20,19,22,21,19,23,22,19,24,25,19,25,23,24,26,25,24,27,28,24,28,26,27,29,30,27,30,28,29,31,32,29,32,30,31,33,34,31,34,32,33,35,36,33,36,34,35,37,38,35,38,36,37,39,38,37,40,39,37,41,42,37,42,40,41,43,44,41,44,42,43,45,46,43,46,44,45,47,46,47,48,46,48,49,46,48,50,49,50,51,49,50,52,51,52,53,51,53,54,55,53,55,51]]
+}

@@ -1,3 +1,5 @@
+import { FREEWAY } from "../freeways.ts";
+
 /** One straight piece of street, in the scene's meters. `from` is how far along its road it starts. */
 export type Piece = { road: number; width: number; ax: number; az: number; dx: number; dz: number; from: number; long: number };
 export type Roads = ReturnType<typeof roadsOf>;
@@ -23,7 +25,7 @@ export function onMedian(net: Roads, x: number, z: number) {
 }
 /** Where a road meets another: how far along, how wide the other is, and which of the two gets the green light first. */
 export type Crossing = { at: number; half: number; first: boolean };
-const CELL = 40, MOTORWAY = 16;
+const CELL = 40;
 
 /** Finds the streets near a spot quickly. */
 export function roadsOf(roads: [width: number, ...line: number[]][]) {
@@ -45,7 +47,7 @@ export function roadsOf(roads: [width: number, ...line: number[]][]) {
   });
   const near = (x: number, z: number, r: number, mainOnly = false) => {
     const out = new Set<Piece>();
-    for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) for (const p of cells.get(key(i, j)) ?? []) if (!mainOnly || (p.width >= 9 && p.width !== MOTORWAY)) out.add(p);
+    for (let i = Math.floor((x - r) / CELL); i <= Math.floor((x + r) / CELL); i++) for (let j = Math.floor((z - r) / CELL); j <= Math.floor((z + r) / CELL); j++) for (const p of cells.get(key(i, j)) ?? []) if (!mainOnly || (p.width >= 9 && p.width !== FREEWAY)) out.add(p);
     return out;
   };
   const away = (p: Piece, x: number, z: number) => { const t = Math.max(0, Math.min(p.long, (x - p.ax) * p.dx + (z - p.az) * p.dz)); return Math.hypot(p.ax + p.dx * t - x, p.az + p.dz * t - z); };
@@ -55,7 +57,7 @@ export function roadsOf(roads: [width: number, ...line: number[]][]) {
     edge(x: number, z: number, skip = -1) { let d = 40; for (const p of near(x, z, 40)) if (p.road !== skip) d = Math.min(d, away(p, x, z) - p.width / 2); return d; },
     /** Where the main streets among these pieces cross other main streets, for each road. */
     crossings(pieces: Iterable<Piece>) {
-      const out = new Map<number, Crossing[]>(), main = (p: Piece) => p.width >= 9 && p.width !== MOTORWAY, angle = (p: Piece) => ((Math.atan2(p.dz, p.dx) % Math.PI) + Math.PI) % Math.PI;
+      const out = new Map<number, Crossing[]>(), main = (p: Piece) => p.width >= 9 && p.width !== FREEWAY, angle = (p: Piece) => ((Math.atan2(p.dz, p.dx) % Math.PI) + Math.PI) % Math.PI;
       for (const p of pieces) {
         if (!main(p)) continue;
         for (const q of near(p.ax + (p.dx * p.long) / 2, p.az + (p.dz * p.long) / 2, p.long / 2 + 1, true)) {

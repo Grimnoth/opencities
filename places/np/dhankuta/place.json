@@ -1,0 +1,98 @@
+{
+  "id": "np/dhankuta",
+  "name": "Dhankuta",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "ja": {
+      "name": "ダンクタ",
+      "region": "コシ州"
+    },
+    "hi": {
+      "name": "धनकुटा",
+      "region": "कोशी प्रदेश"
+    },
+    "ne": {
+      "name": "धनकुटा",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.98251,
+    87.3451
+  ],
+  "reach": 3000,
+  "population": 26440,
+  "populationSource": "https://www.openstreetmap.org/node/3345770104",
+  "qualifies": "Dhankuta has about 26,440 people.",
+  "osm": "node/3345770104",
+  "wikidata": "Q1530717",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 8521,
+    "drawn": 8521,
+    "recorded": 3,
+    "floors": 3,
+    "guessed": 8515,
+    "sections": 6,
+    "bridges": 0,
+    "trees": 44572,
+    "mappedTrees": 1
+  },
+  "relief": 1040,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.98251,
+      87.3451
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w499221180",
+      "name": "Province Museum"
+    },
+    {
+      "id": "w1022317421",
+      "name": "province museum, dhankuta"
+    },
+    {
+      "id": "w504041186",
+      "name": "Dhankuta District Hospital"
+    },
+    {
+      "id": "w1022302565",
+      "name": "Liberty College"
+    },
+    {
+      "id": "w941047947",
+      "name": "Model Hospital, Dhankuta"
+    }
+  ],
+  "private": [
+    "w1003393619"
+  ]
+}

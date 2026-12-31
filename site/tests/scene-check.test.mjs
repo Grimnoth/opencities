@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { findingsIn, reportOf } from "../scripts/scene-check.mjs";
+import { findDistricts, findingsIn, placesToCheck, reportOf } from "../scripts/scene-check.mjs";
 
 // Small maps on flat ground, in meters from the center. The map itself counts in half meters, and in decimeters for models.
 const CENTER = [50, 10], M = 1 / 111320;
@@ -15,7 +15,7 @@ function model(name, id, low, high, ...at) {
   const s = square(...at), all = [low, high].flatMap((up) => [0, 2, 4, 6].map((i, n) => [s[i] * 10, (up[n] ?? up) * 10, s[i + 1] * 10])), last = [0, 0, 0];
   return { name, id, foot: 0, corners: all.flatMap((c) => c.map((v, j) => { const d = v - last[j]; last[j] = v; return d; })), faces: [["#cccccc", "plain", 4, 5, 6, 4, 6, 7, 0, 1, 2, 0, 2, 3, 0, 1, 5, 0, 5, 4]] };
 }
-const map = ({ scene, place, buildings = {}, files = {}, rails = null } = {}) => ({ place: { center: CENTER, ...place }, scene: { buildings: [], parts: [], models: [], roads: [], ...scene }, buildings, models: Object.keys(files), model: (name) => files[name], rails: () => rails });
+const map = ({ scene, place, buildings = {}, files = {}, rails = null, bridges = [] } = {}) => ({ bridges: () => bridges, place: { center: CENTER, ...place }, scene: { buildings: [], parts: [], models: [], roads: [], ...scene }, buildings, models: Object.keys(files), model: (name) => files[name], rails: () => rails });
 const found = async (head, main, base) => (await findingsIn({ head: map(head), main: main && map(main), base: base && map(base) })).map(({ kind, severity, id, name, row, numbers }) => ({ kind, severity, what: name ?? id ?? row, numbers }));
 const brief = (list) => list.map((f) => `${f.severity} ${f.kind} ${f.what}`);
 
@@ -276,8 +276,54 @@ test("a corner far off the map stops the check instead of filling the memory", a
   await assert.rejects(found({ scene: { buildings: [["w1", 10, 0, 0, 1e9, 0, 1e9, 1e9]] } }), /buildings row 0 has a corner that isn't on the map/);
 });
 
+const spot = (x, y) => [CENTER[0] + y * M, CENTER[1] + (x * M) / Math.cos((CENTER[0] * Math.PI) / 180)];
+
+test("a landmark that can't be clicked, because its shape is under the ground, is an error", async () => {
+  const shape = (low, high) => [{ ends: [spot(0, 0), spot(20, 0)], width: 10, low, high }], place = (...s) => ({ place: { landmarks: s.map((x, i) => ({ id: `w${i}`, name: `L${i}`, shape: x })) } });
+  assert.deepEqual(brief(await found(place(shape(-30, -9), shape(-2, 12), undefined))), ["error landmark L0"]);
+  assert.deepEqual(brief(await found(place([...shape(-30, -9), ...shape(-1, 5)]))), [], "one block that can be clicked is enough");
+  assert.deepEqual(brief(await found(place([{ ends: "no" }]))), [], "check.mjs refuses a shape that can't be read");
+});
+
+test("a bridge stands over the middle of its roadways", async () => {
+  const deck = (y) => [12, ...[-200, 0, 200].flatMap((x) => [x * 2, -y * 2, 40])], scene = { decks: [deck(8), deck(-8)] };
+  const bridge = (y, more) => ({ scene, bridges: [{ id: "b", name: "Bridge", type: "stayed", width: 30, towers: [{ at: spot(-100, y) }, { at: spot(100, y) }], ...more }] });
+  assert.deepEqual(brief(await found(bridge(0))), []);
+  assert.deepEqual(brief(await found(bridge(6))), ["warning bridge Bridge"]);
+  assert.deepEqual(brief(await found(bridge(-6, { towers: [], ends: [spot(-100, -6), spot(100, -6)] }))), ["warning bridge Bridge"]);
+  assert.deepEqual(brief(await found({ ...bridge(6), scene: {} })), [], "a railway bridge has no road");
+  assert.deepEqual(brief(await found(bridge(6), bridge(6))), [], "main has it already");
+});
+
+test("two tracks that meet at different heights are a warning, unless main has that step already", async () => {
+  // In decimeters, each spot counted from the one before it.
+  const tracks = (up) => ({ tracks: [[0, 0, 0, 212, 500, 0, 0], [0, 500, 0, up, 500, 0, 0]] }), stepped = { rails: tracks(200) };
+  const [f, ...more] = await found(stepped);
+  assert.deepEqual([f.severity, f.kind, f.numbers.step, more.length], ["warning", "track", 1.2, 0]);
+  assert.deepEqual(await found({ rails: tracks(209) }), []);
+  assert.deepEqual(await found(stepped, stepped), []);
+  assert.equal((await found(stepped, { rails: tracks(212) })).length, 1);
+  // A switch joins three.
+  assert.deepEqual(await found({ rails: { tracks: [...tracks(200).tracks, [0, 500, 0, 230, 0, 500, 0]] } }), []);
+});
+
 test("the report keeps control characters in a name away from the terminal", () => {
   const f = { kind: "floating", severity: "error", id: "w1", name: "a\u001b[2Jb\nc", numbers: {}, text: "hangs", at: [1, 2] };
   const said = reportOf({ pr: 5, head: "a", main: "b", places: [{ place: "places/fi/turku", new: true, findings: [f], problem: null }] });
   assert.match(said, /floating {2}a\?\[2Jb\?c \(w1\) {2}1, 2 {2}hangs/);
+});
+
+test("a new town that is a whole district on the map is an error, and a busy map says nothing", async () => {
+  const entries = new Map([["relation/1", { addresstype: "county", address: { country_code: "np" } }], ["node/2", { addresstype: "town" }], ["relation/3", { addresstype: "county", address: { country_code: "gb" } }], ["relation/4", { addresstype: "province", extratags: { linked_place: "city" } }]]);
+  const cities = () => [...entries.keys(), "way/5", "nothing"].map((osm) => [{ findings: [] }, { kind: "city", name: osm, osm }]), look = async (l, ask) => { await findDistricts(l, ask); return l.flatMap(([about]) => about.findings); };
+  const [one, ...more] = await look(cities(), async () => entries);
+  assert.deepEqual([one.kind, one.severity, one.name, more.length], ["district", "error", "relation/1", 0]);
+  assert.deepEqual(await look(cities(), async () => { throw new Error("busy"); }), []);
+  assert.deepEqual(await look([[{ findings: [] }, { kind: "park", osm: "relation/1" }]], () => assert.fail("a park isn't asked about")), []);
+});
+
+test("a pull request that changes hundreds of places and adds one can be asked about the new one alone", () => {
+  const changed = ["places/aa/old", "places/bb/new"], onMain = (p) => p.endsWith("old");
+  assert.deepEqual(placesToCheck(changed, true, onMain), ["places/bb/new"]);
+  assert.deepEqual(placesToCheck(changed, false, onMain), changed);
 });

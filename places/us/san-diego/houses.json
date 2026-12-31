@@ -1,0 +1,7 @@
+{
+  "about": "Spanish Colonial Revival houses of 1915 to 1940 in Mission Hills and Hillcrest. Which house is one isn't recorded here, so the style goes by size and height, and the arches, tiles, ironwork and colors are typical.",
+  "rules": [
+    {"style": "spanish-revival", "height": [3, 8.5], "size": [80, 480], "share": 0.6, "area": [[32.744, -117.193], [32.744, -117.17], [32.7605, -117.17], [32.7605, -117.193]], "source": "https://www.sandiego.gov/sites/default/files/legacy/planning/programs/historical/pdf/section34.pdf", "checked": "2026-12-30"},
+    {"style": "spanish-revival", "height": [3, 8.5], "size": [80, 480], "share": 0.4, "area": [[32.74, -117.17], [32.74, -117.15], [32.756, -117.15], [32.756, -117.17]], "source": "https://www.sandiego.gov/sites/default/files/legacy/planning/programs/historical/pdf/section34.pdf", "checked": "2026-12-30"}
+  ]
+}

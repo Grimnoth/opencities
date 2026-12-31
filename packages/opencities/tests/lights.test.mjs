@@ -79,14 +79,36 @@ test("marquees, balloons, water and glitter are checked, and stay up by day", ()
 });
 
 test("a covered street has its screen and floor, and the check knows every show", () => {
-  const at = (x, y, up) => [36.13 + y / 111320, -115.163 + x / 89914, up], screen = { points: [...[0, 40, 80].map((x) => at(x, 10, 20)), ...[0, 40, 80].map((x) => at(x, -10, 20))], cols: 3, wide: 80, high: 20, shows: [...SHOWS] };
+  const at = (x, y, up) => [36.13 + y / 111320, -115.163 + x / 89914, up], screen = { points: [...[0, 40, 80].map((x) => at(x, 10, 20)), ...[0, 40, 80].map((x) => at(x, -10, 20))], cols: 3, wide: 80, high: 20, shows: SHOWS.slice(0, 12) };
   const mall = { from: at(0, 0).slice(0, 2), to: at(80, 0).slice(0, 2), half: 10, high: 20, panel: 0, left: ["#ff0000"], right: ["#00ff00"] }, street = { ...lights, panels: [screen], mall, strings: [{ line: [at(0, 5, 4), at(80, 5, 4)], step: 0.5, size: 0.15, colors: ["#ffd98a"] }] };
   assert.deepEqual(checkLights(street, about), []);
+  assert.deepEqual(checkLights({ ...street, panels: [{ ...screen, shows: SHOWS.slice(-12), add: true, night: true }] }, about), []);
+  assert.match(checkLights({ ...street, panels: [{ ...screen, night: true }] }, about).join(" "), /panels 1/);
   assert.match(checkLights({ ...street, panels: [{ ...screen, shows: ["a film"] }] }, about).join(" "), /panels 1/);
   assert.match(checkLights({ ...street, mall: { ...mall, panel: 3 } }, about).join(" "), /mall/);
   const value = (v) => ({ value: v }), made = neon(street, about.center, () => 0, { uNight: value(1), uFar: value(6000), uTime: value(0), uScale: value(1) }, false);
   assert.ok(!made.group.children.some((o) => o.geometry.isInstancedBufferGeometry), "nobody is made up on the street");
   made.dispose();
+});
+
+test("strings of lights chase in their colors or show a film together, as one layer for each", () => {
+  const at = (x, up) => [36.13, -115.163 + x / 89914, up], string = (x, more) => ({ line: [at(x, 10), at(x, 30)], step: 0.5, size: 0.2, colors: ["#ffd98a", "#ff0000"], ...more });
+  const film = { from: at(0).slice(0, 2), to: at(100).slice(0, 2), low: 10, high: 30, shows: ["tides"] }, bridge = { ...lights, strings: [string(0), string(10), string(20, { film: 0 }), string(80, { film: 0 })], films: [film] };
+  assert.deepEqual(checkLights(bridge, about), []);
+  assert.match(checkLights({ ...bridge, films: [] }, about).join(" "), /strings 3/);
+  assert.match(checkLights({ ...bridge, films: [{ ...film, high: 5 }] }, about).join(" "), /films 1/);
+  const value = (v) => ({ value: v }), made = neon({ strings: bridge.strings, films: bridge.films }, about.center, () => 0, { uNight: value(1), uFar: value(6000), uTime: value(0), uScale: value(1) }, false), layers = made.group.children.filter((o) => o.geometry.attributes.aOn);
+  assert.deepEqual(layers.map((o) => o.material.defines), [{ MANY: 2 }, { FILM: 1 }]);
+  // 20 m with a light every 50 cm.
+  const { aOn, aAt } = layers[1].geometry.attributes; assert.equal(Math.max(...aOn.array.filter((_, i) => i % 2 === 0)), 40);
+  // The film's middle is halfway along it, so these two strings are 30 m to each side.
+  assert.ok(Math.abs(aAt.getX(0) + 30) < 0.2 && Math.abs(aAt.getX(6) - 30) < 0.2 && aAt.getY(0) === -10);
+  made.dispose();
+});
+
+test("the lights of San Francisco are all on its map", () => {
+  const folder = new URL("../../../places/us/san-francisco/", import.meta.url), read = (f) => JSON.parse(readFileSync(new URL(f, folder), "utf8"));
+  assert.deepEqual(checkLights(read("lights.json"), { center: read("place.json").center, reach: 15000 }), []);
 });
 
 test("people walk under a model that is open, and not through one that isn't", () => {
@@ -237,15 +259,28 @@ test("names never share a spot on their picture", () => {
 test("boards hang by day too, on the side of the wall they face, and their light waits for the night", () => {
   const value = (v) => ({ value: v }), shared = (night) => ({ uNight: value(night), uFar: value(6000), uTime: value(0), uScale: value(1) });
   const file = { boards: [plate, { ...plate, up: 12, size: [1.1, 1.1], round: true, look: "edge" }, { ...plate, size: [5, 1], hang: "wall", name: "Example", id: "n1" }], fronts: [{ from: [36.1299, -115.163], to: [36.13, -115.163], high: 3, color: "#ffe2b4" }] };
-  const made = neon(file, about.center, () => 0, shared(1), false, "", { hung }), [boards, ...light] = made.group.children, box = new THREE.Box3().setFromObject(boards);
+  const storm = value(1), made = neon(file, about.center, () => 0, shared(1), false, "", { hung, storm }), [boards, ...light] = made.group.children, box = new THREE.Box3().setFromObject(boards);
   assert.equal(boards.name, "boards");
   assert.ok(box.min.x > 0 && box.max.x < 1.4, `from ${box.min.x} to ${box.max.x} meters east of the wall`);
   assert.ok(Math.abs(box.min.y - 8) < 0.01 && Math.abs(box.max.y - 13.1) < 0.01);
-  assert.equal(light.length, 2);
+  assert.equal(light.length, 3);
+  assert.equal(light[2].material.uniforms.uStorm, storm);
+  assert.match(light[2].material.fragmentShader, /uNight \* mix\(0\.2, 1\.0, uStorm\)/);
   made.night(false);
-  assert.deepEqual([boards, ...light].map((m) => m.visible), [true, false, false], "by day again");
+  assert.deepEqual([boards, ...light].map((m) => m.visible), [true, false, false, false], "by day again");
   made.night(true);
   assert.ok(light.every((m) => m.visible));
   made.dispose();
+  const phone = neon(file, about.center, () => 0, shared(1), true, "", { hung, storm });
+  assert.equal(phone.group.children.length, 3);
+  phone.dispose();
   assert.equal(neon({ boards: [], fronts: [] }, about.center, () => 0, shared(1), false, "", { hung }).group.children.length, 0);
+});
+
+test("both maps that draw the Bay Bridge hang the same picture on its cables", () => {
+  const read = (path) => JSON.parse(readFileSync(new URL(`../../../${path}`, import.meta.url), "utf8"));
+  const [city, joining] = ["places/us/san-francisco", "examples/bay/bridge"].map((path) => ({ place: read(`${path}/place.json`), lights: read(`${path}/lights.json`) }));
+  for (const { place, lights } of [city, joining]) assert.deepEqual(checkLights(lights, place), []);
+  assert.deepEqual(joining.lights.films, city.lights.films);
+  assert.ok(joining.lights.strings.length > 200);
 });

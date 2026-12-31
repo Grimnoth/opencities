@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { project } from "../src/builder/geo.mjs";
 import { refreshRoads } from "../src/builder/refresh.mjs";
 import { addRoadFacts, factsIn, roadFactsFrom } from "../src/builder/road-facts.mjs";
-import { checkMappedSidewalks, checkRoadFacts } from "../src/check.mjs";
+import { checkCobbles, checkMappedSidewalks, checkRoadFacts } from "../src/check.mjs";
 import { fingerprint, roadFactsOf } from "../src/engine/road-facts.ts";
 import { roadsOf } from "../src/engine/explore/roads.ts";
 
@@ -109,6 +109,23 @@ test("what the map's tags say about one street, and nothing more", () => {
   says({ "cycleway:both": "lane", "cycleway:left:conditional": "no @ (07:00-19:00)" }, {});
   for (const v of ["lane", "track", "separate", "opposite_lane"]) says({ cycleway: v }, {});
   says({ cycleway: "no" }, { bikeLane: [0, 0] });
+});
+
+test("a street counts as cobbled only when the map says so for all of it", () => {
+  const says = (surface, more = {}) => factsIn({ highway: "residential", surface, ...more }).surface;
+  for (const v of ["sett", "cobblestone", "unhewn_cobblestone", "cobblestone:flattened"]) assert.equal(says(v), "setts", v);
+  for (const v of [undefined, "asphalt", "paving_stones", "bricks", "sett;asphalt"]) assert.equal(says(v), undefined, v);
+  assert.equal(says("sett", { "surface:lanes": "sett|asphalt" }), undefined);
+  assert.equal(says("sett", { "surface:note": "relaid in 2019" }), "setts");
+  const { road, file, scene } = told([way({ name: "Gansevoort Street", surface: "sett" }, [0, 0], [200, 0]), way({ name: "Gansevoort Street", surface: "asphalt" }, [200, 0], [400, 0])], [[13, 0, 0, 200, 0], [13, 200, 0, 0, 0], [13, 200, 0, 400, 0], [13, 0, 0, 400, 0]]);
+  assert.deepEqual([0, 1, 2, 3].map((i) => road(i).surface), ["setts", "setts", undefined, undefined]);
+  assert.deepEqual(checkRoadFacts(file, scene), []);
+  assert.match(checkRoadFacts({ ...file, kinds: file.kinds.map((k) => (k.surface ? { surface: "mud" } : k)) }, scene).join(), /surface/);
+});
+
+test("the look of a city's cobbles is a size and two colors at most", () => {
+  for (const good of [{}, { size: [0.2, 0.1] }, { colors: ["#666667", "#9e9991"] }]) assert.deepEqual(checkCobbles(good), []);
+  for (const bad of [null, true, [], { size: 0.2 }, { size: [0.2, 0] }, { size: [2, 0.1] }, { colors: ["gray", "#9e9991"] }, { colors: ["#666667"] }, { texture: "cobbles.webp" }]) assert.equal(checkCobbles(bad).length, 1, JSON.stringify(bad));
 });
 
 test("a street drawn against the map's direction gets its facts turned around", () => {

@@ -54,7 +54,7 @@ export function airfield(layers: Airfield, ground: Ground, uniforms: Record<stri
       varying float vDist;
       varying vec3 vPos;
       void main() {
-        vec3 c = mix(vPaint, vec3(0.9, 0.92, 0.95), uSnow * 0.6) * uGround;
+        vec3 c = mix(vPaint, vec3(0.9, 0.92, 0.95), frostAt(vPos.y) * 0.6) * uGround;
         gl_FragColor = vec4(haze(c, vDist, vPos), 1.0);
       }`,
   }));

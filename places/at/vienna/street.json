@@ -12026,7 +12026,7 @@
 {"id":"n7296919789","name":"Matha Supermarket","kind":"supermarket","at":[48.17549,16.33272],"address":"43 Wilhelmstraße","website":"https://matha-asia.com/","hours":"Mo-Fr 08:00-20:00; Sa 08:00-18:00; Su,PH off"},
 {"id":"n7297115939","name":"Stöckl im Park","kind":"restaurant","at":[48.19246,16.37898],"cuisine":"regional","address":"25 Prinz-Eugen-Straße","website":"https://www.stoecklimpark.at/","hours":"Mo-Su,PH 11:30-23:30","checked":"2025-02-10"},
 {"id":"n7299369399","name":"Daniela Reiter","kind":"tobacco","at":[48.16551,16.36579],"address":"6-8/1 Raxstraße","hours":"Mo-Fr 07:00-18:00; Sa 07:00-12:00"},
-{"id":"n7299369400","name":"Tabak-Trafik Reiter;GLS PaketShop-ID: 0401220537","kind":"outpost","at":[48.16551,16.36583],"address":"6-8/1 Raxstraße","hours":"Mo-Fr 07:00-18:00; Sa 07:00-12:00"},
+{"id":"n7299369400","name":"Tabak-Trafik Reiter;GLS PaketShop-ID","kind":"outpost","at":[48.16551,16.36583],"address":"6-8/1 Raxstraße","hours":"Mo-Fr 07:00-18:00; Sa 07:00-12:00"},
 {"id":"n731456849","name":"Pagro","kind":"stationery","at":[48.23748,16.3722],"address":"5-9 Stromstraße","hours":"Mo-Fr 09:00-18:30; Sa 09:00-17:00"},
 {"id":"n731456850","name":"Fressnapf","kind":"pet","at":[48.23733,16.37165],"address":"5-9 Stromstraße","hours":"Mo-Fr 09:00-18:30; Sa 09:00-17:00","checked":"2025-05-31"},
 {"id":"n731457777","name":"KiK","kind":"clothes","at":[48.23747,16.37194],"address":"5-9 Stromstraße","hours":"Mo-Fr 09:00-18:30; Sa 09:00-17:00","checked":"2025-05-31"},

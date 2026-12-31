@@ -2,5 +2,5 @@
   "extends": "./tsconfig.json",
   "compilerOptions": { "checkJs": true, "strict": false, "incremental": false, "types": ["node"], "plugins": [] },
   "include": [],
-  "files": ["scripts/review.mjs", "scripts/finish.mjs", "scripts/decided.mjs", "scripts/ready.mjs", "scripts/release.mjs", "scripts/auto-merge.mjs", "scripts/run-train.mjs", "scripts/take-back.mjs", "scripts/thank.mjs"]
+  "files": ["scripts/review.mjs", "scripts/finish.mjs", "scripts/decided.mjs", "scripts/ready.mjs", "scripts/release.mjs", "scripts/auto-merge.mjs", "scripts/run-train.mjs", "scripts/take-back.mjs", "scripts/thank.mjs", "scripts/live-check.mjs"]
 }

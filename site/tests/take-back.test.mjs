@@ -104,6 +104,10 @@ test("the checks of one version run apart from the checks that let pull requests
   assert.doesNotMatch(probe, /secrets\.|cache:|: write/);
   assert.match(probe, /^permissions:\n  contents: read\n/m);
   assert.deepEqual(runs(probe), runs(check));
+  // With less time than on main, a slow machine would stop the check of a good version, and nobody would learn which merge broke it.
+  const limits = (y) => [...y.matchAll(/^    timeout-minutes: (\d+)/gm)].map((m) => m[1]);
+  assert.equal(limits(check).length, runs(check).filter((r) => r === "npm ci").length);
+  assert.deepEqual(limits(probe), limits(check));
 });
 test("a stopped check says nothing, and one still running is waited for", () => {
   assert.deepEqual(next(["a", "b"], [{ sha: "b", attempt: 1 }]), {});

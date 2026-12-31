@@ -92,7 +92,7 @@
   "qualifies": "Miami Beach has about 86,916 people.",
   "osm": "relation/118856",
   "wikidata": "Q201516",
-  "style": "city",
+  "style": "florida",
   "maintainers": [
     "unbowedgod"
   ],
@@ -175,6 +175,10 @@
       }
     }
   ],
+  "famousTrees": [
+    {"species": "Palm", "streets": ["Ocean Drive"], "rows": true, "apart": 10, "tall": 12, "source": "https://www.miaminewtimes.com/news/decades-old-ocean-drive-palm-trees-removed-and-relocated-8996748/", "checked": "2026-12-30"},
+    {"species": "Palm", "parks": [[25.78, -80.1302]], "share": 0.9, "source": "https://www.miamiandbeaches.com/l/parks-and-recreation/lummus-park/4711", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -199,7 +203,8 @@
       "license": "Public domain",
       "url": "https://www.usgs.gov/3d-elevation-program",
       "used": "Building heights and ground heights from the 2024 laser scan"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/miami-beach-lincoln-road.mjs","used":"Paving of Lincoln Road"}
   ],
   "measured": "2026-12-27",
   "heights": "Measured by the 2024 laser scan where possible, otherwise from OpenStreetMap or estimated",

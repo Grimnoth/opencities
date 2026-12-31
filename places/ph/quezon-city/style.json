@@ -1,0 +1,30 @@
+{
+  "about": "Quezon City: painted concrete and hollow block in cream, white, pale gray, peach and sand, with a little pale green, under roofs of rusty red, brown, green and gray corrugated steel, and pale flat concrete, among mango, narra and palm trees.",
+  "walls": [
+    "#ded7c6",
+    "#e8e4da",
+    "#cbc6ba",
+    "#d9bfa0",
+    "#d6cbb0",
+    "#c4c9c0",
+    "#b9b6ae"
+  ],
+  "roofs": [
+    "#aaa59b",
+    "#918d85",
+    "#bdb7ab",
+    "#9d7a68"
+  ],
+  "ground": "#a39d8e",
+  "road": "#646567",
+  "green": "#4f7a3c",
+  "tiles": [
+    "#94533f",
+    "#7f4a3c",
+    "#7a7b7c",
+    "#a2624a",
+    "#5d7362"
+  ],
+  "wild": "#567046",
+  "glass": 0.4
+}

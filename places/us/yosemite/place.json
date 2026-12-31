@@ -134,6 +134,8 @@
     "facing": 342,
     "rise": -0.2
   },
+  "woods": [{"mix": {"Pinus ponderosa": 0.42, "Calocedrus decurrens": 0.24, "Abies concolor": 0.12, "Quercus kelloggii": 0.22}, "source": "https://www.nps.gov/yose/learn/nature/plants.htm", "checked": "2026-12-30"}],
+  "rock": {"kind": "granite", "color": "#c9c3b7", "source": "https://www.nps.gov/yose/learn/nature/granite.htm", "checked": "2026-12-30"},
   "landmarks": [
     {"id":"n6256710614","name":"El Capitan","names":{"zh":"伊尔酋长岩","es":"El Capitán","fr":"El Capitan","ja":"エル・キャピタン","de":"El Capitan","pt":"El Capitan","it":"El Capitan","ko":"엘카피탠","pl":"El Capitan","ru":"Эль-Капитан","he":"אל קפיטן","fi":"El Capitan","ar":"إل كابيتان","tr":"El Kapitan","vi":"El Capitan"}},
     {"id":"n4338669222","name":"Half Dome","names":{"zh":"半圆丘","es":"Half Dome","fr":"Half Dome","ja":"ハーフドーム","de":"Half Dome","pt":"Half Dome","it":"Half Dome","ko":"하프 돔","pl":"Half Dome","ru":"Хаф-Доум","he":"חצי כיפה","fi":"Half Dome","ar":"نصف القبة","id":"Half Dome","tr":"Half Dome"}},

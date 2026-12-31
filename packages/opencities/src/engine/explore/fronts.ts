@@ -61,7 +61,7 @@ export function reach(solids: Solid[], x: number, y: number, z: number, dx: numb
   return ground !== undefined && hit && (!solidWall(hit) || hit.low > ground) ? Infinity : near;
 }
 
-type Front = { left: number; right: number; sill: number; floor: number; top: number; awning: boolean };
+export type Front = { left: number; right: number; sill: number; floor: number; top: number; awning: boolean };
 // Reserve the full possible span before the async fitting pass trims it to the wall.
 export function frontReach(shop: Shop, wide: number, seed = seedOf(shop.id)) {
   const kind = waresOf(shop);
@@ -182,7 +182,7 @@ const vertex = /* glsl */ `
 
 const fragment = /* glsl */ `
   uniform vec3 uSun, uBeam, uShade, uHorizon, uSky, uMid, uGlare, uDisc;
-  uniform float uNight, uStorm, uSnow, uFar;
+  uniform float uNight, uStorm, uSnow, uRain, uFar;
   varying vec3 vWorld; varying vec4 vLocal; varying float vAway, vDist;
   flat varying vec4 vShop; flat varying vec3 vN, vPaint; varying float vOpen;
 
@@ -514,7 +514,7 @@ const fragment = /* glsl */ `
         cloth = mix(cloth,vec3(.91,.89,.84),smoothstep(.25 - aa,.25 + aa,stripe));
       }
       if (face == 2. && gl_FrontFacing) cloth = mix(cloth,vec3(.94,.96,1.),uSnow * .65);
-      c = cloth * light * (gl_FrontFacing ? 1. : .68) * (1. - .14 * uStorm * (1. - uSnow));
+      c = cloth * light * (gl_FrontFacing ? 1. : .68) * (1. - .14 * uRain * (1. - uSnow));
     }
     gl_FragColor = vec4(mix(c,uHorizon,smoothstep(uFar * .32,uFar * 1.25,vDist)),1.);
   }
@@ -523,12 +523,12 @@ const fragment = /* glsl */ `
 // Four faces for the shop. Both sides of the cloth share a face.
 const STRIDE = 18, SLOT = (4 * 6 + 2 * 6 + 2 * 3) * STRIDE;
 type Point = [along: number, high: number, out: number];
-function build(data: Float32Array, slot: number, sign: Sign, front: Front, color: string, open: number) {
+function build(data: Float32Array, slot: number, sign: Sign, front: Front, color: string, open: number, cloths?: string[]) {
   const { x, z, nx, nz, shop } = sign, { left, right, sill, floor, top, awning } = front;
   const width = right - left, bottom = sill - 0.05, seed = seedOf(shop.id), kind = waresOf(shop);
   const rgb = (c: string | number) => new THREE.Color(c);
   const tint = seed * 41 % 1, frame = tint < 0.16 ? rgb(0x24262a) : tint < 0.32 ? rgb(0x492f24) : rgb(color).multiplyScalar(0.45);
-  const cloth = rgb(CLOTHS[Math.floor(seed * 103 % 1 * CLOTHS.length)]);
+  const colors = cloths ?? CLOTHS, cloth = rgb(colors[Math.floor(seed * 103 % 1 * colors.length)]);
   let i = slot * SLOT;
   const face = (part: number, normal: THREE.Vector3, a: Point, b: Point, c: Point, d?: Point) => {
     const paint = part >= 2 ? cloth : frame;
@@ -557,7 +557,7 @@ function build(data: Float32Array, slot: number, sign: Sign, front: Front, color
 }
 
 /** Windows use the same slots as the signs, but wait until all nearby signs have a wall. */
-export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniforms: Record<string, THREE.IUniform>, small: boolean, shown: (Sign | null)[], taken: Map<string, Sign[]>, colorOf: (kind: string) => string, plates?: (x: number, z: number) => Plate[], /** 1 while a shop is open, 0 while it is closed, and a half when nobody knows. */ openAt: (i: number) => number = () => 0.5, /** Told whether a window fits, once that is known. */ fitted: (i: number, fits: boolean) => void = () => {}) {
+export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniforms: Record<string, THREE.IUniform>, small: boolean, shown: (Sign | null)[], taken: Map<string, Sign[]>, colorOf: (kind: string) => string, plates?: (x: number, z: number) => Plate[], /** 1 while a shop is open, 0 while it is closed, and a half when nobody knows. */ openAt: (i: number) => number = () => 0.5, /** Told which window fits, once that is known. */ fitted: (i: number, front: Front | null) => void = () => {}, /** The place's own colors for awnings. */ cloths?: string[]) {
   const data = new Float32Array(shown.length * SLOT), buffer = new THREE.InterleavedBuffer(data, STRIDE).setUsage(THREE.DynamicDrawUsage);
   const geometry = new THREE.BufferGeometry(), pending = new Set<number>();
   for (const [name, size, offset] of [["position", 3, 0], ["normal", 3, 3], ["aLocal", 4, 6], ["aShop", 4, 10], ["aPaint", 3, 14], ["aOpen", 1, 17]] as const) {
@@ -565,9 +565,8 @@ export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniform
   }
   const material = new THREE.ShaderMaterial({ vertexShader: vertex, fragmentShader: fragment, uniforms, defines: small ? { SMALL: 1 } : {}, side: THREE.DoubleSide });
   const mesh = new THREE.Mesh(geometry, material);
-  mesh.visible = false; mesh.frustumCulled = false; mesh.renderOrder = 11;
+  mesh.frustumCulled = false; mesh.renderOrder = 11;
   scene.add(mesh);
-  let started = false;
   const update = (i: number) => { buffer.addUpdateRange(i * SLOT, SLOT); buffer.needsUpdate = true; };
   const clear = (i: number) => {
     pending.delete(i);
@@ -588,13 +587,7 @@ export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniform
         if (s && !pending.has(i) && Math.abs(sign.x - s.x) < 9 && Math.abs(sign.z - s.z) < 9) replace(i);
       });
     },
-    follow(renderer: THREE.WebGLRenderer, ready: boolean) {
-      if (!started) {
-        started = true;
-        if (renderer.compileAsync) {
-          renderer.compileAsync(mesh, new THREE.PerspectiveCamera(), scene).then(() => { mesh.visible = true; }, (error) => console.error("Could not draw the shop windows", error));
-        } else mesh.visible = true;
-      }
+    follow(ready: boolean) {
       if (!ready || !pending.size) return;
       const until = performance.now() + 1.5;
       let count = 0;
@@ -608,8 +601,8 @@ export function frontsOf(scene: THREE.Scene, world: World, roads: Roads, uniform
           if (list) neighbors.push(...list);
         }
         const front = fitFront(world, roads, s, neighbors, plates?.(s.x, s.z));
-        if (front) { build(data, i, s, front, colorOf(s.shop.kind), openAt(i)); update(i); }
-        fitted(i, Boolean(front));
+        if (front) { build(data, i, s, front, colorOf(s.shop.kind), openAt(i), cloths); update(i); }
+        fitted(i, front);
       }
     },
     dispose() { mesh.removeFromParent(); geometry.dispose(); material.dispose(); },

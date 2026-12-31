@@ -1,0 +1,176 @@
+{
+  "id": "uz/bukhara",
+  "name": "Bukhara",
+  "region": "Bukhara Region",
+  "country": "Uzbekistan",
+  "names": {
+    "zh": {
+      "name": "布哈拉",
+      "region": "布哈拉州"
+    },
+    "es": {
+      "name": "Bujara",
+      "region": "Provincia de Bujara"
+    },
+    "fr": {
+      "name": "Boukhara",
+      "region": "Province de Boukhara"
+    },
+    "ja": {
+      "name": "ブハラ",
+      "region": "ブハラ州"
+    },
+    "de": {
+      "name": "Buchara",
+      "region": "Provinz Buchara"
+    },
+    "pt": {
+      "name": "Bucara",
+      "region": "Bucara (província)"
+    },
+    "it": {
+      "name": "Bukhara",
+      "region": "Regione di Bukhara"
+    },
+    "ko": {
+      "name": "부하라",
+      "region": "부하라주"
+    },
+    "hi": {
+      "name": "बुख़ारा",
+      "region": "बुख़ारा प्रान्त"
+    },
+    "pl": {
+      "name": "Buchara",
+      "region": "Wilajet bucharski"
+    },
+    "ru": {
+      "name": "Бухара",
+      "region": "Бухарская область"
+    },
+    "he": {
+      "name": "עיר בוכרה",
+      "region": "Buxoro Viloyati"
+    },
+    "fi": {
+      "name": "Buhara",
+      "region": "Buharan alue"
+    },
+    "ar": {
+      "name": "بخارى",
+      "region": "ولاية بخارى"
+    },
+    "id": {
+      "name": "Bukhara",
+      "region": "Provinsi Buxoro"
+    },
+    "tr": {
+      "name": "Buhara Şehri",
+      "region": "Buhara ili"
+    },
+    "vi": {
+      "name": "Bukhara",
+      "region": "Bukhara (tỉnh)"
+    },
+    "ne": {
+      "name": "बुखराको एतिहासिक केन्द्र",
+      "region": "Buxoro Viloyati"
+    },
+    "th": {
+      "name": "บูฆอรอ",
+      "region": "Buxoro Viloyati"
+    }
+  },
+  "kind": "city",
+  "center": [
+    39.772,
+    64.415
+  ],
+  "reach": 3500,
+  "elevation": 224.1,
+  "population": 272500,
+  "populationSource": "https://www.openstreetmap.org/relation/13070474",
+  "qualifies": "Bukhara has about 272,500 people.",
+  "osm": "relation/13070474",
+  "wikidata": "Q5764",
+  "style": "bukhara",
+  "maintainers": [
+    "Nuruddinjr"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 11576,
+    "drawn": 11576,
+    "recorded": 32,
+    "floors": 1134,
+    "guessed": 10410,
+    "sections": 57,
+    "bridges": 0,
+    "trees": 5077,
+    "mappedTrees": 15
+  },
+  "relief": 15,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      39.7758,
+      64.4148
+    ],
+    "facing": 300,
+    "distance": 330,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      39.77592,
+      64.41524
+    ],
+    "facing": 250
+  },
+  "landmarks": [
+    {"id":"w544425748","name":"Kalyan Minaret","wikidata":"Q4294007","names":{"zh":"卡揚宣禮塔","es":"Minarete de Kalyan","fr":"Minaret Kalon","ja":"カラーン・ミナレット","de":"Kalon-Minarett","pt":"Minarete Kalyan","it":"Minareto Kalyan","hi":"कलान मीनार","ru":"Минарет Калян","ar":"منارة كلان","id":"Minaret Kalyan","tr":"Kalan Minaresi","th":"มีนอราอีแกลอน"}},
+    {"id":"w904471943","name":"Ark of Bukhara","wikidata":"Q4069358","also":["w904476707"],"names":{"es":"Arq de Bujará","fr":"Citadelle d'Ark","de":"Ark","pt":"Ark de Bucara","it":"Ark di Bukhara","ru":"Арк","he":"מצודת בוכרה","ar":"قلعة بخارى","id":"Tabut Bukhara","tr":"Ark Kalesi"}},
+    {"id":"w187016871","name":"Samanid Mausoleum","wikidata":"Q1268850","names":{"zh":"萨曼尼德陵墓","es":"Mausoleo de Ismail Samani","fr":"Mausolée des Samanides","ja":"イスマーイール・サーマーニー廟","de":"Samaniden-Mausoleum","pt":"Mausoléu Samânida","it":"Mausoleo di Ismail Samani","pl":"Mauzoleum Samanidów","ru":"Мавзолей Саманидов","ar":"الضريح الساماني","id":"Mausoleum Samaniyah","tr":"Sâmâni Türbesi"}},
+    {"id":"w202146561","name":"Chor Minor","wikidata":"Q4517198","names":{"fr":"Tchor Minor","de":"Chor Minor","pt":"Chor Minor","it":"Char Minar","ru":"Чор-Минор","ar":"تشور مينور","tr":"Chor Minor"}},
+    {"id":"r2022830","name":"Nadir Divan-Begi Madrasa","wikidata":"Q4287957","names":{"fr":"Médersa Nadir Devonbegui","de":"Nodir-Devonbegi-Madrasa","pt":"Madraça de Nadir Divambegui","it":"Madrasa di Nadir Divanbegi","ru":"Медресе Нодир-Диван-Беги","ar":"مدرسة نادر ديفانبيجي","tr":"Nadir Divan Bey Medresesi"}}
+  ],
+  "private": [
+    "n10146422019",
+    "n10146422020",
+    "n10146429320",
+    "n10146570617",
+    "n10146573217",
+    "n10146588717",
+    "n10147285118",
+    "n10148886317",
+    "n10150955517",
+    "n10153769417",
+    "n10153769817",
+    "n10168112617",
+    "n4611476290",
+    "n4611577489",
+    "n4611578993",
+    "n4617948192",
+    "n4617992990",
+    "n4617992991",
+    "w1270781906",
+    "w1271445260",
+    "w1271445261"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

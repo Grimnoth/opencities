@@ -1,0 +1,17 @@
+{
+  "id": "w185036985",
+  "name": "Islam Khodja Minaret",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 56.6,
+      "source": "https://uzbekistan.travel/en/o/islam-khoja-minaret-khiva",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/185036985",
+    "https://commons.wikimedia.org/wiki/File:Islomxoʻja_minorasi_07.jpg"
+  ],
+  "notes": "The 3D model is in models/islam-khodja-minaret.json. OpenStreetMap has 45 m, which orexca.com gives as the height of its platform."
+}

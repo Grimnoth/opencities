@@ -1,0 +1,94 @@
+{
+ "id": "w495218178",
+ "name": "Ala Moana Center",
+ "by": "andyszy",
+ "facts": {
+  "height": {
+   "value": 13.5,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-30"
+  }
+ },
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/495218178",
+  "https://commons.wikimedia.org/wiki/Category:Ala_Moana_Center"
+ ],
+ "notes": "Shops beside the middle court. Outlines and heights are from the 2020 laser scan. Colors, and which walls are glass, are estimated from photos. Simple shapes, because parts of the mall were built after 1990.",
+ "sections": [
+  {
+   "outline": [
+    [
+     21.2906546,
+     -157.8435201
+    ],
+    [
+     21.2905623,
+     -157.8433057
+    ],
+    [
+     21.2908314,
+     -157.8431722
+    ],
+    [
+     21.2909237,
+     -157.8433866
+    ]
+   ],
+   "top": 4.5,
+   "wall": "#c4b49c",
+   "windows": "bands",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2906546,
+     -157.8435201
+    ],
+    [
+     21.2905623,
+     -157.8433057
+    ],
+    [
+     21.2908314,
+     -157.8431722
+    ],
+    [
+     21.2909237,
+     -157.8433866
+    ]
+   ],
+   "base": 4.5,
+   "top": 8.9,
+   "wall": "#7e8a8c",
+   "windows": "glass",
+   "roofColor": "#c9c6bd"
+  },
+  {
+   "outline": [
+    [
+     21.2906546,
+     -157.8435201
+    ],
+    [
+     21.2905623,
+     -157.8433057
+    ],
+    [
+     21.2908314,
+     -157.8431722
+    ],
+    [
+     21.2909237,
+     -157.8433866
+    ]
+   ],
+   "base": 8.9,
+   "top": 13.5,
+   "wall": "#e4ded2",
+   "windows": "none",
+   "roofColor": "#c9c6bd"
+  }
+ ]
+}

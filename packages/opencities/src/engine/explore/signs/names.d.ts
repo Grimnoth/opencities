@@ -5,7 +5,7 @@ export type Sign = {
     name4?: string;
     green?: boolean;
     block?: string | number;
-    arrow?: 'left' | 'right';
+    arrow?: 'left' | 'right' | 'both';
     outer?: 'left' | 'right';
     suffixDirection?: string;
     district?: string | number;
@@ -16,6 +16,19 @@ export type Sign = {
 };
 export declare function outerRight(sign: Sign): boolean;
 declare const cities: {
+    krakow: string[];
+    gdansk: string[];
+    kielce: never[];
+    izmir: never[];
+    'santiago-centro': never[];
+    talca: never[];
+    temuco: never[];
+    'las-condes-el-golf': string[];
+    santiago: string[];
+    'kuala-lumpur': string[];
+    bandung: string[];
+    oakland: string[];
+    'redwood-city': string[];
     'san-francisco-chinatown': string[];
     'new-york-chinatown': string[];
     'los-angeles-chinatown': string[];
@@ -143,7 +156,7 @@ declare const cities: {
     'cape-town': string[];
 };
 type LocalStyle = keyof typeof cities;
-export type StyleId = LocalStyle | 'generic' | 'new-york-historic';
+export type StyleId = LocalStyle | 'generic' | 'presidio' | 'seattle-olmsted' | 'new-york-historic' | 'new-york-downtown' | 'portland-historic' | 'portland-chinatown';
 export type Location = {
     city?: string;
     country?: string;

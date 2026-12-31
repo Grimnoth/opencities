@@ -164,6 +164,56 @@ test("after dark every car in view gets its glow, and those nearby light the roa
   fleet.dispose();
 });
 
+test("weather scatters only traffic headlights, without changing clear lamps or their gates", async (t) => {
+  files(t);
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(65, 1, 0.1, 500);
+  const light = buildLight().uniforms, storm = { value: 0 }, far = { value: 3000 };
+  const cars = [-10, -100, -200, -300].map((z) => ({ ...spotOf({ kind: 0, seed: 0.5 }), y: 0, z }));
+  const traffic = new THREE.InstancedMesh(undefined, undefined, cars.length), before = traffic.instanceMatrix.array.slice();
+  const fleet = await vehiclesOf(scene, traffic, cars, light, far, storm, false, "traffic");
+  upload(fleet, scene, camera);
+  const [glow, beam] = scene.children.slice(-2), material = glow.material;
+  assert.equal(material.uniforms.uStorm, storm);
+  assert.equal(material.uniforms.uFar, far);
+  assert.equal(material.uniforms.uNight, light.uNight);
+
+  // Evaluate the shader's scalar expressions, rather than a separate copy of the formula.
+  const expression = (shader, pattern, names) => {
+    const match = shader.match(pattern);
+    assert.ok(match);
+    return new Function(...names, `return ${match[1]};`);
+  };
+  const mist = expression(material.vertexShader, /vMist = ([^;]+);/, ["corner", "uStorm", "away", "uFar", "clamp", "smoothstep", "max"]);
+  const spread = expression(material.vertexShader, /size \*= ([^;]+);/, ["vMist"]);
+  const core = expression(material.fragmentShader, /float core = ([^;]+);/, ["d", "vMist", "pow", "max"]);
+  const alpha = expression(material.fragmentShader, /vec4\(vGlow, ([^)]+)\)/, ["core", "vMist", "halo"]);
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const scatter = (back, weather, distance, visibility) => mist({ w: back }, weather, distance, visibility, clamp, smoothstep, Math.max);
+  const clear = scatter(0, 0, 100, 3000), wet = scatter(0, 1, 100, 3000);
+  assert.equal(clear, 0);
+  assert.equal(scatter(1, 1, 100, 3000), 0);
+  assert.equal(scatter(0, 1, 0, 3000), 0);
+  assert.ok(wet > scatter(0, 1, 20, 3000));
+  assert.ok(scatter(0, 1, 100, 500) > wet);
+  assert.ok(scatter(0, 5, 10000, 0) <= 1);
+  assert.equal(spread(clear), 1);
+  assert.ok(spread(wet) > 1);
+  assert.equal(core(0.5, clear, Math.pow, Math.max), Math.pow(0.5, 2.6));
+  assert.ok(Math.abs(core(0.5 / spread(wet), wet, Math.pow, Math.max) - core(0.5, clear, Math.pow, Math.max)) < 1e-12);
+  const outer = (1 + 1 / spread(wet)) / 2;
+  assert.equal(core(outer, wet, Math.pow, Math.max), 0);
+  assert.ok(alpha(0, wet, 1 - outer) > 0);
+
+  for (const [night, weather, counts] of [[0, 1, [0, 0]], [1, 0, [3, 2]], [1, 1, [3, 2]]]) {
+    light.uNight.value = night; storm.value = weather;
+    traffic.instanceMatrix.array.set(before);
+    fleet.show(camera);
+    assert.deepEqual([glow.count, beam.count], counts);
+  }
+  fleet.dispose();
+});
+
 test("only visible cars replace plain ones, and the closest eight get full detail", async (t) => {
   files(t);
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(65, 1, 0.1, 500);

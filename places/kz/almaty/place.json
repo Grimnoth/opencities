@@ -1,0 +1,161 @@
+{
+  "id": "kz/almaty",
+  "name": "Almaty",
+  "region": null,
+  "country": "Kazakhstan",
+  "names": {
+    "zh": {
+      "name": "阿拉木图",
+      "region": null
+    },
+    "es": {
+      "name": "Almatý",
+      "region": null
+    },
+    "fr": {
+      "name": "Almaty",
+      "region": null
+    },
+    "ja": {
+      "name": "アルマトイ",
+      "region": null
+    },
+    "de": {
+      "name": "Almaty",
+      "region": null
+    },
+    "pt": {
+      "name": "Almaty",
+      "region": null
+    },
+    "it": {
+      "name": "Almaty",
+      "region": null
+    },
+    "ko": {
+      "name": "알마티",
+      "region": null
+    },
+    "hi": {
+      "name": "अलमाती",
+      "region": null
+    },
+    "pl": {
+      "name": "Ałmaty",
+      "region": null
+    },
+    "ru": {
+      "name": "Алматы",
+      "region": null
+    },
+    "he": {
+      "name": "אלמטי",
+      "region": null
+    },
+    "fi": {
+      "name": "Almaty",
+      "region": null
+    },
+    "ar": {
+      "name": "ألماتي",
+      "region": null
+    },
+    "id": {
+      "name": "Almaty",
+      "region": null
+    },
+    "tr": {
+      "name": "Almatı",
+      "region": null
+    },
+    "vi": {
+      "name": "Almaty",
+      "region": null
+    },
+    "th": {
+      "name": "อัลมาเตอ",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.24,
+    76.945
+  ],
+  "reach": 6000,
+  "population": 1475400,
+  "populationSource": "https://www.openstreetmap.org/relation/2465058",
+  "qualifies": "Almaty has about 1,475,400 people.",
+  "osm": "relation/2465058",
+  "wikidata": "Q35493",
+  "style": "almaty",
+  "maintainers": [
+    "dickinsonre"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 56297,
+    "drawn": 26000,
+    "recorded": 469,
+    "floors": 5652,
+    "guessed": 19879,
+    "sections": 3284,
+    "bridges": 259,
+    "trees": 52012,
+    "mappedTrees": 2521,
+    "joined": 29991,
+    "blocks": 24363
+  },
+  "relief": 592,
+  "built": "2026-12-30",
+  "added": "2026-12-25",
+  "view": {
+    "at": [
+      43.2584,
+      76.9531
+    ],
+    "facing": 176,
+    "distance": 330,
+    "rise": 0.13
+  },
+  "walk": {
+    "at": [
+      43.2597,
+      76.9529
+    ],
+    "facing": 168,
+    "rise": -0.1
+  },
+  "landmarks": [
+    {"id":"w50648292","name":"Ascension Cathedral","wikidata":"Q1078589","names":{"zh":"升天大教堂","es":"Catedral de la Ascensión","fr":"Cathédrale Zenkov","ja":"昇天大聖堂","de":"Christi-Himmelfahrt-Kathedrale","it":"Cattedrale dell'Ascensione","pl":"Sobór Wniebowstąpienia Pańskiego w Ałmaty","ru":"Вознесенский собор","id":"Katedral Kenaikan, Almaty","tr":"Göğe Yükseliş Katedrali","th":"อาสนวิหารการเสด็จขึ้นสู่สวรรค์"}},
+    {"id":"w539144120","name":"Kok Tobe TV Tower","wikidata":"Q960515","names":{"zh":"阿拉木图塔","es":"Torre de Almatý","fr":"Tour de télévision d'Almaty","ja":"アルマアタタワー","de":"Fernsehturm Almaty","pt":"Almaty Tower","hi":"अलमाती टावर","pl":"Wieża telewizyjna w Ałmaty","ru":"Алматинская телебашня","id":"Menara Alma-Ata","tr":"Almatı Televizyon Kulesi"}},
+    {"id":"r19439823","name":"Hotel Kazakhstan","wikidata":"Q707379","names":{"es":"Hotel Kazajistán","fr":"Hôtel Kazakhstan","ja":"ホテル・カザフスタン","de":"Hotel Kasachstan","pl":"Hotel „Kazachstan”","ru":"Гостиница «Казахстан»","ar":"فندق كازاخستان"}},
+    {"id":"w1458254422","name":"Central Mosque","wikidata":"Q190682","names":{"zh":"中央清真寺","fr":"Mosquée centrale d'Almaty","de":"Zentralmoschee Almaty","ru":"Центральная мечеть Алматы","ar":"المسجد المركزي بألماتي","id":"Masjid Pusat Almaty"}},
+    {"id":"r6609239","name":"Abai Opera House","wikidata":"Q304839","names":{"zh":"阿拜歌剧院","es":"Ópera de Abay","fr":"Opéra Abaï","de":"Abai Opernhaus","pl":"Kazachski Narodowy Teatr Opery i Baletu im. Abaja","ru":"Казахский государственный академический театр оперы и балета имени Абая","tr":"Abay Operası"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w196296451",
+    "w394436156",
+    "w429577241"
+  ]
+}

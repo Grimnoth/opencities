@@ -23,6 +23,9 @@ export function thanksOf({ user, number, places, soon }) {
     const many = fresh.length > 1, news = soon ? `${many ? "are" : "is"} on ${many ? "their" : "its"} way to the map` : `${many ? "are" : "is"} live now`;
     return [`${hello} ${list(fresh.map((p) => plain(p.full)))} ${news}: ${fresh.map(link).join(" ")}`, ...(sights.length ? [`${soon ? "Soon anyone can" : "Anyone can now"} explore it in 3D, and tour landmarks such as ${list(sights)}.`] : []), `You now have a certificate for putting ${names} on the map in 3D. Feel free to share it: ${certificate}`, ...end].join("\n\n");
   }
+  // Whoever imports a building gets no certificate for it. Its maker is the contributor. The words name them without an @, because nobody writes to a maker for us.
+  const makers = [...new Set(works.map((w) => plain(w.maker ?? "")))];
+  if (works.length && makers.every((m) => m && m.toLowerCase() !== user.toLowerCase())) return `${hello} You imported ${works.length} ${works.length > 1 ? "buildings" : "building"} by ${list(makers)}, who ${makers.length > 1 ? "are" : "is"} credited on the map and among our contributors.`;
   const share = `You now have a certificate for this work. Feel free to share it: ${certificate}`;
   if (works.length) {
     const lines = works.slice(0, 10).map((w) => `- ${plain(w.name)}, ${plain(w.place.name)}: ${link(w.place)}${w.building ? `?building=${w.building}` : ""}`), more = works.length - lines.length;
@@ -31,6 +34,9 @@ export function thanksOf({ user, number, places, soon }) {
   if (places.length) return [`${hello} Your improvements to ${list(places.map((p) => plain(p.name)))} are ${soon ? "on their way to the map" : "live"} now: ${places.map(link).join(" ")}`, share, ...end].join("\n\n");
   return [`${hello} Your work is ${soon ? "on its way to the live site" : "part of OpenCities now"}: ${SITE}`, share, ...end].join("\n\n");
 }
+
+/** Whose own project a 3D model came from. The same rule as `isImported` in packages/opencities/src/changed.mjs, written here because jobs with a key run this file, and everything they import needs a person's look. */
+const makerOf = (w) => { const [, owner, repo] = /^https:\/\/github\.com\/([^/]+)\/([^/.#?]+)/i.exec((w.faces && w.source) ?? "") ?? []; return owner && repo.toLowerCase() !== "opencities" && owner.toLowerCase() === w.by?.toLowerCase() ? w.by : undefined; };
 
 /** What a merge brought to each place. Only the files that the pull request itself changed count, because a merge can bring in other people's work too. */
 async function placesOf(commit, cwd, head) {
@@ -47,7 +53,7 @@ async function placesOf(commit, cwd, head) {
     if (rest === "place.json" && parts[i] === "A") place.added = true;
     if (/^(buildings|models|bridges|businesses)\/[^/]+\.json$/.test(rest)) {
       const w = await read(parts[i + 1]), building = rest.startsWith("buildings/") ? w?.id : rest.startsWith("models/") ? w?.building : null;
-      if (w?.name && !place.works.some((o) => o.name === w.name)) place.works.push({ name: w.name, building: /^[wrn]\d+$/.test(building ?? "") ? building : null });
+      if (w?.name && !place.works.some((o) => o.name === w.name)) place.works.push({ name: w.name, building: /^[wrn]\d+$/.test(building ?? "") ? building : null, maker: makerOf(w) });
     }
   }
   return [...out.values()].filter(Boolean);
@@ -86,7 +92,7 @@ async function certified(user, number) {
 export async function mergeOnMain(number, head, cwd, fetch = (a) => must("git", a, { cwd })) {
   const remote = await mainRemote(cwd), main = `refs/remotes/${remote}/main`;
   await fetch(["fetch", "-q", "--no-tags", remote, `+refs/heads/main:${main}`, `pull/${number}/head`]);
-  return mergeOf(head, main, cwd);
+  return mergeOf(head, main, cwd, number);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

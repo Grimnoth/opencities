@@ -1,0 +1,232 @@
+{
+  "id": "kr/yeouido",
+  "name": "Yeouido",
+  "region": "Seoul",
+  "country": "South Korea",
+  "names": {
+    "zh": {
+      "name": "汝矣岛",
+      "region": "首尔"
+    },
+    "es": {
+      "name": "Yeouido",
+      "region": "Seúl"
+    },
+    "fr": {
+      "name": "Yeouido",
+      "region": "Séoul"
+    },
+    "ja": {
+      "name": "汝矣島",
+      "region": "ソウル"
+    },
+    "de": {
+      "name": "Yeouido",
+      "region": "Seoul"
+    },
+    "pt": {
+      "name": "Yeouido",
+      "region": "Seul"
+    },
+    "it": {
+      "name": "Yeouido",
+      "region": "Seul"
+    },
+    "ko": {
+      "name": "여의도",
+      "region": "서울"
+    },
+    "hi": {
+      "name": "यौइदो",
+      "region": "सियोल"
+    },
+    "pl": {
+      "name": "Yeouido",
+      "region": "Seul"
+    },
+    "ru": {
+      "name": "Йоыйдо",
+      "region": "Сеул"
+    },
+    "he": {
+      "name": "יואידו",
+      "region": "סיאול"
+    },
+    "fi": {
+      "name": "Yeouido",
+      "region": "Soul"
+    },
+    "ar": {
+      "name": "يويدو",
+      "region": "سول"
+    },
+    "id": {
+      "name": "Yeouido",
+      "region": "Seoul"
+    },
+    "tr": {
+      "name": "Yeouido",
+      "region": "Seul"
+    },
+    "vi": {
+      "name": "Yeouido",
+      "region": "Seoul"
+    },
+    "ne": {
+      "name": "यौइदो",
+      "region": "सियोल"
+    },
+    "th": {
+      "name": "ยออีโด",
+      "region": "โซล"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.5245,
+    126.926
+  ],
+  "reach": 1650,
+  "elevation": 18.7,
+  "population": 33011,
+  "populationSource": "https://k-calc.com/region/Seoul/Yeongdeungpo-gu/Yeouido-dong",
+  "qualifies": "Yeouido has about 33,011 people.",
+  "osm": "relation/3879672",
+  "wikidata": "Q27336892",
+  "within": {
+    "city": "Seoul",
+    "wikidata": "Q8684",
+    "source": "https://en.wikipedia.org/wiki/Yeouido",
+    "checked": "2026-12-31"
+  },
+  "style": "city",
+  "maintainers": [
+    "andyszy"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 1281,
+    "drawn": 1281,
+    "recorded": 813,
+    "floors": 53,
+    "guessed": 415,
+    "sections": 147,
+    "bridges": 301,
+    "trees": 7392,
+    "mappedTrees": 78
+  },
+  "relief": 29,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      37.531358,
+      126.929586
+    ],
+    "facing": 213,
+    "distance": 240,
+    "rise": 0.42
+  },
+  "walk": {
+    "at": [
+      37.530934,
+      126.929226
+    ],
+    "facing": 231,
+    "rise": -0.06
+  },
+  "landmarks": [
+    {
+      "id": "w64989671",
+      "name": "63 Building",
+      "names": {
+        "ko": "63빌딩",
+        "zh": "63大厦",
+        "ja": "63ビル"
+      }
+    },
+    {
+      "id": "r6033901",
+      "name": "Mulbit Plaza",
+      "shape": [
+        {
+          "ends": [
+            [
+              37.530303,
+              126.928237
+            ],
+            [
+              37.530987,
+              126.929314
+            ]
+          ],
+          "width": 40,
+          "low": 0,
+          "high": 2
+        },
+        {
+          "ends": [
+            [
+              37.531037,
+              126.929339
+            ],
+            [
+              37.531368,
+              126.929855
+            ]
+          ],
+          "width": 47,
+          "low": 0,
+          "high": 1
+        }
+      ],
+      "names": {
+        "ko": "물빛광장"
+      }
+    },
+    {
+      "id": "w874639189",
+      "name": "Parc1",
+      "names": {
+        "ko": "파크원"
+      }
+    },
+    {
+      "id": "w270596342",
+      "name": "National Assembly",
+      "wikidata": "Q488748",
+      "names": {
+        "ko": "국회의사당",
+        "zh": "国会议事堂",
+        "ja": "国会議事堂"
+      }
+    },
+    {
+      "id": "w621752528",
+      "name": "IFC Seoul",
+      "also": [
+        "w621752526",
+        "w621752527"
+      ],
+      "names": {
+        "ko": "IFC 서울",
+        "zh": "首尔国际金融中心",
+        "ja": "ソウル国際金融センター"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ]
+}

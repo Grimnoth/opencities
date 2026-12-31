@@ -1,0 +1,13 @@
+{
+ "id": "w1533139139",
+ "name": "TEK Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 144.5,
+   "source": "https://www.skyscrapercenter.com/building/tek-tower/51469",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "The Skyscraper Center gives 144.5 m, 44 floors and completion in 2026. UrbanToronto has the same height, but 45 floors. Newer than the laser scan of 2018, so its base and colors are not measured."
+}

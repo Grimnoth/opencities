@@ -1,0 +1,13 @@
+{
+ "id": "w331777144",
+ "name": "Manila Cathedral",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 53,
+   "source": "https://api.openstreetmap.org/api/0.6/way/331777144/full.json",
+   "checked": "2026-12-28"
+  }
+ },
+ "notes": "The 53 m is OpenStreetMap's, for the cross on the dome. The shape is our own model, in site/scripts/art/manila-cathedral.mjs."
+}

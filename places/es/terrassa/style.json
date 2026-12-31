@@ -1,0 +1,15 @@
+{
+  "about": "Low terraces in cream, ocher and pale brick under clay tiles, between taller blocks of brick, brick mills with vaulted roofs, and the wooded valley of Vallparadís.",
+  "front": { "bay": 3.1, "inset": 0.24, "sill": 0.2, "frame": 0.16, "brick": 1.8, "balconies": true },
+  "walls": ["#dfd2ba", "#d8c3a0", "#e8e1d3", "#c99f7d", "#b9805f", "#cdb394", "#d9cdbb"],
+  "roofs": ["#b99c82", "#a5876e", "#b48c6e"],
+  "ground": "#aba79d",
+  "road": "#636467",
+  "green": "#64784a",
+  "tiles": ["#b06d4e", "#a4634a", "#b97c5c", "#98604a", "#a8755c"],
+  "wild": "#6c7650",
+  "glass": 0.22,
+  "photo": 0.2,
+  "close": 1500,
+  "clear": 26000
+}

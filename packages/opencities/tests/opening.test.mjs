@@ -66,3 +66,19 @@ test("a square that is still on its way holds up only its own part of the openin
   assert.deepEqual((await city.whole).map((s) => s.key), ["1"]);
   assert.deepEqual(order, ["2", "0", "3", "5", "4", "6"]);
 });
+
+test("the first view isn't whole until what was built can be drawn", async () => {
+  let handedOver, waits = 0;
+  const ready = new Promise(resolve => { handedOver = resolve; });
+  const city = bringIn({
+    spots: [], eye: () => ({ x: 0, z: 0, angle: 0, half: 1 }),
+    firstDraw: Promise.resolve(), settled: () => { waits++; return ready; },
+  });
+  await city.opening;
+  await new Promise(resolve => setTimeout(resolve, 5));
+  assert.equal(city.covered(), false);
+  handedOver();
+  await city.whole;
+  assert.equal(city.covered(), true);
+  assert.equal(waits, 2, "and the whole map waits too");
+});

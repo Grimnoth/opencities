@@ -89,7 +89,7 @@ export function fillScan(scan, next, SIZE = 32, blocks = null) {
 export const depthOf = ({ bounds, span }, fills = false) => { let d = fills ? 7 : 10; while (d < 14 && (bounds[3] - bounds[0]) / 2 ** d / span > 1) d++; return d; };
 
 /** The pieces of a US scan that touch a square map. */
-async function piecesOf(root, center, half, depth) {
+export async function piecesOf(root, center, half, depth) {
   const box = (await getJson(`${root}ept.json`)).bounds, size = box[3] - box[0];
   const stretch = 1 / Math.cos((center[0] * Math.PI) / 180), mx = ((center[1] * Math.PI) / 180) * EARTH, my = Math.asinh(Math.tan((center[0] * Math.PI) / 180)) * EARTH, k = half * stretch;
   const near = (key) => { const [d, x, y] = key.split("-").map(Number), w = size / 2 ** d, e = box[0] + x * w, u = box[1] + y * w; return d <= depth && e < mx + k && e + w > mx - k && u < my + k && u + w > my - k; };
@@ -139,4 +139,17 @@ export async function readScan({ name, files }, center, half, { depth, fills = f
   mkdirSync(cacheDir, { recursive: true });
   for (const k of KINDS) writeFileSync(file(k), Buffer.from(grids[k].buffer));
   return { n, half, ...Object.fromEntries(KINDS.map((k) => [k, grids[k]])) };
+}
+
+/** How high roofs stand above the sea, and which ground is bare, from every US scan that covers a map. Used where a finished map gets houses it lacked. */
+export async function roofScan(center, half, say = () => {}) {
+  const scans = await scansFor(center, half, say);
+  let whole = null;
+  for (const from of scans) {
+    const { n, ground, roof, other } = await readScan(from, center, half, { say, fills: true });
+    // Some scans don't say what a roof is, so the highest points inside an outline have to do.
+    const s = { n, half, ground, roof: roof.map((v, k) => (v === EMPTY ? other[k] : v)) };
+    if (whole) fillScan(whole, s); else whole = s;
+  }
+  return whole;
 }

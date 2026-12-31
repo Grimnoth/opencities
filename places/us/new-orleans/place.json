@@ -88,7 +88,7 @@
   "qualifies": "New Orleans has about 391,006 people.",
   "osm": "relation/131885",
   "wikidata": "Q34404",
-  "style": "city",
+  "style": "new-orleans",
   "maintainers": [
     "zhou-boxuan"
   ],
@@ -99,21 +99,28 @@
   ],
   "counts": {
     "mapped": 125470,
-    "drawn": 26000,
+    "drawn": 37844,
     "recorded": 11702,
     "floors": 331,
     "guessed": 13967,
     "sections": 3962,
     "bridges": 704,
-    "trees": 32669,
+    "trees": 32611,
     "mappedTrees": 788,
     "canopy": 31881,
     "measured": 24609,
-    "notMeasured": 1341
+    "notMeasured": 1341,
+    "joined": 79816,
+    "blocks": 42497,
+    "ownHouses": 11844
   },
   "relief": 5,
   "built": "2026-12-26",
   "added": "2026-12-26",
+  "famousTrees": [
+    {"species": "Quercus virginiana", "streets": ["Saint Charles Avenue", "Esplanade Avenue"], "rows": true, "apart": 17, "tall": 13, "source": "https://www.neworleans.com/things-to-do/recreation/new-orleans-oak-trees/", "checked": "2026-12-30"},
+    {"species": "Quercus virginiana", "parks": [[29.989, -90.096]], "share": 0.4, "source": "https://www.neworleans.com/things-to-do/recreation/new-orleans-oak-trees/", "checked": "2026-12-30"}
+  ],
   "sources": [
     {
       "name": "OpenStreetMap contributors",
@@ -159,6 +166,7 @@
     "facing": 308,
     "rise": 0.05
   },
+  "ownHouses": [{ "at": [29.956, -90.072], "reach": 3000 }],
   "landmarks": [
     {"id":"w329364492","name":"St. Louis Cathedral","wikidata":"Q167538","names":{"zh":"圣路易主教座堂","es":"Catedral de San Luis de Nueva Orleans","fr":"Cathédrale Saint-Louis de La Nouvelle-Orléans","ja":"セント・ルイス大聖堂","de":"St. Louis Cathedral","pt":"Catedral de Nova Orleães","it":"Cattedrale di San Luigi","pl":"Bazylika katedralna św. Ludwika w Nowym Orleanie","ru":"Собор Святого Людовика","id":"Katedral New Orleans"}},
     {"id":"w25890330","name":"Caesars Superdome","also":["r4598860"],"wikidata":"Q756452","names":{"zh":"凯撒超级圆顶体育场","es":"Louisiana Superdome","fr":"Caesars Superdome","ja":"シーザーズ・スーパードーム","de":"Caesars Superdome","pt":"Caesars Superdome","it":"Caesars Superdome","ko":"시저스 슈퍼돔","hi":"लुईज़ियाना सुपरडोम","ru":"Цезарь Супердоум","he":"מרצדס-בנץ סופרדום","fi":"Caesars Superdome","ar":"ملعب مرسيدس بنز سوبردوم","id":"Caesars Superdome","tr":"Caesars Superdome","vi":"Caesars Superdome"}},

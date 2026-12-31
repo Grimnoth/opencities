@@ -1,0 +1,84 @@
+{
+  "id": "w953647845",
+  "name": "Idaho Falls Idaho Temple Visitor Center",
+  "by": "tbrecheisen",
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program"
+  ],
+  "notes": "The flat roof is measured in the 2023 USGS 3DEP laser scan, and the outline is OpenStreetMap's. The colors of the walls and the windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.5001996,
+          -112.0408554
+        ],
+        [
+          43.5000379,
+          -112.0407984
+        ],
+        [
+          43.5000532,
+          -112.0407068
+        ],
+        [
+          43.500046,
+          -112.0407043
+        ],
+        [
+          43.5000442,
+          -112.040713
+        ],
+        [
+          43.5000244,
+          -112.0407055
+        ],
+        [
+          43.5000307,
+          -112.0406622
+        ],
+        [
+          43.5000523,
+          -112.0406696
+        ],
+        [
+          43.5000604,
+          -112.0406226
+        ],
+        [
+          43.500081,
+          -112.04063
+        ],
+        [
+          43.5000846,
+          -112.0406126
+        ],
+        [
+          43.5000864,
+          -112.0406027
+        ],
+        [
+          43.5002796,
+          -112.0406684
+        ],
+        [
+          43.5002724,
+          -112.0407055
+        ],
+        [
+          43.5002571,
+          -112.0407959
+        ],
+        [
+          43.5002122,
+          -112.0407798
+        ]
+      ],
+      "top": 3.6,
+      "wall": "#e4ddcf",
+      "windows": "separate",
+      "roof": "flat",
+      "roofColor": "#4a4b4e"
+    }
+  ]
+}

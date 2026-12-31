@@ -1,0 +1,70 @@
+{
+  "id": "w1161247085",
+  "name": "Al-Mukhayyam Central Tent Pavilion",
+  "by": "dark13b",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1161247085"
+  ],
+  "notes": "The mapped roof starts at 10 m. A plain base connects it to the 8 m hall below. The footprint is simplified to twelve corners.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.6146957,
+          44.0306232
+        ],
+        [
+          32.6146829,
+          44.0306376
+        ],
+        [
+          32.6146726,
+          44.0306503
+        ],
+        [
+          32.6146518,
+          44.0306581
+        ],
+        [
+          32.6146382,
+          44.0306425
+        ],
+        [
+          32.6146276,
+          44.0306302
+        ],
+        [
+          32.6146211,
+          44.0306054
+        ],
+        [
+          32.6146345,
+          44.0305896
+        ],
+        [
+          32.6146449,
+          44.0305772
+        ],
+        [
+          32.6146659,
+          44.0305699
+        ],
+        [
+          32.6146792,
+          44.0305858
+        ],
+        [
+          32.6146896,
+          44.0305983
+        ]
+      ],
+      "base": 8,
+      "top": 13,
+      "roof": "pointed",
+      "roofHeight": 3,
+      "wall": "#c8ab83",
+      "roofColor": "#e3ddd0",
+      "windows": "none"
+    }
+  ]
+}

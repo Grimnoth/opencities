@@ -1,0 +1,324 @@
+{
+  "id": "w128910161",
+  "name": "St. Nicholas' Collegiate Church",
+  "by": "6cubed",
+  "shapeSources": [
+    "https://api.openstreetmap.org/api/0.6/way/128910161/full.json",
+    "https://www.buildingsofireland.ie/buildings-search/building/30314049/saint-nicholass-collegiate-church-lombard-street-churchyard-street-townparksst-nicholas-parish-galway-galway",
+    "https://commons.wikimedia.org/wiki/File:St._Nicholas%27_Collegiate_Church_(Galway).jpg"
+  ],
+  "notes": "Cruciform footprint with triple-gabled west aisles, transepts, chancel, south turret, and central crossing tower from OpenStreetMap and NIAH survey. No official metric height is published; roof ridge, tower (about 19.5 m), and copper spire (about 30.5 m) heights and limestone, slate, and copper colors are estimated proportionally from the Wikimedia Commons photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          53.272699,
+          -9.054028
+        ],
+        [
+          53.272753,
+          -9.053702
+        ],
+        [
+          53.272832,
+          -9.053739
+        ],
+        [
+          53.272778,
+          -9.054064
+        ]
+      ],
+      "top": 12.2,
+      "roof": "gable",
+      "roofHeight": 5,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.272621,
+          -9.053992
+        ],
+        [
+          53.272677,
+          -9.053651
+        ],
+        [
+          53.272755,
+          -9.053688
+        ],
+        [
+          53.272699,
+          -9.054028
+        ]
+      ],
+      "top": 14.5,
+      "roof": "gable",
+      "roofHeight": 5.8,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.272548,
+          -9.053958
+        ],
+        [
+          53.272605,
+          -9.053618
+        ],
+        [
+          53.272677,
+          -9.053651
+        ],
+        [
+          53.272621,
+          -9.053992
+        ]
+      ],
+      "top": 12.2,
+      "roof": "gable",
+      "roofHeight": 5,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.27275,
+          -9.053721
+        ],
+        [
+          53.272777,
+          -9.053559
+        ],
+        [
+          53.272906,
+          -9.053619
+        ],
+        [
+          53.272879,
+          -9.053781
+        ]
+      ],
+      "top": 13.2,
+      "roof": "gable",
+      "roofHeight": 5,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.272805,
+          -9.053898
+        ],
+        [
+          53.272818,
+          -9.053823
+        ],
+        [
+          53.272886,
+          -9.053854
+        ],
+        [
+          53.272874,
+          -9.05393
+        ]
+      ],
+      "top": 9.2,
+      "roof": "gable",
+      "roofHeight": 3.2,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          53.272518,
+          -9.053586
+        ],
+        [
+          53.272543,
+          -9.053435
+        ],
+        [
+          53.272701,
+          -9.053508
+        ],
+        [
+          53.272676,
+          -9.053659
+        ]
+      ],
+      "top": 13.2,
+      "roof": "gable",
+      "roofHeight": 5,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.272539,
+          -9.053874
+        ],
+        [
+          53.272553,
+          -9.053789
+        ],
+        [
+          53.272583,
+          -9.053803
+        ],
+        [
+          53.272569,
+          -9.053888
+        ]
+      ],
+      "top": 7.5,
+      "roof": "gable",
+      "roofHeight": 2.8,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          53.272538,
+          -9.05347
+        ],
+        [
+          53.272548,
+          -9.053409
+        ],
+        [
+          53.272584,
+          -9.053426
+        ],
+        [
+          53.272574,
+          -9.053487
+        ]
+      ],
+      "top": 13.5,
+      "roof": "pointed",
+      "roofHeight": 2.5,
+      "wall": "#7d8186",
+      "roofColor": "#5a565b",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          53.272705,
+          -9.053532
+        ],
+        [
+          53.27274,
+          -9.053316
+        ],
+        [
+          53.272823,
+          -9.053354
+        ],
+        [
+          53.272788,
+          -9.05357
+        ]
+      ],
+      "top": 13.5,
+      "roof": "gable",
+      "roofHeight": 5,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.272789,
+          -9.053564
+        ],
+        [
+          53.272821,
+          -9.053367
+        ],
+        [
+          53.272899,
+          -9.053404
+        ],
+        [
+          53.272867,
+          -9.0536
+        ]
+      ],
+      "top": 10.5,
+      "roof": "gable",
+      "roofHeight": 3.5,
+      "wall": "#8e9296",
+      "roofColor": "#5a565b",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          53.272678,
+          -9.053657
+        ],
+        [
+          53.272699,
+          -9.053532
+        ],
+        [
+          53.272773,
+          -9.053567
+        ],
+        [
+          53.272753,
+          -9.053691
+        ]
+      ],
+      "top": 19.5,
+      "wall": "#8e9296",
+      "roofColor": "#7d8186",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          53.272686,
+          -9.053649
+        ],
+        [
+          53.272703,
+          -9.053545
+        ],
+        [
+          53.272766,
+          -9.053574
+        ],
+        [
+          53.272748,
+          -9.053678
+        ]
+      ],
+      "base": 19.5,
+      "top": 30.5,
+      "roof": "pointed",
+      "roofHeight": 11,
+      "wall": "#749a85",
+      "roofColor": "#749a85",
+      "windows": "none"
+    }
+  ]
+}

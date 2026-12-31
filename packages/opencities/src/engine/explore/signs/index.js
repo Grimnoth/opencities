@@ -1,4 +1,4 @@
-import { chicago, historicLA, honolulu, losAngeles, massachusettsMaroon, massachusettsRed, melrose, newOrleans, newYork, newYorkHistoric, northAndover, sanFrancisco, waikiki } from './america.js';
+import { chicago, historicLA, honolulu, losAngeles, massachusettsMaroon, massachusettsRed, melrose, newOrleans, newYork, northAndover, sanFrancisco, waikiki } from './america.js';
 import { berlin, generic, hongKong, korea, london, paris, seoul, tokyo } from './world.js';
 import { europe } from './europe.js';
 import { americas } from './americas.js';
@@ -13,18 +13,24 @@ import { brazil } from './brazil.js';
 import { indianMetros } from './indianMetros.js';
 import { japan } from './japan.js';
 import { neighbourhoods } from './neighbourhoods.js';
+import { districts } from './historic.js';
 import { dimensions, needed, paint, svg } from './drawing.js';
 import { load } from './fonts.js';
+import { bandung, kualaLumpur, oakland, redwoodCity } from './cityPlates.js';
+import { poland } from './poland.js';
+import { istanbul, izmir } from './turkiye.js';
+import { chile } from './chile.js';
 export { abbreviate, styleFor } from './names.js';
 export { transitFont, loadTransitFonts } from './transit.js';
 const styles = {
-    'san-francisco': sanFrancisco, 'new-york': newYork, 'new-york-historic': newYorkHistoric, 'los-angeles': losAngeles,
+    bandung, oakland, 'redwood-city': redwoodCity, 'kuala-lumpur': kualaLumpur, ...poland, istanbul, izmir, ...chile,
+    'san-francisco': sanFrancisco, 'new-york': newYork, 'los-angeles': losAngeles,
     london, 'new-orleans': newOrleans, korea, paris, berlin, tokyo, 'hong-kong': hongKong,
     'north-andover': northAndover, melrose, 'massachusetts-red': massachusettsRed,
     'massachusetts-maroon': massachusettsMaroon, seoul, generic,
     'los-angeles-historic': historicLA, honolulu, waikiki, chicago,
     ...europe, ...americas, ...asia, ...east, ...india, ...urduArabic, ...neighbourhoods,
-    ...oceania, ...northAmerica, ...britain, ...brazil, ...indianMetros, ...japan,
+    ...oceania, ...northAmerica, ...britain, ...brazil, ...indianMetros, ...japan, ...districts,
 };
 function layout(style, sign) {
     if (!sign.name.trim())

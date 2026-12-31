@@ -258,11 +258,31 @@ test("a scan with roofs but no plant labels keeps the old trees without a photo"
   assert.deepEqual(readFileSync(join(folder, "trees.bin")), trees);
 });
 
+test("a building where the scan sees open ground is listed, and one with a roof isn't", async (t) => {
+  const { folder, survey, scan } = block(t);
+  // The tower stands in the west half.
+  for (let k = 0; k < scan.roof.length; k++) if (k % scan.n < 64) scan.roof[k] = EMPTY;
+  assert.deepEqual((await measure(folder, () => {}, survey)).empty, ["tower"]);
+});
+
 test("only a recorded tower can keep its height above a lower scan", async (t) => {
   const { folder, survey } = block(t);
   const { scene, newer } = await measure(folder, () => {}, survey);
   assert.deepEqual(scene.buildings.map((b) => b[1] / 2), [8, 32]);
   assert.deepEqual(newer, [["tower", 32, 8]]);
+});
+
+test("a hut under the trees of a park isn't as tall as the trees, and one elsewhere keeps what the scan saw", async (t) => {
+  const { folder, survey, scan, write } = block(t), scene = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
+  // Rough branches from 14 to 25 m, and nothing below them.
+  scan.roof.fill(EMPTY);
+  for (let k = 0; k < scan.other.length; k++) scan.other[k] = 140 + Math.floor(Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 110);
+  const small = ring.map(([x, y]) => [x / 4 + 10, y / 4 + 10]);
+  scene.buildings = [["hut", 6, ...small.flat()], ["other", 6, ...small.map(([x, y]) => [x - 100, y]).flat()]];
+  write("scene.json", { ...scene, green: [ring.flat()] });
+  const [hut, other] = (await measure(folder, () => {}, survey)).scene.buildings.map((b) => b[1] / 2);
+  assert.equal(hut, 3);
+  assert.ok(other > 14);
 });
 
 test("a flat place stops before looking for scans", async (t) => {

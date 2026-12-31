@@ -1,0 +1,118 @@
+{
+ "id": "w223981111",
+ "name": "The Arts Station",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/223981111"
+ ],
+ "notes": "Heights and roof slopes are read from Natural Resources Canada's laser scan at 1 m. The wide eaves of the old station, its windows and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.5039758,
+     -115.0597357
+    ],
+    [
+     49.5039077,
+     -115.0595746
+    ],
+    [
+     49.5036329,
+     -115.0598498
+    ],
+    [
+     49.5037009,
+     -115.0600109
+    ]
+   ],
+   "top": 4.6,
+   "roof": "flat",
+   "wall": "#8a4a3d",
+   "windows": "separate",
+   "roofColor": "#5e5650"
+  },
+  {
+   "outline": [
+    [
+     49.5039758,
+     -115.0597357
+    ],
+    [
+     49.5039077,
+     -115.0595746
+    ],
+    [
+     49.5036329,
+     -115.0598498
+    ],
+    [
+     49.5037009,
+     -115.0600109
+    ]
+   ],
+   "base": 4.6,
+   "top": 7.6,
+   "roof": "pointed",
+   "roofHeight": 3,
+   "wall": "#8a4a3d",
+   "windows": "separate",
+   "roofColor": "#5e5650"
+  },
+  {
+   "outline": [
+    [
+     49.5039168,
+     -115.059742
+    ],
+    [
+     49.5038801,
+     -115.059655
+    ],
+    [
+     49.5036918,
+     -115.0598435
+    ],
+    [
+     49.5037286,
+     -115.0599305
+    ]
+   ],
+   "base": 5,
+   "top": 9.6,
+   "roof": "gable",
+   "roofHeight": 3.4,
+   "wall": "#8a4a3d",
+   "windows": "separate",
+   "roofColor": "#5e5650"
+  },
+  {
+   "outline": [
+    [
+     49.5038574,
+     -115.0598176
+    ],
+    [
+     49.5038182,
+     -115.0597249
+    ],
+    [
+     49.5037836,
+     -115.0597596
+    ],
+    [
+     49.5038228,
+     -115.0598523
+    ]
+   ],
+   "base": 6,
+   "top": 10.7,
+   "roof": "pointed",
+   "roofHeight": 2.2,
+   "wall": "#8a4a3d",
+   "windows": "separate",
+   "roofColor": "#5e5650"
+  }
+ ]
+}

@@ -1,0 +1,198 @@
+{
+  "id": "ar/mar-del-plata",
+  "name": "Mar del Plata",
+  "region": "Buenos Aires",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "马德普拉塔",
+      "region": "布宜诺斯艾利斯省"
+    },
+    "es": {
+      "name": "Mar del Plata",
+      "region": "Buenos Aires"
+    },
+    "fr": {
+      "name": "Mar del Plata",
+      "region": "Province de Buenos Aires"
+    },
+    "ja": {
+      "name": "マル・デル・プラタ",
+      "region": "ブエノスアイレス州"
+    },
+    "de": {
+      "name": "Mar del Plata",
+      "region": "Provinz Buenos Aires"
+    },
+    "pt": {
+      "name": "Mar del Plata",
+      "region": "Buenos Aires"
+    },
+    "it": {
+      "name": "Mar del Plata",
+      "region": "Provincia di Buenos Aires"
+    },
+    "ko": {
+      "name": "마르델플라타",
+      "region": "부에노스아이레스주"
+    },
+    "hi": {
+      "name": "Mar del Plata",
+      "region": "ब्यूनर्स आयर्स"
+    },
+    "pl": {
+      "name": "Mar del Plata",
+      "region": "Buenos Aires"
+    },
+    "ru": {
+      "name": "Мар-дель-Плата",
+      "region": "Буэнос-Айрес"
+    },
+    "he": {
+      "name": "מאר דל פלאטה",
+      "region": "בואנוס איירס"
+    },
+    "fi": {
+      "name": "Mar del Plata",
+      "region": "Buenos Airesin maakunta"
+    },
+    "ar": {
+      "name": "مار ديل بلاتا",
+      "region": "بوينس آيرس"
+    },
+    "id": {
+      "name": "Mar del Plata",
+      "region": "Provinsi Buenos Aires"
+    },
+    "tr": {
+      "name": "Mar del Plata",
+      "region": "Buenos Aires"
+    },
+    "vi": {
+      "name": "Mar del Plata",
+      "region": "Buenos Aires"
+    },
+    "ne": {
+      "name": "Mar del Plata",
+      "region": "Buenos Aires"
+    },
+    "th": {
+      "name": "มาร์เดลปลาตา",
+      "region": "รัฐบัวโนสไอเรส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -38.005,
+    -57.585
+  ],
+  "reach": 12500,
+  "population": 667082,
+  "populationSource": "https://www.argentina.gob.ar/pais/poblacion/centros",
+  "qualifies": "Mar del Plata has about 667,082 people.",
+  "osm": "relation/3402727",
+  "wikidata": "Q52607",
+  "style": "mar-del-plata",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 34000,
+  "counts": {
+    "mapped": 6972,
+    "drawn": 6972,
+    "recorded": 5819,
+    "floors": 244,
+    "guessed": 909,
+    "sections": 55,
+    "bridges": 19,
+    "trees": 62158,
+    "mappedTrees": 2158,
+    "joined": 355270,
+    "blocks": 86249,
+    "canopy": 1143372
+  },
+  "relief": 81,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    }
+  ],
+  "private": [
+    "n4269778690",
+    "n4277341092",
+    "n4277399103",
+    "n4277456999",
+    "n4277457001",
+    "n4277457791",
+    "n4284774190",
+    "n4284774191",
+    "n4284783889",
+    "n4284783948",
+    "n4284788431",
+    "n4289316816",
+    "n4289316820",
+    "n4289317922",
+    "n4289374590",
+    "n4289376196",
+    "n4289377593",
+    "n4292870789",
+    "n4302180889",
+    "w1525001614",
+    "w1525001615",
+    "w595943584",
+    "w712164216"
+  ],
+  "view": {
+    "at": [
+      -38.004,
+      -57.54
+    ],
+    "facing": 170,
+    "distance": 1700,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      -37.99855,
+      -57.54865
+    ],
+    "facing": 212
+  },
+  "landmarks": [
+    {"id":"w120229573","name":"Mar del Plata Cathedral","wikidata":"Q2942428","names":{"zh":"马德普拉塔主教座堂","es":"Catedral de Mar del Plata","fr":"Cathédrale Saint-Pierre-et-Sainte-Cécile de Mar del Plata","de":"Kathedrale Mar del Plata","it":"Cattedrale dei Santi Pietro e Cecilia","id":"Katedral Mar del Plata"}},
+    {"id":"w156359179","name":"Torreón del Monje","wikidata":"Q6150936","names":{"es":"Torreón del Monje","fr":"Torreón del Monje","de":"Torreón del Monje"}},
+    {"id":"w381857412","name":"Torre Tanque","wikidata":"Q21059969","names":{"es":"Torre Tanque","it":"Torre idrica di Mar del Plata"}},
+    {"id":"w26150351","name":"Gran Hotel Provincial","wikidata":"Q6954237","names":{"es":"Hotel Provincial","fr":"NH Gran Hotel Provincial"}},
+    {"id":"w488587588","name":"Punta Mogotes Lighthouse","wikidata":"Q5856278","names":{"es":"Faro Punta Mogotes","fr":"Phare de Punta Mogotes"}}
+  ]
+}

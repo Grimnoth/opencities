@@ -1,0 +1,193 @@
+{
+  "id": "au/melbourne",
+  "name": "Melbourne",
+  "region": "Victoria",
+  "country": "Australia",
+  "names": {
+    "zh": {
+      "name": "墨尔本",
+      "region": "维多利亚州"
+    },
+    "es": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "fr": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "ja": {
+      "name": "メルボルン",
+      "region": "ビクトリア州"
+    },
+    "de": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "pt": {
+      "name": "Melbourne",
+      "region": "Vitória"
+    },
+    "it": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "ko": {
+      "name": "멜버른",
+      "region": "빅토리아"
+    },
+    "hi": {
+      "name": "मेलबॉर्न",
+      "region": "विक्टोरिया"
+    },
+    "pl": {
+      "name": "Melbourne",
+      "region": "Wiktoria"
+    },
+    "ru": {
+      "name": "Мельбурн",
+      "region": "Виктория"
+    },
+    "he": {
+      "name": "מלבורן",
+      "region": "Victoria"
+    },
+    "fi": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "ar": {
+      "name": "ملبورن",
+      "region": "ولاية فيكتوريا"
+    },
+    "id": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "tr": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "vi": {
+      "name": "Melbourne",
+      "region": "Victoria"
+    },
+    "ne": {
+      "name": "मेलबर्न",
+      "region": "Victoria"
+    },
+    "th": {
+      "name": "เมลเบิร์น",
+      "region": "Victoria"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -37.8145,
+    144.9605
+  ],
+  "reach": 3200,
+  "population": 5328274,
+  "populationSource": "https://www.openstreetmap.org/relation/4246124",
+  "qualifies": "Melbourne has about 5,328,274 people.",
+  "osm": "relation/4246124",
+  "wikidata": "Q3141",
+  "style": "melbourne",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    640,
+    1472,
+    3360
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 41075,
+    "drawn": 41075,
+    "recorded": 16818,
+    "floors": 7437,
+    "guessed": 16820,
+    "sections": 17168,
+    "bridges": 560,
+    "trees": 88009,
+    "mappedTrees": 87386
+  },
+  "relief": 45,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      -37.8191,
+      144.96795
+    ],
+    "facing": 311,
+    "distance": 335,
+    "rise": 0.2
+  },
+  "walk": {
+    "at": [
+      -37.818,
+      144.9684
+    ],
+    "facing": 268
+  },
+  "landmarks": [
+    {"id":"w271939456","name":"Flinders Street Station","wikidata":"Q260986","names":{"zh":"弗林德斯街站","es":"Flinders Street Station","fr":"Flinders Street","ja":"フリンダース・ストリート駅","de":"Bahnhof Melbourne Flinders Street","pt":"Flinders Street Station","it":"Flinders Street","pl":"Flinders Street Station","ru":"Вокзал Флиндерс-Стрит Стейшн","he":"פלינדרס סטריט","id":"Flinders Street","vi":"Ga Flinders Street","th":"สถานีรถไฟถนนฟินเดอร์"},"facing":318},
+    {"id":"w4817059","name":"Royal Exhibition Building","wikidata":"Q695935","names":{"zh":"皇家展览馆","es":"Palacio Real de Exposiciones","fr":"Palais royal des expositions","ja":"王立展示館","de":"Royal Exhibition Building","pt":"Edifício da Exposição Real","it":"Royal Exhibition Building","ko":"왕립전시관","pl":"Royal Exhibition Building","ru":"Королевский выставочный центр","he":"בניין התערוכה המלכותי","fi":"Royal Exhibition Building","tr":"Kraliyet Sergi Binası","vi":"Cung triển lãm Hoàng gia"},"facing":345},
+    {"id":"w24590190","name":"Shrine of Remembrance","wikidata":"Q1369544","names":{"zh":"墨尔本战争纪念馆","es":"Shrine of Remembrance","fr":"Shrine of Remembrance","ja":"戦没者慰霊館","de":"Shrine of Remembrance","pt":"Santuário da Lembrança","it":"Shrine of Remembrance","ko":"전쟁기념관","ru":"Монумент памяти","ar":"ضريح التذكر","id":"Shrine of Remembrance"},"facing":345},
+    {"id":"w22820458","name":"State Library Victoria","wikidata":"Q1200052","names":{"zh":"维多利亚州立图书馆","fr":"Bibliothèque d'État du Victoria","ja":"ビクトリア州立図書館","de":"State Library of Victoria","pt":"Biblioteca Estatal de Vitória","it":"Biblioteca di Stato Vittoria","ko":"빅토리아 주립 도서관","ru":"Государственная библиотека Виктории","he":"ספריית המדינה של ויקטוריה","id":"Perpustakaan Negara Bagian Victoria"},"facing":70},
+    {"id":"w32000530","name":"Melbourne Cricket Ground","wikidata":"Q330136","names":{"zh":"墨尔本板球场","es":"Melbourne Cricket Ground","fr":"Melbourne Cricket Ground","ja":"メルボルン・クリケット・グラウンド","de":"Melbourne Cricket Ground","pt":"Melbourne Cricket Ground","it":"Melbourne Cricket Ground","ko":"멜버른 크리켓 구장","hi":"मेलबोर्न क्रिकेट मैदान","pl":"Melbourne Cricket Ground","ru":"Мельбурн Крикет Граунд","he":"אצטדיון הקריקט של מלבורן","fi":"Melbourne Cricket Ground","ar":"ملعب ملبورن للكريكيت","id":"Lapangan Kriket Melbourne","tr":"Melbourne Cricket Ground","vi":"Melbourne Cricket Ground","th":"สนามคริกเก็ตเมลเบิร์น"},"facing":300}
+  ],
+  "private": ["w468613515"],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Geoscience Australia, 5 m Digital Elevation Model from LiDAR",
+      "license": "CC BY 4.0",
+      "url": "https://services.ga.gov.au/gis/rest/services/DEM_LiDAR_5m_2025/MapServer",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "City of Melbourne, 2023 Building Footprints, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://data.melbourne.vic.gov.au/explore/dataset/2023-building-footprints/information/",
+      "used": "Heights, steps and kinds of roofs of buildings in the council's area"
+    },
+    {
+      "name": "City of Melbourne, Trees with species and dimensions (Urban Forest), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://data.melbourne.vic.gov.au/explore/dataset/trees-with-species-and-dimensions-urban-forest/information/",
+      "used": "Positions and species of the trees that the city looks after. Their heights are worked out from the trunk's width and age"
+    },
+    {
+      "name": "City of Melbourne, Tree Canopies 2021 (Urban Forest), edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://data.melbourne.vic.gov.au/explore/dataset/tree-canopies-2021-urban-forest/information/",
+      "used": "Where other trees stand in the council's area"
+    },
+    {
+      "name": "City of Melbourne, Digital Surface Model 2018",
+      "license": "CC-BY-4.0",
+      "url": "https://data.melbourne.vic.gov.au/explore/dataset/digital-surface-model/information/",
+      "used": "Shape of Flinders Street Station"
+    },
+    {
+      "name": "City of Melbourne, 2018 Aerial Imagery (True Ortho), edited by OpenCities. Outside the council's area, contains modified Copernicus Sentinel data 2026",
+      "license": "CC BY 4.0; Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://data.melbourne.vic.gov.au/explore/dataset/2018-aerial-imagery-true-ortho/information/",
+      "used": "Aerial photos"
+    }
+  ]
+}

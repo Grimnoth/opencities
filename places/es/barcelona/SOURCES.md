@@ -182,12 +182,13 @@ estimates. The modern buildings use simple shapes throughout.
 * The three arms of the [fountain](scene.json) were drawn as a solid
   21 m wall. The arms are low and only the centre reaches 21 m. The
   simple stone and bronze shapes omit the sculpture.
-* The [Palau Nacional](facts.json) keeps the mapped outline and the two
-  open courts. The INSPIRE parts locate the oval hall and the four
-  corners of the main range. The [landmark list](https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/pipeline/landmarks_list.py)
-  suggests 58 m and the orientation of the building. We drew the hall,
-  the stepped towers, the two lower domes and the main dome with plain
-  sections. Their other dimensions, spacing and colors are estimates.
+* The [Palau Nacional](buildings/r21195792.json) keeps the mapped outline
+  and both open courts. Two plain sections represent the main block and
+  its higher centre. The INSPIRE parts help locate the central range. One
+  plain dome fits between the courts and brings the building to the 58 m
+  suggested by the [landmark list](https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/pipeline/landmarks_list.py).
+  The lower heights, dome proportions and colors are estimates. We left
+  out the towers and lanterns because the design may still be protected.
 * On the hillside we kept the mapped heights of the archaeology museum,
   the chapel of Santa Madrona and the lighthouse. The small octagon
   locates the lantern on the lighthouse. Floor counts in the open
@@ -333,6 +334,39 @@ with the same scale as `scene.json`. Checked 2026-12-29.
 | 95 | n11964905176 | w1276474509 | -876.4 | -3567.8 |
 | 96 | n11865556041 | w1278066417 | -894.7 | -3553.8 |
 
+## The tiles of the Passeig de Gràcia
+
+`site/scripts/art/barcelona-passeig-de-gracia.mjs` draws them.
+
+- **The tile:** Antoni Gaudí designed it in 1904, and the city paved the street with a new edition in 1997, says [its maker, Escofet](https://www.escofet.com/en/blog/true-story-gaudis-panot). It is [25 cm wide](https://hardscapeproducts.co.uk/product/urban-paving-gaudi/).
+- **The pattern and the gray** are from photos on Wikimedia Commons: [Panot Gaudí, 2015](https://commons.wikimedia.org/wiki/File:Panot_Gaud%C3%AD.JPG) (CC BY-SA 4.0) and [Fale - Spain - Barcelona - 46](https://commons.wikimedia.org/wiki/File:Fale_-_Spain_-_Barcelona_-_46.jpg) (CC BY-SA 3.0). Nothing is copied from them. The shell, the starfish and the sea plant are drawn in a simpler form.
+- **Estimated:** that the tiles reach from curb to wall on every block, and the granite curbs.
+
+## Camp Nou
+
+Original simple model by miquelt9-bot, MIT, drawn by
+[barcelona.mjs](../../../site/scripts/art/barcelona.mjs). References checked
+2026-12-30. OpenStreetMap contributors, ODbL, provide the stadium outline and
+pitch in `barcelona.json`. FC Barcelona gives the 105 by 68 m playing area,
+the pre-works 49.67 m maximum height, and describes the finished stadium,
+roof included, at almost 105,000 capacity at <https://www.fcbarcelona.com/en/club/facilities>. Its Espai Barça
+page describes the new third tier, double VIP ring, large terraces and
+48,000 m² cable roof at
+<https://espaibarca.fcbarcelona.com/en/spaces/future-spotify-camp-nou>.
+Construction photographs checked for the three terrace slabs and recessed
+structure include Pere López Brosa's July 2025 view
+<https://commons.wikimedia.org/wiki/File:Obres_del_Camp_Nou_-_20250718_193920.jpg>
+(CC BY-SA 4.0) and a December 2025 view
+<https://commons.wikimedia.org/wiki/File:Photograph_of_construction_work_at_Camp_Nou_in_December_2025.jpg>
+(CC0). No photograph or rendering is included or traced. Because Spain's
+public-place exception names pictures rather than 3D models, the model stays
+simple massing with generic stadium parts: no crest, lettering, seat pattern
+or copied facade detail. Tier and terrace heights are estimates. No roof is
+shown: the cable roof was not yet installed in December 2026, so the model
+matches the stadium as it stood then. The roof can be added once it is in
+place.
+
+
 ## Avinguda de la Reina Maria Cristina and the climb to the Palau Nacional
 
 Run `node site/scripts/art/maria-cristina.mjs` after rebuilding the Barcelona
@@ -385,8 +419,11 @@ trees on the newly paved area are omitted. The mapped trees remain.
 ### Exhibition halls on both sides of the avenue
 
 The [OpenStreetMap extract](https://api.openstreetmap.org/api/0.6/map?bbox=2.1485,41.36825,2.155,41.376)
-and the existing Barcelona scene give the outlines. The open INSPIRE
-building parts credited above help locate the changes in height at the
+and the existing Barcelona scene give the outlines. The INSPIRE Buildings
+dataset of the Dirección General del Catastro, December 2026, through
+orbitaloop/barcelona-3d as credited above, has the building parts. Its
+INSPIRE license allows reuse and transformation, as those credits say, and
+place.json names the source. The parts help locate the changes in height at the
 Palau del Vestit and Hall 1. They also show that the restaurant building
 beside Hall 1 (w1106176151) has two levels. Its generated 24.5 m block
 becomes 8.7 m.

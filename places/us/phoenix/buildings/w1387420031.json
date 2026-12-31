@@ -1,0 +1,66 @@
+{
+ "id": "w1387420031",
+ "name": "AVE Phoenix Sky",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://dtphx.org/development/ave-sky",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1387420031"
+ ],
+ "notes": "A plain block on the map's outline. The height is an estimate: 17 floors at 3.45 m, as in PALMtower and Adeline nearby. The map's 73.2 m would make each floor 4.3 m high, so it isn't used. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4553622,
+     -112.0771356
+    ],
+    [
+     33.4553613,
+     -112.077555
+    ],
+    [
+     33.4551858,
+     -112.0775632
+    ],
+    [
+     33.455186,
+     -112.0775161
+    ],
+    [
+     33.4549984,
+     -112.077518
+    ],
+    [
+     33.4550018,
+     -112.0775663
+    ],
+    [
+     33.4548121,
+     -112.0775706
+    ],
+    [
+     33.4548127,
+     -112.0771243
+    ],
+    [
+     33.4549923,
+     -112.0771307
+    ],
+    [
+     33.4549948,
+     -112.0772717
+    ],
+    [
+     33.4551718,
+     -112.0772679
+    ],
+    [
+     33.4551748,
+     -112.0771248
+    ]
+   ],
+   "top": 59
+  }
+ ]
+}

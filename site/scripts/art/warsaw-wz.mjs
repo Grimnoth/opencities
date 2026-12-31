@@ -114,11 +114,11 @@ function rails(m, tracks, x0, x1, own) {
     for (const d of [-0.72, 0.72]) m.ribbon(RAIL, pts, d - 0.05, d + 0.05, 0.1);
   }
 }
-/** The inside of the tunnel between two shares of its length. */
+/** The inside of the tunnel between two shares of its length. Where the other half takes over, it goes on for 20 cm, so nothing shines through the joint. */
 function bore(m, light, t0, t1) {
   const { s } = m, len = (l) => { const at = [0]; for (let i = 1; i < l.length; i++) at.push(at[i - 1] + hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1])); return at; };
   const on = (l) => { const at = len(l); return (t) => { const v = t * at.at(-1); let i = 1; while (i < l.length - 1 && at[i] < v) i++; return mix(l[i - 1], l[i], (v - at[i - 1]) / (at[i] - at[i - 1])); }; };
-  const south = on(SOUTHWALL), north = on(NORTHWALL), n = light ? 6 : 24, curve = ARCH(light ? 6 : 20), T = (i) => t0 + ((t1 - t0) * i) / n;
+  const south = on(SOUTHWALL), north = on(NORTHWALL), n = light ? 6 : 24, curve = ARCH(light ? 6 : 20), end = t1 < 1 ? t1 + 0.001 : t1, T = (i) => t0 + ((end - t0) * i) / n;
   const cross = (t, [c, h], r = 1) => { const [a, b] = [south(t), north(t)], p = mix(a, b, (1 + c * r) / 2); return m.p(...p, roadUp((a[0] + b[0]) / 2) + (r === 1 ? h : h - 0.3)); };
   const skin = (name, a, b, r, ring) => { for (let j = 0; j + 1 < ring.length; j++) s.quad(name, cross(b, ring[j], r), cross(a, ring[j], r), cross(a, ring[j + 1], r), cross(b, ring[j + 1], r)); };
   const low = [[-1, -0.1], [-1, TUNNEL.spring]], up = [[1, TUNNEL.spring], [1, -0.1]];

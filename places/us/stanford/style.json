@@ -1,0 +1,12 @@
+{
+  "about": "Buff sandstone and cream stucco under red clay tile on campus, and pale stucco and wood in the streets around it, with dry gold grass in the hills.",
+  "walls": ["#d2bb91", "#dccdb0", "#c9b38c", "#e2d7c1", "#c4aa80", "#d8c8a8", "#cfc2ac"],
+  "roofs": ["#b9b3a7", "#a39d93", "#cdc8bd"],
+  "ground": "#a69f8c",
+  "road": "#66666a",
+  "green": "#6a7d49",
+  "tiles": ["#b0674c", "#a86048", "#b27a61", "#9f5f49", "#b9826a", "#8a7a6d"],
+  "wild": "#a59a68",
+  "pitched": 0.6,
+  "glass": 0.5
+}

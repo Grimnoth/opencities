@@ -1,0 +1,51 @@
+{
+  "id": "passerelle-du-college",
+  "name": "Passerelle du Collège",
+  "by": "trxphxle",
+  "type": "suspension",
+  "deck": 9,
+  "width": 4.6,
+  "ropes": 5,
+  "towers": [
+    {
+      "at": [
+        45.765518,
+        4.8391
+      ],
+      "top": 23
+    },
+    {
+      "at": [
+        45.765651,
+        4.840503
+      ],
+      "top": 23
+    }
+  ],
+  "ends": [
+    [
+      45.765475,
+      4.838644
+    ],
+    [
+      45.765707,
+      4.841087
+    ]
+  ],
+  "towerWidth": 5.6,
+  "crossbars": [
+    21.8,
+    20
+  ],
+  "lowest": 3.7,
+  "color": "#5b6167",
+  "towerColor": "#b5ab97",
+  "legThickness": 1,
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/133403571",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://commons.wikimedia.org/wiki/File:Passerelle_du_Coll%C3%A8ge_(Lyon,_2025).jpg",
+    "https://commons.wikimedia.org/wiki/File:Lyon_Passerelle_du_Coll%C3%A8ge_Rh%C3%B4ne.JPG"
+  ],
+  "notes": "The road and the spots of the towers are measured from IGN's laser scan. The scan leaves out the towers and the cables, so the towers' tops are estimated from the photos, about 12 m above the road. The towers and cables count from the map's lowest ground, which is about 3 m under the river here, so \"lowest\" is 2.5 m more than the 1.2 m between the cable and the road. Colors and thickness are estimated by eye. The real towers are stone arches, drawn here as two legs and a top."
+}

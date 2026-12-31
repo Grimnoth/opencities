@@ -2,6 +2,7 @@
   "id": "britannia",
   "name": "Royal Yacht Britannia",
   "building": "w99889822",
+  "afloat": true,
   "by": "jasoncartwright",
   "at": [
     55.982152,

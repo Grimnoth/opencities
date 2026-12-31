@@ -34,6 +34,7 @@
   "population": 689545,
   "populationSource": "2020 US Census",
   "osm": "relation/5396194",
+  "wikidata": "Q61",
   "style": "washington",
   "maintainers": [
     "william-wei-zhu"
@@ -108,6 +109,36 @@
       "license": "Public domain",
       "url": "https://irma.nps.gov/DataStore/Reference/Profile/2308309",
       "used": "Positions, heights and kinds of the cherry trees in the parks"
+    },
+    {
+      "name": "USGS 3D Elevation Program",
+      "license": "Public domain",
+      "url": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_MD_VA_Sandy_NCR_2014_LAS_2015/ept.json",
+      "used": "Sizes and heights of the White House, the West Wing and the trees on its grounds, from the laser scan of 2014"
+    },
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/990977037",
+      "used": "Shape of the White House grounds"
+    },
+    {
+      "name": "NOAA and USDA aerial imagery, 2021",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:2021_4BandImagery_Maryland_J1237856tR0_C0.tif",
+      "used": "Lawns, beds, drives and trees on the grounds of the White House"
+    },
+    {
+      "name": "G. Edward Johnson",
+      "license": "CC BY 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2026-10-12_White_House_from_the_Washington_Monument_11-26-22.jpg",
+      "used": "Helipad, drives and gardens on the grounds of the White House"
+    },
+    {
+      "name": "Seal on the helipad of the White House",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Seal_of_the_President_of_the_United_States.svg",
+      "used": "Redrawn in the colors of the granite"
     }
   ]
 }

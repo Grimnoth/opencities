@@ -1,0 +1,28 @@
+{
+  "about": "Tan, cream and pale pink stucco from the 1960s to the 1990s, some brown brick and block, with white and gray flat roofs, and clay, tan and gray tiles and shingles on low houses, on dry desert ground under bare mountains.",
+  "walls": [
+    "#d8c6a8",
+    "#e6dccb",
+    "#c9ab8a",
+    "#d9bfae",
+    "#bfa07e",
+    "#a78b70",
+    "#cfc8bc"
+  ],
+  "roofs": [
+    "#e0dcd4",
+    "#c9c3b8",
+    "#aea89d"
+  ],
+  "ground": "#b7a78f",
+  "road": "#6b6968",
+  "green": "#71804d",
+  "tiles": [
+    "#a9775c",
+    "#b38d70",
+    "#8d6f5b",
+    "#9a8f82",
+    "#b7a287"
+  ],
+  "glass": 0.4
+}

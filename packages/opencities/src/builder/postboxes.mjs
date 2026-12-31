@@ -20,9 +20,13 @@ export function postboxesFrom(elements, id) {
   for (const { type, id: number, lat, lon, tags: t = {} } of elements) {
     if (type !== "node" || t.amenity !== "post_box" || !Number.isFinite(lat) || OTHER.test(t["post_box:type"] ?? "")) continue;
     if (t.indoor === "yes" || (t.access && !/^(yes|permissive|public)$/.test(t.access))) continue;
+    // A parcel locker is sometimes mapped as a postbox. Nobody can post a letter in one.
+    if (/\b(locker|citypaq)\b/i.test(t.name ?? "")) continue;
     const operator = t.operator?.trim(), other = operator && post.others?.find((o) => o.post.test(operator));
     if (operator && !other && !post.post.test(operator)) continue;
     const said = (t.colour ?? "").split(/[;,]/)[0].trim().toLowerCase(), named = PAINTS[said] ?? (/^#[0-9a-f]{6}$/.test(said) ? said : undefined), odd = said && !same(named, post.paint);
+    // The blue and green boxes of Correos hold sacks for its carriers. They have no slot, so nobody can post in them.
+    if (post.not?.includes(said)) continue;
     // Without an operator, an odd color is most likely another carrier's, such as a white or brown box in the US.
     if (!operator && odd) continue;
     const paint = other ? named ?? other.paint : odd ? named : undefined;

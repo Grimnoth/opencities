@@ -1,0 +1,83 @@
+// The rules about who may clear a pull request for a merge train, what a mark has to say, and what takes it off again. auto-merge.mjs, finish.mjs and decided.mjs use them, and so does the site itself, for Submit on /dev/queue.
+// It is only words and lists: nothing here asks GitHub, git or the computer, so that a web server can run it too.
+export const REPO = "william-wei-zhu/opencities";
+/** What Claude's review says when it read everything and leaves it to a person. claude-review.mjs writes it. */
+export const UNSURE = "Claude isn't sure, so a person decides";
+
+/** The status that clears one exact commit for a merge train. `npm run finish -- 31 --train` sets it. */
+export const MARK = "train";
+export const MAINTAINER = /^(OWNER|MEMBER|COLLABORATOR)$/, same = (a, b) => a?.toLowerCase() === b?.toLowerCase();
+/** What the words of "Who can merge" let a person clear: "Everything" is all of it, and "Cities and parks" only places with their own code. Other words give nothing, so a new kind of row clears nothing until this learns it. */
+/** @type {[RegExp, string][]} */
+const SCOPES = [[/^Everything\b/, "all"], [/^Cities and parks\b/, "places"]];
+/** The people in "Who can merge" in docs/reviewing.md, in small letters, and what they may clear. A page that can't be read names nobody. */
+export function mergersOf(page) {
+  const people = new Map(), part = page.split(/^## /m).find((p) => /^Who can merge\s*\n/.test(p)) ?? "";
+  for (const [, who, what] of part.matchAll(/^\| (\*\*.+?) \| (.+) \|$/gm)) { const scope = SCOPES.find(([words]) => words.test(what))?.[1]; if (scope) for (const [, login] of who.matchAll(/\(`([a-z\d-]+)`\)/gi)) people.set(login.toLowerCase(), scope); }
+  return people;
+}
+const PLACE = /^places\/([a-z]{2}\/[a-z0-9-]+)\/./, BUILDER = /^packages\/opencities\/src\/builder\/cities\/([a-z]{2})-([a-z0-9-]+)\.mjs$/, ART = /^site\/scripts\/art\/([a-z0-9-]+)\.(?:mjs|json|py)$/, DATA = /^packages\/opencities\/src\/builder\/cities\/data\/([a-z]{2})-([a-z0-9-]+)\.json$/;
+/** Whether these `files` belong only to places: what is in their folders, and for a place that they change there, its own file for the builder, that file's data, and the drawing scripts that start with its name (William, December 30, 2026).
+ *  `places` are all places on main, such as "us/boston". The name of a drawing script has no country and can begin like another place's, so it has to fit exactly one place, and a new place never takes one that fits a place on main. Without that list no script counts, and files that aren't all known never do.
+ *  @param {string[] | null | undefined} files @param {string[]} [places] */
+export function onlyPlaces(files, places = []) {
+  if (!Array.isArray(files) || !files.length || files.some((f) => f.split("/").some((part) => part === ".." || part === "."))) return false;
+  const changed = new Set(files.flatMap((f) => PLACE.exec(f)?.[1] ?? [])), known = new Set(places);
+  // A new place counts once it has its place.json. A lone file in a folder that isn't a place can't claim a script.
+  for (const id of changed) if (places.length && files.includes(`places/${id}/place.json`)) known.add(id);
+  const builder = (f) => { const m = BUILDER.exec(f), id = m && `${m[1]}/${m[2]}`; return !!id && known.has(id) && changed.has(id); };
+  // Data names its country, so the longest name that fits decides. A new place never takes data that fits a place on main.
+  const data = (f) => {
+    const [, country, name] = DATA.exec(f) ?? [], fit = (ids) => (name ? ids.filter((id) => name === id.slice(3) || name.startsWith(`${id.slice(3)}-`)).filter((id) => id.startsWith(`${country}/`)) : []), old = fit(places), [id] = (old.length ? old : fit([...known])).sort((a, b) => b.length - a.length);
+    return !!id && changed.has(id);
+  };
+  const art = (f) => {
+    const name = ART.exec(f)?.[1], fit = (ids) => (name ? ids.filter((id) => name === id.slice(3) || name.startsWith(`${id.slice(3)}-`)) : []), all = fit([...known]), old = fit(places);
+    // A new place with the same name as one on main leaves it unclear whose it is.
+    const fits = old.length ? all.filter((id) => old.includes(id) || old.some((o) => o.slice(3) === id.slice(3))) : all, longest = Math.max(...fits.map((id) => id.length)), [id, ...more] = fits.filter((i) => i.length === longest);
+    return !!id && !more.length && changed.has(id);
+  };
+  return files.every((f) => PLACE.test(f) || builder(f) || data(f) || art(f));
+}
+/** Whether this person may clear a pull request of that author that changes these `files`. Only those who may merge everything may clear their own, or anything that isn't only places. */
+export const mayClear = (people, login, author, files, places = []) => {
+  const scope = people.get(login?.toLowerCase());
+  return scope === "all" || (scope === "places" && !same(login, author) && onlyPlaces(files, places));
+};
+/** Where a mark points and what it says. Both name the pull request, so a mark for one never counts for another with the same commit. */
+export const pullUrl = (number) => `https://github.com/${REPO}/pull/${number}`;
+/** `main` is the first 12 characters of the main that the person had before them, so that a train can tell whether main has changed its files since. */
+export const clearWords = (number, login, main) => `#${number} cleared by ${login} for the next merge train, on main ${main}`;
+/** Who cleared pull request `number`, when, and on which main they `read` it, or null. GitHub gives only the newest mark of a commit, so a later one takes an earlier one back. Marks from before December 30, 2026 say "read on main", and still count. Whatever is missing or odd doesn't count. `places` are those on main, for `onlyPlaces`. */
+export function clearedBy(mark, { number, author, files }, people, places = []) {
+  const at = Date.parse(mark?.createdAt), by = mark?.creator, says = mark?.description?.replace(", read on main ", ", on main "), read = /, on main ([0-9a-f]{12,40})$/.exec(says ?? "")?.[1];
+  return mark?.context === MARK && mark.state === "SUCCESS" && by?.__typename === "User" && mark.targetUrl === pullUrl(number) && read && says === clearWords(number, by.login, read) && mayClear(people, by.login, author, files, places) && Number.isFinite(at) ? { login: by.login, at, read } : null;
+}
+/** Every open pull request with its newest commit, from one complete list. GitHub doesn't name a pull request from another copy of the repository as one of its commit's, so only this list tells. `asks` asks GitHub about the repository. */
+export async function openHeads(asks) {
+  const nodes = [], totals = new Set();
+  for (let after = "null"; after;) {
+    const { pullRequests: p } = await asks(`pullRequests(first: 100, after: ${after}, states: OPEN) { totalCount nodes { number headRefOid } pageInfo { hasNextPage endCursor } }`);
+    if (!p?.nodes) return null;
+    nodes.push(...p.nodes); totals.add(p.totalCount);
+    after = p.pageInfo?.hasNextPage && p.pageInfo.endCursor ? JSON.stringify(p.pageInfo.endCursor) : null;
+  }
+  return { totalCount: totals.size === 1 ? [...totals][0] : -1, nodes };
+}
+export const UNLISTED = "GitHub didn't list every open pull request";
+/** Why a mark can't count when another open pull request has the same newest commit, or null. `open` is that list. One that is incomplete, lists a pull request twice, or changed while it was read, counts as no answer. So does one where this pull request isn't at `sha`. */
+export function twinsOf(open, number, sha) {
+  const nodes = open?.nodes;
+  if (!nodes || nodes.length !== open.totalCount || new Set(nodes.map((p) => p.number)).size !== nodes.length) return UNLISTED;
+  const own = nodes.find((p) => p.number === number), other = nodes.find((p) => p.number !== number && p.headRefOid === sha);
+  return !own ? UNLISTED : own.headRefOid !== sha ? "it has just changed" : other ? `#${other.number} has the same commit` : null;
+}
+/** Who spoke up or changed their words after it was cleared, or asked for changes that still stand. Whoever cleared it can overrule only their own. */
+export function objection({ author, comments, reviews }, cleared) {
+  const after = (t) => !(Date.parse(t) < cleared.at), later = (at, edited) => after(at) || (edited != null && after(edited)), name = (x) => x.author?.login ?? "somebody", last = new Map();
+  const word = comments.find((c) => MAINTAINER.test(c.authorAssociation) && name(c) !== "github-actions" && later(c.createdAt, c.lastEditedAt)) ?? reviews.find((r) => (MAINTAINER.test(r.authorAssociation) || !same(name(r), author)) && later(r.submittedAt, r.lastEditedAt));
+  if (word) return `${name(word)} said something after it was cleared`;
+  for (const r of reviews) if (MAINTAINER.test(r.authorAssociation) && /^(APPROVED|CHANGES_REQUESTED|DISMISSED)$/.test(r.state)) last.set(name(r), r.state);
+  const no = [...last].find(([who, state]) => state === "CHANGES_REQUESTED" && !same(who, cleared.login));
+  return no ? `${no[0]} asked for changes` : null;
+}

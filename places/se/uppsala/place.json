@@ -1,0 +1,192 @@
+{
+  "id": "se/uppsala",
+  "name": "Uppsala",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "乌普萨拉",
+      "region": null
+    },
+    "es": {
+      "name": "Upsala",
+      "region": null
+    },
+    "fr": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "ja": {
+      "name": "ウプサラ",
+      "region": null
+    },
+    "de": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "pt": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "it": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "ko": {
+      "name": "웁살라",
+      "region": null
+    },
+    "hi": {
+      "name": "उप्साला",
+      "region": null
+    },
+    "pl": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "ru": {
+      "name": "Уппсала",
+      "region": null
+    },
+    "he": {
+      "name": "אופסלה",
+      "region": null
+    },
+    "fi": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "ar": {
+      "name": "أوبسالا",
+      "region": null
+    },
+    "id": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "tr": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "vi": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "ne": {
+      "name": "Uppsala",
+      "region": null
+    },
+    "th": {
+      "name": "อุปซอลา",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    59.865,
+    17.636
+  ],
+  "reach": 6000,
+  "population": 166698,
+  "populationSource": "https://www.openstreetmap.org/node/25735371",
+  "qualifies": "Uppsala has about 166,698 people.",
+  "osm": "node/25735371",
+  "wikidata": "Q25286",
+  "style": "stockholm",
+  "maintainers": [
+    "jgerell"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 23094,
+    "drawn": 23094,
+    "recorded": 39,
+    "floors": 4354,
+    "guessed": 18701,
+    "sections": 2741,
+    "bridges": 142,
+    "trees": 109976,
+    "mappedTrees": 3493,
+    "canopy": 949874
+  },
+  "relief": 40,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      59.85755,
+      17.6339
+    ],
+    "facing": 8,
+    "distance": 820,
+    "rise": 0.2
+  },
+  "landmarks": [
+    {"id":"w769941546","name":"Uppsala Cathedral","names":{"zh":"乌普萨拉主教座堂","es":"Catedral de Uppsala","fr":"Cathédrale d'Uppsala","ja":"ウプサラ大聖堂","de":"Dom zu Uppsala","pt":"Catedral de Uppsala","it":"Cattedrale di Uppsala","ko":"웁살라 대성당","pl":"Katedra w Uppsali","ru":"Кафедральный собор Уппсалы","he":"קתדרלת אופסלה","fi":"Uppsalan tuomiokirkko","ar":"كاتدرائية أبسالا","id":"Katedral Uppsala","vi":"Nhà thờ chính tòa Uppsala","th":"อาสนวิหารอุปซอลา"}},
+    {"id":"w24433739","name":"Uppsala Castle","names":{"zh":"烏普薩拉城堡","fr":"Château d'Uppsala","ja":"ウプサラ城","de":"Schloss Uppsala","pt":"Castelo de Uppsala","it":"Castello di Uppsala","pl":"Zamek w Uppsali","ru":"Упсальский замок","fi":"Uppsalan linna","id":"Puri Uppsala"}},
+    {"id":"w374931055","name":"Royal Mounds of Gamla Uppsala","wikidata":"Q10502442","shape":[{"ends":[[59.898121,17.62997],[59.898264,17.630614]],"width":52,"low":27,"high":42},{"ends":[[59.898525,17.631348],[59.898669,17.631992]],"width":52,"low":27,"high":43},{"ends":[[59.897761,17.628342],[59.897905,17.628986]],"width":52,"low":27,"high":45}],"names":{"pt":"Montes de Uppsala","ru":"Великие курганы Уппсалы"}},
+    {"id":"w209647699","name":"Linnaeus Museum","names":{"es":"Museo de Linneo","ru":"Музей Линнея"}},
+    {"id":"w27652301","name":"Carolina Rediviva","names":{"es":"Carolina Rediviva","de":"Carolina Rediviva","pt":"Carolina Rediviva","it":"Carolina Rediviva","fi":"Carolina Rediviva"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Lantmäteriet, Markhöjdmodell, through Mapterhorn",
+      "license": "CC0",
+      "url": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021 and 2026) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Gardens and farmland that the map doesn't have"
+    },
+    {
+      "name": "OpenCities, landmarks of Uppsala drawn in code",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/uppsala.mjs",
+      "used": "Shapes of Uppsala Cathedral, Uppsala Castle, Gustavianum and Gamla Uppsala Church"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Tree positions and heights"
+    },
+    {
+      "name": "Church of Sweden, Uppsala Cathedral's own pages",
+      "license": "Facts only",
+      "url": "https://www.svenskakyrkan.se/uppsala/uppsala-domkyrkas-matt",
+      "used": "Heights of the cathedral's towers and spire"
+    },
+    {
+      "name": "Photos on Wikimedia Commons, listed in SOURCES.md",
+      "license": "CC0, CC BY and CC BY-SA, and public domain",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/se/uppsala/SOURCES.md",
+      "used": "Proportions and colors of landmarks"
+    }
+  ],
+  "walk": {
+    "at": [
+      59.858218,
+      17.632207
+    ],
+    "facing": 125,
+    "rise": -0.2
+  },
+  "private": [
+    "w127569737"
+  ]
+}

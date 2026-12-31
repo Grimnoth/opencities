@@ -1,0 +1,17 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n11290106651","name":"Arinee Restaurant","kind":"restaurant","at":[6.87099,101.23792],"cuisine":"regional;thai","hours":"06:30-15:00","checked":"2023-10-26"},
+{"id":"n12624710845","name":"Sapakafe 36 Pattani","kind":"cafe","at":[6.86914,101.25438],"cuisine":"coffee_shop","address":"139 Pattanipirom Road","hours":"Mo-Su 09:00-21:00","checked":"2025-09-02"},
+{"id":"n13012071913","name":"Black Blood Roastery Pattani","kind":"cafe","at":[6.86133,101.24693],"cuisine":"coffee_shop","address":"ถนนโรงอ่าง","hours":"Mo-Su 07:30-22:00","checked":"2025-09-02"},
+{"id":"n14307706626","name":"อาเนาะมลายู | Anak Melayu","kind":"restaurant","at":[6.86639,101.2486],"cuisine":"regional","address":"65 มะกรูด"},
+{"id":"n14307706627","name":"Anak Melayu","kind":"restaurant","at":[6.86613,101.24905],"cuisine":"regional","address":"65 มะกรูด"},
+{"id":"n14415675442","name":"โรงอาหารลานอิฐ","kind":"food_court","at":[6.87817,101.23914]},
+{"id":"n14415675443","name":"โรงอาหารลานประดู่","kind":"food_court","at":[6.87801,101.23863]},
+{"id":"n4918100741","name":"7-Eleven","kind":"convenience","at":[6.87782,101.23873]},
+{"id":"n5549270024","name":"ปัตตานีจังหวัดพาณิชย์","kind":"supermarket","at":[6.86814,101.26111]},
+{"id":"n7892383313","name":"BAAC Pattani","kind":"bank","at":[6.86388,101.25661]},
+{"id":"n9502088478","name":"มัทฉะ","kind":"cafe","at":[6.85732,101.25147],"hours":"Mo-Th,Sa-Su 10:00+; Fr 14:00+"},
+{"id":"w1338015051","name":"Banlay Seafood & Café","kind":"restaurant","at":[6.89152,101.28206]},
+{"id":"w1338015052","name":"Madam khrua seafood restaurant","kind":"restaurant","at":[6.89143,101.28315]},
+{"id":"w1414592465","name":"Eyvall Cafe","kind":"cafe","at":[6.85613,101.25158],"cuisine":"coffee_shop;อาหาร","address":"8/11 Yarang Soi 8 Road","hours":"Mo-Su 08:00-22:00","checked":"2025-09-02"},
+{"id":"w1595889852","name":"กะฉ๊ะ ส้มตำริมหาดรูสะมิแล","kind":"restaurant","at":[6.90247,101.23945],"cuisine":"thai"}
+]}

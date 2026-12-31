@@ -1,0 +1,20 @@
+{
+  "id": "exhibition-road-2",
+  "name": "Exhibition Road",
+  "building": "w641757059",
+  "by": "andyszy",
+  "at": [
+    51.498705,
+    -0.174221
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/london-exhibition-road.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "Part 2 of 3 of Exhibition Road's granite. The architects give the stones, 15 cm cubes of pink and gray, and the bands, 1.75 m wide and 12 m apart. That the bands cross and run at 45 degrees is judged from photos. So are the colors, and where the drains and ridged stones along the roadway lie. Left out: the masts, bollards, benches, bus stops and the round spots of asphalt at some corners.",
+  "terrainFit": true,
+  "corners": [14,-9,-1073,117,3,16,-15,1,117,-117,-3,-15,249,0,-87,-15,1,117,-132,2,103,-131,-2,102,248,-1,-87,-131,4,102,-15,1,118,-117,0,-16,234,-2,31,-131,2,102,-117,0,-15,102,0,133,-117,2,-16,234,-4,31,-131,4,102,88,3,250,-220,2,-147,103,0,132,-117,1,-15,220,1,147,-235,1,-29,103,3,132,-117,-1,-15,234,1,30,-249,1,88,235,2,29,-29,6,235,-146,2,220,-132,0,105,234,4,26,-132,1,104,-117,-2,-12,235,3,25],
+  "faces": [["#918d89","plain",0,1,2,0,2,3,1,4,5,1,5,2,3,2,6,3,6,7,2,5,8,2,8,6,7,6,9,6,8,9,7,9,10,7,10,11,9,8,12,9,12,10,11,10,13,11,13,14,10,12,13,14,13,15,14,15,16,13,12,17,13,17,15,16,15,18,15,17,18,16,18,19,16,19,20,18,17,19,20,19,21,20,21,22,22,21,23,22,23,24,21,19,23,24,23,25,24,25,26,23,27,25,26,25,28,25,27,29,25,29,28,28,29,30,28,31,32,28,30,31,31,30,33,32,31,34,32,34,35,31,33,36,31,36,34]]
+}

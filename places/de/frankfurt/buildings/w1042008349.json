@@ -1,0 +1,38 @@
+{
+  "id": "w1042008349",
+  "name": "Kirche Jesu Christi der Heiligen der letzten Tage",
+  "by": "tbrecheisen",
+  "shapeSources": [
+    "https://hvbg.hessen.de/geoinformation/open-data",
+    "https://www.openstreetmap.org/way/1042008349"
+  ],
+  "notes": "The outline follows OpenStreetMap, simplified. The heights of the gutters and the ridge, and the dark roof, follow the surface scan and the aerial photo of Hesse's survey office. Windows are typical.",
+  "sections": [
+    {
+      "outline": [
+        [
+          50.259052,
+          8.641006
+        ],
+        [
+          50.25931,
+          8.641616
+        ],
+        [
+          50.259467,
+          8.641468
+        ],
+        [
+          50.259185,
+          8.640899
+        ]
+      ],
+      "top": 13.6,
+      "roof": "gable",
+      "roofHeight": 5.6,
+      "wall": "#e4dccb",
+      "roofColor": "#5b6066",
+      "windows": "separate"
+    }
+  ]
+}

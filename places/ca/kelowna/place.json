@@ -1,0 +1,191 @@
+{
+  "id": "ca/kelowna",
+  "name": "Kelowna",
+  "region": "British Columbia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "基洛纳",
+      "region": "不列颠哥伦比亚省"
+    },
+    "es": {
+      "name": "Kelowna",
+      "region": "Columbia Británica"
+    },
+    "fr": {
+      "name": "Kelowna",
+      "region": "Colombie-Britannique"
+    },
+    "ja": {
+      "name": "ケロウナ",
+      "region": "ブリティッシュコロンビア州"
+    },
+    "de": {
+      "name": "Kelowna",
+      "region": "Britisch-Kolumbien"
+    },
+    "pt": {
+      "name": "Kelowna",
+      "region": "Colúmbia Britânica"
+    },
+    "it": {
+      "name": "Kelowna",
+      "region": "Columbia Britannica"
+    },
+    "ko": {
+      "name": "켈로나",
+      "region": "브리티시컬럼비아주"
+    },
+    "hi": {
+      "name": "कलोना",
+      "region": "ब्रिटिश कोलम्बिया"
+    },
+    "pl": {
+      "name": "Kelowna",
+      "region": "Kolumbia Brytyjska"
+    },
+    "ru": {
+      "name": "Келоуна",
+      "region": "Британская Колумбия"
+    },
+    "he": {
+      "name": "קלונה",
+      "region": "קולומביה הבריטית"
+    },
+    "fi": {
+      "name": "Kelowna",
+      "region": "Brittiläinen Kolumbia"
+    },
+    "ar": {
+      "name": "كيلونا",
+      "region": "كولومبيا البريطانية"
+    },
+    "id": {
+      "name": "Kelowna",
+      "region": "British Columbia"
+    },
+    "tr": {
+      "name": "Kelowna",
+      "region": "Britanya Kolumbiyası"
+    },
+    "vi": {
+      "name": "Kelowna",
+      "region": "British Columbia"
+    },
+    "ne": {
+      "name": "Kelowna",
+      "region": "British Columbia"
+    },
+    "th": {
+      "name": "เคโลวนา",
+      "region": "รัฐบริติชโคลัมเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.887,
+    -119.495
+  ],
+  "reach": 5000,
+  "population": 144576,
+  "populationSource": "https://www.openstreetmap.org/relation/2221794",
+  "qualifies": "Kelowna has about 144,576 people.",
+  "osm": "relation/2221794",
+  "wikidata": "Q232226",
+  "style": "kelowna",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": [
+    1000,
+    2300,
+    5250
+  ],
+  "counts": {
+    "mapped": 21502,
+    "drawn": 22987,
+    "recorded": 22280,
+    "floors": 4,
+    "guessed": 703,
+    "sections": 7367,
+    "bridges": 129,
+    "trees": 57494,
+    "mappedTrees": 57670
+  },
+  "relief": 380,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      49.887,
+      -119.4965
+    ],
+    "facing": 20,
+    "distance": 1700,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      49.8866,
+      -119.4984
+    ],
+    "facing": 340
+  },
+  "landmarks": [
+    {"id":"w881372979","name":"William R. Bennett Bridge","wikidata":"Q8017177","shape":[{"ends":[[49.8782,-119.5185],[49.8795,-119.5113]],"width":26,"low":16,"high":36},{"ends":[[49.8795,-119.5113],[49.8808,-119.5045]],"width":26,"low":8,"high":20}],"names":{"zh":"班納橋","es":"William R. Bennett Bridge","fr":"William R. Bennett Bridge","de":"William R. Bennett Bridge","pt":"William R. Bennett Bridge","it":"William R. Bennett Bridge","pl":"William R. Bennett Bridge","fi":"William R. Bennett Bridge","id":"William R. Bennett Bridge","vi":"William R. Bennett Bridge"}},
+    {"id":"n4423932686","name":"Knox Mountain","shape":[{"ends":[[49.9108,-119.486],[49.9121,-119.4842]],"width":160,"low":230,"high":293}]},
+    {"id":"w144702199","name":"Prospera Place","wikidata":"Q7250885","names":{"ja":"Prospera Place","de":"Prospera Place","pt":"Prospera Place"}},
+    {"id":"w145483820","name":"Kelowna Community Theatre","wikidata":"Q14874642","names":{"fr":"Kelowna Community Theatre"}},
+    {"id":"n7507362685","name":"Father Pandosy Mission","shape":[{"ends":[[49.8503,-119.468],[49.8498,-119.4675]],"width":50,"low":14,"high":27}]}
+  ],
+  "private": [
+    "w674543756"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "LidarBC, Province of British Columbia, edited by OpenCities",
+      "license": "Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "notice": "Contains information licensed under the Open Government Licence – British Columbia",
+      "used": "Bare ground, bridges, and heights and shapes of roofs, from the surveys of 2024 and 2025"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Ground under large buildings, where the province's has holes"
+    },
+    {
+      "name": "LidarBC, Province of British Columbia, edited by OpenCities",
+      "license": "Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "notice": "Contains information licensed under the Open Government Licence – British Columbia",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025",
+      "license": "Copernicus Sentinel data terms (free, full and open)",
+      "url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+      "used": "Aerial photos"
+    }
+  ]
+}

@@ -122,7 +122,7 @@ const fragmentShader = /* glsl */ `
     float all = 1.0 - smoothstep(-0.1, 0.1, away - 0.5 - 0.5 * noise(vec3(at * 4.0, own)));
     float shade = 0.86 + 0.24 * hash(key + 1.0), light = 0.72 + 0.28 * clamp(vBough.x, 0.0, 1.2);
     // A Kanzan's flower is full of petals, so its middle is hardly darker.
-    vec3 flower = mix(is(16.0) ? vec3(0.88, 0.84, 0.88) : vec3(0.78, 0.42, 0.5), vec3(is(16.0) ? 1.12 : 1.0), smoothstep(0.05, 0.2, r)) * shade;
+    vec3 flower = mix(is(16.0) || is(22.0) ? vec3(0.88, 0.84, 0.88) : vec3(0.78, 0.42, 0.5), vec3(is(16.0) ? 1.12 : 1.0), smoothstep(0.05, 0.2, r)) * shade;
     tint = mix(flower, vec3(0.93), small) * light;
     return mix(one, all, small);
   }
@@ -135,7 +135,7 @@ const fragmentShader = /* glsl */ `
     float alpha = 1.0, through = 0.0;
     vec3 tint, slope;
     // A cherry's sprays carry flowers instead of leaves, more of them as it comes out.
-    if (vLeaf > 0.5 && vShape > 14.5 && fract(vBough.z * 57.3) < uBloom) {
+    if (vLeaf > 0.5 && blooms() && fract(vBough.z * 57.3) < uBloom) {
       flowering = 1.0;
       alpha = flowers(max(length(ux), length(uy)), tint);
       #ifdef COVER
@@ -321,22 +321,28 @@ function rings(limits: typeof DESKTOP) {
   };
 }
 
-export function leavesOf(city: City, renderer: THREE.WebGLRenderer) {
+export function leavesOf(city: City, renderer: THREE.WebGLRenderer, prepare: (what: THREE.Object3D) => Promise<unknown> = async () => {}) {
   const { grove, scene, skin } = city, { uWalker, uGrown } = grove, limits = city.closeUp.small ? PHONE : DESKTOP;
   const still = matchMedia("(prefers-reduced-motion: reduce)"), uWind = { value: 0 }, bands = rings(limits);
   const meshes: (Batch | undefined)[] = new Array(KINDS * 3);
   let material: THREE.ShaderMaterial | undefined, reduced: THREE.ShaderMaterial | undefined, pictures: Awaited<ReturnType<typeof twigs>> | undefined;
   let growing: ReturnType<typeof grow> | undefined, key = 0, search: ReturnType<typeof closest> | undefined;
   let gone = false, change = -1, list = stand(limits.few), next = stand(limits.few), pending = false;
-  void twigs(city.closeUp.small).then((loaded) => {
+  void twigs(city.closeUp.small).then(async (loaded) => {
     if (gone) return loaded.dispose();
     pictures = loaded;
     const cover = !!renderer.getContext().getContextAttributes()?.antialias;
     const settings = { vertexShader, fragmentShader, side: THREE.DoubleSide, alphaToCoverage: cover, alphaTest: 0.5,
       defines: { ...skin.defines, TWIGS: 1, ...(grove.usual === CONE && { CONIFERS: 1 }), ...(cover && { COVER: 1 }) },
       uniforms: { ...skin.uniforms, uWalker, uGrown, uWind, uTwigs: { value: loaded.sheet }, uSlopes: { value: loaded.bumps }, uBark: { value: loaded.bark } } };
-    material = new THREE.ShaderMaterial(settings);
-    reduced = new THREE.ShaderMaterial({ ...settings, defines: { ...settings.defines, MIDDLE: 1 } });
+    const near = new THREE.ShaderMaterial(settings), middle = new THREE.ShaderMaterial({ ...settings, defines: { ...settings.defines, MIDDLE: 1 } });
+    // The simple crowns stay until the graphics chip can draw the leafy ones, or a tree would be gone for a moment.
+    const sample = new THREE.BufferGeometry();
+    for (const name of ["position", "normal"]) sample.setAttribute(name, new THREE.Float32BufferAttribute([], 3));
+    await prepare(new THREE.Group().add(new THREE.Mesh(sample, near), new THREE.Mesh(sample, middle)));
+    if (gone) { near.dispose(); middle.dispose(); return; }
+    material = near;
+    reduced = middle;
   }, (error) => console.warn("Trees keep their plain crowns:", error));
   function needed() {
     for (let j = 0; j < list.count && j < limits.few; j++) {

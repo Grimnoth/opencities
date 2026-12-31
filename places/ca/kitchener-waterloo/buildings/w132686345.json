@@ -1,0 +1,217 @@
+{
+ "id": "w132686345",
+ "name": "The Walper Hotel",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 28.1,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/132686345",
+  "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=10659"
+ ],
+ "notes": "Heights and the plan of each part are read from Canada's laser scan of 2018, one height a meter. 28.1 m is the room on the roof; the hotel's own flat roof is at about 20.6 m. Two narrow light wells are left out. The heritage record names five floors, a cornice and arches over the windows; colors, windows and the height of the shop floor are estimated, and no photos were compared.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.4497413,
+     -80.489212
+    ],
+    [
+     43.4495019,
+     -80.4894789
+    ],
+    [
+     43.4493973,
+     -80.4895948
+    ],
+    [
+     43.4495325,
+     -80.4899315
+    ],
+    [
+     43.4495665,
+     -80.4899062
+    ],
+    [
+     43.449919,
+     -80.4896465
+    ],
+    [
+     43.4498623,
+     -80.4895045
+    ],
+    [
+     43.4497783,
+     -80.4892984
+    ]
+   ],
+   "top": 4.6,
+   "wall": "#c9b79c",
+   "windows": "glass",
+   "roofColor": "#8d8a84"
+  },
+  {
+   "outline": [
+    [
+     43.4497413,
+     -80.489212
+    ],
+    [
+     43.4495019,
+     -80.4894789
+    ],
+    [
+     43.4493973,
+     -80.4895948
+    ],
+    [
+     43.4495325,
+     -80.4899315
+    ],
+    [
+     43.4495665,
+     -80.4899062
+    ],
+    [
+     43.449919,
+     -80.4896465
+    ],
+    [
+     43.4498623,
+     -80.4895045
+    ],
+    [
+     43.4497783,
+     -80.4892984
+    ]
+   ],
+   "top": 19.2,
+   "wall": "#a5654c",
+   "windows": "separate",
+   "roofColor": "#8d8a84",
+   "base": 4.6
+  },
+  {
+   "outline": [
+    [
+     43.4497413,
+     -80.489212
+    ],
+    [
+     43.4495019,
+     -80.4894789
+    ],
+    [
+     43.4493973,
+     -80.4895948
+    ],
+    [
+     43.4495325,
+     -80.4899315
+    ],
+    [
+     43.4495665,
+     -80.4899062
+    ],
+    [
+     43.449919,
+     -80.4896465
+    ],
+    [
+     43.4498623,
+     -80.4895045
+    ],
+    [
+     43.4497783,
+     -80.4892984
+    ]
+   ],
+   "top": 20.6,
+   "wall": "#cdbfa6",
+   "windows": "none",
+   "roofColor": "#8d8a84",
+   "base": 19.2
+  },
+  {
+   "outline": [
+    [
+     43.4496948,
+     -80.4894576
+    ],
+    [
+     43.4496971,
+     -80.4893856
+    ],
+    [
+     43.4496609,
+     -80.4893844
+    ],
+    [
+     43.4496528,
+     -80.4894678
+    ]
+   ],
+   "top": 23.5,
+   "wall": "#a5654c",
+   "windows": "none",
+   "roofColor": "#8d8a84",
+   "base": 20.6
+  },
+  {
+   "outline": [
+    [
+     43.4496175,
+     -80.4896952
+    ],
+    [
+     43.4495431,
+     -80.4895058
+    ],
+    [
+     43.4495921,
+     -80.4894694
+    ],
+    [
+     43.4496665,
+     -80.4896588
+    ]
+   ],
+   "top": 23,
+   "wall": "#a5654c",
+   "windows": "none",
+   "roofColor": "#8d8a84",
+   "base": 20.6
+  },
+  {
+   "outline": [
+    [
+     43.4495319,
+     -80.4896802
+    ],
+    [
+     43.4494841,
+     -80.4895583
+    ],
+    [
+     43.4495457,
+     -80.4895124
+    ],
+    [
+     43.4495936,
+     -80.4896343
+    ]
+   ],
+   "top": 28.1,
+   "wall": "#a5654c",
+   "windows": "none",
+   "roofColor": "#8d8a84",
+   "base": 20.6
+  }
+ ]
+}

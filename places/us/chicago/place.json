@@ -34,6 +34,7 @@
   "population": 2746388,
   "populationSource": "2020 US Census",
   "osm": "relation/122604",
+  "wikidata": "Q1297",
   "style": "chicago",
   "maintainers": [
     "william-wei-zhu"
@@ -66,6 +67,11 @@
     {"id":"w150407241","name":"Tribune Tower","names":{"zh":"论坛报大厦","es":"Tribune Tower","fr":"Tribune Tower","ja":"トリビューンタワー","de":"Tribune Tower","it":"Tribune Tower","ko":"트리뷴 타워","pl":"Tribune Tower","ru":"Трибьюн-тауэр","he":"מגדל טריביון","fi":"Tribune Tower"}},
     {"id":"w130147025","name":"Chicago Water Tower","names":{"zh":"芝加哥水塔","es":"Torre del Agua de Chicago","fr":"Chicago Water Tower","ja":"シカゴ・ウォーター・タワー","de":"Chicago Water Tower","it":"Chicago Water Tower","ko":"시카고 워터 타워","ru":"Чикагская водонапорная башня","he":"מגדל המים של שיקגו","fi":"Chicagon vesitorni"}},
     {"id":"w24825537","name":"Field Museum","names":{"zh":"菲尔德自然史博物馆","es":"Museo Field de Historia Natural","fr":"Musée Field","ja":"フィールド自然史博物館","de":"Field Museum of Natural History","pt":"Field Museum","it":"Field Museum","ko":"필드 자연사 박물관","pl":"Muzeum Historii Naturalnej w Chicago","ru":"Филдовский музей естественной истории","he":"מוזיאון פילד להיסטוריה של הטבע","fi":"Field Museum of Natural History","ar":"المتحف الميداني للتاريخ الطبيعي","id":"Field Museum of Natural History"}}
+  ],
+  "tallGrass": [
+    {"id":"w771241205","name":"Light Plate, Lurie Garden","kind":"prairie","high":0.75,"source":"https://www.luriegarden.org/plants/prairie-dropseed/","checked":"2026-12-30","notes":"Prairie dropseed, which grows here, is 60 to 90 cm high. The flowers between it are left out."},
+    {"id":"w771241207","name":"West Meadow, Lurie Garden","kind":"prairie","high":0.75,"source":"https://www.luriegarden.org/plants/prairie-dropseed/","checked":"2026-12-30","notes":"Prairie dropseed, which grows here, is 60 to 90 cm high. The flowers between it are left out."},
+    {"id":"w771241208","name":"East Meadow, Lurie Garden","kind":"prairie","high":0.75,"source":"https://www.luriegarden.org/plants/prairie-dropseed/","checked":"2026-12-30","notes":"Prairie dropseed, which grows here, is 60 to 90 cm high. The flowers between it are left out."}
   ],
   "sources": [
     {

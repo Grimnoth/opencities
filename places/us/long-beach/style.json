@@ -1,0 +1,10 @@
+{
+  "about": "Cream and white stucco, pale concrete and blue-gray glass by the water, with some tan brick, under white and light gray flat roofs and brown shingles. Roofs from the USDA aerial photo, walls estimated, so typical and not measured.",
+  "walls": ["#e9e2d3", "#dcd2bf", "#f0ede5", "#c9beab", "#cfd3d2", "#b9917a"],
+  "roofs": ["#c9c8c3", "#dad8d2", "#a9a8a4"],
+  "ground": "#a8a294",
+  "road": "#67686b",
+  "green": "#6b7c4b",
+  "tiles": ["#8b7d6f", "#a08c79", "#77716b", "#a4644a", "#94908a"],
+  "glass": 0.35
+}

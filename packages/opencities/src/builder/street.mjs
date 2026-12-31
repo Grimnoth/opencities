@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import timeZoneAt from "@photostructure/tz-lookup";
+import { houseNumber, nameOnly } from "../private.mjs";
 import { CLOSED } from "../sources.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { number } from "./sections.mjs";
@@ -15,7 +16,7 @@ const said = (v) => v !== undefined && v !== "no";
 export function shopsFrom(elements) {
   const seen = new Set(), shops = [];
   for (const { type, id, tags: t = {}, ...e } of elements) {
-    const at = e.center ?? e, name = (t["name:en"] ?? t.name)?.trim(), kind = ISSHOP.test(t.amenity ?? "") ? t.amenity : t.shop;
+    const at = e.center ?? e, name = nameOnly((t["name:en"] ?? t.name ?? "").trim()), kind = ISSHOP.test(t.amenity ?? "") ? t.amenity : t.shop;
     if (!name || !kind || /^(vacant|no)$/.test(kind) || !Number.isFinite(at.lat) || t.opening_hours === "closed") continue;
     if (Object.keys(t).some((k) => /^(disused|abandoned|demolished|closed):(shop|amenity)$/.test(k))) continue;
     // The same shop is sometimes drawn twice, as a point and as a building.
@@ -24,7 +25,7 @@ export function shopsFrom(elements) {
     seen.add(same);
     shops.push({
       id: `${type[0]}${id}`, name, kind, at: [at.lat, at.lon].map((n) => Math.round(n * 1e5) / 1e5), cuisine: t.cuisine,
-      address: t["addr:street"] ? [t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" ") : undefined,
+      address: t["addr:street"] ? [houseNumber(t["addr:housenumber"]), t["addr:street"]].filter(Boolean).join(" ") : undefined,
       website: web(t.website ?? t["contact:website"] ?? ""), hours: t.opening_hours, level: t.level, checked: /^\d{4}-\d{2}-\d{2}$/.test(t["check_date:opening_hours"] ?? t.check_date ?? "") ? t["check_date:opening_hours"] ?? t.check_date : undefined,
     });
   }

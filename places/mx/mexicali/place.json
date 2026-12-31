@@ -1,0 +1,99 @@
+{
+  "id": "mx/mexicali",
+  "name": "Mexicali",
+  "region": "Baja California",
+  "country": "Mexico",
+  "kind": "city",
+  "center": [
+    32.6443,
+    -115.4713
+  ],
+  "reach": 3100,
+  "population": 854186,
+  "populationSource": "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/mexicali.json",
+  "qualifies": "Mexicali has 854186 residents according to the 2020 population tag.",
+  "osm": "node/213601095",
+  "wikidata": "Q199440",
+  "style": "city",
+  "maintainers": [
+    "chekos"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 751,
+    "drawn": 26325,
+    "recorded": 1,
+    "floors": 26,
+    "guessed": 26298,
+    "sections": 15,
+    "bridges": 247,
+    "trees": 7826,
+    "mappedTrees": 29
+  },
+  "relief": 6,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      32.6615956,
+      -115.4897137
+    ],
+    "facing": 289,
+    "distance": 46,
+    "rise": 0.23,
+    "lookUp": 5.5
+  },
+  "landmarks": [
+    {
+      "id": "w1230836990",
+      "name": "Umbral de La Chinesca",
+      "facing": 289
+    },
+    {
+      "id": "w558315991",
+      "name": "Catedral de Guadalupe",
+      "facing": 288
+    },
+    {
+      "id": "w373200189",
+      "name": "Escuela Cuauhtémoc",
+      "facing": 49
+    },
+    {
+      "id": "w194026755",
+      "name": "Rectoría de la UABC",
+      "facing": 70
+    },
+    {
+      "id": "w194043382",
+      "name": "Plaza Calafia",
+      "facing": 44
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Streets, buildings, land, water, shops and building information"
+    },
+    {
+      "name": "Mapzen Terrain Tiles via AWS",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Resampled Skadi terrain"
+    },
+    {
+      "name": "INEGI, Relieve continental, 2016",
+      "license": "Libre uso de la información",
+      "url": "https://www.inegi.org.mx/inegi/terminos.html",
+      "used": "Terrain via Mapzen"
+    },
+    {
+      "name": "Microsoft Global ML Building Footprints",
+      "license": "CDLA-Permissive-2.0",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "used": "Supplemental building outlines. License in SOURCES.md."
+    }
+  ]
+}

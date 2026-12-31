@@ -134,9 +134,9 @@
     {"id":"w504034835","name":"Copernicus Science Centre","names":{"zh":"哥白尼科学中心","fr":"Centre scientifique Copernic","ja":"コペルニクス科学センター","de":"Wissenschaftszentrum Kopernikus","ko":"코페르니쿠스 과학관","pl":"Centrum Nauki Kopernik w Warszawie","ru":"Центр науки «Коперник»","vi":"Trung tâm khoa học Copernicus"}}
   ],
   "tunnels": [
-    {"from":[52.2465065,21.0111672,99.4],"to":[52.246599,21.0121501,97.53],"levels":[0],"width":15.4,"approach":1.5,"bare":true},
-    {"from":[52.246599,21.0121501,97.53],"to":[52.2466628,21.0130259,95.86],"levels":[0],"width":15.4,"approach":1.5,"bare":true},
-    {"from":[52.2466628,21.0130259,95.86],"to":[52.2467167,21.0140044,94],"levels":[0],"width":15.4,"approach":1.5,"bare":true}
+    {"from":[52.2465065,21.0111672,99.4],"to":[52.246599,21.0121501,97.53],"levels":[0],"width":15.4,"approach":1.5,"bare":true,"lamps":{"every":4.2,"across":0.3,"up":5,"color":"#ffb765"}},
+    {"from":[52.246599,21.0121501,97.53],"to":[52.2466628,21.0130259,95.86],"levels":[0],"width":15.4,"approach":1.5,"bare":true,"lamps":{"every":4.2,"across":0.3,"up":5,"color":"#ffb765"}},
+    {"from":[52.2466628,21.0130259,95.86],"to":[52.2467167,21.0140044,94],"levels":[0],"width":15.4,"approach":1.5,"bare":true,"lamps":{"every":4.2,"across":0.3,"up":5,"color":"#ffb765"}}
   ],
   "pits": [
     {
