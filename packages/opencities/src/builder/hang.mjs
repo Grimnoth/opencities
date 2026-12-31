@@ -16,6 +16,8 @@ const holds = (ring, [x, y]) => ring.reduce((inside, [a, b], i) => { const [c, d
 const LOW = 8;
 /** The steepest that a road comes down from a bridge that was raised. */
 const SLOPE = 0.04;
+/** How far beyond the end of a bridge a dip in its road is looked for, in meters. */
+const DIP = 250;
 /** Lifts the roads of a bridge that a map without heights drew too low, as over a deep valley or a wide river. They come down again beyond both ends. */
 export function liftRoads(scene, b, center) {
   const { to } = project(center), at = beside(b, to), [, , long] = at([0, 0]), mid = b.ends.map(([lat, lon]) => to({ lat, lon })).reduce((p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
@@ -72,13 +74,50 @@ function carryOn(scene, old) {
       if (!queue.includes(m)) queue.push(m);
     }
   }
-  const before = roadHeights(old), after = roadHeights(decks);
+  growPosts(scene, old);
+}
+
+/** Posts reach up to the roads they carry, wherever those are higher now than in `old`. */
+function growPosts(scene, old) {
+  const before = roadHeights(old), after = roadHeights(scene.decks);
   for (const q of scene.posts ?? []) { const z = before(q, 4), now = after(q, 4); if (z !== null && now > z && Math.abs(q[2] / 2 - z) < 2) q[2] = Math.round((q[2] + (now - z) * 2) * 10) / 10; }
+}
+
+/** Fills a dip in the road just before a bridge. A map lays the end of a bridge on the ground, so a road on a bank can sink there and climb again. The road then runs straight from one high spot to the next. Returns how many spots rose. */
+export function fillDips(scene, b, center) {
+  const { decks = [] } = scene, { to } = project(center), at = beside(b, to), [, , long] = at([0, 0]), size = (d) => (d.length - 1) / 3, old = decks.map((d) => d.slice());
+  const end = (d, last) => (last ? size(d) - 1 : 0), spot = (n, i) => decks[n].slice(1 + i * 3, 4 + i * 3), roads = decks.flatMap((d, n) => (d[0] >= 4 ? [n] : []));
+  const close = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= 2 && Math.abs(p[2] - q[2]) <= 3;
+  for (const n of roads) {
+    const all = Array.from({ length: size(decks[n]) }, (_, i) => at(spot(n, i))), on = all.map(([s, m]) => s > -5 && s < long + 5 && Math.abs(m) < b.width / 2 + 4);
+    if (!on.includes(true)) continue;
+    for (const last of [false, true]) {
+      // From the last spot on the bridge outward, through the roads that go on from it, until another one joins.
+      const way = [], step = last ? 1 : -1; let far = 0, m = n, i = last ? on.lastIndexOf(true) : on.indexOf(true), dir = step;
+      while (far < DIP) {
+        const p = spot(m, i); if (way.length) far += Math.hypot(p[0] - way.at(-1).p[0], p[1] - way.at(-1).p[1]) / 2;
+        way.push({ p, far, set: [[m, i]] });
+        if (i !== end(decks[m], dir > 0)) { i += dir; continue; }
+        const next = roads.flatMap((r) => (r === m ? [] : Array.from({ length: size(decks[r]) }, (_, k) => k).filter((k) => close(spot(r, k), p)).map((k) => [r, k])));
+        if (next.length !== 1 || ![0, size(decks[next[0][0]]) - 1].includes(next[0][1])) break;
+        way.at(-1).set.push(next[0]); m = next[0][0]; dir = next[0][1] ? -1 : 1; i = next[0][1] + dir;
+      }
+      for (let a = 0; a < way.length; a++) for (let c = a + 2; c < way.length; c++) {
+        const inner = way.slice(a + 1, c), low = Math.min(...inner.map((q) => q.p[2]));
+        if (low > Math.min(way[a].p[2], way[c].p[2]) - 2) continue;
+        for (const q of inner) { const z = Math.round(way[a].p[2] + ((way[c].p[2] - way[a].p[2]) * (q.far - way[a].far)) / (way[c].far - way[a].far)); if (z > q.p[2]) { q.p[2] = z; for (const [r, k] of q.set) decks[r][3 + k * 3] = z; } }
+      }
+    }
+  }
+  const rose = decks.reduce((sum, d, n) => sum + d.filter((v, i) => i && i % 3 === 0 && v !== old[n][i]).length, 0);
+  if (rose) growPosts(scene, old);
+  return rose;
 }
 
 /** The scene with these bridges drawn on it. What stood there for them goes: their old cables and ropes, and the plain blocks of their towers. */
 export function hang(scene, bridges, center) {
-  for (const b of bridges) liftRoads(scene, b, center);
+  // Only where the heights were a guess. A dip that a survey measured is real.
+  for (const b of bridges) if (liftRoads(scene, b, center)) fillDips(scene, b, center);
   const { to } = project(center), floor = floorOf(scene.hills), roads = roadHeights(scene.decks ?? []), heightAt = (q, within) => { const z = roads(q, within); return z === null ? null : z - floor; }, made = bridges.map((b) => shapeBridge(b, center, heightAt)), counts = { ropes: 0, blocks: 0 };
   const over = bridges.map((b) => { const at = beside(b, to), wide = Math.max(b.width, b.towerWidth ?? 0) / 2 + 8; return (q) => { const [s, m, long] = at(q); return s > -30 && s < long + 30 && Math.abs(m) < wide; }; });
   // One old cable can run over two bridges in a row, with an anchorage between them.
