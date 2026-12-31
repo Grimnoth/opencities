@@ -7,7 +7,7 @@
 // invented, and no other lamp of that kind is ever added.
 
 /** What a street lamp is. "generic" is the ordinary arm-over-the-road lamp every place gets. */
-export const KINDS = ["generic", "falques-lluis-companys", "falques-passeig-de-gracia"];
+export const KINDS = ["generic", "falques-lluis-companys", "falques-passeig-de-gracia", "gaudi-placa-reial"];
 
 /** Places with a lamp of their own, by the street it stands on. `street` must match the whole name the map gives the road.
  * @type {Record<string, { kind: string, street: RegExp, source: string }[]>} */
