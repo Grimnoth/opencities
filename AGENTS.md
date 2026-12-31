@@ -91,6 +91,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `npm run gardens -- places/us/boston` | Read its hedges, shrubs, flower beds and tall grass again. `npm run new` already does this. See "Hedges and flower beds" |
 | `npm run piers -- places/us/boston` | Read its piers, floating docks and marinas again. `npm run new` already does this. See "Piers and boats" |
 | `npm run fences -- places/us/boston` | Read its fences and walls again. `npm run new` already does this. See "Fences and walls" |
+| `npm run power -- places/ca/calgary` | Read its overhead lines and poles again. `npm run new` already does this. See "Overhead lines" |
 | `npm run furniture -- places/us/boston` | Read a city's fire hydrants, litter bins, benches and planters again. `npm run new` already does this |
 | `npm run signs -- places/us/san-francisco` | Read the street names at corners again. `npm run new` already does this for cities without street plates. Paris, London, Amsterdam and New York use `npm run road-facts` instead |
 | `npm run about -- places/us/boston` | Read what the building panel says again: addresses, opening hours, websites and official records. `npm run new` already does this |
@@ -135,6 +136,7 @@ OpenCities takes no side on which country a place belongs to. The same rule hold
 | `places/<country>/<place>/gardens.json` | Hedges, shrubs, flower beds and tall grass, from OpenStreetMap. Made by a command, so never edit it by hand. See "Hedges and flower beds" |
 | `places/<country>/<place>/piers.json` | Piers, floating docks and the outlines of marinas, from OpenStreetMap. Made by a command, so never edit it by hand. See "Piers and boats" |
 | `places/<country>/<place>/fences.json` | Fences, walls and railings, from OpenStreetMap. Made by a command, so never edit it by hand. See "Fences and walls" |
+| `places/<country>/<place>/power.json` | Overhead lines, poles and towers from OpenStreetMap. Made by a command, so never edit it by hand. See "Overhead lines" |
 | `packages/opencities/src/engine/fence-kinds.mjs` | Every kind of fence and wall, and the usual one of each country. See "Fences and walls" |
 | `places/<country>/<place>/furniture.json` | Street furniture from OpenStreetMap and which kinds the viewer may fill in near crossings. Made by `npm run furniture`, so never edit it by hand |
 | `places/<country>/<place>/houses.json` | **Contributed house styles:** which neighborhoods have brownstones, half-timbered houses or shophouses. Written by hand. See "Give a neighborhood its house style" |
@@ -436,6 +438,14 @@ People who roam see the real postboxes of a city, in their country's own shape a
 - **What they look like** is in `LOOKS` in `engine/explore/postboxes.ts`, drawn from openly licensed photos. Their post and its paint are in `POSTS` in `engine/postbox-kinds.mjs`.
 - **A country without a drawing has no postboxes,** because we never make them up. To add one, such as Brazil or Denmark, find openly licensed photos of the box that stands in its streets today, add the country to both lists, and run the command for its places.
 
+## Overhead lines
+
+People who roam see power and telephone poles, towers and the wires between them. Birds can perch on the lower lines. To correct a line, fix it on OpenStreetMap, then run `npm run power -- places/ca/calgary`. For a big place, add `--extract .cache/Calgary.osm.pbf`.
+
+- **Where they stand:** `power=pole`, `power=tower` and `telecom=pole` mark supports. Draw `power=minor_line` or `power=line` through the supports it connects. Two nearby poles alone never make a wire.
+- **What is estimated:** the height, material and number of cables when the map leaves them out, the fittings and how far the wires sag. A transformer or street lamp appears on a pole only when tagged there.
+- **A place with none has no file.** A successful empty result removes the old file. A failed lookup stops the command and leaves the old file alone.
+
 ## Street lamps
 
 Every street gets the generic lamp, a pole with an arm over the road. A street known for a lamp of its own can have that design instead, as Passeig de Lluís Companys in Barcelona has Pere Falqués' bench-lamps.
@@ -568,7 +578,7 @@ npm run new -- "Kyoto, Japan" --reach 3000
 - **Every place must be ready to join one shared map,** as planned in [docs/shared-map.md](docs/shared-map.md). `npm run new` does all of it, and `npm run check` says if something is missing. You don't need to run `npm run tiles`. If you change the code or add a new kind of data, first read "Keep every place ready for the shared map" in `BUILDING.md`.
 - Improve two or three landmarks before opening the pull request. A simple shape is enough, and a landmark that still has its plain block never holds up a merge.
 - **Every new place must stay within the speed limits** in "Speed" in `BUILDING.md`. With the site running, `npm run speed -- us/portland` measures it. Put the table it prints in the pull request.
-- A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
+- A place's map, photos and trees can be at most 10 MB, counted after compression. `npm run check` measures it. `street.json`, `furniture.json`, `signs.json`, `postboxes.json`, `gardens.json`, `piers.json`, `stairs.json`, `lifts.json`, `fences.json`, `power.json`, `road-facts.json`, `about.json` and `sights.json` load later or are tiny on the site, so they don't count, but each can be at most 6 MB before compression.
 
 ### Is it part of a city?
 

@@ -1,11 +1,13 @@
 import type { Way } from "./bird-looks.ts";
 
 /** Where birds come down: on pavement, on grass, along the edge of a roof, in the top of a tree, on a lamp, on water, on land beside it, or on a stem of tall grass. */
-export type Seat = "ground" | "lawn" | "roof" | "tree" | "lamp" | "water" | "shore" | "stem";
+export type Seat = "ground" | "lawn" | "roof" | "tree" | "lamp" | "water" | "shore" | "stem" | "wire";
 export type Habit = {
   /** The fewest and the most birds that keep together. */ many: [number, number];
   /** How near someone who stands still may come, and how fast they fly, in meters and meters per second. */ shy: number; fast: number;
   /** How they like each kind of spot. */ seats: Partial<Record<Seat, number>>;
+  /** How much this species likes a power line, when one is visible nearby. */
+  wire?: number;
   /** How they get about on the ground, how fast, and how far from where they came down. */ step: "walk" | "hop" | "dash" | "still"; pace: number; roam: number;
   /** The share of their flight that is gliding, and how often the whole flock circles before it lands. */ glide: number; wheel: number;
   /** Runs from people first and flies only when it must. */ runs?: boolean;
@@ -39,7 +41,8 @@ const FINCH: Partial<Habit> = { seats: { lawn: 5, tree: 4, ground: 1 }, step: "h
 /** Birds that live a little differently from others of their kind. */
 const OWN: Record<string, Partial<Habit>> = { "cattle-egret": EGRET, "eastern-cattle-egret": EGRET, "golden-plover": { many: [1, 1] }, kookaburra: { shy: 2.4 }, "burrowing-owl": { seats: { lawn: 1 }, out: "both" }, starling: { many: [6, 14] }, bushtit: { ...FINCH, seats: { tree: 1 } }, "azure-winged-magpie": { ...FINCH, step: "walk" }, "red-crested-cardinal": { many: [2, 4], seats: { lawn: 6, ground: 2, tree: 1 } },
   ...Object.fromEntries(["goldfinch", "american-goldfinch", "junco", "white-throated-sparrow", "white-crowned-sparrow", "waxbill", "scaly-munia"].map((id) => [id, FINCH])) };
-export const habitOf = (id: string, way: Way): Habit => ({ ...HABITS[way], ...OWN[id] });
+const WIRE_BIRDS = /(?:^|-)(?:pigeon|dove|sparrow|starling|myna|crow|raven|rook|jackdaw|magpie|grackle)$/;
+export const habitOf = (id: string, way: Way): Habit => ({ ...HABITS[way], ...OWN[id], ...(WIRE_BIRDS.test(id) ? { wire: 5 } : {}) });
 
 /** Kinds whose birds look different from each other, and how many of each there are among them. */
 const MIXED: Record<string, [id: string, share: number][]> = {

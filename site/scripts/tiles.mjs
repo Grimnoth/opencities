@@ -191,6 +191,7 @@ export async function makeTiles(ids, from, to, say = () => {}) {
   const heads = ids.map((id) => {
     const folder = join(from, id), place = json(join(folder, "place.json"));
     if (!place.squares) throw new Error(`${id} isn't prepared yet. Run npm run prepare-data -w site first`);
+    if (place.power) throw new Error(`${id} has overhead lines, which the shared map can't show yet`);
     const stamp = short(JSON.stringify(place), ...["near.webp", "mid.webp", "far.webp", "trees.bin"].map((f) => join(folder, f)).filter(existsSync).map((f) => readFileSync(f)));
     return { ...headOf(id, place), folder, place, stamp };
   });

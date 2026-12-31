@@ -64,6 +64,8 @@ const HELP = `OpenCities: build our cities in 3D, together.
   opencities pools places/us/portland    Read its splash pools and fountains ("new" already does this)
   opencities gardens places/us/portland  Read its hedges, shrubs, flower beds and tall grass ("new" already does this)
   opencities stairs places/us/portland   Read its outdoor stairs ("new" already does this)
+  opencities power places/ca/calgary     Read overhead lines and their supports again ("new" already does this)
+      --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
   opencities fences places/us/portland   Read its fences and walls again ("new" already does this)
   opencities solar places/us/portland    Read its solar panels ("new" already does this)
       --extract city.osm.pbf              Read a downloaded map file instead of asking the free service
@@ -250,6 +252,7 @@ async function create(query) {
   await (await import("../src/builder/solar.mjs")).addSolar(folder, say, { extract: values.extract }).catch((e) => say(`Its solar panels couldn't be read (${e.message}). To try again: npm run solar -- ${folder}`));
   await (await import("../src/builder/stairs.mjs")).addStairs(folder, say).catch((e) => say(`Its stairs couldn't be read (${e.message}). To try again: npm run stairs -- ${folder}`));
   await (await import("../src/builder/fences.mjs")).addFences(folder, say, { extract: values.extract }).catch((e) => say(`Its fences couldn't be read (${e.message}). To try again: npm run fences -- ${folder}`));
+  await (await import("../src/builder/power.mjs")).addPower(folder, say, { extract: values.extract });
   await (await import("../src/builder/footpaths.mjs")).addFootpaths(folder, say).catch((e) => say(`Its footpaths couldn't be read (${e.message}). To try again: npm run footpaths -- ${folder}`));
   await (await import("../src/builder/piers.mjs")).addPiers(folder, say, { extract: values.extract }).catch((e) => say(`Its piers couldn't be read (${e.message}). To try again: npm run piers -- ${folder}`));
   // The streets are still here from reading the map, so nothing is asked twice.
@@ -324,6 +327,7 @@ try {
   else if (command === "solar" && target) await (await import("../src/builder/solar.mjs")).addSolar(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "stairs" && target) await (await import("../src/builder/stairs.mjs")).addStairs(target.replace(/\/$/, ""), say);
   else if (command === "fences" && target) await (await import("../src/builder/fences.mjs")).addFences(target.replace(/\/$/, ""), say, { extract: values.extract });
+  else if (command === "power" && target) await (await import("../src/builder/power.mjs")).addPower(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "lifts" && target) await (await import("../src/builder/lifts.mjs")).addLifts(target.replace(/\/$/, ""), say, { extract: values.extract });
   else if (command === "footpaths" && target) await (await import("../src/builder/footpaths.mjs")).addFootpaths(target.replace(/\/$/, ""), say);
   else if (command === "piers" && target) await (await import("../src/builder/piers.mjs")).addPiers(target.replace(/\/$/, ""), say, { extract: values.extract });

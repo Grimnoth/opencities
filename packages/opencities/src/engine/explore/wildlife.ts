@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { LOOKS } from "./bird-looks.ts";
 import { birdPaint, LOW, squirrelPaint } from "./bird-paint.ts";
-import { type Grass, type Land, type Place, seatsOf, type Spot, type Things } from "./bird-seats.ts";
+import { type Grass, type Land, type Place, seatsOf, type Spot, type Things, type Wires } from "./bird-seats.ts";
 import { birdShape, type Measures } from "./bird-shape.ts";
 import { type Habit, habitOf, membersOf, pick, type Seat } from "./bird-ways.ts";
 import type { World } from "./collide.ts";
@@ -73,8 +73,8 @@ const patch = () => new THREE.ShaderMaterial({ transparent: true, depthWrite: fa
   fragmentShader: "varying vec2 vAt; varying float vDark; void main() { gl_FragColor = vec4(0.0, 0.0, 0.0, vDark * (1.0 - smoothstep(0.25, 1.0, length(vAt)))); }" });
 
 /** Birds and squirrels around someone who roams. Each visitor sees their own, so nothing is sent to anybody. `small` is for phones. */
-export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "floor" | "push" | "bridge" | "brim">, roads: Pick<Roads, "edge">, things: Things, uniforms: Record<string, THREE.IUniform>, land: Land, small: boolean, animals: Animals, grass?: Grass, /** How high the blades of a lawn stand over a spot. */ turf: (x: number, z: number) => number = () => 0) {
-  const seats = seatsOf(world, roads, things, land, grass), materials: THREE.Material[] = [], own = <T extends THREE.Material>(m: T) => { materials.push(m); return m; };
+export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "floor" | "push" | "bridge" | "brim">, roads: Pick<Roads, "edge">, things: Things, uniforms: Record<string, THREE.IUniform>, land: Land, small: boolean, animals: Animals, grass?: Grass, /** How high the blades of a lawn stand over a spot. */ turf: (x: number, z: number) => number = () => 0, wires?: Wires) {
+  const seats = seatsOf(world, roads, things, land, grass, wires), materials: THREE.Material[] = [], own = <T extends THREE.Material>(m: T) => { materials.push(m); return m; };
   let read = false, built = false;
 
   const birds = animals.birds.map(([id, n]) => { const way = id === "chicken" ? "chicken" : LOOKS[id].way; return { id, n, habit: habitOf(id, way), way }; });
@@ -120,7 +120,9 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
 
   /** Somewhere for a flock between two distances from someone. `hidden` asks for a spot out of sight, and `high` for one off the ground. */
   const landing = (id: string, habit: Habit, count: number, near: number, far: number, hidden: boolean, high = false): { places: Place[]; seat: Seat } | null => {
-    const seat = pick(Object.entries(habit.seats).map(([s, n]) => [s as Seat, high && (s === "roof" || s === "tree" || s === "lamp") ? n * 3 : n] as const))!, wide = rows.get(id)?.measures.tip ?? 0.3;
+    const options = Object.entries(habit.seats).map(([s, n]) => [s as Seat, high && (s === "roof" || s === "tree" || s === "lamp") ? n * 3 : n] as const);
+    if (habit.wire && wires?.(me.x, me.z, Math.max(45, far)).length) options.push(["wire", habit.wire * (uniforms.uNight.value > 0.28 ? 3 : 1)]);
+    const seat = pick(options)!, wide = rows.get(id)?.measures.tip ?? 0.3;
     // Water and its edges are rare, so it looks for them in more spots.
     for (let k = seat === "shore" || seat === "water" ? 10 : seat === "lawn" ? 4 : 2; k > 0; k--) {
       // More of them close by than an even spread would give.
@@ -270,6 +272,10 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
   const flockStep = (l: Flock, dt: number, night: boolean) => {
     const { habit, birds } = l, first = birds[0], far = Math.hypot(first.x - me.x, first.z - me.z), sleeps = night ? habit.out === undefined : habit.out === "night";
     if (far > (habit.sky ? SKY : GONE) || (l.gone && first.t > 0.97) || (sleeps && (far > 60 || !inView(first.x, first.y, first.z, 4)))) { l.on = false; l.birds = []; l.wait = between(0.5, 4); return; }
+    if (wires && birds.some((b) => b.how === "stand" && b.home.present?.() === false)) {
+      leave(l, null);
+      if (birds.some((b) => b.how === "stand" && b.seat === "wire")) { l.on = false; l.birds = []; l.wait = 0.5; return; }
+    }
     if (l.left > 0) {
       l.left -= dt; l.ring.at += ((l.ring.way * habit.fast) / l.ring.r) * dt;
       if (l.left <= 0) {
@@ -340,7 +346,7 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     const { habit } = l, ease = (k: number) => Math.min(1, dt * k), tip = rows.get(b.id)?.measures.tip ?? 0.3, chick = b.id === "chick";
     if (b.how === "fly") b.t += dt / b.secs;
     b.fold = Math.min(1, b.fold + dt * 4.5); b.bank += -b.bank * ease(8); b.beat = Math.max(0, b.beat);
-    const perched = b.seat === "roof" || b.seat === "tree" || b.seat === "lamp" || b.seat === "stem", owl = l.slot === "night";
+    const perched = b.seat === "roof" || b.seat === "tree" || b.seat === "lamp" || b.seat === "stem" || b.seat === "wire", owl = l.slot === "night";
     // No two hold themselves alike: some stand tall, some lie low, and every other one on a roof rests on its belly for a while.
     const rests = b.seat === "roof" && b.how === "stand" && !owl && Math.sin(time * 0.05 + b.seed * 40) > 0;
     b.pitch += ((perched && b.seat !== "stem" ? ((b.seed * 7.3) % 1) * 0.34 - (rests ? 0.2 : 0.1) : 0) - b.pitch) * ease(rests ? 2 : 8);
@@ -432,7 +438,7 @@ export function wildlifeOf(scene: THREE.Scene, world: Pick<World, "ground" | "fl
     for (const l of flocks) if (l.on) for (const b of l.birds) {
       const row = rows.get(b.id); if (!row || !inView(b.x, b.y, b.z, 1.2)) continue;
       const away = Math.hypot(b.x - me.x, b.y - me.y, b.z - me.z), { tip, belly } = row.measures, stands = b.how === "stand", swims = b.seat === "water" && (stands || (b.how === "fly" && b.t < 0)), high = stands && (b.seat === "lawn" || b.seat === "ground" || b.seat === "shore") ? turf(b.x, b.z) : 0;
-      if (away < 45 && !swims && b.how !== "wheel" && b.seat !== "tree" && b.seat !== "lamp" && b.seat !== "stem") shade(b.x, b.y, b.z, (stands ? b.y : world.floor(b.x, b.y, b.z)) + high * 0.5, 0.12 + tip * 0.65);
+      if (away < 45 && !swims && b.how !== "wheel" && b.seat !== "tree" && b.seat !== "lamp" && b.seat !== "stem" && b.seat !== "wire") shade(b.x, b.y, b.z, (stands ? b.y : world.floor(b.x, b.y, b.z)) + high * 0.5, 0.12 + tip * 0.65);
       // A small bird would drown in the blades, so it stands higher in them, up to its belly.
       b.lift += (Math.max(0, high * 0.9 - belly) - b.lift) * Math.min(1, dt * 6);
       const hops = stands && b.hop > 0 && (l.habit.step === "hop" || (tip < 0.13 && l.habit.step === "walk")) ? Math.sin(b.hop * Math.PI) * tip * 0.35 : 0;
