@@ -293,7 +293,7 @@ While the repository variable `RULES` is `on`, more than small changes can land 
 - **With `RULES` on, only [merge trains](#merge-trains) land anything by itself,** so `TRAINS` has to be `land`
 - **Choices are kept as commit statuses** on the first commit of `main`, with who chose and when, because the site's app may write those and nothing else that fits. Nobody can edit or delete one. The newest counts, and one that isn't by a person, is by somebody who may not make it, or says anything unexpected means "ask". So do all of them when "Who can merge" can't be read, or when whoever chose is no longer in it
 
-**To turn it on,** set `RULES` to `on` in the repository's variables, and also in Vercel, which the page reads. Any other value turns it off: the box goes away, everything lands as it does without them, and the choices are kept. People who are signed in can still look at the page, which then says "Off for now" and lets nobody choose. `/api/rules` answers 404 to everybody else. A train that has already started keeps the value it started with, so to stop a kind at once, choose "asks" for it on the page. Trains read that again right before they land anything.
+**To turn it on,** set `RULES` to `on` in the repository's variables. Vercel needs nothing: the page works wherever the site has its sign-in with GitHub. Any other value turns it off: everything lands as it does without them, and the choices are kept. The page can't read that variable, so it goes on showing the choices, and whoever turns it off has to tell the others. A train that has already started keeps the value it started with, so to stop a kind at once, choose "asks" for it on the page. Trains read that again right before they land anything.
 
 ## Merge trains
 
@@ -450,7 +450,7 @@ While the repository variable `SECOND_READ` is `on`, a stronger Claude, Sonnet, 
 
 - **It reads only what could land by itself:** site and map code by somebody who can merge everything, in a pull request that is open and no draft. It does so also while nobody has chosen that site and map code lands by itself, so turn it on only when you want that
 - **It costs up to about $0.72 for each version,** with at most 10 in one round. We expect about $50 to $100 a month
-- **It needs `on` in the repository's variables and in Vercel,** as `RULES` does. Without it, the page says that site and map code asks a person
+- **It needs `on` in the repository's variables and in Vercel,** where the page reads it. Without it, the page says that site and map code asks a person
 
 ### The names of homes
 

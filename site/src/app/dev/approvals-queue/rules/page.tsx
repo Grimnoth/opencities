@@ -11,8 +11,8 @@ export const generateMetadata = () => devMeta("en", "rules");
 export const dynamic = "force-dynamic";
 
 export default async function Rules() {
-  // While they are off, somebody who signs in still sees what each choice would let in. Without a sign-in there is nothing to show.
-  if (process.env.RULES !== "on" && !appOf()) notFound();
+  // Without a sign-in here, as on a fork, nobody could choose.
+  if (!appOf()) notFound();
   const warn = (e: Error) => (console.warn(`/dev/approvals-queue/rules: ${e.message}`), null), b = await recorded().catch(warn) ?? (process.env.GITHUB_TOKEN ? await review().catch(warn) : null);
   return (
     <>
