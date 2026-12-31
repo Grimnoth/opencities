@@ -45,10 +45,11 @@ function Face({ i, back, asks, line, word, mark, moved }: Shows) {
   const { t } = useText(), picture = i.pictures[0], [broken, setBroken] = useState(false);
   return (
     <>
-      {picture && !broken ? <img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none block h-full min-h-0 w-full object-cover" /> : asks && i.card ? <div className="grid min-h-0 content-center overflow-hidden bg-line/25 px-5 py-3"><p className="line-clamp-6 text-base text-muted" dir="auto">{i.card.summary}</p></div> : <span aria-hidden="true" className="grid place-items-center bg-line/40 text-2xl text-muted">{t(`dev.kind.${i.kind}`)}</span>}
+      {picture && !broken ? <div className="relative min-h-0 overflow-hidden"><img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none absolute inset-0 size-full object-cover" /></div> : asks && i.card ? <div className="grid min-h-0 content-center overflow-hidden bg-line/25 px-5 py-3"><p className="line-clamp-6 text-base text-muted" dir="auto">{i.card.summary}</p></div> : <span aria-hidden="true" className="grid place-items-center bg-line/40 text-2xl text-muted">{t(`dev.kind.${i.kind}`)}</span>}
+      {/* The picture fills a box of its own, and the words have their own background: Safari made a picture with a height of 100% as tall as the whole card, under the words. */}
       {/* Without a picture, what it changes takes that place when there is a question below. */}
       {/* It can scroll, so it needs the touch rule of its card too, or a swipe that starts on the words does nothing. */}
-      <div className={`flex max-h-full flex-col touch-pan-y overflow-y-auto p-5 *:shrink-0 ${asks ? "gap-3" : "gap-1.5"}`}>
+      <div className={`relative flex max-h-full flex-col touch-pan-y overflow-y-auto bg-surface p-5 *:shrink-0 ${asks ? "gap-3" : "gap-1.5"}`}>
         <h2 className={`pb-0.5 ${asks ? "line-clamp-2 text-[1.375rem] leading-tight" : "line-clamp-3 text-[1.75rem] leading-[1.15]"}`} dir="auto">{i.title || t(`dev.kind.${i.kind}`)}</h2>
         {asks}
         {line && <p className="line-clamp-3 text-lg" dir="auto">{line}</p>}
@@ -71,7 +72,7 @@ function Wide({ i, back, asks, line, word, mark, moved, about, says, top, acts }
     <>
       {picture ? (
         <div className="grid min-h-0 grid-rows-[minmax(0,1fr)_auto] bg-line/40">
-          <img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken([...broken, picture.url])} className="pointer-events-none block h-full min-h-0 w-full object-contain" />
+          <div className="relative min-h-0 overflow-hidden"><img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken([...broken, picture.url])} className="pointer-events-none absolute inset-0 size-full object-contain" /></div>
           {pictures.length > 1 && <div className="flex justify-center gap-2 p-2.5" onPointerDown={(e) => e.stopPropagation()}>{pictures.map((p, x) => <button key={p.url} type="button" aria-label={p.caption || `${x + 1}`} aria-current={p === picture} onPointerEnter={() => setN(x)} onClick={() => setN(x)} className="h-14 w-20 cursor-pointer overflow-hidden rounded-lg border-2 border-transparent opacity-70 aria-[current=true]:border-link aria-[current=true]:opacity-100 [[inert]_&]:border-transparent!"><img src={p.url} alt="" draggable={false} referrerPolicy="no-referrer" className="size-full object-cover" /></button>)}</div>}
         </div>
       ) : <div className="grid min-h-0 content-center gap-4 overflow-y-auto bg-line/25 p-10 text-xl">{says}</div>}

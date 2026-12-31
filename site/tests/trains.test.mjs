@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { againTab, checksFor, historyFor, missed, noticeOf, placeOf, readTrains, runsFor, shapeTrains, trainOf, usual, usually } from "../src/lib/trains.ts";
+import { againTab, GROUP, checksFor, historyFor, missed, noticeOf, placeOf, readTrains, runsFor, shapeTrains, trainOf, usual, usually } from "../src/lib/trains.ts";
 
 // Runs as GitHub gives them, cut down to what the page reads.
 const A = "a".repeat(12), at = (minute) => new Date(Date.parse("2026-12-31T05:00:00Z") + minute * 60_000).toISOString();
@@ -84,6 +84,11 @@ test("where an approved one stands: riding, next, or stuck and why", () => {
   assert.equal(againTab(item, t({ 1: changed }), at(20)), item, "not before the page knows that newer main, or approving again would count for nothing");
   assert.equal(againTab(item, t(), at(25)), item);
   assert.equal(againTab(item, null, at(25)), item);
+  const slow = { ...item, tab: "person", ask: { k: "slow" } };
+  assert.equal(againTab(slow, t({}, [{ cars: [1] }]), at(25)).tab, "auto", "one that rides needs nobody, however long ago it was approved");
+  assert.equal(againTab(slow, t({ 1: word("the train is full", true) }), at(25)).tab, "auto", "nor does one that a train said comes later");
+  assert.equal(againTab(slow, t(), at(25)).tab, "person", "one that no train mentions asks again");
+  for (const why of ["it goes in a train of its own group, because one of them failed", "a train that failed is tried again in parts first"]) assert.ok(GROUP.test(why));
 });
 
 test("a finished train says why one stayed behind only when it wrote that down", () => {

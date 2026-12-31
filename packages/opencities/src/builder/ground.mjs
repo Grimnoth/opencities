@@ -329,6 +329,12 @@ export const PHOTOS = {
     at: satellite(["S2C_MSIL2A_20260109T142721_R053_T19GBQ_20260109T180225", "S2C_MSIL2A_20260109T142721_R053_T19GCQ_20260109T180225"], { range: "1000,5000", gamma: 1.6 }),
     source: { name: "Contains modified Copernicus Sentinel data 2026", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
   },
+  // Only around Fernie, for the forests and the limestone ridges. August 23, 2025 had no clouds, and the snow was gone.
+  fernie: {
+    country: "ca", area: [49.38, -115.24, 49.6, -114.9], snowy: true,
+    at: satellite(["S2C_MSIL2A_20250823T183941_R070_T11UPQ_20250824T000120", "S2C_MSIL2A_20250823T183941_R070_T11UPR_20250824T000120"], { range: "1000,5000", gamma: 1.6 }),
+    source: { name: "Contains modified Copernicus Sentinel data 2025", license: "Copernicus Sentinel data terms (free, full and open)", url: "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice" },
+  },
   // Only around Banff, for the forests and the bare limestone. August 23, 2024 had no clouds, the lakes were turquoise and almost no snow was left. The curve is darker than Bariloche's, because the rock is pale.
   banff: {
     country: "ca", area: [51.0, -115.85, 51.37, -115.24], snowy: true,

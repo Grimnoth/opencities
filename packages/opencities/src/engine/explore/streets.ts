@@ -15,7 +15,7 @@ import { lieOf, mirrorOf, nearbyLights, nightSources, type NightSource } from ".
 import type { Lights } from "../neon.ts";
 import type { VehicleSpot } from "../lanes.ts";
 import { type Marks, markUniforms, PLAIN } from "../road-marks.ts";
-import { streetFragment, streetVertex } from "../shaders.ts";
+import { streetFragment, streetVertex, type StreetLook } from "../shaders.ts";
 import { darkens } from "../tunnel-light.ts";
 
 type Road = [width: number, ...line: number[]];
@@ -68,14 +68,17 @@ export function throughAt(at: readonly [x: number, y: number], own: readonly [x:
 }
 
 /** Real streets around a person: asphalt or concrete, sidewalks, lines and crossings. The map alone has only a picture of the ground. The widths come from the map, and the markings are the usual ones of the place, from `road-marks.ts`. `single` holds the one-way roads. */
-export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = [], arms = armsOf(roads), small = false, junctions: (x: number, z: number) => Junctions = () => ({ boxes: new Map(), middles: [] }), marks: Marks = PLAIN, single: ReadonlySet<Road> = new Set(), walks: Walks = [], concrete = false) {
+export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], ground: Ground, skin: Skin, country = false, pits: Pit[] = [], arms = armsOf(roads), small = false, junctions: (x: number, z: number) => Junctions = () => ({ boxes: new Map(), middles: [] }), marks: Marks = PLAIN, single: ReadonlySet<Road> = new Set(), walks: Walks = [], concrete = false, style?: StreetLook) {
   const cut = inPit(pits), mirror = mirrorOf(small), painted = markUniforms(marks);
   const parks = green.map((g) => { const ring = pairs(g); return { ring, box: new THREE.Box2().setFromPoints(ring) }; });
   const inPark = (p: THREE.Vector2) => parks.some(({ ring, box }) => { if (!box.containsPoint(p)) return false; let is = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i], b = ring[j]; if (a.y > p.y !== b.y > p.y && p.x < ((b.x - a.x) * (p.y - a.y)) / (b.y - a.y) + a.x) is = !is; } return is; });
   // One look for every cobbled street of a place, walking streets included. Without a look of its own, a stone is 14 cm and gray.
   const stones = { uSett: { value: new THREE.Vector2(0.14, 0.14) }, uSettDark: { value: new THREE.Vector3(0.40, 0.40, 0.405) }, uSettLight: { value: new THREE.Vector3(0.62, 0.60, 0.57) } };
+  // A place's own curbs and medians. Without them, the program is the one that every place shares.
+  const tone = (hex?: string) => { const n = parseInt(hex?.slice(1) ?? "0", 16); return new THREE.Vector4((n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255, hex ? 1 : 0); };
+  const own = style?.curb || style?.median ? { uCurb: { value: tone(style.curb) }, uMedian: { value: tone(style.median) } } : null;
   const mesh = (order: number, walk: number) => {
-    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...skin.defines, ...darkens(skin.uniforms), ...(small && { SMALL: 1 }), ...(concrete && { CONCRETE: 1 }) }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, ...painted, ...stones, uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8, ...(walk !== 1 && UNPAVED) }));
+    const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.ShaderMaterial({ defines: { ...skin.defines, ...darkens(skin.uniforms), ...(small && { SMALL: 1 }), ...(concrete && { CONCRETE: 1 }), ...(own && walk === 1 && { LOCAL_STREET: 1 }) }, vertexShader: streetVertex, fragmentShader: streetFragment, uniforms: { ...skin.uniforms, ...mirror.uniforms, ...painted, ...stones, ...(own && walk === 1 && own), uWalk: { value: walk } }, side: THREE.DoubleSide, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: walk===1?0:-2, polygonOffsetUnits: -8, ...(walk !== 1 && UNPAVED) }));
     m.renderOrder = order; m.frustumCulled = false;
     scene.add(m);
     return m;
@@ -272,6 +275,15 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       for(const entry of entries){yield;if(!join(entry))plain.push(entry)}
       for(const {cuts} of plain)for(const {e,side,lo,hi} of cuts)addGap(e,side,lo,hi)
     }
+    // How wide the strip on this side of a main street is, when another roadway of the same street lies behind it, or 0.
+    const main = style?.median ? edges.filter((e) => e.h >= 4.5) : [];
+    const between = (id: Road, p: THREE.Vector2, out: THREE.Vector2) => main.reduce((least, e) => {
+      if (e.id === id || Math.abs(e.d.dot(out)) > .25) return least;
+      const x = p.x - e.o.x, y = p.y - e.o.y, along = x * e.d.x + y * e.d.y;
+      if (along < 0 || along > e.len) return least;
+      const gap = (e.o.x + e.d.x * along - p.x) * out.x + (e.o.y + e.d.y * along - p.y) * out.y - id[0] / 2 - e.h;
+      return gap > 1.5 && gap < (least || 24) ? gap : least;
+    }, 0);
     function* draw(lines: Road[], layer: number, stone?: number) {
       for (const [road, id] of lines.entries()) { if(layer!==1&&!close(id))continue; const [w,...flat]=id; const holes=layer===1?gaps.get(id):undefined;
         // Reject distant paths before allocating vectors for their bends.
@@ -333,6 +345,8 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
             const next = meets.reduce<(typeof meets)[number] | undefined>((m, j) => (!m || Math.abs(at - j[0]) - j[1] < Math.abs(at - m[0]) - m[1] ? j : m), undefined);
             const free = Math.min(inner?.reduce((m, [from, to]) => Math.min(m, Math.max(from - at, at - to)), 99) ?? 99, next ? Math.abs(at - next[0]) - next[1] : 99), start = into.position.length / 3;
             const [east, south, sunken] = (point.lie ??= lieOf(ground, p.x, -p.y)), turn = Math.hypot(side.x, side.y) || 1;
+            // Below -1 the curbs' strip is a median, so a junction, where `free` is negative too, stops there.
+            const lawns = curb && main.length && w >= 9 && free > 7 ? [-1, 1].map((k) => between(id, p, vec(side.x / turn * k, side.y / turn * k))) : null;
             if (nearby && widths) fit(road, p, side, widths);
             // A strip that falls a storey would run down the retaining wall.
             const level = mapped?.quay && w >= 9 ? ground(p.x, -p.y) : undefined;
@@ -356,7 +370,7 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
               into.lie.push(east, south, sunken);
               into.way.push(side.y / turn, side.x / turn, long);
               if (layer === 1 && !curb) into.mark.push(next?.[2] ?? 0, next && next[0] < at ? -1 : 1, Number(oneWay));
-              if(layer<=2)into.road.push(at,u*half,w/2,stone??(curb||!cobbled?.has(id)?free:free+COBBLED))
+              if(layer<=2)into.road.push(at,u*half,w/2,lawns?.[k<=3?0:1]?-2-lawns[k<=3?0:1]/2:stone??(curb?own?Math.max(free,-1):free:cobbled?.has(id)?free+COBBLED:free))
               else into.road.push(at,u*half,w/2)
              }
             // A street isn't draped down the walls of a pit, whose own floor is drawn.

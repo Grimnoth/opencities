@@ -51,5 +51,8 @@ export function DevPages() {
 
 export function Down({ k }: { k: "dev.down" | "dev.token" }) { return <p className="rounded-xl border border-line bg-surface p-5"><T k={k} /></p>; }
 
+/** While the server asks GitHub. */
+export function Asking() { return <p role="status" className="rounded-xl border border-line bg-surface p-5 text-muted"><T k="walk.loading" /></p>; }
+
 /** When GitHub was asked. */
 export function Read({ at }: { at: string }) { const { t, language } = useText(); return <p className="text-base text-muted">{t("dev.read", { when: `\u2068${when(language, at)}\u2069` })}</p>; }
