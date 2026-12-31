@@ -53,5 +53,19 @@ export function cubesOf(ring: THREE.Vector2[], height: number, number: number, f
   return out;
 }
 
+/** How high a pergola stands over its terrace in meters, and how thick its reeds are. */
+const SHADE = 2.35, THICK = 0.15;
+/** The outlines of the pergolas over some of the terraces that are large enough to sit on. Each is half meters inside its walls, so its posts stand on the terrace. */
+export function pergolas(cubes: Cube[], number: number, share: number): { ring: THREE.Vector2[]; deck: number; base: number; top: number }[] {
+  return cubes.flatMap((c, i) => {
+    if (c.roof !== ROOF.terrace || c.ring.length !== 4 || areaOf(c.ring) < 16 || rollOf(number, 500 + i) > share) return [];
+    // It covers the front of some terraces and only one side of others.
+    const [p, q, r, s] = c.ring, part = 0.5 + 0.4 * rollOf(number, 530 + i), at = (u: number, v: number) => p.clone().lerp(q, u).lerp(s.clone().lerp(r, u), v), w = p.distanceTo(q), d = q.distanceTo(r), m = 0.5 / w, n = 0.5 / d;
+    if (w < 3 || d < 3) return [];
+    const ring = w > d ? [at(m, n), at(part, n), at(part, 1 - n), at(m, 1 - n)] : [at(m, n), at(1 - m, n), at(1 - m, part), at(m, part)], deck = c.top - c.rise;
+    return [{ ring, deck, base: deck + SHADE, top: deck + SHADE + THICK }];
+  });
+}
+
 /** The outline of a vault's round end, as shares of its width and rise. */
 export const ARCH: [number, number][] = [-1, ...STAVES, 1].map((s) => [(s + 1) / 2, vaulted(s)]);
