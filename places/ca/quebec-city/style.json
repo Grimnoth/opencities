@@ -1,0 +1,11 @@
+{
+  "about": "Gray and buff limestone, red-brown brick and cream plaster and boards, under steep gray, silver, red and green metal roofs, with flat gravel roofs outside the walls. Typical and not measured.",
+  "walls": ["#b5afa2", "#a0644f", "#d9d2c4", "#8f8b83", "#c4ab89", "#e4dfd4"],
+  "roofs": ["#99989a", "#84858a", "#b6b3ac"],
+  "ground": "#9d9a90",
+  "road": "#636569",
+  "green": "#5f7b48",
+  "tiles": ["#6b6f73", "#9a9da0", "#8c4a3f", "#55685f", "#5a5450"],
+  "wild": "#5d734c",
+  "glass": 0.4
+}

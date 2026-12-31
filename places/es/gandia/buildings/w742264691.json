@@ -1,0 +1,36 @@
+{
+ "id": "w742264691",
+ "name": "Església de les Escoles Pies",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/742264691",
+  "https://revistas.um.es/imafronte/article/download/201311/163911/723301"
+ ],
+ "notes": "One plain block with a pitched roof. Heights are estimated, and it was not compared with photos. The source describes a single nave and a dome without a drum over the crossing. The map does not show where the crossing is, so the dome is not drawn.",
+ "sections": [
+  {
+   "outline": [
+    [38.9689647,-0.1819017],
+    [38.9689733,-0.1819264],
+    [38.969051,-0.1818892],
+    [38.9689712,-0.1816192],
+    [38.9689812,-0.1815868],
+    [38.9689408,-0.1814478],
+    [38.9688495,-0.1814458],
+    [38.9688484,-0.1814633],
+    [38.9688196,-0.1814822],
+    [38.9688196,-0.1814755],
+    [38.9687912,-0.1814829],
+    [38.9687907,-0.1815031],
+    [38.968711,-0.181543],
+    [38.9687293,-0.1816117],
+    [38.968772,-0.1817589],
+    [38.9688325,-0.1819612]
+   ],
+   "top": 15,
+   "roof": "gable",
+   "roofHeight": 3.5,
+   "windows": "none"
+  }
+ ]
+}

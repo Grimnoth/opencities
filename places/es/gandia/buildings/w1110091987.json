@@ -1,0 +1,30 @@
+{
+ "id": "w1110091987",
+ "name": "Torre del Reloj",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 19,
+   "source": "https://www.guiarepsol.com/es/viajar/vamos-de-excursion/que-ver-gandia-valencia/",
+   "checked": "2026-12-30"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1110091987",
+  "https://www.guiarepsol.com/es/viajar/vamos-de-excursion/que-ver-gandia-valencia/"
+ ],
+ "notes": "The clock tower in the middle of the harbor sheds. A plain shaft on the mapped outline. The clock faces and the top are not drawn, and it was not compared with photos.",
+ "sections": [
+  {
+   "outline": [
+    [38.9940098,-0.1564527],
+    [38.9940311,-0.156398],
+    [38.9939986,-0.1563778],
+    [38.9939897,-0.1564054],
+    [38.9939793,-0.1564345]
+   ],
+   "top": 19,
+   "windows": "none"
+  }
+ ]
+}

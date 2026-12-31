@@ -1,0 +1,12 @@
+{
+  "about": "White, cream and pale gray plaster with some brown and yellow, under orange-red and brown clay tiles and gray metal, in a green basin between volcanoes. Typical and not measured.",
+  "walls": ["#ebe6da", "#d9ceb9", "#d3d0c8", "#dcc394", "#b99a80", "#e3d2c0"],
+  "roofs": ["#b0aca2", "#96938c", "#c5c0b4"],
+  "ground": "#a59d8b",
+  "road": "#646567",
+  "green": "#527c40",
+  "tiles": ["#b2613f", "#9b523b", "#8a5a48", "#bd7650", "#8f8c86"],
+  "wild": "#4c7040",
+  "glass": 0.25,
+  "clear": 30000
+}

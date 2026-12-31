@@ -1,0 +1,198 @@
+{
+  "id": "w931871042",
+  "name": "Malibu Creek State Park Visitor Center",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 6.7,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_LosAngeles_1_B23/ept.json",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_LosAngeles_1_B23/ept.json",
+    "https://www.openstreetmap.org/way/931871042"
+  ],
+  "notes": "The outline is OpenStreetMap's. The height, the three parts of the roof and the chimneys follow the 2023 USGS laser scan. No open photo was found, so windows and all colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          34.0980146,
+          -118.7274078
+        ],
+        [
+          34.0980877,
+          -118.7272842
+        ],
+        [
+          34.0981769,
+          -118.727361
+        ],
+        [
+          34.0981039,
+          -118.7274847
+        ]
+      ],
+      "top": 5.75,
+      "roof": "gable",
+      "roofHeight": 2.9,
+      "windows": "separate",
+      "wall": "#e6dcc6",
+      "roofColor": "#7a6557"
+    },
+    {
+      "outline": [
+        [
+          34.0980881,
+          -118.7272872
+        ],
+        [
+          34.0981444,
+          -118.7271918
+        ],
+        [
+          34.0982454,
+          -118.7272787
+        ],
+        [
+          34.098189,
+          -118.7273741
+        ]
+      ],
+      "top": 5.85,
+      "roof": "gable",
+      "ridge": "short",
+      "roofHeight": 3.3,
+      "windows": "separate",
+      "wall": "#e6dcc6",
+      "roofColor": "#7a6557"
+    },
+    {
+      "outline": [
+        [
+          34.0981547,
+          -118.7272006
+        ],
+        [
+          34.0981839,
+          -118.7271512
+        ],
+        [
+          34.098246,
+          -118.7272047
+        ],
+        [
+          34.0982168,
+          -118.7272542
+        ]
+      ],
+      "top": 4.85,
+      "roof": "gable",
+      "ridge": "short",
+      "roofHeight": 2.2,
+      "windows": "separate",
+      "wall": "#e6dcc6",
+      "roofColor": "#7a6557"
+    },
+    {
+      "outline": [
+        [
+          34.0981653,
+          -118.7271378
+        ],
+        [
+          34.0981987,
+          -118.7270813
+        ],
+        [
+          34.0982696,
+          -118.7271424
+        ],
+        [
+          34.0982362,
+          -118.7271989
+        ]
+      ],
+      "top": 4.45,
+      "roof": "gable",
+      "ridge": "short",
+      "roofHeight": 2.2,
+      "windows": "separate",
+      "wall": "#e6dcc6",
+      "roofColor": "#7a6557"
+    },
+    {
+      "outline": [
+        [
+          34.0980864,
+          -118.7273816
+        ],
+        [
+          34.0980916,
+          -118.7273728
+        ],
+        [
+          34.0980989,
+          -118.7273791
+        ],
+        [
+          34.0980937,
+          -118.7273879
+        ]
+      ],
+      "base": 4.95,
+      "top": 6.55,
+      "windows": "none",
+      "wall": "#9b8f83"
+    },
+    {
+      "outline": [
+        [
+          34.0981313,
+          -118.7272551
+        ],
+        [
+          34.0981391,
+          -118.7272419
+        ],
+        [
+          34.0981472,
+          -118.7272488
+        ],
+        [
+          34.0981393,
+          -118.7272621
+        ]
+      ],
+      "base": 3.45,
+      "top": 6.65,
+      "windows": "none",
+      "wall": "#9b8f83"
+    },
+    {
+      "outline": [
+        [
+          34.0981947,
+          -118.7271964
+        ],
+        [
+          34.0981999,
+          -118.7271876
+        ],
+        [
+          34.0982072,
+          -118.7271939
+        ],
+        [
+          34.098202,
+          -118.7272027
+        ]
+      ],
+      "base": 3.95,
+      "top": 5.65,
+      "windows": "none",
+      "wall": "#9b8f83"
+    }
+  ]
+}

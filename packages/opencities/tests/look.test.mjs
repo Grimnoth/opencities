@@ -107,3 +107,10 @@ test("a style says how many low houses have a pitched roof", () => {
   assert.ok(Math.abs(share({ tiles: ["#5b5f62"] }) - 0.85) < 0.04);
   assert.ok(Math.abs(share({ tiles: ["#5b5f62"], pitched: 0.2 }) - 0.2) < 0.04);
 });
+
+test("a style can say how high its brick goes", () => {
+  const { city, rockies } = STYLES;
+  assert.deepEqual(checkStyle({ ...city, brickTo: 20 }), []);
+  assert.match(checkStyle({ ...city, brickTo: 0 })[0], /"brickTo" must be a number of meters/);
+  assert.equal(rockies.brickTo, 20);
+});

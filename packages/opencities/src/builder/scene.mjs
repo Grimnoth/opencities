@@ -31,6 +31,7 @@ import { isUndrawn } from "./undrawn.mjs";
 import { isDriven } from "./piers.mjs";
 import { layOut, levels, ROADS } from "./roads.mjs";
 import { BEACHES, sandIn } from "./sand.mjs";
+import { isWindowless } from "./windowless.mjs";
 import { heightOf, isRuin, number, ROOFS, rowOf, solemn, STONE, underside } from "./sections.mjs";
 import { cut, slits, piecesOf, roofRow, sharedWalls } from "./mansard.mjs";
 import { cornersOf, coverOf, heightsAlong, heldBy, isOpen, overModels, placeModel, replacedBy, roadsOver, toMiddle } from "./models.mjs";
@@ -752,5 +753,6 @@ export function buildScene({ center, reach, kind, map, hills = null, bridges = [
     trees: Buffer.from(list.buffer),
     counts: { mapped, drawn: found.length, recorded, floors, guessed: found.length - recorded - floors, sections: parts.length, bridges: decks.length, trees: trees.length, mappedTrees: mappedTrees.length, ...counts },
     hung, unhung,
+    windowless: found.filter((b) => isWindowless(b.t)).map((b) => b.id),
   };
 }

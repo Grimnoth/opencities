@@ -1,0 +1,81 @@
+{
+ "id": "w1227710053",
+ "name": "U-Haul",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1227710053"
+ ],
+ "notes": "The USGS laser scan of 2020 saw an empty lot here, and the map got this building after it. Its height is only typical for a building of this size.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4656976,
+     -112.1082913
+    ],
+    [
+     33.4649579,
+     -112.1082916
+    ],
+    [
+     33.4649579,
+     -112.1084837
+    ],
+    [
+     33.4650126,
+     -112.1084837
+    ],
+    [
+     33.4650126,
+     -112.1084582
+    ],
+    [
+     33.4651292,
+     -112.1084581
+    ],
+    [
+     33.4651293,
+     -112.1085991
+    ],
+    [
+     33.4653389,
+     -112.108599
+    ],
+    [
+     33.465339,
+     -112.1087506
+    ],
+    [
+     33.4656238,
+     -112.1087504
+    ],
+    [
+     33.4656238,
+     -112.1087317
+    ],
+    [
+     33.4656966,
+     -112.1087316
+    ],
+    [
+     33.4656966,
+     -112.1085772
+    ],
+    [
+     33.4656809,
+     -112.1085772
+    ],
+    [
+     33.4656808,
+     -112.1084455
+    ],
+    [
+     33.4656976,
+     -112.1084454
+    ]
+   ],
+   "top": 10
+  }
+ ]
+}

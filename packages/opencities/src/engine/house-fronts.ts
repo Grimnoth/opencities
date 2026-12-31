@@ -16,6 +16,9 @@ import { machiya } from "./fronts/machiya.ts";
 import { spanishRevival, whitewashed } from "./fronts/spanish.ts";
 import type { ShopSpace } from "./explore/shops.ts";
 import { type House, kit, rgb, type Space } from "./fronts/kit.ts";
+import { littleBox } from "./fronts/little-box.ts";
+import { cottage, quarter, shotgun } from "./fronts/new-orleans.ts";
+import { italianate, queenAnne, stick, sunset } from "./fronts/san-francisco.ts";
 import { shophouse } from "./fronts/shophouse.ts";
 import { tokyoConcrete } from "./fronts/tokyo.ts";
 import type { Rows, Spot as Square } from "./squares.ts";
@@ -27,7 +30,7 @@ const FINE = 90;
 /** One mesh holds about this many triangles, so none takes long to finish. */
 const BATCH = 12_000;
 
-const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, machiya, "spanish-revival": spanishRevival, whitewashed };
+const FRONTS: { [style: string]: (house: House) => void } = { brownstone, "half-timbered": halfTimbered, shophouse, italianate, stick, "queen-anne": queenAnne, "sunset-row": sunset, "little-box": littleBox, "french-quarter": quarter, "creole-cottage": cottage, shotgun, "art-deco": artDeco, craftsman, plantation, "tokyo-concrete": tokyoConcrete, "two-flat": flats, georgian, "canal-house": canalHouse, machiya, "spanish-revival": spanishRevival, whitewashed };
 /** The styles whose fronts exist, for the tests. */
 export const DRAWN = Object.keys(FRONTS);
 
@@ -88,13 +91,19 @@ export function* houseFronts(squares: Rows[], ground: Ground, x: number, z: numb
     yield;
     const [group, , front, free, gap, shop, walk] = mark, ring = pairs(part.slice(10) as number[]), { foot, rise } = footing(ground, all.flatMap((p) => pairs(p.slice(10) as number[]))), eaves = (part[0] - part[3]) / 2 + rise, seed = (group * 7.31) % 97;
     const draw = FRONTS[style], way = side(ring, front);
+    const sides = ring.map((a, i) => {
+      const b = ring[(i + 1) % ring.length], len = a.distanceTo(b), street = !!way && (b.x - a.x) * way.x + (b.y - a.y) * way.y > len * 0.9;
+      return { a, b, len, street, free: Math.floor(free / 2 ** i) % 2 === 1 };
+    });
+    // Where the front steps back, only its widest other wall can have the door.
+    const beside = sides.reduce((best, w, i) => (i !== front && w.street && w.free && w.len > (sides[best]?.len ?? 0) ? i : best), -1);
     for (let i = 0; i < ring.length; i++) {
-      const a = ring[i], b = ring[(i + 1) % ring.length], len = a.distanceTo(b), street = !!way && (b.x - a.x) * way.x + (b.y - a.y) * way.y > len * 0.9;
-      if (len < 0.4 || (i !== front && (!HOUSES[style].around || Math.floor(free / 2 ** i) % 2 === 0))) continue;
+      const { a, b, len, street, free: open } = sides[i];
+      if (len < 0.4 || (i !== front && (!(HOUSES[style].around || (HOUSES[style].wings && street)) || !open))) continue;
       const spaces = spacesOn(a, b, foot, shops);
       walls.push([a, b]);
       const k = kit(mesh, { a, dx: (b.x - a.x) / len, dy: (b.y - a.y) / len, len, foot }, seed, spaces);
-      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
+      draw({ k, len, eaves, wall: rgb(part[6] || HOUSES[style].walls[0]), roof: rgb(part[7] || HOUSES[style].roofs[0]), roll: (salt) => rollOf(group, salt), front: i === front, street, beside: i === beside ? sides[front].len : 0, gap: gap / 10, shop: shop === 1 || spaces.length > 0, fine: away < FINE, walk: walk / 10, gable: gableOn(ring, part, i, eaves) });
     }
     if (mesh.used() < Math.min(left, BATCH * 3)) continue;
     left -= mesh.used();

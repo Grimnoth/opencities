@@ -10,14 +10,15 @@ import { destinations, partsOf, whole } from "@/lib/find";
 import { claimed, Claims, taken, useClaims } from "./claims";
 import { type Here, type Target, useFinds } from "./finds";
 import { Globe } from "./globe";
-import { Pages } from "./pages";
 import { AddCity } from "./wish";
 import { NearButton, type OnNear } from "./near";
 import { Handle, type Height, heights } from "./sheet";
 
 const KINDS = ["all", "city", "park"] as const;
-/** Four full rows of two. */
-const PAGE = 8;
+/** How many more places the list shows each time someone nears its end. Full rows of two and of three. */
+const STEP = 24;
+/** How far below the screen that end may be, in pixels, so the next pictures are there before anyone sees a gap. */
+const EARLY = 800;
 /** How many parts of a city show before the rest is folded away. */
 const FEW = 3;
 /** A little taller than on the map, so a whole row of places shows under the search. */
@@ -48,9 +49,16 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
   const searched = Boolean(plain(typed)), parts = useMemo(() => partsOf(places), [places]), total = useMemo(() => whole(places).length, [places]), pins = useMemo(() => (searched ? shown : places.filter((p) => kind === "all" || p.kind === kind)), [searched, shown, places, kind]);
   // People come here for a destination. Buildings, streets and shops are looked up only when none fits, and beside a guessed one only those that fit as typed.
   const finds = useFinds(exact ? "" : typed, places, current, here), spots = cards.length ? finds.sure : [...finds.sure, ...finds.maybe];
-  // A new search or filter starts at its first page.
-  const looked = `${typed}|${kind}`, [turned, setTurned] = useState({ looked, page: 0 }), page = turned.looked === looked ? turned.page : 0, list = useRef<HTMLDivElement>(null);
-  const turn = (to: number) => { setTurned({ looked, page: to }); list.current?.scrollTo(0, 0); };
+  // The list grows as someone scrolls. A new search or filter starts at the top again.
+  const looked = `${typed}|${kind}`, [grown, setGrown] = useState({ looked, to: STEP }), to = grown.looked === looked ? grown.to : STEP, list = useRef<HTMLDivElement>(null), end = useRef<HTMLDivElement>(null), more = to < shown.length;
+  useEffect(() => { list.current?.scrollTo(0, 0); }, [looked]);
+  useEffect(() => {
+    if (!more) return;
+    // It starts anew after each step, so a tall screen that still shows the end gets the next step too.
+    const watch = new IntersectionObserver(([e]) => { if (e.isIntersecting) setGrown({ looked, to: to + STEP }); }, { root: list.current, rootMargin: `0px 0px ${EARLY}px` });
+    watch.observe(end.current!);
+    return () => watch.disconnect();
+  }, [looked, to, more]);
   useEffect(() => {
     const key = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     addEventListener("keydown", key);
@@ -92,21 +100,20 @@ export function Explore({ places, current, here, onPick, onFind, onNear, onAdd, 
           </div>
         </div>
         <div ref={list} onScroll={(e) => { if (height === "open" && e.currentTarget.scrollTop > 8) setHeight("tall"); }} className={`min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 [scrollbar-width:thin] sm:p-5 ${hidden}`}>
-          {page === 0 && kind === "all" && <div className="mb-4 empty:hidden"><Claims claims={typed.trim() ? claimed(claims, typed) : claims} /></div>}
-          {page === 0 && kind === "all" && spots.length > 0 && <ul className="mb-4 divide-y divide-line rounded-lg border border-line">{spots.map((f) => (
+          {kind === "all" && <div className="mb-4 empty:hidden"><Claims claims={typed.trim() ? claimed(claims, typed) : claims} /></div>}
+          {kind === "all" && spots.length > 0 && <ul className="mb-4 divide-y divide-line rounded-lg border border-line">{spots.map((f) => (
             <li key={f.key}><button onClick={() => onFind(f.target)} className="ph-no-capture flex min-h-12 w-full items-center justify-between gap-4 px-4 py-1.5 text-start hover:bg-surface"><span className="min-w-0 truncate font-semibold">{f.name}</span><span className="label max-w-[55%] shrink-0 truncate text-muted">{f.note}</span></button></li>
           ))}</ul>}
           {missing && <AddCity name={typed} onBuild={onAdd} className="mb-3 rounded-lg border border-line" />}
           <p className={shown.length === total || !shown.length ? "sr-only" : "label mb-3 text-muted"} role="status">{count("places", shown.length)}</p>
-          <div className="grid grid-cols-2 gap-3 sm:max-lg:grid-cols-3">{shown.slice(page * PAGE, (page + 1) * PAGE).map((p) => { const inside = searched ? undefined : parts.get(p.id); return (
+          <div className="grid grid-cols-2 gap-3 sm:max-lg:grid-cols-3">{shown.slice(0, to).map((p) => { const inside = searched ? undefined : parts.get(p.id); return (
             <div key={p.id}><PlaceCard place={p} current={p.id === current.id} lit={p.id === hover || Boolean(inside?.some((x) => x.id === hover))} onPick={pick} onHover={setHover} />{inside && <Parts parts={inside} current={current.id} onPick={pick} onHover={setHover} />}</div>
           ); })}</div>
-          <Pages page={page} count={Math.ceil(shown.length / PAGE)} onPage={turn} />
-          {!missing && <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4 lg:hidden">{add}</div>}
+          <div ref={end} />
         </div>
-        {/* A search with no match offers the same thing at the top, with the name filled in. */}
+        {/* It stays below the list, which is too long to scroll to its end. A half-open panel and a phone on its side have no room for it. A search with no match offers the same thing at the top, with the name filled in. */}
         {!missing && (
-          <div className="flex shrink-0 items-center justify-between gap-3 border-t border-line p-4 max-lg:hidden sm:px-5">{add}</div>
+          <div className={`flex shrink-0 items-center justify-between gap-3 border-t border-line p-4 max-lg:py-2.5 sm:px-5 ${height === "tall" ? "[@media(max-height:500px)]:max-lg:hidden" : "max-lg:hidden"}`}>{add}</div>
         )}
       </section>
     </div>
