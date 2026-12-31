@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { recordsOf } from "../src/builder/years-file.mjs";
 import { DRAWN, houseFronts, MOST } from "../src/engine/house-fronts.ts";
 import { HOUSES, styleHouses } from "../src/engine/houses.ts";
 import { checkHouses } from "../src/houses.mjs";
@@ -23,6 +25,13 @@ test("each house of a row turns its front to the street, and only the ends have 
   // Side 0 is the south side. Side 2 is the garden, 1 and 3 are the neighbors.
   assert.ok(marks.every((m) => m[2] === 0));
   assert.deepEqual(marks.map((m) => m[3] & 0b1010), [0b1000, 0, 0, 0, 0, 0, 0, 0b0010]);
+});
+
+test("a corner in the middle of a straight wall doesn't end a row house's front", () => {
+  const long = (y) => ({ buildings: [["w1", 24, 0, 0, 12, y, 43, 0, 43, 24, 0, 24]], parts: [], roads: [[8, -100, -20, 200, -20]] }), sides = (style, y = 0) => marksOf(dress(style, long(y)), style).map((m) => m[2]).sort();
+  assert.deepEqual(sides("brownstone"), [0, 1]);
+  assert.equal(sides("brownstone", -6).length, 1, "a real corner does");
+  assert.equal(sides("machiya").length, 1, "other houses keep one door");
 });
 
 test("the same houses always get the same colors, and all of them come from the style", () => {
@@ -125,6 +134,14 @@ test("upright pieces count as wall, so lamps light them and snow stays off", () 
   }
 });
 
+test("a rule can ask for the year and the front that the city recorded, and a house without a record never fits", () => {
+  const known = { years: new Map([["w100", { year: 1839 }], ["w101", { year: 1840 }], ["w102", { year: 1910 }], ["w103", { year: 1911 }]]), fronts: new Map([["w104", "brick"], ["w105", "other"]]) };
+  assert.deepEqual([...dress("brownstone", row(), known, { years: [1840, 1910] }).taken], [1, 2]);
+  assert.deepEqual([...dress("brownstone", row(), known, { front: "brick" }).taken], [4]);
+  assert.match(checkHouses({ rules: [{ style: "brownstone", years: [1840, 1910], ...SOURCE }] }, CENTER).join(), /years\.json/);
+  assert.match(checkHouses({ rules: [{ style: "brownstone", years: [1910, 1840], ...SOURCE }] }, CENTER, undefined, true).join(), /years/);
+});
+
 test("the check names what is wrong in a houses.json", () => {
   const good = { rules: [{ style: "brownstone", ...SOURCE }] };
   assert.deepEqual(checkHouses(good, CENTER), []);
@@ -135,7 +152,7 @@ test("every place's houses.json follows the rules", () => {
   const places = new URL("../../../places/", import.meta.url);
   for (const country of readdirSync(places)) for (const place of readdirSync(new URL(`${country}/`, places))) {
     const file = new URL(`${country}/${place}/houses.json`, places);
-    if (existsSync(file)) assert.deepEqual(checkHouses(JSON.parse(readFileSync(file, "utf8")), JSON.parse(readFileSync(new URL("place.json", file), "utf8")).center, existsSync(new URL("road-facts.json", file)) ? JSON.parse(readFileSync(new URL("road-facts.json", file), "utf8")) : undefined), [], place);
+    if (existsSync(file)) assert.deepEqual(checkHouses(JSON.parse(readFileSync(file, "utf8")), JSON.parse(readFileSync(new URL("place.json", file), "utf8")).center, existsSync(new URL("road-facts.json", file)) ? JSON.parse(readFileSync(new URL("road-facts.json", file), "utf8")) : undefined, recordsOf(fileURLToPath(new URL(".", file))) !== undefined), [], place);
   }
 });
 

@@ -1,0 +1,244 @@
+{
+  "id": "es/girona",
+  "name": "Girona",
+  "region": "Catalonia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "赫罗纳",
+      "region": "加泰罗尼亚"
+    },
+    "es": {
+      "name": "Gerona",
+      "region": "Cataluña"
+    },
+    "fr": {
+      "name": "Gérone",
+      "region": "Catalogne"
+    },
+    "ja": {
+      "name": "ジローナ",
+      "region": "カタルーニャ州"
+    },
+    "de": {
+      "name": "Girona",
+      "region": "Katalonien"
+    },
+    "pt": {
+      "name": "Girona",
+      "region": "Catalunha"
+    },
+    "it": {
+      "name": "Girona",
+      "region": "Catalogna"
+    },
+    "ko": {
+      "name": "지로나",
+      "region": "카탈루냐"
+    },
+    "hi": {
+      "name": "जिरोना",
+      "region": "कैटलोनिया"
+    },
+    "pl": {
+      "name": "Girona",
+      "region": "Katalonia"
+    },
+    "ru": {
+      "name": "Жирона",
+      "region": "Каталония"
+    },
+    "he": {
+      "name": "ז'ירונה",
+      "region": "קטלוניה"
+    },
+    "fi": {
+      "name": "Girona",
+      "region": "Katalonia"
+    },
+    "ar": {
+      "name": "جرندة",
+      "region": "كتالونيا"
+    },
+    "id": {
+      "name": "Girona",
+      "region": "Katalonia"
+    },
+    "tr": {
+      "name": "Girona",
+      "region": "Katalonya"
+    },
+    "vi": {
+      "name": "Girona",
+      "region": "Catalonia"
+    },
+    "ne": {
+      "name": "जिरोना",
+      "region": "क्याटलोनिया"
+    },
+    "th": {
+      "name": "ฌิโรนา",
+      "region": "แคว้นกาตาลุญญา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.983,
+    2.826
+  ],
+  "reach": 5200,
+  "population": 108352,
+  "populationSource": "https://www.openstreetmap.org/relation/343535",
+  "qualifies": "Girona has about 108,352 people.",
+  "osm": "relation/343535",
+  "wikidata": "Q7038",
+  "style": "girona",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 40000,
+  "counts": {
+    "mapped": 18540,
+    "drawn": 19390,
+    "recorded": 16980,
+    "floors": 123,
+    "guessed": 2287,
+    "sections": 429,
+    "bridges": 295,
+    "trees": 88626,
+    "mappedTrees": 28626,
+    "canopy": 1143315
+  },
+  "relief": 264,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      41.9868,
+      2.8246
+    ],
+    "facing": 60,
+    "distance": 480,
+    "rise": 0.32
+  },
+  "landmarks": [
+    {"id":"r1012115","name":"Girona Cathedral","wikidata":"Q2261322","names":{"zh":"赫羅納主教座堂","es":"Catedral de Gerona","fr":"Cathédrale de Gérone","ja":"ジローナ大聖堂","de":"Kathedrale von Girona","pt":"Catedral de Girona","it":"Cattedrale di Girona","hi":"गिरोना गिरजाघर","he":"קתדרלת גירונה","id":"Katedral Girona","vi":"Nhà thờ chính tòa Girona"}},
+    {"id":"r1009233","name":"Basilica of Sant Feliu","wikidata":"Q9007068","names":{"es":"Basílica de San Félix","fr":"Basilique Sant Feliu","de":"Basilika Sant Feliu","pt":"Basílica de Sant Feliu","it":"Basilica di Sant Feliu","hi":"सैंट फेलिक्स की बेसिलिका","ru":"Церковь Святого Филиппа","id":"Basilika Santo Felix, Girona"}},
+    {"id":"r1012911","name":"Arab Baths","wikidata":"Q8245078","names":{"es":"Baños árabes","fr":"Bains arabes","de":"Arabische Bäder","pt":"Banhos árabes","it":"Bagni arabi"}},
+    {"id":"w63912713","name":"Sant Pere de Galligants","wikidata":"Q932383","names":{"es":"Monasterio de Sant Pere de Galligants","de":"Sant Pere de Galligants","hi":"सैंट पेरे दे गैलिगैंट्स"}},
+    {"id":"w61946755","name":"Pont de les Peixateries Velles","wikidata":"Q19368177","names":{"es":"Pont de les Peixateries Velles","fr":"Passerelle de Gérone","de":"Pont de les Peixateries Velles","pt":"Pont de les Peixateries Velles"}}
+  ],
+  "private": [
+    "w63912510",
+    "w63915633",
+    "w63916029",
+    "w63927216",
+    "w63928220",
+    "w63929900",
+    "w63932993",
+    "w63934832",
+    "w63934996",
+    "w63935267",
+    "w63935673",
+    "w63937924",
+    "w103210461",
+    "w103210462",
+    "w103210473",
+    "w214687723",
+    "w250569274",
+    "w250616889",
+    "w250749001",
+    "w250749002",
+    "w250787271",
+    "w250787272",
+    "w250787299",
+    "w272135365",
+    "w272135392",
+    "w308693798",
+    "w333277460",
+    "w334364681",
+    "w342908486",
+    "w352145994",
+    "w354361115",
+    "w355366136",
+    "w355367129",
+    "w482466196",
+    "w482466202",
+    "w482466209",
+    "w538731760",
+    "w696141014",
+    "w696141017",
+    "w696141029",
+    "w696141031",
+    "w696732999",
+    "w696733002",
+    "w696733031",
+    "w696733046",
+    "w696833973",
+    "w696834016",
+    "w698182805",
+    "w698182827",
+    "w699589086",
+    "w699589096",
+    "w699589102",
+    "w723334263",
+    "w723334265",
+    "w723334266",
+    "w725886777",
+    "w725886784",
+    "w725886785",
+    "w725886788",
+    "w725886792",
+    "w725886795",
+    "w854333706",
+    "w894689670",
+    "w894999992",
+    "w901696017",
+    "w901696018",
+    "w904508224",
+    "w1095115482",
+    "w1095117471",
+    "w1110242855",
+    "w1110242864",
+    "w1110242867",
+    "w1110242868",
+    "w1120533913",
+    "w1390365516",
+    "w1465344932",
+    "w63923907",
+    "w324774054"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR through Mapterhorn, and MDT05, CC BY 4.0 scne.es",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, MDSn Edificación (PNOA-LiDAR, first coverage), CC BY 4.0 scne.es, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://wcs-mds.idee.es/mds?service=WCS&request=GetCapabilities",
+      "used": "Heights of buildings that the map has no height for, and rough outlines of buildings that it lacks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/girona.mjs",
+      "used": "Shape of Girona Cathedral"
+    }
+  ]
+}

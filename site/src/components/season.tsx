@@ -1,11 +1,12 @@
 "use client";
 import type { CityView } from "opencities/engine";
-import { dayOf, inSeason, middleOf, type Moment, momentsOf } from "opencities/season";
-import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
+import { dayOf, inSeason, middleOf, type Moment, momentsOf, NONE } from "opencities/season";
+import { type ReactNode, type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import type { Listed } from "@/lib/brand";
 import { type Key, localeOf } from "@/lib/language";
 import { useText } from "./text";
-import type { Hour, Sky } from "./weather";
+import type { Time } from "opencities/engine";
+import type { Hour, Sky } from "./scene";
 
 const NAMES: Record<Moment, Key> = { cherry: "blossoms", jacaranda: "jacarandas", christmas: "christmas" };
 const Bell = ({ at, color }: { at: string; color: string }) => <g transform={at}><path d="M-1.6-4.6C-2-1.5-3.6-.2-4.4 2.6L-2.2 2 0 3.6 2.2 2 4.4 2.6C3.6-.2 2-1.5 1.6-4.6Z" fill={color} /><path d="M-1.7 1.6Q0 2.9 1.7 1.6" stroke="#fff" strokeWidth=".8" fill="none" opacity=".7" /></g>;
@@ -28,17 +29,17 @@ const Art = ({ kind, size }: { kind: Moment; size: number }) => (
   </svg>
 );
 
-/** What the badge on the time button shows: something in the view that is special at some time of the year. */
+/** What the badge on the button for the view shows: something in the view that is special at some time of the year. */
 export type Special = { kind: Moment; name: Key; /** It is out now, so the badge gets a gold ring. */ on: boolean; /** The first one in this city, which bounces once. */ fresh: boolean };
 export const Badge = ({ kind, on, fresh }: Special) => (
-  <span aria-hidden className={`pointer-events-none absolute -top-1.5 -right-2 z-10 grid size-6 place-items-center rounded-full ${on ? "bg-[#2a2110] shadow-[0_0_0_2px_#f3c56b,0_1px_6px_rgb(0_0_0/.5)]" : "bg-[#fffdf8] shadow-[0_1px_4px_rgb(0_0_0/.45)]"} ${fresh ? "motion-safe:animate-[pop_.6s_ease-out]" : ""}`}><Art kind={kind} size={on ? 17 : 18} /></span>
+  <span aria-hidden className={`pointer-events-none absolute -top-1.5 -right-2 z-10 grid size-6 max-lg:-top-2.5 max-lg:-right-2.5 place-items-center rounded-full ${on ? "bg-[#2a2110] shadow-[0_0_0_2px_#f3c56b,0_1px_6px_rgb(0_0_0/.5)]" : "bg-[#fffdf8] shadow-[0_1px_4px_rgb(0_0_0/.45)]"} ${fresh ? "motion-safe:animate-[pop_.6s_ease-out]" : ""}`}><Art kind={kind} size={on ? 17 : 18} /></span>
 );
 
-/** The time of the year, which blossoms and Christmas lights follow. It stays the same from one city to the next, and every city keeps its own seasons. Until someone picks one it is today, by the visitor's own device. */
-export function useSeason(city: RefObject<CityView | null>, /** The city on the screen. */ place: Listed, /** The view has its map loaded, not only a neighbor's. */ own: boolean, heavens: { sky: Sky; time: Hour; dark: boolean; change: (to: Sky) => void; pass: (to: Hour) => void }) {
-  const [day, setDay] = useState<string | null>(null), now = useRef(day), [seen, setSeen] = useState<{ kinds: string; fresh: boolean }>({ kinds: "", fresh: false }), met = useRef(new Set<string>());
+/** The time of the year, which blossoms and Christmas lights follow. It stays the same from one city to the next, and every city keeps its own seasons. Until someone picks one, or turns on Live, nothing seasonal is out. Live is today, by the visitor's own device. */
+export function useSeason(city: RefObject<CityView | null>, /** The city on the screen. */ place: Listed, /** The view has its map loaded, not only a neighbor's. */ own: boolean, heavens: { dark: boolean; change: (to: Sky) => void; pass: (to: Hour) => void; /** Ends Live, and says what the sky is now. */ hold: () => { sky: Exclude<Sky, "live">; time: Time } }) {
+  const [day, setDay] = useState<string | null>(NONE), now = useRef(day), [seen, setSeen] = useState<{ kinds: string; fresh: boolean }>({ kinds: "", fresh: false }), met = useRef(new Set<string>());
   /** The sky before someone picked Christmas lights, which come with snow and night. */
-  const before = useRef<{ sky: Sky; time: Hour } | null>(null);
+  const before = useRef<{ sky: Sky; time: Time } | null>(null);
   const has = Boolean(place.blossoms || place.merry), { id } = place;
   useEffect(() => {
     setSeen({ kinds: "", fresh: false });
@@ -55,43 +56,50 @@ export function useSeason(city: RefObject<CityView | null>, /** The city on the 
     return () => clearInterval(timer);
   }, [id, has, own, city]);
   const set = (to: string | null) => { now.current = to; setDay(to); city.current?.day(to); };
+  /** Follows the calendar. */
+  const follow = () => { before.current = null; set(null); };
+  /** Stops following it, and keeps what is out today. */
+  const hold = () => { if (now.current === null) set(momentsOf(place).some((m) => inSeason(m)) ? dayOf() : NONE); };
   const pick = (kind: Moment | null) => {
+    const { sky, time } = heavens.hold();
     if (kind === "christmas") {
-      before.current ??= { sky: heavens.sky, time: heavens.time };
+      before.current ??= { sky, time };
       heavens.change("snow"); heavens.pass("night");
     } else if (before.current) {
       // Only what the visitor left as it was goes back.
-      if (heavens.sky === "snow") heavens.change(before.current.sky);
-      if (heavens.time === "night") heavens.pass(before.current.time);
+      if (sky === "snow") heavens.change(before.current.sky);
+      if (time === "night") heavens.pass(before.current.time);
       before.current = null;
     }
     const season = kind && momentsOf(place).find((m) => m.kind === kind);
-    set(season ? (inSeason(season) ? dayOf() : middleOf(season)) : null);
+    set(season ? (inSeason(season) ? dayOf() : middleOf(season)) : NONE);
     // Someone who picks what is out of view is taken to it.
     if (kind) city.current?.seek(kind);
   };
-  const first = seen.kinds ? momentsOf(place, day ?? undefined).find((m) => seen.kinds.split(",").includes(m.kind)) : undefined;
+  const first = seen.kinds ? momentsOf(place, day || undefined).find((m) => seen.kinds.split(",").includes(m.kind)) : undefined;
   const special: Special | null = first ? { kind: first.kind, name: NAMES[first.kind], on: inSeason(first, day ?? undefined) && (first.kind !== "christmas" || heavens.dark), fresh: seen.fresh } : null;
-  return { day, special, pick, /** Gives a new map the same time of the year. */ dress: useCallback((c: CityView) => c.day(now.current), []) };
+  return { day, special, pick, follow, hold, /** The same now, for a map that is about to open. */ now, /** Gives a new map the same time of the year. */ dress: useCallback((c: CityView) => c.day(now.current), []) };
 }
 
 const CALENDAR = "M4 6.5h16v14H4ZM4 10.5h16M8.5 3.5v4M15.5 3.5v4";
-/** The times of the year that a place has something for, below the times of day. */
-export function Moments({ place, day, onPick }: { place: Listed; day: string | null; onPick: (kind: Moment | null) => void }) {
-  const { t, language } = useText(), all = momentsOf(place), chosen = day ? all.find((m) => inSeason(m, day)) : null;
+/** The times of the year that a place has something for. A place without any shows nothing. */
+export function Moments({ place, day, onPick, title }: { place: Listed; day: string | null; onPick: (kind: Moment | null) => void; title: ReactNode }) {
+  const { t, language } = useText(), all = momentsOf(place), chosen = all.find((m) => inSeason(m, day ?? undefined));
   if (!all.length) return null;
-  const said = new Intl.DateTimeFormat(localeOf(language), { month: "long", day: "numeric", timeZone: "UTC" }), date = (d: string) => said.format(new Date(`2024-${d}T12:00Z`));
-  const row = "flex items-center gap-2.5 ps-3 pe-4 text-start", gold = "bg-[#f3c56b]! text-black";
+  const said = new Intl.DateTimeFormat(localeOf(language), { month: "short", day: "numeric", timeZone: "UTC" }), date = (d: string) => said.format(new Date(`2024-${d}T12:00Z`));
+  const tile = (on: boolean) => `flex min-h-13 min-w-0 touch-manipulation items-center gap-2.5 rounded-lg px-3 py-1.5 text-start text-[14px] leading-tight font-medium ${on ? "bg-[#f3c56b]! text-black" : "bg-surface"}`;
   return (
-    <div role="group" aria-label={t("season")} className="grid border-t border-line landscape:short:col-span-2 landscape:short:grid-cols-2">
-      <button onClick={() => onPick(null)} aria-pressed={!day} className={`${row} h-10 max-lg:h-11 short:h-10! ${day ? "" : gold}`}>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={CALENDAR} /></svg>{t("season.today")}
-      </button>
-      {all.map((m) => (
-        <button key={m.kind} onClick={() => onPick(m.kind)} aria-pressed={m === chosen} className={`${row} h-13 ${m === chosen ? gold : ""}`}>
-          <Art kind={m.kind} size={20} /><span className="leading-tight">{t(NAMES[m.kind])}<small className={`block text-[12.5px] ${m === chosen ? "text-black/75" : "text-muted"}`}>{date(m.from)} – {date(m.to)}</small></span>
+    <section>{title}
+      <div className="grid grid-cols-2 gap-2 max-sm:gap-1.5">
+        <button onClick={() => onPick(null)} aria-pressed={!chosen} className={tile(!chosen)}>
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="shrink-0"><path d={CALENDAR} /></svg><span className="min-w-0 hyphens-auto wrap-anywhere">{t("season.none")}</span>
         </button>
-      ))}
-    </div>
+        {all.map((m) => (
+          <button key={m.kind} onClick={() => onPick(m.kind)} aria-pressed={m === chosen} className={tile(m === chosen)}>
+            <Art kind={m.kind} size={22} /><span className="min-w-0 hyphens-auto wrap-anywhere">{t(NAMES[m.kind])}<small className={`block text-[12px] font-normal ${m === chosen ? "text-black/75" : "text-muted"}`}>{date(m.from)} – {date(m.to)}</small></span>
+          </button>
+        ))}
+      </div>
+    </section>
   );
 }

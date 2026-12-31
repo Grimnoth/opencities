@@ -1,0 +1,13 @@
+{
+  "id": "w34123466",
+  "name": "Bountiful Utah Temple",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 53.6,
+      "source": "https://churchofjesuschristtemples.org/bountiful-utah-temple/",
+      "checked": "2026-12-30"
+    }
+  },
+  "notes": "The published height counts the figure on top of the spire. The model's plain spire tapers to the same height."
+}
