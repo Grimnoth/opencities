@@ -5,7 +5,7 @@
 //   npm run review -- 31 --read 1a2b3c4d5e6f:0a1b2c3d4e5f   after reading its code joined with that main, because running it is running someone else's program
 //   npm run review -- 31 --train             for a merge train: everything to read, and none of its code runs here. GitHub and the train run it. Then: npm run finish -- 31 --train --at COMMIT
 // It never pushes, merges or comments.
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { readPull, reviewBuildings } from "./buildings-lane.mjs";
 import { changesOf, privateIn, sharedOf, slowsOthers } from "./findings.mjs";
@@ -80,8 +80,9 @@ if (unread) {
 console.log(code.length ? "Code lane: you have read its code." : "Data lane: it changes no code.");
 if (train) console.log("For a train: none of it runs here. GitHub's checks and the train run it.");
 // Also a map that belongs to a city, in examples/<name>/map.
-const listed = changed.filter((f) => /^(places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/(facts|street|about)\.json$/.test(f) && existsSync(join(tree, f)));
-const found = listed.flatMap((f) => privateIn(JSON.parse(readFileSync(join(tree, f), "utf8"))).map(([where, what]) => `${f.replace(/^places\//, "")}, ${where}: ${what}`));
+// Read from git and not from the folder, so a file that isn't there can't pass unseen.
+const listed = (await must("git", ["diff", "--no-renames", "--name-only", "--diff-filter=d", "-z", main, "HEAD"], at)).split("\0").filter((f) => /^(places\/[^/]+\/[^/]+|examples\/[^/]+\/map)\/(facts|street|about)\.json$/.test(f)), found = [];
+for (const f of listed) for (const [where, what] of privateIn(JSON.parse(await must("git", ["show", `HEAD:${f}`], at)))) found.push(`${f.replace(/^places\//, "")}, ${where}: ${what}`);
 for (const f of found) console.log(`! Maybe a private detail: ${f}`);
 if (!train) { console.log("Installing..."); await must("npm", ["ci", "--no-audit", "--no-fund"], { ...at, bare: true }); }
 const results = train ? [] : await checks(tree, places, { BASE: main, AUTHOR: pr.author.login }), rows = [], shots = {}, speeds = {}, tours = {}, lacks = (p) => missing(shots[p], placeAt(tree, p).landmarks ?? []);
