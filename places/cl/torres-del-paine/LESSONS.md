@@ -4,9 +4,10 @@ To rebuild, run
 
     npm run new -- "Torres del Paine National Park" "--at=-51.02,-73.065" --reach 11000 --name "Torres del Paine"
     npm run woods -- places/cl/torres-del-paine
-    sed -i '' 's/"elevation":3050/"elevation":2884/' places/cl/torres-del-paine/sights.json
+    sed -i '' -e 's/-50.9951126,-73.0866514/-51.0001,-73.095/' -e 's/"elevation":3050/"elevation":2884/' places/cl/torres-del-paine/sights.json
+    sed -i '' 's/"Cerro Paine Grande",-3032,5541,3050/"Cerro Paine Grande",-4200,4430,2884/' places/cl/torres-del-paine/scene.json
 
-- **Correct Cerro Paine Grande's height after every build, and after `npm run languages`.** OpenStreetMap says 3,050 m. A team [measured 2,884 m](https://publications.americanalpineclub.org/articles/12201217102) in 2011. The build writes the old number back into `sights.json`.
+- **Correct Cerro Paine Grande after every build, and after `npm run languages` or `npm run ready`.** OpenStreetMap says 3,050 m, but a team [measured 2,884 m](https://publications.americanalpineclub.org/articles/12201217102) in 2011. Its point also lies about 800 m from the highest peak, which is where [Wikipedia's page on the range](https://en.wikipedia.org/wiki/Cordillera_Paine) has it. Those commands write the old number and point back into `sights.json`, and a build also into `scene.json`.
 - **The usual heights are wrong here.** Terrain Tiles cut the highest of the Cuernos off 575 m too low and have a hole below the sea on Monte Almirante Nieto. NASADEM was worse. Copernicus GLO-30 is the best of the three, and `builder/cities/cl-torres-del-paine.mjs` uses it.
 - **Radar can't see thin towers.** GLO-30 has none of the three Torres at their height, and a flat patch beside Cerro Paine Grande. The same file fills the patch from the usual heights and raises seven summits to their published heights. Their shapes between foot and top are estimates.
 - **A round summit looks like a traffic cone.** The first try did. An uneven foot, and lifting the ridge that is already there instead of putting a cone on it, looks like a mountain.
