@@ -8,7 +8,7 @@ import { UNSURE, resultOf } from "../scripts/claude-review.mjs";
 import { NOT_ITS_OWN, onlyPlaces } from "../scripts/clearing.mjs";
 import { clear, look, wordsOf } from "../scripts/decided.mjs";
 import { MARKER } from "../src/lib/decisions.ts";
-import { backWhy, clearWords, joinMain, openHeads, mayClear, onlyMissing, mergers, mergersOf, ownReview, ownRuns, placesAt, pullUrl, readOne, twinsFor, twinsNow, twinsOf, minutesLeft, readPull, reasonFor, broken, landed, smallOnes, still, stopped, toThank } from "../scripts/auto-merge.mjs";
+import { OWNER, backWhy, clearWords, joinMain, openHeads, mayClear, onlyMissing, mergers, mergersOf, ownReview, ownRuns, placesAt, pullUrl, readOne, twinsFor, twinsNow, twinsOf, minutesLeft, readPull, reasonFor, broken, landed, smallOnes, still, stopped, toThank } from "../scripts/auto-merge.mjs";
 
 const file = (path, more) => ({ path, change: "ADDED", mode: "100644", text: "{}", ...more });
 const good = { draft: false, conflicts: false, labels: [], touched: undefined, review: "SUCCESS", checks: ["places", "tests", "build"].map((name) => ({ name, app: "github-actions", from: "pull_request /william-wei-zhu/opencities/actions/workflows/check.yml", result: "SUCCESS" })), files: [file("places/pl/krakow/buildings/w1.json"), file("places/pl/krakow/SOURCES.md", { change: "MODIFIED", text: "Sources" })] };
@@ -95,6 +95,19 @@ test("a maintainer clears one commit for a train, also when it is code", async (
   assert.equal(await says(cleared()), null);
   for (const mark of [null, undefined]) assert.match(await says(mark), /it changes site/);
   assert.match(await says(cleared(), { oid: "older" }), /just changed/);
+});
+test("William's own pull request, cleared by himself, doesn't wait for Claude, and nobody else's does without", async () => {
+  const will = { login: "William-Wei-Zhu", __typename: "User" }, table = async () => new Map([...people, [OWNER, "all"]]), mine = { table, author: { login: OWNER } };
+  for (const answer of [claude("PENDING", "Claude is reading it"), claude("PENDING", UNSURE, day(21)), claude("FAILURE", "Claude found something to change"), { context: "other", state: "SUCCESS" }]) {
+    assert.equal(await says(cleared({ creator: will }), { ...mine, says: answer }), null, answer.description);
+    assert.match(await says(cleared({ creator: will }), { table, says: answer }), /Claude/, "somebody else's, cleared by William");
+    assert.match(await says(cleared(), { ...mine, says: answer }), /Claude/, "William's, cleared by somebody else");
+    assert.match(await says(cleared(), { table, author: { login: "bo" }, says: answer }), /Claude/, "another maintainer's own");
+  }
+  const reading = { says: claude("PENDING", "Claude is reading it") };
+  assert.match(await says(null, { ...mine, ...reading }), /it changes site/, "not cleared");
+  assert.match(await says(cleared({ creator: will }), { ...mine, ...reading, checks: checkRuns.slice(1) }), /the check/, "GitHub's checks stay");
+  assert.match(await says(cleared({ creator: will }), { ...mine, ...reading, labels: list({ name: "hold" }) }), /hold/);
 });
 test("a mark names the main that was read, and stops counting once main changed one of its files", async () => {
   for (const read of ["", "0123456789a", "0123456789AB", "0123456789ab "]) assert.match(await says(cleared({ description: `#7 cleared by bo for the next merge train${read && `, on main ${read}`}` })), /it changes site/, read);
