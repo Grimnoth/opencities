@@ -21,6 +21,7 @@
     "bridges": "node packages/opencities/bin/opencities.mjs bridges",
     "beaches": "node packages/opencities/bin/opencities.mjs beaches",
     "sites": "node packages/opencities/bin/opencities.mjs sites",
+    "years": "node packages/opencities/bin/opencities.mjs years",
     "about": "node packages/opencities/bin/opencities.mjs about",
     "areas": "node packages/opencities/bin/opencities.mjs areas",
     "sights": "node packages/opencities/bin/opencities.mjs sights",

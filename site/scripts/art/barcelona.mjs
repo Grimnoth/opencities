@@ -71,12 +71,49 @@ const draw = {
     for (const k of [-1, 1]) for (let i = 0; i < 3; i++) slab(RUBBLE, -1.2, -0.4, k > 0 ? 3 + i * 0.7 : -3.7 - i * 0.7, k > 0 ? 3.7 + i * 0.7 : -3 - i * 0.7, 0, 3.2);
   },
 
-  // A plain open bowl on purpose. The stadium is a recent design, so its tiers, decks, seats and lines are left out. Only the outline, the height and the grass are drawn.
+  // The rebuilt stadium as a simple shape, as it stood in December 2026: three seating tiers
+  // and a double hospitality ring inside, three open terrace rings outside, and no roof yet,
+  // because the cable roof was not installed then. Spain's exception names pictures, not 3D
+  // models, so this stays massing and generic stadium parts: no crest, lettering, seat pattern
+  // or copied facade detail. Outline and pitch from the map; heights are estimates.
   camp() {
-    const N = 48, WALL = "concrete #dcdad4", STAND = "concrete #b9b6af", GRASS = "paint #4d7a3c", hit = (line, a) => { const d = [cos(a), sin(a)]; let far = 0; line.forEach((p, i) => { const q = line[(i + 1) % line.length], v = [q[0] - p[0], q[1] - p[1]], k = d[0] * v[1] - d[1] * v[0]; if (abs(k) < 1e-9) return; const t = (p[0] * v[1] - p[1] * v[0]) / k, u = (p[0] * d[1] - p[1] * d[0]) / k; if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6) far = max(far, t); }); return far; };
+    const N = 96, CONCRETE = "concrete #d8d3c8", PALE = "paint #e8e2d4", STEEL = "metal #46525c", DARK = "paint #26313a", GLASS = "glass #4d6472", SEAT = "paint #315a8c", SEAT2 = "paint #7a3049", SEAT3 = "paint #3d6a9e", GRASS = "lawn #4d7a3c", GRASS2 = "lawn #5d8a46", WHITE = "paint #f2f0e8";
+    const hit = (line, a) => { const d = [cos(a), sin(a)]; let far = 0; line.forEach((p, i) => { const q = line[(i + 1) % line.length], v = [q[0] - p[0], q[1] - p[1]], k = d[0] * v[1] - d[1] * v[0]; if (abs(k) < 1e-9) return; const t = (p[0] * v[1] - p[1] * v[0]) / k, u = (p[0] * d[1] - p[1] * d[0]) / k; if (t > 0 && u >= -1e-6 && u <= 1 + 1e-6) far = max(far, t); }); return far; };
     const smooth = (l) => { for (let k = 0; k < 3; k++) l = l.map((v, i) => (l[(i + N - 1) % N] + 2 * v + l[(i + 1) % N]) / 4); return l; }, turn = Array.from({ length: N }, (_, i) => (i / N) * 2 * PI), I = smooth(turn.map((a) => hit(outlines.inner, a))), O = smooth(turn.map((a) => hit(outlines.outer, a)));
-    const q = (i, t, y) => { const k = i % N, r = mix(I[k], O[k], t); return at(r * cos(turn[k]), r * sin(turn[k]), y); }, strip = (m, t0, y0, t1, y1) => { for (let i = 0; i < N; i++) s.quad(m, q(i, t0, y0), q(i, t1, y1), q(i + 1, t1, y1), q(i + 1, t0, y0)); };
-    strip(STAND, 0, 3, 0.95, 48); strip(WALL, 0.95, 48, 1, 48); strip(WALL, 1, 48, 1, 0); for (let i = 0; i < N; i++) s.tri(GRASS, at(0, 0, 3), q(i, 0, 3), q(i + 1, 0, 3));
+    const q = (i, t, y, extra = 0) => { const k = ((i % N) + N) % N, r = mix(I[k], O[k], t) + extra; return at(r * cos(turn[k]), r * sin(turn[k]), y); };
+    const strip = (m, t0, y0, t1, y1, e0 = 0, e1 = e0, pick = null) => { for (let i = 0; i < N; i++) s.quad(pick ? pick(i) : m, q(i, t0, y0, e0), q(i, t1, y1, e1), q(i + 1, t1, y1, e1), q(i + 1, t0, y0, e0)); };
+    const tier = (t0, y0, t1, y1, phase) => { for (let r = 0; r < 4; r++) strip(r % 2 ? SEAT3 : SEAT, mix(t0, t1, r / 4), mix(y0, y1, r / 4), mix(t0, t1, (r + 1) / 4), mix(y0, y1, (r + 1) / 4), 0, 0, (i) => Math.floor(i / 4) % 16 === phase ? SEAT2 : r % 2 ? SEAT3 : SEAT); };
+    // Pitch and apron. The mapped pitch is the 105 by 68 m playing area, turned NNW-SSE.
+    for (let i = 0; i < N; i++) s.tri(i % 2 ? GRASS : GRASS2, at(0, 0, 2.4), q(i, 0, 2.4), q(i + 1, 0, 2.4));
+    lid(GRASS, outlines.pitch, [], 2.55);
+    { const p = outlines.pitch, mid = [(p[0][0] + p[2][0]) / 2, (p[0][1] + p[2][1]) / 2], line = (a, b) => s.bar(WHITE, at(a[0], a[1], 2.72), at(b[0], b[1], 2.72), 0.28, 0.08);
+      for (let i = 0; i < 4; i++) line(p[i], p[(i + 1) % 4]);
+      line([(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], [(p[2][0] + p[3][0]) / 2, (p[2][1] + p[3][1]) / 2]);
+      for (let i = 0; i < 24; i++) { const a = (i / 24) * 2 * PI, b = ((i + 1) / 24) * 2 * PI, u = [p[3][0] - p[2][0], p[3][1] - p[2][1]], v = [p[1][0] - p[2][0], p[1][1] - p[2][1]], at2 = (t) => [mid[0] + (u[0] * cos(t)) / 105 * 9.15 + (v[0] * sin(t)) / 68 * 9.15, mid[1] + (u[1] * cos(t)) / 105 * 9.15 + (v[1] * sin(t)) / 68 * 9.15]; line(at2(a), at2(b)); } }
+    // Three tiers, with walkways and the double hospitality ring between the second and third.
+    strip(CONCRETE, 0, 2.4, 0.07, 4.2);
+    tier(0.07, 4.2, 0.34, 15, 15);
+    strip(CONCRETE, 0.34, 15, 0.39, 15.7);
+    tier(0.39, 15.7, 0.62, 26.5, 7);
+    strip(DARK, 0.62, 26.5, 0.645, 29.2); strip(PALE, 0.645, 29.2, 0.65, 29.7); strip(GLASS, 0.65, 29.7, 0.675, 32.2);
+    tier(0.675, 32.2, 0.9, 43.5, 11);
+    strip(CONCRETE, 0.9, 43.5, 0.97, 44.4);
+    // Outside: a glazed ground floor and three open terrace rings with sloping eaves. The dark
+    // bands between them are the recessed structure seen in construction photos.
+    strip(GLASS, 0.97, 0, 0.97, 7, -1.5);
+    for (const [y, e] of [[7, 1.2], [18.5, 1.8], [30, 2.4]]) {
+      strip(PALE, 0.97, y, 1, y + 1.1, -1.5, e);
+      strip(CONCRETE, 1, y + 1.1, 1, y + 0.2, e);
+      strip(GLASS, 0.985, y + 1.1, 0.985, y + 11.5, -2.2); strip(PALE, 1, y + 1.1, 1, y + 2, e);
+    }
+    strip(PALE, 0.985, 41.5, 1, 44.4, -2.2, 2.8);
+    strip(CONCRETE, 1, 44.4, 1, 43.2, 2.8);
+    // Twelve pale circulation cores and a plain diagonal rhythm between the terrace rings.
+    for (let i = 0; i < N; i += 8) s.bar(PALE, q(i, 1, 0, 0.4), q(i, 1, 44.4, 1.6), 5, 2.6);
+    for (const y of [8.1, 19.6, 31.1]) for (let i = 0; i < N; i += 4) s.bar(STEEL, q(i, 0.99, y, -0.8), q(i + 4, 0.99, y + 10.2, -0.8), 0.75);
+    for (let i = 4; i < N; i += 8) s.quad(DARK, q(i - 1, 0.98, 0.2, -0.7), q(i + 1, 0.98, 0.2, -0.7), q(i + 1, 0.98, 6.4, -0.7), q(i - 1, 0.98, 6.4, -0.7));
+    // No roof: in December 2026 the cable roof was not yet installed, so the stands stay open
+    // to the sky as they were then. Add the roof here once it is in place.
   },
 
   // Gothic stone around a low roof. The front and the openwork spire over the door are the youngest parts.

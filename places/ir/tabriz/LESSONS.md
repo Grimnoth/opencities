@@ -1,0 +1,6 @@
+# What we learned building Tabriz
+
+- **Landmark building footprints vs. grounds ways:** On OpenStreetMap, Tabriz Municipality Palace (Sa'at Tower) stores its museum name and Wikipedia link on the surrounding grounds way (`w314843509`) and a townhall node (`n6021358764`), while the eagle-shaped building footprint itself is the unnamed way `w493140193`. Check `scene.buildings` and `scene.parts` around the Wikidata coordinates when an expected landmark is missing from `facts.json`.
+- **Landmark heights on OpenStreetMap need checking:** `w384145857` (Arg of Tabriz) carried `height=40` on OpenStreetMap, well above the ~28 m surviving wall height recorded on German Wikipedia and Wikidata `Q1968966`. Conversely, `w495122358` (Blue Mosque) carried `height=5`, flattening its restored main dome to a low slab.
+- **Restored exterior color matters:** The Blue Mosque's reconstructed outer domes are bare reddish-brown brick; its cobalt and turquoise glazed tilework is concentrated around the northern entrance portal rather than over the domes.
+- **Sparse building coverage:** `npm run new` read 2,082 mapped buildings inside the 3.5 km radius around central Tabriz (56 with recorded heights, 189 from floors, 1,837 estimated). Adding an Overture or local building-footprint layer in a future city recipe would fill out residential blocks further.
