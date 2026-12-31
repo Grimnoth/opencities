@@ -376,7 +376,7 @@ function pitsOf(hills: Hills, pits: Pit[], material: THREE.ShaderMaterial) {
   cutPits(material, pits);
   // Nothing is cut out of the floors and walls themselves. They say so with empty boxes, so the graphics chip draws them with the ground's own program and needn't prepare a second one.
   const none = { value: material.uniforms.uPitBox.value.map(() => new THREE.Vector4(1, 1, -1, -1)) };
-  const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: { ...material.uniforms, uPitBox: none }, side: THREE.DoubleSide });
+  const under = new THREE.ShaderMaterial({ defines: { ...material.defines }, vertexShader: material.vertexShader, fragmentShader: material.fragmentShader, uniforms: { ...material.uniforms, uPitBox: none }, side: material.side });
   const { position, normal } = pitWalls(pits, plainGround(hills), (ring) => THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), []));
   const mesh = new THREE.Mesh(new THREE.BufferGeometry().setAttribute("position", new THREE.Float32BufferAttribute(position, 3)).setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3)), under);
   return mesh;

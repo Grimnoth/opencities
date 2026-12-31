@@ -58,6 +58,15 @@ test("the walls fill every gap between the floor and the street", () => {
   assert.equal(Math.min(...west.map((p) => p[1])), 36);
   assert.ok(Math.abs(Math.max(...west.map((p) => p[1])) - 40) < 0.01);
 });
+test("every floor and wall faces the open side, whichever way its corners run", () => {
+  for (const list of [pits, pits.map((p) => ({ ...p, floor: p.floor.map((ring) => ring.toReversed()) }))]) {
+    const { position, normal } = pitWalls(list, street, (ring) => ring.slice(2).map((_, i) => [0, i + 1, i + 2])), at = (i) => position.slice(i, i + 3);
+    for (let i = 0; i < position.length; i += 9) {
+      const [a, b, c] = [at(i), at(i + 3), at(i + 6)], u = b.map((v, k) => v - a[k]), v = c.map((w, k) => w - a[k]), turn = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      assert.ok(turn.reduce((sum, w, k) => sum + w * normal[i + k], 0) >= 0, `the triangle at ${a}`);
+    }
+  }
+});
 test("a pit needs a name, corners on the map and a floor with heights", () => {
   const at = { center: [52, 21], reach: 6000 }, good = { name: "Square", edge: [[52, 21], [52, 21.001], [52.001, 21]], floor: [[[52, 21, 90], [52, 21.001, 90], [52.001, 21, 90]]] };
   assert.deepEqual(checkPits([good], at), []);
