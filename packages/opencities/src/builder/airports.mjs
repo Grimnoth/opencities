@@ -1,5 +1,5 @@
 // Both ends locate a runway. Its painted numbers are magnetic, not its bearing on the map.
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { metersIn } from "./gardens.mjs";
 import { METERS, project, simplify } from "./geo.mjs";
@@ -147,14 +147,18 @@ export function airportQuery(places) {
 /** Read the saved city. A build or batch can supply ways it already fetched. */
 export async function airports(folder, say, { extract, ways, catalog } = {}) {
   const place = JSON.parse(readFileSync(join(folder, "place.json"))), file = join(folder, "airports.json");
-  if (place.kind !== "city" || place.id === "br/sao-paulo" || existsSync(join(folder, "models", "billy-bishop-airport.json"))) return;
+  const clear = (why) => {
+    const old = existsSync(file);
+    if (old) rmSync(file);
+    say(`${place.id}: ${why}${old ? "; removed airports.json" : ""}.`);
+  };
+  if (place.kind !== "city") return clear("no airport layer for this kind of place");
+  if (place.id === "br/sao-paulo" || existsSync(join(folder, "models", "billy-bishop-airport.json"))) return clear("keeping the custom airport drawing");
+  if (ways == null && extract && !statSync(extract).size) throw new Error("The airport map extract is empty.");
   const found = ways ?? (extract ? (await import("./extract.mjs")).readExtract(extract, [[AEROWAYS]], airportBox(place))[0] :
     await overpass(airportQuery([place]), { maxAge: RECENT }));
   const data = airportsFrom(place, catalog ?? await airportCatalog(), found);
-  if (!data) {
-    if (existsSync(file)) rmSync(file);
-    return say(`Airports: no supported runways in ${place.name}.`);
-  }
+  if (!data) return clear("no supported runways");
   const sources = [];
   if (data.taxiways.length || data.aprons.length || data.runways.some((r) => r.ways)) sources.push(OSM);
   if (data.runways.some((r) => r.record)) sources.push(RUNWAYS);

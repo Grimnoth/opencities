@@ -56,13 +56,17 @@ test("refreshing a city records both sources, counts the prepared paint and remo
   t.after(() => rmSync(folder, { recursive: true, force: true }));
   writeFileSync(join(folder, "place.json"), JSON.stringify({ ...place, kind: "city" }));
   writeFileSync(join(folder, "scene.json"), "{}");
-  const empty = downloadOfPlace(folder), say = () => {};
+  const empty = downloadOfPlace(folder), messages = [], say = (line) => messages.push(line);
   const options = { catalog: [airport], ways: [way(7, strip.ends, { aeroway: "taxiway" })] };
   await airports(folder, say, options);
   const saved = readFileSync(file), data = JSON.parse(saved);
   await airports(folder, say, options);
   assert.deepEqual(readFileSync(file), saved);
   await assert.rejects(airports(folder, say, { extract: join(folder, "missing.osm.pbf") }), { code: "ENOENT" });
+  const extract = join(folder, "empty.osm.pbf");
+  writeFileSync(extract, "");
+  await assert.rejects(airports(folder, say, { extract, catalog: [] }), /empty/i);
+  rmSync(extract);
   assert.deepEqual(readFileSync(file), saved);
   assert.equal(data.taxiways[0].id, "w7");
   assert.ok(downloadOfPlace(folder) > empty);
@@ -72,6 +76,14 @@ test("refreshing a city records both sources, counts the prepared paint and remo
   }
   await airports(folder, say, { catalog: [], ways: [] });
   assert.ok(!existsSync(file));
+  assert.match(messages.at(-1), /no supported runways.*removed airports\.json/i);
+  await airports(folder, say, { catalog: [], ways: [] });
+  assert.doesNotMatch(messages.at(-1), /removed/i);
+  writeFileSync(file, saved);
+  writeFileSync(join(folder, "place.json"), JSON.stringify({ ...place, kind: "park" }));
+  await airports(folder, say);
+  assert.ok(!existsSync(file));
+  assert.match(messages.at(-1), /removed airports\.json/i);
 });
 
 test("the painted strip follows its true endpoints, not the magnetic numbers, and clears only estimated trees", () => {
