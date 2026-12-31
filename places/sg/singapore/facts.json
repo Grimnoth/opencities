@@ -4895,7 +4895,7 @@
 "w504562059":{"height":10,"year":"1835","use":"temple"},
 "w504809533":{"name":"GB Building","year":"1985","use":"office","height":73},
 "w505631151":{"name":"Seah Im Air Raid Shelter"},
-"w508994096":{"name":"Masjid Jamae (Chulia)","height":10,"year":"1835","use":"place_of_worship","wikidata":"Q2993428"},
+"w508994096":{"name":"Masjid Jamae (Chulia)","year":"1835","use":"place_of_worship","wikidata":"Q2993428"},
 "w509003525":{"height":19,"year":"2013","use":"commercial"},
 "w509205040":{"name":"Tiong Bahru View","height":7.4,"use":"retail"},
 "w509227162":{"name":"The Regency at Tiong Bahru","height":119.6,"use":"apartments"},

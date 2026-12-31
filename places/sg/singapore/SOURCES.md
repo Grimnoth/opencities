@@ -95,3 +95,9 @@ The sizes and colors of these landmarks were taken from openly licensed photos o
 - [2016 Singapur, Chinatown, Ulica Telok Ayer, Nagore Durgha (05)](https://commons.wikimedia.org/wiki/File:2016_Singapur,_Chinatown,_Ulica_Telok_Ayer,_Nagore_Durgha_%2805%29.jpg) by Marcin Konsek, CC BY-SA 4.0
 - [NagoreDurgha-Singapore-20061223](https://commons.wikimedia.org/wiki/File:NagoreDurgha-Singapore-20061223.jpg) by Balaji Dutt M V from Singapore, CC BY 2.0
 - [Nagore Durgha](https://commons.wikimedia.org/wiki/File:Nagore_Durgha.JPG) by Terence Ong, CC BY 2.5 (also GFDL and CC BY-SA 3.0)
+
+## Masjid Jamae (Chulia)
+
+- [2016 Singapur, Chinatown, Meczet Jamae (04)](https://commons.wikimedia.org/wiki/File:2016_Singapur,_Chinatown,_Meczet_Jamae_%2804%29.jpg) by Marcin Konsek, CC BY-SA 4.0
+- [Masjid Jamae](https://commons.wikimedia.org/wiki/File:Masjid_Jamae.JPG) by Terence Ong, GFDL or CC BY-SA 3.0
+- [South Bridge Road](https://commons.wikimedia.org/wiki/File:South_Bridge_Road.JPG) by Terence Ong, GFDL or CC BY-SA 3.0
