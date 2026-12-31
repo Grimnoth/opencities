@@ -394,6 +394,43 @@ test("a train is read from the pull request joined with main, never from what a 
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("a worktree for a train leaves out the places that the pull request doesn't change, and nothing that it changes", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "light-")), root = join(dir, "root"), tree = join(dir, "pr-7");
+  const git = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
+  const put = (at, f, text) => { mkdirSync(join(at, f, ".."), { recursive: true }); writeFileSync(join(at, f), text); }, here = (f) => existsSync(join(tree, f));
+  // Names that git would read as rules, not as names.
+  const odd = ["places/us/new/buildings/!w1.json", "places/us/new/buildings/#w[2]*.json", "places/us/new/buildings/w 3 .json", "places/us/new/buildings/w\n4.json", "places/us/new/buildings/w\\5.json", "places/us/new/buildings/\u6771\u4eac.json"];
+  try {
+    mkdirSync(root);
+    git(root, "init", "-q", "-b", "main");
+    for (const id of ["us/old", "us/gone", "us/other"]) { put(root, `places/${id}/place.json`, "{}\n"); put(root, `places/${id}/scene.json`, "big\n"); put(root, `places/${id}/facts.json`, "{}\n"); }
+    put(root, "packages/opencities/src/builder/cities/a.mjs", "a\n"); git(root, "add", "-A"); git(root, "commit", "-qm", "main");
+    git(root, "checkout", "-qb", "pr"); put(root, "places/us/old/facts.json", '{"w1":"new"}\n'); rmSync(join(root, "places/us/gone/facts.json")); for (const f of ["places/us/new/scene.json", ...odd]) put(root, f, "new\n");
+    git(root, "add", "-A"); git(root, "commit", "-qm", "changes"); const sha = git(root, "rev-parse", "HEAD"); git(root, "checkout", "-q", "main");
+    const read = await readForTrain(root, tree, "7", sha, "main");
+    assert.equal(read.why, undefined);
+    for (const f of ["packages/opencities/src/builder/cities/a.mjs", "places/us/old/facts.json", "places/us/other/place.json", "places/us/new/scene.json", ...odd]) assert.ok(here(f), f);
+    for (const f of ["places/us/old/scene.json", "places/us/other/scene.json", "places/us/gone/facts.json"]) assert.ok(!here(f), f);
+    // It is as strict as a whole one: the same files as a git tree, and nothing of anybody else's.
+    assert.equal(git(tree, "status", "--porcelain"), ""); assert.equal(git(tree, "rev-parse", "HEAD^{tree}"), read.tree);
+    assert.equal(await stillRead(root, tree, { sha, ...read }), null);
+    put(tree, "places/us/other/scene.json", "mine\n");
+    assert.match(await stillRead(root, tree, { sha, ...read }), /isn't what was read/);
+    git(tree, "checkout", "-q", "--", "."); git(tree, "sparse-checkout", "reapply");
+    // A newer commit brings in what it changes, also in a worktree that is there already.
+    git(root, "checkout", "-q", "pr"); put(root, "places/us/other/scene.json", "newer\n"); git(root, "commit", "-qam", "more"); const next = git(root, "rev-parse", "HEAD"); git(root, "checkout", "-q", "main");
+    assert.equal((await readForTrain(root, tree, "7", next, "main")).why, undefined);
+    assert.equal(readFileSync(join(tree, "places/us/other/scene.json"), "utf8"), "newer\n");
+    assert.ok(!here("places/us/old/scene.json"));
+    // An ordinary review runs the checks, so it gets everything.
+    git(root, "branch", "-f", "review-7", next);
+    assert.equal(await backToPull(root, tree, "7", next, "main"), null);
+    assert.ok(here("places/us/old/scene.json")); assert.equal(git(tree, "symbolic-ref", "HEAD"), "refs/heads/review-7"); assert.equal(git(tree, "status", "--porcelain"), "");
+    // The main folder keeps all of its files.
+    assert.ok(existsSync(join(root, "places/us/old/scene.json"))); assert.equal(git(root, "status", "--porcelain"), "");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("after a review for a train, an ordinary review goes back to the pull request's branch, and git never overwrites an ignored file", async () => {
   const dir = mkdtempSync(join(tmpdir(), "back-")), root = join(dir, "root"), tree = join(dir, "pr-7");
   const git = (cwd, ...a) => { const r = spawnSync("git", ["-c", "user.name=t", "-c", "user.email=t@t", ...a], { cwd, encoding: "utf8" }); assert.equal(r.status, 0, r.stderr); return r.stdout.trim(); };
