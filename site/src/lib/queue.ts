@@ -155,8 +155,8 @@ export function standing(pr: Moving, small: boolean, now: Date): Live {
   const clash = author.filter((w) => w.k === "conflicts"), stops = author.length > clash.length;
   const off = mark?.state === "FAILURE" ? { author: mark.creator } : null, person = off ?? helped, alone = small && !person;
   let state: State, why: Why[] = [];
-  // A Not yet answers a card on hold too.
-  if (labels.includes("hold")) { state = "hold"; why = author.filter((w) => w.k === "changes" && w.at); }
+  // Release and approve must also respect change requests made directly on GitHub.
+  if (labels.includes("hold")) { state = "hold"; why = author.filter((w) => w.k === "changes"); }
   else if (stops) { state = "author"; why = author; }
   else if (mark?.state === "SUCCESS") { state = "train"; why = [{ k: "train", who: mark.creator?.login ?? "?" }, ...clash]; }
   else if (clash.length) { state = "reviewer"; why = clash; }
