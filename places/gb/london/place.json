@@ -109,7 +109,7 @@
       "url": "https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m",
       "used": "Positions, heights and species of trees on streets and in parks"
     },
-    {"name":"OpenCities contributors","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/london-exhibition-road.mjs","used":"Paving of Exhibition Road"}
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/london-exhibition-road.mjs","used":"Paving of Exhibition Road"}
   ],
   "walk": {
     "at": [
