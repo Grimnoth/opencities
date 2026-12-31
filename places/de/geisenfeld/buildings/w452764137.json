@@ -1,0 +1,263 @@
+{
+ "id": "w452764137",
+ "name": "Building in Geisenfeldwinden",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/690_5394.gml"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). No open photo shows it from the street, so windows are estimated. The roof color is from the public aerial photo, the wall color is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6839415,
+     11.598611
+    ],
+    [
+     48.6839473,
+     11.5986601
+    ],
+    [
+     48.684014,
+     11.5986411
+    ],
+    [
+     48.6840076,
+     11.5985922
+    ]
+   ],
+   "top": 6.71,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 1.83,
+   "slopeToward": 79,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6839881,
+     11.598452
+    ],
+    [
+     48.6839907,
+     11.5984752
+    ],
+    [
+     48.6839989,
+     11.5985316
+    ],
+    [
+     48.6842516,
+     11.5984598
+    ],
+    [
+     48.6842413,
+     11.5983792
+    ]
+   ],
+   "top": 10.38,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 4.31,
+   "slopeToward": 259,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6840574,
+     11.598515
+    ],
+    [
+     48.6840651,
+     11.5985759
+    ],
+    [
+     48.6841007,
+     11.5985658
+    ],
+    [
+     48.6840929,
+     11.5985049
+    ]
+   ],
+   "top": 10.38,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 0.5,
+   "slopeToward": 79,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6838728,
+     11.5985756
+    ],
+    [
+     48.6838792,
+     11.5986287
+    ],
+    [
+     48.6840076,
+     11.5985922
+    ],
+    [
+     48.684,
+     11.5985395
+    ]
+   ],
+   "top": 11.39,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 4.68,
+   "slopeToward": 79,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6838792,
+     11.5986287
+    ],
+    [
+     48.6838803,
+     11.5986378
+    ],
+    [
+     48.6838775,
+     11.5986385
+    ],
+    [
+     48.683891,
+     11.5987544
+    ],
+    [
+     48.6839556,
+     11.5987359
+    ],
+    [
+     48.6839519,
+     11.5987065
+    ],
+    [
+     48.6839527,
+     11.5987063
+    ],
+    [
+     48.6839415,
+     11.598611
+    ]
+   ],
+   "top": 6.71,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 2.69,
+   "slopeToward": 79,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.683865,
+     11.5985101
+    ],
+    [
+     48.6838728,
+     11.5985756
+    ],
+    [
+     48.684,
+     11.5985395
+    ],
+    [
+     48.6839907,
+     11.5984752
+    ]
+   ],
+   "top": 11.39,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 5.64,
+   "slopeToward": 259,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6839473,
+     11.5986601
+    ],
+    [
+     48.6839527,
+     11.5987063
+    ],
+    [
+     48.6840197,
+     11.5986871
+    ],
+    [
+     48.684014,
+     11.5986411
+    ]
+   ],
+   "top": 4.88,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 0.64,
+   "slopeToward": 79,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6840929,
+     11.5985049
+    ],
+    [
+     48.6841007,
+     11.5985658
+    ],
+    [
+     48.6840651,
+     11.5985759
+    ],
+    [
+     48.6840574,
+     11.598515
+    ],
+    [
+     48.6839989,
+     11.5985316
+    ],
+    [
+     48.6840104,
+     11.5986112
+    ],
+    [
+     48.6842617,
+     11.5985396
+    ],
+    [
+     48.6842516,
+     11.5984598
+    ]
+   ],
+   "top": 10.38,
+   "roofColor": "#78705f",
+   "roof": "slope",
+   "roofHeight": 4.22,
+   "slopeToward": 79,
+   "wall": "#cfc8ba",
+   "windows": "separate"
+  }
+ ]
+}
