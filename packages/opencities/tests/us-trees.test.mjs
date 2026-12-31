@@ -96,10 +96,10 @@ test("common inventory taxa resolve and are included in regional mixes", (t) => 
 test("regional shares combine author variants and leave taxa at exactly 1% out", (t) => {
   const trees = inventory(t, [
     ...Array(60).fill("Denver,Acer platanoides L.,0,0"),
-    ...Array(37).fill("Denver,Acer platanoides,1,1"),
-    ...Array(2).fill("Denver,Tilia cordata,1,1"),
+    ...Array(37).fill("Denver,Acer platanoides,0.01,0.01"),
+    ...Array(2).fill("Denver,Tilia cordata,0.01,0.01"),
     "Denver,Quercus,0,0",
-    "Denver,,1,1",
+    "Denver,,0.01,0.01",
   ]);
   const { region, missing } = usTreeRegion("denver", trees);
   assert.equal(region.id, "us-denver");
@@ -137,6 +137,19 @@ test("one row with wrong coordinates neither stretches the region nor enters the
   assert.deepEqual(trees.box, [37.75, -122.25, 37.75 + 39 * 0.002, -122.25 + 49 * 0.002]);
   assert.deepEqual(region.woods[0].mix, { "Tilia cordata": 1 });
   assert.ok(region.area.every(([lat, lon]) => lat > 37.7 && lat < 37.9 && lon > -122.3 && lon < -122.1));
+});
+
+test("eight percent outliers are excluded using a latitude-scaled 60 km limit on each axis", (t) => {
+  const trees = inventory(t, [
+    ...Array(91).fill("Minneapolis,Tilia cordata,45,-93"),
+    "Minneapolis,Tilia cordata,45.5,-92.3",
+    ...Array(4).fill("Minneapolis,Picea pungens,45.6,-93"),
+    ...Array(4).fill("Minneapolis,Picea pungens,45,-92.2"),
+  ]);
+  assert.equal(trees.total, 92);
+  assert.equal(trees.duplicateShare, 91 / 92);
+  assert.deepEqual(trees.box, [45, -93, 45.5, -92.3]);
+  assert.deepEqual(usTreeRegion("minneapolis", trees).region.woods[0].mix, { "Tilia cordata": 1 });
 });
 
 test("the newer inventory taxa resolve to their own entries", () => {

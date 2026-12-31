@@ -11,6 +11,7 @@ export const US_TREE_CITIES = Object.freeze("albuquerque atlanta austin cape-cor
 const SOURCE = { name: "McCoy et al., 5 million city trees", license: "CC0-1.0", url: "https://datadryad.org/dataset/doi:10.5061/dryad.2jm63xsrf" };
 const AROUND = 1000; // 500 m cells; use the cell and its eight neighbors.
 const APART = 6; // 3 m, in half meters.
+const CITY_REACH = 120_000; // 60 km along each axis, in half meters.
 const csv = /,(?:"((?:[^"]|"")*)"|([^",]*))(?=,|$)/gy;
 const cell = (x, width) => Math.floor(x / width);
 const key = (x, y) => `${x},${y}`;
@@ -18,11 +19,10 @@ const add = (counts, name, n = 1) => counts.set(name, (counts.get(name) ?? 0) + 
 const sorted = (counts) => [...counts].sort(([a, n], [b, m]) => m - n || (a < b ? -1 : a > b ? 1 : 0));
 const mixOf = (counts) => ({ entries: sorted(counts), total: [...counts.values()].reduce((s, n) => s + n, 0) });
 
-/** The range that holds the bulk of the values: 0.1 to 99.9 percent, widened by a tenth of its span and at least 0.01 degrees. */
-function bulkOf(values) {
+function medianOf(values) {
   values.sort();
-  const n = values.length - 1, a = values[Math.floor(0.001 * n)], b = values[Math.ceil(0.999 * n)], pad = Math.max(0.1 * (b - a), 0.01);
-  return [a - pad, b + pad];
+  const middle = (values.length - 1) / 2;
+  return (values[Math.floor(middle)] + values[Math.ceil(middle)]) / 2;
 }
 
 function fields(line) {
@@ -53,12 +53,13 @@ export function readUsTrees(file) {
     rows.push([city, value, lat, lon]);
   }
   if (!rows.length) throw new Error(`${file}: no rows with coordinates`);
-  const [lats, lons] = [2, 3].map((k) => bulkOf(Float64Array.from(rows, (r) => r[k])));
+  const center = [2, 3].map((k) => medianOf(Float64Array.from(rows, (r) => r[k])));
+  const { exact } = project(center);
   const points = new Map(), species = new Map(), shapes = new Map(), towns = new Map();
   let total = 0, shared = 0, named = 0, south = Infinity, west = Infinity, north = -Infinity, east = -Infinity;
   for (const [city, value, lat, lon] of rows) {
-    // A few mistyped coordinates would stretch the region across a state, so rows far from the bulk are left out.
-    if (lat < lats[0] || lat > lats[1] || lon < lons[0] || lon > lons[1]) continue;
+    const [x, y] = exact({ lat, lon });
+    if (Math.abs(x) > CITY_REACH || Math.abs(y) > CITY_REACH) continue;
     const town = city.trim();
     if (town && !/^(?:na|n\/a|none|null|unincorporated)$/i.test(town)) add(towns, town);
     const k = key(lat, lon), plant = taxon(value);
@@ -74,6 +75,7 @@ export function readUsTrees(file) {
     add(point.plants, plant);
     if (!shapes.has(plant)) shapes.set(plant, speciesShape(plant));
   }
+  if (!total) throw new Error(`${file}: no rows within 60 km of the median on both axes`);
   return { name: sorted(towns)[0]?.[0], total, named, shared, duplicateShare: shared / total, points, species, shapes, box: [south, west, north, east] };
 }
 
