@@ -36,6 +36,7 @@
   "osm": "relation/175342",
   "wikidata": "Q84",
   "style": "london",
+  "cobbles": {},
   "maintainers": [
     "altanapps",
     "william-wei-zhu"
@@ -49,8 +50,9 @@
     "guessed": 23051,
     "sections": 12628,
     "bridges": 479,
-    "trees": 89582,
-    "mappedTrees": 95972
+    "trees": 173499,
+    "mappedTrees": 95979,
+    "listedTrees": 150000
   },
   "relief": 81,
   "built": "2026-12-24",
@@ -70,6 +72,11 @@
     {"id":"w369135772","name":"Tower of London","names":{"zh":"伦敦塔","es":"Torre de Londres","fr":"Tour de Londres","ja":"ロンドン塔","de":"Tower of London","pt":"Torre de Londres","it":"Torre di Londra","ko":"런던 탑","hi":"लंदन टावर","pl":"Tower of London","ru":"Лондонский Тауэр","he":"מצודת לונדון","ar":"البرج الأبيض","tr":"Beyaz Kale"}},
     {"id":"w204068874","name":"London Eye","names":{"zh":"伦敦眼","es":"London Eye","fr":"London Eye","ja":"ロンドン・アイ","de":"London Eye","pt":"London Eye","it":"London Eye","ko":"런던 아이","pl":"London Eye","ru":"Лондонский глаз","he":"לונדון איי","fi":"London Eye","ar":"عين لندن","id":"Mata London","tr":"London Eye","vi":"Mắt Luân Đôn","th":"ลอนดอนอาย"}},
     {"id":"r5208404","name":"Buckingham Palace","names":{"zh":"白金汉宫","es":"Palacio de Buckingham","fr":"Palais de Buckingham","ja":"バッキンガム宮殿","de":"Buckingham Palace","pt":"Palácio de Buckingham","it":"Buckingham Palace","ko":"버킹엄 궁전","hi":"बकिंघम पैलेस","pl":"Pałac Buckingham","ru":"Букингемский дворец","he":"ארמון בקינגהאם","fi":"Buckinghamin palatsi","ar":"قصر بكنغهام","id":"Istana Buckingham","tr":"Buckingham Sarayı","vi":"Cung điện Buckingham","ne":"बकिंघम प्यालेस","th":"พระราชวังบักกิงแฮม"}}
+  ],
+  "tallGrass": [
+    {"id":"r15765300","name":"Pryors Field, Hampstead Heath","kind":"meadow","high":0.6,"source":"https://camdocs.camden.gov.uk/CMWebDrawer/Record/9307618/file/document","checked":"2026-12-30","notes":"The survey names the grasses, mostly Yorkshire fog, cocksfoot and common bent. How high they stand before the yearly cut is estimated."},
+    {"id":"r15809824","name":"Hampstead Heath, north of Parliament Hill","kind":"meadow","high":0.6,"source":"https://camdocs.camden.gov.uk/CMWebDrawer/Record/9307618/file/document","checked":"2026-12-30","notes":"The survey names the grasses, mostly Yorkshire fog, cocksfoot and common bent. How high they stand before the yearly cut is estimated."},
+    {"id":"r15809825","name":"Hampstead Heath, below Kenwood","kind":"meadow","high":0.6,"source":"https://camdocs.camden.gov.uk/CMWebDrawer/Record/9307618/file/document","checked":"2026-12-30","notes":"The survey names the grasses, mostly Yorkshire fog, cocksfoot and common bent. How high they stand before the yearly cut is estimated."}
   ],
   "sources": [
     {
@@ -94,8 +101,15 @@
       "name": "Environment Agency, National LIDAR Programme",
       "license": "Open Government Licence v3.0",
       "url": "https://environment.data.gov.uk/survey",
-      "used": "Shapes of The Oval, Lambeth Palace and Kensington Palace"
-    }
+      "used": "Shapes of The Oval, Lambeth Palace and Kensington Palace, and a check on where trees stand in parks"
+    },
+    {
+      "name": "Greater London Authority and GiGL, London Public Realm Trees, November 2025",
+      "license": "Open Government Licence v3.0",
+      "url": "https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m",
+      "used": "Positions, heights and species of trees on streets and in parks"
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/london-exhibition-road.mjs","used":"Paving of Exhibition Road"}
   ],
   "walk": {
     "at": [

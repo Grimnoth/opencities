@@ -4,6 +4,9 @@ import type { Ground, Hills } from "./hills.ts";
 export const PATCH_CELLS = 32;
 const COARSE_STEP = 4;
 const MAX_FINE = 9;
+/** Level ground is drawn in blocks of this many cells, an even number. The open sea was two thirds of Santorini's ground, and its corners went to the graphics chip in one piece of 17 MB, which held up the first picture for 0.2 s. */
+const LEVEL = 16;
+const LEFT_OUT = 0xffffffff;
 
 type Bounds = { x0: number; z0: number; x1: number; z1: number };
 type Point = { x: number; z: number };
@@ -31,50 +34,81 @@ export function terrainGrid({ half, across, fine }: Hills, heights: Float32Array
     const width = x1 - x0 + 1, depth = z1 - z0 + 1, n = fine?.across ?? 1, w = n + 1;
     const inside: [number, number][] = [];
     if (finer?.size) for (let j = z0; j < z1; j++) for (let i = x0; i < x1; i++) if (finer.has(j * across + i)) inside.push([i, j]);
-    const corners = width * depth + inside.length * w * w;
+    // A level block looks the same as a fan from its middle. It keeps every corner on its edge, so no gap opens beside it. One cell more on each side has to be level too, or the light would change.
+    const blocks: [number, number][] = [], inBlock = new Uint8Array((width - 1) * (depth - 1));
+    for (let z = 0; z + LEVEL < depth; z += LEVEL) for (let x = 0; x + LEVEL < width; x += LEVEL) {
+      const up = at(x0 + x, z0 + z);
+      let level = true;
+      for (let j = z - 1; level && j <= z + LEVEL + 1; j++) for (let i = x - 1; level && i <= x + LEVEL + 1; i++) level = at(x0 + i, z0 + j) === up && !finer?.has((z0 + j) * across + x0 + i);
+      if (!level) continue;
+      blocks.push([x, z]);
+      for (let j = z; j < z + LEVEL; j++) inBlock.fill(1, j * (width - 1) + x, j * (width - 1) + x + LEVEL);
+    }
+    /** Where each corner of the grid went, once some are left out. */
+    const place = blocks.length ? new Uint32Array(width * depth) : null, spare = blocks.length * ((LEVEL - 1) ** 2 - 1);
+    if (place) {
+      for (const [x, z] of blocks) {
+        for (let j = z + 1; j < z + LEVEL; j++) place.fill(1, j * width + x + 1, j * width + x + LEVEL);
+        place[(z + LEVEL / 2) * width + x + LEVEL / 2] = 0;
+      }
+      for (let c = 0, n = 0; c < place.length; c++) place[c] = place[c] ? LEFT_OUT : n++;
+    }
+    const corners = width * depth - spare + inside.length * w * w;
     const positions = new Float32Array(corners * 3), normals = new Float32Array(positions.length);
-    const indices = new (compact && corners < 65536 ? Uint16Array : Uint32Array)(((width - 1) * (depth - 1) + inside.length * (n * n - 1)) * 6);
-    let k = 0, next = width * depth;
+    const indices = new (compact && corners < 65536 ? Uint16Array : Uint32Array)(((width - 1) * (depth - 1) - blocks.length * (LEVEL ** 2 - LEVEL * 2) + inside.length * (n * n - 1)) * 6);
+    let k = 0, next = width * depth - spare;
     for (let j = 0; j < depth; j++) for (let i = 0; i < width; i++) {
-      const a = j * width + i;
+      const c = j * width + i, a = place ? place[c] : c;
+      if (a === LEFT_OUT) continue;
       vertex(positions, normals, a * 3, x0 + i, z0 + j);
-      if (i + 1 === width || j + 1 === depth || finer?.has((z0 + j) * across + x0 + i)) continue;
-      const d = a + width;
+      if (i + 1 === width || j + 1 === depth || inBlock[j * (width - 1) + i] || finer?.has((z0 + j) * across + x0 + i)) continue;
+      const b = a + 1, d = place ? place[c + width] : c + width, e = d + 1;
       indices[k++] = a;
       indices[k++] = d;
-      indices[k++] = a + 1;
-      indices[k++] = a + 1;
+      indices[k++] = b;
+      indices[k++] = b;
       indices[k++] = d;
-      indices[k++] = d + 1;
+      indices[k++] = e;
+    }
+    for (const [x, z] of blocks) {
+      const ring: number[] = [], corner = (i: number, j: number) => place![(z + j) * width + x + i], middle = corner(LEVEL / 2, LEVEL / 2);
+      for (let t = 0; t < LEVEL; t++) ring.push(corner(0, t));
+      for (let t = 0; t < LEVEL; t++) ring.push(corner(t, LEVEL));
+      for (let t = LEVEL; t > 0; t--) ring.push(corner(LEVEL, t));
+      for (let t = LEVEL; t > 0; t--) ring.push(corner(t, 0));
+      ring.forEach((c, t) => { indices[k++] = middle; indices[k++] = c; indices[k++] = ring[(t + 1) % ring.length]; });
     }
     const small = cell / n;
     // A corner beside finer ground takes its light from the finer heights, or a riverbank one square away would darken the water.
     const step = (i: number, j: number, di: number, dj: number) => {
-      const own = [0, 1].map((back) => finer!.get((dj < 0 || (di && back) ? j - 1 : j) * across + (di < 0 || (dj && back) ? i - 1 : i)));
-      const [first, second] = own, along = di < 0 || dj < 0 ? n - 1 : 1;
+      const key = (dj < 0 ? j - 1 : j) * across + (di < 0 ? i - 1 : i);
+      const first = finer!.get(key), along = di < 0 || dj < 0 ? n - 1 : 1;
       if (first) return first[di ? along : along * w];
+      const second = finer!.get(key - (di ? across : 1));
       if (second) return second[di ? n * w + along : along * w + n];
       return at(i, j) + (at(i + di, j + dj) - at(i, j)) / n;
     };
     const lit = new Set(inside.flatMap(([i, j]) => [j * across + i, j * across + i + 1, (j + 1) * across + i, (j + 1) * across + i + 1]));
     for (const c of lit) {
-      const i = c % across, j = Math.floor(c / across), p = ((j - z0) * width + i - x0) * 3, x = step(i, j, -1, 0) - step(i, j, 1, 0), z = step(i, j, 0, -1) - step(i, j, 0, 1), long = Math.hypot(x, 2 * small, z);
+      const i = c % across, j = Math.floor(c / across), own = (j - z0) * width + i - x0, p = (place ? place[own] : own) * 3, x = step(i, j, -1, 0) - step(i, j, 1, 0), z = step(i, j, 0, -1) - step(i, j, 0, 1), long = Math.hypot(x, 2 * small, z);
       normals[p] = x / long; normals[p + 1] = (2 * small) / long; normals[p + 2] = z / long;
     }
     for (const [i, j] of inside) {
       const square = j * across + i, own = finer!.get(square)!;
       // Heights one small step past the square come from the next one, so the light doesn't break at its sides.
-      const level = (a: number, b: number) => {
-        if (a >= 0 && b >= 0 && a <= n && b <= n) return own[b * w + a];
+      const outside = (a: number, b: number) => {
         const side = a < 0 ? -1 : a > n ? 1 : 0, down = b < 0 ? -1 : b > n ? 1 : 0, beside = finer!.get(square + side + down * across);
         if (beside) return beside[(b - down * n) * w + a - side * n];
         const u = (a - side * n) / n, v = (b - down * n) / n;
         return (at(i + side, j + down) * (1 - u) + at(i + side + 1, j + down) * u) * (1 - v) + (at(i + side, j + down + 1) * (1 - u) + at(i + side + 1, j + down + 1) * u) * v;
       };
       for (let b = 0; b < w; b++) for (let a = 0; a < w; a++) {
-        const c = next + b * w + a, x = level(a - 1, b) - level(a + 1, b), z = level(a, b - 1) - level(a, b + 1), long = Math.hypot(x, 2 * small, z);
+        const r = b * w + a, c = next + r;
+        const x = (a ? own[r - 1] : outside(-1, b)) - (a < n ? own[r + 1] : outside(w, b));
+        const z = (b ? own[r - w] : outside(a, -1)) - (b < n ? own[r + w] : outside(a, w));
+        const long = Math.hypot(x, 2 * small, z);
         const p = c * 3;
-        positions[p] = (i + a / n) * cell - half; positions[p + 1] = own[b * w + a]; positions[p + 2] = (j + b / n) * cell - half;
+        positions[p] = (i + a / n) * cell - half; positions[p + 1] = own[r]; positions[p + 2] = (j + b / n) * cell - half;
         normals[p] = x / long; normals[p + 1] = (2 * small) / long; normals[p + 2] = z / long;
         if (a === n || b === n) continue;
         const d = c + w;

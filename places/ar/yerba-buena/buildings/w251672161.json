@@ -1,0 +1,36 @@
+{
+ "id": "w251672161",
+ "name": "Ruinas de Residencia Universitaria",
+ "by": "gonzalolebron",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/251672161"
+ ],
+ "notes": "An unfinished concrete building, drawn as one plain block on the map's outline. The height is Google's satellite estimate for 2023. Its designers may still be protected, so it has no detail.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -26.7729303,
+     -65.355364
+    ],
+    [
+     -26.7730111,
+     -65.3537084
+    ],
+    [
+     -26.7727911,
+     -65.3536933
+    ],
+    [
+     -26.7727102,
+     -65.355354
+    ]
+   ],
+   "top": 28.5,
+   "wall": "#a39f95",
+   "windows": "separate",
+   "roofColor": "#8f8c84"
+  }
+ ]
+}

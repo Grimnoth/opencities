@@ -1,0 +1,197 @@
+{
+  "id": "be/brussels",
+  "name": "Brussels",
+  "region": "Brussels-Capital Region",
+  "country": "Belgium",
+  "names": {
+    "zh": {
+      "name": "布鲁塞尔",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "es": {
+      "name": "Bruselas",
+      "region": "Bruselas-Capital"
+    },
+    "fr": {
+      "name": "Bruxelles",
+      "region": "Bruxelles-Capitale"
+    },
+    "ja": {
+      "name": "ブリュッセル",
+      "region": "ブリュッセル首都圏地域"
+    },
+    "de": {
+      "name": "Brüssel",
+      "region": "Brüssel-Hauptstadt"
+    },
+    "pt": {
+      "name": "Bruxelas",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "it": {
+      "name": "Bruxelles",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "ko": {
+      "name": "브뤼셀",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "hi": {
+      "name": "ब्रसेल्स",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "pl": {
+      "name": "Bruksela",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "ru": {
+      "name": "Брюссель",
+      "region": "Брюссельский столичный регион"
+    },
+    "he": {
+      "name": "בריסל",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "fi": {
+      "name": "Bryssel",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "ar": {
+      "name": "بروكسل",
+      "region": "بروكسل العاصمة"
+    },
+    "id": {
+      "name": "Brusel",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "tr": {
+      "name": "Brüksel",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "vi": {
+      "name": "Bruxelles - Brussel",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "ne": {
+      "name": "ब्रसेल्स",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    },
+    "th": {
+      "name": "บรัสเซลส์",
+      "region": "Région de Bruxelles-Capitale - Brussels Hoofdstedelijk Gewest"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.8467,
+    4.3525
+  ],
+  "reach": 4000,
+  "population": 188137,
+  "populationSource": "https://www.openstreetmap.org/relation/58274",
+  "qualifies": "Brussels has about 188,137 people.",
+  "osm": "relation/58274",
+  "wikidata": "Q239",
+  "style": "brussels",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 146813,
+    "drawn": 44200,
+    "recorded": 43989,
+    "floors": 18,
+    "guessed": 193,
+    "sections": 91534,
+    "bridges": 274,
+    "trees": 90000,
+    "mappedTrees": 107036,
+    "joined": 102613,
+    "blocks": 48175
+  },
+  "relief": 82,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      50.84665,
+      4.3521
+    ],
+    "facing": 212,
+    "distance": 230,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      50.8407,
+      4.3918
+    ],
+    "facing": 112,
+    "rise": -0.05
+  },
+  "landmarks": [
+    {"id":"w1228487152","name":"Brussels Town Hall","wikidata":"Q1255327","names":{"zh":"布鲁塞尔市政厅","es":"Ayuntamiento de Bruselas","fr":"Hôtel de ville de Bruxelles","ja":"ブリュッセル市庁舎","de":"Rathaus Brüssel","pt":"Prefeitura de Bruxelas","it":"Municipio di Bruxelles","ko":"브뤼셀 시청","pl":"Ratusz w Brukseli","ru":"Брюссельская ратуша","he":"בית עיריית בריסל","fi":"Brysselin kaupungintalo","id":"Balai Kota Brussel","tr":"Brüksel Belediye Binası","th":"ศาลาว่าการกรุงบรัสเซลส์"}},
+    {"id":"w13431536","name":"Cathedral of St. Michael and St. Gudula","names":{"zh":"圣弥额尔圣古都勒主教座堂","es":"Catedral de San Miguel y Santa Gúdula de Bruselas","fr":"Cathédrale Saints-Michel-et-Gudule","ja":"サン・ミッシェル大聖堂","de":"Kathedrale St. Michael und St. Gudula","pt":"Catedral de St. Michael e St. Gudula","it":"Concattedrale di San Michele e Santa Gudula","ko":"성 미카엘과 성녀 구둘라 대성당","hi":"सेंट माइकल और सेंट गुडुला का गिरजाघर","pl":"Katedra Świętego Michała i Świętej Guduli","ru":"Брюссельский собор","he":"קתדרלת סנט מישל וסנט גודולה","fi":"Pyhän Mikaelin ja Pyhän Gudulan katedraali","ar":"كاتدرائية سانت ميشيل وغاودلا","id":"Katedral Santo Mikael dan Santa Gudula","vi":"Nhà thờ St. Michael và St. Gudula"}},
+    {"id":"w169173072","name":"Palace of Justice","names":{"zh":"布鲁塞尔司法宫","es":"Palacio de Justicia de Bruselas","fr":"Palais de justice de Bruxelles","ja":"ブリュッセル裁判所","de":"Justizpalast von Brüssel","pt":"Palácio da Justiça de Bruxelas","it":"Palazzo di Giustizia di Bruxelles","ko":"브뤼셀 정의궁","ru":"Дворец правосудия","id":"Istana Kehakiman Brussel"}},
+    {"id":"w117837711","name":"Cinquantenaire Arcade","names":{"zh":"五十周年紀念拱廊","es":"Arcada del Cincuentenario","fr":"Arcades du Cinquantenaire","pt":"Arcade do Cinquentenário"},"wikidata":"Q2859916"},
+    {"id":"w30163817","name":"Basilica of the Sacred Heart","names":{"zh":"圣心圣殿","es":"Basílica del Sagrado Corazón","fr":"Basilique nationale du Sacré-Cœur","de":"Nationalbasilika des Heiligen Herzens","it":"Basilica del Sacro Cuore","pl":"Narodowa Bazylika Najświętszego Serca w Brukseli","ru":"Базилика Сакре-Кёр","he":"בזיקליית הלב הקודש","ar":"بازيليك القلب المقدس","id":"Basilika Hati Kudus"}}
+  ],
+  "private": [
+    "w227916992",
+    "w227923953",
+    "w228054525",
+    "w232025294",
+    "w239880579",
+    "w328129421"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "UrbIS (Paradigm), Digital Terrain Model 2021, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://geobru-geonetwork.irisnet.be/geonetwork/srv/api/records/1d7bd49d-fe83-4388-af85-6f5dc8ec7909",
+      "used": "Ground heights"
+    },
+    {
+      "name": "UrbIS (Paradigm), 3D Constructions, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://geobru-geonetwork.irisnet.be/geonetwork/srv/api/records/e9ec2aa4-cffd-11ee-bccc-00090ffe0001",
+      "used": "Heights of buildings, and the shapes of roofs"
+    },
+    {
+      "name": "UrbIS (Paradigm), Digital Surface Model 2021, edited by OpenCities",
+      "license": "CC0 1.0",
+      "url": "https://geobru-geonetwork.irisnet.be/geonetwork/srv/api/records/8c2d921e-6a53-11ed-bfb5-010101010000",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Brussels Mobility, trees along regional roads",
+      "license": "CC0 1.0",
+      "url": "https://data.mobility.brussels/en/info/trees/",
+      "used": "Species of street trees"
+    },
+    {
+      "name": "Bruxelles Environnement - Leefmilieu Brussel, trees in parks",
+      "license": "CC BY 4.0",
+      "url": "https://geobru-geonetwork.irisnet.be/geonetwork/srv/api/records/8431aab1-e0d8-4f9e-afe5-8136f9f2ea94",
+      "used": "Species of park trees"
+    },
+    {
+      "name": "Luchtopnamen Digitaal Vlaanderen, summer photos of 2021, edited by OpenCities",
+      "license": "Modellicentie Gratis Hergebruik Vlaanderen 1.0",
+      "url": "https://metadata.vlaanderen.be/srv/dut/catalog.search#/metadata/1e4541ad-b2b1-46e9-b641-1b02238b91c5",
+      "used": "Aerial photos"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+name: Check one version
+# take-back.mjs asks for this to test one older version of main, while it looks for the merge that broke the workflow Check. The steps are those of Check on main, with other job names, so a pull request can never pass with these.
+# It has no keys and no cache, so the code it tests can't write anything that main uses.
+run-name: Check one version ${{ inputs.sha }} after ${{ inputs.first }} run ${{ inputs.run }} attempt ${{ inputs.attempt }}
+on:
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: The version to test
+        required: true
+      first:
+        description: The first version whose checks failed, which take-back.mjs is looking into
+        required: true
+      run:
+        description: The id of that failed run of Check
+        required: true
+      attempt:
+        description: Its attempt, so that the checks asked for during an earlier attempt don't count
+        required: true
+permissions:
+  contents: read
+jobs:
+  one-places:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: npm run neighbors
+  one-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+  one-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26 # As in check.yml
+      - run: npm ci
+      - run: npm run build
+      - run: npm run typecheck -w site

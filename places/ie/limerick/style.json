@@ -1,0 +1,12 @@
+{
+  "about": "Grey limestone castle and cathedrals beside long terraces of red and brown brick and plastered houses, under dark slate roofs, along a wide river.",
+  "front": { "bay": 2.8, "inset": 0.26, "sill": 0.24, "frame": 0.36, "brick": 1 },
+  "walls": ["#9c6a58", "#8a5b4c", "#b5b1a7", "#e3ddcf", "#a97c68", "#d2c6ae", "#c3cbcc"],
+  "roofs": ["#808488", "#95989b", "#6a6e73"],
+  "ground": "#a09f97",
+  "road": "#5f6063",
+  "green": "#5c8446",
+  "tiles": ["#4e5359", "#5a5f65", "#464a50", "#66605b"],
+  "wild": "#55734b",
+  "glass": 0.35
+}

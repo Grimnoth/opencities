@@ -1,0 +1,23 @@
+{
+  "id": "w126969638",
+  "name": "Central téléphonique",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 8.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126969638",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 42.675 m NGF, median ground 34.008 m. A narrow higher strip closes one end of the roof. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.449904,-0.545819],[47.44992,-0.545733],[47.450421,-0.545942],[47.450366,-0.546234],[47.449866,-0.546027],[47.449876,-0.545973],[47.449827,-0.545953],[47.449855,-0.545799]],"top":5.2,"wall":"#d9cdb6","windows":"none","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.450262,-0.5461909],[47.450366,-0.546234],[47.450421,-0.545942],[47.4503174,-0.5458988]],"base":5.2,"top":7.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4503276,-0.5460666],[47.4503375,-0.5460638],[47.4503399,-0.546051],[47.4503281,-0.5460393],[47.4503103,-0.5460595],[47.4503074,-0.5460996],[47.4503204,-0.546105]],"base":7.0,"top":8.7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

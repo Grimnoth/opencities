@@ -1,0 +1,10 @@
+{
+  "about": "Buff sandstone, red and brown brick, and cream and gray siding under gray-brown shingles, with dry sagebrush foothills behind.",
+  "walls": ["#cbb99b", "#a06a50", "#ddd5c6", "#b8a58c", "#a7a59d", "#e6e0d3", "#8c7462"],
+  "roofs": ["#a9a7a1", "#8d8c89", "#c6c3bb"],
+  "ground": "#a6a08a",
+  "road": "#66676a",
+  "green": "#64804a",
+  "tiles": ["#6f6a65", "#7d6e60", "#5f6164", "#8a7867", "#8f8a83"],
+  "wild": "#9a9068"
+}

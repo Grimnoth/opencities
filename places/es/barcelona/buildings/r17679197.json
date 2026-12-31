@@ -1,0 +1,15 @@
+{
+  "id": "r17679197",
+  "name": "Edifici a prop del carrer de la França Xica",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 7 levels to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3720701,2.1593599],[41.3720746,2.159348],[41.3720207,2.159312],[41.3720072,2.159324],[41.3720162,2.159336],[41.3719892,2.1593779],[41.3719802,2.1593659],[41.3719713,2.1593839],[41.3720162,2.1594438],[41.3719982,2.1594737],[41.3720341,2.1594976],[41.3720341,2.1594857],[41.3720791,2.1595156],[41.3720791,2.1595276],[41.3720925,2.1595336],[41.3721419,2.1595336],[41.3721419,2.1593899],[41.372115,2.1593719],[41.3721105,2.1593719],[41.372106,2.1593839]],"top":24.4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3720088,2.1593261],[41.3720162,2.159336],[41.3719903,2.1593763],[41.3719811,2.1593671],[41.3719764,2.1593736],[41.3719713,2.1593839],[41.3720162,2.1594438],[41.371999,2.1594723],[41.3720317,2.159496],[41.3720355,2.1594865],[41.3720791,2.1595156],[41.3720791,2.1595257],[41.3720909,2.1595328],[41.3721111,2.1595336],[41.3721096,2.1594787],[41.3720923,2.1594794],[41.3720588,2.1594552],[41.3720666,2.1594312],[41.3720963,2.1594504],[41.3721087,2.15945],[41.3721065,2.1593824],[41.3720706,2.1593586],[41.3720732,2.1593471],[41.3720205,2.1593122]],"base":24.4,"top":28,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

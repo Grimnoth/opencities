@@ -1,0 +1,10 @@
+# Lessons from Idukki
+
+- **A dam vanishes in world heights.** GEDTM30 turns a wall of 169 m into a soft slope, and leaves a lake uneven by 10 m, because the surveys saw it at different levels. `site/scripts/art/idukki.mjs` first makes the lake level, then cuts the gorge below each dam into the finer ground, and only then puts the wall in.
+- **Lift the shore with the lake.** Land beside the water that lay lower than the new level would be a pit behind the shoreline. The script raises every such spot that is joined to the lake, but nothing below the dams.
+- **Photos can correct the map's river.** The river's last 100 m on the map met the arch dam high on its north flank. The photos show the lowest point near the middle of the V, so that stretch now runs there.
+- **Rock right up to the wall.** The satellite sees the dam's own concrete and paints it on the ground beside the wall, as a pale strip up the hillside. The rock skin covers it.
+- **Give a big wall its own light shape.** Making the detailed one simpler opened cracks 10 cm wide, and people on foot slid into the wall. A `plain` model with fewer pieces doesn't need to be simplified. After that, 8,000 random walks along both walls found no gap.
+- **Two satellite tiles of the same minute can differ.** One was hazier, which drew a straight line across the hills. The tile that covers the whole map now lies on top.
+- **The hills' names are disputed.** OpenStreetMap and a panorama on Wikimedia Commons put Kuravan southeast of the dam and Kurathi northwest of it. The heights on some pages would fit the other way round. This map follows OpenStreetMap and gives no heights.
+- **Leave out houses that stand partly on a road too.** Checking only a house's middle found 268 false ones. Counting those with about a third of their outline on a road, in water or on a dam found 584. The script takes them out after the build, when the roads and the water are known. Nineteen of OpenStreetMap's own houses reach into a road that much, and stay as mapped.

@@ -1,0 +1,11 @@
+{
+  "about": "Havana: painted plaster in faded cream, ochre, rose, sea green and pale blue, with coral limestone in the old town and gray concrete in Vedado, under flat roofs of worn cement and brick tile, and a few clay tile roofs.",
+  "walls": ["#e2d8c3", "#d9c08f", "#d3b09c", "#c2cdbf", "#cfd3cc", "#cbc3b2", "#e6dfd0"],
+  "roofs": ["#aaa396", "#918c83", "#b7a593", "#a98673"],
+  "ground": "#a8a08e",
+  "road": "#646466",
+  "green": "#567a40",
+  "tiles": ["#a65f43", "#8f5642", "#b27252"],
+  "wild": "#5f7647",
+  "glass": 0.25
+}

@@ -1,0 +1,86 @@
+{
+ "id": "w1409368153",
+ "name": "Eleanor",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 100,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/1409368153"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.522079,
+     -113.519769
+    ],
+    [
+     53.522074,
+     -113.51887
+    ],
+    [
+     53.522344,
+     -113.518862
+    ],
+    [
+     53.522348,
+     -113.519762
+    ]
+   ],
+   "top": 15,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.522083,
+     -113.518885
+    ],
+    [
+     53.522335,
+     -113.518877
+    ],
+    [
+     53.522335,
+     -113.519331
+    ],
+    [
+     53.522083,
+     -113.519338
+    ]
+   ],
+   "top": 95,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.522268,
+     -113.518968
+    ],
+    [
+     53.522268,
+     -113.519134
+    ],
+    [
+     53.522178,
+     -113.519134
+    ],
+    [
+     53.522178,
+     -113.518968
+    ]
+   ],
+   "base": 95,
+   "top": 100,
+   "windows": "none"
+  }
+ ]
+}

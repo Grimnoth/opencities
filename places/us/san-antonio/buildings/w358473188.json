@@ -1,0 +1,48 @@
+{
+  "id": "w358473188",
+  "name": "River House",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "the map says 60 m, which is the height in feet or a typing mistake"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json"
+  ],
+  "notes": "The outline is OpenStreetMap's, and the height is the middle of its roof in the public laser scan.",
+  "sections": [
+    {
+      "outline": [
+        [
+          29.4386568,
+          -98.4809643
+        ],
+        [
+          29.4385641,
+          -98.4809979
+        ],
+        [
+          29.4387324,
+          -98.4816108
+        ],
+        [
+          29.4391373,
+          -98.4814643
+        ],
+        [
+          29.4391054,
+          -98.481348
+        ],
+        [
+          29.4387931,
+          -98.481461
+        ]
+      ],
+      "top": 20
+    }
+  ]
+}

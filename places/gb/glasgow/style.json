@@ -1,0 +1,11 @@
+{
+  "about": "Gray and cream roughcast, buff and red-brown brick and pale sandstone, under slate and brown tiles. The old tenements get the color of their own stone, blond or red, from the builder.",
+  "walls": ["#cdc7b9", "#b7b1a5", "#bfa57d", "#9c6550", "#c9b592", "#8b6a59"],
+  "roofs": ["#85878a", "#969490", "#696e73"],
+  "ground": "#9c998f",
+  "road": "#5f6064",
+  "green": "#5a7c45",
+  "tiles": ["#575d63", "#62676b", "#4d535a", "#7c5a4b"],
+  "wild": "#667a4e",
+  "glass": 0.5
+}

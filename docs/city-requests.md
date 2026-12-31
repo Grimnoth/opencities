@@ -17,7 +17,9 @@ Once a day, by New York time, the first round also sends PostHog one event, `ema
 | --- | --- |
 | The rules: asking, confirming, stopping, sending, deleting | `site/src/lib/wishes.ts` |
 | The database, over plain web requests | `site/src/lib/firestore.ts` |
-| The settings, the sign-in at Google, and Resend | `site/src/lib/wish-desk.ts` |
+| The sign-in at Google, shared with the [reports](reports.md) | `site/src/lib/database.ts` |
+| How often one connection may ask, shared with them too | `site/src/lib/limits.ts` |
+| The settings and Resend | `site/src/lib/wish-desk.ts` |
 | The daily totals for PostHog | `site/src/lib/totals.ts` |
 | The words and look of the emails | `site/src/lib/mail.ts`, and `mail.` in `site/src/i18n` |
 | The form and the most wanted cities | `site/src/components/wish.tsx` |

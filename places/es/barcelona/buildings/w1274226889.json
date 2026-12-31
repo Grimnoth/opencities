@@ -1,0 +1,15 @@
+{
+  "id": "w1274226889",
+  "name": "Edifici a prop del carrer d'en Fontrodona",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3742036,2.1677592],[41.3742036,2.1677472],[41.3741542,2.1677293],[41.3740778,2.1676874],[41.3740329,2.167843],[41.3740464,2.167855],[41.3743473,2.1679927],[41.3743877,2.167849],[41.374226,2.1677712]],"top":7.4,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3741828,2.1679174],[41.3743468,2.1679925],[41.3743871,2.1678512],[41.3743613,2.1678363],[41.3742254,2.1677708]],"base":7.4,"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

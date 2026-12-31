@@ -1,0 +1,98 @@
+{
+ "id": "w123250069",
+ "name": "Biblioteca Central",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/123250069",
+  "https://commons.wikimedia.org/wiki/File:Entrada_principal_Biblioteca_Central_de_la_Universidad_Austral_de_Chile.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The pale floors with strips of windows, the red metal band above them and the wide, low gable over the entrance follow an openly licensed photo. The heights are estimated from it. The other sides aren't in the photo and are drawn the same. The satellite estimate used before was too high, probably because of the tall trees beside it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8067045,
+     -73.2506726
+    ],
+    [
+     -39.8064193,
+     -73.2510826
+    ],
+    [
+     -39.8066637,
+     -73.2513707
+    ],
+    [
+     -39.8069923,
+     -73.2508983
+    ],
+    [
+     -39.806913,
+     -73.2508049
+    ],
+    [
+     -39.8068696,
+     -73.2508673
+    ]
+   ],
+   "top": 7,
+   "wall": "#d8d3c6",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     -39.8067045,
+     -73.2506726
+    ],
+    [
+     -39.8064193,
+     -73.2510826
+    ],
+    [
+     -39.8066637,
+     -73.2513707
+    ],
+    [
+     -39.8069489,
+     -73.2509607
+    ]
+   ],
+   "base": 7,
+   "top": 12.2,
+   "wall": "#8c2f33",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 2.4,
+   "ridge": "short",
+   "roofColor": "#8c2f33"
+  },
+  {
+   "outline": [
+    [
+     -39.806913,
+     -73.2508049
+    ],
+    [
+     -39.8068696,
+     -73.2508673
+    ],
+    [
+     -39.8069489,
+     -73.2509607
+    ],
+    [
+     -39.8069923,
+     -73.2508983
+    ]
+   ],
+   "base": 7,
+   "top": 9.8,
+   "wall": "#8c2f33",
+   "windows": "none",
+   "roof": "flat",
+   "roofColor": "#8c2f33"
+  }
+ ]
+}

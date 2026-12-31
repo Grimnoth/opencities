@@ -1,0 +1,17 @@
+{
+  "id": "w1274228308",
+  "name": "Edifici al carrer d'en Fontrodona",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n11309568626. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3730986,2.1671785],[41.3731211,2.1671965],[41.3731615,2.1670827],[41.3730672,2.1670408],[41.3730358,2.1671426],[41.3730941,2.1671785]],"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3731427,2.1670729],[41.3731007,2.1670542],[41.3731001,2.1670564],[41.3731422,2.1670751]],"top":3.23,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3731416,2.1670712],[41.373131,2.1670665],[41.3731307,2.167068],[41.3731412,2.1670727]],"top":2.85,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.3731295,2.1670662],[41.3731023,2.1670541],[41.373102,2.1670553],[41.3731292,2.1670674]],"base":0.31,"top":2.85,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

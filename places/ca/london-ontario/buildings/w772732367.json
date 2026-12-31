@@ -1,0 +1,127 @@
+{
+ "id": "w772732367",
+ "name": "400 Lyle Street",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/772732367"
+ ],
+ "notes": "The base and the lower wing are read from Canada's laser scan of May 2017. The tower was still being built then, so its height is taken from the finished tower beside it, which also has 21 floors. No height is listed as a fact. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.988919,
+     -81.228342
+    ],
+    [
+     42.98896,
+     -81.2282
+    ],
+    [
+     42.988998,
+     -81.228066
+    ],
+    [
+     42.988713,
+     -81.227916
+    ],
+    [
+     42.988755,
+     -81.227768
+    ],
+    [
+     42.988585,
+     -81.227678
+    ],
+    [
+     42.988469,
+     -81.228083
+    ],
+    [
+     42.988494,
+     -81.228096
+    ],
+    [
+     42.988488,
+     -81.228115
+    ]
+   ],
+   "top": 10,
+   "wall": "#cbbfa6",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.988676,
+     -81.228101
+    ],
+    [
+     42.988712,
+     -81.22788
+    ],
+    [
+     42.988605,
+     -81.227831
+    ],
+    [
+     42.988542,
+     -81.228089
+    ]
+   ],
+   "base": 10,
+   "top": 28,
+   "wall": "#cbbfa6",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.989009,
+     -81.228286
+    ],
+    [
+     42.989067,
+     -81.228077
+    ],
+    [
+     42.988685,
+     -81.227868
+    ],
+    [
+     42.988578,
+     -81.228114
+    ]
+   ],
+   "base": 10,
+   "top": 68,
+   "wall": "#cbbfa6",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.988928,
+     -81.228175
+    ],
+    [
+     42.988955,
+     -81.228052
+    ],
+    [
+     42.988793,
+     -81.227966
+    ],
+    [
+     42.988757,
+     -81.228101
+    ]
+   ],
+   "base": 68,
+   "top": 72,
+   "wall": "#cbbfa6",
+   "windows": "none"
+  }
+ ]
+}

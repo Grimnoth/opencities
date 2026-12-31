@@ -1,0 +1,22 @@
+{
+  "id": "w976647069",
+  "name": "Espace Arobase",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 17.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/976647069",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 49.482 m NGF, median ground 31.766 m. A square enclosure stands over the intersection of the two wings. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4484476,-0.5447859],[47.4485565,-0.5446416],[47.4484114,-0.5444021],[47.4484921,-0.5442952],[47.4485641,-0.5444141],[47.4487007,-0.5442332],[47.4487782,-0.5443611],[47.4487305,-0.5444243],[47.4488023,-0.5445427],[47.4485238,-0.5449117]],"top":14.1,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4486341,-0.5445264],[47.4486795,-0.5445912],[47.4486929,-0.5445734],[47.4487169,-0.544613],[47.4487303,-0.5445953],[47.448716,-0.5445518],[47.4487301,-0.5445154],[47.4486944,-0.5444467],[47.4486415,-0.5444988]],"base":14.1,"top":17.7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

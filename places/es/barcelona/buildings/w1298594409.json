@@ -1,0 +1,16 @@
+{
+  "id": "w1298594409",
+  "name": "13 Carrer de Vallhonrat",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3742709,2.1572347],[41.3741452,2.1571389],[41.3741317,2.1571688],[41.373961,2.1575759],[41.3739745,2.1575879],[41.3739835,2.1575939],[41.3739969,2.1575639],[41.3740508,2.1575999],[41.3740419,2.1576298],[41.3740508,2.1576358],[41.3740643,2.1575999],[41.3740913,2.1576178],[41.3740958,2.1576058],[41.3741092,2.1576118],[41.3742575,2.1572646]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3740525,2.157401],[41.374047,2.1574142],[41.3740493,2.1574261],[41.3740643,2.1574372],[41.3740744,2.1574344],[41.3740798,2.1574212],[41.3741233,2.1574539],[41.3741178,2.1574671],[41.3741203,2.157479],[41.3741353,2.15749],[41.3741452,2.1574873],[41.3741507,2.1574741],[41.3741637,2.1574842],[41.3742115,2.1573722],[41.374169,2.1573404],[41.3741778,2.1573195],[41.3742204,2.1573514],[41.3742571,2.1572654],[41.3741307,2.1571711],[41.3740387,2.1573907]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3741307,2.1571711],[41.3742571,2.1572654],[41.3742698,2.1572338],[41.3741446,2.1571402]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

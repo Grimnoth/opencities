@@ -1,0 +1,232 @@
+{
+  "id": "np/ramgram",
+  "name": "Ramgram",
+  "region": "Lumbini Province",
+  "country": "Nepal",
+  "names": {
+    "zh": {
+      "name": "Ramgram",
+      "region": "蓝毗尼省"
+    },
+    "es": {
+      "name": "Ramgram",
+      "region": "Provincia de Lumbini"
+    },
+    "fr": {
+      "name": "Ramgram",
+      "region": "Lumbini"
+    },
+    "ja": {
+      "name": "Ramgram",
+      "region": "ルンビニ州"
+    },
+    "de": {
+      "name": "Ramgram",
+      "region": "Provinz Lumbini"
+    },
+    "pt": {
+      "name": "Ramgram",
+      "region": "Província de Lumbini"
+    },
+    "it": {
+      "name": "Ramgram",
+      "region": "Provincia No. 5"
+    },
+    "ko": {
+      "name": "Ramgram",
+      "region": "룸비니주"
+    },
+    "hi": {
+      "name": "Ramgram",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "pl": {
+      "name": "Ramgram"
+    },
+    "ru": {
+      "name": "Ramgram",
+      "region": "Лумбини-Прадеш"
+    },
+    "he": {
+      "name": "Ramgram"
+    },
+    "fi": {
+      "name": "Ramgram"
+    },
+    "ar": {
+      "name": "Ramgram"
+    },
+    "id": {
+      "name": "Ramgram",
+      "region": "Provinsi Nomor 5"
+    },
+    "tr": {
+      "name": "Ramgram",
+      "region": "Lumbini"
+    },
+    "vi": {
+      "name": "Ramgram"
+    },
+    "ne": {
+      "name": "Ramgram",
+      "region": "लुम्बिनी प्रदेश"
+    },
+    "th": {
+      "name": "Ramgram"
+    }
+  },
+  "kind": "city",
+  "center": [
+    27.515,
+    83.665
+  ],
+  "reach": 4000,
+  "elevation": 111.2,
+  "population": 64017,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/parasi/4804__ramgram/",
+  "qualifies": "Ramgram has about 64,017 people.",
+  "osm": "relation/10492504",
+  "wikidata": null,
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3504,
+    "drawn": 3504,
+    "recorded": 0,
+    "floors": 0,
+    "guessed": 3504,
+    "sections": 0,
+    "bridges": 0,
+    "trees": 196,
+    "mappedTrees": 0
+  },
+  "relief": 12,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "private": [
+    "w1232935484"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      27.4978,
+      83.68144
+    ],
+    "facing": 0,
+    "distance": 350,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      27.4975,
+      83.68144
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "n5303966021",
+      "name": "Ramagrama Relic Stupa",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.4977,
+              83.68134
+            ],
+            [
+              27.4979,
+              83.68154
+            ]
+          ],
+          "width": 24,
+          "low": 0,
+          "high": 14
+        }
+      ]
+    },
+    {
+      "id": "w975159395",
+      "name": "Parasi Haat Bazar",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.5308,
+              83.6707
+            ],
+            [
+              27.53094,
+              83.67088
+            ]
+          ],
+          "width": 30,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    },
+    {
+      "id": "w404467056",
+      "name": "Lauhasara",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.51548,
+              83.6876
+            ],
+            [
+              27.51562,
+              83.68778
+            ]
+          ],
+          "width": 24,
+          "low": 0,
+          "high": 10
+        }
+      ]
+    },
+    {
+      "id": "w744366409",
+      "name": "Little Plant English School"
+    },
+    {
+      "id": "n5513572023",
+      "name": "Prithivi Chandra Hospital",
+      "shape": [
+        {
+          "ends": [
+            [
+              27.5316,
+              83.66588
+            ],
+            [
+              27.53176,
+              83.66606
+            ]
+          ],
+          "width": 24,
+          "low": 0,
+          "high": 12
+        }
+      ]
+    }
+  ]
+}

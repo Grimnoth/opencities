@@ -1,0 +1,15 @@
+{
+  "id": "w1073409082",
+  "name": "35 Carrer de Viladomat",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3766515,2.161144],[41.3764987,2.1609464],[41.3763865,2.1607907],[41.376346,2.1608446],[41.3766155,2.1611919]],"top":3.75,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3766153,2.1611916],[41.3766513,2.1611437],[41.3765246,2.1609798],[41.3764882,2.1610278]],"base":3.75,"top":17,"wall":"#dccbaa","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

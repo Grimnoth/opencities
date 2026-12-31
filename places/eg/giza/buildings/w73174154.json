@@ -1,0 +1,44 @@
+{
+  "id": "w73174154",
+  "name": "Pyramid of Khentkaus I",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 17.5,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Khentkaus_I",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/73174154",
+    "https://en.wikipedia.org/wiki/Pyramid_of_Khentkaus_I"
+  ],
+  "notes": "Two steps: a block of bedrock 10 m high, and seven courses of limestone over its west half. Heights are the published ones of the finished tomb, and today's ruin may be a little lower. Colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [29.9736057, 31.1356627],
+        [29.973208, 31.1357123],
+        [29.9731667, 31.1352697],
+        [29.9735643, 31.1352202]
+      ],
+      "top": 10,
+      "windows": "none",
+      "wall": "#b8986c",
+      "roofColor": "#b8986c"
+    },
+    {
+      "outline": [
+        [29.9732581, 31.1352692],
+        [29.9732779, 31.135487],
+        [29.9735341, 31.1354559],
+        [29.9735143, 31.1352381]
+      ],
+      "base": 10,
+      "top": 17.5,
+      "windows": "none",
+      "wall": "#c4a881",
+      "roofColor": "#c4a881"
+    }
+  ]
+}

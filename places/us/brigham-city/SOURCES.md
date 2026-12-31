@@ -5,3 +5,7 @@
   - [Leon7](https://commons.wikimedia.org/wiki/File:LDS_temple,_Brigham_City.jpg) (CC BY-SA 3.0).
   - [Rick Willoughby](https://commons.wikimedia.org/wiki/File:Brigham_City_Temple_under_Construction.jpg) (CC BY-SA 3.0).
   - Publicdomainmoon, [the temple](https://commons.wikimedia.org/wiki/File:Brigham_City_Temple.jpg) and [a second view](https://commons.wikimedia.org/wiki/File:Brigham_City_LDS_Temple.jpg) (CC0).
+- **Box Elder Tabernacle:** the plan follows OpenStreetMap, with the size of 50 by 95 feet and the sixteen buttresses from [Intermountain Histories](https://www.intermountainhistories.org/items/show/259). The heights, windows, doors and trim are estimated from these photos on Wikimedia Commons, which are not part of the map:
+  - Beneathtimp, [front](https://commons.wikimedia.org/wiki/File:Box_Elder_Stake_Tabernacle_-_22_July_2026_-_front.jpg) and [southwest corner](https://commons.wikimedia.org/wiki/File:Box_Elder_Stake_Tabernacle_-_22_July_2026_-_southwest_corner.jpg) (CC0).
+  - Andy K. Nelson, [a view](https://commons.wikimedia.org/wiki/File:BE_Tabernacle.jpg) and [a second view](https://commons.wikimedia.org/wiki/File:Box_Elder_Stake_Tabernacle_of_The_Church_of_Jesus_Christ_of_Latter-day_Saints_in_Brigham_City,_Utah.jpg) (public domain).
+  - Tnbell89, [the tabernacle](https://commons.wikimedia.org/wiki/File:Brigham_City_Tabernacle2.jpg), [its dates](https://commons.wikimedia.org/wiki/File:Brigham_City_Tabernacle_Dates.jpg) and [another view](https://commons.wikimedia.org/wiki/File:BC_tabernacle.jpg) (CC BY-SA 4.0).

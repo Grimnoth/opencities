@@ -1,0 +1,19 @@
+{
+  "id": "w420931967",
+  "name": "Centro de Tênis do Pacaembu",
+  "by": "Iucarassi",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/420931967",
+    "https://pacaembu.com.br/site/pagina/index/ref/centro-esportivo",
+    "https://prefeitura.sp.gov.br/web/esportes/w/estadio_pacaembu/161958"
+  ],
+  "notes": "Mapped gable and height for the indoor court. The lower curved projection follows the east wall. Its height and the entry canopies are estimates. The clay courts are outside this building.",
+  "sections": [
+    {"outline":[[-23.5498557,-46.664272],[-23.5502329,-46.6642664],[-23.5502286,-46.6639234],[-23.5498514,-46.6639291]],"top":18.5,"wall":"#dec7a9","roofColor":"#8c8f92","windows":"none","roof":"gable","roofHeight":7.5},
+    {"outline":[[-23.5499189,-46.6639378],[-23.5499185,-46.6639085],[-23.5499361,-46.6638788],[-23.5499986,-46.6638484],[-23.5500794,-46.6638472],[-23.5501247,-46.663876],[-23.5501702,-46.6639243],[-23.5501704,-46.6639341]],"top":8.2,"wall":"#d5b389","roofColor":"#dec7a9","windows":"bands"},
+    {"outline":[[-23.5498456,-46.664184],[-23.5498635,-46.6641837],[-23.5498615,-46.6640171],[-23.5498435,-46.6640174]],"top":10.9,"wall":"#d5b389","roofColor":"#d5b389","windows":"none"},
+    {"outline":[[-23.5498304,-46.6641891],[-23.5498573,-46.6641887],[-23.5498551,-46.6640123],[-23.5498282,-46.6640127]],"top":5.1,"wall":"#edece2","roofColor":"#edece2","windows":"none","base":4.7},
+    {"outline":[[-23.5502228,-46.6641783],[-23.5502408,-46.6641781],[-23.5502387,-46.6640115],[-23.5502207,-46.6640117]],"top":10.9,"wall":"#d5b389","roofColor":"#d5b389","windows":"none"},
+    {"outline":[[-23.5502292,-46.6641831],[-23.5502561,-46.6641827],[-23.5502539,-46.6640063],[-23.550227,-46.6640068]],"top":5.1,"wall":"#edece2","roofColor":"#edece2","windows":"none","base":4.7}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w123197398",
+  "name": "42 Carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The Rocafort and Floridablanca wings turn around the mapped court. The open survey distinguishes a lower two-level range and a small high section above the back corner. We kept the overall mapped height. Pitches, entry and finishes estimated. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.377141,2.1563067],[41.3771545,2.1565582],[41.3774554,2.1569593],[41.3775183,2.1568755],[41.3772398,2.1564983],[41.3772398,2.1564684],[41.3775812,2.1560194],[41.3777204,2.1562229],[41.3777833,2.1561571],[41.3777429,2.1560792],[41.3775498,2.1557799]],"top":8.17,"wall":"#bf916e","windows":"separate","roofColor":"#b47b60"},
+    {"outline":[[41.3771434,2.1563079],[41.3771554,2.1565578],[41.3774549,2.1569576],[41.3775167,2.1568758],[41.3772382,2.1564988],[41.3772384,2.1564655],[41.3772402,2.1563649],[41.3773574,2.1562118],[41.3773956,2.1562599],[41.3774851,2.1561409],[41.3773795,2.1559994]],"base":8.17,"top":14.42,"wall":"#ce9e78","windows":"separate","roofColor":"#b47b60"},
+    {"outline":[[41.3772408,2.1563643],[41.377244,2.1564574],[41.3773931,2.1562624],[41.3773562,2.1562135]],"base":8.17,"top":11.44,"wall":"#dfcaa7","windows":"separate","roofColor":"#ab7e60"},
+    {"outline":[[41.3775849,2.1560218],[41.3777214,2.1562191],[41.3777807,2.1561557],[41.3777418,2.1560803],[41.3776498,2.1559389]],"base":8.17,"top":13.66,"wall":"#a76d52","windows":"separate","roofColor":"#b47b60"},
+    {"outline":[[41.3775858,2.156022],[41.3776515,2.1561157],[41.3777162,2.1560412],[41.3776725,2.1559765],[41.377643,2.1560147],[41.3776176,2.1559805]],"base":13.66,"top":18.5,"wall":"#ceb491","windows":"separate","roofColor":"#b47b60","roof":"pointed","roofHeight":1.72},
+    {"outline":[[41.3771442,2.1563962],[41.3771479,2.1564647],[41.3771519,2.1564643],[41.3771482,2.1563959]],"top":4.82,"wall":"#b17f61","windows":"none","roofColor":"#b17f61"},
+    {"outline":[[41.3771435,2.1564009],[41.3771451,2.1564289],[41.3771467,2.1564287],[41.3771452,2.1564007]],"top":4.31,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3771452,2.1564322],[41.3771467,2.1564603],[41.3771484,2.1564601],[41.3771468,2.1564321]],"top":4.31,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3771406,2.1563947],[41.3771445,2.1564669],[41.3771525,2.1564662],[41.3771486,2.1563939]],"base":4.52,"top":4.9,"wall":"#dfcaa7","windows":"none","roofColor":"#dfcaa7"}
+  ]
+}

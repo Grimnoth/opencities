@@ -10,7 +10,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 /** For commands that read something again: answers kept longer than this, in milliseconds, are asked for anew. */
 export const RECENT = 12 * 3600 * 1000;
 
-/** `range` is [first byte, how many], for a piece of a very large file. `whole` says whether an answer is complete, for a server that cuts files off: any other is asked for again and never kept. `headers` is called before each request, for a server that wants a pass. */
+/** `range` is [first byte, how many], for a piece of a very large file. `whole` says whether an answer is complete, for a server that cuts files off: any other is asked for again and never kept. `headers` is called before each request, for a server that wants a pass.
+ *  @param {string} url
+ *  @param {{ body?: string, type?: string, tries?: number, timeout?: number, maxAge?: number, range?: number[], headers?: Function, whole?: Function }} [options] */
 export async function getBytes(url, { body, type = "application/x-www-form-urlencoded", tries = 4, timeout = 200_000, maxAge = Infinity, range, headers, whole } = {}) {
   const file = join(cacheDir, createHash("sha256").update(url + (body ?? "") + (range ? ` ${range}` : "")).digest("hex").slice(0, 32));
   if (existsSync(file) && Date.now() - statSync(file).mtimeMs < maxAge) return readFileSync(file);
@@ -39,7 +41,9 @@ export async function getBytes(url, { body, type = "application/x-www-form-urlen
 export const getJson = async (url, options) => JSON.parse((await getBytes(url, options)).toString("utf8"));
 
 const SERVERS = ["https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"];
-/** Asks OpenStreetMap's query service, moving to a second server if the first is busy, and waiting longer each time both are. */
+/** Asks OpenStreetMap's query service, moving to a second server if the first is busy, and waiting longer each time both are.
+ *  @param {string} query
+ *  @param {{ rounds?: number, maxAge?: number }} [options] */
 export async function overpass(query, { rounds = 6, maxAge } = {}) {
   const body = new URLSearchParams({ data: query }).toString();
   let last;

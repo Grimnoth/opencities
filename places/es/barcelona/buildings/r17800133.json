@@ -1,0 +1,19 @@
+{
+  "id": "r17800133",
+  "name": "Edifici a prop del carrer de la Mare de Déu del Remei",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n11020523105. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.372901,2.1557021],[41.3728965,2.1555524],[41.3728696,2.1555524],[41.3728426,2.1555584],[41.3728426,2.1555704],[41.3727932,2.1555704],[41.3727932,2.1555584],[41.3727618,2.1555584],[41.3727663,2.1557081],[41.3727977,2.1557081],[41.3727977,2.1556961],[41.3728471,2.1556961],[41.3728471,2.1557081],[41.3728516,2.1557021],[41.3728741,2.1557021]],"top":21,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3728426,2.1555584],[41.3728426,2.1555681],[41.3727948,2.1555704],[41.3727932,2.1555589],[41.3727618,2.1555607],[41.3727663,2.1557081],[41.3727977,2.1557081],[41.3727977,2.1556964],[41.372845,2.1556961],[41.3728471,2.1557054],[41.3728529,2.1557021],[41.3728739,2.1557021],[41.3728684,2.1555527]],"base":21,"top":24.5,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3729013,2.1556785],[41.3728996,2.1556194],[41.3728978,2.1556195],[41.3728996,2.1556785]],"top":3.14,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3729021,2.1556764],[41.3729017,2.1556616],[41.3729005,2.1556617],[41.372901,2.1556764]],"top":2.76,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3729014,2.1556596],[41.3729003,2.1556214],[41.3728993,2.1556214],[41.3729004,2.1556596]],"base":0.31,"top":2.76,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

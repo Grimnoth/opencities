@@ -1,0 +1,87 @@
+{
+ "id": "w475691353",
+ "name": "Parish building of the basilica",
+ "by": "rajivjc",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/475691353",
+  "https://commons.wikimedia.org/wiki/File:Church_manjumatha1.jpg"
+ ],
+ "notes": "Drawn with three floors, and two under a tiled roof beside the bell tower, as a photo shows it. The usual guess for a building this wide was 15 m. Its height and where the lower part ends are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     10.1679662,
+     76.1830267
+    ],
+    [
+     10.1678584,
+     76.1830723
+    ],
+    [
+     10.1678944,
+     76.1831545
+    ],
+    [
+     10.1679977,
+     76.1831111
+    ]
+   ],
+   "top": 6.6,
+   "roof": "gable",
+   "roofHeight": 2.2,
+   "wall": "#d9cbe0",
+   "roofColor": "#a2513a",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     10.1679977,
+     76.1831111
+    ],
+    [
+     10.1678944,
+     76.1831545
+    ],
+    [
+     10.1679303,
+     76.1832366
+    ],
+    [
+     10.1680291,
+     76.1831955
+    ]
+   ],
+   "top": 10.4,
+   "wall": "#d9cbe0",
+   "roofColor": "#b9b2b4",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     10.1681055,
+     76.1830632
+    ],
+    [
+     10.1679977,
+     76.1831088
+    ],
+    [
+     10.1680291,
+     76.1831955
+    ],
+    [
+     10.1681369,
+     76.1831499
+    ]
+   ],
+   "top": 10.4,
+   "wall": "#d9cbe0",
+   "roofColor": "#b9b2b4",
+   "windows": "separate"
+  }
+ ]
+}

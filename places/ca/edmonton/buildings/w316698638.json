@@ -1,0 +1,65 @@
+{
+ "id": "w316698638",
+ "name": "102 A Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 102,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/316698638"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.54393,
+     -113.492765
+    ],
+    [
+     53.543966,
+     -113.49222
+    ],
+    [
+     53.54424,
+     -113.492266
+    ],
+    [
+     53.544209,
+     -113.49281
+    ]
+   ],
+   "base": 8,
+   "top": 99,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.544039,
+     -113.49264
+    ],
+    [
+     53.544057,
+     -113.492364
+    ],
+    [
+     53.544147,
+     -113.492381
+    ],
+    [
+     53.544129,
+     -113.492656
+    ]
+   ],
+   "base": 99,
+   "top": 102,
+   "windows": "none"
+  }
+ ]
+}

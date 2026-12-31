@@ -1,0 +1,15 @@
+{
+  "id": "w1298093613",
+  "name": "Edifici a prop de la plaça de las Navas",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3743338,2.1592462],[41.3742934,2.1592282],[41.3742709,2.159348],[41.3743922,2.1593899],[41.3744147,2.1592881],[41.3744236,2.1592941],[41.3744012,2.1593899],[41.3744371,2.1594078],[41.3744641,2.1592881],[41.3743473,2.1592522]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3743913,2.1593896],[41.3744146,2.1592883],[41.3744156,2.1592732],[41.3743856,2.159264],[41.3742929,2.1592306],[41.3742712,2.1593463]],"base":4,"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

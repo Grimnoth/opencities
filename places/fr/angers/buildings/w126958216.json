@@ -1,0 +1,26 @@
+{
+  "id": "w126958216",
+  "name": "Résidence de La Morellerie",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 22.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126958216",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 58.285 m NGF, median ground 36.298 m. A row of raised enclosures punctuates the long roof. The short end projects only 1.8 m above ground. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.453472,-0.544838],[47.453452,-0.544938],[47.453377,-0.544905],[47.453369,-0.544943],[47.452766,-0.544674],[47.452794,-0.544543]],"top":1.8,"wall":"#ded4bf","windows":"none","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4527678,-0.5446748],[47.453369,-0.544943],[47.453377,-0.544905],[47.453383,-0.5449076],[47.4534032,-0.5448081],[47.4527945,-0.5445432]],"base":1.8,"top":20.2,"wall":"#e7decb","windows":"separate","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4528479,-0.5446505],[47.4528712,-0.5446746],[47.4528768,-0.5446702],[47.4528859,-0.5446257],[47.45286,-0.5446143]],"base":20.2,"top":22.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4530036,-0.5446707],[47.4529932,-0.5447216],[47.4530277,-0.5447368],[47.4530381,-0.544686]],"base":20.2,"top":22.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.453126,-0.5447387],[47.4531506,-0.5447565],[47.4531454,-0.5447819],[47.4531756,-0.5447952],[47.4531816,-0.5447425]],"base":20.2,"top":22.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.453289,-0.5448384],[47.4533037,-0.5448587],[47.4533179,-0.5448581],[47.4533261,-0.5448409],[47.4533338,-0.5448028],[47.4533092,-0.544785]],"base":20.2,"top":22.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

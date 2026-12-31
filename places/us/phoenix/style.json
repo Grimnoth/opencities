@@ -1,0 +1,11 @@
+{
+  "about": "Sand, tan and cream stucco with pale concrete, white and pale flat roofs downtown, and clay and tan tiles on the houses, on dry desert ground. The ground, road and plant colors are Scottsdale's, so the two maps meet without a seam. Typical for the area, not measured.",
+  "walls": ["#d6c3a4", "#e2d6c1", "#bfa283", "#cfc3b2", "#b3977b", "#e3d8c7", "#c6ab8b"],
+  "roofs": ["#dedad2", "#cbc4b7", "#b3aa9c"],
+  "ground": "#b3a288",
+  "road": "#6d6a68",
+  "green": "#73824f",
+  "tiles": ["#a8674a", "#b4785a", "#94614c", "#b08a6c", "#bfa184"],
+  "glass": 0.45,
+  "clear": 30000
+}

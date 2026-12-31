@@ -1,0 +1,400 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n11513957771",
+      "name": "Ganapati Vaidik Puja Store",
+      "kind": "antiques",
+      "at": [
+        26.97041,
+        87.34366
+      ],
+      "address": "Buss park-Hulak tol-Char chautara"
+    },
+    {
+      "id": "n13907431301",
+      "name": "Excel Development Bank",
+      "kind": "bank",
+      "at": [
+        26.97163,
+        87.34391
+      ]
+    },
+    {
+      "id": "n13907431501",
+      "name": "Balaji Jewels",
+      "kind": "jewelry",
+      "at": [
+        26.97178,
+        87.34388
+      ]
+    },
+    {
+      "id": "n4301527680",
+      "name": "IME",
+      "kind": "bank",
+      "at": [
+        26.97613,
+        87.34296
+      ]
+    },
+    {
+      "id": "n4301527682",
+      "name": "Yield Mobile Store",
+      "kind": "mobile_phone",
+      "at": [
+        26.97778,
+        87.34254
+      ]
+    },
+    {
+      "id": "n6784475629",
+      "name": "Suyog bank",
+      "kind": "bank",
+      "at": [
+        26.98042,
+        87.33834
+      ]
+    },
+    {
+      "id": "n9780424144",
+      "name": "NIC Asia Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97379,
+        87.34359
+      ]
+    },
+    {
+      "id": "n9780424145",
+      "name": "Sunrise Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97306,
+        87.34369
+      ]
+    },
+    {
+      "id": "n9780424146",
+      "name": "Nepal Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.96985,
+        87.34357
+      ]
+    },
+    {
+      "id": "n9780424147",
+      "name": "Siddhartha Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.96992,
+        87.34349
+      ]
+    },
+    {
+      "id": "n9780424148",
+      "name": "Machhapuchchhre Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97079,
+        87.3438
+      ]
+    },
+    {
+      "id": "n9780424149",
+      "name": "Garima Bikash Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97167,
+        87.34389
+      ]
+    },
+    {
+      "id": "n9780424150",
+      "name": "Muktinath Bikash Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97251,
+        87.34371
+      ]
+    },
+    {
+      "id": "n9780424151",
+      "name": "Saptakoshi Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.9748,
+        87.34361
+      ]
+    },
+    {
+      "id": "n9780424152",
+      "name": "Shangri-la Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97612,
+        87.34311
+      ]
+    },
+    {
+      "id": "n9780424153",
+      "name": "Agricultural Development Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.9781,
+        87.34232
+      ]
+    },
+    {
+      "id": "n9780424154",
+      "name": "Rastriya Banijya Bank Limited",
+      "kind": "bank",
+      "at": [
+        26.97354,
+        87.34391
+      ]
+    },
+    {
+      "id": "n9780424155",
+      "name": "Arambha chautaari laghubitta Bitiya Sanstha Limited",
+      "kind": "bank",
+      "at": [
+        26.9917,
+        87.33641
+      ]
+    },
+    {
+      "id": "n9794285032",
+      "name": "cereals and tubers",
+      "kind": "food_court",
+      "at": [
+        26.98333,
+        87.33333
+      ]
+    },
+    {
+      "id": "n9796221001",
+      "name": "Hotel Pacific-3",
+      "kind": "restaurant",
+      "at": [
+        26.98052,
+        87.34147
+      ]
+    },
+    {
+      "id": "n9796221002",
+      "name": "Cazuela Hotel and lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98055,
+        87.3411
+      ]
+    },
+    {
+      "id": "n9796221003",
+      "name": "Mahalaxmi Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98056,
+        87.34128
+      ]
+    },
+    {
+      "id": "n9796221004",
+      "name": "Letang Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98039,
+        87.34139
+      ]
+    },
+    {
+      "id": "n9796221005",
+      "name": "Hotel Murchunga Int'l Pvt. Ltd.",
+      "kind": "restaurant",
+      "at": [
+        26.97935,
+        87.34476
+      ]
+    },
+    {
+      "id": "n9796221006",
+      "name": "Hotel Parichaya",
+      "kind": "restaurant",
+      "at": [
+        26.97496,
+        87.34379
+      ]
+    },
+    {
+      "id": "n9796221007",
+      "name": "Parijaat Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.97499,
+        87.34352
+      ]
+    },
+    {
+      "id": "n9796221008",
+      "name": "Hotel Goodwill",
+      "kind": "restaurant",
+      "at": [
+        26.97527,
+        87.34312
+      ]
+    },
+    {
+      "id": "n9796221009",
+      "name": "Hotel Laaligurans and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.97167,
+        87.34406
+      ]
+    },
+    {
+      "id": "n9796221010",
+      "name": "Anish Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.97018,
+        87.34418
+      ]
+    },
+    {
+      "id": "n9796221011",
+      "name": "Pinnacle Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.96836,
+        87.34489
+      ]
+    },
+    {
+      "id": "n9796221012",
+      "name": "Dhankuta View and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.9684,
+        87.34449
+      ]
+    },
+    {
+      "id": "n9796221013",
+      "name": "Gajurmukhi Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.97131,
+        87.34364
+      ]
+    },
+    {
+      "id": "n9796221015",
+      "name": "Hotel",
+      "kind": "restaurant",
+      "at": [
+        26.96967,
+        87.34367
+      ]
+    },
+    {
+      "id": "n9796221016",
+      "name": "New Kanchanjunga Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.97055,
+        87.34367
+      ]
+    },
+    {
+      "id": "n9796238917",
+      "name": "Triveni Hotel",
+      "kind": "restaurant",
+      "at": [
+        26.97078,
+        87.34388
+      ]
+    },
+    {
+      "id": "n9796238918",
+      "name": "Hotel Suravi",
+      "kind": "restaurant",
+      "at": [
+        26.97351,
+        87.34446
+      ]
+    },
+    {
+      "id": "n9796238919",
+      "name": "Pokharel Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98727,
+        87.34098
+      ]
+    },
+    {
+      "id": "n9796238920",
+      "name": "Aale Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98902,
+        87.33991
+      ]
+    },
+    {
+      "id": "n9796238921",
+      "name": "Sawal Rana Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98944,
+        87.33983
+      ]
+    },
+    {
+      "id": "n9796238922",
+      "name": "Loksewa Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        26.98939,
+        87.33949
+      ]
+    },
+    {
+      "id": "n9796238923",
+      "name": "Sumina Hotel and Lodge",
+      "kind": "restaurant",
+      "at": [
+        27.00162,
+        87.33084
+      ]
+    },
+    {
+      "id": "w1054350427",
+      "name": "KAUSTUBHI COMPUTERS",
+      "kind": "computer",
+      "at": [
+        26.97339,
+        87.34379
+      ],
+      "address": "DHANKUTA-7 HULAKTOLE",
+      "hours": "Su-Fr 08:00-18:00"
+    },
+    {
+      "id": "w840981560",
+      "name": "Madhu Ganga Movie Hall",
+      "kind": "cinema",
+      "at": [
+        26.97347,
+        87.34428
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import sharp from "sharp";
-import { FURTHEST, kindOf, qualifies, reachOf, slug } from "../src/builder/places.mjs";
+import { FURTHEST, kindOf, qualifies, reachOf, slug, townIn } from "../src/builder/places.mjs";
 import { clearHaze, stepFor } from "../src/builder/ground.mjs";
 import { buildScene, halfOf, includeCompleted } from "../src/builder/scene.mjs";
-import { clip, join, landFrom } from "../src/builder/shapes.mjs";
+import { clip, coastReach, join, landFrom } from "../src/builder/shapes.mjs";
 import { area, project, tidy } from "../src/builder/geo.mjs";
 import { leaves, treetops } from "../src/builder/canopy.mjs";
 import { matcher } from "../src/builder/extract.mjs";
@@ -20,15 +20,16 @@ test("a protected area that isn't a national park becomes a park only when a mai
   assert.equal(kindOf({ extratags: { boundary: "national_park" } }, false, false), "park");
 });
 
-test("the size rule", () => {
+test("every city, town and village belongs on the map, however small", () => {
   assert.ok(qualifies({ name: "A", kind: "city", population: 5000 }).ok);
-  assert.ok(!qualifies({ name: "A", kind: "city", population: 4999 }).ok);
-  assert.ok(qualifies({ name: "A", kind: "city", population: 900, colleges: 1 }).ok);
-  assert.ok(!qualifies({ name: "A", kind: "city" }).ok);
+  assert.ok(qualifies({ name: "A", kind: "city", population: 40 }).ok);
+  assert.ok(qualifies({ name: "A", kind: "city" }).ok);
   assert.ok(qualifies({ name: "A", kind: "park" }).ok);
   assert.ok(!qualifies({ name: "A", kind: "other", population: 1e6 }).ok);
   assert.equal(reachOf({ kind: "city", population: 3e6 }), 6000);
   assert.equal(reachOf({ kind: "city", population: 5000 }), 1500);
+  assert.equal(reachOf({ kind: "city", population: 40 }), 1500);
+  assert.equal(reachOf({ kind: "city" }), 1500);
   assert.equal(slug("São Paulo"), "sao-paulo");
 });
 
@@ -192,4 +193,33 @@ test("confirmed completions replace stale construction tags only for the listed 
   assert.deepEqual(listedBuilding.tags, { building: "hospital" });
   assert.equal(elsewhere.tags.building, "construction");
   assert.deepEqual(finished.tags, { building: "apartments", height: "32" });
+});
+
+test("a coast that the map file cuts past the map's edge still closes", () => {
+  // Land lies left of the line. The file stops at 18, before the 20 that the coast is drawn to.
+  const cut = [[[0, -30], [0, 18]]];
+  assert.equal(landFrom(cut, 20).length, 0);
+  assert.equal(coastReach(cut, 10, 20), 17);
+  assert.ok(landFrom(cut, 17)[0].every(([x]) => x <= 0));
+  // Neither does it flood when the file stops right past the edge.
+  assert.equal(coastReach([[[0, -30], [0, 10.5]]], 10, 20), 10);
+  // A scrap of an islet, and a coast that ends inside the map, change nothing.
+  assert.equal(coastReach([[[0, -30], [0, 30]], [[11, 0], [11, 0.5], [11.5, 0.5]], [[-5, 5], [-5, 14]]], 10, 20), 20);
+  // A coast that goes on past it, and an island, change nothing.
+  assert.equal(coastReach([[[0, -30], [0, 30]], [[12, 0], [14, 0], [14, 2], [12, 0]]], 10, 20), 20);
+});
+
+test("a city whose coast is cut past its edge is built on land", () => {
+  // Land lies west of the coast, which the file cuts at 1.5 times the reach.
+  const at = (x, y) => ({ lat: 40.8 + y / 111320, lon: -73.8 + x / (111320 * Math.cos(40.8 * Math.PI / 180)) });
+  const ground = [{ type: "way", id: 1, tags: { natural: "coastline" }, geometry: [at(500, -2500), at(500, 0), at(500, 1500)] }];
+  const { scene } = buildScene({ center: [40.8, -73.8], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground, beyond: true } });
+  assert.ok(scene.land?.length > 0, "the land is there");
+});
+
+test("A town goes before the district that shares its name, and never one from somewhere else", () => {
+  const district = { name: "Siraha", addresstype: "county", address: { country_code: "np" }, boundingbox: ["26.5", "26.9", "86.1", "86.5"], extratags: { population: "740000" } }, town = { name: "Siraha", addresstype: "town", lat: "26.65", lon: "86.2" }, far = { ...town, lat: "10", lon: "10" };
+  assert.equal(townIn([district, far, town]), town); assert.equal(townIn([district, far]), district);
+  const paris = { name: "Paris", addresstype: "city" }; assert.equal(townIn([paris, town]), paris); assert.equal(townIn([]), undefined);
+  const york = { ...district, name: "York", address: { country_code: "gb" } }; assert.equal(townIn([york, { ...town, name: "York" }]), york, "a British city is a district of its own");
 });

@@ -1,0 +1,18 @@
+{
+  "id": "w249408749",
+  "name": "95 B Carrer de Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n12880389701. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3801234,2.1599945],[41.3800605,2.1599167],[41.3798719,2.1601681],[41.3799303,2.1602519]],"top":24,"wall":"#c9a28a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3798992,2.1602093],[41.3799274,2.1602498],[41.3799287,2.1602482],[41.3799005,2.1602077]],"top":3.56,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3799187,2.160239],[41.3799257,2.1602491],[41.3799266,2.160248],[41.3799195,2.1602379]],"top":3.25,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3798997,2.1602114],[41.3799178,2.1602373],[41.3799185,2.1602364],[41.3799005,2.1602105]],"base":0.46,"top":3.25,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

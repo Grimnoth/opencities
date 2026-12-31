@@ -1,0 +1,119 @@
+{
+ "id": "w110364022",
+ "name": "One London Place",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 114,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/110364022"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985673,
+     -81.246898
+    ],
+    [
+     42.985655,
+     -81.246972
+    ],
+    [
+     42.985538,
+     -81.24691
+    ],
+    [
+     42.985448,
+     -81.246652
+    ],
+    [
+     42.985421,
+     -81.246634
+    ],
+    [
+     42.98548,
+     -81.246437
+    ],
+    [
+     42.985543,
+     -81.246474
+    ],
+    [
+     42.985695,
+     -81.246388
+    ],
+    [
+     42.985709,
+     -81.246327
+    ],
+    [
+     42.985812,
+     -81.24637
+    ],
+    [
+     42.985844,
+     -81.24648
+    ],
+    [
+     42.985722,
+     -81.246922
+    ]
+   ],
+   "top": 107,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985766,
+     -81.246512
+    ],
+    [
+     42.985669,
+     -81.246866
+    ],
+    [
+     42.985494,
+     -81.246777
+    ],
+    [
+     42.985592,
+     -81.246422
+    ]
+   ],
+   "base": 107,
+   "top": 111,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.98569,
+     -81.246667
+    ],
+    [
+     42.985671,
+     -81.246737
+    ],
+    [
+     42.985617,
+     -81.246709
+    ],
+    [
+     42.985636,
+     -81.24664
+    ]
+   ],
+   "base": 111,
+   "top": 114,
+   "windows": "none"
+  }
+ ]
+}

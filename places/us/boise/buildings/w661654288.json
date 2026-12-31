@@ -1,0 +1,243 @@
+{
+ "id": "w661654288",
+ "name": "Boise Union Depot",
+ "by": "tbrecheisen",
+ "shapeSources": [
+  "https://www.usgs.gov/3d-elevation-program",
+  "https://www.openstreetmap.org/way/661654288"
+ ],
+ "notes": "A simple shape. The outline is OpenStreetMap's, and the height of the hall, the wings and the tower is measured in the public USGS 3DEP laser scan of 2024. Colors and window kinds are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.6021289,
+     -116.215088
+    ],
+    [
+     43.6020099,
+     -116.2148034
+    ],
+    [
+     43.6021266,
+     -116.2147103
+    ],
+    [
+     43.6022456,
+     -116.214995
+    ]
+   ],
+   "top": 13.6,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 3.4
+  },
+  {
+   "outline": [
+    [
+     43.6021403,
+     -116.2151649
+    ],
+    [
+     43.6021134,
+     -116.2151004
+    ],
+    [
+     43.6022581,
+     -116.2149851
+    ],
+    [
+     43.602285,
+     -116.2150495
+    ]
+   ],
+   "top": 10.6,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 4.4
+  },
+  {
+   "outline": [
+    [
+     43.6019944,
+     -116.2148158
+    ],
+    [
+     43.6019652,
+     -116.2147459
+    ],
+    [
+     43.602071,
+     -116.2146616
+    ],
+    [
+     43.6021002,
+     -116.2147314
+    ]
+   ],
+   "top": 10.6,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 4.4
+  },
+  {
+   "outline": [
+    [
+     43.6019807,
+     -116.2147335
+    ],
+    [
+     43.6018774,
+     -116.2144864
+    ],
+    [
+     43.6019879,
+     -116.2143984
+    ],
+    [
+     43.6020912,
+     -116.2146455
+    ]
+   ],
+   "top": 8,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.8
+  },
+  {
+   "outline": [
+    [
+     43.6018587,
+     -116.2145013
+    ],
+    [
+     43.6018264,
+     -116.214424
+    ],
+    [
+     43.6020256,
+     -116.2142652
+    ],
+    [
+     43.6020579,
+     -116.2143425
+    ]
+   ],
+   "top": 6.8,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.6
+  },
+  {
+   "outline": [
+    [
+     43.6021104,
+     -116.2147633
+    ],
+    [
+     43.6020718,
+     -116.214671
+    ],
+    [
+     43.6021387,
+     -116.2146176
+    ],
+    [
+     43.6021773,
+     -116.21471
+    ]
+   ],
+   "top": 24,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     43.6021091,
+     -116.2147701
+    ],
+    [
+     43.6020669,
+     -116.2146691
+    ],
+    [
+     43.60214,
+     -116.2146108
+    ],
+    [
+     43.6021822,
+     -116.2147118
+    ]
+   ],
+   "base": 24,
+   "top": 24.7,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     43.602112,
+     -116.2147549
+    ],
+    [
+     43.6020779,
+     -116.2146732
+    ],
+    [
+     43.602137,
+     -116.2146261
+    ],
+    [
+     43.6021712,
+     -116.2147077
+    ]
+   ],
+   "base": 24.7,
+   "top": 29,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     43.6021111,
+     -116.21476
+    ],
+    [
+     43.6020742,
+     -116.2146719
+    ],
+    [
+     43.602138,
+     -116.214621
+    ],
+    [
+     43.6021749,
+     -116.2147091
+    ]
+   ],
+   "base": 29,
+   "top": 31.3,
+   "wall": "#e9dfca",
+   "roofColor": "#a65d42",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 2
+  }
+ ]
+}

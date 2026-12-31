@@ -138,7 +138,9 @@ const flatPits = [], pits = CUTS.map(({ name, edge, regions, stairs = [] }) => {
 });
 putPits((name) => name.startsWith("W-Z Route"), pits);
 {
-  const tunnels = BORES.map(([a, b]) => ({ from: latlon(ROAD[a]), to: latlon(ROAD[b]), levels: [0], width: TUNNEL.width, approach: 1.5, bare: true }));
+  // The two rows of lamps that warsaw-wz.mjs hangs, 46 in each.
+  const LAMPS = { every: 4.2, across: 0.3, up: 5, color: "#ffb765" };
+  const tunnels = BORES.map(([a, b]) => ({ from: latlon(ROAD[a]), to: latlon(ROAD[b]), levels: [0], width: TUNNEL.width, approach: 1.5, bare: true, lamps: LAMPS }));
   const text = readFileSync(`${folder}place.json`, "utf8").replace(/ {2}"tunnels": \[\n[^]*?\n {2}\],\n/, "");
   writeFileSync(`${folder}place.json`, text.replace('  "pits": [', () => `  "tunnels": [\n${tunnels.map((t) => `    ${JSON.stringify(t)}`).join(",\n")}\n  ],\n  "pits": [`));
 }

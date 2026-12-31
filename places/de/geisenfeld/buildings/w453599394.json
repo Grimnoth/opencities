@@ -1,0 +1,119 @@
+{
+ "id": "w453599394",
+ "name": "Building on Regensburger Straße",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=131180749250323",
+  "https://www.mapillary.com/app/?pKey=555743925503194"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6862911,
+     11.6130602
+    ],
+    [
+     48.6862893,
+     11.6130426
+    ],
+    [
+     48.6862657,
+     11.613051
+    ],
+    [
+     48.6862629,
+     11.6130239
+    ],
+    [
+     48.6863244,
+     11.6130092
+    ],
+    [
+     48.6863206,
+     11.613053
+    ]
+   ],
+   "top": 5.75,
+   "roofColor": "#7c4a38",
+   "roof": "slope",
+   "roofHeight": 0.29,
+   "slopeToward": 257,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6862893,
+     11.6130426
+    ],
+    [
+     48.6862911,
+     11.6130602
+    ],
+    [
+     48.6862902,
+     11.6130605
+    ],
+    [
+     48.6863015,
+     11.6131632
+    ],
+    [
+     48.686267,
+     11.6131721
+    ],
+    [
+     48.6862558,
+     11.6130648
+    ],
+    [
+     48.6862668,
+     11.6130621
+    ],
+    [
+     48.6862657,
+     11.613051
+    ]
+   ],
+   "top": 6.64,
+   "roofColor": "#7c4a38",
+   "roof": "slope",
+   "roofHeight": 0.51,
+   "slopeToward": 258,
+   "wall": "#efe9d6",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6863114,
+     11.6131607
+    ],
+    [
+     48.6863015,
+     11.6131632
+    ],
+    [
+     48.6862977,
+     11.6131257
+    ],
+    [
+     48.6863078,
+     11.6131237
+    ],
+    [
+     48.6863141,
+     11.6131281
+    ]
+   ],
+   "top": 7.15,
+   "roofColor": "#7c4a38",
+   "wall": "#efe9d6",
+   "windows": "separate"
+  }
+ ]
+}

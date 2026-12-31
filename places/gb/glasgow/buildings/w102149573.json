@@ -1,0 +1,87 @@
+{
+ "id": "w102149573",
+ "name": "Scott Monument",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/102149573"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Only its height is measured, and the column's shape is estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8611419, -4.2502092],
+    [55.8611324, -4.2501278],
+    [55.8611781, -4.2501108],
+    [55.8611876, -4.2501922]
+   ],
+   "top": 3,
+   "windows": "none",
+   "wall": "#9b8e76",
+   "roofColor": "#8d9396"
+  },
+  {
+   "outline": [
+    [55.8611482, -4.2501922],
+    [55.8611419, -4.2501389],
+    [55.8611718, -4.2501278],
+    [55.8611781, -4.2501811]
+   ],
+   "base": 3,
+   "top": 6.4,
+   "windows": "none",
+   "wall": "#a89a80",
+   "roofColor": "#8d9396"
+  },
+  {
+   "outline": [
+    [55.8611619, -4.2501419],
+    [55.8611685, -4.2501496],
+    [55.8611702, -4.2501634],
+    [55.8611658, -4.2501752],
+    [55.8611581, -4.2501781],
+    [55.8611515, -4.2501704],
+    [55.8611498, -4.2501566],
+    [55.8611542, -4.2501448]
+   ],
+   "base": 6.4,
+   "top": 22.6,
+   "windows": "none",
+   "wall": "#a89a80",
+   "roofColor": "#8d9396"
+  },
+  {
+   "outline": [
+    [55.8611489, -4.2501903],
+    [55.861143, -4.2501402],
+    [55.8611711, -4.2501297],
+    [55.861177, -4.2501798]
+   ],
+   "base": 22.6,
+   "top": 23.5,
+   "windows": "none",
+   "wall": "#a89a80",
+   "roofColor": "#8d9396"
+  },
+  {
+   "outline": [
+    [55.8611609, -4.2501513],
+    [55.8611641, -4.250155],
+    [55.8611649, -4.2501616],
+    [55.8611628, -4.2501673],
+    [55.8611591, -4.2501687],
+    [55.8611559, -4.250165],
+    [55.8611551, -4.2501584],
+    [55.8611572, -4.2501527]
+   ],
+   "base": 23.5,
+   "top": 27,
+   "windows": "none",
+   "wall": "#8d8069",
+   "roofColor": "#8d9396",
+   "roof": "dome",
+   "roofHeight": 0.5
+  }
+ ]
+}

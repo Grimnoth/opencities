@@ -1,0 +1,22 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-28","timeZone":"Europe/Paris","raised":{},"buried":[],"shops":[
+{"id":"n11024951215","name":"Aile Chaude","kind":"fast_food","at":[44.88895,6.44697],"cuisine":"sandwich;syrian","address":"4090 Route d'Ailefroide","hours":"Mo-Su 12:00-18:00; Jun-Sep","checked":"2025-06-01"},
+{"id":"n11999538217","name":"Épicerie Café du Vénéon","kind":"bar","at":[44.93257,6.2923],"website":"https://www.oisans.com/commerce-service/epicerie-cafe-sports-du-veneon"},
+{"id":"n12100076479","name":"ALT.1500","kind":"fast_food","at":[44.8883,6.44559],"cuisine":"pizza;kebab;burger;ice_cream;sandwich","hours":"Mo-Su 10:00-22:00","checked":"2025-06-01"},
+{"id":"n12106470341","name":"Engilberge","kind":"restaurant","at":[44.8886,6.44512],"website":"https://www.hotel-engilberge.com/resto-truite-ailefroide-hautesalpes-paca"},
+{"id":"n12121227027","name":"Le Jardin du Moulin","kind":"farm","at":[45.03637,6.35211]},
+{"id":"n12506976102","name":"A'Roma tica","kind":"fast_food","at":[44.89099,6.44631],"cuisine":"italian","hours":"Sep-Jun off"},
+{"id":"n12964002945","name":"PIZZA artisanales","kind":"food_court","at":[44.88686,6.44725],"hours":"Mo-Su 18:00-21:00"},
+{"id":"n13098325259","name":"Atelier du Lautaret","kind":"honey","at":[45.03556,6.40161],"website":"https://latelierdulautaret.fr/"},
+{"id":"n1400896462","name":"Le Fourney","kind":"restaurant","at":[44.93258,6.29314]},
+{"id":"n1920072988","name":"Le Pas de l'Ane","kind":"restaurant","at":[45.03084,6.36255],"cuisine":"pizza;french","website":"https://gitelepasdelane.com/","hours":"12:00-14:00,19:00-20:00","checked":"2026-07-11"},
+{"id":"n279480530","name":"Sherpa","kind":"convenience","at":[44.88688,6.44679],"website":"https://www.sherpa.net/en/stores/aile-froide","hours":"Mo-Su 08:00-12:30,15:30-19:00","checked":"2025-06-01"},
+{"id":"n279480536","name":"L'écrins sports Ailefroide","kind":"outdoor","at":[44.88709,6.44685],"hours":"Mo-Su 08:30-19:00","checked":"2024-08-06"},
+{"id":"n2823299118","name":"Café - Brasserie","kind":"bar","at":[45.03495,6.4056],"checked":"2025-07-12"},
+{"id":"n2975584204","name":"Le Mousqueton","kind":"outdoor","at":[44.88822,6.44566],"hours":"Mo-Su,PH 09:00-19:00","checked":"2024-08-09"},
+{"id":"n7826579518","name":"La Ferme","kind":"bar","at":[45.03484,6.40471]},
+{"id":"n7826579519","name":"D'un versant à l'autre...","kind":"gift","at":[45.03495,6.40488]},
+{"id":"n9930166479","name":"Bicy Fruit","kind":"fast_food","at":[44.88816,6.44573],"checked":"2024-08-06"},
+{"id":"w149040300","name":"Chalet La Tourmente","kind":"gift","at":[45.03472,6.40523],"checked":"2025-07-12"},
+{"id":"w64200880","name":"La P'tite Dalle","kind":"fast_food","at":[44.8878,6.44558],"cuisine":"friture;pancake;sausage;ice_cream","address":"3915 Route d'Ailefroide","hours":"Mo-Su,PH 12:00-19:00","checked":"2024-08-09"},
+{"id":"w787400569","name":"La Cabine","kind":"restaurant","at":[45.01008,6.26311],"cuisine":"regional;pizza","hours":"Mo-Su 09:00-16:00"}
+]}

@@ -1,0 +1,11 @@
+{
+  "about": "Cream limestone and plaster, with gray zinc roofs.",
+  "front": { "bay": 3.2, "inset": 0.26, "sill": 0.18, "frame": 0.16, "brick": 1.9, "balconies": true },
+  "walls": ["#dccba8", "#d2c09b", "#e0d4b8", "#d6c5a2", "#c9b998", "#dccfb3"],
+  "roofs": ["#8f979d", "#7f888f", "#a3a8aa"],
+  "ground": "#aba292",
+  "road": "#6b6a69",
+  "green": "#5f7a48",
+  "glass": 0.2,
+  "photo": 0.35
+}

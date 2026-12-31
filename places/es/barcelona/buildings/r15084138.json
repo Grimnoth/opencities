@@ -1,0 +1,18 @@
+{
+  "id": "r15084138",
+  "name": "Edifici a l’avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n11032312998. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3752636,2.1660171],[41.3751513,2.1660171],[41.3751513,2.1662266],[41.3752905,2.1662266],[41.3752995,2.1662027],[41.3752995,2.1660171],[41.3752905,2.1660171]],"top":24.5,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3751502,2.166088],[41.3751502,2.166152],[41.375152,2.166152],[41.375152,2.166088]],"top":3.73,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3751494,2.166134],[41.3751494,2.16615],[41.3751505,2.16615],[41.3751505,2.166134]],"top":3.42,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3751496,2.16609],[41.3751496,2.16611],[41.3751506,2.16611],[41.3751506,2.16609]],"base":0.46,"top":3.42,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3751496,2.1661119],[41.3751496,2.1661319],[41.3751506,2.1661319],[41.3751506,2.1661119]],"base":0.46,"top":3.42,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

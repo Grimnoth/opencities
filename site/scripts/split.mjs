@@ -1,8 +1,8 @@
 // Moves a pull request's own lines out of the lists that every city used to share, into the files that belong to its city.
 //   npm run split -- ../opencities-pr-116   a folder with the pull request's branch checked out, before main is merged in
 // `npm run review` does this by itself. It makes one commit there, and never pushes. Whatever it can't place stays where it was, and it says so.
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { must, run } from "./pull-request.mjs";
 import { blocksOf, cityFile, creditedIn, gained, importsOf, placeOf, readRecords, uses, writeRecords } from "./split-lists.mjs";
@@ -29,13 +29,21 @@ export function lessonsIn(diff, after) {
   return found;
 }
 
+/** Where file `f` is inside folder `at`, or an error when its name leads outside, or through a symbolic link on the way, since names here come from the pull request. */
+export function within(at, f) {
+  const top = realpathSync(at), rel = relative(top, resolve(top, f));
+  if (!rel || rel.startsWith("..") || isAbsolute(rel)) throw new Error(`${f} is outside ${at}, so nothing was written there.`);
+  let p = top;
+  for (const part of rel.split(sep)) if (lstatSync((p = join(p, part)), { throwIfNoEntry: false })?.isSymbolicLink()) throw new Error(`${f} goes through a symbolic link, so nothing was written there.`);
+  return p;
+}
 /** Returns what it moved, and what a person still has to look at. Null when the branch already has a file for each city. */
 export async function split(at, main = "origin/main") {
   if (existsSync(join(at, BUILDER, "cities"))) return null;
   if (await must("git", ["status", "--porcelain"], { cwd: at })) throw new Error(`${at} has changes that aren't in a commit.`);
   const base = await must("git", ["merge-base", "HEAD", main], { cwd: at }), moved = [], look = [], places = placesIn(at);
   const now = (f) => readFileSync(join(at, f), "utf8"), was = async (f) => (await run("git", ["show", `${base}:${f}`], { cwd: at })).out + "\n";
-  const save = (f, text) => { mkdirSync(dirname(join(at, f)), { recursive: true }); writeFileSync(join(at, f), text); };
+  const save = (f, text) => { const to = within(at, f); mkdirSync(dirname(to), { recursive: true }); writeFileSync(to, text); };
   const changed = (await must("git", ["diff", "--name-only", base, "HEAD"], { cwd: at })).split("\n");
 
   if (changed.includes(RECORDS)) {

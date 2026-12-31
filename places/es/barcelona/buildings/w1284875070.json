@@ -1,0 +1,17 @@
+{
+  "id": "w1284875070",
+  "name": "Edifici al carrer de Blai",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13250807141. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3745269,2.1625329],[41.374491,2.1625089],[41.3744686,2.1625688],[41.3746123,2.1626706],[41.3746258,2.1625987],[41.3745314,2.1625389]],"top":28,"wall":"#dccbaa","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3744861,2.1625189],[41.374469,2.1625644],[41.3744706,2.1625655],[41.3744877,2.1625199]],"top":3.23,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3744732,2.1625507],[41.3744689,2.1625621],[41.37447,2.1625628],[41.3744743,2.1625514]],"top":2.92,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3744849,2.1625203],[41.3744741,2.162549],[41.374475,2.1625496],[41.3744858,2.1625209]],"base":0.46,"top":2.92,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

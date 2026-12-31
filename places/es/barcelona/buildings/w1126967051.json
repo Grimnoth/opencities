@@ -1,0 +1,17 @@
+{
+  "id": "w1126967051",
+  "name": "Edifici a prop del carrer de Tamarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3760765,2.1569533],[41.3760316,2.1568934],[41.3758699,2.157109],[41.3759148,2.1571688],[41.3760406,2.1569952],[41.376072,2.1569593]],"top":7.4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3759053,2.1570618],[41.3759234,2.1570865],[41.3759184,2.157093],[41.3759449,2.1571273],[41.37604,2.156996],[41.3760169,2.1569652],[41.3759832,2.1570089],[41.375964,2.1569835]],"base":7.4,"top":34.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3760262,2.1569007],[41.3759833,2.1569579],[41.3760024,2.1569838],[41.3760169,2.1569652],[41.37604,2.156996],[41.3760707,2.1569609]],"base":7.4,"top":31.11,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3759299,2.157148],[41.3759029,2.157113],[41.3759234,2.1570865],[41.3759053,2.1570618],[41.3758699,2.157109],[41.3759131,2.1571665]],"base":7.4,"top":27.73,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

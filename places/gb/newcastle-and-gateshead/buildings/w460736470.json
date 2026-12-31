@@ -1,0 +1,42 @@
+{
+ "id": "w460736470",
+ "name": "Tower at Cruddas Park",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/460736470"
+ ],
+ "notes": "The tower's height is from the laser scan. Its color is a guess.",
+ "sections": [
+  {
+   "outline": [
+    [
+     54.965573,
+     -1.63719
+    ],
+    [
+     54.965964,
+     -1.637339
+    ],
+    [
+     54.965932,
+     -1.637589
+    ],
+    [
+     54.965541,
+     -1.63744
+    ]
+   ],
+   "top": 71.5,
+   "wall": "#cfcac0",
+   "windows": "separate"
+  }
+ ],
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 71.5,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ }
+}

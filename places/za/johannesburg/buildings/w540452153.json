@@ -1,0 +1,130 @@
+{
+  "id": "w540452153",
+  "name": "Carlton Centre",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 222.5,
+      "source": "https://www.skyscrapercenter.com/building/carlton-centre/1218",
+      "checked": "2026-12-29"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/540452153",
+    "https://www.skyscrapercenter.com/building/carlton-centre/1218"
+  ],
+  "notes": "The outline is OpenStreetMap's. The roof is at 201.2 m and the tip at 222.5 m. The plant floors, the mast and the colors are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          -26.20568,
+          28.046848
+        ],
+        [
+          -26.205633,
+          28.04727
+        ],
+        [
+          -26.205129,
+          28.0472
+        ],
+        [
+          -26.205176,
+          28.046778
+        ]
+      ],
+      "top": 192,
+      "wall": "#a9a196",
+      "windows": "separate"
+    },
+    {
+      "outline": [
+        [
+          -26.205672,
+          28.046853
+        ],
+        [
+          -26.205626,
+          28.047263
+        ],
+        [
+          -26.205137,
+          28.047195
+        ],
+        [
+          -26.205183,
+          28.046785
+        ]
+      ],
+      "base": 192,
+      "top": 201.2,
+      "wall": "#8f877c",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -26.205528,
+          28.046945
+        ],
+        [
+          -26.205507,
+          28.047135
+        ],
+        [
+          -26.205281,
+          28.047103
+        ],
+        [
+          -26.205302,
+          28.046913
+        ]
+      ],
+      "base": 201.2,
+      "top": 206,
+      "wall": "#9b9489",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          -26.205404,
+          28.04703
+        ],
+        [
+          -26.205401,
+          28.047028
+        ],
+        [
+          -26.205399,
+          28.047024
+        ],
+        [
+          -26.205401,
+          28.04702
+        ],
+        [
+          -26.205404,
+          28.047018
+        ],
+        [
+          -26.205408,
+          28.04702
+        ],
+        [
+          -26.20541,
+          28.047024
+        ],
+        [
+          -26.205408,
+          28.047028
+        ]
+      ],
+      "base": 206,
+      "top": 222.5,
+      "wall": "#b9b9b6",
+      "windows": "none"
+    }
+  ]
+}

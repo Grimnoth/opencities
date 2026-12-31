@@ -1,0 +1,18 @@
+{
+  "id": "w1298062134",
+  "name": "Edifici a prop del carrer d'Elkano",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3741766,2.1600005],[41.3741362,2.1599885],[41.3741003,2.1601442],[41.3741272,2.1601502],[41.3742844,2.160216],[41.3742664,2.1601861],[41.3742979,2.1600484],[41.3741856,2.1600065]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3741362,2.1599885],[41.3741179,2.1600679],[41.3741425,2.1600772],[41.3741256,2.1601498],[41.3742048,2.1601827],[41.3742089,2.1601632],[41.3741718,2.1601486],[41.3741887,2.1600644],[41.3741759,2.1600598],[41.3741877,2.1600073],[41.3741757,2.1600002]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3742089,2.1601632],[41.3742048,2.1601827],[41.3742258,2.1601915],[41.3742499,2.1600761],[41.3742883,2.1600903],[41.374296,2.1600477],[41.3742404,2.160027],[41.3742342,2.1600581],[41.3742037,2.1600458],[41.3742092,2.1600153],[41.3741877,2.1600073],[41.3741759,2.1600598],[41.3742078,2.1600706],[41.3741897,2.1601558]],"base":4,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3742883,2.1600903],[41.3742499,2.1600761],[41.3742258,2.1601915],[41.3742844,2.160216],[41.3742666,2.1601864]],"base":4,"top":21.08,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3741256,2.1601498],[41.3741425,2.1600772],[41.3741179,2.1600679],[41.3741008,2.1601417]],"base":4,"top":17.67,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

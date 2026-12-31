@@ -1,0 +1,87 @@
+{
+ "id": "w119940674",
+ "name": "600 Proudfoot Lane",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 38,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/119940674"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984087,
+     -81.285669
+    ],
+    [
+     42.983953,
+     -81.285761
+    ],
+    [
+     42.983584,
+     -81.284883
+    ],
+    [
+     42.983697,
+     -81.284797
+    ]
+   ],
+   "top": 34,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.983851,
+     -81.285133
+    ],
+    [
+     42.983926,
+     -81.285301
+    ],
+    [
+     42.983802,
+     -81.285405
+    ],
+    [
+     42.983727,
+     -81.285236
+    ]
+   ],
+   "base": 34,
+   "top": 38,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.984009,
+     -81.285575
+    ],
+    [
+     42.984053,
+     -81.285673
+    ],
+    [
+     42.983985,
+     -81.28573
+    ],
+    [
+     42.983941,
+     -81.285632
+    ]
+   ],
+   "base": 34,
+   "top": 37,
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "w1225918337",
+  "name": "Building",
+  "by": "tbrecheisen",
+  "facts": {
+    "height": {
+      "value": 17,
+      "source": "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json",
+      "checked": "2026-12-26",
+      "corrects": "the map says 60 m, which is the height in feet or a typing mistake"
+    }
+  },
+  "shapeSources": [
+    "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_TX_Central_B2_2017_LAS_2019/ept.json"
+  ],
+  "notes": "The outline is OpenStreetMap's, and the height is the middle of its roof in the public laser scan.",
+  "sections": [
+    {
+      "outline": [
+        [
+          29.424977,
+          -98.4920976
+        ],
+        [
+          29.4249757,
+          -98.4920014
+        ],
+        [
+          29.4248869,
+          -98.4918892
+        ],
+        [
+          29.424765,
+          -98.4919402
+        ],
+        [
+          29.4247447,
+          -98.4920451
+        ],
+        [
+          29.4247828,
+          -98.4921894
+        ],
+        [
+          29.4248484,
+          -98.4922347
+        ],
+        [
+          29.4249336,
+          -98.492202
+        ]
+      ],
+      "top": 17
+    }
+  ]
+}

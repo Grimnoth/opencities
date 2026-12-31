@@ -1,0 +1,17 @@
+{
+  "id": "w150291452",
+  "name": "Abisko Tourist Station",
+  "by": "jgerell",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/150291452",
+    "https://commons.wikimedia.org/wiki/File:Abisko_Turiststation_in_Abisko,_Kiruna,_Norrbottens_l%C3%A4n,_Sweden,_2022_June.jpg",
+    "https://commons.wikimedia.org/wiki/File:Abisko_Turiststation_in_Winter.jpg"
+  ],
+  "notes": "Two brick houses with four floors and low wooden buildings between them. The heights are estimated from the photos. Kept to plain volumes, because we don't know who the architect was.",
+  "sections": [
+    {"outline":[[68.3586803,18.7826066],[68.3584473,18.7823654],[68.3584814,18.7821163],[68.3587144,18.7823575]],"top":16,"roof":"gable","roofHeight":3.6,"roofColor":"#5b5f62","wall":"#b26a48","windows":"separate"},
+    {"outline":[[68.35855,18.784183],[68.358815,18.7844578],[68.3587712,18.7847499],[68.3585059,18.78447]],"top":16,"roof":"gable","roofHeight":3.6,"roofColor":"#5b5f62","wall":"#b26a48","windows":"separate"},
+    {"outline":[[68.3585697,18.7833717],[68.358675,18.783381],[68.3587272,18.782834],[68.3586803,18.7826066],[68.3587144,18.7823575],[68.3587791,18.7826031],[68.3587658,18.7826993],[68.358874,18.7827709],[68.3588433,18.7831115],[68.3588745,18.7831321],[68.3588395,18.7835216],[68.3587891,18.7835191],[68.3587889,18.783624],[68.3586508,18.7836108],[68.3586066,18.784242],[68.3585217,18.7843362],[68.3585364,18.7839808],[68.3585301,18.7835728],[68.3585678,18.7835077]],"top":4.4,"roof":"flat","roofColor":"#5b5f62","wall":"#5e4336","windows":"separate"},
+    {"outline":[[68.3585364,18.7839808],[68.3583755,18.7839012],[68.3583929,18.7835119],[68.3585301,18.7835728]],"top":4.8,"roof":"flat","roofColor":"#5b5f62","wall":"#5e4336","windows":"separate"}
+  ]
+}

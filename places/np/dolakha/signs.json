@@ -1,0 +1,33 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-29","style":"generic",
+"names":[
+["Charikot-Dolakha Road"],
+["Khadichaur - Jiri Highway"],
+["Charikot-Lamabagar Road"],
+["Way to Dolakha Core"],
+["Namdu-Jagu Road"],
+["Namdu-Jugu Road"],
+["Way to Nagdaha and Tamakoshi"],
+["नागदह तामाकोशी मार्ग","Nagdaha Tamakoshi Marga"],
+["Nagdaha - Tamakoshi Road"],
+["Tutepani Marga"]
+],
+"nodes":[
+1518483676,
+1518483774,
+2905402532,
+3254893448,
+3254894037,
+3420169624,
+3420169630,
+9312482366
+],
+"corners":[
+[27.663223,86.048104,0,25.3,1,134.1],
+[27.669028,86.049624,0,43.5,2,115.5],
+[27.677926,86.069665,2,104.9,3,21],
+[27.632455,86.102135,1,16.4,4,80.4],
+[27.639524,86.100109,1,74.4,5,10.1],
+[27.679198,86.103392,6,100.3,7,130.3],
+[27.679501,86.102687,8,55.8,6,37.6],
+[27.667200,86.049158,0,53.2,9,142.3]
+]}

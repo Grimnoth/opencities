@@ -1,0 +1,89 @@
+{
+  "id": "w1300400770",
+  "name": "The Kevel",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 82.5,
+      "source": "https://cdn.halifax.ca/media/75034",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1300400770",
+    "https://cdn.halifax.ca/media/75034"
+  ],
+  "notes": "Newer than the laser scan. The City allows at most 82.5 m, a tower of at most 35 by 35 m and 915 square meters, and street walls of 15 to 22 m, drawn as 16 m. Where the tower stands on the lot is estimated: no plan could be read. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          44.663763,
+          -63.565245
+        ],
+        [
+          44.66331,
+          -63.564578
+        ],
+        [
+          44.663741,
+          -63.564
+        ],
+        [
+          44.664256,
+          -63.564759
+        ],
+        [
+          44.664122,
+          -63.56494
+        ],
+        [
+          44.664105,
+          -63.564916
+        ],
+        [
+          44.664021,
+          -63.565029
+        ],
+        [
+          44.663986,
+          -63.564978
+        ],
+        [
+          44.663964,
+          -63.565008
+        ],
+        [
+          44.663952,
+          -63.564991
+        ]
+      ],
+      "top": 16,
+      "wall": "#c9c5bb",
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          44.663882,
+          -63.564793
+        ],
+        [
+          44.663698,
+          -63.564516
+        ],
+        [
+          44.663895,
+          -63.564257
+        ],
+        [
+          44.664079,
+          -63.564534
+        ]
+      ],
+      "top": 82.5,
+      "wall": "#aeb4b7",
+      "windows": "auto"
+    }
+  ]
+}

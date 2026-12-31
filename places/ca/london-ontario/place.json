@@ -1,0 +1,211 @@
+{
+  "id": "ca/london-ontario",
+  "name": "London",
+  "region": "Ontario",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "伦敦",
+      "region": "安大略"
+    },
+    "es": {
+      "name": "Londres",
+      "region": "Ontario"
+    },
+    "fr": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "ja": {
+      "name": "ロンドン",
+      "region": "オンタリオ州"
+    },
+    "de": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "pt": {
+      "name": "London",
+      "region": "Ontário"
+    },
+    "it": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "ko": {
+      "name": "런던",
+      "region": "온타리오주"
+    },
+    "hi": {
+      "name": "London",
+      "region": "ओन्टारियो"
+    },
+    "pl": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "ru": {
+      "name": "Лондон",
+      "region": "Онтарио"
+    },
+    "he": {
+      "name": "לונדון",
+      "region": "אונטריו"
+    },
+    "fi": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "ar": {
+      "name": "لندن",
+      "region": "أونتاريو"
+    },
+    "id": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "tr": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "vi": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "ne": {
+      "name": "London",
+      "region": "Ontario"
+    },
+    "th": {
+      "name": "ลอนดอน",
+      "region": "รัฐออนแทรีโอ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    42.991,
+    -81.258
+  ],
+  "reach": 4000,
+  "completed": [
+    {
+      "id": "w140559754",
+      "why": "The Skyscraper Center lists Centro South Tower, at 110 Fullarton Street, as completed in 2025.",
+      "source": "https://www.skyscrapercenter.com/building/centro-south-tower/36724",
+      "checked": "2026-12-28"
+    }
+  ],
+  "population": 383822,
+  "populationSource": "https://www.openstreetmap.org/relation/7485368",
+  "qualifies": "London Ontario has about 383,822 people.",
+  "osm": "relation/7485368",
+  "wikidata": "Q92561",
+  "style": "ontario",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 41809,
+    "drawn": 41809,
+    "recorded": 41545,
+    "floors": 11,
+    "guessed": 253,
+    "sections": 15017,
+    "bridges": 54,
+    "trees": 52325,
+    "mappedTrees": 52325
+  },
+  "relief": 46,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      42.9832,
+      -81.2512
+    ],
+    "facing": 45,
+    "distance": 1100,
+    "rise": 0.32
+  },
+  "private": ["w136937732"],
+  "landmarks": [
+    {"id":"w63013167","name":"Canada Life Place","names":{"zh":"Canada Life Place","fr":"Canada Life Place","ja":"Canada Life Place","pt":"Canada Life Place","ko":"Canada Life Place"}},
+    {"id":"w119805905","name":"St. Peter's Cathedral Basilica","names":{"zh":"圣伯多禄圣殿主教座堂","es":"Catedral Basílica de San Pedro","fr":"Basilique-cathédrale Saint-Pierre de London","de":"Kathedralbasilika St. Peter","it":"Basilica cattedrale di Saint-Pierre de London","ru":"Собор Святого Петра","id":"Katedral London, Ontario"}},
+    {"id":"w118764092","name":"University College","wikidata":"Q48782547","names":{}},
+    {"id":"w237319429","name":"Eldon House","names":{"fr":"Maison Eldon","pl":"Eldon House"}},
+    {"id":"w140996993","name":"Banting House","names":{"es":"Casa Banting","fr":"Maison Banting"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Bare ground, and heights and shapes of roofs, from the survey of May 2017"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "Ontario Ministry of Natural Resources, Ontario Digital Surface Model (Lidar-Derived), edited by OpenCities",
+      "license": "OGL-Ontario-1.0",
+      "url": "https://geohub.lio.gov.on.ca/maps/mnrf::ontario-digital-surface-model-lidar-derived/about",
+      "notice": "Contains information licensed under the Open Government Licence – Ontario",
+      "used": "Sizes and heights of the six landmark models"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/119805905",
+      "used": "Shape of St. Peter's Cathedral Basilica"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/118764092",
+      "used": "Shape of University College"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/983800131",
+      "used": "Shape of Middlesex County Courthouse"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/140996993",
+      "used": "Shape of Banting House"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/63013167",
+      "used": "Shape of Canada Life Place"
+    },
+    {
+      "name": "gdilla",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/way/237319429",
+      "used": "Shape of Eldon House"
+    }
+  ]
+}

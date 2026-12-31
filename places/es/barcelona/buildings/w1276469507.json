@@ -1,0 +1,14 @@
+{
+  "id": "w1276469507",
+  "name": "Carrer de Salvà, 31",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3732558,2.166047],[41.3732199,2.1661308],[41.3732693,2.1661668],[41.3733052,2.166077],[41.3732963,2.166071],[41.3733097,2.1660291],[41.3733187,2.1660351],[41.3733547,2.1659512],[41.3733052,2.1659153],[41.3732603,2.1660351]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3733377,2.165937],[41.3733277,2.1659297],[41.3733269,2.1659318],[41.3733369,2.1659391]],"top":3.16,"wall":"#45574d","windows":"none","roofColor":"#45574d"}
+  ]
+}

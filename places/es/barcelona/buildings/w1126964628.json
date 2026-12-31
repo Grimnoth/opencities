@@ -1,0 +1,15 @@
+{
+  "id": "w1126964628",
+  "name": "Edifici a prop de la ronda de Sant Pau",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.376355,2.1655262],[41.376364,2.1655142],[41.3763236,2.1654663],[41.3762876,2.1655142],[41.3763236,2.1655681],[41.376346,2.1655382],[41.376355,2.1655501],[41.376337,2.1655801],[41.3763415,2.165592],[41.3764314,2.1657058],[41.3764808,2.1657776],[41.3765212,2.1657238],[41.3764583,2.1656459],[41.3764448,2.1656579],[41.3764314,2.165634],[41.3764404,2.165622],[41.3763775,2.1655382],[41.3763685,2.1655501]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3763398,2.1655874],[41.3763422,2.1655929],[41.3764023,2.165669],[41.3764185,2.1656483],[41.3764371,2.1656739],[41.3764217,2.1656935],[41.3764315,2.1657059],[41.3764811,2.1657772],[41.3765195,2.1657261],[41.3764583,2.1656459],[41.3764462,2.1656567],[41.3764321,2.1656352],[41.3764404,2.165622],[41.3763783,2.1655393],[41.3763686,2.16555]],"base":4,"top":21,"wall":"#dccbaa","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

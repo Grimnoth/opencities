@@ -1,0 +1,40 @@
+{
+ "id": "w656477600",
+ "name": "Sandy Park, north stand",
+ "by": "jasoncartwright",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/656477600"
+ ],
+ "notes": "The north stand, kept to one plain block because its design is recent and may be protected. The outline is from OpenStreetMap. Its height is from the Environment Agency's 1 m laser scan. Colors are estimated. Made by site/scripts/art/exeter-sandy-park.mjs.",
+ "sections": [
+  {
+   "outline": [
+    [
+     50.7101438,
+     -3.4675935
+    ],
+    [
+     50.7101014,
+     -3.4677222
+    ],
+    [
+     50.710064,
+     -3.467741
+    ],
+    [
+     50.7098845,
+     -3.4667553
+    ],
+    [
+     50.7099881,
+     -3.4667123
+    ]
+   ],
+   "top": 8.7,
+   "windows": "none",
+   "wall": "#a9adac",
+   "roofColor": "#c4c8c8"
+  }
+ ]
+}

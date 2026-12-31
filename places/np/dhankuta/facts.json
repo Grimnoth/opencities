@@ -1,0 +1,96 @@
+{
+  "w426733620": {
+    "name": "Survey Office Dhankuta",
+    "use": "government"
+  },
+  "w499221180": {
+    "name": "Province Museum",
+    "use": "museum"
+  },
+  "w504041186": {
+    "name": "Dhankuta District Hospital",
+    "height": 8,
+    "use": "hospital"
+  },
+  "w840978111": {
+    "name": "Triveni School",
+    "height": 5,
+    "use": "school"
+  },
+  "w840978112": {
+    "name": "Triveni School",
+    "height": 5,
+    "use": "school"
+  },
+  "w840981560": {
+    "name": "Madhu Ganga Movie Hall",
+    "use": "cinema"
+  },
+  "w840981561": {
+    "name": "Krishna Temple",
+    "use": "place_of_worship"
+  },
+  "w840981562": {
+    "name": "Samudyik Bhawan",
+    "use": "community_centre"
+  },
+  "w868223527": {
+    "name": "Solve Nepal Office",
+    "use": "ngo"
+  },
+  "w940924850": {
+    "name": "Deep english secondary school"
+  },
+  "w940936610": {
+    "name": "Upper Gokundeshwor H.S School",
+    "use": "house"
+  },
+  "w941040022": {
+    "name": "Dhankuta Baptist Church",
+    "use": "place_of_worship"
+  },
+  "w941042186": {
+    "name": "District Veterinary",
+    "use": "veterinary"
+  },
+  "w941047947": {
+    "name": "Model Hospital, Dhankuta",
+    "use": "hospital"
+  },
+  "w1022297275": {
+    "name": "Samaj Dental Clinic",
+    "use": "hospital"
+  },
+  "w1022302565": {
+    "name": "Liberty College",
+    "use": "college"
+  },
+  "w1022313779": {
+    "name": "Ram Mandir",
+    "use": "place_of_worship"
+  },
+  "w1022314492": {
+    "name": "Laxmi Narayan Mandir",
+    "use": "place_of_worship"
+  },
+  "w1022317421": {
+    "name": "province museum, dhankuta",
+    "use": "museum"
+  },
+  "w1046777074": {
+    "name": "Gokundeswor School",
+    "height": 41.4,
+    "use": "school"
+  },
+  "w1054319403": {
+    "name": "Dhankuta Police Station",
+    "use": "police"
+  },
+  "w1054350427": {
+    "name": "KAUSTUBHI COMPUTERS"
+  },
+  "w1418812323": {
+    "name": "Dhankuta M. Campus",
+    "height": 10.8
+  }
+}

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { groundOf } from "../src/engine/hills.ts";
 import { driveOf } from "../src/engine/explore/drive.ts";
-import { tunnelLevel } from "../src/engine/tunnel.ts";
+import { clearWalls, tunnelLevel } from "../src/engine/tunnel.ts";
 import { worldOf } from "../src/engine/explore/collide.ts";
 import { sunk } from "../src/engine/pit.ts";
 test("a car or walker stays on either deck under a hill, a flyer can land on top", () => {
@@ -15,6 +15,18 @@ test("a car or walker stays on either deck under a hill, a flyer can land on top
   assert.equal(world.floor(50,110,0),90);
   assert.equal(tunnelLevel(bores,50,53,9),49.5);
   assert.equal(tunnelLevel(bores,50,53,14),null);
+});
+test("the camera stays clear of a tunnel's walls", () => {
+  const bores = [{from:[0,0,50],to:[60,80,50],width:10,levels:[0]}];
+  // 30 m in and 4.7 m to either side of the middle. It keeps 90 cm from the wall, whose face is 4.8 m out.
+  for (const side of [-1, 1]) {
+    const eye = { x: 18 + 0.8 * 4.7 * side, z: 24 - 0.6 * 4.7 * side };
+    assert.equal(clearWalls(bores, eye, 51), true);
+    assert.ok(Math.abs(eye.x - (18 + 0.8 * 3.9 * side)) < 1e-9 && Math.abs(eye.z - (24 - 0.6 * 3.9 * side)) < 1e-9);
+  }
+  const middle = { x: 18, z: 24 }, outside = { x: -6, z: -8 };
+  assert.equal(clearWalls(bores, middle, 51), true); assert.deepEqual(middle, { x: 18, z: 24 });
+  assert.equal(clearWalls(bores, outside, 51), false); assert.deepEqual(outside, { x: -6, z: -8 });
 });
 test("the opening follows each deck and ends at the portal", async () => {
   const { openings } = await import("../src/engine/tunnel.ts");

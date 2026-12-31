@@ -6,7 +6,7 @@ import type { Changed } from "./pull.ts";
 export type Pull = { number: number; title: string; merged_at: string; user: { login: string; type: string }; files: string[] };
 /** The list as it was when the site was built, beside the maps. `scripts/merged.mjs` writes it. */
 export const SAVED = "merged.json";
-/** Asks GitHub a question in GraphQL, which answers for 25 pull requests at once. */
+/** Asks GitHub a question in GraphQL, which answers for many pull requests at once. */
 type Ask = (query: string) => Promise<unknown>;
 
 const isPull = (p: Partial<Pull> | null): p is Pull => Number.isInteger(p?.number) && typeof p?.title === "string" && typeof p.merged_at === "string" && p.user?.type === "User" && typeof p.user.login === "string" && Array.isArray(p.files) && p.files.every((f) => typeof f === "string");
@@ -26,32 +26,32 @@ export function keep(files: Changed[]): string[] {
 export const filesOf = (kept: string[]): Changed[] => kept.map((f) => (f[0] === "+" ? { filename: f.slice(1), status: "added" } : { filename: f, status: "modified" }));
 
 type Files = { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: { path: string; changeType: string }[] };
-type Node = { number: number; title: string; mergedAt: string; author: { __typename: string; login: string } | null; files: Files | null };
+type Node = { number: number; title: string; mergedAt: string; author: { __typename: string; login: string } | null };
 const [owner, name] = REPO.split("/").slice(3), FILES = "{pageInfo{hasNextPage endCursor} nodes{path changeType}}", after = (cursor?: string) => (cursor ? `,after:"${cursor}"` : "");
 const STATUS: Record<string, string> = { ADDED: "added", DELETED: "removed" }, changed = (f: Files | null): Changed[] => (f?.nodes ?? []).map((n) => ({ filename: n.path, status: STATUS[n.changeType] ?? "modified" }));
 
-/** Every merged pull request, newest first. It fails when GitHub refuses any page, so nobody takes half a list for the whole one. Files that `known` already has aren't read again, because a merged pull request never changes. */
+/** Every merged pull request, newest first. It fails when GitHub refuses any page, so nobody takes half a list for the whole one. Files that `known` already has aren't asked for again, because a merged pull request never changes, and they are what takes GitHub long. */
 export async function readMerged(ask: Ask, known: Pull[] = []): Promise<Pull[]> {
-  const had = new Map(known.map((p) => [p.number, p.files])), all: Pull[] = [];
+  const kept = new Map(known.map((p) => [p.number, p.files])), found: (Node & { author: { login: string } })[] = [];
   for (let page = 0, cursor: string | undefined; page < 200; page++) {
-    const { repository: { pullRequests: list } } = await ask(`{repository(owner:"${owner}",name:"${name}"){pullRequests(states:MERGED,first:25,orderBy:{field:CREATED_AT,direction:DESC}${after(cursor)}){pageInfo{hasNextPage endCursor} nodes{number title mergedAt author{__typename login} files(first:100)${FILES}}}}}`) as { repository: { pullRequests: { pageInfo: Files["pageInfo"]; nodes: Node[] } } };
-    for (const n of list.nodes) {
-      if (n.author?.__typename !== "User") continue;
-      let kept = had.get(n.number);
-      if (!kept) {
-        const files = changed(n.files);
-        for (let more = n.files, i = 0; more?.pageInfo.hasNextPage && i < 30; i++) {
-          more = (await ask(`{repository(owner:"${owner}",name:"${name}"){pullRequest(number:${n.number}){files(first:100${after(more.pageInfo.endCursor)})${FILES}}}}`) as { repository: { pullRequest: { files: Files } } }).repository.pullRequest.files;
-          files.push(...changed(more));
-        }
-        kept = keep(files);
-      }
-      all.push({ number: n.number, title: n.title, merged_at: n.mergedAt, user: { login: n.author.login, type: "User" }, files: kept });
-    }
+    const { repository: { pullRequests: list } } = await ask(`{repository(owner:"${owner}",name:"${name}"){pullRequests(states:MERGED,first:100,orderBy:{field:CREATED_AT,direction:DESC}${after(cursor)}){pageInfo{hasNextPage endCursor} nodes{number title mergedAt author{__typename login}}}}}`) as { repository: { pullRequests: { pageInfo: Files["pageInfo"]; nodes: Node[] } } };
+    for (const n of list.nodes) if (n.author?.__typename === "User") found.push({ ...n, author: n.author });
     if (!list.pageInfo.hasNextPage) break;
     cursor = list.pageInfo.endCursor;
   }
-  return all.sort((a, b) => b.merged_at.localeCompare(a.merged_at));
+  const missing = found.map((n) => n.number).filter((n) => !kept.has(n));
+  for (let at = 0; at < missing.length; at += 25) {
+    const some = missing.slice(at, at + 25), { repository } = await ask(`{repository(owner:"${owner}",name:"${name}"){${some.map((n) => `p${n}:pullRequest(number:${n}){files(first:100)${FILES}}`).join(" ")}}}`) as { repository: Record<string, { files: Files | null }> };
+    for (const number of some) {
+      const first = repository[`p${number}`].files, files = changed(first);
+      for (let more = first, i = 0; more?.pageInfo.hasNextPage && i < 30; i++) {
+        more = (await ask(`{repository(owner:"${owner}",name:"${name}"){pullRequest(number:${number}){files(first:100${after(more.pageInfo.endCursor)})${FILES}}}}`) as { repository: { pullRequest: { files: Files } } }).repository.pullRequest.files;
+        files.push(...changed(more));
+      }
+      kept.set(number, keep(files));
+    }
+  }
+  return found.map((n) => ({ number: n.number, title: n.title, merged_at: n.mergedAt, user: { login: n.author.login, type: "User" }, files: kept.get(n.number)! })).sort((a, b) => b.merged_at.localeCompare(a.merged_at));
 }
 
 /** The list to save with a new version of the site. opencities.dev asks GitHub, and takes the list of the version that is live when GitHub refuses. Tests, previews and forks take that one first, so they ask GitHub for nothing. Null when neither has a good one. */

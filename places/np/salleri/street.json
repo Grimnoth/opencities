@@ -1,0 +1,5 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-31","timeZone":"Asia/Kathmandu","raised":{},"buried":[],"shops":[
+{"id":"n13429912501","name":"Nepal Bank limited","kind":"bank","at":[27.50061,86.58524]},
+{"id":"n13429912602","name":"Ktm City","kind":"clothes","at":[27.50138,86.5854]},
+{"id":"w828385682","name":"Jwalamai Autoworks","kind":"car_repair","at":[27.47647,86.57356],"hours":"24/7"}
+]}

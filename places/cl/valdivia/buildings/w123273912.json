@@ -1,0 +1,65 @@
+{
+ "id": "w123273912",
+ "name": "Facultad de Ciencias Jurídicas y Sociales",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/123273912",
+  "https://commons.wikimedia.org/wiki/File:Frontis_edificio_derecho_uach.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The four floors with long rows of windows, the sand-colored walls and the red edge of the roof follow an openly licensed photo. The heights are estimated from it. The satellite estimate used before was too high, probably because of the tall trees beside it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8065041,
+     -73.2493462
+    ],
+    [
+     -39.8064268,
+     -73.2494798
+    ],
+    [
+     -39.806546,
+     -73.2495965
+    ],
+    [
+     -39.8066232,
+     -73.2494628
+    ]
+   ],
+   "top": 14.2,
+   "wall": "#b8a686",
+   "windows": "bands",
+   "roof": "gable",
+   "roofHeight": 1.2,
+   "roofColor": "#8f3a35"
+  },
+  {
+   "outline": [
+    [
+     -39.8064563,
+     -73.2495086
+    ],
+    [
+     -39.8063418,
+     -73.2497067
+    ],
+    [
+     -39.8064315,
+     -73.2497946
+    ],
+    [
+     -39.806546,
+     -73.2495965
+    ]
+   ],
+   "top": 14.2,
+   "wall": "#b8a686",
+   "windows": "bands",
+   "roof": "gable",
+   "roofHeight": 1.2,
+   "roofColor": "#8f3a35"
+  }
+ ]
+}

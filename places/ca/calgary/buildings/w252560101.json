@@ -1,0 +1,142 @@
+{
+ "id": "w252560101",
+ "name": "Brookfield Place",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 247,
+   "source": "https://www.skyscrapercenter.com/building/brookfield-place-tower-one/14856",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/252560101"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 242 m. The published height is 6.0 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.047349,
+     -114.065557
+    ],
+    [
+     51.047362,
+     -114.065593
+    ],
+    [
+     51.047371,
+     -114.066422
+    ],
+    [
+     51.047358,
+     -114.066457
+    ],
+    [
+     51.047335,
+     -114.066486
+    ],
+    [
+     51.04703,
+     -114.066507
+    ],
+    [
+     51.047008,
+     -114.066464
+    ],
+    [
+     51.046985,
+     -114.065643
+    ],
+    [
+     51.046985,
+     -114.065614
+    ],
+    [
+     51.046994,
+     -114.065579
+    ],
+    [
+     51.047017,
+     -114.065564
+    ],
+    [
+     51.047331,
+     -114.065543
+    ]
+   ],
+   "top": 235.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.04729,
+     -114.065681
+    ],
+    [
+     51.047292,
+     -114.065939
+    ],
+    [
+     51.047058,
+     -114.065946
+    ],
+    [
+     51.047056,
+     -114.065688
+    ]
+   ],
+   "base": 235.5,
+   "top": 241,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.047299,
+     -114.066071
+    ],
+    [
+     51.047302,
+     -114.066327
+    ],
+    [
+     51.047183,
+     -114.066331
+    ],
+    [
+     51.04718,
+     -114.066074
+    ]
+   ],
+   "base": 235.5,
+   "top": 240.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.047219,
+     -114.065821
+    ],
+    [
+     51.047129,
+     -114.065823
+    ],
+    [
+     51.047129,
+     -114.065806
+    ],
+    [
+     51.047219,
+     -114.065804
+    ]
+   ],
+   "base": 241,
+   "top": 247,
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "us/mesa",
+  "name": "Mesa",
+  "region": "Arizona",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Mesa",
+      "region": "亚利桑那州"
+    },
+    "es": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "fr": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "ja": {
+      "name": "Mesa",
+      "region": "アリゾナ州"
+    },
+    "de": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "pt": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "it": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "ko": {
+      "name": "메사",
+      "region": "애리조나"
+    },
+    "hi": {
+      "name": "Mesa",
+      "region": "एरिज़ौना"
+    },
+    "pl": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "ru": {
+      "name": "Меса",
+      "region": "Аризона"
+    },
+    "he": {
+      "name": "Mesa",
+      "region": "אריזונה"
+    },
+    "fi": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "ar": {
+      "name": "Mesa",
+      "region": "أريزونا"
+    },
+    "id": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "tr": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "vi": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "ne": {
+      "name": "Mesa",
+      "region": "Arizona"
+    },
+    "th": {
+      "name": "Mesa",
+      "region": "Arizona"
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.3966,
+    -111.8385
+  ],
+  "reach": 4500,
+  "population": 504258,
+  "populationSource": "https://www.openstreetmap.org/relation/110815",
+  "qualifies": "Mesa has about 504,258 people.",
+  "osm": "relation/110815",
+  "wikidata": "Q49261",
+  "style": "mesa",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": [
+    900,
+    2070,
+    4725
+  ],
+  "photoSpots": {
+    "near": [
+      33.41271,
+      -111.81973
+    ],
+    "mid": [
+      33.41271,
+      -111.81973
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 45223,
+    "drawn": 44200,
+    "recorded": 20,
+    "floors": 348,
+    "guessed": 43832,
+    "sections": 336,
+    "bridges": 178,
+    "trees": 89279,
+    "mappedTrees": 2038,
+    "canopy": 20778,
+    "measured": 44051,
+    "notMeasured": 148
+  },
+  "relief": 21,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      33.41287,
+      -111.81964
+    ],
+    "facing": 135,
+    "distance": 330,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      33.41367,
+      -111.81964
+    ],
+    "facing": 180,
+    "rise": -0.08
+  },
+  "landmarks": [
+    {"id":"w248614888","name":"Mesa Arizona Temple","names":{"zh":"亞利桑那梅薩聖殿","es":"Templo de Mesa","fr":"Temple mormon de Mesa","de":"Mesa-Arizona-Tempel","pt":"Templo de Mesa"}},
+    {"id":"w134185633","name":"Mesa Arts Center","names":{"es":"Centro de Artes de Mesa"}},
+    {"id":"w664419027","name":"Sloan Park","wikidata":"Q7010105","names":{"fr":"Cubs Park","ja":"スローン・パーク","de":"Cubs Park","ko":"슬로언 파크"}},
+    {"id":"w134180156","name":"Arizona Museum of Natural History","names":{"zh":"亞利桑納自然史博物館","es":"Museo de Historia Natural de Arizona","ru":"Аризонский музей естественной истории"}},
+    {"id":"w1253201596","name":"Mesa Grande Cultural Park","names":{}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/mesa-temple.mjs",
+      "used": "Shape of Mesa Arizona Temple"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/mesa-temple-grounds.mjs",
+      "used": "Shape of Mesa Arizona Temple grounds"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 laser scan"
+    }
+  ],
+  "measured": "2026-12-28",
+  "heights": "Measured by the 2020 laser scan where possible, otherwise from OpenStreetMap or estimated"
+}

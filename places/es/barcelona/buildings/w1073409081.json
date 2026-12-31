@@ -1,0 +1,19 @@
+{
+  "id": "w1073409081",
+  "name": "24 Carrer de Manso",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n2993680853. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3762697,2.160228],[41.376072,2.1604794],[41.3761978,2.1606531],[41.3762158,2.160671],[41.3764089,2.1604136]],"top":27,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3763059,2.1602744],[41.3762726,2.16023],[41.3762714,2.1602316],[41.3763047,2.160276]],"top":3.73,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3762826,2.1602417],[41.3762743,2.1602306],[41.3762735,2.1602317],[41.3762818,2.1602428]],"top":3.42,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3763053,2.1602723],[41.3762949,2.1602585],[41.3762942,2.1602594],[41.3763046,2.1602732]],"base":0.46,"top":3.42,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3762939,2.1602572],[41.3762836,2.1602434],[41.3762829,2.1602443],[41.3762932,2.1602581]],"base":0.46,"top":3.42,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

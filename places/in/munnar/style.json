@@ -1,0 +1,14 @@
+{
+  "about": "A hill town at 1,450 m: painted plaster in cream, white, blue and green, gray stone from the plantation days, and red or blue painted metal and tiled roofs, among bright green tea and dark forest. The photo is from a satellite, so little of it shows in town.",
+  "walls": ["#e6dfcf", "#dcd6c8", "#c9d3d2", "#d9cba9", "#b9c4b2", "#cfb9a5", "#a5a29a"],
+  "roofs": ["#9a9892", "#87857f", "#b3b0a8"],
+  "ground": "#8f8a6c",
+  "road": "#626467",
+  "green": "#567d3a",
+  "tiles": ["#9c4f3c", "#7f4436", "#4f6f8c", "#8a8c8b", "#a9684f", "#5f7f6d"],
+  "wild": "#5b7a3f",
+  "rock": "#7d776c",
+  "clear": 26000,
+  "glass": 0.25,
+  "photo": 0.95
+}

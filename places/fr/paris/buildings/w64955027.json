@@ -1,0 +1,19 @@
+{
+  "id": "w64955027",
+  "name": "Cathédrale Saint-Louis-des-Invalides",
+  "by": "antoninguyot",
+  "facts": {
+    "height": {
+      "value": 35,
+      "source": "https://geoservices.ign.fr/lidarhd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://geoservices.ign.fr/lidarhd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.openstreetmap.org/way/64955027",
+    "https://commons.wikimedia.org/wiki/File:Paris_-_Les_Invalides_-_Cours_d%27honneur_-_PA00088714_-_0001.jpg"
+  ],
+  "notes": "The height is the ridge of the nave on IGN's laser scan. The small finials on its ends are estimated from photos."
+}

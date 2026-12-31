@@ -1,0 +1,48 @@
+{
+ "id": "w81878796",
+ "name": "Sandy Jardine Stand",
+ "by": "jasoncartwright",
+ "facts": {},
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/81878796"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Each part is drawn with one flat slope, and its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8533917, -4.3082244],
+    [55.8538408, -4.3080003],
+    [55.8538678, -4.3081843],
+    [55.8539037, -4.3081683],
+    [55.8539172, -4.3082644],
+    [55.8538857, -4.3082804],
+    [55.8539351, -4.3085605],
+    [55.8539441, -4.3085525],
+    [55.8539576, -4.3086485],
+    [55.8539666, -4.3086405],
+    [55.8539801, -4.3087445],
+    [55.854034, -4.3087125],
+    [55.8540609, -4.3088966],
+    [55.8540115, -4.3089206],
+    [55.854034, -4.3090246],
+    [55.8540205, -4.3090326],
+    [55.8540384, -4.3091207],
+    [55.8540295, -4.3091207],
+    [55.8540744, -4.3094008],
+    [55.8541103, -4.3093768],
+    [55.8541283, -4.3094808],
+    [55.8540923, -4.3094968],
+    [55.8541238, -4.3096889],
+    [55.8536836, -4.309937]
+   ],
+   "top": 30.11,
+   "windows": "none",
+   "wall": "#a86a58",
+   "roofColor": "#aab0b4",
+   "roof": "slope",
+   "roofHeight": 10.4,
+   "slopeToward": 19
+  }
+ ]
+}

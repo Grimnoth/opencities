@@ -1,0 +1,29 @@
+{
+  "about": "Mendoza, at the foot of the Andes: low houses with flat gray roofs under long rows of street trees, pale apartment blocks around its squares, and a large park that climbs toward dry brown hills in the west.",
+  "walls": [
+    "#ddd3c0",
+    "#e8e3d8",
+    "#c9b39a",
+    "#d2cdc2",
+    "#b98a70",
+    "#ece8df",
+    "#bdb9b0"
+  ],
+  "roofs": [
+    "#a9a59c",
+    "#959189",
+    "#bab4a9"
+  ],
+  "ground": "#aa9f88",
+  "road": "#646467",
+  "green": "#5f7a45",
+  "tiles": [
+    "#a4634b",
+    "#94958f",
+    "#ae7050",
+    "#8b8d8c"
+  ],
+  "wild": "#7d7a58",
+  "clear": 30000,
+  "glass": 0.22
+}

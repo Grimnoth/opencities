@@ -1,0 +1,158 @@
+{
+  "w274938517": {
+    "name": "Balmandir",
+    "use": "house"
+  },
+  "w275621388": {
+    "name": "mahendra bindishowari mul. campus",
+    "use": "university"
+  },
+  "w275621400": {
+    "name": "Kosh thatha Lekha Niyentran Karyalaya",
+    "use": "government"
+  },
+  "w275621402": {
+    "name": "Shree Ni Ma Vi Devi School",
+    "use": "school"
+  },
+  "w275627618": {
+    "name": "Madina Shoes Store"
+  },
+  "w275627619": {
+    "name": "Rastriya banijya Bank",
+    "use": "bank"
+  },
+  "w275630107": {
+    "name": "CDO Office",
+    "use": "government"
+  },
+  "w275630108": {
+    "name": "DAO Office",
+    "use": "government"
+  },
+  "w275630109": {
+    "name": "Nepali congress",
+    "use": "political_party"
+  },
+  "w275630114": {
+    "name": "Community Police Center and Karmachari Milan Kendra",
+    "use": "government"
+  },
+  "w275630115": {
+    "name": "District Court Office",
+    "use": "government"
+  },
+  "w275630116": {
+    "name": "Distric Forest Office",
+    "use": "government"
+  },
+  "w275630117": {
+    "name": "District Post Office",
+    "use": "post_office"
+  },
+  "w275630118": {
+    "name": "government okil offic",
+    "use": "government"
+  },
+  "w275630121": {
+    "name": "lakhnath aadarsha",
+    "use": "library"
+  },
+  "w275630122": {
+    "name": "malpot offic",
+    "use": "government"
+  },
+  "w275630123": {
+    "name": "notari publish",
+    "use": "ngo"
+  },
+  "w275630124": {
+    "name": "sahari bikas ra bhawan nirman  division",
+    "use": "government"
+  },
+  "w275630126": {
+    "name": "shree 108 ramchandra mandir",
+    "use": "place_of_worship"
+  },
+  "w275631642": {
+    "name": "Napi Karyalaya",
+    "use": "government"
+  },
+  "w275631646": {
+    "name": "Traffic Prahari Karyala",
+    "use": "police"
+  },
+  "w275643845": {
+    "name": "Shiva Mandir",
+    "use": "temple"
+  },
+  "w275691159": {
+    "name": "Napi Office 1No Napi toli",
+    "use": "office"
+  },
+  "w276687026": {
+    "name": "NTC Office",
+    "use": "government"
+  },
+  "w276695820": {
+    "name": "Ganeshman Smarak Office",
+    "use": "ngo"
+  },
+  "w276695821": {
+    "name": "HUPEK",
+    "use": "ngo"
+  },
+  "w276695822": {
+    "name": "Manavadhikar Janadhikar Kendra",
+    "use": "ngo"
+  },
+  "w276695823": {
+    "name": "UNESCO Club",
+    "use": "ngo"
+  },
+  "w432540722": {
+    "name": "everest bank",
+    "use": "commercial"
+  },
+  "w432541341": {
+    "name": "rajbiraj purnabidan adalat",
+    "use": "commercial"
+  },
+  "w515886156": {
+    "name": "Hanuman Temple",
+    "use": "temple"
+  },
+  "w515887192": {
+    "name": "Bhagwati Mandir",
+    "use": "place_of_worship"
+  },
+  "w515888324": {
+    "name": "Om Shanti General Store"
+  },
+  "w515890318": {
+    "name": "Nepal Bank Limited",
+    "use": "bank"
+  },
+  "w526713941": {
+    "name": "Bishnupur Rural Municipality",
+    "use": "government",
+    "website": "https://www.nawarajpurmun.gov.np/"
+  },
+  "w526737080": {
+    "name": "Sharde Bediya Mander",
+    "use": "school"
+  },
+  "w526743963": {
+    "name": "Rajbiraj Municipality",
+    "use": "government",
+    "website": "https://www.rajbirajmun.gov.np/"
+  },
+  "w787082554": {
+    "name": "Sagarmatha Zonal Hospital",
+    "use": "hospital"
+  },
+  "w866331595": {
+    "name": "Baishno Kali Temple",
+    "use": "place_of_worship"
+  }
+}

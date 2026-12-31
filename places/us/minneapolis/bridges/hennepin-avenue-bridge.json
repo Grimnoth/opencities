@@ -1,0 +1,45 @@
+{
+  "id": "hennepin-avenue-bridge",
+  "name": "Hennepin Avenue Bridge",
+  "by": "andyszy",
+  "type": "suspension",
+  "deck": 36,
+  "lowest": 2,
+  "width": 30,
+  "color": "#cfd3d1",
+  "legs": 2,
+  "legThickness": 1.6,
+  "towerWidth": 32,
+  "crossbars": [],
+  "towers": [
+    {
+      "at": [
+        44.98473,
+        -93.26525
+      ],
+      "top": 72.5
+    },
+    {
+      "at": [
+        44.98562,
+        -93.26319
+      ],
+      "top": 72.5
+    }
+  ],
+  "ends": [
+    [
+      44.98444,
+      -93.26593
+    ],
+    [
+      44.98592,
+      -93.26251
+    ]
+  ],
+  "shapeSources": [
+    "https://en.wikipedia.org/wiki/Hennepin_Avenue_Bridge",
+    "https://www.openstreetmap.org/way/424129526"
+  ],
+  "notes": "Wikipedia gives towers of 150 ft, a middle span of 620 ft and a length of 1,037 ft. The spans are centered on that length, because the map doesn't say where the towers stand. Heights count from the map's lowest ground. The distance between the cables and between the ropes, the thickness of the steel and the color are estimated."
+}

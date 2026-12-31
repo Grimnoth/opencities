@@ -1,0 +1,18 @@
+{
+  "id": "w1011014675",
+  "name": "Edifici al carrer de la França Xica",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13704951402. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3723396,2.159342],[41.3723485,2.159354],[41.37238,2.1592941],[41.3723485,2.1592642],[41.3723351,2.1592642],[41.3722632,2.159318],[41.3722677,2.1594857],[41.3722722,2.1594916],[41.3723216,2.1594018],[41.3723126,2.1593959],[41.3723351,2.159354]],"top":24.5,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3722638,2.1593797],[41.3722655,2.1594418],[41.3722672,2.1594417],[41.3722656,2.1593796]],"top":3.31,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3722641,2.1594243],[41.3722646,2.1594398],[41.3722657,2.1594397],[41.3722653,2.1594242]],"top":2.93,"wall":"#654f40","windows":"none","roofColor":"#654f40"},
+    {"outline":[[41.3722632,2.1593817],[41.3722637,2.159401],[41.3722647,2.159401],[41.3722642,2.1593817]],"base":0.31,"top":2.93,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3722638,2.1594029],[41.3722643,2.1594222],[41.3722653,2.1594222],[41.3722648,2.1594029]],"base":0.31,"top":2.93,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

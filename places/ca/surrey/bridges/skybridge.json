@@ -1,0 +1,54 @@
+{
+  "id": "skybridge",
+  "name": "SkyBridge",
+  "by": "gdilla",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 123,
+      "source": "https://en.wikipedia.org/wiki/SkyBridge_(TransLink)",
+      "checked": "2026-12-28"
+    }
+  },
+  "deck": 54,
+  "width": 12.5,
+  "color": "#e3e4e1",
+  "towerColor": "#c9c6bd",
+  "stays": 13,
+  "backStays": "sides",
+  "towers": [
+    {
+      "at": [
+        49.2059,
+        -122.89834
+      ],
+      "top": 127.6,
+      "deck": 53.9
+    },
+    {
+      "at": [
+        49.20485,
+        -122.894
+      ],
+      "top": 127.6,
+      "deck": 53.5
+    }
+  ],
+  "ends": [
+    [
+      49.20634,
+      -122.90015
+    ],
+    [
+      49.20442,
+      -122.89222
+    ]
+  ],
+  "shapeSources": [
+    "https://lidar.gov.bc.ca/",
+    "https://www.openstreetmap.org/way/1120458392",
+    "https://www.openstreetmap.org/way/1120458393",
+    "https://en.wikipedia.org/wiki/SkyBridge_(TransLink)"
+  ],
+  "notes": "The towers' places and tops and the height of the tracks come from the province's laser scan of 2024 and 2025. The number of cables, the shape of the towers' legs and the colors are estimated. Heights here count from the map's zero, 5 m below the sea."
+}

@@ -1,0 +1,23 @@
+{
+  "id": "w126923240",
+  "name": "Espace Frédéric Mistral",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 17.6,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126923240",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 46.674 m NGF, median ground 29.070 m. A lower terrace fills the angle between two tall wings. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.445603,-0.563265],[47.445573,-0.563203],[47.445522,-0.563255],[47.445502,-0.563213],[47.445568,-0.563142],[47.445508,-0.563016],[47.445622,-0.562892],[47.445709,-0.562803],[47.445944,-0.563296],[47.445834,-0.563412],[47.445781,-0.563306],[47.445702,-0.563388],[47.445628,-0.56324]],"top":3.8,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4458642,-0.5633802],[47.445944,-0.563296],[47.4458548,-0.5631089],[47.4457102,-0.5628097],[47.4455346,-0.562987],[47.445508,-0.563016],[47.445527,-0.5630559],[47.4455723,-0.5631418],[47.4456849,-0.5630317],[47.4458285,-0.5633289],[47.4458238,-0.5633421],[47.4458364,-0.5633452]],"base":3.8,"top":15.2,"wall":"#e7decb","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4457566,-0.5629972],[47.4457394,-0.5629501],[47.4457064,-0.5629847],[47.4457106,-0.5630048],[47.4456922,-0.563024],[47.4457168,-0.5630063],[47.4457336,-0.5630295]],"base":15.2,"top":17.6,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

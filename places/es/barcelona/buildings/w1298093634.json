@@ -1,0 +1,17 @@
+{
+  "id": "w1298093634",
+  "name": "Edifici a prop del carrer de Teodor Bonaplata",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3745404,2.1592043],[41.3744865,2.1591744],[41.3744371,2.1594078],[41.3745449,2.1594916],[41.3745404,2.1592342]],"top":4,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3744876,2.1592852],[41.3744648,2.1592772],[41.3744455,2.159368],[41.374456,2.1593739],[41.3744575,2.1593717],[41.3745434,2.1594033],[41.3745412,2.1592769],[41.3744941,2.1592574]],"base":4,"top":28,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3744733,2.1592367],[41.3744973,2.1592454],[41.3744941,2.1592574],[41.3745412,2.1592769],[41.3745405,2.1592372],[41.37448,2.1592052]],"base":4,"top":24.57,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.37448,2.1592052],[41.3745405,2.1592372],[41.3745404,2.1592043],[41.3744862,2.1591761]],"base":4,"top":21.14,"wall":"#d8c3a8","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

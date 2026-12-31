@@ -1,0 +1,14 @@
+{
+  "about": "Cream, white and pastel plaster under painted metal sheets, clay tiles and gray concrete roofs, on grass hills between tea gardens and dark evergreen forest. The photo is from a satellite, so little of it shows in the streets.",
+  "walls": ["#e6e1d5", "#ddd0b4", "#e9e4da", "#cfd3c6", "#d9b79f", "#c5d0d4", "#d2bfa0"],
+  "roofs": ["#a7a39b", "#8d8983", "#bdb8ae"],
+  "ground": "#7f8a5c",
+  "road": "#66666a",
+  "green": "#77864e",
+  "tiles": ["#a4523c", "#8c8f91", "#8f4835", "#6b7f8c", "#b0634a", "#5f7a66", "#9b9890"],
+  "wild": "#5a7443",
+  "rock": "#7d766c",
+  "clear": 26000,
+  "glass": 0.15,
+  "photo": 0.55
+}

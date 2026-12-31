@@ -10,7 +10,7 @@ export function readJoined(log) {
   }
   return when;
 }
-/** The same for the project in `root`. Empty in a copy without its history, where the `added` day has to do. */
-export function joined(root) {
-  try { return readJoined(execFileSync("git", ["log", "-m", "--first-parent", "-M", "--diff-filter=A", "--since=2 days ago", "--format=@%cI %P", "--name-only", "--", "places/*/*/place.json"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 })); } catch { return {}; }
+/** The same for the project in `root`, up to `commit`. Empty in a copy without its history, where the `added` day has to do. */
+export function joined(root, commit = "HEAD") {
+  try { return readJoined(execFileSync("git", ["log", "-m", "--first-parent", "-M", "--diff-filter=A", "--since=2 days ago", "--format=@%cI %P", "--name-only", commit, "--", "places/*/*/place.json"], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 })); } catch { return {}; }
 }

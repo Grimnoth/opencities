@@ -1,0 +1,156 @@
+{
+ "id": "w149799990",
+ "name": "Apartment Building",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 54,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/149799990"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.992554,
+     -81.252897
+    ],
+    [
+     42.992734,
+     -81.25232
+    ],
+    [
+     42.993098,
+     -81.252517
+    ],
+    [
+     42.992927,
+     -81.253118
+    ]
+   ],
+   "top": 4,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.992626,
+     -81.252804
+    ],
+    [
+     42.992593,
+     -81.252922
+    ],
+    [
+     42.99255,
+     -81.252899
+    ],
+    [
+     42.992583,
+     -81.252782
+    ]
+   ],
+   "base": 4,
+   "top": 8.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.99267,
+     -81.252637
+    ],
+    [
+     42.992649,
+     -81.25271
+    ],
+    [
+     42.992616,
+     -81.252692
+    ],
+    [
+     42.992636,
+     -81.252619
+    ]
+   ],
+   "base": 4,
+   "top": 7,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.993055,
+     -81.252674
+    ],
+    [
+     42.99293,
+     -81.253114
+    ],
+    [
+     42.992651,
+     -81.252966
+    ],
+    [
+     42.992775,
+     -81.252526
+    ]
+   ],
+   "base": 4,
+   "top": 48,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.993003,
+     -81.252732
+    ],
+    [
+     42.992927,
+     -81.252999
+    ],
+    [
+     42.99279,
+     -81.252926
+    ],
+    [
+     42.992866,
+     -81.252659
+    ]
+   ],
+   "base": 48,
+   "top": 51,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.992931,
+     -81.252835
+    ],
+    [
+     42.992892,
+     -81.252971
+    ],
+    [
+     42.992803,
+     -81.252924
+    ],
+    [
+     42.992842,
+     -81.252788
+    ]
+   ],
+   "base": 51,
+   "top": 54,
+   "windows": "none"
+  }
+ ]
+}

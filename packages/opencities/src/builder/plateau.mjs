@@ -128,3 +128,23 @@ export async function plateau(box, say = () => {}) {
   }));
   return once(out);
 }
+
+/** Halls and towers of works are far taller than their floors say. */
+const HALL = /^(industrial|warehouse|silo|hangar|power|works|church|cathedral|temple|stadium|sports_hall|sports_centre|train_station|transportation|theatre)$/;
+/** A building's width in meters, as if it were square. */
+const widthOf = (line) => Math.sqrt(Math.abs(line.reduce((s, [x, y], i) => { const [a, b] = line[(i + 1) % line.length]; return s + (x - line[0][0]) * (b - line[0][1]) - (a - line[0][0]) * (y - line[0][1]); }, 0)) / 2 * 111320 ** 2 * Math.cos((line[0][1] * Math.PI) / 180));
+/**
+ * The hooks of a city whose heights take in masts. The survey measures up to the highest point, so a telephone exchange with 7 floors stood 130 m tall under its antenna, and a shed beside a tower got the tower's height. Mappers copied some of these.
+ * A height is a mast's where the floors on the map would each be over 7 m, or where the building is five times as tall as it is wide. The floors are the better guide there, or a guess where nobody counted them. `clay` is the city's own, if it has one.
+ */
+export function masts(clay = () => null) {
+  const width = new WeakMap(), mast = (tags, m) => {
+    const floors = parseFloat(tags["building:levels"]);
+    return m > 20 && !HALL.test(tags.building) && !tags.man_made && ((floors > 3 && m > floors * 7) || m > (width.get(tags) ?? Infinity) * 5);
+  };
+  return {
+    clay(tags, line, id) { if (line.length > 3) width.set(tags, widthOf(line)); return clay(tags, line, id); },
+    wrong: (tags, said, m) => Math.abs(said - m) < 1 && mast(tags, m),
+    doubt: mast,
+  };
+}

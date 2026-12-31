@@ -108,7 +108,7 @@
     "guessed": 11230,
     "sections": 10322,
     "bridges": 1287,
-    "trees": 55511,
+    "trees": 174926,
     "mappedTrees": 6533
   },
   "relief": 54,
@@ -116,11 +116,11 @@
   "added": "2026-12-26",
   "view": {
     "at": [
-      59.327,
-      18.0575
+      59.3262,
+      18.0628
     ],
-    "facing": 300,
-    "distance": 1500,
+    "facing": 100,
+    "distance": 1400,
     "rise": 0.24
   },
   "landmarks": [
@@ -251,64 +251,17 @@
       "used": "Ground heights on land"
     },
     {
-      "name": "OpenCities, landmarks of Stockholm drawn in code",
+      "name": "Landmark drawings for OpenCities, by jgerell",
       "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm.mjs",
-      "used": "Shape of Stockholm City Hall"
+      "url": "https://github.com/william-wei-zhu/opencities",
+      "used": "Shapes of landmarks, drawn in code"
     },
     {
-      "name": "OpenCities, the Royal Palace in Stockholm drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-palace.mjs",
-      "used": "Shape of Royal Palace"
-    },
-    {
-      "name": "OpenCities, landmarks of Stockholm's old town drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-old-town.mjs",
-      "used": "Shape of Great Church"
-    },
-    {
-      "name": "OpenCities, landmarks of Stockholm's old town drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-stortorget.mjs",
-      "used": "Shape of Schantzska and Seyfridtzska huset and their neighbors"
-    },
-    {
-      "name": "OpenCities, the Parliament House in Stockholm drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-riksdag.mjs",
-      "used": "Shape of Parliament House"
-    },
-    {
-      "name": "OpenCities, buildings on Riddarholmen drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-riddarholmen.mjs",
-      "used": "Shape of Wrangel Palace"
-    },
-    {
-      "name": "OpenCities, the Nordic Museum drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-nordic-museum.mjs",
-      "used": "Shape of Nordic Museum"
-    },
-    {
-      "name": "OpenCities, Skansen drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-skansen.mjs",
-      "used": "Shape of Town quarter at Skansen"
-    },
-    {
-      "name": "OpenCities, Gröna Lund drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-grona-lund.mjs",
-      "used": "Shape of Gröna Lund's rides"
-    },
-    {
-      "name": "OpenCities, landmarks on Djurgården drawn in code",
-      "license": "ODbL-1.0",
-      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/stockholm-djurgarden.mjs",
-      "used": "Shape of Biological Museum"
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Tree positions and heights"
     }
   ]
 }

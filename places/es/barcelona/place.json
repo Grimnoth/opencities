@@ -100,11 +100,11 @@
   "most": 44200,
   "counts": {
     "mapped": 54651,
-    "drawn": 44200,
+    "drawn": 44235,
     "recorded": 262,
-    "floors": 26668,
+    "floors": 26703,
     "guessed": 17270,
-    "sections": 69318,
+    "sections": 69372,
     "bridges": 1117,
     "trees": 85272,
     "mappedTrees": 60664
@@ -142,7 +142,26 @@
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/barcelona.mjs",
       "used": "Shape of Casa Milà"
-    }
+    },
+    {
+      "name": "enmarc4",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/poble-sec.mjs",
+      "used": "El Molino, Plaça de la Bella Dorita and the steps on Carrer de Salvà"
+    },
+    {
+      "name": "Dirección General del Catastro via orbitaloop/barcelona-3d",
+      "license": "INSPIRE reuse conditions",
+      "url": "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/docs/credits/city.md",
+      "used": "Transformed floor counts and building footprints, December 2026. Neither cadastral cartography nor official cadastral information."
+    },
+    {
+      "name": "enmarc4",
+      "license": "MIT",
+      "url": "https://github.com/enmarc4/opencities/blob/2f530a244242fbed77a118c6e12262efb129a7aa/site/scripts/art/paral-lel.mjs",
+      "used": "Torres Venecianes, Xemeneies de la Fecsa and Teatre Grec"
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/barcelona-passeig-de-gracia.mjs","used":"Hexagonal tiles of the Passeig de Gràcia"}
   ],
   "view": {
     "at": [

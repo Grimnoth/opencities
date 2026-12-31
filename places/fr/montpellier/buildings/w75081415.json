@@ -1,0 +1,120 @@
+{
+ "id": "w75081415",
+ "name": "Tour Saint-Martin",
+ "by": "camilleroux",
+ "facts": {
+  "height": {
+   "value": 56.3,
+   "source": "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+   "checked": "2026-12-29"
+  }
+ },
+ "shapeSources": [
+  "https://data.montpellier3m.fr/dataset/batiments-3d-de-la-ville-et-metropole-de-montpellier",
+  "https://api.panoramax.xyz/api/search?ids=ebc3a77f-f25b-4874-b2a0-7d8deaae6d67"
+ ],
+ "notes": "Simple sections on purpose, because the design may still be protected. Outlines and heights are from the city's official 3D model of 2020. The colors, the windows and the balconies, drawn as long strips, are estimated from the city's street photos on Panoramax.",
+ "sections": [
+  {
+   "outline": [
+    [43.592439, 3.8857068],
+    [43.5924753, 3.8856114],
+    [43.5924564, 3.8855978],
+    [43.5925119, 3.8854522],
+    [43.5924428, 3.8854024],
+    [43.5924328, 3.8854284],
+    [43.5923286, 3.8853531],
+    [43.5922921, 3.8854488],
+    [43.5923091, 3.885461],
+    [43.5922535, 3.8856068],
+    [43.5923236, 3.8856574],
+    [43.5923337, 3.8856308]
+   ],
+   "top": 53.9,
+   "wall": "#d9caaf",
+   "roofColor": "#c9c2b4",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [43.5922636, 3.8856141],
+    [43.5922535, 3.8856068],
+    [43.5922953, 3.8854973],
+    [43.5922871, 3.8854914],
+    [43.5922408, 3.8856134],
+    [43.5922589, 3.8856264]
+   ],
+   "base": 3.2,
+   "top": 53,
+   "wall": "#d2c6b0",
+   "roofColor": "#c9c2b4",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [43.5924067, 3.8854095],
+    [43.5924111, 3.8853978],
+    [43.592323, 3.885335],
+    [43.5923135, 3.8853602],
+    [43.5923233, 3.8853671],
+    [43.5923286, 3.8853531]
+   ],
+   "base": 3.2,
+   "top": 53,
+   "wall": "#d2c6b0",
+   "roofColor": "#c9c2b4",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [43.5924787, 3.8855688],
+    [43.5925245, 3.8854467],
+    [43.5925066, 3.885434],
+    [43.5925023, 3.8854454],
+    [43.5925119, 3.8854522],
+    [43.5924698, 3.8855625]
+   ],
+   "base": 3.2,
+   "top": 53,
+   "wall": "#d2c6b0",
+   "roofColor": "#c9c2b4",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [43.5924436, 3.8856944],
+    [43.592439, 3.8857068],
+    [43.5923594, 3.8856493],
+    [43.5923548, 3.8856614],
+    [43.5924429, 3.8857251],
+    [43.5924523, 3.8857006]
+   ],
+   "base": 3.2,
+   "top": 53,
+   "wall": "#d2c6b0",
+   "roofColor": "#c9c2b4",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [43.5924098, 3.8855758],
+    [43.5924253, 3.8855875],
+    [43.5924425, 3.8855443],
+    [43.5924262, 3.8855321],
+    [43.592436, 3.8855074],
+    [43.592367, 3.8854554],
+    [43.5923564, 3.885482],
+    [43.5923448, 3.8854733],
+    [43.5923272, 3.8855178],
+    [43.5923407, 3.8855279],
+    [43.5923308, 3.8855528],
+    [43.5923986, 3.8856039]
+   ],
+   "base": 53,
+   "top": 56.3,
+   "wall": "#d9caaf",
+   "roofColor": "#c9c2b4",
+   "windows": "none"
+  }
+ ]
+}

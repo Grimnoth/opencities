@@ -1,0 +1,12 @@
+{
+  "about": "Silvery-grey Galway limestone, cream and pale plaster render, warm ochre and painted shopfront facades, under dark Irish slate roofs, beside lush Atlantic green.",
+  "front": { "bay": 2.8, "inset": 0.29, "sill": 0.23, "frame": 0.32, "brick": 1.5 },
+  "walls": ["#9a9c99", "#dcd6c8", "#c9b594", "#b2b0a8", "#e2dcd0", "#b88770", "#8d9aa0"],
+  "roofs": ["#7f8388", "#949591", "#666b71"],
+  "ground": "#9b9a92",
+  "road": "#606165",
+  "green": "#567b43",
+  "tiles": ["#50555c", "#5e636a", "#474c52", "#6b635c"],
+  "wild": "#5b7346",
+  "glass": 0.35
+}

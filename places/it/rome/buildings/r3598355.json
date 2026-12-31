@@ -1,0 +1,14 @@
+{
+  "id": "r3598355",
+  "name": "Porch of Santa Maria in Trastevere",
+  "by": "kovashikawa",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/relation/3598355",
+    "https://commons.wikimedia.org/wiki/File:Santa_Maria_in_Trastevere_front.jpg"
+  ],
+  "notes": "Only the floor of the porch, so its arches stay open. The arches, piers and roof are part of the basilica, in w51368975.json. The height of the floor is estimated.",
+  "sections": [
+    {"outline":[[41.889325,12.46985],[41.889325,12.469936],[41.88957,12.469936],[41.88957,12.46985]],"top":0.3,"wall":"#cfc3ac","windows":"none","roofColor":"#bdb29c"}
+  ]
+}

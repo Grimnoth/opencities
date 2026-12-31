@@ -1,0 +1,22 @@
+{
+  "id": "w144475918",
+  "name": "Le Silicium",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 8.2,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/144475918",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 52.3 m NGF. Roof levels at 7.4, 8.2 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.474786,-0.6118248],[47.474465,-0.612389],[47.4743305,-0.6123412],[47.474654,-0.611777]],"top":7.4,"wall":"#bdc4c0","windows":"bands","roofColor":"#80888b"},
+    {"outline":[[47.4745731,-0.6121328],[47.4745904,-0.6120772],[47.4745797,-0.6120651],[47.4745543,-0.6121034]],"top":8.2,"base":7.4,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

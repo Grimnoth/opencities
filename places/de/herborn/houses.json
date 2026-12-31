@@ -1,0 +1,6 @@
+{
+  "about": "The old town within its former walls, which is known for its timber-framed houses. Roofs and heights are measured. Which house shows its timbers isn't recorded, so their pattern and colors are typical.",
+  "rules": [
+    { "style": "half-timbered", "height": [4, 18], "size": [25, 320], "share": 0.85, "area": [[50.6843, 8.3003], [50.6847, 8.304], [50.6832, 8.3062], [50.6812, 8.3057], [50.681, 8.3015], [50.6825, 8.2998]], "source": "https://de.wikivoyage.org/wiki/Herborn", "checked": "2026-12-30" }
+  ]
+}

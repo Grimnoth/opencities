@@ -1,0 +1,86 @@
+{
+ "id": "w461625134",
+ "name": "The Hendrix",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 87.5,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/461625134"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.535095,
+     -113.511811
+    ],
+    [
+     53.535104,
+     -113.511387
+    ],
+    [
+     53.53532,
+     -113.511395
+    ],
+    [
+     53.535311,
+     -113.511818
+    ]
+   ],
+   "top": 83.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.535109,
+     -113.511395
+    ],
+    [
+     53.535324,
+     -113.511402
+    ],
+    [
+     53.53532,
+     -113.511826
+    ],
+    [
+     53.535104,
+     -113.511818
+    ]
+   ],
+   "top": 83.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.535165,
+     -113.511667
+    ],
+    [
+     53.535168,
+     -113.51154
+    ],
+    [
+     53.535268,
+     -113.511546
+    ],
+    [
+     53.535265,
+     -113.511673
+    ]
+   ],
+   "base": 83.5,
+   "top": 87.5,
+   "windows": "none"
+  }
+ ]
+}

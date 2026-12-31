@@ -2304,5 +2304,12 @@
 "r21299517":{"name":"Casa Elizalde","height":14.2,"wikidata":"Q19256052"},
 "r21358388":{"name":"Porxos d'en Xifré","use":"apartments","wikidata":"Q2890004"},
 "r21994902":{"name":"Masia de Can Rosés","height":14.2,"use":"public","wikidata":"Q17591785"},
-"r5503051":{"name":"Camp Nou"}
+"r5503051":{"name":"Camp Nou"},
+"w1276469501":{"name":"El Molino"},
+"w136363076":{"name":"Plaça de la Bella Dorita"},
+"w753439997":{"name":"Carrer de Salvà"},
+"w338491784": {"name":"Passeig de Gràcia"},
+"w679024127": {"name":"Passeig de Gràcia"},
+"w249407036": {"name":"Passeig de Gràcia"},
+"w648710797": {"name":"Passeig de Gràcia"}
 }

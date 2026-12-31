@@ -1,0 +1,182 @@
+{
+  "id": "es/archena",
+  "name": "Archena",
+  "region": "Region of Murcia",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "阿尔切纳",
+      "region": "Región de Murcia"
+    },
+    "es": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "fr": {
+      "name": "Archena",
+      "region": "Région de Murcie"
+    },
+    "ja": {
+      "name": "アルケナ",
+      "region": "ムルシア州"
+    },
+    "de": {
+      "name": "Archena",
+      "region": "Murcia"
+    },
+    "pt": {
+      "name": "Archena",
+      "region": "Região de Múrcia"
+    },
+    "it": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "ko": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "hi": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "pl": {
+      "name": "Archena",
+      "region": "Murcja"
+    },
+    "ru": {
+      "name": "Арчена",
+      "region": "Мурсия"
+    },
+    "he": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "fi": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "ar": {
+      "name": "Archena",
+      "region": "منطقة مرسية"
+    },
+    "id": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "tr": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "vi": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "ne": {
+      "name": "Archena",
+      "region": "Región de Murcia"
+    },
+    "th": {
+      "name": "Archena",
+      "region": "ภูมิภาคมูร์เซีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    38.11781,
+    -1.30252
+  ],
+  "reach": 2600,
+  "population": 20795,
+  "populationSource": "https://www.openstreetmap.org/relation/345122",
+  "qualifies": "Archena has about 20,795 people.",
+  "osm": "relation/345122",
+  "wikidata": "Q632621",
+  "style": "city",
+  "maintainers": [
+    "jjabenza"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 504,
+    "drawn": 14043,
+    "recorded": 273,
+    "floors": 251,
+    "guessed": 13519,
+    "sections": 7,
+    "bridges": 65,
+    "trees": 12460,
+    "mappedTrees": 330
+  },
+  "relief": 109,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      38.1299,
+      -1.3058
+    ],
+    "distance": 700,
+    "rise": 0.4,
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "w154207329",
+      "name": "Balneario de Archena"
+    },
+    {
+      "id": "w153469030",
+      "name": "Iglesia de San Juan Bautista"
+    },
+    {
+      "id": "w155572905",
+      "name": "Castillo de Don Mario"
+    },
+    {
+      "id": "w154035826",
+      "name": "Ermita de la Virgen de la Salud"
+    },
+    {
+      "id": "n5663337589",
+      "name": "Restos romanos del Balneario",
+      "shape": [
+        {
+          "ends": [
+            [
+              38.1292277,
+              -1.3050477999999999
+            ],
+            [
+              38.1292277,
+              -1.3048078
+            ]
+          ],
+          "width": 20,
+          "low": 26,
+          "high": 34
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Dirección General del Catastro (accessed December 29, 2026); Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "Cadastre: its INSPIRE license, which allows transformed works that credit it. Overture: ODbL-1.0; CC BY 4.0",
+      "url": "https://www.catastro.hacienda.gob.es/webinspire/documentos/Licencia.pdf",
+      "used": "Buildings and floors that OpenStreetMap doesn't have"
+    }
+  ]
+}

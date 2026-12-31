@@ -1,0 +1,14 @@
+{
+  "id": "w1278066404",
+  "name": "Carrer de Salvà, 88-86",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3712885,2.1645863],[41.3712436,2.1648138],[41.3713469,2.1648497],[41.3713874,2.1646581],[41.3713918,2.1646162]],"top":4,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.371283,2.1648292],[41.3712972,2.1648342],[41.3712977,2.1648319],[41.3712835,2.164827]],"top":2.65,"wall":"#384248","windows":"none","roofColor":"#384248"}
+  ]
+}

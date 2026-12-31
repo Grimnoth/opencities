@@ -1,0 +1,90 @@
+{
+  "id": "w659763725",
+  "name": "Iglesia de Santiago",
+  "by": "coloratto",
+  "shapeSources": [
+    "https://commons.wikimedia.org/wiki/File:J23_383e_Hu%C3%A9scar.jpg",
+    "https://www.openstreetmap.org/way/659763725"
+  ],
+  "notes": "Golden sandstone church with pitched clay roof and square northwest bell tower in ashlar and brick, with heights and proportions estimated from OpenStreetMap footprint and Wikimedia Commons photo.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.810327,
+          -2.53784
+        ],
+        [
+          37.81034,
+          -2.537574
+        ],
+        [
+          37.810609,
+          -2.537595
+        ],
+        [
+          37.810596,
+          -2.537862
+        ]
+      ],
+      "top": 13.5,
+      "roof": "gable",
+      "roofHeight": 3,
+      "wall": "#c7ab82",
+      "roofColor": "#aa744a",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.810587,
+          -2.53787
+        ],
+        [
+          37.810592,
+          -2.537757
+        ],
+        [
+          37.810687,
+          -2.537764
+        ],
+        [
+          37.810681,
+          -2.537878
+        ]
+      ],
+      "top": 16.5,
+      "roof": "flat",
+      "wall": "#c5a77c",
+      "roofColor": "#b5966b",
+      "windows": "none"
+    },
+    {
+      "outline": [
+        [
+          37.810592,
+          -2.537864
+        ],
+        [
+          37.810597,
+          -2.537764
+        ],
+        [
+          37.810681,
+          -2.53777
+        ],
+        [
+          37.810676,
+          -2.53787
+        ]
+      ],
+      "base": 16.5,
+      "top": 21.5,
+      "roof": "pointed",
+      "roofHeight": 2.2,
+      "wall": "#cca982",
+      "roofColor": "#a66d46",
+      "windows": "none"
+    }
+  ]
+}

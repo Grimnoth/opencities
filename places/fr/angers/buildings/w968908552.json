@@ -1,0 +1,23 @@
+{
+  "id": "w968908552",
+  "name": "Bâtiment Mayenne",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 14.7,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/968908552",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 47.296 m NGF, median ground 32.580 m. A group of small raised roof enclosures sits off centre. The long edge is trimmed to match the survey. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4444919,-0.5443208],[47.444354,-0.544872],[47.4445125,-0.5449317],[47.4446657,-0.5443901]],"top":11.4,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4444638,-0.5447196],[47.4445033,-0.5447341],[47.4445149,-0.5447263],[47.4445269,-0.5446975],[47.4445172,-0.5446215],[47.4444919,-0.5446076],[47.4444694,-0.544659],[47.4444642,-0.5446987]],"base":11.4,"top":12.8,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4445049,-0.5447279],[47.4445164,-0.5447201],[47.4445227,-0.5446952],[47.4445158,-0.5446844],[47.4445221,-0.5446595],[47.4445167,-0.5446424],[47.4445025,-0.5446417],[47.4444963,-0.5446666],[47.4444736,-0.5446613],[47.4444669,-0.5447072]],"base":12.8,"top":14.7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

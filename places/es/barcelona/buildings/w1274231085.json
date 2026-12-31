@@ -1,0 +1,16 @@
+{
+  "id": "w1274231085",
+  "name": "190 Carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3710864,2.1656998],[41.3711538,2.1655202],[41.3710595,2.1654603],[41.371037,2.1655202],[41.3710011,2.1654963],[41.3710235,2.1654424],[41.3708484,2.1653286],[41.3707585,2.1655861],[41.3709023,2.1657118],[41.3710146,2.1658195],[41.371046,2.1657657]],"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.370815,2.1655779],[41.3708353,2.165596],[41.3708452,2.1655751],[41.3709125,2.1656336],[41.3709732,2.1656899],[41.3710456,2.1657663],[41.3710873,2.1656974],[41.3711532,2.1655219],[41.3710862,2.1654773],[41.3710587,2.1654624],[41.3710366,2.1655199],[41.3710029,2.1654974],[41.3710234,2.1654423],[41.3708499,2.1653296],[41.3708018,2.165462],[41.3707676,2.1655599],[41.3708072,2.1655952]],"base":21,"top":28,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3709575,2.1657267],[41.3710275,2.1657974],[41.3710456,2.1657663],[41.3709732,2.1656899],[41.3709125,2.1656336],[41.3708452,2.1655751],[41.3708353,2.165596],[41.370815,2.1655779],[41.3708082,2.1655928]],"base":21,"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

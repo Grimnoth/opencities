@@ -1,0 +1,20 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-28","timeZone":"Asia/Bangkok","raised":{},"buried":[],"shops":[
+{"id":"n12475645202","name":"Chill Chill wash","kind":"laundry","at":[13.81796,102.07023],"hours":"24/7"},
+{"id":"n12681994114","name":"Café Amazon","kind":"cafe","at":[13.83984,102.04383],"cuisine":"coffee_shop"},
+{"id":"n12681994116","name":"7-Eleven","kind":"convenience","at":[13.84103,102.04368]},
+{"id":"n12681996415","name":"Suzuki","kind":"car","at":[13.83914,102.0479]},
+{"id":"n12681996423","name":"Honda","kind":"car","at":[13.83797,102.04962]},
+{"id":"n12682013051","name":"Toyota","kind":"car","at":[13.83117,102.05847]},
+{"id":"n14177395165","name":"Punthai Coffee","kind":"cafe","at":[13.84066,102.04579],"hours":"06:00-18:00","checked":"2026-08-21"},
+{"id":"n2643944765","name":"7-Eleven","kind":"convenience","at":[13.80125,102.1157]},
+{"id":"n2643952650","name":"ร้านอาหารเวียดนามยายเต็ม","kind":"restaurant","at":[13.82601,102.07311],"cuisine":"vietnamese","hours":"10:00-22:00"},
+{"id":"n5414441080","name":"Big C Shopping Centre","kind":"supermarket","at":[13.8117,102.0766],"hours":"PH,Mo-Su 09:00-21:00"},
+{"id":"n5714442622","name":"หน่อยพูลทรัพย์","kind":"variety_store","at":[13.80777,102.08252]},
+{"id":"n6766008487","name":"แซ่บอีกลี","kind":"restaurant","at":[13.80112,102.09653],"address":"สุวรรณศร","hours":"Mo-Su 09:00-18:00"},
+{"id":"n6799801512","name":"7-Eleven","kind":"convenience","at":[13.8184,102.06951],"hours":"24/7"},
+{"id":"n6799874486","name":"Makro","kind":"wholesale","at":[13.80909,102.07885]},
+{"id":"n6800766587","name":"ศูนย์บริการรถยนต์โตโยต้าสระแก้ว","kind":"car","at":[13.82998,102.0595]},
+{"id":"n6800770986","name":"โลตัต","kind":"supermarket","at":[13.81833,102.06243]},
+{"id":"n7037936668","name":"จ.ประดิษฐ์","kind":"electrical","at":[13.81264,102.07559]},
+{"id":"w1358892393","name":"7-Eleven","kind":"convenience","at":[13.82354,102.06542]}
+]}

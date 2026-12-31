@@ -1,0 +1,90 @@
+{
+  "id": "us/honolulu-kahala",
+  "part": "us/honolulu",
+  "name": "Honolulu",
+  "region": "Hawaii",
+  "country": "United States",
+  "kind": "city",
+  "center": [
+    21.2745,
+    -157.772
+  ],
+  "reach": 1500,
+  "photos": [
+    300,
+    690,
+    1575
+  ],
+  "photoSpots": {
+    "near": [
+      21.2713,
+      -157.7735
+    ],
+    "mid": [
+      21.2713,
+      -157.7735
+    ]
+  },
+  "style": "honolulu",
+  "view": {
+    "at": [
+      21.2719,
+      -157.7735
+    ],
+    "facing": 335,
+    "distance": 330,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      21.27155,
+      -157.7731
+    ],
+    "facing": 330,
+    "rise": -0.1
+  },
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2020 and 2015 laser scans"
+    }
+  ],
+  "counts": {
+    "mapped": 1196,
+    "drawn": 3451,
+    "recorded": 2200,
+    "floors": 96,
+    "guessed": 1155,
+    "sections": 52,
+    "bridges": 5,
+    "trees": 18666,
+    "mappedTrees": 120,
+    "canopy": 24386,
+    "measured": 3406,
+    "notMeasured": 43
+  },
+  "relief": 191,
+  "built": "2026-12-30",
+  "heights": "Measured by the 2020 and 2015 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "measured": "2026-12-30"
+}

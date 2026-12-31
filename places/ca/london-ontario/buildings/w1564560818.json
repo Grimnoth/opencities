@@ -1,0 +1,65 @@
+{
+ "id": "w1564560818",
+ "name": "340 Colborne Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 71.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/1564560818"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984441,
+     -81.238275
+    ],
+    [
+     42.984535,
+     -81.23793
+    ],
+    [
+     42.984792,
+     -81.238061
+    ],
+    [
+     42.984699,
+     -81.238406
+    ]
+   ],
+   "base": 7.5,
+   "top": 66,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.984556,
+     -81.238219
+    ],
+    [
+     42.984599,
+     -81.238061
+    ],
+    [
+     42.984689,
+     -81.238107
+    ],
+    [
+     42.984646,
+     -81.238265
+    ]
+   ],
+   "base": 66,
+   "top": 71.5,
+   "windows": "none"
+  }
+ ]
+}

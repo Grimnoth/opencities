@@ -1,0 +1,23 @@
+{
+  "id": "w968908550",
+  "name": "Bâtiment Oudon",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 13.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/968908550",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 45.421 m NGF, median ground 32.279 m. Two perpendicular wings meet at different heights. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4432529,-0.5425318],[47.4430008,-0.5423681],[47.4430307,-0.5421227],[47.4433368,-0.5423299],[47.4434724,-0.5424587],[47.4432303,-0.543009],[47.4429604,-0.5429435],[47.4429854,-0.5427182],[47.4431582,-0.5427638]],"top":8.0,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4433475,-0.5427058],[47.4433851,-0.542657],[47.4433874,-0.542652],[47.443254,-0.5425272],[47.4432523,-0.5425314],[47.4432529,-0.5425318],[47.4431582,-0.5427638],[47.4429886,-0.542719],[47.442968,-0.5428753],[47.4429605,-0.542943],[47.4429916,-0.5429511],[47.4432303,-0.543009],[47.4432693,-0.5429202],[47.4433275,-0.5427872]],"base":8.0,"top":11.7,"wall":"#ece5d7","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4432362,-0.5427629],[47.4432399,-0.5427508],[47.4432317,-0.5427453],[47.443222,-0.5427608]],"base":11.7,"top":13.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

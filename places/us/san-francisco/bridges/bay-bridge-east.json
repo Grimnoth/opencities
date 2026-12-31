@@ -1,0 +1,21 @@
+{
+  "id": "bay-bridge-east",
+  "name": "San Francisco–Oakland Bay Bridge, eastern suspension bridge",
+  "by": "andyszy",
+  "type": "suspension",
+  "facts": { "height": { "value": 160, "source": "https://www.structuremag.org/wp-content/uploads/2014/09/F-SFOB-NaderMaroney-Oct071.pdf", "checked": "2026-12-30" } },
+  "deck": 55,
+  "lowest": 4,
+  "width": 72,
+  "ropes": 10,
+  "gathered": true,
+  "color": "#e9ebe8",
+  "legs": 2,
+  "legThickness": 2.4,
+  "towerWidth": 14,
+  "crossbars": [40, 68, 86, 104, 122, 140, 156],
+  "towers": [{ "at": [37.81527, -122.35851], "top": 160 }],
+  "ends": [[37.81427, -122.36025], [37.81722, -122.35502]],
+  "shapeSources": ["https://www.structuremag.org/wp-content/uploads/2014/09/F-SFOB-NaderMaroney-Oct071.pdf", "https://www.openstreetmap.org/way/1006027483"],
+  "notes": "The article gives the single tower's height, the spans of 385 and 180 m, ropes 10 m apart and 72 m between the two rows of ropes. The tower is really four legs side by side, drawn as two. Its bars, their spacing, the lowest point of the cable and the white are estimated."
+}

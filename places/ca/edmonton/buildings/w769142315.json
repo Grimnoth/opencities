@@ -1,0 +1,64 @@
+{
+ "id": "w769142315",
+ "name": "Fox Tower 1",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 91,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/769142315"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.543778,
+     -113.499952
+    ],
+    [
+     53.543544,
+     -113.49996
+    ],
+    [
+     53.543544,
+     -113.499597
+    ],
+    [
+     53.543778,
+     -113.499589
+    ]
+   ],
+   "top": 87,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.543739,
+     -113.499876
+    ],
+    [
+     53.543558,
+     -113.499882
+    ],
+    [
+     53.543556,
+     -113.499666
+    ],
+    [
+     53.543736,
+     -113.49966
+    ]
+   ],
+   "base": 87,
+   "top": 91,
+   "windows": "none"
+  }
+ ]
+}

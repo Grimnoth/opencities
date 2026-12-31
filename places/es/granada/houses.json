@@ -1,0 +1,6 @@
+{
+  "about": "White houses of the Albaicín. Their windows, balconies and flowerpots are typical, because no map records them.",
+  "rules": [
+    {"style": "whitewashed", "height": [3, 12], "size": [25, 450], "area": [[37.1785, -3.601], [37.1785, -3.587], [37.1862, -3.587], [37.1862, -3.601]], "source": "https://en.wikipedia.org/wiki/Albaicin", "checked": "2026-12-30"}
+  ]
+}

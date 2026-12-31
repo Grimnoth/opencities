@@ -1,0 +1,21 @@
+{
+  "id": "w1284875087",
+  "name": "Edifici al carrer de Blai",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13250740562, n3995147031. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3744416,2.1626346],[41.3743967,2.1627604],[41.374518,2.1628382],[41.3745764,2.1628681],[41.3745988,2.1627364],[41.3744865,2.1626646]],"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3744385,2.1626403],[41.3744192,2.1626941],[41.3744208,2.1626951],[41.37444,2.1626413]],"top":3.31,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.3744239,2.1626783],[41.3744191,2.1626918],[41.3744201,2.1626924],[41.3744249,2.162679]],"top":2.93,"wall":"#5b5047","windows":"none","roofColor":"#5b5047"},
+    {"outline":[[41.3744372,2.1626418],[41.3744247,2.1626766],[41.3744256,2.1626772],[41.3744381,2.1626423]],"base":0.31,"top":2.93,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3744179,2.1626978],[41.3743971,2.162756],[41.3743987,2.162757],[41.3744195,2.1626988]],"top":3.23,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3744165,2.1626991],[41.3744113,2.1627137],[41.3744123,2.1627143],[41.3744175,2.1626998]],"top":2.85,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3744108,2.1627156],[41.3744043,2.1627338],[41.3744052,2.1627344],[41.3744117,2.1627162]],"base":0.31,"top":2.85,"wall":"#526260","windows":"none","roofColor":"#526260"},
+    {"outline":[[41.3744037,2.1627356],[41.3743972,2.1627538],[41.3743981,2.1627543],[41.3744046,2.1627361]],"base":0.31,"top":2.85,"wall":"#526260","windows":"none","roofColor":"#526260"}
+  ]
+}

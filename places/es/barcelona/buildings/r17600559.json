@@ -1,0 +1,15 @@
+{
+  "id": "r17600559",
+  "name": "Edifici a prop del carrer de Margarit",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 5 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3727842,2.1629819],[41.3728291,2.1629938],[41.3728426,2.162928],[41.3727438,2.1628861],[41.3726854,2.1631615],[41.3727842,2.1631974],[41.3728246,2.1630058],[41.3727842,2.1629879]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3726854,2.1631615],[41.3727842,2.1631974],[41.3728246,2.1630059],[41.3727842,2.1629879],[41.3727758,2.1629881],[41.3727259,2.1629703]],"base":4,"top":17.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

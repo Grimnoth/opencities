@@ -1,0 +1,13 @@
+{
+  "id": "w1016221146",
+  "name": "Torre Ikon",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 114,
+      "source": "https://es.wikipedia.org/wiki/Anexo:Edificios_m%C3%A1s_altos_de_Valencia",
+      "checked": "2026-12-30"
+    }
+  },
+  "notes": "Its developer says more than 110 m."
+}

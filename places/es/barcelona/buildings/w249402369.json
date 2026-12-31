@@ -1,0 +1,21 @@
+{
+  "id": "w249402369",
+  "name": "117 Carrer de Floridablanca",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n7056286186, n7056287785. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3808915,2.1610781],[41.3808511,2.1610302],[41.3808241,2.1610661],[41.3808017,2.1610601],[41.3807343,2.1611021],[41.3806489,2.1612158],[41.3807208,2.1613056]],"top":27,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3806738,2.1612488],[41.3807026,2.1612847],[41.3807038,2.161283],[41.380675,2.1612471]],"top":3.56,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3806743,2.161251],[41.3806815,2.16126],[41.3806823,2.1612589],[41.3806751,2.1612499]],"top":3.25,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3806828,2.1612612],[41.380701,2.161284],[41.3807017,2.161283],[41.3806835,2.1612602]],"base":0.46,"top":3.25,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3806505,2.1612197],[41.3806716,2.161246],[41.3806728,2.1612443],[41.3806517,2.161218]],"top":3.47,"wall":"#a99177","windows":"none","roofColor":"#a99177"},
+    {"outline":[[41.380651,2.1612219],[41.3806578,2.1612303],[41.3806586,2.1612292],[41.3806518,2.1612208]],"top":3.24,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"},
+    {"outline":[[41.3806591,2.1612315],[41.38067,2.1612452],[41.3806707,2.1612442],[41.3806597,2.1612306]],"base":0.14,"top":3.24,"wall":"#525d5e","windows":"none","roofColor":"#525d5e"}
+  ]
+}

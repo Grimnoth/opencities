@@ -1,0 +1,118 @@
+{
+ "id": "w61954979",
+ "name": "MacDonald Estates",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 80,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/61954979"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.540934,
+     -113.489054
+    ],
+    [
+     53.540984,
+     -113.488358
+    ],
+    [
+     53.541069,
+     -113.488373
+    ],
+    [
+     53.541069,
+     -113.488411
+    ],
+    [
+     53.541123,
+     -113.488419
+    ],
+    [
+     53.541083,
+     -113.489076
+    ]
+   ],
+   "top": 73.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.541001,
+     -113.488899
+    ],
+    [
+     53.541008,
+     -113.488789
+    ],
+    [
+     53.541058,
+     -113.488799
+    ],
+    [
+     53.54105,
+     -113.488909
+    ]
+   ],
+   "base": 73.5,
+   "top": 76,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.541005,
+     -113.488658
+    ],
+    [
+     53.541015,
+     -113.488513
+    ],
+    [
+     53.54108,
+     -113.488526
+    ],
+    [
+     53.541069,
+     -113.488671
+    ]
+   ],
+   "base": 73.5,
+   "top": 80,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     53.541005,
+     -113.488658
+    ],
+    [
+     53.541014,
+     -113.488531
+    ],
+    [
+     53.541064,
+     -113.488541
+    ],
+    [
+     53.541055,
+     -113.488668
+    ]
+   ],
+   "base": 75.6,
+   "top": 80,
+   "windows": "none"
+  }
+ ]
+}

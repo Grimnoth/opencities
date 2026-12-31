@@ -1,0 +1,103 @@
+{
+ "id": "w181977615",
+ "name": "Centennial Place - East Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 182.6,
+   "source": "https://www.skyscrapercenter.com/building/centennial-place-i/2479",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/181977615"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 166 m. The published height is 17.6 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.050996,
+     -114.072459
+    ],
+    [
+     51.051001,
+     -114.072566
+    ],
+    [
+     51.0507,
+     -114.072587
+    ],
+    [
+     51.050673,
+     -114.071808
+    ],
+    [
+     51.050713,
+     -114.071801
+    ],
+    [
+     51.050713,
+     -114.071737
+    ],
+    [
+     51.051014,
+     -114.071708
+    ],
+    [
+     51.051036,
+     -114.072451
+    ]
+   ],
+   "top": 163,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.050731,
+     -114.072479
+    ],
+    [
+     51.050723,
+     -114.072234
+    ],
+    [
+     51.051022,
+     -114.072208
+    ],
+    [
+     51.05103,
+     -114.072452
+    ]
+   ],
+   "base": 163,
+   "top": 165,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.050831,
+     -114.072339
+    ],
+    [
+     51.050921,
+     -114.072331
+    ],
+    [
+     51.050922,
+     -114.072348
+    ],
+    [
+     51.050832,
+     -114.072356
+    ]
+   ],
+   "base": 165,
+   "top": 182.6,
+   "windows": "none"
+  }
+ ]
+}

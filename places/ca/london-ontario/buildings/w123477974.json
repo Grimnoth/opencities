@@ -1,0 +1,87 @@
+{
+ "id": "w123477974",
+ "name": "180 Cherryhill Circle",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 38.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/123477974"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.992294,
+     -81.278915
+    ],
+    [
+     42.992118,
+     -81.278835
+    ],
+    [
+     42.992392,
+     -81.277889
+    ],
+    [
+     42.992554,
+     -81.277969
+    ]
+   ],
+   "top": 32,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.992117,
+     -81.278826
+    ],
+    [
+     42.992379,
+     -81.27792
+    ],
+    [
+     42.992515,
+     -81.277994
+    ],
+    [
+     42.992253,
+     -81.2789
+    ]
+   ],
+   "base": 32,
+   "top": 35,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.992233,
+     -81.278484
+    ],
+    [
+     42.992297,
+     -81.278261
+    ],
+    [
+     42.992413,
+     -81.278323
+    ],
+    [
+     42.992348,
+     -81.278547
+    ]
+   ],
+   "base": 35,
+   "top": 38.5,
+   "windows": "none"
+  }
+ ]
+}

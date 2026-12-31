@@ -1,0 +1,143 @@
+{
+ "id": "w43250626",
+ "name": "Dana Porter Library",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 41,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/43250626",
+  "https://www.sosbrutalism.org/cms/15891987",
+  "https://commons.wikimedia.org/wiki/File:Dana_Porter_Library_-_Waterloo,_ON.jpg"
+ ],
+ "notes": "A simple shape on purpose, because the library's designers may still hold rights: five plain blocks with ordinary windows. Heights and the plan of each block are read from Canada's laser scan of 2018, one height a meter. The flat roof of the tower is at 36 m and the room on it at 41 m; masts reach about 47 m and are left out. Only the colors follow a photo. The arches in the foot, the steps and the sunken floor around it are left out.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.4694628,
+     -80.5423675
+    ],
+    [
+     43.4696524,
+     -80.5419038
+    ],
+    [
+     43.4699772,
+     -80.5421559
+    ],
+    [
+     43.4697876,
+     -80.5426196
+    ]
+   ],
+   "top": 7.2,
+   "wall": "#9b978f",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     43.4696276,
+     -80.5418651
+    ],
+    [
+     43.4700179,
+     -80.5421332
+    ],
+    [
+     43.4698074,
+     -80.5426531
+    ],
+    [
+     43.4694302,
+     -80.5423952
+    ]
+   ],
+   "top": 11,
+   "wall": "#34383b",
+   "windows": "none",
+   "base": 7.2,
+   "roofColor": "#b9b5aa"
+  },
+  {
+   "outline": [
+    [
+     43.4695511,
+     -80.5423153
+    ],
+    [
+     43.4696724,
+     -80.5420187
+    ],
+    [
+     43.4698915,
+     -80.5421889
+    ],
+    [
+     43.4697703,
+     -80.5424854
+    ]
+   ],
+   "top": 14.5,
+   "wall": "#6f6c66",
+   "windows": "none",
+   "base": 11
+  },
+  {
+   "outline": [
+    [
+     43.4695191,
+     -80.5423331
+    ],
+    [
+     43.4696664,
+     -80.5419728
+    ],
+    [
+     43.4699247,
+     -80.5421734
+    ],
+    [
+     43.4697773,
+     -80.5425336
+    ]
+   ],
+   "top": 36,
+   "wall": "#bfc0be",
+   "windows": "separate",
+   "base": 14.5,
+   "roofColor": "#b0aca2"
+  },
+  {
+   "outline": [
+    [
+     43.4698163,
+     -80.5423223
+    ],
+    [
+     43.4696704,
+     -80.5423766
+    ],
+    [
+     43.4696316,
+     -80.5421789
+    ],
+    [
+     43.4697736,
+     -80.5421243
+    ]
+   ],
+   "top": 41,
+   "wall": "#b3b4b2",
+   "windows": "none",
+   "base": 36,
+   "roofColor": "#b0aca2"
+  }
+ ]
+}

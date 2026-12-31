@@ -1,0 +1,15 @@
+{
+  "id": "w123195020",
+  "name": "22 Carrer de Manso",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3761978,2.1601262],[41.3760631,2.1602939],[41.3761439,2.1603896],[41.3762697,2.160228]],"top":17.35,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3761459,2.1601908],[41.3761544,2.160202],[41.376118,2.1602501],[41.3761391,2.1602783],[41.3761697,2.160241],[41.3761864,2.1602635],[41.3762164,2.1602242],[41.3761691,2.1601619]],"base":17.35,"top":20,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

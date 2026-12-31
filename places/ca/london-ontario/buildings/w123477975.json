@@ -1,0 +1,64 @@
+{
+ "id": "w123477975",
+ "name": "200 Westfield Drive",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 38.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/123477975"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.991916,
+     -81.280167
+    ],
+    [
+     42.991741,
+     -81.280087
+    ],
+    [
+     42.992006,
+     -81.279154
+    ],
+    [
+     42.992172,
+     -81.279246
+    ]
+   ],
+   "top": 34,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.991879,
+     -81.27976
+    ],
+    [
+     42.991943,
+     -81.279537
+    ],
+    [
+     42.992054,
+     -81.279596
+    ],
+    [
+     42.991991,
+     -81.279819
+    ]
+   ],
+   "base": 34,
+   "top": 38.5,
+   "windows": "none"
+  }
+ ]
+}

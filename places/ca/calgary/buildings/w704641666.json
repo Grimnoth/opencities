@@ -1,0 +1,143 @@
+{
+  "id": "w704641666",
+  "name": "Residence Inn",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 117,
+      "source": "https://www.skyscrapercenter.com/building/residence-inn-by-marriott-calgary-downtownbeltline-district/47252",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+    "https://www.openstreetmap.org/way/704641666"
+  ],
+  "notes": "The three parts are read from the City of Calgary's 3D model, whose top is 116 m. The highest part follows the published height. Colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          51.0441512,
+          -114.0743366
+        ],
+        [
+          51.0441487,
+          -114.0742713
+        ],
+        [
+          51.043993,
+          -114.0742819
+        ],
+        [
+          51.043993,
+          -114.0742923
+        ],
+        [
+          51.0439461,
+          -114.074296
+        ],
+        [
+          51.0439455,
+          -114.0743159
+        ],
+        [
+          51.0437649,
+          -114.0743263
+        ],
+        [
+          51.043767,
+          -114.0743999
+        ],
+        [
+          51.0437439,
+          -114.0744009
+        ],
+        [
+          51.0437539,
+          -114.0746862
+        ],
+        [
+          51.0439538,
+          -114.0746725
+        ],
+        [
+          51.0439623,
+          -114.0750404
+        ],
+        [
+          51.0441605,
+          -114.0750267
+        ],
+        [
+          51.0441508,
+          -114.0746862
+        ],
+        [
+          51.0441698,
+          -114.0746849
+        ],
+        [
+          51.0441601,
+          -114.0743363
+        ]
+      ],
+      "top": 18,
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          51.043766,
+          -114.074579
+        ],
+        [
+          51.043766,
+          -114.07435
+        ],
+        [
+          51.04395,
+          -114.07435
+        ],
+        [
+          51.04395,
+          -114.074293
+        ],
+        [
+          51.044125,
+          -114.074293
+        ],
+        [
+          51.044125,
+          -114.074579
+        ]
+      ],
+      "base": 18,
+      "top": 104,
+      "windows": "auto"
+    },
+    {
+      "outline": [
+        [
+          51.04395,
+          -114.074743
+        ],
+        [
+          51.04395,
+          -114.074293
+        ],
+        [
+          51.044053,
+          -114.074293
+        ],
+        [
+          51.044053,
+          -114.074743
+        ]
+      ],
+      "base": 18,
+      "top": 117,
+      "windows": "auto"
+    }
+  ]
+}

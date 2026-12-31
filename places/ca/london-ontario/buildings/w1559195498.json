@@ -1,0 +1,98 @@
+{
+ "id": "w1559195498",
+ "name": "SOHOSQ",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 83.2,
+   "source": "https://skyscraperpage.com/b113785/london/sohosq-1",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1559195498",
+  "https://renx.ca/medallion-nearing-completion-of-588-unit-london-apartment"
+ ],
+ "notes": "The height is from SkyscraperPage, which read it from the elevation drawings. That the tower of 23 floors stands on this block, where it stands on it, and the height of the lower part with 8 floors are estimated, as are the windows and colors.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.976576,
+     -81.2355
+    ],
+    [
+     42.976408,
+     -81.236175
+    ],
+    [
+     42.975953,
+     -81.235964
+    ],
+    [
+     42.976034,
+     -81.235641
+    ],
+    [
+     42.976262,
+     -81.235748
+    ],
+    [
+     42.976349,
+     -81.235394
+    ]
+   ],
+   "top": 27,
+   "wall": "#b4a998",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.976189,
+     -81.23606
+    ],
+    [
+     42.976294,
+     -81.235642
+    ],
+    [
+     42.976506,
+     -81.235741
+    ],
+    [
+     42.976402,
+     -81.236159
+    ]
+   ],
+   "base": 27,
+   "top": 80,
+   "wall": "#c9c6bf",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.976261,
+     -81.236003
+    ],
+    [
+     42.976324,
+     -81.235747
+    ],
+    [
+     42.976435,
+     -81.235798
+    ],
+    [
+     42.976371,
+     -81.236054
+    ]
+   ],
+   "base": 80,
+   "top": 83.2,
+   "wall": "#8b8d90",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "id": "w746394285",
+ "name": "One Richmond Row",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/746394285",
+  "https://commons.wikimedia.org/wiki/File:One_Richmond_Row,_London,_Ontario,_2026-08-01_01.jpg",
+  "https://commons.wikimedia.org/wiki/File:One_Richmond_Row,_London,_Ontario,_2026-08-01_02.jpg"
+ ],
+ "notes": "No open source gives its exact height, so no height is listed as a fact. It is estimated from its 32 floors. The outline is the map's. Which part of it the tower covers, the height of the low wing, the windows and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.987487,
+     -81.250829
+    ],
+    [
+     42.987177,
+     -81.250806
+    ],
+    [
+     42.987089,
+     -81.251174
+    ],
+    [
+     42.987209,
+     -81.251251
+    ],
+    [
+     42.987082,
+     -81.251738
+    ],
+    [
+     42.987226,
+     -81.251821
+    ]
+   ],
+   "top": 14,
+   "wall": "#b9b5ac",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.987357,
+     -81.251296
+    ],
+    [
+     42.987101,
+     -81.25118
+    ],
+    [
+     42.987186,
+     -81.250823
+    ],
+    [
+     42.987451,
+     -81.250921
+    ]
+   ],
+   "base": 14,
+   "top": 100,
+   "wall": "#96938d",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     42.987334,
+     -81.251247
+    ],
+    [
+     42.987173,
+     -81.251173
+    ],
+    [
+     42.98723,
+     -81.250964
+    ],
+    [
+     42.987385,
+     -81.251043
+    ]
+   ],
+   "base": 100,
+   "top": 103,
+   "wall": "#3b3d41",
+   "windows": "none"
+  }
+ ]
+}

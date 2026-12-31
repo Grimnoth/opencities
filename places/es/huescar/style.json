@@ -1,0 +1,15 @@
+{
+  "about": "Whitewashed and pale cream plaster houses of the Altiplano de Granada under weathered ochre-terracotta clay roofs, golden sandstone monuments, and olive-pine mountain slopes under clear highland air.",
+  "front": { "bay": 2.9, "inset": 0.28, "sill": 0.22, "frame": 0.2, "brick": 1.75, "balconies": true },
+  "walls": ["#ece8df", "#e5ded0", "#f0ede6", "#dfd2bc", "#d8c5a8", "#ceb694", "#c9bfa9"],
+  "roofs": ["#b5a594", "#a69b8e", "#c2b5a4"],
+  "ground": "#a99f8c",
+  "road": "#656568",
+  "green": "#5c7745",
+  "tiles": ["#b07852", "#a56b49", "#bc8760", "#996346", "#a97d5e"],
+  "clay": ["#b57e58", "#a86f4c", "#c08c64", "#9c684a"],
+  "wild": "#65724c",
+  "rock": "#a39885",
+  "glass": 0.15,
+  "clear": 30000
+}

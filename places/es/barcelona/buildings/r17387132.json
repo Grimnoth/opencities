@@ -1,0 +1,16 @@
+{
+  "id": "r17387132",
+  "name": "Edifici a prop del carrer de Cabanes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3724024,2.1691421],[41.372389,2.1691302],[41.3723575,2.1691182],[41.3723396,2.1691661],[41.3722363,2.1691122],[41.3722497,2.1690643],[41.3721958,2.1690344],[41.3721374,2.1692439],[41.372088,2.169214],[41.3720476,2.1693577],[41.3720341,2.1693876],[41.3722902,2.1695253],[41.3723665,2.1692619]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3720475,2.1693579],[41.372301,2.1694879],[41.3723192,2.169425],[41.3723115,2.1694214],[41.372333,2.1693491],[41.372322,2.1693435],[41.3723281,2.1693209],[41.3723465,2.1693309],[41.372366,2.1692635],[41.3723636,2.1692533],[41.3723434,2.1692428],[41.3723474,2.1692293],[41.3723256,2.1692179],[41.3723215,2.1692318],[41.3722721,2.1692064],[41.3722758,2.1691929],[41.3721945,2.1691502],[41.3721906,2.1691639],[41.3721682,2.1691522],[41.3721662,2.1691585],[41.3721619,2.169156],[41.3721361,2.1692431],[41.3720873,2.1692167]],"base":4,"top":21,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.372301,2.1694879],[41.3720475,2.1693579],[41.3720363,2.1693888],[41.3722908,2.1695231]],"base":4,"top":17.6,"wall":"#c9a28a","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

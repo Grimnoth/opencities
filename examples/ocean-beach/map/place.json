@@ -1,0 +1,95 @@
+{
+  "id": "us/san-francisco-ocean-beach",
+  "part": "us/san-francisco",
+  "name": "San Francisco",
+  "region": "California",
+  "country": "United States",
+  "kind": "city",
+  "center": [
+    37.7722,
+    -122.509
+  ],
+  "reach": 1950,
+  "photos": [
+    520,
+    1196,
+    2047.5
+  ],
+  "photoSpots": {
+    "near": [
+      37.771,
+      -122.503
+    ],
+    "mid": [
+      37.771,
+      -122.503
+    ]
+  },
+  "style": "san-francisco",
+  "view": {
+    "at": [
+      37.7703,
+      -122.5085
+    ],
+    "facing": 80,
+    "distance": 1100,
+    "rise": 0.35
+  },
+  "walk": {
+    "at": [
+      37.7694,
+      -122.5112
+    ],
+    "facing": 60
+  },
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Building outlines, streets, water, parks"
+    },
+    {
+      "name": "USDA NAIP",
+      "license": "Public domain",
+      "url": "https://naip-usdaonline.hub.arcgis.com/",
+      "used": "Aerial photos, and treetops seen in infrared"
+    },
+    {
+      "name": "San Francisco Public Works, Street Tree List",
+      "license": "Open Data Commons Public Domain Dedication and License",
+      "url": "https://data.sf.gov/d/tkzw-k3nq",
+      "used": "Species of street trees"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2023 and 2018 and 2017 laser scans"
+    },
+    {
+      "name": "3D drawings of both windmills, from the USGS 3D Elevation Program, OpenStreetMap and photos on Wikimedia Commons",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/golden-gate-windmills.mjs",
+      "used": "Shapes of the Dutch Windmill and the Murphy Windmill"
+    }
+  ],
+  "counts": {
+    "mapped": 12183,
+    "drawn": 12183,
+    "recorded": 11518,
+    "floors": 17,
+    "guessed": 648,
+    "sections": 219,
+    "bridges": 9,
+    "trees": 11313,
+    "mappedTrees": 7149,
+    "canopy": 30118,
+    "measured": 12078,
+    "notMeasured": 99
+  },
+  "relief": 103,
+  "built": "2026-12-30",
+  "heights": "Measured by the 2023 and 2018 and 2017 laser scans where possible, otherwise from OpenStreetMap or estimated",
+  "measured": "2026-12-30"
+}

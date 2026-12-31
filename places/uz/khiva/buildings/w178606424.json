@@ -1,0 +1,18 @@
+{
+  "id": "w178606424",
+  "name": "Kalta Minor",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 29,
+      "source": "https://en.wikipedia.org/wiki/Kaltaminor",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/178606424",
+    "https://commons.wikimedia.org/wiki/File:Kalta_Minor_02.jpg",
+    "https://commons.wikimedia.org/wiki/File:Kalta_Minor_01.jpg"
+  ],
+  "notes": "The 3D model is in models/kalta-minor.json. The page also says it is 14.2 m wide at its foot."
+}

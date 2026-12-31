@@ -1,0 +1,27 @@
+{
+  "id": "w126935995",
+  "name": "Orange",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 8.0,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126935995",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 58.590 m NGF, median ground 50.624 m. A smaller high block occupies one end. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.471365,-0.601186],[47.470865,-0.600985],[47.470916,-0.600697],[47.471417,-0.600896]],"top":5.3,"wall":"#ece5d7","windows":"none","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4708826,-0.6008918],[47.4708721,-0.6009495],[47.4709069,-0.6009632],[47.4709174,-0.6009056]],"base":5.3,"top":7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4709342,-0.6009672],[47.4709756,-0.6009699],[47.4709973,-0.6009785],[47.470995,-0.6009913],[47.4710092,-0.60099],[47.471013,-0.6009434],[47.4709423,-0.6009223]],"base":5.3,"top":7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4712825,-0.6008715],[47.4713117,-0.60089],[47.4712662,-0.60114],[47.4713607,-0.6011843],[47.471409,-0.6009406],[47.4714168,-0.6008973],[47.4712903,-0.600854]],"base":5.3,"top":7,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4713058,-0.6010251],[47.4712999,-0.6010571],[47.4713173,-0.601064],[47.4713232,-0.601032]],"base":7,"top":8.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4713014,-0.6010233],[47.4713049,-0.6010041],[47.4712931,-0.6009925],[47.4712893,-0.6010134]],"base":7,"top":8.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4713245,-0.6009225],[47.4713146,-0.6009255],[47.4713123,-0.6009383],[47.4713514,-0.6009538],[47.4713537,-0.600941]],"base":7,"top":8.0,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

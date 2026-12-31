@@ -1,0 +1,22 @@
+{
+  "id": "yokohama-bay-bridge",
+  "name": "Yokohama Bay Bridge",
+  "by": "gonzalolebron",
+  "type": "stayed",
+  "facts": {
+    "height": { "value": 172, "source": "https://ja.wikipedia.org/wiki/横浜ベイブリッジ", "checked": "2026-12-29" }
+  },
+  "deck": 63,
+  "width": 32,
+  "color": "#e6e8e8",
+  "towerColor": "#e6e8e8",
+  "stays": 11,
+  "backStays": "sides",
+  "towers": [
+    { "at": [35.452853, 139.672808], "top": 172, "deck": 63 },
+    { "at": [35.45649, 139.675217], "top": 172, "deck": 63 }
+  ],
+  "ends": [[35.451272, 139.67176], [35.458071, 139.676264]],
+  "shapeSources": ["https://www.mlit.go.jp/plateau/", "https://www.openstreetmap.org/way/552391549", "https://ja.wikipedia.org/wiki/横浜ベイブリッジ"],
+  "notes": "The towers, both ends and the height of the road are where PLATEAU, the government's open 3D city model, has them. The page gives 172 m from the sea to the top of the towers, and spans of 200, 460 and 200 m. The number of cables, the thickness of the legs and the colors are estimated."
+}

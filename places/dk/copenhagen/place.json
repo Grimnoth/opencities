@@ -159,6 +159,7 @@
       "url": "https://www.dmikg.dk/om-dmi-kort-og-grunddata/vilkaar-og-priser",
       "name": "Klimadatastyrelsen, Danmarks Højdemodel (DHM/Overflade), and GeoDanmark spring orthophoto, edited by OpenCities",
       "used": "Heights, shapes and colors of roofs"
-    }
+    },
+    {"name":"andyszy","license":"MIT","url":"https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/copenhagen-superkilen.mjs","used":"Paving of two squares in Superkilen"}
   ]
 }

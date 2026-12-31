@@ -1,0 +1,139 @@
+{
+ "id": "w197859967",
+ "name": "Oratorio",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/197859967"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1775196,
+     -3.5900567
+    ],
+    [
+     37.17746,
+     -3.5900588
+    ],
+    [
+     37.1774607,
+     -3.5899879
+    ],
+    [
+     37.177461,
+     -3.5899543
+    ],
+    [
+     37.1774957,
+     -3.5899537
+    ]
+   ],
+   "top": 7,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roof": "gable",
+   "roofHeight": 1.8,
+   "roofColor": "#a87450"
+  },
+  {
+   "outline": [
+    [
+     37.1774853,
+     -3.5900575
+    ],
+    [
+     37.1774943,
+     -3.5900571
+    ],
+    [
+     37.1774943,
+     -3.5900594
+    ],
+    [
+     37.1774854,
+     -3.5900597
+    ]
+   ],
+   "top": 4.64,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.94
+  },
+  {
+   "outline": [
+    [
+     37.1774608,
+     -3.5900177
+    ],
+    [
+     37.1774607,
+     -3.590029
+    ],
+    [
+     37.1774589,
+     -3.590029
+    ],
+    [
+     37.177459,
+     -3.5900177
+    ]
+   ],
+   "top": 4.64,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.94
+  },
+  {
+   "outline": [
+    [
+     37.1775043,
+     -3.5899923
+    ],
+    [
+     37.1775018,
+     -3.5899815
+    ],
+    [
+     37.1775035,
+     -3.5899809
+    ],
+    [
+     37.177506,
+     -3.5899917
+    ]
+   ],
+   "top": 4.64,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.94
+  },
+  {
+   "outline": [
+    [
+     37.1775128,
+     -3.5900291
+    ],
+    [
+     37.1775103,
+     -3.5900183
+    ],
+    [
+     37.177512,
+     -3.5900177
+    ],
+    [
+     37.1775146,
+     -3.5900285
+    ]
+   ],
+   "top": 4.64,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.94
+  }
+ ]
+}

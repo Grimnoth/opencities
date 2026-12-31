@@ -4,8 +4,8 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { area } from "../src/builder/geo.mjs";
-import { shapeBridge } from "../src/builder/bridges.mjs";
+import { area, project } from "../src/builder/geo.mjs";
+import { knownBridges, shapeBridge } from "../src/builder/bridges.mjs";
 import { belowTrees, cells, fromScan, greenOf, isRoof, liftDecks, marksTrees, measure, roofsOf, stoodBefore, towersOf } from "../src/builder/measure.mjs";
 import { depthOf, EMPTY, fillScan, LOFTY, pickScans, readScan, withHigh } from "../src/builder/scan.mjs";
 import { buildScene } from "../src/builder/scene.mjs";
@@ -81,6 +81,17 @@ test("cable-stayed bridges hang from their towers", () => {
   assert.equal(Math.max(...beams.flatMap((m) => [m[4], m[7]])), 200);
   // Each tower has 10 cables on one side in the middle, and 20 on the other.
   assert.equal(beams.filter((m) => m[1] === 0.16).length, 60);
+});
+
+test("a cable-stayed bridge can hang from one upright tower", () => {
+  const b = { type: "stayed", deck: 50, width: 26, color: "#ffffff", stays: 10, backStays: "sides", crossbars: [45, 110], towers: [{ at: [49.208, -122.892], top: 167 }], ends: [[49.2094, -122.8962], [49.2071, -122.8894]] };
+  const { beams } = shapeBridge(b, [49.2, -122.89], () => 50), legs = beams.filter((q) => q[2] === q[5] && q[3] === q[6] && q[7] === 334);
+  assert.equal(legs.length, 2);
+  assert.equal(beams.length, 2 + 2 + 2 * 2 * 10);
+  // Its road is at a known height only near the bridge itself.
+  const p = project([49.2, -122.89]), [known] = knownBridges([b], p), at = (lat, lon) => known.near(p.to({ lat, lon }).map((v) => v / 2));
+  assert.ok(at(49.2085, -122.8935));
+  assert.ok(!at(49.2, -122.89));
 });
 
 test("a scan that marks no roofs is told apart from one that does", async () => {
@@ -247,11 +258,31 @@ test("a scan with roofs but no plant labels keeps the old trees without a photo"
   assert.deepEqual(readFileSync(join(folder, "trees.bin")), trees);
 });
 
+test("a building where the scan sees open ground is listed, and one with a roof isn't", async (t) => {
+  const { folder, survey, scan } = block(t);
+  // The tower stands in the west half.
+  for (let k = 0; k < scan.roof.length; k++) if (k % scan.n < 64) scan.roof[k] = EMPTY;
+  assert.deepEqual((await measure(folder, () => {}, survey)).empty, ["tower"]);
+});
+
 test("only a recorded tower can keep its height above a lower scan", async (t) => {
   const { folder, survey } = block(t);
   const { scene, newer } = await measure(folder, () => {}, survey);
   assert.deepEqual(scene.buildings.map((b) => b[1] / 2), [8, 32]);
   assert.deepEqual(newer, [["tower", 32, 8]]);
+});
+
+test("a hut under the trees of a park isn't as tall as the trees, and one elsewhere keeps what the scan saw", async (t) => {
+  const { folder, survey, scan, write } = block(t), scene = JSON.parse(readFileSync(join(folder, "scene.json"), "utf8"));
+  // Rough branches from 14 to 25 m, and nothing below them.
+  scan.roof.fill(EMPTY);
+  for (let k = 0; k < scan.other.length; k++) scan.other[k] = 140 + Math.floor(Math.abs(Math.sin(k * 12.9898) * 43758.5453) % 110);
+  const small = ring.map(([x, y]) => [x / 4 + 10, y / 4 + 10]);
+  scene.buildings = [["hut", 6, ...small.flat()], ["other", 6, ...small.map(([x, y]) => [x - 100, y]).flat()]];
+  write("scene.json", { ...scene, green: [ring.flat()] });
+  const [hut, other] = (await measure(folder, () => {}, survey)).scene.buildings.map((b) => b[1] / 2);
+  assert.equal(hut, 3);
+  assert.ok(other > 14);
 });
 
 test("a flat place stops before looking for scans", async (t) => {

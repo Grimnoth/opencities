@@ -1,0 +1,25 @@
+{
+  "id": "w1486263431",
+  "name": "Hôpital Saint-Jean",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 27,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1486263431",
+    "https://www.openstreetmap.org/way/126924377",
+    "https://www.openstreetmap.org/way/1127464975",
+    "https://www.openstreetmap.org/way/126973782",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://musees.angers.fr/fileadmin/user_upload/hopital_saint_jean.pdf#page=1",
+    "https://www.angers.fr/ressources_opendata/merimee/IA49000809.html",
+    "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ade_de_l'ancien_h%C3%B4pital_Saint-Jean_-_Angers_-_20090624.jpg",
+    "https://commons.wikimedia.org/wiki/File:Hopital-St-Jean-Angers.jpg"
+  ],
+  "notes": "IGN LiDAR HD shows the east finial at 47.40 m above sea level over ground at 20.43 m. The ridge of the hall is about 25.3 m high. The chapel, porch and cloister follow the same scan. Minor roofs, openings on the less visible walls, decorative details and colours are estimates. See SOURCES.md."
+}

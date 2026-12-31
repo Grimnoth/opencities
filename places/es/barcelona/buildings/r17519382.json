@@ -1,0 +1,16 @@
+{
+  "id": "r17519382",
+  "name": "Carrer de Salvà, 11",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The map has a single low block. Open floor data indicate three levels at the street. Heights, openings and colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3741811,2.1667355],[41.3741991,2.1666996],[41.374253,2.1665559],[41.3742036,2.16652],[41.3741362,2.1667056]],"top":4.03,"wall":"#c3af98","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.374253,2.1665559],[41.3742036,2.16652],[41.3741526,2.1666602],[41.3742004,2.1666949]],"base":4.03,"top":10.8,"wall":"#d5cfc2","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3742327,2.1665393],[41.3742227,2.166532],[41.3742218,2.166534],[41.3742319,2.1665413]],"top":2.65,"wall":"#45574d","windows":"none","roofColor":"#45574d"}
+  ]
+}

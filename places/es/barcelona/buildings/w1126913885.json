@@ -1,0 +1,15 @@
+{
+  "id": "w1126913885",
+  "name": "130B Avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 8 levels to 9 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3751917,2.1612098],[41.3751737,2.1612098],[41.3751603,2.1612397],[41.3751648,2.1612517],[41.3751648,2.1613834],[41.375277,2.1613834],[41.375277,2.1612158],[41.3752007,2.1612158]],"top":27.8,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3751852,2.1612098],[41.3751731,2.1612113],[41.3751609,2.1612383],[41.3751648,2.161258],[41.3751744,2.1612691],[41.375181,2.1612724],[41.3751923,2.1612717],[41.3751915,2.1613148],[41.3752344,2.1613138],[41.3752342,2.16133],[41.3752165,2.1613303],[41.3752152,2.1613721],[41.3752226,2.161372],[41.3752228,2.1613834],[41.3752762,2.1613834],[41.375277,2.1613716],[41.375277,2.16128],[41.3752579,2.1612781],[41.3752579,2.1612484],[41.3752107,2.1612473],[41.3752116,2.1612318],[41.3752091,2.1612234],[41.3751995,2.161215]],"base":27.8,"top":31,"wall":"#d3b88c","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

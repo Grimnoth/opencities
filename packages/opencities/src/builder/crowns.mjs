@@ -14,6 +14,12 @@ export const SAO_PAULO_CROWNS = {
   read: (box) => crownsIn(box, ["2103111211", "2103111213"]),
 };
 
+/** The same survey over Stockholm, read by `site/scripts/art/stockholm-trees.mjs`. One file for the city and one for its northern edge. */
+export const STOCKHOLM_CROWNS = {
+  source: { name: "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor", short: "Meta & WRI CHMv2, imagery © 2016 Vantor", license: "CC BY 4.0", url: "https://registry.opendata.aws/dataforgood-fb-forestsv2/", used: "Tree positions and heights" },
+  read: (box) => crownsIn(box, ["1200312211", "1200312213"]),
+};
+
 // From sampa.world's OpenFoliage. Vary the position within each cell so
 // the trees of a level wood don't stand in rows. Stable between builds.
 function offset(x, y) {
@@ -63,8 +69,8 @@ export function peaksIn(data, tile, woods = false) {
   return peaks;
 }
 
-/** Only the 512-pixel tiles that intersect the map, and only at the finest resolution. */
-async function crownsIn([s, w, n, e], names) {
+/** Only the 512-pixel tiles that intersect the map, and only at the finest resolution. The names are Bing's quadkeys at zoom 10. */
+export async function crownsIn([s, w, n, e], names) {
   const jobs = [];
   for (const name of names) {
     const read = (from, length) => getBytes(`${BASE}/${name}.tif`, { range: [from, length], timeout: 75_000 });

@@ -1,0 +1,23 @@
+{
+  "id": "r17537109",
+  "name": "Edifici a prop del carrer del Poeta Cabanyes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n4695763391. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3741991,2.1657058],[41.3741092,2.1656459],[41.37397,2.1658974],[41.3740149,2.1659273],[41.3740823,2.1658555],[41.3740868,2.1658435],[41.3741811,2.1657297]],"top":4,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3740136,2.1658187],[41.3740311,2.1658343],[41.3740471,2.1658044],[41.3740872,2.1658429],[41.3741678,2.1657458],[41.3740848,2.1656901]],"base":4,"top":21,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3740917,2.1656777],[41.3741794,2.1657318],[41.3741988,2.1657062],[41.3741088,2.1656468]],"base":4,"top":14.2,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3740311,2.1658343],[41.3740136,2.1658187],[41.3740022,2.1658391],[41.3740523,2.1658874],[41.3740826,2.1658546],[41.3740872,2.1658429],[41.3740552,2.1658122],[41.3740414,2.165837],[41.3740336,2.1658297]],"base":4,"top":7.4,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3740848,2.1656901],[41.3741678,2.1657458],[41.3741794,2.1657318],[41.3740917,2.1656777]],"base":4,"top":17.6,"wall":"#b58a6a","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3741748,2.1656881],[41.3741303,2.1656585],[41.3741295,2.1656605],[41.374174,2.1656902]],"top":3.23,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3741738,2.1656861],[41.3741627,2.1656787],[41.3741622,2.1656801],[41.3741733,2.1656875]],"top":2.85,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3741612,2.1656781],[41.3741472,2.1656688],[41.3741468,2.1656699],[41.3741608,2.1656792]],"base":0.31,"top":2.85,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.374146,2.1656679],[41.374132,2.1656586],[41.3741315,2.1656598],[41.3741455,2.1656691]],"base":0.31,"top":2.85,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

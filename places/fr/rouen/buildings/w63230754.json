@@ -1,0 +1,47 @@
+{
+  "id": "w63230754",
+  "name": "Halle aux Toiles",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 23.6,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/63230754",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.rouen.fr/halletoiles"
+  ],
+  "notes": "The long roof has eaves at about 11 m and a single steep ridge. The Fierte Saint-Romain beside it is a separate map feature. The reconstructed building is represented with a plain roof and an approximate window pattern. Plain volumes based on the OpenStreetMap plan and IGN LiDAR HD roof profiles. Colours estimated from IGN BD ORTHO.",
+  "sections": [
+    {
+      "outline": [
+        [
+          49.4381033,
+          1.0944759
+        ],
+        [
+          49.4378664,
+          1.0955183
+        ],
+        [
+          49.4380286,
+          1.0956054
+        ],
+        [
+          49.4382656,
+          1.0945631
+        ]
+      ],
+      "top": 23.6,
+      "wall": "#cfc4ae",
+      "roof": "gable",
+      "roofHeight": 12.5,
+      "roofColor": "#51576a",
+      "windows": "separate"
+    }
+  ]
+}

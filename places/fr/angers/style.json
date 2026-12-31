@@ -1,0 +1,14 @@
+{
+  "about": "Pale tuffeau and warm plaster, grays of local schist and blue-black slate along the Maine.",
+  "walls": ["#ded4bf", "#e7decb", "#cfc3ae", "#d9cdb6", "#bcb7aa", "#ece5d7"],
+  "roofs": ["#767b81", "#858990", "#a49f97"],
+  "tiles": ["#535962", "#4b5360", "#656872", "#59606a"],
+  "front": { "bay": 3.05, "inset": 0.27, "sill": 0.2, "frame": 0.18, "brick": 1.8, "balconies": true },
+  "ground": "#aaa496",
+  "road": "#676869",
+  "green": "#637e49",
+  "wild": "#667b4c",
+  "glass": 0.22,
+  "close": 1280,
+  "photo": 0.37
+}

@@ -1,7 +1,7 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { measure, styleFor } from "../engine/explore/signs/index.js";
-import { METERS } from "./geo.mjs";
+import { insideOf, METERS } from "./geo.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { ROADS } from "./roads.mjs";
 import { stationQuery, stationsFrom, systemsIn } from "./stations.mjs";
@@ -11,13 +11,36 @@ const raised = (v) => v && v !== "no";
 const districts = { "us/honolulu": "Waikiki", "us/new-orleans": "French Quarter" };
 // The standalone builder runs without TypeScript. The tests compare this with PLATED.
 export const plated = new Set(["fr/paris", "gb/london", "nl/amsterdam", "us/new-york"]);
-export const twoLines = (style) => ["generic", "new-orleans", "hong-kong", "korea", "tokyo"].includes(style);
+export const twoLines = (style) => ["generic", "new-orleans", "hong-kong", "korea", "seoul", "tokyo", "osaka", "dublin", "helsinki", "kuala-lumpur", "brussels", "wellington", "athens", "bangkok", "mumbai", "jerusalem", "dubai", "taipei", "macau", "beijing", "shanghai"].includes(style);
+const mapped = new Set(["san-francisco", "los-angeles", "new-orleans", "korea", "berlin", "tokyo", "hong-kong", "waikiki", "chicago"]);
+// A library example isn't evidence for a city-wide design. See signs/DISTRICTS.md.
+const cityPlates = new Set([
+  "honolulu", "new-york", "london", "paris", "lisbon", "rome", "venice", "florence", "madrid", "barcelona", "amsterdam",
+  "vienna", "prague", "budapest", "copenhagen", "stockholm", "helsinki", "brussels", "dublin", "edinburgh", "liverpool",
+  "athens", "istanbul", "zurich", "boston", "philadelphia", "washington-dc", "seattle", "portland", "miami-beach",
+  "beverly-hills", "santa-fe", "savannah", "toronto", "montreal", "vancouver", "mexico-city", "havana", "san-juan",
+  "singapore", "bangkok", "taipei", "shanghai", "beijing", "macau", "mumbai", "jerusalem", "buenos-aires", "rio-de-janeiro",
+  "sydney", "wellington", "cape-town", "warsaw", "osaka", "seoul", "sao-paulo", "ottawa", "calgary", "brasilia",
+  "oakland", "redwood-city", "bandung", "kuala-lumpur", "krakow", "gdansk",
+]);
+
+export function signPlace(folder, place) {
+  const path = place.id === "au/sydney" ? new URL("./sydney-sign-border.json", import.meta.url) : join(folder, "border.json");
+  if (!existsSync(path)) return place;
+  const rings = JSON.parse(readFileSync(path, "utf8")).rings.map((ring) => insideOf(ring, .002));
+  return { ...place, contains: (at) => rings.reduce((hit, ring) => hit !== ring(at), false) };
+}
 
 // A district with its own signs need not contain the center of the map.
-export function signStyle({ center, id, name, kind }, at) {
+export function signStyle({ center, id, kind, contains }, at) {
   if (kind === "park" || plated.has(id)) return;
-  const country = id?.split("/")[0];
-  const own = districts[id] ? styleFor({ city: districts[id], country }) : styleFor({ lat: center[0], lon: center[1], city: name, country });
+  const [country, city] = (id ?? "").split("/");
+  const own = styleFor({ city: districts[id] ?? city, country }) ?? styleFor({ lat: center[0], lon: center[1], country });
+  if (own && !mapped.has(own)) {
+    if (!cityPlates.has(own)) return "generic";
+    if (own === "portland" && center[1] > -120) return "generic";
+    return at && contains && !contains(at) ? "generic" : own;
+  }
   if (!own || (at && styleFor({ lat: at[0], lon: at[1], country }) !== own)) return "generic";
   return own;
 }
@@ -56,7 +79,26 @@ function lettering(style, t, country) {
   if (!twoLines(style)) return [name];
   const roman = (...keys) => keys.map(tag).find((s) => s !== name && streetName(s, style, country) && latin(s));
   if (style === "new-orleans") return [name, roman("fr")];
-  if (style === "tokyo") {
+  if (style === "dublin") {
+    if (!streetName(name, style, country)) return [];
+    const irish = roman("ga");
+    return irish ? [irish, name] : [name, roman("en")];
+  }
+  if (style === "helsinki") return [name, roman("sv")];
+  if (style === "kuala-lumpur") {
+    const former = t.old_name?.trim();
+    return [name, former && latin(former) && former.toUpperCase() !== name.toUpperCase() ? former : undefined];
+  }
+  if (style === "brussels" && latin(tag("fr") ?? "") && latin(tag("nl") ?? "")) return [tag("fr"), tag("nl")];
+  if (style === "wellington") return [name, roman("mi")];
+  if (style === "mumbai" && latin(name) && /\p{Script=Devanagari}/u.test(tag("mr") ?? "")) {
+    const [english] = plainNames(t, name, country);
+    if (!streetName(english, style, country)) return [];
+    const [marathi] = plainNames(t, tag("mr"), country);
+    return streetName(marathi, style, country) ? [marathi, english] : [english];
+  }
+  if (!mapped.has(style) && style !== "seoul" && style !== "osaka") return plainNames(t, name, country);
+  if (style === "tokyo" || style === "osaka") {
     if (!latin(name)) for (const [rank, key] of ["en", "ja_rm", "ja-Latn"].entries()) {
       const other = roman(key);
       if (other) return [name, other, rank];
@@ -84,7 +126,8 @@ const approaches = {
   it: /^(?:ponte|viadotto|galleria|rampa|sottopasso|svincolo) /i,
   pt: /^(?:ponte|viaduto|túnel|acesso) /iu,
   th: /^(?:สะพาน|อุโมงค์|ทางขึ้น|ทางลง|ทางลาด)/u,
-  in: / (?:flyover|overbridge|underpass|पुल|उड्डाणपूल|भुयारी मार्ग)$/iu,
+  ie: /^(?:Bridge of|Droichead) /iu,
+  in: / (?:flyover|overbridge|underpass|पुल|पूल|उड्डाणपूल|भुयारी मार्ग)$/iu,
   iq: /^(?:جسر|نفق|مجسر|مخرج|مدخل) /u,
   il: /^(?:גשר|מנהרת|מחלף|جسر|نفق) /u,
   hk: /(?:橋|隧道|交匯處|迴旋處|地下行車道|通道|繞道)$/u,
@@ -92,12 +135,25 @@ const approaches = {
   jp: /(?:橋|隧道|線(?:支線\d+)?|[0-9]号|[0-9]番|交差点|レーン|降車場|地下道|散歩道|遊歩道路?|商栄会)$/u,
 };
 export const english = new Set(["us", "gb", "ca", "au", "nz", "ie", "in", "sg", "hk", "za"]);
+// Some older street queries included named approaches and country labels.
+// Omit the whole crossing rather than inventing a shorter inscription.
+const brazil = /^(?:ponte|viaduto|túnel|passarela|alça|acesso|saída) |^(?:(?:avenida|rua|praça|alameda|travessa|largo) )?(?:república d[oa] )?(?:Brasil|Peru|Portugal|Uruguai|México|Venezuela|Chile|Argentina|Estados Unidos|Colômbia|Bolívia|Japão|Alemanha|Itália)$/iu;
+const exclusions = {
+  "kuala-lumpur": /^(?:jambatan|terowong|susur|jalan layang|lebuh ?raya) | (?:flyover|tunnel|bridge)$/iu,
+  helsinki: /(?:silta|tunneli|ramppi|bron|tunneln)$/iu,
+  gdansk: /^kładka /iu,
+  brasilia: brazil, "sao-paulo": brazil, "rio-de-janeiro": brazil,
+  ottawa: /^(?:pont|passerelle|tunnel) /iu,
+  toronto: /^(?:Canada Boulevard|Portugal Square)$/iu,
+  warsaw: /^Polska$/iu,
+  seoul: /(?:교량|터널|지하차도|고가차도|나들목|분기점|교)$/u,
+};
 function streetName(s, style, country) {
   if (!s || s.length > 60 || !/\p{L}/u.test(s) || /[()[\]{}（）【】;<>!！\p{C}]/u.test(s.replace(/[\u200c\u200d]/g, ""))) return false;
   if (/(?<!\p{N})\/|\/(?!\p{N})/u.test(s)) return false;
   // Keep 42nd Street, Avenue 26 and dates, but not a route reference.
   if (/^(?:[A-Za-z]{1,2}|[A-Z]{2}[- ]?[A-Z]|Route|Highway|US Route|Interstate)[- .]*\p{N}+\p{L}?$/u.test(s)) return false;
-  if (approaches[country]?.test(s)) return false;
+  if (approaches[country]?.test(s) || exclusions[style]?.test(s)) return false;
   if (!english.has(country)) return true;
   if (/^(?:pier|fort|building|lot|gate|alley)\b.*\d+\s*[a-z]?$/i.test(s)) return false;
   if (/^(?:unnamed road|private (?:road|drive)|parking lot)$|\b(?:private|driveway|parking garage|access road|service road|turnaround|entrance|exit|ramp)$/i.test(s)) return false;
@@ -124,6 +180,45 @@ function bearing(arms) {
   return (Math.round(Math.atan2(east, north) * 900 / Math.PI) + 1800) % 1800 / 10;
 }
 
+// A name can recur across Dublin. Share spellings only along connected pieces of one street.
+function dublinStreets(ways) {
+  const streets = new Map(), groups = new Map(), spellings = new Map();
+  for (const way of ways) {
+    if (!publicStreet(way.tags ?? {}, "ie")) continue;
+    const [full, other] = lettering("dublin", way.tags, "ie");
+    if (!full) continue;
+    const name = other ?? full, nodes = streets.get(name) ?? new Map();
+    if (other) spellings.set(way, full);
+    streets.set(name, nodes);
+    for (const id of way.nodes) {
+      const pieces = nodes.get(id) ?? [];
+      pieces.push(way);
+      nodes.set(id, pieces);
+    }
+  }
+  for (const [name, nodes] of streets) for (const [id] of nodes) {
+    const street = { name, variants: new Map(), count: 0 }, pending = [id];
+    while (pending.length) {
+      const node = pending.pop(), pieces = nodes.get(node);
+      if (!pieces) continue;
+      nodes.delete(node);
+      for (const way of pieces) if (!groups.has(way)) {
+        groups.set(way, street);
+        pending.push(...way.nodes);
+      }
+    }
+  }
+  // Count once per way, in ID order so ties don't depend on the traversal.
+  for (const [way, full] of spellings) {
+    const street = groups.get(way);
+    if (!street) continue;
+    const count = (street.variants.get(full) ?? 0) + 1;
+    street.variants.set(full, count);
+    if (count > street.count) { street.full = full; street.count = count; }
+  }
+  return groups;
+}
+
 /** Only a shared node counts. Lines that cross on the map can be on different levels. */
 export function cornersFrom(ways, place) {
   const { center: [lat, lon], reach } = place, style = signStyle(place);
@@ -131,20 +226,43 @@ export function cornersFrom(ways, place) {
   const wide = METERS * Math.cos(lat * Math.PI / 180), here = (a, b) => Math.abs(a - lat) * METERS <= reach && Math.abs(b - lon) * wide <= reach;
   const at = new Map(), country = place.id?.split("/")[0];
   const second = new Map([[style, new Map()], ["generic", new Map()]]);
-  function label(t, look) {
+  const ordered = ways.slice().sort((a, b) => a.id - b.id);
+  const dublin = style === "dublin" && dublinStreets(ordered);
+  function label(way, look) {
+    if (look === "dublin") {
+      const street = dublin.get(way);
+      if (!street?.full) return street?.name;
+      const key = `${street.name}\0${street.full}`;
+      second.get(look).set(key, street);
+      return key;
+    }
+    const t = way.tags;
     const [full, other, rank = 0] = lettering(look, t, country);
     if (!streetName(full, look, country)) return;
     // A whole dedication can take four meters. Use a mapped short name or leave it out.
-    if (look !== "generic" && measure(look, { name: full, name2: other }).width > 2.5) {
+    if (mapped.has(look) && measure(look, { name: full, name2: other }).width > 2.5) {
       const short = t.short_name?.trim();
       if (!twoLines(look) && streetName(short, look, country) && measure(look, { name: short }).width <= 2.5) return short;
       return;
     }
     const translations = second.get(look);
-    if (streetName(other, look, country) && rank < (translations.get(full)?.rank ?? Infinity)) translations.set(full, { name: other, rank });
+    if (other !== full && streetName(other, look, country)) {
+      // A former name can apply to just one stretch, not the whole modern road.
+      if (look === "kuala-lumpur") {
+        const key = `${full}\0${other}`;
+        translations.set(key, { full, name: other });
+        return key;
+      }
+      const previous = translations.get(full);
+      const companion = look === "jerusalem" && (/\p{Script=Hebrew}/u.test(full) ? t["name:ar"] : t["name:he"])?.trim();
+      const third = companion && streetName(companion, look, country) &&
+        (/\p{Script=Hebrew}/u.test(full) ? /\p{Script=Arabic}/u : /\p{Script=Hebrew}/u).test(companion) ? companion : undefined;
+      if (!previous || rank < previous.rank || (rank === previous.rank && third && !previous.third)) translations.set(full, { full, name: other, rank, third });
+    }
     return full;
   }
-  for (const { nodes, geometry, tags: t = {} } of ways.slice().sort((a, b) => a.id - b.id)) {
+  for (const way of ordered) {
+    const { nodes, geometry, tags: t = {} } = way;
     if (!publicStreet(t, country)) continue;
     const labels = new Map();
     nodes.forEach((id, i) => {
@@ -155,7 +273,7 @@ export function cornersFrom(ways, place) {
         at.set(id, { ...p, look, roads: new Map() });
       }
       const { look, roads } = at.get(id);
-      if (!labels.has(look)) labels.set(look, label(t, look));
+      if (!labels.has(look)) labels.set(look, label(way, look));
       const name = labels.get(look);
       if (!name) return;
       for (const q of [geometry[i - 1], geometry[i + 1]]) {
@@ -171,17 +289,26 @@ export function cornersFrom(ways, place) {
     if (p.roads.size < 2) continue;
     // One piece may have both names and the next just the English one.
     for (const [name, arms] of p.roads) {
-      const alias = second.get(p.look).get(name)?.name;
-      if (p.roads.has(alias)) { arms.push(...p.roads.get(alias)); p.roads.delete(alias); }
+      const lines = second.get(p.look).get(name);
+      if (!lines) continue;
+      for (const alias of p.look === "kuala-lumpur" ? [lines.full] : [lines.full, lines.name]) {
+        if (alias !== name && p.roads.has(alias)) { arms.push(...p.roads.get(alias)); p.roads.delete(alias); }
+      }
     }
     if (p.roads.size < 2) continue;
     // At a fork prefer the two streets that most nearly cross at right angles.
-    const list = [...p.roads.keys()].sort();
+    const list = [...p.roads.keys()].sort(), translations = second.get(p.look);
     let best = -1, pair;
     for (const [i, a] of list.entries()) for (const b of list.slice(i + 1)) {
+      const left = translations.get(a), right = translations.get(b);
+      const first = left?.full ?? a, next = right?.full ?? b;
+      if (first === next) continue;
+      if (p.look === "jerusalem" && (first === right?.third || next === left?.third ||
+        (left && right && (left.name === right.name || (left.third && left.third === right.third))))) continue;
       const angle = Math.abs(Math.sin((bearing(p.roads.get(a)) - bearing(p.roads.get(b))) * Math.PI / 180));
       if (angle > best) { best = angle; pair = [a, b]; }
     }
+    if (!pair) continue;
     const key = JSON.stringify(pair), groups = pairs.get(key) ?? [], point = { ...p, id, pair };
     // A divided crossing can have four nodes. Join through any of them, not just the first.
     const group = [point];
@@ -192,7 +319,9 @@ export function cornersFrom(ways, place) {
 
   const names = [], indexes = new Map(), corners = [], nodes = [];
   const index = (name, look) => {
-    const other = second.get(look).get(name)?.name, lines = other ? [name, other] : [name], key = JSON.stringify(lines);
+    const other = second.get(look).get(name);
+    const lines = other ? [other.full, other.name, ...(other.third ? [other.third] : [])] : [dublin ? second.get(style).get(name)?.name ?? name : name];
+    const key = JSON.stringify(lines);
     if (!indexes.has(key)) { indexes.set(key, names.length); names.push(lines); }
     return indexes.get(key);
   };
@@ -220,19 +349,43 @@ function save(folder, { names, nodes, corners, stations, ...header }) {
 }
 
 export function restyle({ green, ...file }, place) {
-  const corners = file.corners.map((c) => signStyle(place, c) === file.style ? c.slice(0, 6) : [...c.slice(0, 6), 1]);
-  const plain = place.id.startsWith("us/") && corners.some((c) => file.style === "generic" || c[6] === 1);
-  return { ...file, corners, ...(plain && { green: true }) };
+  const style = signStyle(place) ?? file.style;
+  // Older queries retained the names of bridge approaches. Drop the pair, not
+  // just one arm, keeping OSM node IDs aligned and street indices compact.
+  const skip = ([name]) => exclusions[style]?.test(name);
+  if (exclusions[style] && file.names.some(skip)) {
+    const used = new Set(), nodes = [];
+    file.corners = file.corners.filter((c, i) => {
+      if (skip(file.names[c[2]]) || skip(file.names[c[4]])) return false;
+      nodes.push(file.nodes[i]);
+      used.add(c[2]); used.add(c[4]);
+      return true;
+    });
+    file.nodes = nodes;
+    // Fill gaps from the tail so unrelated corners keep their old indices.
+    const names = file.names.slice(0, used.size), moved = new Map();
+    let tail = file.names.length;
+    for (let i = 0; i < names.length; i++) if (!used.has(i)) {
+      do tail--; while (!used.has(tail));
+      names[i] = file.names[tail];
+      moved.set(tail, i);
+    }
+    file.names = names;
+    file.corners = file.corners.map(([x, y, a, u, b, v]) => [x, y, moved.get(a) ?? a, u, moved.get(b) ?? b, v]);
+  }
+  const corners = file.corners.map((c) => signStyle(place, c) === style ? c.slice(0, 6) : [...c.slice(0, 6), 1]);
+  const plain = place.id.startsWith("us/") && corners.some((c) => style === "generic" || c[6] === 1);
+  return { ...file, style, corners, ...(plain && { green: true }) };
 }
 
 export function restyleSigns(folder, say) {
-  const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = read("place.json"), file = restyle(read("signs.json"), place);
+  const read = (f) => JSON.parse(readFileSync(join(folder, f), "utf8")), place = signPlace(folder, read("place.json")), file = restyle(read("signs.json"), place);
   save(folder, file);
   say(`${place.name}: restyled ${file.corners.length} corners.`);
 }
 
 export async function addSigns(folder, say, building = false, stationsOnly = false) {
-  const place = JSON.parse(readFileSync(join(folder, "place.json"), "utf8")), style = signStyle(place);
+  const place = signPlace(folder, JSON.parse(readFileSync(join(folder, "place.json"), "utf8"))), style = signStyle(place);
   if (!style && !systemsIn(place.id).length) return say(plated.has(place.id) ? `${place.name} uses street plates from road-facts.json.` : `No street signs for parks: ${place.name}.`);
   const [lat, lon] = place.center, up = place.reach / METERS, side = up / Math.cos(lat * Math.PI / 180);
   const box = [lat - up, lon - side, lat + up, lon + side].map((n) => n.toFixed(7)).join(",");

@@ -1,0 +1,13 @@
+{
+  "id": "w4420396",
+  "name": "Pyramid of Khafre",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 136.4,
+      "source": "https://www.skyscrapercenter.com/building/pyramid-of-khafre/19079",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "136.4 m is its height today. It was 143.5 m when new."
+}

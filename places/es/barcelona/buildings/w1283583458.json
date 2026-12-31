@@ -1,0 +1,21 @@
+{
+  "id": "w1283583458",
+  "name": "Edifici a la plaça del Sortidor",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n11821551171, n4554366717. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3724159,2.1627185],[41.3723216,2.1626825],[41.3722587,2.1630058],[41.3723485,2.1630417],[41.3724024,2.1627783]],"top":28,"wall":"#d8c3a8","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3723886,2.1627066],[41.3723451,2.16269],[41.3723446,2.1626923],[41.3723881,2.1627089]],"top":3.23,"wall":"#bd9e82","windows":"none","roofColor":"#bd9e82"},
+    {"outline":[[41.3723577,2.1626936],[41.3723468,2.1626895],[41.3723465,2.162691],[41.3723573,2.1626951]],"top":2.85,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3723873,2.1627052],[41.3723591,2.1626945],[41.3723588,2.1626957],[41.3723871,2.1627065]],"base":0.31,"top":2.85,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3722725,2.1630128],[41.3723176,2.1630308],[41.3723181,2.1630286],[41.372273,2.1630105]],"top":3.31,"wall":"#8c7764","windows":"none","roofColor":"#8c7764"},
+    {"outline":[[41.3723046,2.1630268],[41.3723159,2.1630313],[41.3723162,2.1630298],[41.3723049,2.1630253]],"top":2.93,"wall":"#4c4940","windows":"none","roofColor":"#4c4940"},
+    {"outline":[[41.3722738,2.1630142],[41.3722878,2.1630198],[41.3722881,2.1630185],[41.3722741,2.1630129]],"base":0.31,"top":2.93,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3722892,2.1630203],[41.3723032,2.1630259],[41.3723035,2.1630247],[41.3722895,2.1630191]],"base":0.31,"top":2.93,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

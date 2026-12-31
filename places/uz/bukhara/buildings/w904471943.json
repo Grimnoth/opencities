@@ -1,0 +1,18 @@
+{
+  "id": "w904471943",
+  "name": "Ark of Bukhara",
+  "by": "Nuruddinjr",
+  "facts": {
+    "height": {
+      "value": 20,
+      "source": "https://en.wikipedia.org/wiki/Ark_of_Bukhara",
+      "checked": "2026-12-30"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/904471943",
+    "https://commons.wikimedia.org/wiki/File:Ark_Fortress_(8145368767).jpg",
+    "https://commons.wikimedia.org/wiki/File:Ark.Bukhara.jpg"
+  ],
+  "notes": "The walls are 16 to 20 m high, and OpenStreetMap has 20 m. The gate has a 3D model in models/ark-gate.json."
+}

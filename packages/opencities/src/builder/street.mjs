@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import timeZoneAt from "@photostructure/tz-lookup";
+import { houseNumber, nameOnly } from "../private.mjs";
 import { CLOSED } from "../sources.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { number } from "./sections.mjs";
@@ -15,7 +16,7 @@ const said = (v) => v !== undefined && v !== "no";
 export function shopsFrom(elements) {
   const seen = new Set(), shops = [];
   for (const { type, id, tags: t = {}, ...e } of elements) {
-    const at = e.center ?? e, name = (t["name:en"] ?? t.name)?.trim(), kind = ISSHOP.test(t.amenity ?? "") ? t.amenity : t.shop;
+    const at = e.center ?? e, name = nameOnly((t["name:en"] ?? t.name ?? "").trim()), kind = ISSHOP.test(t.amenity ?? "") ? t.amenity : t.shop;
     if (!name || !kind || /^(vacant|no)$/.test(kind) || !Number.isFinite(at.lat) || t.opening_hours === "closed") continue;
     if (Object.keys(t).some((k) => /^(disused|abandoned|demolished|closed):(shop|amenity)$/.test(k))) continue;
     // The same shop is sometimes drawn twice, as a point and as a building.
@@ -24,7 +25,7 @@ export function shopsFrom(elements) {
     seen.add(same);
     shops.push({
       id: `${type[0]}${id}`, name, kind, at: [at.lat, at.lon].map((n) => Math.round(n * 1e5) / 1e5), cuisine: t.cuisine,
-      address: t["addr:street"] ? [t["addr:housenumber"], t["addr:street"]].filter(Boolean).join(" ") : undefined,
+      address: t["addr:street"] ? [houseNumber(t["addr:housenumber"]), t["addr:street"]].filter(Boolean).join(" ") : undefined,
       website: web(t.website ?? t["contact:website"] ?? ""), hours: t.opening_hours, level: t.level, checked: /^\d{4}-\d{2}-\d{2}$/.test(t["check_date:opening_hours"] ?? t.check_date ?? "") ? t["check_date:opening_hours"] ?? t.check_date : undefined,
     });
   }
@@ -72,6 +73,16 @@ export async function addStreet(folder, say, { extract } = {}) {
       const filters = ['way["highway"~"^(cycleway|pedestrian)$"]', 'way["highway"="path"]["bicycle"="designated"]', ...["cycleway", "cycleway:left", "cycleway:right", "cycleway:both"].map((k) => `way["highway"]["${k}"]`)];
       const ways = extract ? readExtract(extract, [filters], edges.map(Number))[0] : await overpass(`[out:json][timeout:180];(${filters.map((f) => f + box + ";").join("")});out body geom;`, { maxAge: RECENT });
       paths = streetPaths(ways, project(place.center), scene.reach * 2);
+    }
+    // A city that paves only what the map says is paved with stones asks for those alone.
+    if (!paths && (await import("./records.mjs")).pavesWalks(place.center)) {
+      const { streetPaths } = await import("./copenhagen-streets.mjs"), { overBridge, pavedPaths } = await import("./paved.mjs"), filters = ['way["highway"="pedestrian"]["surface"]', 'relation["highway"="pedestrian"]["surface"]'];
+      const found = extract ? readExtract(extract, [filters], edges.map(Number))[0] : await overpass(`[out:json][timeout:180];(${filters.map((f) => f + box + ";").join("")});out body geom;`, { maxAge: RECENT });
+      // Walls that stand on the ground, so the paving of a street between houses reaches them.
+      const walls = [...scene.buildings.map((b) => b.slice(2)), ...(scene.parts ?? []).filter((p) => p[1] < 4).map((p) => p.slice(10))];
+      // What lies on a contributed bridge keeps its road there, and isn't paved on the ground below. Nothing is asked for an empty list.
+      const { known, p } = await (await import("./streets.mjs")).readStreets(folder, place, undefined, []), bridged = overBridge(known, p);
+      paths = pavedPaths(found.filter((e) => !bridged(e)), (ways) => streetPaths(ways, p, scene.reach * 2), walls);
     }
     // The coarse zone lookup puts Petra across the border in winter.
     const timeZone = place.id?.startsWith("jo/") ? "Asia/Amman" : timeZoneAt(lat, lon);

@@ -1,0 +1,143 @@
+{
+ "id": "w1484408894",
+ "name": "Bath wing, Alhambra",
+ "by": "ajcontreras",
+ "shapeSources": [
+  "https://commons.wikimedia.org/wiki/File:Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg",
+  "https://commons.wikimedia.org/wiki/File:Alhambra_-_Granada_1.jpg",
+  "https://www.openstreetmap.org/way/1484408894"
+ ],
+ "notes": "Outline from OpenStreetMap. Its height, roof, openings and colors are estimated from photos of the whole palace, because no open source gives them.",
+ "sections": [
+  {
+   "outline": [
+    [
+     37.1774264,
+     -3.5894848
+    ],
+    [
+     37.1773564,
+     -3.589488
+    ],
+    [
+     37.1773558,
+     -3.5894137
+    ],
+    [
+     37.1774153,
+     -3.5894111
+    ],
+    [
+     37.1774155,
+     -3.589427
+    ],
+    [
+     37.1774257,
+     -3.5894272
+    ]
+   ],
+   "top": 6.5,
+   "wall": "#c49a74",
+   "windows": "none",
+   "roof": "pointed",
+   "roofHeight": 1.8,
+   "roofColor": "#a87450"
+  },
+  {
+   "outline": [
+    [
+     37.1773869,
+     -3.5894862
+    ],
+    [
+     37.1773959,
+     -3.5894857
+    ],
+    [
+     37.1773959,
+     -3.589488
+    ],
+    [
+     37.177387,
+     -3.5894884
+    ]
+   ],
+   "top": 4.43,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.73
+  },
+  {
+   "outline": [
+    [
+     37.1773564,
+     -3.5894452
+    ],
+    [
+     37.1773565,
+     -3.5894565
+    ],
+    [
+     37.1773547,
+     -3.5894565
+    ],
+    [
+     37.1773546,
+     -3.5894452
+    ]
+   ],
+   "top": 4.43,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.73
+  },
+  {
+   "outline": [
+    [
+     37.1773901,
+     -3.5894127
+    ],
+    [
+     37.1773811,
+     -3.589413
+    ],
+    [
+     37.177381,
+     -3.5894108
+    ],
+    [
+     37.17739,
+     -3.5894104
+    ]
+   ],
+   "top": 4.43,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.73
+  },
+  {
+   "outline": [
+    [
+     37.1774258,
+     -3.5894616
+    ],
+    [
+     37.1774256,
+     -3.5894504
+    ],
+    [
+     37.1774274,
+     -3.5894503
+    ],
+    [
+     37.1774276,
+     -3.5894616
+    ]
+   ],
+   "top": 4.43,
+   "wall": "#4a3a2e",
+   "windows": "none",
+   "base": 2.73
+  }
+ ]
+}

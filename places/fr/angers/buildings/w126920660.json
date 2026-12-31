@@ -1,0 +1,22 @@
+{
+  "id": "w126920660",
+  "name": "Bâtiment La Colline",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 16.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126920660",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 40.9 m NGF. Roof levels at 13.3, 16.3 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.48736,-0.554081],[47.487131,-0.554278],[47.487137,-0.554294],[47.487085,-0.55434],[47.487074,-0.554314],[47.487047,-0.554337],[47.48713,-0.554555],[47.486902,-0.554751],[47.48677,-0.554414],[47.486998,-0.554218],[47.487003,-0.554229],[47.487084,-0.554156],[47.487002,-0.553943],[47.48723,-0.553744]],"top":13.3,"wall":"#e4dfd4","windows":"bands","roofColor":"#92989a"},
+    {"outline":[[47.4870341,-0.5543143],[47.4871236,-0.5542377],[47.4870965,-0.5541687],[47.487007,-0.5542454]],"top":16.3,"base":13.3,"wall":"#e4dfd4","windows":"bands","roofColor":"#92989a"}
+  ]
+}

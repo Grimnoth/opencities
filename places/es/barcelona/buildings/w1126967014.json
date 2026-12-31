@@ -1,0 +1,17 @@
+{
+  "id": "w1126967014",
+  "name": "Edifici al carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13283310687. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3762427,2.156618],[41.3762292,2.156636],[41.3762382,2.156642],[41.3761978,2.1566959],[41.3762742,2.1568036],[41.3763954,2.1569593],[41.3764448,2.1568874],[41.376355,2.1567677],[41.376346,2.1567737],[41.3763191,2.1567378],[41.3763236,2.1567258],[41.3762742,2.156654]],"top":24.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3764032,2.15695],[41.3764319,2.1569083],[41.3764306,2.1569067],[41.3764019,2.1569484]],"top":3.64,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3764243,2.156921],[41.3764315,2.1569106],[41.3764306,2.1569096],[41.3764235,2.15692]],"top":3.33,"wall":"#575251","windows":"none","roofColor":"#575251"},
+    {"outline":[[41.3764047,2.1569491],[41.3764231,2.1569223],[41.3764224,2.1569214],[41.376404,2.1569482]],"base":0.46,"top":3.33,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

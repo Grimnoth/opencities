@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { buildScene, hidePrivate } from "../src/builder/scene.mjs";
-import { checkPrivate } from "../src/check.mjs";
+import { fromMap } from "../src/builder/about.mjs";
+import { shopsFrom } from "../src/builder/street.mjs";
+import { checkAbout, checkPrivate, checkStreet } from "../src/check.mjs";
+import { houseNumber, nameOnly, namesToRead } from "../src/private.mjs";
 
 const box = (x, y, w) => [[0, 0], [w, 0], [w, w], [0, w], [0, 0]].map(([a, b]) => ({ lon: x + a, lat: y + b }));
 const tags = { building: "house", height: "8", name: "Example Home", "name:en": "Example Home", "addr:street": "Main Street", "addr:housenumber": "1", "contact:phone": "1", website: "https://example.com", wikidata: "Q1" };
@@ -42,4 +45,34 @@ test("a private home stays itself on a crowded map, as it did with its name", ()
 test("broken files are left to their own checks", () => {
   for (const wrong of [null, 5, "no", [null], {}]) assert.deepEqual(checkPrivate(["w1"], { facts: wrong, about: wrong, shops: wrong, landmarks: wrong }), []);
   assert.equal(checkPrivate(["w1"], { facts: { w1: { website: "x", wikidata: "Q1" } }, about: { w1: { website: "x" } } }).length, 3);
+});
+
+test("a phone number where the house number belongs is left out, in every alphabet", () => {
+  for (const v of ["07701234567", "+971 50 123 4567", "04-1234567", "075-123-4567", "۰۹۱۲۳۴۵۶۷۸۹", "०९८७६५४३२१", "me@example.com"]) assert.equal(houseNumber(v), undefined, v);
+  for (const v of ["10", "10-14", "10001-1234", "1001, 1003, 1005", "05-123 1002", "12/3", "99-01 23", "۱۲", undefined]) assert.equal(houseNumber(v), v);
+  const at = { "addr:street": "Main Street", "addr:housenumber": "۰۹۱۲۳۴۵۶۷۸۹" };
+  assert.equal(shopsFrom([{ type: "node", id: 1, lat: 1, lon: 1, tags: { name: "Cafe", shop: "tea", ...at } }])[0].address, "Main Street");
+  assert.equal(fromMap({ building: "yes", ...at }).address, undefined);
+});
+test("a name loses its phone number and email address, and a shop without a name is left out", () => {
+  assert.equal(nameOnly("Example Jewellers 051 1234567"), "Example Jewellers");
+  assert.equal(nameOnly("shop@example.com Drogaria"), "Drogaria");
+  assert.equal(nameOnly("Lav@sciuga 24"), "Lav@sciuga 24");
+  assert.deepEqual(shopsFrom([{ type: "node", id: 1, lat: 1, lon: 1, tags: { name: "shop@example.com", shop: "tea" } }]), []);
+});
+test("the check names a phone number's place and never the number", () => {
+  const file = { source: "OpenStreetMap contributors", read: "2026-12-30", timeZone: "Asia/Tehran", raised: {}, buried: [], shops: [{ id: "n1", name: "Cafe", kind: "cafe", at: [1, 1], address: "09121234567 Main Street" }] };
+  const bad = checkStreet(file, { center: [1, 1], reach: 1000 });
+  assert.equal(bad.length, 1);
+  assert.match(bad[0], /^n1: its address holds a phone number/);
+  assert.doesNotMatch(bad[0], /\d{4}/);
+  assert.match(checkAbout({ license: "ODbL", read: "2026-12-30", buildings: { w1: { address: "09121234567 Main Street" } } })[0], /^w1: its address holds a phone number/);
+});
+
+test("the names to read are new ones on homes and shops, without chains and well-known buildings", () => {
+  const facts = { w1: { name: "Example Home", use: "detached" }, w2: { name: "Example House", use: "house", wikidata: "Q1" }, w3: { name: "Example School", use: "school" }, w4: { name: "Old Cottage" }, w5: { height: 9 }, w6: { name: "Chain", use: "yes" } };
+  const shops = [{ id: "n1", name: "Example's home", kind: "bakery" }, { id: "n2", name: "Chain", kind: "cafe" }, { id: "n3", name: "Old Shop", kind: "gift" }];
+  const before = { facts: { w4: { name: "Old Cottage" } }, shops: [{ id: "n3", name: "Older Shop" }] };
+  assert.deepEqual(namesToRead({ facts, shops }, before), { homes: [{ id: "w1", kind: "detached", name: "Example Home" }], shops: [{ id: "n1", kind: "bakery", name: "Example's home" }, { id: "n3", kind: "gift", name: "Old Shop" }] });
+  assert.deepEqual(namesToRead({}), { homes: [], shops: [] });
 });

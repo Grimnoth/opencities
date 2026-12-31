@@ -1,0 +1,13 @@
+{
+  "id": "w1241852536",
+  "name": "One Dojima",
+  "by": "bennewton999",
+  "facts": {
+    "height": {
+      "value": 195,
+      "source": "https://www.skyscrapercenter.com/building/one-dojima/40800",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The map had no height, and guessed 167 m from the floors. The shape is in models."
+}

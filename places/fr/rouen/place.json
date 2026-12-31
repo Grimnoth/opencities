@@ -92,7 +92,7 @@
   "qualifies": "Rouen has about 114,083 people.",
   "osm": "relation/75628",
   "wikidata": "Q30974",
-  "style": "paris",
+  "style": "rouen",
   "maintainers": [
     "omartineau"
   ],
@@ -109,7 +109,7 @@
     "floors": 41,
     "guessed": 1304,
     "sections": 17153,
-    "bridges": 330,
+    "bridges": 331,
     "trees": 55603,
     "mappedTrees": 9912,
     "canopy": 45691
@@ -133,6 +133,18 @@
     ],
     "facing": 116,
     "rise": -0.25
+  },
+  "mappedSidewalks": {
+    "quays": [
+      "Quai du Havre",
+      "Quai de la Bourse",
+      "Quai Pierre Corneille",
+      "Quai de Paris",
+      "Quai Cavelier de la Salle",
+      "Quai Jean Moulin",
+      "Voie sur Berge Rive Droite",
+      "Tunnel de Boieldieu"
+    ]
   },
   "landmarks": [
     {
@@ -219,7 +231,7 @@
       "name": "IGN, LiDAR HD",
       "license": "Licence Ouverte 2.0",
       "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
-      "used": "Ground heights"
+      "used": "Ground heights and profiles of the upper and lower Seine quays"
     },
     {
       "name": "IGN, BD TOPO",
@@ -231,7 +243,7 @@
       "name": "IGN, BD ORTHO",
       "license": "Licence Ouverte 2.0",
       "url": "https://geoservices.ign.fr/bdortho",
-      "used": "Aerial photos, and where trees stand in parks"
+      "used": "Aerial photos, roof layouts and tree positions in parks"
     },
     {
       "name": "IGN, LiDAR HD 0561-6929",
@@ -243,7 +255,7 @@
       "name": "IGN, LiDAR HD",
       "license": "Licence Ouverte 2.0",
       "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
-      "used": "Roof profiles of Saint-Ouen, the Aître Saint-Maclou and Sainte-Jeanne-d’Arc, heights of Bonsecours and the Archives tower, and profiles of the seven Seine crossings"
+      "used": "Roof profiles of churches, civic buildings, the donjon, the Aître Saint-Maclou, old town houses, warehouses and Docks 76, heights of Bonsecours and the Archives tower, profiles of the seven Seine crossings and street level over the Martainville rail tunnel"
     },
     {
       "name": "IGN, LiDAR HD 0561-6930",
@@ -256,6 +268,188 @@
       "license": "Licence Ouverte 2.0",
       "url": "https://data.geopf.fr/telechargement/download/LiDARHD-NUALID/NUALHD_1-0__LAZ_LAMB93_ID_2024-12-20/LHD_FXX_0560_6929_PTS_LAMB93_IGN69.copc.laz",
       "used": "Heights, machinery and jib positions of both Picasso cranes"
+    }
+  ],
+  "pits": [
+    {
+      "name": "Rouen-Rive-Droite 1",
+      "edge": [
+        [
+          49.4493448,
+          1.0918916
+        ],
+        [
+          49.4492686,
+          1.0922784
+        ],
+        [
+          49.4491447,
+          1.0930383
+        ],
+        [
+          49.4495848,
+          1.0930383
+        ],
+        [
+          49.4495938,
+          1.0926929
+        ],
+        [
+          49.4495608,
+          1.0923199
+        ],
+        [
+          49.4495424,
+          1.0918916
+        ]
+      ],
+      "floor": [
+        [
+          [
+            49.4493448,
+            1.0918916,
+            27.5
+          ],
+          [
+            49.4492686,
+            1.0922784,
+            27.388
+          ],
+          [
+            49.4491447,
+            1.0930383,
+            27.168
+          ],
+          [
+            49.4495848,
+            1.0930383,
+            27.168
+          ],
+          [
+            49.4495938,
+            1.0926929,
+            27.268
+          ],
+          [
+            49.4495608,
+            1.0923199,
+            27.376
+          ],
+          [
+            49.4495424,
+            1.0918916,
+            27.5
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Rouen-Rive-Droite 2",
+      "edge": [
+        [
+          49.4489535,
+          1.095221
+        ],
+        [
+          49.4489222,
+          1.0956079
+        ],
+        [
+          49.4493714,
+          1.0956079
+        ],
+        [
+          49.4494386,
+          1.095221
+        ]
+      ],
+      "floor": [
+        [
+          [
+            49.4489535,
+            1.095221,
+            26.536
+          ],
+          [
+            49.4489222,
+            1.0956079,
+            26.424
+          ],
+          [
+            49.4493714,
+            1.0956079,
+            26.424
+          ],
+          [
+            49.4494386,
+            1.095221,
+            26.536
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "Rouen-Rive-Droite 3",
+      "edge": [
+        [
+          49.4489668,
+          1.0958703
+        ],
+        [
+          49.4489567,
+          1.0963124
+        ],
+        [
+          49.4489319,
+          1.0968098
+        ],
+        [
+          49.4490667,
+          1.0968098
+        ],
+        [
+          49.4491454,
+          1.0963124
+        ],
+        [
+          49.4492632,
+          1.0958703
+        ]
+      ],
+      "floor": [
+        [
+          [
+            49.4489668,
+            1.0958703,
+            26.348
+          ],
+          [
+            49.4489567,
+            1.0963124,
+            26.22
+          ],
+          [
+            49.4489319,
+            1.0968098,
+            26.076
+          ],
+          [
+            49.4490667,
+            1.0968098,
+            26.076
+          ],
+          [
+            49.4491454,
+            1.0963124,
+            26.22
+          ],
+          [
+            49.4492632,
+            1.0958703,
+            26.348
+          ]
+        ]
+      ]
     }
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "id": "w18961351",
+  "name": "Chinese Tower",
+  "by": "trxphxle",
+  "facts": {
+    "height": {
+      "value": 25,
+      "source": "https://www.muenchen.de/sehenswuerdigkeiten/top-sehenswuerdigkeiten/chinesischer-turm",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "This is the height the city gives. A thin rod on top reaches a little higher in the model."
+}

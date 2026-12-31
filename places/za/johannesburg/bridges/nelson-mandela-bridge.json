@@ -1,0 +1,57 @@
+{
+  "id": "nelson-mandela-bridge",
+  "name": "Nelson Mandela Bridge",
+  "by": "tbrecheisen",
+  "type": "stayed",
+  "facts": {
+    "height": {
+      "value": 42,
+      "source": "https://www.jda.org.za/what-we-do/flagship-projects/nelson-mandela-bridge/",
+      "checked": "2026-12-29"
+    }
+  },
+  "deck": 171,
+  "width": 12,
+  "color": "#e6e7e4",
+  "towerColor": "#eceded",
+  "stays": 9,
+  "backStays": "sides",
+  "legThickness": 1.4,
+  "crossbars": [
+    168,
+    186
+  ],
+  "towers": [
+    {
+      "at": [
+        -26.196045,
+        28.034003
+      ],
+      "top": 204.7
+    },
+    {
+      "at": [
+        -26.197579,
+        28.03443
+      ],
+      "top": 189.5
+    }
+  ],
+  "ends": [
+    [
+      -26.195479,
+      28.033845
+    ],
+    [
+      -26.197936,
+      28.03453
+    ]
+  ],
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/763928228",
+    "https://www.jda.org.za/what-we-do/flagship-projects/nelson-mandela-bridge/",
+    "https://en.wikipedia.org/wiki/Nelson_Mandela_Bridge",
+    "https://commons.wikimedia.org/wiki/File:South_Africa-Johannesburg-Nelson_Mandela_Bridge001.jpg"
+  ],
+  "notes": "It follows OpenStreetMap's outline, with the published height of both pylons and the published main span of 176 m. The upright legs with bars between them follow a public domain photo. Which cables stand where, the road's height, its width between the cables and the colors are estimated. Heights in this file count from the map's lowest ground, which is about 162 m below the railway yard under the bridge."
+}

@@ -1,0 +1,169 @@
+{
+  "id": "gb/glasgow",
+  "name": "Glasgow",
+  "region": "Scotland",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "格拉斯哥",
+      "region": "苏格兰"
+    },
+    "es": {
+      "name": "Glasgow",
+      "region": "Escocia"
+    },
+    "fr": {
+      "name": "Glasgow",
+      "region": "Écosse"
+    },
+    "ja": {
+      "name": "グラスゴー",
+      "region": "スコットランド"
+    },
+    "de": {
+      "name": "Glasgow",
+      "region": "Schottland"
+    },
+    "pt": {
+      "name": "Glasgow",
+      "region": "Escócia"
+    },
+    "it": {
+      "name": "Glasgow",
+      "region": "Scozia"
+    },
+    "ko": {
+      "name": "글래스고",
+      "region": "스코틀랜드"
+    },
+    "hi": {
+      "name": "ग्लास्गो",
+      "region": "स्कॉट्लैण्ड"
+    },
+    "pl": {
+      "name": "Glasgow",
+      "region": "Szkocja"
+    },
+    "ru": {
+      "name": "Глазго",
+      "region": "Шотландия"
+    },
+    "he": {
+      "name": "גלאזגו",
+      "region": "סקוטלנד"
+    },
+    "fi": {
+      "name": "Glasgow",
+      "region": "Skotlanti"
+    },
+    "ar": {
+      "name": "غلاسكو",
+      "region": "إسكتلندا"
+    },
+    "id": {
+      "name": "Glasgow",
+      "region": "Skotlandia"
+    },
+    "tr": {
+      "name": "Glasgow",
+      "region": "İskoçya"
+    },
+    "vi": {
+      "name": "Glasgow",
+      "region": "Scotland"
+    },
+    "ne": {
+      "name": "Glasgow",
+      "region": "स्कटल्यान्ड"
+    },
+    "th": {
+      "name": "กลาสโกว์",
+      "region": "ประเทศสกอตแลนด์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    55.858,
+    -4.262
+  ],
+  "reach": 5000,
+  "population": 606340,
+  "populationSource": "https://www.openstreetmap.org/node/11127374",
+  "qualifies": "Glasgow has about 606,340 people.",
+  "osm": "relation/1906767",
+  "wikidata": "Q4093",
+  "style": "glasgow",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 65211,
+    "drawn": 44200,
+    "recorded": 43652,
+    "floors": 95,
+    "guessed": 453,
+    "sections": 27839,
+    "bridges": 1112,
+    "trees": 87522,
+    "mappedTrees": 85655,
+    "joined": 21011,
+    "blocks": 11052
+  },
+  "relief": 87,
+  "built": "2026-12-27",
+  "added": "2026-12-26",
+  "view": {
+    "at": [
+      55.86855,
+      -4.29065
+    ],
+    "facing": 30,
+    "distance": 430,
+    "rise": 0.2
+  },
+  "walk": { "at": [55.86768, -4.29077], "facing": 7, "rise": -0.12 },
+  "landmarks": [
+    {"id":"w26605473","name":"Kelvingrove Art Gallery","names":{"zh":"开尔文格罗夫美术馆和博物馆","es":"Museo Kelvingrove","fr":"Kelvingrove Art Gallery and Museum","ja":"ケルビングローブ美術館・博物館","de":"Kelvingrove Art Gallery and Museum","pt":"Museu e Galeria de Arte de Kelvingrove","it":"Kelvingrove Art Gallery and Museum","ko":"켈빈그로브 미술관 및 박물관","pl":"Kelvingrove Art Gallery and Museum","ru":"Художественная галерея и музей Келвингроув","he":"המוזיאון לאומנות קלווינגרוב","fi":"Kelvingrove Art Gallery and Museum","ar":"معرض ومتحف فنون كيلفينغروف","id":"Galeri dan Museum Seni Kelvingrove","tr":"Kelvingrove Sanat Galerisi ve Müzesi"}},
+    {"id":"r11951","name":"University of Glasgow","wikidata":"Q192775","names":{"zh":"格拉斯哥大学","es":"Universidad de Glasgow","fr":"Université de Glasgow","ja":"グラスゴー大学","de":"Universität Glasgow","pt":"Universidade de Glasgow","it":"Università di Glasgow","ko":"글래스고 대학교","hi":"ग्लासगो विश्वविद्यालय","pl":"University of Glasgow","ru":"Университет Глазго","he":"אוניברסיטת גלאזגו","fi":"Glasgow’n yliopisto","ar":"جامعة غلاسكو","id":"Universitas Glasgow","tr":"Glasgow Üniversitesi","vi":"Đại học Glasgow","ne":"ग्लासगो विश्वविद्यालय","th":"มหาวิทยาลัยกลาสโกว์"}},
+    {"id":"w10759864","name":"SEC Armadillo","names":{"zh":"克萊德音樂廳","es":"Auditorio Clyde","fr":"Clyde Auditorium","de":"Clyde Auditorium","it":"SEC Armadillo","pl":"Clyde Auditorium","ru":"SEC Armadillo","he":"אודיטוריום קלייד"}},
+    {"id":"r900378","name":"Glasgow City Chambers","names":{"zh":"格拉斯哥市政厅","es":"Municipio de Glasgow","fr":"Hôtel de ville de Glasgow","de":"Glasgow City Chambers","it":"Municipio di Glasgow"}},
+    {"id":"w102152591","name":"Glasgow Cathedral","names":{"zh":"格拉斯哥大教堂","es":"Catedral de Glasgow","fr":"Cathédrale Saint-Mungo de Glasgow","ja":"グラスゴー大聖堂","de":"St. Mungo’s Cathedral","it":"Cattedrale di Glasgow","ko":"글래스고 대성당","pl":"Katedra w Glasgow","ru":"Кафедральный собор Глазго","he":"קתדרלת מנגו הקדוש","ar":"كاتدرائية غلاسكو","id":"Katedral Glasgow"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Scottish Government and Fugro, LiDAR for Scotland Phase 5 (2020 and 2021), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://remotesensingdata.gov.scot/data",
+      "notice": "Crown copyright Scottish Government and Fugro (2020)",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Geograph Project, captions of photos, edited by OpenCities",
+      "license": "CC-BY-SA-2.0",
+      "url": "https://data.geograph.org.uk/dumps/",
+      "notice": "© Copyright Geograph Project, licensed for reuse under CC BY-SA 2.0",
+      "used": "Which old buildings are blond or red stone"
+    },
+    {
+      "name": "Scottish Government and Fugro, LiDAR for Scotland Phase 5 (2020 and 2021), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://remotesensingdata.gov.scot/data",
+      "notice": "Crown copyright Scottish Government and Fugro (2020)",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

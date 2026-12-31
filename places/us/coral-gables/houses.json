@@ -1,0 +1,6 @@
+{
+  "about": "Mediterranean Revival houses of the 1920s. Which house is one isn't recorded here, so the style goes by size and height, and the arches, tiles, ironwork and colors are typical.",
+  "rules": [
+    {"style": "spanish-revival", "height": [3, 9], "size": [110, 650], "share": 0.6, "area": [[25.722, -80.29], [25.722, -80.255], [25.763, -80.255], [25.763, -80.29]], "source": "https://www.miamisprings-fl.gov/community/mediterranean-style-architecture", "checked": "2026-12-30"}
+  ]
+}

@@ -1,0 +1,148 @@
+{
+ "id": "w778127477",
+ "name": "Riverwalk",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/778127477",
+  "https://commons.wikimedia.org/wiki/File:The_unfinished_construction_at_50_King_Street,_London,_Ontario.jpg",
+  "https://commons.wikimedia.org/wiki/File:London,_Ontario_Skyline_viewed_from_the_Worley_Street_Overpass.jpg"
+ ],
+ "notes": "No open source gives its exact height, so no height is listed as a fact. The tower is estimated from its 24 floors, and the size and place of the tower and of the lower wing from photos. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.980026,
+     -81.253726
+    ],
+    [
+     42.979795,
+     -81.254582
+    ],
+    [
+     42.979949,
+     -81.254659
+    ],
+    [
+     42.979974,
+     -81.254567
+    ],
+    [
+     42.980069,
+     -81.254616
+    ],
+    [
+     42.980044,
+     -81.254707
+    ],
+    [
+     42.980259,
+     -81.254819
+    ],
+    [
+     42.980496,
+     -81.253969
+    ]
+   ],
+   "top": 5,
+   "wall": "#a9a59c",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.980082,
+     -81.254831
+    ],
+    [
+     42.980333,
+     -81.253898
+    ],
+    [
+     42.980493,
+     -81.253978
+    ],
+    [
+     42.980242,
+     -81.254912
+    ]
+   ],
+   "base": 5,
+   "top": 31,
+   "wall": "#d3d2cc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     42.979908,
+     -81.254482
+    ],
+    [
+     42.980032,
+     -81.254021
+    ],
+    [
+     42.980243,
+     -81.254127
+    ],
+    [
+     42.980119,
+     -81.254588
+    ]
+   ],
+   "base": 5,
+   "top": 58,
+   "wall": "#d3d2cc",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     42.979908,
+     -81.254482
+    ],
+    [
+     42.980032,
+     -81.254021
+    ],
+    [
+     42.980243,
+     -81.254127
+    ],
+    [
+     42.980119,
+     -81.254588
+    ]
+   ],
+   "base": 58,
+   "top": 77,
+   "wall": "#45474c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     42.979949,
+     -81.254437
+    ],
+    [
+     42.980042,
+     -81.254091
+    ],
+    [
+     42.980202,
+     -81.254172
+    ],
+    [
+     42.980109,
+     -81.254517
+    ]
+   ],
+   "base": 77,
+   "top": 81.5,
+   "wall": "#45474c",
+   "windows": "none"
+  }
+ ]
+}

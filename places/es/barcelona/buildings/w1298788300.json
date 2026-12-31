@@ -1,0 +1,21 @@
+{
+  "id": "w1298788300",
+  "name": "Edifici a prop del carrer de Lleida",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n3794002044. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3737544,2.1549178],[41.3737634,2.1549119],[41.3737409,2.154834],[41.3736646,2.1548819],[41.3736331,2.1548939],[41.3736376,2.1549178],[41.3736376,2.1550256],[41.3737409,2.1550196],[41.3737409,2.1550076],[41.3737634,2.1549957],[41.3737634,2.1550196],[41.3737814,2.1550196],[41.3737948,2.1550017],[41.3737769,2.1549538],[41.3737679,2.1549597]],"top":4,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3737394,2.154835],[41.3736948,2.1548629],[41.3737052,2.1548959],[41.3737009,2.1548981],[41.3737031,2.154905],[41.3736959,2.154909],[41.3737009,2.1549278],[41.3737045,2.1549258],[41.3737227,2.1549811],[41.373767,2.154957],[41.3737557,2.154917],[41.3737634,2.1549119]],"base":4,"top":24.57,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3736637,2.1549182],[41.3736376,2.1549188],[41.3736383,2.1550256],[41.3737048,2.1550217],[41.3737044,2.1549902],[41.3736874,2.1549351],[41.3737009,2.1549278],[41.3736959,2.154909],[41.3737031,2.154905],[41.3737009,2.1548981]],"base":4,"top":28,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3736641,2.1548821],[41.3736348,2.1548933],[41.3736376,2.1549188],[41.3736637,2.1549182],[41.3736743,2.1549119]],"base":4,"top":24.57,"wall":"#c9a28a","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3737078,2.1548533],[41.373667,2.1548789],[41.3736677,2.154881],[41.3737085,2.1548554]],"top":3.48,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3736782,2.1548706],[41.373668,2.154877],[41.3736685,2.1548784],[41.3736787,2.154872]],"top":3.1,"wall":"#654f40","windows":"none","roofColor":"#654f40"},
+    {"outline":[[41.3737061,2.1548534],[41.3736797,2.15487],[41.3736801,2.1548712],[41.3737066,2.1548546]],"base":0.31,"top":3.1,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

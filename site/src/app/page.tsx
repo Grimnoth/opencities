@@ -1,10 +1,6 @@
-import { Suspense } from "react";
-import { Start } from "@/components/start";
+import { MapPage } from "@/components/map";
 import { inEvery } from "@/lib/meta";
-import { allPlaces } from "@/lib/places";
 
 export const metadata = { alternates: inEvery("/") };
 
-export default async function Page() {
-  return <Suspense><Start places={await allPlaces()} /></Suspense>;
-}
+export default function Page() { return <MapPage />; }

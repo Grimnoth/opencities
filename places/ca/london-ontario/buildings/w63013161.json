@@ -1,0 +1,118 @@
+{
+ "id": "w63013161",
+ "name": "MacGregor Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 55,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/63013161"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.980822,
+     -81.254715
+    ],
+    [
+     42.980665,
+     -81.254635
+    ],
+    [
+     42.980687,
+     -81.254543
+    ],
+    [
+     42.980633,
+     -81.254518
+    ],
+    [
+     42.980755,
+     -81.254064
+    ],
+    [
+     42.98097,
+     -81.254174
+    ]
+   ],
+   "top": 8,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.980941,
+     -81.25416
+    ],
+    [
+     42.980813,
+     -81.254627
+    ],
+    [
+     42.980625,
+     -81.254531
+    ],
+    [
+     42.980753,
+     -81.254064
+    ]
+   ],
+   "base": 8,
+   "top": 48.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.980779,
+     -81.254454
+    ],
+    [
+     42.980746,
+     -81.254577
+    ],
+    [
+     42.980631,
+     -81.254518
+    ],
+    [
+     42.980665,
+     -81.254395
+    ]
+   ],
+   "base": 48.5,
+   "top": 55,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.980806,
+     -81.254108
+    ],
+    [
+     42.980794,
+     -81.254152
+    ],
+    [
+     42.98074,
+     -81.254124
+    ],
+    [
+     42.980752,
+     -81.254081
+    ]
+   ],
+   "base": 48.5,
+   "top": 51,
+   "windows": "none"
+  }
+ ]
+}

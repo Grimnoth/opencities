@@ -7,7 +7,8 @@ import { buildingGeometry } from "../src/engine/build.ts";
 import { compact } from "../src/engine/corners.ts";
 import { decksOf, groundOf } from "../src/engine/hills.ts";
 import { modelGeometry } from "../src/engine/models.ts";
-import { partGeometry, pitched } from "../src/engine/parts.ts";
+import { hutsIn, roofed } from "../src/engine/huts.ts";
+import { partGeometry } from "../src/engine/parts.ts";
 import { solidsOf } from "../src/engine/pick.ts";
 import { bringIn, cut, listed, numbersOf, turnOf } from "../src/engine/squares.ts";
 import { withLook } from "../src/look.mjs";
@@ -17,7 +18,7 @@ import { weightOfPlace } from "../src/weight.mjs";
 THREE.ColorManagement.enabled = false;
 const read = (id) => JSON.parse(readFileSync(new URL(`../../../places/${id}/scene.json`, import.meta.url), "utf8"));
 const centerOf = (id) => JSON.parse(readFileSync(new URL(`../../../places/${id}/place.json`, import.meta.url), "utf8")).center;
-const bare = (s) => ({ reach: s.reach, buildings: s.buildings, parts: s.parts, decks: s.decks, posts: s.posts, deckColors: s.deckColors, banks: s.banks, gone: s.gone, joinedFrom: s.joinedFrom, stadiums: [], hills: s.hills });
+const bare = (s) => ({ reach: s.reach, buildings: s.buildings, parts: s.parts, roads: [], decks: s.decks, posts: s.posts, deckColors: s.deckColors, banks: s.banks, gone: s.gone, joinedFrom: s.joinedFrom, stadiums: [], hills: s.hills });
 /** Every triangle as text, sorted, so two shapes can be compared whatever their order. */
 const triangles = (list) => {
   const out = [];
@@ -30,7 +31,7 @@ const triangles = (list) => {
 
 for (const id of ["us/hanover", "us/scottsdale"]) test(`squares of ${id} hold exactly what the whole map draws`, () => {
   const data = bare(read(id)), look = lookOf(withLook(fileURLToPath(new URL(`../../../places/${id}`, import.meta.url)), JSON.parse(readFileSync(new URL(`../../../places/${id}/place.json`, import.meta.url), "utf8")))), ground = groundOf(data.hills), known = () => 0, raised = { ground, banks: data.banks ?? (data.posts && []), posts: data.posts };
-  const { flat, tiled, numbers } = pitched(data.buildings, look.tiles, numbersOf(data.buildings.length, data.gone)), { base, spots, rows } = cut(data, centerOf(id), look.tiles);
+  const { flat, tiled, numbers } = roofed(data.buildings, look.tiles, numbersOf(data.buildings.length, data.gone), hutsIn(data)), { base, spots, rows } = cut(data, centerOf(id), look.tiles);
   const whole = [buildingGeometry({ ...data, buildings: flat }, ground, known, look, numbers), partGeometry([...(data.parts ?? []), ...tiled], known, ground, look), decksOf(data.decks ?? [], look.road, data.deckColors, raised)()];
   const roads = decksOf(base.decks ?? [], look.road, base.deckColors, raised), pieces = spots.flatMap((s) => {
     const { b, p, t } = rows.get(s.key);
@@ -44,11 +45,11 @@ for (const id of ["us/hanover", "us/scottsdale"]) test(`squares of ${id} hold ex
 });
 
 test("regional bays fit whole walls without changing contributed buildings or towers", () => {
-  const [london, paris, tokyo] = ["london", "paris", "tokyo"].map((style) => lookOf({ style }));
+  const [london, bordeaux, tokyo] = ["london", "bordeaux", "tokyo"].map((style) => lookOf({ style }));
   const ring = [0, 0, 120, 0, 120, 20, 0, 20], ground = () => 0;
   const block = (style, index, kind = 0, height = 24) => buildingGeometry({ buildings: [["w1", height, ...ring]], stadiums: [] }, ground, () => kind, style, [index]);
   const bays = (g) => g.attributes.aWall.getX(1) - g.attributes.aWall.getX(0);
-  const counts = [london, paris, tokyo].map((style) => bays(block(style, 1)));
+  const counts = [london, bordeaux, tokyo].map((style) => bays(block(style, 1)));
   assert.ok(counts.every(Number.isInteger));
   assert.ok(counts[0] > counts[1] && counts[1] > counts[2]);
   assert.notEqual(bays(block(london, 2)), counts[0]);

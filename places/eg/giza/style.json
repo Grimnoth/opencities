@@ -1,0 +1,12 @@
+{
+  "about": "Bare red-brown brick between gray concrete frames, cream and sand plaster, and flat dusty roofs, on pale desert limestone beside green fields.",
+  "walls": ["#b98a6b", "#a97c60", "#cdb594", "#d8c8ab", "#b9ab97", "#c49a78", "#e0d3bb"],
+  "roofs": ["#b8ab98", "#a69a89", "#c7bba8"],
+  "ground": "#c2a67c",
+  "road": "#6d6a66",
+  "green": "#5f7f3f",
+  "wild": "#c2a67c",
+  "rock": "#b99a6c",
+  "glass": 0.15,
+  "clear": 30000
+}

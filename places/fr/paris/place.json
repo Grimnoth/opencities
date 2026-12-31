@@ -93,6 +93,7 @@
   "osm": "relation/71525",
   "wikidata": "Q90",
   "style": "paris",
+  "cobbles": {},
   "maintainers": [
     "william-wei-zhu"
   ],
@@ -154,13 +155,13 @@
       "name": "IGN, LiDAR HD",
       "license": "Licence Ouverte 2.0",
       "url": "https://geoservices.ign.fr/lidarhd",
-      "used": "Ground and bridge heights, and the height and roofs of the Musée d'Orsay"
+      "used": "Ground and bridge heights, the viaducts and stations of metro lines 2 and 6, and the heights and roofs of the Musée d'Orsay, Les Invalides, the Opéra Garnier and the Panthéon"
     },
     {
       "name": "william-wei-zhu",
       "license": "MIT",
       "url": "https://github.com/william-wei-zhu/opencities",
-      "used": "Shapes of the Eiffel Tower, the Louvre, Notre-Dame, the Arc de Triomphe, Sacré-Cœur and the Musée d'Orsay"
+      "used": "Shapes of the Eiffel Tower, the Louvre, Notre-Dame, the Arc de Triomphe, Sacré-Cœur, the Musée d'Orsay, Les Invalides, the Opéra Garnier and the Panthéon"
     }
   ],
   "view": {

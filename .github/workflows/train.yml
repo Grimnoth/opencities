@@ -1,0 +1,156 @@
+name: Train
+# One merge train, for the lane that starts it: fast-lane.yml or slow-lane.yml. The rules are in docs/reviewing.md, "Merge trains".
+# It runs only the code on main, and only reads the files of a pull request, except in the job "check". That one has no secrets and runs them in a closed container.
+# TRAINS decides: "land" lets it update main, "off" stops it, and anything else only reports what it would do. No job here gets a secret. The key that updates main is only in the job "land" of the two lanes.
+on:
+  workflow_call:
+    inputs:
+      lane: # "fast" for changes of places only, "slow" for everything else
+        required: true
+        type: string
+    outputs: # For the job "land" of that lane. A train whose check failed or was stopped gives no success, so it never lands
+      train:
+        value: ${{ jobs.compose.outputs.train }}
+      cars:
+        value: ${{ jobs.compose.outputs.cars }}
+permissions:
+  contents: read
+jobs:
+  compose: # Joins whatever is ready. It can only read
+    if: "github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && vars.TRAINS != 'off'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      checks: read
+      statuses: read
+      actions: read # What earlier trains did
+    outputs:
+      train: ${{ steps.train.outputs.train }}
+      cars: ${{ steps.train.outputs.cars }}
+      text: ${{ steps.train.outputs.text }} # Whether it changes only text that the site never reads
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            site/src/lib
+            site/src/i18n
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: train
+        run: node site/scripts/run-train.mjs compose
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRAINS: ${{ vars.TRAINS }}
+          TRAIN_MINUTES: ${{ vars.TRAIN_MINUTES }}
+          LANE: ${{ inputs.lane }}
+          TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }} # While main fails, only this app's pull request may mend it
+          TAKE_BACK: ${{ vars.TAKE_BACK }} # Only while it is on
+          RULES: ${{ vars.RULES }}
+          SECOND_READ: ${{ vars.SECOND_READ }}
+  check: # The only job that runs anything from a pull request, so it must NEVER get a secret, save a cache or give an output
+    name: ${{ matrix.part }} of ${{ needs.compose.outputs.cars }} # Later trains read the answer from this name
+    needs: compose
+    if: "!cancelled() && needs.compose.result == 'success' && needs.compose.outputs.cars != ''"
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ matrix.minutes }}
+    strategy:
+      matrix: # The same as in check.yml
+        include:
+          - part: places
+            minutes: 30
+            node: 22
+            run: npm run check && npm run neighbors
+          - part: tests
+            minutes: 15
+            node: 22
+            run: npm test
+          - part: build
+            minutes: 45 # One that makes every place, after a change of shared code, was stopped at 30 on December 31, 2026
+            node: 26
+            run: MAPS_URL=https://maps.opencities.dev npm run build && npm run typecheck -w site # That address is public. It only reads the places that Vercel made
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            packages/opencities/src
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the same train again
+        if: matrix.part != 'build' || needs.compose.outputs.text != 'true'
+        run: |
+          git clone -q --filter=blob:none --no-checkout "https://github.com/$GITHUB_REPOSITORY.git" "$RUNNER_TEMP/train"
+          node site/scripts/run-train.mjs confirm "$RUNNER_TEMP/train"
+          if [ "$LANE" = fast ] && [ "$PART" != tests ]; then git -C "$RUNNER_TEMP/train" sparse-checkout set --no-cone '/*' '!/places/*/*/*'; fi
+          git -C "$RUNNER_TEMP/train" -c core.hooksPath=/dev/null checkout -q --detach "$TIP"
+          # The fast lane downloads and builds only the places that it changes and one of each kind, as a pull request does. "Full check" builds all of them before a release.
+          if [ "$LANE" = fast ] && [ "$PART" != tests ]; then lean="$PWD/site/scripts/lean.mjs"; cd "$RUNNER_TEMP/train"; git config core.hooksPath /dev/null; node "$lean" "$PART" "$BASE" "$TIP"; fi
+        env:
+          LANE: ${{ inputs.lane }}
+          PART: ${{ matrix.part }}
+          BASE: ${{ fromJSON(needs.compose.outputs.train).base }}
+          TRAIN: ${{ needs.compose.outputs.train }}
+          TIP: ${{ fromJSON(needs.compose.outputs.train).tip }}
+      # From here on, only the container touches that folder. It can't reach the runner, whose tokens could change a cache that main uses.
+      - name: Install
+        if: matrix.part != 'build' || needs.compose.outputs.text != 'true'
+        run: |
+          echo "::stop-commands::$(openssl rand -hex 16)"
+          # --init clears away programs that have stopped. Without it they count as still running, and tests that stop a browser fail.
+          docker run --name train -d --init --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges -e HOME=/tmp -e CI=true -e ONLY=changed -e "BASE=$BASE" -e PREPARE_ONLY -e NEIGHBORS_OF -v "$RUNNER_TEMP/train:/train" -w /train "node:$NODE" sleep infinity
+          docker exec train npm ci
+        env:
+          BASE: ${{ fromJSON(needs.compose.outputs.train).base }}
+          NODE: ${{ matrix.node }}
+      - name: Check the train # train.mjs looks for this name. Whatever fails before it says nothing about the pull requests
+        run: |
+          if [ "$PART" = build ] && [ "$TEXT" = true ]; then echo "Only text changed that the site never reads, so there is nothing to build."; exit 0; fi
+          echo "::stop-commands::$(openssl rand -hex 16)"
+          docker exec train sh -c "$RUN"
+        env:
+          PART: ${{ matrix.part }}
+          TEXT: ${{ needs.compose.outputs.text }}
+          RUN: ${{ matrix.run }}
+  report: # What would go on main now. It has no key
+    needs: [compose, check]
+    if: "!cancelled() && needs.check.result == 'success' && vars.TRAINS != 'land' && vars.TRAINS != 'off'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      checks: read
+      statuses: read
+      actions: read # Whether main itself works
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+          sparse-checkout: |
+            site/scripts
+            site/src/lib
+            site/src/i18n
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/scripts/run-train.mjs land
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRAIN: ${{ needs.compose.outputs.train }}
+          TAKE_BACK_APP: ${{ vars.TAKE_BACK_APP }}
+          TAKE_BACK: ${{ vars.TAKE_BACK }}
+          RULES: ${{ vars.RULES }}
+          SECOND_READ: ${{ vars.SECOND_READ }}

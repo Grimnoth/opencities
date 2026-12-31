@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { decksIn, flight, squareOf, toGrid } from "../src/builder/england.mjs";
-import { fitRoofs, levelsOf } from "../src/builder/prague.mjs";
+import { fitRoofs, levelsOf, linesOf } from "../src/builder/prague.mjs";
 import { buildScene, withinAny } from "../src/builder/scene.mjs";
 
 const deg = (d, m, s) => d + m / 60 + s / 3600;
@@ -60,6 +60,24 @@ test("a tower finished after the scan keeps the floors that the map gives it", (
   assert.equal(fitted({ "building:levels": "2" }), 6);
 });
 
+test("a tower on a podium stands on it, where the map has one height or number of floors for both", () => {
+  const center = [52.48, -1.9], n = 200, up = new Int16Array(n * n).fill(120);
+  for (let r = 80; r < 105; r++) for (let c = 80; c < 105; c++) up[r * n + c] = 1000;
+  for (const tags of [{ height: "102" }, { "building:levels": "33" }]) {
+    const b = square(tags, center), { sections } = fitRoofs([b], { up, n, half: n / 2, center, newer: true, stepped: true });
+    assert.equal(parseFloat(b.tags.height), 12);
+    assert.deepEqual(sections.map((s) => parseFloat(s.tags.height)), [100]);
+  }
+});
+
+test("an outline that the map draws as several lines is one outline", () => {
+  const [a, b, c, d] = [[0, 0], [0, 1], [1, 1], [1, 0]].map(([lat, lon]) => ({ lat, lon })), way = (role, ...geometry) => ({ role, geometry });
+  const rings = linesOf({ type: "relation", members: [way("outer", a, b, c), way("outer", a, d, c), way("inner", a, b, c, a)] }, "outer");
+  assert.equal(rings.length, 1);
+  assert.equal(rings[0].length, 5);
+  assert.deepEqual(rings[0][0], rings[0][4]);
+});
+
 test("an arena with a roof is a building, though the map calls it a stadium", () => {
   const made = (center) => buildScene({ center, reach: 1000, kind: "city", map: { buildings: [square({ building: "stadium", leisure: "stadium", height: "30" }, center, 120)], parts: [], ground: [] } }).scene.stadiums.length;
   assert.equal(made([53.478, -2.248]), 0);
@@ -91,13 +109,15 @@ test("a raised road is as high as the scan shows, and a tall building or empty g
   assert.equal(at(-50, 50, 17), null);
   assert.equal(at(50, -50, 17), null);
   assert.equal(at(500, 0, 17), null);
+  // A city with bridges that high says so.
+  assert.equal(decksIn(ground, last, { half, low: 80, tallest: 90 })(-50, 50, 17), 90);
 });
 
 test("a scanned height of an overpass goes before the usual one", () => {
   const way = (id, nodes, tags, geometry) => ({ type: "way", id, nodes, tags: { highway: "motorway", across: 12, ...tags }, geometry: geometry.map(([lat, lon]) => ({ lat, lon })) });
   const ground = [way(1, [1, 2], {}, [[-0.004, 0], [-0.001, 0]]), way(2, [2, 3], { bridge: "yes", layer: "1" }, [[-0.001, 0], [0.001, 0]]), way(3, [3, 4], {}, [[0.001, 0], [0.004, 0]]), way(4, [5, 6], {}, [[0, -0.004], [0, 0.004]])];
   const top = (raised) => { const { scene } = buildScene({ center: [0, 0], reach: 1000, kind: "city", map: { buildings: [], parts: [], ground }, raised }); return Math.max(...scene.decks.flatMap((d) => d.filter((_, i) => i && i % 3 === 0))) / 2; };
-  const usual = top(), scanned = top((x, y) => (Math.abs(y) < 90 ? 14 : null));
+  const usual = top(), scanned = top(Object.assign((x, y) => (Math.abs(y) < 90 ? 14 : null), { doubt: true }));
   assert.ok(usual < 10, `${usual}`);
   assert.ok(Math.abs(scanned - 14) < 1.5, `${scanned}`);
 });

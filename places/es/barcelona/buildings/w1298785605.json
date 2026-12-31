@@ -1,0 +1,16 @@
+{
+  "id": "w1298785605",
+  "name": "Edifici a prop del carrer de Vallhonrat",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 6 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3744236,2.1568396],[41.3744416,2.1567917],[41.3744012,2.1567617],[41.3743653,2.1568396],[41.3742709,2.157073],[41.3742844,2.157085],[41.3743158,2.157103],[41.3744102,2.1568695]],"top":4,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.374325,2.1569392],[41.3743447,2.1569564],[41.374368,2.1569739],[41.3744097,2.1568706],[41.3743658,2.1568384]],"base":4,"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3743512,2.1570154],[41.3743277,2.156997],[41.374307,2.1569837],[41.374271,2.157073],[41.3743157,2.1571029]],"base":4,"top":21,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"}
+  ]
+}

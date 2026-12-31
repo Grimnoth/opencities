@@ -1,0 +1,13 @@
+{
+  "id": "w186985276",
+  "name": "Villa Riviera",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 84.4,
+      "source": "https://www.skyscrapercenter.com/building/villa-riviera/30963",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The National Register's nomination gives the same 277 feet (npgallery.nps.gov/GetAsset/a7a10151-5fb1-4bf0-975e-d3b3b52872d1). Neither page says from where it is measured. The USGS laser scan CA_LosAngeles_1_B23 sees the tip of the pinnacle 80.2 m above Ocean Boulevard, and the ground falls away toward the beach."
+}

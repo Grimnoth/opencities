@@ -1,0 +1,49 @@
+name: Take back
+# When the checks of main fail, finds the one change that broke them and takes it back with a pull request of its own. The rules are in docs/reviewing.md, "When a change breaks main".
+# It runs only the code on main. The workflow "Check one version" tests older versions, without any key or cache. The repository variable TAKE_BACK turns it on: with anything but "on" it only says what it would do.
+on:
+  workflow_run:
+    workflows: [Check, Full check, Check one version]
+    types: [completed]
+    branches: [main]
+  schedule: # When GitHub loses one of those, and to tell people once a change is out again
+    - cron: "9,39 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write # To start checks again, and to ask for the checks of one version
+  issues: write # The label, the comment, and the issue that says release is stuck
+  pull-requests: write # The same on a pull request, and to close one that isn't needed any more
+concurrency: take-back
+jobs:
+  take-back:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event != 'pull_request')
+    environment: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # GitHub doesn't start the checks of a pull request that a job opens with its own token. A GitHub App's do start. Without the App, the job only names the change and asks a person.
+      - uses: actions/create-github-app-token@v2
+        id: app
+        if: vars.TAKE_BACK == 'on' && vars.TAKE_BACK_APP != ''
+        continue-on-error: true
+        with:
+          app-id: ${{ vars.TAKE_BACK_APP }}
+          private-key: ${{ secrets.TAKE_BACK_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ steps.app.outputs.token || github.token }}
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: site/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node site/scripts/take-back.mjs ${{ vars.TAKE_BACK == 'on' && '--go' || '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAKE_BACK_TOKEN: ${{ steps.app.outputs.token }}
+          TAKE_BACK_BOT: ${{ steps.app.outputs.app-slug && format('{0}[bot]', steps.app.outputs.app-slug) || '' }}

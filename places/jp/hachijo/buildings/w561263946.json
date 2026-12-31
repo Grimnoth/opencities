@@ -1,0 +1,201 @@
+{
+ "id": "w561263946",
+ "name": "Ubai-Hōmei Shrine",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 5.7,
+   "source": "https://www.geospatial.jp/ckan/dataset/plateau-13401-hachijo-machi-2024",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.geospatial.jp/ckan/dataset/plateau-13401-hachijo-machi-2024",
+  "https://maps.gsi.go.jp/development/ichiran.html",
+  "https://www.openstreetmap.org/way/561263946"
+ ],
+ "notes": "The main hall: dark wooden walls under a wide metal roof that reaches past them on all sides, with its ridge along the longer side, and a small roof over the steps in the middle of the front. The roof's shape, ridge and eaves were measured in the government's 3D survey of the town, and its color was read from the government's aerial photo. The stone base, the walls' color, how far the roof reaches past the walls and the posts of the small roof are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.0997986,
+     139.7808737
+    ],
+    [
+     33.0997347,
+     139.7807778
+    ],
+    [
+     33.0996869,
+     139.7808232
+    ],
+    [
+     33.0997508,
+     139.7809191
+    ]
+   ],
+   "top": 0.7,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#8f8c84",
+   "roofColor": "#8f8c84"
+  },
+  {
+   "outline": [
+    [
+     33.0997948,
+     139.7808731
+    ],
+    [
+     33.0997343,
+     139.7807823
+    ],
+    [
+     33.0996907,
+     139.7808238
+    ],
+    [
+     33.0997512,
+     139.7809146
+    ]
+   ],
+   "base": 0.7,
+   "top": 3.7,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#7a6a5b",
+   "roofColor": "#8b979b"
+  },
+  {
+   "outline": [
+    [
+     33.0998108,
+     139.780873
+    ],
+    [
+     33.099738,
+     139.7807638
+    ],
+    [
+     33.0996747,
+     139.7808239
+    ],
+    [
+     33.0997475,
+     139.7809331
+    ]
+   ],
+   "base": 3.45,
+   "top": 5.7,
+   "roof": "gable",
+   "roofHeight": 2.1,
+   "windows": "none",
+   "wall": "#7a6a5b",
+   "roofColor": "#8b979b"
+  },
+  {
+   "outline": [
+    [
+     33.0997253,
+     139.7808911
+    ],
+    [
+     33.099704,
+     139.7808592
+    ],
+    [
+     33.09969,
+     139.7808726
+    ],
+    [
+     33.0997112,
+     139.7809045
+    ]
+   ],
+   "base": 2.9,
+   "top": 3.75,
+   "roof": "slope",
+   "roofHeight": 0.7,
+   "slopeToward": 141,
+   "windows": "none",
+   "wall": "#7a6a5b",
+   "roofColor": "#8b979b"
+  },
+  {
+   "outline": [
+    [
+     33.0997122,
+     139.7808983
+    ],
+    [
+     33.0997109,
+     139.7808963
+    ],
+    [
+     33.0997092,
+     139.7808979
+    ],
+    [
+     33.0997106,
+     139.7808999
+    ]
+   ],
+   "top": 2.95,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#7a6a5b",
+   "roofColor": "#8b979b"
+  },
+  {
+   "outline": [
+    [
+     33.0996966,
+     139.7808748
+    ],
+    [
+     33.0996952,
+     139.7808728
+    ],
+    [
+     33.0996936,
+     139.7808744
+    ],
+    [
+     33.0996949,
+     139.7808764
+    ]
+   ],
+   "top": 2.95,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#7a6a5b",
+   "roofColor": "#8b979b"
+  },
+  {
+   "outline": [
+    [
+     33.0997256,
+     139.7808812
+    ],
+    [
+     33.0997121,
+     139.7808611
+    ],
+    [
+     33.0997044,
+     139.7808684
+    ],
+    [
+     33.0997178,
+     139.7808886
+    ]
+   ],
+   "top": 0.45,
+   "roof": "flat",
+   "windows": "none",
+   "wall": "#8f8c84",
+   "roofColor": "#8f8c84"
+  }
+ ]
+}

@@ -1,0 +1,986 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [],
+  "shops": [
+    {
+      "id": "n10587032992",
+      "name": "Lakhey Mo:Mo",
+      "kind": "restaurant",
+      "at": [
+        27.42382,
+        85.03236
+      ]
+    },
+    {
+      "id": "n10587032998",
+      "name": "Global IME Bank",
+      "kind": "bank",
+      "at": [
+        27.42474,
+        85.03024
+      ]
+    },
+    {
+      "id": "n10587032999",
+      "name": "One11 Lounge",
+      "kind": "restaurant",
+      "at": [
+        27.42465,
+        85.03021
+      ]
+    },
+    {
+      "id": "n10587033000",
+      "name": "CG Electronics",
+      "kind": "electronics",
+      "at": [
+        27.42481,
+        85.03026
+      ]
+    },
+    {
+      "id": "n10686037605",
+      "name": "Mega Hotel",
+      "kind": "restaurant",
+      "at": [
+        27.42832,
+        85.02837
+      ]
+    },
+    {
+      "id": "n10969295286",
+      "name": "Generic Vegetable shop",
+      "kind": "farm",
+      "at": [
+        27.41991,
+        85.03369
+      ],
+      "hours": "06:00-21:00",
+      "checked": "2025-09-28"
+    },
+    {
+      "id": "n10969363523",
+      "name": "Maasu Pasal",
+      "kind": "butcher",
+      "at": [
+        27.42267,
+        85.03777
+      ],
+      "hours": "06:00-18:00",
+      "checked": "2025-09-28"
+    },
+    {
+      "id": "n10969363524",
+      "name": "Generic Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.41926,
+        85.03737
+      ],
+      "hours": "Mo-Su,PH 05:00-20:00",
+      "checked": "2025-09-27"
+    },
+    {
+      "id": "n10969364715",
+      "name": "Generic Kirana Pasal",
+      "kind": "convenience",
+      "at": [
+        27.4192,
+        85.03586
+      ],
+      "hours": "06:00-20:00",
+      "checked": "2025-09-27"
+    },
+    {
+      "id": "n11306612618",
+      "name": "J&B Coffee",
+      "kind": "restaurant",
+      "at": [
+        27.42742,
+        85.0289
+      ],
+      "address": "10 TCN bypass",
+      "website": "https://jnbcoffee.com.np/",
+      "hours": "07:00-21:00"
+    },
+    {
+      "id": "n13176245077",
+      "name": "लक्ष्मी किराना पसल",
+      "kind": "convenience",
+      "at": [
+        27.41998,
+        85.03473
+      ]
+    },
+    {
+      "id": "n13299233701",
+      "name": "B AND B FOODLAND",
+      "kind": "restaurant",
+      "at": [
+        27.43028,
+        85.03334
+      ],
+      "cuisine": "regional",
+      "address": "कान्ति राजपथ",
+      "hours": "24/7"
+    },
+    {
+      "id": "n13738955101",
+      "name": "Acharya Rice Mill",
+      "kind": "department_store",
+      "at": [
+        27.41704,
+        85.0309
+      ],
+      "hours": "Mo-Su 07:00-19:30"
+    },
+    {
+      "id": "n14355995401",
+      "name": "Master Pasal",
+      "kind": "grocery",
+      "at": [
+        27.39746,
+        85.02459
+      ],
+      "address": "मदन मार्ग"
+    },
+    {
+      "id": "n3413774837",
+      "name": "Nasta Pasal",
+      "kind": "cafe",
+      "at": [
+        27.43355,
+        85.03681
+      ]
+    },
+    {
+      "id": "n3415412056",
+      "name": "Pate Dhido Kitchen",
+      "kind": "restaurant",
+      "at": [
+        27.43209,
+        85.02496
+      ],
+      "cuisine": "nepali"
+    },
+    {
+      "id": "n3764739597",
+      "name": "Chamena Griha",
+      "kind": "bakery",
+      "at": [
+        27.43328,
+        85.03801
+      ],
+      "hours": "06:00-18:00"
+    },
+    {
+      "id": "n4787298821",
+      "name": "Hetauda Market",
+      "kind": "supermarket",
+      "at": [
+        27.43051,
+        85.03298
+      ],
+      "address": "Kanti Rajpath",
+      "hours": "Mo-Su 08:00-18:00"
+    },
+    {
+      "id": "n8125302974",
+      "name": "Hetauda Color House",
+      "kind": "paint",
+      "at": [
+        27.41798,
+        85.04626
+      ]
+    },
+    {
+      "id": "n8735856518",
+      "name": "Emo Restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.42382,
+        85.03511
+      ],
+      "cuisine": "chinese;ice_cream;indian;international;local",
+      "hours": "Mo-Su 13:00-21:00",
+      "checked": "2025-09-27"
+    },
+    {
+      "id": "n8770992545",
+      "name": "NMB Bank",
+      "kind": "bank",
+      "at": [
+        27.42707,
+        85.03157
+      ],
+      "hours": "Mo-Su 10:00-16:00"
+    },
+    {
+      "id": "n8771017823",
+      "name": "Bank of Kathmandu (BOKL)",
+      "kind": "bank",
+      "at": [
+        27.4269,
+        85.03107
+      ]
+    },
+    {
+      "id": "n8826388217",
+      "name": "Third Eye Mart",
+      "kind": "convenience",
+      "at": [
+        27.41998,
+        85.03346
+      ],
+      "checked": "2025-09-28"
+    },
+    {
+      "id": "n8827808119",
+      "name": "Hetauda Vegetable Market",
+      "kind": "supermarket",
+      "at": [
+        27.42863,
+        85.02831
+      ]
+    },
+    {
+      "id": "n8827808120",
+      "name": "Narayani Cinema Hall",
+      "kind": "cinema",
+      "at": [
+        27.42746,
+        85.03141
+      ]
+    },
+    {
+      "id": "n8827818418",
+      "name": "Narayani Mall",
+      "kind": "supermarket",
+      "at": [
+        27.42757,
+        85.03144
+      ]
+    },
+    {
+      "id": "n8827818419",
+      "name": "Everest Bank",
+      "kind": "bank",
+      "at": [
+        27.4283,
+        85.03179
+      ]
+    },
+    {
+      "id": "n8855998520",
+      "name": "Nepal Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        27.42857,
+        85.03142
+      ]
+    },
+    {
+      "id": "n8855998817",
+      "name": "Laxmi Bank",
+      "kind": "bank",
+      "at": [
+        27.42601,
+        85.03261
+      ]
+    },
+    {
+      "id": "n8855999017",
+      "name": "Rastriya Banijya Bank Ltd.",
+      "kind": "bank",
+      "at": [
+        27.42857,
+        85.03094
+      ]
+    },
+    {
+      "id": "n8856004517",
+      "name": "Prabhu Bank",
+      "kind": "bank",
+      "at": [
+        27.43045,
+        85.03417
+      ]
+    },
+    {
+      "id": "n8856014018",
+      "name": "Kumari Bank",
+      "kind": "bank",
+      "at": [
+        27.43014,
+        85.03476
+      ]
+    },
+    {
+      "id": "n8856016817",
+      "name": "Global IME Bank",
+      "kind": "bank",
+      "at": [
+        27.4304,
+        85.0344
+      ]
+    },
+    {
+      "id": "n8856016818",
+      "name": "NIC Asia Bank",
+      "kind": "bank",
+      "at": [
+        27.43036,
+        85.03449
+      ]
+    },
+    {
+      "id": "n8856020917",
+      "name": "Agricultural Development Bank",
+      "kind": "bank",
+      "at": [
+        27.43004,
+        85.03149
+      ]
+    },
+    {
+      "id": "n8856020918",
+      "name": "Nepal Investment Bank Limited",
+      "kind": "bank",
+      "at": [
+        27.42876,
+        85.02929
+      ]
+    },
+    {
+      "id": "n8856989917",
+      "name": "Januka Stores",
+      "kind": "convenience",
+      "at": [
+        27.41909,
+        85.03544
+      ],
+      "hours": "Mo-Su,PH 05:00-21:00",
+      "checked": "2025-09-28"
+    },
+    {
+      "id": "n9797959361",
+      "name": "VijayMF, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.43039,
+        85.0351
+      ]
+    },
+    {
+      "id": "n9797959362",
+      "name": "Sworojgar, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42725,
+        85.03249
+      ]
+    },
+    {
+      "id": "n9797959363",
+      "name": "SWomi, Nawalpur",
+      "kind": "bank",
+      "at": [
+        27.43679,
+        84.99124
+      ]
+    },
+    {
+      "id": "n9797959366",
+      "name": "Swalamban, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42873,
+        85.02942
+      ]
+    },
+    {
+      "id": "n9797959367",
+      "name": "Sunrise, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.43068,
+        85.03335
+      ]
+    },
+    {
+      "id": "n9797959368",
+      "name": "Summit, Kamane",
+      "kind": "bank",
+      "at": [
+        27.40021,
+        85.04151
+      ]
+    },
+    {
+      "id": "n9797959369",
+      "name": "Sindhu, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42592,
+        85.03027
+      ]
+    },
+    {
+      "id": "n9797959370",
+      "name": "Shangrila, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42933,
+        85.0314
+      ]
+    },
+    {
+      "id": "n9797959371",
+      "name": "SBL, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.41856,
+        85.02854
+      ]
+    },
+    {
+      "id": "n9797959372",
+      "name": "Sanima, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42483,
+        85.03272
+      ]
+    },
+    {
+      "id": "n9797959373",
+      "name": "Sanakisan, Area Office Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42411,
+        85.02834
+      ]
+    },
+    {
+      "id": "n9797959374",
+      "name": "Samriddhi, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42806,
+        85.03141
+      ]
+    },
+    {
+      "id": "n9797959375",
+      "name": "RBB, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42833,
+        85.0314
+      ]
+    },
+    {
+      "id": "n9797959376",
+      "name": "Progressive, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.43008,
+        85.03567
+      ]
+    },
+    {
+      "id": "n9797959377",
+      "name": "Progressive, Padampokhari Ext Counter",
+      "kind": "bank",
+      "at": [
+        27.40398,
+        84.98154
+      ]
+    },
+    {
+      "id": "n9797959378",
+      "name": "Prime, HETAUDA BRANCH",
+      "kind": "bank",
+      "at": [
+        27.42869,
+        85.03116
+      ]
+    },
+    {
+      "id": "n9797959379",
+      "name": "NSBI, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42907,
+        85.02956
+      ]
+    },
+    {
+      "id": "n9797959380",
+      "name": "NMB, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.43675,
+        85.00248
+      ]
+    },
+    {
+      "id": "n9797959381",
+      "name": "NIBL, HETAUDA EXTENSION COUNTER (REVENUE COLLECTION(DOTM))",
+      "kind": "bank",
+      "at": [
+        27.4356,
+        85.00247
+      ]
+    },
+    {
+      "id": "n9797959382",
+      "name": "NFL, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42494,
+        85.0322
+      ]
+    },
+    {
+      "id": "n9797959383",
+      "name": "NERUDE, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42778,
+        85.03084
+      ]
+    },
+    {
+      "id": "n9797959384",
+      "name": "NEPALGBB, Bagmati Province Office",
+      "kind": "bank",
+      "at": [
+        27.4317,
+        85.00197
+      ]
+    },
+    {
+      "id": "n9797959385",
+      "name": "NEPALGBB, Branch Office Hetauda",
+      "kind": "bank",
+      "at": [
+        27.41591,
+        85.03003
+      ]
+    },
+    {
+      "id": "n9797959386",
+      "name": "NEPALGBB, Branch Office Chaughada",
+      "kind": "bank",
+      "at": [
+        27.40423,
+        85.07282
+      ]
+    },
+    {
+      "id": "n9797959387",
+      "name": "NCC, HETAUDA BRANCH SP",
+      "kind": "bank",
+      "at": [
+        27.43093,
+        85.03234
+      ]
+    },
+    {
+      "id": "n9797959388",
+      "name": "NBL, Hetauda Malpot Ext.Counter",
+      "kind": "bank",
+      "at": [
+        27.43423,
+        85.03676
+      ]
+    },
+    {
+      "id": "n9797959389",
+      "name": "NBL, Sanopokhara",
+      "kind": "bank",
+      "at": [
+        27.42857,
+        85.03912
+      ]
+    },
+    {
+      "id": "n9797959390",
+      "name": "NBL, Hetaunda Ind.District",
+      "kind": "bank",
+      "at": [
+        27.40134,
+        85.02727
+      ]
+    },
+    {
+      "id": "n9797959391",
+      "name": "NBBL, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42721,
+        85.03075
+      ]
+    },
+    {
+      "id": "n9797959392",
+      "name": "NationalMF, Padampokhari, Makawanpur",
+      "kind": "bank",
+      "at": [
+        27.40479,
+        85.01951
+      ]
+    },
+    {
+      "id": "n9797959394",
+      "name": "NADEP, Hetauda, Makaunpur",
+      "kind": "bank",
+      "at": [
+        27.4344,
+        84.99739
+      ]
+    },
+    {
+      "id": "n9797959395",
+      "name": "NADEP, Hetauda, Makaunpur",
+      "kind": "bank",
+      "at": [
+        27.43096,
+        85.03148
+      ]
+    },
+    {
+      "id": "n9797959396",
+      "name": "NABIL, Hetauda (Chisapani) Branch",
+      "kind": "bank",
+      "at": [
+        27.43128,
+        85.00942
+      ]
+    },
+    {
+      "id": "n9797959397",
+      "name": "NABIL, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42823,
+        85.03185
+      ]
+    },
+    {
+      "id": "n9797959398",
+      "name": "Mukti, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.43088,
+        85.03164
+      ]
+    },
+    {
+      "id": "n9797959399",
+      "name": "Mirmire, Heatuda Branch",
+      "kind": "bank",
+      "at": [
+        27.42404,
+        85.03247
+      ]
+    },
+    {
+      "id": "n9797959401",
+      "name": "Mega, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.43689,
+        85.00263
+      ]
+    },
+    {
+      "id": "n9797959402",
+      "name": "Mega, Hetauda-II Branch",
+      "kind": "bank",
+      "at": [
+        27.42923,
+        85.03819
+      ]
+    },
+    {
+      "id": "n9797959403",
+      "name": "MBL, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.432,
+        85.00266
+      ]
+    },
+    {
+      "id": "n9797959404",
+      "name": "Manju, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.40457,
+        85.02326
+      ]
+    },
+    {
+      "id": "n9797959405",
+      "name": "MahuliMF, Hatiya Branch",
+      "kind": "bank",
+      "at": [
+        27.43761,
+        85.0028
+      ]
+    },
+    {
+      "id": "n9797959406",
+      "name": "Mahila, Branch Hetauda",
+      "kind": "bank",
+      "at": [
+        27.41932,
+        85.03026
+      ]
+    },
+    {
+      "id": "n9797959407",
+      "name": "Mahalaxmi, Hetauda-059",
+      "kind": "bank",
+      "at": [
+        27.43395,
+        85.00183
+      ]
+    },
+    {
+      "id": "n9797959409",
+      "name": "Laxmi, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42584,
+        85.03264
+      ]
+    },
+    {
+      "id": "n9797959410",
+      "name": "Kumari, Hetuda",
+      "kind": "bank",
+      "at": [
+        27.43632,
+        85.00146
+      ]
+    },
+    {
+      "id": "n9797959412",
+      "name": "Jyoti, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.43122,
+        85.0318
+      ]
+    },
+    {
+      "id": "n9797959413",
+      "name": "HBL, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42857,
+        85.03113
+      ]
+    },
+    {
+      "id": "n9797959415",
+      "name": "GMBFL, Hatiya Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.4426,
+        84.98449
+      ]
+    },
+    {
+      "id": "n9797959416",
+      "name": "GMBFL, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.41502,
+        85.04765
+      ]
+    },
+    {
+      "id": "n9797966617",
+      "name": "Global, HETAUDA BRANCH",
+      "kind": "bank",
+      "at": [
+        27.43038,
+        85.03374
+      ]
+    },
+    {
+      "id": "n9797966618",
+      "name": "Garima, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42729,
+        85.0305
+      ]
+    },
+    {
+      "id": "n9797966619",
+      "name": "EBL, HETAUDA BRANCH",
+      "kind": "bank",
+      "at": [
+        27.42722,
+        85.03044
+      ]
+    },
+    {
+      "id": "n9797966620",
+      "name": "DIPROSC, Hetauda - Makawanpur",
+      "kind": "bank",
+      "at": [
+        27.42855,
+        85.03172
+      ]
+    },
+    {
+      "id": "n9797966621",
+      "name": "Citizen, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42692,
+        85.03317
+      ]
+    },
+    {
+      "id": "n9797966622",
+      "name": "Chhimek, Hetauda Branch Office",
+      "kind": "bank",
+      "at": [
+        27.4283,
+        85.03248
+      ]
+    },
+    {
+      "id": "n9797966623",
+      "name": "Century, Hatiya Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.43287,
+        85.00133
+      ]
+    },
+    {
+      "id": "n9797966624",
+      "name": "Century, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.43045,
+        85.03348
+      ]
+    },
+    {
+      "id": "n9797966625",
+      "name": "Century, Bastipur Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.41036,
+        85.02532
+      ]
+    },
+    {
+      "id": "n9797966626",
+      "name": "Century, Chaughada",
+      "kind": "bank",
+      "at": [
+        27.40477,
+        85.07075
+      ]
+    },
+    {
+      "id": "n9797966627",
+      "name": "Century, Kamane Extension Counter",
+      "kind": "bank",
+      "at": [
+        27.40033,
+        85.04153
+      ]
+    },
+    {
+      "id": "n9797966628",
+      "name": "CBL, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.42602,
+        85.03046
+      ]
+    },
+    {
+      "id": "n9797966630",
+      "name": "BOK, Hetauda Branch",
+      "kind": "bank",
+      "at": [
+        27.42749,
+        85.03129
+      ]
+    },
+    {
+      "id": "n9797966632",
+      "name": "Agriculture Development Bank, Branch Office, Hetauda",
+      "kind": "bank",
+      "at": [
+        27.43645,
+        85.00122
+      ]
+    },
+    {
+      "id": "n9797966633",
+      "name": "Agriculture Development Bank, Branch Office, Kantirajpath",
+      "kind": "bank",
+      "at": [
+        27.43365,
+        85.00191
+      ]
+    },
+    {
+      "id": "w302379734",
+      "name": "Sanakishan Cooperative",
+      "kind": "bank",
+      "at": [
+        27.40072,
+        85.04203
+      ]
+    },
+    {
+      "id": "w303258627",
+      "name": "eat & drink restaurant",
+      "kind": "restaurant",
+      "at": [
+        27.39626,
+        85.04146
+      ],
+      "cuisine": "regional;chicken;ice_cream",
+      "address": "kamane बिरेन्द्र मार्ग",
+      "hours": "08:00-20:00"
+    },
+    {
+      "id": "w345390717",
+      "name": "hetauda bakery",
+      "kind": "bakery",
+      "at": [
+        27.39722,
+        85.0237
+      ]
+    },
+    {
+      "id": "w948027082",
+      "name": "Hetauda Party Palace",
+      "kind": "restaurant",
+      "at": [
+        27.4193,
+        85.03213
+      ],
+      "hours": "\"it is a conference/party hall or space. so the opening hours depends upon appointment/booking\""
+    }
+  ]
+}

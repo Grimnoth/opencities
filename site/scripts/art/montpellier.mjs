@@ -112,7 +112,7 @@ function listed(id) {
   const near = ([x, y]) => flat.some((r) => inside([x, y], r) || r.some((a, i) => { const b = r[(i + 1) % r.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy) < 1.5; }));
   const mid = (r) => { const m = middle(r); return m[2] > 0.05 ? m : [0, 1].map((k) => r.reduce((t, q) => t + q[k], 0) / r.length); };
   const parts = found[id].map((b) => ({ surfaces: b.surfaces.filter(([, r]) => r[0]?.length > 2 && near(mid(r[0]))) }));
-  return { building: id, name: m.name ?? facts[id]?.name, at, wall: `ashlar ${m.wall}`, flat: `stone ${m.flat ?? "#b3a78f"}`, roof: `slate ${m.roof}`, ...(m.steep && { steep: `slate ${m.steep}` }), kind: m.kind, see: m.see ?? null, panes: PANES[m.kind], parts };
+  return { building: id, name: m.name ?? facts[id]?.name, at, wall: `ashlar ${m.wall}`, flat: `stone ${m.flat ?? "#b3a78f"}`, roof: `slate ${m.roof}`, ...(m.steep && { steep: `slate ${m.steep}` }), kind: m.kind, see: m.see ?? null, by: m.by, level: m.level, ...(m.metal && { metal: `metal ${m.metal}` }), panes: PANES[m.kind], parts };
 }
 
 const boxes = Object.entries(outline).map(([id, r]) => { const p = r.flat(); return { id, r, box: [Math.min(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[0])), Math.max(...p.map((q) => q[1]))] }; });
@@ -164,7 +164,7 @@ async function monument(key) {
     if (kind === "Ground") continue;
     const { tris, up, size, out } = triangles(rings.filter((r) => r.length > 2).map((r) => r.map(([x, y, z]) => { const [e, n] = to([x, y]); return [e, z - foot, -n]; })));
     // The tips of pinnacles are stone, like the walls.
-    const paint = kind === "Roof" ? (size < 8 ? m.wall : m.steep ? (up < 0.8 ? m.steep : m.roof) : up > 0.97 ? m.flat : m.roof) : m.wall;
+    const paint = kind === "Roof" ? (size < 8 ? m.wall : m.steep ? (up < 0.8 ? m.steep : m.roof) : up > (m.level ?? 0.97) ? (m.metal && up < 0.9999 ? m.metal : m.flat) : m.roof) : m.wall;
     for (const t of tris) s.tri(paint, ...t);
     if (kind === "Wall" && m.kind === "haussmann" && tris.length) walls.push({ tris, out });
     if (kind === "Wall" && m.panes && tris.length) glaze(s, tris.flat(), out, m.panes);
@@ -174,7 +174,7 @@ async function monument(key) {
   return { s, m, foot, shown };
 }
 
-const put = (file, m, more = {}) => addLandmark(PLACE, file, { building: m.building, name: m.name, by: BY, source: MODEL, license: "ODbL-1.0", credit: "Montpellier Méditerranée Métropole, Bâtiments 3D", at: m.at, notes: m.see ? `${NOTE}${m.panes ? " Its windows, which the model leaves out, are estimated too." : ""} ${photo(m.see)}` : FRONTS[m.building] ? `${NOTE} The upper floors of ${FRONTS[m.building].length > 1 ? "some fronts are" : "one front are"} the city's own street photo of 2021 (Panoramax, Licence Ouverte 2.0), straightened. The shops, the other walls and their windows follow the usual front of its time and aren't a survey of this one. https://api.panoramax.xyz` : m.kind === "haussmann" ? `${NOTE} Its windows, balconies and cornice, which the model leaves out, follow the usual front of its time and aren't a survey of this one.` : NOTE, ...(m.open && { open: true }), ...more }, console.log);
+const put = (file, m, more = {}) => addLandmark(PLACE, file, { building: m.building, name: m.name, by: m.by ?? BY, source: MODEL, license: "ODbL-1.0", credit: "Montpellier Méditerranée Métropole, Bâtiments 3D", at: m.at, notes: m.see ? `${NOTE}${m.panes ? " Its windows, which the model leaves out, are estimated too." : ""} ${photo(m.see)}` : FRONTS[m.building] ? `${NOTE} The upper floors of ${FRONTS[m.building].length > 1 ? "some fronts are" : "one front are"} the city's own street photo of 2021 (Panoramax, Licence Ouverte 2.0), straightened. The shops, the other walls and their windows follow the usual front of its time and aren't a survey of this one. https://api.panoramax.xyz` : m.kind === "haussmann" ? `${NOTE} Its windows, balconies and cornice, which the model leaves out, follow the usual front of its time and aren't a survey of this one.` : m.by && m.panes ? `${NOTE} Its windows, which the model leaves out, are estimated too.` : NOTE, ...(m.open && { open: true }), ...more }, console.log);
 
 /** The Arceaux: the last 800 m of the Saint-Clément aqueduct. The laser scan gives its level top, the ledge over its lower arches and its widths. */
 async function aqueduct() {

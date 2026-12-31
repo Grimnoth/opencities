@@ -1,0 +1,203 @@
+{
+  "id": "cu/havana",
+  "name": "Havana",
+  "region": null,
+  "country": "Cuba",
+  "names": {
+    "zh": {
+      "name": "哈瓦那",
+      "region": null
+    },
+    "es": {
+      "name": "La Habana",
+      "region": null
+    },
+    "fr": {
+      "name": "La Havane",
+      "region": null
+    },
+    "ja": {
+      "name": "ハバナ",
+      "region": null
+    },
+    "de": {
+      "name": "Havanna",
+      "region": null
+    },
+    "pt": {
+      "name": "Havana",
+      "region": null
+    },
+    "it": {
+      "name": "L'Avana",
+      "region": null
+    },
+    "ko": {
+      "name": "아바나",
+      "region": null
+    },
+    "hi": {
+      "name": "हवाना",
+      "region": null
+    },
+    "pl": {
+      "name": "Hawana",
+      "region": null
+    },
+    "ru": {
+      "name": "Гавана",
+      "region": null
+    },
+    "he": {
+      "name": "הוואנה",
+      "region": null
+    },
+    "fi": {
+      "name": "Havanna",
+      "region": null
+    },
+    "ar": {
+      "name": "هافانا",
+      "region": null
+    },
+    "id": {
+      "name": "Havana",
+      "region": null
+    },
+    "tr": {
+      "name": "Havana",
+      "region": null
+    },
+    "vi": {
+      "name": "La Habana",
+      "region": null
+    },
+    "ne": {
+      "name": "La Habana",
+      "region": null
+    },
+    "th": {
+      "name": "ฮาวานา",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    23.1385,
+    -82.3725
+  ],
+  "reach": 4200,
+  "population": 1749964,
+  "populationSource": "https://www.openstreetmap.org/node/26396457",
+  "qualifies": "Havana has about 1,749,964 people.",
+  "osm": "node/26396457",
+  "wikidata": "Q1563",
+  "style": "havana",
+  "maintainers": [
+    "tbrecheisen"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 44247,
+    "drawn": 44200,
+    "recorded": 244,
+    "floors": 1450,
+    "guessed": 42506,
+    "sections": 430,
+    "bridges": 92,
+    "trees": 48546,
+    "mappedTrees": 3924
+  },
+  "relief": 45,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "tbrecheisen",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/havana-capitolio.mjs",
+      "used": "Shape of El Capitolio"
+    }
+  ],
+  "view": {
+    "at": [
+      23.13524,
+      -82.35971
+    ],
+    "facing": 300,
+    "distance": 420,
+    "rise": 0.25
+  },
+  "walk": {
+    "at": [
+      23.13538,
+      -82.35879
+    ],
+    "facing": 261,
+    "rise": -0.18
+  },
+  "landmarks": [
+    {"id":"r12639209","name":"El Capitolio","names":{"zh":"国会大厦","es":"Capitolio Nacional de Cuba","fr":"El Capitolio","ja":"エル・カピトリオ","de":"Kapitol","pt":"Capitólio de Havana","it":"Campidoglio","ru":"Капитолий","he":"אל קפיטוליו","fi":"El Capitolio","ar":"إل كابيتوليو","id":"El Capitolio","vi":"El Capitolio"}},
+    {"id":"w23918434","name":"Castillo del Morro","also":["w242669481"],"names":{"zh":"莫罗城堡","es":"Castillo de los Tres Reyes del Morro","fr":"Fort El Morro","ja":"モロ要塞","de":"Castillo de los Tres Reyes del Morro","pt":"Castillo del Morro","it":"Castello del Morro","ru":"Эль-Морро","he":"אל מורו","fi":"Castillo de los Tres Reyes Del Morro"}},
+    {"id":"w23870813","name":"Catedral de La Habana","also":["w393306146","w393306147"],"names":{"zh":"哈瓦那主教座堂","es":"Catedral de La Habana","fr":"Cathédrale de La Havane","de":"Kathedrale von Havanna","pt":"Catedral de Havana","it":"Cattedrale dell'Avana","ko":"아바나 대성당","hi":"हवाना कैथेड्रल","pl":"Katedra w Hawanie","ru":"Кафедральный собор Гаваны","he":"הקתדרלה של הוואנה","fi":"Havannan katedraali","ar":"كاتدرائية هافانا","id":"Katedral Havana"}},
+    {"id":"w23876175","name":"José Martí Memorial","also":["w1203463943"],"names":{"zh":"何塞·马蒂纪念碑","es":"Monumento a José Martí","fr":"Mémorial à José Martí","ja":"ホセ・マルティ・メモリアル","de":"José-Martí-Denkmal","pt":"Memorial José Martí","ru":"Мемориал Хосе Марти","fi":"José Martín muistomerkki"}},
+    {"id":"w23866797","name":"Hotel Nacional de Cuba","wikidata":"Q2915936","names":{"zh":"古巴國民酒店","es":"Hotel Nacional de Cuba","fr":"Hotel Nacional de Cuba","ja":"ナショナル・デ・キューバ・ホテル","de":"Hotel Nacional de Cuba","pt":"Hotel Nacional de Cuba","it":"Hotel Nacional di Cuba","ko":"나시오날 호텔","pl":"Hotel Nacional de Cuba","ru":"Отель Насьональ де Куба","he":"הוטל נסיונל","ar":"فندق كوبا الوطني"}}
+  ],
+  "private": [
+    "w243833704",
+    "w414044837",
+    "w415982901",
+    "w394475207",
+    "w447874590",
+    "w457720626",
+    "w463184830",
+    "w463306292",
+    "w463307417",
+    "w463308160",
+    "w463351663",
+    "w463352122",
+    "w463352223",
+    "w463550103",
+    "w463550104",
+    "w463550773",
+    "w463551239",
+    "w463569686",
+    "w471575110",
+    "w489833135",
+    "w491707594",
+    "w539766229",
+    "w574597304",
+    "w574597441",
+    "w574631260",
+    "w577306295",
+    "w577543397",
+    "w877672270",
+    "w1033519197",
+    "w1120472586",
+    "w1120472587",
+    "w1188154458",
+    "w1571791592",
+    "w350399008",
+    "r21794512",
+    "w455311566",
+    "w575746830",
+    "w464609404",
+    "w907585408",
+    "w1540835565",
+    "w463550670",
+    "w463305816"
+  ]
+}

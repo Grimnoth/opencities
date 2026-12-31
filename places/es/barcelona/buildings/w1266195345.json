@@ -1,0 +1,19 @@
+{
+  "id": "w1266195345",
+  "name": "Edifici a prop del carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 4 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n1092685793. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3739341,2.169196],[41.3739835,2.1692319],[41.3739969,2.169184],[41.373979,2.1691002],[41.3739251,2.1690463],[41.3738667,2.1691481],[41.3739296,2.169196]],"top":4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3738968,2.169171],[41.3739328,2.1691042],[41.3739513,2.1691236],[41.3739312,2.1691571],[41.3739368,2.1691627],[41.3739305,2.169196],[41.373936,2.1691974],[41.3739818,2.1692307],[41.3739964,2.1691816],[41.373979,2.1691002],[41.3739251,2.1690463],[41.3738667,2.1691481]],"base":4,"top":14,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3739954,2.169172],[41.3739844,2.1691205],[41.3739827,2.1691212],[41.3739937,2.1691726]],"top":3.23,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.3739958,2.1691697],[41.3739931,2.1691568],[41.373992,2.1691573],[41.3739947,2.1691701]],"top":2.85,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3739925,2.169155],[41.3739855,2.1691222],[41.3739845,2.1691226],[41.3739915,2.1691553]],"base":0.31,"top":2.85,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

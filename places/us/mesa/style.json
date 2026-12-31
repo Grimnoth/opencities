@@ -1,0 +1,8 @@
+{
+  "walls": ["#cdb79a", "#bb9e80", "#ddceb8", "#ab8d73", "#c5ae92", "#e2d8c8"],
+  "roofs": ["#d8d3ca", "#bfb7aa", "#a57f62"],
+  "ground": "#b2a28a",
+  "road": "#6e6b69",
+  "green": "#748151",
+  "tiles": ["#a56a4e", "#b17b5d", "#926350", "#ad8a6d", "#bda184"]
+}

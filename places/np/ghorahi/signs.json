@@ -1,0 +1,19 @@
+{"source":"OpenStreetMap contributors","license":"ODbL","read":"2026-12-30","style":"generic",
+"names":[
+["Janajyoti Road"],
+["घोराही - तुलसीपुर सडक","Ghorahi - Tulsipur Road"],
+["Bhrikutinagar Marg"],
+["Pragati Path"],
+["Ghorahi Lamahi Road"],
+["घोराही - लमही सडक","Ghorahi - Lamahi Road"]
+],
+"nodes":[
+3085233396,
+3091479364,
+9519519156
+],
+"corners":[
+[28.039174,82.478030,0,3.3,1,81.1],
+[28.037501,82.478079,2,29.8,3,135.3],
+[28.028347,82.492597,4,177.5,5,176.8]
+]}

@@ -1,0 +1,13 @@
+{
+  "id": "w4420397",
+  "name": "Great Pyramid of Giza",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 138.5,
+      "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "138.5 m is its height today. It was 146.6 m when new, before its top and its casing were taken away."
+}

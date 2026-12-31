@@ -12,6 +12,10 @@ const SURVEYS = {
   country: { from: `${HEIGHTS}/new-zealand/new-zealand-contour/dem_8m/2193`, cell: 8 },
   photo: { from: `${IMAGES}/southland/southland_2005-2011_0.75m/rgb/2193`, scale: 10000, cell: 0.75 },
   satellite: { from: `${IMAGES}/new-zealand/new-zealand_2024-2025_10m/rgb/2193`, cell: 10 },
+  // Hamilton, for `hamilton.mjs`. With `whole`, a piece that arrives cut off is asked for again.
+  "hamilton-ground": { from: `${HEIGHTS}/waikato/hamilton_2025/dem_1m/2193`, scale: 10000, cell: 1, whole: true },
+  "hamilton-surface": { from: `${HEIGHTS}/waikato/hamilton_2025/dsm_1m/2193`, scale: 10000, cell: 1, whole: true },
+  "hamilton-photo": { from: `${IMAGES}/waikato/hamilton_2025_0.05m/rgb/2193`, scale: 1000, cell: 0.05, whole: true },
 };
 /** Where Southland's surveys were checked: around Milford Sound, [south, west, north, east]. */
 export const MILFORD = [-44.8, 167.7, -44.5, 168.1];
@@ -56,7 +60,7 @@ export async function levelsOf(b, more) {
 
 let lerc = null;
 /** Opens one tile. Heights become one number for each pixel, and photos four. What was never surveyed is NaN, or see-through. */
-async function unpackTile(b, packing) {
+export async function unpackTile(b, packing) {
   if (packing === 50001) return sharp(b).ensureAlpha().raw().toBuffer();
   if (packing !== 34887) throw new Error(`A survey file is packed in a way that can't be read here (${packing}).`);
   const L = Lerc.default ?? Lerc;
@@ -65,21 +69,21 @@ async function unpackTile(b, packing) {
   return Float32Array.from(up, (v, i) => ((mask && !mask[i]) || v < -100 || v > 4000 ? NaN : v));
 }
 
-/** Everything of a survey inside a box of [south, west, north, east], at pixels of about `cell` meters. Answers with a pixel's values at a spot on the grid, or null where there is none. */
+/** Everything of a survey inside a box of [south, west, north, east], at pixels of about `cell` meters. `name` is one of `SURVEYS`, or another survey written the same way. Answers with a pixel's values at a spot on the grid, or null where there is none. */
 export async function openSurvey(name, [s, w, n, e], cell) {
-  const { from, scale, cell: finest } = SURVEYS[name], corners = [[s, w], [s, e], [n, w], [n, e], [s, (w + e) / 2], [n, (w + e) / 2]].map(([a, b]) => nztm(a, b)), PAD = cell * 2 + 1;
+  const { from, scale, cell: finest, photo, whole } = SURVEYS[name] ?? name, corners = [[s, w], [s, e], [n, w], [n, e], [s, (w + e) / 2], [n, (w + e) / 2]].map(([a, b]) => nztm(a, b)), PAD = cell * 2 + 1;
   const [x0, x1] = [Math.min(...corners.map((c) => c[0])) - PAD, Math.max(...corners.map((c) => c[0])) + PAD], [y0, y1] = [Math.min(...corners.map((c) => c[1])) - PAD, Math.max(...corners.map((c) => c[1])) + PAD];
-  const parts = scale ? 50000 / scale : 1, wide = 24000 / parts, tall = 36000 / parts, bands = finest && /photo|satellite/.test(name) ? 4 : 1, files = new Map(), jobs = [];
+  const parts = scale ? 50000 / scale : 1, wide = 24000 / parts, tall = 36000 / parts, bands = photo || (finest && /photo|satellite/.test(name)) ? 4 : 1, files = new Map(), jobs = [];
   for (let x = Math.floor((x0 - 988000) / wide); 988000 + x * wide < x1; x++) for (let y = Math.floor((6234000 - y1) / tall); 6234000 - y * tall > y0; y++) {
     const sheet = sheetAt(988000 + (x + 0.5) * wide, 6234000 - (y + 0.5) * tall, scale), url = `${from}/${sheet}.tiff`;
     jobs.push(async () => {
-      const piece = (at, long) => getBytes(url, { range: [at, long], timeout: 60_000 }), head = await piece(0, 65536).catch((err) => { if (/answered 404/.test(err.message)) return null; throw err; });
+      const piece = (at, long) => getBytes(url, { range: [at, long], timeout: 60_000, whole: whole && at ? (b) => b.length === long : undefined }), head = await piece(0, 65536).catch((err) => { if (/answered 404/.test(err.message)) return null; throw err; });
       if (!head) return;
       const levels = await levelsOf(head, piece), l = levels.filter((v) => v.cell <= cell * 1.01).at(-1) ?? levels[0], row = Math.ceil(l.width / l.tile), size = l.cell * l.tile, tiles = new Map();
       files.set(`${x},${y}`, { ...l, row, tiles });
       for (let i = 0; i < l.starts.length; i++) {
         const a = l.west + (i % row) * size, b = l.north - Math.floor(i / row) * size;
-        if (l.sizes[i] && a < x1 && a + size > x0 && b > y0 && b - size < y1) jobs.push(async () => { tiles.set(i, await unpackTile(await piece(l.starts[i], l.sizes[i]), l.packing)); });
+        if (l.sizes[i] && a < x1 && a + size > x0 && b > y0 && b - size < y1) jobs.push(async () => { tiles.set(i, await unpackTile(await getBytes(url, { range: [l.starts[i], l.sizes[i]], timeout: 60_000, whole: (b) => b.length === l.sizes[i] }), l.packing)); });
       }
     });
   }

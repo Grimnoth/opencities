@@ -1,0 +1,19 @@
+{
+  "id": "r17519371",
+  "name": "Edifici a prop del carrer del Roser",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 3 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n13278170358. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3733008,2.1662326],[41.3732064,2.1661728],[41.3731076,2.1664362],[41.3732019,2.166496],[41.3732693,2.1663164]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3731466,2.1664609],[41.3731614,2.1664196],[41.3731799,2.1664316],[41.3731654,2.1664728],[41.3732019,2.166496],[41.3732691,2.1663171],[41.3731755,2.1662552],[41.37313,2.1663766],[41.3731097,2.1664375]],"base":4,"top":11,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.373156,2.1664684],[41.373196,2.1664938],[41.3731967,2.1664917],[41.3731568,2.1664663]],"top":3,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3731842,2.1664876],[41.3731942,2.1664939],[41.3731947,2.1664925],[41.3731847,2.1664862]],"top":2.69,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3731571,2.1664701],[41.373183,2.1664865],[41.3731834,2.1664853],[41.3731576,2.1664689]],"base":0.46,"top":2.69,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

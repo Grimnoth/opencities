@@ -1,0 +1,17 @@
+{
+  "id": "w249403615",
+  "name": "Edifici a la ronda de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n4370146581. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3800111,2.1630896],[41.3800471,2.1629879],[41.3799393,2.1628442],[41.3799348,2.1628502],[41.3799078,2.1630777]],"top":20,"wall":"#d5cfc2","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3799276,2.1630813],[41.3799706,2.1630863],[41.3799707,2.163084],[41.3799277,2.163079]],"top":3.56,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3799582,2.163086],[41.379969,2.1630873],[41.3799691,2.1630857],[41.3799583,2.1630845]],"top":3.25,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3799291,2.1630824],[41.3799567,2.1630856],[41.3799568,2.1630843],[41.3799292,2.163081]],"base":0.46,"top":3.25,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

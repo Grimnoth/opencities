@@ -4,18 +4,24 @@ import { type Listed, plain, search } from "@/lib/brand";
 import type { Claim } from "@/lib/claims";
 import { useText } from "./text";
 
-let asked: Promise<Claim[]> | null = null;
-const ask = () => (asked ??= fetch("/api/claims").then((r) => (r.ok ? r.json() : [])).catch(() => []));
-/** The places being built now that aren't on the map yet. Asked for once, when `wanted`. */
-export function useClaims(places: Listed[], wanted = true): Claim[] {
-  const [claims, setClaims] = useState<Claim[]>([]);
+let asked: Promise<Claim[] | null> | null = null;
+/** Null when nobody can say, and then the next one who wants them asks again. */
+const ask = () => (asked ??= fetch("/api/claims").then((r): Promise<Claim[] | null> | null => (r.ok ? r.json() : null)).catch(() => null).then((a) => { if (!a) asked = null; return a; }));
+/** Every place being built now. Undefined until the answer is there, and null when there is none. */
+export function useAllClaims(wanted = true): Claim[] | null | undefined {
+  const [claims, setClaims] = useState<Claim[] | null>();
   useEffect(() => {
     if (!wanted) return;
     let here = true;
     ask().then((a) => { if (here) setClaims(a); });
     return () => { here = false; };
   }, [wanted]);
-  return useMemo(() => claims.filter((c) => !search(places, c.name).length), [claims, places]);
+  return claims;
+}
+/** The places being built now that aren't on the map yet. Asked for once, when `wanted`. */
+export function useClaims(places: Listed[], wanted = true): Claim[] {
+  const claims = useAllClaims(wanted);
+  return useMemo(() => (claims ?? []).filter((c) => !search(places, c.name).length), [claims, places]);
 }
 /** The claims that match what was typed. */
 export const claimed = (claims: Claim[], typed: string) => { const q = plain(typed); return q.length < 3 ? [] : claims.filter((c) => ` ${plain(`${c.name} ${c.full}`)}`.includes(` ${q}`)); };

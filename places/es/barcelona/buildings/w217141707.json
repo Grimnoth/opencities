@@ -1,0 +1,15 @@
+{
+  "id": "w217141707",
+  "name": "Edifici a prop del carrer de la Bòbila",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3734175,2.1584081],[41.3733996,2.1584799],[41.3735433,2.1585517],[41.3736286,2.1584919],[41.3736286,2.158444],[41.3734849,2.15845],[41.3734759,2.158438],[41.3734669,2.15845],[41.373449,2.15845]],"top":21,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3734356,2.1584979],[41.3735104,2.1585353],[41.3735201,2.1584984],[41.373528,2.158499],[41.3735279,2.1584813],[41.3735057,2.1584806],[41.3734874,2.1584692],[41.3734862,2.1584499],[41.3734844,2.1584493],[41.3734753,2.1584388],[41.3734657,2.15845],[41.3734486,2.1584495]],"base":21,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

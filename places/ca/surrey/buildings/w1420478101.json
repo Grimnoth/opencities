@@ -1,0 +1,107 @@
+{
+ "id": "w1420478101",
+ "name": "Plaza One at King George Hub",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 130.9,
+   "source": "https://en.wikipedia.org/wiki/King_George_Hub",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://lidar.gov.bc.ca/",
+  "https://www.openstreetmap.org/way/1420478101"
+ ],
+ "notes": "The province's laser scan was flown while the tower was being built, at about 108 m. Its outline is from the scan and its height is the published one. Windows and colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     49.1818045,
+     -122.8428251
+    ],
+    [
+     49.1815844,
+     -122.8430175
+    ],
+    [
+     49.1815799,
+     -122.8430038
+    ],
+    [
+     49.1815485,
+     -122.8430313
+    ],
+    [
+     49.181535,
+     -122.8430106
+    ],
+    [
+     49.1815171,
+     -122.8430244
+    ],
+    [
+     49.1814048,
+     -122.8429076
+    ],
+    [
+     49.1813284,
+     -122.8427083
+    ],
+    [
+     49.1813374,
+     -122.8426395
+    ],
+    [
+     49.1814272,
+     -122.8425571
+    ],
+    [
+     49.1814003,
+     -122.8424883
+    ],
+    [
+     49.1815575,
+     -122.8423509
+    ],
+    [
+     49.1815844,
+     -122.842289
+    ],
+    [
+     49.1816249,
+     -122.8423372
+    ]
+   ],
+   "top": 8.0,
+   "wall": "#b9b6ae",
+   "windows": "auto",
+   "roofColor": "#8f9294"
+  },
+  {
+   "outline": [
+    [
+     49.1815934,
+     -122.8423372
+    ],
+    [
+     49.1817596,
+     -122.8427907
+    ],
+    [
+     49.1815755,
+     -122.8429488
+    ],
+    [
+     49.1814048,
+     -122.8424952
+    ]
+   ],
+   "top": 130.9,
+   "wall": "#c3cbd0",
+   "windows": "glass",
+   "roofColor": "#8f9294"
+  }
+ ]
+}

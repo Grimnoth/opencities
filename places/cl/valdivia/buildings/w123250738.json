@@ -1,0 +1,201 @@
+{
+ "id": "w123250738",
+ "name": "Edificio Servicios Estudiantiles (La Serpentina)",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/123250738",
+  "https://commons.wikimedia.org/wiki/File:UACh-Serpentina.JPG",
+  "https://commons.wikimedia.org/wiki/File:Serpentina_connected_to_Nahmias_Building_in_Austral_University_of_Chile.jpg"
+ ],
+ "notes": "Plain volumes on purpose, because the building is recent: a round roof in one light color, made of six long strips, with plain dark ends and a low annex on the north side. Its colored pattern is left out. The outline is OpenStreetMap's. The round shape follows openly licensed photos, and the heights and the annex are estimated from them. The satellite estimate used before was too high, probably because of the tall trees beside it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8073939,
+     -73.2522275
+    ],
+    [
+     -39.8073993,
+     -73.2516732
+    ],
+    [
+     -39.8073896,
+     -73.2516731
+    ],
+    [
+     -39.8073845,
+     -73.2522275
+    ]
+   ],
+   "top": 5.3,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 3.7,
+   "slopeToward": 180,
+   "roofColor": "#c9c8c2"
+  },
+  {
+   "outline": [
+    [
+     -39.8073845,
+     -73.2522275
+    ],
+    [
+     -39.8073896,
+     -73.2516731
+    ],
+    [
+     -39.807363,
+     -73.2516729
+    ],
+    [
+     -39.8073587,
+     -73.2522275
+    ]
+   ],
+   "top": 8.01,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 2.71,
+   "slopeToward": 180,
+   "roofColor": "#c9c8c2"
+  },
+  {
+   "outline": [
+    [
+     -39.8073587,
+     -73.2522275
+    ],
+    [
+     -39.807363,
+     -73.2516729
+    ],
+    [
+     -39.8073266,
+     -73.2516726
+    ],
+    [
+     -39.8073234,
+     -73.2522275
+    ]
+   ],
+   "top": 9.0,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 0.99,
+   "slopeToward": 180,
+   "roofColor": "#c9c8c2"
+  },
+  {
+   "outline": [
+    [
+     -39.8073234,
+     -73.2522275
+    ],
+    [
+     -39.8073266,
+     -73.2516726
+    ],
+    [
+     -39.8072902,
+     -73.2516723
+    ],
+    [
+     -39.8072882,
+     -73.2522275
+    ]
+   ],
+   "top": 9.0,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 0.99,
+   "slopeToward": 0,
+   "roofColor": "#c9c8c2"
+  },
+  {
+   "outline": [
+    [
+     -39.8072882,
+     -73.2522275
+    ],
+    [
+     -39.8072902,
+     -73.2516723
+    ],
+    [
+     -39.8072636,
+     -73.2516721
+    ],
+    [
+     -39.8072624,
+     -73.2522275
+    ]
+   ],
+   "top": 8.01,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 2.71,
+   "slopeToward": 0,
+   "roofColor": "#c9c8c2"
+  },
+  {
+   "outline": [
+    [
+     -39.8072624,
+     -73.2522275
+    ],
+    [
+     -39.8072636,
+     -73.2516721
+    ],
+    [
+     -39.8072538,
+     -73.251672
+    ],
+    [
+     -39.8072529,
+     -73.2522275
+    ]
+   ],
+   "top": 5.3,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "slope",
+   "roofHeight": 3.7,
+   "slopeToward": 0,
+   "roofColor": "#c9c8c2"
+  },
+  {
+   "outline": [
+    [
+     -39.8072538,
+     -73.2520217
+    ],
+    [
+     -39.8072538,
+     -73.2517188
+    ],
+    [
+     -39.8072269,
+     -73.2517188
+    ],
+    [
+     -39.8072269,
+     -73.2520217
+    ]
+   ],
+   "top": 3.6,
+   "wall": "#34495a",
+   "windows": "none",
+   "roof": "flat",
+   "roofColor": "#8b8d90"
+  }
+ ]
+}

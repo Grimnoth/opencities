@@ -1,0 +1,19 @@
+{
+  "id": "w1278065140",
+  "name": "Carrer de Salvà, 20",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Six levels facing Salvà, with a two-storey rear wing. Plain walls, ordinary windows and a simple doorway. Colors, opening size and heights are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3740868,2.166041],[41.3741811,2.1661009],[41.3741991,2.166053],[41.3741092,2.1659872]],"top":7.42,"wall":"#c5bdb1","windows":"separate","roofColor":"#b8a594"},
+    {"outline":[[41.3740868,2.166041],[41.3740104,2.1662626],[41.3741003,2.1663224],[41.3741811,2.1661009]],"top":21,"wall":"#d4cfc3","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3740106,2.1662636],[41.3740995,2.1663228],[41.3741,2.1663215],[41.3740111,2.1662622]],"top":3.66,"wall":"#aa9b8a","windows":"none","roofColor":"#aa9b8a"},
+    {"outline":[[41.3740407,2.166285],[41.3740532,2.1662933],[41.3740541,2.1662909],[41.3740416,2.1662825]],"top":3.05,"wall":"#40535b","windows":"none","roofColor":"#40535b"},
+    {"outline":[[41.3740151,2.1662674],[41.3740353,2.1662808],[41.374036,2.1662788],[41.3740159,2.1662654]],"base":0.85,"top":2.95,"wall":"#66757c","windows":"none","roofColor":"#66757c"},
+    {"outline":[[41.3740594,2.1662969],[41.3740951,2.1663207],[41.3740958,2.1663187],[41.3740602,2.1662949]],"base":0.12,"top":3.08,"wall":"#62666a","windows":"none","roofColor":"#62666a"}
+  ]
+}

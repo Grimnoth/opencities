@@ -1,0 +1,218 @@
+{
+ "id": "w1436826297",
+ "name": "Hachijōjima Lighthouse",
+ "by": "demetree",
+ "facts": {
+  "height": {
+   "value": 15.3,
+   "source": "https://www.geospatial.jp/ckan/dataset/plateau-13401-hachijo-machi-2024",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.geospatial.jp/ckan/dataset/plateau-13401-hachijo-machi-2024",
+  "https://maps.gsi.go.jp/development/ichiran.html"
+ ],
+ "notes": "A white, round tower rising out of its one-story keepers' house. The height is the top that the government's 3D survey of the town measured, and the house's outline is the map's. The tower's place and width were read from the government's aerial photo. How the height is shared between the tower, the gallery and the lantern is an estimate.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.0791903,
+     139.8549244
+    ],
+    [
+     33.0791975,
+     139.8550044
+    ],
+    [
+     33.0791132,
+     139.8550151
+    ],
+    [
+     33.079106,
+     139.8549351
+    ]
+   ],
+   "top": 4,
+   "roof": "flat",
+   "wall": "#eeefeb",
+   "roofColor": "#c5cdd0",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     33.079182,
+     139.85504
+    ],
+    [
+     33.07918,
+     139.855051
+    ],
+    [
+     33.079173,
+     139.855059
+    ],
+    [
+     33.079164,
+     139.855061
+    ],
+    [
+     33.079155,
+     139.855059
+    ],
+    [
+     33.079148,
+     139.855051
+    ],
+    [
+     33.079146,
+     139.85504
+    ],
+    [
+     33.079148,
+     139.855029
+    ],
+    [
+     33.079155,
+     139.855021
+    ],
+    [
+     33.079164,
+     139.855019
+    ],
+    [
+     33.079173,
+     139.855021
+    ],
+    [
+     33.07918,
+     139.855029
+    ]
+   ],
+   "top": 12.0,
+   "roof": "flat",
+   "wall": "#eeefeb",
+   "roofColor": "#d9dad6",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     33.079187,
+     139.85504
+    ],
+    [
+     33.079184,
+     139.855054
+    ],
+    [
+     33.079176,
+     139.855064
+    ],
+    [
+     33.079164,
+     139.855068
+    ],
+    [
+     33.079152,
+     139.855064
+    ],
+    [
+     33.079144,
+     139.855054
+    ],
+    [
+     33.079141,
+     139.85504
+    ],
+    [
+     33.079144,
+     139.855026
+    ],
+    [
+     33.079152,
+     139.855016
+    ],
+    [
+     33.079164,
+     139.855012
+    ],
+    [
+     33.079176,
+     139.855016
+    ],
+    [
+     33.079184,
+     139.855026
+    ]
+   ],
+   "base": 11.6,
+   "top": 12.4,
+   "roof": "flat",
+   "wall": "#eeefeb",
+   "roofColor": "#d9dad6",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     33.079177,
+     139.85504
+    ],
+    [
+     33.079175,
+     139.855048
+    ],
+    [
+     33.07917,
+     139.855053
+    ],
+    [
+     33.079164,
+     139.855055
+    ],
+    [
+     33.079158,
+     139.855053
+    ],
+    [
+     33.079153,
+     139.855048
+    ],
+    [
+     33.079151,
+     139.85504
+    ],
+    [
+     33.079153,
+     139.855032
+    ],
+    [
+     33.079158,
+     139.855027
+    ],
+    [
+     33.079164,
+     139.855025
+    ],
+    [
+     33.07917,
+     139.855027
+    ],
+    [
+     33.079175,
+     139.855032
+    ]
+   ],
+   "base": 12.4,
+   "top": 14.2,
+   "roof": "dome",
+   "roofHeight": 1.1,
+   "wall": "#9fb0b6",
+   "roofColor": "#eeefeb",
+   "windows": "none"
+  }
+ ]
+}

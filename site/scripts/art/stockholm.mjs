@@ -121,6 +121,6 @@ const MODELS = {
 for (const [key, [draw, about]] of Object.entries(MODELS)) {
   if (wanted && wanted !== key) continue;
   const { b, o } = draw(), out = mkdtempSync(join(tmpdir(), "stockholm-")), file = join(out, "model.glb");
-  try { writeFileSync(file, glb(b.s)); if (!process.env.FAR) await addLandmark(folder, file, { ...about, at: latLon(o), by: "jgerell", source: SELF, license: "ODbL-1.0", credit: "OpenCities, landmarks of Stockholm drawn in code" }, console.log); await saveFar(about.id, readFileSync(file), 1100); } finally { rmSync(out, { recursive: true }); }
+  try { writeFileSync(file, glb(b.s)); if (!process.env.FAR) await addLandmark(folder, file, { ...about, at: latLon(o), by: "jgerell", source: SELF, license: "ODbL-1.0", credit: "Landmark drawings for OpenCities, by jgerell" }, console.log); await saveFar(about.id, readFileSync(file), 1100); } finally { rmSync(out, { recursive: true }); }
 }
 if (!wanted || wanted === "vasa") vasa();

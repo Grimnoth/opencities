@@ -1,0 +1,171 @@
+{
+  "id": "se/malmo",
+  "name": "Malmö",
+  "region": null,
+  "country": "Sweden",
+  "names": {
+    "zh": {
+      "name": "马尔默",
+      "region": null
+    },
+    "es": {
+      "name": "Malmö",
+      "region": null
+    },
+    "fr": {
+      "name": "Malmö",
+      "region": null
+    },
+    "ja": {
+      "name": "マルメ",
+      "region": null
+    },
+    "de": {
+      "name": "Malmö",
+      "region": null
+    },
+    "pt": {
+      "name": "Malmo",
+      "region": null
+    },
+    "it": {
+      "name": "Malmö",
+      "region": null
+    },
+    "ko": {
+      "name": "말뫼",
+      "region": null
+    },
+    "hi": {
+      "name": "Malmö",
+      "region": null
+    },
+    "pl": {
+      "name": "Malmö",
+      "region": null
+    },
+    "ru": {
+      "name": "Мальмё",
+      "region": null
+    },
+    "he": {
+      "name": "מאלמה",
+      "region": null
+    },
+    "fi": {
+      "name": "Malmö",
+      "region": null
+    },
+    "ar": {
+      "name": "مالمو",
+      "region": null
+    },
+    "id": {
+      "name": "Malmö",
+      "region": null
+    },
+    "tr": {
+      "name": "Malmö",
+      "region": null
+    },
+    "vi": {
+      "name": "Malmö",
+      "region": null
+    },
+    "ne": {
+      "name": "Malmö",
+      "region": null
+    },
+    "th": {
+      "name": "มัลเมอ",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    55.6058,
+    12.9965
+  ],
+  "reach": 5000,
+  "population": 316588,
+  "populationSource": "https://www.openstreetmap.org/relation/10663667",
+  "qualifies": "Malmö has about 316,588 people.",
+  "osm": "relation/10663667",
+  "wikidata": "Q2211",
+  "style": "malmo",
+  "maintainers": [
+    "jgerell"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 29569,
+    "drawn": 26000,
+    "recorded": 147,
+    "floors": 4887,
+    "guessed": 20966,
+    "sections": 5790,
+    "bridges": 354,
+    "trees": 79861,
+    "mappedTrees": 4482
+  },
+  "relief": 33,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      55.612986,
+      12.976781
+    ],
+    "facing": 118,
+    "distance": 1150,
+    "rise": 0.24
+  },
+  "walk": {
+    "at": [
+      55.606321,
+      13.000762
+    ],
+    "facing": 62,
+    "rise": 0.05
+  },
+  "landmarks": [
+    {"id":"w30926877","name":"Turning Torso","wikidata":"Q206435","names":{"zh":"HSB旋转中心","es":"Turning Torso","fr":"Turning Torso","ja":"ターニング・トルソ","de":"Turning Torso","pt":"Turning Torso","it":"Turning Torso","ko":"터닝 토르소","pl":"Turning Torso","ru":"Turning Torso","he":"הטורסו המתפתל","fi":"Turning Torso","ar":"الجذع المتحول","id":"Turning Torso","tr":"Turning Torso","vi":"Turning Torso","th":"เทิร์นนิงทอร์โซ"}},
+    {"id":"r282978","name":"Malmöhus Castle","wikidata":"Q1810918","names":{"zh":"马尔默城堡","es":"Castillo de Malmö","fr":"Château de Malmö","ja":"マルメヒュース","de":"Schloss Malmö","pt":"Castelo de Malmö","it":"Castello di Malmö","pl":"Malmöhus","ru":"Замок Мальмё","he":"טירת מאלמה","fi":"Malmöhusin linna","ar":"قلعة مالمو"}},
+    {"id":"w28415187","name":"St. Peter's Church","wikidata":"Q2756744","names":{"es":"Iglesia de San Pedro","fr":"Église Saint-Pierre de Malmö","ja":"聖ペトロ教会","de":"Sankt Petri","pt":"Igreja de São Pedro","it":"Chiesa di San Pietro di Malmö","hi":"सेंट पीटर्स गिरजाघर, माल्मो","pl":"Kościół św. Piotra w Malmö","ru":"Церковь Святого Петра","fi":"Pyhän Pietarin kirkko"}},
+    {"id":"w52037561","name":"Malmö City Hall","wikidata":"Q10576164","names":{"de":"Rathaus","ru":"Ратуша Мальмё","fi":"Malmön raatihuone"}},
+    {"id":"r12689251","name":"Ribersborg Open-Air Bath","wikidata":"Q4993044","names":{"ja":"リバースボルク野外浴場","de":"Ribersborgs Kallbadhus"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Lantmäteriet, Markhöjdmodell, through Mapterhorn",
+      "license": "CC0",
+      "url": "https://www.lantmateriet.se/sv/geodata/vara-produkter/produktlista/markhojdmodell-nedladdning/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "Landmark drawings for OpenCities, by jgerell",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/malmo.mjs",
+      "used": "Shapes of landmarks, ships, boats and piers"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Tree positions and heights"
+    }
+  ]
+}

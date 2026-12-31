@@ -1,0 +1,368 @@
+{
+  "id": "jp/hachijo",
+  "name": "Hachijō",
+  "region": "Tokyo",
+  "country": "Japan",
+  "names": {
+    "zh": {
+      "name": "八丈町",
+      "region": null
+    },
+    "fr": {
+      "name": "Hachijō",
+      "region": null
+    },
+    "ja": {
+      "name": "八丈町",
+      "region": null
+    },
+    "ko": {
+      "name": "하치조마치",
+      "region": null
+    },
+    "ru": {
+      "name": "Хатидзё",
+      "region": null
+    },
+    "id": {
+      "name": "Hachijo",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    33.1,
+    139.764
+  ],
+  "reach": 9000,
+  "population": 7613,
+  "populationSource": "https://www.openstreetmap.org/relation/5305020",
+  "qualifies": "Hachijō has about 7,613 people.",
+  "osm": "relation/5305020",
+  "wikidata": "Q1354815",
+  "style": "hachijo",
+  "maintainers": [
+    "demetree"
+  ],
+  "photos": [
+    1800,
+    4140,
+    9450
+  ],
+  "photoSpots": {
+    "near": [
+      33.115,
+      139.793
+    ],
+    "mid": [
+      33.112,
+      139.788
+    ]
+  },
+  "counts": {
+    "mapped": 7341,
+    "drawn": 7562,
+    "recorded": 6991,
+    "floors": 6,
+    "guessed": 565,
+    "sections": 6174,
+    "bridges": 21,
+    "trees": 60000,
+    "mappedTrees": 0,
+    "canopy": 1026895
+  },
+  "relief": 493,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      33.112,
+      139.789
+    ],
+    "facing": 315,
+    "distance": 5200,
+    "rise": 0.3
+  },
+  "landmarks": [
+    {
+      "id": "n4352573427",
+      "name": "Hachijō-Fuji",
+      "wikidata": "Q31693781",
+      "shape": [
+        {
+          "ends": [
+            [
+              33.135237,
+              139.7648
+            ],
+            [
+              33.142963,
+              139.7648
+            ]
+          ],
+          "width": 287,
+          "low": 640,
+          "high": 845
+        },
+        {
+          "ends": [
+            [
+              33.136221,
+              139.761725
+            ],
+            [
+              33.141979,
+              139.761725
+            ]
+          ],
+          "width": 287,
+          "low": 640,
+          "high": 845
+        },
+        {
+          "ends": [
+            [
+              33.136221,
+              139.767875
+            ],
+            [
+              33.141979,
+              139.767875
+            ]
+          ],
+          "width": 287,
+          "low": 640,
+          "high": 845
+        },
+        {
+          "ends": [
+            [
+              33.131305,
+              139.763227
+            ],
+            [
+              33.146895,
+              139.763227
+            ]
+          ],
+          "width": 293,
+          "low": 420,
+          "high": 640
+        },
+        {
+          "ends": [
+            [
+              33.131305,
+              139.766373
+            ],
+            [
+              33.146895,
+              139.766373
+            ]
+          ],
+          "width": 293,
+          "low": 420,
+          "high": 640
+        },
+        {
+          "ends": [
+            [
+              33.132254,
+              139.76008
+            ],
+            [
+              33.145946,
+              139.76008
+            ]
+          ],
+          "width": 293,
+          "low": 420,
+          "high": 640
+        },
+        {
+          "ends": [
+            [
+              33.132254,
+              139.76952
+            ],
+            [
+              33.145946,
+              139.76952
+            ]
+          ],
+          "width": 293,
+          "low": 420,
+          "high": 640
+        },
+        {
+          "ends": [
+            [
+              33.13473,
+              139.756934
+            ],
+            [
+              33.14347,
+              139.756934
+            ]
+          ],
+          "width": 293,
+          "low": 420,
+          "high": 640
+        },
+        {
+          "ends": [
+            [
+              33.13473,
+              139.772666
+            ],
+            [
+              33.14347,
+              139.772666
+            ]
+          ],
+          "width": 293,
+          "low": 420,
+          "high": 640
+        }
+      ],
+      "names": {
+        "es": "Monte Nishi",
+        "fr": "Mont de l'Ouest",
+        "ja": "西山",
+        "ru": "Нисияма",
+        "he": "נישי יאמה"
+      }
+    },
+    {
+      "id": "w130977614",
+      "name": "Hachijō-kojima",
+      "wikidata": "Q1039445",
+      "shape": [
+        {
+          "ends": [
+            [
+              33.1178,
+              139.6898
+            ],
+            [
+              33.1333,
+              139.6847
+            ]
+          ],
+          "width": 300,
+          "low": 0,
+          "high": 560
+        },
+        {
+          "ends": [
+            [
+              33.118324,
+              139.68629
+            ],
+            [
+              33.131344,
+              139.682006
+            ]
+          ],
+          "width": 300,
+          "low": 0,
+          "high": 420
+        },
+        {
+          "ends": [
+            [
+              33.119756,
+              139.692494
+            ],
+            [
+              33.132776,
+              139.68821
+            ]
+          ],
+          "width": 300,
+          "low": 0,
+          "high": 420
+        }
+      ],
+      "names": {
+        "zh": "八丈小岛",
+        "fr": "Petite île de Hachijō",
+        "ja": "八丈小島",
+        "ko": "하치조코섬",
+        "pl": "Hachijō-kojima",
+        "ru": "Кодзима",
+        "ar": "هاتشيجو-كوجيما"
+      }
+    },
+    {
+      "id": "n4437101868",
+      "name": "Mount Mihara",
+      "wikidata": "Q31703469",
+      "shape": [
+        {
+          "ends": [
+            [
+              33.0905,
+              139.8116
+            ],
+            [
+              33.0937,
+              139.8126
+            ]
+          ],
+          "width": 300,
+          "low": 540,
+          "high": 690
+        }
+      ],
+      "names": {
+        "ja": "東山"
+      }
+    },
+    {
+      "id": "w561263946",
+      "name": "Ubai-Hōmei Shrine",
+      "wikidata": "Q134926154",
+      "names": {
+        "fr": "Sanctuaire d'Ubaihoumei",
+        "ja": "優婆夷宝明神社",
+        "id": "Kuil Ubaihoumei"
+      }
+    },
+    {
+      "id": "w1436826297",
+      "name": "Hachijōjima Lighthouse",
+      "wikidata": "Q17218530",
+      "names": {
+        "ja": "八丈島灯台",
+        "ko": "하치조지마 등대"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Project PLATEAU, Ministry of Land, Infrastructure, Transport and Tourism (Japan), edited by OpenCities",
+      "license": "CC BY 4.0, also usable under the ODbL",
+      "url": "https://www.mlit.go.jp/plateau/",
+      "used": "Ground heights, building heights, and houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where there is farmland, and where wild trees stand"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025, and GSI Japan photos edited by OpenCities",
+      "license": "Copernicus Sentinel data terms (free, full and open), and Public Data License 1.0 (Japan), compatible with CC BY 4.0",
+      "url": "https://maps.gsi.go.jp/development/ichiran.html",
+      "used": "Aerial photos"
+    }
+  ]
+}

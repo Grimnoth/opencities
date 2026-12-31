@@ -1,0 +1,337 @@
+{
+  "id": "w22727580",
+  "name": "Siegestor",
+  "by": "trxphxle",
+  "facts": {},
+  "shapeSources": [
+    "https://de.wikipedia.org/wiki/Siegestor",
+    "https://www.openstreetmap.org/way/22727580",
+    "https://commons.wikimedia.org/wiki/File:Puerta_de_la_Victoria,_M%C3%BAnich,_Alemania,_2012-04-30,_DD_01.JPG"
+  ],
+  "notes": "The stone gate is 21 m high, 24 m wide and 12 m deep, as published, and the survey's surface model agrees. The bronze lions and the figure on top reach about 28 m, estimated from the photo, so no height is given for the whole. The gate was rebuilt after the war by an architect whose rights still run, so it has plain sections: the three arches are square openings, and reliefs, columns and writing are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          48.15234,
+          11.581968
+        ],
+        [
+          48.152332,
+          11.582004
+        ],
+        [
+          48.152419,
+          11.582047
+        ],
+        [
+          48.152427,
+          11.582011
+        ]
+      ],
+      "top": 21,
+      "wall": "#d2c8b4",
+      "windows": "none",
+      "roofColor": "#d2c8b4"
+    },
+    {
+      "outline": [
+        [
+          48.152322,
+          11.58205
+        ],
+        [
+          48.152315,
+          11.582082
+        ],
+        [
+          48.152402,
+          11.582125
+        ],
+        [
+          48.152409,
+          11.582093
+        ]
+      ],
+      "top": 21,
+      "wall": "#d2c8b4",
+      "windows": "none",
+      "roofColor": "#d2c8b4"
+    },
+    {
+      "outline": [
+        [
+          48.152299,
+          11.582155
+        ],
+        [
+          48.152292,
+          11.582187
+        ],
+        [
+          48.152378,
+          11.58223
+        ],
+        [
+          48.152385,
+          11.582198
+        ]
+      ],
+      "top": 21,
+      "wall": "#d2c8b4",
+      "windows": "none",
+      "roofColor": "#d2c8b4"
+    },
+    {
+      "outline": [
+        [
+          48.152282,
+          11.582233
+        ],
+        [
+          48.152274,
+          11.582269
+        ],
+        [
+          48.15236,
+          11.582312
+        ],
+        [
+          48.152368,
+          11.582276
+        ]
+      ],
+      "top": 21,
+      "wall": "#d2c8b4",
+      "windows": "none",
+      "roofColor": "#d2c8b4"
+    },
+    {
+      "outline": [
+        [
+          48.152336,
+          11.582006
+        ],
+        [
+          48.152326,
+          11.582051
+        ],
+        [
+          48.152405,
+          11.582091
+        ],
+        [
+          48.152415,
+          11.582046
+        ]
+      ],
+      "base": 8,
+      "top": 21,
+      "wall": "#dcd3c1",
+      "windows": "none",
+      "roofColor": "#dcd3c1"
+    },
+    {
+      "outline": [
+        [
+          48.152295,
+          11.582189
+        ],
+        [
+          48.152285,
+          11.582234
+        ],
+        [
+          48.152365,
+          11.582274
+        ],
+        [
+          48.152375,
+          11.582229
+        ]
+      ],
+      "base": 8,
+      "top": 21,
+      "wall": "#dcd3c1",
+      "windows": "none",
+      "roofColor": "#dcd3c1"
+    },
+    {
+      "outline": [
+        [
+          48.152318,
+          11.582084
+        ],
+        [
+          48.152302,
+          11.582157
+        ],
+        [
+          48.152382,
+          11.582196
+        ],
+        [
+          48.152398,
+          11.582123
+        ]
+      ],
+      "base": 12.6,
+      "top": 21,
+      "wall": "#dcd3c1",
+      "windows": "none",
+      "roofColor": "#dcd3c1"
+    },
+    {
+      "outline": [
+        [
+          48.152337,
+          11.581961
+        ],
+        [
+          48.152327,
+          11.582007
+        ],
+        [
+          48.152422,
+          11.582055
+        ],
+        [
+          48.152432,
+          11.582008
+        ]
+      ],
+      "base": 14.6,
+      "top": 15.5,
+      "wall": "#dcd3c1",
+      "windows": "none",
+      "roofColor": "#dcd3c1"
+    },
+    {
+      "outline": [
+        [
+          48.152279,
+          11.582225
+        ],
+        [
+          48.152269,
+          11.582272
+        ],
+        [
+          48.152363,
+          11.582319
+        ],
+        [
+          48.152374,
+          11.582273
+        ]
+      ],
+      "base": 14.6,
+      "top": 15.5,
+      "wall": "#dcd3c1",
+      "windows": "none",
+      "roofColor": "#dcd3c1"
+    },
+    {
+      "outline": [
+        [
+          48.152335,
+          11.582077
+        ],
+        [
+          48.152313,
+          11.582177
+        ],
+        [
+          48.152365,
+          11.582203
+        ],
+        [
+          48.152387,
+          11.582103
+        ]
+      ],
+      "base": 21,
+      "top": 22.6,
+      "wall": "#dcd3c1",
+      "windows": "none",
+      "roofColor": "#dcd3c1"
+    },
+    {
+      "outline": [
+        [
+          48.152357,
+          11.582107
+        ],
+        [
+          48.152343,
+          11.582173
+        ],
+        [
+          48.152367,
+          11.582185
+        ],
+        [
+          48.152382,
+          11.582119
+        ]
+      ],
+      "base": 22.6,
+      "top": 24.6,
+      "wall": "#6f9a86",
+      "windows": "none",
+      "roofColor": "#6f9a86"
+    },
+    {
+      "outline": [
+        [
+          48.152334,
+          11.582117
+        ],
+        [
+          48.152328,
+          11.582144
+        ],
+        [
+          48.152347,
+          11.582154
+        ],
+        [
+          48.152353,
+          11.582126
+        ]
+      ],
+      "base": 22.6,
+      "top": 24.4,
+      "wall": "#6f9a86",
+      "windows": "none",
+      "roofColor": "#6f9a86"
+    },
+    {
+      "outline": [
+        [
+          48.152336,
+          11.582125
+        ],
+        [
+          48.152333,
+          11.58214
+        ],
+        [
+          48.152345,
+          11.582146
+        ],
+        [
+          48.152348,
+          11.582131
+        ]
+      ],
+      "base": 24.4,
+      "top": 27.8,
+      "wall": "#6f9a86",
+      "windows": "none",
+      "roofColor": "#6f9a86",
+      "roof": "pointed",
+      "roofHeight": 1.2
+    }
+  ]
+}

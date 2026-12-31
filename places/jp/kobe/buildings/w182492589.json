@@ -1,0 +1,13 @@
+{
+  "id": "w182492589",
+  "name": "Hyogo Prefectural Museum of Art",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 23.1,
+      "source": "https://www.artm.pref.hyogo.jp/eng/access/archtect/arc/index.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The museum gives this as its maximum height. The shape is in models."
+}

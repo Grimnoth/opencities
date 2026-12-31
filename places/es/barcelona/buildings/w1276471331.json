@@ -1,0 +1,13 @@
+{
+  "id": "w1276471331",
+  "name": "Carrer de Salvà, 55",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3725641,2.1654364],[41.3725686,2.1654244],[41.3725462,2.1654065],[41.3725013,2.1653765],[41.3724968,2.1653825],[41.3724474,2.1655382],[41.3725102,2.1655741],[41.3725507,2.1654663]],"top":14,"wall":"#cfae8c","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

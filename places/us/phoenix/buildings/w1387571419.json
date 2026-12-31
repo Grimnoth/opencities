@@ -1,0 +1,97 @@
+{
+ "id": "w1387571419",
+ "name": "Saiya",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://en.wikipedia.org/wiki/List_of_tallest_buildings_in_Phoenix",
+  "https://www.bdcnetwork.com/building-sector-reports/mixed-use/article/55371520/phoenix-mixed-use-project-combines-a-concrete-tower-with-a-wood-frame-structure",
+  "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+  "https://www.openstreetmap.org/way/1387571419"
+ ],
+ "notes": "The height, 78 m, is from Wikipedia's list, which gives no source for it. A 23-story concrete tower beside a wood-frame building of about six floors, as Building Design+Construction writes. The public aerial photo of 2023 shows a lift shaft in the northwest, so the tower is drawn there. Its place, its size and the height of the rest are estimated. The building is newer than the USGS laser scan of 2020. Windows and colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     33.4574722,
+     -112.0753121
+    ],
+    [
+     33.4574719,
+     -112.0757602
+    ],
+    [
+     33.4574717,
+     -112.0762024
+    ],
+    [
+     33.4570711,
+     -112.076202
+    ],
+    [
+     33.4570712,
+     -112.076097
+    ],
+    [
+     33.4570305,
+     -112.076097
+    ],
+    [
+     33.4570305,
+     -112.0761654
+    ],
+    [
+     33.4568241,
+     -112.0761651
+    ],
+    [
+     33.4568244,
+     -112.0758055
+    ],
+    [
+     33.4570084,
+     -112.0758057
+    ],
+    [
+     33.4570083,
+     -112.0759042
+    ],
+    [
+     33.4570687,
+     -112.0759042
+    ],
+    [
+     33.4570688,
+     -112.0757729
+    ],
+    [
+     33.4570691,
+     -112.0753117
+    ]
+   ],
+   "top": 18
+  },
+  {
+   "outline": [
+    [
+     33.457068,
+     -112.0762024
+    ],
+    [
+     33.457068,
+     -112.0757179
+    ],
+    [
+     33.4574722,
+     -112.0757179
+    ],
+    [
+     33.4574722,
+     -112.0762024
+    ]
+   ],
+   "base": 18,
+   "top": 78
+  }
+ ]
+}

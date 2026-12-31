@@ -1,0 +1,175 @@
+{
+  "id": "ar/san-miguel-de-tucuman",
+  "name": "San Miguel de Tucumán",
+  "region": "Tucumán",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "San Miguel de Tucumán",
+      "region": "图库曼省"
+    },
+    "es": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "fr": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "ja": {
+      "name": "San Miguel de Tucumán",
+      "region": "トゥクマン州"
+    },
+    "de": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "pt": {
+      "name": "São Miguel de Tucumã",
+      "region": "Tucumán"
+    },
+    "it": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "ko": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "hi": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "pl": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "ru": {
+      "name": "Сан-Мигель-де-Тукуман",
+      "region": "Тукуман"
+    },
+    "he": {
+      "name": "טוקומאן",
+      "region": "טוקומאן"
+    },
+    "fi": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "ar": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "id": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "tr": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "vi": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "ne": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    },
+    "th": {
+      "name": "San Miguel de Tucumán",
+      "region": "Tucumán"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -26.83046,
+    -65.20387
+  ],
+  "reach": 6000,
+  "population": 527607,
+  "populationSource": "https://www.openstreetmap.org/relation/3486117",
+  "qualifies": "San Miguel de Tucumán has about 527,607 people.",
+  "osm": "relation/3486117",
+  "wikidata": "Q44255",
+  "style": "san-miguel-de-tucuman",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 3534,
+    "drawn": 3534,
+    "recorded": 3431,
+    "floors": 62,
+    "guessed": 41,
+    "sections": 37,
+    "bridges": 136,
+    "trees": 60054,
+    "mappedTrees": 54,
+    "joined": 278120,
+    "blocks": 72622,
+    "canopy": 377624
+  },
+  "relief": 109,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -26.8303,
+      -65.2045
+    ],
+    "facing": 262,
+    "distance": 340,
+    "rise": 0.36
+  },
+  "walk": {
+    "at": [
+      -26.83035,
+      -65.20415
+    ],
+    "facing": 300
+  },
+  "landmarks": [
+    {"id":"r7300925","name":"Casa Histórica de la Independencia","wikidata":"Q5364487","names":{"es":"Casa Histórica de Tucumán","fr":"Maison historique de Tucumán","it":"Casa di Tucumán","he":"הבית ההיסטורי של טוקומאן"}},
+    {"id":"w98347976","name":"Casa de Gobierno","wikidata":"Q7851196","names":{"zh":"圖庫曼政府宮","es":"Casa de Gobierno"}},
+    {"id":"w98348068","name":"San Miguel de Tucumán Cathedral","wikidata":"Q2942789","names":{"es":"Catedral de San Miguel de Tucumán","fr":"Cathédrale de San Miguel de Tucumán","de":"Kathedrale von Tucumán","it":"Cattedrale di Nostra Signora dell'Incarnazione","id":"Katedral San Miguel de Tucumán"}},
+    {"id":"w98715290","name":"Basílica de San Francisco","wikidata":"Q5722000","names":{"es":"Basílica de San Francisco"}},
+    {"id":"w97329684","name":"Teatro San Martín","wikidata":"Q6139897","names":{"es":"Teatro San Martín","de":"Teatro San Martín"}}
+  ],
+  "private": [
+    "w1278125050"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights, with the land under the widest roofs laid on the slope around it"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    }
+  ]
+}

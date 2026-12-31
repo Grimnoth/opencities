@@ -1,0 +1,23 @@
+{
+  "id": "w904861515",
+  "name": "Crous(S)pace’Rabelais",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 8.8,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/904861515",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 50.333 m NGF, median ground 41.516 m. A compact cluster sits near one end of this long roof. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.46234,-0.5471772],[47.4623825,-0.5470217],[47.4619405,-0.5467573],[47.4618979,-0.5469128]],"top":7.6,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#858990"},
+    {"outline":[[47.4622235,-0.5470002],[47.4622285,-0.5470175],[47.4622619,-0.5470374],[47.4622736,-0.5470301],[47.4622795,-0.5470086],[47.4622691,-0.5470023],[47.4622652,-0.5470251],[47.4622444,-0.5470127],[47.4622485,-0.54699],[47.4622311,-0.5469796]],"base":7.6,"top":8.8,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"},
+    {"outline":[[47.4622429,-0.5469473],[47.4622311,-0.5469796],[47.4622485,-0.54699],[47.4622537,-0.5469609],[47.4622729,-0.5469796],[47.4622691,-0.5470023],[47.4622795,-0.5470086],[47.4622888,-0.5469747]],"base":7.6,"top":8.8,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

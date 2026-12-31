@@ -138,11 +138,98 @@
     }
   ],
   "landmarks": [
-    {"id":"w172307472","name":"Marina Bay Sands","also":["w116801004","w172307471"],"wikidata":"Q548679","names":{"zh":"滨海湾金沙酒店","es":"Marina Bay Sands","fr":"Marina Bay Sands","ja":"マリーナベイ・サンズ","de":"Marina Bay Sands","pt":"Marina Bay Sands","it":"Marina Bay Sands","ko":"마리나 베이 샌즈","pl":"Marina Bay Sands","ru":"Marina Bay Sands","he":"מרינה ביי סנדס","fi":"Marina Bay Sands","ar":"مارينا باي ساندز","id":"Marina Bay Sands","tr":"Marina Bay Sands","vi":"Marina Bay Sands","th":"มารีนาเบย์แซนส์"}},
-    {"id":"r14314416","name":"ArtScience Museum","names":{"zh":"艺术科学博物馆","es":"ArtScience Museum","fr":"ArtScience Museum","ja":"アートサイエンス・ミュージアム","de":"ArtScience Museum","pt":"ArtScience Museum","ru":"Музей Искусства и Науки","id":"ArtScience Museum","vi":"Bảo tàng ArtScience"}},
-    {"id":"w230082125","name":"Singapore Flyer","also":["w51761904"],"names":{"zh":"新加坡摩天观景轮","es":"Singapore Flyer","fr":"Singapore Flyer","ja":"シンガポール・フライヤー","de":"Singapore Flyer","pt":"Singapore Flyer","it":"Singapore Flyer","ko":"싱가포르 플라이어","pl":"Singapore Flyer","ru":"Сингапурское колесо обозрения","he":"סינגפור פלייר","fi":"Singapore Flyer","id":"Singapore Flyer","tr":"Singapore Flyer","vi":"Singapore Flyer","th":"สิงคโปร์ฟลายเออร์"}},
-    {"id":"w171142597","name":"Cloud Forest","names":{"zh":"云雾林","ja":"クラウド・フォレスト","ko":"클라우드 포레스트"}},
-    {"id":"w47298635","name":"Buddha Tooth Relic Temple","names":{"zh":"新加坡佛牙寺龙华院","ja":"シンガポール仏牙寺龍華院","de":"Buddha Tooth Relic Tempel und Museum","fi":"Buddha Tooth Relic Temple and Museum","ar":"متحف ومعبد أسنان بوذا المقدس","th":"วัดพระเขี้ยวแก้วและพิพิธภัณฑ์"}}
+    {
+      "id": "w172307472",
+      "name": "Marina Bay Sands",
+      "also": [
+        "w116801004",
+        "w172307471"
+      ],
+      "wikidata": "Q548679",
+      "names": {
+        "zh": "滨海湾金沙酒店",
+        "es": "Marina Bay Sands",
+        "fr": "Marina Bay Sands",
+        "ja": "マリーナベイ・サンズ",
+        "de": "Marina Bay Sands",
+        "pt": "Marina Bay Sands",
+        "it": "Marina Bay Sands",
+        "ko": "마리나 베이 샌즈",
+        "pl": "Marina Bay Sands",
+        "ru": "Marina Bay Sands",
+        "he": "מרינה ביי סנדס",
+        "fi": "Marina Bay Sands",
+        "ar": "مارينا باي ساندز",
+        "id": "Marina Bay Sands",
+        "tr": "Marina Bay Sands",
+        "vi": "Marina Bay Sands",
+        "th": "มารีนาเบย์แซนส์"
+      }
+    },
+    {
+      "id": "r14314416",
+      "name": "ArtScience Museum",
+      "names": {
+        "zh": "艺术科学博物馆",
+        "es": "ArtScience Museum",
+        "fr": "ArtScience Museum",
+        "ja": "アートサイエンス・ミュージアム",
+        "de": "ArtScience Museum",
+        "pt": "ArtScience Museum",
+        "ru": "Музей Искусства и Науки",
+        "id": "ArtScience Museum",
+        "vi": "Bảo tàng ArtScience"
+      }
+    },
+    {
+      "id": "w230082125",
+      "name": "Singapore Flyer",
+      "also": [
+        "w51761904"
+      ],
+      "names": {
+        "zh": "新加坡摩天观景轮",
+        "es": "Singapore Flyer",
+        "fr": "Singapore Flyer",
+        "ja": "シンガポール・フライヤー",
+        "de": "Singapore Flyer",
+        "pt": "Singapore Flyer",
+        "it": "Singapore Flyer",
+        "ko": "싱가포르 플라이어",
+        "pl": "Singapore Flyer",
+        "ru": "Сингапурское колесо обозрения",
+        "he": "סינגפור פלייר",
+        "fi": "Singapore Flyer",
+        "id": "Singapore Flyer",
+        "tr": "Singapore Flyer",
+        "vi": "Singapore Flyer",
+        "th": "สิงคโปร์ฟลายเออร์"
+      }
+    },
+    {
+      "id": "w171142597",
+      "name": "Cloud Forest",
+      "names": {
+        "zh": "云雾林",
+        "ja": "クラウド・フォレスト",
+        "ko": "클라우드 포레스트"
+      }
+    },
+    {
+      "id": "w47298635",
+      "name": "Buddha Tooth Relic Temple",
+      "names": {
+        "zh": "新加坡佛牙寺龙华院",
+        "ja": "シンガポール仏牙寺龍華院",
+        "de": "Buddha Tooth Relic Tempel und Museum",
+        "fi": "Buddha Tooth Relic Temple and Museum",
+        "ar": "متحف ومعبد أسنان بوذا المقدس",
+        "th": "วัดพระเขี้ยวแก้วและพิพิธภัณฑ์"
+      }
+    }
+  ],
+  "famousTrees": [
+    {"species": "Samanea saman", "streets": ["Connaught Drive"], "rows": true, "apart": 18, "tall": 20, "source": "https://www.roots.gov.sg/stories-landing/stories/iconic-trees-in-singapores-civic-district", "checked": "2026-12-30"}
   ],
   "sources": [
     {
@@ -161,7 +248,211 @@
       "name": "Singaride by Rajiv Cheriyan",
       "license": "MIT",
       "url": "https://github.com/rajivjc/singaride",
-      "used": "Shape of Lau Pa Sat"
+      "used": "Shapes of landmarks such as Lau Pa Sat, Saint Andrew's Cathedral and the Armenian Church"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "Open licenses, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/sg/singapore/SOURCES.md",
+      "used": "Photos that twelve landmarks, such as Lau Pa Sat and Raffles Hotel, are drawn after"
+    },
+    {
+      "name": "Bob T",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Anderson_Bridge_over_the_Singapore_River.jpg",
+      "used": "Photo on Wikimedia Commons that Anderson Bridge is drawn after"
+    },
+    {
+      "name": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Anderson_Bridge_viewed_from_The_Stamford_1.jpg",
+      "used": "Photo on Wikimedia Commons that Anderson Bridge is drawn after"
+    },
+    {
+      "name": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Anderson_Bridge_1.jpg",
+      "used": "Photo on Wikimedia Commons that Anderson Bridge is drawn after"
+    },
+    {
+      "name": "Scott Anderson",
+      "license": "CC BY-SA 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anderson_Bridge,_Singapore_-_20060717.jpg",
+      "used": "Photo on Wikimedia Commons that Anderson Bridge is drawn after"
+    },
+    {
+      "name": "D.W. Fisher-Freberg",
+      "license": "CC BY-SA 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anderson_Bridge,_Singapore_-_20110522.jpg",
+      "used": "Photo on Wikimedia Commons that Anderson Bridge is drawn after"
+    },
+    {
+      "name": "yeowatzup",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anderson_Bridge,_Singapore_%281558910465%29.jpg",
+      "used": "Photo on Wikimedia Commons that details of Anderson Bridge are drawn after"
+    },
+    {
+      "name": "yeowatzup",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anderson_Bridge,_Singapore_%281558910661%29.jpg",
+      "used": "Photo on Wikimedia Commons that details of Anderson Bridge are drawn after"
+    },
+    {
+      "name": "Erwin Soo",
+      "license": "CC BY 2.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Anderson_Bridge_built_in_1910_%288582522343%29.jpg",
+      "used": "Photo on Wikimedia Commons that details of Anderson Bridge are drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Singapore.JPG",
+      "used": "Photo on Wikimedia Commons that Old City Hall is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Singapore_2.JPG",
+      "used": "Photo on Wikimedia Commons that Old City Hall is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Singapore_3.JPG",
+      "used": "Photo on Wikimedia Commons that Old City Hall is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Singapore_6.JPG",
+      "used": "Photo on Wikimedia Commons that Old City Hall is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:City_Hall,_Singapore_7.JPG",
+      "used": "Photo on Wikimedia Commons that Old City Hall is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fullerton_Singapore.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fullerton_Singapore_2.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fullerton_Singapore_10.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fullerton_Singapore_11.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fullerton_Singapore_13.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Cavenagh_Bridge_3.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Anderson_Bridge_8.JPG",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "The Erica Chang",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:The_Fullerton_Hotel_Singapore_-_panoramio.jpg",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Андрей Бобровский",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_-_panoramio_%2899%29.jpg",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Андрей Бобровский",
+      "license": "CC BY 3.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_-_panoramio_%28109%29.jpg",
+      "used": "Photo on Wikimedia Commons that The Fullerton Hotel is drawn after"
+    },
+    {
+      "name": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Tempel_Thian_Hock_Keng_Hof_1.jpg",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2016_Singapur,_Chinatown,_Ulica_Telok_Ayer,_Thian_Hock_Keng_%2802%29.jpg",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Dietmar Rabich / Wikimedia Commons",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_%28SG%29,_China_Town,_Thian_Hock_Keng_--_2019_--_4532.jpg",
+      "used": "“Singapore (SG), China Town, Thian Hock Keng -- 2019 -- 4532”, a photo that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Tempel_Thian_Hock_Keng_1.jpg",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Zairon",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Tempel_Thian_Hock_Keng_3.jpg",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Terence Ong",
+      "license": "GFDL, CC BY-SA 3.0 or CC BY 2.5",
+      "url": "https://commons.wikimedia.org/wiki/File:Thian_Hock_Keng_Temple_19.JPG",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Sengkang",
+      "license": "Copyrighted free use",
+      "url": "https://commons.wikimedia.org/wiki/File:Thian_Hock_Keng_Temple_2,_Jan_06.JPG",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Marcin Konsek",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:2016_Singapur,_Chinatown,_Ulica_Telok_Ayer,_Thian_Hock_Keng_%2801%29.jpg",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
+    },
+    {
+      "name": "Bjoertvedt",
+      "license": "CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Singapore_Downtown_-_Telok_Ayer_Street_158_-_Thian_Hock_Keng_Temple_IMG_9968.jpg",
+      "used": "Photo on Wikimedia Commons that Thian Hock Keng is drawn after"
     }
   ]
 }

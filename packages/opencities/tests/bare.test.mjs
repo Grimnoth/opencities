@@ -62,6 +62,9 @@ test("an unfinished tower leaves with the sections inside it", () => {
 test("a metal tower with floors has windows, and a metal spire has none", () => {
   const ring = [[0, 0], [60, 0], [60, 60], [0, 60]];
   assert.equal(rowOf({ "building:material": "metal", "building:levels": "50" }, ring, 200)[5], 0);
+  assert.equal(rowOf({ "building:material": "metal", "building:levels": "6" }, ring, 20)[5], 0);
+  assert.equal(rowOf({ "building:material": "metal", "building:levels": "2" }, ring, 7)[5], 3);
+  assert.equal(rowOf({ "building:material": "metal", "building:levels": "6", building: "silo" }, ring, 20)[5], 3);
   assert.equal(rowOf({ "building:material": "metal" }, ring, 200, 150)[5], 3);
 });
 

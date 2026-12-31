@@ -1,0 +1,10 @@
+{
+  "about": "White, cream and pastel plaster on low shophouses, brick-red walls around the old Dutch square, and roofs of orange clay tile, with pale concrete blocks and deep green trees farther out.",
+  "walls": ["#e6e1d6", "#d8ccb6", "#ece8de", "#cbd3d0", "#d9b9a0", "#c9c2b4", "#dfcfa6", "#b9c4c4", "#a9574b", "#d6d2c8"],
+  "roofs": ["#b0aca3", "#96938d", "#c6c1b6"],
+  "ground": "#a8a294",
+  "road": "#626365",
+  "green": "#4f7a40",
+  "tiles": ["#a9603f", "#b46c4a", "#94553f", "#9c6a50", "#82706a", "#b87a55"],
+  "glass": 0.35
+}

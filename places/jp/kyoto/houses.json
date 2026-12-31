@@ -1,0 +1,7 @@
+{
+  "about": "Machiya in the center of Kyoto and in Gion. Which house is one isn't recorded here, so the style goes by size and height, and the lattices, slit windows and small roofs are typical. Only a part of the houses there are machiya, so only a part gets the style.",
+  "rules": [
+    {"style": "machiya", "height": [5, 9.5], "size": [30, 330], "share": 0.8, "area": [[34.994, 135.7715], [34.994, 135.7835], [35.0085, 135.7835], [35.0085, 135.7715]], "source": "https://mai-ko.com/travel/culture-in-japan/machiya-townhouse-tour-in-kyoto/", "checked": "2026-12-30"},
+    {"style": "machiya", "height": [5, 9.5], "size": [30, 330], "share": 0.6, "area": [[34.99, 135.742], [34.99, 135.7715], [35.03, 135.7715], [35.03, 135.742]], "source": "https://mai-ko.com/travel/culture-in-japan/machiya-townhouse-tour-in-kyoto/", "checked": "2026-12-30"}
+  ]
+}

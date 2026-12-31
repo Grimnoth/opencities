@@ -1,0 +1,9 @@
+{
+  "id": "n205704",
+  "name": "Spaghetti Junction",
+  "by": "jasoncartwright",
+  "facts": {
+    "height": { "value": 24.4, "source": "https://en.wikipedia.org/wiki/Gravelly_Hill_Interchange", "checked": "2026-12-27" }
+  },
+  "notes": "The height is that of its tallest columns. The roads stand where the Environment Agency's 1 m laser scan of 2022 shows them."
+}

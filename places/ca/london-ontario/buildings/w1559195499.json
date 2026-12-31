@@ -1,0 +1,91 @@
+{
+ "id": "w1559195499",
+ "name": "SOHOSQ",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1559195499",
+  "https://renx.ca/medallion-nearing-completion-of-588-unit-london-apartment"
+ ],
+ "notes": "No open source gives its exact height, so no height is listed as a fact. The tower is estimated from its 19 floors and the lower part from its 8, by the height of the tower beside it. Where the tower stands on the block, the windows and the colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.975918,
+     -81.235961
+    ],
+    [
+     42.976137,
+     -81.235125
+    ],
+    [
+     42.975833,
+     -81.234977
+    ],
+    [
+     42.975736,
+     -81.23535
+    ],
+    [
+     42.97583,
+     -81.235397
+    ],
+    [
+     42.975709,
+     -81.235859
+    ]
+   ],
+   "top": 27,
+   "wall": "#b4a998",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.975813,
+     -81.235453
+    ],
+    [
+     42.975922,
+     -81.235037
+    ],
+    [
+     42.976125,
+     -81.235136
+    ],
+    [
+     42.976016,
+     -81.235553
+    ]
+   ],
+   "base": 27,
+   "top": 67,
+   "wall": "#c9c6bf",
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.975885,
+     -81.235397
+    ],
+    [
+     42.975951,
+     -81.235143
+    ],
+    [
+     42.976053,
+     -81.235193
+    ],
+    [
+     42.975986,
+     -81.235447
+    ]
+   ],
+   "base": 67,
+   "top": 70,
+   "wall": "#8b8d90",
+   "windows": "none"
+  }
+ ]
+}

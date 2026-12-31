@@ -1,0 +1,39 @@
+{
+ "id": "w1417622500",
+ "name": "Grote Markt 20A",
+ "by": "trxphxle",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1417622500"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     52.38141,
+     4.636036
+    ],
+    [
+     52.381411,
+     4.636097
+    ],
+    [
+     52.381351,
+     4.636107
+    ],
+    [
+     52.381352,
+     4.636042
+    ],
+    [
+     52.381401,
+     4.636037
+    ]
+   ],
+   "top": 3.2,
+   "wall": "#d9d6cc",
+   "roofColor": "#8b8f90",
+   "windows": "none"
+  }
+ ],
+ "notes": "A small stand on the square that the register has since 2025 as a movable building. It is newer than the laser scan, so its height of 3.2 m and its color are estimated."
+}

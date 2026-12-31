@@ -1,0 +1,11 @@
+{
+  "about": "Warm cream and sand-buff stucco, pale ochre fired brick and light concrete under flat roofs, on dry Alborz foothills with lush plane-tree parks and irrigated gardens.",
+  "walls": ["#ddd2be", "#cbbca4", "#e3dbd0", "#c2a885", "#b5a690", "#d4c7b0"],
+  "roofs": ["#b8b0a1", "#9e988c", "#cbc4b6"],
+  "ground": "#b2a794",
+  "road": "#636264",
+  "green": "#5a7644",
+  "wild": "#948d75",
+  "glass": 0.25,
+  "clear": 35000
+}

@@ -1,0 +1,182 @@
+{
+  "id": "ca/surrey",
+  "name": "Surrey",
+  "region": "British Columbia",
+  "country": "Canada",
+  "names": {
+    "zh": {
+      "name": "Surrey",
+      "region": "不列颠哥伦比亚省"
+    },
+    "es": {
+      "name": "Surrey",
+      "region": "Columbia Británica"
+    },
+    "fr": {
+      "name": "Surrey",
+      "region": "Colombie-Britannique"
+    },
+    "ja": {
+      "name": "Surrey",
+      "region": "ブリティッシュコロンビア州"
+    },
+    "de": {
+      "name": "Surrey",
+      "region": "Britisch-Kolumbien"
+    },
+    "pt": {
+      "name": "Surrey",
+      "region": "Colúmbia Britânica"
+    },
+    "it": {
+      "name": "Surrey",
+      "region": "Columbia Britannica"
+    },
+    "ko": {
+      "name": "Surrey",
+      "region": "브리티시컬럼비아주"
+    },
+    "hi": {
+      "name": "Surrey",
+      "region": "ब्रिटिश कोलम्बिया"
+    },
+    "pl": {
+      "name": "Surrey",
+      "region": "Kolumbia Brytyjska"
+    },
+    "ru": {
+      "name": "Surrey",
+      "region": "Британская Колумбия"
+    },
+    "he": {
+      "name": "Surrey",
+      "region": "קולומביה הבריטית"
+    },
+    "fi": {
+      "name": "Surrey",
+      "region": "Brittiläinen Kolumbia"
+    },
+    "ar": {
+      "name": "Surrey",
+      "region": "كولومبيا البريطانية"
+    },
+    "id": {
+      "name": "Surrey",
+      "region": "British Columbia"
+    },
+    "tr": {
+      "name": "Surrey",
+      "region": "Britanya Kolumbiyası"
+    },
+    "vi": {
+      "name": "Surrey",
+      "region": "British Columbia"
+    },
+    "ne": {
+      "name": "Surrey",
+      "region": "British Columbia"
+    },
+    "th": {
+      "name": "Surrey",
+      "region": "รัฐบริติชโคลัมเบีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    49.189,
+    -122.848
+  ],
+  "reach": 4500,
+  "population": 517887,
+  "populationSource": "https://www.openstreetmap.org/relation/1384967",
+  "qualifies": "Surrey has about 517,887 people.",
+  "osm": "relation/1384967",
+  "wikidata": "Q390583",
+  "style": "surrey",
+  "maintainers": [
+    "gdilla"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 44174,
+    "drawn": 26000,
+    "recorded": 25818,
+    "floors": 16,
+    "guessed": 166,
+    "sections": 11319,
+    "bridges": 247,
+    "trees": 60000,
+    "mappedTrees": 60594,
+    "joined": 18693,
+    "blocks": 13654
+  },
+  "relief": 107,
+  "built": "2026-12-29",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      49.1895,
+      -122.849
+    ],
+    "facing": 330,
+    "distance": 1500,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      49.19072,
+      -122.84877
+    ],
+    "facing": 325,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {"id":"w315378063","name":"Surrey City Hall","wikidata":"Q44927724","names":{"es":"Ayuntamiento de Surrey","fr":"Surrey City Hall"}},
+    {"id":"r6730671","name":"Central City","wikidata":"Q5060571","names":{"zh":"中央城購物中心","ja":"セントラルシティ・ショッピングセンター"}},
+    {"id":"w673896312","name":"Port Mann Bridge","wikidata":"Q528031","shape":[{"ends":[[49.21842,-122.81258],[49.21693,-122.81197]],"width":60,"low":51,"high":60},{"ends":[[49.2199,-122.81319],[49.21842,-122.81258]],"width":60,"low":51,"high":60},{"ends":[[49.22138,-122.8138],[49.2199,-122.81319]],"width":60,"low":46,"high":58},{"ends":[[49.21693,-122.81197],[49.21545,-122.81136]],"width":60,"low":46,"high":58},{"ends":[[49.21545,-122.81136],[49.21397,-122.81075]],"width":60,"low":41,"high":53},{"ends":[[49.21979,-122.81313],[49.21968,-122.81308]],"width":14,"low":5,"high":168},{"ends":[[49.21568,-122.81143],[49.21557,-122.81138]],"width":14,"low":5,"high":168}],"names":{"zh":"曼港橋","es":"Puente Port Mann","fr":"Pont de Port Mann","de":"Neue Port Mann Bridge"}},
+    {"id":"w527265987","name":"SkyBridge","wikidata":"Q1509055","shape":[{"ends":[[49.20634,-122.90015],[49.20442,-122.89222]],"width":14,"low":50,"high":60},{"ends":[[49.20599,-122.89834],[49.20581,-122.89834]],"width":14,"low":5,"high":128},{"ends":[[49.20494,-122.894],[49.20476,-122.894]],"width":14,"low":5,"high":128}],"names":{"zh":"天空之桥","fr":"Skybridge","de":"Skybridge","pt":"Skybridge"}},
+    {"id":"w150172388","name":"Surrey Arts Centre","wikidata":"Q130278490","names":{"fr":"Surrey Arts Centre"}}
+  ],
+  "private": [
+    "w391276985",
+    "w391277494",
+    "w391278568",
+    "w391279167",
+    "w893206955"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "LidarBC, Province of British Columbia, edited by OpenCities",
+      "license": "Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "notice": "Contains information licensed under the Open Government Licence – British Columbia",
+      "used": "Bare ground, bridges, and heights and shapes of roofs, from the surveys of 2024 and 2025"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Buildings that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Natural Resources Canada, High Resolution Digital Elevation Model Mosaic, edited by OpenCities",
+      "license": "OGL-Canada-2.0",
+      "url": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+      "notice": "Contains information licensed under the Open Government Licence – Canada",
+      "used": "Ground under large buildings, where the province's has holes"
+    },
+    {
+      "name": "LidarBC, Province of British Columbia, edited by OpenCities",
+      "license": "Open Government Licence – British Columbia",
+      "url": "https://lidar.gov.bc.ca/",
+      "notice": "Contains information licensed under the Open Government Licence – British Columbia",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "w64915954",
+  "name": "Hangar 107",
+  "by": "omartineau",
+  "facts": {
+    "height": {
+      "value": 18.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-27"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/64915954",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://geoservices.ign.fr/bdortho",
+    "https://www.metropole-rouen-normandie.fr/sites/default/files/documents/dossier_presse/H107-III-Dossier-Architectural-conference-de-presse-06.07.2016.pdf#page=3"
+  ],
+  "notes": "Four plain blocks: a low base whose roof is the southern ledge, the main range under a broad, shallow roof, and two solid ends. A recent design, so it stays this plain, without floor lines, posts, terraces, signs or facade details: see \"A building can be protected by its architect's copyright\" in BUILDING.md. Outlines from the OpenStreetMap plan and heights from IGN LiDAR HD roof profiles. Colours and openings estimated.",
+  "sections": [
+    {
+      "outline": [[49.4410343,1.073329], [49.4412377,1.0725019], [49.4411941,1.0724798], [49.4412093,1.0724153], [49.4410782,1.0723418], [49.4408513,1.073278], [49.4409373,1.0733263], [49.4409487,1.0732832]],
+      "top": 6.1,
+      "wall": "#577889",
+      "roofColor": "#929da5",
+      "windows": "glass"
+    },
+    {
+      "outline": [[49.4410876,1.0724157], [49.4408863,1.0732464], [49.4410336,1.0733307], [49.4412349,1.0725001]],
+      "base": 6.1,
+      "top": 18.3,
+      "wall": "#628191",
+      "roof": "gable",
+      "roofHeight": 2.1,
+      "roofColor": "#929da5",
+      "windows": "glass"
+    },
+    {
+      "outline": [[49.4410796,1.0723423], [49.4410649,1.0724027], [49.4411973,1.0724785], [49.4412119,1.072418]],
+      "base": 6.1,
+      "top": 16.7,
+      "wall": "#a96550",
+      "roofColor": "#929da5",
+      "windows": "separate"
+    },
+    {
+      "outline": [[49.4408636,1.0732334], [49.4408534,1.0732758], [49.4409361,1.0733231], [49.4409464,1.0732808]],
+      "base": 6.1,
+      "top": 16.4,
+      "wall": "#a96550",
+      "roofColor": "#929da5",
+      "windows": "separate"
+    }
+  ]
+}

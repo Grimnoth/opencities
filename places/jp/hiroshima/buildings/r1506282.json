@@ -1,0 +1,13 @@
+{
+  "id": "r1506282",
+  "name": "Atomic Bomb Dome",
+  "by": "gdilla",
+  "facts": {
+    "height": {
+      "value": 25,
+      "source": "https://online.bunka.go.jp/suisensyo/hiroshima/MAINTEXT/3a.html",
+      "checked": "2026-12-28"
+    }
+  },
+  "notes": "The page gives 25 m for the building as it stood before 1945. OpenStreetMap gives the same 25 m for the top of the steel dome that remains. The shape is in models."
+}

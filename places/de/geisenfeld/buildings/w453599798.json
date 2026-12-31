@@ -1,0 +1,67 @@
+{
+ "id": "w453599798",
+ "name": "Regensburger Straße 39",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=222296359881777",
+  "https://www.mapillary.com/app/?pKey=455889035691413"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6870834,
+     11.6197117
+    ],
+    [
+     48.6871304,
+     11.6198594
+    ],
+    [
+     48.6871688,
+     11.6198311
+    ],
+    [
+     48.687122,
+     11.6196837
+    ]
+   ],
+   "top": 10.56,
+   "roofColor": "#6b4a38",
+   "roof": "slope",
+   "roofHeight": 3.19,
+   "slopeToward": 154,
+   "wall": "#d3a05c",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.687122,
+     11.6196837
+    ],
+    [
+     48.6871688,
+     11.6198311
+    ],
+    [
+     48.6872072,
+     11.6198029
+    ],
+    [
+     48.6871606,
+     11.6196558
+    ]
+   ],
+   "top": 10.56,
+   "roofColor": "#6b4a38",
+   "roof": "slope",
+   "roofHeight": 3.19,
+   "slopeToward": 334,
+   "wall": "#d3a05c",
+   "windows": "separate"
+  }
+ ]
+}

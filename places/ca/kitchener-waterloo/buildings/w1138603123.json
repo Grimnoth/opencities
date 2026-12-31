@@ -1,0 +1,123 @@
+{
+ "id": "w1138603123",
+ "name": "Young Condos",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1138603123",
+  "https://www.bdp.com/news/young-condos-wins-urban-design-excellence-award"
+ ],
+ "notes": "Newer than the laser scan of 2018, and no open source gives its height. The architects give 25 floors, 316 homes, shops at street level and raised parking levels below the homes. All sizes are estimated: 3.4 m a floor, a base of 15 m, and about 1,100 square meters for each floor of the tower, from its number of homes. Where the tower stands on its base is a guess. Colors are typical.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.4508885,
+     -80.4916588
+    ],
+    [
+     43.4506672,
+     -80.4910586
+    ],
+    [
+     43.4508087,
+     -80.4909591
+    ],
+    [
+     43.450791,
+     -80.4909116
+    ],
+    [
+     43.4510231,
+     -80.4907484
+    ],
+    [
+     43.4510349,
+     -80.4907804
+    ],
+    [
+     43.4512165,
+     -80.4906527
+    ],
+    [
+     43.4512493,
+     -80.4907413
+    ],
+    [
+     43.4513079,
+     -80.4907001
+    ],
+    [
+     43.451316,
+     -80.4907218
+    ],
+    [
+     43.4514724,
+     -80.4906119
+    ],
+    [
+     43.451567,
+     -80.4908674
+    ],
+    [
+     43.4512169,
+     -80.4911132
+    ],
+    [
+     43.4512306,
+     -80.4911503
+    ],
+    [
+     43.4512797,
+     -80.4912828
+    ],
+    [
+     43.4512483,
+     -80.4913048
+    ],
+    [
+     43.4511438,
+     -80.4913782
+    ],
+    [
+     43.4511824,
+     -80.4914826
+    ],
+    [
+     43.4510082,
+     -80.4916022
+    ],
+    [
+     43.4510008,
+     -80.4915817
+    ]
+   ],
+   "top": 15,
+   "wall": "#a9a8a4",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     43.4509693,
+     -80.4914979
+    ],
+    [
+     43.4507987,
+     -80.4910647
+    ],
+    [
+     43.4510232,
+     -80.4909038
+    ],
+    [
+     43.4511939,
+     -80.491337
+    ]
+   ],
+   "base": 15,
+   "top": 85,
+   "wall": "#b7785f",
+   "windows": "separate"
+  }
+ ]
+}

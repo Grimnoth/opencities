@@ -1,0 +1,23 @@
+{
+  "id": "w917162219",
+  "name": "Bâtiment Maine",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 14.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/917162219",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 45.348 m NGF, median ground 31.233 m. The ends of both arms step down around the corner block. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4441927,-0.546668],[47.4441881,-0.5466684],[47.443788,-0.546528],[47.4438304,-0.5462651],[47.4442095,-0.546398],[47.4442456,-0.5459804],[47.4444064,-0.5460366],[47.4443527,-0.5466561]],"top":7.3,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4443971,-0.5460938],[47.4442376,-0.5460788],[47.4442137,-0.5463491],[47.4442095,-0.546398],[47.4439423,-0.5463043],[47.4439235,-0.5465347],[47.4439314,-0.5465716],[47.4439607,-0.5465886],[47.4441581,-0.5466579],[47.4443349,-0.5466517],[47.4443541,-0.5465902],[47.444367,-0.5464242]],"base":7.3,"top":11.1,"wall":"#ded4bf","windows":"bands","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4441437,-0.5464892],[47.4441272,-0.5464766],[47.4441176,-0.5465073],[47.4440895,-0.5465384],[47.4440632,-0.5465291],[47.4440576,-0.5465067],[47.4440303,-0.546504],[47.4440238,-0.5465153],[47.4440338,-0.5465393],[47.4440941,-0.5465672],[47.4441224,-0.5465635],[47.4441333,-0.5465537]],"base":11.1,"top":14.1,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

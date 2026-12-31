@@ -1,0 +1,64 @@
+{
+ "id": "w653813523",
+ "name": "Quest",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 80,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/653813523"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.540777,
+     -113.499672
+    ],
+    [
+     53.540714,
+     -113.500421
+    ],
+    [
+     53.540413,
+     -113.500353
+    ],
+    [
+     53.540472,
+     -113.499604
+    ]
+   ],
+   "top": 74.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.540632,
+     -113.500047
+    ],
+    [
+     53.540618,
+     -113.500216
+    ],
+    [
+     53.540527,
+     -113.500195
+    ],
+    [
+     53.540541,
+     -113.500025
+    ]
+   ],
+   "base": 74.5,
+   "top": 80,
+   "windows": "none"
+  }
+ ]
+}

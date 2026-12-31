@@ -1,0 +1,54 @@
+{
+  "id": "w1508044772",
+  "name": "Clean River Finesse Kita 1-jo East",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1508044772"
+  ],
+  "notes": "The height is estimated from its 15 floors on OpenStreetMap at 3.5 m each, because the height from the survey was too low for them. The outline is OpenStreetMap's. The plain shape and the color are estimated too.",
+  "sections": [
+    {
+      "outline": [
+        [
+          43.0648521,
+          141.3700642
+        ],
+        [
+          43.0648444,
+          141.3700664
+        ],
+        [
+          43.0648365,
+          141.3700306
+        ],
+        [
+          43.0648036,
+          141.3700012
+        ],
+        [
+          43.0646556,
+          141.3700357
+        ],
+        [
+          43.0646822,
+          141.3702397
+        ],
+        [
+          43.0648613,
+          141.3701937
+        ],
+        [
+          43.0648526,
+          141.3701296
+        ],
+        [
+          43.0648595,
+          141.3701275
+        ]
+      ],
+      "top": 52.5,
+      "wall": "#cbc7bd",
+      "windows": "auto"
+    }
+  ]
+}

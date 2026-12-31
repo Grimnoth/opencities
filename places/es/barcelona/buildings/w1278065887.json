@@ -1,0 +1,14 @@
+{
+  "id": "w1278065887",
+  "name": "Carrer de Salvà, 66",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3721554,2.1649754],[41.3721554,2.1649874],[41.3720925,2.1649634],[41.372097,2.1649515],[41.3720835,2.1649455],[41.3720521,2.1651011],[41.3721374,2.1651311],[41.3721689,2.1649754]],"top":14,"wall":"#c9a28a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3720797,2.1651125],[41.3720928,2.1651172],[41.3720933,2.1651149],[41.3720801,2.1651103]],"top":3.16,"wall":"#45574d","windows":"none","roofColor":"#45574d"}
+  ]
+}

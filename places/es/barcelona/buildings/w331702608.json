@@ -1,0 +1,17 @@
+{
+  "id": "w331702608",
+  "name": "Edifici a prop del carrer de Mèxic",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 2 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3729235,2.1486977],[41.3729953,2.1486019],[41.3728741,2.1484403],[41.3728516,2.1484702],[41.3727618,2.1486019],[41.372892,2.1487396]],"top":7.4,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3727802,2.1486214],[41.3728633,2.1487092],[41.3729677,2.1485709],[41.3728953,2.1484762]],"base":7.4,"top":23.5,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3728633,2.1487092],[41.3728876,2.1487349],[41.3729904,2.1486007],[41.3729677,2.1485709]],"base":7.4,"top":20.28,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3727618,2.1486019],[41.3727702,2.1486109],[41.3728851,2.1484634],[41.3728709,2.1484445]],"base":7.4,"top":17.06,"wall":"#dccbaa","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

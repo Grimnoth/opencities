@@ -1,0 +1,123 @@
+{
+ "id": "w62094494",
+ "name": "TD Canada Trust South Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 100.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/62094494"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.984285,
+     -81.244417
+    ],
+    [
+     42.984267,
+     -81.244491
+    ],
+    [
+     42.984159,
+     -81.244442
+    ],
+    [
+     42.984105,
+     -81.244411
+    ],
+    [
+     42.984123,
+     -81.244343
+    ],
+    [
+     42.984052,
+     -81.244313
+    ],
+    [
+     42.984141,
+     -81.243963
+    ],
+    [
+     42.984204,
+     -81.243993
+    ],
+    [
+     42.984218,
+     -81.243938
+    ],
+    [
+     42.984393,
+     -81.244024
+    ],
+    [
+     42.984375,
+     -81.244092
+    ],
+    [
+     42.984433,
+     -81.244122
+    ],
+    [
+     42.984348,
+     -81.244448
+    ]
+   ],
+   "top": 90.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.984236,
+     -81.244358
+    ],
+    [
+     42.984259,
+     -81.244269
+    ],
+    [
+     42.984326,
+     -81.244301
+    ],
+    [
+     42.984303,
+     -81.24439
+    ]
+   ],
+   "base": 90.5,
+   "top": 96,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.984248,
+     -81.244347
+    ],
+    [
+     42.984263,
+     -81.244288
+    ],
+    [
+     42.984317,
+     -81.244314
+    ],
+    [
+     42.984302,
+     -81.244373
+    ]
+   ],
+   "base": 96,
+   "top": 100.5,
+   "windows": "none"
+  }
+ ]
+}

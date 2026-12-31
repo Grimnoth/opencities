@@ -1,0 +1,281 @@
+{
+  "id": "in/tiruvalla",
+  "name": "Tiruvalla",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Thiruvalla",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Thiruvalla",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Thiruvalla",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Thiruvalla",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Thiruvalla",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "तिरुवल्ला",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Тирувалла",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Thiruvalla",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "تيرووللا",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Thiruvalla",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    9.383,
+    76.572
+  ],
+  "reach": 5000,
+  "population": null,
+  "populationSource": null,
+  "qualifies": "Tiruvalla is a college town.",
+  "osm": "node/1682779068",
+  "wikidata": "Q2336443",
+  "style": "tiruvalla",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 25394,
+    "drawn": 25394,
+    "recorded": 28,
+    "floors": 436,
+    "guessed": 24930,
+    "sections": 133,
+    "bridges": 48,
+    "trees": 60075,
+    "mappedTrees": 75,
+    "joined": 48790,
+    "blocks": 34599,
+    "canopy": 917221
+  },
+  "relief": 34,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      9.373342,
+      76.563367
+    ],
+    "facing": 300,
+    "distance": 110,
+    "rise": 0.45
+  },
+  "walk": {
+    "at": [
+      9.37367,
+      76.563455
+    ],
+    "facing": 268
+  },
+  "landmarks": [
+    {
+      "id": "w684832328",
+      "name": "Sreevallabha Temple",
+      "wikidata": "Q3595367",
+      "names": {
+        "ru": "Храм Шри Валлабхи",
+        "he": "מקדש Sree Vallabha"
+      }
+    },
+    {
+      "id": "w287283227",
+      "name": "Revenue Tower"
+    },
+    {
+      "id": "w389842705",
+      "name": "St. John's Cathedral"
+    },
+    {
+      "id": "w36494136",
+      "name": "Kaviyoor Mahadeva Temple"
+    },
+    {
+      "id": "w1117396653",
+      "name": "KSRTC Terminal"
+    }
+  ],
+  "private": [
+    "r9505602",
+    "w623151115",
+    "w635058369",
+    "w637295412",
+    "w637310309",
+    "w637618213",
+    "w637618283",
+    "w639167744",
+    "w639391464",
+    "w639391488",
+    "w644459128",
+    "w644624896",
+    "w652450122",
+    "w666759559",
+    "w684184078",
+    "w724464132",
+    "w771683421",
+    "w795896310",
+    "w796507366",
+    "w796510171",
+    "w796510587",
+    "w796761068",
+    "w796765948",
+    "w796768535",
+    "w796770541",
+    "w796777183",
+    "w797229606",
+    "w797231214",
+    "w797232333",
+    "w797234663",
+    "w797235598",
+    "w797236153",
+    "w797237580",
+    "w797241691",
+    "w797664666",
+    "w797832556",
+    "w798270933",
+    "w798270934",
+    "w798270935",
+    "w798278825",
+    "w798318279",
+    "w798350124",
+    "w798441349",
+    "w798472748",
+    "w798616184",
+    "w798617445",
+    "w798852077",
+    "w798856040",
+    "w798859968",
+    "w798865482",
+    "w798888330",
+    "w798888331",
+    "w798888332",
+    "w798888335",
+    "w798888336",
+    "w798890381",
+    "w798890382",
+    "w799038806",
+    "w799288210",
+    "w801619019",
+    "w801723323",
+    "w801977619",
+    "w801980660",
+    "w801986174",
+    "w801987340",
+    "w801988826",
+    "w801988827",
+    "w801992992",
+    "w801992993",
+    "w801992994",
+    "w801994005",
+    "w802000081",
+    "w802000082",
+    "w802012379",
+    "w802247614",
+    "w834173622",
+    "w895650250",
+    "w898309095",
+    "w958674092",
+    "w1072263465",
+    "w1417528671"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/tiruvalla.mjs",
+      "used": "Shape of Sreevallabha Temple"
+    }
+  ]
+}

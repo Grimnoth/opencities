@@ -1,0 +1,14 @@
+{
+  "about": "Whitewashed houses of the Albaicín and cream, ocher and brick-toned blocks of the plain, under weathered clay tiles, with the red earth walls of the Alhambra on wooded hills, below the Sierra Nevada.",
+  "front": { "bay": 3.1, "inset": 0.27, "sill": 0.2, "frame": 0.18, "brick": 1.8, "balconies": true },
+  "walls": ["#ebe6db", "#e2d6c0", "#f0ede6", "#d9c4a0", "#c9a585", "#b98a6c", "#d8cfc0"],
+  "roofs": ["#b59a86", "#a99d90", "#c0b3a3"],
+  "ground": "#a99f8e",
+  "road": "#656568",
+  "green": "#5f7847",
+  "tiles": ["#a9714f", "#9c6648", "#b47f5c", "#90604a", "#a27a60"],
+  "wild": "#6a7550",
+  "rock": "#a3917c",
+  "glass": 0.2,
+  "clear": 30000
+}

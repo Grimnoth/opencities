@@ -5,6 +5,7 @@ These parts of the map are under other terms than the rest of the city data. See
 - **London:** the shapes of The Oval, the Imperial War Museum, Lambeth Palace, the National Theatre, the Cruciform Building and St Pancras station with its hotel are measured from the [National LIDAR Programme](https://environment.data.gov.uk/survey) scan of December 12, 2020, and the theatre's terraces and the Cruciform Building's roofs also from the scan of 2012. © Environment Agency copyright and/or database right 2012 and 2020. All rights reserved. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 - **London:** the walls, roofs, dome and corner tower of Harrods are placed by the same scan of December 12, 2020, under the same terms.
 - **London:** the roof heights, size and position of the SIS Building come from the same scan of December 12, 2020, under the same terms.
+- **London's trees:** positions, heights and species come from [London Public Realm Trees](https://data.london.gov.uk/dataset/london-public-realm-trees-2r45m) (November 2025), which the Greater London Authority publishes from the lists of the boroughs, Transport for London and the Royal Parks, put together by Greenspace Information for Greater London (GiGL). The winter plant heights of the [National LIDAR Programme](https://environment.data.gov.uk/survey), flown from 2018 to 2021, say which typical trees in parks stay, and how tall a tree is when its council recorded no height. © Environment Agency copyright and/or database right 2021. All rights reserved. Both contain public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
 - **London:** the outlines and roof heights of Centre Point and Centre Point House come from the same scan of December 12, 2020, and from the scan of 2012, under the same terms. © Environment Agency copyright and/or database right 2012 and 2020.
 - **London:** the position, turn and heights of St Martin-in-the-Fields come from the same scan of December 12, 2020, under the same terms. Its plan and walls are measured from James Gibbs's *A Book of Architecture* of 1728, which is out of copyright.
 - **London:** the walls, roofs and clock tower of King's Cross station are measured from the same scan of December 12, 2020, under the same terms.
@@ -67,3 +68,10 @@ These parts of the map are under other terms than the rest of the city data. See
   - Hanover Terrace: [Oxyman](https://commons.wikimedia.org/wiki/File:Hanover_Terrace_-_geograph.org.uk_-_546322.jpg) (CC BY-SA 2.0).
   - Cornwall Terrace: [Ell Brown](https://commons.wikimedia.org/wiki/File:1-21_Cornwall_Terrace.jpg) (CC BY 2.0).
   - York Terrace: [N Chadwick](https://commons.wikimedia.org/wiki/File:York_Terrace_-_geograph.org.uk_-_8056766.jpg) (CC BY-SA 2.0).
+
+## The granite of Exhibition Road
+
+`site/scripts/art/london-exhibition-road.mjs` draws it.
+
+- **The stones, bands and their distances** are from [the architects' page](https://jeremydixon-edwardjones.co.uk/projects/exhibition-road-project): 15 cm cubes of gray and pink granite, and bands 1.75 m wide, 12 m apart.
+- **How the bands cross, the drains and the colors** are from photos on Wikimedia Commons: [Exhibition Road, 2022](https://commons.wikimedia.org/wiki/File:Exhibition_Road_-_52003722299.jpg) (CC BY 2.0) and [Exhibition Road (1), 2023](https://commons.wikimedia.org/wiki/File:Exhibition_Road_(1).jpg) (CC BY 3.0 PL). Nothing is copied from them.

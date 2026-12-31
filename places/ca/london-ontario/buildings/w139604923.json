@@ -1,0 +1,145 @@
+{
+ "id": "w139604923",
+ "name": "Tower on Colborne Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 56.5,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/139604923"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.985525,
+     -81.237405
+    ],
+    [
+     42.985183,
+     -81.237208
+    ],
+    [
+     42.985233,
+     -81.237018
+    ],
+    [
+     42.985174,
+     -81.236993
+    ],
+    [
+     42.985273,
+     -81.236625
+    ],
+    [
+     42.985664,
+     -81.236803
+    ],
+    [
+     42.985624,
+     -81.236969
+    ]
+   ],
+   "top": 3,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985223,
+     -81.236788
+    ],
+    [
+     42.985277,
+     -81.236813
+    ],
+    [
+     42.985244,
+     -81.236949
+    ],
+    [
+     42.985189,
+     -81.236925
+    ]
+   ],
+   "base": 3,
+   "top": 7,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.985217,
+     -81.23681
+    ],
+    [
+     42.985248,
+     -81.236824
+    ],
+    [
+     42.985224,
+     -81.23692
+    ],
+    [
+     42.985194,
+     -81.236906
+    ]
+   ],
+   "base": 7,
+   "top": 9.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.985313,
+     -81.236874
+    ],
+    [
+     42.985615,
+     -81.237011
+    ],
+    [
+     42.985522,
+     -81.237392
+    ],
+    [
+     42.98522,
+     -81.237254
+    ]
+   ],
+   "base": 3,
+   "top": 51.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.985394,
+     -81.23703
+    ],
+    [
+     42.985486,
+     -81.237072
+    ],
+    [
+     42.985449,
+     -81.237227
+    ],
+    [
+     42.985357,
+     -81.237185
+    ]
+   ],
+   "base": 51.5,
+   "top": 56.5,
+   "windows": "none"
+  }
+ ]
+}

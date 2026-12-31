@@ -1,0 +1,161 @@
+{
+  "id": "tr/bursa",
+  "name": "Bursa",
+  "region": "Bursa",
+  "country": "Turkey",
+  "names": {
+    "zh": {
+      "name": "布尔萨",
+      "region": "布尔萨省"
+    },
+    "es": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "fr": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "ja": {
+      "name": "ブルサ",
+      "region": "ブルサ"
+    },
+    "de": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "pt": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "it": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "ko": {
+      "name": "부르사",
+      "region": "부르사"
+    },
+    "hi": {
+      "name": "बुर्सा",
+      "region": "बुर्सा प्रांत"
+    },
+    "pl": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "ru": {
+      "name": "Бурса",
+      "region": "Бурса"
+    },
+    "he": {
+      "name": "בורסה",
+      "region": "בורסה"
+    },
+    "fi": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "ar": {
+      "name": "بورصة",
+      "region": "بورصة"
+    },
+    "id": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "tr": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "vi": {
+      "name": "Bursa",
+      "region": "Bursa"
+    },
+    "ne": {
+      "name": "बुर्सा",
+      "region": "Bursa"
+    },
+    "th": {
+      "name": "บูร์ซา",
+      "region": "จังหวัดบูร์ซา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    40.191,
+    29.044
+  ],
+  "reach": 6200,
+  "population": 3238618,
+  "populationSource": "https://www.openstreetmap.org/node/289534897",
+  "qualifies": "Bursa has about 3,238,618 people.",
+  "osm": "node/289534897",
+  "wikidata": "Q40738",
+  "style": "portugal",
+  "maintainers": ["UrbanVoxel"],
+  "view": { "at": [40.18391, 29.06188], "distance": 330, "facing": 18, "rise": 0.56, "lookUp": 12 },
+  "landmarks": [
+    {"id":"w26434413","name":"Ulu Cami","names":{"zh":"布尔萨大清真寺","es":"Gran Mezquita de Bursa","fr":"Grande Mosquée de Bursa","ja":"ブルサの金曜モスク","de":"Große Moschee von Bursa","it":"Grande moschea di Bursa","ko":"부르사 울루 자미","hi":"बुर्सा बड़ी मस्जिद","pl":"Wielki Meczet w Bursie","ru":"Мечеть Улу-Джами","ar":"مسجد أولو جامع","id":"Masjid Bursa","tr":"Bursa Ulu Camii"}},
+    {"id":"r1018973","name":"Koza Han","also":["w1271698329"],"names":{"zh":"蚕茧客栈","de":"Koza Han","hi":"कोज़ा हान","pl":"Koza Han","ru":"Коза Хан","ar":"كوزا هان","tr":"Koza Hanı"}},
+    {"id":"w254313386","name":"Yeşil Türbe","names":{"es":"Mausoleo Verde","fr":"Mausolée vert","it":"Mausoleo verde","ru":"Зелёный мавзолей","he":"התורבה הירוק","ar":"الضريح الأخضر","tr":"Yeşil Türbe"}},
+    {"id":"w254312132","name":"Emir Sultan Camii","names":{"zh":"埃米尔苏丹清真寺","fr":"Mosquée Emir Sultan","de":"Emir-Sultan-Moschee","ko":"에미르 술탄 모스크","hi":"अमीर सुल्तान मस्जिद","ar":"جامع أمير سلطان","id":"Masjid Emir Sultan","tr":"Emir Sultan Camii"}},
+    {"id":"w397551853","name":"Muradiye Camii","names":{"es":"Mezquita de Muradiye","tr":"Bursa Muradiye Camii"}}
+  ],
+  "photos": null,
+  "private": ["w1551692391"],
+  "counts": {
+    "mapped": 15199,
+    "drawn": 15199,
+    "recorded": 869,
+    "floors": 455,
+    "guessed": 13875,
+    "sections": 458,
+    "bridges": 514,
+    "trees": 50862,
+    "mappedTrees": 572,
+    "joined": 39717,
+    "blocks": 24938
+  },
+  "relief": 1225,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints",
+      "license": "ODbL-1.0",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Building footprints missing from OpenStreetMap"
+    },
+    {
+      "name": "UrbanVoxel",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/UrbanVoxel/opencities/blob/1764920c7b2f7f207fdeeaaafd5efc84ebd3de14/edges/models/38.glb",
+      "used": "Ulu Cami, Koza Han and Koza Han Mescidi meshes and vertex colors"
+    },
+    {
+      "name": "UrbanVoxel",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/UrbanVoxel/opencities/blob/1764920c7b2f7f207fdeeaaafd5efc84ebd3de14/edges/models/43.glb",
+      "used": "Yeşil Türbe mesh and vertex colors"
+    },
+    {
+      "name": "UrbanVoxel",
+      "license": "CC-BY-4.0",
+      "url": "https://github.com/UrbanVoxel/opencities",
+      "used": "Original models of Emir Sultan Camii, its courtyard and tomb, and Muradiye Camii"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "about": "White and pale gray towers around a blue-gray harbor, red brick on the old quays, and hills full of light houses under dark tiles.",
+  "walls": ["#e0dbd0", "#c9c5bc", "#d3c4ad", "#eae7e0", "#b0a08e", "#d6cdbc", "#b4b9bb"],
+  "roofs": ["#b2b1aa", "#959b99", "#cac7bd"],
+  "ground": "#a7a49b",
+  "road": "#5f6165",
+  "green": "#587845",
+  "tiles": ["#575c62", "#666b71", "#4e5661", "#706b66"],
+  "glass": 0.5,
+  "photo": 0.35
+}

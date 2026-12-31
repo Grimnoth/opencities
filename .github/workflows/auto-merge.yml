@@ -1,24 +1,33 @@
 name: Merge small changes
-# Merges small changes to one place once the checks have passed, all together and at most once an hour, and thanks people right after. The rules are in docs/reviewing.md, "Small changes merge by themselves".
-# It runs only the code on main, and only reads the files of a pull request. The repository variable AUTO_MERGE turns it on and off.
+# Merges small changes to one place once the checks have passed, and thanks people right after. The rules are in docs/reviewing.md, "Small changes merge by themselves".
+# It runs only the code on main, and only reads the files of a pull request.
+# The repository variable AUTO_MERGE turns all of it on and off. TRAINS decides about merge trains: "land" lets them update main, "off" stops them, and anything else only reports what they would do.
+# The trains themselves are in train.yml, and fast-lane.yml and slow-lane.yml start them.
+# With RULES set to "on", trains also land the kinds of pull requests that people chose on /dev/queue/rules, and nothing else merges small changes. SECOND_READ, also "on", lets site and map code be among them.
 # Only the owner, the maintainers and a key made for this job may update main. The key is the secret MERGE_KEY of the environment "merge", which only main can use.
 on:
   schedule:
     - cron: "7,27,47 * * * *"
   push: # GitHub often starts a schedule late or not at all, and main changes many times an hour
     branches: [main]
+  workflow_run: # A pull request may just have become ready. Nothing from the event is used, because a pull request can start one
+    workflows: [Check, Full check, Claude review]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
-  pull-requests: write # The labels and the thank-you
-  issues: write # The labels
 concurrency: auto-merge
 jobs:
-  merge:
-    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on'
+  merge: # All that are ready at most once an hour. Once trains land, only the thank-yous and labels that are missing. Started by hand, it only looks at trains, so that is a safe way to try one
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main' && vars.AUTO_MERGE == 'on' && (github.event_name != 'workflow_dispatch' || vars.TRAINS == 'land')
     environment: merge
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read # Which checks ran for which pull request
+      pull-requests: write # The labels and the thank-you
+      issues: write # The labels
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,6 +41,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: node site/scripts/auto-merge.mjs --go
+      - run: node site/scripts/auto-merge.mjs ${{ vars.TRAINS == 'land' && '--thanks' || '--go' }}
         env:
           GH_TOKEN: ${{ github.token }}
+          RULES: ${{ vars.RULES }}

@@ -1,0 +1,24 @@
+{
+  "w234764220": {
+    "name": "MRM college",
+    "use": "school"
+  },
+  "w481009390": {
+    "name": "American Corner Ilam",
+    "height": 4,
+    "use": "library"
+  },
+  "w905849949": {
+    "name": "Illam Municipality",
+    "use": "house",
+    "website": "https://www.ilammun.gov.np/"
+  },
+  "n9776941344": {
+    "name": "Rastriya Banijya Bank",
+    "use": "bank"
+  },
+  "n9776941343": {
+    "name": "Nepal Bank Ltd. Ilam Branch",
+    "use": "bank"
+  }
+}

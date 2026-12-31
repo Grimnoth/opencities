@@ -1,0 +1,66 @@
+{
+ "id": "w453599352",
+ "name": "Mühlstraße 1",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=1117508218778671"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6864092,
+     11.6144686
+    ],
+    [
+     48.6864154,
+     11.6145129
+    ],
+    [
+     48.686513,
+     11.6144813
+    ],
+    [
+     48.6865065,
+     11.6144341
+    ]
+   ],
+   "top": 8.4,
+   "roofColor": "#6a4a3e",
+   "roof": "slope",
+   "roofHeight": 2.33,
+   "slopeToward": 258,
+   "wall": "#e9e6da",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6864154,
+     11.6145129
+    ],
+    [
+     48.6864217,
+     11.6145588
+    ],
+    [
+     48.6865194,
+     11.6145272
+    ],
+    [
+     48.686513,
+     11.6144813
+    ]
+   ],
+   "top": 8.4,
+   "roofColor": "#6a4a3e",
+   "roof": "slope",
+   "roofHeight": 2.27,
+   "slopeToward": 78,
+   "wall": "#e9e6da",
+   "windows": "separate"
+  }
+ ]
+}

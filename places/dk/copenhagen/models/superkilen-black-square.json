@@ -1,0 +1,20 @@
+{
+  "id": "superkilen-black-square",
+  "name": "Den Sorte Plads",
+  "building": "w154917035",
+  "by": "andyszy",
+  "at": [
+    55.701178,
+    12.542679
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/copenhagen-superkilen.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "The black square of Superkilen. Its outline, the fountain and the trees are from OpenStreetMap. The white lines flow around the fountain and the groups of trees by a formula, in the manner of openly licensed photos of 2013 to 2022, so no single line is exact. Their width, 13 cm, and their spacing, 80 cm where nothing is in the way, are estimated. Left out: the mound beyond the north end, the fountain, the octopus slide and other furniture.",
+  "terrainFit": true,
+  "corners": [-314,0,-338,151,2,159,-109,-1,30,136,2,93,-111,-2,24,346,3,-77,-208,-1,170,-86,-5,142,203,6,-169,-91,-2,144,26,0,117,-112,-2,25,229,5,-51,65,-1,-261,52,0,234,-210,3,162,-112,-6,26,229,8,-54,117,-5,-27,89,-1,-132,24,0,105,-518,-3,-683,133,1,44,213,2,-116,-96,-1,90,111,0,-25,-202,0,168,282,2,183],
+  "faces": [["#55565a","plain",0,1,2,2,3,4,2,1,3,3,1,5,4,6,7,4,3,6,6,5,8,6,3,5,7,6,9,9,6,8,7,10,11,7,9,10,10,8,12,10,9,8,12,13,14,12,8,13,11,15,16,11,10,15,15,12,17,15,10,12,17,14,18,17,12,14,18,19,20,18,14,19,21,1,0,21,22,1,23,22,21,23,24,22,25,24,23,22,26,1,24,26,22,26,5,1,24,5,26,27,24,25,27,5,24,5,13,8,27,13,5,27,14,13,19,14,27]]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "w1298093597",
+  "name": "2 Carrer de Jaume Fabra",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 8 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3745764,2.1597012],[41.3745449,2.1597012],[41.3745449,2.1598748],[41.3746886,2.1600723],[41.3748144,2.1600065],[41.3748144,2.1597012],[41.3746482,2.1597012],[41.3746437,2.1597371],[41.3745764,2.1597371]],"top":4,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3745988,2.1598487],[41.3745788,2.1598494],[41.3745627,2.1598704],[41.3745639,2.1599008],[41.3746889,2.1600722],[41.3748138,2.1600068],[41.3748137,2.1597012],[41.3747252,2.1597012],[41.3747257,2.159788],[41.3747102,2.1597884],[41.37471,2.159814],[41.3746874,2.1598432],[41.3746873,2.1598552],[41.3746783,2.1598553],[41.3746461,2.1598122],[41.3746255,2.1598134]],"base":4,"top":28,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3745449,2.1597365],[41.3745455,2.1598755],[41.3745639,2.1599008],[41.3745627,2.1598704],[41.3745788,2.1598494],[41.3745988,2.1598487],[41.3746255,2.1598134],[41.3746224,2.1598089],[41.3746216,2.1597917],[41.3745976,2.1597913],[41.3745973,2.1597447],[41.3745904,2.1597371]],"base":4,"top":14.29,"wall":"#b58a6a","windows":"separate","roofColor":"#a67f6a"}
+  ]
+}

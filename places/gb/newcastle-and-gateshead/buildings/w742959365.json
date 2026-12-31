@@ -1,0 +1,54 @@
+{
+ "id": "w742959365",
+ "name": "Hadrian's Tower",
+ "shapeSources": [
+  "https://www.skyscrapercenter.com/building/hadrians-tower/28577",
+  "https://www.openstreetmap.org/way/742959365"
+ ],
+ "notes": "Newer than the laser scan, so the height is the Skyscraper Center's. The shape follows OpenStreetMap's outline, and the color is a guess.",
+ "sections": [
+  {
+   "outline": [
+    [
+     54.971488,
+     -1.621929
+    ],
+    [
+     54.97124,
+     -1.621717
+    ],
+    [
+     54.971111,
+     -1.621741
+    ],
+    [
+     54.971113,
+     -1.621862
+    ],
+    [
+     54.971009,
+     -1.62194
+    ],
+    [
+     54.971055,
+     -1.622262
+    ],
+    [
+     54.971359,
+     -1.622103
+    ]
+   ],
+   "top": 81.6,
+   "wall": "#6d6a68",
+   "windows": "glass"
+  }
+ ],
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 81.6,
+   "source": "https://www.skyscrapercenter.com/building/hadrians-tower/28577",
+   "checked": "2026-12-27"
+  }
+ }
+}

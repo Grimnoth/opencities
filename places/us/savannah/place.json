@@ -1,0 +1,188 @@
+{
+  "id": "us/savannah",
+  "name": "Savannah",
+  "region": "Georgia",
+  "country": "United States",
+  "names": {
+    "zh": {
+      "name": "Savannah",
+      "region": "佐治亚州"
+    },
+    "es": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "fr": {
+      "name": "Savannah",
+      "region": "Géorgie"
+    },
+    "ja": {
+      "name": "Savannah",
+      "region": "ジョージア州"
+    },
+    "de": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "pt": {
+      "name": "Savannah",
+      "region": "Geórgia"
+    },
+    "it": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "ko": {
+      "name": "Savannah",
+      "region": "조지아"
+    },
+    "hi": {
+      "name": "Savannah",
+      "region": "जार्जिया"
+    },
+    "pl": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "ru": {
+      "name": "Саванна",
+      "region": "Джорджия"
+    },
+    "he": {
+      "name": "Savannah",
+      "region": "ג'ורג'יה"
+    },
+    "fi": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "ar": {
+      "name": "Savannah",
+      "region": "جورجيا"
+    },
+    "id": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "tr": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "vi": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "ne": {
+      "name": "Savannah",
+      "region": "Georgia"
+    },
+    "th": {
+      "name": "Savannah",
+      "region": "รัฐจอร์เจีย"
+    }
+  },
+  "kind": "city",
+  "center": [
+    32.066,
+    -81.088
+  ],
+  "reach": 6000,
+  "population": 146444,
+  "populationSource": "https://www.openstreetmap.org/relation/119867",
+  "qualifies": "Savannah has about 146,444 people.",
+  "osm": "relation/119867",
+  "wikidata": "Q83813",
+  "style": "savannah",
+  "maintainers": [
+    "trxphxle"
+  ],
+  "photos": [
+    1200,
+    2760,
+    6300
+  ],
+  "photoSpots": {
+    "near": [
+      32.0765,
+      -81.0925
+    ],
+    "mid": [
+      32.072,
+      -81.09
+    ]
+  },
+  "most": 44200,
+  "counts": {
+    "mapped": 50102,
+    "drawn": 44200,
+    "recorded": 25,
+    "floors": 674,
+    "guessed": 43501,
+    "sections": 812,
+    "bridges": 249,
+    "trees": 93235,
+    "mappedTrees": 1257,
+    "canopy": 47551,
+    "measured": 36729,
+    "notMeasured": 7440
+  },
+  "relief": 22,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "famousTrees": [
+    {"species": "Quercus virginiana", "streets": ["East Jones Street", "West Jones Street"], "rows": true, "apart": 15, "tall": 13, "source": "https://gosouthsavannah.com/historic-district-and-city/squares-and-parks/trees-and-plants.html", "checked": "2026-12-30"},
+    {"species": "Quercus virginiana", "parks": [[32.069, -81.0955]], "share": 0.6, "source": "https://gosouthsavannah.com/historic-district-and-city/squares-and-parks/trees-and-plants.html", "checked": "2026-12-30"}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "US Geological Survey 3DEP",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "used": "Building heights, ground heights and trees from the 2018 laser scan. Which trees look like live oaks is estimated from the width of their crowns"
+    },
+    {
+      "name": "USDA NAIP through USGS",
+      "license": "Public domain",
+      "url": "https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ],
+  "measured": "2026-12-27",
+  "heights": "Measured by the 2018 laser scan where possible, otherwise from OpenStreetMap or estimated",
+  "landmarks": [
+    {"id":"w130209217","name":"Cathedral Basilica of St. John the Baptist","wikidata":"Q2942358","names":{"zh":"聖若翰洗者主教座堂","es":"Catedral de San Juan el Bautista de Savannah","fr":"Cathédrale Saint-Jean-Baptiste de Savannah","ja":"バプテスト聖ヨハネ大聖堂","de":"Kathedralbasilika St. Johannes der Täufer","pl":"Katedra św. Jana Chrzciciela w Savannah","id":"Katedral Savannah"}},
+    {"id":"w334561390","name":"Forsyth Park Fountain","wikidata":"Q105037924","names":{"es":"Forsyth Park Fountain","fr":"Forsyth Park Fountain","de":"Forsyth Park Fountain","pt":"Forsyth Park Fountain","it":"Forsyth Park Fountain","pl":"Forsyth Park Fountain","fi":"Forsyth Park Fountain","id":"Forsyth Park Fountain","vi":"Forsyth Park Fountain"}},
+    {"id":"w208324776","name":"Savannah City Hall","wikidata":"Q101058603","names":{}},
+    {"id":"w817934531","facing":70,"name":"Talmadge Memorial Bridge","wikidata":"Q3514553","names":{"zh":"塔尔梅奇纪念大桥","fr":"Talmadge Memorial Bridge","de":"Talmadge Memorial Bridge","ru":"Мемориальный мост Талмаджа","ar":"جسر تالمادج التذكاري"}},
+    {"id":"w572477377","name":"Old Fort Jackson","wikidata":"Q1438578","names":{"fr":"Fort James Jackson","de":"Fort James Jackson","pl":"Fort Jackson"}}
+  ],
+  "view": {
+    "at": [
+      32.0742,
+      -81.0914
+    ],
+    "facing": 338,
+    "distance": 430,
+    "rise": 0.32
+  },
+  "walk": {
+    "at": [
+      32.0804,
+      -81.09142
+    ],
+    "facing": 17,
+    "rise": 0.12
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "w16367389",
+  "name": "Musical Dome",
+  "by": "trxphxle",
+  "facts": {},
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/16367389"
+  ],
+  "notes": "The outline is from OpenStreetMap. The height of about 26 m, the round shape and the colors are estimated from openly licensed photos. The shape is kept simple.",
+  "sections": [
+    {
+      "outline": [
+        [
+          50.94314,
+          6.961402
+        ],
+        [
+          50.94269,
+          6.961131
+        ],
+        [
+          50.942489,
+          6.961972
+        ],
+        [
+          50.942598,
+          6.962109
+        ],
+        [
+          50.942645,
+          6.962211
+        ],
+        [
+          50.942793,
+          6.962284
+        ],
+        [
+          50.942939,
+          6.962243
+        ],
+        [
+          50.94308,
+          6.961654
+        ]
+      ],
+      "top": 5,
+      "wall": "#8f5a5c",
+      "windows": "none",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          50.94314,
+          6.961402
+        ],
+        [
+          50.94269,
+          6.961131
+        ],
+        [
+          50.942489,
+          6.961972
+        ],
+        [
+          50.942598,
+          6.962109
+        ],
+        [
+          50.942645,
+          6.962211
+        ],
+        [
+          50.942793,
+          6.962284
+        ],
+        [
+          50.942939,
+          6.962243
+        ],
+        [
+          50.94308,
+          6.961654
+        ]
+      ],
+      "base": 5,
+      "top": 26,
+      "roof": "dome",
+      "roofHeight": 19,
+      "wall": "#2f5fae",
+      "roofColor": "#2f5fae",
+      "windows": "none"
+    }
+  ]
+}

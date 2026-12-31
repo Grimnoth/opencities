@@ -1,0 +1,18 @@
+{
+  "id": "w123197656",
+  "name": "Fàbrica Enric Pérez i Germà",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The map gives 14.2 m. The floor data distinguish a central four-level factory range from the low side strips. Estimated brick, window treatment and entrance. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3772443,2.1547442],[41.3770153,2.1550436],[41.3771815,2.1552591],[41.377406,2.1549657],[41.3773791,2.1549358],[41.3772848,2.1548041]],"top":4.14,"wall":"#ccaf89","windows":"separate","roofColor":"#b47a61"},
+    {"outline":[[41.3772758,2.1547953],[41.3770531,2.1550864],[41.377147,2.155213],[41.3773697,2.1549219]],"base":4.14,"top":14.2,"wall":"#a85f49","windows":"separate","roofColor":"#a16c53"},
+    {"outline":[[41.3772787,2.1547913],[41.3772749,2.1547964],[41.3773689,2.1549232],[41.3773728,2.1549181]],"base":0.01,"top":4.52,"wall":"#a16c53","windows":"none","roofColor":"#a16c53"},
+    {"outline":[[41.3773162,2.1548387],[41.377314,2.1548415],[41.3773375,2.1548732],[41.3773397,2.1548704]],"top":3.54,"wall":"#464445","windows":"none","roofColor":"#464445"},
+    {"outline":[[41.3772782,2.1547912],[41.377274,2.1547967],[41.3773687,2.1549244],[41.3773729,2.1549189]],"base":13.61,"top":14.21,"wall":"#ccaf89","windows":"none","roofColor":"#ccaf89"}
+  ]
+}

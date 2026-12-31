@@ -1,0 +1,18 @@
+{
+  "id": "w249403861",
+  "name": "18 Carrer de Villarroel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n4032392879. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3815023,2.1618444],[41.3814035,2.1619701],[41.3814035,2.1620899],[41.3816865,2.1620899],[41.3816371,2.162018]],"top":25,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3814025,2.1619808],[41.3814025,2.1620392],[41.3814042,2.1620392],[41.3814042,2.1619808]],"top":3.81,"wall":"#b69a7c","windows":"none","roofColor":"#b69a7c"},
+    {"outline":[[41.3814016,2.1619828],[41.3814016,2.1619974],[41.3814028,2.1619974],[41.3814028,2.1619828]],"top":3.5,"wall":"#485456","windows":"none","roofColor":"#485456"},
+    {"outline":[[41.3814018,2.1619994],[41.3814018,2.1620372],[41.3814028,2.1620372],[41.3814028,2.1619994]],"base":0.46,"top":3.5,"wall":"#485456","windows":"none","roofColor":"#485456"}
+  ]
+}

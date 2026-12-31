@@ -1,11 +1,8 @@
-// Landmarks of Valdivia, in code: the submarine O'Brien, Torreón Los Canelos, the roofs of the river market, the tower of Hotel Dreams, the bridges Pedro de Valdivia and Calle-Calle, the riverfront with its boats and sea lions, and the old center: the plaza and its bandstand, Torreón del Barro and two houses of the German settlers.
+// Landmarks of Valdivia, in code: the submarine O'Brien, Torreón Los Canelos, the roofs of the river market, the tower of Hotel Dreams, the bridges Pedro de Valdivia, Calle-Calle, Cau Cau and Río Cruces, the riverfront with its boats and sea lions, and the old center: Torreón del Barro and two houses of the German settlers. The Plaza de la República is in valdivia-plaza.mjs.
 // node site/scripts/art/valdivia.mjs OUT_FOLDER [places/cl/valdivia]
 // With the place's folder it also puts the hotel, the bridges and the riverfront on the map. Then run npm run new again, as LESSONS.md says, so the ground and the roads follow the bridges.
 // Outlines are OpenStreetMap's. Shapes and colors come from openly licensed photos, listed in places/cl/valdivia/SOURCES.md. Heights are estimated.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { ShapeUtils, Vector2 } from "three";
-import { groundFrom } from "../../../packages/opencities/src/builder/bridges.mjs";
-import { project } from "../../../packages/opencities/src/builder/geo.mjs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { addLandmark } from "../../../packages/opencities/src/builder/landmark.mjs";
 import { along, glb, mix, round, shape } from "./tools.mjs";
 
@@ -114,12 +111,12 @@ async function add(file, s, o, plain) {
 
 // The bridges. Each is a girder that is deep over its two river piers and thin in the middle of its spans, between two thick piers near the banks.
 /** `ends` are OpenStreetMap's, with the road's height above the map's zero. `s` runs from the first to the second, and `m` to the right. */
-async function bridge(file, { ends, rise, piers, left, right, face, soffit, stone, water, walks, lamps, ...o }) {
+async function bridge(file, { ends, rise, piers, left, right, face, soffit, stone, water, walks, lamps, thin = 1.7, deep = 6.8, thick = [4.5, 6.5], ...o }) {
   const s = shape(), KY = 111320, KX = KY * cos(rad(ends[0][0])), [A, B] = ends, dx = (B[1] - A[1]) * KX, dy = (B[0] - A[0]) * KY, long = Math.hypot(dx, dy), e = dx / long, n = dy / long;
   const road = (t) => mix(A[2], B[2], t / long) + rise * 4 * (t / long) * (1 - t / long), base = Math.round(road(long / 2) * 10) / 10;
   const p = (t, m, h) => { const k = t - long / 2; return [k * e + m * n, h - base, -(k * n - m * e)]; };
   // How far the girder reaches under the road.
-  const [a, b, c, d] = piers, thin = 1.7, deep = 6.8, bow = (x) => thin + (deep - thin) * (1 - Math.min(1, x)) ** 2;
+  const [a, b, c, d] = piers, bow = (x) => thin + (deep - thin) * (1 - Math.min(1, x)) ** 2;
   const depth = (t) => (t <= a || t >= d ? 1.6 : t < b ? bow((b - t) / (b - a)) : t > c ? bow((t - c) / (d - c)) : bow(Math.min(t - b, c - t) / ((c - b) / 2)));
   const stops = [...new Set([0, a / 2, a, ...[[a, b], [b, c], [c, d]].flatMap(([x, y]) => Array.from({ length: 16 }, (_, i) => mix(x, y, (i + 1) / 16))), (d + long) / 2, long])];
   /** A long solid between two sides, from `top` down to `low`. */
@@ -132,8 +129,8 @@ async function bridge(file, { ends, rise, piers, left, right, face, soffit, ston
   for (const [l, r] of [[left + 0.9, left + 1.7], [right - 1.7, right - 0.9]]) run(face, l, r, (t) => road(t) - 0.6, (t) => road(t) - depth(t), soffit);
   for (const [l, r] of walks) run("concrete #a9a79f", l, r, (t) => road(t) + 0.1, (t) => road(t) - 0.8);
   const block = (t, thick, l, r, top) => s.skin(stone, [water - 3, top].map((h) => [p(t - thick / 2, l, h), p(t - thick / 2, r, h), p(t + thick / 2, r, h), p(t + thick / 2, l, h)].toReversed()));
-  for (const t of [a, d]) block(t, 4.5, left + 0.3, right - 0.3, road(t) - 0.6);
-  for (const t of [b, c]) block(t, 6.5, left - 0.2, right + 0.2, road(t) - deep + 0.3);
+  for (const t of [a, d]) block(t, thick[0], left + 0.3, right - 0.3, road(t) - 0.6);
+  for (const t of [b, c]) block(t, thick[1], left - 0.2, right + 0.2, road(t) - deep + 0.3);
   // Railings, with a post every 4 m, and lamps.
   for (const m of [left + 0.12, right - 0.12]) {
     for (let t = 1; t < long; t += 4) s.bar("metal #4a5356", p(t, m, road(t)), p(t, m, road(t) + 1.15), 0.1);
@@ -148,6 +145,55 @@ const concrete = { face: "concrete #b7b1a2", soffit: "concrete #a39c8b", stone: 
 await bridge("pedro", { ends: [[-39.811238, -73.25046, 8], [-39.8117886, -73.2474653, 7.4]], rise: 3.8, piers: [42, 102, 172, 226], left: -6, right: 6, walks: [[-6, -4.4], [4.4, 6]], lamps: [-5.7, 5.7], water: 0, width: 12, ...concrete, building: "w434943015", name: "Puente Pedro de Valdivia", notes: `The ends and the 12 m width are OpenStreetMap's. ${guess}` });
 await bridge("calle-1", { ends: [[-39.8175496, -73.227932, 6], [-39.8188907, -73.229873, 7.5]], rise: 3.6, piers: [22, 78, 148, 202], left: -3.7, right: 4.9, walks: [[-3.7, -3.4], [3.3, 4.9]], lamps: [4.6], water: 0, width: 7.4, face: "concrete #d3d1c8", soffit: "concrete #b5b2a8", stone: "concrete #958f82", building: "w38063073", name: "Puente Calle-Calle 1", notes: `The bridge of 1945. Its ends are OpenStreetMap's. ${guess}` });
 await bridge("calle-2", { ends: [[-39.818972, -73.2298, 7.5], [-39.8175924, -73.2278634, 6]], rise: 3.6, piers: [23, 78, 148, 203], left: -3.7, right: 4.9, walks: [[-3.7, -3.4], [3.3, 4.9]], lamps: [4.6], water: 0, width: 7.4, face: "metal #7f97ae", soffit: "metal #c9ced0", stone: "concrete #958f82", building: "w103424341", name: "Puente Calle-Calle 2", notes: `The steel and concrete bridge of 1997, beside the older one. Its ends are OpenStreetMap's. ${guess}` });
+
+await bridge("cau-cau", { ends: [[-39.8017649, -73.252586, 7.6], [-39.8004016, -73.2517852, 7.6]], rise: 1.4, piers: [3, 50, 120, 163.5], left: -6.5, right: 6.5, thin: 1.5, deep: 3.2, thick: [2, 13], walks: [[-6.5, -4.4], [4.4, 6.5]], lamps: [-6.2, 6.2], water: 0, width: 13, face: "metal #d5d9da", soffit: "metal #aab1b4", stone: "concrete #7d8b96", building: "w206800855", name: "Puente Cau Cau", notes: "The drawbridge, drawn closed and plain, because it is recent. Its ends are OpenStreetMap's. The 70 m between its two river piers and its 165 m in total are from a forensic engineering study. The 13 m width, the depths, the colors and the road's height over the water are estimated from openly licensed photos." });
+
+// The control tower of Puente Cau Cau: a shaft, a cabin that widens upward under a low roof, and a mast.
+{
+  const s = shape(), white = "paint #dfe3e4", rows = [[0, 1.3], [14.3, 1.3], [19.4, 4.9]], ring = (u, r) => Array.from({ length: 12 }, (_, i) => [r * cos(rad(i * 30)), u, r * sin(rad(i * 30))]).toReversed();
+  s.skin(white, rows.map(([u, r]) => ring(u, r)));
+  s.skin("glass #42565f", [[19.4, 4.9], [21.3, 5.7]].map(([u, r]) => ring(u, r)));
+  s.skin("metal #aeb6b9", [[21.3, 6.1], [21.7, 6.1], [24.6, 1]].map(([u, r]) => ring(u, r)));
+  s.skin(white, [[24.4, 0.95], [50, 0.45], [50, 0.12], [54, 0.08]].map(([u, r]) => ring(u, r)));
+  await add("cau-cau-tower", s, { building: "n5065130731", name: "Torre de Control del Puente Cau Cau", at: [-39.8007796, -73.2516494], notes: "A plain shape, because the tower is recent. OpenStreetMap has its place. A travel page gives 54 m, which fits an openly licensed photo. The other sizes are estimated from the photo." });
+}
+
+// Puente Río Cruces: 13 spans of 35 m on twelve piers like the letter A. The road climbs evenly from both banks to a rounded crown.
+{
+  const A = [-39.8238441, -73.2635149], B = [-39.8269809, -73.2673578], s = shape(), KY = 111320, KX = KY * cos(rad(A[0])), dx = (B[1] - A[1]) * KX, dy = (B[0] - A[0]) * KY, long = Math.hypot(dx, dy), e = dx / long, n = dy / long;
+  const span = 35, first = (long - 13 * span) / 2, crown = first + 8.5 * span, half = span / 2, grade = 0.06, W = 5.2;
+  /** The road's height over the river. It is 20.7 m at the two piers beside the crown. */
+  const road = (t) => { const x = Math.abs(t - crown); return x < half ? 20.7 + (grade * (half ** 2 - x ** 2)) / span : 20.7 - grade * (x - half); };
+  const base = Math.round(road(long / 2) * 10) / 10, p = (t, m, h) => { const k = t - long / 2; return [k * e + m * n, h - base, -(k * n - m * e)]; };
+  const stops = [...new Set([0, ...Array.from({ length: 53 }, (_, i) => first + (i * span) / 4), long])];
+  const run = (m, l, r, top, low) => stops.slice(1).forEach((t, i) => { const [a, b] = [stops[i], t].map((v) => [p(v, l, road(v) + low), p(v, r, road(v) + low), p(v, r, road(v) + top), p(v, l, road(v) + top)]); for (let k = 0; k < 4; k++) s.quad(m, a[(k + 1) % 4], a[k], b[k], b[(k + 1) % 4]); });
+  const slab = "concrete #a8a294", stone = "concrete #a99a7e", green = "metal #3f9068";
+  run(slab, -W, W, -0.3, -0.75);
+  for (const k of [-1, 1]) { run(slab, ...(k < 0 ? [-W, -4] : [4, W]), 0.1, -0.35); run(green, k * 2.9 - 0.2, k * 2.9 + 0.2, -0.7, -2.7); run(green, k * 2.9 - 0.45, k * 2.9 + 0.45, -2.62, -2.75); }
+  const block = (m, t, thick, l, r, low, top) => s.skin(m, [low, top].map((h) => [p(t - thick / 2, l, h), p(t - thick / 2, r, h), p(t + thick / 2, r, h), p(t + thick / 2, l, h)].toReversed()));
+  for (let i = 1; i < 13; i++) {
+    const t = first + i * span, cap = road(t) - 2.75, wide = 2 + (cap - 4.3) * 0.17, mid = mix(2.7, cap - 1.6, 0.45);
+    block(stone, t, 1.9, -3.9, 3.9, cap - 0.8, cap);
+    block(stone, t, 1.9, -2.9, 2.9, cap - 1.6, cap - 0.75);
+    for (const k of [-1, 1]) {
+      s.bar(stone, p(t, k * wide, 2.6), p(t, k * 1.9, cap - 1.5), 1.5);
+      block(stone, t, 3, k * (wide - 0.2) - 1.5, k * (wide - 0.2) + 1.5, -3, 1.2);
+    }
+    if (cap > 7) s.bar(stone, p(t, -mix(wide, 1.9, 0.45), mid), p(t, mix(wide, 1.9, 0.45), mid), 1.1);
+    block(stone, t, 4.4, -wide - 2, wide + 2, 1.1, 2.7);
+    for (const k of [-1, 1]) block("paint #e4e4dc", t, 0.9, k * (W - 0.15) - 0.15, k * (W - 0.15) + 0.15, road(t), road(t) + 1.35);
+  }
+  for (const t of [first, long - first]) block(stone, t, 2, -W + 0.2, W - 0.2, -1, road(t) - 0.7);
+  for (const k of [-1, 1]) {
+    const m = k * (W - 0.15);
+    for (let t = first + 1.75; t < long - first; t += 3.5) s.bar(green, p(t, m, road(t)), p(t, m, road(t) + 1.15), 0.16);
+    for (const u of [0.45, 0.8, 1.12]) for (let i = 1; i < stops.length; i++) s.bar(green, p(stops[i - 1], m, road(stops[i - 1]) + u), p(stops[i], m, road(stops[i]) + u), 0.09);
+  }
+  // Lamps stand on both sides in turn.
+  for (let t = first + 14, k = 1; t < long - first; t += 28, k = -k) { const m = k * (W - 0.4), h = road(t); s.bar("metal #c3c7c5", p(t, m, h), p(t, m, h + 10), 0.18); s.bar("metal #c3c7c5", p(t, m, h + 10), p(t, m - k * 1.8, h + 10.2), 0.12); s.bar("lamp #ffe2ad", p(t, m - k * 1.3, h + 10.1), p(t, m - k * 2.1, h + 10.18), 0.3, 0.14); }
+  const six = (v) => Math.round(v * 1e6) / 1e6, spot = (t) => [six(mix(A[0], B[0], t / long)), six(mix(A[1], B[1], t / long))];
+  await add("rio-cruces", s, { building: "w127349995", name: "Puente Río Cruces", at: spot(long / 2), road: { height: base, width: 10.4, ends: [spot(0), spot(long)], along: Array.from({ length: 21 }, (_, i) => [...spot((i / 20) * long), Math.round(road((i / 20) * long) * 10) / 10]) }, notes: "The bridge of 1987. Its ends are OpenStreetMap's. Wikipedia gives 13 spans of 35 m and a width of 10.4 m. The heights are measured against the 35 m spans in an openly licensed photo, where the road is about 21 m over the river. Which span is the highest, the piers' sizes and the colors are estimated from photos." });
+}
 
 // The riverfront. Spots are meters east and north of the map's center. Height 0 is the river.
 {
@@ -230,26 +276,7 @@ await bridge("calle-2", { ends: [[-39.818972, -73.2298, 7.5], [-39.8175924, -73.
   };
   /** A window with a frame, on a wall that faces forward or to a side. */
   const pane = (s, frame, glass, p, f, r, u, w, h, turn = 0) => { const at = (x, y, out) => (turn ? p(f + x, r + turn * out, y) : p(f + out, r + x, y)); s.bar(frame, at(0, u, 0.04), at(0, u + h, 0.04), ...(turn ? [w + 0.3, 0.1] : [0.1, w + 0.3])); s.bar(glass, at(0, u + 0.15, 0.08), at(0, u + h - 0.15, 0.08), ...(turn ? [w, 0.1] : [0.1, w])); s.bar(frame, at(0, u + 0.1, 0.14), at(0, u + h - 0.1, 0.14), 0.08); };
-  const glass = "glass #3d4d54", iron = "paint #ebeae4";
-
-  // The bandstand in the Plaza de la República: eight sides, an iron railing, and a teal roof with an onion and a spire.
-  {
-    const s = shape(), teal = "copper #2c8794", rim = "paint #e4e6e1", stone = "stone #b3aea2", R = 5.05, spot = (i, r, u) => { const a = ((i + 0.5) / 8) * 2 * PI; return [r * cos(a), u, -r * sin(a)]; }, ring = (r, u) => Array.from({ length: 8 }, (_, i) => spot(i, r, u));
-    s.skin(stone, [ring(4.7, -0.6), ring(4.7, 0.8)]);
-    s.skin(rim, [ring(4.5, 3.85), ring(R, 3.95), ring(R, 4.2)], { base: true });
-    s.skin(teal, [[R, 4.2], [4.3, 4.65], [3.5, 5.25], [2.75, 5.85], [2.05, 6.25], [2.0, 6.35], [2.25, 6.7], [2.2, 7.05], [1.75, 7.45], [1.0, 7.75], [0.5, 8.15], [0.27, 8.8], [0.05, 9.9]].map(([r, u]) => ring(r, u)));
-    // The steps are on the southwest side.
-    for (let i = 0; i < 8; i++) {
-      const steps = i === 4;
-      s.bar(iron, spot(i, 4.4, 0.8), spot(i, 4.4, 3.9), 0.16);
-      for (const [t, up] of [[0.12, 3.9], [0.88, 3.9]]) { const q = (u) => spot(i, 4.4, u).map((v, k) => mix(v, spot(i + 1, 4.4, u)[k], t)); s.bar(iron, q(0.8), q(up), 0.09); }
-      s.bar(iron, spot(i, 4.4, 3.45), spot(i + 1, 4.4, 3.45), 0.07, 0.25);
-      if (steps) { for (let k = 0; k < 4; k++) { const out = 4.4 + k * 0.38, u = 0.7 - k * 0.2, m = (d) => { const a = spot(i, out / cos(PI / 8), u), b = spot(i + 1, out / cos(PI / 8), u); return a.map((v, j) => mix(v, b[j], d)); }; s.bar(stone, m(0.14), m(0.86), 0.42, 0.24); } continue; }
-      for (const u of [0.95, 1.7]) s.bar(iron, spot(i, 4.4, u), spot(i + 1, 4.4, u), 0.07);
-      for (let k = 1; k < 12; k++) { const q = (u) => spot(i, 4.4, u).map((v, j) => mix(v, spot(i + 1, 4.4, u)[j], k / 12)); s.bar(iron, q(0.95), q(1.7), 0.04); }
-    }
-    await add("glorieta", s, { building: "w463192319", name: "Glorieta de la Plaza de la República", at: [-39.814188, -73.24583], open: true, notes: "The outline is OpenStreetMap's. Its 6 m seems to leave out the onion and the spire, which are drawn to 9.9 m, estimated from openly licensed photos. The side with the steps is a guess." });
-  }
+  const glass = "glass #3d4d54";
 
   // Torreón del Barro: stouter than Los Canelos, on a flower bed at street level.
   {
@@ -292,18 +319,4 @@ await bridge("calle-2", { ends: [[-39.818972, -73.2298, 7.5], [-39.8175924, -73.
     for (const r of [-5.7, -2.9, 0, 2.9, 5.7]) pane(s, pale, glass, p, 8.4, r, 7.1, 2, 1.4);
     await add("verde", s, { building: "w775810846", id: "casona-yungay", name: "Casona de la calle Yungay", at: [-39.817117, -73.248396], notes: "The outline is OpenStreetMap's. The front follows an openly licensed photo, and its heights are estimated from it. The sides and the back aren't in it and are plain." });
   }
-}
-
-// The Plaza de la República is paved around four lawns. The paving follows the map's ground, so run this again when that changes.
-if (folder && existsSync(`${folder}/scene.json`)) {
-  const outline = [[-39.814591, -73.2462722], [-39.8146029, -73.2462465], [-39.8146166, -73.2461455], [-39.814649, -73.2459543], [-39.8146742, -73.2458052], [-39.8146652, -73.2457672], [-39.8146428, -73.2457378], [-39.814014, -73.2455585], [-39.8138346, -73.2455098], [-39.8137926, -73.2455417], [-39.8137626, -73.2457136], [-39.81373, -73.2459063], [-39.8137155, -73.2459984], [-39.8137434, -73.246048], [-39.8145605, -73.2462854]];
-  const lawns = [[[-39.8142857, -73.2460579], [-39.8143416, -73.2460069], [-39.8143858, -73.2460211], [-39.8144126, -73.2460201], [-39.81443, -73.245989], [-39.8144322, -73.2459201], [-39.8144728, -73.2458956], [-39.8144894, -73.2459343], [-39.8145365, -73.2459494], [-39.8145139, -73.2461067], [-39.8144749, -73.2461277], [-39.8144554, -73.2460975], [-39.8144249, -73.2460956], [-39.8144032, -73.2461135], [-39.8143879, -73.2460833], [-39.8143633, -73.2460796], [-39.8143394, -73.2461003], [-39.8143249, -73.2460701]], [[-39.8142901, -73.2459414], [-39.8142596, -73.2459303], [-39.8142634, -73.2459085], [-39.8142775, -73.2459], [-39.8142871, -73.2458184], [-39.8142767, -73.2457828], [-39.8142741, -73.2457741], [-39.8142815, -73.2457687], [-39.8143135, -73.2457944], [-39.81435, -73.245774], [-39.814364, -73.2457991], [-39.8143913, -73.2458064], [-39.8144087, -73.2457944], [-39.8144259, -73.2458189], [-39.8144596, -73.2458136], [-39.8144563, -73.2458435], [-39.8144136, -73.2458734], [-39.8143939, -73.2458596], [-39.8143676, -73.2458467], [-39.814333, -73.2458775], [-39.814328, -73.2458867], [-39.8143219, -73.2459448], [-39.814302, -73.2459593]], [[-39.8140593, -73.2458738], [-39.814067, -73.2458502], [-39.8140567, -73.2458283], [-39.8140567, -73.2457996], [-39.8140826, -73.2457479], [-39.8141102, -73.2457142], [-39.8139056, -73.2456535], [-39.8139021, -73.2456681], [-39.8139375, -73.2457299], [-39.8139522, -73.2457513], [-39.8139671, -73.2457426], [-39.8139841, -73.2457446], [-39.8139994, -73.2457578], [-39.8140109, -73.24578], [-39.8140126, -73.2458064], [-39.8140014, -73.2458322], [-39.8139936, -73.2458491], [-39.8140135, -73.2458839], [-39.8140312, -73.2458687]], [[-39.8140083, -73.245957], [-39.8139677, -73.2458918], [-39.8139418, -73.2459154], [-39.8139142, -73.2458963], [-39.8138901, -73.2458704], [-39.8138788, -73.2458345], [-39.8138762, -73.2458052], [-39.8138909, -73.2457738], [-39.8138754, -73.2457344], [-39.8138226, -73.2457168], [-39.8137912, -73.2459253], [-39.8138029, -73.2459491], [-39.8139833, -73.2459941]]];
-  const { center } = JSON.parse(readFileSync(`${folder}/place.json`, "utf8")), up = groundFrom(JSON.parse(readFileSync(`${folder}/scene.json`, "utf8")).hills), q = project(center);
-  const home = [-39.81419, -73.24589], spot = ([lat, lon]) => q.to({ lat, lon }), [hx, hy] = spot(home), foot = up([hx, hy]), s = shape(), paving = "stone #b9b1a2";
-  const flat = (ring, turn) => { const l = ring.map((c) => new Vector2(...spot(c))); return ShapeUtils.isClockWise(l) === turn ? l : l.reverse(); }, edge = flat(outline, false), holes = lawns.map((l) => flat(l, true)), all = [edge, ...holes].flat();
-  const at = ([x, y]) => [(x - hx) / 2, up([x, y]) - foot + 0.15, (hy - y) / 2], half = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], long = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  // The longest side is halved until every piece is small enough to lie on the ground.
-  const lay = (a, b, c) => { const [ab, bc, ca] = [long(a, b), long(b, c), long(c, a)], most = Math.max(ab, bc, ca); if (most < 16) return s.tri(paving, at(a), at(b), at(c)); if (most === ab) { lay(a, half(a, b), c); lay(half(a, b), b, c); } else if (most === bc) { lay(a, b, half(b, c)); lay(a, half(b, c), c); } else { lay(a, b, half(c, a)); lay(half(c, a), b, c); } };
-  for (const t of ShapeUtils.triangulateShape(edge, holes)) lay(...t.map((i) => [all[i].x, all[i].y]));
-  await add("plaza", s, { building: "w103403002", name: "Plaza de la República", at: home, open: true, terrainFit: true, notes: "The outline and the lawns are OpenStreetMap's. The color of the paving is estimated from openly licensed photos." });
 }

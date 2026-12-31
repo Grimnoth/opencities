@@ -182,7 +182,7 @@ wing(-68.9, -SIDE, SOUTH, -38.5, { S: [2], N: [2], W: [4] });
 // ---------------------------------------------------------------- on the map
 const gate = (...ends) => ({ width: 3.2, height: 5, ends: ends.map((p) => latLon(...p)) });
 await save({
-  id: "royal-palace", name: "Royal Palace", building: "r34394", source: SELF, credit: "OpenCities, the Royal Palace in Stockholm drawn in code",
+  id: "royal-palace", name: "Royal Palace", building: "r34394", source: SELF, credit: "Landmark drawings for OpenCities, by jgerell",
   gates: [gate([-60, AXIS], [-37.4, AXIS]), gate([0, -64.6], [0, -43]), gate([0, 62.6], [0, 43])],
   notes: "Drawn in code. The plan is from OpenStreetMap. Heights count from the paving of the inner courtyard, which lies about 11 m above the quays, so the model is lower than the 47 m to the top of the flagpole that the Royal Palaces give for the north front. The heights of the floors, wings and roofs, the windows, statues and colors are estimated from openly licensed photos and from the architect's own plans on Wikimedia Commons, listed in SOURCES.md. The statues are simple figures. Architects: Nicodemus Tessin the Younger and Carl Hårleman.",
 });

@@ -1,0 +1,16 @@
+{
+  "id": "r17387233",
+  "name": "Edifici a prop del passeig de Montjuïc",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.372115,2.1672504],[41.3721419,2.1671965],[41.3720925,2.1671426],[41.3719488,2.1674539],[41.3719578,2.1674659],[41.3720027,2.1674958],[41.372088,2.1673102],[41.3720701,2.1672923],[41.3720746,2.1672803],[41.3720925,2.1672982],[41.3721105,2.1672623],[41.3720925,2.1672444],[41.372097,2.1672324]],"top":4,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3719976,2.1673482],[41.3720227,2.167376],[41.3720486,2.167396],[41.372088,2.1673102],[41.3720703,2.1672925],[41.3720979,2.1672333],[41.3720635,2.1672055]],"base":4,"top":24.5,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3720635,2.1672055],[41.3720979,2.1672333],[41.3721156,2.1672491],[41.3721412,2.1671956],[41.3720924,2.1671429]],"base":4,"top":21.08,"wall":"#d3b88c","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

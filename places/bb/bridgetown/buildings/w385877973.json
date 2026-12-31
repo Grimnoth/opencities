@@ -1,0 +1,37 @@
+{
+  "id": "w385877973",
+  "name": "Tom Adams Financial Centre",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/385877973",
+    "https://sites.research.google/gr/open-buildings/temporal/",
+    "https://en.wikipedia.org/wiki/Central_Bank_of_Barbados",
+    "https://www.centralbank.org.bb/news/general-press-release/central-bank-of-barbados-announces-comprehensive-renovation-of-tom-adams-financial-centre"
+  ],
+  "notes": "The outline is OpenStreetMap's, which gives 8 floors, while Wikipedia gives ten. No published height was found, so 33.5 m follows Google Open Buildings 2.5D Temporal (2023, CC BY 4.0), which is good to a few meters. The Central Bank announced a four-year renovation of the outside in February 2025, which isn't shown. The colors and windows are estimated.",
+  "sections": [
+    {
+      "outline": [
+        [
+          13.0987583,
+          -59.6126571
+        ],
+        [
+          13.0983956,
+          -59.6128415
+        ],
+        [
+          13.0985909,
+          -59.6132466
+        ],
+        [
+          13.0989536,
+          -59.6130623
+        ]
+      ],
+      "top": 33.5,
+      "wall": "#d8d0c0",
+      "windows": "auto"
+    }
+  ]
+}

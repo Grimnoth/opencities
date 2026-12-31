@@ -91,3 +91,23 @@ export function mergeHouses(houses, lines, h, wanted, up = null, square = false)
   for (const [k, list] of groups) split(list, k);
   return out;
 }
+
+const turn = (a, b, c) => Math.sign((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+/** Whether two walls of an outline cross each other. */
+const crossed = (r) => r.some((a, i) => { const b = r[(i + 1) % r.length]; for (let j = i + 2; j < r.length; j++) { if (!i && j === r.length - 1) continue; const c = r[j], d = r[(j + 1) % r.length]; if (turn(a, b, c) * turn(a, b, d) < 0 && turn(c, d, a) * turn(c, d, b) < 0) return true; } return false; });
+
+/** The same blocks with fewer corners, for a city that would take too much graphics memory. An outline may stray another `stray` meters, as long as it keeps about the same ground and never crosses itself, and a block smaller than `least` square meters goes. Houses that keep their true walls have a `from` and stay as they are. */
+export function lighter(blocks, { stray, least }) {
+  return blocks.flatMap((b) => {
+    if (b.from) return [b];
+    if (Math.abs(area(b.ring)) < least) return [];
+    const r = b.ring, far = r.reduce((f, p, i) => (Math.hypot(p[0] - r[0][0], p[1] - r[0][1]) > Math.hypot(r[f][0] - r[0][0], r[f][1] - r[0][1]) ? i : f), 0);
+    if (r.length < 6) return [b];
+    // A winding outline can cross itself when it gets plainer, so it then strays less, or stays as it was.
+    for (const off of [stray * 2, stray, stray / 2]) {
+      const ring = [...simplify(r.slice(0, far + 1), off).slice(0, -1), ...simplify([...r.slice(far), r[0]], off).slice(0, -1)];
+      if (ring.length > 3 && Math.abs(area(ring) / area(r) - 1) < 0.25 && !crossed(ring)) return [{ ...b, ring }];
+    }
+    return [b];
+  });
+}

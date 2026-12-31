@@ -1,0 +1,20 @@
+{
+  "id": "16th-street-2",
+  "name": "16th Street",
+  "building": "w907240286",
+  "by": "andyszy",
+  "at": [
+    39.747193,
+    -104.994802
+  ],
+  "source": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/denver-16th-street.mjs",
+  "license": "MIT",
+  "near": true,
+  "partly": true,
+  "replaces": [],
+  "open": true,
+  "notes": "Part 2 of 4 of 16th Street's granite, from Market Street to Broadway. The pattern is from openly licensed photos of 2025, after the street was rebuilt: light squares with red hearts, turned like diamonds on charcoal, which shrink toward the shops. Their size, 1.45 m for the largest, is estimated from people in the photos. The paving between the bus lanes' two rough bands is simplified, and the same pattern runs through every block. Left out: planters, lamps, patios and the curbs at bus stops.",
+  "terrainFit": true,
+  "corners": [-1374,-23,1537,-84,0,-84,-8,1,-160,168,0,169,-244,0,-93,395,4,-58,-168,0,-169,152,5,-151,168,1,168,-16,4,-319,168,1,168,-93,1,-244,169,0,169,-9,1,-160,84,0,84,-168,0,-168,321,1,16,-84,-1,83,82,4,-417,-250,-3,249,334,3,-165,84,1,84,84,1,-83,-168,-1,-168,167,1,1,84,-1,84,-168,2,-168,251,-1,85,-168,1,-168,335,1,2,-84,0,-84,-84,0,-84,153,0,15,-84,0,-84,84,1,-84,84,-1,253,169,0,-169,-169,1,-168,169,2,-168,84,-2,252,85,5,-421,252,0,84,-83,1,-252,84,-1,84,84,0,84,90,1,-90,-84,0,-84,-2,1,-167,168,0,168,-250,0,-85,333,0,2,-168,1,-168,250,0,-82,-84,0,-84,165,1,-166,86,0,252,164,0,-333,84,0,84,-168,0,-168],
+  "faces": [["#89888a","plain",0,1,2,0,2,3,1,4,2,3,2,5,5,2,6,5,6,7,5,7,8,8,7,9,8,9,10,10,11,12,10,9,11,12,11,13,12,13,14,11,15,13,16,17,18,17,19,18,16,18,20,16,20,21,21,20,22,20,18,23,22,20,24,22,24,25,20,23,26,20,26,24,25,24,27,24,26,28,24,28,27,29,27,30,27,28,31,27,31,30,32,33,34,32,34,35,36,35,37,35,34,37,36,37,38,36,38,39,39,38,40,39,40,41,41,40,42,41,42,43,41,43,44,45,46,47,45,47,48,46,49,47,48,47,50,47,51,50,50,51,52,52,51,53,50,52,54,50,54,55,52,53,54,55,54,56,55,56,57,54,58,56]]
+}

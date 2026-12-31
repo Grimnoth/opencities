@@ -1,0 +1,134 @@
+{
+ "id": "w119061312",
+ "name": "Rennaissance TWO",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 92,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/119061312"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.980647,
+     -81.25283
+    ],
+    [
+     42.980548,
+     -81.252781
+    ],
+    [
+     42.980535,
+     -81.252811
+    ],
+    [
+     42.980297,
+     -81.252688
+    ],
+    [
+     42.980422,
+     -81.252197
+    ],
+    [
+     42.980427,
+     -81.252197
+    ],
+    [
+     42.980454,
+     -81.252087
+    ],
+    [
+     42.980463,
+     -81.252093
+    ],
+    [
+     42.980499,
+     -81.25197
+    ],
+    [
+     42.98084,
+     -81.25213
+    ]
+   ],
+   "top": 69,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.980713,
+     -81.252154
+    ],
+    [
+     42.980557,
+     -81.252723
+    ],
+    [
+     42.980317,
+     -81.252599
+    ],
+    [
+     42.980474,
+     -81.252031
+    ]
+   ],
+   "base": 69,
+   "top": 83.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.980687,
+     -81.252249
+    ],
+    [
+     42.980583,
+     -81.252627
+    ],
+    [
+     42.980346,
+     -81.252505
+    ],
+    [
+     42.980451,
+     -81.252127
+    ]
+   ],
+   "base": 83.5,
+   "top": 88,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.980665,
+     -81.252342
+    ],
+    [
+     42.980614,
+     -81.252528
+    ],
+    [
+     42.980372,
+     -81.252403
+    ],
+    [
+     42.980423,
+     -81.252217
+    ]
+   ],
+   "base": 88,
+   "top": 92,
+   "windows": "none"
+  }
+ ]
+}

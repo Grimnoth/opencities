@@ -1,0 +1,90 @@
+{
+ "id": "w400317021",
+ "name": "Unnamed building",
+ "by": "trxphxle",
+ "facts": {
+  "height": {
+   "value": 9,
+   "source": "https://www.usgs.gov/3d-elevation-program",
+   "checked": "2026-12-27"
+  }
+ },
+ "notes": "OpenStreetMap gives 23 floors, but the 2018 laser scan and the buildings around it show a low one. Its floors were most likely mistyped.",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/400317021",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "sections": [
+  {
+   "outline": [
+    [
+     32.0783338,
+     -81.0845125
+    ],
+    [
+     32.0782754,
+     -81.0845337
+    ],
+    [
+     32.0783024,
+     -81.0846291
+    ],
+    [
+     32.0782844,
+     -81.0846344
+    ],
+    [
+     32.0782979,
+     -81.0846821
+    ],
+    [
+     32.0782889,
+     -81.0846874
+    ],
+    [
+     32.0782889,
+     -81.0847033
+    ],
+    [
+     32.0782979,
+     -81.0847351
+    ],
+    [
+     32.078226,
+     -81.0847563
+    ],
+    [
+     32.0782125,
+     -81.0847086
+    ],
+    [
+     32.0782575,
+     -81.0846927
+    ],
+    [
+     32.078244,
+     -81.0846556
+    ],
+    [
+     32.0782036,
+     -81.0846662
+    ],
+    [
+     32.0781586,
+     -81.0844754
+    ],
+    [
+     32.0783158,
+     -81.0844224
+    ],
+    [
+     32.0783383,
+     -81.0845125
+    ]
+   ],
+   "base": 0,
+   "top": 9,
+   "windows": "separate"
+  }
+ ]
+}

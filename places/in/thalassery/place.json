@@ -1,0 +1,189 @@
+{
+  "id": "in/thalassery",
+  "name": "Thalassery",
+  "region": "Kerala",
+  "country": "India",
+  "names": {
+    "zh": {
+      "name": "Thalassery",
+      "region": "喀拉拉邦"
+    },
+    "es": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "fr": {
+      "name": "Thalassery",
+      "region": "Kérala"
+    },
+    "ja": {
+      "name": "Thalassery",
+      "region": "ケーララ州"
+    },
+    "de": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "pt": {
+      "name": "Thalassery",
+      "region": "Querala"
+    },
+    "it": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "ko": {
+      "name": "Thalassery",
+      "region": "케랄라"
+    },
+    "hi": {
+      "name": "थालास्‍सेरी",
+      "region": "केरल"
+    },
+    "pl": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "ru": {
+      "name": "Thalassery",
+      "region": "Керала"
+    },
+    "he": {
+      "name": "Thalassery",
+      "region": "קרלה"
+    },
+    "fi": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "ar": {
+      "name": "تلاشيري",
+      "region": "كيرلا"
+    },
+    "id": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "tr": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "vi": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "ne": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    },
+    "th": {
+      "name": "Thalassery",
+      "region": "Kerala"
+    }
+  },
+  "kind": "city",
+  "center": [
+    11.757,
+    75.49
+  ],
+  "reach": 5000,
+  "population": 92558,
+  "populationSource": "https://www.openstreetmap.org/node/304002887",
+  "qualifies": "Thalassery has about 92,558 people.",
+  "osm": "node/304002887",
+  "wikidata": "Q367354",
+  "style": "thalassery",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 52929,
+    "drawn": 26000,
+    "recorded": 223,
+    "floors": 31,
+    "guessed": 25746,
+    "sections": 50,
+    "bridges": 99,
+    "trees": 60009,
+    "mappedTrees": 9,
+    "joined": 51393,
+    "blocks": 38972,
+    "canopy": 510951
+  },
+  "relief": 35,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      11.7481,
+      75.4866
+    ],
+    "facing": 60,
+    "distance": 420,
+    "rise": 0.45
+  },
+  "walk": { "at": [11.748543, 75.486798], "facing": 225 },
+  "landmarks": [
+    { "id": "w383475134", "name": "Thalassery Fort" },
+    { "id": "w389387875", "name": "Thalassery Pier" },
+    { "id": "w886603920", "name": "Gundert Bungalow", "wikidata": "Q115805698" },
+    { "id": "w713458745", "name": "Thiruvangad Temple", "wikidata": "Q7585676" },
+    { "id": "n1668662467", "name": "Overbury's Folly" }
+  ],
+  "private": [
+    "w735398424",
+    "w791514905",
+    "w804678357",
+    "w804680851",
+    "w805941386",
+    "w805995042",
+    "w805995052",
+    "w805995059",
+    "w806338476",
+    "w815715610",
+    "w879931194",
+    "w879931196",
+    "w880135761",
+    "w902571024",
+    "w908437155"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground, adjusted along the OpenStreetMap shoreline"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "rajivjc",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/thalassery.mjs",
+      "used": "Shape of Thalassery Fort"
+    }
+  ]
+}

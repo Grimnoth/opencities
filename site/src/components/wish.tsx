@@ -1,11 +1,14 @@
 "use client";
 import { type FormEvent, useEffect, useId, useState } from "react";
+import { buildersOf } from "@/lib/cities";
+import type { Claim } from "@/lib/claims";
 import { type City, lookUp, nameOf, WISHES } from "@/lib/world";
+import { titled } from "@/lib/results";
 import { useText } from "./text";
 
 /** "Add Lisbon to the map", with two ways: build it, or put it on the wish list and get one email on the day it is here. The wish list shows only for a city that the list of the world's cities knows. Without `onBuild`, somebody is building the city already. */
 export function AddCity({ name, onBuild, className = "" }: { name: string; onBuild?: (name: string) => void; className?: string }) {
-  const { t, language } = useText(), id = useId(), typed = name.trim(), title = typed.replace(/(^|\s)\p{Ll}/gu, (c) => c.toUpperCase()), asked = `${language}|${typed}`, [found, setFound] = useState<{ asked: string; cities: City[] }>({ asked: "", cities: [] }), [openFor, setOpenFor] = useState("");
+  const { t, language } = useText(), id = useId(), typed = name.trim(), title = titled(typed), asked = `${language}|${typed}`, [found, setFound] = useState<{ asked: string; cities: City[] }>({ asked: "", cities: [] }), [openFor, setOpenFor] = useState("");
   useEffect(() => {
     if (!WISHES) return;
     let here = true;
@@ -57,8 +60,8 @@ function Wish({ cities }: { cities: City[] }) {
 
 type Wanted = { city: string; name: string; people: number };
 let known: Promise<Wanted[]> | null = null;
-/** The cities that most people wait for, with a number for each. Pressing one leads to building it. Nothing shows while nobody waits. */
-export function MostWanted({ most, onPick, className = "" }: { most: number; onPick: (name: string) => void; className?: string }) {
+/** The cities that most people wait for, with a number for each. Pressing one leads to building it. With `claims`, it also says who is building one already. Nothing shows while nobody waits. */
+export function MostWanted({ most, onPick, claims = [], className = "" }: { most: number; onPick: (name: string) => void; claims?: Claim[]; className?: string }) {
   const { t, language } = useText(), [all, setAll] = useState<(Wanted & { shown: string })[]>([]);
   useEffect(() => {
     if (!WISHES) return;
@@ -68,10 +71,11 @@ export function MostWanted({ most, onPick, className = "" }: { most: number; onP
     return () => { here = false; };
   }, [most, language]);
   if (!all.length) return null;
+  const builders = buildersOf(all.map(({ name }) => ({ name, region: "", country: "" })), claims);
   return (
     <section className={className}>
       <h2 className="label px-3 pt-2 pb-1 text-muted">{t("wish.wanted")}</h2>
-      <ul>{all.map((w) => <li key={w.city}><button type="button" onClick={() => onPick(w.shown)} className="flex min-h-11 w-full items-center justify-between gap-4 rounded-lg px-3 text-start hover:bg-surface"><span className="min-w-0 truncate font-semibold">{w.shown}</span><span className="shrink-0 tabular-nums">{w.people}</span></button></li>)}</ul>
+      <ul>{all.map((w, i) => <li key={w.city}><button type="button" onClick={() => onPick(w.shown)} className="flex min-h-11 w-full items-center justify-between gap-4 rounded-lg px-3 text-start hover:bg-surface"><span className="min-w-0 py-1"><span className="block truncate font-semibold">{w.shown}</span>{builders[i] && <span className="block text-base break-words text-muted">{t("claims.by", { user: builders[i].user })}</span>}</span><span className="shrink-0 tabular-nums">{w.people}</span></button></li>)}</ul>
     </section>
   );
 }

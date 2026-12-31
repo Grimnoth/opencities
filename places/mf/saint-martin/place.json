@@ -1,0 +1,367 @@
+{
+  "id": "mf/saint-martin",
+  "name": "Saint Martin",
+  "region": null,
+  "country": "Saint Martin and Sint Maarten",
+  "names": {
+    "zh": {
+      "name": "圣马丁岛",
+      "region": null
+    },
+    "es": {
+      "name": "San Martín",
+      "region": null
+    },
+    "fr": {
+      "name": "Saint-Martin",
+      "region": null
+    },
+    "de": {
+      "name": "St. Martin",
+      "region": null
+    },
+    "it": {
+      "name": "Saint Martin",
+      "region": null
+    },
+    "ja": {
+      "name": "セント・マーチン島",
+      "region": null
+    },
+    "ko": {
+      "name": "세인트마틴섬",
+      "region": null
+    },
+    "pt": {
+      "name": "Ilha de São Martinho",
+      "region": null
+    },
+    "ru": {
+      "name": "Сен-Мартен",
+      "region": null
+    },
+    "ar": {
+      "name": "سانت مارتن",
+      "region": null
+    },
+    "hi": {
+      "name": "सेंट मार्टिन",
+      "region": null
+    },
+    "tr": {
+      "name": "Saint Martin",
+      "region": null
+    },
+    "he": {
+      "name": "סן מרטן",
+      "region": null
+    },
+    "fi": {
+      "name": "Saint-Martin",
+      "region": null
+    },
+    "id": {
+      "name": "Saint Martin",
+      "region": null
+    },
+    "vi": {
+      "name": "Saint Martin",
+      "region": null
+    },
+    "th": {
+      "name": "เกาะเซนต์มาร์ติน",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    18.063,
+    -63.08
+  ],
+  "reach": 8000,
+  "population": 73777,
+  "populationSource": "https://en.wikipedia.org/wiki/Saint_Martin_(island)",
+  "qualifies": "The whole island had 73,777 people in January 2019, north and south together.",
+  "osm": "relation/63064",
+  "wikidata": "Q25596",
+  "style": "saint-martin",
+  "maintainers": [
+    "demetree"
+  ],
+  "photos": [
+    1600,
+    3680,
+    8400
+  ],
+  "photoSpots": {
+    "near": [
+      18.0245,
+      -63.047
+    ],
+    "mid": [
+      18.066,
+      -63.085
+    ]
+  },
+  "counts": {
+    "mapped": 29624,
+    "drawn": 29624,
+    "recorded": 24982,
+    "floors": 375,
+    "guessed": 4267,
+    "sections": 28768,
+    "bridges": 14,
+    "trees": 60041,
+    "mappedTrees": 41,
+    "canopy": 725997
+  },
+  "relief": 214,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      18.0335,
+      -63.055
+    ],
+    "facing": 8,
+    "distance": 5200,
+    "rise": 0.32
+  },
+  "landmarks": [
+    {
+      "id": "w22901563",
+      "name": "Maho Beach",
+      "wikidata": "Q922921",
+      "shape": [
+        {
+          "ends": [
+            [
+              18.04,
+              -63.1208
+            ],
+            [
+              18.0386,
+              -63.1203
+            ]
+          ],
+          "width": 40,
+          "low": 0,
+          "high": 4
+        },
+        {
+          "ends": [
+            [
+              18.0407,
+              -63.1214
+            ],
+            [
+              18.04,
+              -63.1208
+            ]
+          ],
+          "width": 45,
+          "low": 0,
+          "high": 4
+        }
+      ],
+      "names": {
+        "zh": "瑪侯海灘",
+        "es": "Playa Maho",
+        "fr": "Maho Beach",
+        "ja": "マホ・ビーチ",
+        "de": "Maho Beach",
+        "pt": "Praia Maho",
+        "it": "Maho Beach",
+        "ko": "마호 해변",
+        "pl": "Plaża Maho",
+        "ru": "Махо",
+        "ar": "شاطئ ماهو",
+        "id": "Pantai Maho",
+        "vi": "Bãi biển Maho"
+      }
+    },
+    {
+      "id": "w261373945",
+      "name": "Philipsburg Courthouse",
+      "wikidata": "Q26678493",
+      "names": {
+        "fr": "Palais de justice de Philipsburg",
+        "de": "Gerichtsgebäude in Philipsburg"
+      }
+    },
+    {
+      "id": "n9374437978",
+      "name": "Pic Paradis",
+      "wikidata": "Q5919800",
+      "shape": [
+        {
+          "ends": [
+            [
+              18.0757,
+              -63.0499
+            ],
+            [
+              18.0793,
+              -63.0499
+            ]
+          ],
+          "width": 280,
+          "low": 330,
+          "high": 416
+        },
+        {
+          "ends": [
+            [
+              18.0742,
+              -63.0526
+            ],
+            [
+              18.0808,
+              -63.0526
+            ]
+          ],
+          "width": 280,
+          "low": 230,
+          "high": 345
+        },
+        {
+          "ends": [
+            [
+              18.0742,
+              -63.0472
+            ],
+            [
+              18.0808,
+              -63.0472
+            ]
+          ],
+          "width": 280,
+          "low": 230,
+          "high": 345
+        }
+      ],
+      "names": {
+        "zh": "帕拉迪斯峰",
+        "es": "Cima Paradis",
+        "fr": "Pic Paradis",
+        "ja": "ピク・パラディ",
+        "de": "Pic Paradis",
+        "pl": "Pic Paradis"
+      }
+    },
+    {
+      "id": "n542412470",
+      "name": "Fort Louis",
+      "wikidata": "Q3077924",
+      "names": {
+        "es": "Fuerte Louis",
+        "fr": "Fort Louis",
+        "pl": "Fort Louis"
+      }
+    },
+    {
+      "id": "w151155089",
+      "name": "Orient Bay",
+      "wikidata": "Q2879379",
+      "shape": [
+        {
+          "ends": [
+            [
+              18.0866,
+              -63.0193
+            ],
+            [
+              18.0901,
+              -63.0221
+            ]
+          ],
+          "width": 60,
+          "low": 0,
+          "high": 4
+        },
+        {
+          "ends": [
+            [
+              18.0845,
+              -63.0162
+            ],
+            [
+              18.0866,
+              -63.0193
+            ]
+          ],
+          "width": 60,
+          "low": 0,
+          "high": 4
+        },
+        {
+          "ends": [
+            [
+              18.0901,
+              -63.0221
+            ],
+            [
+              18.0964,
+              -63.024
+            ]
+          ],
+          "width": 60,
+          "low": 0,
+          "high": 4
+        }
+      ],
+      "names": {
+        "fr": "Baie-Orientale",
+        "de": "Baie Orientale",
+        "pl": "Baie-Orientale"
+      }
+    }
+  ],
+  "private": [
+    "w321231180",
+    "w324120800",
+    "w324250773",
+    "w325028120",
+    "w333137248",
+    "w335185083",
+    "w356203611",
+    "w366244118",
+    "w521371632",
+    "w521510721",
+    "w521486120",
+    "w324619526",
+    "w324619527"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "IGN, RGE ALTI, BD TOPO and MNS, edited by OpenCities",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/catalogue",
+      "used": "Ground heights, and heights of buildings"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Bare ground in the south, together with IGN's model of the surface"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where wild trees stand"
+    },
+    {
+      "name": "IGN, BD ORTHO 2018 and 2024, edited by OpenCities",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos"
+    }
+  ]
+}

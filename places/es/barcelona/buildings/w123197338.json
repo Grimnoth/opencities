@@ -1,0 +1,18 @@
+{
+  "id": "w123197338",
+  "name": "Edifici al carrer de Vilamarí",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n11157681077. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3767188,2.1520263],[41.3767233,2.1518527],[41.3767188,2.1517868],[41.3766335,2.151685],[41.3765032,2.1519065],[41.3766425,2.1521161]],"top":25,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3766766,2.1520777],[41.3767124,2.1520357],[41.3767112,2.152034],[41.3766755,2.152076]],"top":3.64,"wall":"#8c6853","windows":"none","roofColor":"#8c6853"},
+    {"outline":[[41.3766783,2.1520773],[41.3766873,2.1520668],[41.3766865,2.1520656],[41.3766776,2.1520761]],"top":3.26,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3766883,2.1520652],[41.3766994,2.1520521],[41.3766988,2.1520511],[41.3766876,2.1520642]],"base":0.31,"top":3.26,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3767005,2.1520508],[41.3767117,2.1520377],[41.376711,2.1520367],[41.3766999,2.1520498]],"base":0.31,"top":3.26,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

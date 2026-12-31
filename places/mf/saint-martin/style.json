@@ -1,0 +1,14 @@
+{
+  "about": "Painted concrete and clapboard in white, cream, coral, yellow and sea green, under red, white and gray metal roofs, between dry green hills and turquoise bays.",
+  "walls": ["#f1ede3", "#f3e9d2", "#eed9c8", "#e6ebe4", "#f0e6c0", "#e6c3b1", "#d3e0dc", "#f1ede3"],
+  "roofs": ["#d3d1ca", "#c2c1bb", "#e3e1d9"],
+  "ground": "#a59f86",
+  "road": "#6a6a6a",
+  "green": "#5f8048",
+  "tiles": ["#a8493c", "#c9c9c5", "#7d8a8c", "#b86a4f", "#5e8278"],
+  "wild": "#54733f",
+  "rock": "#7a6f60",
+  "glass": 0.3,
+  "photo": 0.45,
+  "clear": 30000
+}

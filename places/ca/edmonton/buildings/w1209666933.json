@@ -1,0 +1,68 @@
+{
+ "id": "w1209666933",
+ "name": "The Beacon Apartments at East Junction",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 89.5,
+   "source": "https://data.edmonton.ca/d/sz3i-y5ze",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.edmonton.ca/d/sz3i-y5ze",
+  "https://www.openstreetmap.org/way/1209666933"
+ ],
+ "notes": "The tower and the parts on its roof are read from the City of Edmonton's laser scan of June 2025. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     53.5256,
+     -113.456456
+    ],
+    [
+     53.525677,
+     -113.456456
+    ],
+    [
+     53.52587,
+     -113.456456
+    ],
+    [
+     53.52587,
+     -113.456925
+    ],
+    [
+     53.525596,
+     -113.456917
+    ]
+   ],
+   "top": 86,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     53.52578,
+     -113.456539
+    ],
+    [
+     53.52578,
+     -113.456781
+    ],
+    [
+     53.52569,
+     -113.456781
+    ],
+    [
+     53.52569,
+     -113.456539
+    ]
+   ],
+   "base": 86,
+   "top": 89.5,
+   "windows": "none"
+  }
+ ]
+}

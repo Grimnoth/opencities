@@ -2,7 +2,7 @@
  * Holo sky blending and Milky Way, Copyright (c) 2026 andyszy. MIT, see DATA-LICENSE.md. */
 import * as THREE from "three";
 import { aside } from "./aside.ts";
-import { HOURS, type Time } from "./light.ts";
+import { close, type Hour } from "./light.ts";
 import type { skyUniforms } from "./sky.ts";
 import { prepare } from "./prepare.ts";
 
@@ -147,18 +147,21 @@ export function heaven(renderer: THREE.WebGLRenderer, sky: ReturnType<typeof sky
     });
   }
   paint(front, true);
-  let hour: Time | undefined, piece = 0, clock = 300, rest = 0, fade = .6;
-  function first(t: Time) {
-    hour = t;
-    const night = t === "night", sun = u.uSun.value.set(...HOURS[t].disc).normalize();
-    const elevation = night ? -9 : THREE.MathUtils.radToDeg(Math.asin(sun.y));
-    const [top, low, light] = skyLight(elevation, t === "sunrise");
+  let hour: Hour | undefined, cover: number | null = null, piece = 0, clock = 300, rest = 0, fade = .6;
+  function light(h: Hour, clouds: number | null) {
+    hour = h; cover = clouds;
+    const night = Boolean(h.moon), sun = u.uSun.value.set(...h.disc).normalize();
+    const elevation = h.rise ?? THREE.MathUtils.radToDeg(Math.asin(sun.y));
+    const [top, low, light] = skyLight(elevation, Boolean(h.morning));
     u.uTop.value.copy(top);
     u.uLow.value.copy(low);
     u.uLight.value.copy(light);
     u.uAir.value.set(night ? .16 : 13, night ? 1.2 : 1, .03, night ? .018 : 0);
-    u.uCloud.value.set(night ? .26 : .38, night ? 900 : 1100, .016, night ? .25 : .45);
-    u.uMore.value.set(night ? .08 : t === "afternoon" ? 1.25 : .8, 1100, .2, night ? .35 : elevation < 12 ? .76 : .16);
+    u.uCloud.value.set(clouds === null ? (night ? .26 : .38) : .1 + .6 * clouds, night ? 900 : 1100, .016, (night ? .25 : .45) * (clouds === null ? 1 : Math.min(1, clouds * 2)));
+    u.uMore.value.set(h.lit, 1100, .2, night ? .35 : .76 - .6 * THREE.MathUtils.smoothstep(elevation, 8, 18));
+  }
+  function first(h: Hour, clouds: number | null) {
+    light(h, clouds);
     u.uTime.value = clock;
     u.uFine.value = still ? 1 : 0;
     const size = still ? width : 512;
@@ -170,14 +173,22 @@ export function heaven(renderer: THREE.WebGLRenderer, sky: ReturnType<typeof sky
     fade = .6;
   }
   return {
-    update(t: Time, dt: number, latitude: number) {
+    update(h: Hour, dt: number, latitude: number, clouds: number | null = null) {
       if (!ready) return;
       equator(latitude, sky.uEquator.value);
-      if (hour !== t) {
+      // The sun creeps on while someone watches, and clouds come and go. The next picture shows it, and fades in over the last one.
+      if ((hour !== h || cover !== clouds) && !still && hour && Boolean(hour.moon) === Boolean(h.moon) && close(u.uSun.value, h.disc)) {
+        const soon = cover !== clouds;
+        light(h, clouds);
+        // A picture that is half done would show two suns.
+        if (sky.uBlend.value === 0) piece = rest = 0;
+        if (soon) fade = 3;
+      }
+      if (hour !== h || cover !== clouds) {
         // Hide the old disc and its cloud lighting before the shadows turn.
         sky.uDrawn.value = still ? 0 : Math.max(0, sky.uDrawn.value - dt * 3);
         if (sky.uDrawn.value > 0) return;
-        first(t);
+        first(h, clouds);
       }
       sky.uDrawn.value = still ? 1 : Math.min(1, sky.uDrawn.value + dt * 2);
       if (still) return;

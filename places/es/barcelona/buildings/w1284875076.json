@@ -1,0 +1,22 @@
+{
+  "id": "w1284875076",
+  "name": "Edifici a prop de l’avinguda del Paral·lel",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n5498351755. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3746527,2.1625269],[41.3746392,2.1625269],[41.3746213,2.1626107],[41.3746258,2.1626346],[41.3746213,2.1627185],[41.3748054,2.1627185],[41.3748054,2.1625329],[41.3746752,2.1625269]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3747579,2.1625307],[41.374758,2.1625437],[41.3747418,2.1625434],[41.374741,2.1625817],[41.3747268,2.1625833],[41.3747266,2.1627062],[41.374758,2.1627066],[41.3747577,2.1627185],[41.3748054,2.1627185],[41.3748054,2.1625329]],"base":4,"top":31.11,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3746257,2.1626358],[41.3746235,2.1627185],[41.3746759,2.1627185],[41.3746758,2.162705],[41.3747266,2.1627062],[41.3747267,2.1626653],[41.3747056,2.1626651],[41.3747054,2.1626374]],"base":4,"top":34.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3746388,2.1625288],[41.3746213,2.1626109],[41.3747059,2.1626125],[41.3747059,2.1625841],[41.374741,2.1625817],[41.3747418,2.1625434],[41.3746773,2.162543],[41.3746771,2.162527],[41.3746408,2.1625269]],"base":4,"top":34.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3748065,2.1627126],[41.3748065,2.1626474],[41.3748047,2.1626474],[41.3748047,2.1627126]],"top":3.14,"wall":"#a08067","windows":"none","roofColor":"#a08067"},
+    {"outline":[[41.3748073,2.1627105],[41.3748073,2.1626943],[41.3748062,2.1626943],[41.3748062,2.1627105]],"top":2.76,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3748071,2.1626922],[41.3748071,2.1626718],[41.3748061,2.1626718],[41.3748061,2.1626922]],"base":0.31,"top":2.76,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3748071,2.1626699],[41.3748071,2.1626495],[41.3748061,2.1626495],[41.3748061,2.1626699]],"base":0.31,"top":2.76,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

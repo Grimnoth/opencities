@@ -1,0 +1,36 @@
+{
+ "id": "w646992379",
+ "name": "The Bridge",
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 41.3,
+   "source": "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+   "checked": "2026-12-26"
+  }
+ },
+ "shapeSources": [
+  "https://www.data.gov.uk/dataset/lidar-for-scotland-phase-5-dsm",
+  "https://www.openstreetmap.org/way/646992379"
+ ],
+ "notes": "Made by site/scripts/art/glasgow.mjs. Walls, roofs and towers are measured from LiDAR for Scotland Phase 5, a laser scan of 2020 and 2021. Its colors are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [55.8591004, -4.2638166],
+    [55.8590106, -4.2629203],
+    [55.8589837, -4.2626322],
+    [55.8593115, -4.2625282],
+    [55.859334, -4.2627283],
+    [55.8591094, -4.2628003],
+    [55.8591813, -4.2635205],
+    [55.8593969, -4.2634485],
+    [55.8594238, -4.2637206]
+   ],
+   "top": 41.3,
+   "windows": "auto",
+   "wall": "#c9c0ae",
+   "roofColor": "#8b8d8f"
+  }
+ ]
+}

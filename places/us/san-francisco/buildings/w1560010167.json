@@ -1,0 +1,67 @@
+{
+  "id": "w1560010167",
+  "name": "South Anchorage",
+  "by": "zhou-boxuan",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/1560010167"
+  ],
+  "notes": "The outline is OpenStreetMap's, which calls it a bridge abutment. The old height of 49 m reached up through the bridge's road, probably because a laser scan from above sees the road and not the concrete under it. The top is estimated: it ends just under the lowest part of the road above it on this map. The color is that of the towers' concrete feet on this map. Its details are left out.",
+  "sections": [
+    {
+      "outline": [
+        [
+          37.8089786,
+          -122.4775476
+        ],
+        [
+          37.8093383,
+          -122.4775925
+        ],
+        [
+          37.8093431,
+          -122.4775124
+        ],
+        [
+          37.8098821,
+          -122.4775698
+        ],
+        [
+          37.8098836,
+          -122.4775516
+        ],
+        [
+          37.8098845,
+          -122.4775411
+        ],
+        [
+          37.8098912,
+          -122.4774601
+        ],
+        [
+          37.8098999,
+          -122.4773565
+        ],
+        [
+          37.809907,
+          -122.4772706
+        ],
+        [
+          37.8099088,
+          -122.4772495
+        ],
+        [
+          37.8099099,
+          -122.4772362
+        ],
+        [
+          37.8090051,
+          -122.4770985
+        ]
+      ],
+      "top": 44.4,
+      "wall": "#bdb8ae",
+      "roofColor": "#bdb8ae",
+      "windows": "none"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": "w237292559",
+ "name": "383 Richmond Street",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 60,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/237292559"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.982754,
+     -81.249772
+    ],
+    [
+     42.982502,
+     -81.249637
+    ],
+    [
+     42.982601,
+     -81.249293
+    ],
+    [
+     42.982852,
+     -81.249428
+    ]
+   ],
+   "top": 57,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.982723,
+     -81.249681
+    ],
+    [
+     42.982557,
+     -81.249592
+    ],
+    [
+     42.982623,
+     -81.249364
+    ],
+    [
+     42.982789,
+     -81.249453
+    ]
+   ],
+   "base": 57,
+   "top": 60,
+   "windows": "none"
+  }
+ ]
+}

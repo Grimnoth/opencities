@@ -1,0 +1,14 @@
+{
+  "id": "w1278065894",
+  "name": "Carrer de Salvà, 70",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/enmarc4/opencities/blob/af4677ec76df968851f5f062d49ecba8b753406c/places/es/barcelona/SOURCES.md#carrer-de-salv%C3%A0-entrance-positions"
+  ],
+  "notes": "Mapped outline and entrance. Estimated plaster and terrace colors, plain openings and ordinary windows. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3719937,2.1649036],[41.3719578,2.1648916],[41.3719263,2.1650592],[41.3720027,2.1650832],[41.3720341,2.1649275],[41.3719892,2.1649156]],"top":21,"wall":"#d8c3a8","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3719548,2.1650699],[41.3719674,2.1650738],[41.3719678,2.1650716],[41.3719552,2.1650676]],"top":3.16,"wall":"#533b32","windows":"none","roofColor":"#533b32"}
+  ]
+}

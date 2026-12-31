@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { groundReader, once, readBuilding, reader } from "../src/builder/plateau.mjs";
+import { masts, groundReader, once, readBuilding, reader } from "../src/builder/plateau.mjs";
 import { heightsFrom, towers } from "../src/builder/records.mjs";
 
 const corners = (x, y, s) => [[x, y], [x + s, y], [x + s, y + s], [x, y + s], [x, y]].map(([lon, lat]) => `${lat} ${lon} 0`).join(" ");
@@ -49,4 +49,19 @@ test("a wide mall doesn't take the height of the tower beside it", () => {
   assert.equal(towers({ "building:levels": "54" }, block(0.001), 224.6), false);
   assert.equal(towers({ "building:levels": "3" }, block(0.0003), 140), false);
   assert.equal(towers({}, block(0.001), 224.6), false);
+});
+
+test("an antenna's height makes way for the floors, and a real tower keeps its own", () => {
+  // Square buildings of so many meters, in Sapporo.
+  const square = (w) => { const y = w / 111320, x = y / Math.cos((43 * Math.PI) / 180); return [[141, 43], [141 + x, 43], [141 + x, 43 + y], [141, 43 + y], [141, 43]]; };
+  const city = masts(), tagged = (tags, w) => { city.clay(tags, square(w), 1); return tags; };
+  assert.equal(city.doubt(tagged({ building: "yes", "building:levels": "7" }, 54), 130.4), true);
+  assert.equal(city.doubt(tagged({ building: "roof" }, 6), 50), true);
+  assert.equal(city.doubt(tagged({ building: "apartments", "building:levels": "38" }, 40), 130), false);
+  assert.equal(city.doubt(tagged({ building: "stadium", "building:levels": "4" }, 200), 57.8), false);
+  assert.equal(city.doubt(tagged({ building: "yes" }, 5), 18), false);
+  // A map height is only replaced when it is the same wrong number.
+  const copied = tagged({ building: "yes", "building:levels": "5" }, 30);
+  assert.equal(city.wrong(copied, 48, 48), true);
+  assert.equal(city.wrong(copied, 17, 48), false);
 });

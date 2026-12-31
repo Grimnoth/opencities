@@ -1,0 +1,177 @@
+{
+ "id": "w1488472983",
+ "name": "Edificio Gómez",
+ "by": "gonzalolebron",
+ "facts": {
+  "height": {
+   "value": 54,
+   "source": "https://www.mendozapost.com/sociedad/edificio-gomez-historia-del-empire-state-mendocino-arquitectura/",
+   "checked": "2026-12-29"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/1488472983",
+  "https://www.openstreetmap.org/way/1488472984",
+  "https://commons.wikimedia.org/wiki/File:Edificio_G%C3%B3mez%2C_Mendoza.jpg"
+ ],
+ "notes": "Plain shapes, because the work of its architect, Manuel Civit, is protected. The height is 34 m for the building and 20 m for its antenna, as the newspaper says, and the map has 34 m too. Other pages say 60 m and 80 m, which doesn't fit its 12 floors. The heights of the wings and the crown are estimated from a photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -32.890914,
+     -68.839292
+    ],
+    [
+     -32.890994,
+     -68.839312
+    ],
+    [
+     -32.891044,
+     -68.839026
+    ],
+    [
+     -32.890864,
+     -68.838981
+    ],
+    [
+     -32.890833,
+     -68.839158
+    ],
+    [
+     -32.890933,
+     -68.839183
+    ]
+   ],
+   "top": 27,
+   "wall": "#c8c4ba",
+   "roofColor": "#a8a49b",
+   "windows": "bands"
+  },
+  {
+   "outline": [
+    [
+     -32.890833,
+     -68.839158
+    ],
+    [
+     -32.890814,
+     -68.839266
+    ],
+    [
+     -32.890914,
+     -68.839292
+    ],
+    [
+     -32.890933,
+     -68.839183
+    ]
+   ],
+   "top": 31,
+   "wall": "#c8c4ba",
+   "roofColor": "#a8a49b",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     -32.890844,
+     -68.839178
+    ],
+    [
+     -32.890831,
+     -68.839253
+    ],
+    [
+     -32.890903,
+     -68.839271
+    ],
+    [
+     -32.890916,
+     -68.839196
+    ]
+   ],
+   "base": 31,
+   "top": 34,
+   "wall": "#c8c4ba",
+   "roofColor": "#a8a49b",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     -32.890876,
+     -68.839241
+    ],
+    [
+     -32.890885,
+     -68.839234
+    ],
+    [
+     -32.890888,
+     -68.839221
+    ],
+    [
+     -32.890882,
+     -68.83921
+    ],
+    [
+     -32.890871,
+     -68.839208
+    ],
+    [
+     -32.890862,
+     -68.839215
+    ],
+    [
+     -32.890859,
+     -68.839228
+    ],
+    [
+     -32.890865,
+     -68.839239
+    ]
+   ],
+   "base": 34,
+   "top": 38,
+   "roof": "pointed",
+   "roofHeight": 2,
+   "wall": "#d6d2c8",
+   "roofColor": "#8b8f94",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -32.890874,
+     -68.839228
+    ],
+    [
+     -32.890877,
+     -68.839225
+    ],
+    [
+     -32.890876,
+     -68.839222
+    ],
+    [
+     -32.890872,
+     -68.839221
+    ],
+    [
+     -32.89087,
+     -68.839224
+    ],
+    [
+     -32.890871,
+     -68.839227
+    ]
+   ],
+   "base": 37,
+   "top": 54,
+   "wall": "#a4564b",
+   "roofColor": "#a4564b",
+   "windows": "none"
+  }
+ ]
+}

@@ -99,3 +99,73 @@ To rebuild the terminal first, run `node site/scripts/art/portland-union-station
 - [Oregon Lidar Consortium Metro 2019](https://www.fisheries.noaa.gov/inport/item/71982), public-domain [USGS 3DEP point cloud](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/OR_OLCMetro_2019/ept.json). In metres NAVD88, the two ridge samples have medians of 22.23 and 18.33. The stack reaches 34.53. The model uses 22.23 and 18.34 before ridge trim and 34.49 at the crown. Keep the low eave a little inside the survey near the mapped siding. At the anchor 184 m east and 926 m north the map ground is 10.10 m, about 0.21 m below the median of nearby ground returns.
 
 The pattern of openings follows the inventory. The model is about 38.1 m long against 38.25 m in the record. The gap to the terminal is about 19.8 m compared with a historical estimate of 18.9 m. The stack rises 24.39 m above the map anchor. Exact bay spacing, finishes, door thresholds, roof fittings, planting, paths, paint and furniture positions are estimates. To rebuild from the repository root, run `node site/scripts/art/portland-station-annex.mjs places/us/portland modeselektr`. An optional final path saves the original GLB.
+
+# Powell’s City of Books
+
+[One shop](https://www.openstreetmap.org/way/34198762) occupies four buildings. The outlines below are the existing map ways, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The City of Portland Bureau of Planning and Sustainability [building records](https://www.portlandmaps.com/od/rest/services/COP_OpenData_Property/MapServer/48) give the years and identify the four addresses. The map and city plans differ by about 1.6 m at the common corner. The model keeps the map's shared walls.
+
+| Corner and building | City record | Year | Median roof elevation |
+| --- | --- | ---: | ---: |
+| [10th and Burnside, 1005 W Burnside](https://www.openstreetmap.org/way/681305114) | 1N1E34CB-11500-B1 | 1918 | 22.33 m |
+| [11th and Burnside, 1035 W Burnside](https://www.openstreetmap.org/way/681305111) | 1N1E34CB-11800-B1 | 1917 | 30.68 m |
+| [11th and Couch, 28 NW 11th](https://www.openstreetmap.org/way/681305112) | 1N1E34CB-11700-B1 | 1999 | 33.47 m |
+| [10th and Couch, 25 NW 10th](https://www.openstreetmap.org/way/681305113) | 1N1E34CB-11600-B1 | 1991 | 29.17 m |
+
+The [Oregon Lidar Consortium Metro 2019 survey](https://www.fisheries.noaa.gov/inport/item/71982) is available as a public-domain [USGS 3DEP point cloud](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/OR_OLCMetro_2019/ept.json). Elevations are metres NAVD88. Roof medians exclude a 0.8 m margin. Heights in the building files use the map ground under each building. The southeast roof varies from roughly 22 to 22.45 m. Its model uses a level deck at 22.32 m, a parapet near 22.77 m and a high western section near 29.3 m.
+
+- At 10th and Burnside, [Oregon Business](https://oregonbusiness.com/14930-books-rule/) dates the remodel to 2014. [Michael Barera, 2017](https://commons.wikimedia.org/wiki/File:Portland_July_2017_43_(Powell%27s_Books).jpg), CC BY-SA 4.0, and [Joe Passe, 2024](https://commons.wikimedia.org/wiki/File:Powell%27s_Books_(53899622971).jpg), CC BY-SA 2.0, show the low roof, recessed doors and overhang. Lines fitted to the high returns give about 10.38 m along Burnside and 9.6 to 10 m on 10th. The blank case measures 10.4 by 9.9 m in plan and spans 20.6 to 23.1 m in elevation. The 0.25 m projection, trim and lighting are estimates.
+- The pavement approaches the entrance at roughly 16.60 m from 10th and 16.91 m from Burnside. The landing at 17.05 m, three 15 cm rises, 1.66 m incline, rail posts and recess depth are estimates. The six plain books on the inset table illustrate the shop display. Their arrangement is approximate.
+- At 11th and Burnside, [christopherhu, 2009](https://commons.wikimedia.org/wiki/File:2009-10-20_Powell%27s_Books.jpg), CC BY 2.0, shows the older masonry and two upper rows of windows. [Travel Portland](https://www.travelportland.com/attractions/powells/) describes the café and the 1999 expansion. The counter and lighting are estimates.
+- At 11th and Couch, [Tedder, 2008](https://commons.wikimedia.org/wiki/File:Powells-City-of-Books-NW-Entrance_Portland-OR_2008-May.jpg), CC BY 3.0, shows the corner awning and diagonal entrance. The model uses a plain support and omits the carving and lettering.
+- At 10th and Couch, [Cacophony, 2008](https://commons.wikimedia.org/wiki/File:PortlandStreetcarAtPowells.jpg), CC BY 3.0, shows the mass along 10th. The Couch side is less visible. Window spacing, materials and rooftop equipment are approximate.
+
+References checked December 27–28, 2026. All geometry is original. No photographic textures, cover designs, names on the façades or logos are included.
+
+# Pittock Mansion
+
+This refines [zhou-boxuan’s eight sections](https://github.com/william-wei-zhu/opencities/blob/43d5d7edeae26f33fb85776eabebeb764878ffe6/places/us/portland/buildings/w73908289.json). The building keeps the original author, all four shape links and the estimated 18.2 m height from the central section. [Way 73908289](https://www.openstreetmap.org/way/73908289) is the existing footprint, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The mansion and open park use separate models. References checked December 28, 2026.
+
+## Measurements
+
+The [Oregon Lidar Consortium Metro 2019 survey](https://www.fisheries.noaa.gov/inport/item/71982) is available as [public-domain USGS 3DEP points](https://s3-us-west-2.amazonaws.com/usgs-lidar-public/OR_OLCMetro_2019/ept.json). Fit planes to the two pairs of opposing roof faces, then fit the steeper pavilion independently in the diagonal frame. The wing axes are about 19.68° and 109.68° clockwise from north. The lawn faces roughly 64.7°. The origin is 2,986 m west and 580 m north of the map center. Heights below are metres NAVD88 before the terrain adjustment.
+
+| Feature | Survey estimate |
+| --- | --- |
+| Common eaves | 293.22 |
+| Wing ridges | 299.44 and 299.45, about 1.11 m rise per metre |
+| Pavilion | Ridge 300.86, lawn slope about 1.37 m per metre |
+| Round roofs | Cones fitted to 224 and 195 returns, extrapolated tips 297.27 and 297.29 |
+| Chimney caps | Center 301.67, inner wing pair about 300.5, outer pair about 299.3 |
+| Music room balcony and veranda | 289.21 and 284.84 |
+| Ground | About 284.15 in the court, 283.8 to the north and 281.7 on the lower service side |
+
+The coarse map surface at the anchor is 282.8 m. Subtract 283.45 m from the survey heights to seat the house 0.65 m lower as a unit. Vary exposed foundations, the drive and the foot of the fan steps to meet the rendered slope. The original estimate is consistent with the center cap above that working grade.
+
+## Architecture
+
+The [National Register nomination, section 7](https://npgallery.nps.gov/GetAsset/57b6f9b1-8cf7-44b7-982b-82f8e9a22ccf/#page=2) describes the intersecting hips, terra-cotta tile, conical roofs, transoms, stone pediments, cornice and engaged columns. It lists four chimneys. Five stacks are visible in the later survey, including two smaller ones at the outer ends. The model follows the scan and the north and south photographs below.
+
+The museum’s [house guide](https://pittockmansion.org/wp-content/uploads/2020/10/pittockmansion_scavengerhunt_download.pdf) identifies the 1914 house, Tenino sandstone, Greek key and entrances. Its [visitor map](https://pittockmansion.org/wp-content/uploads/2025/04/visitor-map-1.pdf) helps distinguish the carriage entrance from the stair hall doors and shows the order of openings, projecting bays, service porch, balcony and veranda stairs. [Preservation Artisans Guild](https://www.preservationartisans.org/2019/01/22/portlands-pittock-mansion/) also identifies the stone. The [Oregon Historical Society catalogue, Mss 3024](https://archiveswest.orbiscascade.org/ark:80444/xv54208) describes Edward T. Foulkes’ 32 sheets from 1913–14. The catalogue does not display the plates. No construction dimensions were taken from them.
+
+## Photographs on Wikimedia Commons
+
+- [Geremia, north wing](https://commons.wikimedia.org/wiki/File:Pittock_Mansion_(north_side).jpg), public domain, shows the open carriage porch and dormers. [Cacophony, west side](https://commons.wikimedia.org/wiki/File:PittockBack.jpg), CC BY-SA 3.0, shows the two north wing stacks and stair bay. [Chrismiceli, lawn side](https://commons.wikimedia.org/wiki/File:Rear_of_Pittock_Mansion.jpeg), CC0 1.0, shows the central composition.
+- Another Believer, CC BY-SA 4.0, [2017 view 1](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_2017_-_1.jpg), [view 2](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_2017_-_2.jpg) and [view 4](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_2017_-_4.jpg), show the wings, split stairs and outer south stack. The same photographer’s March 2012 images, CC BY-SA 3.0, show the [turret and low openings](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_March_2012.JPG), [music room and steps](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland,_March_2012.JPG) and [court glazing and roof vent](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland,_Oregon_-_2012_March.JPG).
+- Gary Halvorson, Oregon State Archives, CC BY 4.0, [stair hall](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_DPLA_-_32066374751664ab833c83df712bee7d.jpg), [lawn](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_DPLA_-_a7cc243ab18e36e4d4c28655ab40735c.jpg), [arched doors](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_DPLA_-_555f87bfcfa259a3dee70c8c70b8576b.jpg), [gallery](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_DPLA_-_bd20be41716e170575816dc92744acea.jpg), [copper oculi](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_DPLA_-_3f1601729ee1f54e1966d1e48d6536d0.jpg) and [entrance grille and lamps](https://commons.wikimedia.org/wiki/File:Pittock_Mansion,_Portland_-_DPLA_-_e495b4578a46f03f24426c91f24d1646.jpg).
+
+The distant outline uses the same measured roof planes, cones and chimneys as the close house. The bands of low returns beside the veranda and court, checked against the lawn and stair hall views, guide the planting beside the foundations. Bed edges, shrub sizes and spacing are approximate. The roof returns constrain the main dimensions. Wall setbacks, dormer cheeks, window reveals, grilles, stone courses, mouldings, balusters, service-side details, step profiles, finishes and light levels are estimates. The geometry and repeating surface patterns are original. No photos or plan images are embedded.
+
+## Pittock Acres Park and overlook
+
+- © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The [park](https://www.openstreetmap.org/way/130708133) plan follows the [paved service route](https://www.openstreetmap.org/way/113897000), [drive](https://www.openstreetmap.org/way/546013306), [return](https://www.openstreetmap.org/way/546013309), [veranda walk](https://www.openstreetmap.org/way/233466329), [stair connection](https://www.openstreetmap.org/way/234454788), [lower steps](https://www.openstreetmap.org/way/233466330), [lawn](https://www.openstreetmap.org/way/842949650) and [loop](https://www.openstreetmap.org/way/722669087). Keep the lower path outside the [gate lodge](https://www.openstreetmap.org/way/130708136).
+- The [viewpoint](https://www.openstreetmap.org/node/6778921522) is 95.55 m east and 35.87 m north of the model origin. Map positions guide the [view panel](https://www.openstreetmap.org/node/7065427109), [lawn panel](https://www.openstreetmap.org/node/11033453561), [north panel](https://www.openstreetmap.org/node/11033453563), [north table](https://www.openstreetmap.org/node/7065438716), [south table](https://www.openstreetmap.org/node/7065438717), benches at the [lawn](https://www.openstreetmap.org/node/11033453554) and [upper bend](https://www.openstreetmap.org/node/11033453558), and the lower benches [one](https://www.openstreetmap.org/node/11033453549), [two](https://www.openstreetmap.org/node/11033453552) and [three](https://www.openstreetmap.org/node/11033453559).
+- Metro 2019 lidar gives slope, intensity and canopy. Low, bright returns beside the mapped service route suggest grass up to 2.75 m from its centerline. Class 2 ground at 0.2 m feeds 13 cells of 16 subdivisions, about 2 m apart, rounded to decimetres. Taper the house correction to zero across the lawn. Fit the porch, landings, road and garage. Follow the scanned crest at the north turn.
+- [Pittock Mansion](https://pittockmansion.org/visit/grounds/) credits C.C. Colburn and describes the estate planting and woodland trails. [Portland Parks](https://www.portland.gov/parks/pittock-mansion) describes Georgiana's terraced garden and the later public park.
+- The map shows two uncovered tables, five benches with backs and three boards. Use blank lecterns, shifting the north one 3.3 m toward the path. Slats and arms adapt the [OpenCities Union Station forecourt pattern](https://github.com/william-wei-zhu/opencities/blob/30c694b728c5681ea4d4708407128c5c1cb85423/site/scripts/art/portland-station-forecourt.mjs#L184-L200).
+- For returns over 0.22 m above ground near (85, 31) and (89, 37) m east and north, medians of 0.76 and 0.77 m suggest tables. Use current map positions. Canopy near (71, 27) reaches 5 m. Returns at 96–97 m east suggest a rail but do not resolve infill.
+
+Widths, offsets, landings, planting, rails, furniture and materials are estimates. The survey file stores selected map lines and fitted terrain. Patterns are original. No graphics, imagery or outside meshes are included.
+
+## Pioneer Courthouse Square
+
+Original geometry by modeselektr, December 28, 2026. [OSM contributors](https://www.openstreetmap.org/relation/11590670) (ODbL 1.0), [2019 Metro LiDAR](https://www.fisheries.noaa.gov/inport/item/71982) (public domain), [Square guide](https://www.thesquarepdx.org/art-features/). Floor 16.4 m, landing 17.9 m, south rim 19.4 m NAVD88. Ironwork and furniture estimated. See the [generator](../../../site/scripts/art/portland-pioneer-square.mjs) for measurements and photo credits. Rebuild with `node site/scripts/art/portland-pioneer-square.mjs places/us/portland` then `npm run prepare-data -w site`.

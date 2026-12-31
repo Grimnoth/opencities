@@ -1,0 +1,17 @@
+{
+  "id": "w123197123",
+  "name": "Edifici al gran Via de les Corts Catalanes",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n6537404898. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3781651,2.1537205],[41.3780888,2.1536068],[41.3780483,2.1535649],[41.3778687,2.1537983],[41.3779944,2.1539241]],"top":28,"wall":"#cfae8c","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3781287,2.1536643],[41.3781015,2.1536236],[41.3781002,2.1536252],[41.3781274,2.1536658]],"top":3.73,"wall":"#ac8c75","windows":"none","roofColor":"#ac8c75"},
+    {"outline":[[41.37811,2.1536346],[41.3781031,2.1536244],[41.3781023,2.1536254],[41.3781091,2.1536356]],"top":3.42,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"},
+    {"outline":[[41.3781282,2.1536622],[41.3781108,2.1536363],[41.3781101,2.1536371],[41.3781275,2.1536631]],"base":0.46,"top":3.42,"wall":"#4e595c","windows":"none","roofColor":"#4e595c"}
+  ]
+}

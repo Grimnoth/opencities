@@ -1,0 +1,187 @@
+{
+ "id": "w496356895",
+ "name": "Vogue",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 125,
+   "source": "https://www.skyscrapercenter.com/building/vogue-condominiums/18642",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/496356895"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 114 m. The published height is 12.5 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.048454,
+     -114.082754
+    ],
+    [
+     51.048126,
+     -114.082775
+    ],
+    [
+     51.048117,
+     -114.082582
+    ],
+    [
+     51.048153,
+     -114.082582
+    ],
+    [
+     51.048148,
+     -114.082539
+    ],
+    [
+     51.048144,
+     -114.082539
+    ],
+    [
+     51.048139,
+     -114.082375
+    ],
+    [
+     51.048144,
+     -114.082375
+    ],
+    [
+     51.048144,
+     -114.082325
+    ],
+    [
+     51.048108,
+     -114.082325
+    ],
+    [
+     51.048103,
+     -114.082132
+    ],
+    [
+     51.048436,
+     -114.082111
+    ]
+   ],
+   "top": 17.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.048404,
+     -114.082232
+    ],
+    [
+     51.048418,
+     -114.082661
+    ],
+    [
+     51.048166,
+     -114.082675
+    ],
+    [
+     51.048153,
+     -114.082246
+    ]
+   ],
+   "top": 106,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.048357,
+     -114.082281
+    ],
+    [
+     51.048367,
+     -114.082586
+    ],
+    [
+     51.048201,
+     -114.082599
+    ],
+    [
+     51.048192,
+     -114.082294
+    ]
+   ],
+   "base": 106,
+   "top": 110,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.048314,
+     -114.082528
+    ],
+    [
+     51.048316,
+     -114.082588
+    ],
+    [
+     51.048261,
+     -114.082592
+    ],
+    [
+     51.048259,
+     -114.082533
+    ]
+   ],
+   "base": 110,
+   "top": 112.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.048332,
+     -114.082373
+    ],
+    [
+     51.048336,
+     -114.082503
+    ],
+    [
+     51.048309,
+     -114.082505
+    ],
+    [
+     51.048305,
+     -114.082375
+    ]
+   ],
+   "base": 110,
+   "top": 112.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.048325,
+     -114.082413
+    ],
+    [
+     51.048327,
+     -114.082465
+    ],
+    [
+     51.048316,
+     -114.082465
+    ],
+    [
+     51.048315,
+     -114.082414
+    ]
+   ],
+   "base": 112.5,
+   "top": 125,
+   "windows": "none"
+  }
+ ]
+}

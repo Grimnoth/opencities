@@ -8,6 +8,7 @@ import { clipBox, clipPath } from "../../packages/opencities/src/builder/shapes.
 import { ownerOf } from "../../packages/opencities/src/engine/beside.ts";
 import { tileOf } from "../../packages/opencities/src/engine/grid.ts";
 import { groundOf } from "../../packages/opencities/src/engine/hills.ts";
+import { ownLook } from "../../packages/opencities/src/engine/styles.ts";
 import { zeroOf } from "../../packages/opencities/src/engine/sea.mjs";
 import { ACROSS, boxOf, CELLS, FULL, keyOf, PAD, SIMPLE, UNITS } from "../../packages/opencities/src/engine/world-format.mjs";
 import { matchColors, photosOf, picture, sizeFor } from "./tile-photos.mjs";
@@ -19,7 +20,7 @@ const FLAT = ["land", "green", "water", "islands", "piers", "sand"];
 /** What the simple tiles still show: buildings this tall or this wide, in meters, and roads this wide. */
 const KEEP = { 13: { tall: 14, wide: 1500, road: 9, green: 3000 }, 11: { tall: 60, wide: 1e9, road: 1e9, green: 60_000 } };
 /** These belong to a place and can't be cut yet, so a place with one is refused instead of losing it quietly. */
-const LATER = ["tapers", "beams", "falls", "beyond"];
+const LATER = ["tapers", "beams", "falls", "beyond", "airfield"];
 const json = (f) => JSON.parse(readFileSync(f, "utf8"));
 const short = (...all) => { const h = createHash("sha256"); for (const a of all) h.update(a); return h.digest("hex").slice(0, 12); };
 const turn = (d) => ((d + 180) % 360 + 360) % 360 - 180;
@@ -32,7 +33,7 @@ const spanOf = (ring) => ring.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min
 export function headOf(id, place) {
   const [lat, lon] = place.center, wide = M * Math.cos((lat * Math.PI) / 180), reach = place.reach * EDGE, up = reach / M, side = reach / wide;
   return {
-    id, center: place.center, reach, border: place.border, /** Places with the same style share their colors. One with its own goes by its id. */ style: place.look ? id : place.style,
+    id, center: place.center, reach, border: place.border, /** Places with the same style share their colors. One with its own goes by its id. */ style: ownLook(place) ? id : place.style,
     /** West, south, east and north, in degrees. */
     box: [lon - side, lat - up, lon + side, lat + up],
     /** The same box in this place's own meters. */
@@ -246,7 +247,7 @@ export async function makeTiles(ids, from, to, say = () => {}) {
     };
     root[key] = [...(await make(TOP, gx, gy)).entry, stamp];
   }
-  writeFileSync(join(to, "root.json"), JSON.stringify({ tiles: root, looks: Object.fromEntries(heads.filter((h) => h.place.look).map((h) => [h.id, h.place.look])) }));
+  writeFileSync(join(to, "root.json"), JSON.stringify({ tiles: root, looks: Object.fromEntries(heads.map((h) => [h.id, ownLook(h.place)]).filter(([, look]) => look)) }));
   for (const f of readdirSync(to)) if (!used.has(f)) rmSync(join(to, f));
   return count;
 }

@@ -1,0 +1,245 @@
+{
+  "id": "gb/exeter",
+  "name": "Exeter",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "埃克塞特",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Exeter",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Exeter",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "エクセター",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Exeter",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Exeter",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Exeter",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "엑서터",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "एक्सेटर",
+      "region": "England"
+    },
+    "pl": {
+      "name": "Exeter",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Эксетер",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "אקסטר",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Exeter",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "إكستر",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Exeter",
+      "region": "England"
+    },
+    "tr": {
+      "name": "Exeter",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Exeter",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "Exeter",
+      "region": "England"
+    },
+    "th": {
+      "name": "เอ็กซิเตอร์",
+      "region": "England"
+    }
+  },
+  "kind": "city",
+  "center": [
+    50.717,
+    -3.513
+  ],
+  "reach": 4500,
+  "population": 130800,
+  "populationSource": "https://www.openstreetmap.org/relation/2154556",
+  "qualifies": "Exeter has about 130,800 people.",
+  "osm": "relation/2154556",
+  "wikidata": "Q134672",
+  "style": "exeter",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 48128,
+    "drawn": 44200,
+    "recorded": 41308,
+    "floors": 1523,
+    "guessed": 1369,
+    "sections": 29587,
+    "bridges": 210,
+    "trees": 69632,
+    "mappedTrees": 69768,
+    "joined": 3928,
+    "blocks": 1826
+  },
+  "relief": 131,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      50.7227,
+      -3.5299
+    ],
+    "facing": 112,
+    "distance": 270,
+    "rise": 0.27
+  },
+  "walk": {
+    "at": [
+      50.722974,
+      -3.530522
+    ],
+    "facing": 145,
+    "rise": -0.12
+  },
+  "landmarks": [
+    {
+      "id": "w28230540",
+      "name": "Exeter Cathedral",
+      "wikidata": "Q1131208",
+      "names": {
+        "zh": "埃克塞特大教堂",
+        "es": "Catedral de Exeter",
+        "fr": "Cathédrale Saint-Pierre d'Exeter",
+        "ja": "エクセター大聖堂",
+        "de": "Kathedrale St. Peter",
+        "it": "Cattedrale di Exeter",
+        "pl": "Katedra w Exeter",
+        "ru": "Эксетерский собор",
+        "he": "קתדרלת אקסטר",
+        "fi": "Exeterin tuomiokirkko",
+        "ar": "كاتدرائية إكستر",
+        "tr": "Exeter Katedrali",
+        "th": "มหาวิหารเอ็กซิเตอร์"
+      }
+    },
+    {
+      "id": "w200071228",
+      "name": "Custom House",
+      "wikidata": "Q17526271",
+      "names": {}
+    },
+    {
+      "id": "w191449778",
+      "name": "Royal Albert Memorial Museum",
+      "wikidata": "Q7373646",
+      "names": {
+        "zh": "皇家亞伯特紀念博物館",
+        "es": "Royal Albert Memorial Museum",
+        "fr": "Royal Albert Memorial Museum",
+        "ja": "ロイヤル・アルバート記念博物館",
+        "de": "Royal Albert Memorial Museum & Art Gallery",
+        "pt": "Royal Albert Memorial Museum",
+        "it": "Royal Albert Memorial Museum",
+        "pl": "Royal Albert Memorial Museum",
+        "id": "Royal Albert Memorial Museum"
+      }
+    },
+    {
+      "id": "w191449762",
+      "name": "Rougemont Castle",
+      "wikidata": "Q7370785",
+      "names": {
+        "ja": "ルージュモント城",
+        "de": "Rougemont Castle",
+        "pt": "Castelo de Exeter",
+        "tr": "Rougemont Kalesi"
+      }
+    },
+    {
+      "id": "w656477599",
+      "name": "Sandy Park",
+      "wikidata": "Q864363",
+      "names": {
+        "es": "Sandy Park",
+        "fr": "Sandy Park",
+        "ja": "サンディ・パーク",
+        "de": "Sandy Park",
+        "pt": "Sandy Park",
+        "it": "Sandy Park",
+        "ko": "샌디 파크",
+        "pl": "Sandy Park"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, and heights and shapes of roofs"
+    },
+    {
+      "name": "Historic England, National Heritage List for England, edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://historicengland.org.uk/listing/the-list/data-downloads/",
+      "notice": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026",
+      "used": "Where old buildings stand, to paint them as stone, brick or plaster"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    },
+    {
+      "name": "ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021 and 2026) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Gardens and farmland that the map doesn't have"
+    }
+  ]
+}

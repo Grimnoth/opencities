@@ -1,0 +1,25 @@
+{
+  "id": "w249406448",
+  "name": "41 Ronda de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The street data put the former factory venue at number 41, right beside number 39. We used the mapped address for the entrance. The upper footprint steps back at the rear. Estimated window rhythm, cornices and glazed base. No lettering. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.382769,2.1630417],[41.3826926,2.1630836],[41.3826028,2.1631196],[41.3825803,2.1634488],[41.3827375,2.1634668]],"top":5.45,"wall":"#ad795a","windows":"none","roofColor":"#997058"},
+    {"outline":[[41.3825828,2.163443],[41.3827367,2.1634625],[41.3827527,2.1632365],[41.3825997,2.1632146]],"base":5.45,"top":21.58,"wall":"#d7b685","windows":"separate","roofColor":"#aa7d65"},
+    {"outline":[[41.3826703,2.1633837],[41.3827405,2.1633925],[41.3827466,2.1633037],[41.3826989,2.1632977],[41.3827013,2.1632636],[41.382646,2.1632566],[41.3826446,2.1632766],[41.3826777,2.1632808]],"base":21.58,"top":25,"wall":"#c7a781","windows":"separate","roofColor":"#a7886f"},
+    {"outline":[[41.382583,2.1634513],[41.3827351,2.1634687],[41.3827355,2.1634633],[41.3825833,2.1634459]],"top":4.51,"wall":"#a77954","windows":"none","roofColor":"#a77954"},
+    {"outline":[[41.3825863,2.1634529],[41.3826134,2.163456],[41.3826135,2.1634538],[41.3825865,2.1634507]],"top":4,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3826159,2.1634562],[41.3826429,2.1634593],[41.3826431,2.1634572],[41.382616,2.1634541]],"top":4,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3826455,2.1634596],[41.3826725,2.1634627],[41.3826726,2.1634606],[41.3826456,2.1634575]],"top":4,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.382675,2.163463],[41.3827021,2.1634661],[41.3827022,2.1634639],[41.3826751,2.1634609]],"top":4,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3827046,2.1634664],[41.3827316,2.1634695],[41.3827318,2.1634673],[41.3827047,2.1634642]],"top":4,"wall":"#445156","windows":"none","roofColor":"#445156"},
+    {"outline":[[41.3825813,2.1634546],[41.3827363,2.1634723],[41.3827369,2.1634629],[41.3825819,2.1634452]],"base":4.21,"top":4.59,"wall":"#d4b481","windows":"none","roofColor":"#d4b481"},
+    {"outline":[[41.3825797,2.1634479],[41.3827387,2.163468],[41.3827393,2.163461],[41.3825802,2.1634408]],"base":20.88,"top":21.68,"wall":"#e1cca7","windows":"none","roofColor":"#e1cca7"}
+  ]
+}

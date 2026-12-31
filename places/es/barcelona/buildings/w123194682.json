@@ -1,0 +1,19 @@
+{
+  "id": "w123194682",
+  "name": "Edifici a prop del carrer de Rocafort",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 6 levels to 7 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Ground-floor glazing near n9881572021. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3777384,2.1559775],[41.3778103,2.1558937],[41.3777788,2.1558338],[41.3776576,2.1556422],[41.3775857,2.155732]],"top":19.85,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3777002,2.1559161],[41.3777376,2.1559762],[41.3778099,2.1558929],[41.3777779,2.1558323]],"base":19.85,"top":22.5,"wall":"#d5cfc2","windows":"separate","roofColor":"#a9a59c"},
+    {"outline":[[41.3776184,2.1556893],[41.3775873,2.1557282],[41.3775885,2.1557299],[41.3776196,2.155691]],"top":3.56,"wall":"#a79079","windows":"none","roofColor":"#a79079"},
+    {"outline":[[41.3775956,2.1557162],[41.3775878,2.1557259],[41.3775886,2.155727],[41.3775964,2.1557173]],"top":3.25,"wall":"#525c60","windows":"none","roofColor":"#525c60"},
+    {"outline":[[41.3776168,2.1556901],[41.3775968,2.155715],[41.3775975,2.155716],[41.3776175,2.155691]],"base":0.46,"top":3.25,"wall":"#525c60","windows":"none","roofColor":"#525c60"}
+  ]
+}

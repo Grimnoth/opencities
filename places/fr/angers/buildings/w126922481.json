@@ -1,0 +1,22 @@
+{
+  "id": "w126922481",
+  "name": "Résidence du Bon Repos",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 19.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126922481",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 55.993 m NGF, median ground 36.699 m. The roof has a slim raised enclosure near the centre. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.453069,-0.543869],[47.453115,-0.543844],[47.453122,-0.543869],[47.453159,-0.543849],[47.453208,-0.544053],[47.453173,-0.544073],[47.453177,-0.544095],[47.453129,-0.544121],[47.453126,-0.544107],[47.453097,-0.544123],[47.4531,-0.544137],[47.453051,-0.544164],[47.453046,-0.544142],[47.45301,-0.544162],[47.452958,-0.54395],[47.452991,-0.543932],[47.452987,-0.543914],[47.453039,-0.543885],[47.453043,-0.543904],[47.453073,-0.543886]],"top":16.6,"wall":"#d9cdb6","windows":"separate","roof":"flat","roofColor":"#767b81"},
+    {"outline":[[47.4530962,-0.5440266],[47.4530931,-0.5440141],[47.4531185,-0.5440004],[47.4531196,-0.5439857],[47.4531108,-0.5439693],[47.4530796,-0.543979],[47.4530631,-0.5440091],[47.4530705,-0.5440193]],"base":16.6,"top":19.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

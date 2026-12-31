@@ -1,0 +1,14 @@
+{
+  "id": "w1278070975",
+  "name": "Parroquia de Sant Salvador d'Horta",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "Mapped wall lines and three levels. A low pitched roof and the colors are estimates. No ornament or lettering. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3716164,2.1640774],[41.3715895,2.1642091],[41.3718455,2.1642989],[41.3718724,2.1641672]],"top":10.8,"wall":"#d7c6a8","windows":"none","roofColor":"#ad7058","roof":"gable","roofHeight":1.72}
+  ]
+}

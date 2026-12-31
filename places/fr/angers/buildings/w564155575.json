@@ -1,0 +1,22 @@
+{
+  "id": "w564155575",
+  "name": "Bâtiment A",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 6.1,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/564155575",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 38.7 m NGF. Roof levels at 3.9, 6.1 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4879018,-0.5514719],[47.4879746,-0.5515107],[47.4879818,-0.5515173],[47.4879864,-0.5515352],[47.4880081,-0.5515467],[47.4880115,-0.5515321],[47.4880582,-0.5515605],[47.4880267,-0.5516911],[47.4880029,-0.5516787],[47.4879929,-0.5517207],[47.4879983,-0.5517374],[47.487979,-0.5517438],[47.4879611,-0.5517398],[47.4879644,-0.551726],[47.4879443,-0.5517155],[47.4879336,-0.5517365],[47.4879211,-0.5517368],[47.4878033,-0.5516716],[47.4877903,-0.5516528],[47.4878358,-0.5514518],[47.4878458,-0.5514437]],"top":3.9,"wall":"#d9cdb6","windows":"separate","roofColor":"#90979a"},
+    {"outline":[[47.4878471,-0.5516358],[47.4878571,-0.551634],[47.4878674,-0.5516112],[47.4878943,-0.5516182],[47.4879004,-0.5515932],[47.4878849,-0.5515781],[47.4878897,-0.5515383],[47.4878827,-0.5515276],[47.4878658,-0.5515187],[47.4878592,-0.5515857],[47.4878519,-0.551596],[47.487835,-0.5515871],[47.4878302,-0.5516269]],"top":6.1,"base":3.9,"wall":"#adb2b0","windows":"none","roofColor":"#969d9e"}
+  ]
+}

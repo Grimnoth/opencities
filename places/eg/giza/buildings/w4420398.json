@@ -1,0 +1,13 @@
+{
+  "id": "w4420398",
+  "name": "Pyramid of Menkaure",
+  "by": "armandParser",
+  "facts": {
+    "height": {
+      "value": 61,
+      "source": "https://en.wikipedia.org/wiki/Pyramid_of_Menkaure",
+      "checked": "2026-12-27"
+    }
+  },
+  "notes": "61 m is its height today. It was 65.5 m when new."
+}

@@ -1,0 +1,174 @@
+{
+  "id": "fr/marseille",
+  "name": "Marseille",
+  "region": "Provence-Alpes-Côte d'Azur",
+  "country": "France",
+  "names": {
+    "zh": {
+      "name": "马赛",
+      "region": "普罗旺斯-阿尔卑斯-蓝色海岸"
+    },
+    "es": {
+      "name": "Marsella",
+      "region": "Provenza-Alpes-Costa Azul"
+    },
+    "fr": {
+      "name": "Marseille",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "ja": {
+      "name": "マルセイユ",
+      "region": "プロヴァンス＝アルプ＝コート・ダジュール地域圏"
+    },
+    "de": {
+      "name": "Marseille",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "pt": {
+      "name": "Marselha",
+      "region": "Provença-Alpes-Costa Azul"
+    },
+    "it": {
+      "name": "Marsiglia",
+      "region": "Provenza-Alpi-Costa Azzurra"
+    },
+    "ko": {
+      "name": "마르세유",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "hi": {
+      "name": "मार्सैय",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "pl": {
+      "name": "Marsylia",
+      "region": "Prowansja-Alpy-Lazurowe Wybrzeże"
+    },
+    "ru": {
+      "name": "Марсель",
+      "region": "Прованс — Альпы — Лазурный Берег"
+    },
+    "he": {
+      "name": "מרסיי",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "fi": {
+      "name": "Marseille",
+      "region": "Provence-Alpit-Riviera"
+    },
+    "ar": {
+      "name": "مرسيليا",
+      "region": "بروفنس ألب كوت دازور"
+    },
+    "id": {
+      "name": "Marseille",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "tr": {
+      "name": "Marsilya",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "vi": {
+      "name": "Mạc Xây",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "ne": {
+      "name": "Marseille",
+      "region": "Provence-Alpes-Côte d'Azur"
+    },
+    "th": {
+      "name": "มาร์แซย์",
+      "region": "Provence-Alpes-Côte d'Azur"
+    }
+  },
+  "kind": "city",
+  "center": [
+    43.2951,
+    5.374
+  ],
+  "reach": 4000,
+  "population": 873076,
+  "populationSource": "https://www.openstreetmap.org/relation/76469",
+  "qualifies": "Marseille has about 873,076 people.",
+  "osm": "relation/76469",
+  "wikidata": "Q23482",
+  "style": "marseille",
+  "maintainers": [
+    "PhoceoCavallo"
+  ],
+  "photos": [
+    800,
+    1840,
+    4200
+  ],
+  "most": 44200,
+  "counts": {
+    "mapped": 87419,
+    "drawn": 44200,
+    "recorded": 43231,
+    "floors": 53,
+    "guessed": 916,
+    "sections": 25447,
+    "bridges": 530,
+    "trees": 36229,
+    "mappedTrees": 14813,
+    "canopy": 21419
+  },
+  "relief": 108,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      43.285,
+      5.3713
+    ],
+    "facing": 190,
+    "distance": 330,
+    "rise": 0.16
+  },
+  "landmarks": [
+    {"id":"w69137913","name":"Notre-Dame de la Garde","names":{"zh":"守护圣母圣殿","es":"Notre-Dame de la Garde","fr":"Basilique Notre-Dame-de-la-Garde","ja":"ノートルダム・ド・ラ・ガルド大聖堂","de":"Notre-Dame de la Garde","pt":"Notre-Dame de la Garde","it":"Notre-Dame-de-la-Garde","ko":"노트르담 드 라 가르드 성당","hi":"नोट्र-डेम दे ला गार्द","pl":"Bazylika Notre Dame de la Garde w Marsylii","ru":"Нотр-Дам-де-ла-Гард","he":"בזיליקת נוטרדאם דה לה גארד","fi":"Notre-Dame de la Garde","ar":"كاتدرائية نوتردام دي لا غارد","id":"Notre-Dame de la Garde","tr":"Notre Dame de la Garde Bazilikası"}},
+    {"id":"w168685674","name":"Mucem","names":{"zh":"歐洲和地中海文明博物館","es":"Museo de las civilizaciones de Europa y del Mediterráneo","fr":"Musée des civilisations de l'Europe et de la Méditerranée","ja":"ヨーロッパ・地中海文明博物館（MuCEM）","de":"Museum der Zivilisationen Europas und des Mittelmeers","pt":"Museu das civilizações da europa e da mediterranea","it":"Museo delle Civiltà dell'Europa e del Mediterraneo","ko":"유럽지중해문명박물관","pl":"Musée des Civilisations de l'Europe et de la Méditerranée","ru":"Музей цивилизаций Европы и Средиземноморья","fi":"MuCEM","ar":"متحف الحضارات الأوروبية والمتوسطية","id":"Musée des Civilisations de l'Europe et de la Méditerranée","tr":"Avrupa ve Akdeniz Uygarlıkları Müzesi"}},
+    {"id":"r1069937","name":"La Major","names":{"zh":"马赛主教座堂","es":"Catedral de Marsella","fr":"Cathédrale Sainte-Marie-Majeure","ja":"マルセイユ大聖堂","de":"Kathedrale von Marseille","pt":"Catedral de Marselha","it":"Cattedrale di Marsiglia","pl":"Archikatedra Sainte-Marie-Majeure w Marsylii","ru":"Кафедральный собор Марселя","he":"קתדרלת מרסיי","fi":"Marseillen katedraali","ar":"كاتدرائية مرسيليا","id":"Katedral Marseille","tr":"Marsilya Katedrali","vi":"Nhà thờ chính tòa Marseille","th":"มหาวิหารมาร์แซย์"}},
+    {"id":"w68979506","name":"Palais Longchamp","names":{"zh":"隆尚宫","es":"Palacio Longchamp","fr":"Palais Longchamp","ja":"ロンシャン宮殿","de":"Palais Longchamp","it":"Palais Longchamp","ru":"Дворец Лоншан","tr":"Longchamp Sarayı"}},
+    {"id":"r1103773","name":"Château d'If","names":{"zh":"伊夫堡","es":"Castillo de If","fr":"Château d'If","ja":"シャトー・ディフ","de":"Château d’If","pt":"Castelo de If","it":"Castello d'If","ko":"이프 성채","pl":"Zamek d'If","ru":"Замок Иф","he":"מצודת איף","fi":"Ifin linna","ar":"شاتو ديف","tr":"Château d'If","vi":"Lâu đài If"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "The mountains beyond the map"
+    },
+    {
+      "name": "IGN, LiDAR HD",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+      "used": "Ground heights"
+    },
+    {
+      "name": "IGN, BD TOPO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdtopo",
+      "used": "Heights of buildings up to the gutter, and what their roofs and walls are made of"
+    },
+    {
+      "name": "IGN, LiDAR HD surface model",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "used": "Shape of Notre-Dame de la Garde"
+    },
+    {
+      "name": "IGN, BD ORTHO",
+      "license": "Licence Ouverte 2.0",
+      "url": "https://geoservices.ign.fr/bdortho",
+      "used": "Aerial photos, and where trees stand in parks"
+    }
+  ]
+}

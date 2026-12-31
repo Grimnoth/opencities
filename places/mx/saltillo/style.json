@@ -1,0 +1,12 @@
+{
+  "about": "Saltillo, in a high, dry valley: painted render in cream, white, ochre and terracotta, bare concrete block, and pale quarry stone and tan brick in the old center, under flat concrete roofs, on tawny ground below the bare Sierra de Zapalinamé.",
+  "walls": ["#e2d8c4", "#d6bf9a", "#ece7dc", "#c9a27e", "#bfb8aa", "#c98a6a", "#dccfa8", "#b9a48a"],
+  "roofs": ["#b5b0a6", "#a39e95", "#c6c0b4", "#a98a78"],
+  "ground": "#b3a68c",
+  "road": "#6b6a69",
+  "green": "#6f7f4c",
+  "tiles": ["#a86a50", "#9a9790", "#b0755a"],
+  "wild": "#94896a",
+  "clear": 30000,
+  "glass": 0.2
+}

@@ -11,8 +11,9 @@ import { STYLES } from "../src/engine/styles.ts";
 import { withLook } from "../src/look.mjs";
 import { fileURLToPath } from "node:url";
 
-const { paris, bordeaux } = STYLES;
-const edinburgh = withLook(fileURLToPath(new URL("../../../places/gb/edinburgh/", import.meta.url)), {}).look;
+const { bordeaux } = STYLES;
+const own = (place) => withLook(fileURLToPath(new URL(`../../../places/${place}/`, import.meta.url)), {}).look;
+const edinburgh = own("gb/edinburgh"), paris = own("fr/paris");
 const ground = () => 0;
 const road = roadsOf([[6, -200, -16, 200, -16]]);
 function house(height = 16, ring = [0, 0, 24, 0, 24, 20, 0, 20]) {

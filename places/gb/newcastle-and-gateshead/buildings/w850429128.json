@@ -1,0 +1,78 @@
+{
+ "id": "w850429128",
+ "name": "Aspire",
+ "shapeSources": [
+  "https://environment.data.gov.uk/survey",
+  "https://www.openstreetmap.org/way/850429128"
+ ],
+ "notes": "It reaches under the High Level Bridge. The height is from the laser scan beside the bridge. The color is a guess.",
+ "sections": [
+  {
+   "outline": [
+    [
+     54.96667,
+     -1.607328
+    ],
+    [
+     54.966552,
+     -1.607125
+    ],
+    [
+     54.96634,
+     -1.607499
+    ],
+    [
+     54.96622,
+     -1.607728
+    ],
+    [
+     54.966341,
+     -1.607875
+    ],
+    [
+     54.966431,
+     -1.607657
+    ],
+    [
+     54.966483,
+     -1.607746
+    ],
+    [
+     54.966554,
+     -1.60762
+    ],
+    [
+     54.966546,
+     -1.607606
+    ],
+    [
+     54.966608,
+     -1.607496
+    ],
+    [
+     54.9666,
+     -1.607481
+    ],
+    [
+     54.966647,
+     -1.607398
+    ],
+    [
+     54.966639,
+     -1.607384
+    ]
+   ],
+   "top": 11.8,
+   "wall": "#a9a39a",
+   "windows": "separate"
+  }
+ ],
+ "by": "jasoncartwright",
+ "facts": {
+  "height": {
+   "value": 11.8,
+   "source": "https://environment.data.gov.uk/survey",
+   "checked": "2026-12-27"
+  }
+ }
+}

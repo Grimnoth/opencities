@@ -1,0 +1,107 @@
+{
+  "id": "w408512692",
+  "name": "Refinery structure",
+  "by": "gdilla",
+  "shapeSources": [
+    "https://www.usgs.gov/3d-elevation-program",
+    "https://www.openstreetmap.org/way/408512692"
+  ],
+  "notes": "A plain shape. The outline and top of every step were read from the USGS laser scan CA_LosAngeles_1_B23, whose highest point here is 68.8 m above the ground around it. The pipes and platforms between the parts are drawn as solid.",
+  "sections": [
+    {
+      "outline": [
+        [
+          33.7789138,
+          -118.2374547
+        ],
+        [
+          33.7787219,
+          -118.2374345
+        ],
+        [
+          33.7787139,
+          -118.2375451
+        ],
+        [
+          33.7789058,
+          -118.2375653
+        ]
+      ],
+      "top": 35.0,
+      "windows": "none",
+      "wall": "#b9b7b0"
+    },
+    {
+      "outline": [
+        [
+          33.7788631,
+          -118.2375509
+        ],
+        [
+          33.7788631,
+          -118.2374536
+        ],
+        [
+          33.7787373,
+          -118.2374536
+        ],
+        [
+          33.7787373,
+          -118.2375509
+        ]
+      ],
+      "base": 35.0,
+      "top": 52.1,
+      "windows": "none",
+      "wall": "#b9b7b0"
+    },
+    {
+      "outline": [
+        [
+          33.7788631,
+          -118.2375293
+        ],
+        [
+          33.7788631,
+          -118.2374644
+        ],
+        [
+          33.7787373,
+          -118.2374536
+        ],
+        [
+          33.7787373,
+          -118.2375185
+        ]
+      ],
+      "base": 52.1,
+      "top": 64.1,
+      "windows": "none",
+      "wall": "#b9b7b0"
+    },
+    {
+      "outline": [
+        [
+          33.7788541,
+          -118.2375077
+        ],
+        [
+          33.7788541,
+          -118.2374644
+        ],
+        [
+          33.7787463,
+          -118.2374536
+        ],
+        [
+          33.7787553,
+          -118.2375077
+        ]
+      ],
+      "base": 64.1,
+      "top": 68.6,
+      "windows": "none",
+      "wall": "#b9b7b0"
+    }
+  ]
+}

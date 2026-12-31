@@ -1,0 +1,11 @@
+{
+  "about": "Gray and red brick, tabby and buff or pink stucco, and white and pastel boards, under white flat roofs, gray and red metal, and dark shingles.",
+  "walls": ["#8f5a47", "#a06a53", "#b5a893", "#d8cfbd", "#c4a893", "#e2ded3", "#8d8478"],
+  "roofs": ["#c9c7c1", "#aeaca6", "#8f8e8a"],
+  "ground": "#a39a8a",
+  "road": "#6a6a6b",
+  "green": "#66804a",
+  "tiles": ["#6d6b69", "#7f7d79", "#8a5648", "#9aa09f", "#5a5d61"],
+  "wild": "#5d7845",
+  "glass": 0.2
+}

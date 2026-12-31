@@ -1,0 +1,172 @@
+{
+ "id": "w955012795",
+ "name": "Up Ten",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 122,
+   "source": "https://www.skyscrapercenter.com/building/upten/47248",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/955012795"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 119 m. The published height is 3.5 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.043136,
+     -114.06047
+    ],
+    [
+     51.043091,
+     -114.060478
+    ],
+    [
+     51.043095,
+     -114.060542
+    ],
+    [
+     51.042803,
+     -114.060563
+    ],
+    [
+     51.042803,
+     -114.060492
+    ],
+    [
+     51.042812,
+     -114.060492
+    ],
+    [
+     51.04279,
+     -114.05977
+    ],
+    [
+     51.043104,
+     -114.059749
+    ],
+    [
+     51.043109,
+     -114.05987
+    ],
+    [
+     51.043118,
+     -114.059863
+    ]
+   ],
+   "top": 9,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.043068,
+     -114.060442
+    ],
+    [
+     51.042938,
+     -114.060456
+    ],
+    [
+     51.042938,
+     -114.06042
+    ],
+    [
+     51.042862,
+     -114.060428
+    ],
+    [
+     51.042848,
+     -114.059985
+    ],
+    [
+     51.042925,
+     -114.059977
+    ],
+    [
+     51.04292,
+     -114.059942
+    ],
+    [
+     51.043055,
+     -114.059935
+    ]
+   ],
+   "top": 112.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.043049,
+     -114.059976
+    ],
+    [
+     51.043057,
+     -114.060282
+    ],
+    [
+     51.042921,
+     -114.060291
+    ],
+    [
+     51.042913,
+     -114.059985
+    ]
+   ],
+   "base": 112.5,
+   "top": 118,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.043041,
+     -114.059963
+    ],
+    [
+     51.043042,
+     -114.059984
+    ],
+    [
+     51.042925,
+     -114.059992
+    ],
+    [
+     51.042925,
+     -114.059971
+    ]
+   ],
+   "base": 112.5,
+   "top": 118.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.043007,
+     -114.059984
+    ],
+    [
+     51.04296,
+     -114.059988
+    ],
+    [
+     51.04296,
+     -114.05997
+    ],
+    [
+     51.043006,
+     -114.059967
+    ]
+   ],
+   "base": 118.5,
+   "top": 122,
+   "windows": "none"
+  }
+ ]
+}

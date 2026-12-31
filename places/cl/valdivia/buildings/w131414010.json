@@ -1,0 +1,117 @@
+{
+ "id": "w131414010",
+ "name": "Edificio Nahmías",
+ "by": "luisns",
+ "facts": {},
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/131414010",
+  "https://commons.wikimedia.org/wiki/File:UACh-Edificio_Nahmias.JPG",
+  "https://commons.wikimedia.org/wiki/File:Side_view_of_Nahmias_Building_in_Austral_University_of_Chile.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The higher middle, the lower ends, the red roofs, the chimney and the colors follow openly licensed photos. The heights are estimated from them: three floors on the south side, and two on the north side, where the ground is higher. The satellite estimate used before was too high, probably because of the tall trees beside it.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -39.8078582,
+     -73.2523855
+    ],
+    [
+     -39.8078582,
+     -73.2517681
+    ],
+    [
+     -39.8076669,
+     -73.2517681
+    ],
+    [
+     -39.8076669,
+     -73.2523855
+    ]
+   ],
+   "top": 12.3,
+   "wall": "#c9b596",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 2.6,
+   "roofColor": "#8a3039"
+  },
+  {
+   "outline": [
+    [
+     -39.8077953,
+     -73.2517681
+    ],
+    [
+     -39.8077953,
+     -73.2516734
+    ],
+    [
+     -39.8076678,
+     -73.2516734
+    ],
+    [
+     -39.8076678,
+     -73.2517681
+    ]
+   ],
+   "top": 10.5,
+   "wall": "#c9b596",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.6,
+   "ridge": "short",
+   "roofColor": "#8a3039"
+  },
+  {
+   "outline": [
+    [
+     -39.8077612,
+     -73.2524721
+    ],
+    [
+     -39.8077612,
+     -73.2523855
+    ],
+    [
+     -39.8076561,
+     -73.2523855
+    ],
+    [
+     -39.8076561,
+     -73.2524721
+    ]
+   ],
+   "top": 10.5,
+   "wall": "#c9b596",
+   "windows": "separate",
+   "roof": "gable",
+   "roofHeight": 1.6,
+   "ridge": "short",
+   "roofColor": "#8a3039"
+  },
+  {
+   "outline": [
+    [
+     -39.8076687,
+     -73.2517985
+    ],
+    [
+     -39.8076687,
+     -73.2517775
+    ],
+    [
+     -39.8076543,
+     -73.2517775
+    ],
+    [
+     -39.8076543,
+     -73.2517985
+    ]
+   ],
+   "top": 14.8,
+   "wall": "#c9b596",
+   "windows": "none"
+  }
+ ]
+}

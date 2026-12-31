@@ -71,29 +71,76 @@
   "counts": {
     "mapped": 3661,
     "drawn": 3661,
-    "recorded": 8,
+    "recorded": 3137,
     "floors": 284,
-    "guessed": 3369,
+    "guessed": 240,
     "sections": 93,
     "bridges": 275,
-    "trees": 48922,
-    "mappedTrees": 1
+    "trees": 60001,
+    "mappedTrees": 1,
+    "joined": 220848,
+    "blocks": 80659,
+    "canopy": 381921
   },
   "relief": 78,
   "built": "2026-12-28",
   "added": "2026-12-28",
-  "sources": [
+  "view": {
+    "at": [
+      33.60375,
+      73.0483
+    ],
+    "facing": 15,
+    "distance": 360,
+    "rise": 0.26
+  },
+  "walk": {
+    "at": [
+      33.60285,
+      73.04835
+    ],
+    "facing": 12,
+    "rise": -0.02
+  },
+  "landmarks": [
     {
-      "name": "OpenStreetMap contributors",
-      "license": "ODbL-1.0",
-      "url": "https://www.openstreetmap.org/copyright",
-      "used": "Buildings, streets, water, parks"
+      "id": "w810454622",
+      "name": "Rawalpindi Railway Station",
+      "wikidata": "Q7296934",
+      "names": {
+        "zh": "拉瓦尔品第站",
+        "es": "Estación de Rawalpindi",
+        "fr": "Gare de Rawalpindi",
+        "ja": "ラーワルピンディー駅",
+        "de": "Bahnhof Rawalpindi",
+        "hi": "रावलपिंडी रेलवे स्टेशन"
+      }
     },
     {
-      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
-      "license": "Various open licenses",
-      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
-      "used": "Ground heights"
+      "id": "w836968848",
+      "name": "Lal Haveli",
+      "wikidata": "Q6480055",
+      "names": {
+        "es": "Lal Haveli"
+      }
+    },
+    {
+      "id": "w782097539",
+      "name": "Sujan Singh Haveli",
+      "wikidata": "Q19891698",
+      "names": {}
+    },
+    {
+      "id": "w23598090",
+      "name": "Pearl Continental Hotel"
+    },
+    {
+      "id": "w23013910",
+      "name": "Benazir Bhutto Hospital",
+      "wikidata": "Q7296924",
+      "names": {
+        "ar": "مستشفى بينظير بوتو"
+      }
     }
   ],
   "private": [
@@ -110,30 +157,34 @@
     "w1220337073",
     "w1270685928",
     "w646453765",
-    "w967549820"
+    "w967549820",
+    "w1268467411",
+    "w735200240"
   ],
-  "view": {
-    "at": [
-      33.60375,
-      73.0483
-    ],
-    "facing": 15,
-    "distance": 360,
-    "rise": 0.26
-  },
-  "walk": {
-    "at": [
-      33.60295,
-      73.04815
-    ],
-    "facing": 15,
-    "rise": -0.02
-  },
-  "landmarks": [
-    {"id":"w810454622","name":"Rawalpindi Railway Station","wikidata":"Q7296934","names":{"zh":"拉瓦尔品第站","es":"Estación de Rawalpindi","fr":"Gare de Rawalpindi","ja":"ラーワルピンディー駅","de":"Bahnhof Rawalpindi","hi":"रावलपिंडी रेलवे स्टेशन"}},
-    {"id":"w836968848","name":"Lal Haveli","wikidata":"Q6480055","names":{"es":"Lal Haveli"}},
-    {"id":"w782097539","name":"Sujan Singh Haveli","wikidata":"Q19891698","names":{}},
-    {"id":"w23598090","name":"Pearl Continental Hotel"},
-    {"id":"w23013910","name":"Benazir Bhutto Hospital","wikidata":"Q7296924","names":{"ar":"مستشفى بينظير بوتو"}}
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    }
   ]
 }

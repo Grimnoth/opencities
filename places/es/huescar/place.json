@@ -1,0 +1,208 @@
+{
+  "id": "es/huescar",
+  "name": "Huéscar",
+  "region": "Granada",
+  "country": "Spain",
+  "names": {
+    "zh": {
+      "name": "Huéscar",
+      "region": "格拉纳达"
+    },
+    "es": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "fr": {
+      "name": "Huéscar",
+      "region": "Grenade"
+    },
+    "ja": {
+      "name": "Huéscar",
+      "region": "グラナダ"
+    },
+    "de": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "pt": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "it": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "ko": {
+      "name": "Huéscar",
+      "region": "그라나다"
+    },
+    "hi": {
+      "name": "Huéscar",
+      "region": "ग्रेनाडा"
+    },
+    "pl": {
+      "name": "Huéscar",
+      "region": "Grenada"
+    },
+    "ru": {
+      "name": "Huéscar",
+      "region": "Гранада"
+    },
+    "he": {
+      "name": "Huéscar",
+      "region": "גרנדה"
+    },
+    "fi": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "ar": {
+      "name": "أشكر",
+      "region": "غرناطة"
+    },
+    "id": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "tr": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "vi": {
+      "name": "Huéscar",
+      "region": "Granada"
+    },
+    "ne": {
+      "name": "Huéscar",
+      "region": "ग्रानाडा"
+    },
+    "th": {
+      "name": "Huéscar",
+      "region": "กรานาดา"
+    }
+  },
+  "kind": "city",
+  "center": [
+    37.80858,
+    -2.53983
+  ],
+  "reach": 3000,
+  "population": 7244,
+  "populationSource": "https://www.openstreetmap.org/relation/339937",
+  "qualifies": "Huéscar has about 7,244 people.",
+  "osm": "relation/339937",
+  "wikidata": "Q575709",
+  "style": "huescar",
+  "maintainers": [
+    "coloratto"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 83,
+    "drawn": 6148,
+    "recorded": 0,
+    "floors": 69,
+    "guessed": 6079,
+    "sections": 16,
+    "bridges": 37,
+    "trees": 45324,
+    "mappedTrees": 382
+  },
+  "relief": 323,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "Instituto Geográfico Nacional, PNOA-LiDAR, CC BY 4.0 scne.es, through Mapterhorn",
+      "license": "CC BY 4.0",
+      "url": "https://centrodedescargas.cnig.es/CentroDescargas/",
+      "used": "Ground heights on land"
+    },
+    {
+      "name": "EUBUCCO v0.1 (from Dirección General del Catastro)",
+      "license": "ODbL-1.0",
+      "url": "https://eubucco.com/",
+      "used": "Building outlines and floor counts that OpenStreetMap doesn't have"
+    }
+  ],
+  "view": {
+    "at": [
+      37.8098,
+      -2.5402
+    ],
+    "facing": 15,
+    "distance": 460,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      37.809263,
+      -2.539625
+    ],
+    "facing": 327,
+    "rise": -0.15
+  },
+  "landmarks": [
+    {
+      "id": "w659702291",
+      "name": "Colegiata de Santa María la Mayor",
+      "wikidata": "Q43111272",
+      "names": {
+        "es": "Colegiata de Santa María la Mayor",
+        "fr": "Antigua Colegiata de la Encarnación",
+        "de": "Antigua Colegiata de la Encarnación"
+      }
+    },
+    {
+      "id": "w659763760",
+      "name": "Torre del Homenaje",
+      "wikidata": "Q43144203",
+      "names": {
+        "es": "Torre del Homenaje"
+      }
+    },
+    {
+      "id": "w659699491",
+      "name": "Casa de los Penalva",
+      "wikidata": "Q97602740",
+      "names": {
+        "es": "Casa de los Penalva"
+      }
+    },
+    {
+      "id": "w659763753",
+      "name": "Teatro Oscense",
+      "wikidata": "Q43114993",
+      "also": [
+        "w659771974"
+      ],
+      "names": {
+        "es": "Teatro Oscense",
+        "fr": "Antiguo Convento de Santo Domingo",
+        "de": "Antiguo Convento de Santo Domingo"
+      }
+    },
+    {
+      "id": "w659339418",
+      "name": "Antiguo Convento de San Francisco",
+      "wikidata": "Q97602736",
+      "names": {
+        "es": "Antiguo Convento de San Francisco",
+        "fr": "Convento de San Francisco",
+        "de": "Convento de San Francisco"
+      }
+    }
+  ]
+}

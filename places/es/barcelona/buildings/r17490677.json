@@ -1,0 +1,16 @@
+{
+  "id": "r17490677",
+  "name": "176 Carrer Nou de la Rambla",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from one level to 7 levels. Lower roof heights and plaster colors are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3717018,2.1662985],[41.3717691,2.1661847],[41.3716074,2.1660949],[41.371549,2.1663703],[41.3716164,2.1664422],[41.3716928,2.1663104]],"top":4,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3715836,2.1662697],[41.371586,2.1662735],[41.3715689,2.1663051],[41.3715746,2.166311],[41.3715701,2.1663192],[41.3715841,2.1663357],[41.3715723,2.1663522],[41.371587,2.1663682],[41.3715905,2.1663663],[41.3716339,2.1664121],[41.3716934,2.1663096],[41.371611,2.1662211]],"base":4,"top":24.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"},
+    {"outline":[[41.3716339,2.1664121],[41.3715905,2.1663663],[41.371587,2.1663682],[41.3715723,2.1663522],[41.3715841,2.1663357],[41.3715701,2.1663192],[41.3715746,2.166311],[41.3715689,2.1663051],[41.371586,2.1662735],[41.3715836,2.1662697],[41.371611,2.1662211],[41.3715861,2.1661954],[41.3715502,2.1663716],[41.3716144,2.16644]],"base":4,"top":21.08,"wall":"#e2d6bf","windows":"separate","roofColor":"#b9a592"}
+  ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "w9166246",
+ "name": "Turku Market Hall",
+ "by": "andyszy",
+ "shapeSources": [
+  "https://api.openstreetmap.org/api/0.6/way/9166246/full.json",
+  "https://commons.wikimedia.org/wiki/File:Kauppahalli_Linnankadun_puolelta_2018.jpg",
+  "https://commons.wikimedia.org/wiki/File:Turku_Market_Hall,_north_end.jpg",
+  "https://turku.asiointi.fi/3d/pistepilvi/ (City of Turku laser scan, CC BY 4.0, via https://avoindata.suomi.fi/data/en_GB/dataset/turun-kaupungin-kaupunkitietomalli)"
+ ],
+ "notes": "Heights measured from the City of Turku open laser scan (2021, CC BY 4.0), relative to the mean ground just outside the footprint: nave ridge 10.4 m, side aisles about 7 m, stepped end gables about 16.6 m (NW) and 17.0 m (SE). Plan simplified to rectangles; the real outline has stepped edges. Brick and roof colors are estimated from Commons photos. Gable ends are simplified to plain gables.",
+ "sections": [
+  {
+   "outline": [
+    [
+     60.450114,
+     22.265301
+    ],
+    [
+     60.449251,
+     22.266581
+    ],
+    [
+     60.449285,
+     22.266675
+    ],
+    [
+     60.450148,
+     22.265395
+    ]
+   ],
+   "top": 7.0,
+   "roof": "slope",
+   "slopeToward": 0,
+   "wall": "#8f4a3f",
+   "roofColor": "#9a4f44",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.450187,
+     22.265505
+    ],
+    [
+     60.449324,
+     22.266785
+    ],
+    [
+     60.449354,
+     22.266865
+    ],
+    [
+     60.450216,
+     22.265585
+    ]
+   ],
+   "top": 6.9,
+   "roof": "slope",
+   "wall": "#8f4a3f",
+   "roofColor": "#9a4f44",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.450148,
+     22.265395
+    ],
+    [
+     60.449285,
+     22.266675
+    ],
+    [
+     60.449324,
+     22.266785
+    ],
+    [
+     60.450187,
+     22.265505
+    ]
+   ],
+   "top": 10.4,
+   "roof": "gable",
+   "roofHeight": 3.4,
+   "wall": "#8f4a3f",
+   "roofColor": "#9a4f44",
+   "windows": "glass"
+  },
+  {
+   "outline": [
+    [
+     60.45015,
+     22.265402
+    ],
+    [
+     60.450121,
+     22.265445
+    ],
+    [
+     60.450158,
+     22.265548
+    ],
+    [
+     60.450187,
+     22.265505
+    ]
+   ],
+   "top": 16.6,
+   "roof": "gable",
+   "roofHeight": 4,
+   "ridge": "short",
+   "wall": "#8f4a3f",
+   "roofColor": "#9a4f44",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     60.449316,
+     22.266639
+    ],
+    [
+     60.449287,
+     22.266682
+    ],
+    [
+     60.449324,
+     22.266785
+    ],
+    [
+     60.449353,
+     22.266742
+    ]
+   ],
+   "top": 17.0,
+   "roof": "gable",
+   "roofHeight": 4,
+   "ridge": "short",
+   "wall": "#8f4a3f",
+   "roofColor": "#9a4f44",
+   "windows": "separate"
+  }
+ ]
+}

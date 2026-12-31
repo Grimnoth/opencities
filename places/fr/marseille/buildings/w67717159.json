@@ -1,0 +1,111 @@
+{
+ "id": "w67717159",
+ "name": "Quay structure",
+ "by": "PhoceoCavallo",
+ "facts": {
+  "height": {
+   "value": 6.6,
+   "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+  "https://www.openstreetmap.org/way/67717159"
+ ],
+ "notes": "A low wall or shed on the harbor's breakwater or quays. The map's height of 22 m would stand it up like an apartment block. The height is what the laser scan shows over its outline.",
+ "sections": [
+  {
+   "outline": [
+    [
+     43.327816,
+     5.358912
+    ],
+    [
+     43.327767,
+     5.358844
+    ],
+    [
+     43.327736,
+     5.358825
+    ],
+    [
+     43.327704,
+     5.358819
+    ],
+    [
+     43.327637,
+     5.358825
+    ],
+    [
+     43.32761,
+     5.358844
+    ],
+    [
+     43.327583,
+     5.358875
+    ],
+    [
+     43.32756,
+     5.358912
+    ],
+    [
+     43.327543,
+     5.358967
+    ],
+    [
+     43.327538,
+     5.359016
+    ],
+    [
+     43.327551,
+     5.359103
+    ],
+    [
+     43.327565,
+     5.35914
+    ],
+    [
+     43.327614,
+     5.359202
+    ],
+    [
+     43.327677,
+     5.359226
+    ],
+    [
+     43.32774,
+     5.359214
+    ],
+    [
+     43.327794,
+     5.359165
+    ],
+    [
+     43.327816,
+     5.359128
+    ],
+    [
+     43.32783,
+     5.359084
+    ],
+    [
+     43.327834,
+     5.358998
+    ],
+    [
+     43.32783,
+     5.358955
+    ],
+    [
+     43.327816,
+     5.358918
+    ]
+   ],
+   "top": 6.6,
+   "wall": "#c9bfae",
+   "roofColor": "#bdb4a5",
+   "windows": "none"
+  }
+ ]
+}

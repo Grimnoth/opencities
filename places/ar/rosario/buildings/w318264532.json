@@ -1,0 +1,142 @@
+{
+ "id": "w318264532",
+ "name": "Monumento Nacional a la Bandera",
+ "by": "gonzalolebron",
+ "facts": {
+  "height": {
+   "value": 75,
+   "source": "https://www.argentina.gob.ar/node/418067",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/318264532",
+  "https://www.openstreetmap.org/way/238911534",
+  "https://www.openstreetmap.org/way/238911535"
+ ],
+ "notes": "A plain tower on a plain base. The outlines are the map's, and the national government's page gives 75 m for the tower. Its sculptures and carved shapes are left out, because the work of its architects and sculptors is protected. The map says 70 m.",
+ "sections": [
+  {
+   "outline": [
+    [
+     -32.947954,
+     -60.629667
+    ],
+    [
+     -32.947896,
+     -60.630078
+    ],
+    [
+     -32.947844,
+     -60.630062
+    ],
+    [
+     -32.947879,
+     -60.62991
+    ],
+    [
+     -32.947737,
+     -60.629864
+    ],
+    [
+     -32.947704,
+     -60.630009
+    ],
+    [
+     -32.947646,
+     -60.62999
+    ],
+    [
+     -32.9477,
+     -60.629755
+    ],
+    [
+     -32.947733,
+     -60.629765
+    ],
+    [
+     -32.947823,
+     -60.629602
+    ]
+   ],
+   "top": 7,
+   "wall": "#d3cdbb",
+   "roofColor": "#c6c0ae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -32.947758,
+     -60.629838
+    ],
+    [
+     -32.947789,
+     -60.629699
+    ],
+    [
+     -32.947901,
+     -60.629735
+    ],
+    [
+     -32.94787,
+     -60.629874
+    ]
+   ],
+   "top": 12,
+   "wall": "#d3cdbb",
+   "roofColor": "#c6c0ae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -32.947791,
+     -60.629815
+    ],
+    [
+     -32.947809,
+     -60.629739
+    ],
+    [
+     -32.947868,
+     -60.629758
+    ],
+    [
+     -32.94785,
+     -60.629834
+    ]
+   ],
+   "base": 12,
+   "top": 72,
+   "wall": "#d3cdbb",
+   "roofColor": "#c6c0ae",
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     -32.947799,
+     -60.629805
+    ],
+    [
+     -32.947813,
+     -60.629748
+    ],
+    [
+     -32.94786,
+     -60.629763
+    ],
+    [
+     -32.947846,
+     -60.62982
+    ]
+   ],
+   "base": 72,
+   "top": 75,
+   "wall": "#d3cdbb",
+   "roofColor": "#c6c0ae",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "w249408538",
+  "name": "9 Carrer de Casanova",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/about.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n14487697703. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3822075,2.162485],[41.3821895,2.162461],[41.3821177,2.1625568],[41.3821312,2.1625867],[41.3822659,2.1627604],[41.3823378,2.1626586]],"top":25,"wall":"#d8c3a8","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.3822703,2.1627561],[41.3823046,2.1627075],[41.3823034,2.1627059],[41.3822691,2.1627545]],"top":3.73,"wall":"#8c6853","windows":"none","roofColor":"#8c6853"},
+    {"outline":[[41.382272,2.1627554],[41.3822806,2.1627432],[41.3822798,2.1627422],[41.3822712,2.1627543]],"top":3.35,"wall":"#595552","windows":"none","roofColor":"#595552"},
+    {"outline":[[41.3822815,2.1627416],[41.3822923,2.1627263],[41.3822916,2.1627254],[41.3822808,2.1627407]],"base":0.31,"top":3.35,"wall":"#48575f","windows":"none","roofColor":"#48575f"},
+    {"outline":[[41.3822933,2.1627249],[41.3823041,2.1627096],[41.3823034,2.1627087],[41.3822926,2.162724]],"base":0.31,"top":3.35,"wall":"#48575f","windows":"none","roofColor":"#48575f"}
+  ]
+}

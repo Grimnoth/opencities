@@ -1,0 +1,42 @@
+name: Test Jev on past pull requests
+# Runs only when a maintainer starts it by hand. Jev, a model that only answers with chances, gets the code of 48 past pull requests, and the summary shows whether it can tell which ones had a mistake.
+# It changes nothing on GitHub, approves nothing, and never runs the code of a pull request. See docs/jev-test.md.
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: The version of Jev
+        default: jev-1.16.0
+permissions: # Nothing to write
+  contents: read
+concurrency: jev-test
+jobs:
+  ask:
+    if: github.repository == 'william-wei-zhu/opencities' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      JEV_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: site/scripts
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # The secret may have been saved without its last letter, so both names work.
+      - run: node site/scripts/jev-test.mjs --try
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY || secrets.TYPESAFE_API_KE }}
+      - run: node site/scripts/jev-test.mjs "$RUNNER_TEMP/jev"
+        env:
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY || secrets.TYPESAFE_API_KE }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: jev-test
+          path: |
+            ${{ runner.temp }}/jev/answers.json
+            ${{ runner.temp }}/jev/result.md
+          retention-days: 90

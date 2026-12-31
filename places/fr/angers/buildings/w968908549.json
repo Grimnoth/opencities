@@ -1,0 +1,22 @@
+{
+  "id": "w968908549",
+  "name": "Bâtiment Authion",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 10.3,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/968908549",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 50 cm grid. Highest filtered roof 43.100 m NGF, median ground 32.800 m. The raised roof enclosure sits just off centre. Roof edges, window pattern and colours are estimates. See SOURCES.md.",
+  "sections": [
+    {"outline":[[47.4436591,-0.542629],[47.443436,-0.5431187],[47.4435704,-0.5432525],[47.4437935,-0.5427629]],"top":7.3,"wall":"#cecac0","windows":"bands","roof":"flat","roofColor":"#a49f97"},
+    {"outline":[[47.4436096,-0.5429395],[47.4436272,-0.542901],[47.4436173,-0.5428752],[47.4435985,-0.5429045]],"base":7.3,"top":10.3,"wall":"#b4b6b2","windows":"none","roof":"flat","roofColor":"#737e87"}
+  ]
+}

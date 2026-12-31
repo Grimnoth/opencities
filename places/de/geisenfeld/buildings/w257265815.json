@@ -1,0 +1,133 @@
+{
+ "id": "w257265815",
+ "name": "Münchener Straße 102",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=2654311901582433",
+  "https://www.mapillary.com/app/?pKey=807986348339595"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6702805,
+     11.6226333
+    ],
+    [
+     48.6703112,
+     11.6226948
+    ],
+    [
+     48.6704184,
+     11.6225734
+    ],
+    [
+     48.6703878,
+     11.6225118
+    ]
+   ],
+   "top": 11.34,
+   "roofColor": "#8a5540",
+   "roof": "slope",
+   "roofHeight": 3.98,
+   "slopeToward": 233,
+   "wall": "#e5d8b8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6703112,
+     11.6226948
+    ],
+    [
+     48.6703417,
+     11.6227557
+    ],
+    [
+     48.6704283,
+     11.6226576
+    ],
+    [
+     48.6704481,
+     11.6226329
+    ],
+    [
+     48.6704184,
+     11.6225734
+    ]
+   ],
+   "top": 11.34,
+   "roofColor": "#8a5540",
+   "roof": "slope",
+   "roofHeight": 3.95,
+   "slopeToward": 53,
+   "wall": "#e5d8b8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6704447,
+     11.6226372
+    ],
+    [
+     48.6704989,
+     11.6227456
+    ],
+    [
+     48.6705252,
+     11.6227157
+    ],
+    [
+     48.6704709,
+     11.6226072
+    ]
+   ],
+   "top": 6.51,
+   "roofColor": "#8a5540",
+   "roof": "slope",
+   "roofHeight": 2.48,
+   "slopeToward": 323,
+   "wall": "#e5d8b8",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6704283,
+     11.6226576
+    ],
+    [
+     48.6704804,
+     11.6227619
+    ],
+    [
+     48.6704711,
+     11.6227724
+    ],
+    [
+     48.6704727,
+     11.6227754
+    ],
+    [
+     48.6704989,
+     11.6227456
+    ],
+    [
+     48.6704447,
+     11.6226372
+    ]
+   ],
+   "top": 6.51,
+   "roofColor": "#8a5540",
+   "roof": "slope",
+   "roofHeight": 2.48,
+   "slopeToward": 143,
+   "wall": "#e5d8b8",
+   "windows": "separate"
+  }
+ ]
+}

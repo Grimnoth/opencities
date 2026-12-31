@@ -1,0 +1,159 @@
+{
+ "id": "w256335358",
+ "name": "Münchener Straße 37",
+ "by": "Soachkatzl",
+ "shapeSources": [
+  "https://download1.bayernwolke.de/a/lod2/citygml/692_5394.gml",
+  "https://www.mapillary.com/app/?pKey=1677243973680996",
+  "https://www.mapillary.com/app/?pKey=2040259356779443"
+ ],
+ "notes": "Walls, eaves and roofs follow the state's 3D model (LoD2). Colors, and the windows and doors of the walls seen from the street, are measured on openly licensed street photos, straightened with the surveyed walls, so they can be off by a few decimeters. Lettering and signs are left out. The other walls and whatever cars and hedges hide are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     48.6789093,
+     11.6166153
+    ],
+    [
+     48.6789312,
+     11.6166912
+    ],
+    [
+     48.6790056,
+     11.6166424
+    ],
+    [
+     48.6789991,
+     11.6166192
+    ],
+    [
+     48.6790606,
+     11.6165802
+    ],
+    [
+     48.6790455,
+     11.6165274
+    ]
+   ],
+   "top": 9.36,
+   "roofColor": "#b4593a",
+   "roof": "slope",
+   "roofHeight": 2.29,
+   "slopeToward": 67,
+   "wall": "#e6dfd2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6789595,
+     11.6164928
+    ],
+    [
+     48.6789675,
+     11.6165211
+    ],
+    [
+     48.6789409,
+     11.6165382
+    ],
+    [
+     48.6789373,
+     11.6165253
+    ],
+    [
+     48.6788917,
+     11.6165546
+    ],
+    [
+     48.6789093,
+     11.6166153
+    ],
+    [
+     48.6790455,
+     11.6165274
+    ],
+    [
+     48.6790441,
+     11.6165227
+    ],
+    [
+     48.679034,
+     11.6165295
+    ],
+    [
+     48.6790136,
+     11.6164582
+    ]
+   ],
+   "top": 9.36,
+   "roofColor": "#b4593a",
+   "roof": "slope",
+   "roofHeight": 2.29,
+   "slopeToward": 247,
+   "wall": "#e6dfd2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6788702,
+     11.6165885
+    ],
+    [
+     48.6788862,
+     11.6166439
+    ],
+    [
+     48.6789124,
+     11.616626
+    ],
+    [
+     48.6788963,
+     11.6165705
+    ]
+   ],
+   "top": 6.77,
+   "roofColor": "#b4593a",
+   "wall": "#e6dfd2",
+   "windows": "separate"
+  },
+  {
+   "outline": [
+    [
+     48.6788163,
+     11.6166303
+    ],
+    [
+     48.678867,
+     11.6166571
+    ],
+    [
+     48.6788862,
+     11.6166439
+    ],
+    [
+     48.6788702,
+     11.6165885
+    ],
+    [
+     48.6788963,
+     11.6165705
+    ],
+    [
+     48.6788917,
+     11.6165546
+    ],
+    [
+     48.6788415,
+     11.6165267
+    ]
+   ],
+   "top": 4.22,
+   "roofColor": "#b4593a",
+   "wall": "#e6dfd2",
+   "windows": "separate"
+  }
+ ]
+}

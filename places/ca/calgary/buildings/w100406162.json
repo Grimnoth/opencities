@@ -1,0 +1,117 @@
+{
+ "id": "w100406162",
+ "name": "Stock Exchange Tower",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 124,
+   "source": "https://www.skyscrapercenter.com/building/alberta-stock-exchange-building/12687",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://data.calgary.ca/Base-Maps/3D-Buildings-Citywide/cchr-krqg",
+  "https://www.openstreetmap.org/way/100406162"
+ ],
+ "notes": "The parts of the crown are read from the City of Calgary's 3D model, whose top is about 115 m. The published height is 9.5 m higher than the parts drawn from it. A slim fin stands for that last part, and its width and place are estimated. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     51.048943,
+     -114.068736
+    ],
+    [
+     51.048669,
+     -114.068751
+    ],
+    [
+     51.048642,
+     -114.067922
+    ],
+    [
+     51.049006,
+     -114.0679
+    ],
+    [
+     51.049011,
+     -114.067958
+    ],
+    [
+     51.04902,
+     -114.068729
+    ]
+   ],
+   "top": 10.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.048701,
+     -114.068658
+    ],
+    [
+     51.048678,
+     -114.068058
+    ],
+    [
+     51.048966,
+     -114.068036
+    ],
+    [
+     51.048988,
+     -114.068636
+    ]
+   ],
+   "top": 109.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     51.048783,
+     -114.068491
+    ],
+    [
+     51.048771,
+     -114.068173
+    ],
+    [
+     51.04888,
+     -114.068163
+    ],
+    [
+     51.048892,
+     -114.068481
+    ]
+   ],
+   "base": 109.5,
+   "top": 114.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     51.048829,
+     -114.068391
+    ],
+    [
+     51.048824,
+     -114.068264
+    ],
+    [
+     51.048835,
+     -114.068263
+    ],
+    [
+     51.048839,
+     -114.06839
+    ]
+   ],
+   "base": 114.5,
+   "top": 124,
+   "windows": "none"
+  }
+ ]
+}

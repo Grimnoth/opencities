@@ -133,7 +133,22 @@ export function spiresOf(spots, over, most = 400) {
   return out;
 }
 
-const linesOf = (b, role) => (b.geometry ? (role === "outer" ? [b.geometry] : []) : (b.members ?? []).filter((m) => m.role === role && m.geometry).map((m) => m.geometry));
+/** A building's outlines, or its courtyards with the role `inner`. The map may draw one outline as several lines, which are joined end to end here. */
+export const linesOf = (b, role) => {
+  if (b.geometry) return role === "outer" ? [b.geometry] : [];
+  const lines = (b.members ?? []).filter((m) => m.role === role && m.geometry).map((m) => m.geometry.filter(Boolean)).filter((l) => l.length > 1), same = (p, q) => p.lat === q.lat && p.lon === q.lon, out = [];
+  while (lines.length) {
+    let line = lines.pop();
+    while (!same(line[0], line.at(-1))) {
+      const i = lines.findIndex((l) => !same(l[0], l.at(-1)) && (same(l[0], line.at(-1)) || same(l.at(-1), line.at(-1))));
+      if (i < 0) break;
+      const [next] = lines.splice(i, 1);
+      line = [...line, ...(same(next[0], line.at(-1)) ? next : next.reverse()).slice(1)];
+    }
+    out.push(line);
+  }
+  return out;
+};
 
 /** Gives every building the roof that the city measured, as `official`, or just its height when the roof is flat. Also draws towers and spires that the map has no sections for. */
 export async function pragueRoofs(buildings, box, { center, drawn = [], say = () => {} } = {}) {
@@ -189,9 +204,12 @@ export function fitRoofs(buildings, { up, n, half, center, drawn = [], say = () 
     let own = stepped && spotsOf.some((q) => q[0] >= x0 && q[0] <= x1 && q[1] >= y0 && q[1] <= y1 && inside(q, ring));
     const church = solemn(t), at = seen.map(([c, r, m]) => [(c + 0.5 - half) * 2, (half - r - 0.5) * 2, m]), level = stepped && !church && !own && levelsOf(use, up, n, at), roof = level || shapeOf(ring, at, { church, yards: yards.length > 0 }), top = roof.eaves + roof.rise;
     let said = parseFloat(t.height);
-    if (said > 0 && Math.abs(said - top) > Math.max(8, top * 0.3)) differ.push([Math.abs(said - top), `${b.type[0]}${b.id} ${t["name:en"] ?? t.name ?? ""} (map ${said} m, ${whose} ${top.toFixed(1)} m)`]);
+    // The map gives a tower on a wide podium one height or number of floors, which is the tower's. The podium gets its own, and the tower stands on it as a section.
+    const tall = said || parseFloat(t["building:levels"]) * 3, tower = level && roof.raised && tall > top + 8 && Math.abs(tall - roof.raised.up) < Math.max(8, tall * 0.25);
+    if (tower) t.height = top.toFixed(1);
+    if (said > 0 && !tower && Math.abs(said - top) > Math.max(8, top * 0.3)) differ.push([Math.abs(said - top), `${b.type[0]}${b.id} ${t["name:en"] ?? t.name ?? ""} (map ${said} m, ${whose} ${top.toFixed(1)} m)`]);
     // The map often knows a new building's floors and not its height.
-    if (newer && Math.max(said || 0, parseFloat(t["building:levels"]) * 3 || 0) * 0.6 > top && !church) continue;
+    if (newer && !tower && Math.max(said || 0, parseFloat(t["building:levels"]) * 3 || 0) * 0.6 > top && !church) continue;
     // Some mappers gave a hotel the height of its ground floor. A taller height on the map can be a newer building, so it stays.
     if (said < top * 0.6 && top - said > 8 && area(ring) > 150) { delete t.height; said = NaN; }
     if (!(said > 0)) added++;

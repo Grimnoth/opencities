@@ -1,0 +1,3919 @@
+{
+  "w68810564": {
+    "name": "Pavilion",
+    "use": "museum"
+  },
+  "w80560964": {
+    "name": "Shahcheraq Bazaar",
+    "use": "marketplace"
+  },
+  "w80560975": {
+    "name": "Bank Melli Iran",
+    "use": "commercial",
+    "website": "https://www.bmi.ir/"
+  },
+  "w80560989": {
+    "name": "Vakil Bath",
+    "use": "attraction",
+    "wikidata": "Q2091148"
+  },
+  "w80560990": {
+    "name": "North Vakil Bazaar",
+    "use": "marketplace"
+  },
+  "w133761380": {
+    "name": "ساختمان کلاس‌های پردیس علوم",
+    "use": "university"
+  },
+  "w133761382": {
+    "name": "خوابگاه شهید دستغیب",
+    "height": 30,
+    "use": "hostel"
+  },
+  "w133761383": {
+    "name": "National Library and Archives",
+    "use": "public",
+    "website": "https://www.nlai.ir/web/fars"
+  },
+  "w166341450": {
+    "name": "Sa'di Cinema",
+    "use": "commercial",
+    "wikidata": "Q5684548"
+  },
+  "w224482503": {
+    "name": "Bibi Dokhtaran Mausoleum",
+    "use": "mausoleum",
+    "wikidata": "Q5950646"
+  },
+  "w224482506": {
+    "name": "ایستگاه آتش نشانی",
+    "use": "fire_station"
+  },
+  "w231552559": {
+    "name": "Shahr Shopping Center",
+    "use": "retail"
+  },
+  "w231552927": {
+    "name": "Beit al-Mehdi Mosque",
+    "use": "mosque"
+  },
+  "w241707627": {
+    "name": "فرهنگسرای نسیم حسینی",
+    "height": 7.4,
+    "use": "arts_centre"
+  },
+  "w303589957": {
+    "name": "Roodaki Shopping Centre",
+    "use": "commercial"
+  },
+  "w303590435": {
+    "name": "Cinema Felestin (Palestine)",
+    "use": "cinema"
+  },
+  "w306193496": {
+    "name": "سرویس بهداشتی",
+    "use": "toilets"
+  },
+  "w306194517": {
+    "name": "Clinics Mehr",
+    "use": "clinic"
+  },
+  "w306194518": {
+    "name": "داروخانه دکتر صفری",
+    "use": "pharmacy"
+  },
+  "w321769061": {
+    "name": "Information and Communication Technology (ICT) Organization of Shiraz Municipality",
+    "height": 4,
+    "use": "apartments",
+    "website": "https://shirazfava.ir/"
+  },
+  "w321769184": {
+    "name": "Al-Zahra Mosque",
+    "use": "place_of_worship"
+  },
+  "w323614486": {
+    "name": "Bank Melli Iran",
+    "use": "bank",
+    "website": "https://units.bmi.ir/fa/Unit.aspx?id=7200"
+  },
+  "w323614487": {
+    "name": "Immigration and Passport Office",
+    "use": "public"
+  },
+  "w323708276": {
+    "name": "هتل جهانگردی",
+    "use": "hotel"
+  },
+  "w373883731": {
+    "name": "Aryo Barzan Hotel",
+    "height": 21,
+    "use": "hotel",
+    "website": "https://aryohotel.com/"
+  },
+  "w373883732": {
+    "name": "Karim Khan Hotel",
+    "height": 21,
+    "use": "hotel",
+    "website": "https://karimkhanhotel.com/"
+  },
+  "w380807918": {
+    "name": "پارکینگ طبقاتی مطهری",
+    "use": "parking"
+  },
+  "w380807927": {
+    "name": "عمارت باغ"
+  },
+  "w380807928": {
+    "name": "ساختمان اندرونی"
+  },
+  "w380807931": {
+    "name": "Quran Gate",
+    "use": "gate",
+    "wikidata": "Q2482977"
+  },
+  "w380807938": {
+    "name": "Shiraz Grand Hotel",
+    "height": 40,
+    "use": "hotel",
+    "website": "https://www.shiraz-hotel.com/",
+    "wikidata": "Q105069719"
+  },
+  "w383419304": {
+    "name": "Zomorod Complex",
+    "use": "commercial"
+  },
+  "w387288722": {
+    "name": "پاساژ ولی عصر",
+    "use": "commercial"
+  },
+  "w424772315": {
+    "name": "Farahmanfar Hospital",
+    "height": 21,
+    "use": "hospital",
+    "wikidata": "Q10863150"
+  },
+  "w425817495": {
+    "name": "شهرداری ۵"
+  },
+  "w426585512": {
+    "name": "W.C",
+    "use": "toilets"
+  },
+  "w426995125": {
+    "name": "W.C",
+    "use": "toilets"
+  },
+  "w427233998": {
+    "name": "بازار انقلاب لاین لاله",
+    "use": "commercial"
+  },
+  "w433929948": {
+    "name": "Baba Kuhi Mausoleum",
+    "use": "mausoleum",
+    "wikidata": "Q5910705"
+  },
+  "w437075200": {
+    "name": "ساختمان مدیریت و دانشکده فناوری اطلاعات",
+    "height": 14.2,
+    "website": "https://sutech.ac.ir/"
+  },
+  "w437214038": {
+    "name": "Municipality first area",
+    "use": "townhall"
+  },
+  "w437214039": {
+    "name": "ساختمان پالادیوم",
+    "use": "apartments"
+  },
+  "w448099582": {
+    "name": "New Mosque",
+    "use": "mosque",
+    "wikidata": "Q5949720"
+  },
+  "w449162541": {
+    "name": "سازمان فناوری اطلاعات- معاونت هوشمندسازی"
+  },
+  "w449162878": {
+    "name": "شهرداری الکترونیک - شهرداری شیراز"
+  },
+  "w449163106": {
+    "name": "معاونت شهرسازی و معماری - شهرداری شیراز",
+    "use": "government"
+  },
+  "w449163609": {
+    "name": "شهرداری شیراز",
+    "use": "townhall"
+  },
+  "w458977248": {
+    "name": "Hafez",
+    "use": "hospital"
+  },
+  "w459393785": {
+    "name": "فروشگاه اتکا"
+  },
+  "w459399308": {
+    "name": "Sout va Tasvir Commercial Complex",
+    "use": "commercial",
+    "website": "https://dokanu.ir"
+  },
+  "w459453265": {
+    "name": "پلیس +۱۰",
+    "use": "government"
+  },
+  "w459453268": {
+    "name": "کلانتری ۲۶ رحمت",
+    "use": "police"
+  },
+  "w459453270": {
+    "name": "پلیس فتا",
+    "use": "police"
+  },
+  "w459453271": {
+    "name": "درمانگاه علی ابن ابیطالب",
+    "use": "clinic"
+  },
+  "w459453277": {
+    "name": "Region 5 municipality",
+    "height": 40,
+    "use": "townhall"
+  },
+  "w459453278": {
+    "name": "حسینیه آقاباباخان",
+    "use": "place_of_worship"
+  },
+  "w459453279": {
+    "name": "بهزیستی استادیان",
+    "use": "company"
+  },
+  "w459453283": {
+    "name": "مسجد امام محمد باقر",
+    "use": "place_of_worship"
+  },
+  "w459453284": {
+    "name": "Bank Mellat",
+    "use": "bank"
+  },
+  "w459453287": {
+    "name": "مسجد الزهرا",
+    "use": "place_of_worship"
+  },
+  "w459453289": {
+    "name": "مسجد رضا",
+    "use": "place_of_worship"
+  },
+  "w459453290": {
+    "name": "مسجد ابوالفضل",
+    "use": "place_of_worship"
+  },
+  "w459453294": {
+    "name": "جهاد دانشگاهی",
+    "use": "university"
+  },
+  "w459533610": {
+    "name": "Anahita Passage",
+    "use": "commercial"
+  },
+  "w459533613": {
+    "name": "Molla Sadra Passage",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w459533619": {
+    "name": "سازمان انتقال خون"
+  },
+  "w459533622": {
+    "name": "Emam Reza Clinic",
+    "use": "clinic"
+  },
+  "w459568610": {
+    "name": "Binaei Gostar",
+    "height": 27.8,
+    "use": "hospital"
+  },
+  "w459571161": {
+    "name": "Civil Court",
+    "use": "courthouse"
+  },
+  "w459571162": {
+    "name": "پارکینگ جمالی",
+    "use": "parking"
+  },
+  "w459580546": {
+    "name": "بستنی فروشی آرش",
+    "use": "ice_cream"
+  },
+  "w459580548": {
+    "name": "Rock Café",
+    "use": "cafe"
+  },
+  "w459988776": {
+    "name": "Bank Maskan",
+    "use": "bank"
+  },
+  "w459988995": {
+    "name": "Khalij Fars Commercial Complex"
+  },
+  "w460026012": {
+    "name": "سلف مرکزى دانشگاه شیراز",
+    "height": 30,
+    "use": "university"
+  },
+  "w460186021": {
+    "name": "فرهنگسرای کتاب",
+    "use": "educational_institution"
+  },
+  "w463714640": {
+    "name": "shafa hospital",
+    "height": 10.8,
+    "use": "hospital"
+  },
+  "w464899235": {
+    "name": "Justice of Fars Province",
+    "use": "courthouse"
+  },
+  "w464941209": {
+    "name": "مجتمع پزشکی سینا",
+    "use": "clinic"
+  },
+  "w464941212": {
+    "name": "ساختمان صنایع و معادن",
+    "use": "public"
+  },
+  "w464941213": {
+    "name": "اداره عشایر",
+    "use": "yes"
+  },
+  "w464948305": {
+    "name": "درمانگاه شهید مفتاحی",
+    "use": "clinic"
+  },
+  "w464995102": {
+    "name": "اداره دارایی",
+    "use": "government"
+  },
+  "w466173347": {
+    "name": "کلانتری فخر آباد",
+    "use": "police"
+  },
+  "w467420776": {
+    "name": "کارواش و مجتمع تعمیرگاهی بزرگ دریا",
+    "use": "car_wash"
+  },
+  "w467774034": {
+    "name": "آموزش و پرورش ناحیه ۳",
+    "use": "government"
+  },
+  "w467776449": {
+    "name": "South Vakil Bazaar",
+    "use": "retail",
+    "wikidata": "Q846326"
+  },
+  "w469741508": {
+    "name": "مجتمع دلتا",
+    "use": "commercial"
+  },
+  "w470212798": {
+    "name": "Taleghani Multi-Storey Parking",
+    "height": 10.8,
+    "use": "parking"
+  },
+  "w472390057": {
+    "name": "هواپیمایی جمهموری اسلامی ایران",
+    "use": "government"
+  },
+  "w477342596": {
+    "name": "General Department of Education of Fars Province",
+    "height": 24.4,
+    "use": "commercial",
+    "website": "https://fars.medu.gov.ir"
+  },
+  "w477545886": {
+    "name": "ساختمان پزشکی هدایت",
+    "use": "clinic"
+  },
+  "w477695781": {
+    "name": "مخابرات ابوذر",
+    "height": 10.8,
+    "use": "telecommunication"
+  },
+  "w478022701": {
+    "name": "Kasra Compelex",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w502872845": {
+    "name": "صنایع دستی"
+  },
+  "w518782486": {
+    "name": "کانون بازنشستگان",
+    "use": "government"
+  },
+  "w518910534": {
+    "name": "Negin Fars Shopping Center",
+    "height": 14.2
+  },
+  "w520474269": {
+    "name": "ساختمان رز",
+    "height": 17.6
+  },
+  "w529247984": {
+    "name": "Tabesh Medical Imaging Center",
+    "use": "clinic",
+    "website": "https://www.tabeshcenter.com/"
+  },
+  "w529497335": {
+    "name": "هیات انقلابی شهدی گمنام",
+    "use": "place_of_worship"
+  },
+  "w530115872": {
+    "name": "مجموعه ورزشی پوریای ولی"
+  },
+  "w531523552": {
+    "name": "ساختمان ۵۲",
+    "height": 14.2
+  },
+  "w532116554": {
+    "name": "حسینیه امام سجاد",
+    "use": "place_of_worship"
+  },
+  "w532120331": {
+    "name": "سوپر مارکت فتحی"
+  },
+  "w532120332": {
+    "name": "سوپر میوه و تره بار فرزاد"
+  },
+  "w532120333": {
+    "name": "کباب سرای حاج مختار",
+    "use": "restaurant"
+  },
+  "w532120915": {
+    "name": "سوپر مارکت ترنج"
+  },
+  "w532120916": {
+    "name": "سوپر مارکت مویدی"
+  },
+  "w532120917": {
+    "name": "آش آیتی",
+    "use": "restaurant"
+  },
+  "w532120918": {
+    "name": "مشاورین املاک مویدی"
+  },
+  "w534629601": {
+    "name": "سوپر مارکت مهدی"
+  },
+  "w534649433": {
+    "name": "شرکت برق",
+    "use": "government"
+  },
+  "w534649436": {
+    "name": "تعاونی کارکنان برق"
+  },
+  "w534649437": {
+    "name": "کتاب فروشی قلم چی"
+  },
+  "w534656100": {
+    "name": "کانون بازنشستگان",
+    "use": "government"
+  },
+  "w534656101": {
+    "name": "خانه معلم",
+    "use": "motel"
+  },
+  "w534656106": {
+    "name": "اموزش و پرورش استثنایی",
+    "use": "government"
+  },
+  "w534656107": {
+    "name": "اداره نوسازی مدارس",
+    "use": "government"
+  },
+  "w534656108": {
+    "name": "دبیرستان دخترانه دکتر محمود حسابی",
+    "use": "school"
+  },
+  "w534656109": {
+    "name": "دبیرستان دخترانه دکتر محمود حسابی",
+    "use": "school"
+  },
+  "w534656110": {
+    "name": "دبستان دخترانه دکتر محمود حسابی",
+    "use": "school"
+  },
+  "w535338012": {
+    "name": "مدرسه مشتاقیان",
+    "use": "school"
+  },
+  "w535345895": {
+    "name": "درمانگاه ازادگان",
+    "use": "clinic"
+  },
+  "w535578197": {
+    "name": "Pars Shopping Center",
+    "use": "retail"
+  },
+  "w535578199": {
+    "name": "Touhid Complex"
+  },
+  "w535578204": {
+    "name": "Zar Commercial Complex",
+    "use": "retail"
+  },
+  "w535578205": {
+    "name": "Shahid Beheshti Hospital",
+    "height": 14.2,
+    "use": "hospital"
+  },
+  "w535578208": {
+    "name": "آموزش پرورش ناحیه ۴",
+    "use": "government"
+  },
+  "w535578220": {
+    "name": "سوپر مارکت هادی"
+  },
+  "w535623841": {
+    "name": "کتابخانه دانشگاه شیراز",
+    "height": 30,
+    "use": "library"
+  },
+  "w537229883": {
+    "name": "استانداری فارس",
+    "use": "office",
+    "wikidata": "Q109548318"
+  },
+  "w537229899": {
+    "name": "سازمان جهاد کشاورزی",
+    "use": "office"
+  },
+  "w538557039": {
+    "name": "Office building #2"
+  },
+  "w538557041": {
+    "name": "Greenhouse for indoor plants"
+  },
+  "w538557051": {
+    "name": "Gradeners room"
+  },
+  "w538720907": {
+    "name": "مجتمع فرهنگی و رفاهی دانشگاه شیراز",
+    "use": "university"
+  },
+  "w539278001": {
+    "name": "ساختمان لوله",
+    "use": "university"
+  },
+  "w540254794": {
+    "name": "نسیم"
+  },
+  "w540254798": {
+    "name": "رستوران ویتال",
+    "use": "restaurant"
+  },
+  "w540254805": {
+    "name": "لوازم تحریر معدل"
+  },
+  "w540254830": {
+    "name": "مجتمع مسکونی بانک صادرات",
+    "use": "commercial"
+  },
+  "w540254847": {
+    "name": "خانه صنعت و معدن و تجارت استان فارس",
+    "use": "government"
+  },
+  "w540254850": {
+    "name": "داروخانه دکتر بردبار",
+    "use": "pharmacy"
+  },
+  "w540254852": {
+    "name": "Building 555",
+    "use": "commercial"
+  },
+  "w540255521": {
+    "name": "554 Building",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w543522125": {
+    "name": "خوابگاه ارم ۲",
+    "use": "dormitory"
+  },
+  "w543522130": {
+    "name": "شریعت",
+    "use": "dormitory"
+  },
+  "w543522131": {
+    "name": "استخر دانشگاه"
+  },
+  "w543522132": {
+    "name": "خوابگاه",
+    "use": "dormitory"
+  },
+  "w543522376": {
+    "name": "سالن ورزشی بانوان",
+    "use": "swi"
+  },
+  "w544397643": {
+    "name": "National Iranian Drilling Company",
+    "use": "government"
+  },
+  "w544970472": {
+    "name": "دانشکده پزشکی ساختمان ۳",
+    "height": 27.8,
+    "use": "university"
+  },
+  "w544970473": {
+    "name": "Shahid Dr. Hossein Gerkanejad Library",
+    "height": 31.2,
+    "use": "university"
+  },
+  "w544970474": {
+    "name": "دانشکده پزشکی ساختمان ۱",
+    "use": "university"
+  },
+  "w544970477": {
+    "name": "Centeral Building of Faghihi Hospital",
+    "height": 14.2
+  },
+  "w545013852": {
+    "name": "Hazrat Baqiyatullah-ul-Azam Health Care Complex",
+    "use": "hospital"
+  },
+  "w545718093": {
+    "name": "Pars Hospital",
+    "use": "hospital",
+    "website": "https://parshospital.com/"
+  },
+  "w545718094": {
+    "name": "اداره تامین اجتماعی",
+    "height": 21,
+    "use": "insurance"
+  },
+  "w551147194": {
+    "name": "نمایندگی خودرو گروه بهمن"
+  },
+  "w556690857": {
+    "name": "کافی نت صبا",
+    "use": "internet_cafe"
+  },
+  "w584845832": {
+    "name": "Besat Swimming Pool",
+    "use": "public_bath"
+  },
+  "w585059284": {
+    "name": "هلال احمر",
+    "use": "hospital"
+  },
+  "w585063676": {
+    "name": "مسجد ساجدین",
+    "use": "mosque"
+  },
+  "w587807462": {
+    "name": "خبرگزاری جمهوری اسلامی",
+    "use": "newspaper"
+  },
+  "w589632472": {
+    "name": "بلوک ۴۲",
+    "height": 20,
+    "use": "apartments"
+  },
+  "w589632473": {
+    "name": "Block 43",
+    "height": 20,
+    "use": "apartments"
+  },
+  "w589632474": {
+    "name": "بلوک ۴۴",
+    "height": 20,
+    "use": "apartments"
+  },
+  "w589632475": {
+    "name": "بلوک ۴۵",
+    "height": 20,
+    "use": "apartments"
+  },
+  "w589632486": {
+    "name": "بلوک ۴۶",
+    "height": 20,
+    "use": "apartments"
+  },
+  "w589632487": {
+    "name": "بلوک ۴۷",
+    "height": 20,
+    "use": "apartments"
+  },
+  "w590250078": {
+    "name": "اداره آب و فاضلاب منطقه یک شیراز",
+    "use": "government"
+  },
+  "w590762211": {
+    "name": "پارکینگ طبقاتی اهلی",
+    "height": 24.4,
+    "use": "parking"
+  },
+  "w590762220": {
+    "name": "Shahr Complex"
+  },
+  "w590766379": {
+    "name": "Mahestan Shopping Center",
+    "use": "retail"
+  },
+  "w591401386": {
+    "name": "Natural History and Technology Museum",
+    "use": "museum",
+    "wikidata": "Q5704363"
+  },
+  "w594751537": {
+    "name": "اداره کل راه و شهرسازی فارس",
+    "use": "government"
+  },
+  "w595944447": {
+    "name": "Shabnam Building",
+    "height": 19,
+    "use": "apartments"
+  },
+  "w595944448": {
+    "name": "Darya Building",
+    "height": 19,
+    "use": "apartments"
+  },
+  "w605784938": {
+    "name": "سازمان تنظیم مقررات و ارتباطات رادیویی اداره کل منطقه جنوب",
+    "use": "government"
+  },
+  "w605827929": {
+    "name": "Shiraz Urban Railway Organisation",
+    "use": "government"
+  },
+  "w605828579": {
+    "name": "درمانگاه مطهری",
+    "use": "clinic"
+  },
+  "w607720978": {
+    "name": "مرکز خدمات تجمیعی دندانپزشکی امام صادق",
+    "use": "clinic"
+  },
+  "w607829941": {
+    "name": "ایستگاه آتش نشانی شماره یک",
+    "use": "fire_station"
+  },
+  "w607842252": {
+    "name": "مرکز تلفن دیجیتال سعدیه",
+    "use": "telecommunication"
+  },
+  "w618403175": {
+    "name": "هتل نصیرالملک",
+    "use": "hotel"
+  },
+  "w621960032": {
+    "name": "Vakil Water Storage",
+    "use": "attraction",
+    "wikidata": "Q25110658"
+  },
+  "w627488588": {
+    "name": "اداره کل دامپزشکی استان فارس",
+    "height": 20,
+    "use": "government",
+    "website": "http://fars.ivo.ir"
+  },
+  "w632226028": {
+    "name": "Besat Fitness Salon"
+  },
+  "w654198034": {
+    "name": "مسجد خاتم الانبیاء",
+    "use": "place_of_worship"
+  },
+  "w654198638": {
+    "name": "علوم قرآنی غدیر",
+    "use": "university"
+  },
+  "w654199438": {
+    "name": "حوزه علمیه خاتم الانبیاء شیراز",
+    "use": "place_of_worship"
+  },
+  "w655717781": {
+    "name": "مسجد علی بن الحسین ( ع)",
+    "use": "mosque"
+  },
+  "w673085033": {
+    "name": "حسینیه صاحب الزمان",
+    "use": "place_of_worship"
+  },
+  "w677408864": {
+    "name": "سازمان عمران و بازافرینی فضاهای سبز شیراز",
+    "use": "government"
+  },
+  "w679273790": {
+    "name": "بیمارستان ایران",
+    "use": "hospital",
+    "wikidata": "Q97216267"
+  },
+  "w679280912": {
+    "name": "اداره ثبت و اسناد ناحیه ۱ و ۵",
+    "use": "government"
+  },
+  "w679280982": {
+    "name": "پارکینگ نشاط",
+    "use": "parking"
+  },
+  "w679289017": {
+    "name": "Fakhr Abad Shopping Complex",
+    "use": "parking"
+  },
+  "w679289018": {
+    "name": "Moshir Shopping Complex",
+    "website": "https://moshirshopping.com/"
+  },
+  "w679407074": {
+    "name": "سوپر مارکت عبدالله"
+  },
+  "w679407075": {
+    "name": "املاک زارع",
+    "use": "estate_agent"
+  },
+  "w679407093": {
+    "name": "Zafranieh Market"
+  },
+  "w679453964": {
+    "name": "Shapouri House",
+    "height": 7.4,
+    "use": "house",
+    "wikidata": "Q617380"
+  },
+  "w680049785": {
+    "name": "ایستگاه آتش‌نشانی شماره ۶",
+    "use": "fire_station"
+  },
+  "w680049786": {
+    "name": "مخابرات ازادگان",
+    "use": "telecommunication"
+  },
+  "w680049787": {
+    "name": "درمانگاه ارژن",
+    "use": "clinic"
+  },
+  "w680052643": {
+    "name": "مجتمع بین الحرمین"
+  },
+  "w680066219": {
+    "name": "Beyn al Harameyn complex"
+  },
+  "w680066250": {
+    "name": "نظام وظیفه",
+    "use": "police"
+  },
+  "w680075228": {
+    "name": "دادگاه نظام",
+    "use": "courthouse"
+  },
+  "w680075233": {
+    "name": "درمانگاه شفا ارتش",
+    "use": "clinic"
+  },
+  "w680223579": {
+    "name": "اداره گاز منطقه ۵",
+    "use": "government"
+  },
+  "w680223595": {
+    "name": "اداره برق",
+    "use": "government"
+  },
+  "w680587877": {
+    "name": "نگهبانی"
+  },
+  "w680946979": {
+    "name": "شهرداری منطقه ۴",
+    "use": "public"
+  },
+  "w680946980": {
+    "name": "سازمان اعتبات عالیات",
+    "height": 10.8,
+    "use": "office"
+  },
+  "w683651584": {
+    "name": "کارخانه پ پ پلاستیک",
+    "use": "industrial"
+  },
+  "w683651853": {
+    "name": "کارخانه آرد پرورده",
+    "use": "industrial"
+  },
+  "w683685310": {
+    "name": "نانوایی لواش رفسنجانی"
+  },
+  "w683685311": {
+    "name": "Morvarid Supermarket",
+    "use": "retail"
+  },
+  "w683685312": {
+    "name": "مرغ فروشی"
+  },
+  "w687727475": {
+    "name": "Royal Shiraz Hotel",
+    "use": "hotel",
+    "website": "https://www.royalshirazhotel.ir/"
+  },
+  "w690174514": {
+    "name": "داروخانه",
+    "use": "pharmacy"
+  },
+  "w700521687": {
+    "name": "مسجد النبی",
+    "use": "place_of_worship"
+  },
+  "w700521698": {
+    "name": "بنای مقدس بیت حسن",
+    "use": "place_of_worship"
+  },
+  "w700523239": {
+    "name": "اداره جهاد کشاورزی",
+    "use": "government"
+  },
+  "w700555624": {
+    "name": "خانه محلاتی",
+    "height": 8,
+    "use": "attraction"
+  },
+  "w700555640": {
+    "name": "بقعه ابوالوفا",
+    "use": "place_of_worship"
+  },
+  "w703921133": {
+    "name": "درمانگاه پوستچی",
+    "use": "clinic",
+    "wikidata": "Q65197367"
+  },
+  "w703921144": {
+    "name": "مجتمع سال",
+    "height": 21,
+    "use": "office"
+  },
+  "w703921149": {
+    "name": "مرکز تصویربرداری پزشکی تابا",
+    "use": "clinic"
+  },
+  "w703921150": {
+    "name": "۱۱۰"
+  },
+  "w703921151": {
+    "name": "ساختمان ۴۴۴",
+    "use": "clinic"
+  },
+  "w703921153": {
+    "name": "اداره کل حفاظت محیط زیست استان فارس",
+    "use": "government"
+  },
+  "w703921156": {
+    "name": "Pooya Nuclear Medicine",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w705256665": {
+    "name": "شرکت سهامی توزیع نیروی برق",
+    "use": "government"
+  },
+  "w705256676": {
+    "name": "Dr. Daneshbod Laboratory",
+    "website": "https://daneshbodlab.com"
+  },
+  "w707568475": {
+    "name": "Iran Zamin Passage",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w707568477": {
+    "name": "Bank Saderat Iran",
+    "use": "bank"
+  },
+  "w708993110": {
+    "name": "Exir Commercial Complex",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w708993117": {
+    "name": "مسجد امام حسین",
+    "use": "place_of_worship"
+  },
+  "w708993119": {
+    "name": "دادگاه تجدید نظر",
+    "use": "courthouse"
+  },
+  "w711092878": {
+    "name": "چشم پزشکی دکتر باقری",
+    "use": "clinic"
+  },
+  "w711097394": {
+    "name": "درمانگاه اعتماد کسائیان",
+    "use": "clinic"
+  },
+  "w712987753": {
+    "name": "Shahriar Hospital",
+    "height": 10.8,
+    "use": "commercial",
+    "website": "https://www.shahriyarhospital.com/"
+  },
+  "w712987759": {
+    "name": "بیمارستان دکتر رستگار",
+    "use": "hospital"
+  },
+  "w712990874": {
+    "name": "Shahr Shab Commercial Complex"
+  },
+  "w713015068": {
+    "name": "هتل آپادانا",
+    "use": "hotel"
+  },
+  "w713015069": {
+    "name": "Hotel ariyana",
+    "use": "hotel"
+  },
+  "w713111524": {
+    "name": "مسجد موسی بن جعفر",
+    "use": "place_of_worship"
+  },
+  "w714034838": {
+    "name": "Bank Melli Iran",
+    "use": "bank"
+  },
+  "w724599591": {
+    "name": "Bank Melli Iran",
+    "use": "bank"
+  },
+  "w724601372": {
+    "name": "پاساژ کوشش",
+    "use": "commercial"
+  },
+  "w727889405": {
+    "name": "خوابگاه دخترانه زند",
+    "use": "dormitory"
+  },
+  "w736840865": {
+    "name": "سارینا",
+    "use": "residential"
+  },
+  "w741664257": {
+    "name": "Office of government services and non-governmental public seevices",
+    "use": "government"
+  },
+  "w741716725": {
+    "name": "ترمه"
+  },
+  "w741720406": {
+    "name": "بستنی فروشی ارش",
+    "use": "ice_cream"
+  },
+  "w741720409": {
+    "name": "شیرینی فروشی حمید"
+  },
+  "w741720411": {
+    "name": "Bank Melli Iran",
+    "use": "bank"
+  },
+  "w741730187": {
+    "name": "کتابخانه شاهچراغ",
+    "use": "library"
+  },
+  "w741730188": {
+    "name": "صحن جامع",
+    "use": "mosque"
+  },
+  "w741730189": {
+    "name": "حرم احمد ابن موسی شاهچراغ",
+    "use": "place_of_worship"
+  },
+  "w741733559": {
+    "name": "Tomb of Muhammad ibn Musa al-Kazim",
+    "use": "mosque",
+    "wikidata": "Q116738808"
+  },
+  "w741735204": {
+    "name": "مسجد جامع عتیق",
+    "use": "mosque"
+  },
+  "w742222084": {
+    "name": "Zeytoon Fars Complex",
+    "height": 24,
+    "use": "retail"
+  },
+  "w742222783": {
+    "name": "Tandis commercial complex",
+    "use": "retail"
+  },
+  "w742635048": {
+    "name": "پوشاک آتی پوش",
+    "use": "commercial"
+  },
+  "w742638976": {
+    "name": "بیرون بر سور",
+    "use": "restaurant"
+  },
+  "w744071806": {
+    "name": "کباب کازرونی",
+    "use": "restaurant"
+  },
+  "w744071809": {
+    "name": "یکتا"
+  },
+  "w744071810": {
+    "name": "فلافلی ونوس",
+    "use": "fast_food"
+  },
+  "w744071811": {
+    "name": "مشاور املاک برلیان",
+    "use": "estate_agent"
+  },
+  "w744071813": {
+    "name": "خشکبار"
+  },
+  "w744071815": {
+    "name": "قهوه خانه ناصر خسرو",
+    "use": "cafe"
+  },
+  "w744099541": {
+    "name": "بستنی فروشی هانی مانی",
+    "use": "ice_cream"
+  },
+  "w744099543": {
+    "name": "عینک فروشی بیس"
+  },
+  "w744099544": {
+    "name": "سینا"
+  },
+  "w744099546": {
+    "name": "عینک فروشی کلاسیک"
+  },
+  "w744099550": {
+    "name": "شاهپرک۴",
+    "height": 17.6,
+    "use": "office"
+  },
+  "w744099557": {
+    "name": "جگر سرای ایرانیان",
+    "use": "restaurant"
+  },
+  "w744099558": {
+    "name": "کالا پزشکی ولیعصر"
+  },
+  "w744099559": {
+    "name": "بازار عینک"
+  },
+  "w744099561": {
+    "name": "خانه سازمانی قوه قضاییه",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w744099582": {
+    "name": "ساختمان ۱۱۰",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w744099585": {
+    "name": "Bank Saderat Iran",
+    "height": 4,
+    "use": "commercial"
+  },
+  "w766736766": {
+    "name": "Tuti Hostel",
+    "height": 8,
+    "year": "2021-01-28",
+    "use": "hostel",
+    "website": "https://www.instagram.com/tutihostel/"
+  },
+  "w776687427": {
+    "name": "Aseman Airlines Head Office",
+    "height": 17.6,
+    "use": "office",
+    "website": "http://www.iaa.ir/",
+    "wikidata": "Q1156082"
+  },
+  "w782053107": {
+    "name": "برق اتومبیل حمید"
+  },
+  "w806486188": {
+    "name": "سازمان نظام مهندسی معدن استان فارس",
+    "use": "house"
+  },
+  "w806486203": {
+    "name": "رادیولوژی تخصصی فک و دهان دکتر لیلا خجسته پور",
+    "use": "doctors"
+  },
+  "w806486205": {
+    "name": "کلینیک فوق تخصصی چشم پزشکی فروردین",
+    "use": "doctors"
+  },
+  "w806486209": {
+    "name": "ساختمان ۲۲۲"
+  },
+  "w806486222": {
+    "name": "بانک مرکزی",
+    "use": "bank"
+  },
+  "w806487728": {
+    "name": "مجتمع راز",
+    "use": "doctors"
+  },
+  "w806487729": {
+    "name": "مهسا"
+  },
+  "w806496915": {
+    "name": "Kimia Medical Building",
+    "height": 21,
+    "use": "clinic"
+  },
+  "w806496931": {
+    "name": "Kheradmand Medical Suplies",
+    "height": 14.2
+  },
+  "w806496936": {
+    "name": "Valiasr Passage"
+  },
+  "w806496957": {
+    "name": "ساختمان جام جم Jame jam",
+    "use": "commercial"
+  },
+  "w806496958": {
+    "name": "Arad Building",
+    "use": "commercial"
+  },
+  "w806496974": {
+    "name": "تجهیزات پزشکی دنا",
+    "use": "commercial"
+  },
+  "w806496978": {
+    "name": "کافه لئو",
+    "use": "house"
+  },
+  "w806497618": {
+    "name": "Namadin Complex",
+    "use": "retail"
+  },
+  "w806846957": {
+    "name": "Building 53",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w806848838": {
+    "name": "Royal Hotel",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w806848840": {
+    "name": "پرتو کلینیک",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w807215132": {
+    "name": "Ordibehesht Building",
+    "use": "apartments"
+  },
+  "w807215139": {
+    "name": "مجتمع پزشکی اداری کاظمی",
+    "height": 21,
+    "use": "office"
+  },
+  "w807215140": {
+    "name": "دبیرستان غیردولتی نواندیشان",
+    "height": 10.8,
+    "use": "kindergarten"
+  },
+  "w807215142": {
+    "name": "ساختمان پزشکان کسری",
+    "height": 21,
+    "use": "office"
+  },
+  "w807215148": {
+    "name": "مجتمع پزشکی پاسکال",
+    "use": "clinic"
+  },
+  "w807215149": {
+    "name": "کلینیک مهر",
+    "use": "clinic"
+  },
+  "w807215151": {
+    "name": "داروخانه اردیبهشت"
+  },
+  "w807215167": {
+    "name": "آموزشگاه فنی حرفه ای دماوند",
+    "height": 7.4,
+    "use": "school"
+  },
+  "w807215168": {
+    "name": "Refah Bank",
+    "use": "bank"
+  },
+  "w807215171": {
+    "name": "Ayeneh Building",
+    "use": "commercial"
+  },
+  "w807215173": {
+    "name": "Niakosari Building",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w807215175": {
+    "name": "Nevin Fars Medical and Commercial Complex",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w807215182": {
+    "name": "Saman Building",
+    "use": "commercial"
+  },
+  "w807215188": {
+    "name": "بهشت",
+    "use": "clinic"
+  },
+  "w807215194": {
+    "name": "کارگزینی بیمه تامین اجتماعی",
+    "use": "insurance"
+  },
+  "w807215196": {
+    "name": "Hakim Specialized and Super Specialized Complex",
+    "use": "commercial"
+  },
+  "w808019523": {
+    "name": "Parand Medical Complex",
+    "height": 24.4,
+    "use": "office"
+  },
+  "w808019524": {
+    "name": "Ordibehesht Medical Complex",
+    "height": 17.6,
+    "use": "clinic"
+  },
+  "w808022620": {
+    "name": "شرکت شهرکهای صنعتی فارس",
+    "use": "commercial"
+  },
+  "w808022624": {
+    "name": "ازمایشگاه دانش"
+  },
+  "w809469191": {
+    "name": "پاساژ ونوس",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w809469192": {
+    "name": "ساختمان جوام",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w809469195": {
+    "name": "ازمایشگاه پارس",
+    "use": "apartments"
+  },
+  "w809469197": {
+    "name": "Aras Laboratory",
+    "height": 24.4,
+    "use": "apartments",
+    "website": "https://araslab.ir/"
+  },
+  "w812066839": {
+    "name": "Pardis Passage",
+    "use": "retail"
+  },
+  "w814433868": {
+    "name": "Bank Keshavarzi Iran",
+    "use": "bank"
+  },
+  "w815154348": {
+    "name": "مجتمع آموزشی آبتین",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w815154350": {
+    "name": "مجتمع پزشکی اهورا",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w815154351": {
+    "name": "Shiraz Commercial Complex",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w815154352": {
+    "name": "Mellat Passage",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w815154361": {
+    "name": "سختمان شمالی",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w815154362": {
+    "name": "کارگزینی بیمه تامین اجتماعی",
+    "use": "insurance"
+  },
+  "w815157914": {
+    "name": "ساختمان آپادانا",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w815157932": {
+    "name": "مجتمع نادر",
+    "use": "commercial"
+  },
+  "w815157934": {
+    "name": "پارس",
+    "use": "commercial"
+  },
+  "w815159300": {
+    "name": "کفش ملی"
+  },
+  "w815432601": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w815432615": {
+    "name": "Bank Mellat",
+    "use": "bank"
+  },
+  "w815432618": {
+    "name": "Bank Saderat Iran",
+    "use": "bank"
+  },
+  "w815432629": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w815432639": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w815476022": {
+    "name": "عسل مارکت"
+  },
+  "w815476024": {
+    "name": "لوازم ارایشی"
+  },
+  "w815476029": {
+    "name": "خدمات کامپیوتری پردیس"
+  },
+  "w815476033": {
+    "name": "دنیای گل"
+  },
+  "w815476035": {
+    "name": "فست فود چینو",
+    "use": "fast_food"
+  },
+  "w815476036": {
+    "name": "شیرینی فروشی حدیث"
+  },
+  "w822079710": {
+    "name": "آرامگاه مادر حضرت احمد ابن موسی شاهچراغ",
+    "use": "place_of_worship"
+  },
+  "w824908683": {
+    "name": "سوپر مارکت"
+  },
+  "w824908690": {
+    "name": "ناب بستنی",
+    "use": "ice_cream"
+  },
+  "w824908707": {
+    "name": "دندانپزشکی موسی بن جعفر",
+    "use": "dentist"
+  },
+  "w824908728": {
+    "name": "فروشگاه راد - فروش قطعات جلوبندی خودرو"
+  },
+  "w833943744": {
+    "name": "مهر و ماه",
+    "use": "commercial"
+  },
+  "w836745690": {
+    "name": "Emamzadeh Zanjiri",
+    "use": "mosque",
+    "wikidata": "Q5943421"
+  },
+  "w837625266": {
+    "name": "ساختمان آرتا"
+  },
+  "w837625267": {
+    "name": "Hojjat Commercial Complex 2",
+    "use": "commercial"
+  },
+  "w837625271": {
+    "name": "مجتمع تجاری صدف",
+    "use": "commercial"
+  },
+  "w837625277": {
+    "name": "Tuhid Shopping Center",
+    "use": "retail"
+  },
+  "w837625278": {
+    "name": "Setareh Shopping Center",
+    "use": "commercial"
+  },
+  "w842792992": {
+    "name": "Parseh Commercial Building",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w842792993": {
+    "name": "fazel shiraz",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w842792995": {
+    "name": "Noor Commercial Complex"
+  },
+  "w842792998": {
+    "name": "Salim Commercial Complex",
+    "use": "retail"
+  },
+  "w842793005": {
+    "name": "Saman Shopping Center",
+    "use": "commercial"
+  },
+  "w842793008": {
+    "name": "Hojati Building",
+    "use": "commercial"
+  },
+  "w842793021": {
+    "name": "Hadi Shopping Center",
+    "use": "commercial"
+  },
+  "w842793022": {
+    "name": "اموزش و پرورش ناحیه1",
+    "use": "government"
+  },
+  "w842793023": {
+    "name": "Bargh City Center",
+    "use": "retail"
+  },
+  "w842793031": {
+    "name": "Diamond Mall"
+  },
+  "w842793047": {
+    "name": "518 Building",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w842793050": {
+    "name": "Khatapush Building",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w894686528": {
+    "name": "کانون فرهنگی تربیتی حضرت زهرا"
+  },
+  "w894686529": {
+    "name": "شهرداری منطقه ۲",
+    "height": 40,
+    "use": "townhall"
+  },
+  "w894686530": {
+    "name": "اداره کل آموزش فنی و حرفه ای فارس",
+    "height": 30,
+    "use": "government"
+  },
+  "w895286102": {
+    "name": "آزمایشگاه مرکزی دانشگاه",
+    "height": 30
+  },
+  "w895498965": {
+    "name": "مسجد قائم",
+    "use": "place_of_worship"
+  },
+  "w895498966": {
+    "name": "دادگاه اطلسی",
+    "height": 30,
+    "use": "courthouse"
+  },
+  "w895498970": {
+    "name": "شورای حل اختلاف مرکزی",
+    "use": "courthouse"
+  },
+  "w895498972": {
+    "name": "کتابخانه رئیسی",
+    "use": "office"
+  },
+  "w895502233": {
+    "name": "شرکت آب و فاضلاب منطقه ۱",
+    "use": "public"
+  },
+  "w896116905": {
+    "name": "شهرداری منطقه ۳",
+    "use": "townhall"
+  },
+  "w896116907": {
+    "name": "تالار ژیمناستیک اعظمی"
+  },
+  "w942969031": {
+    "name": "مجتمع تجاری تفریحی هرمزگان",
+    "height": 40
+  },
+  "w962188177": {
+    "name": "مهر",
+    "height": 24.4,
+    "use": "apartments"
+  },
+  "w965180552": {
+    "name": "بیمه پاسارگاد",
+    "use": "insurance"
+  },
+  "w966104750": {
+    "name": "Bank Mellat",
+    "use": "bank"
+  },
+  "w966754697": {
+    "name": "فرمانداری شیراز",
+    "use": "office"
+  },
+  "w966754698": {
+    "name": "Shiraz Health Center Laboratory Shahidaye Valfajr",
+    "use": "clinic",
+    "website": "https://shc.sums.ac.ir/"
+  },
+  "w967936392": {
+    "name": "مجتمع پروتئین"
+  },
+  "w968384359": {
+    "name": "Municipality of Historical & Cultural District",
+    "use": "public"
+  },
+  "w968390095": {
+    "name": "درمانگاه بیمارستان شهید بهشتی",
+    "use": "clinic"
+  },
+  "w968393377": {
+    "name": "مسجد جامع اهل سنت شیراز",
+    "use": "place_of_worship"
+  },
+  "w968393835": {
+    "name": "پاساژ ملت",
+    "use": "commercial"
+  },
+  "w968396013": {
+    "name": "نفت و گاز زاگرس جنوبی",
+    "use": "office"
+  },
+  "w968396014": {
+    "name": "مجتمع تجاری مسعود",
+    "use": "commercial"
+  },
+  "w968396017": {
+    "name": "Bank Keshavarzi Iran",
+    "use": "bank"
+  },
+  "w968398674": {
+    "name": "مدرسه نمازی",
+    "use": "school"
+  },
+  "w968399379": {
+    "name": "حوزه علمیه امام موسی کاظم",
+    "use": "religion"
+  },
+  "w970900334": {
+    "name": "اداره کل فرهنگ و ارشاد اسلامی فارس",
+    "use": "public",
+    "website": "https://fars.farhang.gov.ir"
+  },
+  "w970900335": {
+    "name": "Fars Province Program and Budget Organization",
+    "use": "public",
+    "website": "https://www.mpo-fr.ir"
+  },
+  "w970901014": {
+    "name": "سازمان مدیریت و برنامه ریزی استان فارس",
+    "use": "government"
+  },
+  "w970901015": {
+    "name": "بنیاد مسکن انقلاب اسلامی استان فارس",
+    "use": "government"
+  },
+  "w970901218": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w970905631": {
+    "name": "پایانه اتوبسرانی لشکری",
+    "use": "bus_station"
+  },
+  "w970973129": {
+    "name": "Refah"
+  },
+  "w970980801": {
+    "name": "چاه مرتاض علی"
+  },
+  "w970982479": {
+    "name": "گهواره دید شیراز",
+    "use": "cafe"
+  },
+  "w970991725": {
+    "name": "بهزیستی شیراز",
+    "use": "adoption_agency"
+  },
+  "w971057083": {
+    "name": "پزشک قانونی شیراز ساختمان شماره ٣",
+    "use": "clinic"
+  },
+  "w971057084": {
+    "name": "پزشک قانونی شیراز ساختمان شماره ۱",
+    "use": "clinic"
+  },
+  "w971057771": {
+    "name": "اتاق اصناف مرکز استان فارس",
+    "use": "government"
+  },
+  "w971059623": {
+    "name": "حوزه علمیه حضرت فاطمه زهرا سلام الله علیها",
+    "use": "religion"
+  },
+  "w971151570": {
+    "name": "مرکز منطقه ای اطلاع رسانی علوم و فناوری",
+    "use": "government"
+  },
+  "w971192563": {
+    "name": "اش مشتی",
+    "use": "fast_food"
+  },
+  "w971192564": {
+    "name": "Kaleh Pacheh Khoshmazeh",
+    "use": "fast_food"
+  },
+  "w971192809": {
+    "name": "Bank Maskan",
+    "use": "bank"
+  },
+  "w971194160": {
+    "name": "درمانگاه امام جعفرصادق",
+    "use": "clinic"
+  },
+  "w971194468": {
+    "name": "بیمه سلامت ایرانیان",
+    "use": "insurance"
+  },
+  "w971195439": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w971197708": {
+    "name": "نان سنگک طاها"
+  },
+  "w971199320": {
+    "name": "نان لواش"
+  },
+  "w971200231": {
+    "name": "سوپر مارکت"
+  },
+  "w971870537": {
+    "name": "نهال"
+  },
+  "w971913100": {
+    "name": "بیمه اتی سازان حافظ",
+    "use": "insurance"
+  },
+  "w971913547": {
+    "name": "Refah Bank",
+    "use": "bank"
+  },
+  "w971913548": {
+    "name": "ایرانسل"
+  },
+  "w971914559": {
+    "name": "بانک تجارت",
+    "use": "bank"
+  },
+  "w971915213": {
+    "name": "صندوق بازنشستگی کشوری",
+    "use": "government"
+  },
+  "w971917452": {
+    "name": "کافه ترید",
+    "use": "cafe"
+  },
+  "w971917902": {
+    "name": "Shahdaye Teachers House",
+    "use": "motel"
+  },
+  "w971918253": {
+    "name": "بانک تجارت",
+    "use": "bank"
+  },
+  "w972040297": {
+    "name": "ویرا دوچرخ"
+  },
+  "w972044873": {
+    "name": "88 Building",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w972044875": {
+    "name": "Pars PC Center",
+    "use": "commercial"
+  },
+  "w972044876": {
+    "name": "Alavi Dormitory",
+    "use": "dormitory"
+  },
+  "w972045583": {
+    "name": "Khavar Building",
+    "use": "commercial"
+  },
+  "w972047371": {
+    "name": "Kimia Building",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w972047376": {
+    "name": "Dr. Mir Hospital",
+    "height": 17.6,
+    "use": "hospital",
+    "wikidata": "Q10863166"
+  },
+  "w972064022": {
+    "name": "markaz tahgighat haml naghl terafik",
+    "use": "government"
+  },
+  "w972064024": {
+    "name": "Conference Hall Complex of Shiraz University of Medical Sciences (Sina-Sadra)",
+    "use": "university"
+  },
+  "w972064037": {
+    "name": "ساختمان صدف"
+  },
+  "w972064041": {
+    "name": "Parsian Bank",
+    "use": "bank"
+  },
+  "w972064042": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w972065698": {
+    "name": "Shahr Medical Center",
+    "use": "commercial"
+  },
+  "w972065701": {
+    "name": "Fars Medical Building",
+    "use": "commercial"
+  },
+  "w972065882": {
+    "name": "معاونت پژوهشی جهاد دانشگاهی",
+    "use": "government"
+  },
+  "w972066797": {
+    "name": "IT Tower",
+    "use": "office"
+  },
+  "w972073297": {
+    "name": "سورن"
+  },
+  "w972073298": {
+    "name": "سورن",
+    "height": 21,
+    "use": "apartments"
+  },
+  "w972074831": {
+    "name": "شرکت بیز",
+    "use": "commercial"
+  },
+  "w972074832": {
+    "name": "مهدی طب",
+    "use": "commercial"
+  },
+  "w972074833": {
+    "name": "معدل",
+    "use": "commercial"
+  },
+  "w972077148": {
+    "name": "G2 Commercial Complex",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w972077149": {
+    "name": "Behroozpour Building",
+    "use": "commercial"
+  },
+  "w972077155": {
+    "name": "Canbo"
+  },
+  "w972077156": {
+    "name": "Aram Building",
+    "use": "commercial"
+  },
+  "w972077157": {
+    "name": "کافه نیکان",
+    "use": "cafe"
+  },
+  "w972077159": {
+    "name": "درمانگاه حکمت",
+    "use": "clinic"
+  },
+  "w972077167": {
+    "name": "لوازم تحریر افتاب"
+  },
+  "w972077168": {
+    "name": "کلوب امپراتور"
+  },
+  "w972077172": {
+    "name": "Dr. Saadati Lab"
+  },
+  "w972146792": {
+    "name": "سوپر مارکت تختی"
+  },
+  "w972476995": {
+    "name": "Police 197",
+    "use": "police"
+  },
+  "w972482464": {
+    "name": "مجتمع تجاری ایران"
+  },
+  "w972482475": {
+    "name": "Fars Regional Electricity Company",
+    "use": "office"
+  },
+  "w972615543": {
+    "name": "Bank Saderat Iran",
+    "use": "bank"
+  },
+  "w972615963": {
+    "name": "مخابرات سلمان فارسی",
+    "use": "telecommunication"
+  },
+  "w972652547": {
+    "name": "مجموعه وزشی آرتا - GYM ARTA"
+  },
+  "w972666727": {
+    "name": "Etka"
+  },
+  "w972666828": {
+    "name": "قلعه کریمخانی",
+    "wikidata": "Q5888793"
+  },
+  "w972670061": {
+    "name": "Ghahramani Commercial Complex",
+    "use": "commercial"
+  },
+  "w972670062": {
+    "name": "Amin Building",
+    "use": "commercial"
+  },
+  "w972670064": {
+    "name": "Tuba Building",
+    "use": "commercial"
+  },
+  "w972670068": {
+    "name": "Stars Hotel",
+    "use": "hotel"
+  },
+  "w972670919": {
+    "name": "Erfan Building",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w972670920": {
+    "name": "پاساژ بهار"
+  },
+  "w972744310": {
+    "name": "اداره اب و امور درامد ناحیه 4",
+    "use": "government"
+  },
+  "w972748925": {
+    "name": "شرکت سهامی اب منطقه ای فارس",
+    "use": "government"
+  },
+  "w972748927": {
+    "name": "Bank Melli Iran",
+    "use": "bank"
+  },
+  "w972754622": {
+    "name": "اداره کل اوقاف و امور خیریه استان فارس",
+    "use": "government"
+  },
+  "w972755570": {
+    "name": "درمانگاه فرهنگیان",
+    "use": "clinic"
+  },
+  "w972755571": {
+    "name": "داروخانه درمانگاه فرهنگیان",
+    "use": "pharmacy"
+  },
+  "w972756921": {
+    "name": "دبیرستان دخترانه اقبال",
+    "use": "school"
+  },
+  "w972760762": {
+    "name": "مسجد حاج عباس",
+    "use": "place_of_worship"
+  },
+  "w972762120": {
+    "name": "هیئت وزنه برداری و پرورش اندام",
+    "use": "yes"
+  },
+  "w972762841": {
+    "name": "اداره کل تعاون،کار و رفاه اجتماعی",
+    "use": "government"
+  },
+  "w972764458": {
+    "name": "اتحادیه صنف مشاورین املاک",
+    "use": "government"
+  },
+  "w972768670": {
+    "name": "Islamic Revolution Courts of Shiraz District",
+    "use": "public"
+  },
+  "w972927542": {
+    "name": "دفتر دارالرحمه",
+    "use": "yes"
+  },
+  "w972950810": {
+    "name": "Shopping Sepehr 2",
+    "use": "retail"
+  },
+  "w972957636": {
+    "name": "مسجد امتیاز",
+    "use": "place_of_worship"
+  },
+  "w973123892": {
+    "name": "مسجد امام صادق",
+    "use": "place_of_worship"
+  },
+  "w973133296": {
+    "name": "امور مشترکین همراه اول (دفتر مرکزی همراه اول)",
+    "use": "telecommunication"
+  },
+  "w973398880": {
+    "name": "دبستان دخترانه",
+    "use": "school"
+  },
+  "w973398881": {
+    "name": "دفتر پیشخوان خدمات دولت و بخش عمومی",
+    "use": "yes"
+  },
+  "w973399343": {
+    "name": "حسینیه امام حسن",
+    "use": "place_of_worship"
+  },
+  "w973405600": {
+    "name": "حسینیه امام مجتبی",
+    "use": "place_of_worship"
+  },
+  "w973441610": {
+    "name": "لوازم یدکی تقدس"
+  },
+  "w973591711": {
+    "name": "نان فانتزی"
+  },
+  "w973922547": {
+    "name": "حسینیه قدس",
+    "use": "place_of_worship"
+  },
+  "w973934340": {
+    "name": "جوشکاری"
+  },
+  "w973934341": {
+    "name": "لوازم یدکی"
+  },
+  "w973934342": {
+    "name": "جوشکاری"
+  },
+  "w973934343": {
+    "name": "تعمیرات موتور سیکلت ایمان"
+  },
+  "w974102309": {
+    "name": "سازمان سیما و منظر فضای سبز شهرداری شیراز",
+    "use": "government"
+  },
+  "w974102310": {
+    "name": "Edare sarmaye ensani shahrdari shiraz",
+    "use": "government"
+  },
+  "w974569289": {
+    "name": "قدمگاه حضرت عباس",
+    "use": "place_of_worship"
+  },
+  "w974569412": {
+    "name": "کتابخانه عمومی قدمگاه",
+    "use": "library"
+  },
+  "w974570052": {
+    "name": "اتحادیه صتف کافه و بستنی",
+    "use": "yes"
+  },
+  "w974575623": {
+    "name": "اداره مالیات",
+    "use": "government"
+  },
+  "w974580100": {
+    "name": "Seyed Alaedin Hossein Shrine",
+    "use": "mosque"
+  },
+  "w974585074": {
+    "name": "خوابگاه دانش آموزی دخترانه نرجس شیراز",
+    "use": "dormitory"
+  },
+  "w976759661": {
+    "name": "خانه مسافر آرسام",
+    "use": "apartments"
+  },
+  "w976766348": {
+    "name": "Iran National Oil Products Distribution Company Fars Region",
+    "use": "office"
+  },
+  "w976771365": {
+    "name": "تامین اجتماعی - کمیسیونهای پزشکی",
+    "use": "insurance"
+  },
+  "w977490792": {
+    "name": "Bank Saderat Iran",
+    "use": "bank"
+  },
+  "w977492076": {
+    "name": "اداره کل ورزش و جوانان فارس",
+    "use": "government"
+  },
+  "w977492077": {
+    "name": "تاکسیرانی شیراز",
+    "use": "government"
+  },
+  "w977492714": {
+    "name": "درمانگاه شهید رضایی",
+    "use": "clinic"
+  },
+  "w977493020": {
+    "name": "مجتمع بهداشتی نادر کاظمی",
+    "use": "clinic"
+  },
+  "w977939639": {
+    "name": "اداره کل گمرک",
+    "use": "government"
+  },
+  "w978155974": {
+    "name": "کارواش امیر",
+    "use": "car_wash"
+  },
+  "w978155976": {
+    "name": "بیرون بر سیمرغ",
+    "use": "restaurant"
+  },
+  "w984421374": {
+    "name": "ساختمان نصر"
+  },
+  "w986602150": {
+    "name": "سوپر مارکت"
+  },
+  "w986602151": {
+    "name": "سیم پیچی ایمان"
+  },
+  "w990508836": {
+    "name": "مجتمع حافظ",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w990508837": {
+    "name": "ارم موبایل",
+    "use": "commercial"
+  },
+  "w990508842": {
+    "name": "Passage Vahdat",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w990508843": {
+    "name": "Dashti Passage",
+    "use": "commercial"
+  },
+  "w990508844": {
+    "name": "Sho'lah Commercial Complex",
+    "use": "commercial"
+  },
+  "w990508846": {
+    "name": "Mehdi Commercial Complex",
+    "use": "commercial"
+  },
+  "w990508850": {
+    "name": "Bahrain Mall",
+    "use": "commercial"
+  },
+  "w990508851": {
+    "name": "Farjadian Commercial Complex",
+    "use": "commercial"
+  },
+  "w990511458": {
+    "name": "Zamani Commercial Complex",
+    "use": "commercial"
+  },
+  "w990511459": {
+    "name": "Mehdi Commercial Complex",
+    "use": "commercial"
+  },
+  "w990511463": {
+    "name": "Mojarrad Building",
+    "use": "commercial"
+  },
+  "w990511464": {
+    "name": "Anvari Shopping Center",
+    "use": "retail"
+  },
+  "w990511465": {
+    "name": "Royal Shopping Center",
+    "use": "commercial"
+  },
+  "w990511467": {
+    "name": "Emarat Shams Al Amara",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w990511468": {
+    "name": "Manto Persia",
+    "use": "commercial"
+  },
+  "w990511470": {
+    "name": "Saeed Gold Bazaar",
+    "use": "commercial"
+  },
+  "w990512246": {
+    "name": "Ahli Commercial Conplex",
+    "use": "commercial"
+  },
+  "w991482908": {
+    "name": "دانشگاه پیام نور",
+    "use": "university"
+  },
+  "w991482909": {
+    "name": "سازمان همیاری شهرداری های شیراز",
+    "use": "government"
+  },
+  "w991483863": {
+    "name": "سازمان اقتصاد اسلامی ایران",
+    "use": "government"
+  },
+  "w991981660": {
+    "name": "درمانگاه شبانه روزی صادقین",
+    "use": "clinic"
+  },
+  "w992505793": {
+    "name": "صندوق قرض الحسنه امداد ولایت",
+    "use": "bank"
+  },
+  "w995568254": {
+    "name": "مرکز جامع سلامت زینب کبری",
+    "use": "clinic"
+  },
+  "w995568663": {
+    "name": "مسجد سیاحتگر",
+    "use": "place_of_worship"
+  },
+  "w995568664": {
+    "name": "Surena"
+  },
+  "w995570110": {
+    "name": "سوپرمارکت"
+  },
+  "w995624237": {
+    "name": "دادگاه خانواده",
+    "use": "courthouse"
+  },
+  "w995631219": {
+    "name": "امامزاده بنت الحسن",
+    "use": "place_of_worship"
+  },
+  "w996003708": {
+    "name": "خوابگاه خلیلی",
+    "use": "dormitory"
+  },
+  "w996004142": {
+    "name": "مرمر"
+  },
+  "w997226672": {
+    "name": "حسینیه امام هادی",
+    "use": "place_of_worship"
+  },
+  "w997230172": {
+    "name": "سورنا"
+  },
+  "w997230567": {
+    "name": "کلانتری ۲۱ کوی زهرا",
+    "use": "police"
+  },
+  "w997944645": {
+    "name": "برج دوقلو امیر علی"
+  },
+  "w997944646": {
+    "name": "برج دوقلو امیر علی"
+  },
+  "w997946079": {
+    "name": "پلیس امنیت اخلاقی",
+    "use": "police"
+  },
+  "w997967047": {
+    "name": "Mohammad Rasulolah Research Tower",
+    "use": "research"
+  },
+  "w999048517": {
+    "name": "دفتر خدمات اقامت و اشتغال اتباع خارجی",
+    "use": "government"
+  },
+  "w999233441": {
+    "name": "Zandiyeh Hotel",
+    "use": "hotel",
+    "website": "https://www.zandiyehhotel.com"
+  },
+  "w999446201": {
+    "name": "مسجد حسن ابن علی",
+    "use": "place_of_worship"
+  },
+  "w999987561": {
+    "name": "درمانگاه کیمیا",
+    "use": "clinic"
+  },
+  "w1010923614": {
+    "name": "اداره پست کاوه",
+    "use": "post_depot"
+  },
+  "w1020263963": {
+    "name": "فراهوش",
+    "use": "company",
+    "website": "https://farahoosh.ir"
+  },
+  "w1023929649": {
+    "name": "کارگزینی بیمه تامین اجتماعی شعبه 1",
+    "use": "insurance"
+  },
+  "w1026176104": {
+    "name": "Vali asr clinic",
+    "use": "clinic"
+  },
+  "w1034208787": {
+    "name": "Talafonoun jewelry school",
+    "use": "commercial",
+    "website": "https://talafonounshiraz.com/"
+  },
+  "w1046738030": {
+    "name": "زبان فاخر",
+    "use": "language_school"
+  },
+  "w1081682485": {
+    "name": "تیرازیس"
+  },
+  "w1082633048": {
+    "name": "مدیریت درمان",
+    "use": "government"
+  },
+  "w1084661343": {
+    "name": "مسجد مرتضوی",
+    "use": "place_of_worship"
+  },
+  "w1084666412": {
+    "name": "کانون بازنشستگان شهرداری",
+    "use": "government"
+  },
+  "w1088053845": {
+    "name": "اداره پست",
+    "use": "post_depot"
+  },
+  "w1090381617": {
+    "name": "کمیسیون تجدید نظر ماده صد شهرداری",
+    "use": "townhall"
+  },
+  "w1090649055": {
+    "name": "معاونت اجتماعی و پیشگیری از وقوع جرم",
+    "use": "courthouse"
+  },
+  "w1090649056": {
+    "name": "کلینیک دندانپزشکی سیب",
+    "use": "clinic"
+  },
+  "w1090649578": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w1090649579": {
+    "name": "بانک صنعت و معدن",
+    "use": "bank",
+    "wikidata": "Q806659"
+  },
+  "w1090736275": {
+    "name": "فروشگاه پارسلند"
+  },
+  "w1091491438": {
+    "name": "وین مارکت"
+  },
+  "w1091491439": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w1091491440": {
+    "name": "Post Bank of Iran",
+    "use": "bank"
+  },
+  "w1091491441": {
+    "name": "Bank Keshavarzi Iran",
+    "use": "bank"
+  },
+  "w1091491442": {
+    "name": "Refah Bank",
+    "use": "bank"
+  },
+  "w1091491443": {
+    "name": "Iran Zamin Bank",
+    "use": "bank"
+  },
+  "w1091491444": {
+    "name": "Iran Zamin Bank",
+    "use": "bank"
+  },
+  "w1091491445": {
+    "name": "Bank Mellat",
+    "use": "bank"
+  },
+  "w1091491446": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w1091491447": {
+    "name": "داروخانه شفا",
+    "use": "pharmacy"
+  },
+  "w1091491448": {
+    "name": "Bank Maskan",
+    "use": "bank"
+  },
+  "w1091494412": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w1091494413": {
+    "name": "Bank Sepah",
+    "use": "bank"
+  },
+  "w1092801758": {
+    "name": "Daneshgah Alley",
+    "use": "community_centre"
+  },
+  "w1095377059": {
+    "name": "داروخانه توحید",
+    "use": "pharmacy"
+  },
+  "w1095379448": {
+    "name": "مرکز زمین شناسی و اکتشافات معدنی",
+    "use": "government"
+  },
+  "w1095460069": {
+    "name": "اداره اب",
+    "use": "government"
+  },
+  "w1095748140": {
+    "name": "Niavaran Residential Complex",
+    "height": 21,
+    "use": "apartments"
+  },
+  "w1096224579": {
+    "name": "فروشگاه اینترنتی 3710",
+    "use": "commercial",
+    "website": "https://3710.ir"
+  },
+  "w1096226404": {
+    "name": "گروه تجاری توکلیان",
+    "use": "commercial",
+    "website": "https://3710.ir"
+  },
+  "w1100861657": {
+    "name": "ستاد تغذیه و پوشاک رایگان",
+    "use": "government"
+  },
+  "w1100861658": {
+    "name": "اتحادیه شرکتهای تعاونی مصرف فرهنگیان",
+    "use": "government"
+  },
+  "w1120701127": {
+    "name": "pastry khosh taem"
+  },
+  "w1120701646": {
+    "name": "نان تافتون دروازه سعدی"
+  },
+  "w1120701764": {
+    "name": "خیاطی"
+  },
+  "w1120701802": {
+    "name": "seyed Ebrahim",
+    "use": "place_of_worship"
+  },
+  "w1148963998": {
+    "name": "Nazam ol-Moluk Mosque",
+    "use": "mosque",
+    "wikidata": "Q5881022"
+  },
+  "w1148964006": {
+    "name": "Zarnegar Bazaar",
+    "use": "retail"
+  },
+  "w1148964011": {
+    "name": "Karim Khan Bazaar",
+    "use": "retail",
+    "website": "http://bazarekarimkhan.ir/"
+  },
+  "w1149211932": {
+    "name": "هتل سنتی سینا"
+  },
+  "w1157598219": {
+    "name": "Nasir al-Molk House",
+    "use": "government",
+    "wikidata": "Q5896235"
+  },
+  "w1157598269": {
+    "name": "حسینیه کاربلایی های مقیم",
+    "use": "mosque"
+  },
+  "w1160807201": {
+    "name": "Baqer-Khan-Mosque",
+    "use": "mosque"
+  },
+  "w1160807234": {
+    "name": "Tavakoli Hammam",
+    "use": "public_bath",
+    "wikidata": "Q5908711"
+  },
+  "w1160807266": {
+    "name": "Mirza Mohammad Hadi Fasa'i House"
+  },
+  "w1161320176": {
+    "name": "Noor Mosque",
+    "use": "mosque"
+  },
+  "w1161320181": {
+    "name": "Amir al-Mominin Passage",
+    "use": "retail"
+  },
+  "w1161595279": {
+    "name": "Negin Commercial Complex"
+  },
+  "w1161595291": {
+    "name": "Shahrzad Commercial Complex"
+  },
+  "w1161595315": {
+    "name": "سرای سنتی حاج آقا جان"
+  },
+  "w1161595347": {
+    "name": "Zandiyeh Commercial Complex"
+  },
+  "w1161595375": {
+    "name": "Ghaem Passage"
+  },
+  "w1176411087": {
+    "name": "خانه ماه نور"
+  },
+  "w1177884761": {
+    "name": "مسجد ظهراب بیگ",
+    "use": "mosque"
+  },
+  "w1180296246": {
+    "name": "ساختمان خاوری",
+    "use": "apartments"
+  },
+  "w1188219150": {
+    "name": "علی 2",
+    "use": "apartments"
+  },
+  "w1188219151": {
+    "name": "ملینا 4",
+    "use": "apartments"
+  },
+  "w1188275870": {
+    "name": "Passage Marmar",
+    "use": "retail"
+  },
+  "w1188275882": {
+    "name": "Shadi Commercial Complex",
+    "use": "retail"
+  },
+  "w1188275906": {
+    "name": "Taleghani Passage"
+  },
+  "w1188275933": {
+    "name": "مرکز خرید پارسیان"
+  },
+  "w1188275941": {
+    "name": "Imamzade Seyyed Abdullah",
+    "use": "mosque"
+  },
+  "w1188275944": {
+    "name": "خانه پدری"
+  },
+  "w1188275961": {
+    "name": "Passage Milad"
+  },
+  "w1188275970": {
+    "name": "Abed Doost Commercial Complex"
+  },
+  "w1188275979": {
+    "name": "Passage Liafat",
+    "height": 10.8,
+    "use": "retail"
+  },
+  "w1188275980": {
+    "name": "Passage Saeed"
+  },
+  "w1189304180": {
+    "name": "سرای گل"
+  },
+  "w1189360325": {
+    "name": "Marvaji House"
+  },
+  "w1189390392": {
+    "name": "Emarat Divankhane"
+  },
+  "w1189390427": {
+    "name": "مرکز ارتباطات کامیاب",
+    "use": "telecommunication"
+  },
+  "w1189390435": {
+    "name": "Haj Ghani Mosque",
+    "use": "mosque"
+  },
+  "w1189390445": {
+    "name": "مرکز ارتباطات"
+  },
+  "w1189703998": {
+    "name": "Abbasaleh Gold Exchange",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1189704003": {
+    "name": "Ghoba Mosque",
+    "use": "mosque"
+  },
+  "w1189704008": {
+    "name": "Iran Zar Passage",
+    "use": "retail"
+  },
+  "w1189704018": {
+    "name": "Hajjat Passage",
+    "use": "retail"
+  },
+  "w1189704019": {
+    "name": "Mahdavi Passage",
+    "use": "retail"
+  },
+  "w1189704035": {
+    "name": "پاساژ الماس",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1189704036": {
+    "name": "Vali Asr Passage",
+    "use": "retail"
+  },
+  "w1189704041": {
+    "name": "Falsafi Passage",
+    "use": "retail"
+  },
+  "w1189704043": {
+    "name": "Iman Passage",
+    "use": "retail"
+  },
+  "w1189704047": {
+    "name": "Fakhar Passage",
+    "use": "retail"
+  },
+  "w1189846281": {
+    "name": "Khorshid Gold Shopping Center",
+    "use": "retail"
+  },
+  "w1189846288": {
+    "name": "Sadeghi Passage",
+    "use": "retail"
+  },
+  "w1189846289": {
+    "name": "Daya Gold and Jewelry Complex",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1189846291": {
+    "name": "پاساژ طلای فروشی سایش",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1189846296": {
+    "name": "Kharmandar Passage",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1189846305": {
+    "name": "Fajr Commercial Complex",
+    "use": "retail"
+  },
+  "w1189846315": {
+    "name": "Passage Talaeyeh",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1189846319": {
+    "name": "Rouhian Passage",
+    "use": "retail"
+  },
+  "w1189940283": {
+    "name": "Kuwaiti Nou Passage",
+    "height": 10.8,
+    "use": "retail"
+  },
+  "w1190182604": {
+    "name": "Hosseiniyeh of the Izadkhastians of Shiraz",
+    "use": "place_of_worship"
+  },
+  "w1190182607": {
+    "name": "Eslami Commercial Complex",
+    "height": 7.4,
+    "use": "retail"
+  },
+  "w1190378188": {
+    "name": "ساختمان پیروزی",
+    "use": "commercial"
+  },
+  "w1190378200": {
+    "name": "Office for Economic Affairs and Finance of Fars Province",
+    "use": "public"
+  },
+  "w1191668830": {
+    "name": "گالری فرش محبوب"
+  },
+  "w1192810604": {
+    "name": "Garchineh Hammam",
+    "use": "attraction"
+  },
+  "w1192947829": {
+    "name": "Zarnegar Traditional House Restaurant",
+    "use": "restaurant"
+  },
+  "w1193320334": {
+    "name": "Adineh Khan Mosque",
+    "use": "mosque",
+    "wikidata": "Q5881028"
+  },
+  "w1193561417": {
+    "name": "منزل لقاالدوله",
+    "use": "attraction"
+  },
+  "w1194300555": {
+    "name": "Imam Sajad Mosque",
+    "use": "mosque"
+  },
+  "w1194309810": {
+    "name": "Ghavam House",
+    "year": "1886",
+    "wikidata": "Q5896629"
+  },
+  "w1194309812": {
+    "year": "1886",
+    "wikidata": "Q108599854"
+  },
+  "w1197281002": {
+    "name": "مسجد امام علی",
+    "use": "mosque"
+  },
+  "w1197281004": {
+    "name": "مسجد حسینی",
+    "use": "mosque"
+  },
+  "w1198122053": {
+    "name": "Tomb of Sayyid Sharif al-Jurjani"
+  },
+  "w1198122055": {
+    "name": "مسجد آقا لر",
+    "use": "mosque"
+  },
+  "w1198122061": {
+    "name": "Former Hammam"
+  },
+  "w1198122063": {
+    "name": "Mohtaseb Bath",
+    "use": "public_bath"
+  },
+  "w1198122065": {
+    "name": "حسینیه",
+    "use": "mosque"
+  },
+  "w1198253485": {
+    "name": "مسجد امام جواد",
+    "use": "mosque"
+  },
+  "w1198562680": {
+    "name": "Re'is ol-Olama House"
+  },
+  "w1198896187": {
+    "name": "Afsharian Caravanserai"
+  },
+  "w1200469614": {
+    "name": "Tomb of Sheikh Rozbahan",
+    "use": "attraction"
+  },
+  "w1200469623": {
+    "name": "Joula Mosque",
+    "use": "mosque"
+  },
+  "w1200586322": {
+    "name": "Hotel Lotfalikhan",
+    "use": "hotel"
+  },
+  "w1200808954": {
+    "name": "Tomb of Sheikh Abu Zare",
+    "use": "attraction",
+    "wikidata": "Q5882117"
+  },
+  "w1200942895": {
+    "name": "خانه حمیدی"
+  },
+  "w1201087571": {
+    "name": "Haj Hashem House"
+  },
+  "w1201087722": {
+    "name": "کارگاه سفالگری خشت",
+    "use": "workshop"
+  },
+  "w1201087775": {
+    "name": "Hakim al-Saltana House"
+  },
+  "w1201662503": {
+    "name": "خوابگاه",
+    "use": "dormitory"
+  },
+  "w1201694229": {
+    "name": "هتل بوتیک بابا باشی"
+  },
+  "w1201694410": {
+    "name": "سرای نیک"
+  },
+  "w1201792655": {
+    "name": "مسجد امامزاده ابوطالب",
+    "use": "mosque",
+    "wikidata": "Q5900581"
+  },
+  "w1201792665": {
+    "name": "Nazar Ali Khan Hammam",
+    "use": "civic",
+    "wikidata": "Q5888051"
+  },
+  "w1201878379": {
+    "name": "Shiraz Art Market"
+  },
+  "w1201878384": {
+    "name": "Armenian Church of St. Mary",
+    "use": "church",
+    "wikidata": "Q5770038"
+  },
+  "w1202305494": {
+    "name": "Holy Shrine of Hazrat Zainuddin",
+    "use": "mosque"
+  },
+  "w1202305567": {
+    "name": "مسجد حاج میرزا محمد جباری",
+    "use": "mosque"
+  },
+  "w1202305605": {
+    "name": "Sepehr Traditional House",
+    "use": "hotel"
+  },
+  "w1202305626": {
+    "name": "حوزه مقاومت بسیج ابوذر"
+  },
+  "w1202305633": {
+    "name": "Darbari Traditional Hotel",
+    "use": "hotel"
+  },
+  "w1202305635": {
+    "name": "گرمابه سنتی خانی",
+    "use": "public_bath",
+    "wikidata": "Q5882488"
+  },
+  "w1202305661": {
+    "name": "Tomb of Sibawayh"
+  },
+  "w1202319270": {
+    "name": "Atiq Jameh Mosque",
+    "use": "mosque",
+    "wikidata": "Q276166"
+  },
+  "w1202542459": {
+    "name": "Ilkhani School",
+    "use": "college",
+    "wikidata": "Q5881991"
+  },
+  "w1202542510": {
+    "name": "Ilkhani Mosque",
+    "use": "mosque"
+  },
+  "w1202542524": {
+    "name": "Hotel Rhyton",
+    "use": "hotel",
+    "website": "http://hotelrhyton.ir/"
+  },
+  "w1202542553": {
+    "name": "هیئت مکتب العباس"
+  },
+  "w1202542558": {
+    "name": "خانه هنر"
+  },
+  "w1202542560": {
+    "name": "پایگاه مقاومت بسیج خواهران فاطمه الزهرا (س) مسجد ایلخانی",
+    "use": "religious"
+  },
+  "w1202858786": {
+    "name": "گاراژ شیراز مدرن",
+    "use": "garage"
+  },
+  "w1202943181": {
+    "name": "Taban Complex",
+    "use": "commercial"
+  },
+  "w1202943186": {
+    "name": "Sepehr",
+    "use": "commercial"
+  },
+  "w1202943187": {
+    "name": "پاساژ وحدت",
+    "use": "retail"
+  },
+  "w1202943190": {
+    "name": "Akhlaqpour Bathhouse",
+    "use": "public_bath"
+  },
+  "w1202943191": {
+    "name": "مجتمع تجاری تبراح پور",
+    "use": "commercial"
+  },
+  "w1204101012": {
+    "name": "پاساژ نادر",
+    "use": "retail"
+  },
+  "w1204101014": {
+    "name": "Dashti Bazaar",
+    "use": "commercial"
+  },
+  "w1204101020": {
+    "name": "Tamasha Passage",
+    "use": "commercial"
+  },
+  "w1204101021": {
+    "name": "پاساژ حاج ناصر کرهانی",
+    "use": "commercial"
+  },
+  "w1204101026": {
+    "name": "Pardis Mobile Bazaar",
+    "use": "retail"
+  },
+  "w1204729594": {
+    "name": "Madrasi House",
+    "wikidata": "Q5897032"
+  },
+  "w1205898737": {
+    "name": "ستاد برگزاری نماز جمعه شیراز",
+    "use": "religion"
+  },
+  "w1205898762": {
+    "name": "Manteghi Nejad Historical House",
+    "wikidata": "Q6532798"
+  },
+  "w1205898765": {
+    "name": "ستاد توسعه و باز سازی عتبات عالیات استان فارس",
+    "use": "yes"
+  },
+  "w1207196907": {
+    "name": "پاساژ میلاد نور",
+    "use": "retail"
+  },
+  "w1207196910": {
+    "name": "Tara Shopping Center",
+    "use": "retail"
+  },
+  "w1208491770": {
+    "name": "Hakim Hammam"
+  },
+  "w1208720157": {
+    "name": "کبابی رجایی",
+    "use": "restaurant"
+  },
+  "w1208726656": {
+    "name": "بازار ماهور",
+    "use": "retail"
+  },
+  "w1208798562": {
+    "name": "Bagh-e Ilkhani Mansion",
+    "wikidata": "Q5683631"
+  },
+  "w1212117251": {
+    "name": "Saint Simon Church",
+    "use": "church",
+    "wikidata": "Q5938639"
+  },
+  "w1212117259": {
+    "name": "Zoroastrian fire temple",
+    "use": "temple"
+  },
+  "w1212223757": {
+    "name": "Imamzadeh Bibi Fatima",
+    "use": "mosque"
+  },
+  "w1212574411": {
+    "name": "مسجد عظیمی",
+    "use": "mosque"
+  },
+  "w1213550856": {
+    "name": "Tomb of Shah Shojae",
+    "wikidata": "Q5940762"
+  },
+  "w1218031484": {
+    "name": "فروردین",
+    "height": 14.2,
+    "use": "office"
+  },
+  "w1218031486": {
+    "name": "سازمان صنعت، معدن و تجارت استان فارس",
+    "use": "public",
+    "website": "https://www.mimt.gov.ir/"
+  },
+  "w1218031487": {
+    "name": "Peyvand Lab",
+    "website": "https://peyvandlab.me"
+  },
+  "w1218098163": {
+    "name": "ساختمان حافظ",
+    "height": 14.2,
+    "use": "office"
+  },
+  "w1218271307": {
+    "name": "مدیریت حفظ نباتات استان فارس",
+    "use": "government"
+  },
+  "w1219534355": {
+    "name": "Parsian Shiraz Hotel",
+    "height": 17.6,
+    "use": "hotel",
+    "website": "https://pih.ir/page/%D9%87%D8%AA%D9%84-%D9%BE%D8%A7%D8%B1%D8%B3%DB%8C%D8%A7%D9%86-%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2"
+  },
+  "w1219534358": {
+    "name": "Sadra Hotel",
+    "height": 14.2,
+    "use": "hotel",
+    "website": "http://www.sadrahotel.ir"
+  },
+  "w1219534359": {
+    "name": "رُز",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1219534364": {
+    "name": "Tachar Apartment Hotel",
+    "height": 17.6,
+    "use": "hotel"
+  },
+  "w1219534366": {
+    "name": "ساختمان بهار",
+    "height": 21,
+    "use": "apartments"
+  },
+  "w1219534373": {
+    "name": "Shirazis Hotel",
+    "height": 24.4,
+    "use": "hotel",
+    "website": "https://shirazishotel.ir/"
+  },
+  "w1219534383": {
+    "name": "مشاور و آموزش ازدواج و خانواده بهارنکو",
+    "height": 7.4,
+    "use": "consulting",
+    "website": "https://baharnekuo.ir/"
+  },
+  "w1219534385": {
+    "name": "Arian Apartment Hotel",
+    "height": 21,
+    "use": "hotel"
+  },
+  "w1219534395": {
+    "name": "Hadish Hotel",
+    "height": 21,
+    "use": "hotel"
+  },
+  "w1219534397": {
+    "name": "Telecommunication Infrastructure Co.",
+    "use": "office"
+  },
+  "w1219534398": {
+    "name": "آرشام 1",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1219534401": {
+    "name": "Roodaki Hotel",
+    "height": 14.2,
+    "use": "hotel",
+    "website": "https://roodakihotel.com/"
+  },
+  "w1222576929": {
+    "name": "مرکز تجاری صدیقی",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w1222838327": {
+    "name": "Sohrab Traditional Hostel",
+    "use": "hostel",
+    "wikidata": "Q111116040"
+  },
+  "w1223047282": {
+    "name": "Ziba Traditional Hostel",
+    "use": "hostel",
+    "website": "http://www.iranianhostel.com/"
+  },
+  "w1224810198": {
+    "name": "Hotel Shams",
+    "height": 24.4,
+    "use": "hotel"
+  },
+  "w1225163432": {
+    "name": "Kuwaitian Market",
+    "height": 17.6
+  },
+  "w1225163694": {
+    "name": "Sana Building",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w1225241183": {
+    "name": "پاساژ داش آکل"
+  },
+  "w1225241186": {
+    "name": "پاساژ ولی عصر"
+  },
+  "w1225241205": {
+    "name": "Bandar Bazaar",
+    "use": "commercial"
+  },
+  "w1225524833": {
+    "name": "Shayad Complex",
+    "use": "commercial"
+  },
+  "w1225524837": {
+    "name": "مجتمع کوش"
+  },
+  "w1226623231": {
+    "name": "آریا",
+    "height": 24.4,
+    "use": "apartments"
+  },
+  "w1226623232": {
+    "name": "نگین",
+    "height": 24.4,
+    "use": "apartments"
+  },
+  "w1226623233": {
+    "name": "فرشته",
+    "height": 24.4,
+    "use": "apartments"
+  },
+  "w1226623243": {
+    "name": "Mehdi Namazi House"
+  },
+  "w1226623417": {
+    "name": "Iqama Namaz Fars Provice Headquarters",
+    "use": "office",
+    "website": "https://www.namaz.ir/fars/"
+  },
+  "w1226623465": {
+    "name": "ساختمان امیر",
+    "use": "apartments"
+  },
+  "w1226722415": {
+    "name": "تابلوسازی ستایشگر",
+    "use": "commercial"
+  },
+  "w1235426635": {
+    "name": "بازرگانی افشین فر",
+    "use": "retail",
+    "website": "https://afshinfarcompany.com/"
+  },
+  "w1239997291": {
+    "name": "Anvari Building"
+  },
+  "w1240543343": {
+    "name": "Kosar Shopping Center",
+    "use": "retail"
+  },
+  "w1240844113": {
+    "name": "Sam Doctors Building",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w1240844114": {
+    "name": "Eksir Building",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w1240844115": {
+    "name": "Pasargad Complex",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w1241374969": {
+    "name": "South Industrial Management Institute",
+    "use": "educational_institution",
+    "website": "https://simi.ir"
+  },
+  "w1241437530": {
+    "name": "مجتمع تجاری هدیش",
+    "use": "commercial"
+  },
+  "w1241474234": {
+    "name": "فروشگاه لارینو",
+    "height": 0.5,
+    "use": "retail"
+  },
+  "w1241474262": {
+    "name": "Sasan Hotel",
+    "use": "hotel",
+    "website": "https://www.sasan-hotel.com/"
+  },
+  "w1241608170": {
+    "name": "ساختمان فردا",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w1242620479": {
+    "name": "سرای گلستان",
+    "use": "commercial"
+  },
+  "w1244824075": {
+    "name": "Abrisham Trade Complex",
+    "use": "retail"
+  },
+  "w1245704561": {
+    "name": "313"
+  },
+  "w1247411147": {
+    "name": "Vali-e asr Mosque",
+    "use": "mosque"
+  },
+  "w1247411261": {
+    "name": "مسجد آقا احمد",
+    "use": "place_of_worship"
+  },
+  "w1247411264": {
+    "name": "پاساژ جزیره",
+    "use": "commercial"
+  },
+  "w1247411280": {
+    "name": "مجتمع تجاری رسالت"
+  },
+  "w1255286122": {
+    "name": "Entezari Commercial Complex",
+    "use": "commercial"
+  },
+  "w1255383134": {
+    "name": "Benis Hotel",
+    "use": "hotel"
+  },
+  "w1255383460": {
+    "name": "مجتمع مهدویت مهدیه بزرگ شیراز"
+  },
+  "w1255710190": {
+    "name": "Cinema Persia",
+    "use": "commercial",
+    "wikidata": "Q5918822"
+  },
+  "w1255710198": {
+    "name": "Payam Cinema",
+    "year": "1950",
+    "use": "commercial",
+    "wikidata": "Q31072145"
+  },
+  "w1255710244": {
+    "name": "Jam Jam Commercial Complex",
+    "use": "commercial"
+  },
+  "w1255717762": {
+    "name": "بازرگانی فروغان",
+    "use": "commercial"
+  },
+  "w1256009917": {
+    "name": "Sa'di Passage",
+    "use": "retail"
+  },
+  "w1256553926": {
+    "name": "House of Namazi"
+  },
+  "w1256554185": {
+    "name": "Bahar Shopping Center",
+    "use": "commercial"
+  },
+  "w1256799324": {
+    "name": "بانک تجارت",
+    "use": "bank"
+  },
+  "w1258818224": {
+    "name": "88 Building",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w1270259686": {
+    "name": "Supermarket Father & son"
+  },
+  "w1270618293": {
+    "name": "رستوران عکاسخانه"
+  },
+  "w1270618302": {
+    "name": "Shokrallah Khan Mosque",
+    "use": "mosque"
+  },
+  "w1270704756": {
+    "name": "Tous Complex",
+    "use": "commercial"
+  },
+  "w1272147909": {
+    "name": "Phase Store",
+    "website": "https://PhaseCo.ir"
+  },
+  "w1272149838": {
+    "name": "تعویض روغن روزیطلب"
+  },
+  "w1272149839": {
+    "name": "اش مشتی"
+  },
+  "w1272149840": {
+    "name": "Karimi Tent Shop"
+  },
+  "w1275384683": {
+    "name": "مجتمع پزشکی تجاری شایان",
+    "use": "commercial"
+  },
+  "w1275384684": {
+    "name": "Zomrod Building",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w1275384685": {
+    "name": "CDA Building",
+    "height": 24.4,
+    "use": "commercial"
+  },
+  "w1284723979": {
+    "name": "Rose 2 Building",
+    "use": "apartments"
+  },
+  "w1284818443": {
+    "name": "Golgasht Commercial Complex",
+    "use": "commercial"
+  },
+  "w1284961262": {
+    "name": "Kourosh Commercial Complex",
+    "use": "commercial"
+  },
+  "w1284961263": {
+    "name": "Mostafavizadeh Commercial Complex",
+    "use": "commercial"
+  },
+  "w1284961264": {
+    "name": "110 Shopping Center",
+    "use": "commercial"
+  },
+  "w1286092525": {
+    "name": "Anahita Commercial Complex 2",
+    "use": "retail"
+  },
+  "w1286410772": {
+    "name": "Kavian Commercial Complex",
+    "use": "retail"
+  },
+  "w1286410780": {
+    "name": "Azadi Commercial Complex",
+    "use": "commercial"
+  },
+  "w1286410785": {
+    "name": "Saadi Commercial Complex",
+    "use": "retail"
+  },
+  "w1286410790": {
+    "name": "Shiraz Shopping Center",
+    "use": "retail"
+  },
+  "w1296060102": {
+    "name": "سالن چند منظوره وحدت اسلامی"
+  },
+  "w1296277761": {
+    "name": "رستوران هتل",
+    "use": "restaurant"
+  },
+  "w1302664066": {
+    "name": "Bozorgmehr Building",
+    "height": 10.8,
+    "use": "commercial"
+  },
+  "w1302855784": {
+    "name": "Atlas Hotel",
+    "height": 10.8,
+    "use": "hotel"
+  },
+  "w1302855806": {
+    "name": "Persepolis Hotel",
+    "height": 21,
+    "use": "hotel",
+    "website": "https://persepolis-hotel.com"
+  },
+  "w1302855944": {
+    "name": "آرامگاه روحانی وصال"
+  },
+  "w1302855958": {
+    "name": "Auxiliary Treasury Fars Province",
+    "use": "public"
+  },
+  "w1302855983": {
+    "name": "Soroush Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302855992": {
+    "name": "عمارت تاریخی باغ نو"
+  },
+  "w1302855999": {
+    "name": "Park Saadi Hotel",
+    "height": 10.8,
+    "use": "hotel",
+    "website": "https://parksaadihotel.com/"
+  },
+  "w1302917173": {
+    "name": "Reza Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917182": {
+    "name": "Satavand Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1302917186": {
+    "name": "Azin Building",
+    "height": 10.8,
+    "use": "apartments"
+  },
+  "w1302917219": {
+    "name": "Askari Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917233": {
+    "name": "Saghar Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917235": {
+    "name": "Amir 5 Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917249": {
+    "name": "Madar Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917255": {
+    "name": "Sadaf Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917256": {
+    "name": "Pedar Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1302917257": {
+    "name": "Aysa Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1302917285": {
+    "name": "Sama Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1302917302": {
+    "name": "Faizyeh Mosque",
+    "use": "mosque"
+  },
+  "w1302917333": {
+    "name": "Karma Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1302917384": {
+    "name": "Pedar Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1303329124": {
+    "name": "Puna Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1303329138": {
+    "name": "Kourosh Building",
+    "height": 14.2,
+    "use": "apartments"
+  },
+  "w1303329141": {
+    "name": "Parmis Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1303329199": {
+    "name": "Thanaa Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1303329214": {
+    "name": "Shiva Building",
+    "height": 17.6,
+    "use": "apartments"
+  },
+  "w1303934224": {
+    "name": "Formula 1 Track",
+    "use": "attraction"
+  },
+  "w1304250018": {
+    "name": "Sama Commercial and Office Complex",
+    "height": 21,
+    "use": "commercial"
+  },
+  "w1304250025": {
+    "name": "Denasa Commercial Complex",
+    "height": 17.6,
+    "use": "commercial"
+  },
+  "w1307338168": {
+    "name": "سالن کوثر",
+    "use": "community_centre"
+  },
+  "w1312665573": {
+    "name": "Zarin Building",
+    "use": "commercial"
+  },
+  "w1312665656": {
+    "name": "Milad Building",
+    "use": "apartments"
+  },
+  "w1312665698": {
+    "name": "Saieh Building",
+    "use": "apartments"
+  },
+  "w1317962083": {
+    "name": "Asia Building",
+    "height": 14.2,
+    "use": "commercial"
+  },
+  "w1319690874": {
+    "name": "Emam Khomeini Relief Foundation Fars Province",
+    "use": "office",
+    "website": "https://emdad.ir/fa/node/52548"
+  },
+  "w1319690894": {
+    "name": "Farzanegan Medical Complex",
+    "use": "commercial"
+  },
+  "w1319690899": {
+    "name": "Mehr Fars Medical Center (Pegah)",
+    "use": "commercial"
+  },
+  "w1319950762": {
+    "name": "برج سلامت"
+  },
+  "w1319950769": {
+    "name": "Arad Medical Building",
+    "height": 24.4,
+    "use": "commercial"
+  },
+  "w1320431435": {
+    "name": "Center of Comparative and Experimental Medicine",
+    "use": "commercial"
+  },
+  "w1320431475": {
+    "name": "Fars Province Investment Service Center",
+    "use": "office",
+    "website": "https://investinfars.ir"
+  },
+  "w1321665667": {
+    "name": "Holy Shrine of Seh Bibi",
+    "use": "mosque"
+  },
+  "w1321665833": {
+    "name": "Yasna Commercial Center",
+    "use": "retail"
+  },
+  "w1321925137": {
+    "name": "Tomb of Ibn Haitham Seyyed Alamdar"
+  },
+  "w1321925144": {
+    "name": "Re'is al-Atba House"
+  },
+  "w1323379349": {
+    "name": "Cultural, Social and Sports Organization of Shiraz Municipality",
+    "use": "public"
+  },
+  "w1327840656": {
+    "name": "خوابگاه ایرانسرا",
+    "use": "dormitory"
+  },
+  "w1328192718": {
+    "name": "Mohtasham House",
+    "wikidata": "Q5888991"
+  },
+  "w1328321937": {
+    "name": "Hotel Yord",
+    "use": "hotel"
+  },
+  "w1328322026": {
+    "name": "Soroush Commercial Complex",
+    "use": "commercial"
+  },
+  "w1329419411": {
+    "name": "Mosque of the Martyrs from Ardakan living in Shiraz",
+    "use": "mosque"
+  },
+  "w1330875919": {
+    "name": "خوابگاه گلستان",
+    "use": "dormitory"
+  },
+  "w1333408815": {
+    "name": "Pars International Hotel",
+    "use": "hotel"
+  },
+  "w1333763729": {
+    "name": "زبان فاخر ارم",
+    "height": 7.4,
+    "use": "college"
+  },
+  "w1341343697": {
+    "name": "Shiraz University Administration Building",
+    "height": 34.6,
+    "use": "office"
+  },
+  "w1341343698": {
+    "name": "2000 Medical Complex",
+    "height": 24.4,
+    "use": "commercial"
+  },
+  "w1341915030": {
+    "name": "Imamzade Seyyed Zulfiqar",
+    "use": "mosque"
+  },
+  "w1341915041": {
+    "name": "Totonchi House"
+  },
+  "w1342702762": {
+    "name": "Dokhtar-e Mo'men House"
+  },
+  "w1343848055": {
+    "name": "Royal Burger Shiraz",
+    "use": "fast_food",
+    "website": "https://www.instagram.com/royalburgershiraz"
+  },
+  "w1344837860": {
+    "name": "Imamzade Seyed Esmail",
+    "use": "mosque"
+  },
+  "w1344837865": {
+    "name": "Golbarg Evening Dress Store",
+    "use": "commercial"
+  },
+  "w1353737409": {
+    "name": "مجتمع فرهنگی مذهبی حضرت شاه زند"
+  },
+  "w1354265014": {
+    "name": "ساختمان شماره دو شهرداری"
+  },
+  "w1354265024": {
+    "name": "Shiraz Central Townhall Building",
+    "height": 34.6,
+    "use": "public",
+    "website": "https://shiraz.ir/"
+  },
+  "w1355016285": {
+    "name": "Sepehr Building",
+    "use": "commercial"
+  },
+  "w1386106782": {
+    "name": "سیلو"
+  },
+  "w1408628611": {
+    "name": "Haj Hashem Hammam"
+  },
+  "w1409301871": {
+    "name": "Atashiha Lob Ab Mosque",
+    "use": "mosque"
+  },
+  "w1414811751": {
+    "name": "Borna Building",
+    "use": "apartments"
+  },
+  "w1447386108": {
+    "name": "Arya Complex",
+    "height": 24.4,
+    "use": "commercial"
+  },
+  "w1447532713": {
+    "name": "Irani Mosque",
+    "use": "mosque"
+  },
+  "w1447716191": {
+    "name": "110 Building",
+    "height": 7.4,
+    "use": "commercial"
+  },
+  "w1525392134": {
+    "name": "دکتر ارغوان پاک فطرت جراح دندانپزشک",
+    "use": "dentist"
+  },
+  "w1584593874": {
+    "name": "فروشگاه لوازم کشاورزی صفرپور"
+  },
+  "w1586956039": {
+    "name": "آرایشگاه مردانه آرسن نسلی نو",
+    "use": "apartments"
+  },
+  "w1597908760": {
+    "name": "شرکت بازاریابی زمان ثانی",
+    "use": "apartments"
+  },
+  "r1082540": {
+    "name": "Vakil Mosque",
+    "use": "mosque",
+    "wikidata": "Q1831907"
+  },
+  "r1082541": {
+    "name": "Citadel of Karim Khan-e Zand",
+    "use": "attraction",
+    "wikidata": "Q206220"
+  },
+  "r1779059": {
+    "name": "Central Post Office Fars",
+    "use": "commercial"
+  },
+  "r2982489": {
+    "name": "Madraseh-ye Khan College",
+    "use": "school",
+    "wikidata": "Q5675416"
+  },
+  "r2982490": {
+    "name": "Nasir-ol-Molk Mosque",
+    "use": "place_of_worship",
+    "wikidata": "Q1962312"
+  },
+  "r6926713": {
+    "name": "Zinat ol Molk House",
+    "use": "attraction",
+    "wikidata": "Q5953299"
+  },
+  "r7829662": {
+    "name": "PIDEC",
+    "use": "engineer"
+  },
+  "r8612241": {
+    "name": "JahanNama Museum"
+  },
+  "r10062131": {
+    "name": "کلانتری فخراباد",
+    "use": "police"
+  },
+  "r15514605": {
+    "name": "Haj Ali Mosque",
+    "use": "place_of_worship",
+    "wikidata": "Q5881316"
+  },
+  "r15524865": {
+    "name": "Saraye Moshir",
+    "use": "retail",
+    "wikidata": "Q5714514"
+  },
+  "r15650641": {
+    "name": "مسجد حاج میرزا کریم",
+    "use": "mosque"
+  },
+  "r15853089": {
+    "name": "Imamzadeh Taj al-Din Gharib",
+    "use": "mosque",
+    "wikidata": "Q5930332"
+  },
+  "r15949130": {
+    "name": "Moula Mosque",
+    "use": "mosque",
+    "wikidata": "Q5896381"
+  },
+  "r16096362": {
+    "name": "Fath Mosque",
+    "use": "mosque"
+  },
+  "r16122068": {
+    "name": "Agha Baba Khan Mosque",
+    "use": "mosque",
+    "wikidata": "Q5879120"
+  },
+  "r16136991": {
+    "name": "Ghavam Hosseinieh",
+    "use": "mosque"
+  },
+  "r16191995": {
+    "name": "Imamzade Ebrahim",
+    "use": "mosque"
+  },
+  "r16200870": {
+    "name": "Baghdadi Mosque",
+    "use": "mosque",
+    "wikidata": "Q5877959"
+  },
+  "r16200871": {
+    "name": "Hach Baghir Mosque",
+    "use": "mosque",
+    "wikidata": "Q5880856"
+  },
+  "r16241525": {
+    "name": "Moshir Mosque",
+    "use": "mosque",
+    "wikidata": "Q5671343"
+  },
+  "r16241526": {
+    "name": "Siavashan Mosque",
+    "use": "mosque",
+    "wikidata": "Q5880546"
+  },
+  "r16241527": {
+    "name": "Mirza Hadi Mosque",
+    "use": "mosque",
+    "wikidata": "Q5880757"
+  },
+  "r16245286": {
+    "name": "Saadat House",
+    "use": "museum",
+    "wikidata": "Q5891220"
+  },
+  "r16245291": {
+    "name": "Forugh al-Molk House (Meshkin Fam Traditional Arts Museum)",
+    "use": "museum",
+    "wikidata": "Q5898428"
+  },
+  "r16247930": {
+    "name": "Ali Akbar Yazdian House",
+    "wikidata": "Q5890489"
+  },
+  "r16343600": {
+    "name": "Zia'ian House",
+    "use": "museum",
+    "wikidata": "Q5880854"
+  },
+  "r16405649": {
+    "name": "مسجد امام خمینی",
+    "use": "mosque"
+  },
+  "r16708036": {
+    "name": "Ali Ibn Hamzeh Holly Shrine",
+    "use": "place_of_worship",
+    "wikidata": "Q5872219"
+  },
+  "r16717603": {
+    "name": "Yuma Traditional House"
+  },
+  "r17056880": {
+    "name": "پاساژ سینما بهمن",
+    "use": "commercial"
+  },
+  "r17283711": {
+    "name": "Kakh-e Noor Passage",
+    "use": "commercial"
+  },
+  "r17319242": {
+    "name": "مسجد قدس (سر دزک)",
+    "use": "mosque"
+  },
+  "r17450302": {
+    "name": "Saraye Fil",
+    "use": "attraction"
+  },
+  "r17450303": {
+    "name": "Agha Baba Khan School",
+    "use": "college",
+    "wikidata": "Q5935413"
+  },
+  "r17858344": {
+    "name": "Raja Mosque",
+    "use": "mosque"
+  },
+  "r18115513": {
+    "name": "Faghihi Hospital Emergency Department",
+    "height": 14.2,
+    "use": "hospital"
+  },
+  "r18131693": {
+    "name": "مجتمع بین الحرمین"
+  },
+  "r18136113": {
+    "name": "Alamdar Mosque",
+    "use": "mosque",
+    "wikidata": "Q5882304"
+  },
+  "r19284812": {
+    "name": "Afsharian Mansion"
+  },
+  "w380807926": {
+    "name": "Tomb of Hafez",
+    "use": "attraction",
+    "wikidata": "Q129479"
+  }
+}

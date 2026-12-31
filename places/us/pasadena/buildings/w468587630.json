@@ -1,0 +1,33 @@
+{
+ "id": "w468587630",
+ "name": "Building behind 286 North Oakland Avenue",
+ "by": "gdilla",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/468587630",
+  "https://www.usgs.gov/3d-elevation-program"
+ ],
+ "notes": "The outline is from OpenStreetMap. The height is the middle of the flat roof in the 2023 USGS laser scan. Walls and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     34.150901,
+     -118.139367
+    ],
+    [
+     34.150771,
+     -118.139367
+    ],
+    [
+     34.150771,
+     -118.139275
+    ],
+    [
+     34.150901,
+     -118.139275
+    ]
+   ],
+   "top": 18
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import type { Look } from "./shaders.ts";
+import type { Look, Stone } from "./shaders.ts";
 
 const terrace = { bay: 2.8, inset: 0.29, sill: 0.23, frame: 0.32, brick: 1.35 };
 const balcony = { bay: 3.2, inset: 0.26, sill: 0.18, frame: 0.16, brick: 1.9, balconies: true };
@@ -9,6 +9,22 @@ export const STYLES: Record<string, Look> = {
   // Clapboard rows in every color of paint, with white trim, red brick by the harbor and slate gray siding farther out, under dark shingles, on gray sandstone and spruce heath.
   "stjohns": {walls: ["#dcdad1", "#8f5546", "#b3b5b1", "#c9c0ab", "#7f8a92", "#a99f8e"], roofs: ["#6c6d70", "#85837f", "#57595d"], ground: "#9b998f", road: "#626367", green: "#647f47", tiles: ["#47484c", "#54514f", "#5b4640", "#454f58"], wild: "#646f4c", glass: 0.3, conifers: true},
   city: { walls: ["#b9b2a4", "#a4694f", "#cdc3b1", "#97989a", "#d6cdbd", "#8f7a68"], roofs: ["#a6a5a2", "#8a8987", "#c9c6c0"], ground: "#a19e96", road: "#66666a", green: "#647b4c" },
+  // Florida: white, cream and pastel stucco and pale concrete with some blue-green glass, under sand, gray and a few clay roofs, on pale sandy ground.
+  florida: { walls: ["#ebe6da", "#e0d3bd", "#f0eee8", "#e3c9b0", "#cfd6d2", "#d6cfc2"], roofs: ["#b1ada0", "#93908a", "#ccc8bc"], ground: "#a9a692", road: "#66676a", green: "#5f7f45", tiles: ["#a8a294", "#b9b3a4", "#8c887e", "#b08a72", "#cbc6b9", "#9b9488"], wild: "#5f7a4a", glass: 0.7 },
+  // The upland South: red and brown brick, white and cream siding and some buff stone, under gray and brown shingles, among deep green trees.
+  southern: { walls: ["#97604e", "#855345", "#dcd6c9", "#b98f76", "#c7beb0", "#a8a7a2"], roofs: ["#8c8a82", "#a9a69c", "#c9c6bc"], ground: "#9d9a88", road: "#66666a", green: "#587a44", tiles: ["#5d5f5c", "#75726c", "#8b877e", "#66605a"], wild: "#557245", glass: 0.9, brickTo: 20 },
+  // The Midwest: red and buff brick, white, cream and gray siding and some limestone, under gray and brown shingles.
+  midwest: { walls: ["#a0604c", "#ddd7ca", "#c9b79b", "#a9aba8", "#8d5646", "#c3beb3"], roofs: ["#8a8880", "#a9a59b", "#c4c0b6"], ground: "#a09d8e", road: "#66666a", green: "#64804b", tiles: ["#5f625f", "#74746e", "#8b8880", "#6d625a"], wild: "#7f8a58", glass: 0.8, brickTo: 20 },
+  // Texas and Oklahoma: tan, pink-brown and red brick, cream limestone and stucco, under gray-brown shingles and pale flat roofs, on dry ground.
+  texas: { walls: ["#c2a283", "#d8ccb4", "#a9745a", "#e0d8c8", "#b98d6f", "#b9b4a9"], roofs: ["#b5ad9f", "#979086", "#d0c9bb"], ground: "#aba18a", road: "#67676a", green: "#73834f", tiles: ["#77726a", "#8e877c", "#a39b8d", "#655f59"], wild: "#8f8d5e", glass: 0.9, brickTo: 20 },
+  // Cities along the Rocky Mountains: red and brown brick, cream and tan stucco and siding, and buff stone, under gray-brown shingles, with dry grass and sagebrush around them.
+  rockies: { walls: ["#a35f49", "#c9b08f", "#dcd3c2", "#8c5645", "#bfb6a8", "#b98568"], roofs: ["#9b9587", "#b7b1a3", "#d4cfc3"], ground: "#a79e88", road: "#66666a", green: "#6a7f4c", tiles: ["#66625b", "#7d776d", "#989083", "#5c5c5a"], wild: "#8d8763", glass: 0.7, brickTo: 20 },
+  // The Canadian prairies: beige, cream and gray stucco and siding, with some brown brick, sandstone and blue-gray glass, under dark gray and brown shingles.
+  prairies: { walls: ["#d3cabb", "#e0dbd0", "#b6b1a7", "#a58d76", "#9aa4a8", "#c6b59c"], roofs: ["#9b9892", "#b5b2ab", "#85837f"], ground: "#a39e8d", road: "#65666a", green: "#6c8049", tiles: ["#5e5c5a", "#706a64", "#837a70", "#4f5255"], wild: "#98935f" },
+  // Southern Ontario: red and buff brick with some limestone, pale siding and gray concrete, under gray and brown shingles.
+  ontario: { walls: ["#9a5645", "#c9b28c", "#b57a60", "#d2cdc3", "#875547", "#a5a39d"], roofs: ["#a3a29e", "#87878a", "#c1beb7"], ground: "#9d9f8a", road: "#66676a", green: "#64804a", tiles: ["#5f6265", "#6d6a67", "#74645a", "#55595d"], wild: "#64784f", glass: 0.7, brickTo: 20 },
+  // Nepal: bare red brick, and cream, pink and gray plaster on concrete frames, on dusty ground below green hills. The roofs come from COUNTRY_ROOFS.
+  nepal: { walls: ["#a56b57", "#d9cdb9", "#b4866f", "#c9b8a6", "#dcb9a0", "#b5b1a8"], roofs: ["#a9a59c", "#928e87", "#bcb7ad"], ground: "#a39b8c", road: "#67666a", green: "#66804a", wild: "#6f8050", glass: 0.15, brickTo: 20 },
   vancouver: { walls: ["#9aaeb5", "#d8d2c7", "#94afab", "#b8c6c7", "#b4866f", "#d3dad7"], roofs: ["#97a3a6", "#828e94", "#b9c1bf"], ground: "#a29f96", road: "#62676e", green: "#537a50", tiles: ["#696e73", "#586165", "#875d51"] },
   newengland: { walls: ["#e9e5dc", "#a2553f", "#f0ede6", "#8e5344", "#d5cbb8", "#b7b9b5"], roofs: ["#6b6d70", "#84807a", "#54585c"], ground: "#98a07f", road: "#67676b", green: "#66804b", wild: "#6c7d58", tiles: ["#5d6166", "#6f6a65", "#4f5459", "#7a5a4c"] },
   // Ochre, yellow, pink and pale plaster with some red brick, under black sheet metal and red clay roofs, on granite.
@@ -19,8 +35,6 @@ export const STYLES: Record<string, Look> = {
   northern: { walls: ["#8d4f3e", "#a05f49", "#7c493c", "#b9a183", "#b0705a", "#cabda6", "#94908a"], roofs: ["#84868a", "#96948f", "#6b7075"], ground: "#9c998f", road: "#5f6064", green: "#5c7c45", tiles: ["#53595f", "#60656a", "#4a5056", "#6f5148"], wild: "#697a50", glass: 0.6 },
   // Pale tile, mortar and concrete, with gray roof decks, and dark or blue-gray tiles on small houses.
   tokyo: { front: panel, walls: ["#dcd3c3", "#b8b2a7", "#c6a98a", "#e6e1d6", "#9c7a64", "#cdbb9e"], roofs: ["#b0aea6", "#8d938e", "#c9c5ba"], ground: "#a5a197", road: "#5f6165", green: "#5c7a47", tiles: ["#565b61", "#636a72", "#4e5a68", "#6e6a66"], glass: 0.5 },
-  // Cream limestone and plaster, with gray zinc roofs.
-  paris: { front: balcony, walls: ["#dccba8", "#d2c09b", "#e0d4b8", "#d6c5a2", "#c9b998", "#dccfb3"], roofs: ["#8f979d", "#7f888f", "#a3a8aa"], ground: "#aba292", road: "#6b6a69", green: "#5f7a48", glass: 0.2, photo: 0.35 },
   // Blond limestone, bright where it was cleaned and gray-brown where it wasn't, with pale render, under low roofs of faded clay tile.
   bordeaux: { front: balcony, walls: ["#d9c8a4", "#cdb98f", "#e2d5b8", "#c4b08a", "#bcae93", "#ddd0b4", "#e4dccb"], roofs: ["#a8a49b", "#8f8e8a", "#bdb8ad"], ground: "#aca28f", road: "#676768", green: "#607b46", tiles: ["#b27d5f", "#a5694d", "#bd8d6e", "#97644c"], glass: 0.2, photo: 0.4 },
   // White and pale plaster, beige tile and concrete, with clay roofs on old houses and dark green forest on the hills.
@@ -30,10 +44,14 @@ export const STYLES: Record<string, Look> = {
   portugal: { walls: ["#efece4", "#e8e2d5", "#f0eeea", "#e3d6bd", "#dcd4c4", "#e6d3c3"], roofs: ["#b9aa9a", "#a39a8f", "#c9c0b3"], ground: "#aea594", road: "#66666a", green: "#66784a", tiles: ["#b0694c", "#a65f45", "#b97656", "#9a5a44"], wild: "#737a55", glass: 0.25, rock: "#a08f76" },
   // Pale painted concrete, white and pastel plaster and blue-gray glass, with clay tiles on shophouses and deep green trees.
   singapore: { front: panel, walls: ["#e4dfd3", "#cfd3d2", "#d9c9ae", "#ece8de", "#c4b5a3", "#a9b6bb"], roofs: ["#b3b0a8", "#94979a", "#cbc7bd"], ground: "#a6a297", road: "#606266", green: "#4f7a3f", tiles: ["#a5634a", "#b0705a", "#8f5a47", "#96705c"], glass: 0.5 },
-  // White and cream plaster, teak and brick, under orange-red and brown tiles and gray sheet metal, below a mountain of evergreen forest.
+  // Northeastern Thailand: cream and bare gray cement with brown timber upper floors, under rust, brown and plain metal roofs, on dry red-brown ground.
+  isan: { walls: ["#ddd5c6", "#c3beb4", "#e6e0d3", "#a3846a", "#cdb89c", "#b7a893"], roofs: ["#aeaaa1", "#95928c", "#c4bfb5"], ground: "#ab9d86", road: "#676667", green: "#6b8348", tiles: ["#9c6a55", "#8f9293", "#7c6a60", "#a85f45", "#6f7f8c", "#a5a29b"], wild: "#7d8a50", glass: 0.15, clear: 30_000 },
+  // The central plain of Thailand: white and cream shophouses stained by the rains and some timber houses, under orange, gray, blue and green metal and tile roofs, among wet green fields.
+  "central-thailand": { walls: ["#e2dccf", "#cfcac0", "#ebe7dc", "#d5c4a8", "#b7b5ae", "#b0937a"], roofs: ["#b0aca3", "#97938c", "#c4beb2"], ground: "#a5a08a", road: "#646567", green: "#587f43", tiles: ["#a9603f", "#848687", "#6d8494", "#8f5a47", "#74897a", "#b57a55"], wild: "#66824a", glass: 0.25, clear: 30_000 },
+  // Southern Thailand: cream, yellow, pink and pale green plaster on old port shophouses and newer concrete ones, under clay and gray roofs, below deep green rainforest hills.
+  "southern-thailand": { walls: ["#ece5d6", "#e6d3a8", "#d9c4b4", "#c7d3cc", "#e2b9a2", "#cfd0cb"], roofs: ["#b0aca2", "#969591", "#c6c0b4"], ground: "#a5a087", road: "#636467", green: "#4f7540", tiles: ["#b0603f", "#95503c", "#8a7a6c", "#7c8488", "#bd7a55"], wild: "#4b6b3c", glass: 0.2, clear: 30_000 },
+  // Northern Thailand: white and cream plaster, teak and brick, under orange-red and brown tiles and gray sheet metal, below a mountain of evergreen forest.
   "chiang-mai": { walls: ["#e6dfd0", "#d8ccb6", "#efeae0", "#c9b295", "#b98c6a", "#cfcac0", "#a98a6c"], roofs: ["#b3aea4", "#97938c", "#c6c0b4"], ground: "#a8a08e", road: "#656567", green: "#567c40", tiles: ["#a65b3f", "#8a5342", "#b56f4b", "#7d6a5e", "#8c8a86"], wild: "#4f7040", glass: 0.15, clear: 30_000 },
-  // White and cream painted concrete hotels and flats with some blue-gray glass, over low houses with orange, red and gray roofs, under evergreen trees and beside pale sand.
-  pattaya: { walls: ["#ebe8e0", "#ded9cd", "#e6dcc6", "#f0eeea", "#cbc6bc", "#b1bcc0", "#dcc7ae"], roofs: ["#b4b0a7", "#97958f", "#c9c4b9"], ground: "#a3a187", road: "#646567", green: "#557f43", tiles: ["#b5663f", "#a2553d", "#7f7f7e", "#bd7950", "#94604c"], wild: "#5d7a48", glass: 0.35 },
   // White and cream shophouses stained by the rains and brown timber houses, under rust, orange, gray and blue metal and tile roofs, around ruins of red brick, on a green river plain.
   ayutthaya: { walls: ["#e4ddcf", "#d6c9b2", "#e9e5da", "#c9b79c", "#b89a7c", "#cbc8bf"], roofs: ["#b0aca3", "#97938c", "#c4beb2"], ground: "#aba189", road: "#646567", green: "#5a8044", tiles: ["#a85c40", "#8f5644", "#b8754f", "#7d7e7f", "#6f8291"], wild: "#5f7a44", glass: 0.25 },
   // White, cream and gray painted concrete stained by the rains, and blue-gray glass towers, over shophouses with rust, gray and orange roofs, under evergreen trees.
@@ -57,5 +75,30 @@ export const STYLES: Record<string, Look> = {
   park: { walls: ["#8a6b50", "#7a5f49", "#a08a70", "#93765a", "#b3a48e", "#6d5a48"], roofs: ["#6b6d70", "#5c6b58", "#7a6a5a"], ground: "#a39f92", road: "#77756f", green: "#6d7f4d", tiles: ["#5c6b58", "#6b5d50", "#565b5e"], wild: "#6d7857", conifers: true, country: true },
 };
 
-/** How a place looks: its own colors, or the shared style it names. */
-export const lookOf = ({ look, style }: { look?: Look; style: string }): Look => look ?? STYLES[style] ?? STYLES.city;
+/** The usual roofs of a country, on top of the shared style that a place names. A place's own `style.json` always wins, and so does the color someone recorded for a building. `roofs` are flat roofs, `tiles` are pitched ones, `pitched` is how many low houses have one, and `tanks` are the water tanks on flat roofs.
+ * Add a country only where one answer fits nearly all of it: French roofs are slate in the north and clay in the south, so there each place says it. */
+export const COUNTRY_ROOFS: Record<string, Pick<Look, "roofs" | "tiles" | "pitched" | "tanks">> = {
+  // Green urethane that keeps the rain out, the usual paint on flat roofs since the 1970s, with an occasional gray one. Yellow and blue water tanks were on nearly every house, and Seoul has them taken away. https://news.seoul.go.kr/env/archives/31860 Few houses have pitched roofs: gray cement tile, blue or brown sheet metal. https://www.wikitree.co.kr/articles/1138944
+  kr: { roofs: ["#53806a", "#65907a", "#456f5a", "#76988a", "#5a7f68", "#a5a59f"], tiles: ["#5b5f62", "#6b6f70", "#5b7890", "#7d5a4e"], pitched: 0.2, tanks: { colors: ["#c9a93f", "#4b7fa3"], share: 0.15 } },
+  // Mostly black water tanks line the roofs. https://expansion.mx/expansion/2011/09/14/rotoplas-inund-las-azoteas Flat concrete under a red or white acrylic coat, or bare. https://www.posta.com.mx/share/impermeabilizante-rojo-o-blanco-cual-es-mejor-segun-la-ia/vl2042555
+  mx: { roofs: ["#97655a", "#c9c6be", "#9b9994", "#a27a6c", "#d6d3cb", "#a89f95"], tanks: { colors: ["#2c2d2e", "#2c2d2e", "#b9a78c"], share: 0.7 } },
+  // Water tanks for outdoors are black. https://kathmandupost.com/money/2026/07/02/nepal-updates-water-tank-standards-to-keep-up-with-new-manufacturing-technology Half sheet metal and half flat concrete in Itahari's census. https://www.nepalarchives.com/?p=6562
+  np: { roofs: ["#a9a59c", "#928e87", "#bcb7ad"], tiles: ["#9aa0a1", "#8a8f90", "#6d8799", "#8a6052", "#6f8a78"], pitched: 0.5, tanks: { colors: ["#2c2d2e"], share: 0.5 } },
+};
+
+type Styled = { look?: Look; style: string; id?: string; /** What the place's bare rock is. It belongs to the mountain and not to the style, which places far apart can share. */ rock?: { kind: Stone; color?: string; open?: number } };
+const sharedStyle = (style: string) => STYLES[style] ?? STYLES.city;
+/** The look that belongs to this place alone: its own colors, or a shared style under its country's usual roofs. The first part of a place's id is its country. Without either, it looks just like its shared style. */
+export const ownLook = ({ look, style, id }: Styled): Look | undefined => {
+  const shared = sharedStyle(style), local = shared.country ? undefined : COUNTRY_ROOFS[id?.split("/")[0] ?? ""];
+  // A country without `tiles` here has only flat roofs.
+  const { tiles, clay, ...rest } = shared;
+  return look ?? (local && { ...rest, ...local });
+};
+/** How a place looks, with the rock of its mountains. */
+export const lookOf = (place: Styled): Look => {
+  const usual = ownLook(place) ?? sharedStyle(place.style), { rock } = place;
+  return rock ? { ...usual, stone: rock.kind, rock: rock.color ?? usual.rock, ...(rock.open !== undefined && { open: rock.open }) } : usual;
+};
+/** The six shades that the shader picks from, whatever the length of the list, each as often as in the list. */
+export const roofTones = (roofs: string[]) => Array.from({ length: 6 }, (_, i) => roofs[Math.floor((i * roofs.length) / 6)]);

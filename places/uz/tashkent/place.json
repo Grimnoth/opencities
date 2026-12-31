@@ -1,0 +1,294 @@
+{
+  "id": "uz/tashkent",
+  "name": "Tashkent",
+  "region": null,
+  "country": "Uzbekistan",
+  "names": {
+    "zh": {
+      "name": "塔什干",
+      "region": null
+    },
+    "es": {
+      "name": "Taskent",
+      "region": null
+    },
+    "fr": {
+      "name": "Tachkent",
+      "region": null
+    },
+    "ja": {
+      "name": "タシュケント",
+      "region": null
+    },
+    "de": {
+      "name": "Taschkent",
+      "region": null
+    },
+    "pt": {
+      "name": "Tashkent",
+      "region": null
+    },
+    "it": {
+      "name": "Tashkent",
+      "region": null
+    },
+    "ko": {
+      "name": "타슈켄트",
+      "region": null
+    },
+    "hi": {
+      "name": "ताशकन्द",
+      "region": null
+    },
+    "pl": {
+      "name": "Taszkent",
+      "region": null
+    },
+    "ru": {
+      "name": "Ташкент",
+      "region": null
+    },
+    "he": {
+      "name": "טשקנט",
+      "region": null
+    },
+    "fi": {
+      "name": "Taškent",
+      "region": null
+    },
+    "ar": {
+      "name": "طشقند",
+      "region": null
+    },
+    "id": {
+      "name": "Tashkent",
+      "region": null
+    },
+    "tr": {
+      "name": "Taşkent",
+      "region": null
+    },
+    "vi": {
+      "name": "Tashkent",
+      "region": null
+    },
+    "ne": {
+      "name": "तास्केन्त",
+      "region": null
+    },
+    "th": {
+      "name": "ทาชเคนต์",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    41.326,
+    69.262
+  ],
+  "reach": 5000,
+  "population": 2956384,
+  "populationSource": "https://www.openstreetmap.org/relation/2216724",
+  "qualifies": "Tashkent has about 2,956,384 people.",
+  "osm": "relation/2216724",
+  "wikidata": "Q269",
+  "style": "tashkent",
+  "maintainers": [
+    "Nuruddinjr"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 71561,
+    "drawn": 44200,
+    "recorded": 593,
+    "floors": 8775,
+    "guessed": 34832,
+    "sections": 1845,
+    "bridges": 216,
+    "trees": 46993,
+    "mappedTrees": 5959
+  },
+  "relief": 65,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "view": {
+    "at": [
+      41.3269,
+      69.2352
+    ],
+    "facing": 70,
+    "distance": 520,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      41.32701,
+      69.23426
+    ],
+    "facing": 110,
+    "rise": -0.05
+  },
+  "private": [
+    "n10575981977",
+    "n11047947622",
+    "n11098840141",
+    "n1234706984",
+    "n12736958410",
+    "n1768289412",
+    "n4056070631",
+    "n4221263141",
+    "n4424918397",
+    "n4718392689",
+    "n4921745904",
+    "n5017936021",
+    "n5020127123",
+    "n5022364721",
+    "n5023497350",
+    "n5023536321",
+    "n5024263221",
+    "n5024398721",
+    "n5024417422",
+    "n5024417524",
+    "n5024492121",
+    "n5025583721",
+    "n5026519022",
+    "n5027693824",
+    "n5030260521",
+    "n5036632321",
+    "n5040904623",
+    "n5053274223",
+    "n5065696231",
+    "n5087744221",
+    "n5087784019",
+    "n5087784044",
+    "n5091044721",
+    "n5091065224",
+    "n5091129023",
+    "n5091272623",
+    "n5100131322",
+    "n5100256423",
+    "n5100256424",
+    "n5102640221",
+    "n5102651721",
+    "n5102744522",
+    "n5103233323",
+    "n5104734521",
+    "n5104736643",
+    "n5108959422",
+    "n5114674930",
+    "n5116773523",
+    "n5118998923",
+    "n5119088822",
+    "n5119148548",
+    "n5146998538",
+    "n5223794222",
+    "n5409987283",
+    "n5503081325",
+    "n5517520433",
+    "n5625354698",
+    "n6137440499",
+    "n6440032985",
+    "n6734448885",
+    "n7805452885",
+    "n7828866886",
+    "n7908095085",
+    "n8051671030",
+    "n8088286144",
+    "n8189543925",
+    "n8340932718",
+    "n8341107817",
+    "n8341549818",
+    "n8341579117",
+    "n8344221217",
+    "n8344775917",
+    "n8344848317",
+    "n8344863718",
+    "n8344925317",
+    "n8344925418",
+    "n8348610617",
+    "n8354032517",
+    "n8354057717",
+    "n8354063017",
+    "n8359502419",
+    "n8359864917",
+    "n8359910219",
+    "n8360018931",
+    "n8360152017",
+    "n8363214517",
+    "n8363284817",
+    "n8363285118",
+    "n8363339917",
+    "n8363340020",
+    "n8363365718",
+    "n8363366817",
+    "n8363429117",
+    "n8363492817",
+    "n8363545517",
+    "n8363841717",
+    "n8363899417",
+    "n8363906017",
+    "n8363936117",
+    "n8366241417",
+    "n8366241518",
+    "n8366241817",
+    "n8366376717",
+    "n8366376818",
+    "n8366376821",
+    "n8389618018",
+    "n8366591618",
+    "n8366698119",
+    "n8366698120",
+    "n8366778417",
+    "n8374358217",
+    "n8374405817",
+    "n8374412817",
+    "n8375067117",
+    "n8377393817",
+    "n8377395418",
+    "n8377414317",
+    "n8386007417",
+    "n8403875946",
+    "n8403875950",
+    "n8403876136",
+    "n8403876139",
+    "n8403876140",
+    "n8403876142",
+    "n8403876146",
+    "n8403876326",
+    "n8403876331",
+    "n8403876335",
+    "n8403876522",
+    "n8403876524",
+    "n8414664917",
+    "n8420253117",
+    "w344954000"
+  ],
+  "landmarks": [
+    {"id":"w95639945","name":"Chorsu Bazaar","wikidata":"Q13409233","names":{"zh":"乔尔苏巴扎","fr":"Marché de Chorsu","ja":"Chorsu Bazaar","de":"Chorsu-Basar","it":"Bazar Chorsu","hi":"चारसू बाज़ार","pl":"Bazar Chorsu","ru":"Чорсу","he":"שוק צ'ורסו"}},
+    {"id":"r19934455","name":"Hazrati Imam Mosque","wikidata":"Q18604486","names":{"fr":"Ensemble Hazrat Imam","de":"Hazrati-Imam-Komplex","it":"Complesso Hazrati Imam","ru":"Хазрет Имам","ar":"مجمع_حضرة_الإمام","tr":"Hazreti İmam Külliyesi"}},
+    {"id":"w325125766","name":"Tashkent TV Tower","wikidata":"Q868874","names":{"zh":"塔什干塔","es":"Torre de Taskent","fr":"Tour de radiotélévision de Tachkent","ja":"タシュケントタワー","de":"Fernsehturm Taschkent","pt":"Torre de televisão de Tashkent","it":"Tashkent Tower","ko":"타슈켄트 타워","pl":"Wieża telewizyjna w Taszkencie","ru":"Ташкентская телебашня","fi":"Taškentin televisiotorni","id":"Menara Tashkent","tr":"Taşkent Televizyon Kulesi","vi":"Tháp Tashkent"}},
+    {"id":"r4827007","name":"Minor Mosque","wikidata":"Q19899486","names":{"fr":"Mosquée Minor","ru":"Минор","ar":"مسجد منار"}},
+    {"id":"w44491343","name":"Hotel Uzbekistan","wikidata":"Q12902647","names":{"fr":"Hotel Uzbekistan","ja":"ホテル・ウズベキスタン","de":"Hotel Uzbekistan","ru":"Отель Узбекистан"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights"
+    }
+  ]
+}

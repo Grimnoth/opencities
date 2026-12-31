@@ -1,0 +1,41 @@
+{
+  "id": "w126922667",
+  "name": "Hôtel Pincé",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 18.2,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/126922667",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd",
+    "https://www.angers.fr/ressources_opendata/merimee/IA49000902.html"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. High point 52.7 m NGF minus median ground 34.5 m. The two ranges of the museum meet at the stair pavilion. The highest return is at the outer end of the short range. The pavilion, gables, dormers, chimneys and the raised street base are estimates from the survey and inventory.",
+  "sections": [
+    {"outline":[[47.472044,-0.552127],[47.47196,-0.552023],[47.471907,-0.551954],[47.471908,-0.55195],[47.47192,-0.551933],[47.471931,-0.551948],[47.471956,-0.551906],[47.47198,-0.551938],[47.471986,-0.55193],[47.472041,-0.551999],[47.472059,-0.55197],[47.472069,-0.551966],[47.472073,-0.551972],[47.472108,-0.551917],[47.472182,-0.552016],[47.472144,-0.552078],[47.472113,-0.552038],[47.472088,-0.55208],[47.47208,-0.55207]],"top":3.4,"wall":"#a39e90","windows":"none","roofColor":"#bcb8ae"},
+    {"outline":[[47.472044,-0.552128],[47.471931,-0.5519828],[47.4719685,-0.5519183],[47.472095,-0.5520577]],"top":17.04,"wall":"#e5dbc6","windows":"separate","roof":"gable","roofHeight":5.12,"roofColor":"#505a66"},
+    {"outline":[[47.471938,-0.5519898],[47.4719207,-0.5519679],[47.4719559,-0.5519072],[47.471976,-0.5519263]],"top":11.74,"wall":"#d7cdb5","windows":"separate","roof":"gable","roofHeight":2.95,"roofColor":"#505a66","ridge":"short"},
+    {"outline":[[47.4719077,-0.5519516],[47.4719188,-0.5519331],[47.4719308,-0.5519487],[47.4719197,-0.5519672]],"top":7.8,"wall":"#d7cdb5","windows":"none","roof":"pointed","roofHeight":1.5,"roofColor":"#505a66"},
+    {"outline":[[47.4720936,-0.552066],[47.472041,-0.5520004],[47.4721078,-0.5519174],[47.472154,-0.5519794]],"top":13.37,"wall":"#d7cdb5","windows":"separate","roof":"gable","roofHeight":4.0,"roofColor":"#505a66"},
+    {"outline":[[47.4720906,-0.5520084],[47.4721276,-0.5519469],[47.4721809,-0.5520164],[47.472144,-0.552078]],"top":15.76,"wall":"#e5dbc6","windows":"separate","roof":"gable","roofHeight":4.34,"roofColor":"#505a66"},
+    {"outline":[[47.4720376,-0.5520616],[47.4720654,-0.5520153],[47.4720947,-0.5520536],[47.472067,-0.5520999]],"top":17.7,"wall":"#e5dbc6","windows":"separate","roof":"pointed","roofHeight":3.49,"roofColor":"#505a66"},
+    {"outline":[[47.4720349,-0.552063],[47.4720652,-0.5520125],[47.4720969,-0.5520539],[47.4720667,-0.5521044]],"base":13.92,"top":14.24,"wall":"#d7cdb5","windows":"none","roofColor":"#d7cdb5"},
+    {"outline":[[47.47215,-0.5520378],[47.4721607,-0.5520199],[47.4721692,-0.5520309],[47.4721585,-0.5520488]],"base":12.4,"top":17.84,"wall":"#d7cdb5","windows":"none","roofColor":"#d7cdb5"},
+    {"outline":[[47.4721488,-0.5520379],[47.4721609,-0.5520178],[47.4721706,-0.5520304],[47.4721585,-0.5520505]],"base":17.84,"top":18.2,"wall":"#bcb8ae","windows":"none","roofColor":"#bcb8ae"},
+    {"outline":[[47.472009,-0.5520857],[47.4720226,-0.552063],[47.4720306,-0.5520733],[47.472017,-0.5520961]],"base":11.4,"top":15.19,"wall":"#e5dbc6","windows":"none","roof":"gable","roofHeight":1.47,"roofColor":"#505a66"},
+    {"outline":[[47.4720105,-0.5520887],[47.4720114,-0.5520872],[47.4720157,-0.5520928],[47.4720148,-0.5520943]],"base":11.8,"top":13.46,"wall":"#464e56","windows":"none","roofColor":"#464e56"},
+    {"outline":[[47.4719872,-0.5520573],[47.4720009,-0.5520346],[47.4720088,-0.5520449],[47.4719952,-0.5520677]],"base":11.4,"top":15.19,"wall":"#e5dbc6","windows":"none","roof":"gable","roofHeight":1.47,"roofColor":"#505a66"},
+    {"outline":[[47.4719887,-0.5520603],[47.4719896,-0.5520588],[47.4719939,-0.5520644],[47.471993,-0.5520659]],"base":11.8,"top":13.46,"wall":"#464e56","windows":"none","roofColor":"#464e56"},
+    {"outline":[[47.4719656,-0.5520292],[47.4719793,-0.5520064],[47.4719872,-0.5520168],[47.4719736,-0.5520396]],"base":11.4,"top":15.19,"wall":"#e5dbc6","windows":"none","roof":"gable","roofHeight":1.47,"roofColor":"#505a66"},
+    {"outline":[[47.4719671,-0.5520322],[47.471968,-0.5520307],[47.4719723,-0.5520363],[47.4719714,-0.5520378]],"base":11.8,"top":13.46,"wall":"#464e56","windows":"none","roofColor":"#464e56"},
+    {"outline":[[47.4719443,-0.5520014],[47.471958,-0.5519786],[47.4719659,-0.551989],[47.4719523,-0.5520118]],"base":11.4,"top":15.19,"wall":"#e5dbc6","windows":"none","roof":"gable","roofHeight":1.47,"roofColor":"#505a66"},
+    {"outline":[[47.4719458,-0.5520044],[47.4719467,-0.5520029],[47.471951,-0.5520085],[47.4719501,-0.55201]],"base":11.8,"top":13.46,"wall":"#464e56","windows":"none","roofColor":"#464e56"},
+    {"outline":[[47.4719299,-0.5519817],[47.4719315,-0.5519791],[47.4720453,-0.5521274],[47.4720437,-0.5521301]],"base":11.58,"top":12.02,"wall":"#bcb8ae","windows":"none","roofColor":"#bcb8ae"},
+    {"outline":[[47.4719309,-0.5519834],[47.4719328,-0.5519804],[47.4720447,-0.5521263],[47.4720429,-0.5521294]],"base":6.4,"top":6.64,"wall":"#e5dbc6","windows":"none","roofColor":"#e5dbc6"}
+  ]
+}

@@ -13,13 +13,11 @@ This summary is not the license. Please read the full text.
 
 ## Street name signs
 
-The names, crossings and station entrances in `signs.json` come from OpenStreetMap under the ODbL. The viewer draws them with [sheetmetalsigns](packages/opencities/src/engine/explore/signs/LICENSE) (MIT, © 2026 andyszy). Its fonts are Barlow, Barlow Condensed, Daikonic Transit Sans, DINish, Gothic A1, Libre Baskerville, MetroSong TC, Overpass and Tinos, all under the SIL Open Font License 1.1. The [font list](packages/opencities/src/engine/explore/signs/FONTS.md) links to their sources and license texts and describes the subsets.
+The names, crossings and station entrances in `signs.json` come from OpenStreetMap under the ODbL, as does the City of Sydney boundary in `sydney-sign-border.json`. The [local and bilingual plates](packages/opencities/src/engine/explore/signs/DISTRICTS.md) list the sources for their designs, inscriptions and street limits. The viewer draws them with [SheetMetalSigns](https://github.com/andyszy/sheetmetalsigns/tree/7acc16e4e9492c4a385880b4fa08e48a42f102d2) ([MIT](packages/opencities/src/engine/explore/signs/LICENSE), © 2026 andyszy).
+
+Archivo Narrow, Barlow, Barlow Condensed, Cabin, Cinzel, Daikonic Transit Sans, DINish, Encode Sans Condensed, Gothic A1, Libre Baskerville, MetroSong TC, Overpass, Stardos Stencil and Tinos are under the SIL Open Font License 1.1. Roboto Slab is under the [Apache License 2.0](packages/opencities/src/engine/explore/signs/fonts/roboto-slab-Apache.txt). The [font list](packages/opencities/src/engine/explore/signs/FONTS.md) links to their sources and license texts and describes the subsets.
 
 The plain sign, the low signs on two legs and the 110 m viewing distance are adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city) (MIT, © 2026 dannomayernotabot). See [JETPACK-CITY-LICENSE](packages/opencities/src/engine/explore/signs/JETPACK-CITY-LICENSE). No colors were taken from its table by country, which gives no sources.
-
-## Not included: the music
-
-The background music on opencities.dev is not in this repository and is not covered by the MIT License or the ODbL. It was made with ElevenLabs Music through Higgsfield for the site only. Please don't copy or reuse it.
 
 ## Sources under other terms
 
@@ -33,6 +31,7 @@ A place with sources of its own lists them in `SOURCES.md` in its folder, such a
 - **Laser scans and US ground heights:** US Geological Survey, public domain.
 - **Ground heights in places made with `npm run new`:** [Terrain Tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), which combines several open sources.
 - **Landmark shapes** in San Francisco, Chicago, London, Itahari and Singapore come from the five MIT projects below, changed to fit this map.
+- **Cities of a million people or more** that `/dev/metrics` counts, in `site/src/data/million.json`: the populated places of [Natural Earth](https://www.naturalearthdata.com/), public domain, without their countries.
 
 ## Street furniture
 
@@ -223,6 +222,10 @@ SOFTWARE.
 
 The globe on the site uses NASA's Blue Marble picture, which is public domain.
 
+The sharp squares in `site/public/brand/earth/`, which the contributors globe shows up close, are cut from [Blue Marble: Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/) with topography and bathymetry, July 2004. Credit: NASA Earth Observatory. NASA lets everyone use its pictures [with credit](https://www.nasa.gov/nasa-brand-center/images-and-media/) (checked 2026-12-28).
+
+The large cities that are still open, in `site/src/lib/cities.json`, are the populated places of a million people or more from [Natural Earth](https://www.naturalearthdata.com/), also public domain. The page leaves out the countries.
+
 ## The sky
 
 The following adaptations are under the MIT License:
@@ -231,6 +234,34 @@ The following adaptations are under the MIT License:
 - [Cloud Lab](https://github.com/lovisdotio/cloud-lab/blob/ca81df1/engine/library.mjs): lighting values from alpine, dawn, gold, ember and moon. Copyright (c) 2026 Lovis Odin
 - [Holo](https://github.com/andyszy/holo/tree/e1632d7/src/world): only the sky-light blend, sky rotation and Milky Way code, released under MIT for this contribution. Copyright (c) 2026 andyszy
 - [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/blob/a9c50f4/src/scene/film/lens.ts): the sun's flare in the lens. Copyright (c) 2026 dannomayernotabot
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Birds and squirrels
+
+The birds and squirrels that people meet while roaming use these:
+
+- **The birds' shape** in `bird-mesh.ts` is the bird of [3D Bird Reconstruction](https://github.com/marcbadger/avian-mesh) (Badger, Wang, Modh, Perkes, Kolotouros, Pfrommer, Schmidt and Daniilidis, ECCV 2020), made lighter and stretched into other kinds. Copyright (c) 2020 Marc Badger and Yufu Wang, under the MIT license below.
+- **Their sizes** in `bird-sizes.json` are averages from [AVONET](https://doi.org/10.6084/m9.figshare.16586228) (Tobias et al. 2022, *Ecology Letters* 25, 581 to 597), from its table `AVONET1_BirdLife`, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), changed to meters. Their colors are our own estimates.
+- **Which of them live in each place** in `wildlife-places.json` comes from counts of sightings between 2016 and 2026 in [GBIF](https://www.gbif.org/occurrence/search), read on 2026-12-30. We used only records under [CC0](https://creativecommons.org/publicdomain/zero/1.0/) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [docs/wildlife-datasets.md](docs/wildlife-datasets.md) lists all 1,044 datasets by publisher and DOI, with their licenses, as counted on 2026-12-31. These five hold almost 98% of the 65 million records: [eBird Observation Dataset](https://doi.org/10.15468/aomfnb) (Cornell Lab of Ornithology, CC BY 4.0), [Artportalen](https://doi.org/10.15468/kllkyl) (SLU Artdatabanken, CC0), [Birda](https://doi.org/10.15468/6kud7x) (Birda, CC BY 4.0), [iNaturalist Research-grade Observations](https://doi.org/10.15468/ab3s5x) (iNaturalist.org, CC0 and CC BY 4.0) and [NABU|naturgucker](https://doi.org/10.15468/uc1apo) (naturgucker.de, CC BY 4.0). Thank you to everybody who recorded them. We changed the records into counts of each species per place, and copy none of them. How often a kind turns up is our estimate from those counts. A place with too few records has the birds of the nearest place that has enough, within 100 km.
+- **The way squirrels are sewn from sheets and move** is adapted from [Jetpack City](https://github.com/dannomayernotabot/jetpack-city/tree/39b530f), revision `39b530f`. Copyright (c) 2026 dannomayernotabot, under the MIT license below.
+- **How a flock keeps together** follows Craig Reynolds, [Flocks, Herds, and Schools](https://www.red3d.com/cwr/boids/), 1987. The code is ours.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

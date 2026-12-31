@@ -13,7 +13,7 @@
   "https://www.openstreetmap.org/way/976405284",
   "https://www.usgs.gov/3d-elevation-program"
  ],
- "notes": "A plain dark ball in the map's own shape. Its middle and its radius of 78.64 m are fitted to the 2022 laser scan, which reads 111.9 m at the top. The color is the screen when it is off, estimated from photos.",
+ "notes": "A plain dark ball in the map's own shape. The faces on its screen are drawn with the lights, and they are made up for this map. Its middle and its radius of 78.64 m are fitted to the 2022 laser scan, which reads 111.9 m at the top. The color is the screen when it is off, estimated from photos.",
  "sections": [
   {
    "outline": [

@@ -1,0 +1,50 @@
+{
+ "id": "w37264726",
+ "name": "Kronprinsesse Märthas kirke",
+ "by": "jgerell",
+ "shapeSources": [
+  "https://www.openstreetmap.org/way/37264726",
+  "https://commons.wikimedia.org/wiki/File:Kronprinsesse_M%C3%A4rthas_kirke%2C_2017.jpg"
+ ],
+ "notes": "The outline is OpenStreetMap's. The height, the roof and the colors are estimated from a photo.",
+ "sections": [
+  {
+   "outline": [
+    [
+     59.3166959,
+     18.0838909
+    ],
+    [
+     59.3165432,
+     18.0838029
+    ],
+    [
+     59.3164848,
+     18.0842519
+    ],
+    [
+     59.3165701,
+     18.0843047
+    ],
+    [
+     59.3165656,
+     18.0843488
+    ],
+    [
+     59.3166285,
+     18.084384
+    ],
+    [
+     59.3166285,
+     18.0843576
+    ]
+   ],
+   "top": 8.5,
+   "roof": "gable",
+   "roofHeight": 4,
+   "wall": "#97523c",
+   "roofColor": "#5a4a44",
+   "windows": "none"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pitWalls, sunk } from "../src/engine/pit.ts";
+import { nearPit, pitWalls, sunk } from "../src/engine/pit.ts";
 import { worldOf } from "../src/engine/explore/collide.ts";
 import { checkPits } from "../src/check.mjs";
 
@@ -14,6 +14,18 @@ test("the ground is the floor inside a pit, and the street around it", () => {
   assert.equal(ground(10, 10), 36);
   assert.ok(Math.abs(ground(25, 10) - 38.15) < 1e-9);
   assert.equal(ground(-5, 10), street(-5));
+});
+test("several pits keep their own floors, with the street between them and around them all", () => {
+  const box = (x, z, up) => ({ edge: [[x, z], [x + 10, z], [x + 10, z + 10], [x, z + 10]], floor: [[[x, z, up], [x + 10, z, up], [x + 10, z + 10, up], [x, z + 10, up]]] });
+  // In no order, so that none of them alone reaches every side.
+  const three = [box(0, 0, 30), box(-100, 40, 20), box(60, -80, 10)], under = sunk(street, three), near = nearPit(three);
+  for (let x = -120.5; x < 90; x += 3) for (let z = -100.5; z < 70; z += 3) {
+    const own = three.find(({ edge: [[a, b]] }) => x > a && x < a + 10 && z > b && z < b + 10), close = three.some(({ edge: [[a, b]] }) => x > a - 2 && x < a + 12 && z > b - 2 && z < b + 12);
+    assert.equal(under(x, z), own ? own.floor[0][0][2] : street(x), `the height at ${x}, ${z}`);
+    assert.equal(near(x, z), close, `near a pit at ${x}, ${z}`);
+  }
+  assert.equal(sunk(street, [])(5, 5), street(5));
+  assert.equal(nearPit([])(5, 5), false);
 });
 test("a floor of many pieces has the height of the first piece at each spot", () => {
   const at = (x, z) => 30 + x * 0.1 + z * 0.05, corner = (x, z) => [x, z, at(x, z)], floor = [];

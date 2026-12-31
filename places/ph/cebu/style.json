@@ -1,0 +1,29 @@
+{
+  "about": "White, cream and gray painted concrete stained by the rains, some blue-gray glass and old coral stone, under rusted red-brown and gray metal roofs and flat gray decks, among deep green tropical trees. The red-brown and gray roofs were seen in Sentinel-2 pictures of 2025 and 2026. The rest is estimated, not measured.",
+  "walls": [
+    "#e2dccf",
+    "#d3cabb",
+    "#e8e4da",
+    "#c3beb4",
+    "#d8c5a8",
+    "#b3bec1",
+    "#c8b09a"
+  ],
+  "roofs": [
+    "#b0aca3",
+    "#96938c",
+    "#c5bfb3"
+  ],
+  "ground": "#a59e8d",
+  "road": "#636467",
+  "green": "#527b3f",
+  "tiles": [
+    "#a0604a",
+    "#8a5648",
+    "#8b8c8b",
+    "#ad725a",
+    "#77818a"
+  ],
+  "wild": "#54723f",
+  "glass": 0.35
+}

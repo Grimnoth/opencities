@@ -1,0 +1,22 @@
+{
+  "id": "w271760182",
+  "name": "Amphithéâtre Simone Veil",
+  "by": "Alexandrevbr",
+  "facts": {
+    "height": {
+      "value": 6.6,
+      "source": "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+      "checked": "2026-12-28"
+    }
+  },
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/271760182",
+    "https://www.data.gouv.fr/datasets/mns-lidar-hd",
+    "https://www.data.gouv.fr/datasets/mnt-lidar-hd"
+  ],
+  "notes": "IGN LiDAR HD, 0.5 m grid. Median terrain 33.0 m NGF. Roof levels at 5.5, 6.6 m above this datum follow continuous surface returns within the mapped plan. Isolated points are omitted. Terrace edges, shallow pitches and rooftop equipment are simplified. Colours and windows are estimated.",
+  "sections": [
+    {"outline":[[47.4876989,-0.5512277],[47.4875894,-0.5514681],[47.4873274,-0.5512098],[47.4874373,-0.5509658]],"top":5.5,"wall":"#cbbda4","windows":"bands","roofColor":"#969fa2"},
+    {"outline":[[47.4876561,-0.5512009],[47.487664,-0.5512088],[47.487669,-0.5511978],[47.4874522,-0.5509807],[47.4874472,-0.5509918],[47.487455,-0.5509996],[47.487357,-0.5512149],[47.4875587,-0.5514148]],"top":6.6,"base":5.5,"wall":"#adb2b0","windows":"none","roofColor":"#969fa2"}
+  ]
+}

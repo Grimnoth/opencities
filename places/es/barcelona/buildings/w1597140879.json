@@ -1,0 +1,15 @@
+{
+  "id": "w1597140879",
+  "name": "Baluard de Sant Antoni",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/facts.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz"
+  ],
+  "notes": "The narrow bastion outline crosses a market wing. The previous unsourced block rose through its roof. A low stone trace indicates the remains at the edges, with no tall wall inside the market. Height and stone color are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3785311,2.1624692],[41.3783043,2.1622994],[41.3782774,2.1625029],[41.3782954,2.1625329],[41.3783223,2.1623473],[41.3784211,2.1624251],[41.3784256,2.1624012],[41.3785311,2.1624797]],"top":0.42,"wall":"#bea787","windows":"none","roofColor":"#c7b396"},
+    {"outline":[[41.378776,2.1626526],[41.3787182,2.1626093],[41.3787182,2.1626189],[41.3787715,2.1626586]],"top":0.42,"wall":"#bea787","windows":"none","roofColor":"#c7b396"}
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "br/brasilia",
+  "name": "Brasília",
+  "region": "Federal District",
+  "country": "Brazil",
+  "names": {
+    "zh": {
+      "name": "巴西利亚",
+      "region": "联邦区"
+    },
+    "es": {
+      "name": "Brasilia",
+      "region": "Distrito Federal"
+    },
+    "fr": {
+      "name": "Brasilia",
+      "region": "District fédéral"
+    },
+    "ja": {
+      "name": "ブラジリア",
+      "region": "連邦直轄区"
+    },
+    "de": {
+      "name": "Brasilia",
+      "region": "Bundesdistrikt"
+    },
+    "pt": {
+      "name": "Brasília",
+      "region": "Distrito Federal"
+    },
+    "it": {
+      "name": "Brasilia",
+      "region": "Distretto Federale"
+    },
+    "ko": {
+      "name": "브라질리아",
+      "region": "연방구"
+    },
+    "hi": {
+      "name": "ब्रासीलिया",
+      "region": "Distrito Federal"
+    },
+    "pl": {
+      "name": "Brasília",
+      "region": "Dystrykt Federalny"
+    },
+    "ru": {
+      "name": "Бразилиа",
+      "region": "Федеральный округ"
+    },
+    "he": {
+      "name": "בראזיליא",
+      "region": "המחוז הפדרלי"
+    },
+    "fi": {
+      "name": "Brasília",
+      "region": "Distrito Federal"
+    },
+    "ar": {
+      "name": "برازيليا",
+      "region": "القطاع الفدرالي"
+    },
+    "id": {
+      "name": "Brasília",
+      "region": "Distrik Federal"
+    },
+    "tr": {
+      "name": "Brasília",
+      "region": "Federal Bölge"
+    },
+    "vi": {
+      "name": "Brasilia",
+      "region": "Quận liên bang"
+    },
+    "ne": {
+      "name": "ब्रसिलिया",
+      "region": "Distrito Federal"
+    },
+    "th": {
+      "name": "บราซีเลีย",
+      "region": "เฟเดอรัลดิสตริกต์"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -15.7942,
+    -47.8822
+  ],
+  "reach": 7000,
+  "population": 2817381,
+  "populationSource": "https://www.openstreetmap.org/node/34567423",
+  "qualifies": "Brasília has about 2,817,381 people.",
+  "osm": "node/34567423",
+  "wikidata": "Q2844",
+  "style": "brasilia",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 47197,
+    "drawn": 44200,
+    "recorded": 43358,
+    "floors": 191,
+    "guessed": 651,
+    "sections": 2276,
+    "bridges": 812,
+    "trees": 97566,
+    "mappedTrees": 7711
+  },
+  "relief": 151,
+  "built": "2026-12-28",
+  "added": "2026-12-28",
+  "view": {
+    "at": [
+      -15.7992,
+      -47.8657
+    ],
+    "facing": 108,
+    "distance": 800,
+    "rise": 0.26
+  },
+  "landmarks": [
+    {"id":"w66379902","name":"Cathedral of Brasília","wikidata":"Q201720","names":{"zh":"巴西利亞大教堂","es":"Catedral de Brasilia","fr":"Cathédrale de Brasilia","ja":"ブラジリア大聖堂","de":"Kathedrale von Brasília","pt":"Catedral Metropolitana de Brasília","it":"Cattedrale di Brasilia","ko":"브라질리아 대성당","pl":"Katedra w Brasílii","ru":"Кафедральный собор Бразилиа","he":"קתדרלת ברזיליה","id":"Katedral Brasília","tr":"Brasilia Katedrali"}},
+    {"id":"w124198934","name":"National Congress","wikidata":"Q949699","names":{"zh":"巴西國會","es":"Congreso Nacional de Brasil","fr":"Congrès national du Brésil","ja":"国民会議","de":"Nationalkongress","pt":"Congresso Nacional do Brasil","it":"Congresso Nazionale del Brasile","ko":"브라질 국민회의","pl":"Kongres Narodowy","ru":"Национальный конгресс Бразилии","he":"הקונגרס הלאומי של ברזיל","fi":"Brasilian kansalliskongressi","ar":"المجلس الوطني البرازيلي","id":"Kongres Nasional Brasil","tr":"Brezilya Ulusal Kongresi","vi":"Quốc hội Brasil"}},
+    {"id":"w44076466","name":"Juscelino Kubitschek Bridge","wikidata":"Q655018","names":{"zh":"儒塞利诺·库比契克大桥","es":"Puente Juscelino Kubitschek","fr":"Pont Juscelino Kubitschek","ja":"ジュセリーノ・クビチェック橋","de":"Juscelino-Kubitschek-Brücke","pt":"Ponte Juscelino Kubitschek","it":"Ponte Juscelino Kubitschek","pl":"Ponte Juscelino Kubitschek","ru":"Мост Жоселино Кубичека","he":"גשר ז'וסלינו קוביצ'ק","id":"Jembatan Juscelino Kubitschek"}},
+    {"id":"w41648342","name":"TV Tower","wikidata":"Q1270936","names":{"zh":"巴西利亞電視塔","es":"Torre de televisión de Brasilia","fr":"Tour de télévision de Brasilia","ja":"ブラジリアテレビ塔","de":"Fernsehturm Brasília","pt":"Torre de TV de Brasília","ru":"Телебашня в Бразилиа","fi":"Brasílian televisiotorni","tr":"Brasilia Televizyon Kulesi"}},
+    {"id":"w84830646","name":"JK Memorial","wikidata":"Q1756676","names":{"zh":"儒塞利諾·庫比契克紀念館","es":"Memorial JK","ja":"クビチェック大統領記念館","de":"Memorial JK","pt":"Memorial JK","ru":"Мемориал Жуселину Кубичека","tr":"Juscelino Kubitschek Anıtı"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights",
+      "short": "OpenGeoHub GEDTM30 (adapted)"
+    },
+    {
+      "name": "Meta and World Resources Institute, Canopy Height Maps v2 (2026), source imagery © 2016 Vantor",
+      "short": "Meta & WRI CHMv2, imagery © 2016 Vantor",
+      "license": "CC BY 4.0",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "used": "Tree positions and heights estimated from canopy peaks and continuous cover in parks"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, and where there is farmland"
+    },
+    {
+      "name": "gonzalolebron",
+      "license": "MIT",
+      "url": "https://github.com/william-wei-zhu/opencities",
+      "used": "Shape of Juscelino Kubitschek Bridge"
+    }
+  ]
+}

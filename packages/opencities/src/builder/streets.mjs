@@ -9,7 +9,7 @@ import { project } from "./geo.mjs";
 import { isOpen, roadsOver } from "./models.mjs";
 import { overpass, RECENT } from "./net.mjs";
 import { ROADS } from "./roads.mjs";
-import { asAccess } from "./ways.mjs";
+import { asAccess, NAMED, namedStreets } from "./ways.mjs";
 
 /** Reads roads from a downloaded map file instead of asking the free service. */
 export const roadsIn = (file) => async (query, filter, box) => readExtract(file, [[filter].flat()], box)[0];
@@ -25,12 +25,20 @@ export async function readStreets(folder, { center, reach, access }, read = (q) 
   const ask = (filter) => read(`[out:json][timeout:180][maxsize:1000000000];(${[filter].flat().map((f) => `${f}(${box.map((n) => n.toFixed(5)).join(",")});`).join("")});out body geom;`, filter, box);
   if (!found) {
     // Read here, because the list of cities itself needs this file.
-    const { drawsPaths, measuredPaths, surfacePassages } = await import("./records.mjs"), paths = drawsPaths(center), filter = `way["highway"~"^(${Object.keys(ROADS).filter((k) => k !== "access").join("|")})$"]`;
-    const { bridgesIn, CLOSED } = await import("./scene.mjs"), answer = await ask([filter, ...(paths ? crossings : CLOSED)]), streets = paths ? copenhagenWays(answer) : bridgesIn(answer, "city", p);
+    const { drawsPaths, measuredPaths, serviceStreetsIn, surfacePassages } = await import("./records.mjs"), paths = drawsPaths(center), filter = `way["highway"~"^(${Object.keys(ROADS).filter((k) => k !== "access").join("|")})$"]`;
+    const { bridgesIn, CLOSED } = await import("./scene.mjs"), answer = await ask([filter, ...(paths ? crossings : CLOSED)]);
+    // As in a full build, a measured bridge becomes a footpath with a surface of its own. Added afterwards, it would stay out of sight.
+    if (paths) measuredPaths(center, answer);
+    const streets = paths ? copenhagenWays(answer) : bridgesIn(answer, "city", p);
     surfacePassages(center, streets);
-    measuredPaths(center, streets);
+    if (!paths) measuredPaths(center, streets);
+    const named = serviceStreetsIn(center);
+    if (named && !access) streets.push(...namedStreets(await ask(NAMED), named));
     // The longer private roads of a place that asks for them, such as those of a port or a hospital.
     found = access ? [...streets, ...asAccess(await ask('way["highway"="service"][!"service"][!"tunnel"]'), streets)] : streets;
   }
+  // A walking street that `street.json` paves is no street for cars, also among ways that were read before. It stays in the list as `walked`, so the roads that cross it keep their heights. Any other city keeps its list as it is.
+  const { pavesWalks, pavedWalkIn } = await import("./records.mjs");
+  if (pavesWalks(center)) { const walked = pavedWalkIn(center, known, p), { asWalked } = await import("./paved.mjs"); found = found.map((w) => (walked(w) ? asWalked(w) : w)); }
   return { p, known, models, ask, found };
 }

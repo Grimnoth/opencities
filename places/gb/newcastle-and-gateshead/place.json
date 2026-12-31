@@ -1,0 +1,176 @@
+{
+  "id": "gb/newcastle-and-gateshead",
+  "name": "Newcastle and Gateshead",
+  "region": "England",
+  "country": "United Kingdom",
+  "names": {
+    "zh": {
+      "name": "纽卡斯尔和盖茨黑德",
+      "region": "英格兰"
+    },
+    "es": {
+      "name": "Newcastle y Gateshead",
+      "region": "Inglaterra"
+    },
+    "fr": {
+      "name": "Newcastle et Gateshead",
+      "region": "Angleterre"
+    },
+    "ja": {
+      "name": "ニューカッスルとゲーツヘッド",
+      "region": "イングランド"
+    },
+    "de": {
+      "name": "Newcastle und Gateshead",
+      "region": "England"
+    },
+    "pt": {
+      "name": "Newcastle e Gateshead",
+      "region": "Inglaterra"
+    },
+    "it": {
+      "name": "Newcastle e Gateshead",
+      "region": "Inghilterra"
+    },
+    "ko": {
+      "name": "뉴캐슬과 게이츠헤드",
+      "region": "잉글랜드"
+    },
+    "hi": {
+      "name": "न्यूकैसल और गेट्सहेड",
+      "region": "इंग्लैंड"
+    },
+    "pl": {
+      "name": "Newcastle i Gateshead",
+      "region": "Anglia"
+    },
+    "ru": {
+      "name": "Ньюкасл и Гейтсхед",
+      "region": "Англия"
+    },
+    "he": {
+      "name": "ניוקאסל וגייטסהד",
+      "region": "אנגליה"
+    },
+    "fi": {
+      "name": "Newcastle ja Gateshead",
+      "region": "Englanti"
+    },
+    "ar": {
+      "name": "نيوكاسل وغيتسهيد",
+      "region": "إنجلترا"
+    },
+    "id": {
+      "name": "Newcastle dan Gateshead",
+      "region": "Inggris"
+    },
+    "tr": {
+      "name": "Newcastle ve Gateshead",
+      "region": "İngiltere"
+    },
+    "vi": {
+      "name": "Newcastle và Gateshead",
+      "region": "Anh"
+    },
+    "ne": {
+      "name": "न्युकासल र गेट्सहेड",
+      "region": "इङ्गल्याण्ड"
+    },
+    "th": {
+      "name": "นิวคาสเซิลและเกตส์เฮด",
+      "region": "อังกฤษ"
+    }
+  },
+  "kind": "city",
+  "center": [
+    54.9585,
+    -1.607
+  ],
+  "reach": 5500,
+  "population": 320605,
+  "populationSource": "https://www.openstreetmap.org/relation/142282",
+  "qualifies": "Newcastle upon Tyne has about 320,605 people, and Gateshead is across the river.",
+  "osm": "relation/142282",
+  "wikidata": "Q1425428",
+  "style": "newcastle-and-gateshead",
+  "maintainers": [
+    "jasoncartwright"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 92792,
+    "drawn": 44200,
+    "recorded": 43616,
+    "floors": 22,
+    "guessed": 562,
+    "sections": 19614,
+    "bridges": 590,
+    "trees": 87111,
+    "mappedTrees": 49370,
+    "joined": 48592,
+    "blocks": 25787
+  },
+  "relief": 180,
+  "built": "2026-12-27",
+  "added": "2026-12-27",
+  "view": {
+    "at": [
+      54.9676,
+      -1.6065
+    ],
+    "facing": 60,
+    "distance": 590,
+    "rise": 0.195
+  },
+  "walk": {
+    "at": [
+      54.96927,
+      -1.60369
+    ],
+    "facing": 228,
+    "rise": -0.06
+  },
+  "landmarks": [
+    {"id":"w444370393","name":"Tyne Bridge","wikidata":"Q2465864","names":{"zh":"泰恩橋","es":"Puente del Tyne","fr":"Tyne Bridge","ja":"タイン・ブリッジ","de":"Tyne Bridge","it":"Tyne Bridge","ko":"타인 브리지","pl":"Tyne Bridge","he":"גשר הטיין","fi":"Tyne Bridge","ar":"جسر تاين","th":"สะพานไทน์"}},
+    {"id":"w23381655","name":"St James' Park","wikidata":"Q191774","names":{"zh":"圣詹姆斯公园球场","es":"St James’ Park","fr":"St James’ Park","ja":"セント・ジェームズ・パーク","de":"St James' Park","pt":"St. James' Park","it":"St James’ Park","ko":"세인트 제임스 파크","pl":"St James' Park","ru":"Сент-Джеймс Парк","he":"סנט ג'יימס פארק","fi":"St James’ Park","ar":"سانت جيمس بارك","id":"St James' Park","tr":"St James' Park","vi":"Sân vận động St James' Park","th":"เซนต์เจมส์พาร์ก"}},
+    {"id":"w560206588","name":"Gateshead Millennium Bridge","wikidata":"Q1930127","names":{"zh":"盖茨黑德千禧桥","es":"Puente del Milenio","fr":"Gateshead Millennium Bridge","ja":"ゲーツヘッド･ミレニアム･ブリッジ","de":"Gateshead Millennium Bridge","it":"Gateshead Millennium Bridge","ko":"게이츠헤드 밀레니엄 브리지","pl":"Gateshead Millennium Bridge","ru":"Мост Миллениум","he":"גשר המילניום גייטסהד","ar":"جسر غيتسهيد ميلينيوم","tr":"Gateshead Milenyum Köprüsü"}},
+    {"id":"w91964590","name":"Newcastle Castle","wikidata":"Q7721569","names":{"zh":"紐卡斯爾城","es":"Castillo de Newcastle","fr":"Château de Newcastle upon Tyne","de":"Newcastle Castle","pt":"O Castelo","ko":"뉴캐슬성","ru":"Замок Ньюкасл","he":"טירת ניוקאסל","tr":"Newcastle upon Tyne Kalesi"}},
+    {"id":"w560206595","name":"High Level Bridge","wikidata":"Q1617778","names":{"zh":"高橋","es":"Puente Alto","fr":"High Level Bridge","ja":"ハイ・レベル橋","de":"High Level Bridge"}}
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Bare ground, heights and shapes of roofs, and heights of raised roads and railways"
+    },
+    {
+      "name": "Historic England, National Heritage List for England, edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://historicengland.org.uk/listing/the-list/data-downloads/",
+      "notice": "© Historic England 2026. Contains Ordnance Survey data © Crown copyright and database right 2026",
+      "used": "Where old buildings stand, to paint them as stone or brick"
+    },
+    {
+      "name": "Environment Agency, LIDAR Composite 1 m (2022), edited by OpenCities",
+      "license": "OGL-UK-3.0",
+      "url": "https://environment.data.gov.uk/survey",
+      "notice": "© Environment Agency copyright and/or database right 2022. All rights reserved.",
+      "used": "Positions and heights of trees"
+    }
+  ]
+}

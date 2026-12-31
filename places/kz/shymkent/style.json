@@ -1,0 +1,9 @@
+{
+  "about": "Sand and cream plaster, white and pale brick, with metal and slate-gray roofs on dry, sunny ground.",
+  "walls": ["#dccdb0", "#e8e0d0", "#c8b08c", "#d5c3a4", "#b98d6e", "#c4c0b6"],
+  "roofs": ["#a5a29b", "#8b8a88", "#c1bdb4"],
+  "ground": "#b0a68c",
+  "road": "#67686a",
+  "green": "#6b8148",
+  "tiles": ["#8d5545", "#6c7a80", "#7a7c78", "#a06a52"]
+}

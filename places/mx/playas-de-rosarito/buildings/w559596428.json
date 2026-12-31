@@ -1,0 +1,49 @@
+{
+  "id": "w559596428",
+  "name": "Centro Acuático Rosarito",
+  "by": "chekos",
+  "shapeSources": [
+    "https://github.com/chekos/baja-california-3d/blob/6f4181b0a9718dc08b2d3de2b0494592d437437f/review/opencities-revision/osm/playas-de-rosarito.json"
+  ],
+  "notes": "One plain mapped envelope. Height is approximate. No trusses, translucent strips, tile or pool interior.",
+  "sections": [
+    {
+      "outline": [
+        [
+          32.3827886,
+          -117.0587226
+        ],
+        [
+          32.3827277,
+          -117.0587597
+        ],
+        [
+          32.3826041,
+          -117.0587763
+        ],
+        [
+          32.382446,
+          -117.0587634
+        ],
+        [
+          32.3824272,
+          -117.0587263
+        ],
+        [
+          32.3824209,
+          -117.0581988
+        ],
+        [
+          32.3824194,
+          -117.0580441
+        ],
+        [
+          32.3827794,
+          -117.0580406
+        ]
+      ],
+      "top": 13.5,
+      "windows": "none"
+    }
+  ]
+}

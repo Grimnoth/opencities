@@ -1,0 +1,15 @@
+{
+  "id": "w1284879986",
+  "name": "Edifici a prop del passeig de l'Exposició",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/orbitaloop/barcelona-3d/blob/01346e094c8f1eef24b234e7358be885624f82fe/public/data/buildings.binz",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json"
+  ],
+  "notes": "Mapped outline and overall height. Open floor data show a change from 8 levels to 10 levels. Lower roof heights and plaster colors are estimates. The street indicates the vicinity only. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3715805,2.1614313],[41.371576,2.1614732],[41.371576,2.1615989],[41.3716434,2.1616049],[41.3716434,2.161587],[41.3716838,2.161593],[41.3716838,2.1615271],[41.3716748,2.1615271],[41.3716748,2.1615151],[41.3716838,2.1615151],[41.3716883,2.1614313],[41.3716524,2.1614313],[41.3716524,2.1614433],[41.3716119,2.1614433],[41.3716119,2.1614313],[41.3716029,2.1614313]],"top":27.8,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"},
+    {"outline":[[41.371576,2.1615989],[41.3716418,2.1616048],[41.3716434,2.16159],[41.3716594,2.1615894],[41.3716611,2.1615366],[41.3716305,2.1615339],[41.3716313,2.1614985],[41.3716623,2.1614993],[41.3716643,2.1614313],[41.3716539,2.1614313],[41.3716524,2.1614433],[41.3716119,2.1614421],[41.3716119,2.1614313],[41.3715805,2.1614313]],"base":27.8,"top":34.5,"wall":"#e2d6bf","windows":"separate","roofColor":"#b08a74"}
+  ]
+}

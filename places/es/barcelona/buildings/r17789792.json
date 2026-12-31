@@ -1,0 +1,17 @@
+{
+  "id": "r17789792",
+  "name": "Edifici al carrer d'Elkano",
+  "by": "enmarc4",
+  "shapeSources": [
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/scene.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/road-facts.json",
+    "https://github.com/william-wei-zhu/opencities/blob/e069edf69531d069ddfbcda939faa3651b82eff7/places/es/barcelona/street.json"
+  ],
+  "notes": "Mapped outline and overall height. Estimated plaster and roof colors. Ground-floor glazing near n13011762601. The map locates the premises. Door position, width and finish are estimates. Checked 2026-12-29.",
+  "sections": [
+    {"outline":[[41.3737724,2.1600185],[41.3738038,2.1600843],[41.3738218,2.1601143],[41.3738308,2.1601202],[41.3740014,2.1601801],[41.3740194,2.1601143],[41.3738442,2.1600484]],"top":17.5,"wall":"#c9a28a","windows":"separate","roofColor":"#a67f6a"},
+    {"outline":[[41.3740041,2.1601744],[41.3740174,2.1601256],[41.3740158,2.1601248],[41.3740024,2.1601736]],"top":3.06,"wall":"#8f8577","windows":"none","roofColor":"#8f8577"},
+    {"outline":[[41.3740054,2.1601729],[41.3740088,2.1601607],[41.3740077,2.1601601],[41.3740043,2.1601724]],"top":2.69,"wall":"#5f5651","windows":"none","roofColor":"#5f5651"},
+    {"outline":[[41.3740091,2.1601587],[41.3740175,2.1601278],[41.3740166,2.1601273],[41.3740081,2.1601582]],"base":0.31,"top":2.69,"wall":"#575251","windows":"none","roofColor":"#575251"}
+  ]
+}

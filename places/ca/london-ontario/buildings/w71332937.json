@@ -1,0 +1,107 @@
+{
+ "id": "w71332937",
+ "name": "London City Hall",
+ "by": "gdilla",
+ "facts": {
+  "height": {
+   "value": 52,
+   "source": "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+   "checked": "2026-12-28"
+  }
+ },
+ "shapeSources": [
+  "https://open.canada.ca/data/en/dataset/0fe65119-e96e-4a57-8bfe-9d9245fba06b",
+  "https://www.openstreetmap.org/way/71332937"
+ ],
+ "notes": "The tower, its lower parts and the rooms on its roof are read from Canada's laser scan of May 2017. Thin masts are left out. Colors and windows are estimated.",
+ "sections": [
+  {
+   "outline": [
+    [
+     42.987914,
+     -81.246388
+    ],
+    [
+     42.987968,
+     -81.246149
+    ],
+    [
+     42.987905,
+     -81.246063
+    ],
+    [
+     42.987937,
+     -81.245952
+    ],
+    [
+     42.988031,
+     -81.24594
+    ],
+    [
+     42.988103,
+     -81.245731
+    ],
+    [
+     42.988265,
+     -81.245829
+    ],
+    [
+     42.988166,
+     -81.246143
+    ],
+    [
+     42.988089,
+     -81.246462
+    ]
+   ],
+   "top": 41.5,
+   "windows": "auto"
+  },
+  {
+   "outline": [
+    [
+     42.988246,
+     -81.245881
+    ],
+    [
+     42.988082,
+     -81.246401
+    ],
+    [
+     42.98792,
+     -81.246305
+    ],
+    [
+     42.988084,
+     -81.245786
+    ]
+   ],
+   "base": 41.5,
+   "top": 48.5,
+   "windows": "none"
+  },
+  {
+   "outline": [
+    [
+     42.988177,
+     -81.24606
+    ],
+    [
+     42.988132,
+     -81.246205
+    ],
+    [
+     42.988039,
+     -81.24615
+    ],
+    [
+     42.988085,
+     -81.246006
+    ]
+   ],
+   "base": 48.5,
+   "top": 52,
+   "windows": "none"
+  }
+ ]
+}
