@@ -21,6 +21,8 @@ import { applyEdits, type Business, type Edits, type Facts, flatten, howKnown, t
 import { readFacts } from "./facts.ts";
 import { HOURS, type Time } from "./light.ts";
 import { hourAt, moonAt, moved, nameOf, nightAt, type Sun, sunAt } from "./sun.ts";
+import { GROVE, type Grove, grovesOf, type Moment, noticed, thickest } from "./season.ts";
+import { CHERRY, JACARANDA, KANZAN } from "./tree-shapes.mjs";
 import { apart, beside, blocksOf, holds, only, pick, seenOf, shell, type Solid, solidsOf, wallsInSteps } from "./pick.ts";
 import { awaited, caughtUp, drawing, prepare as prepareFor, taking } from "./prepare.ts";
 import { type Car, drivesLeft } from "./traffic.ts";
@@ -73,6 +75,8 @@ export type Options = {
   requireSquares?: boolean;
   /** Open at a particular geographic camera pose. */
   camera?: CameraPose;
+  /** The time of the year it opens in, as `day()` takes it. Today, if left out. */
+  day?: string | null;
   /** The page may have asked for `place.json` already, with a preload link. Browsers only use that for an ordinary request, so the server itself has to say that nobody may keep an old copy. */
   preloaded?: boolean;
   /** What screen readers call the map. */
@@ -178,7 +182,7 @@ export function wallCache<R>(rows: readonly R[], read: (row: R) => Solid[]) {
   return { ready, keep, read: () => ready() ? walls! : keep(rows.flatMap(read)), clear: () => { walls = null; } };
 }
 
-async function start(el: HTMLElement, { place: id, base = "https://opencities.dev/places", trafficUrl, label, onPick, onStop, onTileError, streamBuildings, requireSquares, camera: initialPose, onEdge, preloaded }: Options, life: AbortController) {
+async function start(el: HTMLElement, { place: id, base = "https://opencities.dev/places", trafficUrl, label, onPick, onStop, onTileError, streamBuildings, requireSquares, camera: initialPose, day = null, onEdge, preloaded }: Options, life: AbortController) {
   const started = performance.now();
   const gone = () => life.signal.aborted;
   const folder = `${base}/${id}`;
@@ -304,7 +308,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   if (gone()) { disposeRenderer(); life.signal.throwIfAborted(); }
   const from = (a: [number, number]): [number, number] => { const [x, y] = flatten(place.center)(a); return [x / 2, y / 2]; }, { near, mid } = place.photoSpots ?? {};
   const taken = { ...(near && { near: from(near) }), ...(mid && { mid: from(mid) }) }, looked = [near, mid, place.view?.at, place.walk?.at].flatMap((a) => (a ? [from(a)] : [])).map(([x, y]): [number, number] => [x, -y]);
-  const extras = { latitude: place.center[0], zero: zeroOf(data.hills, place), base: files, photos: place.photos, spots: taken, ...(place.photoSpots && looked.length && { focus: looked }), style: place.style, country: place.id.split("/")[0], left: drivesLeft(place.id), ...(place.lit && { lights: place.center }), ...(place.merry && { christmas: place.center }), ...(place.clock && { hours: `${folder}/hours.json` }), blossoms: place.blossoms, again: () => { if (still) wake(); }, first: Boolean(plan), stream: streaming, scenery: streaming ? sceneryPlan(plan?.scenery, Boolean(place.photos)) : undefined };
+  const extras = { latitude: place.center[0], zero: zeroOf(data.hills, place), base: files, photos: place.photos, spots: taken, ...(place.photoSpots && looked.length && { focus: looked }), style: place.style, country: place.id.split("/")[0], left: drivesLeft(place.id), ...(place.lit && { lights: place.center }), ...(place.merry && { christmas: place.center, merry: place.merry }), ...(place.clock && { hours: `${folder}/hours.json` }), blossoms: place.blossoms, day, again: () => { if (still) wake(); }, first: Boolean(plan), stream: streaming, scenery: streaming ? sceneryPlan(plan?.scenery, Boolean(place.photos)) : undefined };
   const city = await buildCity(data, lookOf(place), extras, breath).catch((error) => {
     disposeRenderer(); throw error;
   });
@@ -316,6 +320,13 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
   const mapWalls = () => {
     if (heldVersion !== mapVersion) { mapVersion = heldVersion; mapSolids = Array.from(held.values()).flatMap(residentWalls); }
     return mapSolids;
+  };
+  /** Where the trees that flower stand, and the list of trees that this was made from. */
+  let groves: Grove[] = [], groveOf: ArrayLike<number> | null = null;
+  const grown = () => {
+    const trees = place.blossoms ? city.trees() : null;
+    if (trees !== groveOf) { groveOf = trees; groves = trees ? grovesOf(trees, place.blossoms!.tree === "jacaranda" ? (s) => s === JACARANDA : (s) => s === CHERRY || s === KANZAN) : []; }
+    return groves;
   };
   const flat = flatten(place.center), here: Rows[] = [], roofTiles:{box:Spot["box"],rows:Rows}[]=[];
   /** The squares with houses of a local style. */
@@ -369,7 +380,7 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     sky: city.pictures.uniforms, clock: city.clock,
     place: { ...place, beside: place.beside }, low: zeroOf(data.hills, place), ground: city.ground, renderer, base, rest: breath, gone, wake: () => wake(), eye: () => eyeOf(goal, width, height),
     get: async <T>(url: string) => { const r = await fetch(url, { signal: life.signal, ...(url.endsWith("place.json") && { cache: "no-cache" }) }); if (!r.ok) throw new Error(`${url} could not be loaded (${r.status}).`); return r.json() as Promise<T>; },
-    credit: (sources) => credits(sources),
+    credit: (sources) => credits(sources), day,
   }) : null;
   /** Gets the graphics chip ready for things before they are drawn. */
   const prepare = (what: THREE.Object3D) => { next?.teach(what); return prepareFor(renderer, what, camera, city.scene, gone); };
@@ -1631,8 +1642,33 @@ async function start(el: HTMLElement, { place: id, base = "https://opencities.de
     },
     /** `clouds` is how much of the sky they cover, from 0 to 1. Without it, the day is fair. */
     weather(w: "rain" | "snow" | null, clouds: number | null = null) { city.setWeather(w, clouds); next?.setWeather(w, clouds); wake(); },
-    /** Brings out the cherry blossoms, or puts them away. Null follows the calendar, as when a place opens. */
-    bloom(on: boolean | null) { city.setBloom(on); next?.setBloom(on); wake(); },
+    /** The time of the year, as "03-22": blossoms and Christmas lights follow it. Null is today, as when a place opens, and "" is no season at all. */
+    day(d: string | null) { city.setDay(d); next?.setDay(d); wake(); },
+    /** What in the view is special at some time of the year, whether or not it is on now. Only this map's own, not a neighbor's. */
+    special(): Moment[] {
+      const found: Moment[] = [], ball = new THREE.Sphere(), sees = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+      const inView = (x: number, z: number, wide: number) => sees.intersectsSphere(ball.set(new THREE.Vector3(x, groundAt(x, z) + 4, z), wide));
+      if (place.blossoms) {
+        if (noticed(grown().filter((g) => inView(g.x, g.z, GROVE * 0.7)).map((g) => ({ count: g.count, far: camera.position.distanceTo(new THREE.Vector3(g.x, groundAt(g.x, g.z), g.z)) })))) found.push(place.blossoms.tree ?? "cherry");
+      }
+      if (place.merry) {
+        const spots = place.merry.spots ?? [[...place.center, place.reach] as const];
+        if (spots.some(([lat, lon, within]) => {
+          const [e, n] = flat([lat, lon]), x = e / 2, z = -n / 2;
+          return inView(x, z, within) && Math.hypot(camera.position.x - x, camera.position.y - groundAt(x, z), camera.position.z - z) < within + 2000;
+        })) found.push("christmas");
+      }
+      return found;
+    },
+    /** Moves the map to where something seasonal is at its best, unless it is in view already or someone roams: the spot with the most flowering trees around it, or the first of the Christmas lights. */
+    seek(kind: Moment) {
+      if (person || enteringStreet || this.special().includes(kind)) return;
+      const best = kind === "christmas" ? null : thickest(grown()), lit = place.merry?.spots?.[0];
+      if (best) Object.assign(goal, { x: best.x, z: best.z, distance: 700, rise: 0.45 });
+      else if (kind === "christmas" && lit) { const [e, n] = flat([lit[0], lit[1]]); Object.assign(goal, { x: e / 2, z: -n / 2, distance: 900, rise: 0.45 }); }
+      else return;
+      nudge();
+    },
     /** Draw an externally simulated vehicle. The caller supplies every position and decides when to move. */
     async attachVehicle(url: string, mountRoad: (scene: THREE.Scene, center: [number, number]) => () => void) {
       if (gone() || vehicle || loadingVehicle || person || enteringStreet) throw new Error("A street view is already in use.");

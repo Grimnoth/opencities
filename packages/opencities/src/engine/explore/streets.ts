@@ -512,11 +512,22 @@ export function streetsOf(scene: THREE.Scene, roads: Road[], green: number[][], 
       }
       return height;
     },
-    floor(x: number, base: number, z: number) {
+    /** Whether a sidewalk as drawn now covers a spot, or comes within `near` meters of it. */
+    paved(x: number, z: number, near = 0) {
+      for (const [u, v] of near ? [[0, 0], [near, 0], [-near, 0], [0, near], [0, -near]] : [[0, 0]]) {
+        if (!cells[0]?.has(cell(x + u) * 65536 + cell(z + v))) continue;
+        const base = ground(x + u, z + v);
+        if (this.floor(x + u, base, z + v, true) > base + 0.01) return true;
+      }
+      return false;
+    },
+    /** With `walks`, only sidewalks count, not asphalt or paving. */
+    floor(x: number, base: number, z: number, walks = false) {
       if (!cells.length || Math.abs(base - ground(x,z)) > 0.05) return base;
       const key = cell(x) * 65536 + cell(z);
       let top = base;
       for (const [n, own] of cells.entries()) {
+        if (walks && n) break;
         const list = own.get(key);
         if (!list) continue;
         const { geometry, position: at, scale } = layers[n], pos = geometry.getAttribute("position"), ids = geometry.index!.array;

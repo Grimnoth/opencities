@@ -123,7 +123,10 @@ function turn() {
 function check() {
   const say = (what, ok) => { console.log(`${ok ? "ok  " : "FAIL"} ${what}`); if (!ok) process.exitCode = 1; };
   const works = (f) => { try { return f() !== false; } catch { return false; } };
-  say("GitHub answers with this account's sign-in", works(() => gh(`repos/${REPO}`).permissions.push));
+  // Without a sign-in GitHub answers too, because the project is public, but it doesn't say what this account may do.
+  let may;
+  try { may = gh(`repos/${REPO}`).permissions; } catch (e) { console.log(`     ${String(e.stderr || e.message).split("\n")[0]}`); }
+  say(`GitHub answers with this account's sign-in${may ? "" : ", which can't be opened from here"}`, may?.push === true);
   say("the test account starts", works(() => other("check", { stdio: "inherit" }).status === 0));
   say("the other tests' lock and quiet check are there", existsSync(TOOLS) && existsSync(join(TOOLS, "quiet.sh")));
 }
