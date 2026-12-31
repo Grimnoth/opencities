@@ -25,7 +25,7 @@ const look = await picture({ long: 2 * HALF, wide: WIDE, pixels: [1024, 1024], c
 });
 for (const way of ways) { const a = way.at(HALF, 0), b = way.at(HALF, 1); if (Math.hypot(b[0] - middle[0], b[1] - middle[1]) < Math.hypot(a[0] - middle[0], a[1] - middle[1])) throw new Error("A crosswalk is laid the wrong way round."); }
 await place.model({
-  at: middle, id: "castro-rainbow-crosswalks", name: "Rainbow Crosswalks", building: "w222862960",
+  at: middle, id: "castro-rainbow-crosswalks", name: "Rainbow Crosswalks", building: "w887071009",
   notes: "The four rainbow crosswalks of 2014 at Castro and 18th Street, in thin stripes that go through the rainbow twice. The order of the colors and the number of stripes are from openly licensed photos, the newest of March 2026. The width of the stripes, 4.5 cm, and of the crosswalks, about 5 m between the white lines, is estimated. They are 8.7 m long, because that is how wide the map draws both streets, which is narrower than in reality.",
 }, (to) => {
   for (const way of ways) {
