@@ -1,0 +1,346 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "timeZone": "Asia/Kathmandu",
+  "raised": {},
+  "buried": [
+    "w751784107",
+    "w1225667834",
+    "w1225685599",
+    "w1227325545",
+    "w1228240474",
+    "w1228240475",
+    "w1228241092",
+    "w1228395725"
+  ],
+  "shops": [
+    {
+      "id": "n14358114732",
+      "name": "Sangita General Store",
+      "kind": "Dhop",
+      "at": [
+        26.77661,
+        86.6544
+      ]
+    },
+    {
+      "id": "n2655954682",
+      "name": "Hotel Kohabar and Resort",
+      "kind": "restaurant",
+      "at": [
+        26.80762,
+        86.70565
+      ],
+      "cuisine": "breakfast",
+      "address": "Gaighat-1, Patandevi Marg, Bokse"
+    },
+    {
+      "id": "n8725814516",
+      "name": "Khanal Shoe shop",
+      "kind": "shoes",
+      "at": [
+        26.79188,
+        86.69896
+      ],
+      "hours": "sunrise-sunset"
+    },
+    {
+      "id": "n8725835617",
+      "name": "Khadka Fency",
+      "kind": "clothes",
+      "at": [
+        26.79183,
+        86.6989
+      ]
+    },
+    {
+      "id": "n9801192101",
+      "name": "Gurans, Rajabas Branch",
+      "kind": "bank",
+      "at": [
+        26.8154,
+        86.66717
+      ]
+    },
+    {
+      "id": "n9801192106",
+      "name": "ForwardMF, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79483,
+        86.69997
+      ]
+    },
+    {
+      "id": "n9801192107",
+      "name": "MahuliMF, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.7939,
+        86.70001
+      ]
+    },
+    {
+      "id": "n9801192108",
+      "name": "DIPROSC, Gaighat - Udhayapur",
+      "kind": "bank",
+      "at": [
+        26.79319,
+        86.70017
+      ]
+    },
+    {
+      "id": "n9801192109",
+      "name": "NABIL, Nabil Bank Limited, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79312,
+        86.69842
+      ]
+    },
+    {
+      "id": "n9801192110",
+      "name": "Swalamban, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.7929,
+        86.69833
+      ]
+    },
+    {
+      "id": "n9801192111",
+      "name": "Kamana, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.79287,
+        86.6995
+      ]
+    },
+    {
+      "id": "n9801192112",
+      "name": "Sunrise, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.79285,
+        86.69946
+      ]
+    },
+    {
+      "id": "n9801192113",
+      "name": "NIBL, GAIGHAT II BRANCH",
+      "kind": "bank",
+      "at": [
+        26.79245,
+        86.69955
+      ]
+    },
+    {
+      "id": "n9801192115",
+      "name": "Shrijanshil, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.79209,
+        86.66894
+      ]
+    },
+    {
+      "id": "n9801192116",
+      "name": "Global, GHAIGHAT BRANCH",
+      "kind": "bank",
+      "at": [
+        26.79208,
+        86.70019
+      ]
+    },
+    {
+      "id": "n9801226617",
+      "name": "NERUDE, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79188,
+        86.70002
+      ]
+    },
+    {
+      "id": "n9801226618",
+      "name": "NIBL, GAIGHAT BRANCH",
+      "kind": "bank",
+      "at": [
+        26.79077,
+        86.6994
+      ]
+    },
+    {
+      "id": "n9801226619",
+      "name": "Shangrila, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.79077,
+        86.69959
+      ]
+    },
+    {
+      "id": "n9801226620",
+      "name": "NIC, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79071,
+        86.69943
+      ]
+    },
+    {
+      "id": "n9801226621",
+      "name": "NBL, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.7907,
+        86.69853
+      ]
+    },
+    {
+      "id": "n9801226622",
+      "name": "Laxmi, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79036,
+        86.69927
+      ]
+    },
+    {
+      "id": "n9801226623",
+      "name": "RBB, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79034,
+        86.69924
+      ]
+    },
+    {
+      "id": "n9801226624",
+      "name": "Citizen, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.79025,
+        86.69866
+      ]
+    },
+    {
+      "id": "n9801226625",
+      "name": "CBL, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.79025,
+        86.69882
+      ]
+    },
+    {
+      "id": "n9801226627",
+      "name": "NCC, GAIGHAT BRANCH SP",
+      "kind": "bank",
+      "at": [
+        26.78995,
+        86.69904
+      ]
+    },
+    {
+      "id": "n9801226628",
+      "name": "EBL, GAIGHAT BRANCH",
+      "kind": "bank",
+      "at": [
+        26.78982,
+        86.69902
+      ]
+    },
+    {
+      "id": "n9801226629",
+      "name": "Mega, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.78954,
+        86.69769
+      ]
+    },
+    {
+      "id": "n9801226630",
+      "name": "Chhimek, Gaighat Branch Office",
+      "kind": "bank",
+      "at": [
+        26.78934,
+        86.70372
+      ]
+    },
+    {
+      "id": "n9801226632",
+      "name": "Mukti, Gaighat Branch",
+      "kind": "bank",
+      "at": [
+        26.78914,
+        86.69496
+      ]
+    },
+    {
+      "id": "n9801226633",
+      "name": "NationalMF, Deuri, Udayapur",
+      "kind": "bank",
+      "at": [
+        26.78724,
+        86.69893
+      ]
+    },
+    {
+      "id": "n9801226638",
+      "name": "SBL, Gaighat",
+      "kind": "bank",
+      "at": [
+        26.77647,
+        86.65893
+      ]
+    },
+    {
+      "id": "w367936895",
+      "name": "Agricultural Development Bank",
+      "kind": "bank",
+      "at": [
+        26.79068,
+        86.6991
+      ]
+    },
+    {
+      "id": "w367936905",
+      "name": "Kalika Department Store",
+      "kind": "supermarket",
+      "at": [
+        26.79291,
+        86.69941
+      ]
+    },
+    {
+      "id": "w367936911",
+      "name": "NIC Asia Bank",
+      "kind": "bank",
+      "at": [
+        26.79062,
+        86.6995
+      ]
+    },
+    {
+      "id": "w367936914",
+      "name": "Rastraya Banijya Bank",
+      "kind": "bank",
+      "at": [
+        26.79043,
+        86.69902
+      ]
+    },
+    {
+      "id": "w780096308",
+      "name": "Madhu Poli Clinic",
+      "kind": "pharmacy",
+      "at": [
+        26.79065,
+        86.70009
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "np/birtamod",
+  "name": "Birtamod",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "kind": "city",
+  "center": [
+    26.64304,
+    87.99186
+  ],
+  "reach": 5000,
+  "population": 116192,
+  "populationSource": "https://www.citypopulation.de/en/nepal/mun/admin/jhapa/0404__birtamod/",
+  "qualifies": "Birtamod has about 116,192 people.",
+  "osm": "relation/10418481",
+  "wikidata": "Q4916985",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 29402,
+    "drawn": 26000,
+    "recorded": 4,
+    "floors": 14,
+    "guessed": 25982,
+    "sections": 3,
+    "bridges": 20,
+    "trees": 43920,
+    "mappedTrees": 7
+  },
+  "relief": 49,
+  "built": "2026-12-30",
+  "added": "2026-12-30",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "private": [
+    "w309007575",
+    "w352231929",
+    "w813042159",
+    "w965238335",
+    "w965238336",
+    "w965238337",
+    "w965238338",
+    "w965238339",
+    "w965238340",
+    "w965238341",
+    "w965238342",
+    "w965238343",
+    "w965238344",
+    "w965238345",
+    "w965238346",
+    "w965238347",
+    "w965238348",
+    "w965238349",
+    "w965238350",
+    "w965238351",
+    "w965238352",
+    "w965238353",
+    "n4352018389"
+  ],
+  "view": {
+    "at": [
+      26.64304,
+      87.99186
+    ],
+    "facing": 0,
+    "distance": 450,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      26.64304,
+      87.99186
+    ],
+    "facing": 0
+  },
+  "landmarks": [
+    {
+      "id": "n4968269021",
+      "name": "Arjundhara Jaleshwor Dham",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.68545,
+              87.98795
+            ],
+            [
+              26.68561,
+              87.98808
+            ]
+          ],
+          "width": 20,
+          "low": 51,
+          "high": 65
+        }
+      ]
+    },
+    {
+      "id": "w856573523",
+      "name": "One Stop Mall"
+    },
+    {
+      "id": "w277988133",
+      "name": "Hanuman Central Shopping Mall"
+    },
+    {
+      "id": "w906063400",
+      "name": "Birtamod Municipal Office"
+    },
+    {
+      "id": "w264506798",
+      "name": "Mechi Eye Hospital"
+    }
+  ]
+}

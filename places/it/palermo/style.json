@@ -1,0 +1,13 @@
+{
+  "about": "Ocher and honey stone, faded yellow and pink plaster, and pale concrete apartment blocks, under old clay tiles and light roof terraces, below gray limestone mountains.",
+  "walls": ["#d8bd8b", "#cda873", "#e2d2b0", "#d3b295", "#dccdb4", "#c9bca8", "#e3d9c6"],
+  "roofs": ["#bdb1a0", "#a69d92", "#cac1b2"],
+  "ground": "#aea28c",
+  "road": "#656362",
+  "green": "#5f7743",
+  "tiles": ["#b07c5b", "#a16a4d", "#bb8c6a", "#94644c"],
+  "wild": "#747a50",
+  "rock": "#a8a194",
+  "clear": 30000,
+  "glass": 0.18
+}

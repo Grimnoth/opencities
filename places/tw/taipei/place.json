@@ -1,0 +1,262 @@
+{
+  "id": "tw/taipei",
+  "name": "Taipei",
+  "region": null,
+  "country": "Taiwan",
+  "names": {
+    "zh": {
+      "name": "台北市",
+      "region": null
+    },
+    "es": {
+      "name": "Taipéi",
+      "region": null
+    },
+    "fr": {
+      "name": "Taipei",
+      "region": null
+    },
+    "ja": {
+      "name": "台北市",
+      "region": null
+    },
+    "de": {
+      "name": "Taipeh",
+      "region": null
+    },
+    "pt": {
+      "name": "Taipé",
+      "region": null
+    },
+    "it": {
+      "name": "Taipei",
+      "region": null
+    },
+    "ko": {
+      "name": "타이베이시",
+      "region": null
+    },
+    "hi": {
+      "name": "ताइपे",
+      "region": null
+    },
+    "pl": {
+      "name": "Tajpej",
+      "region": null
+    },
+    "ru": {
+      "name": "Тайбэй",
+      "region": null
+    },
+    "he": {
+      "name": "טאיפיי",
+      "region": null
+    },
+    "fi": {
+      "name": "Taipei",
+      "region": null
+    },
+    "ar": {
+      "name": "تايبيه",
+      "region": null
+    },
+    "id": {
+      "name": "Taipei",
+      "region": null
+    },
+    "tr": {
+      "name": "Taipei",
+      "region": null
+    },
+    "vi": {
+      "name": "Đài Bắc",
+      "region": null
+    },
+    "ne": {
+      "name": "ताइपेइ",
+      "region": null
+    },
+    "th": {
+      "name": "ไทเป",
+      "region": null
+    }
+  },
+  "kind": "city",
+  "center": [
+    25.04,
+    121.538
+  ],
+  "reach": 5000,
+  "population": 2635286,
+  "populationSource": "https://www.openstreetmap.org/relation/1293250",
+  "qualifies": "Taipei has about 2,635,286 people.",
+  "osm": "relation/1293250",
+  "wikidata": "Q1867",
+  "style": "taipei",
+  "maintainers": [
+    "rajivjc"
+  ],
+  "photos": null,
+  "most": 44200,
+  "counts": {
+    "mapped": 53348,
+    "drawn": 44200,
+    "recorded": 3524,
+    "floors": 18085,
+    "guessed": 22591,
+    "sections": 15730,
+    "bridges": 2215,
+    "trees": 63419,
+    "mappedTrees": 3419,
+    "joined": 9148,
+    "blocks": 7114,
+    "canopy": 358297
+  },
+  "relief": 142,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      25.0355,
+      121.5615
+    ],
+    "facing": 118,
+    "distance": 1500,
+    "rise": 0.28
+  },
+  "walk": {
+    "at": [
+      25.0386,
+      121.5602
+    ],
+    "facing": 139,
+    "rise": -0.2
+  },
+  "landmarks": [
+    {
+      "id": "w1159328965",
+      "name": "Taipei 101",
+      "wikidata": "Q83101",
+      "names": {
+        "zh": "台北101",
+        "ja": "台北101",
+        "ko": "타이베이 101",
+        "hi": "ताइपे १०१",
+        "ru": "Тайбэй 101",
+        "ar": "تايبيه 101",
+        "vi": "Đài Bắc 101",
+        "th": "ไทเป 101"
+      }
+    },
+    {
+      "id": "w1052759757",
+      "name": "Chiang Kai-shek Memorial Hall",
+      "wikidata": "Q540794",
+      "names": {
+        "zh": "中正紀念堂",
+        "ja": "中正紀念堂",
+        "de": "Chiang-Kai-shek-Gedächtnishalle",
+        "ko": "중정기념당"
+      }
+    },
+    {
+      "id": "w198401479",
+      "name": "Longshan Temple",
+      "wikidata": "Q706761",
+      "names": {
+        "zh": "龍山寺",
+        "es": "Templo Longshan",
+        "fr": "Temple Longshan",
+        "ja": "龍山寺",
+        "de": "Longshan-Tempel",
+        "ko": "용산사",
+        "vi": "Chùa Long Sơn"
+      }
+    },
+    {
+      "id": "r206817",
+      "name": "Presidential Office Building",
+      "wikidata": "Q55601",
+      "names": {
+        "zh": "總統府",
+        "es": "Palacio Presidencial",
+        "fr": "Palais présidentiel",
+        "ja": "総統府",
+        "ko": "총통부"
+      }
+    },
+    {
+      "id": "w1463082589",
+      "name": "Bao'an Temple",
+      "wikidata": "Q699348",
+      "names": {
+        "zh": "大龍峒保安宮",
+        "ja": "大龍峒保安宮",
+        "de": "Baoan-Tempel",
+        "pl": "Świątynia Bao’an"
+      }
+    }
+  ],
+  "private": [
+    "w541806632",
+    "w1307065847",
+    "w222255251",
+    "w420861790",
+    "w1558554365",
+    "w1387417865",
+    "w1168184943",
+    "w406441802",
+    "n14344609401",
+    "n7731649074"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "內政部地政司 (Department of Land Administration, Ministry of the Interior), 2024 20 m digital terrain model, through Mapterhorn, edited by OpenCities",
+      "license": "Open Government Data License, version 1.0 (Taiwan)",
+      "url": "https://data.gov.tw/en/datasets/169807",
+      "used": "Ground heights"
+    },
+    {
+      "name": "臺北市建築管理工程處 (Taipei City Construction Management Office), 臺北市建築執照套繪圖 2026, edited by OpenCities",
+      "license": "Open Government Data License, version 1.0 (Taiwan)",
+      "url": "https://data.taipei/dataset/detail?id=af067fb6-9e47-4f4c-a484-e72eba161319",
+      "used": "Buildings that OpenStreetMap doesn't have, and numbers of floors"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2025; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green and trees stand, and where there is farmland"
+    },
+    {
+      "name": "臺北市政府民政局 (Taipei City Department of Civil Affairs)",
+      "license": "Open Government Data License, version 1.0 (Taiwan)",
+      "url": "https://data.taipei/dataset/detail?id=d8718826-54cf-4cba-ba92-088b1658c7c6",
+      "used": "Shapes of Longshan Temple and Bao'an Temple"
+    },
+    {
+      "name": "rajivjc",
+      "license": "ODbL-1.0",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/site/scripts/art/taipei.mjs",
+      "used": "Shapes of Taipei 101, Chiang Kai-shek Memorial Hall, the Presidential Office Building, the North Gate and the gates of Liberty Square"
+    },
+    {
+      "name": "Photographers on Wikimedia Commons",
+      "license": "CC BY, CC BY-SA and others, listed for each photo",
+      "url": "https://github.com/william-wei-zhu/opencities/blob/main/places/tw/taipei/SOURCES.md",
+      "used": "Photos that the landmarks are drawn after"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "about": "Pale limestone and white plaster around the inner harbour, with ochre, cream and muted pink apartment blocks, light roof terraces and weathered tile.",
+  "front": { "bay": 3.3, "inset": 0.26, "sill": 0.18, "frame": 0.16, "brick": 1.9, "balconies": true },
+  "walls": ["#e6decb", "#d9c7aa", "#d6c6b6", "#e7dfd2", "#dbbda7", "#d0b88e", "#d0cfc6"],
+  "roofs": ["#c2bbac", "#cfc8ba", "#b2aba2"],
+  "ground": "#b9ad96",
+  "road": "#696868",
+  "green": "#70834e",
+  "tiles": ["#bc9276", "#b38165", "#c6a683", "#b5a28a"],
+  "wild": "#888655",
+  "rock": "#cbbb99",
+  "clear": 30000,
+  "glass": 0.14
+}

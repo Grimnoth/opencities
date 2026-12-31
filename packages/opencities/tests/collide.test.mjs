@@ -172,13 +172,24 @@ test("inside the outline of a palace with a courtyard, a wall stops people inste
   assert.ok(p.x > 28 && p.x < 30.5, `stopped at ${p.x}`);
 });
 
-test("the outline of a model that covers a lawn is no wall for the camera, but a wall that stands on it is", () => {
-  // The outline is 100 m wide, with a slope of 1 m, and a wall of 12 m along its western edge.
-  const lawn = { ...box(0, 12, 50), rough: true }, world = worldOf([lawn], () => 0, [], (_, x) => (x < -48 ? 12 : 1)), at = (x) => ({ x, y: 2.5, z: 0 }), east = { x: 1, y: 0.1, z: 0 }, west = { x: -1, y: 0.1, z: 0 };
-  assert.ok(world.open(lawn, at(49), east, 5), "over the edge of the lawn");
-  assert.ok(!world.open(lawn, at(-46), west, 4), "through the wall");
-  assert.ok(world.open(lawn, at(51), west, 4), "back over the lawn, from outside");
-  assert.ok(!world.open({ ...lawn, rough: undefined }, at(49), east, 5), "in an ordinary building");
+test("a model stops the camera where it draws a wall or a ceiling, and not at its outline over a lawn or under an arch", () => {
+  const quad = (a, b, c, d) => [...a, ...b, ...c, ...a, ...c, ...d], level = (x0, x1, y) => quad([x0, y, -9], [x1, y, -9], [x1, y, 9], [x0, y, 9]), upright = (x, high) => quad([x, 0, -9], [x, high, -9], [x, high, 9], [x, 0, 9]);
+  // From the west: a wall 12 m high at -48 m, a lawn 1 m high, a vault 9 m high from 10 to 30 m with a roof at 12 m, and a porch 3 m high from 35 m.
+  const drawn = [...upright(-48, 12), ...level(-48, 50, 1), ...level(10, 30, 9), ...level(10, 30, 12), ...level(35, 50, 3)];
+  const world = worldOf([{ ...box(0, 12, 50), rough: true }], () => 0, [], roofsOf([drawn])), way = (x, y) => { const l = Math.hypot(x, y); return { x: x / l, y: y / l, z: 0 }; };
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-6, `${a} instead of ${b}`), at = (x) => ({ x, y: 2.5, z: 0.3 });
+  assert.equal(world.reach(at(0), way(1, 0.1), 5), Infinity, "over the lawn");
+  assert.equal(world.reach(at(0), way(1, -0.5), 5), Infinity, "down to the lawn, which the ground's own check handles");
+  assert.equal(world.reach(at(20), way(-1, 0.1), 5), Infinity, "under the arch");
+  near(world.reach(at(-46), way(-1, 0), 5), 2);
+  near(world.reach(at(-46), way(-1, -0.2), 5), 2 * Math.hypot(1, 0.2));
+  near(world.reach(at(40), way(1, 1), 5), 0.5 * Math.SQRT2);
+  assert.equal(world.reach(at(-42), way(-1, 0), 5), Infinity, "too far from the wall");
+  // Only the pieces around the camera are made, and the answer is the same.
+  let made = 0;
+  const pieces = [0, 200].map((x) => ({ x0: x - 50, z0: -9, x1: x + 50, z1: 9, corners: () => { made++; return drawn; } }));
+  near(roofsNear(pieces).reach(at(-46), way(-1, 0), 5), 2);
+  assert.equal(made, 1);
 });
 
 test("someone walks on the paving that a landmark's model draws over the ground", () => {

@@ -1,0 +1,16 @@
+{
+  "source": "OpenStreetMap contributors and Wikidata",
+  "license": "ODbL",
+  "read": "2026-12-31",
+  "buildings": {
+    "w845015728": {
+      "hours": "Mo-Fr 09:00-18:00"
+    },
+    "w846001520": {
+      "address": "Behind Ganesh Pushtak Way to Red Cross Building and CDO Office"
+    },
+    "w848421502": {
+      "address": "Rungta mall , 3rd floor Adarshnagar Marg"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "id": "np/mechinagar",
+  "name": "Mechinagar",
+  "region": "Koshi Province",
+  "country": "Nepal",
+  "names": {
+    "hi": {
+      "name": "मेचीनगर",
+      "region": "कोशी प्रदेश"
+    },
+    "ne": {
+      "name": "मेचीनगर",
+      "region": "कोशी प्रदेश"
+    }
+  },
+  "kind": "city",
+  "center": [
+    26.6537,
+    88.12741
+  ],
+  "reach": 4400,
+  "population": 57545,
+  "populationSource": "https://www.wikidata.org/wiki/Q1520560",
+  "qualifies": "Mechinagar has about 57,545 people.",
+  "osm": "node/1596350797",
+  "wikidata": "Q1520560",
+  "style": "city",
+  "maintainers": [
+    "meravi"
+  ],
+  "photos": null,
+  "counts": {
+    "mapped": 21338,
+    "drawn": 21338,
+    "recorded": 0,
+    "floors": 4,
+    "guessed": 21334,
+    "sections": 0,
+    "bridges": 9,
+    "trees": 18860,
+    "mappedTrees": 0
+  },
+  "relief": 54,
+  "built": "2026-12-31",
+  "added": "2026-12-31",
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights"
+    }
+  ],
+  "view": {
+    "at": [
+      26.6537,
+      88.12741
+    ],
+    "facing": 35,
+    "distance": 600,
+    "rise": 0.35
+  },
+  "landmarks": [
+    {
+      "id": "w236963297",
+      "name": "Mechi immigration office"
+    },
+    {
+      "id": "w906079337",
+      "name": "Mechinagar Municipal Office"
+    },
+    {
+      "id": "w263397366",
+      "name": "NMC Coop"
+    },
+    {
+      "id": "n9800889852",
+      "name": "Nepal Bank Ltd, Dhulabari",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66749,
+              88.09949
+            ],
+            [
+              26.66763,
+              88.09949
+            ]
+          ],
+          "width": 16,
+          "low": 37,
+          "high": 57
+        }
+      ]
+    },
+    {
+      "id": "n9800889856",
+      "name": "Global IME Bank, Dhulabari Branch",
+      "shape": [
+        {
+          "ends": [
+            [
+              26.66231,
+              88.10035
+            ],
+            [
+              26.66245,
+              88.10035
+            ]
+          ],
+          "width": 16,
+          "low": 33,
+          "high": 53
+        }
+      ]
+    }
+  ],
+  "private": [
+    "w235809332",
+    "w1067777589"
+  ]
+}

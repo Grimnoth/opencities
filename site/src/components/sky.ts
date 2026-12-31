@@ -2,9 +2,9 @@
 import type { CityView, Time } from "opencities/engine";
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import type { Report } from "@/lib/weather";
-import type { Hour, Sky } from "./weather";
+import type { Hour, Sky } from "./scene";
 
-/** The weather and time of day, which stay the same from one city to the next. "live" follows the real sun and weather of the place on the screen. */
+/** The weather and time of day, which stay the same from one city to the next. Both are live, or neither is. "live" follows the real sun and weather of the place on the screen. */
 export function useSky(city: RefObject<CityView | null>, place: string, /** The real weather can't be had. */ onDull: () => void) {
   const [sky, setSky] = useState<Sky>(null), [time, setTime] = useState<Hour>("afternoon"), [real, setReal] = useState<Report | null>(null), [hour, setHour] = useState<Time>("afternoon");
   const now = useRef({ sky, time, report: null as (Report & { place: string }) | null }), at = useRef(place), dull = useRef(onDull);
@@ -19,6 +19,13 @@ export function useSky(city: RefObject<CityView | null>, place: string, /** The 
   const dress = useCallback((c: CityView) => { rain(c); shine(c); }, [rain, shine]);
   const change = (to: Sky) => { now.current.sky = to; setSky(to); rain(city.current); };
   const pass = (to: Hour) => { now.current.time = to; setTime(to); shine(city.current); };
+
+  /** What falls from the sky on the map. */
+  const falls = sky === "live" ? real?.sky ?? null : sky;
+  /** Follows the real sun and weather. */
+  const follow = () => { change("live"); pass("live"); };
+  /** Stops following them, and keeps what they were just now. It says what that is. */
+  const hold = () => { if (now.current.sky === "live") change(falls); if (now.current.time === "live") pass(hour); return { sky: falls, time: hour }; };
 
   useEffect(() => {
     if (time !== "live") return;
@@ -49,5 +56,5 @@ export function useSky(city: RefObject<CityView | null>, place: string, /** The 
     document.addEventListener("visibilitychange", ask);
     return () => { end.abort(); clearInterval(timer); document.removeEventListener("visibilitychange", ask); };
   }, [sky, place, rain, city]);
-  return { sky, time, /** The real weather, once it is known. */ real, /** The time of day on the map, also while it follows the sun. */ hour, snowy: (sky === "live" ? real?.sky : sky) === "snow", dress, change, pass };
+  return { sky, time, /** The real weather, once it is known. */ real, /** The time of day on the map, also while it follows the sun. */ hour, live: sky === "live", falls, dress, change, pass, follow, hold };
 }

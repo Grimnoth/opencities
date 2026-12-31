@@ -200,7 +200,9 @@
       "license": "MIT",
       "url": "https://github.com/andyszy/treemaker",
       "used": "Shape of Tradewinds School's banyan"
-    }
+    },
+    {"name":"ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium, edited by OpenCities","license":"CC BY 4.0","url":"https://esa-worldcover.org/en/data-access","used":"Where wild grass grows on the hills"},
+    {"name":"World Bank Climate Change Knowledge Portal, ERA5 0.25 degree (contains modified Copernicus Climate Change Service information)","license":"CC BY 4.0","url":"https://datacatalog.worldbank.org/search/dataset/0065626/climate-change-knowledge-portal-observed-climate-data-era5-0-25-degree","used":"Average rain and warmth, for how wild grass looks"}
   ],
   "measured": "2026-12-25",
   "heights": "Measured by the 2020 laser scan where possible, otherwise from OpenStreetMap or estimated"

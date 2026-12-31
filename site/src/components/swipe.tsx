@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { MAIN, SECOND } from "@/components/submit";
+import { Ids, MAIN, SECOND } from "@/components/submit";
 import { T, useText } from "@/components/text";
 import { doesOf, goOf } from "@/lib/decide";
 import { answers, cardKeyOf, optionsOf, type Choice, type Item } from "@/lib/decisions";
@@ -45,7 +45,7 @@ function Face({ i, back, asks, line, word, mark, moved }: Shows) {
   const { t } = useText(), picture = i.pictures[0], [broken, setBroken] = useState(false);
   return (
     <>
-      {picture && !broken ? <div className="relative min-h-0 overflow-hidden"><img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none absolute inset-0 size-full object-cover" /></div> : asks && i.card ? <div className="grid min-h-0 content-center overflow-hidden bg-line/25 px-5 py-3"><p className="line-clamp-6 text-base text-muted" dir="auto">{i.card.summary}</p></div> : <span aria-hidden="true" className="grid place-items-center bg-line/40 text-2xl text-muted">{t(`dev.kind.${i.kind}`)}</span>}
+      {picture && !broken ? <div className="relative min-h-0 overflow-hidden"><img src={picture.url} alt="" draggable={false} referrerPolicy="no-referrer" onError={() => setBroken(true)} className="pointer-events-none absolute inset-0 size-full object-cover" /></div> : asks && i.card ? <div className="grid min-h-0 content-center overflow-hidden bg-line/25 px-5 py-3"><p className="line-clamp-6 text-base text-muted" dir="auto"><Ids says={i.card.summary} /></p></div> : <span aria-hidden="true" className="grid place-items-center bg-line/40 text-2xl text-muted">{t(`dev.kind.${i.kind}`)}</span>}
       {/* The picture fills a box of its own, and the words have their own background: Safari made a picture with a height of 100% as tall as the whole card, under the words. */}
       {/* Without a picture, what it changes takes that place when there is a question below. */}
       {/* It can scroll, so it needs the touch rule of its card too, or a swipe that starts on the words does nothing. */}
@@ -93,7 +93,7 @@ function Wide({ i, back, asks, line, word, mark, moved, about, says, top, acts }
 }
 
 export function Swipe({ order, find, choices, can, asks, tells, line, word, mark, set, back, sheet, send, close, wide }: {
-  /** What is there to go through, the easy ones first. */ order: Item[]; /** One that is open, wherever it is in the list by now. */ find: (n: number) => Item | undefined; choices: Record<number, Choice>;
+  /** What is there to go through. */ order: Item[]; /** One that is open, wherever it is in the list by now. */ find: (n: number) => Item | undefined; choices: Record<number, Choice>;
   /** Whether a Go can be marked, or its card has more than one, so somebody has to read which. */ can: (i: Item) => "yes" | "which" | "no";
   /** The note to the author when the card suggests sending it back, or null. */ tells: (i: Item) => { note: string; short: string } | null; /** What somebody has to answer first, or null. */ asks: (i: Item) => ReactNode; /** The line under the title, or null where the question says enough. */ line: (i: Item) => ReactNode; word: (i: Item) => ReactNode; mark: (i: Item) => ReactNode;
   set: (i: Item, choice: string) => void; /** Puts back what was chosen before. */ back: (n: number, before: Choice | undefined) => void;
@@ -104,8 +104,8 @@ export function Swipe({ order, find, choices, can, asks, tells, line, word, mark
   const { t } = useText(), box = useRef<HTMLElement>(null), dialog = () => box.current as HTMLDialogElement | null, inner = useRef<HTMLDialogElement>(null), top = useRef<HTMLElement>(null), drag = useRef<{ id: number; x: number; y: number; at: number; dx: number; moved: boolean } | null>(null), pad = useRef({ dx: 0, over: false, least: Infinity, timer: 0 });
   const [past, setPast] = useState<{ n: number; before: Choice | undefined }[]>([]), [on, setOn] = useState<{ n: number; sha: string; card: string; before: Choice | undefined } | null>(null), [busy, setBusy] = useState(false), [more, setMore] = useState<"" | "answer" | "all">("");
   const seen = new Set(past.map((p) => p.n)), chosen = (i: Item) => answers(choices[i.number], i) && !!choices[i.number].choice;
-  // The one on the screen stays there while the list behind it changes, until somebody goes on or it has landed.
-  const held = on && find(on.n), rest = order.filter((i) => i !== held && !seen.has(i.number) && !chosen(i)), i = held ?? rest[0], [under, third] = held ? rest : rest.slice(1);
+  // The one on the screen stays there while the list behind it changes, until somebody goes on, it has landed, or it can't be approved anymore. One that somebody reads or answers in full stays even then.
+  const now = on && find(on.n), held = now && (more || chosen(now) || can(now) !== "no") ? now : undefined, rest = order.filter((i) => i !== held && !seen.has(i.number) && !chosen(i)), i = held ?? rest[0], [under, third] = held ? rest : rest.slice(1);
   /** What was chosen before "Not yet" or "No" on the card, until its note is done. */
   const sending = useRef<{ before: Choice | undefined; note: string } | null>(null), [flies, rests] = wide ? [FLIES_WIDE, REST_WIDE] : [FLIES, REST];
   const moved = !!i && on?.n === i.number && (on.sha !== i.head || on.card !== cardKeyOf(i)), may = i && !moved ? can(i) : "no";
@@ -181,7 +181,7 @@ export function Swipe({ order, find, choices, can, asks, tells, line, word, mark
     if (d.moved && much) return fly(d.dx > 0);
     settle();
     // A tap on its button is for the button.
-    if (!d.moved && !(e.target as Element).closest("button")) setMore("all");
+    if (!d.moved && !(e.target as Element).closest("a, button")) setMore("all");
   };
   useEffect(() => {
     const keys = (e: KeyboardEvent) => {

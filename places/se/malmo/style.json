@@ -1,0 +1,11 @@
+{
+  "about": "Red and yellow brick, and plaster in cream, ochre and pale gray, with white and glass buildings at the Western Harbour, under red clay tiles and gray flat roofs.",
+  "walls": ["#a5614a", "#c9ab78", "#e2d8c4", "#b5745a", "#d8c094", "#cfcac0", "#8f5443", "#e8e4da"],
+  "roofs": ["#7d7c79", "#94928d", "#6a6b6c", "#a9a69f"],
+  "ground": "#a19d94",
+  "road": "#636467",
+  "green": "#5f7f45",
+  "tiles": ["#a85841", "#9a4f3b", "#b4654b", "#8b4a39", "#5b5c5f"],
+  "wild": "#657a4c",
+  "glass": 0.4
+}
