@@ -1,0 +1,191 @@
+{
+  "id": "ar/la-plata",
+  "name": "La Plata",
+  "region": "Buenos Aires",
+  "country": "Argentina",
+  "names": {
+    "zh": {
+      "name": "La Plata",
+      "region": "布宜诺斯艾利斯省"
+    },
+    "es": {
+      "name": "La Plata",
+      "region": "Buenos Aires"
+    },
+    "fr": {
+      "name": "La Plata",
+      "region": "Province de Buenos Aires"
+    },
+    "ja": {
+      "name": "La Plata",
+      "region": "ブエノスアイレス州"
+    },
+    "de": {
+      "name": "La Plata",
+      "region": "Provinz Buenos Aires"
+    },
+    "pt": {
+      "name": "La Plata",
+      "region": "Buenos Aires"
+    },
+    "it": {
+      "name": "La Plata",
+      "region": "Provincia di Buenos Aires"
+    },
+    "ko": {
+      "name": "La Plata",
+      "region": "부에노스아이레스주"
+    },
+    "hi": {
+      "name": "La Plata",
+      "region": "ब्यूनर्स आयर्स"
+    },
+    "pl": {
+      "name": "La Plata",
+      "region": "Buenos Aires"
+    },
+    "ru": {
+      "name": "La Plata",
+      "region": "Буэнос-Айрес"
+    },
+    "he": {
+      "name": "La Plata",
+      "region": "בואנוס איירס"
+    },
+    "fi": {
+      "name": "La Plata",
+      "region": "Buenos Airesin maakunta"
+    },
+    "ar": {
+      "name": "لابلاتا",
+      "region": "بوينس آيرس"
+    },
+    "id": {
+      "name": "La Plata",
+      "region": "Provinsi Buenos Aires"
+    },
+    "tr": {
+      "name": "La Plata",
+      "region": "Buenos Aires"
+    },
+    "vi": {
+      "name": "La Plata",
+      "region": "Buenos Aires"
+    },
+    "ne": {
+      "name": "La Plata",
+      "region": "Buenos Aires"
+    },
+    "th": {
+      "name": "La Plata",
+      "region": "รัฐบัวโนสไอเรส"
+    }
+  },
+  "kind": "city",
+  "center": [
+    -34.9214,
+    -57.9545
+  ],
+  "reach": 12000,
+  "population": 768470,
+  "populationSource": "https://www.argentina.gob.ar/pais/poblacion/centros",
+  "qualifies": "La Plata has about 768,470 people.",
+  "osm": "relation/3266014",
+  "wikidata": "Q44059",
+  "style": "la-plata",
+  "maintainers": [
+    "gonzalolebron"
+  ],
+  "photos": null,
+  "most": 34000,
+  "counts": {
+    "mapped": 15227,
+    "drawn": 15227,
+    "recorded": 9583,
+    "floors": 5107,
+    "guessed": 537,
+    "sections": 119,
+    "bridges": 110,
+    "trees": 60907,
+    "mappedTrees": 907,
+    "joined": 413260,
+    "blocks": 128953,
+    "canopy": 2232000
+  },
+  "relief": 28,
+  "built": "2026-12-29",
+  "added": "2026-12-29",
+  "view": {
+    "at": [
+      -34.9217,
+      -57.9548
+    ],
+    "facing": 222,
+    "distance": 1050,
+    "rise": 0.3
+  },
+  "walk": {
+    "at": [
+      -34.92165,
+      -57.95475
+    ],
+    "facing": 228
+  },
+  "landmarks": [
+    {"id":"w119950663","name":"Cathedral of La Plata","wikidata":"Q1050663","names":{"zh":"拉普拉塔主教座堂","es":"Catedral de La Plata","fr":"Cathédrale de l'Immaculée-Conception de La Plata","ja":"ラプラタ大聖堂","de":"Catedral de La Plata","pt":"Catedral de La Plata","it":"Cattedrale dell'Immacolata Concezione","ru":"Собор Ла-Платы","he":"קתדרלת לה פלאטה","ar":"كاتدرائية لابلاتا","id":"Katedral La Plata"}},
+    {"id":"r11309986","name":"La Plata City Hall","wikidata":"Q6464475","names":{"zh":"拉普拉塔市政厅","es":"Palacio Municipal de La Plata","ja":"ラプラタ市庁舎","ru":"Дворец муниципалитета"}},
+    {"id":"w23592480","name":"La Plata Museum","wikidata":"Q1798541","names":{"zh":"拉普拉塔博物館","es":"Museo de La Plata","fr":"Musée de La Plata","ja":"ラプラタ博物館","de":"La-Plata-Museum","pt":"Museu de La Plata","it":"Museo de La Plata","ru":"Музей Ла-Платы","he":"מוזיאון לה פלטה"}},
+    {"id":"w23102951","name":"Pasaje Dardo Rocha","wikidata":"Q5761167","names":{"es":"Centro Cultural Pasaje Dardo Rocha","fr":"Pasaje Dardo Rocha"}},
+    {"id":"r19835072","name":"Government House of Buenos Aires Province","wikidata":"Q5754862","names":{"es":"Casa de Gobierno de la provincia de Buenos Aires"}}
+  ],
+  "private": [
+    "r18869330",
+    "w1369729461",
+    "w1369731263",
+    "w1369731264",
+    "w1369731265",
+    "w1369731266",
+    "w1369731267",
+    "w1369731268",
+    "w1369731269",
+    "w1369731270",
+    "w1369736501",
+    "w1369736502",
+    "w1379211691",
+    "w460636755",
+    "w460979222",
+    "w595239078"
+  ],
+  "sources": [
+    {
+      "name": "OpenStreetMap contributors",
+      "license": "ODbL-1.0",
+      "url": "https://www.openstreetmap.org/copyright",
+      "used": "Buildings, streets, water, parks"
+    },
+    {
+      "name": "Terrain Tiles (Mapzen, hosted by AWS)",
+      "license": "Various open licenses",
+      "url": "https://github.com/tilezen/joerd/blob/master/docs/attribution.md",
+      "used": "Ground heights along the water"
+    },
+    {
+      "name": "OpenGeoHub, GEDTM30 v1.2, edited by OpenCities",
+      "license": "CC BY 4.0",
+      "url": "https://zenodo.org/records/18887460",
+      "used": "Ground heights, with the football stadium and four big halls laid level with the land around it"
+    },
+    {
+      "name": "Overture Maps Foundation, from Microsoft Global ML Building Footprints and Google Open Buildings, with heights from Google Open Buildings 2.5D Temporal (2023)",
+      "license": "ODbL-1.0 (Microsoft); CC BY 4.0, also offered under ODbL-1.0 (Google)",
+      "url": "https://docs.overturemaps.org/attribution/",
+      "used": "Houses that OpenStreetMap doesn't have, and heights that nobody recorded"
+    },
+    {
+      "name": "Contains modified Copernicus Sentinel data 2026; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "license": "CC BY 4.0",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "used": "Where the ground is green, how close trees stand, and where there is farmland"
+    }
+  ]
+}

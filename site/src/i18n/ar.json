@@ -857,6 +857,7 @@
   "dev.decisions.why.unsure": "تركته المراجعة التلقائية لشخص",
   "dev.decisions.stale": "تصف هذه البطاقة الإيداع {card}، وطلب السحب الآن عند {head}. اطّلع على الإيداعات الجديدة قبل أن تقرر.",
   "dev.decisions.moved": "تغيّر منذ أن اطّلعت عليه. اطّلع عليه مجددًا ثم اختر.",
+  "dev.decisions.before": "لقد وافقت على نسخة سابقة. <a>اطّلع على ما تغيّر منذ ذلك الحين</a>",
   "dev.decisions.nocard": "لا توجد بطاقة بعد، لذا يظهر فقط ما يعرضه GitHub. يمكن لوكيل أن يكتب واحدة باستخدام site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "لا توجد صورة.",
   "dev.decisions.risk": "المخاطرة:",

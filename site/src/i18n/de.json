@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "Die automatische Durchsicht hat es einem Menschen überlassen",
   "dev.decisions.stale": "Diese Karte beschreibt Commit {card}, und der Pull Request ist jetzt bei {head}. Sieh dir die neuen Commits an, bevor du entscheidest.",
   "dev.decisions.moved": "Es hat sich geändert, seit du es angesehen hast. Sieh es dir noch einmal an und wähle dann.",
+  "dev.decisions.before": "Du hast eine frühere Version freigegeben. <a>Was sich seitdem geändert hat</a>",
   "dev.decisions.nocard": "Noch keine Karte, deshalb nur, was GitHub zeigt. Ein Agent kann mit site/scripts/decision-card.mjs eine schreiben.",
   "dev.decisions.nopicture": "Kein Bild.",
   "dev.decisions.risk": "Risiko:",

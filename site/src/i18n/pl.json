@@ -833,6 +833,7 @@
   "dev.decisions.why.unsure": "Automatyczny przegląd zostawił to człowiekowi",
   "dev.decisions.stale": "Ta karta opisuje commit {card}, a pull request jest teraz na {head}. Zanim zdecydujesz, obejrzyj nowe commity.",
   "dev.decisions.moved": "Zmieniło się, odkąd to oglądasz. Obejrzyj jeszcze raz i wybierz.",
+  "dev.decisions.before": "Zatwierdzono tu wcześniejszą wersję. <a>Zobacz, co się od tego czasu zmieniło</a>",
   "dev.decisions.nocard": "Nie ma jeszcze karty, więc widać tylko to, co pokazuje GitHub. Agent może ją napisać za pomocą site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Brak obrazka.",
   "dev.decisions.risk": "Ryzyko:",

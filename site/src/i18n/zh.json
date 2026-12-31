@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "自动审核留给人来决定",
   "dev.decisions.stale": "这张卡片描述的是提交 {card}，而 pull request 现在位于 {head}。决定之前请先查看新的提交。",
   "dev.decisions.moved": "你看过之后它又改动了。请再看一遍，然后选择。",
+  "dev.decisions.before": "你批准过较早的版本。<a>看看之后改了什么</a>",
   "dev.decisions.nocard": "还没有卡片，所以只显示 GitHub 上的内容。智能体可以用 site/scripts/decision-card.mjs 写一张。",
   "dev.decisions.nopicture": "没有图片。",
   "dev.decisions.risk": "风险：",

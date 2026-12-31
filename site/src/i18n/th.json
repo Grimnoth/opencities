@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "การตรวจทานอัตโนมัติปล่อยให้คนตัดสิน",
   "dev.decisions.stale": "การ์ดนี้อธิบายคอมมิต {card} แต่ตอนนี้ pull request อยู่ที่ {head} แล้ว ดูคอมมิตใหม่ก่อนตัดสินใจ",
   "dev.decisions.moved": "มีการเปลี่ยนแปลงหลังจากที่คุณดู ดูอีกครั้งแล้วค่อยเลือก",
+  "dev.decisions.before": "คุณอนุมัติเวอร์ชันก่อนหน้านี้แล้ว <a>ดูว่ามีอะไรเปลี่ยนไปตั้งแต่นั้น</a>",
   "dev.decisions.nocard": "ยังไม่มีการ์ด จึงมีเฉพาะสิ่งที่ GitHub แสดง เอเจนต์เขียนการ์ดได้ด้วย site/scripts/decision-card.mjs",
   "dev.decisions.nopicture": "ไม่มีรูปภาพ",
   "dev.decisions.risk": "ความเสี่ยง:",

@@ -520,7 +520,9 @@ An inside is reviewed like the outside, under the [six principles](#our-six-prin
 
 A place stays claimed while its pull request is open, so one that stands still keeps everyone else from it.
 
-- **When the next step is the contributor's,** add the label `waiting-on-contributor`, and say in a comment what you need. Don't add it while the next step is yours, such as a speed test or a look at the map.
+- **When the next step is the contributor's,** write what you need in a file outside the project and run `npm run back -- 31 note.md`. It works from the cloud too. It writes a review that asks for changes and adds the label `waiting-on-contributor`, which starts the week. "Send back to author" on `/dev/approvals-queue` asks for changes too, without the label.
+- **Never only write a comment.** To the queue it is only an answer, so the pull request stays under "Needs a person".
+- **Don't send it back while the next step is yours,** such as a speed test or a look at the map.
 - **Any answer takes the label off:** a comment, a review reply, a push, an edit of what they wrote before, or opening the pull request again. Once it is your turn to wait again, add it again, and the week starts over.
 - **A push by somebody else counts too,** so add the label again after you push to their branch.
 - **After 5 days** without an answer, a comment reminds them. **After 7 days,** and never less than 2 days after the reminder, the pull request is closed with a comment, and the place is free. Nothing is deleted, and they can reopen it if nobody else has started.

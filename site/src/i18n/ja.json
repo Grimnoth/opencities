@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "自動レビューが人に任せました",
   "dev.decisions.stale": "このカードはコミット {card} についての説明ですが、pull request は現在 {head} です。判断する前に新しいコミットを確認してください。",
   "dev.decisions.moved": "前に見たときから変更がありました。もう一度確認してから選んでください。",
+  "dev.decisions.before": "以前のバージョンを承認しています。<a>その後の変更を見る</a>",
   "dev.decisions.nocard": "カードはまだないため、GitHub に表示される内容だけです。エージェントは site/scripts/decision-card.mjs でカードを書けます。",
   "dev.decisions.nopicture": "画像はありません。",
   "dev.decisions.risk": "リスク：",

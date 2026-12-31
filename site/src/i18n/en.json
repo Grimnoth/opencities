@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "The automatic review left it to a person",
   "dev.decisions.stale": "This card describes commit {card}, and the pull request is now at {head}. Look at the new commits before you decide.",
   "dev.decisions.moved": "It has changed since you looked. Look again, then choose.",
+  "dev.decisions.before": "You approved an earlier version. <a>See what changed since</a>",
   "dev.decisions.nocard": "No card yet, so only what GitHub shows. An agent can write one with site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "No picture.",
   "dev.decisions.risk": "Risk:",

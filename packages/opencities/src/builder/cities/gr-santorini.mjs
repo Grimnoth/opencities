@@ -1,3 +1,4 @@
+import { inside } from "../geo.mjs";
 import { GLO30, glo30 } from "../glo30.mjs";
 import { overturePieces } from "../overture.mjs";
 import { unmapped } from "../rio.mjs";
@@ -79,7 +80,9 @@ async function roofs(buildings, box, { ground, say }) {
   const [lat, lon, half] = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2, ((box[2] - box[0]) / 2) * KY], size = Math.round(half / 5), photo = await (await sentinelPhoto(DAY, [lat, lon], half, size)).raw().toBuffer();
   const whiteAt = (a, o) => { const x = Math.round(((o - lon) * KX + half) / 10), y = Math.round((half - (a - lat) * KY) / 10), at = (Math.min(size - 1, Math.max(0, y)) * size + Math.min(size - 1, Math.max(0, x))) * 3; return Math.min(photo[at], photo[at + 1], photo[at + 2]); };
   const taken = [...buildings.map(lineOf).filter((l) => l.length > 3), ...found.map((q) => q.ring)], paths = ground.filter((g) => g.type === "way" && (g.tags?.highway || g.tags?.leisure === "swimming_pool")).map(lineOf);
-  const [cy, cx, far] = CHURCHES, clear = ({ ring }) => ring.every(([o, a]) => Math.hypot((o - cx) * KX, (a - cy) * KY) > far);
+  // Seen from above, a pool can pass for a roof.
+  const pools = ground.filter((g) => g.type === "way" && g.tags?.leisure === "swimming_pool").map(lineOf), middle = (ring) => [0, 1].map((k) => ring.reduce((t, q) => t + q[k], 0) / ring.length);
+  const [cy, cx, far] = CHURCHES, clear = ({ ring }) => ring.every(([o, a]) => Math.hypot((o - cx) * KX, (a - cy) * KY) > far) && !pools.some((pool) => inside(middle(ring), pool));
   const small = RIM.flatMap((b) => caveHouses(b, up, whiteAt, taken, paths, flights));
   say(`Added ${small.length} small houses on the white slopes of the rim, also in place of ${flights.length} outlines around whole rows of them.`);
   return { added: 0, houses: [...found, ...small.map((ring) => ({ ring }))].filter(clear) };

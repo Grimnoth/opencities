@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "Lượt xem xét tự động để cho người quyết định",
   "dev.decisions.stale": "Thẻ này mô tả commit {card}, còn pull request hiện đang ở {head}. Hãy xem các commit mới trước khi quyết định.",
   "dev.decisions.moved": "Nó đã thay đổi từ khi bạn xem. Hãy xem lại rồi chọn.",
+  "dev.decisions.before": "Bạn đã duyệt một phiên bản trước đó. <a>Xem những gì đã thay đổi từ đó</a>",
   "dev.decisions.nocard": "Chưa có thẻ, nên chỉ có những gì GitHub hiển thị. Tác tử có thể viết thẻ bằng site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Không có ảnh.",
   "dev.decisions.risk": "Rủi ro:",

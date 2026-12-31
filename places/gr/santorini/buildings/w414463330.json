@@ -1,0 +1,123 @@
+{
+  "id": "w414463330",
+  "name": "Profitis Ilias Chapel",
+  "by": "andyszy",
+  "shapeSources": [
+    "https://www.openstreetmap.org/way/414463330"
+  ],
+  "notes": "Only the outline comes from OpenStreetMap. The ground falls about 20 m under it on our map, so the building is drawn in three steps down the slope. Their heights are estimates, about 4 m each.",
+  "sections": [
+    {
+      "outline": [
+        [
+          36.422621,
+          25.347822
+        ],
+        [
+          36.422684,
+          25.347827
+        ],
+        [
+          36.422644,
+          25.347766
+        ],
+        [
+          36.422662,
+          25.347727
+        ],
+        [
+          36.422559,
+          25.347632
+        ],
+        [
+          36.422514,
+          25.347732
+        ]
+      ],
+      "top": 12,
+      "wall": "#f3f1ec",
+      "windows": "none",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          36.422612,
+          25.347833
+        ],
+        [
+          36.422683,
+          25.347933
+        ],
+        [
+          36.422724,
+          25.347902
+        ],
+        [
+          36.422689,
+          25.347855
+        ],
+        [
+          36.42268,
+          25.347861
+        ],
+        [
+          36.422666,
+          25.347844
+        ],
+        [
+          36.422684,
+          25.347827
+        ],
+        [
+          36.422621,
+          25.347822
+        ]
+      ],
+      "top": 6,
+      "wall": "#f3f1ec",
+      "windows": "none",
+      "roof": "flat"
+    },
+    {
+      "outline": [
+        [
+          36.422683,
+          25.347933
+        ],
+        [
+          36.422734,
+          25.348006
+        ],
+        [
+          36.422765,
+          25.347995
+        ],
+        [
+          36.422747,
+          25.347956
+        ],
+        [
+          36.422734,
+          25.347967
+        ],
+        [
+          36.422716,
+          25.347939
+        ],
+        [
+          36.422729,
+          25.347911
+        ],
+        [
+          36.422724,
+          25.347902
+        ]
+      ],
+      "top": 0.5,
+      "wall": "#f3f1ec",
+      "windows": "none",
+      "roof": "flat"
+    }
+  ]
+}

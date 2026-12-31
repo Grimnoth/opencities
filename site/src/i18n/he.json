@@ -821,6 +821,7 @@
   "dev.decisions.why.unsure": "הסקירה האוטומטית השאירה את זה לאדם",
   "dev.decisions.stale": "הכרטיס הזה מתאר את הקומיט {card}, וה-pull request נמצא עכשיו ב-{head}. הסתכלו על הקומיטים החדשים לפני שתחליטו.",
   "dev.decisions.moved": "זה השתנה מאז שהסתכלתם. הסתכלו שוב ואז בחרו.",
+  "dev.decisions.before": "אישרתם גרסה קודמת. <a>ראו מה השתנה מאז</a>",
   "dev.decisions.nocard": "עדיין אין כרטיס, אז מוצג רק מה ש-GitHub מראה. סוכן יכול לכתוב כרטיס עם site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "אין תמונה.",
   "dev.decisions.risk": "סיכון:",

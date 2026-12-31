@@ -809,6 +809,7 @@
   "dev.decisions.why.unsure": "Otomatik inceleme bunu bir kişiye bıraktı",
   "dev.decisions.stale": "Bu kart {card} commit'ini anlatıyor, pull request ise şimdi {head} noktasında. Karar vermeden önce yeni commit'lere bak.",
   "dev.decisions.moved": "Sen baktıktan sonra değişti. Yeniden bak, sonra seç.",
+  "dev.decisions.before": "Önceki bir sürümü onayladın. <a>O zamandan beri neyin değiştiğine bak</a>",
   "dev.decisions.nocard": "Henüz kart yok, bu yüzden yalnızca GitHub'ın gösterdikleri var. Bir ajan site/scripts/decision-card.mjs ile kart yazabilir.",
   "dev.decisions.nopicture": "Resim yok.",
   "dev.decisions.risk": "Risk:",

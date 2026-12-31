@@ -179,8 +179,8 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
   const roomBehind = (facing: number) => {
     aim.set(at.x, at.y + 1.5, at.z);
     const back = new THREE.Vector3(...backOf(facing, 0.12)), sight = new THREE.Ray(aim, back);
-    const wall = pick(sight, world.between(at.x, at.z, at.x + back.x * 5, at.z + back.z * 5).filter((s) => !s.site && !world.open(s, aim, back, 5)));
-    return wall ? Math.min(4.6, Math.max(0, distanceTo(sight, wall) - 0.4)) : 4.6;
+    const wall = pick(sight, world.between(at.x, at.z, at.x + back.x * 5, at.z + back.z * 5).filter((s) => !s.site && !s.rough));
+    return Math.min(4.6, Math.max(0, Math.min(wall ? distanceTo(sight, wall) : Infinity, world.reach(aim, back, 5)) - 0.4));
   };
   /** Puts the person beside the nearest street or on the nearest bridge, never inside a building. */
   const placeAt = (px: number, pz: number, side: ReturnType<typeof streetNear>) => {
@@ -1002,8 +1002,10 @@ export async function explorer({ under, mappedSidewalks, cobbles, fineGround, fu
       const far = ((driving && drive.cycling ? 6.2 : sitting ? 7.4 + (driving ? Math.max(0, drive.along(turn)) * 0.022 : 0) : 4.6 + (!skis ? 0 : skis.ball ? 1.5 + skis.ball.radius * 2 + skis.kit.pace(skis.ball) * 0.09 : 0.8 + skis.run.speed * 0.09)) + 5 * Math.sqrt(above)) * (1 - 0.4 * close), down = Math.min(1.2, pitch + above * 0.12 + steep * 0.8);
       const back = new THREE.Vector3(...(still() ? backOf(spin.yaw, spin.pitch) : backOf(yaw, down))), want = still() ? spin.far : far;
       ray.set(aim, back);
-      const wall = pick(ray, world.between(at.x, at.z, at.x + back.x * (want + 0.5), at.z + back.z * (want + 0.5)).filter((s) => !s.site && !world.open(s, aim, back, want + 0.5))), hit = new THREE.Vector3();
+      const around = world.between(at.x, at.z, at.x + back.x * (want + 0.5), at.z + back.z * (want + 0.5)).filter((s) => !s.site), wall = pick(ray, around.filter((s) => !s.rough)), hit = new THREE.Vector3();
       let room = want;
+      // A 3D model stops the camera only where it draws something, so people can be seen under an arch or a porch.
+      if (around.some((s) => s.rough && pick(ray, [s]))) room = Math.max(0.15, Math.min(room, world.reach(aim, back, want + 0.4) - 0.4));
       if (wall) { const d = distanceTo(ray, wall); if (d < room + 0.4) room = Math.max(0.15, d - 0.4); }
       // The camera stops at the inside of a tunnel wall unless the ray goes out a portal.
       const tunnel = tunnels.length ? tunnelAt(tunnels, aim.x, aim.y, aim.z, 0) : null;

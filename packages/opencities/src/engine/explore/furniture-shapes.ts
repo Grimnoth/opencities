@@ -78,8 +78,42 @@ function* planter(plain: boolean) {
   return parts;
 }
 
+
+/** A Wallace fountain, grand modèle: four caryatids hold a scaled dome over a central water thread.
+    Green cast iron in Paris and Barcelona alike. Only mapped fountains stand; none are estimated. */
+function* wallace(plain: boolean) {
+  const green = "#2e6b4f", dark = "#24573f", seg = plain ? 6 : 8, parts: Parts = [];
+  const cyl = (rt: number, rb: number, h: number, n: number, x: number, y: number, z: number) =>
+    new THREE.CylinderGeometry(rt, rb, h, n).translate(x, y, z);
+  parts.push([cyl(0.52, 0.56, 0.12, 8, 0, 0.06, 0), "#b9b2a4"]);
+  parts.push([lathe([[0.44, 0.12], [0.40, 0.20], [0.38, 0.52], [0.44, 0.58], [0.44, 0.66], [0.36, 0.70]], 8), green]);
+  parts.push([cyl(0.34, 0.34, 0.03, seg, 0, 0.70, 0), dark]);
+  parts.push([cyl(0.13, 0.17, 1.15, seg, 0, 1.28, 0), green]);
+  for (let i = 0; i < 4; i++) {
+    yield;
+    const a = i * Math.PI / 2 + Math.PI / 4, x = Math.cos(a) * 0.30, z = Math.sin(a) * 0.30;
+    const fig: Parts = [
+      [lathe([[0.125, 0.70], [0.09, 1.05], [0.07, 1.42], [0.105, 1.58], [0.07, 1.72]], plain ? 5 : 8), green],
+      [new THREE.SphereGeometry(0.095, plain ? 5 : 8, plain ? 3 : 6).translate(0, 1.83, 0), green],
+    ];
+    if (!plain) for (const side of [-1, 1])
+      fig.push([cyl(0.026, 0.032, 0.42, 5, 0, 0.21, 0).rotateZ(side * 0.55).translate(side * 0.10, 1.66, 0), green]);
+    for (const [g, c] of fig) parts.push([g.rotateY(-a + Math.PI / 2).translate(x, 0, z), c]);
+  }
+  parts.push([cyl(0.46, 0.42, 0.10, seg, 0, 2.02, 0), green]);
+  parts.push([lathe([[0.46, 2.07], [0.44, 2.16], [0.36, 2.32], [0.24, 2.46], [0.11, 2.56], [0.03, 2.62]], seg), green]);
+  if (!plain) for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + Math.PI / 4;
+    parts.push([new THREE.ConeGeometry(0.045, 0.22, 5).rotateX(2.2)
+      .translate(Math.cos(a) * 0.30, 2.30, Math.sin(a) * 0.30), dark]);
+  }
+  parts.push([cyl(0.012, 0.035, 0.12, 6, 0, 2.65, 0), dark]);
+  parts.push([cyl(0.012, 0.012, 1.30, 5, 0, 1.36, 0), "#bcd9e8"]);
+  return parts;
+}
+
 export function* furnitureShape(kind: Shape, plain: boolean) {
-  const parts = yield* (kind === "bench" || kind === "seat" ? bench(plain, kind === "bench") : { hydrant, bin, planter }[kind](plain));
+  const parts = yield* (kind === "bench" || kind === "seat" ? bench(plain, kind === "bench") : { hydrant, bin, planter, wallace }[kind](plain));
   yield;
   return join(parts);
 }

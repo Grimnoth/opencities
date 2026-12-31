@@ -833,6 +833,7 @@
   "dev.decisions.why.unsure": "Автоматический обзор оставил это человеку",
   "dev.decisions.stale": "Эта карточка описывает коммит {card}, а pull request сейчас на {head}. Посмотрите новые коммиты, прежде чем решать.",
   "dev.decisions.moved": "Это изменилось с тех пор, как вы смотрели. Посмотрите ещё раз и выберите.",
+  "dev.decisions.before": "Вы одобрили более раннюю версию. <a>Посмотреть, что изменилось с тех пор</a>",
   "dev.decisions.nocard": "Карточки пока нет, поэтому видно только то, что показывает GitHub. Агент может написать её с помощью site/scripts/decision-card.mjs.",
   "dev.decisions.nopicture": "Картинки нет.",
   "dev.decisions.risk": "Риск:",
